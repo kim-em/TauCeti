@@ -13,6 +13,9 @@ import TauCeti.Geometry.Manifold.Riemannian.Jacobi.Reparametrization
 import TauCeti.Geometry.Manifold.Riemannian.Jacobi.Smoothness
 import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.AlongCurve.InitialData
 import TauCeti.Geometry.Manifold.VectorBundle.Section.LinearFamily
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Jacobi fields with prescribed initial data
@@ -21,40 +24,41 @@ Along any geodesic on a preconnected parameter set, every pair of initial value 
 covariant derivative at a chosen parameter is attained by a Jacobi field on that set. The proof
 first solves the initial-value problem on the entire natural interval of a maximal geodesic by
 differentiating the geodesic flow along a curve of initial tangent vectors supplied by
-`CovariantDerivative.exists_contMDiffAt_tangentCurve_initialData`, and then transfers the solution
-to an arbitrary geodesic via `IsGeodesicCurveOn.maximalGeodesic_sub_eq_of_isPreconnected` and
-affine time translation.
+{name}`CovariantDerivative.exists_contMDiffAt_tangentCurve_initialData`, and then transfers the
+solution to an arbitrary geodesic via
+{name (full := TauCeti.Manifold.IsGeodesicCurveOn.maximalGeodesic_sub_eq_of_isPreconnected)}`IsGeodesicCurveOn.maximalGeodesic_sub_eq_of_isPreconnected`
+and affine time translation.
 
 Together with initial-data uniqueness, evaluation of the value and covariant derivative at any
-parameter identifies `jacobiFieldSpace` on a nonempty preconnected parameter set with two copies of
-the tangent space there, so its dimension is `2 * dim M`. Representing interval sections by their
-canonical zero extensions avoids any unconstrained values outside the parameter set. Expanding the
-inverse equivalence in a basis of the initial-data space shows that both the Jacobi field and its
-covariant derivative depend smoothly on the initial data and parameter jointly. Neither
-completeness of the metric nor a curvature bound is assumed.
+parameter identifies {forward}`TauCeti.Manifold.jacobiFieldSpace` on a nonempty preconnected
+parameter set with two copies of the tangent space there, so its dimension is $`2 \cdot \dim M`.
+Representing interval sections by their canonical zero extensions avoids any unconstrained values
+outside the parameter set. Expanding the inverse equivalence in a basis of the initial-data space
+shows that both the Jacobi field and its covariant derivative depend smoothly on the initial data
+and parameter jointly. Neither completeness of the metric nor a curvature bound is assumed.
 
 ## Main definitions and results
 
-* `TauCeti.Manifold.IsGeodesicCurveOn.exists_isJacobiFieldOn` and
-  `TauCeti.Manifold.IsGeodesicCurveOn.exists_isJacobiFieldOn_Icc`: global solvability of the Jacobi
-  equation with prescribed initial data on any preconnected geodesic parameter set, and in
-  particular at the left endpoint of `[a, b]`.
-* `TauCeti.Manifold.jacobiInitialData_surjective` and `TauCeti.Manifold.jacobiInitialDataEquiv`:
-  the initial-data map at any parameter of a preconnected geodesic is a linear equivalence onto two
-  copies of the tangent space there.
-* `TauCeti.Manifold.finrank_jacobiFieldSpace`: the space of Jacobi fields on a nonempty
-  preconnected parameter set has dimension `2 * Module.finrank ℝ E`.
-* `TauCeti.Manifold.contMDiffOn_jacobiInitialDataEquiv_symm` and
-  `TauCeti.Manifold.contMDiffOn_alongCurveWithin_jacobiInitialDataEquiv_symm`: joint smoothness of
-  the initial-data solution and its covariant derivative in the initial data and time.
+* {forward}`TauCeti.Manifold.IsGeodesicCurveOn.exists_isJacobiFieldOn` and
+  {forward}`TauCeti.Manifold.IsGeodesicCurveOn.exists_isJacobiFieldOn_Icc`: global solvability of
+  the Jacobi equation with prescribed initial data on any preconnected geodesic parameter set, and
+  in particular at the left endpoint of $`[a, b]`.
+* {forward}`TauCeti.Manifold.jacobiInitialData_surjective` and
+  {forward}`TauCeti.Manifold.jacobiInitialDataEquiv`: the initial-data map at any parameter of a
+  preconnected geodesic is a linear equivalence onto two copies of the tangent space there.
+* {forward}`TauCeti.Manifold.finrank_jacobiFieldSpace`: the space of Jacobi fields on a nonempty
+  preconnected parameter set has dimension $`2 \cdot \operatorname{finrank}_{\mathbb{R}}(E)`.
+* {forward}`TauCeti.Manifold.contMDiffOn_jacobiInitialDataEquiv_symm` and
+  {forward}`TauCeti.Manifold.contMDiffOn_alongCurveWithin_jacobiInitialDataEquiv_symm`: joint
+  smoothness of the initial-data solution and its covariant derivative in the initial data and time.
 
 ## References
 
-* J. M. Lee, *Introduction to Riemannian Manifolds*, 2nd ed., Springer GTM 176 (2018), Chapter 10
+* J. M. Lee, _Introduction to Riemannian Manifolds_, 2nd ed., Springer GTM 176 (2018), Chapter 10
   (existence and uniqueness of Jacobi fields, and realization by geodesic variations).
-* J. Milnor, *Morse Theory*, Annals of Mathematics Studies 51, Princeton University Press (1963),
+* J. Milnor, _Morse Theory_, Annals of Mathematics Studies 51, Princeton University Press (1963),
   §14, p. 77 (identification of Jacobi fields on an interval with two copies of the initial tangent
-  space; note Milnor writes `R(γ', X)γ'` where we write `R(X, γ')γ'`).
+  space; note Milnor writes $`R(\gamma', X)\gamma'` where we write $`R(X, \gamma')\gamma'`).
 -/
 
 public section
@@ -95,9 +99,9 @@ private theorem exists_isJacobiFieldOn_maximalGeodesic_initialData
 
 /-! ### Arbitrary geodesics on preconnected parameter sets -/
 
-/-- **Existence of Jacobi fields with prescribed initial data.** Along any geodesic `γ` on a
-preconnected parameter set `s`, every initial value `u` and initial covariant derivative `w` at any
-parameter `a ∈ s` is attained by a Jacobi field on `s`. -/
+/-- *Existence of Jacobi fields with prescribed initial data.* Along any geodesic {lean}`γ` on a
+preconnected parameter set {lean}`s`, every initial value {lean}`u` and initial covariant derivative
+{lean}`w` at any parameter $`a \in s` is attained by a Jacobi field on {lean}`s`. -/
 theorem IsGeodesicCurveOn.exists_isJacobiFieldOn
     {γ : ℝ → M} {s : Set ℝ} (hγ : IsGeodesicCurveOn I γ s) (hs : IsPreconnected s)
     {a : ℝ} (ha : a ∈ s) (u w : TangentSpace I (γ a)) :
@@ -126,8 +130,8 @@ theorem IsGeodesicCurveOn.exists_isJacobiFieldOn
   exact ⟨fun t ↦ tangentSpaceCast I (maximalGeodesic I M p v (t - a)) (γ t) (V₀ (t - a)),
     hV₀.comp_sub_const_of_eqOn a hγ.uniqueDiffOn hmaps hcurve, hXa, hDXa⟩
 
-/-- Along a geodesic on a nondegenerate closed interval `[a, b]`, every initial value and initial
-covariant derivative at `a` is attained by a Jacobi field on `[a, b]`. -/
+/-- Along a geodesic on a nondegenerate closed interval $`[a, b]`, every initial value and initial
+covariant derivative at {lean}`a` is attained by a Jacobi field on $`[a, b]`. -/
 theorem IsGeodesicCurveOn.exists_isJacobiFieldOn_Icc
     {γ : ℝ → M} {a b : ℝ} (hab : a < b) (hγ : IsGeodesicCurveOn I γ (Icc a b))
     (u w : TangentSpace I (γ a)) :
@@ -148,7 +152,7 @@ theorem jacobiInitialData_surjective
   rw [jacobiInitialData_apply, hX.toJacobiFieldSpace_apply ha,
     hX.alongCurveWithin_toJacobiFieldSpace ha, hu, hw]
 
-/-- **Initial-data equivalence for Jacobi fields.** Initial value and covariant derivative at any
+/-- *Initial-data equivalence for Jacobi fields.* Initial value and covariant derivative at any
 parameter identify the space of Jacobi fields along a geodesic on a preconnected parameter set with
 two copies of the tangent space at that parameter. -/
 def jacobiInitialDataEquiv
@@ -158,7 +162,7 @@ def jacobiInitialDataEquiv
   LinearEquiv.ofBijective (jacobiInitialData hγ ha)
     ⟨jacobiInitialData_injective hγ hs ha, jacobiInitialData_surjective hγ hs ha⟩
 
-/-- Coercing `jacobiInitialDataEquiv` to a linear map recovers `jacobiInitialData`. -/
+/-- Coercing {name}`jacobiInitialDataEquiv` to a linear map recovers {name}`jacobiInitialData`. -/
 @[simp]
 theorem toLinearMap_jacobiInitialDataEquiv
     {γ : ℝ → M} {s : Set ℝ} (hγ : IsGeodesicCurveOn I γ s) (hs : IsPreconnected s)
@@ -197,8 +201,8 @@ theorem alongCurveWithin_jacobiInitialDataEquiv_symm_self
   rw [jacobiInitialDataEquiv_apply] at h
   exact congrArg Prod.snd h
 
-/-- **Dimension of the space of Jacobi fields.** On any nonempty preconnected parameter set, the
-space of Jacobi fields along a geodesic has dimension `2 * dim M`, including zero-dimensional
+/-- *Dimension of the space of Jacobi fields.* On any nonempty preconnected parameter set, the
+space of Jacobi fields along a geodesic has dimension $`2 \cdot \dim M`, including zero-dimensional
 manifolds and constant geodesics. -/
 theorem finrank_jacobiFieldSpace
     {γ : ℝ → M} {s : Set ℝ} (hγ : IsGeodesicCurveOn I γ s) (hs : IsPreconnected s)
@@ -209,9 +213,9 @@ theorem finrank_jacobiFieldSpace
 
 /-! ### Smooth dependence on initial data -/
 
-/-- **Smooth dependence of Jacobi fields on initial data.** Along a geodesic on a preconnected
-parameter set `s`, the tangent-bundle lift of the Jacobi field with prescribed initial data at
-`a ∈ s` is jointly smooth in the initial data and the parameter on `univ ×ˢ s`. -/
+/-- *Smooth dependence of Jacobi fields on initial data.* Along a geodesic on a preconnected
+parameter set {lean}`s`, the tangent-bundle lift of the Jacobi field with prescribed initial data at
+$`a \in s` is jointly smooth in the initial data and the parameter on {lean}`univ ×ˢ s`. -/
 theorem contMDiffOn_jacobiInitialDataEquiv_symm
     {γ : ℝ → M} {s : Set ℝ} (hγ : IsGeodesicCurveOn I γ s) (hs : IsPreconnected s)
     {a : ℝ} (ha : a ∈ s) :
@@ -225,10 +229,10 @@ theorem contMDiffOn_jacobiInitialDataEquiv_symm
       (jacobiInitialDataEquiv hγ hs ha).symm.toLinearMap, fun _ ↦ by simp⟩)
     (fun _ ↦ (isJacobiFieldOn_of_mem_jacobiFieldSpace _).contMDiffOn_infty)
 
-/-- **Smooth dependence of the covariant derivative on Jacobi initial data.** Along a geodesic on
-a preconnected parameter set `s`, the tangent-bundle lift of the covariant derivative of the
+/-- *Smooth dependence of the covariant derivative on Jacobi initial data.* Along a geodesic on
+a preconnected parameter set {lean}`s`, the tangent-bundle lift of the covariant derivative of the
 initial-data Jacobi field is jointly smooth in the initial data and the parameter on
-`univ ×ˢ s`. -/
+{lean}`univ ×ˢ s`. -/
 theorem contMDiffOn_alongCurveWithin_jacobiInitialDataEquiv_symm
     {γ : ℝ → M} {s : Set ℝ} (hγ : IsGeodesicCurveOn I γ s) (hs : IsPreconnected s)
     {a : ℝ} (ha : a ∈ s) :

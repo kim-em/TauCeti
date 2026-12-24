@@ -8,43 +8,47 @@ module
 public import TauCeti.Geometry.Manifold.Riemannian.Restriction.Basic
 public import TauCeti.Geometry.Manifold.Riemannian.EVariationComparison
 public import TauCeti.Topology.EMetricSpace.Component
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Local distance in open Riemannian submanifolds
 
-Let `U` be an open subset of a Riemannian manifold `M`, and give `U` the restricted metric.
+Let $`U` be an open subset of a Riemannian manifold $`M`, and give $`U` the restricted metric.
 Restriction cannot decrease intrinsic distances
-(`TopologicalSpace.Opens.riemannianEDist_le_riemannianEDist_subtype`), and the converse holds
-locally: if the ambient ball `B(p, r)` lies in `U` and `d(p, q) < r`, then the Riemannian distance
-of `U` between `p` and `q` is `d(p, q)`. Indeed, an ambient curve from `p` to `q` of length less
-than `r` stays in `B(p, r)`, so it is a curve in `U` of the same length. No completeness or
-connectedness of `U` or of `M` is used; distances and radii are extended, so points in different
-components may be at infinite distance.
+({name}`TopologicalSpace.Opens.riemannianEDist_le_riemannianEDist_subtype`), and the converse holds
+locally: if the ambient ball $`B(p, r)` lies in $`U` and $`d(p, q) < r`, then the Riemannian
+distance of $`U` between $`p` and $`q` is $`d(p, q)`. Indeed, an ambient curve from $`p` to $`q` of
+length less than $`r` stays in $`B(p, r)`, so it is a curve in $`U` of the same length. No
+completeness or connectedness of $`U` or of $`M` is used; distances and radii are extended, so
+points in different components may be at infinite distance.
 
-If the ambient extended distance is the Riemannian distance, `B(p, R) ⊆ U` and `r < R`, the
-closed ball of radius `r` about `p` in `U` is the ambient closed ball of radius `r`. One is compact
-exactly when the other is. This lets arguments that need compact closed balls, such as the
-continuation of geodesics, run in `U` under a compactness hypothesis on a ball of `M`.
+If the ambient extended distance is the Riemannian distance, $`B(p, R) \subseteq U` and $`r < R`,
+the closed ball of radius $`r` about $`p` in $`U` is the ambient closed ball of radius $`r`. One is
+compact exactly when the other is. This lets arguments that need compact closed balls, such as the
+continuation of geodesics, run in $`U` under a compactness hypothesis on a ball of $`M`.
 
 ## Main results
 
-* `TopologicalSpace.Opens.riemannianEDist_open_eq_of_riemannianEDist_lt_subset`: the intrinsic
-  distances in `U` and `M` agree from `p` on any ambient intrinsic ball contained in `U`.
-* `TopologicalSpace.Opens.image_val_setOfPred_riemannianEDist_lt`: the inclusion maps the
-  intrinsic open ball in `U` onto the ambient intrinsic ball when that ball is contained in `U`.
-* `TopologicalSpace.Opens.riemannianEDist_open_eq_edist_of_eball_subset`: the distance of `U` from
-  `p` is the ambient distance on an ambient ball around `p` contained in `U`.
-* `TopologicalSpace.Opens.image_val_setOfPred_riemannianEDist_open_le`: if `B(p, R) ⊆ U` and
-  `r < R`, the points of `U` at distance at most `r` from `p` in `U` form the ambient closed ball
-  of radius `r`.
-* `TopologicalSpace.Opens.isCompact_setOfPred_riemannianEDist_open_le_iff`: that set is compact
-  if and only if the ambient closed ball of radius `r` is.
-* `TopologicalSpace.Opens.eventually_riemannianEDist_open_eq_edist`: the distance of `U` from `p`
-  is the ambient distance near `p`.
-* `TopologicalSpace.Opens.exists_eball_riemannianEDist_open_eq_edist`: the distance of `U` is the
-  ambient distance between any two points of a small ball around `p`.
-* `TopologicalSpace.Opens.instIsRiemannianManifoldEBallTopOpens`: the inherited distance of a
-  finite-distance component `TauCeti.eballTopOpens p` is its own Riemannian distance.
+* {forward}`TopologicalSpace.Opens.riemannianEDist_open_eq_of_riemannianEDist_lt_subset`: the
+  intrinsic distances in $`U` and $`M` agree from $`p` on any ambient intrinsic ball contained in
+  $`U`.
+* {forward}`TopologicalSpace.Opens.image_val_setOfPred_riemannianEDist_lt`: the inclusion maps the
+  intrinsic open ball in $`U` onto the ambient intrinsic ball when that ball is contained in $`U`.
+* {forward}`TopologicalSpace.Opens.riemannianEDist_open_eq_edist_of_eball_subset`: the distance of
+  $`U` from $`p` is the ambient distance on an ambient ball around $`p` contained in $`U`.
+* {forward}`TopologicalSpace.Opens.image_val_setOfPred_riemannianEDist_open_le`: if
+  $`B(p, R) \subseteq U` and $`r < R`, the points of $`U` at distance at most $`r` from $`p` in $`U`
+  form the ambient closed ball of radius $`r`.
+* {forward}`TopologicalSpace.Opens.isCompact_setOfPred_riemannianEDist_open_le_iff`: that set is
+  compact if and only if the ambient closed ball of radius $`r` is.
+* {forward}`TopologicalSpace.Opens.eventually_riemannianEDist_open_eq_edist`: the distance of $`U`
+  from $`p` is the ambient distance near $`p`.
+* {forward}`TopologicalSpace.Opens.exists_eball_riemannianEDist_open_eq_edist`: the distance of $`U`
+  is the ambient distance between any two points of a small ball around $`p`.
+* {forward}`TopologicalSpace.Opens.instIsRiemannianManifoldEBallTopOpens`: the inherited distance of
+  a finite-distance component {name}`TauCeti.eballTopOpens` of $`p` is its own Riemannian distance.
 -/
 
 public noncomputable section
@@ -63,8 +67,9 @@ section Intrinsic
 variable [TopologicalSpace M] [ChartedSpace H M]
   [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
 
-/-- If the ambient intrinsic ball about `p` lies in `U` and contains `q`, the intrinsic distance
-between `p` and `q` calculated in `U` equals the ambient intrinsic distance. -/
+/-- If the ambient intrinsic ball about {lean}`p` lies in {lean}`U` and contains {lean}`q`, the
+intrinsic distance between {lean}`p` and {lean}`q` calculated in {lean}`U` equals the ambient
+intrinsic distance. -/
 theorem riemannianEDist_open_eq_of_riemannianEDist_lt_subset (U : Opens M) (p q : U) {r : ℝ≥0∞}
     (hball : {x : M | riemannianEDist I (p : M) x < r} ⊆ U)
     (hq : riemannianEDist I (p : M) q < r) :
@@ -112,8 +117,8 @@ end Intrinsic
 variable [PseudoEMetricSpace M] [ChartedSpace H M]
   [RiemannianBundle (fun x : M ↦ TangentSpace I x)] [IsRiemannianManifold I M]
 
-/-- If the ambient ball `B(p, r)` lies in the open set `U` and `d(p, q) < r`, then the Riemannian
-distance of `U` between `p` and `q` is their ambient distance. -/
+/-- If the ambient ball $`B(p, r)` lies in the open set {lean}`U` and $`d(p, q) < r`, then the
+Riemannian distance of {lean}`U` between {lean}`p` and {lean}`q` is their ambient distance. -/
 theorem riemannianEDist_open_eq_edist_of_eball_subset (U : Opens M) (p q : U) {r : ℝ≥0∞}
     (hball : Metric.eball (p : M) r ⊆ U) (hq : edist (p : M) q < r) :
     riemannianEDist I p q = edist (p : M) q := by
@@ -122,8 +127,9 @@ theorem riemannianEDist_open_eq_edist_of_eball_subset (U : Opens M) (p q : U) {r
     (fun _ hx ↦ hball (Metric.mem_eball'.mpr (by
       simpa only [Set.mem_ofPred_eq, IsRiemannianManifold.out (I := I) (M := M)] using hx))) hq
 
-/-- If the ambient ball `B(p, R)` lies in the open set `U` and `r < R`, then the Riemannian
-distance of `U` between `p` and `q` is at most `r` if and only if `d(p, q) ≤ r`. -/
+/-- If the ambient ball $`B(p, R)` lies in the open set {lean}`U` and $`r < R`, then the Riemannian
+distance of {lean}`U` between {lean}`p` and {lean}`q` is at most {lean}`r` if and only if
+$`d(p, q) \le r`. -/
 theorem riemannianEDist_open_le_iff_edist_le (U : Opens M) (p q : U) {r R : ℝ≥0∞}
     (hball : Metric.eball (p : M) R ⊆ U) (hr : r < R) :
     riemannianEDist I p q ≤ r ↔ edist (p : M) q ≤ r := by
@@ -143,9 +149,9 @@ theorem image_val_setOfPred_riemannianEDist_open_lt (U : Opens M) (p : U) {r : �
   rw [← heq] at hball ⊢
   exact U.image_val_setOfPred_riemannianEDist_lt p hball
 
-/-- If the ambient ball `B(p, R)` lies in the open set `U` and `r < R`, then the points of `U` at
-Riemannian distance at most `r` from `p` in `U` form the ambient closed ball of radius `r` about
-`p`. -/
+/-- If the ambient ball $`B(p, R)` lies in the open set {lean}`U` and $`r < R`, then the points of
+{lean}`U` at Riemannian distance at most {lean}`r` from {lean}`p` in {lean}`U` form the ambient
+closed ball of radius {lean}`r` about {lean}`p`. -/
 theorem image_val_setOfPred_riemannianEDist_open_le (U : Opens M) (p : U) {r R : ℝ≥0∞}
     (hball : Metric.eball (p : M) R ⊆ U) (hr : r < R) :
     Subtype.val '' {q : U | riemannianEDist I p q ≤ r} = Metric.closedEBall (p : M) r := by
@@ -158,16 +164,17 @@ theorem image_val_setOfPred_riemannianEDist_open_le (U : Opens M) (p : U) {r R :
     exact ⟨⟨x, hball (Metric.mem_eball'.mpr (hx.trans_lt hr))⟩,
       (U.riemannianEDist_open_le_iff_edist_le p _ hball hr).mpr hx, rfl⟩
 
-/-- If the ambient ball `B(p, R)` lies in the open set `U` and `r < R`, then the set of points of
-`U` at Riemannian distance at most `r` from `p` in `U` is compact if and only if the ambient closed
-ball of radius `r` about `p` is compact. No completeness of `U` is used. -/
+/-- If the ambient ball $`B(p, R)` lies in the open set {lean}`U` and $`r < R`, then the set of
+points of {lean}`U` at Riemannian distance at most {lean}`r` from {lean}`p` in {lean}`U` is compact
+if and only if the ambient closed ball of radius {lean}`r` about {lean}`p` is compact. No
+completeness of {lean}`U` is used. -/
 theorem isCompact_setOfPred_riemannianEDist_open_le_iff (U : Opens M) (p : U) {r R : ℝ≥0∞}
     (hball : Metric.eball (p : M) R ⊆ U) (hr : r < R) :
     IsCompact {q : U | riemannianEDist I p q ≤ r} ↔ IsCompact (Metric.closedEBall (p : M) r) := by
   rw [Subtype.isCompact_iff, U.image_val_setOfPred_riemannianEDist_open_le p hball hr]
 
-/-- Near each point `p` of an open set `U`, the Riemannian distance of `U` from `p` is the ambient
-distance, even when `U` is not complete. -/
+/-- Near each point {lean}`p` of an open set {lean}`U`, the Riemannian distance of {lean}`U` from
+{lean}`p` is the ambient distance, even when {lean}`U` is not complete. -/
 theorem eventually_riemannianEDist_open_eq_edist (U : Opens M) (p : U) :
     ∀ᶠ q : U in 𝓝 p, riemannianEDist I p q = edist (p : M) q := by
   obtain ⟨r, hr, hball⟩ := EMetric.mem_nhds_iff.mp (U.isOpen.mem_nhds p.property)
@@ -176,8 +183,8 @@ theorem eventually_riemannianEDist_open_eq_edist (U : Opens M) (p : U) :
       (gt_mem_nhds (by simpa using hr))
   exact hnear.mono fun q hq ↦ U.riemannianEDist_open_eq_edist_of_eball_subset p q hball hq
 
-/-- Around each point `p` of an open set `U` there is a ball on which the Riemannian distance of
-`U` between any two points is their ambient distance. -/
+/-- Around each point {lean}`p` of an open set {lean}`U` there is a ball on which the Riemannian
+distance of {lean}`U` between any two points is their ambient distance. -/
 theorem exists_eball_riemannianEDist_open_eq_edist (U : Opens M) (p : U) :
     ∃ r > 0, ∀ x y : U, edist (x : M) p < r → edist (y : M) p < r →
       riemannianEDist I x y = edist (x : M) y := by
@@ -193,8 +200,8 @@ theorem exists_eball_riemannianEDist_open_eq_edist (U : Opens M) (p : U) :
       _ = R / 2 := ENNReal.add_halves _
   exact U.riemannianEDist_open_eq_edist_of_eball_subset x y hsubset hxy
 
-/-- The finite-distance component of `p`, with the restricted Riemannian metric, has its inherited
-distance as its Riemannian distance. -/
+/-- The finite-distance component of {lean}`p`, with the restricted Riemannian metric, has its
+inherited distance as its Riemannian distance. -/
 instance instIsRiemannianManifoldEBallTopOpens (p : M) :
     IsRiemannianManifold I (TauCeti.eballTopOpens p) := by
   refine ⟨fun x y ↦ ((TauCeti.eballTopOpens p).riemannianEDist_open_eq_edist_of_eball_subset x y

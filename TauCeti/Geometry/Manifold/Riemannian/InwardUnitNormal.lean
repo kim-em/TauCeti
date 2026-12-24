@@ -8,61 +8,69 @@ module
 public import TauCeti.Geometry.Manifold.Boundary.DefiningFunction.Basic
 public import TauCeti.Geometry.Manifold.Boundary.DefiningFunction.Comparison
 public import TauCeti.Geometry.Manifold.Riemannian.Boundary.OutwardUnitNormal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The inward unit normal and the sign test
 
-Let `M` be a manifold modelled on the half-space `𝓡∂ (n + 1)` whose tangent spaces carry a
-Riemannian metric. The **inward unit normal** at a boundary point `q` is
-`ν_in(q) := -ν_out(q)`, for the outward unit normal `TauCeti.outwardUnitNormal`. The tangent space
-`T_q∂M` of the boundary is the orthogonal complement of `ν_in(q)`
-(`TauCeti.boundaryTangentSpace_eq_orthogonal_span_inwardUnitNormal`), so every `v ∈ T_qM` splits as
-`v = vᵀ + ⟪v, ν_in⟫ ν_in` with `vᵀ ∈ T_q∂M`. The inner product with `ν_in` is the **sign test**: `v`
-is inward exactly when `⟪v, ν_in⟫ > 0`, tangent exactly when it is zero and outward exactly when it
-is negative. In particular `ν_in(q)` is the unique inward unit vector orthogonal to `T_q∂M`.
+Let $`M` be a manifold modelled on the half-space $`\mathcal{R}\partial (n + 1)` whose tangent
+spaces carry a Riemannian metric. The *inward unit normal* at a boundary point $`q` is
+$`\nu_{in}(q) := -\nu_{out}(q)`, for the outward unit normal {name}`TauCeti.outwardUnitNormal`. The
+tangent space $`T_q\partial M` of the boundary is the orthogonal complement of $`\nu_{in}(q)`
+({forward}`TauCeti.boundaryTangentSpace_eq_orthogonal_span_inwardUnitNormal`), so every
+$`v \in T_qM` splits as $`v = v^T + \langle v, \nu_{in} \rangle \nu_{in}` with
+$`v^T \in T_q\partial M`. The inner product with $`\nu_{in}` is the *sign test*: $`v` is inward
+exactly when $`\langle v, \nu_{in} \rangle > 0`, tangent exactly when it is zero and outward exactly
+when it is negative. In particular $`\nu_{in}(q)` is the unique inward unit vector orthogonal to
+$`T_q\partial M`.
 
-A function `f` with a local minimum at a boundary point `q`, such as a boundary defining function
-`ρ`, has gradient `grad f(q) = |df_q| ν_in(q)`, so `df_q(ν_in) = |df_q|`
-(`TauCeti.mgradient_eq_norm_smul_inwardUnitNormal_of_isLocalMin`,
-`TauCeti.IsBoundaryDefiningFunctionOn.mgradient_eq_norm_smul_inwardUnitNormal`). Two boundary
-defining functions on the same open set differ by a smooth positive factor
-(`TauCeti.IsBoundaryDefiningFunctionOn.exists_eq_mul`), which on the boundary is the ratio
-`|dρ'| / |dρ|` of the norms of their differentials
-(`TauCeti.IsBoundaryDefiningFunctionOn.exists_eq_mul_norm_div_norm`). In any chart of the
-`C¹` maximal atlas, `ν_in = grad x⁰ / |grad x⁰|` for the normal coordinate `x⁰`
-(`TauCeti.inwardUnitNormal_eq_normalize_mgradient`). For a `C^k` metric on a `C^(k + 1)` manifold,
-`q ↦ (q, ν_in(q))` is a `C^k` map, like the outward unit normal
-(`TauCeti.contMDiff_inwardUnitNormal`). An isometry
-of Riemannian manifolds with boundary carries inward unit normals to inward unit normals
-(`TauCeti.RiemannianIsometry.mfderiv_inwardUnitNormal`).
+A function $`f` with a local minimum at a boundary point $`q`, such as a boundary defining function
+$`\rho`, has gradient $`\operatorname{grad} f(q) = |df_q| \nu_{in}(q)`, so
+$`df_q(\nu_{in}) = |df_q|`
+({forward}`TauCeti.mgradient_eq_norm_smul_inwardUnitNormal_of_isLocalMin`,
+{forward}`TauCeti.IsBoundaryDefiningFunctionOn.mgradient_eq_norm_smul_inwardUnitNormal`). Two
+boundary defining functions on the same open set differ by a smooth positive factor
+({name}`TauCeti.IsBoundaryDefiningFunctionOn.exists_eq_mul`), which on the boundary is the ratio
+$`|d\rho'| / |d\rho|` of the norms of their differentials
+({forward}`TauCeti.IsBoundaryDefiningFunctionOn.exists_eq_mul_norm_div_norm`). In any chart of the
+$`C^1` maximal atlas, $`\nu_{in} = \operatorname{grad} x^0 / |\operatorname{grad} x^0|` for the
+normal coordinate $`x^0` ({forward}`TauCeti.inwardUnitNormal_eq_normalize_mgradient`). For a $`C^k`
+metric on a $`C^{k + 1}` manifold, $`q \mapsto (q, \nu_{in}(q))` is a $`C^k` map, like the outward
+unit normal ({forward}`TauCeti.contMDiff_inwardUnitNormal`). An isometry of Riemannian manifolds
+with boundary carries inward unit normals to inward unit normals
+({forward}`TauCeti.RiemannianIsometry.mfderiv_inwardUnitNormal`).
 
 ## Main declarations
 
-* `TauCeti.inwardUnitNormal`: the inward unit normal at a boundary point.
-* `TauCeti.eq_inwardUnitNormal_iff`: it is the unique inward unit vector orthogonal to `T_q∂M`.
-* `TauCeti.boundaryTangentSpace_eq_orthogonal_span_inwardUnitNormal` and
-  `TauCeti.sub_inner_smul_inwardUnitNormal_mem_boundaryTangentSpace`: the tangential
+* {forward}`TauCeti.inwardUnitNormal`: the inward unit normal at a boundary point.
+* {forward}`TauCeti.eq_inwardUnitNormal_iff`: it is the unique inward unit vector orthogonal to
+  $`T_q\partial M`.
+* {forward}`TauCeti.boundaryTangentSpace_eq_orthogonal_span_inwardUnitNormal` and
+  {forward}`TauCeti.sub_inner_smul_inwardUnitNormal_mem_boundaryTangentSpace`: the tangential
   decomposition.
-* `TauCeti.isOutwardPointing_neg_iff_inner_inwardUnitNormal_pos`,
-  `TauCeti.mem_boundaryTangentSpace_iff_inner_inwardUnitNormal_eq_zero` and
-  `TauCeti.isOutwardPointing_iff_inner_inwardUnitNormal_neg`: the sign test.
-* `TauCeti.IsBoundaryDefiningFunctionOn.mgradient_eq_norm_smul_inwardUnitNormal` and
-  `TauCeti.IsBoundaryDefiningFunctionOn.mvfderiv_inwardUnitNormal`: the gradient formula for
-  boundary defining functions.
-* `TauCeti.IsBoundaryDefiningFunctionOn.norm_mvfderiv_pos`: `|dρ_q| > 0` at boundary points.
-* `TauCeti.IsBoundaryDefiningFunctionOn.exists_eq_mul_norm_div_norm`: two boundary defining
-  functions differ by a smooth positive factor, equal to `|dρ'| / |dρ|` on the boundary.
-* `TauCeti.inwardUnitNormal_eq_normalize_mgradient`: the chart formula in any chart of the `C¹`
-  maximal atlas.
-* `TauCeti.contMDiff_inwardUnitNormal`: it is a `C^k` map `∂M → TM` for a `C^k` metric on a
-  `C^(k + 1)` manifold.
-* `TauCeti.RiemannianIsometry.mfderiv_inwardUnitNormal`: naturality under isometries.
+* {forward}`TauCeti.isOutwardPointing_neg_iff_inner_inwardUnitNormal_pos`,
+  {forward}`TauCeti.mem_boundaryTangentSpace_iff_inner_inwardUnitNormal_eq_zero` and
+  {forward}`TauCeti.isOutwardPointing_iff_inner_inwardUnitNormal_neg`: the sign test.
+* {forward}`TauCeti.IsBoundaryDefiningFunctionOn.mgradient_eq_norm_smul_inwardUnitNormal` and
+  {forward}`TauCeti.IsBoundaryDefiningFunctionOn.mvfderiv_inwardUnitNormal`: the gradient formula
+  for boundary defining functions.
+* {forward}`TauCeti.IsBoundaryDefiningFunctionOn.norm_mvfderiv_pos`: $`|d\rho_q| > 0` at boundary
+  points.
+* {forward}`TauCeti.IsBoundaryDefiningFunctionOn.exists_eq_mul_norm_div_norm`: two boundary defining
+  functions differ by a smooth positive factor, equal to $`|d\rho'| / |d\rho|` on the boundary.
+* {forward}`TauCeti.inwardUnitNormal_eq_normalize_mgradient`: the chart formula in any chart of the
+  $`C^1` maximal atlas.
+* {forward}`TauCeti.contMDiff_inwardUnitNormal`: it is a $`C^k` map $`\partial M \to TM` for a
+  $`C^k` metric on a $`C^{k + 1}` manifold.
+* {forward}`TauCeti.RiemannianIsometry.mfderiv_inwardUnitNormal`: naturality under isometries.
 
 ## References
 
 * G. P. Paternain, M. Salo, G. Uhlmann, *Geometric Inverse Problems, with Emphasis on Two
-  Dimensions*, Cambridge University Press (2023), Section 3.1 (the inward unit normal `ν`).
-* J. M. Lee, *Introduction to Riemannian Manifolds*, 2nd ed., Springer GTM 176 (2018), Chapter 8.
+  Dimensions*, Cambridge University Press (2023), Section 3.1 (the inward unit normal $`\nu`).
+* J. M. Lee, _Introduction to Riemannian Manifolds_, 2nd ed., Springer GTM 176 (2018), Chapter 8.
 -/
 
 public section
@@ -81,8 +89,8 @@ variable [Bundle.RiemannianBundle (fun x : M ↦ TangentSpace (𝓡∂ (n + 1)) 
 
 /-! ### The inward unit normal -/
 
-/-- The **inward unit normal** at a boundary point `q`: minus the outward unit normal, the unit
-vector of `T_q M` orthogonal to the tangent space of the boundary and pointing inward. -/
+/-- The *inward unit normal* at a boundary point {lean}`q`: minus the outward unit normal, the unit
+vector of $`T_q M` orthogonal to the tangent space of the boundary and pointing inward. -/
 def inwardUnitNormal (q : (𝓡∂ (n + 1)).boundary M) : TangentSpace (𝓡∂ (n + 1)) (q : M) :=
   -outwardUnitNormal q
 
@@ -128,8 +136,8 @@ theorem boundaryTangentSpace_eq_orthogonal_span_inwardUnitNormal
     Submodule.orthogonal_orthogonal]
   exact boundaryTangentSpace_def q
 
-/-- **Tangential decomposition.** Every tangent vector `v` at a boundary point splits as
-`v = vᵀ + ⟪v, ν_in⟫ ν_in` with `vᵀ` tangent to the boundary. -/
+/-- *Tangential decomposition.* Every tangent vector {lean}`v` at a boundary point splits as
+$`v = v^T + \langle v, \nu_{in} \rangle \nu_{in}` with $`v^T` tangent to the boundary. -/
 theorem sub_inner_smul_inwardUnitNormal_mem_boundaryTangentSpace
     (q : (𝓡∂ (n + 1)).boundary M) (v : TangentSpace (𝓡∂ (n + 1)) (q : M)) :
     v - ⟪v, inwardUnitNormal q⟫_ℝ • inwardUnitNormal q ∈ boundaryTangentSpace q := by
@@ -139,7 +147,7 @@ theorem sub_inner_smul_inwardUnitNormal_mem_boundaryTangentSpace
   ring
 
 /-- The normal coordinate, in the preferred chart, of a tangent vector at a boundary point is its
-inner product with the inward unit normal times the positive normal coordinate of `ν_in`. -/
+inner product with the inward unit normal times the positive normal coordinate of $`\nu_{in}`. -/
 private theorem proj_eq_inner_mul (q : (𝓡∂ (n + 1)).boundary M)
     (v : TangentSpace (𝓡∂ (n + 1)) (q : M)) :
     EuclideanSpace.proj (0 : Fin (n + 1)) v = ⟪v, inwardUnitNormal q⟫_ℝ *
@@ -158,7 +166,7 @@ private theorem proj_inwardUnitNormal_pos (q : (𝓡∂ (n + 1)).boundary M) :
     0 < EuclideanSpace.proj (0 : Fin (n + 1)) (inwardUnitNormal q) :=
   (isOutwardPointing_neg_iff_proj q.property).mp (isOutwardPointing_neg_inwardUnitNormal q)
 
-/-- **Sign test.** A tangent vector at a boundary point is inward exactly when its inner product
+/-- *Sign test.* A tangent vector at a boundary point is inward exactly when its inner product
 with the inward unit normal is positive. -/
 theorem isOutwardPointing_neg_iff_inner_inwardUnitNormal_pos {q : (𝓡∂ (n + 1)).boundary M}
     {v : TangentSpace (𝓡∂ (n + 1)) (q : M)} :
@@ -166,7 +174,7 @@ theorem isOutwardPointing_neg_iff_inner_inwardUnitNormal_pos {q : (𝓡∂ (n + 
   rw [isOutwardPointing_neg_iff_proj q.property, proj_eq_inner_mul,
     mul_pos_iff_of_pos_right (proj_inwardUnitNormal_pos q)]
 
-/-- **Sign test.** A tangent vector at a boundary point is outward exactly when its inner product
+/-- *Sign test.* A tangent vector at a boundary point is outward exactly when its inner product
 with the inward unit normal is negative. -/
 theorem isOutwardPointing_iff_inner_inwardUnitNormal_neg {q : (𝓡∂ (n + 1)).boundary M}
     {v : TangentSpace (𝓡∂ (n + 1)) (q : M)} :
@@ -174,7 +182,7 @@ theorem isOutwardPointing_iff_inner_inwardUnitNormal_neg {q : (𝓡∂ (n + 1)).
   rw [isOutwardPointing_iff_proj q.property, proj_eq_inner_mul, ← neg_pos, ← neg_mul,
     mul_pos_iff_of_pos_right (proj_inwardUnitNormal_pos q), neg_pos]
 
-/-- **Sign test.** A tangent vector at a boundary point is tangent to the boundary exactly when it
+/-- *Sign test.* A tangent vector at a boundary point is tangent to the boundary exactly when it
 is orthogonal to the inward unit normal. -/
 theorem mem_boundaryTangentSpace_iff_inner_inwardUnitNormal_eq_zero
     {q : (𝓡∂ (n + 1)).boundary M} {v : TangentSpace (𝓡∂ (n + 1)) (q : M)} :
@@ -198,8 +206,8 @@ theorem eq_inwardUnitNormal_iff {q : (𝓡∂ (n + 1)).boundary M}
 
 /-! ### The gradient of a function with a local minimum at a boundary point -/
 
-/-- **Gradient formula.** A function with a local minimum at a boundary point `q` has gradient
-`grad f(q) = |df_q| ν_in(q)`. -/
+/-- *Gradient formula.* A function with a local minimum at a boundary point {lean}`q` has gradient
+$`\operatorname{grad} f(q) = |df_q| \nu_{in}(q)`. -/
 theorem mgradient_eq_norm_smul_inwardUnitNormal_of_isLocalMin {f : M → ℝ}
     {q : (𝓡∂ (n + 1)).boundary M} (hmin : IsLocalMin f q) :
     Manifold.mgradient (𝓡∂ (n + 1)) f q =
@@ -231,7 +239,7 @@ theorem mgradient_eq_norm_smul_inwardUnitNormal_of_isLocalMin {f : M → ℝ}
   rw [hnorm]
   exact hg
 
-/-- A function with a local minimum at a boundary point `q` has derivative `|df_q|` along the
+/-- A function with a local minimum at a boundary point {lean}`q` has derivative $`|df_q|` along the
 inward unit normal. -/
 theorem mvfderiv_inwardUnitNormal_of_isLocalMin {f : M → ℝ}
     {q : (𝓡∂ (n + 1)).boundary M} (hmin : IsLocalMin f q) :
@@ -240,16 +248,17 @@ theorem mvfderiv_inwardUnitNormal_of_isLocalMin {f : M → ℝ}
     inner_smul_left, real_inner_self_eq_norm_sq, norm_inwardUnitNormal]
   simp
 
-/-- **Gradient formula for boundary defining functions.** At a boundary point `q` of its domain, a
-boundary defining function `ρ` has gradient `grad ρ(q) = |dρ_q| ν_in(q)`. -/
+/-- *Gradient formula for boundary defining functions.* At a boundary point {lean}`q` of its domain,
+a boundary defining function {lean}`ρ` has gradient
+$`\operatorname{grad} \rho(q) = |d\rho_q| \nu_{in}(q)`. -/
 theorem IsBoundaryDefiningFunctionOn.mgradient_eq_norm_smul_inwardUnitNormal {ρ : M → ℝ}
     {U : Set M} (hρ : IsBoundaryDefiningFunctionOn n ρ U) {q : (𝓡∂ (n + 1)).boundary M}
     (hqU : (q : M) ∈ U) :
     Manifold.mgradient (𝓡∂ (n + 1)) ρ q = ‖mvfderiv (𝓡∂ (n + 1)) ρ q‖ • inwardUnitNormal q :=
   mgradient_eq_norm_smul_inwardUnitNormal_of_isLocalMin (hρ.isLocalMin hqU q.property)
 
-/-- At a boundary point `q` of its domain, a boundary defining function `ρ` has derivative
-`dρ_q(ν_in) = |dρ_q|` along the inward unit normal. -/
+/-- At a boundary point {lean}`q` of its domain, a boundary defining function {lean}`ρ` has
+derivative $`d\rho_q(\nu_{in}) = |d\rho_q|` along the inward unit normal. -/
 theorem IsBoundaryDefiningFunctionOn.mvfderiv_inwardUnitNormal {ρ : M → ℝ} {U : Set M}
     (hρ : IsBoundaryDefiningFunctionOn n ρ U) {q : (𝓡∂ (n + 1)).boundary M}
     (hqU : (q : M) ∈ U) :
@@ -257,8 +266,8 @@ theorem IsBoundaryDefiningFunctionOn.mvfderiv_inwardUnitNormal {ρ : M → ℝ} 
   mvfderiv_inwardUnitNormal_of_isLocalMin (hρ.isLocalMin hqU q.property)
 
 omit [IsManifold (𝓡∂ (n + 1)) 1 M] in
-/-- At a boundary point `q` of its domain, the differential of a boundary defining function `ρ` has
-positive norm `|dρ_q| > 0`. -/
+/-- At a boundary point {lean}`q` of its domain, the differential of a boundary defining function
+{lean}`ρ` has positive norm $`|d\rho_q| > 0`. -/
 theorem IsBoundaryDefiningFunctionOn.norm_mvfderiv_pos {ρ : M → ℝ} {U : Set M}
     (hρ : IsBoundaryDefiningFunctionOn n ρ U) {q : M} (hqU : q ∈ U)
     (hq : q ∈ (𝓡∂ (n + 1)).boundary M) : 0 < ‖mvfderiv (𝓡∂ (n + 1)) ρ q‖ := by
@@ -266,9 +275,10 @@ theorem IsBoundaryDefiningFunctionOn.norm_mvfderiv_pos {ρ : M → ℝ} {U : Set
   exact (ContinuousLinearMap.opNorm_nonneg _).lt_of_ne' hne
 
 omit [IsManifold (𝓡∂ (n + 1)) 1 M] in
-/-- **Comparison of boundary defining functions, Riemannian form.** Two boundary defining functions
-`ρ`, `ρ'` on the same open set `U` satisfy `ρ' = u ρ` on `U` for a function `u` smooth and positive
-on `U` with `u = |dρ'| / |dρ|` at the boundary points of `U`. -/
+/-- *Comparison of boundary defining functions, Riemannian form.* Two boundary defining functions
+{lean}`ρ`, {lean}`ρ'` on the same open set {lean}`U` satisfy $`\rho' = u \rho` on {lean}`U` for a
+function $`u` smooth and positive on {lean}`U` with $`u = |d\rho'| / |d\rho|` at the boundary points
+of {lean}`U`. -/
 theorem IsBoundaryDefiningFunctionOn.exists_eq_mul_norm_div_norm [IsManifold (𝓡∂ (n + 1)) ∞ M]
     {ρ ρ' : M → ℝ} {U : Set M} (hρ : IsBoundaryDefiningFunctionOn n ρ U)
     (hρ' : IsBoundaryDefiningFunctionOn n ρ' U) :
@@ -284,9 +294,9 @@ theorem IsBoundaryDefiningFunctionOn.exists_eq_mul_norm_div_norm [IsManifold (�
   exact ((hρ.isOutwardPointing_neg_iff_mvfderiv_pos hqU q.property _).mp
     (isOutwardPointing_neg_inwardUnitNormal q)).ne'
 
-/-- **Chart formula.** For every chart of the `C¹` maximal atlas whose source contains the boundary
-point `q`, the inward unit normal at `q` is the unit gradient of the normal coordinate `x⁰` of that
-chart. -/
+/-- *Chart formula.* For every chart of the $`C^1` maximal atlas whose source contains the boundary
+point {lean}`q`, the inward unit normal at {lean}`q` is the unit gradient of the normal coordinate
+$`x^0` of that chart. -/
 theorem inwardUnitNormal_eq_normalize_mgradient
     {e : OpenPartialHomeomorph M (EuclideanHalfSpace (n + 1))}
     (he : e ∈ IsManifold.maximalAtlas (𝓡∂ (n + 1)) 1 M) {q : (𝓡∂ (n + 1)).boundary M}
@@ -301,8 +311,9 @@ theorem inwardUnitNormal_eq_normalize_mgradient
 
 /-! ### Regularity -/
 
-/-- **The inward unit normal is as regular as the metric**: for a `C^k` metric on a `C^(k + 1)`
-manifold, `q ↦ (q, ν_in(q))` is a `C^k` map from the boundary manifold to the tangent bundle. -/
+/-- *The inward unit normal is as regular as the metric*: for a $`C^k` metric on a $`C^{k + 1}`
+manifold, $`q \mapsto (q, \nu_{in}(q))` is a $`C^k` map from the boundary manifold to the tangent
+bundle. -/
 theorem contMDiff_inwardUnitNormal {k : ℕ∞ω} [IsManifold (𝓡∂ (n + 1)) (k + 1) M]
     [IsContMDiffRiemannianBundle (𝓡∂ (n + 1)) k (EuclideanSpace ℝ (Fin (n + 1)))
       (fun x : M ↦ TangentSpace (𝓡∂ (n + 1)) x)] :
@@ -328,9 +339,9 @@ variable {M' : Type*} [TopologicalSpace M'] [ChartedSpace (EuclideanHalfSpace (n
   [IsManifold (𝓡∂ (n + 1)) 1 M']
   [Bundle.RiemannianBundle (fun x : M' ↦ TangentSpace (𝓡∂ (n + 1)) x)]
 
-/-- **Naturality of the inward unit normal.** The differential of an isometry of Riemannian
-manifolds with boundary carries the inward unit normal at `q` to the inward unit normal at
-`Φ q`. -/
+/-- *Naturality of the inward unit normal.* The differential of an isometry of Riemannian
+manifolds with boundary carries the inward unit normal at {lean}`q` to the inward unit normal at
+{lean}`Φ q`. -/
 theorem RiemannianIsometry.mfderiv_inwardUnitNormal
     (Φ : RiemannianIsometry (𝓡∂ (n + 1)) (𝓡∂ (n + 1)) M M') (q : (𝓡∂ (n + 1)).boundary M) :
     mfderiv (𝓡∂ (n + 1)) (𝓡∂ (n + 1)) Φ q (inwardUnitNormal q) =

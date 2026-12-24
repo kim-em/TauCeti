@@ -10,18 +10,23 @@ public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvatu
 import TauCeti.Geometry.Manifold.Riemannian.Jacobi.Tangential
 import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvature.Polarization
 import Mathlib.Analysis.InnerProductSpace.Projection.FiniteDimensional
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The scalar Jacobi equation on surfaces
 
-Let `J` be a Jacobi field along a unit-speed geodesic `γ` of a two-dimensional Riemannian
-manifold, and suppose that `J` is normal: `J` and its covariant derivative `DJ` are orthogonal to
-`γ'`. Away from the zeros of `J`, its norm `j = ‖J‖` satisfies the scalar Jacobi equation
-`j'' + K j = 0`, where `K` is the Gaussian curvature at the point of `γ`.
+Let $`J` be a Jacobi field along a unit-speed geodesic $`\gamma` of a two-dimensional Riemannian
+manifold, and suppose that $`J` is normal: $`J` and its covariant derivative $`DJ` are orthogonal to
+$`\gamma'`. Away from the zeros of $`J`, its norm $`j = \|J\|` satisfies the scalar Jacobi equation
+$`j'' + K j = 0`, where $`K` is the Gaussian curvature at the point of $`\gamma`.
 
-Indeed `j' = ⟨DJ, J⟩ / ‖J‖` and `(⟨DJ, J⟩)' = ‖DJ‖² - ⟨R(J, γ')γ', J⟩`. In dimension two, `J`
-and `DJ` both lie in the line orthogonal to `γ'`, so `‖DJ‖² ‖J‖² = ⟨DJ, J⟩²` and the quotient
-rule leaves `j'' = -⟨R(J, γ')γ', J⟩ / ‖J‖ = -K j`.
+Indeed $`j' = \langle DJ, J\rangle / \|J\|` and
+$`(\langle DJ, J\rangle)' = \|DJ\|^2 - \langle R(J, \gamma')\gamma', J\rangle`. In dimension two,
+$`J` and $`DJ` both lie in the line orthogonal to $`\gamma'`, so
+$`\|DJ\|^2 \|J\|^2 = \langle DJ, J\rangle^2` and the quotient rule leaves
+$`j'' = -\langle R(J, \gamma')\gamma', J\rangle / \|J\| = -K j`.
 
 A Jacobi field is normal on a preconnected parameter set as soon as its initial data are
 orthogonal to the velocity, so in the version with derivatives within the parameter set,
@@ -30,20 +35,20 @@ of the tangent plane, or equivalently half the scalar curvature.
 
 ## Main results
 
-* `TauCeti.Manifold.IsJacobiFieldOn.derivWithin_derivWithin_norm_add_sectionalCurvature_mul`:
-  `j'' + K j = 0` with derivatives within a preconnected parameter set on which `J` does not
+* {forward}`TauCeti.Manifold.IsJacobiFieldOn.derivWithin_derivWithin_norm_add_sectionalCurvature_mul`:
+  $`j'' + K j = 0` with derivatives within a preconnected parameter set on which $`J` does not
   vanish.
-* `TauCeti.Manifold.IsJacobiFieldOn.deriv_deriv_norm_add_sectionalCurvature_mul`: `j'' + K j = 0`
-  on an open parameter set, at every parameter where `J` does not vanish.
-* `TauCeti.Manifold.IsJacobiFieldOn.deriv_deriv_norm_add_scalarCurvature_div_two_mul`: the same
-  equation with `K` written as half the scalar curvature.
+* {forward}`TauCeti.Manifold.IsJacobiFieldOn.deriv_deriv_norm_add_sectionalCurvature_mul`:
+  $`j'' + K j = 0` on an open parameter set, at every parameter where $`J` does not vanish.
+* {forward}`TauCeti.Manifold.IsJacobiFieldOn.deriv_deriv_norm_add_scalarCurvature_div_two_mul`: the
+  same equation with $`K` written as half the scalar curvature.
 
 ## References
 
-* J. M. Lee, *Introduction to Riemannian Manifolds*, 2nd ed., Springer GTM 176 (2018),
+* J. M. Lee, _Introduction to Riemannian Manifolds_, 2nd ed., Springer GTM 176 (2018),
   Chapter 10 (Jacobi fields).
-* M. P. do Carmo, *Differential Geometry of Curves and Surfaces*, Prentice-Hall, 1976, §4-6
-  (the equation `(√G)_ρρ + K √G = 0` in geodesic polar coordinates).
+* M. P. do Carmo, _Differential Geometry of Curves and Surfaces_, Prentice-Hall, 1976, §4-6
+  (the equation $`(\sqrt{G})_{\rho}\rho + K \sqrt{G} = 0` in geodesic polar coordinates).
 -/
 
 public noncomputable section
@@ -62,9 +67,10 @@ variable
   [IsContMDiffRiemannianBundle I ∞ E (fun x : M ↦ TangentSpace I x)]
   {γ : ℝ → M} {V : ∀ t, TangentSpace I (γ t)} {s : Set ℝ} {t : ℝ}
 
-/-- In dimension two, the derivative `⟨DJ, J⟩ / ‖J‖` of the norm of a Jacobi field `J` is itself
-differentiable, with derivative `-K ‖J‖`, at a unit-speed parameter where `J` is nonzero and both
-`J` and `DJ` are orthogonal to `γ'`. Here `K` is the sectional curvature of the tangent plane. -/
+/-- In dimension two, the derivative $`\langle DJ, J\rangle / \|J\|` of the norm of a Jacobi field
+$`J` is itself differentiable, with derivative $`-K \|J\|`, at a unit-speed parameter where $`J` is
+nonzero and both $`J` and $`DJ` are orthogonal to $`\gamma'`. Here $`K` is the sectional curvature
+of the tangent plane. -/
 theorem IsJacobiFieldOn.hasDerivWithinAt_inner_alongCurveWithin_self_div_norm_of_finrank_eq_two
     (h : IsJacobiFieldOn I γ V s) (ht : t ∈ s) (hV : V t ≠ 0)
     (hdim : Module.finrank ℝ (TangentSpace I (γ t)) = 2)
@@ -98,10 +104,11 @@ theorem IsJacobiFieldOn.hasDerivWithinAt_inner_alongCurveWithin_self_div_norm_of
   field_simp [norm_ne_zero_iff.mpr hV]
   nlinarith [hcs]
 
-/-- **The scalar Jacobi equation on a surface**, with derivatives within the parameter set. Let
-`J` be a Jacobi field along a geodesic `γ` on a preconnected parameter set on which `J` does not
-vanish, with `J` and `DJ` orthogonal to `γ'` at one parameter `a`. At a unit-speed parameter `t`
-where the tangent space has dimension two, `j = ‖J‖` satisfies `j'' + K j = 0`. -/
+/-- *The scalar Jacobi equation on a surface*, with derivatives within the parameter set. Let $`J`
+be a Jacobi field along a geodesic {lean}`γ` on a preconnected parameter set on which $`J` does not
+vanish, with $`J` and $`DJ` orthogonal to $`\gamma'` at one parameter {lean}`a`. At a unit-speed
+parameter {lean}`t` where the tangent space has dimension two, $`j = \|J\|` satisfies
+$`j'' + K j = 0`. -/
 theorem IsJacobiFieldOn.derivWithin_derivWithin_norm_add_sectionalCurvature_mul
     (h : IsJacobiFieldOn I γ V s) (hs : IsPreconnected s) {a : ℝ} (ha : a ∈ s)
     (hV : ∀ r ∈ s, V r ≠ 0)
@@ -124,10 +131,10 @@ theorem IsJacobiFieldOn.derivWithin_derivWithin_norm_add_sectionalCurvature_mul
   rw [hd.derivWithin (h.uniqueDiffOn t ht)]
   ring
 
-/-- **The scalar Jacobi equation on a surface.** Let `J` be a Jacobi field along a geodesic `γ`
-on an open parameter set. At a unit-speed parameter `t` where the tangent space has dimension two
-and `J` is nonzero and normal, with `DJ` also orthogonal to `γ'`, `j = ‖J‖` satisfies
-`j'' + K j = 0`, even if `J` vanishes elsewhere along `γ`. -/
+/-- *The scalar Jacobi equation on a surface.* Let $`J` be a Jacobi field along a geodesic {lean}`γ`
+on an open parameter set. At a unit-speed parameter {lean}`t` where the tangent space has dimension
+two and $`J` is nonzero and normal, with $`DJ` also orthogonal to $`\gamma'`, $`j = \|J\|` satisfies
+$`j'' + K j = 0`, even if $`J` vanishes elsewhere along {lean}`γ`. -/
 theorem IsJacobiFieldOn.deriv_deriv_norm_add_sectionalCurvature_mul (h : IsJacobiFieldOn I γ V s)
     (hs : IsOpen s) (ht : t ∈ s) (hV : V t ≠ 0)
     (hdim : Module.finrank ℝ (TangentSpace I (γ t)) = 2)
@@ -152,7 +159,7 @@ theorem IsJacobiFieldOn.deriv_deriv_norm_add_sectionalCurvature_mul (h : IsJacob
   rw [hd.deriv]
   ring
 
-/-- **The scalar Jacobi equation on a surface**, with the Gaussian curvature written as half the
+/-- *The scalar Jacobi equation on a surface*, with the Gaussian curvature written as half the
 scalar curvature at the point of the geodesic. -/
 theorem IsJacobiFieldOn.deriv_deriv_norm_add_scalarCurvature_div_two_mul
     (h : IsJacobiFieldOn I γ V s) (hs : IsOpen s) (ht : t ∈ s) (hV : V t ≠ 0)

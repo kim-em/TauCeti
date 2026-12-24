@@ -7,69 +7,80 @@ module
 
 public import TauCeti.Geometry.Manifold.Riemannian.PositiveScalarCurvature.Bending.Cylinder
 public import TauCeti.Geometry.Manifold.Riemannian.PositiveScalarCurvature.Bending.Reparametrization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bending a metric which satisfies the tube estimates
 
-Near a sphere `S^k` of codimension `q = n - k` in a Riemannian `n`-manifold, write the metric as
-`dr² + g r`, where `r` is the distance to the sphere and `g r` is the metric induced on the distance
-tube of radius `r`, read on a fixed manifold `M` of dimension `n - 1`. Here this is a metric `G` on
-`M × ℝ` which is the cylinder metric `g τ + dτ²` at every point `(y, τ)`. In a basis of the model
-space let `A` be the Gram matrix of `g s` at `y`, and `A'` its derivative in `s`. We use the sign
-convention in which the round sphere of radius `s` has principal curvatures `-1 / s`; in it
-`-tr (A⁻¹ A') / 2` is the sum of the principal curvatures of the tube `M × {s}`.
-The *tube estimates* are
-`(q - 1) (q - 2) / s² - C / s - C ≤ Scal(g s)` and `tr (A⁻¹ A') ≤ 2 (q - 1) / s + C`
-for `0 < s < r₀`, with an error constant `C`. For the round tubes
-`g s = g_N + s² g_(S^(q - 1))` of a product of a metric `g_N` with the flat normal disc,
-`Scal(g s) = Scal(g_N) + (q - 1) (q - 2) / s²` and `tr (A⁻¹ A') = 2 (q - 1) / s`, so they hold
-with `C = 0` when `Scal(g_N) ≥ 0`. For a general metric they follow, through the Gauss equation,
-from the estimates that `q - 1` principal curvatures of the tube of radius `s` are `-1 / s + O(1)`
-and the others are `O(1)`.
+Near a sphere $`S^k` of codimension $`q = n - k` in a Riemannian $`n`-manifold, write the metric as
+$`dr^2 + g r`, where $`r` is the distance to the sphere and $`g(r)` is the metric induced on the
+distance tube of radius $`r`, read on a fixed manifold $`M` of dimension $`n - 1`. Here this is a
+metric $`G` on $`M \times \mathbb{R}` which is the cylinder metric $`g(\tau) + d\tau^2` at every
+point $`(y, \tau)`. In a basis of the model space let $`A` be the Gram matrix of $`g(s)` at $`y`,
+and $`A'` its derivative in $`s`. We use the sign convention in which the round sphere of radius
+$`s` has principal curvatures $`-1 / s`; in it $`-tr(A^{-1}(A')) / 2` is the sum of the principal
+curvatures of the tube $`M \times \{s\}`. The _tube estimates_ are
+$`(q - 1)(q - 2) / s^2 - C / s - C \le \operatorname{Scal}(g(s))` and
+$`tr(A^{-1}(A')) \le 2 (q - 1) / s + C` for $`0 < s < r_0`, with an error constant $`C`. For the
+round tubes $`g s = g_N + s^2 g_{S^{q - 1}}` of a product of a metric $`g_N` with the flat normal
+disc, $`\operatorname{Scal}(g(s)) = \operatorname{Scal}(g_N) + (q - 1)(q - 2) / s^2` and
+$`tr(A^{-1}(A')) = 2 (q - 1) / s`, so they hold with $`C = 0` when
+$`\operatorname{Scal}(g_N) \ge 0`. For a general metric they follow, through the Gauss equation,
+from the estimates that $`q - 1` principal curvatures of the tube of radius $`s` are
+$`-1 / s + O(1)` and the others are $`O(1)`.
 
-For `q ≥ 3` and nonempty `M`, a smooth cylinder metric `G` on `M × ℝ` cannot satisfy the tube
-estimates for every small `s > 0`. At a fixed point, the scalar curvature of `g s` stays bounded as
-`s → 0`. We need the estimates only at radii the bending curve visits, all at least the radius
-`ρ > 0` of its final vertical part. Below `ρ` the metric `G` may be changed freely; for instance
-the round tubes `g s = g_N + f(s)² g_(S^(q - 1))`, with `f` smooth and positive and `f s = s` for
-`s ≥ ρ`, satisfy the estimates on `[ρ, r₀)` with `C = 0` when `Scal(g_N) ≥ 0`.
+For $`q \ge 3` and nonempty $`M`, a smooth cylinder metric $`G` on $`M \times \mathbb{R}` cannot
+satisfy the tube estimates for every small $`s > 0`. At a fixed point, the scalar curvature of
+$`g(s)` stays bounded as $`s \to 0`. We need the estimates only at radii the bending curve visits,
+all at least the radius $`\rho > 0` of its final vertical part. Below $`\rho` the metric $`G` may be
+changed freely; for instance the round tubes $`g s = g_N + f(s)^2 g_{S^{q - 1}}`, with $`f` smooth
+and positive and $`f(s) = s` for $`s \ge \rho`, satisfy the estimates on $`[\rho, r_0)` with
+$`C = 0` when $`\operatorname{Scal}(g_N) \ge 0`.
 
-A unit speed Gromov–Lawson bending curve `u ↦ (r u, h u)` (`TauCeti.IsGromovLawsonBendingCurve`
-with speed `1`) sweeps out a hypersurface of `M × ℝ × ℝ`, with the metric `G + dh²`, whose induced
-metric is the reparametrised cylinder `du² + g (r u)`, that is `G.compTime` along `r`. At interior
-points of `M`, its scalar curvature is `cos² θ Scal(G) + sin² θ Scal(g r) - k sin θ tr (A⁻¹ A')`
-(`Bundle.ContMDiffRiemannianMetric.scalarCurvature_compTime_of_forall_inner_eq_cylinder`), where
-`θ` is the angle and `k` the curvature of the curve. If `Scal(G) ≥ R₀` and the tube estimates hold,
-this is at least the expression which the bending inequality for the lower bound `R₀` and the
-error constant `C + R₀` makes positive; the extra `R₀` absorbs the loss `R₀ sin² θ` in the first
-term. Thus if every point of `M` is interior, the bent metric has positive scalar curvature
-(`TauCeti.IsGromovLawsonBendingCurve.hasPositiveScalarCurvature_compTime`).
+A unit speed Gromov–Lawson bending curve $`u \mapsto (r u, h u)`
+({name}`TauCeti.IsGromovLawsonBendingCurve` with speed $`1`) sweeps out a hypersurface of
+$`M \times \mathbb{R} \times \mathbb{R}`, with the metric $`G + dh^2`, whose induced metric is the
+reparametrised cylinder $`du^2 + g(r(u))`, that is
+{name (scope := "TauCeti.Geometry.Manifold.VectorBundle.Riemannian.CompTime")}`Bundle.ContMDiffRiemannianMetric.compTime`
+of $`G` along $`r`. At interior points of $`M`, its scalar curvature is
+$`\cos^2\theta \operatorname{Scal}(G) + \sin^2\theta \operatorname{Scal}(g(r)) - k \sin\theta \operatorname{tr}(A^{-1} A')`
+({name}`Bundle.ContMDiffRiemannianMetric.scalarCurvature_compTime_of_forall_inner_eq_cylinder`),
+where $`\theta` is the angle and $`k` the curvature of the curve. If
+$`\operatorname{Scal}(G) \ge R_0` and the tube estimates hold, this is at least the expression which
+the bending inequality for the lower bound $`R_0` and the error constant $`C + R_0` makes positive;
+the extra $`R_0` absorbs the loss $`R_0 \sin^2 \theta` in the first term. Thus if every point of
+$`M` is interior, the bent metric has positive scalar curvature
+({forward}`TauCeti.IsGromovLawsonBendingCurve.hasPositiveScalarCurvature_compTime`).
 
-The bent metric is `G` reflected in the slice `τ = r 0` for `u ≤ 0`, where `r u = r 0 - u`, and it
-is the product of `g ρ` with the line for `u` large, where `r u = ρ` for a radius `ρ < r₀`.
-The reparametrisation depends only on `q`, `R₀`, `C` and `r₀`. For boundaryless `M` it works for
-every metric `G` satisfying the estimates on `[ρ, r₀)`
-(`TauCeti.exists_hasPositiveScalarCurvature_compTime`).
-This is the metric which the Gromov–Lawson surgery construction glues to the original metric on
-one side and to a handle on the other.
+The bent metric is $`G` reflected in the slice $`\tau = r 0` for $`u \le 0`, where
+$`r(u) = r(0) - u`, and it is the product of $`g \rho` with the line for $`u` large, where
+$`r u = \rho` for a radius $`\rho < r_0`. The reparametrisation depends only on $`q`, $`R_0`, $`C`
+and $`r_0`. For boundaryless $`M` it works for every metric $`G` satisfying the estimates on
+$`[\rho, r_0)` ({forward}`TauCeti.exists_hasPositiveScalarCurvature_compTime`). This is the metric
+which the Gromov–Lawson surgery construction glues to the original metric on one side and to a
+handle on the other.
 
 ## Main results
 
-* `TauCeti.IsGromovLawsonBendingCurve.scalarCurvature_compTime_pos`: the bent metric has positive
-  scalar curvature at `(y, u)` for interior `y` when the ambient scalar curvature at `(y, r u)`
-  is at least `R₀` and the tube estimates hold at `(y, r u)` inside the tube of radius `r₀`.
-* `TauCeti.IsGromovLawsonBendingCurve.hasPositiveScalarCurvature_compTime`: the bent metric has
-  positive scalar curvature for boundaryless `M` when the estimates hold at all visited radii.
-* `TauCeti.exists_hasPositiveScalarCurvature_compTime`: a reparametrisation `φ` of the cylinder,
-  which is the reflection `φ u = φ 0 - u` for `u ≤ 0` with `φ 0 < r₀`, and constant equal to some
-  `0 < ρ < r₀` for large `u`, such that for boundaryless `M` the bent metric of every `G` satisfying
-  the estimates on `[ρ, r₀)` has positive scalar curvature.
+* {forward}`TauCeti.IsGromovLawsonBendingCurve.scalarCurvature_compTime_pos`: the bent metric has
+  positive scalar curvature at $`(y, u)` for interior $`y` when the ambient scalar curvature at
+  $`(y, r(u))` is at least $`R_0` and the tube estimates hold at $`(y, r(u))` inside the tube of
+  radius $`r_0`.
+* {forward}`TauCeti.IsGromovLawsonBendingCurve.hasPositiveScalarCurvature_compTime`: the bent metric
+  has positive scalar curvature for boundaryless $`M` when the estimates hold at all visited radii.
+* {forward}`TauCeti.exists_hasPositiveScalarCurvature_compTime`: a reparametrisation $`\varphi` of
+  the cylinder, which is the reflection $`\varphi u = \varphi 0 - u` for $`u \le 0` with
+  $`\varphi 0 < r_0`, and constant equal to some $`0 < \rho < r_0` for large $`u`, such that for
+  boundaryless $`M` the bent metric of every $`G` satisfying the estimates on $`[\rho, r_0)` has
+  positive scalar curvature.
 
 ## References
 
 * M. Gromov, H. B. Lawson, *The classification of simply connected manifolds of positive scalar
   curvature*, Ann. of Math. 111 (1980), 423–434, proof of Theorem A.
-* J. Rosenberg, S. Stolz, *Metrics of positive scalar curvature and connections with surgery*,
+* J. Rosenberg, S. Stolz, _Metrics of positive scalar curvature and connections with surgery_,
   Surveys on surgery theory, Vol. 2, Ann. of Math. Stud. 149 (2001), 353–386, Section 3.
 -/
 
@@ -94,14 +105,15 @@ namespace IsGromovLawsonBendingCurve
 
 variable {r h θ : ℝ → ℝ}
 
-/-- **Bending under the tube estimates, pointwise.** Let `G` be a metric on `M × ℝ` which is the
-cylinder metric `g τ + dτ²` at every point, and let `(r, h)` be a unit speed bending curve in
-codimension `q` for the lower bound `R₀` and error constant `C + R₀`. Take `y` interior to
-`M` and `s = r u`. Suppose the scalar curvature of `G` at `(y, s)` is at least `R₀` and that,
-if `s < r₀`, the tube estimates `(q - 1) (q - 2) / s² - C / s - C ≤ Scal(g s)(y)` and
-`tr (A⁻¹ A') ≤ 2 (q - 1) / s + C` hold, where `A` is the Gram matrix of `g s` at `y` in a basis `b`
-and `A'` its derivative in `s`. Then the bent metric `du² + g (r u)` has positive scalar curvature
-at `(y, u)`. -/
+/-- *Bending under the tube estimates, pointwise.* Let {lean}`G` be a metric on
+$`M \times \mathbb{R}` which is the cylinder metric $`g(\tau) + d\tau^2` at every point, and let
+$`(r, h)` be a unit speed bending curve in codimension {lean}`q` for the lower bound {lean}`R₀` and
+error constant $`C + R_0`. Take {lean}`y` interior to {lean}`M` and $`s = r(u)`. Suppose the scalar
+curvature of {lean}`G` at $`(y, s)` is at least {lean}`R₀` and that, if $`s < r_0`, the tube
+estimates $`(q - 1)(q - 2) / s^2 - C / s - C \le \operatorname{Scal}(g(s))(y)` and
+$`tr(A^{-1}(A')) \le 2 (q - 1) / s + C` hold, where $`A` is the Gram matrix of $`g(s)` at {lean}`y`
+in a basis {lean}`b` and $`A'` its derivative in $`s`. Then the bent metric $`du^2 + g(r(u))` has
+positive scalar curvature at $`(y, u)`. -/
 theorem scalarCurvature_compTime_pos (hγ : IsGromovLawsonBendingCurve q R₀ (C + R₀) r₀ r h θ 1)
     (hG : ∀ p : M × ℝ, G.inner p = (g p.2).cylinder.inner p) (b : Module.Basis ι ℝ E)
     {y : M} (hy : I.IsInteriorPoint y) (u : ℝ) (hR : R₀ ≤ G.scalarCurvature (y, r u))
@@ -145,15 +157,16 @@ theorem scalarCurvature_compTime_pos (hγ : IsGromovLawsonBendingCurve q R₀ (C
     simp only [sin_zero] at h₁ ⊢
     linarith
 
-/-- **Bending under the tube estimates.** Let `M` be boundaryless and `G` on `M × ℝ` be the cylinder
-metric `g τ + dτ²` at every point, and let `(r, h)` be a unit speed bending curve in codimension `q`
-for the lower bound `R₀` and the error constant `C + R₀`. Suppose that at every radius `s = r u`
-which the curve visits the scalar curvature of `G` is at least `R₀`, and, if `s < r₀`, the tube
-estimates `(q - 1) (q - 2) / s² - C / s - C ≤ Scal(g s)` and `tr (A⁻¹ A') ≤ 2 (q - 1) / s + C` hold,
-where `A` is a Gram matrix of `g s` and `A'` its derivative in `s`. Then the bent metric
-`du² + g (r u)` has positive scalar curvature.
+/-- *Bending under the tube estimates.* Let {lean}`M` be boundaryless and {lean}`G` on
+$`M \times \mathbb{R}` be the cylinder metric $`g(\tau) + d\tau^2` at every point, and let $`(r, h)`
+be a unit speed bending curve in codimension {lean}`q` for the lower bound {lean}`R₀` and the error
+constant $`C + R_0`. Suppose that at every radius $`s = r(u)` which the curve visits the scalar
+curvature of {lean}`G` is at least {lean}`R₀`, and, if $`s < r_0`, the tube estimates
+$`(q - 1)(q - 2) / s^2 - C / s - C \le \operatorname{Scal}(g(s))` and
+$`tr(A^{-1}(A')) \le 2 (q - 1) / s + C` hold, where $`A` is a Gram matrix of $`g(s)` and $`A'` its
+derivative in $`s`. Then the bent metric $`du^2 + g(r(u))` has positive scalar curvature.
 
-The estimates are only needed at the radii `r u`, which are bounded below by the radius of the
+The estimates are only needed at the radii $`r(u)`, which are bounded below by the radius of the
 final vertical part of the curve. -/
 theorem hasPositiveScalarCurvature_compTime [BoundarylessManifold I M]
     (hγ : IsGromovLawsonBendingCurve q R₀ (C + R₀) r₀ r h θ 1)
@@ -172,16 +185,18 @@ theorem hasPositiveScalarCurvature_compTime [BoundarylessManifold I M]
 
 end IsGromovLawsonBendingCurve
 
-/-- **The bent metric.** For every codimension `q ≥ 3`, lower bound `R₀ > 0`, error constant `C`
-and tube radius `r₀ > 0` there are a smooth `φ : ℝ → ℝ` and a radius `0 < ρ < r₀` with
-`ρ ≤ φ u` for all `u`, `φ u = φ 0 - u` for `u ≤ 0` with `φ 0 < r₀`, and `φ` constant equal to `ρ`
-on a half-line `[u₁, ∞)`, with the following property. Let `M` be boundaryless and let `G` be the
-cylinder metric `g τ + dτ²` on `M × ℝ`. Assume that `G` has scalar curvature at least `R₀` at every
-point `(y, s)` with `s ≥ ρ` and that the tube estimates
-`(q - 1) (q - 2) / s² - C / s - C ≤ Scal(g s)` and `tr (A⁻¹ A') ≤ 2 (q - 1) / s + C` hold for
-`ρ ≤ s < r₀`. Then the metric `g (φ u) + du²` has positive scalar curvature. So the bent metric is
-`G` reflected in the slice `τ = φ 0` for `u ≤ 0`, and it is the product of `g ρ` with the line for
-`u ≥ u₁`. -/
+/-- *The bent metric.* For every codimension $`q \ge 3`, lower bound $`R_0 > 0`, error constant
+{lean}`C` and tube radius $`r_0 > 0` there are a smooth $`\varphi : \mathbb{R} \to \mathbb{R}` and a
+radius $`0 < \rho < r_0` with $`\rho \le \varphi u` for all $`u`, $`\varphi u = \varphi 0 - u` for
+$`u \le 0` with $`\varphi 0 < r_0`, and $`\varphi` constant equal to $`\rho` on a half-line
+$`[u_1, \infty)`, with the following property. Let {lean}`M` be boundaryless and let $`G` be the
+cylinder metric $`g(\tau) + d\tau^2` on $`M \times \mathbb{R}`. Assume that $`G` has scalar
+curvature at least {lean}`R₀` at every point $`(y, s)` with $`s \ge \rho` and that the tube
+estimates $`(q - 1)(q - 2) / s^2 - C / s - C \le \operatorname{Scal}(g(s))` and
+$`tr(A^{-1}(A')) \le 2 (q - 1) / s + C` hold for $`\rho \le s < r_0`. Then the metric
+$`g(\varphi(u)) + du^2` has positive scalar curvature. So the bent metric is $`G` reflected in the
+slice $`\tau = \varphi 0` for $`u \le 0`, and it is the product of $`g \rho` with the line for
+$`u \ge u_1`. -/
 theorem exists_hasPositiveScalarCurvature_compTime [BoundarylessManifold I M]
     (hq : 3 ≤ q) (hR₀ : 0 < R₀) (C : ℝ) (hr₀ : 0 < r₀) :
     ∃ (φ : ℝ → ℝ) (hφ : ContDiff ℝ ∞ φ) (ρ : ℝ), 0 < ρ ∧ ρ < r₀ ∧ (∀ u, ρ ≤ φ u) ∧ φ 0 < r₀ ∧

@@ -13,54 +13,60 @@ import TauCeti.Geometry.Manifold.Riemannian.Geodesic.Smoothness
 import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.AlongCurve.Pullback
 import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvature.Metric
 import TauCeti.Geometry.Manifold.VectorBundle.Scalar
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tangential and normal Jacobi fields
 
-Along a geodesic `γ` the velocity field `γ'` is parallel and `R(γ', γ')γ' = 0`, so every field
-`(α + β t) γ'(t)` is a Jacobi field. These are the *tangential* Jacobi fields. Conversely, the
-component of an arbitrary Jacobi field `J` along the geodesic is affine in the parameter: from
-`D²J = -R(J, γ')γ'` and the skew-symmetry of `⟨R(J, γ')·, ·⟩` the function `⟨DJ, γ'⟩` is
-constant, hence
+Along a geodesic $`\gamma` the velocity field $`\gamma'` is parallel and
+$`R(\gamma', \gamma')\gamma' = 0`, so every field $`(\alpha + \beta t) \gamma'(t)` is a Jacobi
+field. These are the _tangential_ Jacobi fields. Conversely, the component of an arbitrary Jacobi
+field $`J` along the geodesic is affine in the parameter: from $`D^2J = -R(J, \gamma')\gamma'` and
+the skew-symmetry of $`\langle R(J, \gamma')\cdot, \cdot\rangle` the function
+$`\langle DJ, \gamma'\rangle` is constant, hence
 
-`⟨J(t), γ'(t)⟩ = ⟨J(a), γ'(a)⟩ + (t - a) ⟨DJ(a), γ'(a)⟩`
+$`\langle J(t), \gamma'(t)\rangle = \langle J(a), \gamma'(a)\rangle + (t - a) \langle DJ(a), \gamma'(a)\rangle`
 
-on every preconnected parameter set. Since a geodesic has constant speed, the orthogonal
-projection of `J` onto the line spanned by `γ'` is therefore a tangential Jacobi field, and the
-remaining component `J - proj J` is a Jacobi field orthogonal to `γ'`. This splits the Jacobi
-fields along a geodesic into tangential fields, which only reparametrize the geodesic, and normal
-fields, which carry its geometry.
+on every preconnected parameter set. Since a geodesic has constant speed, the orthogonal projection
+of $`J` onto the line spanned by $`\gamma'` is therefore a tangential Jacobi field, and the
+remaining component $`J - \operatorname{proj}(J)` is a Jacobi field orthogonal to $`\gamma'`. This
+splits the Jacobi fields along a geodesic into tangential fields, which only reparametrize the
+geodesic, and normal fields, which carry its geometry.
 
-For a constant geodesic the velocity vanishes, every tangential field is zero and the splitting
-is trivial; the statements below need no nonconstancy hypothesis. A Jacobi field is normal
-everywhere exactly when it and its covariant derivative are orthogonal to `γ'` at one parameter.
+For a constant geodesic the velocity vanishes, every tangential field is zero and the splitting is
+trivial; the statements below need no nonconstancy hypothesis. A Jacobi field is normal everywhere
+exactly when it and its covariant derivative are orthogonal to $`\gamma'` at one parameter.
 
 ## Main results
 
-* `TauCeti.Manifold.IsGeodesicCurveOn.isJacobiFieldOn_affine_smul_curveVelocityWithin`: the fields
-  `(α + β t) γ'(t)` are Jacobi fields.
-* `TauCeti.Manifold.IsJacobiFieldOn.inner_alongCurveWithin_curveVelocityWithin_eq`: `⟨DJ, γ'⟩` is
-  constant along the geodesic.
-* `TauCeti.Manifold.IsJacobiFieldOn.inner_curveVelocityWithin_eq`: `⟨J, γ'⟩` is affine in the
-  parameter.
-* `TauCeti.Manifold.IsJacobiFieldOn.forall_inner_curveVelocityWithin_eq_zero_iff`: a Jacobi field is
-  normal everywhere if and only if `J` and `DJ` are normal at one parameter.
-* `TauCeti.Manifold.IsJacobiFieldOn.starProjection_singleton_eq`: the orthogonal projection of a
-  Jacobi field onto the velocity line is `(α + β t) γ'(t)` with explicit coefficients.
-* `TauCeti.Manifold.IsGeodesicCurveOn.alongCurveWithin_starProjection_singleton` and
-  `TauCeti.Manifold.IsGeodesicCurveOn.alongCurveWithin_sub_starProjection_singleton`: covariant
-  differentiation preserves the tangential and normal splitting.
-* `TauCeti.Manifold.IsJacobiFieldOn.isJacobiFieldOn_starProjection_singleton` and
-  `TauCeti.Manifold.IsJacobiFieldOn.isJacobiFieldOn_sub_starProjection_singleton`: the tangential
-  and normal components of a Jacobi field are Jacobi fields.
-* `TauCeti.Manifold.IsJacobiFieldOn.exists_eq_affine_smul_add`: every Jacobi field is a tangential
-  Jacobi field `(α + β t) γ'(t)` plus a Jacobi field orthogonal to `γ'`.
+* {forward}`TauCeti.Manifold.IsGeodesicCurveOn.isJacobiFieldOn_affine_smul_curveVelocityWithin`: the
+  fields $`(\alpha + \beta t) \gamma'(t)` are Jacobi fields.
+* {forward}`TauCeti.Manifold.IsJacobiFieldOn.inner_alongCurveWithin_curveVelocityWithin_eq`:
+  $`\langle DJ, \gamma'\rangle` is constant along the geodesic.
+* {forward}`TauCeti.Manifold.IsJacobiFieldOn.inner_curveVelocityWithin_eq`:
+  $`\langle J, \gamma'\rangle` is affine in the parameter.
+* {forward}`TauCeti.Manifold.IsJacobiFieldOn.forall_inner_curveVelocityWithin_eq_zero_iff`: a Jacobi
+  field is normal everywhere if and only if $`J` and $`DJ` are normal at one parameter.
+* {forward}`TauCeti.Manifold.IsJacobiFieldOn.starProjection_singleton_eq`: the orthogonal projection
+  of a Jacobi field onto the velocity line is $`(\alpha + \beta t) \gamma'(t)` with explicit
+  coefficients.
+* {forward}`TauCeti.Manifold.IsGeodesicCurveOn.alongCurveWithin_starProjection_singleton` and
+  {forward}`TauCeti.Manifold.IsGeodesicCurveOn.alongCurveWithin_sub_starProjection_singleton`:
+  covariant differentiation preserves the tangential and normal splitting.
+* {forward}`TauCeti.Manifold.IsJacobiFieldOn.isJacobiFieldOn_starProjection_singleton` and
+  {forward}`TauCeti.Manifold.IsJacobiFieldOn.isJacobiFieldOn_sub_starProjection_singleton`: the
+  tangential and normal components of a Jacobi field are Jacobi fields.
+* {forward}`TauCeti.Manifold.IsJacobiFieldOn.exists_eq_affine_smul_add`: every Jacobi field is a
+  tangential Jacobi field $`(\alpha + \beta t) \gamma'(t)` plus a Jacobi field orthogonal to
+  $`\gamma'`.
 
 ## References
 
-* J. M. Lee, *Introduction to Riemannian Manifolds*, 2nd ed., Springer GTM 176 (2018),
+* J. M. Lee, _Introduction to Riemannian Manifolds_, 2nd ed., Springer GTM 176 (2018),
   Chapter 10 (tangential and normal Jacobi fields, Proposition 10.7 and Corollary 10.8).
-* M. P. do Carmo, *Riemannian Geometry*, Birkhäuser, 1992, Chapter 5, Proposition 3.6.
+* M. P. do Carmo, _Riemannian Geometry_, Birkhäuser, 1992, Chapter 5, Proposition 3.6.
 -/
 
 public section
@@ -81,8 +87,8 @@ variable
   [IsContMDiffRiemannianBundle I ∞ E (fun x : M ↦ TangentSpace I x)]
   {γ : ℝ → M} {J : ∀ t, TangentSpace I (γ t)} {s : Set ℝ} {a t : ℝ}
 
-/-- **Tangential Jacobi fields.** Along a geodesic, the velocity scaled by an affine function
-`α + β t` of the parameter is a Jacobi field. -/
+/-- *Tangential Jacobi fields.* Along a geodesic, the velocity scaled by an affine function
+$`\alpha + \beta t` of the parameter is a Jacobi field. -/
 theorem IsGeodesicCurveOn.isJacobiFieldOn_affine_smul_curveVelocityWithin
     (h : IsGeodesicCurveOn I γ s) (α β : ℝ) :
     IsJacobiFieldOn I γ (fun r ↦ (α + β * r) • curveVelocityWithin I γ s r) s := by
@@ -109,8 +115,8 @@ theorem IsGeodesicCurveOn.isJacobiFieldOn_affine_smul_curveVelocityWithin
       alongCurveWithin_const_smul, ← accelerationWithin_def, h.accelerationWithin_eq_zero r hr]
     simp [curvatureTensor_self]
 
-/-- The derivative of `⟨DJ, γ'⟩` vanishes: `D²J = -R(J, γ')γ'` is orthogonal to `γ'` and `γ'` is
-parallel. -/
+/-- The derivative of $`\langle DJ, \gamma'\rangle` vanishes: $`D^2J = -R(J, \gamma')\gamma'` is
+orthogonal to $`\gamma'` and $`\gamma'` is parallel. -/
 private theorem IsJacobiFieldOn.hasDerivWithinAt_inner_alongCurveWithin_curveVelocityWithin
     (hJ : IsJacobiFieldOn I γ J s) (ht : t ∈ s) :
     HasDerivWithinAt (fun r ↦ inner ℝ (alongCurveWithin (leviCivitaConnection I M) γ J s r)
@@ -127,7 +133,8 @@ private theorem IsJacobiFieldOn.hasDerivWithinAt_inner_alongCurveWithin_curveVel
     hm.inner_curvatureTensor_self_eq_zero (γ t) (J t) (curveVelocityWithin I γ s t)
       (curveVelocityWithin I γ s t), neg_zero, add_zero]
 
-/-- The derivative of `⟨J, γ'⟩` is `⟨DJ, γ'⟩`, since `γ'` is parallel. -/
+/-- The derivative of $`\langle J, \gamma'\rangle` is $`\langle DJ, \gamma'\rangle`, since
+$`\gamma'` is parallel. -/
 private theorem IsJacobiFieldOn.hasDerivWithinAt_inner_curveVelocityWithin
     (hJ : IsJacobiFieldOn I γ J s) (ht : t ∈ s) :
     HasDerivWithinAt (fun r ↦ inner ℝ (J r) (curveVelocityWithin I γ s r))
@@ -152,8 +159,9 @@ theorem IsJacobiFieldOn.inner_alongCurveWithin_curveVelocityWithin_eq
   exact (IsPreconnected.eq_of_hasDerivWithinAt_zero hs
     (fun r hr ↦ hJ.hasDerivWithinAt_inner_alongCurveWithin_curveVelocityWithin hr) hb ha).symm
 
-/-- **The tangential component of a Jacobi field is affine.** On a preconnected parameter set,
-`⟨J(t), γ'(t)⟩ = ⟨J(a), γ'(a)⟩ + (t - a) ⟨DJ(a), γ'(a)⟩`. -/
+/-- *The tangential component of a Jacobi field is affine.* On a preconnected parameter set,
+$`\langle J(t), \gamma'(t)\rangle = \langle J(a), \gamma'(a)\rangle + (t - a) \langle DJ(a), \gamma'(a)\rangle`.
+-/
 theorem IsJacobiFieldOn.inner_curveVelocityWithin_eq
     (hJ : IsJacobiFieldOn I γ J s) (hs : IsPreconnected s) (ha : a ∈ s) (ht : t ∈ s) :
     inner ℝ (J t) (curveVelocityWithin I γ s t) =
@@ -173,7 +181,7 @@ theorem IsJacobiFieldOn.inner_curveVelocityWithin_eq
   simp only [sub_self, zero_mul, sub_zero] at h
   linarith
 
-/-- **Normal Jacobi fields.** A Jacobi field on a preconnected parameter set is orthogonal to the
+/-- *Normal Jacobi fields.* A Jacobi field on a preconnected parameter set is orthogonal to the
 velocity of its geodesic everywhere if and only if the field and its covariant derivative are
 orthogonal to the velocity at one parameter. -/
 theorem IsJacobiFieldOn.forall_inner_curveVelocityWithin_eq_zero_iff
@@ -190,7 +198,8 @@ theorem IsJacobiFieldOn.forall_inner_curveVelocityWithin_eq_zero_iff
 
 /-- The orthogonal projection of a Jacobi field onto the line spanned by the velocity is the
 tangential field with the affine coefficient
-`(⟨J(a), γ'(a)⟩ + (t - a) ⟨DJ(a), γ'(a)⟩) / ‖γ'(a)‖²`, on a preconnected parameter set. -/
+$`(\langle J(a), \gamma'(a)\rangle + (t - a) \langle DJ(a), \gamma'(a)\rangle) / \|\gamma'(a)\|^2`,
+on a preconnected parameter set. -/
 theorem IsJacobiFieldOn.starProjection_singleton_eq
     (hJ : IsJacobiFieldOn I γ J s) (hs : IsPreconnected s) (ha : a ∈ s) (ht : t ∈ s) :
     (ℝ ∙ curveVelocityWithin I γ s t).starProjection (J t) =
@@ -275,7 +284,7 @@ theorem IsJacobiFieldOn.isJacobiFieldOn_starProjection_singleton
 
 /-- The normal component of a Jacobi field, the field minus its orthogonal projection onto the
 line spanned by the velocity, is a Jacobi field on a preconnected parameter set. It is orthogonal
-to the velocity by `Submodule.sub_starProjection_mem_orthogonal`. -/
+to the velocity by {name}`Submodule.sub_starProjection_mem_orthogonal`. -/
 theorem IsJacobiFieldOn.isJacobiFieldOn_sub_starProjection_singleton
     (hJ : IsJacobiFieldOn I γ J s) (hs : IsPreconnected s) :
     IsJacobiFieldOn I γ
@@ -325,8 +334,9 @@ theorem IsGeodesicCurveOn.inner_sub_starProjection_singleton_eq_zero
   exact ⟨Submodule.starProjection_inner_eq_zero _ _ (Submodule.mem_span_singleton_self _),
     Submodule.starProjection_inner_eq_zero _ _ (Submodule.mem_span_singleton_self _)⟩
 
-/-- **Splitting of Jacobi fields.** On a preconnected parameter set, every Jacobi field is the sum
-of a tangential Jacobi field `(α + β t) γ'(t)` and a Jacobi field orthogonal to the velocity. -/
+/-- *Splitting of Jacobi fields.* On a preconnected parameter set, every Jacobi field is the sum of
+a tangential Jacobi field $`(\alpha + \beta t) \gamma'(t)` and a Jacobi field orthogonal to the
+velocity. -/
 theorem IsJacobiFieldOn.exists_eq_affine_smul_add
     (hJ : IsJacobiFieldOn I γ J s) (hs : IsPreconnected s) :
     ∃ α β : ℝ, ∃ N : ∀ t, TangentSpace I (γ t), IsJacobiFieldOn I γ N s ∧

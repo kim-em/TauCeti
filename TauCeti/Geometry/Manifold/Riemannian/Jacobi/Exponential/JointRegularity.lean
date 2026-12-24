@@ -15,6 +15,8 @@ import TauCeti.Geometry.Manifold.VectorBundle.Riemannian.Basic
 import TauCeti.Geometry.Manifold.ContMDiff.MFDeriv
 import TauCeti.Geometry.Manifold.VectorField.Regularity
 
+set_option doc.verso true
+
 /-!
 # Joint smoothness of the exponential Jacobi families
 
@@ -25,7 +27,7 @@ exponential pullback metric.
 
 ## References
 
-* J. Morgan and G. Tian, *Ricci Flow and the Poincaré Conjecture*, Lemma 5.7.
+* J. Morgan and G. Tian, _Ricci Flow and the Poincaré Conjecture_, Lemma 5.7.
 * [lean-eval-submissions](https://github.com/frenzymath/lean-eval-submissions).
 * [PoincareConjecture](https://github.com/frenzymath/PoincareConjecture).
 -/
@@ -64,7 +66,7 @@ private abbrev radialJacobiField (w : V) (y : ℝ × V) : TangentSpace I (radial
 variable (h : IsNormalDomain I M p U) (b : OrthonormalBasis ι ℝ (TangentSpace I p))
 
 /-- The position operator is jointly smooth on any set of parameters whose times lie in
-`[l, r]` and whose rays give valid normal segments on that interval. -/
+$`[l, r]` and whose rays give valid normal segments on that interval. -/
 theorem contDiffOn_radialJacobiPositionFamily {l r : ℝ} (h0 : 0 ∈ Icc l r)
     {W : Set (ℝ × V)} (ht : ∀ z ∈ W, z.1 ∈ Icc l r)
     (hseg : ∀ z ∈ W, ∀ s ∈ Icc l r, s • z.2 ∈ U) :

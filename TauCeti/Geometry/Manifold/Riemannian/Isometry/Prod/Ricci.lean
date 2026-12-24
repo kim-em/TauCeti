@@ -8,20 +8,22 @@ module
 public import TauCeti.Geometry.Manifold.Riemannian.Isometry.Curvature
 public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvature.Prod
 
+set_option doc.verso true
+
 /-!
 # Isometries preserve product factors with distinct Ricci constants
 
-If the factor Ricci tensors at a point and its image are scalar multiples of the metrics
-with the same distinct constants, an isometry preserves the inner product on each tangent
-factor at that point. In particular, this applies to products of Einstein metrics.
-Consequently its differential preserves the horizontal and vertical tangent subspaces.
-This is the infinitesimal step in identifying the full isometry groups of product geometries
-such as the hyperbolic plane crossed with a line: the Ricci constants are respectively `-1` and `0`.
+If the factor Ricci tensors at a point and its image are scalar multiples of the metrics with the
+same distinct constants, an isometry preserves the inner product on each tangent factor at that
+point. In particular, this applies to products of Einstein metrics. Consequently its differential
+preserves the horizontal and vertical tangent subspaces. This is the infinitesimal step in
+identifying the full isometry groups of product geometries such as the hyperbolic plane crossed with
+a line: the Ricci constants are respectively $`-1` and $`0`.
 
 The argument combines the product Ricci formula with metric and Ricci invariance under
 isometries. No connectedness, completeness, compactness, or absence of boundary is needed.
 
-Reference: J. M. Lee, *Introduction to Riemannian Manifolds*, second edition, Chapter 7
+Reference: J. M. Lee, _Introduction to Riemannian Manifolds_, second edition, Chapter 7
 (Ricci curvature and Riemannian products).
 -/
 

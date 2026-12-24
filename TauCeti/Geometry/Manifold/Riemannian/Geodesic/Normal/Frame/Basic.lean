@@ -10,6 +10,9 @@ public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.GramSch
 public import Mathlib.Geometry.Manifold.VectorBundle.LocalFrame
 import TauCeti.Geometry.Manifold.VectorBundle.Section.Extension
 import TauCeti.Geometry.Manifold.IsManifold.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Orthonormal geodesic frames
@@ -21,18 +24,19 @@ the orthonormalized fields parallel there as well.
 
 These frames allow tensor and curvature calculations in an orthonormal frame whose connection
 coefficients vanish at the point of calculation. They are orthonormal throughout the normal
-neighbourhood; they need not be coordinate fields or be parallel away from its centre. Extended
-from a neighbourhood of the centre, they become globally smooth vector fields with the same
-properties near the centre (`exists_contMDiff_geodesicFrame`), to which the connection API on
-global sections applies.
+neighbourhood; they need not be coordinate fields or be parallel away from its centre. Extended from
+a neighbourhood of the centre, they become globally smooth vector fields with the same properties
+near the centre
+({forward (full := TauCeti.Manifold.exists_contMDiff_geodesicFrame)}`exists_contMDiff_geodesicFrame`),
+to which the connection API on global sections applies.
 
-`OrthonormalBasis.normalFrameExpansion` reconstructs an initial tangent vector at another point
-from its orthonormal components in the frame; on the normal neighbourhood this preserves
+{forward}`OrthonormalBasis.normalFrameExpansion` reconstructs an initial tangent vector at another
+point from its orthonormal components in the frame; on the normal neighbourhood this preserves
 components and inner products, and it is the identity at the centre.
 
 ## References
 
-* J. M. Lee, *Introduction to Riemannian Manifolds*, second edition, Chapter 5
+* J. M. Lee, _Introduction to Riemannian Manifolds_, second edition, Chapter 5
   (normal coordinates and geodesic frames).
 -/
 
@@ -51,8 +55,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {ι : Type*} [Fintype ι] [LinearOrder ι] [LocallyFiniteOrderBot ι]
   {p : M} {U : Set (TangentSpace I p)}
 
-/-- The orthonormalization of normal coordinate fields based on an orthonormal basis at `p`.
-On a normal neighbourhood these are smooth orthonormal frame sections, parallel at `p`.
+/-- The orthonormalization of normal coordinate fields based on an orthonormal basis at {lean}`p`.
+On a normal neighbourhood these are smooth orthonormal frame sections, parallel at {lean}`p`.
 Outside that neighbourhood they carry the junk values of the normal coordinate fields. -/
 def normalOrthonormalFrame (I : ModelWithCorners ℝ E H) (M : Type*)
     [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
@@ -194,11 +198,11 @@ end IsNormalDomain
 variable [I.Boundaryless] [T2Space M]
 
 omit [LinearOrder ι] [LocallyFiniteOrderBot ι] in
-/-- **Geodesic frames.** Every orthonormal basis `b` of the tangent space at `p` extends to smooth
-vector fields `eᵢ` on `M` which form an orthonormal basis of the tangent space at every point
-near `p`, have vanishing Levi-Civita covariant derivative at `p`, and equal `b` at `p`. They are
-the normal orthonormal frame of a normal ball at `p`, extended from a neighbourhood of `p` to
-global smooth sections. -/
+/-- *Geodesic frames.* Every orthonormal basis {lean}`b` of the tangent space at {lean}`p` extends
+to smooth vector fields $`e_i` on {lean}`M` which form an orthonormal basis of the tangent space at
+every point near {lean}`p`, have vanishing Levi-Civita covariant derivative at {lean}`p`, and equal
+{lean}`b` at {lean}`p`. They are the normal orthonormal frame of a normal ball at {lean}`p`,
+extended from a neighbourhood of {lean}`p` to global smooth sections. -/
 theorem exists_contMDiff_geodesicFrame (b : OrthonormalBasis ι ℝ (TangentSpace I p)) :
     ∃ e : ι → Π q : M, TangentSpace I q, (∀ i, CMDiff ∞ (T% (e i))) ∧
       (∀ᶠ q in 𝓝 p, ∃ b' : OrthonormalBasis ι ℝ (TangentSpace I q), ∀ i, b' i = e i q) ∧

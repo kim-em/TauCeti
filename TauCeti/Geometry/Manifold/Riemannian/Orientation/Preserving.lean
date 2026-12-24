@@ -8,24 +8,31 @@ module
 public import TauCeti.Geometry.Manifold.Orientation.Preserving
 public import TauCeti.Geometry.Manifold.Riemannian.VolumeForm
 public import Mathlib.Analysis.InnerProductSpace.TwoDim
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Orientation-preserving maps into an oriented vector space
 
-Let `M` be an oriented Riemannian manifold and `F` an oriented real inner product space of the
-same dimension, with its constant orientation. If `f : M → F` preserves orientations at `x`,
-its derivative `mvfderiv I f x` sends a family of tangent vectors at `x` on which the Riemannian
-volume form is positive to a family on which the volume form of `F` is positive, and conversely
-(`TauCeti.Manifold.Orientation.IsOrientationPreservingAt.volumeForm_mvfderiv_comp_pos_iff`).
+Let $`M` be an oriented Riemannian manifold and $`F` an oriented real inner product space of the
+same dimension, with its constant orientation. If $`f : M \to F` preserves orientations at $`x`, its
+derivative $`\operatorname{mvfderiv}(I, f, x)` sends a family of tangent vectors at $`x` on which
+the Riemannian volume form is positive to a family on which the volume form of $`F` is positive, and
+conversely
+({forward}`TauCeti.Manifold.Orientation.IsOrientationPreservingAt.volumeForm_mvfderiv_comp_pos_iff`).
 
 On an oriented Riemannian surface the volume form of a pair of tangent vectors is the area form of
-the oriented tangent plane (`TauCeti.Manifold.Orientation.riemannianVolumeForm_eq_areaForm`).
+the oriented tangent plane
+({forward}`TauCeti.Manifold.Orientation.riemannianVolumeForm_eq_areaForm`).
 
-For an oriented Riemannian surface and a map `φ` into `ℂ` with its constant standard orientation
-`Complex.orientation`, the volume form of `ℂ` is the area form `(w, z) ↦ Im (conj w * z)`.
-If `φ` preserves orientations at `x`, a pair of tangent vectors has positive area form exactly
-when its image `(w, z)` under `mvfderiv I φ x` satisfies `0 < Im (conj w * z)`
-(`TauCeti.Manifold.Orientation.IsOrientationPreservingAt.im_conj_mvfderiv_mul_pos_iff`).
+For an oriented Riemannian surface and a map $`\varphi` into $`\mathbb{C}` with its constant
+standard orientation {name}`Complex.orientation`, the volume form of $`\mathbb{C}` is the area form
+$`(w, z) \mapsto \operatorname{Im}(\operatorname{conj}(w) \cdot z)`. If $`\varphi` preserves
+orientations at $`x`, a pair of tangent vectors has positive area form exactly when its image
+$`(w, z)` under $`\operatorname{mvfderiv}(I, \varphi, x)` satisfies
+$`0 < \operatorname{Im}(\operatorname{conj}(w) \cdot z)`
+({forward}`TauCeti.Manifold.Orientation.IsOrientationPreservingAt.im_conj_mvfderiv_mul_pos_iff`).
 -/
 
 public section
@@ -41,9 +48,10 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I 1 M] [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
 
-/-- If `f` maps an oriented Riemannian manifold into `F` with its constant orientation `oF`
-and preserves orientations at `x`, then `oF.volumeForm (mvfderiv I f x ∘ v)` is positive exactly
-when the Riemannian volume form is positive on the family of tangent vectors `v`. -/
+/-- If {lean}`f` maps an oriented Riemannian manifold into {lean}`F` with its constant orientation
+{lean}`oF` and preserves orientations at {lean}`x`, then {lean}`oF.volumeForm (mvfderiv I f x ∘ v)`
+is positive exactly when the Riemannian volume form is positive on the family of tangent vectors
+{lean}`v`. -/
 theorem IsOrientationPreservingAt.volumeForm_mvfderiv_comp_pos_iff {n : ℕ} {F : Type*}
     [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F]
     [Fact (Module.finrank ℝ F = n)] {o : Manifold.Orientation I M (Fin n)}
@@ -63,8 +71,8 @@ theorem IsOrientationPreservingAt.volumeForm_mvfderiv_comp_pos_iff {n : ℕ} {F 
     simp [e', mvfderiv, ← he]
   rw [riemannianVolumeForm_apply, hv, ← hmap', _root_.Orientation.volumeForm_map_comp_pos_iff]
 
-/-- On an oriented Riemannian surface, the volume form evaluated on a pair `![v₀, v₁]` is the
-area form `ω(v₀, v₁)` of the oriented tangent plane. -/
+/-- On an oriented Riemannian surface, the volume form evaluated on a pair {lean}`![v₀, v₁]` is the
+area form $`\omega(v_0, v_1)` of the oriented tangent plane. -/
 theorem riemannianVolumeForm_eq_areaForm (o : Manifold.Orientation I M (Fin 2)) {x : M}
     (v₀ v₁ : TangentSpace I x) :
     riemannianVolumeForm o x ![v₀, v₁] =
@@ -72,10 +80,10 @@ theorem riemannianVolumeForm_eq_areaForm (o : Manifold.Orientation I M (Fin 2)) 
   let := o.fact_finrank_tangentSpace x
   rw [riemannianVolumeForm_apply, (o.orientationAt x).areaForm_to_volumeForm]
 
-/-- If `φ` maps an oriented Riemannian surface into `ℂ` with its constant standard orientation
-`Complex.orientation` and preserves orientations at `x`, then
-`0 < Im (conj (mvfderiv I φ x X) * mvfderiv I φ x Y)` exactly when the area form is positive on
-the pair of tangent vectors `(X, Y)`. -/
+/-- If {lean}`φ` maps an oriented Riemannian surface into $`\mathbb{C}` with its constant standard
+orientation {name}`Complex.orientation` and preserves orientations at {lean}`x`, then
+$`0 < \operatorname{Im}(\operatorname{conj}(\operatorname{mvfderiv}(I, \varphi, x, X)) \cdot \operatorname{mvfderiv}(I, \varphi, x, Y))`
+exactly when the area form is positive on the pair of tangent vectors $`(X, Y)`. -/
 theorem IsOrientationPreservingAt.im_conj_mvfderiv_mul_pos_iff
     {o : Manifold.Orientation I M (Fin 2)}
     {hn : Fintype.card (Fin 2) = Module.finrank ℝ ℂ} {φ : M → ℂ} {x : M}

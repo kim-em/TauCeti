@@ -9,25 +9,27 @@ public import TauCeti.Geometry.Manifold.Riemannian.Nil.Curvature
 import TauCeti.Analysis.Calculus.FDeriv.ConstantDirection
 import Mathlib.Topology.Connected.TotallyDisconnected
 
+set_option doc.verso true
+
 /-!
 # Central fibres of isometries of Nil
 
-Every Riemannian isometry of Nil carries each entire central fibre onto a central
-fibre. Its action along these fibres has one global sign: increasing `z` by `t`
-increases the image's `z` coordinate by `ε * t`, where `ε = ±1` is independent of
-the point and the fibre. Consequently the horizontal coordinates depend only on
-the horizontal coordinates of the input. These are the global constraints needed
-to descend an arbitrary Nil isometry to its Euclidean base.
+Every Riemannian isometry of Nil carries each entire central fibre onto a central fibre. Its action
+along these fibres has one global sign: increasing $`z` by $`t` increases the image's $`z`
+coordinate by $`\varepsilon \cdot t`, where $`\varepsilon = \pm1` is independent of the point and
+the fibre. Consequently the horizontal coordinates depend only on the horizontal coordinates of the
+input. These are the global constraints needed to descend an arbitrary Nil isometry to its Euclidean
+base.
 
 The central Ricci eigenspace determines the central differential up to sign.
 Continuity and connectedness make that sign constant; equality of derivatives
 then determines the restriction to every central line.
 
 The coordinate calculation follows the height argument in
-`TauCeti.Geometry.Manifold.Riemannian.Sol.Height`, using Mathlib's constancy theorem
-for continuous maps from connected spaces into discrete subsets.
+{module -checked}`TauCeti.Geometry.Manifold.Riemannian.Sol.Height`, using Mathlib's constancy
+theorem for continuous maps from connected spaces into discrete subsets.
 
-Reference: P. Scott, *The geometries of 3-manifolds*, Bull. London Math. Soc. 15
+Reference: P. Scott, _The geometries of 3-manifolds_, Bull. London Math. Soc. 15
 (1983), 401–487, Section 4 (Nil and its isometry group).
 -/
 
@@ -81,7 +83,7 @@ theorem exists_mfderiv_central_eq (Φ : Isom J Nil) :
     (Prod.ext (central_derivative Φ (toProd p)).2.1 (hconst (toProd p)))
 
 /-- Every Nil isometry acts affinely along all central fibres, with one common
-sign `ε = ±1`. Its horizontal coordinates are constant along each fibre. -/
+sign $`\varepsilon = \pm1`. Its horizontal coordinates are constant along each fibre. -/
 theorem exists_central_eq (Φ : Isom J Nil) :
     ∃ ε : ℝ, (ε = 1 ∨ ε = -1) ∧ ∀ (p : Nil) (t : ℝ),
       Φ (mk p.x p.y (p.z + t)) = mk (Φ p).x (Φ p).y ((Φ p).z + ε * t) := by

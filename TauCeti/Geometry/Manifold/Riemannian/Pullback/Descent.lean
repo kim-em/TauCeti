@@ -9,58 +9,65 @@ public import TauCeti.Geometry.Manifold.Instances.Quotient
 public import TauCeti.Geometry.Manifold.Riemannian.Isometry.Pullback
 public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvature.Metric
 import TauCeti.Geometry.Manifold.Riemannian.Isometry.Curvature
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Descending Riemannian metrics along local diffeomorphisms
 
-Let `f : M → N` be a surjective local diffeomorphism and `g` a Riemannian metric on `M`. If the
-inner product of `g` is compatible with `f`, in the sense that tangent vectors at points of one
-fibre with the same images under the differential of `f` have the same inner products, then `g`
-descends to a Riemannian metric `g.descend` on `N`: at `f x` it is `g` at `x` read through the
-inverse of the differential of `f` at `x`. It is the unique metric on `N` whose pullback along
-`f` is `g` (`Bundle.ContMDiffRiemannianMetric.pullback_eq_iff_eq_descend`), so `f` is a local
-Riemannian isometry from `g` to `g.descend`. Near each point the descended metric is the pullback
-of `g` along a local inverse of `f`, which makes it as regular as `g` when `f` is one degree more
-regular. Since curvature is natural under local isometries, the descended metric has the scalar
-curvature of `g`: `Scal(g.descend) (f x) = Scal(g) x`. Metric descent preserves and reflects the
-constant-curvature-tensor condition for any curvature parameter.
+Let $`f : M \to N` be a surjective local diffeomorphism and $`g` a Riemannian metric on $`M`. If the
+inner product of $`g` is compatible with $`f`, in the sense that tangent vectors at points of one
+fibre with the same images under the differential of $`f` have the same inner products, then $`g`
+descends to a Riemannian metric {forward}`Bundle.ContMDiffRiemannianMetric.descend` of $`g` on $`N`:
+at $`f(x)` it is $`g` at $`x` read through the inverse of the differential of $`f` at $`x`. It is
+the unique metric on $`N` whose pullback along $`f` is $`g`
+({forward}`Bundle.ContMDiffRiemannianMetric.pullback_eq_iff_eq_descend`), so $`f` is a local
+Riemannian isometry from $`g` to {forward}`Bundle.ContMDiffRiemannianMetric.descend` of $`g`. Near
+each point the descended metric is the pullback of $`g` along a local inverse of $`f`, which makes
+it as regular as $`g` when $`f` is one degree more regular. Since curvature is natural under local
+isometries, the descended metric has the scalar curvature of $`g`:
+$`\operatorname{Scal}(\operatorname{descend}(g))(f(x)) = \operatorname{Scal}(g)(x)`. Metric descent
+preserves and reflects the constant-curvature-tensor condition for any curvature parameter.
 
-The main example is the orbit projection of a free, properly discontinuous smooth action of a
-group `G` on `M` by isometries of `g`: then `g` descends to the orbit space `M / G`
-(`Bundle.ContMDiffRiemannianMetric.quotient`). Examples are the round metric on real projective
-spaces and lens spaces, product metrics on Dold manifolds `(Sᵃ × ℂPᵇ) / C₂`, and the metric
-`dt² + g` on the mapping torus of an isometry of `g`.
+The main example is the orbit projection of a free, properly discontinuous smooth action of a group
+$`G` on $`M` by isometries of $`g`: then $`g` descends to the orbit space $`M / G`
+({forward}`Bundle.ContMDiffRiemannianMetric.quotient`). Examples are the round metric on real
+projective spaces and lens spaces, product metrics on Dold manifolds
+$`(S^a \times \mathbb{C}P^b) / C_2`, and the metric $`dt^2 + g` on the mapping torus of an isometry
+of $`g`.
 
 ## Main definitions and results
 
-* `Bundle.ContMDiffRiemannianMetric.descend`: the metric descended along a surjective local
+* {forward}`Bundle.ContMDiffRiemannianMetric.descend`: the metric descended along a surjective local
   diffeomorphism.
-* `Bundle.ContMDiffRiemannianMetric.descend_inner_mfderiv`: the descended metric at `f x`, applied
-  to the images of two tangent vectors at `x`, is their inner product for `g`.
-* `Bundle.ContMDiffRiemannianMetric.pullback_eq_iff_eq_descend`: the descended metric is the
-  unique metric on `N` whose pullback along `f` is `g`.
-* `Bundle.ContMDiffRiemannianMetric.isLocalRiemannianIsometry_descend`: `f` is a local Riemannian
-  isometry from `g` to the descended metric.
-* `Bundle.ContMDiffRiemannianMetric.scalarCurvature_descend`: the descended metric has the scalar
-  curvature of `g`.
-* `Bundle.ContMDiffRiemannianMetric.isConstantCurvatureTensor_descend_iff`: the descended and
-  source metrics have constant-curvature tensor with the same parameter.
-* `Bundle.ContMDiffRiemannianMetric.inner_eq_of_quotientMk_eq`: a metric invariant under a free,
-  properly discontinuous group action is compatible with the orbit projection.
-* `Bundle.ContMDiffRiemannianMetric.quotient`: a metric invariant under a free, properly
+* {forward}`Bundle.ContMDiffRiemannianMetric.descend_inner_mfderiv`: the descended metric at
+  $`f(x)`, applied to the images of two tangent vectors at $`x`, is their inner product for $`g`.
+* {forward}`Bundle.ContMDiffRiemannianMetric.pullback_eq_iff_eq_descend`: the descended metric is
+  the unique metric on $`N` whose pullback along $`f` is $`g`.
+* {forward}`Bundle.ContMDiffRiemannianMetric.isLocalRiemannianIsometry_descend`: $`f` is a local
+  Riemannian isometry from $`g` to the descended metric.
+* {forward}`Bundle.ContMDiffRiemannianMetric.scalarCurvature_descend`: the descended metric has the
+  scalar curvature of $`g`.
+* {forward}`Bundle.ContMDiffRiemannianMetric.isConstantCurvatureTensor_descend_iff`: the descended
+  and source metrics have constant-curvature tensor with the same parameter.
+* {forward}`Bundle.ContMDiffRiemannianMetric.inner_eq_of_quotientMk_eq`: a metric invariant under a
+  free, properly discontinuous group action is compatible with the orbit projection.
+* {forward}`Bundle.ContMDiffRiemannianMetric.quotient`: a metric invariant under a free, properly
   discontinuous smooth group action descends to the orbit space.
-* `Bundle.ContMDiffRiemannianMetric.isLocalRiemannianIsometry_quotient`: the orbit projection is a
-  local Riemannian isometry onto the orbit space with this metric.
-* `Bundle.ContMDiffRiemannianMetric.pullback_eq_iff_eq_quotient`: the metric on the orbit space is
-  the unique metric whose pullback along the orbit projection is the invariant metric.
-* `Bundle.ContMDiffRiemannianMetric.scalarCurvature_quotient`: the metric on the orbit space has the
-  scalar curvature of the invariant metric.
-* `Bundle.ContMDiffRiemannianMetric.isConstantCurvatureTensor_quotient_iff`: the quotient metric
-  has constant-curvature tensor with a given parameter exactly when the invariant metric does.
+* {forward}`Bundle.ContMDiffRiemannianMetric.isLocalRiemannianIsometry_quotient`: the orbit
+  projection is a local Riemannian isometry onto the orbit space with this metric.
+* {forward}`Bundle.ContMDiffRiemannianMetric.pullback_eq_iff_eq_quotient`: the metric on the orbit
+  space is the unique metric whose pullback along the orbit projection is the invariant metric.
+* {forward}`Bundle.ContMDiffRiemannianMetric.scalarCurvature_quotient`: the metric on the orbit
+  space has the scalar curvature of the invariant metric.
+* {forward}`Bundle.ContMDiffRiemannianMetric.isConstantCurvatureTensor_quotient_iff`: the quotient
+  metric has constant-curvature tensor with a given parameter exactly when the invariant metric
+  does.
 
 ## References
 
-* J. M. Lee, *Introduction to Riemannian Manifolds*, 2nd ed., Springer GTM 176 (2018),
+* J. M. Lee, _Introduction to Riemannian Manifolds_, 2nd ed., Springer GTM 176 (2018),
   Chapter 2 (Riemannian coverings and quotients by isometric group actions) and Proposition 7.6
   (naturality of curvature).
 -/
@@ -96,11 +103,11 @@ include hf in
 private theorem isInvertible_mfderiv (x : M) : (mfderiv I J f x).IsInvertible :=
   hf.isInvertible_mfderiv (by simp) x
 
-/-- The Riemannian metric on `N` obtained by descending a metric `g` on `M` along a surjective
-local diffeomorphism `f : M → N`, when tangent vectors at points of one fibre with the same images
-under the differential of `f` have the same inner products. At `y = f x` it is `g` at `x`,
-evaluated on the preimages of tangent vectors under the differential of `f` at `x`; the
-hypothesis makes this independent of the choice of `x`. -/
+/-- The Riemannian metric on {lean}`N` obtained by descending a metric {lean}`g` on {lean}`M` along
+a surjective local diffeomorphism $`f : M \to N`, when tangent vectors at points of one fibre with
+the same images under the differential of {lean}`f` have the same inner products. At $`y = f(x)` it
+is {lean}`g` at $`x`, evaluated on the preimages of tangent vectors under the differential of
+{lean}`f` at $`x`; the hypothesis makes this independent of the choice of $`x`. -/
 def descend : ContMDiffRiemannianMetric J n F (fun y : N ↦ TangentSpace J y) where
   inner y :=
     (ContinuousLinearMap.precomp ℝ (mfderiv I J f (surjInv hsurj y)).inverse).comp
@@ -143,16 +150,16 @@ def descend : ContMDiffRiemannianMetric J n F (fun y : N ↦ TangentSpace J y) w
       ((hinv.self_apply_inverse v).trans (hds v).symm)
       ((hinv.self_apply_inverse w).trans (hds w).symm)
 
-/-- The descended metric at `y = f x`, applied to the images under the differential of `f` at `x`
-of two tangent vectors at `x`, is their inner product for `g`. -/
+/-- The descended metric at {lean}`y = f x`, applied to the images under the differential of
+{lean}`f` at {lean}`x` of two tangent vectors at {lean}`x`, is their inner product for {lean}`g`. -/
 theorem descend_inner_mfderiv_of_eq {x : M} {y : N} (h : f x = y) (v w : TangentSpace I x) :
     (g.descend hf hsurj hg).inner y (mfderiv I J f x v) (mfderiv I J f x w) = g.inner x v w := by
   have hinv := isInvertible_mfderiv hf (surjInv hsurj y)
   exact hg _ _ _ _ _ _ ((surjInv_eq hsurj y).trans h.symm) (hinv.self_apply_inverse _)
     (hinv.self_apply_inverse _)
 
-/-- The descended metric at `f x`, applied to the images under the differential of `f` at `x`
-of two tangent vectors at `x`, is their inner product for `g`. -/
+/-- The descended metric at {lean}`f x`, applied to the images under the differential of {lean}`f`
+at {lean}`x` of two tangent vectors at {lean}`x`, is their inner product for {lean}`g`. -/
 @[simp]
 theorem descend_inner_mfderiv (x : M) (v w : TangentSpace I x) :
     (g.descend hf hsurj hg).inner (f x) (mfderiv I J f x v) (mfderiv I J f x w) =
@@ -161,7 +168,7 @@ theorem descend_inner_mfderiv (x : M) (v w : TangentSpace I x) :
 
 variable [FiniteDimensional ℝ E]
 
-/-- Pulling the descended metric back along `f` recovers `g`. -/
+/-- Pulling the descended metric back along {lean}`f` recovers {lean}`g`. -/
 @[simp]
 theorem pullback_descend (hf' : ContMDiff I J (n + 1) f)
     (hinj : ∀ x, Injective (mfderiv I J f x)) :
@@ -169,7 +176,8 @@ theorem pullback_descend (hf' : ContMDiff I J (n + 1) f)
   ext x v w
   rw [pullback_inner, descend_inner_mfderiv]
 
-/-- The descended metric is the unique metric on `N` whose pullback along `f` is `g`. -/
+/-- The descended metric is the unique metric on {lean}`N` whose pullback along {lean}`f` is
+{lean}`g`. -/
 theorem pullback_eq_iff_eq_descend
     (h : ContMDiffRiemannianMetric J n F (fun y : N ↦ TangentSpace J y))
     (hf' : ContMDiff I J (n + 1) f) (hinj : ∀ x, Injective (mfderiv I J f x)) :
@@ -193,8 +201,8 @@ variable [IsManifold I ∞ M] [IsManifold J ∞ N]
     mfderiv I J f x v = mfderiv I J f x' v' → mfderiv I J f x w = mfderiv I J f x' w' →
     g.inner x v w = g.inner x' v' w')
 
-/-- With `g` installed on `M` and the descended metric on `N`, the map `f` is a local Riemannian
-isometry. -/
+/-- With {lean}`g` installed on {lean}`M` and the descended metric on {lean}`N`, the map {lean}`f`
+is a local Riemannian isometry. -/
 theorem isLocalRiemannianIsometry_descend :
     letI : RiemannianBundle (fun x : M ↦ TangentSpace I x) := ⟨g.toRiemannianMetric⟩
     letI : RiemannianBundle (fun y : N ↦ TangentSpace J y) :=
@@ -207,8 +215,8 @@ theorem isLocalRiemannianIsometry_descend :
     isInvertible_mfderiv := isInvertible_mfderiv hf
     inner_mfderiv := g.descend_inner_mfderiv hf hsurj hg }
 
-/-- **Scalar curvature of a descended metric.** The descended metric has the scalar curvature of
-`g`: its scalar curvature at `f x` is the scalar curvature of `g` at `x`. -/
+/-- *Scalar curvature of a descended metric.* The descended metric has the scalar curvature of
+{lean}`g`: its scalar curvature at {lean}`f x` is the scalar curvature of {lean}`g` at {lean}`x`. -/
 @[simp]
 theorem scalarCurvature_descend [FiniteDimensional ℝ E] [FiniteDimensional ℝ F] [T2Space M]
     [T2Space N] (x : M) :
@@ -239,10 +247,10 @@ variable {G : Type*} [Group G] [MulAction G M]
   [ProperlyDiscontinuousSMul G M] [ContinuousConstSMul G M]
   [IsCancelSMul G M] [T2Space M] [LocallyCompactSpace M]
 
-/-- A metric preserved by every element of `G` is compatible with the orbit projection of a free,
-properly discontinuous `C^1` action: tangent vectors at points of one orbit with the same
+/-- A metric preserved by every element of {lean}`G` is compatible with the orbit projection of a
+free, properly discontinuous $`C^1` action: tangent vectors at points of one orbit with the same
 images in the orbit space have the same inner products. This is the compatibility hypothesis of
-`Bundle.ContMDiffRiemannianMetric.descend` for the orbit projection, for a metric of any
+{name}`Bundle.ContMDiffRiemannianMetric.descend` for the orbit projection, for a metric of any
 regularity. -/
 theorem inner_eq_of_quotientMk_eq [ContMDiffConstSMul I 1 G M] [IsManifold I 1 M]
     (g : ContMDiffRiemannianMetric I n E (fun x : M ↦ TangentSpace I x))
@@ -274,15 +282,15 @@ variable [ContMDiffConstSMul I ∞ G M] [IsManifold I ∞ M]
   (hg : ∀ (a : G) (x : M) (v w : TangentSpace I x),
     g.inner (a • x) (mfderiv I I (a • ·) x v) (mfderiv I I (a • ·) x w) = g.inner x v w)
 
-/-- The metric on the orbit space of a free, properly discontinuous smooth action of `G` by
-isometries of `g`, descended from `g` along the orbit projection. -/
+/-- The metric on the orbit space of a free, properly discontinuous smooth action of {lean}`G` by
+isometries of {lean}`g`, descended from {lean}`g` along the orbit projection. -/
 def quotient :
     ContMDiffRiemannianMetric I ∞ E (fun x : MulAction.orbitRel.Quotient G M ↦ TangentSpace I x) :=
   g.descend (TauCeti.isLocalDiffeomorph_quotientMk (n := ∞)) Quotient.mk_surjective
     (g.inner_eq_of_quotientMk_eq hg)
 
-/-- The metric on the orbit space at the orbit of `x`, applied to the images of two tangent
-vectors at `x`, is their inner product for `g`. -/
+/-- The metric on the orbit space at the orbit of {lean}`x`, applied to the images of two tangent
+vectors at {lean}`x`, is their inner product for {lean}`g`. -/
 @[simp]
 theorem quotient_inner_mfderiv (x : M) (v w : TangentSpace I x) :
     (g.quotient hg).inner (Quotient.mk _ x)
@@ -291,8 +299,8 @@ theorem quotient_inner_mfderiv (x : M) (v w : TangentSpace I x) :
       g.inner x v w :=
   g.descend_inner_mfderiv _ _ _ x v w
 
-/-- With `g` installed on `M` and the metric on the orbit space descended from it, the orbit
-projection is a local Riemannian isometry. -/
+/-- With {lean}`g` installed on {lean}`M` and the metric on the orbit space descended from it, the
+orbit projection is a local Riemannian isometry. -/
 theorem isLocalRiemannianIsometry_quotient :
     letI : RiemannianBundle (fun x : M ↦ TangentSpace I x) := ⟨g.toRiemannianMetric⟩
     letI : RiemannianBundle (fun x : MulAction.orbitRel.Quotient G M ↦ TangentSpace I x) :=
@@ -302,7 +310,7 @@ theorem isLocalRiemannianIsometry_quotient :
 
 variable [FiniteDimensional ℝ E]
 
-/-- Pulling the metric on the orbit space back along the orbit projection recovers `g`. -/
+/-- Pulling the metric on the orbit space back along the orbit projection recovers {lean}`g`. -/
 @[simp]
 theorem pullback_quotient (hq : ContMDiff I I (∞ + 1) (Quotient.mk (MulAction.orbitRel G M)))
     (hinj : ∀ x, Injective (mfderiv I I (Quotient.mk (MulAction.orbitRel G M)) x)) :
@@ -310,7 +318,7 @@ theorem pullback_quotient (hq : ContMDiff I I (∞ + 1) (Quotient.mk (MulAction.
   g.pullback_descend _ _ _ hq hinj
 
 /-- The metric on the orbit space is the unique metric on the orbit space whose pullback along
-the orbit projection is `g`. -/
+the orbit projection is {lean}`g`. -/
 theorem pullback_eq_iff_eq_quotient
     (h : ContMDiffRiemannianMetric I ∞ E
       (fun x : MulAction.orbitRel.Quotient G M ↦ TangentSpace I x))
@@ -319,15 +327,15 @@ theorem pullback_eq_iff_eq_quotient
     h.pullback (Quotient.mk _) hq hinj = g ↔ h = g.quotient hg :=
   g.pullback_eq_iff_eq_descend _ _ _ h hq hinj
 
-/-- The metric on the orbit space has the scalar curvature of `g`: at the orbit of `x` it is the
-scalar curvature of `g` at `x`. -/
+/-- The metric on the orbit space has the scalar curvature of {lean}`g`: at the orbit of {lean}`x`
+it is the scalar curvature of {lean}`g` at {lean}`x`. -/
 @[simp]
 theorem scalarCurvature_quotient (x : M) :
     (g.quotient hg).scalarCurvature (Quotient.mk _ x) = g.scalarCurvature x :=
   g.scalarCurvature_descend _ _ _ x
 
 /-- A metric invariant under a free, properly discontinuous smooth action has constant-curvature
-tensor `κ` exactly when its quotient metric does. -/
+tensor {lean}`κ` exactly when its quotient metric does. -/
 theorem isConstantCurvatureTensor_quotient_iff (κ : ℝ) :
     (g.quotient hg).IsConstantCurvatureTensor κ ↔ g.IsConstantCurvatureTensor κ :=
   g.isConstantCurvatureTensor_descend_iff _ _ _ κ

@@ -9,6 +9,8 @@ public import TauCeti.Geometry.Manifold.Riemannian.Geodesic.Completeness
 public import TauCeti.Geometry.Manifold.Flow.Complete
 public import TauCeti.Geometry.Manifold.Riemannian.Laplacian
 
+set_option doc.verso true
+
 /-!
 # Completeness of parallel gradients
 

@@ -11,6 +11,8 @@ import TauCeti.Geometry.Manifold.Riemannian.Isometry.BallVolume
 import TauCeti.Geometry.Manifold.Riemannian.WithMetric.Distance
 import TauCeti.Geometry.Manifold.Riemannian.WithMetric.Isometry
 
+set_option doc.verso true
+
 /-!
 # Volume of balls contained in open Riemannian submanifolds
 

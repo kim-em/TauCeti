@@ -10,6 +10,8 @@ public import TauCeti.Geometry.Manifold.Instances.Icc
 import TauCeti.Geometry.Manifold.Instances.Icc.CollaredSmoothTransition
 import TauCeti.Geometry.Manifold.Riemannian.PiecewisePath
 
+set_option doc.verso true
+
 /-!
 # Smooth geodesic polygons
 
@@ -20,7 +22,7 @@ the vertices.
 
 ## References
 
-* J. Morgan and G. Tian, *Ricci Flow and the Poincaré Conjecture*, §19.7.
+* J. Morgan and G. Tian, _Ricci Flow and the Poincaré Conjecture_, §19.7.
 * [lean-eval-submissions](https://github.com/frenzymath/lean-eval-submissions)
 * [PoincareConjecture](https://github.com/frenzymath/PoincareConjecture)
 -/
@@ -49,7 +51,7 @@ private def smoothGeodesicSide (k : ℤ) (t : ℝ) : M :=
   geodesicSegmentUnitPath hr ⟨(v k, v (k + 1)), hv k⟩
     (collaredSmoothTransitionUnit (t - k))
 
-/-- The smooth polygon through vertices `v k` at integer times, obtained by
+/-- The smooth polygon through vertices {lean}`fun k : ℤ => v k` at integer times, obtained by
 following the short geodesic on each unit interval and stopping near its endpoints. -/
 def smoothGeodesicPolygon (t : ℝ) : M :=
   smoothGeodesicSide hr hv ⌊t⌋ t
@@ -75,7 +77,7 @@ private theorem smoothGeodesicPolygon_eqOn_side (k : ℤ) :
   · rw [h, Int.cast_add, Int.cast_one]
     norm_num
 
-/-- On the closed interval from `k` to `k+1`, the polygon follows the collared
+/-- On the closed interval from {lean}`k` to $`k+1`, the polygon follows the collared
 parametrization of the short geodesic between the two vertices. -/
 theorem smoothGeodesicPolygon_apply_of_mem_Icc {k : ℤ} {t : ℝ}
     (ht : t ∈ Icc (k : ℝ) (k + 1)) :
@@ -175,7 +177,8 @@ theorem pathELength_smoothGeodesicPolygon_side (k : ℤ) :
     (hσ.differentiable (by simp)).differentiableOn hγ', h₀, h₁]
   exact (hr (v k)).pathELength_riemannianExp_smul_riemannianLog_of_mem_ball subset_rfl hy
 
-/-- The length from `0` to `n` is the sum of the `n` chord lengths `edist (v i) (v (i + 1))`. -/
+/-- The length from $`0` to {lean}`n` is the sum of the {lean}`n` chord lengths
+$`\operatorname{edist}(v(i), v(i + 1))`. -/
 theorem pathELength_smoothGeodesicPolygon (n : ℕ) :
     pathELength I (smoothGeodesicPolygon hr hv) 0 n =
       ∑ i : Fin n, edist (v i.val) (v ((i.val : ℤ) + 1)) := by

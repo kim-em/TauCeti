@@ -22,81 +22,91 @@ import TauCeti.Geometry.Manifold.VectorBundle.Section.CompactSupport.ChartTopolo
 import TauCeti.Geometry.Manifold.VectorBundle.Section.SobolevWaveFrontSet.SingularSupport
 import TauCeti.Topology.FiberBundle.Separation
 import TauCeti.Topology.VectorBundle.Section
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# `L²` forms as distributions, and their smoothness
+# $`L^2` forms as distributions, and their smoothness
 
-Let `M` be a Riemannian manifold without boundary, modelled on `ℝⁿ`, with a continuous metric. An
-`L²` `k`-form `u` acts on the test forms, the compactly supported smooth `k`-forms
-(`TauCeti.BundleTest` of the bundle of `k`-forms, read as forms by
-`TauCeti.BundleTest.toCompactlySupportedForms`), through the metric:
+Let $`M` be a Riemannian manifold without boundary, modelled on $`\mathbb{R}^n`, with a continuous
+metric. An $`L^2` $`k`-form $`u` acts on the test forms, the compactly supported smooth $`k`-forms
+({name}`TauCeti.BundleTest` of the bundle of $`k`-forms, read as forms by
+{name}`TauCeti.BundleTest.toCompactlySupportedForms`), through the metric:
 
-`β ↦ ⟪u, β⟫ = ∫ ⟨u x, β x⟩ d(vol_g)` (`TauCeti.L2Form.testPairing`).
+$`\beta \mapsto \langle\!\langle u, \beta \rangle\!\rangle = \int \langle u(x), \beta(x) \rangle \, d(\operatorname{vol}_g)`
+({forward}`TauCeti.L2Form.testPairing`).
 
 This is a continuous functional for the test topology, so the local regularity theory of
-distributional sections applies to `L²` forms; this file relates it to the forms themselves. It is
-the input of the elliptic regularity of the Hodge Laplacian on `L²` forms in
-`TauCeti.Geometry.Manifold.Riemannian.L2Form.Laplacian.Regularity`.
+distributional sections applies to $`L^2` forms; this file relates it to the forms themselves. It is
+the input of the elliptic regularity of the Hodge Laplacian on $`L^2` forms in
+{module -checked}`TauCeti.Geometry.Manifold.Riemannian.L2Form.Laplacian.Regularity`.
 
-In a smooth chart `c` in which volume has density `w` with respect to a reference measure `ν`,
-the pairing with a test form extended through `c` and a frame `t` is
-`∫_{c.target} w(y) ⟪u(c⁻¹ y), t⁻¹ φ(y)⟫ dν(y)` (`TauCeti.L2Form.testPairing_chartTestCLM`).
-Its components along a basis `(bᵢ)` of the model fibre are the regular distributions of the locally
-integrable functions `y ↦ w(y) ⟪u(c⁻¹ y), t⁻¹ bᵢ⟫`. Taking the chart pushforward as `ν` gives
-weight one, so the chartwise continuity criterion applies directly. In the preferred chart the
-density with respect to Lebesgue measure is continuous. Each component is then square integrable
-near every point of the target, so `testPairing u` is `H⁰` near every point
-(`TauCeti.L2Form.isLocallySobolevAt_zero_testPairing`).
+In a smooth chart $`c` in which volume has density $`w` with respect to a reference measure $`\nu`,
+the pairing with a test form extended through $`c` and a frame $`t` is
+$`\int w(y) \langle\!\langle u(c^{-1} y), t^{-1} \varphi(y) \rangle\!\rangle \, d\nu(y)` over the
+chart target ({forward}`TauCeti.L2Form.testPairing_chartTestCLM`). Its components along a basis
+$`(b_i)` of the model fibre are the regular distributions of the locally integrable functions
+$`y \mapsto w(y) \langle\!\langle u(c^{-1} y), t^{-1} b_i \rangle\!\rangle`. Taking the chart
+pushforward as $`\nu` gives weight one, so the chartwise continuity criterion applies directly. In
+the preferred chart the density with respect to Lebesgue measure is continuous. Each component is
+then square integrable near every point of the target, so {forward}`TauCeti.L2Form.testPairing` of
+$`u` is $`H^0` near every point ({forward}`TauCeti.L2Form.isLocallySobolevAt_zero_testPairing`).
 
-For the remaining smoothness results, assume the Riemannian metric is smooth.
-An `L²` form whose functional `testPairing u` is smooth near `x` agrees almost everywhere near `x`
-with a smooth form
-(`TauCeti.L2Form.exists_contMDiffOn_ae_eq_of_notMem_singularSupport_testPairing`): where the
-components above are smooth, so are the coordinates of `u` in the frame, obtained by
-inverting the weighted Gram matrix `w(y) ⟪t⁻¹ bᵢ, t⁻¹ bⱼ⟫` of the frame, which is smooth and
-invertible. Local smooth representatives glue to a global one
-(`TauCeti.exists_contMDiff_ae_eq_of_locally`), so an `L²` form whose functional has empty singular
-support is a smooth form
-(`TauCeti.L2Form.exists_smoothForm_ae_eq_of_singularSupport_testPairing_eq_empty`). Conversely,
-where `u` agrees almost everywhere with a smooth form, these components are smooth, so
-`testPairing u` is smooth there (`TauCeti.L2Form.notMem_singularSupport_testPairing_of_ae_eq`,
-`TauCeti.L2Form.singularSupport_testPairing_eq_empty_iff`). The compact range criterion in
-`TauCeti.Geometry.Manifold.Riemannian.L2Form.Basic` holds more generally on compact `C¹`
+For the remaining smoothness results, assume the Riemannian metric is smooth. An $`L^2` form whose
+functional {forward}`TauCeti.L2Form.testPairing` of $`u` is smooth near $`x` agrees almost
+everywhere near $`x` with a smooth form
+({forward}`TauCeti.L2Form.exists_contMDiffOn_ae_eq_of_notMem_singularSupport_testPairing`): where
+the components above are smooth, so are the coordinates of $`u` in the frame, obtained by inverting
+the weighted Gram matrix $`w(y) \langle\!\langle t^{-1} b_i, t^{-1} b_j \rangle\!\rangle` of the
+frame, which is smooth and invertible. Local smooth representatives glue to a global one
+({name}`TauCeti.exists_contMDiff_ae_eq_of_locally`), so an $`L^2` form whose functional has empty
+singular support is a smooth form
+({forward}`TauCeti.L2Form.exists_smoothForm_ae_eq_of_singularSupport_testPairing_eq_empty`).
+Conversely, where $`u` agrees almost everywhere with a smooth form, these components are smooth, so
+{forward}`TauCeti.L2Form.testPairing` of $`u` is smooth there
+({forward}`TauCeti.L2Form.notMem_singularSupport_testPairing_of_ae_eq`,
+{forward}`TauCeti.L2Form.singularSupport_testPairing_eq_empty_iff`). The compact range criterion in
+{module}`TauCeti.Geometry.Manifold.Riemannian.L2Form.Basic` holds more generally on compact $`C^1`
 manifolds with continuous Riemannian metrics and arbitrary finite-dimensional models with corners.
 
 ## Main definitions
 
-* `TauCeti.L2Form.testPairing`: the functional `β ↦ ⟪u, β⟫` on test forms of an `L²` form `u`.
+* {forward}`TauCeti.L2Form.testPairing`: the functional
+  $`\beta \mapsto \langle\!\langle u, \beta \rangle\!\rangle` on test forms of an $`L^2` form $`u`.
 
 ## Main results
 
-* `TauCeti.L2Form.testPairing_apply`, `TauCeti.L2Form.testPairing_eq_inner`: its values.
-* `TauCeti.L2Form.testPairing_add`, `TauCeti.L2Form.testPairing_zero`,
-  `TauCeti.L2Form.testPairing_smul`: it is linear in the form.
-* `TauCeti.L2Form.testPairing_injective`: an `L²` form is determined by its pairing with test
-  forms.
-* `TauCeti.L2Form.testPairing_chartTestCLM` gives the values on tests extended through a chart.
-* `TauCeti.L2Form.chartComponent_testPairing` identifies each chart component with the regular
-  distribution of the corresponding weighted pairing. Both chart formulas allow any reference
-  measure with respect to which the volume has an a.e. measurable, a.e. nonnegative density.
-* `TauCeti.L2Form.locallyIntegrableOn_chartComponent_testPairing` gives local integrability of this
-  weighted pairing for a linear frame and a chart on a `C¹` manifold with corners.
-* `TauCeti.L2Form.isLocallySobolevAt_zero_testPairing`: the pairing with an `L²` form is `H⁰` near
-  every point.
-* `TauCeti.L2Form.exists_contMDiffOn_ae_eq_of_notMem_singularSupport_testPairing`,
-  `TauCeti.L2Form.exists_smoothForm_ae_eq_of_singularSupport_testPairing_eq_empty`: an `L²` form
-  whose pairing with test forms is smooth near a point, or everywhere, agrees almost everywhere
-  with a smooth form there.
-* `TauCeti.L2Form.notMem_singularSupport_testPairing_of_ae_eq`,
-  `TauCeti.L2Form.singularSupport_testPairing_eq_empty_iff`: conversely, the pairing with an `L²`
-  form that agrees almost everywhere with a smooth form near a point, or everywhere, is smooth
-  there.
+* {forward}`TauCeti.L2Form.testPairing_apply`, {forward}`TauCeti.L2Form.testPairing_eq_inner`: its
+  values.
+* {forward}`TauCeti.L2Form.testPairing_add`, {forward}`TauCeti.L2Form.testPairing_zero`,
+  {forward}`TauCeti.L2Form.testPairing_smul`: it is linear in the form.
+* {forward}`TauCeti.L2Form.testPairing_injective`: an $`L^2` form is determined by its pairing with
+  test forms.
+* {forward}`TauCeti.L2Form.testPairing_chartTestCLM` gives the values on tests extended through a
+  chart.
+* {forward}`TauCeti.L2Form.chartComponent_testPairing` identifies each chart component with the
+  regular distribution of the corresponding weighted pairing. Both chart formulas allow any
+  reference measure with respect to which the volume has an a.e. measurable, a.e. nonnegative
+  density.
+* {forward}`TauCeti.L2Form.locallyIntegrableOn_chartComponent_testPairing` gives local integrability
+  of this weighted pairing for a linear frame and a chart on a $`C^1` manifold with corners.
+* {forward}`TauCeti.L2Form.isLocallySobolevAt_zero_testPairing`: the pairing with an $`L^2` form is
+  $`H^0` near every point.
+* {forward}`TauCeti.L2Form.exists_contMDiffOn_ae_eq_of_notMem_singularSupport_testPairing`,
+  {forward}`TauCeti.L2Form.exists_smoothForm_ae_eq_of_singularSupport_testPairing_eq_empty`: an
+  $`L^2` form whose pairing with test forms is smooth near a point, or everywhere, agrees almost
+  everywhere with a smooth form there.
+* {forward}`TauCeti.L2Form.notMem_singularSupport_testPairing_of_ae_eq`,
+  {forward}`TauCeti.L2Form.singularSupport_testPairing_eq_empty_iff`: conversely, the pairing with
+  an $`L^2` form that agrees almost everywhere with a smooth form near a point, or everywhere, is
+  smooth there.
 
 ## References
 
-* F. W. Warner, *Foundations of Differentiable Manifolds and Lie Groups*, Graduate Texts in
+* F. W. Warner, _Foundations of Differentiable Manifolds and Lie Groups_, Graduate Texts in
   Mathematics 94, Springer (1983), §§6.5–6.8 (elliptic regularity and the Hodge theorem).
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators I*, second edition,
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators I_, second edition,
   Springer, 1990, §§2.2 and 6.3 (the singular support and distributions on manifolds).
 -/
 
@@ -126,7 +136,8 @@ variable {t : Trivialization (E [⋀^Fin k]→L[ℝ] ℝ)
   [t.IsLinear ℝ] {c : OpenPartialHomeomorph M H} {w : H → ℝ}
 
 variable (t c) in
-/-- The frame `t` at `c⁻¹ y`, read in the fibre of `k`-forms carrying the Gram metric. -/
+/-- The frame {lean}`t` at $`c^{-1} y`, read in the fibre of {lean}`k`-forms carrying the Gram
+metric. -/
 private def chartFrame (y : H) :
     (E [⋀^Fin k]→L[ℝ] ℝ) →L[ℝ]
       WithFiberMetric (formMetric I M k) (c.symm y) :=
@@ -140,10 +151,11 @@ private theorem chartFrame_apply (y : H) (v : E [⋀^Fin k]→L[ℝ] ℝ) :
   rfl
 
 variable (t c w) in
-/-- The Gram form of the frame `t` at `c⁻¹ y` against the basis `Module.finBasis` of the model
-fibre, weighted by the chart density: `p ↦ (w(y) ⟪t⁻¹ p, t⁻¹ bᵢ⟫)ᵢ`. The chart readings of the
-pairing with `u` along the basis are its value at the coordinates of `u (c⁻¹ y)`
-(`chartPairing_eq_chartGram`). -/
+/-- The Gram form of the frame {lean}`t` at $`c^{-1} y` against the basis {name}`Module.finBasis` of
+the model fibre, weighted by the chart density:
+$`p \mapsto (w(y) \langle\!\langle t^{-1} p, t^{-1} b_i \rangle\!\rangle)_i`. The chart readings of
+the pairing with $`u` along the basis are its value at the coordinates of $`u(c^{-1} y)`
+({forward}`TauCeti.L2Form.chartPairing_eq_chartGram`). -/
 private def chartGram (y : H) :
     (E [⋀^Fin k]→L[ℝ] ℝ) →L[ℝ]
       (Fin (Module.finrank ℝ (E [⋀^Fin k]→L[ℝ] ℝ)) → ℝ) :=
@@ -198,13 +210,14 @@ variable {t : Trivialization (E [⋀^Fin k]→L[ℝ] ℝ)
         (fun x : M ↦ TangentSpace I x [⋀^Fin k]→L[ℝ] Trivial M ℝ x))}
   [t.IsLinear ℝ] {c : OpenPartialHomeomorph M H} {w : H → ℝ}
 
-/-! ### Coordinates of an `L²` form in a chart -/
+/-! ### Coordinates of an $`L^2` form in a chart -/
 
 section Coordinates
 
 variable (t c w) in
-/-- The reading of the pairing with `u` in a chart `c` and a frame `t`, against the chart density
-`w`, along a vector `v` of the model fibre: `y ↦ w(y) ⟪u(c⁻¹ y), t⁻¹ v⟫`. -/
+/-- The reading of the pairing with {lean}`u` in a chart {lean}`c` and a frame {lean}`t`, against
+the chart density {lean}`w`, along a vector {lean}`v` of the model fibre:
+$`y \mapsto w(y) \langle\!\langle u(c^{-1} y), t^{-1} v \rangle\!\rangle`. -/
 private def chartPairing (v : E [⋀^Fin k]→L[ℝ] ℝ) (y : H) : ℝ :=
   w y * ⟪u (c.symm y), chartFrame t c y v⟫_ℝ
 
@@ -214,9 +227,9 @@ private theorem chartPairing_apply (v : E [⋀^Fin k]→L[ℝ] ℝ) (y : H) :
       (c.symm y) (t.symmL ℝ (c.symm y) v)⟫_ℝ := by
   rw [chartPairing, chartFrame_apply]
 
-/-- Where the frame is defined, the chart reading of the pairing with `u` along a basis
-vector is the corresponding entry of the weighted Gram form at the coordinates of `u (c⁻¹ y)` in
-the frame `t`. -/
+/-- Where the frame is defined, the chart reading of the pairing with {lean}`u` along a basis
+vector is the corresponding entry of the weighted Gram form at the coordinates of $`u(c^{-1} y)` in
+the frame {lean}`t`. -/
 private theorem chartPairing_eq_chartGram {y : H} (ht : c.symm y ∈ t.baseSet)
     (i : Fin (Module.finrank ℝ (E [⋀^Fin k]→L[ℝ] ℝ))) :
     chartPairing u t c w (Module.finBasis ℝ (E [⋀^Fin k]→L[ℝ] ℝ) i) y =
@@ -227,7 +240,7 @@ private theorem chartPairing_eq_chartGram {y : H} (ht : c.symm y ∈ t.baseSet)
     ContinuousLinearEquiv.apply_symm_apply]
 
 /-- At a point in the frame domain with nonzero weight, the inverse weighted Gram form
-recovers the coordinates of `u` from its pairings with the frame vectors. -/
+recovers the coordinates of {lean}`u` from its pairings with the frame vectors. -/
 private theorem apply_chart_symm_eq_chartFrame_inverse_chartGram {y : H}
     (ht : c.symm y ∈ t.baseSet)
     (hw : w y ≠ 0)
@@ -350,7 +363,7 @@ private theorem memLp_chartPairing
 
 include hct
 
-/-- The chart reading of the pairing with `u` is locally integrable on the chart target. -/
+/-- The chart reading of the pairing with {lean}`u` is locally integrable on the chart target. -/
 private theorem locallyIntegrableOn_chartPairing (v : E [⋀^Fin k]→L[ℝ] ℝ) :
     LocallyIntegrableOn (chartPairing u t c w v) c.target ν := by
   have := I.locallyCompactSpace
@@ -358,10 +371,11 @@ private theorem locallyIntegrableOn_chartPairing (v : E [⋀^Fin k]→L[ℝ] ℝ
     integrableOn_chartPairing u hμ hw hw0 hK hKt
       ((image_mono hKt).trans (c.symm_image_target_eq_source.le.trans hct)) v
 
-/-- The complex-valued integrand representing the component of `testPairing u` along `v` is
-locally integrable on the chart target with respect to the reference measure `ν`. This estimate
-only needs a `C¹` manifold with corners, a linear trivialization over the chart source and a
-homeomorphism of open sets. -/
+/-- The complex-valued integrand representing the component of
+{forward}`TauCeti.L2Form.testPairing` of {lean}`u` along {lean}`v` is locally integrable on the
+chart target with respect to the reference measure {lean}`ν`. This estimate only needs a $`C^1`
+manifold with corners, a linear trivialization over the chart source and a homeomorphism of open
+sets. -/
 theorem locallyIntegrableOn_chartComponent_testPairing
     (v : E [⋀^Fin k]→L[ℝ] ℝ) :
     LocallyIntegrableOn (fun y ↦
@@ -391,8 +405,8 @@ section LinearPairing
 
 variable (u : L2Form 𝓘(ℝ, CoordinateSpace n) M k)
 
-/-- The pairing `β ↦ ⟪u, β⟫` of an `L²` form with the bundle tests of the bundle of forms, as a
-linear functional. -/
+/-- The pairing $`\beta \mapsto \langle\!\langle u, \beta \rangle\!\rangle` of an $`L^2` form with
+the bundle tests of the bundle of forms, as a linear functional. -/
 private def testPairingₗ :
     BundleTest 𝓘(ℝ, CoordinateSpace n) (CoordinateSpace n [⋀^Fin k]→L[ℝ] ℝ)
         (fun x : M ↦ TangentSpace 𝓘(ℝ, CoordinateSpace n) x [⋀^Fin k]→L[ℝ] Trivial M ℝ x) →ₗ[ℝ]
@@ -403,16 +417,16 @@ private def testPairingₗ :
 variable (β : BundleTest 𝓘(ℝ, CoordinateSpace n) (CoordinateSpace n [⋀^Fin k]→L[ℝ] ℝ)
   (fun x : M ↦ TangentSpace 𝓘(ℝ, CoordinateSpace n) x [⋀^Fin k]→L[ℝ] Trivial M ℝ x))
 
-/-- The pairing of `u` with a test form `β` is the `L²` inner product of `u` with the class of
-`β`. -/
+/-- The pairing of {lean}`u` with a test form {lean}`β` is the $`L^2` inner product of {lean}`u`
+with the class of {lean}`β`. -/
 private theorem testPairingₗ_eq_inner :
     testPairingₗ u β = ⟪u, compactlySupportedForms.toL2Form 𝓘(ℝ, CoordinateSpace n) M k
       (BundleTest.toCompactlySupportedForms M k β)⟫_ℝ := by
   rw [testPairingₗ, LinearMap.comp_apply, LinearMap.comp_apply, ContinuousLinearMap.coe_coe,
     LinearEquiv.coe_toLinearMap, innerSL_apply_apply]
 
-/-- The pointwise inner product of `u` with the `L²` class of a test form `β` is a.e. the
-pointwise inner product of `u` with `β`. -/
+/-- The pointwise inner product of {lean}`u` with the $`L^2` class of a test form {lean}`β` is a.e.
+the pointwise inner product of {lean}`u` with {lean}`β`. -/
 private theorem inner_toL2Form_toCompactlySupportedForms_ae_eq :
     (fun x ↦ ⟪u x, compactlySupportedForms.toL2Form 𝓘(ℝ, CoordinateSpace n) M k
         (BundleTest.toCompactlySupportedForms M k β) x⟫_ℝ) =ᵐ[riemannianVolume
@@ -422,13 +436,14 @@ private theorem inner_toL2Form_toCompactlySupportedForms_ae_eq :
     (BundleTest.toCompactlySupportedForms M k β)] with x hx
   rw [hx, BundleTest.toCompactlySupportedForms_apply]
 
-/-- The pointwise inner product of `u` with a test form `β` is integrable. -/
+/-- The pointwise inner product of {lean}`u` with a test form {lean}`β` is integrable. -/
 private theorem integrable_inner_bundleTest :
     Integrable (fun x ↦ ⟪u x, WithFiberMetric.toWithFiberMetric _ x (β x)⟫_ℝ)
       (riemannianVolume 𝓘(ℝ, CoordinateSpace n) M) :=
   (LpSection.integrable_inner u _).congr (inner_toL2Form_toCompactlySupportedForms_ae_eq u β)
 
-/-- The pairing of `u` with a test form `β` is `∫ ⟨u x, β x⟩ d(vol_g)`. -/
+/-- The pairing of {lean}`u` with a test form {lean}`β` is
+$`\int \langle u(x), \beta(x) \rangle \, d(\operatorname{vol}_g)`. -/
 private theorem testPairingₗ_apply :
     testPairingₗ u β = ∫ x, ⟪u x, WithFiberMetric.toWithFiberMetric _ x (β x)⟫_ℝ
       ∂riemannianVolume 𝓘(ℝ, CoordinateSpace n) M := by
@@ -462,9 +477,11 @@ section ChartTests
 
 include hμ hw hw0
 
-/-- The pairing in a chart: let `μ = vol_g` read in a smooth chart `c` as `w(y) dν(y)` on
-the chart target. Pairing `u` with the test function `φ` extended through `c` and a frame `t` gives
-`∫_{c.target} w(y) ⟪u(c⁻¹ y), t⁻¹ (φ y)⟫ dν(y)`. -/
+/-- The pairing in a chart: let $`\mu = \operatorname{vol}_g` read in a smooth chart {lean}`c` as
+$`w(y) \, d\nu(y)` on the chart target. Pairing {lean}`u` with the test function {lean}`φ` extended
+through {lean}`c` and a frame {lean}`t` gives
+$`\int w(y) \langle\!\langle u(c^{-1} y), t^{-1} (\varphi(y)) \rangle\!\rangle \, d\nu(y)` over the
+chart target. -/
 private theorem testPairingₗ_chartTestCLM
     (φ : 𝓓(⟨c.target, c.open_target⟩, CoordinateSpace n [⋀^Fin k]→L[ℝ] ℝ)) :
     testPairingₗ u (t.chartTestCLM c hc hct φ) =
@@ -482,8 +499,9 @@ private theorem testPairingₗ_chartTestCLM
   simp only [smul_eq_mul, G, t.chartTestCLM_apply_of_mem c hc hct φ (c.map_target hy),
     c.right_inv hy]
 
-/-- The pairing with the extension of a scalar test function `ψ` times a vector `v` of the model
-fibre is the integral of `ψ` against the chart reading of the pairing along `v`. -/
+/-- The pairing with the extension of a scalar test function {lean}`ψ` times a vector {lean}`v` of
+the model fibre is the integral of {lean}`ψ` against the chart reading of the pairing along
+{lean}`v`. -/
 private theorem testPairingₗ_chartTestCLM_postcompCLM
     (ψ : 𝓓(⟨c.target, c.open_target⟩, ℝ)) (v : CoordinateSpace n [⋀^Fin k]→L[ℝ] ℝ) :
     testPairingₗ u (t.chartTestCLM c hc hct
@@ -496,8 +514,8 @@ private theorem testPairingₗ_chartTestCLM_postcompCLM
     chartFrame_apply]
   ring
 
-/-- The pairing with the extension of a scalar test function `ψ` times `v` is the distribution of
-the chart reading of the pairing along `v`, evaluated at `ψ`. -/
+/-- The pairing with the extension of a scalar test function {lean}`ψ` times {lean}`v` is the
+distribution of the chart reading of the pairing along {lean}`v`, evaluated at {lean}`ψ`. -/
 private theorem testPairingₗ_chartTestCLM_postcompCLM_eq_ofFun
     (ψ : 𝓓(⟨c.target, c.open_target⟩, ℝ)) (v : CoordinateSpace n [⋀^Fin k]→L[ℝ] ℝ) :
     testPairingₗ u (t.chartTestCLM c hc hct
@@ -513,7 +531,7 @@ end ChartTests
 
 /-! ### Continuity and linearity of the distribution -/
 
-/-- In each chart, pairing with an `L²` form is a finite sum of regular distributions applied
+/-- In each chart, pairing with an $`L^2` form is a finite sum of regular distributions applied
 to scalar test functions. Use the chart pushforward itself as reference measure, so the weight
 is one and continuity needs no derivatives of the metric. -/
 private theorem continuous_testPairingₗ : Continuous (testPairingₗ u) := by
@@ -549,10 +567,11 @@ private theorem continuous_testPairingₗ : Continuous (testPairingₗ u) := by
   exact continuous_finsetSum _ fun j _ ↦
     (Distribution.ofFun _ _ ν ⊤).continuous.comp (TestFunction.postcompCLM _).continuous
 
-/-- **The pairing of an `L²` form with test forms.** An `L²` `k`-form `u` acts on the bundle tests
-`β` of the bundle of `k`-forms, the compactly supported smooth `k`-forms, by
-`β ↦ ⟪u, β⟫ = ∫ ⟨u x, β x⟩ d(vol_g)`. This continuous functional is the distribution that `u`
-defines through the metric. -/
+/-- *The pairing of an $`L^2` form with test forms.* An $`L^2` {lean}`k`-form {lean}`u` acts on the
+bundle tests $`\beta` of the bundle of {lean}`k`-forms, the compactly supported smooth
+{lean}`k`-forms, by
+$`\beta \mapsto \langle\!\langle u, \beta \rangle\!\rangle = \int \langle u(x), \beta(x) \rangle \, d(\operatorname{vol}_g)`.
+This continuous functional is the distribution that {lean}`u` defines through the metric. -/
 def testPairing :
     BundleTest 𝓘(ℝ, CoordinateSpace n) (CoordinateSpace n [⋀^Fin k]→L[ℝ] ℝ)
         (fun x : M ↦ TangentSpace 𝓘(ℝ, CoordinateSpace n) x [⋀^Fin k]→L[ℝ] Trivial M ℝ x) →L_c[ℝ]
@@ -568,14 +587,15 @@ variable (β : BundleTest 𝓘(ℝ, CoordinateSpace n) (CoordinateSpace n [⋀^F
 private theorem testPairing_apply_eq_testPairingₗ : testPairing u β = testPairingₗ u β :=
   rfl
 
-/-- The pairing of `u` with a test form `β` is `∫ ⟨u x, β x⟩ d(vol_g)`. -/
+/-- The pairing of {lean}`u` with a test form {lean}`β` is
+$`\int \langle u(x), \beta(x) \rangle \, d(\operatorname{vol}_g)`. -/
 theorem testPairing_apply :
     testPairing u β = ∫ x, ⟪u x, WithFiberMetric.toWithFiberMetric _ x (β x)⟫_ℝ
       ∂riemannianVolume 𝓘(ℝ, CoordinateSpace n) M :=
   (testPairing_apply_eq_testPairingₗ u β).trans (testPairingₗ_apply u β)
 
-/-- The pairing of `u` with a test form `β` is the `L²` inner product of `u` with the class of
-`β`. -/
+/-- The pairing of {lean}`u` with a test form {lean}`β` is the $`L^2` inner product of {lean}`u`
+with the class of {lean}`β`. -/
 theorem testPairing_eq_inner :
     testPairing u β = ⟪u, compactlySupportedForms.toL2Form 𝓘(ℝ, CoordinateSpace n) M k
       (BundleTest.toCompactlySupportedForms M k β)⟫_ℝ :=
@@ -583,25 +603,25 @@ theorem testPairing_eq_inner :
 
 end Evaluation
 
-/-- The pairing with test forms is additive in the `L²` form. -/
+/-- The pairing with test forms is additive in the $`L^2` form. -/
 theorem testPairing_add (v : L2Form 𝓘(ℝ, CoordinateSpace n) M k) :
     testPairing (u + v) = testPairing u + testPairing v := by
   ext β
   simp only [add_apply, testPairing_eq_inner, inner_add_left]
 
-/-- The pairing of the zero `L²` form with test forms vanishes. -/
+/-- The pairing of the zero $`L^2` form with test forms vanishes. -/
 @[simp]
 theorem testPairing_zero : testPairing (0 : L2Form 𝓘(ℝ, CoordinateSpace n) M k) = 0 := by
   ext β
   simp only [testPairing_eq_inner, inner_zero_left, zero_apply]
 
-/-- The pairing with test forms is homogeneous in the `L²` form. -/
+/-- The pairing with test forms is homogeneous in the $`L^2` form. -/
 theorem testPairing_smul (a : ℝ) : testPairing (a • u) = a • testPairing u := by
   ext β
   simp only [smul_apply, testPairing_eq_inner, real_inner_smul_left, smul_eq_mul]
 
-/-- An `L²` form is determined by its pairing with test forms, since the compactly supported
-smooth forms are dense in the `L²` forms. -/
+/-- An $`L^2` form is determined by its pairing with test forms, since the compactly supported
+smooth forms are dense in the $`L^2` forms. -/
 theorem testPairing_injective :
     Function.Injective (testPairing : L2Form 𝓘(ℝ, CoordinateSpace n) M k → _) := by
   intro u v h
@@ -615,11 +635,12 @@ section Components
 
 include hμ hw hw0
 
-/-- The pairing of `u` with a test form extended through a chart: let the Riemannian volume read
-in a smooth chart `c` as `w(y) dν(y)` on the chart target with `w` a.e. measurable and
-nonnegative almost everywhere. Let `t` be a frame over the chart source. The pairing
-with a test function `φ` extended through `c` and `t` is
-`∫_{c.target} w(y) ⟪u(c⁻¹ y), t⁻¹ φ(y)⟫ dν(y)`. -/
+/-- The pairing of {lean}`u` with a test form extended through a chart: let the Riemannian volume
+read in a smooth chart {lean}`c` as $`w(y) \, d\nu(y)` on the chart target with {lean}`w` a.e.
+measurable and nonnegative almost everywhere. Let {lean}`t` be a frame over the chart source. The
+pairing with a test function {lean}`φ` extended through {lean}`c` and {lean}`t` is
+$`\int w(y) \langle\!\langle u(c^{-1} y), t^{-1} \varphi(y) \rangle\!\rangle \, d\nu(y)` over the
+chart target. -/
 theorem testPairing_chartTestCLM
     (φ : 𝓓(⟨c.target, c.open_target⟩, CoordinateSpace n [⋀^Fin k]→L[ℝ] ℝ)) :
     testPairing u (t.chartTestCLM c hc hct φ) =
@@ -627,9 +648,10 @@ theorem testPairing_chartTestCLM
         (t.symmL ℝ (c.symm y) (φ y))⟫_ℝ ∂ν :=
   (testPairing_apply_eq_testPairingₗ u _).trans (testPairingₗ_chartTestCLM u hc hct hμ hw hw0 φ)
 
-/-- If the volume in the chart `c` is given by an a.e. measurable, a.e. nonnegative density
-`w` with respect to `ν`, the component along `v` in the frame `t` is the regular distribution of
-`y ↦ w(y) ⟪u(c⁻¹ y), t⁻¹ v⟫` for `ν`. -/
+/-- If the volume in the chart {lean}`c` is given by an a.e. measurable, a.e. nonnegative density
+{lean}`w` with respect to {lean}`ν`, the component along {lean}`v` in the frame {lean}`t` is the
+regular distribution of $`y \mapsto w(y) \langle\!\langle u(c^{-1} y), t^{-1} v \rangle\!\rangle`
+for {lean}`ν`. -/
 theorem chartComponent_testPairing (v : CoordinateSpace n [⋀^Fin k]→L[ℝ] ℝ) :
     t.chartComponent c hc hct (testPairing u) v =
       Distribution.ofFun ⟨c.target, c.open_target⟩ (fun y ↦
@@ -649,10 +671,11 @@ end Components
 
 /-! ### Local square integrability -/
 
-/-- **`L²` forms are locally `H⁰`.** On a manifold modelled on `ℝⁿ` with a continuous Riemannian
-metric, the functional `β ↦ ⟪u, β⟫` on test forms of an `L²` form `u` is `H⁰` near every point. In
-a chart, its components are the products of `u` with the chart density and a smooth frame, which
-are square integrable near every point of the chart target. -/
+/-- *$`L^2` forms are locally $`H^0`.* On a manifold modelled on $`\mathbb{R}^n` with a continuous
+Riemannian metric, the functional $`\beta \mapsto \langle\!\langle u, \beta \rangle\!\rangle` on
+test forms of an $`L^2` form {lean}`u` is $`H^0` near every point. In a chart, its components are
+the products of {lean}`u` with the chart density and a smooth frame, which are square integrable
+near every point of the chart target. -/
 theorem isLocallySobolevAt_zero_testPairing (x : M) :
     BundleTest.IsLocallySobolevAt 0 (testPairing u) x := by
   let c := chartAt (CoordinateSpace n) x
@@ -697,8 +720,8 @@ variable (hμ : ((riemannianVolume 𝓘(ℝ, CoordinateSpace n) M).restrict c.so
 
 include hμ hw hw0 in
 /-- Near a point of the chart target outside the singular support of the component of the pairing
-with `u` along `v`, the chart reading of the pairing along `v` agrees almost everywhere with a
-smooth function. -/
+with {lean}`u` along {lean}`v`, the chart reading of the pairing along {lean}`v` agrees almost
+everywhere with a smooth function. -/
 private theorem exists_contDiffOn_ae_eq_chartPairing (v : CoordinateSpace n [⋀^Fin k]→L[ℝ] ℝ)
     {y₀ : CoordinateSpace n} (hy₀ : y₀ ∈ c.target)
     (h : y₀ ∉ Distribution.singularSupport (t.chartComponent c hc hct (testPairing u) v)) :
@@ -737,7 +760,7 @@ variable
   [IsContMDiffRiemannianBundle 𝓘(ℝ, CoordinateSpace n) ∞ (CoordinateSpace n)
     (fun x : M ↦ TangentSpace 𝓘(ℝ, CoordinateSpace n) x)]
 
-/-- Use the continuity of the smooth metric for the volume and the `L²` pairing. -/
+/-- Use the continuity of the smooth metric for the volume and the $`L^2` pairing. -/
 local instance instIsContinuousRiemannianBundleTangentSpaceRegularity :
     IsContinuousRiemannianBundle (CoordinateSpace n)
       (fun x : M ↦ TangentSpace 𝓘(ℝ, CoordinateSpace n) x) :=
@@ -799,9 +822,9 @@ variable {t : Trivialization (CoordinateSpace n [⋀^Fin k]→L[ℝ] ℝ)
   (hct : c.source ⊆ t.baseSet)
 
 include hcs in
-/-- **Local smoothness in a chart.** If every component of the pairing with `u` in the chart `c`
-and the frame `t` is smooth near `c x`, then near `x` the form `u` agrees almost everywhere with a
-smooth section of the bundle of `k`-forms. -/
+/-- *Local smoothness in a chart.* If every component of the pairing with {lean}`u` in the chart
+{lean}`c` and the frame {lean}`t` is smooth near {lean}`c x`, then near {lean}`x` the form {lean}`u`
+agrees almost everywhere with a smooth section of the bundle of {lean}`k`-forms. -/
 private theorem exists_contMDiffOn_ae_eq_of_forall_notMem_singularSupport
     {x : M} (hx : x ∈ c.source)
     (h : ∀ v, c x ∉ Distribution.singularSupport (t.chartComponent c hc hct (testPairing u) v)) :
@@ -863,9 +886,9 @@ private theorem exists_contMDiffOn_ae_eq_of_forall_notMem_singularSupport
 
 end Chart
 
-/-- **Local smoothness of an `L²` form.** Near a point outside the singular support of the
-functional `β ↦ ⟪u, β⟫` on test forms, the `L²` form `u` agrees almost everywhere with a smooth
-section of the bundle of `k`-forms. -/
+/-- *Local smoothness of an $`L^2` form.* Near a point outside the singular support of the
+functional $`\beta \mapsto \langle\!\langle u, \beta \rangle\!\rangle` on test forms, the $`L^2`
+form {lean}`u` agrees almost everywhere with a smooth section of the bundle of {lean}`k`-forms. -/
 theorem exists_contMDiffOn_ae_eq_of_notMem_singularSupport_testPairing {x : M}
     (hx : x ∉ BundleTest.singularSupport 𝓘(ℝ, CoordinateSpace n) (testPairing u)) :
     ∃ U ∈ 𝓝 x, ∃ α : (z : M) → TangentSpace 𝓘(ℝ, CoordinateSpace n) z [⋀^Fin k]→L[ℝ] ℝ,
@@ -884,11 +907,11 @@ theorem exists_contMDiffOn_ae_eq_of_notMem_singularSupport_testPairing {x : M}
     ((BundleTest.notMem_singularSupport_iff _ hc hcs hct hxc).1 hx)
   exact ⟨U, hUo.mem_nhds hxU, α, hα, hae⟩
 
-/-- **An `L²` form that is smooth near a point is smooth there as a distribution.** If near `x`
-the `L²` form `u` agrees almost everywhere with a smooth section `α` of the bundle of `k`-forms,
-then `x` lies outside the singular support of the functional `β ↦ ⟪u, β⟫` on test forms. This is
-the converse of
-`TauCeti.L2Form.exists_contMDiffOn_ae_eq_of_notMem_singularSupport_testPairing`. -/
+/-- *An $`L^2` form that is smooth near a point is smooth there as a distribution.* If near
+{lean}`x` the $`L^2` form {lean}`u` agrees almost everywhere with a smooth section {lean}`α` of the
+bundle of {lean}`k`-forms, then {lean}`x` lies outside the singular support of the functional
+$`\beta \mapsto \langle\!\langle u, \beta \rangle\!\rangle` on test forms. This is the converse of
+{name}`TauCeti.L2Form.exists_contMDiffOn_ae_eq_of_notMem_singularSupport_testPairing`. -/
 theorem notMem_singularSupport_testPairing_of_ae_eq {x : M} {U : Set M} (hU : U ∈ 𝓝 x)
     {α : (z : M) → TangentSpace 𝓘(ℝ, CoordinateSpace n) z [⋀^Fin k]→L[ℝ] ℝ}
     (hα : ContMDiffOn 𝓘(ℝ, CoordinateSpace n) (𝓘(ℝ, CoordinateSpace n).prod
@@ -927,9 +950,10 @@ theorem notMem_singularSupport_testPairing_of_ae_eq {x : M} {U : Set M} (hU : U 
 
 /-! ### Global smooth representatives -/
 
-/-- **An `L²` form that is smooth as a distribution is a smooth form.** On a manifold modelled on
-`ℝⁿ` with a smooth Riemannian metric, if the functional `β ↦ ⟪u, β⟫` on test forms has empty
-singular support, then the `L²` form `u` agrees almost everywhere with a smooth `k`-form. -/
+/-- *An $`L^2` form that is smooth as a distribution is a smooth form.* On a manifold modelled on
+$`\mathbb{R}^n` with a smooth Riemannian metric, if the functional
+$`\beta \mapsto \langle\!\langle u, \beta \rangle\!\rangle` on test forms has empty singular
+support, then the $`L^2` form {lean}`u` agrees almost everywhere with a smooth {lean}`k`-form. -/
 theorem exists_smoothForm_ae_eq_of_singularSupport_testPairing_eq_empty
     (h : BundleTest.singularSupport 𝓘(ℝ, CoordinateSpace n) (testPairing u) = ∅) :
     ∃ α : SmoothForm 𝓘(ℝ, CoordinateSpace n) M ℝ k,
@@ -965,9 +989,10 @@ theorem exists_smoothForm_ae_eq_of_singularSupport_testPairing_eq_empty
   rw [← hαG, TotalSpace.mk_inj] at hz
   rw [← hz, ContinuousLinearEquiv.apply_symm_apply]
 
-/-- **An `L²` form is smooth exactly when it is smooth as a distribution.** On a manifold modelled
-on `ℝⁿ` with a smooth Riemannian metric, the functional `β ↦ ⟪u, β⟫` on test forms has empty
-singular support exactly when the `L²` form `u` agrees almost everywhere with a smooth `k`-form. -/
+/-- *An $`L^2` form is smooth exactly when it is smooth as a distribution.* On a manifold modelled
+on $`\mathbb{R}^n` with a smooth Riemannian metric, the functional
+$`\beta \mapsto \langle\!\langle u, \beta \rangle\!\rangle` on test forms has empty singular support
+exactly when the $`L^2` form {lean}`u` agrees almost everywhere with a smooth {lean}`k`-form. -/
 theorem singularSupport_testPairing_eq_empty_iff :
     BundleTest.singularSupport 𝓘(ℝ, CoordinateSpace n) (testPairing u) = ∅ ↔
       ∃ α : SmoothForm 𝓘(ℝ, CoordinateSpace n) M ℝ k,

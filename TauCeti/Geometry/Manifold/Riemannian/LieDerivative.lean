@@ -13,6 +13,8 @@ import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.LeviCivita.Reg
 import TauCeti.Geometry.Manifold.VectorBundle.Hom.Basic
 import TauCeti.Geometry.Manifold.VectorBundle.Riemannian.Dual
 
+set_option doc.verso true
+
 /-!
 # Lie derivative of a smooth Riemannian metric
 

@@ -16,22 +16,24 @@ set_option doc.verso true
 
 Let $`M` be a Riemannian manifold whose distance is the Riemannian distance, and let $`r` be a
 radius such that the tangent ball of radius $`r` at every point is a normal domain. The singular
-homology of the free loop space $`\mathcal{L}M` is the colimit of the singular homology of the distance cuts
+homology of the free loop space $`\mathcal{L}M` is the colimit of the singular homology of the
+distance cuts
 
 $`\mathcal{L}^n M = \{q \in M^{n+1} \mid d(q_i, q_{i-1}) \le \delta n i\}`
 
 along the closed broken geodesics $`\operatorname{geo}^n : \mathcal{L}^n M \to \mathcal{L}M`
 ({name}`TauCeti.Manifold.isColimitMapCoconeSingularHomologyCyclicDistanceCutCocone`). This file
 proves the same for the Moore loops $`\Omega_x M` based at a point $`x`, with the based distance
-cuts $`\mathcal{L}^n_x M = \{q \in \mathcal{L}^n M \mid q_0 = x\}` ({name}`TauCeti.basedCyclicDistanceCut`) in place of the distance
-cuts.
+cuts $`\mathcal{L}^n_x M = \{q \in \mathcal{L}^n M \mid q_0 = x\}`
+({name}`TauCeti.basedCyclicDistanceCut`) in place of the distance cuts.
 
 For cut-offs $`\delta n i < r` which grow from each stage to the next,
 $`\delta n i \le \delta (n + 1) j`, the maps of the sequence of distance cuts keep the first vertex,
 so the based distance cuts at $`x` form a sequence
 $`\mathcal{L}^0_x M \to \mathcal{L}^1_x M \to \cdots`
 ({name}`TauCeti.basedCyclicDistanceCutFunctor`). The closed broken geodesic through a tuple with
-first vertex $`x` is a loop based at $`x`, so the maps $`\operatorname{geo}^n : \mathcal{L}^n_x M \to \Omega_x M` form a cocone over it
+first vertex $`x` is a loop based at $`x`, so the maps
+$`\operatorname{geo}^n : \mathcal{L}^n_x M \to \Omega_x M` form a cocone over it
 ({forward}`TauCeti.Manifold.basedCyclicDistanceCutCocone`). If the first cut-off $`\delta 0 0` is
 positive, singular homology with coefficients in any module turns this cocone into a colimit cocone:
 
@@ -54,7 +56,8 @@ homology.
 ## Main definitions
 
 * {forward}`TauCeti.Manifold.basedCyclicDistanceCutCocone`: the broken-geodesic maps
-  $`\operatorname{geo}^n : \mathcal{L}^n_x M \to \Omega_x M`, as a cocone over the sequence of based distance cuts.
+  $`\operatorname{geo}^n : \mathcal{L}^n_x M \to \Omega_x M`, as a cocone over the sequence of based
+  distance cuts.
 * {forward}`TauCeti.Manifold.isColimitMapCoconeSingularHomologyBasedCyclicDistanceCutCocone`: the
   singular homology of the based loop space is the colimit of the singular homology of the based
   distance cuts.
@@ -103,9 +106,10 @@ variable
 
 /-- *The based broken geodesics as a cocone over the based distance cuts.* For cut-offs
 $`\delta n i < r` which grow from each stage to the next and start nonnegative, the maps
-$`\operatorname{geo}^n : \mathcal{L}^n_x M \to \Omega_x M` to the closed broken geodesics through the tuples with first vertex
-{lean}`x` ({name}`TauCeti.Manifold.basedCyclicDistanceCutBrokenGeodesic`) form a cocone with apex
-the Moore loop space at {lean}`x` over the sequence of based distance cuts
+$`\operatorname{geo}^n : \mathcal{L}^n_x M \to \Omega_x M` to the closed broken geodesics through
+the tuples with first vertex {lean}`x`
+({name}`TauCeti.Manifold.basedCyclicDistanceCutBrokenGeodesic`) form a cocone with apex the Moore
+loop space at {lean}`x` over the sequence of based distance cuts
 ({name}`TauCeti.basedCyclicDistanceCutFunctor`): the maps of the sequence do not change the broken
 geodesic. -/
 @[expose, simps pt]
@@ -136,8 +140,8 @@ theorem basedCyclicDistanceCutCocone_ι_app_hom (hlt : ∀ n i, δ n i < r) (h0 
       basedCyclicDistanceCutBrokenGeodesic hr (hlt n) x :=
   (rfl)
 
-/-- *$`\operatorname{geo}^m \circ \iota = \operatorname{geo}^n` on based distance cuts* for every map
-$`\iota : \mathcal{L}^n_x M \to \mathcal{L}^m_x M` of the sequence of based distance cuts, which
+/-- *$`\operatorname{geo}^m \circ \iota = \operatorname{geo}^n` on based distance cuts* for every
+map $`\iota : \mathcal{L}^n_x M \to \mathcal{L}^m_x M` of the sequence of based distance cuts, which
 repeats the first vertex: the broken geodesics through a tuple and through its image are equal Moore
 loops based at {lean}`x`. -/
 theorem basedCyclicDistanceCutBrokenGeodesic_basedCyclicDistanceCutFunctor_map
@@ -154,8 +158,9 @@ grow from each stage to the next and start positive. Let {lean}`K` be a family o
 based distance cut $`\mathcal{L}^n_x M` and {lean}`L` a compact family of Moore loops based at
 {lean}`x` containing the broken geodesics through them. Then for some $`k` the samples at
 $`n + k + 1` equally spaced times define a map $`e : L \to \mathcal{L}^{n+k}_x M`, and on {lean}`K`
-its composite with $`\operatorname{geo}^n` is homotopic to the map $`\mathcal{L}^n_x M \to \mathcal{L}^{n+k}_x M` of
-the sequence of based distance cuts, which repeats the first vertex $`k` more times. -/
+its composite with $`\operatorname{geo}^n` is homotopic to the map
+$`\mathcal{L}^n_x M \to \mathcal{L}^{n+k}_x M` of the sequence of based distance cuts, which repeats
+the first vertex $`k` more times. -/
 theorem exists_comp_homotopic_basedCyclicDistanceCutFunctor_map (hpos : 0 < δ 0 0)
     (hlt : ∀ n i, δ n i < r) (hδ : ∀ n i j, δ n i ≤ δ (n + 1) j) {x : M} {n : ℕ}
     {K : Set (basedCyclicDistanceCut (X := M) (δ n) x)} {L : Set (MooreLoopSpace M x)}
@@ -194,7 +199,8 @@ theorem exists_comp_homotopic_basedCyclicDistanceCutFunctor_map (hpos : 0 < δ 0
 /-- *Compact families of based loops are based broken geodesics up to homotopy.* Let the cut-offs
 $`\delta n i < r` grow from each stage to the next and start positive. Every compact family
 {lean}`K` of Moore loops based at {lean}`x` maps to some based distance cut $`\mathcal{L}^n_x M` by
-a map $`e` whose broken geodesics $`\operatorname{geo}^n \circ e` are homotopic to the inclusion of {lean}`K`. -/
+a map $`e` whose broken geodesics $`\operatorname{geo}^n \circ e` are homotopic to the inclusion of
+{lean}`K`. -/
 theorem exists_basedCyclicDistanceCutCocone_ι_app_comp_homotopic (hpos : 0 < δ 0 0)
     (hlt : ∀ n i, δ n i < r) (hδ : ∀ n i j, δ n i ≤ δ (n + 1) j) {x : M}
     {K : Set (MooreLoopSpace M x)} (hK : IsCompact K) :
@@ -211,10 +217,10 @@ of based broken geodesics.* Let the cut-offs $`\delta n i < r` grow from each st
 start positive. Let {lean}`K` be a family of tuples of the based distance cut $`\mathcal{L}^n_x M`
 and {lean}`L` a compact family of Moore loops based at {lean}`x` containing their images under the
 leg $`\operatorname{geo}^n` of the cocone. Then there are a later stage $`k`, with morphism
-$`f : n \longrightarrow k`, and a map $`e : L \to \mathcal{L}^k_x M` whose composite with $`\operatorname{geo}^n` is
-homotopic on {lean}`K` to the map along $`f` of the sequence of based distance cuts. This is the
-compatibility condition of {name}`TauCeti.isColimitMapCoconeSingularHomologyOfCompactApprox` for
-this cocone. -/
+$`f : n \longrightarrow k`, and a map $`e : L \to \mathcal{L}^k_x M` whose composite with
+$`\operatorname{geo}^n` is homotopic on {lean}`K` to the map along $`f` of the sequence of based
+distance cuts. This is the compatibility condition of
+{name}`TauCeti.isColimitMapCoconeSingularHomologyOfCompactApprox` for this cocone. -/
 theorem exists_comp_basedCyclicDistanceCutCocone_ι_app_homotopic_map (hpos : 0 < δ 0 0)
     (hlt : ∀ n i, δ n i < r) (hδ : ∀ n i j, δ n i ≤ δ (n + 1) j) {x : M} {n : ℕ}
     {K : Set (basedCyclicDistanceCut (X := M) (δ n) x)} {L : Set (MooreLoopSpace M x)}
@@ -234,10 +240,11 @@ theorem exists_comp_basedCyclicDistanceCutCocone_ι_app_homotopic_map (hpos : 0 
 /-- *The singular homology of the based loop space is the colimit of the singular homology of the
 based distance cuts.* For cut-offs $`\delta n i < r` which grow from each stage to the next,
 $`\delta n i \le \delta (n + 1) j`, and with {lean}`δ 0 0` positive, the broken-geodesic maps
-$`\operatorname{geo}^n : \mathcal{L}^n_x M \to \Omega_x M` induce an isomorphism $`\operatorname{colim}_n H_m(\mathcal{L}^n_x M; V) \cong H_m(\Omega_x M; V)`, with
-coefficients in any module {lean}`V`. This is the based form of the colimit over the approximations
-by broken geodesics of Barraud, Damian, Humilière and Oancea, *Morse homology with differential
-graded coefficients*, §13.2 (Propositions 13.2.2 and 13.2.3), here in singular homology. -/
+$`\operatorname{geo}^n : \mathcal{L}^n_x M \to \Omega_x M` induce an isomorphism
+$`\operatorname{colim}_n H_m(\mathcal{L}^n_x M; V) \cong H_m(\Omega_x M; V)`, with coefficients in
+any module {lean}`V`. This is the based form of the colimit over the approximations by broken
+geodesics of Barraud, Damian, Humilière and Oancea, *Morse homology with differential graded
+coefficients*, §13.2 (Propositions 13.2.2 and 13.2.3), here in singular homology. -/
 def isColimitMapCoconeSingularHomologyBasedCyclicDistanceCutCocone {A : Type u} [Ring A]
     (V : ModuleCat.{u} A) (m : ℕ) (hpos : 0 < δ 0 0) (hlt : ∀ n i, δ n i < r)
     (hδ : ∀ n i j, δ n i ≤ δ (n + 1) j) (x : M) :

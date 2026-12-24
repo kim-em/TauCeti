@@ -10,6 +10,8 @@ import TauCeti.Geometry.Manifold.Riemannian.Laplacian.Family
 import TauCeti.Geometry.Manifold.Riemannian.Gradient.Family
 import TauCeti.Geometry.Manifold.PartitionOfUnity.Compact
 
+set_option doc.verso true
+
 /-!
 # Spatial cutoffs for a smooth metric family
 
@@ -19,7 +21,7 @@ cutoff provides lower supports for the localized quadratic heat comparison.
 
 ## References
 
-* J. Morgan and G. Tian, *Ricci Flow and the Poincaré Conjecture*, Theorems 3.27–3.29.
+* J. Morgan and G. Tian, _Ricci Flow and the Poincaré Conjecture_, Theorems 3.27–3.29.
 * https://github.com/frenzymath/lean-eval-submissions
 * https://github.com/frenzymath/PoincareConjecture
 -/
@@ -40,7 +42,7 @@ section Square
 variable [IsManifold I 2 M] {n : ℕ∞ω}
   {g : ℝ → ContMDiffRiemannianMetric I n E (TangentSpace I : M → Type _)}
 
-/-- The square of a function that is `C²` at the contact point gives a fixed lower barrier
+/-- The square of a function that is $`C^2` at the contact point gives a fixed lower barrier
 whose heat bound uses its Laplacian and whose gradient bound uses the original function. -/
 theorem HasParabolicLowerBarrierAt.sq_of_contMDiffAt (hn : 1 ≤ n)
     {f : M → ℝ} {t κ L D : ℝ} {x : M} (hκ : 0 ≤ κ) (hf : ContMDiffAt I 𝓘(ℝ) 2 f x)
@@ -64,9 +66,10 @@ theorem HasParabolicLowerBarrierAt.sq_of_contMDiffAt (hn : 1 ≤ n)
 
 end Square
 
-/-- A compact core `F` in the interior of `C` admits a fixed smooth cutoff equal to one on `F`.
-Its support is compact and lies in the interior of `C` and in `U`, where the metric coefficients
-have joint `C¹` regularity. The lower-barrier bounds are uniform for `t ∈ [0, T]` at every point. -/
+/-- A compact core {lean}`F` in the interior of {lean}`C` admits a fixed smooth cutoff equal to one
+on {lean}`F`. Its support is compact and lies in the interior of {lean}`C` and in {lean}`U`, where
+the metric coefficients have joint $`C^1` regularity. The lower-barrier bounds are uniform for
+$`t \in [0, T]` at every point. -/
 theorem _root_.IsCompact.exists_timeIndependent_parabolicCutoff [T2Space M] [IsManifold I ∞ M]
     {g : ℝ → ContMDiffRiemannianMetric I ∞ E (TangentSpace I : M → Type _)}
     {C F U : Set M} (hF : IsCompact F) (hFU : F ⊆ interior C ∩ U) (hU : IsOpen U)

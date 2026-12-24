@@ -10,28 +10,34 @@ public import TauCeti.Geometry.Manifold.Riemannian.L2Form.Basic
 public import TauCeti.Geometry.Manifold.Riemannian.Codifferential.Basic
 import TauCeti.Geometry.Manifold.Riemannian.Codifferential.Green
 import TauCeti.Geometry.Manifold.Riemannian.VolumeForm.Measure
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The codifferential is formally adjoint to `d` in `L²`
+# The codifferential is formally adjoint to $`d` in $`L^2`
 
-Through the embedding `TauCeti.compactlySupportedForms.toL2Form` of compactly supported smooth
-forms into `L²Ωᵏ(M)`, the integral identities for the codifferential on an oriented boundaryless
-Riemannian manifold become identities in `L²`: the exterior derivative
-`d : L²Ωᵏ(M) → L²Ωᵏ⁺¹(M)` and the codifferential `d* : L²Ωᵏ⁺¹(M) → L²Ωᵏ(M)` form a formally
-adjoint pair between adjacent degrees on compactly supported smooth forms, and the Hodge
-Laplacian `Δ = d*d + dd*`, which preserves degree, is symmetric and nonnegative on the compactly
-supported smooth forms in `L²Ωᵏ(M)`. The latter is the starting point for the self-adjoint
-extensions of `Δ`.
+Through the embedding {name}`TauCeti.compactlySupportedForms.toL2Form` of compactly supported smooth
+forms into $`L^2\Omega^k(M)`, the integral identities for the codifferential on an oriented
+boundaryless Riemannian manifold become identities in $`L^2`: the exterior derivative
+$`d : L^2\Omega^k(M) \to L^2\Omega^{k+1}(M)` and the codifferential
+$`d^* : L^2\Omega^{k+1}(M) \to L^2\Omega^k(M)` form a formally adjoint pair between adjacent degrees
+on compactly supported smooth forms, and the Hodge Laplacian $`\Delta = d\cdot d + dd^*`, which
+preserves degree, is symmetric and nonnegative on the compactly supported smooth forms in
+$`L^2\Omega^k(M)`. The latter is the starting point for the self-adjoint extensions of $`\Delta`.
 
 ## Main results
 
-* `TauCeti.compactlySupportedForms.inner_toL2Form_mextDerivₗ`: `⟪dα, β⟫ = ⟪α, d*β⟫` in `L²`.
-* `TauCeti.compactlySupportedForms.inner_toL2Form_hodgeLaplacian`: `⟪Δα, β⟫ = ⟪α, Δβ⟫` in `L²`.
-* `TauCeti.compactlySupportedForms.inner_toL2Form_hodgeLaplacian_self_nonneg`: `0 ≤ ⟪Δα, α⟫`.
+* {forward}`TauCeti.compactlySupportedForms.inner_toL2Form_mextDerivₗ`:
+  $`\langle d\alpha, \beta\rangle = \langle \alpha, d^*\beta\rangle` in $`L^2`.
+* {forward}`TauCeti.compactlySupportedForms.inner_toL2Form_hodgeLaplacian`:
+  $`\langle \Delta\alpha, \beta\rangle = \langle \alpha, \Delta\beta\rangle` in $`L^2`.
+* {forward}`TauCeti.compactlySupportedForms.inner_toL2Form_hodgeLaplacian_self_nonneg`:
+  $`0 \le \langle \Delta\alpha, \alpha\rangle`.
 
 ## References
 
-* F. W. Warner, *Foundations of Differentiable Manifolds and Lie Groups*, Graduate Texts in
+* F. W. Warner, _Foundations of Differentiable Manifolds and Lie Groups_, Graduate Texts in
   Mathematics 94, Springer (1983), §6.1–6.2.
 -/
 
@@ -54,7 +60,7 @@ section Oriented
 variable [IsManifold I ∞ M] [IsContMDiffRiemannianBundle I ∞ E (fun x : M ↦ TangentSpace I x)]
   [MeasurableSpace M] [BorelSpace M] [SecondCountableTopology M] {m l : ℕ}
 
-/-- The Riemannian volume and the `L²` metric need only a continuous metric. -/
+/-- The Riemannian volume and the $`L^2` metric need only a continuous metric. -/
 local instance instIsContinuousRiemannianBundleTangentSpaceL2Form :
     IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x) :=
   IsContMDiffRiemannianBundle.toIsContinuousRiemannianBundle
@@ -62,8 +68,8 @@ local instance instIsContinuousRiemannianBundleTangentSpaceL2Form :
 
 namespace compactlySupportedForms
 
-/-- On an oriented manifold the `L²` inner product of compactly supported smooth forms is the
-integral of the top form `⟨α, β⟩ vol`. -/
+/-- On an oriented manifold the $`L^2` inner product of compactly supported smooth forms is the
+integral of the top form $`\langle\alpha, \beta\rangle \operatorname{vol}`. -/
 theorem integralTopForm_inner_smul_riemannianVolumeForm_eq_inner_toL2Form
     (o : Manifold.Orientation I M (Fin m))
     (α β : compactlySupportedForms I M k) :
@@ -77,8 +83,8 @@ theorem integralTopForm_inner_smul_riemannianVolumeForm_eq_inner_toL2Form
     (α.val.isSmoothForm.contMDiff_alternatingFormInner β.val.isSmoothForm).continuous
     (hasCompactSupport_of_compactlySupportedForms α fun x h ↦ by simp [h])]
 
-/-- On a compact oriented manifold, the integral of the top form `|α|² vol` is the squared `L²` norm
-of the class of a smooth form `α`. -/
+/-- On a compact oriented manifold, the integral of the top form $`|\alpha|^2 \operatorname{vol}` is
+the squared $`L^2` norm of the class of a smooth form {lean}`α`. -/
 theorem integralTopForm_inner_self_smul_riemannianVolumeForm_eq_norm_toL2Form_sq [CompactSpace M]
     (o : Manifold.Orientation I M (Fin m)) (α : SmoothForm I M ℝ k) :
     integralTopForm o (fun x ↦
@@ -91,10 +97,10 @@ theorem integralTopForm_inner_self_smul_riemannianVolumeForm_eq_norm_toL2Form_sq
 
 variable [BoundarylessManifold I M] [T2Space M]
 
-/-- **The codifferential is formally adjoint in `L²` to the exterior derivative on compactly
-supported smooth forms**: on an oriented boundaryless Riemannian manifold,
-`⟪dα, β⟫ = ⟪α, d*β⟫` in `L²` for compactly supported smooth forms `α` of degree `k` and `β` of
-degree `k + 1`. -/
+/-- *The codifferential is formally adjoint in $`L^2` to the exterior derivative on compactly
+supported smooth forms*: on an oriented boundaryless Riemannian manifold,
+$`\langle d\alpha, \beta\rangle = \langle \alpha, d^*\beta\rangle` in $`L^2` for compactly supported
+smooth forms {lean}`α` of degree {lean}`k` and {lean}`β` of degree $`k + 1`. -/
 theorem inner_toL2Form_mextDerivₗ (o : Manifold.Orientation I M (Fin m)) (hkl : k + 1 + l = m)
     (α : compactlySupportedForms I M k) (β : compactlySupportedForms I M (k + 1)) :
     ⟪toL2Form I M (k + 1) (mextDerivₗ I M k α), toL2Form I M (k + 1) β⟫_ℝ =
@@ -107,8 +113,9 @@ theorem inner_toL2Form_mextDerivₗ (o : Manifold.Orientation I M (Fin m)) (hkl 
   exact SmoothForm.integralTopForm_inner_mextDeriv_eq_inner_codifferential o hkl α β
       (.inl α.property)
 
-/-- **The Hodge Laplacian is symmetric in `L²`**: on an oriented boundaryless Riemannian
-manifold, `⟪Δα, β⟫ = ⟪α, Δβ⟫` for compactly supported smooth `k`-forms `α` and `β`. -/
+/-- *The Hodge Laplacian is symmetric in $`L^2`*: on an oriented boundaryless Riemannian manifold,
+$`\langle \Delta\alpha, \beta\rangle = \langle \alpha, \Delta\beta\rangle` for compactly supported
+smooth {lean}`k`-forms {lean}`α` and {lean}`β`. -/
 theorem inner_toL2Form_hodgeLaplacian (o : Manifold.Orientation I M (Fin m)) (hkl : k + l = m)
     (α β : compactlySupportedForms I M k) :
     ⟪toL2Form I M k (hodgeLaplacian o hkl α), toL2Form I M k β⟫_ℝ =
@@ -121,8 +128,8 @@ theorem inner_toL2Form_hodgeLaplacian (o : Manifold.Orientation I M (Fin m)) (hk
   exact SmoothForm.integralTopForm_inner_hodgeLaplacian_eq_inner_hodgeLaplacian o hkl α β
     (.inl α.property)
 
-/-- **The Hodge Laplacian is nonnegative in `L²`**: on an oriented boundaryless Riemannian
-manifold, `0 ≤ ⟪Δα, α⟫` for every compactly supported smooth form `α`. -/
+/-- *The Hodge Laplacian is nonnegative in $`L^2`*: on an oriented boundaryless Riemannian manifold,
+$`0 \le \langle \Delta\alpha, \alpha\rangle` for every compactly supported smooth form {lean}`α`. -/
 theorem inner_toL2Form_hodgeLaplacian_self_nonneg (o : Manifold.Orientation I M (Fin m))
     (hkl : k + l = m) (α : compactlySupportedForms I M k) :
     0 ≤ ⟪toL2Form I M k (hodgeLaplacian o hkl α), toL2Form I M k α⟫_ℝ := by

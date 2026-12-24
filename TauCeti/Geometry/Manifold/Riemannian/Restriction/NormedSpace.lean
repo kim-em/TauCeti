@@ -13,6 +13,8 @@ import TauCeti.Geometry.Manifold.Riemannian.Hessian.Isometry
 import TauCeti.Geometry.Manifold.Riemannian.Gradient.Isometry
 import TauCeti.Geometry.Manifold.Riemannian.Gradient.NormedSpace
 
+set_option doc.verso true
+
 /-!
 # Euclidean calculus on open subsets of inner product spaces
 

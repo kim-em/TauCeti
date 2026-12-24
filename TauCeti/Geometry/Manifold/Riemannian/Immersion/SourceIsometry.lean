@@ -12,39 +12,42 @@ import TauCeti.Geometry.Manifold.Riemannian.Isometry.Restriction
 import TauCeti.Geometry.Manifold.VectorBundle.SectionAlongMap.Basic
 import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
 import TauCeti.Analysis.InnerProductSpace.HilbertSchmidt.Bilinear
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Precomposition with a local diffeomorphism or local isometry of the source
 
-Let `f : M → N` be a map into a manifold with a covariant derivative `∇` on `TN`, and let
-`ψ : M' → M` be `C²` at `x'` with invertible differential near `x'`. The second fundamental form of
-`f ∘ ψ` at `x'` is that of `f` at `ψ x'`, read through the differential of `ψ`:
-`B^{f ∘ ψ}_{x'}(v, w) = B^f_{ψ x'}(dψ v, dψ w)`; this involves no metric on `M` or `M'`. When `ψ`
-is moreover a local Riemannian isometry, the shape operators are conjugate,
-`dψ ∘ S^{f ∘ ψ}_ν = S^f_ν ∘ dψ`, and the mean curvature vectors agree:
-`H^{f ∘ ψ}(x') = H^f(ψ x')`.
+Let $`f : M \to N` be a map into a manifold with a covariant derivative $`\nabla` on $`TN`, and let
+$`\psi : M' \to M` be $`C^2` at $`x'` with invertible differential near $`x'`. The second
+fundamental form of $`f \circ \psi` at $`x'` is that of $`f` at $`\psi x'`, read through the
+differential of $`\psi`: $`B^{f \circ \psi}_{x'}(v, w) = B^f_{\psi x'}(d\psi\, v, d\psi\, w)`; this
+involves no metric on $`M` or $`M'`. When $`\psi` is moreover a local Riemannian isometry, the shape
+operators are conjugate, $`d\psi \circ S^{f \circ \psi}_\nu = S^f_\nu \circ d\psi`, and the mean
+curvature vectors agree: $`H^{f \circ \psi}(x') = H^f(\psi x')`.
 
-The case of the inclusion `U → M` of an open subset says that the second fundamental form and,
-with the restricted metric, the mean curvature vector are local: restricting `f` to `U` does not
+The case of the inclusion $`U \to M` of an open subset says that the second fundamental form and,
+with the restricted metric, the mean curvature vector are local: restricting $`f` to $`U` does not
 change them.
 
 ## Main results
 
-* `TauCeti.immersionSecondFundamentalFormAt_comp`:
-  `B^{f ∘ ψ}_{x'}(v, w) = B^f_{ψ x'}(dψ v, dψ w)`.
-* `TauCeti.IsLocalRiemannianIsometry.immersionSecondFundamentalFormAt_comp`: the same for a local
-  Riemannian isometry `ψ`.
-* `TauCeti.IsLocalRiemannianIsometry.mfderiv_immersionShapeOperatorAt_comp`:
-  `dψ (S^{f ∘ ψ}_ν v) = S^f_ν (dψ v)`.
-* `TauCeti.IsLocalRiemannianIsometry.immersionMeanCurvatureVector_comp`:
-  `H^{f ∘ ψ}(x') = H^f(ψ x')`.
-* `TauCeti.immersionSecondFundamentalFormAt_comp_subtypeVal`,
-  `TauCeti.immersionMeanCurvatureVector_comp_subtypeVal`: restriction to an open subset preserves
-  `B` and `H`.
+* {forward}`TauCeti.immersionSecondFundamentalFormAt_comp`:
+  $`B^{f \circ \psi}_{x'}(v, w) = B^f_{\psi x'}(d\psi\, v, d\psi\, w)`.
+* {forward}`TauCeti.IsLocalRiemannianIsometry.immersionSecondFundamentalFormAt_comp`: the same for a
+  local Riemannian isometry $`\psi`.
+* {forward}`TauCeti.IsLocalRiemannianIsometry.mfderiv_immersionShapeOperatorAt_comp`:
+  $`d\psi(S^{f \circ \psi}_\nu v) = S^f_\nu(d\psi\, v)`.
+* {forward}`TauCeti.IsLocalRiemannianIsometry.immersionMeanCurvatureVector_comp`:
+  $`H^{f \circ \psi}(x') = H^f(\psi x')`.
+* {forward}`TauCeti.immersionSecondFundamentalFormAt_comp_subtypeVal`,
+  {forward}`TauCeti.immersionMeanCurvatureVector_comp_subtypeVal`: restriction to an open subset
+  preserves $`B` and $`H`.
 
 ## References
 
-* J. M. Lee, *Introduction to Riemannian Manifolds*, 2nd ed., Springer GTM 176 (2018), Chapter 8
+* J. M. Lee, _Introduction to Riemannian Manifolds_, 2nd ed., Springer GTM 176 (2018), Chapter 8
   (the second fundamental form and the mean curvature of a Riemannian submanifold).
 -/
 
@@ -69,9 +72,10 @@ variable
   {cov : CovariantDerivative J F (TangentSpace J : N → Type _)} {f : M → N} {ψ : M' → M}
   {x' : M'}
 
-/-- **The second fundamental form under precomposition with a local diffeomorphism**: if `ψ` is
-`C²` at `x'` and its differential is invertible near `x'`, then
-`B^{f ∘ ψ}_{x'}(v, w) = B^f_{ψ x'}(dψ v, dψ w)`. No metric on the source is involved. -/
+/-- *The second fundamental form under precomposition with a local diffeomorphism*: if {lean}`ψ` is
+$`C^2` at {lean}`x'` and its differential is invertible near {lean}`x'`, then
+$`B^{f \circ \psi}_{x'}(v, w) = B^f_{\psi x'}(d\psi\, v, d\psi\, w)`. No metric on the source is
+involved. -/
 theorem immersionSecondFundamentalFormAt_comp (hf : ContMDiffAt I J 2 f (ψ x'))
     (hψ : ContMDiffAt I' I 2 ψ x') (hψ' : ∀ᶠ y in 𝓝 x', (mfderiv I' I ψ y).IsInvertible)
     (v w : TangentSpace I' x') :
@@ -122,8 +126,8 @@ theorem immersionSecondFundamentalFormAt_comp (hf : ContMDiffAt I J 2 f (ψ x'))
 
 /-! ### Restriction of the second fundamental form to an open subset -/
 
-/-- **The second fundamental form is local**: restricting `f` to an open subset `U` does not
-change it. -/
+/-- *The second fundamental form is local*: restricting {lean}`f` to an open subset {lean}`U` does
+not change it. -/
 theorem immersionSecondFundamentalFormAt_comp_subtypeVal (U : TopologicalSpace.Opens M) {x : U}
     (hf : ContMDiffAt I J 2 f (x : M)) (v w : TangentSpace I x) :
     immersionSecondFundamentalFormAt cov (f ∘ Subtype.val) x v w =
@@ -140,8 +144,8 @@ variable [RiemannianBundle (fun y : M ↦ TangentSpace I y)]
 
 namespace IsLocalRiemannianIsometry
 
-/-- The case of `TauCeti.immersionSecondFundamentalFormAt_comp` where `ψ` is a local Riemannian
-isometry: `B^{f ∘ ψ}_{x'}(v, w) = B^f_{ψ x'}(dψ v, dψ w)`. -/
+/-- The case of {name}`TauCeti.immersionSecondFundamentalFormAt_comp` where {lean}`ψ` is a local
+Riemannian isometry: $`B^{f \circ \psi}_{x'}(v, w) = B^f_{\psi x'}(d\psi\, v, d\psi\, w)`. -/
 theorem immersionSecondFundamentalFormAt_comp (hψ : IsLocalRiemannianIsometry I' I ψ)
     (hf : ContMDiffAt I J 2 f (ψ x')) (v w : TangentSpace I' x') :
     immersionSecondFundamentalFormAt cov (f ∘ ψ) x' v w =
@@ -163,8 +167,9 @@ theorem immersionSecondFundamentalFormNormSq_comp_source (hψ : IsLocalRiemannia
   rw [hψ.immersionSecondFundamentalFormAt_comp hf]
   simp only [← he]
 
-/-- **The shape operator under precomposition with a local isometry of the source**: the
-differential of `ψ` intertwines the shape operators, `dψ (S^{f ∘ ψ}_ν v) = S^f_ν (dψ v)`. -/
+/-- *The shape operator under precomposition with a local isometry of the source*: the differential
+of {lean}`ψ` intertwines the shape operators, $`d\psi(S^{f \circ \psi}_\nu v) = S^f_\nu(d\psi\, v)`.
+-/
 theorem mfderiv_immersionShapeOperatorAt_comp (hψ : IsLocalRiemannianIsometry I' I ψ)
     (hf : ContMDiffAt I J 2 f (ψ x')) (ν : TangentSpace J (f (ψ x'))) (v : TangentSpace I' x') :
     mfderiv I' I ψ x' (immersionShapeOperatorAt (I := I') cov (f ∘ ψ) x' ν v) =
@@ -174,8 +179,8 @@ theorem mfderiv_immersionShapeOperatorAt_comp (hψ : IsLocalRiemannianIsometry I
   rw [hψ.inner_mfderiv, inner_immersionShapeOperatorAt, inner_immersionShapeOperatorAt,
     hψ.immersionSecondFundamentalFormAt_comp hf]
 
-/-- **The mean curvature vector under precomposition with a local isometry of the source**:
-`H^{f ∘ ψ}(x') = H^f(ψ x')`. -/
+/-- *The mean curvature vector under precomposition with a local isometry of the source*:
+$`H^{f \circ \psi}(x') = H^f(\psi x')`. -/
 theorem immersionMeanCurvatureVector_comp (hψ : IsLocalRiemannianIsometry I' I ψ)
     (hf : ContMDiffAt I J 2 f (ψ x')) :
     immersionMeanCurvatureVector (I := I') cov (f ∘ ψ) x' =
@@ -196,8 +201,8 @@ section Restriction
 
 open scoped TauCeti
 
-/-- **The mean curvature vector is local**: restricting `f` to an open subset `U`, with the
-restricted metric, does not change it. -/
+/-- *The mean curvature vector is local*: restricting {lean}`f` to an open subset {lean}`U`, with
+the restricted metric, does not change it. -/
 theorem immersionMeanCurvatureVector_comp_subtypeVal (U : TopologicalSpace.Opens M) {x : U}
     (hf : ContMDiffAt I J 2 f (x : M)) :
     immersionMeanCurvatureVector (I := I) cov (f ∘ Subtype.val) x =

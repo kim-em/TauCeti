@@ -9,16 +9,18 @@ public import TauCeti.Geometry.Manifold.Riemannian.Isometry.Prod.Sphere.Basic
 import TauCeti.Geometry.Manifold.Riemannian.Isometry.Euclidean
 import TauCeti.Geometry.Manifold.Riemannian.Isometry.Sphere.Classification
 
+set_option doc.verso true
+
 /-!
 # Free isometric involutions of the round sphere crossed with a line
 
-For `n ≥ 2`, an involutive isometry of the round `Sⁿ × ℝ` splits into its sphere and line
-factors. The line factor is the identity or a reflection. Since it has a fixed point, a free
-involution must act antipodally on the sphere.
+For $`n \ge 2`, an involutive isometry of the round $`S^n \times \mathbb{R}` splits into its sphere
+and line factors. The line factor is the identity or a reflection. Since it has a fixed point, a
+free involution must act antipodally on the sphere.
 
 ## References
 
-* J. Morgan and G. Tian, *Ricci Flow and the Poincaré Conjecture*, Theorem 9.42.
+* J. Morgan and G. Tian, _Ricci Flow and the Poincaré Conjecture_, Theorem 9.42.
 * [LeanEval Poincaré formalization](https://github.com/frenzymath/lean-eval-submissions).
 * [Poincaré Conjecture in Lean](https://github.com/frenzymath/PoincareConjecture).
 -/
@@ -38,8 +40,8 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {n : ℕ}
 local notation "S" => sphere (0 : E) 1
 local notation "P" => ModelWithCorners.prod (𝓡 n) 𝓘(ℝ)
 
-/-- A fixed-point-free involutive isometry of the round `Sⁿ × ℝ`, for `n ≥ 2`, is antipodal
-on the sphere and either fixes the line or reflects it about a point. -/
+/-- A fixed-point-free involutive isometry of the round $`S^n \times \mathbb{R}`, for $`n \ge 2`, is
+antipodal on the sphere and either fixes the line or reflects it about a point. -/
 theorem sphereProdReal_eq_neg_prod_id_or_neg_prod_pointReflection_of_involutive_of_ne (hn : 2 ≤ n)
     (Q : Isom P (S × ℝ)) (hinv : Involutive Q) (hfree : ∀ p, Q p ≠ p) :
     (∀ p, Q p = (-p.1, p.2)) ∨ ∃ a : ℝ, ∀ p, Q p = (-p.1, 2 * a - p.2) := by

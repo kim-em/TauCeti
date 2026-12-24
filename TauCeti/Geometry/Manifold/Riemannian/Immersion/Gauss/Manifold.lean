@@ -16,51 +16,60 @@ import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Regularity
 import TauCeti.Geometry.Manifold.VectorBundle.Section.Extension
 
 import TauCeti.Geometry.Manifold.VectorBundle.SectionAlongMap.Tangent
+import scripts.DocRoles
+
+set_option doc.verso true
 /-!
 # The Gauss and Codazzi equations for an isometric immersion into a Riemannian manifold
 
-Let `f : M → N` be a map of Riemannian manifolds which is `C³` and preserves inner products on
-an open set `U ∋ x`, `∇^M` the Levi-Civita connection of `M`, `∇^N` a smooth metric-compatible
-torsion-free connection on `TN` (the Levi-Civita connection of `N`), and `B` the second
-fundamental form of `f` (`TauCeti.immersionSecondFundamentalFormAt`). The **Gauss equation**
-compares the curvature tensors `R^M` and `R^N`: for tangent vectors `u, v, w, z` at `x`,
+Let $`f : M \to N` be a map of Riemannian manifolds which is $`C^3` and preserves inner products on
+an open set $`U \ni x`, $`\nabla^M` the Levi-Civita connection of $`M`, $`\nabla^N` a smooth
+metric-compatible torsion-free connection on $`TN` (the Levi-Civita connection of $`N`), and $`B`
+the second fundamental form of $`f` ({name}`TauCeti.immersionSecondFundamentalFormAt`). The *Gauss
+equation* compares the curvature tensors $`R^M` and $`R^N`: for tangent vectors $`u, v, w, z` at
+$`x`,
 
-`⟪R^M(u, v) w, z⟫ = ⟪R^N(df u, df v) df w, df z⟫ + ⟪B(u, z), B(v, w)⟫ - ⟪B(u, w), B(v, z)⟫`
+$`\langle R^M(u, v) w, z \rangle = \langle R^N(\operatorname{df}(u), \operatorname{df}(v)) \operatorname{df}(w), \operatorname{df}(z) \rangle + \langle B(u, z), B(v, w) \rangle - \langle B(u, w), B(v, z) \rangle`
 
-(`TauCeti.inner_curvatureTensor_eq_inner_curvatureTensor_add`), with Lee's sign convention
-`R(X, Y) Z = ∇_X ∇_Y Z - ∇_Y ∇_X Z - ∇_[X, Y] Z` for both curvature tensors. Its sectional
-contraction expresses the sectional curvature of `M` on `u, v` as that of `N` on `df u, df v` plus
-`(⟪B(u, u), B(v, v)⟫ - ‖B(u, v)‖²) / det Gram(u, v)`
-(`TauCeti.sectionalCurvature_eq_sectionalCurvature_add`).
+({forward}`TauCeti.inner_curvatureTensor_eq_inner_curvatureTensor_add`), with Lee's sign convention
+$`R(X, Y) Z = \nabla_X \nabla_Y Z - \nabla_Y \nabla_X Z - \nabla_{[X, Y]} Z` for both curvature
+tensors. Its sectional contraction expresses the sectional curvature of $`M` on $`u, v` as that of
+$`N` on $`\operatorname{df}(u), \operatorname{df}(v)` plus
+$`(\langle B(u, u), B(v, v) \rangle - \|B(u, v)\|^2) / \det \operatorname{Gram}(u, v)`
+({forward}`TauCeti.sectionalCurvature_eq_sectionalCurvature_add`).
 
-The **Codazzi equation** (`TauCeti.inner_curvatureTensor_eq_inner_codazzi`) computes the normal
-part of the ambient curvature: for vector fields `X, Y, Z` smooth on `U`, the normal part of
-`R^N(df X, df Y) df Z` at `x` is `(∇^⊥_X B)(Y, Z) - (∇^⊥_Y B)(X, Z)`, where
-`(∇^⊥_X B)(Y, Z) = ∇^⊥_X (B(Y, Z)) - B(∇^M_X Y, Z) - B(Y, ∇^M_X Z)` and `∇^⊥` is the normal
-connection `TauCeti.immersionNormalConnection`.
+The *Codazzi equation* ({forward}`TauCeti.inner_curvatureTensor_eq_inner_codazzi`) computes the
+normal part of the ambient curvature: for vector fields $`X, Y, Z` smooth on $`U`, the normal part
+of $`R^N(df X, df Y) df Z` at $`x` is $`(\nabla^\perp_X B)(Y, Z) - (\nabla^\perp_Y B)(X, Z)`, where
+$`(\nabla^\perp_X B)(Y, Z) = \nabla^\perp_X (B(Y, Z)) - B(\nabla^M_X Y, Z) - B(Y, \nabla^M_X Z)` and
+$`\nabla^\perp` is the normal connection {name}`TauCeti.immersionNormalConnection`.
 
-Both proofs apply the commutator identity for covariant differentiation along `f`
-(`CovariantDerivative.alongMap_alongMap_sub_alongMap_alongMap`) to the field `df Z`, and expand
-`∇^N_Y (df Z) = df (∇^M_Y Z) + B(Y, Z)` near `x` by the Gauss formula
-(`TauCeti.alongMap_mfderiv_eq_mfderiv_add_immersionSecondFundamentalForm`). For the Gauss
-equation, pairing with `df W`, the tangential terms give `R^M` by the induced Levi-Civita identity
-(`CovariantDerivative.IsLeviCivitaConnection.inner_apply_eq_inner_alongMap`), and the normal terms
-give `-⟪B(Y, Z), B(X, W)⟫` by metric compatibility along `f`, since `B(Y, Z)` is orthogonal to
-`df W`. For the Codazzi equation, pairing with a normal vector keeps the normal terms. For a flat
-ambient inner product space the Gauss equation is
-`TauCeti.inner_curvatureTensor_eq_secondFundamentalForm`.
+Both proofs apply the commutator identity for covariant differentiation along $`f`
+({name}`CovariantDerivative.alongMap_alongMap_sub_alongMap_alongMap`) to the field
+$`\operatorname{df}(Z)`, and expand
+$`\nabla^N_Y (\operatorname{df}(Z)) = \operatorname{df}(\nabla^M_Y Z) + B(Y, Z)` near $`x` by the
+Gauss formula ({name}`TauCeti.alongMap_mfderiv_eq_mfderiv_add_immersionSecondFundamentalForm`). For
+the Gauss equation, pairing with $`\operatorname{df}(W)`, the tangential terms give $`R^M` by the
+induced Levi-Civita identity
+({name}`CovariantDerivative.IsLeviCivitaConnection.inner_apply_eq_inner_alongMap`), and the normal
+terms give $`-\langle B(Y, Z), B(X, W) \rangle` by metric compatibility along $`f`, since $`B(Y, Z)`
+is orthogonal to $`\operatorname{df}(W)`. For the Codazzi equation, pairing with a normal vector
+keeps the normal terms. For a flat ambient inner product space the Gauss equation is
+{name (scope := "TauCeti.Geometry.Manifold.Riemannian.Immersion.Gauss.Euclidean")}`TauCeti.inner_curvatureTensor_eq_secondFundamentalForm`.
 
 ## Main results
 
-* `TauCeti.inner_curvatureOperator_eq_inner_curvatureTensor_add`: the Gauss equation for vector
-  fields `X, Y, Z` smooth near the point and `W` differentiable at it.
-* `TauCeti.inner_curvatureTensor_eq_inner_curvatureTensor_add`: the pointwise Gauss equation.
-* `TauCeti.sectionalCurvature_eq_sectionalCurvature_add`: the sectional curvatures of `M` and `N`.
-* `TauCeti.inner_curvatureTensor_eq_inner_codazzi`: the Codazzi equation.
+* {forward}`TauCeti.inner_curvatureOperator_eq_inner_curvatureTensor_add`: the Gauss equation for
+  vector fields $`X, Y, Z` smooth near the point and $`W` differentiable at it.
+* {forward}`TauCeti.inner_curvatureTensor_eq_inner_curvatureTensor_add`: the pointwise Gauss
+  equation.
+* {forward}`TauCeti.sectionalCurvature_eq_sectionalCurvature_add`: the sectional curvatures of $`M`
+  and $`N`.
+* {forward}`TauCeti.inner_curvatureTensor_eq_inner_codazzi`: the Codazzi equation.
 
 ## References
 
-* J. M. Lee, *Introduction to Riemannian Manifolds*, 2nd ed., Springer GTM 176 (2018),
+* J. M. Lee, _Introduction to Riemannian Manifolds_, 2nd ed., Springer GTM 176 (2018),
   Chapters 7–8 (curvature and submanifolds), the convention reference of the
   RiemannianGeometry roadmap.
 -/
@@ -92,7 +101,7 @@ variable
 
 omit [FiniteDimensional ℝ E] [T2Space M] [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
   [IsContMDiffRiemannianBundle I 1 E (fun x : M ↦ TangentSpace I x)] in
-/-- A vector field smooth on an open set `U ∋ x` is differentiable at `x`. -/
+/-- A vector field smooth on an open set $`U \ni x` is differentiable at {lean}`x`. -/
 private theorem mdifferentiableAt_of_contMDiffOn (hU : IsOpen U) (hxU : x ∈ U)
     {V : Π y : M, TangentSpace I y} (hV : CMDiff[U] ∞ (T% V)) : MDiffAt (T% V) x :=
   ((hV x hxU).contMDiffAt (hU.mem_nhds hxU)).mdifferentiableAt (by simp)
@@ -101,17 +110,18 @@ omit [FiniteDimensional ℝ E] [T2Space M] [RiemannianBundle (fun x : M ↦ Tang
   [IsContMDiffRiemannianBundle I 1 E (fun x : M ↦ TangentSpace I x)] [FiniteDimensional ℝ F]
   [T2Space N] [RiemannianBundle (fun y : N ↦ TangentSpace J y)]
   [IsContMDiffRiemannianBundle J 1 F (fun y : N ↦ TangentSpace J y)] in
-/-- For `f` which is `C³` and a vector field `Z` smooth on an open set `U ∋ x`, the field `df Z`
-along `f` is `C²` at `x` as a map into `TN`. -/
+/-- For {lean}`f` which is $`C^3` and a vector field {lean}`Z` smooth on an open set $`U \ni x`, the
+field $`\operatorname{df}(Z)` along {lean}`f` is $`C^2` at {lean}`x` as a map into $`TN`. -/
 private theorem contMDiffAt_mfderiv_apply (hU : IsOpen U) (hxU : x ∈ U)
     (hf : ContMDiffOn I J 3 f U) {Z : Π y : M, TangentSpace I y} (hZ : CMDiff[U] ∞ (T% Z)) :
     ContMDiffAt I J.tangent 2 (fun y ↦ TotalSpace.mk' F (f y) (mfderiv I J f y (Z y))) x :=
   (hf.contMDiffAt (hU.mem_nhds hxU)).mfderiv_apply_sectionAlong (b := id)
     (((hZ x hxU).contMDiffAt (hU.mem_nhds hxU)).of_le (by simp)) (by norm_num)
 
-/-- For a `C³` isometric immersion on an open set `U ∋ x` and fields smooth on `U`, the second
-fundamental form `B(Y, Z)` has a differentiable reading in the chart at `f x`, and
-`∇^N_X ∇^N_Y (df Z) = ∇^N_X (df (∇^M_Y Z)) + ∇^N_X B(Y, Z)` at `x`. -/
+/-- For a $`C^3` isometric immersion on an open set $`U \ni x` and fields smooth on {lean}`U`, the
+second fundamental form $`B(Y, Z)` has a differentiable reading in the chart at {lean}`f x`, and
+$`\nabla^N_X \nabla^N_Y (\operatorname{df}(Z)) = \nabla^N_X (\operatorname{df}(\nabla^M_Y Z)) + \nabla^N_X B(Y, Z)`
+at {lean}`x`. -/
 private theorem alongMap_alongMap_mfderiv_eq_add (h : covM.IsLeviCivitaConnection)
     (hcov : CovariantDerivative.IsMetricCompatible (I := J) (V := fun y : N ↦ TangentSpace J y) cov)
     (ht : cov.IsTorsionFree) (hU : IsOpen U) (hxU : x ∈ U) (hf : ContMDiffOn I J 3 f U)
@@ -153,10 +163,11 @@ private theorem alongMap_alongMap_mfderiv_eq_add (h : covM.IsLeviCivitaConnectio
   refine ⟨hB, ?_⟩
   rw [cov.alongMap_congr f _ hGF, cov.alongMap_add f _ _ hdYZ hB, add_apply]
 
-/-- **The covariant derivative of the Gauss formula, paired with `df W`.** For a `C³` isometric
-immersion on an open set `U ∋ x`, fields `Y, Z` smooth on `U`, a field `W` differentiable at `x`
-and any field `X`,
-`⟪∇^N_X ∇^N_Y (df Z), df W⟫ = ⟪∇^M_X ∇^M_Y Z, W⟫ - ⟪B(Y, Z), B(X, W)⟫` at `x`. -/
+/-- *The covariant derivative of the Gauss formula, paired with $`\operatorname{df}(W)`.* For a
+$`C^3` isometric immersion on an open set $`U \ni x`, fields $`Y, Z` smooth on {lean}`U`, a field
+{lean}`W` differentiable at {lean}`x` and any field {lean}`X`,
+$`\langle \nabla^N_X \nabla^N_Y (\operatorname{df}(Z)), \operatorname{df}(W) \rangle = \langle \nabla^M_X \nabla^M_Y Z, W \rangle - \langle B(Y, Z), B(X, W) \rangle`
+at {lean}`x`. -/
 private theorem inner_alongMap_alongMap_mfderiv (h : covM.IsLeviCivitaConnection)
     (hcov : CovariantDerivative.IsMetricCompatible (I := J) (V := fun y : N ↦ TangentSpace J y) cov)
     (ht : cov.IsTorsionFree) (hU : IsOpen U) (hxU : x ∈ U) (hf : ContMDiffOn I J 3 f U)
@@ -189,11 +200,13 @@ private theorem inner_alongMap_alongMap_mfderiv (h : covM.IsLeviCivitaConnection
       (ContMDiffAt.mdifferentiableAt_sectionCoord_mfderiv_of_mdifferentiableAt hf2 le_rfl hW),
     real_inner_comm (immersionSecondFundamentalForm cov f X W x), sub_eq_add_neg]
 
-/-- **The Gauss equation for vector fields.** Let `f : M → N` be a map which is `C³` and whose
-differential preserves inner products on an open set `U ∋ x`, `∇^M` the Levi-Civita connection of
-`M` and `∇^N` a smooth metric-compatible torsion-free connection on `N`. For vector fields
-`X, Y, Z` on `M` which are smooth on `U` and a vector field `W` differentiable at `x`, at `x`,
-`⟪R^M(X, Y) Z, W⟫ = ⟪R^N(df X, df Y) df Z, df W⟫ + ⟪B(X, W), B(Y, Z)⟫ - ⟪B(X, Z), B(Y, W)⟫`. -/
+/-- *The Gauss equation for vector fields.* Let $`f : M \to N` be a map which is $`C^3` and whose
+differential preserves inner products on an open set $`U \ni x`, $`\nabla^M` the Levi-Civita
+connection of {lean}`M` and $`\nabla^N` a smooth metric-compatible torsion-free connection on
+{lean}`N`. For vector fields $`X, Y, Z` on {lean}`M` which are smooth on {lean}`U` and a vector
+field {lean}`W` differentiable at {lean}`x`, at {lean}`x`,
+$`\langle R^M(X, Y) Z, W \rangle = \langle R^N(\operatorname{df}(X), \operatorname{df}(Y)) \operatorname{df}(Z), \operatorname{df}(W) \rangle + \langle B(X, W), B(Y, Z) \rangle - \langle B(X, Z), B(Y, W) \rangle`.
+-/
 theorem inner_curvatureOperator_eq_inner_curvatureTensor_add (h : covM.IsLeviCivitaConnection)
     (hcov : CovariantDerivative.IsMetricCompatible (I := J) (V := fun y : N ↦ TangentSpace J y) cov)
     (ht : cov.IsTorsionFree) (hU : IsOpen U) (hxU : x ∈ U) (hf : ContMDiffOn I J 3 f U)
@@ -226,11 +239,12 @@ theorem inner_curvatureOperator_eq_inner_curvatureTensor_add (h : covM.IsLeviCiv
     real_inner_comm (immersionSecondFundamentalForm cov f X W x)]
   ring
 
-/-- **The Gauss equation.** Let `f : M → N` be a map which is `C³` and whose differential
-preserves inner products on an open set `U ∋ x`, `∇^M` the Levi-Civita connection of `M` and `∇^N`
-a smooth metric-compatible torsion-free connection on `N`, with second fundamental form `B`. For
-tangent vectors `u, v, w, z` at `x`,
-`⟪R^M(u, v) w, z⟫ = ⟪R^N(df u, df v) df w, df z⟫ + ⟪B(u, z), B(v, w)⟫ - ⟪B(u, w), B(v, z)⟫`. -/
+/-- *The Gauss equation.* Let $`f : M \to N` be a map which is $`C^3` and whose differential
+preserves inner products on an open set $`U \ni x`, $`\nabla^M` the Levi-Civita connection of
+{lean}`M` and $`\nabla^N` a smooth metric-compatible torsion-free connection on {lean}`N`, with
+second fundamental form $`B`. For tangent vectors $`u, v, w, z` at {lean}`x`,
+$`\langle R^M(u, v) w, z \rangle = \langle R^N(\operatorname{df}(u), \operatorname{df}(v)) \operatorname{df}(w), \operatorname{df}(z) \rangle + \langle B(u, z), B(v, w) \rangle - \langle B(u, w), B(v, z) \rangle`.
+-/
 theorem inner_curvatureTensor_eq_inner_curvatureTensor_add (h : covM.IsLeviCivitaConnection)
     (hcov : CovariantDerivative.IsMetricCompatible (I := J) (V := fun y : N ↦ TangentSpace J y) cov)
     (ht : cov.IsTorsionFree) (hU : IsOpen U) (hxU : x ∈ U) (hf : ContMDiffOn I J 3 f U)
@@ -259,14 +273,16 @@ theorem inner_curvatureTensor_eq_inner_curvatureTensor_add (h : covM.IsLeviCivit
   exact inner_curvatureOperator_eq_inner_curvatureTensor_add h hcov ht hU hxU hf hg
     hX.contMDiffOn hY.contMDiffOn hZ.contMDiffOn (hd hW)
 
-/-- **The Codazzi equation.** Let `f : M → N` be a map which is `C³` and whose differential
-preserves inner products on an open set `U ∋ x`, `∇^M` the Levi-Civita connection of `M` and `∇^N`
-a smooth metric-compatible torsion-free connection on `N`. Write
-`(∇^⊥_X B)(Y, Z) = ∇^⊥_X (B(Y, Z)) - B(∇^M_X Y, Z) - B(Y, ∇^M_X Z)`, where the normal
-covariant derivative `∇^⊥` is `TauCeti.immersionNormalConnection`. For vector fields `X, Y, Z` on
-`M` which are smooth on `U` and a normal vector `ξ` at `x`,
-`⟪R^N(df X, df Y) df Z, ξ⟫ = ⟪(∇^⊥_X B)(Y, Z) - (∇^⊥_Y B)(X, Z), ξ⟫`: the normal part of
-`R^N(df X, df Y) df Z` is `(∇^⊥_X B)(Y, Z) - (∇^⊥_Y B)(X, Z)`. -/
+/-- *The Codazzi equation.* Let $`f : M \to N` be a map which is $`C^3` and whose differential
+preserves inner products on an open set $`U \ni x`, $`\nabla^M` the Levi-Civita connection of
+{lean}`M` and $`\nabla^N` a smooth metric-compatible torsion-free connection on {lean}`N`. Write
+$`(\nabla^\perp_X B)(Y, Z) = \nabla^\perp_X (B(Y, Z)) - B(\nabla^M_X Y, Z) - B(Y, \nabla^M_X Z)`,
+where the normal covariant derivative $`\nabla^\perp` is {name}`TauCeti.immersionNormalConnection`.
+For vector fields $`X, Y, Z` on {lean}`M` which are smooth on {lean}`U` and a normal vector
+{lean}`ξ` at {lean}`x`,
+$`\langle R^N(\operatorname{df}(X), \operatorname{df}(Y)) \operatorname{df}(Z), \xi \rangle = \langle (\nabla^\perp_X B)(Y, Z) - (\nabla^\perp_Y B)(X, Z), \xi \rangle`:
+the normal part of $`R^N(df X, df Y) df Z` is
+$`(\nabla^\perp_X B)(Y, Z) - (\nabla^\perp_Y B)(X, Z)`. -/
 theorem inner_curvatureTensor_eq_inner_codazzi (h : covM.IsLeviCivitaConnection)
     (hcov : CovariantDerivative.IsMetricCompatible (I := J) (V := fun y : N ↦ TangentSpace J y) cov)
     (ht : cov.IsTorsionFree) (hU : IsOpen U) (hxU : x ∈ U) (hf : ContMDiffOn I J 3 f U)
@@ -305,10 +321,11 @@ theorem inner_curvatureTensor_eq_inner_codazzi (h : covM.IsLeviCivitaConnection)
   rw [← htor, map_sub, inner_sub_left]
   ring
 
-/-- **The sectional curvatures of an isometric immersion.** Under the hypotheses of the Gauss
-equation, the sectional curvature of `M` on `u, v` is that of `N` on `df u, df v` plus
-`(⟪B(u, u), B(v, v)⟫ - ‖B(u, v)‖²) / det Gram(u, v)`. For a flat ambient this expresses the
-intrinsic curvature through the second fundamental form alone. -/
+/-- *The sectional curvatures of an isometric immersion.* Under the hypotheses of the Gauss
+equation, the sectional curvature of {lean}`M` on $`u, v` is that of {lean}`N` on
+$`\operatorname{df}(u), \operatorname{df}(v)` plus
+$`(\langle B(u, u), B(v, v) \rangle - \|B(u, v)\|^2) / \det \operatorname{Gram}(u, v)`. For a flat
+ambient this expresses the intrinsic curvature through the second fundamental form alone. -/
 theorem sectionalCurvature_eq_sectionalCurvature_add
     [IsContMDiffRiemannianBundle I 2 E (fun x : M ↦ TangentSpace I x)]
     [IsContMDiffRiemannianBundle J 2 F (fun y : N ↦ TangentSpace J y)]

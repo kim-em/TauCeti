@@ -10,26 +10,28 @@ public import TauCeti.Geometry.Manifold.Riemannian.LieGroup.LeftInvariant
 public import TauCeti.Geometry.Manifold.Riemannian.LieGroup.BiInvariant
 import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.LeviCivita.Regularity
 
+set_option doc.verso true
+
 /-!
 # Connection and curvature of the metric from an Ad-invariant inner product
 
 The smooth left-invariant metric constructed from an Ad-invariant positive inner product on
-`T₁G` is bi-invariant. This file identifies its inner product with an infinitesimally invariant
+$`T_1G` is bi-invariant. This file identifies its inner product with an infinitesimally invariant
 form, so the existing Koszul and curvature calculations apply without a separate infinitesimal
 invariance assumption. In particular its Levi-Civita connection satisfies
-`∇_{X_a} X_b = ½ X_[a,b]` and its curvature at the identity is
-`R(a,b)c = −¼ [[a,b],c]`.
+$`\nabla_{X_a} X_b = \tfrac{1}{2} X_{[a,b]}` and its curvature at the identity is
+$`R(a,b)c = -\tfrac{1}{4} [[a,b],c]`.
 
-The construction is `TauCeti.leftInvariantMetric`, and the connection and curvature calculations
-are `CovariantDerivative.IsLeviCivitaConnection.apply_mulInvariantVectorField` and
-`CovariantDerivative.IsLeviCivitaConnection.curvatureTensor_one`. The implication from group to
-Lie-algebra invariance uses `TauCeti.Lie.lieInvariant_of_adjoint_invariant`.
+The construction is {name}`TauCeti.leftInvariantMetric`, and the connection and curvature
+calculations are {name}`CovariantDerivative.IsLeviCivitaConnection.apply_mulInvariantVectorField`
+and {name}`CovariantDerivative.IsLeviCivitaConnection.curvatureTensor_one`. The implication from
+group to Lie-algebra invariance uses {name}`TauCeti.Lie.lieInvariant_of_adjoint_invariant`.
 
 ## References
 
-* J. Milnor, *Curvatures of left invariant metrics on Lie groups*, Advances in Math. 21
+* J. Milnor, _Curvatures of left invariant metrics on Lie groups_, Advances in Math. 21
   (1976), 293–329.
-* J. M. Lee, *Introduction to Riemannian Manifolds*, second edition, Chapters 3 and 7.
+* J. M. Lee, _Introduction to Riemannian Manifolds_, second edition, Chapters 3 and 7.
 -/
 
 public noncomputable section
@@ -83,7 +85,8 @@ theorem leviCivitaConnection_leftInvariantMetric_mulInvariantVectorField
     (lieInvariant_inner_leftInvariantMetric b hsymm hpos had) a c x
 
 /-- For the metric from an Ad-invariant inner product, the curvature at the identity is
-`R(a,c)d = −¼ [[a,c],d]`, in the convention where the round sphere has positive curvature. -/
+$`R(a,c)d = -\tfrac{1}{4} [[a,c],d]`, in the convention where the round sphere has positive
+curvature. -/
 theorem curvatureTensor_leftInvariantMetric_one (a c d : TangentSpace I (1 : G)) :
     letI : T2Space G := I.t2Space_of_lieGroup ∞
     letI : RiemannianBundle (fun x : G ↦ TangentSpace I x) :=

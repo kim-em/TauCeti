@@ -13,74 +13,78 @@ public import TauCeti.Geometry.Manifold.VectorBundle.Riemannian.Conformal
 import Mathlib.Geometry.Manifold.VectorBundle.ContMDiffSection
 import TauCeti.Geometry.Manifold.ContMDiff.MFDeriv
 import TauCeti.Geometry.Manifold.VectorBundle.Tangent.OpensModelSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pullback Riemannian metrics
 
-Let `b` be a family of bilinear forms on the tangent spaces of a manifold `N`, for instance a
-Riemannian metric, that is a `C^n` section near `f x₀`, where `f : M → N` is a map that is
-`C^(n+1)` at a point `x₀`. Pulling `b` back along the differential of `f` gives at each point `x`
-the bilinear form `(v, w) ↦ b_{f x}(df_x v, df_x w)` on `T_x M`. This file proves that the family
-of these forms is `C^n` at `x₀`, as a section of the bundle of bilinear forms on the tangent bundle
-of `M`.
+Let $`b` be a family of bilinear forms on the tangent spaces of a manifold $`N`, for instance a
+Riemannian metric, that is a $`C^n` section near $`f x_0`, where $`f : M \to N` is a map that is
+$`C^{n+1}` at a point $`x_0`. Pulling $`b` back along the differential of $`f` gives at each point
+$`x` the bilinear form $`(v, w) \mapsto b_{f x}(df_x v, df_x w)` on $`T_x M`. This file proves that
+the family of these forms is $`C^n` at $`x_0`, as a section of the bundle of bilinear forms on the
+tangent bundle of $`M`.
 
-No injectivity of the differential is assumed: the statement is only about smoothness. When `b` is
+No injectivity of the differential is assumed: the statement is only about smoothness. When $`b` is
 positive definite (for instance a Riemannian metric), the pulled-back forms are positive definite
-exactly where `df` is injective. This is the regularity
+exactly where $`df` is injective. This is the regularity
 input for Riemannian metrics that are defined by pulling back along local diffeomorphisms, such as
 the metric that a manifold with a geometric structure receives through its charts.
 
 ## Main results
 
-* `Bundle.trivializationAt_bilinearForm_apply`: a bilinear form on `T_x M`, read in the bundle
-  chart at `x₀`, is pulled back along the tangent coordinate change from `x₀` to `x`.
-* `Bundle.contMDiff_const_bilinearForm`: a constant bilinear form on a model space is a `C^n`
-  section of the bundle of bilinear forms on its tangent spaces.
-* `Bundle.contMDiffAt_trivializationAt_bilinearForm_pullback`: the pullback of a `C^n` family of
-  bilinear forms along linear maps that are `C^n` in tangent coordinates, both depending on a
-  parameter, is `C^n` when read in a bundle chart. This gives the joint regularity of pullbacks
-  along families of maps.
-* `Bundle.contMDiffAt_bilinearForm_pullback_of_inTangentCoordinates`: the pullback of a `C^n`
-  family of bilinear forms along a family of linear maps that is `C^n` in tangent coordinates is a
-  `C^n` section.
-* `Bundle.contMDiffAt_bilinearForm_pullback`: the pullback of a family of bilinear forms that is
-  `C^n` at `f x₀`, along a map `f` that is `C^(n+1)` at `x₀`, is a `C^n` section at `x₀`.
-* `Bundle.RiemannianMetric.pullback`, `Bundle.RiemannianMetric.pullback_id`,
-  `Bundle.RiemannianMetric.pullback_comp_inner_mfderiv`,
-  `Bundle.RiemannianMetric.pullback_comp_inner`, and
-  `Bundle.RiemannianMetric.pullback_comp`: the bare Riemannian metric pulled back along a map
-  with injective manifold derivative and its identity/composition laws.
-* `Bundle.ContMDiffRiemannianMetric.contMDiffAt_pullback`: the special case of a `C^n` Riemannian
-  metric.
-* `ContMDiff.isContMDiffRiemannianBundle_of_inner_mfderiv`: a map preserving tangent inner
+* {forward}`Bundle.trivializationAt_bilinearForm_apply`: a bilinear form on $`T_x M`, read in the
+  bundle chart at $`x_0`, is pulled back along the tangent coordinate change from $`x_0` to $`x`.
+* {forward}`Bundle.contMDiff_const_bilinearForm`: a constant bilinear form on a model space is a
+  $`C^n` section of the bundle of bilinear forms on its tangent spaces.
+* {forward}`Bundle.contMDiffAt_trivializationAt_bilinearForm_pullback`: the pullback of a $`C^n`
+  family of bilinear forms along linear maps that are $`C^n` in tangent coordinates, both depending
+  on a parameter, is $`C^n` when read in a bundle chart. This gives the joint regularity of
+  pullbacks along families of maps.
+* {forward}`Bundle.contMDiffAt_bilinearForm_pullback_of_inTangentCoordinates`: the pullback of a
+  $`C^n` family of bilinear forms along a family of linear maps that is $`C^n` in tangent
+  coordinates is a $`C^n` section.
+* {forward}`Bundle.contMDiffAt_bilinearForm_pullback`: the pullback of a family of bilinear forms
+  that is $`C^n` at $`f x_0`, along a map $`f` that is $`C^{n+1}` at $`x_0`, is a $`C^n` section at
+  $`x_0`.
+* {forward}`Bundle.RiemannianMetric.pullback`, {forward}`Bundle.RiemannianMetric.pullback_id`,
+  {forward}`Bundle.RiemannianMetric.pullback_comp_inner_mfderiv`,
+  {forward}`Bundle.RiemannianMetric.pullback_comp_inner`, and
+  {forward}`Bundle.RiemannianMetric.pullback_comp`: the bare Riemannian metric pulled back along a
+  map with injective manifold derivative and its identity/composition laws.
+* {forward}`Bundle.ContMDiffRiemannianMetric.contMDiffAt_pullback`: the special case of a $`C^n`
+  Riemannian metric.
+* {forward}`ContMDiff.isContMDiffRiemannianBundle_of_inner_mfderiv`: a map preserving tangent inner
   products transfers metric regularity from its target to its source.
-* `Bundle.ContMDiffRiemannianMetric.contMDiff_smul_pullback_of_tsupport`: a weighted pullback
-  is a `C^n` section when the weight is `C^n` and the map is `C^(n+1)` on an open set
+* {forward}`Bundle.ContMDiffRiemannianMetric.contMDiff_smul_pullback_of_tsupport`: a weighted
+  pullback is a $`C^n` section when the weight is $`C^n` and the map is $`C^{n+1}` on an open set
   containing the topological support of the weight.
-* `Bundle.ContMDiffRiemannianMetric.pullback` and
-  `Bundle.ContMDiffRiemannianMetric.orthonormal_pullback_iff`: the `C^n` Riemannian metric obtained
-  from an immersion by pulling back the target metric (built on `Bundle.RiemannianMetric.pullback`),
-  and its orthonormality criterion.
-* `Bundle.ContMDiffRiemannianMetric.pullback_id`,
-  `Bundle.ContMDiffRiemannianMetric.pullback_comp_inner`, and
-  `Bundle.ContMDiffRiemannianMetric.pullback_comp`: the functoriality laws for smooth pullback
-  metrics, derived from the bare laws.
-* `Bundle.ContMDiffRiemannianMetric.contMDiffAt_uncurry_bilinearForm_pullback` and
-  `Bundle.ContMDiffRiemannianMetric.contMDiffAt_uncurry_pullback`: the bilinear forms induced by
-  a family of maps jointly `C^(n+1)` at a point are jointly `C^n` there, and so are the metrics
-  induced by a jointly `C^(n+1)` family of immersions.
-* `Bundle.ContMDiffRiemannianMetric.contMDiffAt_uncurry_pullback_metric`: the metrics induced by
-  a fixed `C^(n+1)` immersion inherit joint `C^n` regularity from an ambient metric
+* {forward}`Bundle.ContMDiffRiemannianMetric.pullback` and
+  {forward}`Bundle.ContMDiffRiemannianMetric.orthonormal_pullback_iff`: the $`C^n` Riemannian metric
+  obtained from an immersion by pulling back the target metric (built on
+  {forward}`Bundle.RiemannianMetric.pullback`), and its orthonormality criterion.
+* {forward}`Bundle.ContMDiffRiemannianMetric.pullback_id`,
+  {forward}`Bundle.ContMDiffRiemannianMetric.pullback_comp_inner`, and
+  {forward}`Bundle.ContMDiffRiemannianMetric.pullback_comp`: the functoriality laws for smooth
+  pullback metrics, derived from the bare laws.
+* {forward}`Bundle.ContMDiffRiemannianMetric.contMDiffAt_uncurry_bilinearForm_pullback` and
+  {forward}`Bundle.ContMDiffRiemannianMetric.contMDiffAt_uncurry_pullback`: the bilinear forms
+  induced by a family of maps jointly $`C^{n+1}` at a point are jointly $`C^n` there, and so are the
+  metrics induced by a jointly $`C^{n+1}` family of immersions.
+* {forward}`Bundle.ContMDiffRiemannianMetric.contMDiffAt_uncurry_pullback_metric`: the metrics
+  induced by a fixed $`C^{n+1}` immersion inherit joint $`C^n` regularity from an ambient metric
   parametrised by a manifold.
-* `Bundle.ContMDiffRiemannianMetric.pullback_rescale`: pulling back commutes with conformal
-  rescaling, `f^* (h g) = (h ∘ f) f^* g`.
-* `Bundle.ContMDiffRiemannianMetric.conformalClass_pullback`: along a map with a `C^n` left
-  inverse, such as a diffeomorphism, the conformal class of `f^* g` is the pullback of the
-  conformal class of `g`.
+* {forward}`Bundle.ContMDiffRiemannianMetric.pullback_rescale`: pulling back commutes with conformal
+  rescaling, $`f^* (h g) = (h \circ f) f^* g`.
+* {forward}`Bundle.ContMDiffRiemannianMetric.conformalClass_pullback`: along a map with a $`C^n`
+  left inverse, such as a diffeomorphism, the conformal class of $`f^* g` is the pullback of the
+  conformal class of $`g`.
 
 ## References
 
-* J. M. Lee, *Introduction to Riemannian Manifolds*, 2nd ed., Springer GTM 176 (2018), Chapter 2
+* J. M. Lee, _Introduction to Riemannian Manifolds_, 2nd ed., Springer GTM 176 (2018), Chapter 2
   (pullback metrics).
 -/
 
@@ -102,9 +106,9 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 /-! ### Bilinear forms on tangent spaces in bundle coordinates -/
 
-/-- A bilinear form on `T_x M`, read in the trivialization of the bundle of bilinear forms at
-`x₀`, is pulled back along the tangent coordinate change from the chart at `x₀` to the chart at
-`x`. -/
+/-- A bilinear form on $`T_x M`, read in the trivialization of the bundle of bilinear forms at
+{lean}`x₀`, is pulled back along the tangent coordinate change from the chart at {lean}`x₀` to the
+chart at {lean}`x`. -/
 theorem trivializationAt_bilinearForm_apply {x₀ x : M} (hx : x ∈ (chartAt H x₀).source)
     (B : TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ) (v w : E) :
     (trivializationAt (E →L[ℝ] E →L[ℝ] ℝ)
@@ -121,7 +125,7 @@ theorem trivializationAt_bilinearForm_apply {x₀ x : M} (hx : x ∈ (chartAt H 
   -- `tangentCoordChange` is an abbreviation for this coordinate change of the tangent bundle.
   rfl
 
-/-- Read in the trivialization at `x` itself, a bilinear form on `T_x M` is unchanged. -/
+/-- Read in the trivialization at {lean}`x` itself, a bilinear form on $`T_x M` is unchanged. -/
 @[simp]
 theorem trivializationAt_self_bilinearForm_apply (x : M)
     (B : TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ) (v w : E) :
@@ -132,7 +136,7 @@ theorem trivializationAt_self_bilinearForm_apply (x : M)
     tangentCoordChange_self (mem_extChartAt_source x),
     tangentCoordChange_self (mem_extChartAt_source x)]
 
-/-- A bilinear form on `T_x M`, read in the trivialization at `x₀`, as a continuous linear
+/-- A bilinear form on $`T_x M`, read in the trivialization at {lean}`x₀`, as a continuous linear
 function of the form. -/
 theorem trivializationAt_bilinearForm_eq_pullbackBilinL {x₀ x : M}
     (hx : x ∈ (chartAt H x₀).source) (B : TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ) :
@@ -144,9 +148,9 @@ theorem trivializationAt_bilinearForm_eq_pullbackBilinL {x₀ x : M}
   rw [trivializationAt_bilinearForm_apply hx]
   exact (ContinuousLinearMap.pullbackBilinL_apply (V := E) (W := E) _ _ v w).symm
 
-/-- **A constant bilinear form on a model space is a smooth field.** A fixed bilinear form `c` on
-`E`, taken at every point as a bilinear form on the tangent space of `E`, is a `C^n` section of the
-bundle of bilinear forms on the tangent spaces of `E`. -/
+/-- *A constant bilinear form on a model space is a smooth field.* A fixed bilinear form {lean}`c`
+on {lean}`E`, taken at every point as a bilinear form on the tangent space of {lean}`E`, is a $`C^n`
+section of the bundle of bilinear forms on the tangent spaces of {lean}`E`. -/
 theorem contMDiff_const_bilinearForm (c : E →L[ℝ] E →L[ℝ] ℝ) :
     ContMDiff 𝓘(ℝ, E) (𝓘(ℝ, E).prod 𝓘(ℝ, E →L[ℝ] E →L[ℝ] ℝ)) n
       (fun z : E ↦ TotalSpace.mk' (E →L[ℝ] E →L[ℝ] ℝ)
@@ -211,15 +215,16 @@ theorem contMDiffWithinAt_trivializationAt_bilinearForm_pullback
       Trivialization.symmL_continuousLinearMapAt _ hfy]
   exact hsmooth.congr_of_eventuallyEq heq (heq.self_of_nhdsWithin hp₀)
 
-/-- Pull back a family `b p` of bilinear forms on the tangent spaces `T_{f p} N`, depending on a
-parameter `p` and `C^n` along `f` at `p₀`, along a family of linear maps
-`L p : T_{g p} M → T_{f p} N` that is `C^n` at `p₀` in tangent coordinates. Read in the
-trivialization of the bundle of bilinear forms on `T M` at `g p₀`, the resulting family of
-bilinear forms `(v, w) ↦ b p (L p v, L p w)` on `T_{g p} M` is `C^n` at `p₀`.
+/-- Pull back a family $`b(p)` of bilinear forms on the tangent spaces $`T_{f p} N`, depending on a
+parameter $`p` and $`C^n` along {lean}`f` at {lean}`p₀`, along a family of linear maps
+$`L p : T_{g p} M \to T_{f p} N` that is $`C^n` at {lean}`p₀` in tangent coordinates. Read in the
+trivialization of the bundle of bilinear forms on $`T M` at {lean}`g p₀`, the resulting family of
+bilinear forms $`(v, w) \mapsto b(p)(L(p)(v), L(p)(w))` on $`T_{g p} M` is $`C^n` at {lean}`p₀`.
 
-For `g = id` this says that the pulled-back forms are a `C^n` section
-(`Bundle.contMDiffAt_bilinearForm_pullback_of_inTangentCoordinates`). Other choices of `g`, such
-as a projection `M × P → M`, give the joint regularity of pullbacks along families of maps. -/
+For $`g = \operatorname{id}` this says that the pulled-back forms are a $`C^n` section
+({forward}`Bundle.contMDiffAt_bilinearForm_pullback_of_inTangentCoordinates`). Other choices of
+{lean}`g`, such as a projection $`M \times P \to M`, give the joint regularity of pullbacks along
+families of maps. -/
 theorem contMDiffAt_trivializationAt_bilinearForm_pullback
     {EP : Type*} [NormedAddCommGroup EP] [NormedSpace ℝ EP]
     {HP : Type*} [TopologicalSpace HP] {IP : ModelWithCorners ℝ EP HP}
@@ -239,10 +244,10 @@ theorem contMDiffAt_trivializationAt_bilinearForm_pullback
     contMDiffWithinAt_trivializationAt_bilinearForm_pullback (Set.mem_univ p₀)
       hg.continuousWithinAt hb.contMDiffWithinAt hL.contMDiffWithinAt
 
-/-- Pull back a family `b x` of bilinear forms on the tangent spaces `T_{f x} N`, a `C^n` section
-along `f` at `x₀`, along a family of linear maps `L x : T_x M → T_{f x} N` that is `C^n` at `x₀` in
-tangent coordinates. The result, the family of bilinear forms `(v, w) ↦ b x (L x v, L x w)`, is a
-`C^n` section at `x₀`. -/
+/-- Pull back a family $`b(x)` of bilinear forms on the tangent spaces $`T_{f x} N`, a $`C^n`
+section along {lean}`f` at {lean}`x₀`, along a family of linear maps $`L x : T_x M \to T_{f x} N`
+that is $`C^n` at {lean}`x₀` in tangent coordinates. The result, the family of bilinear forms
+$`(v, w) \mapsto b(x)(L(x)(v), L(x)(w))`, is a $`C^n` section at {lean}`x₀`. -/
 theorem contMDiffAt_bilinearForm_pullback_of_inTangentCoordinates {f : M → N}
     {b : ∀ x : M, TangentSpace J (f x) →L[ℝ] TangentSpace J (f x) →L[ℝ] ℝ}
     {L : ∀ x : M, TangentSpace I x →L[ℝ] TangentSpace J (f x)} {x₀ : M}
@@ -257,9 +262,10 @@ theorem contMDiffAt_bilinearForm_pullback_of_inTangentCoordinates {f : M → N}
   (contMDiffAt_section_iff x₀).2 <|
     contMDiffAt_trivializationAt_bilinearForm_pullback (g := id) continuousAt_id hb hL
 
-/-- The pullback of a family `b` of bilinear forms on the tangent spaces of `N` that is a `C^n`
-section at `f x₀`, along a map `f` that is `C^(n+1)` at `x₀`, is a `C^n` section at `x₀`: the family
-of bilinear forms `(v, w) ↦ b_{f x}(df_x v, df_x w)`. -/
+/-- The pullback of a family {lean}`b` of bilinear forms on the tangent spaces of {lean}`N` that is
+a $`C^n` section at {lean}`f x₀`, along a map {lean}`f` that is $`C^{n+1}` at {lean}`x₀`, is a
+$`C^n` section at {lean}`x₀`: the family of bilinear forms
+$`(v, w) \mapsto b_{f x}(df_x v, df_x w)`. -/
 theorem contMDiffAt_bilinearForm_pullback
     {b : ∀ y : N, TangentSpace J y →L[ℝ] TangentSpace J y →L[ℝ] ℝ} {f : M → N} {x₀ : M}
     (hb : ContMDiffAt J (J.prod 𝓘(ℝ, F →L[ℝ] F →L[ℝ] ℝ)) n
@@ -280,8 +286,8 @@ variable [FiniteDimensional ℝ E]
 
 omit [IsManifold I 1 M] [IsManifold J 1 N] in
 /-- Pull back a bare Riemannian metric along a map whose manifold derivative is injective at every
-point. At `x`, the inner product is the target metric at `f x` evaluated on the two images under the
-manifold derivative of `f`. -/
+point. At $`x`, the inner product is the target metric at $`f(x)` evaluated on the two images under
+the manifold derivative of {lean}`f`. -/
 noncomputable def pullback (g : RiemannianMetric (fun y : N ↦ TangentSpace J y)) (f : M → N)
     (hinj : ∀ x, Function.Injective (mfderiv I J f x)) :
     RiemannianMetric (fun x : M ↦ TangentSpace I x) where
@@ -331,10 +337,10 @@ variable {G : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G]
   {P : Type*} [TopologicalSpace P] [ChartedSpace H'' P]
 
 omit [IsManifold I 1 M] [IsManifold J 1 N] in
-/-- **Chain rule for the bare pullback metric.** At a point where `f` and `h` are differentiable,
-the bare pullback metric `(h ∘ f)^* g` at `x` applies `g` at `h (f x)` to the images of the two
-tangent vectors under `dh_{f x} ∘ df_x`. The intermediate manifold need not be
-finite-dimensional. -/
+/-- *Chain rule for the bare pullback metric.* At a point where {lean}`f` and {lean}`h` are
+differentiable, the bare pullback metric $`(h \circ f)^* g` at {lean}`x` applies {lean}`g` at
+{lean}`h (f x)` to the images of the two tangent vectors under $`dh_{f x} \circ df_x`. The
+intermediate manifold need not be finite-dimensional. -/
 theorem pullback_comp_inner_mfderiv
     (g : RiemannianMetric (fun z : P ↦ TangentSpace K z)) {h : N → P} {f : M → N} {x : M}
     (hh : MDifferentiableAt J K h (f x)) (hf : MDifferentiableAt I J f x)
@@ -347,8 +353,8 @@ theorem pullback_comp_inner_mfderiv
     ContinuousLinearMap.comp_apply, Function.comp_apply]
 
 omit [IsManifold I 1 M] [IsManifold J 1 N] in
-/-- For a composite map `h ∘ f`, the bare pullback metric `(h ∘ f)^* g` at `x` evaluates as
-`h^* g` applied to the differential of `f` at `x`. -/
+/-- For a composite map $`h \circ f`, the bare pullback metric $`(h \circ f)^* g` at {lean}`x`
+evaluates as $`h^* g` applied to the differential of {lean}`f` at {lean}`x`. -/
 theorem pullback_comp_inner [FiniteDimensional ℝ F]
     (g : RiemannianMetric (fun z : P ↦ TangentSpace K z)) {h : N → P} {f : M → N} {x : M}
     (hh : MDifferentiableAt J K h (f x)) (hf : MDifferentiableAt I J f x)
@@ -380,8 +386,9 @@ end RiemannianMetric
 
 namespace ContMDiffRiemannianMetric
 
-/-- The pullback of a `C^n` Riemannian metric `g` along a map `f` that is `C^(n+1)` at `x₀`, the
-family of bilinear forms `(v, w) ↦ g_{f x}(df_x v, df_x w)`, is a `C^n` section at `x₀`. -/
+/-- The pullback of a $`C^n` Riemannian metric {lean}`g` along a map {lean}`f` that is $`C^{n+1}` at
+{lean}`x₀`, the family of bilinear forms $`(v, w) \mapsto g_{f x}(df_x v, df_x w)`, is a $`C^n`
+section at {lean}`x₀`. -/
 theorem contMDiffAt_pullback
     (g : ContMDiffRiemannianMetric J n F (fun y : N ↦ TangentSpace J y)) {f : M → N} {x₀ : M}
     (hf : ContMDiffAt I J (n + 1) f x₀) :
@@ -393,8 +400,8 @@ theorem contMDiffAt_pullback
   contMDiffAt_bilinearForm_pullback (g.contMDiff (f x₀)) hf
 
 open Function Set in
-/-- Weighting the pullback of a `C^n` metric by a `C^n` scalar function gives a global
-`C^n` section if the map is `C^(n+1)` on an open set containing the weight's topological
+/-- Weighting the pullback of a $`C^n` metric by a $`C^n` scalar function gives a global
+$`C^n` section if the map is $`C^{n+1}` on an open set containing the weight's topological
 support. -/
 theorem contMDiff_smul_pullback_of_tsupport
     (g : ContMDiffRiemannianMetric J n F (fun y : N ↦ TangentSpace J y))
@@ -410,9 +417,10 @@ theorem contMDiff_smul_pullback_of_tsupport
       ((g.inner (f x)).comp (mfderiv I J f x))) hU haU fun x hx ↦ ?_
   exact (g.contMDiffAt_pullback (hf.contMDiffAt (hU.mem_nhds hx))).contMDiffWithinAt
 
-/-- **Joint regularity of pulled-back bilinear forms.** For a `C^n` Riemannian metric `g` and a
-family of maps `Φ_t`, parametrised by a manifold and jointly `C^(n+1)` at `(t₀, x₀)`, the bilinear
-forms `(v, w) ↦ g_{Φ_t x}(dΦ_t v, dΦ_t w)` are `C^n` jointly in `(t, x)` at `(t₀, x₀)`. -/
+/-- *Joint regularity of pulled-back bilinear forms.* For a $`C^n` Riemannian metric {lean}`g` and a
+family of maps $`\Phi_t`, parametrised by a manifold and jointly $`C^{n+1}` at $`(t_0, x_0)`, the
+bilinear forms $`(v, w) \mapsto g_{\Phi_t(x)}(d\Phi_t v, d\Phi_t w)` are $`C^n` jointly in $`(t, x)`
+at $`(t_0, x_0)`. -/
 theorem contMDiffAt_uncurry_bilinearForm_pullback
     {EP : Type*} [NormedAddCommGroup EP] [NormedSpace ℝ EP]
     {HP : Type*} [TopologicalSpace HP] {IP : ModelWithCorners ℝ EP HP}
@@ -433,8 +441,8 @@ theorem contMDiffAt_uncurry_bilinearForm_pullback
 
 variable [FiniteDimensional ℝ E]
 
-/-- Pull back a smooth Riemannian metric along a smooth immersion. At `x`, the inner product is
-the target metric at `f x` evaluated on the two images under the manifold derivative of `f`.
+/-- Pull back a smooth Riemannian metric along a smooth immersion. At $`x`, the inner product is
+the target metric at $`f(x)` evaluated on the two images under the manifold derivative of {lean}`f`.
 Injectivity of the derivative makes this form positive definite. -/
 noncomputable def pullback
     (g : ContMDiffRiemannianMetric J n F (fun y : N ↦ TangentSpace J y)) (f : M → N)
@@ -444,7 +452,8 @@ noncomputable def pullback
   let p := g.toRiemannianMetric.pullback f hinj
   ⟨p.inner, p.symm, p.pos, p.isVonNBounded, fun x ↦ g.contMDiffAt_pullback (hf x)⟩
 
-/-- Pulling back a `C^n` metric commutes with forgetting regularity via `toRiemannianMetric`. -/
+/-- Pulling back a $`C^n` metric commutes with forgetting regularity via {name}`toRiemannianMetric`.
+-/
 @[simp]
 theorem toRiemannianMetric_pullback
     (g : ContMDiffRiemannianMetric J n F (fun y : N ↦ TangentSpace J y)) (f : M → N)
@@ -463,9 +472,9 @@ theorem pullback_inner
       g.inner (f x) (mfderiv I J f x v) (mfderiv I J f x w) :=
   (rfl)
 
-/-- A family of tangent vectors at `x` is orthonormal for the pullback metric
-`g.pullback f hf hinj` if and only if its image under `mfderiv I J f x` is orthonormal for `g` at
-`f x`. -/
+/-- A family of tangent vectors at {lean}`x` is orthonormal for the pullback metric
+{lean}`g.pullback f hf hinj` if and only if its image under {lean}`mfderiv I J f x` is orthonormal
+for {lean}`g` at {lean}`f x`. -/
 theorem orthonormal_pullback_iff {ι : Type*} [DecidableEq ι]
     (g : ContMDiffRiemannianMetric J n F (fun y : N ↦ TangentSpace J y)) (f : M → N)
     (hf : ContMDiff I J (n + 1) f)
@@ -505,8 +514,9 @@ theorem pullback_congr
   subst h
   rfl
 
-/-- Pulling back along maps that agree near `x` gives the same inner product at `x`, whatever the
-regularity and injectivity proofs supplied. This is the local form of `pullback_congr`. -/
+/-- Pulling back along maps that agree near {lean}`x` gives the same inner product at {lean}`x`,
+whatever the regularity and injectivity proofs supplied. This is the local form of
+{name}`pullback_congr`. -/
 theorem pullback_inner_congr_of_eventuallyEq
     (g : ContMDiffRiemannianMetric J n F (fun y : N ↦ TangentSpace J y)) {f₁ f₂ : M → N}
     {x : M} (h : f₁ =ᶠ[𝓝 x] f₂) (hf₁ : ContMDiff I J (n + 1) f₁)
@@ -518,8 +528,9 @@ theorem pullback_inner_congr_of_eventuallyEq
   -- `EventuallyEq.mfderiv_eq` inserts `tangentSpaceCast`, which is the identity by definition.
   rfl
 
-/-- The induced metrics of a family of immersions agree with `F_{t₀}^* g` outside `K` for `t` near
-`t₀` when `F_t = F_{t₀}` outside a closed set `K` for `t` near `t₀`. -/
+/-- The induced metrics of a family of immersions agree with $`F_{t_0}^* g` outside {lean}`K` for
+$`t` near {lean}`t₀` when $`F_t = F_{t_0}` outside a closed set {lean}`K` for $`t` near {lean}`t₀`.
+-/
 theorem eventually_forall_notMem_pullback_inner_eq
     (g : ContMDiffRiemannianMetric J n F (fun y : N ↦ TangentSpace J y)) {Φ : ℝ → M → N}
     (hΦ : ContMDiff (𝓘(ℝ).prod I) J (n + 1) (Function.uncurry Φ))
@@ -541,9 +552,9 @@ theorem pullback_id
     g.pullback id hf hinj = g :=
   ext fun x v w ↦ congrArg (fun m ↦ m.inner x v w) (g.toRiemannianMetric.pullback_id hinj)
 
-/-- **Joint regularity of induced metrics.** The metrics `F_t^* g` induced by a jointly
-`C^(n+1)` family of immersions `F_t`, parametrised by a manifold, from a `C^n` metric `g` have
-inner products that are `C^n` jointly in `(t, x)`. -/
+/-- *Joint regularity of induced metrics.* The metrics $`F_t^* g` induced by a jointly $`C^{n+1}`
+family of immersions $`F_t`, parametrised by a manifold, from a $`C^n` metric {lean}`g` have inner
+products that are $`C^n` jointly in $`(t, x)`. -/
 theorem contMDiffAt_uncurry_pullback
     {EP : Type*} [NormedAddCommGroup EP] [NormedSpace ℝ EP]
     {HP : Type*} [TopologicalSpace HP] {IP : ModelWithCorners ℝ EP HP}
@@ -560,7 +571,7 @@ theorem contMDiffAt_uncurry_pullback
   -- only to construct the metrics `F_t^* g`.
   g.contMDiffAt_uncurry_bilinearForm_pullback hΦ.contMDiffAt
 
-/-- The inner products induced by a fixed `C^(n+1)` immersion inherit the joint `C^n`
+/-- The inner products induced by a fixed $`C^{n+1}` immersion inherit the joint $`C^n`
 regularity of a manifold-parametrised ambient metric along the image of the immersion. -/
 theorem contMDiffAt_uncurry_pullback_metric
     {EP : Type*} [NormedAddCommGroup EP] [NormedSpace ℝ EP]
@@ -615,8 +626,8 @@ variable {G : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G]
   {H'' : Type*} [TopologicalSpace H''] {K : ModelWithCorners ℝ G H''}
   {P : Type*} [TopologicalSpace P] [ChartedSpace H'' P] [IsManifold K 1 P]
 
-/-- For a composite map `h ∘ f`, the pullback metric `(h ∘ f)^* g` at `x` evaluates as `h^* g`
-applied to the differential of `f` at `x`. -/
+/-- For a composite map $`h \circ f`, the pullback metric $`(h \circ f)^* g` at {lean}`x` evaluates
+as $`h^* g` applied to the differential of {lean}`f` at {lean}`x`. -/
 theorem pullback_comp_inner
     [FiniteDimensional ℝ F]
     (g : ContMDiffRiemannianMetric K n G (fun z : P ↦ TangentSpace K z))
@@ -651,8 +662,8 @@ theorem pullback_comp
 variable {g : ContMDiffRiemannianMetric J n F (fun y : N ↦ TangentSpace J y)} {f : M → N}
   {hf : ContMDiff I J (n + 1) f} {hinj : ∀ x, Function.Injective (mfderiv I J f x)}
 
-/-- Pulling back commutes with conformal rescaling: the pullback of `h g` is `(h ∘ f)` times the
-pullback of `g`. -/
+/-- Pulling back commutes with conformal rescaling: the pullback of $`h g` is $`(h \circ f)` times
+the pullback of {lean}`g`. -/
 @[simp]
 theorem pullback_rescale (h : N → ℝ) (hh : ContMDiff J 𝓘(ℝ) n h) (hh_pos : ∀ y, 0 < h y) :
     (g.rescale h hh hh_pos).pullback f hf hinj =
@@ -661,7 +672,7 @@ theorem pullback_rescale (h : N → ℝ) (hh : ContMDiff J 𝓘(ℝ) n h) (hh_po
   ext x v w
   simp
 
-/-- The pullback of a metric conformal to `g` is conformal to the pullback of `g`. -/
+/-- The pullback of a metric conformal to {lean}`g` is conformal to the pullback of {lean}`g`. -/
 theorem pullback_mem_conformalClass_pullback
     {g' : ContMDiffRiemannianMetric J n F (fun y : N ↦ TangentSpace J y)}
     (h : g' ∈ g.conformalClass) :
@@ -670,8 +681,8 @@ theorem pullback_mem_conformalClass_pullback
   rw [pullback_rescale]
   exact rescale_mem_conformalClass _
 
-/-- Along a map `f` with a `C^n` left inverse, for instance a `C^(n+1)` diffeomorphism, the
-conformal class of the pullback of `g` is the pullback of the conformal class of `g`. -/
+/-- Along a map {lean}`f` with a $`C^n` left inverse, for instance a $`C^{n+1}` diffeomorphism, the
+conformal class of the pullback of {lean}`g` is the pullback of the conformal class of {lean}`g`. -/
 theorem conformalClass_pullback {f' : N → M} (hf' : ContMDiff J I n f')
     (hff' : Function.LeftInverse f' f) :
     (g.pullback f hf hinj).conformalClass = (·.pullback f hf hinj) '' g.conformalClass := by
@@ -690,9 +701,9 @@ end ContMDiffRiemannianMetric
 
 open scoped InnerProductSpace
 
-/-- The metric of `M` is `C^n` when a `C^(n+1)` map from `M` into a manifold with a `C^n`
-Riemannian metric preserves the inner products of the tangent spaces: it is the pullback of the
-metric of the target. -/
+/-- The metric of {lean}`M` is $`C^n` when a $`C^{n+1}` map from {lean}`M` into a manifold with a
+$`C^n` Riemannian metric preserves the inner products of the tangent spaces: it is the pullback of
+the metric of the target. -/
 theorem _root_.ContMDiff.isContMDiffRiemannianBundle_of_inner_mfderiv
     [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
     [RiemannianBundle (fun y : N ↦ TangentSpace J y)]

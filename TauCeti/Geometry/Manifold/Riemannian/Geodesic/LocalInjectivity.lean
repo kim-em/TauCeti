@@ -7,6 +7,9 @@ module
 
 public import TauCeti.Geometry.Manifold.MFDeriv.LocalInjectivity
 public import TauCeti.Geometry.Manifold.Riemannian.Geodesic.ConstantSpeed
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Local injectivity of geodesics
@@ -17,15 +20,15 @@ to extract simple geodesic arcs from radial geodesics.
 
 ## Main results
 
-* `TauCeti.Manifold.IsGeodesicCurveOn.exists_mem_nhds_injOn`: a geodesic with nonzero velocity
-  is locally injective at interior parameters in the same connected component.
-* `TauCeti.Manifold.exists_mem_nhds_injOn_maximalGeodesic`: a maximal geodesic with nonzero
+* {forward}`TauCeti.Manifold.IsGeodesicCurveOn.exists_mem_nhds_injOn`: a geodesic with nonzero
+  velocity is locally injective at interior parameters in the same connected component.
+* {forward}`TauCeti.Manifold.exists_mem_nhds_injOn_maximalGeodesic`: a maximal geodesic with nonzero
   initial velocity is locally injective on its maximal interval.
 
 ## References
 
-* M. P. do Carmo, *Riemannian Geometry*, Birkhäuser, 1992, Ch. 3, §3.
-* J. M. Lee, *Introduction to Riemannian Manifolds*, Springer, 2018, Ch. 5 and 6.
+* M. P. do Carmo, _Riemannian Geometry_, Birkhäuser, 1992, Ch. 3, §3.
+* J. M. Lee, _Introduction to Riemannian Manifolds_, Springer, 2018, Ch. 5 and 6.
 -/
 
 public section
@@ -43,8 +46,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
   [IsContMDiffRiemannianBundle I 1 E (fun x : M ↦ TangentSpace I x)]
 
-/-- A geodesic with nonzero velocity at `a` is locally injective at every interior parameter in
-its connected component. -/
+/-- A geodesic with nonzero velocity at {lean}`a` is locally injective at every interior parameter
+in its connected component. -/
 theorem IsGeodesicCurveOn.exists_mem_nhds_injOn {γ : ℝ → M} {s : Set ℝ}
     (h : IsGeodesicCurveOn I γ s) {a t : ℝ} (ht : t ∈ connectedComponentIn s a)
     (hs : s ∈ 𝓝 t) (ha : curveVelocityWithin I γ s a ≠ 0) :
@@ -62,7 +65,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [IsContMDiffRiemannianBundle I ∞ E (fun x : M ↦ TangentSpace I x)]
   {p : M} {v : TangentSpace I p}
 
-/-- **Geodesics are locally injective.** A maximal geodesic with nonzero initial velocity is
+/-- *Geodesics are locally injective.* A maximal geodesic with nonzero initial velocity is
 injective on a neighbourhood of each parameter of its maximal interval. -/
 theorem exists_mem_nhds_injOn_maximalGeodesic {t : ℝ} (hv : v ≠ 0)
     (ht : t ∈ geodesicInterval I M p v) :

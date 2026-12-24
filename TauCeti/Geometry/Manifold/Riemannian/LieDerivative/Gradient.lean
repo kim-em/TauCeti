@@ -9,6 +9,8 @@ public import TauCeti.Geometry.Manifold.Riemannian.Basic
 public import TauCeti.Geometry.Manifold.Riemannian.Laplacian
 public import TauCeti.Geometry.Manifold.Riemannian.LieDerivative
 
+set_option doc.verso true
+
 /-!
 # Lie differentiation along a gradient
 

@@ -8,12 +8,15 @@ module
 public import TauCeti.Geometry.Manifold.Riemannian.DirichletEnergy.Basic
 public import TauCeti.Geometry.Manifold.Riemannian.WithMetric.Basic
 
+set_option doc.verso true
+
 /-!
 # Scalar Schrödinger forms
 
-The scalar quadratic form of `-Δ_g + P` is the native Dirichlet energy on `WithMetric g`
-plus the potential energy. This module supplies its defining equation, scaling law and
-Dirichlet-energy decompositions, including compactly supported `C¹` tests.
+The scalar quadratic form of $`-\Delta_g + P` is the native Dirichlet energy on
+$`\operatorname{WithMetric}(g)` plus the potential energy. This module supplies its defining
+equation, scaling law and Dirichlet-energy decompositions, including compactly supported $`C^1`
+tests.
 -/
 
 public noncomputable section
@@ -31,8 +34,8 @@ open TauCeti TauCeti.Manifold
 
 variable [LindelofSpace M]
 
-/-- The quadratic form of `-Δ_g + P`. The potential and the test are functions on the underlying
-manifold. -/
+/-- The quadratic form of $`-\Delta_g + P`. The potential and the test are functions on the
+underlying manifold. -/
 def scalarSchrodingerForm
     (g : ContMDiffRiemannianMetric I ∞ E (TangentSpace I : M → Type _))
     (P φ : M → ℝ) : ℝ :=
@@ -63,7 +66,7 @@ theorem scalarSchrodingerForm_eq_dirichletEnergy_add
           ∂riemannianVolume I (WithMetric g) := by
   rw [scalarSchrodingerForm_def, dirichletEnergy_def, integral_add hD hP]
 
-/-- For continuous potentials, every compactly supported `C¹` test admits the
+/-- For continuous potentials, every compactly supported $`C^1` test admits the
 Dirichlet-energy decomposition of the scalar Schrödinger form. -/
 theorem scalarSchrodingerForm_eq_dirichletEnergy_add_of_hasCompactSupport
     (g : ContMDiffRiemannianMetric I ∞ E (TangentSpace I : M → Type _))

@@ -11,91 +11,101 @@ public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvatu
 public import TauCeti.Geometry.Manifold.VectorBundle.Riemannian.Basic
 public import TauCeti.Geometry.Manifold.VectorBundle.Riemannian.Piecewise
 import TauCeti.Analysis.SpecialFunctions.SmoothTransition
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Concordance of metrics of positive scalar curvature
 
-Two metrics `g₀` and `g₁` of positive scalar curvature on `M` are *concordant* if there is a metric
-of positive scalar curvature on the cylinder `M × ℝ` which is the product metric `g₀ + dt²` where
-`t ≤ 0` and `g₁ + dt²` where `t ≥ 1`. Concordance is the relation between metrics of positive
-scalar curvature produced by the surgery and bordism constructions.
+Two metrics $`g_0` and $`g_1` of positive scalar curvature on $`M` are _concordant_ if there is a
+metric of positive scalar curvature on the cylinder $`M \times \mathbb{R}` which is the product
+metric $`g_0 + dt^2` where $`t \le 0` and $`g_1 + dt^2` where $`t \ge 1`. Concordance is the
+relation between metrics of positive scalar curvature produced by the surgery and bordism
+constructions.
 
-This file studies the scalar curvature of the cylinder metric `g + dt²` from `Prod.Basic`
-and reparametrisations of the `ℝ`-coordinate of a metric on `M × ℝ`, pullbacks along
-`(x, t) ↦ (x, φ t)` for a smooth `φ` with nowhere vanishing derivative. Reparametrising by
-`t ↦ 1 - t` reverses a concordance. To concatenate two concordances, the second is translated by
-`2`, glued to the first along `1 < t < 2`, where both are the same product metric, and the window
-`[0, 3]` is compressed into `[0, 1]`. The compression is a reparametrisation which is a translation
-near both ends: an affine rescaling of `t` would replace `dt²` by a multiple and destroy the product
-ends. Hence concordance is an equivalence relation on metrics of positive scalar curvature.
+This file studies the scalar curvature of the cylinder metric $`g + dt^2` from
+{module}`TauCeti.Geometry.Manifold.Riemannian.Prod.Basic` and reparametrisations of the
+$`\mathbb{R}`-coordinate of a metric on $`M \times \mathbb{R}`, pullbacks along
+$`(x, t) \mapsto (x, \varphi t)` for a smooth $`\varphi` with nowhere vanishing derivative.
+Reparametrising by $`t \mapsto 1 - t` reverses a concordance. To concatenate two concordances, the
+second is translated by $`2`, glued to the first along $`1 < t < 2`, where both are the same product
+metric, and the window $`[0, 3]` is compressed into $`[0, 1]`. The compression is a
+reparametrisation which is a translation near both ends: an affine rescaling of $`t` would replace
+$`dt^2` by a multiple and destroy the product ends. Hence concordance is an equivalence relation on
+metrics of positive scalar curvature.
 
-Concordance is natural. Pulling a concordance back along `(x, t) ↦ (f x, t)`, for a smooth map
-`f` whose differential is invertible at every point, such as a diffeomorphism or a covering map,
-gives a concordance between the pullbacks of its ends. Multiplying a concordance by a constant
-`c > 0` multiplies `dt²` by `c` as well; reparametrising by `t ↦ t / √c` restores the product ends,
-so `c g₀` and `c g₁` are concordant when `g₀` and `g₁` are. The product of a concordance from `g₀`
-to `g₁` with a metric `g₂` of nonnegative scalar curvature, with the cylinder coordinate moved
-from `M × ℝ` to `(M × N) × ℝ`, is a concordance from `g₀ × g₂` to `g₁ × g₂`.
+Concordance is natural. Pulling a concordance back along $`(x, t) \mapsto (f x, t)`, for a smooth
+map $`f` whose differential is invertible at every point, such as a diffeomorphism or a covering
+map, gives a concordance between the pullbacks of its ends. Multiplying a concordance by a constant
+$`c > 0` multiplies $`dt^2` by $`c` as well; reparametrising by $`t \mapsto t / \sqrt{c}` restores
+the product ends, so $`c g_0` and $`c g_1` are concordant when $`g_0` and $`g_1` are. The product of
+a concordance from $`g_0` to $`g_1` with a metric $`g_2` of nonnegative scalar curvature, with the
+cylinder coordinate moved from $`M \times \mathbb{R}` to $`(M \times N) \times \mathbb{R}`, is a
+concordance from $`g_0 \times g_2` to $`g_1 \times g_2`.
 
-Concordances can equivalently be taken on the manifold with boundary `M × [0, 1]`: a *collared
-concordance* is a metric of positive scalar curvature on `M × [0, 1]` which is `g₀ + dt²` near
-`t = 0` and `g₁ + dt²` near `t = 1`, where `g + dt²` on `M × [0, 1]` is the restriction
-`Bundle.ContMDiffRiemannianMetric.restrictIcc` of the cylinder metric. The restriction of a
-concordance to `M × [0, 1]` itself need not have product collars. Instead, a concordance is
-pulled back along `(x, t) ↦ (x, ψ t)` for a smooth increasing `ψ : [0, 1] → [-1, 2]` which is
-`t ↦ t - 1` near `0` and `t ↦ t + 1` near `1`. Conversely, a collared concordance is extended by
-the product ends: it is pulled back to `M × ℝ` along `(x, t) ↦ (x, θ t)` for a smooth increasing
-`θ : ℝ → (0, 1)` which is the identity away from the two collars, and glued to `g₀ + dt²` and
-`g₁ + dt²` over the collars.
+Concordances can equivalently be taken on the manifold with boundary $`M \times [0, 1]`: a *collared
+concordance* is a metric of positive scalar curvature on $`M \times [0, 1]` which is $`g_0 + dt^2`
+near $`t = 0` and $`g_1 + dt^2` near $`t = 1`, where $`g + dt^2` on $`M \times [0, 1]` is the
+restriction {name}`Bundle.ContMDiffRiemannianMetric.restrictIcc` of the cylinder metric. The
+restriction of a concordance to $`M \times [0, 1]` itself need not have product collars. Instead, a
+concordance is pulled back along $`(x, t) \mapsto (x, \psi t)` for a smooth increasing
+$`\psi : [0, 1] \to [-1, 2]` which is $`t \mapsto t - 1` near $`0` and $`t \mapsto t + 1` near $`1`.
+Conversely, a collared concordance is extended by the product ends: it is pulled back to
+$`M \times \mathbb{R}` along $`(x, t) \mapsto (x, \theta t)` for a smooth increasing
+$`\theta : \mathbb{R} \to (0, 1)` which is the identity away from the two collars, and glued to
+$`g_0 + dt^2` and $`g_1 + dt^2` over the collars.
 
 ## Main definitions
 
-* `Bundle.ContMDiffRiemannianMetric.reparamTime`: the pullback of a metric on `M × ℝ` along
-  `(x, t) ↦ (x, φ t)`.
-* `Bundle.ContMDiffRiemannianMetric.IsConcordance`: a concordance from `g₀` to `g₁`.
-* `Bundle.ContMDiffRiemannianMetric.Concordant`: `g₀` and `g₁` are concordant, characterised by
-  `Bundle.ContMDiffRiemannianMetric.concordant_iff`.
-* `Bundle.ContMDiffRiemannianMetric.IsCollaredConcordance`: a collared concordance from `g₀` to
-  `g₁` on `M × [0, 1]`.
+* {forward}`Bundle.ContMDiffRiemannianMetric.reparamTime`: the pullback of a metric on
+  $`M \times \mathbb{R}` along $`(x, t) \mapsto (x, \varphi t)`.
+* {forward}`Bundle.ContMDiffRiemannianMetric.IsConcordance`: a concordance from $`g_0` to $`g_1`.
+* {forward}`Bundle.ContMDiffRiemannianMetric.Concordant`: $`g_0` and $`g_1` are concordant,
+  characterised by {forward}`Bundle.ContMDiffRiemannianMetric.concordant_iff`.
+* {forward}`Bundle.ContMDiffRiemannianMetric.IsCollaredConcordance`: a collared concordance from
+  $`g_0` to $`g_1` on $`M \times [0, 1]`.
 
 ## Main results
 
-* `Bundle.ContMDiffRiemannianMetric.scalarCurvature_cylinder`: `Scal(g + dt²)(x, t) = Scal(g)(x)`.
-* `Bundle.ContMDiffRiemannianMetric.scalarCurvature_reparamTime`: the scalar curvature of the
-  reparametrised metric at `(x, t)` is that of the original metric at `(x, φ t)`.
-* `Bundle.ContMDiffRiemannianMetric.cylinder_reparamTime_inner`: a reparametrisation with
-  `|φ'| = 1` preserves the cylinder metric.
-* `Bundle.ContMDiffRiemannianMetric.IsConcordance.hasPositiveScalarCurvature_left` and
-  `Bundle.ContMDiffRiemannianMetric.IsConcordance.hasPositiveScalarCurvature_right`: the ends of a
-  concordance have positive scalar curvature.
-* `Bundle.ContMDiffRiemannianMetric.concordant_self_iff`: a metric is concordant to itself exactly
-  when it has positive scalar curvature.
-* `Bundle.ContMDiffRiemannianMetric.IsConcordance.reparamTime_one_sub` and
-  `Bundle.ContMDiffRiemannianMetric.Concordant.symm`: reversal of concordances.
-* `Bundle.ContMDiffRiemannianMetric.Concordant.trans`: concatenation of concordances.
-* `Bundle.ContMDiffRiemannianMetric.equivalence_concordant`: concordance is an equivalence relation
-  on metrics of positive scalar curvature.
-* `Bundle.ContMDiffRiemannianMetric.concordant_of_inner_eq_cylinder`: a metric of positive scalar
-  curvature on `M × ℝ` with product ends outside any window `[a, b]` witnesses a concordance.
-* `Bundle.ContMDiffRiemannianMetric.Concordant.pullback` and
-  `Bundle.ContMDiffRiemannianMetric.concordant_pullback_iff`: concordance is preserved by pullback
-  along maps with invertible differential, and preserved and reflected by pullback along
+* {forward}`Bundle.ContMDiffRiemannianMetric.scalarCurvature_cylinder`:
+  $`\operatorname{Scal}(g + dt^2)(x, t) = \operatorname{Scal}(g)(x)`.
+* {forward}`Bundle.ContMDiffRiemannianMetric.scalarCurvature_reparamTime`: the scalar curvature of
+  the reparametrised metric at $`(x, t)` is that of the original metric at $`(x, \varphi t)`.
+* {forward}`Bundle.ContMDiffRiemannianMetric.cylinder_reparamTime_inner`: a reparametrisation with
+  $`|\varphi'| = 1` preserves the cylinder metric.
+* {forward}`Bundle.ContMDiffRiemannianMetric.IsConcordance.hasPositiveScalarCurvature_left` and
+  {forward}`Bundle.ContMDiffRiemannianMetric.IsConcordance.hasPositiveScalarCurvature_right`: the
+  ends of a concordance have positive scalar curvature.
+* {forward}`Bundle.ContMDiffRiemannianMetric.concordant_self_iff`: a metric is concordant to itself
+  exactly when it has positive scalar curvature.
+* {forward}`Bundle.ContMDiffRiemannianMetric.IsConcordance.reparamTime_one_sub` and
+  {forward}`Bundle.ContMDiffRiemannianMetric.Concordant.symm`: reversal of concordances.
+* {forward}`Bundle.ContMDiffRiemannianMetric.Concordant.trans`: concatenation of concordances.
+* {forward}`Bundle.ContMDiffRiemannianMetric.equivalence_concordant`: concordance is an equivalence
+  relation on metrics of positive scalar curvature.
+* {forward}`Bundle.ContMDiffRiemannianMetric.concordant_of_inner_eq_cylinder`: a metric of positive
+  scalar curvature on $`M \times \mathbb{R}` with product ends outside any window $`[a, b]`
+  witnesses a concordance.
+* {forward}`Bundle.ContMDiffRiemannianMetric.Concordant.pullback` and
+  {forward}`Bundle.ContMDiffRiemannianMetric.concordant_pullback_iff`: concordance is preserved by
+  pullback along maps with invertible differential, and preserved and reflected by pullback along
   diffeomorphisms.
-* `Bundle.ContMDiffRiemannianMetric.Concordant.rescale_const` and
-  `Bundle.ContMDiffRiemannianMetric.concordant_rescale_const_iff`: rescaling by a positive constant
-  preserves and reflects concordance.
-* `Bundle.ContMDiffRiemannianMetric.Concordant.prodTangentSpace_of_nonneg`: concordance is preserved
-  by products with a metric of nonnegative scalar curvature.
-* `Bundle.ContMDiffRiemannianMetric.IsConcordance.exists_isCollaredConcordance` and
-  `Bundle.ContMDiffRiemannianMetric.IsCollaredConcordance.concordant`: concordances give collared
-  concordances with the same ends, and conversely, so that
-  `Bundle.ContMDiffRiemannianMetric.concordant_iff_exists_isCollaredConcordance`.
+* {forward}`Bundle.ContMDiffRiemannianMetric.Concordant.rescale_const` and
+  {forward}`Bundle.ContMDiffRiemannianMetric.concordant_rescale_const_iff`: rescaling by a positive
+  constant preserves and reflects concordance.
+* {forward}`Bundle.ContMDiffRiemannianMetric.Concordant.prodTangentSpace_of_nonneg`: concordance is
+  preserved by products with a metric of nonnegative scalar curvature.
+* {forward}`Bundle.ContMDiffRiemannianMetric.IsConcordance.exists_isCollaredConcordance` and
+  {forward}`Bundle.ContMDiffRiemannianMetric.IsCollaredConcordance.concordant`: concordances give
+  collared concordances with the same ends, and conversely, so that
+  {forward}`Bundle.ContMDiffRiemannianMetric.concordant_iff_exists_isCollaredConcordance`.
 
 ## References
 
 * M. Gromov, H. B. Lawson, *The classification of simply connected manifolds of positive
   scalar curvature*, Ann. of Math. 111 (1980), 423–434.
-* S. Stolz, *Positive scalar curvature—constructions and obstructions*, arXiv:2202.05904, for
+* S. Stolz, _Positive scalar curvature—constructions and obstructions_, arXiv:2202.05904, for
   concordance and isotopy of metrics of positive scalar curvature.
 -/
 
@@ -122,7 +132,8 @@ variable [IsManifold I ∞ M] (g : ContMDiffRiemannianMetric I ∞ E (fun x : M 
 
 variable [FiniteDimensional ℝ E] [T2Space M]
 
-/-- The scalar curvature of the cylinder metric `g + dt²` at `(x, t)` is that of `g` at `x`. -/
+/-- The scalar curvature of the cylinder metric $`g + dt^2` at $`(x, t)` is that of {lean}`g` at
+$`x`. -/
 @[simp]
 theorem scalarCurvature_cylinder (p : M × ℝ) :
     g.cylinder.scalarCurvature p = g.scalarCurvature p.1 := by
@@ -132,7 +143,7 @@ theorem scalarCurvature_cylinder (p : M × ℝ) :
         rw [toRiemannianMetric_ofLE, TauCeti.toRiemannianMetric_riemannianMetricVectorSpace]),
     TauCeti.Manifold.scalarCurvature_leviCivitaConnection_model_space, add_zero]
 
-/-- The cylinder metric `g + dt²` has positive scalar curvature exactly when `g` does. -/
+/-- The cylinder metric $`g + dt^2` has positive scalar curvature exactly when {lean}`g` does. -/
 @[simp]
 theorem hasPositiveScalarCurvature_cylinder_iff :
     g.cylinder.HasPositiveScalarCurvature ↔ g.HasPositiveScalarCurvature := by
@@ -148,8 +159,9 @@ variable [IsManifold I ∞ M] [FiniteDimensional ℝ E] {φ : ℝ → ℝ}
 variable (G : ContMDiffRiemannianMetric (I.prod 𝓘(ℝ)) ∞ (E × ℝ)
     (fun p : M × ℝ ↦ TangentSpace (I.prod 𝓘(ℝ)) p))
 
-/-- Reparametrise the `ℝ`-coordinate of a metric `G` on `M × ℝ` by a smooth `φ : ℝ → ℝ` with
-nowhere vanishing derivative: the pullback of `G` along `(x, t) ↦ (x, φ t)`. -/
+/-- Reparametrise the $`\mathbb{R}`-coordinate of a metric {lean}`G` on $`M \times \mathbb{R}` by a
+smooth $`\varphi : \mathbb{R} \to \mathbb{R}` with nowhere vanishing derivative: the pullback of
+{lean}`G` along $`(x, t) \mapsto (x, \varphi t)`. -/
 def reparamTime (hφ : ContDiff ℝ ∞ φ) (hφ' : ∀ t, deriv φ t ≠ 0) :
     ContMDiffRiemannianMetric (I.prod 𝓘(ℝ)) ∞ (E × ℝ)
       (fun p : M × ℝ ↦ TangentSpace (I.prod 𝓘(ℝ)) p) :=
@@ -158,8 +170,8 @@ def reparamTime (hφ : ContDiff ℝ ∞ φ) (hφ' : ∀ t, deriv φ t ≠ 0) :
 
 variable {G}
 
-/-- The reparametrised metric at `(x, t)` is `G` at `(x, φ t)`, evaluated on the images of the
-tangent vectors under the differential of `(x, t) ↦ (x, φ t)`. -/
+/-- The reparametrised metric at $`(x, t)` is {lean}`G` at $`(x, \varphi t)`, evaluated on the
+images of the tangent vectors under the differential of $`(x, t) \mapsto (x, \varphi t)`. -/
 @[simp]
 theorem reparamTime_inner (hφ : ContDiff ℝ ∞ φ) (hφ' : ∀ t, deriv φ t ≠ 0) (p : M × ℝ)
     (v w : TangentSpace (I.prod 𝓘(ℝ)) p) :
@@ -168,7 +180,7 @@ theorem reparamTime_inner (hφ : ContDiff ℝ ∞ φ) (hφ' : ∀ t, deriv φ t 
         (mfderiv (I.prod 𝓘(ℝ)) (I.prod 𝓘(ℝ)) (Prod.map id φ) p w) :=
   G.pullback_inner _ _ _ p v w
 
-/-- The reparametrised metric at `(x, t)` only depends on `G` at `(x, φ t)`. -/
+/-- The reparametrised metric at $`(x, t)` only depends on {lean}`G` at $`(x, \varphi t)`. -/
 theorem reparamTime_inner_congr
     {G' : ContMDiffRiemannianMetric (I.prod 𝓘(ℝ)) ∞ (E × ℝ)
       (fun p : M × ℝ ↦ TangentSpace (I.prod 𝓘(ℝ)) p)}
@@ -178,7 +190,8 @@ theorem reparamTime_inner_congr
   ext v w
   rw [reparamTime_inner, reparamTime_inner, h]
 
-/-- The scalar curvature of the reparametrised metric at `(x, t)` is that of `G` at `(x, φ t)`. -/
+/-- The scalar curvature of the reparametrised metric at $`(x, t)` is that of {lean}`G` at
+$`(x, \varphi t)`. -/
 @[simp]
 theorem scalarCurvature_reparamTime [T2Space M] (hφ : ContDiff ℝ ∞ φ) (hφ' : ∀ t, deriv φ t ≠ 0)
     (p : M × ℝ) :
@@ -187,7 +200,7 @@ theorem scalarCurvature_reparamTime [T2Space M] (hφ : ContDiff ℝ ∞ φ) (hφ
     (contMDiff_id.prodMap (hφ.contMDiff.of_le (by simp)))
     (fun p ↦ isInvertible_mfderiv_prodMap_id_left (hφ' p.2)) p
 
-/-- Reparametrising the `ℝ`-coordinate preserves positive scalar curvature. -/
+/-- Reparametrising the $`\mathbb{R}`-coordinate preserves positive scalar curvature. -/
 theorem HasPositiveScalarCurvature.reparamTime [T2Space M] (h : G.HasPositiveScalarCurvature)
     (hφ : ContDiff ℝ ∞ φ) (hφ' : ∀ t, deriv φ t ≠ 0) :
     (G.reparamTime hφ hφ').HasPositiveScalarCurvature :=
@@ -195,8 +208,8 @@ theorem HasPositiveScalarCurvature.reparamTime [T2Space M] (h : G.HasPositiveSca
     rw [scalarCurvature_reparamTime]
     exact (hasPositiveScalarCurvature_iff _).1 h _
 
-/-- A reparametrisation of the `ℝ`-coordinate with `|φ' t| = 1` leaves the cylinder metric
-`g + dt²` unchanged at `(x, t)`. -/
+/-- A reparametrisation of the $`\mathbb{R}`-coordinate with $`|\varphi' t| = 1` leaves the cylinder
+metric $`g + dt^2` unchanged at $`(x, t)`. -/
 theorem cylinder_reparamTime_inner
     (g : ContMDiffRiemannianMetric I ∞ E (fun x : M ↦ TangentSpace I x)) (hφ : ContDiff ℝ ∞ φ)
     (hφ' : ∀ t, deriv φ t ≠ 0) {p : M × ℝ} (h : |deriv φ p.2| = 1) :
@@ -210,8 +223,9 @@ theorem cylinder_reparamTime_inner
   linear_combination (NormedSpace.fromTangentSpace p.2 (tangentSpaceProdEquiv p v).2 *
     NormedSpace.fromTangentSpace p.2 (tangentSpaceProdEquiv p w).2) * h₁
 
-/-- A reparametrisation of the `ℝ`-coordinate with `|φ' t| = 1` of a metric which is the cylinder
-metric `g + dt²` at `(x, φ t)` is the cylinder metric `g + dt²` at `(x, t)`. -/
+/-- A reparametrisation of the $`\mathbb{R}`-coordinate with $`|\varphi' t| = 1` of a metric which
+is the cylinder metric $`g + dt^2` at $`(x, \varphi t)` is the cylinder metric $`g + dt^2` at
+$`(x, t)`. -/
 theorem reparamTime_inner_eq_cylinder_inner
     {g : ContMDiffRiemannianMetric I ∞ E (fun x : M ↦ TangentSpace I x)} (hφ : ContDiff ℝ ∞ φ)
     (hφ' : ∀ t, deriv φ t ≠ 0) {p : M × ℝ}
@@ -229,19 +243,19 @@ variable [IsManifold I ∞ M] [FiniteDimensional ℝ E] [T2Space M]
   {g g₀ g₁ g₂ : ContMDiffRiemannianMetric I ∞ E (fun x : M ↦ TangentSpace I x)}
 
 variable (G g₀ g₁) in
-/-- A **concordance** from `g₀` to `g₁` is a metric of positive scalar curvature on `M × ℝ` which
-is the cylinder metric `g₀ + dt²` where `t ≤ 0` and the cylinder metric `g₁ + dt²` where
-`t ≥ 1`. -/
+/-- A *concordance* from {lean}`g₀` to {lean}`g₁` is a metric of positive scalar curvature on
+$`M \times \mathbb{R}` which is the cylinder metric $`g_0 + dt^2` where $`t \le 0` and the cylinder
+metric $`g_1 + dt^2` where $`t \ge 1`. -/
 structure IsConcordance : Prop where
   /-- A concordance has positive scalar curvature. -/
   hasPositiveScalarCurvature : G.HasPositiveScalarCurvature
-  /-- A concordance from `g₀` is `g₀ + dt²` where `t ≤ 0`. -/
+  /-- A concordance from {lean}`g₀` is $`g_0 + dt^2` where $`t \le 0`. -/
   inner_of_nonpos : ∀ p : M × ℝ, p.2 ≤ 0 → G.inner p = g₀.cylinder.inner p
-  /-- A concordance to `g₁` is `g₁ + dt²` where `t ≥ 1`. -/
+  /-- A concordance to {lean}`g₁` is $`g_1 + dt^2` where $`t \ge 1`. -/
   inner_of_one_le : ∀ p : M × ℝ, 1 ≤ p.2 → G.inner p = g₁.cylinder.inner p
 
 variable (g₀ g₁) in
-/-- Two metrics on `M` are **concordant** if there is a concordance from one to the other. -/
+/-- Two metrics on {lean}`M` are *concordant* if there is a concordance from one to the other. -/
 def Concordant : Prop :=
   ∃ G, IsConcordance G g₀ g₁
 
@@ -270,8 +284,8 @@ theorem IsConcordance.hasPositiveScalarCurvature_right (h : IsConcordance G g₀
   rwa [eqOn_scalarCurvature hU (fun p hp ↦ h.inner_of_one_le p (le_of_lt hp))
     (show (1 : ℝ) < 2 by norm_num), scalarCurvature_cylinder] at this
 
-/-- The cylinder metric `g + dt²` of a metric of positive scalar curvature is a concordance from
-`g` to itself. -/
+/-- The cylinder metric $`g + dt^2` of a metric of positive scalar curvature is a concordance from
+{lean}`g` to itself. -/
 theorem HasPositiveScalarCurvature.isConcordance_cylinder (h : g.HasPositiveScalarCurvature) :
     IsConcordance g.cylinder g g :=
   ⟨(hasPositiveScalarCurvature_cylinder_iff g).2 h, fun _ _ ↦ rfl, fun _ _ ↦ rfl⟩
@@ -280,8 +294,8 @@ theorem HasPositiveScalarCurvature.isConcordance_cylinder (h : g.HasPositiveScal
 theorem concordant_self_iff : Concordant g g ↔ g.HasPositiveScalarCurvature :=
   ⟨fun ⟨_, h⟩ ↦ h.hasPositiveScalarCurvature_left, fun h ↦ h.isConcordance_cylinder.concordant⟩
 
-/-- Reversing the `ℝ`-coordinate by `t ↦ 1 - t` turns a concordance from `g₀` to `g₁` into a
-concordance from `g₁` to `g₀`. -/
+/-- Reversing the $`\mathbb{R}`-coordinate by $`t \mapsto 1 - t` turns a concordance from {lean}`g₀`
+to {lean}`g₁` into a concordance from {lean}`g₁` to {lean}`g₀`. -/
 theorem IsConcordance.reparamTime_one_sub (h : IsConcordance G g₀ g₁) :
     IsConcordance (G.reparamTime (φ := fun t ↦ 1 - t) (contDiff_const.sub contDiff_id)
       (fun t ↦ by simp)) g₁ g₀ := by
@@ -301,9 +315,10 @@ theorem Concordant.symm (h : Concordant g₀ g₁) : Concordant g₁ g₀ :=
 theorem concordant_comm : Concordant g₀ g₁ ↔ Concordant g₁ g₀ :=
   ⟨Concordant.symm, Concordant.symm⟩
 
-/-- For `d ≥ 0`, the smooth increasing map `t ↦ t + d s(3t - 1)` of `ℝ`, with `s` the smooth
-transition from `0` to `1` on `[0, 1]`. It is the identity on `t ≤ 1/3` and the translation by `d`
-on `t ≥ 2/3`, so it compresses the window `[0, 1 + d]` into `[0, 1]`. -/
+/-- For $`d \ge 0`, the smooth increasing map $`t \mapsto t + d s(3t - 1)` of $`\mathbb{R}`, with
+$`s` the smooth transition from $`0` to $`1` on $`[0, 1]`. It is the identity on $`t \le 1/3` and
+the translation by {lean}`d` on $`t \ge 2/3`, so it compresses the window $`[0, 1 + d]` into
+$`[0, 1]`. -/
 private def stretch (d t : ℝ) : ℝ :=
   t + d * Real.smoothTransition (3 * t - 1)
 
@@ -334,8 +349,9 @@ private theorem stretch_eventuallyEq_of_gt (d : ℝ) {t : ℝ} (ht : 2 / 3 < t) 
   filter_upwards [eventually_gt_nhds ht] with s hs
   simp [stretch, Real.smoothTransition.one_of_one_le (by linarith : 1 ≤ 3 * s - 1)]
 
-/-- If a metric of positive scalar curvature on `M × ℝ` is `g₀ + dt²` where `t ≤ a` and
-`g₁ + dt²` where `t ≥ b`, then `g₀` and `g₁` are concordant, whatever the window `[a, b]`. -/
+/-- If a metric of positive scalar curvature on $`M \times \mathbb{R}` is $`g_0 + dt^2` where
+$`t \le a` and $`g_1 + dt^2` where $`t \ge b`, then {lean}`g₀` and {lean}`g₁` are concordant,
+whatever the window $`[a, b]`. -/
 theorem concordant_of_inner_eq_cylinder (hG : G.HasPositiveScalarCurvature) {a b : ℝ}
     (h₀ : ∀ p : M × ℝ, p.2 ≤ a → G.inner p = g₀.cylinder.inner p)
     (h₁ : ∀ p : M × ℝ, b ≤ p.2 → G.inner p = g₁.cylinder.inner p) : Concordant g₀ g₁ := by
@@ -361,9 +377,10 @@ theorem concordant_of_inner_eq_cylinder (hG : G.HasPositiveScalarCurvature) {a b
     rw [hψ.eq_of_nhds]
     exact h₁ _ (by simp; linarith [le_max_left (b - a - 1) 0])
 
-/-- **Concatenation of concordances**: concordance is transitive. Translate a concordance from
-`g₁` to `g₂` to the window `[2, 3]`, glue it to a concordance from `g₀` to `g₁` along `1 < t < 2`,
-where both are `g₁ + dt²`, and compress the window `[0, 3]` into `[0, 1]`. -/
+/-- *Concatenation of concordances*: concordance is transitive. Translate a concordance from
+{lean}`g₁` to {lean}`g₂` to the window $`[2, 3]`, glue it to a concordance from {lean}`g₀` to
+{lean}`g₁` along $`1 < t < 2`, where both are $`g_1 + dt^2`, and compress the window $`[0, 3]` into
+$`[0, 1]`. -/
 theorem Concordant.trans (h₁ : Concordant g₀ g₁) (h₂ : Concordant g₁ g₂) : Concordant g₀ g₂ := by
   obtain ⟨G₁, h₁⟩ := h₁
   obtain ⟨G₂, h₂⟩ := h₂
@@ -394,7 +411,8 @@ theorem Concordant.trans (h₁ : Concordant g₀ g₁) (h₂ : Concordant g₁ g
       (show 1 < p.2 by linarith)]
     exact (hasPositiveScalarCurvature_iff _).1 (h₂.hasPositiveScalarCurvature.reparamTime _ _) p
 
-/-- Concordance is an equivalence relation on the metrics of positive scalar curvature on `M`. -/
+/-- Concordance is an equivalence relation on the metrics of positive scalar curvature on {lean}`M`.
+-/
 theorem equivalence_concordant :
     Equivalence fun g₀ g₁ : {g : ContMDiffRiemannianMetric I ∞ E (fun x : M ↦ TangentSpace I x) //
       g.HasPositiveScalarCurvature} ↦ Concordant g₀.val g₁.val :=
@@ -404,12 +422,12 @@ end Concordance
 
 section Collar
 
-/-! ### Collared concordances on `M × [0, 1]` -/
+/-! ### Collared concordances on $`M \times [0, 1]` -/
 
 /-! The time map used to extend a collared concordance by product ends. -/
 
-/-- The map `s ↦ s / (1 + s e^{-1/s})`, read as the identity for `s ≤ 0`. It is smooth with
-everywhere positive derivative and bounded above by `1`. -/
+/-- The map $`s \mapsto s / (1 + s e^{-1/s})`, read as the identity for $`s \le 0`. It is smooth
+with everywhere positive derivative and bounded above by $`1`. -/
 private def saturate (s : ℝ) : ℝ :=
   s / (1 + s * expNegInvGlue s)
 
@@ -457,13 +475,15 @@ private theorem exists_hasDerivAt_saturate (s : ℝ) : ∃ d, 0 < d ∧ HasDeriv
     field_simp
     ring
 
-/-- The smooth increasing map `t ↦ (1 - δ) + δ saturate ((t - (1 - δ)) / δ)`, the identity for
-`t ≤ 1 - δ` and bounded above by `1`. -/
+/-- The smooth increasing map {lean}`fun t ↦ (1 - δ) + δ * saturate ((t - (1 - δ)) / δ)`, the
+identity for $`t \le 1 - \delta` and bounded above by $`1`. -/
 private def collarTimeUpper (δ t : ℝ) : ℝ :=
   1 - δ + δ * saturate ((t - (1 - δ)) / δ)
 
-/-- The smooth increasing map `t ↦ δ - δ saturate ((δ - u t) / δ)` of `ℝ` into `(0, 1)`, with `u`
-the map `collarTimeUpper δ`. It is the identity on `[δ, 1 - δ]`. -/
+/-- The smooth increasing map
+$`t \mapsto \delta - \delta \operatorname{saturate}((\delta - u(t)) / \delta)` of $`\mathbb{R}` into
+$`(0, 1)`, with $`u` the map {lean}`collarTimeUpper δ`. It is the identity on
+$`[\delta, 1 - \delta]`. -/
 private def collarTime (δ t : ℝ) : ℝ :=
   δ - δ * saturate ((δ - collarTimeUpper δ t) / δ)
 
@@ -525,7 +545,7 @@ private theorem deriv_collarTime_ne_zero (hδ : 0 < δ) (t : ℝ) : deriv (colla
   rw [this]
   positivity
 
-/-- `collarTime δ`, as a map into the unit interval. -/
+/-- {lean}`collarTime δ`, as a map into the unit interval. -/
 private def collarTimeIcc (hδ : 0 < δ) (hδ₁ : δ < 1) (t : ℝ) : unitInterval :=
   ⟨collarTime δ t, (collarTime_pos hδ t).le, (collarTime_lt_one hδ hδ₁ t).le⟩
 
@@ -541,8 +561,9 @@ private theorem contMDiff_prodMap_id_collarTimeIcc (hδ : 0 < δ) (hδ₁ : δ <
   · exact (contDiff_collarTime.continuous).subtype_mk _
   · exact (contDiff_collarTime (δ := δ)).contMDiff.of_le hn
 
-/-- The inclusion `M × [0, 1] → M × ℝ` after `(x, t) ↦ (x, collarTime δ t)` is
-`(x, t) ↦ (x, collarTime δ t)` on `M × ℝ`. -/
+/-- The inclusion $`M \times [0, 1] \to M \times \mathbb{R}` after
+{lean}`fun ((x, t) : M × ℝ) ↦ (x, collarTime δ t)` is
+{lean}`fun ((x, t) : M × ℝ) ↦ (x, collarTime δ t)` on $`M \times \mathbb{R}`. -/
 private theorem mfderiv_prodMap_id_collarTime (hδ : 0 < δ) (hδ₁ : δ < 1) (p : M × ℝ) :
     mfderiv (I.prod 𝓘(ℝ)) (I.prod 𝓘(ℝ)) (Prod.map id (collarTime δ)) p =
       (mfderiv (I.prod (𝓡∂ 1)) (I.prod 𝓘(ℝ)) (Prod.map id Subtype.val : M × unitInterval → M × ℝ)
@@ -579,8 +600,8 @@ variable [IsManifold I ∞ M] [FiniteDimensional ℝ E]
     (fun p : M × unitInterval ↦ TangentSpace (I.prod (𝓡∂ 1)) p)}
   {g g₀ g₁ : ContMDiffRiemannianMetric I ∞ E (fun x : M ↦ TangentSpace I x)}
 
-/-- Where `collarTime δ` is the identity and `Gc` is the product metric `g + dt²`, the pullback of
-`Gc` along `(x, t) ↦ (x, collarTime δ t)` is `g + dt²`. -/
+/-- Where {lean}`collarTime δ` is the identity and {lean}`Gc` is the product metric $`g + dt^2`, the
+pullback of {lean}`Gc` along {lean}`fun ((x, t) : M × ℝ) ↦ (x, collarTime δ t)` is $`g + dt^2`. -/
 private theorem pullback_prodMap_id_collarTimeIcc_inner (hδ : 0 < δ) (hδ₁ : δ < 1) {p : M × ℝ}
     (hp : p.2 ∈ Ioo δ (1 - δ))
     (hg : Gc.inner (Prod.map id (collarTimeIcc hδ hδ₁) p) =
@@ -609,30 +630,32 @@ variable [T2Space M]
     (fun p : M × ℝ ↦ TangentSpace (I.prod 𝓘(ℝ)) p)}
 
 variable (Gc g₀ g₁) in
-/-- A **collared concordance** from `g₀` to `g₁` is a metric of positive scalar curvature on the
-manifold with boundary `M × [0, 1]` with product collars: for some `ε > 0` it is the product metric
-`g₀ + dt²` where `t < ε` and the product metric `g₁ + dt²` where `t > 1 - ε`. Here `g + dt²` on
-`M × [0, 1]` is the restriction of the cylinder metric. -/
+/-- A *collared concordance* from {lean}`g₀` to {lean}`g₁` is a metric of positive scalar curvature
+on the manifold with boundary $`M \times [0, 1]` with product collars: for some $`\varepsilon > 0`
+it is the product metric $`g_0 + dt^2` where $`t < \varepsilon` and the product metric $`g_1 + dt^2`
+where $`t > 1 - \varepsilon`. Here $`g + dt^2` on $`M \times [0, 1]` is the restriction of the
+cylinder metric. -/
 structure IsCollaredConcordance : Prop where
   /-- A collared concordance has positive scalar curvature. -/
   hasPositiveScalarCurvature : Gc.HasPositiveScalarCurvature
-  /-- A collared concordance is `g₀ + dt²` where `t < ε` and `g₁ + dt²` where `t > 1 - ε`. -/
+  /-- A collared concordance is $`g_0 + dt^2` where $`t < \varepsilon` and $`g_1 + dt^2` where
+  $`t > 1 - \varepsilon`. -/
   exists_collar : ∃ ε : ℝ, 0 < ε ∧
     (∀ p : M × unitInterval, (p.2 : ℝ) < ε →
       Gc.inner p = (g₀.cylinder.restrictIcc 0 1).inner p) ∧
     (∀ p : M × unitInterval, 1 - ε < (p.2 : ℝ) →
       Gc.inner p = (g₁.cylinder.restrictIcc 0 1).inner p)
 
-/-- A metric on `M × [0, 1]` which is `g + dt²` on an open set has the scalar curvature of `g`
-there. -/
+/-- A metric on $`M \times [0, 1]` which is $`g + dt^2` on an open set has the scalar curvature of
+{lean}`g` there. -/
 private theorem scalarCurvature_eq_of_inner_eq_restrictIcc_cylinder {U : Set (M × unitInterval)}
     (hU : IsOpen U) (h : ∀ p ∈ U, Gc.inner p = (g.cylinder.restrictIcc 0 1).inner p)
     {p : M × unitInterval} (hp : p ∈ U) : Gc.scalarCurvature p = g.scalarCurvature p.1 := by
   rw [eqOn_scalarCurvature hU h hp, scalarCurvature_restrictIcc, scalarCurvature_cylinder]
 
-/-- A metric on `M × ℝ` has positive scalar curvature if it is `g₀ + dt²` where `t < a`,
-`g₁ + dt²` where `t > b`, and agrees with a metric of positive scalar curvature where `c < t < d`,
-for some `c < a` and `b < d`. -/
+/-- A metric on $`M \times \mathbb{R}` has positive scalar curvature if it is $`g_0 + dt^2` where
+$`t < a`, $`g_1 + dt^2` where $`t > b`, and agrees with a metric of positive scalar curvature where
+$`c < t < d`, for some $`c < a` and $`b < d`. -/
 private theorem hasPositiveScalarCurvature_of_inner_eq_cylinder
     {G B : ContMDiffRiemannianMetric (I.prod 𝓘(ℝ)) ∞ (E × ℝ)
       (fun p : M × ℝ ↦ TangentSpace (I.prod 𝓘(ℝ)) p)}
@@ -676,16 +699,16 @@ theorem IsCollaredConcordance.hasPositiveScalarCurvature_right
     (p := (x, 1)) (by simpa using hε)]
   exact (hasPositiveScalarCurvature_iff _).1 h.hasPositiveScalarCurvature _
 
-/-- The product metric `g + dt²` on `M × [0, 1]` of a metric of positive scalar curvature is a
-collared concordance from `g` to itself. -/
+/-- The product metric $`g + dt^2` on $`M \times [0, 1]` of a metric of positive scalar curvature is
+a collared concordance from {lean}`g` to itself. -/
 theorem HasPositiveScalarCurvature.isCollaredConcordance_restrictIcc_cylinder
     (h : g.HasPositiveScalarCurvature) :
     IsCollaredConcordance (g.cylinder.restrictIcc 0 1) g g :=
   ⟨((hasPositiveScalarCurvature_cylinder_iff g).2 h).restrictIcc,
     1, one_pos, fun _ _ ↦ rfl, fun _ _ ↦ rfl⟩
 
-/-- **Concordances give collared concordances.** A concordance from `g₀` to `g₁` gives a collared
-concordance from `g₀` to `g₁` on `M × [0, 1]`. -/
+/-- *Concordances give collared concordances.* A concordance from {lean}`g₀` to {lean}`g₁` gives a
+collared concordance from {lean}`g₀` to {lean}`g₁` on $`M \times [0, 1]`. -/
 theorem IsConcordance.exists_isCollaredConcordance (h : IsConcordance G g₀ g₁) :
     ∃ Gc, IsCollaredConcordance Gc g₀ g₁ := by
   have hd (t : ℝ) : |deriv (fun t : ℝ ↦ t - 1) t| = 1 := by simp
@@ -712,8 +735,8 @@ theorem IsConcordance.exists_isCollaredConcordance (h : IsConcordance G g₀ g�
     rw [hψ.eq_of_nhds]
     exact hG'₁ _ (by simp [p.2.property.1])
 
-/-- **Collared concordances give concordances.** If there is a collared concordance from `g₀` to
-`g₁`, then `g₀` and `g₁` are concordant. -/
+/-- *Collared concordances give concordances.* If there is a collared concordance from {lean}`g₀` to
+{lean}`g₁`, then {lean}`g₀` and {lean}`g₁` are concordant. -/
 theorem IsCollaredConcordance.concordant (h : IsCollaredConcordance Gc g₀ g₁) :
     Concordant g₀ g₁ := by
   obtain ⟨ε₀, hε₀, h₀, h₁⟩ := h.exists_collar
@@ -789,8 +812,8 @@ variable {E' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E'] [FiniteDimens
   {M' : Type*} [TopologicalSpace M'] [ChartedSpace H' M'] [IsManifold I' ∞ M']
   {f : M' → M}
 
-/-- The cylinder metric `g + dt²` pulled back along `(x, t) ↦ (f x, t)` is the cylinder metric
-`f^* g + dt²` of the pullback of `g`. -/
+/-- The cylinder metric $`g + dt^2` pulled back along $`(x, t) \mapsto (f x, t)` is the cylinder
+metric $`f^* g + dt^2` of the pullback of {lean}`g`. -/
 theorem pullback_prodMap_cylinder
     (g : ContMDiffRiemannianMetric I ∞ E (fun x : M ↦ TangentSpace I x))
     (hf : ContMDiff I' I (∞ + 1) f) (hinj : ∀ x, Function.Injective (mfderiv I' I f x))
@@ -815,8 +838,9 @@ theorem pullback_prodMap_cylinder
 
 variable [FiniteDimensional ℝ E] [T2Space M] [T2Space M']
 
-/-- Pulling a concordance from `g₀` to `g₁` back along `(x, t) ↦ (f x, t)`, for a smooth map `f`
-whose differential is invertible at every point, gives a concordance from `f^* g₀` to `f^* g₁`. -/
+/-- Pulling a concordance from {lean}`g₀` to {lean}`g₁` back along $`(x, t) \mapsto (f x, t)`, for a
+smooth map {lean}`f` whose differential is invertible at every point, gives a concordance from
+$`f^* g_0` to $`f^* g_1`. -/
 theorem IsConcordance.pullback_prodMap (h : IsConcordance G g₀ g₁) (hf : ContMDiff I' I (∞ + 1) f)
     (hinv : ∀ x, (mfderiv I' I f x).IsInvertible) :
     IsConcordance (G.pullback (Prod.map f id) (hf.prodMap contMDiff_id) fun p ↦
@@ -836,9 +860,9 @@ theorem IsConcordance.pullback_prodMap (h : IsConcordance G g₀ g₁) (hf : Con
     ext v w
     rw [pullback_inner, pullback_inner, h.inner_of_one_le _ hp]
 
-/-- **Naturality of concordance.** If `g₀` and `g₁` are concordant, then so are their pullbacks
-along a smooth map whose differential is invertible at every point, such as a diffeomorphism or a
-covering map. -/
+/-- *Naturality of concordance.* If {lean}`g₀` and {lean}`g₁` are concordant, then so are their
+pullbacks along a smooth map whose differential is invertible at every point, such as a
+diffeomorphism or a covering map. -/
 theorem Concordant.pullback (h : Concordant g₀ g₁) (hf : ContMDiff I' I (∞ + 1) f)
     (hinv : ∀ x, (mfderiv I' I f x).IsInvertible) :
     Concordant (g₀.pullback f hf fun x ↦ (hinv x).injective)
@@ -870,8 +894,8 @@ section Rescale
 
 variable [FiniteDimensional ℝ E] {c : ℝ}
 
-/-- The cylinder metric `c g + dt²` of a rescaled metric is the rescaled cylinder metric
-`c (g + dt²)` reparametrised by `t ↦ t / √c`. -/
+/-- The cylinder metric $`c g + dt^2` of a rescaled metric is the rescaled cylinder metric
+$`c (g + dt^2)` reparametrised by $`t \mapsto t / \sqrt{c}`. -/
 theorem reparamTime_rescale_cylinder
     (g : ContMDiffRiemannianMetric I ∞ E (fun x : M ↦ TangentSpace I x)) (hc : 0 < c) :
     (g.cylinder.rescale (fun _ ↦ c) contMDiff_const fun _ ↦ hc).reparamTime
@@ -890,7 +914,8 @@ theorem reparamTime_rescale_cylinder
 
 variable [T2Space M]
 
-/-- If `g₀` and `g₁` are concordant, then so are `c g₀` and `c g₁` for every constant `c > 0`. -/
+/-- If {lean}`g₀` and {lean}`g₁` are concordant, then so are $`c g_0` and $`c g_1` for every
+constant $`c > 0`. -/
 theorem Concordant.rescale_const (h : Concordant g₀ g₁) (hc : 0 < c) :
     Concordant (g₀.rescale (fun _ ↦ c) contMDiff_const fun _ ↦ hc)
       (g₁.rescale (fun _ ↦ c) contMDiff_const fun _ ↦ hc) := by
@@ -928,8 +953,8 @@ variable [FiniteDimensional ℝ E]
   {H'' : Type*} [TopologicalSpace H''] {J : ModelWithCorners ℝ F H''}
   {N : Type*} [TopologicalSpace N] [ChartedSpace H'' N] [IsManifold J ∞ N]
 
-/-- Where `G` is `g + dt²`, the pullback of `G × g₂` along `((x, y), t) ↦ ((x, t), y)` is the
-cylinder metric `g × g₂ + dt²`. -/
+/-- Where {lean}`G` is $`g + dt^2`, the pullback of $`G \times g_2` along
+$`((x, y), t) \mapsto ((x, t), y)` is the cylinder metric $`g \times g_2 + dt^2`. -/
 private theorem pullback_prod_right_comm_inner {g₂ : ContMDiffRiemannianMetric J ∞ F
       (fun y : N ↦ TangentSpace J y)} {q : (M × N) × ℝ}
     (hG : G.inner (q.1.1, q.2) = g.cylinder.inner (q.1.1, q.2)) :
@@ -947,8 +972,8 @@ private theorem pullback_prod_right_comm_inner {g₂ : ContMDiffRiemannianMetric
 
 variable [T2Space M] [T2Space N]
 
-/-- **Products of concordances.** If `g₀` and `g₁` are concordant and `g₂` has nonnegative scalar
-curvature, then `g₀ × g₂` and `g₁ × g₂` are concordant. -/
+/-- *Products of concordances.* If {lean}`g₀` and {lean}`g₁` are concordant and {lean}`g₂` has
+nonnegative scalar curvature, then $`g_0 \times g_2` and $`g_1 \times g_2` are concordant. -/
 theorem Concordant.prodTangentSpace_of_nonneg (h : Concordant g₀ g₁)
     {g₂ : ContMDiffRiemannianMetric J ∞ F (fun y : N ↦ TangentSpace J y)}
     (h₂ : ∀ y, 0 ≤ g₂.scalarCurvature y) :

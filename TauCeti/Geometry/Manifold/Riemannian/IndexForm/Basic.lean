@@ -13,66 +13,71 @@ public import Mathlib.Analysis.Calculus.ContDiff.Deriv
 import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvature.Bianchi
 import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvature.Smoothness
 import TauCeti.Geometry.Manifold.VectorBundle.SectionAlongMap.Regularity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The index form and integration by parts
 
-Let `γ` be a curve in a Riemannian manifold and `V`, `W` tangent fields along `γ`. The index form
-of `V` and `W` on `[a, b]` is
+Let $`\gamma` be a curve in a Riemannian manifold and $`V`, $`W` tangent fields along $`\gamma`. The
+index form of $`V` and $`W` on $`[a, b]` is
 
-`I(V, W) = ∫_a^b ⟪D_t V, D_t W⟫ - ⟪R(V, γ') γ', W⟫ dt`,
+$`I(V, W) = \int_a^b \langle D_t V, D_t W \rangle - \langle R(V, \gamma') \gamma', W \rangle \, dt`,
 
-with the curvature convention `R(X, Y) Z = [∇_X, ∇_Y] Z - ∇_[X, Y] Z` of the Jacobi equation. The
-integral uses unrestricted derivatives. On a closed segment it can equally be computed with
-derivatives within any parameter set containing the open segment. Values at endpoints and
-finitely many corners do not affect the integral. It only depends on the curve and the fields
-on the open segment. It is symmetric, bilinear on `C¹` fields, and additive over adjacent
-segments whenever the integrands are interval integrable on each piece.
+with the curvature convention $`R(X, Y) Z = [\nabla_X, \nabla_Y] Z - \nabla_{[X, Y]} Z` of the
+Jacobi equation. The integral uses unrestricted derivatives. On a closed segment it can equally be
+computed with derivatives within any parameter set containing the open segment. Values at endpoints
+and finitely many corners do not affect the integral. It only depends on the curve and the fields on
+the open segment. It is symmetric, bilinear on $`C^1` fields, and additive over adjacent segments
+whenever the integrands are interval integrable on each piece.
 
-For a `C²` field `V`, `⟪D_t V, W⟫` differentiates to the integrand plus `⟪D_t² V + R(V, γ') γ', W⟫`,
-which gives the integration by parts
-`I(V, W) = ⟪D_t V(b), W(b)⟫ - ⟪D_t V(a), W(a)⟫ - ∫_a^b ⟪D_t² V + R(V, γ') γ', W⟫ dt`.
-For a Jacobi field `V` the last integral vanishes. If `D_t V(a) + u` is orthogonal to `W(a)`,
-then `-⟪D_t V(a), W(a)⟫ = ⟪u, W(a)⟫`, so
-`I(V, W) - ⟪u, W(a)⟫ = ⟪D_t V(b), W(b)⟫`. Taking `u` to be the ambient image of the shape
-operator applied to `V(a)` gives the correction for an initial point moving along a submanifold,
-without requiring the normal component of `D_t V(a) + u` to vanish.
+For a $`C^2` field $`V`, $`\langle D_t V, W \rangle` differentiates to the integrand plus
+$`\langle D_t^2 V + R(V, \gamma') \gamma', W \rangle`, which gives the integration by parts
+$`I(V, W) = \langle D_t V(b), W(b) \rangle - \langle D_t V(a), W(a) \rangle - \int_a^b \langle D_t^2 V + R(V, \gamma') \gamma', W \rangle \, dt`.
+For a Jacobi field $`V` the last integral vanishes. If $`D_t V(a) + u` is orthogonal to $`W(a)`,
+then $`-\langle D_t V(a), W(a) \rangle = \langle u, W(a) \rangle`, so
+$`I(V, W) - \langle u, W(a) \rangle = \langle D_t V(b), W(b) \rangle`. Taking $`u` to be the ambient
+image of the shape operator applied to $`V(a)` gives the correction for an initial point moving
+along a submanifold, without requiring the normal component of $`D_t V(a) + u` to vanish.
 
 ## Main definitions and results
 
-* `TauCeti.Manifold.indexFormIntegrand` and `TauCeti.Manifold.indexForm`: the unrestricted
-  integrand and its interval integral.
-* `TauCeti.Manifold.indexFormIntegrandWithin` and
-  `TauCeti.Manifold.indexForm_eq_integral_indexFormIntegrandWithin`: computation using derivatives
-  within a parameter set, including at closed interval endpoints.
-* `TauCeti.Manifold.indexForm_congr` and `TauCeti.Manifold.indexForm_congr_of_totalSpaceMk_eq`:
-  invariance under curves and fields (or tangent-bundle lifts) agreeing on the open segment.
-* `TauCeti.Manifold.indexForm_eq_of_forall_notMem_Icc_eq_zero_left` and
-  `TauCeti.Manifold.indexForm_eq_of_forall_notMem_Icc_eq_zero_right`: restriction to `[u, v] ⊆
-  [a, b]` when one field vanishes outside `[u, v]`.
-* `TauCeti.Manifold.indexForm_comm`, `TauCeti.Manifold.indexForm_add_left`,
-  `TauCeti.Manifold.indexForm_const_smul_left` and their right-slot versions: symmetry and
+* {forward}`TauCeti.Manifold.indexFormIntegrand` and {forward}`TauCeti.Manifold.indexForm`: the
+  unrestricted integrand and its interval integral.
+* {forward}`TauCeti.Manifold.indexFormIntegrandWithin` and
+  {forward}`TauCeti.Manifold.indexForm_eq_integral_indexFormIntegrandWithin`: computation using
+  derivatives within a parameter set, including at closed interval endpoints.
+* {forward}`TauCeti.Manifold.indexForm_congr` and
+  {forward}`TauCeti.Manifold.indexForm_congr_of_totalSpaceMk_eq`: invariance under curves and fields
+  (or tangent-bundle lifts) agreeing on the open segment.
+* {forward}`TauCeti.Manifold.indexForm_eq_of_forall_notMem_Icc_eq_zero_left` and
+  {forward}`TauCeti.Manifold.indexForm_eq_of_forall_notMem_Icc_eq_zero_right`: restriction to
+  $`[u, v] \subseteq [a, b]` when one field vanishes outside $`[u, v]`.
+* {forward}`TauCeti.Manifold.indexForm_comm`, {forward}`TauCeti.Manifold.indexForm_add_left`,
+  {forward}`TauCeti.Manifold.indexForm_const_smul_left` and their right-slot versions: symmetry and
   bilinearity, with zero, negation, subtraction and finite-sum laws.
-* `TauCeti.Manifold.intervalIntegrable_indexFormIntegrand`:
-  integrability from `C¹` lifts on the closed interval.
-* `TauCeti.Manifold.indexForm_add_adjacent_intervals` and
-  `TauCeti.Manifold.sum_indexForm_adjacent_intervals`: additivity over pieces with separately
-  integrable integrands, allowing corners at the joining parameters.
-* `TauCeti.Manifold.indexForm_eq_inner_sub_inner_sub_integral` and
-  `TauCeti.Manifold.indexForm_eq_inner_alongCurveWithin_sub_inner_sub_integral`: integration by
-  parts with unrestricted and within-set derivatives.
-* `TauCeti.Manifold.IsJacobiFieldOn.indexForm_eq_inner_sub_inner`: Jacobi integration by parts.
-* `TauCeti.Manifold.IsJacobiFieldOn.indexForm_sub_inner_eq_inner`: the corrected index form is
-  the terminal pairing when `D_t V(a) + u` is orthogonal to the initial test value. It vanishes
-  on the Jacobi field itself when it vanishes at `b`
-  (`TauCeti.Manifold.IsJacobiFieldOn.indexForm_self_sub_inner_eq_zero`) and is negative against a
-  field with value `-D_t V(b) ≠ 0` at `b`
-  (`TauCeti.Manifold.IsJacobiFieldOn.indexForm_sub_inner_neg`).
+* {forward}`TauCeti.Manifold.intervalIntegrable_indexFormIntegrand`:
+  integrability from $`C^1` lifts on the closed interval.
+* {forward}`TauCeti.Manifold.indexForm_add_adjacent_intervals` and
+  {forward}`TauCeti.Manifold.sum_indexForm_adjacent_intervals`: additivity over pieces with
+  separately integrable integrands, allowing corners at the joining parameters.
+* {forward}`TauCeti.Manifold.indexForm_eq_inner_sub_inner_sub_integral` and
+  {forward}`TauCeti.Manifold.indexForm_eq_inner_alongCurveWithin_sub_inner_sub_integral`:
+  integration by parts with unrestricted and within-set derivatives.
+* {forward}`TauCeti.Manifold.IsJacobiFieldOn.indexForm_eq_inner_sub_inner`: Jacobi integration by
+  parts.
+* {forward}`TauCeti.Manifold.IsJacobiFieldOn.indexForm_sub_inner_eq_inner`: the corrected index form
+  is the terminal pairing when $`D_t V(a) + u` is orthogonal to the initial test value. It vanishes
+  on the Jacobi field itself when it vanishes at $`b`
+  ({forward}`TauCeti.Manifold.IsJacobiFieldOn.indexForm_self_sub_inner_eq_zero`) and is negative
+  against a field with value $`-D_t V(b) \ne 0` at $`b`
+  ({forward}`TauCeti.Manifold.IsJacobiFieldOn.indexForm_sub_inner_neg`).
 
 ## References
 
-* M. P. do Carmo, *Riemannian Geometry*, Birkhäuser, 1992, Chapter 10.
-* J. M. Lee, *Introduction to Riemannian Manifolds*, 2nd ed., Springer GTM 176 (2018),
+* M. P. do Carmo, _Riemannian Geometry_, Birkhäuser, 1992, Chapter 10.
+* J. M. Lee, _Introduction to Riemannian Manifolds_, 2nd ed., Springer GTM 176 (2018),
   Chapter 10.
 -/
 
@@ -93,8 +98,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {γ : ℝ → M} {V V' W W' : ∀ t, TangentSpace I (γ t)} {s : Set ℝ} {a b : ℝ}
 
 variable (I γ V W s) in
-/-- The integrand `⟪D_t V, D_t W⟫ - ⟪R(V, γ') γ', W⟫` of the index form, with the velocity and
-the covariant derivatives within the parameter set `s`. -/
+/-- The integrand $`\langle D_t V, D_t W \rangle - \langle R(V, \gamma') \gamma', W \rangle` of the
+index form, with the velocity and the covariant derivatives within the parameter set {lean}`s`. -/
 def indexFormIntegrandWithin (t : ℝ) : ℝ :=
   inner ℝ (alongCurveWithin (leviCivitaConnection I M) γ V s t)
       (alongCurveWithin (leviCivitaConnection I M) γ W s t) -
@@ -154,7 +159,7 @@ def indexForm : ℝ := ∫ t in a..b, indexFormIntegrand I γ V W t
 theorem indexForm_def : indexForm I γ V W a b =
     ∫ t in a..b, indexFormIntegrand I γ V W t := (rfl)
 
-/-- Where the parameter set is a neighbourhood of `t`, the integrand uses unrestricted
+/-- Where the parameter set is a neighbourhood of {lean}`t`, the integrand uses unrestricted
 derivatives. -/
 theorem indexFormIntegrandWithin_of_mem_nhds {t : ℝ} (hs : s ∈ 𝓝 t) :
     indexFormIntegrandWithin I γ V W s t = indexFormIntegrand I γ V W t := by
@@ -431,8 +436,8 @@ theorem indexForm_self_nonneg_of_curvature_nonpos (hab : a ≤ b)
 theorem indexForm_symm : indexForm I γ V W b a = -indexForm I γ V W a b := by
   rw [indexForm_def, indexForm_def, intervalIntegral.integral_symm]
 
-/-- Restricting `indexForm` from `[a, b]` to `[u, v]` (`a ≤ u`, `v ≤ b`) when the right field
-vanishes outside `[u, v]`. -/
+/-- Restricting {name}`indexForm` from $`[a, b]` to $`[u, v]` ($`a \le u`, $`v \le b`) when the
+right field vanishes outside $`[u, v]`. -/
 theorem indexForm_eq_of_forall_notMem_Icc_eq_zero_right {u v : ℝ}
     (hau : a ≤ u) (hvb : v ≤ b) (hW : ∀ t ∉ Icc u v, W t = 0) :
     indexForm I γ V W u v = indexForm I γ V W a b := by
@@ -460,8 +465,8 @@ theorem indexForm_eq_of_forall_notMem_Icc_eq_zero_right {u v : ℝ}
       intervalIntegral.integral_eq_integral_of_support_subset
         (hsupp.trans ((Ioo_subset_Ioo hau hvb).trans Ioo_subset_Ioc_self))]
 
-/-- Restricting `indexForm` from `[a, b]` to `[u, v]` (`a ≤ u`, `v ≤ b`) when the left field
-vanishes outside `[u, v]`. -/
+/-- Restricting {name}`indexForm` from $`[a, b]` to $`[u, v]` ($`a \le u`, $`v \le b`) when the left
+field vanishes outside $`[u, v]`. -/
 theorem indexForm_eq_of_forall_notMem_Icc_eq_zero_left {u v : ℝ}
     (hau : a ≤ u) (hvb : v ≤ b) (hV : ∀ t ∉ Icc u v, V t = 0) :
     indexForm I γ V W u v = indexForm I γ V W a b := by
@@ -571,7 +576,7 @@ theorem indexFormIntegrand_sum_right {ι : Type*} (A : Finset ι)
 
 /-! ### Integrability -/
 
-/-- The integrand of the index form of `C¹` fields is continuous on a parameter set with unique
+/-- The integrand of the index form of $`C^1` fields is continuous on a parameter set with unique
 derivatives. -/
 theorem continuousOn_indexFormIntegrandWithin (hs : UniqueDiffOn ℝ s)
     (hV : ContMDiffOn 𝓘(ℝ, ℝ) I.tangent 1 (fun r ↦ TotalSpace.mk' E (γ r) (V r)) s)
@@ -600,7 +605,7 @@ theorem continuousOn_indexFormIntegrandWithin (hs : UniqueDiffOn ℝ s)
       (hW.of_le zero_le_one)).continuousOn
   exact (hD.sub hR).congr fun t _ ↦ indexFormIntegrandWithin_def t
 
-/-- The unrestricted integrand of `C¹` fields is continuous on an open parameter set. -/
+/-- The unrestricted integrand of $`C^1` fields is continuous on an open parameter set. -/
 theorem continuousOn_indexFormIntegrand (hs : IsOpen s)
     (hV : ContMDiffOn 𝓘(ℝ, ℝ) I.tangent 1 (fun r ↦ TotalSpace.mk' E (γ r) (V r)) s)
     (hW : ContMDiffOn 𝓘(ℝ, ℝ) I.tangent 1 (fun r ↦ TotalSpace.mk' E (γ r) (W r)) s) :
@@ -608,7 +613,7 @@ theorem continuousOn_indexFormIntegrand (hs : IsOpen s)
   (continuousOn_indexFormIntegrandWithin hs.uniqueDiffOn hV hW).congr fun _ ht ↦
     (indexFormIntegrandWithin_of_mem_nhds (hs.mem_nhds ht)).symm
 
-/-- The unrestricted integrand of globally `C¹` fields is continuous. -/
+/-- The unrestricted integrand of globally $`C^1` fields is continuous. -/
 theorem continuous_indexFormIntegrand
     (hV : ContMDiff 𝓘(ℝ, ℝ) I.tangent 1 (fun r ↦ TotalSpace.mk' E (γ r) (V r)))
     (hW : ContMDiff 𝓘(ℝ, ℝ) I.tangent 1 (fun r ↦ TotalSpace.mk' E (γ r) (W r))) :
@@ -616,7 +621,7 @@ theorem continuous_indexFormIntegrand
   continuousOn_univ.mp (continuousOn_indexFormIntegrand isOpen_univ
     hV.contMDiffOn hW.contMDiffOn)
 
-/-- The unrestricted integrand is interval integrable when both fields have `C¹` lifts on the
+/-- The unrestricted integrand is interval integrable when both fields have $`C^1` lifts on the
 closed interval, including degenerate intervals. -/
 theorem intervalIntegrable_indexFormIntegrand
     (hV : ContMDiffOn 𝓘(ℝ, ℝ) I.tangent 1 (fun r ↦ TotalSpace.mk' E (γ r) (V r)) (uIcc a b))
@@ -629,7 +634,7 @@ theorem intervalIntegrable_indexFormIntegrand
       (mem_of_superset (isOpen_Ioo.mem_nhds ht) uIoo_subset_uIcc_self)
 
 /-- The integrand computed within any set containing the open interval is integrable when
-both fields have `C¹` lifts on the closed interval. -/
+both fields have $`C^1` lifts on the closed interval. -/
 theorem intervalIntegrable_indexFormIntegrandWithin
     (hV : ContMDiffOn 𝓘(ℝ, ℝ) I.tangent 1 (fun r ↦ TotalSpace.mk' E (γ r) (V r)) (uIcc a b))
     (hW : ContMDiffOn 𝓘(ℝ, ℝ) I.tangent 1 (fun r ↦ TotalSpace.mk' E (γ r) (W r)) (uIcc a b))
@@ -638,7 +643,7 @@ theorem intervalIntegrable_indexFormIntegrandWithin
   (intervalIntegrable_indexFormIntegrand hV hW).congr_uIoo fun _ ht ↦
     (indexFormIntegrandWithin_of_mem_nhds (mem_of_superset (isOpen_Ioo.mem_nhds ht) hs)).symm
 
-/-- The index form is additive in the first field on `C¹` fields. -/
+/-- The index form is additive in the first field on $`C^1` fields. -/
 @[to_fun indexForm_fun_add_left]
 theorem indexForm_add_left
     (hV : ContMDiffOn 𝓘(ℝ, ℝ) I.tangent 1 (fun r ↦ TotalSpace.mk' E (γ r) (V r)) (uIcc a b))
@@ -658,7 +663,7 @@ theorem indexForm_add_left
     (differentiableWithinAt_sectionCoord γ V' ((hV' t ht).mdifferentiableWithinAt
       one_ne_zero) (FiberBundle.mem_baseSet_trivializationAt E (TangentSpace I) (γ t)))
 
-/-- The index form is additive in the second field on `C¹` fields. -/
+/-- The index form is additive in the second field on $`C^1` fields. -/
 @[to_fun indexForm_fun_add_right]
 theorem indexForm_add_right
     (hV : ContMDiffOn 𝓘(ℝ, ℝ) I.tangent 1 (fun r ↦ TotalSpace.mk' E (γ r) (V r)) (uIcc a b))
@@ -669,7 +674,7 @@ theorem indexForm_add_right
   rw [indexForm_comm, indexForm_add_left hW hW' hV, indexForm_comm,
     indexForm_comm (V := W')]
 
-/-- The index form respects subtraction in its first field on `C¹` fields. -/
+/-- The index form respects subtraction in its first field on $`C^1` fields. -/
 @[to_fun indexForm_fun_sub_left]
 theorem indexForm_sub_left
     (hV : ContMDiffOn 𝓘(ℝ, ℝ) I.tangent 1 (fun r ↦ TotalSpace.mk' E (γ r) (V r)) (uIcc a b))
@@ -687,7 +692,7 @@ theorem indexForm_sub_left
     (differentiableWithinAt_sectionCoord γ V' ((hV' t ht).mdifferentiableWithinAt
       one_ne_zero) (FiberBundle.mem_baseSet_trivializationAt E (TangentSpace I) (γ t)))
 
-/-- The index form respects subtraction in its second field on `C¹` fields. -/
+/-- The index form respects subtraction in its second field on $`C^1` fields. -/
 @[to_fun indexForm_fun_sub_right]
 theorem indexForm_sub_right
     (hV : ContMDiffOn 𝓘(ℝ, ℝ) I.tangent 1 (fun r ↦ TotalSpace.mk' E (γ r) (V r)) (uIcc a b))
@@ -717,7 +722,7 @@ theorem indexForm_sub_sub_self
         indexForm_comm (V := W) (W := V)]
       ring
 
-/-- The index form commutes with finite sums of `C¹` fields in its first slot. -/
+/-- The index form commutes with finite sums of $`C^1` fields in its first slot. -/
 @[to_fun indexForm_fun_sum_left]
 theorem indexForm_sum_left {ι : Type*} (A : Finset ι) (X : ι → ∀ r, TangentSpace I (γ r))
     (hX : ∀ i ∈ A, ContMDiffOn 𝓘(ℝ, ℝ) I.tangent 1
@@ -733,7 +738,7 @@ theorem indexForm_sum_left {ι : Type*} (A : Finset ι) (X : ι → ∀ r, Tange
       ((hX i hi t ht).mdifferentiableWithinAt one_ne_zero)
       (FiberBundle.mem_baseSet_trivializationAt E (TangentSpace I) (γ t))
 
-/-- The index form commutes with finite sums of `C¹` fields in its second slot. -/
+/-- The index form commutes with finite sums of $`C^1` fields in its second slot. -/
 @[to_fun indexForm_fun_sum_right]
 theorem indexForm_sum_right {ι : Type*} (A : Finset ι) (X : ι → ∀ r, TangentSpace I (γ r))
     (hV : ContMDiffOn 𝓘(ℝ, ℝ) I.tangent 1 (fun r ↦ TotalSpace.mk' E (γ r) (V r)) (uIcc a b))
@@ -764,8 +769,8 @@ theorem sum_indexForm_adjacent_intervals {n : ℕ} (τ : Fin (n + 1) → ℝ)
 
 /-! ### Integration by parts -/
 
-/-- For a `C²` field `V`, the pairing `⟪D_t V, W⟫` differentiates to the integrand of the index
-form plus `⟪D_t² V + R(V, γ') γ', W⟫`. -/
+/-- For a $`C^2` field {lean}`V`, the pairing $`\langle D_t V, W \rangle` differentiates to the
+integrand of the index form plus $`\langle D_t^2 V + R(V, \gamma') \gamma', W \rangle`. -/
 theorem hasDerivWithinAt_inner_alongCurveWithin (hs : UniqueDiffOn ℝ s)
     {t : ℝ} (hV : ContMDiffWithinAt 𝓘(ℝ, ℝ) I.tangent 2
       (fun r ↦ TotalSpace.mk' E (γ r) (V r)) s t)
@@ -792,8 +797,9 @@ theorem hasDerivWithinAt_inner_alongCurveWithin (hs : UniqueDiffOn ℝ s)
   rw [indexFormIntegrandWithin_def, inner_add_left]
   ring
 
-/-- For a `C²` field `V`, the unrestricted pairing `⟪D_t V, W⟫` differentiates to the
-index-form integrand plus `⟪D_t² V + R(V, γ') γ', W⟫`. -/
+/-- For a $`C^2` field {lean}`V`, the unrestricted pairing $`\langle D_t V, W \rangle`
+differentiates to the index-form integrand plus
+$`\langle D_t^2 V + R(V, \gamma') \gamma', W \rangle`. -/
 theorem hasDerivAt_inner_alongCurve {t : ℝ}
     (hV : ContMDiffAt 𝓘(ℝ, ℝ) I.tangent 2
       (fun r ↦ TotalSpace.mk' E (γ r) (V r)) t)
@@ -811,9 +817,10 @@ theorem hasDerivAt_inner_alongCurve {t : ℝ}
     hasDerivWithinAt_inner_alongCurveWithin uniqueDiffOn_univ hV.contMDiffWithinAt
       (mem_univ t) hW.mdifferentiableWithinAt
 
-/-- **Integration by parts.** For a field `V` with a `C²` lift within `s` at every point of
-`[a, b] ⊆ s` and a `C¹` field `W` on the closed segment,
-`I(V, W) = ⟪D_t V(b), W(b)⟫ - ⟪D_t V(a), W(a)⟫ - ∫_a^b ⟪D_t² V + R(V, γ') γ', W⟫ dt`. -/
+/-- *Integration by parts.* For a field {lean}`V` with a $`C^2` lift within {lean}`s` at every point
+of $`[a, b] \subseteq s` and a $`C^1` field {lean}`W` on the closed segment,
+$`I(V, W) = \langle D_t V(b), W(b) \rangle - \langle D_t V(a), W(a) \rangle - \int_a^b \langle D_t^2 V + R(V, \gamma') \gamma', W \rangle \, dt`.
+-/
 theorem indexForm_eq_inner_alongCurveWithin_sub_inner_sub_integral
     (hV : ∀ t ∈ uIcc a b, ContMDiffWithinAt 𝓘(ℝ, ℝ) I.tangent 2
       (fun r ↦ TotalSpace.mk' E (γ r) (V r)) s t)
@@ -894,9 +901,10 @@ theorem indexForm_eq_inner_alongCurveWithin_sub_inner_sub_integral
         rw [intervalIntegral.integral_sub hdA hJ,
           intervalIntegral.integral_derivWithin_uIcc_of_contDiffOn_uIcc hA]
 
-/-- **Integration by parts with unrestricted derivatives.** For a field `V` with a `C²` lift
-at every point of `[a, b]` and a field `W` with a `C¹` lift on that closed segment,
-`I(V, W) = ⟪D_t V(b), W(b)⟫ - ⟪D_t V(a), W(a)⟫ - ∫_a^b ⟪D_t² V + R(V, γ') γ', W⟫ dt`. -/
+/-- *Integration by parts with unrestricted derivatives.* For a field {lean}`V` with a $`C^2` lift
+at every point of $`[a, b]` and a field {lean}`W` with a $`C^1` lift on that closed segment,
+$`I(V, W) = \langle D_t V(b), W(b) \rangle - \langle D_t V(a), W(a) \rangle - \int_a^b \langle D_t^2 V + R(V, \gamma') \gamma', W \rangle \, dt`.
+-/
 theorem indexForm_eq_inner_sub_inner_sub_integral
     (hV : ∀ t ∈ uIcc a b, ContMDiffAt 𝓘(ℝ, ℝ) I.tangent 2
       (fun r ↦ TotalSpace.mk' E (γ r) (V r)) t)
@@ -914,8 +922,9 @@ theorem indexForm_eq_inner_sub_inner_sub_integral
     indexForm_eq_inner_alongCurveWithin_sub_inner_sub_integral
       (s := univ) (fun t ht ↦ (hV t ht).contMDiffWithinAt) hW (subset_univ _)
 
-/-- **Jacobi integration by parts.** For a Jacobi field `V` on a set containing `[a, b]`
-and a `C¹` field `W` on that closed segment, `I(V, W) = ⟪D_t V(b), W(b)⟫ - ⟪D_t V(a), W(a)⟫`. -/
+/-- *Jacobi integration by parts.* For a Jacobi field {lean}`V` on a set containing $`[a, b]` and a
+$`C^1` field {lean}`W` on that closed segment,
+$`I(V, W) = \langle D_t V(b), W(b) \rangle - \langle D_t V(a), W(a) \rangle`. -/
 theorem IsJacobiFieldOn.indexForm_eq_inner_sub_inner (h : IsJacobiFieldOn I γ V s)
     (hW : ContMDiffOn 𝓘(ℝ, ℝ) I.tangent 1
       (fun r ↦ TotalSpace.mk' E (γ r) (W r)) (uIcc a b))
@@ -929,8 +938,8 @@ theorem IsJacobiFieldOn.indexForm_eq_inner_sub_inner (h : IsJacobiFieldOn I γ V
       simp only [h.equation t (hsub ht), inner_zero_left],
     intervalIntegral.integral_zero, sub_zero]
 
-/-- If `D_t V(a) + u` is orthogonal to the initial test value, then
-`I(V, W) - ⟪u, W(a)⟫ = ⟪D_t V(b), W(b)⟫`. -/
+/-- If $`D_t V(a) + u` is orthogonal to the initial test value, then
+$`I(V, W) - \langle u, W(a) \rangle = \langle D_t V(b), W(b) \rangle`. -/
 theorem IsJacobiFieldOn.indexForm_sub_inner_eq_inner
     (h : IsJacobiFieldOn I γ V s)
     (hW : ContMDiffOn 𝓘(ℝ, ℝ) I.tangent 1
@@ -943,8 +952,8 @@ theorem IsJacobiFieldOn.indexForm_sub_inner_eq_inner
   rw [inner_add_left] at hinit
   linarith
 
-/-- If `D_t V(a) + u` is orthogonal to `V(a)` and the Jacobi field vanishes at `b`, then
-`I(V, V) - ⟪u, V(a)⟫ = 0`. -/
+/-- If $`D_t V(a) + u` is orthogonal to $`V(a)` and the Jacobi field vanishes at {lean}`b`, then
+$`I(V, V) - \langle u, V(a) \rangle = 0`. -/
 theorem IsJacobiFieldOn.indexForm_self_sub_inner_eq_zero
     (h : IsJacobiFieldOn I γ V s) (hsub : uIcc a b ⊆ s)
     {u : TangentSpace I (γ a)}
@@ -954,8 +963,8 @@ theorem IsJacobiFieldOn.indexForm_self_sub_inner_eq_zero
   simpa only [hzero, inner_zero_right] using
     h.indexForm_sub_inner_eq_inner ((h.contMDiffOn.mono hsub).of_le (by norm_num)) hsub hinit
 
-/-- If `D_t V(a) + u` is orthogonal to the initial test value and `W(b) = -D_t V(b)`
-is nonzero, then `I(V, W) - ⟪u, W(a)⟫ < 0`. -/
+/-- If $`D_t V(a) + u` is orthogonal to the initial test value and $`W(b) = -D_t V(b)`
+is nonzero, then $`I(V, W) - \langle u, W(a) \rangle < 0`. -/
 theorem IsJacobiFieldOn.indexForm_sub_inner_neg
     (h : IsJacobiFieldOn I γ V s)
     (hW : ContMDiffOn 𝓘(ℝ, ℝ) I.tangent 1

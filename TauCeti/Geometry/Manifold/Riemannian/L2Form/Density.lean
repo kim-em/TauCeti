@@ -7,26 +7,29 @@ module
 
 public import TauCeti.Geometry.Manifold.Riemannian.L2Form.Basic
 public import TauCeti.Geometry.Manifold.VectorBundle.Riemannian.WithFiberMetric.Lp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth forms are dense in geometric L²
 
-On a Riemannian manifold the image of compactly supported smooth forms in `TauCeti.L2Form` is
+On a Riemannian manifold the image of compactly supported smooth forms in {name}`TauCeti.L2Form` is
 dense. The result uses a continuous Riemannian metric and requires neither compactness,
-orientability nor boundarylessness. Density supplies, in each source degree, a dense smooth
-domain for the exterior derivative `d : L²Ωᵏ(M) → L²Ωᵏ⁺¹(M)`, the codifferential
-`d* : L²Ωᵏ⁺¹(M) → L²Ωᵏ(M)` and the Hodge Laplacian on `L²Ωᵏ(M)`, as unbounded operators; it does
-not by itself supply the metric regularity or boundary conditions that their closed or
-self-adjoint realizations need.
+orientability nor boundarylessness. Density supplies, in each source degree, a dense smooth domain
+for the exterior derivative $`d : L^2\Omega^k(M) \to L^2\Omega^{k+1}(M)`, the codifferential
+$`d^* : L^2\Omega^{k+1}(M) \to L^2\Omega^k(M)` and the Hodge Laplacian on $`L^2\Omega^k(M)`, as
+unbounded operators; it does not by itself supply the metric regularity or boundary conditions that
+their closed or self-adjoint realizations need.
 
-The class of a compactly supported form is the class of its section of the bundle of forms, read
-in the fibres carrying the Gram metric through `TauCeti.WithFiberMetric.contMDiffSectionEquiv`
-(`TauCeti.compactlySupportedForms.toL2Form_eq_ofCompactlySupported`). Density then follows from
-density of compactly supported smooth sections in `Lᵖ` sections for `p < ∞`,
-`TauCeti.LpSection.denseRange_ofCompactlySupported`. On a compact manifold every smooth section
-`s` of the bundle of forms is compactly supported, and the class of its form is the class
-`TauCeti.WithFiberMetric.toLp` of `s`
-(`TauCeti.compactlySupportedForms.toL2Form_ofCompactSpace_ofContMDiffSection`).
+The class of a compactly supported form is the class of its section of the bundle of forms, read in
+the fibres carrying the Gram metric through {name}`TauCeti.WithFiberMetric.contMDiffSectionEquiv`
+({forward}`TauCeti.compactlySupportedForms.toL2Form_eq_ofCompactlySupported`). Density then follows
+from density of compactly supported smooth sections in $`L^p` sections for $`p < \infty`,
+{name}`TauCeti.LpSection.denseRange_ofCompactlySupported`. On a compact manifold every smooth
+section $`s` of the bundle of forms is compactly supported, and the class of its form is the class
+{name}`TauCeti.WithFiberMetric.toLp` of $`s`
+({forward}`TauCeti.compactlySupportedForms.toL2Form_ofCompactSpace_ofContMDiffSection`).
 -/
 
 public noncomputable section
@@ -60,7 +63,7 @@ namespace compactlySupportedForms
 
 variable [SecondCountableTopology M] [MeasurableSpace M] [BorelSpace M]
 
-/-- The class of a compactly supported form in `L²Ωᵏ(M)` is the class of its section of the
+/-- The class of a compactly supported form in $`L^2\Omega^k(M)` is the class of its section of the
 bundle of forms, read in the fibres carrying the Gram metric. -/
 theorem toL2Form_eq_ofCompactlySupported (α : compactlySupportedForms I M k) :
     toL2Form I M k α = LpSection.ofCompactlySupported ℝ I 2 (riemannianVolume I M)
@@ -107,8 +110,9 @@ namespace compactlySupportedForms
 variable [IsManifold I ∞ M] [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)]
   [SecondCountableTopology M] [MeasurableSpace M] [BorelSpace M] [CompactSpace M]
 
-/-- On a compact manifold, the class in `L²Ωᵏ(M)` of the form of a smooth section `s` of the bundle
-of `k`-forms is the class of `s` in the `L²` sections of the bundle with the Gram metric. -/
+/-- On a compact manifold, the class in $`L^2\Omega^k(M)` of the form of a smooth section {lean}`s`
+of the bundle of {lean}`k`-forms is the class of {lean}`s` in the $`L^2` sections of the bundle with
+the Gram metric. -/
 theorem toL2Form_ofCompactSpace_ofContMDiffSection
     (s : Cₛ^∞⟮I; E [⋀^Fin k]→L[ℝ] ℝ, fun x : M ↦ TangentSpace I x [⋀^Fin k]→L[ℝ] ℝ⟯) :
     toL2Form I M k (ofCompactSpace I M k (SmoothBundleForm.ofContMDiffSection s)) =

@@ -11,38 +11,43 @@ import TauCeti.Geometry.Manifold.Riemannian.Basic
 import TauCeti.Geometry.Manifold.IsManifold.Basic
 import TauCeti.Geometry.Manifold.Riemannian.DivergenceTheorem.Basic
 import TauCeti.Geometry.Manifold.Riemannian.VolumeDensity.Support
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Equality in the Lichnerowicz estimate
 
-On a closed Riemannian manifold of dimension `n` with `Ric ≥ (n - 1) k g`, a smooth
-function satisfying `Δ f = -n k f` has `Hess f = -k f g`. Here `Δ = div grad` is the
-native `laplaceBeltrami`. This Hessian equation is the input to Obata rigidity.
+On a closed Riemannian manifold of dimension $`n` with $`\operatorname{Ric} \ge (n - 1) k g`, a
+smooth function satisfying $`\Delta f = -n k f` has $`\operatorname{Hess} f = -k f g`. Here
+$`\Delta = \operatorname{div} \operatorname{grad}` is the native
+{name}`TauCeti.Manifold.laplaceBeltrami`. This Hessian equation is the input to Obata rigidity.
 
 The result does not require connectedness, orientability, a nonzero function, or a
-positive `k`. It includes dimensions zero and one: in dimension one the assumed
-eigenvalue is exactly `k`; the vacuous Ricci bound does not impose an eigenvalue bound.
+positive $`k`. It includes dimensions zero and one: in dimension one the assumed
+eigenvalue is exactly $`k`; the vacuous Ricci bound does not impose an eigenvalue bound.
 
-The proof uses the existing Bochner identity and Green energy identity. The scalar
-Bochner defect is continuous, nonnegative and has zero integral against the canonical
-Riemannian volume, so full support forces it to vanish at every point. Completing the
-square in an arbitrary orthonormal basis then gives the Hessian equation without any
-regularity assumption on a family of bases. The vanishing defect also forces the Ricci lower
-bound to be attained in the direction of `grad f`. Conversely, tracing the Hessian equation
-recovers `Δ f = -n k f`, so under the Ricci bound the two equations are equivalent.
+The proof uses the existing Bochner identity and Green energy identity. The scalar Bochner defect is
+continuous, nonnegative and has zero integral against the canonical Riemannian volume, so full
+support forces it to vanish at every point. Completing the square in an arbitrary orthonormal basis
+then gives the Hessian equation without any regularity assumption on a family of bases. The
+vanishing defect also forces the Ricci lower bound to be attained in the direction of
+$`\operatorname{grad}(f)`. Conversely, tracing the Hessian equation recovers $`\Delta f = -n k f`,
+so under the Ricci bound the two equations are equivalent.
 
 ## Main results
 
-* `TauCeti.Manifold.hessian_eq_neg_mul_inner_of_laplaceBeltrami_eq_neg_mul`: the equality
-  case `Δ f = -n k f` forces `Hess f = -k f g`.
-* `TauCeti.Manifold.ricciTensor_mgradient_eq_of_laplaceBeltrami_eq_neg_mul`: in the equality
-  case, `Ric(grad f, grad f) = (n - 1) k |grad f|²`.
-* `TauCeti.Manifold.laplaceBeltrami_eq_neg_mul_iff_hessian_eq_neg_mul_inner`: under the Ricci
-  bound, `Δ f = -n k f` if and only if `Hess f = -k f g`.
+* {forward}`TauCeti.Manifold.hessian_eq_neg_mul_inner_of_laplaceBeltrami_eq_neg_mul`: the equality
+  case $`\Delta f = -n k f` forces $`\operatorname{Hess} f = -k f g`.
+* {forward}`TauCeti.Manifold.ricciTensor_mgradient_eq_of_laplaceBeltrami_eq_neg_mul`: in the
+  equality case,
+  $`\operatorname{Ric}(\operatorname{grad} f, \operatorname{grad} f) = (n - 1) k |\operatorname{grad} f|^2`.
+* {forward}`TauCeti.Manifold.laplaceBeltrami_eq_neg_mul_iff_hessian_eq_neg_mul_inner`: under the
+  Ricci bound, $`\Delta f = -n k f` if and only if $`\operatorname{Hess} f = -k f g`.
 
 ## References
 
-* P. Petersen, *Riemannian Geometry*, 3rd ed., Springer GTM 171 (2016),
+* P. Petersen, _Riemannian Geometry_, 3rd ed., Springer GTM 171 (2016),
   Chapter 9 (equality in the Lichnerowicz estimate).
 -/
 
@@ -117,7 +122,9 @@ private theorem lichnerowicz_defect_eq_zero (hn : 0 < Module.finrank ℝ E)
     hD continuous_zero) x
 
 /-- In the equality case, the vanishing Bochner defect gives, in any orthonormal basis, the
-pointwise identity `|Hess f|² + (Ric(grad f, grad f) - (n - 1) k |grad f|²) = n k² f²`. -/
+pointwise identity
+$`|\operatorname{Hess} f|^2 + (\operatorname{Ric}(\operatorname{grad} f, \operatorname{grad} f) - (n - 1) k |\operatorname{grad} f|^2) = n k^2 f^2`.
+-/
 private theorem sum_hessian_sq_add_ricci_defect_eq (hn : 0 < Module.finrank ℝ E)
     (hf : ContMDiff I 𝓘(ℝ) ∞ f)
     (heig : ∀ x, laplaceBeltrami I f x = -(Module.finrank ℝ E : ℝ) * k * f x)
@@ -137,9 +144,10 @@ private theorem sum_hessian_sq_add_ricci_defect_eq (hn : 0 < Module.finrank ℝ 
   rw [mvfderiv_laplaceBeltrami_mgradient_of_laplaceBeltrami_eq_neg_mul heig' x] at hb
   linarith
 
-/-- **Equality in the Lichnerowicz estimate.** On a closed manifold with
-`Ric ≥ (n - 1) k g`, an eigenfunction of `Δ⁺` with eigenvalue `n k` satisfies
-`Hess f = -k f g`. No positivity or nonvanishing assumption is needed for this implication. -/
+/-- *Equality in the Lichnerowicz estimate.* On a closed manifold with
+$`\operatorname{Ric} \ge (n - 1) k g`, an eigenfunction of $`\Delta^+` with eigenvalue $`n k`
+satisfies $`\operatorname{Hess} f = -k f g`. No positivity or nonvanishing assumption is needed for
+this implication. -/
 theorem hessian_eq_neg_mul_inner_of_laplaceBeltrami_eq_neg_mul
     (hf : ContMDiff I 𝓘(ℝ) ∞ f)
     (heig : ∀ x, laplaceBeltrami I f x = -(Module.finrank ℝ E : ℝ) * k * f x)
@@ -191,7 +199,9 @@ theorem hessian_eq_neg_mul_inner_of_laplaceBeltrami_eq_neg_mul
     ContinuousLinearMap.id_apply, real_inner_smul_left]
 
 /-- In the equality case of the Lichnerowicz estimate, the Ricci lower bound is attained in the
-direction of the gradient: `Ric(grad f, grad f) = (n - 1) k |grad f|²` at every point. -/
+direction of the gradient:
+$`\operatorname{Ric}(\operatorname{grad} f, \operatorname{grad} f) = (n - 1) k |\operatorname{grad} f|^2`
+at every point. -/
 theorem ricciTensor_mgradient_eq_of_laplaceBeltrami_eq_neg_mul
     (hf : ContMDiff I 𝓘(ℝ) ∞ f)
     (heig : ∀ x, laplaceBeltrami I f x = -(Module.finrank ℝ E : ℝ) * k * f x)
@@ -219,9 +229,10 @@ theorem ricciTensor_mgradient_eq_of_laplaceBeltrami_eq_neg_mul
   refine le_antisymm ?_ (hRic x _)
   linarith
 
-/-- On a closed manifold with `Ric ≥ (n - 1) k g`, a smooth function solves `Δ f = -n k f`
-exactly when it solves the Hessian equation `Hess f = -k f g`. The reverse implication is the
-trace of the Hessian equation and needs neither the Ricci bound nor compactness. -/
+/-- On a closed manifold with $`\operatorname{Ric} \ge (n - 1) k g`, a smooth function solves
+$`\Delta f = -n k f` exactly when it solves the Hessian equation $`\operatorname{Hess} f = -k f g`.
+The reverse implication is the trace of the Hessian equation and needs neither the Ricci bound nor
+compactness. -/
 theorem laplaceBeltrami_eq_neg_mul_iff_hessian_eq_neg_mul_inner
     (hf : ContMDiff I 𝓘(ℝ) ∞ f)
     (hRic : ∀ (x : M) (v : TangentSpace I x),

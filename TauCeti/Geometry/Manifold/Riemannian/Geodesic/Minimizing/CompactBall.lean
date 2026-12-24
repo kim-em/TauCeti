@@ -11,25 +11,28 @@ public import TauCeti.Topology.MetricSpace.Length.CompactBall
 import Mathlib.Analysis.Normed.Module.Normalize
 import TauCeti.Topology.Order.Interval.Basic
 
+set_option doc.verso true
+
 /-!
 # Unit-speed minimizing segments in compact intrinsic balls
 
-Every point in a compact closed intrinsic ball distinct from its centre can be joined to the
-centre by a unit-speed minimizing radial geodesic. The geodesic is defined on an open interval
-containing `[0, dist p q]`, with unit speed on that open interval. Every subsegment of
-`[0, dist p q]` realizes the Riemannian distance, expressed by an isometry on the closed segment.
-The open extension allows use of the geodesic velocity at both endpoints.
+Every point in a compact closed intrinsic ball distinct from its centre can be joined to the centre
+by a unit-speed minimizing radial geodesic. The geodesic is defined on an open interval containing
+$`[0, \operatorname{dist}(p, q)]`, with unit speed on that open interval. Every subsegment of
+$`[0, \operatorname{dist}(p, q)]` realizes the Riemannian distance, expressed by an isometry on the
+closed segment. The open extension allows use of the geodesic velocity at both endpoints.
 
 The construction is also available when a tangent ball lies in the exponential domain.
-A compact closed intrinsic ball of radius `R` supplies such a tangent ball, of radius strictly
-larger than `R`.
+A compact closed intrinsic ball of radius $`R` supplies such a tangent ball, of radius strictly
+larger than $`R`.
 
 ## References
 
-* M. P. do Carmo, *Riemannian Geometry*, Chapter 7, Section 2.
+* M. P. do Carmo, _Riemannian Geometry_, Chapter 7, Section 2.
 * Adapted from O. Chodosh's compact-ball geodesic step in ColdingMinicozziTheory
-  at commit `5ec8c0518b97`.
-  https://github.com/riccardobrasca/ColdingMinicozziTheory/commit/5ec8c0518b97
+  at commit [5ec8c0518b97][ColdingMinicozziTheory-5ec8c05].
+
+[ColdingMinicozziTheory-5ec8c05]: https://github.com/riccardobrasca/ColdingMinicozziTheory/commit/5ec8c0518b97
 -/
 
 public noncomputable section
@@ -77,8 +80,8 @@ theorem exists_norm_eq_one_isometry_domRestrict_Icc_maximalGeodesic_of_ball_subs
       dist_riemannianExp_smul_riemannianExp_smul_of_mem_Icc hmin s.property t.property
 
 /-- A tangent ball in the exponential domain supplies a geodesic on an open interval containing
-`[0, dist p q]`. It has unit speed on the open interval and restricts to an isometry on the closed
-segment. -/
+{lean}`[0, dist p q]`. It has unit speed on the open interval and restricts to an isometry on the
+closed segment. -/
 theorem exists_isGeodesicCurveOn_Ioo_isometry_domRestrict_Icc_of_ball_subset_expDomain
     (hExp : ball (0 : TangentSpace I p) R ⊆ expDomain I M p)
     (hpos : 0 < dist p q) (hq : dist p q < R) :
@@ -98,8 +101,8 @@ theorem exists_isGeodesicCurveOn_Ioo_isometry_domRestrict_Icc_of_ball_subset_exp
   · intro t ht
     exact (norm_curveVelocity_maximalGeodesic (hsub ht)).trans hu
 
-/-- If the closed intrinsic ball of radius `R` about `p` is compact, the exponential map at `p` is
-defined on an open tangent ball of radius strictly larger than `R`. -/
+/-- If the closed intrinsic ball of radius {lean}`R` about {lean}`p` is compact, the exponential map
+at {lean}`p` is defined on an open tangent ball of radius strictly larger than {lean}`R`. -/
 theorem exists_gt_ball_subset_expDomain_of_isCompact_closedBall
     (hK : IsCompact (closedBall p R)) :
     ∃ R' > R, ball (0 : TangentSpace I p) R' ⊆ expDomain I M p := by
@@ -122,8 +125,8 @@ theorem exists_norm_eq_one_isometry_domRestrict_Icc_maximalGeodesic_of_isCompact
     hExp hpos (hq.trans_lt hR')
 
 /-- Points in a compact intrinsic closed ball, distinct from its centre, can be joined to it by a
-geodesic on an open interval containing `[0, dist p q]`. It has unit speed on the open interval
-and restricts to an isometry on the closed segment. -/
+geodesic on an open interval containing {lean}`[0, dist p q]`. It has unit speed on the open
+interval and restricts to an isometry on the closed segment. -/
 theorem exists_isGeodesicCurveOn_Ioo_isometry_domRestrict_Icc_of_isCompact_closedBall
     (hK : IsCompact (closedBall p R)) (hpos : 0 < dist p q) (hq : dist p q ≤ R) :
     ∃ (γ : ℝ → M) (a b : ℝ), Icc (0 : ℝ) (dist p q) ⊆ Ioo a b ∧

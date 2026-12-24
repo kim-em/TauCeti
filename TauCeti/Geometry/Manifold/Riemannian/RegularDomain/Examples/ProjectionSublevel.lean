@@ -9,42 +9,52 @@ public import TauCeti.Geometry.Manifold.Riemannian.Boundary.Convexity.PrincipalC
 public import TauCeti.Geometry.Manifold.Riemannian.Boundary.Weingarten.Basic
 public import TauCeti.Geometry.Manifold.Riemannian.RegularDomain.Examples.Quadric
 import TauCeti.Analysis.InnerProductSpace.Projection.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Projected-norm sublevels as regular domains, and the solid cylinder
 
-Let `E` be a finite-dimensional real inner product space with its flat metric, `K ⊆ E` a subspace
-with orthogonal projection `P`, and `c > 0`. Since `‖P x‖² = ⟪P x, x⟫`
-(`Submodule.norm_sq_starProjection_eq_inner`), the set `D = {x | ‖P x‖² ≤ c}` is the quadric
-sublevel `{⟪P x, x⟫ ≤ c}` of the symmetric operator `P`, a regular domain with the metric pulled
-back along the inclusion `j : D → E` (`TauCeti.quadricSublevelChartedSpace`,
-`TauCeti.quadricSublevelRiemannianBundle`). At a boundary point `q` we have `‖P q‖ = √c`
-(`TauCeti.norm_starProjection_eq_sqrt_of_mem_boundary_starProjectionSublevel`), so the quadric
-formulas give, writing `U = dj dι u` for the inclusion `ι : ∂D → D`:
+Let $`E` be a finite-dimensional real inner product space with its flat metric, $`K \subseteq E` a
+subspace with orthogonal projection $`P`, and $`c > 0`. Since $`\|P x\|^2 = \langle P x, x \rangle`
+({name}`Submodule.norm_sq_starProjection_eq_inner`), the set $`D = \{x \mid \|P x\|^2 \le c\}` is
+the quadric sublevel $`\{\langle P x, x \rangle \le c\}` of the symmetric operator $`P`, a regular
+domain with the metric pulled back along the inclusion $`j : D \to E`
+({name}`TauCeti.quadricSublevelChartedSpace`, {name}`TauCeti.quadricSublevelRiemannianBundle`). At a
+boundary point $`q` we have $`\|P q\| = \sqrt{c}`
+({forward}`TauCeti.norm_starProjection_eq_sqrt_of_mem_boundary_starProjectionSublevel`), so the
+quadric formulas give, writing $`U = dj\, d\iota(u)` for the inclusion $`\iota : \partial D \to D`:
 
-* `dj(ν_in) = -P q / √c` (`TauCeti.mfderiv_inwardUnitNormal_starProjectionSublevel`);
-* the vectors `U` are exactly those orthogonal to `P q`
-  (`TauCeti.exists_mfderiv_boundary_quadricSublevel_eq_iff`);
-* `II_q(u, w) = ⟪P U, W⟫ / √c`
-  (`TauCeti.boundarySecondFundamentalForm_starProjectionSublevel_apply`);
-* the Weingarten map is `P / √c` read through `dj dι`:
-  `dj dι (S_q u) = P U / √c` (`TauCeti.mfderiv_boundaryWeingarten_starProjectionSublevel`); so `u`
-  is an eigenvector with eigenvalue `1 / √c` when `U ∈ K`
-  (`TauCeti.boundaryWeingarten_starProjectionSublevel_eq_smul_of_mem`) and with eigenvalue `0`
-  when `U ∈ Kᗮ` (`TauCeti.boundaryWeingarten_starProjectionSublevel_eq_zero_of_mem_orthogonal`).
+* $`dj(\nu_{in}) = -P q / \sqrt{c}`
+  ({forward}`TauCeti.mfderiv_inwardUnitNormal_starProjectionSublevel`);
+* the vectors $`U` are exactly those orthogonal to $`P q`
+  ({name}`TauCeti.exists_mfderiv_boundary_quadricSublevel_eq_iff`);
+* $`II_q(u, w) = \langle P U, W \rangle / \sqrt{c}`
+  ({forward}`TauCeti.boundarySecondFundamentalForm_starProjectionSublevel_apply`);
+* the Weingarten map is $`P / \sqrt{c}` read through $`dj\, d\iota`:
+  $`dj\, d\iota(S_q(u)) = P U / \sqrt{c}`
+  ({forward}`TauCeti.mfderiv_boundaryWeingarten_starProjectionSublevel`); so $`u` is an eigenvector
+  with eigenvalue $`1 / \sqrt{c}` when $`U \in K`
+  ({forward}`TauCeti.boundaryWeingarten_starProjectionSublevel_eq_smul_of_mem`) and with eigenvalue
+  $`0` when $`U \in K^\perp`
+  ({forward}`TauCeti.boundaryWeingarten_starProjectionSublevel_eq_zero_of_mem_orthogonal`).
 
-For `K = E` this is the ball of radius `√c`. For the plane `K = e₂ᗮ` of `ℝ³` and `c = 1` it is the
-solid cylinder `{x₀² + x₁² ≤ 1}` (`TauCeti.mem_solidCylinder_iff`): at every boundary point the
-principal curvatures are `1` and `0` (`TauCeti.boundaryPrincipalCurvatures_solidCylinder`) and the
-mean curvature is `1/2` (`TauCeti.boundaryMeanCurvature_solidCylinder`). Hence the solid cylinder
-is convex but nowhere strictly convex (`TauCeti.isConvexAt_solidCylinder`,
-`TauCeti.not_isStrictlyConvexAt_solidCylinder`).
+For $`K = E` this is the ball of radius $`\sqrt{c}`. For the plane $`K = e_2^\perp` of
+$`\mathbb{R}^3` and $`c = 1` it is the solid cylinder $`\{x_0^2 + x_1^2 \le 1\}`
+({forward}`TauCeti.mem_solidCylinder_iff`): at every boundary point the principal curvatures are
+$`1` and $`0` ({forward}`TauCeti.boundaryPrincipalCurvatures_solidCylinder`) and the mean curvature
+is $`1/2` ({forward}`TauCeti.boundaryMeanCurvature_solidCylinder`). Hence the solid cylinder is
+convex but nowhere strictly convex ({forward}`TauCeti.isConvexAt_solidCylinder`,
+{forward}`TauCeti.not_isStrictlyConvexAt_solidCylinder`).
 
-The sets are written `{x : E | ⟪K.starProjection x, x⟫ ≤ c}`, the form of the quadric sublevel.
+The sets are written
+$`\{x \in E \mid \langle \operatorname{starProjection}_K(x), x \rangle \le c\}`, the form of the
+quadric sublevel.
 
 ## References
 
-* J. M. Lee, *Introduction to Riemannian Manifolds*, 2nd ed., Springer GTM 176 (2018), Chapter 8.
+* J. M. Lee, _Introduction to Riemannian Manifolds_, 2nd ed., Springer GTM 176 (2018), Chapter 8.
 -/
 
 public section
@@ -59,13 +69,13 @@ namespace TauCeti
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   (K : Submodule ℝ E)
 
-/-! ### The sublevel `{‖P x‖² ≤ c}` -/
+/-! ### The sublevel $`\{\|P x\|^2 \le c\}` -/
 
 section Sublevel
 
 variable {n : ℕ} {c : ℝ} (hc : 0 < c) (hn : finrank ℝ E = n + 1)
 
-/-- A boundary point `q` of `{‖P x‖² ≤ c}` satisfies `‖P q‖ = √c`. -/
+/-- A boundary point {lean}`q` of $`\{\|P x\|^2 \le c\}` satisfies $`\|P q\| = \sqrt{c}`. -/
 theorem norm_starProjection_eq_sqrt_of_mem_boundary_starProjectionSublevel
     (q : letI := quadricSublevelChartedSpace K.starProjection hc.ne' hn
       (𝓡∂ (n + 1)).boundary {x : E | ⟪K.starProjection x, x⟫ ≤ c}) :
@@ -73,8 +83,8 @@ theorem norm_starProjection_eq_sqrt_of_mem_boundary_starProjectionSublevel
   rw [← Real.sqrt_sq (norm_nonneg _), K.norm_sq_starProjection_eq_inner,
     inner_apply_self_eq_of_mem_boundary_quadricSublevel K.starProjection hc.ne' hn q]
 
-/-- **The inward unit normal of `{‖P x‖² ≤ c}`.** The differential of the inclusion `j` maps the
-inward unit normal at a boundary point `q` to `-P q / √c`. -/
+/-- *The inward unit normal of $`\{\|P x\|^2 \le c\}`.* The differential of the inclusion $`j` maps
+the inward unit normal at a boundary point {lean}`q` to $`-P q / \sqrt{c}`. -/
 theorem mfderiv_inwardUnitNormal_starProjectionSublevel
     (q : letI := quadricSublevelChartedSpace K.starProjection hc.ne' hn
       (𝓡∂ (n + 1)).boundary {x : E | ⟪K.starProjection x, x⟫ ≤ c}) :
@@ -87,9 +97,9 @@ theorem mfderiv_inwardUnitNormal_starProjectionSublevel
   rw [mfderiv_inwardUnitNormal_quadricSublevel K.starProjection_isSymmetric hc.ne' hn q,
     norm_starProjection_eq_sqrt_of_mem_boundary_starProjectionSublevel K hc hn q]
 
-/-- **The second fundamental form of `{‖P x‖² ≤ c}`.** At a boundary point `q`,
-`II_q(u, w) = ⟪P U, W⟫ / √c`, where `U = dj dι u`, `W = dj dι w` for the inclusions `ι : ∂D → D`
-and `j : D → E`. -/
+/-- *The second fundamental form of $`\{\|P x\|^2 \le c\}`.* At a boundary point {lean}`q`,
+$`II_q(u, w) = \langle P U, W \rangle / \sqrt{c}`, where $`U = dj\, d\iota(u)`,
+$`W = dj\, d\iota(w)` for the inclusions $`\iota : \partial D \to D` and $`j : D \to E`. -/
 theorem boundarySecondFundamentalForm_starProjectionSublevel_apply
     (q : letI := quadricSublevelChartedSpace K.starProjection hc.ne' hn
       (𝓡∂ (n + 1)).boundary {x : E | ⟪K.starProjection x, x⟫ ≤ c})
@@ -112,8 +122,8 @@ theorem boundarySecondFundamentalForm_starProjectionSublevel_apply
   rw [boundarySecondFundamentalForm_quadricSublevel_apply K.starProjection_isSymmetric hc.ne' hn
     q u w, norm_starProjection_eq_sqrt_of_mem_boundary_starProjectionSublevel K hc hn q]
 
-/-- **The Weingarten map of `{‖P x‖² ≤ c}`** is `P / √c` read through the inclusions: at a
-boundary point `q`, `dj dι (S_q u) = P (dj dι u) / √c`. -/
+/-- *The Weingarten map of $`\{\|P x\|^2 \le c\}`* is $`P / \sqrt{c}` read through the inclusions:
+at a boundary point {lean}`q`, $`dj\, d\iota(S_q(u)) = P(dj\, d\iota(u)) / \sqrt{c}`. -/
 theorem mfderiv_boundaryWeingarten_starProjectionSublevel
     (q : letI := quadricSublevelChartedSpace K.starProjection hc.ne' hn
       (𝓡∂ (n + 1)).boundary {x : E | ⟪K.starProjection x, x⟫ ≤ c})
@@ -166,7 +176,8 @@ theorem mfderiv_boundaryWeingarten_starProjectionSublevel
     exact aux _ _
   rw [sub_eq_zero.1 hSb]
 
-/-- The differential of the composite inclusion `∂D → D → E` of `D = {‖P x‖² ≤ c}` is injective. -/
+/-- The differential of the composite inclusion $`\partial D \to D \to E` of
+$`D = \{\|P x\|^2 \le c\}` is injective. -/
 theorem injective_mfderiv_boundary_starProjectionSublevel
     (q : letI := quadricSublevelChartedSpace K.starProjection hc.ne' hn
       (𝓡∂ (n + 1)).boundary {x : E | ⟪K.starProjection x, x⟫ ≤ c}) :
@@ -185,9 +196,9 @@ theorem injective_mfderiv_boundary_starProjectionSublevel
     (K.starProjection.isRegularValue_inner_apply_self hc.ne') hn).mfderiv_injective q).comp
     (injective_mfderiv_subtypeVal_boundary q)
 
-/-- **Principal directions along `K`.** At a boundary point `q` of `{‖P x‖² ≤ c}`, a tangent vector
-`u` of the boundary with `U = dj dι u ∈ K` is an eigenvector of the Weingarten map with eigenvalue
-`1 / √c`. -/
+/-- *Principal directions along {lean}`K`.* At a boundary point {lean}`q` of $`\{\|P x\|^2 \le c\}`,
+a tangent vector {lean}`u` of the boundary with $`U = dj\, d\iota(u) \in K` is an eigenvector of the
+Weingarten map with eigenvalue $`1 / \sqrt{c}`. -/
 theorem boundaryWeingarten_starProjectionSublevel_eq_smul_of_mem
     (q : letI := quadricSublevelChartedSpace K.starProjection hc.ne' hn
       (𝓡∂ (n + 1)).boundary {x : E | ⟪K.starProjection x, x⟫ ≤ c})
@@ -214,9 +225,9 @@ theorem boundaryWeingarten_starProjectionSublevel_eq_smul_of_mem
   -- The scalar multiplications of `E` and of its tangent space `TangentSpace 𝓘(ℝ, E) q` agree.
   rfl
 
-/-- **Principal directions along `Kᗮ`.** At a boundary point `q` of `{‖P x‖² ≤ c}`, a tangent
-vector `u` of the boundary with `U = dj dι u ∈ Kᗮ` is an eigenvector of the Weingarten map with
-eigenvalue `0`. -/
+/-- *Principal directions along {lean}`Kᗮ`.* At a boundary point {lean}`q` of
+$`\{\|P x\|^2 \le c\}`, a tangent vector {lean}`u` of the boundary with
+$`U = dj\, d\iota(u) \in K^\perp` is an eigenvector of the Weingarten map with eigenvalue $`0`. -/
 theorem boundaryWeingarten_starProjectionSublevel_eq_zero_of_mem_orthogonal
     (q : letI := quadricSublevelChartedSpace K.starProjection hc.ne' hn
       (𝓡∂ (n + 1)).boundary {x : E | ⟪K.starProjection x, x⟫ ≤ c})
@@ -249,35 +260,37 @@ end Sublevel
 
 section SolidCylinder
 
-/-- The plane `e₂ᗮ = {x₂ = 0}` of `ℝ³`. Its projected-norm sublevel `{‖P x‖² ≤ 1}` is the solid
-cylinder `{x₀² + x₁² ≤ 1}` (`TauCeti.mem_solidCylinder_iff`). -/
+/-- The plane $`e_2^\perp = \{x_2 = 0\}` of $`\mathbb{R}^3`. Its projected-norm sublevel
+$`\{\|P x\|^2 \le 1\}` is the solid cylinder $`\{x_0^2 + x_1^2 \le 1\}`
+({forward}`TauCeti.mem_solidCylinder_iff`). -/
 abbrev cylinderPlane : Submodule ℝ (EuclideanSpace ℝ (Fin 3)) :=
   (ℝ ∙ EuclideanSpace.single (2 : Fin 3) (1 : ℝ))ᗮ
 
-/-- The projection onto `e₂ᗮ` forgets the last coordinate: `P x = x - x₂ e₂`. -/
+/-- The projection onto $`e_2^\perp` forgets the last coordinate: $`P x = x - x_2 e_2`. -/
 theorem cylinderPlane_starProjection_apply (x : EuclideanSpace ℝ (Fin 3)) :
     cylinderPlane.starProjection x = x - x 2 • EuclideanSpace.single (2 : Fin 3) (1 : ℝ) := by
   rw [Submodule.starProjection_orthogonal_val, Submodule.starProjection_singleton]
   simp
 
-/-- The squared length of the projection onto `e₂ᗮ` is `x₀² + x₁²`. -/
+/-- The squared length of the projection onto $`e_2^\perp` is $`x_0^2 + x_1^2`. -/
 private theorem norm_cylinderPlane_starProjection_sq (x : EuclideanSpace ℝ (Fin 3)) :
     ‖cylinderPlane.starProjection x‖ ^ 2 = x 0 ^ 2 + x 1 ^ 2 := by
   rw [cylinderPlane_starProjection_apply, EuclideanSpace.norm_sq_eq]
   simp [Fin.sum_univ_three]
 
-/-- The solid cylinder `{x₀² + x₁² ≤ 1} ⊆ ℝ³`, as the sublevel `{‖P x‖² ≤ 1}` for the projection
-`P` onto `e₂ᗮ`, written as the quadric sublevel `{⟪P x, x⟫ ≤ 1}`. -/
+/-- The solid cylinder $`\{x_0^2 + x_1^2 \le 1\} \subseteq \mathbb{R}^3`, as the sublevel
+$`\{\|P x\|^2 \le 1\}` for the projection $`P` onto $`e_2^\perp`, written as the quadric sublevel
+$`\{\langle P x, x \rangle \le 1\}`. -/
 abbrev solidCylinder : Set (EuclideanSpace ℝ (Fin 3)) :=
   {x : EuclideanSpace ℝ (Fin 3) | ⟪cylinderPlane.starProjection x, x⟫ ≤ 1}
 
-/-- A point of `ℝ³` lies in the solid cylinder iff `x₀² + x₁² ≤ 1`. -/
+/-- A point of $`\mathbb{R}^3` lies in the solid cylinder iff $`x_0^2 + x_1^2 \le 1`. -/
 theorem mem_solidCylinder_iff {x : EuclideanSpace ℝ (Fin 3)} :
     x ∈ solidCylinder ↔ x 0 ^ 2 + x 1 ^ 2 ≤ 1 := by
   rw [Set.mem_ofPred_eq, ← Submodule.norm_sq_starProjection_eq_inner,
     norm_cylinderPlane_starProjection_sq]
 
-/-- The half-space atlas of the solid cylinder, `TauCeti.quadricSublevelChartedSpace`. -/
+/-- The half-space atlas of the solid cylinder, {name}`TauCeti.quadricSublevelChartedSpace`. -/
 abbrev solidCylinderChartedSpace : ChartedSpace (EuclideanHalfSpace (2 + 1)) solidCylinder :=
   quadricSublevelChartedSpace cylinderPlane.starProjection one_ne_zero finrank_euclideanSpace_fin
 
@@ -287,15 +300,15 @@ theorem isManifold_solidCylinder :
     IsManifold (𝓡∂ (2 + 1)) ∞ solidCylinder :=
   isManifold_quadricSublevel cylinderPlane.starProjection one_ne_zero finrank_euclideanSpace_fin
 
-/-- The flat metric of `ℝ³` restricted to the solid cylinder,
-`TauCeti.quadricSublevelRiemannianBundle`. -/
+/-- The flat metric of $`\mathbb{R}^3` restricted to the solid cylinder,
+{name}`TauCeti.quadricSublevelRiemannianBundle`. -/
 abbrev solidCylinderRiemannianBundle :
     letI := solidCylinderChartedSpace
     RiemannianBundle (fun x : solidCylinder ↦ TangentSpace (𝓡∂ (2 + 1)) x) :=
   quadricSublevelRiemannianBundle cylinderPlane.starProjection one_ne_zero
     finrank_euclideanSpace_fin
 
-/-- The metric `TauCeti.solidCylinderRiemannianBundle` of the solid cylinder is smooth. -/
+/-- The metric {name}`TauCeti.solidCylinderRiemannianBundle` of the solid cylinder is smooth. -/
 theorem isContMDiffRiemannianBundle_solidCylinder :
     letI := solidCylinderChartedSpace
     haveI := isManifold_solidCylinder
@@ -305,7 +318,7 @@ theorem isContMDiffRiemannianBundle_solidCylinder :
   isContMDiffRiemannianBundle_quadricSublevel cylinderPlane.starProjection one_ne_zero
     finrank_euclideanSpace_fin
 
-/-- A boundary point `x` of the solid cylinder lies on the unit cylinder: `x₀² + x₁² = 1`. -/
+/-- A boundary point $`x` of the solid cylinder lies on the unit cylinder: $`x_0^2 + x_1^2 = 1`. -/
 theorem sq_add_sq_of_mem_boundary_solidCylinder
     (q : letI := solidCylinderChartedSpace; (𝓡∂ (2 + 1)).boundary solidCylinder) :
     (q.val.val : EuclideanSpace ℝ (Fin 3)) 0 ^ 2 + (q.val.val : EuclideanSpace ℝ (Fin 3)) 1 ^ 2 =
@@ -315,8 +328,8 @@ theorem sq_add_sq_of_mem_boundary_solidCylinder
   rw [Real.sqrt_one] at hc
   rw [← norm_cylinderPlane_starProjection_sq, hc, one_pow]
 
-/-- The circle direction `(-x₁, x₀, 0)` and the axis `e₂` are linearly independent at a point of
-the unit cylinder. -/
+/-- The circle direction $`(-x_1, x_0, 0)` and the axis $`e_2` are linearly independent at a point
+of the unit cylinder. -/
 private theorem linearIndependent_circle_axis (p : EuclideanSpace ℝ (Fin 3))
     (hp : p 0 ^ 2 + p 1 ^ 2 = 1) :
     LinearIndependent ℝ ![!₂[-p 1, p 0, 0], EuclideanSpace.single (2 : Fin 3) (1 : ℝ)] := by
@@ -336,20 +349,20 @@ private theorem linearIndependent_circle_axis (p : EuclideanSpace ℝ (Fin 3))
   · exact hs
   simp [h0, h1] at hp
 
-/-- The circle direction `(-x₁, x₀, 0)` lies in the plane `e₂ᗮ`. -/
+/-- The circle direction $`(-x_1, x_0, 0)` lies in the plane $`e_2^\perp`. -/
 private theorem circle_mem_cylinderPlane (p : EuclideanSpace ℝ (Fin 3)) :
     !₂[-p 1, p 0, 0] ∈ cylinderPlane := by
   rw [← Submodule.starProjection_eq_self_iff, cylinderPlane_starProjection_apply]
   simp
 
-/-- The axis `e₂` is orthogonal to the plane `e₂ᗮ`. -/
+/-- The axis $`e_2` is orthogonal to the plane $`e_2^\perp`. -/
 private theorem axis_mem_orthogonal_cylinderPlane :
     EuclideanSpace.single (2 : Fin 3) (1 : ℝ) ∈ cylinderPlaneᗮ := by
   rw [← Submodule.starProjection_apply_eq_zero_iff, cylinderPlane_starProjection_apply]
   simp
 
-/-- **The principal curvatures of the solid cylinder** `{x₀² + x₁² ≤ 1} ⊆ ℝ³` are `1` and `0` at
-every boundary point. -/
+/-- *The principal curvatures of the solid cylinder*
+$`\{x_0^2 + x_1^2 \le 1\} \subseteq \mathbb{R}^3` are $`1` and $`0` at every boundary point. -/
 theorem boundaryPrincipalCurvatures_solidCylinder
     (q : letI := solidCylinderChartedSpace; (𝓡∂ (2 + 1)).boundary solidCylinder) :
     letI := solidCylinderChartedSpace
@@ -407,8 +420,8 @@ theorem boundaryPrincipalCurvatures_solidCylinder
     · simpa [b] using hSθ
     · simpa [b] using hSz
 
-/-- **The mean curvature of the solid cylinder** is `1/2` at every boundary point, the average of
-its principal curvatures `1` and `0`. -/
+/-- *The mean curvature of the solid cylinder* is $`1/2` at every boundary point, the average of
+its principal curvatures $`1` and $`0`. -/
 theorem boundaryMeanCurvature_solidCylinder
     (q : letI := solidCylinderChartedSpace; (𝓡∂ (2 + 1)).boundary solidCylinder) :
     letI := solidCylinderChartedSpace
@@ -423,7 +436,7 @@ theorem boundaryMeanCurvature_solidCylinder
   rw [boundaryMeanCurvature_eq_sum_div, boundaryPrincipalCurvatures_solidCylinder q]
   norm_num [Fin.sum_univ_two]
 
-/-- **The solid cylinder is convex**: its principal curvatures `1` and `0` are nonnegative. -/
+/-- *The solid cylinder is convex*: its principal curvatures $`1` and $`0` are nonnegative. -/
 theorem isConvexAt_solidCylinder
     (q : letI := solidCylinderChartedSpace; (𝓡∂ (2 + 1)).boundary solidCylinder) :
     letI := solidCylinderChartedSpace
@@ -440,8 +453,8 @@ theorem isConvexAt_solidCylinder
   intro i
   fin_cases i <;> simp
 
-/-- **The solid cylinder is nowhere strictly convex**: its principal curvature along the axis is
-`0`. -/
+/-- *The solid cylinder is nowhere strictly convex*: its principal curvature along the axis is
+$`0`. -/
 theorem not_isStrictlyConvexAt_solidCylinder
     (q : letI := solidCylinderChartedSpace; (𝓡∂ (2 + 1)).boundary solidCylinder) :
     letI := solidCylinderChartedSpace

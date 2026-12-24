@@ -11,6 +11,8 @@ import TauCeti.Geometry.Manifold.MFDeriv.Prod
 import TauCeti.Geometry.Manifold.Riemannian.ArcLength.SpeedBound
 import TauCeti.Geometry.Manifold.Riemannian.Prod.Length
 
+set_option doc.verso true
+
 /-!
 # Intrinsic distance in a Riemannian product
 

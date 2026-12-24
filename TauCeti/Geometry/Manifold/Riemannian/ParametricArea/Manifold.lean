@@ -11,6 +11,8 @@ import TauCeti.Geometry.Manifold.IsManifold.Basic
 import TauCeti.Geometry.Manifold.VectorBundle.Riemannian.ChartGram.BilinearForm
 import TauCeti.Geometry.Manifold.VectorBundle.Riemannian.Gram.MetricComparison
 
+set_option doc.verso true
+
 /-!
 # Parametric area on a Riemannian manifold
 
@@ -21,7 +23,7 @@ parametric area. For immersions this agrees with the volume of the induced metri
 
 ## References
 
-* J. Morgan and G. Tian, *Ricci Flow and the Poincaré Conjecture*, Lemma 18.11.
+* J. Morgan and G. Tian, _Ricci Flow and the Poincaré Conjecture_, Lemma 18.11.
 * https://github.com/frenzymath/lean-eval-submissions
 * https://github.com/frenzymath/PoincareConjecture
 -/
@@ -45,7 +47,7 @@ variable (g : ContMDiffRiemannianMetric I n E (TangentSpace I : M → Type _))
   (h : ContMDiffRiemannianMetric J m F (TangentSpace J : N → Type _))
   (f : M → N)
 
-/-- The Jacobian of a manifold map for the source metric `g` and target metric `h`.
+/-- The Jacobian of a manifold map for the source metric {lean}`g` and target metric {lean}`h`.
 The normalized Gram determinant also defines it at singular points. -/
 def jacobian (x : M) : ℝ :=
   let A := mfderiv I J f x
@@ -134,7 +136,7 @@ theorem parametricArea_eq_riemannianVolume_pullback [LindelofSpace M]
       (fun _ ↦ 1)).symm
 
 
-/-- The metric Jacobian is continuous at a point where the map is `C^1`, even if the
+/-- The metric Jacobian is continuous at a point where the map is $`C^1`, even if the
 differential there is not injective. -/
 theorem continuousAt_jacobian {x : M} (hf : ContMDiffAt I J 1 f x) :
     ContinuousAt (g.jacobian h f) x := by
@@ -187,12 +189,12 @@ theorem continuousAt_jacobian {x : M} (hf : ContMDiffAt I J 1 f x) :
     chartLocalFrame_apply_of_mem_chart_source x hy,
     ContinuousLinearMap.comp_apply, ContinuousLinearMap.precomp_apply]
 
-/-- The metric Jacobian of a `C^1` map is continuous, including at points where
+/-- The metric Jacobian of a $`C^1` map is continuous, including at points where
 its differential is not injective. -/
 theorem continuous_jacobian (hf : ContMDiff I J 1 f) : Continuous (g.jacobian h f) :=
   continuous_iff_continuousAt.2 fun x ↦ g.continuousAt_jacobian h f (hf x)
 
-/-- A `C^1` map from a compact Riemannian manifold has finite parametric area. -/
+/-- A $`C^1` map from a compact Riemannian manifold has finite parametric area. -/
 theorem parametricArea_lt_top [CompactSpace M] (hf : ContMDiff I J 1 f) :
     g.parametricArea h f < ⊤ := by
   obtain ⟨C, hC⟩ := (isCompact_range (g.continuous_jacobian h f hf)).bddAbove

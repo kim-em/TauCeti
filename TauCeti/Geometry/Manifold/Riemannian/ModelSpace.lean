@@ -10,6 +10,8 @@ public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.LeviCiv
 import Mathlib.Analysis.Calculus.ContDiff.Comp
 import TauCeti.Topology.Algebra.Module.BilinearForm
 
+set_option doc.verso true
+
 /-!
 # Riemannian metric coefficients on a model space
 
@@ -69,8 +71,8 @@ theorem contDiff_metricCoeff {n : ℕ∞ω}
   simp only [mfderiv_id] at h
   exact h.congr fun _ _ ↦ rfl
 
-/-- The Christoffel symbols of a `C^m` Riemannian metric on a model space are `C^n`
-when `n + 1 ≤ m`. -/
+/-- The Christoffel symbols of a $`C^m` Riemannian metric on a model space are $`C^n`
+when $`n + 1 \le m`. -/
 theorem contDiff_christoffelSecondKind_metricCoeff {m n : ℕ∞ω}
     [IsContMDiffRiemannianBundle 𝓘(ℝ, E) m E (fun x : E ↦ TangentSpace 𝓘(ℝ, E) x)]
     (hnm : n + 1 ≤ m) :

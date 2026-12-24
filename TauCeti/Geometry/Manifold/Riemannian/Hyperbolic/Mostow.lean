@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Geometry.Manifold.Riemannian.Hyperbolic.Isometry
 
+set_option doc.verso true
+
 /-!
 # Mostow rigidity for hyperbolic metrics
 
@@ -14,7 +16,7 @@ This file records the metric-level statement of Mostow rigidity for closed hyper
 The resulting relation supports comparing the total volumes carried by different hyperbolic
 metrics.
 
-The formulation follows Ratcliffe, *Foundations of Hyperbolic Manifolds*, 3rd ed., Theorem
+The formulation follows Ratcliffe, _Foundations of Hyperbolic Manifolds_, 3rd ed., Theorem
 11.8.5.
 -/
 

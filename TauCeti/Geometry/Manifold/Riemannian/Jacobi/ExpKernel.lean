@@ -7,34 +7,38 @@ module
 
 public import TauCeti.Geometry.Manifold.Riemannian.Jacobi.Conjugate.Basic
 public import TauCeti.Geometry.Manifold.Riemannian.Jacobi.Exponential.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Conjugate multiplicity and the exponential differential
 
-Along the radial geodesic `γ(t) = exp_p(t v)`, initial covariant differentiation identifies
-the Jacobi fields vanishing at `0` and `b ≠ 0` with the kernel of `d(exp_p)_(b v)`.
-The inverse sends `w` to `t ↦ d(exp_p)_(t v)(t w)`, restricted to the parameter set
-using the canonical zero extension of `jacobiFieldSpace`.
+Along the radial geodesic $`\gamma(t) = \exp_p(t v)`, initial covariant differentiation identifies
+the Jacobi fields vanishing at $`0` and $`b \ne 0` with the kernel of $`d(\exp_p)_{b v}`.
+The inverse sends $`w` to $`t \mapsto d(\exp_p)_{t v}(t w)`, restricted to the parameter set
+using the canonical zero extension of {name}`TauCeti.Manifold.jacobiFieldSpace`.
 
-`mfderiv_riemannianExp_mem_endpointJacobiFieldSpace` shows that the radial Jacobi field of
-a kernel vector vanishes at both endpoints. `endpointJacobiFieldEquivExpKer` gives the linear
-equivalence, with computation rules in both directions. Consequently
-`conjugateMultiplicity_eq_finrank_ker_mfderiv_riemannianExp`
+{forward (full := TauCeti.Manifold.mfderiv_riemannianExp_mem_endpointJacobiFieldSpace)}`mfderiv_riemannianExp_mem_endpointJacobiFieldSpace`
+shows that the radial Jacobi field of a kernel vector vanishes at both endpoints.
+{forward (full := TauCeti.Manifold.endpointJacobiFieldEquivExpKer)}`endpointJacobiFieldEquivExpKer`
+gives the linear equivalence, with computation rules in both directions. Consequently
+{forward (full := TauCeti.Manifold.conjugateMultiplicity_eq_finrank_ker_mfderiv_riemannianExp)}`conjugateMultiplicity_eq_finrank_ker_mfderiv_riemannianExp`
 identifies conjugate multiplicity with the kernel dimension, and
-`isConjugateOn_iff_not_injective_mfderiv_riemannianExp` characterizes conjugacy by the singularity
-of the exponential differential.
+{forward (full := TauCeti.Manifold.isConjugateOn_iff_not_injective_mfderiv_riemannianExp)}`isConjugateOn_iff_not_injective_mfderiv_riemannianExp`
+characterizes conjugacy by the singularity of the exponential differential.
 
 The parameter set may be any preconnected set with unique derivatives contained in the
 maximal geodesic interval and containing both endpoints. In particular closed intervals are
-allowed. The time factor `b` is retained explicitly in the inverse formula; no unit-speed,
+allowed. The time factor $`b` is retained explicitly in the inverse formula; no unit-speed,
 nonzero-velocity or completeness assumption is needed.
 
 The construction uses the radial Jacobi field and its initial derivative from
-`Jacobi.Exponential`, and initial-data uniqueness from `Jacobi.Conjugate`.
+the Jacobi exponential module, and initial-data uniqueness from the Jacobi conjugate-points module.
 
 ## References
 
-* J. M. Lee, *Introduction to Riemannian Manifolds*, second edition, Chapter 10
+* J. M. Lee, _Introduction to Riemannian Manifolds_, second edition, Chapter 10
   (the differential of the exponential map and conjugate multiplicity).
 -/
 
@@ -62,8 +66,9 @@ variable
 include hγ hs hsub h0 hb hb0
 
 omit hs hb0 in
-/-- For `w` in the kernel of `d(exp_p)_(b v)`, the radial Jacobi field `t ↦ d(exp_p)_(t v)(t w)`,
-restricted to the parameter set, vanishes at `0` and `b`. -/
+/-- For {lean}`w` in the kernel of $`d(\exp_p)_{b v}`, the radial Jacobi field
+$`t \mapsto d(\exp_p)_{t v}(t w)`, restricted to the parameter set, vanishes at $`0` and {lean}`b`.
+-/
 theorem mfderiv_riemannianExp_mem_endpointJacobiFieldSpace {w : TangentSpace I p}
     (hw : mfderiv 𝓘(ℝ, TangentSpace I p) I (riemannianExp I M p) (b • v) w = 0) :
     ((isJacobiFieldOn_mfderiv_riemannianExp p v w).mono hγ.uniqueDiffOn hsub).toJacobiFieldSpace ∈
@@ -80,8 +85,8 @@ theorem mfderiv_riemannianExp_mem_endpointJacobiFieldSpace {w : TangentSpace I p
     exact (hscale b).trans (by rw [hw, smul_zero])
 
 /-- Initial covariant differentiation identifies endpoint-zero radial Jacobi fields with the
-kernel of the exponential differential at `b • v`. The source tangent space at time zero is
-read as `TangentSpace I p`; both are the model space `E`. -/
+kernel of the exponential differential at $`b \cdot v`. The source tangent space at time zero is
+read as {lean}`TangentSpace I p`; both are the model space {lean}`E`. -/
 def endpointJacobiFieldEquivExpKer :
     endpointJacobiFieldSpace hγ 0 b ≃ₗ[ℝ]
       LinearMap.ker (mfderiv 𝓘(ℝ, TangentSpace I p) I
@@ -135,7 +140,7 @@ theorem endpointJacobiFieldEquivExpKer_apply (V : endpointJacobiFieldSpace hγ 0
   -- The equivalence is `LinearEquiv.ofBijective` of the codomain restriction of this composite.
   rfl
 
-/-- The inverse equivalence is the radial Jacobi field `d(exp_p)_(t v)(t w)` on the
+/-- The inverse equivalence is the radial Jacobi field $`d(\exp_p)_{t v}(t w)` on the
 parameter set. This formula records the affine-parameter scaling. -/
 @[simp]
 theorem endpointJacobiFieldEquivExpKer_symm_apply
@@ -154,7 +159,7 @@ theorem endpointJacobiFieldEquivExpKer_symm_apply
     hs hsub h0 ((mem_endpointJacobiFieldSpace hγ _).1 (e.symm w).property).1 hD ht
 
 /-- Conjugate multiplicity is the nullity of the exponential differential, with the endpoint
-`b` corresponding to the tangent vector `b • v`. -/
+{lean}`b` corresponding to the tangent vector $`b \cdot v`. -/
 theorem conjugateMultiplicity_eq_finrank_ker_mfderiv_riemannianExp :
     conjugateMultiplicity hγ hs h0 b =
       Module.finrank ℝ (LinearMap.ker (mfderiv 𝓘(ℝ, TangentSpace I p) I

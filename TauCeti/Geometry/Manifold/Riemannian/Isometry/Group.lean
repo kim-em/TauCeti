@@ -7,28 +7,35 @@ module
 
 public import TauCeti.Geometry.Diffeomorphism.Group
 public import TauCeti.Geometry.Manifold.Riemannian.Isometry.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The isometry group of a Riemannian manifold
 
-The smooth Riemannian self-isometries of `M` form a group `Isom(M)` under composition. This file
-defines `TauCeti.Isom I M` as `RiemannianIsometry I I M M` and equips it with that group structure,
-using the convention of `Equiv.Perm` and of the self-diffeomorphism group: `Φ * Ψ = Ψ.trans Φ` acts
-as `Φ ∘ Ψ`. Forgetting the metric condition is an injective group homomorphism to the
-diffeomorphism group. The action of `Isom(M)` on `M` is in
-`TauCeti.Geometry.Manifold.Riemannian.Isometry.Action`.
+The smooth Riemannian self-isometries of $`M` form a group $`\operatorname{Isom}(M)` under
+composition. This file defines {forward}`TauCeti.Isom` of $`I` and $`M` as
+{name}`TauCeti.RiemannianIsometry` from $`M` to itself, with model $`I` on both sides, and equips
+it with that group structure, using the convention of
+{name}`Equiv.Perm` and of the self-diffeomorphism group: $`\Phi * \Psi` equals
+{name}`TauCeti.RiemannianIsometry.trans` applied to $`\Psi` and $`\Phi` acts as $`\Phi \circ \Psi`.
+Forgetting the metric condition is an injective group homomorphism to the diffeomorphism group. The
+action of $`\operatorname{Isom}(M)` on $`M` is in
+{module -checked}`TauCeti.Geometry.Manifold.Riemannian.Isometry.Action`.
 
 ## Main definitions
 
-* `TauCeti.Isom I M`: the isometry group of the Riemannian manifold `M`.
-* `TauCeti.RiemannianIsometry.instGroup`: the group of Riemannian self-isometries.
-* `TauCeti.RiemannianIsometry.toDiff`: the injective homomorphism to the diffeomorphism group.
+* {forward}`TauCeti.Isom` of $`I` and $`M`: the isometry group of the Riemannian manifold $`M`.
+* {forward}`TauCeti.RiemannianIsometry.instGroup`: the group of Riemannian self-isometries.
+* {forward}`TauCeti.RiemannianIsometry.toDiff`: the injective homomorphism to the diffeomorphism
+  group.
 
 ## References
 
-* J. M. Lee, *Introduction to Riemannian Manifolds*, 2nd ed., Springer GTM 176, Chapter 2
+* J. M. Lee, _Introduction to Riemannian Manifolds_, 2nd ed., Springer GTM 176, Chapter 2
   (isometries and homogeneous Riemannian manifolds).
-* P. Scott, *The geometries of 3-manifolds*, Bull. London Math. Soc. 15 (1983) 401–487
+* P. Scott, _The geometries of 3-manifolds_, Bull. London Math. Soc. 15 (1983) 401–487
   (model geometries as homogeneous spaces of their isometry groups).
 -/
 
@@ -44,8 +51,8 @@ namespace TauCeti
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H]
 
-/-- `Isom I M` is the isometry group `Isom(M)` of the Riemannian manifold `M` modelled on `I`: its
-smooth Riemannian self-isometries under composition. -/
+/-- {lean}`Isom I M` is the isometry group $`\operatorname{Isom}(M)` of the Riemannian manifold
+{lean}`M` modelled on {lean}`I`: its smooth Riemannian self-isometries under composition. -/
 abbrev Isom (I : ModelWithCorners ℝ E H) (M : Type*) [TopologicalSpace M] [ChartedSpace H M]
     [RiemannianBundle (fun x : M ↦ TangentSpace I x)] : Type _ :=
   RiemannianIsometry I I M M
@@ -59,14 +66,14 @@ variable {I : ModelWithCorners ℝ E H}
 /-- The identity isometry is the unit of the isometry group. -/
 instance instOne : One (Isom I M) where one := RiemannianIsometry.refl I M
 
-/-- Multiplication of isometries is composition: `Φ * Ψ` follows `Ψ` then `Φ`, so that it acts as
-`Φ ∘ Ψ`, matching the `Equiv.Perm` convention. -/
+/-- Multiplication of isometries is composition: $`\Phi \cdot \Psi` follows $`\Psi` then $`\Phi`, so
+that it acts as $`\Phi \circ \Psi`, matching the {name}`Equiv.Perm` convention. -/
 instance instMul : Mul (Isom I M) where mul Φ Ψ := Ψ.trans Φ
 
 /-- The inverse in the isometry group is the inverse isometry. -/
 instance instInv : Inv (Isom I M) where inv Φ := Φ.symm
 
-/-- The smooth Riemannian self-isometries of `M` form a group under composition, with
+/-- The smooth Riemannian self-isometries of {lean}`M` form a group under composition, with
 multiplication acting as function composition. -/
 instance instGroup : Group (Isom I M) where
   mul_assoc _ _ _ := (trans_assoc _ _ _).symm
@@ -77,7 +84,8 @@ instance instGroup : Group (Isom I M) where
 /-- The unit of the isometry group is the identity isometry. -/
 theorem one_def : (1 : Isom I M) = RiemannianIsometry.refl I M := rfl
 
-/-- Multiplication in the isometry group is `RiemannianIsometry.trans` in composition order. -/
+/-- Multiplication in the isometry group is {name}`RiemannianIsometry.trans` in composition order.
+-/
 theorem mul_def (Φ Ψ : Isom I M) : Φ * Ψ = Ψ.trans Φ := rfl
 
 /-- Inversion in the isometry group is the inverse isometry. -/

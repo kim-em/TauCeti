@@ -14,6 +14,9 @@ import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvature.Boun
 import Mathlib.Analysis.SpecialFunctions.Sqrt
 import Mathlib.Analysis.Calculus.Deriv.Shift
 import Mathlib.Analysis.Calculus.LHopital
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Uniqueness of Jacobi fields
@@ -23,35 +26,38 @@ parameter: on a preconnected parameter set, two Jacobi fields with the same init
 parameter agree everywhere. In particular, two Jacobi fields defined on overlapping parameter sets
 agree on the overlap as soon as their initial data agree at one point of a preconnected overlap.
 
-The proof is an energy estimate and needs neither parallel transport nor a chart. For a Jacobi
-field `J`, the energy `f = ‖J‖² + ‖DJ‖²` has derivative `2⟨DJ, J⟩ - 2⟨R(J, γ')γ', DJ⟩`. Between
-two parameters the geodesic stays in a compact set, on which the curvature tensor is bounded
-(`CovariantDerivative.exists_norm_curvatureTensor_le_of_isCompact`), and its speed is constant.
-This gives `|f'| ≤ K f` on the parameter interval, so `f` vanishes identically once it vanishes at
-one point (`TauCeti.eq_zero_of_norm_deriv_le_mul_norm_self_of_mem_Icc`).
+The proof is an energy estimate and needs neither parallel transport nor a chart. For a Jacobi field
+$`J`, the energy $`f = \|J\|^2 + \|DJ\|^2` has derivative
+$`2\langle DJ, J\rangle - 2\langle R(J, \gamma')\gamma', DJ\rangle`. Between two parameters the
+geodesic stays in a compact set, on which the curvature tensor is bounded
+({name}`CovariantDerivative.exists_norm_curvatureTensor_le_of_isCompact`), and its speed is
+constant. This gives $`|f'| \le K f` on the parameter interval, so $`f` vanishes identically once it
+vanishes at one point ({name}`TauCeti.eq_zero_of_norm_deriv_le_mul_norm_self_of_mem_Icc`).
 
 ## Main results
 
-* `TauCeti.Manifold.IsJacobiFieldOn.hasDerivWithinAt_inner_alongCurveWithin_self`: the
-  differentiated pairing `(⟨DJ, J⟩)' = |DJ|² - ⟨R(J, γ')γ', J⟩`.
-* `TauCeti.Manifold.IsJacobiFieldOn.tendsto_norm_div_sub_nhdsGT`: a Jacobi field vanishing at `a`
-  satisfies `|J(t)| / (t - a) → |D_t J(a)|` as `t` decreases to `a`, by l'Hôpital's rule applied
-  to `|J|² / (t - a)²`.
-* `TauCeti.Manifold.IsJacobiFieldOn.hasDerivWithinAt_norm_sq_add_norm_sq`: the energy identity
-  `(‖J‖² + ‖DJ‖²)' = 2⟨DJ, J⟩ - 2⟨R(J, γ')γ', DJ⟩`.
-* `TauCeti.Manifold.IsJacobiFieldOn.eq_zero_of_eq_zero_of_alongCurveWithin_eq_zero`: a Jacobi
-  field with vanishing initial data vanishes on a preconnected parameter set.
-* `TauCeti.Manifold.IsJacobiFieldOn.eq_zero_of_forall_mem_Icc_eq_zero`: a Jacobi field vanishing on
-  a nondegenerate closed interval vanishes on a preconnected parameter set.
-* `TauCeti.Manifold.IsJacobiFieldOn.eq_of_eq_of_alongCurveWithin_eq`: Jacobi fields with the same
-  initial data agree on a preconnected parameter set.
-* `TauCeti.Manifold.IsJacobiFieldOn.eq_of_eq_of_alongCurveWithin_eq_inter`: Jacobi fields on two
-  parameter sets with the same initial data at a point of a preconnected overlap agree on the
+* {forward}`TauCeti.Manifold.IsJacobiFieldOn.hasDerivWithinAt_inner_alongCurveWithin_self`: the
+  differentiated pairing
+  $`(\langle DJ, J\rangle)' = |DJ|^2 - \langle R(J, \gamma')\gamma', J\rangle`.
+* {forward}`TauCeti.Manifold.IsJacobiFieldOn.tendsto_norm_div_sub_nhdsGT`: a Jacobi field vanishing
+  at $`a` satisfies $`|J(t)| / (t - a) \to |D_t J(a)|` as $`t` decreases to $`a`, by l'Hôpital's
+  rule applied to $`|J|^2 / (t - a)^2`.
+* {forward}`TauCeti.Manifold.IsJacobiFieldOn.hasDerivWithinAt_norm_sq_add_norm_sq`: the energy
+  identity
+  $`(\|J\|^2 + \|DJ\|^2)' = 2\langle DJ, J\rangle - 2\langle R(J, \gamma')\gamma', DJ\rangle`.
+* {forward}`TauCeti.Manifold.IsJacobiFieldOn.eq_zero_of_eq_zero_of_alongCurveWithin_eq_zero`: a
+  Jacobi field with vanishing initial data vanishes on a preconnected parameter set.
+* {forward}`TauCeti.Manifold.IsJacobiFieldOn.eq_zero_of_forall_mem_Icc_eq_zero`: a Jacobi field
+  vanishing on a nondegenerate closed interval vanishes on a preconnected parameter set.
+* {forward}`TauCeti.Manifold.IsJacobiFieldOn.eq_of_eq_of_alongCurveWithin_eq`: Jacobi fields with
+  the same initial data agree on a preconnected parameter set.
+* {forward}`TauCeti.Manifold.IsJacobiFieldOn.eq_of_eq_of_alongCurveWithin_eq_inter`: Jacobi fields
+  on two parameter sets with the same initial data at a point of a preconnected overlap agree on the
   overlap.
 
 ## References
 
-* J. M. Lee, *Introduction to Riemannian Manifolds*, 2nd ed., Springer GTM 176 (2018),
+* J. M. Lee, _Introduction to Riemannian Manifolds_, 2nd ed., Springer GTM 176 (2018),
   Chapter 10 (existence and uniqueness of Jacobi fields).
 -/
 
@@ -84,7 +90,8 @@ theorem IsJacobiFieldOn.hasDerivWithinAt_norm_sq (h : IsJacobiFieldOn I γ V s)
     (h.differentiableWithinAt_sectionCoord ht) (h.differentiableWithinAt_sectionCoord ht)
   simpa only [real_inner_self_eq_norm_sq, real_inner_comm (V t), two_mul] using hd
 
-/-- Away from its zeros, the norm of a Jacobi field has derivative `⟨DJ, J⟩ / ‖J‖`. -/
+/-- Away from its zeros, the norm of a Jacobi field has derivative $`\langle DJ, J\rangle / \|J\|`.
+-/
 theorem IsJacobiFieldOn.hasDerivWithinAt_norm (h : IsJacobiFieldOn I γ V s)
     (ht : t ∈ s) (hV : V t ≠ 0) :
     HasDerivWithinAt (fun r ↦ ‖V r‖)
@@ -94,7 +101,7 @@ theorem IsJacobiFieldOn.hasDerivWithinAt_norm (h : IsJacobiFieldOn I γ V s)
   simpa only [Real.sqrt_sq (norm_nonneg _), mul_div_mul_left _ _ (two_ne_zero' ℝ)] using hd
 
 /-- The differentiated metric pairing of a Jacobi field with its covariant derivative:
-`(⟨DJ, J⟩)' = |DJ|² - ⟨R(J, γ')γ', J⟩`. -/
+$`(\langle DJ, J\rangle)' = |DJ|^2 - \langle R(J, \gamma')\gamma', J\rangle`. -/
 theorem IsJacobiFieldOn.hasDerivWithinAt_inner_alongCurveWithin_self
     (h : IsJacobiFieldOn I γ V s) (ht : t ∈ s) :
     HasDerivWithinAt
@@ -106,8 +113,8 @@ theorem IsJacobiFieldOn.hasDerivWithinAt_inner_alongCurveWithin_self
     h.hasDerivWithinAt_inner_alongCurveWithin ht
       ((h.contMDiffOn t ht).mdifferentiableWithinAt (by norm_num))
 
-/-- A Jacobi field vanishing at `a` grows at `a⁺` with rate the norm of its initial covariant
-derivative: `|J(t)| / (t - a) → |D_t J(a)|` as `t` decreases to `a`. -/
+/-- A Jacobi field vanishing at {lean}`a` grows at $`a^+` with rate the norm of its initial
+covariant derivative: $`|J(t)| / (t - a) \to |D_t J(a)|` as $`t` decreases to {lean}`a`. -/
 theorem IsJacobiFieldOn.tendsto_norm_div_sub_nhdsGT {a : ℝ} (h : IsJacobiFieldOn I γ V s)
     (hs : s ∈ 𝓝[≥] a) (hVa : V a = 0) :
     Tendsto (fun t ↦ ‖V t‖ / (t - a)) (𝓝[>] a)
@@ -146,8 +153,8 @@ theorem IsJacobiFieldOn.tendsto_norm_div_sub_nhdsGT {a : ℝ} (h : IsJacobiField
   filter_upwards [self_mem_nhdsWithin] with t ht
   rw [← div_pow, Real.sqrt_sq (div_nonneg (norm_nonneg _) (sub_pos.2 ht).le)]
 
-/-- **The energy identity for Jacobi fields.** The energy `‖J‖² + ‖DJ‖²` of a Jacobi field has
-derivative `2⟨DJ, J⟩ - 2⟨R(J, γ')γ', DJ⟩`. -/
+/-- *The energy identity for Jacobi fields.* The energy $`\|J\|^2 + \|DJ\|^2` of a Jacobi field has
+derivative $`2\langle DJ, J\rangle - 2\langle R(J, \gamma')\gamma', DJ\rangle`. -/
 theorem IsJacobiFieldOn.hasDerivWithinAt_norm_sq_add_norm_sq (h : IsJacobiFieldOn I γ V s)
     (ht : t ∈ s) :
     HasDerivWithinAt (fun r ↦ ‖V r‖ ^ 2 +
@@ -248,7 +255,7 @@ theorem IsJacobiFieldOn.eq_zero_of_forall_mem_Icc_eq_zero {a b : ℝ}
   exact h.eq_zero_of_eq_zero_of_alongCurveWithin_eq_zero hs ha (hV a (left_mem_Icc.2 hab.le))
     hDV ht
 
-/-- **Uniqueness of Jacobi fields.** Two Jacobi fields along the same geodesic with the same value
+/-- *Uniqueness of Jacobi fields.* Two Jacobi fields along the same geodesic with the same value
 and covariant derivative at one parameter of a preconnected parameter set agree on that set. -/
 theorem IsJacobiFieldOn.eq_of_eq_of_alongCurveWithin_eq (hV : IsJacobiFieldOn I γ V s)
     (hW : IsJacobiFieldOn I γ W s) (hs : IsPreconnected s) (ht₀ : t₀ ∈ s) (h₀ : V t₀ = W t₀)
@@ -265,7 +272,7 @@ theorem IsJacobiFieldOn.eq_of_eq_of_alongCurveWithin_eq (hV : IsJacobiFieldOn I 
     (by simp [h₀]) (by rw [hD, h₁, neg_one_smul, add_neg_cancel]) ht
   simpa [neg_one_smul, ← sub_eq_add_neg, sub_eq_zero] using h
 
-/-- **Uniqueness of Jacobi fields on overlapping parameter sets.** Two Jacobi fields along the
+/-- *Uniqueness of Jacobi fields on overlapping parameter sets.* Two Jacobi fields along the
 same geodesic, on parameter sets whose intersection is preconnected, agree on the intersection as
 soon as their values and covariant derivatives agree at one point of it. -/
 theorem IsJacobiFieldOn.eq_of_eq_of_alongCurveWithin_eq_inter (hV : IsJacobiFieldOn I γ V s)

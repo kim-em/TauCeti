@@ -16,39 +16,45 @@ import TauCeti.Geometry.Manifold.Riemannian.Isometry.Restriction
 -- Expose that `UpperHalfSpace E` is the open subset `upperHalfSpaceOpens E` and that its metric
 -- is the restricted Euclidean metric `euclideanMetric` rescaled by `t⁻²`.
 import all TauCeti.Geometry.Manifold.Riemannian.Hyperbolic.UpperHalfSpace.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Laplacian of the height in the upper half-space
 
-On the upper half-space model `{(x, t) | 0 < t}` of `E × ℝ` with the hyperbolic metric
-`(‖dx‖² + dt²) / t²`, compute the gradient and the Laplace–Beltrami operator `Δ = div ∘ grad` of
-the height `t` and of its real powers:
+On the upper half-space model $`\{(x, t) \mid 0 < t\}` of $`E \times \mathbb{R}` with the hyperbolic
+metric $`(\|dx\|^2 + dt^2) / t^2`, compute the gradient and the Laplace–Beltrami operator
+$`\Delta = \operatorname{div} \circ \operatorname{grad}` of the height $`t` and of its real powers:
 
-* `TauCeti.UpperHalfSpace.mgradient_height`: the gradient of `t` is `t² ∂_t`, so it has
-  hyperbolic length `t` (`TauCeti.UpperHalfSpace.norm_mgradient_height`);
-* `TauCeti.UpperHalfSpace.laplaceBeltrami_height`: `Δ t = (1 - dim E) t`;
-* `TauCeti.UpperHalfSpace.laplaceBeltrami_height_rpow`: `Δ t^β = β (β - dim E) t^β`.
+* {forward}`TauCeti.UpperHalfSpace.mgradient_height`: the gradient of $`t` is $`t^2 \partial_t`, so
+  it has hyperbolic length $`t` ({forward}`TauCeti.UpperHalfSpace.norm_mgradient_height`);
+* {forward}`TauCeti.UpperHalfSpace.laplaceBeltrami_height`: $`\Delta t = (1 - \dim E) t`;
+* {forward}`TauCeti.UpperHalfSpace.laplaceBeltrami_height_rpow`:
+  $`\Delta t^{\beta} = \beta (\beta - \dim E) t^{\beta}`.
 
-The hyperbolic metric is the Euclidean metric rescaled by `t⁻²`, and the Laplacian of `t` is read
-off from the conformal change of the Laplacian; the powers follow from the chain rule.
+The hyperbolic metric is the Euclidean metric rescaled by $`t^{-2}`, and the Laplacian of $`t` is
+read off from the conformal change of the Laplacian; the powers follow from the chain rule.
 
-In the hyperbolic plane (`dim E = 1`) the metric `(dθ² + dt²) / t²` is the standard cusp metric:
-functions of `t` alone are invariant under `θ ↦ θ + 2π`, so they descend to the cusp end
-`{t > a} × ℝ/2πℤ`, which is the punctured disc `0 < |z| < e^(-a)` with `t = -log |z|`. The
-linearization of the curvature equation `Δ⁺u + K + e^(2u) = 0` at a hyperbolic metric is
-`Δ⁺ + 2`, where `Δ⁺ = -Δ` is the nonnegative Laplacian. It multiplies `t^β` by
-`(β + 1) (2 - β)` (`TauCeti.UpperHalfSpace.neg_laplaceBeltrami_height_rpow_add_two_mul`). Hence
-its indicial roots on the cusp are `-1` and `2`
-(`TauCeti.UpperHalfSpace.neg_laplaceBeltrami_height_rpow_add_two_mul_eq_zero_iff`), and every
-power `t^β` with `-1 < β < 2`, in particular the weights `t^δ` and `t^(-δ)` for `0 < δ < 1`, is a
-strict supersolution (`TauCeti.UpperHalfSpace.neg_laplaceBeltrami_height_rpow_add_two_mul_pos`).
-These are the barriers for weighted estimates of `Δ⁺ + 2` near a cusp.
+In the hyperbolic plane ($`\dim E = 1`) the metric $`(d\theta^2 + dt^2) / t^2` is the standard cusp
+metric: functions of $`t` alone are invariant under $`\theta \mapsto \theta + 2\pi`, so they descend
+to the cusp end $`\{t > a\} \times \mathbb{R}/2\pi\mathbb{Z}`, which is the punctured disc
+$`0 < |z| < e^{-a}` with $`t = -\log |z|`. The linearization of the curvature equation
+$`\Delta^+u + K + e^{2u} = 0` at a hyperbolic metric is $`\Delta^+ + 2`, where $`\Delta^+ = -\Delta`
+is the nonnegative Laplacian. It multiplies $`t^{\beta}` by $`(\beta + 1) (2 - \beta)`
+({forward}`TauCeti.UpperHalfSpace.neg_laplaceBeltrami_height_rpow_add_two_mul`). Hence its indicial
+roots on the cusp are $`-1` and $`2`
+({forward}`TauCeti.UpperHalfSpace.neg_laplaceBeltrami_height_rpow_add_two_mul_eq_zero_iff`), and
+every power $`t^{\beta}` with $`-1 < \beta < 2`, in particular the weights $`t^{\delta}` and
+$`t^{-\delta}` for $`0 < \delta < 1`, is a strict supersolution
+({forward}`TauCeti.UpperHalfSpace.neg_laplaceBeltrami_height_rpow_add_two_mul_pos`). These are the
+barriers for weighted estimates of $`\Delta^+ + 2` near a cusp.
 
 ## References
 
-* J. M. Lee, *Introduction to Riemannian Manifolds*, second edition, Chapter 3
+* J. M. Lee, _Introduction to Riemannian Manifolds_, second edition, Chapter 3
   (the upper half-space model).
-* R. Mazzeo and M. Taylor, *Curvature and uniformization*, Israel J. Math. **130** (2002),
+* R. Mazzeo and M. Taylor, _Curvature and uniformization_, Israel J. Math. *130* (2002),
   323–346, for the linearized curvature equation on cusp ends.
 -/
 
@@ -66,7 +72,7 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
 local notation "P" => WithLp 2 (E × ℝ)
 local notation "J" => 𝓘(ℝ, P)
 
-/-- The gradient of the height function for the hyperbolic metric is `t² ∂_t`. -/
+/-- The gradient of the height function for the hyperbolic metric is $`t^2 \partial_t`. -/
 theorem mgradient_height (x : UpperHalfSpace E) :
     mgradient J height x =
       (tangentSpaceCastModel J x).symm (height x ^ 2 • WithLp.toLp 2 (0, 1)) := by
@@ -87,8 +93,8 @@ theorem norm_mgradient_height (x : UpperHalfSpace E) :
   field_simp [(height_pos x).ne']
 
 omit [FiniteDimensional ℝ E] in
-/-- The Euclidean metric `euclideanMetric` of the upper half-space is the metric that open
-submanifolds inherit from `E × ℝ`. -/
+/-- The Euclidean metric {forward}`TauCeti.UpperHalfSpace.euclideanMetric` of the upper half-space
+is the metric that open submanifolds inherit from $`E \times \mathbb{R}`. -/
 private theorem euclidean_eq_instRiemannianBundleOpen :
     (⟨euclideanMetric.toRiemannianMetric⟩ :
       RiemannianBundle (fun x : UpperHalfSpace E ↦ TangentSpace J x)) =
@@ -155,7 +161,7 @@ private theorem norm_mgradient_height_euclidean (x : UpperHalfSpace E) :
   exact ((congrArg norm ((mgradient_eq_gradient _ _).trans hgrad)).trans
     norm_tangentSpace_vectorSpace).trans WithLp.norm_toLp_zero_one
 
-/-- The hyperbolic Laplacian of the height function is `Δ t = (1 - dim E) t`. -/
+/-- The hyperbolic Laplacian of the height function is $`\Delta t = (1 - \dim E) t`. -/
 @[simp]
 theorem laplaceBeltrami_height (x : UpperHalfSpace E) :
     laplaceBeltrami J height x = (1 - Module.finrank ℝ E) * height x := by
@@ -184,7 +190,8 @@ theorem laplaceBeltrami_height (x : UpperHalfSpace E) :
   field_simp
   ring
 
-/-- The hyperbolic Laplacian of a power of the height: `Δ t^β = β (β - dim E) t^β`. -/
+/-- The hyperbolic Laplacian of a power of the height:
+$`\Delta t^{\beta} = \beta (\beta - \dim E) t^{\beta}`. -/
 @[simp]
 theorem laplaceBeltrami_height_rpow (β : ℝ) (x : UpperHalfSpace E) :
     laplaceBeltrami J (fun y ↦ height y ^ β) x =
@@ -211,16 +218,16 @@ section Plane
 variable (hE : Module.finrank ℝ E = 1)
 include hE
 
-/-- In the hyperbolic plane, the operator `Δ⁺ + 2`, with `Δ⁺ = -Δ` the nonnegative Laplacian,
-multiplies `t^β` by `(β + 1) (2 - β)`. -/
+/-- In the hyperbolic plane, the operator $`\Delta^+ + 2`, with $`\Delta^+ = -\Delta` the
+nonnegative Laplacian, multiplies $`t^{\beta}` by $`(\beta + 1) (2 - \beta)`. -/
 theorem neg_laplaceBeltrami_height_rpow_add_two_mul (β : ℝ) (x : UpperHalfSpace E) :
     -laplaceBeltrami J (fun y ↦ height y ^ β) x + 2 * height x ^ β =
       (β + 1) * (2 - β) * height x ^ β := by
   rw [laplaceBeltrami_height_rpow, hE, Nat.cast_one]
   ring
 
-/-- **Indicial roots.** In the hyperbolic plane, `t^β` solves `(Δ⁺ + 2) t^β = 0` exactly when
-`β = -1` or `β = 2`. -/
+/-- *Indicial roots.* In the hyperbolic plane, $`t^{\beta}` solves $`(\Delta^+ + 2) t^{\beta} = 0`
+exactly when $`\beta = -1` or $`\beta = 2`. -/
 theorem neg_laplaceBeltrami_height_rpow_add_two_mul_eq_zero_iff (β : ℝ)
     (x : UpperHalfSpace E) :
     -laplaceBeltrami J (fun y ↦ height y ^ β) x + 2 * height x ^ β = 0 ↔ β = -1 ∨ β = 2 := by
@@ -228,8 +235,9 @@ theorem neg_laplaceBeltrami_height_rpow_add_two_mul_eq_zero_iff (β : ℝ)
     or_iff_left (Real.rpow_pos_of_pos (height_pos x) β).ne', add_eq_zero_iff_eq_neg, sub_eq_zero,
     eq_comm (a := (2 : ℝ))]
 
-/-- **Barriers between the indicial roots.** In the hyperbolic plane, `(Δ⁺ + 2) t^β > 0` for
-`-1 < β < 2`. For `0 < δ < 1` this applies to both `t^δ` and `t^(-δ)`. -/
+/-- *Barriers between the indicial roots.* In the hyperbolic plane, $`(\Delta^+ + 2) t^{\beta} > 0`
+for $`-1 < \beta < 2`. For $`0 < \delta < 1` this applies to both $`t^{\delta}` and $`t^{-\delta}`.
+-/
 theorem neg_laplaceBeltrami_height_rpow_add_two_mul_pos {β : ℝ} (hβ : β ∈ Set.Ioo (-1) 2)
     (x : UpperHalfSpace E) :
     0 < -laplaceBeltrami J (fun y ↦ height y ^ β) x + 2 * height x ^ β := by

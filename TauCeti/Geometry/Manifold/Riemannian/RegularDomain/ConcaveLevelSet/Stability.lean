@@ -12,27 +12,32 @@ import TauCeti.Geometry.Manifold.Riemannian.Basic
 import TauCeti.Geometry.Manifold.Riemannian.Hessian.Coercivity
 import TauCeti.Geometry.Manifold.Riemannian.Hessian.Regularity
 import TauCeti.Geometry.Manifold.VectorBundle.Riemannian.Bilinear
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Stability of level sets concave from the superlevel sets
 
-Let `N` be a Riemannian manifold and `x : N → ℝ` a function whose level set through `q` is
-strictly concave from the superlevel sets (`TauCeti.IsStrictlyConcaveLevelSetAt`): `dx_q ≠ 0` and
-`Hess x_q` is positive definite on `ker dx_q`. This file shows that this is a robust condition near
-`q`. By the uniform positivity of `Hess x` near `q` on the vectors that `dx` almost annihilates
-(`TauCeti.exists_pos_eventually_mul_norm_sq_le_hessian_add_mul_sq`), the condition survives
-`C²`-small perturbations `x + ε φ` uniformly near `q`; in particular it is an open condition.
+Let $`N` be a Riemannian manifold and $`x : N \to \mathbb{R}` a function whose level set through
+$`q` is strictly concave from the superlevel sets ({name}`TauCeti.IsStrictlyConcaveLevelSetAt`):
+$`dx_q \ne 0` and $`\operatorname{Hess} x_q` is positive definite on $`\ker dx_q`. This file shows
+that this is a robust condition near $`q`. By the uniform positivity of $`\operatorname{Hess} x`
+near $`q` on the vectors that $`dx` almost annihilates
+({name}`TauCeti.exists_pos_eventually_mul_norm_sq_le_hessian_add_mul_sq`), the condition survives
+$`C^2`-small perturbations $`x + \varepsilon \varphi` uniformly near $`q`; in particular it is an
+open condition.
 
 ## Main results
 
-* `TauCeti.IsStrictlyConcaveLevelSetAt.exists_pos_eventually_add_mul`: stability under `C²`
-  perturbations.
-* `TauCeti.IsStrictlyConcaveLevelSetAt.eventually`: strict concavity of level sets from the
+* {forward}`TauCeti.IsStrictlyConcaveLevelSetAt.exists_pos_eventually_add_mul`: stability under
+  $`C^2` perturbations.
+* {forward}`TauCeti.IsStrictlyConcaveLevelSetAt.eventually`: strict concavity of level sets from the
   superlevel sets is an open condition.
 
 ## References
 
-* G. Uhlmann, A. Vasy, *The inverse problem for the local geodesic ray transform*, Invent. Math.
+* G. Uhlmann, A. Vasy, _The inverse problem for the local geodesic ray transform_, Invent. Math.
   205 (2016), Section 3.
 -/
 
@@ -54,8 +59,9 @@ variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimension
   [IsContMDiffRiemannianBundle J 1 F (fun y : N ↦ TangentSpace J y)]
   {x φ : N → ℝ} {q : N}
 
-/-- At a point where `x` and `φ` are `C²`, the differential and the Hessian of `x + ε φ` are
-`dx + ε dφ` and `Hess x + ε Hess φ`. -/
+/-- At a point where {lean}`x` and {lean}`φ` are $`C^2`, the differential and the Hessian of
+$`x + \varepsilon \varphi` are $`dx + \varepsilon \, d\varphi` and
+$`\operatorname{Hess} x + \varepsilon \operatorname{Hess} \varphi`. -/
 private theorem mvfderiv_hessian_add_mul {y : N} (hxy : ContMDiffAt J 𝓘(ℝ) 2 x y)
     (hφy : ContMDiffAt J 𝓘(ℝ) 2 φ y) (ε : ℝ) (v : TangentSpace J y) :
     mvfderiv J (fun z ↦ x z + ε * φ z) y v = mvfderiv J x y v + ε * mvfderiv J φ y v ∧
@@ -74,9 +80,11 @@ private theorem mvfderiv_hessian_add_mul {y : N} (hxy : ContMDiffAt J 𝓘(ℝ) 
   exact ⟨rfl, rfl⟩
 
 /-- The pointwise step of the perturbation argument: strict concavity of the level set of
-`x + ε φ` through `y` from explicit bounds at `y`, namely Finsler's inequality for `x` with
-constants `c` and `K`, the bounds `|Hess φ(v, v)| ≤ A ‖v‖²` and `(dφ v)² ≤ B ‖v‖²`, and the lower
-bound `‖grad x_y‖² > m`, provided `ε` is small against these constants. -/
+$`x + \varepsilon \varphi` through {lean}`y` from explicit bounds at {lean}`y`, namely Finsler's
+inequality for {lean}`x` with constants {lean}`c` and {lean}`K`, the bounds
+$`|\operatorname{Hess} \varphi(v, v)| \le A \|v\|^2` and $`(d\varphi(v))^2 \le B \|v\|^2`, and the
+lower bound $`\|\operatorname{grad} x_y\|^2 > m`, provided {lean}`ε` is small against these
+constants. -/
 private theorem isStrictlyConcaveLevelSetAt_add_mul_of_bounds {y : N}
     (hxy : ContMDiffAt J 𝓘(ℝ) 2 x y) (hφy : ContMDiffAt J 𝓘(ℝ) 2 φ y) {c K A B m ε : ℝ}
     (hK : 0 ≤ K) (hm : 0 < m)
@@ -118,8 +126,8 @@ private theorem isStrictlyConcaveLevelSetAt_add_mul_of_bounds {y : N}
     nlinarith [hc v]
 
 
-/-- If `dx_q ≠ 0` for a function `x` that is `C²` at `q`, then `‖grad x‖²` stays above a positive
-constant near `q`. -/
+/-- If $`dx_q \ne 0` for a function {lean}`x` that is $`C^2` at {lean}`q`, then
+$`\|\operatorname{grad} x\|^2` stays above a positive constant near {lean}`q`. -/
 private theorem exists_pos_eventually_lt_norm_mgradient_sq (hx : ContMDiffAt J 𝓘(ℝ) 2 x q)
     (h : mvfderiv J x q ≠ 0) : ∃ m > 0, ∀ᶠ y in 𝓝 q, m < ‖mgradient J x y‖ ^ 2 := by
   have hG0 : 0 < ‖mgradient J x q‖ ^ 2 := by
@@ -134,10 +142,11 @@ private theorem exists_pos_eventually_lt_norm_mgradient_sq (hx : ContMDiffAt J �
   simp only [real_inner_self_eq_norm_sq] at hcont
   exact ⟨_, half_pos hG0, hcont.eventually (lt_mem_nhds (half_lt_self hG0))⟩
 
-/-- **Stability under `C²` perturbations.** If the level set of `x` through `q` is strictly concave
-from the superlevel sets and `x`, `φ` are `C²` at `q`, then there is `ε₀ > 0` such that for every
-`|ε| < ε₀` the level set of `x + ε φ` through every point near `q` is strictly concave from the
-superlevel sets; the neighbourhood does not depend on `ε`. -/
+/-- *Stability under $`C^2` perturbations.* If the level set of {lean}`x` through {lean}`q` is
+strictly concave from the superlevel sets and {lean}`x`, {lean}`φ` are $`C^2` at {lean}`q`, then
+there is $`\varepsilon_0 > 0` such that for every $`|\varepsilon| < \varepsilon_0` the level set of
+$`x + \varepsilon \varphi` through every point near {lean}`q` is strictly concave from the
+superlevel sets; the neighbourhood does not depend on $`\varepsilon`. -/
 theorem IsStrictlyConcaveLevelSetAt.exists_pos_eventually_add_mul
     (h : IsStrictlyConcaveLevelSetAt J x q) (hx : ContMDiffAt J 𝓘(ℝ) 2 x q)
     (hφ : ContMDiffAt J 𝓘(ℝ) 2 φ q) :
@@ -166,9 +175,9 @@ theorem IsStrictlyConcaveLevelSetAt.exists_pos_eventually_add_mul
     (fun v ↦ (hABy v).2) hGy (by linarith [abs_nonneg ε])
     (by linarith [mul_le_mul_of_nonneg_left hεB hK, abs_nonneg ε])
 
-/-- **Strict concavity of level sets from the superlevel sets is an open condition.** If `x` is
-`C²` at `q` and its level set through `q` is strictly concave from the superlevel sets, then so is
-its level set through every point near `q`. -/
+/-- *Strict concavity of level sets from the superlevel sets is an open condition.* If {lean}`x` is
+$`C^2` at {lean}`q` and its level set through {lean}`q` is strictly concave from the superlevel
+sets, then so is its level set through every point near {lean}`q`. -/
 theorem IsStrictlyConcaveLevelSetAt.eventually (h : IsStrictlyConcaveLevelSetAt J x q)
     (hx : ContMDiffAt J 𝓘(ℝ) 2 x q) : ∀ᶠ y in 𝓝 q, IsStrictlyConcaveLevelSetAt J x y := by
   obtain ⟨ε₀, hε₀, hev⟩ := h.exists_pos_eventually_add_mul hx (contMDiffAt_const (c := (0 : ℝ)))

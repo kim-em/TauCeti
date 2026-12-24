@@ -13,71 +13,81 @@ import TauCeti.Geometry.Manifold.MFDeriv.Curve
 import TauCeti.Geometry.Manifold.Riemannian.Distance
 import TauCeti.Geometry.Manifold.VectorBundle.Tangent.Basic
 import TauCeti.Topology.EMetricSpace.Lipschitz.Compact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coordinate displacement is bounded by Riemannian path length
 
 This file supplies local analytic bridges between the Riemannian distance and coordinate charts.
-If the chart derivative is bounded along a `C¹` path, the coordinate displacement of the path is
-bounded by that derivative bound times its Riemannian length. Fix a point `x` and `r > 1`. Every
-continuous linear map from `T_x M` to a real normed space, read in the extended chart at `x`,
-is Lipschitz on a neighborhood of `x` with constant `r` times its operator norm. The same
+If the chart derivative is bounded along a $`C^1` path, the coordinate displacement of the path is
+bounded by that derivative bound times its Riemannian length. Fix a point $`x` and $`r > 1`. Every
+continuous linear map from $`T_x M` to a real normed space, read in the extended chart at $`x`,
+is Lipschitz on a neighborhood of $`x` with constant $`r` times its operator norm. The same
 neighborhood works for every continuous linear map. In particular, the chart taking values in the
-tangent space at `x` with its Riemannian norm is `r`-Lipschitz there. Its inverse has the
+tangent space at $`x` with its Riemannian norm is $`r`-Lipschitz there. Its inverse has the
 same estimate after shrinking the neighborhood.
 
 This is the chart-level estimate needed when transferring vector-valued variation estimates to
-`Manifold.pathELength` in the Hopf--Rinow lower-semicontinuity argument.  The proof uses the
-interval-integral estimate
-`eNorm_sub_le_lintegral_derivWithin_Icc_of_contDiffOn_Icc` and the chain rule for `mfderivWithin`.
+{name}`Manifold.pathELength` in the Hopf--Rinow lower-semicontinuity argument. The proof uses the
+interval-integral estimate {name}`eNorm_sub_le_lintegral_derivWithin_Icc_of_contDiffOn_Icc` and the
+chain rule for {name}`mfderivWithin`.
 
 The pairwise model-coordinate bound composes the tangent-space bound
-`exists_open_lipschitzOnWith_extChartAt_tangentSpace`, which comes from
-`exists_open_enorm_apply_extChartAt_sub_le`, with the identification of the central tangent fibre
-with the model space. A `C¹` coordinate change moves it to other points of the chart source.
-Separately, the ball displacement estimate `norm_sub_le_mul_dist_of_mem_ball` comes from the
-path-length comparison `enorm_sub_le_mul_pathELength`.
-The interval-integral estimate and the local-coordinate differential argument follow the
-corresponding constructions in Mathlib's `Geometry/Manifold/Riemannian/Basic.lean`.
+{forward (full := TauCeti.Manifold.exists_open_lipschitzOnWith_extChartAt_tangentSpace)}`exists_open_lipschitzOnWith_extChartAt_tangentSpace`,
+which comes from
+{forward (full := TauCeti.Manifold.exists_open_enorm_apply_extChartAt_sub_le)}`exists_open_enorm_apply_extChartAt_sub_le`,
+with the identification of the central tangent fibre with the model space. A $`C^1` coordinate
+change moves it to other points of the chart source. Separately, the ball displacement estimate
+{forward (full := TauCeti.Manifold.norm_sub_le_mul_dist_of_mem_ball)}`norm_sub_le_mul_dist_of_mem_ball`
+comes from the path-length comparison
+{forward (full := TauCeti.Manifold.enorm_sub_le_mul_pathELength)}`enorm_sub_le_mul_pathELength`. The
+interval-integral estimate and the local-coordinate differential argument follow the corresponding
+constructions in Mathlib's {module}`Mathlib.Geometry.Manifold.Riemannian.Basic`.
 
 ## Main results
 
-* `TauCeti.Manifold.enorm_sub_le_mul_pathELength`: a differential bound along a differentiable
-  path controls the displacement of a function whose composition with the path is `C¹`.
-* `TauCeti.Manifold.enorm_extChartAt_sub_le_mul_pathELength`: the chart-valued specialization.
-* `ContinuousLinearMap.enorm_apply_extChartAt_sub_le_mul_pathELength`: the specialization to a
-  continuous linear map applied to chart coordinates, with a bound on chart distortion.
-* `TauCeti.Manifold.exists_open_enorm_apply_extChartAt_sub_le` and
-  `TauCeti.Manifold.eventually_enorm_apply_extChartAt_sub_le`: the sharp local chart--distance
-  estimate for continuous linear maps.
-* `TauCeti.Manifold.exists_open_lipschitzOnWith_extChartAt_tangentSpace`: the chart taking values
-  in the tangent space at its center has Lipschitz constant arbitrarily close to one.
-* `TauCeti.Manifold.exists_open_edist_le_mul_edist_extChartAt_tangentSpace`: the reverse distance
-  bound in the same tangent norm.
-* `TauCeti.Manifold.exists_open_lipschitzOnWith_extChartAt_tangentSpace_and_leftInvOn`: on one
-  neighborhood, this chart and a left inverse on its image are both `r`-Lipschitz.
-* `TauCeti.Manifold.edist_le_mul_riemannianEDist`: a `C¹` map whose differential stretches tangent
-  vectors by at most `C ≠ 0` is `C`-Lipschitz from the Riemannian distance.
-* `TauCeti.Manifold.norm_sub_le_mul_toReal_riemannianEDist`: the same bound in real numbers for
-  points at finite Riemannian distance, where `C = 0` is allowed.
-* `TauCeti.Manifold.norm_sub_le_mul_dist_of_mem_ball`: a uniform differential bound on a ball
-  controls distances from its center.
-* `TauCeti.Manifold.exists_open_lipschitzOnWith_extChartAt` and
-  `TauCeti.Manifold.locallyLipschitzOn_extChartAt`: forward model-coordinate bounds for
+* {forward}`TauCeti.Manifold.enorm_sub_le_mul_pathELength`: a differential bound along a
+  differentiable path controls the displacement of a function whose composition with the path is
+  $`C^1`.
+* {forward}`TauCeti.Manifold.enorm_extChartAt_sub_le_mul_pathELength`: the chart-valued
+  specialization.
+* {forward}`ContinuousLinearMap.enorm_apply_extChartAt_sub_le_mul_pathELength`: the specialization
+  to a continuous linear map applied to chart coordinates, with a bound on chart distortion.
+* {forward}`TauCeti.Manifold.exists_open_enorm_apply_extChartAt_sub_le` and
+  {forward}`TauCeti.Manifold.eventually_enorm_apply_extChartAt_sub_le`: the sharp local
+  chart--distance estimate for continuous linear maps.
+* {forward}`TauCeti.Manifold.exists_open_lipschitzOnWith_extChartAt_tangentSpace`: the chart taking
+  values in the tangent space at its center has Lipschitz constant arbitrarily close to one.
+* {forward}`TauCeti.Manifold.exists_open_edist_le_mul_edist_extChartAt_tangentSpace`: the reverse
+  distance bound in the same tangent norm.
+* {forward}`TauCeti.Manifold.exists_open_lipschitzOnWith_extChartAt_tangentSpace_and_leftInvOn`: on
+  one neighborhood, this chart and a left inverse on its image are both $`r`-Lipschitz.
+* {forward}`TauCeti.Manifold.edist_le_mul_riemannianEDist`: a $`C^1` map whose differential
+  stretches tangent vectors by at most $`C \ne 0` is $`C`-Lipschitz from the Riemannian distance.
+* {forward}`TauCeti.Manifold.norm_sub_le_mul_toReal_riemannianEDist`: the same bound in real numbers
+  for points at finite Riemannian distance, where $`C = 0` is allowed.
+* {forward}`TauCeti.Manifold.norm_sub_le_mul_dist_of_mem_ball`: a uniform differential bound on a
+  ball controls distances from its center.
+* {forward}`TauCeti.Manifold.exists_open_lipschitzOnWith_extChartAt` and
+  {forward}`TauCeti.Manifold.locallyLipschitzOn_extChartAt`: forward model-coordinate bounds for
   the induced extended Riemannian distance, including boundary and corner points.
-* `TauCeti.Manifold.exists_eventually_dist_extChartAt_le_mul_dist` and
-  `TauCeti.Manifold.exists_eventually_dist_le_mul_dist_extChartAt`: for the ambient distance of a
-  Riemannian manifold, the extended chart at `x` is bi-Lipschitz at its centre, comparing the
-  distance from `x` to nearby points with the distance of their images from the image of `x`.
-* `ContMDiffAt.exists_lipschitzOnWith`, `ContMDiff.locallyLipschitz` and
-  `ContMDiff.exists_lipschitzWith`: a `C¹` map between Riemannian manifolds, with boundary and
-  corners allowed, is Lipschitz near each point, and globally when the source is compact and
-  preconnected. Read in charts, it is a `C¹` map on the convex range of the model, which is
-  Lipschitz there, and the charts compare the Riemannian distances with the model distances.
+* {forward}`TauCeti.Manifold.exists_eventually_dist_extChartAt_le_mul_dist` and
+  {forward}`TauCeti.Manifold.exists_eventually_dist_le_mul_dist_extChartAt`: for the ambient
+  distance of a Riemannian manifold, the extended chart at $`x` is bi-Lipschitz at its centre,
+  comparing the distance from $`x` to nearby points with the distance of their images from the image
+  of $`x`.
+* {forward}`ContMDiffAt.exists_lipschitzOnWith`, {forward}`ContMDiff.locallyLipschitz` and
+  {forward}`ContMDiff.exists_lipschitzWith`: a $`C^1` map between Riemannian manifolds, with
+  boundary and corners allowed, is Lipschitz near each point, and globally when the source is
+  compact and preconnected. Read in charts, it is a $`C^1` map on the convex range of the model,
+  which is Lipschitz there, and the charts compare the Riemannian distances with the model
+  distances.
 
 ## References
 
-* M. P. do Carmo, *Riemannian Geometry*, Birkhäuser, 1992, Ch. 7 §2.
+* M. P. do Carmo, _Riemannian Geometry_, Birkhäuser, 1992, Ch. 7 §2.
 -/
 
 public section
@@ -106,7 +116,7 @@ attribute [local instance] normedAddCommGroupTangentSpaceVectorSpace
 
 /-- A bound on the differential of a vector-valued function applied to the within-derivative of a
 differentiable path controls the displacement of the function along that path, provided the
-composition is `C¹`. -/
+composition is $`C^1`. -/
 theorem enorm_sub_le_mul_pathELength {f : M → F} {γ : ℝ → M} {a b : ℝ}
     (hab : a ≤ b) (hγ : MDiff[Icc a b] γ)
     (hf : CMDiff[Icc a b] 1 (f ∘ γ))
@@ -137,7 +147,7 @@ theorem enorm_sub_le_mul_pathELength {f : M → F} {γ : ℝ → M} {a b : ℝ}
           pathELength_eq_lintegral_mfderivWithin_Icc]
   simpa using hbound
 
-/-- A chart-valued instance of `enorm_sub_le_mul_pathELength`. -/
+/-- A chart-valued instance of {name}`enorm_sub_le_mul_pathELength`. -/
 theorem enorm_extChartAt_sub_le_mul_pathELength [IsManifold I 1 M] (x : M) {γ : ℝ → M} {a b : ℝ}
     (hab : a ≤ b) (hγ : CMDiff[Icc a b] 1 γ)
     (hγsrc : ∀ t ∈ Icc a b, γ t ∈ (chartAt H x).source)
@@ -151,9 +161,9 @@ theorem enorm_extChartAt_sub_le_mul_pathELength [IsManifold I 1 M] (x : M) {γ :
   · exact fun t ht ↦ mdifferentiableAt_extChartAt (hγsrc t ht)
   · exact hC
 
-/-- Along a `C¹` path which stays where the chart at `x` distorts Riemannian norms by at most
-`r`, a continuous linear map `ℓ` from `T_x M` to `F`, read in that chart, changes by at most
-`r ‖ℓ‖` times the length of the path. -/
+/-- Along a $`C^1` path which stays where the chart at {lean}`x` distorts Riemannian norms by at
+most {lean}`r`, a continuous linear map {lean}`ℓ` from $`T_x M` to {lean}`F`, read in that chart,
+changes by at most $`r \|\mathcal{l}\|` times the length of the path. -/
 theorem _root_.ContinuousLinearMap.enorm_apply_extChartAt_sub_le_mul_pathELength
     [IsManifold I 1 M] {x : M} {r : ℝ}
     (ℓ : TangentSpace I x →L[ℝ] F) {γ : ℝ → M} {a b : ℝ}
@@ -209,11 +219,11 @@ theorem _root_.ContinuousLinearMap.enorm_apply_extChartAt_sub_le_mul_pathELength
   rw [hsub, ENNReal.coe_mul] at key
   exact key
 
-/-- **A map with bounded differential is Lipschitz for the Riemannian distance.** If a `C¹` map
-`f` to a real normed space stretches every tangent vector by a factor at most `C ≠ 0`, then the
-distance between the images of two points is at most `C` times their Riemannian distance. The
-condition `C ≠ 0` cannot be dropped: a locally constant map has zero differential, while points of
-different components are at infinite Riemannian distance and `0 * ∞ = 0`. -/
+/-- *A map with bounded differential is Lipschitz for the Riemannian distance.* If a $`C^1` map
+{lean}`f` to a real normed space stretches every tangent vector by a factor at most $`C \ne 0`, then
+the distance between the images of two points is at most {lean}`C` times their Riemannian distance.
+The condition $`C \ne 0` cannot be dropped: a locally constant map has zero differential, while
+points of different components are at infinite Riemannian distance and $`0 \cdot \infty = 0`. -/
 theorem edist_le_mul_riemannianEDist {f : M → F}
     (hf : ContMDiff I 𝓘(ℝ, F) 1 f) {C : ℝ≥0} (hC0 : C ≠ 0)
     (hC : ∀ x (v : TangentSpace I x), ‖mvfderiv I f x v‖ₑ ≤ C * ‖v‖ₑ) (x y : M) :
@@ -231,12 +241,12 @@ theorem edist_le_mul_riemannianEDist {f : M → F}
         (ENNReal.mul_div_cancel hC0' ENNReal.coe_ne_top).symm
     _ ≤ C * riemannianEDist I x y := by gcongr
 
-/-- **A map with bounded differential is Lipschitz for finite Riemannian distances.** If a `C¹` map
-`f` to a real normed space stretches every tangent vector by a factor at most `C`, then
-`‖f x - f y‖ ≤ C d(x, y)` whenever the Riemannian distance `d(x, y)` is finite. (For a continuous
-metric, this is exactly when `y` lies in the connected component of `x`.) Unlike
-`TauCeti.Manifold.edist_le_mul_riemannianEDist`, the constant `C` may vanish, since the distance is
-finite. -/
+/-- *A map with bounded differential is Lipschitz for finite Riemannian distances.* If a $`C^1` map
+{lean}`f` to a real normed space stretches every tangent vector by a factor at most {lean}`C`, then
+$`\|f x - f y\| \le C d(x, y)` whenever the Riemannian distance $`d(x, y)` is finite. (For a
+continuous metric, this is exactly when {lean}`y` lies in the connected component of {lean}`x`.)
+Unlike {name}`TauCeti.Manifold.edist_le_mul_riemannianEDist`, the constant {lean}`C` may vanish,
+since the distance is finite. -/
 theorem norm_sub_le_mul_toReal_riemannianEDist {f : M → F}
     (hf : ContMDiff I 𝓘(ℝ, F) 1 f) {C : ℝ≥0}
     (hC : ∀ x (v : TangentSpace I x), ‖mvfderiv I f x v‖ ≤ C * ‖v‖) {x y : M}
@@ -351,9 +361,9 @@ theorem exists_open_enorm_apply_extChartAt_sub_le [IsRiemannianManifold I M]
   refine ge_of_tendsto hlim ?_
   filter_upwards [Ioo_mem_nhdsGT hyz] with δ hδmem using hδ δ hδmem.1 hδmem.2.le
 
-/-- **Sharp local Lipschitz bound for the extended chart.** For `r > 1`, near `x` every continuous
-linear map `ℓ` from `T_x M` to a real normed space, read in the extended chart at `x`, is
-`(r ‖ℓ‖)`-Lipschitz at `x` for the Riemannian distance. -/
+/-- *Sharp local Lipschitz bound for the extended chart.* For $`r > 1`, near {lean}`x` every
+continuous linear map $`\mathcal{l}` from $`T_x M` to a real normed space, read in the extended
+chart at {lean}`x`, is $`(r \|\mathcal{l}\|)`-Lipschitz at {lean}`x` for the Riemannian distance. -/
 theorem eventually_enorm_apply_extChartAt_sub_le [IsRiemannianManifold I M]
     [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)]
     (x : M) {r : ℝ} (hr : 1 < r) :
@@ -363,8 +373,8 @@ theorem eventually_enorm_apply_extChartAt_sub_le [IsRiemannianManifold I M]
   filter_upwards [hU.mem_nhds hxU] with y hy
   exact h x hxU y hy
 
-/-- For every `r > 1`, the chart coordinates transferred to the tangent space at their center
-are `r`-Lipschitz on an open neighborhood of the center. The target uses the Riemannian norm. -/
+/-- For every $`r > 1`, the chart coordinates transferred to the tangent space at their center are
+{lean}`r`-Lipschitz on an open neighborhood of the center. The target uses the Riemannian norm. -/
 theorem exists_open_lipschitzOnWith_extChartAt_tangentSpace [IsRiemannianManifold I M]
     [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)]
     (x : M) {r : ℝ≥0} (hr : 1 < r) :
@@ -425,7 +435,7 @@ theorem locallyLipschitzOn_extChartAt [IsRiemannianManifold I M]
   have h := hL.comp hK' hmap ha hb
   simpa only [Function.comp_apply, e, c.left_inv ha.2, c.left_inv hb.2] using h
 
-/-- The ambient distance is bounded by `r` times the distance in the tangent norm of the
+/-- The ambient distance is bounded by {lean}`r` times the distance in the tangent norm of the
 chart center, for every pair in a neighborhood of that center. -/
 theorem exists_open_edist_le_mul_edist_extChartAt_tangentSpace [IsRiemannianManifold I M]
     [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)]
@@ -522,9 +532,10 @@ theorem exists_open_edist_le_mul_edist_extChartAt_tangentSpace [IsRiemannianMani
     simp only [univ_inter, Real.volume_Icc, sub_zero, ENNReal.ofReal_one, mul_one]
     rw [map_sub, ← eDist_eq_eNorm_sub, edist_comm]
 
-/-- For every `r > 1`, on an open neighborhood of the chart center inside the chart source, the
-chart taking values in the tangent space at the center is `r`-Lipschitz, and it has a left inverse
-that is `r`-Lipschitz on its image. The tangent space carries the Riemannian norm at the center. -/
+/-- For every $`r > 1`, on an open neighborhood of the chart center inside the chart source, the
+chart taking values in the tangent space at the center is {lean}`r`-Lipschitz, and it has a left
+inverse that is {lean}`r`-Lipschitz on its image. The tangent space carries the Riemannian norm at
+the center. -/
 theorem exists_open_lipschitzOnWith_extChartAt_tangentSpace_and_leftInvOn
     [IsRiemannianManifold I M] [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)]
     (x : M) {r : ℝ≥0} (hr : 1 < r) :
@@ -561,12 +572,12 @@ variable {M : Type*} [PseudoMetricSpace M] [ChartedSpace H M]
 attribute [local instance] normedAddCommGroupTangentSpaceVectorSpace
   normedSpaceTangentSpaceVectorSpace
 
-/-- **Lipschitz bound from the centre of a ball.** A map `f` into a real normed space which is
-`C¹` on the open ball `B(p, r)` and whose differential at points of the ball stretches tangent
-vectors by at most `K` satisfies `‖f x - f p‖ ≤ K d(p, x)` on the ball.
+/-- *Lipschitz bound from the centre of a ball.* A map {lean}`f` into a real normed space which is
+$`C^1` on the open ball $`B(p, r)` and whose differential at points of the ball stretches tangent
+vectors by at most {lean}`K` satisfies $`\|f x - f p\| \le K d(p, x)` on the ball.
 
-Adapted from Giada Franz's verified `ForTauCeti` formalization. The path bound uses
-`TauCeti.Manifold.enorm_sub_le_mul_pathELength`. -/
+Adapted from Giada Franz's verified ForTauCeti formalization. The path bound uses
+{name}`TauCeti.Manifold.enorm_sub_le_mul_pathELength`. -/
 theorem norm_sub_le_mul_dist_of_mem_ball {f : M → F} {p x : M} {r K : ℝ}
     (hf : ContMDiffOn I 𝓘(ℝ, F) 1 f (ball p r)) (hK0 : 0 ≤ K)
     (hK : ∀ y ∈ ball p r, ∀ v : TangentSpace I y, ‖mvfderiv I f y v‖ ≤ K * ‖v‖)
@@ -609,8 +620,9 @@ variable {M : Type*} [PseudoMetricSpace M] [ChartedSpace H M]
   [RiemannianBundle (fun x : M ↦ TangentSpace I x)] [IsManifold I 1 M]
   [IsRiemannianManifold I M] [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)]
 
-/-- **The extended chart is Lipschitz at its centre.** Near `x`, the extended chart at `x` moves
-each point `y` at most a constant times `dist x y` away from the image of `x`. -/
+/-- *The extended chart is Lipschitz at its centre.* Near {lean}`x`, the extended chart at {lean}`x`
+moves each point $`y` at most a constant times $`\operatorname{dist}(x, y)` away from the image of
+{lean}`x`. -/
 theorem exists_eventually_dist_extChartAt_le_mul_dist (x : M) :
     ∃ C : ℝ≥0, ∀ᶠ y in 𝓝 x, dist (extChartAt I x x) (extChartAt I x y) ≤ C * dist x y := by
   obtain ⟨U, hU, hx, C, hC⟩ := exists_open_lipschitzOnWith_extChartAt (I := I) x
@@ -618,9 +630,9 @@ theorem exists_eventually_dist_extChartAt_le_mul_dist (x : M) :
   filter_upwards [hU.mem_nhds hx] with y hy
   exact hC.dist_le_mul _ hx _ hy
 
-/-- **The inverse extended chart is Lipschitz at the centre.** Near `x`, the distance from `x` to
-`y` is at most a constant times the distance between their images under the extended chart at
-`x`. -/
+/-- *The inverse extended chart is Lipschitz at the centre.* Near {lean}`x`, the distance from
+{lean}`x` to $`y` is at most a constant times the distance between their images under the extended
+chart at {lean}`x`. -/
 theorem exists_eventually_dist_le_mul_dist_extChartAt (x : M) :
     ∃ C : ℝ≥0, ∀ᶠ y in 𝓝 x, dist x y ≤ C * dist (extChartAt I x x) (extChartAt I x y) := by
   obtain ⟨C, -, hC⟩ := eventually_riemannianEDist_le_edist_extChartAt I x
@@ -641,7 +653,7 @@ variable {M : Type*} [PseudoEMetricSpace M] [ChartedSpace H M]
   [IsContinuousRiemannianBundle E' (fun y : N ↦ TangentSpace J y)] {f : M → N}
 
 /-- A map between Riemannian manifolds is Lipschitz for the Riemannian distances on a
-neighbourhood of each point at which it is `C¹`. This holds at boundary and corner points too. -/
+neighbourhood of each point at which it is $`C^1`. This holds at boundary and corner points too. -/
 theorem _root_.ContMDiffAt.exists_lipschitzOnWith {x : M} (hf : ContMDiffAt I J 1 f x) :
     ∃ K, ∃ t ∈ 𝓝 x, LipschitzOnWith K f t := by
   set c := extChartAt I x
@@ -673,12 +685,12 @@ theorem _root_.ContMDiffAt.exists_lipschitzOnWith {x : M} (hf : ContMDiffAt I J 
         exact hL.edist_le_mul_of_le hyt hzt (hK hyV hzV)
     _ = (2 * ‖T‖₊ * L * K : ℝ≥0) * edist y z := by push_cast; ring
 
-/-- A `C¹` map between Riemannian manifolds is locally Lipschitz for the Riemannian
+/-- A $`C^1` map between Riemannian manifolds is locally Lipschitz for the Riemannian
 distances. -/
 theorem _root_.ContMDiff.locallyLipschitz (hf : ContMDiff I J 1 f) : LocallyLipschitz f :=
   fun x ↦ (hf x).exists_lipschitzOnWith
 
-/-- A `C¹` map from a compact preconnected Riemannian manifold to a Riemannian manifold is
+/-- A $`C^1` map from a compact preconnected Riemannian manifold to a Riemannian manifold is
 Lipschitz for the Riemannian distances. -/
 theorem _root_.ContMDiff.exists_lipschitzWith [CompactSpace M] [PreconnectedSpace M]
     (hf : ContMDiff I J 1 f) : ∃ C, LipschitzWith C f := by

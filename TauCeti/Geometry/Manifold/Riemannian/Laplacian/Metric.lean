@@ -9,6 +9,9 @@ public import TauCeti.Geometry.Manifold.Riemannian.Laplacian
 public import TauCeti.Geometry.Manifold.VectorBundle.NondegenerateMetric.Basic
 public import TauCeti.Geometry.Manifold.VectorBundle.Riemannian.Basic
 import TauCeti.Analysis.InnerProductSpace.Trace.Inverse
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Laplacian of a bundled metric
@@ -22,9 +25,9 @@ Laplace–Beltrami operator.
 
 ## Main results
 
-* `Bundle.ContMDiffRiemannianMetric.laplaceBeltrami_eq_of_metric_eq`: equality of the operators
-  under equality of the installed metric carriers.
-* `Bundle.ContMDiffRiemannianMetric.laplaceBeltrami_eq_traceCLM_inverse_comp_hessianForm`:
+* {forward}`Bundle.ContMDiffRiemannianMetric.laplaceBeltrami_eq_of_metric_eq`: equality of the
+  operators under equality of the installed metric carriers.
+* {forward}`Bundle.ContMDiffRiemannianMetric.laplaceBeltrami_eq_traceCLM_inverse_comp_hessianForm`:
   expression as the trace of the Hessian with one index raised by the inverse metric.
 -/
 

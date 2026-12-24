@@ -11,44 +11,50 @@ import Mathlib.Analysis.Calculus.Deriv.Inverse
 import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 import Mathlib.Topology.Order.MonotoneContinuity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Reparametrising a bending curve
 
-The speed of a Gromov–Lawson bending curve `u ↦ (r u, h u)` (`TauCeti.IsGromovLawsonBendingCurve`)
-is arbitrary, and the bending inequality is invariant under reparametrisation, since it involves
-the curve only through its angle, radius and curvature `k = θ' / v`. So every bending curve can be
-reparametrised by an increasing diffeomorphism of `ℝ` fixing `0` into one whose speed is its radius
-(`TauCeti.IsGromovLawsonBendingCurve.exists_orderIso_speed_eq_radius`): the new parameter is
-`∫₀ᵘ v / r`, which tends to `-∞` along the initial horizontal part, because there it is
-`log r(0) - log r(u)`, and to `+∞` along the final vertical part, because it is at least
-`h(u) / r(0)` for `u ≥ 0`. With speed equal to the radius, the hypersurface swept out by the curve
-has the rotationally symmetric induced metric `r² (g_(S^(q - 1)) + du²)`.
+The speed of a Gromov–Lawson bending curve $`u \mapsto (r u, h u)`
+({name}`TauCeti.IsGromovLawsonBendingCurve`) is arbitrary, and the bending inequality is invariant
+under reparametrisation, since it involves the curve only through its angle, radius and curvature
+$`k = \theta' / v`. So every bending curve can be reparametrised by an increasing diffeomorphism of
+$`\mathbb{R}` fixing $`0` into one whose speed is its radius
+({forward}`TauCeti.IsGromovLawsonBendingCurve.exists_orderIso_speed_eq_radius`): the new parameter
+is $`\int_0^u v / r`, which tends to $`-\infty` along the initial horizontal part, because there it
+is $`\log r(0) - \log r(u)`, and to $`+\infty` along the final vertical part, because it is at least
+$`h(u) / r(0)` for $`u \ge 0`. With speed equal to the radius, the hypersurface swept out by the
+curve has the rotationally symmetric induced metric $`r^2 (g_{S^{q - 1}} + du^2)`.
 
 Likewise every bending curve can be parametrised by arc length
-(`TauCeti.IsGromovLawsonBendingCurve.exists_orderIso_speed_eq_one`): the arc length `∫₀ᵘ v` tends
-to `-∞` along the initial horizontal part, where it is at most `r(0) - r(u)`, and to `+∞` along the
-final vertical part, where it is at least `h(u)`. With unit speed, the hypersurface swept out by the
-curve in the product of a metric `dr² + g r` with `ℝ` has the induced metric `du² + g (r u)`.
+({forward}`TauCeti.IsGromovLawsonBendingCurve.exists_orderIso_speed_eq_one`): the arc length
+$`\int_0^u v` tends to $`-\infty` along the initial horizontal part, where it is at most
+$`r(0) - r(u)`, and to $`+\infty` along the final vertical part, where it is at least $`h(u)`. With
+unit speed, the hypersurface swept out by the curve in the product of a metric $`dr^2 + g r` with
+$`\mathbb{R}` has the induced metric $`du^2 + g(r(u))`.
 
 ## Main results
 
-* `TauCeti.IsGromovLawsonBendingCurve.comp`: an increasing reparametrisation of a bending curve
-  fixing `0` is a bending curve for the same constants.
-* `TauCeti.IsGromovLawsonBendingCurve.exists_orderIso_speed_eq_radius`: every bending curve has
-  such a reparametrisation with speed equal to its radius.
-* `TauCeti.IsGromovLawsonBendingCurve.exists_orderIso_speed_eq_one`: every bending curve has
-  such a reparametrisation with unit speed.
-* `TauCeti.exists_isGromovLawsonBendingCurve_speed_eq_radius`: bending curves with speed equal to
-  their radius exist for every codimension `q ≥ 3`, lower bound `R₀ > 0`, error constant `C` and
-  tube radius `r₀ > 0`.
-* `TauCeti.exists_isGromovLawsonBendingCurve_speed_eq_one`: so do bending curves with unit speed.
+* {forward}`TauCeti.IsGromovLawsonBendingCurve.comp`: an increasing reparametrisation of a bending
+  curve fixing $`0` is a bending curve for the same constants.
+* {forward}`TauCeti.IsGromovLawsonBendingCurve.exists_orderIso_speed_eq_radius`: every bending curve
+  has such a reparametrisation with speed equal to its radius.
+* {forward}`TauCeti.IsGromovLawsonBendingCurve.exists_orderIso_speed_eq_one`: every bending curve
+  has such a reparametrisation with unit speed.
+* {forward}`TauCeti.exists_isGromovLawsonBendingCurve_speed_eq_radius`: bending curves with speed
+  equal to their radius exist for every codimension $`q \ge 3`, lower bound $`R_0 > 0`, error
+  constant $`C` and tube radius $`r_0 > 0`.
+* {forward}`TauCeti.exists_isGromovLawsonBendingCurve_speed_eq_one`: so do bending curves with unit
+  speed.
 
 ## References
 
 * M. Gromov, H. B. Lawson, *The classification of simply connected manifolds of positive scalar
   curvature*, Ann. of Math. 111 (1980), 423–434, proof of Theorem A.
-* J. Rosenberg, S. Stolz, *Metrics of positive scalar curvature and connections with surgery*,
+* J. Rosenberg, S. Stolz, _Metrics of positive scalar curvature and connections with surgery_,
   Surveys on surgery theory, Vol. 2, Ann. of Math. Stud. 149 (2001), 353–386, Section 3.
 -/
 
@@ -65,10 +71,11 @@ namespace IsGromovLawsonBendingCurve
 
 variable {q : ℕ} {R₀ C r₀ : ℝ} {r h θ v : ℝ → ℝ}
 
-/-- **Reparametrising a bending curve.** Let `ψ` be a smooth function with positive derivative,
-`ψ 0 = 0`, tending to `-∞` at `-∞` and to `+∞` at `+∞`. Composing a bending curve with `ψ` gives a
-bending curve for the same constants, with speed `(v ∘ ψ) ψ'`: the angle, the radius and the
-curvature `θ' / v` are unchanged along the curve. -/
+/-- *Reparametrising a bending curve.* Let {lean}`ψ` be a smooth function with positive derivative,
+{lean}`ψ 0 = 0`, tending to $`-\infty` at $`-\infty` and to $`+\infty` at $`+\infty`. Composing a
+bending curve with {lean}`ψ` gives a bending curve for the same constants, with speed
+$`(v \circ \psi) \psi'`: the angle, the radius and the curvature $`\theta' / v` are unchanged along
+the curve. -/
 theorem comp (hγ : IsGromovLawsonBendingCurve q R₀ C r₀ r h θ v) {ψ : ℝ → ℝ}
     (hψ : ContDiff ℝ ∞ ψ) (hψ' : ∀ σ, 0 < deriv ψ σ) (hψ₀ : ψ 0 = 0)
     (hψ_bot : Tendsto ψ atBot atBot) (hψ_top : Tendsto ψ atTop atTop) :
@@ -106,9 +113,9 @@ theorem comp (hγ : IsGromovLawsonBendingCurve q R₀ C r₀ r h θ v) {ψ : ℝ
     rw [hk]
     exact hγ.scalar_pos (ψ σ)
 
-/-- Along the initial horizontal part of a bending curve, `∫₀ᵘ v / r ≤ log r(0) - log r(u)`, since
-`u ↦ ∫₀ᵘ v / r + log r(u)` has derivative `v (1 - cos θ) / r ≥ 0`; so the integral tends to `-∞`
-at `-∞`. -/
+/-- Along the initial horizontal part of a bending curve,
+$`\int_0^u v / r \le \log r(0) - \log r(u)`, since $`u \mapsto \int_0^u v / r + \log r(u)` has
+derivative $`v(1 - \cos \theta) / r \ge 0`; so the integral tends to $`-\infty` at $`-\infty`. -/
 private theorem tendsto_integral_speed_div_radius_atBot
     (hγ : IsGromovLawsonBendingCurve q R₀ C r₀ r h θ v) :
     Tendsto (fun u ↦ ∫ t in (0 : ℝ)..u, v t / r t) atBot atBot := by
@@ -133,9 +140,10 @@ private theorem tendsto_integral_speed_div_radius_atBot
   simp only [intervalIntegral.integral_same, zero_add] at this
   linarith
 
-/-- For `u ≥ 0`, `∫₀ᵘ v / r ≥ h(u) / r(0)`, since `u ↦ ∫₀ᵘ v / r - h(u) / r(0)` has derivative
-`v / r - v sin θ / r(0)`, which is nonnegative because `r` is nonincreasing and `sin θ = 0` for
-`u ≤ 0`; so the integral tends to `+∞` at `+∞`. -/
+/-- For $`u \ge 0`, $`\int_0^u v / r \ge h(u) / r(0)`, since
+$`u \mapsto \int_0^u v / r - h(u) / r(0)` has derivative $`v / r - v \sin \theta / r(0)`, which is
+nonnegative because {lean}`r` is nonincreasing and $`\sin \theta = 0` for $`u \le 0`; so the
+integral tends to $`+\infty` at $`+\infty`. -/
 private theorem tendsto_integral_speed_div_radius_atTop
     (hγ : IsGromovLawsonBendingCurve q R₀ C r₀ r h θ v) :
     Tendsto (fun u ↦ ∫ t in (0 : ℝ)..u, v t / r t) atTop atTop := by
@@ -162,10 +170,10 @@ private theorem tendsto_integral_speed_div_radius_atTop
     sub_zero] at this
   linarith
 
-/-- **Reparametrising by a weight.** Let `a` be a smooth positive function on `ℝ` whose integral
-`s u = ∫₀ᵘ a` tends to `-∞` at `-∞` and to `+∞` at `+∞`. The inverse `ψ` of `s` is an increasing
-smooth reparametrisation fixing `0`, and the reparametrised bending curve has speed
-`(v ∘ ψ) / (a ∘ ψ)`. -/
+/-- *Reparametrising by a weight.* Let {lean}`a` be a smooth positive function on $`\mathbb{R}`
+whose integral $`s(u) = \int_0^u a` tends to $`-\infty` at $`-\infty` and to $`+\infty` at
+$`+\infty`. The inverse $`\psi` of $`s` is an increasing smooth reparametrisation fixing $`0`, and
+the reparametrised bending curve has speed $`(v \circ \psi) / (a \circ \psi)`. -/
 private theorem exists_orderIso_speed_eq_div (hγ : IsGromovLawsonBendingCurve q R₀ C r₀ r h θ v)
     {a : ℝ → ℝ} (ha : ContDiff ℝ ∞ a) (ha_pos : ∀ u, 0 < a u)
     (h_bot : Tendsto (fun u ↦ ∫ t in (0 : ℝ)..u, a t) atBot atBot)
@@ -198,10 +206,10 @@ private theorem exists_orderIso_speed_eq_div (hγ : IsGromovLawsonBendingCurve q
   funext σ
   rw [(hψ' σ).deriv, div_eq_mul_inv]
 
-/-- **Speed equal to the radius.** Every bending curve has an increasing reparametrisation `ψ`
-fixing `0` whose speed is its radius, so that it sweeps out the same hypersurface with induced
-metric the rotationally symmetric metric with profile `log (r ∘ ψ)`. The inverse of `ψ` is
-`u ↦ ∫₀ᵘ v / r`. -/
+/-- *Speed equal to the radius.* Every bending curve has an increasing reparametrisation $`\psi`
+fixing $`0` whose speed is its radius, so that it sweeps out the same hypersurface with induced
+metric the rotationally symmetric metric with profile $`\log (r \circ \psi)`. The inverse of $`\psi`
+is $`u \mapsto \int_0^u v / r`. -/
 theorem exists_orderIso_speed_eq_radius (hγ : IsGromovLawsonBendingCurve q R₀ C r₀ r h θ v) :
     ∃ ψ : ℝ ≃o ℝ, ContDiff ℝ ∞ ψ ∧ ψ 0 = 0 ∧
       IsGromovLawsonBendingCurve q R₀ C r₀ (r ∘ ψ) (h ∘ ψ) (θ ∘ ψ) (r ∘ ψ) := by
@@ -214,9 +222,9 @@ theorem exists_orderIso_speed_eq_radius (hγ : IsGromovLawsonBendingCurve q R₀
   funext σ
   rw [Function.comp_apply, Pi.div_apply, div_div_cancel₀ (hγ.speed_pos _).ne']
 
-/-- Along the initial horizontal part of a bending curve, the arc length `∫₀ᵘ v` is at most
-`r(0) - r(u)`, since `u ↦ ∫₀ᵘ v + r(u)` has derivative `v (1 - cos θ) ≥ 0`; so it tends to `-∞`
-at `-∞`. -/
+/-- Along the initial horizontal part of a bending curve, the arc length $`\int_0^u v` is at most
+$`r(0) - r(u)`, since $`u \mapsto \int_0^u v + r(u)` has derivative $`v(1 - \cos \theta) \ge 0`; so
+it tends to $`-\infty` at $`-\infty`. -/
 private theorem tendsto_integral_speed_atBot
     (hγ : IsGromovLawsonBendingCurve q R₀ C r₀ r h θ v) :
     Tendsto (fun u ↦ ∫ t in (0 : ℝ)..u, v t) atBot atBot := by
@@ -236,8 +244,9 @@ private theorem tendsto_integral_speed_atBot
   simp only [Function.comp_apply]
   linarith
 
-/-- For `u ≥ 0`, the arc length `∫₀ᵘ v` is at least the height `h(u)`, since
-`u ↦ ∫₀ᵘ v - h(u)` has derivative `v (1 - sin θ) ≥ 0`; so it tends to `+∞` at `+∞`. -/
+/-- For $`u \ge 0`, the arc length $`\int_0^u v` is at least the height $`h(u)`, since
+$`u \mapsto \int_0^u v - h(u)` has derivative $`v(1 - \sin \theta) \ge 0`; so it tends to $`+\infty`
+at $`+\infty`. -/
 private theorem tendsto_integral_speed_atTop
     (hγ : IsGromovLawsonBendingCurve q R₀ C r₀ r h θ v) :
     Tendsto (fun u ↦ ∫ t in (0 : ℝ)..u, v t) atTop atTop := by
@@ -255,8 +264,8 @@ private theorem tendsto_integral_speed_atTop
   simp only [intervalIntegral.integral_same, hγ.height_of_nonpos le_rfl, sub_zero] at this
   linarith
 
-/-- **Unit speed.** Every bending curve has an increasing reparametrisation `ψ` fixing `0` with
-unit speed, the parametrisation by arc length. The inverse of `ψ` is `u ↦ ∫₀ᵘ v`. -/
+/-- *Unit speed.* Every bending curve has an increasing reparametrisation $`\psi` fixing $`0` with
+unit speed, the parametrisation by arc length. The inverse of $`\psi` is $`u \mapsto \int_0^u v`. -/
 theorem exists_orderIso_speed_eq_one (hγ : IsGromovLawsonBendingCurve q R₀ C r₀ r h θ v) :
     ∃ ψ : ℝ ≃o ℝ, ContDiff ℝ ∞ ψ ∧ ψ 0 = 0 ∧
       IsGromovLawsonBendingCurve q R₀ C r₀ (r ∘ ψ) (h ∘ ψ) (θ ∘ ψ) 1 := by
@@ -269,9 +278,9 @@ theorem exists_orderIso_speed_eq_one (hγ : IsGromovLawsonBendingCurve q R₀ C 
 
 end IsGromovLawsonBendingCurve
 
-/-- **Bending curves with speed equal to their radius.** For every codimension `q ≥ 3`, lower
-bound `R₀ > 0`, error constant `C` and tube radius `r₀ > 0` there is a bending curve whose speed is
-its radius. -/
+/-- *Bending curves with speed equal to their radius.* For every codimension $`q \ge 3`, lower bound
+$`R_0 > 0`, error constant {lean}`C` and tube radius $`r_0 > 0` there is a bending curve whose speed
+is its radius. -/
 theorem exists_isGromovLawsonBendingCurve_speed_eq_radius {q : ℕ} (hq : 3 ≤ q) {R₀ r₀ : ℝ}
     (hR₀ : 0 < R₀) (C : ℝ) (hr₀ : 0 < r₀) :
     ∃ r h θ : ℝ → ℝ, IsGromovLawsonBendingCurve q R₀ C r₀ r h θ r := by
@@ -279,8 +288,8 @@ theorem exists_isGromovLawsonBendingCurve_speed_eq_radius {q : ℕ} (hq : 3 ≤ 
   obtain ⟨ψ, -, -, hγ'⟩ := hγ.exists_orderIso_speed_eq_radius
   exact ⟨r ∘ ψ, h ∘ ψ, θ ∘ ψ, hγ'⟩
 
-/-- **Bending curves with unit speed.** For every codimension `q ≥ 3`, lower bound `R₀ > 0`, error
-constant `C` and tube radius `r₀ > 0` there is a bending curve with unit speed. -/
+/-- *Bending curves with unit speed.* For every codimension $`q \ge 3`, lower bound $`R_0 > 0`,
+error constant {lean}`C` and tube radius $`r_0 > 0` there is a bending curve with unit speed. -/
 theorem exists_isGromovLawsonBendingCurve_speed_eq_one {q : ℕ} (hq : 3 ≤ q) {R₀ r₀ : ℝ}
     (hR₀ : 0 < R₀) (C : ℝ) (hr₀ : 0 < r₀) :
     ∃ r h θ : ℝ → ℝ, IsGromovLawsonBendingCurve q R₀ C r₀ r h θ 1 := by

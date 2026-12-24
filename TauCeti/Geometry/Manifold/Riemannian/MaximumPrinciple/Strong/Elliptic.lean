@@ -12,40 +12,46 @@ import TauCeti.Geometry.Manifold.Riemannian.Basic
 import TauCeti.Topology.Compactness.Compact
 import Mathlib.Analysis.InnerProductSpace.EuclideanDist
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The strong maximum principle for nonnegative supersolutions
 
-Let `M` be a boundaryless Riemannian manifold, `c : M → ℝ` continuous, and `φ ≥ 0` a `C²`
-function with
+Let $`M` be a boundaryless Riemannian manifold, $`c : M \to \mathbb{R}` continuous, and
+$`\varphi \ge 0` a $`C^2` function with
 
-`Δφ ≤ c φ`,
+$`\Delta \varphi \le c \varphi`,
 
-where `Δ = div grad` is `TauCeti.Manifold.laplaceBeltrami`; equivalently `φ` is a nonnegative
-supersolution of the Schrödinger operator `Δ⁺ + c`, `Δ⁺ = -Δ`. If `M` is preconnected and `φ` is
-positive at one point, then `φ` is positive everywhere
-(`TauCeti.Manifold.pos_of_laplaceBeltrami_le_mul`). No sign condition on `c` is needed, since
-`c φ ≤ K φ` for any upper bound `K` of `c` on a compact set. This is the positivity statement
-behind simplicity and positivity of the lowest eigenfunction of `Δ⁺ + c` on a closed manifold.
+where $`\Delta = \operatorname{div} \operatorname{grad}` is
+{name}`TauCeti.Manifold.laplaceBeltrami`; equivalently $`\varphi` is a nonnegative supersolution of
+the Schrödinger operator $`\Delta^+ + c`, $`\Delta^+ = -\Delta`. If $`M` is preconnected and
+$`\varphi` is positive at one point, then $`\varphi` is positive everywhere
+({forward}`TauCeti.Manifold.pos_of_laplaceBeltrami_le_mul`). No sign condition on $`c` is needed,
+since $`c \varphi \le K \varphi` for any upper bound $`K` of $`c` on a compact set. This is the
+positivity statement behind simplicity and positivity of the lowest eigenfunction of $`\Delta^+ + c`
+on a closed manifold.
 
-The proof is Hopf's barrier argument, run on the manifold. Around a point where `φ > 0`, read
-`M` in a chart `G` with values in a Euclidean space and let `s = ‖G - G y‖²`. On a compact chart
-annulus `r ≤ ‖G - G y‖ ≤ R` the function `s` has no critical point, so the chain rule
-`Δ(e^{-α s}) = e^{-α s} (α² ‖∇s‖² - α Δs)` makes
-`V = e^{-α s} - e^{-α R²}` satisfy `ΔV > K V` for `α` large. With `m > 0` below `φ` on the inner
-sphere, `w = m V - φ` is nonpositive on both spheres and cannot have a nonnegative interior
-maximum, since there `Δw ≤ 0` while `Δw > K w`. Hence `φ ≥ m V > 0` on the whole open chart ball
-of radius `R`. So the positivity set of `φ` is open and closed.
+The proof is Hopf's barrier argument, run on the manifold. Around a point where $`\varphi > 0`, read
+$`M` in a chart $`G` with values in a Euclidean space and let $`s = \|G - G y\|^2`. On a compact
+chart annulus $`r \le \|G - G y\| \le R` the function $`s` has no critical point, so the chain rule
+$`\Delta(e^{-\alpha s}) = e^{-\alpha s} (\alpha^2 \|\nabla s\|^2 - \alpha \Delta s)` makes
+$`V = e^{-\alpha s} - e^{-\alpha R^2}` satisfy $`\Delta V > K V` for $`\alpha` large. With $`m > 0`
+below $`\varphi` on the inner sphere, $`w = m V - \varphi` is nonpositive on both spheres and cannot
+have a nonnegative interior maximum, since there $`\Delta w \le 0` while $`\Delta w > K w`. Hence
+$`\varphi \ge m V > 0` on the whole open chart ball of radius $`R`. So the positivity set of
+$`\varphi` is open and closed.
 
-`TauCeti.Geometry.Manifold.Riemannian.MaximumPrinciple.Strong.Parabolic` proves the corresponding
-statement for heat supersolutions with evolving metrics on manifolds modelled on an inner
-product space; the statement here holds for every boundaryless model.
+{module -checked}`TauCeti.Geometry.Manifold.Riemannian.MaximumPrinciple.Strong.Parabolic` proves the
+corresponding statement for heat supersolutions with evolving metrics on manifolds modelled on an
+inner product space; the statement here holds for every boundaryless model.
 
 ## References
 
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Lemma 3.4 and Theorem 3.5.
-* E. Hopf, *A remark on linear elliptic differential equations of second order*, Proc. Amer.
+* E. Hopf, _A remark on linear elliptic differential equations of second order_, Proc. Amer.
   Math. Soc. 3 (1952), 791–793.
 -/
 
@@ -65,7 +71,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [IsContMDiffRiemannianBundle I 1 E (fun x : M ↦ TangentSpace I x)]
   {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F]
 
-/-- The Laplacian of `e^{-α s} - a` is `e^{-α s} (α² ‖∇s‖² - α Δs)`. -/
+/-- The Laplacian of $`e^{-\alpha s} - a` is
+$`e^{-\alpha s} (\alpha^2 \|\nabla s\|^2 - \alpha \Delta s)`. -/
 private theorem laplaceBeltrami_exp_neg_mul_sub {s : M → ℝ} (hs : ContMDiff I 𝓘(ℝ) 2 s)
     (α a : ℝ) (x : M) :
     laplaceBeltrami I (fun y ↦ Real.exp (-α * s y) - a) x =
@@ -89,8 +96,8 @@ private theorem laplaceBeltrami_exp_neg_mul_sub {s : M → ℝ} (hs : ContMDiff 
   calc laplaceBeltrami I (fun y ↦ Real.exp (-α * s y) - a) x = laplaceBeltrami I (h ∘ s) x := rfl
     _ = _ := by rw [hcomp]; ring
 
-/-- On a compact set where `s` has no critical point, `α² ‖∇s‖² - α Δs` exceeds any given
-constant once `α` is large. -/
+/-- On a compact set where {lean}`s` has no critical point,
+$`\alpha^2 \|\nabla s\|^2 - \alpha \Delta s` exceeds any given constant once $`\alpha` is large. -/
 private theorem exists_lt_sq_mul_norm_sq_mgradient_sub_mul_laplaceBeltrami
     {s : M → ℝ} (hs : ContMDiff I 𝓘(ℝ) 2 s) {C : Set M} (hC : IsCompact C)
     (hcrit : ∀ x ∈ C, mvfderiv I s x ≠ 0) (K : ℝ) :
@@ -119,9 +126,10 @@ private theorem exists_lt_sq_mul_norm_sq_mgradient_sub_mul_laplaceBeltrami
   have h4 : |K| + 1 ≤ α * (|K| + 1) := le_mul_of_one_le_left (by positivity) hα1
   nlinarith [le_abs_self K]
 
-/-- **Barrier comparison.** Let `V = e^{-α s} - a` with `a ≥ 0`, where `K < α² ‖∇s‖² - α Δs` on
-the interior of a compact set `C`, and let `φ` satisfy `Δφ ≤ K φ` there. If `m V ≤ φ` on
-`C \ interior C` with `m > 0` and `K > 0`, then `m V ≤ φ` on `C`. -/
+/-- *Barrier comparison.* Let $`V = e^{-\alpha s} - a` with $`a \ge 0`, where
+$`K < \alpha^2 \|\nabla s\|^2 - \alpha \Delta s` on the interior of a compact set {lean}`C`, and let
+{lean}`φ` satisfy $`\Delta \varphi \le K \varphi` there. If $`m V \le \varphi` on
+{lean}`C \ interior C` with $`m > 0` and $`K > 0`, then $`m V \le \varphi` on {lean}`C`. -/
 private theorem mul_le_of_barrier [I.Boundaryless] {C : Set M} (hC : IsCompact C)
     {s φ : M → ℝ} (hs : ContMDiff I 𝓘(ℝ) 2 s) (hφ : ContMDiff I 𝓘(ℝ) 2 φ) {α a m K : ℝ}
     (ha : 0 ≤ a) (hm : 0 < m) (hK : 0 < K)
@@ -152,11 +160,11 @@ private theorem mul_le_of_barrier [I.Boundaryless] {C : Set M} (hC : IsCompact C
     nlinarith
   · simpa only [Pi.sub_apply, Pi.smul_apply, smul_eq_mul, sub_nonpos] using hbdry x hx
 
-/-- **The barrier on a chart annulus.** Let `Φ` invert `G` from a closed ball into the open set
-`W`, on which `‖G - G y‖²` has no critical points off `G ⁻¹' {G y}`, and let the closed ball of
-radius `R` about `G y` lie in that ball. If `φ ≥ 0` with `Δφ ≤ c φ` is at least `m > 0` at the
-points of `W` within `r > 0` of `G y`, then `φ` is positive at every `z ∈ W` with
-`r ≤ ‖G z - G y‖ < R`. -/
+/-- *The barrier on a chart annulus.* Let {lean}`Φ` invert {lean}`G` from a closed ball into the
+open set {lean}`W`, on which $`\|G - G y\|^2` has no critical points off {lean}`G ⁻¹' {G y}`, and
+let the closed ball of radius {lean}`R` about {lean}`G y` lie in that ball. If $`\varphi \ge 0` with
+$`\Delta \varphi \le c \varphi` is at least $`m > 0` at the points of {lean}`W` within $`r > 0` of
+{lean}`G y`, then {lean}`φ` is positive at every $`z \in W` with $`r \le \|G z - G y\| < R`. -/
 private theorem pos_of_le_norm_sub_of_norm_sub_lt [I.Boundaryless] {φ c : M → ℝ}
     (hφ : ContMDiff I 𝓘(ℝ) 2 φ) (hc : Continuous c) (hnonneg : ∀ x, 0 ≤ φ x)
     (hΔ : ∀ x, laplaceBeltrami I φ x ≤ c x * φ x) {G : M → F} (hG : ContMDiff I 𝓘(ℝ, F) 2 G)
@@ -218,8 +226,8 @@ private theorem pos_of_le_norm_sub_of_norm_sub_lt [I.Boundaryless] {φ c : M →
       simp only [s, hxR', sub_self, mul_zero]
       exact hnonneg x
 
-/-- **Positivity spreads over a neighbourhood.** Every point has a neighbourhood `U` on which `φ`
-is positive as soon as it is positive at one point of `U`. -/
+/-- *Positivity spreads over a neighbourhood.* Every point has a neighbourhood $`U` on which
+{lean}`φ` is positive as soon as it is positive at one point of $`U`. -/
 private theorem exists_mem_nhds_forall_pos [I.Boundaryless] [T2Space M] {φ c : M → ℝ}
     (hφ : ContMDiff I 𝓘(ℝ) 2 φ) (hc : Continuous c) (hnonneg : ∀ x, 0 ≤ φ x)
     (hΔ : ∀ x, laplaceBeltrami I φ x ≤ c x * φ x) (p : M) :
@@ -250,10 +258,10 @@ private theorem exists_mem_nhds_forall_pos [I.Boundaryless] [T2Space M] {φ c : 
     (half_pos hr') (half_pos hpos) hball (fun x hx hxr ↦ (hinner x hx (by linarith)).le)
     (by linarith) hzy
 
-/-- **The strong maximum principle for nonnegative supersolutions.** On a preconnected
-boundaryless Riemannian manifold, let `c` be continuous and let `φ ≥ 0` be a `C²` function with
-`Δφ ≤ c φ`, where `Δ = div grad`. If `φ` is positive at one point, then it is positive
-everywhere. -/
+/-- *The strong maximum principle for nonnegative supersolutions.* On a preconnected boundaryless
+Riemannian manifold, let {lean}`c` be continuous and let $`\varphi \ge 0` be a $`C^2` function with
+$`\Delta \varphi \le c \varphi`, where $`\Delta = \operatorname{div} \operatorname{grad}`. If
+{lean}`φ` is positive at one point, then it is positive everywhere. -/
 theorem pos_of_laplaceBeltrami_le_mul [I.Boundaryless] [T2Space M] [PreconnectedSpace M]
     {φ c : M → ℝ} (hφ : ContMDiff I 𝓘(ℝ) 2 φ) (hc : Continuous c) (hnonneg : ∀ x, 0 ≤ φ x)
     (hΔ : ∀ x, laplaceBeltrami I φ x ≤ c x * φ x) {p : M} (hp : 0 < φ p) (x : M) : 0 < φ x := by

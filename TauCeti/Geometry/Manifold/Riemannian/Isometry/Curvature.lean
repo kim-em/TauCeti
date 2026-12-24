@@ -12,60 +12,75 @@ public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvatu
 public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.LeviCivita.Regularity
 import TauCeti.Analysis.Normed.Operator.LinearIsometry
 import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Regularity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Curvature under Riemannian isometries
 
-A local Riemannian isometry `f : M → N`, and in particular a smooth Riemannian isometry, carries
-the Riemann curvature tensor of `M` to that of `N`:
+A local Riemannian isometry $`f : M \to N`, and in particular a smooth Riemannian isometry, carries
+the Riemann curvature tensor of $`M` to that of $`N`:
 
-`df_x (R(u, v) w) = R(df_x u, df_x v) (df_x w)`
+$`df_x (R(u, v) w) = R(df_x u, df_x v) (df_x w)`
 
-for all tangent vectors `u, v, w` at `x`. Consequently it preserves every curvature quantity built
+for all tangent vectors $`u, v, w` at $`x`. Consequently it preserves every curvature quantity built
 from the curvature tensor and the metric: the sectional curvature of each tangent two-plane, the
-Ricci tensor and the scalar curvature. Since `f` need not be injective or surjective, this applies
+Ricci tensor and the scalar curvature. Since $`f` need not be injective or surjective, this applies
 to the inclusion of an open submanifold with the restricted metric, so these curvatures are local
 invariants of the metric.
 
-These invariants are what constrain an isometry of a homogeneous space that is not a space form.
-For example, on `S² × ℝ` the tangent planes of the sphere factor are exactly the planes of
-sectional curvature `1`, and the line field tangent to the `ℝ` factor is the kernel of the Ricci
-tensor, so the differential of an isometry preserves the product splitting of each tangent space.
-Combined with the determination of isometries by their first-order data, this is the input for
-identifying the full isometry groups of such model spaces.
+These invariants are what constrain an isometry of a homogeneous space that is not a space form. For
+example, on $`S^2 \times \mathbb{R}` the tangent planes of the sphere factor are exactly the planes
+of sectional curvature $`1`, and the line field tangent to the $`\mathbb{R}` factor is the kernel of
+the Ricci tensor, so the differential of an isometry preserves the product splitting of each tangent
+space. Combined with the determination of isometries by their first-order data, this is the input
+for identifying the full isometry groups of such model spaces.
 
 The curvature identity follows from the naturality of the Levi-Civita connection
-(`TauCeti.IsLocalRiemannianIsometry.mfderiv_leviCivitaConnection_mpullback`) and of the Lie
-bracket (`VectorField.mpullback_mlieBracket`): pulling back three smooth vector fields along `f`
-pulls back each of the three terms in `R(X, Y) Z = ∇_X ∇_Y Z - ∇_Y ∇_X Z - ∇_[X, Y] Z`.
+({name}`TauCeti.IsLocalRiemannianIsometry.mfderiv_leviCivitaConnection_mpullback`) and of the Lie
+bracket ({name}`VectorField.mpullback_mlieBracket`): pulling back three smooth vector fields along
+$`f` pulls back each of the three terms in
+$`R(X, Y) Z = \nabla_X \nabla_Y Z - \nabla_Y \nabla_X Z - \nabla_{[X, Y]} Z`.
 
 ## Main results
 
-In the namespace `TauCeti.IsLocalRiemannianIsometry`:
+In the namespace {name}`TauCeti.IsLocalRiemannianIsometry`:
 
-* `mfderiv_curvatureOperator_mpullback`: the curvature operator of pulled-back smooth vector fields
-  is the pullback of the curvature operator; `curvatureOperator_mpullback` is its vector-field
-  form.
-* `mfderiv_curvatureTensor`: **naturality of the Riemann curvature tensor**, and
-  `curvatureTensor_eq_zero_iff`: vanishing of the curvature tensor is preserved and reflected.
-  Surjective local isometries preserve and reflect the constant-curvature equation by
-  `isConstantCurvatureTensor_iff_of_surjective`.
-* `inner_curvatureTensor_mfderiv` and `sectionalCurvature_mfderiv`: preservation of the curvature
-  tensor paired with the metric, and of sectional curvature.
-* `ricciTensor_mfderiv` and `scalarCurvature_map`: preservation of the Ricci tensor and of the
-  scalar curvature.
-* `riemannCurvatureNorm_map`: preservation of the full curvature norm.
+* {forward (full := TauCeti.IsLocalRiemannianIsometry.mfderiv_curvatureOperator_mpullback)}`mfderiv_curvatureOperator_mpullback`:
+  the curvature operator of pulled-back smooth vector fields is the pullback of the curvature
+  operator;
+  {forward (full := TauCeti.IsLocalRiemannianIsometry.curvatureOperator_mpullback)}`curvatureOperator_mpullback`
+  is its vector-field form.
+* {forward (full := TauCeti.IsLocalRiemannianIsometry.mfderiv_curvatureTensor)}`mfderiv_curvatureTensor`:
+  *naturality of the Riemann curvature tensor*, and
+  {forward (full := TauCeti.IsLocalRiemannianIsometry.curvatureTensor_eq_zero_iff)}`curvatureTensor_eq_zero_iff`:
+  vanishing of the curvature tensor is preserved and reflected. Surjective local isometries preserve
+  and reflect the constant-curvature equation by
+  {forward (full := TauCeti.IsLocalRiemannianIsometry.isConstantCurvatureTensor_iff_of_surjective)}`isConstantCurvatureTensor_iff_of_surjective`.
+* {forward (full := TauCeti.IsLocalRiemannianIsometry.inner_curvatureTensor_mfderiv)}`inner_curvatureTensor_mfderiv`
+  and
+  {forward (full := TauCeti.IsLocalRiemannianIsometry.sectionalCurvature_mfderiv)}`sectionalCurvature_mfderiv`:
+  preservation of the curvature tensor paired with the metric, and of sectional curvature.
+* {forward (full := TauCeti.IsLocalRiemannianIsometry.ricciTensor_mfderiv)}`ricciTensor_mfderiv` and
+  {forward (full := TauCeti.IsLocalRiemannianIsometry.scalarCurvature_map)}`scalarCurvature_map`:
+  preservation of the Ricci tensor and of the scalar curvature.
+* {forward (full := TauCeti.IsLocalRiemannianIsometry.riemannCurvatureNorm_map)}`riemannCurvatureNorm_map`:
+  preservation of the full curvature norm.
 
-These apply to a Riemannian isometry `Φ`, which is a local Riemannian isometry
-(`Φ.isLocalRiemannianIsometry`). In the namespace `TauCeti.RiemannianIsometry`,
-`hasSectionalCurvatureAt_map_iff` and `hasConstantSectionalCurvature_iff` use surjectivity:
-isometries preserve pointwise and constant sectional curvature.
+These apply to a Riemannian isometry $`\Phi`, which is a local Riemannian isometry
+({name (full := TauCeti.RiemannianIsometry.isLocalRiemannianIsometry)}`RiemannianIsometry.isLocalRiemannianIsometry`).
+In the namespace {name}`TauCeti.RiemannianIsometry`,
+{forward (full := TauCeti.RiemannianIsometry.hasSectionalCurvatureAt_map_iff)}`hasSectionalCurvatureAt_map_iff`
+and
+{forward (full := TauCeti.RiemannianIsometry.hasConstantSectionalCurvature_iff)}`hasConstantSectionalCurvature_iff`
+use surjectivity: isometries preserve pointwise and constant sectional curvature.
 
 ## References
 
-* J. M. Lee, *Introduction to Riemannian Manifolds*, 2nd ed., GTM 176, 2018, Proposition 7.6
+* J. M. Lee, _Introduction to Riemannian Manifolds_, 2nd ed., GTM 176, 2018, Proposition 7.6
   (naturality of the curvature tensor).
-* M. P. do Carmo, *Riemannian Geometry*, Birkhäuser, 1992, Ch. 4, §3.
+* M. P. do Carmo, _Riemannian Geometry_, Birkhäuser, 1992, Ch. 4, §3.
 -/
 
 public section
@@ -92,10 +107,10 @@ namespace IsLocalRiemannianIsometry
 
 variable {f : M → N}
 
-/-- **Naturality of the curvature operator under local Riemannian isometries.** For smooth
-vector fields `X`, `Y`, `Z` on `N`, the curvature operator of `M` applied to their pullbacks along
-`f` is the pullback of the curvature operator of `N`:
-`df_x (R(f^* X, f^* Y) (f^* Z) x) = R(X, Y) Z (f x)`. -/
+/-- *Naturality of the curvature operator under local Riemannian isometries.* For smooth vector
+fields {lean}`X`, {lean}`Y`, {lean}`Z` on {lean}`N`, the curvature operator of {lean}`M` applied to
+their pullbacks along {lean}`f` is the pullback of the curvature operator of {lean}`N`:
+$`df_x(R(f^* X, f^* Y)(f^* Z)(x)) = R(X, Y) Z (f(x))`. -/
 theorem mfderiv_curvatureOperator_mpullback (hf : IsLocalRiemannianIsometry I J f)
     {X Y Z : Π y : N, TangentSpace J y} (hX : CMDiff ∞ (T% X)) (hY : CMDiff ∞ (T% Y))
     (hZ : CMDiff ∞ (T% Z)) (x : M) :
@@ -129,7 +144,7 @@ theorem mfderiv_curvatureOperator_mpullback (hf : IsLocalRiemannianIsometry I J 
     hf.mfderiv_apply_mpullback, hf.mfderiv_apply_mpullback, hf.mfderiv_apply_mpullback]
 
 /-- The vector-field form of the naturality of the curvature operator: for smooth vector fields
-`X`, `Y`, `Z` on `N`, `R(f^* X, f^* Y) (f^* Z) = f^* (R(X, Y) Z)`. -/
+{lean}`X`, {lean}`Y`, {lean}`Z` on {lean}`N`, $`R(f^* X, f^* Y)(f^* Z) = f^*(R(X, Y) Z)`. -/
 theorem curvatureOperator_mpullback (hf : IsLocalRiemannianIsometry I J f)
     {X Y Z : Π y : N, TangentSpace J y} (hX : CMDiff ∞ (T% X)) (hY : CMDiff ∞ (T% Y))
     (hZ : CMDiff ∞ (T% Z)) :
@@ -141,8 +156,8 @@ theorem curvatureOperator_mpullback (hf : IsLocalRiemannianIsometry I J f)
 
 variable [T2Space M] [T2Space N]
 
-/-- **Naturality of the Riemann curvature tensor under local Riemannian isometries:**
-`df_x (R(u, v) w) = R(df_x u, df_x v) (df_x w)`. -/
+/-- *Naturality of the Riemann curvature tensor under local Riemannian isometries:*
+$`df_x (R(u, v) w) = R(df_x u, df_x v) (df_x w)`. -/
 @[simp]
 theorem mfderiv_curvatureTensor (hf : IsLocalRiemannianIsometry I J f) (x : M)
     (u v w : TangentSpace I x) :
@@ -207,7 +222,7 @@ theorem isConstantCurvatureTensor_iff_of_surjective (hf : IsLocalRiemannianIsome
     exact (hpoint x w u v).2 (h x w u v)
 
 /-- A local Riemannian isometry preserves the curvature tensor paired with the metric:
-`⟪R(df_x u, df_x v) (df_x w), df_x z⟫ = ⟪R(u, v) w, z⟫`. -/
+$`\langle R(df_x(u), df_x(v))(df_x(w)), df_x(z) \rangle = \langle R(u, v) w, z \rangle`. -/
 @[simp]
 theorem inner_curvatureTensor_mfderiv (hf : IsLocalRiemannianIsometry I J f) (x : M)
     (u v w z : TangentSpace I x) :
@@ -216,8 +231,8 @@ theorem inner_curvatureTensor_mfderiv (hf : IsLocalRiemannianIsometry I J f) (x 
       inner ℝ ((leviCivitaConnection I M).curvatureTensor x u v w) z := by
   rw [← hf.mfderiv_curvatureTensor, hf.inner_mfderiv]
 
-/-- A local Riemannian isometry preserves sectional curvature: the plane spanned by `df_x u` and
-`df_x v` has the same sectional curvature as the plane spanned by `u` and `v`. -/
+/-- A local Riemannian isometry preserves sectional curvature: the plane spanned by $`df_x u` and
+$`df_x v` has the same sectional curvature as the plane spanned by {lean}`u` and {lean}`v`. -/
 theorem sectionalCurvature_mfderiv (hf : IsLocalRiemannianIsometry I J f) (x : M)
     (u v : TangentSpace I x) :
     (leviCivitaConnection J N).sectionalCurvature (isMetricCompatible_leviCivitaConnection J)
@@ -229,7 +244,7 @@ theorem sectionalCurvature_mfderiv (hf : IsLocalRiemannianIsometry I J f) (x : M
     hf.inner_mfderiv, hf.inner_mfderiv]
 
 /-- A local Riemannian isometry preserves the Ricci tensor:
-`Ric(df_x u, df_x v) = Ric(u, v)`. -/
+$`\operatorname{Ric}(df_x(u), df_x(v)) = \operatorname{Ric}(u, v)`. -/
 theorem ricciTensor_mfderiv (hf : IsLocalRiemannianIsometry I J f) (x : M)
     (u v : TangentSpace I x) :
     (leviCivitaConnection J N).ricciTensor (f x) (mfderiv I J f x u) (mfderiv I J f x v) =
@@ -266,8 +281,9 @@ namespace RiemannianIsometry
 
 variable [T2Space M] [T2Space N]
 
-/-- A Riemannian isometry `Φ` preserves pointwise sectional curvature: `N` has sectional
-curvature `k` at `Φ x` exactly when `M` has sectional curvature `k` at `x`. -/
+/-- A Riemannian isometry {lean}`Φ` preserves pointwise sectional curvature: {lean}`N` has sectional
+curvature {lean}`k` at {lean}`Φ x` exactly when {lean}`M` has sectional curvature {lean}`k` at
+{lean}`x`. -/
 @[simp]
 theorem hasSectionalCurvatureAt_map_iff (Φ : RiemannianIsometry I J M N) (x : M) (k : ℝ) :
     (leviCivitaConnection J N).HasSectionalCurvatureAt

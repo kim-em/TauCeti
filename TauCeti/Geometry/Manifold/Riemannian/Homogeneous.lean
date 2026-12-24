@@ -9,6 +9,8 @@ public import TauCeti.Geometry.Manifold.Riemannian.Isometry.Action
 public import TauCeti.Geometry.Manifold.Riemannian.Isometry.Distance
 public import TauCeti.Topology.MetricSpace.Homogeneous
 
+set_option doc.verso true
+
 /-!
 # Completeness of homogeneous Riemannian manifolds
 
@@ -24,8 +26,8 @@ distance and does not require a boundaryless model.
 
 ## References
 
-* W. Thurston, *Three-Dimensional Geometry and Topology*, Vol. 1, Proposition 3.4.15.
-* P. Scott, *The geometries of 3-manifolds*, Bull. London Math. Soc. 15 (1983), Sections 4–5.
+* W. Thurston, _Three-Dimensional Geometry and Topology_, Vol. 1, Proposition 3.4.15.
+* P. Scott, _The geometries of 3-manifolds_, Bull. London Math. Soc. 15 (1983), Sections 4–5.
 -/
 
 public section

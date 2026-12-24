@@ -11,52 +11,57 @@ public import TauCeti.Geometry.Manifold.Instances.Sphere.IntUnitsAction
 public import TauCeti.Geometry.Manifold.Riemannian.Isometry.Action
 public import TauCeti.Geometry.Manifold.Riemannian.Isometry.Local
 public import TauCeti.Geometry.Manifold.Riemannian.Sphere.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Riemannian isometries of the round sphere
 
-A linear isometry `e : E ≃ₗᵢ[ℝ] F` restricts to a diffeomorphism between the unit spheres, and
-since the round metric is induced by the inclusion into the ambient space, whose differential `e`
-intertwines, this restriction is a Riemannian isometry for the round metrics. For `F = E` this gives
-an injective homomorphism from the linear isometry group `O(E)` to the isometry group of the round
-sphere.
+A linear isometry $`e` from $`E` to $`F` restricts to a diffeomorphism between the unit spheres, and
+since the round metric is induced by the inclusion into the ambient space, whose differential $`e`
+intertwines, this restriction is a Riemannian isometry for the round metrics. For $`F = E` this
+gives an injective homomorphism from the linear isometry group $`O(E)` to the isometry group of the
+round sphere.
 
 The linear isometries already act transitively on the unit sphere
-(`LinearIsometryEquiv.isPretransitive_unitSphere`), so the round sphere is a homogeneous Riemannian
-manifold. With `E = EuclideanSpace ℝ (Fin 4)` this is the spherical model geometry
-`(S³, Isom(S³))`, one of Thurston's eight three-dimensional geometries.
+({name}`LinearIsometryEquiv.isPretransitive_unitSphere`), so the round sphere is a homogeneous
+Riemannian manifold. With {forward_lean}`E = EuclideanSpace ℝ (Fin 4)` this is the spherical model
+geometry $`(S^3, \operatorname{Isom}(S^3))`, one of Thurston's eight three-dimensional geometries.
 
 ## Main definitions
 
-* `LinearIsometryEquiv.unitSphereRiemannianIsometry`: the restriction of a linear isometry to the
-  unit spheres, as a Riemannian isometry for the round metrics.
-* `LinearIsometryEquiv.unitSphereIsomHom`: the injective homomorphism `O(E) →* Isom(S(E))`.
+* {forward}`LinearIsometryEquiv.unitSphereRiemannianIsometry`: the restriction of a linear isometry
+  to the unit spheres, as a Riemannian isometry for the round metrics.
+* {forward}`LinearIsometryEquiv.unitSphereIsomHom`: the injective homomorphism from $`O(E)` to
+  $`\operatorname{Isom}(S(E))`.
 
 ## Main statements
 
-* `LinearIsometryEquiv.isLocalRiemannianIsometry_unitSphereEquiv`: the restriction is a local
-  Riemannian isometry, the form taken by the gradient-flow symmetry arguments.
-* `LinearIsometryEquiv.mvfderiv_coe_sphere_unitSphereEquiv`: the differential of the restriction
-  to the spheres, read in the ambient space, is the linear isometry itself. Use
-  `LinearIsometryEquiv.coe_unitSphereRiemannianIsometry` to apply it to the Riemannian isometry.
-* `LinearIsometryEquiv.unitSphereIsomHom_injective`: the homomorphism `O(E) →* Isom(S(E))` is
-  injective.
-* `TauCeti.Sphere.inner_mfderiv_intUnits_smul`: the integer units act by the identity and
+* {forward}`LinearIsometryEquiv.isLocalRiemannianIsometry_unitSphereEquiv`: the restriction is a
+  local Riemannian isometry, the form taken by the gradient-flow symmetry arguments.
+* {name}`LinearIsometryEquiv.mvfderiv_coe_sphere_unitSphereEquiv`: the differential of the
+  restriction to the spheres, read in the ambient space, is the linear isometry itself. Use
+  {forward}`LinearIsometryEquiv.coe_unitSphereRiemannianIsometry` to apply it to the Riemannian
+  isometry.
+* {forward}`LinearIsometryEquiv.unitSphereIsomHom_injective`: the homomorphism from $`O(E)` to
+  $`\operatorname{Isom}(S(E))` is injective.
+* {forward}`TauCeti.Sphere.inner_mfderiv_intUnits_smul`: the integer units act by the identity and
   antipodal maps, preserving the round tangent inner product.
-* `TauCeti.isPretransitive_isom_sphere`: the isometry group of the round sphere acts transitively
-  on it.
-* `TauCeti.exists_linearIsometryEquiv_unitSphereEquiv_apply_eq_self_and_mfderiv_eq`: equal-norm
-  tangent vectors at the same point are related by the differential of a sphere restriction fixing
-  that point.
+* {forward}`TauCeti.isPretransitive_isom_sphere`: the isometry group of the round sphere acts
+  transitively on it.
+* {forward}`TauCeti.exists_linearIsometryEquiv_unitSphereEquiv_apply_eq_self_and_mfderiv_eq`:
+  equal-norm tangent vectors at the same point are related by the differential of a sphere
+  restriction fixing that point.
 
 The tangent-vector transitivity of the point stabilizer is adapted from Giada Franz's local
 formalization.
 
 ## References
 
-* J. M. Lee, *Introduction to Riemannian Manifolds*, 2nd ed., Springer GTM 176 (2018), Chapters 2
-  and 3 (the round sphere as a homogeneous Riemannian manifold, with isometries from `O(n + 1)`).
-* W. P. Thurston, *Three-Dimensional Geometry and Topology, Vol. 1*, Princeton (1997), §3.8
+* J. M. Lee, _Introduction to Riemannian Manifolds_, 2nd ed., Springer GTM 176 (2018), Chapters 2
+  and 3 (the round sphere as a homogeneous Riemannian manifold, with isometries from $`O(n + 1)`).
+* W. P. Thurston, _Three-Dimensional Geometry and Topology, Vol. 1_, Princeton (1997), §3.8
   (the eight model geometries).
 -/
 
@@ -85,7 +90,8 @@ def unitSphereRiemannianIsometry (e : E ≃ₗᵢ[ℝ] F) :
     exact (congrArg₂ (inner ℝ) (mvfderiv_coe_sphere_unitSphereEquiv (k := k) e x v)
       (mvfderiv_coe_sphere_unitSphereEquiv (k := k) e x w)).trans (e.inner_map_map _ _)
 
-/-- The underlying diffeomorphism is the restriction `unitSphereDiffeomorph e ∞`. -/
+/-- The underlying diffeomorphism is the restriction
+$`\operatorname{unitSphereDiffeomorph}(e, \infty)`. -/
 @[simp]
 theorem unitSphereRiemannianIsometry_toDiffeomorph (e : E ≃ₗᵢ[ℝ] F) :
     (unitSphereRiemannianIsometry (n := n) (k := k) e).toDiffeomorph =
@@ -98,9 +104,9 @@ theorem coe_unitSphereRiemannianIsometry_apply (e : E ≃ₗᵢ[ℝ] F) (x : sph
     ((unitSphereRiemannianIsometry (n := n) (k := k) e x : sphere (0 : F) 1) : F) = e x :=
   coe_unitSphereDiffeomorph_apply e x
 
-/-- The isometry induced by `e` has the underlying function `unitSphereEquiv e`. This is not a
-simp lemma: the simp normal form of `unitSphereRiemannianIsometry e x` for `F = E` is `e • x`
-(`unitSphereRiemannianIsometry_apply`). -/
+/-- The isometry induced by {lean}`e` has the underlying function {lean}`unitSphereEquiv e`. This is
+not a simp lemma: the simp normal form of {name}`unitSphereRiemannianIsometry` applied to $`e` and
+$`x` for $`F = E` is $`e \cdot x` ({forward}`unitSphereRiemannianIsometry_apply`). -/
 theorem coe_unitSphereRiemannianIsometry (e : E ≃ₗᵢ[ℝ] F) :
     ⇑(unitSphereRiemannianIsometry (n := n) (k := k) e) = unitSphereEquiv e :=
   funext fun x ↦ Subtype.ext (by simp)
@@ -112,13 +118,13 @@ theorem isLocalRiemannianIsometry_unitSphereEquiv (e : E ≃ₗᵢ[ℝ] F) :
   rw [← coe_unitSphereRiemannianIsometry (n := n) (k := k)]
   exact TauCeti.RiemannianIsometry.isLocalRiemannianIsometry _
 
-/-- For `F = E`, the isometry induced by `e` acts on the sphere as `e` does. -/
+/-- For $`F = E`, the isometry induced by {lean}`e` acts on the sphere as {lean}`e` does. -/
 @[simp]
 theorem unitSphereRiemannianIsometry_apply (e : E ≃ₗᵢ[ℝ] E) (x : sphere (0 : E) 1) :
     unitSphereRiemannianIsometry (n := n) (k := n) e x = e • x :=
   Subtype.ext (by simp)
 
-/-- The inverse of the isometry induced by `e` is the isometry induced by `e.symm`. -/
+/-- The inverse of the isometry induced by {lean}`e` is the isometry induced by {lean}`e.symm`. -/
 @[simp]
 theorem unitSphereRiemannianIsometry_symm (e : E ≃ₗᵢ[ℝ] F) :
     (unitSphereRiemannianIsometry (n := n) (k := k) e).symm =
@@ -128,8 +134,8 @@ theorem unitSphereRiemannianIsometry_symm (e : E ≃ₗᵢ[ℝ] F) :
       unitSphereDiffeomorph_symm, coe_unitSphereDiffeomorph_apply,
       coe_unitSphereRiemannianIsometry_apply]
 
-/-- The composite of the isometries induced by `e` and `e'` is the isometry induced by
-`e.trans e'`. -/
+/-- The composite of the isometries induced by {lean}`e` and {lean}`e'` is the isometry induced by
+{lean}`e.trans e'`. -/
 @[simp]
 theorem unitSphereRiemannianIsometry_trans {G : Type*} [NormedAddCommGroup G]
     [InnerProductSpace ℝ G] {l : ℕ} [Fact (finrank ℝ G = l + 1)] (e : E ≃ₗᵢ[ℝ] F)
@@ -151,14 +157,15 @@ theorem unitSphereRiemannianIsometry_injective :
   ext x
   exact LinearMap.congr_fun hlin x
 
-/-- The homomorphism from the linear isometry group `O(E)` to the isometry group of the round unit
-sphere of `E`, restricting a linear isometry to the sphere. -/
+/-- The homomorphism from the linear isometry group $`O(E)` to the isometry group of the round unit
+sphere of {lean}`E`, restricting a linear isometry to the sphere. -/
 def unitSphereIsomHom : (E ≃ₗᵢ[ℝ] E) →* TauCeti.Isom (𝓡 n) (sphere (0 : E) 1) where
   toFun := unitSphereRiemannianIsometry
   map_one' := TauCeti.RiemannianIsometry.ext fun x ↦ Subtype.ext (by simp)
   map_mul' _ _ := TauCeti.RiemannianIsometry.ext fun x ↦ Subtype.ext (by simp)
 
-/-- The homomorphism `O(E) →* Isom(S(E))` sends `e` to its restriction to the sphere. -/
+/-- The homomorphism from $`O(E)` to $`\operatorname{Isom}(S(E))` sends {lean}`e` to its restriction
+to the sphere. -/
 @[simp]
 theorem unitSphereIsomHom_apply (e : E ≃ₗᵢ[ℝ] E) :
     unitSphereIsomHom (n := n) e = unitSphereRiemannianIsometry e :=
@@ -170,15 +177,15 @@ theorem unitSphereIsomHom_smul (e : E ≃ₗᵢ[ℝ] E) (x : sphere (0 : E) 1) :
     unitSphereIsomHom (n := n) e • x = e • x :=
   Subtype.ext (by simp)
 
-/-- Forgetting the metric, the restriction of linear isometries to the round sphere is the
-inclusion `O(E) →* Diff(S(E))` of `LinearIsometryEquiv.unitSphereDiffHom`. -/
+/-- Forgetting the metric, the restriction of linear isometries to the round sphere is the inclusion
+from $`O(E)` to $`\operatorname{Diff}(S(E))` of {name}`LinearIsometryEquiv.unitSphereDiffHom`. -/
 theorem toDiff_comp_unitSphereIsomHom :
     TauCeti.RiemannianIsometry.toDiff.comp (unitSphereIsomHom (E := E) (n := n)) =
       unitSphereDiffHom ∞ :=
   MonoidHom.ext fun e ↦ by simp
 
-/-- The homomorphism `O(E) →* Isom(S(E))` is injective: a linear isometry is determined by its
-values on the unit sphere. -/
+/-- The homomorphism from $`O(E)` to $`\operatorname{Isom}(S(E))` is injective: a linear isometry is
+determined by its values on the unit sphere. -/
 theorem unitSphereIsomHom_injective :
     Function.Injective (unitSphereIsomHom (E := E) (n := n)) := by
   intro e e' h
@@ -214,7 +221,7 @@ theorem Sphere.inner_mfderiv_intUnits_smul (a : ℤˣ) (x : sphere (0 : E) 1)
     exact (congrArg pullbackInner hF).trans (F.inner_mfderiv x u v)
 
 /-- The round sphere is a homogeneous Riemannian manifold: its isometry group acts transitively,
-since already the linear isometries of `E` do. -/
+since already the linear isometries of {lean}`E` do. -/
 instance isPretransitive_isom_sphere :
     MulAction.IsPretransitive (Isom (𝓡 n) (sphere (0 : E) 1)) (sphere (0 : E) 1) :=
   .of_smul_eq LinearIsometryEquiv.unitSphereIsomHom fun {e x} ↦ e.unitSphereIsomHom_smul x

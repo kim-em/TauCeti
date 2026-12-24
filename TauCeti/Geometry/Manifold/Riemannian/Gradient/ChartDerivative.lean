@@ -11,51 +11,58 @@ public import TauCeti.Geometry.Manifold.Riemannian.Gradient.Basic
 public import TauCeti.Geometry.Manifold.VectorField.Chart.Derivative
 import TauCeti.Geometry.Manifold.VectorBundle.Section.Linearization.Inner
 import TauCeti.Geometry.Manifold.VectorField.Chart.Linearization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The chart derivative of a gradient at a critical point
 
-Let `f` be a function on a boundaryless manifold `M` with a continuous Riemannian metric `g`, and
-let `x` be a critical point of `f` at which `f` is `C²` and its gradient is differentiable, as
-holds for a `C²` function and a `C¹` metric (`TauCeti.Manifold.contMDiffAt_mgradient`). The
-gradient `grad f` vanishes at `x`, so its chart derivative
-`D = TauCeti.vectorFieldChartDerivative I (grad f) x` is the derivative of a vector field at a
-zero. When `D` is invertible, the zero is nondegenerate and the sign of the determinant of `D` is
-its local index in the Poincaré–Hopf theorem; at a degenerate zero the determinant vanishes and
-does not determine the index (for `f t = t ^ 4` on `ℝ`, `D = 0` at `0` while the index is `1`).
-This file identifies `D` with the critical Hessian raised by the metric at `x`:
-`g_x (w, D v) = Hess f x (v, w)` (`TauCeti.inner_vectorFieldChartDerivative_mgradient`).
-Consequently `D` is `g_x`-symmetric (`TauCeti.inner_vectorFieldChartDerivative_mgradient_comm`),
-it is invertible exactly at a nondegenerate critical point, and there the sign of its determinant
-is `(-1)` to the Morse index of `f` at `x`
-(`TauCeti.sign_det_vectorFieldChartDerivative_mgradient`). In particular, at a nondegenerate
-critical point the index of the zero of the gradient field does not depend on the metric.
+Let $`f` be a function on a boundaryless manifold $`M` with a continuous Riemannian metric $`g`, and
+let $`x` be a critical point of $`f` at which $`f` is $`C^2` and its gradient is differentiable, as
+holds for a $`C^2` function and a $`C^1` metric ({name}`TauCeti.Manifold.contMDiffAt_mgradient`).
+The gradient $`\operatorname{grad}(f)` vanishes at $`x`, so its chart derivative $`D` =
+{name}`TauCeti.vectorFieldChartDerivative` applied to $`I`, $`\operatorname{grad}(f)` and $`x` is
+the derivative of a vector field at a zero. When $`D` is invertible, the zero is nondegenerate and
+the sign of the determinant of $`D` is its local index in the Poincaré–Hopf theorem; at a degenerate
+zero the determinant vanishes and does not determine the index (for $`f t = t^4` on $`\mathbb{R}`,
+$`D = 0` at $`0` while the index is $`1`). This file identifies $`D` with the critical Hessian
+raised by the metric at $`x`: $`g_x(w, D v) = \operatorname{Hess}(f)(x)(v, w)`
+({forward}`TauCeti.inner_vectorFieldChartDerivative_mgradient`). Consequently $`D` is
+$`g_x`-symmetric ({forward}`TauCeti.inner_vectorFieldChartDerivative_mgradient_comm`), it is
+invertible exactly at a nondegenerate critical point, and there the sign of its determinant is
+$`(-1)` to the Morse index of $`f` at $`x`
+({forward}`TauCeti.sign_det_vectorFieldChartDerivative_mgradient`). In particular, at a
+nondegenerate critical point the index of the zero of the gradient field does not depend on the
+metric.
 
 The identification rests on the product rule at a zero
-`MDifferentiableAt.mvfderiv_inner_bundle_apply_of_eq_zero`, in which the linearization of the
-vector field `grad f` is its chart derivative
-(`TauCeti.sectionLinearization_apply_eq_vectorFieldChartDerivative`): applied to `σ = grad f` and
-a field `τ` with `τ x = w`, the function `g(grad f, τ) = df(τ)` has derivative `g_x (w, D ·)`,
-while by definition of the critical Hessian it has derivative `Hess f x (·, w)` at the critical
-point `x`.
+{name}`MDifferentiableAt.mvfderiv_inner_bundle_apply_of_eq_zero`, in which the linearization of the
+vector field $`\operatorname{grad}(f)` is its chart derivative
+({name}`TauCeti.sectionLinearization_apply_eq_vectorFieldChartDerivative`): applied to
+$`\sigma = \operatorname{grad}(f)` and a field $`\tau` with $`\tau x = w`, the function
+$`g(\operatorname{grad}(f), \tau) = df(\tau)` has derivative $`g_x (w, D \cdot)`, while by
+definition of the critical Hessian it has derivative $`\operatorname{Hess}(f)(x)(\cdot, w)` at the
+critical point $`x`.
 
 ## Main results
 
-* `TauCeti.inner_vectorFieldChartDerivative_mgradient`: at a critical point, the chart derivative
-  of the gradient is the critical Hessian raised by the metric.
-* `TauCeti.inner_vectorFieldChartDerivative_mgradient_comm`: it is symmetric for the metric.
-* `TauCeti.vectorFieldChartDerivative_mgradient_apply_eq_zero_iff`: its kernel is the kernel of
-  the critical Hessian.
-* `TauCeti.det_vectorFieldChartDerivative_mgradient_ne_zero_iff`: its determinant is nonzero
-  exactly at a nondegenerate critical point.
-* `TauCeti.sign_det_vectorFieldChartDerivative_mgradient`: at a nondegenerate critical point the
-  sign of its determinant is `(-1) ^ manifoldMorseIndex I f x`.
+* {forward}`TauCeti.inner_vectorFieldChartDerivative_mgradient`: at a critical point, the chart
+  derivative of the gradient is the critical Hessian raised by the metric.
+* {forward}`TauCeti.inner_vectorFieldChartDerivative_mgradient_comm`: it is symmetric for the
+  metric.
+* {forward}`TauCeti.vectorFieldChartDerivative_mgradient_apply_eq_zero_iff`: its kernel is the
+  kernel of the critical Hessian.
+* {forward}`TauCeti.det_vectorFieldChartDerivative_mgradient_ne_zero_iff`: its determinant is
+  nonzero exactly at a nondegenerate critical point.
+* {forward}`TauCeti.sign_det_vectorFieldChartDerivative_mgradient`: at a nondegenerate critical
+  point the sign of its determinant is $`(-1)^{\operatorname{manifoldMorseIndex}(I, f, x)}`.
 
 ## References
 
-* J. Milnor, *Topology from the Differentiable Viewpoint*, University Press of Virginia, 1965,
+* J. Milnor, _Topology from the Differentiable Viewpoint_, University Press of Virginia, 1965,
   §6 (the index of a gradient field at a nondegenerate critical point).
-* J. Milnor, *Morse Theory*, Princeton University Press, 1963, §2.
+* J. Milnor, _Morse Theory_, Princeton University Press, 1963, §2.
 -/
 
 public section
@@ -75,10 +82,11 @@ section Gradient
 
 variable [IsManifold I 2 M] {f : M → ℝ} {x : M}
 
-/-- **The chart derivative of the gradient at a critical point is the Hessian.** At a critical
-point `x` of a function `f` which is `C²` at `x`, if the gradient of `f` is differentiable at `x`,
-its chart derivative `D` satisfies `g_x (w, D v) = Hess f x (v, w)`: it is the critical Hessian
-raised by the metric at `x`. -/
+/-- *The chart derivative of the gradient at a critical point is the Hessian.* At a critical point
+{lean}`x` of a function {lean}`f` which is $`C^2` at {lean}`x`, if the gradient of {lean}`f` is
+differentiable at {lean}`x`, its chart derivative $`D` satisfies
+$`g_x(w, D v) = \operatorname{Hess}(f)(x)(v, w)`: it is the critical Hessian raised by the metric at
+{lean}`x`. -/
 theorem inner_vectorFieldChartDerivative_mgradient
     (hgrad : MDifferentiableAt I I.tangent
       (fun y ↦ (Manifold.mgradient I f y : TangentBundle I M)) x)
@@ -99,8 +107,8 @@ theorem inner_vectorFieldChartDerivative_mgradient
   rw [hpair, hprod, sectionLinearization_apply_eq_vectorFieldChartDerivative] at hH
   simpa only [Y, FiberBundle.extend_apply_self] using hH.symm
 
-/-- At a critical point of a `C²` function with differentiable gradient, the chart derivative `D`
-of the gradient is symmetric for the metric at the critical point: `g_x (w, D v) = g_x (v, D w)`. -/
+/-- At a critical point of a $`C^2` function with differentiable gradient, the chart derivative $`D`
+of the gradient is symmetric for the metric at the critical point: $`g_x(w, D v) = g_x(v, D w)`. -/
 theorem inner_vectorFieldChartDerivative_mgradient_comm
     (hgrad : MDifferentiableAt I I.tangent
       (fun y ↦ (Manifold.mgradient I f y : TangentBundle I M)) x)
@@ -110,7 +118,7 @@ theorem inner_vectorFieldChartDerivative_mgradient_comm
   rw [inner_vectorFieldChartDerivative_mgradient hgrad hf hcrit,
     inner_vectorFieldChartDerivative_mgradient hgrad hf hcrit, criticalHessian_apply_swap hf]
 
-/-- At a critical point of a `C²` function with differentiable gradient, a tangent vector is in
+/-- At a critical point of a $`C^2` function with differentiable gradient, a tangent vector is in
 the kernel of the chart derivative of the gradient exactly when it is in the kernel of the critical
 Hessian. -/
 theorem vectorFieldChartDerivative_mgradient_apply_eq_zero_iff
@@ -127,10 +135,10 @@ theorem vectorFieldChartDerivative_mgradient_apply_eq_zero_iff
     rw [h] at h'
     exact (inner_self_eq_zero (𝕜 := ℝ) (E := TangentSpace I x)).mp h'
 
-/-- **The index of a gradient at a nondegenerate critical point.** At a nondegenerate critical
-point `x` of a function whose gradient is differentiable at `x`, the sign of the determinant of the
-chart derivative of the gradient is `(-1)` to the Morse index of the function at `x`. In
-particular it does not depend on the metric. -/
+/-- *The index of a gradient at a nondegenerate critical point.* At a nondegenerate critical point
+{lean}`x` of a function whose gradient is differentiable at {lean}`x`, the sign of the determinant
+of the chart derivative of the gradient is $`(-1)` to the Morse index of the function at {lean}`x`.
+In particular it does not depend on the metric. -/
 theorem sign_det_vectorFieldChartDerivative_mgradient
     (hgrad : MDifferentiableAt I I.tangent
       (fun y ↦ (Manifold.mgradient I f y : TangentBundle I M)) x)
@@ -156,7 +164,7 @@ theorem sign_det_vectorFieldChartDerivative_mgradient
   rw [LinearMap.BilinMap.toQuadraticMap_apply, ContinuousLinearMap.toBilinForm_apply,
     real_inner_comm, hH]
 
-/-- **Nondegeneracy from the chart derivative of the gradient.** At a critical point of a `C²`
+/-- *Nondegeneracy from the chart derivative of the gradient.* At a critical point of a $`C^2`
 function with differentiable gradient, the chart derivative of the gradient has nonzero
 determinant exactly when the critical point is nondegenerate. -/
 theorem det_vectorFieldChartDerivative_mgradient_ne_zero_iff

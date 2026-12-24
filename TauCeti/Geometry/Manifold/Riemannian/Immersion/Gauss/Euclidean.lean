@@ -16,17 +16,20 @@ import TauCeti.Geometry.Manifold.VectorField.LieBracket
 import TauCeti.Geometry.Manifold.VectorField.Constant
 import Mathlib.Tactic.Linarith
 
+set_option doc.verso true
+
 /-!
 # The Gauss curvature equation for Euclidean parametrizations
 
-For a `C³` map `f : E → F` inducing the actual smooth Riemannian metric of its finite-dimensional
-coordinate source, the native Levi-Civita curvature is determined by the existing second
-fundamental form `B = TauCeti.secondFundamentalForm ℝ f x`:
+For a $`C^3` map $`f : E \to F` inducing the actual smooth Riemannian metric of its
+finite-dimensional coordinate source, the native Levi-Civita curvature is determined by the existing
+second fundamental form $`B` $`=` {name}`TauCeti.secondFundamentalForm` applied to $`\mathbb{R}`,
+$`f` and $`x`:
 
-`⟪R(u,v)w,z⟫ = ⟪B(u,z),B(v,w)⟫ - ⟪B(u,w),B(v,z)⟫`.
+$`\langle R(u,v)w, z\rangle = \langle B(u,z), B(v,w)\rangle - \langle B(u,w), B(v,z)\rangle`.
 
 The proof differentiates the native connection Gauss formula and cancels the ambient ordinary
-second derivatives. It also identifies `B` as the difference between ambient and lifted intrinsic
+second derivatives. It also identifies $`B` as the difference between ambient and lifted intrinsic
 derivatives, and gives the sectional-curvature quotient on arbitrary tangent pairs.
 
 The ambient inner-product space may be infinite dimensional and incomplete. The metric identity
@@ -35,7 +38,7 @@ induced-metric extension is asserted here.
 
 ## References
 
-* J. M. Lee, *Introduction to Riemannian Manifolds*, 2nd ed., Springer, 2018, Chapter 8.
+* J. M. Lee, _Introduction to Riemannian Manifolds_, 2nd ed., Springer, 2018, Chapter 8.
 * The formal Gauss-equation development in
   [lean-eval-submissions](https://github.com/frenzymath/lean-eval-submissions) and
   [PoincareConjecture](https://github.com/frenzymath/PoincareConjecture).
@@ -81,7 +84,7 @@ private theorem inner_connection_const {f : E → F} {x : E} (hf : ContDiffAt �
 
 /-- The second fundamental form of an isometric parametrization is its ordinary second
  derivative minus the image of the intrinsic Levi-Civita derivative of constant coordinate
- fields. The source metric needs only `C¹` regularity and the parametrization only `C²` at the
+ fields. The source metric needs only $`C^1` regularity and the parametrization only $`C^2` at the
  evaluation point; the metric identity concerns the actual native source metric globally. -/
 theorem secondFundamentalForm_eq_fderiv_sub_leviCivitaConnection {f : E → F} {x : E}
     (hf : ContDiffAt ℝ 2 f x)
@@ -193,7 +196,7 @@ private theorem inner_connection_iterated {f : E → F} (hf : ContDiff ℝ 3 f)
     fderiv_const_apply, zero_apply, map_zero, zero_add, ContinuousLinearMap.flip_apply] at hm'
   linarith
 
-/-- The Gauss equation for a `C³` isometric parametrization into a real inner-product space.
+/-- The Gauss equation for a $`C^3` isometric parametrization into a real inner-product space.
  The source curvature is the native Levi-Civita tensor and the second fundamental form is the
  normal projection of the ordinary second derivative. The ambient space need not be finite
  dimensional or complete. -/
@@ -247,7 +250,7 @@ theorem inner_curvatureTensor_eq_secondFundamentalForm {f : E → F} (hf : ContD
   linarith [real_inner_comm (fderiv ℝ (fderiv ℝ f) x u z)
     (fderiv ℝ (fderiv ℝ f) x v w), real_inner_comm (G u z x) (G v w x)]
 
-/-- The sectional curvature of a `C³` isometric parametrization is the Gauss numerator divided
+/-- The sectional curvature of a $`C^3` isometric parametrization is the Gauss numerator divided
  by the source Gram determinant. The quotient is total, so the formula also holds on dependent
  pairs, where native sectional curvature is zero. -/
 theorem sectionalCurvature_eq_secondFundamentalForm {f : E → F} (hf : ContDiff ℝ 3 f)

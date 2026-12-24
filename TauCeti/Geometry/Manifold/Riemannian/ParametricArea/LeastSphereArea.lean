@@ -9,15 +9,17 @@ public import Mathlib.Topology.Homotopy.Contractible
 public import TauCeti.Geometry.Manifold.Riemannian.ParametricArea.Manifold
 public import TauCeti.Geometry.Manifold.Riemannian.Sphere.Basic
 
+set_option doc.verso true
+
 /-!
 # Least sphere area
 
 The least sphere area of a Riemannian metric is the infimum of parametric areas
-of `C¹` non-nullhomotopic maps from the unit two-sphere.
+of $`C^1` non-nullhomotopic maps from the unit two-sphere.
 
 ## References
 
-* J. Morgan and G. Tian, *Ricci Flow and the Poincaré Conjecture*, §18.3.
+* J. Morgan and G. Tian, _Ricci Flow and the Poincaré Conjecture_, §18.3.
 * https://github.com/frenzymath/lean-eval-submissions
 * https://github.com/frenzymath/PoincareConjecture
 -/
@@ -34,8 +36,8 @@ variable {F H N : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
   [IsManifold J 1 N] {m : ℕ∞ω}
   (g : ContMDiffRiemannianMetric J m F (TangentSpace J : N → Type _))
 
-/-- The infimum of the areas of all `C¹` non-nullhomotopic maps from the unit two-sphere.
-The value is `⊤` when there are no such maps. -/
+/-- The infimum of the areas of all $`C^1` non-nullhomotopic maps from the unit two-sphere.
+The value is {lean}`(⊤ : ℝ≥0∞)` when there are no such maps. -/
 def leastSphereArea : ℝ≥0∞ :=
   ⨅ f : {f : C(sphere (0 : EuclideanSpace ℝ (Fin 3)) 1, N) //
     ContMDiff (𝓡 2) J 1 f ∧ ¬f.Nullhomotopic},
@@ -47,7 +49,7 @@ theorem leastSphereArea_def :
       ContMDiff (𝓡 2) J 1 f ∧ ¬f.Nullhomotopic},
         (sphereRoundMetric (n := 2)).parametricArea g f.val := (rfl)
 
-/-- A single `C¹` non-nullhomotopic sphere bounds the least sphere area from above. -/
+/-- A single $`C^1` non-nullhomotopic sphere bounds the least sphere area from above. -/
 theorem leastSphereArea_le {f : C(sphere (0 : EuclideanSpace ℝ (Fin 3)) 1, N)}
     (hf : ContMDiff (𝓡 2) J 1 f) (hn : ¬f.Nullhomotopic) :
     g.leastSphereArea ≤ (sphereRoundMetric (n := 2)).parametricArea g f := by

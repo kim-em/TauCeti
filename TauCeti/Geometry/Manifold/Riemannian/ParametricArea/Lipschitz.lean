@@ -14,6 +14,8 @@ import TauCeti.Topology.EMetricSpace.Lipschitz
 import Mathlib.Analysis.Convex.Measure
 import Mathlib.MeasureTheory.Integral.Bochner.Basic
 
+set_option doc.verso true
+
 /-!
 # Area of Lipschitz parametrizations
 
@@ -22,12 +24,12 @@ the multiplicity. This gives invariance under Lipschitz reparametrizations that 
 bijective on their parameter sets. The area and energy of a Lipschitz map on a planar
 carrier are at most the square of its Lipschitz constant times the carrier measure.
 For a locally Lipschitz parametrization on the open unit ball, an outer map differentiable
-on its image with differential norm at most `C` gives a composite area on the closed ball
-of at most `C ^ dim F` times the original area.
+on its image with differential norm at most $`C` gives a composite area on the closed ball
+of at most $`C^{\dim F}` times the original area.
 
 ## References
 
-* J. Morgan and G. Tian, *Ricci Flow and the Poincaré Conjecture*, §18.3.
+* J. Morgan and G. Tian, _Ricci Flow and the Poincaré Conjecture_, §18.3.
 * https://github.com/frenzymath/lean-eval-submissions
 * https://github.com/frenzymath/PoincareConjecture
 -/
@@ -202,9 +204,9 @@ variable {F E E' H H' M N : Type*}
 attribute [local instance] normedAddCommGroupTangentSpaceVectorSpace
   normedSpaceTangentSpaceVectorSpace
 
-/-- For `f` locally Lipschitz on the open unit ball and `g` differentiable on its image with
-differential norm at most `C`, the area of `g ∘ f` on the closed unit ball is at most
-`C ^ dim F` times the area of `f`. -/
+/-- For {lean}`f` locally Lipschitz on the open unit ball and {lean}`g` differentiable on its image
+with differential norm at most {lean}`C`, the area of $`g \circ f` on the closed unit ball is at
+most $`C^{\dim F}` times the area of {lean}`f`. -/
 theorem _root_.LocallyLipschitzOn.parametricAreaOn_postcomp_le_closedBall
     {f : F → M} (hf : LocallyLipschitzOn (ball 0 1) f) {g : M → N} {C : ℝ≥0}
     (hg : ∀ y ∈ f '' ball 0 1, MDifferentiableAt I J g y)

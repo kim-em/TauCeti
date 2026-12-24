@@ -7,51 +7,58 @@ module
 
 public import TauCeti.AlgebraicTopology.Singular.Twisted.CompactApproximation
 public import TauCeti.Geometry.Manifold.Riemannian.Geodesic.FreeLoop.Coherence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The homology of the free loop space with local coefficients from broken geodesics
 
-Let `M` be a Riemannian manifold whose distance is the Riemannian distance, and let `r` be a radius
-such that the tangent ball of radius `r` at every point is a normal domain. The closed broken
-geodesics through the tuples of the distance cuts `𝓛ⁿM` form a cocone `geoⁿ : 𝓛ⁿM → 𝓛M` over
-the sequence of distance cuts (`TauCeti.Manifold.cyclicDistanceCutCocone`), and singular homology
-with constant coefficients turns it into a colimit cocone
-(`TauCeti.Manifold.isColimitMapCoconeSingularHomologyCyclicDistanceCutCocone`). This file proves
-the same with local coefficients: for every local system `L` on the free loop space,
+Let $`M` be a Riemannian manifold whose distance is the Riemannian distance, and let $`r` be a
+radius such that the tangent ball of radius $`r` at every point is a normal domain. The closed
+broken geodesics through the tuples of the distance cuts $`\mathcal{L}^nM` form a cocone
+$`\operatorname{geo}^n : \mathcal{L}^nM \to \mathcal{L}M` over the sequence of distance cuts
+({name}`TauCeti.Manifold.cyclicDistanceCutCocone`), and singular homology with constant coefficients
+turns it into a colimit cocone
+({name}`TauCeti.Manifold.isColimitMapCoconeSingularHomologyCyclicDistanceCutCocone`). This file
+proves the same with local coefficients: for every local system $`L` on the free loop space,
 
-`Hₖ(𝓛M; L) = colimₙ Hₖ(𝓛ⁿM; (geoⁿ)^* L)`
+$`H_k(\mathcal{L}M; L) = \operatorname{colim}_n H_k(\mathcal{L}^nM; (\operatorname{geo}^n)^* L)`
 
-(`TauCeti.Manifold.isColimitWhiskerOverTwistedHomologyCyclicDistanceCutCocone`). The same holds
-over a union `S` of path components of the free loop space, such as the contractible loops `𝓛₀M`,
-for every local system `L` on `S`, with the parts `(geoⁿ)⁻¹(S)` of the distance cuts:
-`Hₖ(S; L) = colimₙ Hₖ((geoⁿ)⁻¹(S); (geoⁿ)^* L)`
-(`TauCeti.Manifold.isColimitWhiskerOverTwistedHomologyRestrictPreimageCyclicDistanceCutCocone`).
-Local systems pulled back from `M` along the evaluation of a loop at its base point, such as the
-orientation system of `M`, are examples, but `L` need not be of this form: its monodromy along a
+({forward}`TauCeti.Manifold.isColimitWhiskerOverTwistedHomologyCyclicDistanceCutCocone`). The same
+holds over a union $`S` of path components of the free loop space, such as the contractible loops
+$`\mathcal{L}_0M`, for every local system $`L` on $`S`, with the parts
+$`(\operatorname{geo}^n)^{-1}(S)` of the distance cuts:
+$`H_k(S; L) = \operatorname{colim}_n H_k((\operatorname{geo}^n)^{-1}(S); (\operatorname{geo}^n)^* L)`
+({forward}`TauCeti.Manifold.isColimitWhiskerOverTwistedHomologyRestrictPreimageCyclicDistanceCutCocone`).
+Local systems pulled back from $`M` along the evaluation of a loop at its base point, such as the
+orientation system of $`M`, are examples, but $`L` need not be of this form: its monodromy along a
 loop of loops, such as the rotation of a loop, need not be seen at the base points.
 
 It is the compact-approximation criterion with local coefficients for a coherent approximation,
-`TauCeti.LocalCoefficientSystem.isColimitWhiskerOverTwistedHomologyCoconeOfIsCoherentCompactApprox`:
+{name}`TauCeti.LocalCoefficientSystem.isColimitWhiskerOverTwistedHomologyCoconeOfIsCoherentCompactApprox`:
 the broken geodesics approximate the free loop space coherently on compact sets
-(`TauCeti.Manifold.isCoherentCompactApprox_cyclicDistanceCutCocone`, from
-`TauCeti.Geometry.Manifold.Riemannian.Geodesic.FreeLoop.Coherence`), and so do their restrictions
-over `S` (`CategoryTheory.Limits.Cocone.IsCoherentCompactApprox.restrictPreimage`).
+({name}`TauCeti.Manifold.isCoherentCompactApprox_cyclicDistanceCutCocone`, from
+{module}`TauCeti.Geometry.Manifold.Riemannian.Geodesic.FreeLoop.Coherence`), and so do their
+restrictions over $`S`
+({name}`CategoryTheory.Limits.Cocone.IsCoherentCompactApprox.restrictPreimage`).
 
 ## Main results
 
-* `TauCeti.Manifold.isColimitWhiskerOverTwistedHomologyCyclicDistanceCutCocone`: the homology of
-  the free loop space with local coefficients is the colimit of the homology of the distance cuts.
-* `TauCeti.Manifold.isColimitWhiskerOverTwistedHomologyRestrictPreimageCyclicDistanceCutCocone`:
+* {forward}`TauCeti.Manifold.isColimitWhiskerOverTwistedHomologyCyclicDistanceCutCocone`: the
+  homology of the free loop space with local coefficients is the colimit of the homology of the
+  distance cuts.
+* {forward}`TauCeti.Manifold.isColimitWhiskerOverTwistedHomologyRestrictPreimageCyclicDistanceCutCocone`:
   the same for a union of path components of the free loop space.
 
 ## References
 
-* M. Abouzaid, *Symplectic cohomology and Viterbo's theorem*, in *Free loop spaces in geometry and
+* M. Abouzaid, _Symplectic cohomology and Viterbo's theorem_, in *Free loop spaces in geometry and
   topology*, IRMA Lect. Math. Theor. Phys. 24, Eur. Math. Soc., 2015, §11.2, Proposition 11.2.4.
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Morse homology with differential graded
   coefficients*, Progress in Mathematics 360, Birkhäuser, 2025, §13.2, Propositions 13.2.2 and
   13.2.3.
-* A. Hatcher, *Algebraic Topology*, Section 3.H, for homology with local coefficients.
+* A. Hatcher, _Algebraic Topology_, Section 3.H, for homology with local coefficients.
 -/
 
 public section
@@ -79,11 +86,13 @@ section Colimit
 
 variable {δ : (n : ℕ) → Fin (n + 1) → ℝ}
 
-/-- **The homology of the free loop space with local coefficients is the colimit of the homology
-of the distance cuts.** For cut-offs `δ n i < r` which grow from each stage to the next,
-`δ n i ≤ δ (n + 1) j`, and with `δ 0 0` positive, and for a local system `L` on the free loop
-space, the broken-geodesic maps `geoⁿ : 𝓛ⁿM → 𝓛M` induce an isomorphism
-`colimₙ Hₖ(𝓛ⁿM; (geoⁿ)^* L) ≅ Hₖ(𝓛M; L)`. -/
+/-- *The homology of the free loop space with local coefficients is the colimit of the homology of
+the distance cuts.* For cut-offs $`\delta n i < r` which grow from each stage to the next,
+$`\delta n i \le \delta (n + 1) j`, and with {lean}`δ 0 0` positive, and for a local system
+{lean}`L` on the free loop space, the broken-geodesic maps
+$`\operatorname{geo}^n : \mathcal{L}^nM \to \mathcal{L}M` induce an isomorphism
+$`\operatorname{colim}_n H_k(\mathcal{L}^nM; (\operatorname{geo}^n)^* L) \cong H_k(\mathcal{L}M; L)`.
+-/
 def isColimitWhiskerOverTwistedHomologyCyclicDistanceCutCocone {R : Type*} [Ring R]
     (hpos : 0 < δ 0 0) (hlt : ∀ n i, δ n i < r) (hδ : ∀ n i j, δ n i ≤ δ (n + 1) j)
     (L : LocalCoefficientSystem.{_, u, max u w} R (cyclicDistanceCutCocone hr hlt hpos.le hδ).pt)
@@ -101,13 +110,15 @@ section Component
 
 variable {S : Set (MooreFreeLoopSpace M)}
 
-/-- **The homology of a union of components of the free loop space with local coefficients is the
-colimit of the homology of its parts of the distance cuts.** Let `S` be a union of path components
-of the free loop space, such as the contractible loops `𝓛₀M`. For cut-offs `δ n i < r` which grow
-from each stage to the next, `δ n i ≤ δ (n + 1) j`, and with `δ 0 0` positive, and for a local
-system `L` on `S`, the restrictions of the broken-geodesic maps to the parts `(geoⁿ)⁻¹(S)` of the
-distance cuts (`CategoryTheory.Limits.Cocone.restrictPreimage`) induce an isomorphism
-`colimₙ Hₖ((geoⁿ)⁻¹(S); (geoⁿ)^* L) ≅ Hₖ(S; L)`. -/
+/-- *The homology of a union of components of the free loop space with local coefficients is the
+colimit of the homology of its parts of the distance cuts.* Let {lean}`S` be a union of path
+components of the free loop space, such as the contractible loops $`\mathcal{L}_0M`. For cut-offs
+$`\delta n i < r` which grow from each stage to the next, $`\delta n i \le \delta (n + 1) j`, and
+with {lean}`δ 0 0` positive, and for a local system {lean}`L` on {lean}`S`, the restrictions of the
+broken-geodesic maps to the parts $`(\operatorname{geo}^n)^{-1}(S)` of the distance cuts
+({name}`CategoryTheory.Limits.Cocone.restrictPreimage`) induce an isomorphism
+$`\operatorname{colim}_n H_k((\operatorname{geo}^n)^{-1}(S); (\operatorname{geo}^n)^* L) \cong H_k(S; L)`.
+-/
 def isColimitWhiskerOverTwistedHomologyRestrictPreimageCyclicDistanceCutCocone {R : Type*}
     [Ring R] (hS : ∀ γ ∈ S, pathComponent γ ⊆ S) (hpos : 0 < δ 0 0) (hlt : ∀ n i, δ n i < r)
     (hδ : ∀ n i j, δ n i ≤ δ (n + 1) j)

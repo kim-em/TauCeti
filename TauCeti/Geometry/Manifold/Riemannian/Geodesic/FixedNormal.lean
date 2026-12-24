@@ -11,28 +11,33 @@ public import TauCeti.Geometry.Manifold.Riemannian.Geodesic.Holonomy
 public import TauCeti.Geometry.Manifold.MFDeriv.Curve.Lift
 public import Mathlib.LinearAlgebra.Determinant
 import TauCeti.Analysis.InnerProductSpace.SpecialOrthogonal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fixed normal parallel fields from holonomy
 
 This file proves the fixed-normal parallel-field step for a closed geodesic: a closed
-geodesic whose holonomy isometry fixes its velocity and has determinant `(-1) ^ dim` admits a
+geodesic whose holonomy isometry fixes its velocity and has determinant $`(-1)^{\dim}` admits a
 nonzero parallel normal field with matching endpoint values.
 
 ## Main results
 
-* `TauCeti.Manifold.exists_parallel_normal_field_of_holonomy`:
-  given a closed geodesic `γ` (`γ 1 = γ 0`) with nonzero velocity, whose holonomy `hγ.holonomy hγ1`
-  fixes the velocity and has determinant `(-1) ^ dim`, there is a smooth parallel normal field `V`
-  along `γ` that is nowhere zero and satisfies `hγ1 ▸ V 1 = V 0`.
-* `TauCeti.Manifold.exists_parallel_normal_field_of_even_of_tangentOrientationCharacter_eq_one` and
-  `TauCeti.Manifold.exists_parallel_normal_field_of_odd_of_tangentOrientationCharacter_eq_neg_one`:
+* {forward}`TauCeti.Manifold.exists_parallel_normal_field_of_holonomy`: given a closed geodesic
+  $`\gamma` ($`\gamma 1 = \gamma 0`) with nonzero velocity, whose holonomy
+  {name}`TauCeti.Manifold.IsGeodesicCurve.holonomy` applied to hγ and hγ1 fixes the velocity and has
+  determinant $`(-1)^{\dim}`, there is a smooth parallel normal field $`V` along $`\gamma` that is
+  nowhere zero and satisfies $`V(1) = V(0)` (after transport along $`\gamma(1) = \gamma(0)`).
+* {forward}`TauCeti.Manifold.exists_parallel_normal_field_of_even_of_tangentOrientationCharacter_eq_one`
+  and
+  {forward}`TauCeti.Manifold.exists_parallel_normal_field_of_odd_of_tangentOrientationCharacter_eq_neg_one`:
   the concrete closed-geodesic fixed-normal fields in the even-dimensional orientable and
   odd-dimensional orientation-reversing cases, with endpoint velocity matching.
 
 ## References
 
-* R. L. Bishop, *Riemannian Geometry*, arXiv:1303.5390v2, Theorem 7.9 (the fixed-normal-vector
+* R. L. Bishop, _Riemannian Geometry_, arXiv:1303.5390v2, Theorem 7.9 (the fixed-normal-vector
   step in Synge's theorem).
 -/
 
@@ -58,10 +63,11 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   [IsContMDiffRiemannianBundle I ∞ E (fun x : M ↦ TangentSpace I x)]
   {γ : ℝ → M}
 
-/-- **A fixed normal parallel field from holonomy.** Let `γ : ℝ → M` be an all-time geodesic with
-`γ 1 = γ 0` and nonzero velocity. Let `hγ.holonomy hγ1` fix the velocity `γ'(0)` and have
-determinant `(-1) ^ dim`. Then there is a smooth parallel normal field `V` along `γ` with `V t ≠ 0`
-for every `t` and `hγ1 ▸ V 1 = V 0`. -/
+/-- *A fixed normal parallel field from holonomy.* Let $`\gamma : \mathbb{R} \to M` be an all-time
+geodesic with {lean}`γ 1 = γ 0` and nonzero velocity. Let {lean}`hγ.holonomy hγ1` fix the velocity
+$`\gamma'(0)` and have determinant $`(-1)^{\dim}`. Then there is a smooth parallel normal field $`V`
+along {lean}`γ` with $`V t \ne 0` for every $`t` and $`V(1) = V(0)` (after transport along
+$`\gamma(1) = \gamma(0)`). -/
 theorem exists_parallel_normal_field_of_holonomy
     (hγ : IsGeodesicCurve I γ) (hγ1 : γ 1 = γ 0)
     (hvel : hγ.holonomy hγ1 (curveVelocity I γ 0) = curveVelocity I γ 0)
@@ -119,8 +125,8 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
 
 /-! ### Compatibility with the closed second-variation theorem -/
 
-/-- **Fixed normal parallel field from the holonomy determinant.** If the holonomy fixes the initial
-velocity and has determinant `(-1) ^ dim`, then there is a smooth parallel normal field with
+/-- *Fixed normal parallel field from the holonomy determinant.* If the holonomy fixes the initial
+velocity and has determinant $`(-1)^{\dim}`, then there is a smooth parallel normal field with
 matching endpoint values. -/
 private theorem exists_parallel_normal_field_of_det
     (hγ : IsGeodesicCurve I γ) (hper : γ 1 = γ 0)
@@ -139,7 +145,7 @@ private theorem exists_parallel_normal_field_of_det
   rw [hdet, TauCeti.finrank_tangentSpace]
 
 /-- The holonomy determinant of an even-dimensional loop with trivial orientation character is
-`(-1) ^ dim = 1`. -/
+$`(-1)^{\dim} = 1`. -/
 private theorem det_holonomy_eq_pow_of_even (hγ : IsGeodesicCurve I γ) (hper : γ 1 = γ 0)
     (heven : Even (Module.finrank ℝ E))
     (hchar : TauCeti.Manifold.OrientationCover.tangentOrientationCharacter I (γ 0)
@@ -151,8 +157,8 @@ private theorem det_holonomy_eq_pow_of_even (hγ : IsGeodesicCurve I γ) (hper :
   rw [(hγ.det_holonomy_eq_one_iff_tangentOrientationCharacter_eq_one hper).mpr hchar,
     ← hE, heven'.neg_one_pow]
 
-/-- The holonomy determinant of an odd-dimensional loop with orientation character `-1` is
-`(-1) ^ dim = -1`. -/
+/-- The holonomy determinant of an odd-dimensional loop with orientation character $`-1` is
+$`(-1)^{\dim} = -1`. -/
 private theorem det_holonomy_eq_pow_of_odd (hγ : IsGeodesicCurve I γ) (hper : γ 1 = γ 0)
     (hodd : Odd (Module.finrank ℝ E))
     (hchar : TauCeti.Manifold.OrientationCover.tangentOrientationCharacter I (γ 0)
@@ -164,9 +170,9 @@ private theorem det_holonomy_eq_pow_of_odd (hγ : IsGeodesicCurve I γ) (hper : 
   rw [(hγ.det_holonomy_eq_neg_one_iff_tangentOrientationCharacter_eq_neg_one hper).mpr hchar,
     ← hE, hodd'.neg_one_pow]
 
-/-- **Fixed normal parallel field: even-dimensional orientation-preserving case.** If `γ` is
+/-- *Fixed normal parallel field: even-dimensional orientation-preserving case.* If {lean}`γ` is
 closed, the velocity lifts at the endpoints agree and the initial velocity is nonzero, the
-dimension is even, and the tangent orientation character of the loop is `1`, then there is a smooth
+dimension is even, and the tangent orientation character of the loop is $`1`, then there is a smooth
 parallel normal field with matching endpoint values. -/
 theorem exists_parallel_normal_field_of_even_of_tangentOrientationCharacter_eq_one
     (hγ : IsGeodesicCurve I γ) (hper : γ 1 = γ 0)
@@ -184,9 +190,9 @@ theorem exists_parallel_normal_field_of_even_of_tangentOrientationCharacter_eq_o
   exists_parallel_normal_field_of_det hγ hper hvel hvelne
     (det_holonomy_eq_pow_of_even hγ hper heven hchar)
 
-/-- **Fixed normal parallel field: odd-dimensional orientation-reversing case.** If `γ` is closed,
-the velocity lifts at the endpoints agree and the initial velocity is nonzero, the dimension is
-odd, and the tangent orientation character of the loop is `-1`, then there is a smooth parallel
+/-- *Fixed normal parallel field: odd-dimensional orientation-reversing case.* If {lean}`γ` is
+closed, the velocity lifts at the endpoints agree and the initial velocity is nonzero, the dimension
+is odd, and the tangent orientation character of the loop is $`-1`, then there is a smooth parallel
 normal field with matching endpoint values. -/
 theorem exists_parallel_normal_field_of_odd_of_tangentOrientationCharacter_eq_neg_one
     (hγ : IsGeodesicCurve I γ) (hper : γ 1 = γ 0)

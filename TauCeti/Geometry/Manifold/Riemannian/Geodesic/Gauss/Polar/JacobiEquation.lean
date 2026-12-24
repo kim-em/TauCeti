@@ -9,42 +9,47 @@ public import TauCeti.Geometry.Manifold.Riemannian.Geodesic.Gauss.Polar.Jacobian
 public import TauCeti.Geometry.Manifold.Riemannian.Jacobi.TwoDim
 import TauCeti.Geometry.Manifold.Riemannian.Jacobi.Exponential.Basic
 import TauCeti.Geometry.Manifold.Riemannian.Jacobi.Tangential
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The scalar Jacobi equation for the polar Jacobian
 
-Let `p` be a point of a two-dimensional Riemannian manifold, `v` a unit tangent vector at `p` and
-`w` a tangent vector at `p` orthogonal to `v`. The angular differential
-`r ↦ d(exp_p)_(r v)(r w)` is a Jacobi field along the radial geodesic `r ↦ exp_p (r v)`, normal to
-it. Its norm is the polar Jacobian `j(r) = polarJacobian p v w r`, so wherever `j(r) ≠ 0` it
-satisfies the scalar Jacobi equation
+Let $`p` be a point of a two-dimensional Riemannian manifold, $`v` a unit tangent vector at $`p` and
+$`w` a tangent vector at $`p` orthogonal to $`v`. The angular differential
+$`r \mapsto d(\exp_p)_{r v}(r w)` is a Jacobi field along the radial geodesic
+$`r \mapsto \exp_p(r v)`, normal to it. Its norm is the polar Jacobian
+$`j(r) = \operatorname{polarJacobian}(p, v, w, r)`, so wherever $`j(r) \ne 0` it satisfies the
+scalar Jacobi equation
 
-`j''(r) + K(exp_p (r v)) j(r) = 0`,
+$`j''(r) + K(\exp_p(r v)) j(r) = 0`,
 
-where `K` is the Gaussian curvature. No curvature hypothesis is made. In geodesic polar
-coordinates `F(r, θ) = exp_p (r e(θ))`, with `e(θ)` the unit circle in angular arclength and
-`w = e′(θ)`, this is the equation `j_rr + (K ∘ F) j = 0` for the coefficient `j` of
-`F*g = dr² + j² dθ²`. Inside a normal domain, `j(r) ≠ 0` for `r ≠ 0` and `w ≠ 0`
-(`TauCeti.Manifold.IsNormalDomain.polarJacobian_pos`). Integrating the scalar equation starts
-from the right limit `j_r(0+) = ‖w‖` and gives the radial curvature term used in differentiating
-geodesic circle length.
+where $`K` is the Gaussian curvature. No curvature hypothesis is made. In geodesic polar coordinates
+$`F(r, \theta) = \exp_p (r e(\theta))`, with $`e(\theta)` the unit circle in angular arclength and
+$`w = e'(\theta)`, this is the equation $`j_{rr} + (K \circ F) j = 0` for the coefficient $`j` of
+$`F^* g = dr^2 + j^2 \, d\theta^2`. Inside a normal domain, $`j(r) \ne 0` for $`r \ne 0` and
+$`w \ne 0` ({name}`TauCeti.Manifold.IsNormalDomain.polarJacobian_pos`). Integrating the scalar
+equation starts from the right limit $`j_r(0+) = \|w\|` and gives the radial curvature term used in
+differentiating geodesic circle length.
 
 ## Main results
 
-* `TauCeti.Manifold.deriv_deriv_polarJacobian_add_sectionalCurvature_mul`: `j'' + K j = 0`, with
-  `K` the sectional curvature of the plane spanned by the angular and radial velocities.
-* `TauCeti.Manifold.deriv_deriv_polarJacobian_add_scalarCurvature_div_two_mul`: the same equation
-  with `K` written as half the scalar curvature, a function of the point alone.
-* `IsNormalDomain.deriv_polarJacobian_eq_norm_sub_integral_scalarCurvature_div_two_mul`:
-  the derivative at a positive radius equals the initial angular speed minus the radial
-  curvature integral.
+* {forward}`TauCeti.Manifold.deriv_deriv_polarJacobian_add_sectionalCurvature_mul`:
+  $`j'' + K j = 0`, with $`K` the sectional curvature of the plane spanned by the angular and radial
+  velocities.
+* {forward}`TauCeti.Manifold.deriv_deriv_polarJacobian_add_scalarCurvature_div_two_mul`: the same
+  equation with $`K` written as half the scalar curvature, a function of the point alone.
+* {forward (full := TauCeti.Manifold.IsNormalDomain.deriv_polarJacobian_eq_norm_sub_integral_scalarCurvature_div_two_mul)}`IsNormalDomain.deriv_polarJacobian_eq_norm_sub_integral_scalarCurvature_div_two_mul`:
+  the derivative at a positive radius equals the initial angular speed minus the radial curvature
+  integral.
 
 ## References
 
-* J. M. Lee, *Introduction to Riemannian Manifolds*, 2nd ed., Springer GTM 176 (2018),
+* J. M. Lee, _Introduction to Riemannian Manifolds_, 2nd ed., Springer GTM 176 (2018),
   Chapter 10 (Jacobi fields and the differential of the exponential map).
-* M. P. do Carmo, *Differential Geometry of Curves and Surfaces*, Prentice-Hall, 1976, §4-6
-  (the equation `(√G)_ρρ + K √G = 0` in geodesic polar coordinates).
+* M. P. do Carmo, _Differential Geometry of Curves and Surfaces_, Prentice-Hall, 1976, §4-6
+  (the equation $`(\sqrt{G})_{\rho}\rho + K \sqrt{G} = 0` in geodesic polar coordinates).
 -/
 
 public noncomputable section
@@ -63,9 +68,10 @@ variable
   [IsContMDiffRiemannianBundle I ∞ E (fun x : M ↦ TangentSpace I x)]
   {p : M} {v w : TangentSpace I p} {r : ℝ}
 
-/-- The velocity of the radial geodesic `t ↦ exp_p (t v)` at `r` is `d(exp_p)_(r v) v`, it has
-unit length when `v` does, and the angular Jacobi field `d(exp_p)_(t v)(t w)` and its covariant
-derivative are orthogonal to it at `r` when `w` is orthogonal to `v`. -/
+/-- The velocity of the radial geodesic $`t \mapsto \exp_p(t v)` at {lean}`r` is
+$`d(\exp_p)_{r v} v`, it has unit length when {lean}`v` does, and the angular Jacobi field
+$`d(\exp_p)_{t v}(t w)` and its covariant derivative are orthogonal to it at {lean}`r` when
+{lean}`w` is orthogonal to {lean}`v`. -/
 private theorem polarJacobian_jacobi_data (hmem : r • v ∈ expDomain I M p) (hv : ‖v‖ = 1)
     (hvw : ⟪v, w⟫_ℝ = 0) :
     curveVelocityWithin I (fun t : ℝ ↦ riemannianExp I M p (t • v))
@@ -98,11 +104,11 @@ private theorem polarJacobian_jacobi_data (hmem : r • v ∈ expDomain I M p) (
       curveVelocity_riemannianExp_smul_zero, zero_smul, riemannianExp_zero]
     exact (real_inner_comm v w).trans hvw
 
-/-- **The scalar Jacobi equation for the polar Jacobian.** Let `v` be a unit tangent vector at
-`p` and `w` a tangent vector orthogonal to it, in dimension two. If `r • v` lies in the domain of
-`exp_p` and the polar Jacobian `j = polarJacobian p v w` does not vanish at `r`, then
-`j''(r) + K j(r) = 0`, where `K` is the sectional curvature at `exp_p (r v)` of the plane spanned
-by `d(exp_p)_(r v)(r w)` and `d(exp_p)_(r v) v`. -/
+/-- *The scalar Jacobi equation for the polar Jacobian.* Let {lean}`v` be a unit tangent vector at
+{lean}`p` and {lean}`w` a tangent vector orthogonal to it, in dimension two. If $`r \cdot v` lies in
+the domain of $`\exp_p` and the polar Jacobian $`j = \operatorname{polarJacobian}(p, v, w)` does not
+vanish at {lean}`r`, then $`j''(r) + K j(r) = 0`, where $`K` is the sectional curvature at
+$`\exp_p(r(v))` of the plane spanned by $`d(\exp_p)_{r v}(r w)` and $`d(\exp_p)_{r v} v`. -/
 theorem deriv_deriv_polarJacobian_add_sectionalCurvature_mul (hmem : r • v ∈ expDomain I M p)
     (hj : polarJacobian (I := I) p v w r ≠ 0) (hv : ‖v‖ = 1) (hvw : ⟪v, w⟫_ℝ = 0)
     (hdim : Module.finrank ℝ (TangentSpace I (riemannianExp I M p (r • v))) = 2) :
@@ -120,10 +126,10 @@ theorem deriv_deriv_polarJacobian_add_sectionalCurvature_mul (hmem : r • v ∈
     (hvel ▸ hunit) (hvel ▸ hn) (hvel ▸ hdn)
   simpa only [hvel, ← polarJacobian_eq_norm] using hODE
 
-/-- **The scalar Jacobi equation for the polar Jacobian**, with the Gaussian curvature written as
-half the scalar curvature at `exp_p (r v)`. Under the hypotheses of
-`TauCeti.Manifold.deriv_deriv_polarJacobian_add_sectionalCurvature_mul`,
-`j''(r) + (Scal(exp_p (r v)) / 2) j(r) = 0`. -/
+/-- *The scalar Jacobi equation for the polar Jacobian*, with the Gaussian curvature written as
+half the scalar curvature at $`\exp_p(r(v))`. Under the hypotheses of
+{name}`TauCeti.Manifold.deriv_deriv_polarJacobian_add_sectionalCurvature_mul`,
+$`j''(r) + (\operatorname{Scal}(\exp_p(r v)) / 2) j(r) = 0`. -/
 theorem deriv_deriv_polarJacobian_add_scalarCurvature_div_two_mul
     (hmem : r • v ∈ expDomain I M p) (hj : polarJacobian (I := I) p v w r ≠ 0) (hv : ‖v‖ = 1)
     (hvw : ⟪v, w⟫_ℝ = 0)

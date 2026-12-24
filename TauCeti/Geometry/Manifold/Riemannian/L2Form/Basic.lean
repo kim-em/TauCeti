@@ -11,55 +11,60 @@ public import TauCeti.Geometry.Manifold.Riemannian.VolumeDensity.Volume
 public import TauCeti.MeasureTheory.Function.LpSection.Dense
 public import TauCeti.Topology.VectorBundle.Riemannian.WithFiberMetric
 import TauCeti.Geometry.Manifold.Riemannian.VolumeDensity.Support
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Square-integrable differential forms
 
-On a manifold `M` with a continuous Riemannian metric, the fibres of the bundle of real
-`k`-forms carry the Gram inner product `TauCeti.alternatingFormInner`, which varies continuously
-(`TauCeti.formMetric`). The Hilbert space `L²Ωᵏ(M)` of square-integrable `k`-forms,
-`TauCeti.L2Form I M k`, is the space of square-integrable sections of the bundle of `k`-forms
-for this metric and the Riemannian volume measure, with inner product
-`⟪α, β⟫ = ∫ ⟨α x, β x⟩ d(vol_g)`. It is complete since the bundle has finite rank.
+On a manifold $`M` with a continuous Riemannian metric, the fibres of the bundle of real $`k`-forms
+carry the Gram inner product {name}`TauCeti.alternatingFormInner`, which varies continuously
+({name}`TauCeti.formMetric`). The Hilbert space $`L^2\Omega^k(M)` of square-integrable $`k`-forms,
+{forward}`TauCeti.L2Form` applied to $`I`, $`M` and $`k`, is the space of square-integrable sections
+of the bundle of $`k`-forms for this metric and the Riemannian volume measure, with inner product
+$`\langle\!\langle \alpha, \beta \rangle\!\rangle = \int \langle \alpha(x), \beta(x) \rangle \, d(\operatorname{vol}_g)`.
+It is complete since the bundle has finite rank.
 
 A compactly supported smooth form, read in the fibres carrying the Gram metric, is a compactly
-supported continuous section (`TauCeti.compactlySupportedForms.toContinuousSection`), and so
-defines an element of `L²Ωᵏ(M)` through `TauCeti.LpSection.ofCompactlySupported`
-(`TauCeti.compactlySupportedForms.toL2Form`); this embedding is injective since the Riemannian
-volume charges every nonempty open set. On a compact `C¹` manifold with a continuous metric
-and any finite-dimensional model with corners, every smooth form is compactly supported. The
+supported continuous section ({forward}`TauCeti.compactlySupportedForms.toContinuousSection`), and
+so defines an element of $`L^2\Omega^k(M)` through {name}`TauCeti.LpSection.ofCompactlySupported`
+({forward}`TauCeti.compactlySupportedForms.toL2Form`); this embedding is injective since the
+Riemannian volume charges every nonempty open set. On a compact $`C^1` manifold with a continuous
+metric and any finite-dimensional model with corners, every smooth form is compactly supported. The
 range of this embedding therefore consists exactly of the classes with smooth representatives.
 
-The `L²` adjointness of the codifferential is in
-`TauCeti.Geometry.Manifold.Riemannian.L2Form.Adjoint`.
+The $`L^2` adjointness of the codifferential is in
+{module -checked}`TauCeti.Geometry.Manifold.Riemannian.L2Form.Adjoint`.
 
 ## Main definitions
 
-* `TauCeti.L2Form I M k`: the Hilbert space of square-integrable `k`-forms.
-* `TauCeti.compactlySupportedForms.toContinuousSection`: a compactly supported smooth form as a
-  compactly supported continuous section of the bundle of forms with the Gram metric.
-* `TauCeti.compactlySupportedForms.toL2Form`: the class in `L²Ωᵏ(M)` of a compactly supported
-  smooth form.
+* {forward}`TauCeti.L2Form` applied to $`I`, $`M` and $`k`: the Hilbert space of square-integrable
+  $`k`-forms.
+* {forward}`TauCeti.compactlySupportedForms.toContinuousSection`: a compactly supported smooth form
+  as a compactly supported continuous section of the bundle of forms with the Gram metric.
+* {forward}`TauCeti.compactlySupportedForms.toL2Form`: the class in $`L^2\Omega^k(M)` of a compactly
+  supported smooth form.
 
 ## Main results
 
-* `TauCeti.compactlySupportedForms.inner_toL2Form`: the `L²` inner product of compactly supported
-  smooth forms is `∫ ⟨α x, β x⟩ d(vol_g)`, and
-  `TauCeti.compactlySupportedForms.inner_toL2Form_ofCompactSpace` is the same for all smooth forms
-  on a compact manifold.
-* `TauCeti.compactlySupportedForms.norm_toL2Form`: the `L²` norm of a compactly supported smooth
-  form is the `L²` norm of its pointwise Gram norm, which is finite
-  (`TauCeti.compactlySupportedForms.eLpNorm_toWithFiberMetric_ne_top`).
-* `TauCeti.compactlySupportedForms.toL2Form_injective`: distinct compactly supported smooth forms
-  have distinct classes.
-* `TauCeti.L2Form.exists_smoothForm_ae_eq_iff_mem_range_toL2Form` characterizes this range on a
-  compact `C¹` manifold with a continuous metric and a finite-dimensional model with corners.
+* {forward}`TauCeti.compactlySupportedForms.inner_toL2Form`: the $`L^2` inner product of compactly
+  supported smooth forms is $`\int \langle \alpha(x), \beta(x) \rangle \, d(\operatorname{vol}_g)`,
+  and {forward}`TauCeti.compactlySupportedForms.inner_toL2Form_ofCompactSpace` is the same for all
+  smooth forms on a compact manifold.
+* {forward}`TauCeti.compactlySupportedForms.norm_toL2Form`: the $`L^2` norm of a compactly supported
+  smooth form is the $`L^2` norm of its pointwise Gram norm, which is finite
+  ({forward}`TauCeti.compactlySupportedForms.eLpNorm_toWithFiberMetric_ne_top`).
+* {forward}`TauCeti.compactlySupportedForms.toL2Form_injective`: distinct compactly supported smooth
+  forms have distinct classes.
+* {forward}`TauCeti.L2Form.exists_smoothForm_ae_eq_iff_mem_range_toL2Form` characterizes this range
+  on a compact $`C^1` manifold with a continuous metric and a finite-dimensional model with corners.
 
 ## References
 
-* F. W. Warner, *Foundations of Differentiable Manifolds and Lie Groups*, Graduate Texts in
+* F. W. Warner, _Foundations of Differentiable Manifolds and Lie Groups_, Graduate Texts in
   Mathematics 94, Springer (1983), §6.1–6.2.
-* L. I. Nicolaescu, *Lectures on the Geometry of Manifolds*, 3rd ed., §10.2.3.
+* L. I. Nicolaescu, _Lectures on the Geometry of Manifolds_, 3rd ed., §10.2.3.
 -/
 
 public section
@@ -103,10 +108,12 @@ section L2
 variable [MeasurableSpace M] [BorelSpace M] [SecondCountableTopology M]
 
 variable (I M k) in
-/-- The Hilbert space `L²Ωᵏ(M)` of square-integrable real `k`-forms on a manifold with a
-continuous Riemannian metric: the square-integrable sections of the bundle of `k`-forms, for the
-Gram metric `TauCeti.formMetric` on its fibres and the Riemannian volume measure, modulo equality
-almost everywhere. Its inner product is `⟪α, β⟫ = ∫ ⟨α x, β x⟩ d(vol_g)`. -/
+/-- The Hilbert space $`L^2\Omega^k(M)` of square-integrable real {lean}`k`-forms on a manifold with
+a continuous Riemannian metric: the square-integrable sections of the bundle of {lean}`k`-forms, for
+the Gram metric {name}`TauCeti.formMetric` on its fibres and the Riemannian volume measure, modulo
+equality almost everywhere. Its inner product is
+$`\langle\!\langle \alpha, \beta \rangle\!\rangle = \int \langle \alpha(x), \beta(x) \rangle \, d(\operatorname{vol}_g)`.
+-/
 abbrev L2Form : Type _ :=
   LpSection ℝ (E [⋀^Fin k]→L[ℝ] ℝ) (WithFiberMetric (formMetric I M k)) 2 (riemannianVolume I M)
 
@@ -115,8 +122,8 @@ end L2
 namespace compactlySupportedForms
 
 variable (I M k) in
-/-- A compactly supported smooth `k`-form, read in the fibres carrying the Gram metric, as a
-compactly supported continuous section of the bundle of `k`-forms. -/
+/-- A compactly supported smooth {lean}`k`-form, read in the fibres carrying the Gram metric, as a
+compactly supported continuous section of the bundle of {lean}`k`-forms. -/
 def toContinuousSection : compactlySupportedForms I M k →ₗ[ℝ]
     ContMDiffSection.compactlySupported I (E [⋀^Fin k]→L[ℝ] ℝ) 0
       (WithFiberMetric (formMetric I M k)) where
@@ -148,7 +155,7 @@ theorem toContinuousSection_injective : Function.Injective (toContinuousSection 
 variable [MeasurableSpace M] [BorelSpace M] [SecondCountableTopology M]
 
 variable (I M k) in
-/-- The class in `L²Ωᵏ(M)` of a compactly supported smooth `k`-form: the class of its
+/-- The class in $`L^2\Omega^k(M)` of a compactly supported smooth {lean}`k`-form: the class of its
 continuous section. -/
 def toL2Form : compactlySupportedForms I M k →ₗ[ℝ] L2Form I M k where
   toFun α :=
@@ -172,7 +179,7 @@ theorem coeFn_toL2Form (α : compactlySupportedForms I M k) :
     (μ := riemannianVolume I M) (toContinuousSection I M k α)] with x hx
   rw [toL2Form_apply, hx, toContinuousSection_apply]
 
-/-- The `L²` norm of a compactly supported smooth form is the `L²` norm of its pointwise Gram
+/-- The $`L^2` norm of a compactly supported smooth form is the $`L^2` norm of its pointwise Gram
 norm. -/
 theorem norm_toL2Form (α : compactlySupportedForms I M k) :
     ‖toL2Form I M k α‖ = (eLpNorm (fun x ↦ ‖WithFiberMetric.toWithFiberMetric (formMetric I M k) x
@@ -189,7 +196,7 @@ theorem eLpNorm_toWithFiberMetric_ne_top (α : compactlySupportedForms I M k) :
   simp only [toContinuousSection_apply] at h
   exact h.eLpNorm_ne_top
 
-/-- The `L²` inner product of compactly supported smooth forms is the integral of their
+/-- The $`L^2` inner product of compactly supported smooth forms is the integral of their
 pointwise Gram inner product against the Riemannian volume. -/
 theorem inner_toL2Form (α β : compactlySupportedForms I M k) :
     ⟪toL2Form I M k α, toL2Form I M k β⟫_ℝ =
@@ -197,7 +204,7 @@ theorem inner_toL2Form (α β : compactlySupportedForms I M k) :
           M := by
   simp [toL2Form_apply, LpSection.ofCompactlySupported_apply]
 
-/-- On a compact manifold, the `L²` inner product of smooth forms is the integral of their
+/-- On a compact manifold, the $`L^2` inner product of smooth forms is the integral of their
 pointwise Gram inner product against the Riemannian volume. -/
 @[simp]
 theorem inner_toL2Form_ofCompactSpace [CompactSpace M] (α β : SmoothForm I M ℝ k) :
@@ -205,18 +212,18 @@ theorem inner_toL2Form_ofCompactSpace [CompactSpace M] (α β : SmoothForm I M �
       ∫ x, alternatingFormInner (TangentSpace I x) k (α.val x) (β.val x) ∂riemannianVolume I M := by
   simpa using inner_toL2Form (ofCompactSpace I M k α) (ofCompactSpace I M k β)
 
-/-- On a compact manifold, taking `L²` classes of smooth forms commutes with subtraction. -/
+/-- On a compact manifold, taking $`L^2` classes of smooth forms commutes with subtraction. -/
 theorem toL2Form_ofCompactSpace_sub [CompactSpace M] (α β : SmoothForm I M ℝ k) :
     toL2Form I M k (ofCompactSpace I M k (α - β)) =
       toL2Form I M k (ofCompactSpace I M k α) - toL2Form I M k (ofCompactSpace I M k β) :=
   (toL2Form I M k ∘ₗ (ofCompactSpace I M k).toLinearMap).map_sub α β
 
-/-- Distinct compactly supported smooth forms have distinct classes in `L²Ωᵏ(M)`, because the
-Riemannian volume charges every nonempty open set. -/
+/-- Distinct compactly supported smooth forms have distinct classes in $`L^2\Omega^k(M)`, because
+the Riemannian volume charges every nonempty open set. -/
 theorem toL2Form_injective : Function.Injective (toL2Form I M k) :=
   LpSection.ofCompactlySupported_injective.comp toContinuousSection_injective
 
-/-- On a compact manifold, distinct smooth forms have distinct classes in `L²Ωᵏ(M)`. -/
+/-- On a compact manifold, distinct smooth forms have distinct classes in $`L^2\Omega^k(M)`. -/
 theorem toL2Form_comp_ofCompactSpace_injective [CompactSpace M] :
     Function.Injective (toL2Form I M k ∘ₗ (ofCompactSpace I M k).toLinearMap) :=
   toL2Form_injective.comp (ofCompactSpace I M k).injective
@@ -225,8 +232,8 @@ end compactlySupportedForms
 
 variable [MeasurableSpace M] [BorelSpace M] [CompactSpace M]
 
-/-- On a compact `C¹` manifold with a continuous metric and a finite-dimensional model with
-corners, an `L²` form has a smooth representative exactly when it lies in the image of the
+/-- On a compact $`C^1` manifold with a continuous metric and a finite-dimensional model with
+corners, an $`L^2` form has a smooth representative exactly when it lies in the image of the
 compactly supported smooth forms. -/
 theorem L2Form.exists_smoothForm_ae_eq_iff_mem_range_toL2Form :
     letI := I.secondCountableTopology

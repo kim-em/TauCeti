@@ -9,16 +9,18 @@ public import TauCeti.Geometry.Manifold.Instances.RealProjectiveSpace
 public import TauCeti.Geometry.Manifold.Riemannian.Isometry.Sphere.Basic
 public import TauCeti.Geometry.Manifold.Riemannian.Sphere.Quotient
 
+set_option doc.verso true
+
 /-!
 # The round metric on real projective space
 
 The round metric on the unit sphere descends along the antipodal projection. The resulting
 metric on real projective space has constant curvature tensor of parameter one and scalar
-curvature `n (n - 1)` in dimension `n`.
+curvature $`n(n - 1)` in dimension $`n`.
 
 ## References
 
-* J. Morgan and G. Tian, *Ricci Flow and the Poincaré Conjecture*, Chapter 1.
+* J. Morgan and G. Tian, _Ricci Flow and the Poincaré Conjecture_, Chapter 1.
 * [LeanEval Poincaré formalization](https://github.com/frenzymath/lean-eval-submissions).
 * [Poincaré Conjecture in Lean](https://github.com/frenzymath/PoincareConjecture).
 -/
@@ -79,7 +81,7 @@ theorem isConstantCurvatureTensor_roundMetric : (roundMetric n).IsConstantCurvat
   isConstantCurvatureTensor_sphereRoundQuotientMetric
     (Sphere.inner_mfderiv_intUnits_smul (E := Ambient) (n := n))
 
-/-- The round scalar curvature of `RPⁿ` is `n (n - 1)`. -/
+/-- The round scalar curvature of $`\mathbb{RP}^n` is $`n(n - 1)`. -/
 @[simp]
 theorem scalarCurvature_roundMetric (x : RealProjectiveSpace n) :
     (roundMetric n).scalarCurvature x = n * ((n : ℝ) - 1) :=

@@ -9,30 +9,36 @@ public import TauCeti.Geometry.Manifold.Riemannian.Jacobi.Conjugate.Basic
 public import TauCeti.Geometry.Manifold.Riemannian.Jacobi.Model
 public import TauCeti.Geometry.Manifold.Riemannian.Jacobi.Exponential.Basic
 import TauCeti.Geometry.Manifold.IsManifold.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Conjugate multiplicity in constant curvature
 
-Along a radial geodesic in constant curvature, each nonzero zero of the model sine
-has conjugate multiplicity `dim M - 1`, as computed by
-`conjugateMultiplicity_eq_ite_curvatureSine`. Initial covariant differentiation identifies
-the endpoint-zero Jacobi fields with the orthogonal complement of the velocity:
-the radial exponential variation supplies a field for every normal initial derivative.
-Away from model zeros the endpoint-zero space is trivial, even for geodesics that
-have not been presented as radial exponential curves.
+Along a radial geodesic in constant curvature, each nonzero zero of the model sine has conjugate
+multiplicity $`\dim M - 1`, as computed by
+{forward (full := TauCeti.Manifold.conjugateMultiplicity_eq_ite_curvatureSine)}`conjugateMultiplicity_eq_ite_curvatureSine`.
+Initial covariant differentiation identifies the endpoint-zero Jacobi fields with the orthogonal
+complement of the velocity: the radial exponential variation supplies a field for every normal
+initial derivative. Away from model zeros the endpoint-zero space is trivial, even for geodesics
+that have not been presented as radial exponential curves.
 
-All parameter sets and exponential domains are explicit. No completeness or
-unit-speed hypothesis is imposed. In dimension one the normal space is zero, so
-even the positive-curvature model times are not conjugate. In dimension at least two,
-`isConjugateOn_iff_exists_int_mul_pi_div_sqrt` identifies the positive-curvature
-conjugate parameters with integer multiples of `π / √(κ c²)`.
+All parameter sets and exponential domains are explicit. No completeness or unit-speed hypothesis is
+imposed. In dimension one the normal space is zero, so even the positive-curvature model times are
+not conjugate. In dimension at least two,
+{forward (full := TauCeti.Manifold.isConjugateOn_iff_exists_int_mul_pi_div_sqrt)}`isConjugateOn_iff_exists_int_mul_pi_div_sqrt`
+identifies the positive-curvature conjugate parameters with integer multiples of
+$`\pi / \sqrt{\kappa c^2}`.
 
-The construction uses the radial fields of `isJacobiFieldOn_mfderiv_riemannianExp`
-and the model norm formula `IsJacobiFieldOn.norm_eq_abs_curvatureSine_mul_norm`.
+The construction uses the radial fields of
+{name (full := TauCeti.Manifold.isJacobiFieldOn_mfderiv_riemannianExp)}`isJacobiFieldOn_mfderiv_riemannianExp`
+and the model norm formula
+{name (full := TauCeti.Manifold.IsJacobiFieldOn.norm_eq_abs_curvatureSine_mul_norm)}`IsJacobiFieldOn.norm_eq_abs_curvatureSine_mul_norm`.
 
 ## References
 
-* J. M. Lee, *Introduction to Riemannian Manifolds*, second edition, Chapter 10
+* J. M. Lee, _Introduction to Riemannian Manifolds_, second edition, Chapter 10
   (Jacobi fields and conjugate points in constant curvature).
 -/
 
@@ -126,7 +132,7 @@ theorem range_endpointJacobiInitialDerivative_of_curvatureSine_eq_zero
     simpa only [endpointJacobiInitialDerivative_apply] using
       (hJ.alongCurveWithin_toJacobiFieldSpace h0).trans hD
 
-/-- Every nonzero model zero has multiplicity `dim M - 1` along a nonconstant radial
+/-- Every nonzero model zero has multiplicity $`\dim M - 1` along a nonconstant radial
 geodesic in constant curvature. The parameter set may be a closed interval. -/
 theorem conjugateMultiplicity_eq_finrank_sub_one_of_curvatureSine_eq_zero
     (hs : IsPreconnected s) (hsub : s ⊆ geodesicInterval I M p v)
@@ -186,7 +192,7 @@ theorem isConjugateOn_iff_curvatureSine_eq_zero
   omega
 
 /-- In positive constant curvature and dimension at least two, conjugate parameters
-are the integer multiples of `π / √(κ c²)`, where `c` is the initial speed.
+are the integer multiples of $`\pi / \sqrt{\kappa c^2}`, where $`c` is the initial speed.
 Only multiples belonging to the prescribed geodesic parameter set are considered. -/
 theorem isConjugateOn_iff_exists_int_mul_pi_div_sqrt
     (hγ : IsGeodesicCurveOn I (fun t : ℝ ↦ riemannianExp I M p (t • v)) s)

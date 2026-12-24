@@ -8,6 +8,8 @@ module
 public import TauCeti.Geometry.Manifold.Riemannian.Laplacian
 public import TauCeti.Geometry.Manifold.VectorBundle.Riemannian.ChartGram
 
+set_option doc.verso true
+
 /-!
 # The Laplacian in a chart frame
 
@@ -16,7 +18,7 @@ Gram matrix. This formula does not require orthonormalizing the chart frame.
 
 ## References
 
-* J. M. Lee, *Introduction to Riemannian Manifolds*, Chapter 3.
+* J. M. Lee, _Introduction to Riemannian Manifolds_, Chapter 3.
 * https://github.com/frenzymath/lean-eval-submissions
 * https://github.com/frenzymath/PoincareConjecture
 -/

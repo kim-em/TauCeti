@@ -7,40 +7,45 @@ module
 
 public import TauCeti.Geometry.Manifold.Riemannian.Geodesic.Gauss.Rigidity
 public import TauCeti.Geometry.Manifold.Riemannian.Geodesic.Length
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Uniqueness of constant-speed minimizers in a normal neighbourhood
 
-A length minimizer from the centre `p` of a normal neighbourhood to `exp_p v` is the radial
-geodesic `t ↦ exp_p (t • v)` up to a nondecreasing reparametrization
-(`TauCeti.Geometry.Manifold.Riemannian.Geodesic.Gauss.Rigidity`). This file proves the
+A length minimizer from the centre $`p` of a normal neighbourhood to $`\exp_p v` is the radial
+geodesic $`t \mapsto \exp_p (t \cdot v)` up to a nondecreasing reparametrization
+({module}`TauCeti.Geometry.Manifold.Riemannian.Geodesic.Gauss.Rigidity`). This file proves the
 parametrized form of that equality case: a minimizer parametrized proportionally to arc length is
 the radial geodesic itself, traversed affinely. Along a minimizer the norm of the logarithm is the
-arc length travelled so far, so constant speed fixes the radius `‖log_p (γ t)‖` at each time, and
-rigidity fixes the direction.
+arc length travelled so far, so constant speed fixes the radius $`\|\log_p (\gamma t)\|` at each
+time, and rigidity fixes the direction.
 
-Geodesics have constant speed, so a geodesic segment from `p` that stays in the normal
+Geodesics have constant speed, so a geodesic segment from $`p` that stays in the normal
 neighbourhood and is no longer than the radial segment is the radial segment. A second argument
 avoids the hypothesis that the competitor stays in the neighbourhood: a geodesic on an open
-interval containing `[0, 1]` with the radial length has the same initial speed, its initial
-velocity therefore lies in the normal ball, and injectivity of `exp_p` there identifies the two
+interval containing $`[0, 1]` with the radial length has the same initial speed, its initial
+velocity therefore lies in the normal ball, and injectivity of $`\exp_p` there identifies the two
 geodesics.
 
 ## Main results
 
-* `TauCeti.Manifold.IsNormalDomain.eqOn_riemannianExp_smul_of_pathELength_eq_of_piecewise` and
-  its `_le` variant: a piecewise `C¹` minimizer parametrized proportionally to arc length is the
-  affinely parametrized radial geodesic.
-* `TauCeti.Manifold.IsNormalDomain.eqOn_riemannianExp_smul_of_geodesic_pathELength_le`: a geodesic
-  segment in a normal neighbourhood that is no longer than the radial segment is the radial
+* {forward}`TauCeti.Manifold.IsNormalDomain.eqOn_riemannianExp_smul_of_pathELength_eq_of_piecewise`
+  and its variant
+  {forward}`TauCeti.Manifold.IsNormalDomain.eqOn_riemannianExp_smul_of_pathELength_le_of_piecewise`:
+  a piecewise $`C^1` minimizer parametrized proportionally to arc length is the affinely
+  parametrized radial geodesic.
+* {forward}`TauCeti.Manifold.IsNormalDomain.eqOn_riemannianExp_smul_of_geodesic_pathELength_le`: a
+  geodesic segment in a normal neighbourhood that is no longer than the radial segment is the radial
   segment.
-* `TauCeti.Manifold.IsNormalDomain.eqOn_riemannianExp_smul_of_geodesic_pathELength_eq`: the same
-  for a geodesic on an open interval containing `[0, 1]` that need not stay in a normal ball.
+* {forward}`TauCeti.Manifold.IsNormalDomain.eqOn_riemannianExp_smul_of_geodesic_pathELength_eq`: the
+  same for a geodesic on an open interval containing $`[0, 1]` that need not stay in a normal ball.
 
 ## References
 
-* M. P. do Carmo, *Riemannian Geometry*, Birkhäuser, 1992, Ch. 3, §3.
-* J. M. Lee, *Introduction to Riemannian Manifolds*, Springer, 2018, Ch. 6.
+* M. P. do Carmo, _Riemannian Geometry_, Birkhäuser, 1992, Ch. 3, §3.
+* J. M. Lee, _Introduction to Riemannian Manifolds_, Springer, 2018, Ch. 6.
 -/
 
 public section
@@ -63,10 +68,10 @@ variable [FiniteDimensional ℝ E] [I.Boundaryless]
 
 variable {p : M} {U : Set (TangentSpace I p)} {γ : ℝ → M} {v : TangentSpace I p} {a b : ℝ}
 
-/-- **Uniqueness of the constant-speed radial minimizer.** A piecewise `C¹` curve on `[a, b]` from
-the centre `p` of a normal neighbourhood to `exp_p v`, staying in the neighbourhood, having the
-length of the radial segment, and parametrized proportionally to arc length, is the radial
-geodesic traversed affinely: `γ t = exp_p (((t - a) / (b - a)) • v)` on `[a, b]`. -/
+/-- *Uniqueness of the constant-speed radial minimizer.* A piecewise $`C^1` curve on $`[a, b]` from
+the centre {lean}`p` of a normal neighbourhood to $`\exp_p v`, staying in the neighbourhood, having
+the length of the radial segment, and parametrized proportionally to arc length, is the radial
+geodesic traversed affinely: $`\gamma t = \exp_p (((t - a) / (b - a)) \cdot v)` on $`[a, b]`. -/
 theorem IsNormalDomain.eqOn_riemannianExp_smul_of_pathELength_eq_of_piecewise
     (h : IsNormalDomain I M p U) (hv : v ∈ U) (hγ : IsPiecewiseContMDiffOn I 1 γ a b)
     (hγU : MapsTo γ (Icc a b) (riemannianExp I M p '' U)) (hγa : γ a = p)
@@ -94,9 +99,9 @@ theorem IsNormalDomain.eqOn_riemannianExp_smul_of_pathELength_eq_of_piecewise
   · simp
   · rw [mul_div_cancel_right₀ _ (norm_ne_zero_iff.2 hv0)]
 
-/-- A piecewise `C¹` curve on `[a, b]` from the centre `p` of a normal neighbourhood to `exp_p v`,
-staying in the neighbourhood, no longer than the radial segment, and parametrized proportionally
-to arc length, is the radial geodesic traversed affinely. -/
+/-- A piecewise $`C^1` curve on $`[a, b]` from the centre {lean}`p` of a normal neighbourhood to
+$`\exp_p v`, staying in the neighbourhood, no longer than the radial segment, and parametrized
+proportionally to arc length, is the radial geodesic traversed affinely. -/
 theorem IsNormalDomain.eqOn_riemannianExp_smul_of_pathELength_le_of_piecewise
     (h : IsNormalDomain I M p U) (hv : v ∈ U) (hγ : IsPiecewiseContMDiffOn I 1 γ a b)
     (hγU : MapsTo γ (Icc a b) (riemannianExp I M p '' U)) (hγa : γ a = p)
@@ -109,10 +114,10 @@ theorem IsNormalDomain.eqOn_riemannianExp_smul_of_pathELength_le_of_piecewise
   h.eqOn_riemannianExp_smul_of_pathELength_eq_of_piecewise hv hγ hγU hγa hγb
     (le_antisymm hlen (h.pathELength_riemannianExp_smul_le_of_piecewise hv hγ hγU hγa hγb)) hspeed
 
-/-- **Uniqueness of minimizing geodesics in a normal neighbourhood.** A geodesic segment on
-`[0, 1]` from the centre `p` of a normal neighbourhood to `exp_p v` that stays in the
+/-- *Uniqueness of minimizing geodesics in a normal neighbourhood.* A geodesic segment on
+$`[0, 1]` from the centre {lean}`p` of a normal neighbourhood to $`\exp_p v` that stays in the
 neighbourhood and is no longer than the radial segment is the radial segment
-`t ↦ exp_p (t • v)`. -/
+$`t \mapsto \exp_p (t \cdot v)`. -/
 theorem IsNormalDomain.eqOn_riemannianExp_smul_of_geodesic_pathELength_le
     (h : IsNormalDomain I M p U) (hv : v ∈ U) (hγ : IsGeodesicCurveOn I γ (Icc 0 1))
     (hγU : MapsTo γ (Icc 0 1) (riemannianExp I M p '' U)) (hγ0 : γ 0 = p)
@@ -132,10 +137,10 @@ theorem IsNormalDomain.eqOn_riemannianExp_smul_of_geodesic_pathELength_le
   simpa using h.eqOn_riemannianExp_smul_of_pathELength_le_of_piecewise hv hγ' hγU hγ0 hγ1 hlen
     hspeed
 
-/-- A geodesic from the centre of a normal ball that reaches `exp_p v` with the same length
-as the radial segment to `v` agrees with that radial segment on `[0, 1]`. The initial velocity
-of the competitor need not be assumed to lie in the normal ball: equality of lengths implies
-that it has the same norm as `v`. -/
+/-- A geodesic from the centre of a normal ball that reaches $`\exp_p v` with the same length as the
+radial segment to {lean}`v` agrees with that radial segment on $`[0, 1]`. The initial velocity of
+the competitor need not be assumed to lie in the normal ball: equality of lengths implies that it
+has the same norm as {lean}`v`. -/
 theorem IsNormalDomain.eqOn_riemannianExp_smul_of_geodesic_pathELength_eq
     {p : M} {r : ℝ} (h : IsNormalDomain I M p
       (Metric.ball (0 : TangentSpace I p) r))

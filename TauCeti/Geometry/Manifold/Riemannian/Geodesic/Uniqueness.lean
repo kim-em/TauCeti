@@ -9,6 +9,8 @@ public import TauCeti.Geometry.Manifold.Riemannian.Geodesic.Smoothness
 import TauCeti.Geometry.Manifold.IntegralCurve.Interval
 import TauCeti.Topology.FiberBundle.Separation
 
+set_option doc.verso true
+
 /-!
 # Uniqueness of geodesic segments from initial data
 
@@ -22,9 +24,11 @@ velocity lifts also suffices, including at the left endpoint of a closed interva
 
 ## References
 
-* J. M. Lee, *Introduction to Riemannian Manifolds*, second edition, Chapters 4 and 10.
-* The comparison uses `isMIntegralCurveOn_curveVelocityLiftWithin_iff` and the one-sided
-  integral-curve uniqueness theorem `IsMIntegralCurveOn.eqOn_of_isPreconnected`.
+* J. M. Lee, _Introduction to Riemannian Manifolds_, second edition, Chapters 4 and 10.
+* The comparison uses
+  {name (full := TauCeti.Manifold.isMIntegralCurveOn_curveVelocityLiftWithin_iff)}`isMIntegralCurveOn_curveVelocityLiftWithin_iff`
+  and the one-sided integral-curve uniqueness theorem
+  {name}`IsMIntegralCurveOn.eqOn_of_isPreconnected`.
 -/
 
 public noncomputable section

@@ -15,65 +15,78 @@ import TauCeti.Geometry.Manifold.DifferentialForm.DegreeOne
 import TauCeti.Geometry.Manifold.DifferentialForm.Poincare
 import TauCeti.Geometry.Manifold.IsManifold.Basic
 import TauCeti.Geometry.Manifold.MFDeriv.NormedSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Flat Riemannian metrics and local Euclidean isometries
 
-A smooth Riemannian manifold `(M, g)` is locally isometric to Euclidean space around a point `x₀`
-when `x₀` admits an open neighbourhood carrying a local Riemannian isometry (or a smooth Riemannian
-isometry onto an open ball centred at the origin) to `EuclideanSpace ℝ (Fin (Module.finrank ℝ E))`.
+A smooth Riemannian manifold $`(M, g)` is locally isometric to Euclidean space around a point $`x_0`
+when $`x_0` admits an open neighbourhood carrying a local Riemannian isometry (or a smooth
+Riemannian isometry onto an open ball centred at the origin) to
+$`\operatorname{EuclideanSpace}(\mathbb{R}, \operatorname{Fin}(\operatorname{finrank}_{\mathbb{R}}(E)))`.
 
 This file proves the fundamental characterization of flat Riemannian metrics: at every interior
-point `x₀`, the curvature tensor of the Levi-Civita connection vanishes on a neighbourhood of `x₀`
-if and only if `x₀` admits an open neighbourhood isometric to an open ball in Euclidean space (or
-carrying a local Riemannian isometry to Euclidean space). Consequently, on an open set `U` of
-interior points (and on any open set when `M` is boundaryless), the curvature tensor vanishes at
-every point of `U` if and only if every point of `U` admits a local Euclidean isometry.
+point $`x_0`, the curvature tensor of the Levi-Civita connection vanishes on a neighbourhood of
+$`x_0` if and only if $`x_0` admits an open neighbourhood isometric to an open ball in Euclidean
+space (or carrying a local Riemannian isometry to Euclidean space). Consequently, on an open set
+$`U` of interior points (and on any open set when $`M` is boundaryless), the curvature tensor
+vanishes at every point of $`U` if and only if every point of $`U` admits a local Euclidean
+isometry.
 
 The flat-implies-isometric direction chains four ingredients:
 
-1. Because `leviCivitaConnection I M` is metric-compatible and has vanishing curvature near `x₀`,
-   `IsMetricCompatible.exists_orthonormal_isLocalFrameOn_parallel_of_isInteriorPoint` produces a
-   smooth local orthonormal parallel frame `(s i)` on an open neighbourhood `W₁` of `x₀` extending
-   an orthonormal basis `b₀` of `TangentSpace I x₀`.
-2. Because `leviCivitaConnection I M` is torsion-free, parallel vector fields commute
-   (`CovariantDerivative.IsTorsionFree.mlieBracket_eq_zero_of_cov_eq_zero`), and any differentiable
-   one-form whose pairings with a local parallel frame have vanishing differentials at a point is
-   closed there (`CovariantDerivative.IsTorsionFree.mextDeriv_eq_zero_of_isLocalFrameOn`).
-   Applied to the dual coframe one-forms `α i (y) = ⟪s i y, ·⟫`, whose pairings `α i (s j) = δ_{ij}`
-   are constant on `W₁`, each `α i` is closed on `W₁`.
-3. By the manifold Poincaré lemma (`TauCeti.exists_mextDeriv_eq_nhds`), near `x₀` each `α i` is the
-   exterior derivative of a smooth function `f i : M → ℝ`, so `mvfderiv I (f i) y = ⟪s i y, ·⟫`.
-4. Given any linear isometric equivalence `L : TangentSpace I x₀ ≃ₗᵢ[ℝ] F`, the smooth map
-   `Φ y = ∑ i, (f i y - f i x₀) • L (b₀ i)` sends `x₀` to `0`, has differential `L` at `x₀`, and
-   preserves inner products on every tangent space near `x₀`. The manifold inverse function theorem
-   (`TauCeti.exists_riemannianIsometry_ball_of_inner_mfderiv_eq`) restricts `Φ` to a smooth
-   `RiemannianIsometry` from an open neighbourhood of `x₀` onto an open ball around `0 : F`.
+1. Because $`\operatorname{leviCivitaConnection}(I, M)` is metric-compatible and has vanishing
+   curvature near $`x_0`,
+   {name (full := CovariantDerivative.IsMetricCompatible.exists_orthonormal_isLocalFrameOn_parallel_of_isInteriorPoint)}`IsMetricCompatible.exists_orthonormal_isLocalFrameOn_parallel_of_isInteriorPoint`
+   produces a smooth local orthonormal parallel frame $`(s(i))` on an open neighbourhood $`W_1` of
+   $`x_0` extending an orthonormal basis $`b_0` of $`\operatorname{TangentSpace}(I, x_0)`.
+2. Because $`\operatorname{leviCivitaConnection}(I, M)` is torsion-free, parallel vector fields
+   commute ({name}`CovariantDerivative.IsTorsionFree.mlieBracket_eq_zero_of_cov_eq_zero`), and any
+   differentiable one-form whose pairings with a local parallel frame have vanishing differentials
+   at a point is closed there
+   ({name}`CovariantDerivative.IsTorsionFree.mextDeriv_eq_zero_of_isLocalFrameOn`). Applied to the
+   dual coframe one-forms $`\alpha(i)(y) = \langle s(i)(y), \cdot \rangle`, whose pairings
+   $`\alpha(i)(s(j)) = \delta_{ij}` are constant on $`W_1`, each $`\alpha i` is closed on $`W_1`.
+3. By the manifold Poincaré lemma ({name}`TauCeti.exists_mextDeriv_eq_nhds`), near $`x_0` each
+   $`\alpha i` is the exterior derivative of a smooth function $`f i : M \to \mathbb{R}`, so
+   $`\operatorname{mvfderiv}(I, f(i), y) = \langle s(i)(y), \cdot \rangle`.
+4. Given any linear isometric equivalence $`L : T_{x_0}M \to F`, the smooth map
+   $`\Phi(y) = \sum_i (f(i)(y) - f(i)(x_0)) \cdot L(b_0(i))` sends $`x_0` to $`0`, has differential
+   $`L` at $`x_0`, and preserves inner products on every tangent space near $`x_0`. The manifold
+   inverse function theorem ({name}`TauCeti.exists_riemannianIsometry_ball_of_inner_mfderiv_eq`)
+   restricts $`\Phi` to a smooth {name (full := TauCeti.RiemannianIsometry)}`RiemannianIsometry`
+   from an open neighbourhood of $`x_0` onto an open ball around $`0 : F`.
 
-The converse (`TauCeti.curvatureTensor_leviCivitaConnection_eq_zero_of_isLocalRiemannianIsometry`)
-needs no interior-point hypothesis: a local Riemannian isometry from an open submanifold `W` into a
-real inner-product space `F` pulls back the vanishing Euclidean curvature tensor to `W`, and the
-inclusion `W → M` (`TauCeti.IsLocalRiemannianIsometry.subtype_val`) pushes that vanishing to `M`.
+The converse
+({forward}`TauCeti.curvatureTensor_leviCivitaConnection_eq_zero_of_isLocalRiemannianIsometry`) needs
+no interior-point hypothesis: a local Riemannian isometry from an open submanifold $`W` into a real
+inner-product space $`F` pulls back the vanishing Euclidean curvature tensor to $`W`, and the
+inclusion $`W \to M` ({name}`TauCeti.IsLocalRiemannianIsometry.subtype_val`) pushes that vanishing
+to $`M`.
 
 ## Main results
 
-* `TauCeti.exists_riemannianIsometry_ball_of_eventually_curvatureTensor_eq_zero_of_isInteriorPoint`:
-  from vanishing curvature near an interior point `x₀` and `L : TangentSpace I x₀ ≃ₗᵢ[ℝ] F`,
-  constructs a `RiemannianIsometry` from an open neighbourhood of `x₀` onto `Metric.ball (0 : F) r`
-  sending `x₀` to `0`.
-* `TauCeti.curvatureTensor_leviCivitaConnection_eq_zero_of_isLocalRiemannianIsometry`: any local
-  Riemannian isometry from an open neighbourhood into `F` forces the curvature tensor to vanish.
-* `TauCeti.eventually_curvatureTensor_leviCivitaConnection_eq_zero_iff` (and its
-  `of_isInteriorPoint` and `ball` forms): germ equivalence at a point.
-* `TauCeti.forall_curvatureTensor_leviCivitaConnection_eq_zero_iff` (and its `of_isInteriorPoint`
-  and `Bundle.ContMDiffRiemannianMetric` forms): flat curvature on an open set is equivalent to a
-  local Euclidean isometry around every point of that set.
+* {forward}`TauCeti.exists_riemannianIsometry_ball_of_eventually_curvatureTensor_eq_zero_of_isInteriorPoint`:
+  from vanishing curvature near an interior point $`x_0` and $`L`, a linear isometric equivalence
+  from $`\operatorname{TangentSpace}(I, x_0)` to $`F`, constructs a
+  {name (full := TauCeti.RiemannianIsometry)}`RiemannianIsometry` from an open neighbourhood of
+  $`x_0` onto {name}`Metric.ball` of radius $`r` around $`0` in $`F` sending $`x_0` to $`0`.
+* {forward}`TauCeti.curvatureTensor_leviCivitaConnection_eq_zero_of_isLocalRiemannianIsometry`: any
+  local Riemannian isometry from an open neighbourhood into $`F` forces the curvature tensor to
+  vanish.
+* {forward}`TauCeti.eventually_curvatureTensor_leviCivitaConnection_eq_zero_iff` (and its
+  interior-point and ball forms): germ equivalence at a point.
+* {forward}`TauCeti.forall_curvatureTensor_leviCivitaConnection_eq_zero_iff` (and its
+  interior-point and {name}`Bundle.ContMDiffRiemannianMetric` forms): flat curvature on an
+  open set is equivalent to a local Euclidean isometry around every point of that set.
 
 ## References
 
-* J. M. Lee, *Introduction to Riemannian Manifolds*, 2nd ed., Springer GTM 176 (2018),
+* J. M. Lee, _Introduction to Riemannian Manifolds_, 2nd ed., Springer GTM 176 (2018),
   Theorem 7.10 and Proposition 7.11.
-* M. Spivak, *A Comprehensive Introduction to Differential Geometry*, Vol. II, 3rd ed.,
+* M. Spivak, _A Comprehensive Introduction to Differential Geometry_, Vol. II, 3rd ed.,
   Publish or Perish (1999), Chapter 6, Theorem 13.
 -/
 
@@ -97,8 +110,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [IsContMDiffRiemannianBundle I ∞ E (fun x : M ↦ TangentSpace I x)]
   {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F]
 
-/-- **A local Riemannian isometry from an open submanifold to a real inner-product space forces the
-curvature tensor to vanish.** No interior-point or boundaryless assumption is needed. -/
+/-- *A local Riemannian isometry from an open submanifold to a real inner-product space forces the
+curvature tensor to vanish.* No interior-point or boundaryless assumption is needed. -/
 theorem curvatureTensor_leviCivitaConnection_eq_zero_of_isLocalRiemannianIsometry
     {W : Opens M} {f : W → F} (hf : IsLocalRiemannianIsometry I 𝓘(ℝ, F) f) {x : M} (hx : x ∈ W) :
     (leviCivitaConnection I M).curvatureTensor x = 0 := by
@@ -123,8 +136,9 @@ theorem curvatureTensor_leviCivitaConnection_eq_zero_of_isLocalRiemannianIsometr
     rw [← hι.mfderiv_curvatureTensor, hW0, map_zero]
   exact hM0
 
-/-- If an open submanifold `W` is Riemannian-isometric to an open subset `B` of a real
-inner-product space `F`, then the curvature tensor of `M` vanishes at every point of `W`. -/
+/-- If an open submanifold {lean}`W` is Riemannian-isometric to an open subset {lean}`B` of a real
+inner-product space {lean}`F`, then the curvature tensor of {lean}`M` vanishes at every point of
+{lean}`W`. -/
 theorem curvatureTensor_leviCivitaConnection_eq_zero_of_riemannianIsometry_opens
     {W : Opens M} {B : Opens F} (Ψ : RiemannianIsometry I 𝓘(ℝ, F) W B) {x : M} (hx : x ∈ W) :
     (leviCivitaConnection I M).curvatureTensor x = 0 :=
@@ -144,11 +158,13 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [T2Space M]
   [IsContMDiffRiemannianBundle I ∞ E (fun x : M ↦ TangentSpace I x)]
 
-/-- **Flat curvature near an interior point produces a local Riemannian isometry onto an open ball
-of any isometric model space `F`.** Given `L : TangentSpace I x₀ ≃ₗᵢ[ℝ] F`, there exist an open
-neighbourhood `W ⊆ U` of `x₀`, a radius `r > 0`, and a smooth `RiemannianIsometry`
-`Ψ : RiemannianIsometry I 𝓘(ℝ, F) W (⟨Metric.ball (0 : F) r, Metric.isOpen_ball⟩ : Opens F)`
-sending `x₀` to `0` whose differential at `x₀` realizes `L`. -/
+/-- *Flat curvature near an interior point produces a local Riemannian isometry onto an open ball of
+any isometric model space {lean}`F`.* Given {lean}`L : TangentSpace I x₀ ≃ₗᵢ[ℝ] F`, there exist an
+open neighbourhood $`W \subseteq U` of {lean}`x₀`, a radius $`r > 0`, and a smooth
+{name}`RiemannianIsometry` $`\Psi`, a {name}`RiemannianIsometry` for the models $`I` and
+$`\mathcal{I}(\mathbb{R}, F)` from $`W` onto the ball {name}`Metric.ball` of radius $`r` around $`0`
+in $`F` (an element of {name}`Opens` by {name}`Metric.isOpen_ball`) sending {lean}`x₀` to $`0` whose
+differential at {lean}`x₀` realizes {lean}`L`. -/
 theorem exists_riemannianIsometry_ball_of_eventually_curvatureTensor_eq_zero_of_isInteriorPoint
     {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F]
     {x₀ : M} (hx₀ : I.IsInteriorPoint x₀)
@@ -240,8 +256,8 @@ theorem exists_riemannianIsometry_ball_of_eventually_curvatureTensor_eq_zero_of_
     (OrthonormalBasis.mk (horth₁ y hy.1) (hframe₁.generating hy.1)).inner_sum_inner_smul
       hLb_orth v w
 
-/-- **Existence of an injective local Riemannian isometry into any isometric model space `F` from
-vanishing curvature near an interior point.** -/
+/-- *Existence of an injective local Riemannian isometry into any isometric model space {lean}`F`
+from vanishing curvature near an interior point.* -/
 theorem exists_isLocalRiemannianIsometry_of_eventually_curvatureTensor_eq_zero_of_isInteriorPoint
     {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F]
     {x₀ : M} (hx₀ : I.IsInteriorPoint x₀)
@@ -269,10 +285,10 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
   [IsContMDiffRiemannianBundle I ∞ E (fun x : M ↦ TangentSpace I x)]
 
-/-- **Local Euclidean-isometry characterization of flat curvature at an interior point (open-ball
-isometry form).** Near an interior point `x₀`, the curvature tensor vanishes if and only if `x₀`
-admits an open neighbourhood Riemannian-isometric to an open ball around `0` in
-`EuclideanSpace ℝ (Fin (Module.finrank ℝ E))`. -/
+/-- *Local Euclidean-isometry characterization of flat curvature at an interior point (open-ball
+isometry form).* Near an interior point {lean}`x₀`, the curvature tensor vanishes if and only if
+{lean}`x₀` admits an open neighbourhood Riemannian-isometric to an open ball around $`0` in
+{lean}`EuclideanSpace ℝ (Fin (Module.finrank ℝ E))`. -/
 theorem eventually_curvatureTensor_leviCivitaConnection_eq_zero_iff_ball_of_isInteriorPoint
     {x₀ : M} (hx₀ : I.IsInteriorPoint x₀) :
     (∀ᶠ y in 𝓝 x₀, (leviCivitaConnection I M).curvatureTensor y = 0) ↔
@@ -292,9 +308,10 @@ theorem eventually_curvatureTensor_leviCivitaConnection_eq_zero_iff_ball_of_isIn
     exact eventually_of_mem (W.isOpen.mem_nhds hx₀W) fun y hy ↦
       curvatureTensor_leviCivitaConnection_eq_zero_of_riemannianIsometry_opens Ψ hy
 
-/-- **Local Euclidean-isometry characterization of flat curvature at an interior point.** Near an
-interior point `x₀`, the curvature tensor vanishes if and only if `x₀` admits an open neighbourhood
-carrying a local Riemannian isometry into `EuclideanSpace ℝ (Fin (Module.finrank ℝ E))`. -/
+/-- *Local Euclidean-isometry characterization of flat curvature at an interior point.* Near an
+interior point {lean}`x₀`, the curvature tensor vanishes if and only if {lean}`x₀` admits an open
+neighbourhood carrying a local Riemannian isometry into
+{lean}`EuclideanSpace ℝ (Fin (Module.finrank ℝ E))`. -/
 theorem eventually_curvatureTensor_leviCivitaConnection_eq_zero_iff_of_isInteriorPoint
     {x₀ : M} (hx₀ : I.IsInteriorPoint x₀) :
     (∀ᶠ y in 𝓝 x₀, (leviCivitaConnection I M).curvatureTensor y = 0) ↔
@@ -311,8 +328,8 @@ theorem eventually_curvatureTensor_leviCivitaConnection_eq_zero_iff_of_isInterio
     exact eventually_of_mem (W.isOpen.mem_nhds hx₀W) fun y hy ↦
       curvatureTensor_leviCivitaConnection_eq_zero_of_isLocalRiemannianIsometry hf hy
 
-/-- **Flat curvature on an open set of interior points is equivalent to a local Euclidean isometry
-around every point of that set.** -/
+/-- *Flat curvature on an open set of interior points is equivalent to a local Euclidean isometry
+around every point of that set.* -/
 theorem forall_curvatureTensor_leviCivitaConnection_eq_zero_iff_of_isInteriorPoint
     {U : Set M} (hU : IsOpen U) (hUint : ∀ x ∈ U, I.IsInteriorPoint x) :
     (∀ x ∈ U, (leviCivitaConnection I M).curvatureTensor x = 0) ↔
@@ -336,8 +353,8 @@ section Boundaryless
 
 variable [BoundarylessManifold I M]
 
-/-- **Local Euclidean-isometry characterization of flat curvature at a point of a boundaryless
-manifold (open-ball isometry form).** -/
+/-- *Local Euclidean-isometry characterization of flat curvature at a point of a boundaryless
+manifold (open-ball isometry form).* -/
 theorem eventually_curvatureTensor_leviCivitaConnection_eq_zero_iff_ball {x₀ : M} :
     (∀ᶠ y in 𝓝 x₀, (leviCivitaConnection I M).curvatureTensor y = 0) ↔
       ∃ (W : Opens M) (hx₀W : x₀ ∈ W) (r : ℝ) (_ : 0 < r)
@@ -348,8 +365,8 @@ theorem eventually_curvatureTensor_leviCivitaConnection_eq_zero_iff_ball {x₀ :
   eventually_curvatureTensor_leviCivitaConnection_eq_zero_iff_ball_of_isInteriorPoint
     BoundarylessManifold.isInteriorPoint
 
-/-- **Local Euclidean-isometry characterization of flat curvature at a point of a boundaryless
-manifold.** -/
+/-- *Local Euclidean-isometry characterization of flat curvature at a point of a boundaryless
+manifold.* -/
 theorem eventually_curvatureTensor_leviCivitaConnection_eq_zero_iff {x₀ : M} :
     (∀ᶠ y in 𝓝 x₀, (leviCivitaConnection I M).curvatureTensor y = 0) ↔
       ∃ (W : Opens M) (_ : x₀ ∈ W) (f : W → EuclideanSpace ℝ (Fin (Module.finrank ℝ E))),
@@ -358,8 +375,8 @@ theorem eventually_curvatureTensor_leviCivitaConnection_eq_zero_iff {x₀ : M} :
   eventually_curvatureTensor_leviCivitaConnection_eq_zero_iff_of_isInteriorPoint
     BoundarylessManifold.isInteriorPoint
 
-/-- **Flat curvature on an open set is equivalent to a local Euclidean isometry around every point
-of that set.** -/
+/-- *Flat curvature on an open set is equivalent to a local Euclidean isometry around every point
+of that set.* -/
 theorem forall_curvatureTensor_leviCivitaConnection_eq_zero_iff {U : Set M} (hU : IsOpen U) :
     (∀ x ∈ U, (leviCivitaConnection I M).curvatureTensor x = 0) ↔
       ∀ x ∈ U, ∃ (W : Opens M) (hxW : x ∈ W) (r : ℝ) (_ : 0 < r)
@@ -371,7 +388,7 @@ theorem forall_curvatureTensor_leviCivitaConnection_eq_zero_iff {U : Set M} (hU 
   forall_curvatureTensor_leviCivitaConnection_eq_zero_iff_of_isInteriorPoint hU
     fun _ _ ↦ BoundarylessManifold.isInteriorPoint
 
-/-- **Global characterization of flat Riemannian manifolds.** A boundaryless Riemannian manifold has
+/-- *Global characterization of flat Riemannian manifolds.* A boundaryless Riemannian manifold has
 vanishing curvature tensor everywhere if and only if every point admits an open neighbourhood
 isometric to an open Euclidean ball. -/
 theorem curvatureTensor_leviCivitaConnection_eq_zero_iff :
@@ -397,9 +414,9 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [T2Space M] [IsManifold I ∞ M]
 
-/-- For a bundled smooth Riemannian metric `g`, vanishing of the curvature tensor near an interior
-point `x₀` is equivalent to the existence of a smooth Riemannian isometry from `(W, g|_W)` onto an
-open Euclidean ball sending `x₀` to `0`. -/
+/-- For a bundled smooth Riemannian metric {lean}`g`, vanishing of the curvature tensor near an
+interior point {lean}`x₀` is equivalent to the existence of a smooth Riemannian isometry from
+$`(W, g|_W)` onto an open Euclidean ball sending {lean}`x₀` to $`0`. -/
 theorem eventually_curvatureTensor_leviCivitaConnection_eq_zero_iff_of_isInteriorPoint
     (g : ContMDiffRiemannianMetric I ∞ E (fun x : M ↦ TangentSpace I x)) {x₀ : M}
     (hx₀ : I.IsInteriorPoint x₀) :
@@ -422,8 +439,9 @@ theorem eventually_curvatureTensor_leviCivitaConnection_eq_zero_iff_of_isInterio
       (exists_congr fun W ↦ exists_congr fun _ ↦ exists_congr fun _ ↦ exists_congr fun _ ↦ by
         rw [g.riemannianBundle_restrictOpenTangentSpace_eq W])
 
-/-- For a bundled smooth Riemannian metric `g`, vanishing of the curvature tensor on an open set
-`U` of interior points is equivalent to a local Euclidean isometry around every point of `U`. -/
+/-- For a bundled smooth Riemannian metric {lean}`g`, vanishing of the curvature tensor on an open
+set {lean}`U` of interior points is equivalent to a local Euclidean isometry around every point of
+{lean}`U`. -/
 theorem forall_curvatureTensor_leviCivitaConnection_eq_zero_iff_of_isInteriorPoint
     (g : ContMDiffRiemannianMetric I ∞ E (fun x : M ↦ TangentSpace I x)) {U : Set M}
     (hU : IsOpen U) (hUint : ∀ x ∈ U, I.IsInteriorPoint x) :
@@ -451,9 +469,9 @@ section Boundaryless
 
 variable [BoundarylessManifold I M]
 
-/-- For a bundled smooth Riemannian metric `g` on a boundaryless manifold, vanishing of the
-curvature tensor near `x₀` is equivalent to the existence of a smooth Riemannian isometry from
-`(W, g|_W)` onto an open Euclidean ball sending `x₀` to `0`. -/
+/-- For a bundled smooth Riemannian metric {lean}`g` on a boundaryless manifold, vanishing of the
+curvature tensor near {lean}`x₀` is equivalent to the existence of a smooth Riemannian isometry from
+$`(W, g|_W)` onto an open Euclidean ball sending {lean}`x₀` to $`0`. -/
 theorem eventually_curvatureTensor_leviCivitaConnection_eq_zero_iff
     (g : ContMDiffRiemannianMetric I ∞ E (fun x : M ↦ TangentSpace I x)) {x₀ : M} :
     (∀ᶠ y in 𝓝 x₀, (letI : RiemannianBundle (fun x : M ↦ TangentSpace I x) :=
@@ -469,9 +487,9 @@ theorem eventually_curvatureTensor_leviCivitaConnection_eq_zero_iff
   g.eventually_curvatureTensor_leviCivitaConnection_eq_zero_iff_of_isInteriorPoint
     BoundarylessManifold.isInteriorPoint
 
-/-- For a bundled smooth Riemannian metric `g` on a boundaryless manifold, vanishing of the
-curvature tensor on an open set `U` is equivalent to a local Euclidean isometry around every point
-of `U`. -/
+/-- For a bundled smooth Riemannian metric {lean}`g` on a boundaryless manifold, vanishing of the
+curvature tensor on an open set {lean}`U` is equivalent to a local Euclidean isometry around every
+point of {lean}`U`. -/
 theorem forall_curvatureTensor_leviCivitaConnection_eq_zero_iff
     (g : ContMDiffRiemannianMetric I ∞ E (fun x : M ↦ TangentSpace I x)) {U : Set M}
     (hU : IsOpen U) :

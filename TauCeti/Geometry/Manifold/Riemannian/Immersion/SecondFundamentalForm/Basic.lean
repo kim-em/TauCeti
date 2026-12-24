@@ -7,45 +7,50 @@ module
 
 public import TauCeti.Geometry.Manifold.Riemannian.Immersion.Normal.Bundle
 public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.AlongMap.Torsion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The second fundamental form of an immersion into a Riemannian manifold
 
-Let `f : M → N` be a map into a manifold whose tangent spaces carry a Riemannian metric, and let
-`∇` be a covariant derivative on the tangent bundle of `N`. For vector fields `X` and `Y` on `M`,
-`df Y : x ↦ df_x (Y x)` is a tangent field along `f`, and `∇_X (df Y)` denotes its covariant
-derivative along `f` (`CovariantDerivative.alongMap`). The tangent space `T_{f x} N` splits
-orthogonally into the range of `df_x` and the normal space `ν_x = (range df_x)ᗮ`
-(`TauCeti.orthogonalNormalSpace`).
+Let $`f : M \to N` be a map into a manifold whose tangent spaces carry a Riemannian metric, and let
+$`\nabla` be a covariant derivative on the tangent bundle of $`N`. For vector fields $`X` and $`Y`
+on $`M`, $`df(Y) : x \mapsto df_x(Y(x))` is a tangent field along $`f`, and $`\nabla_X(df(Y))`
+denotes its covariant derivative along $`f` ({name}`CovariantDerivative.alongMap`). The tangent
+space $`T_{f x} N` splits orthogonally into the range of $`df_x` and the normal space
+$`\nu_x = (\operatorname{range} df_x)^{\perp}` ({name}`TauCeti.orthogonalNormalSpace`).
 
-* The **second fundamental form** `TauCeti.immersionSecondFundamentalForm` is the normal part
-  `B(X, Y) = (∇_X (df Y))^⊥`.
-* The **shape operator** `TauCeti.immersionShapeOperator` of a field `ν` along `f` is the
-  tangential part `S_ν X = -(∇_X ν)^⊤`, a vector of `range df_x ⊆ T_{f x} N`.
-* The **normal connection** `TauCeti.immersionNormalConnection` is the normal part
-  `∇^⊥_X ν = (∇_X ν)^⊥`.
+* The *second fundamental form* {forward}`TauCeti.immersionSecondFundamentalForm` is the normal part
+  $`B(X, Y) = (\nabla_X(df(Y)))^{\perp}`.
+* The *shape operator* {forward}`TauCeti.immersionShapeOperator` of a field $`\nu` along $`f` is the
+  tangential part $`S_{\nu} X = -(\nabla_X \nu)^{\top}`, a vector of
+  $`\operatorname{range} df_x \subseteq T_{f x} N`.
+* The *normal connection* {forward}`TauCeti.immersionNormalConnection` is the normal part
+  $`\nabla^{\perp}_X \nu = (\nabla_X \nu)^{\perp}`.
 
-These are the ambient-valued forms used for embedded submanifolds: the tangent part of a vector
-of `T_{f x} N` is kept in `range df_x` rather than pulled back to `T_x M`. All three are defined
-for every map `f`; the theorems carry the hypotheses they need.
+These are the ambient-valued forms used for embedded submanifolds: the tangent part of a vector of
+$`T_{f x} N` is kept in $`\operatorname{range} df_x` rather than pulled back to $`T_x M`. All three
+are defined for every map $`f`; the theorems carry the hypotheses they need.
 
-The Gauss formula `∇_X (df Y) = (∇_X (df Y))^⊤ + B(X, Y)` is the orthogonal decomposition
-(`TauCeti.starProjection_range_add_immersionSecondFundamentalForm`). The second fundamental form
-is additive in `Y` and `C^∞(M)`-linear in it: the Leibniz term `(X g) df Y` is tangent, so the
-normal projection removes it (`TauCeti.immersionSecondFundamentalForm_smul_right`). The normal
-connection is additive in `ν` and satisfies the Leibniz rule on normal fields
-(`TauCeti.immersionNormalConnection_smul`), and the shape operator is additive in `ν` and
-`C^∞(M)`-linear on normal fields (`TauCeti.immersionShapeOperator_smul`). Both are
-`C^∞(M)`-linear in `X`.
+The Gauss formula $`\nabla_X(df(Y)) = (\nabla_X(df(Y)))^{\top} + B(X, Y)` is the orthogonal
+decomposition ({forward}`TauCeti.starProjection_range_add_immersionSecondFundamentalForm`). The
+second fundamental form is additive in $`Y` and $`C^{\infty}(M)`-linear in it: the Leibniz term
+$`(X g)\, df(Y)` is tangent, so the normal projection removes it
+({forward}`TauCeti.immersionSecondFundamentalForm_smul_right`). The normal connection is additive in
+$`\nu` and satisfies the Leibniz rule on normal fields
+({forward}`TauCeti.immersionNormalConnection_smul`), and the shape operator is additive in $`\nu`
+and $`C^{\infty}(M)`-linear on normal fields ({forward}`TauCeti.immersionShapeOperator_smul`). Both
+are $`C^{\infty}(M)`-linear in $`X`.
 
-For a torsion-free `∇` and a `C²` map `f`, the second fundamental form is symmetric
-(`TauCeti.immersionSecondFundamentalForm_comm`). This rests on the pulled-back torsion identity
-`∇_X (df Y) - ∇_Y (df X) = df [X, Y]`
-(`CovariantDerivative.alongMap_mfderiv_sub_alongMap_mfderiv`), which is tangent.
+For a torsion-free $`\nabla` and a $`C^2` map $`f`, the second fundamental form is symmetric
+({forward}`TauCeti.immersionSecondFundamentalForm_comm`). This rests on the pulled-back torsion
+identity $`\nabla_X(df(Y)) - \nabla_Y(df(X)) = df([X, Y])`
+({name}`CovariantDerivative.alongMap_mfderiv_sub_alongMap_mfderiv`), which is tangent.
 
 ## References
 
-* J. M. Lee, *Introduction to Riemannian Manifolds*, second edition, Chapters 7–8
+* J. M. Lee, _Introduction to Riemannian Manifolds_, second edition, Chapters 7–8
   (curvature and submanifolds), the convention reference of the RiemannianGeometry roadmap.
 -/
 
@@ -70,35 +75,39 @@ variable
 
 section Definitions
 
-/-- The **second fundamental form** `B(X, Y) = (∇_X (df Y))^⊥` of a map `f : M → N` at `x`: the
-normal part of the covariant derivative along `f`, in the direction `X x`, of the tangent field
-`df Y : y ↦ df_y (Y y)` along `f`. -/
+/-- The *second fundamental form* $`B(X, Y) = (\nabla_X(df(Y)))^{\perp}` of a map $`f : M \to N` at
+{lean}`x`: the normal part of the covariant derivative along {lean}`f`, in the direction
+{lean}`X x`, of the tangent field $`df(Y) : y \mapsto df_y(Y(y))` along {lean}`f`. -/
 noncomputable def immersionSecondFundamentalForm (X Y : Π x : M, TangentSpace I x) (x : M) :
     TangentSpace J (f x) :=
   (orthogonalNormalSpace I J f x).starProjection
     (cov.alongMap I f (fun y ↦ mfderiv I J f y (Y y)) x (X x))
 
-/-- The **shape operator** `S_ν X = -(∇_X ν)^⊤` of a map `f : M → N` at `x`, for a tangent field
-`ν` along `f`: minus the tangential part, in `range df_x`, of the covariant derivative of `ν` along
-`f` in the direction `X x`. -/
+/-- The *shape operator* $`S_{\nu} X = -(\nabla_X \nu)^{\top}` of a map $`f : M \to N` at {lean}`x`,
+for a tangent field {lean}`ν` along {lean}`f`: minus the tangential part, in
+$`\operatorname{range} df_x`, of the covariant derivative of {lean}`ν` along {lean}`f` in the
+direction {lean}`X x`. -/
 noncomputable def immersionShapeOperator (ν : Π x : M, TangentSpace J (f x))
     (X : Π x : M, TangentSpace I x) (x : M) : TangentSpace J (f x) :=
   -(LinearMap.range (mfderiv I J f x).toLinearMap).starProjection (cov.alongMap I f ν x (X x))
 
-/-- The **normal connection** `∇^⊥_X ν = (∇_X ν)^⊥` of a map `f : M → N` at `x`: the normal part
-of the covariant derivative of a field `ν` along `f` in the direction `X x`. -/
+/-- The *normal connection* $`\nabla^{\perp}_X \nu = (\nabla_X \nu)^{\perp}` of a map $`f : M \to N`
+at {lean}`x`: the normal part of the covariant derivative of a field {lean}`ν` along {lean}`f` in
+the direction {lean}`X x`.
+-/
 noncomputable def immersionNormalConnection (ν : Π x : M, TangentSpace J (f x))
     (X : Π x : M, TangentSpace I x) (x : M) : TangentSpace J (f x) :=
   (orthogonalNormalSpace I J f x).starProjection (cov.alongMap I f ν x (X x))
 
-/-- The second fundamental form is the normal part of the covariant derivative of `df Y`. -/
+/-- The second fundamental form is the normal part of the covariant derivative of
+$`\operatorname{df}(Y)`. -/
 theorem immersionSecondFundamentalForm_def (X Y : Π x : M, TangentSpace I x) (x : M) :
     immersionSecondFundamentalForm cov f X Y x =
       (orthogonalNormalSpace I J f x).starProjection
         (cov.alongMap I f (fun y ↦ mfderiv I J f y (Y y)) x (X x)) :=
   (rfl)
 
-/-- The shape operator is minus the tangential part of the covariant derivative of `ν`. -/
+/-- The shape operator is minus the tangential part of the covariant derivative of {lean}`ν`. -/
 theorem immersionShapeOperator_def (ν : Π x : M, TangentSpace J (f x))
     (X : Π x : M, TangentSpace I x) (x : M) :
     immersionShapeOperator cov f ν X x =
@@ -106,7 +115,7 @@ theorem immersionShapeOperator_def (ν : Π x : M, TangentSpace J (f x))
         (cov.alongMap I f ν x (X x)) :=
   (rfl)
 
-/-- The normal connection is the normal part of the covariant derivative of `ν`. -/
+/-- The normal connection is the normal part of the covariant derivative of {lean}`ν`. -/
 theorem immersionNormalConnection_def (ν : Π x : M, TangentSpace J (f x))
     (X : Π x : M, TangentSpace I x) (x : M) :
     immersionNormalConnection cov f ν X x =
@@ -124,8 +133,8 @@ theorem immersionSecondFundamentalForm_mem (X Y : Π x : M, TangentSpace I x) (x
     immersionSecondFundamentalForm cov f X Y x ∈ orthogonalNormalSpace I J f x :=
   Submodule.starProjection_apply_mem _ _
 
-/-- **The Gauss formula.** The covariant derivative of `df Y` along `f` is the sum of its
-tangential part and the second fundamental form. -/
+/-- *The Gauss formula.* The covariant derivative of $`\operatorname{df}(Y)` along {lean}`f` is the
+sum of its tangential part and the second fundamental form. -/
 theorem starProjection_range_add_immersionSecondFundamentalForm
     (X Y : Π x : M, TangentSpace I x) (x : M) :
     (LinearMap.range (mfderiv I J f x).toLinearMap).starProjection
@@ -136,7 +145,7 @@ theorem starProjection_range_add_immersionSecondFundamentalForm
   exact Submodule.starProjection_add_starProjection_orthogonal _
 
 /-- The second fundamental form pairs with a normal vector like the covariant derivative of
-`df Y`. -/
+$`\operatorname{df}(Y)`. -/
 theorem inner_immersionSecondFundamentalForm_of_mem (X Y : Π x : M, TangentSpace I x) {x : M}
     {w : TangentSpace J (f x)} (hw : w ∈ orthogonalNormalSpace I J f x) :
     inner ℝ (immersionSecondFundamentalForm cov f X Y x) w =
@@ -153,7 +162,7 @@ theorem immersionSecondFundamentalForm_add_left (X X' Y : Π x : M, TangentSpace
         immersionSecondFundamentalForm cov f X' Y x := by
   simp only [immersionSecondFundamentalForm_def, Pi.add_apply, map_add]
 
-/-- The second fundamental form is `C^∞(M)`-linear in its first argument. -/
+/-- The second fundamental form is $`C^{\infty}(M)`-linear in its first argument. -/
 @[simp]
 theorem immersionSecondFundamentalForm_smul_left (g : M → ℝ) (X Y : Π x : M, TangentSpace I x)
     (x : M) :
@@ -162,7 +171,7 @@ theorem immersionSecondFundamentalForm_smul_left (g : M → ℝ) (X Y : Π x : M
   simp only [immersionSecondFundamentalForm_def, Pi.smul_apply', map_smul]
 
 /-- The second fundamental form is additive in its second argument, for fields whose images
-under `df` are differentiable in the chart at `f x`. -/
+under $`df` are differentiable in the chart at {lean}`f x`. -/
 theorem immersionSecondFundamentalForm_add_right (X Y Y' : Π x : M, TangentSpace I x) {x : M}
     (hY : MDifferentiableAt I 𝓘(ℝ, F)
       (sectionCoord ℝ (F := F) f (fun y ↦ mfderiv I J f y (Y y)) (f x)) x)
@@ -177,8 +186,8 @@ theorem immersionSecondFundamentalForm_add_right (X Y Y' : Π x : M, TangentSpac
   simp only [immersionSecondFundamentalForm_def, h, cov.alongMap_add f _ _ hY hY',
     add_apply, map_add]
 
-/-- **The second fundamental form is `C^∞(M)`-linear in its second argument.** The Leibniz term
-`(X g) df Y` of `∇_X (df (g Y))` is tangent, so the normal projection removes it. -/
+/-- *The second fundamental form is $`C^{\infty}(M)`-linear in its second argument.* The Leibniz
+term $`(X g)\, df(Y)` of $`\nabla_X(df(g Y))` is tangent, so the normal projection removes it. -/
 theorem immersionSecondFundamentalForm_smul_right (X Y : Π x : M, TangentSpace I x) {x : M}
     (g : M → ℝ) (hg : MDifferentiableAt I 𝓘(ℝ, ℝ) g x)
     (hY : MDifferentiableAt I 𝓘(ℝ, F)
@@ -198,7 +207,7 @@ theorem immersionNormalConnection_mem (ν : Π x : M, TangentSpace J (f x))
     immersionNormalConnection cov f ν X x ∈ orthogonalNormalSpace I J f x :=
   Submodule.starProjection_apply_mem _ _
 
-/-- The normal connection pairs with a normal vector like the covariant derivative of `ν`. -/
+/-- The normal connection pairs with a normal vector like the covariant derivative of {lean}`ν`. -/
 theorem inner_immersionNormalConnection_of_mem (ν : Π x : M, TangentSpace J (f x))
     (X : Π x : M, TangentSpace I x) {x : M} {w : TangentSpace J (f x)}
     (hw : w ∈ orthogonalNormalSpace I J f x) :
@@ -220,8 +229,8 @@ theorem inner_immersionShapeOperator_eq_zero_of_mem (ν : Π x : M, TangentSpace
   Submodule.inner_right_of_mem_orthogonal (immersionShapeOperator_mem ν X x)
     (orthogonalNormalSpace_def (I := I) (J := J) f x ▸ hw)
 
-/-- **The Weingarten decomposition.** The covariant derivative of a field `ν` along `f` is the sum
-of minus the shape operator and the normal connection. -/
+/-- *The Weingarten decomposition.* The covariant derivative of a field {lean}`ν` along {lean}`f` is
+the sum of minus the shape operator and the normal connection. -/
 theorem neg_immersionShapeOperator_add_immersionNormalConnection (ν : Π x : M, TangentSpace J (f x))
     (X : Π x : M, TangentSpace I x) (x : M) :
     -immersionShapeOperator cov f ν X x + immersionNormalConnection cov f ν X x =
@@ -247,7 +256,7 @@ theorem immersionShapeOperator_add_right (ν : Π x : M, TangentSpace J (f x))
       immersionShapeOperator cov f ν X x + immersionShapeOperator cov f ν X' x := by
   simp only [immersionShapeOperator_def, Pi.add_apply, map_add, neg_add]
 
-/-- The shape operator is `C^∞(M)`-linear in its direction argument. -/
+/-- The shape operator is $`C^{\infty}(M)`-linear in its direction argument. -/
 @[simp]
 theorem immersionShapeOperator_smul_right (ν : Π x : M, TangentSpace J (f x)) (g : M → ℝ)
     (X : Π x : M, TangentSpace I x) (x : M) :
@@ -263,15 +272,15 @@ theorem immersionNormalConnection_add_right (ν : Π x : M, TangentSpace J (f x)
       immersionNormalConnection cov f ν X x + immersionNormalConnection cov f ν X' x := by
   simp only [immersionNormalConnection_def, Pi.add_apply, map_add]
 
-/-- The normal connection is `C^∞(M)`-linear in its direction argument. -/
+/-- The normal connection is $`C^{\infty}(M)`-linear in its direction argument. -/
 @[simp]
 theorem immersionNormalConnection_smul_right (ν : Π x : M, TangentSpace J (f x)) (g : M → ℝ)
     (X : Π x : M, TangentSpace I x) (x : M) :
     immersionNormalConnection cov f ν (g • X) x = g x • immersionNormalConnection cov f ν X x := by
   simp only [immersionNormalConnection_def, Pi.smul_apply', map_smul]
 
-/-- The shape operator is additive in fields along `f` with differentiable readings in the chart
-at `f x`. -/
+/-- The shape operator is additive in fields along {lean}`f` with differentiable readings in the
+chart at {lean}`f x`. -/
 theorem immersionShapeOperator_add (ν ν' : Π x : M, TangentSpace J (f x))
     (X : Π x : M, TangentSpace I x) {x : M}
     (hν : MDifferentiableAt I 𝓘(ℝ, F) (sectionCoord ℝ (F := F) f ν (f x)) x)
@@ -281,8 +290,8 @@ theorem immersionShapeOperator_add (ν ν' : Π x : M, TangentSpace J (f x))
   simp only [immersionShapeOperator_def, cov.alongMap_add f _ _ hν hν', add_apply, map_add,
     neg_add]
 
-/-- The normal connection is additive in fields along `f` with differentiable readings in the
-chart at `f x`. -/
+/-- The normal connection is additive in fields along {lean}`f` with differentiable readings in the
+chart at {lean}`f x`. -/
 theorem immersionNormalConnection_add (ν ν' : Π x : M, TangentSpace J (f x))
     (X : Π x : M, TangentSpace I x) {x : M}
     (hν : MDifferentiableAt I 𝓘(ℝ, F) (sectionCoord ℝ (F := F) f ν (f x)) x)
@@ -291,8 +300,8 @@ theorem immersionNormalConnection_add (ν ν' : Π x : M, TangentSpace J (f x))
       immersionNormalConnection cov f ν X x + immersionNormalConnection cov f ν' X x := by
   simp only [immersionNormalConnection_def, cov.alongMap_add f _ _ hν hν', add_apply, map_add]
 
-/-- **The Leibniz rule for the normal connection.** For a normal field `ν` at `x`,
-`∇^⊥_X (g ν) = g ∇^⊥_X ν + (X g) ν`. -/
+/-- *The Leibniz rule for the normal connection.* For a normal field {lean}`ν` at {lean}`x`,
+$`\nabla^{\perp}_X (g \nu) = g \nabla^{\perp}_X \nu + (X g) \nu`. -/
 theorem immersionNormalConnection_smul (ν : Π x : M, TangentSpace J (f x))
     (X : Π x : M, TangentSpace I x) {x : M} (g : M → ℝ) (hg : MDifferentiableAt I 𝓘(ℝ, ℝ) g x)
     (hν : MDifferentiableAt I 𝓘(ℝ, F) (sectionCoord ℝ (F := F) f ν (f x)) x)
@@ -303,9 +312,9 @@ theorem immersionNormalConnection_smul (ν : Π x : M, TangentSpace J (f x))
     smul_apply, ContinuousLinearMap.smulRight_apply, map_add, map_smul,
     Submodule.starProjection_eq_self_iff.2 hνx]
 
-/-- **The shape operator is `C^∞(M)`-linear on normal fields.** For a normal field `ν` at `x`,
-`S_{g ν} X = g S_ν X`: the Leibniz term `(X g) ν` is normal, so the tangential projection removes
-it. -/
+/-- *The shape operator is $`C^{\infty}(M)`-linear on normal fields.* For a normal field {lean}`ν`
+at {lean}`x`, $`S_{g \nu} X = g S_{\nu} X`: the Leibniz term $`(X g) \nu` is normal, so the
+tangential projection removes it. -/
 theorem immersionShapeOperator_smul (ν : Π x : M, TangentSpace J (f x))
     (X : Π x : M, TangentSpace I x) {x : M} (g : M → ℝ) (hg : MDifferentiableAt I 𝓘(ℝ, ℝ) g x)
     (hν : MDifferentiableAt I 𝓘(ℝ, F) (sectionCoord ℝ (F := F) f ν (f x)) x)
@@ -323,10 +332,10 @@ section Symmetry
 
 variable {cov f}
 
-/-- **The second fundamental form of a torsion-free connection is symmetric.** For a map `f`
-which is `C²` at `x` and vector fields `X`, `Y` differentiable at `x`, `B(X, Y) = B(Y, X)` at `x`:
-the difference `∇_X (df Y) - ∇_Y (df X) = df [X, Y]` is tangent. This applies to the Levi-Civita
-connection of `N`. -/
+/-- *The second fundamental form of a torsion-free connection is symmetric.* For a map {lean}`f`
+which is $`C^2` at {lean}`x` and vector fields {lean}`X`, {lean}`Y` differentiable at {lean}`x`,
+$`B(X, Y) = B(Y, X)` at {lean}`x`: the difference $`\nabla_X(df(Y)) - \nabla_Y(df(X)) = df([X, Y])`
+is tangent. This applies to the Levi-Civita connection of {lean}`N`. -/
 theorem immersionSecondFundamentalForm_comm [CompleteSpace E] [IsManifold I 2 M]
     (ht : cov.IsTorsionFree) {x : M} (hf : ContMDiffAt I J 2 f x) {X Y : Π x : M, TangentSpace I x}
     (hX : MDifferentiableAt I I.tangent (fun y ↦ (X y : TangentBundle I M)) x)

@@ -12,32 +12,40 @@ public import TauCeti.Geometry.Manifold.Riemannian.Isometry.Sphere.Basic
 public import TauCeti.Geometry.Manifold.Riemannian.Nil.Basic
 public import TauCeti.Geometry.Manifold.Riemannian.SL2Tilde.Basic
 public import TauCeti.Geometry.Manifold.Riemannian.Sol.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The eight Thurston model geometries
 
-`TauCeti.ModelGeometry` is the closed list of spherical, Euclidean, hyperbolic,
-`S² × ℝ`, `ℍ² × ℝ`, `SL₂ℝ~`, Nil, and Sol geometries. Its `Space` and `model` accessors select
-concrete manifolds with the standard analytic Riemannian metrics. The three-dimensional model
-vector spaces, analytic manifold structures, and transitive actions of the full Riemannian
-isometry groups are available uniformly for an arbitrary member of the list.
+{forward}`TauCeti.ModelGeometry` is the closed list of spherical, Euclidean, hyperbolic,
+$`S^2 \times \mathbb{R}`, $`\mathbb{H}^2 \times \mathbb{R}`, $`\widetilde{\mathrm{SL}_2\mathbb{R}}`,
+Nil, and Sol geometries. Its {forward (full := TauCeti.ModelGeometry.Space)}`Space` and
+{forward (full := TauCeti.ModelGeometry.model)}`model` accessors select concrete manifolds with the
+standard analytic Riemannian metrics. The three-dimensional model vector spaces, analytic manifold
+structures, and transitive actions of the full Riemannian isometry groups are available uniformly
+for an arbitrary member of the list.
 
-The metrics and their homogeneity proofs come from the individual model files. In particular,
-the product geometries carry the product metrics, and Nil, Sol, and `SL₂ℝ~` keep their distinct
-metrics on distinct type synonyms of `ℝ³`. The acting group is `TauCeti.Isom G.model G.Space`,
-which contains every smooth self-diffeomorphism preserving the metric, rather than just the
-transitive subgroups exhibited by those proofs.
+The metrics and their homogeneity proofs come from the individual model files. In particular, the
+product geometries carry the product metrics, and Nil, Sol, and
+$`\widetilde{\mathrm{SL}_2\mathbb{R}}` keep their distinct metrics on distinct type synonyms of
+$`\mathbb{R}^3`. The acting group is
+{forward_lean}`TauCeti.Isom (G : TauCeti.ModelGeometry).model G.Space`, which contains every smooth
+self-diffeomorphism preserving the metric, rather than just the transitive subgroups exhibited by
+those proofs.
 
 This finite index type allows geometric-structure statements to quantify over the eight models
-without allowing arbitrary homogeneous spaces. A manifold modeled on `G` can use
-`ChartedSpace G.Space M` and the existing isometry-action structure groupoid; completeness of
-such a structure is an additional condition on its induced metric.
+without allowing arbitrary homogeneous spaces. A manifold modeled on $`G` can use
+{name}`ChartedSpace` with model {forward}`TauCeti.ModelGeometry.Space` of $`G` on $`M` and the
+existing isometry-action structure groupoid; completeness of such a structure is an additional
+condition on its induced metric.
 
 ## References
 
-* P. Scott, *The geometries of 3-manifolds*, Bull. London Math. Soc. 15 (1983), 401–487,
+* P. Scott, _The geometries of 3-manifolds_, Bull. London Math. Soc. 15 (1983), 401–487,
   Sections 4 and 5.
-* W. P. Thurston, *Three-Dimensional Geometry and Topology*, Vol. 1, Princeton University
+* W. P. Thurston, _Three-Dimensional Geometry and Topology_, Vol. 1, Princeton University
   Press (1997), Section 3.8.
 -/
 
@@ -60,7 +68,7 @@ inductive ModelGeometry
   | sphereProd
   /-- The product of the hyperbolic plane and the real line. -/
   | hyperbolicProd
-  /-- The universal cover of `SL₂ℝ`, with its standard geometry. -/
+  /-- The universal cover of $`\operatorname{SL}_2\mathbb{R}`, with its standard geometry. -/
   | sl2Tilde
   /-- The real Heisenberg group with its standard left-invariant metric. -/
   | nil
@@ -79,8 +87,9 @@ noncomputable section
 
 /-- The concrete manifold underlying a model geometry.
 
-The spherical factors are unit spheres, and the hyperbolic factors use the upper half-space
-model. The `SL₂ℝ~`, Nil, and Sol cases use their metric-bearing type synonyms. -/
+The spherical factors are unit spheres, and the hyperbolic factors use the upper half-space model.
+The $`\widetilde{\mathrm{SL}_2\mathbb{R}}`, Nil, and Sol cases use their metric-bearing type
+synonyms. -/
 abbrev Space : ModelGeometry → Type
   | .spherical => Metric.sphere (0 : EuclideanSpace ℝ (Fin 4)) 1
   | .euclidean => EuclideanSpace ℝ (Fin 3)
@@ -112,7 +121,7 @@ instance (G : ModelGeometry) : NormedSpace ℝ G.ModelSpace := by
 instance (G : ModelGeometry) : FiniteDimensional ℝ G.ModelSpace := by
   cases G <;> infer_instance
 
-/-- The topological chart model. The product cases use Mathlib's `ModelProd` tag to retain
+/-- The topological chart model. The product cases use Mathlib's {name}`ModelProd` tag to retain
 its canonical product atlas. -/
 abbrev ChartSpace : ModelGeometry → Type
   | .sphereProd => ModelProd (EuclideanSpace ℝ (Fin 2)) ℝ

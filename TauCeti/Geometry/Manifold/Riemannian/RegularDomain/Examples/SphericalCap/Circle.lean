@@ -7,18 +7,22 @@ module
 
 public import TauCeti.Geometry.Manifold.Riemannian.RegularDomain.Examples.SphericalCap.Basic
 public import TauCeti.Geometry.Manifold.Riemannian.Sphere.Geodesic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Spherical caps of the circle
 
-Let `E` be a real inner product space of dimension `2`, so that its unit sphere is the circle
-`S¹` and the spherical caps `{⟪x, p⟫ ≥ cos R}` of
-`TauCeti.boundarySecondFundamentalForm_sphericalCap` are the case `n = 0`. For a point `p` of the
-circle, a unit vector `q` orthogonal to `p` and `0 ≤ R ≤ π`, the cap `{⟪x, p⟫ ≥ cos R}` is the arc
-`{|θ| ≤ R}` in the arc-length coordinate `θ ↦ cos θ p + sin θ q` centred at `p`
-(`TauCeti.setOf_sphereHeight_neg_le_eq_image_sphereGreatCircle`). Its boundary has
+Let $`E` be a real inner product space of dimension $`2`, so that its unit sphere is the circle
+$`S^1` and the spherical caps $`\{\langle x, p \rangle \ge \cos R\}` of
+{name}`TauCeti.boundarySecondFundamentalForm_sphericalCap` are the case $`n = 0`. For a point $`p`
+of the circle, a unit vector $`q` orthogonal to $`p` and $`0 \le R \le \pi`, the cap
+$`\{\langle x, p \rangle \ge \cos R\}` is the arc $`\{|\theta| \le R\}` in the arc-length coordinate
+$`\theta \mapsto \cos \theta p + \sin \theta q` centred at $`p`
+({forward}`TauCeti.setOf_sphereHeight_neg_le_eq_image_sphereGreatCircle`). Its boundary has
 zero-dimensional tangent spaces, so its second fundamental form is the zero form
-(`TauCeti.boundarySecondFundamentalForm_sphericalCap_eq_zero_of_finrank_eq_two`).
+({forward}`TauCeti.boundarySecondFundamentalForm_sphericalCap_eq_zero_of_finrank_eq_two`).
 
 ## References
 
@@ -37,10 +41,11 @@ namespace TauCeti
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
-/-- **Spherical caps of the circle are arcs.** On a two-dimensional inner product space, for a
-point `p` of the unit circle, a unit vector `q` orthogonal to `p` and `0 ≤ R ≤ π`, the cap
-`{⟪x, p⟫ ≥ cos R}` (read as `sphereHeight (-p) x ≤ -cos R`) is the arc `{|θ| ≤ R}` of the
-arc-length parametrisation `θ ↦ cos θ p + sin θ q` centred at `p`. -/
+/-- *Spherical caps of the circle are arcs.* On a two-dimensional inner product space, for a point
+{lean}`p` of the unit circle, a unit vector {lean}`q` orthogonal to {lean}`p` and
+$`0 \le R \le \pi`, the cap $`\{\langle x, p \rangle \ge \cos R\}` (read as
+$`\operatorname{sphereHeight}(-p, x) \le -\cos R`) is the arc $`\{|\theta| \le R\}` of the
+arc-length parametrisation $`\theta \mapsto \cos \theta p + \sin \theta q` centred at {lean}`p`. -/
 theorem setOf_sphereHeight_neg_le_eq_image_sphereGreatCircle (hE : finrank ℝ E = 2)
     (p q : sphere (0 : E) 1) (hpq : ⟪(p : E), (q : E)⟫ = 0) {R : ℝ} (hR₀ : 0 ≤ R)
     (hRπ : R ≤ Real.pi) :
@@ -63,8 +68,8 @@ theorem setOf_sphereHeight_neg_le_eq_image_sphereGreatCircle (hE : finrank ℝ E
 variable [Fact (finrank ℝ E = 0 + 1 + 1)] (p : sphere (0 : E) 1) {R : ℝ} (hR₀ : 0 < R)
   (hRπ : R < Real.pi)
 
-/-- **The second fundamental form of an arc of the circle** is the zero form: the boundary of the
-cap `{⟪x, p⟫ ≥ cos R}` of the circle has zero-dimensional tangent spaces. -/
+/-- *The second fundamental form of an arc of the circle* is the zero form: the boundary of the
+cap $`\{\langle x, p \rangle \ge \cos R\}` of the circle has zero-dimensional tangent spaces. -/
 theorem boundarySecondFundamentalForm_sphericalCap_eq_zero_of_finrank_eq_two
     (q : letI := sphericalCapChartedSpace (n := 0) p hR₀ hRπ
       (𝓡∂ (0 + 1)).boundary {x : sphere (0 : E) 1 | sphereHeight (-p) x ≤ -Real.cos R}) :

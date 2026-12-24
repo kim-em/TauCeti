@@ -11,6 +11,8 @@ public import TauCeti.AlgebraicTopology.UniversalCover.Covering
 public import TauCeti.Geometry.Manifold.Riemannian.GeometricStructure.Basic
 public import TauCeti.Geometry.Manifold.Riemannian.ModelGeometry.SimplyConnected
 
+set_option doc.verso true
+
 /-!
 # The universal cover of a geometric manifold
 
@@ -27,13 +29,13 @@ underlying spaces.
 
 ## References
 
-* P. Scott, *The geometries of 3-manifolds*, Bull. London Math. Soc. 15 (1983), 401–487,
+* P. Scott, _The geometries of 3-manifolds_, Bull. London Math. Soc. 15 (1983), 401–487,
   Section 1.
-* W. P. Thurston, *Three-Dimensional Geometry and Topology*, Vol. 1, Princeton University
+* W. P. Thurston, _Three-Dimensional Geometry and Topology_, Vol. 1, Princeton University
   Press (1997), Section 3.4.
 
-The covering and uniqueness arguments use Mathlib's `IsQuotientCoveringMap` and Tau Ceti's
-`IsCoveringMap.exists_homeomorph_comp_eq_of_simplyConnectedSpace`.
+The covering and uniqueness arguments use Mathlib's {name}`IsQuotientCoveringMap` and Tau Ceti's
+{name}`IsCoveringMap.exists_homeomorph_comp_eq_of_simplyConnectedSpace`.
 -/
 
 public section

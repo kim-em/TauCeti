@@ -6,42 +6,47 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Geometry.Manifold.Riemannian.Geodesic.Minimizing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Rays in complete noncompact Riemannian manifolds
 
-A *ray* from `p` is a unit-speed geodesic `γ : [0, ∞) → M` with `γ 0 = p` that minimizes the
-distance between any two of its points: `dist (γ s) (γ t) = |s - t|` for all `s, t ≥ 0`, so that
-its restriction to `[0, ∞)` is an isometric embedding. This file proves that a complete
-noncompact Riemannian manifold has a ray from every point.
+A _ray_ from $`p` is a unit-speed geodesic $`\gamma : [0, \infty) \to M` with $`\gamma 0 = p` that
+minimizes the distance between any two of its points:
+$`\operatorname{dist} (\gamma s) (\gamma t) = |s - t|` for all $`s, t \ge 0`, so that its
+restriction to $`[0, \infty)` is an isometric embedding. This file proves that a complete noncompact
+Riemannian manifold has a ray from every point.
 
-The argument is the standard compactness argument. Call a tangent vector `v` at `p`
-*minimizing* when `dist p (exp_p v) = ‖v‖`. The minimizing vectors form a closed set, since the
-exponential map of a complete manifold is continuous on all of `T_p M`, and they are
-star-shaped about `0`, since a subsegment of a minimizing segment is minimizing. A noncompact
-proper space is unbounded, so for every `n` there is a minimizing vector of norm at least `n`,
-the initial velocity of a minimizing segment to a point at distance at least `n`. The unit
-vectors `u` with `n • u` minimizing therefore form a decreasing sequence of nonempty compact
-subsets of the unit sphere of `T_p M`. A unit vector `u` in their intersection has `t • u`
-minimizing for every `t ≥ 0`, and the geodesic `t ↦ exp_p (t • u)` is a ray.
+The argument is the standard compactness argument. Call a tangent vector $`v` at $`p` _minimizing_
+when $`\operatorname{dist} p (\exp_p v) = \|v\|`. The minimizing vectors form a closed set, since
+the exponential map of a complete manifold is continuous on all of $`T_p M`, and they are
+star-shaped about $`0`, since a subsegment of a minimizing segment is minimizing. A noncompact
+proper space is unbounded, so for every $`n` there is a minimizing vector of norm at least $`n`, the
+initial velocity of a minimizing segment to a point at distance at least $`n`. The unit vectors $`u`
+with $`n \cdot u` minimizing therefore form a decreasing sequence of nonempty compact subsets of the
+unit sphere of $`T_p M`. A unit vector $`u` in their intersection has $`t \cdot u` minimizing for
+every $`t \ge 0`, and the geodesic $`t \mapsto \exp_p (t \cdot u)` is a ray.
 
 ## Main results
 
-In the namespace `TauCeti.Manifold`:
+In the namespace TauCeti.Manifold:
 
-* `isometry_riemannianExp_smul_of_forall_dist_eq`: if `‖u‖ = 1` and `t • u` is minimizing for
-  every `t ≥ 0`, then `t ↦ exp_p (t • u)` is an isometric embedding of `[0, ∞)`.
-* `exists_norm_eq_one_isometry_riemannianExp_smul`: in a complete noncompact Riemannian manifold
-  there is such a unit vector at every point.
-* `exists_isGeodesicCurveOn_isometry_domRestrict_Ici`: **rays exist**: in a complete noncompact
-  Riemannian manifold, every point is the origin of a geodesic defined for all time whose
-  restriction to `[0, ∞)` is an isometric embedding.
+* {forward (full := TauCeti.Manifold.isometry_riemannianExp_smul_of_forall_dist_eq)}`isometry_riemannianExp_smul_of_forall_dist_eq`:
+  if $`\|u\| = 1` and $`t \cdot u` is minimizing for every $`t \ge 0`, then
+  $`t \mapsto \exp_p (t \cdot u)` is an isometric embedding of $`[0, \infty)`.
+* {forward (full := TauCeti.Manifold.exists_norm_eq_one_isometry_riemannianExp_smul)}`exists_norm_eq_one_isometry_riemannianExp_smul`:
+  in a complete noncompact Riemannian manifold there is such a unit vector at every point.
+* {forward (full := TauCeti.Manifold.exists_isGeodesicCurveOn_isometry_domRestrict_Ici)}`exists_isGeodesicCurveOn_isometry_domRestrict_Ici`:
+  *rays exist*: in a complete noncompact Riemannian manifold, every point is the origin of a
+  geodesic defined for all time whose restriction to $`[0, \infty)` is an isometric embedding.
 
 ## References
 
 * J. Cheeger and D. Gromoll, *The splitting theorem for manifolds of nonnegative Ricci
   curvature*, J. Differential Geometry 6 (1971), 119–128.
-* P. Petersen, *Riemannian Geometry*, 3rd ed., Springer GTM 171 (2016), the construction of rays
+* P. Petersen, _Riemannian Geometry_, 3rd ed., Springer GTM 171 (2016), the construction of rays
   and lines for the splitting theorem.
 -/
 
@@ -64,9 +69,10 @@ variable [FiniteDimensional ℝ E] [I.Boundaryless]
   [IsContMDiffRiemannianBundle I ∞ E (fun x : M ↦ TangentSpace I x)]
   [IsRiemannianManifold I M] {p : M}
 
-/-- **A radial geodesic that minimizes on every initial segment is a ray.** If `‖u‖ = 1` and
-`dist p (exp_p (t • u)) = t` for every `t ≥ 0`, then `t ↦ exp_p (t • u)` is an isometric
-embedding of `[0, ∞)`: `dist (exp_p (s • u)) (exp_p (t • u)) = |s - t|` for all `s, t ≥ 0`. -/
+/-- *A radial geodesic that minimizes on every initial segment is a ray.* If $`\|u\| = 1` and
+$`\operatorname{dist} p (\exp_p (t \cdot u)) = t` for every $`t \ge 0`, then
+$`t \mapsto \exp_p (t \cdot u)` is an isometric embedding of $`[0, \infty)`:
+$`\operatorname{dist} (\exp_p (s \cdot u)) (\exp_p (t \cdot u)) = |s - t|` for all $`s, t \ge 0`. -/
 theorem isometry_riemannianExp_smul_of_forall_dist_eq {u : TangentSpace I p} (hu : ‖u‖ = 1)
     (h : ∀ t, 0 ≤ t → dist p (riemannianExp I M p (t • u)) = t) :
     Isometry (fun t : Ici (0 : ℝ) ↦ riemannianExp I M p ((t : ℝ) • u)) := by
@@ -84,8 +90,8 @@ theorem isometry_riemannianExp_smul_of_forall_dist_eq {u : TangentSpace I p} (hu
   exact key _ _ _ ((mem_Ici.1 s.property).trans_lt ((le_max_left _ _).trans_lt (lt_add_one _)))
     ⟨s.property, hs⟩ ⟨t.property, ht⟩
 
-/-- In a complete noncompact Riemannian manifold, every point `p` has a unit tangent vector `u`
-such that `t ↦ exp_p (t • u)` is an isometric embedding of `[0, ∞)`. -/
+/-- In a complete noncompact Riemannian manifold, every point {lean}`p` has a unit tangent vector
+$`u` such that $`t \mapsto \exp_p (t \cdot u)` is an isometric embedding of $`[0, \infty)`. -/
 theorem exists_norm_eq_one_isometry_riemannianExp_smul [CompleteSpace M] [NoncompactSpace M]
     (p : M) : ∃ u : TangentSpace I p, ‖u‖ = 1 ∧
       Isometry (fun t : Ici (0 : ℝ) ↦ riemannianExp I M p ((t : ℝ) • u)) := by
@@ -123,9 +129,9 @@ theorem exists_norm_eq_one_isometry_riemannianExp_smul [CompleteSpace M] [Noncom
   have hnorm : ‖t • u‖ = t := by rw [norm_smul, hu1, mul_one, Real.norm_of_nonneg ht]
   exact (dist_riemannianExp_smul_eq_norm_of_le (hu n).2 ht hn).trans hnorm
 
-/-- **Rays exist.** In a complete noncompact Riemannian manifold, every point `p` is the origin of
-a geodesic `γ`, defined for all time, whose restriction to `[0, ∞)` is an isometric embedding:
-`dist (γ s) (γ t) = |s - t|` for all `s, t ≥ 0`. -/
+/-- *Rays exist.* In a complete noncompact Riemannian manifold, every point {lean}`p` is the origin
+of a geodesic $`\gamma`, defined for all time, whose restriction to $`[0, \infty)` is an isometric
+embedding: $`\operatorname{dist} (\gamma s) (\gamma t) = |s - t|` for all $`s, t \ge 0`. -/
 theorem exists_isGeodesicCurveOn_isometry_domRestrict_Ici [CompleteSpace M] [NoncompactSpace M]
     (p : M) : ∃ γ : ℝ → M, IsGeodesicCurveOn I γ univ ∧ γ 0 = p ∧
       Isometry ((Ici (0 : ℝ)).domRestrict γ) := by

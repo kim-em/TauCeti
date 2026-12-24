@@ -14,21 +14,24 @@ import TauCeti.Analysis.ODE.ExistUnique
 import TauCeti.Analysis.ODE.LocalFlow
 import TauCeti.Topology.Algebra.Module.BilinearForm
 import TauCeti.Topology.Algebra.Module.ContinuousLinearMap.Invertible
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Local reduced phase endpoints
 
-In signed square-root time `s`, the reduced action has coordinate integrand
-`(1 / 2) * G (s, y) v v + 2 * s ^ 2 * R (s, y)`. The phase field contains the scalar force and
-both time and space derivatives of the metric. Its acceleration pairs with the metric to give
-the Euler covector. Smooth invertible coefficients produce a jointly smooth local endpoint
-family with initial position `y` and velocity `2Z`; relative ODE uniqueness also applies at a
+In signed square-root time $`s`, the reduced action has coordinate integrand
+$`(1 / 2) \cdot G((s, y), v, v) + 2 \cdot s^2 \cdot R(s, y)`. The phase field contains the scalar
+force and both time and space derivatives of the metric. Its acceleration pairs with the metric to
+give the Euler covector. Smooth invertible coefficients produce a jointly smooth local endpoint
+family with initial position $`y` and velocity $`2Z`; relative ODE uniqueness also applies at a
 closed initial endpoint.
 
-`TauCeti.Manifold.exists_contMDiffOn_reducedEulerFamily` applies this construction
-to the native chart metric and scalar curvature of `g (T - s ^ 2)`, and carries the position curve
+{forward}`TauCeti.Manifold.exists_contMDiffOn_reducedEulerFamily` applies this construction
+to the native chart metric and scalar curvature of $`g (T - s^2)`, and carries the position curve
 back to the manifold. The metric coefficients and actual scalar curvature are assumed jointly
-smooth on the stated open domain. The resulting manifold family has native velocity `2Z` at
+smooth on the stated open domain. The resulting manifold family has native velocity $`2Z` at
 zero and is jointly smooth throughout a common open product domain.
 
 The coordinate regularity and flow theorems work on real normed spaces. Invertibility of the
@@ -36,7 +39,7 @@ metric as a map to the continuous dual supplies completeness for the ODE constru
 
 ## References
 
-* J. Morgan and G. Tian, *Ricci Flow and the Poincaré Conjecture*, equation 6.5 and Lemma 6.8.
+* J. Morgan and G. Tian, _Ricci Flow and the Poincaré Conjecture_, equation 6.5 and Lemma 6.8.
 * https://github.com/frenzymath/lean-eval-submissions
 * https://github.com/frenzymath/PoincareConjecture
 -/
@@ -205,7 +208,7 @@ private theorem exists_local_reducedPhase_clockFlow
   exact ⟨by linarith, (hprop (interior_subset hz) (hab ht)).1.2,
     (hprop (interior_subset hz) (hab ht)).1.1⟩
 
-/-- The reduced phase has a smooth local family with initial position `y` and velocity `2Z`.
+/-- The reduced phase has a smooth local family with initial position {lean}`y` and velocity $`2Z`.
 The phase stays in the coordinate domain on a common interval. A competing solution with the
 same initial state has the same germ, including relative germs at closed endpoints. -/
 theorem exists_contDiffOn_localReducedPhase
@@ -302,8 +305,8 @@ theorem squareTimeChartScalar_apply
   (rfl)
 
 /-- A smooth family of native metric coefficients and its actual scalar curvature produces a
-normalised local reduced Euler family. Its curves start at `x` with velocity `2Z`, solve the
-coordinate phase equation on a common interval, and depend smoothly on `Z` and time throughout an
+normalised local reduced Euler family. Its curves start at {lean}`x` with velocity $`2Z`, solve the
+coordinate phase equation on a common interval, and depend smoothly on $`Z` and time throughout an
 open product domain, as does the coordinate phase. The regularity hypotheses concern the actual
 metric and scalar curvature. -/
 theorem exists_contMDiffOn_reducedEulerFamily

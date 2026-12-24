@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Geometry.Manifold.Riemannian.PositiveScalarCurvature.Family
 
+set_option doc.verso true
+
 /-!
 # Stability of positive scalar curvature in metric families
 
@@ -21,8 +23,8 @@ The neighbourhood bound permits perturbations of compact parameter families whil
 positive scalar margin, as needed when smoothing paths of metrics. The hypotheses concern actual
 coordinate derivatives of native metrics; no topology on the space of metrics is installed here.
 The second-order continuity and compact-set scalar bound are supplied by
-`TauCeti.Manifold.continuousAt_scalarCurvature_of_continuousAt_chartMetric` and
-`TauCeti.Manifold.exists_pos_le_scalarCurvature_of_isCompact`.
+{name}`TauCeti.Manifold.continuousAt_scalarCurvature_of_continuousAt_chartMetric` and
+{name}`TauCeti.Manifold.exists_pos_le_scalarCurvature_of_isCompact`.
 
 ## References
 

@@ -8,17 +8,19 @@ module
 public import TauCeti.Geometry.Manifold.Riemannian.SubsetLipschitz
 public import TauCeti.Geometry.Manifold.SmoothApprox.SphereExtension
 
+set_option doc.verso true
+
 /-!
 # Lipschitz fillings of regular maps of spheres
 
-A nullhomotopic `C^1` map from a Euclidean unit sphere into a Riemannian manifold
+A nullhomotopic $`C^1` map from a Euclidean unit sphere into a Riemannian manifold
 with its induced distance has a Lipschitz filling on the closed unit ball, with
 the prescribed boundary parametrization. In dimension two these fillings give
 spanning disks for the filling-area functional.
 
 ## References
 
-* J. Morgan and G. Tian, *Ricci Flow and the Poincaré Conjecture*, §18.3.
+* J. Morgan and G. Tian, _Ricci Flow and the Poincaré Conjecture_, §18.3.
 * [LeanEval submissions](https://github.com/frenzymath/lean-eval-submissions)
 * [Poincaré conjecture formalization](https://github.com/frenzymath/PoincareConjecture)
 -/
@@ -41,7 +43,7 @@ variable {E F H M : Type*}
   [IsRiemannianManifold J M]
   (f : C(sphere (0 : E) 1, M))
 
-/-- For `m ≥ 1`, a nullhomotopic `C^m` map from the unit sphere has a global `C^m` extension
+/-- For $`m \ge 1`, a nullhomotopic $`C^m` map from the unit sphere has a global $`C^m` extension
 whose restriction to the closed unit ball is Lipschitz. -/
 theorem exists_contMDiff_lipschitzOnWith_extension {m : ℕ∞} (hm : 1 ≤ m)
     (hf : ContMDiff (𝓡 n) J m f) (hnull : f.Nullhomotopic) :
@@ -54,7 +56,7 @@ theorem exists_contMDiff_lipschitzOnWith_extension {m : ℕ∞} (hm : 1 ≤ m)
     (isCompact_closedBall (0 : E) 1) (convex_closedBall (0 : E) 1).isPreconnected
   exact ⟨g, L, hg, lipschitzOnWith_iff_restrict.2 hL, hEq⟩
 
-/-- A `C^1` map from the unit sphere is nullhomotopic precisely when it admits a
+/-- A $`C^1` map from the unit sphere is nullhomotopic precisely when it admits a
 Lipschitz filling of the closed unit ball with its given boundary parametrization. -/
 theorem nullhomotopic_iff_exists_lipschitzWith_extension_closedBall (hf : ContMDiff (𝓡 n) J 1 f) :
     f.Nullhomotopic ↔ ∃ (g : closedBall (0 : E) 1 → M) (L : ℝ≥0),

@@ -10,6 +10,8 @@ public import TauCeti.Geometry.Manifold.Riemannian.Codifferential.Basic
 import TauCeti.Geometry.Manifold.Riemannian.Isometry.HodgeStar
 import TauCeti.Geometry.Manifold.Riemannian.Isometry.Restriction
 
+set_option doc.verso true
+
 /-!
 # Codifferential on open submanifolds
 

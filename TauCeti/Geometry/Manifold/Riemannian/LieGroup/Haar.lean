@@ -9,17 +9,19 @@ public import TauCeti.Geometry.Manifold.Riemannian.VolumeDensity.Volume
 import TauCeti.Geometry.Manifold.Riemannian.VolumeDensity.Isometry
 import TauCeti.Geometry.Manifold.Riemannian.VolumeDensity.Support
 
+set_option doc.verso true
+
 /-!
 # Riemannian volume on a Lie group is Haar for a left-invariant metric
 
-On a Lindelöf group with a real `C^1` manifold structure, the volume of a Riemannian metric
+On a Lindelöf group with a real $`C^1` manifold structure, the volume of a Riemannian metric
 invariant under left translations is a left Haar measure. Neither smoothness nor continuity of the
 group operations is assumed: tangent maps preserving the inner product force each left translation
 to be differentiable. The additive version gives an additive Haar measure on an additive group.
 
 ## References
 
-* J. M. Lee, *Introduction to Riemannian Manifolds*, 2nd ed., Springer GTM 176,
+* J. M. Lee, _Introduction to Riemannian Manifolds_, 2nd ed., Springer GTM 176,
   2018, Chapters 2 and 3.
 -/
 

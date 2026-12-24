@@ -8,6 +8,8 @@ module
 public import TauCeti.Geometry.Manifold.Riemannian.Circle.Length
 public import TauCeti.Geometry.Manifold.Riemannian.Prod.Length
 
+set_option doc.verso true
+
 /-!
 # Winding bounds for product loops
 
@@ -17,7 +19,7 @@ in an annulus have length at least the fixed circumference of the circle factor.
 
 ## References
 
-* J. Morgan and G. Tian, *Ricci Flow and the Poincaré Conjecture*, Section 19.7.
+* J. Morgan and G. Tian, _Ricci Flow and the Poincaré Conjecture_, Section 19.7.
 * https://github.com/frenzymath/lean-eval-submissions
 * https://github.com/frenzymath/PoincareConjecture
 -/

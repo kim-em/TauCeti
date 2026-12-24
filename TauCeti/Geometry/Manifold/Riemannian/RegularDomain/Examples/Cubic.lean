@@ -6,20 +6,23 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Geometry.Manifold.Riemannian.RegularDomain.Examples.GraphEpigraph
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The region above the cubic `y = x³` as a regular domain
+# The region above the cubic $`y = x^3` as a regular domain
 
-The region `M = {y ≥ x³}` above the cubic in the Euclidean plane is the region above the graph of
-`w(x) = x³` (`TauCeti.graphEpigraph`), a regular domain whose boundary is the cubic. Since
-`w''(x) = 6x`:
+The region $`M = \{y \ge x^3\}` above the cubic in the Euclidean plane is the region above the graph
+of $`w(x) = x^3` ({name}`TauCeti.graphEpigraph`), a regular domain whose boundary is the cubic.
+Since $`w''(x) = 6x`:
 
-* the boundary is convex at `q = (x, x³)` exactly when `x ≥ 0`
-  (`TauCeti.isConvexAt_graphEpigraph_pow_three_iff`), and strictly convex exactly when `x > 0`
-  (`TauCeti.isStrictlyConvexAt_graphEpigraph_pow_three_iff`);
+* the boundary is convex at $`q = (x, x^3)` exactly when $`x \ge 0`
+  ({forward}`TauCeti.isConvexAt_graphEpigraph_pow_three_iff`), and strictly convex exactly when
+  $`x > 0` ({forward}`TauCeti.isStrictlyConvexAt_graphEpigraph_pow_three_iff`);
 * the set of points of the boundary at which it is convex is not open
-  (`TauCeti.not_isOpen_setOf_isConvexAt_graphEpigraph_pow_three`): it contains the origin, but
-  not the points `(-t, -t³)`, `t > 0`, which tend to it.
+  ({forward}`TauCeti.not_isOpen_setOf_isConvexAt_graphEpigraph_pow_three`): it contains the origin,
+  but not the points $`(-t, -t^3)`, $`t > 0`, which tend to it.
 
 So convexity of the boundary, without strictness, is not an open condition.
 -/
@@ -36,8 +39,8 @@ namespace TauCeti
 /-- The Euclidean plane. -/
 local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
-/-- **Convexity of the cubic `y = x³`.** The boundary of the region above the cubic is convex at
-`q = (x, x³)` exactly when `x ≥ 0`. -/
+/-- *Convexity of the cubic $`y = x^3`.* The boundary of the region above the cubic is convex at
+$`q = (x, x^3)` exactly when $`x \ge 0`. -/
 theorem isConvexAt_graphEpigraph_pow_three_iff
     (q : letI := graphEpigraphChartedSpace (contDiff_fun_id.pow 3)
       (𝓡∂ (1 + 1)).boundary (graphEpigraph fun x : ℝ ↦ x ^ 3)) :
@@ -49,8 +52,8 @@ theorem isConvexAt_graphEpigraph_pow_three_iff
   rw [isConvexAt_graphEpigraph_iff, iter_deriv_pow]
   norm_num [Finset.prod_range_succ]
 
-/-- **Strict convexity of the cubic `y = x³`.** The boundary of the region above the cubic is
-strictly convex at `q = (x, x³)` exactly when `x > 0`. -/
+/-- *Strict convexity of the cubic $`y = x^3`.* The boundary of the region above the cubic is
+strictly convex at $`q = (x, x^3)` exactly when $`x > 0`. -/
 theorem isStrictlyConvexAt_graphEpigraph_pow_three_iff
     (q : letI := graphEpigraphChartedSpace (contDiff_fun_id.pow 3)
       (𝓡∂ (1 + 1)).boundary (graphEpigraph fun x : ℝ ↦ x ^ 3)) :
@@ -62,9 +65,9 @@ theorem isStrictlyConvexAt_graphEpigraph_pow_three_iff
   rw [isStrictlyConvexAt_graphEpigraph_iff, iter_deriv_pow]
   norm_num [Finset.prod_range_succ]
 
-/-- **Convexity is not an open condition.** The set of points of the cubic `y = x³` at which the
-boundary of the region above it is convex is `{x ≥ 0}`, which is not open in the boundary: the
-points `(-t, -t³)`, `t > 0`, are not in it and tend to the origin, which is. -/
+/-- *Convexity is not an open condition.* The set of points of the cubic $`y = x^3` at which the
+boundary of the region above it is convex is $`\{x \ge 0\}`, which is not open in the boundary: the
+points $`(-t, -t^3)`, $`t > 0`, are not in it and tend to the origin, which is. -/
 theorem not_isOpen_setOf_isConvexAt_graphEpigraph_pow_three :
     letI := graphEpigraphChartedSpace (contDiff_fun_id.pow 3)
     haveI := isManifold_graphEpigraph (contDiff_fun_id.pow 3)

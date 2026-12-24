@@ -12,17 +12,19 @@ public import TauCeti.Geometry.Manifold.VectorBundle.Riemannian.ChartGram.Family
 public import TauCeti.Geometry.Manifold.VectorField.Regularity
 import TauCeti.Analysis.Calculus.ContDiff.TimeReparametrization
 
+set_option doc.verso true
+
 /-!
 # Joint continuity of scalar operators for metric families
 
-For native smooth Riemannian metrics with jointly `C¹` pairings, the Laplace–Beltrami operator
-of a locally `C²` scalar is jointly continuous. The proof uses the native
+For native smooth Riemannian metrics with jointly $`C^1` pairings, the Laplace–Beltrami operator
+of a locally $`C^2` scalar is jointly continuous. The proof uses the native
 family Levi–Civita regularity theorem and contracts Hessian coefficients with the inverse chart
 Gram matrix.
 
 ## References
 
-* J. Morgan and G. Tian, *Ricci Flow and the Poincaré Conjecture*, Corollaries 4.14–4.15.
+* J. Morgan and G. Tian, _Ricci Flow and the Poincaré Conjecture_, Corollaries 4.14–4.15.
 * https://github.com/frenzymath/lean-eval-submissions
 * https://github.com/frenzymath/PoincareConjecture
 -/
@@ -43,8 +45,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   (g : P → ContMDiffRiemannianMetric I ∞ E (TangentSpace I : M → Type _))
 
 open Riemannian.Tensor in
-/-- The Laplacian of a locally `C²` scalar is jointly continuous when the metric family is
-jointly `C¹` on the same domain. -/
+/-- The Laplacian of a locally $`C^2` scalar is jointly continuous when the metric family is
+jointly $`C^1` on the same domain. -/
 theorem continuousOn_laplaceBeltrami_family
     {U : Set M}
     (hg : ContMDiffOn (IP.prod I) (I.prod 𝓘(ℝ, E →L[ℝ] E →L[ℝ] ℝ)) 1
@@ -88,8 +90,8 @@ theorem continuousOn_laplaceBeltrami_family
     ⟨mem_univ _, hp.2, mem_baseSet_trivializationAt E (TangentSpace I) p.2⟩)).continuousWithinAt
 
 open Riemannian.Tensor in
-/-- On a closed time interval, the Laplacian of a locally `C²` function is jointly
-continuous for a jointly `C¹` metric family. -/
+/-- On a closed time interval, the Laplacian of a locally $`C^2` function is jointly
+continuous for a jointly $`C^1` metric family. -/
 theorem continuousOn_laplaceBeltrami_family_Icc
     {a b : ℝ} {U C : Set M}
     (g : ℝ → ContMDiffRiemannianMetric I ∞ E (TangentSpace I : M → Type _))

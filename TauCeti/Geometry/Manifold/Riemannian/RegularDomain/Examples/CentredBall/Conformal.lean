@@ -9,33 +9,37 @@ public import TauCeti.Analysis.SpecialFunctions.Exp.Deriv
 public import TauCeti.Geometry.Manifold.Riemannian.Boundary.Conformal.Basic
 public import TauCeti.Geometry.Manifold.Riemannian.RegularDomain.Examples.CentredBall.Basic
 import TauCeti.Analysis.Calculus.FDeriv.Norm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Conformal changes of the flat metric on the closed ball `D(c, R)`
+# Conformal changes of the flat metric on the closed ball $`D(c, R)`
 
-Let `E` be a real inner product space of dimension `n + 1`, `c ∈ E`, `R > 0` and
-`D(c, R) = {x | ‖x - c‖² ≤ R²}` the closed ball with its flat metric `g`
-(`TauCeti.closedBallSublevelMetric`), whose boundary sphere has `II = h / R`. For a smooth
-`Φ : E → ℝ` positive on `D(c, R)`, `ĝ = Φ g` is
-`TauCeti.closedBallSublevelRescaledRiemannianBundle`, and the conformal law of the second
-fundamental form (`Bundle.ContMDiffRiemannianMetric.boundarySecondFundamentalForm_rescale`) reads,
-at a boundary point `q`, where the inward unit normal is `-(q - c) / R`,
+Let $`E` be a real inner product space of dimension $`n + 1`, $`c \in E`, $`R > 0` and
+$`D(c, R) = \{x \mid \|x - c\|^2 \le R^2\}` the closed ball with its flat metric $`g`
+({name}`TauCeti.closedBallSublevelMetric`), whose boundary sphere has $`\mathrm{II} = h / R`. For a
+smooth $`\Phi : E \to \mathbb{R}` positive on $`D(c, R)`, $`\hat{g} = \Phi g` is
+{forward}`TauCeti.closedBallSublevelRescaledRiemannianBundle`, and the conformal law of the second
+fundamental form ({name}`Bundle.ContMDiffRiemannianMetric.boundarySecondFundamentalForm_rescale`)
+reads, at a boundary point $`q`, where the inward unit normal is $`-(q - c) / R`,
 
-`II^ĝ_q = √(Φ q) (R⁻¹ + (2 Φ q)⁻¹ DΦ(q)(q - c) / R) h_q`
+$`\mathrm{II}^{\hat{g}}_q = \sqrt{\Phi(q)} \left(R^{-1} + (2 \Phi(q))^{-1} D\Phi(q)(q - c) / R\right) h_q`
 
-(`TauCeti.boundarySecondFundamentalForm_closedBallSublevel_rescale`). For the rotationally
-symmetric `Φ(x) = e^{2φ(|x - c|²)}` and `b(r) = r e^{φ(r²)}`
-(`TauCeti.deriv_mul_exp_comp_sq`: `b′(r) = e^{φ(r²)} (1 + 2r² φ′(r²))`) this is
+({forward}`TauCeti.boundarySecondFundamentalForm_closedBallSublevel_rescale`). For the rotationally
+symmetric $`\Phi(x) = e^{2\varphi(|x - c|^2)}` and $`b(r) = r e^{\varphi(r^2)}`
+({name}`TauCeti.deriv_mul_exp_comp_sq`: $`b'(r) = e^{\varphi(r^2)} (1 + 2r^2 \varphi'(r^2))`) this
+is
 
-`II^ĝ = (b′(R) / R) h`
+$`\mathrm{II}^{\hat{g}} = (b'(R) / R) h`
 
-(`TauCeti.boundarySecondFundamentalForm_closedBallSublevel_rescale_radial`). So, for `n ≥ 1`, the
-sphere `{|x - c| = R}` is strictly convex for `ĝ` exactly when `b′(R) > 0`
-(`TauCeti.isStrictlyConvexAt_closedBallSublevel_rescale_radial_iff`); in particular every sphere
-`{|x - c| = r}`, `0 < r ≤ 1`, is strictly convex exactly when `b′ > 0` on `(0, 1]`, the
-Herglotz condition. A sphere with `b′(R) = 0` has `II^ĝ = 0`: for `φ(s) = s² - 2s` the sphere
-of radius `1/√2`
-(`TauCeti.boundarySecondFundamentalForm_closedBallSublevel_rescale_radial_sq_sub_two_mul_eq_zero`).
+({forward}`TauCeti.boundarySecondFundamentalForm_closedBallSublevel_rescale_radial`). So, for
+$`n \ge 1`, the sphere $`\{|x - c| = R\}` is strictly convex for {forward_lean}`ĝ` exactly when
+$`b'(R) > 0` ({forward}`TauCeti.isStrictlyConvexAt_closedBallSublevel_rescale_radial_iff`); in
+particular every sphere $`\{|x - c| = r\}`, $`0 < r \le 1`, is strictly convex exactly when
+$`b' > 0` on $`(0, 1]`, the Herglotz condition. A sphere with $`b'(R) = 0` has
+$`\mathrm{II}^{\hat{g}} = 0`: for $`\varphi(s) = s^2 - 2s` the sphere of radius $`1/\sqrt{2}`
+({forward}`TauCeti.boundarySecondFundamentalForm_closedBallSublevel_rescale_radial_sq_sub_two_mul_eq_zero`).
 
 ## References
 
@@ -60,8 +64,9 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   {n : ℕ} (c : E) {R : ℝ} (hR : 0 < R) (hn : finrank ℝ E = n + 1)
   {Φ : E → ℝ} (hΦ : ContDiff ℝ ∞ Φ) (hΦ_pos : ∀ x, ‖x - c‖ ^ 2 ≤ R ^ 2 → 0 < Φ x)
 
-/-- The Riemannian structure `ĝ = Φ g` of the closed ball `D(c, R)`: the flat metric
-`TauCeti.closedBallSublevelMetric` rescaled by a smooth `Φ : E → ℝ` positive on `D(c, R)`. -/
+/-- The Riemannian structure $`\hat{g} = \Phi g` of the closed ball $`D(c, R)`: the flat metric
+{name}`TauCeti.closedBallSublevelMetric` rescaled by a smooth $`\Phi : E \to \mathbb{R}` positive on
+$`D(c, R)`. -/
 abbrev closedBallSublevelRescaledRiemannianBundle :
     letI := closedBallSublevelChartedSpace c hR hn
     RiemannianBundle
@@ -72,7 +77,8 @@ abbrev closedBallSublevelRescaledRiemannianBundle :
     (hΦ.contMDiff.comp (contMDiff_subtypeVal_closedBallSublevel c hR hn))
     fun x ↦ hΦ_pos x x.property).toRiemannianMetric⟩
 
-/-- The metric `ĝ = Φ g` of `TauCeti.closedBallSublevelRescaledRiemannianBundle` is smooth. -/
+/-- The metric $`\hat{g} = \Phi g` of {name}`TauCeti.closedBallSublevelRescaledRiemannianBundle` is
+smooth. -/
 theorem isContMDiffRiemannianBundle_closedBallSublevelRescaled :
     letI := closedBallSublevelChartedSpace c hR hn
     haveI := isManifold_closedBallSublevel c hR hn
@@ -86,10 +92,12 @@ theorem isContMDiffRiemannianBundle_closedBallSublevelRescaled :
     (hΦ.contMDiff.comp (contMDiff_subtypeVal_closedBallSublevel c hR hn))
     fun x ↦ hΦ_pos x x.property).contMDiff, fun _ _ _ ↦ rfl⟩
 
-/-- **The second fundamental form of the sphere of radius `R` about `c` under a conformal change
-of the flat metric.** For a smooth `Φ : E → ℝ` positive on `D(c, R)` and `ĝ = Φ g` on `D(c, R)`,
-at a boundary point `q`, `II^ĝ_q = √(Φ q) (R⁻¹ + (2 Φ q)⁻¹ DΦ(q)(q - c) / R) h_q`, where `h` is
-the induced metric of `g`. -/
+/-- *The second fundamental form of the sphere of radius {lean}`R` about {lean}`c` under a conformal
+change of the flat metric.* For a smooth $`\Phi : E \to \mathbb{R}` positive on $`D(c, R)` and
+$`\hat{g} = \Phi g` on $`D(c, R)`, at a boundary point {lean}`q`,
+$`\mathrm{II}^{\hat{g}}_q = \sqrt{\Phi(q)} \left(R^{-1} + (2 \Phi(q))^{-1} D\Phi(q)(q - c) / R\right) h_q`,
+where $`h` is the induced metric of $`g`.
+-/
 theorem boundarySecondFundamentalForm_closedBallSublevel_rescale
     (q : letI := closedBallSublevelChartedSpace c hR hn
       (𝓡∂ (n + 1)).boundary {x : E | ‖x - c‖ ^ (2 : ℕ) ≤ R ^ (2 : ℕ)})
@@ -139,9 +147,9 @@ theorem boundarySecondFundamentalForm_closedBallSublevel_rescale
   rw [hII, hd, ← boundaryInducedForm_apply]
   ring
 
-/-- **Rotationally symmetric conformal factors.** If `Φ(x) = e^{2φ(|x - c|²)}` and
-`b(r) = r e^{φ(r²)}`, then the sphere of radius `R` about `c` has `II^ĝ = (b′(R) / R) h` for
-`ĝ = Φ g` on `D(c, R)`. -/
+/-- *Rotationally symmetric conformal factors.* If $`\Phi(x) = e^{2\varphi(|x - c|^2)}` and
+$`b(r) = r e^{\varphi(r^2)}`, then the sphere of radius {lean}`R` about {lean}`c` has
+$`\mathrm{II}^{\hat{g}} = (b'(R) / R) h` for $`\hat{g} = \Phi g` on $`D(c, R)`. -/
 theorem boundarySecondFundamentalForm_closedBallSublevel_rescale_radial {φ : ℝ → ℝ}
     (hφ : DifferentiableAt ℝ φ (R ^ 2)) (hΦφ : ∀ y, Φ y = Real.exp (2 * φ (‖y - c‖ ^ 2)))
     (q : letI := closedBallSublevelChartedSpace c hR hn
@@ -182,9 +190,10 @@ theorem boundarySecondFundamentalForm_closedBallSublevel_rescale_radial {φ : �
   field_simp
   ring
 
-/-- **Strict convexity of the sphere of radius `R`.** For `n ≥ 1`, `Φ(x) = e^{2φ(|x - c|²)}` and
-`b(r) = r e^{φ(r²)}`, the sphere of radius `R` about `c` is strictly convex at `q` for `ĝ = Φ g`
-on `D(c, R)` exactly when `b′(R) > 0`. -/
+/-- *Strict convexity of the sphere of radius {lean}`R`.* For $`n \ge 1`,
+$`\Phi(x) = e^{2\varphi(|x - c|^2)}` and $`b(r) = r e^{\varphi(r^2)}`, the sphere of radius
+{lean}`R` about {lean}`c` is strictly convex at {lean}`q` for $`\hat{g} = \Phi g` on $`D(c, R)`
+exactly when $`b'(R) > 0`. -/
 theorem isStrictlyConvexAt_closedBallSublevel_rescale_radial_iff [NeZero n] {φ : ℝ → ℝ}
     (hφ : DifferentiableAt ℝ φ (R ^ 2)) (hΦφ : ∀ y, Φ y = Real.exp (2 * φ (‖y - c‖ ^ 2)))
     (q : letI := closedBallSublevelChartedSpace c hR hn
@@ -210,9 +219,10 @@ theorem isStrictlyConvexAt_closedBallSublevel_rescale_radial_iff [NeZero n] {φ 
   exact isStrictlyConvexAt_iff_of_eq_mul hpos fun u ↦
     boundarySecondFundamentalForm_closedBallSublevel_rescale_radial c hR hn hΦ hφ hΦφ q u u
 
-/-- **Check: a totally geodesic inner sphere.** For `φ(s) = s² - 2s`, `b′(r) = e^{r⁴ - 2r²}
-(2r² - 1)²` vanishes at `r = 1/√2`, and the sphere of radius `1/√2` about `c` has `II^ĝ = 0` for
-`ĝ = e^{2φ(|x - c|²)} g`. -/
+/-- *Check: a totally geodesic inner sphere.* For $`\varphi(s) = s^2 - 2s`,
+$`b'(r) = e^{r^4 - 2r^2} (2r^2 - 1)^2` vanishes at $`r = 1/\sqrt{2}`, and the sphere of radius
+$`1/\sqrt{2}` about {lean}`c` has $`\mathrm{II}^{\hat{g}} = 0` for
+$`\hat{g} = e^{2\varphi(|x - c|^2)} g`. -/
 theorem boundarySecondFundamentalForm_closedBallSublevel_rescale_radial_sq_sub_two_mul_eq_zero
     (hR' : R = 1 / √2)
     (q : letI := closedBallSublevelChartedSpace c hR hn

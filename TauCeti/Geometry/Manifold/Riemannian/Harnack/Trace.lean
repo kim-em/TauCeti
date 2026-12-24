@@ -14,24 +14,29 @@ import TauCeti.Order.Filter.AtTopBot.Field
 import Mathlib.Tactic.Linarith
 import Mathlib.Algebra.QuadraticDiscriminant
 import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvature.Scalar.RicciBounds
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integrating the geometric trace Harnack inequality
 
-For a time-dependent family of native smooth Riemannian metrics, the trace Harnack inequality
-over all tangent vectors implies nonnegative Ricci curvature and gives the bound
-`Ric(v,v) ≤ R g(v,v)`. Choosing half the curve velocity in the quadratic Ricci term gives the
-coefficient `g(γ′,γ′) / 2`. An integrating factor yields the finite-origin endpoint estimate;
-frequently valid origins tending to negative infinity yield the ancient estimate.
+For a time-dependent family of native smooth Riemannian metrics, the trace Harnack inequality over
+all tangent vectors implies nonnegative Ricci curvature and gives the bound
+$`\operatorname{Ric}(v,v) \le R\, g(v,v)`. Choosing half the curve velocity in the quadratic Ricci
+term gives the coefficient $`g(\gamma',\gamma') / 2`. An integrating factor yields the finite-origin
+endpoint estimate; frequently valid origins tending to negative infinity yield the ancient estimate.
 
 ## Main results
 
-* `Bundle.ContMDiffRiemannianMetric.scalarCurvature_path_inequality_of_trace_harnack`:
+* {forward}`Bundle.ContMDiffRiemannianMetric.scalarCurvature_path_inequality_of_trace_harnack`:
   the half-velocity estimate.
-* `TauCeti.Manifold.scalarCurvature_mul_sub_exp_le_of_path_inequality`:
+* {forward}`TauCeti.Manifold.scalarCurvature_mul_sub_exp_le_of_path_inequality`:
   integration with continuity at the endpoints and differentiability in the interior.
-* `TauCeti.Manifold.scalarCurvature_mul_sub_exp_le_of_trace_harnack`: finite-origin integration.
-* `TauCeti.Manifold.scalarCurvature_mul_exp_le_of_ancient_trace_harnack`: ancient integration.
+* {forward}`TauCeti.Manifold.scalarCurvature_mul_sub_exp_le_of_trace_harnack`: finite-origin
+  integration.
+* {forward}`TauCeti.Manifold.scalarCurvature_mul_exp_le_of_ancient_trace_harnack`: ancient
+  integration.
 
 The trace inequality and spacetime regularity are the hypotheses of the geometric estimates.
 The scalar path integration theorem also applies to signed scalar curvature whenever its
@@ -39,7 +44,7 @@ differential inequality holds.
 
 ## References
 
-Morgan–Tian, *Ricci Flow and the Poincaré Conjecture* (2007), Theorem 4.40.
+Morgan–Tian, _Ricci Flow and the Poincaré Conjecture_ (2007), Theorem 4.40.
 Formalization references: https://github.com/frenzymath/lean-eval-submissions and
 https://github.com/frenzymath/PoincareConjecture.
 -/

@@ -12,75 +12,97 @@ public import TauCeti.Analysis.Normed.Group.Prod
 public import TauCeti.GroupTheory.SpecificGroups.Heisenberg.Basic
 public import TauCeti.Geometry.Manifold.Riemannian.Coercive
 public import TauCeti.Geometry.Manifold.Riemannian.Isometry.Action
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The model geometry Nil
 
-`Nil` is `ℝ³`, with coordinates `(x, y, z)`, carrying the Riemannian metric
-`dx² + dy² + (dz - x dy)²`. It is one of Thurston's eight model geometries of three-manifolds,
-the geometry of the Seifert fibred spaces with Euclidean base orbifold and nonzero Euler number,
-such as the circle bundles of nonzero Euler number over the torus.
+{forward (full := TauCeti.Nil)}`Nil` is $`\mathbb{R}^3`, with coordinates $`(x, y, z)`, carrying the
+Riemannian metric $`dx^2 + dy^2 + (dz - x dy)^2`. It is one of Thurston's eight model geometries of
+three-manifolds, the geometry of the Seifert fibred spaces with Euclidean base orbifold and nonzero
+Euler number, such as the circle bundles of nonzero Euler number over the torus.
 
-`Nil` is also the real Heisenberg group `TauCeti.HeisenbergGroup ℝ` of unipotent upper triangular
-`3 × 3` matrices, whose product in the coordinates of the strictly upper triangle is
-`(a, b, c) * (x, y, z) = (a + x, b + y, c + z + a y)`; the coordinates give a group isomorphism
-`Nil.toHeisenberg`. Multiplication and inversion are polynomial in the coordinates, so `Nil` is a
-real-analytic Lie group, and its centre is the `z`-axis `{(0, 0, z)}`. The one-forms `dx`, `dy`
-and `dz - x dy` are left-invariant, so the metric is left-invariant and left multiplication by any
-element is a Riemannian isometry. This gives an
-injective group homomorphism from `Nil` into its isometry group, and already its image acts
-transitively, so `Nil` is a homogeneous Riemannian manifold.
+{forward (full := TauCeti.Nil)}`Nil` is also the real Heisenberg group
+{lean}`TauCeti.HeisenbergGroup ℝ` of unipotent upper triangular $`3 \times 3` matrices, whose
+product in the coordinates of the strictly upper triangle is
+$`(a, b, c) \cdot (x, y, z) = (a + x, b + y, c + z + a(y))`; the coordinates give a group
+isomorphism {forward (full := TauCeti.Nil.toHeisenberg)}`Nil.toHeisenberg`. Multiplication and
+inversion are polynomial in the coordinates, so {forward (full := TauCeti.Nil)}`Nil` is a
+real-analytic Lie group, and its centre is the {forward (full := TauCeti.Nil.z)}`z`-axis
+$`\{(0, 0, z)\}`. The one-forms $`dx`, $`dy` and $`dz - x\,dy` are left-invariant, so the metric is
+left-invariant and left multiplication by any element is a Riemannian isometry. This gives an
+injective group homomorphism from {forward (full := TauCeti.Nil)}`Nil` into its isometry group, and
+already its image acts transitively, so {forward (full := TauCeti.Nil)}`Nil` is a homogeneous
+Riemannian manifold.
 
-The orthogonal group `O(2)` acts on `Nil` by group automorphisms fixing the identity. In the
-coordinates `(x, y, z - x y / 2)`, in which the product is
-`(a, b, c) * (x, y, z) = (a + x, b + y, c + z + (a y - b x) / 2)`, an orthogonal matrix `g` acts
-by `g` on the first two coordinates and by multiplication by `det g = ± 1` on the third. These
-automorphisms preserve `dx² + dy²` and multiply the form `dz - x dy` by `det g`, so they are
-isometries.
-Together with left translations they give an injective homomorphism from the semidirect product
-`Nil ⋊ O(2)` into the isometry group of `Nil`. This is the whole isometry group of `Nil` (Scott,
-Section 4): every isometry is of this form by `TauCeti.Nil.semidirectProductToIsom_surjective`, in
-`TauCeti.Geometry.Manifold.Riemannian.Nil.Stabilizer`.
+The orthogonal group $`O(2)` acts on {forward (full := TauCeti.Nil)}`Nil` by group automorphisms
+fixing the identity. In the coordinates $`(x, y, z - x y / 2)`, in which the product is
+$`(a, b, c) \cdot (x, y, z) = (a + x, b + y, c + z + (a(y) - b(x)) / 2)`, an orthogonal matrix $`g`
+acts by $`g` on the first two coordinates and by multiplication by $`\det g = \pm 1` on the third.
+These automorphisms preserve $`dx^2 + dy^2` and multiply the form $`dz - x\,dy` by $`\det g`, so
+they are isometries. Together with left translations they give an injective homomorphism from the
+semidirect product $`\operatorname{Nil} \rtimes O(2)` into the isometry group of
+{forward (full := TauCeti.Nil)}`Nil`. This is the whole isometry group of
+{forward (full := TauCeti.Nil)}`Nil` (Scott, Section 4): every isometry is of this form by
+{name (scope := "TauCeti.Geometry.Manifold.Riemannian.Nil.Stabilizer")}`TauCeti.Nil.semidirectProductToIsom_surjective`,
+in {module -checked}`TauCeti.Geometry.Manifold.Riemannian.Nil.Stabilizer`.
 
 ## Main definitions
 
-* `TauCeti.Nil`: the model geometry Nil, with the coordinate equivalence `Nil.toProd` to `ℝ³`
-  and the coordinates `Nil.x`, `Nil.y`, `Nil.z`.
-* `TauCeti.Nil.toProdDiffeomorph`: the smooth global coordinates in real three-space.
-* `TauCeti.Nil.instGroup`: the group structure of `Nil`, and `TauCeti.Nil.toHeisenberg`, the
-  group isomorphism with the real Heisenberg group. Its product and inversion are polynomial, so
-  `Nil` is a real-analytic Lie group (`LieGroup 𝓘(ℝ, ℝ × ℝ × ℝ) ω Nil`).
-* `TauCeti.Nil.riemannianMetric`: the analytic metric `dx² + dy² + (dz - x dy)²`, which is the
-  `RiemannianBundle` instance of `Nil`.
-* `TauCeti.Nil.toIsom`: left multiplication, as a homomorphism from `Nil` to its isometry group.
-* `TauCeti.Nil.orthogonalMulAut`: the action of `O(2)` on `Nil` by group automorphisms.
-* `TauCeti.Nil.orthogonalToIsom`: the same action, as a homomorphism from `O(2)` to the isometry
-  group of `Nil`.
-* `TauCeti.Nil.semidirectProductToIsom`: the homomorphism from `Nil ⋊ O(2)` to the isometry
-  group of `Nil`, in which `(n, g)` acts by `p ↦ n * g p`.
+* {forward}`TauCeti.Nil`: the model geometry Nil, with the coordinate equivalence
+  {forward (full := TauCeti.Nil.toProd)}`Nil.toProd` to $`\mathbb{R}^3` and the coordinates
+  {forward (full := TauCeti.Nil.x)}`Nil.x`, {forward (full := TauCeti.Nil.y)}`Nil.y`,
+  {forward (full := TauCeti.Nil.z)}`Nil.z`.
+* {forward}`TauCeti.Nil.toProdDiffeomorph`: the smooth global coordinates in real three-space.
+* {forward}`TauCeti.Nil.instGroup`: the group structure of {forward (full := TauCeti.Nil)}`Nil`, and
+  {forward}`TauCeti.Nil.toHeisenberg`, the group isomorphism with the real Heisenberg group. Its
+  product and inversion are polynomial, so {forward (full := TauCeti.Nil)}`Nil` is a real-analytic
+  Lie group ({forward_lean (ns := TauCeti)}`LieGroup (modelWithCornersSelf ℝ (ℝ × ℝ × ℝ)) ⊤ Nil`).
+* {forward}`TauCeti.Nil.riemannianMetric`: the analytic metric $`dx^2 + dy^2 + (dz - x dy)^2`, which
+  is the {name (full := Bundle.RiemannianBundle)}`RiemannianBundle` instance of
+  {forward (full := TauCeti.Nil)}`Nil`.
+* {forward}`TauCeti.Nil.toIsom`: left multiplication, as a homomorphism from
+  {forward (full := TauCeti.Nil)}`Nil` to its isometry group.
+* {forward}`TauCeti.Nil.orthogonalMulAut`: the action of $`O(2)` on
+  {forward (full := TauCeti.Nil)}`Nil` by group automorphisms.
+* {forward}`TauCeti.Nil.orthogonalToIsom`: the same action, as a homomorphism from $`O(2)` to the
+  isometry group of {forward (full := TauCeti.Nil)}`Nil`.
+* {forward}`TauCeti.Nil.semidirectProductToIsom`: the homomorphism from
+  $`\operatorname{Nil} \rtimes O(2)` to the isometry group of {forward (full := TauCeti.Nil)}`Nil`,
+  in which $`(n, g)` acts by $`p \mapsto n \cdot g(p)`.
 
 ## Main results
 
-* `TauCeti.Nil.mem_center_iff`: the centre of `Nil` is its `z`-axis.
-* `TauCeti.Nil.inner_def`: the inner product of two tangent vectors at a point with first
-  coordinate `x` is `v₁ w₁ + v₂ w₂ + (v₃ - x v₂) (w₃ - x w₂)`.
-* `TauCeti.Nil.toIsom_injective`: distinct elements of `Nil` give distinct isometries.
-* `TauCeti.Nil.isPretransitive_isom`: the isometry group of `Nil` acts transitively on it.
-* `TauCeti.Nil.range_orthogonalToIsom_le_stabilizer`: the orthogonal isometries fix the identity.
-* `TauCeti.Nil.semidirectProductToIsom_injective`: distinct elements of `Nil ⋊ O(2)` act by
-  distinct isometries.
+* {forward}`TauCeti.Nil.mem_center_iff`: the centre of {forward (full := TauCeti.Nil)}`Nil` is its
+  {forward (full := TauCeti.Nil.z)}`z`-axis.
+* {forward}`TauCeti.Nil.inner_def`: the inner product of two tangent vectors at a point with first
+  coordinate {forward (full := TauCeti.Nil.x)}`x` is
+  $`v_1 w_1 + v_2 w_2 + (v_3 - x v_2) (w_3 - x w_2)`.
+* {forward}`TauCeti.Nil.toIsom_injective`: distinct elements of {forward (full := TauCeti.Nil)}`Nil`
+  give distinct isometries.
+* {forward}`TauCeti.Nil.isPretransitive_isom`: the isometry group of
+  {forward (full := TauCeti.Nil)}`Nil` acts transitively on it.
+* {forward}`TauCeti.Nil.range_orthogonalToIsom_le_stabilizer`: the orthogonal isometries fix the
+  identity.
+* {forward}`TauCeti.Nil.semidirectProductToIsom_injective`: distinct elements of
+  $`\operatorname{Nil} \rtimes O(2)` act by distinct isometries.
 
 ## Implementation notes
 
-`Nil` is a type synonym for `ℝ × ℝ × ℝ` rather than for `HeisenbergGroup ℝ`, following
-`TauCeti.Sol`: its charts are then those of the model space `ℝ × ℝ × ℝ` itself, and the metric
-is a field of bilinear forms on that space (`TauCeti.coerciveRiemannianMetric`).
+{forward (full := TauCeti.Nil)}`Nil` is a type synonym for
+$`\mathbb{R} \times \mathbb{R} \times \mathbb{R}` rather than for
+{forward_lean (ns := TauCeti.Nil)}`HeisenbergGroup ℝ`, following
+{name (scope := "TauCeti.Geometry.Manifold.Riemannian.Sol.Basic")}`TauCeti.Sol`: its charts are then
+those of the model space $`\mathbb{R} \times \mathbb{R} \times \mathbb{R}` itself, and the metric is
+a field of bilinear forms on that space ({name}`TauCeti.coerciveRiemannianMetric`).
 
 ## References
 
-* W. P. Thurston, *Three-Dimensional Geometry and Topology, Vol. 1*, Princeton (1997), §3.8
+* W. P. Thurston, _Three-Dimensional Geometry and Topology, Vol. 1_, Princeton (1997), §3.8
   (the eight model geometries).
-* P. Scott, *The geometries of 3-manifolds*, Bull. London Math. Soc. 15 (1983) 401–487,
+* P. Scott, _The geometries of 3-manifolds_, Bull. London Math. Soc. 15 (1983) 401–487,
   Section 4 (the geometry Nil, its metric and its isometry group).
 -/
 
@@ -93,13 +115,15 @@ noncomputable section
 
 namespace TauCeti
 
-/-- Thurston's model geometry Nil: the space `ℝ³`, with coordinates `(x, y, z)`, carrying the
-left-invariant Riemannian metric `dx² + dy² + (dz - x dy)²` of the real Heisenberg group. -/
+/-- Thurston's model geometry Nil: the space $`\mathbb{R}^3`, with coordinates $`(x, y, z)`,
+carrying the left-invariant Riemannian metric $`dx^2 + dy^2 + (dz - x dy)^2` of the real Heisenberg
+group. -/
 def Nil : Type := ℝ × ℝ × ℝ
 
 namespace Nil
 
-/-- The coordinates `(x, y, z)` of a point of `Nil`, as an equivalence with `ℝ³`. -/
+/-- The coordinates $`(x, y, z)` of a point of {name}`Nil`, as an equivalence with $`\mathbb{R}^3`.
+-/
 def toProd : Nil ≃ ℝ × ℝ × ℝ := Equiv.refl _
 
 /- `Nil` is a type synonym for `ℝ × ℝ × ℝ`, so that it can carry its own group structure and
@@ -117,16 +141,16 @@ instance : ChartedSpace (ℝ × ℝ × ℝ) Nil := inferInstanceAs (ChartedSpace
 instance : IsManifold 𝓘(ℝ, ℝ × ℝ × ℝ) ω Nil :=
   inferInstanceAs (IsManifold 𝓘(ℝ, ℝ × ℝ × ℝ) ω (ℝ × ℝ × ℝ))
 
-/-- The point of `Nil` with coordinates `(x, y, z)`. -/
+/-- The point of {name}`Nil` with coordinates $`(x, y, z)`. -/
 def mk (x y z : ℝ) : Nil := toProd.symm (x, y, z)
 
-/-- The first coordinate of a point of `Nil`. -/
+/-- The first coordinate of a point of {name}`Nil`. -/
 def x (p : Nil) : ℝ := (toProd p).1
 
-/-- The second coordinate of a point of `Nil`. -/
+/-- The second coordinate of a point of {name}`Nil`. -/
 def y (p : Nil) : ℝ := (toProd p).2.1
 
-/-- The third coordinate of a point of `Nil`. -/
+/-- The third coordinate of a point of {name}`Nil`. -/
 def z (p : Nil) : ℝ := (toProd p).2.2
 
 @[simp] theorem x_mk (a b c : ℝ) : (mk a b c).x = a := (rfl)
@@ -149,7 +173,7 @@ def z (p : Nil) : ℝ := (toProd p).2.2
 
 @[simp] theorem snd_snd_toProd (p : Nil) : (toProd p).2.2 = p.z := (rfl)
 
-/-- A point of `Nil` is determined by its coordinates. -/
+/-- A point of {name}`Nil` is determined by its coordinates. -/
 @[ext]
 theorem ext {p q : Nil} (hx : p.x = q.x) (hy : p.y = q.y) (hz : p.z = q.z) : p = q :=
   toProd.injective (Prod.ext hx (Prod.ext hy hz))
@@ -181,24 +205,24 @@ def toProdDiffeomorph : Nil ≃ₘ⟮𝓘(ℝ, ℝ × ℝ × ℝ), 𝓘(ℝ, ℝ
       (mfderiv 𝓘(ℝ, ℝ × ℝ × ℝ) 𝓘(ℝ, ℝ × ℝ × ℝ) toProd.symm r v) = v :=
   congrArg (fun L => L v) (ContinuousLinearMap.id ℝ (ℝ × ℝ × ℝ)).mfderiv_eq
 
-/-- Global coordinates are `C^n` for every `n`. -/
+/-- Global coordinates are $`C^n` for every {lean}`n`. -/
 theorem contMDiff_toProd {n : WithTop ℕ∞} :
     ContMDiff 𝓘(ℝ, ℝ × ℝ × ℝ) 𝓘(ℝ, ℝ × ℝ × ℝ) n (toProd : Nil → ℝ × ℝ × ℝ) :=
   contDiff_id.contMDiff
 
-/-- Inverse global coordinates are `C^n` for every `n`. -/
+/-- Inverse global coordinates are $`C^n` for every {lean}`n`. -/
 theorem contMDiff_toProd_symm {n : WithTop ℕ∞} :
     ContMDiff 𝓘(ℝ, ℝ × ℝ × ℝ) 𝓘(ℝ, ℝ × ℝ × ℝ) n (toProd.symm : ℝ × ℝ × ℝ → Nil) :=
   contDiff_id.contMDiff
 
-/-- A self-map of `Nil` is `C^n` exactly when it is `C^n` in the global coordinates. -/
+/-- A self-map of {name}`Nil` is $`C^n` exactly when it is $`C^n` in the global coordinates. -/
 theorem contDiff_toProd_conj_iff {n : WithTop ℕ∞} {f : Nil → Nil} :
     ContDiff ℝ n (toProd ∘ f ∘ toProd.symm) ↔
       ContMDiff 𝓘(ℝ, ℝ × ℝ × ℝ) 𝓘(ℝ, ℝ × ℝ × ℝ) n f :=
   contMDiff_iff_contDiff.symm
 
-/-- The ordinary derivative of a map of `Nil` in global coordinates is its manifold derivative,
-read through the canonical tangent-space identifications. -/
+/-- The ordinary derivative of a map of {name}`Nil` in global coordinates is its manifold
+derivative, read through the canonical tangent-space identifications. -/
 @[simp]
 theorem fderiv_toProd_conj_apply (f : Nil → Nil) (p : Nil)
     (u : TangentSpace 𝓘(ℝ, ℝ × ℝ × ℝ) p) :
@@ -213,7 +237,7 @@ theorem fderiv_toProd_conj_apply (f : Nil → Nil) (p : Nil)
 
 /-! ### The group structure -/
 
-/-- The product `(a, b, c) * (x, y, z) = (a + x, b + y, c + z + a y)` of the real Heisenberg
+/-- The product $`(a, b, c) \cdot (x, y, z) = (a + x, b + y, c + z + a(y))` of the real Heisenberg
 group. -/
 instance : Mul Nil := ⟨fun p q ↦ mk (p.x + q.x) (p.y + q.y) (p.z + q.z + p.x * q.y)⟩
 
@@ -239,7 +263,8 @@ instance : Inv Nil := ⟨fun p ↦ mk (-p.x) (-p.y) (-p.z + p.x * p.y)⟩
 
 @[simp] theorem z_inv (p : Nil) : p⁻¹.z = -p.z + p.x * p.y := (rfl)
 
-/-- `Nil` is a group: the real Heisenberg group, in the coordinates of `toHeisenberg`. -/
+/-- {name}`Nil` is a group: the real Heisenberg group, in the coordinates of
+{forward}`toHeisenberg`. -/
 instance instGroup : Group Nil where
   mul_assoc p q r := by
     ext <;> simp <;> ring
@@ -248,8 +273,8 @@ instance instGroup : Group Nil where
   inv_mul_cancel p := by
     ext <;> simp
 
-/-- The coordinates of `Nil` identify it with the real Heisenberg group of unipotent upper
-triangular `3 × 3` matrices, as a group. -/
+/-- The coordinates of {name}`Nil` identify it with the real Heisenberg group of unipotent upper
+triangular $`3 \times 3` matrices, as a group. -/
 def toHeisenberg : Nil ≃* HeisenbergGroup ℝ where
   toEquiv := toProd.trans HeisenbergGroup.equivProd.symm
   map_mul' p q := by ext <;> simp
@@ -260,17 +285,17 @@ def toHeisenberg : Nil ≃* HeisenbergGroup ℝ where
 
 @[simp] theorem z_toHeisenberg (p : Nil) : (toHeisenberg p).z = p.z := by simp [toHeisenberg]
 
-/-- **The centre of Nil is the `z`-axis** `{(0, 0, z)}`, transported from the centre of the
-Heisenberg group (`TauCeti.HeisenbergGroup.center_eq_zAxis`). -/
+/-- *The centre of Nil is the {name}`z`-axis* $`\{(0, 0, z)\}`, transported from the centre of the
+Heisenberg group ({name}`TauCeti.HeisenbergGroup.center_eq_zAxis`). -/
 theorem mem_center_iff {p : Nil} : p ∈ Subgroup.center Nil ↔ p.x = 0 ∧ p.y = 0 := by
   simp [← Subgroup.mem_map_iff_mem (f := (toHeisenberg : Nil →* HeisenbergGroup ℝ))
     toHeisenberg.injective, HeisenbergGroup.center_eq_zAxis]
 
 /-! ### The Lie group structure -/
 
-/-- `Nil` is a real-analytic Lie group: in the global coordinates, the product
-`(a, b, c) * (x, y, z) = (a + x, b + y, c + z + a y)` and the inversion
-`(x, y, z)⁻¹ = (-x, -y, -z + x y)` are polynomial. -/
+/-- {name}`Nil` is a real-analytic Lie group: in the global coordinates, the product
+$`(a, b, c) \cdot (x, y, z) = (a + x, b + y, c + z + a(y))` and the inversion
+$`(x, y, z)^{-1} = (-x, -y, -z + x y)` are polynomial. -/
 instance : LieGroup 𝓘(ℝ, ℝ × ℝ × ℝ) ω Nil where
   contMDiff_mul := by
     have hmul : (fun p : Nil × Nil ↦ p.1 * p.2) =
@@ -296,18 +321,18 @@ instance : IsTopologicalGroup Nil := topologicalGroup_of_lieGroup 𝓘(ℝ, ℝ 
 
 /-! ### The metric -/
 
-/-- The coordinate functional `x`. -/
+/-- The coordinate functional {name}`x`. -/
 private def xL : (ℝ × ℝ × ℝ) →L[ℝ] ℝ := ContinuousLinearMap.fst ℝ ℝ (ℝ × ℝ)
 
-/-- The coordinate functional `y`. -/
+/-- The coordinate functional {name}`y`. -/
 private def yL : (ℝ × ℝ × ℝ) →L[ℝ] ℝ :=
   (ContinuousLinearMap.fst ℝ ℝ ℝ).comp (ContinuousLinearMap.snd ℝ ℝ (ℝ × ℝ))
 
-/-- The coordinate functional `z`. -/
+/-- The coordinate functional {name}`z`. -/
 private def zL : (ℝ × ℝ × ℝ) →L[ℝ] ℝ :=
   (ContinuousLinearMap.snd ℝ ℝ ℝ).comp (ContinuousLinearMap.snd ℝ ℝ (ℝ × ℝ))
 
-/-- The bilinear form `dx² + dy² + (dz - t dy)²` on `ℝ³`. -/
+/-- The bilinear form $`dx^2 + dy^2 + (dz - t dy)^2` on $`\mathbb{R}^3`. -/
 private def form (t : ℝ) : (ℝ × ℝ × ℝ) →L[ℝ] (ℝ × ℝ × ℝ) →L[ℝ] ℝ :=
   xL.smulRight xL + yL.smulRight yL + (zL - t • yL).smulRight (zL - t • yL)
 
@@ -328,17 +353,18 @@ private theorem isCoercive_form (t : ℝ) : IsCoercive (form t) := by
     sq_nonneg (v.2.2 - t * v.2.1), mul_nonneg (sq_nonneg t) (sq_nonneg v.1),
     mul_nonneg (sq_nonneg t) (sq_nonneg (v.2.2 - t * v.2.1))]
 
-/-- The analytic Riemannian metric `dx² + dy² + (dz - x dy)²` of `Nil`: the metric
-`coerciveRiemannianMetric` of `ℝ × ℝ × ℝ` for this field of bilinear forms, read on the type
-synonym `Nil`. -/
+/-- The analytic Riemannian metric $`dx^2 + dy^2 + (dz - x dy)^2` of {name}`Nil`: the metric
+{name}`coerciveRiemannianMetric` of $`\mathbb{R} \times \mathbb{R} \times \mathbb{R}` for this field
+of bilinear forms, read on the type synonym {name}`Nil`. -/
 def riemannianMetric :
     ContMDiffRiemannianMetric 𝓘(ℝ, ℝ × ℝ × ℝ) ω (ℝ × ℝ × ℝ)
       (fun p : Nil ↦ TangentSpace 𝓘(ℝ, ℝ × ℝ × ℝ) p) :=
   coerciveRiemannianMetric (fun r : ℝ × ℝ × ℝ ↦ form r.1) contDiff_form
     (fun r v w ↦ by rw [form_apply, form_apply]; ring) fun r ↦ isCoercive_form r.1
 
-/-- The metric of `Nil` at `p` is `v₁ w₁ + v₂ w₂ + (v₃ - x v₂) (w₃ - x w₂)`, where `x` is the first
-coordinate of `p` and the tangent vectors are read in the model space `ℝ³`. -/
+/-- The metric of {name}`Nil` at {lean}`p` is $`v_1 w_1 + v_2 w_2 + (v_3 - x v_2) (w_3 - x w_2)`,
+where {name}`x` is the first coordinate of {lean}`p` and the tangent vectors are read in the model
+space $`\mathbb{R}^3`. -/
 @[simp]
 theorem riemannianMetric_inner (p : Nil) (v w : TangentSpace 𝓘(ℝ, ℝ × ℝ × ℝ) p) :
     riemannianMetric.inner p v w =
@@ -352,22 +378,23 @@ theorem riemannianMetric_inner (p : Nil) (v w : TangentSpace 𝓘(ℝ, ℝ × �
             p.x * (tangentSpaceCastModel 𝓘(ℝ, ℝ × ℝ × ℝ) p w).2.1) :=
   (coerciveRiemannianMetric_inner _ _ _ _ (toProd p) v w).trans (form_apply _ _ _)
 
-/-- `Nil` carries the metric `dx² + dy² + (dz - x dy)²`. -/
+/-- {name}`Nil` carries the metric $`dx^2 + dy^2 + (dz - x dy)^2`. -/
 instance : RiemannianBundle (fun p : Nil ↦ TangentSpace 𝓘(ℝ, ℝ × ℝ × ℝ) p) :=
   ⟨riemannianMetric.toRiemannianMetric⟩
 
-/-- The metric of `Nil` is analytic. -/
+/-- The metric of {name}`Nil` is analytic. -/
 instance : IsContMDiffRiemannianBundle 𝓘(ℝ, ℝ × ℝ × ℝ) ω (ℝ × ℝ × ℝ)
     (fun p : Nil ↦ TangentSpace 𝓘(ℝ, ℝ × ℝ × ℝ) p) :=
   Bundle.instIsContMDiffRiemannianBundle riemannianMetric
 
-/-- The metric of `Nil` is continuous, as the Riemannian volume construction requires. -/
+/-- The metric of {name}`Nil` is continuous, as the Riemannian volume construction requires. -/
 instance : IsContinuousRiemannianBundle (ℝ × ℝ × ℝ)
     (fun p : Nil ↦ TangentSpace 𝓘(ℝ, ℝ × ℝ × ℝ) p) :=
   Bundle.instIsContinuousRiemannianBundle riemannianMetric.toContinuousRiemannianMetric
 
-/-- The inner product of two tangent vectors `v`, `w` at a point `p` of `Nil` is
-`v₁ w₁ + v₂ w₂ + (v₃ - x v₂) (w₃ - x w₂)`, where `x` is the first coordinate of `p`. -/
+/-- The inner product of two tangent vectors {lean}`v`, {lean}`w` at a point {lean}`p` of
+{name}`Nil` is $`v_1 w_1 + v_2 w_2 + (v_3 - x v_2) (w_3 - x w_2)`, where {name}`x` is the first
+coordinate of {lean}`p`. -/
 @[simp]
 theorem inner_def (p : Nil) (v w : TangentSpace 𝓘(ℝ, ℝ × ℝ × ℝ) p) :
     inner ℝ v w =
@@ -383,13 +410,13 @@ theorem inner_def (p : Nil) (v w : TangentSpace 𝓘(ℝ, ℝ × ℝ × ℝ) p) 
 
 /-! ### Left multiplication is an isometry -/
 
-/-- The linear part `(v₁, v₂, v₃) ↦ (v₁, v₂, v₃ + a v₂)` of left multiplication by a point `p`
-with first coordinate `a`. -/
+/-- The linear part $`(v_1, v_2, v_3) \mapsto (v_1, v_2, v_3 + a v_2)` of left multiplication by a
+point {lean}`p` with first coordinate $`a`. -/
 private def linearPart (p : Nil) : (ℝ × ℝ × ℝ) →L[ℝ] ℝ × ℝ × ℝ :=
   xL.prod (yL.prod (zL + p.x • yL))
 
-/-- In coordinates, left multiplication by `p` is the affine map with linear part
-`linearPart p` and translation part `p`. -/
+/-- In coordinates, left multiplication by {lean}`p` is the affine map with linear part
+{lean}`linearPart p` and translation part {lean}`p`. -/
 private theorem mul_left_eq (p : Nil) :
     (p * ·) = toProd.symm ∘ (fun r ↦ linearPart p r + toProd p) ∘ toProd := by
   funext q
@@ -403,8 +430,8 @@ private theorem hasMFDerivAt_mul_left (p q : Nil) :
   rw [mul_left_eq]
   exact ((linearPart p).hasFDerivAt.add_const (toProd p)).hasMFDerivAt
 
-/-- The differential of left multiplication by `p`, read in the model space, is
-`linearPart p`. -/
+/-- The differential of left multiplication by {lean}`p`, read in the model space, is
+{lean}`linearPart p`. -/
 private theorem tangentSpaceCastModel_mfderiv_mul_left (p q : Nil)
     (v : TangentSpace 𝓘(ℝ, ℝ × ℝ × ℝ) q) :
     tangentSpaceCastModel 𝓘(ℝ, ℝ × ℝ × ℝ) (p * q)
@@ -413,7 +440,7 @@ private theorem tangentSpaceCastModel_mfderiv_mul_left (p q : Nil)
   congrArg (fun L : TangentSpace 𝓘(ℝ, ℝ × ℝ × ℝ) q →L[ℝ] TangentSpace 𝓘(ℝ, ℝ × ℝ × ℝ) (p * q) ↦
     tangentSpaceCastModel 𝓘(ℝ, ℝ × ℝ × ℝ) (p * q) (L v)) (hasMFDerivAt_mul_left p q).mfderiv
 
-/-- Left multiplication by `p` preserves the inner product of tangent vectors. -/
+/-- Left multiplication by {lean}`p` preserves the inner product of tangent vectors. -/
 private theorem inner_mfderiv_mul_left (p q : Nil) (v w : TangentSpace 𝓘(ℝ, ℝ × ℝ × ℝ) q) :
     inner ℝ (mfderiv 𝓘(ℝ, ℝ × ℝ × ℝ) 𝓘(ℝ, ℝ × ℝ × ℝ) (p * ·) q v)
         (mfderiv 𝓘(ℝ, ℝ × ℝ × ℝ) 𝓘(ℝ, ℝ × ℝ × ℝ) (p * ·) q w) =
@@ -425,35 +452,36 @@ private theorem inner_mfderiv_mul_left (p q : Nil) (v w : TangentSpace 𝓘(ℝ,
     ContinuousLinearMap.coe_comp, Function.comp_apply, smul_eq_mul]
   ring
 
-/-- Left multiplication by an element of `Nil` is smooth. -/
+/-- Left multiplication by an element of {name}`Nil` is smooth. -/
 instance contMDiffConstSMul : ContMDiffConstSMul 𝓘(ℝ, ℝ × ℝ × ℝ) ∞ Nil Nil :=
   ⟨fun _ ↦ contMDiff_mul_left⟩
 
-/-- Left multiplication, as a group homomorphism from `Nil` to its isometry group: the metric
-of `Nil` is left-invariant. -/
+/-- Left multiplication, as a group homomorphism from {name}`Nil` to its isometry group: the metric
+of {name}`Nil` is left-invariant. -/
 def toIsom : Nil →* Isom 𝓘(ℝ, ℝ × ℝ × ℝ) Nil :=
   RiemannianIsometry.constSMulHom inner_mfderiv_mul_left
 
-/-- The isometry `toIsom p` is left multiplication by `p`. -/
+/-- The isometry {lean}`toIsom p` is left multiplication by {lean}`p`. -/
 @[simp]
 theorem toIsom_apply (p q : Nil) : toIsom p q = p * q := by
   rw [toIsom, RiemannianIsometry.constSMulHom_apply, RiemannianIsometry.constSMul_apply,
     smul_eq_mul]
 
-/-- Distinct elements of `Nil` act by distinct isometries. -/
+/-- Distinct elements of {name}`Nil` act by distinct isometries. -/
 theorem toIsom_injective : Function.Injective toIsom :=
   RiemannianIsometry.constSMulHom_injective _
 
-/-- The isometry group of `Nil` acts transitively: `Nil` is a homogeneous Riemannian manifold.
-This is transferred along `toIsom` from the transitive action of `Nil` on itself by left
-multiplication. -/
+/-- The isometry group of {name}`Nil` acts transitively: {name}`Nil` is a homogeneous Riemannian
+manifold. This is transferred along {name}`toIsom` from the transitive action of {name}`Nil` on
+itself by left multiplication. -/
 instance isPretransitive_isom : MulAction.IsPretransitive (Isom 𝓘(ℝ, ℝ × ℝ × ℝ) Nil) Nil :=
   .of_smul_eq toIsom fun {_ _} ↦ by rw [RiemannianIsometry.smul_def, toIsom_apply, smul_eq_mul]
 
 /-! ### The orthogonal group fixing the identity -/
 
-/-- A `2 × 2` real matrix `A` acts on `Nil` by the group endomorphism
-`(x, y, z) ↦ (x', y', det A * (z - x y / 2) + x' y' / 2)`, where `(x', y') = A (x, y)`. -/
+/-- A $`2 \times 2` real matrix {lean}`A` acts on {name}`Nil` by the group endomorphism
+$`(x, y, z) \mapsto (x', y', \det A \cdot (z - x y / 2) + x' y' / 2)`, where $`(x', y') = A(x, y)`.
+-/
 private def matrixHom (A : Matrix (Fin 2) (Fin 2) ℝ) : Nil →* Nil where
   toFun p := mk (A 0 0 * p.x + A 0 1 * p.y) (A 1 0 * p.x + A 1 1 * p.y)
     (A.det * (p.z - p.x * p.y / 2) +
@@ -473,15 +501,15 @@ private theorem matrixHom_mul (A B : Matrix (Fin 2) (Fin 2) ℝ) (p : Nil) :
     matrixHom (A * B) p = matrixHom A (matrixHom B p) := by
   ext <;> simp [matrixHom_apply, Matrix.mul_apply, Matrix.det_mul] <;> ring
 
-/-- The coordinate functional `(v₁, v₂, v₃) ↦ A₀₀ v₁ + A₀₁ v₂`. -/
+/-- The coordinate functional $`(v_1, v_2, v_3) \mapsto A_{00} v_1 + A_{01} v_2`. -/
 private def firstL (A : Matrix (Fin 2) (Fin 2) ℝ) : (ℝ × ℝ × ℝ) →L[ℝ] ℝ :=
   A 0 0 • xL + A 0 1 • yL
 
-/-- The coordinate functional `(v₁, v₂, v₃) ↦ A₁₀ v₁ + A₁₁ v₂`. -/
+/-- The coordinate functional $`(v_1, v_2, v_3) \mapsto A_{10} v_1 + A_{11} v_2`. -/
 private def secondL (A : Matrix (Fin 2) (Fin 2) ℝ) : (ℝ × ℝ × ℝ) →L[ℝ] ℝ :=
   A 1 0 • xL + A 1 1 • yL
 
-/-- `matrixHom A`, read in the model space `ℝ³`. -/
+/-- {lean}`matrixHom A`, read in the model space $`\mathbb{R}^3`. -/
 private def matrixMap (A : Matrix (Fin 2) (Fin 2) ℝ) (r : ℝ × ℝ × ℝ) : ℝ × ℝ × ℝ :=
   (firstL A r, secondL A r,
     A.det * (zL r - 2⁻¹ * (xL r * yL r)) + 2⁻¹ * (firstL A r * secondL A r))
@@ -492,7 +520,7 @@ private theorem coe_matrixHom (A : Matrix (Fin 2) (Fin 2) ℝ) :
   ext <;> simp [matrixHom_apply, matrixMap, firstL, secondL, xL, yL, zL]
   ring
 
-/-- The differential of `matrixMap A` at `r`. -/
+/-- The differential of {lean}`matrixMap A` at {lean}`r`. -/
 private def matrixDeriv (A : Matrix (Fin 2) (Fin 2) ℝ) (r : ℝ × ℝ × ℝ) :
     (ℝ × ℝ × ℝ) →L[ℝ] ℝ × ℝ × ℝ :=
   (firstL A).prod ((secondL A).prod
@@ -513,7 +541,7 @@ private theorem contMDiff_matrixHom {n : ℕ∞ω} (A : Matrix (Fin 2) (Fin 2) �
   rw [coe_matrixHom]
   exact h.contMDiff
 
-/-- The differential of `matrixHom A`, read in the model space, is `matrixDeriv A`. -/
+/-- The differential of {lean}`matrixHom A`, read in the model space, is {lean}`matrixDeriv A`. -/
 private theorem tangentSpaceCastModel_mfderiv_matrixHom (A : Matrix (Fin 2) (Fin 2) ℝ) (q : Nil)
     (v : TangentSpace 𝓘(ℝ, ℝ × ℝ × ℝ) q) :
     tangentSpaceCastModel 𝓘(ℝ, ℝ × ℝ × ℝ) (matrixHom A q)
@@ -527,7 +555,7 @@ private theorem tangentSpaceCastModel_mfderiv_matrixHom (A : Matrix (Fin 2) (Fin
       TangentSpace 𝓘(ℝ, ℝ × ℝ × ℝ) (matrixHom A q) ↦
     tangentSpaceCastModel 𝓘(ℝ, ℝ × ℝ × ℝ) (matrixHom A q) (L v)) h.mfderiv
 
-/-- An orthogonal matrix acts on `Nil` preserving the inner product of tangent vectors. -/
+/-- An orthogonal matrix acts on {name}`Nil` preserving the inner product of tangent vectors. -/
 private theorem inner_mfderiv_matrixHom {A : Matrix (Fin 2) (Fin 2) ℝ}
     (hA : A ∈ Matrix.orthogonalGroup (Fin 2) ℝ) (q : Nil) (v w : TangentSpace 𝓘(ℝ, ℝ × ℝ × ℝ) q) :
     inner ℝ (mfderiv 𝓘(ℝ, ℝ × ℝ × ℝ) 𝓘(ℝ, ℝ × ℝ × ℝ) (matrixHom A) q v)
@@ -555,13 +583,13 @@ private theorem inner_mfderiv_matrixHom {A : Matrix (Fin 2) (Fin 2) ℝ}
   linear_combination (V.1 * W.1) * h₁ + (V.2.1 * W.2.1) * h₂ + (V.1 * W.2.1 + V.2.1 * W.1) * h₃ +
     ((V.2.2 - q.x * V.2.1) * (W.2.2 - q.x * W.2.1)) * hdet
 
-/-- The orthogonal group `O(2)` acts on `Nil` by group automorphisms: `g` sends `(x, y, z)` to
-`(x', y', det g * (z - x y / 2) + x' y' / 2)`, where `(x', y') = g (x, y)`.
+/-- The orthogonal group $`O(2)` acts on {name}`Nil` by group automorphisms: $`g` sends $`(x, y, z)`
+to $`(x', y', \det g \cdot (z - x(y) / 2) + x'(y') / 2)`, where $`(x', y') = g(x, y)`.
 
-In the coordinates `(x, y, z - x y / 2)`, in which the product of `Nil` is
-`(a, b, c) * (x, y, z) = (a + x, b + y, c + z + (a y - b x) / 2)`, the automorphism
-`orthogonalMulAut g` is `g` on the first two coordinates and multiplication by `det g = ± 1` on
-the third. -/
+In the coordinates $`(x, y, z - x y / 2)`, in which the product of {name}`Nil` is
+$`(a, b, c) \cdot (x, y, z) = (a + x, b + y, c + z + (a(y) - b(x)) / 2)`, the automorphism
+{forward_lean}`orthogonalMulAut g` is $`g` on the first two coordinates and multiplication by
+$`\det g = \pm 1` on the third. -/
 def orthogonalMulAut : Matrix.orthogonalGroup (Fin 2) ℝ →* MulAut Nil where
   toFun g :=
     { matrixHom g with
@@ -588,7 +616,7 @@ theorem z_orthogonalMulAut (g : Matrix.orthogonalGroup (Fin 2) ℝ) (p : Nil) :
     (orthogonalMulAut g p).z = g.val.det * (p.z - p.x * p.y / 2) +
       (g.val 0 0 * p.x + g.val 0 1 * p.y) * (g.val 1 0 * p.x + g.val 1 1 * p.y) / 2 := (rfl)
 
-/-- Distinct orthogonal matrices act by distinct automorphisms of `Nil`. -/
+/-- Distinct orthogonal matrices act by distinct automorphisms of {name}`Nil`. -/
 theorem orthogonalMulAut_injective : Function.Injective orthogonalMulAut := fun g h hgh ↦ by
   have h₁ := DFunLike.congr_fun hgh (mk 1 0 0)
   have h₂ := DFunLike.congr_fun hgh (mk 0 1 0)
@@ -599,10 +627,10 @@ theorem orthogonalMulAut_injective : Function.Injective orthogonalMulAut := fun 
   · simpa using congrArg y h₁
   · simpa using congrArg y h₂
 
-/-- The orthogonal group `O(2)` acts on `Nil` by isometries fixing the identity
-(`TauCeti.Nil.range_orthogonalToIsom_le_stabilizer`): the automorphisms `orthogonalMulAut g`,
-which rotate or reflect the `(x, y)`-plane and preserve the form `dz - x dy` up to the sign
-`det g`. -/
+/-- The orthogonal group $`O(2)` acts on {name}`Nil` by isometries fixing the identity
+({forward}`TauCeti.Nil.range_orthogonalToIsom_le_stabilizer`): the automorphisms
+{forward_lean}`orthogonalMulAut g`, which rotate or reflect the $`(x, y)`-plane and preserve the
+form $`dz - x\,dy` up to the sign $`\det g`. -/
 def orthogonalToIsom : Matrix.orthogonalGroup (Fin 2) ℝ →* Isom 𝓘(ℝ, ℝ × ℝ × ℝ) Nil where
   -- The forward and inverse maps of `orthogonalMulAut g` are `matrixHom g` and `matrixHom g⁻¹` by
   -- definition, so the smoothness and inner-product facts about `matrixHom` apply to them.
@@ -618,13 +646,13 @@ def orthogonalToIsom : Matrix.orthogonalGroup (Fin 2) ℝ →* Isom 𝓘(ℝ, �
     rw [RiemannianIsometry.mul_apply]
     exact DFunLike.congr_fun (map_mul orthogonalMulAut g h) p
 
-/-- The isometry `orthogonalToIsom g` is the automorphism `orthogonalMulAut g`. -/
+/-- The isometry {lean}`orthogonalToIsom g` is the automorphism {lean}`orthogonalMulAut g`. -/
 @[simp]
 theorem orthogonalToIsom_apply (g : Matrix.orthogonalGroup (Fin 2) ℝ) (p : Nil) :
     orthogonalToIsom g p = orthogonalMulAut g p := (rfl)
 
-/-- At the identity, an orthogonal Nil automorphism has differential `g` on the
-horizontal plane and multiplication by `det g` on the central line. -/
+/-- At the identity, an orthogonal Nil automorphism has differential {lean}`g` on the
+horizontal plane and multiplication by $`\det g` on the central line. -/
 @[simp]
 theorem tangentSpaceCastModel_mfderiv_orthogonalToIsom_one
     (g : Matrix.orthogonalGroup (Fin 2) ℝ)
@@ -639,20 +667,21 @@ theorem tangentSpaceCastModel_mfderiv_orthogonalToIsom_one
   simpa [matrixDeriv, firstL, secondL, xL, yL, zL] using
     tangentSpaceCastModel_mfderiv_matrixHom g.val 1 v
 
-/-- Distinct orthogonal matrices act by distinct isometries of `Nil`. -/
+/-- Distinct orthogonal matrices act by distinct isometries of {name}`Nil`. -/
 theorem orthogonalToIsom_injective : Function.Injective orthogonalToIsom := fun _ _ h ↦
   orthogonalMulAut_injective <| MulEquiv.ext fun p ↦ DFunLike.congr_fun h p
 
-/-- The orthogonal isometries of `Nil` fix its identity element. -/
+/-- The orthogonal isometries of {name}`Nil` fix its identity element. -/
 theorem range_orthogonalToIsom_le_stabilizer :
     orthogonalToIsom.range ≤ MulAction.stabilizer (Isom 𝓘(ℝ, ℝ × ℝ × ℝ) Nil) (1 : Nil) := by
   rintro _ ⟨g, rfl⟩
   rw [MulAction.mem_stabilizer_iff, RiemannianIsometry.smul_def, orthogonalToIsom_apply, map_one]
 
-/-! ### The semidirect product `Nil ⋊ O(2)` -/
+/-! ### The semidirect product $`\operatorname{Nil} \rtimes O(2)` -/
 
 /-- Left translations and the orthogonal isometries together give an action of the semidirect
-product `Nil ⋊ O(2)` on `Nil` by isometries, in which `(n, g)` acts by `p ↦ n * g p`. -/
+product $`\operatorname{Nil} \rtimes O(2)` on {name}`Nil` by isometries, in which $`(n, g)` acts by
+$`p \mapsto n \cdot g(p)`. -/
 def semidirectProductToIsom :
     Nil ⋊[orthogonalMulAut] Matrix.orthogonalGroup (Fin 2) ℝ →* Isom 𝓘(ℝ, ℝ × ℝ × ℝ) Nil :=
   SemidirectProduct.lift toIsom orthogonalToIsom fun g ↦ MonoidHom.ext fun n ↦
@@ -662,7 +691,8 @@ def semidirectProductToIsom :
       rw [← orthogonalToIsom_apply g ((orthogonalToIsom g)⁻¹ p), ← RiemannianIsometry.mul_apply,
         mul_inv_cancel, RiemannianIsometry.one_apply]
 
-/-- The element `(n, g)` of `Nil ⋊ O(2)` acts on `Nil` by `p ↦ n * g p`. -/
+/-- The element $`(n, g)` of $`\operatorname{Nil} \rtimes O(2)` acts on {name}`Nil` by
+$`p \mapsto n \cdot g(p)`. -/
 @[simp]
 theorem semidirectProductToIsom_apply
     (a : Nil ⋊[orthogonalMulAut] Matrix.orthogonalGroup (Fin 2) ℝ) (p : Nil) :
@@ -671,7 +701,8 @@ theorem semidirectProductToIsom_apply
   rw [map_mul, RiemannianIsometry.mul_apply, semidirectProductToIsom, SemidirectProduct.lift_inl,
     SemidirectProduct.lift_inr, toIsom_apply, orthogonalToIsom_apply]
 
-/-- Distinct elements of `Nil ⋊ O(2)` act by distinct isometries of `Nil`. -/
+/-- Distinct elements of $`\operatorname{Nil} \rtimes O(2)` act by distinct isometries of
+{name}`Nil`. -/
 theorem semidirectProductToIsom_injective : Function.Injective semidirectProductToIsom := by
   intro a b h
   have hl : a.left = b.left := by

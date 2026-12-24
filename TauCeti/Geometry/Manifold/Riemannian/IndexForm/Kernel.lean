@@ -18,45 +18,57 @@ import TauCeti.Geometry.Manifold.VectorBundle.Section.Extension
 import TauCeti.Geometry.Manifold.VectorBundle.SectionAlongMap.Regularity
 import TauCeti.Analysis.Distribution.DuBoisReymond
 import TauCeti.Topology.Order.Interval.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Kernel and nullity of the geodesic index form
 
-Let `γ` be a geodesic on `[a, b]` (`a < b`). Every Jacobi field along `γ` is index-orthogonal to
-every continuous piecewise `C¹` section vanishing at `a` and `b`. Conversely, if a continuous
-piecewise `C¹` section `V` along `γ` satisfies `I(V, W) = 0` for all smooth compactly supported
-multiples of global smooth sections `W` supported in `(a, b)`, then `V` is an unbroken `C²` Jacobi
-field on `[a, b]` (Milnor, *Morse Theory*, Theorem 14.1):
+Let $`\gamma` be a geodesic on $`[a, b]` ($`a < b`). Every Jacobi field along $`\gamma` is
+index-orthogonal to every continuous piecewise $`C^1` section vanishing at $`a` and $`b`.
+Conversely, if a continuous piecewise $`C^1` section $`V` along $`\gamma` satisfies $`I(V, W) = 0`
+for all smooth compactly supported multiples of global smooth sections $`W` supported in $`(a, b)`,
+then $`V` is an unbroken $`C^2` Jacobi field on $`[a, b]` (Milnor, _Morse Theory_, Theorem 14.1):
 
-1. On each `C¹` piece of `V`, cutting off chart-local frame sections on `γ '' tsupport ψ` and
-   applying du Bois-Reymond upgrades `D_t V` to `C¹` via the dual chart frame; bootstrap upgrades
-   `V` to `C²`, and integration by parts forces the Jacobi equation on that piece.
-2. Broken-Jacobi integration by parts reduces `I(V, W)` to the negative sum of interior jump
+1. On each $`C^1` piece of $`V`, cutting off chart-local frame sections on
+   $`\gamma '' \operatorname{tsupport}(\psi)` and applying du Bois-Reymond upgrades $`D_t V` to
+   $`C^1` via the dual chart frame; bootstrap upgrades $`V` to $`C^2`, and integration by parts
+   forces the Jacobi equation on that piece.
+2. Broken-Jacobi integration by parts reduces $`I(V, W)` to the negative sum of interior jump
    pairings; isolating each interior vertex with a smooth bump and global section extension kills
-   every jump, and `isJacobiFieldOn_Icc_of_partition` glues the pieces across `[a, b]`.
+   every jump, and
+   {name (full := TauCeti.Manifold.isJacobiFieldOn_Icc_of_partition)}`isJacobiFieldOn_Icc_of_partition`
+   glues the pieces across $`[a, b]`.
 
-Restricting to `PiecewiseContMDiffSectionAlong.endpointZero` identifies the kernel of
-`endpointZeroIndexForm` linearly with `endpointJacobiFieldSpace` for every `1 ≤ n ≤ ∞`
-(`[ENat.LEInfty n]`), giving `finrank (ker endpointZeroIndexForm) = conjugateMultiplicity` and
-characterizing nondegeneracy by non-conjugacy (and by injectivity of `d(exp_p)_{b v}`).
+Restricting to
+{name (full := TauCeti.Manifold.PiecewiseContMDiffSectionAlong.endpointZero)}`PiecewiseContMDiffSectionAlong.endpointZero`
+identifies the kernel of
+{name (full := TauCeti.Manifold.endpointZeroIndexForm)}`endpointZeroIndexForm` linearly with
+{name (full := TauCeti.Manifold.endpointJacobiFieldSpace)}`endpointJacobiFieldSpace` for every
+$`1 \le n \le \infty` ({forward_lean}`[ENat.LEInfty n]`), giving
+{name (full := Module.finrank)}`finrank` of {name (full := LinearMap.ker)}`ker` of
+{name (full := TauCeti.Manifold.endpointZeroIndexForm)}`endpointZeroIndexForm` equals
+{name (full := TauCeti.Manifold.conjugateMultiplicity)}`conjugateMultiplicity` and characterizing
+nondegeneracy by non-conjugacy (and by injectivity of $`d(\exp_p)_{b v}`).
 
 ## Main definitions and results
 
-* `TauCeti.Manifold.isJacobiFieldOn_Icc_of_indexForm_contDiff_smul_eq_zero`,
-  `TauCeti.Manifold.isJacobiFieldOn_Icc_of_indexForm_contDiff_smul_eq_zero_of_piecewise`,
-  `TauCeti.Manifold.isJacobiFieldOn_Icc_iff_forall_contMDiffOn_indexForm_eq_zero`, and
-  `TauCeti.Manifold.isJacobiFieldOn_Icc_iff_forall_isPiecewiseContMDiffOn_indexForm_eq_zero`.
-* `TauCeti.Manifold.endpointJacobiFieldEquivEndpointZeroIndexFormKer`,
-  `TauCeti.Manifold.endpointZeroIndexFormKerEquivExpKer`,
-  `TauCeti.Manifold.finrank_ker_endpointZeroIndexForm`, and
-  `TauCeti.Manifold.nondegenerate_endpointZeroIndexForm_iff`.
+* {forward}`TauCeti.Manifold.isJacobiFieldOn_Icc_of_indexForm_contDiff_smul_eq_zero`,
+  {forward}`TauCeti.Manifold.isJacobiFieldOn_Icc_of_indexForm_contDiff_smul_eq_zero_of_piecewise`,
+  {forward}`TauCeti.Manifold.isJacobiFieldOn_Icc_iff_forall_contMDiffOn_indexForm_eq_zero`, and
+  {forward}`TauCeti.Manifold.isJacobiFieldOn_Icc_iff_forall_isPiecewiseContMDiffOn_indexForm_eq_zero`.
+* {forward}`TauCeti.Manifold.endpointJacobiFieldEquivEndpointZeroIndexFormKer`,
+  {forward}`TauCeti.Manifold.endpointZeroIndexFormKerEquivExpKer`,
+  {forward}`TauCeti.Manifold.finrank_ker_endpointZeroIndexForm`, and
+  {forward}`TauCeti.Manifold.nondegenerate_endpointZeroIndexForm_iff`.
 
 ## References
 
-* J. Milnor, *Morse Theory*, Annals of Mathematics Studies 51, Princeton University Press (1963),
+* J. Milnor, _Morse Theory_, Annals of Mathematics Studies 51, Princeton University Press (1963),
   Theorem 14.1, pp. 78–79.
-* J. M. Lee, *Introduction to Riemannian Manifolds*, 2nd ed., Springer GTM 176 (2018), Prop. 10.14.
-* M. P. do Carmo, *Riemannian Geometry*, Birkhäuser, 1992, Chapter 10.
+* J. M. Lee, _Introduction to Riemannian Manifolds_, 2nd ed., Springer GTM 176 (2018), Prop. 10.14.
+* M. P. do Carmo, _Riemannian Geometry_, Birkhäuser, 1992, Chapter 10.
 -/
 
 public section
@@ -261,10 +273,10 @@ private lemma inner_chartLocalFrame_jacobiResidual_eq_zero
     rw [smul_eq_mul, real_inner_comm, ← real_inner_smul_right]).trans
     (by simpa [W, hψ0 p (by simp), hψ0 q (by simp)] using hibp.symm)
 
-/-- **Variational Jacobi criterion on a single `C¹` piece.** If `γ` is a geodesic on `[u, v]` and
-`V` has a `C¹` tangent-bundle lift on `[u, v]` that is index-orthogonal to all smooth compactly
-supported multiples of global smooth sections supported in `(u, v)`, then `V` is a `C²` Jacobi
-field on `[u, v]`. -/
+/-- *Variational Jacobi criterion on a single $`C^1` piece.* If {lean}`γ` is a geodesic on $`[u, v]`
+and {lean}`V` has a $`C^1` tangent-bundle lift on $`[u, v]` that is index-orthogonal to all smooth
+compactly supported multiples of global smooth sections supported in $`(u, v)`, then {lean}`V` is a
+$`C^2` Jacobi field on $`[u, v]`. -/
 theorem isJacobiFieldOn_Icc_of_indexForm_contDiff_smul_eq_zero
     {γ : ℝ → M} {V : ∀ t, TangentSpace I (γ t)} {u v : ℝ} (hγ : IsGeodesicCurveOn I γ (Icc u v))
     (hV : ContMDiffOn 𝓘(ℝ, ℝ) I.tangent 1 (fun r ↦ TotalSpace.mk' E (γ r) (V r)) (Icc u v))
@@ -362,10 +374,10 @@ private lemma alongCurveWithin_jump_eq_zero_of_indexForm_contDiff_smul_eq_zero
   simp only [hI0, hWj, Finset.sum_ite_eq', Finset.mem_univ, ↓reduceIte] at hibp
   exact (sub_eq_zero.mp (by simpa [W, hφa, hφb, sq_eq_zero_iff] using hibp.symm : Δ = 0)).symm
 
-/-- **Milnor's piecewise variational Jacobi criterion.** A continuous piecewise `C¹` section `V`
-along a geodesic `γ` on `[a, b]` that is index-orthogonal to all smooth compactly supported
-multiples of global smooth sections supported in `(a, b)` is an unbroken `C²` Jacobi field on
-`[a, b]`. -/
+/-- *Milnor's piecewise variational Jacobi criterion.* A continuous piecewise $`C^1` section
+{lean}`V` along a geodesic {lean}`γ` on $`[a, b]` that is index-orthogonal to all smooth compactly
+supported multiples of global smooth sections supported in $`(a, b)` is an unbroken $`C^2` Jacobi
+field on $`[a, b]`. -/
 theorem isJacobiFieldOn_Icc_of_indexForm_contDiff_smul_eq_zero_of_piecewise
     {γ : ℝ → M} {V : ∀ t, TangentSpace I (γ t)} {a b : ℝ} (hγ : IsGeodesicCurveOn I γ (Icc a b))
     (hV : IsPiecewiseContMDiffOn I.tangent 1 (fun r ↦ TotalSpace.mk' E (γ r) (V r)) a b)
@@ -387,10 +399,10 @@ theorem isJacobiFieldOn_Icc_of_indexForm_contDiff_smul_eq_zero_of_piecewise
     alongCurveWithin_jump_eq_zero_of_indexForm_contDiff_smul_eq_zero τ hτa hτb hτ hγ hJ_piece
       horth j
 
-/-- **Unbroken `C^n` test-field characterization of Jacobi fields.** For `1 ≤ n ≤ ∞`
-(`[ENat.LEInfty n]`), testing `indexForm I γ V W a b = 0` against unbroken `C^n` endpoint-zero
-sections `W` along a geodesic `γ` on `[a, b]` already forces a continuous piecewise `C¹` section
-`V` to be an unbroken Jacobi field on `[a, b]`. -/
+/-- *Unbroken $`C^n` test-field characterization of Jacobi fields.* For $`1 \le n \le \infty`
+({lean}`[ENat.LEInfty n]`), testing $`\operatorname{indexForm}(I, \gamma, V, W, a, b) = 0` against
+unbroken $`C^n` endpoint-zero sections $`W` along a geodesic {lean}`γ` on $`[a, b]` already forces a
+continuous piecewise $`C^1` section {lean}`V` to be an unbroken Jacobi field on $`[a, b]`. -/
 theorem isJacobiFieldOn_Icc_iff_forall_contMDiffOn_indexForm_eq_zero
     {n : ℕ∞ω} [ENat.LEInfty n] (hn : 1 ≤ n) {γ : ℝ → M} {V : ∀ t, TangentSpace I (γ t)} {a b : ℝ}
     (hγ_geo : IsGeodesicCurveOn I γ (Icc a b))
@@ -410,10 +422,10 @@ theorem isJacobiFieldOn_Icc_iff_forall_contMDiffOn_indexForm_eq_zero
         (by simp [image_eq_zero_of_notMem_tsupport fun h ↦ (hψs h).1.ne rfl])
         (by simp [image_eq_zero_of_notMem_tsupport fun h ↦ (hψs h).2.ne rfl])⟩
 
-/-- **Variational characterization of Jacobi fields.** For `1 ≤ n ≤ ∞` (`[ENat.LEInfty n]`), a
-continuous piecewise `C¹` section `V` along a geodesic `γ` on `[a, b]` is a Jacobi field on
-`[a, b]` if and only if `I(V, W) = 0` for every piecewise `C^n` section `W` on `[a, b]` vanishing
-at `a` and `b`. -/
+/-- *Variational characterization of Jacobi fields.* For $`1 \le n \le \infty`
+({lean}`[ENat.LEInfty n]`), a continuous piecewise $`C^1` section {lean}`V` along a geodesic
+{lean}`γ` on $`[a, b]` is a Jacobi field on $`[a, b]` if and only if $`I(V, W) = 0` for every
+piecewise $`C^n` section $`W` on $`[a, b]` vanishing at {lean}`a` and {lean}`b`. -/
 theorem isJacobiFieldOn_Icc_iff_forall_isPiecewiseContMDiffOn_indexForm_eq_zero
     {n : ℕ∞ω} [ENat.LEInfty n] (hn : 1 ≤ n) {γ : ℝ → M} {V : ∀ t, TangentSpace I (γ t)} {a b : ℝ}
     (hγ_geo : IsGeodesicCurveOn I γ (Icc a b))
@@ -427,13 +439,13 @@ theorem isJacobiFieldOn_Icc_iff_forall_isPiecewiseContMDiffOn_indexForm_eq_zero
     fun horth ↦ (isJacobiFieldOn_Icc_iff_forall_contMDiffOn_indexForm_eq_zero hn hγ_geo hV).2
       fun W hW ↦ horth W (.of_contMDiffOn hV.lt hW)⟩
 
-/-! ### Kernel, nullity, and nondegeneracy of `endpointZeroIndexForm` -/
+/-! ### Kernel, nullity, and nondegeneracy of {name}`endpointZeroIndexForm` -/
 
 section EndpointKernel
 
 variable {n : ℕ∞ω} [ENat.LEInfty n] {γ : ℝ → M} {a b : ℝ}
 
-/-- Restrict a Jacobi field on `[a, b]` linearly to a bundled piecewise `C^n` interval section. -/
+/-- Restrict a Jacobi field on $`[a, b]` linearly to a bundled piecewise $`C^n` interval section. -/
 def jacobiToPiecewiseSection (hγ : IsPiecewiseContMDiffOn I n γ a b)
     (hγ_geo : IsGeodesicCurveOn I γ (Icc a b)) :
     jacobiFieldSpace hγ_geo →ₗ[ℝ]
@@ -443,29 +455,29 @@ def jacobiToPiecewiseSection (hγ : IsPiecewiseContMDiffOn I n γ a b)
   map_add' _ _ := by ext; simp
   map_smul' _ _ := by ext; simp
 
-/-- Evaluating `jacobiToPiecewiseSection` at an interval parameter returns the Jacobi field's
+/-- Evaluating {name}`jacobiToPiecewiseSection` at an interval parameter returns the Jacobi field's
 value there. -/
 @[simp] theorem jacobiToPiecewiseSection_apply (hγ : IsPiecewiseContMDiffOn I n γ a b)
     (hγ_geo : IsGeodesicCurveOn I γ (Icc a b)) (J : jacobiFieldSpace hγ_geo) (t : Icc a b) :
     (jacobiToPiecewiseSection hγ hγ_geo J).val t = J.val t :=
   PiecewiseContMDiffSectionAlong.ofPiecewise_apply _ _ t
 
-/-- Extending `jacobiToPiecewiseSection` by zero outside `[a, b]` recovers `J.val`. -/
+/-- Extending {name}`jacobiToPiecewiseSection` by zero outside $`[a, b]` recovers {lean}`J.val`. -/
 @[simp] theorem extendByZero_jacobiToPiecewiseSection (hγ : IsPiecewiseContMDiffOn I n γ a b)
     (hγ_geo : IsGeodesicCurveOn I γ (Icc a b)) (J : jacobiFieldSpace hγ_geo) :
     (jacobiToPiecewiseSection hγ hγ_geo J).extendByZero = J.val := by
   ext t; by_cases ht : t ∈ Icc a b <;>
     simp [ht, ((mem_jacobiFieldSpace hγ_geo J.val).mp J.property).2]
 
-/-- Restricting Jacobi fields on `[a, b]` to bundled interval sections is injective. -/
+/-- Restricting Jacobi fields on $`[a, b]` to bundled interval sections is injective. -/
 theorem jacobiToPiecewiseSection_injective (hγ : IsPiecewiseContMDiffOn I n γ a b)
     (hγ_geo : IsGeodesicCurveOn I γ (Icc a b)) :
     Function.Injective (jacobiToPiecewiseSection hγ hγ_geo) := fun _ _ h ↦
   jacobiFieldSpace_ext fun t ht ↦ by
     simpa only [jacobiToPiecewiseSection_apply] using congrArg (fun S ↦ S.val ⟨t, ht⟩) h
 
-/-- Embed endpoint-zero Jacobi fields on `[a, b]` linearly into
-`PiecewiseContMDiffSectionAlong.endpointZero`. -/
+/-- Embed endpoint-zero Jacobi fields on $`[a, b]` linearly into
+{name}`PiecewiseContMDiffSectionAlong.endpointZero`. -/
 def endpointJacobiToEndpointZero (hγ : IsPiecewiseContMDiffOn I n γ a b)
     (hγ_geo : IsGeodesicCurveOn I γ (Icc a b)) :
     endpointJacobiFieldSpace hγ_geo a b →ₗ[ℝ]
@@ -475,29 +487,30 @@ def endpointJacobiToEndpointZero (hγ : IsPiecewiseContMDiffOn I n γ a b)
       simpa [PiecewiseContMDiffSectionAlong.mem_endpointZero_iff] using
         (mem_endpointJacobiFieldSpace hγ_geo J.val).mp J.property
 
-/-- Underlying bundled interval section of `endpointJacobiToEndpointZero`. -/
+/-- Underlying bundled interval section of {name}`endpointJacobiToEndpointZero`. -/
 @[simp] theorem coe_endpointJacobiToEndpointZero (hγ : IsPiecewiseContMDiffOn I n γ a b)
     (hγ_geo : IsGeodesicCurveOn I γ (Icc a b)) (J : endpointJacobiFieldSpace hγ_geo a b) :
     (endpointJacobiToEndpointZero hγ hγ_geo J).val = jacobiToPiecewiseSection hγ hγ_geo J.val :=
   (rfl)
 
-/-- Evaluating `endpointJacobiToEndpointZero` at an interval parameter returns the Jacobi field's
-value there. -/
+/-- Evaluating {name}`endpointJacobiToEndpointZero` at an interval parameter returns the Jacobi
+field's value there. -/
 theorem endpointJacobiToEndpointZero_apply (hγ : IsPiecewiseContMDiffOn I n γ a b)
     (hγ_geo : IsGeodesicCurveOn I γ (Icc a b)) (J : endpointJacobiFieldSpace hγ_geo a b)
     (t : Icc a b) : (endpointJacobiToEndpointZero hγ hγ_geo J).val.val t = J.val.val t :=
   jacobiToPiecewiseSection_apply hγ hγ_geo J.val t
 
-/-- Embedding `endpointJacobiFieldSpace` into `PiecewiseContMDiffSectionAlong.endpointZero` is
-injective. -/
+/-- Embedding {name}`endpointJacobiFieldSpace` into
+{name}`PiecewiseContMDiffSectionAlong.endpointZero` is injective. -/
 theorem endpointJacobiToEndpointZero_injective (hγ : IsPiecewiseContMDiffOn I n γ a b)
     (hγ_geo : IsGeodesicCurveOn I γ (Icc a b)) :
     Function.Injective (endpointJacobiToEndpointZero hγ hγ_geo) := fun _ _ h ↦
   Subtype.ext (jacobiToPiecewiseSection_injective hγ hγ_geo (congrArg Subtype.val h))
 
-/-- **Kernel criterion for `endpointZeroIndexForm` (Milnor, Theorem 14.1).** A fixed-endpoint
-continuous piecewise `C^n` section (`1 ≤ n ≤ ∞`) lies in the kernel of `endpointZeroIndexForm` if
-and only if its zero extension solves the Jacobi equation on `[a, b]`. -/
+/-- *Kernel criterion for {name}`endpointZeroIndexForm` (Milnor, Theorem 14.1).* A fixed-endpoint
+continuous piecewise $`C^n` section ($`1 \le n \le \infty`) lies in the kernel of
+{name}`endpointZeroIndexForm` if and only if its zero extension solves the Jacobi equation on
+$`[a, b]`. -/
 theorem mem_ker_endpointZeroIndexForm_iff (hγ : IsPiecewiseContMDiffOn I n γ a b)
     (hγ_geo : IsGeodesicCurveOn I γ (Icc a b)) (hn : 1 ≤ n)
     (V : PiecewiseContMDiffSectionAlong.endpointZero (F := E) (V := TangentSpace I) (hγ := hγ)) :
@@ -519,9 +532,9 @@ theorem mem_ker_endpointZeroIndexForm_iff (hγ : IsPiecewiseContMDiffOn I n γ a
     exact h W.val.extendByZero W.val.isPiecewiseContMDiffOn_extendByZero
       (by simp [hγ.lt.le, hWa]) (by simp [hγ.lt.le, hWb])
 
-/-- **Milnor's endpoint-Jacobi kernel equivalence.** For every `1 ≤ n ≤ ∞` (`[ENat.LEInfty n]`),
-embedding Jacobi fields into piecewise `C^n` sections identifies `endpointJacobiFieldSpace`
-linearly with the kernel of `endpointZeroIndexForm`. -/
+/-- *Milnor's endpoint-Jacobi kernel equivalence.* For every $`1 \le n \le \infty`
+({lean}`[ENat.LEInfty n]`), embedding Jacobi fields into piecewise $`C^n` sections identifies
+{name}`endpointJacobiFieldSpace` linearly with the kernel of {name}`endpointZeroIndexForm`. -/
 def endpointJacobiFieldEquivEndpointZeroIndexFormKer (hγ : IsPiecewiseContMDiffOn I n γ a b)
     (hγ_geo : IsGeodesicCurveOn I γ (Icc a b)) (hn : 1 ≤ n) :
     endpointJacobiFieldSpace hγ_geo a b ≃ₗ[ℝ] LinearMap.ker (endpointZeroIndexForm hγ hn) := by
@@ -542,22 +555,23 @@ def endpointJacobiFieldEquivEndpointZeroIndexFormKer (hγ : IsPiecewiseContMDiff
     rw [LinearMap.codRestrict_apply, endpointJacobiToEndpointZero_apply]
     exact V.val.val.extendByZero_apply_of_mem t.property
 
-/-- Underlying fixed-endpoint section of `endpointJacobiFieldEquivEndpointZeroIndexFormKer`. -/
+/-- Underlying fixed-endpoint section of {name}`endpointJacobiFieldEquivEndpointZeroIndexFormKer`.
+-/
 @[simp] theorem coe_endpointJacobiFieldEquivEndpointZeroIndexFormKer
     (hγ : IsPiecewiseContMDiffOn I n γ a b) (hγ_geo : IsGeodesicCurveOn I γ (Icc a b)) (hn : 1 ≤ n)
     (J : endpointJacobiFieldSpace hγ_geo a b) :
     (endpointJacobiFieldEquivEndpointZeroIndexFormKer hγ hγ_geo hn J).val =
       endpointJacobiToEndpointZero hγ hγ_geo J := (rfl)
 
-/-- Forward evaluation of `endpointJacobiFieldEquivEndpointZeroIndexFormKer`. -/
+/-- Forward evaluation of {name}`endpointJacobiFieldEquivEndpointZeroIndexFormKer`. -/
 theorem endpointJacobiFieldEquivEndpointZeroIndexFormKer_apply
     (hγ : IsPiecewiseContMDiffOn I n γ a b) (hγ_geo : IsGeodesicCurveOn I γ (Icc a b)) (hn : 1 ≤ n)
     (J : endpointJacobiFieldSpace hγ_geo a b) (t : Icc a b) :
     (endpointJacobiFieldEquivEndpointZeroIndexFormKer hγ hγ_geo hn J).val.val.val t = J.val.val t :=
   endpointJacobiToEndpointZero_apply hγ hγ_geo J t
 
-/-- Underlying section along `γ` of
-`(endpointJacobiFieldEquivEndpointZeroIndexFormKer hγ hγ_geo hn).symm V`. -/
+/-- Underlying section along {lean}`γ` of
+{lean}`(endpointJacobiFieldEquivEndpointZeroIndexFormKer hγ hγ_geo hn).symm V`. -/
 @[simp] theorem coe_endpointJacobiFieldEquivEndpointZeroIndexFormKer_symm
     (hγ : IsPiecewiseContMDiffOn I n γ a b) (hγ_geo : IsGeodesicCurveOn I γ (Icc a b)) (hn : 1 ≤ n)
     (V : LinearMap.ker (endpointZeroIndexForm hγ hn)) :
@@ -568,22 +582,25 @@ theorem endpointJacobiFieldEquivEndpointZeroIndexFormKer_apply
   rwa [coe_endpointJacobiFieldEquivEndpointZeroIndexFormKer, coe_endpointJacobiToEndpointZero,
     extendByZero_jacobiToPiecewiseSection] at h
 
-/-- Inverse evaluation of `endpointJacobiFieldEquivEndpointZeroIndexFormKer` on `[a, b]`. -/
+/-- Inverse evaluation of {name}`endpointJacobiFieldEquivEndpointZeroIndexFormKer` on $`[a, b]`. -/
 theorem endpointJacobiFieldEquivEndpointZeroIndexFormKer_symm_apply
     (hγ : IsPiecewiseContMDiffOn I n γ a b) (hγ_geo : IsGeodesicCurveOn I γ (Icc a b)) (hn : 1 ≤ n)
     (V : LinearMap.ker (endpointZeroIndexForm hγ hn)) {t : ℝ} (ht : t ∈ Icc a b) :
     ((endpointJacobiFieldEquivEndpointZeroIndexFormKer hγ hγ_geo hn).symm V).val.val t =
       V.val.val.val ⟨t, ht⟩ := by simp [ht]
 
-/-- The kernel of `endpointZeroIndexForm` along a geodesic is finite-dimensional. -/
+/-- The kernel of {name}`endpointZeroIndexForm` along a geodesic is finite-dimensional. -/
 theorem finiteDimensional_ker_endpointZeroIndexForm (hγ : IsPiecewiseContMDiffOn I n γ a b)
     (hγ_geo : IsGeodesicCurveOn I γ (Icc a b)) (hn : 1 ≤ n) :
     FiniteDimensional ℝ (LinearMap.ker (endpointZeroIndexForm hγ hn)) := by
   have := finiteDimensional_jacobiFieldSpace hγ_geo isPreconnected_Icc (left_mem_Icc.2 hγ.lt.le)
   exact Module.Finite.equiv (endpointJacobiFieldEquivEndpointZeroIndexFormKer hγ hγ_geo hn)
 
-/-- **Index-form nullity equals conjugate multiplicity.** For every `1 ≤ n ≤ ∞`
-(`[ENat.LEInfty n]`), `finrank (ker endpointZeroIndexForm) = conjugateMultiplicity`. -/
+/-- *Index-form nullity equals conjugate multiplicity.* For every $`1 \le n \le \infty`
+({lean}`[ENat.LEInfty n]`), {name (full := Module.finrank)}`finrank` of
+{name (full := LinearMap.ker)}`ker` of
+{name (full := TauCeti.Manifold.endpointZeroIndexForm)}`endpointZeroIndexForm` equals
+{name (full := TauCeti.Manifold.conjugateMultiplicity)}`conjugateMultiplicity`. -/
 theorem finrank_ker_endpointZeroIndexForm (hγ : IsPiecewiseContMDiffOn I n γ a b)
     (hγ_geo : IsGeodesicCurveOn I γ (Icc a b)) (hn : 1 ≤ n) :
     Module.finrank ℝ (LinearMap.ker (endpointZeroIndexForm hγ hn)) =
@@ -591,8 +608,8 @@ theorem finrank_ker_endpointZeroIndexForm (hγ : IsPiecewiseContMDiffOn I n γ a
   rw [conjugateMultiplicity_eq_finrank]
   exact (endpointJacobiFieldEquivEndpointZeroIndexFormKer hγ hγ_geo hn).symm.finrank_eq
 
-/-- Along a geodesic with nonzero velocity, the nullity of `endpointZeroIndexForm` is at most
-`dim M - 1`. -/
+/-- Along a geodesic with nonzero velocity, the nullity of {name}`endpointZeroIndexForm` is at most
+$`\dim M - 1`. -/
 theorem finrank_ker_endpointZeroIndexForm_le (hγ : IsPiecewiseContMDiffOn I n γ a b)
     (hγ_geo : IsGeodesicCurveOn I γ (Icc a b)) (hn : 1 ≤ n)
     (hv : curveVelocityWithin I γ (Icc a b) a ≠ 0) :
@@ -601,7 +618,8 @@ theorem finrank_ker_endpointZeroIndexForm_le (hγ : IsPiecewiseContMDiffOn I n �
     conjugateMultiplicity_le hγ_geo isPreconnected_Icc
       (left_mem_Icc.2 hγ.lt.le) (right_mem_Icc.2 hγ.lt.le) hγ.lt.ne hv
 
-/-- The kernel of `endpointZeroIndexForm` is nontrivial iff `a` and `b` are conjugate along `γ`. -/
+/-- The kernel of {name}`endpointZeroIndexForm` is nontrivial iff {lean}`a` and {lean}`b` are
+conjugate along {lean}`γ`. -/
 theorem ker_endpointZeroIndexForm_ne_bot_iff_isConjugateOn
     (hγ : IsPiecewiseContMDiffOn I n γ a b) (hγ_geo : IsGeodesicCurveOn I γ (Icc a b))
     (hn : 1 ≤ n) :
@@ -612,14 +630,16 @@ theorem ker_endpointZeroIndexForm_ne_bot_iff_isConjugateOn
     ← finrank_ker_endpointZeroIndexForm hγ hγ_geo hn,
     Module.finrank_pos_iff, Submodule.nontrivial_iff_ne_bot]
 
-/-- The kernel of `endpointZeroIndexForm` is trivial iff `a` and `b` are not conjugate along `γ`. -/
+/-- The kernel of {name}`endpointZeroIndexForm` is trivial iff {lean}`a` and {lean}`b` are not
+conjugate along {lean}`γ`. -/
 theorem ker_endpointZeroIndexForm_eq_bot_iff_not_isConjugateOn
     (hγ : IsPiecewiseContMDiffOn I n γ a b) (hγ_geo : IsGeodesicCurveOn I γ (Icc a b))
     (hn : 1 ≤ n) :
     LinearMap.ker (endpointZeroIndexForm hγ hn) = ⊥ ↔ ¬ IsConjugateOn I γ (Icc a b) a b :=
   not_ne_iff.symm.trans (ker_endpointZeroIndexForm_ne_bot_iff_isConjugateOn hγ hγ_geo hn).not
 
-/-- `endpointZeroIndexForm` is nondegenerate iff `a` and `b` are not conjugate along `γ`. -/
+/-- {name}`endpointZeroIndexForm` is nondegenerate iff {lean}`a` and {lean}`b` are not conjugate
+along {lean}`γ`. -/
 theorem nondegenerate_endpointZeroIndexForm_iff
     (hγ : IsPiecewiseContMDiffOn I n γ a b) (hγ_geo : IsGeodesicCurveOn I γ (Icc a b))
     (hn : 1 ≤ n) :
@@ -636,8 +656,9 @@ section RadialExponential
 
 variable [I.Boundaryless] {n : ℕ∞ω} [ENat.LEInfty n] {p : M} {v : TangentSpace I p} {b : ℝ}
 
-/-- Along the radial geodesic `t ↦ exp_p(t v)` on `[0, b]` (`0 < b`, `b ∈ geodesicInterval`), the
-kernel of `endpointZeroIndexForm` is linearly equivalent to `ker(d(exp_p)_{b v})`. -/
+/-- Along the radial geodesic $`t \mapsto \exp_p(t v)` on $`[0, b]` ($`0 < b`,
+{lean}`b ∈ geodesicInterval I M p v`), the kernel of {name}`endpointZeroIndexForm` is linearly
+equivalent to $`\ker(d(\exp_p)_{b v})`. -/
 def endpointZeroIndexFormKerEquivExpKer
     (hγ : IsPiecewiseContMDiffOn I n (fun t : ℝ ↦ riemannianExp I M p (t • v)) 0 b)
     (hb : b ∈ geodesicInterval I M p v) (hn : 1 ≤ n) :
@@ -650,8 +671,8 @@ def endpointZeroIndexFormKerEquivExpKer
       isPreconnected_Icc (ordConnected_geodesicInterval.out zero_mem_geodesicInterval hb)
       (left_mem_Icc.2 hγ.lt.le) (right_mem_Icc.2 hγ.lt.le) hγ.lt.ne')
 
-/-- Forward evaluation of `endpointZeroIndexFormKerEquivExpKer` via the initial covariant
-derivative of `V.val.val.extendByZero` at `0`. -/
+/-- Forward evaluation of {name}`endpointZeroIndexFormKerEquivExpKer` via the initial covariant
+derivative of {lean}`V.val.val.extendByZero` at $`0`. -/
 @[simp] theorem endpointZeroIndexFormKerEquivExpKer_apply
     (hγ : IsPiecewiseContMDiffOn I n (fun t : ℝ ↦ riemannianExp I M p (t • v)) 0 b)
     (hb : b ∈ geodesicInterval I M p v) (hn : 1 ≤ n)
@@ -663,7 +684,7 @@ derivative of `V.val.val.extendByZero` at `0`. -/
             (fun t : ℝ ↦ riemannianExp I M p (t • v)) V.val.val.extendByZero (Icc 0 b) 0)) := by
   simp [endpointZeroIndexFormKerEquivExpKer]
 
-/-- Inverse evaluation of `endpointZeroIndexFormKerEquivExpKer` on `[0, b]`. -/
+/-- Inverse evaluation of {name}`endpointZeroIndexFormKerEquivExpKer` on $`[0, b]`. -/
 @[simp] theorem endpointZeroIndexFormKerEquivExpKer_symm_apply
     (hγ : IsPiecewiseContMDiffOn I n (fun t : ℝ ↦ riemannianExp I M p (t • v)) 0 b)
     (hb : b ∈ geodesicInterval I M p v) (hn : 1 ≤ n)
@@ -673,8 +694,8 @@ derivative of `V.val.val.extendByZero` at `0`. -/
       mfderiv 𝓘(ℝ, TangentSpace I p) I (riemannianExp I M p) ((t : ℝ) • v) ((t : ℝ) • w.val) := by
   simp [endpointZeroIndexFormKerEquivExpKer, t.property]
 
-/-- Along `t ↦ exp_p(t v)` on `[0, b]` (`0 < b`), the nullity of `endpointZeroIndexForm` equals
-`dim ker(d(exp_p)_{b v})`. -/
+/-- Along $`t \mapsto \exp_p(t v)` on $`[0, b]` ($`0 < b`), the nullity of
+{name}`endpointZeroIndexForm` equals $`\dim \ker(d(\exp_p)_{b v})`. -/
 theorem finrank_ker_endpointZeroIndexForm_riemannianExp
     (hγ : IsPiecewiseContMDiffOn I n (fun t : ℝ ↦ riemannianExp I M p (t • v)) 0 b)
     (hb : b ∈ geodesicInterval I M p v) (hn : 1 ≤ n) :
@@ -683,8 +704,8 @@ theorem finrank_ker_endpointZeroIndexForm_riemannianExp
         (riemannianExp I M p) (b • v)).toLinearMap) :=
   (endpointZeroIndexFormKerEquivExpKer hγ hb hn).finrank_eq
 
-/-- Along `t ↦ exp_p(t v)` on `[0, b]` (`0 < b`), `endpointZeroIndexForm` is nondegenerate iff
-`d(exp_p)_{b v}` is injective. -/
+/-- Along $`t \mapsto \exp_p(t v)` on $`[0, b]` ($`0 < b`), {name}`endpointZeroIndexForm` is
+nondegenerate iff $`d(\exp_p)_{b v}` is injective. -/
 theorem nondegenerate_endpointZeroIndexForm_riemannianExp_iff
     (hγ : IsPiecewiseContMDiffOn I n (fun t : ℝ ↦ riemannianExp I M p (t • v)) 0 b)
     (hb : b ∈ geodesicInterval I M p v) (hn : 1 ≤ n) :

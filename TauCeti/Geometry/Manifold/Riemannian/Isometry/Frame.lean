@@ -9,6 +9,8 @@ public import TauCeti.Geometry.Manifold.Riemannian.Isometry.Ext
 import TauCeti.Geometry.Manifold.IsManifold.Basic
 import Mathlib.Topology.Connected.LocallyConnected
 
+set_option doc.verso true
+
 /-!
 # Finite frame determination of Riemannian isometries
 
@@ -26,9 +28,9 @@ statements, not assertions about continuity or derivative bounds for the evaluat
 
 ## References
 
-* J. M. Lee, *Introduction to Riemannian Manifolds*, second edition, Proposition 5.22
+* J. M. Lee, _Introduction to Riemannian Manifolds_, second edition, Proposition 5.22
   (determination by first-order data).
-* S. B. Myers and N. E. Steenrod, *The group of isometries of a Riemannian manifold*,
+* S. B. Myers and N. E. Steenrod, _The group of isometries of a Riemannian manifold_,
   Ann. of Math. 40 (1939), 400–416, for the use of frame evaluation in isometry groups.
 -/
 

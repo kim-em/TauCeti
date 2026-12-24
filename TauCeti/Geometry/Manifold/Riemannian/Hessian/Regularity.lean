@@ -7,26 +7,29 @@ module
 
 public import TauCeti.Geometry.Manifold.Riemannian.Laplacian
 import TauCeti.Geometry.Manifold.VectorBundle.Hom.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smoothness of Hessian pairings along maps
 
-On an open set where a scalar function `f` is `C^(n+2)`, the Levi–Civita covariant derivative
-`∇ grad f` of its gradient is `C^n`, on a `C^(n+2)` manifold with a `C^(n+1)` metric
-(`TauCeti.Manifold.contMDiffOn_leviCivitaConnection_mgradient`). Consequently, pairing the
-Riemannian Hessian of `f` with two `C^n` tangent fields along a `C^n` base map gives a `C^n`
-scalar function. The parameter manifold needs no dimension or regularity assumption beyond its
-charts.
+On an open set where a scalar function $`f` is $`C^{n+2}`, the Levi–Civita covariant derivative
+$`\nabla \operatorname{grad}(f)` of its gradient is $`C^n`, on a $`C^{n+2}` manifold with a
+$`C^{n+1}` metric ({forward}`TauCeti.Manifold.contMDiffOn_leviCivitaConnection_mgradient`).
+Consequently, pairing the Riemannian Hessian of $`f` with two $`C^n` tangent fields along a $`C^n`
+base map gives a $`C^n` scalar function. The parameter manifold needs no dimension or regularity
+assumption beyond its charts.
 
-In particular the Hessian form itself is a `C^n` field of bilinear forms
-(`TauCeti.Manifold.contMDiffOn_hessianForm`), continuous at every point where `f` is `C²`
-(`TauCeti.Manifold.continuousAt_hessianForm`).
+In particular the Hessian form itself is a $`C^n` field of bilinear forms
+({forward}`TauCeti.Manifold.contMDiffOn_hessianForm`), continuous at every point where $`f` is
+$`C^2` ({forward}`TauCeti.Manifold.continuousAt_hessianForm`).
 
 Likewise, the Hessian form pairs two tangent fields differentiable at a point to a function
-differentiable there whenever `∇ grad f` is differentiable at that point
-(`MDifferentiableAt.hessianForm_apply`); this holds for a function that is `C³`
-at the point, on a `C³` manifold with a `C²` metric
-(`TauCeti.Manifold.mdifferentiableAt_hessianForm_apply_of_contMDiffAt`).
+differentiable there whenever $`\nabla \operatorname{grad}(f)` is differentiable at that point
+({forward}`MDifferentiableAt.hessianForm_apply`); this holds for a function that is $`C^3`
+at the point, on a $`C^3` manifold with a $`C^2` metric
+({forward}`TauCeti.Manifold.mdifferentiableAt_hessianForm_apply_of_contMDiffAt`).
 -/
 
 public noncomputable section
@@ -47,8 +50,9 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {G : Type*} [TopologicalSpace G] {J : ModelWithCorners ℝ F G}
   {N : Type*} [TopologicalSpace N] [ChartedSpace G N]
 
-/-- The Levi–Civita covariant derivative `∇ grad f` of the gradient of a function that is
-`C^(n+2)` on an open set is `C^n` there, on a `C^(n+2)` manifold with a `C^(n+1)` metric. -/
+/-- The Levi–Civita covariant derivative $`\nabla \operatorname{grad}(f)` of the gradient of a
+function that is $`C^{n+2}` on an open set is $`C^n` there, on a $`C^{n+2}` manifold with a
+$`C^{n+1}` metric. -/
 theorem contMDiffOn_leviCivitaConnection_mgradient (hm : n + 2 ≤ m) (hk : n + 1 ≤ k) {f : M → ℝ}
     {U : Set M} (hU : IsOpen U) (hf : ContMDiffOn I 𝓘(ℝ) (n + 2) f U) :
     ContMDiffOn I (I.prod 𝓘(ℝ, E →L[ℝ] E)) n
@@ -64,8 +68,8 @@ theorem contMDiffOn_leviCivitaConnection_mgradient (hm : n + 2 ≤ m) (hk : n + 
       (by simpa only [h2] using hf.contMDiffAt (hU.mem_nhds hy))).contMDiffWithinAt
   exact contMDiffOn_leviCivitaConnection (I := I) hU hm hk hG
 
-/-- The Hessian form of a function that is `C^(n+2)` on an open set is a `C^n` field of bilinear
-forms there, on a `C^(n+2)` manifold with a `C^(n+1)` metric. -/
+/-- The Hessian form of a function that is $`C^{n+2}` on an open set is a $`C^n` field of bilinear
+forms there, on a $`C^{n+2}` manifold with a $`C^{n+1}` metric. -/
 theorem contMDiffOn_hessianForm (hm : n + 2 ≤ m) (hk : n + 1 ≤ k) {f : M → ℝ} {U : Set M}
     (hU : IsOpen U) (hf : ContMDiffOn I 𝓘(ℝ) (n + 2) f U) :
     ContMDiffOn I (I.prod 𝓘(ℝ, E →L[ℝ] E →L[ℝ] ℝ)) n
@@ -86,8 +90,8 @@ theorem contMDiffOn_hessianForm (hm : n + 2 ≤ m) (hk : n + 1 ≤ k) {f : M →
     (hg y).contMDiffWithinAt.clm_bundle_comp
       (contMDiffOn_leviCivitaConnection_mgradient hm hk hU hf y hy)
 
-/-- The Hessian form of a function that is `C²` at `x` is a field of bilinear forms continuous at
-`x`, on a `C²` manifold with a `C¹` metric. -/
+/-- The Hessian form of a function that is $`C^2` at {lean}`x` is a field of bilinear forms
+continuous at {lean}`x`, on a $`C^2` manifold with a $`C^1` metric. -/
 theorem continuousAt_hessianForm {f : M → ℝ} {x : M} (hf : ContMDiffAt I 𝓘(ℝ) 2 f x) :
     ContinuousAt (fun y ↦ TotalSpace.mk' (E →L[ℝ] E →L[ℝ] ℝ)
       (E := fun y : M ↦ TangentSpace I y →L[ℝ] TangentSpace I y →L[ℝ] ℝ) y
@@ -97,8 +101,8 @@ theorem continuousAt_hessianForm {f : M → ℝ} {x : M} (hf : ContMDiffAt I �
   exact ((contMDiffOn_hessianForm (n := 0) (m := 2) (k := 1) (by simp) (by simp) hU
     (by simpa using hfu.mono hUu)).contMDiffAt (hU.mem_nhds hxU)).continuousAt
 
-/-- Hessian pairings of a `C^(n+2)` function with `C^n` tangent fields along a `C^n` map are
-`C^n`, on a `C^(n+2)` manifold with a `C^(n+1)` metric. -/
+/-- Hessian pairings of a $`C^{n+2}` function with $`C^n` tangent fields along a $`C^n` map are
+$`C^n`, on a $`C^{n+2}` manifold with a $`C^{n+1}` metric. -/
 theorem contMDiffAt_hessian_pair (hm : n + 2 ≤ m) (hk : n + 1 ≤ k) {f : M → ℝ} {U : Set M}
     (hU : IsOpen U) (hf : ContMDiffOn I 𝓘(ℝ) (n + 2) f U) {γ : N → M}
     {P Q : ∀ y, TangentSpace I (γ y)} {x : N} (hx : γ x ∈ U)
@@ -118,9 +122,10 @@ theorem contMDiffAt_hessian_pair (hm : n + 2 ≤ m) (hk : n + 1 ≤ k) {f : M �
   exact ContMDiffAt.inner_bundle (IB := I) (F := E)
     (E := fun y : M ↦ TangentSpace I y) (b := γ) hAP hQ
 
-/-- The Hessian form pairs two tangent fields differentiable at `x` to a function differentiable at
-`x`, provided the Levi–Civita covariant derivative `∇ grad f` of the gradient is differentiable at
-`x` as a section of the endomorphism bundle. -/
+/-- The Hessian form pairs two tangent fields differentiable at {lean}`x` to a function
+differentiable at {lean}`x`, provided the Levi–Civita covariant derivative
+$`\nabla \operatorname{grad}(f)` of the gradient is differentiable at {lean}`x` as a section of the
+endomorphism bundle. -/
 theorem _root_.MDifferentiableAt.hessianForm_apply {f : M → ℝ} {x : M}
     (hf : MDifferentiableAt I (I.prod 𝓘(ℝ, E →L[ℝ] E))
       (fun y ↦ TotalSpace.mk' (E →L[ℝ] E)
@@ -134,8 +139,9 @@ theorem _root_.MDifferentiableAt.hessianForm_apply {f : M → ℝ} {x : M}
     ModelWithCorners.hessian_eq_inner_leviCivitaConnection_mgradient]
   exact mdifferentiableAt_inner hGσ hτ
 
-/-- The Hessian form of a function that is `C³` at `x` pairs two tangent fields differentiable at
-`x` to a function differentiable at `x`, on a `C³` manifold with a `C²` metric. -/
+/-- The Hessian form of a function that is $`C^3` at {lean}`x` pairs two tangent fields
+differentiable at {lean}`x` to a function differentiable at {lean}`x`, on a $`C^3` manifold with a
+$`C^2` metric. -/
 theorem mdifferentiableAt_hessianForm_apply_of_contMDiffAt (hm : 3 ≤ m) (hk : 2 ≤ k) {f : M → ℝ}
     {x : M} (hf : ContMDiffAt I 𝓘(ℝ) 3 f x)
     {σ τ : Π y : M, TangentSpace I y} (hσ : MDiffAt (T% σ) x) (hτ : MDiffAt (T% τ) x) :

@@ -18,6 +18,9 @@ import Mathlib.Geometry.Manifold.MFDeriv.Atlas
 import Mathlib.Analysis.Calculus.Deriv.Shift
 import Mathlib.Topology.Instances.Real.Lemmas
 import Mathlib.Tactic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Strong positivity for heat supersolutions with evolving metrics
@@ -25,7 +28,7 @@ import Mathlib.Tactic
 A nonnegative scalar heat supersolution on a preconnected Hausdorff manifold is strictly
 positive everywhere at every later time once it has one positive seed. If it has a later zero,
 all earlier slices vanish. The metric is supplied by native smooth Riemannian metrics with
-jointly `C¹` pairings on the closed time slab. Scalar slices are `C²` and time derivatives are
+jointly $`C^1` pairings on the closed time slab. Scalar slices are $`C^2` and time derivatives are
 needed only in the open slab. No compactness or completeness of the manifold is assumed.
 
 The local argument compares against an expanding glued exponential profile inside a compact
@@ -35,13 +38,16 @@ preconnectedness then propagates positivity through the manifold.
 
 ## Main results
 
-* `TauCeti.Manifold.heat_supersolution_local_positive_transfer`: local transfer in positive time.
-* `TauCeti.Manifold.heat_supersolution_positive_at_later_time`: strict positivity everywhere.
-* `TauCeti.Manifold.heat_supersolution_eq_zero_of_zero_at_later_time`: backward zero rigidity.
+* {forward}`TauCeti.Manifold.heat_supersolution_local_positive_transfer`: local transfer in positive
+  time.
+* {forward}`TauCeti.Manifold.heat_supersolution_positive_at_later_time`: strict positivity
+  everywhere.
+* {forward}`TauCeti.Manifold.heat_supersolution_eq_zero_of_zero_at_later_time`: backward zero
+  rigidity.
 
 ## References
 
-* J. Morgan and G. Tian, *Ricci Flow and the Poincaré Conjecture*, Corollaries 4.14–4.15.
+* J. Morgan and G. Tian, _Ricci Flow and the Poincaré Conjecture_, Corollaries 4.14–4.15.
 * https://github.com/frenzymath/lean-eval-submissions
 * https://github.com/frenzymath/PoincareConjecture
 -/
@@ -374,7 +380,7 @@ private theorem positive_transfer_on_chart_ball [T2Space M]
     (expNegInvGlue.pos_of_pos hargument)).trans_le hcomparison
 
 include hg in
-/-- A nonnegative heat supersolution with spatially `C²` slices transfers
+/-- A nonnegative heat supersolution with spatially $`C^2` slices transfers
 positivity locally in any positive time using compact chart barriers, without completeness. -/
 theorem heat_supersolution_local_positive_transfer [T2Space M]
     (f v : ℝ → M → ℝ)

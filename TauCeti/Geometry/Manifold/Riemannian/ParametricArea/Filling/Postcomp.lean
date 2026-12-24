@@ -10,6 +10,8 @@ import TauCeti.Geometry.Manifold.Riemannian.ParametricArea.Lipschitz
 import TauCeti.Topology.EMetricSpace.Lipschitz
 import TauCeti.Topology.EMetricSpace.Lipschitz.Compact
 
+set_option doc.verso true
+
 /-!
 # Postcomposition of Lipschitz fillings
 
@@ -20,8 +22,10 @@ fillings of its boundary.
 
 ## References
 
-* [`m67PostcomposeDisk` and `m67PostcomposeDisk_area_le`](https://github.com/frenzymath/lean-eval-submissions/blob/4e26ba44d2a12aea8ab6b676307e8ef99c51298e/submissions/poincare_3d_smooth/Submission/PoincareLib/Geometry/RicciFlow/Extinction/Width/Transport/Event/Geometry.lean#L20).
-* The filling-area step of [`m67_family_width_transport`](https://github.com/frenzymath/lean-eval-submissions/blob/4e26ba44d2a12aea8ab6b676307e8ef99c51298e/submissions/poincare_3d_smooth/Submission/PoincareLib/Geometry/RicciFlow/Extinction/Width/Transport/EventWidthTransport.lean#L31).
+* [The source's postcomposed disk and its area
+  bound](https://github.com/frenzymath/lean-eval-submissions/blob/4e26ba44d2a12aea8ab6b676307e8ef99c51298e/submissions/poincare_3d_smooth/Submission/PoincareLib/Geometry/RicciFlow/Extinction/Width/Transport/Event/Geometry.lean#L20).
+* The filling-area step of
+  [the source's family width transport lemma](https://github.com/frenzymath/lean-eval-submissions/blob/4e26ba44d2a12aea8ab6b676307e8ef99c51298e/submissions/poincare_3d_smooth/Submission/PoincareLib/Geometry/RicciFlow/Extinction/Width/Transport/EventWidthTransport.lean#L31).
 * [LeanEval submissions](https://github.com/frenzymath/lean-eval-submissions).
 * [Poincaré conjecture formalization](https://github.com/frenzymath/PoincareConjecture).
 -/
@@ -47,8 +51,8 @@ variable {F E E' H H' M N : Type*}
 attribute [local instance] normedAddCommGroupTangentSpaceVectorSpace
   normedSpaceTangentSpaceVectorSpace
 
-/-- A locally Lipschitz differentiable map with differential norm everywhere at most `C` bounds
-the filling area of the postcomposed boundary by `C ^ dim F` times the source filling area.
+/-- A locally Lipschitz differentiable map with differential norm everywhere at most {lean}`C`
+bounds the filling area of the postcomposed boundary by $`C^{\dim F}` times the source filling area.
 If this multiplier vanishes, a source Lipschitz filling suffices for the comparison. -/
 theorem _root_.LocallyLipschitz.fillingArea_postcomp_le
     {γ : sphere (0 : F) 1 → M} {g : M → N} {C : ℝ≥0}

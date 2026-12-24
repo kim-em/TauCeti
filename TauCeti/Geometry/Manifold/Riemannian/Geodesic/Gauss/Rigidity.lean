@@ -12,48 +12,56 @@ import TauCeti.Analysis.Normed.Module.Ray
 import TauCeti.MeasureTheory.Integral.IntervalIntegral.Basic
 import Mathlib.Analysis.Convex.StrictConvexSpace
 import Mathlib.Analysis.InnerProductSpace.Convex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Rigidity of length minimizers in a normal neighbourhood
 
-The radial geodesic from the centre `p` of a normal neighbourhood to a point `exp_p v` minimizes
-Riemannian length among the piecewise `C¹` curves staying in that neighbourhood. This file proves
-the equality case: every such minimizer is the radial geodesic `t ↦ exp_p (t • v)` composed with a
-continuous nondecreasing surjection of its parameter interval onto `[0, 1]`. A minimizer may pause,
-vary its speed, or have corners, but its trace is the radial segment.
+The radial geodesic from the centre $`p` of a normal neighbourhood to a point $`\exp_p v` minimizes
+Riemannian length among the piecewise $`C^1` curves staying in that neighbourhood. This file proves
+the equality case: every such minimizer is the radial geodesic $`t \mapsto \exp_p (t \cdot v)`
+composed with a continuous nondecreasing surjection of its parameter interval onto $`[0, 1]`. A
+minimizer may pause, vary its speed, or have corners, but its trace is the radial segment.
 
-Together with the minimization inequality of `Gauss/Minimization.lean`, this identifies the length
-minimizers from the centre of a normal neighbourhood by their length alone: a piecewise `C¹` curve
-in the neighbourhood from `p` to `exp_p v` whose length is the radial length `‖v‖` has the radial
-segment as its trace and traverses it monotonically. This is the form in which the minimizing
-theory recognises a distance-realizing curve as a reparametrized geodesic, and it shows that
-pausing, changing speed, or breaking a minimizer never yields a different unparametrized minimizer.
+Together with the minimization inequality of
+{module}`TauCeti.Geometry.Manifold.Riemannian.Geodesic.Gauss.Minimization`, this identifies the
+length minimizers from the centre of a normal neighbourhood by their length alone: a piecewise
+$`C^1` curve in the neighbourhood from $`p` to $`\exp_p v` whose length is the radial length
+$`\|v\|` has the radial segment as its trace and traverses it monotonically. This is the form in
+which the minimizing theory recognises a distance-realizing curve as a reparametrized geodesic, and
+it shows that pausing, changing speed, or breaking a minimizer never yields a different
+unparametrized minimizer.
 
-The argument runs on a general compact parameter interval `[a, b]`. The polar length comparison
-forces the norm of the logarithm to equal the arc length travelled so far; on each `C¹` piece of a
+The argument runs on a general compact parameter interval $`[a, b]`. The polar length comparison
+forces the norm of the logarithm to equal the arc length travelled so far; on each $`C^1` piece of a
 partition, the equality case of the Gauss lemma then confines the logarithm to the ray through the
 endpoint of that piece, and the rays are chained through the partition points
-(`TauCeti.sameRay_of_partition_of_monotoneOn_norm`). A `C¹` competitor is the one-piece case,
-reached through `IsPiecewiseContMDiffOn.of_contMDiffOn`.
+({name}`TauCeti.sameRay_of_partition_of_monotoneOn_norm`). A $`C^1` competitor is the one-piece
+case, reached through
+{name (full := TauCeti.Manifold.IsPiecewiseContMDiffOn.of_contMDiffOn)}`IsPiecewiseContMDiffOn.of_contMDiffOn`.
 
 ## Main results
 
-* `TauCeti.Manifold.IsNormalDomain.enorm_riemannianLog_eq_pathELength_of_piecewise`: along a
-  piecewise `C¹` minimizer from the centre, the norm of the logarithm equals the length travelled
-  so far.
-* `TauCeti.Manifold.IsNormalDomain.monotoneOn_norm_riemannianLog_of_pathELength_eq_of_piecewise`:
-  the norm of the logarithm is nondecreasing along a piecewise `C¹` minimizer.
-* `TauCeti.Manifold.IsNormalDomain.riemannianLog_eq_smul_of_pathELength_eq_of_piecewise`: the
-  logarithm of a piecewise `C¹` minimizer lies on the ray through `v`, at the radius given by its
-  norm.
-* `IsNormalDomain.exists_monotoneOn_eq_riemannianExp_smul_of_pathELength_eq_of_piecewise` and
-  its `_le` variant: a piecewise `C¹` minimizer is the radial geodesic composed with a continuous
-  nondecreasing surjection of its parameter interval onto `[0, 1]`.
+* {forward}`TauCeti.Manifold.IsNormalDomain.enorm_riemannianLog_eq_pathELength_of_piecewise`: along
+  a piecewise $`C^1` minimizer from the centre, the norm of the logarithm equals the length
+  travelled so far.
+* {forward}`TauCeti.Manifold.IsNormalDomain.monotoneOn_norm_riemannianLog_of_pathELength_eq_of_piecewise`:
+  the norm of the logarithm is nondecreasing along a piecewise $`C^1` minimizer.
+* {forward}`TauCeti.Manifold.IsNormalDomain.riemannianLog_eq_smul_of_pathELength_eq_of_piecewise`:
+  the logarithm of a piecewise $`C^1` minimizer lies on the ray through $`v`, at the radius given by
+  its norm.
+* {forward (full := TauCeti.Manifold.IsNormalDomain.exists_monotoneOn_eq_riemannianExp_smul_of_pathELength_eq_of_piecewise)}`IsNormalDomain.exists_monotoneOn_eq_riemannianExp_smul_of_pathELength_eq_of_piecewise`
+  and its variant
+  {forward (full := TauCeti.Manifold.IsNormalDomain.exists_monotoneOn_eq_riemannianExp_smul_of_pathELength_le_of_piecewise)}`IsNormalDomain.exists_monotoneOn_eq_riemannianExp_smul_of_pathELength_le_of_piecewise`:
+  a piecewise $`C^1` minimizer is the radial geodesic composed with a
+  continuous nondecreasing surjection of its parameter interval onto $`[0, 1]`.
 
 ## References
 
-* M. P. do Carmo, *Riemannian Geometry*, Birkhäuser, 1992, Ch. 3, §3, Proposition 3.6.
-* J. M. Lee, *Introduction to Riemannian Manifolds*, GTM 176, 2nd ed., 2018, Ch. 6,
+* M. P. do Carmo, _Riemannian Geometry_, Birkhäuser, 1992, Ch. 3, §3, Proposition 3.6.
+* J. M. Lee, _Introduction to Riemannian Manifolds_, GTM 176, 2nd ed., 2018, Ch. 6,
   Proposition 6.11.
 -/
 
@@ -80,7 +88,7 @@ variable [FiniteDimensional ℝ E] [I.Boundaryless]
 
 variable {p : M} {U : Set (TangentSpace I p)} {γ : ℝ → M} {a b : ℝ}
 
-/-- **Radial norm equals arc length along a piecewise `C¹` minimizer.** If a piecewise `C¹` curve
+/-- *Radial norm equals arc length along a piecewise $`C^1` minimizer.* If a piecewise $`C^1` curve
 from the centre of a normal neighbourhood has length equal to the norm of the logarithm of its
 endpoint, then at every intermediate time the norm of its logarithm equals the length travelled so
 far. -/
@@ -115,7 +123,7 @@ theorem IsNormalDomain.enorm_riemannianLog_eq_pathELength_of_piecewise (h : IsNo
   rw [← ENNReal.ofReal_toReal hA_top, ENNReal.ofReal_le_ofReal_iff (norm_nonneg _)]
   linarith
 
-/-- The exponential image of a `C¹` path in a normal domain is a `C¹` curve. -/
+/-- The exponential image of a $`C^1` path in a normal domain is a $`C^1` curve. -/
 private theorem contMDiffOn_riemannianExp_comp (h : IsNormalDomain I M p U)
     {w : ℝ → TangentSpace I p} {c d : ℝ} (hw : ContDiffOn ℝ 1 w (Icc c d))
     (hdom : MapsTo w (Icc c d) U) :
@@ -123,7 +131,7 @@ private theorem contMDiffOn_riemannianExp_comp (h : IsNormalDomain I M p U)
   ((contMDiffOn_riemannianExp (I := I) (M := M) p).of_le (by simp)).comp
     (contMDiffOn_iff_contDiffOn.2 hw) (hdom.mono_right h.subset_expDomain)
 
-/-- The speed of the exponential image of a `C¹` path in a normal domain is continuous. -/
+/-- The speed of the exponential image of a $`C^1` path in a normal domain is continuous. -/
 private theorem continuousOn_norm_curveVelocityWithin_riemannianExp_comp
     (h : IsNormalDomain I M p U)
     {w : ℝ → TangentSpace I p} {c d : ℝ} (hcd : c < d) (hw : ContDiffOn ℝ 1 w (Icc c d))
@@ -135,9 +143,9 @@ private theorem continuousOn_norm_curveVelocityWithin_riemannianExp_comp
   (contMDiffOn_riemannianExp_comp h hw hdom).continuousOn_norm_curveVelocityWithin
     (uniqueMDiffOn_iff_uniqueDiffOn.2 (uniqueDiffOn_Icc hcd))
 
-/-- **The radial identity for a minimizer.** For a `C¹` path `w` in a normal domain whose norm grows
-exactly by the arc length of `exp_p ∘ w`, at an interior time the inner product of `w` with its
-derivative is `‖w‖` times the speed of `exp_p ∘ w`. -/
+/-- *The radial identity for a minimizer.* For a $`C^1` path {lean}`w` in a normal domain whose norm
+grows exactly by the arc length of $`\exp_p \circ w`, at an interior time the inner product of
+{lean}`w` with its derivative is $`\|w\|` times the speed of $`\exp_p \circ w`. -/
 private theorem inner_deriv_eq_norm_mul_of_norm_eq_add_integral (h : IsNormalDomain I M p U)
     {w : ℝ → TangentSpace I p} {c d : ℝ} (hw : ContDiffOn ℝ 1 w (Icc c d))
     (hdom : MapsTo w (Icc c d) U)
@@ -175,9 +183,9 @@ private theorem inner_deriv_eq_norm_mul_of_norm_eq_add_integral (h : IsNormalDom
   have := hQ.unique hQ'
   linarith
 
-/-- **The logarithm of a minimizer moves radially.** For a `C¹` path `w` in a normal domain whose
-norm grows exactly by the arc length of `exp_p ∘ w`, the derivative of `w` at an interior time
-where `w` does not vanish is a nonnegative multiple of `w` itself. -/
+/-- *The logarithm of a minimizer moves radially.* For a $`C^1` path {lean}`w` in a normal domain
+whose norm grows exactly by the arc length of $`\exp_p \circ w`, the derivative of {lean}`w` at an
+interior time where {lean}`w` does not vanish is a nonnegative multiple of {lean}`w` itself. -/
 private theorem hasDerivAt_of_norm_eq_add_integral (h : IsNormalDomain I M p U)
     {w : ℝ → TangentSpace I p} {c d : ℝ} (hw : ContDiffOn ℝ 1 w (Icc c d))
     (hdom : MapsTo w (Icc c d) U)
@@ -233,9 +241,9 @@ private theorem hasDerivAt_of_norm_eq_add_integral (h : IsNormalDomain I M p U)
       one_smul]
   exact hw'eq ▸ hwt'
 
-/-- **The logarithm of a minimizer lies on the ray of its endpoint.** For a `C¹` path `w` in a
-normal domain whose norm grows exactly by the arc length of `exp_p ∘ w`, every value `w t` lies
-on the same ray as the final value `w d`. -/
+/-- *The logarithm of a minimizer lies on the ray of its endpoint.* For a $`C^1` path {lean}`w` in a
+normal domain whose norm grows exactly by the arc length of $`\exp_p \circ w`, every value
+{lean}`w t` lies on the same ray as the final value {lean}`w d`. -/
 private theorem sameRay_of_norm_eq_add_integral (h : IsNormalDomain I M p U)
     {w : ℝ → TangentSpace I p} {c d : ℝ} (hcd : c < d) (hw : ContDiffOn ℝ 1 w (Icc c d))
     (hdom : MapsTo w (Icc c d) U)
@@ -295,8 +303,8 @@ private theorem sameRay_of_norm_eq_add_integral (h : IsNormalDomain I M p U)
   have hray' := (SameRay.refl (w t)).add_right hray
   rwa [add_sub_cancel] at hray'
 
-/-- **The logarithm of a minimizer lies on the ray of its endpoint, along one `C¹` piece.** For a
-`C¹` curve in the image of a normal domain whose logarithm has norm growing exactly by the arc
+/-- *The logarithm of a minimizer lies on the ray of its endpoint, along one $`C^1` piece.* For a
+$`C^1` curve in the image of a normal domain whose logarithm has norm growing exactly by the arc
 length travelled, the logarithm at every time lies on the ray of the logarithm at the final
 time. -/
 private theorem IsNormalDomain.sameRay_riemannianLog_of_enorm_eq_add_pathELength
@@ -350,10 +358,10 @@ variable [FiniteDimensional ℝ E] [I.Boundaryless]
 
 variable {p : M} {U : Set (TangentSpace I p)} {γ : ℝ → M} {v : TangentSpace I p} {a b : ℝ}
 
-/-- **The radial norm is nondecreasing along a piecewise `C¹` minimizer.** Along a piecewise `C¹`
-curve from the centre `p` of a normal neighbourhood to `exp_p v`, staying in the neighbourhood and
-having the length of the radial segment to `v`, the norm of the logarithm is nondecreasing in the
-parameter. -/
+/-- *The radial norm is nondecreasing along a piecewise $`C^1` minimizer.* Along a piecewise $`C^1`
+curve from the centre {lean}`p` of a normal neighbourhood to $`\exp_p v`, staying in the
+neighbourhood and having the length of the radial segment to {lean}`v`, the norm of the logarithm is
+nondecreasing in the parameter. -/
 theorem IsNormalDomain.monotoneOn_norm_riemannianLog_of_pathELength_eq_of_piecewise
     (h : IsNormalDomain I M p U) (hv : v ∈ U) (hγ : IsPiecewiseContMDiffOn I 1 γ a b)
     (hγU : MapsTo γ (Icc a b) (riemannianExp I M p '' U)) (hγa : γ a = p)
@@ -369,11 +377,11 @@ theorem IsNormalDomain.monotoneOn_norm_riemannianLog_of_pathELength_eq_of_piecew
     h.enorm_riemannianLog_eq_pathELength_of_piecewise hγ hγU hγa hlen' hu]
   exact pathELength_mono le_rfl hsu
 
-/-- **Rigidity of piecewise `C¹` length minimizers in a normal neighbourhood.** A piecewise `C¹`
-curve from the centre `p` of a normal neighbourhood to `exp_p v` that stays in the neighbourhood
-and has the length of the radial segment to `v` has, at each time, a logarithm on the ray through
-`v`, at the radius given by its norm. The competitor may pause, slow down, or have corners, but it
-cannot leave the radial ray. -/
+/-- *Rigidity of piecewise $`C^1` length minimizers in a normal neighbourhood.* A piecewise $`C^1`
+curve from the centre {lean}`p` of a normal neighbourhood to $`\exp_p v` that stays in the
+neighbourhood and has the length of the radial segment to {lean}`v` has, at each time, a logarithm
+on the ray through {lean}`v`, at the radius given by its norm. The competitor may pause, slow down,
+or have corners, but it cannot leave the radial ray. -/
 theorem IsNormalDomain.riemannianLog_eq_smul_of_pathELength_eq_of_piecewise
     (h : IsNormalDomain I M p U) (hv : v ∈ U) (hγ : IsPiecewiseContMDiffOn I 1 γ a b)
     (hγU : MapsTo γ (Icc a b) (riemannianExp I M p '' U)) (hγa : γ a = p)
@@ -412,9 +420,9 @@ theorem IsNormalDomain.riemannianLog_eq_smul_of_pathELength_eq_of_piecewise
     rw [div_eq_inv_mul, mul_smul, hray.norm_smul_eq, smul_smul,
       inv_mul_cancel₀ (norm_ne_zero_iff.2 hv0), one_smul]
 
-/-- A length-minimizing piecewise `C¹` curve from the centre of a normal neighbourhood to
-`exp_p v` is, at each time, the exponential of a nonnegative multiple of `v`, at the radius given
-by its logarithm. -/
+/-- A length-minimizing piecewise $`C^1` curve from the centre of a normal neighbourhood to
+$`\exp_p v` is, at each time, the exponential of a nonnegative multiple of {lean}`v`, at the radius
+given by its logarithm. -/
 theorem IsNormalDomain.eq_riemannianExp_smul_of_pathELength_eq_of_piecewise
     (h : IsNormalDomain I M p U) (hv : v ∈ U) (hγ : IsPiecewiseContMDiffOn I 1 γ a b)
     (hγU : MapsTo γ (Icc a b) (riemannianExp I M p '' U)) (hγa : γ a = p)
@@ -426,11 +434,11 @@ theorem IsNormalDomain.eq_riemannianExp_smul_of_pathELength_eq_of_piecewise
   rw [← h.riemannianLog_eq_smul_of_pathELength_eq_of_piecewise hv hγ hγU hγa hγb hlen ht,
     riemannianExp_riemannianLog (hγU ht)]
 
-/-- **Piecewise `C¹` minimizers are reparametrized radial geodesics.** A piecewise `C¹` curve on
-`[a, b]` from the centre of a normal neighbourhood to `exp_p v`, staying in the neighbourhood and
-having the length of the radial segment, is the radial geodesic `t ↦ exp_p (t • v)` composed with
-a continuous nondecreasing surjection of `[a, b]` onto `[0, 1]`. Pauses and corners of the
-competitor are absorbed by the reparametrization. -/
+/-- *Piecewise $`C^1` minimizers are reparametrized radial geodesics.* A piecewise $`C^1` curve on
+$`[a, b]` from the centre of a normal neighbourhood to $`\exp_p v`, staying in the neighbourhood and
+having the length of the radial segment, is the radial geodesic $`t \mapsto \exp_p (t \cdot v)`
+composed with a continuous nondecreasing surjection of $`[a, b]` onto $`[0, 1]`. Pauses and corners
+of the competitor are absorbed by the reparametrization. -/
 theorem IsNormalDomain.exists_monotoneOn_eq_riemannianExp_smul_of_pathELength_eq_of_piecewise
     (h : IsNormalDomain I M p U) (hv : v ∈ U) (hγ : IsPiecewiseContMDiffOn I 1 γ a b)
     (hγU : MapsTo γ (Icc a b) (riemannianExp I M p '' U)) (hγa : γ a = p)
@@ -468,9 +476,9 @@ theorem IsNormalDomain.exists_monotoneOn_eq_riemannianExp_smul_of_pathELength_eq
   · have hsurj := hcont.surjOn_Icc (left_mem_Icc.2 hab) (right_mem_Icc.2 hab)
     rwa [h0, h1] at hsurj
 
-/-- A piecewise `C¹` curve on `[a, b]` from the centre of a normal neighbourhood to `exp_p v`,
+/-- A piecewise $`C^1` curve on $`[a, b]` from the centre of a normal neighbourhood to $`\exp_p v`,
 staying in the neighbourhood and no longer than the radial segment, is the radial geodesic
-composed with a continuous nondecreasing surjection of `[a, b]` onto `[0, 1]`. -/
+composed with a continuous nondecreasing surjection of $`[a, b]` onto $`[0, 1]`. -/
 theorem IsNormalDomain.exists_monotoneOn_eq_riemannianExp_smul_of_pathELength_le_of_piecewise
     (h : IsNormalDomain I M p U) (hv : v ∈ U) (hγ : IsPiecewiseContMDiffOn I 1 γ a b)
     (hγU : MapsTo γ (Icc a b) (riemannianExp I M p '' U)) (hγa : γ a = p)

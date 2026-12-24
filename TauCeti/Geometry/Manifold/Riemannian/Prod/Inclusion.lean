@@ -9,40 +9,45 @@ public import TauCeti.Geometry.Manifold.Riemannian.Prod.Basic
 public import TauCeti.Geometry.Manifold.VectorBundle.Tangent.Prod.Continuous
 public import TauCeti.Geometry.Manifold.VectorBundle.Tangent.Prod.Inclusion
 public import TauCeti.Topology.VectorBundle.Pullback
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Vector fields along the factors of a Riemannian product
 
-Let `M` and `N` be Riemannian manifolds and give `M × N` the product metric
-(`TauCeti.Manifold.instRiemannianBundleProd`). The inclusions `v ↦ (v, 0)` and `w ↦ (0, w)` of the
-tangent spaces of the factors are linear isometries with orthogonal ranges
-(`TauCeti.Manifold.tangentSpaceProdInl`, `TauCeti.Manifold.tangentSpaceProdInr`,
-`TauCeti.Manifold.inner_tangentSpaceProdInl_tangentSpaceProdInr`). This file adds the orthogonality
-in the other order, shows that a unit vector field `τ` on `M` gives the unit vector field `(τ, 0)`
-on `M × N`, and that both inclusions are continuous on total spaces
-(`TauCeti.Manifold.continuous_mk_tangentSpaceProdInl`,
-`TauCeti.Manifold.continuous_mk_tangentSpaceProdInr`), the second on the total space of
-`pr₂^* T N`.
+Let $`M` and $`N` be Riemannian manifolds and give $`M \times N` the product metric
+({name}`TauCeti.Manifold.instRiemannianBundleProd`). The inclusions $`v \mapsto (v, 0)` and
+$`w \mapsto (0, w)` of the tangent spaces of the factors are linear isometries with orthogonal
+ranges ({name}`TauCeti.Manifold.tangentSpaceProdInl`, {name}`TauCeti.Manifold.tangentSpaceProdInr`,
+{name}`TauCeti.Manifold.inner_tangentSpaceProdInl_tangentSpaceProdInr`). This file adds the
+orthogonality in the other order, shows that a unit vector field $`\tau` on $`M` gives the unit
+vector field $`(\tau, 0)` on $`M \times N`, and that both inclusions are continuous on total spaces
+({forward}`TauCeti.Manifold.continuous_mk_tangentSpaceProdInl`,
+{forward}`TauCeti.Manifold.continuous_mk_tangentSpaceProdInr`), the second on the total space of
+$`\operatorname{pr}_2^* T N`.
 
-On a product `(ℝ / ℤ)_s × Y` with a three-manifold `Y`, the first inclusion carries the unit
-vector field `∂ₛ` of the circle and the second identifies the tangent spaces of `Y` with the
-orthogonal complement of `∂ₛ`. This is the splitting `T X = ℝ ∂ₛ ⊕ pr₂^* T Y` along which the
-canonical `Spinᶜ` structure of an almost complex structure on `X` is compared with a structure
-pulled back from `Y`.
+On a product $`(\mathbb{R} / \mathbb{Z})_s \times Y` with a three-manifold $`Y`, the first inclusion
+carries the unit vector field $`\partial_s` of the circle and the second identifies the tangent
+spaces of $`Y` with the orthogonal complement of $`\partial_s`. This is the splitting
+$`T X = \mathbb{R} \partial_s \oplus \operatorname{pr}_2^* T Y` along which the canonical
+$`\operatorname{Spin}^c` structure of an almost complex structure on $`X` is compared with a
+structure pulled back from $`Y`.
 
 ## Main results
 
-* `TauCeti.Manifold.inner_tangentSpaceProdInr_tangentSpaceProdInl`: the two inclusions have
-  orthogonal ranges, in the order `(0, w)`, `(v, 0)`.
-* `TauCeti.Manifold.norm_tangentSpaceProdInl_eq_one`: `(τ, 0)` is a unit field when `τ` is.
-* `TauCeti.Manifold.continuous_mk_tangentSpaceProdInl`,
-  `TauCeti.Manifold.continuous_mk_tangentSpaceProdInr`: the two inclusions are continuous on total
-  spaces, the second on the total space of `pr₂^* T N`.
-* `TauCeti.Manifold.tangentSpaceProdInrOfInner`,
-  `TauCeti.Manifold.continuous_totalSpaceMk_tangentSpaceProdInrOfInner`: the inclusion
-  `w ↦ (0, w)` is a linear isometry, continuous on the total space of `pr₂^* T N`, for any metric of
-  `M × N` that induces the metric of `N` on the slices `{x} × N`, such as a metric on `S¹ × Y` that
-  is not a product.
+* {forward}`TauCeti.Manifold.inner_tangentSpaceProdInr_tangentSpaceProdInl`: the two inclusions have
+  orthogonal ranges, in the order $`(0, w)`, $`(v, 0)`.
+* {forward}`TauCeti.Manifold.norm_tangentSpaceProdInl_eq_one`: $`(\tau, 0)` is a unit field when
+  $`\tau` is.
+* {forward}`TauCeti.Manifold.continuous_mk_tangentSpaceProdInl`,
+  {forward}`TauCeti.Manifold.continuous_mk_tangentSpaceProdInr`: the two inclusions are continuous
+  on total spaces, the second on the total space of $`\operatorname{pr}_2^* T N`.
+* {forward}`TauCeti.Manifold.tangentSpaceProdInrOfInner`,
+  {forward}`TauCeti.Manifold.continuous_totalSpaceMk_tangentSpaceProdInrOfInner`: the inclusion
+  $`w \mapsto (0, w)` is a linear isometry, continuous on the total space of
+  $`\operatorname{pr}_2^* T N`, for any metric of $`M \times N` that induces the metric of $`N` on
+  the slices $`\{x\} \times N`, such as a metric on $`S^1 \times Y` that is not a product.
 -/
 
 public section
@@ -65,7 +70,7 @@ variable
 variable [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
   [RiemannianBundle (fun y : N ↦ TangentSpace J y)]
 
-/-- **The tangent spaces of the two factors are orthogonal** in the product metric, in the other
+/-- *The tangent spaces of the two factors are orthogonal* in the product metric, in the other
 order. -/
 theorem inner_tangentSpaceProdInr_tangentSpaceProdInl (p : M × N) (w : TangentSpace J p.2)
     (v : TangentSpace I p.1) :
@@ -73,17 +78,17 @@ theorem inner_tangentSpaceProdInr_tangentSpaceProdInl (p : M × N) (w : TangentS
   rw [real_inner_comm]
   exact inner_tangentSpaceProdInl_tangentSpaceProdInr p v w
 
-/-- A unit vector field `τ` along the first factor gives the unit vector field `(τ, 0)` along the
-product. -/
+/-- A unit vector field {lean}`τ` along the first factor gives the unit vector field $`(\tau, 0)`
+along the product. -/
 theorem norm_tangentSpaceProdInl_eq_one {τ : ∀ x, TangentSpace I x} (hτ₁ : ∀ x, ‖τ x‖ = 1)
     (p : M × N) : ‖tangentSpaceProdInl (J := J) p (τ p.1)‖ = 1 :=
   ((tangentSpaceProdInl p).norm_map (τ p.1)).trans (hτ₁ p.1)
 
 variable [IsManifold I 1 M] [IsManifold J 1 N]
 
-/-- **A vector field along the first factor is a vector field along the product.** If
-`x ↦ (x, τ x)` is continuous into the tangent bundle of `M`, then `p ↦ (p, (τ p.1, 0))` is
-continuous into the tangent bundle of `M × N`. -/
+/-- *A vector field along the first factor is a vector field along the product.* If
+$`x \mapsto (x, \tau x)` is continuous into the tangent bundle of {lean}`M`, then
+$`p \mapsto (p, (\tau(p_1), 0))` is continuous into the tangent bundle of $`M \times N`. -/
 theorem continuous_mk_tangentSpaceProdInl {τ : ∀ x, TangentSpace I x}
     (hτ : Continuous fun x ↦ (⟨x, τ x⟩ : TangentBundle I M)) :
     Continuous fun p : M × N ↦
@@ -92,9 +97,9 @@ theorem continuous_mk_tangentSpaceProdInl {τ : ∀ x, TangentSpace I x}
   exact continuous_mk_tangentSpaceProdEquiv_symm (f := id) (hτ.comp continuous_fst)
     ((Trivialization.continuous_zeroSection ℝ (E := TangentSpace J)).comp continuous_snd)
 
-/-- **The tangent bundle of the second factor, pulled back to `M × N`, includes continuously into
-the tangent bundle of `M × N`**: `(p, w) ↦ (p, (0, w))` is continuous on the total space of
-`pr₂^* T N`. -/
+/-- *The tangent bundle of the second factor, pulled back to $`M \times N`, includes continuously
+into the tangent bundle of $`M \times N`*: $`(p, w) \mapsto (p, (0, w))` is continuous on the total
+space of $`\operatorname{pr}_2^* T N`. -/
 theorem continuous_mk_tangentSpaceProdInr :
     Continuous fun v : TotalSpace F (⇑(ContinuousMap.snd : C(M × N, N)) *ᵖ (TangentSpace J)) ↦
       (⟨v.proj, tangentSpaceProdInr v.proj v.snd⟩ : TangentBundle (I.prod J) (M × N)) :=
@@ -115,9 +120,10 @@ variable [RiemannianBundle (fun p : M × N ↦ TangentSpace (I.prod J) p)]
       ((tangentSpaceProdEquiv p).symm (0, w')))
 
 omit [RiemannianBundle (fun x : M ↦ TangentSpace I x)] [IsManifold I 1 M] [IsManifold J 1 N] in
-/-- The inclusion `w ↦ (0, w)` of the fibre of `pr₂^* T N` at `p` into the tangent space of
-`M × N`, for any metric of `M × N` inducing the metric of `N` on the slices `{x} × N`: a linear
-isometry, which is `TauCeti.Manifold.tangentSpaceProdInr` for the product metric. -/
+/-- The inclusion $`w \mapsto (0, w)` of the fibre of $`\operatorname{pr}_2^* T N` at {lean}`p` into
+the tangent space of $`M \times N`, for any metric of $`M \times N` inducing the metric of {lean}`N`
+on the slices $`\{x\} \times N`: a linear isometry, which is
+{name}`TauCeti.Manifold.tangentSpaceProdInr` for the product metric. -/
 def tangentSpaceProdInrOfInner (p : M × N) :
     (⇑(ContinuousMap.snd : C(M × N, N)) *ᵖ (TangentSpace J)) p →ₗᵢ[ℝ]
       TangentSpace (I.prod J) p :=
@@ -125,7 +131,7 @@ def tangentSpaceProdInrOfInner (p : M × N) :
     fun w w' ↦ (hY p w w').symm
 
 omit [RiemannianBundle (fun x : M ↦ TangentSpace I x)] [IsManifold I 1 M] [IsManifold J 1 N] in
-/-- The isometry `tangentSpaceProdInrOfInner` sends `w` to `(0, w)`. -/
+/-- The isometry {name}`tangentSpaceProdInrOfInner` sends {lean}`w` to $`(0, w)`. -/
 @[simp]
 theorem tangentSpaceProdInrOfInner_apply (p : M × N)
     (w : (⇑(ContinuousMap.snd : C(M × N, N)) *ᵖ (TangentSpace J)) p) :
@@ -133,7 +139,8 @@ theorem tangentSpaceProdInrOfInner_apply (p : M × N)
   (rfl)
 
 omit [RiemannianBundle (fun x : M ↦ TangentSpace I x)] in
-/-- The inclusion `tangentSpaceProdInrOfInner` is continuous on the total space of `pr₂^* T N`. -/
+/-- The inclusion {name}`tangentSpaceProdInrOfInner` is continuous on the total space of
+$`\operatorname{pr}_2^* T N`. -/
 theorem continuous_totalSpaceMk_tangentSpaceProdInrOfInner :
     Continuous fun v : TotalSpace F (⇑(ContinuousMap.snd : C(M × N, N)) *ᵖ (TangentSpace J)) ↦
       (⟨v.proj, tangentSpaceProdInrOfInner hY v.proj v.snd⟩ : TangentBundle (I.prod J) (M × N)) :=

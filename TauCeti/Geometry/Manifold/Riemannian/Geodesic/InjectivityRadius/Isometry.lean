@@ -14,45 +14,51 @@ import TauCeti.Geometry.Manifold.LocalDiffeomorph.Basic
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.OpenSubset
 import TauCeti.Geometry.Manifold.Riemannian.Basic
 import TauCeti.Geometry.Manifold.Riemannian.Isometry.Exponential
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Behavior of the injectivity radius under isometries and metric rescaling
 
-Smooth Riemannian isometries preserve `inj(p)` and `inj(M)`; consequently `inj` is constant and
-strictly positive on homogeneous Riemannian manifolds. Multiplying a smooth metric `g` by `c > 0`
-multiplies both `inj(p)` and `inj(M)` by `ENNReal.ofReal √c` (proved in both `TauCeti.WithMetric`
-and `letI` forms). A local Riemannian isometry carries a normal ball to a normal ball if it is
-injective on the exponential image. At a geodesically complete source point, the target
-injectivity radius is at most the source injectivity radius.
+Smooth Riemannian isometries preserve $`\operatorname{inj}(p)` and $`\operatorname{inj}(M)`;
+consequently $`\operatorname{inj}` is constant and strictly positive on homogeneous Riemannian
+manifolds. Multiplying a smooth metric $`g` by $`c > 0` multiplies both $`\operatorname{inj}(p)` and
+$`\operatorname{inj}(M)` by {forward_lean}`ENNReal.ofReal √c` (proved in both
+{name}`TauCeti.WithMetric` and {tactic}`letI` forms). A local Riemannian isometry carries a normal
+ball to a normal ball if it is injective on the exponential image. At a geodesically complete source
+point, the target injectivity radius is at most the source injectivity radius.
 
 ## Main results
 
-* `TauCeti.RiemannianIsometry.injectivityRadiusAt_apply`,
-  `TauCeti.RiemannianIsometry.injectivityRadius_eq`: invariance under Riemannian isometries.
-* `TauCeti.IsLocalRiemannianIsometry.isNormalDomain_ball_iff`: at a geodesically complete
+* {forward}`TauCeti.RiemannianIsometry.injectivityRadiusAt_apply`,
+  {forward}`TauCeti.RiemannianIsometry.injectivityRadius_eq`: invariance under Riemannian
+  isometries.
+* {forward}`TauCeti.IsLocalRiemannianIsometry.isNormalDomain_ball_iff`: at a geodesically complete
   source point, a normal ball in the target corresponds to a normal ball in the source on
   whose exponential image the local Riemannian isometry is injective.
-* `TauCeti.IsLocalRiemannianIsometry.injectivityRadiusAt_le`: comparison of the target and
+* {forward}`TauCeti.IsLocalRiemannianIsometry.injectivityRadiusAt_le`: comparison of the target and
   source injectivity radii at a geodesically complete source point.
-* `TauCeti.injectivityRadius_eq_injectivityRadiusAt_of_isPretransitive`,
-  `TauCeti.injectivityRadius_pos_of_isPretransitive`: constancy and positivity on homogeneous
-  Riemannian manifolds.
-* `TauCeti.WithMetric.injectivityRadiusAt_toWithMetric`,
-  `TauCeti.WithMetric.injectivityRadius_eq`,
-  `TauCeti.WithMetric.injectivityRadiusAt_congr`,
-  `TauCeti.WithMetric.injectivityRadius_congr`,
-  `Bundle.ContMDiffRiemannianMetric.injectivityRadiusAt_eq_withMetric`,
-  `Bundle.ContMDiffRiemannianMetric.injectivityRadius_eq_withMetric`: `WithMetric` transport and
-  congruence.
-* `TauCeti.WithMetric.injectivityRadiusAt_rescale_const`,
-  `TauCeti.WithMetric.injectivityRadius_rescale_const`, and their `letI` counterparts in
-  `Bundle.ContMDiffRiemannianMetric`: scaling by `√c` under `g ↦ c g`.
+* {forward}`TauCeti.injectivityRadius_eq_injectivityRadiusAt_of_isPretransitive`,
+  {forward}`TauCeti.injectivityRadius_pos_of_isPretransitive`: constancy and positivity on
+  homogeneous Riemannian manifolds.
+* {forward}`TauCeti.WithMetric.injectivityRadiusAt_toWithMetric`,
+  {forward}`TauCeti.WithMetric.injectivityRadius_eq`,
+  {forward}`TauCeti.WithMetric.injectivityRadiusAt_congr`,
+  {forward}`TauCeti.WithMetric.injectivityRadius_congr`,
+  {forward}`Bundle.ContMDiffRiemannianMetric.injectivityRadiusAt_eq_withMetric`,
+  {forward}`Bundle.ContMDiffRiemannianMetric.injectivityRadius_eq_withMetric`:
+  {name}`TauCeti.WithMetric` transport and congruence.
+* {forward}`TauCeti.WithMetric.injectivityRadiusAt_rescale_const`,
+  {forward}`TauCeti.WithMetric.injectivityRadius_rescale_const`, and their {tactic}`letI`
+  counterparts in {name}`Bundle.ContMDiffRiemannianMetric`: scaling by $`\sqrt{c}` under
+  $`g \mapsto c g`.
 
 ## References
 
-* L. I. Nicolaescu, *Lectures on the Geometry of Manifolds*, 2nd ed., World Scientific (2007),
+* L. I. Nicolaescu, _Lectures on the Geometry of Manifolds_, 2nd ed., World Scientific (2007),
   Definition 4.1.23, p. 151.
-* J. M. Lee, *Introduction to Riemannian Manifolds*, 2nd ed., Springer GTM 176 (2018), Chapters 5,
+* J. M. Lee, _Introduction to Riemannian Manifolds_, 2nd ed., Springer GTM 176 (2018), Chapters 5,
   6, and 10.
 * https://github.com/frenzymath/lean-eval-submissions
 * https://github.com/frenzymath/PoincareConjecture
@@ -81,12 +87,12 @@ variable
   [RiemannianBundle (fun y : N ↦ TangentSpace J y)]
   [IsContMDiffRiemannianBundle J ∞ F (fun y : N ↦ TangentSpace J y)]
 
-/-- **Isometry invariance of the pointwise injectivity radius.** -/
+/-- *Isometry invariance of the pointwise injectivity radius.* -/
 @[simp] theorem injectivityRadiusAt_apply (Φ : RiemannianIsometry I J M N) (p : M) :
     injectivityRadiusAt J N (Φ p) = injectivityRadiusAt I M p := by
   simp only [injectivityRadiusAt_def, Φ.isNormalDomain_ball_iff]
 
-/-- **Isometry invariance of the global injectivity radius.** -/
+/-- *Isometry invariance of the global injectivity radius.* -/
 theorem injectivityRadius_eq (Φ : RiemannianIsometry I J M N) :
     injectivityRadius J N = injectivityRadius I M := by
   rw [injectivityRadius_def, injectivityRadius_def, ← Φ.surjective.iInf_comp]
@@ -212,8 +218,8 @@ theorem injectivityRadiusAt_smul {G : Type*} [Group G] [MulAction G M] [ContMDif
   simpa only [RiemannianIsometry.coe_constSMul] using
     (RiemannianIsometry.constSMul a ha).injectivityRadiusAt_apply x
 
-/-- On a homogeneous Riemannian manifold (`MulAction.IsPretransitive (Isom I M) M`), the pointwise
-injectivity radius is independent of the basepoint. -/
+/-- On a homogeneous Riemannian manifold ({lean}`MulAction.IsPretransitive (Isom I M) M`), the
+pointwise injectivity radius is independent of the basepoint. -/
 theorem injectivityRadiusAt_eq_of_isPretransitive
     [MulAction.IsPretransitive (Isom I M) M] (p q : M) :
     injectivityRadiusAt I M p = injectivityRadiusAt I M q :=
@@ -228,8 +234,8 @@ theorem injectivityRadius_eq_injectivityRadiusAt_of_isPretransitive
   le_antisymm (injectivityRadius_le p) (le_injectivityRadius_iff.2 fun q ↦
     (injectivityRadiusAt_eq_of_isPretransitive q p).ge)
 
-/-- Every homogeneous Riemannian manifold (compact or noncompact; if empty, `inj(M) = ⊤`) has
-strictly positive global injectivity radius. -/
+/-- Every homogeneous Riemannian manifold (compact or noncompact; if empty,
+$`\operatorname{inj}(M) = \top`) has strictly positive global injectivity radius. -/
 theorem injectivityRadius_pos_of_isPretransitive
     [MulAction.IsPretransitive (Isom I M) M] : 0 < injectivityRadius I M := by
   rcases isEmpty_or_nonempty M with _ | ⟨⟨p⟩⟩
@@ -239,7 +245,7 @@ theorem injectivityRadius_pos_of_isPretransitive
 
 end TauCeti
 
-/-! ### `WithMetric` transport and constant rescaling -/
+/-! ### {name}`TauCeti.WithMetric` transport and constant rescaling -/
 
 namespace TauCeti.WithMetric
 
@@ -256,16 +262,16 @@ variable (g : ContMDiffRiemannianMetric I ∞ E (fun x : M ↦ TangentSpace I x)
 
 include hg
 
-/-- The pointwise injectivity radius on `WithMetric g` agrees with that on `M` when `M` carries the
-inner product of `g`. -/
+/-- The pointwise injectivity radius on {lean}`WithMetric g` agrees with that on {lean}`M` when
+{lean}`M` carries the inner product of {lean}`g`. -/
 theorem injectivityRadiusAt_toWithMetric [I.Boundaryless] [T2Space M]
     [IsContMDiffRiemannianBundle I ∞ E (fun x : M ↦ TangentSpace I x)] (p : M) :
     injectivityRadiusAt I (WithMetric g) (toWithMetric g p) = injectivityRadiusAt I M p := by
   simpa only [riemannianIsometryOfInner_apply, ofWithMetric_toWithMetric] using
     ((riemannianIsometryOfInner g hg).injectivityRadiusAt_apply (toWithMetric g p)).symm
 
-/-- The global injectivity radius on `WithMetric g` agrees with that on `M` when `M` carries the
-inner product of `g`. -/
+/-- The global injectivity radius on {lean}`WithMetric g` agrees with that on {lean}`M` when
+{lean}`M` carries the inner product of {lean}`g`. -/
 theorem injectivityRadius_eq [I.Boundaryless] [T2Space M]
     [IsContMDiffRiemannianBundle I ∞ E (fun x : M ↦ TangentSpace I x)] :
     injectivityRadius I (WithMetric g) = injectivityRadius I M :=
@@ -281,7 +287,7 @@ variable (g₁ g₂ : ContMDiffRiemannianMetric I ∞ E (fun x : M ↦ TangentSp
 include h
 
 /-- Pointwise equal smooth Riemannian metrics have equal pointwise injectivity radius on their
-`WithMetric` copies. -/
+{name}`WithMetric` copies. -/
 theorem injectivityRadiusAt_congr [I.Boundaryless] [T2Space M] (p : M) :
     injectivityRadiusAt I (WithMetric g₁) (toWithMetric g₁ p) =
       injectivityRadiusAt I (WithMetric g₂) (toWithMetric g₂ p) := by
@@ -289,7 +295,7 @@ theorem injectivityRadiusAt_congr [I.Boundaryless] [T2Space M] (p : M) :
     ((riemannianIsometryOfInnerEq g₁ g₂ h).injectivityRadiusAt_apply (toWithMetric g₁ p)).symm
 
 /-- Pointwise equal smooth Riemannian metrics have equal global injectivity radius on their
-`WithMetric` copies. -/
+{name}`WithMetric` copies. -/
 theorem injectivityRadius_congr [I.Boundaryless] [T2Space M] :
     injectivityRadius I (WithMetric g₁) = injectivityRadius I (WithMetric g₂) :=
   (riemannianIsometryOfInnerEq g₁ g₂ h).injectivityRadius_eq.symm
@@ -301,8 +307,9 @@ section Rescale
 variable (g : ContMDiffRiemannianMetric I ∞ E (fun x : M ↦ TangentSpace I x))
   [I.Boundaryless] [T2Space M]
 
-/-- **Scaling of the pointwise injectivity radius (`WithMetric` form).** Multiplying a smooth
-Riemannian metric `g` by a positive constant `c` multiplies `inj(p)` by `ENNReal.ofReal √c`. -/
+/-- *Scaling of the pointwise injectivity radius ({name}`WithMetric` form).* Multiplying a smooth
+Riemannian metric {lean}`g` by a positive constant {lean}`c` multiplies $`\operatorname{inj}(p)` by
+{lean}`ENNReal.ofReal √c`. -/
 @[simp] theorem injectivityRadiusAt_rescale_const {c : ℝ} (hc : 0 < c) (p : M) :
     injectivityRadiusAt I (WithMetric (g.rescale (fun _ ↦ c) contMDiff_const fun _ ↦ hc))
         (toWithMetric _ p) =
@@ -319,8 +326,9 @@ Riemannian metric `g` by a positive constant `c` multiplies `inj(p)` by `ENNReal
     exact ((isNormalDomain_ball_rescale_const_iff g hc p (√c * s)).2
       (by rwa [mul_div_cancel_left₀ s hsqrt.ne'])).ofReal_le_injectivityRadiusAt
 
-/-- **Scaling of the global injectivity radius (`WithMetric` form).** Multiplying a smooth
-Riemannian metric `g` by a positive constant `c` multiplies `inj(M)` by `ENNReal.ofReal √c`. -/
+/-- *Scaling of the global injectivity radius ({name}`WithMetric` form).* Multiplying a smooth
+Riemannian metric {lean}`g` by a positive constant {lean}`c` multiplies $`\operatorname{inj}(M)` by
+{lean}`ENNReal.ofReal √c`. -/
 @[simp] theorem injectivityRadius_rescale_const {c : ℝ} (hc : 0 < c) :
     injectivityRadius I (WithMetric (g.rescale (fun _ ↦ c) contMDiff_const fun _ ↦ hc)) =
       ENNReal.ofReal √c * injectivityRadius I (WithMetric g) := by
@@ -342,8 +350,8 @@ variable
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
 
-/-- Pointwise injectivity radius in the `letI`-installed metric `g` equals that of
-`TauCeti.WithMetric g`. -/
+/-- Pointwise injectivity radius in the {tactic}`letI`-installed metric {lean}`g` equals that of
+{lean}`TauCeti.WithMetric g`. -/
 theorem injectivityRadiusAt_eq_withMetric
     (g : ContMDiffRiemannianMetric I ∞ E (fun x : M ↦ TangentSpace I x)) (p : M) :
     (letI : RiemannianBundle (fun x : M ↦ TangentSpace I x) := ⟨g.toRiemannianMetric⟩;
@@ -355,8 +363,8 @@ theorem injectivityRadiusAt_eq_withMetric
   let _ : IsContMDiffRiemannianBundle I ∞ E _ := Bundle.instIsContMDiffRiemannianBundle g
   (TauCeti.WithMetric.injectivityRadiusAt_toWithMetric g g.inner_riemannianBundle p).symm
 
-/-- Global injectivity radius in the `letI`-installed metric `g` equals that of
-`TauCeti.WithMetric g`. -/
+/-- Global injectivity radius in the {tactic}`letI`-installed metric {lean}`g` equals that of
+{lean}`TauCeti.WithMetric g`. -/
 theorem injectivityRadius_eq_withMetric
     (g : ContMDiffRiemannianMetric I ∞ E (fun x : M ↦ TangentSpace I x)) :
     (letI : RiemannianBundle (fun x : M ↦ TangentSpace I x) := ⟨g.toRiemannianMetric⟩;
@@ -368,7 +376,7 @@ theorem injectivityRadius_eq_withMetric
   let _ : IsContMDiffRiemannianBundle I ∞ E _ := Bundle.instIsContMDiffRiemannianBundle g
   (TauCeti.WithMetric.injectivityRadius_eq g g.inner_riemannianBundle).symm
 
-/-- **Scaling of the pointwise injectivity radius under constant rescaling (`letI` form).** -/
+/-- *Scaling of the pointwise injectivity radius under constant rescaling ({tactic}`letI` form).* -/
 theorem injectivityRadiusAt_rescale_const
     (g : ContMDiffRiemannianMetric I ∞ E (fun x : M ↦ TangentSpace I x))
     {c : ℝ} (hc : 0 < c) (p : M) :
@@ -385,7 +393,7 @@ theorem injectivityRadiusAt_rescale_const
   rw [injectivityRadiusAt_eq_withMetric _, injectivityRadiusAt_eq_withMetric g,
     TauCeti.WithMetric.injectivityRadiusAt_rescale_const g hc p]
 
-/-- **Scaling of the global injectivity radius under constant rescaling (`letI` form).** -/
+/-- *Scaling of the global injectivity radius under constant rescaling ({tactic}`letI` form).* -/
 theorem injectivityRadius_rescale_const
     (g : ContMDiffRiemannianMetric I ∞ E (fun x : M ↦ TangentSpace I x)) {c : ℝ} (hc : 0 < c) :
     (letI : RiemannianBundle (fun x : M ↦ TangentSpace I x) :=

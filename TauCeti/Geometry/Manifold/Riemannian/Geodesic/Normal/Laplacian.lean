@@ -11,18 +11,20 @@ import TauCeti.Analysis.InnerProductSpace.Laplacian.Basic
 import TauCeti.Analysis.Calculus.SecondDerivative
 import TauCeti.Analysis.Calculus.FDeriv.ContinuousLinearMap
 
+set_option doc.verso true
+
 /-!
 # Hessians and Laplacians in normal coordinates
 
 Composition with the Riemannian logarithm preserves the Hessian and Laplacian at the expansion
-center. The scalar differential identity is in `Normal.Basic`. The Hessian identity uses normal
-coordinate fields, whose Levi–Civita covariant derivatives vanish at the center. These identities
-transport Euclidean
-upper supports to intrinsic distance barriers.
+center. The scalar differential identity is in
+{module}`TauCeti.Geometry.Manifold.Riemannian.Geodesic.Normal.Basic`. The Hessian identity uses
+normal coordinate fields, whose Levi–Civita covariant derivatives vanish at the center. These
+identities transport Euclidean upper supports to intrinsic distance barriers.
 
 ## References
 
-* J. M. Lee, *Introduction to Riemannian Manifolds*, Chapters 3 and 5.
+* J. M. Lee, _Introduction to Riemannian Manifolds_, Chapters 3 and 5.
 * https://github.com/frenzymath/lean-eval-submissions
 * https://github.com/frenzymath/PoincareConjecture
 -/

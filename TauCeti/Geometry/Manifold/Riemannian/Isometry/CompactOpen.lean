@@ -13,52 +13,60 @@ import TauCeti.Geometry.Manifold.Riemannian.Basic
 import TauCeti.Geometry.Manifold.Riemannian.Geodesic.Normal.DistanceChart
 import TauCeti.Geometry.Manifold.Riemannian.Geodesic.Normal.Segment.Basic
 import TauCeti.Geometry.Manifold.Riemannian.Geodesic.Normal.Uniform
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Identification of the weak Whitney and compact-open topologies on Riemannian isometries
 
-On a compact smooth boundaryless Riemannian manifold `M`, the weak Whitney `C^∞` topology on smooth
-Riemannian isometries `TauCeti.RiemannianIsometry I J M N` agrees with the compact-open topology on
-metric equivalences `M ≃ᵢ N`, and `TauCeti.RiemannianIsometry I J M N` (in particular
-`TauCeti.Isom I M`) is compact in the weak Whitney topology when `M` is Hausdorff.
+On a compact smooth boundaryless Riemannian manifold $`M`, the weak Whitney $`C^{\infty}` topology
+on smooth Riemannian isometries {name}`TauCeti.RiemannianIsometry` for $`I`, $`J`, $`M`, $`N` agrees
+with the compact-open topology on metric equivalences $`M \simeq_{\mathrm{i}} N`, and
+{name}`TauCeti.RiemannianIsometry` for $`I`, $`J`, $`M`, $`N` (in particular {name}`TauCeti.Isom`
+for $`I`, $`M`) is compact in the weak Whitney topology when $`M` is Hausdorff.
 
-For a family of metric equivalences `e : M ≃ᵢ N`, expressing `e` locally via a squared-distance
-chart `Φ` on `N` as `Φ.symm (fun i ↦ (edist (e.symm (y i)) ·).toReal ^ 2)` writes the coordinate
-representative of `e` as a smooth function of the evaluation points `e.symm (y i)` and the source
+For a family of metric equivalences $`e : M \simeq_{\mathrm{i}} N`, expressing $`e` locally via a
+squared-distance chart $`\Phi` on $`N` as
+$`\Phi^{-1}\left(i \mapsto \operatorname{edist}(e^{-1}(y(i)), \cdot)^2\right)` writes the coordinate
+representative of $`e` as a smooth function of the evaluation points $`e^{-1}(y(i))` and the source
 chart coordinate. Since inversion and evaluation are continuous in the compact-open topology on
-`M ≃ᵢ N`, all chart iterated derivatives vary continuously with `e`
-(`IsometryEquiv.continuous_toContMDiffMap`). Combining this with continuity of the forgetful map and
-the van Dantzig–van der Waerden theorem (`IsometryEquiv.instCompactSpace`) yields the topological
-identifications and compactness.
+$`M \simeq_{\mathrm{i}} N`, all chart iterated derivatives vary continuously with $`e`
+({forward}`IsometryEquiv.continuous_toContMDiffMap`). Combining this with continuity of the
+forgetful map and the van Dantzig–van der Waerden theorem ({name}`IsometryEquiv.instCompactSpace`)
+yields the topological identifications and compactness.
 
 ## Main definitions
 
-* `TauCeti.RiemannianIsometry.isometryEquivHomeomorph`: the homeomorphism
-  `RiemannianIsometry I J M N ≃ₜ (M ≃ᵢ N)` between the weak Whitney topology and the compact-open
-  topology when `M` is compact.
-* `TauCeti.RiemannianIsometry.isometryEquivContinuousMulEquiv`: the topological group isomorphism
-  `Isom I M ≃ₜ* (M ≃ᵢ M)` when `M` is compact.
+* {forward}`TauCeti.RiemannianIsometry.isometryEquivHomeomorph`: the homeomorphism
+  ({name}`Homeomorph`) from {name}`TauCeti.RiemannianIsometry` for $`I`, $`J`, $`M`, $`N` to
+  $`M \simeq_{\mathrm{i}} N`, between the weak Whitney topology and the compact-open topology when
+  $`M` is compact.
+* {forward}`TauCeti.RiemannianIsometry.isometryEquivContinuousMulEquiv`: the topological group
+  isomorphism ({name}`ContinuousMulEquiv`) from {name}`TauCeti.Isom` for $`I`, $`M` to
+  $`M \simeq_{\mathrm{i}} M` when $`M` is compact.
 
 ## Main results
 
-* `TauCeti.RiemannianIsometry.continuous_toIsometryEquiv`: forgetting smoothness is continuous from
-  the weak Whitney `C^∞` topology to the compact-open topology.
-* `IsometryEquiv.continuous_toContMDiffMap`, `IsometryEquiv.continuous_toRiemannianIsometry`:
-  promoting metric equivalences is continuous from the compact-open topology into the weak Whitney
-  `C^∞` topology.
-* `TauCeti.RiemannianIsometry.compactSpace_weakWhitney`: `RiemannianIsometry I J M N` is compact
-  in the weak Whitney topology when `M` is compact and Hausdorff.
+* {forward}`TauCeti.RiemannianIsometry.continuous_toIsometryEquiv`: forgetting smoothness is
+  continuous from the weak Whitney $`C^{\infty}` topology to the compact-open topology.
+* {forward}`IsometryEquiv.continuous_toContMDiffMap`,
+  {forward}`IsometryEquiv.continuous_toRiemannianIsometry`: promoting metric equivalences is
+  continuous from the compact-open topology into the weak Whitney $`C^{\infty}` topology.
+* {forward}`TauCeti.RiemannianIsometry.compactSpace_weakWhitney`: {name}`TauCeti.RiemannianIsometry`
+  for $`I`, $`J`, $`M`, $`N` is compact in the weak Whitney topology when $`M` is compact and
+  Hausdorff.
 
 ## References
 
-* S. B. Myers and N. E. Steenrod, *The group of isometries of a Riemannian manifold*, Ann. of
+* S. B. Myers and N. E. Steenrod, _The group of isometries of a Riemannian manifold_, Ann. of
   Math. (2) 40 (1939), 400–416.
-* S. Kobayashi and K. Nomizu, *Foundations of Differential Geometry*, Vol. I, Interscience, 1963,
+* S. Kobayashi and K. Nomizu, _Foundations of Differential Geometry_, Vol. I, Interscience, 1963,
   Ch. IV, Theorem 3.10.
-* M. Taylor, *Measure Theory and Integration*, Graduate Studies in Mathematics 76, AMS, 2006,
-  Appendix E; and *Finsler structures and smoothness of isometries*, Proc. Amer. Math. Soc. 134
+* M. Taylor, _Measure Theory and Integration_, Graduate Studies in Mathematics 76, AMS, 2006,
+  Appendix E; and _Finsler structures and smoothness of isometries_, Proc. Amer. Math. Soc. 134
   (2006), no. 8, 2419–2423.
-* P. Petersen, *Riemannian Geometry*, 3rd ed., Springer GTM 171, 2016, §5.6.2.
+* P. Petersen, _Riemannian Geometry_, 3rd ed., Springer GTM 171, 2016, §5.6.2.
 -/
 
 public section
@@ -84,8 +92,8 @@ variable
   [RiemannianBundle (fun y : N ↦ TangentSpace J y)] [IsManifold J ∞ N]
   [IsRiemannianManifold J N]
 
-/-- Forgetting smoothness is continuous from the weak Whitney `C^∞` topology on
-`TauCeti.RiemannianIsometry I J M N` to the compact-open topology on `M ≃ᵢ N`. -/
+/-- Forgetting smoothness is continuous from the weak Whitney $`C^{\infty}` topology on
+{lean}`TauCeti.RiemannianIsometry I J M N` to the compact-open topology on {lean}`M ≃ᵢ N`. -/
 theorem TauCeti.RiemannianIsometry.continuous_toIsometryEquiv :
     Continuous (fun Φ : TauCeti.RiemannianIsometry I J M N ↦ (Φ : M ≃ᵢ N)) :=
   IsometryEquiv.continuous_iff.2 fun x ↦
@@ -109,8 +117,10 @@ variable
   [IsRiemannianManifold I M]
   {N : Type*} [TopologicalSpace N] [ChartedSpace H' N] [IsManifold J ∞ N]
 
-/-- Smoothness at `((z₀ : E), fun i ↦ extChartAt I (a₀ i) (a₀ i))` of the local squared-distance
-coordinate formula `q ↦ extChartAt J y (Φ.symm fun i ↦ (edist ...).toReal ^ 2)`. -/
+/-- Smoothness at {lean}`((z₀ : E), fun i ↦ extChartAt I (a₀ i) (a₀ i))` of the local
+squared-distance coordinate formula
+$`q \mapsto \operatorname{extChartAt}(J, y)\left(\Phi^{-1}\left(i \mapsto \operatorname{edist}(\ldots)^2\right)\right)`.
+-/
 private theorem contDiffAt_chart_edist_sq_param {x : M} {y : N}
     (z₀ : (extChartAt I x).target) {WMo : Set M} {r : ℝ} (hWMo : IsOpen WMo)
     (hWM_norm : ∀ q ∈ WMo, IsNormalDomain I M q (Metric.ball 0 r)) {d : ℕ}
@@ -168,8 +178,8 @@ section ChartEdistSqPullback
 
 open TauCeti
 
-/-- Pulling back a squared-distance map along a metric equivalence `e : M ≃ᵢ N` replaces the
-centres `yN i` by `e.symm (yN i)`. -/
+/-- Pulling back a squared-distance map along a metric equivalence {lean}`e : M ≃ᵢ N` replaces the
+centres $`\operatorname{yN}(i)` by $`e^{-1}(\operatorname{yN}(i))`. -/
 private theorem IsometryEquiv.edist_sq_symm_eq {M N ι : Type*}
     [PseudoEMetricSpace M] [PseudoEMetricSpace N] (e : M ≃ᵢ N) {yN : ι → N}
     {f : N → ι → ℝ} {s : Set N} (hf : ∀ q ∈ s, f q = fun i ↦ (edist (yN i) q).toReal ^ 2)
@@ -189,9 +199,10 @@ variable
   {M : Type*} [PseudoEMetricSpace M] [ChartedSpace H M]
   {N : Type*} [PseudoEMetricSpace N] [ChartedSpace H' N]
 
-/-- Near `(e₀, z₀)`, the pulled-back centre coordinates `ξ e i = extChartAt I (e₀.symm (yN i))
-(e.symm (yN i))` vary continuously at `e₀`, and the squared-distance pullback formula reproduces
-`extChartAt J y (e ((extChartAt I x).symm z))`. -/
+/-- Near $`(e_0, z_0)`, the pulled-back centre coordinates
+$`\xi(e, i) = \operatorname{extChartAt}(I, e_0^{-1}(\operatorname{yN}(i)))(e^{-1}(\operatorname{yN}(i)))`
+vary continuously at {lean}`e₀`, and the squared-distance pullback formula reproduces
+$`\operatorname{extChartAt}(J, y)(e(\operatorname{extChartAt}(I, x)^{-1}(z)))`. -/
 private theorem IsometryEquiv.eventually_chart_edist_sq_param (e₀ : M ≃ᵢ N) {x : M} {y : N}
     (z₀ : (extChartAt I x).target) {d : ℕ} {yN : Fin d → N}
     {Φ : PartialDiffeomorph J 𝓘(ℝ, Fin d → ℝ) N (Fin d → ℝ) ∞}
@@ -260,8 +271,10 @@ variable
   [IsContMDiffRiemannianBundle J ∞ F (fun y : N ↦ TangentSpace J y)]
   [IsRiemannianManifold J N]
 
-/-- Near `(e₀, z₀)`, the coordinate representative `extChartAt J y ∘ e ∘ (extChartAt I x).symm`
-equals `Fmap (·, ξ e)` for a `C^∞` map `Fmap` and a continuous parameter map `ξ`. -/
+/-- Near $`(e_0, z_0)`, the coordinate representative
+$`\operatorname{extChartAt}(J, y) \circ e \circ \operatorname{extChartAt}(I, x)^{-1}` equals
+$`\operatorname{Fmap}(\cdot, \xi(e))` for a $`C^{\infty}` map $`\operatorname{Fmap}` and a
+continuous parameter map $`\xi`. -/
 private theorem IsometryEquiv.exists_contDiffAt_chart_param (e₀ : M ≃ᵢ N) {x : M} {y : N}
     (z₀ : (extChartAt I x).target)
     (he₀z₀ : e₀ ((extChartAt I x).symm z₀) ∈ (extChartAt J y).source) :
@@ -304,9 +317,9 @@ private theorem IsometryEquiv.exists_contDiffAt_chart_param (e₀ : M ≃ᵢ N) 
       (hΦ_sub.trans inter_subset_right) hΦ_eq
   exact ⟨d, Fmap, ξ, hξ_cont, hF_smooth, hagree⟩
 
-/-- Promoting a metric equivalence `e : M ≃ᵢ N` between smooth boundaryless Riemannian manifolds
-to a smooth map `C^∞⟮I, M; J, N⟯` is continuous from the compact-open topology to the weak Whitney
-`C^∞` topology. -/
+/-- Promoting a metric equivalence $`e : M \simeq_{\mathrm{i}} N` between smooth boundaryless
+Riemannian manifolds to a smooth map {lean}`C^∞⟮I, M; J, N⟯` is continuous from the compact-open
+topology to the weak Whitney $`C^{\infty}` topology. -/
 theorem IsometryEquiv.continuous_toContMDiffMap :
     Continuous fun e : M ≃ᵢ N ↦ (e.toRiemannianIsometry I J).toDiffeomorph.toContMDiffMap := by
   refine continuous_iff_continuousAt.2 fun e₀ ↦ ?_
@@ -324,9 +337,9 @@ theorem IsometryEquiv.continuous_toContMDiffMap :
 
 variable [CompactSpace M]
 
-/-- Promoting a metric equivalence `M ≃ᵢ N` on a compact Riemannian manifold `M` to a smooth
-Riemannian isometry is continuous from the compact-open topology to the weak Whitney `C^∞`
-topology. -/
+/-- Promoting a metric equivalence {lean}`M ≃ᵢ N` on a compact Riemannian manifold {lean}`M` to a
+smooth Riemannian isometry is continuous from the compact-open topology to the weak Whitney
+$`C^{\infty}` topology. -/
 theorem IsometryEquiv.continuous_toRiemannianIsometry :
     Continuous (IsometryEquiv.toRiemannianIsometry I J :
       (M ≃ᵢ N) → RiemannianIsometry I J M N) :=
@@ -336,9 +349,9 @@ theorem IsometryEquiv.continuous_toRiemannianIsometry :
 namespace TauCeti.RiemannianIsometry
 
 variable (I J M N) in
-/-- **Homeomorphism between smooth Riemannian isometries and metric equivalences.** On a compact
-smooth boundaryless Riemannian manifold `M`, the weak Whitney `C^∞` topology on
-`RiemannianIsometry I J M N` agrees with the compact-open topology on `M ≃ᵢ N`. -/
+/-- *Homeomorphism between smooth Riemannian isometries and metric equivalences.* On a compact
+smooth boundaryless Riemannian manifold {lean}`M`, the weak Whitney $`C^{\infty}` topology on
+{lean}`RiemannianIsometry I J M N` agrees with the compact-open topology on {lean}`M ≃ᵢ N`. -/
 def isometryEquivHomeomorph : RiemannianIsometry I J M N ≃ₜ (M ≃ᵢ N) where
   toEquiv := isometryEquivEquiv I J M N
   continuous_toFun := continuous_toIsometryEquiv.congr fun Φ ↦
@@ -346,43 +359,44 @@ def isometryEquivHomeomorph : RiemannianIsometry I J M N ≃ₜ (M ≃ᵢ N) whe
   continuous_invFun := IsometryEquiv.continuous_toRiemannianIsometry.congr fun e ↦
     (isometryEquivEquiv_symm_apply e).symm
 
-/-- The underlying equivalence of `isometryEquivHomeomorph` is `isometryEquivEquiv`. -/
+/-- The underlying equivalence of {name}`isometryEquivHomeomorph` is {name}`isometryEquivEquiv`. -/
 @[simp]
 theorem toEquiv_isometryEquivHomeomorph :
     (isometryEquivHomeomorph I J M N).toEquiv = isometryEquivEquiv I J M N :=
   (rfl)
 
-/-- `isometryEquivHomeomorph` sends a smooth Riemannian isometry to its metric equivalence. -/
+/-- {name}`isometryEquivHomeomorph` sends a smooth Riemannian isometry to its metric equivalence. -/
 @[simp]
 theorem isometryEquivHomeomorph_apply (Φ : RiemannianIsometry I J M N) :
     isometryEquivHomeomorph I J M N Φ = (Φ : M ≃ᵢ N) :=
   isometryEquivEquiv_apply Φ
 
-/-- `isometryEquivHomeomorph.symm` promotes a metric equivalence via `toRiemannianIsometry`. -/
+/-- {lean}`(isometryEquivHomeomorph I J M N).symm` promotes a metric equivalence via
+{name (full := IsometryEquiv.toRiemannianIsometry)}`toRiemannianIsometry`. -/
 @[simp]
 theorem isometryEquivHomeomorph_symm_apply (e : M ≃ᵢ N) :
     (isometryEquivHomeomorph I J M N).symm e = e.toRiemannianIsometry I J :=
   isometryEquivEquiv_symm_apply e
 
 variable (I M) in
-/-- **Topological group isomorphism between `Isom I M` and `M ≃ᵢ M`.** On a compact smooth
-boundaryless Riemannian manifold `M`, the smooth isometry group `Isom I M` with the weak Whitney
-`C^∞` topology is isomorphic as a topological group to the metric isometry group `M ≃ᵢ M` with the
-compact-open topology. -/
+/-- *Topological group isomorphism between {lean}`Isom I M` and {lean}`M ≃ᵢ M`.* On a compact smooth
+boundaryless Riemannian manifold {lean}`M`, the smooth isometry group {lean}`Isom I M` with the weak
+Whitney $`C^{\infty}` topology is isomorphic as a topological group to the metric isometry group
+{lean}`M ≃ᵢ M` with the compact-open topology. -/
 def isometryEquivContinuousMulEquiv : Isom I M ≃ₜ* (M ≃ᵢ M) where
   toMulEquiv := isometryEquivMulEquiv I M
   continuous_toFun := (isometryEquivHomeomorph I I M M).continuous.congr fun Φ ↦ by simp
   continuous_invFun := (isometryEquivHomeomorph I I M M).continuous_symm.congr fun e ↦ by simp
 
-/-- The underlying multiplicative equivalence of `isometryEquivContinuousMulEquiv` is
-`isometryEquivMulEquiv`. -/
+/-- The underlying multiplicative equivalence of {name}`isometryEquivContinuousMulEquiv` is
+{name}`isometryEquivMulEquiv`. -/
 @[simp]
 theorem toMulEquiv_isometryEquivContinuousMulEquiv :
     (isometryEquivContinuousMulEquiv I M : Isom I M ≃* (M ≃ᵢ M)) = isometryEquivMulEquiv I M :=
   (rfl)
 
-/-- The underlying homeomorphism of `isometryEquivContinuousMulEquiv` is
-`isometryEquivHomeomorph`. -/
+/-- The underlying homeomorphism of {name}`isometryEquivContinuousMulEquiv` is
+{name}`isometryEquivHomeomorph`. -/
 @[simp]
 theorem toHomeomorph_isometryEquivContinuousMulEquiv :
     (isometryEquivContinuousMulEquiv I M).toHomeomorph = isometryEquivHomeomorph I I M M := by
@@ -390,15 +404,16 @@ theorem toHomeomorph_isometryEquivContinuousMulEquiv :
   simp
 
 -- See note [hom simp lemma priority]
-/-- `isometryEquivContinuousMulEquiv` sends an element of `Isom I M` to its metric equivalence. -/
+/-- {name}`isometryEquivContinuousMulEquiv` sends an element of {lean}`Isom I M` to its metric
+equivalence. -/
 @[simp low]
 theorem isometryEquivContinuousMulEquiv_apply (Φ : Isom I M) :
     isometryEquivContinuousMulEquiv I M Φ = (Φ : M ≃ᵢ M) :=
   isometryEquivMulEquiv_apply Φ
 
 -- See note [hom simp lemma priority]
-/-- `isometryEquivContinuousMulEquiv.symm` promotes a self-metric equivalence via
-`toRiemannianIsometry`. -/
+/-- {lean}`(isometryEquivContinuousMulEquiv I M).symm` promotes a self-metric equivalence via
+{name (full := IsometryEquiv.toRiemannianIsometry)}`toRiemannianIsometry`. -/
 @[simp low]
 theorem isometryEquivContinuousMulEquiv_symm_apply (e : M ≃ᵢ M) :
     (isometryEquivContinuousMulEquiv I M).symm e = e.toRiemannianIsometry I I :=
@@ -424,9 +439,9 @@ variable
   {N : Type*} [TopologicalSpace N] [ChartedSpace H' N]
   [RiemannianBundle (fun y : N ↦ TangentSpace J y)] [IsManifold J ∞ N]
 
-/-- **Compactness of the space of Riemannian isometries in the weak Whitney topology.** When `M` is
-a compact Hausdorff smooth boundaryless Riemannian manifold, `RiemannianIsometry I J M N` (and in
-particular `Isom I M`) is compact in the weak Whitney `C^∞` topology. -/
+/-- *Compactness of the space of Riemannian isometries in the weak Whitney topology.* When {lean}`M`
+is a compact Hausdorff smooth boundaryless Riemannian manifold, {lean}`RiemannianIsometry I J M N`
+(and in particular {lean}`Isom I M`) is compact in the weak Whitney $`C^{\infty}` topology. -/
 theorem TauCeti.RiemannianIsometry.compactSpace_weakWhitney :
     CompactSpace (RiemannianIsometry I J M N) := by
   cases isEmpty_or_nonempty (RiemannianIsometry I J M N) with

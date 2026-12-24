@@ -7,17 +7,19 @@ module
 
 public import TauCeti.Geometry.Manifold.Riemannian.SelfDual.Basic
 
+set_option doc.verso true
+
 /-!
 # The Hodge Laplacian on self-dual forms
 
 The Hodge Laplacian preserves self-dual middle-degree forms. On these forms it is twice
-the self-dual part of `d d*`. For a closed middle-degree form, applying `d*` to its self-dual
+the self-dual part of `d d*`. For a closed middle-degree form, applying $`d^*` to its self-dual
 part gives half its codifferential. These identities give the Hodge factorization of the
-normalized operator `(-d*, √2 d⁺)` on four-manifolds.
+normalized operator $`(-d^*, \sqrt{2} d^+)` on four-manifolds.
 
-The conventions for `d*` and the Hodge Laplacian are those of
-`TauCeti.Geometry.Manifold.Riemannian.Codifferential.Basic`, following Warner,
-*Foundations of Differentiable Manifolds and Lie Groups*, §6.1–6.2.
+The conventions for $`d^*` and the Hodge Laplacian are those of
+{module}`TauCeti.Geometry.Manifold.Riemannian.Codifferential.Basic`, following Warner,
+_Foundations of Differentiable Manifolds and Lie Groups_, §6.1–6.2.
 -/
 
 public section
@@ -53,7 +55,7 @@ theorem coe_selfDualHodgeLaplacian_apply {k : ℕ}
     (selfDualHodgeLaplacian o α : SmoothForm I M ℝ k) = hodgeLaplacian o rfl α :=
   (rfl)
 
-/-- On a closed middle-degree form, `d*` of its self-dual part is half its codifferential.
+/-- On a closed middle-degree form, $`d^*` of its self-dual part is half its codifferential.
 Here closed means `dα = 0`; no compactness assumption on the manifold is needed. -/
 theorem codifferential_selfDualPart_of_mextDeriv_eq_zero {k : ℕ}
     (o : Manifold.Orientation I M (Fin ((k + 1) + (k + 1))))

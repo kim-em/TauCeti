@@ -9,6 +9,8 @@ public import TauCeti.Geometry.Manifold.Riemannian.Isometry.Group
 public import TauCeti.Geometry.Diffeomorphism.Inversion
 public import TauCeti.Geometry.Diffeomorphism.Evaluation
 
+set_option doc.verso true
+
 /-!
 # The Whitney topology on Riemannian isometries
 
@@ -16,15 +18,15 @@ Riemannian isometries between compact smooth manifolds inherit the weak Whitney 
 from their underlying diffeomorphisms. On compact Hausdorff manifolds with locally compact
 model space this makes the full isometry group a Hausdorff topological group. The forgetful
 map is an embedding, and evaluation is jointly continuous when the model is locally compact.
-Open the scope `TauCeti.RiemannianIsometryWeakWhitney` to use the topology.
+Run {syntax command}`open scoped TauCeti.RiemannianIsometryWeakWhitney` to use the topology.
 
 This is the topology used when identifying the full isometry group of a compact geometric
 model with a classical group.
 
 ## References
 
-* M. Hirsch, *Differential Topology*, Springer GTM 33, Chapter 2 (Whitney topologies).
-* J. M. Lee, *Introduction to Riemannian Manifolds*, second edition, Chapter 2 (isometries).
+* M. Hirsch, _Differential Topology_, Springer GTM 33, Chapter 2 (Whitney topologies).
+* J. M. Lee, _Introduction to Riemannian Manifolds_, second edition, Chapter 2 (isometries).
 -/
 
 public section

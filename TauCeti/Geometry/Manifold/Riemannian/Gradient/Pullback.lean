@@ -9,6 +9,8 @@ public import TauCeti.Geometry.Manifold.Riemannian.Gradient.Basic
 public import Mathlib.MeasureTheory.Integral.Bochner.Basic
 import Mathlib.MeasureTheory.Function.LocallyIntegrable
 
+set_option doc.verso true
+
 /-!
 # Gradient bounds for pullbacks
 

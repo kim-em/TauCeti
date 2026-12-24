@@ -9,28 +9,32 @@ public import TauCeti.Geometry.Manifold.Riemannian.Geodesic.Flow.Basic
 public import TauCeti.Geometry.Manifold.Riemannian.Jacobi.Variation
 import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.AlongCurve.Surface
 
+set_option doc.verso true
+
 /-!
 # Jacobi fields from the geodesic flow
 
-A smooth curve `σ` in the tangent bundle specifies varying initial positions and velocities.
-The family `F(q,t) = maximalGeodesic (σ q).proj (σ q).2 t` is a geodesic variation on a common
-neighbourhood of every compact subset of the central geodesic's maximal interval. Its variation
-field is Jacobi on that entire maximal interval. At time zero its value is the velocity of the
-initial-position curve and its covariant derivative is the covariant derivative of the
-initial-velocity section along that curve.
+A smooth curve $`\sigma` in the tangent bundle specifies varying initial positions and velocities.
+The family
+$`F(q,t) = \operatorname{maximalGeodesic}(\operatorname{proj}(\sigma(q)), \sigma(q)_2, t)` is a
+geodesic variation on a common neighbourhood of every compact subset of the central geodesic's
+maximal interval. Its variation field is Jacobi on that entire maximal interval. At time zero its
+value is the velocity of the initial-position curve and its covariant derivative is the covariant
+derivative of the initial-velocity section along that curve.
 
 These results allow the base point to vary, unlike radial exponential variations. They provide
 the initial-data calculation needed to construct Jacobi fields from geodesic variations, without
 requiring completeness of the metric or an all-time geodesic flow. The family is the actual
 maximal geodesic flow, and no assertion is made outside its natural domain.
 
-The construction uses `contMDiffOn_maximalGeodesic` and
-`isJacobiFieldOn_variationField`; the initial derivative follows from the torsion-free symmetry
-of the mixed covariant derivatives.
+The construction uses
+{name (full := TauCeti.Manifold.contMDiffOn_maximalGeodesic)}`contMDiffOn_maximalGeodesic` and
+{name (full := TauCeti.Manifold.isJacobiFieldOn_variationField)}`isJacobiFieldOn_variationField`;
+the initial derivative follows from the torsion-free symmetry of the mixed covariant derivatives.
 
 ## References
 
-* J. M. Lee, *Introduction to Riemannian Manifolds*, second edition, Chapter 10
+* J. M. Lee, _Introduction to Riemannian Manifolds_, second edition, Chapter 10
   (Jacobi fields and geodesic variations).
 -/
 

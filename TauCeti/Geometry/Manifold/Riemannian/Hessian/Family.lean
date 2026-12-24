@@ -12,16 +12,19 @@ import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.LeviCivita.Non
 import TauCeti.Geometry.Manifold.VectorBundle.Bilinear.Section
 import TauCeti.Geometry.Manifold.VectorBundle.LocalFrame
 
+set_option doc.verso true
+
 /-!
 # Joint Hessian continuity for metric families
 
-For native smooth Riemannian metrics whose pairings are jointly `C¹` on `univ ×ˢ U`,
-the Hessian of a locally `C²` scalar paired with locally `C¹` fields is jointly continuous
-on that domain. The proof uses local regularity of the family Levi–Civita connection.
+For native smooth Riemannian metrics whose pairings are jointly $`C^1` on
+$`\operatorname{univ} \times U`, the Hessian of a locally $`C^2` scalar paired with locally $`C^1`
+fields is jointly continuous on that domain. The proof uses local regularity of the family
+Levi–Civita connection.
 
 ## References
 
-* J. M. Lee, *Introduction to Riemannian Manifolds*, Chapter 5.
+* J. M. Lee, _Introduction to Riemannian Manifolds_, Chapter 5.
 * https://github.com/frenzymath/lean-eval-submissions
 * https://github.com/frenzymath/PoincareConjecture
 -/
@@ -46,7 +49,7 @@ private def frozenConnection (p : P) : CovariantDerivative I E (TangentSpace I :
   leviCivitaConnection I M
 
 /-- Local first-order metric regularity and second-order scalar regularity give continuous
-Hessians paired with locally `C¹` tangent fields. -/
+Hessians paired with locally $`C^1` tangent fields. -/
 theorem contMDiffOn_hessian_family
     {U : Set M}
     (hg : ContMDiffOn (IP.prod I) (I.prod 𝓘(ℝ, E →L[ℝ] E →L[ℝ] ℝ)) 1

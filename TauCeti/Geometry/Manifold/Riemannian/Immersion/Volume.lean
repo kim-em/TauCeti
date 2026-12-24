@@ -13,46 +13,51 @@ public import TauCeti.Geometry.Manifold.Riemannian.VolumeForm.Measure
 public import TauCeti.Geometry.Manifold.Riemannian.WithMetric.Basic
 import TauCeti.Geometry.Manifold.DifferentialForm.Integration.ChangeOfVariables
 import TauCeti.Geometry.Manifold.Orientation.Pullback
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Volume of a Riemannian immersion
 
-The **immersion volume** `TauCeti.immersionVolume` of an oriented `C¹` immersion `f : N → M`
-in a `C^n` metric `g` is the top-form integral of the volume form of `f^* g`.
-On a compact source `N`, it equals the total Riemannian volume of `N` with the pullback at
-any common order of regularity supported by the ambient metric and the differential of `f`
-(`TauCeti.immersionVolume_eq_riemannianTotalVolume_ofLE`). On a noncompact source it evaluates to
-`0` by `TauCeti.integralTopForm`'s compact-support convention
-(`TauCeti.immersionVolume_eq_zero_of_not_compactSpace`), even when `f^* g` has finite Riemannian
-volume. In all cases it is independent of the choice of orientation on `N`
-(`TauCeti.immersionVolume_congr_orientation`) and of the smoothness and injectivity witnesses of
-equal maps (`TauCeti.immersionVolume_congr`).
+The *immersion volume* {forward}`TauCeti.immersionVolume` of an oriented $`C^1` immersion
+$`f : N \to M` in a $`C^n` metric $`g` is the top-form integral of the volume form of $`f^* g`. On a
+compact source $`N`, it equals the total Riemannian volume of $`N` with the pullback at any common
+order of regularity supported by the ambient metric and the differential of $`f`
+({forward}`TauCeti.immersionVolume_eq_riemannianTotalVolume_ofLE`). On a noncompact source it
+evaluates to $`0` by {name}`TauCeti.integralTopForm`'s compact-support convention
+({forward}`TauCeti.immersionVolume_eq_zero_of_not_compactSpace`), even when $`f^* g` has finite
+Riemannian volume. In all cases it is independent of the choice of orientation on $`N`
+({forward}`TauCeti.immersionVolume_congr_orientation`) and of the smoothness and injectivity
+witnesses of equal maps ({forward}`TauCeti.immersionVolume_congr`).
 
 ## Main definitions
 
-* `TauCeti.immersionVolume`: the top-form integral over `N` of the Riemannian volume form of the
-  pulled-back Riemannian metric `f^* g`.
+* {forward}`TauCeti.immersionVolume`: the top-form integral over $`N` of the Riemannian volume form
+  of the pulled-back Riemannian metric $`f^* g`.
 
 ## Main results
 
-* `TauCeti.immersionVolume_eq_riemannianTotalVolume` and
-  `TauCeti.immersionVolume_eq_riemannianTotalVolume_ofLE` identify the compact immersion volume
-  with the total Riemannian volume of the pullback metric.
-* `TauCeti.immersionVolume_def` and `TauCeti.immersionVolume_eq_integralTopForm_pullback` give the
-  bare and smooth pullback formulas.
-* `TauCeti.immersionVolume_ofLE` identifies volumes when lowering the metric order.
-* `TauCeti.immersionVolume_eq_zero_of_not_compactSpace`: the integral returns zero on
+* {forward}`TauCeti.immersionVolume_eq_riemannianTotalVolume` and
+  {forward}`TauCeti.immersionVolume_eq_riemannianTotalVolume_ofLE` identify the compact immersion
+  volume with the total Riemannian volume of the pullback metric.
+* {forward}`TauCeti.immersionVolume_def` and
+  {forward}`TauCeti.immersionVolume_eq_integralTopForm_pullback` give the bare and smooth pullback
+  formulas.
+* {forward}`TauCeti.immersionVolume_ofLE` identifies volumes when lowering the metric order.
+* {forward}`TauCeti.immersionVolume_eq_zero_of_not_compactSpace`: the integral returns zero on
   noncompact sources.
-* `TauCeti.immersionVolume_congr_orientation`, `TauCeti.immersionVolume_congr`,
-  `TauCeti.immersionVolume_neg`, `TauCeti.immersionVolume_nonneg`, and
-  `TauCeti.immersionVolume_pos`: orientation independence, congruence under map equality,
+* {forward}`TauCeti.immersionVolume_congr_orientation`, {forward}`TauCeti.immersionVolume_congr`,
+  {forward}`TauCeti.immersionVolume_neg`, {forward}`TauCeti.immersionVolume_nonneg`, and
+  {forward}`TauCeti.immersionVolume_pos`: orientation independence, congruence under map equality,
   nonnegativity, and positivity on nonempty compact sources.
-* `TauCeti.immersionVolume_comp_diffeomorph`: invariance of `immersionVolume` under arbitrary
-  diffeomorphisms of the source.
+* {forward}`TauCeti.immersionVolume_comp_diffeomorph`: invariance of
+  {forward (full := TauCeti.immersionVolume)}`immersionVolume` under arbitrary diffeomorphisms of
+  the source.
 
 ## References
 
-* J. M. Lee, *Introduction to Riemannian Manifolds*, 2nd ed., Springer GTM 176 (2018), Chapter 2
+* J. M. Lee, _Introduction to Riemannian Manifolds_, 2nd ed., Springer GTM 176 (2018), Chapter 2
   (Riemannian submanifolds and immersions, pullback metrics, and induced volume forms).
 -/
 
@@ -74,14 +79,15 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace H'] {I' : ModelWithCorners ℝ E' H'} [TopologicalSpace N] [ChartedSpace H' N]
   [IsManifold I' 1 N] {n : ℕ∞ω}
 
-/-- The volume of a `C¹` immersion `f : N → M` of an oriented `k`-manifold is the top-form
-integral over `N`, against its orientation `o`, of the volume form of the pulled-back metric
-`f^* g`. The ambient metric and map may have different orders of differentiability. On compact
-`N` this equals the total Riemannian volume of the pullback formed at any order `r ≤ n`
-for which the map is `C^(r+1)` (`immersionVolume_eq_riemannianTotalVolume_ofLE`).
-On noncompact `N` it returns `0` via
-`integralTopForm`'s compact-support convention (`immersionVolume_eq_zero_of_not_compactSpace`). It
-does not depend on the orientation chosen (`immersionVolume_congr_orientation`). -/
+/-- The volume of a $`C^1` immersion $`f : N \to M` of an oriented {lean}`k`-manifold is the
+top-form integral over {lean}`N`, against its orientation {lean}`o`, of the volume form of the
+pulled-back metric $`f^* g`. The ambient metric and map may have different orders of
+differentiability. On compact {lean}`N` this equals the total Riemannian volume of the pullback
+formed at any order $`r \le n` for which the map is $`C^{r+1}`
+({forward}`immersionVolume_eq_riemannianTotalVolume_ofLE`). On noncompact {lean}`N` it returns $`0`
+via {name}`integralTopForm`'s compact-support convention
+({forward}`immersionVolume_eq_zero_of_not_compactSpace`). It does not depend on the orientation
+chosen ({forward}`immersionVolume_congr_orientation`). -/
 def immersionVolume {k : ℕ}
     (g : ContMDiffRiemannianMetric I n E (fun x : M ↦ TangentSpace I x))
     (f : N → M) (_hf : ContMDiff I' I 1 f)
@@ -127,8 +133,9 @@ theorem immersionVolume_ofLE {k : ℕ} {m : ℕ∞ω}
   rw [immersionVolume_def, immersionVolume_def,
     ContMDiffRiemannianMetric.toRiemannianMetric_ofLE]
 
-/-- On a noncompact source `N`, `immersionVolume` evaluates to `0` via `integralTopForm`'s
-compact-support fallback, because `riemannianVolumeForm` has support `Set.univ`. -/
+/-- On a noncompact source {lean}`N`, {name}`immersionVolume` evaluates to $`0` via
+{name}`integralTopForm`'s compact-support fallback, because {name}`riemannianVolumeForm` has support
+{name}`Set.univ`. -/
 theorem immersionVolume_eq_zero_of_not_compactSpace {k : ℕ} (hnc : ¬CompactSpace N)
     (g : ContMDiffRiemannianMetric I n E (fun x : M ↦ TangentSpace I x))
     (f : N → M) (hf : ContMDiff I' I 1 f)
@@ -140,9 +147,9 @@ theorem immersionVolume_eq_zero_of_not_compactSpace {k : ℕ} (hnc : ¬CompactSp
   rw [immersionVolume_def]
   exact integralTopForm_riemannianVolumeForm_eq_zero_of_not_compactSpace o hnc
 
-/-- On a compact source `N`, `immersionVolume` equals the total Riemannian volume of `N` equipped
-with the pulled-back metric `f^* g` (`WithMetric (g.pullback f hfs hinj)`), in every degree
-`k : ℕ`. -/
+/-- On a compact source {lean}`N`, {name}`immersionVolume` equals the total Riemannian volume of
+{lean}`N` equipped with the pulled-back metric $`f^* g`
+({lean}`WithMetric (g.pullback f hfs hinj)`), in every degree $`k : \mathbb{N}`. -/
 theorem immersionVolume_eq_riemannianTotalVolume [CompactSpace N] {k : ℕ}
     (g : ContMDiffRiemannianMetric I n E (fun x : M ↦ TangentSpace I x))
     (f : N → M) (hf : ContMDiff I' I 1 f) (hfs : ContMDiff I' I (n + 1) f)
@@ -179,8 +186,8 @@ theorem immersionVolume_eq_riemannianTotalVolume_ofLE [CompactSpace N] {k : ℕ}
       riemannianTotalVolume I' (WithMetric ((g.ofLE hg).pullback f hfs hinj)) := by
   rw [← immersionVolume_eq_riemannianTotalVolume (g.ofLE hg) f hf hfs hinj o, immersionVolume_ofLE]
 
-/-- `immersionVolume` is independent of the orientation chosen on `N` (even across disconnected
-components). -/
+/-- {name}`immersionVolume` is independent of the orientation chosen on {lean}`N` (even across
+disconnected components). -/
 theorem immersionVolume_congr_orientation {k : ℕ}
     (g : ContMDiffRiemannianMetric I n E (fun x : M ↦ TangentSpace I x))
     (f : N → M) (hf : ContMDiff I' I 1 f)
@@ -196,7 +203,7 @@ theorem immersionVolume_congr_orientation {k : ℕ}
   rw [immersionVolume_def, immersionVolume_def]
   exact integralTopForm_riemannianVolumeForm_congr o₁ o₂
 
-/-- Equal immersions have the same `immersionVolume`, regardless of the smoothness proofs,
+/-- Equal immersions have the same {name}`immersionVolume`, regardless of the smoothness proofs,
 injectivity proofs, or source orientations supplied. -/
 theorem immersionVolume_congr {k : ℕ}
     {g : ContMDiffRiemannianMetric I n E (fun x : M ↦ TangentSpace I x)}
@@ -208,7 +215,7 @@ theorem immersionVolume_congr {k : ℕ}
   subst h
   exact immersionVolume_congr_orientation g f₁ hf₁ hinj₁ o₁ o₂
 
-/-- Reversing the orientation of the source does not change `immersionVolume`. -/
+/-- Reversing the orientation of the source does not change {name}`immersionVolume`. -/
 @[simp]
 theorem immersionVolume_neg {k : ℕ}
     (g : ContMDiffRiemannianMetric I n E (fun x : M ↦ TangentSpace I x))
@@ -252,8 +259,8 @@ variable {E'' H'' N' : Type*} [NormedAddCommGroup E''] [NormedSpace ℝ E'']
   [FiniteDimensional ℝ E''] [TopologicalSpace H''] {I'' : ModelWithCorners ℝ E'' H''}
   [TopologicalSpace N'] [ChartedSpace H'' N'] [IsManifold I'' 1 N']
 
-/-- Precomposing an immersion with a `C^1` diffeomorphism preserves `immersionVolume` (regardless of
-whether the diffeomorphism preserves or reverses orientations). -/
+/-- Precomposing an immersion with a $`C^1` diffeomorphism preserves {name}`immersionVolume`
+(regardless of whether the diffeomorphism preserves or reverses orientations). -/
 theorem immersionVolume_comp_diffeomorph {k : ℕ}
     (g : ContMDiffRiemannianMetric I n E (fun x : M ↦ TangentSpace I x))
     (f : N → M) (hf : ContMDiff I' I 1 f) (hinj : ∀ x, Function.Injective (mfderiv I' I f x))

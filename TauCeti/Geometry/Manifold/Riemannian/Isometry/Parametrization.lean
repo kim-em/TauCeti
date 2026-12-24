@@ -10,6 +10,8 @@ public import TauCeti.Geometry.Manifold.Riemannian.Isometry.Pullback
 import TauCeti.Geometry.Manifold.ContMDiffMap.Extension
 import TauCeti.Geometry.Manifold.Riemannian.Isometry.Restriction
 
+set_option doc.verso true
+
 /-!
 # Local Riemannian parametrizations by the model space
 
@@ -18,7 +20,7 @@ neighbourhood diffeomorphic to the model space. Pulling the metric back along th
 parametrization makes it a local Riemannian isometry. The model space carries the pulled-back
 metric, which need not be its constant Euclidean metric. Model-space smoothness of a scalar
 function transfers back to interior points through these local isometries. On a Hausdorff
-manifold, this parametrization also transports vector-valued `C^n` germs to global `C^n` maps.
+manifold, this parametrization also transports vector-valued $`C^n` germs to global $`C^n` maps.
 -/
 
 public section
@@ -70,8 +72,8 @@ theorem exists_localRiemannianIsometry_parametrization {x : M} (hx : I.IsInterio
     rfl
   exact hgM ▸ gM.isLocalRiemannianIsometry_pullback_of_isInvertible hfs hinv
 
-/-- If `C^n` regularity of a scalar function `u` gives smoothness along every smooth model
-metric and local Riemannian isometry, then `u` is smooth at each interior point of its open
+/-- If $`C^n` regularity of a scalar function {lean}`u` gives smoothness along every smooth model
+metric and local Riemannian isometry, then {lean}`u` is smooth at each interior point of its open
 domain. -/
 theorem contMDiffAt_of_contDiffOn_localRiemannianIsometry {U : Set M} (hU : IsOpen U)
     {u : M → ℝ} {x : M} (hx : x ∈ U) (hxi : I.IsInteriorPoint x) {n : ℕ∞}
@@ -99,8 +101,8 @@ theorem contMDiffAt_of_contDiffOn_localRiemannianIsometry {U : Set M} (hU : IsOp
   exact contMDiffAt_subtype_iff.mp hsmooth
 
 /-- An interior point has an open model-space parametrization which is a local Riemannian
-isometry for a smooth pulled-back metric and transports each vector-valued `C^n` germ to
-a global `C^n` map on the manifold. -/
+isometry for a smooth pulled-back metric and transports each vector-valued $`C^n` germ to
+a global $`C^n` map on the manifold. -/
 theorem exists_pullback_parametrization_of_isInteriorPoint [T2Space M]
     (F : Type*) [NormedAddCommGroup F] [NormedSpace ℝ F] {x₀ : M}
     (hx₀ : I.IsInteriorPoint x₀) :

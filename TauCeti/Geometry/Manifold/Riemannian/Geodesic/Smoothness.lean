@@ -9,6 +9,9 @@ public import TauCeti.Geometry.Manifold.Riemannian.Geodesic.Spray
 public import TauCeti.Geometry.Manifold.IntegralCurve.Regularity
 public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.LeviCivita.Regularity
 import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.AlongCurve.Bootstrap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smoothness of the geodesic spray and of geodesics
@@ -16,46 +19,47 @@ import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.AlongCurve.Boo
 The geodesic spray of a smooth Riemannian manifold is a smooth vector field on its tangent
 bundle. In tangent-bundle coordinates it is
 
-`(x, v) ↦ (v, -Γₓ(v, v))`,
+$`(x, v) \mapsto (v, -\Gamma_x(v, v))`,
 
 so this follows from smoothness of the Christoffel map of the Levi-Civita connection. This is the
 regularity input needed to apply existence and uniqueness theorems for integral curves to the
 geodesic equation.
 
-A geodesic `TauCeti.Manifold.IsGeodesicCurveOn` is only required to be `C²`. Vanishing covariant
-acceleration bootstraps its velocity lift via
-`CovariantDerivative.contMDiffOn_succ_of_alongCurveWithin` without requiring the manifold to be
-boundaryless, and the curve gains one derivative over its velocity lift. Thus a geodesic of a
-`C^(n + 1)` metric on a `C^(n + 2)` manifold is `C^(n + 2)`, and a geodesic of a smooth metric is
+A geodesic {name}`TauCeti.Manifold.IsGeodesicCurveOn` is only required to be $`C^2`. Vanishing
+covariant acceleration bootstraps its velocity lift via
+{name}`CovariantDerivative.contMDiffOn_succ_of_alongCurveWithin` without requiring the manifold to
+be boundaryless, and the curve gains one derivative over its velocity lift. Thus a geodesic of a
+$`C^{n + 1}` metric on a $`C^{n + 2}` manifold is $`C^{n + 2}`, and a geodesic of a smooth metric is
 smooth. These hold on any parameter set with unique derivatives, including a nondegenerate closed
 interval up to its endpoints, so no extension of the geodesic beyond its interval is needed.
 
 ## Main result
 
-* `TauCeti.Manifold.contMDiff_geodesicSpray`: the geodesic spray is `C^n` when the manifold is
-  `C^(n + 2)` and its Riemannian metric is `C^(n + 1)`, with
-  `TauCeti.Manifold.contMDiff_one_geodesicSpray` the `C^1` case consumed by the integral-curve
-  API and `TauCeti.Manifold.contMDiff_infty_geodesicSpray` the smooth case used for geodesic flows.
-* `TauCeti.Manifold.isGeodesicCurveOn_proj_of_isMIntegralCurveOn`: every spray integral curve
-  on a set with unique derivatives projects to a geodesic.
-* `IsMIntegralCurveOn.isGeodesicCurveOnFrom_proj`: its initial data are encoded by its value
-  at zero, including for nondegenerate closed parameter intervals.
-* `TauCeti.Manifold.IsGeodesicCurveOn.contMDiffOn_of_le`: a geodesic of a `C^(n + 1)` metric on a
-  `C^(n + 2)` manifold is `C^(n + 2)` on its parameter set, with
-  `TauCeti.Manifold.IsGeodesicCurveOn.contMDiffOn_curveVelocityLiftWithin_of_le` the
-  `C^(n + 1)` regularity of its velocity lift.
-* `TauCeti.Manifold.IsGeodesicCurveOn.contMDiffOn_infty`: **geodesics of a smooth metric are
-  smooth**, with the pointwise form `TauCeti.Manifold.IsGeodesicCurveOn.contMDiffAt_infty` at
-  interior parameters, the all-time form `TauCeti.Manifold.IsGeodesicCurve.contMDiff_infty` and
-  the velocity-lift form
-  `TauCeti.Manifold.IsGeodesicCurveOn.contMDiffOn_curveVelocityLiftWithin_infty`.
-* `TauCeti.Manifold.IsGeodesicCurve.contMDiffAt_curveVelocity_and_alongCurve_eq_zero`: an all-time
-  geodesic's velocity lift is smooth and its acceleration vanishes.
+* {forward}`TauCeti.Manifold.contMDiff_geodesicSpray`: the geodesic spray is $`C^n` when the
+  manifold is $`C^{n + 2}` and its Riemannian metric is $`C^{n + 1}`, with
+  {forward}`TauCeti.Manifold.contMDiff_one_geodesicSpray` the $`C^1` case consumed by the
+  integral-curve API and {forward}`TauCeti.Manifold.contMDiff_infty_geodesicSpray` the smooth case
+  used for geodesic flows.
+* {forward}`TauCeti.Manifold.isGeodesicCurveOn_proj_of_isMIntegralCurveOn`: every spray integral
+  curve on a set with unique derivatives projects to a geodesic.
+* {forward}`IsMIntegralCurveOn.isGeodesicCurveOnFrom_proj`: its initial data are encoded by its
+  value at zero, including for nondegenerate closed parameter intervals.
+* {forward}`TauCeti.Manifold.IsGeodesicCurveOn.contMDiffOn_of_le`: a geodesic of a $`C^{n + 1}`
+  metric on a $`C^{n + 2}` manifold is $`C^{n + 2}` on its parameter set, with
+  {forward}`TauCeti.Manifold.IsGeodesicCurveOn.contMDiffOn_curveVelocityLiftWithin_of_le` the
+  $`C^{n + 1}` regularity of its velocity lift.
+* {forward}`TauCeti.Manifold.IsGeodesicCurveOn.contMDiffOn_infty`: *geodesics of a smooth metric are
+  smooth*, with the pointwise form {forward}`TauCeti.Manifold.IsGeodesicCurveOn.contMDiffAt_infty`
+  at interior parameters, the all-time form
+  {forward}`TauCeti.Manifold.IsGeodesicCurve.contMDiff_infty` and the velocity-lift form
+  {forward}`TauCeti.Manifold.IsGeodesicCurveOn.contMDiffOn_curveVelocityLiftWithin_infty`.
+* {forward}`TauCeti.Manifold.IsGeodesicCurve.contMDiffAt_curveVelocity_and_alongCurve_eq_zero`: an
+  all-time geodesic's velocity lift is smooth and its acceleration vanishes.
 
 ## References
 
-* M. P. do Carmo, *Riemannian Geometry*, Birkhäuser, 1992, Ch. 3, §2.
-* J. M. Lee, *Introduction to Riemannian Manifolds*, GTM 176, 2018, Ch. 4.
+* M. P. do Carmo, _Riemannian Geometry_, Birkhäuser, 1992, Ch. 3, §2.
+* J. M. Lee, _Introduction to Riemannian Manifolds_, GTM 176, 2018, Ch. 4.
 -/
 
 public section
@@ -73,9 +77,10 @@ variable
 
 namespace TauCeti.Manifold
 
-/-- In the trivialization of the iterated tangent bundle centred at `z₀`, the geodesic spray has
-the Christoffel-coordinate formula associated to the tangent trivialization centred at `z₀.proj`.
-This isolates the coordinate identification between the two tangent-space wrappers. -/
+/-- In the trivialization of the iterated tangent bundle centred at {lean}`z₀`, the geodesic spray
+has the Christoffel-coordinate formula associated to the tangent trivialization centred at
+{lean}`z₀.proj`. This isolates the coordinate identification between the two tangent-space wrappers.
+-/
 private theorem trivializationAt_geodesicSpray_coord [IsManifold I 2 M]
     [IsContMDiffRiemannianBundle I 1 E (fun x : M ↦ TangentSpace I x)]
     (z₀ z : TangentBundle I M) (hz : z.proj ∈ (chartAt H z₀.proj).source) :
@@ -100,8 +105,8 @@ private theorem trivializationAt_geodesicSpray_coord [IsManifold I 2 M]
     TangentBundle.continuousLinearMapAt_trivializationAt_eq_core hzT]
   exact tangentCoordChange_geodesicSpray (I := I) (M := M) hbase z.snd
 
-/-- In the trivialisation of the tangent bundle at `z₀`, the geodesic spray is
-`(x, v) ↦ (v, -Γₓ(v, v))`, which is `C^n` on the source of the trivialisation. -/
+/-- In the trivialisation of the tangent bundle at {lean}`z₀`, the geodesic spray is
+$`(x, v) \mapsto (v, -\Gamma_x(v, v))`, which is $`C^n` on the source of the trivialisation. -/
 private theorem contMDiffOn_geodesicSpray_coord [IsManifold I 2 M] [IsManifold I m M]
     [IsContMDiffRiemannianBundle I 1 E (fun x : M ↦ TangentSpace I x)]
     [IsContMDiffRiemannianBundle I k E (fun x : M ↦ TangentSpace I x)]
@@ -140,8 +145,8 @@ private theorem contMDiffOn_geodesicSpray_coord [IsManifold I 2 M] [IsManifold I
   exact (contMDiffOn_prod_module_iff _).2
     ⟨hv, ((hΓ'.clm_apply hv).clm_apply hv).neg⟩
 
-/-- **The geodesic spray is a `C^n` vector field on the tangent bundle.** A `C^(n + 1)` metric
-and `C^(n + 2)` manifold structure suffice. In particular, the spray of a smooth Riemannian
+/-- *The geodesic spray is a $`C^n` vector field on the tangent bundle.* A $`C^{n + 1}` metric
+and $`C^{n + 2}` manifold structure suffice. In particular, the spray of a smooth Riemannian
 manifold is smooth. -/
 theorem contMDiff_geodesicSpray [IsManifold I 2 M] [IsManifold I m M]
     [IsContMDiffRiemannianBundle I 1 E (fun x : M ↦ TangentSpace I x)]
@@ -181,8 +186,8 @@ theorem contMDiff_geodesicSpray [IsManifold I 2 M] [IsManifold I m M]
       simpa only [e, TangentBundle.trivializationAt_source, mem_preimage] using hz
     exact trivializationAt_geodesicSpray_coord z₀ z hzbase
 
-/-- **The geodesic spray is a `C^1` vector field** on the tangent bundle of a `C^3` manifold with
-a `C^2` Riemannian metric.  This is the regularity at which Mathlib's integral-curve existence,
+/-- *The geodesic spray is a $`C^1` vector field* on the tangent bundle of a $`C^3` manifold with
+a $`C^2` Riemannian metric.  This is the regularity at which Mathlib's integral-curve existence,
 uniqueness and extension theorems consume the spray. -/
 theorem contMDiff_one_geodesicSpray [IsManifold I 3 M]
     [IsContMDiffRiemannianBundle I 2 E (fun x : M ↦ TangentSpace I x)] :
@@ -191,7 +196,7 @@ theorem contMDiff_one_geodesicSpray [IsManifold I 3 M]
   contMDiff_geodesicSpray (I := I) (M := M) (n := (1 : ℕ∞ω)) (m := 3) (k := 2)
     (by norm_num) (by norm_num)
 
-/-- **The geodesic spray is a smooth vector field** on the tangent bundle of a smooth manifold
+/-- *The geodesic spray is a smooth vector field* on the tangent bundle of a smooth manifold
 with a smooth Riemannian metric. -/
 theorem contMDiff_infty_geodesicSpray [IsManifold I ∞ M]
     [IsContMDiffRiemannianBundle I ∞ E (fun x : M ↦ TangentSpace I x)] :
@@ -199,8 +204,8 @@ theorem contMDiff_infty_geodesicSpray [IsManifold I ∞ M]
       (⟨z, geodesicSpray I M z⟩ : TangentBundle I.tangent (TangentBundle I M))) :=
   contMDiff_geodesicSpray (I := I) (M := M) (n := ∞) (m := ∞) (k := ∞) (by simp) (by simp)
 
-/-- **The base curve of an integral curve of the geodesic spray is a geodesic.** The integral
-curve equation supplies `C²` regularity within any parameter set with unique derivatives;
+/-- *The base curve of an integral curve of the geodesic spray is a geodesic.* The integral
+curve equation supplies $`C^2` regularity within any parameter set with unique derivatives;
 no regularity of the projection needs to be assumed separately. -/
 theorem isGeodesicCurveOn_proj_of_isMIntegralCurveOn [I.Boundaryless] [IsManifold I 3 M]
     [IsContMDiffRiemannianBundle I 2 E (fun x : M ↦ TangentSpace I x)]
@@ -220,8 +225,8 @@ theorem isGeodesicCurveOn_proj_of_isMIntegralCurveOn [I.Boundaryless] [IsManifol
 
 /-! ### Regularity of geodesics -/
 
-/-- **The velocity lift of a geodesic is `C^(n + 1)`** on its parameter set, for a `C^k` metric
-on a `C^m` manifold with `n + 1 ≤ k` and `n + 2 ≤ m`. The parameter set only needs unique
+/-- *The velocity lift of a geodesic is $`C^{n + 1}`* on its parameter set, for a $`C^k` metric
+on a $`C^m` manifold with $`n + 1 \le k` and $`n + 2 \le m`. The parameter set only needs unique
 derivatives, so this includes the endpoints of a nondegenerate closed interval. -/
 theorem IsGeodesicCurveOn.contMDiffOn_curveVelocityLiftWithin_of_le
     [IsManifold I 2 M] [IsManifold I m M]
@@ -278,8 +283,8 @@ theorem IsGeodesicCurveOn.contMDiffOn_curveVelocityLiftWithin_of_le
           (by omega) hcov h.uniqueDiffOn hγ_succ hvel hacc
     exact_mod_cast hvel_succ
 
-/-- **A geodesic is `C^(n + 2)`** on its parameter set, for a `C^k` metric on a `C^m` manifold
-with `n + 1 ≤ k` and `n + 2 ≤ m`. -/
+/-- *A geodesic is $`C^{n + 2}`* on its parameter set, for a $`C^k` metric on a $`C^m` manifold
+with $`n + 1 \le k` and $`n + 2 \le m`. -/
 theorem IsGeodesicCurveOn.contMDiffOn_of_le
     [IsManifold I 2 M] [IsManifold I m M]
     [IsContMDiffRiemannianBundle I 1 E (fun x : M ↦ TangentSpace I x)]
@@ -292,7 +297,7 @@ theorem IsGeodesicCurveOn.contMDiffOn_of_le
     h.mdifferentiableOn (by exact_mod_cast h.contMDiffOn_curveVelocityLiftWithin_of_le n hm hk)
   exact_mod_cast this
 
-/-- **The velocity lift of a geodesic of a smooth metric is smooth** on its parameter set. -/
+/-- *The velocity lift of a geodesic of a smooth metric is smooth* on its parameter set. -/
 theorem IsGeodesicCurveOn.contMDiffOn_curveVelocityLiftWithin_infty
     [IsManifold I ∞ M] [IsContMDiffRiemannianBundle I ∞ E (fun x : M ↦ TangentSpace I x)]
     {γ : ℝ → M} {s : Set ℝ} (h : IsGeodesicCurveOn I γ s) :
@@ -301,9 +306,9 @@ theorem IsGeodesicCurveOn.contMDiffOn_curveVelocityLiftWithin_infty
     (h.contMDiffOn_curveVelocityLiftWithin_of_le (m := ∞) (k := ∞) n (by simp) (by simp)).of_le
       (by exact_mod_cast Nat.le_succ n)
 
-/-- **Geodesics of a smooth metric are smooth.** A geodesic, which is required only to be `C²`,
-is `C^∞` on its parameter set. The parameter set only needs unique derivatives, so this includes
-the endpoints of a nondegenerate closed interval. -/
+/-- *Geodesics of a smooth metric are smooth.* A geodesic, which is required only to be $`C^2`, is
+$`C^{\infty}` on its parameter set. The parameter set only needs unique derivatives, so this
+includes the endpoints of a nondegenerate closed interval. -/
 theorem IsGeodesicCurveOn.contMDiffOn_infty
     [IsManifold I ∞ M] [IsContMDiffRiemannianBundle I ∞ E (fun x : M ↦ TangentSpace I x)]
     {γ : ℝ → M} {s : Set ℝ} (h : IsGeodesicCurveOn I γ s) :

@@ -11,28 +11,32 @@ import TauCeti.Geometry.Manifold.MFDeriv.Curve
 import TauCeti.Analysis.Contour.Winding.AbsolutelyContinuous.Side
 import TauCeti.Analysis.Complex.PlaneSeparation.Inside
 import TauCeti.MeasureTheory.Function.AbsolutelyContinuous.JordanCurve
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Inward normals and the orientation of a Jordan boundary in surface coordinates
 
-In orientation-preserving coordinates on a Riemannian surface, a boundary tangent `T` and a
-transverse velocity `N` with positive area form have positively oriented images. A curve with
-right velocity `N` at any parameter enters the bounded inside exactly when the simple closed
-boundary has Jordan sign `+1`
-(`IsOrientationPreservingAt.jordanSign_eq_one_iff_eventually_mem_filledHull_sdiff`). In particular,
-an inward curve fixes the sign for a compact coordinate region
-(`IsOrientationPreservingAt.jordanSign_eq_one_of_inward`). Only one regular boundary point is
-needed, so corners elsewhere on the boundary are allowed. This includes `N = J T` for any
-nonzero `T`, such as the velocity of an inward normal exponential curve.
+In orientation-preserving coordinates on a Riemannian surface, a boundary tangent $`T` and a
+transverse velocity $`N` with positive area form have positively oriented images. A curve with right
+velocity $`N` at any parameter enters the bounded inside exactly when the simple closed boundary has
+Jordan sign $`+1`
+({forward (full := TauCeti.Manifold.Orientation.IsOrientationPreservingAt.jordanSign_eq_one_iff_eventually_mem_filledHull_sdiff)}`IsOrientationPreservingAt.jordanSign_eq_one_iff_eventually_mem_filledHull_sdiff`).
+In particular, an inward curve fixes the sign for a compact coordinate region
+({forward (full := TauCeti.Manifold.Orientation.IsOrientationPreservingAt.jordanSign_eq_one_of_inward)}`IsOrientationPreservingAt.jordanSign_eq_one_of_inward`).
+Only one regular boundary point is needed, so corners elsewhere on the boundary are allowed. This
+includes $`N = J T` for any nonzero $`T`, such as the velocity of an inward normal exponential
+curve.
 
-`IsOrientationPreservingAt.integral_oneForm_of_inward` applies this comparison to Stokes'
-formula for a coordinate one-form, yielding the integral of its exterior derivative over the
-compact coordinate region with positive sign. No compatibility with a surface volume measure
-is asserted here.
+{forward (full := TauCeti.Manifold.Orientation.IsOrientationPreservingAt.integral_oneForm_of_inward)}`IsOrientationPreservingAt.integral_oneForm_of_inward`
+applies this comparison to Stokes' formula for a coordinate one-form, yielding the integral of its
+exterior derivative over the compact coordinate region with positive sign. No compatibility with a
+surface volume measure is asserted here.
 
 ## References
 
-* J. M. Lee, *Introduction to Riemannian Manifolds*, second edition, Chapter 9.
+* J. M. Lee, _Introduction to Riemannian Manifolds_, second edition, Chapter 9.
 -/
 
 public section
@@ -50,10 +54,10 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   {o : Manifold.Orientation I M (Fin 2)} {φ : M → ℂ} {c p : ℝ → M}
   {a b t₀ s₀ : ℝ} {T N : TangentSpace I (c t₀)} {D : Set ℂ}
 
-/-- A curve with right velocity `N` having positive area form with a boundary tangent `T`
-enters the bounded inside exactly when the boundary has positive Jordan orientation, in
-orientation-preserving surface coordinates. Both curve parameters are arbitrary; no unit-speed
-or orthogonality assumption is needed. -/
+/-- A curve with right velocity {lean}`N` having positive area form with a boundary tangent
+{lean}`T` enters the bounded inside exactly when the boundary has positive Jordan orientation, in
+orientation-preserving surface coordinates. Both curve parameters are arbitrary; no unit-speed or
+orthogonality assumption is needed. -/
 theorem IsOrientationPreservingAt.jordanSign_eq_one_iff_eventually_mem_filledHull_sdiff
     (hφ : IsOrientationPreservingAt o
       (model (I := 𝓘(ℝ, ℂ)) Complex.orientation (by simp [Complex.finrank_real_complex])) φ (c t₀))
@@ -83,9 +87,10 @@ theorem IsOrientationPreservingAt.jordanSign_eq_one_iff_eventually_mem_filledHul
     simp [h]
 
 /-- An inward curve at one regular boundary point fixes the Jordan orientation in
-orientation-preserving surface coordinates. Its right velocity `N` has positive area form with
-the tangent `T`; in particular `N` can be `J T` for any nonzero `T`. The inward condition is
-eventual membership of the curve's coordinate image in the interior of the compact region. -/
+orientation-preserving surface coordinates. Its right velocity {lean}`N` has positive area form with
+the tangent {lean}`T`; in particular {lean}`N` can be $`J T` for any nonzero {lean}`T`. The inward
+condition is eventual membership of the curve's coordinate image in the interior of the compact
+region. -/
 theorem IsOrientationPreservingAt.jordanSign_eq_one_of_inward
     (hφ : IsOrientationPreservingAt o
       (model (I := 𝓘(ℝ, ℂ)) Complex.orientation (by simp [Complex.finrank_real_complex])) φ (c t₀))
@@ -107,8 +112,8 @@ theorem IsOrientationPreservingAt.jordanSign_eq_one_of_inward
   exact (hφ.jordanSign_eq_one_iff_eventually_mem_filledHull_sdiff hTN hc hp0 hp hγ hclosed
     hinj ht₀).mpr (by rw [hins]; exact hinward)
 
-/-- **Stokes with the inward-normal orientation in surface coordinates.** A coordinate one-form
-that is `C¹` near a compact Jordan region integrates around its boundary to the integral of its
+/-- *Stokes with the inward-normal orientation in surface coordinates.* A coordinate one-form
+that is $`C^1` near a compact Jordan region integrates around its boundary to the integral of its
 exterior derivative over the region. An inward curve at one regular point, whose right velocity
 has positive area form with the tangent, determines the positive sign through an
 orientation-preserving surface coordinate map. -/

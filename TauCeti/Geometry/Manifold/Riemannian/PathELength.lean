@@ -7,26 +7,29 @@ module
 
 public import Mathlib.Geometry.Manifold.Riemannian.Basic
 import Mathlib.Analysis.SpecialFunctions.SmoothTransition
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth paths with prescribed Riemannian path length
 
-For a `Cⁿ` path on `[0, 1]` with `n ≠ 0`, there exists a globally `Cⁿ` path that is constant near
-both endpoints, has the same endpoints, and has exactly the same `Manifold.pathELength`. For two
-`Cⁿ` paths with a common endpoint, there likewise exists a globally `Cⁿ` path between their outer
-endpoints whose length is the sum of their lengths. These are the basic existential properties
-needed to compare piecewise-`C¹` and `C¹` definitions of Riemannian distance.
+For a $`C^n` path on $`[0, 1]` with $`n \ne 0`, there exists a globally $`C^n` path that is constant
+near both endpoints, has the same endpoints, and has exactly the same {name}`Manifold.pathELength`.
+For two $`C^n` paths with a common endpoint, there likewise exists a globally $`C^n` path between
+their outer endpoints whose length is the sum of their lengths. These are the basic existential
+properties needed to compare piecewise-$`C^1` and $`C^1` definitions of Riemannian distance.
 
 The reparametrizations do not introduce new points: the smoothed path stays in the image of the
 original path, and a smoothed concatenation stays in the union of the two original images. This
 range control allows local length estimates to be applied after smoothing a path inside a fixed
 open set.
 
-A path on an arbitrary compact interval can first be reparametrized affinely onto `[0, 1]`
+A path on an arbitrary compact interval can first be reparametrized affinely onto $`[0, 1]`
 without changing its endpoints or length.
 
-The smoothing construction uses Mathlib's `Real.smoothTransition` and
-`Manifold.pathELength_comp_of_monotoneOn`. No new notion of path length is introduced.
+The smoothing construction uses Mathlib's {name}`Real.smoothTransition` and
+{name}`Manifold.pathELength_comp_of_monotoneOn`. No new notion of path length is introduced.
 
 A bound on the differential along the path's velocity controls the length of the image path.
 The path must be differentiable on the open parameter interval and the map must be manifold
@@ -34,20 +37,22 @@ differentiable at each path point corresponding to that interval.
 
 ## Main results
 
-* `TauCeti.Manifold.pathELength_comp_le_mul_of_norm_mfderiv_le`: a velocity bound controls
+* {forward}`TauCeti.Manifold.pathELength_comp_le_mul_of_norm_mfderiv_le`: a velocity bound controls
   image path length without an estimate on transverse tangent vectors.
-* `TauCeti.Manifold.exists_contMDiff_pathELength_eq`: obtain a globally `Cⁿ` path, constant near
-  its endpoints, with the same endpoints, length, and image containment as a given `Cⁿ` path.
-* `TauCeti.Manifold.exists_contMDiff_pathELength_eq_of_le`: the same for a `Cⁿ` path on an
-  arbitrary compact interval, which is first reparametrized affinely onto `[0, 1]`.
-* `TauCeti.Manifold.exists_contMDiff_pathELength_eq_add`: obtain a globally `Cⁿ` path between the
-  outer endpoints of two compatible `Cⁿ` paths, with length equal to the sum of their lengths.
-* `TauCeti.Manifold.pathELength_lineMap`: the straight segment between two points of an inner
-  product space has length equal to the norm distance between them.
+* {forward}`TauCeti.Manifold.exists_contMDiff_pathELength_eq`: obtain a globally $`C^n` path,
+  constant near its endpoints, with the same endpoints, length, and image containment as a given
+  $`C^n` path.
+* {forward}`TauCeti.Manifold.exists_contMDiff_pathELength_eq_of_le`: the same for a $`C^n` path on
+  an arbitrary compact interval, which is first reparametrized affinely onto $`[0, 1]`.
+* {forward}`TauCeti.Manifold.exists_contMDiff_pathELength_eq_add`: obtain a globally $`C^n` path
+  between the outer endpoints of two compatible $`C^n` paths, with length equal to the sum of their
+  lengths.
+* {forward}`TauCeti.Manifold.pathELength_lineMap`: the straight segment between two points of an
+  inner product space has length equal to the norm distance between them.
 
 ## References
 
-* M. P. do Carmo, *Riemannian Geometry*, Chapter 1, Definition 2.9 and Chapter 7, Section 2.
+* M. P. do Carmo, _Riemannian Geometry_, Chapter 1, Definition 2.9 and Chapter 7, Section 2.
 -/
 
 public section
@@ -72,8 +77,8 @@ variable
   simpa using Manifold.pathELength_comp_of_antitoneOn (I := I) (γ := γ) hab
     (hanti.antitoneOn _) (by fun_prop) (by simpa using hγ)
 
-/-- A `Cⁿ` path on `[0, 1]`, `n ≠ 0`, admits a globally `Cⁿ` path which is constant near both
-endpoints, has the same endpoints and length, and stays in the image of the original path. -/
+/-- A $`C^n` path on $`[0, 1]`, $`n \ne 0`, admits a globally $`C^n` path which is constant near
+both endpoints, has the same endpoints and length, and stays in the image of the original path. -/
 theorem exists_contMDiff_pathELength_eq {n : ℕ∞} {γ : ℝ → M}
     (hγ : ContMDiffOn 𝓘(ℝ, ℝ) I n γ (Icc 0 1)) (hn : n ≠ 0) :
     ∃ η : ℝ → M,
@@ -105,9 +110,9 @@ theorem exists_contMDiff_pathELength_eq {n : ℕ∞} {γ : ℝ → M}
     simp only [Function.comp_apply,
       Real.smoothTransition.one_of_one_le (show 1 ≤ 3 * t - 1 by linarith), f]
 
-/-- A `Cⁿ` path on a compact interval `[a, b]`, `n ≠ 0`, admits a globally `Cⁿ` path on `[0, 1]`
-which is constant near `0` and `1`, has the same endpoints and length, and stays in the image of
-the original path. -/
+/-- A $`C^n` path on a compact interval $`[a, b]`, $`n \ne 0`, admits a globally $`C^n` path on
+$`[0, 1]` which is constant near $`0` and $`1`, has the same endpoints and length, and stays in the
+image of the original path. -/
 theorem exists_contMDiff_pathELength_eq_of_le {n : ℕ∞} {γ : ℝ → M} {a b : ℝ} (hab : a ≤ b)
     (hγ : ContMDiffOn 𝓘(ℝ, ℝ) I n γ (Icc a b)) (hn : n ≠ 0) :
     ∃ η : ℝ → M,
@@ -139,8 +144,9 @@ theorem exists_contMDiff_pathELength_eq_of_le {n : ℕ∞} {γ : ℝ → M} {a b
   · exact hηmaps.mono_right ((mapsTo_image γ _).comp hmaps).image_subset
 
 omit [∀ x : M, ENorm (TangentSpace I x)] [∀ x : M, ENormSMulClass ℝ (TangentSpace I x)] in
-/-- Gluing two paths after rescaling them to `[0, 1 / 2]` and `[1 / 2, 1]` gives a `Cⁿ` path when
-the first is constant near its right end and the second near its left end, with the same value. -/
+/-- Gluing two paths after rescaling them to $`[0, 1 / 2]` and $`[1 / 2, 1]` gives a $`C^n` path
+when the first is constant near its right end and the second near its left end, with the same value.
+-/
 private theorem contMDiff_piecewise_scale {n : WithTop ℕ∞} {α β : ℝ → M} {x : M}
     (hα : ContMDiff 𝓘(ℝ, ℝ) I n α) (hβ : ContMDiff 𝓘(ℝ, ℝ) I n β)
     (hα₁ : α =ᶠ[𝓝 1] (fun _ ↦ x)) (hβ₀ : β =ᶠ[𝓝 0] (fun _ ↦ x)) :
@@ -153,8 +159,9 @@ private theorem contMDiff_piecewise_scale {n : WithTop ℕ∞} {α β : ℝ → 
   exact (hα.comp (contMDiff_iff_contDiff.mpr (by fun_prop))).piecewise_Iic
     (hβ.comp (contMDiff_iff_contDiff.mpr (by fun_prop))) (hf_const.trans hg_const.symm)
 
-/-- The path obtained by gluing `α` and `β`, rescaled to `[0, 1 / 2]` and `[1 / 2, 1]`, has length
-the sum of the lengths of `α` and `β`, when both are differentiable. -/
+/-- The path obtained by gluing {lean}`α` and {lean}`β`, rescaled to $`[0, 1 / 2]` and
+$`[1 / 2, 1]`, has length the sum of the lengths of {lean}`α` and {lean}`β`, when both are
+differentiable. -/
 private theorem pathELength_piecewise_scale {α β : ℝ → M}
     (hα : MDifferentiable 𝓘(ℝ, ℝ) I α) (hβ : MDifferentiable 𝓘(ℝ, ℝ) I β) :
     Manifold.pathELength I
@@ -182,8 +189,8 @@ private theorem pathELength_piecewise_scale {α β : ℝ → M}
     hη_right]
 
 omit [TopologicalSpace M] in
-/-- The path obtained by gluing `α` and `β`, rescaled to `[0, 1 / 2]` and `[1 / 2, 1]`, is constant
-near `0` when `α` is. -/
+/-- The path obtained by gluing {lean}`α` and {lean}`β`, rescaled to $`[0, 1 / 2]` and
+$`[1 / 2, 1]`, is constant near $`0` when {lean}`α` is. -/
 private theorem piecewise_scale_eventuallyEq_nhds_zero {α β : ℝ → M} {x : M}
     (hα₀ : α =ᶠ[𝓝 0] (fun _ ↦ x)) :
     piecewise (Iic (1 / 2 : ℝ)) (fun t ↦ α (2 * t)) (fun t ↦ β (2 * t - 1)) =ᶠ[𝓝 0]
@@ -194,8 +201,8 @@ private theorem piecewise_scale_eventuallyEq_nhds_zero {α β : ℝ → M} {x : 
   rwa [(Iic (1 / 2 : ℝ)).piecewise_eq_of_mem _ _ ht.le]
 
 omit [TopologicalSpace M] in
-/-- The path obtained by gluing `α` and `β`, rescaled to `[0, 1 / 2]` and `[1 / 2, 1]`, is constant
-near `1` when `β` is. -/
+/-- The path obtained by gluing {lean}`α` and {lean}`β`, rescaled to $`[0, 1 / 2]` and
+$`[1 / 2, 1]`, is constant near $`1` when {lean}`β` is. -/
 private theorem piecewise_scale_eventuallyEq_nhds_one {α β : ℝ → M} {y : M}
     (hβ₁ : β =ᶠ[𝓝 1] (fun _ ↦ y)) :
     piecewise (Iic (1 / 2 : ℝ)) (fun t ↦ α (2 * t)) (fun t ↦ β (2 * t - 1)) =ᶠ[𝓝 1]
@@ -206,8 +213,9 @@ private theorem piecewise_scale_eventuallyEq_nhds_one {α β : ℝ → M} {y : M
   rwa [(Iic (1 / 2 : ℝ)).piecewise_eq_of_notMem _ _ (not_le_of_gt ht)]
 
 omit [TopologicalSpace M] in
-/-- The path obtained by gluing `α` and `β`, rescaled to `[0, 1 / 2]` and `[1 / 2, 1]`, maps
-`[0, 1]` into the union of the sets into which `α` and `β` map `[0, 1]`. -/
+/-- The path obtained by gluing {lean}`α` and {lean}`β`, rescaled to $`[0, 1 / 2]` and
+$`[1 / 2, 1]`, maps $`[0, 1]` into the union of the sets into which {lean}`α` and {lean}`β` map
+$`[0, 1]`. -/
 private theorem mapsTo_piecewise_scale {α β : ℝ → M} {S T : Set M}
     (hα : MapsTo α (Icc 0 1) S) (hβ : MapsTo β (Icc 0 1) T) :
     MapsTo (piecewise (Iic (1 / 2 : ℝ)) (fun t ↦ α (2 * t)) (fun t ↦ β (2 * t - 1)))
@@ -221,9 +229,10 @@ private theorem mapsTo_piecewise_scale {α β : ℝ → M} {S T : Set M}
     rw [(Iic (1 / 2 : ℝ)).piecewise_eq_of_notMem _ _ ht_half]
     exact hβ ⟨by linarith, by linarith [ht.2]⟩
 
-/-- Given two `Cⁿ` paths on `[0, 1]`, `n ≠ 0`, whose endpoints match, there is a globally `Cⁿ`
-path with their outer endpoints which is constant near those endpoints, whose length is the sum of
-the two original lengths, and whose image stays in the union of the two original path images. -/
+/-- Given two $`C^n` paths on $`[0, 1]`, $`n \ne 0`, whose endpoints match, there is a globally
+$`C^n` path with their outer endpoints which is constant near those endpoints, whose length is the
+sum of the two original lengths, and whose image stays in the union of the two original path images.
+-/
 theorem exists_contMDiff_pathELength_eq_add {n : ℕ∞} {γ₁ γ₂ : ℝ → M}
     (hγ₁ : ContMDiffOn 𝓘(ℝ, ℝ) I n γ₁ (Icc 0 1))
     (hγ₂ : ContMDiffOn 𝓘(ℝ, ℝ) I n γ₂ (Icc 0 1)) (h₁₂ : γ₁ 1 = γ₂ 0) (hn : n ≠ 0) :
@@ -278,8 +287,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [RiemannianBundle (fun y : N ↦ TangentSpace J y)]
 
 /-- A bound on the map's differential applied to the path velocity controls the length of
-the image path. The path must be differentiable on `(a, b)` and the map must be manifold
-differentiable at each point `γ t` with `t ∈ (a, b)`. -/
+the image path. The path must be differentiable on $`(a, b)` and the map must be manifold
+differentiable at each point $`\gamma t` with $`t \in (a, b)`. -/
 theorem pathELength_comp_le_mul_of_norm_mfderiv_le {f : M → N} {γ : ℝ → M} {a b : ℝ}
     (hγ : MDifferentiableOn 𝓘(ℝ, ℝ) I γ (Ioo a b))
     (hf : ∀ t ∈ Ioo a b, MDifferentiableAt I J f (γ t)) {C : ℝ≥0}

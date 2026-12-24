@@ -11,6 +11,8 @@ public import TauCeti.Geometry.Manifold.Riemannian.Geodesic.FreeLoop.Short.Basic
 import TauCeti.Topology.Homotopy.GenLoop.Homotopic
 import TauCeti.Geometry.Manifold.Riemannian.Geodesic.Normal.Uniform
 
+set_option doc.verso true
+
 /-!
 # Triviality of short free-loop families
 
@@ -23,7 +25,7 @@ whose constituent loops are C¹ contains a loop above a uniform positive angular
 
 ## References
 
-* J. Morgan and G. Tian, *Ricci Flow and the Poincaré Conjecture*, Lemma 18.27.
+* J. Morgan and G. Tian, _Ricci Flow and the Poincaré Conjecture_, Lemma 18.27.
 * [lean-eval-submissions](https://github.com/frenzymath/lean-eval-submissions)
 * [PoincareConjecture](https://github.com/frenzymath/PoincareConjecture)
 -/

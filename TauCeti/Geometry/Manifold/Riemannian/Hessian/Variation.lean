@@ -11,6 +11,8 @@ import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Parametric
 import TauCeti.Geometry.Manifold.MFDeriv.Parametric.Basic
 import TauCeti.Analysis.Calculus.FDeriv.ContinuousLinearMap
 
+set_option doc.verso true
+
 /-!
 # Variation of scalar Hessians
 
@@ -19,7 +21,7 @@ function, corrected by the differential paired with the connection variation.
 
 ## References
 
-* J. Morgan and G. Tian, *Ricci Flow and the Poincaré Conjecture*, Lemma 9.33.
+* J. Morgan and G. Tian, _Ricci Flow and the Poincaré Conjecture_, Lemma 9.33.
 * https://github.com/frenzymath/lean-eval-submissions
 * https://github.com/frenzymath/PoincareConjecture
 -/
@@ -42,8 +44,8 @@ variable [FiniteDimensional ℝ E]
   {C : (y : M) → TangentSpace I y →L[ℝ] TangentSpace I y →L[ℝ] TangentSpace I y}
 
 /-- The derivative of the scalar Hessian evaluated on fixed tangent vectors is
-`Hess(∂ₜ f)(u,v) - df(Γ'(u,v))`, where `Γ'` is the variation of the Levi-Civita
-connection. In the difference tensor the section argument precedes the direction. -/
+$`\operatorname{Hess}(\partial_t f)(u,v) - df(\Gamma'(u,v))`, where $`\Gamma'` is the variation of
+the Levi-Civita connection. In the difference tensor the section argument precedes the direction. -/
 theorem hasDerivAt_hessian_apply_of_hasDerivAt_difference
     (hcov : ∀ᶠ s in 𝓝 t, (g s).toNondegenerateMetric.IsLeviCivitaConnection (cov s))
     (hC : HasDerivAt (F := E →L[ℝ] E →L[ℝ] E)

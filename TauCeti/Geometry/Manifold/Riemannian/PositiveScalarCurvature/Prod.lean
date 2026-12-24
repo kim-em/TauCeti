@@ -8,30 +8,33 @@ module
 public import TauCeti.Geometry.Manifold.Riemannian.PositiveScalarCurvature.Topology
 public import TauCeti.Geometry.Manifold.Riemannian.Prod.Topology
 public import Mathlib.Topology.Connected.PathConnected
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Products of families of positive scalar curvature metrics
 
 The scalar curvature of a product metric is the sum of the scalar curvatures of the factors, and
 the product of metrics is jointly continuous in the chart C² topology
-(`Bundle.ContMDiffRiemannianMetric.continuous_prodTangentSpace`). This file gives the family
+({name}`Bundle.ContMDiffRiemannianMetric.continuous_prodTangentSpace`). This file gives the family
 counterparts of the product laws for positive scalar curvature.
 
 Isotopies, that is C²-continuous paths of metrics of positive scalar curvature, on two manifolds
-assemble into an isotopy on their product (`JoinedIn.prodTangentSpace`); the path on the second
-factor only needs nonnegative scalar curvature. Neither manifold needs to be compact.
+assemble into an isotopy on their product ({forward}`JoinedIn.prodTangentSpace`); the path on the
+second factor only needs nonnegative scalar curvature. Neither manifold needs to be compact.
 
-On compact manifolds, shrinking a factor of positive scalar curvature dominates the scalar
-curvature of a whole compact family of metrics on the other factor at once
-(`IsCompact.exists_pos_forall_hasPositiveScalarCurvature_prodTangentSpace_rescale`). In
-particular, for any path of metrics `g_t` on a compact manifold, of arbitrary scalar curvature, and
-any metric `g₂` of positive scalar curvature on a compact manifold, `g_t × c g₂` is an isotopy of
-metrics of positive scalar curvature for every sufficiently small `c > 0`
-(`Joined.exists_pos_joinedIn_prodTangentSpace_rescale`).
+On compact manifolds, shrinking a factor of positive scalar curvature dominates the scalar curvature
+of a whole compact family of metrics on the other factor at once
+({forward}`IsCompact.exists_pos_forall_hasPositiveScalarCurvature_prodTangentSpace_rescale`). In
+particular, for any path of metrics $`g_t` on a compact manifold, of arbitrary scalar curvature, and
+any metric $`g_2` of positive scalar curvature on a compact manifold, $`g_t \times c g_2` is an
+isotopy of metrics of positive scalar curvature for every sufficiently small $`c > 0`
+({forward}`Joined.exists_pos_joinedIn_prodTangentSpace_rescale`).
 
 These are the family counterparts of
-`Bundle.ContMDiffRiemannianMetric.HasPositiveScalarCurvature.prodTangentSpace_of_nonneg` and
-`Bundle.ContMDiffRiemannianMetric.exists_pos_hasPositiveScalarCurvature_prodTangentSpace_rescale`.
+{name}`Bundle.ContMDiffRiemannianMetric.HasPositiveScalarCurvature.prodTangentSpace_of_nonneg` and
+{name}`Bundle.ContMDiffRiemannianMetric.exists_pos_hasPositiveScalarCurvature_prodTangentSpace_rescale`.
 
 ## References
 
@@ -73,10 +76,11 @@ theorem JoinedIn.prodTangentSpace [J.Boundaryless]
 variable [CompactSpace M] [CompactSpace N]
 
 open ContMDiffRiemannianMetric in
-/-- **Shrinking a compact factor of positive scalar curvature, uniformly in a family.** On
-compact manifolds, let `K` be a set of metrics on `M`, compact in the chart C² topology, and let
-`g₂` be a metric of positive scalar curvature on `N`. Then there is `ε > 0` such that `g × c g₂`
-has positive scalar curvature for every `g ∈ K` and every `0 < c < ε`. -/
+/-- *Shrinking a compact factor of positive scalar curvature, uniformly in a family.* On compact
+manifolds, let {lean}`K` be a set of metrics on {lean}`M`, compact in the chart C² topology, and let
+{lean}`g₂` be a metric of positive scalar curvature on {lean}`N`. Then there is $`\varepsilon > 0`
+such that $`g \times c g_2` has positive scalar curvature for every $`g \in K` and every
+$`0 < c < \varepsilon`. -/
 theorem IsCompact.exists_pos_forall_hasPositiveScalarCurvature_prodTangentSpace_rescale
     {K : Set (ContMDiffRiemannianMetric I ∞ E (fun x : M ↦ TangentSpace I x))} (hK : IsCompact K)
     {g₂ : ContMDiffRiemannianMetric J ∞ F (fun y : N ↦ TangentSpace J y)}
@@ -94,11 +98,11 @@ theorem IsCompact.exists_pos_forall_hasPositiveScalarCurvature_prodTangentSpace_
       (fun g x ↦ hm ⟨(g, x), ⟨g.property, mem_univ x⟩, rfl⟩) hδ hδg
   exact ⟨ε, hε, fun c hc hcε g hg ↦ hfε c hc hcε ⟨g, hg⟩⟩
 
-/-- **A small factor of positive scalar curvature turns paths into isotopies.** On compact
-manifolds, let `g₀` and `g₁` be metrics on `M` joined by a C²-continuous path of metrics, of
-arbitrary scalar curvature, and let `g₂` be a metric of positive scalar curvature on `N`. Then
-for every sufficiently small `c > 0`, the product path with `c g₂` is an isotopy of metrics of
-positive scalar curvature from `g₀ × c g₂` to `g₁ × c g₂`. -/
+/-- *A small factor of positive scalar curvature turns paths into isotopies.* On compact manifolds,
+let {lean}`g₀` and {lean}`g₁` be metrics on {lean}`M` joined by a C²-continuous path of metrics, of
+arbitrary scalar curvature, and let {lean}`g₂` be a metric of positive scalar curvature on
+{lean}`N`. Then for every sufficiently small $`c > 0`, the product path with $`c g_2` is an isotopy
+of metrics of positive scalar curvature from $`g_0 \times c g_2` to $`g_1 \times c g_2`. -/
 theorem Joined.exists_pos_joinedIn_prodTangentSpace_rescale [J.Boundaryless]
     {g₀ g₁ : ContMDiffRiemannianMetric I ∞ E (fun x : M ↦ TangentSpace I x)} (hg : Joined g₀ g₁)
     {g₂ : ContMDiffRiemannianMetric J ∞ F (fun y : N ↦ TangentSpace J y)}

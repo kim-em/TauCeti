@@ -9,27 +9,29 @@ public import TauCeti.Geometry.Manifold.Riemannian.Laplacian
 public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.LeviCivita.Conformal
 import TauCeti.Geometry.Manifold.IsManifold.Basic
 
+set_option doc.verso true
+
 /-!
 # Hessians under conformal changes of metric
 
-For a positive factor `f`, the scalar Hessian for `f g` differs from that for `g` by
-`-(2 f)⁻¹ (df ⊗ du + du ⊗ df - ⟪grad f, grad u⟫ g)`. This is a tensor identity,
-not just its trace: it controls second directional derivatives in a conformally changed metric.
-We also give the real-power version, which applies to the factor `u ^ (4 / (n - 2))`.
-Taking the trace gives the Laplacian of `f g` in real dimension `n`:
-`Δ_{f g} u = f⁻¹ (Δ_g u + (n - 2) / (2 f) ⟪grad_g f, grad_g u⟫_g)`.
+For a positive factor $`f`, the scalar Hessian for $`f g` differs from that for $`g` by
+$`-(2 f)^{-1} (df \otimes du + du \otimes df - \langle \operatorname{grad} f, \operatorname{grad} u \rangle g)`.
+This is a tensor identity, not just its trace: it controls second directional derivatives in a
+conformally changed metric. We also give the real-power version, which applies to the factor
+$`u^{4 / (n - 2)}`. Taking the trace gives the Laplacian of $`f g` in real dimension $`n`:
+$`\Delta_{f g} u = f^{-1} \left(\Delta_g u + \frac{n - 2}{2 f} \langle \operatorname{grad}_g f, \operatorname{grad}_g u \rangle_g\right)`.
 The metric needs only one continuous derivative, and the differentiated function needs two
 continuous derivatives at the point in question.
 
 The two metric instances in each statement have disjoint scopes. All derivatives and tangent
 vectors use the native manifold carriers. The calculation combines
-`TauCeti.Manifold.hessian_apply_eq_mvfderiv_sub` with
-`Bundle.ContMDiffRiemannianMetric.leviCivitaConnection_rescale_apply`.
+{name}`TauCeti.Manifold.hessian_apply_eq_mvfderiv_sub` with
+{name}`Bundle.ContMDiffRiemannianMetric.leviCivitaConnection_rescale_apply`.
 
 ## References
 
-* J. M. Lee and T. H. Parker, *The Yamabe problem*, Bull. Amer. Math. Soc. 17 (1987), §2.
-* A. L. Besse, *Einstein Manifolds*, §1.J, for the conformal connection formula.
+* J. M. Lee and T. H. Parker, _The Yamabe problem_, Bull. Amer. Math. Soc. 17 (1987), §2.
+* A. L. Besse, _Einstein Manifolds_, §1.J, for the conformal connection formula.
 -/
 
 public section
@@ -45,9 +47,9 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I 2 M] {n : ℕ∞ω}
 
-/-- The Hessian for `f g` is the Hessian for `g` minus the differential of the function
-applied to the conformal connection correction. Only `C¹` regularity of the metric and factor
-and pointwise `C²` regularity of the function are required. -/
+/-- The Hessian for $`f g` is the Hessian for {lean}`g` minus the differential of the function
+applied to the conformal connection correction. Only $`C^1` regularity of the metric and factor
+and pointwise $`C^2` regularity of the function are required. -/
 private theorem hessian_rescale_sub_conformalConnectionTensor
     (g : ContMDiffRiemannianMetric I n E (fun x : M ↦ TangentSpace I x)) (hn : 1 ≤ n)
     {f : M → ℝ} (hf : ContMDiff I 𝓘(ℝ) n f) (hf_pos : ∀ x, 0 < f x)
@@ -75,8 +77,9 @@ private theorem hessian_rescale_sub_conformalConnectionTensor
   rw [hH (g.rescale f hf hf_pos), hH g, hc, map_add]
   ring
 
-/-- **Conformal Hessian formula.** For `ĝ = f g`,
-`Hess_ĝ u = Hess_g u - (2 f)⁻¹ (df ⊗ du + du ⊗ df - ⟪grad f, grad u⟫_g g)`. -/
+/-- *Conformal Hessian formula.* For $`\hat{g} = f g`,
+$`\operatorname{Hess}_{\hat{g}} u = \operatorname{Hess}_g u - (2 f)^{-1} (df \otimes du + du \otimes df - \langle \operatorname{grad} f, \operatorname{grad} u \rangle_g g)`.
+-/
 theorem hessian_rescale
     (g : ContMDiffRiemannianMetric I n E (fun x : M ↦ TangentSpace I x)) (hn : 1 ≤ n)
     {f : M → ℝ} (hf : ContMDiff I 𝓘(ℝ) n f) (hf_pos : ∀ x, 0 < f x)
@@ -103,9 +106,9 @@ theorem hessian_rescale
     real_inner_comm (mgradient I u x), real_inner_comm w v]
   ring
 
-/-- **Hessian under a power rescaling.** For `ĝ = a ^ p g` with `a > 0`, the Hessian
-correction has coefficient `p / (2 a)`. In particular `p = 4 / (dim M - 2)` gives the
-Yamabe rescaling coefficient `2 / ((dim M - 2) a)`. -/
+/-- *Hessian under a power rescaling.* For $`\hat{g} = a^p g` with $`a > 0`, the Hessian
+correction has coefficient $`p / (2 a)`. In particular $`p = 4 / (\dim M - 2)` gives the
+Yamabe rescaling coefficient $`2 / ((\dim M - 2) a)`. -/
 theorem hessian_rescale_rpow
     (g : ContMDiffRiemannianMetric I n E (fun x : M ↦ TangentSpace I x)) (hn : 1 ≤ n)
     {a : M → ℝ} (ha_pos : ∀ x, 0 < a x) (p : ℝ)
@@ -146,9 +149,10 @@ theorem hessian_rescale_rpow
     real_inner_comm (mgradient I u x), real_inner_comm w v]
   ring
 
-/-- **Laplacian under conformal change.** For `ĝ = f g` on a manifold of dimension `n`,
-`Δ_ĝ u = f⁻¹ (Δ_g u + (n - 2) / (2 f) ⟪grad_g f, grad_g u⟫_g)`, with `Δ = div grad`. Only `C¹`
-regularity of the metric and factor and pointwise `C²` regularity of the function are required. -/
+/-- *Laplacian under conformal change.* For $`\hat{g} = f g` on a manifold of dimension {lean}`n`,
+$`\Delta_{\hat{g}} u = f^{-1} \left(\Delta_g u + \frac{n - 2}{2 f} \langle \operatorname{grad}_g f, \operatorname{grad}_g u \rangle_g\right)`,
+with $`\Delta = \operatorname{div} \operatorname{grad}`. Only $`C^1` regularity of the metric and
+factor and pointwise $`C^2` regularity of the function are required. -/
 theorem laplaceBeltrami_rescale
     (g : ContMDiffRiemannianMetric I n E (fun x : M ↦ TangentSpace I x)) (hn : 1 ≤ n)
     {f : M → ℝ} (hf : ContMDiff I 𝓘(ℝ) n f) (hf_pos : ∀ x, 0 < f x)

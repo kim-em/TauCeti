@@ -8,17 +8,19 @@ module
 public import TauCeti.Geometry.Manifold.Riemannian.Isometry.Prod.Ricci
 public import TauCeti.Geometry.Manifold.Riemannian.Hyperbolic.UpperHalfSpace.Curvature
 
+set_option doc.verso true
+
 /-!
 # Isometries of hyperbolic space crossed with a line preserve the tangent splitting
 
-Every isometry of `ℍⁿ × ℝ`, with `n ≥ 2`, preserves both tangent factors. The hyperbolic
-factor has Ricci constant `-(n - 1)` and the line has zero Ricci curvature, so these are
-distinguished by the Ricci tensor. With horizontal coordinate space `E = ℝ` this applies
-to Thurston's product geometry `ℍ² × ℝ` and supplies the differential constraint needed
-to identify its full isometry group. The results assert tangent preservation; they do
-not yet assert a global decomposition of the isometry.
+Every isometry of $`\mathbb{H}^n \times \mathbb{R}`, with $`n \ge 2`, preserves both tangent
+factors. The hyperbolic factor has Ricci constant $`-(n - 1)` and the line has zero Ricci curvature,
+so these are distinguished by the Ricci tensor. With horizontal coordinate space $`E = \mathbb{R}`
+this applies to Thurston's product geometry $`\mathbb{H}^2 \times \mathbb{R}` and supplies the
+differential constraint needed to identify its full isometry group. The results assert tangent
+preservation; they do not yet assert a global decomposition of the isometry.
 
-Reference: P. Scott, *The geometries of 3-manifolds*, Bull. London Math. Soc. 15 (1983),
+Reference: P. Scott, _The geometries of 3-manifolds_, Bull. London Math. Soc. 15 (1983),
 Section 4 (the product geometries).
 -/
 
@@ -38,8 +40,8 @@ local notation "H" => UpperHalfSpace E
 local notation "hypModel" => 𝓘(ℝ, WithLp 2 (E × ℝ))
 local notation "prodModel" => ModelWithCorners.prod hypModel 𝓘(ℝ)
 
-/-- On `ℍⁿ × ℝ` for `n ≥ 2`, an isometry's differential preserves and reflects
-membership in the vertical tangent line. -/
+/-- On $`\mathbb{H}^n \times \mathbb{R}` for $`n \ge 2`, an isometry's differential preserves and
+reflects membership in the vertical tangent line. -/
 @[simp] theorem fst_mfderiv_eq_zero_iff_hyperbolic_prod_real
     (Φ : RiemannianIsometry prodModel prodModel (H × ℝ) (H × ℝ))
     (p : H × ℝ) (u : TangentSpace prodModel p) :
@@ -50,8 +52,8 @@ membership in the vertical tangent line. -/
     (UpperHalfSpace.ricciTensor_eq (Φ p).1) (by simp)
     (by simpa using (Module.finrank_pos (R := ℝ) (M := E)).ne') u
 
-/-- On `ℍⁿ × ℝ` for `n ≥ 2`, an isometry's differential preserves and reflects
-membership in the horizontal tangent subspace. -/
+/-- On $`\mathbb{H}^n \times \mathbb{R}` for $`n \ge 2`, an isometry's differential preserves and
+reflects membership in the horizontal tangent subspace. -/
 @[simp] theorem snd_mfderiv_eq_zero_iff_hyperbolic_prod_real
     (Φ : RiemannianIsometry prodModel prodModel (H × ℝ) (H × ℝ))
     (p : H × ℝ) (u : TangentSpace prodModel p) :

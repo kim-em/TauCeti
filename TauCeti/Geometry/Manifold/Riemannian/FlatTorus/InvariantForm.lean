@@ -20,10 +20,10 @@ set_option doc.verso true
 On the flat torus $`\mathbb{R}^n / \mathbb{Z}^n` ({forward_lean}`TauCeti.FlatTorus n`) the tangent
 space at every point is $`\mathbb{R}^n`, read in the charts of the torus. So a continuous
 alternating $`k`-form $`\alpha` on $`\mathbb{R}^n` defines a $`k`-form on the torus with the value
-$`\alpha` at every point, the *constant form* {forward}`TauCeti.FlatTorus.constForm` $`\alpha`: the descent of the
-constant form {name}`TauCeti.SmoothForm.const` $`\alpha` of $`\mathbb{R}^n`, which is invariant under the translations by
-$`\mathbb{Z}^n` ({forward}`TauCeti.FlatTorus.mpullback_mk_constForm`,
-{forward}`TauCeti.FlatTorus.constForm_apply`).
+$`\alpha` at every point, the *constant form* {forward}`TauCeti.FlatTorus.constForm` $`\alpha`: the
+descent of the constant form {name}`TauCeti.SmoothForm.const` $`\alpha` of $`\mathbb{R}^n`, which is
+invariant under the translations by $`\mathbb{Z}^n`
+({forward}`TauCeti.FlatTorus.mpullback_mk_constForm`, {forward}`TauCeti.FlatTorus.constForm_apply`).
 
 * *Invariance.* The translations $`\tau_v` of the torus ({name}`TauCeti.FlatTorus.translate`) have
   derivative the identity, so they fix every constant form
@@ -50,8 +50,8 @@ harmonic forms ({module -checked}`TauCeti.Geometry.Manifold.DeRham.Harmonic.Flat
 
 ## Main results
 
-* {forward}`TauCeti.FlatTorus.constForm_apply`: the value of {forward}`TauCeti.FlatTorus.constForm` $`\alpha` at every point is
-  $`\alpha`.
+* {forward}`TauCeti.FlatTorus.constForm_apply`: the value of
+  {forward}`TauCeti.FlatTorus.constForm` $`\alpha` at every point is $`\alpha`.
 * {forward}`TauCeti.FlatTorus.mem_range_constForm_iff`: the constant forms are the
   translation-invariant forms.
 * {forward}`TauCeti.FlatTorus.mextDerivₗ_constForm`,

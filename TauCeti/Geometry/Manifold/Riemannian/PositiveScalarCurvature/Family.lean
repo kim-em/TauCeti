@@ -7,42 +7,45 @@ module
 
 public import TauCeti.Geometry.Manifold.Riemannian.PositiveScalarCurvature.Basic
 public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvature.Jet
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Uniform positive scalar curvature for compact families of metrics
 
-Let `g p` be a family of smooth Riemannian metrics on a manifold without boundary, indexed by a
-topological space `P`. The family is continuous in the `C²` sense when, in the chart at each
+Let $`g(p)` be a family of smooth Riemannian metrics on a manifold without boundary, indexed by a
+topological space $`P`. The family is continuous in the $`C^2` sense when, in the chart at each
 point and in a fixed basis of the model, the Gram matrix of the chart metric and its first and
 second derivatives depend jointly continuously on the parameter and the chart point. Scalar
 curvature is a continuous function of this second-order jet wherever the Gram matrix is invertible
-(`ContinuousAt.scalarCurvatureOfJet`), so for such a family `(p, x) ↦ Scal(g p)(x)` is jointly
-continuous. Consequently, on a compact set of parameters and points at which the scalar curvature
-is positive, it has a uniform positive lower bound. In particular, a family of metrics of positive
-scalar curvature on a compact manifold, indexed by a compact space, has a common positive lower
-bound for its scalar curvature.
+({name}`ContinuousAt.scalarCurvatureOfJet`), so for such a family
+$`(p, x) \mapsto \operatorname{Scal}(g(p))(x)` is jointly continuous. Consequently, on a compact set
+of parameters and points at which the scalar curvature is positive, it has a uniform positive lower
+bound. In particular, a family of metrics of positive scalar curvature on a compact manifold,
+indexed by a compact space, has a common positive lower bound for its scalar curvature.
 
-The bound also holds relative to a closed set `C` near which the family is fixed: if every `g p`
-agrees with one metric `g₀` on a common neighbourhood of `C`, then the scalar curvature of `g p`
-is that of `g₀` there, so positivity of the scalar curvature of `g₀` on `C` together with the
-hypotheses above at the points outside `C` already gives a uniform positive lower bound. No
-continuity in the parameter needs to be checked near `C`.
+The bound also holds relative to a closed set $`C` near which the family is fixed: if every $`g(p)`
+agrees with one metric $`g_0` on a common neighbourhood of $`C`, then the scalar curvature of
+$`g(p)` is that of $`g_0` there, so positivity of the scalar curvature of $`g_0` on $`C` together
+with the hypotheses above at the points outside $`C` already gives a uniform positive lower bound.
+No continuity in the parameter needs to be checked near $`C`.
 
 This uniform scalar gap is the margin consumed when a compact family of metrics of positive scalar
 curvature is perturbed, for instance when a path of such metrics is smoothed or reparametrized.
 
 ## Main results
 
-* `TauCeti.Manifold.exists_pos_le_scalarCurvature_of_isCompact`: a uniform positive lower bound
-  on a compact set of parameters and points where the scalar curvature is positive.
-* `TauCeti.Manifold.exists_pos_forall_le_scalarCurvature`: a compact family of metrics of positive
-  scalar curvature on a compact manifold has a common positive lower bound.
-* `TauCeti.Manifold.exists_pos_le_scalarCurvature_of_isCompact_of_eventually_inner_eq`: a uniform
-  positive lower bound on a compact set of parameters and points for a family fixed near a closed
-  set.
-* `TauCeti.Manifold.exists_pos_forall_le_scalarCurvature_of_eventually_inner_eq`: on a compact
-  manifold, a compact family fixed near a closed set and of positive scalar curvature away from it
-  has a common positive lower bound.
+* {forward}`TauCeti.Manifold.exists_pos_le_scalarCurvature_of_isCompact`: a uniform positive lower
+  bound on a compact set of parameters and points where the scalar curvature is positive.
+* {forward}`TauCeti.Manifold.exists_pos_forall_le_scalarCurvature`: a compact family of metrics of
+  positive scalar curvature on a compact manifold has a common positive lower bound.
+* {forward}`TauCeti.Manifold.exists_pos_le_scalarCurvature_of_isCompact_of_eventually_inner_eq`: a
+  uniform positive lower bound on a compact set of parameters and points for a family fixed near a
+  closed set.
+* {forward}`TauCeti.Manifold.exists_pos_forall_le_scalarCurvature_of_eventually_inner_eq`: on a
+  compact manifold, a compact family fixed near a closed set and of positive scalar curvature away
+  from it has a common positive lower bound.
 
 ## References
 
@@ -66,11 +69,11 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   (g : P → ContMDiffRiemannianMetric I ∞ E (fun x : M ↦ TangentSpace I x))
   {ι : Type*} [Fintype ι] [DecidableEq ι] (b : Basis ι ℝ E)
 
-/-- **A uniform scalar-curvature gap on compact sets.** Let `g p` be a family of metrics whose
-chart metrics have Gram matrices, first and second derivatives in the basis `b` depending
+/-- *A uniform scalar-curvature gap on compact sets.* Let $`g(p)` be a family of metrics whose chart
+metrics have Gram matrices, first and second derivatives in the basis {lean}`b` depending
 continuously on the parameter and the chart point at every point of a compact set
-`S ⊆ P × M`. If the scalar curvature of `g p` is positive at `x` for every `(p, x) ∈ S`, then it is
-bounded below on `S` by a positive constant. -/
+$`S \subseteq P \times M`. If the scalar curvature of $`g(p)` is positive at $`x` for every
+$`(p, x) \in S`, then it is bounded below on {lean}`S` by a positive constant. -/
 theorem exists_pos_le_scalarCurvature_of_isCompact {S : Set (P × M)} (hS : IsCompact S)
     (h₀ : ∀ q ∈ S, ContinuousAt (fun r : P × E ↦ LinearMap.toMatrix₂ b b
       ((g r.1).toNondegenerateMetric.chartMetric q.2 r.2).toBilinForm)
@@ -87,9 +90,9 @@ theorem exists_pos_le_scalarCurvature_of_isCompact {S : Set (P × M)} (hS : IsCo
     (by simp [ModelWithCorners.Boundaryless.range_eq_univ]) (h₀ q hq) (h₁ q hq)
     (h₂ q hq)).continuousWithinAt) hpos
 
-/-- **Compact families of metrics of positive scalar curvature have a uniform scalar gap.** On a
+/-- *Compact families of metrics of positive scalar curvature have a uniform scalar gap.* On a
 compact manifold, a family of metrics of positive scalar curvature indexed by a compact space, whose
-chart metrics have Gram matrices, first and second derivatives in the basis `b` depending
+chart metrics have Gram matrices, first and second derivatives in the basis {lean}`b` depending
 continuously on the parameter and the chart point, has scalar curvature bounded below by a common
 positive constant. -/
 theorem exists_pos_forall_le_scalarCurvature [CompactSpace P] [CompactSpace M]
@@ -108,13 +111,14 @@ theorem exists_pos_forall_le_scalarCurvature [CompactSpace P] [CompactSpace M]
     fun q _ ↦ (g q.1).hasPositiveScalarCurvature_iff.1 (hpos q.1) q.2
   exact ⟨ε, hε, fun p x ↦ hle (p, x) (mem_univ _)⟩
 
-/-- **A uniform scalar-curvature gap relative to a closed set.** Let `g p` be a family of metrics,
-all of which agree with a fixed metric `g₀` on a common neighbourhood of a closed set `C`, and let
-`S ⊆ P × M` be compact. Suppose that the scalar curvature of `g₀` is positive at `x` for every
-`(p, x) ∈ S` with `x ∈ C`, and that for every `(p, x) ∈ S` with `x ∉ C` the scalar curvature of
-`g p` is positive at `x` and the chart metrics have Gram matrices, first and second derivatives in
-the basis `b` depending continuously on the parameter and the chart point. Then the scalar
-curvature is bounded below on `S` by a positive constant. -/
+/-- *A uniform scalar-curvature gap relative to a closed set.* Let $`g(p)` be a family of metrics,
+all of which agree with a fixed metric {lean}`g₀` on a common neighbourhood of a closed set
+{lean}`C`, and let $`S \subseteq P \times M` be compact. Suppose that the scalar curvature of
+{lean}`g₀` is positive at $`x` for every $`(p, x) \in S` with $`x \in C`, and that for every
+$`(p, x) \in S` with $`x \notin C` the scalar curvature of $`g(p)` is positive at $`x` and the chart
+metrics have Gram matrices, first and second derivatives in the basis {lean}`b` depending
+continuously on the parameter and the chart point. Then the scalar curvature is bounded below on
+{lean}`S` by a positive constant. -/
 theorem exists_pos_le_scalarCurvature_of_isCompact_of_eventually_inner_eq {S : Set (P × M)}
     (hS : IsCompact S) {C : Set M} (hC : IsClosed C)
     (g₀ : ContMDiffRiemannianMetric I ∞ E (fun x : M ↦ TangentSpace I x))
@@ -156,13 +160,13 @@ theorem exists_pos_le_scalarCurvature_of_isCompact_of_eventually_inner_eq {S : S
     exact (min_le_right _ _).trans hqW.2.le
   · exact (min_le_left _ _).trans (hle q ⟨hq, hqW⟩)
 
-/-- **Compact families fixed near a closed set have a uniform scalar gap.** On a compact manifold,
-let `g p` be a family of metrics, indexed by a compact space, all of which agree with a fixed
-metric `g₀` on a common neighbourhood of a closed set `C`. If the scalar curvature of `g₀` is
-positive on `C`, and outside `C` the scalar curvature of each `g p` is positive and the chart
-metrics have Gram matrices, first and second derivatives in the basis `b` depending continuously
-on the parameter and the chart point, then the scalar curvatures of the metrics `g p` are bounded
-below by a common positive constant. -/
+/-- *Compact families fixed near a closed set have a uniform scalar gap.* On a compact manifold, let
+$`g(p)` be a family of metrics, indexed by a compact space, all of which agree with a fixed metric
+{lean}`g₀` on a common neighbourhood of a closed set {lean}`C`. If the scalar curvature of
+{lean}`g₀` is positive on {lean}`C`, and outside {lean}`C` the scalar curvature of each $`g(p)` is
+positive and the chart metrics have Gram matrices, first and second derivatives in the basis
+{lean}`b` depending continuously on the parameter and the chart point, then the scalar curvatures of
+the metrics $`g(p)` are bounded below by a common positive constant. -/
 theorem exists_pos_forall_le_scalarCurvature_of_eventually_inner_eq [CompactSpace P]
     [CompactSpace M] {C : Set M} (hC : IsClosed C)
     (g₀ : ContMDiffRiemannianMetric I ∞ E (fun x : M ↦ TangentSpace I x))

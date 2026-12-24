@@ -9,6 +9,8 @@ public import TauCeti.Geometry.Manifold.Riemannian.Laplacian
 public import TauCeti.Geometry.Manifold.IsManifold.Basic
 import TauCeti.LinearAlgebra.Trace.Basic
 
+set_option doc.verso true
+
 /-!
 # Hessians on one-dimensional manifolds
 

@@ -10,37 +10,43 @@ public import TauCeti.Geometry.Manifold.Riemannian.Geodesic.Exponential
 public import TauCeti.Geometry.Manifold.Riemannian.Geodesic.Length
 public import TauCeti.Geometry.Manifold.Riemannian.Geodesic.Escape
 import TauCeti.Topology.UniformSpace.UniformEmbedding
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Metric completeness gives geodesic completeness
 
-A maximal geodesic travels at constant speed, so on its maximal interval it is a Lipschitz curve
-for the Riemannian distance.  If that interval had a finite endpoint, the image of the curve would
+A maximal geodesic travels at constant speed, so on its maximal interval it is a Lipschitz curve for
+the Riemannian distance. If that interval had a finite endpoint, the image of the curve would
 therefore be totally bounded, hence relatively compact once the manifold is metrically complete.
-This contradicts the escape lemma for geodesics, `eventually_notMem_nhdsLT_maximalGeodesic`, so no
-such endpoint exists and every geodesic is defined for all time.  The same Lipschitz bound,
-read between the parameters `0` and `1`, says that the exponential map does not increase the
-distance from the base point: `dist p (exp_p v) ≤ ‖v‖`.
+This contradicts the escape lemma for geodesics,
+{name (full := TauCeti.Manifold.eventually_notMem_nhdsLT_maximalGeodesic)}`eventually_notMem_nhdsLT_maximalGeodesic`,
+so no such endpoint exists and every geodesic is defined for all time. The same Lipschitz bound,
+read between the parameters $`0` and $`1`, says that the exponential map does not increase the
+distance from the base point: $`\operatorname{dist} p (\exp_p v) \le \|v\|`.
 
 ## Main results
 
-* `TauCeti.Manifold.lipschitzOnWith_maximalGeodesic`: consequently it is `‖v‖`-Lipschitz there.
-* `TauCeti.Manifold.edist_riemannianExp_le` and `TauCeti.Manifold.dist_riemannianExp_le`: the
-  distance from `p` to `exp_p v` is at most `‖v‖`.
-* `TauCeti.Manifold.closedBall_subset_expDomain_of_isCompact_closedBall`: if the closed ball of
-  radius `R` about `p` is compact, the exponential map at `p` is defined on the closed tangent ball
-  of radius `R`.
-* `TauCeti.Manifold.isGeodesicallyCompleteAt_of_completeSpace`: a complete Riemannian manifold is
-  geodesically complete at every point, with
-  `TauCeti.Manifold.isGeodesicCurveOnFrom_maximalGeodesic_univ` the resulting all-time geodesic
-  and `TauCeti.Manifold.expDomain_eq_univ_of_completeSpace` the resulting everywhere-defined
-  exponential map.
+* {forward}`TauCeti.Manifold.lipschitzOnWith_maximalGeodesic`: consequently it is $`\|v\|`-Lipschitz
+  there.
+* {forward}`TauCeti.Manifold.edist_riemannianExp_le` and
+  {forward}`TauCeti.Manifold.dist_riemannianExp_le`: the distance from $`p` to $`\exp_p v` is at
+  most $`\|v\|`.
+* {forward}`TauCeti.Manifold.closedBall_subset_expDomain_of_isCompact_closedBall`: if the closed
+  ball of radius $`R` about $`p` is compact, the exponential map at $`p` is defined on the closed
+  tangent ball of radius $`R`.
+* {forward}`TauCeti.Manifold.isGeodesicallyCompleteAt_of_completeSpace`: a complete Riemannian
+  manifold is geodesically complete at every point, with
+  {forward}`TauCeti.Manifold.isGeodesicCurveOnFrom_maximalGeodesic_univ` the resulting all-time
+  geodesic and {forward}`TauCeti.Manifold.expDomain_eq_univ_of_completeSpace` the resulting
+  everywhere-defined exponential map.
 
 ## References
 
-* M. P. do Carmo, *Riemannian Geometry*, Birkhäuser, 1992, Ch. 7, §2, Thm. 2.8, the implication
+* M. P. do Carmo, _Riemannian Geometry_, Birkhäuser, 1992, Ch. 7, §2, Thm. 2.8, the implication
   from assertion (c), metric completeness, to assertion (d), geodesic completeness.
-* J. M. Lee, *Introduction to Riemannian Manifolds*, Springer, 2018, Ch. 6, Thm. 6.19.
+* J. M. Lee, _Introduction to Riemannian Manifolds_, Springer, 2018, Ch. 6, Thm. 6.19.
 -/
 
 public section
@@ -67,7 +73,7 @@ variable {p : M} {v : TangentSpace I p}
 
 variable [IsRiemannianManifold I M]
 
-/-- **A maximal geodesic is Lipschitz on its maximal interval**, with its constant speed as
+/-- *A maximal geodesic is Lipschitz on its maximal interval*, with its constant speed as
 Lipschitz constant. -/
 theorem lipschitzOnWith_maximalGeodesic :
     LipschitzOnWith ‖v‖₊ (maximalGeodesic I M p v) (geodesicInterval I M p v) := by
@@ -86,8 +92,9 @@ theorem lipschitzOnWith_maximalGeodesic :
 
 /-! ### The distance bound for the exponential map -/
 
-/-- **The exponential map does not increase the distance from the base point.**  The extended
-distance from `p` to `exp_p v` is at most `‖v‖ₑ`, for every tangent vector `v` at `p`. -/
+/-- *The exponential map does not increase the distance from the base point.* The extended distance
+from {lean}`p` to $`\exp_p v` is at most {lean}`‖v‖ₑ`, for every tangent vector {lean}`v` at
+{lean}`p`. -/
 theorem edist_riemannianExp_le (p : M) (v : TangentSpace I p) :
     edist p (riemannianExp I M p v) ≤ ‖v‖ₑ := by
   by_cases hv : v ∈ expDomain I M p
@@ -105,16 +112,17 @@ variable {M : Type*} [MetricSpace M] [ChartedSpace H M]
   [IsContMDiffRiemannianBundle I ∞ E (fun x : M ↦ TangentSpace I x)]
   [IsRiemannianManifold I M]
 
-/-- The distance from `p` to `exp_p v` is at most `‖v‖`; see `edist_riemannianExp_le`. -/
+/-- The distance from {lean}`p` to $`\exp_p v` is at most $`\|v\|`; see
+{name}`edist_riemannianExp_le`. -/
 theorem dist_riemannianExp_le (p : M) (v : TangentSpace I p) :
     dist p (riemannianExp I M p v) ≤ ‖v‖ := by
   have h := edist_riemannianExp_le (I := I) (M := M) p v
   rwa [← ofReal_norm, edist_le_ofReal (norm_nonneg v)] at h
 
-/-- **Compact continuation of radial geodesics.** If the closed ball of radius `R` about `p` is
-compact, the exponential map at `p` is defined on the closed tangent ball of radius `R`. A maximal
-geodesic of speed `‖v‖ ≤ R` stays in that closed ball up to time `1`, so by the escape lemma it
-cannot stop before. No completeness of `M` is assumed. -/
+/-- *Compact continuation of radial geodesics.* If the closed ball of radius {lean}`R` about
+{lean}`p` is compact, the exponential map at {lean}`p` is defined on the closed tangent ball of
+radius {lean}`R`. A maximal geodesic of speed $`\|v\| \le R` stays in that closed ball up to time
+$`1`, so by the escape lemma it cannot stop before. No completeness of {lean}`M` is assumed. -/
 theorem closedBall_subset_expDomain_of_isCompact_closedBall {p : M} {R : ℝ}
     (hR : IsCompact (Metric.closedBall p R)) :
     Metric.closedBall (0 : TangentSpace I p) R ⊆ expDomain I M p := by
@@ -157,7 +165,7 @@ private theorem isCompact_closure_image_maximalGeodesic [CompleteSpace M] {a b :
     simpa using huniv.image hlip.uniformContinuous
   exact isCompact_iff_totallyBounded_isComplete.2 ⟨htb.closure, isClosed_closure.isComplete⟩
 
-/-- **Metric completeness implies geodesic completeness.**  In a Riemannian manifold which is
+/-- *Metric completeness implies geodesic completeness.*  In a Riemannian manifold which is
 complete for its Riemannian distance, every maximal geodesic is defined for all time.  This is the
 implication from assertion (c) to assertion (d) of do Carmo's Hopf–Rinow theorem. -/
 theorem isGeodesicallyCompleteAt_of_completeSpace [CompleteSpace M] (p : M) :
@@ -189,7 +197,7 @@ theorem isGeodesicallyCompleteAt_of_completeSpace [CompleteSpace M] (p : M) :
   rw [hinterval]
   exact mem_univ 1
 
-/-- In a complete Riemannian manifold the maximal geodesic with initial data `(p, v)` is a
+/-- In a complete Riemannian manifold the maximal geodesic with initial data $`(p, v)` is a
 geodesic on the whole real line. -/
 theorem isGeodesicCurveOnFrom_maximalGeodesic_univ [CompleteSpace M] (p : M)
     (v : TangentSpace I p) :
@@ -201,7 +209,7 @@ theorem isGeodesicCurveOnFrom_maximalGeodesic_univ [CompleteSpace M] (p : M)
     rw [geodesicInterval_eq_preimage_expDomain, hdomain, preimage_univ]
   rwa [hinterval] at h
 
-/-- **The exponential map of a complete Riemannian manifold is everywhere defined**, its domain
+/-- *The exponential map of a complete Riemannian manifold is everywhere defined*, its domain
 being the whole tangent space at every point. -/
 theorem expDomain_eq_univ_of_completeSpace [CompleteSpace M] (p : M) : expDomain I M p = univ :=
   expDomain_eq_univ_iff.2 (isGeodesicallyCompleteAt_of_completeSpace p)

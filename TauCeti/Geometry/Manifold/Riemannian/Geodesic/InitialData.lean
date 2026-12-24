@@ -10,22 +10,25 @@ import TauCeti.Geometry.Manifold.VectorBundle.Section.Extension
 import TauCeti.Geometry.Manifold.VectorBundle.Scalar
 import TauCeti.Geometry.Manifold.VectorBundle.SectionAlongMap.Regularity
 
+set_option doc.verso true
+
 /-!
 # Smooth variations of geodesic initial data
 
-At an initial tangent vector `(p, v)`, one can prescribe both the velocity of the base
+At an initial tangent vector $`(p, v)`, one can prescribe both the velocity of the base
 point and the covariant velocity of the initial vector. The resulting tangent-bundle
 curve is smooth throughout one neighbourhood of zero. Composing it with the geodesic
 flow gives smooth variations with arbitrary infinitesimal initial data.
 
-The construction follows `CovariantDerivative.exists_contMDiffAt_tangentCurve_initialData`,
-strengthening pointwise smoothness to smoothness throughout a fixed neighbourhood. It uses
-a short maximal geodesic and globally smooth section extensions to obtain this stronger
-regularity without a completeness assumption.
+The construction follows
+{name (scope := "TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.AlongCurve.InitialData")}`CovariantDerivative.exists_contMDiffAt_tangentCurve_initialData`,
+strengthening pointwise smoothness to smoothness throughout a fixed neighbourhood. It uses a short
+maximal geodesic and globally smooth section extensions to obtain this stronger regularity without a
+completeness assumption.
 
 ## References
 
-* J. M. Lee, *Introduction to Riemannian Manifolds*, second edition, Chapter 10
+* J. M. Lee, _Introduction to Riemannian Manifolds_, second edition, Chapter 10
   (geodesic variations with prescribed Jacobi initial data).
 -/
 

@@ -11,35 +11,40 @@ public import TauCeti.Geometry.Manifold.Riemannian.Boundary.Weingarten.Basic
 public import TauCeti.Geometry.Manifold.Riemannian.RegularDomain.Boundary
 import TauCeti.Geometry.Manifold.Riemannian.Gradient.NormedSpace
 import TauCeti.Geometry.Manifold.Riemannian.Laplacian
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Closed balls with centre `c` and radius `R` as regular domains
+# Closed balls with centre $`c` and radius $`R` as regular domains
 
-Let `E` be a real inner product space of dimension `n + 1` with its flat metric, `c ∈ E` and
-`R > 0`. The closed ball `D(c, R) = {x | ‖x - c‖² ≤ R²}` is the regular sublevel of
-`x ↦ ‖x - c‖²` at its regular value `R²` (`TauCeti.isRegularValue_norm_sub_sq`), with its
-half-space atlas `TauCeti.closedBallSublevelChartedSpace` and the metric
-`TauCeti.closedBallSublevelRiemannianBundle` pulled back along the inclusion `j : D(c, R) → E`,
-which is smooth (`TauCeti.contMDiff_subtypeVal_closedBallSublevel`).
-The function `x ↦ ‖x - c‖²` has derivative `v ↦ 2 ⟪x - c, v⟫`
-(`TauCeti.hasFDerivAt_norm_sq_sub`), gradient `2 (x - c)`
-(`TauCeti.Manifold.fromTangentSpace_mgradient_norm_sub_sq_model_space`) and Hessian `2 g`
-(`TauCeti.Manifold.hessian_norm_sub_sq_model_space`). The boundary of `D(c, R)` is the
-sphere `{‖x - c‖ = R}` (`TauCeti.boundary_closedBallSublevel`), and at a boundary point `x` this
-gives:
+Let $`E` be a real inner product space of dimension $`n + 1` with its flat metric, $`c \in E` and
+$`R > 0`. The closed ball $`D(c, R) = \{x \mid \|x - c\|^2 \le R^2\}` is the regular sublevel of
+$`x \mapsto \|x - c\|^2` at its regular value $`R^2` ({name}`TauCeti.isRegularValue_norm_sub_sq`),
+with its half-space atlas {forward}`TauCeti.closedBallSublevelChartedSpace` and the metric
+{forward}`TauCeti.closedBallSublevelRiemannianBundle` pulled back along the inclusion
+$`j : D(c, R) \to E`, which is smooth ({forward}`TauCeti.contMDiff_subtypeVal_closedBallSublevel`).
+The function $`x \mapsto \|x - c\|^2` has derivative $`v \mapsto 2 \langle x - c, v \rangle`
+({name (scope := "TauCeti.Analysis.Calculus.FDeriv.Norm")}`TauCeti.hasFDerivAt_norm_sq_sub`),
+gradient $`2 (x - c)` ({name}`TauCeti.Manifold.fromTangentSpace_mgradient_norm_sub_sq_model_space`)
+and Hessian $`2 g` ({name}`TauCeti.Manifold.hessian_norm_sub_sq_model_space`). The boundary of
+$`D(c, R)` is the sphere $`\{\|x - c\| = R\}` ({forward}`TauCeti.boundary_closedBallSublevel`), and
+at a boundary point $`x` this gives:
 
-* `dj(ν_in) = -(x - c) / R` (`TauCeti.mfderiv_inwardUnitNormal_closedBallSublevel`);
-* `II = h / R` for the induced metric `h` of the boundary sphere
-  (`TauCeti.boundarySecondFundamentalForm_closedBallSublevel_eq_inv_smul_boundaryInducedForm`);
-* `S = R⁻¹ id` (`TauCeti.boundaryWeingarten_closedBallSublevel`), every principal curvature is
-  `1 / R` (`TauCeti.boundaryPrincipalCurvatures_closedBallSublevel`) and, for `n ≥ 1`, so is the
-  mean curvature (`TauCeti.boundaryMeanCurvature_closedBallSublevel`);
-* the boundary is strictly convex at every point (`TauCeti.isStrictlyConvexAt_closedBallSublevel`,
-  for every `n`).
+* $`dj(\nu_{\mathrm{in}}) = -(x - c) / R`
+  ({forward}`TauCeti.mfderiv_inwardUnitNormal_closedBallSublevel`);
+* $`\mathrm{II} = h / R` for the induced metric $`h` of the boundary sphere
+  ({forward}`TauCeti.boundarySecondFundamentalForm_closedBallSublevel_eq_inv_smul_boundaryInducedForm`);
+* $`S = R^{-1} id` ({forward}`TauCeti.boundaryWeingarten_closedBallSublevel`), every principal
+  curvature is $`1 / R` ({forward}`TauCeti.boundaryPrincipalCurvatures_closedBallSublevel`) and, for
+  $`n \ge 1`, so is the mean curvature
+  ({forward}`TauCeti.boundaryMeanCurvature_closedBallSublevel`);
+* the boundary is strictly convex at every point
+  ({forward}`TauCeti.isStrictlyConvexAt_closedBallSublevel`, for every $`n`).
 
-The sets are written `{x : E | ‖x - c‖ ^ (2 : ℕ) ≤ R ^ (2 : ℕ)}`: with an unannotated exponent, a
-numeral whose type is still pending inside a binder type blocks the instance search for the
-tangent bundle.
+The sets are written $`\{x : E \mid \|x - c\|^{(2 : \mathbb{N})} \le R^{(2 : \mathbb{N})}\}`: with
+an unannotated exponent, a numeral whose type is still pending inside a binder type blocks the
+instance search for the tangent bundle.
 
 ## References
 
@@ -59,22 +64,22 @@ namespace TauCeti
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   {n : ℕ} (c : E) {R : ℝ} (hR : 0 < R) (hn : finrank ℝ E = n + 1)
 
-/-- The half-space atlas of the closed ball `D(c, R) = {‖x - c‖² ≤ R²}`:
-`TauCeti.scalarRegularSublevelChartedSpace` for the squared distance to `c` at its regular value
-`R²`. -/
+/-- The half-space atlas of the closed ball $`D(c, R) = \{\|x - c\|^2 \le R^2\}`:
+{name}`TauCeti.scalarRegularSublevelChartedSpace` for the squared distance to {lean}`c` at its
+regular value $`R^2`. -/
 abbrev closedBallSublevelChartedSpace :
     ChartedSpace (EuclideanHalfSpace (n + 1)) {x : E | ‖x - c‖ ^ (2 : ℕ) ≤ R ^ (2 : ℕ)} :=
   scalarRegularSublevelChartedSpace ((contMDiff_norm_sub_sq c).of_le ENat.LEInfty.out)
     (isRegularValue_norm_sub_sq c (pow_ne_zero 2 hR.ne')) hn
 
-/-- The closed ball `D(c, R)` is a smooth manifold with boundary. -/
+/-- The closed ball $`D(c, R)` is a smooth manifold with boundary. -/
 theorem isManifold_closedBallSublevel :
     letI := closedBallSublevelChartedSpace c hR hn
     IsManifold (𝓡∂ (n + 1)) ∞ {x : E | ‖x - c‖ ^ (2 : ℕ) ≤ R ^ (2 : ℕ)} :=
   isManifold_scalarRegularSublevel (isRegularValue_norm_sub_sq c (pow_ne_zero 2 hR.ne')) hn
     ENat.LEInfty.out (contMDiff_norm_sub_sq c)
 
-/-- The inclusion of the closed ball `D(c, R)` into `E` is smooth. -/
+/-- The inclusion of the closed ball $`D(c, R)` into {lean}`E` is smooth. -/
 theorem contMDiff_subtypeVal_closedBallSublevel :
     letI := closedBallSublevelChartedSpace c hR hn
     ContMDiff (𝓡∂ (n + 1)) 𝓘(ℝ, E) ∞
@@ -83,8 +88,8 @@ theorem contMDiff_subtypeVal_closedBallSublevel :
     (isRegularValue_norm_sub_sq c (pow_ne_zero 2 hR.ne')) hn ENat.LEInfty.out
     (contMDiff_norm_sub_sq c)
 
-/-- The flat metric of `E` pulled back to the closed ball `D(c, R)` along its inclusion:
-`TauCeti.scalarRegularSublevelMetric` for the squared distance to `c` at `R²`. -/
+/-- The flat metric of {lean}`E` pulled back to the closed ball $`D(c, R)` along its inclusion:
+{name}`TauCeti.scalarRegularSublevelMetric` for the squared distance to {lean}`c` at $`R^2`. -/
 abbrev closedBallSublevelMetric :
     letI := closedBallSublevelChartedSpace c hR hn
     haveI := isManifold_closedBallSublevel c hR hn
@@ -93,8 +98,8 @@ abbrev closedBallSublevelMetric :
   scalarRegularSublevelMetric (contMDiff_norm_sub_sq c)
     (isRegularValue_norm_sub_sq c (pow_ne_zero 2 hR.ne')) hn
 
-/-- The Riemannian structure of the closed ball `D(c, R)` given by
-`TauCeti.closedBallSublevelMetric`. -/
+/-- The Riemannian structure of the closed ball $`D(c, R)` given by
+{name}`TauCeti.closedBallSublevelMetric`. -/
 abbrev closedBallSublevelRiemannianBundle :
     letI := closedBallSublevelChartedSpace c hR hn
     RiemannianBundle
@@ -103,7 +108,7 @@ abbrev closedBallSublevelRiemannianBundle :
   haveI := isManifold_closedBallSublevel c hR hn
   ⟨(closedBallSublevelMetric c hR hn).toRiemannianMetric⟩
 
-/-- The metric `TauCeti.closedBallSublevelMetric` of the closed ball `D(c, R)` is smooth. -/
+/-- The metric {name}`TauCeti.closedBallSublevelMetric` of the closed ball $`D(c, R)` is smooth. -/
 theorem isContMDiffRiemannianBundle_closedBallSublevel :
     letI := closedBallSublevelChartedSpace c hR hn
     haveI := isManifold_closedBallSublevel c hR hn
@@ -116,9 +121,9 @@ theorem isContMDiffRiemannianBundle_closedBallSublevel :
   ⟨(closedBallSublevelMetric c hR hn).inner, (closedBallSublevelMetric c hR hn).contMDiff,
     fun _ _ _ ↦ rfl⟩
 
-/-- **The boundary of `D(c, R)` is the sphere of radius `R` about `c`.** For its half-space
-atlas, the manifold boundary of the closed ball `D(c, R)` consists of its points with
-`‖x - c‖ = R`. -/
+/-- *The boundary of $`D(c, R)` is the sphere of radius {lean}`R` about {lean}`c`.* For its
+half-space atlas, the manifold boundary of the closed ball $`D(c, R)` consists of its points with
+$`\|x - c\| = R`. -/
 theorem boundary_closedBallSublevel :
     letI := closedBallSublevelChartedSpace c hR hn
     (𝓡∂ (n + 1)).boundary {x : E | ‖x - c‖ ^ (2 : ℕ) ≤ R ^ (2 : ℕ)} =
@@ -128,15 +133,15 @@ theorem boundary_closedBallSublevel :
   ext x
   exact pow_left_inj₀ (norm_nonneg _) hR.le two_ne_zero
 
-/-- A boundary point `x` of the closed ball `D(c, R)` lies on the sphere: `‖x - c‖ = R`. -/
+/-- A boundary point $`x` of the closed ball $`D(c, R)` lies on the sphere: $`\|x - c\| = R`. -/
 theorem norm_sub_eq_of_mem_boundary_closedBallSublevel
     (q : letI := closedBallSublevelChartedSpace c hR hn
       (𝓡∂ (n + 1)).boundary {x : E | ‖x - c‖ ^ (2 : ℕ) ≤ R ^ (2 : ℕ)}) :
     ‖((q : {x : E | ‖x - c‖ ^ (2 : ℕ) ≤ R ^ (2 : ℕ)}) : E) - c‖ = R :=
   (Set.ext_iff.1 (boundary_closedBallSublevel c hR hn) q).1 q.property
 
-/-- **The inward unit normal of `D(c, R)`.** The differential of the inclusion `j` maps the
-inward unit normal at a boundary point `x` to `-(x - c) / R`. -/
+/-- *The inward unit normal of $`D(c, R)`.* The differential of the inclusion $`j` maps the
+inward unit normal at a boundary point $`x` to $`-(x - c) / R`. -/
 theorem mfderiv_inwardUnitNormal_closedBallSublevel
     (q : letI := closedBallSublevelChartedSpace c hR hn
       (𝓡∂ (n + 1)).boundary {x : E | ‖x - c‖ ^ (2 : ℕ) ≤ R ^ (2 : ℕ)}) :
@@ -160,9 +165,10 @@ theorem mfderiv_inwardUnitNormal_closedBallSublevel
   congr 1
   field_simp
 
-/-- **The second fundamental form of the sphere of radius `R` about `c`.** At a boundary point
-`q` of `D(c, R)`, `II_q(u, w) = ⟪dj dι u, dj dι w⟫ / R`, where `j : D(c, R) → E` and
-`ι : ∂D(c, R) → D(c, R)` are the inclusions. -/
+/-- *The second fundamental form of the sphere of radius {lean}`R` about {lean}`c`.* At a boundary
+point {lean}`q` of $`D(c, R)`,
+$`\mathrm{II}_q(u, w) = \langle dj(d\iota(u)), dj(d\iota(w)) \rangle / R`, where
+$`j : D(c, R) \to E` and $`\iota : \partial D(c, R) \to D(c, R)` are the inclusions. -/
 theorem boundarySecondFundamentalForm_closedBallSublevel_apply
     (q : letI := closedBallSublevelChartedSpace c hR hn
       (𝓡∂ (n + 1)).boundary {x : E | ‖x - c‖ ^ (2 : ℕ) ≤ R ^ (2 : ℕ)})
@@ -190,8 +196,10 @@ theorem boundarySecondFundamentalForm_closedBallSublevel_apply
     norm_sub_eq_of_mem_boundary_closedBallSublevel c hR hn q, mul_div_mul_left _ _ two_ne_zero,
     TauCeti.Manifold.inner_tangentSpace_vectorSpace]
 
-/-- **`II = h / R` on the sphere of radius `R` about `c`:** the second fundamental form of the
-boundary of `D(c, R)` is `1 / R` times its induced metric, so the sphere is totally umbilic. -/
+/-- *$`\mathrm{II} = h / R` on the sphere of radius {lean}`R` about {lean}`c`:* the second
+fundamental form of the boundary of $`D(c, R)` is $`1 / R` times its induced metric, so the sphere
+is totally umbilic.
+-/
 theorem boundarySecondFundamentalForm_closedBallSublevel_eq_inv_smul_boundaryInducedForm
     (q : letI := closedBallSublevelChartedSpace c hR hn
       (𝓡∂ (n + 1)).boundary {x : E | ‖x - c‖ ^ (2 : ℕ) ≤ R ^ (2 : ℕ)}) :
@@ -211,7 +219,7 @@ theorem boundarySecondFundamentalForm_closedBallSublevel_eq_inv_smul_boundaryInd
       (isRegularValue_norm_sub_sq c (pow_ne_zero 2 hR.ne')) hn).inner_mfderiv,
     TauCeti.Manifold.inner_tangentSpace_vectorSpace, smul_eq_mul, div_eq_inv_mul]
 
-/-- **The Weingarten map of the sphere of radius `R` about `c`** is `S = R⁻¹ id`. -/
+/-- *The Weingarten map of the sphere of radius {lean}`R` about {lean}`c`* is $`S = R^{-1} id`. -/
 theorem boundaryWeingarten_closedBallSublevel
     (q : letI := closedBallSublevelChartedSpace c hR hn
       (𝓡∂ (n + 1)).boundary {x : E | ‖x - c‖ ^ (2 : ℕ) ≤ R ^ (2 : ℕ)}) :
@@ -227,7 +235,8 @@ theorem boundaryWeingarten_closedBallSublevel
   exact (boundaryWeingarten_eq_smul_id_iff q R⁻¹).2
     (boundarySecondFundamentalForm_closedBallSublevel_eq_inv_smul_boundaryInducedForm c hR hn q)
 
-/-- **The principal curvatures of the sphere of radius `R` about `c`** are all `1 / R`. -/
+/-- *The principal curvatures of the sphere of radius {lean}`R` about {lean}`c`* are all $`1 / R`.
+-/
 theorem boundaryPrincipalCurvatures_closedBallSublevel
     (q : letI := closedBallSublevelChartedSpace c hR hn
       (𝓡∂ (n + 1)).boundary {x : E | ‖x - c‖ ^ (2 : ℕ) ≤ R ^ (2 : ℕ)}) (i : Fin n) :
@@ -243,7 +252,8 @@ theorem boundaryPrincipalCurvatures_closedBallSublevel
   exact boundaryPrincipalCurvatures_eq_of_boundaryWeingarten_eq_smul
     (boundaryWeingarten_closedBallSublevel c hR hn q) i
 
-/-- **The mean curvature of the sphere of radius `R` about `c`** is `H = 1 / R`, for `n ≥ 1`. -/
+/-- *The mean curvature of the sphere of radius {lean}`R` about {lean}`c`* is $`H = 1 / R`, for
+$`n \ge 1`. -/
 theorem boundaryMeanCurvature_closedBallSublevel [NeZero n]
     (q : letI := closedBallSublevelChartedSpace c hR hn
       (𝓡∂ (n + 1)).boundary {x : E | ‖x - c‖ ^ (2 : ℕ) ≤ R ^ (2 : ℕ)}) :
@@ -259,8 +269,8 @@ theorem boundaryMeanCurvature_closedBallSublevel [NeZero n]
   exact boundaryMeanCurvature_eq_of_boundaryWeingarten_eq_smul
     (boundaryWeingarten_closedBallSublevel c hR hn q)
 
-/-- **The closed ball `D(c, R)` is strictly convex** at every boundary point:
-`II = h / R` with `R > 0`. -/
+/-- *The closed ball $`D(c, R)` is strictly convex* at every boundary point:
+$`\mathrm{II} = h / R` with $`R > 0`. -/
 theorem isStrictlyConvexAt_closedBallSublevel
     (q : letI := closedBallSublevelChartedSpace c hR hn
       (𝓡∂ (n + 1)).boundary {x : E | ‖x - c‖ ^ (2 : ℕ) ≤ R ^ (2 : ℕ)}) :

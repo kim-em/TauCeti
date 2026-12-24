@@ -9,6 +9,8 @@ public import TauCeti.Geometry.Manifold.Riemannian.Gradient.Lift
 public import TauCeti.Geometry.Manifold.Riemannian.Laplacian
 import TauCeti.Geometry.Manifold.Riemannian.Gradient.Unit
 
+set_option doc.verso true
+
 /-!
 # Hessian pairing of real gradient lifts
 
@@ -17,8 +19,8 @@ is the Hessian scaled by the lift's scalar coefficient.
 
 ## References
 
-* <https://github.com/frenzymath/lean-eval-submissions>
-* <https://github.com/frenzymath/PoincareConjecture>
+* {url}`https://github.com/frenzymath/lean-eval-submissions`
+* {url}`https://github.com/frenzymath/PoincareConjecture`
 -/
 
 public noncomputable section
@@ -38,7 +40,7 @@ variable [IsManifold I 2 M]
   [IsContMDiffRiemannianBundle I 1 E (fun x : M ↦ TangentSpace I x)]
 
 /-- The covariant derivative of a real gradient lift pairs with a level tangent as the Hessian
-scaled by `r / ‖∇f‖²`. -/
+scaled by $`r / \|\nabla f\|^2`. -/
 theorem inner_leviCivitaConnection_gradientLift_real
     (hf : ContMDiffAt I 𝓘(ℝ) 2 f x) (hx : mgradient I f x ≠ 0)
     (r : ℝ) (v w : TangentSpace I x) (hw : mvfderiv I f x w = 0) :

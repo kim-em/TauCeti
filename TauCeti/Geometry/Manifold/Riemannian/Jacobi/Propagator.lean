@@ -7,27 +7,32 @@ module
 
 public import TauCeti.Geometry.Manifold.Riemannian.Jacobi.Flow
 import TauCeti.Geometry.Manifold.VectorField.Regularity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth Jacobi propagation from infinitesimal geodesic initial states
 
-The derivative of the geodesic flow with respect to its initial state sends a tangent
-vector to `TM` to a Jacobi field. The operator `geodesicJacobiPropagator` gives its value
-at each time. Its tangent-bundle lift is jointly smooth in the initial state, its tangent
-vector, and time on the natural geodesic-flow domain. Thus this construction also applies
-to incomplete metrics and to compact segments containing their endpoints.
+The derivative of the geodesic flow with respect to its initial state sends a tangent vector to
+$`TM` to a Jacobi field. The operator
+{forward (full := TangentBundle.geodesicJacobiPropagator)}`geodesicJacobiPropagator` gives its value
+at each time. Its tangent-bundle lift is jointly smooth in the initial state, its tangent vector,
+and time on the natural geodesic-flow domain. Thus this construction also applies to incomplete
+metrics and to compact segments containing their endpoints.
 
-The initial tangent vector is intrinsic data in `T(TM)`. Every differentiable
+The initial tangent vector is intrinsic data in $`T(TM)`. Every differentiable
 initial-state curve with that velocity gives the same
 field. At time zero the propagator is the differential of the bundle projection.
 
-The construction differentiates `contMDiffOn_maximalGeodesic` using Mathlib's tangent-map
-and product-tangent-bundle APIs. Its Jacobi equation follows from
-`isJacobiFieldOn_variationField_maximalGeodesic`.
+The construction differentiates
+{name (full := TauCeti.Manifold.contMDiffOn_maximalGeodesic)}`contMDiffOn_maximalGeodesic` using
+Mathlib's tangent-map and product-tangent-bundle APIs. Its Jacobi equation follows from
+{name (full := TauCeti.Manifold.isJacobiFieldOn_variationField_maximalGeodesic)}`isJacobiFieldOn_variationField_maximalGeodesic`.
 
 ## References
 
-* J. M. Lee, *Introduction to Riemannian Manifolds*, second edition, Chapter 10
+* J. M. Lee, _Introduction to Riemannian Manifolds_, second edition, Chapter 10
   (Jacobi fields and the differential of the geodesic flow).
 -/
 
@@ -51,7 +56,7 @@ variable
   [IsContMDiffRiemannianBundle I ∞ E (fun x : M ↦ TangentSpace I x)]
 
 /-- The linear map taking an infinitesimal geodesic initial state to the Jacobi field's
-value at time `t`. Its geometric properties hold on the natural maximal geodesic interval. -/
+value at time {lean}`t`. Its geometric properties hold on the natural maximal geodesic interval. -/
 def geodesicJacobiPropagator (z : TangentBundle I M) (t : ℝ) :
     TangentSpace I.tangent z →L[ℝ] TangentSpace I (maximalGeodesic I M z.proj z.snd t) :=
   mfderiv I.tangent I (fun w : TangentBundle I M ↦ maximalGeodesic I M w.proj w.snd t) z
@@ -144,7 +149,7 @@ theorem isJacobiFieldOn_geodesicJacobiPropagator (z : TangentBundle I M)
 
 omit [I.Boundaryless] [T2Space M] in
 /-- At time zero the Jacobi field is the base component of its infinitesimal initial state.
-The heterogeneous equality transports the target fibre along `maximalGeodesic_zero`. -/
+The heterogeneous equality transports the target fibre along {name}`maximalGeodesic_zero`. -/
 @[simp]
 theorem geodesicJacobiPropagator_zero (z : TangentBundle I M) (ξ : TangentSpace I.tangent z) :
     HEq (geodesicJacobiPropagator z 0 ξ)

@@ -9,34 +9,39 @@ public import TauCeti.Geometry.Manifold.Riemannian.Hyperbolic.UpperHalfSpace.Con
 public import TauCeti.Geometry.Manifold.Riemannian.Hyperbolic.UpperHalfSpace.Distance
 public import TauCeti.Geometry.Manifold.Riemannian.Laplacian
 import TauCeti.Analysis.Calculus.FDeriv.WithLp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The hyperbolic cosine of the distance to a base point
 
-On the upper half-space model `{(x, t) | 0 < t}` of `E × ℝ` with the hyperbolic metric
-`g = (‖dx‖² + dt²) / t²`, consider
+On the upper half-space model $`\{(x, t) \mid 0 < t\}` of $`E \times \mathbb{R}` with the hyperbolic
+metric $`g = (\|dx\|^2 + dt^2) / t^2`, consider
 
-`u(x, t) = (‖x‖² + t² + 1) / (2 t)`,
+$`u(x, t) = (\|x\|^2 + t^2 + 1) / (2 t)`,
 
-the hyperbolic cosine of the distance to the base point `(0, 1)`
-(`TauCeti.UpperHalfSpace.coshDistBase_eq_cosh_dist`). This file proves that `u` satisfies
+the hyperbolic cosine of the distance to the base point $`(0, 1)`
+({forward}`TauCeti.UpperHalfSpace.coshDistBase_eq_cosh_dist`). This file proves that $`u` satisfies
 
-* `Hess u = u · g` (`TauCeti.UpperHalfSpace.hessian_coshDistBase`),
-* `u ≥ 1` (`TauCeti.UpperHalfSpace.one_le_coshDistBase`), and
-* `|du|² = u² - 1` (`TauCeti.UpperHalfSpace.norm_mgradient_coshDistBase_sq`),
+* $`\operatorname{Hess} u = u \cdot g` ({forward}`TauCeti.UpperHalfSpace.hessian_coshDistBase`),
+* $`u \ge 1` ({forward}`TauCeti.UpperHalfSpace.one_le_coshDistBase`), and
+* $`|du|^2 = u^2 - 1` ({forward}`TauCeti.UpperHalfSpace.norm_mgradient_coshDistBase_sq`),
 
-so that the gradient of `u` vanishes exactly at the base point
-(`TauCeti.UpperHalfSpace.mgradient_coshDistBase_eq_zero_iff`), and for `R ≠ 0` the value
-`cosh R` is a regular value of `u` with `|du| = sinh |R|` on its level set
-(`TauCeti.UpperHalfSpace.norm_mgradient_coshDistBase_of_eq_cosh`). These identities are the input
-for showing that the hyperbolic balls `{u ≤ cosh R}` are strictly convex regular domains.
+so that the gradient of $`u` vanishes exactly at the base point
+({forward}`TauCeti.UpperHalfSpace.mgradient_coshDistBase_eq_zero_iff`), and for $`R \ne 0` the value
+$`\operatorname{cosh}(R)` is a regular value of $`u` with $`|du| = \operatorname{sinh} |R|` on its
+level set ({forward}`TauCeti.UpperHalfSpace.norm_mgradient_coshDistBase_of_eq_cosh`). These
+identities are the input for showing that the hyperbolic balls $`\{u \le \operatorname{cosh} R\}`
+are strictly convex regular domains.
 
 The Hessian is computed on constant coordinate fields from the Levi-Civita connection
-`TauCeti.UpperHalfSpace.leviCivitaConnection_const_apply`.
+{name}`TauCeti.UpperHalfSpace.leviCivitaConnection_const_apply`.
 
 ## Main definitions
 
-* `TauCeti.UpperHalfSpace.coshDistBase`: the function `u(x, t) = (‖x‖² + t² + 1) / (2 t)`.
+* {forward}`TauCeti.UpperHalfSpace.coshDistBase`: the function
+  $`u(x, t) = (\|x\|^2 + t^2 + 1) / (2 t)`.
 
 ## References
 
@@ -58,23 +63,25 @@ variable {E : Type*} [NormedAddCommGroup E]
 local notation "P" => WithLp 2 (E × ℝ)
 local notation "J" => 𝓘(ℝ, P)
 
-/-- The function `u(x, t) = (‖x‖² + t² + 1) / (2 t)` on the upper half-space, written with the
-Euclidean norm `‖(x, t)‖² = ‖x‖² + t²` of `E × ℝ`. It is the hyperbolic cosine of the distance to
-the base point `(0, 1)` (`TauCeti.UpperHalfSpace.coshDistBase_eq_cosh_dist`). -/
+/-- The function $`u(x, t) = (\|x\|^2 + t^2 + 1) / (2 t)` on the upper half-space, written with the
+Euclidean norm $`\|(x, t)\|^2 = \|x\|^2 + t^2` of $`E \times \mathbb{R}`. It is the hyperbolic
+cosine of the distance to the base point $`(0, 1)`
+({forward}`TauCeti.UpperHalfSpace.coshDistBase_eq_cosh_dist`).
+-/
 def coshDistBase (y : UpperHalfSpace E) : ℝ :=
   (‖(y : P)‖ ^ 2 + 1) / (2 * height y)
 
-/-- Unfolding lemma for `TauCeti.UpperHalfSpace.coshDistBase`. -/
+/-- Unfolding lemma for {name}`TauCeti.UpperHalfSpace.coshDistBase`. -/
 theorem coshDistBase_def (y : UpperHalfSpace E) :
     coshDistBase y = (‖(y : P)‖ ^ 2 + 1) / (2 * height y) := by
   rw [coshDistBase]
 
-/-- `u(x, t) = (‖x‖² + t² + 1) / (2 t)`. -/
+/-- $`u(x, t) = (\|x\|^2 + t^2 + 1) / (2 t)`. -/
 theorem coshDistBase_eq (y : UpperHalfSpace E) :
     coshDistBase y = (‖(y : P).fst‖ ^ 2 + height y ^ 2 + 1) / (2 * height y) := by
   rw [coshDistBase_def, WithLp.prod_norm_sq_eq_of_L2, snd_coe, Real.norm_eq_abs, sq_abs]
 
-/-- The defining relation `2 t u = ‖(x, t)‖² + 1`. -/
+/-- The defining relation $`2 t u = \|(x, t)\|^2 + 1`. -/
 theorem two_mul_height_mul_coshDistBase (y : UpperHalfSpace E) :
     2 * height y * coshDistBase y = ‖(y : P)‖ ^ 2 + 1 := by
   rw [coshDistBase_def]
@@ -82,7 +89,7 @@ theorem two_mul_height_mul_coshDistBase (y : UpperHalfSpace E) :
 
 variable [InnerProductSpace ℝ E]
 
-/-- `u` is the hyperbolic cosine of the distance to the base point `(0, 1)`. -/
+/-- $`u` is the hyperbolic cosine of the distance to the base point $`(0, 1)`. -/
 theorem coshDistBase_eq_cosh_dist (y : UpperHalfSpace E) :
     coshDistBase y = cosh (dist y basePoint) := by
   rw [cosh_dist, height_basePoint, coe_basePoint, dist_eq_norm, coshDistBase_def]
@@ -95,22 +102,23 @@ theorem coshDistBase_eq_cosh_dist (y : UpperHalfSpace E) :
   field_simp
   ring
 
-/-- `u ≥ 1`. -/
+/-- $`u \ge 1`. -/
 theorem one_le_coshDistBase (y : UpperHalfSpace E) : 1 ≤ coshDistBase y := by
   rw [coshDistBase_eq_cosh_dist]
   exact one_le_cosh _
 
-/-- `u > 0`. -/
+/-- $`u > 0`. -/
 theorem coshDistBase_pos (y : UpperHalfSpace E) : 0 < coshDistBase y :=
   one_pos.trans_le (one_le_coshDistBase y)
 
-/-- `u = 1` at the base point. -/
+/-- $`u = 1` at the base point. -/
 @[simp] theorem coshDistBase_basePoint : coshDistBase (basePoint : UpperHalfSpace E) = 1 := by
   simp [coshDistBase_eq_cosh_dist]
 
-/-! ### Calculus of the model function on `E × ℝ` -/
+/-! ### Calculus of the model function on $`E \times \mathbb{R}` -/
 
-/-- The model function `p ↦ (‖p‖² + 1) / (2 p.snd)` on `E × ℝ`. -/
+/-- The model function $`p \mapsto (\|p\|^2 + 1) / (2 p_2)`, where $`p_2` is the second component of
+$`p` on $`E \times \mathbb{R}`. -/
 private def model (p : P) : ℝ := (‖p‖ ^ 2 + 1) / (2 * p.snd)
 
 omit [InnerProductSpace ℝ E] in
@@ -152,7 +160,7 @@ private theorem contDiffAt_model {p : P} (hp : p.snd ≠ 0) : ContDiffAt ℝ ω 
   ((contDiff_norm_sq ℝ).contDiffAt.add contDiffAt_const).div
     (contDiffAt_const.mul (WithLp.sndL 2 ℝ E ℝ).contDiff.contDiffAt) (mul_ne_zero two_ne_zero hp)
 
-/-- The directional derivative `p ↦ du_p(w)` of the model function. -/
+/-- The directional derivative $`p \mapsto du_p(w)` of the model function. -/
 private theorem hasFDerivAt_modelDeriv_apply {p : P} (hp : p.snd ≠ 0) (w : P) :
     HasFDerivAt (fun q : P ↦ modelDeriv q w)
       ((p.snd)⁻¹ • (innerSL ℝ w - w.snd • modelDeriv p) -
@@ -176,8 +184,10 @@ private theorem hasFDerivAt_modelDeriv_apply {p : P} (hp : p.snd ≠ 0) (w : P) 
       add_apply, neg_mul, mul_neg]
     ring
 
-/-- The model-space identity behind `Hess u = u g`: the derivative of `p ↦ du_p(b)` in the
-direction `a`, minus `du_p` of the Levi-Civita connection term `∇_a b`, is `u ⟪a, b⟫ / t²`. -/
+/-- The model-space identity behind $`\operatorname{Hess} u = u g`: the derivative of
+$`p \mapsto du_p(b)` in the direction {lean}`a`, minus $`du_p` of the Levi-Civita connection term
+$`\nabla_a b`, is $`u \langle a, b \rangle / t^2`.
+-/
 private theorem modelDeriv_hessian {p : P} (hp : p.snd ≠ 0) (a b : P) :
     ((p.snd)⁻¹ • (innerSL ℝ b - b.snd • modelDeriv p) -
           ((p.snd ^ 2)⁻¹ * (inner ℝ p b - model p * b.snd)) • WithLp.sndL 2 ℝ E ℝ) a -
@@ -192,7 +202,8 @@ private theorem modelDeriv_hessian {p : P} (hp : p.snd ≠ 0) (a b : P) :
 
 /-! ### Reading manifold derivatives in the model -/
 
-/-- The differential of `u` read in the model: `du(a) = (⟪(x, t), a⟫ - u aₜ) / t`. -/
+/-- The differential of $`u` read in the model: $`du(a) = (\langle (x, t), a \rangle - u a_t) / t`.
+-/
 theorem mvfderiv_coshDistBase_apply (x : UpperHalfSpace E) (v : TangentSpace J x) :
     mvfderiv J coshDistBase x v =
       (inner ℝ (x : P) (tangentSpaceCastModel J x v) -
@@ -202,26 +213,26 @@ theorem mvfderiv_coshDistBase_apply (x : UpperHalfSpace E) (v : TangentSpace J x
   rw [mvfderiv_comp_coe_apply, (hasFDerivAt_model hx).fderiv,
     modelDeriv_apply, snd_coe, coshDistBase_eq_model]
 
-/-- The differential of `u` on the tangent vector with model reading `c` is the derivative of the
-model function. -/
+/-- The differential of $`u` on the tangent vector with model reading {lean}`c` is the derivative of
+the model function. -/
 private theorem mvfderiv_coshDistBase_symm_apply (x : UpperHalfSpace E) (c : P) :
     mvfderiv J coshDistBase x ((tangentSpaceCastModel J x).symm c) = modelDeriv (coe x) c := by
   have hx := snd_coe_ne_zero x
   rw [coshDistBase_eq_model_comp, mvfderiv_comp_coe_apply, (hasFDerivAt_model hx).fderiv]
 
-/-- `u` is analytic on the upper half-space. -/
+/-- $`u` is analytic on the upper half-space. -/
 theorem contMDiff_coshDistBase : ContMDiff J 𝓘(ℝ) ω (coshDistBase : UpperHalfSpace E → ℝ) := by
   intro x
   have hx := snd_coe_ne_zero x
   rw [coshDistBase_eq_model_comp]
   exact (contDiffAt_model hx).contMDiffAt.comp x (contMDiff_coe x)
 
-/-! ### The gradient and `|du|² = u² - 1` -/
+/-! ### The gradient and $`|du|^2 = u^2 - 1` -/
 
 variable [FiniteDimensional ℝ E]
 
-/-- The hyperbolic gradient of `u` is `t ((x, t) - u eₜ)` in the model, where `eₜ` is the vertical
-unit vector. -/
+/-- The hyperbolic gradient of $`u` is $`t ((x, t) - u e_t)` in the model, where $`e_t` is the
+vertical unit vector. -/
 theorem mgradient_coshDistBase (x : UpperHalfSpace E) :
     mgradient J coshDistBase x =
       (tangentSpaceCastModel J x).symm
@@ -234,7 +245,7 @@ theorem mgradient_coshDistBase (x : UpperHalfSpace E) :
   rw [WithLp.inner_toLp_zero_one_left]
   field_simp [(height_pos x).ne']
 
-/-- `|du|² = u² - 1` for the hyperbolic metric. -/
+/-- $`|du|^2 = u^2 - 1` for the hyperbolic metric. -/
 theorem norm_mgradient_coshDistBase_sq (x : UpperHalfSpace E) :
     ‖mgradient J coshDistBase x‖ ^ 2 = coshDistBase x ^ 2 - 1 := by
   have key : ‖(x : P) - coshDistBase x • WithLp.toLp 2 ((0 : E), (1 : ℝ))‖ ^ 2 =
@@ -246,7 +257,7 @@ theorem norm_mgradient_coshDistBase_sq (x : UpperHalfSpace E) :
   rw [mgradient_coshDistBase, norm_def, ContinuousLinearEquiv.apply_symm_apply, norm_smul,
     Real.norm_eq_abs, abs_of_pos (height_pos x), mul_div_cancel_left₀ _ (height_pos x).ne', key]
 
-/-- The gradient of `u` vanishes exactly at the base point `(0, 1)`. -/
+/-- The gradient of $`u` vanishes exactly at the base point $`(0, 1)`. -/
 theorem mgradient_coshDistBase_eq_zero_iff (x : UpperHalfSpace E) :
     mgradient J coshDistBase x = 0 ↔ x = basePoint := by
   constructor
@@ -262,8 +273,8 @@ theorem mgradient_coshDistBase_eq_zero_iff (x : UpperHalfSpace E) :
     rw [coshDistBase_basePoint] at h
     simpa using h
 
-/-- On the level set `{u = cosh R}` the gradient of `u` has length `sinh |R|`; for `R ≠ 0` it is
-nonzero, so `cosh R` is a regular value of `u`. -/
+/-- On the level set $`\{u = \operatorname{cosh} R\}` the gradient of $`u` has length
+{lean}`sinh |R|`; for $`R \ne 0` it is nonzero, so {lean}`cosh R` is a regular value of $`u`. -/
 theorem norm_mgradient_coshDistBase_of_eq_cosh {x : UpperHalfSpace E} {R : ℝ}
     (h : coshDistBase x = cosh R) :
     ‖mgradient J coshDistBase x‖ = sinh |R| := by
@@ -272,16 +283,18 @@ theorem norm_mgradient_coshDistBase_of_eq_cosh {x : UpperHalfSpace E} {R : ℝ}
     cosh_sq]
   ring
 
-/-- For `R ≠ 0`, the gradient of `u` does not vanish on the level set `{u = cosh R}`. -/
+/-- For $`R \ne 0`, the gradient of $`u` does not vanish on the level set
+$`\{u = \operatorname{cosh} R\}`. -/
 theorem mgradient_coshDistBase_ne_zero_of_eq_cosh {x : UpperHalfSpace E} {R : ℝ} (hR : R ≠ 0)
     (h : coshDistBase x = cosh R) :
     mgradient J coshDistBase x ≠ 0 := by
   rw [← norm_ne_zero_iff, norm_mgradient_coshDistBase_of_eq_cosh h]
   exact (sinh_pos_iff.2 (abs_pos.2 hR)).ne'
 
-/-! ### `Hess u = u g` -/
+/-! ### $`\operatorname{Hess} u = u g` -/
 
-/-- The Hessian of `u` for the hyperbolic metric is `u` times the metric: `Hess u = u g`. -/
+/-- The Hessian of $`u` for the hyperbolic metric is $`u` times the metric:
+$`\operatorname{Hess} u = u g`. -/
 theorem hessian_coshDistBase (x : UpperHalfSpace E) (v w : TangentSpace J x) :
     hessian J coshDistBase x v w = coshDistBase x * inner ℝ v w := by
   set a := tangentSpaceCastModel J x v
@@ -316,13 +329,14 @@ theorem hessian_coshDistBase (x : UpperHalfSpace E) (v w : TangentSpace J x) :
 /-! ### Checks at explicit points -/
 
 omit [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] in
-/-- At `(0, 2)`, `u = cosh (log 2)`, which is `5/4` (`Real.cosh_log`). -/
+/-- At $`(0, 2)`, {forward_lean}`u = cosh (log 2)`, which is $`5/4` ({name}`Real.cosh_log`). -/
 theorem coshDistBase_zero_two :
     coshDistBase (mk (WithLp.toLp 2 ((0 : E), (2 : ℝ))) (by simp)) = cosh (log 2) := by
   rw [coshDistBase_eq, coe_mk, height_mk, cosh_log two_pos]
   norm_num
 
-/-- At `(0, 2)`, `|du| = sinh (log 2)`, which is `3/4` (`Real.sinh_log`). -/
+/-- At $`(0, 2)`, $`|du| = \operatorname{sinh}(\operatorname{log} 2)`, which is $`3/4`
+({name}`Real.sinh_log`). -/
 theorem norm_mgradient_coshDistBase_zero_two :
     ‖mgradient J coshDistBase (mk (WithLp.toLp 2 ((0 : E), (2 : ℝ))) (by simp))‖ =
       sinh (log 2) := by

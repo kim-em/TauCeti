@@ -13,6 +13,8 @@ public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvatu
 import TauCeti.Analysis.Calculus.FDeriv.ContinuousLinearMap
 import Mathlib.Analysis.Calculus.Deriv.Mul
 
+set_option doc.verso true
+
 /-!
 # Exponential Jacobi fields in the radial parallel frame
 
@@ -27,7 +29,7 @@ Riemann curvature norm there and the squared length of the initial radial vector
 
 ## References
 
-* J. Morgan and G. Tian, *Ricci Flow and the Poincaré Conjecture*, Lemma 5.7.
+* J. Morgan and G. Tian, _Ricci Flow and the Poincaré Conjecture_, Lemma 5.7.
 * https://github.com/frenzymath/lean-eval-submissions
 * https://github.com/frenzymath/PoincareConjecture
 -/
@@ -77,7 +79,8 @@ theorem radialJacobiCurvature_apply (h : IsNormalDomain I M p U)
   rfl
 
 /-- The radial Jacobi curvature operator has norm at most the full curvature norm at
-`exp (t • x)` at time `t`, multiplied by the squared norm of the initial radial vector. -/
+$`\exp (t \cdot x)` at time {lean}`t`, multiplied by the squared norm of the initial radial vector.
+-/
 theorem norm_radialJacobiCurvature_le (h : IsNormalDomain I M p U)
     (b : OrthonormalBasis ι ℝ (TangentSpace I p)) {l r : ℝ} (hlr : l < r)
     {x : TangentSpace I p}

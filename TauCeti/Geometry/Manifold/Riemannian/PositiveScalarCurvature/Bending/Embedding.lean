@@ -12,15 +12,18 @@ import TauCeti.Geometry.Manifold.Immersion.Differential
 import Mathlib.Topology.Order.IntermediateValue
 import Mathlib.Analysis.Calculus.Deriv.MeanValue
 import Mathlib.Analysis.InnerProductSpace.Calculus
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The hypersurface swept out by a bending curve
 
 A Gromov–Lawson bending curve sweeps out the cylinder over the unit sphere by
-`(u, t) ↦ (r(t) u, h(t))`. This parametrization is a smooth embedding: it is
+$`(u, t) \mapsto (r(t) u, h(t))`. This parametrization is a smooth embedding: it is
 both an immersion and a topological embedding.
 In particular the horizontal and vertical pieces do not introduce self-intersections.
-The scalar coordinate `h - r` has strictly positive derivative, even where either the
+The scalar coordinate $`h - r` has strictly positive derivative, even where either the
 radius or the height is constant. Together with radial normalization it recovers the
 sphere coordinate and controls the inverse parametrization.
 
@@ -31,10 +34,10 @@ native sphere manifold of a finite-dimensional real inner product space.
 
 ## Main results
 
-* `IsGromovLawsonBendingCurve.isEmbedding_bendingHypersurface`: the swept cylinder is
-  topologically embedded.
-* `IsGromovLawsonBendingCurve.isSmoothEmbedding_bendingHypersurface`: in finite dimensions
-  the parametrization is a smooth embedding, including at both straight ends.
+* {forward (full := TauCeti.IsGromovLawsonBendingCurve.isEmbedding_bendingHypersurface)}`IsGromovLawsonBendingCurve.isEmbedding_bendingHypersurface`:
+  the swept cylinder is topologically embedded.
+* {forward (full := TauCeti.IsGromovLawsonBendingCurve.isSmoothEmbedding_bendingHypersurface)}`IsGromovLawsonBendingCurve.isSmoothEmbedding_bendingHypersurface`:
+  in finite dimensions the parametrization is a smooth embedding, including at both straight ends.
 
 ## References
 
@@ -51,7 +54,7 @@ noncomputable section
 
 namespace TauCeti
 
-/-- The cylinder swept out by rotating the radius-height curve `(r, h)` about the height axis. -/
+/-- The cylinder swept out by rotating the radius-height curve $`(r, h)` about the height axis. -/
 def bendingHypersurface {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
     (r h : ℝ → ℝ) (p : sphere (0 : V) 1 × ℝ) : V × ℝ :=
   (r p.2 • (p.1 : V), h p.2)
@@ -65,7 +68,7 @@ namespace IsGromovLawsonBendingCurve
 
 variable {q : ℕ} {R₀ C r₀ : ℝ} {r h θ v : ℝ → ℝ}
 
-/-- The derivative of height minus radius is the speed times `sin θ + cos θ`. -/
+/-- The derivative of height minus radius is the speed times $`\sin \theta + \cos \theta`. -/
 theorem hasDerivAt_height_sub_radius
     (hγ : IsGromovLawsonBendingCurve q R₀ C r₀ r h θ v) (t : ℝ) :
     HasDerivAt (fun s ↦ h s - r s) (v t * (sin (θ t) + cos (θ t))) t := by

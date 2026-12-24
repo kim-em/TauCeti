@@ -11,52 +11,58 @@ public import TauCeti.Geometry.Manifold.Riemannian.Jacobi.Exponential.Basic
 import TauCeti.Analysis.InnerProductSpace.Projection.Basic
 import TauCeti.Analysis.Normed.Module.Ball
 import TauCeti.Geometry.Manifold.IsManifold.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The mean curvature of small geodesic spheres
 
-Let `p` be a point of a Riemannian manifold `M` of dimension `n`, and `d = d(p, ·)`. The geodesic
-sphere of radius `t` about `p` is the image of the unit sphere of `T_p M` under
-`u ↦ exp_p (t u)`. A tangent vector `w ⊥ v` to the unit sphere at `v` is carried to the
-exponential Jacobi field `J_w(t) = d(exp_p)_(t v) (t w)`, so in these polar coordinates the metric
-induced on the geodesic sphere of radius `t` has, in a basis `b` of `v^⊥`, the Gram matrix
-`A(t) = (⟪J_(b i)(t), J_(b j)(t)⟫)`.
+Let $`p` be a point of a Riemannian manifold $`M` of dimension $`n`, and $`d = d(p, \cdot)`. The
+geodesic sphere of radius $`t` about $`p` is the image of the unit sphere of $`T_p M` under
+$`u \mapsto \exp_p(t u)`. A tangent vector $`w \bot v` to the unit sphere at $`v` is carried to the
+exponential Jacobi field $`J_w(t) = d(\exp_p)_{t v} (t w)`, so in these polar coordinates the metric
+induced on the geodesic sphere of radius $`t` has, in a basis $`b` of $`v^\perp`, the Gram matrix
+$`A(t) = (\langle J_{b i}(t), J_{b j}(t) \rangle)`.
 
-This file computes the logarithmic derivative of this Gram matrix and estimates it near the
-centre. By the Gauss lemma
-(`TauCeti.Manifold.IsNormalDomain.inner_mgradient_dist_mfderiv_riemannianExp_eq_zero`) the fields
-`J_(b i)(t)` lie in the orthogonal complement `K` of `grad d`, the tangent space of the geodesic
-sphere, and they form a basis of it. The covariant
-derivative of `J_w` along the radial geodesic is the distance Hessian applied to `J_w`, so
-`A' = 2 [Hess d|_K]`, the matrix of the restricted Hessian in the basis `J`. Hence
-`tr (A⁻¹ A') = 2 tr_K (Hess d)`, twice the metric trace of `Hess d` on `K`: twice the mean
-curvature of the geodesic sphere, in the sign convention in which the round sphere of radius `t`
-has mean curvature `(n - 1) / t`. On `K` the Hessian is `g / d + O(1)`
-(`TauCeti.Manifold.exists_abs_hessian_dist_sub_inner_div_le`), and `K` has dimension `n - 1`. So
+This file computes the logarithmic derivative of this Gram matrix and estimates it near the centre.
+By the Gauss lemma
+({name}`TauCeti.Manifold.IsNormalDomain.inner_mgradient_dist_mfderiv_riemannianExp_eq_zero`) the
+fields $`J_{b i}(t)` lie in the orthogonal complement $`K` of $`\operatorname{grad}(d)`, the tangent
+space of the geodesic sphere, and they form a basis of it. The covariant derivative of $`J_w` along
+the radial geodesic is the distance Hessian applied to $`J_w`, so
+$`A' = 2 [\operatorname{Hess} d|_K]`, the matrix of the restricted Hessian in the basis $`J`. Hence
+$`\operatorname{tr}(A^{-1} A') = 2 \operatorname{tr}_K(\operatorname{Hess} d)`, twice the metric
+trace of $`\operatorname{Hess} d` on $`K`: twice the mean curvature of the geodesic sphere, in the
+sign convention in which the round sphere of radius $`t` has mean curvature $`(n - 1) / t`. On $`K`
+the Hessian is $`g / d + O(1)` ({name}`TauCeti.Manifold.exists_abs_hessian_dist_sub_inner_div_le`),
+and $`K` has dimension $`n - 1`. So
 
-`tr (A⁻¹ A') = 2 (n - 1) / t + O(1)`,
+$`tr(A^{-1}(A')) = 2 (n - 1) / t + O(1)`,
 
-uniformly in the unit direction `v` and in the basis `b`. This is the trace estimate for the
+uniformly in the unit direction $`v` and in the basis $`b`. This is the trace estimate for the
 distance tubes about a point, read in polar coordinates, which the bending step of the
 Gromov–Lawson surgery construction consumes.
 
 ## Main results
 
-* `TauCeti.Manifold.IsNormalDomain.hasDerivAt_inner_mfderiv_riemannianExp`: the derivative of
-  `⟪J_w(t), J_w'(t)⟫` is `2 Hess d (J_w(t), J_w'(t))` for `w, w' ⊥ v`.
-* `TauCeti.Manifold.IsNormalDomain.exists_basis_orthogonal_mgradient_dist`: the Jacobi fields
-  `d(exp_p)_(t v) (t b_i)` of a basis `b` of `v^⊥` form a basis of the tangent space of the
-  geodesic sphere through `exp_p (t v)`.
-* `TauCeti.Manifold.exists_abs_metricTrace_hessian_dist_sub_le`: near `p` the metric trace of the
-  distance Hessian on the orthogonal complement of `grad d` is `(n - 1) / d + O(1)`.
-* `TauCeti.Manifold.IsNormalDomain.trace_inv_gram_mul_deriv_inner_mfderiv_riemannianExp`:
-  `tr (A⁻¹ A') = 2 tr_K (Hess d)`.
-* `TauCeti.Manifold.exists_abs_trace_inv_gram_mul_deriv_inner_mfderiv_riemannianExp_sub_le`: the
-  uniform estimate `|tr (A⁻¹ A') - 2 (n - 1) / t| ≤ C` for small `t`.
+* {forward}`TauCeti.Manifold.IsNormalDomain.hasDerivAt_inner_mfderiv_riemannianExp`: the derivative
+  of $`\langle J_w(t), J_{w'}(t) \rangle` is $`2 \operatorname{Hess} d(J_w(t), J_{w'}(t))` for
+  $`w, w' \bot v`.
+* {forward}`TauCeti.Manifold.IsNormalDomain.exists_basis_orthogonal_mgradient_dist`: the Jacobi
+  fields $`d(\exp_p)_{t v} (t b_i)` of a basis $`b` of $`v^\perp` form a basis of the tangent space
+  of the geodesic sphere through $`\exp_p(t(v))`.
+* {forward}`TauCeti.Manifold.exists_abs_metricTrace_hessian_dist_sub_le`: near $`p` the metric trace
+  of the distance Hessian on the orthogonal complement of $`\operatorname{grad}(d)` is
+  $`(n - 1) / d + O(1)`.
+* {forward}`TauCeti.Manifold.IsNormalDomain.trace_inv_gram_mul_deriv_inner_mfderiv_riemannianExp`:
+  $`\operatorname{tr}(A^{-1} A') = 2 \operatorname{tr}_K(\operatorname{Hess} d)`.
+* {forward}`TauCeti.Manifold.exists_abs_trace_inv_gram_mul_deriv_inner_mfderiv_riemannianExp_sub_le`:
+  the uniform estimate $`|tr (A^{-1} A') - 2 (n - 1) / t| \le C` for small $`t`.
 
 ## References
 
-* J. M. Lee, *Introduction to Riemannian Manifolds*, second edition, Springer, 2018, Chapters 6,
+* J. M. Lee, _Introduction to Riemannian Manifolds_, second edition, Springer, 2018, Chapters 6,
   10 and 11.
 * M. Gromov, H. B. Lawson, *The classification of simply connected manifolds of positive scalar
   curvature*, Ann. of Math. 111 (1980), 423–434, proof of Theorem A (the principal curvatures of
@@ -80,10 +86,10 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 
 namespace IsNormalDomain
 
-/-- **The derivative of the polar Gram matrix of a geodesic sphere.** On a metric normal ball,
-for a unit vector `v` and directions `w, w' ⊥ v`, the pairing of the exponential Jacobi fields
-`J_w(s) = d(exp_p)_(s v) (s w)` and `J_w'(s)` has derivative `2 Hess d (J_w(t), J_w'(t))` at every
-`0 < t < R`, where `d = d(p, ·)`. -/
+/-- *The derivative of the polar Gram matrix of a geodesic sphere.* On a metric normal ball, for a
+unit vector {lean}`v` and directions $`w, w' \bot v`, the pairing of the exponential Jacobi fields
+$`J_w(s) = d(\exp_p)_{s v} (s w)` and $`J_w'(s)` has derivative
+$`2 \operatorname{Hess} d(J_w(t), J_{w'}(t))` at every $`0 < t < R`, where $`d = d(p, \cdot)`. -/
 theorem hasDerivAt_inner_mfderiv_riemannianExp (h : IsNormalDomain I M p U)
     (hU : Metric.ball 0 R ⊆ U) {v w w' : TangentSpace I p} (hv : ‖v‖ = 1)
     (hw : ⟪v, w⟫_ℝ = 0) (hw' : ⟪v, w'⟫_ℝ = 0) (ht : 0 < t) (htR : t < R) :
@@ -114,10 +120,11 @@ theorem hasDerivAt_inner_mfderiv_riemannianExp (h : IsNormalDomain I M p U)
     h.inner_alongCurve_mfderiv_riemannianExp_eq_hessian_dist_of_inner_eq_zero hU hv hw' ht htR,
     h.hessian_dist_symm hU hq hne, ← two_mul]
 
-/-- **The exponential Jacobi fields span the tangent space of a geodesic sphere.** On a metric
-normal ball, let `v` be a unit vector, `b` a basis of `v^⊥` and `0 < t < R`. Then the exponential
-Jacobi fields `d(exp_p)_(t v) (t b_i)` form a basis of the orthogonal complement of the gradient of
-the distance from `p`, the tangent space of the geodesic sphere through `exp_p (t v)`. -/
+/-- *The exponential Jacobi fields span the tangent space of a geodesic sphere.* On a metric normal
+ball, let {lean}`v` be a unit vector, {lean}`b` a basis of $`v^\perp` and $`0 < t < R`. Then the
+exponential Jacobi fields $`d(\exp_p)_{t v} (t b_i)` form a basis of the orthogonal complement of
+the gradient of the distance from {lean}`p`, the tangent space of the geodesic sphere through
+$`\exp_p(t(v))`. -/
 theorem exists_basis_orthogonal_mgradient_dist (h : IsNormalDomain I M p U)
     (hU : Metric.ball 0 R ⊆ U) {ι : Type*} {v : TangentSpace I p} (hv : ‖v‖ = 1)
     (b : Basis ι ℝ (ℝ ∙ v)ᗮ) (ht : 0 < t) (htR : t < R) :
@@ -159,11 +166,12 @@ theorem exists_basis_orthogonal_mgradient_dist (h : IsNormalDomain I M p U)
       TauCeti.finrank_tangentSpace, TauCeti.finrank_tangentSpace]
   exact ⟨Basis.mk hli (hli.span_eq_top_of_card_eq_finrank' hcard).ge, fun i ↦ by simp [c']⟩
 
-/-- **The logarithmic derivative of the polar Gram matrix of a geodesic sphere.** On a metric
-normal ball, let `v` be a unit vector, `b` a basis of `v^⊥` and `0 < t < R`. Let `A(s)` be the
-Gram matrix of the exponential Jacobi fields `d(exp_p)_(s v) (s b_i)`, the metric of the geodesic
-sphere of radius `s` in polar coordinates. Then `tr (A⁻¹ A')` at `t` is twice the metric trace of
-the distance Hessian on the tangent space of the geodesic sphere through `exp_p (t v)`. -/
+/-- *The logarithmic derivative of the polar Gram matrix of a geodesic sphere.* On a metric normal
+ball, let {lean}`v` be a unit vector, {lean}`b` a basis of $`v^\perp` and $`0 < t < R`. Let $`A(s)`
+be the Gram matrix of the exponential Jacobi fields $`d(\exp_p)_{s v} (s b_i)`, the metric of the
+geodesic sphere of radius $`s` in polar coordinates. Then $`tr(A^{-1}(A'))` at {lean}`t` is twice
+the metric trace of the distance Hessian on the tangent space of the geodesic sphere through
+$`\exp_p(t(v))`. -/
 theorem trace_inv_gram_mul_deriv_inner_mfderiv_riemannianExp (h : IsNormalDomain I M p U)
     (hU : Metric.ball 0 R ⊆ U) {ι : Type*} [Fintype ι] [DecidableEq ι] {v : TangentSpace I p}
     (hv : ‖v‖ = 1) (b : Basis ι ℝ (ℝ ∙ v)ᗮ) (ht : 0 < t) (htR : t < R) :
@@ -206,10 +214,10 @@ theorem trace_inv_gram_mul_deriv_inner_mfderiv_riemannianExp (h : IsNormalDomain
 
 end IsNormalDomain
 
-/-- **The mean curvature of small geodesic spheres.** Near `p` and off `p`, the metric trace of
-the Hessian of the distance `d = d(p, ·)` on the orthogonal complement of `grad d`, the tangent
-space of the geodesic sphere through `q`, is `(n - 1) / d + O(1)`, where `n` is the dimension of
-`M`. -/
+/-- *The mean curvature of small geodesic spheres.* Near {lean}`p` and off {lean}`p`, the metric
+trace of the Hessian of the distance $`d = d(p, \cdot)` on the orthogonal complement of
+$`\operatorname{grad}(d)`, the tangent space of the geodesic sphere through $`q`, is
+$`(n - 1) / d + O(1)`, where $`n` is the dimension of {lean}`M`. -/
 theorem exists_abs_metricTrace_hessian_dist_sub_le (p : M) :
     ∃ r > 0, ∃ C ≥ 0, ∀ q, q ≠ p → dist p q < r →
       |LinearMap.BilinMap.metricTrace
@@ -254,11 +262,11 @@ theorem exists_abs_metricTrace_hessian_dist_sub_le (p : M) :
         gcongr
         exact_mod_cast (Nat.le_succ _).trans_eq hK
 
-/-- **The trace estimate for the distance tubes about a point.** Let `n` be the dimension of
-`M`. There are `r > 0` and `C` such that, for every unit vector `v ∈ T_p M`, every basis `b` of
-`v^⊥` and every `0 < t < r`, the Gram matrix `A(s)` of the exponential Jacobi fields
-`d(exp_p)_(s v) (s b_i)`, the metric of the geodesic sphere of radius `s` in polar coordinates,
-satisfies `|tr (A⁻¹ A') - 2 (n - 1) / t| ≤ C` at `t`. -/
+/-- *The trace estimate for the distance tubes about a point.* Let $`n` be the dimension of
+{lean}`M`. There are $`r > 0` and $`C` such that, for every unit vector $`v \in T_p M`, every basis
+$`b` of $`v^\perp` and every $`0 < t < r`, the Gram matrix $`A(s)` of the exponential Jacobi fields
+$`d(\exp_p)_{s v} (s b_i)`, the metric of the geodesic sphere of radius $`s` in polar coordinates,
+satisfies $`|tr (A^{-1} A') - 2 (n - 1) / t| \le C` at $`t`. -/
 theorem exists_abs_trace_inv_gram_mul_deriv_inner_mfderiv_riemannianExp_sub_le (p : M)
     (ι : Type*) [Fintype ι] [DecidableEq ι] :
     ∃ r > 0, ∃ C ≥ 0, ∀ v : TangentSpace I p, ‖v‖ = 1 → ∀ b : Basis ι ℝ (ℝ ∙ v)ᗮ,

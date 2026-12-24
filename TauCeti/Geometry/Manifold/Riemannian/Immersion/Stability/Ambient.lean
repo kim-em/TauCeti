@@ -11,6 +11,8 @@ public import TauCeti.Geometry.Manifold.Riemannian.Gradient.Pullback
 public import Mathlib.Data.EReal.Operations
 import Mathlib.MeasureTheory.Integral.Bochner.Basic
 
+set_option doc.verso true
+
 /-!
 # Stability tested by compactly supported ambient functions
 
@@ -21,10 +23,10 @@ contributions are nonnegative extended integrals, so they may be infinite.
 
 ## References
 
-* Leon Simon, *Stable minimal hypersurfaces in ℝ^(N+1+ℓ) with singular set an arbitrary closed
-  K ⊂ {0} × ℝ^ℓ*, Annals of Mathematics 197 (2023), §1, inequality (1.2),
-  [doi:10.4007/annals.2023.197.3.4](https://doi.org/10.4007/annals.2023.197.3.4).
-* Leon Simon, *A Liouville-type theorem for stable minimal hypersurfaces*, Ars Inveniendi
+* Leon Simon, _Stable minimal hypersurfaces in $`\mathbb{R}^{N+1+\ell}` with singular set an
+  arbitrary closed $`K \subset \{0\} \times \mathbb{R}^\ell`_, Annals of Mathematics 197 (2023), §1,
+  inequality (1.2), [doi:10.4007/annals.2023.197.3.4](https://doi.org/10.4007/annals.2023.197.3.4).
+* Leon Simon, _A Liouville-type theorem for stable minimal hypersurfaces_, Ars Inveniendi
   Analytica (2021), Paper No. 5, §1, formula (1.4),
   [arXiv:2101.06404v2](https://arxiv.org/abs/2101.06404v2).
 -/
@@ -65,8 +67,8 @@ theorem ambientTestWeightedEnergy_def (f : M → N) (μ : Measure M) (w : C(N, �
   unfold ambientTestWeightedEnergy
   rfl
 
-/-- The inverse-square weighted mass `∫ w⁻² ζ²` of a test along the immersion, in `[0, ∞]`. The
-weight may vanish, and its inverse there is infinite. -/
+/-- The inverse-square weighted mass $`\int w^{-2} \zeta^2` of a test along the immersion, in
+$`[0, \infty]`. The weight may vanish, and its inverse there is infinite. -/
 def ambientTestWeightMass (f : M → N) (μ : Measure M) (w : C(N, ℝ≥0)) (ζ : N → ℝ) : ℝ≥0∞ :=
   ∫⁻ x, ((w (f x) : ℝ≥0∞)⁻¹) ^ 2 * ENNReal.ofReal (ζ (f x) ^ 2) ∂μ
 

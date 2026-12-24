@@ -11,15 +11,17 @@ public import TauCeti.Geometry.Manifold.Riemannian.Immersion.Laplacian
 public import TauCeti.Geometry.Manifold.Riemannian.Immersion.SourceIsometry
 import TauCeti.Geometry.Manifold.Riemannian.Isometry.Restriction
 
+set_option doc.verso true
+
 /-!
 # Minimal immersions
 
-A minimal immersion is a `C²` isometric immersion whose mean curvature vector vanishes.
+A minimal immersion is a $`C^2` isometric immersion whose mean curvature vector vanishes.
 The source carries the induced metric, expressed by preservation of the tangent inner products.
 The ambient Levi-Civita connection is given explicitly, as in the mean curvature construction.
 
 Minimality is preserved under restriction and local isometries, and for Euclidean targets is
-equivalent to harmonicity of the coordinate functions of a `C²` isometric immersion.
+equivalent to harmonicity of the coordinate functions of a $`C^2` isometric immersion.
 On a boundaryless manifold a minimal immersion is stationary along the compactly supported
 normal variations of the relative-volume construction.
 -/
@@ -44,7 +46,7 @@ variable {E H M F G N : Type*}
   [RiemannianBundle (fun y : N ↦ TangentSpace J y)]
   [IsContMDiffRiemannianBundle J 1 F (fun y : N ↦ TangentSpace J y)]
 
-/-- A `C²` map with the induced source metric is a **minimal immersion** if its mean curvature
+/-- A $`C^2` map with the induced source metric is a *minimal immersion* if its mean curvature
 vector for the ambient Levi-Civita connection vanishes everywhere. -/
 structure IsMinimalImmersion
     (cov : CovariantDerivative J F (fun y : N ↦ TangentSpace J y)) (f : M → N) : Prop where
@@ -90,7 +92,7 @@ theorem restrict (hf : IsMinimalImmersion I cov f) (U : TopologicalSpace.Opens M
 
 end IsMinimalImmersion
 
-/-- A `C²` isometric immersion with zero second fundamental form is minimal. -/
+/-- A $`C^2` isometric immersion with zero second fundamental form is minimal. -/
 theorem isMinimalImmersion_of_secondFundamentalFormAt_eq_zero
     (hcov : cov.IsLeviCivitaConnection) (hf : ContMDiff I J 2 f)
     (hg : ∀ x (v w : TangentSpace I x),
@@ -101,7 +103,7 @@ theorem isMinimalImmersion_of_secondFundamentalFormAt_eq_zero
     immersionMeanCurvatureVector_eq_zero_of_immersionSecondFundamentalFormAt_eq_zero (hB x)⟩
 
 /-- Postcomposition with a local Riemannian isometry preserves and reflects minimality of a
-`C²` map equipped with Levi-Civita connections on the two ambient manifolds. -/
+$`C^2` map equipped with Levi-Civita connections on the two ambient manifolds. -/
 theorem IsLocalRiemannianIsometry.isMinimalImmersion_comp_iff {F' G' N' : Type*}
     [NormedAddCommGroup F'] [NormedSpace ℝ F'] [FiniteDimensional ℝ F'] [TopologicalSpace G']
     {J' : ModelWithCorners ℝ F' G'} [TopologicalSpace N'] [ChartedSpace G' N'] [IsManifold J' 2 N']
@@ -142,7 +144,7 @@ variable {E H M F : Type*}
   [IsContMDiffRiemannianBundle I 1 E (fun x : M ↦ TangentSpace I x)]
   [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F] {f : M → F}
 
-/-- A `C²` isometric immersion into Euclidean space is minimal iff its coordinate functions
+/-- A $`C^2` isometric immersion into Euclidean space is minimal iff its coordinate functions
 are harmonic. -/
 theorem isMinimalImmersion_iff_forall_laplaceBeltrami_inner_eq_zero
     (hf : ContMDiff I 𝓘(ℝ, F) 2 f)

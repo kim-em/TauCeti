@@ -10,16 +10,18 @@ public import TauCeti.Geometry.Manifold.VectorBundle.Riemannian.ChartGram.Family
 import TauCeti.Geometry.Manifold.VectorField.Regularity
 import Mathlib.Tactic
 
+set_option doc.verso true
+
 /-!
 # Continuous metric families and squared gradients
 
 For a continuous family of native Riemannian metrics, the
-squared gradient of a locally `C¹` scalar is jointly continuous. The parameter space is an
+squared gradient of a locally $`C^1` scalar is jointly continuous. The parameter space is an
 arbitrary topological space. The argument uses the native inverse-Gram formula for covector norms.
 
 ## References
 
-* J. M. Lee, *Introduction to Riemannian Manifolds*, Chapter 3.
+* J. M. Lee, _Introduction to Riemannian Manifolds_, Chapter 3.
 * https://github.com/frenzymath/lean-eval-submissions
 * https://github.com/frenzymath/PoincareConjecture
 -/
@@ -37,7 +39,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   (g : P → ContinuousRiemannianMetric E (TangentSpace I : M → Type _))
 
 open Riemannian.Tensor in
-/-- The squared gradient of a locally `C¹` scalar is jointly continuous wherever the metric
+/-- The squared gradient of a locally $`C^1` scalar is jointly continuous wherever the metric
 family is jointly continuous. The parameter space needs only a topology. -/
 theorem continuousOn_norm_sq_mgradient_family
     {s : Set P} {U : Set M} (hg : ContinuousOn

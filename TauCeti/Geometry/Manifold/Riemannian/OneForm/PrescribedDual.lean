@@ -9,40 +9,45 @@ public import TauCeti.Geometry.Manifold.Riemannian.OneForm.Basic
 import TauCeti.Geometry.Manifold.VectorBundle.Riemannian.Basic
 import TauCeti.Geometry.Manifold.VectorBundle.Riemannian.Existence
 import TauCeti.Geometry.Manifold.VectorBundle.Riemannian.WithGradient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Metrics with a prescribed metric dual
 
-Let `α` be a `C^n` real one-form and `V` a `C^n` vector field on a σ-compact Hausdorff manifold
-modelled on a finite-dimensional space. If `α (V) > 0` everywhere, then `V` is the metric dual
-`α♯` of `α` for some `C^n` Riemannian metric
-(`TauCeti.IsSmoothForm.exists_contMDiffRiemannianMetric_metricDual_eq`). Conversely, for every
-metric the dual of a nowhere-vanishing form satisfies `α (α♯) = ‖α♯‖² > 0`, so for such forms the
-fields of the form `α♯` are exactly those on which `α` is positive
-(`TauCeti.IsSmoothForm.exists_contMDiffRiemannianMetric_metricDual_eq_iff`).
+Let $`\alpha` be a $`C^n` real one-form and $`V` a $`C^n` vector field on a σ-compact Hausdorff
+manifold modelled on a finite-dimensional space. If $`\alpha (V) > 0` everywhere, then $`V` is the
+metric dual $`\alpha^\sharp` of $`\alpha` for some $`C^n` Riemannian metric
+({forward}`TauCeti.IsSmoothForm.exists_contMDiffRiemannianMetric_metricDual_eq`). Conversely, for
+every metric the dual of a nowhere-vanishing form satisfies
+$`\alpha(\alpha^\sharp) = \|\alpha^\sharp\|^2 > 0`, so for such forms the fields of the form
+$`\alpha^\sharp` are exactly those on which $`\alpha` is positive
+({forward}`TauCeti.IsSmoothForm.exists_contMDiffRiemannianMetric_metricDual_eq_iff`).
 
-The metric is obtained from any `C^n` metric `g₀` by the fibrewise modification
-`g (w, z) = g₀ (P w, P z) + α w * α z / α V`, with `P w = w - (α w / α V) • V` the projection onto
-`ker α` along `V` (`ContinuousLinearMap.withGradient`), carried out over all of `M` by
-`Bundle.ContMDiffRiemannianMetric.withGradientOn`. It makes `V` the gradient of `α`, keeps `g₀` on
-`ker α`, and is positive definite because `α V > 0`.
+The metric is obtained from any $`C^n` metric $`g_0` by the fibrewise modification
+$`g(w, z) = g_0(P(w), P(z)) + \alpha(w) \cdot \alpha(z) / \alpha(V)`, with
+$`P w = w - (\alpha w / \alpha V) \cdot V` the projection onto $`\ker \alpha` along $`V`
+({name}`ContinuousLinearMap.withGradient`), carried out over all of $`M` by
+{name}`Bundle.ContMDiffRiemannianMetric.withGradientOn`. It makes $`V` the gradient of $`\alpha`,
+keeps $`g_0` on $`\ker \alpha`, and is positive definite because $`\alpha V > 0`.
 
 So the dynamics of a nowhere-vanishing closed one-form may be studied through any vector field on
-which the form is positive. For instance, on a mapping torus the suspension field `∂_t` is the
-metric dual of the time form `dt` for a suitable metric, and the negative dual flow of `dt` is then
-the suspension flow run backwards.
+which the form is positive. For instance, on a mapping torus the suspension field $`\partial_t` is
+the metric dual of the time form $`dt` for a suitable metric, and the negative dual flow of $`dt` is
+then the suspension flow run backwards.
 
 ## Main results
 
-* `TauCeti.IsSmoothForm.exists_contMDiffRiemannianMetric_metricDual_eq`: if `α (V) > 0`
-  everywhere, then `α♯ = V` for some `C^n` metric.
-* `TauCeti.IsSmoothForm.exists_contMDiffRiemannianMetric_metricDual_eq_iff`: for a
-  nowhere-vanishing form, `V` is the dual of `α` for some `C^n` metric exactly when `α (V) > 0`
-  everywhere.
+* {forward}`TauCeti.IsSmoothForm.exists_contMDiffRiemannianMetric_metricDual_eq`: if
+  $`\alpha (V) > 0` everywhere, then $`\alpha^\sharp = V` for some $`C^n` metric.
+* {forward}`TauCeti.IsSmoothForm.exists_contMDiffRiemannianMetric_metricDual_eq_iff`: for a
+  nowhere-vanishing form, $`V` is the dual of $`\alpha` for some $`C^n` metric exactly when
+  $`\alpha (V) > 0` everywhere.
 
 ## References
 
-* J. Milnor, *Lectures on the h-cobordism theorem*, Princeton University Press, 1965, §3
+* J. Milnor, _Lectures on the h-cobordism theorem_, Princeton University Press, 1965, §3
   (gradient-like vector fields are gradients for suitable metrics).
 -/
 
@@ -60,10 +65,10 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
 
 namespace IsSmoothForm
 
-/-- **A field on which a one-form is positive is its metric dual for some metric.** Let `α` be a
-`C^n` real one-form and `V` a `C^n` vector field on a σ-compact Hausdorff manifold modelled on a
-finite-dimensional space, with `α (V) > 0` everywhere. Then there is a `C^n` Riemannian metric for
-which `V` is the metric dual `α♯` of `α`. -/
+/-- *A field on which a one-form is positive is its metric dual for some metric.* Let {lean}`α` be a
+$`C^n` real one-form and {lean}`V` a $`C^n` vector field on a σ-compact Hausdorff manifold modelled
+on a finite-dimensional space, with $`\alpha (V) > 0` everywhere. Then there is a $`C^n` Riemannian
+metric for which {lean}`V` is the metric dual $`\alpha^\sharp` of {lean}`α`. -/
 theorem exists_contMDiffRiemannianMetric_metricDual_eq [T2Space M] [SigmaCompactSpace M]
     (hα : IsSmoothForm I n α)
     (hV : ContMDiff I I.tangent n (fun x ↦ (⟨x, V x⟩ : TangentBundle I M)))
@@ -92,10 +97,10 @@ theorem exists_contMDiffRiemannianMetric_metricDual_eq [T2Space M] [SigmaCompact
   refine (RoughForm.eq_metricDual_iff.2 fun v ↦ ?_).symm
   rw [g.inner_eq, ContMDiffRiemannianMetric.withGradientOn_inner_apply_left_self trivial, ha]
 
-/-- **Metric duals of a nowhere-vanishing one-form.** Let `α` be a nowhere-vanishing `C^n` real
-one-form and `V` a `C^n` vector field on a σ-compact Hausdorff manifold modelled on a
-finite-dimensional space. Then `V` is the metric dual of `α` for some `C^n` Riemannian metric
-exactly when `α (V) > 0` everywhere. -/
+/-- *Metric duals of a nowhere-vanishing one-form.* Let {lean}`α` be a nowhere-vanishing $`C^n` real
+one-form and {lean}`V` a $`C^n` vector field on a σ-compact Hausdorff manifold modelled on a
+finite-dimensional space. Then {lean}`V` is the metric dual of {lean}`α` for some $`C^n` Riemannian
+metric exactly when $`\alpha (V) > 0` everywhere. -/
 theorem exists_contMDiffRiemannianMetric_metricDual_eq_iff [T2Space M] [SigmaCompactSpace M]
     (hα : IsSmoothForm I n α)
     (hV : ContMDiff I I.tangent n (fun x ↦ (⟨x, V x⟩ : TangentBundle I M)))

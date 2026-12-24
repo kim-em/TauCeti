@@ -10,17 +10,19 @@ public import TauCeti.Geometry.Manifold.VectorBundle.Riemannian.Rescale
 public import Mathlib.Topology.Connected.PathConnected
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
 
+set_option doc.verso true
+
 /-!
 # Rescaling isotopies of metrics of positive scalar curvature
 
-A metric of positive scalar curvature and any positive constant rescaling are joined by a path
-of metrics of positive scalar curvature, continuous in every chart Cᵏ topology. The path is
-`t ↦ exp(t log c) g`. It does not require the manifold to be compact: each scale is positive,
-so the constant-rescaling scalar-curvature law preserves positivity at every point.
+A metric of positive scalar curvature and any positive constant rescaling are joined by a path of
+metrics of positive scalar curvature, continuous in every chart Cᵏ topology. The path is
+$`t \mapsto \exp(t \log c) g`. It does not require the manifold to be compact: each scale is
+positive, so the constant-rescaling scalar-curvature law preserves positivity at every point.
 
 The continuity is the metric-family rescaling law
-`Bundle.ContMDiffRiemannianMetric.continuous_rescale_const_chartCk`; positivity uses
-`Bundle.ContMDiffRiemannianMetric.HasPositiveScalarCurvature.rescale_const`.
+{name}`Bundle.ContMDiffRiemannianMetric.continuous_rescale_const_chartCk`; positivity uses
+{name}`Bundle.ContMDiffRiemannianMetric.HasPositiveScalarCurvature.rescale_const`.
 -/
 
 public section

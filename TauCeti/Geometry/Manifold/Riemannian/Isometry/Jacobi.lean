@@ -9,37 +9,41 @@ public import TauCeti.Geometry.Manifold.Riemannian.Isometry.AlongCurve
 public import TauCeti.Geometry.Manifold.Riemannian.Isometry.Curvature
 public import TauCeti.Geometry.Manifold.Riemannian.Isometry.Geodesic
 public import TauCeti.Geometry.Manifold.Riemannian.Jacobi.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Jacobi fields under Riemannian isometries
 
-A local Riemannian isometry `f : M → N` carries a Jacobi field `V` along a geodesic `γ` to the
-Jacobi field `t ↦ df (V t)` along the geodesic `f ∘ γ`. For a global Riemannian isometry,
-applying this result to the inverse also gives reflection of the Jacobi condition. This holds on
-every parameter set with unique derivatives, including closed intervals. For local isometries,
-reflection holds when the original field has a `C²` tangent-bundle lift; this assumption also
-ensures regularity of the base curve and rules out jumps between distinct sheets.
+A local Riemannian isometry $`f : M \to N` carries a Jacobi field $`V` along a geodesic $`\gamma` to
+the Jacobi field $`t \mapsto df(V(t))` along the geodesic $`f \circ \gamma`. For a global Riemannian
+isometry, applying this result to the inverse also gives reflection of the Jacobi condition. This
+holds on every parameter set with unique derivatives, including closed intervals. For local
+isometries, reflection holds when the original field has a $`C^2` tangent-bundle lift; this
+assumption also ensures regularity of the base curve and rules out jumps between distinct sheets.
 
-The differential of `f` commutes with covariant differentiation along curves, takes the velocity
-of `γ` to the velocity of `f ∘ γ` and takes the curvature tensor of `M` to that of `N`, so it
-carries the Jacobi equation `D_t² V + R(V, γ')γ' = 0` along `γ` to the Jacobi equation along
-`f ∘ γ`. The tangent map of `f` is smooth, so it preserves the `C²` regularity of the field.
+The differential of $`f` commutes with covariant differentiation along curves, takes the velocity of
+$`\gamma` to the velocity of $`f \circ \gamma` and takes the curvature tensor of $`M` to that of
+$`N`, so it carries the Jacobi equation $`D_t^2 V + R(V, \gamma')\gamma' = 0` along $`\gamma` to the
+Jacobi equation along $`f \circ \gamma`. The tangent map of $`f` is smooth, so it preserves the
+$`C^2` regularity of the field.
 
 ## Main results
 
-* `TauCeti.IsLocalRiemannianIsometry.isJacobiFieldOn_comp`: local isometries preserve Jacobi
-  fields on the same parameter set.
-* `TauCeti.IsLocalRiemannianIsometry.isJacobiFieldOn_comp_iff`: preservation and reflection for
-  fields with `C²` tangent-bundle lifts.
-* `TauCeti.RiemannianIsometry.isJacobiFieldOn_comp_iff`: `t ↦ dΦ (V t)` is a Jacobi field along
-  `Φ ∘ γ` exactly when `V` is a Jacobi field along `γ`.
+* {forward}`TauCeti.IsLocalRiemannianIsometry.isJacobiFieldOn_comp`: local isometries preserve
+  Jacobi fields on the same parameter set.
+* {forward}`TauCeti.IsLocalRiemannianIsometry.isJacobiFieldOn_comp_iff`: preservation and reflection
+  for fields with $`C^2` tangent-bundle lifts.
+* {forward}`TauCeti.RiemannianIsometry.isJacobiFieldOn_comp_iff`: $`t \mapsto d\Phi(V(t))` is a
+  Jacobi field along $`\Phi \circ \gamma` exactly when $`V` is a Jacobi field along $`\gamma`.
 
-The initial data of the transported field are the images of those of `V` under the differential of
-the isometry, by `TauCeti.IsLocalRiemannianIsometry.mfderiv_alongCurveWithin`.
+The initial data of the transported field are the images of those of $`V` under the differential of
+the isometry, by {name}`TauCeti.IsLocalRiemannianIsometry.mfderiv_alongCurveWithin`.
 
 ## References
 
-* J. M. Lee, *Introduction to Riemannian Manifolds*, 2nd ed., Springer GTM 176 (2018),
+* J. M. Lee, _Introduction to Riemannian Manifolds_, 2nd ed., Springer GTM 176 (2018),
   Chapter 10 (Jacobi fields).
 -/
 
@@ -85,7 +89,7 @@ theorem isJacobiFieldOn_comp {f : M → N} (hf : IsLocalRiemannianIsometry I J f
   rw [map_add, map_zero, hf.mfderiv_curvatureTensor] at heq
   rwa [← hsecond, hvel]
 
-/-- A field with `C²` tangent-bundle lift is Jacobi exactly when its image under a local
+/-- A field with $`C^2` tangent-bundle lift is Jacobi exactly when its image under a local
 Riemannian isometry is. The lift regularity also supplies regularity of the base curve. -/
 theorem isJacobiFieldOn_comp_iff {f : M → N} (hf : IsLocalRiemannianIsometry I J f)
     (hV : ContMDiffOn 𝓘(ℝ, ℝ) I.tangent 2
@@ -109,9 +113,9 @@ end IsLocalRiemannianIsometry
 
 namespace RiemannianIsometry
 
-/-- **Riemannian isometries preserve Jacobi fields.** For a smooth Riemannian isometry `Φ`, the
-field `t ↦ dΦ (V t)` along `Φ ∘ γ` is a Jacobi field exactly when `V` is a Jacobi field
-along `γ`. -/
+/-- *Riemannian isometries preserve Jacobi fields.* For a smooth Riemannian isometry {lean}`Φ`, the
+field $`t \mapsto d\Phi(V(t))` along $`\Phi \circ \gamma` is a Jacobi field exactly when {lean}`V`
+is a Jacobi field along {lean}`γ`. -/
 @[simp]
 theorem isJacobiFieldOn_comp_iff (Φ : RiemannianIsometry I J M N) :
     IsJacobiFieldOn J (Φ ∘ γ) (fun r ↦ mfderiv I J Φ (γ r) (V r)) s ↔

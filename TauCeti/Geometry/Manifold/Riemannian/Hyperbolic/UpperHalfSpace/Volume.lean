@@ -13,59 +13,68 @@ import TauCeti.MeasureTheory.Measure.Haar.InnerProductSpace
 import TauCeti.MeasureTheory.Measure.Lebesgue.Complex
 import TauCeti.MeasureTheory.Measure.WithDensity
 import TauCeti.Geometry.Manifold.Riemannian.VolumeDensity.Support
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The volume of the upper half-space model
 
-The Riemannian volume of the upper half-space model `UpperHalfSpace E` of hyperbolic space, of
-dimension `n = dim E + 1`, has density `t⁻ⁿ` against Lebesgue measure of `E × ℝ`:
+The Riemannian volume of the upper half-space model $`\operatorname{UpperHalfSpace}(E)` of
+hyperbolic space, of dimension $`n = \dim E + 1`, has density $`t^{-n}` against Lebesgue measure of
+$`E \times \mathbb{R}`:
 
-`dV = t⁻ⁿ dx dt`.
+$`dV = t^{-n} \, dx \, dt`.
 
-The hyperbolic metric is the Euclidean metric divided by `t²`, so in the inclusion chart its Gram
-matrix is `t⁻²` times the Euclidean Gram matrix, and the square root of its determinant is `t⁻ⁿ`
-times the Euclidean one. This chart computation and the proof of
-`TauCeti.UpperHalfSpace.map_coe_riemannianVolume` generalize the proof of
-`UpperHalfPlane.riemannianVolume_eq_volume` (in
-`TauCeti/Analysis/Complex/UpperHalfPlane/Riemannian/Basic.lean`) from the upper half-plane `ℍ`
-to a finite-dimensional inner product space `E`.
+The hyperbolic metric is the Euclidean metric divided by $`t^2`, so in the inclusion chart its Gram
+matrix is $`t^{-2}` times the Euclidean Gram matrix, and the square root of its determinant is
+$`t^{-n}` times the Euclidean one. This chart computation and the proof of
+{forward}`TauCeti.UpperHalfSpace.map_coe_riemannianVolume` generalize the proof of
+{name (scope := "TauCeti.Analysis.Complex.UpperHalfPlane.Riemannian.Basic")}`UpperHalfPlane.riemannianVolume_eq_volume`
+(in {module -checked}`TauCeti.Analysis.Complex.UpperHalfPlane.Riemannian.Basic`) from the upper
+half-plane $`\mathbb{H}` to a finite-dimensional inner product space $`E`.
 
 ## Main results
 
-* `TauCeti.UpperHalfSpace.map_coe_riemannianVolume`: the image of the Riemannian volume in
-  `E × ℝ` is Lebesgue measure on the open half-space `{0 < t}` with density `t⁻ⁿ`.
-* `TauCeti.UpperHalfSpace.riemannianVolume_eq_withDensity`: the Riemannian volume is the pullback
-  of Lebesgue measure with density `t⁻ⁿ`.
-* `TauCeti.UpperHalfSpace.riemannianVolume_setOf_fst_mem_and_height_mem`: the product form
-  `vol {(x, t) | x ∈ A, t ∈ T} = vol A · ∫_{T ∩ (0, ∞)} t⁻ⁿ dt`.
-* `TauCeti.UpperHalfSpace.riemannianVolume_setOf_fst_mem_and_le_height`: a cusp region
-  `{(x, t) | x ∈ A, c ≤ t}` has volume `vol A · c^{-(n - 1)} / (n - 1)` when `n ≥ 2`; for
-  hyperbolic three-space and a horizontal region of area `a` above height `1`, this is `a / 2`.
-* `TauCeti.UpperHalfSpace.riemannianVolume_setOf_fst_mem_and_height_mem_Icc`: a slab region
-  `{(x, t) | x ∈ A, t₀ ≤ t ≤ t₁}`, `0 < t₀ ≤ t₁`, has volume
-  `vol A · (t₀^{-(n - 1)} - t₁^{-(n - 1)}) / (n - 1)` when `n ≥ 2`.
-* `TauCeti.UpperHalfSpace.instMeasureSpace`: the Riemannian volume as the `MeasureSpace` instance,
-  so that `volume` on `UpperHalfSpace E` is the hyperbolic volume; it is locally finite and
-  positive on nonempty open sets.
-* `TauCeti.UpperHalfSpace.map_coe_volume_absolutelyContinuous`,
-  `TauCeti.UpperHalfSpace.absolutelyContinuous_map_coe_volume`: the hyperbolic volume and Lebesgue
-  measure on the open half-space `{0 < t}` are mutually absolutely continuous.
-* `TauCeti.UpperHalfSpace.volume_preimage_coe_null`: a set of points of the upper half-space
-  whose image in `E × ℝ` lies in a Lebesgue-null set is null.
-* `TauCeti.UpperHalfSpace.volume_eq_withDensity`: the volume of hyperbolic three-space
-  `ℍ³ = UpperHalfSpace ℂ` is the pullback of Lebesgue measure of `ℂ × ℝ` with density `t⁻³`.
-* `TauCeti.UpperHalfSpace.volume_setOf_fst_mem_reProdIm_and_height_mem_Icc`: the box
-  `[x₀, x₁] × [y₀, y₁] × [t₀, t₁]` in `ℍ³`, `x₀ ≤ x₁`, `y₀ ≤ y₁`, `0 < t₀ ≤ t₁`, has volume
-  `(x₁ - x₀)(y₁ - y₀)(t₀⁻² - t₁⁻²) / 2`.
-* `TauCeti.UpperHalfSpace.volume_setOf_fst_mem_reProdIm_and_le_height`: the cusp box
-  `[x₀, x₁] × [y₀, y₁] × [t₀, ∞)` in `ℍ³`, `x₀ ≤ x₁`, `y₀ ≤ y₁`, `0 < t₀`, has volume
-  `(x₁ - x₀)(y₁ - y₀) t₀⁻² / 2`; for the unit square above height `1` this is `1 / 2`.
+* {forward}`TauCeti.UpperHalfSpace.map_coe_riemannianVolume`: the image of the Riemannian volume in
+  $`E \times \mathbb{R}` is Lebesgue measure on the open half-space $`\{0 < t\}` with density
+  $`t^{-n}`.
+* {forward}`TauCeti.UpperHalfSpace.riemannianVolume_eq_withDensity`: the Riemannian volume is the
+  pullback of Lebesgue measure with density $`t^{-n}`.
+* {forward}`TauCeti.UpperHalfSpace.riemannianVolume_setOf_fst_mem_and_height_mem`: the product form
+  $`\operatorname{vol} \{(x, t) \mid x \in A, t \in T\} = \operatorname{vol} A \cdot \int_{T \cap (0, \infty)} t^{-n} \, dt`.
+* {forward}`TauCeti.UpperHalfSpace.riemannianVolume_setOf_fst_mem_and_le_height`: a cusp region
+  $`\{(x, t) \mid x \in A, c \le t\}` has volume
+  $`\operatorname{vol} A \cdot c^{-(n - 1)} / (n - 1)` when $`n \ge 2`; for hyperbolic three-space
+  and a horizontal region of area $`a` above height $`1`, this is $`a / 2`.
+* {forward}`TauCeti.UpperHalfSpace.riemannianVolume_setOf_fst_mem_and_height_mem_Icc`: a slab region
+  $`\{(x, t) \mid x \in A, t_0 \le t \le t_1\}`, $`0 < t_0 \le t_1`, has volume
+  $`\operatorname{vol} A \cdot (t_0^{-(n - 1)} - t_1^{-(n - 1)}) / (n - 1)` when $`n \ge 2`.
+* {forward}`TauCeti.UpperHalfSpace.instMeasureSpace`: the Riemannian volume as the
+  {name (full := MeasureTheory.MeasureSpace)}`MeasureSpace` instance, so that
+  {name (full := MeasureTheory.MeasureSpace.volume)}`volume` on $`\operatorname{UpperHalfSpace}(E)`
+  is the hyperbolic volume; it is locally finite and positive on nonempty open sets.
+* {forward}`TauCeti.UpperHalfSpace.map_coe_volume_absolutelyContinuous`,
+  {forward}`TauCeti.UpperHalfSpace.absolutelyContinuous_map_coe_volume`: the hyperbolic volume and
+  Lebesgue measure on the open half-space $`\{0 < t\}` are mutually absolutely continuous.
+* {forward}`TauCeti.UpperHalfSpace.volume_preimage_coe_null`: a set of points of the upper
+  half-space whose image in $`E \times \mathbb{R}` lies in a Lebesgue-null set is null.
+* {forward}`TauCeti.UpperHalfSpace.volume_eq_withDensity`: the volume of hyperbolic three-space
+  $`\mathbb{H}^3 = \operatorname{UpperHalfSpace}(\mathbb{C})` is the pullback of Lebesgue measure of
+  $`\mathbb{C} \times \mathbb{R}` with density $`t^{-3}`.
+* {forward}`TauCeti.UpperHalfSpace.volume_setOf_fst_mem_reProdIm_and_height_mem_Icc`: the box
+  $`[x_0, x_1] \times [y_0, y_1] \times [t_0, t_1]` in $`\mathbb{H}^3`, $`x_0 \le x_1`,
+  $`y_0 \le y_1`, $`0 < t_0 \le t_1`, has volume $`(x_1 - x_0)(y_1 - y_0)(t_0^{-2} - t_1^{-2}) / 2`.
+* {forward}`TauCeti.UpperHalfSpace.volume_setOf_fst_mem_reProdIm_and_le_height`: the cusp box
+  $`[x_0, x_1] \times [y_0, y_1] \times [t_0, \infty)` in $`\mathbb{H}^3`, $`x_0 \le x_1`,
+  $`y_0 \le y_1`, $`0 < t_0`, has volume $`(x_1 - x_0)(y_1 - y_0) t_0^{-2} / 2`; for the unit square
+  above height $`1` this is $`1 / 2`.
 
 ## References
 
-* J. M. Lee, *Introduction to Riemannian Manifolds*, 2nd ed., Springer GTM 176 (2018), Chapter 2
+* J. M. Lee, _Introduction to Riemannian Manifolds_, 2nd ed., Springer GTM 176 (2018), Chapter 2
   (the Riemannian volume form in coordinates) and Chapter 3 (the upper half-space model).
-* J. Ratcliffe, *Foundations of Hyperbolic Manifolds*, 3rd ed., Springer GTM 149 (2019), §4.6
+* J. Ratcliffe, _Foundations of Hyperbolic Manifolds_, 3rd ed., Springer GTM 149 (2019), §4.6
   (the hyperbolic volume element of the upper half-space model).
 -/
 
@@ -83,16 +92,16 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
 local notation "P" => WithLp 2 (E × ℝ)
 local notation "J" => 𝓘(ℝ, WithLp 2 (E × ℝ))
 
-/-- In every chart, the Gram matrix of the hyperbolic metric at `x` is `height x⁻²` times the
-Euclidean Gram matrix of the model basis. -/
+/-- In every chart, the Gram matrix of the hyperbolic metric at {lean}`x` is
+$`\operatorname{height}(x^{-2})` times the Euclidean Gram matrix of the model basis. -/
 private theorem chartGramMatrix_eq (α x : UpperHalfSpace E) :
     chartGramMatrix (I := J) α x = (height x ^ 2)⁻¹ • Matrix.gram ℝ (Module.finBasis ℝ P) := by
   ext i j
   rw [chartGramMatrix_apply, chartLocalFrame_eq_symmL, chartLocalFrame_eq_symmL, inner_def]
   simp [Matrix.gram_apply, div_eq_inv_mul]
 
-/-- In every chart, the Riemannian volume density at `x` is `height x⁻ⁿ` times the Euclidean
-volume density of the model basis. -/
+/-- In every chart, the Riemannian volume density at {lean}`x` is $`\operatorname{height}(x^{-n})`
+times the Euclidean volume density of the model basis. -/
 private theorem chartVolumeDensity_eq (α x : UpperHalfSpace E) :
     chartVolumeDensity (I := J) α x =
       (height x ^ (Module.finrank ℝ E + 1))⁻¹ * √(Matrix.gram ℝ (Module.finBasis ℝ P)).det := by
@@ -108,15 +117,15 @@ section MeasurableSpace
 variable [MeasurableSpace (UpperHalfSpace E)] [BorelSpace (UpperHalfSpace E)]
 
 omit [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] in
-/-- The inclusion of the upper half-space into `E × ℝ` is a measurable embedding. -/
+/-- The inclusion of the upper half-space into $`E \times \mathbb{R}` is a measurable embedding. -/
 theorem measurableEmbedding_coe [MeasurableSpace P] [BorelSpace P] :
     MeasurableEmbedding (coe : UpperHalfSpace E → P) :=
   isOpenEmbedding_coe.measurableEmbedding
 
-/-- `map_coe_riemannianVolume` for a measurable structure on `E × ℝ` equal to the Borel one. The
-chart volumes are built on the Borel structure of the model space, while the volume of `E × ℝ`
-lives on the product structure of `WithLp`; taking the structure as a variable lets the two be
-identified. -/
+/-- {forward}`map_coe_riemannianVolume` for a measurable structure on $`E \times \mathbb{R}` equal
+to the Borel one. The chart volumes are built on the Borel structure of the model space, while the
+volume of $`E \times \mathbb{R}` lives on the product structure of {name}`WithLp`; taking the
+structure as a variable lets the two be identified. -/
 private theorem map_coe_riemannianVolume_of_eq_borel [m : MeasurableSpace P] [BorelSpace P]
     (hm : m = borel P) :
     (riemannianVolume J (UpperHalfSpace E)).map coe =
@@ -146,18 +155,18 @@ private theorem map_coe_riemannianVolume_of_eq_borel [m : MeasurableSpace P] [Bo
 
 variable [MeasurableSpace E] [BorelSpace E]
 
-/-- **The volume form of the upper half-space**: the image in `E × ℝ` of the Riemannian volume of
-the upper half-space model of hyperbolic `n`-space is Lebesgue measure on the half-space
-`{0 < t}` with density `t⁻ⁿ`, `n = dim E + 1`. -/
+/-- *The volume form of the upper half-space*: the image in $`E \times \mathbb{R}` of the Riemannian
+volume of the upper half-space model of hyperbolic $`n`-space is Lebesgue measure on the half-space
+$`\{0 < t\}` with density $`t^{-n}`, $`n = \dim E + 1`. -/
 theorem map_coe_riemannianVolume :
     (riemannianVolume J (UpperHalfSpace E)).map coe =
       (volume.restrict {p : P | 0 < p.snd}).withDensity
         fun p ↦ ENNReal.ofReal (p.snd ^ (Module.finrank ℝ E + 1))⁻¹ :=
   map_coe_riemannianVolume_of_eq_borel BorelSpace.measurable_eq
 
-/-- **The volume form of the upper half-space**: the Riemannian volume of the upper half-space
-model of hyperbolic `n`-space, `n = dim E + 1`, is the pullback of Lebesgue measure of `E × ℝ`
-with density `t⁻ⁿ`. -/
+/-- *The volume form of the upper half-space*: the Riemannian volume of the upper half-space model
+of hyperbolic $`n`-space, $`n = \dim E + 1`, is the pullback of Lebesgue measure of
+$`E \times \mathbb{R}` with density $`t^{-n}`. -/
 theorem riemannianVolume_eq_withDensity :
     riemannianVolume J (UpperHalfSpace E) =
       (volume.comap coe).withDensity
@@ -168,8 +177,9 @@ theorem riemannianVolume_eq_withDensity :
   -- The density `t⁻ⁿ` composed with `coe` is `height⁻ⁿ`.
   simp [Function.comp_def]
 
-/-- **The volume of a product region of the upper half-space**: the points `(x, t)` with `x ∈ A`
-and `t ∈ T` have volume `vol A · ∫_{T ∩ (0, ∞)} t⁻ⁿ dt`, `n = dim E + 1`. -/
+/-- *The volume of a product region of the upper half-space*: the points $`(x, t)` with $`x \in A`
+and $`t \in T` have volume $`\operatorname{vol} A \cdot \int_{T \cap (0, \infty)} t^{-n} dt`,
+$`n = \dim E + 1`. -/
 theorem riemannianVolume_setOf_fst_mem_and_height_mem {A : Set E} (hA : MeasurableSet A)
     {T : Set ℝ} (hT : MeasurableSet T) :
     riemannianVolume J (UpperHalfSpace E) {x | (x : P).fst ∈ A ∧ height x ∈ T} =
@@ -196,8 +206,9 @@ theorem riemannianVolume_setOf_fst_mem_and_height_mem {A : Set E} (hA : Measurab
     (f := fun _ ↦ 1) (g := fun t ↦ ENNReal.ofReal (t ^ (Module.finrank ℝ E + 1))⁻¹)
     aemeasurable_const (by fun_prop)
 
-/-- **The volume of a cusp region**: for `0 < c` and `dim E ≠ 0`, the points `(x, t)` with
-`x ∈ A` and `c ≤ t` have volume `vol A · c^{-(n - 1)} / (n - 1)`, `n = dim E + 1`. -/
+/-- *The volume of a cusp region*: for $`0 < c` and $`\dim E \ne 0`, the points $`(x, t)` with
+$`x \in A` and $`c \le t` have volume $`\operatorname{vol} A \cdot c^{-(n - 1)} / (n - 1)`,
+$`n = \dim E + 1`. -/
 theorem riemannianVolume_setOf_fst_mem_and_le_height (hE : Module.finrank ℝ E ≠ 0)
     {A : Set E} (hA : MeasurableSet A) {c : ℝ} (hc : 0 < c) :
     riemannianVolume J (UpperHalfSpace E) {x | (x : P).fst ∈ A ∧ c ≤ height x} =
@@ -223,9 +234,10 @@ theorem riemannianVolume_setOf_fst_mem_and_le_height (hE : Module.finrank ℝ E 
   congr 2
   rw [hexp, Real.rpow_neg hc.le, Real.rpow_natCast, neg_div_neg_eq]
 
-/-- **The volume of a slab region**: for `0 < t₀`, `0 < t₁` and `dim E ≠ 0`, the points `(x, t)`
-with `x ∈ A` and `t₀ ≤ t ≤ t₁` have volume `vol A · (t₀^{-(n - 1)} - t₁^{-(n - 1)}) / (n - 1)`,
-`n = dim E + 1`; when `t₁ < t₀` both sides vanish. -/
+/-- *The volume of a slab region*: for $`0 < t_0`, $`0 < t_1` and $`\dim E \ne 0`, the points
+$`(x, t)` with $`x \in A` and $`t_0 \le t \le t_1` have volume
+$`\operatorname{vol} A \cdot (t_0^{-(n - 1)} - t_1^{-(n - 1)}) / (n - 1)`, $`n = \dim E + 1`; when
+$`t_1 < t_0` both sides vanish. -/
 theorem riemannianVolume_setOf_fst_mem_and_height_mem_Icc (hE : Module.finrank ℝ E ≠ 0)
     {A : Set E} (hA : MeasurableSet A) {t₀ t₁ : ℝ} (ht₀ : 0 < t₀) (ht₁ : 0 < t₁) :
     riemannianVolume J (UpperHalfSpace E) {x | (x : P).fst ∈ A ∧ height x ∈ Icc t₀ t₁} =
@@ -260,14 +272,15 @@ theorem riemannianVolume_setOf_fst_mem_and_height_mem_Icc (hE : Module.finrank �
 
 end MeasurableSpace
 
-/-! ### The volume as a `MeasureSpace` instance -/
+/-! ### The volume as a {name}`MeasureSpace` instance -/
 
 /-- The volume of the upper half-space model of hyperbolic space is its Riemannian volume, as for
-the upper half-plane `UpperHalfPlane`. -/
+the upper half-plane
+{name (scope := "Mathlib.Analysis.Complex.UpperHalfPlane.Basic")}`UpperHalfPlane`. -/
 instance instMeasureSpace : MeasureSpace (UpperHalfSpace E) where
   volume := riemannianVolume J (UpperHalfSpace E)
 
-/-- The measure `volume` on the upper half-space is the Riemannian volume of the hyperbolic
+/-- The measure {name}`volume` on the upper half-space is the Riemannian volume of the hyperbolic
 metric. -/
 theorem volume_eq_riemannianVolume :
     (volume : Measure (UpperHalfSpace E)) = riemannianVolume J (UpperHalfSpace E) :=
@@ -281,15 +294,17 @@ instance : (volume : Measure (UpperHalfSpace E)).IsOpenPosMeasure :=
 
 variable [MeasurableSpace E] [BorelSpace E]
 
-/-- The image in `E × ℝ` of the hyperbolic volume is absolutely continuous with respect to
-Lebesgue measure on the half-space `{0 < t}`. -/
+/-- The image in $`E \times \mathbb{R}` of the hyperbolic volume is absolutely continuous with
+respect to Lebesgue measure on the half-space $`\{0 < t\}`. -/
 theorem map_coe_volume_absolutelyContinuous :
     (volume : Measure (UpperHalfSpace E)).map coe ≪ volume.restrict {p : P | 0 < p.snd} := by
   rw [volume_eq_riemannianVolume, map_coe_riemannianVolume]
   exact withDensity_absolutelyContinuous _ _
 
-/-- Lebesgue measure on the half-space `{0 < t}` of `E × ℝ` is absolutely continuous with respect
-to the image of the hyperbolic volume, since the density `t⁻ⁿ` is positive there. -/
+/-- Lebesgue measure on the half-space $`\{0 < t\}` of $`E \times \mathbb{R}` is absolutely
+continuous with respect to the image of the hyperbolic volume, since the density $`t^{-n}` is
+positive there.
+-/
 theorem absolutelyContinuous_map_coe_volume :
     volume.restrict {p : P | 0 < p.snd} ≪ (volume : Measure (UpperHalfSpace E)).map coe := by
   rw [volume_eq_riemannianVolume, map_coe_riemannianVolume]
@@ -297,8 +312,9 @@ theorem absolutelyContinuous_map_coe_volume :
   filter_upwards [ae_restrict_mem (measurableSet_lt measurable_const (by fun_prop))] with p hp
   exact (ENNReal.ofReal_pos.2 (inv_pos.2 (pow_pos hp _))).ne'
 
-/-- **Lebesgue-null sets are hyperbolically null**: if a set `S ⊆ E × ℝ` has Lebesgue measure
-zero, then the points of the upper half-space lying in `S` have hyperbolic volume zero. -/
+/-- *Lebesgue-null sets are hyperbolically null*: if a set $`S \subseteq E \times \mathbb{R}` has
+Lebesgue measure zero, then the points of the upper half-space lying in {lean}`S` have hyperbolic
+volume zero. -/
 theorem volume_preimage_coe_null {S : Set P} (hS : volume S = 0) :
     volume (coe ⁻¹' S : Set (UpperHalfSpace E)) = 0 := by
   rw [← measurableEmbedding_coe.map_apply]
@@ -307,16 +323,16 @@ theorem volume_preimage_coe_null {S : Set P} (hS : volume S = 0) :
 
 /-! ### Hyperbolic three-space -/
 
-/-- **The volume form of hyperbolic three-space**: the volume of `ℍ³` is the pullback of Lebesgue
-measure of `ℂ × ℝ` with density `t⁻³`. -/
+/-- *The volume form of hyperbolic three-space*: the volume of $`\mathbb{H}^3` is the pullback of
+Lebesgue measure of $`\mathbb{C} \times \mathbb{R}` with density $`t^{-3}`. -/
 theorem volume_eq_withDensity :
     (volume : Measure (UpperHalfSpace ℂ)) =
       (volume.comap coe).withDensity fun p ↦ ENNReal.ofReal (height p ^ 3)⁻¹ := by
   rw [volume_eq_riemannianVolume, riemannianVolume_eq_withDensity, Complex.finrank_real_complex]
 
-/-- **The volume of a box in `ℍ³`**: for `0 < t₀` and `0 < t₁`, the points `(x + y i, t)` with
-`x ∈ [x₀, x₁]`, `y ∈ [y₀, y₁]` and `t ∈ [t₀, t₁]` have volume
-`(x₁ - x₀)(y₁ - y₀)(t₀⁻² - t₁⁻²) / 2`, where a negative factor counts as `0`. -/
+/-- *The volume of a box in $`\mathbb{H}^3`*: for $`0 < t_0` and $`0 < t_1`, the points
+$`(x + y i, t)` with $`x \in [x_0, x_1]`, $`y \in [y_0, y_1]` and $`t \in [t_0, t_1]` have volume
+$`(x_1 - x_0)(y_1 - y_0)(t_0^{-2} - t_1^{-2}) / 2`, where a negative factor counts as $`0`. -/
 theorem volume_setOf_fst_mem_reProdIm_and_height_mem_Icc {x₀ x₁ y₀ y₁ t₀ t₁ : ℝ} (ht₀ : 0 < t₀)
     (ht₁ : 0 < t₁) :
     volume {p : UpperHalfSpace ℂ |
@@ -327,9 +343,9 @@ theorem volume_setOf_fst_mem_reProdIm_and_height_mem_Icc {x₀ x₁ y₀ y₁ t�
     (measurableSet_Icc.reProdIm measurableSet_Icc) ht₀ ht₁, Complex.volume_reProdIm,
     Real.volume_Icc, Real.volume_Icc, Complex.finrank_real_complex, Nat.cast_ofNat]
 
-/-- **The volume of a cusp box in `ℍ³`**: for `0 < t₀`, the points `(x + y i, t)` with
-`x ∈ [x₀, x₁]`, `y ∈ [y₀, y₁]` and `t₀ ≤ t` have volume `(x₁ - x₀)(y₁ - y₀) t₀⁻² / 2`, where a
-negative factor counts as `0`. -/
+/-- *The volume of a cusp box in $`\mathbb{H}^3`*: for $`0 < t_0`, the points $`(x + y i, t)` with
+$`x \in [x_0, x_1]`, $`y \in [y_0, y_1]` and $`t_0 \le t` have volume
+$`(x_1 - x_0)(y_1 - y_0) t_0^{-2} / 2`, where a negative factor counts as $`0`. -/
 theorem volume_setOf_fst_mem_reProdIm_and_le_height {x₀ x₁ y₀ y₁ t₀ : ℝ} (ht₀ : 0 < t₀) :
     volume {p : UpperHalfSpace ℂ |
         (p : WithLp 2 (ℂ × ℝ)).fst ∈ Icc x₀ x₁ ×ℂ Icc y₀ y₁ ∧ t₀ ≤ height p} =

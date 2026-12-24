@@ -10,19 +10,21 @@ public import TauCeti.Analysis.ODE.Jacobi.Comparison
 import TauCeti.Analysis.InnerProductSpace.Projection.Basic
 import Mathlib.Analysis.Normed.Module.RCLike.Real
 
+set_option doc.verso true
+
 /-!
 # Upper comparison for exponential density under a Ricci lower bound
 
 On a normal ray, the lower radial Ricci bound gives an upper bound for the actual norm
 determinant of the exponential differential. The Jacobi operators and their transverse space
 are constructed from the Riemannian exponential map and radial parallel transport.
-In dimension at least two, a positive radial Ricci bound with parameter `κ` bounds
+In dimension at least two, a positive radial Ricci bound with parameter $`\kappa` bounds
 normal-domain vector lengths and the radii of balls in that domain by the first model zero
-`π / √κ`.
+$`\pi / \sqrt{\kappa}`.
 
 ## References
 
-* J. M. Lee, *Introduction to Riemannian Manifolds*, second edition, Chapter 11.
+* J. M. Lee, _Introduction to Riemannian Manifolds_, second edition, Chapter 11.
 * https://github.com/frenzymath/lean-eval-submissions
 * https://github.com/frenzymath/PoincareConjecture
 -/
@@ -200,9 +202,9 @@ theorem le_pi_div_sqrt_of_ball_of_ricci
   have hcap := h.norm_le_pi_div_sqrt_of_ricci hdim (hsub hball) hκ (hRic v hball)
   exact (not_le_of_gt hρc) (hv ▸ hcap)
 
-/-- **Exponential density upper comparison under a Ricci lower bound.** Along the radial
-geodesic ending at `v`, assume `Ric(γ',γ') ≥ (n - 1) κ ‖v‖²`. Its actual exponential density
-is at most the constant-curvature model density. -/
+/-- *Exponential density upper comparison under a Ricci lower bound.* Along the radial geodesic
+ending at {lean}`v`, assume $`\operatorname{Ric}(\gamma',\gamma') \ge (n - 1) \kappa \|v\|^2`. Its
+actual exponential density is at most the constant-curvature model density. -/
 theorem normDet_mfderiv_riemannianExp_le_curvatureSine_pow
     (h : IsNormalDomain I M p U) {v : TangentSpace I p} (hv : v ∈ U) {κ : ℝ}
     (hRic : ∀ t ∈ Ioo (0 : ℝ) 1,

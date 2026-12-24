@@ -15,6 +15,8 @@ import TauCeti.Geometry.Manifold.VectorBundle.Pullback
 import TauCeti.Geometry.Manifold.VectorBundle.Section.FundamentalLemma
 import TauCeti.Geometry.Manifold.VectorBundle.Section.Map.Basic
 
+set_option doc.verso true
+
 /-!
 # Testing normal fields by integration
 
@@ -43,8 +45,8 @@ variable {μ : Measure M} [IsLocallyFiniteMeasure μ] [μ.IsOpenPosMeasure]
 
 omit [FiniteDimensional ℝ F] in
 /-- A continuous normal field along an immersion is zero iff its pairing with every compactly
-supported `C^m` normal field integrates to zero. The ambient metric is `C^m`, and the immersion is
-at least `C^(m+1)`. The ambient manifold is `C^(m+1)`. -/
+supported $`C^m` normal field integrates to zero. The ambient metric is $`C^m`, and the immersion is
+at least $`C^{m+1}`. The ambient manifold is $`C^{m+1}`. -/
 theorem forall_normalField_eq_zero_iff_forall_integral_inner_eq_zero
     (hf : ContMDiff I J n f) (hinj : ∀ x, Injective (mfderiv I J f x))
     (hm : m + 1 ≤ n) :
@@ -112,8 +114,8 @@ theorem forall_normalField_eq_zero_iff_forall_integral_inner_eq_zero
   rwa [Submodule.starProjection_eq_self_iff.mpr (hUn x)] at hx
 
 /-- An immersion with continuous mean curvature has zero mean curvature exactly when its
-integral pairing with every compactly supported `C^m` normal field vanishes. The ambient manifold
-is at least `C²` to define the mean curvature and `C^(m+1)` for the test fields. -/
+integral pairing with every compactly supported $`C^m` normal field vanishes. The ambient manifold
+is at least $`C^2` to define the mean curvature and $`C^{m+1}` for the test fields. -/
 theorem forall_immersionMeanCurvatureVector_eq_zero_iff_forall_integral_inner_eq_zero
     [IsManifold J 2 N] [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
     [RiemannianBundle (fun y : N ↦ TangentSpace J y)]

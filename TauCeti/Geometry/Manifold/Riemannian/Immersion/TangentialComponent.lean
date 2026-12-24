@@ -9,6 +9,8 @@ public import Mathlib.Analysis.InnerProductSpace.Adjoint
 public import TauCeti.Geometry.Manifold.Riemannian.Immersion.Normal.Bundle
 import TauCeti.Analysis.InnerProductSpace.RangeProjection
 
+set_option doc.verso true
+
 /-!
 # Tangential components of fields along immersions
 

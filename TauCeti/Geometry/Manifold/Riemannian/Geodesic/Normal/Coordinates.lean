@@ -8,52 +8,58 @@ module
 public import TauCeti.Geometry.Manifold.Riemannian.Geodesic.Normal.Basic
 public import TauCeti.Geometry.Manifold.VectorField.Constant
 import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.AlongCurve.Surface
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Normal coordinates
 
-Let `U` be a normal domain at a point `p` of a Riemannian manifold `M`.  The Riemannian logarithm
-`log_p` identifies the normal neighbourhood `exp_p '' U` with the open subset `U` of the vector
-space `T_p M`: these are *normal coordinates* centred at `p`, read without choosing a basis of
-`T_p M`.  For `w ∈ T_p M`, the *normal coordinate field* `X_w` is the pullback by `log_p` of the
-constant vector field `w`, so that at `exp_p v` it is `d(exp_p)_v w`.  Choosing a basis
-`(e_i)` of `T_p M`, the fields `X_{e_i}` are the coordinate vector fields `∂_i` of the associated
-normal coordinate chart.
+Let $`U` be a normal domain at a point $`p` of a Riemannian manifold $`M`. The Riemannian logarithm
+$`\log_p` identifies the normal neighbourhood $`\exp_p '' U` with the open subset $`U` of the vector
+space $`T_p M`: these are _normal coordinates_ centred at $`p`, read without choosing a basis of
+$`T_p M`. For $`w \in T_p M`, the _normal coordinate field_ $`X_w` is the pullback by $`\log_p` of
+the constant vector field $`w`, so that at $`\exp_p v` it is $`d(\exp_p)_v w`. Choosing a basis
+$`(e_i)` of $`T_p M`, the fields $`X_{e_i}` are the coordinate vector fields $`\partial_i` of the
+associated normal coordinate chart.
 
-The fields `X_w` depend linearly on `w`, are smooth on the normal neighbourhood, and take the
-value `w` at the centre `p`.  Their characteristic property is that they are parallel at `p`:
-`∇ X_w = 0` at `p` for the Levi-Civita connection.  In a basis, this is the classical statement
-that **the Christoffel symbols of normal coordinates vanish at the centre**.  Two facts combine:
+The fields $`X_w` depend linearly on $`w`, are smooth on the normal neighbourhood, and take the
+value $`w` at the centre $`p`. Their characteristic property is that they are parallel at $`p`:
+$`\nabla X_w = 0` at $`p` for the Levi-Civita connection. In a basis, this is the classical
+statement that *the Christoffel symbols of normal coordinates vanish at the centre*. Two facts
+combine:
 
-* the radial geodesic `t ↦ exp_p (t • w)` has velocity `X_w`, so `∇_w X_w = 0` at `p`;
-* the parameter curves of the surface `(s, t) ↦ exp_p (s • w₁ + t • w₂)` have velocities `X_{w₁}`
-  and `X_{w₂}`, so the symmetry lemma for the torsion-free Levi-Civita connection gives
-  `∇_{w₁} X_{w₂} = ∇_{w₂} X_{w₁}` at `p`.
+* the radial geodesic $`t \mapsto \exp_p (t \cdot w)` has velocity $`X_w`, so $`\nabla_w X_w = 0` at
+  $`p`;
+* the parameter curves of the surface $`(s, t) \mapsto \exp_p (s \cdot w_1 + t \cdot w_2)` have
+  velocities $`X_{w_1}` and $`X_{w_2}`, so the symmetry lemma for the torsion-free Levi-Civita
+  connection gives $`\nabla_{w_1} X_{w_2} = \nabla_{w_2} X_{w_1}` at $`p`.
 
 A symmetric bilinear form vanishing on the diagonal is zero.  By metric compatibility, the first
-derivatives of the metric coefficients `⟪X_{w₁}, X_{w₂}⟫` vanish at `p` as well.
+derivatives of the metric coefficients $`\langle X_{w_1}, X_{w_2} \rangle` vanish at $`p` as well.
 
 ## Main definitions and results
 
-* `TauCeti.Manifold.normalCoordinateField`: the normal coordinate field `X_w`.
-* `TauCeti.Manifold.normalCoordinateField_add` and
-  `TauCeti.Manifold.normalCoordinateField_smul`: `X_w` is linear in `w`.
-* `TauCeti.Manifold.IsNormalDomain.normalCoordinateField_riemannianExp`: at `exp_p v`, the field
-  `X_w` is `d(exp_p)_v w`.
-* `TauCeti.Manifold.IsNormalDomain.normalCoordinateField_self`: at the centre, `X_w` is `w`.
-* `TauCeti.Manifold.IsNormalDomain.contMDiffOn_normalCoordinateField`: `X_w` is smooth on the
-  normal neighbourhood.
-* `TauCeti.Manifold.IsNormalDomain.curveVelocity_riemannianExp_smul_eq_normalCoordinateField`: the
-  radial geodesic in the direction `v` has velocity `X_v`.
-* `TauCeti.Manifold.IsNormalDomain.leviCivitaConnection_normalCoordinateField_self`: the normal
-  coordinate fields are parallel at the centre.
-* `TauCeti.Manifold.IsNormalDomain.mfderiv_inner_normalCoordinateField_self`: the first
+* {forward}`TauCeti.Manifold.normalCoordinateField`: the normal coordinate field $`X_w`.
+* {forward}`TauCeti.Manifold.normalCoordinateField_add` and
+  {forward}`TauCeti.Manifold.normalCoordinateField_smul`: $`X_w` is linear in $`w`.
+* {forward}`TauCeti.Manifold.IsNormalDomain.normalCoordinateField_riemannianExp`: at $`\exp_p v`,
+  the field $`X_w` is $`d(\exp_p)_v w`.
+* {forward}`TauCeti.Manifold.IsNormalDomain.normalCoordinateField_self`: at the centre, $`X_w` is
+  $`w`.
+* {forward}`TauCeti.Manifold.IsNormalDomain.contMDiffOn_normalCoordinateField`: $`X_w` is smooth on
+  the normal neighbourhood.
+* {forward}`TauCeti.Manifold.IsNormalDomain.curveVelocity_riemannianExp_smul_eq_normalCoordinateField`:
+  the radial geodesic in the direction $`v` has velocity $`X_v`.
+* {forward}`TauCeti.Manifold.IsNormalDomain.leviCivitaConnection_normalCoordinateField_self`: the
+  normal coordinate fields are parallel at the centre.
+* {forward}`TauCeti.Manifold.IsNormalDomain.mfderiv_inner_normalCoordinateField_self`: the first
   derivatives of the metric coefficients in normal coordinates vanish at the centre.
 
 ## References
 
-* M. P. do Carmo, *Riemannian Geometry*, Birkhäuser, 1992, Ch. 3, §3.
-* J. M. Lee, *Introduction to Riemannian Manifolds*, Springer, 2018, Prop. 5.24.
+* M. P. do Carmo, _Riemannian Geometry_, Birkhäuser, 1992, Ch. 3, §3.
+* J. M. Lee, _Introduction to Riemannian Manifolds_, Springer, 2018, Prop. 5.24.
 -/
 
 public section
@@ -75,19 +81,20 @@ variable [FiniteDimensional ℝ E]
   [IsContMDiffRiemannianBundle I ∞ E (fun x : M ↦ TangentSpace I x)]
 
 variable (I M) in
-/-- The **normal coordinate field** `X_w` of a tangent vector `w ∈ T_p M`, relative to a set `U`
-of tangent vectors at `p`: the pullback by the Riemannian logarithm `log_p` of the constant vector
-field `TauCeti.constVectorField w` on `T_p M`.  When `U` is a normal domain, its value at
-`exp_p v` for `v ∈ U` is `d(exp_p)_v w`; for a basis `(e_i)` of `T_p M`, the fields `X_{e_i}` are
-the coordinate vector fields of the normal coordinates defined by that basis.  Outside the normal
-neighbourhood the field carries the junk values of `VectorField.mpullback`. -/
+/-- The *normal coordinate field* $`X_w` of a tangent vector $`w \in T_p M`, relative to a set
+{lean}`U` of tangent vectors at {lean}`p`: the pullback by the Riemannian logarithm $`\log_p` of the
+constant vector field {lean}`TauCeti.constVectorField w` on $`T_p M`. When {lean}`U` is a normal
+domain, its value at $`\exp_p v` for $`v \in U` is $`d(\exp_p)_v w`; for a basis $`(e_i)` of
+$`T_p M`, the fields $`X_{e_i}` are the coordinate vector fields of the normal coordinates defined
+by that basis. Outside the normal neighbourhood the field carries the junk values of
+{name}`VectorField.mpullback`. -/
 def normalCoordinateField (p : M) (U : Set (TangentSpace I p)) (w : TangentSpace I p) :
     Π q : M, TangentSpace I q :=
   mpullback I 𝓘(ℝ, TangentSpace I p) (riemannianLog I M p U) (constVectorField w)
 
 variable {p : M} {U : Set (TangentSpace I p)} {v w w₁ w₂ : TangentSpace I p}
 
-/-- The normal coordinate field of `w` is the pullback of the constant field `w` by the
+/-- The normal coordinate field of {lean}`w` is the pullback of the constant field {lean}`w` by the
 logarithm. -/
 theorem normalCoordinateField_def (p : M) (U : Set (TangentSpace I p)) (w : TangentSpace I p) :
     normalCoordinateField I M p U w =
@@ -112,8 +119,8 @@ variable [I.Boundaryless] [T2Space M]
 namespace IsNormalDomain
 
 omit [I.Boundaryless] [T2Space M] in
-/-- **The normal coordinate field at `exp_p v`** is the differential of the exponential map at `v`
-applied to `w`. -/
+/-- *The normal coordinate field at $`\exp_p v`* is the differential of the exponential map at
+{lean}`v` applied to {lean}`w`. -/
 @[simp] theorem normalCoordinateField_riemannianExp (h : IsNormalDomain I M p U) (hv : v ∈ U)
     (w : TangentSpace I p) :
     normalCoordinateField I M p U w (riemannianExp I M p v) =
@@ -126,7 +133,7 @@ applied to `w`. -/
     (h.mfderiv_riemannianExp_comp_mfderiv_riemannianLog hv)) _
 
 omit [I.Boundaryless] [T2Space M] in
-/-- The differential of the logarithm sends the normal coordinate field of `w` to `w`
+/-- The differential of the logarithm sends the normal coordinate field of {lean}`w` to {lean}`w`
 throughout the normal neighbourhood. -/
 theorem mfderiv_riemannianLog_normalCoordinateField (h : IsNormalDomain I M p U)
     (w : TangentSpace I p) {q : M} (hq : q ∈ riemannianExp I M p '' U) :
@@ -148,14 +155,14 @@ theorem linearIndependent_normalCoordinateField (h : IsNormalDomain I M p U)
   exact hv.map' _ (LinearMap.ker_eq_bot.mpr
     ((h.isLocalDiffeomorphOn ⟨w, hw⟩).isInvertible_mfderiv (by simp)).injective)
 
-/-- **The normal coordinate field at the centre** `p` is the tangent vector it is defined by. -/
+/-- *The normal coordinate field at the centre* {lean}`p` is the tangent vector it is defined by. -/
 @[simp] theorem normalCoordinateField_self (h : IsNormalDomain I M p U) (w : TangentSpace I p) :
     normalCoordinateField I M p U w p = w := by
   have h0 := h.normalCoordinateField_riemannianExp h.zero_mem w
   rwa [mfderiv_riemannianExp_apply_zero, riemannianExp_zero] at h0
 
 omit [I.Boundaryless] [T2Space M] in
-/-- **The normal coordinate fields are smooth** on the normal neighbourhood. -/
+/-- *The normal coordinate fields are smooth* on the normal neighbourhood. -/
 theorem contMDiffOn_normalCoordinateField (h : IsNormalDomain I M p U) (w : TangentSpace I p) :
     CMDiff[riemannianExp I M p '' U] ∞ (T% (normalCoordinateField I M p U w)) := by
   intro q hq
@@ -173,8 +180,8 @@ theorem mdifferentiableAt_normalCoordinateField (h : IsNormalDomain I M p U)
     (h.isOpen_image.mem_nhds hq)).mdifferentiableAt (by simp)
 
 omit [I.Boundaryless] [T2Space M] in
-/-- **The coordinate lines of normal coordinates.**  The curve `s ↦ exp_p (v + s • w)` has the
-normal coordinate field `X_w` as its velocity, as long as it stays in the normal domain. -/
+/-- *The coordinate lines of normal coordinates.* The curve $`s \mapsto \exp_p (v + s \cdot w)` has
+the normal coordinate field $`X_w` as its velocity, as long as it stays in the normal domain. -/
 theorem curveVelocity_riemannianExp_add_smul_eq_normalCoordinateField
     (h : IsNormalDomain I M p U) {u : ℝ} (hu : v + u • w ∈ U) :
     curveVelocity I (fun s : ℝ ↦ riemannianExp I M p (v + s • w)) u =
@@ -185,8 +192,8 @@ theorem curveVelocity_riemannianExp_add_smul_eq_normalCoordinateField
   exact ((h.isLocalDiffeomorphOn ⟨_, hu⟩).mdifferentiableAt (by simp)).curveVelocity_comp_mfderiv hg
 
 omit [I.Boundaryless] [T2Space M] in
-/-- **Radial geodesics in normal coordinates.**  The radial geodesic `s ↦ exp_p (s • v)` has the
-normal coordinate field `X_v` as its velocity, as long as it stays in the normal domain. -/
+/-- *Radial geodesics in normal coordinates.* The radial geodesic $`s \mapsto \exp_p (s \cdot v)`
+has the normal coordinate field $`X_v` as its velocity, as long as it stays in the normal domain. -/
 theorem curveVelocity_riemannianExp_smul_eq_normalCoordinateField
     (h : IsNormalDomain I M p U) {t : ℝ} (ht : t • v ∈ U) :
     curveVelocity I (fun s : ℝ ↦ riemannianExp I M p (s • v)) t =
@@ -200,15 +207,16 @@ theorem curveVelocity_riemannianExp_smul_eq_normalCoordinateField
   rwa [hcurve, zero_add] at h'
 
 omit [I.Boundaryless] [T2Space M] in
-/-- A path in `T_p M` through the origin stays in the normal domain near the origin. -/
+/-- A path in $`T_p M` through the origin stays in the normal domain near the origin. -/
 private theorem eventually_mem (h : IsNormalDomain I M p U) {c : ℝ → TangentSpace I p}
     (hc : ContinuousAt c 0) (hc0 : c 0 = 0) : ∀ᶠ s in 𝓝 (0 : ℝ), c s ∈ U :=
   hc.preimage_mem_nhds (by rw [hc0]; exact h.isOpen.mem_nhds h.zero_mem)
 
 open CovariantDerivative
 
-/-- The covariant derivative at `p` of a vector field in the direction `a` is its derivative along
-the exponential image of a path in `T_p M` leaving the origin with velocity `a`. -/
+/-- The covariant derivative at {lean}`p` of a vector field in the direction {lean}`a` is its
+derivative along the exponential image of a path in $`T_p M` leaving the origin with velocity
+{lean}`a`. -/
 private theorem leviCivitaConnection_apply_eq_alongCurve {X : Π q : M, TangentSpace I q}
     (hX : MDiffAt (T% X) p) {c : ℝ → TangentSpace I p} {a : TangentSpace I p} (hc0 : c 0 = 0)
     (hc : HasDerivAt c a 0) :
@@ -231,9 +239,9 @@ private theorem leviCivitaConnection_apply_eq_alongCurve {X : Π q : M, TangentS
   -- the two sides differ only by the base point `exp_p (c 0) = p` of the covariant derivative
   exact congrArg (β := E) (fun x ↦ leviCivitaConnection I M X x a) hγ0.symm
 
-/-- The normal coordinate field `X_w` has vanishing covariant derivative at `p` in the direction
-`w`: along the radial geodesic in the direction `w` it is the velocity, whose covariant
-acceleration vanishes. -/
+/-- The normal coordinate field $`X_w` has vanishing covariant derivative at {lean}`p` in the
+direction {lean}`w`: along the radial geodesic in the direction {lean}`w` it is the velocity, whose
+covariant acceleration vanishes. -/
 private theorem leviCivitaConnection_normalCoordinateField_apply_self
     (h : IsNormalDomain I M p U) (w : TangentSpace I p) :
     leviCivitaConnection I M (normalCoordinateField I M p U w) p w = 0 := by
@@ -252,10 +260,10 @@ private theorem leviCivitaConnection_normalCoordinateField_apply_self
   exact ((isGeodesicCurveOn_iff_of_isOpen isOpen_geodesicInterval).1
     (isGeodesicCurveOnFrom_maximalGeodesic p w).isGeodesicCurveOn).2 0 zero_mem_geodesicInterval
 
-/-- The covariant derivatives at `p` of the normal coordinate fields are symmetric:
-`∇_{w₁} X_{w₂} = ∇_{w₂} X_{w₁}`.  This is the symmetry lemma for the surface
-`(s, t) ↦ exp_p (s • w₁ + t • w₂)`, whose parameter curves have the normal coordinate fields as
-velocities. -/
+/-- The covariant derivatives at {lean}`p` of the normal coordinate fields are symmetric:
+$`\nabla_{w_1} X_{w_2} = \nabla_{w_2} X_{w_1}`. This is the symmetry lemma for the surface
+$`(s, t) \mapsto \exp_p (s \cdot w_1 + t \cdot w_2)`, whose parameter curves have the normal
+coordinate fields as velocities. -/
 private theorem leviCivitaConnection_normalCoordinateField_apply_comm
     (h : IsNormalDomain I M p U) (w₁ w₂ : TangentSpace I p) :
     leviCivitaConnection I M (normalCoordinateField I M p U w₂) p w₁ =
@@ -298,10 +306,10 @@ private theorem leviCivitaConnection_normalCoordinateField_apply_comm
   rw [alongCurve_congr _ _ _ hfield₁, alongCurve_congr _ _ _ hfield₂]
   exact hswap.symm
 
-/-- **The Christoffel symbols of normal coordinates vanish at the centre.**  Every normal
-coordinate field is parallel at `p`: its covariant derivative there vanishes in every direction.
-For a basis `(e_i)` of `T_p M` this says `∇_{∂_i} ∂_j = 0` at `p` for the coordinate vector fields
-`∂_i = X_{e_i}` of the corresponding normal coordinates. -/
+/-- *The Christoffel symbols of normal coordinates vanish at the centre.* Every normal coordinate
+field is parallel at {lean}`p`: its covariant derivative there vanishes in every direction. For a
+basis $`(e_i)` of $`T_p M` this says $`\nabla_{\partial_i} \partial_j = 0` at {lean}`p` for the
+coordinate vector fields $`\partial_i = X_{e_i}` of the corresponding normal coordinates. -/
 theorem leviCivitaConnection_normalCoordinateField_self (h : IsNormalDomain I M p U)
     (w : TangentSpace I p) :
     leviCivitaConnection I M (normalCoordinateField I M p U w) p = 0 := by
@@ -321,9 +329,9 @@ theorem leviCivitaConnection_normalCoordinateField_self (h : IsNormalDomain I M 
     simpa using hd
   exact (smul_eq_zero.1 h2).resolve_left two_ne_zero
 
-/-- **The metric coefficients of normal coordinates are stationary at the centre.**  The first
-derivatives of `q ↦ ⟪X_{w₁} q, X_{w₂} q⟫` vanish at `p`; at `p` itself this function takes the
-value `⟪w₁, w₂⟫` by `normalCoordinateField_self`. -/
+/-- *The metric coefficients of normal coordinates are stationary at the centre.* The first
+derivatives of $`q \mapsto \langle X_{w_1}(q), X_{w_2}(q) \rangle` vanish at {lean}`p`; at {lean}`p`
+itself this function takes the value {lean}`inner ℝ w₁ w₂` by {name}`normalCoordinateField_self`. -/
 theorem mfderiv_inner_normalCoordinateField_self (h : IsNormalDomain I M p U)
     (w₁ w₂ : TangentSpace I p) :
     mfderiv I 𝓘(ℝ, ℝ)

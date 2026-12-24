@@ -9,33 +9,37 @@ public import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
 public import Mathlib.Geometry.Manifold.Riemannian.Basic
 public import TauCeti.Geometry.Manifold.Riemannian.Pullback.Immersion
 public import TauCeti.Geometry.Manifold.MFDeriv.NormedSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Riemannian metrics induced by immersions into inner product spaces
 
-A `C^(n+1)` map `f : M → F` from a finite-dimensional manifold to a real inner product space whose
-differential is injective at every point pulls the inner product of `F` back to a `C^n` Riemannian
-metric on `M`:
+A $`C^{n+1}` map $`f : M \to F` from a finite-dimensional manifold to a real inner product space
+whose differential is injective at every point pulls the inner product of $`F` back to a $`C^n`
+Riemannian metric on $`M`:
 
-`g_x(v, w) = ⟪df_x v, df_x w⟫`.
+$`g_x(v, w) = \langle df_x(v), df_x(w) \rangle`.
 
 This is the first fundamental form of an immersed submanifold of Euclidean space, and the way
 the classical model spaces such as the round sphere receive their metrics.
 
 ## Main definitions
 
-* `TauCeti.inducedRiemannianMetric`: the `C^n` Riemannian metric induced by such a map.
+* {forward}`TauCeti.inducedRiemannianMetric`: the $`C^n` Riemannian metric induced by such a map.
 
 ## Main statements
 
-* `TauCeti.inducedRiemannianMetric_inner`: the induced inner product of two tangent vectors is the
-  inner product of their images under the differential.
-* `TauCeti.immersionMetric_eq_inducedRiemannianMetric`: the metric `TauCeti.immersionMetric`
-  induced from the flat metric of `F` is `TauCeti.inducedRiemannianMetric`.
+* {forward}`TauCeti.inducedRiemannianMetric_inner`: the induced inner product of two tangent vectors
+  is the inner product of their images under the differential.
+* {forward}`TauCeti.immersionMetric_eq_inducedRiemannianMetric`: the metric
+  {name}`TauCeti.immersionMetric` induced from the flat metric of $`F` is
+  {forward}`TauCeti.inducedRiemannianMetric`.
 
 ## References
 
-* J. M. Lee, *Introduction to Riemannian Manifolds*, 2nd ed., Springer GTM 176 (2018), Chapter 2
+* J. M. Lee, _Introduction to Riemannian Manifolds_, 2nd ed., Springer GTM 176 (2018), Chapter 2
   (induced metrics on immersed submanifolds).
 -/
 
@@ -53,15 +57,16 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I 1 M]
 
-/-- Mathlib's derived `IsNormableSpace` instance on `TangentSpace I x` is stated with the model
-space's `Module` instance instead of the tangent space's own one, so instance search never finds
-it; restate it against the tangent space's structure. -/
+/-- Mathlib's derived {name}`IsNormableSpace` instance on {lean}`TangentSpace I x` is stated with
+the model space's {name}`Module` instance instead of the tangent space's own one, so instance search
+never finds it; restate it against the tangent space's structure. -/
 local instance (x : M) : IsNormableSpace ℝ (TangentSpace I x) :=
   instIsNormableSpaceTangentSpace I x
 
-/-- The Riemannian metric induced on `M` by a `C^(n+1)` map `f : M → F` into a real inner product
-space whose differential is injective at every point: the inner product of two tangent vectors is
-the inner product of their images under the differential `mvfderiv I f x` of `f`, read in `F`. -/
+/-- The Riemannian metric induced on {lean}`M` by a $`C^{n+1}` map $`f : M \to F` into a real inner
+product space whose differential is injective at every point: the inner product of two tangent
+vectors is the inner product of their images under the differential
+$`\operatorname{mvfderiv}(I, f, x)` of {lean}`f`, read in {lean}`F`. -/
 def inducedRiemannianMetric (f : M → F) (hf : ContMDiff I 𝓘(ℝ, F) (n + 1) f)
     (hinj : ∀ x, Function.Injective (mvfderiv I f x)) :
     ContMDiffRiemannianMetric I n E (fun x : M ↦ TangentSpace I x) where
@@ -97,9 +102,9 @@ theorem inducedRiemannianMetric_inner (f : M → F) (hf : ContMDiff I 𝓘(ℝ, 
       inner ℝ (mvfderiv I f x v) (mvfderiv I f x w) :=
   (rfl)
 
-/-- For a `C^(n+1)` map into a real inner product space with injective differential, the metric
-`TauCeti.immersionMetric` induced from the flat metric of the target is
-`TauCeti.inducedRiemannianMetric`. -/
+/-- For a $`C^{n+1}` map into a real inner product space with injective differential, the metric
+{name}`TauCeti.immersionMetric` induced from the flat metric of the target is
+{name}`TauCeti.inducedRiemannianMetric`. -/
 theorem immersionMetric_eq_inducedRiemannianMetric {f : M → F}
     (hf : ContMDiff I 𝓘(ℝ, F) (n + 1) f) (hinj : ∀ x, Function.Injective (mvfderiv I f x)) :
     immersionMetric f (fun x ↦ injective_mvfderiv_iff.1 (hinj x)) =

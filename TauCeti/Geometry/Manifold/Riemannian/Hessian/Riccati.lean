@@ -11,20 +11,22 @@ public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.LeviCiv
 public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.SecondCovariantDerivative.Hom
 public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Torsion
 
+set_option doc.verso true
+
 /-!
 # The Riccati identity for an eikonal gradient
 
 For a smooth function with constant gradient length, its Hessian endomorphism satisfies the
-intrinsic Riccati identity along the gradient. Writing `G = grad f`, `A(v) = ∇_v G` and using
-the second covariant derivative,
+intrinsic Riccati identity along the gradient. Writing $`G = \operatorname{grad}(f)`,
+$`A(v) = \nabla_v G` and using the second covariant derivative,
 
-`∇²G(G,v) + A(A(v)) + R(v,G)G = 0`.
+$`\nabla^2 G(G,v) + A(A(v)) + R(v,G)G = 0`.
 
-The first term is the covariant derivative of `A` in direction `G`. In a parallel frame along
-an integral curve of `G`, this is the matrix identity `A' + A² + R = 0`. The identity uses the
-curvature convention `R(u,v)w = ∇_u∇_v w - ∇_v∇_u w - ∇_[u,v]w`.
+The first term is the covariant derivative of $`A` in direction $`G`. In a parallel frame along
+an integral curve of $`G`, this is the matrix identity $`A' + A^2 + R = 0`. The identity uses the
+curvature convention $`R(u,v)w = \nabla_u \nabla_v w - \nabla_v \nabla_u w - \nabla_{[u,v]} w`.
 
-See J. M. Lee, *Introduction to Riemannian Manifolds*, second edition, Chapter 11.
+See J. M. Lee, _Introduction to Riemannian Manifolds_, second edition, Chapter 11.
 -/
 
 public noncomputable section

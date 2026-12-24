@@ -9,18 +9,20 @@ public import TauCeti.Geometry.Manifold.Riemannian.SL2Tilde.Basic
 import Mathlib.Analysis.Calculus.MeanValue
 import Mathlib.Analysis.Calculus.Deriv.Prod
 
-/-!
-# Isometries of `SL₂ℝ~` over the identity of the hyperbolic plane
+set_option doc.verso true
 
-An isometry of the Sasaki model `SL₂ℝ~` fixing both hyperbolic-base coordinates is exactly a
-constant translation of the fibre. Consequently two lifts of the same base map differ by a
-unique fibre translation. This identifies the kernel needed to recover the full isometry group
-from its action on the hyperbolic plane.
+/-!
+# Isometries of $`\widetilde{\mathrm{SL}_2\mathbb{R}}` over the identity of the hyperbolic plane
+
+An isometry of the Sasaki model $`\widetilde{\mathrm{SL}_2\mathbb{R}}` fixing both hyperbolic-base
+coordinates is exactly a constant translation of the fibre. Consequently two lifts of the same base
+map differ by a unique fibre translation. This identifies the kernel needed to recover the full
+isometry group from its action on the hyperbolic plane.
 
 ## References
 
-* P. Scott, *The geometries of 3-manifolds*, Bull. London Math. Soc. 15 (1983),
-  401–487, Section 4, pp. 464–465 (the isometry group of `SL₂ℝ~`).
+* P. Scott, _The geometries of 3-manifolds_, Bull. London Math. Soc. 15 (1983),
+  401–487, Section 4, pp. 464–465 (the isometry group of $`\widetilde{\mathrm{SL}_2\mathbb{R}}`).
 -/
 
 public section

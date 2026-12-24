@@ -15,17 +15,19 @@ import TauCeti.Analysis.InnerProductSpace.NormDet.Basic
 import TauCeti.Analysis.SpecialFunctions.Complex.CircleMap
 import TauCeti.MeasureTheory.Integral.PolarCoord
 
+set_option doc.verso true
+
 /-!
 # Polar estimates for parametric area
 
 The radius times the pointwise Riemannian Jacobian is bounded by the product of the
 radial and angular speeds. A separable bound on that product bounds the parametric
-area over `closedBall 0 R` by the product of radial and angular integrals. These
+area over $`\operatorname{closedBall}(0, R)` by the product of radial and angular integrals. These
 estimates give the parametric area bound for a normal cone.
 
 ## References
 
-* J. Morgan and G. Tian, *Ricci Flow and the Poincaré Conjecture*, Corollary 18.28.
+* J. Morgan and G. Tian, _Ricci Flow and the Poincaré Conjecture_, Corollary 18.28.
 * [LeanEval submissions](https://github.com/frenzymath/lean-eval-submissions)
 * [Poincaré conjecture formalization](https://github.com/frenzymath/PoincareConjecture)
 -/

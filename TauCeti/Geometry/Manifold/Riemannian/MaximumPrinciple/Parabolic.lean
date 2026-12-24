@@ -10,69 +10,80 @@ public import TauCeti.Geometry.Manifold.Riemannian.MaximumPrinciple
 import TauCeti.Analysis.PDE.MaximumPrinciple.Parabolic.QuadraticReaction
 import TauCeti.Geometry.Manifold.Morse.CriticalPoints
 import Mathlib.Tactic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Parabolic comparison principles on manifolds with evolving metrics
 
-Let `g t` be a Riemannian metric on a boundaryless manifold `M` for each time `t`. This file
+Let $`g(t)` be a Riemannian metric on a boundaryless manifold $`M` for each time $`t`. This file
 proves comparison principles for scalar parabolic operators built from the Laplace–Beltrami
-operator `Δ_{g t} = div ∘ grad` of the metric at time `t`.
+operator $`\Delta_{g(t)} = \operatorname{div} \circ \operatorname{grad}` of the metric at time $`t`.
 
-**Reaction–drift comparison on a compact cylinder.** We consider the operator
+*Reaction–drift comparison on a compact cylinder.* We consider the operator
 
-`∂ₜu - Δ_{g t} u - b·∇u - F(t, x, u)`,
+$`\partial_t u - \Delta_{g(t)} u - b\cdot\nabla u - F(t, x, u)`,
 
-where `b` is a time-dependent vector field and `F` is a reaction term. The drift term
-`b·∇u = g(b, grad u)` is the differential `du(b)`, spelled `mvfderiv I (u t) x (b t x)`, so it does
-not involve the metric. A function `u : ℝ → M → ℝ` (time first, so `u t` is the spatial slice at
-time `t`) is a subsolution when the operator is nonpositive on `u`, and a supersolution when it is
+where $`b` is a time-dependent vector field and $`F` is a reaction term. The drift term
+$`b\cdot\nabla u = g(b, \operatorname{grad}(u))` is the differential $`\operatorname{du}(b)`,
+spelled $`\operatorname{mvfderiv}(I, u(t), x, b(t, x))`, so it does not involve the metric. A
+function $`u : \mathbb{R} \to M \to \mathbb{R}` (time first, so $`u(t)` is the spatial slice at time
+$`t`) is a subsolution when the operator is nonpositive on $`u`, and a supersolution when it is
 nonnegative.
 
-Let `C ⊆ M` be compact, let `u` be a subsolution and `v` a supersolution on
-`(a, T) × interior C`, both continuous on `[a, T] × C`, `C²` in space and differentiable in time,
-and let `F(t, x, ·)` be Lipschitz on bounded sets, uniformly in `(t, x)`. If `u ≤ v` on the
-parabolic boundary, that is at time `a` and on `[a, T] × frontier C`, then `u ≤ v` on
-`[a, T] × C`. At a spatial maximum of `u t - v t` the Laplacian of `u t - v t` is nonpositive and
-its differential vanishes, so `∂ₜ(u - v) ≤ F(t, x, u) - F(t, x, v) ≤ L (u - v)` there, and the
-Grönwall form of the perturbation argument,
-`TauCeti.le_of_deriv_sub_deriv_le_mul_of_isLocalMax_le_parabolicBoundary`, applies. The
-Lipschitz constant is taken on a ball containing the values of `u` and `v`, which are bounded by
+Let $`C \subseteq M` be compact, let $`u` be a subsolution and $`v` a supersolution on
+$`(a, T) \times \operatorname{interior}(C)`, both continuous on $`[a, T] \times C`, $`C^2` in space
+and differentiable in time, and let $`F(t, x, \cdot)` be Lipschitz on bounded sets, uniformly in
+$`(t, x)`. If $`u \le v` on the parabolic boundary, that is at time $`a` and on
+$`[a, T] \times \operatorname{frontier}(C)`, then $`u \le v` on $`[a, T] \times C`. At a spatial
+maximum of $`u(t) - v(t)` the Laplacian of $`u(t) - v(t)` is nonpositive and its differential
+vanishes, so $`\partial_t(u - v) \le F(t, x, u) - F(t, x, v) \le L (u - v)` there, and the Grönwall
+form of the perturbation argument,
+{name}`TauCeti.le_of_deriv_sub_deriv_le_mul_of_isLocalMax_le_parabolicBoundary`, applies. The
+Lipschitz constant is taken on a ball containing the values of $`u` and $`v`, which are bounded by
 compactness. The metrics enter only through the sign of their Laplacians at a maximum, so no
-regularity of `g` in time is needed. On a closed manifold, take `C = univ`: its frontier is empty,
-so only the initial comparison is needed. The heat comparison is the case `b = 0`, `F = 0`.
+regularity of $`g` in time is needed. On a closed manifold, take $`C = \operatorname{univ}`: its
+frontier is empty, so only the initial comparison is needed. The heat comparison is the case
+$`b = 0`, $`F = 0`.
 
-**ODE comparison on a closed manifold.** Let `M` be compact. A spatially constant function `φ(t)`
-with `φ' ≥ F(t, φ)` is a supersolution, and one with `φ' ≤ F(t, φ)` is a subsolution. Hence a
-subsolution starting below `φ(a)` stays below `φ(t)`, and a supersolution starting above `φ(a)`
-stays above it: the extrema of the solution of the parabolic equation are controlled by the ODE
-`φ' = F(t, φ)`. For instance, along Ricci flow the scalar curvature of an `n`-manifold satisfies
-`∂ₜ Scal ≥ Δ Scal + (2/n) Scal²`, and comparison with the Riccati equation `φ' = (2/n) φ²` gives
-`Scal ≥ s₀ / (1 - 2 s₀ t / n)` whenever `Scal ≥ s₀` at time `0`, as long as `1 - 2 s₀ t / n > 0`.
+*ODE comparison on a closed manifold.* Let $`M` be compact. A spatially constant function
+$`\varphi(t)` with $`\varphi' \ge F(t, \varphi)` is a supersolution, and one with
+$`\varphi' \le F(t, \varphi)` is a subsolution. Hence a subsolution starting below $`\varphi(a)`
+stays below $`\varphi(t)`, and a supersolution starting above $`\varphi(a)` stays above it: the
+extrema of the solution of the parabolic equation are controlled by the ODE
+$`\varphi' = F(t, \varphi)`. For instance, along Ricci flow the scalar curvature of an $`n`-manifold
+satisfies
+$`\partial_t \operatorname{Scal} \ge \Delta \operatorname{Scal} + (2/n) \operatorname{Scal}^2`, and
+comparison with the Riccati equation $`\varphi' = (2/n) \varphi^2` gives
+$`\operatorname{Scal} \ge s_0 / (1 - 2 s_0 t / n)` whenever $`\operatorname{Scal} \ge s_0` at time
+$`0`, as long as $`1 - 2 s_0 t / n > 0`.
 
 ## Main results
 
-* `TauCeti.Manifold.le_of_deriv_sub_laplaceBeltrami_sub_mvfderiv_sub_le_of_le_parabolicBoundary`:
-  the comparison principle on a compact cylinder when `F(t, x, ·)` is Lipschitz from above
+* {forward}`TauCeti.Manifold.le_of_deriv_sub_laplaceBeltrami_sub_mvfderiv_sub_le_of_le_parabolicBoundary`:
+  the comparison principle on a compact cylinder when $`F(t, x, \cdot)` is Lipschitz from above
   between the two functions.
-* `le_of_deriv_sub_laplaceBeltrami_sub_mvfderiv_sub_le_of_lipschitzOnWith_of_le_parabolicBoundary`:
-  the comparison principle on a compact cylinder for a reaction which is Lipschitz on bounded
-  sets, uniformly in time and space.
-* `TauCeti.Manifold.compactDomain_heat_comparison`: compact-domain comparison for the heat
+* {forward (full := TauCeti.Manifold.le_of_deriv_sub_laplaceBeltrami_sub_mvfderiv_sub_le_of_lipschitzOnWith_of_le_parabolicBoundary)}`le_of_deriv_sub_laplaceBeltrami_sub_mvfderiv_sub_le_of_lipschitzOnWith_of_le_parabolicBoundary`:
+  the comparison principle on a compact cylinder for a reaction which is Lipschitz on bounded sets,
+  uniformly in time and space.
+* {forward}`TauCeti.Manifold.compactDomain_heat_comparison`: compact-domain comparison for the heat
   operator of native metrics.
-* `TauCeti.Manifold.le_of_deriv_le_laplaceBeltrami_add_mvfderiv_add_of_le_deriv`: on a closed
-  manifold, a subsolution stays below a supersolution of the ODE `φ' = F(t, φ)`.
-* `TauCeti.Manifold.ge_of_laplaceBeltrami_add_mvfderiv_add_le_deriv_of_deriv_le`: on a closed
-  manifold, a supersolution stays above a subsolution of the ODE `φ' = F(t, φ)`.
-* `TauCeti.Manifold.div_one_sub_mul_le_of_laplaceBeltrami_add_mvfderiv_add_mul_sq_le_deriv`: the
-  Riccati lower bound `u ≥ s₀ / (1 - c s₀ (t - a))` for supersolutions of
-  `∂ₜu = Δu + b·∇u + c u²` on a closed manifold, as long as `1 - c s₀ (t - a) > 0`.
+* {forward}`TauCeti.Manifold.le_of_deriv_le_laplaceBeltrami_add_mvfderiv_add_of_le_deriv`: on a
+  closed manifold, a subsolution stays below a supersolution of the ODE $`\varphi' = F(t, \varphi)`.
+* {forward}`TauCeti.Manifold.ge_of_laplaceBeltrami_add_mvfderiv_add_le_deriv_of_deriv_le`: on a
+  closed manifold, a supersolution stays above a subsolution of the ODE $`\varphi' = F(t, \varphi)`.
+* {forward}`TauCeti.Manifold.div_one_sub_mul_le_of_laplaceBeltrami_add_mvfderiv_add_mul_sq_le_deriv`:
+  the Riccati lower bound $`u \ge s_0 / (1 - c s_0 (t - a))` for supersolutions of
+  $`\partial_t u = \Delta u + b\cdot\nabla u + c u^2` on a closed manifold, as long as
+  $`1 - c s_0 (t - a) > 0`.
 
 ## References
 
-* R. S. Hamilton, *Three-manifolds with positive Ricci curvature*, J. Differential Geom. 17
+* R. S. Hamilton, _Three-manifolds with positive Ricci curvature_, J. Differential Geom. 17
   (1982), 255–306.
-* J. Morgan and G. Tian, *Ricci Flow and the Poincaré Conjecture*, Corollary 4.14.
-* P. Topping, *Lectures on the Ricci Flow*, LMS Lecture Note Series 325, Cambridge University
+* J. Morgan and G. Tian, _Ricci Flow and the Poincaré Conjecture_, Corollary 4.14.
+* P. Topping, _Lectures on the Ricci Flow_, LMS Lecture Note Series 325, Cambridge University
   Press (2006), Chapter 3 (the scalar maximum principle and the lower bound for scalar
   curvature).
 * https://github.com/frenzymath/lean-eval-submissions
@@ -99,13 +110,15 @@ variable [I.Boundaryless]
   {a T : ℝ} {C : Set M} {u v : ℝ → M → ℝ} {b : (t : ℝ) → (x : M) → TangentSpace I x}
   {F : ℝ → M → ℝ → ℝ}
 
-/-- **Comparison principle for `∂ₜ - Δ_{g t} - b·∇ - F` on a compact cylinder.**
+/-- *Comparison principle for $`\partial_t - \Delta_{g(t)} - b\cdot\nabla - F` on a compact
+cylinder.*
 
-Let `C` be compact, and let `u` and `v` be continuous on `[a, T] × C`, `C²` in space and
-differentiable in time on `(a, T) × interior C`, with
-`∂ₜu - Δ_{g t} u - b·∇u - F(t, x, u) ≤ ∂ₜv - Δ_{g t} v - b·∇v - F(t, x, v)` there. Suppose that
-`F(t, x, u) - F(t, x, v) ≤ L (u - v)` wherever `u > v`. If `u ≤ v` at time `a` and on
-`[a, T] × frontier C`, then `u ≤ v` on all of `[a, T] × C`. -/
+Let {lean}`C` be compact, and let {lean}`u` and {lean}`v` be continuous on $`[a, T] \times C`,
+$`C^2` in space and differentiable in time on $`(a, T) \times \operatorname{interior}(C)`, with
+$`\partial_t u - \Delta_{g(t)} u - b\cdot\nabla u - F(t, x, u) \le \partial_t v - \Delta_{g(t)} v - b\cdot\nabla v - F(t, x, v)`
+there. Suppose that $`F(t, x, u) - F(t, x, v) \le L (u - v)` wherever $`u > v`. If $`u \le v` at
+time {lean}`a` and on $`[a, T] \times \operatorname{frontier}(C)`, then $`u \le v` on all of
+$`[a, T] \times C`. -/
 theorem le_of_deriv_sub_laplaceBeltrami_sub_mvfderiv_sub_le_of_le_parabolicBoundary (hn : 1 ≤ n)
     {L : ℝ} (hC : IsCompact C)
     (hucont : ContinuousOn (Function.uncurry u) (Icc a T ×ˢ C))
@@ -157,14 +170,15 @@ theorem le_of_deriv_sub_laplaceBeltrami_sub_mvfderiv_sub_le_of_le_parabolicBound
   rw [hd] at h1
   linarith [hF hs hy hpos]
 
-/-- **Comparison principle for `∂ₜ - Δ_{g t} - b·∇ - F` on a compact cylinder, with a reaction
-that is Lipschitz on bounded sets.**
+/-- *Comparison principle for $`\partial_t - \Delta_{g(t)} - b\cdot\nabla - F` on a compact
+cylinder, with a reaction that is Lipschitz on bounded sets.*
 
-Let `C` be compact, and let `u` and `v` be continuous on `[a, T] × C`, `C²` in space and
-differentiable in time on `(a, T) × interior C`, with
-`∂ₜu - Δ_{g t} u - b·∇u - F(t, x, u) ≤ ∂ₜv - Δ_{g t} v - b·∇v - F(t, x, v)` there, and suppose
-that `F(t, x, ·)` is Lipschitz on every bounded set, with a constant independent of `(t, x)`. If
-`u ≤ v` at time `a` and on `[a, T] × frontier C`, then `u ≤ v` on all of `[a, T] × C`. -/
+Let {lean}`C` be compact, and let {lean}`u` and {lean}`v` be continuous on $`[a, T] \times C`,
+$`C^2` in space and differentiable in time on $`(a, T) \times \operatorname{interior}(C)`, with
+$`\partial_t u - \Delta_{g(t)} u - b\cdot\nabla u - F(t, x, u) \le \partial_t v - \Delta_{g(t)} v - b\cdot\nabla v - F(t, x, v)`
+there, and suppose that $`F(t, x, \cdot)` is Lipschitz on every bounded set, with a constant
+independent of $`(t, x)`. If $`u \le v` at time {lean}`a` and on
+$`[a, T] \times \operatorname{frontier}(C)`, then $`u \le v` on all of $`[a, T] \times C`. -/
 theorem
     le_of_deriv_sub_laplaceBeltrami_sub_mvfderiv_sub_le_of_lipschitzOnWith_of_le_parabolicBoundary
     (hn : 1 ≤ n) (hC : IsCompact C)
@@ -248,12 +262,13 @@ variable [I.Boundaryless] [CompactSpace M]
   {n : ℕ∞ω} {g : ℝ → ContMDiffRiemannianMetric I n E (fun x : M ↦ TangentSpace I x)}
   {a T : ℝ} {u : ℝ → M → ℝ} {b : (t : ℝ) → (x : M) → TangentSpace I x} {F : ℝ → ℝ → ℝ}
 
-/-- **Comparison with an ODE supersolution on a closed manifold.** Let `u` be continuous on
-`[a, T] × M`, `C²` in space and differentiable in time on `(a, T) × M`, with
-`∂ₜu ≤ Δ_{g t} u + b·∇u + F(t, u)` there. Let `φ` be continuous on `[a, T]` and differentiable on
-`(a, T)` with `F(t, φ) ≤ φ'` there, and suppose that `F(t, u) - F(t, φ) ≤ L (u - φ)` wherever
-`u > φ`; this holds, by compactness, when `F(t, ·)` is Lipschitz on bounded sets uniformly in `t`.
-If `u ≤ φ(a)` at time `a`, then `u ≤ φ(t)` on all of `[a, T] × M`. -/
+/-- *Comparison with an ODE supersolution on a closed manifold.* Let {lean}`u` be continuous on
+$`[a, T] \times M`, $`C^2` in space and differentiable in time on $`(a, T) \times M`, with
+$`\partial_t u \le \Delta_{g(t)} u + b\cdot\nabla u + F(t, u)` there. Let {lean}`φ` be continuous on
+$`[a, T]` and differentiable on $`(a, T)` with $`F(t, \varphi) \le \varphi'` there, and suppose that
+$`F(t, u) - F(t, \varphi) \le L (u - \varphi)` wherever $`u > \varphi`; this holds, by compactness,
+when $`F(t, \cdot)` is Lipschitz on bounded sets uniformly in {lean}`t`. If $`u \le \varphi(a)` at
+time {lean}`a`, then $`u \le \varphi(t)` on all of $`[a, T] \times M`. -/
 theorem le_of_deriv_le_laplaceBeltrami_add_mvfderiv_add_of_le_deriv (hn : 1 ≤ n) {φ : ℝ → ℝ}
     {L : ℝ} (hucont : ContinuousOn (Function.uncurry u) (Icc a T ×ˢ univ))
     (hucd : ∀ ⦃t⦄, t ∈ Ioo a T → ContMDiff I 𝓘(ℝ) 2 (u t))
@@ -279,12 +294,13 @@ theorem le_of_deriv_le_laplaceBeltrami_add_mvfderiv_add_of_le_deriv (hn : 1 ≤ 
       linarith [hsub hs y, hφ hs])
     (fun _ hs y _ ↦ hF hs y) (fun y _ ↦ hinit y) (fun _ _ _ hy ↦ by simp at hy) ht (mem_univ x)
 
-/-- **Comparison with an ODE subsolution on a closed manifold.** Let `u` be continuous on
-`[a, T] × M`, `C²` in space and differentiable in time on `(a, T) × M`, with
-`Δ_{g t} u + b·∇u + F(t, u) ≤ ∂ₜu` there. Let `φ` be continuous on `[a, T]` and differentiable on
-`(a, T)` with `φ' ≤ F(t, φ)` there, and suppose that `F(t, φ) - F(t, u) ≤ L (φ - u)` wherever
-`u < φ`; this holds, by compactness, when `F(t, ·)` is Lipschitz on bounded sets uniformly in `t`.
-If `φ(a) ≤ u` at time `a`, then `φ(t) ≤ u` on all of `[a, T] × M`. -/
+/-- *Comparison with an ODE subsolution on a closed manifold.* Let {lean}`u` be continuous on
+$`[a, T] \times M`, $`C^2` in space and differentiable in time on $`(a, T) \times M`, with
+$`\Delta_{g(t)} u + b\cdot\nabla u + F(t, u) \le \partial_t u` there. Let {lean}`φ` be continuous on
+$`[a, T]` and differentiable on $`(a, T)` with $`\varphi' \le F(t, \varphi)` there, and suppose that
+$`F(t, \varphi) - F(t, u) \le L (\varphi - u)` wherever $`u < \varphi`; this holds, by compactness,
+when $`F(t, \cdot)` is Lipschitz on bounded sets uniformly in {lean}`t`. If $`\varphi(a) \le u` at
+time {lean}`a`, then $`\varphi(t) \le u` on all of $`[a, T] \times M`. -/
 theorem ge_of_laplaceBeltrami_add_mvfderiv_add_le_deriv_of_deriv_le (hn : 1 ≤ n) {φ : ℝ → ℝ}
     {L : ℝ} (hucont : ContinuousOn (Function.uncurry u) (Icc a T ×ˢ univ))
     (hucd : ∀ ⦃t⦄, t ∈ Ioo a T → ContMDiff I 𝓘(ℝ) 2 (u t))
@@ -310,16 +326,17 @@ theorem ge_of_laplaceBeltrami_add_mvfderiv_add_le_deriv_of_deriv_le (hn : 1 ≤ 
       linarith [hsuper hs y, hφ hs])
     (fun _ hs y _ ↦ hF hs y) (fun y _ ↦ hinit y) (fun _ _ _ hy ↦ by simp at hy) ht (mem_univ x)
 
-/-- **Lower bound by the Riccati equation on a closed manifold.** Let `u` be continuous on
-`[a, T] × M`, `C²` in space and differentiable in time on `(a, T) × M`, with
-`Δ_{g t} u + b·∇u + c u² ≤ ∂ₜu` there. If `s₀ ≤ u` at time `a` and `1 - c s₀ (T - a) > 0`, then
-`s₀ / (1 - c s₀ (t - a)) ≤ u` on all of `[a, T] × M`; the left side is the solution of
-`φ' = c φ²` with `φ(a) = s₀`. The constant `c` may have either sign.
+/-- *Lower bound by the Riccati equation on a closed manifold.* Let {lean}`u` be continuous on
+$`[a, T] \times M`, $`C^2` in space and differentiable in time on $`(a, T) \times M`, with
+$`\Delta_{g(t)} u + b\cdot\nabla u + c u^2 \le \partial_t u` there. If $`s_0 \le u` at time
+{lean}`a` and $`1 - c s_0 (T - a) > 0`, then $`s_0 / (1 - c s_0 (t - a)) \le u` on all of
+$`[a, T] \times M`; the left side is the solution of $`\varphi' = c \varphi^2` with
+$`\varphi(a) = s_0`. The constant {lean}`c` may have either sign.
 
-With `c = 2 / n` and `u` the scalar curvature along Ricci flow on an `n`-manifold, this is the
-lower bound `Scal ≥ s₀ / (1 - 2 s₀ t / n)`. At a spatial minimum the Laplacian is nonnegative and
-the drift vanishes, so this is the abstract bound
-`TauCeti.div_one_sub_mul_le_of_mul_sq_le_deriv_of_isLocalMin`. -/
+With $`c = 2 / n` and {lean}`u` the scalar curvature along Ricci flow on an {lean}`n`-manifold, this
+is the lower bound $`\operatorname{Scal} \ge s_0 / (1 - 2 s_0 t / n)`. At a spatial minimum the
+Laplacian is nonnegative and the drift vanishes, so this is the abstract bound
+{name}`TauCeti.div_one_sub_mul_le_of_mul_sq_le_deriv_of_isLocalMin`. -/
 theorem div_one_sub_mul_le_of_laplaceBeltrami_add_mvfderiv_add_mul_sq_le_deriv (hn : 1 ≤ n)
     {c s₀ : ℝ} (hucont : ContinuousOn (Function.uncurry u) (Icc a T ×ˢ univ))
     (hucd : ∀ ⦃t⦄, t ∈ Ioo a T → ContMDiff I 𝓘(ℝ) 2 (u t))

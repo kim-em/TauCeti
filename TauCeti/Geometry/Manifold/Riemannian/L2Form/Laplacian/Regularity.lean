@@ -8,109 +8,118 @@ module
 public import TauCeti.Geometry.Manifold.Riemannian.L2Form.Laplacian.Basic
 public import TauCeti.Geometry.Manifold.Riemannian.L2Form.Regularity
 import TauCeti.Geometry.Manifold.VectorBundle.Section.SobolevWaveFrontSet.SingularSupport
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Elliptic regularity on `L²` forms, and for the Hodge Laplacian
+# Elliptic regularity on $`L^2` forms, and for the Hodge Laplacian
 
-Let `M` be an oriented Riemannian manifold without boundary, modelled on `ℝⁿ`, with a smooth
-metric, of dimension `m = k + 2 + l`, and let `Δ` be the self-adjoint Hodge Laplacian on the space
-`L²Ωᵏ⁺¹(M)` of square-integrable `(k + 1)`-forms (`TauCeti.L2Form.hodgeLaplacian`). This file
-proves that `Δ` gains two Sobolev orders, locally and in the sense of distributions, and that it
-is hypoelliptic: an element of its domain is smooth wherever its Laplacian is.
+Let $`M` be an oriented Riemannian manifold without boundary, modelled on $`\mathbb{R}^n`, with a
+smooth metric, of dimension $`m = k + 2 + l`, and let $`\Delta` be the self-adjoint Hodge Laplacian
+on the space $`L^2\Omega^{k+1}(M)` of square-integrable $`(k + 1)`-forms
+({name}`TauCeti.L2Form.hodgeLaplacian`). This file proves that $`\Delta` gains two Sobolev orders,
+locally and in the sense of distributions, and that it is hypoelliptic: an element of its domain is
+smooth wherever its Laplacian is.
 
-An `L²` form `u` acts on test forms through the metric, `β ↦ ⟪u, β⟫`
-(`TauCeti.L2Form.testPairing`). For `u` in the domain of `Δ`, the transpose of the Hodge
-Laplacian of test forms sends this functional to that of `Δ u`
-(`TauCeti.L2Form.localOperatorDualCLM_hodgeLaplacianSection_testPairing`):
+An $`L^2` form $`u` acts on test forms through the metric, $`\beta \mapsto \langle u, \beta \rangle`
+({name}`TauCeti.L2Form.testPairing`). For $`u` in the domain of $`\Delta`, the transpose of the
+Hodge Laplacian of test forms sends this functional to that of $`\Delta u`
+({forward}`TauCeti.L2Form.localOperatorDualCLM_hodgeLaplacianSection_testPairing`):
 
-`⟪u, Δ β⟫ = ⟪Δ u, β⟫` for every test form `β`,
+$`\langle u, \Delta \beta \rangle = \langle \Delta u, \beta \rangle` for every test form $`\beta`,
 
-since `Δ` is self-adjoint and extends the Hodge Laplacian of compactly supported smooth forms. The
-Hodge Laplacian is of Laplace type, hence elliptic, and elliptic operators shift the `H^s`
+since $`\Delta` is self-adjoint and extends the Hodge Laplacian of compactly supported smooth forms.
+The Hodge Laplacian is of Laplace type, hence elliptic, and elliptic operators shift the $`H^s`
 singular support exactly by their order
-(`TauCeti.IsSectionElliptic.sobolevSingularSupport_localOperatorDualCLM`). The consequences of
-this for any operator `T` on `L²` forms whose graph is tested in this way by an elliptic
-differential operator of order at most two are proved first, for `T u` in place of `Δ u`
-(`TauCeti.L2Form.sobolevSingularSupport_testPairing_apply_of_isSectionElliptic` and the lemmas
-after it); they also give the smoothness of the eigenforms of `T`
-(`TauCeti.L2Form.exists_smoothForm_ae_eq_of_apply_eq_smul_of_isSectionElliptic`), and they apply
-to the Witten Laplacian in
-`TauCeti.Geometry.Manifold.Riemannian.L2Form.Laplacian.Witten.Regularity`. Hence:
+({name}`TauCeti.IsSectionElliptic.sobolevSingularSupport_localOperatorDualCLM`). The consequences of
+this for any operator $`T` on $`L^2` forms whose graph is tested in this way by an elliptic
+differential operator of order at most two are proved first, for $`T u` in place of $`\Delta u`
+({forward}`TauCeti.L2Form.sobolevSingularSupport_testPairing_apply_of_isSectionElliptic` and the
+lemmas after it); they also give the smoothness of the eigenforms of $`T`
+({forward}`TauCeti.L2Form.exists_smoothForm_ae_eq_of_apply_eq_smul_of_isSectionElliptic`), and they
+apply to the Witten Laplacian in
+{module -checked}`TauCeti.Geometry.Manifold.Riemannian.L2Form.Laplacian.Witten.Regularity`. Hence:
 
-* `u` is `H^(s + 2)` near a point exactly when `Δ u` is `H^s` there
-  (`TauCeti.L2Form.sobolevSingularSupport_testPairing_hodgeLaplacian`); in particular `u` is
-  `H^(s + 2)` wherever `Δ u` is `H^s`
-  (`TauCeti.L2Form.isLocallySobolevAt_testPairing_of_hodgeLaplacian`);
-* since `L²` forms are `H⁰` near every point (`TauCeti.L2Form.isLocallySobolevAt_zero_testPairing`),
-  the domain of `Δ` lies in `H²_loc`: its elements are `H²` near every point
-  (`TauCeti.L2Form.isLocallySobolevAt_two_testPairing`);
-* `u` and `Δ u` have the same singular support
-  (`TauCeti.L2Form.singularSupport_testPairing_hodgeLaplacian`);
-* `u` agrees almost everywhere with a smooth form exactly when `Δ u` does
-  (`TauCeti.L2Form.exists_smoothForm_ae_eq_iff_hodgeLaplacian`); on a compact manifold, `u` is the
-  class of a smooth form exactly when `Δ u` is
-  (`TauCeti.L2Form.mem_range_toL2Form_iff_hodgeLaplacian`).
+* $`u` is $`H^{s + 2}` near a point exactly when $`\Delta u` is $`H^s` there
+  ({forward}`TauCeti.L2Form.sobolevSingularSupport_testPairing_hodgeLaplacian`); in particular $`u`
+  is $`H^{s + 2}` wherever $`\Delta u` is $`H^s`
+  ({forward}`TauCeti.L2Form.isLocallySobolevAt_testPairing_of_hodgeLaplacian`);
+* since $`L^2` forms are $`H^0` near every point
+  ({name}`TauCeti.L2Form.isLocallySobolevAt_zero_testPairing`), the domain of $`\Delta` lies in
+  $`H^2_{\mathrm{loc}}`: its elements are $`H^2` near every point
+  ({forward}`TauCeti.L2Form.isLocallySobolevAt_two_testPairing`);
+* $`u` and $`\Delta u` have the same singular support
+  ({forward}`TauCeti.L2Form.singularSupport_testPairing_hodgeLaplacian`);
+* $`u` agrees almost everywhere with a smooth form exactly when $`\Delta u` does
+  ({forward}`TauCeti.L2Form.exists_smoothForm_ae_eq_iff_hodgeLaplacian`); on a compact manifold,
+  $`u` is the class of a smooth form exactly when $`\Delta u` is
+  ({forward}`TauCeti.L2Form.mem_range_toL2Form_iff_hodgeLaplacian`).
 
-The kernel of `Δ` is the `L²` harmonic space `ℋᵏ⁺¹` of weakly closed and weakly coclosed forms
-(`TauCeti.L2Form.ker_hodgeLaplacian`), so this gives **Weyl's lemma**: an `L²` harmonic form is
-`H^s` near every point, for every real `s`
-(`TauCeti.L2Form.isLocallySobolevAt_testPairing_of_mem_harmonicSpace`), and agrees almost
-everywhere with a smooth form (`TauCeti.L2Form.exists_smoothForm_ae_eq_of_mem_harmonicSpace`). On a
-compact manifold, `ℋᵏ⁺¹` therefore consists of the classes of the smooth harmonic forms
-(`TauCeti.L2Form.mem_harmonicSpace_iff_exists_mem_harmonicForms`).
+The kernel of $`\Delta` is the $`L^2` harmonic space $`\mathcal{H}^{k+1}` of weakly closed and
+weakly coclosed forms ({name}`TauCeti.L2Form.ker_hodgeLaplacian`), so this gives *Weyl's lemma*: an
+$`L^2` harmonic form is $`H^s` near every point, for every real $`s`
+({forward}`TauCeti.L2Form.isLocallySobolevAt_testPairing_of_mem_harmonicSpace`), and agrees almost
+everywhere with a smooth form
+({forward}`TauCeti.L2Form.exists_smoothForm_ae_eq_of_mem_harmonicSpace`). On a compact manifold,
+$`\mathcal{H}^{k+1}` therefore consists of the classes of the smooth harmonic forms
+({forward}`TauCeti.L2Form.mem_harmonicSpace_iff_exists_mem_harmonicForms`).
 
-An `L²` form `u` whose weak codifferential and weak exterior derivative are the classes of
-compactly supported smooth forms `a` and `b` lies in the domain of `Δ`, with
-`Δ u = d a + d* b` (`TauCeti.L2Form.mem_graph_hodgeLaplacian_of_mem_graph_weakCodifferential`),
-so it agrees almost everywhere with a smooth form
-(`TauCeti.L2Form.exists_smoothForm_ae_eq_of_mem_graph_weakCodifferential`). This is the
-regularity step of the Hodge theorem on a closed manifold: a weak solution `u` of `du = f`,
-`d*u = 0`, with `f` smooth, is smooth.
+An $`L^2` form $`u` whose weak codifferential and weak exterior derivative are the classes of
+compactly supported smooth forms $`a` and $`b` lies in the domain of $`\Delta`, with
+$`\Delta u = d a + d^* b`
+({forward}`TauCeti.L2Form.mem_graph_hodgeLaplacian_of_mem_graph_weakCodifferential`), so it agrees
+almost everywhere with a smooth form
+({forward}`TauCeti.L2Form.exists_smoothForm_ae_eq_of_mem_graph_weakCodifferential`). This is the
+regularity step of the Hodge theorem on a closed manifold: a weak solution $`u` of $`du = f`,
+$`d\cdot u = 0`, with $`f` smooth, is smooth.
 
 ## Main results
 
-* `TauCeti.L2Form.sobolevSingularSupport_testPairing_apply_of_isSectionElliptic`,
-  `TauCeti.L2Form.isLocallySobolevAt_testPairing_of_isSectionElliptic`,
-  `TauCeti.L2Form.isLocallySobolevAt_two_testPairing_of_isSectionElliptic`,
-  `TauCeti.L2Form.singularSupport_testPairing_apply_of_isSectionElliptic`,
-  `TauCeti.L2Form.exists_smoothForm_ae_eq_iff_of_isSectionElliptic`: an operator on `L²` forms
-  that is elliptic of order two in the sense of distributions gains two Sobolev orders, has domain
-  in `H²_loc` and is hypoelliptic.
-* `TauCeti.L2Form.isLocallySobolevAt_testPairing_of_apply_eq_smul_of_isSectionElliptic`,
-  `TauCeti.L2Form.exists_smoothForm_ae_eq_of_apply_eq_smul_of_isSectionElliptic`: its eigenforms
-  are smooth.
-* `TauCeti.L2Form.localOperatorDualCLM_hodgeLaplacianSection_testPairing`: `⟪u, Δ β⟫ = ⟪Δ u, β⟫`
-  for `u` in the domain of `Δ` and every test form `β`.
-* `TauCeti.L2Form.sobolevSingularSupport_testPairing_hodgeLaplacian`,
-  `TauCeti.L2Form.isLocallySobolevAt_testPairing_of_hodgeLaplacian`: the Hodge Laplacian on `L²`
-  forms gains two Sobolev orders.
-* `TauCeti.L2Form.isLocallySobolevAt_two_testPairing`: the domain of `Δ` lies in `H²_loc`.
-* `TauCeti.L2Form.singularSupport_testPairing_hodgeLaplacian`,
-  `TauCeti.L2Form.exists_smoothForm_ae_eq_iff_hodgeLaplacian`,
-  `TauCeti.L2Form.mem_range_toL2Form_iff_hodgeLaplacian`: it is hypoelliptic.
-* `TauCeti.L2Form.isLocallySobolevAt_testPairing_of_hodgeLaplacian_eq_smul`,
-  `TauCeti.L2Form.exists_smoothForm_ae_eq_of_hodgeLaplacian_eq_smul`: eigenforms of the Hodge
-  Laplacian on `L²` forms are smooth.
-* `TauCeti.L2Form.exists_toL2Form_eq_of_hodgeLaplacian_eq_smul`: on a compact manifold, they are the
-  classes of smooth eigenforms of the Hodge Laplacian of smooth forms.
-* `TauCeti.L2Form.isLocallySobolevAt_testPairing_of_mem_harmonicSpace`: **Weyl's lemma**, an `L²`
-  harmonic form is `H^s` near every point, for every real `s`.
-* `TauCeti.L2Form.exists_smoothForm_ae_eq_of_mem_harmonicSpace`,
-  `TauCeti.L2Form.mem_harmonicSpace_iff_exists_mem_harmonicForms`: `L²` harmonic forms are smooth;
-  on a compact manifold they are the classes of the smooth harmonic forms.
-* `TauCeti.L2Form.mem_graph_hodgeLaplacian_of_mem_graph_weakCodifferential`,
-  `TauCeti.L2Form.exists_smoothForm_ae_eq_of_mem_graph_weakCodifferential`: an `L²` form whose
-  weak exterior derivative and weak codifferential are smooth is smooth.
+* {forward}`TauCeti.L2Form.sobolevSingularSupport_testPairing_apply_of_isSectionElliptic`,
+  {forward}`TauCeti.L2Form.isLocallySobolevAt_testPairing_of_isSectionElliptic`,
+  {forward}`TauCeti.L2Form.isLocallySobolevAt_two_testPairing_of_isSectionElliptic`,
+  {forward}`TauCeti.L2Form.singularSupport_testPairing_apply_of_isSectionElliptic`,
+  {forward}`TauCeti.L2Form.exists_smoothForm_ae_eq_iff_of_isSectionElliptic`: an operator on $`L^2`
+  forms that is elliptic of order two in the sense of distributions gains two Sobolev orders, has
+  domain in $`H^2_{\mathrm{loc}}` and is hypoelliptic.
+* {forward}`TauCeti.L2Form.isLocallySobolevAt_testPairing_of_apply_eq_smul_of_isSectionElliptic`,
+  {forward}`TauCeti.L2Form.exists_smoothForm_ae_eq_of_apply_eq_smul_of_isSectionElliptic`: its
+  eigenforms are smooth.
+* {forward}`TauCeti.L2Form.localOperatorDualCLM_hodgeLaplacianSection_testPairing`:
+  $`\langle u, \Delta \beta \rangle = \langle \Delta u, \beta \rangle` for $`u` in the domain of
+  $`\Delta` and every test form $`\beta`.
+* {forward}`TauCeti.L2Form.sobolevSingularSupport_testPairing_hodgeLaplacian`,
+  {forward}`TauCeti.L2Form.isLocallySobolevAt_testPairing_of_hodgeLaplacian`: the Hodge Laplacian on
+  $`L^2` forms gains two Sobolev orders.
+* {forward}`TauCeti.L2Form.isLocallySobolevAt_two_testPairing`: the domain of $`\Delta` lies in
+  $`H^2_{\mathrm{loc}}`.
+* {forward}`TauCeti.L2Form.singularSupport_testPairing_hodgeLaplacian`,
+  {forward}`TauCeti.L2Form.exists_smoothForm_ae_eq_iff_hodgeLaplacian`,
+  {forward}`TauCeti.L2Form.mem_range_toL2Form_iff_hodgeLaplacian`: it is hypoelliptic.
+* {forward}`TauCeti.L2Form.isLocallySobolevAt_testPairing_of_hodgeLaplacian_eq_smul`,
+  {forward}`TauCeti.L2Form.exists_smoothForm_ae_eq_of_hodgeLaplacian_eq_smul`: eigenforms of the
+  Hodge Laplacian on $`L^2` forms are smooth.
+* {forward}`TauCeti.L2Form.exists_toL2Form_eq_of_hodgeLaplacian_eq_smul`: on a compact manifold,
+  they are the classes of smooth eigenforms of the Hodge Laplacian of smooth forms.
+* {forward}`TauCeti.L2Form.isLocallySobolevAt_testPairing_of_mem_harmonicSpace`: *Weyl's lemma*, an
+  $`L^2` harmonic form is $`H^s` near every point, for every real $`s`.
+* {forward}`TauCeti.L2Form.exists_smoothForm_ae_eq_of_mem_harmonicSpace`,
+  {forward}`TauCeti.L2Form.mem_harmonicSpace_iff_exists_mem_harmonicForms`: $`L^2` harmonic forms
+  are smooth; on a compact manifold they are the classes of the smooth harmonic forms.
+* {forward}`TauCeti.L2Form.mem_graph_hodgeLaplacian_of_mem_graph_weakCodifferential`,
+  {forward}`TauCeti.L2Form.exists_smoothForm_ae_eq_of_mem_graph_weakCodifferential`: an $`L^2` form
+  whose weak exterior derivative and weak codifferential are smooth is smooth.
 
 ## References
 
-* H. Weyl, *The method of orthogonal projection in potential theory*, Duke Math. J. 7 (1940),
-  411–444 (harmonic forms in `L²` are smooth).
-* K. Kodaira, *Harmonic fields in Riemannian manifolds (generalized potential theory)*, Ann. of
+* H. Weyl, _The method of orthogonal projection in potential theory_, Duke Math. J. 7 (1940),
+  411–444 (harmonic forms in $`L^2` are smooth).
+* K. Kodaira, _Harmonic fields in Riemannian manifolds (generalized potential theory)_, Ann. of
   Math. 50 (1949), 587–665.
-* F. W. Warner, *Foundations of Differentiable Manifolds and Lie Groups*, Graduate Texts in
+* F. W. Warner, _Foundations of Differentiable Manifolds and Lie Groups_, Graduate Texts in
   Mathematics 94, Springer (1983), §§6.5–6.8 (elliptic regularity and the Hodge theorem).
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators III*, Springer, 1985,
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators III_, Springer, 1985,
   §18.1 and Appendix B.1 (local Sobolev spaces on manifolds and elliptic regularity).
 -/
 
@@ -131,7 +140,7 @@ variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CoordinateSpa
   [MeasurableSpace M] [BorelSpace M] [SecondCountableTopology M] [T2Space M]
   {m l : ℕ} (o : Manifold.Orientation 𝓘(ℝ, CoordinateSpace n) M (Fin m))
 
-/-- The Riemannian volume and the `L²` metric need only a continuous metric. -/
+/-- The Riemannian volume and the $`L^2` metric need only a continuous metric. -/
 local instance instIsContinuousRiemannianBundleTangentSpaceLaplacianRegularity :
     IsContinuousRiemannianBundle (CoordinateSpace n)
       (fun x : M ↦ TangentSpace 𝓘(ℝ, CoordinateSpace n) x) :=
@@ -158,11 +167,12 @@ variable {P : Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); CoordinateSpace n [⋀^Fi
       fun x : M ↦ TangentSpace 𝓘(ℝ, CoordinateSpace n) x [⋀^Fin k]→L[ℝ] Trivial M ℝ x⟯ 2}
   {T : L2Form 𝓘(ℝ, CoordinateSpace n) M k →ₗ.[ℝ] L2Form 𝓘(ℝ, CoordinateSpace n) M k}
 
-/-- **An operator on `L²` forms which is elliptic of order two in the sense of distributions gains
-two Sobolev orders.** Let `T` be an operator on `L²` forms whose graph is tested by an elliptic
-differential operator `P` of order at most two on the form bundle: `⟪u, P β⟫ = ⟪T u, β⟫` for `u`
-in the domain of `T` and every test form `β`. Then for every real `s` the `H^s` singular support of
-`T u` is the `H^(s + 2)` singular support of `u`, as functionals on test forms. -/
+/-- *An operator on $`L^2` forms which is elliptic of order two in the sense of distributions gains
+two Sobolev orders.* Let {lean}`T` be an operator on $`L^2` forms whose graph is tested by an
+elliptic differential operator {lean}`P` of order at most two on the form bundle:
+$`\langle u, P \beta \rangle = \langle T u, \beta \rangle` for {lean}`u` in the domain of {lean}`T`
+and every test form $`\beta`. Then for every real {lean}`s` the $`H^s` singular support of
+{lean}`T u` is the $`H^{s + 2}` singular support of {lean}`u`, as functionals on test forms. -/
 theorem sobolevSingularSupport_testPairing_apply_of_isSectionElliptic
     (hσ : IsSectionElliptic ⟨P, hP⟩)
     (hT : ∀ u : T.domain, BundleTest.localOperatorDualCLM P
@@ -175,10 +185,10 @@ theorem sobolevSingularSupport_testPairing_apply_of_isSectionElliptic
   rw [← hT u, hσ.sobolevSingularSupport_localOperatorDualCLM]
   norm_num
 
-/-- **Interior elliptic regularity in the sense of distributions.** If the graph of an operator
-`T` on `L²` forms is tested by an elliptic differential operator of order at most two, `u` lies in
-the domain of `T` and `T u` is `H^s` near `x`, as a functional on test forms, then `u` is
-`H^(s + 2)` near `x`. -/
+/-- *Interior elliptic regularity in the sense of distributions.* If the graph of an operator
+{lean}`T` on $`L^2` forms is tested by an elliptic differential operator of order at most two,
+{lean}`u` lies in the domain of {lean}`T` and {lean}`T u` is $`H^s` near {lean}`x`, as a functional
+on test forms, then {lean}`u` is $`H^{s + 2}` near {lean}`x`. -/
 theorem isLocallySobolevAt_testPairing_of_isSectionElliptic (hσ : IsSectionElliptic ⟨P, hP⟩)
     (hT : ∀ u : T.domain, BundleTest.localOperatorDualCLM P
         (fun _ _ ↦ differentialOperators_section_apply_eq_zero_of_eventuallyEq hP)
@@ -193,10 +203,10 @@ theorem isLocallySobolevAt_testPairing_of_isSectionElliptic (hσ : IsSectionElli
     BundleTest.mem_sobolevSingularSupport_iff, not_not] at h'
   exact h'
 
-/-- **The domain lies in `H²_loc`.** If the graph of an operator `T` on `L²` forms is tested by an
-elliptic differential operator of order at most two, every `u` in the domain of `T` is `H²` near
-every point, as a functional on test forms, since `u` and `T u` are square integrable, hence `H⁰`
-near every point. -/
+/-- *The domain lies in $`H^2_{\mathrm{loc}}`.* If the graph of an operator {lean}`T` on $`L^2`
+forms is tested by an elliptic differential operator of order at most two, every {lean}`u` in the
+domain of {lean}`T` is $`H^2` near every point, as a functional on test forms, since {lean}`u` and
+{lean}`T u` are square integrable, hence $`H^0` near every point. -/
 theorem isLocallySobolevAt_two_testPairing_of_isSectionElliptic (hσ : IsSectionElliptic ⟨P, hP⟩)
     (hT : ∀ u : T.domain, BundleTest.localOperatorDualCLM P
         (fun _ _ ↦ differentialOperators_section_apply_eq_zero_of_eventuallyEq hP)
@@ -206,9 +216,10 @@ theorem isLocallySobolevAt_two_testPairing_of_isSectionElliptic (hσ : IsSection
   simpa using isLocallySobolevAt_testPairing_of_isSectionElliptic hσ hT u
     (isLocallySobolevAt_zero_testPairing _ x)
 
-/-- **Hypoellipticity in the sense of distributions.** If the graph of an operator `T` on `L²`
-forms is tested by an elliptic differential operator of order at most two, then for `u` in the
-domain of `T`, `u` and `T u` have the same singular support, as functionals on test forms. -/
+/-- *Hypoellipticity in the sense of distributions.* If the graph of an operator {lean}`T` on $`L^2`
+forms is tested by an elliptic differential operator of order at most two, then for {lean}`u` in the
+domain of {lean}`T`, {lean}`u` and {lean}`T u` have the same singular support, as functionals on
+test forms. -/
 theorem singularSupport_testPairing_apply_of_isSectionElliptic (hσ : IsSectionElliptic ⟨P, hP⟩)
     (hT : ∀ u : T.domain, BundleTest.localOperatorDualCLM P
         (fun _ _ ↦ differentialOperators_section_apply_eq_zero_of_eventuallyEq hP)
@@ -223,9 +234,10 @@ theorem singularSupport_testPairing_apply_of_isSectionElliptic (hσ : IsSectionE
   exact (Equiv.addRight (2 : ℝ)).iSup_comp (g := fun s ↦ BundleTest.sobolevSingularSupport
     𝓘(ℝ, CoordinateSpace n) s (testPairing (u : L2Form 𝓘(ℝ, CoordinateSpace n) M k)))
 
-/-- **Smoothness of `u` and of `T u` agree.** If the graph of an operator `T` on `L²` forms is
-tested by an elliptic differential operator of order at most two, then for `u` in the domain of
-`T`, `u` agrees almost everywhere with a smooth form exactly when `T u` does. -/
+/-- *Smoothness of {lean}`u` and of {lean}`T u` agree.* If the graph of an operator {lean}`T` on
+$`L^2` forms is tested by an elliptic differential operator of order at most two, then for {lean}`u`
+in the domain of {lean}`T`, {lean}`u` agrees almost everywhere with a smooth form exactly when
+{lean}`T u` does. -/
 theorem exists_smoothForm_ae_eq_iff_of_isSectionElliptic (hσ : IsSectionElliptic ⟨P, hP⟩)
     (hT : ∀ u : T.domain, BundleTest.localOperatorDualCLM P
         (fun _ _ ↦ differentialOperators_section_apply_eq_zero_of_eventuallyEq hP)
@@ -241,10 +253,10 @@ theorem exists_smoothForm_ae_eq_iff_of_isSectionElliptic (hσ : IsSectionEllipti
   rw [← singularSupport_testPairing_eq_empty_iff, ← singularSupport_testPairing_eq_empty_iff,
     singularSupport_testPairing_apply_of_isSectionElliptic hσ hT]
 
-/-- **Eigenforms are `H^s` for every `s`.** If the graph of an operator `T` on `L²` forms is tested
-by an elliptic differential operator of order at most two, `u` lies in the domain of `T` and
-`T u = μ u`, then `u` is `H^s` near every point, for every real `s`, as a functional on test
-forms. -/
+/-- *Eigenforms are $`H^s` for every {lean}`s`.* If the graph of an operator {lean}`T` on $`L^2`
+forms is tested by an elliptic differential operator of order at most two, {lean}`u` lies in the
+domain of {lean}`T` and $`T u = \mu u`, then {lean}`u` is $`H^s` near every point, for every real
+{lean}`s`, as a functional on test forms. -/
 theorem isLocallySobolevAt_testPairing_of_apply_eq_smul_of_isSectionElliptic
     (hσ : IsSectionElliptic ⟨P, hP⟩)
     (hT : ∀ u : T.domain, BundleTest.localOperatorDualCLM P
@@ -265,9 +277,9 @@ theorem isLocallySobolevAt_testPairing_of_apply_eq_smul_of_isSectionElliptic
   obtain ⟨j, hj⟩ := exists_nat_ge (s / 2)
   exact (h j x).mono (by linarith)
 
-/-- **Eigenforms are smooth.** If the graph of an operator `T` on `L²` forms is tested by an
-elliptic differential operator of order at most two, `u` lies in the domain of `T` and
-`T u = μ u`, then `u` agrees almost everywhere with a smooth form. -/
+/-- *Eigenforms are smooth.* If the graph of an operator {lean}`T` on $`L^2` forms is tested by an
+elliptic differential operator of order at most two, {lean}`u` lies in the domain of {lean}`T` and
+$`T u = \mu u`, then {lean}`u` agrees almost everywhere with a smooth form. -/
 theorem exists_smoothForm_ae_eq_of_apply_eq_smul_of_isSectionElliptic
     (hσ : IsSectionElliptic ⟨P, hP⟩)
     (hT : ∀ u : T.domain, BundleTest.localOperatorDualCLM P
@@ -288,10 +300,12 @@ end Elliptic
 
 /-! ### The Hodge Laplacian as a distributional operator -/
 
-/-- **The Hodge Laplacian on `L²` forms is the distributional Hodge Laplacian.** For `u` in the
-domain of the Hodge Laplacian on `L²` forms, the transpose of the Hodge Laplacian of test forms
-sends the functional `β ↦ ⟪u, β⟫` to the functional `β ↦ ⟪Δ u, β⟫`: `⟪u, Δ β⟫ = ⟪Δ u, β⟫` for
-every test form `β`. -/
+/-- *The Hodge Laplacian on $`L^2` forms is the distributional Hodge Laplacian.* For {lean}`u` in
+the domain of the Hodge Laplacian on $`L^2` forms, the transpose of the Hodge Laplacian of test
+forms sends the functional $`\beta \mapsto \langle u, \beta \rangle` to the functional
+$`\beta \mapsto \langle \Delta u, \beta \rangle`:
+$`\langle u, \Delta \beta \rangle = \langle \Delta u, \beta \rangle` for every test form $`\beta`.
+-/
 theorem localOperatorDualCLM_hodgeLaplacianSection_testPairing (hkl : k + 1 + 1 + l = m)
     (hkl' : k + 1 + (l + 1) = m) (u : (hodgeLaplacian o hkl).domain) :
     BundleTest.localOperatorDualCLM (hodgeLaplacianSection o hkl')
@@ -307,9 +321,9 @@ theorem localOperatorDualCLM_hodgeLaplacianSection_testPairing (hkl : k + 1 + 1 
     ← hodgeLaplacian_toL2Form o hkl α hα]
   exact ((isSelfAdjoint_hodgeLaplacian o hkl).isFormalAdjoint u ⟨_, hα⟩).symm
 
-/-- **The Hodge Laplacian on `L²` forms gains two Sobolev orders.** For `u` in the domain of the
-Hodge Laplacian on `L²` forms and every real `s`, the `H^s` singular support of `Δ u` is the
-`H^(s + 2)` singular support of `u`, as functionals on test forms. -/
+/-- *The Hodge Laplacian on $`L^2` forms gains two Sobolev orders.* For {lean}`u` in the domain of
+the Hodge Laplacian on $`L^2` forms and every real {lean}`s`, the $`H^s` singular support of
+$`\Delta u` is the $`H^{s + 2}` singular support of {lean}`u`, as functionals on test forms. -/
 theorem sobolevSingularSupport_testPairing_hodgeLaplacian (hkl : k + 1 + 1 + l = m)
     (u : (hodgeLaplacian o hkl).domain) (s : ℝ) :
     BundleTest.sobolevSingularSupport 𝓘(ℝ, CoordinateSpace n) s
@@ -321,9 +335,9 @@ theorem sobolevSingularSupport_testPairing_hodgeLaplacian (hkl : k + 1 + 1 + l =
     (isSectionLaplaceType_hodgeLaplacianSection o hkl').isSectionElliptic
     (localOperatorDualCLM_hodgeLaplacianSection_testPairing o hkl hkl') u s
 
-/-- **Interior elliptic regularity for the Hodge Laplacian on `L²` forms.** For `u` in the domain
-of the Hodge Laplacian on `L²` forms, if `Δ u` is `H^s` near `x`, as a functional on test forms,
-then `u` is `H^(s + 2)` near `x`. -/
+/-- *Interior elliptic regularity for the Hodge Laplacian on $`L^2` forms.* For {lean}`u` in the
+domain of the Hodge Laplacian on $`L^2` forms, if $`\Delta u` is $`H^s` near {lean}`x`, as a
+functional on test forms, then {lean}`u` is $`H^{s + 2}` near {lean}`x`. -/
 theorem isLocallySobolevAt_testPairing_of_hodgeLaplacian (hkl : k + 1 + 1 + l = m)
     (u : (hodgeLaplacian o hkl).domain) {s : ℝ} {x : M}
     (h : BundleTest.IsLocallySobolevAt s (testPairing (hodgeLaplacian o hkl u)) x) :
@@ -334,9 +348,10 @@ theorem isLocallySobolevAt_testPairing_of_hodgeLaplacian (hkl : k + 1 + 1 + l = 
     (isSectionLaplaceType_hodgeLaplacianSection o hkl').isSectionElliptic
     (localOperatorDualCLM_hodgeLaplacianSection_testPairing o hkl hkl') u h
 
-/-- **The domain of the Hodge Laplacian on `L²` forms lies in `H²_loc`.** Every `u` in the domain
-of the Hodge Laplacian on `L²` forms is `H²` near every point, as a functional on test forms,
-since `u` and `Δ u` are square integrable, hence `H⁰` near every point. -/
+/-- *The domain of the Hodge Laplacian on $`L^2` forms lies in $`H^2_{\mathrm{loc}}`.* Every
+{lean}`u` in the domain of the Hodge Laplacian on $`L^2` forms is $`H^2` near every point, as a
+functional on test forms, since {lean}`u` and $`\Delta u` are square integrable, hence $`H^0` near
+every point. -/
 theorem isLocallySobolevAt_two_testPairing (hkl : k + 1 + 1 + l = m)
     (u : (hodgeLaplacian o hkl).domain) (x : M) :
     BundleTest.IsLocallySobolevAt 2
@@ -346,9 +361,9 @@ theorem isLocallySobolevAt_two_testPairing (hkl : k + 1 + 1 + l = m)
     (isSectionLaplaceType_hodgeLaplacianSection o hkl').isSectionElliptic
     (localOperatorDualCLM_hodgeLaplacianSection_testPairing o hkl hkl') u x
 
-/-- **The Hodge Laplacian on `L²` forms is hypoelliptic.** For `u` in the domain of the Hodge
-Laplacian on `L²` forms, `u` and `Δ u` have the same singular support, as functionals on test
-forms. -/
+/-- *The Hodge Laplacian on $`L^2` forms is hypoelliptic.* For {lean}`u` in the domain of the Hodge
+Laplacian on $`L^2` forms, {lean}`u` and $`\Delta u` have the same singular support, as functionals
+on test forms. -/
 theorem singularSupport_testPairing_hodgeLaplacian (hkl : k + 1 + 1 + l = m)
     (u : (hodgeLaplacian o hkl).domain) :
     BundleTest.singularSupport 𝓘(ℝ, CoordinateSpace n) (testPairing (hodgeLaplacian o hkl u)) =
@@ -359,9 +374,9 @@ theorem singularSupport_testPairing_hodgeLaplacian (hkl : k + 1 + 1 + l = m)
     (isSectionLaplaceType_hodgeLaplacianSection o hkl').isSectionElliptic
     (localOperatorDualCLM_hodgeLaplacianSection_testPairing o hkl hkl') u
 
-/-- **An element of the domain of the Hodge Laplacian is smooth exactly when its Laplacian is.**
-For `u` in the domain of the Hodge Laplacian on `L²` forms, `u` agrees almost everywhere with a
-smooth form exactly when `Δ u` does. -/
+/-- *An element of the domain of the Hodge Laplacian is smooth exactly when its Laplacian is.* For
+{lean}`u` in the domain of the Hodge Laplacian on $`L^2` forms, {lean}`u` agrees almost everywhere
+with a smooth form exactly when $`\Delta u` does. -/
 theorem exists_smoothForm_ae_eq_iff_hodgeLaplacian (hkl : k + 1 + 1 + l = m)
     (u : (hodgeLaplacian o hkl).domain) :
     (∃ α : SmoothForm 𝓘(ℝ, CoordinateSpace n) M ℝ (k + 1),
@@ -376,9 +391,9 @@ theorem exists_smoothForm_ae_eq_iff_hodgeLaplacian (hkl : k + 1 + 1 + l = m)
     (isSectionLaplaceType_hodgeLaplacianSection o hkl').isSectionElliptic
     (localOperatorDualCLM_hodgeLaplacianSection_testPairing o hkl hkl') u
 
-/-- **On a closed manifold, an element of the domain of the Hodge Laplacian is a smooth form
-exactly when its Laplacian is.** On a compact manifold, for `u` in the domain of the Hodge
-Laplacian on `L²` forms, `u` is the class of a smooth form exactly when `Δ u` is. -/
+/-- *On a closed manifold, an element of the domain of the Hodge Laplacian is a smooth form
+exactly when its Laplacian is.* On a compact manifold, for {lean}`u` in the domain of the Hodge
+Laplacian on $`L^2` forms, {lean}`u` is the class of a smooth form exactly when $`\Delta u` is. -/
 theorem mem_range_toL2Form_iff_hodgeLaplacian [CompactSpace M] (hkl : k + 1 + 1 + l = m)
     (u : (hodgeLaplacian o hkl).domain) :
     (u : L2Form 𝓘(ℝ, CoordinateSpace n) M (k + 1)) ∈
@@ -389,9 +404,10 @@ theorem mem_range_toL2Form_iff_hodgeLaplacian [CompactSpace M] (hkl : k + 1 + 1 
 
 /-! ### Regularity of eigenforms -/
 
-/-- **Eigenforms of the Hodge Laplacian on `L²` forms are `H^s` for every `s`.** For `u` in the
-domain of the Hodge Laplacian on `L²` forms with `Δ u = c • u`, the functional `β ↦ ⟪u, β⟫` on
-test forms is `H^s` near every point, for every real `s`. -/
+/-- *Eigenforms of the Hodge Laplacian on $`L^2` forms are $`H^s` for every {lean}`s`.* For
+{lean}`u` in the domain of the Hodge Laplacian on $`L^2` forms with $`\Delta u = c \cdot u`, the
+functional $`\beta \mapsto \langle u, \beta \rangle` on test forms is $`H^s` near every point, for
+every real {lean}`s`. -/
 theorem isLocallySobolevAt_testPairing_of_hodgeLaplacian_eq_smul (hkl : k + 1 + 1 + l = m)
     (u : (hodgeLaplacian o hkl).domain) {c : ℝ}
     (hu : hodgeLaplacian o hkl u = c • (u : L2Form 𝓘(ℝ, CoordinateSpace n) M (k + 1))) (s : ℝ)
@@ -411,9 +427,9 @@ theorem isLocallySobolevAt_testPairing_of_hodgeLaplacian_eq_smul (hkl : k + 1 + 
       ring
   exact (h ⌈s / 2⌉₊ x).mono (by linarith [Nat.le_ceil (s / 2)])
 
-/-- **Eigenforms of the Hodge Laplacian on `L²` forms are smooth.** On an oriented Riemannian
-manifold without boundary, if `u` lies in the domain of the Hodge Laplacian on `L²` forms and
-`Δ u = c • u`, then `u` agrees almost everywhere with a smooth form. -/
+/-- *Eigenforms of the Hodge Laplacian on $`L^2` forms are smooth.* On an oriented Riemannian
+manifold without boundary, if {lean}`u` lies in the domain of the Hodge Laplacian on $`L^2` forms
+and $`\Delta u = c \cdot u`, then {lean}`u` agrees almost everywhere with a smooth form. -/
 theorem exists_smoothForm_ae_eq_of_hodgeLaplacian_eq_smul (hkl : k + 1 + 1 + l = m)
     (u : (hodgeLaplacian o hkl).domain) {c : ℝ}
     (hu : hodgeLaplacian o hkl u = c • (u : L2Form 𝓘(ℝ, CoordinateSpace n) M (k + 1))) :
@@ -427,10 +443,10 @@ theorem exists_smoothForm_ae_eq_of_hodgeLaplacian_eq_smul (hkl : k + 1 + 1 + l =
         Filter.Eventually.of_forall fun y s ↦
           isLocallySobolevAt_testPairing_of_hodgeLaplacian_eq_smul o hkl u hu s y
 
-/-- **On a closed manifold, eigenforms of the Hodge Laplacian on `L²` forms are smooth
-eigenforms.** On a compact oriented Riemannian manifold without boundary, if `u` lies in the
-domain of the Hodge Laplacian on `L²` forms and `Δ u = c • u`, then `u` is the class of a smooth
-form `α` with `Δα = c • α`. -/
+/-- *On a closed manifold, eigenforms of the Hodge Laplacian on $`L^2` forms are smooth eigenforms.*
+On a compact oriented Riemannian manifold without boundary, if {lean}`u` lies in the domain of the
+Hodge Laplacian on $`L^2` forms and $`\Delta u = c \cdot u`, then {lean}`u` is the class of a smooth
+form $`\alpha` with $`\Delta\alpha = c \cdot \alpha`. -/
 theorem exists_toL2Form_eq_of_hodgeLaplacian_eq_smul [CompactSpace M] (hkl : k + 1 + 1 + l = m)
     (u : (hodgeLaplacian o hkl).domain) {c : ℝ}
     (hu : hodgeLaplacian o hkl u = c • (u : L2Form 𝓘(ℝ, CoordinateSpace n) M (k + 1))) :
@@ -450,10 +466,11 @@ theorem exists_toL2Form_eq_of_hodgeLaplacian_eq_smul [CompactSpace M] (hkl : k +
     rw [← hodgeLaplacian_toL2Form o hkl β (hβ ▸ u.property), map_smul, hβu, hu, hβ]
   simpa using congrArg Subtype.val (toL2Form_injective h)
 
-/-! ### `L²` harmonic forms -/
+/-! ### $`L^2` harmonic forms -/
 
-/-- An `L²` form in the harmonic space is annihilated, as a functional on test forms, by the
-transpose of the Hodge Laplacian: `⟪u, Δ β⟫ = 0` for every test form `β`. -/
+/-- An $`L^2` form in the harmonic space is annihilated, as a functional on test forms, by the
+transpose of the Hodge Laplacian: $`\langle u, \Delta \beta \rangle = 0` for every test form
+$`\beta`. -/
 theorem localOperatorDualCLM_hodgeLaplacianSection_testPairing_eq_zero (hkl : k + 1 + 1 + l = m)
     (hkl' : k + 1 + (l + 1) = m) {u : L2Form 𝓘(ℝ, CoordinateSpace n) M (k + 1)}
     (hu : u ∈ harmonicSpace o hkl) :
@@ -463,9 +480,10 @@ theorem localOperatorDualCLM_hodgeLaplacianSection_testPairing_eq_zero (hkl : k 
   obtain ⟨v, rfl, hv⟩ := LinearPMap.mem_ker_iff.1 ((ker_hodgeLaplacian o hkl).symm ▸ hu)
   rw [localOperatorDualCLM_hodgeLaplacianSection_testPairing o hkl hkl' v, hv, testPairing_zero]
 
-/-- **Weyl's lemma for `L²` harmonic forms.** On an oriented Riemannian manifold without boundary,
-an `L²` form `u` that is weakly closed and weakly coclosed is `H^s` near every point, for every real
-`s`, as a distribution: the functional `β ↦ ⟪u, β⟫` on test forms has empty `H^s` singular support.
+/-- *Weyl's lemma for $`L^2` harmonic forms.* On an oriented Riemannian manifold without boundary,
+an $`L^2` form {lean}`u` that is weakly closed and weakly coclosed is $`H^s` near every point, for
+every real {lean}`s`, as a distribution: the functional $`\beta \mapsto \langle u, \beta \rangle` on
+test forms has empty $`H^s` singular support.
 -/
 theorem isLocallySobolevAt_testPairing_of_mem_harmonicSpace (hkl : k + 1 + 1 + l = m)
     {u : L2Form 𝓘(ℝ, CoordinateSpace n) M (k + 1)} (hu : u ∈ harmonicSpace o hkl) (s : ℝ)
@@ -475,8 +493,9 @@ theorem isLocallySobolevAt_testPairing_of_mem_harmonicSpace (hkl : k + 1 + 1 + l
     (by rw [hv, testPairing_zero]; exact BundleTest.isLocallySobolevAt_zero _ x)
   simpa using h
 
-/-- **`L²` harmonic forms are smooth.** On an oriented Riemannian manifold without boundary, an
-`L²` form that is weakly closed and weakly coclosed agrees almost everywhere with a smooth form. -/
+/-- *$`L^2` harmonic forms are smooth.* On an oriented Riemannian manifold without boundary, an
+$`L^2` form that is weakly closed and weakly coclosed agrees almost everywhere with a smooth form.
+-/
 theorem exists_smoothForm_ae_eq_of_mem_harmonicSpace (hkl : k + 1 + 1 + l = m)
     {u : L2Form 𝓘(ℝ, CoordinateSpace n) M (k + 1)} (hu : u ∈ harmonicSpace o hkl) :
     ∃ α : SmoothForm 𝓘(ℝ, CoordinateSpace n) M ℝ (k + 1),
@@ -488,8 +507,8 @@ theorem exists_smoothForm_ae_eq_of_mem_harmonicSpace (hkl : k + 1 + 1 + l = m)
         Filter.Eventually.of_forall fun y s ↦
           isLocallySobolevAt_testPairing_of_mem_harmonicSpace o hkl hu s y
 
-/-- **The `L²` harmonic forms of a closed manifold are the harmonic forms.** On a compact oriented
-Riemannian manifold without boundary, an `L²` form is weakly closed and weakly coclosed exactly
+/-- *The $`L^2` harmonic forms of a closed manifold are the harmonic forms.* On a compact oriented
+Riemannian manifold without boundary, an $`L^2` form is weakly closed and weakly coclosed exactly
 when it is the class of a smooth harmonic form. -/
 theorem mem_harmonicSpace_iff_exists_mem_harmonicForms [CompactSpace M] (hkl : k + 1 + 1 + l = m)
     {l' : ℕ} (hkl' : k + 1 + l' = m) {u : L2Form 𝓘(ℝ, CoordinateSpace n) M (k + 1)} :
@@ -503,11 +522,11 @@ theorem mem_harmonicSpace_iff_exists_mem_harmonicForms [CompactSpace M] (hkl : k
     (exists_smoothForm_ae_eq_of_mem_harmonicSpace o hkl hu)
   exact ⟨α, (toL2Form_mem_harmonicSpace_iff_mem_harmonicForms o hkl hkl' α).1 hu, rfl⟩
 
-/-! ### Weak solutions of `d u = b`, `d* u = a` -/
+/-! ### Weak solutions of $`d u = b`, $`d^* u = a` -/
 
-/-- If the weak codifferential and the weak exterior derivative of an `L²` form `u` are the
-classes of compactly supported smooth forms `a` and `b`, then `u` lies in the domain of the Hodge
-Laplacian on `L²` forms, with `Δ u` the class of `d a + d* b`. -/
+/-- If the weak codifferential and the weak exterior derivative of an $`L^2` form {lean}`u` are the
+classes of compactly supported smooth forms {lean}`a` and {lean}`b`, then {lean}`u` lies in the
+domain of the Hodge Laplacian on $`L^2` forms, with $`\Delta u` the class of $`d a + d^* b`. -/
 theorem mem_graph_hodgeLaplacian_of_mem_graph_weakCodifferential (hkl : k + 1 + 1 + l = m)
     {u : L2Form 𝓘(ℝ, CoordinateSpace n) M (k + 1)}
     {a : compactlySupportedForms 𝓘(ℝ, CoordinateSpace n) M k}
@@ -531,9 +550,9 @@ theorem mem_graph_hodgeLaplacian_of_mem_graph_weakCodifferential (hkl : k + 1 + 
     exact LinearPMap.le_graph_iff.2 (toL2Operator_codifferential_le_adjoint_weakExtDeriv o hkl)
       ((mem_graph_toL2Operator_iff _).2 ⟨_, rfl, rfl⟩)
 
-/-- **An `L²` form whose weak differential and codifferential are smooth is smooth.** On an
-oriented Riemannian manifold without boundary, if the weak codifferential and the weak exterior
-derivative of an `L²` form `u` are the classes of compactly supported smooth forms, then `u` agrees
+/-- *An $`L^2` form whose weak differential and codifferential are smooth is smooth.* On an oriented
+Riemannian manifold without boundary, if the weak codifferential and the weak exterior derivative of
+an $`L^2` form {lean}`u` are the classes of compactly supported smooth forms, then {lean}`u` agrees
 almost everywhere with a smooth form. -/
 theorem exists_smoothForm_ae_eq_of_mem_graph_weakCodifferential (hkl : k + 1 + 1 + l = m)
     {u : L2Form 𝓘(ℝ, CoordinateSpace n) M (k + 1)}

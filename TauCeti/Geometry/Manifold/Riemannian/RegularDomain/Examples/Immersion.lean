@@ -9,37 +9,46 @@ public import TauCeti.Geometry.Manifold.Riemannian.RegularDomain.Immersion
 public import TauCeti.Geometry.Manifold.Riemannian.RegularDomain.Examples.Ball
 public import TauCeti.Geometry.Manifold.Riemannian.RegularDomain.Examples.Exterior
 public import TauCeti.Geometry.Manifold.Riemannian.RegularDomain.Examples.ProjectionSublevel
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Balls, exteriors and cylinders: the boundary as an immersed hypersurface
 
-For a regular domain `D` of a flat inner product space `E` with the pulled-back metric, the
-inclusion `j ∘ ι : ∂D → E` of its boundary has second fundamental form `B = II • dj(ν_in)`
-(`TauCeti.immersionSecondFundamentalFormAt_scalarRegularSublevel`), for the Levi-Civita
-connection of `E`. For the examples of `RegularDomain/Examples`, writing `x` for a boundary point,
-`h` for the induced metric of `∂D` and `U = dj dι u`, `W = dj dι w`:
+For a regular domain $`D` of a flat inner product space $`E` with the pulled-back metric, the
+inclusion $`j \circ \iota : \partial D \to E` of its boundary has second fundamental form
+$`B = \mathrm{II} \cdot dj(\nu_{\mathrm{in}})`
+({name}`TauCeti.immersionSecondFundamentalFormAt_scalarRegularSublevel`), for the Levi-Civita
+connection of $`E`. For the examples of RegularDomain/Examples, writing $`x` for a boundary point,
+$`h` for the induced metric of $`\partial D` and $`U = dj(d\iota(u))`, $`W = dj(d\iota(w))`:
 
-* the ball `{‖x‖² ≤ c}`: `B(u, w) = -(h(u, w) / c) x`
-  (`TauCeti.immersionSecondFundamentalFormAt_normSqSublevel`), so that for the unit sphere
-  `B = -h · x` (`TauCeti.immersionSecondFundamentalFormAt_normSqSublevel_one`). Paired with the
-  inward unit normal, `⟪B(u, w), dj(ν_in)⟫ = h(u, w) / √c = II(u, w)`
-  (`TauCeti.inner_immersionSecondFundamentalFormAt_normSqSublevel`);
-* the exterior `{‖x‖² ≥ c}`: the same `B(u, w) = -(h(u, w) / c) x`
-  (`TauCeti.immersionSecondFundamentalFormAt_normSqGe`), since `B` does not depend on the side,
-  while `⟪B(u, w), dj(ν_in)⟫ = -h(u, w) / √c = II(u, w)`
-  (`TauCeti.inner_immersionSecondFundamentalFormAt_normSqGe`): the sign of `II` follows the side;
-* the projected-norm sublevel `{‖P x‖² ≤ c}`: `B(u, w) = -(⟪P U, W⟫ / c) P x`
-  (`TauCeti.immersionSecondFundamentalFormAt_starProjectionSublevel`); for the solid cylinder
-  `{x₀² + x₁² ≤ 1}` of `ℝ³` this is `B(u, w) = -⟪P U, W⟫ P x`
-  (`TauCeti.immersionSecondFundamentalFormAt_solidCylinder`), which vanishes when `U` is in the
-  axis direction `Kᗮ`
-  (`TauCeti.immersionSecondFundamentalFormAt_starProjectionSublevel_eq_zero_of_mem_orthogonal`).
+* the ball $`\{\|x\|^2 \le c\}`: $`B(u, w) = -(h(u, w) / c) x`
+  ({forward}`TauCeti.immersionSecondFundamentalFormAt_normSqSublevel`), so that for the unit sphere
+  $`B = -h \cdot x` ({forward}`TauCeti.immersionSecondFundamentalFormAt_normSqSublevel_one`). Paired
+  with the inward unit normal,
+  $`\langle B(u, w), dj(\nu_{\mathrm{in}}) \rangle = h(u, w) / \sqrt{c} = \mathrm{II}(u, w)`
+  ({forward}`TauCeti.inner_immersionSecondFundamentalFormAt_normSqSublevel`);
+* the exterior $`\{\|x\|^2 \ge c\}`: the same $`B(u, w) = -(h(u, w) / c) x`
+  ({forward}`TauCeti.immersionSecondFundamentalFormAt_normSqGe`), since $`B` does not depend on the
+  side, while
+  $`\langle B(u, w), dj(\nu_{\mathrm{in}}) \rangle = -h(u, w) / \sqrt{c} = \mathrm{II}(u, w)`
+  ({forward}`TauCeti.inner_immersionSecondFundamentalFormAt_normSqGe`): the sign of $`\mathrm{II}`
+  follows the side;
+* the projected-norm sublevel $`\{\|P x\|^2 \le c\}`: $`B(u, w) = -(\langle P U, W \rangle / c) P x`
+  ({forward}`TauCeti.immersionSecondFundamentalFormAt_starProjectionSublevel`); for the solid
+  cylinder $`\{x_0^2 + x_1^2 \le 1\}` of $`\mathbb{R}^3` this is
+  $`B(u, w) = -\langle P U, W \rangle P x`
+  ({forward}`TauCeti.immersionSecondFundamentalFormAt_solidCylinder`), which vanishes when $`U` is
+  in the axis direction $`K^\perp`
+  ({forward}`TauCeti.immersionSecondFundamentalFormAt_starProjectionSublevel_eq_zero_of_mem_orthogonal`).
 
-The pairings `⟪B, dj(ν_in)⟫` are instances of
-`TauCeti.inner_immersionSecondFundamentalFormAt_scalarRegularSublevel`.
+The pairings $`\langle B, dj(\nu_{\mathrm{in}}) \rangle` are instances of
+{name}`TauCeti.inner_immersionSecondFundamentalFormAt_scalarRegularSublevel`.
 
-The sets are written `{x : E | ‖x‖ ^ (2 : ℕ) ≤ c}`: with an unannotated exponent, a numeral whose
-type is still pending inside a binder type blocks the instance search for the tangent bundle.
+The sets are written $`\{x : E \mid \|x\|^{(2 : \mathbb{N})} \le c\}`: with an unannotated exponent,
+a numeral whose type is still pending inside a binder type blocks the instance search for the
+tangent bundle.
 -/
 
 public section
@@ -54,13 +63,13 @@ namespace TauCeti
 variable {n : ℕ} {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   {c : ℝ}
 
-/-- `(√c)⁻¹ (√c)⁻¹ = c⁻¹` for `0 ≤ c`. -/
+/-- $`(\sqrt{c})^{-1} (\sqrt{c})^{-1} = c^{-1}` for $`0 \le c`. -/
 private theorem inv_sqrt_mul_inv_sqrt (hc : 0 ≤ c) : (√c)⁻¹ * (√c)⁻¹ = c⁻¹ := by
   rw [← mul_inv, Real.mul_self_sqrt hc]
 
 omit [FiniteDimensional ℝ E] in
-/-- `((√c)⁻¹ b) • -((√c)⁻¹ • x) = -(c⁻¹ b) • x` for `0 ≤ c`, stated in `E` for use on tangent
-vectors. -/
+/-- $`((\sqrt{c})^{-1} b) \cdot -((\sqrt{c})^{-1} \cdot x) = -(c^{-1} b) \cdot x` for $`0 \le c`,
+stated in {lean}`E` for use on tangent vectors. -/
 private theorem inv_sqrt_mul_smul_neg_inv_sqrt_smul (hc : 0 ≤ c) (b : ℝ) (x : E) :
     ((√c)⁻¹ * b) • -((√c)⁻¹ • x) = -(c⁻¹ * b) • x := by
   rw [smul_neg, smul_smul, ← neg_smul, ← inv_sqrt_mul_inv_sqrt hc]
@@ -68,8 +77,8 @@ private theorem inv_sqrt_mul_smul_neg_inv_sqrt_smul (hc : 0 ≤ c) (b : ℝ) (x 
   ring
 
 omit [FiniteDimensional ℝ E] in
-/-- `(-(√c)⁻¹ b) • ((√c)⁻¹ • x) = -(c⁻¹ b) • x` for `0 ≤ c`, stated in `E` for use on tangent
-vectors. -/
+/-- $`(-(\sqrt{c})^{-1} b) \cdot ((\sqrt{c})^{-1} \cdot x) = -(c^{-1} b) \cdot x` for $`0 \le c`,
+stated in {lean}`E` for use on tangent vectors. -/
 private theorem neg_inv_sqrt_mul_smul_inv_sqrt_smul (hc : 0 ≤ c) (b : ℝ) (x : E) :
     (-(√c)⁻¹ * b) • ((√c)⁻¹ • x) = -(c⁻¹ * b) • x := by
   rw [smul_smul, ← inv_sqrt_mul_inv_sqrt hc]
@@ -80,12 +89,12 @@ section Sphere
 
 variable (hc : 0 < c) (hn : finrank ℝ E = n + 1)
 
-/-! ### The ball -/
+/-! ## The ball -/
 
-/-- **The second fundamental form of the sphere of radius `√c` in `E`.** For the closed ball
-`D = {‖x‖² ≤ c}` with the pulled-back metric, the inclusion `j ∘ ι : ∂D → E` has second
-fundamental form `B_q(u, w) = -(h_q(u, w) / c) x` at a boundary point `x = q`, where `h` is the
-induced metric of `∂D`. -/
+/-- *The second fundamental form of the sphere of radius $`\sqrt{c}` in {lean}`E`.* For the closed
+ball $`D = \{\|x\|^2 \le c\}` with the pulled-back metric, the inclusion
+$`j \circ \iota : \partial D \to E` has second fundamental form $`B_q(u, w) = -(h_q(u, w) / c) x` at
+a boundary point $`x = q`, where $`h` is the induced metric of $`\partial D`. -/
 theorem immersionSecondFundamentalFormAt_normSqSublevel
     (q : letI := normSqSublevelChartedSpace hc hn
       (𝓡∂ (n + 1)).boundary {x : E | ‖x‖ ^ (2 : ℕ) ≤ c})
@@ -113,8 +122,8 @@ theorem immersionSecondFundamentalFormAt_normSqSublevel
     LinearMap.smul_apply, LinearMap.smul_apply, smul_eq_mul]
   exact inv_sqrt_mul_smul_neg_inv_sqrt_smul hc.le _ _
 
-/-- **The second fundamental form of the unit sphere in `E`:** `B_q(u, w) = -h_q(u, w) x` at a
-point `x = q` of the boundary of the closed unit ball. -/
+/-- *The second fundamental form of the unit sphere in {lean}`E`:* $`B_q(u, w) = -h_q(u, w) x` at a
+point $`x = q` of the boundary of the closed unit ball. -/
 theorem immersionSecondFundamentalFormAt_normSqSublevel_one
     (q : letI := normSqSublevelChartedSpace (E := E) one_pos hn
       (𝓡∂ (n + 1)).boundary {x : E | ‖x‖ ^ (2 : ℕ) ≤ 1})
@@ -131,10 +140,11 @@ theorem immersionSecondFundamentalFormAt_normSqSublevel_one
       -boundaryInducedForm q u w • ((q : {x : E | ‖x‖ ^ (2 : ℕ) ≤ 1}) : E) := by
   rw [immersionSecondFundamentalFormAt_normSqSublevel one_pos hn q u w, inv_one, one_mul]
 
-/-- **`⟪B, ν_in⟫ = h / √c = II` on the sphere of radius `√c`.** At a point `x = q` of the boundary
-of the closed ball `{‖x‖² ≤ c}`, the second fundamental form of the inclusion of the sphere into
-`E`, paired with the inward unit normal `dj(ν_in) = -x / √c`, is `h_q(u, w) / √c`, which is the
-second fundamental form `II` of the boundary. -/
+/-- *$`\langle B, \nu_{\mathrm{in}} \rangle = h / \sqrt{c} = \mathrm{II}` on the sphere of radius
+$`\sqrt{c}`.* At a point $`x = q` of the boundary of the closed ball $`\{\|x\|^2 \le c\}`, the
+second fundamental form of the inclusion of the sphere into {lean}`E`, paired with the inward unit
+normal $`dj(\nu_{\mathrm{in}}) = -x / \sqrt{c}`, is $`h_q(u, w) / \sqrt{c}`, which is the second
+fundamental form $`\mathrm{II}` of the boundary. -/
 theorem inner_immersionSecondFundamentalFormAt_normSqSublevel
     (q : letI := normSqSublevelChartedSpace hc hn
       (𝓡∂ (n + 1)).boundary {x : E | ‖x‖ ^ (2 : ℕ) ≤ c})
@@ -161,10 +171,11 @@ theorem inner_immersionSecondFundamentalFormAt_normSqSublevel
 
 /-! ### The exterior of a ball -/
 
-/-- **The second fundamental form of the boundary sphere of the closed exterior.** For the closed
-exterior `D = {‖x‖² ≥ c}` with the pulled-back metric, the inclusion `j ∘ ι : ∂D → E` has second
-fundamental form `B_q(u, w) = -(h_q(u, w) / c) x` at a boundary point `x = q`: the same as for the
-ball (`TauCeti.immersionSecondFundamentalFormAt_normSqSublevel`), since `B` does not depend on the
+/-- *The second fundamental form of the boundary sphere of the closed exterior.* For the closed
+exterior $`D = \{\|x\|^2 \ge c\}` with the pulled-back metric, the inclusion
+$`j \circ \iota : \partial D \to E` has second fundamental form $`B_q(u, w) = -(h_q(u, w) / c) x` at
+a boundary point $`x = q`: the same as for the ball
+({name}`TauCeti.immersionSecondFundamentalFormAt_normSqSublevel`), since $`B` does not depend on the
 side. -/
 theorem immersionSecondFundamentalFormAt_normSqGe
     (q : letI := normSqGeChartedSpace hc hn
@@ -194,11 +205,12 @@ theorem immersionSecondFundamentalFormAt_normSqGe
     LinearMap.smul_apply, LinearMap.smul_apply, smul_eq_mul]
   exact neg_inv_sqrt_mul_smul_inv_sqrt_smul hc.le _ _
 
-/-- **`⟪B, ν_in⟫ = -h / √c = II` on the boundary of the exterior of a ball.** At a point `x = q`
-of the sphere of radius `√c`, the second fundamental form of its inclusion into `E`, paired with
-the inward unit normal `dj(ν_in) = x / √c` of the exterior, is `-h_q(u, w) / √c`, which is the
-second fundamental form `II` of the boundary of the exterior: the sign of `II` follows the side,
-while `B` does not. -/
+/-- *$`\langle B, \nu_{\mathrm{in}} \rangle = -h / \sqrt{c} = \mathrm{II}` on the boundary of the
+exterior of a ball.* At a point $`x = q` of the sphere of radius $`\sqrt{c}`, the second fundamental
+form of its inclusion into {lean}`E`, paired with the inward unit normal
+$`dj(\nu_{\mathrm{in}}) = x / \sqrt{c}` of the exterior, is $`-h_q(u, w) / \sqrt{c}`, which is the
+second fundamental form $`\mathrm{II}` of the boundary of the exterior: the sign of $`\mathrm{II}`
+follows the side, while $`B` does not. -/
 theorem inner_immersionSecondFundamentalFormAt_normSqGe
     (q : letI := normSqGeChartedSpace hc hn
       (𝓡∂ (n + 1)).boundary {x : E | -‖x‖ ^ (2 : ℕ) ≤ -c})
@@ -230,10 +242,11 @@ end Sphere
 
 variable (K : Submodule ℝ E) (hc : 0 < c) (hn : finrank ℝ E = n + 1)
 
-/-- **The second fundamental form of the boundary of `{‖P x‖² ≤ c}` in `E`.** For the projection
-`P` onto a subspace `K` and the regular domain `D = {‖P x‖² ≤ c}` with the pulled-back metric, the
-inclusion `j ∘ ι : ∂D → E` has second fundamental form `B_q(u, w) = -(⟪P U, W⟫ / c) P x` at a
-boundary point `x = q`, where `U = dj dι u` and `W = dj dι w`. -/
+/-- *The second fundamental form of the boundary of $`\{\|P x\|^2 \le c\}` in {lean}`E`.* For the
+projection $`P` onto a subspace {lean}`K` and the regular domain $`D = \{\|P x\|^2 \le c\}` with the
+pulled-back metric, the inclusion $`j \circ \iota : \partial D \to E` has second fundamental form
+$`B_q(u, w) = -(\langle P U, W \rangle / c) P x` at a boundary point $`x = q`, where
+$`U = dj(d\iota(u))` and $`W = dj(d\iota(w))`. -/
 theorem immersionSecondFundamentalFormAt_starProjectionSublevel
     (q : letI := quadricSublevelChartedSpace K.starProjection hc.ne' hn
       (𝓡∂ (n + 1)).boundary {x : E | ⟪K.starProjection x, x⟫ ≤ c})
@@ -272,8 +285,8 @@ theorem immersionSecondFundamentalFormAt_starProjectionSublevel
     boundarySecondFundamentalForm_starProjectionSublevel_apply K hc hn q u w, div_eq_inv_mul]
   exact inv_sqrt_mul_smul_neg_inv_sqrt_smul hc.le _ _
 
-/-- **`B` vanishes along `Kᗮ`.** At a boundary point `q` of `{‖P x‖² ≤ c}`, if `U = dj dι u` lies
-in `Kᗮ`, then `B_q(u, w) = 0` for every `w`. -/
+/-- *$`B` vanishes along {lean}`Kᗮ`.* At a boundary point {lean}`q` of $`\{\|P x\|^2 \le c\}`, if
+$`U = dj(d\iota(u))` lies in {lean}`Kᗮ`, then $`B_q(u, w) = 0` for every {lean}`w`. -/
 theorem immersionSecondFundamentalFormAt_starProjectionSublevel_eq_zero_of_mem_orthogonal
     (q : letI := quadricSublevelChartedSpace K.starProjection hc.ne' hn
       (𝓡∂ (n + 1)).boundary {x : E | ⟪K.starProjection x, x⟫ ≤ c})
@@ -299,10 +312,11 @@ theorem immersionSecondFundamentalFormAt_starProjectionSublevel_eq_zero_of_mem_o
   have h (x y : E) : -(c⁻¹ * ⟪(0 : E), x⟫) • y = 0 := by simp
   exact h _ _
 
-/-- **The second fundamental form of the unit cylinder in `ℝ³`.** For the solid cylinder
-`{x₀² + x₁² ≤ 1}` with the flat metric, the inclusion `j ∘ ι` of its boundary into `ℝ³` has second
-fundamental form `B_q(u, w) = -⟪P U, W⟫ P x` at a boundary point `x = q`, where `P` forgets the last
-coordinate, `U = dj dι u` and `W = dj dι w`. -/
+/-- *The second fundamental form of the unit cylinder in $`\mathbb{R}^3`.* For the solid cylinder
+$`\{x_0^2 + x_1^2 \le 1\}` with the flat metric, the inclusion $`j \circ \iota` of its boundary into
+$`\mathbb{R}^3` has second fundamental form $`B_q(u, w) = -\langle P U, W \rangle P x` at a boundary
+point $`x = q`, where $`P` forgets the last coordinate, $`U = dj(d\iota(u))` and
+$`W = dj(d\iota(w))`. -/
 theorem immersionSecondFundamentalFormAt_solidCylinder
     (q : letI := solidCylinderChartedSpace; (𝓡∂ (2 + 1)).boundary solidCylinder)
     (u w : TangentSpace 𝓘(ℝ, EuclideanSpace ℝ (Fin 2)) q) :

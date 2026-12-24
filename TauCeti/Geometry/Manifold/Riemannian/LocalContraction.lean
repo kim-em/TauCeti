@@ -9,6 +9,9 @@ public import TauCeti.Geometry.Manifold.Riemannian.MetricBridge
 public import TauCeti.Topology.Homotopy.Affine
 import TauCeti.Geometry.Manifold.ExtChartAt
 import TauCeti.Geometry.Manifold.VectorBundle.Tangent.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bi-Lipschitz convex charts for Riemannian manifolds with corners
@@ -21,15 +24,16 @@ centre. Both results use the extended Riemannian distance, so they need no conne
 assumption on the manifold.
 
 The pairwise forward and inverse chart estimates are
-`TauCeti.Manifold.exists_open_enorm_apply_extChartAt_sub_le` and
-`TauCeti.Manifold.exists_open_edist_le_mul_edist_extChartAt_tangentSpace`.
+{name}`TauCeti.Manifold.exists_open_enorm_apply_extChartAt_sub_le` and
+{name}`TauCeti.Manifold.exists_open_edist_le_mul_edist_extChartAt_tangentSpace`.
 
 ## Main results
 
-* `TauCeti.Manifold.exists_bilipschitz_chart_ball_inter_range`: inside any given neighborhood, a
-  bi-Lipschitz extended chart onto a small centered ball intersected with the model range.
-* `TauCeti.Manifold.exists_locallyLipschitz_contraction`: inside any given neighborhood, a locally
-  Lipschitz contraction of an open neighborhood to its centre, fixing the centre.
+* {forward}`TauCeti.Manifold.exists_bilipschitz_chart_ball_inter_range`: inside any given
+  neighborhood, a bi-Lipschitz extended chart onto a small centered ball intersected with the model
+  range.
+* {forward}`TauCeti.Manifold.exists_locallyLipschitz_contraction`: inside any given neighborhood, a
+  locally Lipschitz contraction of an open neighborhood to its centre, fixing the centre.
 -/
 
 public noncomputable section
@@ -47,9 +51,9 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topological
   [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
   [IsRiemannianManifold I M] [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)]
 
-/-- Every neighborhood `s` of a point `x` contains an open neighborhood of `x` inside the source of
-its extended chart on which that chart is a bi-Lipschitz homeomorphism onto a small centered ball
-intersected with the model range. -/
+/-- Every neighborhood {lean}`s` of a point {lean}`x` contains an open neighborhood of {lean}`x`
+inside the source of its extended chart on which that chart is a bi-Lipschitz homeomorphism onto a
+small centered ball intersected with the model range. -/
 theorem exists_bilipschitz_chart_ball_inter_range {x : M} {s : Set M} (hs : s ∈ 𝓝 x) :
     ∃ U : Opens M, x ∈ U ∧ (U : Set M) ⊆ (extChartAt I x).source ∧ (U : Set M) ⊆ s ∧ ∃ r > 0,
       ∃ e : U ≃ₜ (ball (extChartAt I x x) r ∩ range I : Set E),
@@ -103,8 +107,9 @@ theorem exists_bilipschitz_chart_ball_inter_range {x : M} {s : Set M} (hs : s �
 
 variable (I) in
 include I in
-/-- Every neighborhood `s` of a point `x`, including boundary and corner points, contains an open
-neighborhood of `x` with a locally Lipschitz contraction to `x` fixing it at all times. -/
+/-- Every neighborhood {lean}`s` of a point {lean}`x`, including boundary and corner points,
+contains an open neighborhood of {lean}`x` with a locally Lipschitz contraction to {lean}`x` fixing
+it at all times. -/
 theorem exists_locallyLipschitz_contraction {x : M} {s : Set M} (hs : s ∈ 𝓝 x) :
     ∃ (U : Opens M) (hx : x ∈ U), (U : Set M) ⊆ s ∧
       ∃ h : (ContinuousMap.id U).Homotopy (ContinuousMap.const U ⟨x, hx⟩),

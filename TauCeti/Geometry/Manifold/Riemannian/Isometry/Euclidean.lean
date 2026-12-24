@@ -10,50 +10,55 @@ public import TauCeti.Geometry.Manifold.Riemannian.Isometry.Distance
 public import TauCeti.Geometry.Manifold.Riemannian.Isometry.Action
 public import TauCeti.Analysis.Normed.Affine.Isometry.SemidirectProduct
 import TauCeti.Analysis.Normed.Operator.LinearIsometryEquiv.Determinant
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The isometry group of Euclidean space
 
-A real inner product space `F` is a Riemannian manifold for the flat metric given by the inner
+A real inner product space $`F` is a Riemannian manifold for the flat metric given by the inner
 product on each tangent space, and its Riemannian distance is the norm distance. This file
 identifies its Riemannian isometries with its affine isometries:
 
-* an affine isometry `F ≃ᵃⁱ[ℝ] G` is smooth, and its differential at every point is its linear
-  part, which preserves inner products, so it is a Riemannian isometry;
+* an affine isometry $`F \to G` (a real {name}`AffineIsometryEquiv`) is smooth, and its differential
+  at every point is its linear part, which preserves inner products, so it is a Riemannian isometry;
 * conversely, a Riemannian isometry preserves the Riemannian distance, which is the norm
   distance, so it is affine by the Mazur–Ulam theorem
-  (`IsometryEquiv.toRealAffineIsometryEquiv`).
+  ({name}`IsometryEquiv.toRealAffineIsometryEquiv`).
 
-For self-maps this is an isomorphism between the Riemannian isometry group `Isom 𝓘(ℝ, F) F` and
-the affine isometry group `F ≃ᵃⁱ[ℝ] F` of rigid motions. Translations act transitively, so
-Euclidean space is a homogeneous Riemannian manifold, and the isotropy group of the origin is the
-orthogonal group `F ≃ₗᵢ[ℝ] F`. With `F = EuclideanSpace ℝ (Fin 3)` this is the Euclidean model
-geometry `(𝔼³, Isom(𝔼³))`, one of Thurston's eight three-dimensional geometries.
+For self-maps this is an isomorphism between the Riemannian isometry group $`\operatorname{Isom}(F)`
+and the affine isometry group $`F \to F` (real {name}`AffineIsometryEquiv`s) of rigid motions.
+Translations act transitively, so Euclidean space is a homogeneous Riemannian manifold, and the
+isotropy group of the origin is the orthogonal group $`F \to F` (real {name}`LinearIsometryEquiv`s).
+With {forward_lean}`F = EuclideanSpace ℝ (Fin 3)` this is the Euclidean model geometry
+$`(\mathbb{E}^3, \operatorname{Isom}(\mathbb{E}^3))`, one of Thurston's eight three-dimensional
+geometries.
 
 ## Main definitions
 
-* `AffineIsometryEquiv.toRiemannianIsometry`: an affine isometry as a Riemannian isometry.
-* `TauCeti.RiemannianIsometry.toAffineIsometryEquiv`: a Riemannian isometry of real inner product
-  spaces as an affine isometry.
-* `TauCeti.RiemannianIsometry.affineIsometryMulEquiv`: the isomorphism between the Riemannian
-  isometry group of a real inner product space and its affine isometry group.
-* `TauCeti.RiemannianIsometry.stabilizerZeroMulEquiv`: the isomorphism between the isotropy group
-  of the origin and the linear isometry group.
-* `TauCeti.RiemannianIsometry.semidirectProductMulEquiv`: the Euclidean group as the
+* {forward}`AffineIsometryEquiv.toRiemannianIsometry`: an affine isometry as a Riemannian isometry.
+* {forward}`TauCeti.RiemannianIsometry.toAffineIsometryEquiv`: a Riemannian isometry of real inner
+  product spaces as an affine isometry.
+* {forward}`TauCeti.RiemannianIsometry.affineIsometryMulEquiv`: the isomorphism between the
+  Riemannian isometry group of a real inner product space and its affine isometry group.
+* {forward}`TauCeti.RiemannianIsometry.stabilizerZeroMulEquiv`: the isomorphism between the isotropy
+  group of the origin and the linear isometry group.
+* {forward}`TauCeti.RiemannianIsometry.semidirectProductMulEquiv`: the Euclidean group as the
   semidirect product of translations and orthogonal transformations.
 
 ## Main results
 
-* `TauCeti.RiemannianIsometry.isPretransitive_innerProductSpace`: the isometry group of a real
-  inner product space acts transitively on it.
-* `TauCeti.RiemannianIsometry.real_eq_id_or_pointReflection_of_involutive`: an involutive
+* {forward}`TauCeti.RiemannianIsometry.isPretransitive_innerProductSpace`: the isometry group of a
+  real inner product space acts transitively on it.
+* {forward}`TauCeti.RiemannianIsometry.real_eq_id_or_pointReflection_of_involutive`: an involutive
   isometry of the real line is the identity or a point reflection.
 
 ## References
 
-* J. M. Lee, *Introduction to Riemannian Manifolds*, 2nd ed., Springer GTM 176, Chapters 2 and 3
+* J. M. Lee, _Introduction to Riemannian Manifolds_, 2nd ed., Springer GTM 176, Chapters 2 and 3
   (homogeneous Riemannian manifolds, and Euclidean space with its group of rigid motions).
-* W. P. Thurston, *Three-Dimensional Geometry and Topology, Vol. 1*, Princeton (1997), §3.8
+* W. P. Thurston, _Three-Dimensional Geometry and Topology, Vol. 1_, Princeton (1997), §3.8
   (the eight model geometries).
 -/
 
@@ -167,9 +172,9 @@ theorem affineIsometryMulEquiv_apply (Φ : Isom 𝓘(ℝ, F) F) :
 theorem affineIsometryMulEquiv_symm_apply (f : F ≃ᵃⁱ[ℝ] F) :
     affineIsometryMulEquiv.symm f = f.toRiemannianIsometry := (rfl)
 
-/-- The full Riemannian isometry group of a real inner product space is the semidirect
-product of its translations and its orthogonal group. For `F = EuclideanSpace ℝ (Fin n)`
-this is the Euclidean group decomposition `E(n) = ℝⁿ ⋊ O(n)`. -/
+/-- The full Riemannian isometry group of a real inner product space is the semidirect product of
+its translations and its orthogonal group. For {forward_lean}`F = EuclideanSpace ℝ (Fin n)` this is
+the Euclidean group decomposition $`E(n) = \mathbb{R}^n \rtimes O(n)`. -/
 def semidirectProductMulEquiv : Isom 𝓘(ℝ, F) F ≃*
     Multiplicative F ⋊[LinearIsometryEquiv.multiplicativeAutHom] (F ≃ₗᵢ[ℝ] F) :=
   affineIsometryMulEquiv.trans AffineIsometryEquiv.semidirectProductMulEquiv
@@ -186,7 +191,7 @@ theorem semidirectProductMulEquiv_right (Φ : Isom 𝓘(ℝ, F) F) :
     (semidirectProductMulEquiv Φ).right = Φ.toAffineIsometryEquiv.linearIsometryEquiv := by
   simp [semidirectProductMulEquiv]
 
-/-- The Riemannian isometry corresponding to `(v, L)` acts as `x ↦ v + L x`. -/
+/-- The Riemannian isometry corresponding to $`(v, L)` acts as $`x \mapsto v + L x`. -/
 @[simp]
 theorem semidirectProductMulEquiv_symm_apply
     (p : Multiplicative F ⋊[LinearIsometryEquiv.multiplicativeAutHom] (F ≃ₗᵢ[ℝ] F)) (x : F) :
@@ -194,7 +199,7 @@ theorem semidirectProductMulEquiv_symm_apply
   simp [semidirectProductMulEquiv]
 
 /-- The isotropy group of the origin in the isometry group of a real inner product space is its
-linear isometry group, the orthogonal group `O(F)`: an isometry fixing the origin is linear by the
+linear isometry group, the orthogonal group $`O(F)`: an isometry fixing the origin is linear by the
 Mazur–Ulam theorem. -/
 def stabilizerZeroMulEquiv :
     MulAction.stabilizer (Isom 𝓘(ℝ, F) F) (0 : F) ≃* (F ≃ₗᵢ[ℝ] F) where

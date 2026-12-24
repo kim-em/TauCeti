@@ -19,101 +19,113 @@ import TauCeti.Geometry.Manifold.Measure.Differentiable
 import TauCeti.Geometry.Manifold.Sard.Basic
 import TauCeti.MeasureTheory.Measure.Haar.Disintegration
 import TauCeti.Topology.Algebra.Module.ContinuousLinearMap.Pi.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Generic cut-offs of the distance cut
 
-Abouzaid's finite-dimensional approximation of the free loop space of a Riemannian manifold `M`
+Abouzaid's finite-dimensional approximation of the free loop space of a Riemannian manifold $`M`
 cuts the cyclic tuples of points by bounds on the consecutive distances,
 
-`𝓛ⁿM = {q ∈ Mⁿ⁺¹ | d(qᵢ, qᵢ₋₁) ≤ δᵢ for every i}`
+$`\mathcal{L}^nM = \{q \in M^{n+1} \mid d(q_i, q_{i-1}) \le \delta_i \text{ for every } i\}`
 
-(`TauCeti.cyclicDistanceCut`). Near a tuple `q` of the cut, only the inequalities on the *active*
-edges matter, those with `d(qᵢ, qᵢ₋₁) = δᵢ`; the others hold strictly nearby. The cut is a manifold
-with corners when, at each of its tuples `q`, the active edge lengths have linearly independent
-differentials, that is, when `q` is a regular point of the map `q ↦ (d(qᵢ, qᵢ₋₁))_{i ∈ S}` for the
-set `S` of active edges (Abouzaid, Lemma 3.2.6). This transversality condition fails for some
-cut-offs: for two vertices the two edges have the same length, and in the Euclidean plane the
-cut-offs `(1, 1, 1, 1)` admit the tuple `(0, e, 0, e)`, at which the alternating sum of the four
-edge lengths has zero differential. More generally, in a real inner product space, a cyclic tuple
-whose edges are nonzero multiples `tᵢ x` of one vector `x` is never a regular point of its edge
-lengths (`TauCeti.Manifold.not_isRegularPoint_dist_sub_one_of_eq_smul`): the differentials of
-the edge lengths `ℓᵢ` satisfy `∑ᵢ sign(tᵢ) dℓᵢ = 0`, because the variations `vᵢ - vᵢ₋₁` of the
-edges sum to zero around the cycle. Such tuples saturate every edge for every positive cut-off
-with a vanishing signed sum `∑ᵢ ±δᵢ = 0`
-(`TauCeti.Manifold.exists_forall_dist_sub_one_eq_and_not_isRegularPoint`), for four vertices for
-instance every positive cut-off with `δ₀ + δ₂ = δ₁ + δ₃`, so the bad cut-offs contain pieces of
-hyperplanes: genericity cannot be dropped.
+({name}`TauCeti.cyclicDistanceCut`). Near a tuple $`q` of the cut, only the inequalities on the
+_active_ edges matter, those with $`d(q_i, q_{i-1}) = \delta_i`; the others hold strictly nearby.
+The cut is a manifold with corners when, at each of its tuples $`q`, the active edge lengths have
+linearly independent differentials, that is, when $`q` is a regular point of the map
+$`q \mapsto (d(q_i, q_{i-1}))_{i \in S}` for the set $`S` of active edges (Abouzaid, Lemma 3.2.6).
+This transversality condition fails for some cut-offs: for two vertices the two edges have the same
+length, and in the Euclidean plane the cut-offs $`(1, 1, 1, 1)` admit the tuple $`(0, e, 0, e)`, at
+which the alternating sum of the four edge lengths has zero differential. More generally, in a real
+inner product space, a cyclic tuple whose edges are nonzero multiples $`t_i x` of one vector $`x` is
+never a regular point of its edge lengths
+({forward}`TauCeti.Manifold.not_isRegularPoint_dist_sub_one_of_eq_smul`): the differentials of the
+edge lengths $`\mathcal{l}_i` satisfy $`\sum_i \operatorname{sign}(t_i)\, d\ell_i = 0`, because the
+variations $`v_i - v_{i-1}` of the edges sum to zero around the cycle. Such tuples saturate every
+edge for every positive cut-off with a vanishing signed sum $`\sum_i \pm\delta_i = 0`
+({forward}`TauCeti.Manifold.exists_forall_dist_sub_one_eq_and_not_isRegularPoint`), for four
+vertices for instance every positive cut-off with $`\delta_0 + \delta_2 = \delta_1 + \delta_3`, so
+the bad cut-offs contain pieces of hyperplanes: genericity cannot be dropped.
 
-This file proves that the condition holds for almost every choice of cut-offs, as long as the
-active edges are shorter than a radius `ρ` at which every tangent ball is a normal domain
-(`TauCeti.Manifold.ae_forall_isRegularPoint_dist_sub_one`). There the distance is smooth away
-from the diagonal (`TauCeti.Manifold.contMDiffAt_toReal_edist`), so by Sard's theorem the values
-of the edge lengths of `S` at their critical points form a null set of `ℝ^S`
-(`TauCeti.isNullSet_image_of_not_isRegularPoint_of_contMDiffAt`). Its preimage under the
-restriction `ℝⁿ⁺¹ → ℝ^S`, a surjective linear map, is null, and so is the finite union over `S`.
-An edge of length zero is never active for cut-offs with nonzero entries.
+This file proves that the condition holds for almost every choice of cut-offs, as long as the active
+edges are shorter than a radius $`\rho` at which every tangent ball is a normal domain
+({forward}`TauCeti.Manifold.ae_forall_isRegularPoint_dist_sub_one`). There the distance is smooth
+away from the diagonal ({name}`TauCeti.Manifold.contMDiffAt_toReal_edist`), so by Sard's theorem the
+values of the edge lengths of $`S` at their critical points form a null set of $`\mathbb{R}^S`
+({name}`TauCeti.isNullSet_image_of_not_isRegularPoint_of_contMDiffAt`). Its preimage under the
+restriction $`\mathbb{R}^{n+1} \to \mathbb{R}^S`, a surjective linear map, is null, and so is the
+finite union over $`S`. An edge of length zero is never active for cut-offs with nonzero entries.
 
 Hence generic cut-offs exist in every box
-(`TauCeti.Manifold.exists_forall_isRegularPoint_dist_sub_one`), and the cut-offs `δⁿ` of all the
-stages of the approximation can be chosen generic, inside `(ε/2, ε)` for a given `ε ≤ ρ`, and
-growing from each stage to the next, `δⁿᵢ ≤ δⁿ⁺¹ⱼ`
-(`TauCeti.Manifold.exists_cutoffs_forall_isRegularPoint_dist_sub_one`). The growth is the
+({forward}`TauCeti.Manifold.exists_forall_isRegularPoint_dist_sub_one`), and the cut-offs
+$`\delta^n` of all the stages of the approximation can be chosen generic, inside
+$`(\varepsilon/2, \varepsilon)` for a given $`\varepsilon \le \rho`, and growing from each stage to
+the next, $`\delta^n_i \le \delta^{n+1}_j`
+({forward}`TauCeti.Manifold.exists_cutoffs_forall_isRegularPoint_dist_sub_one`). The growth is the
 condition under which repeating the first vertex maps each cut into the next
-(`TauCeti.cyclicDistanceCutFunctor`).
+({name}`TauCeti.cyclicDistanceCutFunctor`).
 
-**The corner charts.** For positive regular cut-offs below `ρ`, the cut is a smooth manifold with
-corners of dimension `(n + 1) dim M` (`TauCeti.Manifold.isManifold_cyclicDistanceCut`), for the
-atlas `TauCeti.Manifold.cyclicDistanceCutChartedSpace`, and its inclusion into `Mⁿ⁺¹` is smooth
-(`TauCeti.Manifold.contMDiff_subtypeVal_cyclicDistanceCut`). The cut is the domain
-`{q | δᵢ² - d(qᵢ, qᵢ₋₁)² ≥ 0 for every i}` cut out by finitely many inequalities, and the charts are
-the preferred charts `TauCeti.transverseCutChartAt` of that domain, read through the identification
-of the two sets (`TauCeti.Manifold.cyclicDistanceCutChartedSpace_chartAt`). The squared distance is
-used because it is smooth wherever the edges are shorter than `ρ`, including on the diagonal, where
-the distance itself is not; the cut lies in that open set since `δᵢ < ρ`. At a tuple `q`, the active
-constraints are the saturated edges, and the differential of `δᵢ² - d(qᵢ, qᵢ₋₁)²` there is `-2 δᵢ`
-times that of the edge length. Since `δᵢ ≠ 0`, the regularity of the lengths of the saturated edges,
-the surjectivity of their joint differential, makes the differentials of the active constraints
-linearly independent, which is the transversality that the corner charts need. So the cut is a
-manifold with corners for almost every choice of cut-offs
-(`TauCeti.Manifold.ae_exists_isManifold_cyclicDistanceCut`), and at every stage for the cut-offs of
-`TauCeti.Manifold.exists_cutoffs_forall_isRegularPoint_dist_sub_one`
-(`TauCeti.Manifold.exists_cutoffs_isManifold_cyclicDistanceCut`). When `M` is compact, the cut is a
-compact space by the `CompactSpace` instance on `TauCeti.cyclicDistanceCut`, from
-`TauCeti.isCompact_cyclicDistanceCut` in `TauCeti.Topology.MetricSpace.CyclicDistanceCut`.
+*The corner charts.* For positive regular cut-offs below $`\rho`, the cut is a smooth manifold with
+corners of dimension $`(n + 1) \dim M` ({forward}`TauCeti.Manifold.isManifold_cyclicDistanceCut`),
+for the atlas {forward}`TauCeti.Manifold.cyclicDistanceCutChartedSpace`, and its inclusion into
+$`M^{n+1}` is smooth ({forward}`TauCeti.Manifold.contMDiff_subtypeVal_cyclicDistanceCut`). The cut
+is the domain $`\{q \mid \delta_i^2 - d(q_i, q_{i-1})^2 \ge 0 \text{ for every } i\}` cut out by
+finitely many inequalities, and the charts are the preferred charts
+{name}`TauCeti.transverseCutChartAt` of that domain, read through the identification of the two sets
+({forward}`TauCeti.Manifold.cyclicDistanceCutChartedSpace_chartAt`). The squared distance is used
+because it is smooth wherever the edges are shorter than $`\rho`, including on the diagonal, where
+the distance itself is not; the cut lies in that open set since $`\delta_i < \rho`. At a tuple $`q`,
+the active constraints are the saturated edges, and the differential of
+$`\delta_i^2 - d(q_i, q_{i-1})^2` there is $`-2 \delta_i` times that of the edge length. Since
+$`\delta_i \ne 0`, the regularity of the lengths of the saturated edges, the surjectivity of their
+joint differential, makes the differentials of the active constraints linearly independent, which is
+the transversality that the corner charts need. So the cut is a manifold with corners for almost
+every choice of cut-offs ({forward}`TauCeti.Manifold.ae_exists_isManifold_cyclicDistanceCut`), and
+at every stage for the cut-offs of
+{forward}`TauCeti.Manifold.exists_cutoffs_forall_isRegularPoint_dist_sub_one`
+({forward}`TauCeti.Manifold.exists_cutoffs_isManifold_cyclicDistanceCut`). When $`M` is compact, the
+cut is a compact space by the {name}`CompactSpace` instance on {name}`TauCeti.cyclicDistanceCut`,
+from {name}`TauCeti.isCompact_cyclicDistanceCut` in
+{module}`TauCeti.Topology.MetricSpace.CyclicDistanceCut`.
 
 ## Main results
 
-* `TauCeti.Manifold.contMDiffAt_dist_apply_sub_one`: the length of an edge of a cyclic tuple is
-  smooth where it is positive and less than `ρ`.
-* `TauCeti.Manifold.ae_forall_isRegularPoint_dist_sub_one`: for almost every choice of cut-offs,
-  every tuple is a regular point of the lengths of the edges it saturates, when these are shorter
-  than `ρ`.
-* `TauCeti.Manifold.exists_forall_isRegularPoint_dist_sub_one`: such cut-offs exist in every box.
-* `TauCeti.Manifold.exists_cutoffs_forall_isRegularPoint_dist_sub_one`: generic cut-offs for all
-  the stages, in `(ε/2, ε)` and growing from each stage to the next.
-* `TauCeti.Manifold.cyclicDistanceCutChartedSpace`, `TauCeti.Manifold.isManifold_cyclicDistanceCut`:
-  for positive regular cut-offs below `ρ`, the cut is a smooth manifold with corners.
-* `TauCeti.Manifold.cyclicDistanceCutChartedSpace_chartAt`,
-  `TauCeti.Manifold.cyclicDistanceCutChartedSpace_atlas`: its charts are the preferred charts of
-  the squared cut.
-* `TauCeti.Manifold.contMDiff_subtypeVal_cyclicDistanceCut`: its inclusion into `Mⁿ⁺¹` is smooth.
-* `TauCeti.Manifold.ae_exists_isManifold_cyclicDistanceCut`,
-  `TauCeti.Manifold.exists_cutoffs_isManifold_cyclicDistanceCut`: for almost every choice of
-  cut-offs, and for some monotone cut-offs of all the stages in `(ε/2, ε)`, which exist, the cuts
-  are smooth manifolds with corners.
-* `TauCeti.Manifold.not_isRegularPoint_dist_sub_one_of_eq_smul`: a cyclic tuple of an inner
+* {forward}`TauCeti.Manifold.contMDiffAt_dist_apply_sub_one`: the length of an edge of a cyclic
+  tuple is smooth where it is positive and less than $`\rho`.
+* {forward}`TauCeti.Manifold.ae_forall_isRegularPoint_dist_sub_one`: for almost every choice of
+  cut-offs, every tuple is a regular point of the lengths of the edges it saturates, when these are
+  shorter than $`\rho`.
+* {forward}`TauCeti.Manifold.exists_forall_isRegularPoint_dist_sub_one`: such cut-offs exist in
+  every box.
+* {forward}`TauCeti.Manifold.exists_cutoffs_forall_isRegularPoint_dist_sub_one`: generic cut-offs
+  for all the stages, in $`(\varepsilon/2, \varepsilon)` and growing from each stage to the next.
+* {forward}`TauCeti.Manifold.cyclicDistanceCutChartedSpace`,
+  {forward}`TauCeti.Manifold.isManifold_cyclicDistanceCut`: for positive regular cut-offs below
+  $`\rho`, the cut is a smooth manifold with corners.
+* {forward}`TauCeti.Manifold.cyclicDistanceCutChartedSpace_chartAt`,
+  {forward}`TauCeti.Manifold.cyclicDistanceCutChartedSpace_atlas`: its charts are the preferred
+  charts of the squared cut.
+* {forward}`TauCeti.Manifold.contMDiff_subtypeVal_cyclicDistanceCut`: its inclusion into $`M^{n+1}`
+  is smooth.
+* {forward}`TauCeti.Manifold.ae_exists_isManifold_cyclicDistanceCut`,
+  {forward}`TauCeti.Manifold.exists_cutoffs_isManifold_cyclicDistanceCut`: for almost every choice
+  of cut-offs, and for some monotone cut-offs of all the stages in $`(\varepsilon/2, \varepsilon)`,
+  which exist, the cuts are smooth manifolds with corners.
+* {forward}`TauCeti.Manifold.not_isRegularPoint_dist_sub_one_of_eq_smul`: a cyclic tuple of an inner
   product space whose edges are nonzero multiples of one vector is a critical point of its edge
   lengths.
-* `TauCeti.Manifold.exists_forall_dist_sub_one_eq_and_not_isRegularPoint`: every positive
-  cut-off with a vanishing signed sum `∑ᵢ ±δᵢ = 0` is saturated at such a critical tuple.
+* {forward}`TauCeti.Manifold.exists_forall_dist_sub_one_eq_and_not_isRegularPoint`: every positive
+  cut-off with a vanishing signed sum $`\sum_i \pm\delta_i = 0` is saturated at such a critical
+  tuple.
 
 ## References
 
-* M. Abouzaid, *Symplectic cohomology and Viterbo's theorem*, in *Free loop spaces in geometry
+* M. Abouzaid, _Symplectic cohomology and Viterbo's theorem_, in *Free loop spaces in geometry
   and topology*, IRMA Lect. Math. Theor. Phys. 24 (2015), Lemma 3.2.6 and Exercise 3.2.7, due
   to Kragh (the cut is a manifold with corners for generic cut-offs, and not for the cut-offs
-  `(1, 1, 1, 1)` in the plane).
+  $`(1, 1, 1, 1)` in the plane).
 -/
 
 public section
@@ -131,8 +143,8 @@ variable
   [IsContMDiffRiemannianBundle I ∞ E (fun x : M ↦ TangentSpace I x)]
   [IsRiemannianManifold I M] {ρ : ℝ} {n : ℕ}
 
-/-- The length `d(qᵢ, qᵢ₋₁)` of an edge of a cyclic tuple is smooth in the tuple wherever it is
-positive and less than a radius `ρ` at which every tangent ball is a normal domain. -/
+/-- The length $`d(q_i, q_{i-1})` of an edge of a cyclic tuple is smooth in the tuple wherever it is
+positive and less than a radius {lean}`ρ` at which every tangent ball is a normal domain. -/
 theorem contMDiffAt_dist_apply_sub_one (hρ : ∀ x : M, IsNormalDomain I M x (ball 0 ρ))
     {q : Fin (n + 1) → M} {i : Fin (n + 1)} (hpos : 0 < dist (q i) (q (i - 1)))
     (hlt : dist (q i) (q (i - 1)) < ρ) :
@@ -145,8 +157,9 @@ theorem contMDiffAt_dist_apply_sub_one (hρ : ∀ x : M, IsNormalDomain I M x (b
     (by rwa [edist_dist, ENNReal.ofReal_lt_ofReal_iff_of_nonneg dist_nonneg]) (dist_pos.1 hpos)
   exact (hd.comp q hpair).congr_of_eventuallyEq (.of_forall fun _ ↦ dist_edist _ _)
 
-/-- For a fixed set `S` of edges, the cut-offs at which some tuple saturating the edges of `S`,
-of positive lengths less than `ρ`, is a critical point of their lengths form a null set. -/
+/-- For a fixed set {lean}`S` of edges, the cut-offs at which some tuple saturating the edges of
+{lean}`S`, of positive lengths less than {lean}`ρ`, is a critical point of their lengths form a null
+set. -/
 private theorem ae_forall_isRegularPoint_dist_sub_one_of_ne_zero [SecondCountableTopology M]
     (hρ : ∀ x : M, IsNormalDomain I M x (ball 0 ρ)) (S : Finset (Fin (n + 1))) :
     ∀ᵐ δ : Fin (n + 1) → ℝ, ∀ q : Fin (n + 1) → M,
@@ -174,11 +187,12 @@ private theorem ae_forall_isRegularPoint_dist_sub_one_of_ne_zero [SecondCountabl
   rw [(hq i hi).1]
   exact ⟨(dist_nonneg.trans_eq (hq i hi).1).lt_of_ne' (h0 i hi), (hq i hi).2⟩
 
-/-- **Generic cut-offs of the distance cut.** Let `ρ` be a radius at which every tangent ball of
-`M` is a normal domain. For almost every `δ ∈ ℝⁿ⁺¹`, every cyclic tuple `q` is a regular point of
-the lengths `q ↦ (d(qᵢ, qᵢ₋₁))_{i ∈ S}` of any set `S` of edges it saturates, `d(qᵢ, qᵢ₋₁) = δᵢ`,
-provided these are shorter than `ρ`. Applied to the set of active edges at a tuple of the cut
-`TauCeti.cyclicDistanceCut δ`, this is the transversality of the inequalities cutting it out. -/
+/-- *Generic cut-offs of the distance cut.* Let {lean}`ρ` be a radius at which every tangent ball of
+{lean}`M` is a normal domain. For almost every $`\delta \in \mathbb{R}^{n+1}`, every cyclic tuple
+$`q` is a regular point of the lengths $`q \mapsto (d(q_i, q_{i-1}))_{i \in S}` of any set $`S` of
+edges it saturates, $`d(q_i, q_{i-1}) = \delta_i`, provided these are shorter than {lean}`ρ`.
+Applied to the set of active edges at a tuple of the cut {name}`TauCeti.cyclicDistanceCut` δ, this
+is the transversality of the inequalities cutting it out. -/
 theorem ae_forall_isRegularPoint_dist_sub_one [SecondCountableTopology M]
     (hρ : ∀ x : M, IsNormalDomain I M x (ball 0 ρ)) :
     ∀ᵐ δ : Fin (n + 1) → ℝ, ∀ (S : Finset (Fin (n + 1))) (q : Fin (n + 1) → M),
@@ -191,9 +205,9 @@ theorem ae_forall_isRegularPoint_dist_sub_one [SecondCountableTopology M]
     ae_all_iff.2 hzero] with δ hδS hδ0 S q hq
   exact hδS S q hq fun i _ ↦ hδ0 i
 
-/-- Generic cut-offs exist in every box: if `aᵢ < bᵢ` for every `i`, some `δ` with
-`aᵢ < δᵢ < bᵢ` makes every cyclic tuple a regular point of the lengths of any set of edges it
-saturates, when these are shorter than `ρ`. -/
+/-- Generic cut-offs exist in every box: if $`a_i < b_i` for every $`i`, some $`\delta` with
+$`a_i < \delta_i < b_i` makes every cyclic tuple a regular point of the lengths of any set of edges
+it saturates, when these are shorter than {lean}`ρ`. -/
 theorem exists_forall_isRegularPoint_dist_sub_one [SecondCountableTopology M]
     (hρ : ∀ x : M, IsNormalDomain I M x (ball 0 ρ)) {a b : Fin (n + 1) → ℝ}
     (hab : ∀ i, a i < b i) :
@@ -208,11 +222,12 @@ theorem exists_forall_isRegularPoint_dist_sub_one [SecondCountableTopology M]
     (ae_restrict_of_ae (ae_forall_isRegularPoint_dist_sub_one hρ))
   exact ⟨δ, fun i ↦ hδ i (mem_univ i), hreg⟩
 
-/-- **Generic cut-offs for all the stages of the approximation.** For `0 < ε ≤ ρ`, where every
-tangent ball of radius `ρ` is a normal domain, there are cut-offs `δ r ∈ ℝʳ⁺¹` for every stage
-`r`, with entries in `(ε/2, ε)` and growing from each stage to the next, `δ r i ≤ δ (r + 1) j`,
-such that at every stage every cyclic tuple is a regular point of the lengths of any set of
-edges it saturates. -/
+/-- *Generic cut-offs for all the stages of the approximation.* For $`0 < \varepsilon \le \rho`,
+where every tangent ball of radius {lean}`ρ` is a normal domain, there are cut-offs
+$`\delta r \in \mathbb{R}^{r+1}` for every stage $`r`, with entries in
+$`(\varepsilon/2, \varepsilon)` and growing from each stage to the next,
+$`\delta r i \le \delta (r + 1) j`, such that at every stage every cyclic tuple is a regular point
+of the lengths of any set of edges it saturates. -/
 theorem exists_cutoffs_forall_isRegularPoint_dist_sub_one [SecondCountableTopology M]
     (hρ : ∀ x : M, IsNormalDomain I M x (ball 0 ρ)) {ε : ℝ} (hε : 0 < ε) (hερ : ε ≤ ρ) :
     ∃ δ : ∀ r : ℕ, Fin (r + 1) → ℝ, (∀ r i, δ r i ∈ Ioo (ε / 2) ε) ∧
@@ -244,10 +259,11 @@ theorem exists_cutoffs_forall_isRegularPoint_dist_sub_one [SecondCountableTopolo
 
 section Corners
 
-/-- Let `ρ` be a radius at which every tangent ball of `M` is a normal domain, and let the
-cut-offs `δᵢ` lie in `(0, ρ)` and be regular: every cyclic tuple is a regular point of the lengths
-of the edges it saturates. Then at any cyclic tuple `q`, the squared constraints
-`δᵢ² - d(qᵢ, qᵢ₋₁)²` active at `q` have linearly independent differentials. -/
+/-- Let {lean}`ρ` be a radius at which every tangent ball of {lean}`M` is a normal domain, and let
+the cut-offs $`\delta_i` lie in $`(0, \rho)` and be regular: every cyclic tuple is a regular point
+of the lengths of the edges it saturates. Then at any cyclic tuple {lean}`q`, the squared
+constraints $`\delta_i^2 - d(q_i, q_{i-1})^2` active at {lean}`q` have linearly independent
+differentials. -/
 theorem linearIndependent_mvfderiv_sq_sub_sq (hρ : ∀ x : M, IsNormalDomain I M x (ball 0 ρ))
     {δ : Fin (n + 1) → ℝ} (hδ : ∀ i, 0 < δ i) (hδρ : ∀ i, δ i < ρ)
     (hreg : ∀ (S : Finset (Fin (n + 1))) (q : Fin (n + 1) → M),
@@ -308,8 +324,8 @@ theorem linearIndependent_mvfderiv_sq_sub_sq (hρ : ∀ x : M, IsNormalDomain I 
   rw [hfam]
   exact ((ContinuousLinearMap.linearIndependent_proj_comp_of_surjective hL).comp j hj).units_smul _
 
-/-- The squared constraint `δᵢ² - d(qᵢ, qᵢ₋₁)²` is smooth where every edge is shorter than `ρ`,
-including at tuples with edges of length zero. -/
+/-- The squared constraint $`\delta_i^2 - d(q_i, q_{i-1})^2` is smooth where every edge is shorter
+than {lean}`ρ`, including at tuples with edges of length zero. -/
 theorem contMDiffOn_sq_sub_dist_sq (hρ : ∀ x : M, IsNormalDomain I M x (ball 0 ρ))
     (δ : Fin (n + 1) → ℝ) (i : Fin (n + 1)) :
     ContMDiffOn (ModelWithCorners.pi fun _ : Fin (n + 1) ↦ I) 𝓘(ℝ) ∞
@@ -326,8 +342,8 @@ variable (hρ : ∀ x : M, IsNormalDomain I M x (ball 0 ρ)) {δ : Fin (n + 1) �
       IsRegularPoint (ModelWithCorners.pi fun _ : Fin (n + 1) ↦ I) 𝓘(ℝ, S → ℝ)
         (fun q : Fin (n + 1) → M ↦ fun i : S ↦ dist (q i) (q (i - 1))) q)
 
-/-- The atlas `TauCeti.transverseCutChartedSpace` of the squared cut
-`{q | ∀ i, 0 ≤ δᵢ² - d(qᵢ, qᵢ₋₁)²}`. -/
+/-- The atlas {name}`TauCeti.transverseCutChartedSpace` of the squared cut
+$`\{q \mid \forall i,\ 0 \le \delta_i^2 - d(q_i, q_{i-1})^2\}`. -/
 private noncomputable abbrev squaredCutChartedSpace :
     ChartedSpace (EuclideanQuadrant ((n + 1) * finrank ℝ E))
       {q : Fin (n + 1) → M | ∀ i, 0 ≤ δ i ^ 2 - dist (q i) (q (i - 1)) ^ 2} :=
@@ -337,15 +353,16 @@ private noncomputable abbrev squaredCutChartedSpace :
     (fun _ hq ↦ dist_sub_one_lt_of_forall_sq_sub_sq_nonneg (fun i ↦ (hδ i).le) hδρ hq)
     (fun q _ ↦ linearIndependent_mvfderiv_sq_sub_sq hρ hδ hδρ hreg q)
 
-/-- **The atlas of Abouzaid's distance cut.** Let `ρ` be a radius at which every tangent ball of
-`M` is a normal domain, and let the cut-offs `δᵢ` lie in `(0, ρ)` and be regular: every cyclic
-tuple is a regular point of the lengths of the edges it saturates. Then the distance cut
-`𝓛ⁿM = {q ∈ Mⁿ⁺¹ | d(qᵢ, qᵢ₋₁) ≤ δᵢ}` (`TauCeti.cyclicDistanceCut`) is the set cut out of `Mⁿ⁺¹`
-by the transverse inequalities `δᵢ² - d(qᵢ, qᵢ₋₁)² ≥ 0` (`TauCeti.cyclicDistanceCut_eq_setOf_sq`),
-and this is its atlas of corner charts, modelled on the quadrant of dimension `(n + 1) dim M`: the
-atlas `TauCeti.transverseCutChartedSpace` of that set, pulled back
-(`Homeomorph.pullbackChartedSpace`) along the identification `Homeomorph.setCongr` of the two
-sets. -/
+/-- *The atlas of Abouzaid's distance cut.* Let {lean}`ρ` be a radius at which every tangent ball of
+{lean}`M` is a normal domain, and let the cut-offs $`\delta_i` lie in $`(0, \rho)` and be regular:
+every cyclic tuple is a regular point of the lengths of the edges it saturates. Then the distance
+cut $`\mathcal{L}^nM = \{q \in M^{n+1} \mid d(q_i, q_{i-1}) \le \delta_i\}`
+({name}`TauCeti.cyclicDistanceCut`) is the set cut out of $`M^{n+1}` by the transverse inequalities
+$`\delta_i^2 - d(q_i, q_{i-1})^2 \ge 0` ({name}`TauCeti.cyclicDistanceCut_eq_setOf_sq`), and this is
+its atlas of corner charts, modelled on the quadrant of dimension $`(n + 1) \dim M`: the atlas
+{name}`TauCeti.transverseCutChartedSpace` of that set, pulled back
+({name}`Homeomorph.pullbackChartedSpace`) along the identification {name}`Homeomorph.setCongr` of
+the two sets. -/
 @[irreducible]
 noncomputable def cyclicDistanceCutChartedSpace :
     ChartedSpace (EuclideanQuadrant ((n + 1) * finrank ℝ E)) (cyclicDistanceCut (X := M) δ) :=
@@ -354,7 +371,7 @@ noncomputable def cyclicDistanceCutChartedSpace :
     (hδ i).le)).pullbackChartedSpace
 
 /-- The atlas of the distance cut is that of the squared cut, pulled back along
-`Homeomorph.setCongr`. -/
+{name}`Homeomorph.setCongr`. -/
 private theorem cyclicDistanceCutChartedSpace_eq :
     cyclicDistanceCutChartedSpace hρ hδ hδρ hreg =
       let := squaredCutChartedSpace hρ hδ hδρ hreg
@@ -363,9 +380,9 @@ private theorem cyclicDistanceCutChartedSpace_eq :
   unfold cyclicDistanceCutChartedSpace
   rfl
 
-/-- The preferred chart of the distance cut at `q` is the preferred chart
-`TauCeti.transverseCutChartAt` of the squared cut at `q`, precomposed with
-`Homeomorph.setCongr`. -/
+/-- The preferred chart of the distance cut at {lean}`q` is the preferred chart
+{name}`TauCeti.transverseCutChartAt` of the squared cut at {lean}`q`, precomposed with
+{name}`Homeomorph.setCongr`. -/
 @[simp]
 theorem cyclicDistanceCutChartedSpace_chartAt (q : cyclicDistanceCut (X := M) δ) :
     @chartAt _ _ _ _ (cyclicDistanceCutChartedSpace hρ hδ hδρ hreg) q =
@@ -393,10 +410,10 @@ theorem cyclicDistanceCutChartedSpace_atlas :
     transverseCutChartedSpace_atlas, ← range_comp]
   exact ((Homeomorph.setCongr _).surjective.range_comp _).symm
 
-/-- **Abouzaid's distance cut is a manifold with corners** (Abouzaid, Lemma 3.2.6). For regular
-cut-offs in `(0, ρ)`, below a radius `ρ` at which every tangent ball of `M` is a normal domain, the
-distance cut `𝓛ⁿM` is a smooth manifold with corners for its atlas
-`TauCeti.Manifold.cyclicDistanceCutChartedSpace`. -/
+/-- *Abouzaid's distance cut is a manifold with corners* (Abouzaid, Lemma 3.2.6). For regular
+cut-offs in $`(0, \rho)`, below a radius {lean}`ρ` at which every tangent ball of {lean}`M` is a
+normal domain, the distance cut $`\mathcal{L}^nM` is a smooth manifold with corners for its atlas
+{name}`TauCeti.Manifold.cyclicDistanceCutChartedSpace`. -/
 theorem isManifold_cyclicDistanceCut :
     letI := cyclicDistanceCutChartedSpace hρ hδ hδρ hreg
     IsManifold (𝓡c ((n + 1) * finrank ℝ E)) ∞ (cyclicDistanceCut (X := M) δ) := by
@@ -407,7 +424,7 @@ theorem isManifold_cyclicDistanceCut :
   rw [cyclicDistanceCutChartedSpace_eq]
   exact Homeomorph.pullback_isManifold _ _ _
 
-/-- The inclusion of the distance cut into `Mⁿ⁺¹` is smooth for its atlas of corner charts. -/
+/-- The inclusion of the distance cut into $`M^{n+1}` is smooth for its atlas of corner charts. -/
 theorem contMDiff_subtypeVal_cyclicDistanceCut :
     letI := cyclicDistanceCutChartedSpace hρ hδ hδρ hreg
     ContMDiff (𝓡c ((n + 1) * finrank ℝ E)) (ModelWithCorners.pi fun _ : Fin (n + 1) ↦ I) ∞
@@ -427,10 +444,11 @@ theorem contMDiff_subtypeVal_cyclicDistanceCut :
 
 end Atlas
 
-/-- **Generic distance cuts are manifolds with corners.** For almost every choice of cut-offs
-`δ ∈ (0, ρ)ⁿ⁺¹`, below a radius `ρ` at which every tangent ball of `M` is a normal domain, the
-distance cut `𝓛ⁿM` carries an atlas of corner charts making it a smooth manifold with corners,
-modelled on the quadrant of dimension `(n + 1) dim M`, whose inclusion into `Mⁿ⁺¹` is smooth. -/
+/-- *Generic distance cuts are manifolds with corners.* For almost every choice of cut-offs
+$`\delta \in (0, \rho)^{n+1}`, below a radius {lean}`ρ` at which every tangent ball of {lean}`M` is
+a normal domain, the distance cut $`\mathcal{L}^nM` carries an atlas of corner charts making it a
+smooth manifold with corners, modelled on the quadrant of dimension $`(n + 1) \dim M`, whose
+inclusion into $`M^{n+1}` is smooth. -/
 theorem ae_exists_isManifold_cyclicDistanceCut [SecondCountableTopology M]
     (hρ : ∀ x : M, IsNormalDomain I M x (ball 0 ρ)) :
     ∀ᵐ δ : Fin (n + 1) → ℝ, (∀ i, 0 < δ i ∧ δ i < ρ) →
@@ -448,13 +466,14 @@ theorem ae_exists_isManifold_cyclicDistanceCut [SecondCountableTopology M]
   exact ⟨cyclicDistanceCutChartedSpace hρ (fun i ↦ (hδ i).1) (fun i ↦ (hδ i).2) hreg',
     isManifold_cyclicDistanceCut hρ _ _ hreg', contMDiff_subtypeVal_cyclicDistanceCut hρ _ _ hreg'⟩
 
-/-- **The distance cuts of all the stages as manifolds with corners** (Abouzaid, Lemma 3.2.6 and
-Definition 3.2.8). For `0 < ε ≤ ρ`, where every tangent ball of `M` of radius `ρ` is a normal
-domain, there are cut-offs `δ r ∈ ℝʳ⁺¹` for every stage `r`, with entries in `(ε/2, ε)` and growing
-from each stage to the next, `δ r i ≤ δ (r + 1) j`, such that every distance cut `𝓛ʳM` carries an
-atlas of corner charts making it a smooth manifold with corners, modelled on the quadrant of
-dimension `(r + 1) dim M`, whose inclusion into `Mʳ⁺¹` is smooth. When `M` is compact, so are the
-cuts, by the `CompactSpace` instance on `TauCeti.cyclicDistanceCut`. -/
+/-- *The distance cuts of all the stages as manifolds with corners* (Abouzaid, Lemma 3.2.6 and
+Definition 3.2.8). For $`0 < \varepsilon \le \rho`, where every tangent ball of {lean}`M` of radius
+{lean}`ρ` is a normal domain, there are cut-offs $`\delta r \in \mathbb{R}^{r+1}` for every stage
+$`r`, with entries in $`(\varepsilon/2, \varepsilon)` and growing from each stage to the next,
+$`\delta r i \le \delta (r + 1) j`, such that every distance cut $`\mathcal{L}^rM` carries an atlas
+of corner charts making it a smooth manifold with corners, modelled on the quadrant of dimension
+$`(r + 1) \dim M`, whose inclusion into $`M^{r+1}` is smooth. When {lean}`M` is compact, so are the
+cuts, by the {name}`CompactSpace` instance on {name}`TauCeti.cyclicDistanceCut`. -/
 theorem exists_cutoffs_isManifold_cyclicDistanceCut [SecondCountableTopology M]
     (hρ : ∀ x : M, IsNormalDomain I M x (ball 0 ρ)) {ε : ℝ} (hε : 0 < ε) (hερ : ε ≤ ρ) :
     ∃ δ : ∀ r : ℕ, Fin (r + 1) → ℝ, (∀ r i, δ r i ∈ Ioo (ε / 2) ε) ∧
@@ -479,8 +498,9 @@ section Collinear
 
 variable {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F]
 
-/-- The derivative of the edge lengths `q ↦ (‖qᵢ - qᵢ₋₁‖)ᵢ` of a cyclic tuple `q` of an inner
-product space with nonzero edges: `v ↦ (‖qᵢ - qᵢ₋₁‖⁻¹ ⟪qᵢ - qᵢ₋₁, vᵢ - vᵢ₋₁⟫)ᵢ`. -/
+/-- The derivative of the edge lengths $`q \mapsto (\|q_i - q_{i-1}\|)_i` of a cyclic tuple
+{lean}`q` of an inner product space with nonzero edges:
+$`v \mapsto (\|q_i - q_{i-1}\|^{-1} \langle q_i - q_{i-1}, v_i - v_{i-1} \rangle)_i`. -/
 private noncomputable def fderivDistSubOne (q : Fin (n + 1) → F) :
     (Fin (n + 1) → F) →L[ℝ] ↥(Finset.univ : Finset (Fin (n + 1))) → ℝ :=
   ContinuousLinearMap.pi fun i ↦ (‖q i - q (i - 1)‖⁻¹ • innerSL ℝ (q i - q (i - 1))).comp
@@ -495,7 +515,7 @@ private theorem fderivDistSubOne_apply (q v : Fin (n + 1) → F)
   simp [fderivDistSubOne, inner_sub_left, inner_sub_right, mul_sub]
 
 /-- Where every edge of a cyclic tuple of an inner product space is nonzero, the edge lengths
-`q ↦ (‖qᵢ - qᵢ₋₁‖)ᵢ` have derivative `fderivDistSubOne q`. -/
+$`q \mapsto (\|q_i - q_{i-1}\|)_i` have derivative {lean}`fderivDistSubOne q`. -/
 private theorem hasFDerivAt_dist_sub_one {q : Fin (n + 1) → F}
     (hq : ∀ i, q i - q (i - 1) ≠ 0) :
     HasFDerivAt
@@ -508,12 +528,13 @@ private theorem hasFDerivAt_dist_sub_one {q : Fin (n + 1) → F}
       ContinuousLinearMap.proj ((i : Fin (n + 1)) - 1)).hasFDerivAt
   simpa [Function.comp_def, dist_eq_norm] using h
 
-/-- **Collinear cyclic tuples are critical.** In a real inner product space, let `q` be a cyclic
-tuple whose edges are nonzero multiples of one nonzero vector, `qᵢ - qᵢ₋₁ = tᵢ x` with `tᵢ ≠ 0`.
-Then `q` is not a regular point of its edge lengths `ℓ : q ↦ (d(qᵢ, qᵢ₋₁))ᵢ`: their
-differentials at `q` satisfy the linear relation `∑ᵢ sign(tᵢ) dℓᵢ = 0`. So a cut-off at which
-such a tuple saturates every edge is not generic in the sense of
-`TauCeti.Manifold.ae_forall_isRegularPoint_dist_sub_one`. -/
+/-- *Collinear cyclic tuples are critical.* In a real inner product space, let {lean}`q` be a cyclic
+tuple whose edges are nonzero multiples of one nonzero vector, $`q_i - q_{i-1} = t_i x` with
+$`t_i \ne 0`. Then {lean}`q` is not a regular point of its edge lengths
+$`\mathcal{l} : q \mapsto (d(q_i, q_{i-1}))_i`: their differentials at {lean}`q` satisfy the linear
+relation $`\sum_i \operatorname{sign}(t_i)\, d\ell_i = 0`. So a cut-off at which such a tuple
+saturates every edge is not generic in the sense of
+{name}`TauCeti.Manifold.ae_forall_isRegularPoint_dist_sub_one`. -/
 theorem not_isRegularPoint_dist_sub_one_of_eq_smul {q : Fin (n + 1) → F} {x : F}
     {t : Fin (n + 1) → ℝ} (hx : x ≠ 0) (ht : ∀ i, t i ≠ 0) (hq : ∀ i, q i - q (i - 1) = t i • x) :
     ¬ IsRegularPoint (ModelWithCorners.pi fun _ : Fin (n + 1) ↦ 𝓘(ℝ, F))
@@ -555,13 +576,15 @@ theorem not_isRegularPoint_dist_sub_one_of_eq_smul {q : Fin (n + 1) → F} {x : 
     exact ((Equiv.subRight (1 : Fin (n + 1))).sum_comp w).symm
   exact Nat.cast_add_one_ne_zero n (by simpa [hs, ← Finset.mul_sum, ← inner_sum, hzero] using key)
 
-/-- **Non-generic cut-offs.** In a nonzero real inner product space, let `t ∈ ℝⁿ⁺¹` have nonzero
-entries summing to zero. Then the cyclic tuple of prefix sums `qᵢ = (∑_{j ≤ i} tⱼ) e`, for a unit
-vector `e`, has edges `qᵢ - qᵢ₋₁ = tᵢ e`, so it saturates every edge for the cut-offs `δᵢ = |tᵢ|`,
-`d(qᵢ, qᵢ₋₁) = |tᵢ|`, and is not a regular point of the edge lengths. So every positive cut-off
-`δ` with a vanishing signed sum `∑ᵢ ±δᵢ = 0` is not generic. For four vertices,
-`t = (δ₀, -δ₁, δ₂, -δ₃)` covers every positive cut-off with `δ₀ + δ₂ = δ₁ + δ₃`, among them the
-cut-offs `(1, 1, 1, 1)` of Kragh's example. -/
+/-- *Non-generic cut-offs.* In a nonzero real inner product space, let $`t \in \mathbb{R}^{n+1}`
+have nonzero entries summing to zero. Then the cyclic tuple of prefix sums
+$`q_i = (\sum_{j \le i} t_j) e`, for a unit vector $`e`, has edges $`q_i - q_{i-1} = t_i e`, so it
+saturates every edge for the cut-offs $`\delta_i = |t_i|`, $`d(q_i, q_{i-1}) = |t_i|`, and is not a
+regular point of the edge lengths. So every positive cut-off $`\delta` with a vanishing signed sum
+$`\sum_i \pm\delta_i = 0` is not generic. For four vertices,
+$`t = (\delta_0, -\delta_1, \delta_2, -\delta_3)` covers every positive cut-off with
+$`\delta_0 + \delta_2 = \delta_1 + \delta_3`, among them the cut-offs $`(1, 1, 1, 1)` of Kragh's
+example. -/
 theorem exists_forall_dist_sub_one_eq_and_not_isRegularPoint [Nontrivial F]
     {t : Fin (n + 1) → ℝ} (ht : ∀ i, t i ≠ 0) (hsum : ∑ i, t i = 0) :
     ∃ q : Fin (n + 1) → F, (∀ i, dist (q i) (q (i - 1)) = |t i|) ∧

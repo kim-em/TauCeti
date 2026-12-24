@@ -9,35 +9,46 @@ public import TauCeti.Geometry.Manifold.Riemannian.Immersion.SecondFundamentalFo
 public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.AlongMap.Metric
 public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.LeviCivita.Basic
 import TauCeti.Geometry.Manifold.VectorBundle.SectionAlongMap.Tangent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The induced connection of an isometric immersion into a Riemannian manifold
 
-Let `f : M → N` be a map between Riemannian manifolds whose differential preserves inner products,
-`⟪v, w⟫ = ⟪df v, df w⟫`, and let `∇^N` be a metric-compatible torsion-free covariant derivative on
-`TN` (the Levi-Civita connection of `N`). For vector fields `X` and `Y` on `M`, `∇^N_X (df Y)`
-denotes the covariant derivative along `f` of the tangent field `df Y : y ↦ df_y (Y y)`
-(`CovariantDerivative.alongMap`). The **induced tangential connection** is Levi-Civita: for the
-Levi-Civita connection `∇^M` of `M`,
+Let $`f : M \to N` be a map between Riemannian manifolds whose differential preserves inner
+products, $`\langle v, w\rangle = \langle \operatorname{df}(v), \operatorname{df}(w)\rangle`, and
+let $`\nabla^N` be a metric-compatible torsion-free covariant derivative on $`TN` (the Levi-Civita
+connection of $`N`). For vector fields $`X` and $`Y` on $`M`, $`\nabla^N_X(\operatorname{df}(Y))`
+denotes the covariant derivative along $`f` of the tangent field
+$`\operatorname{df}(Y) : y \mapsto \operatorname{df}_y(Y(y))`
+({name}`CovariantDerivative.alongMap`). The *induced tangential connection* is Levi-Civita: for the
+Levi-Civita connection $`\nabla^M` of $`M`,
 
-`⟪∇^M_X Y, w⟫ = ⟪∇^N_X (df Y), df w⟫` for every tangent vector `w`
-(`CovariantDerivative.IsLeviCivitaConnection.inner_apply_eq_inner_alongMap`).
+$`\langle \nabla^M_X Y, w\rangle = \langle \nabla^N_X(\operatorname{df}(Y)), \operatorname{df}(w)\rangle`
+for every tangent vector $`w`
+({forward}`CovariantDerivative.IsLeviCivitaConnection.inner_apply_eq_inner_alongMap`).
 
-Equivalently `df (∇^M_X Y)` is the tangential part of `∇^N_X (df Y)`
-(`TauCeti.mfderiv_covariantDerivative_eq_starProjection_alongMap`), and the **Gauss formula**
-`∇^N_X (df Y) = df (∇^M_X Y) + B(X, Y)` holds with the second fundamental form `B`
-(`TauCeti.alongMap_mfderiv_eq_mfderiv_add_immersionSecondFundamentalForm`).
+Equivalently $`\operatorname{df}(\nabla^M_X Y)` is the tangential part of
+$`\nabla^N_X(\operatorname{df}(Y))`
+({forward}`TauCeti.mfderiv_covariantDerivative_eq_starProjection_alongMap`), and the *Gauss formula*
+$`\nabla^N_X(\operatorname{df}(Y)) = \operatorname{df}(\nabla^M_X Y) + B(X, Y)` holds with the
+second fundamental form $`B`
+({forward}`TauCeti.alongMap_mfderiv_eq_mfderiv_add_immersionSecondFundamentalForm`).
 
-The proof evaluates the Koszul formula of `∇^M`. The derivative of `⟪Y, Z⟫ = ⟪df Y, df Z⟫` is
-computed by metric compatibility along `f`
-(`CovariantDerivative.IsMetricCompatible.mvfderiv_inner_alongMap`), and
-`df [X, Y] = ∇^N_X (df Y) - ∇^N_Y (df X)` by the pulled-back torsion identity
-(`CovariantDerivative.alongMap_mfderiv_sub_alongMap_mfderiv`). For a flat ambient inner product
-space this is `CovariantDerivative.IsLeviCivitaConnection.inner_apply_eq_inner_mvfderiv`.
+The proof evaluates the Koszul formula of $`\nabla^M`. The derivative of
+$`\langle Y, Z\rangle = \langle \operatorname{df}(Y), \operatorname{df}(Z)\rangle` is computed by
+metric compatibility along $`f`
+({name}`CovariantDerivative.IsMetricCompatible.mvfderiv_inner_alongMap`), and
+$`\operatorname{df}([X, Y]) = \nabla^N_X(\operatorname{df}(Y)) - \nabla^N_Y(\operatorname{df}(X))`
+by the pulled-back torsion identity
+({name}`CovariantDerivative.alongMap_mfderiv_sub_alongMap_mfderiv`). For a flat ambient inner
+product space this is
+{name (scope := "TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.LeviCivita.Immersion")}`CovariantDerivative.IsLeviCivitaConnection.inner_apply_eq_inner_mvfderiv`.
 
 ## References
 
-* J. M. Lee, *Introduction to Riemannian Manifolds*, 2nd ed., Springer GTM 176 (2018),
+* J. M. Lee, _Introduction to Riemannian Manifolds_, 2nd ed., Springer GTM 176 (2018),
   Chapters 7–8 (curvature and submanifolds), the convention reference of the
   RiemannianGeometry roadmap.
 -/
@@ -65,10 +76,12 @@ variable
   [IsContMDiffRiemannianBundle J 1 F (fun y : N ↦ TangentSpace J y)]
   {cov : CovariantDerivative J F (fun y : N ↦ TangentSpace J y)} {f : M → N} {x : M}
 
-/-- **The induced tangential connection is Levi-Civita.** Let `f : M → N` be `C²` at `x` with
-differential preserving inner products near `x`, and let `∇^N` be metric compatible and torsion
-free. Then the Levi-Civita connection `∇^M` of `M` satisfies `⟪∇^M_X Y, w⟫ = ⟪∇^N_X (df Y), df w⟫`
-at `x`: `df (∇^M_X Y)` is the tangential part of the covariant derivative of `df Y` along `f`. -/
+/-- *The induced tangential connection is Levi-Civita.* Let $`f : M \to N` be $`C^2` at {lean}`x`
+with differential preserving inner products near {lean}`x`, and let $`\nabla^N` be metric compatible
+and torsion free. Then the Levi-Civita connection $`\nabla^M` of {lean}`M` satisfies
+$`\langle \nabla^M_X Y, w\rangle = \langle \nabla^N_X(\operatorname{df}(Y)), \operatorname{df}(w)\rangle`
+at {lean}`x`: $`\operatorname{df}(\nabla^M_X Y)` is the tangential part of the covariant derivative
+of $`\operatorname{df}(Y)` along {lean}`f`. -/
 theorem IsLeviCivitaConnection.inner_apply_eq_inner_alongMap (h : covM.IsLeviCivitaConnection)
     (hcov : CovariantDerivative.IsMetricCompatible (I := J) (V := fun y : N ↦ TangentSpace J y) cov)
     (ht : cov.IsTorsionFree) (hf : ContMDiffAt I J 2 f x)
@@ -128,9 +141,10 @@ variable
   [IsContMDiffRiemannianBundle J 1 F (fun y : N ↦ TangentSpace J y)]
   {cov : CovariantDerivative J F (fun y : N ↦ TangentSpace J y)} {f : M → N} {x : M}
 
-/-- **The tangential part of the ambient derivative.** For an isometric immersion `f`, `C²` at `x`,
-and a metric-compatible torsion-free `∇^N`, the image `df (∇^M_X Y)` of the Levi-Civita derivative
-of `M` is the orthogonal projection of `∇^N_X (df Y)` onto the range of `df_x`. -/
+/-- *The tangential part of the ambient derivative.* For an isometric immersion {lean}`f`, $`C^2` at
+{lean}`x`, and a metric-compatible torsion-free $`\nabla^N`, the image
+$`\operatorname{df}(\nabla^M_X Y)` of the Levi-Civita derivative of {lean}`M` is the orthogonal
+projection of $`\nabla^N_X(\operatorname{df}(Y))` onto the range of $`df_x`. -/
 theorem mfderiv_covariantDerivative_eq_starProjection_alongMap
     (h : covM.IsLeviCivitaConnection)
     (hcov : CovariantDerivative.IsMetricCompatible (I := J) (V := fun y : N ↦ TangentSpace J y) cov)
@@ -147,10 +161,11 @@ theorem mfderiv_covariantDerivative_eq_starProjection_alongMap
   rw [inner_sub_left, ContinuousLinearMap.coe_coe, ← hg.self_of_nhds,
     h.inner_apply_eq_inner_alongMap hcov ht hf hg hX hY w, sub_self]
 
-/-- **The Gauss formula.** For an isometric immersion `f`, `C²` at `x`, and a metric-compatible
-torsion-free `∇^N`, the covariant derivative of `df Y` along `f` splits into the image of the
-Levi-Civita derivative of `M` and the second fundamental form:
-`∇^N_X (df Y) = df (∇^M_X Y) + B(X, Y)`. -/
+/-- *The Gauss formula.* For an isometric immersion {lean}`f`, $`C^2` at {lean}`x`, and a
+metric-compatible torsion-free $`\nabla^N`, the covariant derivative of $`\operatorname{df}(Y)`
+along {lean}`f` splits into the image of the Levi-Civita derivative of {lean}`M` and the second
+fundamental form: $`\nabla^N_X(\operatorname{df}(Y)) = \operatorname{df}(\nabla^M_X Y) + B(X, Y)`.
+-/
 theorem alongMap_mfderiv_eq_mfderiv_add_immersionSecondFundamentalForm
     (h : covM.IsLeviCivitaConnection)
     (hcov : CovariantDerivative.IsMetricCompatible (I := J) (V := fun y : N ↦ TangentSpace J y) cov)

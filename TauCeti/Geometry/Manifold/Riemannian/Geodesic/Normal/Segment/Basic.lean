@@ -12,84 +12,90 @@ import TauCeti.Geometry.Manifold.Riemannian.Basic
 import TauCeti.Geometry.Manifold.Riemannian.Geodesic.Exponential.VariableBase
 import TauCeti.Geometry.Manifold.VectorBundle.Scalar
 import TauCeti.Topology.VectorBundle.Riemannian.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Short geodesic segments depend smoothly on both endpoints
 
-Let `W` be a set of points of a Riemannian manifold `M` and `r > 0` a radius such that the
-tangent ball of radius `r` at every point of `W` is a normal domain, as for the uniformly normal
-neighbourhoods of `TauCeti.Manifold.exists_mem_nhds_forall_isNormalDomain_ball` or near a compact
-set by `IsCompact.exists_pos_exists_isOpen_superset_forall_isNormalDomain_ball`. For `x ∈ W` and
-`y` in the normal neighbourhood `exp_x '' B(0, r)`, the Riemannian logarithm `log_x y` is the
-initial velocity of the radial geodesic segment `t ↦ exp_x (t • log_x y)`, `t ∈ [0, 1]`, from `x`
-to `y`.
+Let $`W` be a set of points of a Riemannian manifold $`M` and $`r > 0` a radius such that the
+tangent ball of radius $`r` at every point of $`W` is a normal domain, as for the uniformly normal
+neighbourhoods of {name}`TauCeti.Manifold.exists_mem_nhds_forall_isNormalDomain_ball` or near a
+compact set by {name}`IsCompact.exists_pos_exists_isOpen_superset_forall_isNormalDomain_ball`. For
+$`x \in W` and $`y` in the normal neighbourhood $`\exp_x '' B(0, r)`, the Riemannian logarithm
+$`\log_x y` is the initial velocity of the radial geodesic segment
+$`t \mapsto \exp_x(t \cdot \log_x y)`, $`t \in [0, 1]`, from $`x` to $`y`.
 
-The logarithm depends smoothly on **both** endpoints within the set of all such pairs
-(`TauCeti.Manifold.normalDomainPairs`). The radial geodesic segment
-`(x, y, t) ↦ exp_x (t • log_x y)` is jointly smooth within that set of pairs and `t ∈ [0, 1]`.
-At pairs over an open `W`, the segment is smooth at any time for which `t • log_x y` lies in the
-domain of `exp_x` (`TauCeti.Manifold.contMDiffAt_riemannianExp_smul_riemannianLog`).
-The smoothness of `log_x` in `y` alone, for a fixed `x`, is
-`TauCeti.Manifold.IsNormalDomain.contMDiffOn_riemannianLog`.
+The logarithm depends smoothly on *both* endpoints within the set of all such pairs
+({forward}`TauCeti.Manifold.normalDomainPairs`). The radial geodesic segment
+$`(x, y, t) \mapsto \exp_x(t \cdot \log_x y)` is jointly smooth within that set of pairs and
+$`t \in [0, 1]`. At pairs over an open $`W`, the segment is smooth at any time for which
+$`t \cdot \log_x y` lies in the domain of $`\exp_x`
+({forward}`TauCeti.Manifold.contMDiffAt_riemannianExp_smul_riemannianLog`). The smoothness of
+$`\log_x` in $`y` alone, for a fixed $`x`, is
+{name}`TauCeti.Manifold.IsNormalDomain.contMDiffOn_riemannianLog`.
 
-At `(x, log_x y)` the map `F(x, v) = (x, exp_x v)` is a local diffeomorphism
-(`TauCeti.Manifold.isLocalDiffeomorphAt_prodMk_proj_riemannianExp`). Its smooth local inverse
-takes values of norm less than `r` near `(x, y)`. For nearby pairs in `normalDomainPairs I M r`,
-injectivity of the exponential map on each tangent ball identifies this inverse with
-`(x, y) ↦ (x, log_x y)`.
+At $`(x, \log_x y)` the map $`F(x, v) = (x, \exp_x v)` is a local diffeomorphism
+({name}`TauCeti.Manifold.isLocalDiffeomorphAt_prodMk_proj_riemannianExp`). Its smooth local inverse
+takes values of norm less than $`r` near $`(x, y)`. For nearby pairs in
+{forward}`TauCeti.Manifold.normalDomainPairs` for $`I`, $`M` and $`r`, injectivity of the
+exponential map on each tangent ball identifies this inverse with $`(x, y) \mapsto (x, \log_x y)`.
 
-When the distance is the Riemannian one, the normal neighbourhood `exp_x '' B(0, r)` is the
-metric ball of radius `r` about `x` (`TauCeti.Manifold.IsNormalDomain.image_riemannianExp_ball`),
-so the segments are smooth on the pairs at distance less than `r`. One radius serves for all
-points of a compact set (`IsCompact.exists_pos_contMDiffAt_riemannianExp_smul_riemannianLog`),
-and so for all points of a compact manifold
-(`TauCeti.Manifold.exists_pos_contMDiffAt_riemannianExp_smul_riemannianLog`): pairs of points at
-distance less than `r` are joined by short geodesic segments depending smoothly on the pair.
+When the distance is the Riemannian one, the normal neighbourhood $`\exp_x '' B(0, r)` is the metric
+ball of radius $`r` about $`x` ({name}`TauCeti.Manifold.IsNormalDomain.image_riemannianExp_ball`),
+so the segments are smooth on the pairs at distance less than $`r`. One radius serves for all points
+of a compact set ({forward}`IsCompact.exists_pos_contMDiffAt_riemannianExp_smul_riemannianLog`), and
+so for all points of a compact manifold
+({forward}`TauCeti.Manifold.exists_pos_contMDiffAt_riemannianExp_smul_riemannianLog`): pairs of
+points at distance less than $`r` are joined by short geodesic segments depending smoothly on the
+pair.
 
-These segments are the minimizing ones. The segment from `x` to `y` has length `dist x y`
-(`TauCeti.Manifold.IsNormalDomain.pathELength_riemannianExp_smul_eq_edist_of_mem_ball`), and a
-piecewise `C¹` curve from `x` to `y` of the same length, parametrized proportionally to arc length
-and staying in the normal neighbourhood, is this segment up to an affine change of time
-(`TauCeti.Manifold.IsNormalDomain.eqOn_riemannianExp_smul_of_pathELength_eq_of_piecewise`). Such
-smoothly varying segments interpolate broken geodesics through finitely many nearby points.
+These segments are the minimizing ones. The segment from $`x` to $`y` has length
+$`\operatorname{dist}(x, y)`
+({name}`TauCeti.Manifold.IsNormalDomain.pathELength_riemannianExp_smul_eq_edist_of_mem_ball`), and a
+piecewise $`C^1` curve from $`x` to $`y` of the same length, parametrized proportionally to arc
+length and staying in the normal neighbourhood, is this segment up to an affine change of time
+({name (scope := "TauCeti.Geometry.Manifold.Riemannian.Geodesic.Gauss.Uniqueness")}`TauCeti.Manifold.IsNormalDomain.eqOn_riemannianExp_smul_of_pathELength_eq_of_piecewise`).
+Such smoothly varying segments interpolate broken geodesics through finitely many nearby points.
 
 ## Main results
 
-* `TauCeti.Manifold.exists_contMDiffAt_eventuallyEq_riemannianLog`: near each normal pair the
-  logarithm agrees on nearby normal pairs with a smooth local inverse.
-* `TauCeti.Manifold.contMDiffOn_totalSpaceMk_riemannianLog_normalDomainPairs`,
-  `TauCeti.Manifold.contMDiffOn_totalSpaceMk_riemannianLog`: the logarithm is jointly smooth
-  on all normal pairs of radius `r` and on their restriction to any set of normal centres.
-* `TauCeti.Manifold.contMDiffAt_riemannianExp_smul_riemannianLog`,
-  `TauCeti.Manifold.contMDiffOn_riemannianExp_smul_riemannianLog_normalDomainPairs`,
-  `TauCeti.Manifold.contMDiffOn_riemannianExp_smul_riemannianLog`, and
-  `TauCeti.Manifold.IsUniformlyNormal.contMDiffOn_riemannianExp_smul_riemannianLog`: the short
-  geodesic segments are jointly smooth in both endpoints and time.
-* `TauCeti.Manifold.contMDiffOn_riemannianExp_smul_riemannianLog_of_forall_isNormalDomain`: when
-  every tangent ball of radius `r` is a normal domain, the segments are smooth on the pairs at
-  distance less than `r`.
-* `TauCeti.Manifold.contMDiffOn_norm_riemannianLog_sq`,
-  `TauCeti.Manifold.contMDiffOn_toReal_edist_sq`,
-  `TauCeti.Manifold.contMDiffAt_toReal_edist_sq`, `TauCeti.Manifold.contMDiffAt_dist_sq`: the
-  squared norm of the logarithm and the squared Riemannian distance are jointly smooth in both
-  endpoints.
-* `TauCeti.Manifold.contMDiffAt_dist_sq_apply`: hence the squared distance between two
+* {forward}`TauCeti.Manifold.exists_contMDiffAt_eventuallyEq_riemannianLog`: near each normal pair
+  the logarithm agrees on nearby normal pairs with a smooth local inverse.
+* {forward}`TauCeti.Manifold.contMDiffOn_totalSpaceMk_riemannianLog_normalDomainPairs`,
+  {forward}`TauCeti.Manifold.contMDiffOn_totalSpaceMk_riemannianLog`: the logarithm is jointly
+  smooth on all normal pairs of radius $`r` and on their restriction to any set of normal centres.
+* {forward}`TauCeti.Manifold.contMDiffAt_riemannianExp_smul_riemannianLog`,
+  {forward}`TauCeti.Manifold.contMDiffOn_riemannianExp_smul_riemannianLog_normalDomainPairs`,
+  {forward}`TauCeti.Manifold.contMDiffOn_riemannianExp_smul_riemannianLog`, and
+  {forward}`TauCeti.Manifold.IsUniformlyNormal.contMDiffOn_riemannianExp_smul_riemannianLog`: the
+  short geodesic segments are jointly smooth in both endpoints and time.
+* {forward}`TauCeti.Manifold.contMDiffOn_riemannianExp_smul_riemannianLog_of_forall_isNormalDomain`:
+  when every tangent ball of radius $`r` is a normal domain, the segments are smooth on the pairs at
+  distance less than $`r`.
+* {forward}`TauCeti.Manifold.contMDiffOn_norm_riemannianLog_sq`,
+  {forward}`TauCeti.Manifold.contMDiffOn_toReal_edist_sq`,
+  {forward}`TauCeti.Manifold.contMDiffAt_toReal_edist_sq`,
+  {forward}`TauCeti.Manifold.contMDiffAt_dist_sq`: the squared norm of the logarithm and the squared
+  Riemannian distance are jointly smooth in both endpoints.
+* {forward}`TauCeti.Manifold.contMDiffAt_dist_sq_apply`: hence the squared distance between two
   coordinates of a finite tuple of points is smooth on the product manifold.
-* `TauCeti.Manifold.contMDiffAt_toReal_edist`: away from the diagonal, so is the Riemannian
+* {forward}`TauCeti.Manifold.contMDiffAt_toReal_edist`: away from the diagonal, so is the Riemannian
   distance itself.
-* `IsCompact.exists_pos_contMDiffAt_riemannianExp_smul_riemannianLog`,
-  `TauCeti.Manifold.exists_pos_contMDiffAt_riemannianExp_smul_riemannianLog`: a single radius
-  gives smooth segments from each point of a compact set, or between any two points of a compact
-  Riemannian manifold, to every point closer than it.
+* {forward}`IsCompact.exists_pos_contMDiffAt_riemannianExp_smul_riemannianLog`,
+  {forward}`TauCeti.Manifold.exists_pos_contMDiffAt_riemannianExp_smul_riemannianLog`: a single
+  radius gives smooth segments from each point of a compact set, or between any two points of a
+  compact Riemannian manifold, to every point closer than it.
 
 ## References
 
-* J. Milnor, *Morse Theory*, Annals of Mathematics Studies 51, Princeton, 1963, §10,
+* J. Milnor, _Morse Theory_, Annals of Mathematics Studies 51, Princeton, 1963, §10,
   Theorem 10.3 (short geodesics depend differentiably on their two endpoints), whose proof applies
   the inverse function theorem to the same map.
-* M. P. do Carmo, *Riemannian Geometry*, Birkhäuser, 1992, Ch. 3, §3, Theorem 3.7 (totally normal
+* M. P. do Carmo, _Riemannian Geometry_, Birkhäuser, 1992, Ch. 3, §3, Theorem 3.7 (totally normal
   neighbourhoods).
-* J. M. Lee, *Introduction to Riemannian Manifolds*, 2nd ed., Springer GTM 176, 2018, Ch. 6
+* J. M. Lee, _Introduction to Riemannian Manifolds_, 2nd ed., Springer GTM 176, 2018, Ch. 6
   (uniformly normal neighbourhoods).
 -/
 
@@ -113,8 +119,8 @@ variable
   {W : Set M} {r : ℝ}
 
 variable (I M) in
-/-- Pairs `(x, y)` for which the tangent ball of radius `r` at `x` is a normal domain and
-`y` belongs to its image under the exponential map. -/
+/-- Pairs $`(x, y)` for which the tangent ball of radius {lean}`r` at $`x` is a normal domain and
+$`y` belongs to its image under the exponential map. -/
 def normalDomainPairs (r : ℝ) : Set (M × M) :=
   {y | IsNormalDomain I M y.1 (Metric.ball 0 r) ∧
     y.2 ∈ riemannianExp I M y.1 '' Metric.ball 0 r}
@@ -124,7 +130,7 @@ omit [I.Boundaryless] [T2Space M] in
     y ∈ normalDomainPairs I M r ↔ IsNormalDomain I M y.1 (Metric.ball 0 r) ∧
       y.2 ∈ riemannianExp I M y.1 '' Metric.ball 0 r := Iff.rfl
 
-/-- Near a normal pair `(q, p)` the logarithm agrees with a smooth local map on all nearby
+/-- Near a normal pair $`(q, p)` the logarithm agrees with a smooth local map on all nearby
 normal pairs of the same radius. -/
 theorem exists_contMDiffAt_eventuallyEq_riemannianLog {q p : M}
     (hq : IsNormalDomain I M q (Metric.ball 0 r))
@@ -161,7 +167,7 @@ theorem exists_contMDiffAt_eventuallyEq_riemannianLog {q p : M}
     ⟨hproj ▸ hy.1, hynorm⟩ ⟨hy.1, mem_ball_zero_iff.1 (riemannianLog_mem hy.2)⟩
     (hyF.trans hFy.symm)
 
-/-- The logarithm is jointly smooth within the set of all normal pairs of radius `r`. -/
+/-- The logarithm is jointly smooth within the set of all normal pairs of radius {lean}`r`. -/
 theorem contMDiffOn_totalSpaceMk_riemannianLog_normalDomainPairs :
     ContMDiffOn (I.prod I) I.tangent ∞
       (fun y : M × M ↦ (⟨y.1, riemannianLog I M y.1 (Metric.ball 0 r) y.2⟩ : TangentBundle I M))
@@ -170,9 +176,9 @@ theorem contMDiffOn_totalSpaceMk_riemannianLog_normalDomainPairs :
   obtain ⟨L, hL, hLlog⟩ := exists_contMDiffAt_eventuallyEq_riemannianLog hy.1 hy.2
   exact hL.contMDiffWithinAt.congr_of_eventuallyEq_of_mem hLlog.symm hy
 
-/-- **The Riemannian logarithm is smooth in both points.** For a set `W` of points at which
-the tangent ball of radius `r` is a normal domain, the map `(x, y) ↦ (x, log_x y)` to the tangent
-bundle is smooth on the pairs with `x ∈ W` and `y ∈ exp_x '' B(0, r)`. -/
+/-- *The Riemannian logarithm is smooth in both points.* For a set {lean}`W` of points at which the
+tangent ball of radius {lean}`r` is a normal domain, the map $`(x, y) \mapsto (x, \log_x y)` to the
+tangent bundle is smooth on the pairs with $`x \in W` and $`y \in \exp_x '' B(0, r)`. -/
 theorem contMDiffOn_totalSpaceMk_riemannianLog
     (hW : ∀ q ∈ W, IsNormalDomain I M q (Metric.ball 0 r)) :
     ContMDiffOn (I.prod I) I.tangent ∞
@@ -180,10 +186,10 @@ theorem contMDiffOn_totalSpaceMk_riemannianLog
       {x : M × M | x.1 ∈ W ∧ x.2 ∈ riemannianExp I M x.1 '' Metric.ball 0 r} :=
   contMDiffOn_totalSpaceMk_riemannianLog_normalDomainPairs.mono fun _ hy ↦ ⟨hW _ hy.1, hy.2⟩
 
-/-- **Geodesics from `x` towards `y` are smooth in both endpoints and time.** For an open set `W`
-of points at which the tangent ball of radius `r` is a normal domain, the map
-`(x, y, t) ↦ exp_x (t • log_x y)` is smooth at every `(x, y, t)` with `x ∈ W`,
-`y ∈ exp_x '' B(0, r)` and `t • log_x y` in the domain of `exp_x`. -/
+/-- *Geodesics from {lean}`x` towards {lean}`y` are smooth in both endpoints and time.* For an open
+set {lean}`W` of points at which the tangent ball of radius {lean}`r` is a normal domain, the map
+$`(x, y, t) \mapsto \exp_x(t \cdot \log_x y)` is smooth at every $`(x, y, t)` with $`x \in W`,
+$`y \in \exp_x '' B(0, r)` and $`t \cdot \log_x y` in the domain of $`\exp_x`. -/
 theorem contMDiffAt_riemannianExp_smul_riemannianLog (hWo : IsOpen W)
     (hW : ∀ q ∈ W, IsNormalDomain I M q (Metric.ball 0 r)) {x y : M} {t : ℝ} (hx : x ∈ W)
     (hy : y ∈ riemannianExp I M x '' Metric.ball 0 r)
@@ -207,8 +213,8 @@ theorem contMDiffAt_riemannianExp_smul_riemannianLog (hWo : IsOpen W)
   exact (contMDiffOn_riemannianExp_tangentBundle.contMDiffAt
     (isOpen_setOfPred_mem_expDomain.mem_nhds hz)).comp ((x, y), t) hG
 
-/-- The radial geodesic segment is jointly smooth on all normal pairs of radius `r` and times
-in `[0, 1]`. -/
+/-- The radial geodesic segment is jointly smooth on all normal pairs of radius {lean}`r` and times
+in $`[0, 1]`. -/
 theorem contMDiffOn_riemannianExp_smul_riemannianLog_normalDomainPairs :
     ContMDiffOn ((I.prod I).prod 𝓘(ℝ)) I ∞
       (fun x : (M × M) × ℝ ↦
@@ -225,10 +231,10 @@ theorem contMDiffOn_riemannianExp_smul_riemannianLog_normalDomainPairs :
   rintro ⟨⟨x, y⟩, t⟩ ⟨⟨hx, hy⟩, ht⟩
   exact hx.subset_expDomain (hx.smul_mem (riemannianLog_mem hy) ht.1 ht.2)
 
-/-- **Short geodesic segments are smooth in both endpoints.** For a set `W` of points at
-which the tangent ball of radius `r` is a normal domain, the radial geodesic segment
-`t ↦ exp_x (t • log_x y)`, `t ∈ [0, 1]`, from `x` to `y` depends smoothly on `(x, y, t)` for
-`x ∈ W` and `y ∈ exp_x '' B(0, r)`. -/
+/-- *Short geodesic segments are smooth in both endpoints.* For a set {lean}`W` of points at which
+the tangent ball of radius {lean}`r` is a normal domain, the radial geodesic segment
+$`t \mapsto \exp_x(t \cdot \log_x y)`, $`t \in [0, 1]`, from {lean}`x` to $`y` depends smoothly on
+$`(x, y, t)` for $`x \in W` and $`y \in \exp_x '' B(0, r)`. -/
 theorem contMDiffOn_riemannianExp_smul_riemannianLog
     (hW : ∀ q ∈ W, IsNormalDomain I M q (Metric.ball 0 r)) :
     ContMDiffOn ((I.prod I).prod 𝓘(ℝ)) I ∞
@@ -239,7 +245,7 @@ theorem contMDiffOn_riemannianExp_smul_riemannianLog
   contMDiffOn_riemannianExp_smul_riemannianLog_normalDomainPairs.mono
     fun _ ⟨⟨hx, hy⟩, ht⟩ ↦ ⟨⟨hW _ hx, hy⟩, ht⟩
 
-/-- **The squared norm of the Riemannian logarithm is jointly smooth in both points.** -/
+/-- *The squared norm of the Riemannian logarithm is jointly smooth in both points.* -/
 theorem contMDiffOn_norm_riemannianLog_sq
     (hW : ∀ q ∈ W, IsNormalDomain I M q (Metric.ball 0 r)) :
     ContMDiffOn (I.prod I) 𝓘(ℝ) ∞
@@ -254,8 +260,9 @@ theorem contMDiffOn_norm_riemannianLog_sq
       (b := Prod.fst) hL hL
   simpa only [real_inner_self_eq_norm_sq] using hinner
 
-/-- On a uniformly normal set `W`, the radial geodesic segment map
-`(x, y, t) ↦ exp_x (t • log_x y)` using `hW.normalRadius` is smooth on `(W ×ˢ W) ×ˢ Icc 0 1`. -/
+/-- On a uniformly normal set {lean}`W`, the radial geodesic segment map
+$`(x, y, t) \mapsto \exp_x(t \cdot \log_x y)` using {lean}`hW.normalRadius` is smooth on
+{lean}`(W ×ˢ W) ×ˢ Icc 0 1`. -/
 theorem IsUniformlyNormal.contMDiffOn_riemannianExp_smul_riemannianLog
     (hW : IsUniformlyNormal I W) :
     ContMDiffOn ((I.prod I).prod 𝓘(ℝ)) I ∞
@@ -277,9 +284,9 @@ variable
   [IsContMDiffRiemannianBundle I ∞ E (fun x : M ↦ TangentSpace I x)]
   [IsRiemannianManifold I M] {W : Set M} {r : ℝ}
 
-/-- The pairs `(x, y)` with `x ∈ W` and `y` in the normal neighbourhood `exp_x '' B(0, r)` are the
-pairs with `x ∈ W` at distance less than `r`, when the tangent ball of radius `r` at every point
-of `W` is a normal domain. -/
+/-- The pairs $`(x, y)` with $`x \in W` and $`y` in the normal neighbourhood $`\exp_x '' B(0, r)`
+are the pairs with $`x \in W` at distance less than {lean}`r`, when the tangent ball of radius
+{lean}`r` at every point of {lean}`W` is a normal domain. -/
 theorem setOf_mem_riemannianExp_image_ball_eq
     (hW : ∀ q ∈ W, IsNormalDomain I M q (Metric.ball 0 r)) :
     {x : M × M | x.1 ∈ W ∧ x.2 ∈ riemannianExp I M x.1 '' Metric.ball 0 r} =
@@ -288,10 +295,10 @@ theorem setOf_mem_riemannianExp_image_ball_eq
   refine and_congr_right fun hx ↦ ?_
   rw [(hW x hx).image_riemannianExp_ball subset_rfl, Metric.mem_eball']
 
-/-- **Short geodesic segments between points at distance less than `r`.** If the tangent ball of
-radius `r` at every point is a normal domain, the radial geodesic segment
-`t ↦ exp_x (t • log_x y)`, `t ∈ [0, 1]`, from `x` to `y` is smooth in `(x, y, t)` on the pairs of
-points at distance less than `r`. -/
+/-- *Short geodesic segments between points at distance less than {lean}`r`.* If the tangent ball of
+radius {lean}`r` at every point is a normal domain, the radial geodesic segment
+$`t \mapsto \exp_x(t \cdot \log_x y)`, $`t \in [0, 1]`, from {lean}`x` to $`y` is smooth in
+$`(x, y, t)` on the pairs of points at distance less than {lean}`r`. -/
 theorem contMDiffOn_riemannianExp_smul_riemannianLog_of_forall_isNormalDomain
     (hW : ∀ q : M, IsNormalDomain I M q (Metric.ball 0 r)) :
     ContMDiffOn ((I.prod I).prod 𝓘(ℝ)) I ∞
@@ -302,9 +309,10 @@ theorem contMDiffOn_riemannianExp_smul_riemannianLog_of_forall_isNormalDomain
   rw [setOf_mem_riemannianExp_image_ball_eq fun q _ ↦ hW q] at h
   simpa only [mem_univ, true_and] using h
 
-/-- **The squared Riemannian distance is jointly smooth in both endpoints.** For a set `W` of
-points at which the tangent ball of radius `r` is a normal domain, `(x, y) ↦ (edist x y).toReal ^ 2`
-is smooth on `{x : M × M | x.1 ∈ W ∧ edist x.1 x.2 < ENNReal.ofReal r}`. -/
+/-- *The squared Riemannian distance is jointly smooth in both endpoints.* For a set {lean}`W` of
+points at which the tangent ball of radius {lean}`r` is a normal domain,
+{lean}`fun ((x, y) : M × M) ↦ (edist x y).toReal ^ 2` is smooth on
+{lean}`{x : M × M | x.1 ∈ W ∧ edist x.1 x.2 < ENNReal.ofReal r}`. -/
 theorem contMDiffOn_toReal_edist_sq
     (hW : ∀ q ∈ W, IsNormalDomain I M q (Metric.ball 0 r)) :
     ContMDiffOn (I.prod I) 𝓘(ℝ) ∞
@@ -317,8 +325,9 @@ theorem contMDiffOn_toReal_edist_sq
   rw [(hW x hx).toReal_edist_eq_norm_riemannianLog_of_mem_eball subset_rfl
     (Metric.mem_eball'.2 hxy)]
 
-/-- At every pair `(x, y)` with `x` in an open uniformly normal set `W` of radius `r` and
-`edist x y < ENNReal.ofReal r`, the squared distance `z ↦ (edist z.1 z.2).toReal ^ 2` is smooth. -/
+/-- At every pair $`(x, y)` with {lean}`x` in an open uniformly normal set {lean}`W` of radius
+{lean}`r` and {lean}`edist x y < ENNReal.ofReal r`, the squared distance
+{lean}`fun z : M × M ↦ (edist z.1 z.2).toReal ^ 2` is smooth. -/
 theorem contMDiffAt_toReal_edist_sq (hWo : IsOpen W)
     (hW : ∀ q ∈ W, IsNormalDomain I M q (Metric.ball 0 r)) {x y : M} (hx : x ∈ W)
     (hxy : edist x y < ENNReal.ofReal r) :
@@ -328,9 +337,10 @@ theorem contMDiffAt_toReal_edist_sq (hWo : IsOpen W)
   rw [setOf_mem_riemannianExp_image_ball_eq hW] at hP
   exact (contMDiffOn_toReal_edist_sq hW).contMDiffAt (hP.mem_nhds ⟨hx, hxy⟩)
 
-/-- **The Riemannian distance is jointly smooth away from the diagonal.** At every pair `(x, y)` of
-distinct points with `x` in an open uniformly normal set `W` of radius `r` and
-`edist x y < ENNReal.ofReal r`, the distance `z ↦ (edist z.1 z.2).toReal` is smooth. -/
+/-- *The Riemannian distance is jointly smooth away from the diagonal.* At every pair $`(x, y)` of
+distinct points with {lean}`x` in an open uniformly normal set {lean}`W` of radius {lean}`r` and
+{lean}`edist x y < ENNReal.ofReal r`, the distance {lean}`fun z : M × M ↦ (edist z.1 z.2).toReal` is
+smooth. -/
 theorem contMDiffAt_toReal_edist (hWo : IsOpen W)
     (hW : ∀ q ∈ W, IsNormalDomain I M q (Metric.ball 0 r)) {x y : M} (hx : x ∈ W)
     (hxy : edist x y < ENNReal.ofReal r) (hne : x ≠ y) :
@@ -343,11 +353,11 @@ theorem contMDiffAt_toReal_edist (hWo : IsOpen W)
       Filter.Eventually.of_forall fun z ↦ ?_
   simp [Real.sqrt_sq ENNReal.toReal_nonneg]
 
-/-- **Short geodesic segments near a compact set.** For a compact set `K` of points of a
-Riemannian manifold there is a radius `r > 0` such that the tangent ball of radius `r` at every
-point of `K` is a normal domain, and the radial geodesic segment `t ↦ exp_x (t • log_x y)`,
-`t ∈ [0, 1]`, from `x` to `y` is smooth in `(x, y, t)` at every `x ∈ K`, every `y` at distance
-less than `r` from `x` and every `t ∈ [0, 1]`. -/
+/-- *Short geodesic segments near a compact set.* For a compact set {lean}`K` of points of a
+Riemannian manifold there is a radius $`r > 0` such that the tangent ball of radius $`r` at every
+point of {lean}`K` is a normal domain, and the radial geodesic segment
+$`t \mapsto \exp_x(t \cdot \log_x y)`, $`t \in [0, 1]`, from $`x` to $`y` is smooth in $`(x, y, t)`
+at every $`x \in K`, every $`y` at distance less than $`r` from $`x` and every $`t \in [0, 1]`. -/
 theorem _root_.IsCompact.exists_pos_contMDiffAt_riemannianExp_smul_riemannianLog {K : Set M}
     (hK : IsCompact K) :
     ∃ r : ℝ, 0 < r ∧ (∀ q ∈ K, IsNormalDomain I M q (Metric.ball 0 r)) ∧
@@ -365,10 +375,11 @@ theorem _root_.IsCompact.exists_pos_contMDiffAt_riemannianExp_smul_riemannianLog
   exact contMDiffAt_riemannianExp_smul_riemannianLog hUo hW hy.1 hy.2 ((hW x hy.1).subset_expDomain
     ((hW x hy.1).smul_mem (riemannianLog_mem hy.2) ht.1 ht.2))
 
-/-- **Short geodesic segments between nearby points.** On a compact Riemannian manifold there is
-a radius `r > 0` such that the tangent ball of radius `r` at every point is a normal domain, and
-the radial geodesic segment `t ↦ exp_x (t • log_x y)`, `t ∈ [0, 1]`, from `x` to `y` is smooth in
-`(x, y, t)` at every pair of points at distance less than `r` and every `t ∈ [0, 1]`. -/
+/-- *Short geodesic segments between nearby points.* On a compact Riemannian manifold there is a
+radius $`r > 0` such that the tangent ball of radius $`r` at every point is a normal domain, and the
+radial geodesic segment $`t \mapsto \exp_x(t \cdot \log_x y)`, $`t \in [0, 1]`, from $`x` to $`y` is
+smooth in $`(x, y, t)` at every pair of points at distance less than $`r` and every $`t \in [0, 1]`.
+-/
 theorem exists_pos_contMDiffAt_riemannianExp_smul_riemannianLog [CompactSpace M] :
     ∃ r : ℝ, 0 < r ∧ (∀ q : M, IsNormalDomain I M q (Metric.ball 0 r)) ∧
       ∀ x y : M, edist x y < ENNReal.ofReal r → ∀ t ∈ Icc (0 : ℝ) 1,
@@ -390,17 +401,17 @@ variable
   [IsContMDiffRiemannianBundle I ∞ E (fun x : M ↦ TangentSpace I x)]
   [IsRiemannianManifold I M] {W : Set M} {r : ℝ}
 
-/-- **The squared Riemannian distance is jointly smooth in both endpoints**, in metric form: at
-every pair `(x, y)` with `x` in an open uniformly normal set `W` of radius `r` and `dist x y < r`,
-the squared distance `z ↦ dist z.1 z.2 ^ 2` is smooth. -/
+/-- *The squared Riemannian distance is jointly smooth in both endpoints*, in metric form: at every
+pair $`(x, y)` with {lean}`x` in an open uniformly normal set {lean}`W` of radius {lean}`r` and
+{lean}`dist x y < r`, the squared distance {lean}`fun z : M × M ↦ dist z.1 z.2 ^ 2` is smooth. -/
 theorem contMDiffAt_dist_sq (hWo : IsOpen W)
     (hW : ∀ q ∈ W, IsNormalDomain I M q (Metric.ball 0 r)) {x y : M} (hx : x ∈ W)
     (hxy : dist x y < r) :
     ContMDiffAt (I.prod I) 𝓘(ℝ) ∞ (fun z : M × M ↦ dist z.1 z.2 ^ 2) (x, y) := by
   simpa only [dist_edist] using contMDiffAt_toReal_edist_sq hWo hW hx (edist_lt_ofReal.2 hxy)
 
-/-- The squared distance between two vertices `q i` and `q j` of a tuple is smooth in the tuple,
-where they are closer than a radius whose tangent balls are normal domains. -/
+/-- The squared distance between two vertices {lean}`q i` and {lean}`q j` of a tuple is smooth in
+the tuple, where they are closer than a radius whose tangent balls are normal domains. -/
 theorem contMDiffAt_dist_sq_apply {ι : Type*} [Fintype ι]
     (hr : ∀ x : M, IsNormalDomain I M x (Metric.ball 0 r)) {q : ι → M} {i j : ι}
     (hq : dist (q i) (q j) < r) :

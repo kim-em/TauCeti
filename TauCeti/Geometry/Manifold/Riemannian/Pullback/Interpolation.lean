@@ -9,6 +9,8 @@ public import TauCeti.Geometry.Manifold.Riemannian.Pullback.Basic
 public import TauCeti.Geometry.Manifold.Riemannian.Section
 import Mathlib.Geometry.Manifold.VectorBundle.ContMDiffSection
 
+set_option doc.verso true
+
 /-!
 # Interpolation with a local pullback metric
 
@@ -43,7 +45,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 variable [FiniteDimensional ℝ E]
 
 /-- Interpolate a background metric with the pullback of a second metric along a map that is
-`C^(n+1)` on an open set containing the topological support of the `C^n` weight. The map has
+$`C^{n+1}` on an open set containing the topological support of the $`C^n` weight. The map has
 injective derivative wherever the weight is one. -/
 def interpolatePullback (ha : ContMDiff I 𝓘(ℝ) n a) (ha₀ : ∀ x, 0 ≤ a x)
     (ha₁ : ∀ x, a x ≤ 1) (hU : IsOpen U) (haU : tsupport a ⊆ U)

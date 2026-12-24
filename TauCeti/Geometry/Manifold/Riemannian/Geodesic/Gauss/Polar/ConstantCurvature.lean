@@ -8,18 +8,21 @@ module
 public import TauCeti.Geometry.Manifold.Riemannian.Geodesic.Gauss.Polar.Jacobian
 public import TauCeti.Geometry.Manifold.Riemannian.Jacobi.Exponential.Metric.Basic
 
+set_option doc.verso true
+
 /-!
 # The polar Jacobian in constant curvature
 
-For a unit radial vector `v` and an angular vector `w ⊥ v`, constant sectional curvature `κ`
-along the radial segment gives `polarJacobian p v w r = |curvatureSine κ r| * ‖w‖`.
-This follows from the constant-curvature norm formula for the exponential differential and
-the scaling law of the model sine. It includes zero and negative radii and conjugate vectors;
-only membership in the exponential domain is required, without completeness or injectivity.
+For a unit radial vector $`v` and an angular vector $`w \bot v`, constant sectional curvature
+$`\kappa` along the radial segment gives
+$`\operatorname{polarJacobian}(p, v, w, r) = |\operatorname{curvatureSine}(\kappa, r)| \cdot \|w\|`.
+This follows from the constant-curvature norm formula for the exponential differential and the
+scaling law of the model sine. It includes zero and negative radii and conjugate vectors; only
+membership in the exponential domain is required, without completeness or injectivity.
 
 ## References
 
-* J. M. Lee, *Introduction to Riemannian Manifolds*, second edition, Chapter 10
+* J. M. Lee, _Introduction to Riemannian Manifolds_, second edition, Chapter 10
   (Jacobi fields in constant curvature).
 -/
 

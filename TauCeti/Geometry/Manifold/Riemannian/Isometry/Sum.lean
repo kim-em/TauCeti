@@ -9,32 +9,36 @@ public import TauCeti.Geometry.Manifold.Riemannian.Isometry.Curvature
 public import TauCeti.Geometry.Manifold.Riemannian.Sum.Basic
 import TauCeti.Geometry.Manifold.MFDeriv.Sum
 import TauCeti.Geometry.Manifold.Riemannian.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Curvature of a disjoint union of Riemannian manifolds
 
-Let `g₁` and `g₂` be smooth Riemannian metrics on manifolds `M` and `M'` modelled on the same
-space, and let `g₁ ⊔ g₂` be the metric on the disjoint union `M ⊕ M'` which is `g₁` on `M` and `g₂`
-on `M'` (`Bundle.ContMDiffRiemannianMetric.sumTangentSpace`). The inclusions of `M` and `M'` into
-`M ⊕ M'` are local Riemannian isometries, so every curvature quantity of `g₁ ⊔ g₂` at a point of a
-summand is that of the metric of the summand. In particular the scalar curvature of `g₁ ⊔ g₂` is
-`Scal(g₁)` on `M` and `Scal(g₂)` on `M'`.
+Let $`g_1` and $`g_2` be smooth Riemannian metrics on manifolds $`M` and $`M'` modelled on the same
+space, and let $`g_1 \sqcup g_2` be the metric on the disjoint union $`M \oplus M'` which is $`g_1`
+on $`M` and $`g_2` on $`M'` ({name}`Bundle.ContMDiffRiemannianMetric.sumTangentSpace`). The
+inclusions of $`M` and $`M'` into $`M \oplus M'` are local Riemannian isometries, so every curvature
+quantity of $`g_1 \sqcup g_2` at a point of a summand is that of the metric of the summand. In
+particular the scalar curvature of $`g_1 \sqcup g_2` is $`\operatorname{Scal}(g_1)` on $`M` and
+$`\operatorname{Scal}(g_2)` on $`M'`.
 
 ## Main results
 
-* `Bundle.ContMDiffRiemannianMetric.isLocalRiemannianIsometry_sumInl` and
-  `Bundle.ContMDiffRiemannianMetric.isLocalRiemannianIsometry_sumInr`: the inclusions of the
-  summands are local Riemannian isometries.
-* `TauCeti.isLocalRiemannianIsometry_sumInl` and `TauCeti.isLocalRiemannianIsometry_sumInr`: the
-  same for the metric `Bundle.instRiemannianBundleSum` of the disjoint union of two Riemannian
-  manifolds.
-* `Bundle.ContMDiffRiemannianMetric.scalarCurvature_sumTangentSpace_inl` and
-  `Bundle.ContMDiffRiemannianMetric.scalarCurvature_sumTangentSpace_inr`: the scalar curvature of
-  the disjoint union metric on each summand is that of the metric of the summand.
+* {forward}`Bundle.ContMDiffRiemannianMetric.isLocalRiemannianIsometry_sumInl` and
+  {forward}`Bundle.ContMDiffRiemannianMetric.isLocalRiemannianIsometry_sumInr`: the inclusions of
+  the summands are local Riemannian isometries.
+* {forward}`TauCeti.isLocalRiemannianIsometry_sumInl` and
+  {forward}`TauCeti.isLocalRiemannianIsometry_sumInr`: the same for the metric
+  {name}`Bundle.instRiemannianBundleSum` of the disjoint union of two Riemannian manifolds.
+* {forward}`Bundle.ContMDiffRiemannianMetric.scalarCurvature_sumTangentSpace_inl` and
+  {forward}`Bundle.ContMDiffRiemannianMetric.scalarCurvature_sumTangentSpace_inr`: the scalar
+  curvature of the disjoint union metric on each summand is that of the metric of the summand.
 
 ## References
 
-* J. M. Lee, *Introduction to Riemannian Manifolds*, 2nd ed., Springer GTM 176 (2018), Chapter 2
+* J. M. Lee, _Introduction to Riemannian Manifolds_, 2nd ed., Springer GTM 176 (2018), Chapter 2
   (local isometries) and Proposition 7.6 (naturality of the curvature tensor).
 -/
 
@@ -54,8 +58,9 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
   [RiemannianBundle (fun x : M' ↦ TangentSpace I x)]
 
-/-- For Riemannian manifolds `M` and `M'`, the inclusion of `M` into the Riemannian manifold
-`M ⊕ M'` (`Bundle.instRiemannianBundleSum`) is a local Riemannian isometry. -/
+/-- For Riemannian manifolds {lean}`M` and {lean}`M'`, the inclusion of {lean}`M` into the
+Riemannian manifold $`M \oplus M'` ({name}`Bundle.instRiemannianBundleSum`) is a local Riemannian
+isometry. -/
 theorem isLocalRiemannianIsometry_sumInl :
     IsLocalRiemannianIsometry I I (Sum.inl : M → M ⊕ M') where
   contMDiff := ContMDiff.inl
@@ -68,8 +73,9 @@ theorem isLocalRiemannianIsometry_sumInl :
     -- a goal that is not type-correct at reducible transparency, so no `id_apply` rewrite fires.
     rfl
 
-/-- For Riemannian manifolds `M` and `M'`, the inclusion of `M'` into the Riemannian manifold
-`M ⊕ M'` (`Bundle.instRiemannianBundleSum`) is a local Riemannian isometry. -/
+/-- For Riemannian manifolds {lean}`M` and {lean}`M'`, the inclusion of {lean}`M'` into the
+Riemannian manifold $`M \oplus M'` ({name}`Bundle.instRiemannianBundleSum`) is a local Riemannian
+isometry. -/
 theorem isLocalRiemannianIsometry_sumInr :
     IsLocalRiemannianIsometry I I (Sum.inr : M' → M ⊕ M') where
   contMDiff := ContMDiff.inr
@@ -97,8 +103,8 @@ variable [IsManifold I 1 M] [IsManifold I 1 M'] {n : ℕ∞ω}
   (g₁ : ContMDiffRiemannianMetric I n E (fun x : M ↦ TangentSpace I x))
   (g₂ : ContMDiffRiemannianMetric I n E (fun x : M' ↦ TangentSpace I x))
 
-/-- The inclusion of `M` into `M ⊕ M'` is a local Riemannian isometry from `g₁` to the disjoint
-union of `g₁` and `g₂`. -/
+/-- The inclusion of {lean}`M` into $`M \oplus M'` is a local Riemannian isometry from {lean}`g₁` to
+the disjoint union of {lean}`g₁` and {lean}`g₂`. -/
 theorem isLocalRiemannianIsometry_sumInl :
     letI : RiemannianBundle (fun x : M ↦ TangentSpace I x) := ⟨g₁.toRiemannianMetric⟩
     letI : RiemannianBundle (fun p : M ⊕ M' ↦ TangentSpace I p) :=
@@ -111,8 +117,8 @@ theorem isLocalRiemannianIsometry_sumInl :
   -- `⟨g₁.toRiemannianMetric.sumTangentSpace g₂.toRiemannianMetric⟩`, the metric of the goal.
   exact TauCeti.isLocalRiemannianIsometry_sumInl
 
-/-- The inclusion of `M'` into `M ⊕ M'` is a local Riemannian isometry from `g₂` to the disjoint
-union of `g₁` and `g₂`. -/
+/-- The inclusion of {lean}`M'` into $`M \oplus M'` is a local Riemannian isometry from {lean}`g₂`
+to the disjoint union of {lean}`g₁` and {lean}`g₂`. -/
 theorem isLocalRiemannianIsometry_sumInr :
     letI : RiemannianBundle (fun x : M' ↦ TangentSpace I x) := ⟨g₂.toRiemannianMetric⟩
     letI : RiemannianBundle (fun p : M ⊕ M' ↦ TangentSpace I p) :=
@@ -131,8 +137,8 @@ variable [FiniteDimensional ℝ E] [T2Space M] [IsManifold I ∞ M] [T2Space M']
   (g₁ : ContMDiffRiemannianMetric I ∞ E (fun x : M ↦ TangentSpace I x))
   (g₂ : ContMDiffRiemannianMetric I ∞ E (fun x : M' ↦ TangentSpace I x))
 
-/-- The scalar curvature of the disjoint union of metrics `g₁` and `g₂` at a point of `M` is the
-scalar curvature of `g₁` there. -/
+/-- The scalar curvature of the disjoint union of metrics {lean}`g₁` and {lean}`g₂` at a point of
+{lean}`M` is the scalar curvature of {lean}`g₁` there. -/
 @[simp]
 theorem scalarCurvature_sumTangentSpace_inl (x : M) :
     (g₁.sumTangentSpace g₂).scalarCurvature (Sum.inl x) = g₁.scalarCurvature x := by
@@ -142,8 +148,8 @@ theorem scalarCurvature_sumTangentSpace_inl (x : M) :
   rw [scalarCurvature_def, scalarCurvature_def,
     (g₁.isLocalRiemannianIsometry_sumInl g₂).scalarCurvature_map x]
 
-/-- The scalar curvature of the disjoint union of metrics `g₁` and `g₂` at a point of `M'` is the
-scalar curvature of `g₂` there. -/
+/-- The scalar curvature of the disjoint union of metrics {lean}`g₁` and {lean}`g₂` at a point of
+{lean}`M'` is the scalar curvature of {lean}`g₂` there. -/
 @[simp]
 theorem scalarCurvature_sumTangentSpace_inr (y : M') :
     (g₁.sumTangentSpace g₂).scalarCurvature (Sum.inr y) = g₂.scalarCurvature y := by

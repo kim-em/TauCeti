@@ -12,25 +12,28 @@ import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Torsion
 -- Nil inherits the model-space charts; use them to check regularity of its explicit frame.
 import all TauCeti.Geometry.Manifold.Riemannian.Nil.Basic
 
+set_option doc.verso true
+
 /-!
 # Curvature and the central direction of Nil
 
-Compute the curvature and Ricci tensors of `dx² + dy² + (dz - x dy)²` using the
-existing Levi-Civita connection on left-invariant fields. In the orthonormal frame
-`∂ₓ`, `∂ᵧ + x ∂_z`, `∂_z`, the Ricci eigenvalues are `-1/2`, `-1/2`, `1/2`.
-The positive eigenspace is exactly the central line, so every Riemannian isometry
-preserves that line. This constrains arbitrary isometries when comparing them with
-the known action of the Heisenberg group and `O(2)`.
+Compute the curvature and Ricci tensors of $`dx^2 + dy^2 + (dz - x dy)^2` using the existing
+Levi-Civita connection on left-invariant fields. In the orthonormal frame $`\partial_x`,
+$`\partial_y + x \partial_z`, $`\partial_z`, the Ricci eigenvalues are $`-1/2`, $`-1/2`, $`1/2`. The
+positive eigenspace is exactly the central line, so every Riemannian isometry preserves that line.
+This constrains arbitrary isometries when comparing them with the known action of the Heisenberg
+group and $`O(2)`.
 
-The curvature convention is `R(u,v)w = ∇ᵤ∇ᵥw - ∇ᵥ∇ᵤw - ∇_[u,v]w`.
-The Ricci contraction follows the coordinate-basis argument in
-`TauCeti.Geometry.Manifold.Riemannian.Sol.Curvature`.
+The curvature convention is
+$`R(u,v)w = \nabla_u \nabla_v w - \nabla_v \nabla_u w - \nabla_{[u,v]} w`. The Ricci contraction
+follows the coordinate-basis argument in
+{module -checked}`TauCeti.Geometry.Manifold.Riemannian.Sol.Curvature`.
 
 ## References
 
-* P. Scott, *The geometries of 3-manifolds*, Bull. London Math. Soc. 15 (1983),
+* P. Scott, _The geometries of 3-manifolds_, Bull. London Math. Soc. 15 (1983),
   401–487, Section 4 (Nil and its isometry group).
-* J. M. Lee, *Introduction to Riemannian Manifolds*, second edition, Chapter 7
+* J. M. Lee, _Introduction to Riemannian Manifolds_, second edition, Chapter 7
   (curvature and Ricci contraction).
 -/
 
@@ -96,7 +99,7 @@ private theorem curvature_invariant (p : Nil) (u v w : P) :
   ext <;> simp <;> ring
 
 /-- The curvature tensor of Nil in global coordinates, with vectors first read in the
-left-invariant orthonormal frame. The final coordinate adds `x` times the second
+left-invariant orthonormal frame. The final coordinate adds {name}`x` times the second
 frame component to convert back to coordinate vectors. -/
 @[simp] theorem curvatureTensor_eq (p : Nil) (a b c : TangentSpace J p) :
     let A := tangentSpaceCastModel J p a
@@ -131,8 +134,8 @@ frame component to convert back to coordinate vectors. -/
   rw [ha, hb, hc, tangentSpaceCastModel_mulInvariantVectorField] at h
   exact h
 
-/-- The Ricci tensor of Nil is `(-dx² - dy² + (dz - x dy)²) / 2`.
-In particular, the central direction has eigenvalue `1/2`. -/
+/-- The Ricci tensor of Nil is $`(-dx^2 - dy^2 + (dz - x dy)^2) / 2`.
+In particular, the central direction has eigenvalue $`1/2`. -/
 @[simp↓] theorem ricciTensor_eq (p : Nil) (u v : TangentSpace J p) :
     let a := tangentSpaceCastModel J p u
     let b := tangentSpaceCastModel J p v
@@ -145,7 +148,7 @@ In particular, the central direction has eigenvalue `1/2`. -/
   simp [b, Module.Basis.map_repr, curvatureTensor_eq]
   ring
 
-/-- The Ricci eigenspace with eigenvalue `1/2` is precisely the central line:
+/-- The Ricci eigenspace with eigenvalue $`1/2` is precisely the central line:
 both horizontal coordinate components vanish. -/
 @[simp↓] theorem ricciTensor_eq_half_inner_iff (p : Nil) (u : TangentSpace J p) :
     (∀ v : TangentSpace J p, ∇.ricciTensor p u v = inner ℝ u v / 2) ↔

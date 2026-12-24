@@ -10,12 +10,14 @@ public import TauCeti.Topology.IsLocalHomeomorph.CompactLifting
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.Composition
 import TauCeti.Topology.IsLocalHomeomorph.Basic
 
+set_option doc.verso true
+
 /-!
 # Lifting short curves through nonsingular exponential balls
 
-A `C¹` curve of length at most `r` lifts through a nonsingular exponential map
-on the tangent ball of radius `R` from any starting vector `u` with
-`‖u‖ + r < R`. The lift stays in the closed ball of radius `‖u‖ + r`.
+A $`C^1` curve of length at most $`r` lifts through a nonsingular exponential map
+on the tangent ball of radius $`R` from any starting vector $`u` with
+$`\|u\| + r < R`. The lift stays in the closed ball of radius $`\|u\| + r`.
 Lifts from distinct initial vectors remain distinct, preserving fiber multiplicity
 along the curve.
 
@@ -24,7 +26,7 @@ exponential map need not be injective on the ball, and completeness is not assum
 
 ## References
 
-* J. Morgan and G. Tian, *Ricci Flow and the Poincaré Conjecture*, Theorem 1.36.
+* J. Morgan and G. Tian, _Ricci Flow and the Poincaré Conjecture_, Theorem 1.36.
 * https://github.com/frenzymath/lean-eval-submissions
 * https://github.com/frenzymath/PoincareConjecture
 -/
@@ -44,7 +46,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [IsContMDiffRiemannianBundle I ∞ E (fun x : M ↦ TangentSpace I x)] [T2Space M]
 
 omit [I.Boundaryless] [T2Space M] in
-/-- A continuous lift through a nonsingular exponential ball is `C¹` when its projection is. -/
+/-- A continuous lift through a nonsingular exponential ball is $`C^1` when its projection is. -/
 private theorem contDiffOn_lift_riemannianExp {p : M} {R : ℝ}
     (hlocal : IsLocalDiffeomorphOn 𝓘(ℝ, TangentSpace I p) I 1
       (riemannianExp I M p) (Metric.ball 0 R))
@@ -68,9 +70,9 @@ private theorem isLocalDiffeomorphOn_riemannianExp_ball {p : M} {R : ℝ}
     Metric.isOpen_ball v.property BoundarylessManifold.isInteriorPoint le_rfl
     (hinj v v.property) (tangentSpaceCastModel I p).toLinearEquiv.finrank_eq
 
-/-- A `C¹` curve of length at most `r` lifts from a vector `u` in its initial fiber
-if the exponential differential is injective on the ball of radius `R > ‖u‖ + r`.
-The lift stays in the closed ball of radius `‖u‖ + r`. -/
+/-- A $`C^1` curve of length at most {lean}`r` lifts from a vector {lean}`u` in its initial fiber
+if the exponential differential is injective on the ball of radius $`R > \|u\| + r`.
+The lift stays in the closed ball of radius $`\|u\| + r`. -/
 theorem exists_lift_riemannianExp_Icc_from {p : M} {u : TangentSpace I p}
     {r R : ℝ} (hr : 0 ≤ r) (huR : ‖u‖ + r < R)
     (hinj : ∀ v ∈ Metric.ball (0 : TangentSpace I p) R,
@@ -107,10 +109,10 @@ theorem exists_lift_riemannianExp_Icc_from {p : M} {u : TangentSpace I p}
       (isCompact_closedBall (0 : TangentSpace I p) (‖u‖ + r)) hKU htrap
   exact ⟨l, contDiffOn_lift_riemannianExp hlocal hc hl hp (hm.mono_right hKU), h0, hp, hm⟩
 
-/-- A `C¹` curve of length at most `r < R` starting at `p` has a `C¹` lift from zero through
-the exponential map if its differential is injective on the tangent ball of radius `R`.
-The lift stays in the closed ball of radius `r`; injectivity of the exponential map itself
-is not required. -/
+/-- A $`C^1` curve of length at most $`r < R` starting at {lean}`p` has a $`C^1` lift from zero
+through the exponential map if its differential is injective on the tangent ball of radius
+{lean}`R`. The lift stays in the closed ball of radius {lean}`r`; injectivity of the exponential map
+itself is not required. -/
 theorem exists_lift_riemannianExp_Icc {p : M} {r R : ℝ} (hr : 0 ≤ r) (hrR : r < R)
     (hinj : ∀ v ∈ Metric.ball (0 : TangentSpace I p) R,
       Injective (mfderiv 𝓘(ℝ, TangentSpace I p) I (riemannianExp I M p) v))

@@ -9,64 +9,69 @@ public import TauCeti.Geometry.Manifold.Riemannian.Isometry.FixedPoints
 import TauCeti.Geometry.Manifold.GroupAction.FixedTangentSubspace
 import TauCeti.Geometry.Manifold.Riemannian.Invariant
 import TauCeti.Topology.Algebra.ConstMulAction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Connected components of the fixed set of a group of isometries
 
-Let a group `K` act on a Riemannian manifold `M` by smooth isometries. The results for such `K`
-need no topology or Lie group structure on `K`. Around each point `p` of the common fixed set
-`M^K`, the Riemannian logarithm at `p` flattens `M^K` onto the linear subspace `V_p ⊆ T_p M` of
-vectors fixed by the differentials at `p` (`TauCeti.exists_isSliceChart_fixedPoints`). So every
-neighbourhood of `p` contains an open neighbourhood `W` with
+Let a group $`K` act on a Riemannian manifold $`M` by smooth isometries. The results for such $`K`
+need no topology or Lie group structure on $`K`. Around each point $`p` of the common fixed set
+$`M^K`, the Riemannian logarithm at $`p` flattens $`M^K` onto the linear subspace
+$`V_p \subseteq T_p M` of vectors fixed by the differentials at $`p`
+({name}`TauCeti.exists_isSliceChart_fixedPoints`). So every neighbourhood of $`p` contains an open
+neighbourhood $`W` with
 
-`W ∩ M^K = exp_p (B ∩ V_p)`
+$`W \cap M^K = \exp_p (B \cap V_p)`
 
-for a small ball `B` around the origin of `T_p M`, and `B ∩ V_p` is convex. This file draws the
-topological consequences for `M^K`:
+for a small ball $`B` around the origin of $`T_p M`, and $`B \cap V_p` is convex. This file draws
+the topological consequences for $`M^K`:
 
-* `M^K` is locally connected (`TauCeti.locallyConnectedSpace_fixedPoints`), since the sets
-  `exp_p (B ∩ V_p)` are connected, so its connected components are open in it
-  (`TauCeti.isOpen_preimage_val_connectedComponentIn_fixedPoints`);
-* when `M` is compact, `M^K` has finitely many connected components
-  (`TauCeti.finite_connectedComponents_fixedPoints`), since it is closed, hence compact, and
-  locally connected;
-* a function whose differential vanishes at every point of `M^K` is locally constant on `M^K`
-  (`TauCeti.isLocallyConstant_domRestrict_fixedPoints`), hence constant on each connected component
-  of `M^K`. Along `exp_p (B ∩ V_p)` it is constant by the mean value inequality on the convex set
-  `B ∩ V_p`, since the differential of its composite with `exp_p` vanishes there.
+* $`M^K` is locally connected ({forward}`TauCeti.locallyConnectedSpace_fixedPoints`), since the sets
+  $`\exp_p (B \cap V_p)` are connected, so its connected components are open in it
+  ({forward}`TauCeti.isOpen_preimage_val_connectedComponentIn_fixedPoints`);
+* when $`M` is compact, $`M^K` has finitely many connected components
+  ({forward}`TauCeti.finite_connectedComponents_fixedPoints`), since it is closed, hence compact,
+  and locally connected;
+* a function whose differential vanishes at every point of $`M^K` is locally constant on $`M^K`
+  ({forward}`TauCeti.isLocallyConstant_domRestrict_fixedPoints`), hence constant on each connected
+  component of $`M^K`. Along $`\exp_p (B \cap V_p)` it is constant by the mean value inequality on
+  the convex set $`B \cap V_p`, since the differential of its composite with $`\exp_p` vanishes
+  there.
 
 The last statement applies to the components of a moment map, whose differentials vanish at the
-fixed points of the group. Different components of `M^K` may have different dimensions, and
-neither completeness of the metric nor compactness of `K` is used for these results.
+fixed points of the group. Different components of $`M^K` may have different dimensions, and
+neither completeness of the metric nor compactness of $`K` is used for these results.
 
-A compact Hausdorff topological group `G` that is a smooth manifold and acts smoothly on a
-σ-compact `M` preserves a smooth Riemannian metric, the Haar average of any smooth metric
-(`TauCeti.of_forall_riemannianBundle_inner_mfderiv`). So the same conclusions hold for its fixed
-set `M^G`, without a metric given in advance: a function with zero differential along `M^G` is
-locally constant on `M^G`
-(`TauCeti.isLocallyConstant_domRestrict_fixedPoints_of_compactSpace`), and for compact `M` the set
-`M^G` has finitely many connected components
-(`TauCeti.finite_connectedComponents_fixedPoints_of_compactSpace`).
+A compact Hausdorff topological group $`G` that is a smooth manifold and acts smoothly on a
+σ-compact $`M` preserves a smooth Riemannian metric, the Haar average of any smooth metric
+({name}`TauCeti.of_forall_riemannianBundle_inner_mfderiv`). So the same conclusions hold for its
+fixed set $`M^G`, without a metric given in advance: a function with zero differential along $`M^G`
+is locally constant on $`M^G`
+({forward}`TauCeti.isLocallyConstant_domRestrict_fixedPoints_of_compactSpace`), and for compact $`M`
+the set $`M^G` has finitely many connected components
+({forward}`TauCeti.finite_connectedComponents_fixedPoints_of_compactSpace`).
 
 ## Main results
 
-* `TauCeti.isLocallyConstant_domRestrict_fixedPoints`: a function with zero differential at every
-  point of `M^K` is locally constant on `M^K`.
-* `TauCeti.locallyConnectedSpace_fixedPoints`: `M^K` is locally connected.
-* `TauCeti.isOpen_preimage_val_connectedComponentIn_fixedPoints`: the connected components of `M^K`
-  are open in `M^K`.
-* `TauCeti.finite_connectedComponents_fixedPoints`: for compact `M`, `M^K` has finitely many
-  connected components.
-* `TauCeti.isLocallyConstant_domRestrict_fixedPoints_of_compactSpace`,
-  `TauCeti.finite_connectedComponents_fixedPoints_of_compactSpace`: the same for the fixed set of a
-  compact group acting smoothly on a σ-compact manifold, with no metric given in advance.
+* {forward}`TauCeti.isLocallyConstant_domRestrict_fixedPoints`: a function with zero differential at
+  every point of $`M^K` is locally constant on $`M^K`.
+* {forward}`TauCeti.locallyConnectedSpace_fixedPoints`: $`M^K` is locally connected.
+* {forward}`TauCeti.isOpen_preimage_val_connectedComponentIn_fixedPoints`: the connected components
+  of $`M^K` are open in $`M^K`.
+* {forward}`TauCeti.finite_connectedComponents_fixedPoints`: for compact $`M`, $`M^K` has finitely
+  many connected components.
+* {forward}`TauCeti.isLocallyConstant_domRestrict_fixedPoints_of_compactSpace`,
+  {forward}`TauCeti.finite_connectedComponents_fixedPoints_of_compactSpace`: the same for the fixed
+  set of a compact group acting smoothly on a σ-compact manifold, with no metric given in advance.
 
 ## References
 
-* A. Cannas da Silva, *Lectures on Symplectic Geometry*, Lecture Notes in Mathematics 1764,
+* A. Cannas da Silva, _Lectures on Symplectic Geometry_, Lecture Notes in Mathematics 1764,
   Springer, 2001, Homework 21, exercise 2, and Theorem 27.1 (the fixed components of a torus
   action, finitely many on a compact manifold).
-* S. Kobayashi, *Fixed points of isometries*, Nagoya Mathematical Journal 13 (1958), 63–68.
+* S. Kobayashi, _Fixed points of isometries_, Nagoya Mathematical Journal 13 (1958), 63–68.
 -/
 
 public section
@@ -94,10 +99,10 @@ variable [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
 
 include hK
 
-/-- Inside every neighbourhood `N` of a point `p` of the fixed set there is an open neighbourhood
-`W` of `p` whose intersection with the fixed set is the image, under the inverse of a chart centred
-at `p`, of a convex set of the chart's target containing the origin, on which that inverse is
-differentiable. -/
+/-- Inside every neighbourhood {lean}`N` of a point {lean}`p` of the fixed set there is an open
+neighbourhood $`W` of {lean}`p` whose intersection with the fixed set is the image, under the
+inverse of a chart centred at {lean}`p`, of a convex set of the chart's target containing the
+origin, on which that inverse is differentiable. -/
 private theorem exists_inter_fixedPoints_eq_image {p : M} (hp : p ∈ fixedPoints K M)
     {N : Set M} (hN : N ∈ 𝓝 p) :
     ∃ (e : OpenPartialHomeomorph M (TangentSpace I p)) (W : Set M)
@@ -136,9 +141,9 @@ private theorem exists_inter_fixedPoints_eq_image {p : M} (hp : p ∈ fixedPoint
       refine ⟨⟨hy, by simpa [e.right_inv hw] using hwε⟩, (he _ hy).2 ?_⟩
       rwa [e.right_inv hw]
 
-/-- **Functions with zero differential on the fixed set are locally constant there.** For a group
-acting by isometries, a function whose differential vanishes at every point of the fixed set `M^K`
-is locally constant on `M^K`, so it is constant on each connected component of `M^K`. -/
+/-- *Functions with zero differential on the fixed set are locally constant there.* For a group
+acting by isometries, a function whose differential vanishes at every point of the fixed set $`M^K`
+is locally constant on $`M^K`, so it is constant on each connected component of $`M^K`. -/
 theorem isLocallyConstant_domRestrict_fixedPoints {F : Type*} [NormedAddCommGroup F]
     [NormedSpace ℝ F] {f : M → F} (hf : ∀ x ∈ fixedPoints K M, HasMFDerivAt I 𝓘(ℝ, F) f x 0) :
     IsLocallyConstant ((fixedPoints K M).domRestrict f) := by
@@ -162,9 +167,9 @@ theorem isLocallyConstant_domRestrict_fixedPoints {F : Type*} [NormedAddCommGrou
   obtain ⟨w, hw, rfl⟩ : y ∈ e.symm '' s := hWs ▸ ⟨hyW, hy⟩
   simpa using hconst w hw
 
-/-- **The fixed set of a group of isometries is locally connected.** Every point `p` of the fixed
+/-- *The fixed set of a group of isometries is locally connected.* Every point $`p` of the fixed
 set has arbitrarily small open neighbourhoods in it which are images of convex sets of tangent
-vectors under the exponential map at `p`. -/
+vectors under the exponential map at $`p`. -/
 theorem locallyConnectedSpace_fixedPoints : LocallyConnectedSpace (fixedPoints K M) := by
   refine locallyConnectedSpace_iff_subsets_isOpen_isConnected (α := fixedPoints K M) |>.2
     fun ⟨p, hp⟩ U hU ↦ ?_
@@ -178,7 +183,7 @@ theorem locallyConnectedSpace_fixedPoints : LocallyConnectedSpace (fixedPoints K
     Subtype.range_coe, hWs]
   exact hs.isPreconnected.image _ (e.continuousOn_symm.mono hse)
 
-/-- **The connected components of the fixed set are open in it**, since the fixed set is locally
+/-- *The connected components of the fixed set are open in it*, since the fixed set is locally
 connected. -/
 theorem isOpen_preimage_val_connectedComponentIn_fixedPoints {p : M}
     (hp : p ∈ fixedPoints K M) :
@@ -187,8 +192,8 @@ theorem isOpen_preimage_val_connectedComponentIn_fixedPoints {p : M}
   rw [connectedComponentIn_eq_image hp, Subtype.val_injective.preimage_image]
   exact isOpen_connectedComponent
 
-/-- **The fixed set of a group of isometries of a compact manifold has finitely many connected
-components.** It is closed, hence compact, and locally connected. -/
+/-- *The fixed set of a group of isometries of a compact manifold has finitely many connected
+components.* It is closed, hence compact, and locally connected. -/
 theorem finite_connectedComponents_fixedPoints [CompactSpace M] :
     Finite (ConnectedComponents (fixedPoints K M)) := by
   have := ContMDiffConstSMul.continuousConstSMul (I := I) (Γ := K) (M := M) ∞
@@ -210,9 +215,9 @@ variable [SigmaCompactSpace M] {EG : Type*} [NormedAddCommGroup EG] [NormedSpace
 
 include IG
 
-/-- **Functions with zero differential on the fixed set of a compact group are locally constant
-there.** For a smooth action of a compact group on a σ-compact manifold, a function whose
-differential vanishes at every point of the fixed set `M^G` is locally constant on `M^G`. -/
+/-- *Functions with zero differential on the fixed set of a compact group are locally constant
+there.* For a smooth action of a compact group on a σ-compact manifold, a function whose
+differential vanishes at every point of the fixed set $`M^G` is locally constant on $`M^G`. -/
 theorem isLocallyConstant_domRestrict_fixedPoints_of_compactSpace {F : Type*}
     [NormedAddCommGroup F] [NormedSpace ℝ F] {f : M → F}
     (hf : ∀ x ∈ fixedPoints G M, HasMFDerivAt I 𝓘(ℝ, F) f x 0) :
@@ -223,8 +228,8 @@ theorem isLocallyConstant_domRestrict_fixedPoints_of_compactSpace {F : Type*}
 
 variable (I G) in
 include I in
-/-- **The fixed set of a compact group acting on a compact manifold has finitely many connected
-components.** -/
+/-- *The fixed set of a compact group acting on a compact manifold has finitely many connected
+components.* -/
 theorem finite_connectedComponents_fixedPoints_of_compactSpace [CompactSpace M] :
     Finite (ConnectedComponents (fixedPoints G M)) :=
   have : ContMDiffConstSMul I ∞ G M := ContMDiffSMul.contMDiffConstSMul IG

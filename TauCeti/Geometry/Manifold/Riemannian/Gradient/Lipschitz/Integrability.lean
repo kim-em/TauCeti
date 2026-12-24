@@ -11,6 +11,8 @@ import Mathlib.Analysis.Calculus.FDeriv.Measurable
 import TauCeti.Geometry.Manifold.Riemannian.Basic
 import TauCeti.Geometry.Manifold.VectorField.CoordinateFrame
 
+set_option doc.verso true
+
 /-!
 # Square-integrable gradients of compactly supported Lipschitz functions
 

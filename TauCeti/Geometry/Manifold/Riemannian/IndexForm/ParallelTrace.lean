@@ -9,6 +9,8 @@ public import TauCeti.Geometry.Manifold.Riemannian.IndexForm.Basic
 public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvature.Ricci
 import TauCeti.Geometry.Manifold.VectorBundle.Scalar
 
+set_option doc.verso true
+
 /-!
 # Trace of the index form in a parallel frame
 
@@ -20,7 +22,7 @@ parameter interval.
 
 ## References
 
-* J. Morgan and G. Tian, *Ricci Flow and the Poincaré Conjecture*, Claim 9.47.
+* J. Morgan and G. Tian, _Ricci Flow and the Poincaré Conjecture_, Claim 9.47.
 * [Lean evaluation submissions](https://github.com/frenzymath/lean-eval-submissions)
 * [Poincaré Conjecture](https://github.com/frenzymath/PoincareConjecture)
 -/
@@ -69,7 +71,7 @@ theorem sum_indexFormIntegrand_smul_of_parallel
 
 /-- The trace of the index form on a parallel orthonormal frame scaled by a scalar function
 is the integrated derivative energy of the multiplier counted once per frame vector,
-minus the weighted radial Ricci term. The frame lifts and the multiplier are `C¹` on the closed
+minus the weighted radial Ricci term. The frame lifts and the multiplier are $`C^1` on the closed
 interval, and the frame is parallel and orthonormal on its interior. -/
 theorem sum_indexForm_smul_parallel_eq_integral_ricci
     {P : ι → ∀ t, TangentSpace I (γ t)} {a b : ℝ}

@@ -9,17 +9,19 @@ public import TauCeti.Geometry.Manifold.Riemannian.MaximumPrinciple
 import TauCeti.Analysis.PDE.MaximumPrinciple.Parabolic.Basic
 import TauCeti.Geometry.Manifold.Riemannian.Gradient.CriticalPoints
 
+set_option doc.verso true
+
 /-!
 # Localized quadratic heat inequalities
 
 The product of a quadratic heat subsolution and a spatial cutoff can be bounded at a
-maximum using lower barriers that are `C²` at the spatial contact point. The estimate
+maximum using lower barriers that are $`C^2` at the spatial contact point. The estimate
 applies to a family of Riemannian metrics on a compact spatial region and controls the
 time-weighted product.
 
 ## References
 
-* J. Morgan and G. Tian, *Ricci Flow and the Poincaré Conjecture*, Theorems 3.27–3.29.
+* J. Morgan and G. Tian, _Ricci Flow and the Poincaré Conjecture_, Theorems 3.27–3.29.
 * https://github.com/frenzymath/lean-eval-submissions
 * https://github.com/frenzymath/PoincareConjecture
 -/
@@ -31,12 +33,12 @@ open scoped ContDiff Manifold RealInnerProductSpace Topology
 
 namespace TauCeti.Manifold
 
-/-- At the contact point, `e` and `q` are the cutoff barrier and subsolution values,
-`ed` and `qd` their backward time derivatives, and `de` and `dq` their Laplacians.
-`cross` is the inner product of the gradients and `normSq` the squared cutoff gradient.
-`κ` is the diffusion coefficient, `c` and `d` are the quadratic heat constants,
-`L` and `G` are the cutoff bounds, and `τ` is the time weight bounded by `Θ`.
-The product Laplacian is nonpositive at the maximum. A large weighted product
+/-- At the contact point, {lean}`e` and {lean}`q` are the cutoff barrier and subsolution values,
+{lean}`ed` and {lean}`qd` their backward time derivatives, and {lean}`de` and {lean}`dq` their
+Laplacians. {lean}`cross` is the inner product of the gradients and {lean}`normSq` the squared
+cutoff gradient. {lean}`κ` is the diffusion coefficient, {lean}`c` and {lean}`d` are the quadratic
+heat constants, {lean}`L` and {lean}`G` are the cutoff bounds, and {lean}`τ` is the time weight
+bounded by {lean}`Θ`. The product Laplacian is nonpositive at the maximum. A large weighted product
 forces its time derivative to be negative. -/
 private theorem cutoff_heat_velocity_lt {κ c d L G Θ τ e q ed qd de dq cross normSq : ℝ}
     (hκ : 0 ≤ κ) (hc : 0 < c) (hd : 0 ≤ d) (hL : 0 ≤ L) (hG : 0 ≤ G)
@@ -90,9 +92,10 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   {g : ℝ → ContMDiffRiemannianMetric I n E (TangentSpace I : M → Type _)}
 
 variable (I) in
-/-- A single barrier `e` touches the cutoff `η` from below on the spatial and backward-time
-slices through `(t, x)`. With diffusion coefficient `κ` and backward derivative `ed`, it
-satisfies `κ ‖∇e‖² ≤ G * η t x` and the one-sided heat bound `ed - κ Δe ≤ L` there. -/
+/-- A single barrier $`e` touches the cutoff {lean}`η` from below on the spatial and backward-time
+slices through $`(t, x)`. With diffusion coefficient {lean}`κ` and backward derivative $`e_d`, it
+satisfies $`\kappa \|\nabla e\|^2 \le G \cdot \eta(t, x)` and the one-sided heat bound
+$`\operatorname{ed} - \kappa \Delta e \le L` there. -/
 structure HasParabolicLowerBarrierAt
     (g : ℝ → ContMDiffRiemannianMetric I n E (TangentSpace I : M → Type _)) (hn : 1 ≤ n)
     (η : ℝ → M → ℝ) (κ L G t : ℝ) (x : M) : Prop where
@@ -108,12 +111,12 @@ structure HasParabolicLowerBarrierAt
       κ * ‖mgradient I (e t) x‖ ^ 2 ≤ G * η t x ∧
       ed - κ * laplaceBeltrami I (e t) x ≤ L
 
-/-- A quadratic heat subsolution has a bounded time-weighted cutoff product on a compact slab.
-Only the weighted product needs to be continuous on the slab and bounded on its lateral boundary.
-At points in `(0, T) × interior C` where both the cutoff and subsolution are positive, the
-heat inequality holds, the spatial point lies in the manifold interior, and the cutoff has
-lower barriers along the spatial and backward-time slices.
-The weight `a + t` allows a prescribed nonnegative offset at the initial time. -/
+/-- A quadratic heat subsolution has a bounded time-weighted cutoff product on a compact slab. Only
+the weighted product needs to be continuous on the slab and bounded on its lateral boundary. At
+points in $`(0, T) \times \operatorname{interior}(C)` where both the cutoff and subsolution are
+positive, the heat inequality holds, the spatial point lies in the manifold interior, and the cutoff
+has lower barriers along the spatial and backward-time slices. The weight $`a + t` allows a
+prescribed nonnegative offset at the initial time. -/
 theorem add_time_mul_cutoff_mul_le_of_quadratic_heat (hn : 1 ≤ n)
     {C : Set M} (hC : IsCompact C)
     {T κ c d L G a B : ℝ}

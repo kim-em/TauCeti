@@ -17,6 +17,8 @@ import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvature.Weyl
 import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.LeviCivita.Regularity
 import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Torsion
 
+set_option doc.verso true
+
 /-!
 # Tangential Ricci curvature of minimal surfaces
 
@@ -26,7 +28,7 @@ The Gauss correction has a sign because the second fundamental form has trace ze
 
 ## References
 
-* J. Morgan and G. Tian, *Ricci Flow and the Poincaré Conjecture*, Claim 18.12.
+* J. Morgan and G. Tian, _Ricci Flow and the Poincaré Conjecture_, Claim 18.12.
 * https://github.com/frenzymath/lean-eval-submissions
 * https://github.com/frenzymath/PoincareConjecture
 -/
@@ -123,7 +125,7 @@ variable {E F H K M N : Type*}
   [IsManifold I ∞ M] [TopologicalSpace N] [ChartedSpace K N] [T2Space N] [IsManifold J ∞ N]
   {f : M → N}
 
-/-- For a smooth surface immersion into a three-manifold that is minimal at `x`, half the sum
+/-- For a smooth surface immersion into a three-manifold that is minimal at {lean}`x`, half the sum
 of the ambient and induced scalar curvatures is at most the tangential trace of ambient Ricci
 curvature. -/
 theorem

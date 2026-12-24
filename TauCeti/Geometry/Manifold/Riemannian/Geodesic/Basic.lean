@@ -30,12 +30,12 @@ The predicate is stated _within_ a parameter set $`s`, so that a geodesic segmen
 interval and an all-time geodesic are the same notion at two values of $`s`; the all-time predicate
 is the {forward_lean}`s = Set.univ` case. Both the velocity
 {name}`TauCeti.Manifold.curveVelocityWithin` and its derivative along the curve are then read within
-$`s`, and the predicate carries `UniqueDiffOn ℝ s` — satisfied by the nondegenerate intervals and by
-{name}`Set.univ` which the theory uses — because that is the hypothesis under which a derivative
-within $`s` is determined by the curve. Together with the $`C^2` regularity it is the hypothesis
-under which the equation is read as one between honest derivatives. In particular,
-{name}`TauCeti.Manifold.hasDerivWithinAt_derivWithin_extChartAt_comp_curve` witnesses the second
-derivative occurring in the chart equation.
+$`s`, and the predicate carries {lean}`∀ s : Set ℝ, UniqueDiffOn ℝ s` — satisfied by the
+nondegenerate intervals and by {name}`Set.univ` which the theory uses — because that is the
+hypothesis under which a derivative within $`s` is determined by the curve. Together with the $`C^2`
+regularity it is the hypothesis under which the equation is read as one between honest derivatives.
+In particular, {name}`TauCeti.Manifold.hasDerivWithinAt_derivWithin_extChartAt_comp_curve` witnesses
+the second derivative occurring in the chart equation.
 
 Reading the curve in the extended chart centred at the current point turns the definition into
 the second-order equation
@@ -161,7 +161,7 @@ variable (I γ s) in
 /-- *A geodesic with prescribed initial data*: a geodesic on a parameter set containing $`0` which
 starts at {lean}`p` with velocity {lean}`v`. The two pieces of initial data are packaged as a single
 equality of points of the tangent bundle, which avoids transporting {lean}`v` along {lean}`γ 0 = p`
-and is the form in which the geodesic flow on `TM` will consume them. -/
+and is the form in which the geodesic flow on $`TM` will consume them. -/
 structure IsGeodesicCurveOnFrom (p : M) (v : TangentSpace I p) : Prop where
   /-- The curve is a geodesic on {lean}`s`. -/
   isGeodesicCurveOn : IsGeodesicCurveOn I γ s

@@ -8,20 +8,23 @@ module
 public import TauCeti.Geometry.Manifold.Riemannian.Geodesic.Normal.Basic
 import TauCeti.Geometry.Manifold.Riemannian.Geodesic.Normal.Uniform
 
+set_option doc.verso true
+
 /-!
 # Normal charts for rescaled exponential maps
 
-Let `K` be a compact set of points of a Riemannian manifold `M` and let `λ_j → ∞` be a family of
-scales. For an orthonormal frame `e : F ≃ₗᵢ[ℝ] T_p M` at a point `p ∈ K`, consider the rescaled
-exponential map `x ↦ exp_p (λ_j⁻¹ • e x)` on the model space `F`. For every radius `R`, these maps
-are eventually partial diffeomorphisms with source exactly the Euclidean ball of radius `R`,
-uniformly over all centres `p ∈ K` and all frames `e`. In particular, for `R = L + 1` they are
-diffeomorphisms onto their images on a neighbourhood of the closed ball of radius `L`.
+Let $`K` be a compact set of points of a Riemannian manifold $`M` and let $`\lambda_j \to \infty` be
+a family of scales. For an orthonormal frame $`e`, a real linear isometric equivalence from $`F` to
+$`T_p M`, at a point $`p \in K`, consider the rescaled exponential map
+$`x \mapsto \exp_p(\lambda_j^{-1} \cdot e(x))` on the model space $`F`. For every radius $`R`, these
+maps are eventually partial diffeomorphisms with source exactly the Euclidean ball of radius $`R`,
+uniformly over all centres $`p \in K` and all frames $`e`. In particular, for $`R = L + 1` they are
+diffeomorphisms onto their images on a neighbourhood of the closed ball of radius $`L`.
 
-The proof uses a single normal radius for all points of `K`,
-`IsCompact.exists_pos_exists_isOpen_superset_forall_isNormalDomain_ball`.
+The proof uses a single normal radius for all points of $`K`,
+{name}`IsCompact.exists_pos_exists_isOpen_superset_forall_isNormalDomain_ball`.
 
-See J. M. Lee, *Introduction to Riemannian Manifolds*, second edition, Chapter 6.
+See J. M. Lee, _Introduction to Riemannian Manifolds_, second edition, Chapter 6.
 -/
 
 public section
@@ -38,10 +41,10 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [IsContMDiffRiemannianBundle I ∞ E (fun x : M ↦ TangentSpace I x)]
   {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F]
 
-/-- **Rescaled normal charts.** For scales `λ_j → ∞` and every radius `R`, the rescaled
-exponential maps `x ↦ exp_p (λ_j⁻¹ • e x)` are eventually partial diffeomorphisms with source the
-Euclidean ball of radius `R`, simultaneously for all centres `p` of a compact set and all
-orthonormal frames `e` at `p`. -/
+/-- *Rescaled normal charts.* For scales $`\lambda_j \to \infty` and every radius {lean}`R`, the
+rescaled exponential maps $`x \mapsto \exp_p(\lambda_j^{-1} \cdot e(x))` are eventually partial
+diffeomorphisms with source the Euclidean ball of radius {lean}`R`, simultaneously for all centres
+$`p` of a compact set and all orthonormal frames $`e` at $`p`. -/
 theorem _root_.IsCompact.eventually_exists_partialDiffeomorph_riemannianExp_inv_smul
     {K : Set M} (hK : IsCompact K) {α : Type*} {l : Filter α} {scale : α → ℝ}
     (hscale : Tendsto scale l atTop) (R : ℝ) :

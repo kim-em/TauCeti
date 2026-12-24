@@ -8,6 +8,8 @@ module
 public import TauCeti.Geometry.Manifold.Morse.CriticalPoints
 public import TauCeti.Geometry.Manifold.Riemannian.Gradient.Basic
 
+set_option doc.verso true
+
 /-!
 # Gradients at interior local maxima
 

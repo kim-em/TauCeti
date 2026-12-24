@@ -9,23 +9,26 @@ public import TauCeti.Geometry.Manifold.Riemannian.Isometry.Basic
 public import TauCeti.Geometry.Manifold.MFDeriv.FixedPoint
 public import TauCeti.LinearAlgebra.BilinearForm.Isometry.Basic
 import TauCeti.Geometry.Manifold.Riemannian.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Unipotent differentials of Riemannian isometries at fixed points
 
-Let `x` be a fixed point of a map `f : M → M` whose differential `df_x` preserves the inner product
-of `T_x M`, for instance a fixed point of a Riemannian isometry. Read as an endomorphism of `T_x M`
-(`TauCeti.fixedPointDerivative`), `df_x` is an isometry of the inner product
-(`TauCeti.isIsometry_fixedPointDerivative`,
-`TauCeti.RiemannianIsometry.isIsometry_fixedPointDerivative`). An inner product is anisotropic,
-so if `df_x - 1` is nilpotent, then `df_x = 1`
-(`TauCeti.fixedPointDerivative_eq_one_of_isNilpotent_sub_one`,
-`TauCeti.RiemannianIsometry.fixedPointDerivative_eq_one_of_isNilpotent_sub_one`).
+Let $`x` be a fixed point of a map $`f : M \to M` whose differential $`df_x` preserves the inner
+product of $`T_x M`, for instance a fixed point of a Riemannian isometry. Read as an endomorphism of
+$`T_x M` ({name}`TauCeti.fixedPointDerivative`), $`df_x` is an isometry of the inner product
+({forward}`TauCeti.isIsometry_fixedPointDerivative`,
+{forward}`TauCeti.RiemannianIsometry.isIsometry_fixedPointDerivative`). An inner product is
+anisotropic, so if $`df_x - 1` is nilpotent, then $`df_x = 1`
+({forward}`TauCeti.fixedPointDerivative_eq_one_of_isNilpotent_sub_one`,
+{forward}`TauCeti.RiemannianIsometry.fixedPointDerivative_eq_one_of_isNilpotent_sub_one`).
 
 This is a pointwise obstruction to invariant metrics. A diffeomorphism with a fixed point at which
-its differential is unipotent and not the identity, such as the shear `(q, p) ↦ (q + p, p)` of
-`ℝ²`, is an isometry of no Riemannian metric whatsoever: neither smoothness of the metric nor
-completeness or compactness enters.
+its differential is unipotent and not the identity, such as the shear $`(q, p) \mapsto (q + p, p)`
+of $`\mathbb{R}^2`, is an isometry of no Riemannian metric whatsoever: neither smoothness of the
+metric nor completeness or compactness enters.
 -/
 
 public section
@@ -40,8 +43,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
 
-/-- At a fixed point `x` of `f` at which `df_x` preserves the inner product, the fixed-point
-derivative preserves the inner product of `T_x M`. -/
+/-- At a fixed point {lean}`x` of {lean}`f` at which $`df_x` preserves the inner product, the
+fixed-point derivative preserves the inner product of $`T_x M`. -/
 theorem isIsometry_fixedPointDerivative {f : M → M} (x : {x // f x = x})
     (hf : ∀ v w : TangentSpace I x.val,
       inner ℝ (mfderiv I I f x.val v) (mfderiv I I f x.val w) = inner ℝ v w) :
@@ -51,8 +54,8 @@ theorem isIsometry_fixedPointDerivative {f : M → M} (x : {x // f x = x})
       fixedPointDerivative_apply, ← hf v w]
     exact inner_tangentSpace_congr x.property.symm rfl rfl
 
-/-- At a fixed point `x` of `f` at which `df_x` preserves the inner product, a unipotent
-fixed-point derivative is the identity. -/
+/-- At a fixed point {lean}`x` of {lean}`f` at which $`df_x` preserves the inner product, a
+unipotent fixed-point derivative is the identity. -/
 theorem fixedPointDerivative_eq_one_of_isNilpotent_sub_one {f : M → M} (x : {x // f x = x})
     (hf : ∀ v w : TangentSpace I x.val,
       inner ℝ (mfderiv I I f x.val v) (mfderiv I I f x.val w) = inner ℝ v w)

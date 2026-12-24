@@ -8,21 +8,25 @@ module
 public import TauCeti.Geometry.Manifold.Riemannian.Geodesic.Normal.Basic
 public import TauCeti.Geometry.Manifold.Riemannian.Geodesic.Normal.Expansion
 public import TauCeti.Geometry.Manifold.Riemannian.Pullback.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The metric in normal coordinates
 
-Let `U` be a normal domain at a point `p` of a Riemannian manifold `M`. The exponential map is a
-local diffeomorphism on `U`, so pulling the metric `g` back along it gives a metric on the open
-subset `U` of the tangent space `T_p M`: the metric `g` read in normal coordinates centred at `p`.
+Let $`U` be a normal domain at a point $`p` of a Riemannian manifold $`M`. The exponential map is a
+local diffeomorphism on $`U`, so pulling the metric $`g` back along it gives a metric on the open
+subset $`U` of the tangent space $`T_p M`: the metric $`g` read in normal coordinates centred at
+$`p`.
 
 ## Main definitions and results
 
-* `TauCeti.Manifold.IsNormalDomain.normalCoordinateMetric`: the metric `exp_p^* g` on a normal
-  domain.
-* `TauCeti.Manifold.IsNormalDomain.normalCoordinateMetric_inner`: at `v` it is the bilinear form
-  `TauCeti.Manifold.riemannianExpPullbackMetric`, pairing two vectors as `g` pairs their images
-  under the differential of `exp_p` at `v`.
+* {forward}`TauCeti.Manifold.IsNormalDomain.normalCoordinateMetric`: the metric $`\exp_p^* g` on a
+  normal domain.
+* {forward}`TauCeti.Manifold.IsNormalDomain.normalCoordinateMetric_inner`: at $`v` it is the
+  bilinear form {name}`TauCeti.Manifold.riemannianExpPullbackMetric`, pairing two vectors as $`g`
+  pairs their images under the differential of $`\exp_p` at $`v`.
 -/
 
 public section
@@ -47,7 +51,7 @@ namespace IsNormalDomain
 
 variable {p : M} {U : Set (TangentSpace I p)}
 
-/-- The metric `g` read in normal coordinates: its pullback along the exponential map, as a metric
+/-- The metric $`g` read in normal coordinates: its pullback along the exponential map, as a metric
 on the normal domain. -/
 def normalCoordinateMetric (hU : IsNormalDomain I M p U) :
     ContMDiffRiemannianMetric 𝓘(ℝ, TangentSpace I p) ∞ (TangentSpace I p)
@@ -57,7 +61,7 @@ def normalCoordinateMetric (hU : IsNormalDomain I M p U) :
       (riemannianExp I M p ∘ Subtype.val) (hU.contMDiff_riemannianExp_comp_val le_rfl)
       fun v ↦ (hU.isInvertible_mfderiv_riemannianExp_comp_val v).injective
 
-/-- The metric in normal coordinates is the pullback of `g` along the exponential map. -/
+/-- The metric in normal coordinates is the pullback of $`g` along the exponential map. -/
 theorem normalCoordinateMetric_eq_pullback (hU : IsNormalDomain I M p U) :
     hU.normalCoordinateMetric =
       (ContMDiffRiemannianMetric.ofIsContMDiffRiemannianBundle
@@ -66,9 +70,9 @@ theorem normalCoordinateMetric_eq_pullback (hU : IsNormalDomain I M p U) :
           fun v ↦ (hU.isInvertible_mfderiv_riemannianExp_comp_val v).injective :=
   (rfl)
 
-/-- At `v`, the metric in normal coordinates is the exponential pullback metric
-`riemannianExpPullbackMetric I M p v`: it pairs two vectors as `g` pairs their images under the
-differential of the exponential map at `v`. -/
+/-- At {lean}`v`, the metric in normal coordinates is the exponential pullback metric
+{lean}`riemannianExpPullbackMetric I M p v`: it pairs two vectors as $`g` pairs their images under
+the differential of the exponential map at {lean}`v`. -/
 theorem normalCoordinateMetric_inner (hU : IsNormalDomain I M p U) (v : hU.opens) :
     hU.normalCoordinateMetric.inner v = riemannianExpPullbackMetric I M p v := by
   ext u w

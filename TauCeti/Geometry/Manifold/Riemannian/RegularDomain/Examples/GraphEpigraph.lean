@@ -13,29 +13,34 @@ import TauCeti.Geometry.Manifold.Riemannian.Gradient.NormedSpace
 import TauCeti.Geometry.Manifold.Riemannian.Gradient.RegularValue
 import TauCeti.Geometry.Manifold.RegularValue.Scalar.Outward
 import TauCeti.Geometry.Manifold.Riemannian.Laplacian
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The region above the graph of a function as a regular domain
 
-Let `w : ℝ → ℝ` be smooth. In the Euclidean plane `ℝ²`, every value of `f(x, y) = w(x) - y`
-(`TauCeti.graphSub`) is regular: `df(v) = w'(x) v₀ - v₁` is onto. Its gradient is `(w'(x), -1)`,
-of length `√(1 + w'(x)²)` (`TauCeti.mgradient_graphSub`, `TauCeti.norm_mgradient_graphSub`). The
-region `M = {y ≥ w(x)} = {f ≤ 0}` above the graph of `w` is therefore a regular sublevel, a manifold
-with boundary the graph `{y = w(x)}`
-(`TauCeti.graphEpigraph`, `TauCeti.mem_graphEpigraph_iff`, with the atlas
-`TauCeti.graphEpigraphChartedSpace`;
-`TauCeti.boundary_graphEpigraph`), with the metric pulled back along the inclusion `j : M → ℝ²`.
-Since `Hess f(v, v') = w''(x) v₀ v'₀`, the second fundamental form of the boundary at
-`q = (x, w(x))` is
-`II_q(u, u') = w''(x) (dj dι u)₀ (dj dι u')₀ / |grad f|`
-(`TauCeti.boundarySecondFundamentalForm_graphEpigraph_apply`), and a nonzero tangent vector of the
-boundary has nonzero first coordinate, since it lies on the line `v₁ = w'(x) v₀`. Hence the boundary
-is convex at `q` exactly when `w''(x) ≥ 0` (`TauCeti.isConvexAt_graphEpigraph_iff`), and strictly
-convex exactly when `w''(x) > 0` (`TauCeti.isStrictlyConvexAt_graphEpigraph_iff`). The induced
-metric of the boundary is `h_q(u, u') = (1 + w'(x)²) (dj dι u)₀ (dj dι u')₀`
-(`TauCeti.boundaryInducedForm_graphEpigraph_apply`), so `II_q = κ h_q` for the curvature
-`κ = w''(x) / (1 + w'(x)²)^{3/2}` of the graph
-(`TauCeti.boundarySecondFundamentalForm_graphEpigraph_eq_smul`).
+Let $`w : \mathbb{R} \to \mathbb{R}` be smooth. In the Euclidean plane $`\mathbb{R}^2`, every value
+of $`f(x, y) = w(x) - y` ({forward}`TauCeti.graphSub`) is regular: $`df(v) = w'(x) v_0 - v_1` is
+onto. Its gradient is $`(w'(x), -1)`, of length $`\sqrt{1 + w'(x)^2}`
+({forward}`TauCeti.mgradient_graphSub`, {forward}`TauCeti.norm_mgradient_graphSub`). The region
+$`M = \{y \ge w(x)\} = \{f \le 0\}` above the graph of $`w` is therefore a regular sublevel, a
+manifold with boundary the graph $`\{y = w(x)\}` ({forward}`TauCeti.graphEpigraph`,
+{forward}`TauCeti.mem_graphEpigraph_iff`, with the atlas
+{forward}`TauCeti.graphEpigraphChartedSpace`; {forward}`TauCeti.boundary_graphEpigraph`), with the
+metric pulled back along the inclusion $`j : M \to \mathbb{R}^2`. Since
+$`\operatorname{Hess} f(v, v') = w''(x) v_0 v'_0`, the second fundamental form of the boundary at
+$`q = (x, w(x))` is
+$`II_q(u, u') = w''(x) (dj\, d\iota\, u)_0 (dj\, d\iota\, u')_0 / |\operatorname{grad} f|`
+({forward}`TauCeti.boundarySecondFundamentalForm_graphEpigraph_apply`), and a nonzero tangent vector
+of the boundary has nonzero first coordinate, since it lies on the line $`v_1 = w'(x) v_0`. Hence
+the boundary is convex at $`q` exactly when $`w''(x) \ge 0`
+({forward}`TauCeti.isConvexAt_graphEpigraph_iff`), and strictly convex exactly when $`w''(x) > 0`
+({forward}`TauCeti.isStrictlyConvexAt_graphEpigraph_iff`). The induced metric of the boundary is
+$`h_q(u, u') = (1 + w'(x)^2) (dj\, d\iota\, u)_0 (dj\, d\iota\, u')_0`
+({forward}`TauCeti.boundaryInducedForm_graphEpigraph_apply`), so $`II_q = \kappa h_q` for the
+curvature $`\kappa = w''(x) / (1 + w'(x)^2)^{3/2}` of the graph
+({forward}`TauCeti.boundarySecondFundamentalForm_graphEpigraph_eq_smul`).
 -/
 
 public section
@@ -54,24 +59,24 @@ local notation "π₁" => (EuclideanSpace.proj (1 : Fin 2) : EuclideanSpace ℝ 
 /-- The Euclidean plane. -/
 local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
-/-- The function `f(x, y) = w(x) - y` on the plane, whose sublevel `{f ≤ 0}` is the region above
-the graph of `w` and whose zero level is the graph. -/
+/-- The function $`f(x, y) = w(x) - y` on the plane, whose sublevel $`\{f \le 0\}` is the region
+above the graph of {lean}`w` and whose zero level is the graph. -/
 abbrev graphSub (w : ℝ → ℝ) : ℝ² → ℝ :=
   fun p ↦ w (p 0) - p 1
 
 variable {w : ℝ → ℝ}
 
-/-- The derivative of `f(x, y) = w(x) - y` is `v ↦ w'(x) v₀ - v₁`. -/
+/-- The derivative of $`f(x, y) = w(x) - y` is $`v \mapsto w'(x) v_0 - v_1`. -/
 theorem hasFDerivAt_graphSub (p : ℝ²) (hw : DifferentiableAt ℝ w (p 0)) :
     HasFDerivAt (graphSub w) (deriv w (p 0) • π₀ - π₁) p :=
   (hw.hasDerivAt.comp_hasFDerivAt p (π₀).hasFDerivAt).sub (π₁).hasFDerivAt
 
-/-- The smoothness of `f(x, y) = w(x) - y` on the plane, for `w` of class `C^k`. -/
+/-- The smoothness of $`f(x, y) = w(x) - y` on the plane, for {lean}`w` of class $`C^k`. -/
 theorem contMDiff_graphSub {k : ℕ∞ω} (hw : ContDiff ℝ k w) :
     ContMDiff 𝓘(ℝ, ℝ²) 𝓘(ℝ) k (graphSub w) :=
   ((hw.comp (π₀).contDiff).sub (π₁).contDiff).contMDiff
 
-/-- On the flat plane, the gradient of `f(x, y) = w(x) - y` is `(w'(x), -1)`. -/
+/-- On the flat plane, the gradient of $`f(x, y) = w(x) - y` is $`(w'(x), -1)`. -/
 theorem mgradient_graphSub (p : ℝ²) (hw : DifferentiableAt ℝ w (p 0)) :
     Manifold.mgradient 𝓘(ℝ, ℝ²) (graphSub w) p = !₂[deriv w (p 0), -1] := by
   have h : HasGradientAt (graphSub w) !₂[deriv w (p 0), -1] p := by
@@ -82,7 +87,7 @@ theorem mgradient_graphSub (p : ℝ²) (hw : DifferentiableAt ℝ w (p 0)) :
     ring
   exact (Manifold.mgradient_eq_gradient_of_eq rfl _ _).trans h.gradient
 
-/-- On the flat plane, the gradient of `f(x, y) = w(x) - y` has length `√(1 + w'(x)²)`. -/
+/-- On the flat plane, the gradient of $`f(x, y) = w(x) - y` has length $`\sqrt{1 + w'(x)^2}`. -/
 theorem norm_mgradient_graphSub (p : ℝ²) (hw : DifferentiableAt ℝ w (p 0)) :
     ‖Manifold.mgradient 𝓘(ℝ, ℝ²) (graphSub w) p‖ = √(1 + deriv w (p 0) ^ 2) := by
   rw [Manifold.norm_mgradient_eq_norm_gradient_of_eq rfl,
@@ -90,8 +95,8 @@ theorem norm_mgradient_graphSub (p : ℝ²) (hw : DifferentiableAt ℝ w (p 0)) 
     EuclideanSpace.norm_eq]
   simp [Fin.sum_univ_two, add_comm]
 
-/-- Every value of `f(x, y) = w(x) - y` on the plane is regular: its derivative
-`v ↦ w'(x) v₀ - v₁` is onto. -/
+/-- Every value of $`f(x, y) = w(x) - y` on the plane is regular: its derivative
+$`v \mapsto w'(x) v_0 - v_1` is onto. -/
 theorem isRegularValue_graphSub (hw : Differentiable ℝ w) (a : ℝ) :
     IsRegularValue 𝓘(ℝ, ℝ²) 𝓘(ℝ) (graphSub w) a := by
   rw [isRegularValue_iff]
@@ -102,7 +107,7 @@ theorem isRegularValue_graphSub (hw : Differentiable ℝ w) (a : ℝ) :
   rw [(hasFDerivAt_graphSub p (hw _)).fderiv]
   simp
 
-/-- On the flat plane, the Hessian of `f(x, y) = w(x) - y` is `w''(x) v₀ v'₀`. -/
+/-- On the flat plane, the Hessian of $`f(x, y) = w(x) - y` is $`w''(x) v_0 v'_0`. -/
 private theorem hessian_graphSub (hw : ContDiff ℝ 2 w) (p : ℝ²)
     (v v' : TangentSpace 𝓘(ℝ, ℝ²) p) :
     Manifold.hessian 𝓘(ℝ, ℝ²) (graphSub w) p v v' =
@@ -127,16 +132,17 @@ private theorem hessian_graphSub (hw : ContDiff ℝ 2 w) (p : ℝ²)
     simp only [ContinuousLinearMap.smulRight_apply, FunLike.coe_smul, Pi.smul_apply, smul_eq_mul]
   exact key v v'
 
-/-- The region `{y ≥ w(x)} = {w(x) - y ≤ 0}` above the graph of `w` in the plane. -/
+/-- The region $`\{y \ge w(x)\} = \{w(x) - y \le 0\}` above the graph of {lean}`w` in the plane. -/
 abbrev graphEpigraph (w : ℝ → ℝ) : Set ℝ² :=
   {p : ℝ² | graphSub w p ≤ 0}
 
-/-- A point lies in the region above the graph of `w` exactly when `y ≥ w(x)`. -/
+/-- A point lies in the region above the graph of {lean}`w` exactly when $`y \ge w(x)`. -/
 theorem mem_graphEpigraph_iff {p : ℝ²} : p ∈ graphEpigraph w ↔ w (p 0) ≤ p 1 :=
   sub_nonpos
 
-/-- The half-space atlas of the region `{y ≥ w(x)} = {w(x) - y ≤ 0}` above the graph of `w`:
-`TauCeti.scalarRegularSublevelChartedSpace` for `w(x) - y` at its regular value `0`. -/
+/-- The half-space atlas of the region $`\{y \ge w(x)\} = \{w(x) - y \le 0\}` above the graph of
+{lean}`w`: {name}`TauCeti.scalarRegularSublevelChartedSpace` for $`w(x) - y` at its regular value
+$`0`. -/
 abbrev graphEpigraphChartedSpace (hw : ContDiff ℝ ∞ w) :
     ChartedSpace (EuclideanHalfSpace (1 + 1)) (graphEpigraph w) :=
   scalarRegularSublevelChartedSpace ((contMDiff_graphSub hw).of_le ENat.LEInfty.out)
@@ -150,8 +156,8 @@ theorem isManifold_graphEpigraph (hw : ContDiff ℝ ∞ w) :
   isManifold_scalarRegularSublevel (isRegularValue_graphSub (hw.differentiable (by simp)) 0)
     (finrank_euclideanSpace_fin (𝕜 := ℝ) (n := 2)) ENat.LEInfty.out (contMDiff_graphSub hw)
 
-/-- The boundary of the region above the graph of `w` is the graph `y = w(x)`, the level
-`w(x) - y = 0`. -/
+/-- The boundary of the region above the graph of {lean}`w` is the graph $`y = w(x)`, the level
+$`w(x) - y = 0`. -/
 theorem boundary_graphEpigraph (hw : ContDiff ℝ ∞ w) :
     letI := graphEpigraphChartedSpace hw
     (𝓡∂ (1 + 1)).boundary (graphEpigraph w) =
@@ -161,8 +167,8 @@ theorem boundary_graphEpigraph (hw : ContDiff ℝ ∞ w) :
     (contMDiff_graphSub (hw.of_le (by simp)))).trans
     (Set.ext fun _ ↦ sub_eq_zero.trans eq_comm)
 
-/-- The metric of the region above the graph of `w` pulled back along the inclusion
-(`TauCeti.scalarRegularSublevelMetric`), as a Riemannian bundle structure. -/
+/-- The metric of the region above the graph of {lean}`w` pulled back along the inclusion
+({name}`TauCeti.scalarRegularSublevelMetric`), as a Riemannian bundle structure. -/
 abbrev graphEpigraphRiemannianBundle (hw : ContDiff ℝ ∞ w) :
     letI := graphEpigraphChartedSpace hw
     haveI := isManifold_graphEpigraph hw
@@ -173,7 +179,7 @@ abbrev graphEpigraphRiemannianBundle (hw : ContDiff ℝ ∞ w) :
     (isRegularValue_graphSub (hw.differentiable (by simp)) 0)
     (finrank_euclideanSpace_fin (𝕜 := ℝ) (n := 2))).toRiemannianMetric⟩
 
-/-- The pulled-back metric of the region above the graph of `w` is smooth. -/
+/-- The pulled-back metric of the region above the graph of {lean}`w` is smooth. -/
 theorem isContMDiffRiemannianBundle_graphEpigraph (hw : ContDiff ℝ ∞ w) :
     letI := graphEpigraphChartedSpace hw
     haveI := isManifold_graphEpigraph hw
@@ -190,9 +196,12 @@ theorem isContMDiffRiemannianBundle_graphEpigraph (hw : ContDiff ℝ ∞ w) :
       (isRegularValue_graphSub (hw.differentiable (by simp)) 0)
       (finrank_euclideanSpace_fin (𝕜 := ℝ) (n := 2))).contMDiff, fun _ _ _ ↦ rfl⟩
 
-/-- **The second fundamental form of the graph `y = w(x)`** bounding the region above it, at
-`q = (x, w(x))`: `II_q(u, u') = w''(x) (dj dι u)₀ (dj dι u')₀ / |grad f|` for
-`f(x, y) = w(x) - y`, where `|grad f| = √(1 + w'(x)²)` (`TauCeti.norm_mgradient_graphSub`). -/
+/-- *The second fundamental form of the graph $`y = w(x)`* bounding the region above it, at
+$`q = (x, w(x))`:
+$`II_q(u, u') = w''(x) (dj\, d\iota\, u)_0 (dj\, d\iota\, u')_0 / |\operatorname{grad} f|` for
+$`f(x, y) = w(x) - y`, where $`|\operatorname{grad} f| = \sqrt{1 + w'(x)^2}`
+({name}`TauCeti.norm_mgradient_graphSub`).
+-/
 theorem boundarySecondFundamentalForm_graphEpigraph_apply (hw : ContDiff ℝ ∞ w)
     (q : letI := graphEpigraphChartedSpace hw
       (𝓡∂ (1 + 1)).boundary (graphEpigraph w))
@@ -220,8 +229,8 @@ theorem boundarySecondFundamentalForm_graphEpigraph_apply (hw : ContDiff ℝ ∞
     (finrank_euclideanSpace_fin (𝕜 := ℝ) (n := 2)) q u u',
     hessian_graphSub (hw.of_le (by simp))]
 
-/-- A tangent vector of the graph `y = w(x)` at `q = (x, w(x))` lies on the tangent line
-`v₁ = w'(x) v₀`. -/
+/-- A tangent vector of the graph $`y = w(x)` at $`q = (x, w(x))` lies on the tangent line
+$`v_1 = w'(x) v_0`. -/
 theorem proj_one_mfderiv_graphEpigraph (hw : ContDiff ℝ ∞ w)
     (q : letI := graphEpigraphChartedSpace hw
       (𝓡∂ (1 + 1)).boundary (graphEpigraph w))
@@ -248,7 +257,7 @@ theorem proj_one_mfderiv_graphEpigraph (hw : ContDiff ℝ ∞ w)
   have h3 := h0.symm.trans (key _)
   linarith
 
-/-- A nonzero tangent vector of the graph `y = w(x)` has nonzero first coordinate. -/
+/-- A nonzero tangent vector of the graph $`y = w(x)` has nonzero first coordinate. -/
 theorem proj_zero_mfderiv_graphEpigraph_ne_zero (hw : ContDiff ℝ ∞ w)
     (q : letI := graphEpigraphChartedSpace hw
       (𝓡∂ (1 + 1)).boundary (graphEpigraph w))
@@ -281,8 +290,9 @@ theorem proj_zero_mfderiv_graphEpigraph_ne_zero (hw : ContDiff ℝ ∞ w)
   rw [map_zero, map_zero]
   exact hV
 
-/-- On the tangent line of the graph `y = w(x)` at `q = (x, w(x))`, `II_q(u, u) = c b(u, u)` with
-`c = w''(x) / |grad f|` and the positive definite form `b(u, u') = (dj dι u)₀ (dj dι u')₀`. -/
+/-- On the tangent line of the graph $`y = w(x)` at $`q = (x, w(x))`, $`II_q(u, u) = c\, b(u, u)`
+with $`c = w''(x) / |\operatorname{grad} f|` and the positive definite form
+$`b(u, u') = (dj\, d\iota\, u)_0 (dj\, d\iota\, u')_0`. -/
 private theorem exists_boundarySecondFundamentalForm_graphEpigraph_eq_mul (hw : ContDiff ℝ ∞ w)
     (q : letI := graphEpigraphChartedSpace hw
       (𝓡∂ (1 + 1)).boundary (graphEpigraph w)) :
@@ -320,8 +330,8 @@ private theorem exists_boundarySecondFundamentalForm_graphEpigraph_eq_mul (hw : 
   rw [boundarySecondFundamentalForm_graphEpigraph_apply, hb]
   ring
 
-/-- **Convexity of a graph.** The boundary of the region above the graph of a smooth `w` is convex
-at `q = (x, w(x))` exactly when `w''(x) ≥ 0`. -/
+/-- *Convexity of a graph.* The boundary of the region above the graph of a smooth {lean}`w` is
+convex at $`q = (x, w(x))` exactly when $`w''(x) \ge 0`. -/
 theorem isConvexAt_graphEpigraph_iff (hw : ContDiff ℝ ∞ w)
     (q : letI := graphEpigraphChartedSpace hw
       (𝓡∂ (1 + 1)).boundary (graphEpigraph w)) :
@@ -339,8 +349,8 @@ theorem isConvexAt_graphEpigraph_iff (hw : ContDiff ℝ ∞ w)
     ((isRegularValue_graphSub (hw.differentiable (by simp)) _).isRegularPoint
       rfl).mgradient_ne_zero), zero_mul]
 
-/-- **Strict convexity of a graph.** The boundary of the region above the graph of a smooth `w`
-is strictly convex at `q = (x, w(x))` exactly when `w''(x) > 0`. -/
+/-- *Strict convexity of a graph.* The boundary of the region above the graph of a smooth {lean}`w`
+is strictly convex at $`q = (x, w(x))` exactly when $`w''(x) > 0`. -/
 theorem isStrictlyConvexAt_graphEpigraph_iff (hw : ContDiff ℝ ∞ w)
     (q : letI := graphEpigraphChartedSpace hw
       (𝓡∂ (1 + 1)).boundary (graphEpigraph w)) :
@@ -358,9 +368,9 @@ theorem isStrictlyConvexAt_graphEpigraph_iff (hw : ContDiff ℝ ∞ w)
     ((isRegularValue_graphSub (hw.differentiable (by simp)) _).isRegularPoint
       rfl).mgradient_ne_zero)]
 
-/-- **The induced metric of the graph `y = w(x)`** at `q = (x, w(x))`:
-`h_q(u, u') = (1 + w'(x)²) (dj dι u)₀ (dj dι u')₀`, since tangent vectors lie on the line
-`v₁ = w'(x) v₀`. -/
+/-- *The induced metric of the graph $`y = w(x)`* at $`q = (x, w(x))`:
+$`h_q(u, u') = (1 + w'(x)^2) (dj\, d\iota\, u)_0 (dj\, d\iota\, u')_0`, since tangent vectors lie on
+the line $`v_1 = w'(x) v_0`. -/
 theorem boundaryInducedForm_graphEpigraph_apply (hw : ContDiff ℝ ∞ w)
     (q : letI := graphEpigraphChartedSpace hw
       (𝓡∂ (1 + 1)).boundary (graphEpigraph w))
@@ -394,9 +404,9 @@ theorem boundaryInducedForm_graphEpigraph_apply (hw : ContDiff ℝ ∞ w)
   rw [TauCeti.Manifold.inner_tangentSpace_vectorSpace]
   exact key _ _ _ (proj_one_mfderiv_graphEpigraph hw q u) (proj_one_mfderiv_graphEpigraph hw q u')
 
-/-- **The curvature of the graph `y = w(x)`.** At `q = (x, w(x))` the second fundamental form of
-the boundary of the region above the graph is `κ` times the induced metric, for the curvature
-`κ = w''(x) / (1 + w'(x)²)^1.5` of the graph. -/
+/-- *The curvature of the graph $`y = w(x)`.* At $`q = (x, w(x))` the second fundamental form of
+the boundary of the region above the graph is $`\kappa` times the induced metric, for the curvature
+$`\kappa = w''(x) / (1 + w'(x)^2)^{1.5}` of the graph. -/
 theorem boundarySecondFundamentalForm_graphEpigraph_eq_smul (hw : ContDiff ℝ ∞ w)
     (q : letI := graphEpigraphChartedSpace hw
       (𝓡∂ (1 + 1)).boundary (graphEpigraph w)) :

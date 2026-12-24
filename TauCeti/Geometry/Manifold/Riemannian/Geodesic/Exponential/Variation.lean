@@ -14,92 +14,101 @@ import TauCeti.Geometry.Manifold.ContMDiff.Curve
 import TauCeti.Geometry.Manifold.ContMDiff.Prod
 import TauCeti.Geometry.Manifold.MFDeriv.Chart.EndpointVariation
 import TauCeti.Geometry.Manifold.Riemannian.Distance
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Exponential variations of a curve
 
-Let `γ : ℝ → M` be a curve in a Riemannian manifold and `V` a tangent field along `γ`. The
-**exponential variation** `TauCeti.Manifold.exponentialVariation I γ V` is the two-parameter
-family `(s, t) ↦ exp_(γ t) (s • V t)`. Its central curve is `γ` and its variation field is `V`.
-It is jointly `C^n` at every point `(s, t)` with `s • V t` in the domain of the exponential map
-at `γ t`, as soon as the lift of `V` to the tangent bundle is `C^n` at `t`. In particular it is
-`C^n` along the central curve. Neither completeness nor a normal neighbourhood containing the
-curve is needed.
+Let $`\gamma : \mathbb{R} \to M` be a curve in a Riemannian manifold and $`V` a tangent field along
+$`\gamma`. The *exponential variation* {forward}`TauCeti.Manifold.exponentialVariation` of
+$`\gamma` along $`V` (with model $`I`) is the two-parameter family
+$`(s, t) \mapsto \exp_{\gamma t} (s \cdot V t)`. Its central curve is $`\gamma`
+and its variation field is $`V`. It is jointly $`C^n` at every point $`(s, t)` with $`s \cdot V t`
+in the domain of the exponential map at $`\gamma t`, as soon as the lift of $`V` to the tangent
+bundle is $`C^n` at $`t`. In particular it is $`C^n` along the central curve. Neither completeness
+nor a normal neighbourhood containing the curve is needed.
 
-For each `t`, the transverse curve `s ↦ exp_(γ t) (s • V t)` is the maximal geodesic from `γ t`
-with initial velocity `V t`. Over an open set `S` of parameters `t` on which the lift of `V` is
-continuous, the pairs `(s, t)` with `s • V t` in the domain of the exponential map at `γ t` form an
-open subset of the plane, on which the exponential variation is as regular as the lift of `V`.
-When `γ` is a curve in a surface and `V` a unit normal field along it, this is the map of the
-Fermi coordinates of `γ`. If `γ` lies on the zero set of a function `ρ` whose derivative is
-positive on `V`, the transverse geodesics from all the points of `γ` near a given one enter
-`{ρ > 0}` at once and stay there on a common initial interval: for instance, normal geodesics
-leaving the boundary of a domain inwards enter the domain.
+For each $`t`, the transverse curve $`s \mapsto \exp_{\gamma t} (s \cdot V t)` is the maximal
+geodesic from $`\gamma t` with initial velocity $`V t`. Over an open set $`S` of parameters $`t` on
+which the lift of $`V` is continuous, the pairs $`(s, t)` with $`s \cdot V t` in the domain of the
+exponential map at $`\gamma t` form an open subset of the plane, on which the exponential variation
+is as regular as the lift of $`V`. When $`\gamma` is a curve in a surface and $`V` a unit normal
+field along it, this is the map of the Fermi coordinates of $`\gamma`. If $`\gamma` lies on the zero
+set of a function $`\rho` whose derivative is positive on $`V`, the transverse geodesics from all
+the points of $`\gamma` near a given one enter $`\{\rho > 0\}` at once and stay there on a common
+initial interval: for instance, normal geodesics leaving the boundary of a domain inwards enter the
+domain.
 
-Combined with an endpoint correction in a chart, the exponential variation realizes every `C^n`
-field `V` along `γ` on the segment between `a` and `b ≠ a` as the variation field of a `C^n`
-variation whose curves pass through a prescribed curve `σ` at parameter `a` for `s` near `0`,
-with `σ 0 = γ a` and velocity `V a`, and follow the geodesic `s ↦ exp_(γ b) (s • V b)` at
-parameter `b`, which is fixed when `V b = 0`. The prescribed moving endpoint may be either end.
-For two fields `V, W` on adjacent intervals `[a, c]` and `[c, b]`, with `a < c ≤ b` and
-`V c = W c`, the two variation branches can be chosen with matching moving vertices at `c`,
-while the left endpoint follows `σ` near `0` and the right endpoint is fixed when `W b = 0`.
-The assembled family agrees with each branch on its closed interval. This realizes fields
-with a corner as piecewise curve variations for variational arguments.
+Combined with an endpoint correction in a chart, the exponential variation realizes every $`C^n`
+field $`V` along $`\gamma` on the segment between $`a` and $`b \ne a` as the variation field of a
+$`C^n` variation whose curves pass through a prescribed curve $`\sigma` at parameter $`a` for $`s`
+near $`0`, with $`\sigma 0 = \gamma a` and velocity $`V a`, and follow the geodesic
+$`s \mapsto \exp_{\gamma b} (s \cdot V b)` at parameter $`b`, which is fixed when $`V b = 0`. The
+prescribed moving endpoint may be either end. For two fields $`V, W` on adjacent intervals $`[a, c]`
+and $`[c, b]`, with $`a < c \le b` and $`V c = W c`, the two variation branches can be chosen with
+matching moving vertices at $`c`, while the left endpoint follows $`\sigma` near $`0` and the right
+endpoint is fixed when $`W b = 0`. The assembled family agrees with each branch on its closed
+interval. This realizes fields with a corner as piecewise curve variations for variational
+arguments.
 
-Every continuous piecewise `C^n` interval section also has an exponential realization on a
-common interval of variation parameters. A finite partition witnesses joint `C^n` regularity
-within each closed piece, and every nearby curve is piecewise `C^n`. The construction uses
+Every continuous piecewise $`C^n` interval section also has an exponential realization on a
+common interval of variation parameters. A finite partition witnesses joint $`C^n` regularity
+within each closed piece, and every nearby curve is piecewise $`C^n`. The construction uses
 only the interval values of the section; any endpoint where the section vanishes is fixed.
 
 ## Main definitions and results
 
-* `TauCeti.Manifold.exponentialVariation`: the exponential variation of a curve along a field.
-* `TauCeti.Manifold.exponentialVariation_zero`: its central curve is the original curve.
-* `TauCeti.Manifold.variationField_exponentialVariation` and
-  `TauCeti.Manifold.variationField_exponentialVariation_eq`: its variation field is the given field.
-* `TauCeti.Manifold.contMDiffAt_exponentialVariation`: its joint regularity on the domain of the
-  exponential map.
-* `TauCeti.Manifold.contMDiffAt_exponentialVariation_zero`: its joint regularity along the
+* {forward}`TauCeti.Manifold.exponentialVariation`: the exponential variation of a curve along a
+  field.
+* {forward}`TauCeti.Manifold.exponentialVariation_zero`: its central curve is the original curve.
+* {forward}`TauCeti.Manifold.variationField_exponentialVariation` and
+  {forward}`TauCeti.Manifold.variationField_exponentialVariation_eq`: its variation field is the
+  given field.
+* {forward}`TauCeti.Manifold.contMDiffAt_exponentialVariation`: its joint regularity on the domain
+  of the exponential map.
+* {forward}`TauCeti.Manifold.contMDiffAt_exponentialVariation_zero`: its joint regularity along the
   central curve.
-* `TauCeti.Manifold.exponentialVariation_apply_eq_of_eq`: an endpoint-periodic field has
+* {forward}`TauCeti.Manifold.exponentialVariation_apply_eq_of_eq`: an endpoint-periodic field has
   exponential variation with equal endpoint values; with the regularity and domain hypotheses of
   the homotopy results, these are closed loops.
-* `TauCeti.Manifold.eventually_forall_smul_mem_expDomain` and
-  `TauCeti.Manifold.eventually_forall_unitInterval_smul_mem_expDomain`: scaled field values stay
-  in the exponential domain for all small parameters, uniformly on an interval (and on a unit
+* {forward}`TauCeti.Manifold.eventually_forall_smul_mem_expDomain` and
+  {forward}`TauCeti.Manifold.eventually_forall_unitInterval_smul_mem_expDomain`: scaled field values
+  stay in the exponential domain for all small parameters, uniformly on an interval (and on a unit
   interval in the factor).
-* `TauCeti.Manifold.contMDiffOn_exponentialVariation_of_mem_expDomain`: a fixed slice of the
-  exponential variation is `C^n` on `S` when its scaled values stay in the exponential domain on
-  `S`.
-* `TauCeti.Manifold.isGeodesicCurveOnFrom_exponentialVariation`: its transverse curves are the
-  geodesics leaving the curve with the velocities given by the field.
-* `TauCeti.Manifold.acceleration_exponentialVariation_zero`: its transverse curves have zero
-  covariant acceleration at `s = 0`.
-* `TauCeti.Manifold.isLocalMin_pathELength_exponentialVariation_of_eq_edist`: a length-minimizing
-  curve is a local minimum along fixed-endpoint exponential variations.
-* `TauCeti.Manifold.isFixedEndpointVariation_exponentialVariation`: when `V` has a `ContMDiffAt`
-  lift at every point of `uIcc a b` (including both endpoints) and vanishes at `a` and `b`, the
-  exponential variation is a fixed-endpoint variation.
-* `TauCeti.Manifold.exists_contMDiffAt_exponentialVariation_eqOn`: a closed-interval `C^k`
-  section lift agrees on `uIcc a b` with a two-sided `C^k` lift having the same exponential
-  variation on `uIcc a b`.
-* `TauCeti.Manifold.isOpen_setOfPred_smul_mem_expDomain`: its natural domain over an open set of
-  parameters is open.
-* `TauCeti.Manifold.contMDiffOn_exponentialVariation`: its joint regularity on that domain.
-* `TauCeti.Manifold.eventually_pos_on_initial_interval_comp_exponentialVariation`: its transverse
-  geodesics from a zero set of `ρ` enter `{ρ > 0}` on a common initial interval.
-* `TauCeti.Manifold.exists_contMDiffAt_variationField_eq`: every `C^n` field along a curve is the
-  variation field of a `C^n` variation with a prescribed moving endpoint at either end.
-* `TauCeti.Manifold.exists_contMDiffAt_variationField_pair_eq`: two fields agreeing at their
-  join are realized by a piecewise family with regular branches and matching moving vertices.
-* `TauCeti.Manifold.PiecewiseContMDiffSectionAlong.exists_contMDiffOn_variationField_eq`:
+* {forward}`TauCeti.Manifold.contMDiffOn_exponentialVariation_of_mem_expDomain`: a fixed slice of
+  the exponential variation is $`C^n` on $`S` when its scaled values stay in the exponential domain
+  on $`S`.
+* {forward}`TauCeti.Manifold.isGeodesicCurveOnFrom_exponentialVariation`: its transverse curves are
+  the geodesics leaving the curve with the velocities given by the field.
+* {forward}`TauCeti.Manifold.acceleration_exponentialVariation_zero`: its transverse curves have
+  zero covariant acceleration at $`s = 0`.
+* {forward}`TauCeti.Manifold.isLocalMin_pathELength_exponentialVariation_of_eq_edist`: a
+  length-minimizing curve is a local minimum along fixed-endpoint exponential variations.
+* {forward}`TauCeti.Manifold.isFixedEndpointVariation_exponentialVariation`: when $`V` has a
+  {name}`ContMDiffAt` lift at every point of $`\operatorname{uIcc}(a, b)` (including both endpoints)
+  and vanishes at $`a` and $`b`, the exponential variation is a fixed-endpoint variation.
+* {forward}`TauCeti.Manifold.exists_contMDiffAt_exponentialVariation_eqOn`: a closed-interval $`C^k`
+  section lift agrees on $`\operatorname{uIcc}(a, b)` with a two-sided $`C^k` lift having the same
+  exponential variation on $`\operatorname{uIcc}(a, b)`.
+* {forward}`TauCeti.Manifold.isOpen_setOfPred_smul_mem_expDomain`: its natural domain over an open
+  set of parameters is open.
+* {forward}`TauCeti.Manifold.contMDiffOn_exponentialVariation`: its joint regularity on that domain.
+* {forward}`TauCeti.Manifold.eventually_pos_on_initial_interval_comp_exponentialVariation`: its
+  transverse geodesics from a zero set of $`\rho` enter $`\{\rho > 0\}` on a common initial
+  interval.
+* {forward}`TauCeti.Manifold.exists_contMDiffAt_variationField_eq`: every $`C^n` field along a curve
+  is the variation field of a $`C^n` variation with a prescribed moving endpoint at either end.
+* {forward}`TauCeti.Manifold.exists_contMDiffAt_variationField_pair_eq`: two fields agreeing at
+  their join are realized by a piecewise family with regular branches and matching moving vertices.
+* {forward}`TauCeti.Manifold.PiecewiseContMDiffSectionAlong.exists_contMDiffOn_variationField_eq`:
   a piecewise smooth interval section is realized on a finite partition, with a common
   interval of variation parameters and its exact exponential endpoint values.
 
 ## References
 
-* J. M. Lee, *Introduction to Riemannian Manifolds*, 2nd ed., Springer GTM 176 (2018),
+* J. M. Lee, _Introduction to Riemannian Manifolds_, 2nd ed., Springer GTM 176 (2018),
   Chapter 5 (tubular neighbourhoods and Fermi coordinates) and Chapter 6 (variations of curves).
 -/
 
@@ -121,8 +130,8 @@ variable
   (γ : ℝ → M) (V : ∀ t, TangentSpace I (γ t))
 
 variable (I) in
-/-- The exponential variation `(s, t) ↦ exp_(γ t) (s • V t)` of the curve `γ` along the tangent
-field `V`. -/
+/-- The exponential variation $`(s, t) \mapsto \exp_{\gamma t} (s \cdot V t)` of the curve {lean}`γ`
+along the tangent field {lean}`V`. -/
 def exponentialVariation (s t : ℝ) : M :=
   riemannianExp I M (γ t) (s • V t)
 
@@ -151,8 +160,9 @@ theorem variationField_exponentialVariation_eq :
     variationField I (exponentialVariation I γ V) = V :=
   funext (variationField_exponentialVariation γ V)
 
-/-- The exponential variation is jointly `C^n` at every `(s, t)` with `s • V t` in the domain of
-the exponential map at `γ t`, when the lift of `V` to the tangent bundle is `C^n` at `t`. -/
+/-- The exponential variation is jointly $`C^n` at every $`(s, t)` with {lean}`s • V t` in the
+domain of the exponential map at {lean}`γ t`, when the lift of {lean}`V` to the tangent bundle is
+$`C^n` at {lean}`t`. -/
 theorem contMDiffAt_exponentialVariation {n : ℕ∞} {s t : ℝ}
     (hV : ContMDiffAt 𝓘(ℝ, ℝ) I.tangent n (fun t ↦ TotalSpace.mk' E (γ t) (V t)) t)
     (hv : s • V t ∈ expDomain I M (γ t)) :
@@ -169,8 +179,8 @@ theorem contMDiffAt_exponentialVariation {n : ℕ∞} {s t : ℝ}
       (isOpen_setOfPred_mem_expDomain.mem_nhds hv)).of_le (by exact_mod_cast le_top)
   exact hexp.comp (s, t) hinput
 
-/-- The exponential variation is jointly `C^n` at every point `(0, t)` of the central curve where
-the lift of `V` to the tangent bundle is `C^n`. -/
+/-- The exponential variation is jointly $`C^n` at every point $`(0, t)` of the central curve where
+the lift of {lean}`V` to the tangent bundle is $`C^n`. -/
 theorem contMDiffAt_exponentialVariation_zero {n : ℕ∞} {t : ℝ}
     (hV : ContMDiffAt 𝓘(ℝ, ℝ) I.tangent n (fun t ↦ TotalSpace.mk' E (γ t) (V t)) t) :
     ContMDiffAt 𝓘(ℝ, ℝ × ℝ) I n
@@ -178,7 +188,7 @@ theorem contMDiffAt_exponentialVariation_zero {n : ℕ∞} {t : ℝ}
   contMDiffAt_exponentialVariation γ V hV (by simp)
 
 omit [I.Boundaryless] [T2Space M] in
-/-- Replacing the field `V` by `-V` reverses the variation parameter of the exponential
+/-- Replacing the field {lean}`V` by $`-V` reverses the variation parameter of the exponential
 variation. -/
 @[simp]
 theorem exponentialVariation_neg (s : ℝ) :
@@ -186,8 +196,9 @@ theorem exponentialVariation_neg (s : ℝ) :
   funext t
   simp only [exponentialVariation_apply, Pi.neg_apply, smul_neg, neg_smul]
 
-/-- For each `t`, the transverse curve `s ↦ exp_(γ t) (s • V t)` of the exponential variation is a
-geodesic on the maximal geodesic interval of `V t`, leaving `γ t` with velocity `V t`. -/
+/-- For each {lean}`t`, the transverse curve $`s \mapsto \exp_{\gamma t} (s \cdot V t)` of the
+exponential variation is a geodesic on the maximal geodesic interval of {lean}`V t`, leaving
+{lean}`γ t` with velocity {lean}`V t`. -/
 theorem isGeodesicCurveOnFrom_exponentialVariation (t : ℝ) :
     IsGeodesicCurveOnFrom I (fun s ↦ exponentialVariation I γ V s t)
       (geodesicInterval I M (γ t) (V t)) (γ t) (V t) := by
@@ -196,8 +207,8 @@ theorem isGeodesicCurveOnFrom_exponentialVariation (t : ℝ) :
   rw [hcurve]
   exact isGeodesicCurveOnFrom_maximalGeodesic (γ t) (V t)
 
-/-- At `s = 0`, every transverse curve `s ↦ exp_(γ t) (s • V t)` of the exponential variation has
-zero covariant acceleration. -/
+/-- At $`s = 0`, every transverse curve $`s \mapsto \exp_{\gamma t} (s \cdot V t)` of the
+exponential variation has zero covariant acceleration. -/
 @[simp]
 theorem acceleration_exponentialVariation_zero (t : ℝ) :
     acceleration (leviCivitaConnection I M) (fun s ↦ exponentialVariation I γ V s t) 0 = 0 := by
@@ -207,10 +218,10 @@ theorem acceleration_exponentialVariation_zero (t : ℝ) :
   rw [hcurve]
   exact acceleration_maximalGeodesic_eq_zero zero_mem_geodesicInterval
 
-/-- If `V` vanishes at `a` and `b` and its tangent-bundle lift is `ContMDiffAt` (`C^n`) at every
-point of `uIcc a b`, including both endpoints `a` and `b` (two-sided regularity rather than mere
-`ContMDiffOn`), then its exponential variation is a `C^n` fixed-endpoint variation between `a`
-and `b`. -/
+/-- If {lean}`V` vanishes at {lean}`a` and {lean}`b` and its tangent-bundle lift is
+{name}`ContMDiffAt` ($`C^n`) at every point of {lean}`uIcc a b`, including both endpoints {lean}`a`
+and {lean}`b` (two-sided regularity rather than mere {name}`ContMDiffOn`), then its exponential
+variation is a $`C^n` fixed-endpoint variation between {lean}`a` and {lean}`b`. -/
 theorem isFixedEndpointVariation_exponentialVariation {n : ℕ∞} {a b : ℝ}
     (hV : ∀ t ∈ uIcc a b,
       ContMDiffAt 𝓘(ℝ, ℝ) I.tangent n (fun r ↦ TotalSpace.mk' E (γ r) (V r)) t)
@@ -252,9 +263,10 @@ theorem isLocalMin_pathELength_exponentialVariation_of_eq_edist
   simpa only [F, hsa, hsb, exponentialVariation_zero] using hdist
 
 omit [T2Space M] in
-/-- A `C^k` (`k : ℕ`) section lift `(γ, V)` on `uIcc a b` agrees on `uIcc a b` with a pair
-`(γ', V')` whose tangent-bundle lift is two-sided `C^k` at every point of `uIcc a b`, and whose
-exponential variation agrees with `exponentialVariation I γ V` on `uIcc a b` for every `s`. -/
+/-- A $`C^k` ($`k : \mathbb{N}`) section lift $`(\gamma, V)` on {lean}`uIcc a b` agrees on
+{lean}`uIcc a b` with a pair $`(\gamma', V')` whose tangent-bundle lift is two-sided $`C^k` at every
+point of {lean}`uIcc a b`, and whose exponential variation agrees with
+{lean}`exponentialVariation I γ V` on {lean}`uIcc a b` for every $`s`. -/
 theorem exists_contMDiffAt_exponentialVariation_eqOn {k : ℕ} {a b : ℝ}
     (hV : ContMDiffOn 𝓘(ℝ, ℝ) I.tangent k (fun t ↦ TotalSpace.mk' E (γ t) (V t)) (uIcc a b)) :
     ∃ (γ' : ℝ → M) (V' : ∀ t, TangentSpace I (γ' t)),
@@ -268,9 +280,9 @@ theorem exists_contMDiffAt_exponentialVariation_eqOn {k : ℕ} {a b : ℝ}
   refine ⟨fun t ↦ (σ t).proj, fun t ↦ (σ t).snd, hσ, fun t ht ↦ hEq ht, fun s t ht ↦ ?_⟩
   exact congrArg (fun z : TangentBundle I M ↦ riemannianExp I M z.proj (s • z.snd)) (hEq ht)
 
-/-- Let `S` be an open set of parameters on which the lift of `V` to the tangent bundle is
-continuous. The pairs `(s, t)` with `t ∈ S` and `s • V t` in the domain of the exponential map at
-`γ t` form an open subset of the plane. -/
+/-- Let {lean}`S` be an open set of parameters on which the lift of {lean}`V` to the tangent bundle
+is continuous. The pairs $`(s, t)` with $`t \in S` and $`s \cdot V t` in the domain of the
+exponential map at $`\gamma t` form an open subset of the plane. -/
 theorem isOpen_setOfPred_smul_mem_expDomain {S : Set ℝ} (hS : IsOpen S)
     (hV : ContinuousOn (fun t ↦ TotalSpace.mk' E (γ t) (V t)) S) :
     IsOpen {z : ℝ × ℝ | z.2 ∈ S ∧ z.1 • V z.2 ∈ expDomain I M (γ z.2)} := by
@@ -281,9 +293,9 @@ theorem isOpen_setOfPred_smul_mem_expDomain {S : Set ℝ} (hS : IsOpen S)
   exact hinput.continuousOn.isOpen_inter_preimage (hS.preimage continuous_snd)
     isOpen_setOfPred_mem_expDomain
 
-/-- If the lift of `V` to the tangent bundle is `C^n` on a set `S` of parameters, the exponential
-variation is jointly `C^n` on the set of pairs `(s, t)` with `t ∈ S` and `s • V t` in the domain of
-the exponential map at `γ t`. -/
+/-- If the lift of {lean}`V` to the tangent bundle is $`C^n` on a set {lean}`S` of parameters, the
+exponential variation is jointly $`C^n` on the set of pairs $`(s, t)` with $`t \in S` and
+$`s \cdot V t` in the domain of the exponential map at $`\gamma t`. -/
 theorem contMDiffOn_exponentialVariation {n : ℕ∞} {S : Set ℝ}
     (hV : ContMDiffOn 𝓘(ℝ, ℝ) I.tangent n (fun t ↦ TotalSpace.mk' E (γ t) (V t)) S) :
     ContMDiffOn 𝓘(ℝ, ℝ × ℝ) I n (fun z : ℝ × ℝ ↦ exponentialVariation I γ V z.1 z.2)
@@ -301,8 +313,9 @@ theorem contMDiffOn_exponentialVariation {n : ℕ∞} {S : Set ℝ}
     contMDiffOn_riemannianExp_tangentBundle.of_le (by exact_mod_cast le_top)
   exact hexp.comp hinput fun _ hz ↦ hz.2
 
-/-- The derivative at `s = 0` of a function `f` along the transverse geodesic
-`s ↦ exp_(γ t) (s • V t)` is the derivative of `f` at `γ t` in the direction `V t`. -/
+/-- The derivative at $`s = 0` of a function {lean}`f` along the transverse geodesic
+$`s \mapsto \exp_{\gamma t} (s \cdot V t)` is the derivative of {lean}`f` at {lean}`γ t` in the
+direction {lean}`V t`. -/
 theorem hasDerivAt_comp_exponentialVariation_zero {F : Type*} [NormedAddCommGroup F]
     [NormedSpace ℝ F] {f : M → F} {t : ℝ} (hf : MDifferentiableAt I 𝓘(ℝ, F) f (γ t)) :
     HasDerivAt (fun s ↦ f (exponentialVariation I γ V s t)) (mvfderiv I f (γ t) (V t)) 0 := by
@@ -315,10 +328,11 @@ theorem hasDerivAt_comp_exponentialVariation_zero {F : Type*} [NormedAddCommGrou
         (isOpen_geodesicInterval.mem_nhds zero_mem_geodesicInterval))
   exact key (γ t) (by simp) hf
 
-/-- **Transverse geodesics enter a superlevel set at once.** Let `ρ` be a `C¹` function vanishing
-on `γ` near `t`, whose derivative at `γ t` is positive on `V t`, and let the lift of `V` be `C¹` at
-`t`. Then there is `τ > 0` such that `ρ (exp_(γ u) (s • V u)) > 0` for all `u` near `t` and all
-`s ∈ (0, τ]`. -/
+/-- *Transverse geodesics enter a superlevel set at once.* Let {lean}`ρ` be a $`C^1` function
+vanishing on {lean}`γ` near {lean}`t`, whose derivative at {lean}`γ t` is positive on {lean}`V t`,
+and let the lift of {lean}`V` be $`C^1` at {lean}`t`. Then there is $`\tau > 0` such that
+$`\rho (\exp_{\gamma u} (s \cdot V u)) > 0` for all $`u` near {lean}`t` and all $`s \in (0, \tau]`.
+-/
 theorem eventually_pos_on_initial_interval_comp_exponentialVariation {t : ℝ} {ρ : M → ℝ}
     (hV : ContMDiffAt 𝓘(ℝ, ℝ) I.tangent 1 (fun t ↦ TotalSpace.mk' E (γ t) (V t)) t)
     (hρ : ContMDiffAt I 𝓘(ℝ, ℝ) 1 ρ (γ t)) (hzero : ∀ᶠ u in 𝓝 t, ρ (γ u) = 0)
@@ -341,12 +355,13 @@ theorem eventually_pos_on_initial_interval_comp_exponentialVariation {t : ℝ} {
     zero_lt_one hφ hpos (hzero.mono fun u hu ↦ by simpa only [exponentialVariation_zero] using hu)
   exact ⟨τ, hτ, h.mono fun u hu s hs ↦ hu s (by rwa [zero_add])⟩
 
-/-- **Realization of a field with a moving endpoint.** Let `γ` be continuous at `a`, and let
-`σ` be `C^n` at `0`, with `1 ≤ n`, `σ 0 = γ a` and velocity `V a` at `0`. For `a ≠ b` there is a
-variation of `γ` with variation field `V` at every parameter. It is jointly `C^n` at `(0, t)`
-wherever the lift of `V` to the tangent bundle is `C^n` at `t`. Its curves pass through `σ s`
-at `a` for `s` near `0` and through `exp_(γ b) (s • V b)` at `b`. In particular the endpoint at
-`b` is fixed when `V b = 0`. -/
+/-- *Realization of a field with a moving endpoint.* Let {lean}`γ` be continuous at {lean}`a`, and
+let {lean}`σ` be $`C^n` at $`0`, with $`1 \le n`, {lean}`σ 0 = γ a` and velocity {lean}`V a` at
+$`0`. For $`a \ne b` there is a variation of {lean}`γ` with variation field {lean}`V` at every
+parameter. It is jointly $`C^n` at $`(0, t)` wherever the lift of {lean}`V` to the tangent bundle is
+$`C^n` at $`t`. Its curves pass through $`\sigma s` at {lean}`a` for $`s` near $`0` and through
+$`\exp_{\gamma b} (s \cdot V b)` at {lean}`b`. In particular the endpoint at {lean}`b` is fixed when
+{lean}`V b = 0`. -/
 theorem exists_contMDiffAt_variationField_eq {n : ℕ∞} (hn : 1 ≤ n) {σ : ℝ → M} {a b : ℝ}
     (hab : a ≠ b) (hγ : ContinuousAt γ a)
     (hσ : ContMDiffAt 𝓘(ℝ, ℝ) I n σ 0) (hbase : γ a = σ 0) (hvel : curveVelocity I σ 0 = V a) :
@@ -367,13 +382,14 @@ theorem exists_contMDiffAt_variationField_eq {n : ℕ∞} (hn : 1 ≤ n) {σ : �
     ((hslice t).mdifferentiableAt (by exact_mod_cast (zero_lt_one.trans_le hn).ne'))).trans
       (variationField_exponentialVariation γ V t)
 
-/-- Two fields `V, W` whose tangent-bundle lifts are `C^n`, `1 ≤ n`, on `Icc a c` and
-`Icc c b`, respectively, with `a < c ≤ b` and `V c = W c`, are realized by variation branches
-jointly `C^n` along `{0} × Icc a c` and `{0} × Icc c b`, with matching moving vertices.
-If `σ` is `C^n` at `0`, starts at `γ a` and has velocity `V a`, the left endpoint follows
-`σ s` for `s` near `0`. The assembled family ends at `exp_(γ b) (s • W b)`, so its terminal
-value is fixed when `W b = 0`. The central curves and both variation fields remain exact.
-The assembled family `F` agrees with the branches on `Icc a c` and `Icc c b`, respectively. -/
+/-- Two fields $`V, W` whose tangent-bundle lifts are $`C^n`, $`1 \le n`, on {lean}`Icc a c` and
+{lean}`Icc c b`, respectively, with $`a < c \le b` and {lean}`V c = W c`, are realized by variation
+branches jointly $`C^n` along {lean}`({0} : Set ℝ) ×ˢ Icc a c` and {lean}`({0} : Set ℝ) ×ˢ Icc c b`,
+with matching moving vertices. If {lean}`σ` is $`C^n` at $`0`, starts at {lean}`γ a` and has
+velocity {lean}`V a`, the left endpoint follows $`\sigma s` for $`s` near $`0`. The assembled family
+ends at $`\exp_{\gamma b} (s \cdot W b)`, so its terminal value is fixed when {lean}`W b = 0`. The
+central curves and both variation fields remain exact. The assembled family $`F` agrees with the
+branches on {lean}`Icc a c` and {lean}`Icc c b`, respectively. -/
 theorem exists_contMDiffAt_variationField_pair_eq (W : ∀ t, TangentSpace I (γ t))
     {n : ℕ∞} (hn : 1 ≤ n) {σ : ℝ → M} {a c b : ℝ} (hac : a < c) (hcb : c ≤ b)
     (hV : ∀ t ∈ Icc a c, ContMDiffAt 𝓘(ℝ, ℝ) I.tangent n
@@ -443,10 +459,10 @@ theorem eventually_forall_smul_mem_expDomain {a b : ℝ}
   filter_upwards [h] with s hs t ht
   exact hs ⟨t, ht⟩ (mem_univ _)
 
-/-- Realize a continuous piecewise `C^n` interval section by exponential variation.
+/-- Realize a continuous piecewise $`C^n` interval section by exponential variation.
 There is a single positive parameter radius and a finite strict partition on whose closed
-pieces the variation is jointly `C^n` (within the piece, including its endpoints). Every
-nearby curve is piecewise `C^n`, the variation field is the given interval section, and the
+pieces the variation is jointly $`C^n` (within the piece, including its endpoints). Every
+nearby curve is piecewise $`C^n`, the variation field is the given interval section, and the
 pointwise exponential formula fixes every endpoint at which that section vanishes.
 The partition is only a witness; no choice of extension changes the interval values. -/
 theorem PiecewiseContMDiffSectionAlong.exists_contMDiffOn_variationField_eq
@@ -484,9 +500,9 @@ theorem PiecewiseContMDiffSectionAlong.exists_contMDiffOn_variationField_eq
         (fun t ht ↦ ⟨hs, ht⟩))
 
 omit [I.Boundaryless] [T2Space M] in
-/-- **Exponential variation at matching endpoints.** If `γ t₁ = γ t₀` and the fields match after
-transport along this equality (`hV : h ▸ V t₁ = V t₀`), then the exponential variation has equal
-values at `t₁` and `t₀`. -/
+/-- *Exponential variation at matching endpoints.* If {lean}`γ t₁ = γ t₀` and the fields match after
+transport along this equality ({lean}`hV : h ▸ V t₁ = V t₀`), then the exponential variation has
+equal values at {lean}`t₁` and {lean}`t₀`. -/
 theorem exponentialVariation_apply_eq_of_eq {γ : ℝ → M} {V : ∀ t, TangentSpace I (γ t)}
     {t₀ t₁ : ℝ} (h : γ t₁ = γ t₀) (hV : h ▸ V t₁ = V t₀) (s : ℝ) :
     exponentialVariation I γ V s t₁ = exponentialVariation I γ V s t₀ := by
@@ -499,7 +515,7 @@ theorem exponentialVariation_apply_eq_of_eq {γ : ℝ → M} {V : ∀ t, Tangent
     congrArg (fun z : TangentBundle I M ↦ riemannianExp I M z.proj z.snd) hsmul
   simpa only [exponentialVariation_apply] using hexp.symm
 
-/-- Uniform domain control near `s = 0` for rescaling by a factor `u ∈ [0, 1]`. -/
+/-- Uniform domain control near $`s = 0` for rescaling by a factor $`u \in [0, 1]`. -/
 theorem eventually_forall_unitInterval_smul_mem_expDomain {γ : ℝ → M}
     {V : ∀ t, TangentSpace I (γ t)} {a b : ℝ}
     (hV : ContinuousOn (fun t ↦ TotalSpace.mk' E (γ t) (V t)) (Icc a b)) :
@@ -510,9 +526,9 @@ theorem eventually_forall_unitInterval_smul_mem_expDomain {γ : ℝ → M}
   rw [← smul_smul]
   exact (starConvex_expDomain (I := I) (γ t)).smul_mem (hs t ht) hu.1 hu.2
 
-/-- **Smoothness of a fixed slice of the exponential variation.** If `s • V t` lies in the
-exponential domain for `t ∈ S`, and the lift of `V` is `C^n` on `S`, then
-`t ↦ exp_{γ t}(s • V t)` is `C^n` on `S`. -/
+/-- *Smoothness of a fixed slice of the exponential variation.* If $`s \cdot V t` lies in the
+exponential domain for $`t \in S`, and the lift of {lean}`V` is $`C^n` on {lean}`S`, then
+$`t \mapsto \exp_{\gamma t}(s \cdot V t)` is $`C^n` on {lean}`S`. -/
 theorem contMDiffOn_exponentialVariation_of_mem_expDomain {γ : ℝ → M}
     {V : ∀ t, TangentSpace I (γ t)} {n : ℕ∞} {S : Set ℝ}
     (hV : ContMDiffOn 𝓘(ℝ, ℝ) I.tangent n

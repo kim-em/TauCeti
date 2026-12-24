@@ -12,21 +12,24 @@ import Mathlib.Topology.Order.IntermediateValue
 import TauCeti.Geometry.Manifold.IntegralCurve.Extension
 import TauCeti.Geometry.Manifold.Riemannian.Basic
 import TauCeti.Geometry.Manifold.Riemannian.Geodesic.ConstantSpeed
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Extending geodesics and smooth geodesic segments
 
-The velocity lift of a geodesic is an integral curve of the geodesic spray, which is a `C¹`
-vector field on the tangent bundle of a `C³` manifold with a `C²` metric. The finite-endpoint
-extension criterion for integral curves therefore applies: a geodesic on `(a, b)` whose velocity
-lift accumulates at a point of the tangent bundle as `t → a⁺` is the restriction of a geodesic on
-a strictly longer interval `(c, b)`, and similarly at `b`.
+The velocity lift of a geodesic is an integral curve of the geodesic spray, which is a $`C^1` vector
+field on the tangent bundle of a $`C^3` manifold with a $`C^2` metric. The finite-endpoint extension
+criterion for integral curves therefore applies: a geodesic on $`(a, b)` whose velocity lift
+accumulates at a point of the tangent bundle as $`t \to a^+` is the restriction of a geodesic on a
+strictly longer interval $`(c, b)`, and similarly at $`b`.
 
-If the geodesic itself converges to a point `p` at an endpoint, its velocity lift does
+If the geodesic itself converges to a point $`p` at an endpoint, its velocity lift does
 accumulate there. A geodesic has constant speed, and the tangent vectors of bounded norm over a
-compact neighbourhood of `p` form a compact subset of the tangent bundle. Consequently a geodesic
-on `(a, b)` which is continuous on `[a, b]` agrees on `[a, b]` with a geodesic defined on an open
-interval containing `[a, b]`. This gives, for instance, the endpoint velocities of a curve which
+compact neighbourhood of $`p` form a compact subset of the tangent bundle. Consequently a geodesic
+on $`(a, b)` which is continuous on $`[a, b]` agrees on $`[a, b]` with a geodesic defined on an open
+interval containing $`[a, b]`. This gives, for instance, the endpoint velocities of a curve which
 is only known to be a geodesic in the interior of its parameter interval, such as a
 length-minimizing curve whose endpoints lie on the boundary of a domain.
 
@@ -34,12 +37,12 @@ Applying this two-sided extension to the closed subinterval between any two para
 every geodesic on a preconnected parameter set — open, closed, half-open, or unbounded — with a
 time-translated restriction of the maximal integral curve of the geodesic spray (and, for a smooth
 metric, of the maximal geodesic) determined by its value and velocity at any chosen parameter. In
-particular, already for a `C²` metric on a `C³` Hausdorff manifold without boundary, every geodesic
-on a preconnected parameter set agrees there with a geodesic defined on an open preconnected
-superset. For a smooth metric, near any closed subset of an open preconnected geodesic domain it
-also agrees with a curve smooth on the whole line.
+particular, already for a $`C^2` metric on a $`C^3` Hausdorff manifold without boundary, every
+geodesic on a preconnected parameter set agrees there with a geodesic defined on an open
+preconnected superset. For a smooth metric, near any closed subset of an open preconnected geodesic
+domain it also agrees with a curve smooth on the whole line.
 
-The finite-endpoint and open-superset geodesic extensions need a `C²` metric on a `C³` Hausdorff
+The finite-endpoint and open-superset geodesic extensions need a $`C^2` metric on a $`C^3` Hausdorff
 manifold without boundary. The smooth extensions on open preconnected sets require only a smooth
 metric and manifold; the closed-interval and maximal-geodesic smooth extensions and the
 maximal-geodesic identifications also assume a Hausdorff manifold without boundary. No completeness
@@ -47,45 +50,49 @@ assumption is needed.
 
 ## Main results
 
-* `TauCeti.Manifold.IsGeodesicCurveOn.exists_lt_isGeodesicCurveOn_Ioo` and
-  `TauCeti.Manifold.IsGeodesicCurveOn.exists_gt_isGeodesicCurveOn_Ioo`: a geodesic on `(a, b)`
-  extends past `a`, respectively `b`, when its velocity lift has a cluster point there.
-* `TauCeti.Manifold.IsGeodesicCurveOn.exists_lt_isGeodesicCurveOn_Ioo_of_tendsto` and
-  `TauCeti.Manifold.IsGeodesicCurveOn.exists_gt_isGeodesicCurveOn_Ioo_of_tendsto`: a geodesic on
-  `(a, b)` converging to a point at an endpoint extends past that endpoint through that point.
-* `TauCeti.Manifold.IsGeodesicCurveOn.exists_isGeodesicCurveOn_Ioo_of_continuousOn_Icc`: a
-  geodesic on `(a, b)` which is continuous on `[a, b]` agrees on `[a, b]` with a geodesic on an
-  open interval containing `[a, b]`.
-* `TauCeti.Manifold.IsGeodesicCurveOn.sub_mem_geodesicInterval_of_isPreconnected` and
-  `TauCeti.Manifold.IsGeodesicCurveOn.maximalGeodesic_sub_eq_of_isPreconnected`: on any
+* {forward}`TauCeti.Manifold.IsGeodesicCurveOn.exists_lt_isGeodesicCurveOn_Ioo` and
+  {forward}`TauCeti.Manifold.IsGeodesicCurveOn.exists_gt_isGeodesicCurveOn_Ioo`: a geodesic on
+  $`(a, b)` extends past $`a`, respectively $`b`, when its velocity lift has a cluster point there.
+* {forward}`TauCeti.Manifold.IsGeodesicCurveOn.exists_lt_isGeodesicCurveOn_Ioo_of_tendsto` and
+  {forward}`TauCeti.Manifold.IsGeodesicCurveOn.exists_gt_isGeodesicCurveOn_Ioo_of_tendsto`: a
+  geodesic on $`(a, b)` converging to a point at an endpoint extends past that endpoint through that
+  point.
+* {forward}`TauCeti.Manifold.IsGeodesicCurveOn.exists_isGeodesicCurveOn_Ioo_of_continuousOn_Icc`: a
+  geodesic on $`(a, b)` which is continuous on $`[a, b]` agrees on $`[a, b]` with a geodesic on an
+  open interval containing $`[a, b]`.
+* {forward}`TauCeti.Manifold.IsGeodesicCurveOn.sub_mem_geodesicInterval_of_isPreconnected` and
+  {forward}`TauCeti.Manifold.IsGeodesicCurveOn.maximalGeodesic_sub_eq_of_isPreconnected`: on any
   preconnected parameter set, a geodesic is a time-translated piece of the maximal geodesic from
   any of its parameters.
-* `TauCeti.Manifold.IsGeodesicCurveOnFrom.subset_geodesicInterval_of_isPreconnected`,
-  `TauCeti.Manifold.IsGeodesicCurveOn.subset_geodesicInterval_of_maximalGeodesic`, and
-  `TauCeti.Manifold.IsGeodesicCurveOnFrom.eqOn_maximalGeodesic_of_isPreconnected`: any geodesic
-  with initial data `(p, v)` on a preconnected parameter set is defined inside
-  `geodesicInterval I M p v` and agrees there with `maximalGeodesic I M p v`.
-* `TauCeti.Manifold.IsGeodesicCurveOn.exists_isOpen_isPreconnected_superset`: every geodesic on a
-  preconnected parameter set extends to an open preconnected superset.
-* `TauCeti.Manifold.IsGeodesicCurveOn.exists_contMDiff_eventuallyEq`: a geodesic on an open
-  preconnected set `U` agrees near any set closed in `ℝ` and contained in `U` with a globally
-  smooth curve.
-* `TauCeti.Manifold.IsGeodesicCurveOn.exists_contMDiff_isGeodesicCurveOn_comp_affine`: an affine
-  reparametrization on a nondegenerate closed interval mapped into `U` has a globally smooth
+* {forward}`TauCeti.Manifold.IsGeodesicCurveOnFrom.subset_geodesicInterval_of_isPreconnected`,
+  {forward}`TauCeti.Manifold.IsGeodesicCurveOn.subset_geodesicInterval_of_maximalGeodesic`, and
+  {forward}`TauCeti.Manifold.IsGeodesicCurveOnFrom.eqOn_maximalGeodesic_of_isPreconnected`: any
+  geodesic with initial data $`(p, v)` on a preconnected parameter set is defined inside
+  $`\operatorname{geodesicInterval}(I, M, p, v)` and agrees there with
+  $`\operatorname{maximalGeodesic}(I, M, p, v)`.
+* {forward}`TauCeti.Manifold.IsGeodesicCurveOn.exists_isOpen_isPreconnected_superset`: every
+  geodesic on a preconnected parameter set extends to an open preconnected superset.
+* {forward}`TauCeti.Manifold.IsGeodesicCurveOn.exists_contMDiff_eventuallyEq`: a geodesic on an open
+  preconnected set $`U` agrees near any set closed in $`\mathbb{R}` and contained in $`U` with a
+  globally smooth curve.
+* {forward}`TauCeti.Manifold.IsGeodesicCurveOn.exists_contMDiff_isGeodesicCurveOn_comp_affine`: an
+  affine reparametrization on a nondegenerate closed interval mapped into $`U` has a globally smooth
   extension preserving its germs and affine velocity formula.
-* `TauCeti.Manifold.IsGeodesicCurveOn.exists_contMDiff_isGeodesicCurveOn_Icc`: a geodesic on a
-  nondegenerate closed interval has a globally smooth extension preserving its endpoint velocities.
-* `TauCeti.Manifold.exists_contMDiff_eventuallyEq_maximalGeodesic`: a maximal geodesic agrees near
-  any set closed in `ℝ` and contained in its maximal interval with a globally smooth curve.
-* `TauCeti.Manifold.exists_contMDiff_isGeodesicCurveOn_maximalGeodesic`: the same for an affine
-  reparametrization on a nondegenerate closed interval mapped into the maximal interval,
+* {forward}`TauCeti.Manifold.IsGeodesicCurveOn.exists_contMDiff_isGeodesicCurveOn_Icc`: a geodesic
+  on a nondegenerate closed interval has a globally smooth extension preserving its endpoint
+  velocities.
+* {forward}`TauCeti.Manifold.exists_contMDiff_eventuallyEq_maximalGeodesic`: a maximal geodesic
+  agrees near any set closed in $`\mathbb{R}` and contained in its maximal interval with a globally
+  smooth curve.
+* {forward}`TauCeti.Manifold.exists_contMDiff_isGeodesicCurveOn_maximalGeodesic`: the same for an
+  affine reparametrization on a nondegenerate closed interval mapped into the maximal interval,
   preserving its germs and affine velocity formula.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Springer, 2013, Lemma 9.19 (the escape
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Springer, 2013, Lemma 9.19 (the escape
   lemma for integral curves).
-* J. M. Lee, *Introduction to Riemannian Manifolds*, Springer, 2018, Ch. 4 (existence and
+* J. M. Lee, _Introduction to Riemannian Manifolds_, Springer, 2018, Ch. 4 (existence and
   uniqueness of geodesics).
 -/
 
@@ -108,8 +115,8 @@ section SmoothExtension
 variable [IsManifold I ∞ M]
   [IsContMDiffRiemannianBundle I ∞ E (fun x : M ↦ TangentSpace I x)]
 
-/-- A geodesic on an open preconnected set `U` agrees near any set closed in `ℝ` and contained
-in `U` with a curve smooth on the whole line. -/
+/-- A geodesic on an open preconnected set {lean}`U` agrees near any set closed in $`\mathbb{R}` and
+contained in {lean}`U` with a curve smooth on the whole line. -/
 theorem IsGeodesicCurveOn.exists_contMDiff_eventuallyEq {γ : ℝ → M} {U K : Set ℝ}
     (hγ : IsGeodesicCurveOn I γ U) (hU : IsOpen U) (hconn : IsPreconnected U)
     (hK : IsClosed K) (hKU : K ⊆ U) :
@@ -119,8 +126,8 @@ theorem IsGeodesicCurveOn.exists_contMDiff_eventuallyEq {γ : ℝ → M} {U K : 
   exact hγ.contMDiffOn_infty.exists_contMDiff_eventuallyEq_of_starConvex hU
     (hconn.ordConnected.convex.starConvex hc) hK hKU
 
-/-- An affine reparametrization of a geodesic on an open preconnected set `U`, restricted to a
-nondegenerate closed interval mapped into `U`, has a globally smooth extension agreeing near
+/-- An affine reparametrization of a geodesic on an open preconnected set {lean}`U`, restricted to a
+nondegenerate closed interval mapped into {lean}`U`, has a globally smooth extension agreeing near
 each parameter, which is geodesic on the interval and has the affinely rescaled velocity. -/
 theorem IsGeodesicCurveOn.exists_contMDiff_isGeodesicCurveOn_comp_affine
     {γ : ℝ → M} {U : Set ℝ} {m k t₀ t₁ : ℝ} (hγ : IsGeodesicCurveOn I γ U)
@@ -158,9 +165,9 @@ section ConstantSpeed
 
 variable [IsManifold I 2 M] [IsContMDiffRiemannianBundle I 1 E (fun x : M ↦ TangentSpace I x)]
 
-/-- The velocity lift of a geodesic on a preconnected parameter set `s` accumulates at a point of
-the tangent bundle along any nontrivial filter which is eventually in `s` and along which the
-geodesic converges. -/
+/-- The velocity lift of a geodesic on a preconnected parameter set {lean}`s` accumulates at a point
+of the tangent bundle along any nontrivial filter which is eventually in {lean}`s` and along which
+the geodesic converges. -/
 theorem exists_mapClusterPt_curveVelocityLiftWithin {s : Set ℝ} (hγ : IsGeodesicCurveOn I γ s)
     (hs : IsPreconnected s) {l : Filter ℝ} [l.NeBot] (hl : s ∈ l) {p : M}
     (hp : Tendsto γ l (𝓝 p)) :
@@ -184,9 +191,9 @@ end ConstantSpeed
 variable [I.Boundaryless] [T2Space M] [IsManifold I 3 M]
   [IsContMDiffRiemannianBundle I 2 E (fun x : M ↦ TangentSpace I x)]
 
-/-- **Extension of a geodesic past a finite left endpoint.** A geodesic on `(a, b)` whose velocity
-lift accumulates at a point of the tangent bundle as `t → a⁺` agrees on `(a, b)` with a geodesic
-on a strictly longer interval `(c, b)`. -/
+/-- *Extension of a geodesic past a finite left endpoint.* A geodesic on $`(a, b)` whose velocity
+lift accumulates at a point of the tangent bundle as $`t \to a^+` agrees on $`(a, b)` with a
+geodesic on a strictly longer interval $`(c, b)`. -/
 theorem exists_lt_isGeodesicCurveOn_Ioo (hγ : IsGeodesicCurveOn I γ (Ioo a b)) (hab : a < b)
     {z : TangentBundle I M}
     (hz : MapClusterPt z (𝓝[>] a) (curveVelocityLiftWithin I γ (Ioo a b))) :
@@ -198,9 +205,9 @@ theorem exists_lt_isGeodesicCurveOn_Ioo (hγ : IsGeodesicCurveOn I γ (Ioo a b))
     isGeodesicCurveOn_proj_of_isMIntegralCurveOn isOpen_Ioo.uniqueDiffOn hδ,
     fun t ht ↦ (congrArg TotalSpace.proj (heq ht)).trans (curveVelocityLiftWithin_proj γ _ t)⟩
 
-/-- **Extension of a geodesic past a finite right endpoint.** A geodesic on `(a, b)` whose
-velocity lift accumulates at a point of the tangent bundle as `t → b⁻` agrees on `(a, b)` with a
-geodesic on a strictly longer interval `(a, d)`. -/
+/-- *Extension of a geodesic past a finite right endpoint.* A geodesic on $`(a, b)` whose velocity
+lift accumulates at a point of the tangent bundle as $`t \to b^-` agrees on $`(a, b)` with a
+geodesic on a strictly longer interval $`(a, d)`. -/
 theorem exists_gt_isGeodesicCurveOn_Ioo (hγ : IsGeodesicCurveOn I γ (Ioo a b)) (hab : a < b)
     {z : TangentBundle I M}
     (hz : MapClusterPt z (𝓝[<] b) (curveVelocityLiftWithin I γ (Ioo a b))) :
@@ -212,8 +219,8 @@ theorem exists_gt_isGeodesicCurveOn_Ioo (hγ : IsGeodesicCurveOn I γ (Ioo a b))
     isGeodesicCurveOn_proj_of_isMIntegralCurveOn isOpen_Ioo.uniqueDiffOn hδ,
     fun t ht ↦ (congrArg TotalSpace.proj (heq ht)).trans (curveVelocityLiftWithin_proj γ _ t)⟩
 
-/-- A geodesic on `(a, b)` which converges to a point `p` as `t → a⁺` agrees on `(a, b)` with a
-geodesic on a strictly longer interval `(c, b)`, whose value at `a` is `p`. -/
+/-- A geodesic on $`(a, b)` which converges to a point {lean}`p` as $`t \to a^+` agrees on $`(a, b)`
+with a geodesic on a strictly longer interval $`(c, b)`, whose value at {lean}`a` is {lean}`p`. -/
 theorem exists_lt_isGeodesicCurveOn_Ioo_of_tendsto (hγ : IsGeodesicCurveOn I γ (Ioo a b))
     (hab : a < b) {p : M} (hp : Tendsto γ (𝓝[>] a) (𝓝 p)) :
     ∃ c < a, ∃ δ : ℝ → M, IsGeodesicCurveOn I δ (Ioo c b) ∧ EqOn δ γ (Ioo a b) ∧ δ a = p := by
@@ -225,8 +232,8 @@ theorem exists_lt_isGeodesicCurveOn_Ioo_of_tendsto (hγ : IsGeodesicCurveOn I γ
     nhdsWithin_le_nhds).congr' ?_
   filter_upwards [Ioo_mem_nhdsGT hab] with t ht using heq ht
 
-/-- A geodesic on `(a, b)` which converges to a point `p` as `t → b⁻` agrees on `(a, b)` with a
-geodesic on a strictly longer interval `(a, d)`, whose value at `b` is `p`. -/
+/-- A geodesic on $`(a, b)` which converges to a point {lean}`p` as $`t \to b^-` agrees on $`(a, b)`
+with a geodesic on a strictly longer interval $`(a, d)`, whose value at {lean}`b` is {lean}`p`. -/
 theorem exists_gt_isGeodesicCurveOn_Ioo_of_tendsto (hγ : IsGeodesicCurveOn I γ (Ioo a b))
     (hab : a < b) {p : M} (hp : Tendsto γ (𝓝[<] b) (𝓝 p)) :
     ∃ d > b, ∃ δ : ℝ → M, IsGeodesicCurveOn I δ (Ioo a d) ∧ EqOn δ γ (Ioo a b) ∧ δ b = p := by
@@ -238,9 +245,9 @@ theorem exists_gt_isGeodesicCurveOn_Ioo_of_tendsto (hγ : IsGeodesicCurveOn I γ
     nhdsWithin_le_nhds).congr' ?_
   filter_upwards [Ioo_mem_nhdsLT hab] with t ht using heq ht
 
-/-- **Extension of a geodesic past both endpoints.** A geodesic on `(a, b)` which is continuous
-on `[a, b]` agrees on `[a, b]` with a geodesic on an open interval `(c, d)` containing
-`[a, b]`. -/
+/-- *Extension of a geodesic past both endpoints.* A geodesic on $`(a, b)` which is continuous
+on $`[a, b]` agrees on $`[a, b]` with a geodesic on an open interval $`(c, d)` containing
+$`[a, b]`. -/
 theorem exists_isGeodesicCurveOn_Ioo_of_continuousOn_Icc (hγ : IsGeodesicCurveOn I γ (Ioo a b))
     (hab : a < b) (hcont : ContinuousOn γ (Icc a b)) :
     ∃ c < a, ∃ d > b, ∃ δ : ℝ → M, IsGeodesicCurveOn I δ (Ioo c d) ∧ EqOn δ γ (Icc a b) := by
@@ -323,7 +330,7 @@ private theorem sub_mem_and_maximalIntegralCurve_sub_eq_of_isPreconnected
     exact heq ht_Icc
   exact (congrArg TotalSpace.proj heq_int).trans hproj
 
-/-- **Extension of a geodesic from any preconnected parameter set to an open interval.** Every
+/-- *Extension of a geodesic from any preconnected parameter set to an open interval.* Every
 geodesic on a preconnected parameter set agrees on that set with a geodesic defined on an open
 preconnected superset. -/
 theorem exists_isOpen_isPreconnected_superset
@@ -374,25 +381,26 @@ private theorem IsGeodesicCurveOn.sub_mem_and_maximalGeodesic_sub_eq_of_isPrecon
     ← maximalGeodesic_def] at h
   exact h
 
-/-- For a geodesic `γ` on any preconnected parameter set `s` and `τ, t ∈ s`, the shifted time
-`t - τ` lies in the maximal geodesic interval for the initial data `(γ τ, γ'(τ))`. -/
+/-- For a geodesic {lean}`γ` on any preconnected parameter set {lean}`s` and $`\tau, t \in s`, the
+shifted time $`t - \tau` lies in the maximal geodesic interval for the initial data
+$`(\gamma \tau, \gamma'(\tau))`. -/
 theorem IsGeodesicCurveOn.sub_mem_geodesicInterval_of_isPreconnected
     {s : Set ℝ} {τ t : ℝ} (hγ : IsGeodesicCurveOn I γ s) (hs : IsPreconnected s)
     (hτ : τ ∈ s) (ht : t ∈ s) :
     t - τ ∈ geodesicInterval I M (γ τ) (curveVelocityWithin I γ s τ) :=
   (hγ.sub_mem_and_maximalGeodesic_sub_eq_of_isPreconnected hs hτ ht).1
 
-/-- **Every geodesic on a preconnected parameter set is a translate of a maximal geodesic.**
-For a geodesic `γ` on a preconnected set `s` and `τ, t ∈ s`, the maximal geodesic with initial
-data `(γ τ, γ'(τ))` takes the value `γ t` at time `t - τ`. -/
+/-- *Every geodesic on a preconnected parameter set is a translate of a maximal geodesic.* For a
+geodesic {lean}`γ` on a preconnected set {lean}`s` and $`\tau, t \in s`, the maximal geodesic with
+initial data $`(\gamma \tau, \gamma'(\tau))` takes the value {lean}`γ t` at time $`t - \tau`. -/
 theorem IsGeodesicCurveOn.maximalGeodesic_sub_eq_of_isPreconnected
     {s : Set ℝ} {τ t : ℝ} (hγ : IsGeodesicCurveOn I γ s) (hs : IsPreconnected s)
     (hτ : τ ∈ s) (ht : t ∈ s) :
     maximalGeodesic I M (γ τ) (curveVelocityWithin I γ s τ) (t - τ) = γ t :=
   (hγ.sub_mem_and_maximalGeodesic_sub_eq_of_isPreconnected hs hτ ht).2
 
-/-- Every geodesic with initial data `(p, v)` on a preconnected parameter set is defined inside
-`geodesicInterval I M p v`. -/
+/-- Every geodesic with initial data $`(p, v)` on a preconnected parameter set is defined inside
+{lean}`geodesicInterval I M p v`. -/
 theorem IsGeodesicCurveOnFrom.subset_geodesicInterval_of_isPreconnected
     {p : M} {v : TangentSpace I p} {s : Set ℝ}
     (hγ : IsGeodesicCurveOnFrom I γ s p v) (hs : IsPreconnected s) :
@@ -405,8 +413,8 @@ theorem IsGeodesicCurveOnFrom.subset_geodesicInterval_of_isPreconnected
   rw [sub_zero, hdom] at hmem
   exact hmem
 
-/-- If `maximalGeodesic I M p v` is a geodesic on a preconnected parameter set containing `0`, then
-that parameter set lies inside `geodesicInterval I M p v`. -/
+/-- If {lean}`maximalGeodesic I M p v` is a geodesic on a preconnected parameter set containing
+$`0`, then that parameter set lies inside {lean}`geodesicInterval I M p v`. -/
 theorem IsGeodesicCurveOn.subset_geodesicInterval_of_maximalGeodesic
     {p : M} {v : TangentSpace I p} {s : Set ℝ}
     (hγ : IsGeodesicCurveOn I (maximalGeodesic I M p v) s) (hs : IsPreconnected s)
@@ -426,8 +434,8 @@ theorem IsGeodesicCurveOn.subset_geodesicInterval_of_maximalGeodesic
   rw [hvel]
   exact hmax.initial_eq
 
-/-- Every geodesic with initial data `(p, v)` on a preconnected parameter set agrees there with
-`maximalGeodesic I M p v`. -/
+/-- Every geodesic with initial data $`(p, v)` on a preconnected parameter set agrees there with
+{lean}`maximalGeodesic I M p v`. -/
 theorem IsGeodesicCurveOnFrom.eqOn_maximalGeodesic_of_isPreconnected
     {p : M} {v : TangentSpace I p} {s : Set ℝ}
     (hγ : IsGeodesicCurveOnFrom I γ s p v) (hs : IsPreconnected s) :
@@ -472,9 +480,9 @@ theorem IsGeodesicCurveOn.exists_contMDiff_isGeodesicCurveOn_Icc
 
 variable {p : M} {v : TangentSpace I p}
 
-/-- **Smooth extension of a geodesic segment.** Near a set `K` closed in `ℝ` and contained in its
-maximal interval, the maximal geodesic from `p` with initial velocity `v` agrees with a curve
-which is smooth on the whole line. -/
+/-- *Smooth extension of a geodesic segment.* Near a set {lean}`K` closed in $`\mathbb{R}` and
+contained in its maximal interval, the maximal geodesic from {lean}`p` with initial velocity
+{lean}`v` agrees with a curve which is smooth on the whole line. -/
 theorem exists_contMDiff_eventuallyEq_maximalGeodesic {K : Set ℝ} (hK : IsClosed K)
     (hKG : K ⊆ geodesicInterval I M p v) :
     ∃ f : ℝ → M, ContMDiff 𝓘(ℝ) I ∞ f ∧ ∀ t ∈ K, f =ᶠ[𝓝 t] maximalGeodesic I M p v := by
@@ -482,10 +490,11 @@ theorem exists_contMDiff_eventuallyEq_maximalGeodesic {K : Set ℝ} (hK : IsClos
     |>.exists_contMDiff_eventuallyEq isOpen_geodesicInterval isPreconnected_geodesicInterval
       hK hKG
 
-/-- **An affinely reparametrized geodesic segment as a smooth geodesic piece.** If `t₀ < t₁` and
-`m * u + k` lies in the maximal interval of `v` for `u ∈ [t₀, t₁]`, there is a curve smooth on
-the whole line which agrees near each point of `[t₀, t₁]` with `u ↦ γ_v (m * u + k)`, is a
-geodesic there and has the corresponding affinely rescaled velocity. -/
+/-- *An affinely reparametrized geodesic segment as a smooth geodesic piece.* If $`t_0 < t_1` and
+$`m \cdot u + k` lies in the maximal interval of {lean}`v` for $`u \in [t_0, t_1]`, there is a curve
+smooth on the whole line which agrees near each point of $`[t_0, t_1]` with
+$`u \mapsto \gamma_v(m \cdot u + k)`, is a geodesic there and has the corresponding affinely
+rescaled velocity. -/
 theorem exists_contMDiff_isGeodesicCurveOn_maximalGeodesic {m k t₀ t₁ : ℝ}
     (ht : t₀ < t₁) (hG : ∀ u ∈ Icc t₀ t₁, m * u + k ∈ geodesicInterval I M p v) :
     ∃ f : ℝ → M, ContMDiff 𝓘(ℝ) I ∞ f ∧

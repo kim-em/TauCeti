@@ -8,15 +8,17 @@ module
 public import TauCeti.Geometry.Manifold.Riemannian.Isometry.Local
 public import Mathlib.Geometry.Manifold.Riemannian.PathELength
 
+set_option doc.verso true
+
 /-!
 # Actual curve length under local Riemannian isometries
 
 The native local-isometry differential preserves tangent norms, so the actual Riemannian
 length integral is preserved on curves differentiable almost everywhere. In particular this
-holds for `C¹` curves on closed parameter intervals, including in native boundary or corner
+holds for $`C^1` curves on closed parameter intervals, including in native boundary or corner
 source manifolds. Differentiability is required only where the length density is integrated.
 
-Ported from Riccardo Brasca's `ForTauCeti` formalization.
+Ported from Riccardo Brasca's ForTauCeti formalization.
 -/
 
 public noncomputable section
@@ -46,7 +48,7 @@ theorem IsLocalRiemannianIsometry.pathELength_comp_of_ae_mdifferentiableAt
   rw [← hL]
   exact L.eNorm_map _
 
-/-- A native local Riemannian isometry preserves actual length of a `C¹` curve on a closed
+/-- A native local Riemannian isometry preserves actual length of a $`C^1` curve on a closed
 parameter interval, including when the source manifold has boundary or corners. -/
 theorem IsLocalRiemannianIsometry.pathELength_comp
     {f : M → N} (hf : IsLocalRiemannianIsometry I J f) {γ : ℝ → M} {a b : ℝ}

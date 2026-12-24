@@ -10,23 +10,26 @@ public import TauCeti.Geometry.Manifold.Riemannian.SL2Tilde.Basic
 import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 import Mathlib.Analysis.Calculus.FDeriv.Mul
 
-/-!
-# A nonlinear isometry of the Sasaki model `SL₂ℝ~`
+set_option doc.verso true
 
-Lift the upper-half-plane isometry `w ↦ -1/w` to the universal-cover Sasaki
-model. In horocyclic coordinates its fibre correction is `2 arctan(x / exp y)`.
-This correction preserves the connection form `dz + exp(-y) dx`; together with
+/-!
+# A nonlinear isometry of the Sasaki model $`\widetilde{\mathrm{SL}_2\mathbb{R}}`
+
+Lift the upper-half-plane isometry $`w \mapsto -1/w` to the universal-cover Sasaki
+model. In horocyclic coordinates its fibre correction is $`2\arctan(x / \exp(y))`.
+This correction preserves the connection form $`dz + \exp(-y)\, dx`; together with
 the affine lifts it supplies the nonlinear generator for the hyperbolic base action.
 
-The chosen lift fixes the fibre over `i` pointwise and is an involution. It differs
+The chosen lift fixes the fibre over $`i` pointwise and is an involution. It differs
 by a constant fibre translation from the lift obtained by lifting the derivative's
 angle. Thus no order-two assertion about a lift in the universal covering group of
-`PSL₂ℝ` is intended.
+$`\operatorname{PSL}_2\mathbb{R}` is intended.
 
-Reference: P. Scott, *The geometries of 3-manifolds*, Bull. London Math. Soc. 15
-(1983), Section 4, the unit-tangent-bundle description of `SL₂ℝ~`.
-The metric and isometry construction follow `SL2Tilde.translate`; the global
-coordinate-diffeomorphism API follows `Sol.toProdDiffeomorph`.
+Reference: P. Scott, _The geometries of 3-manifolds_, Bull. London Math. Soc. 15 (1983), Section 4,
+the unit-tangent-bundle description of $`\widetilde{\mathrm{SL}_2\mathbb{R}}`. The metric and
+isometry construction follow {name (full := TauCeti.SL2Tilde.translate)}`SL2Tilde.translate`; the
+global coordinate-diffeomorphism API follows
+{name (scope := "TauCeti.Geometry.Manifold.Riemannian.Sol.Basic")}`TauCeti.Sol.toProdDiffeomorph`.
 -/
 
 public section
@@ -179,9 +182,9 @@ private theorem inner_mfderiv_inversionFun (p : SL2Tilde)
   field_simp
   ring
 
-/-- The lift of `w ↦ -1/w` fixing the fibre over `i` pointwise. In coordinates,
-`D = x² + exp(2y)`, it sends `(x,y,z)` to
-`(-x/D, y-log D, z+2 arctan(x/exp y))`. -/
+/-- The lift of $`w \mapsto -1/w` fixing the fibre over $`i` pointwise. In coordinates,
+$`D = x^2 + \exp(2y)`, it sends $`(x,y,z)` to
+$`(-x/D,\ y - \log D,\ z + 2\arctan(x/\exp(y)))`. -/
 def inversion : Isom 𝓘(ℝ, ℝ × ℝ × ℝ) SL2Tilde where
   toFun := inversionFun
   invFun := inversionFun
@@ -249,7 +252,7 @@ theorem tangentSpaceCastModel_mfderiv_inversion (p : SL2Tilde)
   ext <;> simp [RiemannianIsometry.mul_apply]
   ring
 
-/-- The fibre over `i` is fixed pointwise by the chosen lift. -/
+/-- The fibre over $`i` is fixed pointwise by the chosen lift. -/
 @[simp] theorem inversion_mk_zero_zero (c : ℝ) : inversion (mk 0 0 c) = mk 0 0 c := by
   ext <;> simp
 

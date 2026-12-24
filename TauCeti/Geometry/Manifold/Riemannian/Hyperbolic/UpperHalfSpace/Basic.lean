@@ -14,59 +14,70 @@ public import TauCeti.Geometry.Manifold.MFDeriv.Opens
 public import TauCeti.Geometry.Manifold.Riemannian.Isometry.Action
 public import TauCeti.Geometry.Manifold.Riemannian.Restriction.Basic
 public import TauCeti.Geometry.Manifold.VectorBundle.Riemannian.Conformal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hyperbolic space in the upper half-space model
 
-For a real inner product space `E`, the upper half-space model `UpperHalfSpace E` of real
-hyperbolic space is the open upper half-space `{(x, t) | 0 < t}` of the Euclidean product `E × ℝ`
-(that is, `WithLp 2 (E × ℝ)`), with the Riemannian metric `(‖dx‖² + dt²) / t²`: the Euclidean
-inner product of two tangent vectors at `(x, t)` divided by `t²`. For `1 ≤ n`, taking
-`E = EuclideanSpace ℝ (Fin (n - 1))` gives hyperbolic `n`-space `ℍⁿ`; in particular
-`E = EuclideanSpace ℝ (Fin 2)` gives the model space `ℍ³` of hyperbolic three-manifolds.
+For a real inner product space $`E`, the upper half-space model
+{forward_lean (ns := TauCeti)}`UpperHalfSpace E` of real hyperbolic space is the open upper
+half-space $`\{(x, t) \mid 0 < t\}` of the Euclidean product $`E \times \mathbb{R}` (that is,
+{forward_lean}`WithLp 2 (E × ℝ)`), with the Riemannian metric
+$`(\|dx\|^2 + dt^2) / t^2`: the Euclidean inner product of two tangent vectors at $`(x, t)` divided
+by $`t^2`. For $`1 \le n`, taking {forward_lean}`E = EuclideanSpace ℝ (Fin (n - 1))` gives
+hyperbolic $`n`-space $`\mathbb{H}^n`; in particular {forward_lean}`E = EuclideanSpace ℝ (Fin 2)`
+gives the model space $`\mathbb{H}^3` of hyperbolic three-manifolds.
 
-The metric is the Euclidean metric of `E × ℝ`, restricted to the upper half-space and rescaled by
-the analytic positive function `t⁻²`, so it is an analytic Riemannian metric.
+The metric is the Euclidean metric of $`E \times \mathbb{R}`, restricted to the upper half-space and
+rescaled by the analytic positive function $`t^{-2}`, so it is an analytic Riemannian metric.
 
-For `0 < c`, a linear isometry `A` of `E` and `b ∈ E`, the similarity
-`(x, t) ↦ (c • A x + b, c • t)` preserves the upper half-space and scales tangent vectors and the
-height `t` by the same factor `c`, so it is a Riemannian isometry. These similarities act
-transitively, so the upper half-space model is a homogeneous Riemannian manifold.
+For $`0 < c`, a linear isometry $`A` of $`E` and $`b \in E`, the similarity
+$`(x, t) \mapsto (c \cdot A x + b, c \cdot t)` preserves the upper half-space and scales tangent
+vectors and the height $`t` by the same factor $`c`, so it is a Riemannian isometry. These
+similarities act transitively, so the upper half-space model is a homogeneous Riemannian manifold.
 
 Analyticity of the metric and homogeneity are established here. The module
-`UpperHalfSpace.Curvature` proves constant curvature `-1`, and `UpperHalfSpace.Metric` combines
-this with completeness to construct a `TauCeti.HyperbolicMetric`.
+{module -checked}`TauCeti.Geometry.Manifold.Riemannian.Hyperbolic.UpperHalfSpace.Curvature` proves
+constant curvature $`-1`, and the sibling module on the metric combines this with completeness to
+construct a
+{name (scope := "TauCeti.Geometry.Manifold.Riemannian.Hyperbolic")}`TauCeti.HyperbolicMetric`.
 
 ## Main definitions
 
-* `TauCeti.upperHalfSpaceOpens E`: the open upper half-space in `E × ℝ`.
-* `TauCeti.UpperHalfSpace E`: the upper half-space as a manifold, with its hyperbolic metric as
-  `RiemannianBundle` instance.
-* `TauCeti.UpperHalfSpace.height`: the last coordinate `t` of a point.
-* `TauCeti.UpperHalfSpace.riemannianMetric`: the analytic hyperbolic metric.
-* `TauCeti.UpperHalfSpace.similarity`: the isometry `(x, t) ↦ (c • A x + b, c • t)`.
+* {forward}`TauCeti.upperHalfSpaceOpens` of $`E`: the open upper half-space in
+  $`E \times \mathbb{R}`.
+* {forward}`TauCeti.UpperHalfSpace` of $`E`: the upper half-space as a manifold, with its hyperbolic
+  metric as {name (full := Bundle.RiemannianBundle)}`RiemannianBundle` instance.
+* {forward}`TauCeti.UpperHalfSpace.height`: the last coordinate $`t` of a point.
+* {forward}`TauCeti.UpperHalfSpace.riemannianMetric`: the analytic hyperbolic metric.
+* {forward}`TauCeti.UpperHalfSpace.similarity`: the isometry
+  $`(x, t) \mapsto (c \cdot A x + b, c \cdot t)`.
 
 ## Main results
 
-* `TauCeti.UpperHalfSpace.inner_def`: the inner product of tangent vectors at `x` is their
-  Euclidean inner product divided by `height x ^ 2` (`TauCeti.UpperHalfSpace.riemannianMetric_inner`
-  is the same formula for the bundled metric `riemannianMetric`);
-  `TauCeti.UpperHalfSpace.norm_def` and `TauCeti.UpperHalfSpace.eNorm_def` are the corresponding
-  norm forms.
-* `TauCeti.UpperHalfSpace.finrank_model`: the model space `E × ℝ` has dimension `dim E + 1`.
-* `TauCeti.UpperHalfSpace.contMDiff_coe_comp_iff`: a map into the upper half-space is `C^n` iff
-  its composite with the inclusion into `E × ℝ` is.
-* `TauCeti.UpperHalfSpace.tangentSpaceCastModel_mfderiv` and
-  `TauCeti.UpperHalfSpace.tangentSpaceCastModel_curveVelocity`: differentials and curve velocities
-  can be computed in the ambient coordinates.
-* `TauCeti.UpperHalfSpace.isPretransitive_isom`: the isometry group of the upper half-space model
-  acts transitively on it.
+* {forward}`TauCeti.UpperHalfSpace.inner_def`: the inner product of tangent vectors at $`x` is their
+  Euclidean inner product divided by $`\operatorname{height}(x)^2`
+  ({forward}`TauCeti.UpperHalfSpace.riemannianMetric_inner` is the same formula for the bundled
+  metric {forward (full := TauCeti.UpperHalfSpace.riemannianMetric)}`riemannianMetric`);
+  {forward}`TauCeti.UpperHalfSpace.norm_def` and {forward}`TauCeti.UpperHalfSpace.eNorm_def` are the
+  corresponding norm forms.
+* {forward}`TauCeti.UpperHalfSpace.finrank_model`: the model space $`E \times \mathbb{R}` has
+  dimension $`\dim E + 1`.
+* {forward}`TauCeti.UpperHalfSpace.contMDiff_coe_comp_iff`: a map into the upper half-space is
+  $`C^n` iff its composite with the inclusion into $`E \times \mathbb{R}` is.
+* {forward}`TauCeti.UpperHalfSpace.tangentSpaceCastModel_mfderiv` and
+  {forward}`TauCeti.UpperHalfSpace.tangentSpaceCastModel_curveVelocity`: differentials and curve
+  velocities can be computed in the ambient coordinates.
+* {forward}`TauCeti.UpperHalfSpace.isPretransitive_isom`: the isometry group of the upper half-space
+  model acts transitively on it.
 
 ## References
 
-* J. M. Lee, *Introduction to Riemannian Manifolds*, 2nd ed., Springer GTM 176 (2018), Chapter 3
+* J. M. Lee, _Introduction to Riemannian Manifolds_, 2nd ed., Springer GTM 176 (2018), Chapter 3
   (the upper half-space model of hyperbolic space and its isometries).
-* W. P. Thurston, *Three-Dimensional Geometry and Topology, Vol. 1*, Princeton (1997), §2.4 and
+* W. P. Thurston, _Three-Dimensional Geometry and Topology, Vol. 1_, Princeton (1997), §2.4 and
   §3.8 (the upper half-space model, and hyperbolic space among the eight model geometries).
 -/
 
@@ -81,7 +92,8 @@ namespace TauCeti
 
 variable (E : Type*) [NormedAddCommGroup E]
 
-/-- The open upper half-space `{(x, t) | 0 < t}` in the Euclidean product `E × ℝ`. -/
+/-- The open upper half-space $`\{(x, t) \mid 0 < t\}` in the Euclidean product
+$`E \times \mathbb{R}`. -/
 def upperHalfSpaceOpens : Opens (WithLp 2 (E × ℝ)) :=
   ⟨{p | 0 < p.snd}, isOpen_lt continuous_const (WithLp.continuous_snd 2 E ℝ)⟩
 
@@ -92,9 +104,9 @@ theorem mem_upperHalfSpaceOpens {p : WithLp 2 (E × ℝ)} :
   Iff.rfl
 
 /-- The upper half-space model of real hyperbolic space: the open upper half-space
-`{(x, t) | 0 < t}` of `E × ℝ`, with the hyperbolic metric `(‖dx‖² + dt²) / t²` as its
-`RiemannianBundle` instance. For `1 ≤ n` and `E = EuclideanSpace ℝ (Fin (n - 1))` this is
-hyperbolic `n`-space. -/
+$`\{(x, t) \mid 0 < t\}` of $`E \times \mathbb{R}`, with the hyperbolic metric
+$`(\|dx\|^2 + dt^2) / t^2` as its {name}`RiemannianBundle` instance. For $`1 \le n` and
+{forward_lean}`E = EuclideanSpace ℝ (Fin (n - 1))` this is hyperbolic $`n`-space. -/
 def UpperHalfSpace : Type _ := upperHalfSpaceOpens E
 
 /- `UpperHalfSpace E` is a type synonym for the open subset `upperHalfSpaceOpens E`, so that it
@@ -124,15 +136,15 @@ instance instMeasurableSpace : MeasurableSpace (UpperHalfSpace E) :=
 instance instBorelSpace : BorelSpace (UpperHalfSpace E) :=
   ⟨rfl⟩
 
-/-- The point of `E × ℝ` represented by a point of the upper half-space. -/
+/-- The point of $`E \times \mathbb{R}` represented by a point of the upper half-space. -/
 @[coe]
 def coe (x : UpperHalfSpace E) : WithLp 2 (E × ℝ) :=
   (show upperHalfSpaceOpens E from x).val
 
 instance : CoeOut (UpperHalfSpace E) (WithLp 2 (E × ℝ)) := ⟨coe⟩
 
-/-- The point of the upper half-space represented by a point of `E × ℝ` with positive last
-coordinate. -/
+/-- The point of the upper half-space represented by a point of $`E \times \mathbb{R}` with positive
+last coordinate. -/
 def mk (p : WithLp 2 (E × ℝ)) (hp : 0 < p.snd) : UpperHalfSpace E :=
   (⟨p, hp⟩ : upperHalfSpaceOpens E)
 
@@ -140,13 +152,14 @@ def mk (p : WithLp 2 (E × ℝ)) (hp : 0 < p.snd) : UpperHalfSpace E :=
 theorem coe_mk (p : WithLp 2 (E × ℝ)) (hp : 0 < p.snd) : (mk p hp : WithLp 2 (E × ℝ)) = p :=
   (rfl)
 
-/-- The horizontal coordinate of `mk p hp` is that of `p`. Not a simp lemma: simp already
-reaches the right-hand side through `coe_mk`. -/
+/-- The horizontal coordinate of {lean}`mk p hp` is that of {lean}`p`. Not a simp lemma: simp
+already reaches the right-hand side through {name}`coe_mk`. -/
 theorem fst_mk (p : WithLp 2 (E × ℝ)) (hp : 0 < p.snd) :
     (mk p hp : WithLp 2 (E × ℝ)).fst = p.fst :=
   (rfl)
 
-/-- A point of the upper half-space is determined by the point of `E × ℝ` it represents. -/
+/-- A point of the upper half-space is determined by the point of $`E \times \mathbb{R}` it
+represents. -/
 theorem coe_injective : Function.Injective (coe : UpperHalfSpace E → WithLp 2 (E × ℝ)) :=
   Subtype.val_injective
 
@@ -154,7 +167,7 @@ theorem coe_injective : Function.Injective (coe : UpperHalfSpace E → WithLp 2 
 theorem ext {x y : UpperHalfSpace E} (h : (x : WithLp 2 (E × ℝ)) = y) : x = y :=
   coe_injective h
 
-/-- The height of a point `(x, t)` of the upper half-space: its last coordinate `t`. -/
+/-- The height of a point $`(x, t)` of the upper half-space: its last coordinate $`t`. -/
 def height (x : UpperHalfSpace E) : ℝ :=
   (x : WithLp 2 (E × ℝ)).snd
 
@@ -166,12 +179,12 @@ theorem snd_coe (x : UpperHalfSpace E) : (x : WithLp 2 (E × ℝ)).snd = height 
 theorem height_pos (x : UpperHalfSpace E) : 0 < height x :=
   (show upperHalfSpaceOpens E from x).property
 
-/-- A point of the upper half-space is not a point `(a, 0)` of its boundary hyperplane. -/
+/-- A point of the upper half-space is not a point $`(a, 0)` of its boundary hyperplane. -/
 theorem coe_ne_toLp (x : UpperHalfSpace E) (a : E) :
     (x : WithLp 2 (E × ℝ)) ≠ WithLp.toLp 2 (a, 0) := fun h ↦
   (height_pos x).ne' (by simpa [← snd_coe] using congrArg WithLp.snd h)
 
-/-- A point of the upper half-space has nonzero last coordinate in `E × ℝ`. -/
+/-- A point of the upper half-space has nonzero last coordinate in $`E \times \mathbb{R}`. -/
 theorem snd_coe_ne_zero (x : UpperHalfSpace E) : (x : WithLp 2 (E × ℝ)).snd ≠ 0 := by
   rw [snd_coe]
   exact (height_pos x).ne'
@@ -185,21 +198,21 @@ theorem mk_coe (x : UpperHalfSpace E) :
 theorem height_mk (p : WithLp 2 (E × ℝ)) (hp : 0 < p.snd) : height (mk p hp) = p.snd :=
   (rfl)
 
-/-- The base point `(0, 1)` of the upper half-space. -/
+/-- The base point $`(0, 1)` of the upper half-space. -/
 def basePoint : UpperHalfSpace E :=
   mk (WithLp.toLp 2 (0, 1)) (by simp)
 
-/-- The base point is the point of the upper half-space built from `(0, 1)`. -/
+/-- The base point is the point of the upper half-space built from $`(0, 1)`. -/
 theorem basePoint_def : (basePoint : UpperHalfSpace E) = mk (WithLp.toLp 2 (0, 1)) (by simp) :=
   (rfl)
 
-/-- The base point is `(0, 1)` in `E × ℝ`. -/
+/-- The base point is $`(0, 1)` in $`E \times \mathbb{R}`. -/
 @[simp]
 theorem coe_basePoint :
     (basePoint : UpperHalfSpace E) = (WithLp.toLp 2 ((0 : E), (1 : ℝ)) : WithLp 2 (E × ℝ)) :=
   coe_mk _ _
 
-/-- The base point has height `1`. -/
+/-- The base point has height $`1`. -/
 @[simp]
 theorem height_basePoint : height (basePoint : UpperHalfSpace E) = 1 :=
   height_mk _ _
@@ -229,7 +242,7 @@ theorem chartAt_source (x : UpperHalfSpace E) :
     (chartAt (WithLp 2 (E × ℝ)) x).source = Set.univ :=
   Set.eq_univ_of_forall fun y ↦ chartAt_eq y x ▸ mem_chart_source (WithLp 2 (E × ℝ)) y
 
-/-- The inclusion of the upper half-space into `E × ℝ` is an open embedding. -/
+/-- The inclusion of the upper half-space into $`E \times \mathbb{R}` is an open embedding. -/
 theorem isOpenEmbedding_coe :
     Topology.IsOpenEmbedding (coe : UpperHalfSpace E → WithLp 2 (E × ℝ)) :=
   (upperHalfSpaceOpens E).isOpen.isOpenEmbedding_subtypeVal
@@ -244,7 +257,7 @@ theorem continuous_coe : Continuous (coe : UpperHalfSpace E → WithLp 2 (E × �
 theorem continuous_height : Continuous (height : UpperHalfSpace E → ℝ) :=
   (WithLp.continuous_snd 2 E ℝ).comp continuous_coe
 
-/-- The points of `E × ℝ` coming from the upper half-space are those of positive last
+/-- The points of $`E \times \mathbb{R}` coming from the upper half-space are those of positive last
 coordinate. -/
 @[simp]
 theorem range_coe : Set.range (coe : UpperHalfSpace E → WithLp 2 (E × ℝ)) = {p | 0 < p.snd} :=
@@ -265,14 +278,14 @@ instance : IsManifold 𝓘(ℝ, WithLp 2 (E × ℝ)) ω (UpperHalfSpace E) :=
 
 variable {E}
 
-/-- The inclusion of the upper half-space into `E × ℝ` is analytic. -/
+/-- The inclusion of the upper half-space into $`E \times \mathbb{R}` is analytic. -/
 theorem contMDiff_coe :
     ContMDiff 𝓘(ℝ, WithLp 2 (E × ℝ)) 𝓘(ℝ, WithLp 2 (E × ℝ)) ω
       (coe : UpperHalfSpace E → WithLp 2 (E × ℝ)) :=
   contMDiff_subtypeVal (U := upperHalfSpaceOpens E)
 
 variable (E) in
-/-- The model space `E × ℝ` of the upper half-space has dimension `dim E + 1`. -/
+/-- The model space $`E \times \mathbb{R}` of the upper half-space has dimension $`\dim E + 1`. -/
 theorem finrank_model [FiniteDimensional ℝ E] :
     Module.finrank ℝ (WithLp 2 (E × ℝ)) = Module.finrank ℝ E + 1 := by
   simp
@@ -282,8 +295,8 @@ theorem contMDiff_height :
     ContMDiff 𝓘(ℝ, WithLp 2 (E × ℝ)) 𝓘(ℝ) ω (height : UpperHalfSpace E → ℝ) :=
   (WithLp.sndL 2 ℝ E ℝ).contDiff.contMDiff.comp contMDiff_coe
 
-/-- The differential of the inclusion of the upper half-space into `E × ℝ` is the identification
-of tangent spaces with the model space. -/
+/-- The differential of the inclusion of the upper half-space into $`E \times \mathbb{R}` is the
+identification of tangent spaces with the model space. -/
 theorem mfderiv_coe (x : UpperHalfSpace E) :
     mfderiv 𝓘(ℝ, WithLp 2 (E × ℝ)) 𝓘(ℝ, WithLp 2 (E × ℝ)) (coe : UpperHalfSpace E → _) x =
       ((tangentSpaceCastModel 𝓘(ℝ, WithLp 2 (E × ℝ)) x).trans
@@ -293,9 +306,10 @@ theorem mfderiv_coe (x : UpperHalfSpace E) :
   exact TauCeti.Manifold.mfderiv_subtype_val_apply (I := 𝓘(ℝ, WithLp 2 (E × ℝ)))
     (U := upperHalfSpaceOpens E) x v
 
-/-- The manifold derivative of a function `h ∘ coe` in the direction of the tangent vector with
-model reading `a` is the Fréchet derivative of `h` at `coe x` applied to `a`. No differentiability
-is assumed: where `h` is not differentiable, both sides vanish. -/
+/-- The manifold derivative of a function {lean}`h ∘ coe` in the direction of the tangent vector
+with model reading {lean}`a` is the Fréchet derivative of {lean}`h` at {lean}`coe x` applied to
+{lean}`a`. No differentiability is assumed: where {lean}`h` is not differentiable, both sides
+vanish. -/
 theorem mvfderiv_comp_coe_apply {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     (h : WithLp 2 (E × ℝ) → F) (x : UpperHalfSpace E) (a : WithLp 2 (E × ℝ)) :
     mvfderiv 𝓘(ℝ, WithLp 2 (E × ℝ)) (h ∘ coe) x
@@ -321,7 +335,7 @@ theorem mvfderiv_height_apply (x : UpperHalfSpace E)
     mvfderiv_comp_coe_apply,
     ContinuousLinearMap.fderiv, ContinuousLinearEquiv.apply_symm_apply, WithLp.sndL_apply]
 
-/-- The conformal factor `t⁻²` of the hyperbolic metric is analytic on the upper half-space. -/
+/-- The conformal factor $`t^{-2}` of the hyperbolic metric is analytic on the upper half-space. -/
 theorem contMDiff_inv_height_sq :
     ContMDiff 𝓘(ℝ, WithLp 2 (E × ℝ)) 𝓘(ℝ) ω fun x : UpperHalfSpace E ↦ (height x ^ 2)⁻¹ := by
   intro x
@@ -330,8 +344,8 @@ theorem contMDiff_inv_height_sq :
       (pow_ne_zero 2 (height_pos x).ne')
   exact h.contMDiffAt.comp x (contMDiff_coe x)
 
-/-- A map into the upper half-space is `C^n` iff its composite with the inclusion into `E × ℝ`
-is. -/
+/-- A map into the upper half-space is $`C^n` iff its composite with the inclusion into
+$`E \times \mathbb{R}` is. -/
 @[simp]
 theorem contMDiff_coe_comp_iff
     {EM : Type*} [NormedAddCommGroup EM] [NormedSpace ℝ EM]
@@ -379,7 +393,7 @@ theorem trivializationAt_eq (α x : UpperHalfSpace E) :
       Subtype.ext (chartAt_eq α x)]
 
 /-- In every chart of the upper half-space, the inverse tangent trivialization is the identity
-of `E × ℝ`, read through `tangentSpaceCastModel`. -/
+of $`E \times \mathbb{R}`, read through {name}`tangentSpaceCastModel`. -/
 @[simp]
 theorem tangentSpaceCastModel_symm_trivializationAt (α x : UpperHalfSpace E)
     (v : WithLp 2 (E × ℝ)) :
@@ -395,8 +409,9 @@ theorem tangentSpaceCastModel_symm_trivializationAt (α x : UpperHalfSpace E)
     Bundle.Trivialization.symmL_apply _ (FiberBundle.mem_baseSet_trivializationAt' _)] at h
   exact h
 
-/-- If a map `f` between upper half-spaces is the restriction of a map `A` from `E × ℝ` to
-`F × ℝ` with derivative `L` at `x`, then the differential of `f` at `x` is `L`. -/
+/-- If a map {lean}`f` between upper half-spaces is the restriction of a map {lean}`A` from
+$`E \times \mathbb{R}` to $`F \times \mathbb{R}` with derivative {lean}`L` at {lean}`x`, then the
+differential of {lean}`f` at {lean}`x` is {lean}`L`. -/
 theorem tangentSpaceCastModel_mfderiv_apply
     {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     {f : UpperHalfSpace E → UpperHalfSpace F}
@@ -416,7 +431,8 @@ theorem tangentSpaceCastModel_mfderiv_apply
   -- `tangentSpaceCastModel` is the identity of the model.
   exact h
 
-/-- The underlying map `(x, t) ↦ (c • A x + b, c • t)` of `similarity c hc A b`. -/
+/-- The underlying map $`(x, t) \mapsto (c \cdot A x + b, c \cdot t)` of the similarity
+{forward}`TauCeti.UpperHalfSpace.similarity` with the same arguments. -/
 private def similarityMap (c : ℝ) (hc : 0 < c) (A : E ≃ₗᵢ[ℝ] E) (b : E) (x : UpperHalfSpace E) :
     UpperHalfSpace E :=
   mk (c • LinearIsometryEquiv.withLpProdCongr 2 A (.refl ℝ ℝ) (x : WithLp 2 (E × ℝ)) +
@@ -441,9 +457,9 @@ private theorem similarityMap_similarityMap (c c' : ℝ) (hc : 0 < c) (hc' : 0 <
   ext_fst_height (by simp [coe_similarityMap, smul_smul, add_assoc])
     (by simp [height_similarityMap, mul_assoc])
 
-/-- The similarity with factor `1`, linear part the identity and translation `0` is the identity.
-The factor, linear part and translation are hypotheses rather than literals because `hc` depends
-on the factor. -/
+/-- The similarity with factor $`1`, linear part the identity and translation $`0` is the identity.
+The factor, linear part and translation are hypotheses rather than literals because {lean}`hc`
+depends on the factor. -/
 private theorem similarityMap_eq_self {c : ℝ} (hc : 0 < c) {A : E ≃ₗᵢ[ℝ] E} {b : E} (hc₁ : c = 1)
     (hA : A = .refl ℝ E) (hb : b = 0) (x : UpperHalfSpace E) : similarityMap c hc A b x = x := by
   subst hc₁ hA hb
@@ -495,7 +511,7 @@ end NormedSpace
 
 variable [InnerProductSpace ℝ E]
 
-/-- The Euclidean metric of `E × ℝ`, restricted to the upper half-space. -/
+/-- The Euclidean metric of $`E \times \mathbb{R}`, restricted to the upper half-space. -/
 private def euclideanMetric :
     ContMDiffRiemannianMetric 𝓘(ℝ, WithLp 2 (E × ℝ)) ω (WithLp 2 (E × ℝ))
       (fun x : UpperHalfSpace E ↦ TangentSpace 𝓘(ℝ, WithLp 2 (E × ℝ)) x) :=
@@ -515,15 +531,15 @@ private theorem euclideanMetric_inner (x : UpperHalfSpace E)
   rw [ev, ew] at h
   exact h
 
-/-- The analytic hyperbolic metric `(‖dx‖² + dt²) / t²` on the upper half-space: the Euclidean
-metric of `E × ℝ` multiplied by the positive function `t⁻²`. -/
+/-- The analytic hyperbolic metric $`(\|dx\|^2 + dt^2) / t^2` on the upper half-space: the Euclidean
+metric of $`E \times \mathbb{R}` multiplied by the positive function $`t^{-2}`. -/
 def riemannianMetric :
     ContMDiffRiemannianMetric 𝓘(ℝ, WithLp 2 (E × ℝ)) ω (WithLp 2 (E × ℝ))
       (fun x : UpperHalfSpace E ↦ TangentSpace 𝓘(ℝ, WithLp 2 (E × ℝ)) x) :=
   euclideanMetric.rescale (fun x : UpperHalfSpace E ↦ (height x ^ 2)⁻¹)
     contMDiff_inv_height_sq fun x ↦ inv_pos.mpr (pow_pos (height_pos x) 2)
 
-/-- The upper half-space carries the hyperbolic metric `(‖dx‖² + dt²) / t²`. -/
+/-- The upper half-space carries the hyperbolic metric $`(\|dx\|^2 + dt^2) / t^2`. -/
 instance : RiemannianBundle (fun x : UpperHalfSpace E ↦ TangentSpace 𝓘(ℝ, WithLp 2 (E × ℝ)) x) :=
   ⟨riemannianMetric.toRiemannianMetric⟩
 
@@ -538,9 +554,9 @@ instance : IsContinuousRiemannianBundle (WithLp 2 (E × ℝ))
   Bundle.instIsContinuousRiemannianBundle riemannianMetric.toContinuousRiemannianMetric
 
 /-- The hyperbolic metric evaluated on two tangent vectors at a point of the upper half-space is
-their Euclidean inner product divided by the square of the height. This is the characteristic
-lemma of the bundled metric `riemannianMetric`; `inner_def` is its form for the installed
-`RiemannianBundle` instance. -/
+their Euclidean inner product divided by the square of the height. This is the characteristic lemma
+of the bundled metric {name}`riemannianMetric`; {forward}`inner_def` is its form for the installed
+{name}`RiemannianBundle` instance. -/
 @[simp]
 theorem riemannianMetric_inner (x : UpperHalfSpace E)
     (v w : TangentSpace 𝓘(ℝ, WithLp 2 (E × ℝ)) x) :
@@ -550,8 +566,8 @@ theorem riemannianMetric_inner (x : UpperHalfSpace E)
   rw [riemannianMetric, Bundle.ContMDiffRiemannianMetric.rescale_inner, euclideanMetric_inner,
     div_eq_inv_mul]
 
-/-- The metric installed as the `RiemannianBundle` instance of the upper half-space is the
-hyperbolic metric `riemannianMetric`. -/
+/-- The metric installed as the {name}`RiemannianBundle` instance of the upper half-space is the
+hyperbolic metric {name}`riemannianMetric`. -/
 theorem riemannianBundle_g :
     RiemannianBundle.g (E := fun x : UpperHalfSpace E ↦ TangentSpace 𝓘(ℝ, WithLp 2 (E × ℝ)) x) =
       riemannianMetric.toRiemannianMetric :=
@@ -584,9 +600,9 @@ theorem eNorm_def (x : UpperHalfSpace E) (v : TangentSpace 𝓘(ℝ, WithLp 2 (E
   rw [← ofReal_norm, ← ofReal_norm, norm_def,
     ENNReal.ofReal_div_of_pos (height_pos x)]
 
-/-- The similarity `(x, t) ↦ (c • A x + b, c • t)`, for `0 < c` and a linear isometry `A` of
-`E`, as an isometry of the upper half-space model: it scales tangent vectors and the height by the
-same factor `c`. -/
+/-- The similarity $`(x, t) \mapsto (c \cdot A x + b, c \cdot t)`, for $`0 < c` and a linear
+isometry {lean}`A` of {lean}`E`, as an isometry of the upper half-space model: it scales tangent
+vectors and the height by the same factor {lean}`c`. -/
 def similarity (c : ℝ) (hc : 0 < c) (A : E ≃ₗᵢ[ℝ] E) (b : E) :
     Isom 𝓘(ℝ, WithLp 2 (E × ℝ)) (UpperHalfSpace E) where
   toFun := similarityMap c hc A b
@@ -608,13 +624,14 @@ def similarity (c : ℝ) (hc : 0 < c) (A : E ≃ₗᵢ[ℝ] E) (b : E) :
     have := (height_pos x).ne'
     field_simp
 
-/-- The coercion of `similarity c hc A b` to a function is `similarityMap c hc A b`: the coercion
-of an isometry is the `toFun` field of its underlying equivalence. -/
+/-- The coercion of {lean}`similarity c hc A b` to a function is {lean}`similarityMap c hc A b`: the
+coercion of an isometry is the {name}`Equiv.toFun` field of its underlying equivalence. -/
 private theorem coe_similarity (c : ℝ) (hc : 0 < c) (A : E ≃ₗᵢ[ℝ] E) (b : E) :
     ⇑(similarity c hc A b) = similarityMap c hc A b :=
   (rfl)
 
-/-- The similarity `similarity c hc A b` sends `(x, t)` to `(c • A x + b, c • t)`. -/
+/-- The similarity {lean}`similarity c hc A b` sends $`(x, t)` to $`(c \cdot A x + b, c \cdot t)`.
+-/
 @[simp]
 theorem coe_similarity_apply (c : ℝ) (hc : 0 < c) (A : E ≃ₗᵢ[ℝ] E) (b : E)
     (x : UpperHalfSpace E) :
@@ -623,14 +640,14 @@ theorem coe_similarity_apply (c : ℝ) (hc : 0 < c) (A : E ≃ₗᵢ[ℝ] E) (b 
   rw [coe_similarity, coe_similarityMap]
   exact (WithLp.ext_iff 2).2 (Prod.ext (by simp) (by simp))
 
-/-- The similarity `similarity c hc A b` multiplies heights by `c`. -/
+/-- The similarity {lean}`similarity c hc A b` multiplies heights by {lean}`c`. -/
 @[simp]
 theorem height_similarity_apply (c : ℝ) (hc : 0 < c) (A : E ≃ₗᵢ[ℝ] E) (b : E)
     (x : UpperHalfSpace E) : height (similarity c hc A b x) = c * height x := by
   rw [coe_similarity, height_similarityMap]
 
-/-- The differential of the similarity `similarity c hc A b` is `c` times the linear isometry
-`(x, t) ↦ (A x, t)`. -/
+/-- The differential of the similarity {lean}`similarity c hc A b` is {lean}`c` times the linear
+isometry $`(x, t) \mapsto (A x, t)`. -/
 theorem tangentSpaceCastModel_mfderiv_similarity (c : ℝ) (hc : 0 < c) (A : E ≃ₗᵢ[ℝ] E) (b : E)
     (x : UpperHalfSpace E) (v : TangentSpace 𝓘(ℝ, WithLp 2 (E × ℝ)) x) :
     tangentSpaceCastModel 𝓘(ℝ, WithLp 2 (E × ℝ)) (similarity c hc A b x)
@@ -640,7 +657,7 @@ theorem tangentSpaceCastModel_mfderiv_similarity (c : ℝ) (hc : 0 < c) (A : E �
   rw [coe_similarity]
   exact tangentSpaceCastModel_mfderiv_similarityMap c hc A b x v
 
-/-- The similarity with factor `1`, linear part the identity and translation `0` is the identity
+/-- The similarity with factor $`1`, linear part the identity and translation $`0` is the identity
 isometry. -/
 @[simp]
 theorem similarity_one : similarity 1 one_pos (.refl ℝ E) 0 = 1 := by

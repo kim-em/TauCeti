@@ -8,55 +8,71 @@ module
 public import TauCeti.Geometry.Manifold.Riemannian.Hyperbolic.UpperHalfSpace.Mobius.Isometry
 public import TauCeti.Geometry.Manifold.Riemannian.Hyperbolic.UpperHalfSpace.Volume
 import TauCeti.Geometry.Manifold.Riemannian.VolumeDensity.Isometry
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The hyperbolic volume of `ℍ³` and the Möbius action
+# The hyperbolic volume of $`\mathbb{H}^3` and the Möbius action
 
-On hyperbolic three-space `ℍ³ = UpperHalfSpace ℂ`, the measure `volume` is the Riemannian volume
-of the hyperbolic metric `(|dw|² + dt²) / t²`. In the coordinates `(w, t)`, `w = x + y i`, it is
+On hyperbolic three-space $`\mathbb{H}^3` = {lean}`TauCeti.UpperHalfSpace ℂ`, the measure
+{name (full := MeasureTheory.MeasureSpace.volume)}`volume` is the Riemannian volume of the
+hyperbolic metric $`(|dw|^2 + dt^2) / t^2`. In the coordinates $`(w, t)`, $`w = x + y i`, it is
 
-`dV = t⁻³ dx dy dt`,
+$`dV = t^{-3} \, dx \, dy \, dt`,
 
-and it is invariant under the Möbius action of `SL(2, ℂ)` and `PSL(2, ℂ)`, since that action is
-by Riemannian isometries. This is the measure against which fundamental domains and covolumes of
-Kleinian groups, the discrete subgroups of `PSL(2, ℂ)`, are computed, in the setting of Mathlib's
-`MeasureTheory.IsFundamentalDomain` and `MeasureTheory.covolume`. The remaining hypotheses of that
-setting are existing instances: `PSL(2, ℂ)` is second countable
-(`Matrix.SpecialLinearGroup.instSecondCountableTopology` and
-`QuotientGroup.instSecondCountableTopology`), `ℍ³` is proper, hence locally compact
-(`TauCeti.UpperHalfSpace.instProperSpace`), and each `g • ·` is an isometry, hence continuous and
-measurable (`IsIsometricSMul PSL(2, ℂ) (UpperHalfSpace ℂ)`).
+and it is invariant under the Möbius action of $`\operatorname{SL}(2, \mathbb{C})` and
+$`\operatorname{PSL}(2, \mathbb{C})`, since that action is by Riemannian isometries. This is the
+measure against which fundamental domains and covolumes of Kleinian groups, the discrete subgroups
+of $`\operatorname{PSL}(2, \mathbb{C})`, are computed, in the setting of Mathlib's
+{name (scope := "Mathlib.MeasureTheory.Group.FundamentalDomain")}`MeasureTheory.IsFundamentalDomain`
+and {name (scope := "Mathlib.MeasureTheory.Group.FundamentalDomain")}`MeasureTheory.covolume`. The
+remaining hypotheses of that setting are existing instances: $`\operatorname{PSL}(2, \mathbb{C})` is
+second countable
+({name (scope := "TauCeti.Topology.Algebra.Matrix.SpecialLinearGroup")}`Matrix.SpecialLinearGroup.instSecondCountableTopology`
+and {name}`QuotientGroup.instSecondCountableTopology`), $`\mathbb{H}^3` is proper, hence locally
+compact
+({name (scope := "TauCeti.Geometry.Manifold.Riemannian.Hyperbolic.UpperHalfSpace.Distance")}`TauCeti.UpperHalfSpace.instProperSpace`),
+and each $`g \cdot \cdot` is an isometry, hence continuous and measurable ({name}`IsIsometricSMul`
+for $`\operatorname{PSL}(2, \mathbb{C})` acting on {lean}`TauCeti.UpperHalfSpace ℂ`).
 
-The fixed points of a nontrivial element of `PSL(2, ℂ)` form a null set. A point `(w, t)` fixed
-by `A = (a b; c d)` has `J = |c w + d|² + |c|² t² = 1`, since `A` multiplies heights by `J⁻¹`. If
-`c ≠ 0`, this is the Euclidean sphere of radius `|c|⁻¹` about `(-d / c, 0)`. If `c = 0`, then `A`
-acts by `w ↦ a² w + a b` on the horizontal coordinate, so its fixed points lie on the vertical
-line over `a b / (1 - a²)` when `a² ≠ 1`, and there are none when `a² = 1` unless `A = ±1`. Spheres
-and vertical lines are null for Lebesgue measure, hence for the hyperbolic volume. This is the
-input that makes the points with nontrivial stabilizer in a countable subgroup of `PSL(2, ℂ)` a
-null set, even though a single elliptic element fixes uncountably many points, a whole geodesic.
+The fixed points of a nontrivial element of $`\operatorname{PSL}(2, \mathbb{C})` form a null set. A
+point $`(w, t)` fixed by $`A = \begin{pmatrix} a & b \\ c & d \end{pmatrix}` has
+$`J = |c w + d|^2 + |c|^2 t^2 = 1`, since $`A` multiplies heights by $`J^{-1}`. If $`c \ne 0`, this
+is the Euclidean sphere of radius $`|c|^{-1}` about $`(-d / c, 0)`. If $`c = 0`, then $`A` acts by
+$`w \mapsto a^2 w + a b` on the horizontal coordinate, so its fixed points lie on the vertical line
+over $`a b / (1 - a^2)` when $`a^2 \ne 1`, and there are none when $`a^2 = 1` unless $`A = \pm1`.
+Spheres and vertical lines are null for Lebesgue measure, hence for the hyperbolic volume. This is
+the input that makes the points with nontrivial stabilizer in a countable subgroup of
+$`\operatorname{PSL}(2, \mathbb{C})` a null set, even though a single elliptic element fixes
+uncountably many points, a whole geodesic.
 
 ## Main results
 
-* `SMulInvariantMeasure SL(2, ℂ) (UpperHalfSpace ℂ) volume` and
-  `SMulInvariantMeasure PSL(2, ℂ) (UpperHalfSpace ℂ) volume`: the Möbius action preserves volume.
-* `TauCeti.UpperHalfSpace.volume_fixedBy_eq_zero`,
-  `TauCeti.UpperHalfSpace.volume_fixedBy_psl_eq_zero`: the fixed points of a noncentral matrix of
-  `SL(2, ℂ)`, or of a nontrivial element of `PSL(2, ℂ)`, form a null set.
+* {name}`MeasureTheory.SMulInvariantMeasure` for $`\operatorname{SL}(2, \mathbb{C})` acting on
+  {lean}`TauCeti.UpperHalfSpace ℂ` with {name (full := MeasureTheory.MeasureSpace.volume)}`volume`
+  and {name}`MeasureTheory.SMulInvariantMeasure` for $`\operatorname{PSL}(2, \mathbb{C})` acting on
+  {lean}`TauCeti.UpperHalfSpace ℂ` with {name (full := MeasureTheory.MeasureSpace.volume)}`volume`:
+  the Möbius action preserves volume.
+* {forward}`TauCeti.UpperHalfSpace.volume_fixedBy_eq_zero`,
+  {forward}`TauCeti.UpperHalfSpace.volume_fixedBy_psl_eq_zero`: the fixed points of a noncentral
+  matrix of $`\operatorname{SL}(2, \mathbb{C})`, or of a nontrivial element of
+  $`\operatorname{PSL}(2, \mathbb{C})`, form a null set.
 
-The density formula `TauCeti.UpperHalfSpace.volume_eq_withDensity` and the box volumes
-`TauCeti.UpperHalfSpace.volume_setOf_fst_mem_reProdIm_and_height_mem_Icc` and
-`TauCeti.UpperHalfSpace.volume_setOf_fst_mem_reProdIm_and_le_height` do not involve the action;
-they are in `TauCeti/Geometry/Manifold/Riemannian/Hyperbolic/UpperHalfSpace/Volume.lean`.
+The density formula {name}`TauCeti.UpperHalfSpace.volume_eq_withDensity` and the box volumes
+{name}`TauCeti.UpperHalfSpace.volume_setOf_fst_mem_reProdIm_and_height_mem_Icc` and
+{name}`TauCeti.UpperHalfSpace.volume_setOf_fst_mem_reProdIm_and_le_height` do not involve the
+action; they are in {module}`TauCeti.Geometry.Manifold.Riemannian.Hyperbolic.UpperHalfSpace.Volume`.
 
 ## References
 
-* J. Elstrodt, F. Grunewald, J. Mennicke, *Groups Acting on Hyperbolic Space*, Springer (1998),
-  Chapter 1, §1 (the hyperbolic volume of `ℍ³` and its invariance under `PSL(2, ℂ)`).
-* J. Ratcliffe, *Foundations of Hyperbolic Manifolds*, 3rd ed., Springer GTM 149 (2019), §4.6
+* J. Elstrodt, F. Grunewald, J. Mennicke, _Groups Acting on Hyperbolic Space_, Springer (1998),
+  Chapter 1, §1 (the hyperbolic volume of $`\mathbb{H}^3` and its invariance under
+  $`\operatorname{PSL}(2, \mathbb{C})`).
+* J. Ratcliffe, _Foundations of Hyperbolic Manifolds_, 3rd ed., Springer GTM 149 (2019), §4.6
   (the hyperbolic volume element of the upper half-space model).
-* A. F. Beardon, *The Geometry of Discrete Groups*, Springer GTM 91 (1983), §4.3 (the fixed points
-  of Möbius transformations of `ℍ³`).
+* A. F. Beardon, _The Geometry of Discrete Groups_, Springer GTM 91 (1983), §4.3 (the fixed points
+  of Möbius transformations of $`\mathbb{H}^3`).
 -/
 
 public section
@@ -68,8 +84,8 @@ open scoped MatrixGroups
 
 namespace TauCeti.UpperHalfSpace
 
-/-- The Möbius action of `SL(2, ℂ)` on `ℍ³` preserves volume, since each matrix acts by a
-Riemannian isometry. -/
+/-- The Möbius action of $`\operatorname{SL}(2, \mathbb{C})` on $`\mathbb{H}^3` preserves volume,
+since each matrix acts by a Riemannian isometry. -/
 instance : SMulInvariantMeasure SL(2, ℂ) (UpperHalfSpace ℂ) volume where
   measure_preimage_smul A s hs := by
     have h := (slToIsom A).measurePreserving_riemannianVolume
@@ -77,8 +93,8 @@ instance : SMulInvariantMeasure SL(2, ℂ) (UpperHalfSpace ℂ) volume where
     rw [hA, ← volume_eq_riemannianVolume] at h
     exact h.measure_preimage hs.nullMeasurableSet
 
-/-- The Möbius action of `PSL(2, ℂ)` on `ℍ³` preserves volume, since each element acts by a
-Riemannian isometry. -/
+/-- The Möbius action of $`\operatorname{PSL}(2, \mathbb{C})` on $`\mathbb{H}^3` preserves volume,
+since each element acts by a Riemannian isometry. -/
 instance : SMulInvariantMeasure PSL(2, ℂ) (UpperHalfSpace ℂ) volume where
   measure_preimage_smul g s hs := by
     have h := (pslToIsom g).measurePreserving_riemannianVolume
@@ -88,8 +104,8 @@ instance : SMulInvariantMeasure PSL(2, ℂ) (UpperHalfSpace ℂ) volume where
 
 /-! ### Fixed points are null -/
 
-/-- A point `(w, t)` fixed by an upper triangular `A = (a b; 0 a⁻¹)` satisfies
-`(1 - a²) w = a b`. -/
+/-- A point $`(w, t)` fixed by an upper triangular
+$`A = \begin{pmatrix} a & b \\ 0 & a^{-1} \end{pmatrix}` satisfies $`(1 - a^2) w = a b`. -/
 private theorem one_sub_sq_mul_fst_eq_of_smul_eq {A : SL(2, ℂ)} (hc : A 1 0 = 0)
     {p : UpperHalfSpace ℂ} (hp : A • p = p) :
     (1 - A 0 0 ^ 2) * (p : WithLp 2 (ℂ × ℝ)).fst = A 0 0 * A 0 1 := by
@@ -97,8 +113,9 @@ private theorem one_sub_sq_mul_fst_eq_of_smul_eq {A : SL(2, ℂ)} (hc : A 1 0 = 
   simp only [fst_smul_of_apply_one_zero_eq_zero hc] at h
   linear_combination -h
 
-/-- A point fixed by `A = (a b; c d)` with `c ≠ 0` lies on the Euclidean sphere of radius
-`|c|⁻¹` about `(-d / c, 0)`: the fixed point has `J = |c w + d|² + |c|² t² = 1`. -/
+/-- A point fixed by $`A = \begin{pmatrix} a & b \\ c & d \end{pmatrix}` with $`c \ne 0` lies on the
+Euclidean sphere of radius $`|c|^{-1}` about $`(-d / c, 0)`: the fixed point has
+$`J = |c w + d|^2 + |c|^2 t^2 = 1`. -/
 private theorem mem_sphere_of_smul_eq {A : SL(2, ℂ)} (hc : A 1 0 ≠ 0) {p : UpperHalfSpace ℂ}
     (hp : A • p = p) :
     (p : WithLp 2 (ℂ × ℝ)) ∈
@@ -116,9 +133,10 @@ private theorem mem_sphere_of_smul_eq {A : SL(2, ℂ)} (hc : A 1 0 ≠ 0) {p : U
   rw [← hd, ← hw, Complex.normSq_mul]
   ring
 
-/-- **The fixed points of a noncentral Möbius transformation are null**: a matrix
-`A ∈ SL(2, ℂ)` other than `±1` fixes a set of points of `ℍ³` of volume zero. The set is a
-geodesic or empty; it lies on a Euclidean sphere or on a vertical line. -/
+/-- *The fixed points of a noncentral Möbius transformation are null*: a matrix
+$`A \in \operatorname{SL}(2, \mathbb{C})` other than $`\pm1` fixes a set of points of
+$`\mathbb{H}^3` of volume zero. The set is a geodesic or empty; it lies on a Euclidean sphere or on
+a vertical line. -/
 theorem volume_fixedBy_eq_zero {A : SL(2, ℂ)} (hA : A ∉ Subgroup.center SL(2, ℂ)) :
     volume (MulAction.fixedBy (UpperHalfSpace ℂ) A) = 0 := by
   rcases ne_or_eq (A 1 0) 0 with hc | hc
@@ -145,8 +163,9 @@ theorem volume_fixedBy_eq_zero {A : SL(2, ℂ)} (hA : A ∉ Subgroup.center SL(2
     rw [volume_eq_riemannianVolume, riemannianVolume_setOf_fst_mem_and_height_mem
       (measurableSet_singleton _) MeasurableSet.univ, measure_singleton, zero_mul]
 
-/-- **The fixed points of a nontrivial element of `PSL(2, ℂ)` are null**: an element `g ≠ 1`
-of `PSL(2, ℂ)` fixes a set of points of `ℍ³` of volume zero. -/
+/-- *The fixed points of a nontrivial element of $`\operatorname{PSL}(2, \mathbb{C})` are null*: an
+element $`g \ne 1` of $`\operatorname{PSL}(2, \mathbb{C})` fixes a set of points of $`\mathbb{H}^3`
+of volume zero. -/
 theorem volume_fixedBy_psl_eq_zero {g : PSL(2, ℂ)} (hg : g ≠ 1) :
     volume (MulAction.fixedBy (UpperHalfSpace ℂ) g) = 0 := by
   induction g using QuotientGroup.induction_on with | H A => ?_

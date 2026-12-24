@@ -9,37 +9,40 @@ public import Mathlib.Topology.Homotopy.Basic
 public import TauCeti.Geometry.Manifold.Riemannian.Geodesic.Normal.Segment.Basic
 import TauCeti.Geometry.Manifold.Riemannian.Geodesic.Normal.Uniform
 import TauCeti.Topology.VectorBundle.Smul
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Nearby maps are homotopic through short geodesics
 
-Let `f, g : X → M` be continuous maps into a Riemannian manifold such that, for every `z`, the
-tangent ball of radius `r` at `f z` is a normal domain and `g z` lies in the normal neighbourhood
-`exp_{f z} '' B(0, r)`. Then `f` and `g` are homotopic through the short geodesic segments
-`t ↦ exp_{f z} (t • log_{f z} (g z))`, `t ∈ [0, 1]`, and the homotopy is constant at the points
-where `f` and `g` agree. When the distance is the Riemannian one, the condition on `g` says that
-`g z` is at distance less than `r` from `f z`; on a compact manifold one radius `r > 0` is a
-normal radius at every point, so maps which are uniformly closer than `r` are homotopic. This is
-the step of the minimization of length in a free homotopy class of loops showing that a uniform
-limit of loops in the class stays in the class.
+Let $`f, g : X \to M` be continuous maps into a Riemannian manifold such that, for every $`z`, the
+tangent ball of radius $`r` at $`f(z)` is a normal domain and $`g(z)` lies in the normal
+neighbourhood $`\exp_{f z} '' B(0, r)`. Then $`f` and $`g` are homotopic through the short geodesic
+segments $`t \mapsto \exp_{f z} (t \cdot \log_{f z} (g z))`, $`t \in [0, 1]`, and the homotopy is
+constant at the points where $`f` and $`g` agree. When the distance is the Riemannian one, the
+condition on $`g` says that $`g(z)` is at distance less than $`r` from $`f(z)`; on a compact
+manifold one radius $`r > 0` is a normal radius at every point, so maps which are uniformly closer
+than $`r` are homotopic. This is the step of the minimization of length in a free homotopy class of
+loops showing that a uniform limit of loops in the class stays in the class.
 
-The logarithm `(x, y) ↦ (x, log_x y)` is smooth on all normal pairs of radius `r`
-(`TauCeti.Manifold.contMDiffOn_totalSpaceMk_riemannianLog_normalDomainPairs`). Its continuity
+The logarithm $`(x, y) \mapsto (x, \log_x y)` is smooth on all normal pairs of radius $`r`
+({name}`TauCeti.Manifold.contMDiffOn_totalSpaceMk_riemannianLog_normalDomainPairs`). Its continuity
 there suffices for the homotopy, even when the base points do not form an open set.
 
 ## Main results
 
-* `TauCeti.Manifold.homotopicRel_of_forall_mem_riemannianExp_image_ball`,
-  `TauCeti.Manifold.homotopicRel_of_forall_edist_lt`: two maps whose values are joined by short
-  geodesic segments are homotopic relative to any set on which they agree.
-* `TauCeti.Manifold.exists_pos_forall_homotopic_of_edist_lt`: on a compact Riemannian manifold,
-  maps which are uniformly close enough are homotopic.
+* {forward}`TauCeti.Manifold.homotopicRel_of_forall_mem_riemannianExp_image_ball`,
+  {forward}`TauCeti.Manifold.homotopicRel_of_forall_edist_lt`: two maps whose values are joined by
+  short geodesic segments are homotopic relative to any set on which they agree.
+* {forward}`TauCeti.Manifold.exists_pos_forall_homotopic_of_edist_lt`: on a compact Riemannian
+  manifold, maps which are uniformly close enough are homotopic.
 
 ## References
 
-* M. P. do Carmo, *Riemannian Geometry*, Birkhäuser, 1992, Ch. 12, §2 (closed geodesics in free
+* M. P. do Carmo, _Riemannian Geometry_, Birkhäuser, 1992, Ch. 12, §2 (closed geodesics in free
   homotopy classes).
-* J. M. Lee, *Introduction to Riemannian Manifolds*, 2nd ed., Springer GTM 176, 2018, Ch. 6
+* J. M. Lee, _Introduction to Riemannian Manifolds_, 2nd ed., Springer GTM 176, 2018, Ch. 6
   (uniformly normal neighbourhoods).
 -/
 
@@ -64,10 +67,10 @@ variable
   [IsContMDiffRiemannianBundle I ∞ E (fun x : M ↦ TangentSpace I x)]
   {r : ℝ}
 
-/-- **Maps joined by short geodesic segments are homotopic.** Let `f, g : X → M` be continuous
-maps such that, for every `z`, the tangent ball of radius `r` at `f z` is a normal domain and
-`g z ∈ exp_{f z} '' B(0, r)`. Then `(t, z) ↦ exp_{f z} (t • log_{f z} (g z))` is a homotopy from
-`f` to `g`, constant on every set where `f` and `g` agree. -/
+/-- *Maps joined by short geodesic segments are homotopic.* Let $`f, g : X \to M` be continuous maps
+such that, for every $`z`, the tangent ball of radius {lean}`r` at $`f(z)` is a normal domain and
+$`g z \in \exp_{f z} '' B(0, r)`. Then $`(t, z) \mapsto \exp_{f z} (t \cdot \log_{f z} (g z))` is a
+homotopy from {lean}`f` to {lean}`g`, constant on every set where {lean}`f` and {lean}`g` agree. -/
 theorem homotopicRel_of_forall_mem_riemannianExp_image_ball {X : Type*} [TopologicalSpace X]
     {f g : C(X, M)} {S : Set X} (hf : ∀ z, IsNormalDomain I M (f z) (Metric.ball 0 r))
     (hg : ∀ z, g z ∈ riemannianExp I M (f z) '' Metric.ball 0 r) (hS : ∀ z ∈ S, f z = g z) :
@@ -99,10 +102,11 @@ variable
   [IsContMDiffRiemannianBundle I ∞ E (fun x : M ↦ TangentSpace I x)]
   [IsRiemannianManifold I M] {r : ℝ}
 
-/-- **Close maps are homotopic.** Let `f, g : X → M` be continuous maps into a Riemannian manifold
-such that, for every `z`, the tangent ball of radius `r` at `f z` is a normal domain and `g z` is
-at distance less than `r` from `f z`. Then `f` and `g` are homotopic through the short geodesic
-segments joining their values, relative to any set on which they agree. -/
+/-- *Close maps are homotopic.* Let $`f, g : X \to M` be continuous maps into a Riemannian manifold
+such that, for every $`z`, the tangent ball of radius {lean}`r` at $`f(z)` is a normal domain and
+$`g(z)` is at distance less than {lean}`r` from $`f(z)`. Then {lean}`f` and {lean}`g` are homotopic
+through the short geodesic segments joining their values, relative to any set on which they agree.
+-/
 theorem homotopicRel_of_forall_edist_lt {X : Type*} [TopologicalSpace X] {f g : C(X, M)}
     {S : Set X} (hf : ∀ z, IsNormalDomain I M (f z) (Metric.ball 0 r))
     (hfg : ∀ z, edist (f z) (g z) < ENNReal.ofReal r) (hS : ∀ z ∈ S, f z = g z) :
@@ -111,9 +115,9 @@ theorem homotopicRel_of_forall_edist_lt {X : Type*} [TopologicalSpace X] {f g : 
     rw [(hf z).image_riemannianExp_ball subset_rfl, Metric.mem_eball']
     exact hfg z) hS
 
-/-- **Close maps into a compact manifold are homotopic.** On a compact Riemannian manifold there is
-a radius `r > 0` such that the tangent ball of radius `r` at every point is a normal domain, and
-any two continuous maps into the manifold whose values are pointwise at distance less than `r` are
+/-- *Close maps into a compact manifold are homotopic.* On a compact Riemannian manifold there is
+a radius $`r > 0` such that the tangent ball of radius $`r` at every point is a normal domain, and
+any two continuous maps into the manifold whose values are pointwise at distance less than $`r` are
 homotopic. -/
 theorem exists_pos_forall_homotopic_of_edist_lt [CompactSpace M] :
     ∃ r : ℝ, 0 < r ∧ (∀ q : M, IsNormalDomain I M q (Metric.ball 0 r)) ∧

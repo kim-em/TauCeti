@@ -7,28 +7,34 @@ module
 
 public import TauCeti.Geometry.Manifold.Riemannian.Geodesic.Gauss.Distance
 public import TauCeti.Geometry.Manifold.Riemannian.Gradient.ChainRule
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Radial functions on a normal ball
 
-Let `p` be the centre of a normal ball of radius `R`, and let `ψ : ℝ → ℝ` be constant on
-`(-∞, ε]` and on `[δ, ∞)`, where `0 < ε` and `δ < R`. The radial function `ψ (d(p, ·))` is
-locally constant off the closed annulus `ε ≤ d(p, ·) ≤ δ`, and on that annulus the distance from
-`p` is smooth with unit gradient. Hence `ψ (d(p, ·))` inherits the smoothness of `ψ` on the whole
-manifold, and its gradient has norm `|ψ' (d(p, ·))|` everywhere.
+Let $`p` be the centre of a normal ball of radius $`R`, and let $`\psi : \mathbb{R} \to \mathbb{R}`
+be constant on $`(-\infty, \varepsilon]` and on $`[\delta, \infty)`, where $`0 < \varepsilon` and
+$`\delta < R`. The radial function $`\psi (d(p, \cdot))` is locally constant off the closed annulus
+$`\varepsilon \le d(p, \cdot) \le \delta`, and on that annulus the distance from $`p` is smooth with
+unit gradient. Hence $`\psi (d(p, \cdot))` inherits the smoothness of $`\psi` on the whole manifold,
+and its gradient has norm $`|\psi' (d(p, \cdot))|` everywhere.
 
 ## Main results
 
-* `TauCeti.Manifold.IsNormalDomain.contMDiff_comp_dist_of_eqOn`: `ψ (d(p, ·))` is `C^n` if `ψ` is.
-* `TauCeti.Manifold.IsNormalDomain.norm_mgradient_comp_dist_of_eqOn`:
-  `|grad (ψ ∘ d(p, ·))| = |ψ' ∘ d(p, ·)|` for differentiable `ψ`.
+* {forward}`TauCeti.Manifold.IsNormalDomain.contMDiff_comp_dist_of_eqOn`: $`\psi (d(p, \cdot))` is
+  $`C^n` if $`\psi` is.
+* {forward}`TauCeti.Manifold.IsNormalDomain.norm_mgradient_comp_dist_of_eqOn`:
+  $`|\operatorname{grad}(\psi \circ d(p, \cdot))| = |\psi' \circ d(p, \cdot)|` for differentiable
+  $`\psi`.
 
 ## References
 
-* Generalized from Giada Franz's logarithmic cutoff in ColdingMinicozziTheory at `bd800bbeea7e`.
-  https://github.com/riccardobrasca/ColdingMinicozziTheory/commit/bd800bbeea7e
+* Generalized from Giada Franz's logarithmic cutoff in ColdingMinicozziTheory at commit
+  bd800bbeea7e. https://github.com/riccardobrasca/ColdingMinicozziTheory/commit/bd800bbeea7e
 
-* J. M. Lee, *Introduction to Riemannian Manifolds*, second edition, Chapter 6, for the
+* J. M. Lee, _Introduction to Riemannian Manifolds_, second edition, Chapter 6, for the
   distance from the centre of a normal ball.
 -/
 
@@ -70,8 +76,8 @@ variable {M : Type*} [MetricSpace M] {p : M} {ε δ R : ℝ}
   [IsContMDiffRiemannianBundle I ∞ E (fun x : M ↦ TangentSpace I x)]
   [I.Boundaryless] [IsRiemannianManifold I M] {U : Set (TangentSpace I p)}
 
-/-- A `C^n` radial profile constant below a positive inner radius and above an outer radius
-strictly inside a normal ball gives a `C^n` function on the whole manifold. -/
+/-- A $`C^n` radial profile constant below a positive inner radius and above an outer radius
+strictly inside a normal ball gives a $`C^n` function on the whole manifold. -/
 theorem IsNormalDomain.contMDiff_comp_dist_of_eqOn
     (h : IsNormalDomain I M p U) (hU : Metric.ball 0 R ⊆ U)
     {n : ℕ∞} {ψ : ℝ → ℝ} {a b : ℝ} (hψ : ContDiff ℝ n ψ) (hε : 0 < ε) (hδR : δ < R)

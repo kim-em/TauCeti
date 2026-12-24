@@ -18,24 +18,27 @@ import TauCeti.Geometry.Manifold.Riemannian.Jacobi.Smoothness
 import TauCeti.Geometry.Manifold.Riemannian.Jacobi.Uniqueness
 import TauCeti.Geometry.Manifold.Riemannian.SecondVariation.Piecewise
 import TauCeti.Geometry.Manifold.VectorBundle.SectionAlongCurve.PrescribedValue
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Shortening at an interior conjugate point
 
-A geodesic minimizing energy or length on `[a, b]` has no parameter conjugate to `a` in
-`(a, b)`. The interior condition is strict: a shortest geodesic on a round sphere can end
+A geodesic minimizing energy or length on $`[a, b]` has no parameter conjugate to $`a` in
+$`(a, b)`. The interior condition is strict: a shortest geodesic on a round sphere can end
 at the antipode, which is conjugate to its starting point.
 
 ## Main results
 
-* `IsConjugateOn.exists_energy_shortening_variation`
-* `IsConjugateOn.eventually_exists_contMDiff_pathELength_lt`
-* `IsGeodesicCurveOn.not_isConjugateOn_of_energy_minimizing`
-* `IsGeodesicCurveOn.not_isConjugateOn_of_length_minimizing`
+* {forward (full := TauCeti.Manifold.IsConjugateOn.exists_energy_shortening_variation)}`IsConjugateOn.exists_energy_shortening_variation`
+* {forward (full := TauCeti.Manifold.IsConjugateOn.eventually_exists_contMDiff_pathELength_lt)}`IsConjugateOn.eventually_exists_contMDiff_pathELength_lt`
+* {forward (full := TauCeti.Manifold.IsGeodesicCurveOn.not_isConjugateOn_of_energy_minimizing)}`IsGeodesicCurveOn.not_isConjugateOn_of_energy_minimizing`
+* {forward (full := TauCeti.Manifold.IsGeodesicCurveOn.not_isConjugateOn_of_length_minimizing)}`IsGeodesicCurveOn.not_isConjugateOn_of_length_minimizing`
 
 ## References
 
-* J. M. Lee, *Introduction to Riemannian Manifolds*, 2nd ed., Springer GTM 176 (2018),
+* J. M. Lee, _Introduction to Riemannian Manifolds_, 2nd ed., Springer GTM 176 (2018),
   Theorem 10.26.
 * [LeanEval submissions](https://github.com/frenzymath/lean-eval-submissions)
 * [PoincareConjecture](https://github.com/frenzymath/PoincareConjecture)
@@ -106,9 +109,9 @@ theorem IsConjugateOn.exists_isPiecewiseContMDiffOn_indexForm_neg
 
 variable [I.Boundaryless]
 
-/-- An interior conjugate point produces a fixed-endpoint variation of `γ`, jointly smooth
+/-- An interior conjugate point produces a fixed-endpoint variation of {lean}`γ`, jointly smooth
 on each strip of a common finite partition near parameter zero. Its energy is strictly
-smaller than that of `γ` at every sufficiently small nonzero parameter. -/
+smaller than that of {lean}`γ` at every sufficiently small nonzero parameter. -/
 theorem IsConjugateOn.exists_energy_shortening_variation
     (h : IsConjugateOn I γ (Icc a c) a c) (hac : a < c) (hcb : c < b)
     (hγ : IsGeodesicCurveOn I γ (Icc a b)) :
@@ -145,7 +148,7 @@ theorem IsConjugateOn.exists_energy_shortening_variation
     simpa only [exponentialVariation_apply, hW] using hF s ⟨t, Ioo_subset_Icc_self ht⟩)]
   exact hs
 
-/-- A geodesic segment of least energy among piecewise `C¹` curves with its endpoints has
+/-- A geodesic segment of least energy among piecewise $`C^1` curves with its endpoints has
 no conjugate parameter strictly between its endpoints. -/
 theorem IsGeodesicCurveOn.not_isConjugateOn_of_energy_minimizing
     (hγ : IsGeodesicCurveOn I γ (Icc a b)) (hac : a < c) (hcb : c < b)
@@ -158,9 +161,10 @@ theorem IsGeodesicCurveOn.not_isConjugateOn_of_energy_minimizing
   obtain ⟨s, hreg, hlt⟩ := hshort.exists
   exact hlt.not_ge (hmin (F s) (hreg.of_le (by simp)) (hends s).1 (hends s).2)
 
-/-- An interior conjugate point gives a jointly piecewise smooth variation `F` with `F 0 = γ`.
-For every sufficiently small nonzero parameter `s`, there is a smooth competitor on `[0, 1]`
-with the endpoints of `γ`, strictly shorter length, and image inside `F s '' Icc a b`. -/
+/-- An interior conjugate point gives a jointly piecewise smooth variation $`F` with
+$`F 0 = \gamma`. For every sufficiently small nonzero parameter $`s`, there is a smooth competitor
+on $`[0, 1]` with the endpoints of {lean}`γ`, strictly shorter length, and image inside
+$`F(s)(\operatorname{Icc}(a, b))`. -/
 theorem IsConjugateOn.eventually_exists_contMDiff_pathELength_lt
     (h : IsConjugateOn I γ (Icc a c) a c) (hac : a < c) (hcb : c < b)
     (hγ : IsGeodesicCurveOn I γ (Icc a b)) :
@@ -183,7 +187,7 @@ theorem IsConjugateOn.eventually_exists_contMDiff_pathELength_lt
     hlen.trans_lt (hγ.pathELength_lt_of_energy_lt (hs.1.of_le (by simp)) hs.2), hmaps⟩
 
 /-- A length-minimizing geodesic has no interior parameter conjugate to its initial parameter.
-It suffices to compare with smooth competitors on `[0, 1]`. -/
+It suffices to compare with smooth competitors on $`[0, 1]`. -/
 theorem IsGeodesicCurveOn.not_isConjugateOn_of_length_minimizing
     (hγ : IsGeodesicCurveOn I γ (Icc a b)) (hac : a < c) (hcb : c < b)
     (hmin : ∀ η : ℝ → M, ContMDiff 𝓘(ℝ, ℝ) I ∞ η →

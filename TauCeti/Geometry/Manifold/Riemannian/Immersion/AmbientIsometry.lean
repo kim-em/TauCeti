@@ -10,56 +10,63 @@ public import TauCeti.Geometry.Manifold.Riemannian.Isometry.AlongMap
 public import TauCeti.Geometry.Manifold.Riemannian.Restriction.Basic
 import TauCeti.Geometry.Manifold.MFDeriv.Basic
 import TauCeti.Geometry.Manifold.Riemannian.Isometry.Restriction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Immersion geometry under ambient isometries
 
-Let `f : M → N` be a map into a Riemannian manifold and `Φ : N → N'` a local Riemannian isometry,
-with Levi-Civita connections `∇` on `N` and `∇'` on `N'`. The differential `dΦ` at `f x` carries
-the submanifold geometry of `f` at `x` to that of `Φ ∘ f`:
+Let $`f : M \to N` be a map into a Riemannian manifold and $`\Phi : N \to N'` a local Riemannian
+isometry, with Levi-Civita connections $`\nabla` on $`N` and $`\nabla'` on $`N'`. The differential
+$`d\Phi` at $`f(x)` carries the submanifold geometry of $`f` at $`x` to that of $`\Phi \circ f`:
 
-* the tangent and normal splittings: `dΦ` maps `range df_x` and the normal space `ν_f(x)` to
-  `range d(Φ ∘ f)_x` and `ν_{Φ ∘ f}(x)`, and commutes with both orthogonal projections
-  (`TauCeti.IsLocalRiemannianIsometry.mfderiv_starProjection_range`,
-  `TauCeti.IsLocalRiemannianIsometry.mfderiv_starProjection_orthogonalNormalSpace`);
-* the second fundamental form, `dΦ (B_f(X, Y)) = B_{Φ ∘ f}(X, Y)`, for fields
-  (`TauCeti.IsLocalRiemannianIsometry.mfderiv_immersionSecondFundamentalForm`) and pointwise
-  (`TauCeti.IsLocalRiemannianIsometry.mfderiv_immersionSecondFundamentalFormAt`);
-* the shape operator and the normal connection of fields along `f`:
-  `dΦ (S_ν X) = S'_{dΦ ν} X` and `dΦ (∇^⊥_X ν) = ∇'^⊥_X (dΦ ν)`
-  (`TauCeti.IsLocalRiemannianIsometry.mfderiv_immersionShapeOperator`,
-  `TauCeti.IsLocalRiemannianIsometry.mfderiv_immersionNormalConnection`);
-* the pointwise shape operator and the principal curvatures in the direction `ν` equal those of
-  `Φ ∘ f` in the direction `dΦ ν`
-  (`TauCeti.IsLocalRiemannianIsometry.immersionShapeOperatorAt_comp`,
-  `TauCeti.IsLocalRiemannianIsometry.immersionPrincipalCurvatures_comp`);
-* the mean curvature vector, `dΦ H_f = H_{Φ ∘ f}`, so `Φ ∘ f` is minimal at `x` exactly when
-  `f` is (`TauCeti.IsLocalRiemannianIsometry.mfderiv_immersionMeanCurvatureVector`,
-  `TauCeti.IsLocalRiemannianIsometry.immersionMeanCurvatureVector_comp_eq_zero_iff`), and the
-  squared norm of the second fundamental form is unchanged
-  (`TauCeti.IsLocalRiemannianIsometry.immersionSecondFundamentalFormNormSq_comp`).
+* the tangent and normal splittings: $`d\Phi` maps $`\operatorname{range} df_x` and the normal space
+  $`\nu_f(x)` to $`\operatorname{range} d(\Phi \circ f)_x` and $`\nu_{\Phi \circ f}(x)`, and
+  commutes with both orthogonal projections
+  ({forward}`TauCeti.IsLocalRiemannianIsometry.mfderiv_starProjection_range`,
+  {forward}`TauCeti.IsLocalRiemannianIsometry.mfderiv_starProjection_orthogonalNormalSpace`);
+* the second fundamental form, $`d\Phi(B_f(X, Y)) = B_{\Phi \circ f}(X, Y)`, for fields
+  ({forward}`TauCeti.IsLocalRiemannianIsometry.mfderiv_immersionSecondFundamentalForm`) and
+  pointwise ({forward}`TauCeti.IsLocalRiemannianIsometry.mfderiv_immersionSecondFundamentalFormAt`);
+* the shape operator and the normal connection of fields along $`f`:
+  $`d\Phi(S_\nu X) = S'_{d\Phi(\nu)} X` and
+  $`d\Phi(\nabla^\perp_X \nu) = \nabla'^\perp_X (d\Phi(\nu))`
+  ({forward}`TauCeti.IsLocalRiemannianIsometry.mfderiv_immersionShapeOperator`,
+  {forward}`TauCeti.IsLocalRiemannianIsometry.mfderiv_immersionNormalConnection`);
+* the pointwise shape operator and the principal curvatures in the direction $`\nu` equal those of
+  $`\Phi \circ f` in the direction $`d\Phi(\nu)`
+  ({forward}`TauCeti.IsLocalRiemannianIsometry.immersionShapeOperatorAt_comp`,
+  {forward}`TauCeti.IsLocalRiemannianIsometry.immersionPrincipalCurvatures_comp`);
+* the mean curvature vector, $`d\Phi(H_f) = H_{\Phi \circ f}`, so $`\Phi \circ f` is minimal at $`x`
+  exactly when $`f` is
+  ({forward}`TauCeti.IsLocalRiemannianIsometry.mfderiv_immersionMeanCurvatureVector`,
+  {forward}`TauCeti.IsLocalRiemannianIsometry.immersionMeanCurvatureVector_comp_eq_zero_iff`), and
+  the squared norm of the second fundamental form is unchanged
+  ({forward}`TauCeti.IsLocalRiemannianIsometry.immersionSecondFundamentalFormNormSq_comp`).
 
 A local Riemannian isometry need not be injective, so this covers ambient isometries and the
-inclusion of an open subset of `N` with the restricted metric alike. The input is the naturality
+inclusion of an open subset of $`N` with the restricted metric alike. The input is the naturality
 of covariant differentiation along maps,
-`TauCeti.IsLocalRiemannianIsometry.mfderiv_alongMap_of_isLeviCivitaConnection`, applied to the
-fields `df Y` and `ν` along `f`.
+{name}`TauCeti.IsLocalRiemannianIsometry.mfderiv_alongMap_of_isLeviCivitaConnection`, applied to the
+fields $`\operatorname{df}(Y)` and $`\nu` along $`f`.
 
-For the inclusion `ι : U → N` of an open subset with the restricted metric, `dι` is the identity
-of `T_y N`, so the immersion geometry of a map `φ : M → U` is that of `ι ∘ φ`: the second
-fundamental form, shape operator, normal connection, principal curvatures and mean curvature
-vector agree (`TauCeti.immersionSecondFundamentalForm_subtypeVal_comp`,
-`TauCeti.immersionShapeOperator_subtypeVal_comp`,
-`TauCeti.immersionNormalConnection_subtypeVal_comp`,
-`TauCeti.immersionSecondFundamentalFormAt_subtypeVal_comp`,
-`TauCeti.immersionShapeOperatorAt_subtypeVal_comp`,
-`TauCeti.immersionPrincipalCurvatures_subtypeVal_comp`,
-`TauCeti.immersionMeanCurvatureVector_subtypeVal_comp`). Restriction of the source to an open
-subset is in `TauCeti.Geometry.Manifold.Riemannian.Immersion.SourceIsometry`.
+For the inclusion $`\iota : U \to N` of an open subset with the restricted metric, $`d\iota` is the
+identity of $`T_y N`, so the immersion geometry of a map $`\varphi : M \to U` is that of
+$`\iota \circ \varphi`: the second fundamental form, shape operator, normal connection, principal
+curvatures and mean curvature vector agree
+({forward}`TauCeti.immersionSecondFundamentalForm_subtypeVal_comp`,
+{forward}`TauCeti.immersionShapeOperator_subtypeVal_comp`,
+{forward}`TauCeti.immersionNormalConnection_subtypeVal_comp`,
+{forward}`TauCeti.immersionSecondFundamentalFormAt_subtypeVal_comp`,
+{forward}`TauCeti.immersionShapeOperatorAt_subtypeVal_comp`,
+{forward}`TauCeti.immersionPrincipalCurvatures_subtypeVal_comp`,
+{forward}`TauCeti.immersionMeanCurvatureVector_subtypeVal_comp`). Restriction of the source to an
+open subset is in {module -checked}`TauCeti.Geometry.Manifold.Riemannian.Immersion.SourceIsometry`.
 
 ## References
 
-* J. M. Lee, *Introduction to Riemannian Manifolds*, 2nd ed., GTM 176, 2018, Chapter 8, the
+* J. M. Lee, _Introduction to Riemannian Manifolds_, 2nd ed., GTM 176, 2018, Chapter 8, the
   convention reference of the RiemannianGeometry roadmap.
 -/
 
@@ -93,8 +100,8 @@ namespace IsLocalRiemannianIsometry
 section Splitting
 
 
-/-- `dΦ` commutes with the orthogonal projections onto the tangent spaces `range df_x` and
-`range d(Φ ∘ f)_x`. -/
+/-- $`d\Phi` commutes with the orthogonal projections onto the tangent spaces
+$`\operatorname{range} df_x` and $`\operatorname{range} d(\Phi \circ f)_x`. -/
 theorem mfderiv_starProjection_range (hΦ : IsLocalRiemannianIsometry J J' Φ)
     (hf : MDifferentiableAt I J f x) (w : TangentSpace J (f x)) :
     mfderiv J J' Φ (f x) ((LinearMap.range (mfderiv I J f x).toLinearMap).starProjection w) =
@@ -104,8 +111,8 @@ theorem mfderiv_starProjection_range (hΦ : IsLocalRiemannianIsometry J J' Φ)
   exact ((mfderiv J J' Φ (f x)).toLinearMap.isometryOfInner
     (hΦ.inner_mfderiv _)).map_starProjection' _ w
 
-/-- `dΦ` commutes with the orthogonal projections onto the normal spaces `ν_f(x)` and
-`ν_{Φ ∘ f}(x)`. -/
+/-- $`d\Phi` commutes with the orthogonal projections onto the normal spaces $`\nu_f(x)` and
+$`\nu_{\Phi \circ f}(x)`. -/
 theorem mfderiv_starProjection_orthogonalNormalSpace (hΦ : IsLocalRiemannianIsometry J J' Φ)
     (hf : MDifferentiableAt I J f x) (w : TangentSpace J (f x)) :
     mfderiv J J' Φ (f x) ((orthogonalNormalSpace I J f x).starProjection w) =
@@ -114,8 +121,9 @@ theorem mfderiv_starProjection_orthogonalNormalSpace (hΦ : IsLocalRiemannianIso
     Submodule.starProjection_orthogonal_val, Submodule.starProjection_orthogonal_val, map_sub,
     hΦ.mfderiv_starProjection_range hf]
 
-/-- `dΦ` maps the normal space of `f` at `x` onto the normal space of `Φ ∘ f` at `x`: a vector
-`w` is normal to `f` exactly when `dΦ w` is normal to `Φ ∘ f`. -/
+/-- $`d\Phi` maps the normal space of {lean}`f` at {lean}`x` onto the normal space of
+$`\Phi \circ f` at {lean}`x`: a vector {lean}`w` is normal to {lean}`f` exactly when $`d\Phi(w)` is
+normal to $`\Phi \circ f`. -/
 theorem mfderiv_mem_orthogonalNormalSpace_iff (hΦ : IsLocalRiemannianIsometry J J' Φ)
     (hf : MDifferentiableAt I J f x) (w : TangentSpace J (f x)) :
     mfderiv J J' Φ (f x) w ∈ orthogonalNormalSpace I J' (Φ ∘ f) x ↔
@@ -135,9 +143,10 @@ variable [IsManifold I 2 M] [IsManifold J 2 N] [IsManifold J' 2 N']
 
 section Fields
 
-/-- **The second fundamental form under ambient isometries.** For a local Riemannian isometry
-`Φ : N → N'`, Levi-Civita connections on `N` and `N'`, a map `f` which is `C²` at `x` and a vector
-field `Y` differentiable at `x`, `dΦ (B_f(X, Y)) = B_{Φ ∘ f}(X, Y)` at `x`. -/
+/-- *The second fundamental form under ambient isometries.* For a local Riemannian isometry
+$`\Phi : N \to N'`, Levi-Civita connections on {lean}`N` and {lean}`N'`, a map {lean}`f` which is
+$`C^2` at {lean}`x` and a vector field {lean}`Y` differentiable at {lean}`x`,
+$`d\Phi(B_f(X, Y)) = B_{\Phi \circ f}(X, Y)` at {lean}`x`. -/
 theorem mfderiv_immersionSecondFundamentalForm (hΦ : IsLocalRiemannianIsometry J J' Φ)
     (hcov : cov.IsLeviCivitaConnection) (hcov' : cov'.IsLeviCivitaConnection)
     (hf : ContMDiffAt I J 2 f x) (X : Π y : M, TangentSpace I y)
@@ -157,9 +166,9 @@ theorem mfderiv_immersionSecondFundamentalForm (hΦ : IsLocalRiemannianIsometry 
       (hf.mdifferentiableAt_sectionCoord_mfderiv_of_mdifferentiableAt le_rfl hY)]
 
 omit [IsManifold I 2 M] in
-/-- **The shape operator under ambient isometries.** For a field `ν` along `f` with a
-differentiable coordinate reading at `x`, `dΦ (S_ν X) = S'_{dΦ ν} X` at `x`, where `S'` is the
-shape operator of `Φ ∘ f`. -/
+/-- *The shape operator under ambient isometries.* For a field {lean}`ν` along {lean}`f` with a
+differentiable coordinate reading at {lean}`x`, $`d\Phi(S_\nu X) = S'_{d\Phi(\nu)} X` at {lean}`x`,
+where $`S'` is the shape operator of $`\Phi \circ f`. -/
 theorem mfderiv_immersionShapeOperator (hΦ : IsLocalRiemannianIsometry J J' Φ)
     (hcov : cov.IsLeviCivitaConnection) (hcov' : cov'.IsLeviCivitaConnection)
     (hf : MDifferentiableAt I J f x) {ν : Π y : M, TangentSpace J (f y)}
@@ -172,9 +181,10 @@ theorem mfderiv_immersionShapeOperator (hΦ : IsLocalRiemannianIsometry J J' Φ)
     hΦ.mfderiv_alongMap_of_isLeviCivitaConnection hcov hcov' hf hν]
 
 omit [IsManifold I 2 M] in
-/-- **The normal connection under ambient isometries.** For a field `ν` along `f` with a
-differentiable coordinate reading at `x`, `dΦ (∇^⊥_X ν) = ∇'^⊥_X (dΦ ν)` at `x`, where `∇'^⊥` is
-the normal connection of `Φ ∘ f`. -/
+/-- *The normal connection under ambient isometries.* For a field {lean}`ν` along {lean}`f` with a
+differentiable coordinate reading at {lean}`x`,
+$`d\Phi(\nabla^\perp_X \nu) = \nabla'^\perp_X (d\Phi(\nu))` at {lean}`x`, where $`\nabla'^\perp` is
+the normal connection of $`\Phi \circ f`. -/
 theorem mfderiv_immersionNormalConnection (hΦ : IsLocalRiemannianIsometry J J' Φ)
     (hcov : cov.IsLeviCivitaConnection) (hcov' : cov'.IsLeviCivitaConnection)
     (hf : MDifferentiableAt I J f x) {ν : Π y : M, TangentSpace J (f y)}
@@ -194,8 +204,9 @@ section Pointwise
 
 variable [FiniteDimensional ℝ E]
 
-/-- **The pointwise second fundamental form under ambient isometries**: for `f` which is `C²` at
-`x`, `dΦ (B_x(v, w)) = B'_x(v, w)`, where `B'` is the second fundamental form of `Φ ∘ f`. -/
+/-- *The pointwise second fundamental form under ambient isometries*: for {lean}`f` which is $`C^2`
+at {lean}`x`, $`d\Phi(B_x(v, w)) = B'_x(v, w)`, where $`B'` is the second fundamental form of
+$`\Phi \circ f`. -/
 theorem mfderiv_immersionSecondFundamentalFormAt (hΦ : IsLocalRiemannianIsometry J J' Φ)
     (hcov : cov.IsLeviCivitaConnection) (hcov' : cov'.IsLeviCivitaConnection)
     (hf : ContMDiffAt I J 2 f x) (v w : TangentSpace I x) :
@@ -223,8 +234,8 @@ theorem immersionSecondFundamentalFormNormSq_comp [RiemannianBundle (fun y : M �
 
 variable [RiemannianBundle (fun y : M ↦ TangentSpace I y)]
 
-/-- **The shape operator under ambient isometries**: the pointwise shape operator of `Φ ∘ f` in
-the direction `dΦ ν` is the shape operator of `f` in the direction `ν`. -/
+/-- *The shape operator under ambient isometries*: the pointwise shape operator of $`\Phi \circ f`
+in the direction $`d\Phi(\nu)` is the shape operator of {lean}`f` in the direction {lean}`ν`. -/
 theorem immersionShapeOperatorAt_comp (hΦ : IsLocalRiemannianIsometry J J' Φ)
     (hcov : cov.IsLeviCivitaConnection) (hcov' : cov'.IsLeviCivitaConnection)
     (hf : ContMDiffAt I J 2 f x) (ν : TangentSpace J (f x)) :
@@ -236,8 +247,8 @@ theorem immersionShapeOperatorAt_comp (hΦ : IsLocalRiemannianIsometry J J' Φ)
   rw [inner_immersionShapeOperatorAt, ← hΦ.mfderiv_immersionSecondFundamentalFormAt hcov hcov' hf,
     hΦ.inner_mfderiv]
 
-/-- **The principal curvatures under ambient isometries**: the principal curvatures of `Φ ∘ f` in
-the direction `dΦ ν` are those of `f` in the direction `ν`. -/
+/-- *The principal curvatures under ambient isometries*: the principal curvatures of $`\Phi \circ f`
+in the direction $`d\Phi(\nu)` are those of {lean}`f` in the direction {lean}`ν`. -/
 theorem immersionPrincipalCurvatures_comp (hΦ : IsLocalRiemannianIsometry J J' Φ)
     (hcov : cov.IsLeviCivitaConnection) (hcov' : cov'.IsLeviCivitaConnection)
     (hf : ContMDiffAt I J 2 f x) {m : ℕ} (hm : finrank ℝ E = m) (ν : TangentSpace J (f x)) :
@@ -259,8 +270,8 @@ theorem immersionPrincipalCurvatures_comp (hΦ : IsLocalRiemannianIsometry J J' 
   rw [immersionPrincipalCurvatures_eq_of_eigenbasis ht hm ν b (hS.eigenvalues_antitone _) hb,
     immersionPrincipalCurvatures_eq_of_eigenbasis ht' hm _ b (hS.eigenvalues_antitone _) hb']
 
-/-- **The mean curvature vector under ambient isometries**: `dΦ H_f = H_{Φ ∘ f}` at a point where
-`f` is `C²`. -/
+/-- *The mean curvature vector under ambient isometries*: $`d\Phi(H_f) = H_{\Phi \circ f}` at a
+point where {lean}`f` is $`C^2`. -/
 theorem mfderiv_immersionMeanCurvatureVector (hΦ : IsLocalRiemannianIsometry J J' Φ)
     (hcov : cov.IsLeviCivitaConnection) (hcov' : cov'.IsLeviCivitaConnection)
     (hf : ContMDiffAt I J 2 f x) :
@@ -271,8 +282,8 @@ theorem mfderiv_immersionMeanCurvatureVector (hΦ : IsLocalRiemannianIsometry J 
     map_sum]
   simp only [hΦ.mfderiv_immersionSecondFundamentalFormAt hcov hcov' hf]
 
-/-- **Minimality is invariant under ambient isometries**: `Φ ∘ f` is minimal at `x` exactly when
-`f` is. -/
+/-- *Minimality is invariant under ambient isometries*: $`\Phi \circ f` is minimal at {lean}`x`
+exactly when {lean}`f` is. -/
 theorem immersionMeanCurvatureVector_comp_eq_zero_iff (hΦ : IsLocalRiemannianIsometry J J' Φ)
     (hcov : cov.IsLeviCivitaConnection) (hcov' : cov'.IsLeviCivitaConnection)
     (hf : ContMDiffAt I J 2 f x) :
@@ -298,9 +309,9 @@ variable [IsManifold I 2 M] [IsManifold J 2 N]
   {covU : CovariantDerivative J F (fun y : U ↦ TangentSpace J y)}
   {φ : M → U}
 
-/-- **The second fundamental form is local in the ambient manifold**: for a map `φ` into an open
-subset `U ⊆ N` with the restricted metric, `B_{ι ∘ φ}(X, Y) = B_φ(X, Y)`, where `ι : U → N` is the
-inclusion. -/
+/-- *The second fundamental form is local in the ambient manifold*: for a map {lean}`φ` into an open
+subset $`U \subseteq N` with the restricted metric,
+$`B_{\iota \circ \varphi}(X, Y) = B_{\varphi}(X, Y)`, where $`\iota : U \to N` is the inclusion. -/
 theorem immersionSecondFundamentalForm_subtypeVal_comp (hcov : cov.IsLeviCivitaConnection)
     (hcovU : covU.IsLeviCivitaConnection) (hφ : ContMDiffAt I J 2 φ x)
     (X : Π y : M, TangentSpace I y) {Y : Π y : M, TangentSpace I y} (hY : MDiffAt (T% Y) x) :
@@ -310,8 +321,9 @@ theorem immersionSecondFundamentalForm_subtypeVal_comp (hcov : cov.IsLeviCivitaC
     hcovU hcov hφ X hY, mfderiv_subtype_val_apply]
 
 omit [IsManifold I 2 M] in
-/-- **The shape operator is local in the ambient manifold**: for a map `φ` into an open subset
-`U ⊆ N` and a field `ν` along `φ`, `S^{ι ∘ φ}_ν X = S^φ_ν X`. -/
+/-- *The shape operator is local in the ambient manifold*: for a map {lean}`φ` into an open subset
+$`U \subseteq N` and a field {lean}`ν` along {lean}`φ`,
+$`S^{\iota \circ \varphi}_{\nu} X = S^{\varphi}_{\nu} X`. -/
 theorem immersionShapeOperator_subtypeVal_comp (hcov : cov.IsLeviCivitaConnection)
     (hcovU : covU.IsLeviCivitaConnection) (hφ : MDifferentiableAt I J φ x)
     {ν : Π y : M, TangentSpace J (φ y)}
@@ -324,8 +336,9 @@ theorem immersionShapeOperator_subtypeVal_comp (hcov : cov.IsLeviCivitaConnectio
   exact h.symm
 
 omit [IsManifold I 2 M] in
-/-- **The normal connection is local in the ambient manifold**: for a map `φ` into an open subset
-`U ⊆ N` and a field `ν` along `φ`, `∇^{⊥, ι ∘ φ}_X ν = ∇^{⊥, φ}_X ν`. -/
+/-- *The normal connection is local in the ambient manifold*: for a map {lean}`φ` into an open
+subset $`U \subseteq N` and a field {lean}`ν` along {lean}`φ`,
+$`\nabla^{\perp, \iota \circ \varphi}_X \nu = \nabla^{\perp, \varphi}_X \nu`. -/
 theorem immersionNormalConnection_subtypeVal_comp (hcov : cov.IsLeviCivitaConnection)
     (hcovU : covU.IsLeviCivitaConnection) (hφ : MDifferentiableAt I J φ x)
     {ν : Π y : M, TangentSpace J (φ y)}
@@ -340,8 +353,9 @@ theorem immersionNormalConnection_subtypeVal_comp (hcov : cov.IsLeviCivitaConnec
 
 variable [FiniteDimensional ℝ E]
 
-/-- **The pointwise second fundamental form is local in the ambient manifold**:
-`B^{ι ∘ φ}_x(v, w) = B^φ_x(v, w)` for a map `φ` into an open subset `U ⊆ N`. -/
+/-- *The pointwise second fundamental form is local in the ambient manifold*:
+$`B^{\iota \circ \varphi}_x(v, w) = B^{\varphi}_x(v, w)` for a map {lean}`φ` into an open subset
+$`U \subseteq N`. -/
 theorem immersionSecondFundamentalFormAt_subtypeVal_comp (hcov : cov.IsLeviCivitaConnection)
     (hcovU : covU.IsLeviCivitaConnection) (hφ : ContMDiffAt I J 2 φ x) (v w : TangentSpace I x) :
     immersionSecondFundamentalFormAt cov (Subtype.val ∘ φ) x v w =
@@ -351,8 +365,9 @@ theorem immersionSecondFundamentalFormAt_subtypeVal_comp (hcov : cov.IsLeviCivit
 
 variable [RiemannianBundle (fun y : M ↦ TangentSpace I y)]
 
-/-- **The pointwise shape operator is local in the ambient manifold**: for a map `φ` into an open
-subset `U ⊆ N`, the shape operators of `ι ∘ φ` and `φ` in a normal direction `ν` agree. -/
+/-- *The pointwise shape operator is local in the ambient manifold*: for a map {lean}`φ` into an
+open subset $`U \subseteq N`, the shape operators of $`\iota \circ \varphi` and {lean}`φ` in a
+normal direction {lean}`ν` agree. -/
 theorem immersionShapeOperatorAt_subtypeVal_comp (hcov : cov.IsLeviCivitaConnection)
     (hcovU : covU.IsLeviCivitaConnection) (hφ : ContMDiffAt I J 2 φ x)
     (ν : TangentSpace J (φ x)) :
@@ -362,8 +377,9 @@ theorem immersionShapeOperatorAt_subtypeVal_comp (hcov : cov.IsLeviCivitaConnect
     hcovU hcov hφ ν
   rwa [mfderiv_subtype_val_apply] at h
 
-/-- **The principal curvatures are local in the ambient manifold**: for a map `φ` into an open
-subset `U ⊆ N`, the principal curvatures of `ι ∘ φ` and `φ` in a normal direction `ν` agree. -/
+/-- *The principal curvatures are local in the ambient manifold*: for a map {lean}`φ` into an open
+subset $`U \subseteq N`, the principal curvatures of $`\iota \circ \varphi` and {lean}`φ` in a
+normal direction {lean}`ν` agree. -/
 theorem immersionPrincipalCurvatures_subtypeVal_comp (hcov : cov.IsLeviCivitaConnection)
     (hcovU : covU.IsLeviCivitaConnection) (hφ : ContMDiffAt I J 2 φ x) {m : ℕ}
     (hm : finrank ℝ E = m) (ν : TangentSpace J (φ x)) :
@@ -375,8 +391,9 @@ theorem immersionPrincipalCurvatures_subtypeVal_comp (hcov : cov.IsLeviCivitaCon
     hcovU hcov hφ hm ν
   rwa [mfderiv_subtype_val_apply] at h
 
-/-- **The mean curvature vector is local in the ambient manifold**: `H_{ι ∘ φ} = H_φ` for a map
-`φ` into an open subset `U ⊆ N`. In particular `ι ∘ φ` is minimal at `x` exactly when `φ` is. -/
+/-- *The mean curvature vector is local in the ambient manifold*:
+$`H_{\iota \circ \varphi} = H_{\varphi}` for a map {lean}`φ` into an open subset $`U \subseteq N`.
+In particular $`\iota \circ \varphi` is minimal at {lean}`x` exactly when {lean}`φ` is. -/
 theorem immersionMeanCurvatureVector_subtypeVal_comp (hcov : cov.IsLeviCivitaConnection)
     (hcovU : covU.IsLeviCivitaConnection) (hφ : ContMDiffAt I J 2 φ x) :
     immersionMeanCurvatureVector (I := I) cov (Subtype.val ∘ φ) x =

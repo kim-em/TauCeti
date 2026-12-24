@@ -12,46 +12,55 @@ public import TauCeti.Geometry.Manifold.Riemannian.Isometry.Action
 public import TauCeti.Geometry.Manifold.Riemannian.Isometry.UpperHalfSpace
 import TauCeti.LinearAlgebra.Matrix.SpecialLinearGroup.Borel
 import TauCeti.LinearAlgebra.Matrix.SpecialLinearGroup.ModularGroup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Möbius transformations are isometries of hyperbolic three-space
 
-Every matrix of `SL(2, ℂ)` acts on hyperbolic three-space `ℍ³ = UpperHalfSpace ℂ` by a
-Riemannian isometry of the hyperbolic metric `(|dw|² + dt²) / t²`. This file proves it by
-decomposing the Möbius action into isometries already known on the upper half-space model:
+Every matrix of $`\operatorname{SL}(2, \mathbb{C})` acts on hyperbolic three-space $`\mathbb{H}^3 =`
+{lean}`TauCeti.UpperHalfSpace ℂ` by a Riemannian isometry of the hyperbolic metric
+$`(|dw|^2 + dt^2) / t^2`. This file proves it by decomposing the Möbius action into isometries
+already known on the upper half-space model:
 
-* an upper triangular matrix `(a b; 0 a⁻¹)` acts as the similarity of scale `|a|²`, rotation
-  `w ↦ (a / conj a) w` and translation `a b`
-  (`TauCeti.UpperHalfSpace.smul_eq_similarity_of_apply_one_zero_eq_zero`);
-* the matrix `S = (0 -1; 1 0)` acts as the inversion in the unit sphere about the origin followed
-  by the reflection `w ↦ -conj w`
-  (`TauCeti.UpperHalfSpace.smul_eq_similarity_inversion_of_coe_eq_S`);
-* every matrix with `c ≠ 0` is `(1 a/c; 0 1) S (c d; 0 c⁻¹)`
-  (`TauCeti.SL2Borel.mk_mul_modularGroup_S_mul_mk`).
+* an upper triangular matrix $`\begin{pmatrix} a & b \\ 0 & a^{-1} \end{pmatrix}` acts as the
+  similarity of scale $`|a|^2`, rotation $`w \mapsto (a / \operatorname{conj}(a)) w` and translation
+  $`a b` ({forward}`TauCeti.UpperHalfSpace.smul_eq_similarity_of_apply_one_zero_eq_zero`);
+* the matrix $`S = \begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix}` acts as the inversion in the unit
+  sphere about the origin followed by the reflection $`w \mapsto -\operatorname{conj}(w)`
+  ({forward}`TauCeti.UpperHalfSpace.smul_eq_similarity_inversion_of_coe_eq_S`);
+* every matrix with $`c \ne 0` is
+  $`\begin{pmatrix} 1 & a/c \\ 0 & 1 \end{pmatrix} S \begin{pmatrix} c & d \\ 0 & c^{-1} \end{pmatrix}`
+  ({name}`TauCeti.SL2Borel.mk_mul_modularGroup_S_mul_mk`).
 
-The action of `SL(2, ℂ)` and of `PSL(2, ℂ)` is therefore by smooth maps preserving the metric, so
-it gives homomorphisms into the isometry group `TauCeti.Isom` of `ℍ³`. The one from `PSL(2, ℂ)` is
-injective, because the projective action is faithful. These homomorphisms let the Riemannian
-theory of `ℍ³` (its distance, its volume, its geodesics) be applied to Kleinian groups.
+The action of $`\operatorname{SL}(2, \mathbb{C})` and of $`\operatorname{PSL}(2, \mathbb{C})` is
+therefore by smooth maps preserving the metric, so it gives homomorphisms into the isometry group
+{name}`TauCeti.Isom` of $`\mathbb{H}^3`. The one from $`\operatorname{PSL}(2, \mathbb{C})` is
+injective, because the projective action is faithful. These homomorphisms let the Riemannian theory
+of $`\mathbb{H}^3` (its distance, its volume, its geodesics) be applied to Kleinian groups.
 
 ## Main results
 
-* `TauCeti.UpperHalfSpace.inner_mfderiv_smul`: the differential of `A • ·` preserves the
-  hyperbolic metric.
-* `TauCeti.UpperHalfSpace.slToIsom`, `TauCeti.UpperHalfSpace.pslToIsom`: the homomorphisms from
-  `SL(2, ℂ)` and `PSL(2, ℂ)` to the isometry group of `ℍ³`, evaluating to the Möbius action.
-* `TauCeti.UpperHalfSpace.pslToIsom_injective`: `PSL(2, ℂ)` embeds in the isometry group.
-* `TauCeti.UpperHalfSpace.slToIsom_eq_similarity` and
-  `TauCeti.UpperHalfSpace.slToIsom_eq_similarity_mul_inversion`: the isometries of the upper
-  triangular matrices and of `S`.
+* {forward}`TauCeti.UpperHalfSpace.inner_mfderiv_smul`: the differential of $`A \cdot \cdot`
+  preserves the hyperbolic metric.
+* {forward}`TauCeti.UpperHalfSpace.slToIsom`, {forward}`TauCeti.UpperHalfSpace.pslToIsom`: the
+  homomorphisms from $`\operatorname{SL}(2, \mathbb{C})` and $`\operatorname{PSL}(2, \mathbb{C})` to
+  the isometry group of $`\mathbb{H}^3`, evaluating to the Möbius action.
+* {forward}`TauCeti.UpperHalfSpace.pslToIsom_injective`: $`\operatorname{PSL}(2, \mathbb{C})` embeds
+  in the isometry group.
+* {forward}`TauCeti.UpperHalfSpace.slToIsom_eq_similarity` and
+  {forward}`TauCeti.UpperHalfSpace.slToIsom_eq_similarity_mul_inversion`: the isometries of the
+  upper triangular matrices and of $`S`.
 
 ## References
 
-* A. F. Beardon, *The Geometry of Discrete Groups*, Springer GTM 91 (1983), §§3.3 and 4.1 (every
+* A. F. Beardon, _The Geometry of Discrete Groups_, Springer GTM 91 (1983), §§3.3 and 4.1 (every
   Möbius transformation is a composite of similarities and inversions, and its Poincaré extension
   is an isometry of the upper half-space).
-* J. Elstrodt, F. Grunewald, J. Mennicke, *Groups Acting on Hyperbolic Space*, Springer (1998),
-  Chapter 1, §1 (the action of `PSL(2, ℂ)` on `ℍ³` by isometries).
+* J. Elstrodt, F. Grunewald, J. Mennicke, _Groups Acting on Hyperbolic Space_, Springer (1998),
+  Chapter 1, §1 (the action of $`\operatorname{PSL}(2, \mathbb{C})` on $`\mathbb{H}^3` by
+  isometries).
 -/
 
 public section
@@ -63,8 +72,8 @@ open scoped MatrixGroups ContDiff
 
 namespace TauCeti.UpperHalfSpace
 
-/-- The squared Euclidean norm of a point `(w, t)` of the upper half-space over `ℂ` is
-`|w|² + t²`. -/
+/-- The squared Euclidean norm of a point $`(w, t)` of the upper half-space over $`\mathbb{C}` is
+$`|w|^2 + t^2`. -/
 private theorem norm_coe_sq (p : UpperHalfSpace ℂ) :
     ‖(p : WithLp 2 (ℂ × ℝ))‖ ^ 2 = Complex.normSq (p : WithLp 2 (ℂ × ℝ)).fst + height p ^ 2 := by
   rw [WithLp.prod_norm_sq_eq_of_L2, Complex.normSq_eq_norm_sq, Real.norm_eq_abs, sq_abs,
@@ -72,9 +81,10 @@ private theorem norm_coe_sq (p : UpperHalfSpace ℂ) :
 
 /-! ### The Möbius action through similarities and inversions -/
 
-/-- **Upper triangular matrices act by similarities**: `(a b; 0 a⁻¹)` acts on `ℍ³` as the
-similarity `(w, t) ↦ (|a|² (a / conj a) w + a b, |a|² t)`, of scale `|a|²`, rotation
-`w ↦ (a / conj a) w` and translation `a b`. -/
+/-- *Upper triangular matrices act by similarities*:
+$`\begin{pmatrix} a & b \\ 0 & a^{-1} \end{pmatrix}` acts on $`\mathbb{H}^3` as the similarity
+$`(w, t) \mapsto (|a|^2 (a / \operatorname{conj}(a)) w + a b, |a|^2 t)`, of scale $`|a|^2`, rotation
+$`w \mapsto (a / \operatorname{conj}(a)) w` and translation $`a b`. -/
 theorem smul_eq_similarity_of_apply_one_zero_eq_zero {A : SL(2, ℂ)} (hc : A 1 0 = 0)
     (p : UpperHalfSpace ℂ) :
     A • p = similarity (Complex.normSq (A 0 0))
@@ -92,9 +102,9 @@ theorem smul_eq_similarity_of_apply_one_zero_eq_zero {A : SL(2, ℂ)} (hc : A 1 
     field_simp
   · rw [height_smul_of_apply_one_zero_eq_zero hc, height_similarity_apply]
 
-/-- **The matrix `S = (0 -1; 1 0)` acts as an inversion followed by a reflection**: the inversion
-in the unit sphere about the origin, then the reflection `w ↦ -conj w` of the horizontal
-coordinate. -/
+/-- *The matrix $`S = \begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix}` acts as an inversion followed
+by a reflection*: the inversion in the unit sphere about the origin, then the reflection
+$`w \mapsto -\operatorname{conj}(w)` of the horizontal coordinate. -/
 theorem smul_eq_similarity_inversion_of_coe_eq_S {A : SL(2, ℂ)}
     (hA : (A : Matrix (Fin 2) (Fin 2) ℂ) = !![0, -1; 1, 0]) (p : UpperHalfSpace ℂ) :
     A • p = similarity 1 one_pos (Complex.conjLIE.trans (.neg ℝ)) 0
@@ -111,7 +121,8 @@ theorem smul_eq_similarity_inversion_of_coe_eq_S {A : SL(2, ℂ)}
       hd]
     field_simp
 
-/-- If `A • ·` and `B • ·` are Riemannian isometries, then so is `(A * B) • ·`. -/
+/-- If $`A \cdot \cdot` and $`B \cdot \cdot` are Riemannian isometries, then so is
+$`(A \cdot B) \cdot \cdot`. -/
 private theorem exists_isom_coe_eq_smul_mul {A B : SL(2, ℂ)}
     (hA : ∃ Φ : Isom 𝓘(ℝ, WithLp 2 (ℂ × ℝ)) (UpperHalfSpace ℂ), ⇑Φ = (A • ·))
     (hB : ∃ Φ : Isom 𝓘(ℝ, WithLp 2 (ℂ × ℝ)) (UpperHalfSpace ℂ), ⇑Φ = (B • ·)) :
@@ -121,10 +132,11 @@ private theorem exists_isom_coe_eq_smul_mul {A B : SL(2, ℂ)}
   refine ⟨Φ * Ψ, funext fun p ↦ ?_⟩
   rw [RiemannianIsometry.mul_apply, hΦ, hΨ, mul_smul]
 
-/-- Every Möbius transformation is a Riemannian isometry of `ℍ³`: for `A ∈ SL(2, ℂ)` there is an
-isometry of the hyperbolic metric whose underlying map is `p ↦ A • p`. It is a similarity when `A`
-is upper triangular, and otherwise a similarity, an inversion in the unit sphere and a similarity
-composed. `slToIsom` packages these isometries as a homomorphism. -/
+/-- Every Möbius transformation is a Riemannian isometry of $`\mathbb{H}^3`: for
+$`A \in \operatorname{SL}(2, \mathbb{C})` there is an isometry of the hyperbolic metric whose
+underlying map is $`p \mapsto A \cdot p`. It is a similarity when {lean}`A` is upper triangular, and
+otherwise a similarity, an inversion in the unit sphere and a similarity composed.
+{forward}`slToIsom` packages these isometries as a homomorphism. -/
 private theorem exists_isom_coe_eq_smul (A : SL(2, ℂ)) :
     ∃ Φ : Isom 𝓘(ℝ, WithLp 2 (ℂ × ℝ)) (UpperHalfSpace ℂ), ⇑Φ = (A • ·) := by
   have upper {B : SL(2, ℂ)} (hB : B 1 0 = 0) :
@@ -141,8 +153,9 @@ private theorem exists_isom_coe_eq_smul (A : SL(2, ℂ)) :
   rw [RiemannianIsometry.mul_apply,
     smul_eq_similarity_inversion_of_coe_eq_S TauCeti.Matrix.SpecialLinearGroup.coe_modularGroup_S]
 
-/-- **Möbius transformations preserve the hyperbolic metric**: the differential of
-`p ↦ A • p` preserves the hyperbolic inner product `⟪v, w⟫ / t²` of `ℍ³`. -/
+/-- *Möbius transformations preserve the hyperbolic metric*: the differential of
+$`p \mapsto A \cdot p` preserves the hyperbolic inner product $`\langle v, w \rangle / t^2` of
+$`\mathbb{H}^3`. -/
 theorem inner_mfderiv_smul (A : SL(2, ℂ)) (p : UpperHalfSpace ℂ)
     (v w : TangentSpace 𝓘(ℝ, WithLp 2 (ℂ × ℝ)) p) :
     inner ℝ (mfderiv 𝓘(ℝ, WithLp 2 (ℂ × ℝ)) 𝓘(ℝ, WithLp 2 (ℂ × ℝ)) (A • ·) p v)
@@ -158,14 +171,14 @@ theorem inner_mfderiv_smul (A : SL(2, ℂ)) (p : UpperHalfSpace ℂ)
     exact Φ.inner_mfderiv p v w
   exact key _ hΦ
 
-/-- Each matrix of `SL(2, ℂ)` acts on `ℍ³` by a smooth map. -/
+/-- Each matrix of $`\operatorname{SL}(2, \mathbb{C})` acts on $`\mathbb{H}^3` by a smooth map. -/
 instance : ContMDiffConstSMul 𝓘(ℝ, WithLp 2 (ℂ × ℝ)) ∞ SL(2, ℂ) (UpperHalfSpace ℂ) where
   contMDiff_const_smul A := by
     obtain ⟨Φ, hΦ⟩ := exists_isom_coe_eq_smul A
     rw [← hΦ, ← RiemannianIsometry.coe_toDiffeomorph]
     exact Φ.toDiffeomorph.contMDiff
 
-/-- Each element of `PSL(2, ℂ)` acts on `ℍ³` by a smooth map. -/
+/-- Each element of $`\operatorname{PSL}(2, \mathbb{C})` acts on $`\mathbb{H}^3` by a smooth map. -/
 instance : ContMDiffConstSMul 𝓘(ℝ, WithLp 2 (ℂ × ℝ)) ∞ PSL(2, ℂ) (UpperHalfSpace ℂ) where
   contMDiff_const_smul g := by
     induction g using QuotientGroup.induction_on with | H A => ?_
@@ -173,67 +186,72 @@ instance : ContMDiffConstSMul 𝓘(ℝ, WithLp 2 (ℂ × ℝ)) ∞ PSL(2, ℂ) (
 
 /-! ### The homomorphisms to the isometry group -/
 
-/-- The homomorphism sending a matrix of `SL(2, ℂ)` to its Möbius transformation, as a Riemannian
-isometry of hyperbolic three-space. -/
+/-- The homomorphism sending a matrix of $`\operatorname{SL}(2, \mathbb{C})` to its Möbius
+transformation, as a Riemannian isometry of hyperbolic three-space. -/
 def slToIsom : SL(2, ℂ) →* Isom 𝓘(ℝ, WithLp 2 (ℂ × ℝ)) (UpperHalfSpace ℂ) :=
   RiemannianIsometry.constSMulHom inner_mfderiv_smul
 
-/-- `slToIsom A` acts on `ℍ³` by `A • p`. -/
+/-- {lean}`slToIsom A` acts on $`\mathbb{H}^3` by $`A \cdot p`. -/
 @[simp]
 theorem slToIsom_apply (A : SL(2, ℂ)) (p : UpperHalfSpace ℂ) : slToIsom A p = A • p := by
   rw [slToIsom, RiemannianIsometry.constSMulHom_apply, RiemannianIsometry.constSMul_apply]
 
-/-- The inverse of `slToIsom A` acts on `ℍ³` by `A⁻¹ • p`. -/
+/-- The inverse of {lean}`slToIsom A` acts on $`\mathbb{H}^3` by $`A^{-1} \cdot p`. -/
 @[simp]
 theorem slToIsom_symm_apply (A : SL(2, ℂ)) (p : UpperHalfSpace ℂ) :
     (slToIsom A).symm p = A⁻¹ • p := by
   rw [← RiemannianIsometry.inv_apply, ← map_inv, slToIsom_apply]
 
-/-- The underlying diffeomorphism of `slToIsom A` is `Diffeomorph.constSmul _ ∞ A`. -/
+/-- The underlying diffeomorphism of {lean}`slToIsom A` is
+{lean}`Diffeomorph.constSmul (M := UpperHalfSpace ℂ) 𝓘(ℝ, WithLp 2 (ℂ × ℝ)) ∞ A`. -/
 @[simp]
 theorem toDiffeomorph_slToIsom (A : SL(2, ℂ)) :
     (slToIsom A).toDiffeomorph = Diffeomorph.constSmul 𝓘(ℝ, WithLp 2 (ℂ × ℝ)) ∞ A := by
   rw [slToIsom, RiemannianIsometry.constSMulHom_apply, RiemannianIsometry.toDiffeomorph_constSMul]
 
-/-- The homomorphism sending an element of `PSL(2, ℂ)` to its Möbius transformation, as a
-Riemannian isometry of hyperbolic three-space. -/
+/-- The homomorphism sending an element of $`\operatorname{PSL}(2, \mathbb{C})` to its Möbius
+transformation, as a Riemannian isometry of hyperbolic three-space. -/
 def pslToIsom : PSL(2, ℂ) →* Isom 𝓘(ℝ, WithLp 2 (ℂ × ℝ)) (UpperHalfSpace ℂ) :=
   QuotientGroup.lift (Subgroup.center SL(2, ℂ)) slToIsom fun A hA ↦ by
     ext p
     rw [slToIsom_apply, smul_eq_of_mem_center hA, RiemannianIsometry.one_apply]
 
-/-- `pslToIsom` sends the class of `A : SL(2, ℂ)` to `slToIsom A`. -/
+/-- {name}`pslToIsom` sends the class of $`A : \operatorname{SL}(2, \mathbb{C})` to
+{lean}`slToIsom A`. -/
 @[simp]
 theorem pslToIsom_mk (A : SL(2, ℂ)) : pslToIsom (A : PSL(2, ℂ)) = slToIsom A :=
   (rfl)
 
-/-- `pslToIsom g` acts on `ℍ³` by `g • p`. -/
+/-- {lean}`pslToIsom g` acts on $`\mathbb{H}^3` by $`g \cdot p`. -/
 @[simp]
 theorem pslToIsom_apply (g : PSL(2, ℂ)) (p : UpperHalfSpace ℂ) : pslToIsom g p = g • p := by
   induction g using QuotientGroup.induction_on with | H A => ?_
   rw [pslToIsom_mk, slToIsom_apply, pslMk_smul]
 
-/-- The inverse of `pslToIsom g` acts on `ℍ³` by `g⁻¹ • p`. -/
+/-- The inverse of {lean}`pslToIsom g` acts on $`\mathbb{H}^3` by $`g^{-1} \cdot p`. -/
 @[simp]
 theorem pslToIsom_symm_apply (g : PSL(2, ℂ)) (p : UpperHalfSpace ℂ) :
     (pslToIsom g).symm p = g⁻¹ • p := by
   rw [← RiemannianIsometry.inv_apply, ← map_inv, pslToIsom_apply]
 
-/-- The underlying diffeomorphism of `pslToIsom g` is `Diffeomorph.constSmul _ ∞ g`. -/
+/-- The underlying diffeomorphism of {lean}`pslToIsom g` is
+{lean}`Diffeomorph.constSmul (M := UpperHalfSpace ℂ) 𝓘(ℝ, WithLp 2 (ℂ × ℝ)) ∞ g`. -/
 @[simp]
 theorem toDiffeomorph_pslToIsom (g : PSL(2, ℂ)) :
     (pslToIsom g).toDiffeomorph = Diffeomorph.constSmul 𝓘(ℝ, WithLp 2 (ℂ × ℝ)) ∞ g := by
   ext p
   rw [RiemannianIsometry.coe_toDiffeomorph, pslToIsom_apply, Diffeomorph.coe_constSmul]
 
-/-- **`PSL(2, ℂ)` is a group of isometries of `ℍ³`**: `pslToIsom` is injective, because only the
-identity of `PSL(2, ℂ)` fixes every point. -/
+/-- *$`\operatorname{PSL}(2, \mathbb{C})` is a group of isometries of $`\mathbb{H}^3`*:
+{name}`pslToIsom` is injective, because only the identity of $`\operatorname{PSL}(2, \mathbb{C})`
+fixes every point. -/
 theorem pslToIsom_injective : Function.Injective pslToIsom :=
   fun _ _ h ↦ eq_of_smul_eq_smul fun p : UpperHalfSpace ℂ ↦ by
     simpa only [pslToIsom_apply] using DFunLike.congr_fun h p
 
-/-- The isometry of an upper triangular matrix `(a b; 0 a⁻¹)` is the similarity of scale `|a|²`,
-rotation `w ↦ (a / conj a) w` and translation `a b`. -/
+/-- The isometry of an upper triangular matrix $`\begin{pmatrix} a & b \\ 0 & a^{-1} \end{pmatrix}`
+is the similarity of scale $`|a|^2`, rotation $`w \mapsto (a / \operatorname{conj}(a)) w` and
+translation $`a b`. -/
 theorem slToIsom_eq_similarity {A : SL(2, ℂ)} (hc : A 1 0 = 0) :
     slToIsom A = similarity (Complex.normSq (A 0 0))
       (Complex.normSq_pos.2
@@ -244,8 +262,9 @@ theorem slToIsom_eq_similarity {A : SL(2, ℂ)} (hc : A 1 0 = 0) :
   ext p
   rw [slToIsom_apply, smul_eq_similarity_of_apply_one_zero_eq_zero hc]
 
-/-- The isometry of `S = (0 -1; 1 0)` is the inversion in the unit sphere about the origin
-followed by the reflection `w ↦ -conj w` of the horizontal coordinate. -/
+/-- The isometry of $`S = \begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix}` is the inversion in the
+unit sphere about the origin followed by the reflection $`w \mapsto -\operatorname{conj}(w)` of the
+horizontal coordinate. -/
 theorem slToIsom_eq_similarity_mul_inversion {A : SL(2, ℂ)}
     (hA : (A : Matrix (Fin 2) (Fin 2) ℂ) = !![0, -1; 1, 0]) :
     slToIsom A =

@@ -9,26 +9,28 @@ public import TauCeti.Analysis.InnerProductSpace.Symmetric.TwoDimensional
 public import TauCeti.Geometry.Manifold.Riemannian.Gradient.NormSq
 import Mathlib.Tactic.Ring
 
+set_option doc.verso true
+
 /-!
 # The Hessian identity on a Riemannian surface
 
 For a twice continuously differentiable real function on a Riemannian surface, write
-`q = |grad f|²`. Where `q > 0`, the Hilbert–Schmidt squared norm of the native scalar Hessian
-satisfies
+$`q = |\operatorname{grad} f|^2`. Where $`q > 0`, the Hilbert–Schmidt squared norm of the native
+scalar Hessian satisfies
 
-`2 |Hess f|² = |grad q|² / q - 2 ⟪grad q, grad f⟫ Δf / q + 2 (Δf)²`.
+$`2 |\operatorname{Hess} f|^2 = |\operatorname{grad} q|^2 / q - 2 \langle \operatorname{grad} q, \operatorname{grad} f \rangle \Delta f / q + 2 (\Delta f)^2`.
 
 The Hilbert–Schmidt squared norm is written as the double sum of squared Hessian components
 in an arbitrary orthonormal basis of the two-dimensional tangent space. This is the same
 convention as the native Bochner formula. The denominator-cleared identity holds at every
-point, including critical points of `f`.
+point, including critical points of $`f`.
 
-Only a `C¹` metric and a function that is `C²` at the point are required. The algebra applies
+Only a $`C^1` metric and a function that is $`C^2` at the point are required. The algebra applies
 to the actual Levi–Civita derivative of the Riemannian gradient.
 
 ## References
 
-* S. Lynch, *The Cheng–Yau gradient estimate for Jacobi fields*, preprint (2026), §4,
+* S. Lynch, _The Cheng–Yau gradient estimate for Jacobi fields_, preprint (2026), §4,
   arXiv:2611.12758v1.
 -/
 
@@ -81,8 +83,9 @@ theorem two_mul_sum_hessian_sq_mul_norm_sq_mgradient
   rw [hnorm, hinner]
   convert congrArg (fun r : ℝ ↦ 2 * r) halg using 1 <;> ring
 
-/-- Where `q = |grad f|²` is positive, the squared Hilbert–Schmidt norm of the Hessian is
-expressed using `grad q`, `grad f`, and the native Laplacian. -/
+/-- Where $`q = |\operatorname{grad} f|^2` is positive, the squared Hilbert–Schmidt norm of the
+Hessian is expressed using $`\operatorname{grad}(q)`, $`\operatorname{grad}(f)`, and the native
+Laplacian. -/
 theorem two_mul_sum_hessian_sq_eq_of_norm_sq_mgradient_pos
     (hf : ContMDiffAt I 𝓘(ℝ) 2 f x)
     (b : OrthonormalBasis (Fin 2) ℝ (TangentSpace I x))

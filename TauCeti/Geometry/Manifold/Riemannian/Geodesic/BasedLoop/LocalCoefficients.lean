@@ -17,22 +17,25 @@ set_option doc.verso true
 Let $`M` be a Riemannian manifold whose distance is the Riemannian distance, and let $`r` be a
 radius such that the tangent ball of radius $`r` at every point is a normal domain. The closed
 broken geodesics through the tuples of the based distance cuts $`\mathcal{L}^n_x M` at a point $`x`
-form a cocone `geoⁿ : 𝓛ⁿ_x M → Ω_x M` with apex the Moore loops based at $`x`
-({name}`TauCeti.Manifold.basedCyclicDistanceCutCocone`), and singular homology with constant
-coefficients turns it into a colimit cocone
+form a cocone $`\operatorname{geo}^n : \mathcal{L}^n_x M \to \Omega_x M` with apex the Moore loops
+based at $`x` ({name}`TauCeti.Manifold.basedCyclicDistanceCutCocone`), and singular homology with
+constant coefficients turns it into a colimit cocone
 ({name}`TauCeti.Manifold.isColimitMapCoconeSingularHomologyBasedCyclicDistanceCutCocone`). This file
 proves the same with local coefficients: for every local system $`L` on the based loop space,
 
-`Hₖ(Ω_x M; L) = colimₙ Hₖ(𝓛ⁿ_x M; (geoⁿ)^* L)`
+$`H_k(\Omega_x M; L) = \operatorname{colim}_n H_k(\mathcal{L}^n_x M; (\operatorname{geo}^n)^* L)`
 
 ({forward}`TauCeti.Manifold.isColimitWhiskerOverTwistedHomologyBasedCyclicDistanceCutCocone`). The
 same holds over a union $`S` of path components of the based loop space, such as the contractible
-loops based at $`x`, for every local system $`L` on $`S`, with the parts `(geoⁿ)⁻¹(S)` of the based
-distance cuts: `Hₖ(S; L) = colimₙ Hₖ((geoⁿ)⁻¹(S); (geoⁿ)^* L)`, in `TauCeti.Manifold`
+loops based at $`x`, for every local system $`L` on $`S`, with the parts
+$`(\operatorname{geo}^n)^{-1}(S)` of the based distance cuts:
+$`H_k(S; L) = \operatorname{colim}_n H_k((\operatorname{geo}^n)^{-1}(S); (\operatorname{geo}^n)^* L)`,
+in the namespace TauCeti.Manifold
 ({forward (full := TauCeti.Manifold.isColimitWhiskerOverTwistedHomologyRestrictPreimageBasedCyclicDistanceCutCocone)}`isColimitWhiskerOverTwistedHomologyRestrictPreimageBasedCyclicDistanceCutCocone`).
 These are the based forms of
-`TauCeti.Manifold.isColimitWhiskerOverTwistedHomologyCyclicDistanceCutCocone` and
-`TauCeti.Manifold.isColimitWhiskerOverTwistedHomologyRestrictPreimageCyclicDistanceCutCocone`.
+{name (scope := "TauCeti.Geometry.Manifold.Riemannian.Geodesic.FreeLoop.LocalCoefficients")}`TauCeti.Manifold.isColimitWhiskerOverTwistedHomologyCyclicDistanceCutCocone`
+and
+{name (scope := "TauCeti.Geometry.Manifold.Riemannian.Geodesic.FreeLoop.LocalCoefficients")}`TauCeti.Manifold.isColimitWhiskerOverTwistedHomologyRestrictPreimageCyclicDistanceCutCocone`.
 
 It is the compact-approximation criterion with local coefficients for a coherent approximation,
 {name}`TauCeti.LocalCoefficientSystem.isColimitWhiskerOverTwistedHomologyCoconeOfIsCoherentCompactApprox`:
@@ -46,8 +49,8 @@ restrictions over $`S`
 * {forward}`TauCeti.Manifold.isColimitWhiskerOverTwistedHomologyBasedCyclicDistanceCutCocone`: the
   homology of the based loop space with local coefficients is the colimit of the homology of the
   based distance cuts.
-* {forward (full := TauCeti.Manifold.isColimitWhiskerOverTwistedHomologyRestrictPreimageBasedCyclicDistanceCutCocone)}`isColimitWhiskerOverTwistedHomologyRestrictPreimageBasedCyclicDistanceCutCocone`,
-  in `TauCeti.Manifold`: the same for a union of path components of the based loop space.
+* {forward}`TauCeti.Manifold.isColimitWhiskerOverTwistedHomologyRestrictPreimageBasedCyclicDistanceCutCocone`:
+  the same for a union of path components of the based loop space.
 
 ## References
 
@@ -83,7 +86,8 @@ variable
 the based distance cuts.* For cut-offs $`\delta n i < r` which grow from each stage to the next,
 $`\delta n i \le \delta (n + 1) j`, and with {lean}`δ 0 0` positive, a point {lean}`x` of {lean}`M`
 and a local system {lean}`L` on the Moore loop space based at {lean}`x`, the based broken-geodesic
-maps `geoⁿ : 𝓛ⁿ_x M → Ω_x M` induce an isomorphism `colimₙ Hₖ(𝓛ⁿ_x M; (geoⁿ)^* L) ≅ Hₖ(Ω_x M; L)`.
+maps $`\operatorname{geo}^n : \mathcal{L}^n_x M \to \Omega_x M` induce an isomorphism
+$`\operatorname{colim}_n H_k(\mathcal{L}^n_x M; (\operatorname{geo}^n)^* L) \cong H_k(\Omega_x M; L)`.
 -/
 def isColimitWhiskerOverTwistedHomologyBasedCyclicDistanceCutCocone {R : Type*} [Ring R]
     (hpos : 0 < δ 0 0) (hlt : ∀ n i, δ n i < r) (hδ : ∀ n i j, δ n i ≤ δ (n + 1) j) (x : M)
@@ -103,8 +107,10 @@ colimit of the homology of its parts of the based distance cuts.* Let {lean}`x` 
 as the contractible loops. For cut-offs $`\delta n i < r` which grow from each stage to the next,
 $`\delta n i \le \delta (n + 1) j`, and with {lean}`δ 0 0` positive, and for a local system
 {lean}`L` on {lean}`S`, the restrictions of the based broken-geodesic maps to the parts
-`(geoⁿ)⁻¹(S)` of the based distance cuts ({name}`CategoryTheory.Limits.Cocone.restrictPreimage`)
-induce an isomorphism `colimₙ Hₖ((geoⁿ)⁻¹(S); (geoⁿ)^* L) ≅ Hₖ(S; L)`. -/
+$`(\operatorname{geo}^n)^{-1}(S)` of the based distance cuts
+({name}`CategoryTheory.Limits.Cocone.restrictPreimage`) induce an isomorphism
+$`\operatorname{colim}_n H_k((\operatorname{geo}^n)^{-1}(S); (\operatorname{geo}^n)^* L) \cong H_k(S; L)`.
+-/
 def isColimitWhiskerOverTwistedHomologyRestrictPreimageBasedCyclicDistanceCutCocone {R : Type*}
     [Ring R] {x : M} {S : Set (MooreLoopSpace M x)} (hS : ∀ γ ∈ S, pathComponent γ ⊆ S)
     (hpos : 0 < δ 0 0) (hlt : ∀ n i, δ n i < r) (hδ : ∀ n i j, δ n i ≤ δ (n + 1) j)

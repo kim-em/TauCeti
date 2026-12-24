@@ -8,6 +8,8 @@ module
 public import TauCeti.Geometry.Manifold.Flow.Covering
 public import TauCeti.Geometry.Manifold.Riemannian.OneForm.Pullback
 
+set_option doc.verso true
+
 /-!
 # Metric-dual flows on Riemannian coverings
 
@@ -35,7 +37,7 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
 
 variable [IsManifold J 1 N] in
 /-- A Riemannian covering preserves the maximal time interval of a metric-dual trajectory.
-The scalar `c` gives both signs of the flow and the stationary flow at `c = 0`. -/
+The scalar {lean}`c` gives both signs of the flow and the stationary flow at $`c = 0`. -/
 theorem maximalIntegralCurveInterval_smul_metricDual_mpullback
     (hp : IsLocalRiemannianIsometry I J p) (hcov : IsCoveringMap p)
     (α : RoughForm J N ℝ 1) (c : ℝ) (x : M) :

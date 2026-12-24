@@ -11,57 +11,66 @@ public import TauCeti.Geometry.Manifold.Riemannian.Immersion.SecondFundamentalFo
 public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.AlongMap.Curvature
 import TauCeti.Geometry.Manifold.Riemannian.Immersion.SecondFundamentalForm.Regularity
 import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.AlongMap.Metric
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Ricci equation of an immersion
 
-Let `f : M → N` be a map with injective differential at `x` into a Riemannian manifold with a
-smooth metric-compatible connection `∇` on `TN`. For a field `ν` along `f` and a vector
-field `X` on `M`, write `∇^⊥_X ν = (∇_X ν)^⊥` for the normal connection
-(`TauCeti.immersionNormalConnection`) and `A_ν X = -(∇_X ν)^⊤` for the shape operator
-(`TauCeti.immersionShapeOperator`), whose values lie in `range df ⊆ TN`. The **Ricci equation**
-(`TauCeti.inner_immersionNormalConnection_sub_sub_eq_inner_curvatureTensor_add`) computes the
-curvature of the normal connection: for fields `η`, `ξ` along `f`, `ξ` normal near `x`, and vector
-fields `X`, `Y`,
+Let $`f : M \to N` be a map with injective differential at $`x` into a Riemannian manifold with a
+smooth metric-compatible connection $`\nabla` on $`TN`. For a field $`\nu` along $`f` and a vector
+field $`X` on $`M`, write $`\nabla^{\perp}_X \nu = (\nabla_X \nu)^{\perp}` for the normal connection
+({name}`TauCeti.immersionNormalConnection`) and $`A_{\nu} X = -(\nabla_X \nu)^{\top}` for the shape
+operator ({name}`TauCeti.immersionShapeOperator`), whose values lie in
+$`\operatorname{range} df \subseteq TN`. The *Ricci equation*
+({forward}`TauCeti.inner_immersionNormalConnection_sub_sub_eq_inner_curvatureTensor_add`) computes
+the curvature of the normal connection: for fields $`\eta`, $`\xi` along $`f`, $`\xi` normal near
+$`x`, and vector fields $`X`, $`Y`,
 
-`⟪∇^⊥_X ∇^⊥_Y η - ∇^⊥_Y ∇^⊥_X η - ∇^⊥_[X, Y] η, ξ⟫ = ⟪R^N(df X, df Y) η, ξ⟫`
-`  + ⟪A_η Y, A_ξ X⟫ - ⟪A_η X, A_ξ Y⟫`
+$`\langle \nabla^{\perp}_X \nabla^{\perp}_Y \eta - \nabla^{\perp}_Y \nabla^{\perp}_X \eta - \nabla^{\perp}_{[X, Y]} \eta, \xi \rangle = \langle R^N(df(X), df(Y)) \eta, \xi \rangle`
+$`+ \langle A_{\eta} Y, A_{\xi} X \rangle - \langle A_{\eta} X, A_{\xi} Y \rangle`
 
-at `x`, with Lee's sign convention `R(X, Y) Z = ∇_X ∇_Y Z - ∇_Y ∇_X Z - ∇_[X, Y] Z`. Neither a
-metric on `M` nor a torsion hypothesis on `∇` is used, and `η` need not be normal.
+at $`x`, with Lee's sign convention
+$`R(X, Y) Z = \nabla_X \nabla_Y Z - \nabla_Y \nabla_X Z - \nabla_{[X, Y]} Z`. Neither a metric on
+$`M` nor a torsion hypothesis on $`\nabla` is used, and $`\eta` need not be normal.
 
-The proof applies the commutator identity for covariant differentiation along `f`
-(`CovariantDerivative.alongMap_alongMap_sub_alongMap_alongMap`) to `η`, and splits
-`∇_Y η = ∇^⊥_Y η - A_η Y` by the Weingarten decomposition
-(`TauCeti.neg_immersionShapeOperator_add_immersionNormalConnection`). Both pieces are
-differentiable at `x` (`TauCeti.mdifferentiableAt_immersionNormalConnection` and
-`TauCeti.mdifferentiableAt_immersionShapeOperator`). Paired with `ξ`, the derivative of
-`∇^⊥_Y η` gives the normal connection term, and the derivative of the tangent field `A_η Y` gives
-`-⟪A_η Y, ∇_X ξ⟫ = ⟪A_η Y, A_ξ X⟫` by the metric product rule along `f`, since `⟪A_η Y, ξ⟫`
-vanishes near `x`.
+The proof applies the commutator identity for covariant differentiation along $`f`
+({name}`CovariantDerivative.alongMap_alongMap_sub_alongMap_alongMap`) to $`\eta`, and splits
+$`\nabla_Y \eta = \nabla^{\perp}_Y \eta - A_{\eta} Y` by the Weingarten decomposition
+({name}`TauCeti.neg_immersionShapeOperator_add_immersionNormalConnection`). Both pieces are
+differentiable at $`x` ({name}`TauCeti.mdifferentiableAt_immersionNormalConnection` and
+{name}`TauCeti.mdifferentiableAt_immersionShapeOperator`). Paired with $`\xi`, the derivative of
+$`\nabla^{\perp}_Y \eta` gives the normal connection term, and the derivative of the tangent field
+$`A_{\eta} Y` gives
+$`-\langle A_{\eta} Y, \nabla_X \xi \rangle = \langle A_{\eta} Y, A_{\xi} X \rangle` by the metric
+product rule along $`f`, since $`\langle A_{\eta} Y, \xi \rangle` vanishes near $`x`.
 
-When `M` carries a metric for which `df_x` is isometric and `∇` is torsion-free, the shape-operator
-terms combine into the commutator `⁅S_η, S_ξ⁆ = S_η S_ξ - S_ξ S_η` of the pointwise shape operators
-`S_ν : T_x M → T_x M` (`TauCeti.immersionShapeOperatorAt`,
-`TauCeti.inner_immersionShapeOperator_sub_inner_immersionShapeOperator`). For `η` also normal near
-`x` the Ricci equation then reads
+When $`M` carries a metric for which $`df_x` is isometric and $`\nabla` is torsion-free, the
+shape-operator terms combine into the commutator
+$`[S_{\eta}, S_{\xi}] = S_{\eta} S_{\xi} - S_{\xi} S_{\eta}` of the pointwise shape operators
+$`S_{\nu} : T_x M \to T_x M` ({name}`TauCeti.immersionShapeOperatorAt`,
+{name}`TauCeti.inner_immersionShapeOperator_sub_inner_immersionShapeOperator`). For $`\eta` also
+normal near $`x` the Ricci equation then reads
 
-`⟪R^⊥(X, Y) η, ξ⟫ = ⟪R^N(df X, df Y) η, ξ⟫ + ⟪⁅S_η, S_ξ⁆ X, Y⟫`,
+$`\langle R^{\perp}(X, Y) \eta, \xi \rangle = \langle R^N(df(X), df(Y)) \eta, \xi \rangle + \langle [S_{\eta}, S_{\xi}] X, Y \rangle`,
 
-with `R^⊥(X, Y) η = ∇^⊥_X ∇^⊥_Y η - ∇^⊥_Y ∇^⊥_X η - ∇^⊥_[X, Y] η`.
+with
+$`R^{\perp}(X, Y) \eta = \nabla^{\perp}_X \nabla^{\perp}_Y \eta - \nabla^{\perp}_Y \nabla^{\perp}_X \eta - \nabla^{\perp}_{[X, Y]} \eta`.
 
 ## Main results
 
-* `TauCeti.inner_alongMap_alongMap_eq_inner_immersionNormalConnection_sub`: the normal part of
-  `∇_X ∇_Y η` is `∇^⊥_X ∇^⊥_Y η` plus a shape operator term.
-* `TauCeti.inner_immersionNormalConnection_sub_sub_eq_inner_curvatureTensor_add`: the Ricci
+* {forward}`TauCeti.inner_alongMap_alongMap_eq_inner_immersionNormalConnection_sub`: the normal part
+  of $`\nabla_X \nabla_Y \eta` is $`\nabla^{\perp}_X \nabla^{\perp}_Y \eta` plus a shape operator
+  term.
+* {forward}`TauCeti.inner_immersionNormalConnection_sub_sub_eq_inner_curvatureTensor_add`: the Ricci
   equation.
-* `TauCeti.inner_immersionNormalConnection_sub_sub_eq_inner_curvatureTensor_add_lie`: the Ricci
-  equation with the commutator of shape operators.
+* {forward}`TauCeti.inner_immersionNormalConnection_sub_sub_eq_inner_curvatureTensor_add_lie`: the
+  Ricci equation with the commutator of shape operators.
 
 ## References
 
-* J. M. Lee, *Introduction to Riemannian Manifolds*, 2nd ed., Springer GTM 176 (2018),
+* J. M. Lee, _Introduction to Riemannian Manifolds_, 2nd ed., Springer GTM 176 (2018),
   Chapter 8 (the fundamental equations of a submanifold), whose sign conventions are followed
   here.
 -/
@@ -87,12 +96,14 @@ variable
   {cov : CovariantDerivative J F (fun y : N ↦ TangentSpace J y)}
   [CovariantDerivative.ContMDiffCovariantDerivative cov ∞] {f : M → N} {x : M}
 
-/-- **The normal part of a second covariant derivative along an immersion.** Let `∇` be a smooth
-metric-compatible connection on `TN`, `f` a map with injective differential at `x`, `η` a
-field along `f` which is `C²` at `x` (so `f` is `C²` there too), `ξ` a field along `f` with a
-differentiable reading at `x` which is normal near `x`, and `Y` a vector field differentiable at
-`x`. Then for every vector field `X`, `⟪∇_X ∇_Y η, ξ⟫ = ⟪∇^⊥_X ∇^⊥_Y η, ξ⟫ - ⟪A_η Y, A_ξ X⟫`
-at `x`. -/
+/-- *The normal part of a second covariant derivative along an immersion.* Let $`\nabla` be a smooth
+metric-compatible connection on $`TN`, {lean}`f` a map with injective differential at {lean}`x`,
+{lean}`η` a field along {lean}`f` which is $`C^2` at {lean}`x` (so {lean}`f` is $`C^2` there too),
+{lean}`ξ` a field along {lean}`f` with a differentiable reading at {lean}`x` which is normal near
+{lean}`x`, and {lean}`Y` a vector field differentiable at {lean}`x`. Then for every vector field
+{lean}`X`,
+$`\langle \nabla_X \nabla_Y \eta, \xi \rangle = \langle \nabla^{\perp}_X \nabla^{\perp}_Y \eta, \xi \rangle - \langle A_{\eta} Y, A_{\xi} X \rangle`
+at {lean}`x`. -/
 theorem inner_alongMap_alongMap_eq_inner_immersionNormalConnection_sub
     (hcov : CovariantDerivative.IsMetricCompatible (I := J) (V := fun y : N ↦ TangentSpace J y) cov)
     (hinj : Function.Injective (mfderiv I J f x))
@@ -136,13 +147,14 @@ theorem inner_alongMap_alongMap_eq_inner_immersionNormalConnection_sub
     inner_immersionShapeOperator_eq_zero_of_mem η Y (immersionNormalConnection_mem ξ X x)] at hd
   linarith
 
-/-- **The Ricci equation.** Let `∇` be a smooth metric-compatible connection on `TN`, `f` a map
-with injective differential at `x`, `η` a field along `f` which is `C²` at `x` (so `f` is
-`C²` there too), `ξ` a field along `f` with a differentiable reading at `x` which is normal near
-`x`, and `X`, `Y` vector fields differentiable at `x`. Then at `x`, the curvature of the normal
-connection `∇^⊥` satisfies
-`⟪∇^⊥_X ∇^⊥_Y η - ∇^⊥_Y ∇^⊥_X η - ∇^⊥_[X, Y] η, ξ⟫ = ⟪R^N(df X, df Y) η, ξ⟫ + ⟪A_η Y, A_ξ X⟫ -
-⟪A_η X, A_ξ Y⟫`, where `A` is the shape operator `TauCeti.immersionShapeOperator`. -/
+/-- *The Ricci equation.* Let $`\nabla` be a smooth metric-compatible connection on $`TN`, {lean}`f`
+a map with injective differential at {lean}`x`, {lean}`η` a field along {lean}`f` which is $`C^2` at
+{lean}`x` (so {lean}`f` is $`C^2` there too), {lean}`ξ` a field along {lean}`f` with a
+differentiable reading at {lean}`x` which is normal near {lean}`x`, and {lean}`X`, {lean}`Y` vector
+fields differentiable at {lean}`x`. Then at {lean}`x`, the curvature of the normal connection
+$`\nabla^{\perp}` satisfies
+$`\langle \nabla^{\perp}_X \nabla^{\perp}_Y \eta - \nabla^{\perp}_Y \nabla^{\perp}_X \eta - \nabla^{\perp}_{[X, Y]} \eta, \xi \rangle = \langle R^N(df(X), df(Y)) \eta, \xi \rangle + \langle A_{\eta} Y, A_{\xi} X \rangle - \langle A_{\eta} X, A_{\xi} Y \rangle`,
+where $`A` is the shape operator {name}`TauCeti.immersionShapeOperator`. -/
 theorem inner_immersionNormalConnection_sub_sub_eq_inner_curvatureTensor_add
     (hcov : CovariantDerivative.IsMetricCompatible (I := J) (V := fun y : N ↦ TangentSpace J y) cov)
     (hinj : Function.Injective (mfderiv I J f x))
@@ -169,13 +181,16 @@ theorem inner_immersionNormalConnection_sub_sub_eq_inner_curvatureTensor_add
   ring
 
 variable [RiemannianBundle (fun x : M ↦ TangentSpace I x)] in
-/-- **The Ricci equation with the commutator of shape operators.** Let `∇` be a smooth
-metric-compatible torsion-free connection on `TN` (the Levi-Civita connection), `M` carry a metric
-for which `df_x` is isometric, `η` a field along `f` which is `C²` at `x` and normal near `x`,
-`ξ` a field along `f` with a differentiable reading at `x` which is normal near `x`, and `X`, `Y`
-vector fields differentiable at `x`. Then at `x`,
-`⟪R^⊥(X, Y) η, ξ⟫ = ⟪R^N(df X, df Y) η, ξ⟫ + ⟪⁅S_η, S_ξ⁆ X, Y⟫`, where
-`R^⊥(X, Y) η = ∇^⊥_X ∇^⊥_Y η - ∇^⊥_Y ∇^⊥_X η - ∇^⊥_[X, Y] η`. -/
+/-- *The Ricci equation with the commutator of shape operators.* Let $`\nabla` be a smooth
+metric-compatible torsion-free connection on $`TN` (the Levi-Civita connection), {lean}`M` carry a
+metric for which $`df_x` is isometric, {lean}`η` a field along {lean}`f` which is $`C^2` at
+{lean}`x` and normal near {lean}`x`, {lean}`ξ` a field along {lean}`f` with a differentiable reading
+at {lean}`x` which is normal near {lean}`x`, and {lean}`X`, {lean}`Y` vector fields differentiable
+at {lean}`x`. Then at {lean}`x`,
+$`\langle R^{\perp}(X, Y) \eta, \xi \rangle = \langle R^N(df(X), df(Y)) \eta, \xi \rangle + \langle [S_{\eta}, S_{\xi}] X, Y \rangle`,
+where
+$`R^{\perp}(X, Y) \eta = \nabla^{\perp}_X \nabla^{\perp}_Y \eta - \nabla^{\perp}_Y \nabla^{\perp}_X \eta - \nabla^{\perp}_{[X, Y]} \eta`.
+-/
 theorem inner_immersionNormalConnection_sub_sub_eq_inner_curvatureTensor_add_lie
     (hcov : CovariantDerivative.IsMetricCompatible (I := J) (V := fun y : N ↦ TangentSpace J y) cov)
     (ht : cov.IsTorsionFree)

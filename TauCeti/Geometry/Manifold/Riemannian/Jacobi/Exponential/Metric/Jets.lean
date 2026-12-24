@@ -12,6 +12,8 @@ import TauCeti.Analysis.Calculus.IteratedFDeriv.Bilinear.Basic
 import TauCeti.Analysis.Convex.Topology
 import TauCeti.Analysis.InnerProductSpace.BilinearForm.Gram
 
+set_option doc.verso true
+
 /-!
 # Jet estimates for the radial parallel coframe and its metric
 
@@ -26,7 +28,7 @@ normal-domain parameter neighbourhood supplies a common interval for the Jacobi 
 
 ## References
 
-* J. Morgan and G. Tian, *Ricci Flow and the Poincaré Conjecture*, Lemma 5.7.
+* J. Morgan and G. Tian, _Ricci Flow and the Poincaré Conjecture_, Lemma 5.7.
 * [lean-eval-submissions](https://github.com/frenzymath/lean-eval-submissions).
 * [PoincareConjecture](https://github.com/frenzymath/PoincareConjecture).
 -/
@@ -50,8 +52,8 @@ local notation "V" => TangentSpace I p
 
 variable (h : IsNormalDomain I M p U) (b : OrthonormalBasis ι ℝ (TangentSpace I p))
 
-/-- If the coframe jets at `x ∈ U` through order `n` have norm at most `C`, then the
-order-`n` metric jet has norm at most `2 ^ n * (C * C)`. -/
+/-- If the coframe jets at $`x \in U` through order {lean}`n` have norm at most {lean}`C`, then the
+order-{lean}`n` metric jet has norm at most $`2^n \cdot (C \cdot C)`. -/
 theorem norm_iteratedFDeriv_riemannianExpPullbackMetric_le_of_radialExponentialCoframe
     {x : V} (hx : x ∈ U) (n : ℕ) {C : ℝ}
     (hC : ∀ j ≤ n, ‖iteratedFDeriv ℝ j (h.radialExponentialCoframe b) x‖ ≤ C) :
@@ -87,9 +89,9 @@ theorem norm_iteratedFDeriv_riemannianExpPullbackMetric_le_of_radialExponentialC
       push_cast [← Nat.cast_sum, Nat.sum_range_choose]
       ring
 
-/-- On a valid open family of normal segments, if the ray-parameter jets of the Jacobi
-curvature coefficient at `x` through order `n` have norm at most `C` for every time in
-`[0, 1]`, then the order-`n` coframe jet has norm at most `exp (2 ^ n * max 1 C)`. -/
+/-- On a valid open family of normal segments, if the ray-parameter jets of the Jacobi curvature
+coefficient at {lean}`x` through order {lean}`n` have norm at most {lean}`C` for every time in
+$`[0, 1]`, then the order-{lean}`n` coframe jet has norm at most $`\exp(2^n \cdot \max(1, C))`. -/
 theorem norm_iteratedFDeriv_radialExponentialCoframe_le {l r : ℝ} (hlr : l < r)
     (n : ℕ) {W : Set (ℝ × V)} (hW : IsOpen W)
     {x : V} (hxW : ∀ s ∈ Icc (0 : ℝ) 1, (s, x) ∈ W)
@@ -116,9 +118,10 @@ theorem norm_iteratedFDeriv_radialExponentialCoframe_le {l r : ℝ} (hlr : l < r
   exact h.norm_iteratedFDeriv_radialJacobiPositionFamily_le b hlr n hW hxW hWtime hWseg
     (hR.of_le (by exact_mod_cast le_top)) (hJ.of_le (by simp)) (hV.of_le (by simp)) hbound
 
-/-- A bound `C` on the ray-parameter jets of the Jacobi curvature coefficient through order
-`n` yields a bound for the order-`n` jet of the metric in exponential coordinates. The bound
-depends only on `n` and `C`, so it is uniform over normal domains satisfying the same estimates. -/
+/-- A bound {lean}`C` on the ray-parameter jets of the Jacobi curvature coefficient through order
+{lean}`n` yields a bound for the order-{lean}`n` jet of the metric in exponential coordinates. The
+bound depends only on {lean}`n` and {lean}`C`, so it is uniform over normal domains satisfying the
+same estimates. -/
 theorem norm_iteratedFDeriv_riemannianExpPullbackMetric_le_of_radialJacobiCurvatureFamily
     {l r : ℝ} (hlr : l < r) (n : ℕ) {W : Set (ℝ × V)} (hW : IsOpen W)
     {x : V} (hxW : ∀ s ∈ Icc (0 : ℝ) 1, (s, x) ∈ W)

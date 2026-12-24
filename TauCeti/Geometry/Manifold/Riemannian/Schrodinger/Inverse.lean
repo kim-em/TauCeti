@@ -10,49 +10,57 @@ public import TauCeti.Geometry.Manifold.Riemannian.Schrodinger.Coercivity
 public import TauCeti.Geometry.Manifold.Riemannian.Sobolev.Regularity.Basic
 public import TauCeti.Geometry.Manifold.Riemannian.Sobolev.Schrodinger
 import TauCeti.Geometry.Manifold.Riemannian.VolumeDensity.Support
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The smooth inverse of a Schrödinger operator with a nonnegative potential
 
-Let `M` be a closed connected smooth Riemannian manifold and `V ≥ 0` a smooth potential that does
-not vanish identically. The Schrödinger operator `-Δ + V` (`TauCeti.Manifold.smoothSchrodinger`),
-where `Δ = div grad` is the Laplace–Beltrami operator, is then a linear automorphism of the smooth
-functions (`TauCeti.Manifold.smoothSchrodingerEquiv`): for every smooth `f` the equation
+Let $`M` be a closed connected smooth Riemannian manifold and $`V \ge 0` a smooth potential that
+does not vanish identically. The Schrödinger operator $`-\Delta + V`
+({forward}`TauCeti.Manifold.smoothSchrodinger`), where
+$`\Delta = \operatorname{div} \operatorname{grad}` is the Laplace–Beltrami operator, is then a
+linear automorphism of the smooth functions ({forward}`TauCeti.Manifold.smoothSchrodingerEquiv`):
+for every smooth $`f` the equation
 
-`-Δu + V u = f`
+$`-\Delta u + V u = f`
 
-has exactly one smooth solution `u`.
+has exactly one smooth solution $`u`.
 
-* **Uniqueness.** A smooth solution of `Δu = V u` vanishes, by Green's identity and the coercivity
-  of the quadratic form of `-Δ + V` (`TauCeti.Manifold.eq_zero_of_laplaceBeltrami_eq_mul`). This is
-  where `V ≠ 0` enters: for `V = 0` the constants solve the homogeneous equation.
-* **Existence.** The weak equation has a solution `w ∈ H¹(M)` by the Lax–Milgram theorem
-  (`TauCeti.Manifold.SobolevH1.existsUnique_dirichletForm_add_potentialForm_eq`), which needs
-  `∫ V dV > 0`; for a continuous `V ≥ 0` that is not identically zero this holds because the
-  Riemannian volume charges every nonempty open set. Elliptic regularity
-  (`SobolevH1.exists_eq_ofSmooth_and_neg_laplaceBeltrami_add_mul_eq_of_dirichletForm_add_eq`)
-  makes `w` smooth and turns the weak equation into the pointwise one.
+* *Uniqueness.* A smooth solution of $`\Delta u = V u` vanishes, by Green's identity and the
+  coercivity of the quadratic form of $`-\Delta + V`
+  ({name}`TauCeti.Manifold.eq_zero_of_laplaceBeltrami_eq_mul`). This is where $`V \ne 0` enters: for
+  $`V = 0` the constants solve the homogeneous equation.
+* *Existence.* The weak equation has a solution $`w \in H^1(M)` by the Lax–Milgram theorem
+  ({name}`TauCeti.Manifold.SobolevH1.existsUnique_dirichletForm_add_potentialForm_eq`), which needs
+  $`\int V \, dV > 0`; for a continuous $`V \ge 0` that is not identically zero this holds because
+  the Riemannian volume charges every nonempty open set. Elliptic regularity
+  ({name (full := TauCeti.Manifold.SobolevH1.exists_eq_ofSmooth_and_neg_laplaceBeltrami_add_mul_eq_of_dirichletForm_add_eq)}`SobolevH1.exists_eq_ofSmooth_and_neg_laplaceBeltrami_add_mul_eq_of_dirichletForm_add_eq`)
+  makes $`w` smooth and turns the weak equation into the pointwise one.
 
-The main example is the gauge-fixing Laplacian `4Δ⁺ + |ψ|²` of the Seiberg–Witten equations at a
-configuration with nonzero spinor, which is `4` times `-Δ + |ψ|² / 4`; its inverse is the input of
-the local slice theorem.
+The main example is the gauge-fixing Laplacian $`4\Delta^+ + |\psi|^2` of the Seiberg–Witten
+equations at a configuration with nonzero spinor, which is $`4` times $`-\Delta + |\psi|^2 / 4`; its
+inverse is the input of the local slice theorem.
 
 ## Main definitions
 
-* `TauCeti.Manifold.smoothSchrodinger`: the operator `u ↦ -Δu + V u` on smooth functions.
-* `TauCeti.Manifold.smoothSchrodingerEquiv`: for `V ≥ 0` not identically zero on a closed connected
-  manifold, the same operator as a linear automorphism of the smooth functions.
+* {forward}`TauCeti.Manifold.smoothSchrodinger`: the operator $`u \mapsto -\Delta u + V u` on smooth
+  functions.
+* {forward}`TauCeti.Manifold.smoothSchrodingerEquiv`: for $`V \ge 0` not identically zero on a
+  closed connected manifold, the same operator as a linear automorphism of the smooth functions.
 
 ## Main results
 
-* `TauCeti.Manifold.smoothSchrodinger_injective`, `TauCeti.Manifold.smoothSchrodinger_surjective`:
-  `-Δ + V` is injective and surjective on smooth functions.
-* `TauCeti.Manifold.existsUnique_smoothSchrodinger_eq`: `-Δu + V u = f` has exactly one smooth
-  solution for every smooth `f`.
+* {forward}`TauCeti.Manifold.smoothSchrodinger_injective`,
+  {forward}`TauCeti.Manifold.smoothSchrodinger_surjective`: $`-\Delta + V` is injective and
+  surjective on smooth functions.
+* {forward}`TauCeti.Manifold.existsUnique_smoothSchrodinger_eq`: $`-\Delta u + V u = f` has exactly
+  one smooth solution for every smooth $`f`.
 
 ## References
 
-* D. Gilbarg and N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* D. Gilbarg and N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Springer (2001), Theorem 5.8 and Chapter 8.
 * J. W. Morgan, *The Seiberg–Witten equations and applications to the topology of smooth
   four-manifolds*, Mathematical Notes 44, Princeton University Press (1996) (the gauge-fixing
@@ -79,8 +87,9 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [IsContMDiffRiemannianBundle I ∞ E (fun x : M ↦ TangentSpace I x)]
 
 variable (I M) in
-/-- The **Schrödinger operator** `u ↦ -Δu + V u` of a smooth potential `V` on smooth functions,
-where `Δ = div grad` is the Laplace–Beltrami operator (`TauCeti.Manifold.laplaceBeltrami`). -/
+/-- The *Schrödinger operator* $`u \mapsto -\Delta u + V u` of a smooth potential {lean}`V` on
+smooth functions, where $`\Delta = \operatorname{div} \operatorname{grad}` is the Laplace–Beltrami
+operator ({name}`TauCeti.Manifold.laplaceBeltrami`). -/
 def smoothSchrodinger (V : C^∞⟮I, M; ℝ⟯) : C^∞⟮I, M; ℝ⟯ →ₗ[ℝ] C^∞⟮I, M; ℝ⟯ :=
   -smoothLaplaceBeltrami I M + LinearMap.mulLeft ℝ V
 
@@ -92,8 +101,8 @@ theorem smoothSchrodinger_apply (V u : C^∞⟮I, M; ℝ⟯) (x : M) :
 
 variable [I.Boundaryless] [CompactSpace M] [MeasurableSpace M] [BorelSpace M]
 
-/-- **Uniqueness for the Schrödinger equation.** On a closed connected manifold, if `V ≥ 0` does not
-vanish identically, then `-Δ + V` is injective on smooth functions. -/
+/-- *Uniqueness for the Schrödinger equation.* On a closed connected manifold, if $`V \ge 0` does
+not vanish identically, then $`-\Delta + V` is injective on smooth functions. -/
 theorem smoothSchrodinger_injective [PreconnectedSpace M] {V : C^∞⟮I, M; ℝ⟯}
     (hV₀ : ∀ x, 0 ≤ V x) (hV : ∃ x, V x ≠ 0) : Injective (smoothSchrodinger I M V) := by
   have : IsContMDiffRiemannianBundle I 1 E (fun x : M ↦ TangentSpace I x) :=
@@ -108,8 +117,8 @@ theorem smoothSchrodinger_injective [PreconnectedSpace M] {V : C^∞⟮I, M; ℝ
       linarith
   exact ContMDiffMap.ext fun x ↦ congrFun h x
 
-/-- **Existence for the Schrödinger equation.** On a closed connected manifold, if `V ≥ 0` does not
-vanish identically, then `-Δ + V` is onto the smooth functions. -/
+/-- *Existence for the Schrödinger equation.* On a closed connected manifold, if $`V \ge 0` does not
+vanish identically, then $`-\Delta + V` is onto the smooth functions. -/
 theorem smoothSchrodinger_surjective [PreconnectedSpace M] {V : C^∞⟮I, M; ℝ⟯}
     (hV₀ : ∀ x, 0 ≤ V x) (hV : ∃ x, V x ≠ 0) : Surjective (smoothSchrodinger I M V) := by
   intro f
@@ -141,9 +150,9 @@ theorem smoothSchrodinger_surjective [PreconnectedSpace M] {V : C^∞⟮I, M; �
       f.contMDiff hw'
   exact ⟨u, ContMDiffMap.ext fun x ↦ by rw [smoothSchrodinger_apply, hu]⟩
 
-/-- **The Schrödinger equation is uniquely solvable.** On a closed connected manifold, if `V ≥ 0`
-does not vanish identically, then for every smooth `f` there is exactly one smooth `u` with
-`-Δu + V u = f`. -/
+/-- *The Schrödinger equation is uniquely solvable.* On a closed connected manifold, if $`V \ge 0`
+does not vanish identically, then for every smooth {lean}`f` there is exactly one smooth $`u` with
+$`-\Delta u + V u = f`. -/
 theorem existsUnique_smoothSchrodinger_eq [PreconnectedSpace M] {V : C^∞⟮I, M; ℝ⟯}
     (hV₀ : ∀ x, 0 ≤ V x) (hV : ∃ x, V x ≠ 0) (f : C^∞⟮I, M; ℝ⟯) :
     ∃! u : C^∞⟮I, M; ℝ⟯, ∀ x, -laplaceBeltrami I u x + V x * u x = f x := by
@@ -153,8 +162,8 @@ theorem existsUnique_smoothSchrodinger_eq [PreconnectedSpace M] {V : C^∞⟮I, 
     ((ContMDiffMap.ext fun x ↦ by rw [smoothSchrodinger_apply, hv]).trans hu.symm)
 
 variable (I M) in
-/-- The Schrödinger operator `-Δ + V` as a linear automorphism of the smooth functions, for a smooth
-potential `V ≥ 0` that does not vanish identically on a closed connected manifold. -/
+/-- The Schrödinger operator $`-\Delta + V` as a linear automorphism of the smooth functions, for a
+smooth potential $`V \ge 0` that does not vanish identically on a closed connected manifold. -/
 def smoothSchrodingerEquiv [PreconnectedSpace M] (V : C^∞⟮I, M; ℝ⟯) (hV₀ : ∀ x, 0 ≤ V x)
     (hV : ∃ x, V x ≠ 0) : C^∞⟮I, M; ℝ⟯ ≃ₗ[ℝ] C^∞⟮I, M; ℝ⟯ :=
   .ofBijective (smoothSchrodinger I M V)
@@ -166,15 +175,15 @@ theorem coe_smoothSchrodingerEquiv [PreconnectedSpace M] (V : C^∞⟮I, M; ℝ�
     ⇑(smoothSchrodingerEquiv I M V hV₀ hV) = smoothSchrodinger I M V :=
   (rfl)
 
-/-- The inverse of `-Δ + V` is a right inverse of the Schrödinger operator. -/
+/-- The inverse of $`-\Delta + V` is a right inverse of the Schrödinger operator. -/
 @[simp]
 theorem smoothSchrodinger_smoothSchrodingerEquiv_symm_apply [PreconnectedSpace M]
     (V : C^∞⟮I, M; ℝ⟯) (hV₀ : ∀ x, 0 ≤ V x) (hV : ∃ x, V x ≠ 0) (f : C^∞⟮I, M; ℝ⟯) :
     smoothSchrodinger I M V ((smoothSchrodingerEquiv I M V hV₀ hV).symm f) = f :=
   (smoothSchrodingerEquiv I M V hV₀ hV).apply_symm_apply f
 
-/-- The inverse of `-Δ + V` solves the Schrödinger equation: `u = (-Δ + V)⁻¹ f` satisfies
-`-Δu + V u = f`. -/
+/-- The inverse of $`-\Delta + V` solves the Schrödinger equation: $`u = (-\Delta + V)^{-1} f`
+satisfies $`-\Delta u + V u = f`. -/
 theorem neg_laplaceBeltrami_add_mul_smoothSchrodingerEquiv_symm [PreconnectedSpace M]
     (V : C^∞⟮I, M; ℝ⟯) (hV₀ : ∀ x, 0 ≤ V x) (hV : ∃ x, V x ≠ 0) (f : C^∞⟮I, M; ℝ⟯) (x : M) :
     -laplaceBeltrami I ((smoothSchrodingerEquiv I M V hV₀ hV).symm f) x +

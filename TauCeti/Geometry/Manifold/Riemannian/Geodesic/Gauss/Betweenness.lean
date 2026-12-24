@@ -9,20 +9,25 @@ public import TauCeti.Geometry.Manifold.Riemannian.Geodesic.Gauss.Rigidity
 public import TauCeti.Geometry.Manifold.Riemannian.Geodesic.MetricSegment
 import TauCeti.Geometry.Manifold.Riemannian.Geodesic.Gauss.Distance
 import TauCeti.Geometry.Manifold.Riemannian.Geodesic.Length
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Points between the centre of a normal ball and another point
 
-Let `M` be a complete Riemannian manifold, let `exp_p` restrict to a normal domain at `p`
-containing the tangent ball of radius `r`, and let `y = exp_p w` with `‖w‖ < r`, so that
-`dist p y = ‖w‖`. If a point `x` lies metrically between `p` and `y`, that is
-`dist p x + dist x y = dist p y`, then `x` lies on the radial geodesic:
+Let $`M` be a complete Riemannian manifold, let $`\exp_p` restrict to a normal domain at $`p`
+containing the tangent ball of radius $`r`, and let $`y = \exp_p w` with $`\|w\| < r`, so that
+$`\operatorname{dist} p y = \|w\|`. If a point $`x` lies metrically between $`p` and $`y`, that is
+$`\operatorname{dist}(p, x) + \operatorname{dist}(x, y) = \operatorname{dist}(p, y)`, then $`x` lies
+on the radial geodesic:
 
-`x = exp_p ((dist p x / ‖w‖) • w)`.
+$`x = \exp_p ((\operatorname{dist} p x / \|w\|) \cdot w)`.
 
-Indeed, the radial geodesic from `p` to `x` followed by a minimizing geodesic from `x` to `y` is a
-piecewise `C¹` curve from `p` to `y` of length `dist p y` inside the normal ball, so by the rigidity
-of minimizers in a normal neighbourhood its corner `x` lies on the radial segment.
+Indeed, the radial geodesic from $`p` to $`x` followed by a minimizing geodesic from $`x` to $`y` is
+a piecewise $`C^1` curve from $`p` to $`y` of length $`\operatorname{dist}(p, y)` inside the normal
+ball, so by the rigidity of minimizers in a normal neighbourhood its corner $`x` lies on the radial
+segment.
 
 Consequently a metric geodesic segment from the centre of a normal ball, a curve parametrised
 proportionally to arc length that realises the distance between its endpoints, is the radial
@@ -32,17 +37,19 @@ geodesics to radial geodesics.
 
 ## Main results
 
-* `TauCeti.Manifold.IsNormalDomain.eq_riemannianExp_smul_of_dist_add_dist_le`: a point between
-  the centre `p` of a normal ball and `exp_p w` is `exp_p ((dist p x / ‖w‖) • w)`.
-* `TauCeti.Manifold.IsNormalDomain.eqOn_riemannianExp_smul_of_isGeodesicSegment`: a metric
-  geodesic segment from `p` to `exp_p w` is the radial geodesic `t ↦ exp_p (t • w)` on `[0, 1]`.
+* {forward}`TauCeti.Manifold.IsNormalDomain.eq_riemannianExp_smul_of_dist_add_dist_le`: a point
+  between the centre $`p` of a normal ball and $`\exp_p w` is
+  $`\exp_p ((\operatorname{dist} p x / \|w\|) \cdot w)`.
+* {forward}`TauCeti.Manifold.IsNormalDomain.eqOn_riemannianExp_smul_of_isGeodesicSegment`: a metric
+  geodesic segment from $`p` to $`\exp_p w` is the radial geodesic $`t \mapsto \exp_p (t \cdot w)`
+  on $`[0, 1]`.
 
 ## References
 
-* M. P. do Carmo, *Riemannian Geometry*, Birkhäuser, 1992, Ch. 3, §3, Proposition 3.6.
-* J. M. Lee, *Introduction to Riemannian Manifolds*, GTM 176, 2nd ed., 2018, Ch. 6,
+* M. P. do Carmo, _Riemannian Geometry_, Birkhäuser, 1992, Ch. 3, §3, Proposition 3.6.
+* J. M. Lee, _Introduction to Riemannian Manifolds_, GTM 176, 2nd ed., 2018, Ch. 6,
   Proposition 6.11.
-* R. S. Palais, *On the differentiability of isometries*, Proc. Amer. Math. Soc. 8 (1957),
+* R. S. Palais, _On the differentiability of isometries_, Proc. Amer. Math. Soc. 8 (1957),
   805–807, for the use of this fact to show that distance-preserving maps send radial geodesics
   to radial geodesics.
 -/
@@ -69,8 +76,8 @@ variable {p : M} {U : Set (TangentSpace I p)} {r : ℝ} {w : TangentSpace I p}
 
 /-! ### Broken geodesics -/
 
-/-- The broken geodesic that follows the geodesic from `p` with initial velocity `u` on `[0, 1]`,
-and then the geodesic from `exp_p u` with initial velocity `z` on `[1, 2]`. -/
+/-- The broken geodesic that follows the geodesic from {lean}`p` with initial velocity {lean}`u` on
+$`[0, 1]`, and then the geodesic from $`\exp_p u` with initial velocity {lean}`z` on $`[1, 2]`. -/
 private def brokenGeodesic (p : M) (u : TangentSpace I p)
     (z : TangentSpace I (riemannianExp I M p u)) (t : ℝ) : M :=
   if t ≤ 1 then maximalGeodesic I M p u t else maximalGeodesic I M (riemannianExp I M p u) z (t - 1)
@@ -152,10 +159,11 @@ private theorem pathELength_brokenGeodesic :
 
 /-! ### Betweenness in a normal ball -/
 
-/-- **A point between the centre of a normal ball and another point is on the radial
-geodesic.** On a complete manifold, let `U` be a normal domain at `p` containing the tangent ball
-of radius `r`, and let `w` lie in that ball. If `dist p x + dist x (exp_p w) ≤ ‖w‖`, then `x` is
-the point `exp_p ((dist p x / ‖w‖) • w)` of the radial geodesic to `exp_p w`. -/
+/-- *A point between the centre of a normal ball and another point is on the radial geodesic.* On a
+complete manifold, let {lean}`U` be a normal domain at {lean}`p` containing the tangent ball of
+radius {lean}`r`, and let {lean}`w` lie in that ball. If
+$`\operatorname{dist} p x + \operatorname{dist} x (\exp_p w) \le \|w\|`, then {lean}`x` is the point
+$`\exp_p ((\operatorname{dist} p x / \|w\|) \cdot w)` of the radial geodesic to $`\exp_p w`. -/
 theorem IsNormalDomain.eq_riemannianExp_smul_of_dist_add_dist_le (h : IsNormalDomain I M p U)
     (hU : Metric.ball 0 r ⊆ U) (hw : w ∈ Metric.ball 0 r) {x : M}
     (hx : dist p x + dist x (riemannianExp I M p w) ≤ ‖w‖) :
@@ -191,10 +199,10 @@ theorem IsNormalDomain.eq_riemannianExp_smul_of_dist_add_dist_le (h : IsNormalDo
     ⟨zero_le_one, one_le_two⟩
   rwa [brokenGeodesic_one, h.riemannianLog_riemannianExp (hU hu), ← hux] at key
 
-/-- **Metric geodesic segments from the centre of a normal ball are radial.** On a complete
-manifold, let `U` be a normal domain at `p` containing the tangent ball of radius `r`, and let `w`
-lie in that ball. A metric geodesic segment from `p` to `exp_p w` is the radial geodesic
-`t ↦ exp_p (t • w)` on `[0, 1]`. -/
+/-- *Metric geodesic segments from the centre of a normal ball are radial.* On a complete manifold,
+let {lean}`U` be a normal domain at {lean}`p` containing the tangent ball of radius {lean}`r`, and
+let {lean}`w` lie in that ball. A metric geodesic segment from {lean}`p` to $`\exp_p w` is the
+radial geodesic $`t \mapsto \exp_p (t \cdot w)` on $`[0, 1]`. -/
 theorem IsNormalDomain.eqOn_riemannianExp_smul_of_isGeodesicSegment (h : IsNormalDomain I M p U)
     (hU : Metric.ball 0 r ⊆ U) (hw : w ∈ Metric.ball 0 r) {γ : ℝ → M}
     (hγ : IsGeodesicSegment γ p (riemannianExp I M p w)) :

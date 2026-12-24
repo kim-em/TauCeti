@@ -13,32 +13,39 @@ import TauCeti.Analysis.InnerProductSpace.NormDet.Basic
 import TauCeti.Analysis.InnerProductSpace.Projection.Basic
 import TauCeti.Geometry.Manifold.IsManifold.Basic
 import TauCeti.Geometry.Manifold.Riemannian.Geodesic.Gauss.NormDet
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The exponential metric in constant curvature
 
-If every tangent two-plane along the closed radial segment from `p` to `exp_p v` has constant
-sectional curvature `κ` (`HasSectionalCurvatureAt`), the exponential differential multiplies lengths
-perpendicular to `v` by `|curvatureSine (κ * ‖v‖²) 1|`. Together with the Gauss lemma this computes
+If every tangent two-plane along the closed radial segment from $`p` to $`\exp_p v` has constant
+sectional curvature $`\kappa`
+({name (full := CovariantDerivative.HasSectionalCurvatureAt)}`HasSectionalCurvatureAt`), the
+exponential differential multiplies lengths perpendicular to $`v` by
+$`|\operatorname{curvatureSine}(\kappa \|v\|^2, 1)|`. Together with the Gauss lemma this computes
 its full pullback metric: radial lengths are unchanged, radial and angular vectors stay orthogonal,
-and angular inner products are multiplied by the square of this coefficient. Factoring `normDet`
-along the radial-angular splitting yields the exact exponential Jacobian
-`|curvatureSine (κ * ‖v‖²) 1| ^ (finrank ℝ E - 1)`
-(`normDet_mfderiv_riemannianExp_of_hasSectionalCurvatureAt`).
+and angular inner products are multiplied by the square of this coefficient. Factoring
+{name (full := LinearMap.normDet)}`normDet` along the radial-angular splitting yields the exact
+exponential Jacobian
+$`|\operatorname{curvatureSine}(\kappa \|v\|^2, 1)|^{\operatorname{finrank}(\mathbb{R}, E) - 1}`
+({forward (full := TauCeti.Manifold.normDet_mfderiv_riemannianExp_of_hasSectionalCurvatureAt)}`normDet_mfderiv_riemannianExp_of_hasSectionalCurvatureAt`).
 
 These identities are valid on the natural exponential domain, even at conjugate vectors.
 They do not require completeness or injectivity of the exponential map. The curvature
 hypothesis is imposed only along the radial segment. The coefficient includes all signs of
 curvature and zero initial velocity.
 
-The resulting pullback metric `exp_p^* g` at `v` is the constant-curvature model metric
+The resulting pullback metric $`\exp_p^* g` at $`v` is the constant-curvature model metric
 for the equality case of Rauch comparison.
 
 ## References
 
-* Formal ingredients: the radial Jacobi field in `Jacobi.Exponential.Basic` and its
-  constant-curvature length formula in `Jacobi.Model`.
-* J. M. Lee, *Introduction to Riemannian Manifolds*, second edition, Chapters 10--11
+* Formal ingredients: the radial Jacobi field in
+  {module}`TauCeti.Geometry.Manifold.Riemannian.Jacobi.Exponential.Basic` and its constant-curvature
+  length formula in {module}`TauCeti.Geometry.Manifold.Riemannian.Jacobi.Model`.
+* J. M. Lee, _Introduction to Riemannian Manifolds_, second edition, Chapters 10--11
   (Jacobi fields and the metric in geodesic polar coordinates).
 -/
 
@@ -96,7 +103,7 @@ theorem norm_mfderiv_riemannianExp_of_inner_eq_zero_of_hasSectionalCurvatureAt
   simpa only [one_smul] using hnorm
 
 /-- The exponential pullback metric on angular vectors in constant curvature. The identity
-holds even when `curvatureSine (κ * ‖v‖ ^ 2) 1 = 0`. -/
+holds even when {lean}`curvatureSine (κ * ‖v‖ ^ 2) 1 = 0`. -/
 theorem inner_mfderiv_riemannianExp_of_inner_eq_zero_of_hasSectionalCurvatureAt
     (hv : v ∈ expDomain I M p)
     (hK : ∀ t ∈ Icc (0 : ℝ) 1, (leviCivitaConnection I M).HasSectionalCurvatureAt
@@ -122,7 +129,7 @@ theorem inner_mfderiv_riemannianExp_of_inner_eq_zero_of_hasSectionalCurvatureAt
 
 /-- The full exponential pullback metric in radial-plus-angular coordinates. The coefficients
 of the radial vectors are arbitrary, and the angular vectors need only be perpendicular to
-`v`; neither unit speed nor a nonzero radial vector is required. -/
+{lean}`v`; neither unit speed nor a nonzero radial vector is required. -/
 theorem inner_mfderiv_riemannianExp_add_radial_of_hasSectionalCurvatureAt
     (hv : v ∈ expDomain I M p)
     (hK : ∀ t ∈ Icc (0 : ℝ) 1, (leviCivitaConnection I M).HasSectionalCurvatureAt
@@ -148,7 +155,7 @@ theorem inner_mfderiv_riemannianExp_add_radial_of_hasSectionalCurvatureAt
     real_inner_self_eq_norm_sq, mul_zero, zero_add, add_zero, mul_assoc, mul_left_comm]
 
 /-- The exponential pullback metric on arbitrary vectors, split by the orthogonal projection
-onto the radial line. This form includes `v = 0` and needs no chosen decomposition of the
+onto the radial line. This form includes $`v = 0` and needs no chosen decomposition of the
 input vectors. -/
 theorem inner_mfderiv_riemannianExp_of_hasSectionalCurvatureAt
     (hv : v ∈ expDomain I M p)
@@ -177,10 +184,11 @@ theorem inner_mfderiv_riemannianExp_of_hasSectionalCurvatureAt
   exact hmetric.trans (congrArg (fun r ↦ r + curvatureSine (κ * ‖v‖ ^ 2) 1 ^ 2 *
     ⟪w - (ℝ ∙ v).starProjection w, z - (ℝ ∙ v).starProjection z⟫_ℝ) hrad.symm)
 
-/-- **Exact exponential Jacobian in constant sectional curvature.** Along a closed radial segment
-`[0, 1]` in `expDomain I M p` where every tangent two-plane has sectional curvature `κ`
-(`HasSectionalCurvatureAt`), the Jacobian `normDet` of `d(exp_p)_v` is
-`|curvatureSine (κ * ‖v‖ ^ 2) 1| ^ (finrank ℝ E - 1)` (valid even at conjugate vectors). -/
+/-- *Exact exponential Jacobian in constant sectional curvature.* Along a closed radial segment
+$`[0, 1]` in {lean}`expDomain I M p` where every tangent two-plane has sectional curvature {lean}`κ`
+({name}`HasSectionalCurvatureAt`), the Jacobian {name (full := LinearMap.normDet)}`normDet` of
+$`d(\exp_p)_v` is {lean}`|curvatureSine (κ * ‖v‖ ^ 2) 1| ^ (Module.finrank ℝ E - 1)` (valid even at
+conjugate vectors). -/
 theorem normDet_mfderiv_riemannianExp_of_hasSectionalCurvatureAt
     (hv : v ∈ expDomain I M p)
     (hK : ∀ t ∈ Icc (0 : ℝ) 1, (leviCivitaConnection I M).HasSectionalCurvatureAt

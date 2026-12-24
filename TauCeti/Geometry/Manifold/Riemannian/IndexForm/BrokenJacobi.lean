@@ -14,22 +14,26 @@ import Mathlib.LinearAlgebra.Projection
 import TauCeti.Data.Fin.Basic
 import TauCeti.Order.Interval.Set.RealGrid
 import TauCeti.Order.Interval.Set.Subdivision
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Broken Jacobi fields
 
-Let `γ` be a geodesic on `[a, b]` and `a = τ₀ < τ₁ < ⋯ < τ_{k+1} = b` a subdivision in which
-consecutive points are not conjugate along `γ` (`TauCeti.Manifold.IsNonconjugateSubdivision`).
-Given values `v₀, …, v_{k+1}` at the subdivision points, the two-point boundary value problem for
-Jacobi fields gives, for each piece `[τᵢ, τᵢ₊₁]`, the unique Jacobi field on `[a, b]` with values
-`vᵢ` at `τᵢ` and `vᵢ₊₁` at `τᵢ₊₁`. These agree at shared subdivision points, and gluing them gives
-the broken Jacobi field `TauCeti.Manifold.brokenJacobiField`: it takes the values `vⱼ` at the
+Let $`\gamma` be a geodesic on $`[a, b]` and $`a = \tau_0 < \tau_1 < \cdots < \tau_{k+1} = b` a
+subdivision in which consecutive points are not conjugate along $`\gamma`
+({forward}`TauCeti.Manifold.IsNonconjugateSubdivision`). Given values $`v_0, \ldots, v_{k+1}` at the
+subdivision points, the two-point boundary value problem for Jacobi fields gives, for each piece
+$`[\tau_i, \tau_{i+1}]`, the unique Jacobi field on $`[a, b]` with values $`v_i` at $`\tau_i` and
+$`v_{i+1}` at $`\tau_{i+1}`. These agree at shared subdivision points, and gluing them gives the
+broken Jacobi field {forward}`TauCeti.Manifold.brokenJacobiField`: it takes the values $`v_j` at the
 subdivision points and is a Jacobi field on each piece, and by non-conjugacy it is the only such
-field with these node values. It depends linearly on the node values, and bundles into a
-continuous piecewise smooth section along `γ` (`TauCeti.Manifold.brokenJacobiSection`).
+field with these node values. It depends linearly on the node values, and bundles into a continuous
+piecewise smooth section along $`\gamma` ({forward}`TauCeti.Manifold.brokenJacobiSection`).
 
 Integration by parts on each piece expresses the index form of a broken Jacobi field against any
-continuous piecewise `C¹` field `W` through the values of `W` at the subdivision points. In
+continuous piecewise $`C^1` field $`W` through the values of $`W` at the subdivision points. In
 particular broken Jacobi fields are index-orthogonal to the fields vanishing at every subdivision
 point, and every field splits uniquely as a broken Jacobi field plus such a field. This is the
 finite-dimensional reduction behind the Morse index theorem: whenever the index form is
@@ -42,36 +46,36 @@ every geodesic segment is finite.
 
 ## Main definitions and results
 
-* `TauCeti.Manifold.IsNonconjugateSubdivision`: a subdivision of `[a, b]` with no conjugate pair
-  of consecutive points.
-* `TauCeti.Manifold.exists_isNonconjugateSubdivision_mesh_lt`: along a geodesic such
+* {forward}`TauCeti.Manifold.IsNonconjugateSubdivision`: a subdivision of $`[a, b]` with no
+  conjugate pair of consecutive points.
+* {forward}`TauCeti.Manifold.exists_isNonconjugateSubdivision_mesh_lt`: along a geodesic such
   subdivisions exist with arbitrarily small mesh.
-* `TauCeti.Manifold.brokenJacobiField`, `TauCeti.Manifold.brokenJacobiSection`: the broken Jacobi
-  field with prescribed node values, as a linear map into fields and into bundled piecewise smooth
-  sections.
-* `TauCeti.Manifold.brokenJacobiField_apply_node`,
-  `TauCeti.Manifold.isJacobiFieldOn_brokenJacobiField`: it takes the prescribed values and is a
-  Jacobi field on each piece.
-* `TauCeti.Manifold.brokenJacobiField_eq_of_isJacobiFieldOn` and
-  `TauCeti.Manifold.mem_range_brokenJacobiSection_iff`: conversely, a field that is a Jacobi field
-  on each piece is the broken Jacobi field with its node values.
-* `TauCeti.Manifold.piecewiseIndexForm_brokenJacobiSection`: the index form against a broken
-  Jacobi field as a sum of boundary pairings at the subdivision points.
-* `TauCeti.Manifold.isCompl_range_brokenJacobiSection_ker_nodeValues` and
-  `TauCeti.Manifold.piecewiseIndexForm_brokenJacobiSection_eq_zero`: the index-orthogonal splitting
-  into broken Jacobi fields and fields vanishing at the subdivision points.
-* `TauCeti.Manifold.negativeIndex_endpointZeroIndexForm_eq_negativeIndexOn` and
-  `TauCeti.Manifold.exists_pos_forall_negativeIndex_endpointZeroIndexForm_eq_negativeIndexOn`:
-  reduction of the fixed-endpoint index to broken Jacobi fields, under the nonnegativity
-  hypothesis and on every sufficiently fine subdivision.
-* `TauCeti.Manifold.negativeIndex_endpointZeroIndexForm_lt_top`: the fixed-endpoint index of a
-  geodesic segment is finite.
+* {forward}`TauCeti.Manifold.brokenJacobiField`, {forward}`TauCeti.Manifold.brokenJacobiSection`:
+  the broken Jacobi field with prescribed node values, as a linear map into fields and into bundled
+  piecewise smooth sections.
+* {forward}`TauCeti.Manifold.brokenJacobiField_apply_node`,
+  {forward}`TauCeti.Manifold.isJacobiFieldOn_brokenJacobiField`: it takes the prescribed values and
+  is a Jacobi field on each piece.
+* {forward}`TauCeti.Manifold.brokenJacobiField_eq_of_isJacobiFieldOn` and
+  {forward}`TauCeti.Manifold.mem_range_brokenJacobiSection_iff`: conversely, a field that is a
+  Jacobi field on each piece is the broken Jacobi field with its node values.
+* {forward}`TauCeti.Manifold.piecewiseIndexForm_brokenJacobiSection`: the index form against a
+  broken Jacobi field as a sum of boundary pairings at the subdivision points.
+* {forward}`TauCeti.Manifold.isCompl_range_brokenJacobiSection_ker_nodeValues` and
+  {forward}`TauCeti.Manifold.piecewiseIndexForm_brokenJacobiSection_eq_zero`: the index-orthogonal
+  splitting into broken Jacobi fields and fields vanishing at the subdivision points.
+* {forward}`TauCeti.Manifold.negativeIndex_endpointZeroIndexForm_eq_negativeIndexOn` and
+  {forward}`TauCeti.Manifold.exists_pos_forall_negativeIndex_endpointZeroIndexForm_eq_negativeIndexOn`:
+  reduction of the fixed-endpoint index to broken Jacobi fields, under the nonnegativity hypothesis
+  and on every sufficiently fine subdivision.
+* {forward}`TauCeti.Manifold.negativeIndex_endpointZeroIndexForm_lt_top`: the fixed-endpoint index
+  of a geodesic segment is finite.
 
 ## References
 
-* J. Milnor, *Morse Theory*, Annals of Mathematics Studies 51, Princeton University Press (1963),
+* J. Milnor, _Morse Theory_, Annals of Mathematics Studies 51, Princeton University Press (1963),
   §15: the space of broken Jacobi fields and the reduction of the index to it.
-* M. P. do Carmo, *Riemannian Geometry*, Birkhäuser, 1992, Chapter 11.
+* M. P. do Carmo, _Riemannian Geometry_, Birkhäuser, 1992, Chapter 11.
 -/
 
 public section
@@ -91,16 +95,16 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {γ : ℝ → M} {a b : ℝ} {k : ℕ} {τ : Fin (k + 2) → ℝ}
 
 variable (I γ a b) in
-/-- A subdivision `a = τ₀ < τ₁ < ⋯ < τ_{k+1} = b` of `[a, b]` in which no two consecutive points
-are conjugate along `γ` on `[a, b]`. -/
+/-- A subdivision $`a = \tau_0 < \tau_1 < \cdots < \tau_{k+1} = b` of $`[a, b]` in which no two
+consecutive points are conjugate along {lean}`γ` on $`[a, b]`. -/
 structure IsNonconjugateSubdivision (τ : Fin (k + 2) → ℝ) : Prop where
   /-- The subdivision points are strictly increasing. -/
   strictMono : StrictMono τ
-  /-- The first subdivision point is `a`. -/
+  /-- The first subdivision point is {lean}`a`. -/
   zero : τ 0 = a
-  /-- The last subdivision point is `b`. -/
+  /-- The last subdivision point is {lean}`b`. -/
   last : τ (Fin.last (k + 1)) = b
-  /-- Consecutive subdivision points are not conjugate along `γ` on `[a, b]`. -/
+  /-- Consecutive subdivision points are not conjugate along {lean}`γ` on $`[a, b]`. -/
   not_isConjugateOn (i : Fin (k + 1)) : ¬ IsConjugateOn I γ (Icc a b) (τ i.castSucc) (τ i.succ)
 
 namespace IsNonconjugateSubdivision
@@ -108,7 +112,7 @@ namespace IsNonconjugateSubdivision
 variable (hτ : IsNonconjugateSubdivision I γ a b τ)
 include hτ
 
-/-- Every subdivision point lies in `[a, b]`. -/
+/-- Every subdivision point lies in $`[a, b]`. -/
 theorem mem_Icc (j : Fin (k + 2)) : τ j ∈ Icc a b :=
   hτ.strictMono.monotone.mem_Icc_of_map_zero_of_map_last hτ.zero hτ.last j
 
@@ -116,14 +120,14 @@ theorem mem_Icc (j : Fin (k + 2)) : τ j ∈ Icc a b :=
 theorem lt (i : Fin (k + 1)) : τ i.castSucc < τ i.succ :=
   hτ.strictMono (Fin.castSucc_lt_succ : i.castSucc < i.succ)
 
-/-- Each piece of the subdivision lies in `[a, b]`. -/
+/-- Each piece of the subdivision lies in $`[a, b]`. -/
 theorem Icc_subset (i : Fin (k + 1)) : Icc (τ i.castSucc) (τ i.succ) ⊆ Icc a b :=
   Icc_subset_Icc (hτ.mem_Icc _).1 (hτ.mem_Icc _).2
 
 end IsNonconjugateSubdivision
 
-/-- Under nonpositive sectional curvature along `γ` on `[a, b]`, every strictly increasing
-subdivision of `[a, b]` has no conjugate pair of consecutive points. -/
+/-- Under nonpositive sectional curvature along {lean}`γ` on $`[a, b]`, every strictly increasing
+subdivision of $`[a, b]` has no conjugate pair of consecutive points. -/
 theorem isNonconjugateSubdivision_of_sectionalCurvature_nonpos (hτ : StrictMono τ)
     (hτa : τ 0 = a) (hτb : τ (Fin.last (k + 1)) = b)
     (hK : ∀ r ∈ Icc a b, ∀ u v : TangentSpace I (γ r), LinearIndependent ℝ ![u, v] →
@@ -132,7 +136,7 @@ theorem isNonconjugateSubdivision_of_sectionalCurvature_nonpos (hτ : StrictMono
     IsNonconjugateSubdivision I γ a b τ :=
   ⟨hτ, hτa, hτb, fun _ ↦ not_isConjugateOn_of_sectionalCurvature_nonpos isPreconnected_Icc hK⟩
 
-/-- Along a geodesic on `[a, b]` with `a < b`, there are subdivisions of `[a, b]` of arbitrarily
+/-- Along a geodesic on $`[a, b]` with $`a < b`, there are subdivisions of $`[a, b]` of arbitrarily
 small mesh with no conjugate pair of consecutive points. -/
 theorem exists_isNonconjugateSubdivision_mesh_lt (hγ : IsGeodesicCurveOn I γ (Icc a b))
     (hab : a < b) {δ : ℝ} (hδ : 0 < δ) :
@@ -152,28 +156,28 @@ variable [I.Boundaryless] (hγ : IsGeodesicCurveOn I γ (Icc a b))
 
 /-! ### The Jacobi field on one piece -/
 
-/-- The Jacobi field on `[a, b]` taking the prescribed node values at the two ends of the `i`-th
-piece `[τᵢ, τᵢ₊₁]`, as a linear function of the node values. -/
+/-- The Jacobi field on $`[a, b]` taking the prescribed node values at the two ends of the
+{lean}`i`-th piece $`[\tau_i, \tau_{i+1}]`, as a linear function of the node values. -/
 def brokenJacobiPiece (i : Fin (k + 1)) :
     (∀ j, TangentSpace I (γ (τ j))) →ₗ[ℝ] jacobiFieldSpace hγ :=
   (jacobiEndpointValuesEquiv hγ isPreconnected_Icc (hτ.mem_Icc _) (hτ.mem_Icc _) (hτ.lt i).ne
       (hτ.not_isConjugateOn i)).symm.toLinearMap ∘ₗ
     (LinearMap.proj i.castSucc).prod (LinearMap.proj i.succ)
 
-/-- The `i`-th piece takes the prescribed value at the left end `τᵢ`. -/
+/-- The {lean}`i`-th piece takes the prescribed value at the left end $`\tau_i`. -/
 @[simp]
 theorem brokenJacobiPiece_apply_left (i : Fin (k + 1)) (v : ∀ j, TangentSpace I (γ (τ j))) :
     (brokenJacobiPiece hγ hτ i v).val (τ i.castSucc) = v i.castSucc := by
   simp [brokenJacobiPiece]
 
-/-- The `i`-th piece takes the prescribed value at the right end `τᵢ₊₁`. -/
+/-- The {lean}`i`-th piece takes the prescribed value at the right end $`\tau_{i+1}`. -/
 @[simp]
 theorem brokenJacobiPiece_apply_right (i : Fin (k + 1)) (v : ∀ j, TangentSpace I (γ (τ j))) :
     (brokenJacobiPiece hγ hτ i v).val (τ i.succ) = v i.succ := by
   simp [brokenJacobiPiece]
 
-/-- Two pieces agree on the intersection of their subintervals `[τᵢ, τᵢ₊₁]` and `[τⱼ, τⱼ₊₁]`,
-which is empty or a single shared subdivision point. -/
+/-- Two pieces agree on the intersection of their subintervals $`[\tau_i, \tau_{i+1}]` and
+$`[\tau_j, \tau_{j+1}]`, which is empty or a single shared subdivision point. -/
 theorem brokenJacobiPiece_apply_eq {i j : Fin (k + 1)} {t : ℝ}
     (hi : t ∈ Icc (τ i.castSucc) (τ i.succ)) (hj : t ∈ Icc (τ j.castSucc) (τ j.succ))
     (v : ∀ j, TangentSpace I (γ (τ j))) :
@@ -189,9 +193,9 @@ theorem brokenJacobiPiece_apply_eq {i j : Fin (k + 1)} {t : ℝ}
 
 /-! ### The broken Jacobi field -/
 
-/-- **The broken Jacobi field** with prescribed values at the subdivision points: on each piece
-`[τᵢ, τᵢ₊₁]` it is the Jacobi field with the prescribed values at `τᵢ` and `τᵢ₊₁`, and it vanishes
-outside `[a, b]`. -/
+/-- *The broken Jacobi field* with prescribed values at the subdivision points: on each piece
+$`[\tau_i, \tau_{i+1}]` it is the Jacobi field with the prescribed values at $`\tau_i` and
+$`\tau_{i+1}`, and it vanishes outside $`[a, b]`. -/
 def brokenJacobiField : (∀ j, TangentSpace I (γ (τ j))) →ₗ[ℝ] ∀ t, TangentSpace I (γ t) :=
   LinearMap.pi fun t ↦ open Classical in
     if h : ∃ i : Fin (k + 1), t ∈ Icc (τ i.castSucc) (τ i.succ) then
@@ -207,7 +211,7 @@ theorem brokenJacobiField_eq_brokenJacobiPiece {i : Fin (k + 1)} {t : ℝ}
   rw [brokenJacobiField, LinearMap.pi_apply, dite_eq_left_of_eq_true (eq_true h)]
   exact brokenJacobiPiece_apply_eq hγ hτ h.choose_spec ht v
 
-/-- The broken Jacobi field vanishes outside `[a, b]`. -/
+/-- The broken Jacobi field vanishes outside $`[a, b]`. -/
 theorem brokenJacobiField_apply_of_notMem {t : ℝ} (ht : t ∉ Icc a b)
     (v : ∀ j, TangentSpace I (γ (τ j))) : brokenJacobiField hγ hτ v t = 0 := by
   have h : ¬ ∃ i : Fin (k + 1), t ∈ Icc (τ i.castSucc) (τ i.succ) :=
@@ -234,7 +238,7 @@ theorem isJacobiFieldOn_brokenJacobiField (v : ∀ j, TangentSpace I (γ (τ j))
     (uniqueDiffOn_Icc (hτ.lt i)) (hτ.Icc_subset i)).congr
       fun _ ht ↦ brokenJacobiField_eq_brokenJacobiPiece hγ hτ ht v
 
-/-- A Jacobi field on the `i`-th piece agrees there with the Jacobi field of that piece having
+/-- A Jacobi field on the {lean}`i`-th piece agrees there with the Jacobi field of that piece having
 its node values. -/
 theorem eq_brokenJacobiPiece_of_isJacobiFieldOn {X : ∀ t, TangentSpace I (γ t)} {i : Fin (k + 1)}
     (hX : IsJacobiFieldOn I γ X (Icc (τ i.castSucc) (τ i.succ))) {t : ℝ}
@@ -260,8 +264,8 @@ theorem eq_brokenJacobiPiece_of_isJacobiFieldOn {X : ∀ t, TangentSpace I (γ t
       hY.toJacobiFieldSpace_apply (hτ.mem_Icc _), ← hXY hl, ← hXY hr]
   rw [hXY ht, ← hYP, hY.toJacobiFieldSpace_apply (hτ.Icc_subset i ht)]
 
-/-- **Uniqueness of broken Jacobi fields.** A field that is a Jacobi field on each piece of the
-subdivision agrees on `[a, b]` with the broken Jacobi field having its node values. -/
+/-- *Uniqueness of broken Jacobi fields.* A field that is a Jacobi field on each piece of the
+subdivision agrees on $`[a, b]` with the broken Jacobi field having its node values. -/
 theorem brokenJacobiField_eq_of_isJacobiFieldOn {X : ∀ t, TangentSpace I (γ t)}
     (hX : ∀ i : Fin (k + 1), IsJacobiFieldOn I γ X (Icc (τ i.castSucc) (τ i.succ))) {t : ℝ}
     (ht : t ∈ Icc a b) : brokenJacobiField hγ hτ (fun j ↦ X (τ j)) t = X t := by
@@ -270,8 +274,8 @@ theorem brokenJacobiField_eq_of_isJacobiFieldOn {X : ∀ t, TangentSpace I (γ t
   rw [brokenJacobiField_eq_brokenJacobiPiece hγ hτ hi,
     ← eq_brokenJacobiPiece_of_isJacobiFieldOn hγ hτ (hX i) hi]
 
-/-- The tangent-bundle lift of a broken Jacobi field is piecewise `C^n` on `[a, b]`, for every
-`n ≤ ∞`, with the subdivision as witnessing partition. -/
+/-- The tangent-bundle lift of a broken Jacobi field is piecewise $`C^n` on $`[a, b]`, for every
+$`n \le \infty`, with the subdivision as witnessing partition. -/
 theorem isPiecewiseContMDiffOn_brokenJacobiField {n : ℕ∞ω} [ENat.LEInfty n]
     (v : ∀ j, TangentSpace I (γ (τ j))) :
     IsPiecewiseContMDiffOn I.tangent n
@@ -285,8 +289,8 @@ section Section
 
 variable {n : ℕ∞ω} [ENat.LEInfty n] (hγp : IsPiecewiseContMDiffOn I n γ a b)
 
-/-- The broken Jacobi field with prescribed node values, as a bundled continuous piecewise `C^n`
-section along `γ` on `[a, b]`. -/
+/-- The broken Jacobi field with prescribed node values, as a bundled continuous piecewise $`C^n`
+section along {lean}`γ` on $`[a, b]`. -/
 def brokenJacobiSection :
     (∀ j, TangentSpace I (γ (τ j))) →ₗ[ℝ]
       PiecewiseContMDiffSectionAlong (F := E) (V := TangentSpace I) hγp where
@@ -340,7 +344,7 @@ theorem mem_range_brokenJacobiSection_iff
     rw [brokenJacobiSection_apply, hv, brokenJacobiField_eq_of_isJacobiFieldOn hγ hτ hW t.property,
       W.extendByZero_coe]
 
-/-- A broken Jacobi section vanishes at both ends of `[a, b]` exactly when the first and last
+/-- A broken Jacobi section vanishes at both ends of $`[a, b]` exactly when the first and last
 node values vanish. -/
 theorem brokenJacobiSection_mem_endpointZero_iff (v : ∀ j, TangentSpace I (γ (τ j))) :
     brokenJacobiSection hγ hτ hγp v ∈ PiecewiseContMDiffSectionAlong.endpointZero ↔
@@ -350,9 +354,10 @@ theorem brokenJacobiSection_mem_endpointZero_iff (v : ∀ j, TangentSpace I (γ 
 
 /-! ### The index form against broken Jacobi fields -/
 
-/-- **The index form against a broken Jacobi field.** For a broken Jacobi field `J` with pieces
-`Jᵢ` and any continuous piecewise `C¹` section `W`,
-`I(J, W) = ∑ᵢ (⟪D_t Jᵢ(τᵢ₊₁), W(τᵢ₊₁)⟫ - ⟪D_t Jᵢ(τᵢ), W(τᵢ)⟫)`. -/
+/-- *The index form against a broken Jacobi field.* For a broken Jacobi field $`J` with pieces
+$`J_i` and any continuous piecewise $`C^1` section {lean}`W`,
+$`I(J, W) = \sum_i \left(\langle D_t J_i(\tau_{i+1}), W(\tau_{i+1})\rangle - \langle D_t J_i(\tau_i), W(\tau_i)\rangle\right)`.
+-/
 theorem piecewiseIndexForm_brokenJacobiSection (hn : 1 ≤ n) (v : ∀ j, TangentSpace I (γ (τ j)))
     (W : PiecewiseContMDiffSectionAlong (F := E) (V := TangentSpace I) hγp) :
     piecewiseIndexForm hγp hn (brokenJacobiSection hγ hτ hγp v) W =
@@ -377,7 +382,7 @@ theorem piecewiseIndexForm_brokenJacobiSection (hn : 1 ≤ n) (v : ∀ j, Tangen
     (isJacobiFieldOn_of_mem_jacobiFieldSpace _)
     (hW.mono (hτ.mem_Icc _).1 (hτ.lt i) (hτ.mem_Icc _).2) (hτ.Icc_subset i)
 
-/-- **Index orthogonality.** A broken Jacobi section is index-orthogonal to every continuous
+/-- *Index orthogonality.* A broken Jacobi section is index-orthogonal to every continuous
 piecewise smooth section vanishing at all subdivision points. -/
 theorem piecewiseIndexForm_brokenJacobiSection_eq_zero (hn : 1 ≤ n)
     (v : ∀ j, TangentSpace I (γ (τ j)))
@@ -387,8 +392,8 @@ theorem piecewiseIndexForm_brokenJacobiSection_eq_zero (hn : 1 ≤ n)
   rw [piecewiseIndexForm_brokenJacobiSection]
   simp [PiecewiseContMDiffSectionAlong.extendByZero_apply_eq_zero_of_nodeValues_eq_zero hW]
 
-/-- **Splitting off the broken Jacobi fields.** Every continuous piecewise smooth section along
-`γ` is uniquely the sum of a broken Jacobi section and a section vanishing at all subdivision
+/-- *Splitting off the broken Jacobi fields.* Every continuous piecewise smooth section along
+{lean}`γ` is uniquely the sum of a broken Jacobi section and a section vanishing at all subdivision
 points. -/
 theorem isCompl_range_brokenJacobiSection_ker_nodeValues :
     IsCompl (LinearMap.range (brokenJacobiSection hγ hτ hγp))
@@ -404,7 +409,7 @@ theorem isCompl_range_brokenJacobiSection_ker_nodeValues :
 
 /-! ### Reduction of the fixed-endpoint index -/
 
-/-- **Splitting of the fixed-endpoint fields.** Every fixed-endpoint section is the sum of a
+/-- *Splitting of the fixed-endpoint fields.* Every fixed-endpoint section is the sum of a
 fixed-endpoint broken Jacobi section and a section vanishing at all subdivision points. -/
 theorem comap_range_brokenJacobiSection_sup_comap_ker_nodeValues_eq_top :
     (LinearMap.range (brokenJacobiSection hγ hτ hγp)).comap
@@ -421,7 +426,7 @@ theorem comap_range_brokenJacobiSection_sup_comap_ker_nodeValues_eq_top :
   rw [Submodule.mem_comap, LinearMap.mem_ker]
   simp [v]
 
-/-- **Reduction of the index to broken Jacobi fields.** If the fixed-endpoint index form is
+/-- *Reduction of the index to broken Jacobi fields.* If the fixed-endpoint index form is
 nonnegative on the fixed-endpoint sections vanishing at all subdivision points, then its negative
 index equals its negative index on the fixed-endpoint broken Jacobi sections. -/
 theorem negativeIndex_endpointZeroIndexForm_eq_negativeIndexOn (hn : 1 ≤ n)
@@ -460,10 +465,10 @@ theorem finiteDimensional_comap_range_brokenJacobiSection :
     infer_instance
   infer_instance
 
-/-- **Reduction of the index to broken Jacobi fields on fine subdivisions.** Along a geodesic on
-`[a, b]` there is `δ > 0` such that, for every subdivision of mesh less than `δ` with no conjugate
-pair of consecutive points, the negative index of the fixed-endpoint index form equals its
-negative index on the fixed-endpoint broken Jacobi sections. -/
+/-- *Reduction of the index to broken Jacobi fields on fine subdivisions.* Along a geodesic on
+$`[a, b]` there is $`\delta > 0` such that, for every subdivision of mesh less than $`\delta` with
+no conjugate pair of consecutive points, the negative index of the fixed-endpoint index form equals
+its negative index on the fixed-endpoint broken Jacobi sections. -/
 theorem exists_pos_forall_negativeIndex_endpointZeroIndexForm_eq_negativeIndexOn (hn : 1 ≤ n) :
     ∃ δ > 0, ∀ (k : ℕ) (τ : Fin (k + 2) → ℝ) (hτ : IsNonconjugateSubdivision I γ a b τ),
       (∀ i : Fin (k + 1), τ i.succ - τ i.castSucc < δ) →
@@ -481,7 +486,7 @@ theorem exists_pos_forall_negativeIndex_endpointZeroIndexForm_eq_negativeIndexOn
     (PiecewiseContMDiffSectionAlong.extendByZero_apply_eq_zero_of_nodeValues_eq_zero hX)
 
 include hγ in
-/-- **Finiteness of the index.** Along a geodesic on `[a, b]`, the negative index of the
+/-- *Finiteness of the index.* Along a geodesic on $`[a, b]`, the negative index of the
 fixed-endpoint index form on continuous piecewise smooth sections is finite. -/
 theorem negativeIndex_endpointZeroIndexForm_lt_top (hn : 1 ≤ n) :
     (endpointZeroIndexForm hγp hn).negativeIndex < ⊤ := by

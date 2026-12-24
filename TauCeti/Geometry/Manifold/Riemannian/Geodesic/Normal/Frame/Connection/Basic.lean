@@ -10,18 +10,20 @@ public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.LeviCiv
 public import Mathlib.Analysis.InnerProductSpace.LinearMap
 public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.ConnectionForm
 import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Metric.LocalFrame
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Connection operators in normal orthonormal frames
 
-The Levi-Civita derivative of a normal orthonormal frame in a fixed normal-coordinate
-vector field gives a smooth family of real connection coefficients. Their finite-rank
-operator on the initial tangent space encodes the coefficient equation for parallel
-transport along radial geodesics. Both the coefficients and the operator vanish at the
-centre of the normal neighbourhood. On the normal neighbourhood the coefficients are the
-connection one-forms `IsLocalFrameOn.connectionForm` of the normal orthonormal frame,
-evaluated on the normal-coordinate field
-(`IsNormalDomain.normalFrameConnectionCoefficient_eq_connectionForm`).
+The Levi-Civita derivative of a normal orthonormal frame in a fixed normal-coordinate vector field
+gives a smooth family of real connection coefficients. Their finite-rank operator on the initial
+tangent space encodes the coefficient equation for parallel transport along radial geodesics. Both
+the coefficients and the operator vanish at the centre of the normal neighbourhood. On the normal
+neighbourhood the coefficients are the connection one-forms {name}`IsLocalFrameOn.connectionForm` of
+the normal orthonormal frame, evaluated on the normal-coordinate field
+({forward (full := TauCeti.Manifold.IsNormalDomain.normalFrameConnectionCoefficient_eq_connectionForm)}`IsNormalDomain.normalFrameConnectionCoefficient_eq_connectionForm`).
 -/
 
 public noncomputable section
@@ -198,8 +200,8 @@ theorem normalFrameConnectionOperator_self (h : IsNormalDomain I M p U)
   simp [OrthonormalBasis.normalFrameConnectionOperator_apply, h]
 
 omit [I.Boundaryless] [T2Space M] in
-/-- On the normal neighbourhood, the normal-frame connection coefficient is the connection
-one-form of the normal orthonormal frame, with input index `j` and output index `i`, evaluated on
+/-- On the normal neighbourhood, the normal-frame connection coefficient is the connection one-form
+of the normal orthonormal frame, with input index {lean}`j` and output index {lean}`i`, evaluated on
 the normal-coordinate field. -/
 theorem normalFrameConnectionCoefficient_eq_connectionForm (h : IsNormalDomain I M p U)
     (b : OrthonormalBasis ι ℝ (TangentSpace I p))

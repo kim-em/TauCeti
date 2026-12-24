@@ -8,22 +8,27 @@ module
 public import TauCeti.Geometry.Manifold.Riemannian.Geodesic.Euclidean
 public import TauCeti.Geometry.Manifold.Riemannian.RegularDomain.Examples.CentredBall.Basic
 public import TauCeti.Geometry.Manifold.Riemannian.RegularDomain.Geodesic.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Geodesics of a closed ball are chords
 
-Let `E` be a real inner product space of dimension `n + 1` with its flat metric, `c ∈ E` and
-`R > 0`, and let `D(c, R) = {x | ‖x - c‖² ≤ R²}` be the closed ball with the metric pulled back
-along its inclusion `j : D(c, R) → E` (`TauCeti.closedBallSublevelRiemannianBundle`). The geodesics
-of `E` are the affine lines, so the geodesics of `D(c, R)` are the chords:
+Let $`E` be a real inner product space of dimension $`n + 1` with its flat metric, $`c \in E` and
+$`R > 0`, and let $`D(c, R) = \{x \mid \|x - c\|^2 \le R^2\}` be the closed ball with the metric
+pulled back along its inclusion $`j : D(c, R) \to E`
+({name}`TauCeti.closedBallSublevelRiemannianBundle`). The geodesics of $`E` are the affine lines, so
+the geodesics of $`D(c, R)` are the chords:
 
-* `TauCeti.isGeodesicCurveOnFrom_closedBallSublevel_iff`: on a preconnected parameter set `s`
-  containing `0`, a curve `γ` in `D(c, R)` is a geodesic with initial data `(p, v)` exactly when
-  `j (γ t) = p + t • dj v` for `t ∈ s`;
-* `TauCeti.not_isGeodesicCurveOnFrom_Ico_closedBallSublevel_of_inner_eq_zero`: from a point `p`
-  of the boundary sphere with a nonzero tangent velocity `v`, `⟪p - c, dj v⟫ = 0`, there is no
-  geodesic of `D(c, R)` on any `[0, ε)`, since `‖p + t • dj v - c‖² = R² + t² ‖dj v‖² > R²` for
-  `t ≠ 0`.
+* {forward}`TauCeti.isGeodesicCurveOnFrom_closedBallSublevel_iff`: on a preconnected parameter set
+  $`s` containing $`0`, a curve $`\gamma` in $`D(c, R)` is a geodesic with initial data $`(p, v)`
+  exactly when $`j(\gamma(t)) = p + t \cdot dj(v)` for $`t \in s`;
+* {forward}`TauCeti.not_isGeodesicCurveOnFrom_Ico_closedBallSublevel_of_inner_eq_zero`: from a point
+  $`p` of the boundary sphere with a nonzero tangent velocity $`v`,
+  $`\langle p - c, dj(v) \rangle = 0`, there is no geodesic of $`D(c, R)` on any
+  $`[0, \varepsilon)`, since $`\|p + t \cdot dj(v) - c\|^2 = R^2 + t^2 \|dj(v)\|^2 > R^2` for
+  $`t \ne 0`.
 
 ## References
 
@@ -43,10 +48,10 @@ namespace TauCeti
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   {n : ℕ} (c : E) {R : ℝ} (hR : 0 < R) (hn : finrank ℝ E = n + 1)
 
-/-- **The geodesics of a closed ball are its chords.** On a preconnected parameter set `s` with
-unique derivatives containing `0`, a curve `γ` in the closed ball `D(c, R)`, with the flat metric
-pulled back along the inclusion `j`, is a geodesic with initial data `(p, v)` exactly when
-`j (γ t) = p + t • dj v` for every `t ∈ s`. -/
+/-- *The geodesics of a closed ball are its chords.* On a preconnected parameter set {lean}`s` with
+unique derivatives containing $`0`, a curve {lean}`γ` in the closed ball $`D(c, R)`, with the flat
+metric pulled back along the inclusion $`j`, is a geodesic with initial data $`(p, v)` exactly when
+$`j(\gamma(t)) = p + t \cdot dj(v)` for every $`t \in s`. -/
 theorem isGeodesicCurveOnFrom_closedBallSublevel_iff
     {γ : ℝ → {x : E | ‖x - c‖ ^ (2 : ℕ) ≤ R ^ (2 : ℕ)}} {s : Set ℝ} (hs : UniqueDiffOn ℝ s)
     (hs' : IsPreconnected s) (h0 : (0 : ℝ) ∈ s) {p : {x : E | ‖x - c‖ ^ (2 : ℕ) ≤ R ^ (2 : ℕ)}}
@@ -63,10 +68,12 @@ theorem isGeodesicCurveOnFrom_closedBallSublevel_iff
     (isRegularValue_norm_sub_sq c (pow_ne_zero 2 hR.ne')) hn).symm.trans
       (Manifold.isGeodesicCurveOnFrom_iff_eqOn_add_smul hs hs' h0)
 
-/-- **Tangent chords leave a closed ball.** From a point `p` of the boundary sphere `‖p - c‖ = R`
-of the closed ball `D(c, R)`, with the flat metric pulled back along the inclusion `j`, and a
-velocity `v` with `dj v ≠ 0` tangent to the sphere, `⟪p - c, dj v⟫ = 0`, there is no geodesic of
-`D(c, R)` with initial data `(p, v)` on `[0, ε)`, for any `ε`. -/
+/-- *Tangent chords leave a closed ball.* From a point {lean}`p` of the boundary sphere
+$`\|p - c\| = R` of the closed ball $`D(c, R)`, with the flat metric pulled back along the inclusion
+$`j`, and a velocity {lean}`v` with $`dj v \ne 0` tangent to the sphere,
+$`\langle p - c, dj(v) \rangle = 0`, there is no geodesic of $`D(c, R)` with initial data $`(p, v)`
+on $`[0, \varepsilon)`, for any {lean}`ε`.
+-/
 theorem not_isGeodesicCurveOnFrom_Ico_closedBallSublevel_of_inner_eq_zero
     {p : {x : E | ‖x - c‖ ^ (2 : ℕ) ≤ R ^ (2 : ℕ)}} (hp : ‖(p : E) - c‖ = R)
     {v : letI := closedBallSublevelChartedSpace c hR hn; TangentSpace (𝓡∂ (n + 1)) p}

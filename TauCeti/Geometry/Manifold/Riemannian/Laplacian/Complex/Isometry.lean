@@ -10,20 +10,26 @@ public import TauCeti.Geometry.Manifold.Riemannian.Isometry.Local
 import TauCeti.Geometry.Manifold.ContMDiff.Complex
 import TauCeti.Geometry.Manifold.Riemannian.Gradient.Isometry
 import TauCeti.Geometry.Manifold.Riemannian.Hessian.Isometry
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Naturality of the complex Laplacian under local isometries
 
-A local Riemannian isometry `f : M → N` pulls back the nonnegative Laplacian of complex functions:
-`Δ_M (u ∘ f) = (Δ_N u) ∘ f` at every point where `u` is `C²`
-(`TauCeti.IsLocalRiemannianIsometry.complexNegLaplacian_comp`). It also pulls back the pointwise
-Hermitian pairing of differentials: `⟨d(v ∘ f), d(u ∘ f)⟩_g = ⟨dv, du⟩_g ∘ f` at every point where
-`u` and `v` are differentiable (`TauCeti.IsLocalRiemannianIsometry.gradientPairing_comp`).
+A local Riemannian isometry $`f : M \to N` pulls back the nonnegative Laplacian of complex
+functions: $`\Delta_M (u \circ f) = (\Delta_N u) \circ f` at every point where $`u` is $`C^2`
+({forward}`TauCeti.IsLocalRiemannianIsometry.complexNegLaplacian_comp`). It also pulls back the
+pointwise Hermitian pairing of differentials:
+$`\langle d(v \circ f), d(u \circ f)\rangle_g = \langle dv, du\rangle_g \circ f` at every point
+where $`u` and $`v` are differentiable
+({forward}`TauCeti.IsLocalRiemannianIsometry.gradientPairing_comp`).
 
 Both follow from the real statements for the real and imaginary parts: naturality of the
-Laplace–Beltrami operator (`TauCeti.IsLocalRiemannianIsometry.laplaceBeltrami_comp`) and of inner
-products of gradients (`TauCeti.IsLocalRiemannianIsometry.inner_mgradient_comp_comp`).
-Applied to an isometry `q` of `M`, the first says that `Δ` commutes with `u ↦ u ∘ q`.
+Laplace–Beltrami operator ({name}`TauCeti.IsLocalRiemannianIsometry.laplaceBeltrami_comp`) and of
+inner products of gradients ({name}`TauCeti.IsLocalRiemannianIsometry.inner_mgradient_comp_comp`).
+Applied to an isometry $`q` of $`M`, the first says that $`\Delta` commutes with
+$`u \mapsto u \circ q`.
 -/
 
 public section
@@ -45,7 +51,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [RiemannianBundle (fun y : N ↦ TangentSpace J y)] {f : M → N}
 
 /-- A local Riemannian isometry pulls back the pointwise Hermitian pairing of differentials:
-`⟨d(v ∘ f), d(u ∘ f)⟩_g = ⟨dv, du⟩_g ∘ f` at a point where `u` and `v` are differentiable. -/
+$`\langle d(v \circ f), d(u \circ f)\rangle_g = \langle dv, du\rangle_g \circ f` at a point where
+{lean}`u` and {lean}`v` are differentiable. -/
 theorem gradientPairing_comp [IsManifold I 1 M] [IsManifold J 1 N]
     (hf : IsLocalRiemannianIsometry I J f) {u v : N → ℂ} {x : M}
     (hu : MDifferentiableAt J 𝓘(ℝ, ℂ) u (f x)) (hv : MDifferentiableAt J 𝓘(ℝ, ℂ) v (f x)) :
@@ -58,9 +65,9 @@ theorem gradientPairing_comp [IsManifold I 1 M] [IsManifold J 1 N]
     hf.inner_mgradient_comp_comp hv.re hu.re, hf.inner_mgradient_comp_comp hv.im hu.im,
     hf.inner_mgradient_comp_comp hv.re hu.im, hf.inner_mgradient_comp_comp hv.im hu.re]
 
-/-- **Naturality of the complex Laplacian.** A local Riemannian isometry pulls back the
-nonnegative Laplacian of complex functions: `Δ_M (u ∘ f) = (Δ_N u) ∘ f` at every point where `u`
-is `C²`. -/
+/-- *Naturality of the complex Laplacian.* A local Riemannian isometry pulls back the nonnegative
+Laplacian of complex functions: $`\Delta_M (u \circ f) = (\Delta_N u) \circ f` at every point where
+{lean}`u` is $`C^2`. -/
 theorem complexNegLaplacian_comp [IsManifold I 2 M] [IsManifold J 2 N]
     [IsContMDiffRiemannianBundle I 1 E (fun x : M ↦ TangentSpace I x)]
     [IsContMDiffRiemannianBundle J 1 F (fun y : N ↦ TangentSpace J y)]

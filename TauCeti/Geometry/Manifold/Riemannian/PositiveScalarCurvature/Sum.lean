@@ -9,6 +9,8 @@ public import TauCeti.Geometry.Manifold.Riemannian.PositiveScalarCurvature.Basic
 public import TauCeti.Geometry.Manifold.Riemannian.Sum.Topology
 public import Mathlib.Topology.Connected.PathConnected
 
+set_option doc.verso true
+
 /-!
 # Disjoint unions of isotopies of positive scalar curvature metrics
 
@@ -19,7 +21,7 @@ on a disjoint union is positivity on each summand, and the disjoint-union operat
 continuous.
 
 This is the family counterpart of
-`Bundle.ContMDiffRiemannianMetric.HasPositiveScalarCurvature.sumTangentSpace`.
+{name}`Bundle.ContMDiffRiemannianMetric.HasPositiveScalarCurvature.sumTangentSpace`.
 -/
 
 public section

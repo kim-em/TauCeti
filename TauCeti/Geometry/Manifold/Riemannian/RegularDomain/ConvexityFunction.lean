@@ -11,33 +11,38 @@ import TauCeti.Geometry.Manifold.ExtChartAt.ClosedBall
 import TauCeti.Geometry.Manifold.MFDeriv.Inner
 import TauCeti.Geometry.Manifold.MFDeriv.NormedSpace
 import TauCeti.Geometry.Manifold.Riemannian.RegularDomain.ConcaveLevelSet.Stability
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Convexity functions near a strictly convex boundary point
 
-Let `N` be a boundaryless Riemannian manifold and `ρ : N → ℝ` a smooth function vanishing at `q`
-such that the level set of `-ρ` through `q` is strictly concave from the superlevel sets
-(`TauCeti.IsStrictlyConcaveLevelSetAt`); for the regular domain `{ρ ≥ 0}` this is strict convexity
-of its boundary at `q`. This file builds the convexity functions of Uhlmann and Vasy at `q`.
+Let $`N` be a boundaryless Riemannian manifold and $`\rho : N \to \mathbb{R}` a smooth function
+vanishing at $`q` such that the level set of $`-\rho` through $`q` is strictly concave from the
+superlevel sets ({name}`TauCeti.IsStrictlyConcaveLevelSetAt`); for the regular domain
+$`\{\rho \ge 0\}` this is strict convexity of its boundary at $`q`. This file builds the convexity
+functions of Uhlmann and Vasy at $`q`.
 
-Strict concavity of level sets from the superlevel sets survives `C²`-small perturbations
-uniformly near `q` (`TauCeti.IsStrictlyConcaveLevelSetAt.exists_pos_eventually_add_mul`). Hence
-the perturbation `x = -ρ - ε |z|²`, with `z` the chart coordinates centred at `q` measured in a
-Euclidean norm (`TauCeti.Manifold.exists_euclideanChart`), is a convexity function at `q`
-(`TauCeti.exists_convexityFunction`): it is smooth on an open `U ∋ q`, vanishes at `q` with
-`dx_q = -dρ_q`, has level sets strictly concave from the superlevel sets on `U`, and the pieces
-`{y ∈ U : x y ≥ -c, ρ y ≥ 0}` are compact for small `c ≥ 0`. The term `-ε |z|²` is what makes
-them compact: for the parabola epigraph `{(s, t) : t ≥ s²}` of the Euclidean plane, `-ρ` itself has
-noncompact pieces on every neighbourhood of the vertex.
+Strict concavity of level sets from the superlevel sets survives $`C^2`-small perturbations
+uniformly near $`q` ({name}`TauCeti.IsStrictlyConcaveLevelSetAt.exists_pos_eventually_add_mul`).
+Hence the perturbation $`x = -\rho - \varepsilon |z|^2`, with $`z` the chart coordinates centred at
+$`q` measured in a Euclidean norm ({name}`TauCeti.Manifold.exists_euclideanChart`), is a convexity
+function at $`q` ({forward}`TauCeti.exists_convexityFunction`): it is smooth on an open $`U \ni q`,
+vanishes at $`q` with $`dx_q = -d\rho_q`, has level sets strictly concave from the superlevel sets
+on $`U`, and the pieces $`\{y \in U : x(y) \ge -c, \rho(y) \ge 0\}` are compact for small
+$`c \ge 0`. The term $`-\varepsilon |z|^2` is what makes them compact: for the parabola epigraph
+$`\{(s, t) : t \ge s^2\}` of the Euclidean plane, $`-\rho` itself has noncompact pieces on every
+neighbourhood of the vertex.
 
 ## Main results
 
-* `TauCeti.exists_convexityFunction`: existence of a convexity function at a point where the level
-  set of `-ρ` is strictly concave from the superlevel sets.
+* {forward}`TauCeti.exists_convexityFunction`: existence of a convexity function at a point where
+  the level set of $`-\rho` is strictly concave from the superlevel sets.
 
 ## References
 
-* G. Uhlmann, A. Vasy, *The inverse problem for the local geodesic ray transform*, Invent. Math.
+* G. Uhlmann, A. Vasy, _The inverse problem for the local geodesic ray transform_, Invent. Math.
   205 (2016), Section 3.
 * P. Stefanov, G. Uhlmann, A. Vasy, *Local and global boundary rigidity and the geodesic X-ray
   transform in the normal gauge*, Ann. of Math. 194 (2021), Section 1.
@@ -59,9 +64,10 @@ section ConvexityFunction
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
   {N : Type*} [TopologicalSpace N] [ChartedSpace F N] [IsManifold 𝓘(ℝ, F) ∞ N]
 
-/-- The pieces `{y ∈ U | x y ≥ -c, ρ y ≥ 0}` of `x = -ρ - a ‖f‖²` are compact for
-`0 ≤ c ≤ a (r / 2)²`, where `U` is the set of points of `V` with `‖f y‖ < r` and `g` is a
-continuous right inverse of `f` on the ball of radius `r`, with values in `V`. -/
+/-- The pieces $`\{y \in U \mid x(y) \ge -c, \rho(y) \ge 0\}` of $`x = -\rho - a \|f\|^2` are
+compact for $`0 \le c \le a (r / 2)^2`, where $`U` is the set of points of {lean}`V` with
+$`\|f y\| < r` and {lean}`g` is a continuous right inverse of {lean}`f` on the ball of radius
+{lean}`r`, with values in {lean}`V`. -/
 private theorem isCompact_convexityFunction_piece {E : Type*} [NormedAddCommGroup E]
     [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] {ρ : N → ℝ} (hρ : Continuous ρ) {V : Set N}
     {f : N → E} {g : E → N} (hgf : ∀ y ∈ V, g (f y) = y) {r : ℝ}
@@ -106,13 +112,14 @@ private theorem isCompact_convexityFunction_piece {E : Type*} [NormedAddCommGrou
 variable [RiemannianBundle (fun y : N ↦ TangentSpace 𝓘(ℝ, F) y)]
   [IsContMDiffRiemannianBundle 𝓘(ℝ, F) 1 F (fun y : N ↦ TangentSpace 𝓘(ℝ, F) y)]
 
-/-- **Convexity functions near a strictly convex boundary point.** Let `ρ` be smooth on a
-boundaryless Riemannian manifold `N` and `q` a zero of `ρ` at which the level set of `-ρ` is
-strictly concave from the superlevel sets; for the regular domain `{ρ ≥ 0}` this is strict
-convexity of its boundary at `q`. Then there is a convexity function at `q` for `ρ`: an open
-`U ∋ q` and a function `x`, smooth on `U`, with `x q = 0`, `dx_q = -dρ_q`, level sets strictly
-concave from the superlevel sets on `U`, and `{y ∈ U | x y ≥ -c, ρ y ≥ 0}` compact for every
-`c ∈ [0, c₀]`, for some `c₀ > 0`. -/
+/-- *Convexity functions near a strictly convex boundary point.* Let {lean}`ρ` be smooth on a
+boundaryless Riemannian manifold {lean}`N` and {lean}`q` a zero of {lean}`ρ` at which the level set
+of $`-\rho` is strictly concave from the superlevel sets; for the regular domain $`\{\rho \ge 0\}`
+this is strict convexity of its boundary at {lean}`q`. Then there is a convexity function at
+{lean}`q` for {lean}`ρ`: an open $`U \ni q` and a function $`x`, smooth on $`U`, with $`x(q) = 0`,
+$`dx_q = -d\rho_q`, level sets strictly concave from the superlevel sets on $`U`, and
+$`\{y \in U \mid x(y) \ge -c, \rho(y) \ge 0\}` compact for every $`c \in [0, c_0]`, for some
+$`c_0 > 0`. -/
 theorem exists_convexityFunction {ρ : N → ℝ} (hρ : ContMDiff 𝓘(ℝ, F) 𝓘(ℝ) ∞ ρ) {q : N}
     (hq : ρ q = 0) (hconv : IsStrictlyConcaveLevelSetAt 𝓘(ℝ, F) (fun y ↦ -ρ y) q) :
     ∃ U : Set N, IsOpen U ∧ q ∈ U ∧ ∃ x : N → ℝ, ContMDiffOn 𝓘(ℝ, F) 𝓘(ℝ) ∞ x U ∧ x q = 0 ∧

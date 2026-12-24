@@ -8,6 +8,9 @@ module
 public import Mathlib.Geometry.Manifold.Riemannian.Basic
 public import TauCeti.Geometry.Manifold.Riemannian.Geodesic.Normal.Basic
 public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.LeviCivita.VectorSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Geodesics and the exponential map in inner-product spaces
@@ -17,57 +20,61 @@ Its standard Riemannian metric is constant, so the Levi-Civita connection has va
 Christoffel map: the covariant acceleration of a curve is its second derivative, and the geodesic
 equation says that the second derivative vanishes.  On every interval
 the geodesics are therefore exactly the affine segments.  Consequently the maximal intervals are
-all of `ℝ`, and the chosen maximal geodesic with initial point `p` and velocity `v` is
-`t ↦ p + t • v`.
+all of $`\mathbb{R}`, and the chosen maximal geodesic with initial point $`p` and velocity $`v` is
+$`t \mapsto p + t \cdot v`.
 
-It follows that the exponential map at `p` is defined on all of `T_p F` and is translation by `p`,
-under the canonical identification `NormedSpace.fromTangentSpace` of `T_p F` with `F`, so its
-differential is the identity everywhere.  Since the metric is the inner product of `F` at every
-point, this differential preserves inner products; in particular it satisfies the radial identity
-of the Gauss lemma.  Every open neighbourhood of the origin that is
-star-shaped at the origin is therefore a normal domain.  In particular the tangent ball of radius
-`r > 0` is a normal domain whose normal neighbourhood is `Metric.ball p r`, and on it the
-Riemannian logarithm is `q ↦ q - p`.
+It follows that the exponential map at $`p` is defined on all of $`T_p F` and is translation by
+$`p`, under the canonical identification {name}`NormedSpace.fromTangentSpace` of $`T_p F` with $`F`,
+so its differential is the identity everywhere. Since the metric is the inner product of $`F` at
+every point, this differential preserves inner products; in particular it satisfies the radial
+identity of the Gauss lemma. Every open neighbourhood of the origin that is star-shaped at the
+origin is therefore a normal domain. In particular the tangent ball of radius $`r > 0` is a normal
+domain whose normal neighbourhood is {name}`Metric.ball` $`p` $`r` (the open ball of radius $`r`
+about $`p`), and on it the Riemannian logarithm is $`q \mapsto q - p`.
 
 These formulas include the zero-dimensional space. They provide the flat model against which the
 exponential map, normal domains, and the logarithm can be checked.
 
 ## Main results
 
-* `TauCeti.Manifold.acceleration_model_space`: the covariant acceleration of a curve is its
+* {forward}`TauCeti.Manifold.acceleration_model_space`: the covariant acceleration of a curve is its
   second derivative.
-* `TauCeti.Manifold.isGeodesicCurve_add_smul`: an affine line is an all-time geodesic.
-* `TauCeti.Manifold.isGeodesicCurveOn_iff_model_space`: the geodesic equation is the vanishing of
-  the acceleration.
-* `TauCeti.Manifold.isGeodesicCurveOn_iff_exists_eqOn_add_smul` and
-  `TauCeti.Manifold.isGeodesicCurveOnFrom_iff_eqOn_add_smul`: on an interval, the geodesics are
-  exactly the affine segments, and the one with initial data `(p, v)` is `t ↦ p + t • v`.
-* `TauCeti.Manifold.isGeodesicCurve_iff_exists_eq_add_smul`: the all-time geodesics are exactly
-  the affine lines.
-* `TauCeti.Manifold.IsGeodesicCurve.injective_of_nonconstant`: every nonconstant all-time
+* {forward}`TauCeti.Manifold.isGeodesicCurve_add_smul`: an affine line is an all-time geodesic.
+* {forward}`TauCeti.Manifold.isGeodesicCurveOn_iff_model_space`: the geodesic equation is the
+  vanishing of the acceleration.
+* {forward}`TauCeti.Manifold.isGeodesicCurveOn_iff_exists_eqOn_add_smul` and
+  {forward}`TauCeti.Manifold.isGeodesicCurveOnFrom_iff_eqOn_add_smul`: on an interval, the geodesics
+  are exactly the affine segments, and the one with initial data $`(p, v)` is
+  $`t \mapsto p + t \cdot v`.
+* {forward}`TauCeti.Manifold.isGeodesicCurve_iff_exists_eq_add_smul`: the all-time geodesics are
+  exactly the affine lines.
+* {forward}`TauCeti.Manifold.IsGeodesicCurve.injective_of_nonconstant`: every nonconstant all-time
   geodesic is injective.
-* `TauCeti.Manifold.geodesicInterval_model_space`: every affine initial condition exists for all
-  time.
-* `TauCeti.Manifold.maximalGeodesic_model_space`: the chosen maximal geodesic is the affine line.
-* `TauCeti.Manifold.expDomain_model_space` and
-  `TauCeti.Manifold.isGeodesicallyCompleteAt_model_space`: the exponential map is defined
+* {forward}`TauCeti.Manifold.geodesicInterval_model_space`: every affine initial condition exists
+  for all time.
+* {forward}`TauCeti.Manifold.maximalGeodesic_model_space`: the chosen maximal geodesic is the affine
+  line.
+* {forward}`TauCeti.Manifold.expDomain_model_space` and
+  {forward}`TauCeti.Manifold.isGeodesicallyCompleteAt_model_space`: the exponential map is defined
   everywhere, so the space is geodesically complete at every point.
-* `TauCeti.Manifold.riemannianExp_model_space`: the exponential map at `p` is translation by `p`.
-* `TauCeti.Manifold.mfderiv_riemannianExp_apply_model_space` and
-  `TauCeti.Manifold.fderiv_riemannianExp_apply_model_space`: its differential is the identity.
-* `TauCeti.Manifold.inner_mfderiv_riemannianExp_model_space`: hence its differential preserves
-  inner products; in particular it satisfies the radial identity of the Gauss lemma.
-* `TauCeti.Manifold.isNormalDomain_model_space` and
-  `TauCeti.Manifold.isNormalDomain_ball_model_space`: open star-shaped neighbourhoods of the
-  origin, in particular tangent balls, are normal domains.
-* `TauCeti.Manifold.image_riemannianExp_ball_model_space`: the exponential image of the tangent
-  ball of radius `r` is the ball of radius `r` about `p`.
-* `TauCeti.Manifold.riemannianLog_model_space` and
-  `TauCeti.Manifold.riemannianLog_ball_model_space`: the logarithm sends `q` to `q - p`.
+* {forward}`TauCeti.Manifold.riemannianExp_model_space`: the exponential map at $`p` is translation
+  by $`p`.
+* {forward}`TauCeti.Manifold.mfderiv_riemannianExp_apply_model_space` and
+  {forward}`TauCeti.Manifold.fderiv_riemannianExp_apply_model_space`: its differential is the
+  identity.
+* {forward}`TauCeti.Manifold.inner_mfderiv_riemannianExp_model_space`: hence its differential
+  preserves inner products; in particular it satisfies the radial identity of the Gauss lemma.
+* {forward}`TauCeti.Manifold.isNormalDomain_model_space` and
+  {forward}`TauCeti.Manifold.isNormalDomain_ball_model_space`: open star-shaped neighbourhoods of
+  the origin, in particular tangent balls, are normal domains.
+* {forward}`TauCeti.Manifold.image_riemannianExp_ball_model_space`: the exponential image of the
+  tangent ball of radius $`r` is the ball of radius $`r` about $`p`.
+* {forward}`TauCeti.Manifold.riemannianLog_model_space` and
+  {forward}`TauCeti.Manifold.riemannianLog_ball_model_space`: the logarithm sends $`q` to $`q - p`.
 
 ## References
 
-* M. P. do Carmo, *Riemannian Geometry*, Chapter 3, §§2–3.
+* M. P. do Carmo, _Riemannian Geometry_, Chapter 3, §§2–3.
 -/
 
 public section
@@ -81,8 +88,8 @@ namespace TauCeti.Manifold
 
 variable {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F]
 
-/-- The identification `NormedSpace.fromTangentSpace p`, typed with the instances that the
-Riemannian metric induces on `T_p F`, so that it can be differentiated. -/
+/-- The identification {name}`NormedSpace.fromTangentSpace` at $`p`, typed with the instances that
+the Riemannian metric induces on $`T_p F`, so that it can be differentiated. -/
 private def tangentSpaceEquivModel (p : F) : TangentSpace 𝓘(ℝ, F) p ≃L[ℝ] F :=
   ContinuousLinearEquiv.refl ℝ F
 
@@ -92,9 +99,9 @@ private theorem tangentSpaceEquivModel_apply (p : F) (v : TangentSpace 𝓘(ℝ,
 
 variable [FiniteDimensional ℝ F]
 
-/-- **The covariant acceleration in an inner-product space is the second derivative.** Since the
-Christoffel map of the standard Riemannian metric vanishes, the acceleration at `t` of a curve
-which is `C²` at `t` is `γ''(t)`. -/
+/-- *The covariant acceleration in an inner-product space is the second derivative.* Since the
+Christoffel map of the standard Riemannian metric vanishes, the acceleration at {lean}`t` of a curve
+which is $`C^2` at {lean}`t` is $`\gamma''(t)`. -/
 theorem acceleration_model_space {γ : ℝ → F} {t : ℝ} (hγ : ContDiffAt ℝ 2 γ t) :
     acceleration (leviCivitaConnection 𝓘(ℝ, F) F) γ t = deriv (deriv γ) t := by
   obtain ⟨u, hu, hγu⟩ := hγ.contDiffOn le_rfl (by simp)
@@ -163,8 +170,8 @@ theorem maximalGeodesic_model_space (p v : F) (t : ℝ) :
     maximalGeodesic 𝓘(ℝ, F) F p v t = p + t • v := by
   exact (isGeodesicCurveOnFrom_add_smul p v).eq_maximalGeodesic_of_univ t
 
-/-- **The geodesic equation in an inner-product space.**  Since the Christoffel map vanishes, a
-curve is a geodesic on a parameter set with unique derivatives exactly when it is `C²` there and
+/-- *The geodesic equation in an inner-product space.*  Since the Christoffel map vanishes, a
+curve is a geodesic on a parameter set with unique derivatives exactly when it is $`C^2` there and
 its acceleration within that set vanishes. -/
 theorem isGeodesicCurveOn_iff_model_space {γ : ℝ → F} {s : Set ℝ} (hs : UniqueDiffOn ℝ s) :
     IsGeodesicCurveOn 𝓘(ℝ, F) γ s ↔
@@ -173,7 +180,7 @@ theorem isGeodesicCurveOn_iff_model_space {γ : ℝ → F} {s : Set ℝ} (hs : U
   simp only [extChartAt_model_space_eq_id, PartialEquiv.refl_coe, id_comp,
     christoffelMap_leviCivita_model_space, zero_apply, add_zero]
 
-/-- **The geodesics of an inner-product space on an interval are affine segments.**  On a
+/-- *The geodesics of an inner-product space on an interval are affine segments.*  On a
 preconnected parameter set with unique derivatives, such as a nondegenerate interval, a curve in a
 finite-dimensional real inner-product space is a geodesic exactly when it agrees there with an
 affine line. -/
@@ -202,9 +209,9 @@ theorem isGeodesicCurveOn_iff_exists_eqOn_add_smul {γ : ℝ → F} {s : Set ℝ
   rw [← toSpanSingleton_derivWithin, ← toSpanSingleton_derivWithin, hvel hr,
     (hline _ r).hasDerivWithinAt.derivWithin (hs r hr)]
 
-/-- **The geodesic of an inner-product space with given initial data.**  On a preconnected
-parameter set with unique derivatives containing `0`, the geodesic starting at `p` with velocity
-`v` is the affine line `t ↦ p + t • v` there. -/
+/-- *The geodesic of an inner-product space with given initial data.* On a preconnected parameter
+set with unique derivatives containing $`0`, the geodesic starting at {lean}`p` with velocity
+{lean}`v` is the affine line $`t \mapsto p + t \cdot v` there. -/
 theorem isGeodesicCurveOnFrom_iff_eqOn_add_smul {γ : ℝ → F} {s : Set ℝ}
     (hs : UniqueDiffOn ℝ s) (hs' : IsPreconnected s) (h0 : (0 : ℝ) ∈ s) {p v : F} :
     IsGeodesicCurveOnFrom 𝓘(ℝ, F) γ s p v ↔ EqOn γ (fun t : ℝ ↦ p + t • v) s := by
@@ -265,8 +272,9 @@ theorem expDomain_model_space (p : F) : expDomain 𝓘(ℝ, F) F p = univ :=
 theorem isGeodesicallyCompleteAt_model_space (p : F) : IsGeodesicallyCompleteAt 𝓘(ℝ, F) F p :=
   expDomain_eq_univ_iff.1 (expDomain_model_space p)
 
-/-- The exponential map of a finite-dimensional inner-product space at `p` is translation by
-`p`, under the canonical identification `NormedSpace.fromTangentSpace` of `T_p F` with `F`. -/
+/-- The exponential map of a finite-dimensional inner-product space at {lean}`p` is translation by
+{lean}`p`, under the canonical identification {name}`NormedSpace.fromTangentSpace` of $`T_p F` with
+{lean}`F`. -/
 @[simp]
 theorem riemannianExp_model_space (p : F) (v : TangentSpace 𝓘(ℝ, F) p) :
     riemannianExp 𝓘(ℝ, F) F p v = p + NormedSpace.fromTangentSpace p v :=
@@ -296,18 +304,19 @@ theorem mfderiv_riemannianExp_apply_model_space (p : F) (v w : TangentSpace 𝓘
 
 /-- The Fréchet derivative of the exponential map of a finite-dimensional inner-product space is
 the identity at every tangent vector. This is the simp-normal form of
-`mfderiv_riemannianExp_apply_model_space`. -/
+{name}`mfderiv_riemannianExp_apply_model_space`. -/
 @[simp]
 theorem fderiv_riemannianExp_apply_model_space (p : F) (v w : TangentSpace 𝓘(ℝ, F) p) :
     fderiv ℝ (riemannianExp 𝓘(ℝ, F) F p) v w = NormedSpace.fromTangentSpace p w := by
   rw [← tangentSpaceEquivModel_apply]
   exact DFunLike.congr_fun (hasFDerivAt_riemannianExp_model_space p v).fderiv w
 
-/-- **The Gauss lemma in an inner-product space.** The differential of the exponential map of a
-finite-dimensional inner-product space at every tangent vector `v` preserves inner products. Taking
-`w₁ = v` gives the radial identity `⟪d(exp_p)_v(v), d(exp_p)_v(w)⟫ = ⟪v, w⟫` of the Gauss lemma
-`TauCeti.Manifold.inner_mfderiv_riemannianExp_radial`; in this flat case it holds for every pair of
-tangent vectors, not only for the radial direction. -/
+/-- *The Gauss lemma in an inner-product space.* The differential of the exponential map of a
+finite-dimensional inner-product space at every tangent vector {lean}`v` preserves inner products.
+Taking $`w_1 = v` gives the radial identity
+$`\langle d(\exp_p)_v(v), d(\exp_p)_v(w)\rangle = \langle v, w\rangle` of the Gauss lemma
+{name (scope := "TauCeti.Geometry.Manifold.Riemannian.Geodesic.Gauss.Basic")}`TauCeti.Manifold.inner_mfderiv_riemannianExp_radial`;
+in this flat case it holds for every pair of tangent vectors, not only for the radial direction. -/
 @[simp]
 theorem inner_mfderiv_riemannianExp_model_space (p : F) (v w₁ w₂ : TangentSpace 𝓘(ℝ, F) p) :
     inner ℝ (mfderiv 𝓘(ℝ, TangentSpace 𝓘(ℝ, F) p) 𝓘(ℝ, F) (riemannianExp 𝓘(ℝ, F) F p) v w₁)
@@ -317,8 +326,8 @@ theorem inner_mfderiv_riemannianExp_model_space (p : F) (v w₁ w₂ : TangentSp
   -- Both sides are the inner product of `F`: the standard metric of `F` at every point is it.
   rfl
 
-/-- The exponential map of a finite-dimensional inner-product space at `p` maps the tangent ball of
-radius `r` onto the ball of radius `r` about `p`. -/
+/-- The exponential map of a finite-dimensional inner-product space at {lean}`p` maps the tangent
+ball of radius {lean}`r` onto the ball of radius {lean}`r` about {lean}`p`. -/
 theorem image_riemannianExp_ball_model_space (p : F) (r : ℝ) :
     riemannianExp 𝓘(ℝ, F) F p '' Metric.ball (0 : TangentSpace 𝓘(ℝ, F) p) r =
       Metric.ball p r := by
@@ -351,14 +360,15 @@ theorem isNormalDomain_model_space (p : F) {U : Set (TangentSpace 𝓘(ℝ, F) p
 
 /-- In a finite-dimensional inner-product space, every tangent ball of positive radius is a
 normal domain; its normal neighbourhood is the ball of the same radius about the base point
-(`image_riemannianExp_ball_model_space`). -/
+({name}`image_riemannianExp_ball_model_space`). -/
 theorem isNormalDomain_ball_model_space (p : F) {r : ℝ} (hr : 0 < r) :
     IsNormalDomain 𝓘(ℝ, F) F p (Metric.ball (0 : TangentSpace 𝓘(ℝ, F) p) r) :=
   isNormalDomain_model_space p Metric.isOpen_ball (Metric.mem_ball_self hr)
     ((convex_ball (0 : TangentSpace 𝓘(ℝ, F) p) r).starConvex (Metric.mem_ball_self hr))
 
-/-- The Riemannian logarithm of a finite-dimensional inner-product space at `p` sends `q` to
-`q - p`, read in `T_p F`, whenever this vector lies in the chosen set of tangent vectors. -/
+/-- The Riemannian logarithm of a finite-dimensional inner-product space at {lean}`p` sends
+{lean}`q` to $`q - p`, read in $`T_p F`, whenever this vector lies in the chosen set of tangent
+vectors. -/
 theorem riemannianLog_model_space {p q : F} {U : Set (TangentSpace 𝓘(ℝ, F) p)}
     (hq : (NormedSpace.fromTangentSpace p).symm (q - p) ∈ U) :
     riemannianLog 𝓘(ℝ, F) F p U q = (NormedSpace.fromTangentSpace p).symm (q - p) := by
@@ -369,9 +379,9 @@ theorem riemannianLog_model_space {p q : F} {U : Set (TangentSpace 𝓘(ℝ, F) 
   rw [← riemannianLog_def, riemannianExp_model_space] at heq
   exact (NormedSpace.fromTangentSpace p).eq_symm_apply.2 (eq_sub_of_add_eq' heq)
 
-/-- On the ball of radius `r` about `p` in a finite-dimensional inner-product space, the
-Riemannian logarithm relative to the tangent ball of radius `r` sends `q` to `q - p`, read in
-`T_p F`. -/
+/-- On the ball of radius {lean}`r` about {lean}`p` in a finite-dimensional inner-product space, the
+Riemannian logarithm relative to the tangent ball of radius {lean}`r` sends {lean}`q` to $`q - p`,
+read in $`T_p F`. -/
 @[simp]
 theorem riemannianLog_ball_model_space {p q : F} {r : ℝ} (hq : q ∈ Metric.ball p r) :
     riemannianLog 𝓘(ℝ, F) F p (Metric.ball 0 r) q =

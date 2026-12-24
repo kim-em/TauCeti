@@ -8,38 +8,44 @@ module
 public import TauCeti.Geometry.Manifold.Boundary.Orientation
 public import TauCeti.Geometry.Manifold.Riemannian.Geodesic.Reparametrization
 public import TauCeti.Geometry.Manifold.Riemannian.Isometry.Geodesic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The exit time of a geodesic
 
-For a tangent vector `z = (x, v)` of a Riemannian manifold `M`, possibly with boundary, the exit
-time `τ(x, v) ∈ [0, ∞]` is the supremum of the `T > 0` such that some geodesic of `M` on the closed
-interval `[0, T]` starts at `x` with velocity `v`, and `0` when there is none
-(`TauCeti.Manifold.exitTime`). The velocity at `0` is the one-sided derivative within `[0, T]`.
-On a manifold with boundary, a geodesic which reaches the boundary need not continue, so `τ` is
-finite in general; it is the time at which the geodesic issuing from `(x, v)` leaves `M`. The exit
-time is the basic invariant of the geodesics of a compact manifold with strictly convex boundary:
-the scattering relation and the lens data of such a manifold are read off at the exit time.
+For a tangent vector $`z = (x, v)` of a Riemannian manifold $`M`, possibly with boundary, the exit
+time $`\tau(x, v) \in [0, \infty]` is the supremum of the $`T > 0` such that some geodesic of $`M`
+on the closed interval $`[0, T]` starts at $`x` with velocity $`v`, and $`0` when there is none
+({forward}`TauCeti.Manifold.exitTime`). The velocity at $`0` is the one-sided derivative within
+$`[0, T]`. On a manifold with boundary, a geodesic which reaches the boundary need not continue, so
+$`\tau` is finite in general; it is the time at which the geodesic issuing from $`(x, v)` leaves
+$`M`. The exit time is the basic invariant of the geodesics of a compact manifold with strictly
+convex boundary: the scattering relation and the lens data of such a manifold are read off at the
+exit time.
 
-The definition uses the geodesics of `M` itself, with the Levi-Civita connection at boundary
+The definition uses the geodesics of $`M` itself, with the Levi-Civita connection at boundary
 points, and no ambient manifold, so the exit time is intrinsic: a Riemannian isometry preserves
 it.
 
 ## Main results
 
-* `TauCeti.Manifold.ofReal_le_exitTime`, `TauCeti.Manifold.exitTime_le_iff` and
-  `TauCeti.Manifold.exists_isGeodesicCurveOnFrom_Icc_of_ofReal_lt_exitTime`: a geodesic on `[0, T]`
-  bounds the exit time from below, the exit time is the least such bound, and conversely a
-  geodesic exists on `[0, T]` for every `0 < T < τ`.
-* `TauCeti.Manifold.exitTime_pos_iff` and `TauCeti.Manifold.exitTime_eq_top_iff`: the exit time is
-  positive when some geodesic is defined on a nondegenerate interval `[0, T]`, and infinite when
-  one is defined on `[0, T]` for every `T > 0`.
-* `TauCeti.Manifold.exitTime_mk_zero`: the zero vector has infinite exit time, by the constant
-  geodesic.
-* `TauCeti.Manifold.exitTime_mk_smul`: homogeneity, `τ(x, a v) = τ(x, v) / a` for `a > 0`.
-* `TauCeti.RiemannianIsometry.exitTime_tangentMap`: a Riemannian isometry preserves the exit time.
-* `TauCeti.Manifold.exitTime_eq_zero_of_isOutwardPointing`: on a manifold modelled on the
-  half-space, an outward vector at a boundary point has exit time `0`.
+* {forward}`TauCeti.Manifold.ofReal_le_exitTime`, {forward}`TauCeti.Manifold.exitTime_le_iff` and
+  {forward}`TauCeti.Manifold.exists_isGeodesicCurveOnFrom_Icc_of_ofReal_lt_exitTime`: a geodesic on
+  $`[0, T]` bounds the exit time from below, the exit time is the least such bound, and conversely a
+  geodesic exists on $`[0, T]` for every $`0 < T < \tau`.
+* {forward}`TauCeti.Manifold.exitTime_pos_iff` and {forward}`TauCeti.Manifold.exitTime_eq_top_iff`:
+  the exit time is positive when some geodesic is defined on a nondegenerate interval $`[0, T]`, and
+  infinite when one is defined on $`[0, T]` for every $`T > 0`.
+* {forward}`TauCeti.Manifold.exitTime_mk_zero`: the zero vector has infinite exit time, by the
+  constant geodesic.
+* {forward}`TauCeti.Manifold.exitTime_mk_smul`: homogeneity, $`\tau(x, a v) = \tau(x, v) / a` for
+  $`a > 0`.
+* {forward}`TauCeti.RiemannianIsometry.exitTime_tangentMap`: a Riemannian isometry preserves the
+  exit time.
+* {forward}`TauCeti.Manifold.exitTime_eq_zero_of_isOutwardPointing`: on a manifold modelled on the
+  half-space, an outward vector at a boundary point has exit time $`0`.
 
 ## References
 
@@ -64,18 +70,20 @@ variable
   [IsContMDiffRiemannianBundle I 1 E (fun x : M ↦ TangentSpace I x)]
 
 variable (I) in
-/-- The **exit time** `τ(x, v) ∈ [0, ∞]` of a tangent vector `z = (x, v)`: the supremum of the
-`T > 0` such that some geodesic of `M` on `[0, T]` starts at `x` with velocity `v`, the velocity
-at `0` being taken within `[0, T]`, and `0` when there is none. A geodesic is only required on
-the closed interval, so on a manifold with boundary it may end on the boundary.
+/-- The *exit time* $`\tau(x, v) \in [0, \infty]` of a tangent vector $`z = (x, v)`: the supremum of
+the $`T > 0` such that some geodesic of {lean}`M` on $`[0, T]` starts at $`x` with velocity $`v`,
+the velocity at $`0` being taken within $`[0, T]`, and $`0` when there is none. A geodesic is only
+required on the closed interval, so on a manifold with boundary it may end on the boundary.
 
-Only `T > 0` contribute: for `T < 0` the interval `[0, T]` does not contain `0`, for `T = 0` it
-is a point, which has no unique derivatives, and `ENNReal.ofReal T = 0` there anyway. -/
+Only $`T > 0` contribute: for $`T < 0` the interval $`[0, T]` does not contain $`0`, for $`T = 0` it
+is a point, which has no unique derivatives, and {forward_lean}`ENNReal.ofReal T = 0` there anyway.
+-/
 def exitTime (z : TangentBundle I M) : ℝ≥0∞ :=
   ⨆ (T : ℝ) (_ : ∃ γ : ℝ → M, IsGeodesicCurveOnFrom I γ (Icc 0 T) z.proj z.snd), ENNReal.ofReal T
 
-/-- The exit time is the supremum of the `T` for which a geodesic on `[0, T]` with initial data
-`z` exists. This restates the definition, whose body is not exposed across the module boundary. -/
+/-- The exit time is the supremum of the $`T` for which a geodesic on $`[0, T]` with initial data
+{lean}`z` exists. This restates the definition, whose body is not exposed across the module
+boundary. -/
 theorem exitTime_def (z : TangentBundle I M) :
     exitTime I z = ⨆ (T : ℝ) (_ : ∃ γ : ℝ → M,
       IsGeodesicCurveOnFrom I γ (Icc 0 T) z.proj z.snd), ENNReal.ofReal T :=
@@ -83,14 +91,15 @@ theorem exitTime_def (z : TangentBundle I M) :
 
 variable {z : TangentBundle I M} {γ : ℝ → M} {T : ℝ}
 
-/-- A geodesic on `[0, T]` with initial data `z` bounds the exit time of `z` from below. -/
+/-- A geodesic on $`[0, T]` with initial data {lean}`z` bounds the exit time of {lean}`z` from
+below. -/
 theorem ofReal_le_exitTime (h : IsGeodesicCurveOnFrom I γ (Icc 0 T) z.proj z.snd) :
     ENNReal.ofReal T ≤ exitTime I z := by
   rw [exitTime_def]
   exact le_iSup₂_of_le T ⟨γ, h⟩ le_rfl
 
-/-- The exit time is at most `c` exactly when every geodesic with initial data `z` on a
-nondegenerate interval `[0, T]` has `T ≤ c`. -/
+/-- The exit time is at most {lean}`c` exactly when every geodesic with initial data {lean}`z` on a
+nondegenerate interval $`[0, T]` has $`T \le c`. -/
 theorem exitTime_le_iff {c : ℝ≥0∞} :
     exitTime I z ≤ c ↔
       ∀ T > 0, ∀ γ : ℝ → M, IsGeodesicCurveOnFrom I γ (Icc 0 T) z.proj z.snd →
@@ -102,8 +111,8 @@ theorem exitTime_le_iff {c : ℝ≥0∞} :
   · simp [ENNReal.ofReal_of_nonpos hT]
   · exact h T hT γ hγ
 
-/-- Below the exit time, the geodesic is defined: for `0 < T` with `T < τ(z)` there is a
-geodesic on `[0, T]` with initial data `z`. -/
+/-- Below the exit time, the geodesic is defined: for $`0 < T` with $`T < \tau(z)` there is a
+geodesic on $`[0, T]` with initial data {lean}`z`. -/
 theorem exists_isGeodesicCurveOnFrom_Icc_of_ofReal_lt_exitTime (hT : 0 < T)
     (h : ENNReal.ofReal T < exitTime I z) :
     ∃ γ : ℝ → M, IsGeodesicCurveOnFrom I γ (Icc 0 T) z.proj z.snd := by
@@ -112,8 +121,8 @@ theorem exists_isGeodesicCurveOnFrom_Icc_of_ofReal_lt_exitTime (hT : 0 < T)
   have hTT' : T < T' := (ENNReal.ofReal_lt_ofReal_iff'.1 hlt).1
   exact ⟨γ, hγ.mono (uniqueDiffOn_Icc hT) (Icc_subset_Icc_right hTT'.le) ⟨le_rfl, hT.le⟩⟩
 
-/-- The exit time is positive exactly when some geodesic with initial data `z` is defined on a
-nondegenerate interval `[0, T]`. -/
+/-- The exit time is positive exactly when some geodesic with initial data {lean}`z` is defined on a
+nondegenerate interval $`[0, T]`. -/
 theorem exitTime_pos_iff :
     0 < exitTime I z ↔
       ∃ T > 0, ∃ γ : ℝ → M, IsGeodesicCurveOnFrom I γ (Icc 0 T) z.proj z.snd := by
@@ -123,16 +132,16 @@ theorem exitTime_pos_iff :
   obtain ⟨hγ, hlt⟩ := lt_iSup_iff.1 h'
   exact ⟨T, ENNReal.ofReal_pos.1 hlt, hγ⟩
 
-/-- The exit time vanishes exactly when no geodesic with initial data `z` is defined on a
-nondegenerate interval `[0, T]`. -/
+/-- The exit time vanishes exactly when no geodesic with initial data {lean}`z` is defined on a
+nondegenerate interval $`[0, T]`. -/
 theorem exitTime_eq_zero_iff :
     exitTime I z = 0 ↔
       ∀ T > 0, ∀ γ : ℝ → M, ¬ IsGeodesicCurveOnFrom I γ (Icc 0 T) z.proj z.snd := by
   rw [← nonpos_iff_eq_zero, ← not_lt, exitTime_pos_iff]
   simp only [gt_iff_lt, not_exists, not_and]
 
-/-- The exit time is infinite exactly when a geodesic with initial data `z` is defined on `[0, T]`
-for every `T > 0`. -/
+/-- The exit time is infinite exactly when a geodesic with initial data {lean}`z` is defined on
+$`[0, T]` for every $`T > 0`. -/
 theorem exitTime_eq_top_iff :
     exitTime I z = ⊤ ↔
       ∀ T > 0, ∃ γ : ℝ → M, IsGeodesicCurveOnFrom I γ (Icc 0 T) z.proj z.snd := by
@@ -151,7 +160,7 @@ theorem exitTime_mk_zero (x : M) : exitTime I (TotalSpace.mk' E x (0 : TangentSp
   refine exitTime_eq_top_iff.2 fun T hT ↦
     ⟨fun _ ↦ x, isGeodesicCurveOn_const (uniqueDiffOn_Icc hT) x, ⟨le_rfl, hT.le⟩, by simp⟩
 
-/-- Rescaling the velocity of a geodesic on `[0, T]` by `a > 0` gives a geodesic on `[0, T / a]`
+/-- Rescaling the velocity of a geodesic on $`[0, T]` by $`a > 0` gives a geodesic on $`[0, T / a]`
 with the same initial point. -/
 private theorem exists_isGeodesicCurveOnFrom_Icc_div_smul {p : M} {v : TangentSpace I p} {a : ℝ}
     (ha : 0 < a) (hT : 0 < T) (h : IsGeodesicCurveOnFrom I γ (Icc 0 T) p v) :
@@ -161,8 +170,8 @@ private theorem exists_isGeodesicCurveOnFrom_Icc_div_smul {p : M} {v : TangentSp
   have : a * t ≤ T := by rw [← le_div_iff₀' ha]; exact ht.2
   exact ⟨mul_nonneg ha.le ht.1, this⟩
 
-/-- **Homogeneity of the exit time.** Multiplying the velocity by `a > 0` divides the exit time
-by `a`: `τ(x, a v) = τ(x, v) / a`. -/
+/-- *Homogeneity of the exit time.* Multiplying the velocity by $`a > 0` divides the exit time
+by {lean}`a`: $`\tau(x, a v) = \tau(x, v) / a`. -/
 theorem exitTime_mk_smul {a : ℝ} (ha : 0 < a) :
     exitTime I (TotalSpace.mk' E z.proj (a • z.snd)) = exitTime I z / ENNReal.ofReal a := by
   refine le_antisymm (exitTime_le_iff.2 fun T hT γ hγ ↦ ?_)
@@ -195,8 +204,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [RiemannianBundle (fun y : N ↦ TangentSpace J y)]
   [IsContMDiffRiemannianBundle J 1 F (fun y : N ↦ TangentSpace J y)]
 
-/-- **The exit time is intrinsic.** A Riemannian isometry `Φ` preserves exit times:
-`τ(Φ x, dΦ v) = τ(x, v)`. -/
+/-- *The exit time is intrinsic.* A Riemannian isometry {lean}`Φ` preserves exit times:
+$`\tau(\Phi(x), d\Phi(v)) = \tau(x, v)`. -/
 @[simp]
 theorem exitTime_tangentMap (Φ : RiemannianIsometry I J M N) (z : TangentBundle I M) :
     exitTime J (tangentMap I J Φ z) = exitTime I z := by
@@ -220,9 +229,9 @@ variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (EuclideanHalf
   [IsContMDiffRiemannianBundle (𝓡∂ (n + 1)) 1 (EuclideanSpace ℝ (Fin (n + 1)))
     (fun x : M ↦ TangentSpace (𝓡∂ (n + 1)) x)]
 
-/-- **No geodesic leaves in an outward direction.** On a manifold modelled on the half-space, an
-outward tangent vector at a boundary point has exit time `0`: a curve on `[0, T]` starting at a
-boundary point has an inward or tangent one-sided velocity at `0`. -/
+/-- *No geodesic leaves in an outward direction.* On a manifold modelled on the half-space, an
+outward tangent vector at a boundary point has exit time $`0`: a curve on $`[0, T]` starting at a
+boundary point has an inward or tangent one-sided velocity at $`0`. -/
 theorem exitTime_eq_zero_of_isOutwardPointing {z : TangentBundle (𝓡∂ (n + 1)) M}
     (hz : IsOutwardPointing z.proj z.snd) : exitTime (𝓡∂ (n + 1)) z = 0 := by
   obtain ⟨p, v⟩ := z

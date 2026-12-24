@@ -19,78 +19,94 @@ import TauCeti.Geometry.Manifold.Riemannian.Geodesic.Normal.Segment.Basic
 import TauCeti.Geometry.Manifold.Riemannian.Geodesic.Reparametrization
 import TauCeti.Topology.EMetricSpace.Basic
 import TauCeti.Topology.VectorBundle.Riemannian.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Strongly geodesically convex neighbourhoods and radial contractions
 
-A subset `U` of a Riemannian manifold `M` is *strongly geodesically convex*
-(`TauCeti.Manifold.IsStronglyGeodesicallyConvex`) if every pair of points `x, y ∈ U` is joined by a
-minimizing geodesic segment on `[0, 1]` whose image lies in `U` and which is unique among **all**
-minimizing geodesics between `x` and `y` in `M`. Recall from
-`TauCeti.Geometry.Manifold.Riemannian.Geodesic.Normal.Uniform` that `U` is *uniformly normal*
-(`TauCeti.Manifold.IsUniformlyNormal`) if there exists a single positive radius `r` such that at
-every `q ∈ U`, the tangent ball `B(0, r)` is a normal domain whose exponential image contains `U`.
+A subset $`U` of a Riemannian manifold $`M` is _strongly geodesically convex_
+({forward}`TauCeti.Manifold.IsStronglyGeodesicallyConvex`) if every pair of points $`x, y \in U` is
+joined by a minimizing geodesic segment on $`[0, 1]` whose image lies in $`U` and which is unique
+among *all* minimizing geodesics between $`x` and $`y` in $`M`. Recall from
+{module}`TauCeti.Geometry.Manifold.Riemannian.Geodesic.Normal.Uniform` that $`U` is _uniformly
+normal_ ({name}`TauCeti.Manifold.IsUniformlyNormal`) if there exists a single positive radius $`r`
+such that at every $`q \in U`, the tangent ball $`B(0, r)` is a normal domain whose exponential
+image contains $`U`.
 
 Following Whitehead's argument in the presentation of Lee (Lemma 6.16 and Theorem 6.17), this file
 proves that sufficiently small Riemannian balls around any point are both strongly geodesically
 convex and uniformly normal, with locally uniform positive normal and strong-convexity radii, and
 consequently uniform positive radii over any compact set:
 
-1. **Strict convexity of squared radial distance**
-   (`exists_isOpen_mem_strictConvexOn_toReal_edist_sq`): near any point `p₀`, the two-point squared
-   logarithmic distance `(p, y) ↦ ‖log_p y‖²` is jointly smooth, and at `(p₀, p₀)` its second
-   derivative along the geodesic in direction `v` is `2 ‖v‖²`. By continuity on the compact unit
-   tangent sphere at `p₀`, there is an open neighbourhood `W` of `p₀` such that for every `p ∈ W`
-   and every nonconstant geodesic `γ` in `W`, the squared distance
-   `t ↦ (edist p (γ t)).toReal ^ 2` has strictly positive second derivative and is therefore
-   strictly convex.
-2. **Strong geodesic convexity of small balls**
-   (`exists_isOpen_mem_isStronglyGeodesicallyConvex_eball`): for `p` near `p₀` and sufficiently
-   small `ε > 0`, any `x, y` in the ball of radius `ε` around `p` lie at distance `< 2 ε`, well
-   within the uniform normal radius `R` at `x`. Every minimizing geodesic in `M` from `x` to `y`
-   stays within distance `< 2 ε ≤ R` of `x` and so coincides with the radial geodesic
-   `t ↦ exp_x (t • log_x y)`, while convexity of squared distance from `p` keeps that radial
-   geodesic strictly inside the `ε`-ball.
-3. **Intersections and smooth contractions**: binary intersections and intersections of nonempty
-   families preserve both uniform normality (`IsUniformlyNormal.iInter`,
-   `IsUniformlyNormal.biInter`) and strong geodesic convexity (`IsStronglyGeodesicallyConvex.inter`,
-   `IsStronglyGeodesicallyConvex.iInter`, `IsStronglyGeodesicallyConvex.biInter`). On any open set
-   `W` enjoying both properties, the radial homotopy `H(s, x) = exp_q (s • log_q x)` from a chosen
-   center `q ∈ W` (`TauCeti.Manifold.radialGeodesicHomotopy` in `Normal.Basic`) maps `[0, 1] × W`
-   into `W`; reparametrizing time by `Real.smoothTransition` yields a globally smooth contraction
-   `ℝ × W → W` fixing `q` (`TauCeti.Manifold.geodesicOpenContract`).
+1. *Strict convexity of squared radial distance*
+   ({forward (full := TauCeti.Manifold.exists_isOpen_mem_strictConvexOn_toReal_edist_sq)}`exists_isOpen_mem_strictConvexOn_toReal_edist_sq`):
+   near any point $`p_0`, the two-point squared logarithmic distance
+   $`(p, y) \mapsto \|\log_p y\|^2` is jointly smooth, and at $`(p_0, p_0)` its second derivative
+   along the geodesic in direction $`v` is $`2 \|v\|^2`. By continuity on the compact unit tangent
+   sphere at $`p_0`, there is an open neighbourhood $`W` of $`p_0` such that for every $`p \in W`
+   and every nonconstant geodesic $`\gamma` in $`W`, the squared distance
+   $`t \mapsto \operatorname{toReal}(\operatorname{edist}(p, \gamma(t)))^2` has strictly positive
+   second derivative and is therefore strictly convex.
+2. *Strong geodesic convexity of small balls*
+   ({forward (full := TauCeti.Manifold.exists_isOpen_mem_isStronglyGeodesicallyConvex_eball)}`exists_isOpen_mem_isStronglyGeodesicallyConvex_eball`):
+   for $`p` near $`p_0` and sufficiently small $`\varepsilon > 0`, any $`x, y` in the ball of radius
+   $`\varepsilon` around $`p` lie at distance $`< 2 \varepsilon`, well within the uniform normal
+   radius $`R` at $`x`. Every minimizing geodesic in $`M` from $`x` to $`y` stays within distance
+   $`< 2 \varepsilon \le R` of $`x` and so coincides with the radial geodesic
+   $`t \mapsto \exp_x(t \cdot \log_x y)`, while convexity of squared distance from $`p` keeps that
+   radial geodesic strictly inside the $`\varepsilon`-ball.
+3. *Intersections and smooth contractions*: binary intersections and intersections of nonempty
+   families preserve both uniform normality
+   ({name (full := TauCeti.Manifold.IsUniformlyNormal.iInter)}`IsUniformlyNormal.iInter`,
+   {name (full := TauCeti.Manifold.IsUniformlyNormal.biInter)}`IsUniformlyNormal.biInter`) and
+   strong geodesic convexity
+   ({forward (full := TauCeti.Manifold.IsStronglyGeodesicallyConvex.inter)}`IsStronglyGeodesicallyConvex.inter`,
+   {forward (full := TauCeti.Manifold.IsStronglyGeodesicallyConvex.iInter)}`IsStronglyGeodesicallyConvex.iInter`,
+   {forward (full := TauCeti.Manifold.IsStronglyGeodesicallyConvex.biInter)}`IsStronglyGeodesicallyConvex.biInter`).
+   On any open set $`W` enjoying both properties, the radial homotopy
+   $`H(s, x) = \exp_q(s \cdot \log_q x)` from a chosen center $`q \in W`
+   ({name}`TauCeti.Manifold.radialGeodesicHomotopy` in
+   {module}`TauCeti.Geometry.Manifold.Riemannian.Geodesic.Normal.Basic`) maps $`[0, 1] \times W`
+   into $`W`; reparametrizing time by {name}`Real.smoothTransition` yields a globally smooth
+   contraction $`\mathbb{R} \times W \to W` fixing $`q`
+   ({forward}`TauCeti.Manifold.geodesicOpenContract`).
 
-All metric results are developed over an extended metric space
-`[EMetricSpace M] [IsRiemannianManifold I M]` so that disconnected and empty manifolds are covered
-without assuming finite distances between components; specializations to `[MetricSpace M]` are
-provided alongside.
+All metric results are developed over an extended metric space ({name}`EMetricSpace` together
+with {name}`IsRiemannianManifold`) so that disconnected and empty manifolds are covered
+without assuming finite distances between components; specializations to
+{forward_lean}`[MetricSpace M]` are provided alongside.
 
 ## Main definitions and results
 
-* `TauCeti.Manifold.IsStronglyGeodesicallyConvex`: unique globally minimizing geodesics in `M`
-  staying in `U`; closed under binary intersections and intersections of nonempty families
-  (`IsStronglyGeodesicallyConvex.inter`, `IsStronglyGeodesicallyConvex.iInter`,
-  `IsStronglyGeodesicallyConvex.biInter`) and implying path-connectedness when nonempty.
-* `TauCeti.Manifold.exists_isOpen_mem_strictConvexOn_toReal_edist_sq`: strict convexity of squared
-  distance along nonconstant short geodesics (Lee, Lemma 6.16).
-* `TauCeti.Manifold.exists_isOpen_mem_le_iteratedDeriv_two_riemannianLog_sq`: the local second
-  derivative bound along exponential rays used for strict convexity and Hessian estimates.
-* `TauCeti.Manifold.exists_isOpen_mem_isStronglyGeodesicallyConvex_eball`,
-  `TauCeti.Manifold.exists_pos_isStronglyGeodesicallyConvex_eball`, and
-  `IsCompact.exists_pos_isNormalDomain_and_isStronglyGeodesicallyConvex_eball` (along with their
-  `Metric.ball` counterparts): locally uniform and compact-set uniform normal and strong-convexity
-  radii (Lee, Theorem 6.17).
-* `TauCeti.Manifold.IsStronglyGeodesicallyConvex.mapsTo_radialGeodesicHomotopy` and
-  `TauCeti.Manifold.geodesicOpenContract`: radial invariance and the `Real.smoothTransition`
-  smooth contraction on a strongly geodesically convex open submanifold.
+* {forward}`TauCeti.Manifold.IsStronglyGeodesicallyConvex`: unique globally minimizing geodesics in
+  $`M` staying in $`U`; closed under binary intersections and intersections of nonempty families
+  ({forward (full := TauCeti.Manifold.IsStronglyGeodesicallyConvex.inter)}`IsStronglyGeodesicallyConvex.inter`,
+  {forward (full := TauCeti.Manifold.IsStronglyGeodesicallyConvex.iInter)}`IsStronglyGeodesicallyConvex.iInter`,
+  {forward (full := TauCeti.Manifold.IsStronglyGeodesicallyConvex.biInter)}`IsStronglyGeodesicallyConvex.biInter`)
+  and implying path-connectedness when nonempty.
+* {forward}`TauCeti.Manifold.exists_isOpen_mem_strictConvexOn_toReal_edist_sq`: strict convexity of
+  squared distance along nonconstant short geodesics (Lee, Lemma 6.16).
+* {forward}`TauCeti.Manifold.exists_isOpen_mem_le_iteratedDeriv_two_riemannianLog_sq`: the local
+  second derivative bound along exponential rays used for strict convexity and Hessian estimates.
+* {forward}`TauCeti.Manifold.exists_isOpen_mem_isStronglyGeodesicallyConvex_eball`,
+  {forward}`TauCeti.Manifold.exists_pos_isStronglyGeodesicallyConvex_eball`, and
+  {forward}`IsCompact.exists_pos_isNormalDomain_and_isStronglyGeodesicallyConvex_eball` (along with
+  their {name}`Metric.ball` counterparts): locally uniform and compact-set uniform normal and
+  strong-convexity radii (Lee, Theorem 6.17).
+* {forward}`TauCeti.Manifold.IsStronglyGeodesicallyConvex.mapsTo_radialGeodesicHomotopy` and
+  {forward}`TauCeti.Manifold.geodesicOpenContract`: radial invariance and the
+  {name}`Real.smoothTransition` smooth contraction on a strongly geodesically convex open
+  submanifold.
 
 ## References
 
-* J. M. Lee, *Introduction to Riemannian Manifolds*, 2nd ed., Springer GTM 176, 2018, Ch. 6,
+* J. M. Lee, _Introduction to Riemannian Manifolds_, 2nd ed., Springer GTM 176, 2018, Ch. 6,
   Lemma 6.16 and Theorem 6.17.
-* M. P. do Carmo, *Riemannian Geometry*, Birkhäuser, 1992, Ch. 3, §4, Theorem 4.2 (Whitehead).
-* Related formalizations: <https://github.com/frenzymath/lean-eval-submissions> and
-  <https://github.com/frenzymath/PoincareConjecture>.
+* M. P. do Carmo, _Riemannian Geometry_, Birkhäuser, 1992, Ch. 3, §4, Theorem 4.2 (Whitehead).
+* Related formalizations: {url}`https://github.com/frenzymath/lean-eval-submissions` and
+  {url}`https://github.com/frenzymath/PoincareConjecture`.
 -/
 
 public section
@@ -116,8 +132,10 @@ variable
   [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
   [IsContMDiffRiemannianBundle I ∞ E (fun x : M ↦ TangentSpace I x)]
 
-/-- Joint smoothness at `(((p₀, p₀), w₀), 0)` of `((p, q, w), τ) ↦ ‖log_p (exp_q (τ • v))‖²`
-with `v = e.symmL ℝ q w` in the preferred trivialization `e` at `p₀`. -/
+/-- Joint smoothness at $`(((p_0, p_0), w_0), 0)` of
+$`((p, q, w), \tau) \mapsto \|\log_p(\exp_q(\tau \cdot v))\|^2` with $`v` given by
+{name}`Bundle.Trivialization.symmL` of $`e` over $`\mathbb{R}` at $`q` applied to $`w` in the
+preferred trivialization $`e` at {lean}`p₀`. -/
 private theorem contMDiffAt_norm_riemannianLog_sq_riemannianExp {p₀ : M} {W₀ : Set M} {R : ℝ}
     (hW₀ : IsOpen W₀) (hp₀ : p₀ ∈ W₀)
     (hnorm : ∀ p ∈ W₀, IsNormalDomain I M p (Metric.ball 0 R) ∧
@@ -163,9 +181,9 @@ private theorem contMDiffAt_norm_riemannianLog_sq_riemannianExp {p₀ : M} {W₀
       fun x hx ↦ ⟨hx.1, (hnorm x.1 hx.1).2 hx.2⟩
   exact (hlog_sq.contMDiffAt ((hW₀.prod hW₀).mem_nhds hpt)).comp pt (hp_fst.prodMk hexp)
 
-/-- Along an exponential ray `τ ↦ exp_q (τ • v)` read through the preferred trivialization at `p₀`,
-the second `τ`-derivative at `0` of `(p, y) ↦ ‖log_p y‖²` varies continuously in `(p, q, w)` near
-`(p₀, p₀, w₀)`. -/
+/-- Along an exponential ray $`\tau \mapsto \exp_q (\tau \cdot v)` read through the preferred
+trivialization at {lean}`p₀`, the second $`\tau`-derivative at $`0` of
+$`(p, y) \mapsto \|\log_p y\|^2` varies continuously in $`(p, q, w)` near $`(p_0, p_0, w_0)`. -/
 private theorem continuousAt_iteratedDeriv_two_riemannianLog_sq {p₀ : M} {W₀ : Set M} {R : ℝ}
     (hW₀ : IsOpen W₀) (hp₀ : p₀ ∈ W₀)
     (hnorm : ∀ p ∈ W₀, IsNormalDomain I M p (Metric.ball 0 R) ∧
@@ -228,8 +246,8 @@ private theorem continuousAt_iteratedDeriv_two_riemannianLog_sq {p₀ : M} {W₀
   rw [hleft]
 
 omit [I.Boundaryless] in
-/-- At the base point `p₀`, `τ ↦ ‖log_{p₀} (exp_{p₀} (τ • v₀))‖²` agrees near `0` with
-`τ² ‖v₀‖²`, so its second derivative at `0` is `2 ‖v₀‖²`. -/
+/-- At the base point {lean}`p₀`, $`\tau \mapsto \|\log_{p_0}(\exp_{p_0}(\tau \cdot v_0))\|^2`
+agrees near $`0` with $`\tau^2 \|v_0\|^2`, so its second derivative at $`0` is $`2 \|v_0\|^2`. -/
 private theorem iteratedDeriv_two_riemannianLog_sq_self {p₀ : M} {R : ℝ} (hR : 0 < R)
     (hdom₀ : IsNormalDomain I M p₀ (Metric.ball 0 R)) (v₀ : TangentSpace I p₀) :
     iteratedDeriv 2
@@ -246,8 +264,10 @@ private theorem iteratedDeriv_two_riemannianLog_sq_self {p₀ : M} {R : ℝ} (hR
     norm_num [iteratedDeriv_mul_const_field, iteratedDeriv_pow]
   exact (hev.iteratedDeriv_eq 2).trans hderiv_quad
 
-/-- Compactness on the unit sphere in `E` yields an open neighbourhood `W ⊆ W₀` of `p₀` on which
-`‖e.symmL ℝ q u‖²` is bounded above by the second `τ`-derivative at `0` for all `u ∈ sphere 0 1`. -/
+/-- Compactness on the unit sphere in {lean}`E` yields an open neighbourhood $`W \subseteq W_0` of
+{lean}`p₀` on which the squared norm of {name}`Bundle.Trivialization.symmL` of $`e` over
+$`\mathbb{R}` at $`q` applied to $`u` is bounded above by the second $`\tau`-derivative at $`0` for
+all {forward_lean}`u ∈ sphere 0 1`. -/
 private theorem exists_isOpen_mem_le_iteratedDeriv_two_on_sphere {p₀ : M} {W₀ : Set M} {R : ℝ}
     (hR : 0 < R) (hW₀ : IsOpen W₀) (hp₀ : p₀ ∈ W₀)
     (hW₀_base : W₀ ⊆ (trivializationAt E (TangentSpace I) p₀).baseSet)
@@ -301,8 +321,8 @@ private theorem exists_isOpen_mem_le_iteratedDeriv_two_on_sphere {p₀ : M} {W�
     fun p hp q hq u hu ↦ @hAA (p, q) ⟨(interior_subset hp.1).1, (interior_subset hq.1).2⟩ u hu⟩
 
 omit [I.Boundaryless] in
-/-- Quadratic homogeneity in the tangent vector of the second `τ`-derivative at `0` of
-`τ ↦ ‖log_p (exp_q (τ • v))‖²`. -/
+/-- Quadratic homogeneity in the tangent vector of the second $`\tau`-derivative at $`0` of
+$`\tau \mapsto \|\log_p(\exp_q(\tau \cdot v))\|^2`. -/
 private theorem iteratedDeriv_two_riemannianLog_sq_smul (p q : M) (R c : ℝ)
     (u : TangentSpace I q) :
     iteratedDeriv 2
@@ -315,10 +335,10 @@ private theorem iteratedDeriv_two_riemannianLog_sq_smul (p q : M) (R c : ℝ)
     congrFun (TauCeti.iteratedDeriv_comp_mul_left 2 c fun τ : ℝ ↦
       ‖riemannianLog I M p (Metric.ball 0 R) (riemannianExp I M q (τ • u))‖ ^ 2) 0
 
-/-- Lower bound on the second derivative of squared logarithmic distance along exponential rays
-near a point `p₀`: there is an open neighbourhood `W` of `p₀` such that for all `p, q ∈ W` and
-every `v : TangentSpace I q`, the second `τ`-derivative at `0` of
-`τ ↦ ‖log_p (exp_q (τ • v))‖²` is at least `‖v‖²`. -/
+/-- Lower bound on the second derivative of squared logarithmic distance along exponential rays near
+a point {lean}`p₀`: there is an open neighbourhood $`W` of {lean}`p₀` such that for all
+$`p, q \in W` and every $`v \in T_q M`, the second $`\tau`-derivative at $`0` of
+$`\tau \mapsto \|\log_p(\exp_q(\tau \cdot v))\|^2` is at least $`\|v\|^2`. -/
 theorem exists_isOpen_mem_le_iteratedDeriv_two_riemannianLog_sq (p₀ : M) :
     ∃ R > 0, ∃ W : Set M, IsOpen W ∧ p₀ ∈ W ∧
       (∀ p ∈ W, IsNormalDomain I M p (Metric.ball 0 R) ∧
@@ -365,8 +385,9 @@ theorem exists_isOpen_mem_le_iteratedDeriv_two_riemannianLog_sq (p₀ : M) :
 
 variable [IsRiemannianManifold I M]
 
-/-- Positivity of the second ray-derivative of `‖log_p ·‖²` on `W` makes `t ↦ ‖log_p (γ t)‖²`
-strictly convex along any nonconstant geodesic `γ` on `[a, b]` staying in `W`. -/
+/-- Positivity of the second ray-derivative of $`\|\log_p(\cdot)\|^2` on {lean}`W` makes
+$`t \mapsto \|\log_p(\gamma(t))\|^2` strictly convex along any nonconstant geodesic {lean}`γ` on
+$`[a, b]` staying in {lean}`W`. -/
 private theorem strictConvexOn_norm_riemannianLog_sq_comp_geodesic {W : Set M} {R : ℝ} {p : M}
     (hdom_p : IsNormalDomain I M p (Metric.ball 0 R))
     (hW_sub : W ⊆ riemannianExp I M p '' Metric.ball 0 R)
@@ -427,11 +448,12 @@ private theorem strictConvexOn_norm_riemannianLog_sq_comp_geodesic {W : Set M} {
           (fun u : ℝ ↦ f (riemannianExp I M (γ t₀) (u • curveVelocity I γ t₀))) 0 :=
         hderiv2 (γ t₀) (hγW (Ioo_subset_Icc_self ht₀)) (curveVelocity I γ t₀)
 
-/-- **Strict convexity of squared radial distance along short geodesics (Lee, Lemma 6.16).**
-Every point `p₀` has a radius `R > 0` and an open neighbourhood `W` such that at each `p ∈ W` the
-tangent ball `B(0, R)` is a normal domain and `W ⊆ Metric.eball p (ENNReal.ofReal R)`, and along
-any nonconstant geodesic `γ` on `[a, b]` staying in `W` the squared distance
-`t ↦ (edist p (γ t)).toReal ^ 2` is strictly convex on `[a, b]`. -/
+/-- *Strict convexity of squared radial distance along short geodesics (Lee, Lemma 6.16).* Every
+point {lean}`p₀` has a radius $`R > 0` and an open neighbourhood $`W` such that at each $`p \in W`
+the tangent ball $`B(0, R)` is a normal domain and $`W \subseteq \operatorname{eball}(p, R)`, and
+along any nonconstant geodesic $`\gamma` on $`[a, b]` staying in $`W` the squared distance
+$`t \mapsto \operatorname{toReal}(\operatorname{edist}(p, \gamma(t)))^2` is strictly convex on
+$`[a, b]`. -/
 theorem exists_isOpen_mem_strictConvexOn_toReal_edist_sq (p₀ : M) :
     ∃ R > 0, ∃ W : Set M, IsOpen W ∧ p₀ ∈ W ∧
       (∀ p ∈ W, IsNormalDomain I M p (Metric.ball 0 R) ∧
@@ -465,8 +487,9 @@ variable
   [IsContMDiffRiemannianBundle I ∞ E (fun x : M ↦ TangentSpace I x)]
   [IsRiemannianManifold I M]
 
-/-- Metric-space form of `exists_isOpen_mem_strictConvexOn_toReal_edist_sq`: near any point `p₀`,
-`t ↦ dist p (γ t) ^ 2` is strictly convex along nonconstant geodesics in `W`. -/
+/-- Metric-space form of {name}`exists_isOpen_mem_strictConvexOn_toReal_edist_sq`: near any point
+{lean}`p₀`, $`t \mapsto \operatorname{dist}(p, \gamma(t))^2` is strictly convex along nonconstant
+geodesics in $`W`. -/
 theorem exists_isOpen_mem_strictConvexOn_dist_sq (p₀ : M) :
     ∃ R > 0, ∃ W : Set M, IsOpen W ∧ p₀ ∈ W ∧
       (∀ p ∈ W, IsNormalDomain I M p (Metric.ball 0 R) ∧ W ⊆ Metric.ball p R) ∧
@@ -492,10 +515,11 @@ variable
   [IsContMDiffRiemannianBundle I 1 E (fun x : M ↦ TangentSpace I x)]
 
 variable (I) in
-/-- A subset `U` of a Riemannian manifold `M` is *strongly geodesically convex* if every pair of
-points `x, y ∈ U` is joined by a globally minimizing geodesic segment `γ` on `[0, 1]` whose image
-lies in `U`, and every minimizing geodesic segment in `M` from `x` to `y` agrees with `γ` on
-`[0, 1]` (without assuming the competitor stays in `U`). -/
+/-- A subset {lean}`U` of a Riemannian manifold {lean}`M` is _strongly geodesically convex_ if every
+pair of points $`x, y \in U` is joined by a globally minimizing geodesic segment $`\gamma` on
+$`[0, 1]` whose image lies in {lean}`U`, and every minimizing geodesic segment in {lean}`M` from
+$`x` to $`y` agrees with $`\gamma` on $`[0, 1]` (without assuming the competitor stays in
+{lean}`U`). -/
 def IsStronglyGeodesicallyConvex (U : Set M) : Prop :=
   ∀ ⦃x⦄, x ∈ U → ∀ ⦃y⦄, y ∈ U →
     ∃ γ : ℝ → M, IsGeodesicCurveOn I γ (Icc 0 1) ∧ γ 0 = x ∧ γ 1 = y ∧
@@ -551,8 +575,8 @@ theorem IsStronglyGeodesicallyConvex.iInter {ι : Sort*} [Nonempty ι] {U : ι �
   exact huniq₀ hγᵢ h0ᵢ h1ᵢ hlenᵢ.le ht ▸ hmapsᵢ ht
 
 /-- The intersection of two strongly geodesically convex sets is strongly geodesically convex:
-global uniqueness forces the minimizing geodesic in `U` and the minimizing geodesic in `V` between
-two points of `U ∩ V` to coincide. -/
+global uniqueness forces the minimizing geodesic in {lean}`U` and the minimizing geodesic in
+{lean}`V` between two points of $`U \cap V` to coincide. -/
 theorem IsStronglyGeodesicallyConvex.inter {U V : Set M}
     (hU : IsStronglyGeodesicallyConvex I U) (hV : IsStronglyGeodesicallyConvex I V) :
     IsStronglyGeodesicallyConvex I (U ∩ V) := by
@@ -588,9 +612,9 @@ variable
   [IsContMDiffRiemannianBundle I ∞ E (fun x : M ↦ TangentSpace I x)]
   [IsRiemannianManifold I M]
 
-/-- If `U` is strongly geodesically convex and contained in the normal ball `exp_q '' B(0, r)`
-around `q ∈ U`, then for every `x ∈ U` the radial geodesic segment
-`t ↦ exp_q (t • log_q x)` stays inside `U` for `t ∈ [0, 1]`. -/
+/-- If {lean}`U` is strongly geodesically convex and contained in the normal ball
+$`\exp_q '' B(0, r)` around $`q \in U`, then for every $`x \in U` the radial geodesic segment
+$`t \mapsto \exp_q(t \cdot \log_q x)` stays inside {lean}`U` for $`t \in [0, 1]`. -/
 theorem IsStronglyGeodesicallyConvex.mapsTo_riemannianExp_smul_riemannianLog {U : Set M}
     (hU : IsStronglyGeodesicallyConvex I U) {q : M} (hqU : q ∈ U) {r : ℝ}
     (hq : IsNormalDomain I M q (Metric.ball 0 r))
@@ -606,9 +630,10 @@ theorem IsStronglyGeodesicallyConvex.mapsTo_riemannianExp_smul_riemannianLog {U 
   exact hmaps.congr (huniq hgeo h0 h1 hlen.le).symm
 
 omit [I.Boundaryless] [IsRiemannianManifold I M] in
-/-- Convexity of `(edist p (γ t)).toReal ^ 2` along `[0, 1]` keeps a geodesic segment `γ` with
-endpoints in `eball p (ofReal ε)` inside `eball p (ofReal ε)` whenever all points of `γ` have
-finite distance from `p`. -/
+/-- Convexity of {lean}`fun t : ℝ ↦ (edist p (γ t)).toReal ^ 2` along $`[0, 1]` keeps a geodesic
+segment {lean}`γ` with endpoints in {lean}`eball p (ENNReal.ofReal ε)` inside
+{lean}`eball p (ENNReal.ofReal ε)` whenever all points of {lean}`γ` have finite distance from
+{lean}`p`. -/
 private theorem mapsTo_eball_of_strictConvexOn_edist_sq {W₁ : Set M} {p : M} {ε : ℝ} {γ : ℝ → M}
     (hε0 : 0 < ε)
     (hconv : ∀ {a b : ℝ} {γ : ℝ → M}, a < b → IsGeodesicCurveOn I γ (Icc a b) →
@@ -637,8 +662,9 @@ private theorem mapsTo_eball_of_strictConvexOn_edist_sq {W₁ : Set M} {p : M} {
     exact mem_eball'.2 ((ENNReal.lt_ofReal_iff_toReal_lt (hfin t ht)).2
       (lt_of_pow_lt_pow_left₀ 2 hε0.le ht_sq))
 
-/-- A radial exponential ray `t ↦ exp_x (t • v)` on `[0, 1]` starting at `x ∈ eball p (ofReal ε)`
-with `‖v‖ₑ < ofReal (2 * ε)` stays inside `eball p (ofReal (3 * ε))`. -/
+/-- A radial exponential ray $`t \mapsto \exp_x (t \cdot v)` on $`[0, 1]` starting at
+$`x \in \operatorname{eball}(p, \operatorname{ofReal}(\varepsilon))` with
+{lean}`‖v‖ₑ < ENNReal.ofReal (2 * ε)` stays inside {lean}`eball p (ENNReal.ofReal (3 * ε))`. -/
 private theorem mapsTo_riemannianExp_smul_eball_three_mul {p x : M} {ε : ℝ} (hε0 : 0 < ε)
     (hx : x ∈ Metric.eball p (ENNReal.ofReal ε)) {v : TangentSpace I x}
     (hv : ‖v‖ₑ < ENNReal.ofReal (2 * ε)) :
@@ -656,9 +682,10 @@ private theorem mapsTo_riemannianExp_smul_eball_three_mul {p x : M} {ε : ℝ} (
     _ < ENNReal.ofReal ε + ENNReal.ofReal (2 * ε) := ENNReal.add_lt_add (mem_eball'.1 hx) hed_xt
     _ = ENNReal.ofReal (3 * ε) := by rw [← ENNReal.ofReal_add hε0.le (by positivity)]; ring_nf
 
-/-- Core ball-convexity step of Lee Theorem 6.17: if `W₁` satisfies strict convexity of squared
-distance with normal radius `R`, and `eball p (ofReal (3 * ε)) ⊆ W₁` with `0 < ε` and `2 * ε ≤ R`,
-then `eball p (ofReal ε)` is strongly geodesically convex. -/
+/-- Core ball-convexity step of Lee Theorem 6.17: if {lean}`W₁` satisfies strict convexity of
+squared distance with normal radius {lean}`R`, and {lean}`eball p (ENNReal.ofReal (3 * ε)) ⊆ W₁`
+with $`0 < \varepsilon` and $`2 \cdot \varepsilon \le R`, then {lean}`eball p (ENNReal.ofReal ε)` is
+strongly geodesically convex. -/
 private theorem isStronglyGeodesicallyConvex_eball_of_strictConvex {W₁ : Set M} {R : ℝ} {p : M}
     {ε : ℝ} (hε0 : 0 < ε) (h2εR : 2 * ε ≤ R)
     (h3ε_W₁ : Metric.eball p (ENNReal.ofReal (3 * ε)) ⊆ W₁)
@@ -712,8 +739,9 @@ private theorem isStronglyGeodesicallyConvex_eball_of_strictConvex {W₁ : Set M
   exact hdom_x.eqOn_riemannianExp_smul_of_geodesic_pathELength_le hv_ball hγ' hγ'_in_R h0'
     (h1'.trans (riemannianExp_riemannianLog hy_exp).symm) (hlen'.trans_eq hγ_len.symm)
 
-/-- If every point `q ∈ eball p (ofReal ε)` has normal domain `B(0, 2 * r)` with `0 < r` and
-`ε ≤ r`, then `eball p (ofReal ε)` is uniformly normal with uniform radius `2 * r`. -/
+/-- If every point $`q \in \operatorname{eball}(p, \operatorname{ofReal}(\varepsilon))` has normal
+domain $`B(0, 2 \cdot r)` with $`0 < r` and $`\varepsilon \le r`, then
+{lean}`eball p (ENNReal.ofReal ε)` is uniformly normal with uniform radius $`2 \cdot r`. -/
 private theorem isUniformlyNormal_eball_of_forall_isNormalDomain {p : M} {r ε : ℝ} (hr : 0 < r)
     (hε : ε ≤ r)
     (hdom : ∀ q ∈ Metric.eball p (ENNReal.ofReal ε), IsNormalDomain I M q (Metric.ball 0 (2 * r))) :
@@ -724,11 +752,11 @@ private theorem isUniformlyNormal_eball_of_forall_isNormalDomain {p : M} {r ε :
   rw [mem_eball', ENNReal.ofReal_mul zero_le_two, ENNReal.ofReal_ofNat]
   exact (edist_lt_two_mul_of_mem_eball hq hy).trans_le (by gcongr)
 
-/-- **Locally uniform strong geodesic convexity of Riemannian balls (Lee, Theorem 6.17).**
-Every point `p₀` has a radius `r > 0` and an open neighbourhood `W` such that for each `p ∈ W`,
-the tangent ball `B(0, 2 * r)` is a normal domain at `p`, and for every `ε ∈ (0, r]` the open
-ball `Metric.eball p (ENNReal.ofReal ε)` is both strongly geodesically convex and uniformly
-normal. -/
+/-- *Locally uniform strong geodesic convexity of Riemannian balls (Lee, Theorem 6.17).* Every point
+{lean}`p₀` has a radius $`r > 0` and an open neighbourhood $`W` such that for each $`p \in W`, the
+tangent ball $`B(0, 2 \cdot r)` is a normal domain at $`p`, and for every $`\varepsilon \in (0, r]`
+the open ball $`\operatorname{eball}(p, \varepsilon)` is both strongly geodesically convex and
+uniformly normal. -/
 theorem exists_isOpen_mem_isStronglyGeodesicallyConvex_eball (p₀ : M) :
     ∃ r > 0, ∃ W : Set M, IsOpen W ∧ p₀ ∈ W ∧
       (∀ p ∈ W, IsNormalDomain I M p (Metric.ball 0 (2 * r))) ∧
@@ -771,9 +799,10 @@ theorem exists_isOpen_mem_isStronglyGeodesicallyConvex_eball (p₀ : M) :
     isUniformlyNormal_eball_of_forall_isNormalDomain hr hε.2 fun q hq ↦ hdom_4r q (h3ε_sub ?_)⟩
   exact Metric.eball_subset_eball (ENNReal.ofReal_le_ofReal (by linarith [hε.1])) hq
 
-/-- Pointwise strong-convexity radius: every point `p` admits `r > 0` such that `B(0, 2 * r)` is a
-normal domain at `p` and every open ball `Metric.eball p (ENNReal.ofReal ε)` of radius
-`0 < ε ≤ r` is strongly geodesically convex and uniformly normal. -/
+/-- Pointwise strong-convexity radius: every point {lean}`p` admits $`r > 0` such that
+$`B(0, 2 \cdot r)` is a normal domain at {lean}`p` and every open ball
+$`\operatorname{eball}(p, \varepsilon)` of radius $`0 < \varepsilon \le r` is strongly geodesically
+convex and uniformly normal. -/
 theorem exists_pos_isStronglyGeodesicallyConvex_eball (p : M) :
     ∃ r > 0, IsNormalDomain I M p (Metric.ball 0 (2 * r)) ∧
       ∀ ε ∈ Ioc 0 r,
@@ -783,12 +812,13 @@ theorem exists_pos_isStronglyGeodesicallyConvex_eball (p : M) :
     exists_isOpen_mem_isStronglyGeodesicallyConvex_eball (I := I) p
   exact ⟨r, hr, hdom p hpW, hconv p hpW⟩
 
-/-- **Uniform normal and strong-convexity radii over a compact set.** For any compact subset `K`
-of a Riemannian manifold `M`, there exist a positive normal radius `r_norm` and a positive
-strong-convexity radius `r_conv` with `2 * r_conv ≤ r_norm` such that at every `p ∈ K`, the
-tangent ball `B(0, r_norm)` (and hence `B(0, r_conv)`) is a normal domain and every ball
-`Metric.eball p (ENNReal.ofReal ε)` for `0 < ε ≤ r_conv` is strongly geodesically convex and
-uniformly normal. -/
+/-- *Uniform normal and strong-convexity radii over a compact set.* For any compact subset {lean}`K`
+of a Riemannian manifold {lean}`M`, there exist a positive normal radius $`r_{\mathrm{norm}}` and a
+positive strong-convexity radius $`r_{\mathrm{conv}}` with
+$`2 \cdot r_{\mathrm{conv}} \le r_{\mathrm{norm}}` such that at every $`p \in K`, the tangent ball
+$`B(0, r_{\mathrm{norm}})` (and hence $`B(0, r_{\mathrm{conv}})`) is a normal domain and every ball
+$`\operatorname{eball}(p, \varepsilon)` for $`0 < \varepsilon \le r_{\mathrm{conv}}` is strongly
+geodesically convex and uniformly normal. -/
 theorem _root_.IsCompact.exists_pos_isNormalDomain_and_isStronglyGeodesicallyConvex_eball
     {K : Set M} (hK : IsCompact K) :
     ∃ r_norm > 0, ∃ r_conv > 0, 2 * r_conv ≤ r_norm ∧
@@ -822,7 +852,7 @@ variable
   [IsContMDiffRiemannianBundle I ∞ E (fun x : M ↦ TangentSpace I x)]
   [IsRiemannianManifold I M]
 
-/-- Metric-space form of `exists_isOpen_mem_isStronglyGeodesicallyConvex_eball` (Lee,
+/-- Metric-space form of {name}`exists_isOpen_mem_isStronglyGeodesicallyConvex_eball` (Lee,
 Theorem 6.17). -/
 theorem exists_isOpen_mem_isStronglyGeodesicallyConvex_ball (p₀ : M) :
     ∃ r > 0, ∃ W : Set M, IsOpen W ∧ p₀ ∈ W ∧
@@ -835,8 +865,8 @@ theorem exists_isOpen_mem_isStronglyGeodesicallyConvex_ball (p₀ : M) :
   refine ⟨r, hr, W, hWo, hpW, hdom, fun p hp ε hε ↦ ?_⟩
   simpa only [Metric.eball_ofReal] using hconv p hp ε hε
 
-/-- Metric-space form of `exists_pos_isStronglyGeodesicallyConvex_eball`: small metric balls
-`Metric.ball p ε` are strongly geodesically convex and uniformly normal. -/
+/-- Metric-space form of {name}`exists_pos_isStronglyGeodesicallyConvex_eball`: small metric balls
+$`\operatorname{ball}(p, \varepsilon)` are strongly geodesically convex and uniformly normal. -/
 theorem exists_pos_isStronglyGeodesicallyConvex_ball (p : M) :
     ∃ r > 0, IsNormalDomain I M p (Metric.ball 0 (2 * r)) ∧
       ∀ ε ∈ Ioc 0 r,
@@ -847,7 +877,7 @@ theorem exists_pos_isStronglyGeodesicallyConvex_ball (p : M) :
   simpa only [Metric.eball_ofReal] using hconv ε hε
 
 /-- Metric-space form of
-`IsCompact.exists_pos_isNormalDomain_and_isStronglyGeodesicallyConvex_eball`. -/
+{name}`IsCompact.exists_pos_isNormalDomain_and_isStronglyGeodesicallyConvex_eball`. -/
 theorem _root_.IsCompact.exists_pos_isNormalDomain_and_isStronglyGeodesicallyConvex_ball
     {K : Set M} (hK : IsCompact K) :
     ∃ r_norm > 0, ∃ r_conv > 0, 2 * r_conv ≤ r_norm ∧
@@ -873,8 +903,9 @@ variable
   [IsContMDiffRiemannianBundle I ∞ E (fun x : M ↦ TangentSpace I x)]
   [IsRiemannianManifold I M]
 
-/-- When `W` is strongly geodesically convex and contained in the normal ball `exp_q '' B(0, r)`
-around `q ∈ W`, the raw radial geodesic homotopy maps `[0, 1] ×ˢ W` into `W`. -/
+/-- When {lean}`W` is strongly geodesically convex and contained in the normal ball
+$`\exp_q '' B(0, r)` around $`q \in W`, the raw radial geodesic homotopy maps
+{forward_lean}`[0, 1] ×ˢ W` into {lean}`W`. -/
 theorem IsStronglyGeodesicallyConvex.mapsTo_radialGeodesicHomotopy {W : Set M}
     (hW : IsStronglyGeodesicallyConvex I W) {q : M} (hqW : q ∈ W) {r : ℝ}
     (hq : IsNormalDomain I M q (Metric.ball 0 r))
@@ -885,9 +916,9 @@ theorem IsStronglyGeodesicallyConvex.mapsTo_radialGeodesicHomotopy {W : Set M}
   exact hW.mapsTo_riemannianExp_smul_riemannianLog hqW hq hsub hx hs
 
 variable (I) in
-/-- Smooth geodesic contraction `ℝ × W → W` of a strongly geodesically convex open submanifold
-`W : Opens M` to a center `q ∈ W`, obtained by reparametrizing the radial geodesic homotopy with
-`Real.smoothTransition`. -/
+/-- Smooth geodesic contraction $`\mathbb{R} \times W \to W` of a strongly geodesically convex open
+submanifold {lean}`W : Opens M` to a center $`q \in W`, obtained by reparametrizing the radial
+geodesic homotopy with {name}`Real.smoothTransition`. -/
 def geodesicOpenContract (W : Opens M) (hW : IsStronglyGeodesicallyConvex I (W : Set M))
     {q : M} (hqW : q ∈ W) {r : ℝ} (hq : IsNormalDomain I M q (Metric.ball 0 r))
     (hsub : (W : Set M) ⊆ riemannianExp I M q '' Metric.ball 0 r) (p : ℝ × ↥W) : ↥W :=
@@ -902,7 +933,8 @@ theorem coe_geodesicOpenContract (W : Opens M) (hW : IsStronglyGeodesicallyConve
       radialGeodesicHomotopy I M q (Metric.ball 0 r) (Real.smoothTransition p.1, p.2.val) :=
   (rfl)
 
-/-- The smooth-transition-reparametrized radial geodesic contraction `ℝ × W → W` is `C^∞`. -/
+/-- The smooth-transition-reparametrized radial geodesic contraction $`\mathbb{R} \times W \to W` is
+$`C^{\infty}`. -/
 theorem contMDiff_geodesicOpenContract (W : Opens M)
     (hW : IsStronglyGeodesicallyConvex I (W : Set M)) {q : M} (hqW : q ∈ W) {r : ℝ}
     (hq : IsNormalDomain I M q (Metric.ball 0 r))

@@ -11,6 +11,9 @@ import TauCeti.Geometry.Manifold.Riemannian.Distance
 import TauCeti.Geometry.Manifold.Riemannian.Geodesic.Minimizing
 import TauCeti.Geometry.Manifold.Riemannian.Geodesic.Completeness
 import TauCeti.Geometry.Manifold.Riemannian.LieGroup.LeftInvariant
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Surjectivity of the exponential for an invariant metric
@@ -25,15 +28,16 @@ these results apply whenever the invariant metric is available.
 
 ## Main results
 
-* `TauCeti.Manifold.mulInvariantExp_surjective_of_invariantMetric`: the tangent-space version.
-* `TauCeti.Manifold.lieExp_surjective_of_invariantMetric`: the derivation-based version.
+* {forward}`TauCeti.Manifold.mulInvariantExp_surjective_of_invariantMetric`: the tangent-space
+  version.
+* {forward}`TauCeti.Manifold.lieExp_surjective_of_invariantMetric`: the derivation-based version.
 
 ## References
 
-* A. Kirillov Jr., *An Introduction to Lie Groups and Lie Algebras*, Cambridge Studies in
+* A. Kirillov Jr., _An Introduction to Lie Groups and Lie Algebras_, Cambridge Studies in
   Advanced Mathematics 113 (2008), Remark 3.8, for the compact-group application.
 * The minimizing-geodesic argument is reused from
-  `TauCeti.Geometry.Manifold.Riemannian.Geodesic.Minimizing`.
+  {module}`TauCeti.Geometry.Manifold.Riemannian.Geodesic.Minimizing`.
 -/
 
 public section

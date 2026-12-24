@@ -8,6 +8,8 @@ module
 public import TauCeti.Geometry.Manifold.Riemannian.Laplacian
 public import TauCeti.Geometry.Manifold.Riemannian.Geodesic.Exponential
 
+set_option doc.verso true
+
 /-!
 # Scalar Hessians along curves
 
@@ -47,7 +49,7 @@ private theorem eventually_deriv_comp_curve_eq_inner_mgradient
     (hasMFDerivAt_curveVelocity (hγr.mdifferentiableAt two_ne_zero))).deriv,
     inner_mgradient]
 
-/-- The scalar second derivative along a `C²` curve is its Hessian on the velocity plus its
+/-- The scalar second derivative along a $`C^2` curve is its Hessian on the velocity plus its
 differential on the acceleration. -/
 theorem hasDerivAt_deriv_comp_curve
     (hf : ContMDiffAt I 𝓘(ℝ) 2 f (γ t)) (hγ : ContMDiffAt 𝓘(ℝ) I 2 γ t) :
@@ -128,8 +130,8 @@ theorem hasDerivAt_deriv_comp_riemannianExp (hf : ContMDiffAt I 𝓘(ℝ) 2 f x)
   rw [ha, map_zero, add_zero, hz, hv] at h
   simpa only [c, Function.comp_def] using h
 
-/-- The second derivative of `s ↦ f (riemannianExp I M x (s • v))` at `s = 0` equals
-the diagonal Hessian of `f` at the base point `x`. -/
+/-- The second derivative of {lean}`fun s : ℝ ↦ f (riemannianExp I M x (s • v))` at $`s = 0` equals
+the diagonal Hessian of {lean}`f` at the base point {lean}`x`. -/
 theorem deriv_deriv_comp_riemannianExp (hf : ContMDiffAt I 𝓘(ℝ) 2 f x)
     (v : TangentSpace I x) :
     deriv (deriv (fun s : ℝ ↦ f (riemannianExp I M x (s • v)))) 0 =

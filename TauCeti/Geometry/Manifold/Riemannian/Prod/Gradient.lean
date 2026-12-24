@@ -10,21 +10,24 @@ import TauCeti.Geometry.Manifold.Riemannian.Gradient.NormedSpace
 public import TauCeti.Geometry.Manifold.Riemannian.WarpedProd.Gradient
 import TauCeti.Geometry.Manifold.ContMDiff.MFDeriv
 public import TauCeti.Geometry.Manifold.VectorField.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gradients on product manifolds
 
 The squared gradient norm of the manifold slice of a C¹ function on
-`ℝ × M` varies continuously in both the real parameter and the point.
-For the product metric, the gradient of a sum `f(x) + g(y)` of functions
+$`\mathbb{R} \times M` varies continuously in both the real parameter and the point.
+For the product metric, the gradient of a sum $`f(x) + g(y)` of functions
 of the two factors is the product of their gradients.
 
 ## Main results
 
-* `TauCeti.Manifold.continuous_norm_sq_mgradient_slice`: the squared gradient norm of the slices
-  of a C¹ function on `ℝ × M` is jointly continuous.
-* `TauCeti.Manifold.mgradient_comp_fst_add_comp_snd`: for the product metric,
-  `grad (f(x) + g(y)) = (grad f (x), grad g (y))`.
+* {forward}`TauCeti.Manifold.continuous_norm_sq_mgradient_slice`: the squared gradient norm of the
+  slices of a C¹ function on $`\mathbb{R} \times M` is jointly continuous.
+* {forward}`TauCeti.Manifold.mgradient_comp_fst_add_comp_snd`: for the product metric,
+  $`\operatorname{grad}(f(x) + g(y)) = (\operatorname{grad}(f, x), \operatorname{grad}(g, y))`.
 -/
 
 public noncomputable section
@@ -42,7 +45,7 @@ variable
   [ChartedSpace H M] [IsManifold I 1 M]
 
 /-- The squared norm of the gradient of a slice of a C¹ function on
-`ℝ × M` is jointly continuous in the parameter and the point. -/
+$`\mathbb{R} \times M` is jointly continuous in the parameter and the point. -/
 theorem continuous_norm_sq_mgradient_slice
     [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
     [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)]
@@ -81,8 +84,9 @@ variable
   [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
   [RiemannianBundle (fun y : N ↦ TangentSpace J y)]
 
-/-- **The gradient of a sum of functions of the two factors** for the product metric is the
-product of their gradients: `grad (f(x) + g(y)) = (grad f (x), grad g (y))`. -/
+/-- *The gradient of a sum of functions of the two factors* for the product metric is the product of
+their gradients:
+$`\operatorname{grad}(f(x) + g(y)) = (\operatorname{grad}(f, x), \operatorname{grad}(g, y))`. -/
 theorem mgradient_comp_fst_add_comp_snd {f : M → ℝ} {g : N → ℝ}
     (hf : MDifferentiable I 𝓘(ℝ) f) (hg : MDifferentiable J 𝓘(ℝ) g) :
     mgradient (I.prod J) (f ∘ Prod.fst + g ∘ Prod.snd) =

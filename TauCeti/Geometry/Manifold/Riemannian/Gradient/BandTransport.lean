@@ -10,6 +10,8 @@ public import TauCeti.Geometry.Manifold.Riemannian.Gradient.ScalarLift
 public import TauCeti.Geometry.Manifold.Riemannian.PathELength
 import TauCeti.Geometry.Manifold.MFDeriv.Slice
 
+set_option doc.verso true
+
 /-!
 # Quantitative transport across a compact band of regular levels
 
@@ -21,9 +23,9 @@ parameter interval whose image there lies in the top level of the band.
 
 ## References
 
-* B. Kleiner and J. Lott, *Notes on Perelman's papers*, Geometry & Topology 12 (2008), §46.
-* <https://github.com/frenzymath/lean-eval-submissions>
-* <https://github.com/frenzymath/PoincareConjecture>
+* B. Kleiner and J. Lott, _Notes on Perelman's papers_, Geometry & Topology 12 (2008), §46.
+* {url}`https://github.com/frenzymath/lean-eval-submissions`
+* {url}`https://github.com/frenzymath/PoincareConjecture`
 -/
 
 public noncomputable section
@@ -41,7 +43,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 variable [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
   [IsContMDiffRiemannianBundle I ∞ E (fun x : M ↦ TangentSpace I x)]
 
-/-- A compact set where the gradient is nonzero has a neighbourhood on which the lift of `-1`
+/-- A compact set where the gradient is nonzero has a neighbourhood on which the lift of $`-1`
 agrees with a smooth complete field. -/
 private theorem exists_complete_eq_gradientLift_neg_one {f : M → ℝ}
     (hf : ContMDiff I 𝓘(ℝ) ∞ f) {K : Set M} (hK : IsCompact K)
@@ -110,8 +112,8 @@ private theorem mapsTo_level_of_band_descent {N : Type*} {f : N → ℝ} {U : Se
 /-- A smooth flow moves points within a compact regular band at unit descent speed whenever
 the shifted level stays in the band. It identifies the top level with the bottom level.
 Its differential on level tangents enlarges norms by at most
-`exp ((C / l²) * (b - a))` when the gradient norm is at least `l > 0` and the Hessian is at
-least `-C` times the metric on level tangents. -/
+$`\exp ((C / l^2) \cdot (b - a))` when the gradient norm is at least $`l > 0` and the Hessian is at
+least $`-C` times the metric on level tangents. -/
 theorem exists_flow_bijOn_level_norm_mfderiv_le_exp {f : M → ℝ}
     (hf : ContMDiff I 𝓘(ℝ) ∞ f) {U : Set M} (hU : IsOpen U) {l C a b : ℝ}
     (hl : 0 < l) (hC : 0 ≤ C) (hab : a ≤ b)
@@ -170,11 +172,11 @@ theorem exists_flow_bijOn_level_norm_mfderiv_le_exp {f : M → ℝ}
     (hX.mdifferentiableAt (by simp)) (hWX _ (hKW hk)).2 (hnear.mono fun y hy ↦ (hWX y hy).1)
     hl hC (hgrad _ hk) u hu (hhess _ hk u hu)
 
-/-- Across a compact band of regular levels from `a` to `b`, suppose the gradient norm is
-at least `l > 0` and the Hessian is at least `-C` times the metric on level tangents.
-There is a smooth bijection from the top level to the bottom level which increases the
-length of curves differentiable on `Ioo s t` and mapping `Ioo s t` into `U ∩ f ⁻¹' {b}`
-by at most the factor `exp ((C / l²) * (b - a))`. -/
+/-- Across a compact band of regular levels from {lean}`a` to {lean}`b`, suppose the gradient norm
+is at least $`l > 0` and the Hessian is at least $`-C` times the metric on level tangents. There is
+a smooth bijection from the top level to the bottom level which increases the length of curves
+differentiable on {name}`Set.Ioo` $`s` $`t` and mapping {name}`Set.Ioo` $`s` $`t` into
+{lean}`U ∩ f ⁻¹' {b}` by at most the factor $`\exp ((C / l^2) \cdot (b - a))`. -/
 theorem exists_bijOn_level_pathELength_le_exp_mul {f : M → ℝ}
     (hf : ContMDiff I 𝓘(ℝ) ∞ f) {U : Set M} (hU : IsOpen U) {l C a b : ℝ}
     (hl : 0 < l) (hC : 0 ≤ C) (hab : a ≤ b)

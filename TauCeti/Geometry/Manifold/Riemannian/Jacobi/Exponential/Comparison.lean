@@ -17,51 +17,62 @@ import TauCeti.Geometry.Manifold.Riemannian.Geodesic.Gauss.Basic
 import TauCeti.Geometry.Manifold.Riemannian.Geodesic.Gauss.NormDet
 import TauCeti.Geometry.Manifold.Riemannian.Jacobi.Comparison
 import TauCeti.Geometry.Manifold.Riemannian.Jacobi.Exponential.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Rauch and Jacobian comparison for the Riemannian exponential map
 
-Let `v ∈ T_p M` lie in the natural domain of the Riemannian exponential map `exp_p`. Along the
-radial geodesic `γ(t) = exp_p (t • v)`, the field `t ↦ d(exp_p)_{t • v} (t • w)` is the Jacobi
-field with initial value `0` and initial covariant derivative `w`. When `w` is perpendicular to
-`v`, Rauch comparison along `γ` bounds `‖d(exp_p)_v w‖` from below by
-`curvatureSine (κ * ‖v‖ ^ 2) 1 * ‖w‖` whenever every radial plane along `γ` has sectional curvature
-at most `κ` and `‖v‖ < π / √κ` (when `κ > 0`).
+Let $`v \in T_p M` lie in the natural domain of the Riemannian exponential map $`\exp_p`. Along the
+radial geodesic $`\gamma(t) = \exp_p (t \cdot v)`, the field
+$`t \mapsto d(\exp_p)_{t \cdot v} (t \cdot w)` is the Jacobi field with initial value $`0` and
+initial covariant derivative $`w`. When $`w` is perpendicular to $`v`, Rauch comparison along
+$`\gamma` bounds $`\|d(\exp_p)_v w\|` from below by
+$`\operatorname{curvatureSine}(\kappa \|v\|^2, 1) \cdot \|w\|` whenever every radial plane along
+$`\gamma` has sectional curvature at most $`\kappa` and $`\|v\| < \pi / \sqrt{\kappa}` (when
+$`\kappa > 0`).
 
-Combining this angular bound with Gauss's lemma yields two geometric consequences on `expDomain`
-without any completeness or global curvature hypothesis:
+Combining this angular bound with Gauss's lemma yields two geometric consequences on
+{name}`TauCeti.Manifold.expDomain` without any completeness or global curvature hypothesis:
 
-1. **Nonsingularity before the model conjugate radius:** `d(exp_p)_v` is injective, so `exp_p` is a
-   smooth local diffeomorphism at `v`. When `exp_p` is injective on an open tangent ball
-   `ball 0 r ⊆ expDomain` with `r ≤ π / √κ` (for `κ > 0`), that ball is a normal domain.
-2. **Exponential Jacobian comparison:** splitting `T_p M` into `ℝ ∙ v` and `(ℝ ∙ v)ᗮ`, Gauss's
-   lemma makes `d(exp_p)_v` preserve radial length and radial-angular orthogonality, so the
-   geometric Jacobian `normDet` of `d(exp_p)_v` is bounded below by
-   `curvatureSine (κ * ‖v‖ ^ 2) 1 ^ (finrank ℝ E - 1)` (equivalently
-   `(curvatureSine κ ‖v‖ / ‖v‖) ^ (finrank ℝ E - 1)` when `v ≠ 0`).
+1. *Nonsingularity before the model conjugate radius:* $`d(\exp_p)_v` is injective, so $`\exp_p` is
+   a smooth local diffeomorphism at $`v`. When $`\exp_p` is injective on an open tangent ball
+   $`\operatorname{ball}(0, r) \subseteq \operatorname{expDomain}` with $`r \le \pi / \sqrt{\kappa}`
+   (for $`\kappa > 0`), that ball is a normal domain.
+2. *Exponential Jacobian comparison:* splitting $`T_p M` into $`\mathbb{R} \cdot v` and
+   $`(\mathbb{R} \cdot v)^\perp`, Gauss's lemma makes $`d(\exp_p)_v` preserve radial length and
+   radial-angular orthogonality, so the geometric Jacobian {name}`LinearMap.normDet` of
+   $`d(\exp_p)_v` is bounded below by
+   $`\operatorname{curvatureSine}(\kappa \|v\|^2, 1)^{\operatorname{finrank}_{\mathbb{R}} E - 1}`
+   (equivalently
+   $`(\operatorname{curvatureSine}(\kappa, \|v\|) / \|v\|)^{\operatorname{finrank}_{\mathbb{R}} E - 1}`
+   when $`v \ne 0`).
 
 ## Main results
 
-* `TauCeti.Manifold.curvatureSine_mul_norm_le_norm_mfderiv_riemannianExp`,
-  `TauCeti.Manifold.curvatureSine_div_norm_mul_norm_le_norm_mfderiv_riemannianExp`: angular Rauch
-  lower bounds on `‖d(exp_p)_v w‖` for `⟪w, v⟫ = 0`.
-* `TauCeti.Manifold.injective_mfderiv_riemannianExp_of_sectionalCurvature_le`,
-  `TauCeti.Manifold.isLocalDiffeomorphAt_riemannianExp_of_sectionalCurvature_le`: nonsingularity and
-  local invertibility of `exp_p` under a radial upper sectional curvature bound.
-* `TauCeti.Manifold.isLocalDiffeomorphOn_riemannianExp_of_sectionalCurvature_nonpos`: for
-  nonpositive sectional curvature, `exp_p` is a local diffeomorphism on its whole natural domain
+* {forward}`TauCeti.Manifold.curvatureSine_mul_norm_le_norm_mfderiv_riemannianExp`,
+  {forward}`TauCeti.Manifold.curvatureSine_div_norm_mul_norm_le_norm_mfderiv_riemannianExp`: angular
+  Rauch lower bounds on $`\|d(\exp_p)_v w\|` for $`\langle w, v \rangle = 0`.
+* {forward}`TauCeti.Manifold.injective_mfderiv_riemannianExp_of_sectionalCurvature_le`,
+  {forward}`TauCeti.Manifold.isLocalDiffeomorphAt_riemannianExp_of_sectionalCurvature_le`:
+  nonsingularity and local invertibility of $`\exp_p` under a radial upper sectional curvature
+  bound.
+* {forward}`TauCeti.Manifold.isLocalDiffeomorphOn_riemannianExp_of_sectionalCurvature_nonpos`: for
+  nonpositive sectional curvature, $`\exp_p` is a local diffeomorphism on its whole natural domain
   (the nonsingularity step in the Cartan–Hadamard theorem).
-* `TauCeti.Manifold.isNormalDomain_ball_of_sectionalCurvature_le`: an injective tangent ball of
-  radius `r ≤ π / √κ` (when `κ > 0`) under radial sectional curvature `≤ κ` is a normal domain.
-* `TauCeti.Manifold.curvatureSine_pow_le_normDet_mfderiv_riemannianExp`,
-  `TauCeti.Manifold.curvatureSine_div_norm_pow_le_normDet_mfderiv_riemannianExp`: lower bounds on
-  the Jacobian `normDet` of `d(exp_p)_v`.
+* {forward}`TauCeti.Manifold.isNormalDomain_ball_of_sectionalCurvature_le`: an injective tangent
+  ball of radius $`r \le \pi / \sqrt{\kappa}` (when $`\kappa > 0`) under radial sectional curvature
+  $`\le \kappa` is a normal domain.
+* {forward}`TauCeti.Manifold.curvatureSine_pow_le_normDet_mfderiv_riemannianExp`,
+  {forward}`TauCeti.Manifold.curvatureSine_div_norm_pow_le_normDet_mfderiv_riemannianExp`: lower
+  bounds on the Jacobian {name}`LinearMap.normDet` of $`d(\exp_p)_v`.
 
 ## References
 
-* K.-K. Kwong, *Quantitative comparison theorems in Riemannian and Kähler geometry*, Theorem 10(2).
-* J.-H. Eschenburg, *Comparison Theorems in Riemannian Geometry*, §3.
-* J. M. Lee, *Introduction to Riemannian Manifolds*, 2nd ed., Springer GTM 176 (2018),
+* K.-K. Kwong, _Quantitative comparison theorems in Riemannian and Kähler geometry_, Theorem 10(2).
+* J.-H. Eschenburg, _Comparison Theorems in Riemannian Geometry_, §3.
+* J. M. Lee, _Introduction to Riemannian Manifolds_, 2nd ed., Springer GTM 176 (2018),
   Chapters 10–11.
 -/
 
@@ -87,8 +98,9 @@ variable
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [T2Space M] [IsManifold I ∞ M]
   [IsContMDiffRiemannianBundle I ∞ E (fun x : M ↦ TangentSpace I x)] in
-/-- Translate the radius bound `0 < κ → ‖v‖ < π / √κ` into the rescaled parameter bound
-`0 < κ * ‖v‖ ^ 2 → 1 < π / √(κ * ‖v‖ ^ 2)` on `[0, 1]`. -/
+/-- Translate the radius bound $`0 < \kappa \to \|v\| < \pi / \sqrt{\kappa}` into the rescaled
+parameter bound $`0 < \kappa \cdot \|v\|^2 \to 1 < \pi / \sqrt{\kappa \cdot \|v\|^2}` on $`[0, 1]`.
+-/
 private theorem one_lt_pi_div_sqrt_mul_norm_sq (hbound : 0 < κ → ‖v‖ < π / √κ)
     (hpos : 0 < κ * ‖v‖ ^ 2) :
     (1 : ℝ) < π / √(κ * ‖v‖ ^ 2) := by
@@ -103,10 +115,11 @@ private theorem one_lt_pi_div_sqrt_mul_norm_sq (hbound : 0 < κ → ‖v‖ < π
     one_lt_div (mul_pos (Real.sqrt_pos.2 hκ) hv), mul_comm]
   exact (lt_div_iff₀ (Real.sqrt_pos.2 hκ)).mp (hbound hκ)
 
-/-- **Angular Rauch lower bound for `d(exp_p)_v`**, at arbitrary initial velocity `v ∈ expDomain`
-(including `v = 0`). If every plane containing the radial velocity along `(0, 1)` has sectional
-curvature at most `κ`, `‖v‖ < π / √κ` when `κ > 0`, and `⟪w, v⟫ = 0`, then
-`curvatureSine (κ * ‖v‖ ^ 2) 1 * ‖w‖ ≤ ‖d(exp_p)_v w‖`. -/
+/-- *Angular Rauch lower bound for $`d(\exp_p)_v`*, at arbitrary initial velocity
+{lean}`v ∈ expDomain I M p` (including $`v = 0`). If every plane containing the radial velocity
+along $`(0, 1)` has sectional curvature at most {lean}`κ`, $`\|v\| < \pi / \sqrt{\kappa}` when
+$`\kappa > 0`, and $`\langle w, v \rangle = 0`, then
+$`\operatorname{curvatureSine}(\kappa \|v\|^2, 1) \cdot \|w\| \le \|d(\exp_p)_v w\|`. -/
 theorem curvatureSine_mul_norm_le_norm_mfderiv_riemannianExp
     (hv : v ∈ expDomain I M p)
     (hK : ∀ t ∈ Ioo (0 : ℝ) 1, ∀ u : TangentSpace I (riemannianExp I M p (t • v)),
@@ -158,8 +171,9 @@ theorem curvatureSine_mul_norm_le_norm_mfderiv_riemannianExp
     riemannianExp_zero, one_smul, one_smul] at hrauch
   exact hrauch
 
-/-- **Angular Rauch lower bound for `d(exp_p)_v`**, quotient form for `v ≠ 0`:
-`(curvatureSine κ ‖v‖ / ‖v‖) * ‖w‖ ≤ ‖d(exp_p)_v w‖` for `⟪w, v⟫ = 0`. -/
+/-- *Angular Rauch lower bound for $`d(\exp_p)_v`*, quotient form for $`v \ne 0`:
+$`(\operatorname{curvatureSine}(\kappa, \|v\|) / \|v\|) \cdot \|w\| \le \|d(\exp_p)_v w\|` for
+$`\langle w, v \rangle = 0`. -/
 theorem curvatureSine_div_norm_mul_norm_le_norm_mfderiv_riemannianExp
     (hv : v ∈ expDomain I M p) (hv0 : v ≠ 0)
     (hK : ∀ t ∈ Ioo (0 : ℝ) 1, ∀ u : TangentSpace I (riemannianExp I M p (t • v)),
@@ -177,9 +191,9 @@ theorem curvatureSine_div_norm_mul_norm_le_norm_mfderiv_riemannianExp
 
 /-! ### Nonsingularity, local diffeomorphism, and normal-ball criterion -/
 
-/-- **Nonsingularity of `exp_p` before the model conjugate radius.** Under radial sectional
-curvature at most `κ` along `(0, 1)` and `‖v‖ < π / √κ` (when `κ > 0`), the differential
-`d(exp_p)_v` is injective. -/
+/-- *Nonsingularity of $`\exp_p` before the model conjugate radius.* Under radial sectional
+curvature at most {lean}`κ` along $`(0, 1)` and $`\|v\| < \pi / \sqrt{\kappa}` (when $`\kappa > 0`),
+the differential $`d(\exp_p)_v` is injective. -/
 theorem injective_mfderiv_riemannianExp_of_sectionalCurvature_le
     (hv : v ∈ expDomain I M p)
     (hK : ∀ t ∈ Ioo (0 : ℝ) 1, ∀ u : TangentSpace I (riemannianExp I M p (t • v)),
@@ -209,8 +223,9 @@ theorem injective_mfderiv_riemannianExp_of_sectionalCurvature_le
     curvatureSine_mul_sq_one_pos (norm_nonneg v) hbound
   exact norm_le_zero_iff.mp (nonpos_of_mul_nonpos_right hle hc)
 
-/-- Under radial sectional curvature at most `κ` along `(0, 1)` and `‖v‖ < π / √κ` (when `κ > 0`),
-`exp_p` is a smooth local diffeomorphism at `v`. -/
+/-- Under radial sectional curvature at most {lean}`κ` along $`(0, 1)` and
+$`\|v\| < \pi / \sqrt{\kappa}` (when $`\kappa > 0`), $`\exp_p` is a smooth local diffeomorphism at
+{lean}`v`. -/
 theorem isLocalDiffeomorphAt_riemannianExp_of_sectionalCurvature_le
     (hv : v ∈ expDomain I M p)
     (hK : ∀ t ∈ Ioo (0 : ℝ) 1, ∀ u : TangentSpace I (riemannianExp I M p (t • v)),
@@ -226,11 +241,12 @@ theorem isLocalDiffeomorphAt_riemannianExp_of_sectionalCurvature_le
     (injective_mfderiv_riemannianExp_of_sectionalCurvature_le hv hK hbound)
     (TauCeti.finrank_tangentSpace p)
 
-/-- **Normal-ball criterion under an upper sectional curvature bound.** Let `0 < r`, with
-`r ≤ π / √κ` when `κ > 0`. If `Metric.ball 0 r ⊆ expDomain I M p`, `exp_p` is injective on
-`Metric.ball 0 r`, and radial planes along every ray in `Metric.ball 0 r` have sectional curvature
-at most `κ`, then `Metric.ball 0 r` is a normal domain at `p`. Notice `r = π / √κ` is included
-because every vector in the open ball satisfies `‖v‖ < r ≤ π / √κ`. -/
+/-- *Normal-ball criterion under an upper sectional curvature bound.* Let $`0 < r`, with
+$`r \le \pi / \sqrt{\kappa}` when $`\kappa > 0`. If {lean}`Metric.ball 0 r ⊆ expDomain I M p`,
+$`\exp_p` is injective on {lean}`Metric.ball 0 r`, and radial planes along every ray in
+{lean}`Metric.ball 0 r` have sectional curvature at most {lean}`κ`, then {lean}`Metric.ball 0 r` is
+a normal domain at {lean}`p`. Notice $`r = \pi / \sqrt{\kappa}` is included because every vector in
+the open ball satisfies $`\|v\| < r \le \pi / \sqrt{\kappa}`. -/
 theorem isNormalDomain_ball_of_sectionalCurvature_le
     (hr : 0 < r) (hbound : 0 < κ → r ≤ π / √κ)
     (hsub : Metric.ball (0 : TangentSpace I p) r ⊆ expDomain I M p)
@@ -254,9 +270,11 @@ theorem isNormalDomain_ball_of_sectionalCurvature_le
 
 /-! ### Exponential Jacobian comparison -/
 
-/-- **Exponential Jacobian comparison** (at arbitrary `v ∈ expDomain`, including `v = 0`): under
-radial sectional curvature at most `κ` along `(0, 1)` and `‖v‖ < π / √κ` (when `κ > 0`),
-`curvatureSine (κ * ‖v‖ ^ 2) 1 ^ (finrank ℝ E - 1) ≤ (d(exp_p)_v).normDet`. -/
+/-- *Exponential Jacobian comparison* (at arbitrary {lean}`v ∈ expDomain I M p`, including
+$`v = 0`): under radial sectional curvature at most {lean}`κ` along $`(0, 1)` and
+$`\|v\| < \pi / \sqrt{\kappa}` (when $`\kappa > 0`),
+$`\operatorname{curvatureSine}(\kappa \|v\|^2, 1)^{\operatorname{finrank}_{\mathbb{R}} E - 1} \le \operatorname{normDet}(d(\exp_p)_v)`.
+-/
 theorem curvatureSine_pow_le_normDet_mfderiv_riemannianExp
     (hv : v ∈ expDomain I M p)
     (hK : ∀ t ∈ Ioo (0 : ℝ) 1, ∀ u : TangentSpace I (riemannianExp I M p (t • v)),
@@ -284,8 +302,9 @@ theorem curvatureSine_pow_le_normDet_mfderiv_riemannianExp
     exact curvatureSine_mul_norm_le_norm_mfderiv_riemannianExp hv hK hbound w.val
       (Submodule.mem_orthogonal_singleton_iff_inner_left.mp w.property)
 
-/-- **Exponential Jacobian comparison**, quotient form for `v ≠ 0`:
-`(curvatureSine κ ‖v‖ / ‖v‖) ^ (finrank ℝ E - 1) ≤ (d(exp_p)_v).normDet`. -/
+/-- *Exponential Jacobian comparison*, quotient form for $`v \ne 0`:
+$`(\operatorname{curvatureSine}(\kappa, \|v\|) / \|v\|)^{\operatorname{finrank}_{\mathbb{R}} E - 1} \le \operatorname{normDet}(d(\exp_p)_v)`.
+-/
 theorem curvatureSine_div_norm_pow_le_normDet_mfderiv_riemannianExp
     (hv : v ∈ expDomain I M p) (hv0 : v ≠ 0)
     (hK : ∀ t ∈ Ioo (0 : ℝ) 1, ∀ u : TangentSpace I (riemannianExp I M p (t • v)),
@@ -302,11 +321,11 @@ theorem curvatureSine_div_norm_pow_le_normDet_mfderiv_riemannianExp
   exact curvatureSine_pow_le_normDet_mfderiv_riemannianExp hv hK hbound
 
 /-- On a manifold of nonpositive sectional curvature, the exponential map is a smooth local
-diffeomorphism on its natural domain. This is the case `κ = 0` of
-`TauCeti.Manifold.isLocalDiffeomorphAt_riemannianExp_of_sectionalCurvature_le`, whose curvature
-bound is only needed along the radial segment and whose length bound is only imposed for `κ > 0`;
-neither completeness nor a dimension bound is assumed, and no global injectivity or covering
-conclusion is asserted. -/
+diffeomorphism on its natural domain. This is the case $`\kappa = 0` of
+{name}`TauCeti.Manifold.isLocalDiffeomorphAt_riemannianExp_of_sectionalCurvature_le`, whose
+curvature bound is only needed along the radial segment and whose length bound is only imposed for
+$`\kappa > 0`; neither completeness nor a dimension bound is assumed, and no global injectivity or
+covering conclusion is asserted. -/
 theorem isLocalDiffeomorphOn_riemannianExp_of_sectionalCurvature_nonpos
     (hK : ∀ x : M, ∀ u w : TangentSpace I x, LinearIndependent ℝ ![u, w] →
       (leviCivitaConnection I M).sectionalCurvature (isMetricCompatible_leviCivitaConnection I)

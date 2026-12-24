@@ -10,6 +10,9 @@ public import TauCeti.Geometry.Manifold.Riemannian.Isometry.Ext
 import TauCeti.Analysis.Normed.Module.FiniteDimension
 import TauCeti.Geometry.Sphere.Connected
 import TauCeti.Geometry.Sphere.LinearIsometry
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The full isometry group of the round sphere
@@ -25,19 +28,19 @@ so bijectivity and agreement at one point suffice instead.
 
 ## Main results
 
-* `LinearIsometryEquiv.unitSphereRiemannianIsometry_surjective`: all round-sphere
+* {forward}`LinearIsometryEquiv.unitSphereRiemannianIsometry_surjective`: all round-sphere
   isometries come from ambient linear isometries, including in dimension zero.
-* `TauCeti.RiemannianIsometry.toLinearIsometryEquiv`: the unique ambient extension.
-* `LinearIsometryEquiv.unitSphereIsomMulEquiv`: the orthogonal group is the full
+* {forward}`TauCeti.RiemannianIsometry.toLinearIsometryEquiv`: the unique ambient extension.
+* {forward}`LinearIsometryEquiv.unitSphereIsomMulEquiv`: the orthogonal group is the full
   round-sphere isometry group.
-* `TauCeti.RiemannianIsometry.sphere_eq_neg_of_involutive_of_ne`: a fixed-point-free involutive
-  isometry of the round sphere is antipodal.
+* {forward}`TauCeti.RiemannianIsometry.sphere_eq_neg_of_involutive_of_ne`: a fixed-point-free
+  involutive isometry of the round sphere is antipodal.
 
 ## References
 
-* J. M. Lee, *Introduction to Riemannian Manifolds*, second edition, Proposition 5.22
+* J. M. Lee, _Introduction to Riemannian Manifolds_, second edition, Proposition 5.22
   (determination by value and differential).
-* W. P. Thurston, *Three-Dimensional Geometry and Topology*, Vol. 1, §3.8
+* W. P. Thurston, _Three-Dimensional Geometry and Topology_, Vol. 1, §3.8
   (the spherical model geometry and its isometry group).
 -/
 

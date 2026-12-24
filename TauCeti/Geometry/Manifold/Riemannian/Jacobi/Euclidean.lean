@@ -8,35 +8,40 @@ module
 public import TauCeti.Geometry.Manifold.Riemannian.Geodesic.Euclidean
 public import TauCeti.Geometry.Manifold.Riemannian.Jacobi.Basic
 import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvature.VectorSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Jacobi fields in an inner-product space
 
-A finite-dimensional real inner-product space `F` with its standard metric has vanishing
-Christoffel map and vanishing curvature. Along every curve, the Levi-Civita covariant derivative
-of a field is therefore its ordinary derivative, also within a parameter set. Along an affine
-geodesic `t ↦ p + t • v` the Jacobi equation `D_t² J + R(J, γ') γ' = 0` becomes `J'' = 0`.
+A finite-dimensional real inner-product space $`F` with its standard metric has vanishing
+Christoffel map and vanishing curvature. Along every curve, the Levi-Civita covariant derivative of
+a field is therefore its ordinary derivative, also within a parameter set. Along an affine geodesic
+$`t \mapsto p + t \cdot v` the Jacobi equation $`D_t^2 J + R(J, \gamma') \gamma' = 0` becomes
+$`J'' = 0`.
 
-Every affine field `t ↦ u + t • w` is thus a Jacobi field along every affine geodesic, with
-initial value `u` and initial covariant derivative `w`; this includes `u = w = 0` and the constant
-geodesic `v = 0`. The Jacobi residual of any field is its ordinary second derivative within
-the parameter set.
+Every affine field $`t \mapsto u + t \cdot w` is thus a Jacobi field along every affine geodesic,
+with initial value $`u` and initial covariant derivative $`w`; this includes $`u = w = 0` and the
+constant geodesic $`v = 0`. The Jacobi residual of any field is its ordinary second derivative
+within the parameter set.
 
 ## Main results
 
-* `TauCeti.Manifold.IsGeodesicCurveOn.isJacobiFieldOn_add_smul_model_space`:
+* {forward}`TauCeti.Manifold.IsGeodesicCurveOn.isJacobiFieldOn_add_smul_model_space`:
   affine fields are Jacobi fields along geodesics on arbitrary parameter sets.
-* `TauCeti.Manifold.isJacobiFieldOn_iff_model_space`: the flat-space Jacobi equation is
+* {forward}`TauCeti.Manifold.isJacobiFieldOn_iff_model_space`: the flat-space Jacobi equation is
   the ordinary second-order equation.
-* `TauCeti.Manifold.jacobiResidual_model_space`: the flat Jacobi residual is the second derivative.
-* `TauCeti.Manifold.isJacobiFieldOn_iff_exists_eqOn_add_smul_model_space`: on a preconnected
-  parameter set, Jacobi fields are exactly affine fields.
-* `TauCeti.Manifold.IsJacobiFieldOn.eq_add_smul_model_space`: a flat Jacobi field is determined
-  by its value and derivative at one parameter.
+* {forward}`TauCeti.Manifold.jacobiResidual_model_space`: the flat Jacobi residual is the second
+  derivative.
+* {forward}`TauCeti.Manifold.isJacobiFieldOn_iff_exists_eqOn_add_smul_model_space`: on a
+  preconnected parameter set, Jacobi fields are exactly affine fields.
+* {forward}`TauCeti.Manifold.IsJacobiFieldOn.eq_add_smul_model_space`: a flat Jacobi field is
+  determined by its value and derivative at one parameter.
 
 ## References
 
-* J. Milnor, *Morse Theory*, Annals of Mathematics Studies 51, Princeton University Press (1963),
+* J. Milnor, _Morse Theory_, Annals of Mathematics Studies 51, Princeton University Press (1963),
   §14 (the Jacobi equation).
 -/
 
@@ -78,7 +83,7 @@ theorem jacobiResidual_model_space (γ V : ℝ → F) (s : Set ℝ) (t : ℝ) :
   exact add_zero _
 
 /-- A field in flat space is Jacobi exactly when its base curve is geodesic, the field is
-`C²`, and its ordinary second derivative within the parameter set vanishes. -/
+$`C^2`, and its ordinary second derivative within the parameter set vanishes. -/
 theorem isJacobiFieldOn_iff_model_space (γ V : ℝ → F) (s : Set ℝ) :
     IsJacobiFieldOn 𝓘(ℝ, F) γ
         (fun r ↦ (V r : TangentSpace 𝓘(ℝ, F) (γ r))) s ↔
@@ -130,7 +135,7 @@ theorem isJacobiFieldOn_iff_exists_eqOn_add_smul_model_space {γ V : ℝ → F} 
 
 /-- A flat Jacobi field on a preconnected parameter set is the affine field with its initial
 value and ordinary derivative. The ordinary derivative equals the covariant derivative by
-`alongCurveWithin_leviCivitaConnection_model_space`. -/
+{name}`alongCurveWithin_leviCivitaConnection_model_space`. -/
 theorem IsJacobiFieldOn.eq_add_smul_model_space {γ V : ℝ → F} {s : Set ℝ} {a t : ℝ}
     (hV : IsJacobiFieldOn 𝓘(ℝ, F) γ (fun r ↦ (V r : TangentSpace 𝓘(ℝ, F) (γ r))) s)
     (hs : IsPreconnected s) (ha : a ∈ s) (ht : t ∈ s) :

@@ -10,62 +10,69 @@ public import TauCeti.Geometry.Manifold.Riemannian.Geodesic.Basic
 public import TauCeti.Geometry.Manifold.Riemannian.FirstVariation.Length.Basic
 import TauCeti.Analysis.Calculus.DerivativeTest
 import TauCeti.Geometry.Manifold.MFDeriv.Chart.Variation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Geodesics and the first variation of energy and length
 
-The first variation formula `TauCeti.Manifold.IsFixedEndpointVariation.hasDerivAt_energy` of
-`TauCeti.Geometry.Manifold.Riemannian.FirstVariation.Basic` expresses the derivative at `s = 0`
-of the energy of a fixed-endpoint variation `F` of `γ = F 0` as `-∫_a^b ⟪V(t), D_t γ'(t)⟫ dt`.
-This file proves the variational characterization of geodesics: on a boundaryless `C^n` manifold
-with `2 ≤ n ≤ ∞`, a curve which is `C^n` near `[a, b]` is a critical point of the energy between
-`a` and `b` among `C^n` variations (`TauCeti.Manifold.IsEnergyCritical`) exactly when it is a
-geodesic on the open interval between `a` and `b`.  In particular, for `n = ∞`, a smooth curve
-is critical among smooth variations with fixed endpoints exactly when it is a geodesic.
+The first variation formula {name}`TauCeti.Manifold.IsFixedEndpointVariation.hasDerivAt_energy` of
+{module}`TauCeti.Geometry.Manifold.Riemannian.FirstVariation.Basic` expresses the derivative at
+$`s = 0` of the energy of a fixed-endpoint variation $`F` of $`\gamma = F 0` as
+$`-\int_a^b \langle V(t), D_t \gamma'(t) \rangle \, dt`. This file proves the variational
+characterization of geodesics: on a boundaryless $`C^n` manifold with $`2 \le n \le \infty`, a curve
+which is $`C^n` near $`[a, b]` is a critical point of the energy between $`a` and $`b` among $`C^n`
+variations ({name}`TauCeti.Manifold.IsEnergyCritical`) exactly when it is a geodesic on the open
+interval between $`a` and $`b`. In particular, for $`n = \infty`, a smooth curve is critical among
+smooth variations with fixed endpoints exactly when it is a geodesic.
 
-Along a geodesic the covariant acceleration `D_t γ'` vanishes, so the first variation vanishes.
-Conversely, chart variations with bump profiles give zero integrals for each tangent-coordinate
-pairing with the acceleration. The shared chart test
-`TauCeti.Manifold.eq_zero_of_intervalIntegral_chartBump_mul_eq_zero` gives vanishing against
+Along a geodesic the covariant acceleration $`D_t \gamma'` vanishes, so the first variation
+vanishes. Conversely, chart variations with bump profiles give zero integrals for each
+tangent-coordinate pairing with the acceleration. The shared chart test
+{name}`TauCeti.Manifold.eq_zero_of_intervalIntegral_chartBump_mul_eq_zero` gives vanishing against
 every tangent vector at each interior parameter. Testing against the acceleration gives its
 vanishing there.
 
-For the length, the first variation formula
-`TauCeti.Manifold.hasDerivAt_toReal_pathELength` of
-`TauCeti.Geometry.Manifold.Riemannian.FirstVariation.Length.Basic` allows moving endpoints. When the
-central curve `γ` has constant speed `C > 0` and is a geodesic on `(a, b)`, its integral term
-vanishes and only the boundary terms `(⟪V(b), γ'(b)⟫ - ⟪V(a), γ'(a)⟫) / C` remain. Hence, if the
-length of `F s` has a local extremum at `s = 0`, then `⟪V(a), γ'(a)⟫ = ⟪V(b), γ'(b)⟫`; if it has a
-local minimum among the parameters `s ≥ 0`, then `⟪V(a), γ'(a)⟫ ≤ ⟪V(b), γ'(b)⟫`. When the
-endpoint `F s b` does not depend on `s`, the field `V` vanishes at `b`
-(`TauCeti.Manifold.variationField_eq_zero`), and these read `⟪V(a), γ'(a)⟫ = 0` and
-`⟪V(a), γ'(a)⟫ ≤ 0`. The equality is how a shortest geodesic from a submanifold to a point is
-seen to leave the submanifold orthogonally; the inequality is the corresponding statement at a
-boundary point of the submanifold, where only one-sided variations are available.
+For the length, the first variation formula {name}`TauCeti.Manifold.hasDerivAt_toReal_pathELength`
+of {module}`TauCeti.Geometry.Manifold.Riemannian.FirstVariation.Length.Basic` allows moving
+endpoints. When the central curve $`\gamma` has constant speed $`C > 0` and is a geodesic on
+$`(a, b)`, its integral term vanishes and only the boundary terms
+$`(\langle V(b), \gamma'(b) \rangle - \langle V(a), \gamma'(a) \rangle) / C` remain. Hence, if the
+length of $`F(s)` has a local extremum at $`s = 0`, then
+$`\langle V(a), \gamma'(a) \rangle = \langle V(b), \gamma'(b) \rangle`; if it has a local minimum
+among the parameters $`s \ge 0`, then
+$`\langle V(a), \gamma'(a) \rangle \le \langle V(b), \gamma'(b) \rangle`. When the endpoint
+$`F(s, b)` does not depend on $`s`, the field $`V` vanishes at $`b`
+({name}`TauCeti.Manifold.variationField_eq_zero`), and these read
+$`\langle V(a), \gamma'(a) \rangle = 0` and $`\langle V(a), \gamma'(a) \rangle \le 0`. The equality
+is how a shortest geodesic from a submanifold to a point is seen to leave the submanifold
+orthogonally; the inequality is the corresponding statement at a boundary point of the submanifold,
+where only one-sided variations are available.
 
 ## Main definitions and results
 
-* `TauCeti.Manifold.IsGeodesicCurveOn.integral_inner_acceleration_eq_zero`: along a geodesic on a
-  set containing `uIoo a b`, any field paired with the covariant acceleration integrates to zero
-  over `[a, b]`.
-* `TauCeti.Manifold.IsGeodesicCurveOn.isEnergyCritical`: **geodesics are critical points of the
-  energy** among `C^n` variations with fixed endpoints, for every `2 ≤ n`.
-* `TauCeti.Manifold.IsEnergyCritical.isGeodesicCurveOn`: **critical points of the energy are
-  geodesics**, for `2 ≤ n ≤ ∞`.
-* `TauCeti.Manifold.isEnergyCritical_iff_isGeodesicCurveOn`: the two combined.
-* `TauCeti.Manifold.hasDerivAt_toReal_pathELength_of_isGeodesicCurveOn`: the first variation of
-  the length of a constant-speed geodesic is the difference of the boundary terms.
-* `TauCeti.Manifold.inner_variationField_curveVelocity_eq_of_isLocalExtr`: at a local extremum of
-  the length, the two boundary terms of a constant-speed geodesic are equal.
-* `TauCeti.Manifold.inner_variationField_curveVelocity_le_of_isLocalMinOn_Ici`: at a local minimum
-  of the length among the parameters `s ≥ 0`, they satisfy an inequality.
+* {forward}`TauCeti.Manifold.IsGeodesicCurveOn.integral_inner_acceleration_eq_zero`: along a
+  geodesic on a set containing $`\operatorname{uIoo}(a, b)`, any field paired with the covariant
+  acceleration integrates to zero over $`[a, b]`.
+* {forward}`TauCeti.Manifold.IsGeodesicCurveOn.isEnergyCritical`: *geodesics are critical points of
+  the energy* among $`C^n` variations with fixed endpoints, for every $`2 \le n`.
+* {forward}`TauCeti.Manifold.IsEnergyCritical.isGeodesicCurveOn`: *critical points of the energy are
+  geodesics*, for $`2 \le n \le \infty`.
+* {forward}`TauCeti.Manifold.isEnergyCritical_iff_isGeodesicCurveOn`: the two combined.
+* {forward}`TauCeti.Manifold.hasDerivAt_toReal_pathELength_of_isGeodesicCurveOn`: the first
+  variation of the length of a constant-speed geodesic is the difference of the boundary terms.
+* {forward}`TauCeti.Manifold.inner_variationField_curveVelocity_eq_of_isLocalExtr`: at a local
+  extremum of the length, the two boundary terms of a constant-speed geodesic are equal.
+* {forward}`TauCeti.Manifold.inner_variationField_curveVelocity_le_of_isLocalMinOn_Ici`: at a local
+  minimum of the length among the parameters $`s \ge 0`, they satisfy an inequality.
 
 ## References
 
-* M. P. do Carmo, *Riemannian Geometry*, Birkhäuser, 1992, Ch. 9, §2, Propositions 2.4 and 2.5.
-* J. Milnor, *Morse Theory*, Annals of Mathematics Studies 51, Princeton, 1963, §12,
+* M. P. do Carmo, _Riemannian Geometry_, Birkhäuser, 1992, Ch. 9, §2, Propositions 2.4 and 2.5.
+* J. Milnor, _Morse Theory_, Annals of Mathematics Studies 51, Princeton, 1963, §12,
   Corollary 12.3.
-* J. M. Lee, *Introduction to Riemannian Manifolds*, GTM 176, 2nd ed., 2018, Ch. 6, the first
+* J. M. Lee, _Introduction to Riemannian Manifolds_, GTM 176, 2nd ed., 2018, Ch. 6, the first
   variation formula for length.
 -/
 
@@ -92,8 +99,9 @@ variable [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
   [FiniteDimensional ℝ E] [IsManifold I 2 M]
   [IsContMDiffRiemannianBundle I 1 E (fun x : M ↦ TangentSpace I x)]
 
-/-- Along a geodesic on a parameter set `s` containing `uIoo a b`, the integral over `[a, b]` of
-the inner product of any field along the curve with its covariant acceleration vanishes. -/
+/-- Along a geodesic on a parameter set {lean}`s` containing {lean}`uIoo a b`, the integral over
+$`[a, b]` of the inner product of any field along the curve with its covariant acceleration
+vanishes. -/
 theorem IsGeodesicCurveOn.integral_inner_acceleration_eq_zero {s : Set ℝ}
     (hγ : IsGeodesicCurveOn I γ s) (hab : uIoo a b ⊆ s) (V : ∀ t, TangentSpace I (γ t)) :
     ∫ t in a..b, inner ℝ (V t) (acceleration (leviCivitaConnection I M) γ t) = 0 := by
@@ -105,9 +113,9 @@ theorem IsGeodesicCurveOn.integral_inner_acceleration_eq_zero {s : Set ℝ}
     exact hγ.accelerationWithin_eq_zero t (hab ht)
   simp only [hacc, inner_zero_right]
 
-/-- **Geodesics are critical points of the energy.** For `2 ≤ n`, a geodesic on the open interval
-between `a` and `b` which is `C^n` at every point of `[a, b]` is a critical point of the energy
-between `a` and `b` among `C^n` variations with fixed endpoints. -/
+/-- *Geodesics are critical points of the energy.* For $`2 \le n`, a geodesic on the open interval
+between {lean}`a` and {lean}`b` which is $`C^n` at every point of $`[a, b]` is a critical point of
+the energy between {lean}`a` and {lean}`b` among $`C^n` variations with fixed endpoints. -/
 theorem IsGeodesicCurveOn.isEnergyCritical {n : WithTop ℕ∞} (hn : 2 ≤ n)
     (h : IsGeodesicCurveOn I γ (uIoo a b)) (hγ : ∀ t ∈ uIcc a b, ContMDiffAt 𝓘(ℝ, ℝ) I n γ t) :
     IsEnergyCritical I n γ a b := by
@@ -129,8 +137,9 @@ variable [IsManifold I 2 M] [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
   [FiniteDimensional ℝ E]
   [IsContMDiffRiemannianBundle I 1 E (fun x : M ↦ TangentSpace I x)]
 
-/-- The first-variation integrand of the chart variation: `φ t` times the pairing of the tangent
-vector with trivialization coordinates `e` against the covariant acceleration of `γ`. -/
+/-- The first-variation integrand of the chart variation: {lean}`φ t` times the pairing of the
+tangent vector with trivialization coordinates {lean}`e` against the covariant acceleration of
+{lean}`γ`. -/
 private theorem inner_variationField_chartVariation
     (hJ : ∀ t ∈ J, γ t ∈ (extChartAt I x₀).source) (hφJ : Function.support φ ⊆ J) (t : ℝ) :
     inner ℝ (variationField I (chartVariation I γ x₀ J φ e) t)
@@ -140,12 +149,12 @@ private theorem inner_variationField_chartVariation
   rw [chartVariation_zero hJ, variationField_chartVariation_of_support_subset hJ hφJ,
     real_inner_smul_left]
 
-/-- **The chart variations of a critical point.** On a `C^n` manifold with `2 ≤ n`, let `γ` be a
-critical point of the energy among `C^n` variations between `a` and `b`, and let `φ` be a `C^n`
-profile supported in an open set `J ⊆ uIoo a b` on which `γ` stays in the chart at `x₀`.  Write
-`g t` for the pairing of the tangent vector with trivialization coordinates `e` at `γ t` against
-the covariant acceleration of `γ`.  Then `∫_a^b φ g = 0`, and `φ g` is continuous at every point
-of `[a, b]`. -/
+/-- *The chart variations of a critical point.* On a $`C^n` manifold with $`2 \le n`, let {lean}`γ`
+be a critical point of the energy among $`C^n` variations between {lean}`a` and {lean}`b`, and let
+{lean}`φ` be a $`C^n` profile supported in an open set {lean}`J ⊆ uIoo a b` on which {lean}`γ` stays
+in the chart at {lean}`x₀`. Write $`g(t)` for the pairing of the tangent vector with trivialization
+coordinates {lean}`e` at $`\gamma t` against the covariant acceleration of {lean}`γ`. Then
+$`\int_a^b \varphi g = 0`, and $`\varphi g` is continuous at every point of $`[a, b]`. -/
 private theorem IsEnergyCritical.integral_mul_inner_eq_zero [IsManifold I n M] (hn : 2 ≤ n)
     (h : IsEnergyCritical I n γ a b) (hJo : IsOpen J) (hJab : J ⊆ uIoo a b)
     (hJ : ∀ t ∈ J, γ t ∈ (extChartAt I x₀).source) (hφ : ContDiff ℝ n φ) (hφJ : tsupport φ ⊆ J)
@@ -166,10 +175,10 @@ private theorem IsEnergyCritical.integral_mul_inner_eq_zero [IsManifold I n M] (
   · simpa only [hpt] using
       continuousAt_inner_variationField_acceleration ((hF.of_le hn').contMDiffAt t ht)
 
-/-- **Critical points of the energy are geodesics.** On a boundaryless `C^n` manifold with
-`2 ≤ n ≤ ∞`, a critical point of the energy between `a` and `b` among `C^n` variations with fixed
-endpoints is a geodesic on the open interval between `a` and `b`.  For `n = ∞` this is the
-statement for smooth curves and smooth variations. -/
+/-- *Critical points of the energy are geodesics.* On a boundaryless $`C^n` manifold with
+$`2 \le n \le \infty`, a critical point of the energy between {lean}`a` and {lean}`b` among $`C^n`
+variations with fixed endpoints is a geodesic on the open interval between {lean}`a` and {lean}`b`.
+For $`n = \infty` this is the statement for smooth curves and smooth variations. -/
 theorem IsEnergyCritical.isGeodesicCurveOn [IsManifold I n M] (hn : 2 ≤ n)
     (h : IsEnergyCritical I n γ a b) : IsGeodesicCurveOn I γ (uIoo a b) := by
   have hγ : ∀ t ∈ uIcc a b, ContMDiffAt 𝓘(ℝ, ℝ) I 2 γ t :=
@@ -187,11 +196,11 @@ theorem IsEnergyCritical.isGeodesicCurveOn [IsManifold I n M] (hn : 2 ≤ n)
     exact ⟨hint, fun t ht ↦ (hcont t ht).continuousWithinAt⟩
   exact inner_self_eq_zero.mp hz
 
-/-- **The variational characterization of geodesics.** On a boundaryless `C^n` manifold with
-`2 ≤ n ≤ ∞`, a curve which is `C^n` near every point of `[a, b]` is a critical point of the energy
-between `a` and `b` among `C^n` variations with fixed endpoints exactly when it is a geodesic on
-the open interval between `a` and `b`.  For `n = ∞`: a smooth curve is critical among smooth
-variations exactly when it is a geodesic. -/
+/-- *The variational characterization of geodesics.* On a boundaryless $`C^n` manifold with
+$`2 \le n \le \infty`, a curve which is $`C^n` near every point of $`[a, b]` is a critical point of
+the energy between {lean}`a` and {lean}`b` among $`C^n` variations with fixed endpoints exactly when
+it is a geodesic on the open interval between {lean}`a` and {lean}`b`. For $`n = \infty`: a smooth
+curve is critical among smooth variations exactly when it is a geodesic. -/
 theorem isEnergyCritical_iff_isGeodesicCurveOn [IsManifold I n M] (hn : 2 ≤ n)
     (hγ : ∀ t ∈ uIcc a b, ContMDiffAt 𝓘(ℝ, ℝ) I n γ t) :
     IsEnergyCritical I n γ a b ↔ IsGeodesicCurveOn I γ (uIoo a b) :=
@@ -211,10 +220,11 @@ variable [FiniteDimensional ℝ E] [IsManifold I 2 M]
   [IsContMDiffRiemannianBundle I 1 E (fun x : M ↦ TangentSpace I x)]
   {F : ℝ → ℝ → M}
 
-/-- **The first variation of length of a geodesic.** Let `F` be a two-parameter family which is
-`C²` at every point of `{0} × [a, b]`, whose central curve `γ = F 0` has constant speed `C > 0` on
-`[a, b]` and is a geodesic on the open interval `(a, b)`. Then the derivative at `s = 0` of the
-length of `F s` between `a` and `b` is `(⟪V(b), γ'(b)⟫ - ⟪V(a), γ'(a)⟫) / C`, where `V` is the
+/-- *The first variation of length of a geodesic.* Let {lean}`F` be a two-parameter family which is
+$`C^2` at every point of $`\{0\} \times [a, b]`, whose central curve $`\gamma = F 0` has constant
+speed $`C > 0` on $`[a, b]` and is a geodesic on the open interval $`(a, b)`. Then the derivative at
+$`s = 0` of the length of $`F(s)` between {lean}`a` and {lean}`b` is
+$`(\langle V(b), \gamma'(b) \rangle - \langle V(a), \gamma'(a) \rangle) / C`, where $`V` is the
 variation field: it only depends on the variation field at the two endpoints. -/
 theorem hasDerivAt_toReal_pathELength_of_isGeodesicCurveOn (hab : a ≤ b)
     (hF : ∀ t ∈ Icc a b,
@@ -228,14 +238,15 @@ theorem hasDerivAt_toReal_pathELength_of_isGeodesicCurveOn (hab : a ≤ b)
     (variationField I F)
   simpa only [hacc, sub_zero] using hasDerivAt_toReal_pathELength hab hF hC hγ
 
-/-- **The first variation at a local extremum of length.** Let `F` be a two-parameter family which
-is `C²` at every point of `{0} × [a, b]`, whose central curve `γ = F 0` has constant speed `C > 0`
-on `[a, b]` and is a geodesic on the open interval `(a, b)`. If the length of `F s` between `a` and
-`b` has a local extremum at `s = 0`, for example a local minimum, then
-`⟪V(a), γ'(a)⟫ = ⟪V(b), γ'(b)⟫`, where `V` is the variation field.
+/-- *The first variation at a local extremum of length.* Let {lean}`F` be a two-parameter family
+which is $`C^2` at every point of $`\{0\} \times [a, b]`, whose central curve $`\gamma = F 0` has
+constant speed $`C > 0` on $`[a, b]` and is a geodesic on the open interval $`(a, b)`. If the length
+of $`F(s)` between {lean}`a` and {lean}`b` has a local extremum at $`s = 0`, for example a local
+minimum, then $`\langle V(a), \gamma'(a) \rangle = \langle V(b), \gamma'(b) \rangle`, where $`V` is
+the variation field.
 
-When the endpoint `F s b` does not depend on `s` near `0`, the right-hand side vanishes by
-`variationField_eq_zero`, so `γ'(a)` is orthogonal to `V(a)`. -/
+When the endpoint $`F(s, b)` does not depend on $`s` near $`0`, the right-hand side vanishes by
+{name}`variationField_eq_zero`, so $`\gamma'(a)` is orthogonal to $`V(a)`. -/
 theorem inner_variationField_curveVelocity_eq_of_isLocalExtr (hab : a ≤ b)
     (hF : ∀ t ∈ Icc a b,
       ContMDiffAt 𝓘(ℝ, ℝ × ℝ) I 2 (fun z : ℝ × ℝ ↦ F z.1 z.2) (0, t))
@@ -248,14 +259,16 @@ theorem inner_variationField_curveVelocity_eq_of_isLocalExtr (hab : a ≤ b)
     (hasDerivAt_toReal_pathELength_of_isGeodesicCurveOn hab hF hC hγ hgeo)
   exact (sub_eq_zero.mp ((div_eq_zero_iff.mp h).resolve_right hC.ne')).symm
 
-/-- **The first variation at a one-sided local minimum of length.** Let `F` be a two-parameter
-family which is `C²` at every point of `{0} × [a, b]`, whose central curve `γ = F 0` has constant
-speed `C > 0` on `[a, b]` and is a geodesic on the open interval `(a, b)`. If the length of `F s`
-between `a` and `b` has a local minimum at `s = 0` among the parameters `s ≥ 0`, then
-`⟪V(a), γ'(a)⟫ ≤ ⟪V(b), γ'(b)⟫`, where `V` is the variation field.
+/-- *The first variation at a one-sided local minimum of length.* Let {lean}`F` be a two-parameter
+family which is $`C^2` at every point of $`\{0\} \times [a, b]`, whose central curve $`\gamma = F 0`
+has constant speed $`C > 0` on $`[a, b]` and is a geodesic on the open interval $`(a, b)`. If the
+length of $`F(s)` between {lean}`a` and {lean}`b` has a local minimum at $`s = 0` among the
+parameters $`s \ge 0`, then
+$`\langle V(a), \gamma'(a) \rangle \le \langle V(b), \gamma'(b) \rangle`, where $`V` is the
+variation field.
 
-When the endpoint `F s b` does not depend on `s` near `0`, the right-hand side vanishes by
-`variationField_eq_zero`, so `⟪V(a), γ'(a)⟫ ≤ 0`. -/
+When the endpoint $`F(s, b)` does not depend on $`s` near $`0`, the right-hand side vanishes by
+{name}`variationField_eq_zero`, so $`\langle V(a), \gamma'(a) \rangle \le 0`. -/
 theorem inner_variationField_curveVelocity_le_of_isLocalMinOn_Ici (hab : a ≤ b)
     (hF : ∀ t ∈ Icc a b,
       ContMDiffAt 𝓘(ℝ, ℝ × ℝ) I 2 (fun z : ℝ × ℝ ↦ F z.1 z.2) (0, t))

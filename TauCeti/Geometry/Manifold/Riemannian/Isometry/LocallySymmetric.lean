@@ -8,50 +8,60 @@ module
 public import TauCeti.Geometry.Manifold.Riemannian.Isometry.Curvature
 public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvature.ContractedBianchi
 public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvature.LocallySymmetric
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The covariant derivative of curvature under Riemannian isometries
 
-A local Riemannian isometry `f : M → N`, and in particular a smooth Riemannian isometry, carries
-the covariant derivative `∇R` of the Riemann curvature tensor of `M` to that of `N`:
+A local Riemannian isometry $`f : M \to N`, and in particular a smooth Riemannian isometry, carries
+the covariant derivative $`\nabla R` of the Riemann curvature tensor of $`M` to that of $`N`:
 
-`df_x ((∇_v R)(u, w) s) = (∇_{df_x v} R)(df_x u, df_x w) (df_x s)`
+$`df_x((\nabla_v R)(u, w)\, s) = (\nabla_{df_x(v)} R)(df_x(u), df_x(w))(df_x(s))`
 
-for all tangent vectors `v, u, w, s` at `x`, where both sides use the Levi-Civita connections.
-Contracting in an orthonormal basis, it also preserves the covariant derivative `∇Ric` of the
-Ricci tensor.
+for all tangent vectors $`v, u, w, s` at $`x`, where both sides use the Levi-Civita connections.
+Contracting in an orthonormal basis, it also preserves the covariant derivative
+$`\nabla \operatorname{Ric}` of the Ricci tensor.
 
-Consequently `∇R` vanishes at `x` exactly when it vanishes at `f x`. Since `f` need not be
-injective or surjective, having parallel curvature, that is local symmetry in Cartan's
+Consequently $`\nabla R` vanishes at $`x` exactly when it vanishes at $`f(x)`. Since $`f` need not
+be injective or surjective, having parallel curvature, that is local symmetry in Cartan's
 characterization, pulls back along every local Riemannian isometry, in particular to open
 submanifolds; it descends along surjective ones, such as Riemannian coverings, and Riemannian
 isometric manifolds are locally symmetric together.
 
 The identity follows from the naturality of the Levi-Civita connection
-(`TauCeti.IsLocalRiemannianIsometry.mfderiv_leviCivitaConnection_mpullback`) and of the curvature
-tensor (`TauCeti.IsLocalRiemannianIsometry.mfderiv_curvatureTensor`), applied to each of the four
-terms of `(∇_v R)(Y, Z) W = ∇_v (R(Y, Z) W) - R(∇_v Y, Z) W - R(Y, ∇_v Z) W - R(Y, Z) (∇_v W)`
+({name}`TauCeti.IsLocalRiemannianIsometry.mfderiv_leviCivitaConnection_mpullback`) and of the
+curvature tensor ({name}`TauCeti.IsLocalRiemannianIsometry.mfderiv_curvatureTensor`), applied to
+each of the four terms of
+$`(\nabla_v R)(Y, Z) W = \nabla_v (R(Y, Z) W) - R(\nabla_v Y, Z) W - R(Y, \nabla_v Z) W - R(Y, Z) (\nabla_v W)`
 on pullbacks of smooth vector fields.
 
 ## Main results
 
-In the namespace `TauCeti.IsLocalRiemannianIsometry`:
+In the namespace {name}`TauCeti.IsLocalRiemannianIsometry`:
 
-* `mfderiv_derivCurvatureTensor`: **naturality of the covariant derivative of the curvature
-  tensor**.
-* `derivRicciTensor_mfderiv`: preservation of the covariant derivative of the Ricci tensor.
-* `derivCurvatureTensor_eq_zero_iff`: `∇R` vanishes at `f x` exactly when it vanishes at `x`.
-* `hasParallelCurvature` and `hasParallelCurvature_iff_of_surjective`: parallel curvature pulls
-  back along local Riemannian isometries and descends along surjective ones.
+* {forward (full := TauCeti.IsLocalRiemannianIsometry.mfderiv_derivCurvatureTensor)}`mfderiv_derivCurvatureTensor`:
+  *naturality of the covariant derivative of the curvature tensor*.
+* {forward (full := TauCeti.IsLocalRiemannianIsometry.derivRicciTensor_mfderiv)}`derivRicciTensor_mfderiv`:
+  preservation of the covariant derivative of the Ricci tensor.
+* {forward (full := TauCeti.IsLocalRiemannianIsometry.derivCurvatureTensor_eq_zero_iff)}`derivCurvatureTensor_eq_zero_iff`:
+  $`\nabla R` vanishes at $`f(x)` exactly when it vanishes at $`x`.
+* {forward (full := TauCeti.IsLocalRiemannianIsometry.hasParallelCurvature)}`hasParallelCurvature`
+  and
+  {forward (full := TauCeti.IsLocalRiemannianIsometry.hasParallelCurvature_iff_of_surjective)}`hasParallelCurvature_iff_of_surjective`:
+  parallel curvature pulls back along local Riemannian isometries and descends along surjective
+  ones.
 
-In the namespace `TauCeti.RiemannianIsometry`, `hasParallelCurvature_iff`: Riemannian isometric
-manifolds have parallel curvature together.
+In the namespace {name}`TauCeti.RiemannianIsometry`,
+{forward (full := TauCeti.RiemannianIsometry.hasParallelCurvature_iff)}`hasParallelCurvature_iff`:
+Riemannian isometric manifolds have parallel curvature together.
 
 ## References
 
-* J. M. Lee, *Introduction to Riemannian Manifolds*, 2nd ed., GTM 176, 2018, Proposition 7.6
+* J. M. Lee, _Introduction to Riemannian Manifolds_, 2nd ed., GTM 176, 2018, Proposition 7.6
   (naturality of the curvature tensor) and Chapter 7 (locally symmetric spaces).
-* S. Kobayashi and K. Nomizu, *Foundations of Differential Geometry*, Vol. II, Interscience
+* S. Kobayashi and K. Nomizu, _Foundations of Differential Geometry_, Vol. II, Interscience
   (1969), Chapter XI (affine locally symmetric spaces, as connections with parallel curvature).
 -/
 
@@ -79,8 +89,8 @@ namespace IsLocalRiemannianIsometry
 
 variable {f : M → N}
 
-/-- **Naturality of the covariant derivative of the curvature tensor under local Riemannian
-isometries:** `df_x ((∇_v R)(u, w) s) = (∇_{df_x v} R)(df_x u, df_x w) (df_x s)`. -/
+/-- *Naturality of the covariant derivative of the curvature tensor under local Riemannian
+isometries:* $`df_x((\nabla_v R)(u, w)\, s) = (\nabla_{df_x(v)} R)(df_x(u), df_x(w))(df_x(s))`. -/
 @[simp]
 theorem mfderiv_derivCurvatureTensor (hf : IsLocalRiemannianIsometry I J f) (x : M)
     (v u w s : TangentSpace I x) :
@@ -104,7 +114,7 @@ theorem mfderiv_derivCurvatureTensor (hf : IsLocalRiemannianIsometry I J f) (x :
     hf.mfderiv_leviCivitaConnection_mpullback (hd hW)]
 
 /-- A local Riemannian isometry preserves the covariant derivative of the Ricci tensor:
-`(∇_{df_x v} Ric)(df_x u, df_x w) = (∇_v Ric)(u, w)`. -/
+$`(\nabla_{df_x(v)} \operatorname{Ric})(df_x(u), df_x(w)) = (\nabla_v \operatorname{Ric})(u, w)`. -/
 @[simp]
 theorem derivRicciTensor_mfderiv (hf : IsLocalRiemannianIsometry I J f) (x : M)
     (u w v : TangentSpace I x) :
@@ -118,8 +128,8 @@ theorem derivRicciTensor_mfderiv (hf : IsLocalRiemannianIsometry I J f) (x : M)
   refine Finset.sum_congr rfl fun i _ ↦ ?_
   rw [OrthonormalBasis.map_apply, he, ← hf.mfderiv_derivCurvatureTensor, hf.inner_mfderiv]
 
-/-- The covariant derivative of the curvature tensor vanishes at `f x` exactly when it vanishes
-at `x`. -/
+/-- The covariant derivative of the curvature tensor vanishes at {lean}`f x` exactly when it
+vanishes at {lean}`x`. -/
 theorem derivCurvatureTensor_eq_zero_iff (hf : IsLocalRiemannianIsometry I J f) (x : M) :
     (leviCivitaConnection J N).derivCurvatureTensor (leviCivitaConnection J N) (f x) = 0 ↔
       (leviCivitaConnection I M).derivCurvatureTensor (leviCivitaConnection I M) x = 0 := by
@@ -135,16 +145,16 @@ theorem derivCurvatureTensor_eq_zero_iff (hf : IsLocalRiemannianIsometry I J f) 
     obtain ⟨s, rfl⟩ := hs s'
     simp [← hf.mfderiv_derivCurvatureTensor, h]
 
-/-- Parallel curvature pulls back along a local Riemannian isometry: if `N` has parallel
-curvature, then so does `M`. -/
+/-- Parallel curvature pulls back along a local Riemannian isometry: if {lean}`N` has parallel
+curvature, then so does {lean}`M`. -/
 theorem hasParallelCurvature (hf : IsLocalRiemannianIsometry I J f)
     (h : (leviCivitaConnection J N).HasParallelCurvature) :
     (leviCivitaConnection I M).HasParallelCurvature := by
   rw [hasParallelCurvature_iff] at h ⊢
   exact fun x ↦ (hf.derivCurvatureTensor_eq_zero_iff x).1 (h (f x))
 
-/-- Along a surjective local Riemannian isometry, such as a Riemannian covering, `N` has parallel
-curvature exactly when `M` does. -/
+/-- Along a surjective local Riemannian isometry, such as a Riemannian covering, {lean}`N` has
+parallel curvature exactly when {lean}`M` does. -/
 theorem hasParallelCurvature_iff_of_surjective (hf : IsLocalRiemannianIsometry I J f)
     (hs : Function.Surjective f) :
     (leviCivitaConnection J N).HasParallelCurvature ↔

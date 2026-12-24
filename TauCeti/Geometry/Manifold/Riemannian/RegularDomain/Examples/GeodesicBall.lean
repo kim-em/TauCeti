@@ -10,48 +10,54 @@ public import TauCeti.Geometry.Manifold.Riemannian.RegularDomain.ConcaveLevelSet
 public import TauCeti.Geometry.Manifold.Riemannian.Restriction.Basic
 import TauCeti.Geometry.Manifold.Boundary.DefiningFunction.Sublevel
 import TauCeti.Geometry.Manifold.Riemannian.Isometry.Restriction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Small closed geodesic balls are regular domains with strictly convex boundary
 
-Let `(M, g)` be a boundaryless Riemannian manifold whose metric space structure is its Riemannian
-distance, and let `p ∈ M`. On a normal ball `B(p, r)` the squared distance `d(p, ·)²` is smooth,
-and its differential vanishes only at `p`. So for every open `W ⊆ B(p, r)` and every `c ≠ 0`, the
-value `c` is a regular value of `d(p, ·)²` on the open submanifold `W`
-(`TauCeti.Manifold.IsNormalDomain.isRegularValue_dist_sq_comp_subtypeVal`). For `R ≠ 0` the
-sublevel `{z ∈ W | d(p, z)² ≤ R²}` is therefore a Riemannian manifold with boundary
-(`TauCeti.geodesicBallSublevelChartedSpace`, `TauCeti.geodesicBallSublevelRiemannianBundle`):
-a regular domain of `W`, with the metric restricted from `M` and the defining function
-`R² - d(p, ·)²`. Its manifold boundary is the geodesic sphere `{z ∈ W | d(p, z) = |R|}`
-(`TauCeti.boundary_geodesicBallSublevel`). When `closedBall p R ⊆ W`, the sublevel is the closed
-geodesic ball `closedBall p R` (`TauCeti.image_subtypeVal_geodesicBallSublevel`), and it is
-compact as soon as the closed tangent ball of radius `R ≥ 0` lies in the normal domain, for
-instance for `R < r` (`TauCeti.compactSpace_geodesicBallSublevel`).
+Let $`(M, g)` be a boundaryless Riemannian manifold whose metric space structure is its Riemannian
+distance, and let $`p \in M`. On a normal ball $`B(p, r)` the squared distance $`d(p, \cdot)^2` is
+smooth, and its differential vanishes only at $`p`. So for every open $`W \subseteq B(p, r)` and
+every $`c \ne 0`, the value $`c` is a regular value of $`d(p, \cdot)^2` on the open submanifold $`W`
+({forward}`TauCeti.Manifold.IsNormalDomain.isRegularValue_dist_sq_comp_subtypeVal`). For $`R \ne 0`
+the sublevel $`\{z \in W \mid d(p, z)^2 \le R^2\}` is therefore a Riemannian manifold with boundary
+({forward}`TauCeti.geodesicBallSublevelChartedSpace`,
+{forward}`TauCeti.geodesicBallSublevelRiemannianBundle`): a regular domain of $`W`, with the metric
+restricted from $`M` and the defining function $`R^2 - d(p, \cdot)^2`. Its manifold boundary is the
+geodesic sphere $`\{z \in W \mid d(p, z) = |R|\}`
+({forward}`TauCeti.boundary_geodesicBallSublevel`). When
+$`\operatorname{closedBall}(p, R) \subseteq W`, the sublevel is the closed geodesic ball
+$`\operatorname{closedBall}(p, R)` ({forward}`TauCeti.image_subtypeVal_geodesicBallSublevel`), and
+it is compact as soon as the closed tangent ball of radius $`R \ge 0` lies in the normal domain, for
+instance for $`R < r` ({forward}`TauCeti.compactSpace_geodesicBallSublevel`).
 
-Its boundary is strictly convex wherever the level sets of `d(p, ·)²` are strictly concave from
-the superlevel sets (`TauCeti.isStrictlyConvexBoundary_geodesicBallSublevel`). Being a normal ball
-is not enough for this: on the unit sphere the normal radius at `p` is `π`, but the geodesic sphere
-of radius `R` is strictly concave from the superlevel sets only for `R < π/2`. What is needed is
-that the Hessian of `d(p, ·)²`, which is `2 g` at `p`, stays positive definite. This holds on every
-small enough normal ball (`TauCeti.Manifold.exists_isNormalDomain_ball_norm_sq_le_hessian_dist_sq`),
-so every point is the centre of a normal ball `B(p, r)` on which the level sets of `d(p, ·)²` are
-strictly concave from the superlevel sets away from `p`
-(`TauCeti.exists_isNormalDomain_ball_isStrictlyConcaveLevelSetOn_dist_sq`). For such `r` and
-`0 < R < r`, the closed geodesic ball `closedBall p R`, as a regular domain of `B(p, r)`, is
-compact with strictly convex boundary
-(`TauCeti.exists_isNormalDomain_ball_compactSpace_isStrictlyConvexBoundary_geodesicBallSublevel`).
+Its boundary is strictly convex wherever the level sets of $`d(p, \cdot)^2` are strictly concave
+from the superlevel sets ({forward}`TauCeti.isStrictlyConvexBoundary_geodesicBallSublevel`). Being a
+normal ball is not enough for this: on the unit sphere the normal radius at $`p` is $`\pi`, but the
+geodesic sphere of radius $`R` is strictly concave from the superlevel sets only for $`R < \pi/2`.
+What is needed is that the Hessian of $`d(p, \cdot)^2`, which is $`2 g` at $`p`, stays positive
+definite. This holds on every small enough normal ball
+({name}`TauCeti.Manifold.exists_isNormalDomain_ball_norm_sq_le_hessian_dist_sq`), so every point is
+the centre of a normal ball $`B(p, r)` on which the level sets of $`d(p, \cdot)^2` are strictly
+concave from the superlevel sets away from $`p`
+({forward}`TauCeti.exists_isNormalDomain_ball_isStrictlyConcaveLevelSetOn_dist_sq`). For such $`r`
+and $`0 < R < r`, the closed geodesic ball $`\operatorname{closedBall}(p, R)`, as a regular domain
+of $`B(p, r)`, is compact with strictly convex boundary
+({forward}`TauCeti.exists_isNormalDomain_ball_compactSpace_isStrictlyConvexBoundary_geodesicBallSublevel`).
 For centers in a compact set, the theorem
-`exists_pos_isNormalDomain_ball_compactSpace_isStrictlyConvexBoundary_geodesicBallSublevel`
-in the `IsCompact` namespace supplies a single radius.
+{forward (full := IsCompact.exists_pos_isNormalDomain_ball_compactSpace_isStrictlyConvexBoundary_geodesicBallSublevel)}`exists_pos_isNormalDomain_ball_compactSpace_isStrictlyConvexBoundary_geodesicBallSublevel`
+in the {name}`IsCompact` namespace supplies a single radius.
 
 ## References
 
-* J. M. Lee, *Introduction to Riemannian Manifolds*, 2nd ed., Graduate Texts in Mathematics 176,
+* J. M. Lee, _Introduction to Riemannian Manifolds_, 2nd ed., Graduate Texts in Mathematics 176,
   Springer, 2018, Chapter 6, Lemma 6.16 and Theorem 6.17.
 * G. P. Paternain, M. Salo, G. Uhlmann, *Geometric Inverse Problems, with Emphasis on Two
   Dimensions*, Cambridge University Press (2023), Example 3.1.4.
-* Related formalizations: <https://github.com/frenzymath/lean-eval-submissions> and
-  <https://github.com/frenzymath/PoincareConjecture>.
+* Related formalizations: {url}`https://github.com/frenzymath/lean-eval-submissions` and
+  {url}`https://github.com/frenzymath/PoincareConjecture`.
 -/
 
 public section
@@ -75,16 +81,16 @@ namespace TauCeti
 
 namespace Manifold.IsNormalDomain
 
-/-- On an open set `W` inside a metric normal ball about `p`, the squared distance from `p` is
-smooth. -/
+/-- On an open set {lean}`W` inside a metric normal ball about {lean}`p`, the squared distance from
+{lean}`p` is smooth. -/
 theorem contMDiff_dist_sq_comp_subtypeVal (h : IsNormalDomain I M p U)
     (hU : Metric.ball 0 r ⊆ U) (hW : (W : Set M) ⊆ Metric.ball p r) :
     ContMDiff I 𝓘(ℝ) ∞ (fun z : W ↦ dist p (z : M) ^ 2) :=
   (h.contMDiffOn_dist_sq hU).comp_contMDiff contMDiff_subtypeVal fun z ↦ hW z.property
 
-/-- On an open set `W` inside a metric normal ball about `p`, every nonzero value of the squared
-distance from `p` is a regular value: its differential vanishes only at `p`, where it takes the
-value `0`. -/
+/-- On an open set {lean}`W` inside a metric normal ball about {lean}`p`, every nonzero value of the
+squared distance from {lean}`p` is a regular value: its differential vanishes only at {lean}`p`,
+where it takes the value $`0`. -/
 theorem isRegularValue_dist_sq_comp_subtypeVal (h : IsNormalDomain I M p U)
     (hU : Metric.ball 0 r ⊆ U) (hW : (W : Set M) ⊆ Metric.ball p r) {c : ℝ} (hc : c ≠ 0) :
     IsRegularValue I 𝓘(ℝ) (fun z : W ↦ dist p (z : M) ^ 2) c := by
@@ -109,9 +115,9 @@ private theorem isStrictlyConcaveLevelSetOn_dist_sq_of_hessian_bound
     ⟨h.mvfderiv_dist_sq_ne_zero subset_rfl hq.1 hq.2, fun v hv _ ↦
       (pow_pos (norm_pos_iff.2 hv) 2).trans_le (hH q hq.1 v)⟩
 
-/-- **Small geodesic spheres are concave from the superlevel sets.** Every point `p` is the centre
-of a normal ball `B(p, r)`, `r > 0`, on which the level set of the squared distance from `p`
-through every point other than `p` is strictly concave from the superlevel sets. -/
+/-- *Small geodesic spheres are concave from the superlevel sets.* Every point {lean}`p` is the
+centre of a normal ball $`B(p, r)`, $`r > 0`, on which the level set of the squared distance from
+{lean}`p` through every point other than {lean}`p` is strictly concave from the superlevel sets. -/
 theorem exists_isNormalDomain_ball_isStrictlyConcaveLevelSetOn_dist_sq (p : M) :
     ∃ r > 0, IsNormalDomain I M p (Metric.ball 0 r) ∧
       IsStrictlyConcaveLevelSetOn I (fun x ↦ dist p x ^ 2) (Metric.ball p r \ {p}) := by
@@ -124,23 +130,25 @@ section Sublevel
 variable (h : IsNormalDomain I M p U) (hU : Metric.ball 0 r ⊆ U)
   (hW : (W : Set M) ⊆ Metric.ball p r) (hR : R ≠ 0) {n : ℕ} (hn : finrank ℝ E = n + 1)
 
-/-- The half-space atlas of the sublevel `{z ∈ W | d(p, z)² ≤ R²}` of an open set `W` inside a
-metric normal ball about `p`: `TauCeti.scalarRegularSublevelChartedSpace` for the squared distance
-from `p` at its regular value `R²`. -/
+/-- The half-space atlas of the sublevel $`\{z \in W \mid d(p, z)^2 \le R^2\}` of an open set
+{lean}`W` inside a metric normal ball about {lean}`p`:
+{name}`TauCeti.scalarRegularSublevelChartedSpace` for the squared distance from {lean}`p` at its
+regular value $`R^2`. -/
 abbrev geodesicBallSublevelChartedSpace :
     ChartedSpace (EuclideanHalfSpace (n + 1)) {z : W | dist p (z : M) ^ (2 : ℕ) ≤ R ^ (2 : ℕ)} :=
   scalarRegularSublevelChartedSpace ((h.contMDiff_dist_sq_comp_subtypeVal hU hW).of_le
     ENat.LEInfty.out) (h.isRegularValue_dist_sq_comp_subtypeVal hU hW (pow_ne_zero 2 hR)) hn
 
-/-- The sublevel `{z ∈ W | d(p, z)² ≤ R²}` is a smooth manifold with boundary. -/
+/-- The sublevel $`\{z \in W \mid d(p, z)^2 \le R^2\}` is a smooth manifold with boundary. -/
 theorem isManifold_geodesicBallSublevel :
     letI := geodesicBallSublevelChartedSpace h hU hW hR hn
     IsManifold (𝓡∂ (n + 1)) ∞ {z : W | dist p (z : M) ^ (2 : ℕ) ≤ R ^ (2 : ℕ)} :=
   isManifold_scalarRegularSublevel (h.isRegularValue_dist_sq_comp_subtypeVal hU hW
     (pow_ne_zero 2 hR)) hn ENat.LEInfty.out (h.contMDiff_dist_sq_comp_subtypeVal hU hW)
 
-/-- The metric of `M`, restricted to `W`, pulled back to the sublevel `{z ∈ W | d(p, z)² ≤ R²}`
-along its inclusion: `TauCeti.scalarRegularSublevelMetric` for the squared distance at `R²`. -/
+/-- The metric of {lean}`M`, restricted to {lean}`W`, pulled back to the sublevel
+$`\{z \in W \mid d(p, z)^2 \le R^2\}` along its inclusion:
+{name}`TauCeti.scalarRegularSublevelMetric` for the squared distance at $`R^2`. -/
 abbrev geodesicBallSublevelRiemannianBundle :
     letI := geodesicBallSublevelChartedSpace h hU hW hR hn
     RiemannianBundle (fun z : {z : W | dist p (z : M) ^ (2 : ℕ) ≤ R ^ (2 : ℕ)} ↦
@@ -150,7 +158,7 @@ abbrev geodesicBallSublevelRiemannianBundle :
   ⟨(scalarRegularSublevelMetric (h.contMDiff_dist_sq_comp_subtypeVal hU hW)
     (h.isRegularValue_dist_sq_comp_subtypeVal hU hW (pow_ne_zero 2 hR)) hn).toRiemannianMetric⟩
 
-/-- The metric `TauCeti.geodesicBallSublevelRiemannianBundle` is smooth. -/
+/-- The metric {name}`TauCeti.geodesicBallSublevelRiemannianBundle` is smooth. -/
 theorem isContMDiffRiemannianBundle_geodesicBallSublevel :
     letI := geodesicBallSublevelChartedSpace h hU hW hR hn
     haveI := isManifold_geodesicBallSublevel h hU hW hR hn
@@ -160,9 +168,9 @@ theorem isContMDiffRiemannianBundle_geodesicBallSublevel :
   isContMDiffRiemannianBundle_scalarRegularSublevel (h.contMDiff_dist_sq_comp_subtypeVal hU hW)
     (h.isRegularValue_dist_sq_comp_subtypeVal hU hW (pow_ne_zero 2 hR)) hn
 
-/-- **The boundary of the geodesic-ball sublevel is the geodesic sphere.** For its half-space
-atlas, the manifold boundary of the sublevel `{z ∈ W | d(p, z)² ≤ R²}` consists of its points at
-distance `|R|` from `p`. -/
+/-- *The boundary of the geodesic-ball sublevel is the geodesic sphere.* For its half-space atlas,
+the manifold boundary of the sublevel $`\{z \in W \mid d(p, z)^2 \le R^2\}` consists of its points
+at distance $`|R|` from {lean}`p`. -/
 theorem boundary_geodesicBallSublevel :
     letI := geodesicBallSublevelChartedSpace h hU hW hR hn
     (𝓡∂ (n + 1)).boundary {z : W | dist p (z : M) ^ (2 : ℕ) ≤ R ^ (2 : ℕ)} =
@@ -172,8 +180,8 @@ theorem boundary_geodesicBallSublevel :
   ext z
   rw [mem_ofPred_eq, mem_ofPred_eq, sq_eq_sq_iff_abs_eq_abs, abs_of_nonneg dist_nonneg]
 
-/-- A point of the sublevel `{z ∈ W | d(p, z)² ≤ R²}` lies on its manifold boundary exactly when
-it is at distance `|R|` from `p`. -/
+/-- A point of the sublevel $`\{z \in W \mid d(p, z)^2 \le R^2\}` lies on its manifold boundary
+exactly when it is at distance $`|R|` from {lean}`p`. -/
 theorem mem_boundary_geodesicBallSublevel_iff
     (z : {z : W | dist p (z : M) ^ (2 : ℕ) ≤ R ^ (2 : ℕ)}) :
     letI := geodesicBallSublevelChartedSpace h hU hW hR hn
@@ -181,11 +189,11 @@ theorem mem_boundary_geodesicBallSublevel_iff
       dist p ((z : W) : M) = |R| := by
   rw [boundary_geodesicBallSublevel h hU hW hR hn, mem_ofPred_eq]
 
-/-- **Small closed geodesic balls have strictly convex boundary.** Let `W` be an open set inside
-a metric normal ball `B(p, r)`. If the level sets of the squared distance from `p` are strictly
-concave from the superlevel sets on `W ∖ {p}`, then for every `R ≠ 0` the regular domain
-`{z ∈ W | d(p, z)² ≤ R²}` of `W`, with its half-space atlas and the metric restricted from `M`, has
-strictly convex boundary. -/
+/-- *Small closed geodesic balls have strictly convex boundary.* Let {lean}`W` be an open set inside
+a metric normal ball $`B(p, r)`. If the level sets of the squared distance from {lean}`p` are
+strictly concave from the superlevel sets on $`W \setminus \{p\}`, then for every $`R \ne 0` the
+regular domain $`\{z \in W \mid d(p, z)^2 \le R^2\}` of {lean}`W`, with its half-space atlas and the
+metric restricted from {lean}`M`, has strictly convex boundary. -/
 theorem isStrictlyConvexBoundary_geodesicBallSublevel
     (hconc : IsStrictlyConcaveLevelSetOn I (fun x ↦ dist p x ^ 2) ((W : Set M) \ {p})) :
     letI := geodesicBallSublevelChartedSpace h hU hW hR hn
@@ -222,9 +230,10 @@ theorem isStrictlyConvexBoundary_geodesicBallSublevel
 
 end Sublevel
 
-/-- **The sublevel is the closed geodesic ball.** If the closed ball `closedBall p R`, `R ≥ 0`,
-lies in the open set `W`, then as a subset of `M` the sublevel `{z ∈ W | d(p, z)² ≤ R²}` is
-`closedBall p R`. -/
+/-- *The sublevel is the closed geodesic ball.* If the closed ball
+$`\operatorname{closedBall}(p, R)`, $`R \ge 0`, lies in the open set {lean}`W`, then as a subset of
+{lean}`M` the sublevel $`\{z \in W \mid d(p, z)^2 \le R^2\}` is $`\operatorname{closedBall}(p, R)`.
+-/
 theorem image_subtypeVal_geodesicBallSublevel (hR : 0 ≤ R) (hRW : Metric.closedBall p R ⊆ W) :
     (Subtype.val : W → M) '' {z : W | dist p (z : M) ^ (2 : ℕ) ≤ R ^ (2 : ℕ)} =
       Metric.closedBall p R := by
@@ -234,18 +243,18 @@ theorem image_subtypeVal_geodesicBallSublevel (hR : 0 ≤ R) (hRW : Metric.close
   rw [pow_le_pow_iff_left₀ dist_nonneg hR two_ne_zero]
   exact ⟨fun ⟨_, hx⟩ ↦ hx, fun hx ↦ ⟨hRW (Metric.mem_closedBall'.2 hx), hx⟩⟩
 
-/-- **Small closed geodesic balls are compact.** If the closed tangent ball of radius `R ≥ 0` lies
-in a normal domain at `p` and the closed ball `closedBall p R` lies in the open set `W`, then the
-sublevel `{z ∈ W | d(p, z)² ≤ R²}` is compact. -/
+/-- *Small closed geodesic balls are compact.* If the closed tangent ball of radius $`R \ge 0` lies
+in a normal domain at {lean}`p` and the closed ball $`\operatorname{closedBall}(p, R)` lies in the
+open set {lean}`W`, then the sublevel $`\{z \in W \mid d(p, z)^2 \le R^2\}` is compact. -/
 theorem isCompact_geodesicBallSublevel (h : IsNormalDomain I M p U)
     (hRU : Metric.closedBall 0 R ⊆ U) (hR : 0 ≤ R) (hRW : Metric.closedBall p R ⊆ W) :
     IsCompact {z : W | dist p (z : M) ^ (2 : ℕ) ≤ R ^ (2 : ℕ)} := by
   rw [Topology.IsEmbedding.subtypeVal.isCompact_iff, image_subtypeVal_geodesicBallSublevel hR hRW]
   exact h.isCompact_closedBall hRU
 
-/-- **Small closed geodesic balls are compact manifolds.** Under the hypotheses of
-`TauCeti.isCompact_geodesicBallSublevel`, the sublevel `{z ∈ W | d(p, z)² ≤ R²}` is a compact
-space. -/
+/-- *Small closed geodesic balls are compact manifolds.* Under the hypotheses of
+{name}`TauCeti.isCompact_geodesicBallSublevel`, the sublevel $`\{z \in W \mid d(p, z)^2 \le R^2\}`
+is a compact space. -/
 theorem compactSpace_geodesicBallSublevel (h : IsNormalDomain I M p U)
     (hRU : Metric.closedBall 0 R ⊆ U) (hR : 0 ≤ R) (hRW : Metric.closedBall p R ⊆ W) :
     CompactSpace {z : W | dist p (z : M) ^ (2 : ℕ) ≤ R ^ (2 : ℕ)} :=
@@ -286,11 +295,11 @@ end IsCompact
 
 namespace TauCeti
 
-/-- **Small closed geodesic balls** (the closed-ball part of Paternain–Salo–Uhlmann, Example
-3.1.4). Every point `p` of `M`, of dimension `n + 1`, is the centre of a normal ball `B(p, r)`,
-`r > 0`, such that for every `0 < R < r` the regular domain `{z ∈ B(p, r) | d(p, z)² ≤ R²}` of
-`B(p, r)`, which is the closed geodesic ball `closedBall p R`, is compact and has strictly convex
-boundary. -/
+/-- *Small closed geodesic balls* (the closed-ball part of Paternain–Salo–Uhlmann, Example 3.1.4).
+Every point {lean}`p` of {lean}`M`, of dimension $`n + 1`, is the centre of a normal ball
+$`B(p, r)`, $`r > 0`, such that for every $`0 < R < r` the regular domain
+$`\{z \in B(p, r) \mid d(p, z)^2 \le R^2\}` of $`B(p, r)`, which is the closed geodesic ball
+$`\operatorname{closedBall}(p, R)`, is compact and has strictly convex boundary. -/
 theorem exists_isNormalDomain_ball_compactSpace_isStrictlyConvexBoundary_geodesicBallSublevel
     (p : M) {n : ℕ} (hn : finrank ℝ E = n + 1) :
     ∃ r > 0, ∃ h : IsNormalDomain I M p (Metric.ball 0 r), ∀ R (hR : 0 < R), R < r →

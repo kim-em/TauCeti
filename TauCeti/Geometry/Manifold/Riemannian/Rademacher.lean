@@ -11,44 +11,48 @@ import TauCeti.Geometry.Manifold.Riemannian.MetricBridge
 import TauCeti.MeasureTheory.Function.Gluing
 import TauCeti.Topology.EMetricSpace.Lipschitz
 public import TauCeti.Geometry.Manifold.Riemannian.VolumeDensity.Null
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Rademacher's theorem on Riemannian manifolds
 
-Let `M` be a manifold, possibly with boundary or corners, modelled on a finite-dimensional real
+Let $`M` be a manifold, possibly with boundary or corners, modelled on a finite-dimensional real
 normed space, whose extended distance is the Riemannian distance of a continuous Riemannian
-metric. A map from `M` to a finite-dimensional real normed space that is locally Lipschitz on an
-open set `U` is differentiable at almost every point of `U`: the points of `U` where it is not
-differentiable form a chartwise null set, and so a set of Riemannian volume zero when `M` is
-Lindelöf. In the other direction, a map from a finite-dimensional real normed space into `M`
+metric. A map from $`M` to a finite-dimensional real normed space that is locally Lipschitz on an
+open set $`U` is differentiable at almost every point of $`U`: the points of $`U` where it is not
+differentiable form a chartwise null set, and so a set of Riemannian volume zero when $`M` is
+Lindelöf. In the other direction, a map from a finite-dimensional real normed space into $`M`
 that is locally Lipschitz on an open set is differentiable at almost every point of that set for
 any additive Haar measure: near each point it reads, through the chart at its image, as a locally
 Lipschitz map between normed spaces.
 
-Inverses of extended charts are locally Lipschitz into `M` on the interior of their targets
-(`TauCeti.IsRiemannianManifold.exists_lipschitzOnWith_of_contMDiffAt`), so in such a chart the map
-reads as a locally Lipschitz map between normed spaces, to which the Euclidean Rademacher theorem
-`LocallyLipschitzOn.ae_differentiableAt_of_mem` applies. The boundary points of `M` form a null
-set (`TauCeti.isNullSet_boundary`).
+Inverses of extended charts are locally Lipschitz into $`M` on the interior of their targets
+({name}`TauCeti.IsRiemannianManifold.exists_lipschitzOnWith_of_contMDiffAt`), so in such a chart the
+map reads as a locally Lipschitz map between normed spaces, to which the Euclidean Rademacher
+theorem {name}`LocallyLipschitzOn.ae_differentiableAt_of_mem` applies. The boundary points of $`M`
+form a null set ({name}`TauCeti.isNullSet_boundary`).
 
 ## Main results
 
-* `LocallyLipschitzOn.comp_extChartAt_symm`: a map locally Lipschitz on an open set `U`, read
-  through the inverse of an extended chart, is locally Lipschitz on the interior of the chart
-  target, within the preimage of `U`.
-* `LocallyLipschitzOn.isNullSet_setOf_not_mdifferentiableAt`: the points of an open set `U` at
-  which a map locally Lipschitz on `U` is not differentiable form a null set.
-* `LocallyLipschitzOn.ae_mdifferentiableAt_of_mem`: such a map is differentiable at almost every
-  point of `U` for the Riemannian volume.
-* `LocallyLipschitz.ae_mdifferentiableAt` and `LipschitzWith.ae_mdifferentiableAt`: a locally
-  Lipschitz map is differentiable almost everywhere.
-* `LocallyLipschitzOn.ae_restrict_mdifferentiableAt`: in the reverse direction, a map from a
-  finite-dimensional real normed space into `M` that is locally Lipschitz on an open set `O` is
-  differentiable at almost every point of `O`, for any additive Haar measure.
+* {forward}`LocallyLipschitzOn.comp_extChartAt_symm`: a map locally Lipschitz on an open set $`U`,
+  read through the inverse of an extended chart, is locally Lipschitz on the interior of the chart
+  target, within the preimage of $`U`.
+* {forward}`LocallyLipschitzOn.isNullSet_setOf_not_mdifferentiableAt`: the points of an open set
+  $`U` at which a map locally Lipschitz on $`U` is not differentiable form a null set.
+* {forward}`LocallyLipschitzOn.ae_mdifferentiableAt_of_mem`: such a map is differentiable at almost
+  every point of $`U` for the Riemannian volume.
+* {forward}`LocallyLipschitz.ae_mdifferentiableAt` and
+  {forward}`LipschitzWith.ae_mdifferentiableAt`: a locally Lipschitz map is differentiable almost
+  everywhere.
+* {forward}`LocallyLipschitzOn.ae_restrict_mdifferentiableAt`: in the reverse direction, a map from
+  a finite-dimensional real normed space into $`M` that is locally Lipschitz on an open set $`O` is
+  differentiable at almost every point of $`O`, for any additive Haar measure.
 
 ## References
 
-* H. Federer, *Geometric Measure Theory*, Springer, 1969, Theorem 3.1.6.
+* H. Federer, _Geometric Measure Theory_, Springer, 1969, Theorem 3.1.6.
 -/
 
 public section
@@ -64,9 +68,9 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 namespace LocallyLipschitzOn
 
-/-- A map locally Lipschitz on an open set `U` of a Riemannian manifold, read through the inverse
-of an extended chart, is locally Lipschitz on the interior of the chart target, intersected with
-the preimage of `U`. -/
+/-- A map locally Lipschitz on an open set {lean}`U` of a Riemannian manifold, read through the
+inverse of an extended chart, is locally Lipschitz on the interior of the chart target, intersected
+with the preimage of {lean}`U`. -/
 theorem comp_extChartAt_symm {X : Type*} [PseudoEMetricSpace X] {g : M → X}
     (hg : LocallyLipschitzOn U g) (hU : IsOpen U) (p : M) :
     LocallyLipschitzOn (interior (extChartAt I p).target ∩ (extChartAt I p).symm ⁻¹' U)
@@ -91,8 +95,8 @@ variable [FiniteDimensional ℝ E] {F : Type*} [NormedAddCommGroup F] [NormedSpa
 
 namespace LocallyLipschitzOn
 
-/-- **Rademacher's theorem on a Riemannian manifold**, chartwise form. The points of an open set
-`U` at which a map locally Lipschitz on `U` is not differentiable form a null set. -/
+/-- *Rademacher's theorem on a Riemannian manifold*, chartwise form. The points of an open set
+{lean}`U` at which a map locally Lipschitz on {lean}`U` is not differentiable form a null set. -/
 theorem isNullSet_setOf_not_mdifferentiableAt [MeasurableSpace E] [BorelSpace E]
     (hf : LocallyLipschitzOn U f) (hU : IsOpen U) :
     TauCeti.IsNullSet I {x | x ∈ U ∧ ¬MDifferentiableAt I 𝓘(ℝ, F) f x} := by
@@ -121,8 +125,8 @@ theorem isNullSet_setOf_not_mdifferentiableAt [MeasurableSpace E] [BorelSpace E]
   · exact Or.inr ⟨hx.1, hxi, hx.2⟩
   · exact Or.inl ((I.isBoundaryPoint_iff_not_isInteriorPoint x).2 hxi)
 
-/-- **Rademacher's theorem on a Riemannian manifold.** On a Lindelöf manifold, a map locally
-Lipschitz on an open set `U` is differentiable at almost every point of `U` for the Riemannian
+/-- *Rademacher's theorem on a Riemannian manifold.* On a Lindelöf manifold, a map locally Lipschitz
+on an open set {lean}`U` is differentiable at almost every point of {lean}`U` for the Riemannian
 volume. -/
 theorem ae_mdifferentiableAt_of_mem [MeasurableSpace M] [BorelSpace M] [LindelofSpace M]
     (hf : LocallyLipschitzOn U f) (hU : IsOpen U) :
@@ -133,7 +137,7 @@ theorem ae_mdifferentiableAt_of_mem [MeasurableSpace M] [BorelSpace M] [Lindelof
 
 end LocallyLipschitzOn
 
-/-- **Rademacher's theorem on a Riemannian manifold.** On a Lindelöf manifold, a locally
+/-- *Rademacher's theorem on a Riemannian manifold.* On a Lindelöf manifold, a locally
 Lipschitz map is differentiable almost everywhere for the Riemannian volume. -/
 theorem LocallyLipschitz.ae_mdifferentiableAt [MeasurableSpace M] [BorelSpace M]
     [LindelofSpace M] (hf : LocallyLipschitz f) :
@@ -141,7 +145,7 @@ theorem LocallyLipschitz.ae_mdifferentiableAt [MeasurableSpace M] [BorelSpace M]
   simpa only [mem_univ, forall_const] using
     (locallyLipschitzOn_univ.2 hf).ae_mdifferentiableAt_of_mem (I := I) isOpen_univ
 
-/-- **Rademacher's theorem on a Riemannian manifold.** On a Lindelöf manifold, a Lipschitz map is
+/-- *Rademacher's theorem on a Riemannian manifold.* On a Lindelöf manifold, a Lipschitz map is
 differentiable almost everywhere for the Riemannian volume. -/
 theorem LipschitzWith.ae_mdifferentiableAt [MeasurableSpace M] [BorelSpace M]
     [LindelofSpace M] {K : ℝ≥0} (hf : LipschitzWith K f) :
@@ -157,9 +161,9 @@ variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimension
 attribute [local instance] normedAddCommGroupTangentSpaceVectorSpace
   normedSpaceTangentSpaceVectorSpace
 
-/-- **Rademacher's theorem for maps into a Riemannian manifold.** A map from a
-finite-dimensional real normed space into `M` that is locally Lipschitz on an open set `O` is
-differentiable at almost every point of `O`, for any additive Haar measure. -/
+/-- *Rademacher's theorem for maps into a Riemannian manifold.* A map from a finite-dimensional real
+normed space into {lean}`M` that is locally Lipschitz on an open set {lean}`O` is differentiable at
+almost every point of {lean}`O`, for any additive Haar measure. -/
 theorem _root_.LocallyLipschitzOn.ae_restrict_mdifferentiableAt {f : F → M} {O : Set F}
     (hf : LocallyLipschitzOn O f) (hO : IsOpen O) {μ : Measure F} [Measure.IsAddHaarMeasure μ] :
     ∀ᵐ x ∂μ.restrict O, MDifferentiableAt 𝓘(ℝ, F) I f x := by

@@ -10,6 +10,8 @@ public import TauCeti.Geometry.Manifold.Riemannian.Isometry.Ext
 -- Nil uses the model-space atlas; read vector-field regularity in that atlas.
 import all TauCeti.Geometry.Manifold.Riemannian.Nil.Basic
 
+set_option doc.verso true
+
 /-!
 # The full isometry group of Nil
 
@@ -17,13 +19,13 @@ The stabilizer of the identity consists exactly of the orthogonal automorphisms.
 The Ricci tensor singles out the central line. Naturality of the Levi-Civita
 connection then forces the sign on that line to equal the determinant of the
 horizontal orthogonal map. First-order uniqueness identifies the isometry with
-that automorphism. Consequently the full isometry group is `Nil ⋊ O(2)`.
+that automorphism. Consequently the full isometry group is $`\operatorname{Nil} \rtimes O(2)`.
 
 ## References
 
-* P. Scott, *The geometries of 3-manifolds*, Bull. London Math. Soc. 15 (1983),
+* P. Scott, _The geometries of 3-manifolds_, Bull. London Math. Soc. 15 (1983),
   401–487, Section 4 (Nil).
-* J. M. Lee, *Introduction to Riemannian Manifolds*, second edition,
+* J. M. Lee, _Introduction to Riemannian Manifolds_, second edition,
   Propositions 5.13 and 5.22 (connection naturality and first-order uniqueness).
 -/
 
@@ -251,8 +253,8 @@ theorem semidirectProductToIsom_surjective : Function.Surjective semidirectProdu
   simpa [Ψ, semidirectProductToIsom_apply, RiemannianIsometry.mul_apply,
     ← map_inv] using congrArg (fun q : Nil => Φ 1 * q) h
 
-/-- The full Riemannian isometry group of Nil is `Nil ⋊ O(2)`, with its canonical
-translation and orthogonal actions. This is an isomorphism of groups. -/
+/-- The full Riemannian isometry group of Nil is $`\operatorname{Nil} \rtimes O(2)`, with its
+canonical translation and orthogonal actions. This is an isomorphism of groups. -/
 def semidirectProductIsomMulEquiv :
     Nil ⋊[orthogonalMulAut] Matrix.orthogonalGroup (Fin 2) ℝ ≃* Isom J Nil :=
   MulEquiv.ofBijective semidirectProductToIsom

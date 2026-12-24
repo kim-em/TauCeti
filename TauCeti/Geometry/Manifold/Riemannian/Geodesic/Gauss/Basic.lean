@@ -9,41 +9,50 @@ public import TauCeti.Geometry.Manifold.Riemannian.Geodesic.ConstantSpeed
 public import TauCeti.Geometry.Manifold.Riemannian.Geodesic.Exponential
 public import TauCeti.Geometry.Manifold.Riemannian.VariationField
 import Mathlib.Analysis.InnerProductSpace.Calculus
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Gauss lemma for the Riemannian exponential map
 
 The Gauss lemma says that the differential of the exponential map preserves the radial component
-of a tangent vector.  If `v` belongs to the natural domain of `exp_p`, then
+of a tangent vector.  If $`v` belongs to the natural domain of $`\exp_p`, then
 
-`<d(exp_p)_v(v), d(exp_p)_v(w)> = <v, w>`.
+$`<d(\exp_p)_v(v), d(\exp_p)_v(w)> = <v, w>`.
 
-The proof uses the radial variation `F(u,t) = exp_p(t (v + u w))`.  Its `t`-curves are geodesics,
-so they have constant speed.  Metric compatibility and the symmetry of the two mixed covariant
-derivatives turn the derivative in `t` of `<∂_u F, ∂_t F>` into `<v,w>`.  Integrating from
-`t = 0`, where the transverse field vanishes, gives the identity at `t = 1`.
+The proof uses the radial variation $`F(u,t) = \exp_p(t (v + u w))`. Its $`t`-curves are geodesics,
+so they have constant speed. Metric compatibility and the symmetry of the two mixed covariant
+derivatives turn the derivative in $`t` of $`\langle \partial_u F, \partial_t F \rangle` into
+$`<v,w>`. Integrating from $`t = 0`, where the transverse field vanishes, gives the identity at
+$`t = 1`.
 
 The statement is made on the full natural domain of the exponential map.  In particular, every
 normal domain inherits it without choosing a smaller ball.
 
 ## Main result
 
-* `TauCeti.Manifold.inner_mfderiv_riemannianExp_radial`: the differential of the exponential map
-  preserves inner products with the radial direction.
-* `TauCeti.Manifold.norm_mfderiv_riemannianExp_radial`: the differential of the exponential map
-  preserves the norm of the radial direction.
-* `TauCeti.Manifold.inner_mfderiv_riemannianExp_unit_radial` and
-  `TauCeti.Manifold.inner_mfderiv_riemannianExp_radial_angular`: unit radial directions stay unit,
-  and stay orthogonal to perpendicular directions, under the differential of the exponential map.
+* {forward}`TauCeti.Manifold.inner_mfderiv_riemannianExp_radial`: the differential of the
+  exponential map preserves inner products with the radial direction.
+* {forward}`TauCeti.Manifold.norm_mfderiv_riemannianExp_radial`: the differential of the exponential
+  map preserves the norm of the radial direction.
+* {forward}`TauCeti.Manifold.inner_mfderiv_riemannianExp_unit_radial` and
+  {forward}`TauCeti.Manifold.inner_mfderiv_riemannianExp_radial_angular`: unit radial directions
+  stay unit, and stay orthogonal to perpendicular directions, under the differential of the
+  exponential map.
 
 ## References
 
-* M. P. do Carmo, *Riemannian Geometry*, Birkhäuser, 1992, Ch. 3, §3, Lemma 3.5.
-* J. M. Lee, *Introduction to Riemannian Manifolds*, GTM 176, 2nd ed., 2018, Lemma 6.3.
-* The organization follows `DoCarmoLib/Riemannian/Exponential/GaussLemma.lean` in the
-  Apache-2.0 [`frenzymath/Poincare-Conjecture`](https://github.com/frenzymath/Poincare-Conjecture)
-  repository, revision `24f32e4d600878bfaac6bc2f2f9324175571c321`, replacing its chart-level
-  connection and exponential-map infrastructure with Tau Ceti's intrinsic APIs.
+* M. P. do Carmo, _Riemannian Geometry_, Birkhäuser, 1992, Ch. 3, §3, Lemma 3.5.
+* J. M. Lee, _Introduction to Riemannian Manifolds_, GTM 176, 2nd ed., 2018, Lemma 6.3.
+* The organization follows [DoCarmoLib/Riemannian/Exponential/GaussLemma.lean][GaussLemma] in the
+  Apache-2.0 [frenzymath/Poincare-Conjecture](https://github.com/frenzymath/Poincare-Conjecture)
+  repository, revision [24f32e4d600878bfaac6bc2f2f9324175571c321][PoincareConjecture-24f32e4],
+  replacing its chart-level connection and exponential-map infrastructure with Tau Ceti's intrinsic
+  APIs.
+
+[GaussLemma]: https://github.com/frenzymath/Poincare-Conjecture/blob/24f32e4d600878bfaac6bc2f2f9324175571c321/formalized-sources/DoCarmo/DoCarmoLib/Riemannian/Exponential/GaussLemma.lean
+[PoincareConjecture-24f32e4]: https://github.com/frenzymath/Poincare-Conjecture/tree/24f32e4d600878bfaac6bc2f2f9324175571c321
 -/
 
 public section
@@ -73,15 +82,15 @@ variable [I.Boundaryless] [T2Space M] {p : M} {v w : TangentSpace I p}
 
 The Gauss lemma is proved by differentiating the radial variation
 
-`F (u, t) = exp_p (t • (v + u • w))`
+$`F (u, t) = \exp_p (t \cdot (v + u \cdot w))`
 
-of the geodesic `t ↦ exp_p (t • v)`.  Each radial curve of the variation is a maximal geodesic
-and the variation is smooth wherever the exponential map is
-(`TauCeti.Manifold.radialVariation_eq_maximalGeodesic`,
-`TauCeti.Manifold.contMDiffAt_radialVariation`).  The facts below add what the variational
+of the geodesic $`t \mapsto \exp_p (t \cdot v)`. Each radial curve of the variation is a maximal
+geodesic and the variation is smooth wherever the exponential map is
+({name}`TauCeti.Manifold.radialVariation_eq_maximalGeodesic`,
+{name}`TauCeti.Manifold.contMDiffAt_radialVariation`). The facts below add what the variational
 argument consumes beyond these: the transverse covariant derivative of the radial velocity field is
-determined by the constant speed of those geodesics.  As in the shared API, the variation is a
-function `F` together with its defining equation. -/
+determined by the constant speed of those geodesics. As in the shared API, the variation is a
+function $`F` together with its defining equation. -/
 
 /-- A radial curve of the variation has the squared speed of its initial velocity. -/
 private theorem inner_curveVelocity_radialVariation_self
@@ -92,11 +101,11 @@ private theorem inner_curveVelocity_radialVariation_self
   rw [radialVariation_eq_maximalGeodesic hF u]
   exact inner_curveVelocity_maximalGeodesic_self ht
 
-/-- **Metric compatibility along the radial variation.**  At a parameter of the central geodesic,
-the inner product of the covariant derivative along that geodesic of the variation field with the
-radial velocity is `⟪v, w⟫`.  It is half the transverse derivative at `u = 0` of the squared speed
-of the radial curves, which is `⟪v + u • w, v + u • w⟫` at parameter `u` because that curve is a
-geodesic. -/
+/-- *Metric compatibility along the radial variation.* At a parameter of the central geodesic, the
+inner product of the covariant derivative along that geodesic of the variation field with the radial
+velocity is {lean}`(inner ℝ v w : ℝ)`. It is half the transverse derivative at $`u = 0` of the
+squared speed of the radial curves, which is $`\langle v + u \cdot w, v + u \cdot w \rangle` at
+parameter $`u` because that curve is a geodesic. -/
 private theorem inner_alongCurve_variationField_radialVariation
     (hF : ∀ u t : ℝ, F u t = riemannianExp I M p (t • (v + u • w))) {t : ℝ}
     (ht : t ∈ geodesicInterval I M p v) :
@@ -123,8 +132,9 @@ private theorem inner_alongCurve_variationField_radialVariation
   rw [← variationField_def, zero_smul, add_zero, real_inner_comm v w, ← two_mul] at hderiv_eq
   exact mul_left_cancel₀ two_ne_zero hderiv_eq
 
-/-- For the radial variation `F`, at every `t ∈ geodesicInterval I M p v`, the inner product
-of the variation field with the central geodesic's velocity has derivative `⟪v, w⟫`. -/
+/-- For the radial variation {lean}`F`, at every {lean}`t ∈ geodesicInterval I M p v`, the inner
+product of the variation field with the central geodesic's velocity has derivative
+{lean}`(inner ℝ v w : ℝ)`. -/
 private theorem hasDerivAt_inner_variationField_radialVariation
     (hF : ∀ u t : ℝ, F u t = riemannianExp I M p (t • (v + u • w))) {t : ℝ}
     (ht : t ∈ geodesicInterval I M p v) :
@@ -142,7 +152,7 @@ private theorem hasDerivAt_inner_variationField_radialVariation
 
 end RadialVariation
 
-/-- **The Gauss lemma.** The differential of the Riemannian exponential map preserves the inner
+/-- *The Gauss lemma.* The differential of the Riemannian exponential map preserves the inner
 product with the radial direction at every vector in its natural domain. -/
 theorem inner_mfderiv_riemannianExp_radial [I.Boundaryless]
     [T2Space M] {p : M} {v w : TangentSpace I p}
@@ -186,7 +196,7 @@ theorem inner_mfderiv_riemannianExp_radial [I.Boundaryless]
     (mfderiv 𝓘(ℝ, TangentSpace I p) I (riemannianExp I M p) v v))
   simpa only [F, zero_smul, add_zero, one_smul] using hsymm.trans hone
 
-/-- **Radial norm preservation.** The differential of the Riemannian exponential map preserves
+/-- *Radial norm preservation.* The differential of the Riemannian exponential map preserves
 the norm of the radial direction at every vector in its natural domain. -/
 @[simp] theorem norm_mfderiv_riemannianExp_radial [I.Boundaryless]
     [T2Space M] {p : M} {v : TangentSpace I p}
@@ -196,8 +206,8 @@ the norm of the radial direction at every vector in its natural domain. -/
     ← real_inner_self_eq_norm_mul_norm, ← real_inner_self_eq_norm_mul_norm,
     inner_mfderiv_riemannianExp_radial hv]
 
-/-- The differential of the exponential map at `r • v` sends a unit radial direction `v` to a unit
-vector. -/
+/-- The differential of the exponential map at $`r \cdot v` sends a unit radial direction {lean}`v`
+to a unit vector. -/
 theorem inner_mfderiv_riemannianExp_unit_radial [I.Boundaryless] [T2Space M] {p : M}
     {v : TangentSpace I p} {r : ℝ} (hmem : r • v ∈ expDomain I M p) (hv : ‖v‖ = 1) :
     inner ℝ (mfderiv 𝓘(ℝ, TangentSpace I p) I (riemannianExp I M p) (r • v) v)
@@ -219,9 +229,9 @@ theorem inner_mfderiv_riemannianExp_unit_radial [I.Boundaryless] [T2Space M] {p 
     simpa only [mul_one] using h
   exact hL
 
-/-- **Gauss orthogonality in radial and angular coordinates.** The differential of the exponential
-map at `r • v` sends a radial direction `v` and a vector `r • w` with `w ⟂ v` to orthogonal
-vectors. -/
+/-- *Gauss orthogonality in radial and angular coordinates.* The differential of the exponential map
+at $`r \cdot v` sends a radial direction {lean}`v` and a vector $`r \cdot w` with $`w \perp v` to
+orthogonal vectors. -/
 theorem inner_mfderiv_riemannianExp_radial_angular [I.Boundaryless] [T2Space M] {p : M}
     {v w : TangentSpace I p} {r : ℝ} (hmem : r • v ∈ expDomain I M p)
     (hvw : inner ℝ v w = (0 : ℝ)) :

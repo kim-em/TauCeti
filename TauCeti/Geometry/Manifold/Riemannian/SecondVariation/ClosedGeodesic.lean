@@ -13,53 +13,56 @@ public import TauCeti.Topology.MappingSpace.FreeLoop
 public import TauCeti.Topology.Circle.Loop
 public import TauCeti.Geometry.Manifold.Riemannian.Geodesic.Exponential.Variation
 import TauCeti.Topology.Path.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Second-variation contradiction from a parallel normal field
 
 This file combines the negative index-form direction of
-`TauCeti.Geometry.Manifold.Riemannian.IndexForm.Negative` with the second variation of length
-of a smoothly closed geodesic from TauCeti. The resulting conditional contradiction is the
+{module}`TauCeti.Geometry.Manifold.Riemannian.IndexForm.Negative` with the second variation of
+length of a smoothly closed geodesic from TauCeti. The resulting conditional contradiction is the
 closed-geodesic second-variation step: a nonconstant geodesic with a nonzero parallel normal field
 cannot have its exponential variation locally minimal in length when the sectional curvature is
 positive. The homotopy and shortest-loop results add closedness and endpoint periodicity.
 
 ## Main results
 
-* `TauCeti.Manifold.eventually_joined_exponentialVariation`: for small `s`, the closed loop
-  of the exponential variation `F s` is joined to the loop of `γ` in `C(Circle, M)`, i.e. the
-  exponential variation is a free homotopy through closed loops.  This is what turns local length
+* {forward}`TauCeti.Manifold.eventually_joined_exponentialVariation`: for small $`s`, the closed
+  loop of the exponential variation $`F(s)` is joined to the loop of $`\gamma` in $`C(\operatorname{Circle}, M)`, i.e.
+  the exponential variation is a free homotopy through closed loops. This is what turns local length
   minimality in the free homotopy class into the length inequality required by the second variation.
-* `TauCeti.Manifold.false_of_isLocalMin_of_parallel_normal`: the contradiction for a
+* {forward}`TauCeti.Manifold.false_of_isLocalMin_of_parallel_normal`: the contradiction for a
   nonconstant geodesic with a parallel normal field, assuming the exponential variation has a
-  local minimum of length at `s = 0`.
-* `TauCeti.Manifold.false_of_freeLoop_length_min`: the contradiction from the shortest-loop
-  minimizer hypothesis itself: `γ` is no longer than every free loop in its free homotopy class,
-  measured by the total variation of unit-interval representatives.
+  local minimum of length at $`s = 0`.
+* {forward}`TauCeti.Manifold.false_of_freeLoop_length_min`: the contradiction from the shortest-loop
+  minimizer hypothesis itself: $`\gamma` is no longer than every free loop in its free homotopy
+  class, measured by the total variation of unit-interval representatives.
 
 ## Conventions on hypotheses
 
-* `hγ` is an all-time geodesic for the holonomy results; the second-variation contradiction
-  theorems only require `IsGeodesicCurveOn I γ (Ioo a b)` (and `Ioo 0 1` for the free-loop form),
-  and `hvelne` asks for nonzero velocity on that open interval. Closedness `hγ1 : γ 1 = γ 0` and
-  endpoint periodicity `hVend` are used only by the homotopy and free-loop results, not by
-  `false_of_isLocalMin_of_parallel_normal`.
-* `V : ∀ t, TangentSpace I (γ t)` is a global field along `γ`, smooth to order `3` on the relevant
-  interval (order `3` is all that the second variation needs; `C^∞` suffices), parallel
-  (`alongCurve ... = 0`), normal to the velocity, and nowhere zero on the open interval where the
-  second-variation hypotheses are imposed. For the homotopy and free-loop results it is additionally
-  endpoint-periodic in the dependent tangent-space sense `hVend : hγ1 ▸ V 1 = V 0`, where
-  `hγ1 ▸ V 1` transports `V 1 ∈ TangentSpace I (γ 1)` along `hγ1 : γ 1 = γ 0` to
-  `TangentSpace I (γ 0)`; equivalently, `V` is periodic in the total space of the tangent bundle:
+* the hypothesis hγ is an all-time geodesic for the holonomy results; the second-variation contradiction theorems
+  only require `IsGeodesicCurveOn I γ (Ioo a b)` (and {lean}`Set.Ioo (0 : ℝ) 1` for the free-loop form), and
+  the hypothesis hvelne asks for nonzero velocity on that open interval. Closedness hγ1, $`\gamma(1) = \gamma(0)`, and
+  endpoint periodicity the hypothesis hVend are used only by the homotopy and free-loop results, not by
+  {forward (full := TauCeti.Manifold.false_of_isLocalMin_of_parallel_normal)}`false_of_isLocalMin_of_parallel_normal`.
+* $`V`, with $`V(t)` in {name}`TangentSpace` of $`I` at $`\gamma(t)` for every $`t`, is a global field along $`\gamma`, smooth to order $`3` on the
+  relevant interval (order $`3` is all that the second variation needs; $`C^{\infty}` suffices),
+  parallel ($`\operatorname{alongCurve}(\ldots) = 0`), normal to the velocity, and nowhere zero on the open interval
+  where the second-variation hypotheses are imposed. For the homotopy and free-loop results it is
+  additionally endpoint-periodic in the dependent tangent-space sense hVend, $`h\gamma_1 \blacktriangleright V(1) = V(0)`,
+  where $`h\gamma_1 \blacktriangleright V(1)` transports $`V(1) \in \operatorname{TangentSpace}(I, \gamma(1))` along hγ1, $`\gamma(1) = \gamma(0)`, to
+  $`\operatorname{TangentSpace}(I, \gamma(0))`; equivalently, $`V` is periodic in the total space of the tangent bundle:
   `TotalSpace.mk' E (γ 0) (V 0) = TotalSpace.mk' E (γ 1) (V 1)`.
-* `hK` is positivity of the sectional curvature on every linearly independent pair of tangent
-  vectors, in the curvature convention of `TauCeti.Manifold.indexForm`.
+* the hypothesis hK is positivity of the sectional curvature on every linearly independent pair of tangent
+  vectors, in the curvature convention of {name}`TauCeti.Manifold.indexForm`.
 
 ## References
 
-* J. Milnor, *Morse Theory*, Princeton University Press, 1963, Part II (second variation of
+* J. Milnor, _Morse Theory_, Princeton University Press, 1963, Part II (second variation of
   length and the index form).
-* R. L. Bishop, *Riemannian Geometry*, arXiv:1303.5390v2, §7 (closed-geodesic second variation in
+* R. L. Bishop, _Riemannian Geometry_, arXiv:1303.5390v2, §7 (closed-geodesic second variation in
   Synge's theorem).
 -/
 
@@ -78,7 +81,7 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
   [IsContMDiffRiemannianBundle I ∞ E (fun x : M ↦ TangentSpace I x)]
 
-/-- Continuity of the homotopy `(u, t) ↦ F (u * s) t` on `[0, 1] × [0, 1]`. -/
+/-- Continuity of the homotopy $`(u, t) \mapsto F(u \cdot s)(t)` on $`[0, 1] \times [0, 1]`. -/
 private lemma continuousOn_exponentialVariation_mul
     {γ : ℝ → M} {V : ∀ t, TangentSpace I (γ t)}
     (hVsmooth : ContinuousOn
@@ -126,7 +129,7 @@ private lemma continuous_exponentialVariation_mul
   exact (continuousOn_exponentialVariation_mul hVsmooth hs').comp_continuous hfcont hsub
 
 omit [I.Boundaryless] [T2Space M] in
-/-- The `u = 1` specialisation of a uniform exponential-domain bound. -/
+/-- The $`u = 1` specialisation of a uniform exponential-domain bound. -/
 private theorem smul_mem_expDomain_of_forall_unitInterval {γ : ℝ → M}
     {V : ∀ t, TangentSpace I (γ t)}
     {s : ℝ} (hs : ∀ u ∈ Icc (0 : ℝ) 1, ∀ t ∈ Icc (0 : ℝ) 1,
@@ -134,7 +137,7 @@ private theorem smul_mem_expDomain_of_forall_unitInterval {γ : ℝ → M}
     ∀ t ∈ Icc (0 : ℝ) 1, s • V t ∈ TauCeti.Manifold.expDomain I M (γ t) :=
   fun t ht => by simpa using hs 1 (by norm_num) t ht
 
-/-- On the unit interval, a fixed slice of the exponential variation is `C^3`. -/
+/-- On the unit interval, a fixed slice of the exponential variation is $`C^3`. -/
 private theorem contMDiffOn_exponentialVariation_Icc {γ : ℝ → M} {V : ∀ t, TangentSpace I (γ t)}
     {s : ℝ} (hVsmooth : ContMDiffOn 𝓘(ℝ, ℝ) I.tangent 3
       (fun t ↦ TotalSpace.mk' E (γ t) (V t)) (Icc (0 : ℝ) 1))
@@ -156,8 +159,8 @@ private theorem continuousOn_exponentialVariation_Icc {γ : ℝ → M} {V : ∀ 
   exact (contMDiffOn_exponentialVariation_of_mem_expDomain (n := 0) (S := Icc (0 : ℝ) 1)
     hV0 hs).continuousOn
 
-/-- The homotopy `(u, t) ↦ exp_{γ t}((u * s) • V t)` joins the loop of `γ` to the loop of the
-exponential variation `F s`, among loops satisfying the endpoint condition `p 0 = p 1`. -/
+/-- The homotopy $`(u, t) \mapsto \exp_{\gamma(t)}((u \cdot s) \cdot V(t))` joins the loop of {lean}`γ` to the loop of the
+exponential variation $`F(s)`, among loops satisfying the endpoint condition $`p(0) = p(1)`. -/
 private lemma homotopicWith_loopOfClosedCurve_exponentialVariation
     {γ : ℝ → M} {V : ∀ t, TangentSpace I (γ t)}
     (hγcont : ContinuousOn γ (Icc (0 : ℝ) 1)) (hγ1 : γ 1 = γ 0)
@@ -198,15 +201,15 @@ private lemma homotopicWith_loopOfClosedCurve_exponentialVariation
     simpa only [exponentialVariation_apply, Set.Icc.coe_zero, Set.Icc.coe_one] using
       (exponentialVariation_apply_eq_of_eq hγ1 hVend ((u : ℝ) * s)).symm
 
-/-- **The exponential variation is a free homotopy through closed loops.**  Let `γ` be closed
-(`hγ1 : γ 1 = γ 0`), `V` endpoint-periodic (`hVend : hγ1 ▸ V 1 = V 0`) with a continuous lift
-on `[0, 1]`, and assume
-`(u * s) • V t ∈ expDomain` for all `u, t ∈ [0, 1]`.  Then the loop of the closed curve
-`t ↦ exp_{γ t}(s • V t)` is joined to the loop of `γ` in the free loop space `C(Circle, M)`.
+/-- *The exponential variation is a free homotopy through closed loops.* Let {lean}`γ` be closed
+({lean}`hγ1 : γ 1 = γ 0`), {lean}`V` endpoint-periodic ({lean}`hVend : hγ1 ▸ V 1 = V 0`) with a
+continuous lift on $`[0, 1]`, and assume $`(u \cdot s) \cdot V(t)` lies in {name}`expDomain` for all $`u, t \in [0, 1]`.
+Then the loop of the closed curve $`t \mapsto \exp_{\gamma t}(s \cdot V t)` is joined to the loop of
+{lean}`γ` in the free loop space {lean}`C(Circle, M)`.
 
-The joining homotopy is `(u, t) ↦ exp_{γ t}((u * s) • V t)`; it runs from `γ` at `u = 0` to the
-curve of the exponential variation at `u = 1`, and each intermediate curve is closed by
-`exponentialVariation_apply_eq_of_eq`. -/
+The joining homotopy is $`(u, t) \mapsto \exp_{\gamma(t)}((u \cdot s) \cdot V(t))`; it runs from {lean}`γ` at $`u = 0` to
+the curve of the exponential variation at $`u = 1`, and each intermediate curve is closed by
+{name}`exponentialVariation_apply_eq_of_eq`. -/
 private theorem joined_loopOfClosedCurve_exponentialVariation
     {γ : ℝ → M} {V : ∀ t, TangentSpace I (γ t)}
     (hγcont : ContinuousOn γ (Icc (0 : ℝ) 1)) (hγ1 : γ 1 = γ 0)
@@ -244,13 +247,14 @@ private theorem joined_loopOfClosedCurve_exponentialVariation
         simp [p₁])
   simpa only [hp₀, hp₁] using hJoined
 
-/-- **Eventual free homotopy through closed loops.**  If `γ` is closed and `V` is
-endpoint-periodic with a continuous lift on `[0, 1]`, then for all `s` near `0` the loop
-`t ↦ exp_{γ t}(s • V t)` is a closed free loop freely homotopic to the loop of `γ`.
+/-- *Eventual free homotopy through closed loops.* If {lean}`γ` is closed and {lean}`V` is
+endpoint-periodic with a continuous lift on $`[0, 1]`, then for all $`s` near $`0` the loop
+$`t \mapsto \exp_{\gamma t}(s \cdot V t)` is a closed free loop freely homotopic to the loop of
+{lean}`γ`.
 
-The loop `ℓ` returned is the loop of the exponential variation:
-`ℓ (unitToCircle t) = exponentialVariation I γ V s t`, and `ℓ` is joined to
-`loopOfClosedCurve γ` in `C(Circle, M)`. -/
+The loop $`\mathcal{l}` returned is the loop of the exponential variation:
+$`\mathcal{l}(\operatorname{unitToCircle}(t)) = \operatorname{exponentialVariation}(I, \gamma, V, s, t)`,
+and $`\mathcal{l}` is joined to {lean}`loopOfClosedCurve γ` in {lean}`C(Circle, M)`. -/
 theorem eventually_joined_exponentialVariation
     {γ : ℝ → M} {V : ∀ t, TangentSpace I (γ t)}
     (hγcont : ContinuousOn γ (Icc (0 : ℝ) 1)) (hγ1 : γ 1 = γ 0)
@@ -274,14 +278,14 @@ theorem eventually_joined_exponentialVariation
   · exact joined_loopOfClosedCurve_exponentialVariation hγcont hγ1 hVend hVsmooth hs
 
 open TauCeti.Manifold in
-/-- **The second-variation contradiction for a nonconstant geodesic with a parallel normal field.**
+/-- *The second-variation contradiction for a nonconstant geodesic with a parallel normal field.*
 
-Let `γ : ℝ → M` be a geodesic on `(a, b)` (`hγ`) with `a < b` and nonzero velocity on `(a, b)`
-(`hvelne`). Let `V` be a field along `γ`, `C³` on `[a, b]` (`hVsmooth`), parallel, normal and
-nowhere zero on `(a, b)`. If the sectional curvature is positive on every linearly independent pair
-of tangent vectors on `(a, b)` (`hK`), and the exponential variation
-`F s t = exp_{γ t}(s • V t)` has a local minimum of length at `s = 0` on `[a, b]` (`hmin`), then
-`False`. -/
+Let $`\gamma : \mathbb{R} \to M` be a geodesic on $`(a, b)` ({lean}`hγ`) with $`a < b` and nonzero
+velocity on $`(a, b)` ({lean}`hvelne`). Let {lean}`V` be a field along {lean}`γ`, $`C^3` on
+$`[a, b]` ({lean}`hVsmooth`), parallel, normal and nowhere zero on $`(a, b)`. If the sectional
+curvature is positive on every linearly independent pair of tangent vectors on $`(a, b)`
+({lean}`hK`), and the exponential variation $`F s t = \exp_{\gamma t}(s \cdot V t)` has a local
+minimum of length at $`s = 0` on $`[a, b]` ({lean}`hmin`), then {name}`False`. -/
 theorem false_of_isLocalMin_of_parallel_normal
     {a b : ℝ} (hab : a < b)
     {γ : ℝ → M} {V : ∀ t, TangentSpace I (γ t)}
@@ -343,14 +347,15 @@ theorem false_of_isLocalMin_of_parallel_normal
       (hVsmooth.of_le (by norm_num)) hVpar hVnormal hVne hvelne hK
   linarith
 
-/-- **Length-minimality form of the contradiction.**  The hypothesis `hmin` asks only that all
-nearby curves `F s` of the exponential variation are at least as long as `γ`:
-`pathELength I γ a b ≤ pathELength I (exponentialVariation I γ V s) a b` for `s` near `0`.
+/-- *Length-minimality form of the contradiction.* The hypothesis {lean}`hmin` asks only that all
+nearby curves $`F(s)` of the exponential variation are at least as long as {lean}`γ`:
+$`\operatorname{pathELength}(I, \gamma, a, b) \le \operatorname{pathELength}(I, \operatorname{exponentialVariation}(I, \gamma, V, s), a, b)`
+for $`s` near $`0`.
 
-This is exactly what local length minimality of `γ` in its free homotopy class yields: by
-`eventually_joined_exponentialVariation`, every `F s` (for small `s`) is a closed loop freely
-homotopic to `γ`, so an ambient length minimizer in the free homotopy class cannot be shorter.  The
-present theorem isolates that single length inequality as the only minimality input. -/
+This is exactly what local length minimality of {lean}`γ` in its free homotopy class yields: by
+{name}`eventually_joined_exponentialVariation`, every $`F(s)` (for small $`s`) is a closed loop freely
+homotopic to {lean}`γ`, so an ambient length minimizer in the free homotopy class cannot be shorter.
+The present theorem isolates that single length inequality as the only minimality input. -/
 private theorem false_of_length_le_of_parallel_normal
     {a b : ℝ} (hab : a < b)
     {γ : ℝ → M} {V : ∀ t, TangentSpace I (γ t)}
@@ -379,9 +384,10 @@ namespace TauCeti.Manifold
 
 /-! ### Length minimality in the free homotopy class
 
-The following theorem is stated with `[PseudoEMetricSpace M]` (and no separate `TopologicalSpace M`
-instance), so that the topology of `M` is the one induced by its extended metric; this is what
-`eVariationOn` and `TauCeti.Manifold.eVariationOn_eq_pathELength` expect. -/
+The following theorem is stated with {forward_lean}`[PseudoEMetricSpace M]` (and no separate
+{forward_lean}`TopologicalSpace M` instance), so that the topology of $`M` is the one induced by its
+extended metric; this is what {name}`eVariationOn` and
+{name}`TauCeti.Manifold.eVariationOn_eq_pathELength` expect. -/
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -390,7 +396,7 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   [IsRiemannianManifold I M]
   [IsContMDiffRiemannianBundle I ∞ E (fun x : M ↦ TangentSpace I x)]
 
-/-- On `[0, 1]`, the total variation of the exponential variation equals its Riemannian path
+/-- On $`[0, 1]`, the total variation of the exponential variation equals its Riemannian path
 length. -/
 private lemma eVariationOn_exponentialVariation_eq_pathELength
     {γ : ℝ → M} {V : ∀ t, TangentSpace I (γ t)}
@@ -421,8 +427,8 @@ private lemma eVariationOn_exponentialVariation_eq_pathELength
   rw [hcomp, hpath]
 
 omit [IsRiemannianManifold I M] in
-/-- For small `s`, the loop of the exponential variation `F s` is at least as long as `γ` in the
-total-variation sense. -/
+/-- For small $`s`, the loop of the exponential variation $`F(s)` is at least as long as {lean}`γ` in
+the total-variation sense. -/
 private lemma eventually_pathELength_le_eVariationOn_exponentialVariation
     {γ : ℝ → M} {V : ∀ t, TangentSpace I (γ t)}
     (hγcont : ContinuousOn γ (Icc (0 : ℝ) 1)) (hγ1 : γ 1 = γ 0)
@@ -448,14 +454,14 @@ private lemma eventually_pathELength_le_eVariationOn_exponentialVariation
     exact hℓval t
   rwa [hℓeq] at hle
 
-/-- **Contradiction from length minimality in the free homotopy class.**  The hypothesis `hmin`
-says that `γ` is no longer than every free loop in its free homotopy class: every loop
-`ℓ : C(Circle, M)` joined to the loop of `γ` in `C(Circle, M)` has total variation at least
-`pathELength I γ 0 1`, where the length of `ℓ` is measured by
-`eVariationOn (fun t : unitInterval => ℓ (unitToCircle t)) univ`.  This is the form produced by a
-shortest-loop minimizer in a free homotopy class. The geodesic is assumed `IsGeodesicCurveOn`
-on `(0, 1)`, the field `V` is `C³` on `[0, 1]`, endpoint periodic, and parallel, normal and nonzero
-on `(0, 1)`, with nonzero curve velocity there. -/
+/-- *Contradiction from length minimality in the free homotopy class.* The hypothesis {lean}`hmin`
+says that {lean}`γ` is no longer than every free loop in its free homotopy class: every loop
+$`\ell` in {lean}`C(Circle, M)` joined to the loop of {lean}`γ` in {lean}`C(Circle, M)` has total variation at
+least $`\operatorname{pathELength}(I, \gamma, 0, 1)`, where the length of $`\mathcal{l}` is measured
+by {lean}`fun ℓ : C(Circle, M) => eVariationOn (fun t : unitInterval => ℓ (unitToCircle t)) univ`. This is the form produced by a
+shortest-loop minimizer in a free homotopy class. The geodesic is assumed {name}`IsGeodesicCurveOn`
+on $`(0, 1)`, the field {lean}`V` is $`C^3` on $`[0, 1]`, endpoint periodic, and parallel, normal
+and nonzero on $`(0, 1)`, with nonzero curve velocity there. -/
 theorem false_of_freeLoop_length_min
     {γ : ℝ → M} {V : ∀ t, TangentSpace I (γ t)}
     (hγ : TauCeti.Manifold.IsGeodesicCurveOn I γ (Ioo (0 : ℝ) 1))

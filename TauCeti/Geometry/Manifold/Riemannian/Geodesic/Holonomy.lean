@@ -16,30 +16,37 @@ import TauCeti.Topology.VectorBundle.Section
 import TauCeti.Topology.VectorBundle.FiberCast
 import TauCeti.Analysis.InnerProductSpace.Cast
 import TauCeti.Topology.Path.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Holonomy of a closed geodesic
 
-The holonomy (parallel transport) of an all-time geodesic `γ` with `γ 1 = γ 0` is an orthogonal
-transformation of `T_{γ 0}`. It is defined here from a parallel orthonormal frame extending a
-standard orthonormal basis at time `0`, and is characterized by the universal property
-`IsGeodesicCurve.holonomy_apply_eq_parallel`: it maps `P 0` to the endpoint `hper ▸ P 1` of any
-parallel field `P`.
+The holonomy (parallel transport) of an all-time geodesic $`\gamma` with $`\gamma 1 = \gamma 0` is
+an orthogonal transformation of $`T_{\gamma 0}`. It is defined here from a parallel orthonormal
+frame extending a standard orthonormal basis at time $`0`, and is characterized by the universal
+property
+{forward (full := TauCeti.Manifold.IsGeodesicCurve.holonomy_apply_eq_parallel)}`IsGeodesicCurve.holonomy_apply_eq_parallel`:
+it maps $`P(0)` to the endpoint $`\mathrm{hper} \triangleright P(1)` of any parallel field $`P`.
 
-If `M` is orientable, the tangent orientation character of every loop is trivial, so the holonomy
-determinant is positive (`IsGeodesicCurve.det_holonomy_pos`). In general the sign of the
-determinant is the orientation character of the tangent bundle along the loop
-(`IsGeodesicCurve.det_holonomy_neg_iff_tangentOrientationCharacter_eq_neg_one`), computed from the
-monodromy of the parallel frame.
+If $`M` is orientable, the tangent orientation character of every loop is trivial, so the holonomy
+determinant is positive
+({forward (full := TauCeti.Manifold.IsGeodesicCurve.det_holonomy_pos)}`IsGeodesicCurve.det_holonomy_pos`).
+In general the sign of the determinant is the orientation character of the tangent bundle along the
+loop
+({forward (full := TauCeti.Manifold.IsGeodesicCurve.det_holonomy_neg_iff_tangentOrientationCharacter_eq_neg_one)}`IsGeodesicCurve.det_holonomy_neg_iff_tangentOrientationCharacter_eq_neg_one`),
+computed from the monodromy of the parallel frame.
 
 A geodesic velocity is parallel, so the holonomy fixes the velocity when the transported endpoint
-velocity equals the initial velocity (`IsGeodesicCurve.holonomy_curveVelocity_of_endpoint`).
+velocity equals the initial velocity
+({forward (full := TauCeti.Manifold.IsGeodesicCurve.holonomy_curveVelocity_of_endpoint)}`IsGeodesicCurve.holonomy_curveVelocity_of_endpoint`).
 
 ## References
 
-* R. L. Bishop, *Riemannian Geometry*, arXiv:1303.5390v2, §7 (holonomy of a closed geodesic and
+* R. L. Bishop, _Riemannian Geometry_, arXiv:1303.5390v2, §7 (holonomy of a closed geodesic and
   Synge's theorem).
-* A. Hatcher, *Algebraic Topology*, Cambridge University Press, 2002, §3.H (local coefficients
+* A. Hatcher, _Algebraic Topology_, Cambridge University Press, 2002, §3.H (local coefficients
   and the orientation character).
 -/
 
@@ -62,13 +69,14 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
 
 /-! ### The standard parallel orthonormal frame and the holonomy isometry -/
 
-/-- The standard orthonormal basis of `T_x M`, indexed by the dimension of the model space. -/
+/-- The standard orthonormal basis of $`T_x M`, indexed by the dimension of the model space. -/
 private noncomputable def baseONB (x : M) :
     OrthonormalBasis (Fin (Module.finrank ℝ E)) ℝ (TangentSpace I x) :=
   (stdOrthonormalBasis ℝ (TangentSpace I x)).reindex
     (finCongr (TauCeti.finrank_tangentSpace (I := I) x))
 
-/-- The parallel orthonormal frame along an all-time geodesic extending `baseONB` at time `0`. -/
+/-- The parallel orthonormal frame along an all-time geodesic extending {name}`baseONB` at time
+$`0`. -/
 private noncomputable def stdParallelFrame (hγ : IsGeodesicCurve I γ) :
     Fin (Module.finrank ℝ E) → ∀ t, TangentSpace I (γ t) :=
   Classical.choose (hγ.exists_parallel_orthonormalBasis 0 (baseONB (I := I) (γ 0)))
@@ -82,7 +90,7 @@ private theorem stdParallelFrame_spec (hγ : IsGeodesicCurve I γ) :
         ∀ i, e' i = stdParallelFrame hγ i t :=
   Classical.choose_spec (hγ.exists_parallel_orthonormalBasis 0 (baseONB (I := I) (γ 0)))
 
-/-- The parallel orthonormal basis at time `t` of the frame `stdParallelFrame`. -/
+/-- The parallel orthonormal basis at time {lean}`t` of the frame {name}`stdParallelFrame`. -/
 private noncomputable def IsGeodesicCurve.parallelFrameAt (hγ : IsGeodesicCurve I γ) (t : ℝ) :
     OrthonormalBasis (Fin (Module.finrank ℝ E)) ℝ (TangentSpace I (γ t)) :=
   Classical.choose ((stdParallelFrame_spec hγ).2.2 t)
@@ -122,16 +130,17 @@ private theorem IsGeodesicCurve.parallelFrameAt_cont (hγ : IsGeodesicCurve I γ
     Continuous fun t ↦ (⟨γ t, hγ.parallelFrameAt t i⟩ : TangentBundle I M) :=
   continuous_iff_continuousAt.2 fun t ↦ (hγ.parallelFrameAt_smooth i t).continuousAt
 
-/-- The **holonomy isometry** at `γ 0` of an all-time geodesic with `γ 1 = γ 0`: the parallel
-transport from time `0` to time `1`, read as an isometry of `T_{γ 0}` via the endpoint
-identification `hper : γ 1 = γ 0`. -/
+/-- The *holonomy isometry* at {lean}`γ 0` of an all-time geodesic with {lean}`γ 1 = γ 0`: the
+parallel transport from time $`0` to time $`1`, read as an isometry of $`T_{\gamma 0}` via the
+endpoint identification {lean}`hper : γ 1 = γ 0`. -/
 noncomputable def IsGeodesicCurve.holonomy (hγ : IsGeodesicCurve I γ) (hper : γ 1 = γ 0) :
     TangentSpace I (γ 0) ≃ₗᵢ[ℝ] TangentSpace I (γ 0) :=
   (hγ.parallelFrameAt 0).equiv (hper ▸ hγ.parallelFrameAt 1) (Equiv.refl (Fin (Module.finrank ℝ E)))
 
-/-- The holonomy isometry sends the initial frame vector to the transported endpoint frame
-vector. (Internal basis-action lemma; the public interface is
-`holonomy_apply_eq_parallel`.) -/
+/-- The holonomy isometry sends the initial frame vector to the transported endpoint frame vector.
+(Internal basis-action lemma; the public interface is
+{forward (full := TauCeti.Manifold.IsGeodesicCurve.holonomy_apply_eq_parallel)}`holonomy_apply_eq_parallel`.)
+-/
 private theorem IsGeodesicCurve.holonomy_apply_basis (hγ : IsGeodesicCurve I γ) (hper : γ 1 = γ 0)
     (i : Fin (Module.finrank ℝ E)) :
     hγ.holonomy hper (hγ.parallelFrameAt 0 i) =
@@ -139,9 +148,9 @@ private theorem IsGeodesicCurve.holonomy_apply_basis (hγ : IsGeodesicCurve I γ
   simp only [IsGeodesicCurve.holonomy, OrthonormalBasis.equiv_apply_basis, Equiv.refl_apply]
   exact TauCeti.cast_orthonormalBasis_apply hper (hγ.parallelFrameAt 1) i
 
-/-- **Universal property of the holonomy**: it maps `P 0` to the transported endpoint `hper ▸ P 1`
-of every field `P` whose lift is differentiable on `[0, 1]` and whose covariant derivative
-vanishes there. -/
+/-- *Universal property of the holonomy*: it maps {lean}`P 0` to the transported endpoint
+{lean}`hper ▸ P 1` of every field {lean}`P` whose lift is differentiable on $`[0, 1]` and whose
+covariant derivative vanishes there. -/
 theorem IsGeodesicCurve.holonomy_apply_eq_parallel (hγ : IsGeodesicCurve I γ) (hper : γ 1 = γ 0)
     {P : ∀ t, TangentSpace I (γ t)}
     (hP : MDifferentiableOn 𝓘(ℝ) I.tangent
@@ -182,9 +191,9 @@ theorem IsGeodesicCurve.holonomy_apply_eq_parallel (hγ : IsGeodesicCurve I γ) 
       (TauCeti.inner_cast hper (P 1) (hγ.parallelFrameAt 1 i)).symm
     _ = inner ℝ (hper ▸ P 1) (b i) := by rw [hb i]
 
-/-- **The holonomy fixes the velocity in endpoint form.** It suffices that the endpoint velocity
-`γ'(1)`, transported along `hper`, equals the initial velocity `γ'(0)`. For the velocity-lift form
-of the hypothesis, see `curveVelocity_cast_eq_of_curveVelocityLift_eq`. -/
+/-- *The holonomy fixes the velocity in endpoint form.* It suffices that the endpoint velocity
+$`\gamma'(1)`, transported along {lean}`hper`, equals the initial velocity $`\gamma'(0)`. For the
+velocity-lift form of the hypothesis, see {name}`curveVelocity_cast_eq_of_curveVelocityLift_eq`. -/
 theorem IsGeodesicCurve.holonomy_curveVelocity_of_endpoint (hγ : IsGeodesicCurve I γ)
     (hper : γ 1 = γ 0)
     (hvel : hper ▸ curveVelocity I γ 1 = curveVelocity I γ 0) :
@@ -204,7 +213,8 @@ theorem IsGeodesicCurve.holonomy_curveVelocity_of_endpoint (hγ : IsGeodesicCurv
 
 /-! ### The loop path and its lift to the orientation cover -/
 
-/-- The loop `t ↦ γ t` of an all-time geodesic with `γ 1 = γ 0`, as a path from `γ 0` to itself. -/
+/-- The loop $`t \mapsto \gamma t` of an all-time geodesic with {lean}`γ 1 = γ 0`, as a path from
+{lean}`γ 0` to itself. -/
 noncomputable def IsGeodesicCurve.loopPath (hγ : IsGeodesicCurve I γ) (hper : γ 1 = γ 0) :
     Path (γ 0) (γ 0) :=
   Path.ofLine (f := γ) hγ.contMDiff_infty.continuous.continuousOn rfl hper
@@ -217,7 +227,8 @@ theorem IsGeodesicCurve.loopPath_apply (hγ : IsGeodesicCurve I γ) (hper : γ 1
     hγ.loopPath hper t = γ t := by
   rw [IsGeodesicCurve.loopPath, Path.ofLine_apply]
 
-/-- The loop of `γ` as a continuous map on `unitInterval`, definitionally `γ ∘ Subtype.val`. -/
+/-- The loop of {lean}`γ` as a continuous map on {name}`unitInterval`, definitionally
+{lean}`γ ∘ Subtype.val`. -/
 private abbrev holonomyLoopMap (γ : ℝ → M) (hγ : IsGeodesicCurve I γ) : C(unitInterval, M) :=
   ⟨fun t : unitInterval => γ (t : ℝ), hγ.contMDiff_infty.continuous.comp continuous_subtypeVal⟩
 
@@ -280,7 +291,7 @@ private theorem continuous_holonomyFrame (hγ : IsGeodesicCurve I γ) :
   rw [holonomyFrame_apply]
 
 /-- The determinant of the frame monodromy is the determinant of the holonomy, viewed through
-the initial frame `φ 0`. -/
+the initial frame {lean}`φ 0`. -/
 private lemma det_frameMonodromy_eq_det_holonomy (hγ : IsGeodesicCurve I γ) (hper : γ 1 = γ 0)
     (hloop : holonomyLoopMap γ hγ 0 = holonomyLoopMap γ hγ 1)
     (φ : ∀ t : unitInterval, E ≃L[ℝ] TangentSpace I (holonomyLoopMap γ hγ t))
@@ -355,8 +366,8 @@ theorem IsGeodesicCurve.det_holonomy_pos_iff_tangentOrientationCharacter_eq_one
   rw [hdet] at hchar'
   exact hchar'.symm
 
-/-- **The holonomy preserves orientation**: if `M` is orientable, the determinant of the holonomy
-isometry of an all-time geodesic with `γ 1 = γ 0` is positive. -/
+/-- *The holonomy preserves orientation*: if {lean}`M` is orientable, the determinant of the
+holonomy isometry of an all-time geodesic with {lean}`γ 1 = γ 0` is positive. -/
 theorem IsGeodesicCurve.det_holonomy_pos [TauCeti.Orientable I M] (hγ : IsGeodesicCurve I γ)
     (hper : γ 1 = γ 0) :
     0 < (hγ.holonomy hper).toLinearMap.det := by
@@ -365,7 +376,7 @@ theorem IsGeodesicCurve.det_holonomy_pos [TauCeti.Orientable I M] (hγ : IsGeode
       (I := I) (M := M) (‹TauCeti.Orientable I M› : TauCeti.Orientable I M) (γ 0)
       (FundamentalGroup.fromPath (.mk (hγ.loopPath hper))))
 
-/-- The holonomy determinant equals `1` exactly when the loop has trivial orientation character. -/
+/-- The holonomy determinant equals $`1` exactly when the loop has trivial orientation character. -/
 theorem IsGeodesicCurve.det_holonomy_eq_one_iff_tangentOrientationCharacter_eq_one
     (hγ : IsGeodesicCurve I γ) (hper : γ 1 = γ 0) :
     (hγ.holonomy hper).toLinearMap.det = 1 ↔
@@ -384,7 +395,7 @@ theorem IsGeodesicCurve.det_holonomy_eq_one_iff_tangentOrientationCharacter_eq_o
 
 /-! ### Corollaries for downstream use -/
 
-/-- The holonomy determinant is negative exactly when the loop has orientation character `-1`. -/
+/-- The holonomy determinant is negative exactly when the loop has orientation character $`-1`. -/
 theorem IsGeodesicCurve.det_holonomy_neg_iff_tangentOrientationCharacter_eq_neg_one
     (hγ : IsGeodesicCurve I γ)
     (hper : γ 1 = γ 0) :
@@ -408,7 +419,7 @@ theorem IsGeodesicCurve.det_holonomy_neg_iff_tangentOrientationCharacter_eq_neg_
     · intro _; exact Int.units_ne_iff_eq_neg.mp hcharne
     · intro _; rw [hdet]; norm_num
 
-/-- The holonomy determinant equals `-1` exactly when the loop has orientation character `-1`. -/
+/-- The holonomy determinant equals $`-1` exactly when the loop has orientation character $`-1`. -/
 theorem IsGeodesicCurve.det_holonomy_eq_neg_one_iff_tangentOrientationCharacter_eq_neg_one
     (hγ : IsGeodesicCurve I γ) (hper : γ 1 = γ 0) :
     (hγ.holonomy hper).toLinearMap.det = -1 ↔

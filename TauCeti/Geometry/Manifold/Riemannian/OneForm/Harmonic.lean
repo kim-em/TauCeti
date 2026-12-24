@@ -8,6 +8,8 @@ module
 public import TauCeti.Geometry.Manifold.DifferentialForm.LocalPrimitive.Basic
 public import TauCeti.Geometry.Manifold.Riemannian.Codifferential.Basic
 
+set_option doc.verso true
+
 /-!
 # Local harmonic primitives of closed and coclosed one-forms
 

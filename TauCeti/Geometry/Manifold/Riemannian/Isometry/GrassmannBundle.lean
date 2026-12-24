@@ -7,47 +7,54 @@ module
 
 public import TauCeti.Geometry.Manifold.Riemannian.Isometry.Tangent.Basic
 public import TauCeti.Topology.VectorBundle.GrassmannBundle.Map
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Riemannian isometries act on Grassmann bundles
 
-Let `(M, g)` and `(N, h)` be Riemannian manifolds and
-`G_k(M) = grassmannBundle E (TangentSpace I) k` the Grassmann bundle of `k`-planes of the tangent
-bundle, whose points are pairs `(x, P)` of a point `x` and a `g_x`-orthogonal projection `P` of
-rank `k` of `T_xM`. A smooth Riemannian isometry `Φ : M → N` has differentials
-`dΦ_x : T_xM ≃ₗᵢ[ℝ] T_{Φ x}N` (`TauCeti.RiemannianIsometry.mfderivToLinearIsometryEquiv`), which
-are continuous in tangent coordinates
-(`TauCeti.RiemannianIsometry.continuousAt_inCoordinates_mfderivToLinearIsometryEquiv`) because
-`Φ` is `C¹`. Hence `Φ` induces the continuous map
+Let $`(M, g)` and $`(N, h)` be Riemannian manifolds and
+$`G_k(M) = \operatorname{grassmannBundle}(E, \operatorname{TangentSpace}(I), k)` the Grassmann
+bundle of $`k`-planes of the tangent bundle, whose points are pairs $`(x, P)` of a point $`x` and a
+$`g_x`-orthogonal projection $`P` of rank $`k` of $`T_xM`. A smooth Riemannian isometry
+$`\Phi : M \to N` has differentials $`d\Phi_x`, a linear isometry equivalence from $`T_xM` to
+$`T_{\Phi(x)}N` ({name}`TauCeti.RiemannianIsometry.mfderivToLinearIsometryEquiv`), which are
+continuous in tangent coordinates
+({name}`TauCeti.RiemannianIsometry.continuousAt_inCoordinates_mfderivToLinearIsometryEquiv`) because
+$`\Phi` is $`C^1`. Hence $`\Phi` induces the continuous map
 
-`(x, P) ↦ (Φ x, dΦ_x P dΦ_x⁻¹)`
+$`(x, P) \mapsto (\Phi(x), d\Phi_x \, P \, d\Phi_x^{-1})`
 
-of Grassmann bundles (`TauCeti.grassmannBundle.map`, `TauCeti.grassmannBundle.continuous_map`),
-whose inverse is the map induced by `Φ⁻¹`, since `d(Φ⁻¹)_{Φ x} = dΦ_x⁻¹`. This is the
-homeomorphism `TauCeti.RiemannianIsometry.grassmannBundleHomeomorph`, an instance of the
-homeomorphism `TauCeti.grassmannBundle.mapHomeomorphOfInverse` induced by mutually inverse maps of
-bundles; no compactness, finite dimension or separation is needed. It is functorial: the
-identity isometry induces the identity
-(`TauCeti.RiemannianIsometry.grassmannBundleHomeomorph_refl`), a composite of isometries induces
-the composite (`TauCeti.RiemannianIsometry.grassmannBundleHomeomorph_trans`, by the chain rule),
-and the inverse isometry induces the inverse homeomorphism
-(`TauCeti.RiemannianIsometry.grassmannBundleHomeomorph_symm`).
+of Grassmann bundles ({name}`TauCeti.grassmannBundle.map`,
+{name}`TauCeti.grassmannBundle.continuous_map`), whose inverse is the map induced by $`\Phi^{-1}`,
+since $`d(\Phi^{-1})_{\Phi(x)} = d\Phi_x^{-1}`. This is the homeomorphism
+{forward}`TauCeti.RiemannianIsometry.grassmannBundleHomeomorph`, an instance of the homeomorphism
+{name}`TauCeti.grassmannBundle.mapHomeomorphOfInverse` induced by mutually inverse maps of bundles;
+no compactness, finite dimension or separation is needed. It is functorial: the identity isometry
+induces the identity ({forward}`TauCeti.RiemannianIsometry.grassmannBundleHomeomorph_refl`), a
+composite of isometries induces the composite
+({forward}`TauCeti.RiemannianIsometry.grassmannBundleHomeomorph_trans`, by the chain rule), and the
+inverse isometry induces the inverse homeomorphism
+({forward}`TauCeti.RiemannianIsometry.grassmannBundleHomeomorph_symm`).
 
-Only smooth isometries are covered here, since `TauCeti.RiemannianIsometry` extends a smooth
-diffeomorphism; the case of an isometry that is only a `C¹` diffeomorphism is not treated.
+Only smooth isometries are covered here, since {name}`TauCeti.RiemannianIsometry` extends a smooth
+diffeomorphism; the case of an isometry that is only a $`C^1` diffeomorphism is not treated.
 
 ## Main declarations
 
-* `TauCeti.RiemannianIsometry.grassmannBundleHomeomorph`: the homeomorphism `G_k(M) ≃ₜ G_k(N)`
-  induced by a smooth Riemannian isometry, with `coe_grassmannBundleHomeomorph_apply` and
-  `proj_grassmannBundleHomeomorph`.
-* `TauCeti.RiemannianIsometry.grassmannBundleHomeomorph_refl`,
-  `TauCeti.RiemannianIsometry.grassmannBundleHomeomorph_trans`,
-  `TauCeti.RiemannianIsometry.grassmannBundleHomeomorph_symm`: functoriality.
+* {forward}`TauCeti.RiemannianIsometry.grassmannBundleHomeomorph`: the homeomorphism
+  $`G_k(M) \simeq_{t} G_k(N)` induced by a smooth Riemannian isometry, with
+  {forward (full := TauCeti.RiemannianIsometry.coe_grassmannBundleHomeomorph_apply)}`coe_grassmannBundleHomeomorph_apply`
+  and
+  {forward (full := TauCeti.RiemannianIsometry.proj_grassmannBundleHomeomorph)}`proj_grassmannBundleHomeomorph`.
+* {forward}`TauCeti.RiemannianIsometry.grassmannBundleHomeomorph_refl`,
+  {forward}`TauCeti.RiemannianIsometry.grassmannBundleHomeomorph_trans`,
+  {forward}`TauCeti.RiemannianIsometry.grassmannBundleHomeomorph_symm`: functoriality.
 
 ## References
 
-* L. Simon, *Lectures on Geometric Measure Theory*, Proceedings of the Centre for Mathematical
+* L. Simon, _Lectures on Geometric Measure Theory_, Proceedings of the Centre for Mathematical
   Analysis, Australian National University 3, 1983, §38.
 -/
 
@@ -74,8 +81,8 @@ variable {G : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G]
   {P : Type*} [TopologicalSpace P] [ChartedSpace H'' P]
   [RiemannianBundle (fun z : P ↦ TangentSpace K z)]
 
-/-- On the tangent bundle, `(Φ⁻¹, dΦ⁻¹)` undoes `(Φ, dΦ)`, since the differential of `Φ⁻¹` at
-`Φ x` inverts the differential of `Φ` at `x`. -/
+/-- On the tangent bundle, $`(\Phi^{-1}, d\Phi^{-1})` undoes $`(\Phi, d\Phi)`, since the
+differential of $`\Phi^{-1}` at {lean}`Φ x` inverts the differential of {lean}`Φ` at {lean}`x`. -/
 private theorem mk_symm_mfderivToLinearIsometryEquiv (Φ : RiemannianIsometry I J M N) (x : M)
     (v : TangentSpace I x) :
     (⟨Φ.symm (Φ x), Φ.symm.mfderivToLinearIsometryEquiv (Φ x)
@@ -88,8 +95,9 @@ private theorem mk_symm_mfderivToLinearIsometryEquiv (Φ : RiemannianIsometry I 
 variable [IsManifold I 1 M] [IsManifold J 1 N] [CompleteSpace E] [CompleteSpace F]
 
 variable (k : ℕ) in
-/-- **The homeomorphism of Grassmann bundles induced by a smooth Riemannian isometry**
-`Φ : M → N`: `(x, P) ↦ (Φ x, dΦ_x P dΦ_x⁻¹)`, with inverse induced by `Φ⁻¹`. -/
+/-- *The homeomorphism of Grassmann bundles induced by a smooth Riemannian isometry*
+$`\Phi : M \to N`: $`(x, P) \mapsto (\Phi(x), d\Phi_x \, P \, d\Phi_x^{-1})`, with inverse induced
+by $`\Phi^{-1}`. -/
 def grassmannBundleHomeomorph (Φ : RiemannianIsometry I J M N) :
     grassmannBundle E (TangentSpace I : M → Type _) k ≃ₜ
       grassmannBundle F (TangentSpace J : N → Type _) k :=
@@ -110,7 +118,7 @@ theorem coe_grassmannBundleHomeomorph (Φ : RiemannianIsometry I J M N) :
       grassmannBundle.map Φ Φ.mfderivToLinearIsometryEquiv :=
   grassmannBundle.coe_mapHomeomorphOfInverse ..
 
-/-- The induced homeomorphism sends `(x, P)` to `(Φ x, dΦ_x P dΦ_x⁻¹)`. -/
+/-- The induced homeomorphism sends $`(x, P)` to $`(\Phi(x), d\Phi_x \, P \, d\Phi_x^{-1})`. -/
 @[simp]
 theorem coe_grassmannBundleHomeomorph_apply (Φ : RiemannianIsometry I J M N)
     (p : grassmannBundle E (TangentSpace I : M → Type _) k) :
@@ -118,7 +126,7 @@ theorem coe_grassmannBundleHomeomorph_apply (Φ : RiemannianIsometry I J M N)
       ⟨Φ p.val.proj, (Φ.mfderivToLinearIsometryEquiv p.val.proj).conjStarAlgEquiv p.val.snd⟩ := by
   rw [coe_grassmannBundleHomeomorph, grassmannBundle.coe_map_apply]
 
-/-- The induced homeomorphism covers `Φ`. -/
+/-- The induced homeomorphism covers {lean}`Φ`. -/
 @[simp]
 theorem proj_grassmannBundleHomeomorph (Φ : RiemannianIsometry I J M N)
     (p : grassmannBundle E (TangentSpace I : M → Type _) k) :
@@ -144,7 +152,7 @@ theorem grassmannBundleHomeomorph_refl :
   exact grassmannBundle.map_congr fun x v ↦
     TotalSpace.ext (refl_apply I M x) (heq_of_eq (mfderivToLinearIsometryEquiv_refl_apply x v))
 
-/-- **Functoriality**: a composite of isometries induces the composite of the induced
+/-- *Functoriality*: a composite of isometries induces the composite of the induced
 homeomorphisms. -/
 theorem grassmannBundleHomeomorph_trans [IsManifold K 1 P] [CompleteSpace G]
     (Φ : RiemannianIsometry I J M N) (Ψ : RiemannianIsometry J K N P) :

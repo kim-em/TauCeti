@@ -8,6 +8,8 @@ module
 public import TauCeti.Geometry.Manifold.Riemannian.Jacobi.Exponential.Transverse
 public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvature.Ricci
 
+set_option doc.verso true
+
 /-!
 # Radial exponential Jacobians and Ricci curvature
 
@@ -17,7 +19,7 @@ are supplied independently in the upstream exponential Jacobi module.
 
 ## References
 
-* J. M. Lee, *Introduction to Riemannian Manifolds*, second edition, Chapter 11.
+* J. M. Lee, _Introduction to Riemannian Manifolds_, second edition, Chapter 11.
 * https://github.com/frenzymath/lean-eval-submissions
 * https://github.com/frenzymath/PoincareConjecture
 -/

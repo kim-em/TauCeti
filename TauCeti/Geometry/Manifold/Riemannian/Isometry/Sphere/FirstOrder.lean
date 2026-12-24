@@ -9,6 +9,9 @@ public import TauCeti.Analysis.InnerProductSpace.LinearIsometry
 public import TauCeti.Geometry.Manifold.Riemannian.Isometry.Sphere.Basic
 public import TauCeti.Geometry.Manifold.Riemannian.Isometry.Tangent.Basic
 import TauCeti.Geometry.Manifold.VectorField.Regularity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Extending first-order data on the round sphere
@@ -23,24 +26,25 @@ This supplies the algebraic part of the classification of round-sphere isometrie
 connected sphere, combining it with determination of a Riemannian isometry by its value and
 differential identifies the full isometry group with the ambient orthogonal group.
 
-The construction uses `TauCeti.sphereTangentEquiv`, the differential of the sphere inclusion,
-and `LinearIsometryEquiv.extendOrthogonalComplement`.
+The construction uses {name}`TauCeti.sphereTangentEquiv`, the differential of the sphere inclusion,
+and {name}`LinearIsometryEquiv.extendOrthogonalComplement`.
 
 ## Main definitions and results
 
-* `LinearIsometryEquiv.extendSphereTangent`: extend a tangent isometry to the ambient spaces.
-* `LinearIsometryEquiv.unitSphereEquiv_extendSphereTangent_apply_self`: the sphere
+* {forward}`LinearIsometryEquiv.extendSphereTangent`: extend a tangent isometry to the ambient
+  spaces.
+* {forward}`LinearIsometryEquiv.unitSphereEquiv_extendSphereTangent_apply_self`: the sphere
   restriction sends the source point to the target point.
-* `LinearIsometryEquiv.mfderiv_unitSphereEquiv_extendSphereTangent`: the sphere
+* {forward}`LinearIsometryEquiv.mfderiv_unitSphereEquiv_extendSphereTangent`: the sphere
   restriction has the prescribed manifold differential.
-* `LinearIsometryEquiv.eq_extendSphereTangent_iff`: characterize the extension by its value
+* {forward}`LinearIsometryEquiv.eq_extendSphereTangent_iff`: characterize the extension by its value
   and action on tangent vectors.
-* `TauCeti.RiemannianIsometry.exists_linearIsometryEquiv_apply_eq_and_mfderiv_eq`:
+* {forward}`TauCeti.RiemannianIsometry.exists_linearIsometryEquiv_apply_eq_and_mfderiv_eq`:
   match a Riemannian isometry at a point to first order by an ambient linear isometry.
 
 ## References
 
-* J. M. Lee, *Introduction to Riemannian Manifolds*, second edition, Springer (2018),
+* J. M. Lee, _Introduction to Riemannian Manifolds_, second edition, Springer (2018),
   Proposition 5.22 (determination of an isometry by its value and differential).
 -/
 

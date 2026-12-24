@@ -9,63 +9,69 @@ public import TauCeti.Analysis.InnerProductSpace.AlternatingForm.Complex
 public import TauCeti.Geometry.Manifold.DifferentialForm.AlmostComplexType
 public import TauCeti.Geometry.Manifold.DifferentialForm.Complexification
 public import TauCeti.Geometry.Manifold.Riemannian.HodgeStar.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The complex-linear and conjugate Hodge stars of complex-valued forms
 
-Let `M` be an oriented Riemannian manifold of dimension `m = k + l` with a smooth metric. The Hodge
-star of real-valued smooth forms (`TauCeti.SmoothForm.hodgeStar`) has two extensions to
-complex-valued smooth forms, the manifold counterparts of `Orientation.complexHodgeStar` and
-`Orientation.barHodgeStar` on a single complexified exterior power:
+Let $`M` be an oriented Riemannian manifold of dimension $`m = k + l` with a smooth metric. The
+Hodge star of real-valued smooth forms ({name}`TauCeti.SmoothForm.hodgeStar`) has two extensions to
+complex-valued smooth forms, the manifold counterparts of {name}`Orientation.complexHodgeStar` and
+{name}`Orientation.barHodgeStar` on a single complexified exterior power:
 
-* the **complex-linear Hodge star** `⋆(α + i β) = ⋆α + i ⋆β`, for real-valued forms `α` and `β`
-  (`TauCeti.SmoothForm.complexHodgeStar`), the complexification of the real star
-  (`TauCeti.SmoothForm.complexifyLinearMap`);
-* the **conjugate Hodge star** `barStar β = ⋆(conj β)`, conjugate-linear in `β`
-  (`TauCeti.SmoothForm.barHodgeStar`).
+* the *complex-linear Hodge star* $`\star(\alpha + i \beta) = \star\alpha + i \star\beta`, for
+  real-valued forms $`\alpha` and $`\beta` ({forward}`TauCeti.SmoothForm.complexHodgeStar`), the
+  complexification of the real star ({name}`TauCeti.SmoothForm.complexifyLinearMap`);
+* the *conjugate Hodge star* $`\operatorname{barStar}(\beta) = \star(\operatorname{conj}(\beta))`,
+  conjugate-linear in $`\beta` ({forward}`TauCeti.SmoothForm.barHodgeStar`).
 
-Both agree with the real star on real-valued forms and square to `(-1) ^ (k l)`, like the real
-star (`TauCeti.SmoothForm.hodgeStar_hodgeStar`). The complex-linear star commutes with
-conjugation of the coefficients, and on real and imaginary parts the conjugate star is `⋆` and
-`-⋆`. On a Hermitian manifold the formal adjoint of `∂bar` is `-⋆ ∂ ⋆` for the complex-linear
-star (Demailly, Chapter VI, (5.2)–(5.3)), while the conjugate star gives the Hermitian pairing,
-pointwise `α ∧ barStar β = h(β, α) vol` (`Orientation.complexWedgePairing_barHodgeStar`).
+Both agree with the real star on real-valued forms and square to $`(-1)^{k l}`, like the real star
+({name}`TauCeti.SmoothForm.hodgeStar_hodgeStar`). The complex-linear star commutes with conjugation
+of the coefficients, and on real and imaginary parts the conjugate star is $`\star` and $`-\star`.
+On a Hermitian manifold the formal adjoint of $`\bar\partial` is $`-\star \partial \star` for the
+complex-linear star (Demailly, Chapter VI, (5.2)–(5.3)), while the conjugate star gives the
+Hermitian pairing, pointwise
+$`\alpha \wedge \operatorname{barStar}(\beta) = h(\beta, \alpha) \operatorname{vol}`
+({name}`Orientation.complexWedgePairing_barHodgeStar`).
 
 At each point the complex-linear star is the complex Hodge star of complex-valued alternating forms
-on the tangent space (`TauCeti.SmoothForm.complexHodgeStar_val_apply`). Through it the pointwise
-type law becomes the **type law** of the two stars for a smooth almost complex structure `J` that
-is skew-adjoint for the metric at every point, as an orthogonal one is: on a manifold of real
-dimension `2 n`, `⋆` maps the forms of type `(p,q)` to forms of type `(n - q, n - p)`, and
-`barStar` maps them to forms of type `(n - p, n - q)`.
+on the tangent space ({forward}`TauCeti.SmoothForm.complexHodgeStar_val_apply`). Through it the
+pointwise type law becomes the *type law* of the two stars for a smooth almost complex structure
+$`J` that is skew-adjoint for the metric at every point, as an orthogonal one is: on a manifold of
+real dimension $`2 n`, $`\star` maps the forms of type $`(p,q)` to forms of type $`(n - q, n - p)`,
+and $`\operatorname{barStar}` maps them to forms of type $`(n - p, n - q)`.
 
 ## Main definitions
 
-* `TauCeti.SmoothForm.complexHodgeStar o hkl`: the complex-linear Hodge star of complex-valued
-  smooth `k`-forms.
-* `TauCeti.SmoothForm.barHodgeStar o hkl`: the conjugate Hodge star `β ↦ ⋆(conj β)`.
+* {forward}`TauCeti.SmoothForm.complexHodgeStar` applied to an orientation $`o` and a proof $`hkl`
+  of $`k + l = m`: the complex-linear Hodge star of complex-valued smooth $`k`-forms.
+* {forward}`TauCeti.SmoothForm.barHodgeStar` applied to an orientation $`o` and a proof $`hkl` of
+  $`k + l = m`: the conjugate Hodge star $`\beta \mapsto \star(\operatorname{conj}(\beta))`.
 
 ## Main results
 
-* `TauCeti.SmoothForm.complexHodgeStar_mapCoeff_ofRealCLM`,
-  `TauCeti.SmoothForm.barHodgeStar_mapCoeff_ofRealCLM`: both stars extend the real star.
-* `TauCeti.SmoothForm.mapCoeff_reCLM_complexHodgeStar`,
-  `TauCeti.SmoothForm.mapCoeff_imCLM_complexHodgeStar`,
-  `TauCeti.SmoothForm.mapCoeff_reCLM_barHodgeStar`,
-  `TauCeti.SmoothForm.mapCoeff_imCLM_barHodgeStar`: their real and imaginary parts.
-* `TauCeti.SmoothForm.complexHodgeStar_complexHodgeStar`,
-  `TauCeti.SmoothForm.barHodgeStar_barHodgeStar`: `⋆⋆ = (-1) ^ (k l)` and
-  `barStar barStar = (-1) ^ (k l)`.
-* `TauCeti.SmoothForm.complexHodgeStar_val_apply`: the complex-linear star at a point.
-* `TauCeti.SmoothForm.isOfType_complexHodgeStar_iff`,
-  `TauCeti.SmoothForm.isOfType_barHodgeStar_iff`: the type laws of the two stars, and their forms
-  `TauCeti.SmoothForm.IsOfType.complexHodgeStar` and `TauCeti.SmoothForm.IsOfType.barHodgeStar` in
-  real dimension `2 n`.
+* {forward}`TauCeti.SmoothForm.complexHodgeStar_mapCoeff_ofRealCLM`,
+  {forward}`TauCeti.SmoothForm.barHodgeStar_mapCoeff_ofRealCLM`: both stars extend the real star.
+* {forward}`TauCeti.SmoothForm.mapCoeff_reCLM_complexHodgeStar`,
+  {forward}`TauCeti.SmoothForm.mapCoeff_imCLM_complexHodgeStar`,
+  {forward}`TauCeti.SmoothForm.mapCoeff_reCLM_barHodgeStar`,
+  {forward}`TauCeti.SmoothForm.mapCoeff_imCLM_barHodgeStar`: their real and imaginary parts.
+* {forward}`TauCeti.SmoothForm.complexHodgeStar_complexHodgeStar`,
+  {forward}`TauCeti.SmoothForm.barHodgeStar_barHodgeStar`: $`\star\star = (-1)^{k l}` and
+  $`\operatorname{barStar} \operatorname{barStar} = (-1)^{k l}`.
+* {forward}`TauCeti.SmoothForm.complexHodgeStar_val_apply`: the complex-linear star at a point.
+* {forward}`TauCeti.SmoothForm.isOfType_complexHodgeStar_iff`,
+  {forward}`TauCeti.SmoothForm.isOfType_barHodgeStar_iff`: the type laws of the two stars, and their
+  forms {forward}`TauCeti.SmoothForm.IsOfType.complexHodgeStar` and
+  {forward}`TauCeti.SmoothForm.IsOfType.barHodgeStar` in real dimension $`2 n`.
 
 ## References
 
-* J.-P. Demailly, *Complex Analytic and Differential Geometry*, Chapter VI, §5, (5.2)–(5.3) (the
-  complex-linear star and the conjugate star `#` of a Hermitian manifold).
-* F. W. Warner, *Foundations of Differentiable Manifolds and Lie Groups*, Graduate Texts in
+* J.-P. Demailly, _Complex Analytic and Differential Geometry_, Chapter VI, §5, (5.2)–(5.3) (the
+  complex-linear star and the conjugate star $`\#` of a Hermitian manifold).
+* F. W. Warner, _Foundations of Differentiable Manifolds and Lie Groups_, Graduate Texts in
   Mathematics 94, Springer (1983), §6.1.
 -/
 
@@ -85,9 +91,9 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
 
 /-! ### The complex-linear Hodge star -/
 
-/-- The **complex-linear Hodge star** of complex-valued smooth `k`-forms on an oriented Riemannian
-manifold of dimension `m = k + l`: the complexification `⋆(α + i β) = ⋆α + i ⋆β` of the Hodge star
-of real-valued forms. -/
+/-- The *complex-linear Hodge star* of complex-valued smooth {lean}`k`-forms on an oriented
+Riemannian manifold of dimension $`m = k + l`: the complexification
+$`\star(\alpha + i \beta) = \star\alpha + i \star\beta` of the Hodge star of real-valued forms. -/
 def complexHodgeStar (o : Manifold.Orientation I M (Fin m)) (hkl : k + l = m) :
     SmoothForm I M ℂ k →ₗ[ℂ] SmoothForm I M ℂ l :=
   complexifyLinearMap (hodgeStar o hkl)
@@ -105,7 +111,7 @@ theorem complexHodgeStar_mapCoeff_ofRealCLM (o : Manifold.Orientation I M (Fin m
       mapCoeff Complex.ofRealCLM (hodgeStar o hkl α) :=
   complexifyLinearMap_mapCoeff_ofRealCLM _ α
 
-/-- The real part of `⋆β` is the Hodge star of the real part of `β`. -/
+/-- The real part of $`\star\beta` is the Hodge star of the real part of {lean}`β`. -/
 @[simp]
 theorem mapCoeff_reCLM_complexHodgeStar (o : Manifold.Orientation I M (Fin m)) (hkl : k + l = m)
     (β : SmoothForm I M ℂ k) :
@@ -113,7 +119,7 @@ theorem mapCoeff_reCLM_complexHodgeStar (o : Manifold.Orientation I M (Fin m)) (
       hodgeStar o hkl (mapCoeff Complex.reCLM β) :=
   mapCoeff_reCLM_complexifyLinearMap _ β
 
-/-- The imaginary part of `⋆β` is the Hodge star of the imaginary part of `β`. -/
+/-- The imaginary part of $`\star\beta` is the Hodge star of the imaginary part of {lean}`β`. -/
 @[simp]
 theorem mapCoeff_imCLM_complexHodgeStar (o : Manifold.Orientation I M (Fin m)) (hkl : k + l = m)
     (β : SmoothForm I M ℂ k) :
@@ -128,8 +134,8 @@ theorem mapCoeff_conj_complexHodgeStar (o : Manifold.Orientation I M (Fin m)) (h
       complexHodgeStar o hkl (mapCoeff (Complex.conjCLE : ℂ →L[ℝ] ℂ) β) :=
   mapCoeff_conj_complexifyLinearMap _ β
 
-/-- **The square of the complex-linear Hodge star**: `⋆⋆β = (-1) ^ (k l) β` for a complex-valued
-`k`-form `β`. -/
+/-- *The square of the complex-linear Hodge star*: $`\star\star\beta = (-1)^{k l} \beta` for a
+complex-valued {lean}`k`-form {lean}`β`. -/
 theorem complexHodgeStar_complexHodgeStar (o : Manifold.Orientation I M (Fin m)) (hkl : k + l = m)
     (hlk : l + k = m) (β : SmoothForm I M ℂ k) :
     complexHodgeStar o hlk (complexHodgeStar o hkl β) = (-1 : ℝ) ^ (k * l) • β :=
@@ -143,8 +149,9 @@ theorem complexHodgeStar_neg_orientation (o : Manifold.Orientation I M (Fin m)) 
 
 /-! ### The conjugate Hodge star -/
 
-/-- The **conjugate Hodge star** `barStar β = ⋆(conj β)` of complex-valued smooth `k`-forms on an
-oriented Riemannian manifold of dimension `m = k + l`, conjugate-linear in `β`. -/
+/-- The *conjugate Hodge star* $`\operatorname{barStar}(\beta) = \star(\operatorname{conj}(\beta))`
+of complex-valued smooth {lean}`k`-forms on an oriented Riemannian manifold of dimension
+$`m = k + l`, conjugate-linear in $`\beta`. -/
 def barHodgeStar (o : Manifold.Orientation I M (Fin m)) (hkl : k + l = m) :
     SmoothForm I M ℂ k →ₗ⋆[ℂ] SmoothForm I M ℂ l where
   toFun β := complexHodgeStar o hkl (mapCoeff (Complex.conjCLE : ℂ →L[ℝ] ℂ) β)
@@ -158,14 +165,16 @@ theorem barHodgeStar_apply (o : Manifold.Orientation I M (Fin m)) (hkl : k + l =
       complexHodgeStar o hkl (mapCoeff (Complex.conjCLE : ℂ →L[ℝ] ℂ) β) :=
   (rfl)
 
-/-- The real part of `barStar β` is the Hodge star of the real part of `β`. -/
+/-- The real part of $`\operatorname{barStar}(\beta)` is the Hodge star of the real part of
+{lean}`β`. -/
 @[simp]
 theorem mapCoeff_reCLM_barHodgeStar (o : Manifold.Orientation I M (Fin m)) (hkl : k + l = m)
     (β : SmoothForm I M ℂ k) :
     mapCoeff Complex.reCLM (barHodgeStar o hkl β) = hodgeStar o hkl (mapCoeff Complex.reCLM β) := by
   rw [barHodgeStar_apply, mapCoeff_reCLM_complexHodgeStar, mapCoeff_reCLM_mapCoeff_conj]
 
-/-- The imaginary part of `barStar β` is minus the Hodge star of the imaginary part of `β`. -/
+/-- The imaginary part of $`\operatorname{barStar}(\beta)` is minus the Hodge star of the imaginary
+part of {lean}`β`. -/
 @[simp]
 theorem mapCoeff_imCLM_barHodgeStar (o : Manifold.Orientation I M (Fin m)) (hkl : k + l = m)
     (β : SmoothForm I M ℂ k) :
@@ -181,8 +190,9 @@ theorem barHodgeStar_mapCoeff_ofRealCLM (o : Manifold.Orientation I M (Fin m))
       mapCoeff Complex.ofRealCLM (hodgeStar o hkl α) :=
   by rw [barHodgeStar_apply, mapCoeff_conj_mapCoeff_ofRealCLM, complexHodgeStar_mapCoeff_ofRealCLM]
 
-/-- **The square of the conjugate Hodge star**: `barStar barStar β = (-1) ^ (k l) β` for a
-complex-valued `k`-form `β`. -/
+/-- *The square of the conjugate Hodge star*:
+$`\operatorname{barStar}(\operatorname{barStar}(\beta)) = (-1)^{k l} \beta` for a complex-valued
+{lean}`k`-form {lean}`β`. -/
 theorem barHodgeStar_barHodgeStar (o : Manifold.Orientation I M (Fin m)) (hkl : k + l = m)
     (hlk : l + k = m) (β : SmoothForm I M ℂ k) :
     barHodgeStar o hlk (barHodgeStar o hkl β) = (-1 : ℝ) ^ (k * l) • β :=
@@ -197,7 +207,7 @@ theorem barHodgeStar_neg_orientation (o : Manifold.Orientation I M (Fin m)) (hkl
 /-! ### Values at a point and the type law -/
 
 /-- At each point, the complex-linear Hodge star of a complex-valued form is the complex Hodge star
-`Orientation.complexFormHodgeStar` of the tangent space, applied to the value of the form. -/
+{name}`Orientation.complexFormHodgeStar` of the tangent space, applied to the value of the form. -/
 @[simp]
 theorem complexHodgeStar_val_apply (o : Manifold.Orientation I M (Fin m)) (hkl : k + l = m)
     (β : SmoothForm I M ℂ k) (x : M) :
@@ -212,11 +222,12 @@ theorem complexHodgeStar_val_apply (o : Manifold.Orientation I M (Fin m)) (hkl :
       ← mapCoeff_val_apply] <;>
     simp
 
-/-- **The type law for the complex-linear Hodge star of complex-valued forms.** Let `J` be a smooth
-almost complex structure that is skew-adjoint for the metric at every point, such as an orthogonal
-one (`⟪J u, J v⟫ = ⟪u, v⟫`). Then `⋆` maps the `k`-forms of type `(p,q)` onto the `l`-forms of
-type `(p',q')` whenever `p' - q' = p - q`; in real dimension `2 n`, with `p, q ≤ n`, this is
-`(p', q') = (n - q, n - p)` (`TauCeti.SmoothForm.IsOfType.complexHodgeStar`). -/
+/-- *The type law for the complex-linear Hodge star of complex-valued forms.* Let {lean}`J` be a
+smooth almost complex structure that is skew-adjoint for the metric at every point, such as an
+orthogonal one ($`\langle J u, J v \rangle = \langle u, v \rangle`). Then $`\star` maps the
+{lean}`k`-forms of type $`(p,q)` onto the {lean}`l`-forms of type $`(p',q')` whenever
+$`p' - q' = p - q`; in real dimension $`2 n`, with $`p, q \le n`, this is
+$`(p', q') = (n - q, n - p)` ({forward}`TauCeti.SmoothForm.IsOfType.complexHodgeStar`). -/
 theorem isOfType_complexHodgeStar_iff (o : Manifold.Orientation I M (Fin m)) (hkl : k + l = m)
     {J : SmoothAlmostComplexStructure I M}
     (hJ : ∀ x (u v : TangentSpace I x), ⟪J x u, v⟫ = -⟪u, J x v⟫) {p q p' q' : ℕ}
@@ -228,11 +239,11 @@ theorem isOfType_complexHodgeStar_iff (o : Manifold.Orientation I M (Fin m)) (hk
   rw [complexHodgeStar_val_apply]
   exact (o.orientationAt x).isOfType_complexFormHodgeStar_iff _ (hJ x) hpq hpq' h
 
-/-- **The type law for the conjugate Hodge star of complex-valued forms.** For a smooth almost
-complex structure `J` that is skew-adjoint for the metric at every point, `barStar` maps the
-`k`-forms of type `(p,q)` onto the `l`-forms of type `(p',q')` whenever `p' - q' = q - p`; in real
-dimension `2 n`, with `p, q ≤ n`, this is `(p', q') = (n - p, n - q)`
-(`TauCeti.SmoothForm.IsOfType.barHodgeStar`). -/
+/-- *The type law for the conjugate Hodge star of complex-valued forms.* For a smooth almost complex
+structure {lean}`J` that is skew-adjoint for the metric at every point, $`\operatorname{barStar}`
+maps the {lean}`k`-forms of type $`(p,q)` onto the {lean}`l`-forms of type $`(p',q')` whenever
+$`p' - q' = q - p`; in real dimension $`2 n`, with $`p, q \le n`, this is
+$`(p', q') = (n - p, n - q)` ({forward}`TauCeti.SmoothForm.IsOfType.barHodgeStar`). -/
 theorem isOfType_barHodgeStar_iff (o : Manifold.Orientation I M (Fin m)) (hkl : k + l = m)
     {J : SmoothAlmostComplexStructure I M}
     (hJ : ∀ x (u v : TangentSpace I x), ⟪J x u, v⟫ = -⟪u, J x v⟫) {p q p' q' : ℕ}
@@ -246,9 +257,9 @@ theorem isOfType_barHodgeStar_iff (o : Manifold.Orientation I M (Fin m)) (hkl : 
   refine ⟨fun hβ ↦ ?_, fun hβ ↦ hβ.mapCoeff_of_map_smul_conj hconj⟩
   simpa only [mapCoeff_conj_mapCoeff_conj] using hβ.mapCoeff_of_map_smul_conj hconj
 
-/-- The complex-linear Hodge star maps the complex-valued forms of type `(p,q)` on a manifold of
-real dimension `2 n` to forms of type `(n - q, n - p)`, for a smooth almost complex structure `J`
-skew-adjoint for the metric at every point. -/
+/-- The complex-linear Hodge star maps the complex-valued forms of type $`(p,q)` on a manifold of
+real dimension $`2 n` to forms of type $`(n - q, n - p)`, for a smooth almost complex structure
+{lean}`J` skew-adjoint for the metric at every point. -/
 theorem IsOfType.complexHodgeStar {n : ℕ} (o : Manifold.Orientation I M (Fin (2 * n)))
     (hkl : k + l = 2 * n) {J : SmoothAlmostComplexStructure I M}
     (hJ : ∀ x (u v : TangentSpace I x), ⟪J x u, v⟫ = -⟪u, J x v⟫) {p q : ℕ} (hp : p ≤ n)
@@ -257,8 +268,8 @@ theorem IsOfType.complexHodgeStar {n : ℕ} (o : Manifold.Orientation I M (Fin (
   (isOfType_complexHodgeStar_iff o hkl hJ hβ.add_eq (by have := hβ.add_eq; omega)
     (by omega)).2 hβ
 
-/-- The conjugate Hodge star maps the complex-valued forms of type `(p,q)` on a manifold of real
-dimension `2 n` to forms of type `(n - p, n - q)`, for a smooth almost complex structure `J`
+/-- The conjugate Hodge star maps the complex-valued forms of type $`(p,q)` on a manifold of real
+dimension $`2 n` to forms of type $`(n - p, n - q)`, for a smooth almost complex structure {lean}`J`
 skew-adjoint for the metric at every point. -/
 theorem IsOfType.barHodgeStar {n : ℕ} (o : Manifold.Orientation I M (Fin (2 * n)))
     (hkl : k + l = 2 * n) {J : SmoothAlmostComplexStructure I M}

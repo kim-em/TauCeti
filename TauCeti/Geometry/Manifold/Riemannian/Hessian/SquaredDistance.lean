@@ -19,48 +19,54 @@ import TauCeti.Geometry.Manifold.Riemannian.Hessian.Geodesic
 import TauCeti.Geometry.Manifold.Riemannian.Hessian.NormSq
 import TauCeti.Geometry.Manifold.Riemannian.Hessian.Regularity
 import Mathlib.Analysis.InnerProductSpace.Calculus
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Squared distance on a normal ball
 
-Let `U` be a normal domain at `p` containing the open tangent ball of radius `r`. On the metric
-ball of radius `r > 0` about `p`, the distance from `p` is the norm of the Riemannian logarithm.
-The logarithm is smooth across `p`, as is the squared norm on the tangent space, so the squared
-distance `q ↦ dist p q ^ 2` is smooth on that ball. Since the logarithm vanishes
-at `p` with identity differential there, and every point is the centre of such a ball, the
-Hessian of the squared distance from any point `p` at `p` is twice the Riemannian metric.
+Let $`U` be a normal domain at $`p` containing the open tangent ball of radius $`r`. On the metric
+ball of radius $`r > 0` about $`p`, the distance from $`p` is the norm of the Riemannian logarithm.
+The logarithm is smooth across $`p`, as is the squared norm on the tangent space, so the squared
+distance $`q \mapsto \operatorname{dist} p q^2` is smooth on that ball. Since the logarithm vanishes
+at $`p` with identity differential there, and every point is the centre of such a ball, the
+Hessian of the squared distance from any point $`p` at $`p` is twice the Riemannian metric.
 
-Being smooth across `p`, the Hessian of the squared distance is therefore `2 g` up to an error
-`O(d(p, q))` near `p`, uniformly in the tangent vectors. This is first proved in normal
-coordinates, where the defect is a `C¹` family of bilinear forms on the fixed space `T_p M`
-vanishing at the origin, and then transported to the manifold along `d log_p`.
+Being smooth across $`p`, the Hessian of the squared distance is therefore $`2 g` up to an error
+$`O(d(p, q))` near $`p`, uniformly in the tangent vectors. This is first proved in normal
+coordinates, where the defect is a $`C^1` family of bilinear forms on the fixed space $`T_p M`
+vanishing at the origin, and then transported to the manifold along $`d \log_p`.
 
-Hence on a small enough normal ball the Hessian of the squared distance dominates the metric.
-The second derivative bound along exponential rays gives the same estimate for nearby centres
-with a common normal radius. A finite cover gives one positive radius for all centres in a
-compact set.
-This is what makes the boundary of the small closed geodesic balls `{d(p, ·)² ≤ R²}` strictly
-convex.
+Hence on a small enough normal ball the Hessian of the squared distance dominates the metric. The
+second derivative bound along exponential rays gives the same estimate for nearby centres with a
+common normal radius. A finite cover gives one positive radius for all centres in a compact set.
+This is what makes the boundary of the small closed geodesic balls $`\{d(p, \cdot)^2 \le R^2\}`
+strictly convex.
 
 ## Main results
 
-* `TauCeti.Manifold.hessian_dist_sq_self`: the Hessian of the squared distance from any point at
-  that point is `2 g_p`.
-* `TauCeti.Manifold.exists_abs_hessian_dist_sq_riemannianExp_sub_le`: pulled back along `exp_p`,
-  the Hessian of `d²` is twice the exponential pullback metric up to `O(‖v‖)`.
-* `TauCeti.Manifold.exists_abs_hessian_dist_sq_sub_le`: near `p`, `Hess d² = 2 g + O(d)`.
-* `TauCeti.Manifold.exists_isNormalDomain_ball_norm_sq_le_hessian_dist_sq`: every point is the
-  centre of a normal ball on which `Hess d² ≥ g`, so that `Hess d²` is positive definite there.
-* `TauCeti.Manifold.exists_isOpen_mem_norm_sq_le_hessian_dist_sq`: a common normal radius and
-  the bound `Hess d² ≥ g` for all centres and evaluation points in a neighbourhood.
-* `IsCompact.exists_pos_isNormalDomain_ball_norm_sq_le_hessian_dist_sq`: one normal radius
-  works for every centre in a compact set, with `Hess d² ≥ g` throughout each ball.
+* {forward}`TauCeti.Manifold.hessian_dist_sq_self`: the Hessian of the squared distance from any
+  point at that point is $`2 g_p`.
+* {forward}`TauCeti.Manifold.exists_abs_hessian_dist_sq_riemannianExp_sub_le`: pulled back along
+  $`\exp_p`, the Hessian of $`d^2` is twice the exponential pullback metric up to $`O(\|v\|)`.
+* {forward}`TauCeti.Manifold.exists_abs_hessian_dist_sq_sub_le`: near $`p`,
+  $`\operatorname{Hess} d^2 = 2 g + O(d)`.
+* {forward}`TauCeti.Manifold.exists_isNormalDomain_ball_norm_sq_le_hessian_dist_sq`: every point is
+  the centre of a normal ball on which $`\operatorname{Hess} d^2 \ge g`, so that
+  $`\operatorname{Hess} d^2` is positive definite there.
+* {forward}`TauCeti.Manifold.exists_isOpen_mem_norm_sq_le_hessian_dist_sq`: a common normal radius
+  and the bound $`\operatorname{Hess} d^2 \ge g` for all centres and evaluation points in a
+  neighbourhood.
+* {forward}`IsCompact.exists_pos_isNormalDomain_ball_norm_sq_le_hessian_dist_sq`: one normal radius
+  works for every centre in a compact set, with $`\operatorname{Hess} d^2 \ge g` throughout each
+  ball.
 
 ## References
 
-* J. M. Lee, *Introduction to Riemannian Manifolds*, Springer, 2018, Chs. 5–6 and 11.
-* Related formalizations: <https://github.com/frenzymath/lean-eval-submissions> and
-  <https://github.com/frenzymath/PoincareConjecture>.
+* J. M. Lee, _Introduction to Riemannian Manifolds_, Springer, 2018, Chs. 5–6 and 11.
+* Related formalizations: {url}`https://github.com/frenzymath/lean-eval-submissions` and
+  {url}`https://github.com/frenzymath/PoincareConjecture`.
 -/
 
 public section
@@ -80,7 +86,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [IsRiemannianManifold I M]
   {p : M} {U : Set (TangentSpace I p)} {r : ℝ}
 
-/-- The Hessian of the squared distance from `p` at `p` is twice the Riemannian inner product. -/
+/-- The Hessian of the squared distance from {lean}`p` at {lean}`p` is twice the Riemannian inner
+product. -/
 @[simp] theorem hessian_dist_sq_self (p : M) (v w : TangentSpace I p) :
     hessian I (fun q ↦ dist p q ^ 2) p v w = 2 * inner ℝ v w := by
   obtain ⟨r, hr, h⟩ := exists_isNormalDomain_ball (I := I) p
@@ -103,8 +110,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
       h.riemannianLog_self]
   simp only [h.mvfderiv_riemannianLog_self, ContinuousLinearMap.id_apply]
 
-/-- The Hessian of the squared distance from `p`, paired with the images of two fixed vectors under
-`d exp_p` at `v`, is a `C¹` function of `v` near the origin. -/
+/-- The Hessian of the squared distance from {lean}`p`, paired with the images of two fixed vectors
+under $`d \exp_p` at $`v`, is a $`C^1` function of $`v` near the origin. -/
 private theorem contMDiffAt_hessian_dist_sq_riemannianExp (p : M) (ξ ζ : TangentSpace I p) :
     ContMDiffAt 𝓘(ℝ, TangentSpace I p) 𝓘(ℝ) 1 (fun v ↦
       hessian I (fun x ↦ dist p x ^ 2) (riemannianExp I M p v)
@@ -119,9 +126,9 @@ private theorem contMDiffAt_hessian_dist_sq_riemannianExp (p : M) (ξ ζ : Tange
     isOpen_ball ((hn.contMDiffOn_dist_sq subset_rfl).of_le (by simp))
     (by simpa using hr₀) (hP ξ) (hP ζ)
 
-/-- **The Hessian of the squared distance in normal coordinates.** Pulled back along `exp_p`, the
-Hessian of `q ↦ d(p, q)²` differs from twice the exponential pullback metric by `O(‖v‖)` near the
-origin, uniformly in the tangent vectors. -/
+/-- *The Hessian of the squared distance in normal coordinates.* Pulled back along $`\exp_p`, the
+Hessian of $`q \mapsto d(p, q)^2` differs from twice the exponential pullback metric by $`O(\|v\|)`
+near the origin, uniformly in the tangent vectors. -/
 theorem exists_abs_hessian_dist_sq_riemannianExp_sub_le (p : M) :
     ∃ r > 0, ∃ C ≥ 0, ∀ v ∈ ball (0 : TangentSpace I p) r, ∀ ξ ζ : TangentSpace I p,
       |hessian I (fun x ↦ dist p x ^ 2) (riemannianExp I M p v)
@@ -180,8 +187,8 @@ theorem exists_abs_hessian_dist_sq_riemannianExp_sub_le (p : M) :
   calc ‖S v ξ ζ‖ ≤ ‖S v‖ * ‖ξ‖ * ‖ζ‖ := (S v).le_opNorm₂ ξ ζ
     _ ≤ C * ‖v‖ * ‖ξ‖ * ‖ζ‖ := by gcongr
 
-/-- **The Hessian of the squared distance near the centre.** Near `p`, the Hessian of
-`q ↦ d(p, q)²` is twice the Riemannian metric up to an error `O(d(p, q))`, uniformly in the
+/-- *The Hessian of the squared distance near the centre.* Near {lean}`p`, the Hessian of
+$`q \mapsto d(p, q)^2` is twice the Riemannian metric up to an error $`O(d(p, q))`, uniformly in the
 tangent vectors. -/
 theorem exists_abs_hessian_dist_sq_sub_le (p : M) :
     ∃ r > 0, ∃ C ≥ 0, ∀ q, dist p q < r → ∀ v w : TangentSpace I q,
@@ -269,10 +276,12 @@ theorem _root_.IsCompact.exists_pos_isNormalDomain_ball_norm_sq_le_hessian_dist_
   exact ⟨(hdom a p hpW).1.ball (Metric.ball_subset_ball hrR) hr,
     fun q hq v ↦ hhess a p hpW q (ha (Metric.ball_subset_ball (min_le_left _ _) hq)) v⟩
 
-/-- **Small geodesic balls.** Every point `p` is the centre of a normal ball of some radius
-`r > 0` on which the Hessian of the squared distance from `p` dominates the metric:
-`‖v‖² ≤ Hess d(p, ·)²(v, v)` for every tangent vector `v` at every point at distance less than `r`
-from `p`. In particular this Hessian is positive definite on the metric ball of radius `r`. -/
+/-- *Small geodesic balls.* Every point {lean}`p` is the centre of a normal ball of some radius
+$`r > 0` on which the Hessian of the squared distance from {lean}`p` dominates the metric:
+$`\|v\|^2 \le \operatorname{Hess} d(p, \cdot)^2(v, v)` for every tangent vector $`v` at every point
+at distance less than $`r` from {lean}`p`. In particular this Hessian is positive definite on the
+metric ball of radius $`r`.
+-/
 theorem exists_isNormalDomain_ball_norm_sq_le_hessian_dist_sq (p : M) :
     ∃ r > 0, IsNormalDomain I M p (Metric.ball 0 r) ∧ ∀ q, dist p q < r → ∀ v : TangentSpace I q,
       ‖v‖ ^ 2 ≤ hessian I (fun x ↦ dist p x ^ 2) q v v := by

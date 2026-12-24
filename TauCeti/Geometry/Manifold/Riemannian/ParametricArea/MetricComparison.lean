@@ -8,17 +8,19 @@ module
 public import TauCeti.Geometry.Manifold.Riemannian.ParametricArea.Basic
 import TauCeti.Geometry.Manifold.VectorBundle.Riemannian.Gram.MetricComparison
 
+set_option doc.verso true
+
 /-!
 # Parametric area under a change of metric
 
 A pointwise comparison of the target metric quadratic forms bounds the Jacobian of
 any parametrization, including at points of deficient rank. Integrating the bound
 over a measurable carrier compares the parametric areas with factor
-`Real.sqrt c ^ Module.finrank ℝ F`, where `c` is the metric comparison constant.
+$`\sqrt{c}^{\operatorname{finrank}_{\mathbb{R}} F}`, where $`c` is the metric comparison constant.
 
 ## References
 
-* J. Morgan and G. Tian, *Ricci Flow and the Poincaré Conjecture*, §18.3.
+* J. Morgan and G. Tian, _Ricci Flow and the Poincaré Conjecture_, §18.3.
 * https://github.com/frenzymath/lean-eval-submissions
 * https://github.com/frenzymath/PoincareConjecture
 -/
@@ -39,8 +41,8 @@ section Jacobian
 
 variable [NormedSpace ℝ F]
 
-/-- If `g₁` is bounded above by `c • g₀` on the image fibre, the `g₁`-Jacobian is at most
-`Real.sqrt c ^ Fintype.card ι` times the `g₀`-Jacobian. -/
+/-- If {lean}`g₁` is bounded above by $`c \cdot g_0` on the image fibre, the {lean}`g₁`-Jacobian is
+at most {lean}`Real.sqrt c ^ Fintype.card ι` times the {lean}`g₀`-Jacobian. -/
 theorem riemannianJacobian_le_of_inner_le
     (g₀ : ContMDiffRiemannianMetric I n E (TangentSpace I : M → Type _))
     (g₁ : ContMDiffRiemannianMetric I m E (TangentSpace I : M → Type _))

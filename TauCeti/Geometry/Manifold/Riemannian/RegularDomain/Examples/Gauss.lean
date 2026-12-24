@@ -12,34 +12,38 @@ import TauCeti.Analysis.InnerProductSpace.Gram.Pair
 import TauCeti.Geometry.Manifold.Boundary.DefiningFunction.Examples
 import TauCeti.Geometry.Manifold.Riemannian.ClosedBall.Isometry
 import TauCeti.LinearAlgebra.BilinearForm.Symmetric
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Gauss equation for the sphere and the cylinder
 
-For a regular domain `M` of a flat inner product space `F`, embedded by a local Riemannian
-isometry `j : M → F`, the ambient curvature term of the Gauss equation vanishes, and the
+For a regular domain $`M` of a flat inner product space $`F`, embedded by a local Riemannian
+isometry $`j : M \to F`, the ambient curvature term of the Gauss equation vanishes, and the
 sectional curvature of the boundary is
-`K^{∂M}(X, Y) = (II(X, X) II(Y, Y) - II(X, Y)²) / det Gram(X, Y)`
-(`TauCeti.IsBoundaryDefiningFunctionOn.sectionalCurvature_eq_of_flat`), for any smooth
-Levi-Civita connection of a metric on `∂M` that is the induced metric near the base point.
+$`K^{\partial M}(X, Y) = \frac{\mathrm{II}(X, X)\, \mathrm{II}(Y, Y) - \mathrm{II}(X, Y)^2}{\det \operatorname{Gram}(X, Y)}`
+({name}`TauCeti.IsBoundaryDefiningFunctionOn.sectionalCurvature_eq_of_flat`), for any smooth
+Levi-Civita connection of a metric on $`\partial M` that is the induced metric near the base point.
 This file computes it for two examples:
 
-* the unit sphere bounding the closed unit ball of `E`, `dim E = n + 1`: `II = h` gives sectional
-  curvature `0 + 1 · 1 - 0 = 1` on every pair of linearly independent tangent vectors
-  (`TauCeti.sectionalCurvature_boundary_closedBall`);
-* the boundary of the solid cylinder `{x₀² + x₁² ≤ 1}` of `ℝ³`: its second fundamental form has
-  the axis direction in its kernel, so `II(X, X) II(Y, Y) = II(X, Y)²`
-  (`TauCeti.boundarySecondFundamentalForm_solidCylinder_mul_eq_sq`), and the Gauss equation gives
-  the flat cylinder, sectional curvature `0`
-  (`TauCeti.sectionalCurvature_boundary_solidCylinder`).
+* the unit sphere bounding the closed unit ball of $`E`, $`\dim E = n + 1`: $`\mathrm{II} = h` gives
+  sectional curvature $`0 + 1 \cdot 1 - 0 = 1` on every pair of linearly independent tangent vectors
+  ({forward}`TauCeti.sectionalCurvature_boundary_closedBall`);
+* the boundary of the solid cylinder $`\{x_0^2 + x_1^2 \le 1\}` of $`\mathbb{R}^3`: its second
+  fundamental form has the axis direction in its kernel, so
+  $`\mathrm{II}(X, X)\, \mathrm{II}(Y, Y) = \mathrm{II}(X, Y)^2`
+  ({forward}`TauCeti.boundarySecondFundamentalForm_solidCylinder_mul_eq_sq`), and the Gauss equation
+  gives the flat cylinder, sectional curvature $`0`
+  ({forward}`TauCeti.sectionalCurvature_boundary_solidCylinder`).
 
-The vector-valued second fundamental form `B` of these boundaries, as immersed hypersurfaces of
+The vector-valued second fundamental form $`B` of these boundaries, as immersed hypersurfaces of
 the ambient space, is computed in
-`TauCeti.Geometry.Manifold.Riemannian.RegularDomain.Examples.Immersion`.
+{module -checked}`TauCeti.Geometry.Manifold.Riemannian.RegularDomain.Examples.Immersion`.
 
 ## References
 
-* J. M. Lee, *Introduction to Riemannian Manifolds*, 2nd ed., Springer GTM 176 (2018), Chapter 8.
+* J. M. Lee, _Introduction to Riemannian Manifolds_, 2nd ed., Springer GTM 176 (2018), Chapter 8.
 -/
 
 public section
@@ -73,10 +77,10 @@ variable {n : ℕ} {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {q : (𝓡∂ (n + 1)).boundary (closedBall (0 : E) 1)}
   {V : Set ((𝓡∂ (n + 1)).boundary (closedBall (0 : E) 1))}
 
-/-- **The unit sphere has sectional curvature `1`.** For the boundary of the closed unit ball of
-`E`, `dim E = n + 1`, with a metric that is the induced metric on an open set `V ∋ q` and a
-smooth Levi-Civita connection, the sectional curvature at `q` of any two linearly independent
-tangent vectors is `1`: the Gauss equation gives `0 + 1 · 1 - 0`. -/
+/-- *The unit sphere has sectional curvature $`1`.* For the boundary of the closed unit ball of
+{lean}`E`, $`\dim E = n + 1`, with a metric that is the induced metric on an open set $`V \ni q` and
+a smooth Levi-Civita connection, the sectional curvature at {lean}`q` of any two linearly
+independent tangent vectors is $`1`: the Gauss equation gives $`0 + 1 \cdot 1 - 0`. -/
 theorem sectionalCurvature_boundary_closedBall (h : covM.IsLeviCivitaConnection)
     (hV : IsOpen V) (hqV : q ∈ V)
     (hh : ∀ y ∈ V, ∀ u w : TangentSpace 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) y,
@@ -105,9 +109,10 @@ end Sphere
 
 section SolidCylinder
 
-/-- **The second fundamental form of the cylinder is degenerate:** at a boundary point of the
-solid cylinder `{x₀² + x₁² ≤ 1} ⊆ ℝ³`, `II(u, u) II(v, v) = II(u, v)²`, since the axis direction
-lies in the kernel of `II`. -/
+/-- *The second fundamental form of the cylinder is degenerate:* at a boundary point of the solid
+cylinder $`\{x_0^2 + x_1^2 \le 1\} \subseteq \mathbb{R}^3`,
+$`\mathrm{II}(u, u)\, \mathrm{II}(v, v) = \mathrm{II}(u, v)^2`, since the axis direction lies in the
+kernel of $`\mathrm{II}`. -/
 theorem boundarySecondFundamentalForm_solidCylinder_mul_eq_sq
     (q : letI := solidCylinderChartedSpace; (𝓡∂ (2 + 1)).boundary solidCylinder)
     (u v : TangentSpace 𝓘(ℝ, EuclideanSpace ℝ (Fin 2)) q) :
@@ -142,12 +147,12 @@ theorem boundarySecondFundamentalForm_solidCylinder_mul_eq_sq
     finrank_euclideanSpace_fin hz (LinearMap.ext fun w ↦ ?_) u v
   rw [← boundaryInducedForm_boundaryWeingarten, hSz, map_zero, LinearMap.zero_apply]
 
-/-- **The cylinder is flat.** For the boundary of the solid cylinder `{x₀² + x₁² ≤ 1} ⊆ ℝ³`
-with a metric `g` that is the induced metric on an open set `V ∋ q` and a smooth Levi-Civita
-connection, the sectional curvature at `q` is `0`: the Gauss equation gives `0 + 1 · 0 - 0`
-(on linearly dependent `u`, `v` the defining quotient is `0 / 0 = 0`). The boundary carries no
-metric instance, so `g`, its smoothness and the smoothness of the connection are explicit
-arguments. -/
+/-- *The cylinder is flat.* For the boundary of the solid cylinder
+$`\{x_0^2 + x_1^2 \le 1\} \subseteq \mathbb{R}^3` with a metric {lean}`g` that is the induced metric
+on an open set $`V \ni q` and a smooth Levi-Civita connection, the sectional curvature at {lean}`q`
+is $`0`: the Gauss equation gives $`0 + 1 \cdot 0 - 0` (on linearly dependent {lean}`u`, {lean}`v`
+the defining quotient is $`0 / 0 = 0`). The boundary carries no metric instance, so {lean}`g`, its
+smoothness and the smoothness of the connection are explicit arguments. -/
 theorem sectionalCurvature_boundary_solidCylinder
     (q : letI := solidCylinderChartedSpace; (𝓡∂ (2 + 1)).boundary solidCylinder)
     (g : letI := solidCylinderChartedSpace;

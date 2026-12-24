@@ -13,44 +13,48 @@ public import TauCeti.Geometry.Manifold.Riemannian.Geodesic.Smoothness
 public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.LeviCivita.AlongCurve
 public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.AlongCurve.Metric
 import TauCeti.Topology.Order.Interval.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Parallel fields along geodesics
 
-Along a geodesic, any tangent vector at `γ τ` extends to a smooth parallel field on
-`[a, b]`, provided `τ ∈ [a, b]` and the interval is contained in the interior of the geodesic's
-parameter set. Any indexed family extends with its pairwise inner products preserved; an
-orthonormal basis extends to orthonormal bases along the interval. These fields provide the
-parallel directions used to construct test fields for the index form.
+Along a geodesic, any tangent vector at $`\gamma \tau` extends to a smooth parallel field on
+$`[a, b]`, provided $`\tau \in [a, b]` and the interval is contained in the interior of the
+geodesic's parameter set. Any indexed family extends with its pairwise inner products preserved; an
+orthonormal basis extends to orthonormal bases along the interval. These fields provide the parallel
+directions used to construct test fields for the index form.
 
 Compact-interval fields have arbitrary auxiliary values outside the specified interval.
 For an all-time geodesic, compatible fields on expanding compact intervals give one smooth
 parallel field on the whole real line. Uniqueness and preservation of inner products use
-`CovariantDerivative.IsMetricCompatible.eq_of_alongCurve_eq_zero` and
-`CovariantDerivative.IsMetricCompatible.inner_eq_of_alongCurve_eq_zero`.
+{name}`CovariantDerivative.IsMetricCompatible.eq_of_alongCurve_eq_zero` and
+{name}`CovariantDerivative.IsMetricCompatible.inner_eq_of_alongCurve_eq_zero`.
 
 The construction uses radial parallel transport in normal domains
-(`TauCeti.Manifold.IsNormalDomain.radialParallelLinearMap`). Compactness of the image of
-`[a, b]` supplies a uniform normal-ball radius. A smaller time radius keeps each local piece
-inside the geodesic's parameter domain. Restarting at `τ` locally identifies the geodesic with
-`t ↦ exp_(γ τ) ((t - τ) • γ'(τ))`, and finitely many radial pieces are glued by uniqueness.
+({name}`TauCeti.Manifold.IsNormalDomain.radialParallelLinearMap`). Compactness of the image of
+$`[a, b]` supplies a uniform normal-ball radius. A smaller time radius keeps each local piece inside
+the geodesic's parameter domain. Restarting at $`\tau` locally identifies the geodesic with
+$`t \mapsto \exp_{\gamma \tau} ((t - \tau) \cdot \gamma'(\tau))`, and finitely many radial pieces
+are glued by uniqueness.
 
 ## Main results
 
-* `TauCeti.Manifold.IsGeodesicCurveOn.exists_parallel`: smooth parallel fields on a compact
+* {forward}`TauCeti.Manifold.IsGeodesicCurveOn.exists_parallel`: smooth parallel fields on a compact
   interval, with initial data at any point of the interval.
-* `TauCeti.Manifold.IsGeodesicCurveOn.exists_parallel_inner_eq`: parallel extension of any
+* {forward}`TauCeti.Manifold.IsGeodesicCurveOn.exists_parallel_inner_eq`: parallel extension of any
   indexed family preserving pairwise inner products.
-* `TauCeti.Manifold.IsGeodesicCurveOn.exists_parallel_orthonormalBasis`: parallel extension
+* {forward}`TauCeti.Manifold.IsGeodesicCurveOn.exists_parallel_orthonormalBasis`: parallel extension
   of an orthonormal basis, with a bundled basis at every point of the interval.
-* `TauCeti.Manifold.IsGeodesicCurve.exists_parallel`,
-  `TauCeti.Manifold.IsGeodesicCurve.exists_parallel_inner_eq` and
-  `TauCeti.Manifold.IsGeodesicCurve.exists_parallel_orthonormalBasis`: the corresponding
+* {forward}`TauCeti.Manifold.IsGeodesicCurve.exists_parallel`,
+  {forward}`TauCeti.Manifold.IsGeodesicCurve.exists_parallel_inner_eq` and
+  {forward}`TauCeti.Manifold.IsGeodesicCurve.exists_parallel_orthonormalBasis`: the corresponding
   results on the whole real line for an all-time geodesic.
 
 ## References
 
-* J. M. Lee, *Introduction to Riemannian Manifolds*, second edition, Chapter 4.
+* J. M. Lee, _Introduction to Riemannian Manifolds_, second edition, Chapter 4.
 -/
 
 public section
@@ -69,8 +73,9 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [IsContMDiffRiemannianBundle I ∞ E (fun x : M ↦ TangentSpace I x)]
 
 omit [I.Boundaryless] [T2Space M] in
-/-- Gluing a parallel field on `[l, τ]` and a parallel field on `[m, r]`, `l ≤ m < τ ≤ r`, which
-agree at `τ`, gives a parallel field on `[l, r]` equal to the first one on `[l, τ]`. -/
+/-- Gluing a parallel field on $`[l, \tau]` and a parallel field on $`[m, r]`,
+$`l \le m < \tau \le r`, which agree at {lean}`τ`, gives a parallel field on $`[l, r]` equal to the
+first one on $`[l, \tau]`. -/
 private theorem exists_parallel_glue {γ : ℝ → M}
     {l m τ r : ℝ} (hlm : l ≤ m) (hmτ : m < τ) (hτr : τ ≤ r) {P L : ∀ t, TangentSpace I (γ t)}
     (hP : ∀ t ∈ Icc l τ, ContMDiffAt 𝓘(ℝ) I.tangent ∞ (fun t ↦ TotalSpace.mk' E (γ t) (P t)) t ∧
@@ -196,8 +201,8 @@ private theorem IsGeodesicCurveOn.exists_parallel_right {γ : ℝ → M}
   exact ⟨ρ / 2, by positivity, P, hPa,
     fun t ht ↦ hP t ⟨ht.1, by rw [hkb]; exact ht.2⟩⟩
 
-/-- Along a geodesic on an open interval, every tangent vector at `γ τ`, with
-`τ ∈ [a, b]`, extends to a smooth parallel field on `[a, b]`. -/
+/-- Along a geodesic on an open interval, every tangent vector at {lean}`γ τ`, with
+$`\tau \in [a, b]`, extends to a smooth parallel field on $`[a, b]`. -/
 private theorem IsGeodesicCurveOn.exists_parallel_Ioo {γ : ℝ → M} {c d : ℝ}
     (hγ : IsGeodesicCurveOn I γ (Ioo c d)) {a b τ : ℝ} (hsub : Icc a b ⊆ Ioo c d)
     (hτ : τ ∈ Icc a b) (w : TangentSpace I (γ τ)) :
@@ -238,8 +243,9 @@ private theorem IsGeodesicCurveOn.exists_parallel_Ioo {γ : ℝ → M} {c d : �
     (hQτ.trans hPτ.symm)
   exact ⟨G, (hGQ ⟨hτ.1, le_rfl⟩).trans hQτ, hG⟩
 
-/-- Along a geodesic, any tangent vector at `γ τ`, with `τ ∈ [a, b] ⊆ interior s`,
-extends to a smooth parallel field on `[a, b]`. -/
+/-- Along a geodesic, any tangent vector at {lean}`γ τ`, with
+$`\tau \in [a, b] \subseteq \operatorname{interior}(s)`, extends to a smooth parallel field on
+$`[a, b]`. -/
 theorem IsGeodesicCurveOn.exists_parallel {γ : ℝ → M} {s : Set ℝ}
     (hγ : IsGeodesicCurveOn I γ s) {a b τ : ℝ} (hsub : Icc a b ⊆ interior s)
     (hτ : τ ∈ Icc a b) (w : TangentSpace I (γ τ)) :
@@ -252,8 +258,9 @@ theorem IsGeodesicCurveOn.exists_parallel {γ : ℝ → M} {s : Set ℝ}
   exact (hγ.mono (uniqueDiffOn_Ioo c d) (hs.trans interior_subset)).exists_parallel_Ioo
     (by rwa [uIcc_of_le hab] at hcd) hτ w
 
-/-- Any indexed family at `γ τ`, with `τ ∈ [a, b] ⊆ interior s`, along a geodesic on `s`
-extends to smooth parallel fields on `[a, b]` preserving all pairwise inner products. -/
+/-- Any indexed family at {lean}`γ τ`, with $`\tau \in [a, b] \subseteq \operatorname{interior}(s)`,
+along a geodesic on {lean}`s` extends to smooth parallel fields on $`[a, b]` preserving all pairwise
+inner products. -/
 theorem IsGeodesicCurveOn.exists_parallel_inner_eq {γ : ℝ → M} {s : Set ℝ}
     (hγ : IsGeodesicCurveOn I γ s) {a b τ : ℝ} (hsub : Icc a b ⊆ interior s)
     (hτ : τ ∈ Icc a b) {ι : Type*} (e : ι → TangentSpace I (γ τ)) :
@@ -274,8 +281,9 @@ theorem IsGeodesicCurveOn.exists_parallel_inner_eq {γ : ℝ → M} {s : Set ℝ
     isPreconnected_Icc hγd (hcoord i) (hcoord j) (fun u hu ↦ (hP i u hu).2)
     (fun u hu ↦ (hP j u hu).2) ht hτ, hPa, hPa]
 
-/-- An orthonormal basis at `γ τ`, with `τ ∈ [a, b] ⊆ interior s`, along a geodesic on `s`
-extends to smooth parallel fields forming an orthonormal basis at each point of `[a, b]`. -/
+/-- An orthonormal basis at {lean}`γ τ`, with
+$`\tau \in [a, b] \subseteq \operatorname{interior}(s)`, along a geodesic on {lean}`s` extends to
+smooth parallel fields forming an orthonormal basis at each point of $`[a, b]`. -/
 theorem IsGeodesicCurveOn.exists_parallel_orthonormalBasis {γ : ℝ → M}
     {s : Set ℝ} (hγ : IsGeodesicCurveOn I γ s) {a b τ : ℝ}
     (hsub : Icc a b ⊆ interior s) (hτ : τ ∈ Icc a b) {ι : Type*} [Fintype ι]

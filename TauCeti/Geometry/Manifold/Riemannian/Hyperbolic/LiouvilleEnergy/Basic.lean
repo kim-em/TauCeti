@@ -17,66 +17,73 @@ import TauCeti.Geometry.Manifold.Riemannian.Poincare
 import TauCeti.Geometry.Manifold.Riemannian.VolumeDensity.Support
 import TauCeti.MeasureTheory.Integral.ContinuousMap
 import TauCeti.MeasureTheory.Integral.Exp.AddMul
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Liouville energy of the curvature equation
 
-Let `M` be a closed surface with a Riemannian metric `g`, volume `dV` and Gaussian curvature
-`K = Scal^g / 2`. The metric `e^(2u) g` is hyperbolic exactly when `u` solves the curvature
-equation `Δ⁺u + K + e^(2u) = 0`, where `Δ⁺ = -div grad` is the nonnegative Laplacian
-(`Bundle.ContMDiffRiemannianMetric.exists_hyperbolicMetric_metric_eq_rescale_iff`). This equation is
-the Euler–Lagrange equation of the **Liouville energy**
+Let $`M` be a closed surface with a Riemannian metric $`g`, volume $`dV` and Gaussian curvature
+$`K = \operatorname{Scal}^g / 2`. The metric $`e^{2u} g` is hyperbolic exactly when $`u` solves the
+curvature equation $`\Delta^+u + K + e^{2u} = 0`, where
+$`\Delta^+ = -\operatorname{div} \operatorname{grad}` is the nonnegative Laplacian
+({name (scope := "TauCeti.Geometry.Manifold.Riemannian.Hyperbolic.ClosedSurface")}`Bundle.ContMDiffRiemannianMetric.exists_hyperbolicMetric_metric_eq_rescale_iff`).
+This equation is the Euler–Lagrange equation of the *Liouville energy*
 
-`J(u) = ∫ (|∇u|² / 2 + K u + e^(2u) / 2) dV`
+$`J(u) = \int \left(|\nabla u|^2 / 2 + K u + e^{2u} / 2\right) dV`
 
-(`TauCeti.Manifold.liouvilleEnergy`), and this file sets up the variational treatment of the
-equation through `J`. The function `K` is arbitrary here; nothing below uses the dimension.
+({forward}`TauCeti.Manifold.liouvilleEnergy`), and this file sets up the variational treatment of
+the equation through $`J`. The function $`K` is arbitrary here; nothing below uses the dimension.
 
-The first variation of `J` at `u` in the direction `v` is
-`∫ (⟪∇v, ∇u⟫ + K v + e^(2u) v) dV`, which Green's identity turns into `∫ v (Δ⁺u + K + e^(2u)) dV`
-on a closed manifold. Hence a `C²` function is a critical point of `J` exactly when it solves the
-equation. The first-variation and Euler–Lagrange arguments adapt the proof pattern of the
-Euler–Lagrange equation of the Yamabe quotient,
-`TauCeti.Yamabe.forall_hasDerivAt_yamabeQuotient_add_smul_iff_exists_conformalLaplacian_eq`:
-differentiate under the integral sign, apply Green's identity, and conclude by the fundamental
-lemma of the calculus of variations. The integrand of `J` is convex in `(u, ∇u)`, so `J` lies
-above its tangent lines at a `C²` function, and a solution is a global minimizer of `J`; conversely
-a `C²` minimizer is a solution.
+The first variation of $`J` at $`u` in the direction $`v` is
+$`\int \left(\langle \nabla v, \nabla u \rangle + K v + e^{2u} v\right) dV`, which Green's identity
+turns into $`\int v \left(\Delta^+u + K + e^{2u}\right) dV` on a closed manifold. Hence a $`C^2`
+function is a critical point of $`J` exactly when it solves the equation. The first-variation and
+Euler–Lagrange arguments adapt the proof pattern of the Euler–Lagrange equation of the Yamabe
+quotient,
+{name (scope := "TauCeti.Analysis.PDE.Yamabe.Quotient")}`TauCeti.Yamabe.forall_hasDerivAt_yamabeQuotient_add_smul_iff_exists_conformalLaplacian_eq`:
+differentiate under the integral sign, apply Green's identity, and conclude by the fundamental lemma
+of the calculus of variations. The integrand of $`J` is convex in $`(u, \nabla u)`, so $`J` lies
+above its tangent lines at a $`C^2` function, and a solution is a global minimizer of $`J`;
+conversely a $`C^2` minimizer is a solution.
 
-For existence by minimization, the decisive property is coercivity. Suppose `M` is connected and
-`∫ K dV < 0`; when `K` is the Gaussian curvature of a closed surface, Gauss–Bonnet identifies
-`∫ K dV` with `2π χ(M)`, so this says that `M` has negative Euler characteristic. Writing
-`u = ū + w` with `ū = ⨍ u` the mean, Jensen's inequality bounds `∫ e^(2u) dV` below by
-`Vol(M) e^(2ū)`, and the Poincaré–Wirtinger inequality bounds `∫ K w dV` by the Dirichlet
-energy. This gives a constant `C` with
+For existence by minimization, the decisive property is coercivity. Suppose $`M` is connected and
+$`\int K \, dV < 0`; when $`K` is the Gaussian curvature of a closed surface, Gauss–Bonnet
+identifies $`\int K \, dV` with $`2\pi \chi(M)`, so this says that $`M` has negative Euler
+characteristic. Writing $`u = \bar{u} + w` with $`\bar{u} = ⨍ u` the mean, Jensen's inequality
+bounds $`\int e^{2u} \, dV` below by $`\operatorname{Vol}(M) e^{2\bar{u}}`, and the
+Poincaré–Wirtinger inequality bounds $`\int K w \, dV` by the Dirichlet energy. This gives a
+constant $`C` with
 
-`(∫ |∇u|² dV) / 4 + (-∫ K dV) |ū| ≤ J(u) + C`
+$`\left(\int |\nabla u|^2 dV\right) / 4 + \left(-\int K \, dV\right) |\bar{u}| \le J(u) + C`
 
-for every `C¹` function `u`. In particular `J` is bounded below, and a sequence on which `J` is
-bounded has bounded Dirichlet energy and bounded means, hence is bounded in `H¹`.
+for every $`C^1` function $`u`. In particular $`J` is bounded below, and a sequence on which $`J` is
+bounded has bounded Dirichlet energy and bounded means, hence is bounded in $`H^1`.
 
 ## Main results
 
-* `TauCeti.Manifold.liouvilleEnergy`: the Liouville energy `J`.
-* `TauCeti.Manifold.hasDerivAt_liouvilleEnergy_add_smul`: the first variation of `J`, and
-  `TauCeti.Manifold.hasDerivAt_liouvilleEnergy_add_smul_eq_integral`: its form
-  `∫ v (Δ⁺u + K + e^(2u)) dV` on a closed manifold.
-* `TauCeti.Manifold.forall_hasDerivAt_liouvilleEnergy_add_smul_iff`: the critical points of `J`
-  are the solutions of `Δ⁺u + K + e^(2u) = 0`.
-* `TauCeti.Manifold.liouvilleEnergy_add_integral_mul_le`: the convexity inequality for `J`.
-* `TauCeti.Manifold.liouvilleEnergy_le_of_neg_laplaceBeltrami_add_add_exp_eq_zero`: a solution
-  minimizes `J`, and `TauCeti.Manifold.forall_liouvilleEnergy_le_iff`: the `C²` minimizers of `J`
-  are exactly the solutions.
-* `TauCeti.Manifold.exists_le_liouvilleEnergy_add`: the coercivity estimate, and
-  `TauCeti.Manifold.bddBelow_liouvilleEnergy_image`: `J` is bounded below.
+* {forward}`TauCeti.Manifold.liouvilleEnergy`: the Liouville energy $`J`.
+* {forward}`TauCeti.Manifold.hasDerivAt_liouvilleEnergy_add_smul`: the first variation of $`J`, and
+  {forward}`TauCeti.Manifold.hasDerivAt_liouvilleEnergy_add_smul_eq_integral`: its form
+  $`\int v \left(\Delta^+u + K + e^{2u}\right) dV` on a closed manifold.
+* {forward}`TauCeti.Manifold.forall_hasDerivAt_liouvilleEnergy_add_smul_iff`: the critical points of
+  $`J` are the solutions of $`\Delta^+u + K + e^{2u} = 0`.
+* {forward}`TauCeti.Manifold.liouvilleEnergy_add_integral_mul_le`: the convexity inequality for
+  $`J`.
+* {forward}`TauCeti.Manifold.liouvilleEnergy_le_of_neg_laplaceBeltrami_add_add_exp_eq_zero`: a
+  solution minimizes $`J`, and {forward}`TauCeti.Manifold.forall_liouvilleEnergy_le_iff`: the $`C^2`
+  minimizers of $`J` are exactly the solutions.
+* {forward}`TauCeti.Manifold.exists_le_liouvilleEnergy_add`: the coercivity estimate, and
+  {forward}`TauCeti.Manifold.bddBelow_liouvilleEnergy_image`: $`J` is bounded below.
 
 ## References
 
 * M. S. Berger, *Riemannian structures of prescribed Gaussian curvature for compact
   2-manifolds*, J. Differential Geom. 5 (1971), 325–332.
-* J. L. Kazdan and F. W. Warner, *Curvature functions for compact 2-manifolds*, Ann. of Math. 99
+* J. L. Kazdan and F. W. Warner, _Curvature functions for compact 2-manifolds_, Ann. of Math. 99
   (1974), 14–47, §3.
-* T. Aubin, *Some Nonlinear Problems in Riemannian Geometry*, Springer (1998), Chapter 6.
+* T. Aubin, _Some Nonlinear Problems in Riemannian Geometry_, Springer (1998), Chapter 6.
 -/
 
 public section
@@ -99,14 +106,15 @@ variable [IsManifold I 1 M] [LindelofSpace M]
   [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)]
 
 variable (I) in
-/-- The **Liouville energy** `J(u) = ∫ (|∇u|² / 2 + K u + e^(2u) / 2) dV` of a function `u`, for a
-function `K` on a Riemannian manifold. Its Euler–Lagrange equation is `Δ⁺u + K + e^(2u) = 0`, with
-`Δ⁺ = -div grad`; when `K` is the Gaussian curvature of a surface, this says that `e^(2u) g` has
-curvature `-1`. Its classical meaning is for differentiable `u`. -/
+/-- The *Liouville energy* $`J(u) = \int \left(|\nabla u|^2 / 2 + K u + e^{2u} / 2\right) dV` of a
+function {lean}`u`, for a function {lean}`K` on a Riemannian manifold. Its Euler–Lagrange equation
+is $`\Delta^+u + K + e^{2u} = 0`, with $`\Delta^+ = -\operatorname{div} \operatorname{grad}`; when
+{lean}`K` is the Gaussian curvature of a surface, this says that $`e^{2u} g` has curvature $`-1`.
+Its classical meaning is for differentiable {lean}`u`. -/
 def liouvilleEnergy (K u : M → ℝ) : ℝ :=
   ∫ x, (‖mgradient I u x‖ ^ 2 / 2 + K x * u x + Real.exp (2 * u x) / 2) ∂riemannianVolume I M
 
-/-- Unfolding lemma for `TauCeti.Manifold.liouvilleEnergy`. -/
+/-- Unfolding lemma for {name}`TauCeti.Manifold.liouvilleEnergy`. -/
 theorem liouvilleEnergy_def (K u : M → ℝ) :
     liouvilleEnergy I K u =
       ∫ x, (‖mgradient I u x‖ ^ 2 / 2 + K x * u x + Real.exp (2 * u x) / 2)
@@ -121,8 +129,9 @@ variable [IsManifold I 1 M] [CompactSpace M]
   [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
   [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)]
 
-/-- On a compact manifold, the Liouville energy of a `C¹` function `u` is
-`(∫ |∇u|² dV) / 2 + ∫ K u dV + (∫ e^(2u) dV) / 2`, for an integrable `K`. -/
+/-- On a compact manifold, the Liouville energy of a $`C^1` function {lean}`u` is
+$`\left(\int |\nabla u|^2 dV\right) / 2 + \int K u \, dV + \left(\int e^{2u} dV\right) / 2`, for an
+integrable {lean}`K`. -/
 theorem liouvilleEnergy_eq_add {K u : M → ℝ} (hK : Integrable K (riemannianVolume I M))
     (hu : ContMDiff I 𝓘(ℝ) 1 u) :
     liouvilleEnergy I K u =
@@ -138,8 +147,8 @@ theorem liouvilleEnergy_eq_add {K u : M → ℝ} (hK : Integrable K (riemannianV
       (hexp.integrable_of_compactSpace.div_const 2),
     integral_add hG (hK.mul_continuous_of_compactSpace hu.continuous), integral_div, integral_div]
 
-/-- Along the line `u + t v`, the Dirichlet and linear parts of the Liouville energy are polynomials
-in `t`. -/
+/-- Along the line {lean}`u + t • v`, the Dirichlet and linear parts of the Liouville energy are
+polynomials in {lean}`t`. -/
 private theorem liouvilleEnergy_add_smul_eq {K u v : M → ℝ}
     (hK : Integrable K (riemannianVolume I M)) (hu : ContMDiff I 𝓘(ℝ) 1 u)
     (hv : ContMDiff I 𝓘(ℝ) 1 v) (t : ℝ) :
@@ -168,9 +177,10 @@ private theorem liouvilleEnergy_add_smul_eq {K u v : M → ℝ}
       (hK.mul_continuous_of_compactSpace hu.continuous)
       ((hK.mul_continuous_of_compactSpace hv.continuous).const_mul _), integral_const_mul]
 
-/-- **The first variation of the Liouville energy.** On a compact manifold with a continuous metric,
-let `K` be integrable and `u`, `v` be `C¹`. Then `t ↦ J(u + t v)` has derivative
-`∫ (⟪∇v, ∇u⟫ + K v + e^(2u) v) dV` at `t = 0`. -/
+/-- *The first variation of the Liouville energy.* On a compact manifold with a continuous metric,
+let {lean}`K` be integrable and {lean}`u`, {lean}`v` be $`C^1`. Then $`t \mapsto J(u + t v)` has
+derivative $`\int \left(\langle \nabla v, \nabla u \rangle + K v + e^{2u} v\right) dV` at $`t = 0`.
+-/
 theorem hasDerivAt_liouvilleEnergy_add_smul {K u v : M → ℝ}
     (hK : Integrable K (riemannianVolume I M)) (hu : ContMDiff I 𝓘(ℝ) 1 u)
     (hv : ContMDiff I 𝓘(ℝ) 1 v) :
@@ -215,10 +225,10 @@ theorem hasDerivAt_liouvilleEnergy_add_smul {K u v : M → ℝ}
 
 variable [PreconnectedSpace M]
 
-/-- **Coercivity of the Liouville energy.** On a compact connected manifold without boundary with a
-continuous metric, let `K` be square integrable with `∫ K dV < 0`. There is a constant `C` such that
-every `C¹` function `u`, with mean `ū = ⨍ u`, satisfies
-`(∫ |∇u|² dV) / 4 + (-∫ K dV) |ū| ≤ J(u) + C`. -/
+/-- *Coercivity of the Liouville energy.* On a compact connected manifold without boundary with a
+continuous metric, let {lean}`K` be square integrable with $`\int K \, dV < 0`. There is a constant
+$`C` such that every $`C^1` function $`u`, with mean $`\bar{u} = ⨍ u`, satisfies
+$`\left(\int |\nabla u|^2 dV\right) / 4 + \left(-\int K \, dV\right) |\bar{u}| \le J(u) + C`. -/
 theorem exists_le_liouvilleEnergy_add [I.Boundaryless] {K : M → ℝ}
     (hK : MemLp K 2 (riemannianVolume I M)) (hKneg : ∫ x, K x ∂riemannianVolume I M < 0) :
     ∃ C : ℝ, ∀ u : M → ℝ, ContMDiff I 𝓘(ℝ) 1 u →
@@ -285,9 +295,9 @@ theorem exists_le_liouvilleEnergy_add [I.Boundaryless] {K : M → ℝ}
   rw [liouvilleEnergy_eq_add hK1 hu, hlin]
   nlinarith
 
-/-- **The Liouville energy is bounded below.** On a compact connected manifold without boundary
-with a continuous metric, if `K` is square integrable with `∫ K dV < 0`, then the Liouville energy
-is bounded below on `C¹` functions. -/
+/-- *The Liouville energy is bounded below.* On a compact connected manifold without boundary with a
+continuous metric, if {lean}`K` is square integrable with $`\int K \, dV < 0`, then the Liouville
+energy is bounded below on $`C^1` functions. -/
 theorem bddBelow_liouvilleEnergy_image [I.Boundaryless] {K : M → ℝ}
     (hK : MemLp K 2 (riemannianVolume I M)) (hKneg : ∫ x, K x ∂riemannianVolume I M < 0) :
     BddBelow (liouvilleEnergy I K '' {u | ContMDiff I 𝓘(ℝ) 1 u}) := by
@@ -312,8 +322,10 @@ variable [I.Boundaryless] [IsManifold I ∞ M] [T2Space M] [CompactSpace M]
   [IsContMDiffRiemannianBundle I 1 E (fun x : M ↦ TangentSpace I x)]
   [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)]
 
-/-- On a closed manifold, Green's identity turns `∫ (⟪∇v, ∇u⟫ + K v + e^(2u) v) dV` into
-`∫ v (Δ⁺u + K + e^(2u)) dV`, for `u` of class `C²` and `v` of class `C¹`. -/
+/-- On a closed manifold, Green's identity turns
+$`\int \left(\langle \nabla v, \nabla u \rangle + K v + e^{2u} v\right) dV` into
+$`\int v \left(\Delta^+u + K + e^{2u}\right) dV`, for {lean}`u` of class $`C^2` and {lean}`v` of
+class $`C^1`. -/
 private theorem integral_mul_neg_laplaceBeltrami_add_add_exp {K u v : M → ℝ}
     (hK : Integrable K (riemannianVolume I M)) (hu : ContMDiff I 𝓘(ℝ) 2 u)
     (hv : ContMDiff I 𝓘(ℝ) 1 v) :
@@ -339,9 +351,10 @@ private theorem integral_mul_neg_laplaceBeltrami_add_add_exp {K u v : M → ℝ}
     integral_add (f := fun x ↦ inner ℝ (mgradient I v x) (mgradient I u x) + K x * v x)
       (hB'.add hKv) hexp.integrable_of_compactSpace, integral_add hB' hKv]
 
-/-- **The first variation of the Liouville energy on a closed manifold.** For integrable `K`, a
-`C²` function `u` and a `C¹` function `v`, `t ↦ J(u + t v)` has derivative
-`∫ v (Δ⁺u + K + e^(2u)) dV` at `t = 0`, where `Δ⁺ = -div grad`. -/
+/-- *The first variation of the Liouville energy on a closed manifold.* For integrable {lean}`K`, a
+$`C^2` function {lean}`u` and a $`C^1` function {lean}`v`, $`t \mapsto J(u + t v)` has derivative
+$`\int v \left(\Delta^+u + K + e^{2u}\right) dV` at $`t = 0`, where
+$`\Delta^+ = -\operatorname{div} \operatorname{grad}`. -/
 theorem hasDerivAt_liouvilleEnergy_add_smul_eq_integral {K u v : M → ℝ}
     (hK : Integrable K (riemannianVolume I M)) (hu : ContMDiff I 𝓘(ℝ) 2 u)
     (hv : ContMDiff I 𝓘(ℝ) 1 v) :
@@ -350,10 +363,10 @@ theorem hasDerivAt_liouvilleEnergy_add_smul_eq_integral {K u v : M → ℝ}
   rw [integral_mul_neg_laplaceBeltrami_add_add_exp hK hu hv]
   exact hasDerivAt_liouvilleEnergy_add_smul hK (hu.of_le one_le_two) hv
 
-/-- **The Euler–Lagrange equation of the Liouville energy.** On a closed manifold, let `K` be
-continuous. A `C²` function `u` is a critical point of the Liouville energy, in the sense that
-`t ↦ J(u + t v)` has derivative `0` at `t = 0` for every smooth `v`, exactly when it solves the
-curvature equation `Δ⁺u + K + e^(2u) = 0`. -/
+/-- *The Euler–Lagrange equation of the Liouville energy.* On a closed manifold, let {lean}`K` be
+continuous. A $`C^2` function {lean}`u` is a critical point of the Liouville energy, in the sense
+that $`t \mapsto J(u + t v)` has derivative $`0` at $`t = 0` for every smooth $`v`, exactly when it
+solves the curvature equation $`\Delta^+u + K + e^{2u} = 0`. -/
 theorem forall_hasDerivAt_liouvilleEnergy_add_smul_iff {K u : M → ℝ} (hK : Continuous K)
     (hu : ContMDiff I 𝓘(ℝ) 2 u) :
     (∀ v : M → ℝ, ContMDiff I 𝓘(ℝ) ∞ v →
@@ -377,9 +390,9 @@ theorem forall_hasDerivAt_liouvilleEnergy_add_smul_iff {K u : M → ℝ} (hK : C
     convert hasDerivAt_liouvilleEnergy_add_smul_eq_integral hK1 hu (hv.of_le (by simp)) using 1
     simp [h]
 
-/-- **The convexity inequality for the Liouville energy.** On a closed manifold, for integrable
-`K`, a `C²` function `u` and a `C¹` function `v`,
-`J(u) + ∫ v (Δ⁺u + K + e^(2u)) dV ≤ J(u + v)`. -/
+/-- *The convexity inequality for the Liouville energy.* On a closed manifold, for integrable
+{lean}`K`, a $`C^2` function {lean}`u` and a $`C^1` function {lean}`v`,
+$`J(u) + \int v \left(\Delta^+u + K + e^{2u}\right) dV \le J(u + v)`. -/
 theorem liouvilleEnergy_add_integral_mul_le {K u v : M → ℝ}
     (hK : Integrable K (riemannianVolume I M)) (hu : ContMDiff I 𝓘(ℝ) 2 u)
     (hv : ContMDiff I 𝓘(ℝ) 1 v) :
@@ -413,9 +426,9 @@ theorem liouvilleEnergy_add_integral_mul_le {K u v : M → ℝ}
     real_inner_comm (mgradient I v x) (mgradient I u x)]
   nlinarith [sq_nonneg ‖mgradient I v x‖]
 
-/-- **Solutions of the curvature equation minimize the Liouville energy.** On a closed manifold, if
-a `C²` function `u` solves `Δ⁺u + K + e^(2u) = 0`, then `J(u) ≤ J(w)` for every `C¹` function
-`w`. -/
+/-- *Solutions of the curvature equation minimize the Liouville energy.* On a closed manifold, if a
+$`C^2` function {lean}`u` solves $`\Delta^+u + K + e^{2u} = 0`, then $`J(u) \le J(w)` for every
+$`C^1` function {lean}`w`. -/
 theorem liouvilleEnergy_le_of_neg_laplaceBeltrami_add_add_exp_eq_zero {K u w : M → ℝ}
     (hu : ContMDiff I 𝓘(ℝ) 2 u)
     (h : ∀ x, -laplaceBeltrami I u x + K x + Real.exp (2 * u x) = 0)
@@ -432,9 +445,9 @@ theorem liouvilleEnergy_le_of_neg_laplaceBeltrami_add_add_exp_eq_zero {K u w : M
     hK.integrable_of_compactSpace hu (hw.sub (hu.of_le one_le_two))
   simpa [h] using hle
 
-/-- **The minimizers of the Liouville energy.** On a closed manifold, let `K` be continuous. A `C²`
-function `u` minimizes the Liouville energy among `C²` functions exactly when it solves the
-curvature equation `Δ⁺u + K + e^(2u) = 0`. -/
+/-- *The minimizers of the Liouville energy.* On a closed manifold, let {lean}`K` be continuous. A
+$`C^2` function {lean}`u` minimizes the Liouville energy among $`C^2` functions exactly when it
+solves the curvature equation $`\Delta^+u + K + e^{2u} = 0`. -/
 theorem forall_liouvilleEnergy_le_iff {K u : M → ℝ} (hK : Continuous K)
     (hu : ContMDiff I 𝓘(ℝ) 2 u) :
     (∀ w : M → ℝ, ContMDiff I 𝓘(ℝ) 2 w → liouvilleEnergy I K u ≤ liouvilleEnergy I K w) ↔

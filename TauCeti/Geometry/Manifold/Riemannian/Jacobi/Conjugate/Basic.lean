@@ -11,6 +11,8 @@ public import TauCeti.Geometry.Manifold.Riemannian.Jacobi.Convexity
 import TauCeti.Geometry.Manifold.IsManifold.Basic
 import Mathlib.Analysis.InnerProductSpace.Projection.FiniteDimensional
 
+set_option doc.verso true
+
 /-!
 # Conjugate parameters and their multiplicity
 
@@ -22,7 +24,7 @@ really are nonzero on the parameter set, rather than merely outside it.
 For distinct parameters on a preconnected set, every endpoint-zero Jacobi field is
 normal: its pairing with the velocity is affine and vanishes at both endpoints.
 Its initial covariant derivative determines it injectively and lies in the orthogonal
-complement of the initial velocity. Thus multiplicity is at most `n - 1` when the
+complement of the initial velocity. Thus multiplicity is at most $`n - 1` when the
 velocity is nonzero. Nonpositive sectional curvature rules out conjugate parameters
 on any preconnected parameter set.
 
@@ -31,7 +33,7 @@ or with index-form nullity.
 
 ## References
 
-* J. M. Lee, *Introduction to Riemannian Manifolds*, second edition, Chapter 10
+* J. M. Lee, _Introduction to Riemannian Manifolds_, second edition, Chapter 10
   (conjugate points and normal Jacobi fields).
 -/
 

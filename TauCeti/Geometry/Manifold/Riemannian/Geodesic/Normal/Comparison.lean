@@ -9,18 +9,20 @@ public import TauCeti.Geometry.Manifold.Riemannian.IndexForm.Comparison
 public import TauCeti.Geometry.Manifold.Riemannian.Geodesic.Normal.Basic
 import TauCeti.Geometry.Manifold.Riemannian.Geodesic.Normal.Parallel
 
+set_option doc.verso true
+
 /-!
 # Upper Jacobi comparison on a normal radial segment
 
 For a Jacobi field vanishing at the initial point of a normal radial segment, a radial
-curvature operator bounded between `κ` and zero gives the upper model-cotangent bound
+curvature operator bounded between $`\kappa` and zero gives the upper model-cotangent bound
 on its terminal pairing. The parallel comparison field is constructed by transporting
 the terminal value backwards with the native radial parallel isometry. No parallel field
 or index-nonnegativity assumption is supplied by the caller.
 
 ## References
 
-* J. M. Lee, *Introduction to Riemannian Manifolds*, second edition, Chapter 10.
+* J. M. Lee, _Introduction to Riemannian Manifolds_, second edition, Chapter 10.
 * [lean-eval-submissions](https://github.com/frenzymath/lean-eval-submissions).
 * [PoincareConjecture](https://github.com/frenzymath/PoincareConjecture).
 -/
@@ -40,7 +42,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {p : M} {U : Set (TangentSpace I p)} {v : TangentSpace I p} {T κ : ℝ}
 
 /-- Upper model-cotangent comparison for a Jacobi field on a normal radial segment with
-radial curvature operator bounded between `κ` and zero. The bounds are required only on
+radial curvature operator bounded between {lean}`κ` and zero. The bounds are required only on
 the open segment, and the field need only vanish at the initial point. -/
 theorem IsNormalDomain.inner_alongCurveWithin_self_le_curvatureCotangent_mul_norm_sq
     (h : IsNormalDomain I M p U) (hT : 0 ≤ T)

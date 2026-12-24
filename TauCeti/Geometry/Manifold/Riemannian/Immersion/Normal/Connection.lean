@@ -7,26 +7,30 @@ module
 
 public import TauCeti.Geometry.Manifold.Riemannian.Immersion.SecondFundamentalForm.Basic
 public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.AlongMap.Metric
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Metric compatibility of the normal connection of an immersion
 
-Let `f : M → N` be a map into a manifold with a Riemannian metric and a metric-compatible
-covariant derivative `∇` on `TN`. The normal connection `∇^⊥_X ν = (∇_X ν)^⊥`
-(`TauCeti.immersionNormalConnection`) preserves the induced metric on the normal spaces: for fields
-`ν`, `ξ` along `f` which are normal at `x`,
+Let $`f : M \to N` be a map into a manifold with a Riemannian metric and a metric-compatible
+covariant derivative $`\nabla` on $`TN`. The normal connection
+$`\nabla^\perp_X \nu = (\nabla_X \nu)^\perp` ({name}`TauCeti.immersionNormalConnection`) preserves
+the induced metric on the normal spaces: for fields $`\nu`, $`\xi` along $`f` which are normal at
+$`x`,
 
-`X ⟪ν, ξ⟫ = ⟪∇^⊥_X ν, ξ⟫ + ⟪ν, ∇^⊥_X ξ⟫`
+$`X \langle \nu, \xi \rangle = \langle \nabla^\perp_X \nu, \xi \rangle + \langle \nu, \nabla^\perp_X \xi \rangle`
 
-(`TauCeti.mvfderiv_inner_eq_inner_immersionNormalConnection`). In particular the normal
+({forward}`TauCeti.mvfderiv_inner_eq_inner_immersionNormalConnection`). In particular the normal
 connection of a unit normal field is orthogonal to it
-(`TauCeti.inner_immersionNormalConnection_self_eq_zero`). The proof is the product rule along
-`f` (`CovariantDerivative.IsMetricCompatible.mvfderiv_inner_alongMap`): pairing `∇_X ν` with the
-normal vector `ξ x` only sees its normal part.
+({forward}`TauCeti.inner_immersionNormalConnection_self_eq_zero`). The proof is the product rule
+along $`f` ({name}`CovariantDerivative.IsMetricCompatible.mvfderiv_inner_alongMap`): pairing
+$`\nabla_X \nu` with the normal vector $`\xi x` only sees its normal part.
 
 ## References
 
-* J. M. Lee, *Introduction to Riemannian Manifolds*, second edition, Chapter 8
+* J. M. Lee, _Introduction to Riemannian Manifolds_, second edition, Chapter 8
   (the normal connection and its compatibility with the metric).
 -/
 
@@ -50,9 +54,11 @@ variable
   [IsContMDiffRiemannianBundle J 1 F (fun y : N ↦ TangentSpace J y)]
   {cov : CovariantDerivative J F (fun y : N ↦ TangentSpace J y)} {f : M → N} {x : M}
 
-/-- **The normal connection is metric.** For a metric-compatible covariant derivative, a map `f`
-differentiable at `x`, and fields `ν`, `ξ` along `f` with differentiable readings at `x` which are
-normal at `x`, `X ⟪ν, ξ⟫ = ⟪∇^⊥_X ν, ξ⟫ + ⟪ν, ∇^⊥_X ξ⟫` at `x`. -/
+/-- *The normal connection is metric.* For a metric-compatible covariant derivative, a map {lean}`f`
+differentiable at {lean}`x`, and fields {lean}`ν`, {lean}`ξ` along {lean}`f` with differentiable
+readings at {lean}`x` which are normal at {lean}`x`,
+$`X \langle \nu, \xi \rangle = \langle \nabla^\perp_X \nu, \xi \rangle + \langle \nu, \nabla^\perp_X \xi \rangle`
+at {lean}`x`. -/
 theorem mvfderiv_inner_eq_inner_immersionNormalConnection
     (hcov : CovariantDerivative.IsMetricCompatible (I := J) (V := fun y : N ↦ TangentSpace J y) cov)
     (hf : MDifferentiableAt I J f x) {ν ξ : Π y : M, TangentSpace J (f y)}
@@ -67,8 +73,8 @@ theorem mvfderiv_inner_eq_inner_immersionNormalConnection
     ← inner_immersionNormalConnection_of_mem ν X hξx, real_inner_comm _ (ν x),
     ← inner_immersionNormalConnection_of_mem ξ X hνx, real_inner_comm (ν x)]
 
-/-- The normal connection of a normal field of constant length near `x`, such as a unit normal
-field, is orthogonal to it at `x`: `⟪∇^⊥_X ν, ν⟫ = 0`. -/
+/-- The normal connection of a normal field of constant length near {lean}`x`, such as a unit normal
+field, is orthogonal to it at {lean}`x`: $`\langle \nabla^\perp_X \nu, \nu \rangle = 0`. -/
 theorem inner_immersionNormalConnection_self_eq_zero
     (hcov : CovariantDerivative.IsMetricCompatible (I := J) (V := fun y : N ↦ TangentSpace J y) cov)
     (hf : MDifferentiableAt I J f x) {ν : Π y : M, TangentSpace J (f y)}

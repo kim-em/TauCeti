@@ -10,6 +10,8 @@ import TauCeti.Analysis.Calculus.SecondOrderExpansion
 import TauCeti.Geometry.Manifold.Riemannian.Geodesic.Gauss.Distance
 import TauCeti.Topology.Order.Sublevel
 
+set_option doc.verso true
+
 /-!
 # Sublevel sets near an isotropic minimum
 

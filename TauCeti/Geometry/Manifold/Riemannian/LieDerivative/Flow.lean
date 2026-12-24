@@ -9,6 +9,8 @@ public import TauCeti.Geometry.Manifold.IntegralCurve.GlobalFlow
 public import TauCeti.Geometry.Manifold.Riemannian.LieDerivative
 import TauCeti.Geometry.Manifold.Riemannian.Immersion.FirstVariation.Basic
 
+set_option doc.verso true
+
 /-!
 # Pullback along an integral flow
 

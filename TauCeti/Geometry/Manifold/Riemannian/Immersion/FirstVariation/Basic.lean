@@ -11,61 +11,71 @@ public import TauCeti.Geometry.Manifold.Riemannian.Immersion.Weingarten
 public import TauCeti.Geometry.Manifold.Riemannian.VolumeDensity.Relative.Pullback
 public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.AlongCurve.Metric
 public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.AlongCurve.Family
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The first variation of volume of an immersion
 
-Let `Φ t : M → N`, `t ∈ ℝ`, be a jointly smooth family of immersions into a manifold `N` whose
-metric is compatible with a torsion-free connection `∇`, and let
-`X = ∂_t Φ(t₀, ·)` (`TauCeti.familyVariationField`) be its variation field at `t₀`, a vector
-field along `Φ t₀`. This file computes the derivative at `t₀` of the volume of `Φ t`, read as
-the relative volume `V(t) = ∫ (J_t - 1) dV_{g_{t₀}}` of the induced metrics `g_t = Φ_t^* h`
-(`Bundle.ContMDiffRiemannianMetric.relativeVolume`), whose derivative is already known to be
-`∫ ∂_t J_t dV_{g_{t₀}}` (`Bundle.ContMDiffRiemannianMetric.hasDerivAt_relativeVolume_pullback`).
+Let $`\Phi t : M \to N`, $`t \in \mathbb{R}`, be a jointly smooth family of immersions into a
+manifold $`N` whose metric is compatible with a torsion-free connection $`\nabla`, and let
+$`X = \partial_t \Phi(t_0, \cdot)` ({name}`TauCeti.familyVariationField`) be its variation field at
+$`t_0`, a vector field along $`\Phi t_0`. This file computes the derivative at $`t_0` of the volume
+of $`\Phi t`, read as the relative volume $`V(t) = \int (J_t - 1) \, dV_{g_{t_0}}` of the induced
+metrics $`g_t = \Phi_t^* h` ({name}`Bundle.ContMDiffRiemannianMetric.relativeVolume`), whose
+derivative is already known to be $`\int \partial_t J_t \, dV_{g_{t_0}}`
+({name}`Bundle.ContMDiffRiemannianMetric.hasDerivAt_relativeVolume_pullback`).
 
-* **The variation of the induced metric** (`TauCeti.hasDerivAt_inner_mfderiv_family`):
-  `∂_t ⟪dΦ_t v, dΦ_t w⟫ = ⟪∇_v X, dΦ w⟫ + ⟪dΦ v, ∇_w X⟫` at `t₀`, where `∇_v X` is covariant
-  differentiation along `Φ t₀` (`CovariantDerivative.alongMap`). Through a curve `c` with velocity
-  `v`, `dΦ_t v` is the velocity of `s ↦ Φ t (c s)`; the symmetry lemma for the parametrized
-  surface `(t, s) ↦ Φ t (c s)` (`CovariantDerivative.alongCurve_curveVelocity_comm`) turns the
-  `t`-derivative of `dΦ_t v` into `∇_v X` (`TauCeti.alongCurve_mfderiv_family`), and metric
-  compatibility along `t ↦ Φ t x` gives the product rule.
-* **The variation of the relative volume density**: the variation `½ tr_{g_{t₀}} ∂_t g_t` of the
-  relative volume density of a family of metrics
-  (`Bundle.ContMDiffRiemannianMetric.hasDerivAt_relativeVolumeDensity`) is, for induced metrics,
-  `∑ᵢ ⟪∇_{eᵢ} X, dΦ eᵢ⟫` in a `g_{t₀}`-orthonormal basis
-  (`Bundle.ContMDiffRiemannianMetric.hasDerivAt_relativeVolumeDensity_pullback_family`).
-* **Normal variations**: if `X` is normal to `Φ t₀`, the pointwise Weingarten equation
-  `⟪∇_v X, dΦ w⟫ = -⟪B(v, w), X⟫` (`TauCeti.inner_alongMap_mfderiv_of_eventually_mem`) turns the
-  sum into `-⟪∑ᵢ B(eᵢ, eᵢ), X⟫ = -m ⟪H, X⟫`, `m = dim M`, with `H` the mean curvature vector
-  (`Bundle.ContMDiffRiemannianMetric.hasDerivAt_relativeVolumeDensity_pullback_family_of_normal`).
-  Integrating gives the **first variation formula** `δVol = -m ∫ ⟪H, X⟫ dV` for normal
-  variations of a compact boundaryless immersion
-  (`Bundle.ContMDiffRiemannianMetric.hasDerivAt_relativeVolume_pullback_of_normal`) and for
+* *The variation of the induced metric* ({forward}`TauCeti.hasDerivAt_inner_mfderiv_family`):
+  $`\partial_t \langle d\Phi_t v, d\Phi_t w \rangle = \langle \nabla_v X, d\Phi\, w \rangle + \langle d\Phi\, v, \nabla_w X \rangle`
+  at $`t_0`, where $`\nabla_v X` is covariant differentiation along $`\Phi t_0`
+  ({name}`CovariantDerivative.alongMap`). Through a curve $`c` with velocity $`v`, $`d\Phi_t v` is
+  the velocity of $`s \mapsto \Phi t(c(s))`; the symmetry lemma for the parametrized surface
+  $`(t, s) \mapsto \Phi t(c(s))` ({name}`CovariantDerivative.alongCurve_curveVelocity_comm`) turns
+  the $`t`-derivative of $`d\Phi_t v` into $`\nabla_v X`
+  ({forward}`TauCeti.alongCurve_mfderiv_family`), and metric compatibility along
+  $`t \mapsto \Phi t x` gives the product rule.
+* *The variation of the relative volume density*: the variation
+  $`\tfrac{1}{2} \operatorname{tr}_{g_{t_0}} \partial_t g_t` of the relative volume density of a
+  family of metrics ({name}`Bundle.ContMDiffRiemannianMetric.hasDerivAt_relativeVolumeDensity`) is,
+  for induced metrics, $`\sum_i \langle \nabla_{e_i} X, d\Phi\, e_i \rangle` in a
+  $`g_{t_0}`-orthonormal basis
+  ({forward}`Bundle.ContMDiffRiemannianMetric.hasDerivAt_relativeVolumeDensity_pullback_family`).
+* *Normal variations*: if $`X` is normal to $`\Phi t_0`, the pointwise Weingarten equation
+  $`\langle \nabla_v X, d\Phi\, w \rangle = -\langle B(v, w), X \rangle`
+  ({name}`TauCeti.inner_alongMap_mfderiv_of_eventually_mem`) turns the sum into
+  $`-\langle \sum_i B(e_i, e_i), X \rangle = -m \langle H, X \rangle`, $`m = \dim M`, with $`H` the
+  mean curvature vector
+  ({forward}`Bundle.ContMDiffRiemannianMetric.hasDerivAt_relativeVolumeDensity_pullback_family_of_normal`).
+  Integrating gives the *first variation formula*
+  $`\delta \operatorname{Vol} = -m \int \langle H, X \rangle \, dV` for normal variations of a
+  compact boundaryless immersion
+  ({forward}`Bundle.ContMDiffRiemannianMetric.hasDerivAt_relativeVolume_pullback_of_normal`) and for
   compactly supported normal variations of a noncompact one
-  (`Bundle.ContMDiffRiemannianMetric.hasDerivAt_relativeVolume_pullback_of_isCompact_of_normal`).
-  In particular a minimal immersion, `H = 0`, is stationary for these variations
-  (`Bundle.ContMDiffRiemannianMetric.hasDerivAt_relativeVolume_pullback_of_normal_of_minimal` and
-  its compactly supported analogue
-  `ContMDiffRiemannianMetric.hasDerivAt_relativeVolume_pullback_of_isCompact_of_normal_of_minimal`).
+  ({forward}`Bundle.ContMDiffRiemannianMetric.hasDerivAt_relativeVolume_pullback_of_isCompact_of_normal`).
+  In particular a minimal immersion, $`H = 0`, is stationary for these variations
+  ({forward}`Bundle.ContMDiffRiemannianMetric.hasDerivAt_relativeVolume_pullback_of_normal_of_minimal`
+  and its compactly supported analogue
+  {forward (full := Bundle.ContMDiffRiemannianMetric.hasDerivAt_relativeVolume_pullback_of_isCompact_of_normal_of_minimal)}`ContMDiffRiemannianMetric.hasDerivAt_relativeVolume_pullback_of_isCompact_of_normal_of_minimal`).
 
-The metric of `M` used for the mean curvature vector is an arbitrary instance, assumed to be the
-metric induced by `Φ t₀`, and the metric `h` of `N` that is pulled back is assumed to be the
-inner product of the instance on `TN` with which `∇` is compatible.
+The metric of $`M` used for the mean curvature vector is an arbitrary instance, assumed to be the
+metric induced by $`\Phi t_0`, and the metric $`h` of $`N` that is pulled back is assumed to be the
+inner product of the instance on $`TN` with which $`\nabla` is compatible.
 
 ## Main results
 
-* `TauCeti.hasDerivAt_inner_mfderiv_family`: the variation of the induced metric.
-* `Bundle.ContMDiffRiemannianMetric.hasDerivAt_relativeVolumeDensity_pullback_family`,
-  `Bundle.ContMDiffRiemannianMetric.hasDerivAt_relativeVolumeDensity_pullback_family_of_normal`:
+* {forward}`TauCeti.hasDerivAt_inner_mfderiv_family`: the variation of the induced metric.
+* {forward}`Bundle.ContMDiffRiemannianMetric.hasDerivAt_relativeVolumeDensity_pullback_family`,
+  {forward}`Bundle.ContMDiffRiemannianMetric.hasDerivAt_relativeVolumeDensity_pullback_family_of_normal`:
   the pointwise first variation for a family of immersions, and for a normal variation.
-* `Bundle.ContMDiffRiemannianMetric.hasDerivAt_relativeVolume_pullback_of_normal`,
-  `Bundle.ContMDiffRiemannianMetric.hasDerivAt_relativeVolume_pullback_of_isCompact_of_normal`:
-  the first variation of volume `-m ∫ ⟪H, X⟫ dV` for normal variations.
+* {forward}`Bundle.ContMDiffRiemannianMetric.hasDerivAt_relativeVolume_pullback_of_normal`,
+  {forward}`Bundle.ContMDiffRiemannianMetric.hasDerivAt_relativeVolume_pullback_of_isCompact_of_normal`:
+  the first variation of volume $`-m \int \langle H, X \rangle \, dV` for normal variations.
 
 ## References
 
-* J. M. Lee, *Introduction to Riemannian Manifolds*, 2nd ed., Springer GTM 176 (2018), Chapter 8
+* J. M. Lee, _Introduction to Riemannian Manifolds_, 2nd ed., Springer GTM 176 (2018), Chapter 8
   (the Weingarten equation and the mean curvature vector).
 -/
 
@@ -94,10 +104,10 @@ variable [IsManifold I 2 M] [IsManifold J 2 N]
 
 variable [FiniteDimensional ℝ F] {cov : CovariantDerivative J F (fun y : N ↦ TangentSpace J y)}
 
-/-- **The `t`-derivative of `dΦ_t v`.** For a family which is `C²` at `(t₀, x)`, with `x` an
-interior point, and a torsion-free connection on `N`, the covariant derivative of
-`t ↦ dΦ_t v` along `t ↦ Φ t x` at `t₀` is the covariant derivative `∇_v X` of the variation field
-along `Φ t₀`. -/
+/-- *The $`t`-derivative of $`d\Phi_t v`.* For a family which is $`C^2` at $`(t_0, x)`, with
+{lean}`x` an interior point, and a torsion-free connection on {lean}`N`, the covariant derivative of
+$`t \mapsto d\Phi_t v` along $`t \mapsto \Phi t x` at {lean}`t₀` is the covariant derivative
+$`\nabla_v X` of the variation field along {lean}`Φ t₀`. -/
 theorem alongCurve_mfderiv_family (ht : cov.IsTorsionFree)
     (hΦ : ContMDiffAt (𝓘(ℝ).prod I) J 2 (uncurry Φ) (t₀, x)) (hx : I.IsInteriorPoint x)
     (v : TangentSpace I x) :
@@ -131,10 +141,12 @@ theorem alongCurve_mfderiv_family (ht : cov.IsTorsionFree)
 variable [RiemannianBundle (fun y : N ↦ TangentSpace J y)]
   [IsContMDiffRiemannianBundle J 1 F (fun y : N ↦ TangentSpace J y)]
 
-/-- **The first variation of the induced metric.** For a family of maps `Φ t : M → N` which is
-`C²` at `(t₀, x)`, with `x` an interior point, into a manifold with a torsion-free
-metric-compatible connection, `∂_t ⟪dΦ_t v, dΦ_t w⟫ = ⟪∇_v X, dΦ w⟫ + ⟪dΦ v, ∇_w X⟫` at `t₀`, where
-`X = ∂_t Φ(t₀, ·)` is the variation field and `∇` differentiates along `Φ t₀`. -/
+/-- *The first variation of the induced metric.* For a family of maps $`\Phi t : M \to N` which is
+$`C^2` at $`(t_0, x)`, with {lean}`x` an interior point, into a manifold with a torsion-free
+metric-compatible connection,
+$`\partial_t \langle d\Phi_t v, d\Phi_t w \rangle = \langle \nabla_v X, d\Phi\, w \rangle + \langle d\Phi\, v, \nabla_w X \rangle`
+at {lean}`t₀`, where $`X = \partial_t \Phi(t_0, \cdot)` is the variation field and $`\nabla`
+differentiates along {lean}`Φ t₀`. -/
 theorem hasDerivAt_inner_mfderiv_family
     (hcov : CovariantDerivative.IsMetricCompatible (I := J) (V := fun y : N ↦ TangentSpace J y) cov)
     (ht : cov.IsTorsionFree)
@@ -171,12 +183,13 @@ variable
   {Φ : ℝ → M → N} {t₀ : ℝ} {x : M}
   {n : ℕ∞ω} (h : ContMDiffRiemannianMetric J n F (fun y : N ↦ TangentSpace J y))
 
-/-- **The first variation of the relative volume density of a family of immersions.** Let
-`Φ t : M → N` be a jointly `C^(n+1)` family of immersions, `n ≥ 1`, into a manifold whose metric
-`h` is the inner product of a torsion-free metric-compatible connection, and let `x` be an interior
-point. In a basis `(eᵢ)` of `T_x M` orthonormal for `Φ_{t₀}^* h`, the relative volume density of
-`Φ_t^* h` with respect to `Φ_{t₀}^* h` has derivative `∑ᵢ ⟪∇_{eᵢ} X, dΦ_{t₀} eᵢ⟫` at `t₀`, where
-`X = ∂_t Φ(t₀, ·)` is the variation field. -/
+/-- *The first variation of the relative volume density of a family of immersions.* Let
+$`\Phi t : M \to N` be a jointly $`C^{n+1}` family of immersions, $`n \ge 1`, into a manifold whose
+metric {lean}`h` is the inner product of a torsion-free metric-compatible connection, and let
+{lean}`x` be an interior point. In a basis $`(e_i)` of $`T_x M` orthonormal for $`\Phi_{t_0}^* h`,
+the relative volume density of $`\Phi_t^* h` with respect to $`\Phi_{t_0}^* h` has derivative
+$`\sum_i \langle \nabla_{e_i} X, d\Phi_{t_0} e_i \rangle` at {lean}`t₀`, where
+$`X = \partial_t \Phi(t_0, \cdot)` is the variation field. -/
 theorem hasDerivAt_relativeVolumeDensity_pullback_family
     (hh : ∀ y (v w : TangentSpace J y), h.inner y v w = ⟪v, w⟫_ℝ)
     (hcov : CovariantDerivative.IsMetricCompatible (I := J) (V := fun y : N ↦ TangentSpace J y) cov)
@@ -205,11 +218,11 @@ theorem hasDerivAt_relativeVolumeDensity_pullback_family
   rw [real_inner_comm (mfderiv I J (Φ t₀) x (b i))]
   ring
 
-/-- **The first variation of the relative volume density along a normal variation.** If moreover
-the variation field `X` is normal to `Φ t₀` near `x` and the metric of `M` agrees at `x` with the
-metric induced by `Φ t₀`, the relative volume density of `Φ_t^* h` with respect to `Φ_{t₀}^* h` has
-derivative `-m ⟪H, X⟫` at `t₀`, where `m = dim M` and `H` is the mean curvature vector of
-`Φ t₀`. -/
+/-- *The first variation of the relative volume density along a normal variation.* If moreover the
+variation field $`X` is normal to {lean}`Φ t₀` near {lean}`x` and the metric of {lean}`M` agrees at
+{lean}`x` with the metric induced by {lean}`Φ t₀`, the relative volume density of $`\Phi_t^* h` with
+respect to $`\Phi_{t_0}^* h` has derivative $`-m \langle H, X \rangle` at {lean}`t₀`, where
+$`m = \dim M` and {lean}`H` is the mean curvature vector of {lean}`Φ t₀`. -/
 theorem hasDerivAt_relativeVolumeDensity_pullback_family_of_normal
     [RiemannianBundle (fun y : M ↦ TangentSpace I y)]
     (hh : ∀ y (v w : TangentSpace J y), h.inner y v w = ⟪v, w⟫_ℝ)
@@ -248,14 +261,16 @@ theorem hasDerivAt_relativeVolumeDensity_pullback_family_of_normal
     simp [hm]
   · field_simp
 
-/-- **The first variation of volume along a normal variation, compactly supported case.** Let
-`Φ t : M → N` be a jointly `C^(n+1)` family of immersions, `n ≥ 1`, of a boundaryless manifold
-`M`, not necessarily compact, into a manifold whose metric `h` is the inner product of a
-torsion-free metric-compatible connection, with `Φ t = Φ t₀` outside a compact set `K` for `t`
-near `t₀`. Suppose that the metric of `M` is the one induced by `Φ t₀` and that the variation field
-`X = ∂_t Φ(t₀, ·)` is normal to `Φ t₀`. Then the relative volume of `Φ_t^* h` with respect to
-`Φ_{t₀}^* h` has derivative `-m ∫ ⟪H, X⟫ dV` at `t₀`, where `m = dim M`, `H` is the mean
-curvature vector of `Φ t₀` and `dV` is the Riemannian volume of `Φ_{t₀}^* h`. -/
+/-- *The first variation of volume along a normal variation, compactly supported case.* Let
+$`\Phi t : M \to N` be a jointly $`C^{n+1}` family of immersions, $`n \ge 1`, of a boundaryless
+manifold {lean}`M`, not necessarily compact, into a manifold whose metric {lean}`h` is the inner
+product of a torsion-free metric-compatible connection, with $`\Phi t = \Phi t_0` outside a compact
+set {lean}`K` for $`t` near {lean}`t₀`. Suppose that the metric of {lean}`M` is the one induced by
+{lean}`Φ t₀` and that the variation field $`X = \partial_t \Phi(t_0, \cdot)` is normal to
+{lean}`Φ t₀`. Then the relative volume of $`\Phi_t^* h` with respect to $`\Phi_{t_0}^* h` has
+derivative $`-m \int \langle H, X \rangle \, dV` at {lean}`t₀`, where $`m = \dim M`, {lean}`H` is
+the mean curvature vector of {lean}`Φ t₀` and $`dV` is the Riemannian volume of $`\Phi_{t_0}^* h`.
+-/
 theorem hasDerivAt_relativeVolume_pullback_of_isCompact_of_normal
     [LindelofSpace M] [T2Space M] [BoundarylessManifold I M]
     [RiemannianBundle (fun y : M ↦ TangentSpace I y)]
@@ -283,13 +298,15 @@ theorem hasDerivAt_relativeVolume_pullback_of_isCompact_of_normal
   exact ((hasDerivAt_relativeVolumeDensity_pullback_family_of_normal h hh hcov ht hn hΦ hinj
     BoundarylessManifold.isInteriorPoint (hM _) (Eventually.of_forall hX)).deriv).symm
 
-/-- **The first variation of volume along a normal variation, compact case.** Let `Φ t : M → N`
-be a jointly `C^(n+1)` family of immersions, `n ≥ 1`, of a compact boundaryless manifold `M` into
-a manifold whose metric `h` is the inner product of a torsion-free metric-compatible connection.
-Suppose that the metric of `M` is the one induced by `Φ t₀` and that the variation field
-`X = ∂_t Φ(t₀, ·)` is normal to `Φ t₀`. Then the relative volume of `Φ_t^* h` with respect to any
-fixed metric `g₀` has derivative `-m ∫ ⟪H, X⟫ dV` at `t₀`, where `m = dim M`, `H` is the mean
-curvature vector of `Φ t₀` and `dV` is the Riemannian volume of `Φ_{t₀}^* h`. -/
+/-- *The first variation of volume along a normal variation, compact case.* Let $`\Phi t : M \to N`
+be a jointly $`C^{n+1}` family of immersions, $`n \ge 1`, of a compact boundaryless manifold
+{lean}`M` into a manifold whose metric {lean}`h` is the inner product of a torsion-free
+metric-compatible connection. Suppose that the metric of {lean}`M` is the one induced by
+{lean}`Φ t₀` and that the variation field $`X = \partial_t \Phi(t_0, \cdot)` is normal to
+{lean}`Φ t₀`. Then the relative volume of $`\Phi_t^* h` with respect to any fixed metric {lean}`g₀`
+has derivative $`-m \int \langle H, X \rangle \, dV` at {lean}`t₀`, where $`m = \dim M`, {lean}`H`
+is the mean curvature vector of {lean}`Φ t₀` and $`dV` is the Riemannian volume of
+$`\Phi_{t_0}^* h`. -/
 theorem hasDerivAt_relativeVolume_pullback_of_normal [CompactSpace M] [BoundarylessManifold I M]
     [RiemannianBundle (fun y : M ↦ TangentSpace I y)] {n₀ : ℕ∞ω}
     (g₀ : ContMDiffRiemannianMetric I n₀ E (fun x : M ↦ TangentSpace I x))
@@ -315,9 +332,10 @@ theorem hasDerivAt_relativeVolume_pullback_of_normal [CompactSpace M] [Boundaryl
   exact ((hasDerivAt_relativeVolumeDensity_pullback_family_of_normal h hh hcov ht hn hΦ hinj
     BoundarylessManifold.isInteriorPoint (hM _) (Eventually.of_forall hX)).deriv).symm
 
-/-- **Minimal immersions are stationary for normal variations.** Under the hypotheses of
-`Bundle.ContMDiffRiemannianMetric.hasDerivAt_relativeVolume_pullback_of_normal`, if the mean
-curvature vector of `Φ t₀` vanishes, the relative volume of `Φ_t^* h` has derivative `0` at `t₀`. -/
+/-- *Minimal immersions are stationary for normal variations.* Under the hypotheses of
+{name}`Bundle.ContMDiffRiemannianMetric.hasDerivAt_relativeVolume_pullback_of_normal`, if the mean
+curvature vector of {lean}`Φ t₀` vanishes, the relative volume of $`\Phi_t^* h` has derivative $`0`
+at {lean}`t₀`. -/
 theorem hasDerivAt_relativeVolume_pullback_of_normal_of_minimal [CompactSpace M]
     [BoundarylessManifold I M] [RiemannianBundle (fun y : M ↦ TangentSpace I y)] {n₀ : ℕ∞ω}
     (g₀ : ContMDiffRiemannianMetric I n₀ E (fun x : M ↦ TangentSpace I x))
@@ -334,11 +352,11 @@ theorem hasDerivAt_relativeVolume_pullback_of_normal_of_minimal [CompactSpace M]
         (h.pullback (Φ t) (hΦ.curry_right (x := t)) (hinj t))) 0 t₀ := by
   simpa [hH] using hasDerivAt_relativeVolume_pullback_of_normal h g₀ hh hcov ht hn hΦ hinj hM hX
 
-/-- **Minimal immersions are stationary for compactly supported normal variations.** Under the
+/-- *Minimal immersions are stationary for compactly supported normal variations.* Under the
 hypotheses of
-`Bundle.ContMDiffRiemannianMetric.hasDerivAt_relativeVolume_pullback_of_isCompact_of_normal`, if
-the mean curvature vector of `Φ t₀` vanishes, the relative volume of `Φ_t^* h` with respect to
-`Φ_{t₀}^* h` has derivative `0` at `t₀`. -/
+{name}`Bundle.ContMDiffRiemannianMetric.hasDerivAt_relativeVolume_pullback_of_isCompact_of_normal`,
+if the mean curvature vector of {lean}`Φ t₀` vanishes, the relative volume of $`\Phi_t^* h` with
+respect to $`\Phi_{t_0}^* h` has derivative $`0` at {lean}`t₀`. -/
 theorem hasDerivAt_relativeVolume_pullback_of_isCompact_of_normal_of_minimal
     [LindelofSpace M] [T2Space M] [BoundarylessManifold I M]
     [RiemannianBundle (fun y : M ↦ TangentSpace I y)]

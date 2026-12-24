@@ -10,22 +10,26 @@ public import TauCeti.Geometry.Manifold.DifferentialForm.LocalPrimitive.Basic
 public import TauCeti.Geometry.Manifold.Riemannian.Gradient.Basic
 import TauCeti.Geometry.Manifold.Riemannian.Basic
 
+set_option doc.verso true
+
 /-!
 # Metric duals of real one-forms
 
-The metric dual `α.metricDual` represents a real one-form by the Riemannian inner product.
-It vanishes exactly at the zeros of the form and agrees with the gradient of every local
-primitive. A `Cⁿ` form has a `Cⁿ` dual for a `Cⁿ` metric. In particular, the negative dual of
-a smooth closed one-form is a smooth vector field even when no global potential exists.
+The metric dual {forward}`TauCeti.RoughForm.metricDual` of a form α represents a real one-form by
+the Riemannian inner product. It vanishes exactly at the zeros of the form and agrees with the
+gradient of every local primitive. A $`C^n` form has a $`C^n` dual for a $`C^n` metric. In
+particular, the negative dual of a smooth closed one-form is a smooth vector field even when no
+global potential exists.
 
 The construction uses the fibrewise Riesz equivalence and the degree-one alternating-map
 identification. The potential comparison fixes the sign for descending trajectories:
-`df(-α.metricDual) = -‖α.metricDual‖²` wherever `df = α`.
+$`df(-X) = -\|X\|^2` for the metric dual $`X` ({forward}`TauCeti.RoughForm.metricDual`) of α
+wherever $`df = \alpha`.
 
 ## References
 
-* A. Pajitnov, *Circle-valued Morse Theory*, de Gruyter 2006, Chapter 1.
-* M. Hutchings, *Reidemeister torsion in generalized Morse theory*, Forum Math. 14 (2002), §1.
+* A. Pajitnov, _Circle-valued Morse Theory_, de Gruyter 2006, Chapter 1.
+* M. Hutchings, _Reidemeister torsion in generalized Morse theory_, Forum Math. 14 (2002), §1.
 -/
 
 public noncomputable section
@@ -71,7 +75,8 @@ theorem eq_metricDual_iff {w : TangentSpace I x} :
   exact ⟨fun h v ↦ h ▸ inner_metricDual v, fun h ↦
     ext_inner_right ℝ fun v ↦ (h v).trans (inner_metricDual v).symm⟩
 
-/-- A one-form is the covector `⟪α♯, ·⟫` of its metric dual `α♯`. -/
+/-- A one-form is the covector $`\langle \alpha^\sharp, \cdot \rangle` of its metric dual
+$`\alpha^\sharp`. -/
 theorem apply_eq_ofSubsingleton_innerSL_metricDual :
     α x = ContinuousAlternatingMap.ofSubsingleton ℝ (TangentSpace I x) ℝ (0 : Fin 1)
       (innerSL ℝ (α.metricDual x)) := by
@@ -145,7 +150,7 @@ theorem IsPrimitiveOn.mvfderiv_neg_metricDual {α : RoughForm I M ℝ 1}
     mvfderiv I f x (-α.metricDual x) = -‖α.metricDual x‖ ^ 2 := by
   rw [hf.metricDual_eq_mgradient hx, Manifold.mvfderiv_apply_neg_mgradient]
 
-/-- For a `Cⁿ` metric a `Cⁿ` real one-form has a `Cⁿ` metric-dual vector field. -/
+/-- For a $`C^n` metric a $`C^n` real one-form has a $`C^n` metric-dual vector field. -/
 theorem IsSmoothForm.contMDiff_metricDual {n : ℕ∞ω} [IsManifold I (n + 1) M]
     [IsContMDiffRiemannianBundle I n E (fun x : M ↦ TangentSpace I x)]
     {α : RoughForm I M ℝ 1} (hα : IsSmoothForm I n α) :

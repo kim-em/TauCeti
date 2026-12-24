@@ -8,35 +8,39 @@ module
 public import TauCeti.Geometry.Manifold.Riemannian.Geodesic.Completeness
 public import TauCeti.Geometry.Manifold.Riemannian.Geodesic.Flow.Domain
 public import TauCeti.MeasureTheory.MeasurableSpace.RayCutTime
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cut times of geodesics in a compact set
 
-Let `S` and `K` be subsets of a Riemannian manifold `M`, with `K` compact, and let `γ` be the
-maximal geodesic with initial data `(p, v)`, where `p ∈ S ∩ K` and `‖v‖ ≤ 1`; the main case is a
-unit vector `v`. The *cut time* of `γ` from `S` in `K`, capped at `R`, is the supremum of the times
-`t ∈ [0, R]` such that `γ` is defined and lies in `K` on `[0, t]` and `γ t` is at distance `t` from
-`S`, for the Riemannian distance of `M`. In the language of
-`TauCeti.Topology.MetricSpace.RayCutTime` it is the cut time `TauCeti.rayCutTime γ S T R` of the
-ray `γ` for the time domain `T = geodesicInterval I M p v ∩ γ ⁻¹' K`.
+Let $`S` and $`K` be subsets of a Riemannian manifold $`M`, with $`K` compact, and let $`\gamma` be
+the maximal geodesic with initial data $`(p, v)`, where $`p \in S \cap K` and $`\|v\| \le 1`; the
+main case is a unit vector $`v`. The _cut time_ of $`\gamma` from $`S` in $`K`, capped at $`R`, is
+the supremum of the times $`t \in [0, R]` such that $`\gamma` is defined and lies in $`K` on
+$`[0, t]` and $`\gamma t` is at distance $`t` from $`S`, for the Riemannian distance of $`M`. In the
+language of {module}`TauCeti.Topology.MetricSpace.RayCutTime` it is the cut time
+$`\operatorname{rayCutTime}(\gamma, S, T, R)` of the ray $`\gamma` for the time domain
+$`T = \operatorname{geodesicInterval}(I, M, p, v) \cap \gamma^{-1}(K)`.
 
-The manifold is not assumed to be complete, and `γ` need not be defined up to time `R`. Compactness
-of `K` makes up for both: a maximal geodesic that is defined and lies in `K` on `[0, τ)` is defined
-at time `τ`, where it is still in `K`. Consequently the cut time is attained. Moreover, for a
-continuous family of initial vectors, the parameters whose geodesic is defined and lies in `K` on
-`[0, t]` form a closed set
-(`TauCeti.Manifold.isClosed_setOfPred_Icc_subset_geodesicInterval_inter_preimage`), and the cut
-time is an upper semicontinuous, hence measurable, function of the parameter.
-Measurability alone only requires `K` to be closed, using the measurable prefix conditions in
-`TauCeti.Manifold.measurableSet_setOfPred_Icc_subset_geodesicInterval_and_mapsTo`.
+The manifold is not assumed to be complete, and $`\gamma` need not be defined up to time $`R`.
+Compactness of $`K` makes up for both: a maximal geodesic that is defined and lies in $`K` on
+$`[0, \tau)` is defined at time $`\tau`, where it is still in $`K`. Consequently the cut time is
+attained. Moreover, for a continuous family of initial vectors, the parameters whose geodesic is
+defined and lies in $`K` on $`[0, t]` form a closed set
+({name}`TauCeti.Manifold.isClosed_setOfPred_Icc_subset_geodesicInterval_inter_preimage`), and the
+cut time is an upper semicontinuous, hence measurable, function of the parameter. Measurability
+alone only requires $`K` to be closed, using the measurable prefix conditions in
+{name}`TauCeti.Manifold.measurableSet_setOfPred_Icc_subset_geodesicInterval_and_mapsTo`.
 
 ## Main results
 
-* `TauCeti.Manifold.rayCutTime_maximalGeodesic_mem_rayMinimizingTimes`: the cut time of a geodesic
-  in a compact set is attained.
-* `TauCeti.Manifold.upperSemicontinuous_rayCutTime_maximalGeodesic`: the cut time in a compact set
-  is upper semicontinuous along a continuous family of initial vectors.
-* `TauCeti.Manifold.measurable_rayCutTime_maximalGeodesic`: the cut time in a closed set is
+* {forward}`TauCeti.Manifold.rayCutTime_maximalGeodesic_mem_rayMinimizingTimes`: the cut time of a
+  geodesic in a compact set is attained.
+* {forward}`TauCeti.Manifold.upperSemicontinuous_rayCutTime_maximalGeodesic`: the cut time in a
+  compact set is upper semicontinuous along a continuous family of initial vectors.
+* {forward}`TauCeti.Manifold.measurable_rayCutTime_maximalGeodesic`: the cut time in a closed set is
   measurable along a continuous family of initial vectors.
 -/
 
@@ -56,11 +60,12 @@ variable {M : Type*} [EMetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [IsContMDiffRiemannianBundle I ∞ E (fun x : M ↦ TangentSpace I x)] [IsRiemannianManifold I M]
   {S K : Set M} {R : ℝ}
 
-/-- **The cut time of a geodesic in a compact set is attained.** Let `γ` be the maximal geodesic
-with initial data `(p, v)`, where `‖v‖ ≤ 1` and `p` lies in `S` and in a compact set `K`, and take
-as time domain the times at which `γ` is defined and lies in `K`. Then the cut time of `γ` from
-`S`, capped at `R`, is a minimizing time: `γ` is defined and lies in `K` up to the cut time, at
-which its distance to `S` is the cut time. -/
+/-- *The cut time of a geodesic in a compact set is attained.* Let $`\gamma` be the maximal geodesic
+with initial data $`(p, v)`, where $`\|v\| \le 1` and {lean}`p` lies in {lean}`S` and in a compact
+set {lean}`K`, and take as time domain the times at which $`\gamma` is defined and lies in
+{lean}`K`. Then the cut time of $`\gamma` from {lean}`S`, capped at {lean}`R`, is a minimizing time:
+$`\gamma` is defined and lies in {lean}`K` up to the cut time, at which its distance to {lean}`S` is
+the cut time. -/
 theorem rayCutTime_maximalGeodesic_mem_rayMinimizingTimes {p : M} {v : TangentSpace I p}
     (hK : IsCompact K) (hv : ‖v‖ ≤ 1) (hR : 0 ≤ R) (hpS : p ∈ S) (hpK : p ∈ K) :
     rayCutTime (maximalGeodesic I M p v) S
@@ -92,10 +97,11 @@ theorem rayCutTime_maximalGeodesic_mem_rayMinimizingTimes {p : M} {v : TangentSp
 
 variable {Z : P → TangentBundle I M}
 
-/-- **Upper semicontinuity of the cut time in a compact set.** Let `Z` be a continuous family of
-tangent vectors of norm at most one, based at points of `S` and of a compact set `K`, and take as
-time domain of each maximal geodesic the times at which it is defined and lies in `K`. Then the cut
-time from `S`, capped at `R`, is an upper semicontinuous function of the parameter. -/
+/-- *Upper semicontinuity of the cut time in a compact set.* Let {lean}`Z` be a continuous family of
+tangent vectors of norm at most one, based at points of {lean}`S` and of a compact set {lean}`K`,
+and take as time domain of each maximal geodesic the times at which it is defined and lies in
+{lean}`K`. Then the cut time from {lean}`S`, capped at {lean}`R`, is an upper semicontinuous
+function of the parameter. -/
 theorem upperSemicontinuous_rayCutTime_maximalGeodesic (hZ : Continuous Z) (hK : IsCompact K)
     (hv : ∀ q, ‖(Z q).snd‖ ≤ 1) (hR : 0 ≤ R) (hZS : ∀ q, (Z q).proj ∈ S)
     (hZK : ∀ q, (Z q).proj ∈ K) :
@@ -110,9 +116,9 @@ theorem upperSemicontinuous_rayCutTime_maximalGeodesic (hZ : Continuous Z) (hK :
     fun t ht q hq ↦ (continuousAt_maximalGeodesic_comp hZ.continuousAt continuousAt_const
       (hq (right_mem_Icc.2 ht.1.le)).1).continuousWithinAt
 
-/-- The cut time in a closed set `K` of the maximal geodesics of a continuous family of tangent
-vectors of norm at most one, based at points of `S` and of `K`, is a measurable function of the
-parameter. -/
+/-- The cut time in a closed set {lean}`K` of the maximal geodesics of a continuous family of
+tangent vectors of norm at most one, based at points of {lean}`S` and of {lean}`K`, is a measurable
+function of the parameter. -/
 theorem measurable_rayCutTime_maximalGeodesic [MeasurableSpace P] [OpensMeasurableSpace P]
     (hZ : Continuous Z) (hK : IsClosed K) (hv : ∀ q, ‖(Z q).snd‖ ≤ 1) (hR : 0 ≤ R)
     (hZS : ∀ q, (Z q).proj ∈ S) (hZK : ∀ q, (Z q).proj ∈ K) :

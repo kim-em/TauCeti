@@ -10,40 +10,46 @@ public import TauCeti.Geometry.Manifold.Riemannian.Laplacian
 import TauCeti.Geometry.Manifold.MFDeriv.Inner
 import TauCeti.Geometry.Manifold.MFDeriv.NormedSpace
 import TauCeti.Geometry.Manifold.VectorField.Regularity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Laplacian of an isometric immersion into a Euclidean space
 
-Let `f : M → F` be a `C²` map from a Riemannian manifold `M` of dimension `m` into a
-finite-dimensional real inner product space `F` with its flat metric, whose differential preserves
-inner products, `⟪v, w⟫ = ⟪df v, df w⟫`. For a vector `e ∈ F`, the coordinate function
-`⟪f, e⟫ : M → ℝ` has Hessian `⟪B(v, w), e⟫`, with `B` the second fundamental form of `f`
-(`TauCeti.hessian_inner_eq_inner_immersionSecondFundamentalFormAt`). Taking traces,
+Let $`f : M \to F` be a $`C^2` map from a Riemannian manifold $`M` of dimension $`m` into a
+finite-dimensional real inner product space $`F` with its flat metric, whose differential preserves
+inner products, $`\langle v, w\rangle = \langle \operatorname{df}(v), \operatorname{df}(w)\rangle`.
+For a vector $`e \in F`, the coordinate function $`\langle f, e\rangle : M \to \mathbb{R}` has
+Hessian $`\langle B(v, w), e\rangle`, with $`B` the second fundamental form of $`f`
+({forward}`TauCeti.hessian_inner_eq_inner_immersionSecondFundamentalFormAt`). Taking traces,
 
-`Δ ⟪f, e⟫ = m ⟪H, e⟫`
+$`\Delta \langle f, e\rangle = m \langle H, e\rangle`
 
-for the mean curvature vector `H = (tr B) / m`
-(`TauCeti.laplaceBeltrami_inner_eq_finrank_mul_inner_immersionMeanCurvatureVector`), with Tau
-Ceti's sign convention `Δ = div grad`. With the positive (geometers') Laplacian
-`Δ⁺ = -div grad` this is `Δ⁺ f = -m H`, read componentwise. Hence
-`f` is minimal at a point exactly when every coordinate function `⟪f, e⟫` has vanishing Laplacian
-there (`TauCeti.immersionMeanCurvatureVector_eq_zero_iff_laplaceBeltrami_inner_eq_zero`), and
-`f` is minimal everywhere exactly when all its coordinate functions are harmonic
-(`TauCeti.forall_immersionMeanCurvatureVector_eq_zero_iff_forall_laplaceBeltrami_inner_eq_zero`).
+for the mean curvature vector $`H = (\operatorname{tr} B) / m`
+({forward}`TauCeti.laplaceBeltrami_inner_eq_finrank_mul_inner_immersionMeanCurvatureVector`), with
+Tau Ceti's sign convention $`\Delta = \operatorname{div} \operatorname{grad}`. With the positive
+(geometers') Laplacian $`\Delta^+ = -\operatorname{div} \operatorname{grad}` this is
+$`\Delta^+ f = -m H`, read componentwise. Hence $`f` is minimal at a point exactly when every
+coordinate function $`\langle f, e\rangle` has vanishing Laplacian there
+({forward}`TauCeti.immersionMeanCurvatureVector_eq_zero_iff_laplaceBeltrami_inner_eq_zero`), and
+$`f` is minimal everywhere exactly when all its coordinate functions are harmonic
+({forward}`TauCeti.forall_immersionMeanCurvatureVector_eq_zero_iff_forall_laplaceBeltrami_inner_eq_zero`).
 
 The Hessian identity rests on the flat-ambient form of the Gauss formula: the ambient derivative
-`D_v (df W)` of the `F`-valued map `df W` splits into its tangential part `df (∇_v W)`, by
-`CovariantDerivative.IsLeviCivitaConnection.inner_apply_eq_inner_mvfderiv`, and its normal
-part `B(v, w)`, by `TauCeti.immersionSecondFundamentalForm_model_space`
-(`TauCeti.immersionSecondFundamentalFormAt_model_space_eq_sub`).
+$`D_v(\operatorname{df}(W))` of the $`F`-valued map $`\operatorname{df}(W)` splits into its
+tangential part $`\operatorname{df}(\nabla_v W)`, by
+{name (scope := "TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.LeviCivita.Immersion")}`CovariantDerivative.IsLeviCivitaConnection.inner_apply_eq_inner_mvfderiv`,
+and its normal part $`B(v, w)`, by {name}`TauCeti.immersionSecondFundamentalForm_model_space`
+({name}`TauCeti.immersionSecondFundamentalFormAt_model_space_eq_sub`).
 
-For positive dimension, a prescribed mean curvature vector `V` is characterized by
-`Δ ⟪f, e⟫ = m ⟪V, e⟫` for every ambient vector `e`, both pointwise and for a field `V`.
-The pointwise criteria require metric preservation only near the evaluation point. In particular,
-the mean curvature equation `H = -c f` is equivalent to
-`Δ ⟪f, e⟫ = -(m c) ⟪f, e⟫` for every constant ambient vector `e`, both pointwise and globally.
-In Takahashi's theorem the round-sphere coefficient is `c = 1 / r²` for a sphere of radius `r`
-centered at the origin.
+For positive dimension, a prescribed mean curvature vector $`V` is characterized by
+$`\Delta \langle f, e\rangle = m \langle V, e\rangle` for every ambient vector $`e`, both pointwise
+and for a field $`V`. The pointwise criteria require metric preservation only near the evaluation
+point. In particular, the mean curvature equation $`H = -c f` is equivalent to
+$`\Delta \langle f, e\rangle = -(m c) \langle f, e\rangle` for every constant ambient vector $`e`,
+both pointwise and globally. In Takahashi's theorem the round-sphere coefficient is $`c = 1 / r^2`
+for a sphere of radius $`r` centered at the origin.
 
 The prescribed mean curvature criteria are adapted from Giada Franz's
 [formalization in ColdingMinicozziTheory][source].
@@ -52,9 +58,9 @@ The prescribed mean curvature criteria are adapted from Giada Franz's
 
 ## References
 
-* J. M. Lee, *Introduction to Riemannian Manifolds*, 2nd ed., Springer GTM 176 (2018), Chapter 8
+* J. M. Lee, _Introduction to Riemannian Manifolds_, 2nd ed., Springer GTM 176 (2018), Chapter 8
   (the Gauss formula, the second fundamental form and the mean curvature vector).
-* T. Takahashi, *Minimal immersions of Riemannian manifolds*, J. Math. Soc. Japan 18 (1966),
+* T. Takahashi, _Minimal immersions of Riemannian manifolds_, J. Math. Soc. Japan 18 (1966),
   380–385, Theorem 3.
 -/
 
@@ -76,8 +82,9 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F]
   {f : M → F}
 
-/-- **The Hessian of a coordinate function of an isometric immersion into a Euclidean space** is
-the second fundamental form in that direction: `Hess ⟪f, e⟫ (v, w) = ⟪B(v, w), e⟫`. -/
+/-- *The Hessian of a coordinate function of an isometric immersion into a Euclidean space* is the
+second fundamental form in that direction:
+$`\operatorname{Hess} \langle f, e\rangle (v, w) = \langle B(v, w), e\rangle`. -/
 theorem hessian_inner_eq_inner_immersionSecondFundamentalFormAt {x : M}
     (hf : ContMDiffAt I 𝓘(ℝ, F) 2 f x)
     (hg : ∀ᶠ y in 𝓝 x, ∀ v w : TangentSpace I y,
@@ -109,9 +116,10 @@ theorem hessian_inner_eq_inner_immersionSecondFundamentalFormAt {x : M}
   rw [hH]
   exact congrArg (fun z ↦ ⟪z, e⟫_ℝ) hB.symm
 
-/-- **`Δ⁺ f = -m H` for an isometric immersion into a Euclidean space**, componentwise: for every
-`e`, the Laplacian `Δ = div grad` of the coordinate function `⟪f, e⟫` is `m ⟪H, e⟫`, with
-`m = dim M` and `H` the mean curvature vector. -/
+/-- *$`\Delta^+ f = -m H` for an isometric immersion into a Euclidean space*, componentwise: for
+every {lean}`e`, the Laplacian $`\Delta = \operatorname{div} \operatorname{grad}` of the coordinate
+function $`\langle f, e\rangle` is $`m \langle H, e\rangle`, with $`m = \dim M` and {lean}`H` the
+mean curvature vector. -/
 theorem laplaceBeltrami_inner_eq_finrank_mul_inner_immersionMeanCurvatureVector {x : M}
     (hf : ContMDiffAt I 𝓘(ℝ, F) 2 f x)
     (hg : ∀ᶠ y in 𝓝 x, ∀ v w : TangentSpace I y,
@@ -145,9 +153,9 @@ theorem laplaceBeltrami_inner_eq_finrank_mul_inner_immersionMeanCurvatureVector 
     exact inner_zero_left _
   · exact (mul_inv_cancel_left₀ (Nat.cast_ne_zero.2 h0) _).symm
 
-/-- An isometric immersion of positive dimension `m` into a Euclidean space has prescribed
-mean curvature vector `V` at `x` iff each coordinate Laplacian is `m ⟪V, e⟫` at `x`.
-Metric preservation is required only near `x`. -/
+/-- An isometric immersion of positive dimension $`m` into a Euclidean space has prescribed mean
+curvature vector {lean}`V` at {lean}`x` iff each coordinate Laplacian is $`m \langle V, e\rangle` at
+{lean}`x`. Metric preservation is required only near {lean}`x`. -/
 theorem immersionMeanCurvatureVector_eq_iff_laplaceBeltrami_inner_eq {x : M}
     (hf : ContMDiffAt I 𝓘(ℝ, F) 2 f x)
     (hg : ∀ᶠ y in 𝓝 x, ∀ v w : TangentSpace I y,
@@ -168,8 +176,8 @@ theorem immersionMeanCurvatureVector_eq_iff_laplaceBeltrami_inner_eq {x : M}
     exact ext_inner_right (E := F) ℝ fun e ↦
       mul_left_cancel₀ (Nat.cast_ne_zero.2 hm : (finrank ℝ E : ℝ) ≠ 0) (h e)
 
-/-- An isometric immersion of positive dimension `m` into a Euclidean space has prescribed
-mean curvature field `V` iff each coordinate Laplacian is `m ⟪V, e⟫` everywhere. -/
+/-- An isometric immersion of positive dimension $`m` into a Euclidean space has prescribed mean
+curvature field {lean}`V` iff each coordinate Laplacian is $`m \langle V, e\rangle` everywhere. -/
 theorem forall_immersionMeanCurvatureVector_eq_iff_forall_laplaceBeltrami_inner_eq
     (hf : ContMDiff I 𝓘(ℝ, F) 2 f)
     (hg : ∀ y (v w : TangentSpace I y), ⟪v, w⟫_ℝ = ⟪mvfderiv I f y v, mvfderiv I f y w⟫_ℝ)
@@ -181,9 +189,9 @@ theorem forall_immersionMeanCurvatureVector_eq_iff_forall_laplaceBeltrami_inner_
     (hf _) (Filter.Eventually.of_forall hg) hm]
   exact forall_comm
 
-/-- **Minimality in coordinates.** An isometric immersion into a Euclidean space has vanishing
-mean curvature vector at `x` iff every coordinate function `⟪f, e⟫` has vanishing Laplacian
-at `x`. -/
+/-- *Minimality in coordinates.* An isometric immersion into a Euclidean space has vanishing mean
+curvature vector at {lean}`x` iff every coordinate function $`\langle f, e\rangle` has vanishing
+Laplacian at {lean}`x`. -/
 theorem immersionMeanCurvatureVector_eq_zero_iff_laplaceBeltrami_inner_eq_zero {x : M}
     (hf : ContMDiffAt I 𝓘(ℝ, F) 2 f x)
     (hg : ∀ᶠ y in 𝓝 x, ∀ v w : TangentSpace I y,
@@ -202,8 +210,8 @@ theorem immersionMeanCurvatureVector_eq_zero_iff_laplaceBeltrami_inner_eq_zero {
   -- The zero of `TangentSpace 𝓘(ℝ, F) (f x)` is the zero of `F`.
   exact h
 
-/-- **Minimal immersions are those with harmonic coordinate functions.** An isometric immersion
-into a Euclidean space is minimal everywhere iff all its coordinate functions `⟪f, e⟫` are
+/-- *Minimal immersions are those with harmonic coordinate functions.* An isometric immersion into a
+Euclidean space is minimal everywhere iff all its coordinate functions $`\langle f, e\rangle` are
 harmonic. -/
 theorem forall_immersionMeanCurvatureVector_eq_zero_iff_forall_laplaceBeltrami_inner_eq_zero
     (hf : ContMDiff I 𝓘(ℝ, F) 2 f)
@@ -215,9 +223,9 @@ theorem forall_immersionMeanCurvatureVector_eq_zero_iff_forall_laplaceBeltrami_i
     funext_iff, Pi.zero_apply]
   exact forall_comm
 
-/-- An isometric immersion of positive dimension `m` into a Euclidean space satisfies
-`H x = -c • f x` iff every linear coordinate of `f` satisfies
-`Δ ⟪f, e⟫ x = -(m c) ⟪f x, e⟫` at `x`. -/
+/-- An isometric immersion of positive dimension $`m` into a Euclidean space satisfies
+$`H x = -c \cdot f x` iff every linear coordinate of {lean}`f` satisfies
+$`\Delta \langle f, e\rangle (x) = -(m c) \langle f(x), e\rangle` at {lean}`x`. -/
 theorem immersionMeanCurvatureVector_eq_neg_smul_iff_laplaceBeltrami_inner_eq_neg_mul {x : M}
     (hf : ContMDiffAt I 𝓘(ℝ, F) 2 f x)
     (hg : ∀ᶠ y in 𝓝 x, ∀ v w : TangentSpace I y,
@@ -230,9 +238,9 @@ theorem immersionMeanCurvatureVector_eq_neg_smul_iff_laplaceBeltrami_inner_eq_ne
   simpa only [real_inner_smul_left, mul_neg, neg_mul, mul_assoc] using
     immersionMeanCurvatureVector_eq_iff_laplaceBeltrami_inner_eq hf hg hm (-c • f x)
 
-/-- An isometric immersion of positive dimension `m` into a Euclidean space satisfies
-`H = -c f` everywhere iff every linear coordinate of `f` satisfies
-`Δ ⟪f, e⟫ = -(m c) ⟪f, e⟫` everywhere. -/
+/-- An isometric immersion of positive dimension $`m` into a Euclidean space satisfies
+$`H = -c f` everywhere iff every linear coordinate of {lean}`f` satisfies
+$`\Delta \langle f, e\rangle = -(m c) \langle f, e\rangle` everywhere. -/
 theorem forall_immersionMeanCurvatureVector_eq_neg_smul_iff_forall_laplaceBeltrami_inner_eq_neg_mul
     (hf : ContMDiff I 𝓘(ℝ, F) 2 f)
     (hg : ∀ y (v w : TangentSpace I y), ⟪v, w⟫_ℝ = ⟪mvfderiv I f y v, mvfderiv I f y w⟫_ℝ)

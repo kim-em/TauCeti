@@ -10,6 +10,8 @@ public import TauCeti.Geometry.Manifold.Riemannian.Geodesic.Normal.Basic
 import Mathlib.Topology.Connected.Clopen
 import TauCeti.Topology.FiberBundle.Separation
 
+set_option doc.verso true
+
 /-!
 # Isometries are determined by their first-order data
 
@@ -25,7 +27,7 @@ round sphere and the other homogeneous Riemannian models.
 
 ## References
 
-* J. M. Lee, *Introduction to Riemannian Manifolds*, second edition, Proposition 5.22
+* J. M. Lee, _Introduction to Riemannian Manifolds_, second edition, Proposition 5.22
   (an isometry is determined by its value and differential at one point).
 -/
 

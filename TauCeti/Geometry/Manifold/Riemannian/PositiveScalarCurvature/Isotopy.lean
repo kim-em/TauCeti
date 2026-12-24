@@ -9,42 +9,46 @@ public import TauCeti.Geometry.Manifold.Riemannian.PositiveScalarCurvature.Smoot
 public import TauCeti.Geometry.Manifold.Riemannian.PositiveScalarCurvature.Topology
 public import TauCeti.Geometry.Manifold.VectorBundle.Riemannian.Interpolation
 import TauCeti.Topology.UnitInterval.SmoothTransition
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Isotopic metrics of positive scalar curvature are concordant
 
-Two metrics of positive scalar curvature on a closed manifold `M` are *isotopic* if they are
-joined by a continuous path of metrics of positive scalar curvature. Here the space of metrics
-carries the chart C² topology `Bundle.ContMDiffRiemannianMetric.chartC2Topology`. Isotopic metrics
-are concordant: there is a metric of positive scalar curvature on `M × ℝ` which is the cylinder
-`g₀ + dt²` for `t ≤ 0` and `g₁ + dt²` for `t ≥ 1`.
+Two metrics of positive scalar curvature on a closed manifold $`M` are _isotopic_ if they are joined
+by a continuous path of metrics of positive scalar curvature. Here the space of metrics carries the
+chart C² topology {name}`Bundle.ContMDiffRiemannianMetric.chartC2Topology`. Isotopic metrics are
+concordant: there is a metric of positive scalar curvature on $`M \times \mathbb{R}` which is the
+cylinder $`g_0 + dt^2` for $`t \le 0` and $`g_1 + dt^2` for $`t \ge 1`.
 
-The proof first treats straight segments. Write `g_s = (1 - s) g₀ + s g₁` and suppose that every
-`g_s` with `s ∈ [0, 1]` has positive scalar curvature. With `φ` the smooth transition from `0` to
-`1` on `[0, 1]`, the path `t ↦ g_{φ(t)}` is smooth, constant for `t ≤ 0` and for `t ≥ 1`, and is
-recorded by the metric `g_{φ(t)} + dt²` on `M × ℝ`, an interpolation of the cylinder metrics of
-`g₀` and `g₁` with a weight depending only on `t`. The smooth-path theorem
-`Bundle.ContMDiffRiemannianMetric.concordant_of_forall_inner_eq_cylinder`, which traverses the
-path slowly, then shows that `g₀` and `g₁` are concordant.
+The proof first treats straight segments. Write $`g_s = (1 - s) g_0 + s g_1` and suppose that every
+$`g_s` with $`s \in [0, 1]` has positive scalar curvature. With $`\varphi` the smooth transition
+from $`0` to $`1` on $`[0, 1]`, the path $`t \mapsto g_{\varphi(t)}` is smooth, constant for
+$`t \le 0` and for $`t \ge 1`, and is recorded by the metric $`g_{\varphi(t)} + dt^2` on
+$`M \times \mathbb{R}`, an interpolation of the cylinder metrics of $`g_0` and $`g_1` with a weight
+depending only on $`t`. The smooth-path theorem
+{name}`Bundle.ContMDiffRiemannianMetric.concordant_of_forall_inner_eq_cylinder`, which traverses the
+path slowly, then shows that $`g_0` and $`g_1` are concordant.
 
-For a general path `γ`, convex combinations of `γ s` and `γ s'` have positive scalar curvature
-when `s'` is near `s`, since interpolation is continuous in the chart C² topology and positive
-scalar curvature is a C²-open condition. Each short straight segment gives a concordance, and
-connectedness of `[0, 1]` again finishes the argument.
+For a general path $`\gamma`, convex combinations of $`\gamma s` and $`\gamma s'` have positive
+scalar curvature when $`s'` is near $`s`, since interpolation is continuous in the chart C² topology
+and positive scalar curvature is a C²-open condition. Each short straight segment gives a
+concordance, and connectedness of $`[0, 1]` again finishes the argument.
 
 ## Main results
 
-* `concordant_of_forall_hasPositiveScalarCurvature_convexCombination`, in the namespace
-  `Bundle.ContMDiffRiemannianMetric`: if every convex combination of `g₀` and `g₁` has positive
-  scalar curvature, then `g₀` and `g₁` are concordant.
-* `JoinedIn.concordant`: on a closed manifold, two metrics joined by a C²-continuous path of
-  metrics of positive scalar curvature are concordant.
+* {forward (full := Bundle.ContMDiffRiemannianMetric.concordant_of_forall_hasPositiveScalarCurvature_convexCombination)}`concordant_of_forall_hasPositiveScalarCurvature_convexCombination`,
+  in the namespace {name}`Bundle.ContMDiffRiemannianMetric`: if every convex combination of $`g_0`
+  and $`g_1` has positive scalar curvature, then $`g_0` and $`g_1` are concordant.
+* {forward}`JoinedIn.concordant`: on a closed manifold, two metrics joined by a C²-continuous path
+  of metrics of positive scalar curvature are concordant.
 
 ## References
 
 * M. Gromov, H. B. Lawson, *The classification of simply connected manifolds of positive
   scalar curvature*, Ann. of Math. 111 (1980), 423–434.
-* S. Stolz, *Positive scalar curvature: constructions and obstructions*, arXiv:2202.05904, for
+* S. Stolz, _Positive scalar curvature: constructions and obstructions_, arXiv:2202.05904, for
   isotopy and concordance of metrics of positive scalar curvature.
 -/
 
@@ -65,9 +69,9 @@ section Segment
 
 variable {g₀ g₁ : ContMDiffRiemannianMetric I ∞ E (fun x : M ↦ TangentSpace I x)}
 
-/-- **A straight segment of metrics of positive scalar curvature gives a concordance.** On a
-closed manifold, if every convex combination `(1 - s) g₀ + s g₁`, `s ∈ [0, 1]`, has positive
-scalar curvature, then `g₀` and `g₁` are concordant. -/
+/-- *A straight segment of metrics of positive scalar curvature gives a concordance.* On a
+closed manifold, if every convex combination $`(1 - s) g_0 + s g_1`, $`s \in [0, 1]`, has positive
+scalar curvature, then {lean}`g₀` and {lean}`g₁` are concordant. -/
 theorem concordant_of_forall_hasPositiveScalarCurvature_convexCombination [CompactSpace M]
     (h : ∀ s, (g₀.convexCombination g₁ s).HasPositiveScalarCurvature) : Concordant g₀ g₁ := by
   -- Run along the segment by the smooth transition `φ`, constant outside `[0, 1]`.
@@ -102,7 +106,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {M : Type*} [TopologicalSpace M] [T2Space M] [ChartedSpace H M] [IsManifold I ∞ M]
   [CompactSpace M] {g₀ g₁ : ContMDiffRiemannianMetric I ∞ E (fun x : M ↦ TangentSpace I x)}
 
-/-- **Isotopic metrics are concordant.** On a closed manifold, two metrics joined by a path of
+/-- *Isotopic metrics are concordant.* On a closed manifold, two metrics joined by a path of
 metrics of positive scalar curvature, continuous in the chart C² topology, are concordant. -/
 theorem JoinedIn.concordant
     (h : JoinedIn {g : ContMDiffRiemannianMetric I ∞ E (fun x : M ↦ TangentSpace I x) |

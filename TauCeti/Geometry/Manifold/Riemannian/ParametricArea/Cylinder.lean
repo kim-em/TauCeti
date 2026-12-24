@@ -16,19 +16,21 @@ import TauCeti.Geometry.Manifold.MFDeriv.Curve
 import TauCeti.Geometry.Manifold.Riemannian.Basic
 import TauCeti.MeasureTheory.Integral.Rectangle
 
+set_option doc.verso true
+
 /-!
 # Energy bounds on a cylinder in rectangular coordinates
 
-Cutting along a generator gives a rectangle `[a, b] × [c, d]` with angular width `b - a` and
-transverse height `d - c`. For a map that is `C¹` on an open neighborhood of the rectangle, the
+Cutting along a generator gives a rectangle $`[a, b] \times [c, d]` with angular width $`b - a` and
+transverse height $`d - c`. For a map that is $`C^1` on an open neighborhood of the rectangle, the
 horizontal and vertical slice energies are integrable, and their integrals sum to the
-rectangle's Dirichlet energy. Given an upper bound `B` on that energy, a positive lower bound
-on the horizontal slice lengths bounds `d - c` from above, and a lower bound on the separation
+rectangle's Dirichlet energy. Given an upper bound $`B` on that energy, a positive lower bound
+on the horizontal slice lengths bounds $`d - c` from above, and a lower bound on the separation
 of the two boundary loops bounds it from below.
 
 ## References
 
-* J. Morgan and G. Tian, *Ricci Flow and the Poincaré Conjecture*, Lemma 19.15.
+* J. Morgan and G. Tian, _Ricci Flow and the Poincaré Conjecture_, Lemma 19.15.
 * https://github.com/frenzymath/lean-eval-submissions
 * https://github.com/frenzymath/PoincareConjecture
 -/
@@ -115,7 +117,7 @@ private theorem eqOn_integral_verticalSliceDensity {f : Plane → M} {U : Set Pl
     (fun _ hy ↦ point_mem_of_mem_Icc hrect hx hy)
     (fun y _ ↦ hasDerivAt_euclideanPlaneEquivProdL_symm_snd x y)
 
-/-- The horizontal curve energies of a `C¹` map on an open neighborhood of a rectangle
+/-- The horizontal curve energies of a $`C^1` map on an open neighborhood of a rectangle
 are integrable over the vertical interval. -/
 theorem integrableOn_energy_horizontalSlice_rectangle {f : Plane → M} {U : Set Plane}
     {a b c d : ℝ} (hab : a ≤ b) (hU : IsOpen U)
@@ -131,7 +133,7 @@ theorem integrableOn_energy_horizontalSlice_rectangle {f : Plane → M} {U : Set
   exact (integrableOn_setIntegral_slice hSwap).congr_fun
     (eqOn_integral_horizontalSliceDensity hab hU hrect hf) measurableSet_Icc
 
-/-- The vertical curve energies of a `C¹` map on an open neighborhood of a rectangle
+/-- The vertical curve energies of a $`C^1` map on an open neighborhood of a rectangle
 are integrable over the horizontal interval. -/
 theorem integrableOn_energy_verticalSlice_rectangle {f : Plane → M} {U : Set Plane}
     {a b c d : ℝ} (hcd : c ≤ d) (hU : IsOpen U)
@@ -252,9 +254,9 @@ theorem add_le_mapDirichletEnergyOn_rectangle_toReal {f : Plane → M} {U : Set 
     ENNReal.toReal_ofReal (sub_nonneg.mpr hab.le), smul_eq_mul] at hH' hV'
   simpa only [mul_div_assoc] using add_le_add hH' hV'
 
-/-- With Dirichlet energy at most `B`, a positive core-length lower bound `L` and a nonnegative
-boundary separation lower bound `δ` confine the cylinder height `d - c` to the interval
-`[(b - a) * δ ^ 2 / (2 * B), 2 * (b - a) * B / L ^ 2]`. -/
+/-- With Dirichlet energy at most {lean}`B`, a positive core-length lower bound {lean}`L` and a
+nonnegative boundary separation lower bound {lean}`δ` confine the cylinder height $`d - c` to the
+interval $`[(b - a) \cdot \delta^2 / (2 \cdot B), 2 \cdot (b - a) \cdot B / L^2]`. -/
 theorem mem_Icc_of_mapDirichletEnergyOn_rectangle_toReal_le {f : Plane → M} {U : Set Plane}
     [IsRiemannianManifold I M] {a b c d L δ B : ℝ}
     (hab : a ≤ b) (hcd : c ≤ d) (hL : 0 < L) (hδ : 0 ≤ δ) (hU : IsOpen U)

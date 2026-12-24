@@ -9,57 +9,65 @@ public import TauCeti.Geometry.Manifold.RegularValue.Scalar.Outward
 public import TauCeti.Geometry.Manifold.Riemannian.Gradient.RegularValue
 public import TauCeti.Geometry.Manifold.Riemannian.InwardUnitNormal
 public import TauCeti.Geometry.Manifold.Riemannian.RegularDomain.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The gradient represents the co-orientation of regular faces
 
-Let `f : N → ℝ` be a `C¹` function on a boundaryless manifold `N` modelled on a real space `E` of
-dimension `n + 1`, and fix a Riemannian metric on `N`. At a regular value `a`, the sublevel
-`{f ≤ a}` is a manifold with boundary the level `f⁻¹(a)`, and between regular values `a < b` the
-band `f⁻¹([a, b])` is one with boundary the two levels `f⁻¹(a)` and `f⁻¹(b)`
-(`TauCeti.scalarRegularSublevelChartedSpace`, `TauCeti.scalarRegularBandChartedSpace`). Which
-tangent vectors along these faces point outward depends on `f` alone: those on which `df` is
-positive on `{f ≤ a}` and on the upper face of the band, and those on which it is negative on the
-lower face (`TauCeti.isOutwardPointing_scalarRegularSublevel_iff_mfderiv`,
-`TauCeti.isOutwardPointing_scalarRegularBand_iff_mfderiv_of_eq_left`,
-`TauCeti.isOutwardPointing_scalarRegularBand_iff_mfderiv_of_eq_right`).
+Let $`f : N \to \mathbb{R}` be a $`C^1` function on a boundaryless manifold $`N` modelled on a real
+space $`E` of dimension $`n + 1`, and fix a Riemannian metric on $`N`. At a regular value $`a`, the
+sublevel $`\{f \le a\}` is a manifold with boundary the level $`f^{-1}(a)`, and between regular
+values $`a < b` the band $`f^{-1}([a, b])` is one with boundary the two levels $`f^{-1}(a)` and
+$`f^{-1}(b)` ({name}`TauCeti.scalarRegularSublevelChartedSpace`,
+{name}`TauCeti.scalarRegularBandChartedSpace`). Which tangent vectors along these faces point
+outward depends on $`f` alone: those on which $`df` is positive on $`\{f \le a\}` and on the upper
+face of the band, and those on which it is negative on the lower face
+({name}`TauCeti.isOutwardPointing_scalarRegularSublevel_iff_mfderiv`,
+{name}`TauCeti.isOutwardPointing_scalarRegularBand_iff_mfderiv_of_eq_left`,
+{name}`TauCeti.isOutwardPointing_scalarRegularBand_iff_mfderiv_of_eq_right`).
 
-This file shows that once a metric is chosen, `± grad f` represent these co-orientations. At a
-point of a regular level, `df(grad f) = |grad f|² > 0`. So a tangent vector of `{f ≤ a}` that the
-inclusion `j` carries to `grad f` points outward
-(`TauCeti.isOutwardPointing_scalarRegularSublevel_of_mfderiv_eq_mgradient`). On a band the same
-holds for `grad f` at the upper face
-(`TauCeti.isOutwardPointing_scalarRegularBand_of_mfderiv_eq_mgradient`) and for `-grad f` at the
-lower face (`TauCeti.isOutwardPointing_scalarRegularBand_of_mfderiv_eq_neg_mgradient`). Since `dj`
-is invertible at every point, boundary points included
-(`TauCeti.isInvertible_mfderiv_subtypeVal_scalarRegularSublevel`,
-`TauCeti.isInvertible_mfderiv_subtypeVal_scalarRegularBand`), such tangent vectors exist and are
-unique.
+This file shows that once a metric is chosen, $`\pm \operatorname{grad}(f)` represent these
+co-orientations. At a point of a regular level,
+$`df(\operatorname{grad}(f)) = |\operatorname{grad}(f)|^2 > 0`. So a tangent vector of
+$`\{f \le a\}` that the inclusion $`j` carries to $`\operatorname{grad}(f)` points outward
+({forward}`TauCeti.isOutwardPointing_scalarRegularSublevel_of_mfderiv_eq_mgradient`). On a band the
+same holds for $`\operatorname{grad}(f)` at the upper face
+({forward}`TauCeti.isOutwardPointing_scalarRegularBand_of_mfderiv_eq_mgradient`) and for
+$`-\operatorname{grad}(f)` at the lower face
+({forward}`TauCeti.isOutwardPointing_scalarRegularBand_of_mfderiv_eq_neg_mgradient`). Since $`dj` is
+invertible at every point, boundary points included
+({name}`TauCeti.isInvertible_mfderiv_subtypeVal_scalarRegularSublevel`,
+{name}`TauCeti.isInvertible_mfderiv_subtypeVal_scalarRegularBand`), such tangent vectors exist and
+are unique.
 
-For a smooth `f` and a smooth metric, the sublevel carries the pulled-back metric
-`TauCeti.scalarRegularSublevelMetric`, and its outward unit normal `TauCeti.outwardUnitNormal` is
-the unit gradient of `f`: `dj (ν_out q) = grad f / |grad f|` at every boundary point `q`
-(`TauCeti.mfderiv_subtypeVal_outwardUnitNormal_scalarRegularSublevel`). Indeed `f ∘ j` has a
-maximum at `q`, so its gradient for the pulled-back metric is a nonnegative multiple of `ν_out q`.
-The differential `dj` carries that gradient to `grad f`, which is nonzero since `a` is regular, and
-`dj` preserves lengths.
+For a smooth $`f` and a smooth metric, the sublevel carries the pulled-back metric
+{name}`TauCeti.scalarRegularSublevelMetric`, and its outward unit normal
+{name}`TauCeti.outwardUnitNormal` is the unit gradient of $`f`:
+$`dj(\nu_{out}(q)) = \operatorname{grad}(f) / |\operatorname{grad}(f)|` at every boundary point $`q`
+({forward}`TauCeti.mfderiv_subtypeVal_outwardUnitNormal_scalarRegularSublevel`). Indeed $`f \circ j`
+has a maximum at $`q`, so its gradient for the pulled-back metric is a nonnegative multiple of
+$`\nu_{out}(q)`. The differential $`dj` carries that gradient to $`\operatorname{grad}(f)`, which is
+nonzero since $`a` is regular, and $`dj` preserves lengths.
 
 ## Main results
 
-* `TauCeti.isOutwardPointing_scalarRegularSublevel_of_mfderiv_eq_mgradient`: `grad f` points out
-  of `{f ≤ a}`.
-* `TauCeti.isOutwardPointing_scalarRegularBand_of_mfderiv_eq_mgradient`: `grad f` points out of
-  `f⁻¹([a, b])` at the upper level.
-* `TauCeti.isOutwardPointing_scalarRegularBand_of_mfderiv_eq_neg_mgradient`: `-grad f` points out
-  of `f⁻¹([a, b])` at the lower level.
-* `TauCeti.mfderiv_subtypeVal_outwardUnitNormal_scalarRegularSublevel`: the outward unit normal of
-  `{f ≤ a}` for the pulled-back metric is `grad f / |grad f|`.
+* {forward}`TauCeti.isOutwardPointing_scalarRegularSublevel_of_mfderiv_eq_mgradient`:
+  $`\operatorname{grad}(f)` points out of $`\{f \le a\}`.
+* {forward}`TauCeti.isOutwardPointing_scalarRegularBand_of_mfderiv_eq_mgradient`:
+  $`\operatorname{grad}(f)` points out of $`f^{-1}([a, b])` at the upper level.
+* {forward}`TauCeti.isOutwardPointing_scalarRegularBand_of_mfderiv_eq_neg_mgradient`:
+  $`-\operatorname{grad}(f)` points out of $`f^{-1}([a, b])` at the lower level.
+* {forward}`TauCeti.mfderiv_subtypeVal_outwardUnitNormal_scalarRegularSublevel`: the outward unit
+  normal of $`\{f \le a\}` for the pulled-back metric is
+  $`\operatorname{grad}(f) / |\operatorname{grad}(f)|`.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Graduate Texts in Mathematics 218,
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Graduate Texts in Mathematics 218,
   Springer, 2013, Chapter 5 (regular sublevel sets are regular domains, Proposition 5.47).
-* J. M. Lee, *Introduction to Riemannian Manifolds*, 2nd ed., Graduate Texts in Mathematics 176,
+* J. M. Lee, _Introduction to Riemannian Manifolds_, 2nd ed., Graduate Texts in Mathematics 176,
   Springer, 2018, Chapter 2 (the outward unit normal along the boundary).
 -/
 
@@ -81,9 +89,9 @@ section Gradient
 variable [IsManifold I 1 N] [RiemannianBundle (fun y : N ↦ TangentSpace I y)]
   (hf : ContMDiff I 𝓘(ℝ) 1 f) (hn : finrank ℝ E = n + 1)
 
-/-- **The gradient points out of a regular sublevel.** At a point `x` of the regular level
-`f⁻¹(a)`, a tangent vector `v` of the sublevel `{f ≤ a}` that the differential of the inclusion
-carries to `grad f` points outward. -/
+/-- *The gradient points out of a regular sublevel.* At a point {lean}`x` of the regular level
+$`f^{-1}(a)`, a tangent vector {lean}`v` of the sublevel $`\{f \le a\}` that the differential of the
+inclusion carries to $`\operatorname{grad}(f)` points outward. -/
 theorem isOutwardPointing_scalarRegularSublevel_of_mfderiv_eq_mgradient
     (hreg : IsRegularValue I 𝓘(ℝ) f a) {x : {x | f x ≤ a}} (hx : f x = a)
     {v : letI := scalarRegularSublevelChartedSpace hf hreg hn; TangentSpace (𝓡∂ (n + 1)) x}
@@ -99,9 +107,10 @@ section Band
 
 variable (ha : IsRegularValue I 𝓘(ℝ) f a) (hb : IsRegularValue I 𝓘(ℝ) f b) (hab : a < b)
 
-/-- **The gradient points out of a regular band at its upper level.** At a point `x` of the upper
-level `f⁻¹(b)` of a band `f⁻¹([a, b])` between regular values, a tangent vector `v` of the band that
-the differential of the inclusion carries to `grad f` points outward. -/
+/-- *The gradient points out of a regular band at its upper level.* At a point {lean}`x` of the
+upper level $`f^{-1}(b)` of a band $`f^{-1}([a, b])` between regular values, a tangent vector
+{lean}`v` of the band that the differential of the inclusion carries to $`\operatorname{grad}(f)`
+points outward. -/
 theorem isOutwardPointing_scalarRegularBand_of_mfderiv_eq_mgradient {x : f ⁻¹' Icc a b}
     (hx : f x = b)
     {v : letI := scalarRegularBandChartedSpace hf hn ha hb hab; TangentSpace (𝓡∂ (n + 1)) x}
@@ -113,9 +122,10 @@ theorem isOutwardPointing_scalarRegularBand_of_mfderiv_eq_mgradient {x : f ⁻¹
   rw [isOutwardPointing_scalarRegularBand_iff_mfderiv_of_eq_right hf hn ha hb hab hx v, hv]
   exact (hb.isRegularPoint hx).mvfderiv_apply_mgradient_pos
 
-/-- **The negative gradient points out of a regular band at its lower level.** At a point `x` of
-the lower level `f⁻¹(a)` of a band `f⁻¹([a, b])` between regular values, a tangent vector `v` of the
-band that the differential of the inclusion carries to `-grad f` points outward. -/
+/-- *The negative gradient points out of a regular band at its lower level.* At a point {lean}`x` of
+the lower level $`f^{-1}(a)` of a band $`f^{-1}([a, b])` between regular values, a tangent vector
+{lean}`v` of the band that the differential of the inclusion carries to $`-\operatorname{grad}(f)`
+points outward. -/
 theorem isOutwardPointing_scalarRegularBand_of_mfderiv_eq_neg_mgradient {x : f ⁻¹' Icc a b}
     (hx : f x = a)
     {v : letI := scalarRegularBandChartedSpace hf hn ha hb hab; TangentSpace (𝓡∂ (n + 1)) x}
@@ -138,10 +148,11 @@ variable [IsManifold I ∞ N] [RiemannianBundle (fun y : N ↦ TangentSpace I y)
   [IsContMDiffRiemannianBundle I ∞ E (fun y : N ↦ TangentSpace I y)]
   (hf : ContMDiff I 𝓘(ℝ) ∞ f) (hreg : IsRegularValue I 𝓘(ℝ) f a) (hn : finrank ℝ E = n + 1)
 
-/-- **The outward unit normal of a regular sublevel is the unit gradient.** For the metric
-`TauCeti.scalarRegularSublevelMetric` pulled back to the sublevel `{f ≤ a}` at a regular value `a`
-of a smooth function `f`, the differential of the inclusion carries the outward unit normal at a
-boundary point `q` to `grad f / |grad f|` at `q`. -/
+/-- *The outward unit normal of a regular sublevel is the unit gradient.* For the metric
+{name}`TauCeti.scalarRegularSublevelMetric` pulled back to the sublevel $`\{f \le a\}` at a regular
+value {lean}`a` of a smooth function {lean}`f`, the differential of the inclusion carries the
+outward unit normal at a boundary point {lean}`q` to
+$`\operatorname{grad}(f) / |\operatorname{grad}(f)|` at {lean}`q`. -/
 theorem mfderiv_subtypeVal_outwardUnitNormal_scalarRegularSublevel
     (q : letI := scalarRegularSublevelChartedSpace (hf.of_le ENat.LEInfty.out) hreg hn
       (𝓡∂ (n + 1)).boundary {x | f x ≤ a}) :

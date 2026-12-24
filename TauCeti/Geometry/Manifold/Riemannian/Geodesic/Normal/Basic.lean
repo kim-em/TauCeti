@@ -11,18 +11,21 @@ public import TauCeti.Geometry.Manifold.Riemannian.Geodesic.Exponential
 import Mathlib.Analysis.SpecialFunctions.Sqrt
 import TauCeti.Analysis.Normed.Module.Ball
 import TauCeti.Geometry.Manifold.MFDeriv.NormedSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Normal domains and the Riemannian logarithm
 
-A *normal domain* at a point `p` of a Riemannian manifold is an open star-shaped neighbourhood
-`U` of the origin of `T_p M`, inside the natural domain of the exponential map, on which `exp_p`
-restricts to a diffeomorphism onto its image.  The image `exp_p '' U` is the associated *normal
-neighbourhood* of `p`.
+A _normal domain_ at a point $`p` of a Riemannian manifold is an open star-shaped neighbourhood
+$`U` of the origin of $`T_p M`, inside the natural domain of the exponential map, on which $`\exp_p`
+restricts to a diffeomorphism onto its image.  The image $`\exp_p '' U` is the associated *normal
+neighbourhood* of $`p`.
 
-Since the differential of `exp_p` at the origin is the identity, the inverse function theorem
+Since the differential of $`\exp_p` at the origin is the identity, the inverse function theorem
 produces a ball of some positive radius that is a normal domain at every point.  On a normal
-neighbourhood the restricted exponential map has an inverse, the Riemannian logarithm `log_p`,
+neighbourhood the restricted exponential map has an inverse, the Riemannian logarithm $`\log_p`,
 which is again smooth; it is the chart underlying normal coordinates, and it turns a point of the
 normal neighbourhood into the initial velocity of the radial geodesic reaching it.
 
@@ -33,68 +36,73 @@ map may lose injectivity or local invertibility, so no canonical smooth global i
 
 ## Main definitions and results
 
-* `TauCeti.Manifold.IsNormalDomain`: the predicate defining normal domains.
-* `TauCeti.Manifold.riemannianLog`: the Riemannian logarithm relative to a normal domain.
-* `TauCeti.Manifold.IsNormalDomain.toPartialDiffeomorph`: the exponential map and logarithm as a
-  partial diffeomorphism between a normal domain and its normal neighbourhood.
-* `TauCeti.Manifold.IsNormalDomain.exists_partialDiffeomorph_riemannianExp_comp`: the
+* {forward}`TauCeti.Manifold.IsNormalDomain`: the predicate defining normal domains.
+* {forward}`TauCeti.Manifold.riemannianLog`: the Riemannian logarithm relative to a normal domain.
+* {forward}`TauCeti.Manifold.IsNormalDomain.toPartialDiffeomorph`: the exponential map and logarithm
+  as a partial diffeomorphism between a normal domain and its normal neighbourhood.
+* {forward}`TauCeti.Manifold.IsNormalDomain.exists_partialDiffeomorph_riemannianExp_comp`: the
   exponential map precomposed with a linear isomorphism carrying an open set into a normal domain
   is a partial diffeomorphism with that open set as source.
-* `TauCeti.Manifold.IsNormalDomain.image_of_isLocalDiffeomorph`: transport of a normal domain along
-  a local diffeomorphism and a tangent linear equivalence intertwining `exp`.
-* `TauCeti.Manifold.exists_isNormalDomain_ball`: balls of small enough radius are normal domains.
-* `TauCeti.Manifold.exists_pos_maximalGeodesic_eq_iff_of_not_sameRay`: radial geodesics in
+* {forward}`TauCeti.Manifold.IsNormalDomain.image_of_isLocalDiffeomorph`: transport of a normal
+  domain along a local diffeomorphism and a tangent linear equivalence intertwining $`\exp`.
+* {forward}`TauCeti.Manifold.exists_isNormalDomain_ball`: balls of small enough radius are normal
+  domains.
+* {forward}`TauCeti.Manifold.exists_pos_maximalGeodesic_eq_iff_of_not_sameRay`: radial geodesics in
   directions on no common ray meet for small nonnegative parameters only at zero parameters.
-* `TauCeti.Manifold.IsNormalDomain.ball`: a tangent ball contained in a normal domain is
+* {forward}`TauCeti.Manifold.IsNormalDomain.ball`: a tangent ball contained in a normal domain is
   itself a normal domain.
-* `TauCeti.Manifold.isCompact_riemannianExp_image_closedBall`: a closed tangent ball in the
+* {forward}`TauCeti.Manifold.isCompact_riemannianExp_image_closedBall`: a closed tangent ball in the
   exponential domain has compact exponential image.
-* `TauCeti.Manifold.isCompact_riemannianExp_image_sphere`: a tangent sphere in the exponential
-  domain has compact exponential image.
-* `TauCeti.Manifold.exists_isNormalDomain_ball_with_isCompact_riemannianExp_image_closedBall`:
+* {forward}`TauCeti.Manifold.isCompact_riemannianExp_image_sphere`: a tangent sphere in the
+  exponential domain has compact exponential image.
+* {forward}`TauCeti.Manifold.exists_isNormalDomain_ball_with_isCompact_riemannianExp_image_closedBall`:
   a smaller closed tangent ball inside a larger normal ball has compact exponential image.
-* `TauCeti.Manifold.IsNormalDomain.isOpen_image`: a normal neighbourhood is open.
-* `TauCeti.Manifold.IsNormalDomain.riemannianExp_ne`: on a normal domain, `exp_p v ≠ p` for a
-  nonzero vector `v`.
-* `TauCeti.Manifold.IsNormalDomain.riemannianExp_smul_ne`: on a tangent ball inside a normal
-  domain, `exp_p (t v) ≠ p` for a unit vector `v` and `0 < t` less than the radius.
-* `TauCeti.Manifold.IsNormalDomain.injective_mfderiv_riemannianExp`: the differential of the
-  exponential map is injective on a normal domain.
-* `TauCeti.Manifold.IsNormalDomain.contDiffOn_norm_angular_riemannianExp`: the length of the
-  differential of the exponential map along a fixed vector is smooth on a normal domain.
-* `TauCeti.Manifold.IsNormalDomain.opens`: a normal domain as an open subset of `T_p M`, on which
-  the exponential map is smooth with invertible differential
-  (`TauCeti.Manifold.IsNormalDomain.isInvertible_mfderiv_riemannianExp_comp_val`).
-* `TauCeti.Manifold.IsNormalDomain.riemannianLog_riemannianExp` and
-  `TauCeti.Manifold.riemannianExp_riemannianLog`: the two inverse identities.
-* `TauCeti.Manifold.IsNormalDomain.riemannianLog_eq_of_subset`: the logarithm does not depend on
-  the normal domain.
-* `TauCeti.Manifold.IsNormalDomain.riemannianLog_self`: the logarithm vanishes at the base point.
-* `TauCeti.Manifold.IsNormalDomain.riemannianLog_eq_neg_mfderiv_riemannianExp_radial`: the
-  logarithm of `p` at `exp_p v` is the negated arrival velocity `-d(exp_p)_v v`.
-* `TauCeti.Manifold.IsNormalDomain.contMDiffOn_riemannianLog`: the logarithm is smooth on the
-  normal neighbourhood.
-* `TauCeti.Manifold.IsNormalDomain.mfderiv_riemannianLog_comp_mfderiv_riemannianExp` and
-  `TauCeti.Manifold.IsNormalDomain.mfderiv_riemannianExp_comp_mfderiv_riemannianLog`: the
+* {forward}`TauCeti.Manifold.IsNormalDomain.isOpen_image`: a normal neighbourhood is open.
+* {forward}`TauCeti.Manifold.IsNormalDomain.riemannianExp_ne`: on a normal domain, $`\exp_p v \ne p`
+  for a nonzero vector $`v`.
+* {forward}`TauCeti.Manifold.IsNormalDomain.riemannianExp_smul_ne`: on a tangent ball inside a
+  normal domain, $`\exp_p(t(v)) \ne p` for a unit vector $`v` and $`0 < t` less than the radius.
+* {forward}`TauCeti.Manifold.IsNormalDomain.injective_mfderiv_riemannianExp`: the differential of
+  the exponential map is injective on a normal domain.
+* {forward}`TauCeti.Manifold.IsNormalDomain.contDiffOn_norm_angular_riemannianExp`: the length of
+  the differential of the exponential map along a fixed vector is smooth on a normal domain.
+* {forward}`TauCeti.Manifold.IsNormalDomain.opens`: a normal domain as an open subset of $`T_p M`,
+  on which the exponential map is smooth with invertible differential
+  ({forward}`TauCeti.Manifold.IsNormalDomain.isInvertible_mfderiv_riemannianExp_comp_val`).
+* {forward}`TauCeti.Manifold.IsNormalDomain.riemannianLog_riemannianExp` and
+  {forward}`TauCeti.Manifold.riemannianExp_riemannianLog`: the two inverse identities.
+* {forward}`TauCeti.Manifold.IsNormalDomain.riemannianLog_eq_of_subset`: the logarithm does not
+  depend on the normal domain.
+* {forward}`TauCeti.Manifold.IsNormalDomain.riemannianLog_self`: the logarithm vanishes at the base
+  point.
+* {forward}`TauCeti.Manifold.IsNormalDomain.riemannianLog_eq_neg_mfderiv_riemannianExp_radial`: the
+  logarithm of $`p` at $`\exp_p v` is the negated arrival velocity $`-d(\exp_p)_v v`.
+* {forward}`TauCeti.Manifold.IsNormalDomain.contMDiffOn_riemannianLog`: the logarithm is smooth on
+  the normal neighbourhood.
+* {forward}`TauCeti.Manifold.IsNormalDomain.mfderiv_riemannianLog_comp_mfderiv_riemannianExp` and
+  {forward}`TauCeti.Manifold.IsNormalDomain.mfderiv_riemannianExp_comp_mfderiv_riemannianLog`: the
   differentials of the logarithm and the exponential map are mutually inverse.
-* `TauCeti.Manifold.IsNormalDomain.mfderiv_riemannianLog_self_apply` and
-  `TauCeti.Manifold.IsNormalDomain.mvfderiv_riemannianLog_self`: the differential of the logarithm
-  at the base point is the identity.
-* `MDifferentiableAt.hasFDerivAt_riemannianLog_comp_riemannianExp_zero`: the Fréchet derivative at
-  `0` of `u ↦ log_{f p} (f (exp_p u))` is `mfderiv I J f p`.
-* `TauCeti.Manifold.IsNormalDomain.mvfderiv_comp_riemannianLog_self`: composition with the
+* {forward}`TauCeti.Manifold.IsNormalDomain.mfderiv_riemannianLog_self_apply` and
+  {forward}`TauCeti.Manifold.IsNormalDomain.mvfderiv_riemannianLog_self`: the differential of the
+  logarithm at the base point is the identity.
+* {forward}`MDifferentiableAt.hasFDerivAt_riemannianLog_comp_riemannianExp_zero`: the Fréchet
+  derivative at $`0` of $`u \mapsto \log_{f(p)}(f(\exp_p(u)))` is
+  $`\operatorname{mfderiv}(I, J, f, p)`.
+* {forward}`TauCeti.Manifold.IsNormalDomain.mvfderiv_comp_riemannianLog_self`: composition with the
   logarithm preserves the scalar differential at the base point, without a regularity hypothesis.
-* `TauCeti.Manifold.IsNormalDomain.mem_geodesicInterval` and
-  `TauCeti.Manifold.IsNormalDomain.isGeodesicCurveOn_riemannianExp_smul_Icc`: the radial geodesic
-  towards a vector of a normal domain is defined and a geodesic on `[0, 1]`.
-* `TauCeti.Manifold.radialGeodesicHomotopyDomain` and `TauCeti.Manifold.radialGeodesicHomotopy`:
-  the raw radial geodesic contraction `H(s, x) = exp_q (s • log_q x)` on a normal domain, its open
-  natural domain, and its smoothness (`IsNormalDomain.contMDiffOn_radialGeodesicHomotopy`).
+* {forward}`TauCeti.Manifold.IsNormalDomain.mem_geodesicInterval` and
+  {forward}`TauCeti.Manifold.IsNormalDomain.isGeodesicCurveOn_riemannianExp_smul_Icc`: the radial
+  geodesic towards a vector of a normal domain is defined and a geodesic on $`[0, 1]`.
+* {forward}`TauCeti.Manifold.radialGeodesicHomotopyDomain` and
+  {forward}`TauCeti.Manifold.radialGeodesicHomotopy`: the raw radial geodesic contraction
+  $`H(s, x) = \exp_q(s \cdot \log_q x)` on a normal domain, its open natural domain, and its
+  smoothness
+  ({forward (full := TauCeti.Manifold.IsNormalDomain.contMDiffOn_radialGeodesicHomotopy)}`IsNormalDomain.contMDiffOn_radialGeodesicHomotopy`).
 
 ## References
 
-* M. P. do Carmo, *Riemannian Geometry*, Birkhäuser, 1992, Ch. 3, §3.
-* J. M. Lee, *Introduction to Riemannian Manifolds*, Springer, 2018, Ch. 5 and 6.
+* M. P. do Carmo, _Riemannian Geometry_, Birkhäuser, 1992, Ch. 3, §3.
+* J. M. Lee, _Introduction to Riemannian Manifolds_, Springer, 2018, Ch. 5 and 6.
 * https://github.com/frenzymath/lean-eval-submissions
 * https://github.com/frenzymath/PoincareConjecture
 -/
@@ -120,10 +128,10 @@ variable [FiniteDimensional ℝ E]
 /-! ### Normal domains -/
 
 variable (I M) in
-/-- A **normal domain** at `p` is an open star-shaped neighbourhood `U` of the origin of `T_p M`,
-contained in the natural domain of the exponential map, on which `exp_p` restricts to a
-diffeomorphism onto its image.  The image `exp_p '' U` is the associated *normal neighbourhood*
-of `p`. -/
+/-- A *normal domain* at {lean}`p` is an open star-shaped neighbourhood {lean}`U` of the origin of
+$`T_p M`, contained in the natural domain of the exponential map, on which $`\exp_p` restricts to a
+diffeomorphism onto its image. The image $`\exp_p '' U` is the associated _normal neighbourhood_ of
+{lean}`p`. -/
 structure IsNormalDomain (p : M) (U : Set (TangentSpace I p)) : Prop where
   /-- A normal domain is open. -/
   isOpen : IsOpen U
@@ -180,17 +188,17 @@ theorem smul_mem_Icc (h : IsNormalDomain I M p U) (hv : v ∈ U) :
     ∀ t ∈ Icc (0 : ℝ) 1, t • v ∈ U :=
   fun _ ht ↦ h.smul_mem hv ht.1 ht.2
 
-/-- If `r • v` belongs to a normal domain and `r > 0`, then `t • v` belongs to it for every
-`t ∈ Icc 0 r`. -/
+/-- If $`r \cdot v` belongs to a normal domain and $`r > 0`, then $`t \cdot v` belongs to it for
+every {lean}`t ∈ Icc 0 r`. -/
 theorem smul_mem_Icc_of_smul_mem (h : IsNormalDomain I M p U) (hr : 0 < r) (hv : r • v ∈ U) :
     ∀ t ∈ Icc (0 : ℝ) r, t • v ∈ U := by
   intro t ht
   simpa only [smul_smul, div_mul_cancel₀ _ hr.ne'] using
     h.smul_mem hv (div_nonneg ht.1 hr.le) ((div_le_one hr).2 ht.2)
 
-/-- **The radial geodesic of a normal domain is defined up to time one.**  The maximal geodesic
-from `p` with initial velocity a vector `v` of a normal domain exists on `[0, 1]`; by
-`riemannianExp_smul` its value at `t` is the exponential of `t • v`. -/
+/-- *The radial geodesic of a normal domain is defined up to time one.*  The maximal geodesic
+from {lean}`p` with initial velocity a vector {lean}`v` of a normal domain exists on $`[0, 1]`; by
+{name}`riemannianExp_smul` its value at {lean}`t` is the exponential of $`t \cdot v`. -/
 theorem mem_geodesicInterval (h : IsNormalDomain I M p U) (hv : v ∈ U)
     (ht₀ : 0 ≤ t) (ht₁ : t ≤ 1) : t ∈ geodesicInterval I M p v :=
   ordConnected_geodesicInterval.out
@@ -270,7 +278,7 @@ theorem contMDiff_riemannianExp_comp_val (h : IsNormalDomain I M p U) {n : ℕ�
 
 /-- On a normal domain, the differential of the exponential map read on the open subset is the
 differential of the exponential map, after identifying the tangent spaces of the open subset and
-of `T_p M`. -/
+of $`T_p M`. -/
 theorem mfderiv_riemannianExp_comp_val (h : IsNormalDomain I M p U) (v : h.opens) :
     mfderiv 𝓘(ℝ, TangentSpace I p) I
         (riemannianExp I M p ∘ (Subtype.val : h.opens → TangentSpace I p)) v =
@@ -294,7 +302,7 @@ theorem isInvertible_mfderiv_riemannianExp_comp_val (h : IsNormalDomain I M p U)
 
 variable [I.Boundaryless] [T2Space M]
 
-/-- **The radial segment of a normal domain is a geodesic on `[0, 1]`.** -/
+/-- *The radial segment of a normal domain is a geodesic on $`[0, 1]`.* -/
 theorem isGeodesicCurveOn_riemannianExp_smul_Icc (h : IsNormalDomain I M p U) (hv : v ∈ U) :
     IsGeodesicCurveOn I (fun t : ℝ ↦ riemannianExp I M p (t • v)) (Icc 0 1) :=
   Manifold.isGeodesicCurveOn_riemannianExp_smul_Icc zero_lt_one
@@ -304,13 +312,14 @@ theorem isGeodesicCurveOn_riemannianExp_smul_Icc (h : IsNormalDomain I M p U) (h
 theorem self_mem_image (h : IsNormalDomain I M p U) : p ∈ riemannianExp I M p '' U :=
   ⟨0, h.zero_mem, riemannianExp_zero p⟩
 
-/-- On a normal domain, the exponential image of a nonzero vector is not the base point `p`. -/
+/-- On a normal domain, the exponential image of a nonzero vector is not the base point {lean}`p`.
+-/
 theorem riemannianExp_ne (h : IsNormalDomain I M p U) (hv : v ∈ U) (hv0 : v ≠ 0) :
     riemannianExp I M p v ≠ p := by
   simpa only [riemannianExp_zero] using (h.injOn.ne_iff hv h.zero_mem).2 hv0
 
-/-- On a tangent ball inside a normal domain, the exponential image of a nonzero vector `t • v`
-with `‖v‖ = 1` and `0 < t < r` is not the base point `p`. -/
+/-- On a tangent ball inside a normal domain, the exponential image of a nonzero vector $`t \cdot v`
+with $`\|v\| = 1` and $`0 < t < r` is not the base point {lean}`p`. -/
 theorem riemannianExp_smul_ne (h : IsNormalDomain I M p U) (hU : Metric.ball 0 r ⊆ U)
     (hv : ‖v‖ = 1) (ht : 0 < t) (htr : t < r) :
     riemannianExp I M p (t • v) ≠ p :=
@@ -323,7 +332,7 @@ theorem image_mem_nhds (h : IsNormalDomain I M p U) :
   h.isOpen_image.mem_nhds h.self_mem_image
 
 /-- The Riemannian length of the differential of the exponential map, applied to a fixed tangent
-vector `w`, is smooth on any normal domain, where that differential is injective. -/
+vector {lean}`w`, is smooth on any normal domain, where that differential is injective. -/
 theorem contDiffOn_norm_angular_riemannianExp {w : TangentSpace I p}
     (h : IsNormalDomain I M p U) :
     ContDiffOn ℝ ∞ (fun z : TangentSpace I p ↦
@@ -347,8 +356,9 @@ variable [I.Boundaryless] [T2Space M]
 
 /-! ### Existence of normal balls -/
 
-/-- **Normal balls exist.**  There is a positive radius such that the ball of that radius around
-the origin of `T_p M` is a normal domain at `p`; its image is a normal neighbourhood of `p`. -/
+/-- *Normal balls exist.* There is a positive radius such that the ball of that radius around the
+origin of $`T_p M` is a normal domain at {lean}`p`; its image is a normal neighbourhood of
+{lean}`p`. -/
 theorem exists_isNormalDomain_ball (p : M) :
     ∃ r : ℝ, 0 < r ∧ IsNormalDomain I M p (Metric.ball 0 r) := by
   have hd := isLocalDiffeomorphAt_riemannianExp_zero (I := I) p
@@ -367,9 +377,9 @@ theorem exists_isNormalDomain_ball (p : M) :
     fun v hv => (hball hv).2.2, hinj.mono fun v hv => (hball hv).2.1,
     fun v => (hball v.property).1⟩
 
-/-- **Radial geodesics in different directions separate.** If the tangent vectors `v` and
-`w` at `p` do not lie on a common ray, the radial geodesics from `p` with these initial
-velocities meet for small nonnegative parameters exactly when both parameters vanish. -/
+/-- *Radial geodesics in different directions separate.* If the tangent vectors {lean}`v` and
+{lean}`w` at {lean}`p` do not lie on a common ray, the radial geodesics from {lean}`p` with these
+initial velocities meet for small nonnegative parameters exactly when both parameters vanish. -/
 theorem exists_pos_maximalGeodesic_eq_iff_of_not_sameRay {p : M} {v w : TangentSpace I p}
     (hvw : ¬ SameRay ℝ v w) :
     ∃ ε > 0, ∀ a ∈ Ico 0 ε, ∀ b ∈ Ico 0 ε,
@@ -417,9 +427,9 @@ theorem isCompact_riemannianExp_image_sphere
   apply (isCompact_sphere (0 : TangentSpace I p) r).image_of_continuousOn
   exact (continuousOn_riemannianExp (I := I) (M := M) p).mono hr
 
-/-- **Normal balls can be chosen compactly contained in a larger normal ball.** More precisely,
-there are positive radii `r < R` such that the ball of radius `R` is a normal domain and the
-closed ball of radius `r` is contained in it.  The exponential image of that closed ball is
+/-- *Normal balls can be chosen compactly contained in a larger normal ball.* More precisely,
+there are positive radii $`r < R` such that the ball of radius $`R` is a normal domain and the
+closed ball of radius $`r` is contained in it.  The exponential image of that closed ball is
 compact.
 
 The nested tangent balls and compact exponential image are inputs to the escape estimate for
@@ -440,14 +450,16 @@ end
 /-! ### The Riemannian logarithm -/
 
 variable (I M) in
-/-- The **Riemannian logarithm** at `p` relative to a set `U` of tangent vectors, defined as the
-chosen preimage function `invFunOn` for the restriction of `exp_p` to `U`.  When `U` is a normal
-domain, it inverts `exp_p` on the normal neighbourhood `exp_p '' U`; outside that neighbourhood
-it takes a junk value, so every theorem about its value carries a membership hypothesis. -/
+/-- The *Riemannian logarithm* at {lean}`p` relative to a set {lean}`U` of tangent vectors, defined
+as the chosen preimage function {name}`invFunOn` for the restriction of $`\exp_p` to {lean}`U`. When
+{lean}`U` is a normal domain, it inverts $`\exp_p` on the normal neighbourhood $`\exp_p '' U`;
+outside that neighbourhood it takes a junk value, so every theorem about its value carries a
+membership hypothesis. -/
 def riemannianLog (p : M) (U : Set (TangentSpace I p)) : M → TangentSpace I p :=
   invFunOn (riemannianExp I M p) U
 
-/-- The Riemannian logarithm relative to `U` is `invFunOn` for `exp_p` restricted to `U`. -/
+/-- The Riemannian logarithm relative to {lean}`U` is {name}`invFunOn` for $`\exp_p` restricted to
+{lean}`U`. -/
 theorem riemannianLog_def (p : M) (U : Set (TangentSpace I p)) :
     riemannianLog I M p U = invFunOn (riemannianExp I M p) U := by
   rfl
@@ -456,13 +468,13 @@ section
 
 variable {p : M} {U : Set (TangentSpace I p)} {q : M}
 
-/-- The logarithm of a point of `exp_p '' U` lies in `U`. -/
+/-- The logarithm of a point of $`\exp_p '' U` lies in {lean}`U`. -/
 theorem riemannianLog_mem (hq : q ∈ riemannianExp I M p '' U) :
     riemannianLog I M p U q ∈ U := by
   rw [riemannianLog_def]
   exact invFunOn_mem hq
 
-/-- **The exponential map inverts the logarithm** on `exp_p '' U`. -/
+/-- *The exponential map inverts the logarithm* on $`\exp_p '' U`. -/
 @[simp] theorem riemannianExp_riemannianLog (hq : q ∈ riemannianExp I M p '' U) :
     riemannianExp I M p (riemannianLog I M p U q) = q := by
   rw [riemannianLog_def]
@@ -474,21 +486,21 @@ namespace IsNormalDomain
 
 variable {p : M} {U : Set (TangentSpace I p)} {v : TangentSpace I p} {q : M}
 
-/-- **The logarithm inverts the exponential map** on a normal domain. -/
+/-- *The logarithm inverts the exponential map* on a normal domain. -/
 @[simp] theorem riemannianLog_riemannianExp (h : IsNormalDomain I M p U) (hv : v ∈ U) :
     riemannianLog I M p U (riemannianExp I M p v) = v := by
   rw [riemannianLog_def]
   exact h.injOn.leftInvOn_invFunOn hv
 
-/-- The logarithm does not depend on the normal domain: on the normal neighbourhood of a smaller
-set `U ⊆ V`, the logarithms relative to `U` and to the normal domain `V` agree. -/
+/-- The logarithm does not depend on the normal domain: on the normal neighbourhood of a smaller set
+$`U \subseteq V`, the logarithms relative to {lean}`U` and to the normal domain {lean}`V` agree. -/
 theorem riemannianLog_eq_of_subset {V : Set (TangentSpace I p)} (h : IsNormalDomain I M p V)
     (hUV : U ⊆ V) (hq : q ∈ riemannianExp I M p '' U) :
     riemannianLog I M p U q = riemannianLog I M p V q := by
   conv_rhs => rw [← riemannianExp_riemannianLog hq]
   exact (h.riemannianLog_riemannianExp (hUV (riemannianLog_mem hq))).symm
 
-/-- **The Riemannian logarithm is smooth** on the normal neighbourhood it inverts. -/
+/-- *The Riemannian logarithm is smooth* on the normal neighbourhood it inverts. -/
 theorem contMDiffOn_riemannianLog (h : IsNormalDomain I M p U) :
     ContMDiffOn I 𝓘(ℝ, TangentSpace I p) ∞ (riemannianLog I M p U)
       (riemannianExp I M p '' U) := by
@@ -555,8 +567,8 @@ theorem exists_partialDiffeomorph_riemannianExp_comp {F : Type*} [NormedAddCommG
 variable [I.Boundaryless] [T2Space M]
 
 omit [I.Boundaryless] [T2Space M] in
-/-- The differential of the logarithm at `exp_p v` is a left inverse of the differential of the
-exponential map at a vector `v` of the normal domain. -/
+/-- The differential of the logarithm at $`\exp_p v` is a left inverse of the differential of the
+exponential map at a vector {lean}`v` of the normal domain. -/
 theorem mfderiv_riemannianLog_comp_mfderiv_riemannianExp (h : IsNormalDomain I M p U)
     (hv : v ∈ U) :
     mfderiv I 𝓘(ℝ, TangentSpace I p) (riemannianLog I M p U) (riemannianExp I M p v) ∘L
@@ -572,8 +584,8 @@ theorem mfderiv_riemannianLog_comp_mfderiv_riemannianExp (h : IsNormalDomain I M
     ((hasMFDerivAt_id v).congr_of_eventuallyEq_abuse heq)
 
 omit [I.Boundaryless] [T2Space M] in
-/-- The differential of the logarithm at `exp_p v` is a right inverse of the differential of the
-exponential map at a vector `v` of the normal domain. -/
+/-- The differential of the logarithm at $`\exp_p v` is a right inverse of the differential of the
+exponential map at a vector {lean}`v` of the normal domain. -/
 theorem mfderiv_riemannianExp_comp_mfderiv_riemannianLog (h : IsNormalDomain I M p U)
     (hv : v ∈ U) :
     mfderiv 𝓘(ℝ, TangentSpace I p) I (riemannianExp I M p) v ∘L
@@ -610,9 +622,9 @@ theorem isInvertible_mfderiv_riemannianLog (h : IsNormalDomain I M p U)
   have h0 := h.riemannianLog_riemannianExp h.zero_mem
   rwa [riemannianExp_zero] at h0
 
-/-- **The logarithm of the base point along a radial geodesic.** If `v` lies in the domain of
-`exp_p` and `-d(exp_p)_v v` lies in a normal domain `V` at `exp_p v`, then `log_{exp_p v} p` is
-the negated arrival velocity `-d(exp_p)_v v`. -/
+/-- *The logarithm of the base point along a radial geodesic.* If {lean}`v` lies in the domain of
+$`\exp_p` and $`-d(\exp_p)_v v` lies in a normal domain {lean}`V` at $`\exp_p v`, then
+$`\log_{\exp_p v} p` is the negated arrival velocity $`-d(\exp_p)_v v`. -/
 theorem riemannianLog_eq_neg_mfderiv_riemannianExp_radial
     {V : Set (TangentSpace I (riemannianExp I M p v))}
     (hq : IsNormalDomain I M (riemannianExp I M p v) V) (hv : v ∈ expDomain I M p)
@@ -674,8 +686,9 @@ end IsNormalDomain
 section RadialHomotopy
 
 variable (I M) in
-/-- The natural domain of the raw radial geodesic homotopy centered at `q` on a tangent set `U`:
-pairs `(s, x) ∈ ℝ × M` with `x ∈ exp_q '' U` and `s • log_q x ∈ expDomain`. -/
+/-- The natural domain of the raw radial geodesic homotopy centered at {lean}`q` on a tangent set
+{lean}`U`: pairs $`(s, x) \in \mathbb{R} \times M` with $`x \in \exp_q '' U` and
+$`s \cdot \log_q x` in {name}`expDomain`. -/
 def radialGeodesicHomotopyDomain (q : M) (U : Set (TangentSpace I q)) : Set (ℝ × M) :=
   {p : ℝ × M | p.2 ∈ riemannianExp I M q '' U ∧
     p.1 • riemannianLog I M q U p.2 ∈ expDomain I M q}
@@ -688,8 +701,8 @@ theorem mem_radialGeodesicHomotopyDomain_iff {q : M} {U : Set (TangentSpace I q)
   rfl
 
 variable (I M) in
-/-- The raw radial geodesic contraction `H(s, x) = exp_q (s • log_q x)` centered at `q` using a
-tangent set `U`. -/
+/-- The raw radial geodesic contraction $`H(s, x) = \exp_q(s \cdot \log_q x)` centered at {lean}`q`
+using a tangent set {lean}`U`. -/
 def radialGeodesicHomotopy (q : M) (U : Set (TangentSpace I q)) (p : ℝ × M) : M :=
   riemannianExp I M q (p.1 • riemannianLog I M q U p.2)
 
@@ -704,15 +717,16 @@ theorem radialGeodesicHomotopy_one_left {q : M} {U : Set (TangentSpace I q)} {x 
   simp [radialGeodesicHomotopy, riemannianExp_riemannianLog hx]
 
 /-- The raw radial geodesic homotopy does not depend on the normal domain: on the normal
-neighbourhood of a smaller set `V ⊆ U`, the homotopies relative to `V` and `U` agree. -/
+neighbourhood of a smaller set $`V \subseteq U`, the homotopies relative to {lean}`V` and {lean}`U`
+agree. -/
 theorem IsNormalDomain.radialGeodesicHomotopy_eq_of_subset {q x : M}
     {U V : Set (TangentSpace I q)} (hq : IsNormalDomain I M q U) (hVU : V ⊆ U)
     (hx : x ∈ riemannianExp I M q '' V) (s : ℝ) :
     radialGeodesicHomotopy I M q V (s, x) = radialGeodesicHomotopy I M q U (s, x) := by
   rw [radialGeodesicHomotopy_def, radialGeodesicHomotopy_def, hq.riemannianLog_eq_of_subset hVU hx]
 
-/-- The raw radial geodesic homotopy at `(s, x)` does not depend on the normal ball radius once `x`
-lies in both normal balls. -/
+/-- The raw radial geodesic homotopy at $`(s, x)` does not depend on the normal ball radius once
+{lean}`x` lies in both normal balls. -/
 theorem radialGeodesicHomotopy_ball_eq_of_isNormalDomain {q x : M} {r₁ r₂ : ℝ} (s : ℝ)
     (hq₁ : IsNormalDomain I M q (Metric.ball 0 r₁))
     (hq₂ : IsNormalDomain I M q (Metric.ball 0 r₂))
@@ -724,8 +738,8 @@ theorem radialGeodesicHomotopy_ball_eq_of_isNormalDomain {q x : M} {r₁ r₂ : 
   · exact hq₂.radialGeodesicHomotopy_eq_of_subset (Metric.ball_subset_ball hle) hx₁ s
   · exact (hq₁.radialGeodesicHomotopy_eq_of_subset (Metric.ball_subset_ball hle) hx₂ s).symm
 
-/-- For any subset `W ⊆ exp_q '' U` of a normal neighbourhood, the cylinder `[0, 1] ×ˢ W` lies in
-`radialGeodesicHomotopyDomain I M q U`. -/
+/-- For any subset $`W \subseteq \exp_q '' U` of a normal neighbourhood, the cylinder
+{forward_lean}`[0, 1] ×ˢ W` lies in {lean}`radialGeodesicHomotopyDomain I M q U`. -/
 theorem IsNormalDomain.Icc_prod_subset_radialGeodesicHomotopyDomain {q : M}
     {U : Set (TangentSpace I q)} (hq : IsNormalDomain I M q U) {W : Set M}
     (hW : W ⊆ riemannianExp I M q '' U) :
@@ -734,8 +748,8 @@ theorem IsNormalDomain.Icc_prod_subset_radialGeodesicHomotopyDomain {q : M}
   rw [mem_radialGeodesicHomotopyDomain_iff]
   exact ⟨hW hx, hq.subset_expDomain (hq.smul_mem (riemannianLog_mem (hW hx)) hs.1 hs.2)⟩
 
-/-- On a normal domain `U` at `q`, the raw radial geodesic homotopy maps `[0, 1] ×ˢ (exp_q '' U)`
-into `exp_q '' U`. -/
+/-- On a normal domain {lean}`U` at {lean}`q`, the raw radial geodesic homotopy maps
+$`[0, 1] \times (\exp_q '' U)` into $`\exp_q '' U`. -/
 theorem IsNormalDomain.mapsTo_radialGeodesicHomotopy {q : M} {U : Set (TangentSpace I q)}
     (hq : IsNormalDomain I M q U) :
     MapsTo (radialGeodesicHomotopy I M q U) (Icc (0 : ℝ) 1 ×ˢ (riemannianExp I M q '' U))
@@ -756,8 +770,8 @@ theorem IsNormalDomain.radialGeodesicHomotopy_self_right {q : M} {U : Set (Tange
     radialGeodesicHomotopy I M q U (s, q) = q := by
   simp [radialGeodesicHomotopy, hq.riemannianLog_self]
 
-/-- When `U` is a normal domain at `q`, the natural domain of `radialGeodesicHomotopy` is open in
-`ℝ × M`. -/
+/-- When {lean}`U` is a normal domain at {lean}`q`, the natural domain of
+{name}`radialGeodesicHomotopy` is open in $`\mathbb{R} \times M`. -/
 theorem IsNormalDomain.isOpen_radialGeodesicHomotopyDomain {q : M} {U : Set (TangentSpace I q)}
     (hq : IsNormalDomain I M q U) :
     IsOpen (radialGeodesicHomotopyDomain I M q U) := by
@@ -772,8 +786,8 @@ theorem IsNormalDomain.isOpen_radialGeodesicHomotopyDomain {q : M} {U : Set (Tan
     simp [radialGeodesicHomotopyDomain, V]
   rwa [← heq]
 
-/-- On a normal domain `U` at `q`, the raw radial geodesic homotopy is smooth on its open domain
-`radialGeodesicHomotopyDomain I M q U`. -/
+/-- On a normal domain {lean}`U` at {lean}`q`, the raw radial geodesic homotopy is smooth on its
+open domain {lean}`radialGeodesicHomotopyDomain I M q U`. -/
 theorem IsNormalDomain.contMDiffOn_radialGeodesicHomotopy {q : M} {U : Set (TangentSpace I q)}
     (hq : IsNormalDomain I M q U) :
     ContMDiffOn ((𝓘(ℝ, ℝ)).prod I) I ∞ (radialGeodesicHomotopy I M q U)
@@ -809,8 +823,9 @@ variable
   [RiemannianBundle (fun y : N ↦ TangentSpace J y)] [IsManifold J ∞ N]
   [IsContMDiffRiemannianBundle J ∞ F (fun y : N ↦ TangentSpace J y)]
 
-/-- The Fréchet derivative at `0` of the normal-coordinate representative
-`u ↦ log_{f p} (f (exp_p u))` of a map `f : M → N` differentiable at `p` is `df_p`. -/
+/-- The Fréchet derivative at $`0` of the normal-coordinate representative
+$`u \mapsto \log_{f(p)}(f(\exp_p(u)))` of a map $`f : M \to N` differentiable at {lean}`p` is
+$`df_p`. -/
 theorem hasFDerivAt_riemannianLog_comp_riemannianExp_zero {f : M → N} {p : M}
     (hf : MDifferentiableAt I J f p) {V : Set (TangentSpace J (f p))}
     (hN : IsNormalDomain J N (f p) V) :

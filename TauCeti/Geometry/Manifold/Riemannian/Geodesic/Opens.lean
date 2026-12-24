@@ -8,10 +8,12 @@ module
 public import TauCeti.Geometry.Manifold.Riemannian.Geodesic.Basic
 public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.LeviCivita.Opens
 
+set_option doc.verso true
+
 /-!
 # Geodesic equations on open subsets of normed spaces
 
-For a `C¹` Riemannian metric on an open subset of a finite-dimensional real normed space,
+For a $`C^1` Riemannian metric on an open subset of a finite-dimensional real normed space,
 this file expresses the native geodesic equation using the second-kind Christoffel map of a
 coordinate bilinear-form field. It also identifies squared native speed with its coordinate
 expression. The time domain need only have unique derivatives.

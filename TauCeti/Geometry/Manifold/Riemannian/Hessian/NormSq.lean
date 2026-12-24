@@ -11,6 +11,9 @@ import TauCeti.Analysis.InnerProductSpace.SquaredDistance
 import TauCeti.Analysis.Calculus.Gradient
 import TauCeti.Analysis.InnerProductSpace.Calculus
 import TauCeti.Geometry.Manifold.Riemannian.Hessian.ChainRule
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hessians of squared norms
@@ -22,13 +25,15 @@ This identifies the Hessian of squared Riemannian distance at the centre of a no
 requires only a continuously differentiable metric on the source manifold.
 
 On a finite-dimensional real inner product space with its flat metric, the Hessian of the squared
-norm is twice the inner product at every point (`TauCeti.Manifold.hessian_norm_sq_model_space`,
-in `TauCeti.Geometry.Manifold.Riemannian.Laplacian`), and that of the negated squared norm is `-2`
-times it (`TauCeti.Manifold.hessian_neg_norm_sq_model_space`); likewise for the negated squared
-distance to a point (`TauCeti.Manifold.hessian_neg_norm_sub_sq_model_space`). Away from a point
-`c`, the Hessian of the distance `r = ‖· - c‖` is `(g - dr ⊗ dr) / r`
-(`TauCeti.Manifold.hessian_norm_sub_model_space`), read off from `Hess r² = 2 g` and the chain
-rule for `r²`.
+norm is twice the inner product at every point
+({name}`TauCeti.Manifold.hessian_norm_sq_model_space`, in
+{module}`TauCeti.Geometry.Manifold.Riemannian.Laplacian`), and that of the negated squared norm is
+$`-2` times it ({forward}`TauCeti.Manifold.hessian_neg_norm_sq_model_space`); likewise for the
+negated squared distance to a point
+({forward}`TauCeti.Manifold.hessian_neg_norm_sub_sq_model_space`). Away from a point $`c`, the
+Hessian of the distance $`r = \|\cdot - c\|` is $`(g - dr \otimes dr) / r`
+({forward}`TauCeti.Manifold.hessian_norm_sub_model_space`), read off from
+$`\operatorname{Hess}(r^2) = 2 g` and the chain rule for $`r^2`.
 -/
 
 public section
@@ -70,7 +75,8 @@ theorem hessian_norm_sq_comp_of_eq_zero
   exact h
 
 /-- On a finite-dimensional real inner product space with its flat metric, the Hessian of the
-negated squared norm is `-2` times the inner product: `Hess (-‖·‖²) = -2g`. -/
+negated squared norm is $`-2` times the inner product: $`\operatorname{Hess}(-\|\cdot\|^2) = -2g`.
+-/
 @[simp]
 theorem hessian_neg_norm_sq_model_space {F : Type*} [NormedAddCommGroup F]
     [InnerProductSpace ℝ F] [FiniteDimensional ℝ F] (x : F) (v w : TangentSpace 𝓘(ℝ, F) x) :
@@ -81,8 +87,8 @@ theorem hessian_neg_norm_sq_model_space {F : Type*} [NormedAddCommGroup F]
   rw [h, hessian_norm_sq_model_space]
   rfl
 
-/-- In the standard flat metric, the Hessian of the negated squared distance to `c` is `-2` times
-the inner product. -/
+/-- In the standard flat metric, the Hessian of the negated squared distance to {lean}`c` is $`-2`
+times the inner product. -/
 @[simp]
 theorem hessian_neg_norm_sub_sq_model_space {F : Type*} [NormedAddCommGroup F]
     [InnerProductSpace ℝ F] [FiniteDimensional ℝ F] (c x : F) (v w : TangentSpace 𝓘(ℝ, F) x) :
@@ -94,8 +100,8 @@ theorem hessian_neg_norm_sub_sq_model_space {F : Type*} [NormedAddCommGroup F]
   simp only [zero_sub] at h
   rw [h, hessian_norm_sub_sq_model_space]
 
-/-- **The Hessian of the distance to `c`.** Away from `c`, in the flat metric,
-`Hess ‖· - c‖ = (g - dr ⊗ dr) / r` for `r = ‖· - c‖`. -/
+/-- *The Hessian of the distance to {lean}`c`.* Away from {lean}`c`, in the flat metric,
+$`\operatorname{Hess}(\|\cdot - c\|) = (g - dr \otimes dr) / r` for $`r = \|\cdot - c\|`. -/
 theorem hessian_norm_sub_model_space {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F]
     [FiniteDimensional ℝ F] {c y : F} (hy : y ≠ c) (v w : TangentSpace 𝓘(ℝ, F) y) :
     hessian 𝓘(ℝ, F) (fun z : F ↦ ‖z - c‖) y v w =

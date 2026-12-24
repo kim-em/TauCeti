@@ -7,30 +7,35 @@ module
 
 public import TauCeti.Geometry.Manifold.Riemannian.Immersion.Stability.Ambient
 
+set_option doc.verso true
+
 /-!
 # Comparable weights for strict ambient stability
 
 Elementary properties of strict stability tested by compactly supported ambient functions
-(`CovariantDerivative.IsAmbientStrictlyStableWith`). The constant may be decreased. If the weight
-`w'` is at most `b w` along the immersion, for a constant `b > 0`, then strict stability with
-weight `w'` and constant `κ` gives strict stability with weight `w` and constant
-`κ min(1, b⁻²)`: the inverse-square weight term only grows when the weight shrinks. Hence two
-weights with `a w ≤ w' ≤ b w` along the immersion, `a, b > 0`, give the same strictly stable
-hypersurfaces.
+({name}`CovariantDerivative.IsAmbientStrictlyStableWith`). The constant may be decreased. If the
+weight $`w'` is at most $`b w` along the immersion, for a constant $`b > 0`, then strict stability
+with weight $`w'` and constant $`\kappa` gives strict stability with weight $`w` and constant
+$`\kappa \min(1, b^{-2})`: the inverse-square weight term only grows when the weight shrinks.
+Hence two weights with $`a w \le w' \le b w` along the immersion, $`a, b > 0`, give the same
+strictly stable hypersurfaces.
 
 ## Main results
 
-* `TauCeti.min_one_inv_sq_mul_ambientTestWeightedEnergy_le`: the weighted energy for `w` times
-  `min(1, b⁻²)` is at most the weighted energy for `w'` when `w' ≤ b w` along the immersion.
-* `CovariantDerivative.IsAmbientStrictlyStableWith.mono_const`: a smaller positive constant.
-* `CovariantDerivative.IsAmbientStrictlyStableWith.of_le_mul_weight`: change of weight.
-* `CovariantDerivative.isAmbientStrictlyStable_congr_weight`: comparable weights give the same
-  strict stability.
+* {forward}`TauCeti.min_one_inv_sq_mul_ambientTestWeightedEnergy_le`: the weighted energy for
+  $`w` times $`\min(1, b^{-2})` is at most the weighted energy for $`w'` when $`w' \le b w` along
+  the immersion.
+* {forward}`CovariantDerivative.IsAmbientStrictlyStableWith.mono_const`: a smaller positive
+  constant.
+* {forward}`CovariantDerivative.IsAmbientStrictlyStableWith.of_le_mul_weight`: change of weight.
+* {forward}`CovariantDerivative.isAmbientStrictlyStable_congr_weight`: comparable weights give the
+  same strict stability.
 
 ## References
 
-* Leon Simon, *Stable minimal hypersurfaces in ℝ^(N+1+ℓ) with singular set an arbitrary closed
-  K ⊂ {0} × ℝ^ℓ*, Annals of Mathematics 197 (2023), §1, inequality (1.2),
+* Leon Simon, _Stable minimal hypersurfaces in $`\mathbb{R}^{N+1+\ell}` with singular set an
+  arbitrary closed $`K \subset \{0\} \times \mathbb{R}^\ell`_,
+  Annals of Mathematics 197 (2023), §1, inequality (1.2),
   [doi:10.4007/annals.2023.197.3.4](https://doi.org/10.4007/annals.2023.197.3.4).
 -/
 
@@ -47,8 +52,8 @@ variable {E H M G N : Type*}
   [MeasurableSpace M] [TopologicalSpace N]
   [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
 
-/-- The factor `min(1, b⁻²)` lowers a weighted pointwise energy for the weight `w` below the one
-for a weight `w' ≤ b w`. -/
+/-- The factor $`\min(1, b^{-2})` lowers a weighted pointwise energy for the weight {lean}`w` below
+the one for a weight $`w' \le b w`. -/
 private theorem min_one_inv_sq_mul_add_le {b w w' : ℝ≥0} (hb : 0 < b) (hw : w' ≤ b * w)
     (D Z : ℝ≥0∞) :
     ((min 1 (b⁻¹ ^ 2) : ℝ≥0) : ℝ≥0∞) * (D + ((w : ℝ≥0∞)⁻¹) ^ 2 * Z) ≤
@@ -69,8 +74,8 @@ private theorem min_one_inv_sq_mul_add_le {b w w' : ℝ≥0} (hb : 0 < b) (hw : 
           gcongr
           exact_mod_cast hw
 
-/-- If `w' ≤ b w` along the immersion, for a constant `b > 0`, the weighted energy for `w` times
-`min(1, b⁻²)` is at most the weighted energy for `w'`. -/
+/-- If $`w' \le b w` along the immersion, for a constant $`b > 0`, the weighted energy for {lean}`w`
+times $`\min(1, b^{-2})` is at most the weighted energy for {lean}`w'`. -/
 theorem min_one_inv_sq_mul_ambientTestWeightedEnergy_le {f : M → N} (μ : Measure M)
     {w w' : C(N, ℝ≥0)} {b : ℝ≥0} (hb : 0 < b) (hw : ∀ x, w' (f x) ≤ b * w (f x)) (ζ : N → ℝ) :
     ((min 1 (b⁻¹ ^ 2) : ℝ≥0) : ℝ≥0∞) * ambientTestWeightedEnergy I f μ w ζ ≤
@@ -98,7 +103,7 @@ variable {E H M V G N : Type*}
   [CovariantDerivative.ContMDiffCovariantDerivative cov ∞]
   {f : M → N} {μ : Measure M}
 
-/-- Strict stability with a constant `κ` gives strict stability with every smaller positive
+/-- Strict stability with a constant {lean}`κ` gives strict stability with every smaller positive
 constant. -/
 theorem IsAmbientStrictlyStableWith.mono_const {w : C(N, ℝ≥0)} {κ κ' : ℝ≥0}
     (h : IsAmbientStrictlyStableWith (I := I) cov f μ w κ) (hκ' : 0 < κ') (hκ : κ' ≤ κ) :
@@ -107,9 +112,9 @@ theorem IsAmbientStrictlyStableWith.mono_const {w : C(N, ℝ≥0)} {κ κ' : ℝ
   refine ⟨hκ', fun ζ hζ ↦ le_trans ?_ (h.2 ζ hζ)⟩
   exact EReal.coe_ennreal_le_coe_ennreal_iff.2 (by gcongr)
 
-/-- **Change of weight.** If `w' ≤ b w` along the immersion, for a constant `b > 0`, strict
-stability with weight `w'` and constant `κ` gives strict stability with weight `w` and constant
-`κ min(1, b⁻²)`. -/
+/-- *Change of weight.* If $`w' \le b w` along the immersion, for a constant $`b > 0`, strict
+stability with weight {lean}`w'` and constant {lean}`κ` gives strict stability with weight {lean}`w`
+and constant $`\kappa \min(1, b^{-2})`. -/
 theorem IsAmbientStrictlyStableWith.of_le_mul_weight {w w' : C(N, ℝ≥0)} {κ b : ℝ≥0}
     (h : IsAmbientStrictlyStableWith (I := I) cov f μ w' κ) (hb : 0 < b)
     (hw : ∀ x, w' (f x) ≤ b * w (f x)) :
@@ -120,8 +125,8 @@ theorem IsAmbientStrictlyStableWith.of_le_mul_weight {w w' : C(N, ℝ≥0)} {κ 
   rw [ENNReal.coe_mul, mul_assoc]
   exact mul_le_mul_right (min_one_inv_sq_mul_ambientTestWeightedEnergy_le μ hb hw ζ) _
 
-/-- If `w' ≤ b w` along the immersion, for a constant `b > 0`, strict stability with weight `w'`
-gives strict stability with weight `w`. -/
+/-- If $`w' \le b w` along the immersion, for a constant $`b > 0`, strict stability with weight
+{lean}`w'` gives strict stability with weight {lean}`w`. -/
 theorem IsAmbientStrictlyStable.of_le_mul_weight {w w' : C(N, ℝ≥0)} {b : ℝ≥0}
     (h : IsAmbientStrictlyStable (I := I) cov f μ w') (hb : 0 < b)
     (hw : ∀ x, w' (f x) ≤ b * w (f x)) :
@@ -129,8 +134,8 @@ theorem IsAmbientStrictlyStable.of_le_mul_weight {w w' : C(N, ℝ≥0)} {b : ℝ
   obtain ⟨_, hκ⟩ := (isAmbientStrictlyStable_def cov f μ w').1 h
   exact (isAmbientStrictlyStable_def cov f μ w).2 ⟨_, hκ.of_le_mul_weight cov hb hw⟩
 
-/-- **Comparable weights.** If `a w ≤ w' ≤ b w` along the immersion, for constants `a, b > 0`,
-then strict stability with weight `w` and with weight `w'` are equivalent. -/
+/-- *Comparable weights.* If $`a w \le w' \le b w` along the immersion, for constants $`a, b > 0`,
+then strict stability with weight {lean}`w` and with weight {lean}`w'` are equivalent. -/
 theorem isAmbientStrictlyStable_congr_weight {w w' : C(N, ℝ≥0)} {a b : ℝ≥0} (ha : 0 < a)
     (hb : 0 < b) (haw : ∀ x, a * w (f x) ≤ w' (f x)) (hwb : ∀ x, w' (f x) ≤ b * w (f x)) :
     IsAmbientStrictlyStable (I := I) cov f μ w ↔ IsAmbientStrictlyStable (I := I) cov f μ w' := by

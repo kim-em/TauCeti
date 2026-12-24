@@ -9,51 +9,57 @@ public import TauCeti.Geometry.Manifold.Riemannian.ParametricArea.Lipschitz
 public import TauCeti.Geometry.Manifold.Riemannian.ParametricArea.Rescale
 public import TauCeti.Geometry.Manifold.Riemannian.LipschitzFilling
 import TauCeti.Analysis.Normed.Module.Ball.AnnulusGluing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Filling area
 
-Let `γ` be a map from the unit sphere of a finite-dimensional real inner product space `F` to a
-manifold `M` with a Riemannian metric and an extended distance. A *Lipschitz filling* of `γ` is a
-map `F → M` that is Lipschitz on the closed unit ball and restricts to `γ` on the unit sphere. The
-*filling area* of `γ` is the infimum of the parametric areas of its Lipschitz fillings, and `∞`
-when there are none.
+Let $`\gamma` be a map from the unit sphere of a finite-dimensional real inner product space $`F` to
+a manifold $`M` with a Riemannian metric and an extended distance. A _Lipschitz filling_ of
+$`\gamma` is a map $`F \to M` that is Lipschitz on the closed unit ball and restricts to $`\gamma`
+on the unit sphere. The _filling area_ of $`\gamma` is the infimum of the parametric areas of its
+Lipschitz fillings, and $`\infty` when there are none.
 
-When `F` is a plane and the distance on `M` is the Riemannian distance, `γ` is a loop parametrized
-by the unit circle, its Lipschitz fillings are its Lipschitz spanning disks with the given boundary
-parametrization, and `TauCeti.fillingArea I γ` is the filling functional `Fill_g(γ)` of Morgan and
-Tian, §18.3. It is the quantity whose maximum over
-a family of nullhomotopic loops gives the width of the family.
+When $`F` is a plane and the distance on $`M` is the Riemannian distance, $`\gamma` is a loop
+parametrized by the unit circle, its Lipschitz fillings are its Lipschitz spanning disks with the
+given boundary parametrization, and the filling area {forward}`TauCeti.fillingArea` of $`\gamma`
+(for the model with corners $`I`) is the filling functional $`\operatorname{Fill}_g(\gamma)` of
+Morgan and Tian, §18.3. It is the quantity whose maximum over a family of nullhomotopic loops gives
+the width of the family.
 
 ## Main definitions
 
-* `TauCeti.IsLipschitzFilling γ g`: the map `g` is Lipschitz on the closed unit ball and restricts
-  to `γ` on the unit sphere.
-* `TauCeti.fillingArea I γ`: the infimum of the parametric areas of the Lipschitz fillings of `γ`.
+* {forward}`TauCeti.IsLipschitzFilling`, for $`\gamma` and $`g`: the map $`g` is Lipschitz on the
+  closed unit ball and restricts to $`\gamma` on the unit sphere.
+* {forward}`TauCeti.fillingArea`, for $`I` and $`\gamma`: the infimum of the parametric areas of the
+  Lipschitz fillings of $`\gamma`.
 
 ## Main results
 
-* `TauCeti.fillingArea_le`, `TauCeti.le_fillingArea_iff`, `TauCeti.fillingArea_lt_iff`: comparison
-  with every filling, and the existence of fillings of area arbitrarily close to the infimum.
-* `TauCeti.fillingArea_le_mapDirichletEnergyOn`: in a plane, the filling area is at most the
-  Dirichlet energy of every filling.
-* `TauCeti.fillingArea_const`: a constant map has filling area zero.
-* `TauCeti.fillingArea_comp_linearIsometryEquiv`: the filling area is invariant under
-  reparametrization by a linear isometry `G ≃ₗᵢ[ℝ] F`, for example when transferring a
-  filling from `ℂ` to `EuclideanSpace ℝ (Fin 2)`.
-* `TauCeti.fillingArea_le_add_parametricAreaOn`: the annulus inequality: if a Lipschitz annulus
-  joins `γ₀` to `γ₁`, then the filling area of `γ₁` is at most that of `γ₀` plus the area of the
-  annulus.
-* `TauCeti.fillingArea_lt_top_iff`: in a plane, and for a Riemannian distance, the filling area is
-  finite exactly when a Lipschitz filling exists.
-* `ContinuousMap.fillingArea_lt_top_iff_nullhomotopic`: a `C¹` loop has finite filling area
-  exactly when it is nullhomotopic.
-* `Bundle.ContMDiffRiemannianMetric.fillingArea_rescale_const`: in a plane, scaling the metric by
-  a constant `c > 0` scales the filling area by `c`.
+* {forward}`TauCeti.fillingArea_le`, {forward}`TauCeti.le_fillingArea_iff`,
+  {forward}`TauCeti.fillingArea_lt_iff`: comparison with every filling, and the existence of
+  fillings of area arbitrarily close to the infimum.
+* {forward}`TauCeti.fillingArea_le_mapDirichletEnergyOn`: in a plane, the filling area is at most
+  the Dirichlet energy of every filling.
+* {forward}`TauCeti.fillingArea_const`: a constant map has filling area zero.
+* {forward}`TauCeti.fillingArea_comp_linearIsometryEquiv`: the filling area is invariant under
+  reparametrization by a linear isometry equivalence from $`G` onto $`F` over $`\mathbb{R}`, for
+  example when transferring a filling from $`\mathbb{C}` to {lean}`EuclideanSpace ℝ (Fin 2)`.
+* {forward}`TauCeti.fillingArea_le_add_parametricAreaOn`: the annulus inequality: if a Lipschitz
+  annulus joins $`\gamma_0` to $`\gamma_1`, then the filling area of $`\gamma_1` is at most that of
+  $`\gamma_0` plus the area of the annulus.
+* {forward}`TauCeti.fillingArea_lt_top_iff`: in a plane, and for a Riemannian distance, the filling
+  area is finite exactly when a Lipschitz filling exists.
+* {forward}`ContinuousMap.fillingArea_lt_top_iff_nullhomotopic`: a $`C^1` loop has finite filling
+  area exactly when it is nullhomotopic.
+* {forward}`Bundle.ContMDiffRiemannianMetric.fillingArea_rescale_const`: in a plane, scaling the
+  metric by a constant $`c > 0` scales the filling area by $`c`.
 
 ## References
 
-* J. Morgan and G. Tian, *Ricci Flow and the Poincaré Conjecture*, Clay Mathematics
+* J. Morgan and G. Tian, _Ricci Flow and the Poincaré Conjecture_, Clay Mathematics
   Monographs 3 (2007), §18.3.
 -/
 
@@ -72,10 +78,10 @@ variable {E H M F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 section Filling
 
-/-- A *Lipschitz filling* of a map `γ` from the unit sphere of `F` is a map `g : F → M` that is
-Lipschitz on the closed unit ball and agrees with `γ` on the unit sphere. When `F` is a plane and
-the distance on `M` is the Riemannian distance, these are the Lipschitz spanning disks of the loop
-`γ` with its given boundary parametrization. -/
+/-- A _Lipschitz filling_ of a map {lean}`γ` from the unit sphere of {lean}`F` is a map
+$`g : F \to M` that is Lipschitz on the closed unit ball and agrees with {lean}`γ` on the unit
+sphere. When {lean}`F` is a plane and the distance on {lean}`M` is the Riemannian distance, these
+are the Lipschitz spanning disks of the loop {lean}`γ` with its given boundary parametrization. -/
 structure IsLipschitzFilling (γ : sphere (0 : F) 1 → M) (g : F → M) : Prop where
   /-- A filling is Lipschitz on the closed unit ball. -/
   exists_lipschitzOnWith : ∃ K, LipschitzOnWith K g (closedBall 0 1)
@@ -113,10 +119,10 @@ variable [InnerProductSpace ℝ F] [FiniteDimensional ℝ F] [MeasurableSpace F]
   [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
 
 variable (I) in
-/-- The *filling area* of `γ : sphere (0 : F) 1 → M` is the infimum of the parametric areas of
-the Lipschitz fillings of `γ` over the closed unit ball, and `∞` when `γ` has none. For a loop,
-with `F` a plane and the Riemannian distance on `M`, it is the infimum of the areas of Lipschitz
-spanning disks with the given boundary parametrization. -/
+/-- The _filling area_ of {lean}`γ : sphere (0 : F) 1 → M` is the infimum of the parametric areas of
+the Lipschitz fillings of {lean}`γ` over the closed unit ball, and $`\infty` when {lean}`γ` has
+none. For a loop, with {lean}`F` a plane and the Riemannian distance on {lean}`M`, it is the infimum
+of the areas of Lipschitz spanning disks with the given boundary parametrization. -/
 def fillingArea (γ : sphere (0 : F) 1 → M) : ℝ≥0∞ :=
   ⨅ (g : F → M) (_ : IsLipschitzFilling γ g), parametricAreaOn I g (closedBall 0 1)
 
@@ -137,7 +143,8 @@ theorem le_fillingArea_iff {γ : sphere (0 : F) 1 → M} {c : ℝ≥0∞} :
       ∀ g, IsLipschitzFilling γ g → c ≤ parametricAreaOn I g (closedBall 0 1) :=
   le_iInf₂_iff
 
-/-- The filling area is below `c` exactly when some Lipschitz filling has area below `c`. -/
+/-- The filling area is below {lean}`c` exactly when some Lipschitz filling has area below
+{lean}`c`. -/
 theorem fillingArea_lt_iff {γ : sphere (0 : F) 1 → M} {c : ℝ≥0∞} :
     fillingArea I γ < c ↔
       ∃ g, IsLipschitzFilling γ g ∧ parametricAreaOn I g (closedBall 0 1) < c := by
@@ -187,8 +194,9 @@ theorem fillingArea_comp_linearIsometryEquiv {G : Type*}
     _ ≤ _ :=
       fillingArea_comp_linearIsometryEquiv_le (fun y : sphere (0 : G) 1 ↦ γ ⟨A y, by simp⟩) A.symm
 
-/-- A map on the unit ball that is a disk `f` rescaled by `r⁻¹` on the ball of radius `r`, and an
-annulus map `a` where `r ≤ ‖x‖`, has at most the area of `f` plus the area of `a` on the annulus. -/
+/-- A map on the unit ball that is a disk {lean}`f` rescaled by $`r^{-1}` on the ball of radius
+{lean}`r`, and an annulus map {lean}`a` where $`r \le \|x\|`, has at most the area of {lean}`f` plus
+the area of {lean}`a` on the annulus. -/
 private theorem parametricAreaOn_closedBall_le_add_of_eqOn [Nontrivial F] {G f a : F → M} {r : ℝ}
     (hr : 0 < r) (hf : EqOn G (fun x ↦ f (r⁻¹ • x)) (closedBall 0 r))
     (ha : EqOn G a {x | r ≤ ‖x‖}) :
@@ -230,10 +238,10 @@ private theorem parametricAreaOn_closedBall_le_add_of_eqOn [Nontrivial F] {G f a
     _ = parametricAreaOn I f (closedBall 0 1) + parametricAreaOn I a A := by
         rw [hdisk, hann]
 
-/-- **Annulus inequality for filling area.** Let `0 < r ≤ 1`, and let `a` be Lipschitz on the
-closed annulus `r ≤ ‖x‖ ≤ 1`, restricting to `γ₀` on its inner sphere, read through `x ↦ r • x`,
-and to `γ₁` on its outer sphere. Then the filling area of `γ₁` is at most the filling area of `γ₀`
-plus the area of the annulus. -/
+/-- *Annulus inequality for filling area.* Let $`0 < r \le 1`, and let {lean}`a` be Lipschitz on the
+closed annulus $`r \le \|x\| \le 1`, restricting to {lean}`γ₀` on its inner sphere, read through
+$`x \mapsto r \cdot x`, and to {lean}`γ₁` on its outer sphere. Then the filling area of {lean}`γ₁`
+is at most the filling area of {lean}`γ₀` plus the area of the annulus. -/
 theorem fillingArea_le_add_parametricAreaOn {γ₀ γ₁ : sphere (0 : F) 1 → M} {a : F → M} {r : ℝ}
     (hr₀ : 0 < r) (hr₁ : r ≤ 1)
     (ha : ∃ L, LipschitzOnWith L a {x | r ≤ ‖x‖ ∧ ‖x‖ ≤ 1})
@@ -301,7 +309,7 @@ variable {E H M F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDim
   [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F]
   [Fact (finrank ℝ F = 1 + 1)] [MeasurableSpace F] [BorelSpace F]
 
-/-- A `C¹` loop, parametrized by the unit circle of a plane, has finite filling area exactly when
+/-- A $`C^1` loop, parametrized by the unit circle of a plane, has finite filling area exactly when
 it is nullhomotopic. -/
 theorem fillingArea_lt_top_iff_nullhomotopic {γ : C(sphere (0 : F) 1, M)}
     (hγ : ContMDiff (𝓡 1) I 1 γ) : fillingArea I γ < ⊤ ↔ γ.Nullhomotopic := by
@@ -326,8 +334,8 @@ variable {E H M F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [IsManifold I 1 M] [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F]
   [MeasurableSpace F] [BorelSpace F]
 
-/-- In a plane, scaling the metric by a constant `c > 0` scales the filling area by `c`. The
-Lipschitz fillings are taken for the fixed extended distance of `M`. -/
+/-- In a plane, scaling the metric by a constant $`c > 0` scales the filling area by {lean}`c`. The
+Lipschitz fillings are taken for the fixed extended distance of {lean}`M`. -/
 theorem fillingArea_rescale_const {n : ℕ∞ω}
     (g : ContMDiffRiemannianMetric I n E (TangentSpace I : M → Type _)) {c : ℝ} (hc : 0 < c)
     (hF : finrank ℝ F = 2) (γ : sphere (0 : F) 1 → M) :

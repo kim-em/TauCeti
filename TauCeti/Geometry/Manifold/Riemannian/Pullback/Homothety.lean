@@ -9,13 +9,15 @@ public import TauCeti.Geometry.Manifold.Riemannian.VolumeDensity.Conformal
 public import TauCeti.Geometry.Manifold.Riemannian.Pullback.Basic
 public import TauCeti.Geometry.Manifold.MFDeriv.NormedSpace
 
+set_option doc.verso true
+
 /-!
 # Euclidean homotheties of immersions
 
-A nonzero homothety `c • f` of a Euclidean immersion scales the induced metric by `c²`.
-For `c > 0`, its relative volume density with respect to the original induced metric is
-`c ^ Module.finrank ℝ E`. These formulas compute variations of the induced volume density
-along the scaling family `t ↦ (1 + t) • f`.
+A nonzero homothety $`c \cdot f` of a Euclidean immersion scales the induced metric by $`c^2`. For
+$`c > 0`, its relative volume density with respect to the original induced metric is
+$`c^{\operatorname{finrank}_{\mathbb{R}}(E)}`. These formulas compute variations of the induced
+volume density along the scaling family $`t \mapsto (1 + t) \cdot f`.
 -/
 
 public noncomputable section
@@ -51,8 +53,8 @@ theorem pullback_const_smul
     real_inner_smul_left, real_inner_smul_right]
   rw [← mul_assoc, ← pow_two]
 
-/-- For a positive ratio `c`, the relative volume density of the metric induced by `c • f`,
-with respect to the metric induced by `f`, is `c ^ Module.finrank ℝ E`. -/
+/-- For a positive ratio {lean}`c`, the relative volume density of the metric induced by
+$`c \cdot f`, with respect to the metric induced by {lean}`f`, is {lean}`c ^ Module.finrank ℝ E`. -/
 theorem relativeVolumeDensity_pullback_const_smul
     (hf : ContMDiff I 𝓘(ℝ, F) (n + 1) f)
     (hinj : ∀ x, Function.Injective (mfderiv I 𝓘(ℝ, F) f x)) {c : ℝ} (hc : 0 < c) (x : M) :

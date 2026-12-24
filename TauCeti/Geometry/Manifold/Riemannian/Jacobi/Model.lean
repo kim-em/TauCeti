@@ -8,34 +8,39 @@ module
 public import TauCeti.Analysis.SpecialFunctions.Trigonometric.Curvature.Basic
 public import TauCeti.Geometry.Manifold.Riemannian.Jacobi.ConstantCurvature
 import TauCeti.Geometry.Manifold.Riemannian.Jacobi.Tangential
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Explicit model coefficients for normal Jacobi fields
 
-For a normal Jacobi field `J` along a geodesic of constant sectional curvature `κ`, the
-fundamental coefficients are `curvatureCosine λ (t - a)` and `curvatureSine λ (t - a)`, where
-`λ = κ * ‖γ'(a)‖ ^ 2`. These are explicit trigonometric, linear, or hyperbolic functions according
-to the sign of `λ`. This file applies the fundamental-solution theorem from
-`Jacobi.ConstantCurvature` without asking callers to supply scalar ODE solutions.
+For a normal Jacobi field $`J` along a geodesic of constant sectional curvature $`\kappa`, the
+fundamental coefficients are $`\operatorname{curvatureCosine}(\lambda, t - a)` and
+$`\operatorname{curvatureSine}(\lambda, t - a)`, where $`\lambda = \kappa \|\gamma'(a)\|^2`. These
+are explicit trigonometric, linear, or hyperbolic functions according to the sign of $`\lambda`.
+This file applies the fundamental-solution theorem from
+{module}`TauCeti.Geometry.Manifold.Riemannian.Jacobi.ConstantCurvature` without asking callers to
+supply scalar ODE solutions.
 
-The decomposition has parallel coefficient fields with initial values `J(a)` and `DJ(a)`.
+The decomposition has parallel coefficient fields with initial values $`J(a)` and $`DJ(a)`.
 Their inner products are constant, giving the squared norm from arbitrary normal initial data.
 Normality is checked only at the initial parameter. No unit-speed, nonconstant-geodesic,
 completeness, or positive-dimension assumption is needed.
 
 ## Main results
 
-* `TauCeti.Manifold.IsJacobiFieldOn.exists_eq_curvatureCosine_smul_add_curvatureSine_smul`:
+* {forward}`TauCeti.Manifold.IsJacobiFieldOn.exists_eq_curvatureCosine_smul_add_curvatureSine_smul`:
   the explicit parallel-field decomposition.
-* `TauCeti.Manifold.IsJacobiFieldOn.norm_sq_eq_curvatureSine`:
+* {forward}`TauCeti.Manifold.IsJacobiFieldOn.norm_sq_eq_curvatureSine`:
   the length formula from arbitrary normal initial data.
-* `TauCeti.Manifold.IsJacobiFieldOn.norm_eq_abs_curvatureSine_mul_norm`:
+* {forward}`TauCeti.Manifold.IsJacobiFieldOn.norm_eq_abs_curvatureSine_mul_norm`:
   the length formula when the field initially vanishes.
 
 ## References
 
-* J. M. Lee, *Introduction to Riemannian Manifolds*, 2nd ed., Chapter 10.
-* M. P. do Carmo, *Riemannian Geometry*, Chapter 5, Section 2.
+* J. M. Lee, _Introduction to Riemannian Manifolds_, 2nd ed., Chapter 10.
+* M. P. do Carmo, _Riemannian Geometry_, Chapter 5, Section 2.
 -/
 
 public section
@@ -57,7 +62,7 @@ variable
   {γ : ℝ → M} {V : ∀ t, TangentSpace I (γ t)} {s : Set ℝ} {a t κ : ℝ}
 
 /-- A normal Jacobi field in constant curvature is a sum of two parallel fields multiplied by
-the explicit model cosine and sine. The parallel fields have initial values `J(a)` and `DJ(a)`.
+the explicit model cosine and sine. The parallel fields have initial values $`J(a)` and $`DJ(a)`.
 Only the initial data need to be checked for orthogonality to the geodesic velocity. -/
 theorem IsJacobiFieldOn.exists_eq_curvatureCosine_smul_add_curvatureSine_smul
     (h : IsJacobiFieldOn I γ V s) (hs : IsPreconnected s) (ha : a ∈ s)
@@ -113,8 +118,9 @@ theorem IsJacobiFieldOn.norm_sq_eq_curvatureSine
     hS hC hC (fun t ↦ (hS t).const_mul (-c))
     (by simp) (by simp) (by simp) (by simp) ht
 
-/-- A normal Jacobi field vanishing at `a` has length `|sλ(t-a)| |DJ(a)|`, with the model
-coefficient `λ = κ |γ'(a)|²`. The derivative need only be normal at the initial parameter. -/
+/-- A normal Jacobi field vanishing at {lean}`a` has length $`|s_\lambda(t-a)|\,|DJ(a)|`, with the
+model coefficient $`\lambda = \kappa |\gamma'(a)|^2`. The derivative need only be normal at the
+initial parameter. -/
 theorem IsJacobiFieldOn.norm_eq_abs_curvatureSine_mul_norm
     (h : IsJacobiFieldOn I γ V s) (hs : IsPreconnected s) (ha : a ∈ s)
     (hκ : ∀ t ∈ s, (leviCivitaConnection I M).HasSectionalCurvatureAt

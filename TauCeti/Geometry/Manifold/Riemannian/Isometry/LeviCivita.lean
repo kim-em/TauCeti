@@ -7,45 +7,49 @@ module
 
 public import TauCeti.Geometry.Manifold.Riemannian.Isometry.Local
 public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.LeviCivita.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Levi-Civita connection under Riemannian isometries
 
-A local Riemannian isometry `f : M → N`, and in particular a smooth Riemannian isometry, transports
-the Levi-Civita connection of `N` to that of `M`: for a vector field `Y` on `N`, differentiable at
-`f x`, and a tangent vector `v` at `x`,
+A local Riemannian isometry $`f : M \to N`, and in particular a smooth Riemannian isometry,
+transports the Levi-Civita connection of $`N` to that of $`M`: for a vector field $`Y` on $`N`,
+differentiable at $`f(x)`, and a tangent vector $`v` at $`x`,
 
-`df_x (∇ᴹ_v (f^* Y)) = ∇ᴺ_{df_x v} Y`,
+$`df_x(\nabla^M_v(f^* Y)) = \nabla^N_{df_x v} Y`,
 
-where `f^* Y = VectorField.mpullback I J f Y` is the pullback vector field
-`x ↦ (df_x)⁻¹ (Y (f x))`. Equivalently, the connection on `M` obtained by transporting `∇ᴺ`
-along `f` agrees with `∇ᴹ` on differentiable vector fields. Only the differential of `f` at each
-point enters, so `f` need not be injective or surjective: this also covers the inclusion of an
-open submanifold with the restricted metric.
+where $`f^* Y = \operatorname{mpullback}(I, J, f, Y)` is the pullback vector field
+$`x \mapsto (df_x)^{-1}(Y(f(x)))`. Equivalently, the connection on $`M` obtained by transporting
+$`\nabla^N` along $`f` agrees with $`\nabla^M` on differentiable vector fields. Only the
+differential of $`f` at each point enters, so $`f` need not be injective or surjective: this also
+covers the inclusion of an open submanifold with the restricted metric.
 
 This is the connection-level input for transporting geodesics, their maximal intervals, and
 exponential maps along Riemannian isometries.
 
 ## Main results
 
-In the namespace `TauCeti.IsLocalRiemannianIsometry`:
+In the namespace {name}`TauCeti.IsLocalRiemannianIsometry`:
 
-* `koszul_mpullback`: the Koszul expression is natural under local Riemannian isometries.
-* `mfderiv_apply_mpullback_of_isLeviCivitaConnection`: **naturality of Levi-Civita
-  connections** under local Riemannian isometries.
-* `mfderiv_leviCivitaConnection_mpullback`: the same statement for Mathlib's
-  `CovariantDerivative.leviCivitaConnection`.
-* `leviCivitaConnection_mpullback_apply_mpullback`: the vector-field form
-  `∇ᴹ_{f^* Y} (f^* Z) = f^* (∇ᴺ_Y Z)`.
+* {forward (full := TauCeti.IsLocalRiemannianIsometry.koszul_mpullback)}`koszul_mpullback`: the
+  Koszul expression is natural under local Riemannian isometries.
+* {forward (full := TauCeti.IsLocalRiemannianIsometry.mfderiv_apply_mpullback_of_isLeviCivitaConnection)}`mfderiv_apply_mpullback_of_isLeviCivitaConnection`:
+  *naturality of Levi-Civita connections* under local Riemannian isometries.
+* {forward (full := TauCeti.IsLocalRiemannianIsometry.mfderiv_leviCivitaConnection_mpullback)}`mfderiv_leviCivitaConnection_mpullback`:
+  the same statement for Mathlib's {name}`CovariantDerivative.leviCivitaConnection`.
+* {forward (full := TauCeti.IsLocalRiemannianIsometry.leviCivitaConnection_mpullback_apply_mpullback)}`leviCivitaConnection_mpullback_apply_mpullback`:
+  the vector-field form $`\nabla^M_{f^* Y}(f^* Z) = f^*(\nabla^N_Y Z)`.
 
-A Riemannian isometry `Φ` is a local Riemannian isometry
-(`TauCeti.RiemannianIsometry.isLocalRiemannianIsometry`), so these apply to it through
-`Φ.isLocalRiemannianIsometry`.
+A Riemannian isometry $`\Phi` is a local Riemannian isometry
+({name}`TauCeti.RiemannianIsometry.isLocalRiemannianIsometry`), so these apply to it through
+that lemma, applied to $`\Phi` by dot notation.
 
 ## References
 
-* M. P. do Carmo, *Riemannian Geometry*, Birkhäuser, 1992, Ch. 2, Thm. 3.6.
-* J. M. Lee, *Introduction to Riemannian Manifolds*, 2nd ed., GTM 176, 2018, Prop. 5.13.
+* M. P. do Carmo, _Riemannian Geometry_, Birkhäuser, 1992, Ch. 2, Thm. 3.6.
+* J. M. Lee, _Introduction to Riemannian Manifolds_, 2nd ed., GTM 176, 2018, Prop. 5.13.
 -/
 
 public section
@@ -75,8 +79,8 @@ namespace IsLocalRiemannianIsometry
 
 variable {f : M → N}
 
-/-- **Naturality of the Koszul expression.** The Koszul expression of the pullbacks of three
-vector fields along a local Riemannian isometry `f` is the Koszul expression of the fields
+/-- *Naturality of the Koszul expression.* The Koszul expression of the pullbacks of three
+vector fields along a local Riemannian isometry {lean}`f` is the Koszul expression of the fields
 themselves, evaluated at the image point. -/
 theorem koszul_mpullback [CompleteSpace E] (hf : IsLocalRiemannianIsometry I J f)
     {X Y Z : Π y : N, TangentSpace J y} {x : M} (hX : MDiffAt (T% X) (f x))
@@ -94,10 +98,10 @@ theorem koszul_mpullback [CompleteSpace E] (hf : IsLocalRiemannianIsometry I J f
 variable [FiniteDimensional ℝ E] [FiniteDimensional ℝ F]
   [IsContMDiffRiemannianBundle I 1 E (fun x : M ↦ TangentSpace I x)]
 
-/-- **Naturality of Levi-Civita connections under local Riemannian isometries.** If `∇ᴹ` and `∇ᴺ`
-are Levi-Civita connections of `M` and `N` and `f : M → N` is a local Riemannian isometry, then
-`df_x (∇ᴹ_v (f^* Y)) = ∇ᴺ_{df_x v} Y` for every vector field `Y` on `N` differentiable at
-`f x`. -/
+/-- *Naturality of Levi-Civita connections under local Riemannian isometries.* If $`\nabla^M` and
+$`\nabla^N` are Levi-Civita connections of {lean}`M` and {lean}`N` and $`f : M \to N` is a local
+Riemannian isometry, then $`df_x(\nabla^M_v(f^* Y)) = \nabla^N_{df_x v} Y` for every vector field
+{lean}`Y` on {lean}`N` differentiable at {lean}`f x`. -/
 theorem mfderiv_apply_mpullback_of_isLeviCivitaConnection (hf : IsLocalRiemannianIsometry I J f)
     {covM : CovariantDerivative I E (fun x : M ↦ TangentSpace I x)}
     {covN : CovariantDerivative J F (fun y : N ↦ TangentSpace J y)}
@@ -122,10 +126,9 @@ theorem mfderiv_apply_mpullback_of_isLeviCivitaConnection (hf : IsLocalRiemannia
     rw [← hf.inner_mfderiv x, hf.mfderiv_apply_mpullback]
   linarith
 
-/-- **Naturality of the Levi-Civita connection under local Riemannian isometries**, for Mathlib's
-`CovariantDerivative.leviCivitaConnection`:
-`df_x (∇ᴹ_v (f^* Y)) = ∇ᴺ_{df_x v} Y` for every vector field `Y` on `N` differentiable at
-`f x`. -/
+/-- *Naturality of the Levi-Civita connection under local Riemannian isometries*, for Mathlib's
+{name}`CovariantDerivative.leviCivitaConnection`: $`df_x(\nabla^M_v(f^* Y)) = \nabla^N_{df_x v} Y`
+for every vector field {lean}`Y` on {lean}`N` differentiable at {lean}`f x`. -/
 @[simp]
 theorem mfderiv_leviCivitaConnection_mpullback (hf : IsLocalRiemannianIsometry I J f)
     {Y : Π y : N, TangentSpace J y} {x : M} (hY : MDiffAt (T% Y) (f x)) (v : TangentSpace I x) :
@@ -136,7 +139,8 @@ theorem mfderiv_leviCivitaConnection_mpullback (hf : IsLocalRiemannianIsometry I
     hY v
 
 /-- The covariant derivative of a pulled-back vector field in a pulled-back direction is the
-pullback of the covariant derivative: `∇ᴹ_{f^* Y} (f^* Z) = f^* (∇ᴺ_Y Z)` at `x`. -/
+pullback of the covariant derivative: $`\nabla^M_{f^* Y}(f^* Z) = f^*(\nabla^N_Y Z)` at {lean}`x`.
+-/
 theorem leviCivitaConnection_mpullback_apply_mpullback (hf : IsLocalRiemannianIsometry I J f)
     {Y Z : Π y : N, TangentSpace J y} {x : M} (hZ : MDiffAt (T% Z) (f x)) :
     leviCivitaConnection I M (mpullback I J f Z) x (mpullback I J f Y x) =

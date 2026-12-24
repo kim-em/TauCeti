@@ -8,41 +8,48 @@ module
 public import TauCeti.Geometry.Manifold.Riemannian.Hyperbolic
 public import TauCeti.Geometry.Manifold.Riemannian.Isometry.Restriction
 public import TauCeti.Geometry.Manifold.Riemannian.SMulGroupoid.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The curvature of an `(Isom X, X)`-manifold
+# The curvature of an $`(\operatorname{Isom} X, X)`-manifold
 
-Let `X` be a Riemannian manifold and `M` an `(Isom X, X)`-manifold, carrying the metric of `X`
-read through its charts (`TauCeti.contMDiffChartRiemannianMetric`). Every chart of `M` restricts
-to a local Riemannian isometry from its source, an open submanifold of `M`, to `X`
-(`TauCeti.isLocalRiemannianIsometry_restrict_of_mem_atlas`). Curvature is natural under local
-Riemannian isometries, so each chart carries the Riemann curvature tensor of `M` to that of `X`:
+Let $`X` be a Riemannian manifold and $`M` an $`(\operatorname{Isom} X, X)`-manifold, carrying the
+metric of $`X` read through its charts ({name}`TauCeti.contMDiffChartRiemannianMetric`). Every chart
+of $`M` restricts to a local Riemannian isometry from its source, an open submanifold of $`M`, to
+$`X` ({name}`TauCeti.isLocalRiemannianIsometry_restrict_of_mem_atlas`). Curvature is natural under
+local Riemannian isometries, so each chart carries the Riemann curvature tensor of $`M` to that of
+$`X`:
 
-`de_y (R(u, v) w) = R(de_y u, de_y v) (de_y w)`.
+$`de_y (R(u, v) w) = R(de_y u, de_y v) (de_y w)`.
 
-In particular, if `X` has constant curvature `κ`, then so does `M`. For `X` hyperbolic space, the
-orbit space `X / Γ` of a free, properly discontinuous group `Γ` of isometries is an
-`(Isom X, X)`-manifold (`TauCeti.hasGroupoid_smulGroupoid_quotient_subgroup`), so this is how a
-hyperbolic manifold presented as `X / Γ`, or by any other `(Isom X, X)`-atlas, receives its metric
-of constant curvature `-1`. When `M` is compact and connected this metric is complete, so it is a
-`TauCeti.HyperbolicMetric`, and `M` is hyperbolic in the metric sense used by hyperbolic volume.
+In particular, if $`X` has constant curvature $`\kappa`, then so does $`M`. For $`X` hyperbolic
+space, the orbit space $`X / \Gamma` of a free, properly discontinuous group $`\Gamma` of isometries
+is an $`(\operatorname{Isom} X, X)`-manifold
+({name}`TauCeti.hasGroupoid_smulGroupoid_quotient_subgroup`), so this is how a hyperbolic manifold
+presented as $`X / \Gamma`, or by any other $`(\operatorname{Isom} X, X)`-atlas, receives its metric
+of constant curvature $`-1`. When $`M` is compact and connected this metric is complete, so it is a
+{name}`TauCeti.HyperbolicMetric`, and $`M` is hyperbolic in the metric sense used by hyperbolic
+volume.
 
 ## Main results
 
-* `TauCeti.mfderiv_curvatureTensor_of_mem_atlas`: every chart carries the curvature tensor of the
-  chart metric to that of `X`.
-* `TauCeti.isConstantCurvatureTensor_contMDiffChartRiemannianMetric`: the chart metric has constant
-  curvature `κ` when the metric of `X` does.
-* `TauCeti.chartHyperbolicMetric` and `TauCeti.isHyperbolic_of_hasGroupoid_smulGroupoid`:
-  a compact connected `(Isom X, X)`-manifold over a space of constant curvature `-1` carries a
+* {forward}`TauCeti.mfderiv_curvatureTensor_of_mem_atlas`: every chart carries the curvature tensor
+  of the chart metric to that of $`X`.
+* {forward}`TauCeti.isConstantCurvatureTensor_contMDiffChartRiemannianMetric`: the chart metric has
+  constant curvature $`\kappa` when the metric of $`X` does.
+* {forward}`TauCeti.chartHyperbolicMetric` and
+  {forward}`TauCeti.isHyperbolic_of_hasGroupoid_smulGroupoid`: a compact connected
+  $`(\operatorname{Isom} X, X)`-manifold over a space of constant curvature $`-1` carries a
   hyperbolic metric.
 
 ## References
 
-* W. P. Thurston, *Three-Dimensional Geometry and Topology, Vol. 1*, Princeton University Press,
-  1997, Section 3.4 (the metric a `(G, X)`-manifold inherits from `X`, and hyperbolic manifolds as
-  `(Isom ℍⁿ, ℍⁿ)`-manifolds).
-* J. M. Lee, *Introduction to Riemannian Manifolds*, 2nd ed., Springer GTM 176 (2018),
+* W. P. Thurston, _Three-Dimensional Geometry and Topology, Vol. 1_, Princeton University Press,
+  1997, Section 3.4 (the metric a $`(G, X)`-manifold inherits from $`X`, and hyperbolic manifolds as
+  $`(\operatorname{Isom} \mathbb{H}^n, \mathbb{H}^n)`-manifolds).
+* J. M. Lee, _Introduction to Riemannian Manifolds_, 2nd ed., Springer GTM 176 (2018),
   Proposition 7.6 (naturality of the curvature tensor under local isometries).
 -/
 
@@ -68,9 +75,9 @@ section Curvature
 variable [FiniteDimensional ℝ E] [T2Space X] [T2Space M]
 
 variable (I) in
-/-- **Charts of an `(Isom X, X)`-manifold preserve curvature.** Every chart `e` carries the Riemann
-curvature tensor of the chart metric to that of `X`:
-`de_y (R(u, v) w) = R(de_y u, de_y v) (de_y w)`. -/
+/-- *Charts of an $`(\operatorname{Isom} X, X)`-manifold preserve curvature.* Every chart {lean}`e`
+carries the Riemann curvature tensor of the chart metric to that of {lean}`X`:
+$`de_y (R(u, v) w) = R(de_y u, de_y v) (de_y w)`. -/
 theorem mfderiv_curvatureTensor_of_mem_atlas {e : OpenPartialHomeomorph M X} (he : e ∈ atlas X M)
     {y : M} (hy : y ∈ e.source) :
     letI := ChartedSpace.comp H X M
@@ -111,8 +118,9 @@ theorem mfderiv_curvatureTensor_of_mem_atlas {e : OpenPartialHomeomorph M X} (he
   rw [← hR, ← hcomp, hf.mfderiv_curvatureTensor, hcomp, hcomp, hcomp, τ.apply_symm_apply,
     τ.apply_symm_apply, τ.apply_symm_apply]
 
-/-- **An `(Isom X, X)`-manifold has the constant curvature of `X`.** If the Levi-Civita connection
-of `X` has the constant-curvature tensor `κ`, then so does that of the chart metric of `M`. -/
+/-- *An $`(\operatorname{Isom} X, X)`-manifold has the constant curvature of {lean}`X`.* If the
+Levi-Civita connection of {lean}`X` has the constant-curvature tensor {lean}`κ`, then so does that
+of the chart metric of {lean}`M`. -/
 theorem isConstantCurvatureTensor_contMDiffChartRiemannianMetric {κ : ℝ}
     (hX : ∀ (x : X) (w u v : TangentSpace I x), (leviCivitaConnection I X).curvatureTensor x w u v =
       κ • (inner ℝ u v • w - inner ℝ w v • u)) :
@@ -149,9 +157,9 @@ section Hyperbolic
 
 variable [FiniteDimensional ℝ E] [T2Space X] [CompactSpace M] [T3Space M] [PreconnectedSpace M]
 
-/-- The chart metric of a compact connected `(Isom X, X)`-manifold over a space `X` of constant
-curvature `-1`, as a hyperbolic metric: it has constant curvature `-1`, and it is complete because
-`M` is compact. -/
+/-- The chart metric of a compact connected $`(\operatorname{Isom} X, X)`-manifold over a space
+{lean}`X` of constant curvature $`-1`, as a hyperbolic metric: it has constant curvature $`-1`, and
+it is complete because {lean}`M` is compact. -/
 def chartHyperbolicMetric
     (hX : ∀ (x : X) (w u v : TangentSpace I x), (leviCivitaConnection I X).curvatureTensor x w u v =
       (-1 : ℝ) • (inner ℝ u v • w - inner ℝ w v • u)) :
@@ -162,7 +170,7 @@ def chartHyperbolicMetric
   haveI := isManifold_of_hasGroupoid_smulGroupoid I ∞ (Isom I X) (X := X) M
   HyperbolicMetric.ofCompactSpace (isConstantCurvatureTensor_contMDiffChartRiemannianMetric hX)
 
-/-- The metric of `TauCeti.chartHyperbolicMetric` is the chart metric. -/
+/-- The metric of {name}`TauCeti.chartHyperbolicMetric` is the chart metric. -/
 @[simp]
 theorem chartHyperbolicMetric_metric
     (hX : ∀ (x : X) (w u v : TangentSpace I x), (leviCivitaConnection I X).curvatureTensor x w u v =
@@ -174,9 +182,9 @@ theorem chartHyperbolicMetric_metric
   haveI := isManifold_of_hasGroupoid_smulGroupoid I ∞ (Isom I X) (X := X) M
   HyperbolicMetric.metric_ofCompactSpace _
 
-/-- **Compact hyperbolic `(Isom X, X)`-manifolds are hyperbolic.** A compact connected
-`(Isom X, X)`-manifold over a space `X` of constant curvature `-1` carries a hyperbolic metric for
-its composite charts. -/
+/-- *Compact hyperbolic $`(\operatorname{Isom} X, X)`-manifolds are hyperbolic.* A compact connected
+$`(\operatorname{Isom} X, X)`-manifold over a space {lean}`X` of constant curvature $`-1` carries a
+hyperbolic metric for its composite charts. -/
 theorem isHyperbolic_of_hasGroupoid_smulGroupoid
     (hX : ∀ (x : X) (w u v : TangentSpace I x), (leviCivitaConnection I X).curvatureTensor x w u v =
       (-1 : ℝ) • (inner ℝ u v • w - inner ℝ w v • u)) :

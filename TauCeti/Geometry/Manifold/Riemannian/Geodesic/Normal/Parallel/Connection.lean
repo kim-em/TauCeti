@@ -13,24 +13,32 @@ import TauCeti.Geometry.Manifold.Riemannian.Geodesic.ConstantSpeed
 import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvature.Smoothness
 import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvature.Surface
 
+set_option doc.verso true
+
 /-!
 # Transverse derivatives of radial parallel transport
 
-The variation `exp_p(t • (x + s • w))` gives a radial connection component by
-differentiating in `s` at zero with `t` fixed. For `t • x ∈ U` the component
+The variation $`\exp_p(t \cdot (x + s \cdot w))` gives a radial connection component by
+differentiating in $`s` at zero with $`t` fixed. For $`t \cdot x \in U` the component
 satisfies a scalar curvature equation. Integration gives the difference of
-components on an oriented interval, and for `x ∈ U` the component at unit time
+components on an oriented interval, and for $`x \in U` the component at unit time
 is the integral from zero to one. The endpoint covariant derivative bound
 controls frame-connection terms when differentiating radial curvature components.
 
 ## References
 
-* J. Morgan and G. Tian, *Ricci Flow and the Poincaré Conjecture*, Lemma 5.7.
-* Formalization references in [lean-eval-submissions](https://github.com/frenzymath/lean-eval-submissions):
-  [`covDerivAlong_variation_radial_field`](https://github.com/frenzymath/lean-eval-submissions/blob/4e26ba44d2a12aea8ab6b676307e8ef99c51298e/submissions/poincare_3d_smooth/Submission/PoincareLib/Geometry/Riemannian/Coordinates/Exponential/JetBounds/RadialFrameVariation.lean#L66),
-  [`radial_connection_eq_integral`](https://github.com/frenzymath/lean-eval-submissions/blob/4e26ba44d2a12aea8ab6b676307e8ef99c51298e/submissions/poincare_3d_smooth/Submission/PoincareLib/Geometry/Riemannian/Coordinates/Exponential/JetBounds/RadialConnection.lean#L55), and
-  [`tangentNorm_covariantDerivative_radial_field_le`](https://github.com/frenzymath/lean-eval-submissions/blob/4e26ba44d2a12aea8ab6b676307e8ef99c51298e/submissions/poincare_3d_smooth/Submission/PoincareLib/Geometry/Riemannian/Coordinates/Exponential/JetBounds/RadialConnectionBounds.lean#L55).
+* J. Morgan and G. Tian, _Ricci Flow and the Poincaré Conjecture_, Lemma 5.7.
+* Formalization references in
+  [lean-eval-submissions](https://github.com/frenzymath/lean-eval-submissions):
+  [covDerivAlong\_variation\_radial\_field][RadialFrameVariation-66],
+  [radial\_connection\_eq\_integral][RadialConnection-55],
+  and
+  [tangentNorm\_covariantDerivative\_radial\_field\_le][RadialConnectionBounds-55].
 * [PoincareConjecture](https://github.com/frenzymath/PoincareConjecture).
+
+[RadialFrameVariation-66]: https://github.com/frenzymath/lean-eval-submissions/blob/4e26ba44d2a12aea8ab6b676307e8ef99c51298e/submissions/poincare_3d_smooth/Submission/PoincareLib/Geometry/Riemannian/Coordinates/Exponential/JetBounds/RadialFrameVariation.lean#L66
+[RadialConnection-55]: https://github.com/frenzymath/lean-eval-submissions/blob/4e26ba44d2a12aea8ab6b676307e8ef99c51298e/submissions/poincare_3d_smooth/Submission/PoincareLib/Geometry/Riemannian/Coordinates/Exponential/JetBounds/RadialConnection.lean#L55
+[RadialConnectionBounds-55]: https://github.com/frenzymath/lean-eval-submissions/blob/4e26ba44d2a12aea8ab6b676307e8ef99c51298e/submissions/poincare_3d_smooth/Submission/PoincareLib/Geometry/Riemannian/Coordinates/Exponential/JetBounds/RadialConnectionBounds.lean#L55
 -/
 
 public noncomputable section
@@ -53,8 +61,8 @@ variable (h : IsNormalDomain I M p U) (b : OrthonormalBasis ι ℝ (TangentSpace
   {x : TangentSpace I p} (w a c : TangentSpace I p)
 
 /-- The connection component of the radial parallel frame for
-`(t, s) ↦ exp_p(t • (x + s • w))`, taking the covariant derivative in `s`
-at zero with `t` fixed. -/
+$`(t, s) \mapsto \exp_p(t \cdot (x + s \cdot w))`, taking the covariant derivative in $`s`
+at zero with {lean}`t` fixed. -/
 def radialConnectionComponent (x w a c : TangentSpace I p) (t : ℝ) : ℝ :=
   let f := fun q s : ℝ ↦ riemannianExp I M p (q • (x + s • w))
   let W := fun q s : ℝ ↦ h.radialParallelEndpoint b (q • (x + s • w)) a
@@ -79,7 +87,7 @@ theorem radialConnectionComponent_of_notMem {t : ℝ} (ht : t • x ∉ U) :
     h.radialParallelEndpoint_apply_eq_zero_of_notMem b _ hzt, inner_zero_left]
 
 /-- The Levi-Civita curvature component on the radial and transverse velocities of
-`(t, s) ↦ exp_p(t • (x + s • w))` at `s = 0`, and the two transported vectors. -/
+$`(t, s) \mapsto \exp_p(t \cdot (x + s \cdot w))` at $`s = 0`, and the two transported vectors. -/
 def radialVariationCurvatureComponent (x w a c : TangentSpace I p) (t : ℝ) : ℝ :=
   let f := fun q s : ℝ ↦ riemannianExp I M p (q • (x + s • w))
   let z := t • (x + (0 : ℝ) • w)
@@ -106,7 +114,7 @@ theorem radialVariationCurvatureComponent_of_notMem {t : ℝ} (ht : t • x ∉ 
   simp only [h.radialParallelEndpoint_apply_eq_zero_of_notMem b _ hzt, map_zero]
 
 /-- The transverse argument of the curvature tensor is the exponential differential
-applied to the scaled direction `t • w`. -/
+applied to the scaled direction $`t \cdot w`. -/
 theorem radialVariationCurvatureComponent_eq_riemannCurvatureTensor (t : ℝ) :
     h.radialVariationCurvatureComponent b x w a c t =
       (leviCivitaConnection I M).riemannCurvatureTensor (riemannianExp I M p (t • x))
@@ -163,7 +171,7 @@ private theorem contMDiffAt_radialParallelEndpoint_variation {t : ℝ}
     (h.isOpen.mem_nhds hgt)).comp (t, 0)
       hg.contMDiff.contMDiffAt
 
-/-- At times with `t • x ∈ U`, the derivative of the scalar radial connection component
+/-- At times with $`t \cdot x \in U`, the derivative of the scalar radial connection component
 is the curvature pairing between the radial and transverse velocities. -/
 theorem hasDerivAt_radialConnectionComponent {t : ℝ} (ht : t • x ∈ U) :
     HasDerivAt (h.radialConnectionComponent b x w a c)
@@ -209,8 +217,8 @@ theorem hasDerivAt_radialConnectionComponent {t : ℝ} (ht : t • x ∈ U) :
   rw [hcomponent]
   exact hd
 
-/-- At radial time `t`, the connection component pairs the transported test vector with
-the covariant derivative of the endpoint section at `t • x` in direction `t • w`. -/
+/-- At radial time {lean}`t`, the connection component pairs the transported test vector with
+the covariant derivative of the endpoint section at $`t \cdot x` in direction $`t \cdot w`. -/
 theorem radialConnectionComponent_eq_inner_alongMap (t : ℝ) :
     h.radialConnectionComponent b x w a c t =
       ⟪h.radialParallelEndpoint b (t • x) c,
@@ -273,7 +281,7 @@ theorem radialConnectionComponent_one_eq_inner_alongMap :
     (congrArg L (zero_smul ℝ w)).trans L.map_zero
   rw [hL, inner_zero_right]
 
-/-- The variation curvature component is smooth wherever the scaled vector `t • x`
+/-- The variation curvature component is smooth wherever the scaled vector $`t \cdot x`
 lies in the normal domain. -/
 theorem contDiffOn_radialVariationCurvatureComponent :
     ContDiffOn ℝ ∞ (h.radialVariationCurvatureComponent b x w a c) {t | t • x ∈ U} := by
@@ -321,8 +329,8 @@ theorem radialConnectionComponent_sub_eq_integral {l r : ℝ}
   exact (intervalIntegral.integral_eq_sub_of_hasDerivAt
     (fun t ht ↦ h.hasDerivAt_radialConnectionComponent b w a c (hseg t ht)) hint).symm
 
-/-- For `x ∈ U`, the transverse connection component at unit time is the curvature
-integral over `[0, 1]`. -/
+/-- For $`x \in U`, the transverse connection component at unit time is the curvature
+integral over $`[0, 1]`. -/
 theorem radialConnectionComponent_one_eq_integral (hx : x ∈ U) :
     h.radialConnectionComponent b x w a c 1 =
       ∫ t in (0 : ℝ)..1, h.radialVariationCurvatureComponent b x w a c t := by
@@ -572,8 +580,8 @@ theorem abs_radialConnectionComponent_one_le_of_riemannCurvatureNorm_mul_le {B :
       rw [intervalIntegral.integral_mul_const, integral_id]
       ring
 
-/-- The joint curvature bound controls the norm of the covariant derivative at `x ∈ U`
-in direction `w`. -/
+/-- The joint curvature bound controls the norm of the covariant derivative at $`x \in U`
+in direction {lean}`w`. -/
 theorem norm_alongMap_radialParallelEndpoint_le_of_riemannCurvatureNorm_mul_le (hx : x ∈ U) {B : ℝ}
     (hB : ∀ t ∈ Icc (0 : ℝ) 1,
       (leviCivitaConnection I M).riemannCurvatureNorm (riemannianExp I M p (t • x)) *

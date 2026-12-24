@@ -15,20 +15,22 @@ import Mathlib.Analysis.SpecialFunctions.Complex.Circle
 import TauCeti.Analysis.Normed.Module.Ball.Radial.Cone
 import TauCeti.Geometry.Manifold.Riemannian.Geodesic.Normal.Distortion
 
+set_option doc.verso true
+
 /-!
 # Parametric area of Riemannian exponential cones over loops
 
 The logarithm sends a loop in a normal neighborhood into a tangent ball. Its radial extension,
 followed by the exponential, is a disk with the prescribed boundary values.
 
-The cone area is bounded by `A² B R` times the loop length for differential bounds `A` and
-`B` and normal radius `R`. The local estimate supplies uniform filling neighborhoods.
+The cone area is bounded by $`A^2 B R` times the loop length for differential bounds $`A` and
+$`B` and normal radius $`R`. The local estimate supplies uniform filling neighborhoods.
 On compact manifolds it gives a uniform short-loop length threshold for attaining any positive
 filling-area budget. These bounds supply small-loop width estimates.
 
 ## References
 
-* J. Morgan and G. Tian, *Ricci Flow and the Poincaré Conjecture*, Corollary 18.28.
+* J. Morgan and G. Tian, _Ricci Flow and the Poincaré Conjecture_, Corollary 18.28.
 * [LeanEval submissions](https://github.com/frenzymath/lean-eval-submissions)
 * [Poincaré conjecture formalization](https://github.com/frenzymath/PoincareConjecture)
 -/
@@ -52,10 +54,10 @@ variable [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [IsContMDiffRiemannianBundle I ∞ E (fun x : M ↦ TangentSpace I x)]
 
 variable (I) in
-/-- The map on all of `ℂ` sending `t • z`, for `t ≥ 0` and `z` in the unit circle,
-to `exp_p (t • log_U (γ z))`. On `exp_p '' U`, `log_U` is the preimage in `U`
-chosen by `Set.invFunOn`. When `U` is a normal domain, this gives a two-sided
-inverse between `U` and `exp_p '' U`. -/
+/-- The map on all of $`\mathbb{C}` sending $`t \cdot z`, for $`t \ge 0` and $`z` in the unit
+circle, to $`\exp_p(t \cdot \log_U(\gamma(z)))`. On $`\exp_p '' U`, $`\log_U` is the preimage in
+{lean}`U` chosen by {lean}`Set.invFunOn`. When {lean}`U` is a normal domain, this gives a two-sided
+inverse between {lean}`U` and $`\exp_p '' U`. -/
 def riemannianExpCone (p : M) (U : Set (TangentSpace I p)) (γ : sphere (0 : ℂ) 1 → M) : ℂ → M :=
   riemannianExp I M p ∘ sphereCone (riemannianLog I M p U ∘ γ)
 
@@ -81,7 +83,7 @@ theorem riemannianExpCone_smul_coe (p : M) (U : Set (TangentSpace I p))
   rw [riemannianExpCone_def, Function.comp_apply, sphereCone_smul_coe ht, Function.comp_apply]
 
 /-- The cone restricts to the loop on the unit circle whenever the loop lies in
-`riemannianExp I M p '' U`. -/
+{lean}`riemannianExp I M p '' U`. -/
 theorem riemannianExpCone_coe {p : M} {U : Set (TangentSpace I p)}
     {γ : sphere (0 : ℂ) 1 → M}
     (hγ : ∀ z, γ z ∈ riemannianExp I M p '' U) (z : sphere (0 : ℂ) 1) :
@@ -164,9 +166,9 @@ private theorem norm_curveVelocity_riemannianExpCone_angular_le
 
 attribute [local instance] finrank_real_complex_fact'
 
-/-- A loop in a normal ball of radius `R` has a cone of area at most
-`A² B R` times its length when the exponential and logarithm have differential
-norm bounds `A` and `B`, respectively. -/
+/-- A loop in a normal ball of radius {lean}`R` has a cone of area at most
+$`A^2 B R` times its length when the exponential and logarithm have differential
+norm bounds {lean}`A` and {lean}`B`, respectively. -/
 theorem parametricAreaOn_riemannianExpCone_le_mul_pathELength
     {p : M} {R : ℝ} (hR : 0 < R) (hn : IsNormalDomain I M p (ball 0 R))
     {γ : sphere (0 : ℂ) 1 → M} (hγ : ContMDiff (𝓡 1) I 1 γ)

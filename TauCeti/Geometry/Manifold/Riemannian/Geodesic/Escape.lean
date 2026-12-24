@@ -8,6 +8,9 @@ module
 public import TauCeti.Geometry.Manifold.Riemannian.Geodesic.ConstantSpeed
 public import TauCeti.Topology.VectorBundle.Riemannian.Basic
 import TauCeti.Geometry.Manifold.Riemannian.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The escape lemma for geodesics
@@ -29,18 +32,18 @@ is still defined at that time.
 
 ## Main results
 
-* `TauCeti.Manifold.eventually_notMem_nhdsLT_maximalGeodesic`: the escape lemma at a finite right
-  endpoint of the maximal interval.
-* `TauCeti.Manifold.eventually_notMem_nhdsGT_maximalGeodesic`: the escape lemma at a finite left
-  endpoint.
-* `TauCeti.Manifold.mem_geodesicInterval_of_isCompact_of_mapsTo_Ico`: a maximal geodesic that
-  stays in a compact set on `[0, τ)`, as long as it is defined, is defined at time `τ`.
+* {forward}`TauCeti.Manifold.eventually_notMem_nhdsLT_maximalGeodesic`: the escape lemma at a finite
+  right endpoint of the maximal interval.
+* {forward}`TauCeti.Manifold.eventually_notMem_nhdsGT_maximalGeodesic`: the escape lemma at a finite
+  left endpoint.
+* {forward}`TauCeti.Manifold.mem_geodesicInterval_of_isCompact_of_mapsTo_Ico`: a maximal geodesic
+  that stays in a compact set on $`[0, \tau)`, as long as it is defined, is defined at time $`\tau`.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Springer, 2013, Lemma 9.19 (the escape
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Springer, 2013, Lemma 9.19 (the escape
   lemma for integral curves).
-* J. M. Lee, *Introduction to Riemannian Manifolds*, Springer, 2018, Ch. 6 (its use in the
+* J. M. Lee, _Introduction to Riemannian Manifolds_, Springer, 2018, Ch. 6 (its use in the
   Hopf–Rinow theorem).
 -/
 
@@ -78,9 +81,9 @@ private theorem maximalIntegralCurve_geodesicSpray_mem_norm_le {K : Set M} {t : 
     zero_mem_geodesicInterval]
   exact congrArg (fun z : TangentBundle I M ↦ ‖z.snd‖) h.initial_eq
 
-/-- **The escape lemma for geodesics at a finite right endpoint.** If the maximal interval of the
-geodesic with initial data `(p, v)` is bounded above, with least upper bound `b`, the maximal
-geodesic leaves every compact set as `t → b⁻`. -/
+/-- *The escape lemma for geodesics at a finite right endpoint.* If the maximal interval of the
+geodesic with initial data $`(p, v)` is bounded above, with least upper bound {lean}`b`, the maximal
+geodesic leaves every compact set as $`t \to b^-`. -/
 theorem eventually_notMem_nhdsLT_maximalGeodesic {b : ℝ}
     (hb : IsLUB (geodesicInterval I M p v) b) {K : Set M} (hK : IsCompact K) :
     ∀ᶠ t in 𝓝[<] b, maximalGeodesic I M p v t ∉ K := by
@@ -92,9 +95,9 @@ theorem eventually_notMem_nhdsLT_maximalGeodesic {b : ℝ}
     (hK.norm_le_bundle ‖v‖), Ioo_mem_nhdsLT (ha.trans hb0)] with t hnot ht hmem
   exact hnot (maximalIntegralCurve_geodesicSpray_mem_norm_le (hsub ht) hmem)
 
-/-- **The escape lemma for geodesics at a finite left endpoint.** If the maximal interval of the
-geodesic with initial data `(p, v)` is bounded below, with greatest lower bound `a`, the maximal
-geodesic leaves every compact set as `t → a⁺`. -/
+/-- *The escape lemma for geodesics at a finite left endpoint.* If the maximal interval of the
+geodesic with initial data $`(p, v)` is bounded below, with greatest lower bound {lean}`a`, the
+maximal geodesic leaves every compact set as $`t \to a^+`. -/
 theorem eventually_notMem_nhdsGT_maximalGeodesic {a : ℝ}
     (ha : IsGLB (geodesicInterval I M p v) a) {K : Set M} (hK : IsCompact K) :
     ∀ᶠ t in 𝓝[>] a, maximalGeodesic I M p v t ∉ K := by
@@ -106,9 +109,9 @@ theorem eventually_notMem_nhdsGT_maximalGeodesic {a : ℝ}
     (hK.norm_le_bundle ‖v‖), Ioo_mem_nhdsGT (ha0.trans hb)] with t hnot ht hmem
   exact hnot (maximalIntegralCurve_geodesicSpray_mem_norm_le (hsub ht) hmem)
 
-/-- **A maximal geodesic that stays in a compact set is defined at the next time.** Let `τ ≥ 0`. If
-the maximal geodesic with initial data `(p, v)` lies in a compact set `K` at every time of `[0, τ)`
-at which it is defined, then it is defined at time `τ`. -/
+/-- *A maximal geodesic that stays in a compact set is defined at the next time.* Let $`\tau \ge 0`.
+If the maximal geodesic with initial data $`(p, v)` lies in a compact set {lean}`K` at every time of
+$`[0, \tau)` at which it is defined, then it is defined at time {lean}`τ`. -/
 theorem mem_geodesicInterval_of_isCompact_of_mapsTo_Ico {K : Set M} (hK : IsCompact K) {τ : ℝ}
     (hτ : 0 ≤ τ)
     (h : MapsTo (maximalGeodesic I M p v) (Ico 0 τ ∩ geodesicInterval I M p v) K) :

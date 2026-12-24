@@ -8,54 +8,63 @@ module
 public import TauCeti.Geometry.Manifold.Riemannian.Energy
 public import TauCeti.Geometry.Manifold.Riemannian.Geodesic.Trajectory
 public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.AlongCurve.Metric
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Constant speed of geodesics
 
 A geodesic has constant speed on every preconnected parameter set, and hence on each connected
 component of an arbitrary parameter set. We first prove that the inner product of its within-set
-velocity with itself is constant, by differentiating it with the within-set metric-product rule
-and using the geodesic equation. Taking square roots gives the usual
-constant-speed statement. On an open set this velocity agrees with the unrestricted
-`curveVelocity` by `curveVelocityWithin_of_mem_nhds`; the all-time specializations below are stated
-directly with `curveVelocity`.
+velocity with itself is constant, by differentiating it with the within-set metric-product rule and
+using the geodesic equation. Taking square roots gives the usual constant-speed statement. On an
+open set this velocity agrees with the unrestricted
+{name (full := TauCeti.Manifold.curveVelocity)}`curveVelocity` by
+{name (full := TauCeti.Manifold.curveVelocityWithin_of_mem_nhds)}`curveVelocityWithin_of_mem_nhds`;
+the all-time specializations below are stated directly with
+{name (full := TauCeti.Manifold.curveVelocity)}`curveVelocity`.
 
 ## Main results
 
-* `TauCeti.Manifold.IsGeodesicCurveOn.inner_curveVelocityWithin_self_eq`: squared speed is constant
-  on a preconnected parameter set.
-* `TauCeti.Manifold.IsGeodesicCurveOn.norm_curveVelocityWithin_eq`: speed is constant there.
-* `TauCeti.Manifold.IsGeodesicCurveOn.inner_curveVelocityWithin_self_eq_of_mem_connectedComponentIn`
-  and `TauCeti.Manifold.IsGeodesicCurveOn.norm_curveVelocityWithin_eq_of_mem_connectedComponentIn`:
-  on an arbitrary parameter set, squared speed and speed are constant on each connected
-  component.
-* `TauCeti.Manifold.IsGeodesicCurveOn.energy_eq`: the energy of a geodesic segment is
-  `(b - a) ‖curveVelocityWithin I γ s a‖² / 2`, on any parameter set `s` containing the segment.
-* `TauCeti.Manifold.IsGeodesicCurve.inner_curveVelocity_self_eq`: an all-time geodesic has the
-  same squared speed at any two parameters.
-* `TauCeti.Manifold.IsGeodesicCurve.norm_curveVelocity_eq`: an all-time geodesic has the same
-  speed at any two parameters.
-* `TauCeti.Manifold.IsGeodesicCurve.energy_eq`: the energy of an all-time geodesic between `a`
-  and `b` is `(b - a) ‖curveVelocity I γ a‖² / 2`.
-* `TauCeti.Manifold.inner_curveVelocity_maximalGeodesic_self`: on its maximal interval, the
+* {forward}`TauCeti.Manifold.IsGeodesicCurveOn.inner_curveVelocityWithin_self_eq`: squared speed is
+  constant on a preconnected parameter set.
+* {forward}`TauCeti.Manifold.IsGeodesicCurveOn.norm_curveVelocityWithin_eq`: speed is constant
+  there.
+* {forward}`TauCeti.Manifold.IsGeodesicCurveOn.inner_curveVelocityWithin_self_eq_of_mem_connectedComponentIn`
+  and
+  {forward}`TauCeti.Manifold.IsGeodesicCurveOn.norm_curveVelocityWithin_eq_of_mem_connectedComponentIn`:
+  on an arbitrary parameter set, squared speed and speed are constant on each connected component.
+* {forward}`TauCeti.Manifold.IsGeodesicCurveOn.energy_eq`: the energy of a geodesic segment is
+  $`(b - a) \|\operatorname{curveVelocityWithin}(I, \gamma, s, a)\|^2 / 2`, on any parameter set
+  $`s` containing the segment.
+* {forward}`TauCeti.Manifold.IsGeodesicCurve.inner_curveVelocity_self_eq`: an all-time geodesic has
+  the same squared speed at any two parameters.
+* {forward}`TauCeti.Manifold.IsGeodesicCurve.norm_curveVelocity_eq`: an all-time geodesic has the
+  same speed at any two parameters.
+* {forward}`TauCeti.Manifold.IsGeodesicCurve.energy_eq`: the energy of an all-time geodesic between
+  $`a` and $`b` is $`(b - a) \|\operatorname{curveVelocity}(I, \gamma, a)\|^2 / 2`.
+* {forward}`TauCeti.Manifold.inner_curveVelocity_maximalGeodesic_self`: on its maximal interval, the
   squared speed of a maximal geodesic is that of its initial velocity.
-* `TauCeti.Manifold.norm_curveVelocity_maximalGeodesic`: on its maximal interval, its speed
+* {forward}`TauCeti.Manifold.norm_curveVelocity_maximalGeodesic`: on its maximal interval, its speed
   is the norm of the initial velocity.
-* `TauCeti.Manifold.curveVelocity_maximalGeodesic_eq_zero`: on its maximal interval, velocity
-  vanishes exactly when the initial velocity vanishes.
-* `TauCeti.Manifold.curveVelocity_maximalGeodesic_ne_zero`: its velocity vanishes nowhere on
-  its maximal interval when its initial velocity is nonzero.
-* `TauCeti.Manifold.energy_maximalGeodesic`: hence its energy between two parameters of its
-  maximal interval is `(b - a) ‖v‖² / 2`.
+* {forward}`TauCeti.Manifold.curveVelocity_maximalGeodesic_eq_zero`: on its maximal interval,
+  velocity vanishes exactly when the initial velocity vanishes.
+* {forward}`TauCeti.Manifold.curveVelocity_maximalGeodesic_ne_zero`: its velocity vanishes nowhere
+  on its maximal interval when its initial velocity is nonzero.
+* {forward}`TauCeti.Manifold.energy_maximalGeodesic`: hence its energy between two parameters of its
+  maximal interval is $`(b - a) \|v\|^2 / 2`.
 
 ## References
 
-* M. P. do Carmo, *Riemannian Geometry*, Chapter 3, §2.
+* M. P. do Carmo, _Riemannian Geometry_, Chapter 3, §2.
 * The proof follows the organization of
-  `DoCarmoLib/Riemannian/Geodesic/HopfRinow/ConstantSpeed.lean` in the Apache-2.0
+  [DoCarmoLib/Riemannian/Geodesic/HopfRinow/ConstantSpeed.lean][ConstantSpeed] in the Apache-2.0
   [frenzymath/Poincare-Conjecture](https://github.com/frenzymath/Poincare-Conjecture)
   repository, revision 24f32e4d600878bfaac6bc2f2f9324175571c321, using Tau Ceti's
   set-aware geodesic predicate and Mathlib's Riemannian norm.
+
+[ConstantSpeed]: https://github.com/frenzymath/Poincare-Conjecture/blob/24f32e4d600878bfaac6bc2f2f9324175571c321/formalized-sources/DoCarmo/DoCarmoLib/Riemannian/Geodesic/HopfRinow/ConstantSpeed.lean
 -/
 
 public section
@@ -77,8 +86,8 @@ variable
 
 /-- Squared speed is constant along a geodesic. On a preconnected parameter set, the inner product
 of the within-set velocity with itself has the same value at every two parameters. On an open set
-this velocity agrees with the unrestricted `curveVelocity` by
-`curveVelocityWithin_of_mem_nhds`. -/
+this velocity agrees with the unrestricted {name}`curveVelocity` by
+{name}`curveVelocityWithin_of_mem_nhds`. -/
 theorem IsGeodesicCurveOn.inner_curveVelocityWithin_self_eq
     (h : IsGeodesicCurveOn I γ s) (hconn : IsPreconnected s)
     {a b : ℝ} (ha : a ∈ s) (hb : b ∈ s) :
@@ -109,7 +118,7 @@ theorem IsGeodesicCurveOn.inner_curveVelocityWithin_self_eq
 
 /-- A geodesic has constant speed. On a preconnected parameter set, the norm of its within-set
 velocity has the same value at every two parameters. On an open set this velocity agrees with the
-unrestricted `curveVelocity` by `curveVelocityWithin_of_mem_nhds`. -/
+unrestricted {name}`curveVelocity` by {name}`curveVelocityWithin_of_mem_nhds`. -/
 theorem IsGeodesicCurveOn.norm_curveVelocityWithin_eq
     (h : IsGeodesicCurveOn I γ s) (hconn : IsPreconnected s)
     {a b : ℝ} (ha : a ∈ s) (hb : b ∈ s) :
@@ -118,7 +127,7 @@ theorem IsGeodesicCurveOn.norm_curveVelocityWithin_eq
     h.inner_curveVelocityWithin_self_eq hconn ha hb]
 
 /-- Squared speed is constant on each connected component of the parameter set: without
-preconnectedness, two parameters in the same connected component of `s` give the within-set
+preconnectedness, two parameters in the same connected component of {lean}`s` give the within-set
 velocity the same inner product with itself. -/
 theorem IsGeodesicCurveOn.inner_curveVelocityWithin_self_eq_of_mem_connectedComponentIn
     (h : IsGeodesicCurveOn I γ s) {a b : ℝ} (hb : b ∈ connectedComponentIn s a) :
@@ -142,7 +151,7 @@ theorem IsGeodesicCurveOn.inner_curveVelocityWithin_self_eq_of_mem_connectedComp
     right_mem_uIcc
 
 /-- A geodesic has constant speed on each connected component of its parameter set: two
-parameters in the same connected component of `s` give within-set velocities of the same
+parameters in the same connected component of {lean}`s` give within-set velocities of the same
 norm. -/
 theorem IsGeodesicCurveOn.norm_curveVelocityWithin_eq_of_mem_connectedComponentIn
     (h : IsGeodesicCurveOn I γ s) {a b : ℝ} (hb : b ∈ connectedComponentIn s a) :
@@ -167,10 +176,11 @@ theorem IsGeodesicCurveOn.curveVelocityWithin_ne_zero
   h.curveVelocityWithin_ne_zero_of_mem_connectedComponentIn
     (hconn.subset_connectedComponentIn ha Subset.rfl hb) hv
 
-/-- **The energy of a geodesic segment.** A geodesic has constant speed, so its energy between
-`a` and `b` is `(b - a) ‖curveVelocityWithin I γ s a‖² / 2` whenever the parameter set `s`
-contains the interval between them. The speed is that of the within-set velocity, so `s` need not
-be open: this applies to geodesic segments on closed intervals. -/
+/-- *The energy of a geodesic segment.* A geodesic has constant speed, so its energy between
+{lean}`a` and {lean}`b` is $`(b - a) \|\operatorname{curveVelocityWithin}(I, \gamma, s, a)\|^2 / 2`
+whenever the parameter set {lean}`s` contains the interval between them. The speed is that of the
+within-set velocity, so {lean}`s` need not be open: this applies to geodesic segments on closed
+intervals. -/
 theorem IsGeodesicCurveOn.energy_eq (h : IsGeodesicCurveOn I γ s) {a b : ℝ}
     (hsub : uIcc a b ⊆ s) :
     energy I γ a b = (b - a) * ‖curveVelocityWithin I γ s a‖ ^ 2 / 2 := by
@@ -182,7 +192,7 @@ theorem IsGeodesicCurveOn.energy_eq (h : IsGeodesicCurveOn I γ s) {a b : ℝ}
     intervalIntegral.integral_const, smul_eq_mul, mul_div_assoc]
 
 /-- An all-time geodesic has the same squared speed, expressed using the unrestricted
-`curveVelocity`, at every two parameters. -/
+{name}`curveVelocity`, at every two parameters. -/
 theorem IsGeodesicCurve.inner_curveVelocity_self_eq
     (h : IsGeodesicCurve I γ) (a b : ℝ) :
     inner ℝ (curveVelocity I γ a) (curveVelocity I γ a) =
@@ -192,8 +202,8 @@ theorem IsGeodesicCurve.inner_curveVelocity_self_eq
       ((isGeodesicCurveOn_univ (I := I) (γ := γ)).mpr h) isPreconnected_univ
       (Set.mem_univ a) (Set.mem_univ b)
 
-/-- An all-time geodesic has the same speed, expressed using the unrestricted `curveVelocity`, at
-every two parameters. -/
+/-- An all-time geodesic has the same speed, expressed using the unrestricted {name}`curveVelocity`,
+at every two parameters. -/
 theorem IsGeodesicCurve.norm_curveVelocity_eq
     (h : IsGeodesicCurve I γ) (a b : ℝ) :
     ‖curveVelocity I γ a‖ = ‖curveVelocity I γ b‖ := by
@@ -210,8 +220,8 @@ theorem IsGeodesicCurve.curveVelocity_ne_zero (h : IsGeodesicCurve I γ) {a b : 
     ((isGeodesicCurveOn_univ (I := I) (γ := γ)).mpr h).curveVelocityWithin_ne_zero
       isPreconnected_univ (mem_univ a) (mem_univ b) (by simpa using ha)
 
-/-- The energy of an all-time geodesic between `a` and `b` is `(b - a) ‖γ'(a)‖² / 2`, expressed
-using the unrestricted `curveVelocity`. -/
+/-- The energy of an all-time geodesic between {lean}`a` and {lean}`b` is
+$`(b - a) \|\gamma'(a)\|^2 / 2`, expressed using the unrestricted {name}`curveVelocity`. -/
 theorem IsGeodesicCurve.energy_eq (h : IsGeodesicCurve I γ) (a b : ℝ) :
     energy I γ a b = (b - a) * ‖curveVelocity I γ a‖ ^ 2 / 2 := by
   simpa only [curveVelocityWithin_univ] using

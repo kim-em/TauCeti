@@ -13,26 +13,31 @@ public import TauCeti.Geometry.Manifold.Riemannian.Distance
 public import TauCeti.Geometry.Manifold.Riemannian.Harnack.Trace
 public import TauCeti.Geometry.Manifold.Riemannian.WithMetric.Basic
 public import TauCeti.Geometry.Manifold.VectorBundle.Riemannian.Family
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Intrinsic distance in trace Harnack comparisons
 
 A complete first time slice supplies a curve whose evolving kinetic integral is bounded by
-`C * d_{g(a)}(p,q)^2 / (b - a)`, where `g(t) ≤ C * g(a)` as quadratic forms.
+$`C \cdot d_{g(a)}(p,q)^2 / (b - a)`, where $`g(t) \le C \cdot g(a)` as quadratic forms.
 The trace Harnack inequalities use this bound for their intrinsic-distance cost. Under
 the diagonal Ricci flow equation, trace Harnack gives nonnegative Ricci curvature and
-allows `C = 1`.
+allows $`C = 1`.
 
 ## Main results
 
-* `scalarCurvature_mul_sub_exp_le_of_trace_harnack_distance`: finite-origin comparison.
-* `scalarCurvature_mul_exp_le_of_ancient_trace_harnack_distance`: ancient comparison.
-* `scalarCurvature_le_mul_exp_of_ancient_trace_harnack_ricci_flow`: the Ricci flow estimate
-  with comparison factor one.
+* {forward (full := TauCeti.Manifold.scalarCurvature_mul_sub_exp_le_of_trace_harnack_distance)}`scalarCurvature_mul_sub_exp_le_of_trace_harnack_distance`:
+  finite-origin comparison.
+* {forward (full := TauCeti.Manifold.scalarCurvature_mul_exp_le_of_ancient_trace_harnack_distance)}`scalarCurvature_mul_exp_le_of_ancient_trace_harnack_distance`:
+  ancient comparison.
+* {forward (full := TauCeti.Manifold.scalarCurvature_le_mul_exp_of_ancient_trace_harnack_ricci_flow)}`scalarCurvature_le_mul_exp_of_ancient_trace_harnack_ricci_flow`:
+  the Ricci flow estimate with comparison factor one.
 
 ## References
 
-* B. Kleiner and J. Lott, *Notes on Perelman's papers*, Theorem 41.2 and Appendix F.
+* B. Kleiner and J. Lott, _Notes on Perelman's papers_, Theorem 41.2 and Appendix F.
 * https://github.com/frenzymath/lean-eval-submissions
 * https://github.com/frenzymath/PoincareConjecture
 -/
@@ -80,9 +85,9 @@ private theorem exists_slice_curve_inner_eq_distance_sq
   simp only [γ, Function.comp_apply] at hvel ⊢
   rw [hvel, ← inner_def (x := θ t), real_inner_self_eq_norm_sq, hspeed, div_pow, ← hdist]
 
-/-- There is a `C²` curve from `p` at time `a` to `q` at time `b` with continuous evolving
-kinetic energy on `[a, b]`. Its kinetic integral is at most `C` times the squared `g a` distance
-divided by `b - a`. -/
+/-- There is a $`C^2` curve from {lean}`p` at time {lean}`a` to {lean}`q` at time {lean}`b` with
+continuous evolving kinetic energy on $`[a, b]`. Its kinetic integral is at most {lean}`C` times the
+squared {lean}`g a` distance divided by $`b - a`. -/
 theorem exists_curve_kinetic_integral_le_of_inner_le
     {a b C : ℝ} (hab : a < b) (p q : M)
     (hcomplete : letI : MetricSpace (WithMetric (g a)) := .ofRiemannianMetric I _
@@ -115,7 +120,7 @@ theorem exists_curve_kinetic_integral_le_of_inner_le
       field_simp
 
 /-- Finite-origin trace Harnack between points, with its exponent bounded by the intrinsic
-distance of the earlier time slice. When the metrics decrease, take the factor `C = 1`. -/
+distance of the earlier time slice. When the metrics decrease, take the factor $`C = 1`. -/
 theorem scalarCurvature_mul_sub_exp_le_of_trace_harnack_distance
     {T a b C : ℝ} (hTa : T ≤ a) (hab : a < b) (p q : M)
     (hcomplete : letI : MetricSpace (WithMetric (g a)) := .ofRiemannianMetric I _
@@ -191,7 +196,7 @@ theorem scalarCurvature_mul_exp_le_of_ancient_trace_harnack_distance
 
 /-- Frequently valid finite-origin trace Harnack inequalities along the Ricci flow equation
 give the point-to-point ancient comparison with the actual distance of the earlier metric.
-The terminal time `b` is included. -/
+The terminal time {lean}`b` is included. -/
 theorem scalarCurvature_le_mul_exp_of_ancient_trace_harnack_ricci_flow
     {a b : ℝ} (hab : a < b) (p q : M)
     (hcomplete : letI : MetricSpace (WithMetric (g a)) := .ofRiemannianMetric I _

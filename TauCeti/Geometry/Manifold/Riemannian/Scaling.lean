@@ -14,75 +14,85 @@ import TauCeti.Geometry.Manifold.IsManifold.Basic
 import TauCeti.Geometry.Manifold.Riemannian.Basic
 import TauCeti.Geometry.Manifold.Riemannian.Conformal
 import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Metric.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Curvature and the Laplacian under constant rescaling of a metric
 
-Let `g` be a Riemannian metric on `M` and `c` a positive constant, and let `c g` be the rescaled
-metric `Bundle.ContMDiffRiemannianMetric.rescale` by the constant function `c`. The Koszul formula
-is homogeneous of degree one in the metric when `c` is constant, so `g` and `c g` have the same
-Levi-Civita connection, and hence the same `(1,3)` curvature tensor and the same Ricci tensor.
-Scalar curvature is the metric trace of the Ricci tensor, and the trace for `c g` is `c⁻¹` times
-the trace for `g`, so
+Let $`g` be a Riemannian metric on $`M` and $`c` a positive constant, and let $`c g` be the rescaled
+metric {name}`Bundle.ContMDiffRiemannianMetric.rescale` by the constant function $`c`. The Koszul
+formula is homogeneous of degree one in the metric when $`c` is constant, so $`g` and $`c g` have
+the same Levi-Civita connection, and hence the same $`(1,3)` curvature tensor and the same Ricci
+tensor. Scalar curvature is the metric trace of the Ricci tensor, and the trace for $`c g` is
+$`c^{-1}` times the trace for $`g`, so
 
-`Scal(c g) = c⁻¹ Scal(g)`.
+$`\operatorname{Scal}(c g) = c^{-1} \operatorname{Scal}(g)`.
 
-Sectional curvature is the quotient `⟪R(u, v) v, u⟫ / (|u|²|v|² - ⟪u, v⟫²)`, whose numerator
-scales by `c` and whose denominator scales by `c²`, so `K(c g) = c⁻¹ K(g)`. Hence `c g` has
-constant sectional curvature `k` exactly when `g` has constant sectional curvature `c k`; for
-example the round sphere of radius `r` has sectional curvature `1 / r²`.
+Sectional curvature is the quotient
+$`\langle R(u, v) v, u\rangle / (|u|^2 |v|^2 - \langle u, v\rangle^2)`, whose numerator scales by
+$`c` and whose denominator scales by $`c^2`, so $`K(c g) = c^{-1} K(g)`. Hence $`c g` has constant
+sectional curvature $`k` exactly when $`g` has constant sectional curvature $`c k`; for example the
+round sphere of radius $`r` has sectional curvature $`1 / r^2`.
 
 The gradient of a function is the dual of its differential through the metric, so
-`grad_{c g} f = c⁻¹ grad_g f`, the constant case of
-`Bundle.ContMDiffRiemannianMetric.mgradient_rescale` in `Riemannian/Conformal.lean`; since the
-Levi-Civita connections agree, the Laplace–Beltrami operator `Δ = div ∘ grad` scales in the same
-way, `Δ_{c g} = c⁻¹ Δ_g`.
+$`\operatorname{grad}_{c g} f = c^{-1} \operatorname{grad}_g f`, the constant case of
+{name}`Bundle.ContMDiffRiemannianMetric.mgradient_rescale` in
+{module}`TauCeti.Geometry.Manifold.Riemannian.Conformal`; since the Levi-Civita connections agree,
+the Laplace–Beltrami operator $`\Delta = \operatorname{div} \circ \operatorname{grad}` scales in the
+same way, $`\Delta_{c g} = c^{-1} \Delta_g`.
 
-Both metrics are installed in turn as the `RiemannianBundle` instance of the tangent bundle of
-`M`. Connections and curvature tensors do not depend on the metric, so they are compared directly
-on `M`. Mathlib's `CovariantDerivative.leviCivitaConnection` is unconstrained on vector fields which
-are not differentiable at the point, so the two Levi-Civita connections are compared on
-differentiable fields; this determines the curvature tensor.
+Both metrics are installed in turn as the
+{forward_lean (ns := Bundle.ContMDiffRiemannianMetric)}`RiemannianBundle` instance of the tangent
+bundle of $`M`. Connections and curvature tensors do not depend on the metric, so they are compared
+directly on $`M`. Mathlib's {name}`CovariantDerivative.leviCivitaConnection` is unconstrained on
+vector fields which are not differentiable at the point, so the two Levi-Civita connections are
+compared on differentiable fields; this determines the curvature tensor.
 
 ## Main results
 
-* `Bundle.ContMDiffRiemannianMetric.isMetricCompatible_rescale_const_iff`: a connection is
-  compatible with `c g` exactly when it is compatible with `g`.
-* `Bundle.ContMDiffRiemannianMetric.isLeviCivitaConnection_rescale_const_iff`: a connection is
-  Levi-Civita for `c g` exactly when it is Levi-Civita for `g`.
-* `Bundle.ContMDiffRiemannianMetric.leviCivitaConnection_rescale_const_apply`: the Levi-Civita
-  connections of `c g` and `g` agree on differentiable vector fields.
-* `Bundle.ContMDiffRiemannianMetric.curvatureTensor_leviCivitaConnection_rescale_const` and
-  `Bundle.ContMDiffRiemannianMetric.ricciTensor_leviCivitaConnection_rescale_const`: the curvature
-  and Ricci tensors of `c g` and `g` coincide.
-* `Bundle.ContMDiffRiemannianMetric.scalarCurvature_rescale_const`: `Scal(c g) = c⁻¹ Scal(g)`.
-* `Bundle.ContMDiffRiemannianMetric.subsingleton_of_inner_eq_smul_of_nonpos` and
-  `Bundle.ContMDiffRiemannianMetric.finrank_eq_zero_of_inner_eq_smul_of_nonpos`: bundle metrics
-  with `g' = a g` on the fibre over a point `x` for some `a ≤ 0` exist only when that fibre, and
-  the model fibre, are zero.
-* `Bundle.ContMDiffRiemannianMetric.ricciTensor_leviCivitaConnection_eq_of_inner_eq_smul` and
-  `Bundle.ContMDiffRiemannianMetric.scalarCurvature_eq_inv_mul_of_inner_eq_smul`:
-  `Ric(g') = Ric(g)` and `Scal(g') = a⁻¹ Scal(g)` for a metric `g'` known only to satisfy
-  `g' = a g` for a constant `a`, with no sign condition.
-* `scalarCurvature_eq_of_inner_eq_smul_of_ricciTensor_eq_smul_inner` and
-  `ricciTensor_leviCivitaConnection_eq_smul_inner_of_inner_eq_smul`, in the namespace
-  `Bundle.ContMDiffRiemannianMetric`: `Scal(a g) = n c / a` and `Ric(a g) = (c / a) (a g)` when
-  `Ric(g) = c g`.
-* `ricciTensor_leviCivitaConnection_rescale_const_eq_smul_inner_iff`, in the same namespace: `c g`
-  is Einstein with constant `k` exactly when `g` is Einstein with constant `c k`.
-* `Bundle.ContMDiffRiemannianMetric.sectionalCurvature_leviCivitaConnection_rescale_const`:
-  `K(c g) = c⁻¹ K(g)`.
-* `Bundle.ContMDiffRiemannianMetric.isConstantCurvatureTensor_rescale_const_iff` and its
+* {forward}`Bundle.ContMDiffRiemannianMetric.isMetricCompatible_rescale_const_iff`: a connection is
+  compatible with $`c g` exactly when it is compatible with $`g`.
+* {forward}`Bundle.ContMDiffRiemannianMetric.isLeviCivitaConnection_rescale_const_iff`: a connection
+  is Levi-Civita for $`c g` exactly when it is Levi-Civita for $`g`.
+* {forward}`Bundle.ContMDiffRiemannianMetric.leviCivitaConnection_rescale_const_apply`: the
+  Levi-Civita connections of $`c g` and $`g` agree on differentiable vector fields.
+* {forward}`Bundle.ContMDiffRiemannianMetric.curvatureTensor_leviCivitaConnection_rescale_const` and
+  {forward}`Bundle.ContMDiffRiemannianMetric.ricciTensor_leviCivitaConnection_rescale_const`: the
+  curvature and Ricci tensors of $`c g` and $`g` coincide.
+* {forward}`Bundle.ContMDiffRiemannianMetric.scalarCurvature_rescale_const`:
+  $`\operatorname{Scal}(c g) = c^{-1} \operatorname{Scal}(g)`.
+* {forward}`Bundle.ContMDiffRiemannianMetric.subsingleton_of_inner_eq_smul_of_nonpos` and
+  {forward}`Bundle.ContMDiffRiemannianMetric.finrank_eq_zero_of_inner_eq_smul_of_nonpos`: bundle
+  metrics with $`g' = a g` on the fibre over a point $`x` for some $`a \le 0` exist only when that
+  fibre, and the model fibre, are zero.
+* {forward}`Bundle.ContMDiffRiemannianMetric.ricciTensor_leviCivitaConnection_eq_of_inner_eq_smul`
+  and {forward}`Bundle.ContMDiffRiemannianMetric.scalarCurvature_eq_inv_mul_of_inner_eq_smul`:
+  $`\operatorname{Ric}(g') = \operatorname{Ric}(g)` and
+  $`\operatorname{Scal}(g') = a^{-1} \operatorname{Scal}(g)` for a metric $`g'` known only to
+  satisfy $`g' = a g` for a constant $`a`, with no sign condition.
+* {forward (full := Bundle.ContMDiffRiemannianMetric.scalarCurvature_eq_of_inner_eq_smul_of_ricciTensor_eq_smul_inner)}`scalarCurvature_eq_of_inner_eq_smul_of_ricciTensor_eq_smul_inner`
+  and
+  {forward (full := Bundle.ContMDiffRiemannianMetric.ricciTensor_leviCivitaConnection_eq_smul_inner_of_inner_eq_smul)}`ricciTensor_leviCivitaConnection_eq_smul_inner_of_inner_eq_smul`,
+  in the namespace {name}`Bundle.ContMDiffRiemannianMetric`: $`\operatorname{Scal}(a g) = n c / a`
+  and $`\operatorname{Ric}(a g) = (c / a) (a g)` when $`\operatorname{Ric}(g) = c g`.
+* {forward (full := Bundle.ContMDiffRiemannianMetric.ricciTensor_leviCivitaConnection_rescale_const_eq_smul_inner_iff)}`ricciTensor_leviCivitaConnection_rescale_const_eq_smul_inner_iff`,
+  in the same namespace: $`c g` is Einstein with constant $`k` exactly when $`g` is Einstein with
+  constant $`c k`.
+* {forward}`Bundle.ContMDiffRiemannianMetric.sectionalCurvature_leviCivitaConnection_rescale_const`:
+  $`K(c g) = c^{-1} K(g)`.
+* {forward}`Bundle.ContMDiffRiemannianMetric.isConstantCurvatureTensor_rescale_const_iff` and its
   sectional-curvature form
-  `hasConstantSectionalCurvature_leviCivitaConnection_rescale_const_iff`: `c g` has constant
-  curvature `k` exactly when `g` has constant curvature `c k`.
-* `Bundle.ContMDiffRiemannianMetric.mgradient_rescale_const` and
-  `Bundle.ContMDiffRiemannianMetric.laplaceBeltrami_rescale_const`: `grad_{c g} = c⁻¹ grad_g`
-  and `Δ_{c g} = c⁻¹ Δ_g`.
+  {forward (full := Bundle.ContMDiffRiemannianMetric.hasConstantSectionalCurvature_leviCivitaConnection_rescale_const_iff)}`hasConstantSectionalCurvature_leviCivitaConnection_rescale_const_iff`:
+  $`c g` has constant curvature $`k` exactly when $`g` has constant curvature $`c k`.
+* {forward}`Bundle.ContMDiffRiemannianMetric.mgradient_rescale_const` and
+  {forward}`Bundle.ContMDiffRiemannianMetric.laplaceBeltrami_rescale_const`:
+  $`\operatorname{grad}_{c g} = c^{-1} \operatorname{grad}_g` and $`\Delta_{c g} = c^{-1} \Delta_g`.
 
 ## References
 
-* J. M. Lee, *Introduction to Riemannian Manifolds*, 2nd ed., Springer GTM 176 (2018),
+* J. M. Lee, _Introduction to Riemannian Manifolds_, 2nd ed., Springer GTM 176 (2018),
   Chapter 5 (the Koszul formula) and Chapter 7 (curvature conventions).
 * M. Gromov, H. B. Lawson, *The classification of simply connected manifolds of positive scalar
   curvature*, Ann. of Math. 111 (1980), 423–434.
@@ -109,8 +119,8 @@ variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
   [FiberBundle F V] [VectorBundle ℝ F V] {n n' : ℕ∞ω}
 
 omit [FiniteDimensional ℝ E] in
-/-- If two bundle metrics satisfy `g' = a g` on the fibre over a point `x` for some `a ≤ 0`, then
-that fibre is zero. -/
+/-- If two bundle metrics satisfy $`g' = a g` on the fibre over a point {lean}`x` for some
+$`a \le 0`, then that fibre is zero. -/
 theorem subsingleton_of_inner_eq_smul_of_nonpos
     {g' : ContMDiffRiemannianMetric I n' F V} {g : ContMDiffRiemannianMetric I n F V} {a : ℝ}
     {x : M} (h : g'.inner x = a • g.inner x) (ha : a ≤ 0) : Subsingleton (V x) := by
@@ -122,8 +132,8 @@ theorem subsingleton_of_inner_eq_smul_of_nonpos
   exact subsingleton_iff.2 fun v w ↦ (hzero v).trans (hzero w).symm
 
 omit [FiniteDimensional ℝ E] in
-/-- If two bundle metrics satisfy `g' = a g` on the fibre over a point `x` for some `a ≤ 0`, then
-the model fibre `F` is zero-dimensional. -/
+/-- If two bundle metrics satisfy $`g' = a g` on the fibre over a point {lean}`x` for some
+$`a \le 0`, then the model fibre {lean}`F` is zero-dimensional. -/
 theorem finrank_eq_zero_of_inner_eq_smul_of_nonpos
     {g' : ContMDiffRiemannianMetric I n' F V} {g : ContMDiffRiemannianMetric I n F V} {a : ℝ}
     {x : M} (h : g'.inner x = a • g.inner x) (ha : a ≤ 0) : Module.finrank ℝ F = 0 := by
@@ -144,7 +154,7 @@ variable [IsManifold I 1 M]
   [FiberBundle F V] [VectorBundle ℝ F V] [ContMDiffVectorBundle 1 F V I] {n : ℕ∞ω}
 
 omit [FiniteDimensional ℝ E] in
-/-- Multiplying a `C¹` bundle metric by a positive constant does not change which connections are
+/-- Multiplying a $`C^1` bundle metric by a positive constant does not change which connections are
 compatible with it. -/
 theorem isMetricCompatible_rescale_const_iff (g : ContMDiffRiemannianMetric I n F V)
     (hn : 1 ≤ n) {c : ℝ} (hc : 0 < c) (cov : CovariantDerivative I F V) :
@@ -179,7 +189,7 @@ section LeviCivita
 
 variable [IsManifold I 2 M] {n : ℕ∞ω}
 
-/-- Multiplying a `C¹` metric by a positive constant does not change which connections are
+/-- Multiplying a $`C^1` metric by a positive constant does not change which connections are
 Levi-Civita connections. -/
 theorem isLeviCivitaConnection_rescale_const_iff
     (g : ContMDiffRiemannianMetric I n E (fun x : M ↦ TangentSpace I x)) (hn : 1 ≤ n)
@@ -206,7 +216,7 @@ theorem isLeviCivitaConnection_rescale_const_iff
       IsContMDiffRiemannianBundle.of_le hn
     exact ⟨hm.2 h₁, h₂⟩
 
-/-- The Levi-Civita connections of a `C¹` metric and of a positive constant multiple of it agree
+/-- The Levi-Civita connections of a $`C^1` metric and of a positive constant multiple of it agree
 on every vector field differentiable at the point. -/
 theorem leviCivitaConnection_rescale_const_apply
     (g : ContMDiffRiemannianMetric I n E (fun x : M ↦ TangentSpace I x)) (hn : 1 ≤ n)
@@ -242,8 +252,8 @@ section Laplacian
 
 variable {n : ℕ∞ω}
 
-/-- Multiplying a metric by a positive constant `c` multiplies the gradient of every function by
-`c⁻¹`. -/
+/-- Multiplying a metric by a positive constant {lean}`c` multiplies the gradient of every function
+by $`c^{-1}`. -/
 theorem mgradient_rescale_const [IsManifold I 1 M]
     (g : ContMDiffRiemannianMetric I n E (fun x : M ↦ TangentSpace I x))
     {c : ℝ} (hc : 0 < c) (f : M → ℝ) (x : M) :
@@ -254,8 +264,8 @@ theorem mgradient_rescale_const [IsManifold I 1 M]
       TauCeti.Manifold.mgradient I f x) :=
   g.mgradient_rescale contMDiff_const (fun _ ↦ hc) f x
 
-/-- **Scaling of the Laplacian.** Multiplying a `C¹` metric by a positive constant `c` multiplies
-the Laplace–Beltrami operator of every `C²` function by `c⁻¹`. -/
+/-- *Scaling of the Laplacian.* Multiplying a $`C^1` metric by a positive constant {lean}`c`
+multiplies the Laplace–Beltrami operator of every $`C^2` function by $`c^{-1}`. -/
 theorem laplaceBeltrami_rescale_const [IsManifold I 2 M]
     (g : ContMDiffRiemannianMetric I n E (fun x : M ↦ TangentSpace I x)) (hn : 1 ≤ n)
     {c : ℝ} (hc : 0 < c) {f : M → ℝ} (hf : ContMDiff I 𝓘(ℝ) 2 f) (x : M) :
@@ -301,7 +311,7 @@ section Curvature
 variable [T2Space M] [IsManifold I ∞ M]
   (g : ContMDiffRiemannianMetric I ∞ E (fun x : M ↦ TangentSpace I x)) {c : ℝ} (hc : 0 < c)
 
-/-- Multiplying a smooth metric by a positive constant does not change the `(1,3)` curvature
+/-- Multiplying a smooth metric by a positive constant does not change the $`(1,3)` curvature
 tensor of its Levi-Civita connection. -/
 theorem curvatureTensor_leviCivitaConnection_rescale_const (x : M) :
     (letI : RiemannianBundle (fun x : M ↦ TangentSpace I x) :=
@@ -312,7 +322,7 @@ theorem curvatureTensor_leviCivitaConnection_rescale_const (x : M) :
   CovariantDerivative.curvatureTensor_congr _ (fun _ hσ y ↦
     leviCivitaConnection_rescale_const_apply g (by simp) hc (hσ.mdifferentiable (by simp) y)) x
 
-/-- Multiplying a metric by `c > 0` multiplies its lowered Riemann tensor by `c`. -/
+/-- Multiplying a metric by $`c > 0` multiplies its lowered Riemann tensor by {lean}`c`. -/
 theorem riemannCurvatureTensor_leviCivitaConnection_rescale_const (x : M)
     (u v w z : TangentSpace I x) :
     (letI : RiemannianBundle (TangentSpace I : M → Type _) :=
@@ -341,8 +351,8 @@ theorem ricciTensor_rescale_const (x : M) :
     (g.rescale (fun _ ↦ c) contMDiff_const fun _ ↦ hc).ricciTensor x = g.ricciTensor x := by
   simpa only [ricciTensor_def] using ricciTensor_leviCivitaConnection_rescale_const g hc x
 
-/-- **Scaling of scalar curvature.** Multiplying a smooth metric by a positive constant `c`
-multiplies its scalar curvature by `c⁻¹`. -/
+/-- *Scaling of scalar curvature.* Multiplying a smooth metric by a positive constant {lean}`c`
+multiplies its scalar curvature by $`c^{-1}`. -/
 @[simp]
 theorem scalarCurvature_rescale_const (x : M) :
     (g.rescale (fun _ ↦ c) contMDiff_const fun _ ↦ hc).scalarCurvature x =
@@ -352,10 +362,11 @@ theorem scalarCurvature_rescale_const (x : M) :
   rw [scalarCurvature_rescale_eq_sum g _ _ b, ricciTensor_leviCivitaConnection_rescale_const g hc x,
     scalarCurvature_def, CovariantDerivative.scalarCurvature_eq_sum _ x b]
 
-/-- Metrics which are constant multiples of each other, `g' = a g`, have the same Ricci tensor.
-No sign condition on `a` is needed: positivity of both metrics forces `0 < a` unless the tangent
+/-- Metrics which are constant multiples of each other, $`g' = a g`, have the same Ricci tensor. No
+sign condition on {lean}`a` is needed: positivity of both metrics forces $`0 < a` unless the tangent
 spaces are zero, and then both Ricci tensors vanish. This is the form used for a family of metrics
-known only through its inner products, such as `τ ↦ (1 - 2 λ τ) g` on a time interval. -/
+known only through its inner products, such as $`\tau \mapsto (1 - 2 \lambda \tau) g` on a time
+interval. -/
 theorem ricciTensor_leviCivitaConnection_eq_of_inner_eq_smul
     {g' g : ContMDiffRiemannianMetric I ∞ E (fun x : M ↦ TangentSpace I x)} {a : ℝ}
     (h : ∀ y, g'.inner y = a • g.inner y) (x : M) :
@@ -371,9 +382,10 @@ theorem ricciTensor_leviCivitaConnection_eq_of_inner_eq_smul
   · have hE := (finrank_eq_zero_of_inner_eq_smul_of_nonpos (h x) (not_lt.1 ha)).trans_le zero_le_one
     simp [CovariantDerivative.ricciTensor_eq_zero_of_finrank_le_one _ x hE]
 
-/-- Metrics which are constant multiples of each other, `g' = a g`, have scalar curvatures related
-by `Scal(g') = a⁻¹ Scal(g)`. No sign condition on `a` is needed, as in
-`Bundle.ContMDiffRiemannianMetric.ricciTensor_leviCivitaConnection_eq_of_inner_eq_smul`. -/
+/-- Metrics which are constant multiples of each other, $`g' = a g`, have scalar curvatures related
+by $`\operatorname{Scal}(g') = a^{-1} \operatorname{Scal}(g)`. No sign condition on {lean}`a` is
+needed, as in
+{name}`Bundle.ContMDiffRiemannianMetric.ricciTensor_leviCivitaConnection_eq_of_inner_eq_smul`. -/
 theorem scalarCurvature_eq_inv_mul_of_inner_eq_smul
     {g' g : ContMDiffRiemannianMetric I ∞ E (fun x : M ↦ TangentSpace I x)} {a : ℝ}
     (h : ∀ y, g'.inner y = a • g.inner y) (x : M) :
@@ -388,8 +400,8 @@ theorem scalarCurvature_eq_inv_mul_of_inner_eq_smul
     simp [CovariantDerivative.scalarCurvature_eq_zero_of_ricciTensor_eq_zero,
       CovariantDerivative.ricciTensor_eq_zero_of_finrank_le_one _ x hE]
 
-/-- A constant multiple `g' = a g` of a metric with `Ric(g) = c g` at `x` has scalar curvature
-`Scal(g') = n c / a` at `x`, where `n` is the dimension. -/
+/-- A constant multiple $`g' = a g` of a metric with $`\operatorname{Ric}(g) = c g` at {lean}`x` has
+scalar curvature $`\operatorname{Scal}(g') = n c / a` at {lean}`x`, where $`n` is the dimension. -/
 theorem scalarCurvature_eq_of_inner_eq_smul_of_ricciTensor_eq_smul_inner
     {g' g : ContMDiffRiemannianMetric I ∞ E (fun x : M ↦ TangentSpace I x)} {a : ℝ} {x : M}
     (h : ∀ y, g'.inner y = a • g.inner y)
@@ -403,8 +415,9 @@ theorem scalarCurvature_eq_of_inner_eq_smul_of_ricciTensor_eq_smul_inner
       x c hRic,
     TauCeti.finrank_tangentSpace, inv_mul_eq_div]
 
-/-- A constant multiple `g' = a g` of a metric with `Ric(g) = c g` at `x` has `Ric(g') = (c / a) g'`
-at `x`. No sign condition on `a` is needed: for `a ≤ 0` the tangent spaces are zero. -/
+/-- A constant multiple $`g' = a g` of a metric with $`\operatorname{Ric}(g) = c g` at {lean}`x` has
+$`\operatorname{Ric}(g') = (c / a) g'` at {lean}`x`. No sign condition on {lean}`a` is needed: for
+$`a \le 0` the tangent spaces are zero. -/
 theorem ricciTensor_leviCivitaConnection_eq_smul_inner_of_inner_eq_smul
     {g' g : ContMDiffRiemannianMetric I ∞ E (fun x : M ↦ TangentSpace I x)} {a : ℝ} {x : M}
     (h : ∀ y, g'.inner y = a • g.inner y)
@@ -423,8 +436,9 @@ theorem ricciTensor_leviCivitaConnection_eq_smul_inner_of_inner_eq_smul
     simp [Subsingleton.elim u 0]
   · field_simp
 
-/-- **Einstein metrics under constant scaling.** For a constant `c > 0`, the metric `c g` has
-`Ric(c g) = k (c g)` at `x` exactly when `Ric(g) = (c k) g` at `x`. -/
+/-- *Einstein metrics under constant scaling.* For a constant $`c > 0`, the metric $`c g` has
+$`\operatorname{Ric}(c g) = k (c g)` at {lean}`x` exactly when $`\operatorname{Ric}(g) = (c k) g` at
+{lean}`x`. -/
 theorem ricciTensor_leviCivitaConnection_rescale_const_eq_smul_inner_iff (x : M) (k : ℝ) :
     (letI : RiemannianBundle (fun x : M ↦ TangentSpace I x) :=
         ⟨(g.rescale (fun _ ↦ c) contMDiff_const fun _ ↦ hc).toRiemannianMetric⟩;
@@ -444,8 +458,8 @@ theorem ricciTensor_leviCivitaConnection_rescale_const_eq_smul_inner_iff (x : M)
       (fun y ↦ by ext v w; simp) hRic
     rwa [mul_div_cancel_left₀ _ hc.ne'] at this
 
-/-- **Scaling of sectional curvature.** Multiplying a smooth metric by a positive constant `c`
-multiplies the sectional curvature of every pair of tangent vectors by `c⁻¹`. -/
+/-- *Scaling of sectional curvature.* Multiplying a smooth metric by a positive constant {lean}`c`
+multiplies the sectional curvature of every pair of tangent vectors by $`c^{-1}`. -/
 theorem sectionalCurvature_leviCivitaConnection_rescale_const (x : M) (u v : TangentSpace I x) :
     (letI : RiemannianBundle (fun x : M ↦ TangentSpace I x) :=
         ⟨(g.rescale (fun _ ↦ c) contMDiff_const fun _ ↦ hc).toRiemannianMetric⟩;
@@ -463,8 +477,8 @@ theorem sectionalCurvature_leviCivitaConnection_rescale_const (x : M) (u v : Tan
       intros; ring]
   field_simp
 
-/-- Multiplying a smooth metric by a positive constant `c` turns sectional curvature `c * k` at a
-point into sectional curvature `k`. -/
+/-- Multiplying a smooth metric by a positive constant {lean}`c` turns sectional curvature
+$`c \cdot k` at a point into sectional curvature {lean}`k`. -/
 @[simp]
 theorem hasSectionalCurvatureAt_leviCivitaConnection_rescale_const_iff (x : M) (k : ℝ) :
     (letI : RiemannianBundle (fun x : M ↦ TangentSpace I x) :=
@@ -477,8 +491,9 @@ theorem hasSectionalCurvatureAt_leviCivitaConnection_rescale_const_iff (x : M) (
   simp only [CovariantDerivative.hasSectionalCurvatureAt_iff,
     sectionalCurvature_leviCivitaConnection_rescale_const g hc, inv_mul_eq_iff_eq_mul₀ hc.ne']
 
-/-- **Scaling of constant sectional curvature.** Multiplying a smooth metric by a positive
-constant `c` turns constant sectional curvature `c * k` into constant sectional curvature `k`. -/
+/-- *Scaling of constant sectional curvature.* Multiplying a smooth metric by a positive constant
+{lean}`c` turns constant sectional curvature $`c \cdot k` into constant sectional curvature
+{lean}`k`. -/
 @[simp]
 theorem hasConstantSectionalCurvature_leviCivitaConnection_rescale_const_iff (k : ℝ) :
     (letI : RiemannianBundle (fun x : M ↦ TangentSpace I x) :=
@@ -491,8 +506,8 @@ theorem hasConstantSectionalCurvature_leviCivitaConnection_rescale_const_iff (k 
   simp only [CovariantDerivative.hasConstantSectionalCurvature_iff,
     hasSectionalCurvatureAt_leviCivitaConnection_rescale_const_iff g hc]
 
-/-- Multiplying a smooth metric by a positive constant `c` turns the constant-curvature tensor
-with parameter `c * κ` into the one with parameter `κ`. -/
+/-- Multiplying a smooth metric by a positive constant {lean}`c` turns the constant-curvature tensor
+with parameter $`c \cdot \kappa` into the one with parameter {lean}`κ`. -/
 @[simp]
 theorem isConstantCurvatureTensor_rescale_const_iff (κ : ℝ) :
     (g.rescale (fun _ ↦ c) contMDiff_const fun _ ↦ hc).IsConstantCurvatureTensor κ ↔

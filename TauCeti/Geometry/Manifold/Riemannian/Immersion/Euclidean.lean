@@ -15,57 +15,70 @@ import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.LeviCivita.Imm
 import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.LeviCivita.VectorSpace
 import TauCeti.Geometry.Manifold.VectorField.Constant
 import TauCeti.Geometry.Manifold.VectorField.Regularity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Immersions into a Euclidean space: affine maps and the round sphere
 
-Let `F` be a finite-dimensional real inner product space with its flat Levi-Civita connection.
-For a map `f : M → F`, a field `V` along `f` is an `F`-valued map, and its covariant derivative
-along `f` is its ordinary derivative
-(`TauCeti.Manifold.alongMap_leviCivitaConnection_model_space`), since the Christoffel map of the
-flat metric vanishes. So the second fundamental form of `f` is the
-normal part of the derivative of `y ↦ df_y (Y y)`
-(`TauCeti.immersionSecondFundamentalForm_model_space`), and the normal connection of a field `ν`
-along `f` is the normal part of the derivative of `ν`
-(`TauCeti.immersionNormalConnection_model_space`).
+Let $`F` be a finite-dimensional real inner product space with its flat Levi-Civita connection. For
+a map $`f : M \to F`, a field $`V` along $`f` is an $`F`-valued map, and its covariant derivative
+along $`f` is its ordinary derivative
+({name}`TauCeti.Manifold.alongMap_leviCivitaConnection_model_space`), since the Christoffel map of
+the flat metric vanishes. So the second fundamental form of $`f` is the normal part of the
+derivative of $`y \mapsto df_y(Y(y))`
+({forward}`TauCeti.immersionSecondFundamentalForm_model_space`), and the normal connection of a
+field $`\nu` along $`f` is the normal part of the derivative of $`\nu`
+({forward}`TauCeti.immersionNormalConnection_model_space`).
 
 This computes the second fundamental form, shape operator, principal curvatures and mean curvature
 vector of two basic examples:
 
-* An affine map `y ↦ p + L y` from a normed space `E` (for instance an affine hyperplane or plane)
-  has vanishing second fundamental form. So every shape operator vanishes, every principal
-  curvature is `0`, and the mean curvature vector is `0`: affine maps are minimal.
-* For the inclusion of the unit sphere `Sⁿ ⊆ E`, `dim E = n + 1`, with its round metric, the
-  second fundamental form is `B_x(v, w) = -⟪v, w⟫ x`. Hence the shape operator in the direction `ν`
-  is `S_ν = -⟪x, ν⟫ id`: in the outward direction `ν = x` every principal curvature is `-1`, and in
-  the inward direction `-x` every principal curvature is `1`. The trace of `B` is `-n x`, and for
-  `n > 0` the mean curvature vector is `H = -x`. For the unit two-sphere `tr B = -2ν` and `H = -ν`
-  for the outward normal `ν = x`.
+* An affine map $`y \mapsto p + L y` from a normed space $`E` (for instance an affine hyperplane or
+  plane) has vanishing second fundamental form. So every shape operator vanishes, every principal
+  curvature is $`0`, and the mean curvature vector is $`0`: affine maps are minimal.
+* For the inclusion of the unit sphere $`S^n \subseteq E`, $`\dim E = n + 1`, with its round metric,
+  the second fundamental form is $`B_x(v, w) = -\langle v, w\rangle x`. Hence the shape operator in
+  the direction $`\nu` is $`S_{\nu} = -\langle x, \nu\rangle \operatorname{id}`: in the outward
+  direction $`\nu = x` every principal curvature is $`-1`, and in the inward direction $`-x` every
+  principal curvature is $`1`. The trace of $`B` is $`-n x`, and for $`n > 0` the mean curvature
+  vector is $`H = -x`. For the unit two-sphere $`tr B = -2\nu` and $`H = -\nu` for the outward
+  normal $`\nu = x`.
 
 ## Main results
 
-* `TauCeti.orthogonalNormalSpace_model_space`: the normal space is `(fderiv ℝ f x).rangeᗮ`.
-* `TauCeti.immersionSecondFundamentalFormAt_eq_secondFundamentalForm`: on model spaces the
+* {forward}`TauCeti.orthogonalNormalSpace_model_space`: the normal space is
+  $`(\operatorname{fderiv}_{\mathbb{R}}(f)(x))` range's orthogonal complement,
+  $`\operatorname{range}(\operatorname{fderiv}(\mathbb{R}, f, x))^{\perp}`.
+* {forward}`TauCeti.immersionSecondFundamentalFormAt_eq_secondFundamentalForm`: on model spaces the
   connection-based second fundamental form agrees with the Fréchet second fundamental form.
-* `TauCeti.immersionSecondFundamentalForm_model_space`: `B(X, Y) = (D_X (df Y))^⊥`.
-* `TauCeti.immersionSecondFundamentalFormAt_model_space_eq_sub`: for an isometric immersion,
-  `B(v, w) = D_v (df W) - df (∇_v W)`.
-* `TauCeti.immersionNormalConnection_model_space`: `∇^⊥_X ν = (D_X ν)^⊥`.
-* `TauCeti.immersionSecondFundamentalFormAt_affine`, `TauCeti.immersionShapeOperatorAt_affine`,
-  `TauCeti.immersionPrincipalCurvatures_affine`, `TauCeti.immersionMeanCurvatureVector_affine`:
-  affine maps have `B = 0`, `S_ν = 0`, principal curvatures `0` and `H = 0`.
-* `TauCeti.orthogonalNormalSpace_subtypeVal_sphere`: the normal space of `Sⁿ` at `x` is `ℝ x`.
-* `TauCeti.immersionSecondFundamentalFormAt_subtypeVal_sphere`: `B_x(v, w) = -⟪v, w⟫ x`.
-* `TauCeti.immersionShapeOperatorAt_subtypeVal_sphere`: `S_ν = -⟪x, ν⟫ id`, and
-  `TauCeti.immersionShapeOperatorAt_subtypeVal_sphere_self`: `S_x = -id`.
-* `TauCeti.det_immersionShapeOperatorAt_subtypeVal_sphere_self`,
-  `TauCeti.det_immersionShapeOperatorAt_subtypeVal_sphere_neg`: `det S_x = (-1)ⁿ` and
-  `det S_{-x} = 1`; on `S²` the outward value is `(-1) · (-1) = 1`.
-* `TauCeti.immersionPrincipalCurvatures_subtypeVal_sphere_self` and
-  `TauCeti.immersionPrincipalCurvatures_subtypeVal_sphere_neg`: the outward principal curvatures
-  are all `-1` and the inward ones are all `1`.
-* `TauCeti.metricTrace_immersionSecondFundamentalFormAt_subtypeVal_sphere`: `tr B = -n x`.
-* `TauCeti.immersionMeanCurvatureVector_subtypeVal_sphere`: `H = -x` for `n > 0`.
+* {forward}`TauCeti.immersionSecondFundamentalForm_model_space`: $`B(X, Y) = (D_X(df(Y)))^{\perp}`.
+* {forward}`TauCeti.immersionSecondFundamentalFormAt_model_space_eq_sub`: for an isometric
+  immersion, $`B(v, w) = D_v(df(W)) - df(\nabla_v W)`.
+* {forward}`TauCeti.immersionNormalConnection_model_space`:
+  $`\nabla^{\perp}_X \nu = (D_X \nu)^{\perp}`.
+* {forward}`TauCeti.immersionSecondFundamentalFormAt_affine`,
+  {forward}`TauCeti.immersionShapeOperatorAt_affine`,
+  {forward}`TauCeti.immersionPrincipalCurvatures_affine`,
+  {forward}`TauCeti.immersionMeanCurvatureVector_affine`: affine maps have $`B = 0`, $`S_{\nu} = 0`,
+  principal curvatures $`0` and $`H = 0`.
+* {forward}`TauCeti.orthogonalNormalSpace_subtypeVal_sphere`: the normal space of $`S^n` at $`x` is
+  $`\mathbb{R} x`.
+* {forward}`TauCeti.immersionSecondFundamentalFormAt_subtypeVal_sphere`:
+  $`B_x(v, w) = -\langle v, w\rangle x`.
+* {forward}`TauCeti.immersionShapeOperatorAt_subtypeVal_sphere`:
+  $`S_{\nu} = -\langle x, \nu\rangle \operatorname{id}`, and
+  {forward}`TauCeti.immersionShapeOperatorAt_subtypeVal_sphere_self`: $`S_x = -id`.
+* {forward}`TauCeti.det_immersionShapeOperatorAt_subtypeVal_sphere_self`,
+  {forward}`TauCeti.det_immersionShapeOperatorAt_subtypeVal_sphere_neg`: $`\det S_x = (-1)^n` and
+  $`\det S_{-x} = 1`; on $`S^2` the outward value is $`(-1) \cdot (-1) = 1`.
+* {forward}`TauCeti.immersionPrincipalCurvatures_subtypeVal_sphere_self` and
+  {forward}`TauCeti.immersionPrincipalCurvatures_subtypeVal_sphere_neg`: the outward principal
+  curvatures are all $`-1` and the inward ones are all $`1`.
+* {forward}`TauCeti.metricTrace_immersionSecondFundamentalFormAt_subtypeVal_sphere`:
+  $`\operatorname{tr} B = -n x`.
+* {forward}`TauCeti.immersionMeanCurvatureVector_subtypeVal_sphere`: $`H = -x` for $`n > 0`.
 
 The model-space comparison with the Fréchet second fundamental form is adapted from Otis
 Chodosh's formalization in [ColdingMinicozziTheory][model-space-source].
@@ -74,7 +87,7 @@ Chodosh's formalization in [ColdingMinicozziTheory][model-space-source].
 
 ## References
 
-* J. M. Lee, *Introduction to Riemannian Manifolds*, 2nd ed., Springer GTM 176 (2018), Chapter 8
+* J. M. Lee, _Introduction to Riemannian Manifolds_, 2nd ed., Springer GTM 176 (2018), Chapter 8
   (the second fundamental form, the shape operator and the mean curvature of hypersurfaces).
 -/
 
@@ -95,8 +108,8 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topological
   {I : ModelWithCorners ℝ E H} [TopologicalSpace M] [ChartedSpace H M]
   {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F]
 
-/-- **The second fundamental form of a map into a Euclidean space**: `B(X, Y)` is the normal part
-of the derivative, in the direction `X`, of the `F`-valued map `y ↦ df_y (Y y)`. -/
+/-- *The second fundamental form of a map into a Euclidean space*: $`B(X, Y)` is the normal part of
+the derivative, in the direction {lean}`X`, of the {lean}`F`-valued map $`y \mapsto df_y(Y(y))`. -/
 theorem immersionSecondFundamentalForm_model_space {f : M → F} {X Y : Π y : M, TangentSpace I y}
     {x : M} (hf : MDifferentiableAt I 𝓘(ℝ, F) f x)
     (hY : MDifferentiableAt I 𝓘(ℝ, F) (fun y ↦ (mfderiv I 𝓘(ℝ, F) f y (Y y) : F)) x) :
@@ -105,8 +118,8 @@ theorem immersionSecondFundamentalForm_model_space {f : M → F} {X Y : Π y : M
         (mfderiv I 𝓘(ℝ, F) (fun y ↦ (mfderiv I 𝓘(ℝ, F) f y (Y y) : F)) x (X x)) := by
   rw [immersionSecondFundamentalForm_def, alongMap_leviCivitaConnection_model_space hf hY]
 
-/-- **The normal connection of a map into a Euclidean space**: `∇^⊥_X ν` is the normal part of the
-derivative, in the direction `X`, of the `F`-valued map `ν`. -/
+/-- *The normal connection of a map into a Euclidean space*: $`\nabla^{\perp}_X \nu` is the normal
+part of the derivative, in the direction {lean}`X`, of the {lean}`F`-valued map {lean}`ν`. -/
 theorem immersionNormalConnection_model_space {f : M → F}
     {ν : Π y : M, TangentSpace 𝓘(ℝ, F) (f y)} {X : Π y : M, TangentSpace I y} {x : M}
     (hf : MDifferentiableAt I 𝓘(ℝ, F) f x)
@@ -120,10 +133,10 @@ variable [FiniteDimensional ℝ E] [IsManifold I 2 M]
   [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
   [IsContMDiffRiemannianBundle I 1 E (fun x : M ↦ TangentSpace I x)]
 
-/-- **The second fundamental form of an isometric immersion into a Euclidean space** is the
-ambient derivative of `df W` minus its tangential part:
-`B(v, w) = D_v (df W) - df (∇_v W)` for vector fields `V`, `W` through `v`, `w`, with `∇` the
-Levi-Civita connection of `M`. -/
+/-- *The second fundamental form of an isometric immersion into a Euclidean space* is the ambient
+derivative of $`\operatorname{df}(W)` minus its tangential part:
+$`B(v, w) = D_v(df(W)) - df(\nabla_v W)` for vector fields {lean}`V`, {lean}`W` through $`v`, $`w`,
+with $`\nabla` the Levi-Civita connection of {lean}`M`. -/
 theorem immersionSecondFundamentalFormAt_model_space_eq_sub {f : M → F} {x : M}
     (hf : ContMDiffAt I 𝓘(ℝ, F) 2 f x)
     (hg : ∀ᶠ y in 𝓝 x, ∀ v w : TangentSpace I y,
@@ -221,7 +234,7 @@ section Affine
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F]
 
-/-- **An affine map into a Euclidean space has vanishing second fundamental form.** This includes
+/-- *An affine map into a Euclidean space has vanishing second fundamental form.* This includes
 affine hyperplanes and affine planes. -/
 @[simp]
 theorem immersionSecondFundamentalFormAt_affine (p : F) (L : E →L[ℝ] F) (x : E) :
@@ -260,8 +273,8 @@ theorem immersionShapeOperatorAt_affine (p : F) (L : E →L[ℝ] F) (x : E)
   rw [immersionSecondFundamentalFormAt_affine, LinearMap.zero_apply,
     zero_apply, zero_apply, inner_zero_left, inner_zero_left]
 
-/-- **Every principal curvature of an affine map vanishes**, in every normal direction. In
-particular an affine hyperplane in a Euclidean space has all principal curvatures `0`. -/
+/-- *Every principal curvature of an affine map vanishes*, in every normal direction. In
+particular an affine hyperplane in a Euclidean space has all principal curvatures $`0`. -/
 @[simp]
 theorem immersionPrincipalCurvatures_affine (p : F) (L : E →L[ℝ] F) (x : E)
     (ht : (leviCivitaConnection 𝓘(ℝ, F) F).IsTorsionFree) {m : ℕ} (hm : finrank ℝ E = m)
@@ -271,8 +284,8 @@ theorem immersionPrincipalCurvatures_affine (p : F) (L : E →L[ℝ] F) (x : E)
     (cov := leviCivitaConnection 𝓘(ℝ, F) F) (f := fun y ↦ p + L y) (x := x) ht hm ν (c := 0)
     ((immersionShapeOperatorAt_affine p L x ν).trans (zero_smul ℝ _).symm) i
 
-/-- **Affine maps are minimal**: the mean curvature vector of an affine map into a Euclidean space
-vanishes. In particular an affine plane has `H = 0`. -/
+/-- *Affine maps are minimal*: the mean curvature vector of an affine map into a Euclidean space
+vanishes. In particular an affine plane has $`H = 0`. -/
 @[simp]
 theorem immersionMeanCurvatureVector_affine (p : F) (L : E →L[ℝ] F) (x : E) :
     immersionMeanCurvatureVector (I := 𝓘(ℝ, E)) (leviCivitaConnection 𝓘(ℝ, F) F)
@@ -290,7 +303,7 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   {n : ℕ} [Fact (finrank ℝ E = n + 1)]
 
 omit [FiniteDimensional ℝ E] in
-/-- The normal space of the unit sphere at `x` is the line through `x`. -/
+/-- The normal space of the unit sphere at {lean}`x` is the line through {lean}`x`. -/
 @[simp]
 theorem orthogonalNormalSpace_subtypeVal_sphere (x : sphere (0 : E) 1) :
     orthogonalNormalSpace (𝓡 n) 𝓘(ℝ, E) ((↑) : sphere (0 : E) 1 → E) x = ℝ ∙ (x : E) := by
@@ -306,8 +319,8 @@ theorem orthogonalNormalSpace_subtypeVal_sphere (x : sphere (0 : E) 1) :
   rw [← h2, h]
   exact (ℝ ∙ (x : E)).orthogonal_orthogonal
 
-/-- The Weingarten pairing of the sphere with the outward position field `ν y = y`: its shape
-operator is `-df`, so `⟪B(X, Y), x⟫ = -⟪X x, Y x⟫`. -/
+/-- The Weingarten pairing of the sphere with the outward position field $`\nu y = y`: its shape
+operator is $`-df`, so $`\langle B(X, Y), x\rangle = -\langle X(x), Y(x)\rangle`. -/
 private theorem inner_immersionSecondFundamentalForm_subtypeVal_sphere (x : sphere (0 : E) 1)
     {X Y : Π y : sphere (0 : E) 1, TangentSpace (𝓡 n) y}
     (hY : MDifferentiableAt (𝓡 n) (𝓡 n).tangent
@@ -341,8 +354,8 @@ private theorem inner_immersionSecondFundamentalForm_subtypeVal_sphere (x : sphe
   -- The two sides differ only by unfolding the local name `ι` for the inclusion.
   rfl
 
-/-- The second fundamental form of the unit sphere paired with the outward normal `x`:
-`⟪B_x(v, w), x⟫ = -⟪v, w⟫`. -/
+/-- The second fundamental form of the unit sphere paired with the outward normal {lean}`x`:
+$`\langle B_x(v, w), x\rangle = -\langle v, w\rangle`. -/
 theorem inner_immersionSecondFundamentalFormAt_subtypeVal_sphere (x : sphere (0 : E) 1)
     (v w : TangentSpace (𝓡 n) x) :
     ⟪immersionSecondFundamentalFormAt (leviCivitaConnection 𝓘(ℝ, E) E)
@@ -357,8 +370,8 @@ theorem inner_immersionSecondFundamentalFormAt_subtypeVal_sphere (x : sphere (0 
     (FiberBundle.mdifferentiableAt_extend (𝓡 n) (EuclideanSpace ℝ (Fin n)) w),
     FiberBundle.extend_apply_self, FiberBundle.extend_apply_self]
 
-/-- **The second fundamental form of the unit sphere** in a Euclidean space, with its round metric:
-`B_x(v, w) = -⟪v, w⟫ x`. -/
+/-- *The second fundamental form of the unit sphere* in a Euclidean space, with its round metric:
+$`B_x(v, w) = -\langle v, w\rangle x`. -/
 @[simp]
 theorem immersionSecondFundamentalFormAt_subtypeVal_sphere (x : sphere (0 : E) 1)
     (v w : TangentSpace (𝓡 n) x) :
@@ -377,8 +390,8 @@ theorem immersionSecondFundamentalFormAt_subtypeVal_sphere (x : sphere (0 : E) 1
     mul_one] at h
   rw [← hc, h]
 
-/-- **The shape operator of the unit sphere** in the direction of a vector `ν` at `x` is
-`S_ν = -⟪x, ν⟫ id`. -/
+/-- *The shape operator of the unit sphere* in the direction of a vector {lean}`ν` at {lean}`x` is
+$`S_{\nu} = -\langle x, \nu\rangle \operatorname{id}`. -/
 @[simp]
 theorem immersionShapeOperatorAt_subtypeVal_sphere (x : sphere (0 : E) 1)
     (ν : TangentSpace 𝓘(ℝ, E) (x : E)) :
@@ -393,15 +406,16 @@ theorem immersionShapeOperatorAt_subtypeVal_sphere (x : sphere (0 : E) 1)
   rw [LinearMap.smul_apply, one_apply_eq_self, real_inner_smul_left, key]
   ring
 
-/-- In the outward direction `x`, the shape operator of the unit sphere is `-id`. -/
+/-- In the outward direction {lean}`x`, the shape operator of the unit sphere is
+$`-\operatorname{id}`. -/
 theorem immersionShapeOperatorAt_subtypeVal_sphere_self (x : sphere (0 : E) 1) :
     immersionShapeOperatorAt (I := 𝓡 n) (leviCivitaConnection 𝓘(ℝ, E) E)
       ((↑) : sphere (0 : E) 1 → E) x (x : E) = -1 := by
   rw [immersionShapeOperatorAt_subtypeVal_sphere x (x : E),
     inner_self_eq_one_of_norm_eq_one (norm_eq_of_mem_sphere x), neg_smul, one_smul]
 
-/-- The determinant of the shape operator of the unit sphere `Sⁿ` in the direction `ν` is
-`(-⟪x, ν⟫)ⁿ`. -/
+/-- The determinant of the shape operator of the unit sphere $`S^n` in the direction {lean}`ν` is
+$`(-\langle x, \nu\rangle)^n`. -/
 theorem det_immersionShapeOperatorAt_subtypeVal_sphere (x : sphere (0 : E) 1)
     (ν : TangentSpace 𝓘(ℝ, E) (x : E)) :
     LinearMap.det (immersionShapeOperatorAt (I := 𝓡 n) (leviCivitaConnection 𝓘(ℝ, E) E)
@@ -410,23 +424,24 @@ theorem det_immersionShapeOperatorAt_subtypeVal_sphere (x : sphere (0 : E) 1)
     LinearMap.det_id, mul_one]
   exact congrArg _ (finrank_euclideanSpace_fin (𝕜 := ℝ))
 
-/-- **The outward Gauss–Kronecker curvature of the unit sphere `Sⁿ` is `(-1)ⁿ`**: the
-determinant of `S_x = -id`. For the two-sphere it is `(-1) · (-1) = 1`. -/
+/-- *The outward Gauss–Kronecker curvature of the unit sphere $`S^n` is $`(-1)^n`*: the
+determinant of $`S_x = -id`. For the two-sphere it is $`(-1) \cdot (-1) = 1`. -/
 theorem det_immersionShapeOperatorAt_subtypeVal_sphere_self (x : sphere (0 : E) 1) :
     LinearMap.det (immersionShapeOperatorAt (I := 𝓡 n) (leviCivitaConnection 𝓘(ℝ, E) E)
       ((↑) : sphere (0 : E) 1 → E) x (x : E)) = (-1) ^ n := by
   rw [det_immersionShapeOperatorAt_subtypeVal_sphere x (x : E),
     inner_self_eq_one_of_norm_eq_one (norm_eq_of_mem_sphere x)]
 
-/-- **The inward Gauss–Kronecker curvature of the unit sphere is `1`**: the determinant of
-`S_{-x} = id`. -/
+/-- *The inward Gauss–Kronecker curvature of the unit sphere is $`1`*: the determinant of
+$`S_{-x} = id`. -/
 theorem det_immersionShapeOperatorAt_subtypeVal_sphere_neg (x : sphere (0 : E) 1) :
     LinearMap.det (immersionShapeOperatorAt (I := 𝓡 n) (leviCivitaConnection 𝓘(ℝ, E) E)
       ((↑) : sphere (0 : E) 1 → E) x (-(x : E))) = 1 := by
   rw [det_immersionShapeOperatorAt_subtypeVal_sphere x (-(x : E)), inner_neg_right,
     inner_self_eq_one_of_norm_eq_one (norm_eq_of_mem_sphere x), neg_neg, one_pow]
 
-/-- **The principal curvatures of the unit sphere** in the direction `ν` all equal `-⟪x, ν⟫`. -/
+/-- *The principal curvatures of the unit sphere* in the direction {lean}`ν` all equal
+$`-\langle x, \nu\rangle`. -/
 @[simp]
 theorem immersionPrincipalCurvatures_subtypeVal_sphere (x : sphere (0 : E) 1)
     (ht : (leviCivitaConnection 𝓘(ℝ, E) E).IsTorsionFree) {m : ℕ}
@@ -438,7 +453,7 @@ theorem immersionPrincipalCurvatures_subtypeVal_sphere (x : sphere (0 : E) 1)
     (cov := leviCivitaConnection 𝓘(ℝ, E) E) (f := ((↑) : sphere (0 : E) 1 → E)) (x := x) ht hm
     ν (immersionShapeOperatorAt_subtypeVal_sphere x ν) i
 
-/-- **The outward principal curvatures of the unit sphere are all `-1`.** -/
+/-- *The outward principal curvatures of the unit sphere are all $`-1`.* -/
 theorem immersionPrincipalCurvatures_subtypeVal_sphere_self (x : sphere (0 : E) 1)
     (ht : (leviCivitaConnection 𝓘(ℝ, E) E).IsTorsionFree) {m : ℕ}
     (hm : finrank ℝ (EuclideanSpace ℝ (Fin n)) = m) (i : Fin m) :
@@ -446,8 +461,8 @@ theorem immersionPrincipalCurvatures_subtypeVal_sphere_self (x : sphere (0 : E) 
   rw [immersionPrincipalCurvatures_subtypeVal_sphere x ht hm (x : E) i,
     inner_self_eq_one_of_norm_eq_one (norm_eq_of_mem_sphere x)]
 
-/-- **The inward principal curvatures of the unit sphere are all `1`**: in the direction `-x`
-opposite to the outward normal `x`. -/
+/-- *The inward principal curvatures of the unit sphere are all $`1`*: in the direction $`-x`
+opposite to the outward normal {lean}`x`. -/
 theorem immersionPrincipalCurvatures_subtypeVal_sphere_neg (x : sphere (0 : E) 1)
     (ht : (leviCivitaConnection 𝓘(ℝ, E) E).IsTorsionFree) {m : ℕ}
     (hm : finrank ℝ (EuclideanSpace ℝ (Fin n)) = m) (i : Fin m) :
@@ -455,7 +470,7 @@ theorem immersionPrincipalCurvatures_subtypeVal_sphere_neg (x : sphere (0 : E) 1
   refine (immersionPrincipalCurvatures_subtypeVal_sphere x ht hm _ i).trans ?_
   rw [inner_neg_right, inner_self_eq_one_of_norm_eq_one (norm_eq_of_mem_sphere x), neg_neg]
 
-/-- In the standard orthonormal basis of `T_xSⁿ`, `∑ᵢ B_x(eᵢ, eᵢ) = -n x`. -/
+/-- In the standard orthonormal basis of $`T_x S^n`, $`\sum_i B_x(e_i, e_i) = -n x`. -/
 private theorem sum_immersionSecondFundamentalFormAt_subtypeVal_sphere (x : sphere (0 : E) 1) :
     (∑ i, immersionSecondFundamentalFormAt (leviCivitaConnection 𝓘(ℝ, E) E)
         ((↑) : sphere (0 : E) 1 → E) x (stdOrthonormalBasis ℝ (TangentSpace (𝓡 n) x) i)
@@ -475,8 +490,9 @@ private theorem sum_immersionSecondFundamentalFormAt_subtypeVal_sphere (x : sphe
         rw [Finset.sum_const, Finset.card_univ, hcard, ← Nat.cast_smul_eq_nsmul ℝ, smul_smul,
           mul_neg_one]
 
-/-- **The trace of the second fundamental form of the unit sphere** `Sⁿ` is `tr B = -n x`; for
-the unit two-sphere it is `-2ν` for the outward normal `ν = x`. -/
+/-- *The trace of the second fundamental form of the unit sphere* $`S^n` is
+$`\operatorname{tr} B = -n x`; for the unit two-sphere it is $`-2\nu` for the outward normal
+$`\nu = x`. -/
 theorem metricTrace_immersionSecondFundamentalFormAt_subtypeVal_sphere (x : sphere (0 : E) 1) :
     LinearMap.BilinMap.metricTrace (W := TangentSpace (𝓡 n) x)
       (immersionSecondFundamentalFormAt (leviCivitaConnection 𝓘(ℝ, E) E)
@@ -485,7 +501,7 @@ theorem metricTrace_immersionSecondFundamentalFormAt_subtypeVal_sphere (x : sphe
   simp only [ContinuousLinearMap.toLinearMap₁₂_apply_apply_apply]
   exact sum_immersionSecondFundamentalFormAt_subtypeVal_sphere x
 
-/-- **The mean curvature vector of the unit sphere** `Sⁿ`, `n > 0`, is `H = -x`, minus the
+/-- *The mean curvature vector of the unit sphere* $`S^n`, $`n > 0`, is $`H = -x`, minus the
 outward normal. -/
 theorem immersionMeanCurvatureVector_subtypeVal_sphere (hn : n ≠ 0) (x : sphere (0 : E) 1) :
     (immersionMeanCurvatureVector (I := 𝓡 n) (leviCivitaConnection 𝓘(ℝ, E) E)

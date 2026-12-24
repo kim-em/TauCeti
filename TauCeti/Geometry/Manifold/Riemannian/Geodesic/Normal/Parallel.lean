@@ -17,6 +17,9 @@ public import Mathlib.Analysis.InnerProductSpace.Orthogonal
 public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.AlongCurve.Metric
 
 import TauCeti.Geometry.Manifold.VectorBundle.SectionAlongMap.Regularity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Parallel transport along normal radial geodesics
@@ -29,15 +32,16 @@ vanishes. Metric compatibility proves inner-product preservation, and finite dim
 then gives linear isometry equivalences between the endpoint tangent spaces.
 
 The coefficient extension is auxiliary: all statements on the radial segment use the original
-geometric connection operator. On a prescribed segment containing `0` the construction is
-geometric parallel transport from `p`, and so does not depend on the segment
-(`radialParallelLinearMap_eq_of_mem`); outside the segment it carries no geometric meaning.
-Neither a prescribed parallel frame nor a model scalar equation is assumed.
+geometric connection operator. On a prescribed segment containing $`0` the construction is geometric
+parallel transport from $`p`, and so does not depend on the segment
+({forward (full := TauCeti.Manifold.IsNormalDomain.radialParallelLinearMap_eq_of_mem)}`radialParallelLinearMap_eq_of_mem`);
+outside the segment it carries no geometric meaning. Neither a prescribed parallel frame nor a model
+scalar equation is assumed.
 
 The inverse radial-frame coordinates reconstruct tangent vectors and preserve their norm.
 Differentiating these coordinates reads the covariant derivative in the parallel frame.
 
-See J. M. Lee, *Introduction to Riemannian Manifolds*, second edition, Chapter 4.
+See J. M. Lee, _Introduction to Riemannian Manifolds_, second edition, Chapter 4.
 -/
 
 public noncomputable section
@@ -95,10 +99,10 @@ private theorem radialConnectionExtension_eventuallyEq (h : IsNormalDomain I M p
 /-- The Dyson solution for the normal-frame parallel equation near a closed radial segment.
 
 It is built from an auxiliary smooth extension of the connection coefficients, so it solves the
-geometric coefficient equation only at parameters of the prescribed segment `Icc l r`. When that
-segment contains `0`, its frame reconstruction is geometric parallel transport from `p` along
-the radial geodesic at every parameter of the segment, independently of the segment chosen
-(`radialParallelCoefficients_eq_of_mem`). Outside the segment its values depend on the
+geometric coefficient equation only at parameters of the prescribed segment {lean}`Icc l r`. When
+that segment contains $`0`, its frame reconstruction is geometric parallel transport from {lean}`p`
+along the radial geodesic at every parameter of the segment, independently of the segment chosen
+({forward}`radialParallelCoefficients_eq_of_mem`). Outside the segment its values depend on the
 auxiliary extension. -/
 def radialParallelCoefficients (h : IsNormalDomain I M p U)
     (b : OrthonormalBasis ι ℝ (TangentSpace I p)) (v : TangentSpace I p)
@@ -125,12 +129,13 @@ theorem contDiff_radialParallelCoefficients (h : IsNormalDomain I M p U)
     ((h.contDiff_radialConnectionExtension b v hlr hseg).of_le (m := (n : ℕ∞ω))
       (by simp))).of_le (by exact_mod_cast Nat.le_succ n)
 
-/-- The frame reconstruction of the coefficient propagator at the radial parameter `t`.
+/-- The frame reconstruction of the coefficient propagator at the radial parameter {lean}`t`.
 
-When `t` and `0` both lie in the prescribed segment `Icc l r`, this is parallel transport from
-`p` along the radial geodesic `s ↦ exp_p (s • v)` (see `alongCurve_radialParallel_eq_zero` and
-`radialParallelLinearMap_eq_of_mem`). For other parameters it depends on the auxiliary
-coefficient extension and carries no geometric meaning. -/
+When {lean}`t` and $`0` both lie in the prescribed segment {lean}`Icc l r`, this is parallel
+transport from {lean}`p` along the radial geodesic $`s \mapsto \exp_p (s \cdot v)` (see
+{forward}`alongCurve_radialParallel_eq_zero` and {forward}`radialParallelLinearMap_eq_of_mem`). For
+other parameters it depends on the auxiliary coefficient extension and carries no geometric meaning.
+-/
 def radialParallelLinearMap (h : IsNormalDomain I M p U)
     (b : OrthonormalBasis ι ℝ (TangentSpace I p))
     (v : TangentSpace I p) {l r : ℝ} (hlr : l ≤ r) (hseg : ∀ t ∈ Icc l r, t • v ∈ U) (t : ℝ) :
@@ -141,7 +146,7 @@ def radialParallelLinearMap (h : IsNormalDomain I M p U)
   map_smul' c a := by simp
 
 /-- The radial transport map reconstructs the Dyson solution in the moving orthonormal frame.
-This is parallel transport only at parameters of a prescribed segment containing `0`. -/
+This is parallel transport only at parameters of a prescribed segment containing $`0`. -/
 theorem radialParallelLinearMap_apply (h : IsNormalDomain I M p U)
     (b : OrthonormalBasis ι ℝ (TangentSpace I p))
     (v : TangentSpace I p) {l r : ℝ} (hlr : l ≤ r)
@@ -606,7 +611,7 @@ theorem radialTransverseIsometry_apply (h : IsNormalDomain I M p U)
   exact h.radialParallelIsometry_apply b v hr hseg ⟨le_rfl, hr.le⟩ htseg a
 
 /-- Radial parallel transport is independent of the auxiliary orthonormal basis and the
-prescribed segment: transports on two segments containing `0` agree at every common parameter. -/
+prescribed segment: transports on two segments containing $`0` agree at every common parameter. -/
 theorem radialParallelLinearMap_eq_of_mem (h : IsNormalDomain I M p U)
     (b : OrthonormalBasis ι ℝ (TangentSpace I p))
     {κ : Type*} [Fintype κ] [LinearOrder κ] [LocallyFiniteOrderBot κ]
@@ -657,7 +662,7 @@ theorem radialParallelLinearMap_eq_of_mem (h : IsNormalDomain I M p U)
   rw [h.radialParallelLinearMap_apply_zero b v hlr hseg a,
     h.radialParallelLinearMap_apply_zero b' v hlr' hseg' a]
 
-/-- The coefficient propagators for two segments containing `0` agree at every common
+/-- The coefficient propagators for two segments containing $`0` agree at every common
 parameter. -/
 theorem radialParallelCoefficients_eq_of_mem (h : IsNormalDomain I M p U)
     (b : OrthonormalBasis ι ℝ (TangentSpace I p)) (v : TangentSpace I p)
@@ -675,7 +680,7 @@ theorem radialParallelCoefficients_eq_of_mem (h : IsNormalDomain I M p U)
   simpa only [radialParallelLinearMap_apply, h.inner_normalFrameExpansion b hq,
     OrthonormalBasis.coe_toBasis_repr_apply, OrthonormalBasis.repr_apply_apply] using hk
 
-/-- The radial parallel isometries for two segments containing `0` agree at every common
+/-- The radial parallel isometries for two segments containing $`0` agree at every common
 parameter. -/
 theorem radialParallelIsometry_eq_of_mem (h : IsNormalDomain I M p U)
     (b : OrthonormalBasis ι ℝ (TangentSpace I p)) (v : TangentSpace I p)
@@ -687,8 +692,8 @@ theorem radialParallelIsometry_eq_of_mem (h : IsNormalDomain I M p U)
     rw [radialParallelIsometry_apply, radialParallelIsometry_apply]
     exact h.radialParallelLinearMap_eq_of_mem b b v hlr.le hseg h0 hlr'.le hseg' h0' ht ht' a
 
-/-- The transverse isometries for two radial segments `Icc 0 r` and `Icc 0 r'` agree at every
-common parameter. -/
+/-- The transverse isometries for two radial segments {lean}`Icc 0 r` and {lean}`Icc 0 r'` agree at
+every common parameter. -/
 theorem radialTransverseIsometry_eq_of_mem (h : IsNormalDomain I M p U)
     (b : OrthonormalBasis ι ℝ (TangentSpace I p)) (v : TangentSpace I p) {r r' t : ℝ}
     (hr : 0 < r) (hseg : ∀ u ∈ Icc 0 r, u • v ∈ U) (htseg : t ∈ Icc 0 r)
@@ -700,9 +705,9 @@ theorem radialTransverseIsometry_eq_of_mem (h : IsNormalDomain I M p U)
     exact h.radialParallelLinearMap_eq_of_mem b b v hr.le hseg ⟨le_rfl, hr.le⟩ hr'.le hseg'
       ⟨le_rfl, hr'.le⟩ htseg htseg' a
 
-/-- If `(t - τ) • v ∈ U` on `[l, r]` in a normal domain `U` and `τ ∈ [l, r]`, every
-vector at `p` extends to a field along `t ↦ exp_p ((t - τ) • v)` with that value at `τ`,
-smooth and parallel on `[l, r]`. -/
+/-- If $`(t - \tau) \cdot v \in U` on $`[l, r]` in a normal domain {lean}`U` and $`\tau \in [l, r]`,
+every vector at {lean}`p` extends to a field along $`t \mapsto \exp_p ((t - \tau) \cdot v)` with
+that value at {lean}`τ`, smooth and parallel on $`[l, r]`. -/
 theorem exists_parallel_sub_smul (h : IsNormalDomain I M p U)
     (v : TangentSpace I p) {l r τ : ℝ} (hτ : τ ∈ Icc l r)
     (hseg : ∀ t ∈ Icc l r, (t - τ) • v ∈ U) (z : TangentSpace I p) :
@@ -748,8 +753,8 @@ theorem exists_parallel_sub_smul (h : IsNormalDomain I M p U)
     rw [hzero, smul_zero] at hcomp
     exact hcomp
 
-/-- A curve agreeing with a translated radial geodesic on an open set containing `[l, r]`
-has a smooth parallel field on that interval with any prescribed value at `τ ∈ [l, r]`. -/
+/-- A curve agreeing with a translated radial geodesic on an open set containing $`[l, r]`
+has a smooth parallel field on that interval with any prescribed value at $`\tau \in [l, r]`. -/
 theorem exists_parallel_of_eqOn {p : M} {U : Set (TangentSpace I p)}
     (h : IsNormalDomain I M p U) (v : TangentSpace I p) {l r τ : ℝ} (hτ : τ ∈ Icc l r)
     (hseg : ∀ t ∈ Icc l r, (t - τ) • v ∈ U) {γ : ℝ → M} {s : Set ℝ}

@@ -8,18 +8,21 @@ module
 public import TauCeti.Geometry.Manifold.Diffeomorph.Descent
 public import TauCeti.Geometry.Manifold.Riemannian.SL2Tilde.Projection
 
+set_option doc.verso true
+
 /-!
 # Descending Sasaki isometries to the hyperbolic plane
 
-An isometry of `SL₂ℝ~` carrying projection fibres onto projection fibres induces a unique
-Riemannian isometry of the hyperbolic plane. An analytic section of the hyperbolic
-projection and `Diffeomorph.existsUnique_descend` construct the base map and its smooth
-inverse. The existing `SL2Tilde.exists_isometry_of_projection_eq` proves the isometry law
-from preservation of the pullback metric.
-Conversely, a commuting base isometry implies the precise fibre equivalence needed for
-descent. No diffeomorphism of the base is assumed as input.
+An isometry of $`\widetilde{\mathrm{SL}_2\mathbb{R}}` carrying projection fibres onto projection
+fibres induces a unique Riemannian isometry of the hyperbolic plane. An analytic section of the
+hyperbolic projection and {name}`Diffeomorph.existsUnique_descend` construct the base map and its
+smooth inverse. The existing
+{name (full := TauCeti.SL2Tilde.exists_isometry_of_projection_eq)}`SL2Tilde.exists_isometry_of_projection_eq`
+proves the isometry law from preservation of the pullback metric. Conversely, a commuting base
+isometry implies the precise fibre equivalence needed for descent. No diffeomorphism of the base is
+assumed as input.
 
-Reference: P. Scott, *The geometries of 3-manifolds*, Section 4, pp. 464–465.
+Reference: P. Scott, _The geometries of 3-manifolds_, Section 4, pp. 464–465.
 -/
 
 public noncomputable section

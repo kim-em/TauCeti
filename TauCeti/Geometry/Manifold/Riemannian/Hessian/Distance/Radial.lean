@@ -12,21 +12,23 @@ public import Mathlib.Analysis.InnerProductSpace.Orthogonal
 public import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Restrict
 import TauCeti.Analysis.Normed.Module.Ball
 
+set_option doc.verso true
+
 /-!
 # Radial Hessian endomorphisms and exponential Jacobi fields
 
 On a metric normal ball, the distance gradient is the unit radial velocity. Its covariant
 derivative restricts to a symmetric endomorphism of the orthogonal complement of that radial
-direction. For a smooth family of unit initial directions `e(u)`, the transverse variation
+direction. For a smooth family of unit initial directions $`e(u)`, the transverse variation
 is the actual exponential Jacobi field
 
-`J(s) = d(exp_p)_(s e(u)) (s e'(u))`.
+$`J(s) = d(\exp_p)_{s e(u)} (s e'(u))`.
 
-Torsion-free mixed differentiation gives `D_s J = ∇_J grad r`. Pairing this identity gives
-the distance Hessian directly in terms of the native Jacobi field and its native along-curve
-covariant derivative. All results retain actual metric normal-ball hypotheses.
+Torsion-free mixed differentiation gives $`D_s J = \nabla_J \operatorname{grad} r`. Pairing this
+identity gives the distance Hessian directly in terms of the native Jacobi field and its native
+along-curve covariant derivative. All results retain actual metric normal-ball hypotheses.
 
-See J. M. Lee, *Introduction to Riemannian Manifolds*, second edition, Chapter 11.
+See J. M. Lee, _Introduction to Riemannian Manifolds_, second edition, Chapter 11.
 -/
 
 public noncomputable section

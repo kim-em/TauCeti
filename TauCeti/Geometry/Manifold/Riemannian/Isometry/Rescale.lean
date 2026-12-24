@@ -7,20 +7,24 @@ module
 
 public import TauCeti.Geometry.Manifold.Riemannian.Isometry.Local
 public import TauCeti.Geometry.Manifold.VectorBundle.Riemannian.Conformal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Local Riemannian isometries under conformal rescaling
 
-Multiplying the source metric `gM` by a positive `C^n` function `cM` and the target metric `gN` by
-a positive `C^m` function `cN` that agree along a map `f : M → N` (`cN ∘ f = cM`) scales both sides
-of the inner-product preservation identity by the same positive factor at every point. Consequently
-`f` is a local Riemannian isometry for the rescaled metrics if and only if it is a local Riemannian
-isometry for the original metrics.
+Multiplying the source metric $`g_M` by a positive $`C^n` function $`c_M` and the target metric
+$`g_N` by a positive $`C^m` function $`c_N` that agree along a map $`f : M \to N`
+($`c_N \circ f = c_M`) scales both sides of the inner-product preservation identity by the same
+positive factor at every point. Consequently $`f` is a local Riemannian isometry for the rescaled
+metrics if and only if it is a local Riemannian isometry for the original metrics.
 
 ## Main results
 
-* `Bundle.ContMDiffRiemannianMetric.isLocalRiemannianIsometry_rescale_iff`: compatible positive
-  rescalings of the source and target metrics preserve and reflect local Riemannian isometries.
+* {forward}`Bundle.ContMDiffRiemannianMetric.isLocalRiemannianIsometry_rescale_iff`: compatible
+  positive rescalings of the source and target metrics preserve and reflect local Riemannian
+  isometries.
 -/
 
 public section

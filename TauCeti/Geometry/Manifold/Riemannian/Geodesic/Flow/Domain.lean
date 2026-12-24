@@ -9,24 +9,26 @@ public import TauCeti.Geometry.Manifold.Riemannian.Geodesic.Escape
 public import TauCeti.Geometry.Manifold.Riemannian.Geodesic.Flow.Basic
 public import Mathlib.MeasureTheory.Constructions.BorelSpace.Basic
 
+set_option doc.verso true
+
 /-!
 # Measurability and closedness of prefixes of the geodesic flow domain
 
-Let `Z : P → TM` be a continuous family of initial tangent vectors, `D ⊆ M` a closed set and
-`u` a real number. The parameters `p` whose maximal geodesic is defined on `[0, u]` and stays in
-`D` there form a measurable set, for any measurable structure on `P` containing the open sets.
+Let $`Z : P \to TM` be a continuous family of initial tangent vectors, $`D \subseteq M` a closed set
+and $`u` a real number. The parameters $`p` whose maximal geodesic is defined on $`[0, u]` and stays
+in $`D` there form a measurable set, for any measurable structure on $`P` containing the open sets.
 
-The condition that `u` lies in the maximal geodesic interval is open in `p`, because the domain of
-the geodesic flow is open (`TauCeti.Manifold.isOpen_setOfPred_mem_geodesicInterval`). On this open
-set the whole interval `[0, u]` lies in the maximal interval, the geodesic at each fixed time
-depends continuously on `p` (`TauCeti.Manifold.contMDiffOn_maximalGeodesic`), and staying in `D`
-up to time `u` is an intersection of relatively closed conditions. Neither a common lifetime for
-all parameters nor geodesics that stay in `D` for all times are needed.
+The condition that $`u` lies in the maximal geodesic interval is open in $`p`, because the domain of
+the geodesic flow is open ({name}`TauCeti.Manifold.isOpen_setOfPred_mem_geodesicInterval`). On this
+open set the whole interval $`[0, u]` lies in the maximal interval, the geodesic at each fixed time
+depends continuously on $`p` ({name}`TauCeti.Manifold.contMDiffOn_maximalGeodesic`), and staying in
+$`D` up to time $`u` is an intersection of relatively closed conditions. Neither a common lifetime
+for all parameters nor geodesics that stay in $`D` for all times are needed.
 
-When `D` is moreover compact, this set of parameters is even closed: the conjunction of the open
-condition of being defined at time `u` with the closed condition of staying in `D` is closed,
-because a maximal geodesic that stays in a compact set on `[0, u)` is defined at time `u`
-(`TauCeti.Manifold.mem_geodesicInterval_of_isCompact_of_mapsTo_Ico`).
+When $`D` is moreover compact, this set of parameters is even closed: the conjunction of the open
+condition of being defined at time $`u` with the closed condition of staying in $`D` is closed,
+because a maximal geodesic that stays in a compact set on $`[0, u)` is defined at time $`u`
+({name}`TauCeti.Manifold.mem_geodesicInterval_of_isCompact_of_mapsTo_Ico`).
 
 This is the measurability input for times, such as cut times, defined as suprema of the times up to
 which a geodesic stays in a closed set and satisfies a measurable condition.
@@ -46,8 +48,9 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [IsContMDiffRiemannianBundle I ∞ E (fun x : M ↦ TangentSpace I x)]
   {P : Type*} [TopologicalSpace P]
 
-/-- For a continuous family `Z` of initial tangent vectors and a compact set `K`, the parameters
-whose maximal geodesic is defined and lies in `K` on `[0, t]` form a closed set. -/
+/-- For a continuous family {lean}`Z` of initial tangent vectors and a compact set {lean}`K`, the
+parameters whose maximal geodesic is defined and lies in {lean}`K` on $`[0, t]` form a closed set.
+-/
 theorem isClosed_setOfPred_Icc_subset_geodesicInterval_inter_preimage
     {Z : P → TangentBundle I M} (hZ : Continuous Z) {K : Set M} (hK : IsCompact K) (t : ℝ) :
     IsClosed {q | Icc 0 t ⊆ geodesicInterval I M (Z q).proj (Z q).snd ∩
@@ -65,8 +68,9 @@ theorem isClosed_setOfPred_Icc_subset_geodesicInterval_inter_preimage
 
 variable [MeasurableSpace P] [OpensMeasurableSpace P]
 
-/-- For a continuous family `Z` of initial tangent vectors and a closed set `D`, the parameters
-whose maximal geodesic is defined on `[0, u]` and maps `[0, u]` into `D` form a measurable set. -/
+/-- For a continuous family {lean}`Z` of initial tangent vectors and a closed set {lean}`D`, the
+parameters whose maximal geodesic is defined on $`[0, u]` and maps $`[0, u]` into {lean}`D` form a
+measurable set. -/
 theorem measurableSet_setOfPred_Icc_subset_geodesicInterval_and_mapsTo
     {Z : P → TangentBundle I M} (hZ : Continuous Z) {D : Set M} (hD : IsClosed D) (u : ℝ) :
     MeasurableSet {p | Icc 0 u ⊆ geodesicInterval I M (Z p).proj (Z p).snd ∧

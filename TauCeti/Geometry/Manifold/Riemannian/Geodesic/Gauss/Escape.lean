@@ -9,6 +9,8 @@ public import TauCeti.Geometry.Manifold.Riemannian.Geodesic.Gauss.Polar.Basic
 public import TauCeti.Geometry.Manifold.Riemannian.Geodesic.RadialLength
 import TauCeti.Topology.Order.Interval.Basic
 
+set_option doc.verso true
+
 /-!
 # The escape estimate for normal neighbourhoods
 
@@ -19,12 +21,15 @@ to a point in the smaller ball when the path leaves the larger domain.
 
 ## References
 
-* The Apache-2.0 `frenzymath/Poincare-Conjecture` formalization, revision
-  `24f32e4d600878bfaac6bc2f2f9324175571c321`, especially
-  `DoCarmoLib/Riemannian/Exponential/NormalBallEDist.lean` and
-  `DoCarmoLib/Riemannian/Exponential/MinimizingPathPiecewise.lean`.
-* M. P. do Carmo, *Riemannian Geometry*, Birkhäuser, 1992, Ch. 3, §3, Proposition 3.6.
-* J. M. Lee, *Introduction to Riemannian Manifolds*, Springer, 2018, Ch. 6, Prop. 6.11.
+* The Apache-2.0 [frenzymath/Poincare-Conjecture](https://github.com/frenzymath/Poincare-Conjecture)
+  formalization, revision
+  [24f32e4d600878bfaac6bc2f2f9324175571c321](https://github.com/frenzymath/Poincare-Conjecture/commit/24f32e4d600878bfaac6bc2f2f9324175571c321),
+  especially
+  [DoCarmoLib/Riemannian/Exponential/NormalBallEDist.lean](https://github.com/frenzymath/Poincare-Conjecture/blob/24f32e4d600878bfaac6bc2f2f9324175571c321/DoCarmoLib/Riemannian/Exponential/NormalBallEDist.lean)
+  and
+  [DoCarmoLib/Riemannian/Exponential/MinimizingPathPiecewise.lean](https://github.com/frenzymath/Poincare-Conjecture/blob/24f32e4d600878bfaac6bc2f2f9324175571c321/DoCarmoLib/Riemannian/Exponential/MinimizingPathPiecewise.lean).
+* M. P. do Carmo, _Riemannian Geometry_, Birkhäuser, 1992, Ch. 3, §3, Proposition 3.6.
+* J. M. Lee, _Introduction to Riemannian Manifolds_, Springer, 2018, Ch. 6, Prop. 6.11.
 -/
 
 public section
@@ -45,9 +50,10 @@ variable [FiniteDimensional ℝ E] [I.Boundaryless]
   [RiemannianBundle (fun x : M ↦ TangentSpace I x)] [IsManifold I ∞ M]
   [IsContMDiffRiemannianBundle I ∞ E (fun x : M ↦ TangentSpace I x)]
 
-/-- **The escape estimate for a normal neighbourhood.** If a `C¹` path starts at the centre
-`p` of a normal domain `U` and meets the complement of `riemannianExp p '' U`, then its length is
-at least `ENNReal.ofReal r` whenever `0 < r` and `Metric.closedBall 0 r ⊆ U`. -/
+/-- *The escape estimate for a normal neighbourhood.* If a $`C^1` path starts at the centre
+{lean}`p` of a normal domain {lean}`U` and meets the complement of
+$`\operatorname{riemannianExp}(p) '' U`, then its length is at least {lean}`ENNReal.ofReal r`
+whenever $`0 < r` and {lean}`Metric.closedBall 0 r ⊆ U`. -/
 theorem IsNormalDomain.pathELength_escape
     {p : M} {U : Set (TangentSpace I p)} {r : ℝ}
     (h : IsNormalDomain I M p U)
@@ -111,7 +117,7 @@ theorem IsNormalDomain.pathELength_escape
   exact hbound.trans (Manifold.pathELength_mono (a := 0) (b := T)
     (a' := 0) (b' := 1) le_rfl hT01.2)
 
-/-- A `C¹` competitor that starts at the centre and leaves the larger normal domain is strictly
+/-- A $`C^1` competitor that starts at the centre and leaves the larger normal domain is strictly
 longer than the radial segment to a point in a smaller normal ball. -/
 theorem IsNormalDomain.pathELength_riemannianExp_smul_lt_of_not_mapsTo
     {p : M} {U : Set (TangentSpace I p)} {r : ℝ}

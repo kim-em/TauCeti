@@ -11,25 +11,28 @@ public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import TauCeti.Geometry.Manifold.MFDeriv.NormedSpace
 import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 
+set_option doc.verso true
+
 /-!
 # Chain rules for Riemannian gradients
 
-The gradient within a subset is the fibrewise Riesz dual of `mvfderivWithin`. This gives a
+The gradient within a subset is the fibrewise Riesz dual of {name}`mvfderivWithin`. This gives a
 relative gradient calculus on manifolds with boundary or corners, with unique differentiability
 required by the chain rules rather than by the definition.
 
 For a map between Riemannian manifolds, the gradient of a composite is obtained by pulling the
-metric dual of the target gradient back along the differential, then taking the Riesz dual in
-the source. Thus the metric adjoint of the differential transports the target gradient to the
-source gradient. Scalar postcomposition gives `grad (g ∘ f) = g'(f) • grad f`.
+metric dual of the target gradient back along the differential, then taking the Riesz dual in the
+source. Thus the metric adjoint of the differential transports the target gradient to the source
+gradient. Scalar postcomposition gives
+$`\operatorname{grad}(g \circ f) = g'(f) \cdot \operatorname{grad}(f)`.
 
-The construction uses `Riemannian.Tensor.rieszDual`; the chain rules use Mathlib's
-`mvfderivWithin_comp` and its unrestricted specialization. No regularity of the metric beyond its
-pointwise Riemannian bundle structure is needed.
+The construction uses {name}`Riemannian.Tensor.rieszDual`; the chain rules use Mathlib's
+{name}`mvfderivWithin_comp` and its unrestricted specialization. No regularity of the metric beyond
+its pointwise Riemannian bundle structure is needed.
 
 ## References
 
-* John M. Lee, *Introduction to Smooth Manifolds*, second edition, Chapter 13.
+* John M. Lee, _Introduction to Smooth Manifolds_, second edition, Chapter 13.
 -/
 
 public section
@@ -99,8 +102,8 @@ theorem mgradient_comp (hg : MDifferentiableAt I' 𝓘(ℝ) g (φ x))
 
 end Composition
 
-/-- The inner product with the gradient of a continuous linear functional `ℓ` applied to a map
-`g` into a vector space is `ℓ` applied to the derivative of `g`. -/
+/-- The inner product with the gradient of a continuous linear functional {lean}`ℓ` applied to a map
+{lean}`g` into a vector space is {lean}`ℓ` applied to the derivative of {lean}`g`. -/
 theorem _root_.ContinuousLinearMap.inner_mgradient_comp {F : Type*} [NormedAddCommGroup F]
     [NormedSpace ℝ F] (ℓ : F →L[ℝ] ℝ) {g : M → F} (hg : MDifferentiableAt I 𝓘(ℝ, F) g x)
     (v : TangentSpace I x) :
@@ -155,15 +158,17 @@ theorem mgradient_comp_deriv {g : ℝ → ℝ} (hg : DifferentiableAt ℝ g (f x
     mgradient I (g ∘ f) x = deriv g (f x) • mgradient I f x :=
   mgradient_comp_hasDerivAt hg.hasDerivAt hf
 
-/-- The gradient of `e^{t f}`: `grad (e^{t f}) = (t e^{t f}) • grad f`. -/
+/-- The gradient of $`e^{t f}`:
+$`\operatorname{grad}(e^{t f}) = (t e^{t f}) \cdot \operatorname{grad} f`. -/
 theorem mgradient_exp_const_mul (t : ℝ) (hf : MDifferentiableAt I 𝓘(ℝ) f x) :
     mgradient I (fun y ↦ Real.exp (t * f y)) x = (t * Real.exp (t * f x)) • mgradient I f x := by
   rw [mul_comm t]
   exact mgradient_comp_hasDerivAt (g := fun s ↦ Real.exp (t * s))
     (by simpa using ((hasDerivAt_id (f x)).const_mul t).exp) hf
 
-/-- The gradient of the logarithm of a function: `grad (log f) = f⁻¹ • grad f`. At a zero of `f`
-both sides vanish, since `Real.log 0 = 0` and `0⁻¹ = 0`. -/
+/-- The gradient of the logarithm of a function:
+$`\operatorname{grad}(\log f) = f^{-1} \cdot \operatorname{grad}(f)`. At a zero of {lean}`f` both
+sides vanish, since {lean}`Real.log 0 = 0` and $`0^{-1} = 0`. -/
 theorem mgradient_log (hf : MDifferentiableAt I 𝓘(ℝ) f x) :
     mgradient I (fun y ↦ Real.log (f y)) x = (f x)⁻¹ • mgradient I f x := by
   rcases eq_or_ne (f x) 0 with hx | hx

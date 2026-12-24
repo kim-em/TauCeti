@@ -8,54 +8,58 @@ module
 public import TauCeti.Geometry.Manifold.Riemannian.Geodesic.FreeLoop.Coherence
 public import TauCeti.Topology.Category.TopCat.ClosedEmbedding
 public import TauCeti.Topology.Homotopy.HomotopyGroup.CompactApproximation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The colimit of the distance cuts is weakly equivalent to the free loop space
 
-Let `M` be a Riemannian manifold whose distance is the Riemannian distance, and let `r` be a
-radius such that the tangent ball of radius `r` at every point is a normal domain. For cut-offs
-`δ n i < r` which grow from each stage to the next and start positive, the distance cuts
+Let $`M` be a Riemannian manifold whose distance is the Riemannian distance, and let $`r` be a
+radius such that the tangent ball of radius $`r` at every point is a normal domain. For cut-offs
+$`\delta n i < r` which grow from each stage to the next and start positive, the distance cuts
 
-`𝓛ⁿM = {q ∈ Mⁿ⁺¹ | d(qᵢ, qᵢ₋₁) ≤ δ n i}`
+$`\mathcal{L}^nM = \{q \in M^{n+1} \mid d(q_i, q_{i-1}) \le \delta(n, i)\}`
 
-form a sequence `𝓛⁰M → 𝓛¹M → ⋯` whose maps repeat the first vertex
-(`TauCeti.cyclicDistanceCutFunctor`), and the closed broken geodesics `geoⁿ : 𝓛ⁿM → 𝓛M` through
-the tuples form a cocone over it (`TauCeti.Manifold.cyclicDistanceCutCocone`). This file shows
-that the map
+form a sequence $`\mathcal{L}^0M \to \mathcal{L}^1M \to \cdots` whose maps repeat the first vertex
+({name}`TauCeti.cyclicDistanceCutFunctor`), and the closed broken geodesics
+$`\operatorname{geo}^n : \mathcal{L}^nM \to \mathcal{L}M` through the tuples form a cocone over it
+({name}`TauCeti.Manifold.cyclicDistanceCutCocone`). This file shows that the map
 
-`colim geoⁿ : colimₙ 𝓛ⁿM → 𝓛M`
+$`\operatorname{colim} \operatorname{geo}^n : \operatorname{colim}_n \mathcal{L}^nM \to \mathcal{L}M`
 
-from the colimit of the sequence in `TopCat`, with its final topology, to the free Moore loop space
-is a weak homotopy equivalence
-(`TauCeti.Manifold.isWeakHomotopyEquivalence_desc_cyclicDistanceCutCocone`). This is Abouzaid's
-comparison of the broken-geodesic approximation with the free loop space, in its weak form. The
-same holds for a union `S` of path components of the free loop space, such as the contractible
-loops `𝓛₀M`, with the parts `(geoⁿ)⁻¹(S)` of the distance cuts in place of the `𝓛ⁿM`
-(`TauCeti.Manifold.isWeakHomotopyEquivalence_desc_restrictPreimage_cyclicDistanceCutCocone`).
+from the colimit of the sequence in {name}`TopCat`, with its final topology, to the free Moore loop
+space is a weak homotopy equivalence
+({forward}`TauCeti.Manifold.isWeakHomotopyEquivalence_desc_cyclicDistanceCutCocone`). This is
+Abouzaid's comparison of the broken-geodesic approximation with the free loop space, in its weak
+form. The same holds for a union $`S` of path components of the free loop space, such as the
+contractible loops $`\mathcal{L}_0M`, with the parts $`(\operatorname{geo}^n)^{-1}(S)` of the
+distance cuts in place of the $`\mathcal{L}^nM`
+({forward}`TauCeti.Manifold.isWeakHomotopyEquivalence_desc_restrictPreimage_cyclicDistanceCutCocone`).
 
-Both statements combine two facts. The cocone of broken geodesics approximates the free loop
-space coherently on compact sets
-(`TauCeti.Manifold.isCoherentCompactApprox_cyclicDistanceCutCocone`), by sampling loops,
-straightening their arcs into geodesic segments and sliding the vertices of a broken geodesic
-along it. The maps of the sequence of distance cuts are closed embeddings of
-Hausdorff spaces (`TauCeti.isClosedEmbedding_cyclicDistanceCutFunctor_map_succ`), so the colimit
-approximates itself coherently, every compact subset of it lying in a single stage
-(`TauCeti.TopCat.isCoherentCompactApprox_of_isColimit`). A morphism between two coherent
+Both statements combine two facts. The cocone of broken geodesics approximates the free loop space
+coherently on compact sets
+({name}`TauCeti.Manifold.isCoherentCompactApprox_cyclicDistanceCutCocone`), by sampling loops,
+straightening their arcs into geodesic segments and sliding the vertices of a broken geodesic along
+it. The maps of the sequence of distance cuts are closed embeddings of Hausdorff spaces
+({name}`TauCeti.isClosedEmbedding_cyclicDistanceCutFunctor_map_succ`), so the colimit approximates
+itself coherently, every compact subset of it lying in a single stage
+({name}`TauCeti.TopCat.isCoherentCompactApprox_of_isColimit`). A morphism between two coherent
 approximations of the same diagram is a weak homotopy equivalence
-(`CategoryTheory.Limits.Cocone.IsCoherentCompactApprox.isWeakHomotopyEquivalence`).
+({name}`CategoryTheory.Limits.Cocone.IsCoherentCompactApprox.isWeakHomotopyEquivalence`).
 
 ## Main results
 
-* `TauCeti.Manifold.isWeakHomotopyEquivalence_desc_cyclicDistanceCutCocone`: the map from the
-  colimit of the distance cuts to the free loop space is a weak homotopy equivalence.
-* `TauCeti.Manifold.isWeakHomotopyEquivalence_desc_restrictPreimage_cyclicDistanceCutCocone`: the
-  same over a union of path components of the free loop space.
+* {forward}`TauCeti.Manifold.isWeakHomotopyEquivalence_desc_cyclicDistanceCutCocone`: the map from
+  the colimit of the distance cuts to the free loop space is a weak homotopy equivalence.
+* {forward}`TauCeti.Manifold.isWeakHomotopyEquivalence_desc_restrictPreimage_cyclicDistanceCutCocone`:
+  the same over a union of path components of the free loop space.
 
 ## References
 
-* M. Abouzaid, *Symplectic cohomology and Viterbo's theorem*, in *Free loop spaces in geometry and
+* M. Abouzaid, _Symplectic cohomology and Viterbo's theorem_, in *Free loop spaces in geometry and
   topology*, IRMA Lect. Math. Theor. Phys. 24, Eur. Math. Soc., 2015, §11.2, Proposition 11.2.4.
-* J. Milnor, *Morse theory*, Annals of Mathematics Studies 51, Princeton University Press, 1963,
+* J. Milnor, _Morse theory_, Annals of Mathematics Studies 51, Princeton University Press, 1963,
   §16.
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Floer homology with DG coefficients.
   Applications to cotangent bundles*, arXiv:2404.07953, §4.3.
@@ -82,10 +86,11 @@ variable
   {δ : (n : ℕ) → Fin (n + 1) → ℝ}
 
 include hr in
-/-- **The colimit of the distance cuts is weakly equivalent to the free loop space.** Let the
-cut-offs `δ n i < r` grow from each stage to the next and start positive. For every colimit `c` of
-the sequence of distance cuts `𝓛⁰M → 𝓛¹M → ⋯` in `TopCat`, the map `colim geoⁿ : c → 𝓛M` induced
-by the broken geodesics is a weak homotopy equivalence. -/
+/-- *The colimit of the distance cuts is weakly equivalent to the free loop space.* Let the cut-offs
+$`\delta n i < r` grow from each stage to the next and start positive. For every colimit {lean}`c`
+of the sequence of distance cuts $`\mathcal{L}^0M \to \mathcal{L}^1M \to \cdots` in {name}`TopCat`,
+the map $`\operatorname{colim} \operatorname{geo}^n : c \to \mathcal{L}M` induced by the broken
+geodesics is a weak homotopy equivalence. -/
 theorem isWeakHomotopyEquivalence_desc_cyclicDistanceCutCocone (hpos : 0 < δ 0 0)
     (hlt : ∀ n i, δ n i < r) (hδ : ∀ n i j, δ n i ≤ δ (n + 1) j)
     {c : Cocone (cyclicDistanceCutFunctor M hpos.le hδ)} (hc : IsColimit c) :
@@ -100,11 +105,12 @@ theorem isWeakHomotopyEquivalence_desc_cyclicDistanceCutCocone (hpos : 0 < δ 0 
     (isCoherentCompactApprox_cyclicDistanceCutCocone hr hpos hlt hδ)
 
 include hr in
-/-- **The colimit of the distance cuts over a union of path components is weakly equivalent to
-it.** Let the cut-offs `δ n i < r` grow from each stage to the next and start positive, and let
-`S` be a union of path components of the free loop space, such as the contractible loops. For
-every colimit `c` in `TopCat` of the sequence of the parts `(geoⁿ)⁻¹(S)` of the distance cuts over
-`S`, the map `c → S` induced by the broken geodesics is a weak homotopy equivalence. -/
+/-- *The colimit of the distance cuts over a union of path components is weakly equivalent to it.*
+Let the cut-offs $`\delta n i < r` grow from each stage to the next and start positive, and let
+{lean}`S` be a union of path components of the free loop space, such as the contractible loops. For
+every colimit {lean}`c` in {name}`TopCat` of the sequence of the parts
+$`(\operatorname{geo}^n)^{-1}(S)` of the distance cuts over {lean}`S`, the map $`c \to S` induced by
+the broken geodesics is a weak homotopy equivalence. -/
 theorem isWeakHomotopyEquivalence_desc_restrictPreimage_cyclicDistanceCutCocone
     {S : Set (MooreFreeLoopSpace M)} (hS : ∀ γ ∈ S, pathComponent γ ⊆ S) (hpos : 0 < δ 0 0)
     (hlt : ∀ n i, δ n i < r) (hδ : ∀ n i j, δ n i ≤ δ (n + 1) j)

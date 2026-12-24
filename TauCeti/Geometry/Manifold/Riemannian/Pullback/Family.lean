@@ -8,6 +8,8 @@ module
 public import TauCeti.Geometry.Manifold.Riemannian.Pullback.Basic
 public import TauCeti.Geometry.Manifold.VectorBundle.Riemannian.Family
 
+set_option doc.verso true
+
 /-!
 # Pullback of smooth metric families
 

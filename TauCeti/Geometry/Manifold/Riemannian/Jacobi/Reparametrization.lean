@@ -8,41 +8,45 @@ module
 public import TauCeti.Geometry.Manifold.Riemannian.Jacobi.Basic
 import TauCeti.Geometry.Manifold.IsManifold.Basic
 import TauCeti.Geometry.Manifold.Riemannian.Geodesic.Reparametrization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Jacobi fields under affine reparametrization
 
-Let `V` be a Jacobi field along a geodesic `γ` on a parameter set `s`, and let `φ t = a * t + b`
-map a parameter set `u` with unique derivatives into `s`. Then `t ↦ V (φ t)` is a Jacobi field along
-the reparametrized geodesic `γ ∘ φ` on `u`. Its covariant derivative at `t` is `a` times the
-covariant derivative of `V` at `φ t`, so the initial data `(V(t₀), D_t V(t₀))` of the
-reparametrized field are `(V(φ t₀), a D_t V(φ t₀))`.
+Let $`V` be a Jacobi field along a geodesic $`\gamma` on a parameter set $`s`, and let
+$`\varphi(t) = a \cdot t + b` map a parameter set $`u` with unique derivatives into $`s`. Then
+$`t \mapsto V(\varphi(t))` is a Jacobi field along the reparametrized geodesic
+$`\gamma \circ \varphi` on $`u`. Its covariant derivative at $`t` is $`a` times the covariant
+derivative of $`V` at $`\varphi t`, so the initial data $`(V(t_0), D_t V(t_0))` of the
+reparametrized field are $`(V(\varphi t_0), a D_t V(\varphi t_0))`.
 
-Both covariant derivatives and the velocity gain one factor of `a` each, so the two terms of the
-Jacobi equation `D_t² V + R(V, γ')γ' = 0` are multiplied by the same factor `a²`. The affine maps
-include the time translations `t ↦ t + b` and the scalings `t ↦ a * t`; the case `a = 0` gives a
-constant field along a constant curve.
+Both covariant derivatives and the velocity gain one factor of $`a` each, so the two terms of the
+Jacobi equation $`D_t^2 V + R(V, \gamma')\gamma' = 0` are multiplied by the same factor $`a^2`. The
+affine maps include the time translations $`t \mapsto t + b` and the scalings
+$`t \mapsto a \cdot t`; the case $`a = 0` gives a constant field along a constant curve.
 
 ## Main results
 
-* `TauCeti.Manifold.IsJacobiFieldOn.alongCurveWithin_comp_affine`: the covariant derivative of the
-  reparametrized field.
-* `TauCeti.Manifold.IsJacobiFieldOn.comp_affine`: affine reparametrization preserves Jacobi
+* {forward}`TauCeti.Manifold.IsJacobiFieldOn.alongCurveWithin_comp_affine`: the covariant derivative
+  of the reparametrized field.
+* {forward}`TauCeti.Manifold.IsJacobiFieldOn.comp_affine`: affine reparametrization preserves Jacobi
   fields.
-* `TauCeti.Manifold.IsJacobiFieldOn.comp_affine_of_eqOn` and
-  `TauCeti.Manifold.IsJacobiFieldOn.alongCurveWithin_comp_affine_of_eqOn`: transporting an
+* {forward}`TauCeti.Manifold.IsJacobiFieldOn.comp_affine_of_eqOn` and
+  {forward}`TauCeti.Manifold.IsJacobiFieldOn.alongCurveWithin_comp_affine_of_eqOn`: transporting an
   affinely reparametrized Jacobi field and its covariant derivative across a curve agreeing with
-  `γ ∘ φ` on `u`.
-* `TauCeti.Manifold.IsJacobiFieldOn.comp_sub_const_of_eqOn` and
-  `TauCeti.Manifold.IsJacobiFieldOn.alongCurveWithin_comp_sub_const_of_eqOn`:
-  time-shifting a Jacobi field and its covariant derivative by `t ↦ t - a` along a curve agreeing
-  with `t ↦ γ (t - a)`.
-* `TauCeti.Manifold.IsJacobiFieldOn.comp_add_const` and
-  `TauCeti.Manifold.IsJacobiFieldOn.comp_mul_left`: the time-translation and scaling cases.
+  $`\gamma \circ \varphi` on $`u`.
+* {forward}`TauCeti.Manifold.IsJacobiFieldOn.comp_sub_const_of_eqOn` and
+  {forward}`TauCeti.Manifold.IsJacobiFieldOn.alongCurveWithin_comp_sub_const_of_eqOn`: time-shifting
+  a Jacobi field and its covariant derivative by $`t \mapsto t - a` along a curve agreeing with
+  $`t \mapsto \gamma (t - a)`.
+* {forward}`TauCeti.Manifold.IsJacobiFieldOn.comp_add_const` and
+  {forward}`TauCeti.Manifold.IsJacobiFieldOn.comp_mul_left`: the time-translation and scaling cases.
 
 ## References
 
-* J. M. Lee, *Introduction to Riemannian Manifolds*, 2nd ed., Springer GTM 176 (2018),
+* J. M. Lee, _Introduction to Riemannian Manifolds_, 2nd ed., Springer GTM 176 (2018),
   Chapter 10 (Jacobi fields).
 -/
 
@@ -64,8 +68,8 @@ variable
   [IsContMDiffRiemannianBundle I ∞ E (fun x : M ↦ TangentSpace I x)]
   {γ : ℝ → M} {V : ∀ t, TangentSpace I (γ t)} {s u : Set ℝ} {t : ℝ}
 
-/-- The covariant derivative of a Jacobi field reparametrized by `t ↦ a * t + b` is `a` times the
-reparametrized covariant derivative. -/
+/-- The covariant derivative of a Jacobi field reparametrized by $`t \mapsto a \cdot t + b` is
+{lean}`a` times the reparametrized covariant derivative. -/
 theorem IsJacobiFieldOn.alongCurveWithin_comp_affine (h : IsJacobiFieldOn I γ V s) (a b : ℝ)
     (hu : UniqueDiffWithinAt ℝ u t) (hmaps : MapsTo (fun t : ℝ ↦ a * t + b) u s) (ht : t ∈ u) :
     alongCurveWithin (leviCivitaConnection I M) (γ ∘ fun t : ℝ ↦ a * t + b)
@@ -79,8 +83,8 @@ theorem IsJacobiFieldOn.alongCurveWithin_comp_affine (h : IsJacobiFieldOn I γ V
       (h.differentiableWithinAt_sectionCoord (hmaps ht)),
     hφ.derivWithin hu]
 
-/-- **Affine reparametrization of Jacobi fields.** A Jacobi field along a geodesic remains a
-Jacobi field after the affine reparametrization `t ↦ a * t + b`, provided that map carries the
+/-- *Affine reparametrization of Jacobi fields.* A Jacobi field along a geodesic remains a Jacobi
+field after the affine reparametrization $`t \mapsto a \cdot t + b`, provided that map carries the
 new parameter set into the original one. -/
 theorem IsJacobiFieldOn.comp_affine (h : IsJacobiFieldOn I γ V s) (a b : ℝ)
     (hu : UniqueDiffOn ℝ u) (hmaps : MapsTo (fun t : ℝ ↦ a * t + b) u s) :
@@ -110,8 +114,9 @@ theorem IsJacobiFieldOn.comp_affine (h : IsJacobiFieldOn I γ V s) (a b : ℝ)
   rw [hsecond, hvel]
   simpa [smul_smul, ← smul_add] using congrArg ((a * a) • ·) (h.equation _ (hmaps hr))
 
-/-- Transporting an affinely reparametrized Jacobi field via `tangentSpaceCast` to a curve `δ`
-that agrees with `γ ∘ (t ↦ a * t + b)` on `u` produces a Jacobi field along `δ`. -/
+/-- Transporting an affinely reparametrized Jacobi field via {name}`tangentSpaceCast` to a curve
+{lean}`δ` that agrees with $`\gamma \circ (t \mapsto a \cdot t + b)` on {lean}`u` produces a Jacobi
+field along {lean}`δ`. -/
 theorem IsJacobiFieldOn.comp_affine_of_eqOn {δ : ℝ → M} (h : IsJacobiFieldOn I γ V s)
     (a b : ℝ) (hu : UniqueDiffOn ℝ u) (hmaps : MapsTo (fun t : ℝ ↦ a * t + b) u s)
     (hcurve : EqOn δ (γ ∘ fun t : ℝ ↦ a * t + b) u) :
@@ -120,8 +125,9 @@ theorem IsJacobiFieldOn.comp_affine_of_eqOn {δ : ℝ → M} (h : IsJacobiFieldO
   (h.comp_affine a b hu hmaps).congr_totalSpace fun _ hr ↦
     TotalSpace.ext (hcurve hr) (TauCeti.heq_tangentSpaceCast (hcurve hr).symm _)
 
-/-- The covariant derivative of a `tangentSpaceCast`-transported affine reparametrization of a
-Jacobi field is `a` times the `tangentSpaceCast` of the reparametrized covariant derivative. -/
+/-- The covariant derivative of a {name}`tangentSpaceCast`-transported affine reparametrization of a
+Jacobi field is {lean}`a` times the {name}`tangentSpaceCast` of the reparametrized covariant
+derivative. -/
 theorem IsJacobiFieldOn.alongCurveWithin_comp_affine_of_eqOn {δ : ℝ → M}
     (h : IsJacobiFieldOn I γ V s) (a b : ℝ) (hu : UniqueDiffWithinAt ℝ u t)
     (hmaps : MapsTo (fun t : ℝ ↦ a * t + b) u s)
@@ -141,8 +147,9 @@ theorem IsJacobiFieldOn.alongCurveWithin_comp_affine_of_eqOn {δ : ℝ → M}
   rw [← map_smul]
   exact eq_of_heq (hD.trans (TauCeti.heq_tangentSpaceCast (hcurve ht).symm _).symm)
 
-/-- Transporting a Jacobi field shifted by `t ↦ t - a` via `tangentSpaceCast` to a curve `δ`
-that agrees with `fun t ↦ γ (t - a)` on `u` produces a Jacobi field along `δ`. -/
+/-- Transporting a Jacobi field shifted by $`t \mapsto t - a` via {name}`tangentSpaceCast` to a
+curve {lean}`δ` that agrees with {lean}`fun t ↦ γ (t - a)` on {lean}`u` produces a Jacobi field
+along {lean}`δ`. -/
 theorem IsJacobiFieldOn.comp_sub_const_of_eqOn {δ : ℝ → M} (h : IsJacobiFieldOn I γ V s)
     (a : ℝ) (hu : UniqueDiffOn ℝ u) (hmaps : MapsTo (fun t : ℝ ↦ t - a) u s)
     (hcurve : EqOn δ (fun t ↦ γ (t - a)) u) :
@@ -154,8 +161,8 @@ theorem IsJacobiFieldOn.comp_sub_const_of_eqOn {δ : ℝ → M} (h : IsJacobiFie
       simpa only [Function.comp_apply, one_mul, ← sub_eq_add_neg] using hcurve hr)).congr fun r _ ↦
     congrArg (fun x ↦ tangentSpaceCast I (γ x) (δ r) (V x)) (by ring)
 
-/-- The covariant derivative of a `tangentSpaceCast`-transported time-shifted Jacobi field is
-the `tangentSpaceCast` of the shifted covariant derivative. -/
+/-- The covariant derivative of a {name}`tangentSpaceCast`-transported time-shifted Jacobi field is
+the {name}`tangentSpaceCast` of the shifted covariant derivative. -/
 theorem IsJacobiFieldOn.alongCurveWithin_comp_sub_const_of_eqOn {δ : ℝ → M}
     (h : IsJacobiFieldOn I γ V s) (a : ℝ) (hu : UniqueDiffWithinAt ℝ u t)
     (hmaps : MapsTo (fun t : ℝ ↦ t - a) u s)
@@ -178,8 +185,8 @@ theorem IsJacobiFieldOn.alongCurveWithin_comp_sub_const_of_eqOn {δ : ℝ → M}
       (alongCurveWithin (leviCivitaConnection I M) γ V s x))
     (by ring)
 
-/-- **Time translation of Jacobi fields.** A Jacobi field remains a Jacobi field after the
-translation `t ↦ t + b` of its parameter. -/
+/-- *Time translation of Jacobi fields.* A Jacobi field remains a Jacobi field after the
+translation $`t \mapsto t + b` of its parameter. -/
 theorem IsJacobiFieldOn.comp_add_const (h : IsJacobiFieldOn I γ V s) (b : ℝ)
     (hu : UniqueDiffOn ℝ u) (hmaps : MapsTo (fun t : ℝ ↦ t + b) u s) :
     IsJacobiFieldOn I (γ ∘ fun t : ℝ ↦ t + b) (fun r ↦ V (r + b)) u := by
@@ -191,8 +198,8 @@ theorem IsJacobiFieldOn.comp_add_const (h : IsJacobiFieldOn I γ V s) (b : ℝ)
     exact h.comp_affine 1 b hu (by simpa using hmaps)
   exact key _ (by simp)
 
-/-- **Scaling of Jacobi fields.** A Jacobi field remains a Jacobi field after the scaling
-`t ↦ a * t` of its parameter. -/
+/-- *Scaling of Jacobi fields.* A Jacobi field remains a Jacobi field after the scaling
+$`t \mapsto a \cdot t` of its parameter. -/
 theorem IsJacobiFieldOn.comp_mul_left (h : IsJacobiFieldOn I γ V s) (a : ℝ)
     (hu : UniqueDiffOn ℝ u) (hmaps : MapsTo (fun t : ℝ ↦ a * t) u s) :
     IsJacobiFieldOn I (γ ∘ fun t : ℝ ↦ a * t) (fun r ↦ V (a * r)) u := by

@@ -9,20 +9,26 @@ public import TauCeti.Geometry.Manifold.Boundary.DefiningFunction.Examples
 public import TauCeti.Geometry.Manifold.Riemannian.Gradient.Basic
 public import TauCeti.Geometry.Manifold.Riemannian.Interval.Basic
 public import TauCeti.Geometry.Manifold.Riemannian.InwardUnitNormal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The boundary defining function of a closed interval
 
-On the closed interval `[a, b]`, `a < b`, with its Euclidean metric
-(`TauCeti.iccEuclideanMetric`), the dimension-one Checks of the boundary geometry hold:
+On the closed interval $`[a, b]`, $`a < b`, with its Euclidean metric
+({name}`TauCeti.iccEuclideanMetric`), the dimension-one Checks of the boundary geometry hold:
 
-* the boundary defining function `ρ = (x - a) (b - x)` (`TauCeti.intervalDefiningFunction`) has
-  `|dρ_x| = |a + b - 2x|` (`TauCeti.norm_mvfderiv_intervalDefiningFunction`), hence `|dρ| = b - a`
-  at both endpoints (`TauCeti.norm_mvfderiv_intervalDefiningFunction_boundary`); for `[0, 1]`
-  and `ρ = x (1 - x)` this is `|dρ| = 1` at both ends;
-* the gradient formula `grad ρ = |dρ| ν_in` reads `grad ρ = (b - a) ν_in` on the boundary
-  (`TauCeti.mgradient_intervalDefiningFunction_boundary`), with `ν_in = +1` at `a` and `ν_in = -1`
-  at `b` (`TauCeti.inwardUnitNormal_Icc_bot`, `TauCeti.inwardUnitNormal_Icc_top`).
+* the boundary defining function $`\rho = (x - a) (b - x)`
+  ({name}`TauCeti.intervalDefiningFunction`) has $`|d\rho_x| = |a + b - 2x|`
+  ({forward}`TauCeti.norm_mvfderiv_intervalDefiningFunction`), hence $`|d\rho| = b - a` at both
+  endpoints ({forward}`TauCeti.norm_mvfderiv_intervalDefiningFunction_boundary`); for $`[0, 1]` and
+  $`\rho = x (1 - x)` this is $`|d\rho| = 1` at both ends;
+* the gradient formula $`\operatorname{grad} \rho = |d\rho| \nu_{in}` reads
+  $`\operatorname{grad} \rho = (b - a) \nu_{in}` on the boundary
+  ({forward}`TauCeti.mgradient_intervalDefiningFunction_boundary`), with $`\nu_{in} = +1` at $`a`
+  and $`\nu_{in} = -1` at $`b` ({forward}`TauCeti.inwardUnitNormal_Icc_bot`,
+  {forward}`TauCeti.inwardUnitNormal_Icc_top`).
 -/
 
 public section
@@ -39,7 +45,7 @@ open scoped IccZeroAddOne
 
 variable {a b : ℝ} [Fact (a < b)]
 
-/-- The differential of `ρ = (x - a) (b - x)` on `[a, b]` has norm `|a + b - 2x|` for the
+/-- The differential of $`\rho = (x - a) (b - x)` on $`[a, b]` has norm $`|a + b - 2x|` for the
 Euclidean metric. -/
 theorem norm_mvfderiv_intervalDefiningFunction (x : Icc a b) :
     ‖mvfderiv (𝓡∂ (0 + 1)) (intervalDefiningFunction a b) x‖ = |a + b - 2 * (x : ℝ)| := by
@@ -48,8 +54,8 @@ theorem norm_mvfderiv_intervalDefiningFunction (x : Icc a b) :
   -- this is the value of `dρ` on `1` computed for the charts `𝓡∂ (0 + 1)`.
   exact congrArg abs (mvfderiv_intervalDefiningFunction_one x)
 
-/-- At both endpoints of `[a, b]`, the differential of `ρ = (x - a) (b - x)` has norm
-`|dρ| = b - a`; for `ρ = x (1 - x)` on `[0, 1]` this is `|dρ| = 1`. -/
+/-- At both endpoints of $`[a, b]`, the differential of $`\rho = (x - a) (b - x)` has norm
+$`|d\rho| = b - a`; for $`\rho = x (1 - x)` on $`[0, 1]` this is $`|d\rho| = 1`. -/
 theorem norm_mvfderiv_intervalDefiningFunction_boundary
     (q : (𝓡∂ (0 + 1)).boundary (Icc a b)) :
     ‖mvfderiv (𝓡∂ (0 + 1)) (intervalDefiningFunction a b) (q : Icc a b)‖ = b - a := by
@@ -59,37 +65,40 @@ theorem norm_mvfderiv_intervalDefiningFunction_boundary
   · rw [show a + b - 2 * a = b - a by ring, abs_of_pos (sub_pos.2 hab)]
   · rw [show a + b - 2 * b = -(b - a) by ring, abs_neg, abs_of_pos (sub_pos.2 hab)]
 
-/-- The inward unit normal of `[a, b]` at the left endpoint is `+1`, the image of `1 ∈ ℝ`. -/
+/-- The inward unit normal of $`[a, b]` at the left endpoint is $`+1`, the image of
+$`1 \in \mathbb{R}`. -/
 @[simp]
 theorem inwardUnitNormal_Icc_bot :
     inwardUnitNormal (⟨⊥, Icc_isBoundaryPoint_bot⟩ : (𝓡∂ (0 + 1)).boundary (Icc a b)) =
       (1 : TangentSpace (𝓡∂ (0 + 1)) (⊥ : Icc a b)) := by
   rw [inwardUnitNormal_def, outwardUnitNormal_Icc_bot, neg_neg]
 
-/-- The inward unit normal of `[a, b]` at the right endpoint is `-1`, minus the image of
-`1 ∈ ℝ`. -/
+/-- The inward unit normal of $`[a, b]` at the right endpoint is $`-1`, minus the image of
+$`1 \in \mathbb{R}`. -/
 @[simp]
 theorem inwardUnitNormal_Icc_top :
     inwardUnitNormal (⟨⊤, Icc_isBoundaryPoint_top⟩ : (𝓡∂ (0 + 1)).boundary (Icc a b)) =
       -(1 : TangentSpace (𝓡∂ (0 + 1)) (⊤ : Icc a b)) := by
   rw [inwardUnitNormal_def, outwardUnitNormal_Icc_top]
 
-/-- On the boundary of `[a, b]`, `ρ = (x - a) (b - x)` has gradient `grad ρ = (b - a) ν_in`, the
-gradient formula `grad ρ = |dρ| ν_in` for boundary defining functions. -/
+/-- On the boundary of $`[a, b]`, $`\rho = (x - a) (b - x)` has gradient
+$`\operatorname{grad} \rho = (b - a) \nu_{in}`, the gradient formula
+$`\operatorname{grad} \rho = |d\rho| \nu_{in}` for boundary defining functions. -/
 theorem mgradient_intervalDefiningFunction_boundary (q : (𝓡∂ (0 + 1)).boundary (Icc a b)) :
     Manifold.mgradient (𝓡∂ (0 + 1)) (intervalDefiningFunction a b) (q : Icc a b) =
       (b - a) • inwardUnitNormal q := by
   rw [isBoundaryDefiningFunctionOn_interval.mgradient_eq_norm_smul_inwardUnitNormal
     (mem_univ _), norm_mvfderiv_intervalDefiningFunction_boundary]
 
-/-- At the left endpoint of `[a, b]`, `ρ = (x - a) (b - x)` has gradient `(b - a) • 1`. -/
+/-- At the left endpoint of $`[a, b]`, $`\rho = (x - a) (b - x)` has gradient $`(b - a) \cdot 1`. -/
 theorem mgradient_intervalDefiningFunction_bot :
     Manifold.mgradient (𝓡∂ (0 + 1)) (intervalDefiningFunction a b) (⊥ : Icc a b) =
       (b - a) • (1 : TangentSpace (𝓡∂ (0 + 1)) (⊥ : Icc a b)) := by
   rw [← inwardUnitNormal_Icc_bot]
   exact mgradient_intervalDefiningFunction_boundary ⟨⊥, Icc_isBoundaryPoint_bot⟩
 
-/-- At the right endpoint of `[a, b]`, `ρ = (x - a) (b - x)` has gradient `-(b - a) • 1`. -/
+/-- At the right endpoint of $`[a, b]`, $`\rho = (x - a) (b - x)` has gradient $`-(b - a) \cdot 1`.
+-/
 theorem mgradient_intervalDefiningFunction_top :
     Manifold.mgradient (𝓡∂ (0 + 1)) (intervalDefiningFunction a b) (⊤ : Icc a b) =
       -((b - a) • (1 : TangentSpace (𝓡∂ (0 + 1)) (⊤ : Icc a b))) := by

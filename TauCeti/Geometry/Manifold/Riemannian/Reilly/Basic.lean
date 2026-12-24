@@ -7,28 +7,35 @@ module
 
 public import TauCeti.Geometry.Manifold.Riemannian.Bochner.Basic
 public import TauCeti.Geometry.Manifold.Riemannian.Gradient.NormSq
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Reilly's vector field
 
-For a smooth function `f` on a Riemannian manifold, Reilly's formula is the divergence theorem for
+For a smooth function $`f` on a Riemannian manifold, Reilly's formula is the divergence theorem for
 the vector field
 
-`X = Δf ∇f − ½ ∇|∇f|² = Δf ∇f − ∇_{∇f} ∇f`.
+$`X = \Delta f\, \nabla f - \tfrac{1}{2} \nabla |\nabla f|^2 = \Delta f\, \nabla f - \nabla_{\nabla f} \nabla f`.
 
-By the Bochner formula its divergence is `(Δf)² − |Hess f|² − Ric(∇f, ∇f)`, and its component
-along a vector `w` is `Δf df(w) − Hess f(∇f, w)`. Both identities are pointwise and hold on
-manifolds with boundary.
+By the Bochner formula its divergence is
+$`(\Delta f)^2 - |\operatorname{Hess} f|^2 - \operatorname{Ric}(\nabla f, \nabla f)`, and its
+component along a vector $`w` is $`\Delta f\, df(w) - \operatorname{Hess} f(\nabla f, w)`. Both
+identities are pointwise and hold on manifolds with boundary.
 
 ## Main results
 
-* `TauCeti.Manifold.reillyField`: the vector field `Δf ∇f − ½ ∇|∇f|²`.
-* `TauCeti.Manifold.inner_reillyField`: `⟪X, w⟫ = Δf df(w) − Hess f(∇f, w)`.
-* `TauCeti.Manifold.divergence_reillyField`: `div X = (Δf)² − |Hess f|² − Ric(∇f, ∇f)`.
+* {forward}`TauCeti.Manifold.reillyField`: the vector field
+  $`\Delta f\, \nabla f - \tfrac{1}{2} \nabla |\nabla f|^2`.
+* {forward}`TauCeti.Manifold.inner_reillyField`:
+  $`\langle X, w \rangle = \Delta f\, df(w) - \operatorname{Hess} f(\nabla f, w)`.
+* {forward}`TauCeti.Manifold.divergence_reillyField`:
+  $`\operatorname{div} X = (\Delta f)^2 - |\operatorname{Hess} f|^2 - \operatorname{Ric}(\nabla f, \nabla f)`.
 
 ## References
 
-* R. C. Reilly, *Applications of the Hessian operator in a Riemannian manifold*, Indiana Univ.
+* R. C. Reilly, _Applications of the Hessian operator in a Riemannian manifold_, Indiana Univ.
   Math. J. 26 (1977), 459–472.
 -/
 
@@ -50,7 +57,8 @@ variable [IsManifold I 2 M] [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
   {f : M → ℝ} {x : M}
 
 variable (I) in
-/-- **Reilly's vector field** `Δf ∇f − ½ ∇|∇f|²` of a function `f`. -/
+/-- *Reilly's vector field* $`\Delta f\, \nabla f - \tfrac{1}{2} \nabla |\nabla f|^2` of a function
+{lean}`f`. -/
 def reillyField (f : M → ℝ) (x : M) : TangentSpace I x :=
   laplaceBeltrami I f x • mgradient I f x -
     (1 / 2 : ℝ) • mgradient I (fun y ↦ ‖mgradient I f y‖ ^ 2) x
@@ -61,14 +69,15 @@ theorem reillyField_def (f : M → ℝ) (x : M) :
       (1 / 2 : ℝ) • mgradient I (fun y ↦ ‖mgradient I f y‖ ^ 2) x := by
   rw [reillyField]
 
-/-- Reilly's vector field is `Δf ∇f − ∇_{∇f} ∇f`. -/
+/-- Reilly's vector field is $`\Delta f\, \nabla f - \nabla_{\nabla f} \nabla f`. -/
 theorem reillyField_eq (hf : ContMDiffAt I 𝓘(ℝ) 2 f x) :
     reillyField I f x = laplaceBeltrami I f x • mgradient I f x -
       leviCivitaConnection I M (mgradient I f) x (mgradient I f x) := by
   rw [reillyField_def, mgradient_norm_sq_mgradient hf, smul_smul]
   norm_num
 
-/-- The component of Reilly's vector field along `w` is `Δf df(w) − Hess f(∇f, w)`. -/
+/-- The component of Reilly's vector field along {lean}`w` is
+$`\Delta f\, df(w) - \operatorname{Hess} f(\nabla f, w)`. -/
 theorem inner_reillyField (hf : ContMDiffAt I 𝓘(ℝ) 2 f x) (w : TangentSpace I x) :
     ⟪reillyField I f x, w⟫_ℝ =
       laplaceBeltrami I f x * mvfderiv I f x w - hessian I f x (mgradient I f x) w := by
@@ -106,8 +115,8 @@ private theorem contMDiff_const_smul_mgradient_norm_sq_mgradient
 
 end Regularity
 
-/-- On a `C^m` manifold with a `C^k` metric, Reilly's vector field of a `C^(n + 2)` function
-is `C^n` when `n + 2 ≤ m` and `n + 1 ≤ k`. -/
+/-- On a $`C^m` manifold with a $`C^k` metric, Reilly's vector field of a $`C^{n + 2}` function
+is $`C^n` when $`n + 2 \le m` and $`n + 1 \le k`. -/
 theorem contMDiff_reillyField {n m k : ℕ∞ω} [IsManifold I 2 M] [IsManifold I m M]
     [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
     [IsContMDiffRiemannianBundle I 1 E (fun x : M ↦ TangentSpace I x)]
@@ -128,9 +137,10 @@ variable [T2Space M] [IsManifold I ∞ M] [RiemannianBundle (fun x : M ↦ Tange
   [IsContMDiffRiemannianBundle I ∞ E (fun x : M ↦ TangentSpace I x)]
   {f : M → ℝ}
 
-/-- **The divergence of Reilly's vector field**: for a smooth function `f` and every orthonormal
-basis `eᵢ` of the tangent space at `x`,
-`div (Δf ∇f − ½ ∇|∇f|²) = (Δf)² − ∑ᵢⱼ Hess f(eᵢ, eⱼ)² − Ric(∇f, ∇f)`. -/
+/-- *The divergence of Reilly's vector field*: for a smooth function {lean}`f` and every orthonormal
+basis $`e_i` of the tangent space at {lean}`x`,
+$`\operatorname{div}(\Delta f\, \nabla f - \tfrac{1}{2} \nabla |\nabla f|^2) = (\Delta f)^2 - \sum_{i,j} \operatorname{Hess} f(e_i, e_j)^2 - \operatorname{Ric}(\nabla f, \nabla f)`.
+-/
 theorem divergence_reillyField (hf : ContMDiff I 𝓘(ℝ) ∞ f) (x : M)
     {ι : Type*} [Fintype ι] (b : OrthonormalBasis ι ℝ (TangentSpace I x)) :
     divergence I (reillyField I f) x =

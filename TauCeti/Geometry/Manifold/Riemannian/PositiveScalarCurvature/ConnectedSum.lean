@@ -7,26 +7,30 @@ module
 
 public import TauCeti.Geometry.Manifold.Riemannian.ConnectedSum
 public import TauCeti.Geometry.Manifold.Riemannian.PositiveScalarCurvature.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Metrics of positive scalar curvature on a connected sum
 
-Let `g₁` and `g₂` be smooth metrics on `M` and `N` which agree on the neck `a < ‖v‖ < b` of the
-connected sum `TauCeti.ConnectedSum e₁ e₂`, and let `Bundle.ContMDiffRiemannianMetric.connectedSum`
-be the metric on `M # N` glued from them. Its scalar curvature at each point is that of `g₁` or of
-`g₂` (`Bundle.ContMDiffRiemannianMetric.range_scalarCurvature_connectedSum_subset`), so it has
-positive scalar curvature when `g₁` and `g₂` do.
+Let $`g_1` and $`g_2` be smooth metrics on $`M` and $`N` which agree on the neck $`a < \|v\| < b` of
+the connected sum $`\operatorname{ConnectedSum}(e_1, e_2)`, and let
+{name}`Bundle.ContMDiffRiemannianMetric.connectedSum` be the metric on $`M \# N` glued from them.
+Its scalar curvature at each point is that of $`g_1` or of $`g_2`
+({name}`Bundle.ContMDiffRiemannianMetric.range_scalarCurvature_connectedSum_subset`), so it has
+positive scalar curvature when $`g_1` and $`g_2` do.
 
 ## Main results
 
-* `Bundle.ContMDiffRiemannianMetric.HasPositiveScalarCurvature.connectedSum`: the glued metric of
-  two metrics of positive scalar curvature has positive scalar curvature.
+* {forward}`Bundle.ContMDiffRiemannianMetric.HasPositiveScalarCurvature.connectedSum`: the glued
+  metric of two metrics of positive scalar curvature has positive scalar curvature.
 
 ## References
 
 * M. Gromov, H. B. Lawson, *The classification of simply connected manifolds of positive
   scalar curvature*, Ann. of Math. 111 (1980), 423–434, Theorem A.
-* R. Schoen, S.-T. Yau, *On the structure of manifolds with positive scalar curvature*,
+* R. Schoen, S.-T. Yau, _On the structure of manifolds with positive scalar curvature_,
   Manuscripta Math. 28 (1979), 159–183, for the connected sum of manifolds of positive scalar
   curvature.
 -/
@@ -54,8 +58,8 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
         (mfderiv 𝓘(ℝ, E) I e₂ (inversion 0 1 v) (fderiv ℝ (inversion (0 : E) 1) v ξ))
         (mfderiv 𝓘(ℝ, E) I e₂ (inversion 0 1 v) (fderiv ℝ (inversion (0 : E) 1) v ζ)))
 
-/-- **Positive scalar curvature on a connected sum.** If `g₁` and `g₂` have positive scalar
-curvature and agree on the neck, the metric on `M # N` glued from them has positive scalar
+/-- *Positive scalar curvature on a connected sum.* If {lean}`g₁` and {lean}`g₂` have positive
+scalar curvature and agree on the neck, the metric on $`M \# N` glued from them has positive scalar
 curvature. -/
 theorem HasPositiveScalarCurvature.connectedSum (hg₁ : g₁.HasPositiveScalarCurvature)
     (hg₂ : g₂.HasPositiveScalarCurvature) (ha : 0 ≤ a) (hab : a < b) :

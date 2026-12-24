@@ -14,48 +14,52 @@ import TauCeti.Geometry.Manifold.Riemannian.Geodesic.Exponential.VariableBase
 import TauCeti.Geometry.Manifold.Riemannian.Geodesic.Normal.Segment.Basic
 import TauCeti.Geometry.Manifold.Riemannian.Geodesic.Normal.Uniform
 import TauCeti.Topology.VectorBundle.Smul
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuity of the differentials of isometries
 
-A family of local Riemannian isometries `Φ x : M → N` whose values `Φ x y` depend jointly
-continuously on the parameter `x` and the point `y` has differentials depending jointly
-continuously on `x` and the tangent vector: `(x, v) ↦ dΦ_x v` is continuous on `X × TM`
-(`TauCeti.IsLocalRiemannianIsometry.continuous_tangentMap`). No continuity of the differentials is
-assumed; it is forced by the exponential maps. Indeed a local isometry intertwines them, so for a
-small `t > 0` and a vector `v` at `p`,
-`t • dΦ_p v = log_{Φ p} (Φ (exp_p (t • v)))`, and the logarithm is jointly continuous in both
-points on a uniformly normal neighbourhood. One `t` serves for all `(x, v)` near a given one.
+A family of local Riemannian isometries $`\Phi x : M \to N` whose values $`\Phi x y` depend jointly
+continuously on the parameter $`x` and the point $`y` has differentials depending jointly
+continuously on $`x` and the tangent vector: $`(x, v) \mapsto d\Phi_x(v)` is continuous on
+$`X \times TM` ({forward}`TauCeti.IsLocalRiemannianIsometry.continuous_tangentMap`). No continuity
+of the differentials is assumed; it is forced by the exponential maps. Indeed a local isometry
+intertwines them, so for a small $`t > 0` and a vector $`v` at $`p`,
+$`t \cdot d\Phi_p(v) = \log_{\Phi(p)}(\Phi(\exp_p(t \cdot v)))`, and the logarithm is jointly
+continuous in both points on a uniformly normal neighbourhood. One $`t` serves for all $`(x, v)`
+near a given one.
 
-For the compact-open topology on the isometries `M ≃ᵢ N` of the Riemannian distances,
+For the compact-open topology on the isometries $`M \simeq_{i} N` of the Riemannian distances,
 evaluation is jointly continuous and every such isometry is a smooth Riemannian
-isometry, so the tangent map `(e, v) ↦ de v` is continuous on `(M ≃ᵢ N) × TM`
-(`IsometryEquiv.continuous_tangentMap`).
+isometry, so the tangent map $`(e, v) \mapsto de v` is continuous on $`(M \simeq_{i} N) \times TM`
+({forward}`IsometryEquiv.continuous_tangentMap`).
 
-On a compact Riemannian manifold `M`, pick one point and one orthonormal tangent frame in each of
+On a compact Riemannian manifold $`M`, pick one point and one orthonormal tangent frame in each of
 the finitely many connected components. Evaluating an isometry at these points and frames is
-injective (`TauCeti.RiemannianIsometry.exists_orthonormalBasis_injective_tangentMap`) and, by the
-above, continuous on the compact group `M ≃ᵢ M`. Hence it is a closed embedding of the isometry
-group into a finite product of copies of `M` and of the tangent bundle
-(`IsometryEquiv.exists_orthonormalBasis_isClosedEmbedding_tangentMap`). This is the frame
+injective ({name}`TauCeti.RiemannianIsometry.exists_orthonormalBasis_injective_tangentMap`) and, by
+the above, continuous on the compact group $`M \simeq_{i} M`. Hence it is a closed embedding of the
+isometry group into a finite product of copies of $`M` and of the tangent bundle
+({forward}`IsometryEquiv.exists_orthonormalBasis_isClosedEmbedding_tangentMap`). This is the frame
 evaluation through which the isometry group is studied in the theorem of Myers and Steenrod.
 
 ## Main results
 
-* `TauCeti.IsLocalRiemannianIsometry.continuous_tangentMap`: the differentials of a continuous
-  family of local Riemannian isometries are jointly continuous in the parameter and the tangent
-  vector.
-* `IsometryEquiv.continuous_tangentMap`: the tangent map is jointly continuous on the isometries
-  of the Riemannian distance and the tangent bundle.
-* `IsometryEquiv.exists_orthonormalBasis_isClosedEmbedding_tangentMap`: on a compact Riemannian
-  manifold, evaluation on one orthonormal frame in each component is a closed embedding of the
-  isometry group.
+* {forward}`TauCeti.IsLocalRiemannianIsometry.continuous_tangentMap`: the differentials of a
+  continuous family of local Riemannian isometries are jointly continuous in the parameter and the
+  tangent vector.
+* {forward}`IsometryEquiv.continuous_tangentMap`: the tangent map is jointly continuous on the
+  isometries of the Riemannian distance and the tangent bundle.
+* {forward}`IsometryEquiv.exists_orthonormalBasis_isClosedEmbedding_tangentMap`: on a compact
+  Riemannian manifold, evaluation on one orthonormal frame in each component is a closed embedding
+  of the isometry group.
 
 ## References
 
-* S. B. Myers and N. E. Steenrod, *The group of isometries of a Riemannian manifold*, Ann. of
+* S. B. Myers and N. E. Steenrod, _The group of isometries of a Riemannian manifold_, Ann. of
   Math. 40 (1939), 400–416.
-* S. Kobayashi, *Transformation Groups in Differential Geometry*, Springer, 1972, Ch. II, §1.
+* S. Kobayashi, _Transformation Groups in Differential Geometry_, Springer, 1972, Ch. II, §1.
 -/
 
 public section
@@ -79,10 +83,11 @@ variable
   [RiemannianBundle (fun y : N ↦ TangentSpace J y)]
   [IsContMDiffRiemannianBundle J ∞ F (fun y : N ↦ TangentSpace J y)]
 
-/-- Let `W` be an open set of points of `N` at which the tangent ball of radius `r` is a normal
-domain. For a continuous family of local isometries `Φ x`, the logarithm at `Φ x p` of
-`Φ x (exp_p (t • v))`, as a vector of the tangent bundle, is continuous in `(x, v)` wherever
-`Φ x p ∈ W`, `‖t • v‖ < r` and `t • v` lies in the domain of `exp_p`. -/
+/-- Let {lean}`W` be an open set of points of {lean}`N` at which the tangent ball of radius
+{lean}`r` is a normal domain. For a continuous family of local isometries $`\Phi x`, the logarithm
+at $`\Phi x p` of $`\Phi x (\exp_p (t \cdot v))`, as a vector of the tangent bundle, is continuous
+in $`(x, v)` wherever $`\Phi x p \in W`, $`\|t \cdot v\| < r` and $`t \cdot v` lies in the domain of
+$`\exp_p`. -/
 private theorem continuousAt_totalSpaceMk_riemannianLog_apply_riemannianExp {X : Type*}
     [TopologicalSpace X] {Φ : X → M → N} (hΦi : ∀ x, IsLocalRiemannianIsometry I J (Φ x))
     (hΦ : Continuous fun q : X × M ↦ Φ q.1 q.2) {W : Set N} (hWo : IsOpen W) {r : ℝ}
@@ -121,10 +126,10 @@ private theorem continuousAt_totalSpaceMk_riemannianLog_apply_riemannianExp {X :
     ((contMDiffOn_totalSpaceMk_riemannianLog hW).continuousOn.continuousAt
       (hP.mem_nhds hmem)) hB
 
-/-- **The differentials of a continuous family of local isometries vary continuously.** Let `Φ x`
-be local Riemannian isometries depending on a parameter `x` such that `Φ x y` is jointly
-continuous in `x` and `y`. Then the tangent vector `dΦ_x v` is jointly continuous in `x` and the
-tangent vector `v`. -/
+/-- *The differentials of a continuous family of local isometries vary continuously.* Let $`\Phi x`
+be local Riemannian isometries depending on a parameter $`x` such that $`\Phi x y` is jointly
+continuous in $`x` and $`y`. Then the tangent vector $`d\Phi_x(v)` is jointly continuous in $`x` and
+the tangent vector $`v`. -/
 theorem continuous_tangentMap {X : Type*} [TopologicalSpace X] {Φ : X → M → N}
     (hΦi : ∀ x, IsLocalRiemannianIsometry I J (Φ x))
     (hΦ : Continuous fun q : X × M ↦ Φ q.1 q.2) :
@@ -195,9 +200,9 @@ variable
   [RiemannianBundle (fun y : N ↦ TangentSpace J y)]
   [IsContMDiffRiemannianBundle J ∞ F (fun y : N ↦ TangentSpace J y)] [IsRiemannianManifold J N]
 
-/-- **The tangent map is continuous on the isometry group.** For the isometries of the
-Riemannian distances, with the compact-open topology, the
-tangent vector `de v` is jointly continuous in the isometry `e` and the tangent vector `v`. -/
+/-- *The tangent map is continuous on the isometry group.* For the isometries of the Riemannian
+distances, with the compact-open topology, the tangent vector $`\operatorname{de}(v)` is jointly
+continuous in the isometry $`e` and the tangent vector $`v`. -/
 theorem continuous_tangentMap :
     Continuous fun q : (M ≃ᵢ N) × TangentBundle I M ↦ tangentMap I J q.1 q.2 := by
   simpa only [coe_toRiemannianIsometry] using
@@ -206,10 +211,10 @@ theorem continuous_tangentMap :
       (fun e ↦ (e.toRiemannianIsometry I J).isLocalRiemannianIsometry)
       (by simpa only [coe_toRiemannianIsometry] using continuous_eval)
 
-/-- **Frame evaluation embeds the isometry group of a compact Riemannian manifold.** There are
+/-- *Frame evaluation embeds the isometry group of a compact Riemannian manifold.* There are
 finitely many points, one in each connected component, and an orthonormal tangent frame at each,
 such that evaluating an isometry of the Riemannian distance at these points and frames is a
-closed embedding of the compact group `M ≃ᵢ M`. -/
+closed embedding of the compact group {lean}`M ≃ᵢ M`. -/
 theorem exists_orthonormalBasis_isClosedEmbedding_tangentMap [CompactSpace M] :
     ∃ (k : ℕ) (p : Fin k → M)
       (b : ∀ c, OrthonormalBasis (Fin (Module.finrank ℝ E)) ℝ (TangentSpace I (p c))),

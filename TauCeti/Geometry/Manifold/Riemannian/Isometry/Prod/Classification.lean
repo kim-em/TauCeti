@@ -9,6 +9,8 @@ public import TauCeti.Geometry.Manifold.Riemannian.Isometry.Prod.Ricci
 public import TauCeti.Geometry.Manifold.Riemannian.Isometry.Prod.Factorization
 public import TauCeti.Geometry.Manifold.MFDeriv.Separation
 
+set_option doc.verso true
+
 /-!
 # Isometry groups of products with distinct Ricci constants
 
@@ -18,14 +20,14 @@ derivatives then make the coordinate maps independent of the other variable. Hen
 isometry group is the product of the two factor isometry groups. The factors may have
 boundary or corners.
 
-This criterion applies to the product geometries `S² × ℝ` and `ℍ² × ℝ`, whose surface and
-line factors have distinct Ricci constants.
+This criterion applies to the product geometries $`S^2 \times \mathbb{R}` and
+$`\mathbb{H}^2 \times \mathbb{R}`, whose surface and line factors have distinct Ricci constants.
 
 ## References
 
-* J. M. Lee, *Introduction to Riemannian Manifolds*, second edition, Chapter 7
+* J. M. Lee, _Introduction to Riemannian Manifolds_, second edition, Chapter 7
   (Ricci curvature of products).
-* P. Scott, *The geometries of 3-manifolds*, Bull. London Math. Soc. 15 (1983),
+* P. Scott, _The geometries of 3-manifolds_, Bull. London Math. Soc. 15 (1983),
   Section 4 (the product geometries).
 -/
 

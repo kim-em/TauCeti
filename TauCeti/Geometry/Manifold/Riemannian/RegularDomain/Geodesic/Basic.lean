@@ -10,42 +10,47 @@ public import TauCeti.Geometry.Manifold.Riemannian.Geodesic.Extension
 public import TauCeti.Geometry.Manifold.Riemannian.Isometry.Geodesic
 public import TauCeti.Geometry.Manifold.Riemannian.RegularDomain.Basic
 import TauCeti.Analysis.Calculus.Deriv.Slope
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Geodesics of a regular sublevel
 
-Let `(N, g)` be a boundaryless smooth manifold modelled on a real space `E` of dimension `n + 1`,
-with a smooth Riemannian metric, and let `D = {f ≤ a}` be the sublevel at a regular value `a` of a
-smooth function `f : N → ℝ`, a Riemannian manifold with boundary for the pulled-back metric
-`TauCeti.scalarRegularSublevelMetric`. Geodesics of `D` are defined intrinsically, with the
-Levi-Civita connection of `D` at its boundary points. This file shows that they are exactly the
-geodesics of `N` that stay in `D`, read through the inclusion `j : D → N`:
+Let $`(N, g)` be a boundaryless smooth manifold modelled on a real space $`E` of dimension $`n + 1`,
+with a smooth Riemannian metric, and let $`D = \{f \le a\}` be the sublevel at a regular value $`a`
+of a smooth function $`f : N \to \mathbb{R}`, a Riemannian manifold with boundary for the
+pulled-back metric {name}`TauCeti.scalarRegularSublevelMetric`. Geodesics of $`D` are defined
+intrinsically, with the Levi-Civita connection of $`D` at its boundary points. This file shows that
+they are exactly the geodesics of $`N` that stay in $`D`, read through the inclusion $`j : D \to N`:
 
-* `TauCeti.isGeodesicCurveOn_subtypeVal_comp_scalarRegularSublevel_iff`: a curve `γ` in `D` is a
-  geodesic of `D` on a parameter set `s` iff `j ∘ γ` is a geodesic of `N` on `s`, and
-  `TauCeti.isGeodesicCurveOnFrom_subtypeVal_comp_scalarRegularSublevel_iff` matches the initial
-  data `(p, v)` with `(j p, dj v)`;
-* `TauCeti.exists_isGeodesicCurveOnFrom_scalarRegularSublevel_of_mapsTo`: a geodesic of `N` that
-  stays in `D` on `s` is `j ∘ γ` there for a geodesic `γ` of `D`.
+* {forward}`TauCeti.isGeodesicCurveOn_subtypeVal_comp_scalarRegularSublevel_iff`: a curve $`\gamma`
+  in $`D` is a geodesic of $`D` on a parameter set $`s` iff $`j \circ \gamma` is a geodesic of $`N`
+  on $`s`, and {forward}`TauCeti.isGeodesicCurveOnFrom_subtypeVal_comp_scalarRegularSublevel_iff`
+  matches the initial data $`(p, v)` with $`(j(p), \operatorname{dj}(v))`;
+* {forward}`TauCeti.exists_isGeodesicCurveOnFrom_scalarRegularSublevel_of_mapsTo`: a geodesic of
+  $`N` that stays in $`D` on $`s` is $`j \circ \gamma` there for a geodesic $`\gamma` of $`D`.
 
-The direction from `N` to `D` uses that a curve in `D` is `C²` as soon as its image in `N` is
-(`TauCeti.contMDiffOn_subtypeVal_comp_scalarRegularSublevel_iff`), also where it meets the level
-`f⁻¹(a)`. Consequences for `D`, from the theory of geodesics of `N`:
+The direction from $`N` to $`D` uses that a curve in $`D` is $`C^2` as soon as its image in $`N` is
+({name}`TauCeti.contMDiffOn_subtypeVal_comp_scalarRegularSublevel_iff`), also where it meets the
+level $`f^{-1}(a)`. Consequences for $`D`, from the theory of geodesics of $`N`:
 
-* `TauCeti.eqOn_inter_of_isGeodesicCurveOnFrom_scalarRegularSublevel`: two geodesics of `D` with the
-  same initial data agree on the intersection of their preconnected parameter sets;
-* `TauCeti.exists_isGeodesicCurveOnFrom_Ioo_scalarRegularSublevel`: from a point of the interior
-  `{f < a}` there is a geodesic of `D` with any initial velocity on an open interval about `0`;
-* `TauCeti.exists_isGeodesicCurveOnFrom_Ico_scalarRegularSublevel_of_isOutwardPointing_neg`: from a
-  boundary point with an inward velocity there is a geodesic of `D` on some `[0, ε)`, `ε > 0`;
-* `TauCeti.not_isGeodesicCurveOnFrom_Ico_scalarRegularSublevel_of_isOutwardPointing`: from a
-  boundary point with an outward velocity there is none on any `[0, ε)`.
+* {forward}`TauCeti.eqOn_inter_of_isGeodesicCurveOnFrom_scalarRegularSublevel`: two geodesics of
+  $`D` with the same initial data agree on the intersection of their preconnected parameter sets;
+* {forward}`TauCeti.exists_isGeodesicCurveOnFrom_Ioo_scalarRegularSublevel`: from a point of the
+  interior $`\{f < a\}` there is a geodesic of $`D` with any initial velocity on an open interval
+  about $`0`;
+* {forward}`TauCeti.exists_isGeodesicCurveOnFrom_Ico_scalarRegularSublevel_of_isOutwardPointing_neg`:
+  from a boundary point with an inward velocity there is a geodesic of $`D` on some
+  $`[0, \varepsilon)`, $`\varepsilon > 0`;
+* {forward}`TauCeti.not_isGeodesicCurveOnFrom_Ico_scalarRegularSublevel_of_isOutwardPointing`: from
+  a boundary point with an outward velocity there is none on any $`[0, \varepsilon)`.
 
 ## References
 
 * G. P. Paternain, M. Salo, G. Uhlmann, *Geometric Inverse Problems, with Emphasis on Two
   Dimensions*, Cambridge University Press (2023), Section 3.1.
-* J. M. Lee, *Introduction to Riemannian Manifolds*, 2nd ed., Graduate Texts in Mathematics 176,
+* J. M. Lee, _Introduction to Riemannian Manifolds_, 2nd ed., Graduate Texts in Mathematics 176,
   Springer, 2018, Chapter 5 (geodesics) and Chapter 2 (Riemannian manifolds with boundary).
 -/
 
@@ -68,10 +73,11 @@ variable {n : ℕ} {E H N : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [F
 variable (hf : ContMDiff I 𝓘(ℝ) ∞ f) (hreg : IsRegularValue I 𝓘(ℝ) f a)
   (hn : finrank ℝ E = n + 1)
 
-/-- **Geodesics of a regular sublevel.** A curve `γ` in the regular sublevel `D = {f ≤ a}`, with
-the pulled-back metric, is a geodesic of `D` on a parameter set `s` exactly when `j ∘ γ` is a
-geodesic of `N` on `s`, where `j : D → N` is the inclusion. This includes the parameters at which
-`γ` meets the level `f⁻¹(a)`, the boundary of `D`. -/
+/-- *Geodesics of a regular sublevel.* A curve {lean}`γ` in the regular sublevel $`D = \{f \le a\}`,
+with the pulled-back metric, is a geodesic of $`D` on a parameter set {lean}`s` exactly when
+$`j \circ \gamma` is a geodesic of {lean}`N` on {lean}`s`, where $`j : D \to N` is the inclusion.
+This includes the parameters at which {lean}`γ` meets the level $`f^{-1}(a)`, the boundary of $`D`.
+-/
 theorem isGeodesicCurveOn_subtypeVal_comp_scalarRegularSublevel_iff {γ : ℝ → {x | f x ≤ a}}
     {s : Set ℝ} :
     letI := scalarRegularSublevelChartedSpace (hf.of_le ENat.LEInfty.out) hreg hn
@@ -90,10 +96,10 @@ theorem isGeodesicCurveOn_subtypeVal_comp_scalarRegularSublevel_iff {γ : ℝ �
   exact (hj.isGeodesicCurveOn_comp_iff ((contMDiffOn_subtypeVal_comp_scalarRegularSublevel_iff
     hreg hn ENat.LEInfty.out hf (by simp)).1 h.contMDiffOn)).1 h
 
-/-- **Geodesics of a regular sublevel with initial data.** A curve `γ` in the regular sublevel
-`D = {f ≤ a}`, with the pulled-back metric, is a geodesic of `D` on `s` with initial data `(p, v)`
-exactly when `j ∘ γ` is a geodesic of `N` on `s` with initial data `(j p, dj v)`, where
-`j : D → N` is the inclusion. -/
+/-- *Geodesics of a regular sublevel with initial data.* A curve {lean}`γ` in the regular sublevel
+$`D = \{f \le a\}`, with the pulled-back metric, is a geodesic of $`D` on {lean}`s` with initial
+data $`(p, v)` exactly when $`j \circ \gamma` is a geodesic of {lean}`N` on {lean}`s` with initial
+data $`(j(p), \operatorname{dj}(v))`, where $`j : D \to N` is the inclusion. -/
 theorem isGeodesicCurveOnFrom_subtypeVal_comp_scalarRegularSublevel_iff {γ : ℝ → {x | f x ≤ a}}
     {s : Set ℝ} {p : {x | f x ≤ a}}
     {v : letI := scalarRegularSublevelChartedSpace (hf.of_le ENat.LEInfty.out) hreg hn
@@ -116,10 +122,11 @@ theorem isGeodesicCurveOnFrom_subtypeVal_comp_scalarRegularSublevel_iff {γ : �
     hreg hn ENat.LEInfty.out hf (by simp)).1 h.isGeodesicCurveOn.contMDiffOn)
     (Subtype.val_injective h.base_eq)).1 h
 
-/-- **Ambient geodesics in a regular sublevel.** A geodesic `c` of `N` on a parameter set `s`, with
-initial data `(j p, dj v)`, which stays in the regular sublevel `D = {f ≤ a}` on `s` is `j ∘ γ` on
-`s` for a geodesic `γ` of `D` with initial data `(p, v)`, where `j : D → N` is the inclusion and
-`D` carries the pulled-back metric. -/
+/-- *Ambient geodesics in a regular sublevel.* A geodesic {lean}`c` of {lean}`N` on a parameter set
+{lean}`s`, with initial data $`(j(p), \operatorname{dj}(v))`, which stays in the regular sublevel
+$`D = \{f \le a\}` on {lean}`s` is $`j \circ \gamma` on {lean}`s` for a geodesic $`\gamma` of $`D`
+with initial data $`(p, v)`, where $`j : D \to N` is the inclusion and $`D` carries the pulled-back
+metric. -/
 theorem exists_isGeodesicCurveOnFrom_scalarRegularSublevel_of_mapsTo {c : ℝ → N} {s : Set ℝ}
     {p : {x | f x ≤ a}}
     {v : letI := scalarRegularSublevelChartedSpace (hf.of_le ENat.LEInfty.out) hreg hn
@@ -140,9 +147,9 @@ theorem exists_isGeodesicCurveOnFrom_scalarRegularSublevel_of_mapsTo {c : ℝ �
   exact ⟨γ, hγ,
     (isGeodesicCurveOnFrom_subtypeVal_comp_scalarRegularSublevel_iff hf hreg hn).1 (hc.congr hγ)⟩
 
-/-- **Uniqueness of geodesics of a regular sublevel.** Two geodesics of the regular sublevel
-`D = {f ≤ a}`, with the pulled-back metric, with the same initial data agree on the intersection
-of their parameter sets, provided both are preconnected. -/
+/-- *Uniqueness of geodesics of a regular sublevel.* Two geodesics of the regular sublevel
+$`D = \{f \le a\}`, with the pulled-back metric, with the same initial data agree on the
+intersection of their parameter sets, provided both are preconnected. -/
 theorem eqOn_inter_of_isGeodesicCurveOnFrom_scalarRegularSublevel [T2Space N]
     {γ γ' : ℝ → {x | f x ≤ a}} {s s' : Set ℝ} {p : {x | f x ≤ a}}
     {v : letI := scalarRegularSublevelChartedSpace (hf.of_le ENat.LEInfty.out) hreg hn
@@ -166,9 +173,11 @@ theorem eqOn_inter_of_isGeodesicCurveOnFrom_scalarRegularSublevel [T2Space N]
     (((hj.isGeodesicCurveOnFrom_comp hγ).eqOn_maximalGeodesic_of_isPreconnected hs ht.1).symm.trans
       ((hj.isGeodesicCurveOnFrom_comp hγ').eqOn_maximalGeodesic_of_isPreconnected hs' ht.2))
 
-/-- **Geodesics from interior points of a regular sublevel.** From a point `p` of the interior
-`{f < a}` of the regular sublevel `D = {f ≤ a}`, with the pulled-back metric, there is a geodesic
-of `D` with initial data `(p, v)` on an open interval about `0`, for every tangent vector `v`. -/
+/-- *Geodesics from interior points of a regular sublevel.* From a point {lean}`p` of the interior
+$`\{f < a\}` of the regular sublevel $`D = \{f \le a\}`, with the pulled-back metric, there is a
+geodesic of $`D` with initial data $`(p, v)` on an open interval about $`0`, for every tangent
+vector {lean}`v`.
+-/
 theorem exists_isGeodesicCurveOnFrom_Ioo_scalarRegularSublevel [T2Space N] {p : {x | f x ≤ a}}
     (hp : f p < a)
     (v : letI := scalarRegularSublevelChartedSpace (hf.of_le ENat.LEInfty.out) hreg hn
@@ -198,10 +207,10 @@ theorem exists_isGeodesicCurveOnFrom_Ioo_scalarRegularSublevel [T2Space N] {p : 
     fun t ht ↦ (hball t (hsub ht)).1.le
   exact ⟨ε, hε, γ, hγ⟩
 
-/-- **Geodesics entering a regular sublevel.** From a point `p` of the level `f⁻¹(a)` with an
-inward tangent vector `v` (that is, `-v` points outward) there is a geodesic of the regular
-sublevel `D = {f ≤ a}`, with the pulled-back metric, with initial data `(p, v)` on `[0, ε)` for
-some `ε > 0`. -/
+/-- *Geodesics entering a regular sublevel.* From a point {lean}`p` of the level $`f^{-1}(a)` with
+an inward tangent vector {lean}`v` (that is, $`-v` points outward) there is a geodesic of the
+regular sublevel $`D = \{f \le a\}`, with the pulled-back metric, with initial data $`(p, v)` on
+$`[0, \varepsilon)` for some $`\varepsilon > 0`. -/
 theorem exists_isGeodesicCurveOnFrom_Ico_scalarRegularSublevel_of_isOutwardPointing_neg
     [T2Space N] {p : {x | f x ≤ a}}
     {v : letI := scalarRegularSublevelChartedSpace (hf.of_le ENat.LEInfty.out) hreg hn
@@ -247,9 +256,10 @@ theorem exists_isGeodesicCurveOnFrom_Ico_scalarRegularSublevel_of_isOutwardPoint
     fun t ht ↦ (hmem t ht).1
   exact ⟨ε, hε, γ, hγ⟩
 
-/-- **No geodesic leaves a regular sublevel outward.** From a point `p` of the level `f⁻¹(a)` with
-an outward tangent vector `v` there is no geodesic of the regular sublevel `D = {f ≤ a}`, with the
-pulled-back metric, with initial data `(p, v)` on `[0, ε)`, for any `ε`. -/
+/-- *No geodesic leaves a regular sublevel outward.* From a point {lean}`p` of the level
+$`f^{-1}(a)` with an outward tangent vector {lean}`v` there is no geodesic of the regular sublevel
+$`D = \{f \le a\}`, with the pulled-back metric, with initial data $`(p, v)` on $`[0, \varepsilon)`,
+for any {lean}`ε`. -/
 theorem not_isGeodesicCurveOnFrom_Ico_scalarRegularSublevel_of_isOutwardPointing
     {p : {x | f x ≤ a}}
     {v : letI := scalarRegularSublevelChartedSpace (hf.of_le ENat.LEInfty.out) hreg hn

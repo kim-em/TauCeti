@@ -12,6 +12,8 @@ public import Mathlib.Tactic.LinearCombination
 public import Mathlib.Tactic.NormNum
 public import Mathlib.Tactic.Ring
 
+set_option doc.verso true
+
 /-!
 # A completed square for weighted gradient combinations
 
@@ -22,8 +24,8 @@ Separate bounds at vanishing weights extend it to nonnegative weights with posit
 The coefficient one third in the reaction polynomial gives the constant six fifths.
 
 This is the algebraic part of the Bochner–Simons argument for positive Jacobi fields on minimal
-surfaces in S. Lynch, *The Cheng–Yau gradient estimate for Jacobi fields*, Proposition 4.1 and
-the subsequent one-third specialization in §4, [arXiv:2611.12758v1](https://arxiv.org/abs/2611.12758v1).
+surfaces in S. Lynch, _The Cheng–Yau gradient estimate for Jacobi fields_, Proposition 4.1 and the
+subsequent one-third specialization in §4, [arXiv:2611.12758v1](https://arxiv.org/abs/2611.12758v1).
 -/
 
 public section

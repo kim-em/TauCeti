@@ -13,6 +13,8 @@ import TauCeti.Geometry.Manifold.Riemannian.Immersion.Normal.Ricci.Basic
 import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvature.VectorSpace
 import Mathlib.MeasureTheory.Integral.Bochner.Basic
 
+set_option doc.verso true
+
 /-!
 # Finite ambient stability energies in Euclidean space
 

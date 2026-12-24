@@ -8,16 +8,19 @@ module
 public import TauCeti.Geometry.Manifold.Riemannian.Geodesic.Completeness
 import Mathlib.Analysis.InnerProductSpace.Convex
 import TauCeti.Geometry.Manifold.Riemannian.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Broken radial geodesics through the base point are not minimizing
 
-Let `v` and `w` be tangent vectors at `p` in the natural domain of the exponential map.  Following
-the radial geodesic from `exp_p v` back to `p` and then the radial geodesic from `p` out to
-`exp_p w` gives a path of length `‖v‖ + ‖w‖`.  When `v` and `w` are nonzero and do not point in
-opposite directions, this path has a genuine corner at `p`, and it is not minimizing:
+Let $`v` and $`w` be tangent vectors at $`p` in the natural domain of the exponential map. Following
+the radial geodesic from $`\exp_p v` back to $`p` and then the radial geodesic from $`p` out to
+$`\exp_p w` gives a path of length $`\|v\| + \|w\|`. When $`v` and $`w` are nonzero and do not point
+in opposite directions, this path has a genuine corner at $`p`, and it is not minimizing:
 
-`edist (exp_p v) (exp_p w) < ‖v‖ + ‖w‖`.
+$`\operatorname{edist}(\exp_p(v), \exp_p(w)) < \|v\| + \|w\|`.
 
 This strict inequality supplies the local rigidity needed to extend a minimizing geodesic segment
 in the proof that an everywhere-defined exponential map yields minimizing geodesics: a
@@ -26,17 +29,18 @@ direction in which it arrived.
 
 ## Main results
 
-* `TauCeti.Manifold.eventually_edist_riemannianExp_smul_le`: near the origin, `exp_p` lengthens
-  the chord from `t • v` to `t • w` by at most a factor arbitrarily close to `1`.
-* `TauCeti.Manifold.edist_riemannianExp_lt_enorm_add_enorm` and
-  `TauCeti.Manifold.dist_riemannianExp_lt_norm_add_norm`: **a broken radial path through `p` whose
-  legs are not opposite is strictly longer than the distance between its endpoints.**
+* {forward}`TauCeti.Manifold.eventually_edist_riemannianExp_smul_le`: near the origin, $`\exp_p`
+  lengthens the chord from $`t \cdot v` to $`t \cdot w` by at most a factor arbitrarily close to
+  $`1`.
+* {forward}`TauCeti.Manifold.edist_riemannianExp_lt_enorm_add_enorm` and
+  {forward}`TauCeti.Manifold.dist_riemannianExp_lt_norm_add_norm`: *a broken radial path through
+  $`p` whose legs are not opposite is strictly longer than the distance between its endpoints.*
 
 ## References
 
-* M. P. do Carmo, *Riemannian Geometry*, Birkhäuser, 1992, Ch. 7, §2, proof of Thm. 2.8, the step
+* M. P. do Carmo, _Riemannian Geometry_, Birkhäuser, 1992, Ch. 7, §2, proof of Thm. 2.8, the step
   showing that the minimizing direction propagates.
-* J. M. Lee, *Introduction to Riemannian Manifolds*, Springer, 2018, Ch. 6, proof of Thm. 6.19.
+* J. M. Lee, _Introduction to Riemannian Manifolds_, Springer, 2018, Ch. 6, proof of Thm. 6.19.
 -/
 
 public section
@@ -61,9 +65,9 @@ variable {M : Type*} [EMetricSpace M] [ChartedSpace H M]
   [IsContMDiffRiemannianBundle I ∞ E (fun x : M ↦ TangentSpace I x)]
   [IsRiemannianManifold I M]
 
-/-- Near the origin the exponential map lengthens chords by at most a factor close to `1`: for
-every `η > 0`, if `t > 0` is small enough then `exp_p (t • v)` and `exp_p (t • w)` are at distance
-at most `t * (‖w - v‖ + η)`. -/
+/-- Near the origin the exponential map lengthens chords by at most a factor close to $`1`: for
+every $`\eta > 0`, if $`t > 0` is small enough then $`\exp_p (t \cdot v)` and $`\exp_p (t \cdot w)`
+are at distance at most $`t \cdot (\|w - v\| + \eta)`. -/
 theorem eventually_edist_riemannianExp_smul_le (p : M) (v w : TangentSpace I p) {η : ℝ}
     (hη : 0 < η) :
     ∀ᶠ t in 𝓝[>] (0 : ℝ), edist (riemannianExp I M p (t • v)) (riemannianExp I M p (t • w)) ≤
@@ -101,11 +105,11 @@ theorem eventually_edist_riemannianExp_smul_le (p : M) (v w : TangentSpace I p) 
   rw [hlin, norm_smul, Real.norm_of_nonneg ht.le]
   exact mul_le_mul_of_nonneg_left (hball _ (hseg hz)).2.le ht.le
 
-/-- **A broken radial path through the base point is not minimizing.** Let `v` and `w` lie in the
-natural domain of `exp_p`, with `v` and `-w` not on a common ray: both are nonzero and they do not
-point in opposite directions.  Then `exp_p v` and `exp_p w` are at distance strictly less than
-`‖v‖ + ‖w‖`, the length of the path which follows the radial geodesic from `exp_p v` back to `p`
-and then the radial geodesic from `p` to `exp_p w`. -/
+/-- *A broken radial path through the base point is not minimizing.* Let {lean}`v` and {lean}`w` lie
+in the natural domain of $`\exp_p`, with {lean}`v` and $`-w` not on a common ray: both are nonzero
+and they do not point in opposite directions. Then $`\exp_p v` and $`\exp_p w` are at distance
+strictly less than $`\|v\| + \|w\|`, the length of the path which follows the radial geodesic from
+$`\exp_p v` back to {lean}`p` and then the radial geodesic from {lean}`p` to $`\exp_p w`. -/
 theorem edist_riemannianExp_lt_enorm_add_enorm {p : M} {v w : TangentSpace I p}
     (hv : v ∈ expDomain I M p) (hw : w ∈ expDomain I M p) (hvw : ¬SameRay ℝ v (-w)) :
     edist (riemannianExp I M p v) (riemannianExp I M p w) < ‖v‖ₑ + ‖w‖ₑ := by
@@ -168,7 +172,7 @@ variable {M : Type*} [MetricSpace M] [ChartedSpace H M]
   [IsRiemannianManifold I M]
 
 /-- A broken radial path through the base point whose legs are not opposite is strictly longer
-than the distance between its endpoints; see `edist_riemannianExp_lt_enorm_add_enorm`. -/
+than the distance between its endpoints; see {name}`edist_riemannianExp_lt_enorm_add_enorm`. -/
 theorem dist_riemannianExp_lt_norm_add_norm {p : M} {v w : TangentSpace I p}
     (hv : v ∈ expDomain I M p) (hw : w ∈ expDomain I M p) (hvw : ¬SameRay ℝ v (-w)) :
     dist (riemannianExp I M p v) (riemannianExp I M p w) < ‖v‖ + ‖w‖ := by

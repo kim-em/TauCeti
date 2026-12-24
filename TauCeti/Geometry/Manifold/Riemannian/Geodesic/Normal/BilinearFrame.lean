@@ -9,6 +9,8 @@ public import TauCeti.Geometry.Manifold.Riemannian.Geodesic.Normal.Frame.Basic
 public import TauCeti.Geometry.Manifold.VectorBundle.Riemannian.Bilinear
 public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.BilinearTensor.Basic
 
+set_option doc.verso true
+
 /-!
 # Geodesic frames for covariant two-tensors
 
@@ -20,9 +22,9 @@ centre their ordinary differentials are the components of its covariant derivati
 This gives normal-frame computations for metrics, Ricci tensors and Hessians without
 choosing another tensor bundle or assuming symmetry of the tensor.
 
-The construction uses `normalOrthonormalFrame` and
-`CovariantDerivative.derivBilinearTensor`. The convention follows J. M. Lee,
-*Introduction to Riemannian Manifolds*, second edition, Chapters 4–5.
+The construction uses {name}`TauCeti.Manifold.normalOrthonormalFrame` and
+{name}`CovariantDerivative.derivBilinearTensor`. The convention follows J. M. Lee,
+_Introduction to Riemannian Manifolds_, second edition, Chapters 4–5.
 -/
 
 public noncomputable section
@@ -44,7 +46,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {ι : Type*} [Fintype ι] [LinearOrder ι] [LocallyFiniteOrderBot ι]
   {p : M} {U : Set (TangentSpace I p)}
 
-/-- The covariant two-tensor `eᵢ♭ ⊗ eⱼ♭` induced by the normal orthonormal frame.
+/-- The covariant two-tensor $`e_i^\flat \otimes e_j^\flat` induced by the normal orthonormal frame.
 Its values outside the normal neighbourhood are immaterial. -/
 def normalBilinearFrame (I : ModelWithCorners ℝ E H) (M : Type*)
     [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]

@@ -12,65 +12,70 @@ import TauCeti.Geometry.Manifold.Riemannian.ArcLength
 import TauCeti.Geometry.Manifold.Riemannian.Jacobi.Uniqueness
 import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvature.Bound
 import TauCeti.Order.Interval.Set.Subdivision
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Positivity of the index form on short segments
 
-Let `W` be a tangent field along a curve `γ` with a continuous piecewise `C¹` lift on `[a, b]` and
-`W(a) = 0`. Metric compatibility gives `(‖W‖²)' = 2 ⟪D_t W, W⟫` on each smooth piece, and since
-`‖W‖²` is continuous these glue to `‖W(t)‖² = ∫_a^t 2 ⟪D_t W, W⟫`. So for every `ε > 0` and
-`t ∈ [a, b]`
+Let $`W` be a tangent field along a curve $`\gamma` with a continuous piecewise $`C^1` lift on
+$`[a, b]` and $`W(a) = 0`. Metric compatibility gives $`(\|W\|^2)' = 2 \langle D_t W, W \rangle` on
+each smooth piece, and since $`\|W\|^2` is continuous these glue to
+$`\|W(t)\|^2 = \int_a^t 2 \langle D_t W, W \rangle`. So for every $`\varepsilon > 0` and
+$`t \in [a, b]`
 
-`‖W(t)‖² ≤ ε ∫_a^b ‖W‖² + ε⁻¹ ∫_a^b ‖D_t W‖²`.
+$`\|W(t)\|^2 \le \varepsilon \int_a^b \|W\|^2 + \varepsilon^{-1} \int_a^b \|D_t W\|^2`.
 
-Integrating over `[a, b]` with `ε = (2 (b - a))⁻¹` gives the **Poincaré inequality along a curve**
+Integrating over $`[a, b]` with $`\varepsilon = (2 (b - a))^{-1}` gives the *Poincaré inequality
+along a curve*
 
-`∫_a^b ‖W‖² ≤ 4 (b - a)² ∫_a^b ‖D_t W‖²`,
+$`\int_a^b \|W\|^2 \le 4 (b - a)^2 \int_a^b \|D_t W\|^2`,
 
-and then the pointwise bound `‖W(t)‖² ≤ 4 (b - a) ∫_a^b ‖D_t W‖²`. Only one end of the interval
-needs to be fixed.
+and then the pointwise bound $`\|W(t)\|^2 \le 4 (b - a) \int_a^b \|D_t W\|^2`. Only one end of the
+interval needs to be fixed.
 
-If the curvature term of the index form is bounded by `⟪R(W, γ') γ', W⟫ ≤ C ‖W‖²` with `C ≥ 0`,
-the index form is therefore bounded below by `(1 - 4 C (b - a)²) ∫_a^b ‖D_t W‖²`, and it is
-positive on every field that does not vanish identically as soon as `4 C (b - a)² < 1`. Along a
-`C¹` curve on a compact interval such a constant `C` exists, since the curvature tensor is bounded
-on the compact image and the speed is bounded. Hence there is a uniform length `δ > 0` below
-which the index form is positive definite on fields vanishing at the initial point of the
-subinterval.
+If the curvature term of the index form is bounded by
+$`\langle R(W, \gamma') \gamma', W \rangle \le C \|W\|^2` with $`C \ge 0`, the index form is
+therefore bounded below by $`(1 - 4 C (b - a)^2) \int_a^b \|D_t W\|^2`, and it is positive on every
+field that does not vanish identically as soon as $`4 C (b - a)^2 < 1`. Along a $`C^1` curve on a
+compact interval such a constant $`C` exists, since the curvature tensor is bounded on the compact
+image and the speed is bounded. Hence there is a uniform length $`\delta > 0` below which the index
+form is positive definite on fields vanishing at the initial point of the subinterval.
 
-This is the positivity input of the finite reduction in the proof of the Morse index theorem:
-on a subdivision of mesh less than `δ`, the index form is nonnegative on continuous piecewise `C¹`
-fields vanishing at all the nodes. Applied to Jacobi fields, through Jacobi integration by parts,
-it also shows that conjugate parameters along a geodesic are uniformly separated on a compact
+This is the positivity input of the finite reduction in the proof of the Morse index theorem: on a
+subdivision of mesh less than $`\delta`, the index form is nonnegative on continuous piecewise
+$`C^1` fields vanishing at all the nodes. Applied to Jacobi fields, through Jacobi integration by
+parts, it also shows that conjugate parameters along a geodesic are uniformly separated on a compact
 parameter interval.
 
 ## Main results
 
-* `TauCeti.Manifold.norm_sq_sub_norm_sq_eq_integral_inner_alongCurve`: the fundamental theorem of
-  calculus for `‖W‖²`.
-* `TauCeti.Manifold.norm_sq_le_mul_integral_add_inv_mul_integral_of_eq_zero_left`,
-  `TauCeti.Manifold.integral_norm_sq_le_mul_integral_norm_sq_alongCurve_of_eq_zero_left` and
-  `TauCeti.Manifold.norm_sq_le_mul_integral_norm_sq_alongCurve_of_eq_zero_left`: the Poincaré
-  inequality along a curve, in its parametrized pointwise, integrated and pointwise forms.
-* `TauCeti.Manifold.le_indexForm_self_of_inner_curvatureTensor_le` and
-  `TauCeti.Manifold.indexForm_self_pos_of_inner_curvatureTensor_le`: the lower bound for the index
-  form under a curvature bound, and its positivity on short intervals.
-* `TauCeti.Manifold.exists_inner_curvatureTensor_le`: a uniform curvature bound along a `C¹`
-  curve on a compact interval.
-* `TauCeti.Manifold.exists_pos_forall_indexForm_self_pos` and
-  `TauCeti.Manifold.exists_pos_forall_indexForm_self_nonneg`: the index form is positive, and
-  nonnegative, on sufficiently short subintervals, uniformly along a `C¹` curve on a compact
+* {forward}`TauCeti.Manifold.norm_sq_sub_norm_sq_eq_integral_inner_alongCurve`: the fundamental
+  theorem of calculus for $`\|W\|^2`.
+* {forward}`TauCeti.Manifold.norm_sq_le_mul_integral_add_inv_mul_integral_of_eq_zero_left`,
+  {forward}`TauCeti.Manifold.integral_norm_sq_le_mul_integral_norm_sq_alongCurve_of_eq_zero_left`
+  and {forward}`TauCeti.Manifold.norm_sq_le_mul_integral_norm_sq_alongCurve_of_eq_zero_left`: the
+  Poincaré inequality along a curve, in its parametrized pointwise, integrated and pointwise forms.
+* {forward}`TauCeti.Manifold.le_indexForm_self_of_inner_curvatureTensor_le` and
+  {forward}`TauCeti.Manifold.indexForm_self_pos_of_inner_curvatureTensor_le`: the lower bound for
+  the index form under a curvature bound, and its positivity on short intervals.
+* {forward}`TauCeti.Manifold.exists_inner_curvatureTensor_le`: a uniform curvature bound along a
+  $`C^1` curve on a compact interval.
+* {forward}`TauCeti.Manifold.exists_pos_forall_indexForm_self_pos` and
+  {forward}`TauCeti.Manifold.exists_pos_forall_indexForm_self_nonneg`: the index form is positive,
+  and nonnegative, on sufficiently short subintervals, uniformly along a $`C^1` curve on a compact
   interval.
-* `TauCeti.Manifold.exists_pos_forall_indexForm_self_nonneg_of_forall_eq_zero`: the index form
-  is nonnegative on fields vanishing at all points of a sufficiently fine subdivision.
-* `TauCeti.Manifold.exists_pos_forall_not_isConjugateOn`: along a geodesic, two parameters of a
-  compact interval closer than some `δ > 0` are never conjugate.
+* {forward}`TauCeti.Manifold.exists_pos_forall_indexForm_self_nonneg_of_forall_eq_zero`: the index
+  form is nonnegative on fields vanishing at all points of a sufficiently fine subdivision.
+* {forward}`TauCeti.Manifold.exists_pos_forall_not_isConjugateOn`: along a geodesic, two parameters
+  of a compact interval closer than some $`\delta > 0` are never conjugate.
 
 ## References
 
-* J. Milnor, *Morse Theory*, Annals of Mathematics Studies 51, Princeton University Press (1963),
+* J. Milnor, _Morse Theory_, Annals of Mathematics Studies 51, Princeton University Press (1963),
   §15 (the finite-dimensional approximation of the index form on a fine subdivision).
-* J. M. Lee, *Introduction to Riemannian Manifolds*, 2nd ed., Springer GTM 176 (2018),
+* J. M. Lee, _Introduction to Riemannian Manifolds_, 2nd ed., Springer GTM 176 (2018),
   Chapter 10.
 -/
 
@@ -92,7 +97,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 
 /-! ### The Poincaré inequality along a curve -/
 
-/-- The pairing of two fields with `C¹` lifts on a closed interval, one of them differentiated
+/-- The pairing of two fields with $`C^1` lifts on a closed interval, one of them differentiated
 within the interval, is continuous on the interval. -/
 private theorem continuousOn_inner_alongCurveWithin {V : ∀ t, TangentSpace I (γ t)} (hab : a < b)
     (hV : ContMDiffOn 𝓘(ℝ, ℝ) I.tangent 1 (fun r ↦ TotalSpace.mk' E (γ r) (V r)) (Icc a b))
@@ -104,8 +109,8 @@ private theorem continuousOn_inner_alongCurveWithin {V : ∀ t, TangentSpace I (
     (contMDiffOn_alongCurveWithin_leviCivitaConnection (n := 0) (m := ∞) (k := ∞)
       (by simp) (by simp) (uniqueDiffOn_Icc hab) (by simpa using hV)) hW).continuousOn
 
-/-- The pairing of the covariant derivative of a field with a `C¹` lift on `[a, b]` with a field
-with a continuous lift on `[a, b]` is integrable on `[a, b]`. -/
+/-- The pairing of the covariant derivative of a field with a $`C^1` lift on $`[a, b]` with a field
+with a continuous lift on $`[a, b]` is integrable on $`[a, b]`. -/
 private theorem intervalIntegrable_inner_alongCurve {V : ∀ t, TangentSpace I (γ t)} (hab : a < b)
     (hV : ContMDiffOn 𝓘(ℝ, ℝ) I.tangent 1 (fun r ↦ TotalSpace.mk' E (γ r) (V r)) (Icc a b))
     (hW : ContMDiffOn 𝓘(ℝ, ℝ) I.tangent 0 (fun r ↦ TotalSpace.mk' E (γ r) (W r)) (Icc a b)) :
@@ -116,8 +121,8 @@ private theorem intervalIntegrable_inner_alongCurve {V : ∀ t, TangentSpace I (
   rw [uIoo_of_le hab.le] at hr
   simp only [alongCurveWithin_of_mem_nhds _ γ V (Icc_mem_nhds hr.1 hr.2)]
 
-/-- The squared norm of the covariant derivative of a field with a `C¹` lift on `[a, b]` is
-integrable on `[a, b]`. -/
+/-- The squared norm of the covariant derivative of a field with a $`C^1` lift on $`[a, b]` is
+integrable on $`[a, b]`. -/
 private theorem intervalIntegrable_norm_sq_alongCurve (hab : a < b)
     (hW : ContMDiffOn 𝓘(ℝ, ℝ) I.tangent 1 (fun r ↦ TotalSpace.mk' E (γ r) (W r)) (Icc a b)) :
     IntervalIntegrable (fun r ↦ ‖alongCurve (leviCivitaConnection I M) γ W r‖ ^ 2)
@@ -132,8 +137,9 @@ private theorem intervalIntegrable_norm_sq_alongCurve (hab : a < b)
   rw [uIoo_of_le hab.le] at hr
   simp only [D, alongCurveWithin_of_mem_nhds _ γ W (Icc_mem_nhds hr.1 hr.2)]
 
-/-- The fundamental theorem of calculus for the squared norm of a field `W` with a `C¹` lift on
-`[a, b]`: `‖W(t)‖² - ‖W(a)‖² = ∫_a^t 2 ⟪D_t W, W⟫` for `t ∈ [a, b]`. -/
+/-- The fundamental theorem of calculus for the squared norm of a field {lean}`W` with a $`C^1` lift
+on $`[a, b]`: $`\|W(t)\|^2 - \|W(a)\|^2 = \int_a^t 2 \langle D_t W, W \rangle` for $`t \in [a, b]`.
+-/
 private theorem norm_sq_sub_norm_sq_eq_integral_inner_alongCurve_of_contMDiffOn
     (hW : ContMDiffOn 𝓘(ℝ, ℝ) I.tangent 1 (fun r ↦ TotalSpace.mk' E (γ r) (W r)) (Icc a b))
     (ht : t ∈ Icc a b) :
@@ -160,8 +166,8 @@ private theorem norm_sq_sub_norm_sq_eq_integral_inner_alongCurve_of_contMDiffOn
   exact hd.congr_of_eventuallyEq (Filter.Eventually.of_forall fun r ↦
     (real_inner_self_eq_norm_sq (W r)).symm)
 
-/-- The pairing `⟪D_t W, W⟫` of a field `W` with a piecewise `C¹` lift on `[a, b]` is integrable
-on `[a, b]`. -/
+/-- The pairing $`\langle D_t W, W \rangle` of a field {lean}`W` with a piecewise $`C^1` lift on
+$`[a, b]` is integrable on $`[a, b]`. -/
 private theorem intervalIntegrable_inner_alongCurve_self
     (hW : IsPiecewiseContMDiffOn I.tangent 1 (fun r ↦ TotalSpace.mk' E (γ r) (W r)) a b) :
     IntervalIntegrable (fun r ↦ inner ℝ (alongCurve (leviCivitaConnection I M) γ W r) (W r))
@@ -170,8 +176,8 @@ private theorem intervalIntegrable_inner_alongCurve_self
     (fun _ _ huv hW ↦ intervalIntegrable_inner_alongCurve huv hW (hW.of_le zero_le_one))
     fun _ _ _ _ _ h₁ h₂ ↦ h₁.trans h₂
 
-/-- The squared norm of the covariant derivative of a field with a piecewise `C¹` lift on
-`[a, b]` is integrable on `[a, b]`. -/
+/-- The squared norm of the covariant derivative of a field with a piecewise $`C^1` lift on
+$`[a, b]` is integrable on $`[a, b]`. -/
 private theorem intervalIntegrable_norm_sq_alongCurve_of_isPiecewiseContMDiffOn
     (hW : IsPiecewiseContMDiffOn I.tangent 1 (fun r ↦ TotalSpace.mk' E (γ r) (W r)) a b) :
     IntervalIntegrable (fun r ↦ ‖alongCurve (leviCivitaConnection I M) γ W r‖ ^ 2)
@@ -179,8 +185,9 @@ private theorem intervalIntegrable_norm_sq_alongCurve_of_isPiecewiseContMDiffOn
   hW.induction_on (fun _ _ huv hW ↦ intervalIntegrable_norm_sq_alongCurve huv hW)
     fun _ _ _ _ _ h₁ h₂ ↦ h₁.trans h₂
 
-/-- The fundamental theorem of calculus for the squared norm of a field `W` with a piecewise `C¹`
-lift on `[a, b]`: `‖W(t)‖² - ‖W(a)‖² = ∫_a^t 2 ⟪D_t W, W⟫` for `t ∈ [a, b]`. -/
+/-- The fundamental theorem of calculus for the squared norm of a field {lean}`W` with a piecewise
+$`C^1` lift on $`[a, b]`: $`\|W(t)\|^2 - \|W(a)\|^2 = \int_a^t 2 \langle D_t W, W \rangle` for
+$`t \in [a, b]`. -/
 theorem norm_sq_sub_norm_sq_eq_integral_inner_alongCurve
     (hW : IsPiecewiseContMDiffOn I.tangent 1 (fun r ↦ TotalSpace.mk' E (γ r) (W r)) a b)
     (ht : t ∈ Icc a b) :
@@ -203,8 +210,10 @@ theorem norm_sq_sub_norm_sq_eq_integral_inner_alongCurve
       ((intervalIntegrable_inner_alongCurve_self huv').const_mul 2)
       ((intervalIntegrable_inner_alongCurve_self hvt').const_mul 2)]
 
-/-- For a field `W` with a piecewise `C¹` lift on `[a, b]` vanishing at `a`, and every `ε > 0`,
-`‖W(t)‖² ≤ ε ∫_a^b ‖W‖² + ε⁻¹ ∫_a^b ‖D_t W‖²` at each `t ∈ [a, b]`. -/
+/-- For a field {lean}`W` with a piecewise $`C^1` lift on $`[a, b]` vanishing at {lean}`a`, and
+every $`\varepsilon > 0`,
+$`\|W(t)\|^2 \le \varepsilon \int_a^b \|W\|^2 + \varepsilon^{-1} \int_a^b \|D_t W\|^2` at each
+$`t \in [a, b]`. -/
 theorem norm_sq_le_mul_integral_add_inv_mul_integral_of_eq_zero_left
     (hW : IsPiecewiseContMDiffOn I.tangent 1 (fun r ↦ TotalSpace.mk' E (γ r) (W r)) a b)
     (hWa : W a = 0) {ε : ℝ} (hε : 0 < ε) (ht : t ∈ Icc a b) :
@@ -244,8 +253,9 @@ theorem norm_sq_le_mul_integral_add_inv_mul_integral_of_eq_zero_left
         rw [intervalIntegral.integral_add (hWW.const_mul ε) (hDD.const_mul ε⁻¹),
           intervalIntegral.integral_const_mul, intervalIntegral.integral_const_mul]
 
-/-- **The Poincaré inequality along a curve.** A field `W` with a piecewise `C¹` lift on `[a, b]`
-vanishing at `a` satisfies `∫_a^b ‖W‖² ≤ 4 (b - a)² ∫_a^b ‖D_t W‖²`. -/
+/-- *The Poincaré inequality along a curve.* A field {lean}`W` with a piecewise $`C^1` lift on
+$`[a, b]` vanishing at {lean}`a` satisfies $`\int_a^b \|W\|^2 \le 4 (b - a)^2 \int_a^b \|D_t W\|^2`.
+-/
 theorem integral_norm_sq_le_mul_integral_norm_sq_alongCurve_of_eq_zero_left
     (hW : IsPiecewiseContMDiffOn I.tangent 1 (fun r ↦ TotalSpace.mk' E (γ r) (W r)) a b)
     (hWa : W a = 0) :
@@ -269,8 +279,8 @@ theorem integral_norm_sq_le_mul_integral_norm_sq_alongCurve_of_eq_zero_left
     field_simp
   linarith
 
-/-- A field `W` with a piecewise `C¹` lift on `[a, b]` vanishing at `a` satisfies
-`‖W(t)‖² ≤ 4 (b - a) ∫_a^b ‖D_t W‖²` at each `t ∈ [a, b]`. -/
+/-- A field {lean}`W` with a piecewise $`C^1` lift on $`[a, b]` vanishing at {lean}`a` satisfies
+$`\|W(t)\|^2 \le 4 (b - a) \int_a^b \|D_t W\|^2` at each $`t \in [a, b]`. -/
 theorem norm_sq_le_mul_integral_norm_sq_alongCurve_of_eq_zero_left
     (hW : IsPiecewiseContMDiffOn I.tangent 1 (fun r ↦ TotalSpace.mk' E (γ r) (W r)) a b)
     (hWa : W a = 0) (ht : t ∈ Icc a b) :
@@ -294,9 +304,9 @@ theorem norm_sq_le_mul_integral_norm_sq_alongCurve_of_eq_zero_left
 
 variable [T2Space M]
 
-/-- Under the curvature bound `⟪R(W, γ') γ', W⟫ ≤ C ‖W‖²` on `(a, b)` with `C ≥ 0`, the index form
-of a field `W` with a piecewise `C¹` lift on `[a, b]` vanishing at `a` is at least
-`(1 - 4 C (b - a)²) ∫_a^b ‖D_t W‖²`. -/
+/-- Under the curvature bound $`\langle R(W, \gamma') \gamma', W \rangle \le C \|W\|^2` on $`(a, b)`
+with $`C \ge 0`, the index form of a field {lean}`W` with a piecewise $`C^1` lift on $`[a, b]`
+vanishing at {lean}`a` is at least $`(1 - 4 C (b - a)^2) \int_a^b \|D_t W\|^2`. -/
 theorem le_indexForm_self_of_inner_curvatureTensor_le
     (hW : IsPiecewiseContMDiffOn I.tangent 1 (fun r ↦ TotalSpace.mk' E (γ r) (W r)) a b)
     (hWa : W a = 0) {C : ℝ} (hC : 0 ≤ C)
@@ -323,9 +333,9 @@ theorem le_indexForm_self_of_inner_curvatureTensor_le
     intervalIntegral.integral_const_mul] at hI
   nlinarith
 
-/-- Under the curvature bound `⟪R(W, γ') γ', W⟫ ≤ C ‖W‖²` on `(a, b)` with `4 C (b - a)² < 1`, the
-index form is positive on every field `W` with a piecewise `C¹` lift on `[a, b]`, vanishing at `a`
-but not identically zero on `[a, b]`. -/
+/-- Under the curvature bound $`\langle R(W, \gamma') \gamma', W \rangle \le C \|W\|^2` on $`(a, b)`
+with $`4 C (b - a)^2 < 1`, the index form is positive on every field {lean}`W` with a piecewise
+$`C^1` lift on $`[a, b]`, vanishing at {lean}`a` but not identically zero on $`[a, b]`. -/
 theorem indexForm_self_pos_of_inner_curvatureTensor_le
     (hW : IsPiecewiseContMDiffOn I.tangent 1 (fun r ↦ TotalSpace.mk' E (γ r) (W r)) a b)
     (hWa : W a = 0) {C : ℝ}
@@ -353,9 +363,9 @@ theorem indexForm_self_pos_of_inner_curvatureTensor_le
 
 /-! ### Uniform positivity along a curve -/
 
-/-- Along a curve with a `C¹` restriction to `[a, b]`, the curvature term of the index form is
-bounded uniformly: `⟪R(w, γ'(t)) γ'(t), w⟫ ≤ C ‖w‖²` for one constant `C ≥ 0`, every `t ∈ (a, b)`
-and every tangent vector `w` at `γ(t)`. -/
+/-- Along a curve with a $`C^1` restriction to $`[a, b]`, the curvature term of the index form is
+bounded uniformly: $`\langle R(w, \gamma'(t)) \gamma'(t), w \rangle \le C \|w\|^2` for one constant
+$`C \ge 0`, every $`t \in (a, b)` and every tangent vector $`w` at $`\gamma(t)`. -/
 theorem exists_inner_curvatureTensor_le (hγ : ContMDiffOn 𝓘(ℝ, ℝ) I 1 γ (Icc a b)) :
     ∃ C, 0 ≤ C ∧ ∀ t ∈ Ioo a b, ∀ w : TangentSpace I (γ t),
       inner ℝ ((leviCivitaConnection I M).curvatureTensor (γ t) w
@@ -388,9 +398,10 @@ theorem exists_inner_curvatureTensor_le (hγ : ContMDiffOn 𝓘(ℝ, ℝ) I 1 γ
         exact le_max_left K 0
     _ = max K 0 * B ^ 2 * ‖w‖ ^ 2 := by ring
 
-/-- Along a curve with a `C¹` restriction to `[a, b]` there is `δ > 0` such that on every
-subinterval `[u, v] ⊆ [a, b]` of length less than `δ`, the index form is positive on every field
-with a piecewise `C¹` lift on `[u, v]` that vanishes at `u` but not identically on `[u, v]`. -/
+/-- Along a curve with a $`C^1` restriction to $`[a, b]` there is $`\delta > 0` such that on every
+subinterval $`[u, v] \subseteq [a, b]` of length less than $`\delta`, the index form is positive on
+every field with a piecewise $`C^1` lift on $`[u, v]` that vanishes at $`u` but not identically on
+$`[u, v]`. -/
 theorem exists_pos_forall_indexForm_self_pos (hγ : ContMDiffOn 𝓘(ℝ, ℝ) I 1 γ (Icc a b)) :
     ∃ δ > 0, ∀ u v, a ≤ u → v ≤ b → v - u < δ → ∀ W : ∀ t, TangentSpace I (γ t),
       IsPiecewiseContMDiffOn I.tangent 1 (fun r ↦ TotalSpace.mk' E (γ r) (W r)) u v →
@@ -405,9 +416,9 @@ theorem exists_pos_forall_indexForm_self_pos (hγ : ContMDiffOn 𝓘(ℝ, ℝ) I
     rwa [← lt_div_iff₀ (by positivity), one_div]
   nlinarith [mul_nonneg hC hvu, mul_nonneg hvu hvu]
 
-/-- Along a curve with a `C¹` restriction to `[a, b]` there is `δ > 0` such that on every
-subinterval `[u, v] ⊆ [a, b]` of length less than `δ`, the index form is nonnegative on every field
-with a piecewise `C¹` lift on `[u, v]` that vanishes at `u`. -/
+/-- Along a curve with a $`C^1` restriction to $`[a, b]` there is $`\delta > 0` such that on every
+subinterval $`[u, v] \subseteq [a, b]` of length less than $`\delta`, the index form is nonnegative
+on every field with a piecewise $`C^1` lift on $`[u, v]` that vanishes at $`u`. -/
 theorem exists_pos_forall_indexForm_self_nonneg (hγ : ContMDiffOn 𝓘(ℝ, ℝ) I 1 γ (Icc a b)) :
     ∃ δ > 0, ∀ u v, a ≤ u → v ≤ b → v - u < δ → ∀ W : ∀ t, TangentSpace I (γ t),
       IsPiecewiseContMDiffOn I.tangent 1 (fun r ↦ TotalSpace.mk' E (γ r) (W r)) u v →
@@ -424,9 +435,10 @@ theorem exists_pos_forall_indexForm_self_nonneg (hγ : ContMDiffOn 𝓘(ℝ, ℝ
     exact heq_of_eq (h t (Ioo_subset_Icc_self ht))
   rw [indexForm_congr (fun _ _ ↦ rfl) h0 h0, indexForm_zero_left]
 
-/-- Along a curve with a `C¹` restriction to `[a, b]` there is `δ > 0` such that, on every
-subdivision `a = τ₀ < τ₁ < ⋯ < τ_{k+1} = b` of mesh less than `δ`, the index form is nonnegative
-on every field with a piecewise `C¹` lift on `[a, b]` vanishing at all subdivision points. -/
+/-- Along a curve with a $`C^1` restriction to $`[a, b]` there is $`\delta > 0` such that, on every
+subdivision $`a = \tau_0 < \tau_1 < \cdots < \tau_{k+1} = b` of mesh less than $`\delta`, the index
+form is nonnegative on every field with a piecewise $`C^1` lift on $`[a, b]` vanishing at all
+subdivision points. -/
 theorem exists_pos_forall_indexForm_self_nonneg_of_forall_eq_zero
     (hγ : ContMDiffOn 𝓘(ℝ, ℝ) I 1 γ (Icc a b)) :
     ∃ δ > 0, ∀ (k : ℕ) (τ : Fin (k + 2) → ℝ), StrictMono τ → τ 0 = a →
@@ -447,9 +459,9 @@ theorem exists_pos_forall_indexForm_self_nonneg_of_forall_eq_zero
   exact Finset.sum_nonneg fun i _ ↦ hnonneg _ _ (hmem _).1 (hmem _).2 (hmesh i) W (hpiece i)
     (hWτ _)
 
-/-- **Conjugate parameters are uniformly separated.** Along a geodesic on a preconnected parameter
-set containing `[a, b]`, there is `δ > 0` such that no two parameters of `[a, b]` at distance
-less than `δ` are conjugate. -/
+/-- *Conjugate parameters are uniformly separated.* Along a geodesic on a preconnected parameter set
+containing $`[a, b]`, there is $`\delta > 0` such that no two parameters of $`[a, b]` at distance
+less than $`\delta` are conjugate. -/
 theorem exists_pos_forall_not_isConjugateOn (hγ : IsGeodesicCurveOn I γ s)
     (hs : IsPreconnected s) (hsub : Icc a b ⊆ s) :
     ∃ δ > 0, ∀ u ∈ Icc a b, ∀ v ∈ Icc a b, |v - u| < δ → ¬ IsConjugateOn I γ s u v := by

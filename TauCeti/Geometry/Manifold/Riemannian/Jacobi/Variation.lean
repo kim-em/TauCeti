@@ -10,35 +10,40 @@ import TauCeti.Geometry.Manifold.MFDeriv.Parametric.Basic
 import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.AlongCurve.Acceleration
 import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.AlongCurve.Surface
 import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvature.Surface
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Variations through geodesics give Jacobi fields
 
-Let `F : ℝ → ℝ → M` be a smooth family of curves `F q` in a Riemannian manifold, each of which is
-a geodesic. For every value `u` of the transverse parameter, the transverse velocity
-`V(t) = ∂_q F (u, t)` along the geodesic `γ = F u` is a Jacobi field: `D_t² V + R(V, γ')γ' = 0`.
-For `u = 0` this is the variation field `TauCeti.Manifold.variationField`. The symmetry lemma
-`D_t ∂_q F = D_q ∂_t F` turns `D_t² V` into `D_t D_q ∂_t F`; exchanging the two covariant
-derivatives costs the curvature term `R(∂_q F, ∂_t F)∂_t F`, and the remaining `D_q D_t ∂_t F`
-vanishes because every curve of the family is a geodesic.
+Let $`F : \mathbb{R} \to \mathbb{R} \to M` be a smooth family of curves $`F(q)` in a Riemannian
+manifold, each of which is a geodesic. For every value $`u` of the transverse parameter, the
+transverse velocity $`V(t) = \partial_q F(u, t)` along the geodesic $`\gamma = F u` is a Jacobi
+field: $`D_t^2 V + R(V, \gamma')\gamma' = 0`. For $`u = 0` this is the variation field
+{name}`TauCeti.Manifold.variationField`. The symmetry lemma $`D_t \partial_q F = D_q \partial_t F`
+turns $`D_t^2 V` into $`D_t D_q \partial_t F`; exchanging the two covariant derivatives costs the
+curvature term $`R(\partial_q F, \partial_t F)\partial_t F`, and the remaining
+$`D_q D_t \partial_t F` vanishes because every curve of the family is a geodesic.
 
-The hypotheses are local in the variation parameter: the family only needs to be `C³` at the
-points of `{u} × s` and, at each parameter `t` of the open set `s`, to consist of curves with
-vanishing acceleration at `t` for `q` near `u`. Radial families `exp_p (t • (v + q • w))`, which
-are only defined on the natural domain of the exponential map, are of this kind.
+The hypotheses are local in the variation parameter: the family only needs to be $`C^3` at the
+points of $`\{u\} \times s` and, at each parameter $`t` of the open set $`s`, to consist of curves
+with vanishing acceleration at $`t` for $`q` near $`u`. Radial families
+$`\exp_p (t \cdot (v + q \cdot w))`, which are only defined on the natural domain of the exponential
+map, are of this kind.
 
 ## Main results
 
-* `TauCeti.Manifold.isJacobiFieldOn_curveVelocity_fst`: the transverse velocity of a family of
-  geodesics, at any value of the transverse parameter, is a Jacobi field.
-* `TauCeti.Manifold.isJacobiFieldOn_variationField`: the variation field of a family of geodesics
-  is a Jacobi field.
+* {forward}`TauCeti.Manifold.isJacobiFieldOn_curveVelocity_fst`: the transverse velocity of a family
+  of geodesics, at any value of the transverse parameter, is a Jacobi field.
+* {forward}`TauCeti.Manifold.isJacobiFieldOn_variationField`: the variation field of a family of
+  geodesics is a Jacobi field.
 
 ## References
 
-* J. M. Lee, *Introduction to Riemannian Manifolds*, 2nd ed., Springer GTM 176 (2018),
+* J. M. Lee, _Introduction to Riemannian Manifolds_, 2nd ed., Springer GTM 176 (2018),
   Theorem 10.1.
-* M. P. do Carmo, *Riemannian Geometry*, Birkhäuser, 1992, Ch. 5, §2.
+* M. P. do Carmo, _Riemannian Geometry_, Birkhäuser, 1992, Ch. 5, §2.
 -/
 
 public section
@@ -59,10 +64,11 @@ variable
   [IsContMDiffRiemannianBundle I ∞ E (fun x : M ↦ TangentSpace I x)]
   {F : ℝ → ℝ → M} {s : Set ℝ} {u : ℝ}
 
-/-- **The transverse velocity of a family of geodesics is a Jacobi field.** Let `F : ℝ → ℝ → M`
-be `C³` at every point of `{u} × s` for an open set `s`, and suppose that at every `t ∈ s` the
-curves `F q` have vanishing acceleration for all `q` near `u`. Then the transverse velocity
-`t ↦ ∂_q F (u, t)` is a Jacobi field along the geodesic `F u` on `s`. -/
+/-- *The transverse velocity of a family of geodesics is a Jacobi field.* Let
+$`F : \mathbb{R} \to \mathbb{R} \to M` be $`C^3` at every point of $`\{u\} \times s` for an open set
+{lean}`s`, and suppose that at every $`t \in s` the curves $`F(q)` have vanishing acceleration for
+all $`q` near {lean}`u`. Then the transverse velocity $`t \mapsto \partial_q F(u, t)` is a Jacobi
+field along the geodesic {lean}`F u` on {lean}`s`. -/
 theorem isJacobiFieldOn_curveVelocity_fst (hs : IsOpen s)
     (hF : ∀ t ∈ s, ContMDiffAt 𝓘(ℝ, ℝ × ℝ) I 3 (fun z : ℝ × ℝ ↦ F z.1 z.2) (u, t))
     (hgeod : ∀ t ∈ s, ∀ᶠ q in 𝓝 u, acceleration (leviCivitaConnection I M) (F q) t = 0) :
@@ -114,10 +120,11 @@ theorem isJacobiFieldOn_curveVelocity_fst (hs : IsOpen s)
   rw [hzero, zero_sub, neg_eq_iff_eq_neg] at hcomm
   rw [hcomm, neg_add_cancel]
 
-/-- **The variation field of a family of geodesics is a Jacobi field.** Let `F : ℝ → ℝ → M` be
-`C³` at every point of `{0} × s` for an open set `s`, and suppose that at every `t ∈ s` the curves
-`F q` have vanishing acceleration for all `q` near `0`. Then the variation field
-`t ↦ ∂_q F (0, t)` is a Jacobi field along the geodesic `F 0` on `s`. -/
+/-- *The variation field of a family of geodesics is a Jacobi field.* Let
+$`F : \mathbb{R} \to \mathbb{R} \to M` be $`C^3` at every point of $`\{0\} \times s` for an open set
+{lean}`s`, and suppose that at every $`t \in s` the curves $`F(q)` have vanishing acceleration for
+all $`q` near $`0`. Then the variation field $`t \mapsto \partial_q F(0, t)` is a Jacobi field along
+the geodesic {lean}`F 0` on {lean}`s`. -/
 theorem isJacobiFieldOn_variationField (hs : IsOpen s)
     (hF : ∀ t ∈ s, ContMDiffAt 𝓘(ℝ, ℝ × ℝ) I 3 (fun z : ℝ × ℝ ↦ F z.1 z.2) (0, t))
     (hgeod : ∀ t ∈ s, ∀ᶠ q in 𝓝 0, acceleration (leviCivitaConnection I M) (F q) t = 0) :

@@ -12,78 +12,84 @@ public import TauCeti.Geometry.Manifold.Riemannian.Isometry.Sum
 public import TauCeti.Geometry.Manifold.Riemannian.Pullback.Descent
 public import TauCeti.Geometry.Manifold.Riemannian.Scaling
 public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvature.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Positive scalar curvature
 
-A smooth Riemannian metric `g` on the tangent bundle has positive scalar curvature when its
-scalar curvature `Bundle.ContMDiffRiemannianMetric.scalarCurvature`, that of the Levi-Civita
-connection of `g`, is positive at every point. Since scalar curvature is a smooth function of
-the point, on a compact manifold such a metric has scalar curvature bounded below by a positive
+A smooth Riemannian metric $`g` on the tangent bundle has positive scalar curvature when its scalar
+curvature {name}`Bundle.ContMDiffRiemannianMetric.scalarCurvature`, that of the Levi-Civita
+connection of $`g`, is positive at every point. Since scalar curvature is a smooth function of the
+point, on a compact manifold such a metric has scalar curvature bounded below by a positive
 constant. Scalar curvature is invariant under diffeomorphisms, so pulling a metric back along a
-diffeomorphism preserves and reflects positive scalar curvature. Likewise a metric descended along
-a surjective local diffeomorphism, such as the metric induced on the orbit space of a free,
-properly discontinuous action by isometries, has positive scalar curvature exactly when the
-original metric does. Scalar curvature is also local, so the restriction of a metric of positive
-scalar curvature to an open submanifold has positive scalar curvature. No assumption on the
-boundary is made. The disjoint union of two metrics has the scalar curvature of each metric on its
-summand, so it has positive scalar curvature exactly when both metrics do.
-An arbitrary metric on a disjoint sum has positive scalar curvature exactly when
-its pullbacks along the two summand inclusions do, by `hasPositiveScalarCurvature_sum_iff`.
+diffeomorphism preserves and reflects positive scalar curvature. Likewise a metric descended along a
+surjective local diffeomorphism, such as the metric induced on the orbit space of a free, properly
+discontinuous action by isometries, has positive scalar curvature exactly when the original metric
+does. Scalar curvature is also local, so the restriction of a metric of positive scalar curvature to
+an open submanifold has positive scalar curvature. No assumption on the boundary is made. The
+disjoint union of two metrics has the scalar curvature of each metric on its summand, so it has
+positive scalar curvature exactly when both metrics do. An arbitrary metric on a disjoint sum has
+positive scalar curvature exactly when its pullbacks along the two summand inclusions do, by
+{forward (full := Bundle.ContMDiffRiemannianMetric.hasPositiveScalarCurvature_sum_iff)}`hasPositiveScalarCurvature_sum_iff`.
 
-Since `Scal(c g) = c⁻¹ Scal(g)` for a constant `c > 0`, rescaling by a positive constant preserves
-and reflects positive scalar curvature. The scalar curvature of a product metric `g₁ × g₂` is the
-sum of the scalar curvatures of the factors, so `g₁ × g₂` has positive scalar curvature when `g₁`
-does and `g₂` has nonnegative scalar curvature, as for a flat factor. More importantly,
-shrinking a compact factor of positive scalar curvature makes its contribution `c⁻¹ Scal(g₂)`
-dominate any scalar curvature of the other factor that is bounded below: if `N` is compact, `g₂`
-has positive scalar curvature and the scalar curvature of `g₁` is bounded below, then `g₁ × c g₂`
-has positive scalar curvature for every sufficiently small `c > 0`.
-On a compact manifold the scalar curvature of every smooth metric is bounded below.
+Since $`\operatorname{Scal}(c g) = c^{-1} \operatorname{Scal}(g)` for a constant $`c > 0`, rescaling
+by a positive constant preserves and reflects positive scalar curvature. The scalar curvature of a
+product metric $`g_1 \times g_2` is the sum of the scalar curvatures of the factors, so
+$`g_1 \times g_2` has positive scalar curvature when $`g_1` does and $`g_2` has nonnegative scalar
+curvature, as for a flat factor. More importantly, shrinking a compact factor of positive scalar
+curvature makes its contribution $`c^{-1} \operatorname{Scal}(g_2)` dominate any scalar curvature of
+the other factor that is bounded below: if $`N` is compact, $`g_2` has positive scalar curvature and
+the scalar curvature of $`g_1` is bounded below, then $`g_1 \times c g_2` has positive scalar
+curvature for every sufficiently small $`c > 0`. On a compact manifold the scalar curvature of every
+smooth metric is bounded below.
 
 ## Main definitions and results
 
-* `Bundle.ContMDiffRiemannianMetric.HasPositiveScalarCurvature`: positivity at every point.
-* `Bundle.ContMDiffRiemannianMetric.HasPositiveScalarCurvature.exists_pos_le`: on a compact
+* {forward}`Bundle.ContMDiffRiemannianMetric.HasPositiveScalarCurvature`: positivity at every point.
+* {forward}`Bundle.ContMDiffRiemannianMetric.HasPositiveScalarCurvature.exists_pos_le`: on a compact
   manifold, positive scalar curvature has a uniform positive lower bound.
-* `Bundle.ContMDiffRiemannianMetric.hasPositiveScalarCurvature_iff_exists_pos_le`: on a compact
-  manifold, positive scalar curvature is equivalent to a uniform positive lower bound.
-* `Bundle.ContMDiffRiemannianMetric.hasPositiveScalarCurvature_pullback_iff`: the pullback of a
-  metric along a diffeomorphism has positive scalar curvature exactly when the metric does.
-* `Bundle.ContMDiffRiemannianMetric.HasPositiveScalarCurvature.pullback_of_isInvertible`: the
-  pullback of a metric of positive scalar curvature along a smooth map with invertible
+* {forward}`Bundle.ContMDiffRiemannianMetric.hasPositiveScalarCurvature_iff_exists_pos_le`: on a
+  compact manifold, positive scalar curvature is equivalent to a uniform positive lower bound.
+* {forward}`Bundle.ContMDiffRiemannianMetric.hasPositiveScalarCurvature_pullback_iff`: the pullback
+  of a metric along a diffeomorphism has positive scalar curvature exactly when the metric does.
+* {forward}`Bundle.ContMDiffRiemannianMetric.HasPositiveScalarCurvature.pullback_of_isInvertible`:
+  the pullback of a metric of positive scalar curvature along a smooth map with invertible
   differential has positive scalar curvature.
-* `Bundle.ContMDiffRiemannianMetric.hasPositiveScalarCurvature_descend_iff` and
-  `Bundle.ContMDiffRiemannianMetric.hasPositiveScalarCurvature_quotient_iff`: a metric descended
-  along a surjective local diffeomorphism, in particular to the orbit space of a free, properly
-  discontinuous action by isometries, has positive scalar curvature exactly when the metric does.
-* `Bundle.ContMDiffRiemannianMetric.HasPositiveScalarCurvature.restrictOpenTangentSpace`: the
-  restriction of a metric of positive scalar curvature to an open submanifold has positive scalar
-  curvature.
-* `Bundle.ContMDiffRiemannianMetric.HasPositiveScalarCurvature.restrictIcc`: the restriction of a
-  metric of positive scalar curvature on `M × ℝ` to `M × [a, b]` has positive scalar curvature.
-* `Bundle.ContMDiffRiemannianMetric.hasPositiveScalarCurvature_sumTangentSpace_iff`: the disjoint
-  union of two metrics has positive scalar curvature exactly when both metrics do.
-* `Bundle.ContMDiffRiemannianMetric.hasPositiveScalarCurvature_rescale_const_iff`: rescaling a
-  metric by a positive constant preserves and reflects positive scalar curvature.
-* `Bundle.ContMDiffRiemannianMetric.HasPositiveScalarCurvature.prodTangentSpace_of_nonneg`: the
-  product of a metric of positive scalar curvature with one of nonnegative scalar curvature has
+* {forward}`Bundle.ContMDiffRiemannianMetric.hasPositiveScalarCurvature_descend_iff` and
+  {forward}`Bundle.ContMDiffRiemannianMetric.hasPositiveScalarCurvature_quotient_iff`: a metric
+  descended along a surjective local diffeomorphism, in particular to the orbit space of a free,
+  properly discontinuous action by isometries, has positive scalar curvature exactly when the metric
+  does.
+* {forward}`Bundle.ContMDiffRiemannianMetric.HasPositiveScalarCurvature.restrictOpenTangentSpace`:
+  the restriction of a metric of positive scalar curvature to an open submanifold has positive
+  scalar curvature.
+* {forward}`Bundle.ContMDiffRiemannianMetric.HasPositiveScalarCurvature.restrictIcc`: the
+  restriction of a metric of positive scalar curvature on $`M \times \mathbb{R}` to
+  $`M \times [a, b]` has positive scalar curvature.
+* {forward}`Bundle.ContMDiffRiemannianMetric.hasPositiveScalarCurvature_sumTangentSpace_iff`: the
+  disjoint union of two metrics has positive scalar curvature exactly when both metrics do.
+* {forward}`Bundle.ContMDiffRiemannianMetric.hasPositiveScalarCurvature_rescale_const_iff`:
+  rescaling a metric by a positive constant preserves and reflects positive scalar curvature.
+* {forward}`Bundle.ContMDiffRiemannianMetric.HasPositiveScalarCurvature.prodTangentSpace_of_nonneg`:
+  the product of a metric of positive scalar curvature with one of nonnegative scalar curvature has
   positive scalar curvature, and
-  `Bundle.ContMDiffRiemannianMetric.HasPositiveScalarCurvature.prodTangentSpace_of_nonneg_left`
+  {forward}`Bundle.ContMDiffRiemannianMetric.HasPositiveScalarCurvature.prodTangentSpace_of_nonneg_left`
   the same with the factors swapped.
-* `Bundle.ContMDiffRiemannianMetric.exists_pos_hasPositiveScalarCurvature_prodTangentSpace_rescale`:
+* {forward}`Bundle.ContMDiffRiemannianMetric.exists_pos_hasPositiveScalarCurvature_prodTangentSpace_rescale`:
   a compact factor of positive scalar curvature, scaled down, dominates a factor whose scalar
   curvature is bounded below; more generally
-  `exists_pos_hasPositiveScalarCurvature_prodTangentSpace_rescale_of_forall_le` does so for a
-  factor whose scalar curvature has a positive lower bound, and
-  `exists_pos_forall_hasPositiveScalarCurvature_prodTangentSpace_rescale_of_forall_le` does so
-  uniformly for a family of metrics with a common lower bound.
+  {forward (full := Bundle.ContMDiffRiemannianMetric.exists_pos_hasPositiveScalarCurvature_prodTangentSpace_rescale_of_forall_le)}`exists_pos_hasPositiveScalarCurvature_prodTangentSpace_rescale_of_forall_le`
+  does so for a factor whose scalar curvature has a positive lower bound, and
+  {forward (full := Bundle.ContMDiffRiemannianMetric.exists_pos_forall_hasPositiveScalarCurvature_prodTangentSpace_rescale_of_forall_le)}`exists_pos_forall_hasPositiveScalarCurvature_prodTangentSpace_rescale_of_forall_le`
+  does so uniformly for a family of metrics with a common lower bound.
 
 ## References
 
 * M. Gromov, H. B. Lawson, *The classification of simply connected manifolds of positive
   scalar curvature*, Ann. of Math. 111 (1980), 423–434.
-* J. M. Lee, *Introduction to Riemannian Manifolds*, 2nd ed., Springer GTM 176 (2018),
+* J. M. Lee, _Introduction to Riemannian Manifolds_, 2nd ed., Springer GTM 176 (2018),
   Chapter 7, for the scalar-curvature convention.
 -/
 
@@ -210,8 +216,8 @@ theorem HasPositiveScalarCurvature.restrictOpenTangentSpace (h : g.HasPositiveSc
     rw [scalarCurvature_restrictOpenTangentSpace]
     exact h x
 
-/-- The restriction to `M × [a, b]` of a metric of positive scalar curvature on `M × ℝ` has
-positive scalar curvature. -/
+/-- The restriction to $`M \times [a, b]` of a metric of positive scalar curvature on
+$`M \times \mathbb{R}` has positive scalar curvature. -/
 theorem HasPositiveScalarCurvature.restrictIcc {a b : ℝ} [Fact (a < b)]
     {G : ContMDiffRiemannianMetric (I.prod 𝓘(ℝ)) ∞ (E × ℝ)
       (fun p : M × ℝ ↦ TangentSpace (I.prod 𝓘(ℝ)) p)} (h : G.HasPositiveScalarCurvature) :
@@ -244,8 +250,8 @@ theorem HasPositiveScalarCurvature.sumTangentSpace
 
 -- Not `@[simp]`: expanding into two pullbacks would compete with
 -- `hasPositiveScalarCurvature_sumTangentSpace_iff`, which simplifies directly to the summands.
-/-- A metric `G` on a disjoint sum has positive scalar curvature exactly when its pullbacks
-along `Sum.inl` and `Sum.inr` both have positive scalar curvature. -/
+/-- A metric {lean}`G` on a disjoint sum has positive scalar curvature exactly when its pullbacks
+along {name}`Sum.inl` and {name}`Sum.inr` both have positive scalar curvature. -/
 theorem hasPositiveScalarCurvature_sum_iff
     (G : ContMDiffRiemannianMetric I ∞ E (fun z : M ⊕ M' ↦ TangentSpace I z)) :
     G.HasPositiveScalarCurvature ↔
@@ -305,10 +311,11 @@ theorem HasPositiveScalarCurvature.prodTangentSpace_of_nonneg_left
     rw [scalarCurvature_prodTangentSpace]
     exact add_pos_of_nonneg_of_pos (h p.1) (h₂ p.2)
 
-/-- **Shrinking a factor of uniformly positive scalar curvature, uniformly in a family.** Let
-`g₂` be a metric whose scalar curvature is at least `δ > 0`, and let `f i` be metrics whose
-scalar curvatures have a common lower bound `m`. Then there is `ε > 0` such that `f i × c g₂` has
-positive scalar curvature for every `i` and every `0 < c < ε`. -/
+/-- *Shrinking a factor of uniformly positive scalar curvature, uniformly in a family.* Let
+{lean}`g₂` be a metric whose scalar curvature is at least $`\delta > 0`, and let $`f(i)` be metrics
+whose scalar curvatures have a common lower bound {lean}`m`. Then there is $`\varepsilon > 0` such
+that $`f i \times c g_2` has positive scalar curvature for every $`i` and every
+$`0 < c < \varepsilon`. -/
 theorem exists_pos_forall_hasPositiveScalarCurvature_prodTangentSpace_rescale_of_forall_le
     {ι : Type*} {f : ι → ContMDiffRiemannianMetric I ∞ E (fun x : M ↦ TangentSpace I x)} {m : ℝ}
     (hf : ∀ i x, m ≤ (f i).scalarCurvature x) {δ : ℝ} (hδ : 0 < δ)
@@ -328,10 +335,10 @@ theorem exists_pos_forall_hasPositiveScalarCurvature_prodTangentSpace_rescale_of
     mul_le_mul_of_nonneg_left (h₂ p.2) (inv_pos.2 hc).le
   linarith [neg_abs_le m]
 
-/-- **Shrinking a factor of uniformly positive scalar curvature.** Let `g₂` be a metric whose
-scalar curvature is at least `δ > 0`, and let `g` be a metric whose scalar curvature is bounded
-below. Then there is `ε > 0` such that `g × c g₂` has positive scalar curvature for every
-`0 < c < ε`. -/
+/-- *Shrinking a factor of uniformly positive scalar curvature.* Let {lean}`g₂` be a metric whose
+scalar curvature is at least $`\delta > 0`, and let {lean}`g` be a metric whose scalar curvature is
+bounded below. Then there is $`\varepsilon > 0` such that $`g \times c g_2` has positive scalar
+curvature for every $`0 < c < \varepsilon`. -/
 theorem exists_pos_hasPositiveScalarCurvature_prodTangentSpace_rescale_of_forall_le
     (h : BddBelow (Set.range g.scalarCurvature)) {δ : ℝ} (hδ : 0 < δ)
     (h₂ : ∀ y, δ ≤ g₂.scalarCurvature y) :
@@ -344,10 +351,10 @@ theorem exists_pos_hasPositiveScalarCurvature_prodTangentSpace_rescale_of_forall
       (f := fun _ : Unit ↦ g) (fun _ x ↦ hm ⟨x, rfl⟩) hδ h₂
   exact ⟨ε, hε, fun c hc hcε ↦ hfε c hc hcε ()⟩
 
-/-- **Shrinking a compact factor of positive scalar curvature.** Let `g₂` be a metric of positive
-scalar curvature on a compact manifold `N`, and let `g` be a metric whose scalar curvature is
-bounded below. Then there is `ε > 0` such that `g × c g₂` has positive scalar curvature for every
-`0 < c < ε`. -/
+/-- *Shrinking a compact factor of positive scalar curvature.* Let {lean}`g₂` be a metric of
+positive scalar curvature on a compact manifold {lean}`N`, and let {lean}`g` be a metric whose
+scalar curvature is bounded below. Then there is $`\varepsilon > 0` such that $`g \times c g_2` has
+positive scalar curvature for every $`0 < c < \varepsilon`. -/
 theorem exists_pos_hasPositiveScalarCurvature_prodTangentSpace_rescale [CompactSpace N]
     (h : BddBelow (Set.range g.scalarCurvature)) (h₂ : g₂.HasPositiveScalarCurvature) :
     ∃ ε : ℝ, 0 < ε ∧ ∀ (c : ℝ) (hc : 0 < c), c < ε →

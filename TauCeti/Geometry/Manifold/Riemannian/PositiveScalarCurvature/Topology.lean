@@ -9,42 +9,46 @@ public import TauCeti.Geometry.Manifold.Riemannian.PositiveScalarCurvature.Basic
 public import TauCeti.Geometry.Manifold.VectorBundle.Riemannian.Topology
 import TauCeti.Analysis.Calculus.FDeriv.ContinuousLinearMap
 import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvature.Jet
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Scalar curvature in the chart C² and C∞ topologies on metrics
 
-Equip the smooth Riemannian metrics on a finite-dimensional manifold without boundary with the
-chart C² topology `Bundle.ContMDiffRiemannianMetric.chartC2Topology`, in which convergence is
-uniform convergence on compact chart sets of the coordinate derivatives of orders zero, one and
-two. Scalar curvature is a second-order differential expression in the metric: in a chart it is a
+Equip the smooth Riemannian metrics on a finite-dimensional manifold without boundary with the chart
+C² topology {name}`Bundle.ContMDiffRiemannianMetric.chartC2Topology`, in which convergence is
+uniform convergence on compact chart sets of the coordinate derivatives of orders zero, one and two.
+Scalar curvature is a second-order differential expression in the metric: in a chart it is a
 continuous function of the Gram matrix and its first two derivatives wherever the Gram matrix is
-invertible (`ContinuousAt.scalarCurvatureOfJet`). Hence the scalar curvature `Scal(g)(x)` depends
-jointly continuously on the metric `g` in the chart C² topology and on the point `x`.
+invertible ({name}`ContinuousAt.scalarCurvatureOfJet`). Hence the scalar curvature
+$`\operatorname{Scal}(g)(x)` depends jointly continuously on the metric $`g` in the chart C²
+topology and on the point $`x`.
 
 On a compact manifold this gives the C² openness of positive scalar curvature: the metrics of
 positive scalar curvature form an open set. Moreover, a compact set of metrics of positive scalar
 curvature, such as the image of a continuous path of such metrics, has a common positive lower
 bound for its scalar curvature.
 
-The chart C∞ topology `Bundle.ContMDiffRiemannianMetric.chartCInftyTopology` is finer than the
+The chart C∞ topology {name}`Bundle.ContMDiffRiemannianMetric.chartCInftyTopology` is finer than the
 chart C² topology, so the same three statements hold for it.
 
 ## Main results
 
-* `Bundle.ContMDiffRiemannianMetric.continuous_scalarCurvature_chartC2`: `(g, x) ↦ Scal(g)(x)` is
-  continuous for the chart C² topology on metrics.
-* `Bundle.ContMDiffRiemannianMetric.isOpen_setOf_hasPositiveScalarCurvature_chartC2`: on a compact
-  manifold, positive scalar curvature is an open condition in the chart C² topology.
-* `IsCompact.exists_pos_forall_le_scalarCurvature_chartC2`: on a compact manifold, the metrics in a
-  C²-compact set of metrics of positive scalar curvature have scalar curvature bounded below by a
-  common positive constant.
-* `IsCompact.exists_pos_eventually_forall_le_scalarCurvature_chartC2`: on any manifold, if a metric
-  has positive scalar curvature on a compact set of points, so do all C²-nearby metrics, with a
-  common positive lower bound.
-* `Bundle.ContMDiffRiemannianMetric.continuous_scalarCurvature_chartCInfty`,
-  `Bundle.ContMDiffRiemannianMetric.isOpen_setOf_hasPositiveScalarCurvature_chartCInfty` and
-  `IsCompact.exists_pos_forall_le_scalarCurvature_chartCInfty`: the same statements for the chart
-  C∞ topology.
+* {forward}`Bundle.ContMDiffRiemannianMetric.continuous_scalarCurvature_chartC2`:
+  $`(g, x) \mapsto \operatorname{Scal}(g)(x)` is continuous for the chart C² topology on metrics.
+* {forward}`Bundle.ContMDiffRiemannianMetric.isOpen_setOf_hasPositiveScalarCurvature_chartC2`: on a
+  compact manifold, positive scalar curvature is an open condition in the chart C² topology.
+* {forward}`IsCompact.exists_pos_forall_le_scalarCurvature_chartC2`: on a compact manifold, the
+  metrics in a C²-compact set of metrics of positive scalar curvature have scalar curvature bounded
+  below by a common positive constant.
+* {forward}`IsCompact.exists_pos_eventually_forall_le_scalarCurvature_chartC2`: on any manifold, if
+  a metric has positive scalar curvature on a compact set of points, so do all C²-nearby metrics,
+  with a common positive lower bound.
+* {forward}`Bundle.ContMDiffRiemannianMetric.continuous_scalarCurvature_chartCInfty`,
+  {forward}`Bundle.ContMDiffRiemannianMetric.isOpen_setOf_hasPositiveScalarCurvature_chartCInfty`
+  and {forward}`IsCompact.exists_pos_forall_le_scalarCurvature_chartCInfty`: the same statements for
+  the chart C∞ topology.
 
 ## References
 
@@ -80,9 +84,9 @@ section ChartC2
 
 open scoped TauCeti.MetricC2
 
-/-- **Scalar curvature is continuous in the chart C² topology.** The scalar curvature `Scal(g)(x)`
-of a smooth Riemannian metric `g` at a point `x` depends jointly continuously on `g`, in the chart
-C² topology, and on `x`. -/
+/-- *Scalar curvature is continuous in the chart C² topology.* The scalar curvature
+$`\operatorname{Scal}(g)(x)` of a smooth Riemannian metric $`g` at a point $`x` depends jointly
+continuously on $`g`, in the chart C² topology, and on $`x`. -/
 theorem continuous_scalarCurvature_chartC2 :
     Continuous (fun q : ContMDiffRiemannianMetric I ∞ E (fun x : M ↦ TangentSpace I x) × M ↦
       q.1.scalarCurvature q.2) := by
@@ -139,7 +143,7 @@ theorem continuous_scalarCurvature_chartC2 :
       TauCeti.fderiv_clm_apply_const_apply₂ (hdf.clm_apply (differentiableAt_const _)),
       TauCeti.fderiv_clm_apply_const_apply hdf]
 
-/-- **Positive scalar curvature is C²-open.** On a compact manifold without boundary, the smooth
+/-- *Positive scalar curvature is C²-open.* On a compact manifold without boundary, the smooth
 Riemannian metrics of positive scalar curvature form an open set in the chart C² topology. -/
 theorem isOpen_setOf_hasPositiveScalarCurvature_chartC2 [CompactSpace M] :
     IsOpen {g : ContMDiffRiemannianMetric I ∞ E (fun x : M ↦ TangentSpace I x) |
@@ -157,8 +161,9 @@ section ChartCInfty
 
 open scoped TauCeti.MetricCInfty
 
-/-- **Scalar curvature is continuous in the chart C∞ topology.** The scalar curvature `Scal(g)(x)`
-depends jointly continuously on the metric `g`, in the chart C∞ topology, and on `x`. -/
+/-- *Scalar curvature is continuous in the chart C∞ topology.* The scalar curvature
+$`\operatorname{Scal}(g)(x)` depends jointly continuously on the metric $`g`, in the chart C∞
+topology, and on $`x`. -/
 theorem continuous_scalarCurvature_chartCInfty :
     Continuous (fun q : ContMDiffRiemannianMetric I ∞ E (fun x : M ↦ TangentSpace I x) × M ↦
       q.1.scalarCurvature q.2) :=
@@ -170,7 +175,7 @@ theorem continuous_scalarCurvature_chartCInfty :
     (@Continuous.prodMap _ _ _ _ chartC2Topology _ chartCInftyTopology _ _ _
       (continuous_id_of_le chartCInftyTopology_le_chartC2Topology) continuous_id)
 
-/-- **Positive scalar curvature is C∞-open.** On a compact manifold without boundary, the smooth
+/-- *Positive scalar curvature is C∞-open.* On a compact manifold without boundary, the smooth
 Riemannian metrics of positive scalar curvature form an open set in the chart C∞ topology. -/
 theorem isOpen_setOf_hasPositiveScalarCurvature_chartCInfty [CompactSpace M] :
     IsOpen {g : ContMDiffRiemannianMetric I ∞ E (fun x : M ↦ TangentSpace I x) |
@@ -182,10 +187,10 @@ end ChartCInfty
 end Bundle.ContMDiffRiemannianMetric
 
 open scoped TauCeti.MetricC2 in
-/-- **A uniform scalar gap on C²-compact sets of metrics.** On a compact manifold without boundary,
-let `K` be a set of smooth Riemannian metrics of positive scalar curvature that is compact in the
-chart C² topology, such as the image of a continuous path of such metrics. Then the scalar
-curvatures of the metrics in `K` are bounded below by a common positive constant. -/
+/-- *A uniform scalar gap on C²-compact sets of metrics.* On a compact manifold without boundary,
+let {lean}`K` be a set of smooth Riemannian metrics of positive scalar curvature that is compact in
+the chart C² topology, such as the image of a continuous path of such metrics. Then the scalar
+curvatures of the metrics in {lean}`K` are bounded below by a common positive constant. -/
 theorem IsCompact.exists_pos_forall_le_scalarCurvature_chartC2 [CompactSpace M]
     {K : Set (ContMDiffRiemannianMetric I ∞ E (fun x : M ↦ TangentSpace I x))} (hK : IsCompact K)
     (hpos : ∀ g ∈ K, g.HasPositiveScalarCurvature) :
@@ -196,10 +201,10 @@ theorem IsCompact.exists_pos_forall_le_scalarCurvature_chartC2 [CompactSpace M]
   exact ⟨ε, hε, fun g hg x ↦ hle (g, x) ⟨hg, mem_univ x⟩⟩
 
 open scoped TauCeti.MetricC2 in
-/-- **A uniform scalar gap near a metric, on a compact set of points.** If `g₀` has positive scalar
-curvature at every point of a compact set `L`, then all metrics close enough to `g₀` in the chart C²
-topology have scalar curvature on `L` bounded below by a common positive constant. The manifold
-need not be compact. -/
+/-- *A uniform scalar gap near a metric, on a compact set of points.* If {lean}`g₀` has positive
+scalar curvature at every point of a compact set {lean}`L`, then all metrics close enough to
+{lean}`g₀` in the chart C² topology have scalar curvature on {lean}`L` bounded below by a common
+positive constant. The manifold need not be compact. -/
 theorem IsCompact.exists_pos_eventually_forall_le_scalarCurvature_chartC2 {L : Set M}
     (hL : IsCompact L) {g₀ : ContMDiffRiemannianMetric I ∞ E (fun x : M ↦ TangentSpace I x)}
     (hpos : ∀ x ∈ L, 0 < g₀.scalarCurvature x) :
@@ -214,7 +219,7 @@ theorem IsCompact.exists_pos_eventually_forall_le_scalarCurvature_chartC2 {L : S
   exact (hg x hx).le
 
 open scoped TauCeti.MetricCInfty in
-/-- **A uniform scalar gap on C∞-compact sets of metrics.** On a compact manifold without
+/-- *A uniform scalar gap on C∞-compact sets of metrics.* On a compact manifold without
 boundary, the scalar curvatures of the metrics in a set of metrics of positive scalar curvature
 that is compact in the chart C∞ topology are bounded below by a common positive constant. -/
 theorem IsCompact.exists_pos_forall_le_scalarCurvature_chartCInfty [CompactSpace M]

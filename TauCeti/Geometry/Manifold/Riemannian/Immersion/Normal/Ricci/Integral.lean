@@ -10,6 +10,8 @@ public import Mathlib.MeasureTheory.Integral.IntegrableOn
 import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvature.Ricci.Bounds
 import TauCeti.Geometry.Manifold.Riemannian.Basic
 
+set_option doc.verso true
+
 /-!
 # Integrability of the normal Ricci term with ambient compact support
 

@@ -13,43 +13,50 @@ import Mathlib.Analysis.Analytic.IsolatedZeros
 import Mathlib.Analysis.SpecialFunctions.NonIntegrable
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.Periodic
 import TauCeti.Geometry.Manifold.Riemannian.ArcLength
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Geodesic circles in polar coordinates
 
-Let `p` be a point of a Riemannian manifold and let `b : ℂ →ₗᵢ[ℝ] T_p M` be a linear isometry, that
-is, an orthonormal frame `(b 1, b Complex.I)` of a plane in `T_p M`; on a surface it is an
-orthonormal frame of the tangent plane. The unit circle of that plane is
-`e(θ) = b (circleMap 0 1 θ)`, parametrized by angular arclength with velocity
-`e′(θ) = b (circleMap 0 1 θ * Complex.I)`, and geodesic polar coordinates are
-`F(r, θ) = exp_p (r • e(θ))`.
+Let $`p` be a point of a Riemannian manifold and let $`b \colon \mathbb{C} \to T_p M`
+($`\mathbb{R}`-linear) be a linear isometry, that is, an orthonormal frame $`(b(1), b(i))` of a
+plane in $`T_p M`; on a surface it is an orthonormal frame of the tangent plane. The unit circle of
+that plane is $`e(\theta) = b(\operatorname{circleMap}(0, 1, \theta))`, parametrized by angular
+arclength with velocity $`e'(\theta) = b(\operatorname{circleMap}(0, 1, \theta) \cdot i)`, and
+geodesic polar coordinates are $`F(r, \theta) = \exp_p (r \cdot e(\theta))`.
 
-This file studies the curves `θ ↦ F(r, θ)` of constant radius, the geodesic circles
-`TauCeti.Manifold.geodesicCircle b r`. Their speed is the polar Jacobian
-`j(r, θ) = ‖d(exp_p)_(r e(θ)) (r e′(θ))‖`, so the length of an arc of a geodesic circle is the
-integral of `j(r, θ) dθ` over the angular interval. A geodesic circle is `2π`-periodic, and inside a
-normal domain a geodesic circle of nonzero radius is injective on each period.
+This file studies the curves $`\theta \mapsto F(r, \theta)` of constant radius, the geodesic circles
+{forward}`TauCeti.Manifold.geodesicCircle` of $`b` and $`r`. Their speed is the polar Jacobian
+$`j(r, \theta) = \|d(\exp_p)_{r e(\theta)} (r e'(\theta))\|`, so the length of an arc of a geodesic
+circle is the integral of $`j(r, \theta)\, d\theta` over the angular interval. A geodesic circle is
+$`2\pi`-periodic, and inside a normal domain a geodesic circle of nonzero radius is injective on
+each period.
 
 ## Main definitions and results
 
-* `TauCeti.Manifold.geodesicCircle`: the geodesic circle `θ ↦ exp_p (r • b (circleMap 0 1 θ))`.
-* `TauCeti.Manifold.norm_curveVelocity_geodesicCircle`: the speed of a geodesic circle is the polar
-  Jacobian.
-* `TauCeti.Manifold.pathELength_geodesicCircle`: the length of an arc of a geodesic circle is the
-  integral of the polar Jacobian over the angular interval.
-* `TauCeti.Manifold.periodic_polarJacobian_circleMap` and
-  `TauCeti.Manifold.pathELength_geodesicCircle_add_two_pi`: the polar Jacobian is `2π`-periodic in
-  the angle, and the length of a full turn is `∫ θ in 0..2π, j(r, θ)`, whatever the initial angle.
-* `TauCeti.Manifold.periodic_geodesicCircle` and
-  `TauCeti.Manifold.IsNormalDomain.injOn_geodesicCircle`: a geodesic circle is `2π`-periodic, and
-  inside a normal domain it is injective on each half-open angular interval of length `2π`.
+* {forward}`TauCeti.Manifold.geodesicCircle`: the geodesic circle
+  $`\theta \mapsto \exp_p(r \cdot b(\operatorname{circleMap}(0, 1, \theta)))`.
+* {forward}`TauCeti.Manifold.norm_curveVelocity_geodesicCircle`: the speed of a geodesic circle is
+  the polar Jacobian.
+* {forward}`TauCeti.Manifold.pathELength_geodesicCircle`: the length of an arc of a geodesic circle
+  is the integral of the polar Jacobian over the angular interval.
+* {forward}`TauCeti.Manifold.periodic_polarJacobian_circleMap` and
+  {forward}`TauCeti.Manifold.pathELength_geodesicCircle_add_two_pi`: the polar Jacobian is
+  $`2\pi`-periodic in the angle, and the length of a full turn is
+  $`\int_0^{2\pi} j(r, \theta)\, d\theta`, whatever the initial angle.
+* {forward}`TauCeti.Manifold.periodic_geodesicCircle` and
+  {forward}`TauCeti.Manifold.IsNormalDomain.injOn_geodesicCircle`: a geodesic circle is
+  $`2\pi`-periodic, and inside a normal domain it is injective on each half-open angular interval of
+  length $`2\pi`.
 
 All domains of the exponential map remain explicit.
 
 ## References
 
-* J. M. Lee, *Introduction to Riemannian Manifolds*, second edition, Chapters 6 and 10.
-* M. P. do Carmo, *Differential Geometry of Curves and Surfaces*, §4-6.
+* J. M. Lee, _Introduction to Riemannian Manifolds_, second edition, Chapters 6 and 10.
+* M. P. do Carmo, _Differential Geometry of Curves and Surfaces_, §4-6.
 -/
 
 public noncomputable section
@@ -68,10 +75,11 @@ variable
   [IsContMDiffRiemannianBundle I ∞ E (fun x : M ↦ TangentSpace I x)]
   {p : M} (b : ℂ →ₗᵢ[ℝ] TangentSpace I p) {r θ : ℝ}
 
-/-- The geodesic circle of radius `r` about `p` in the tangent plane framed by the linear isometry
-`b : ℂ →ₗᵢ[ℝ] T_p M`, parametrized by the angle: the curve `θ ↦ exp_p (r • b (circleMap 0 1 θ))`.
-As a function of `(r, θ)` it is the geodesic polar coordinate map. At a vector outside the domain
-of the exponential map it takes the junk value of `riemannianExp`. -/
+/-- The geodesic circle of radius {lean}`r` about {lean}`p` in the tangent plane framed by the
+linear isometry $`b \colon \mathbb{C} \to T_p M` ($`\mathbb{R}`-linear), parametrized by the angle:
+the curve $`\theta \mapsto \exp_p(r \cdot b(\operatorname{circleMap}(0, 1, \theta)))`. As a function
+of $`(r, \theta)` it is the geodesic polar coordinate map. At a vector outside the domain of the
+exponential map it takes the junk value of {name}`riemannianExp`. -/
 def geodesicCircle (r θ : ℝ) : M := riemannianExp I M p (r • b (circleMap 0 1 θ))
 
 /-- A geodesic circle is the exponential image of the scaled unit circle of the framed tangent
@@ -84,7 +92,7 @@ theorem geodesicCircle_def (r θ : ℝ) :
     geodesicCircle b 0 θ = p := by
   rw [geodesicCircle_def, zero_smul, riemannianExp_zero]
 
-/-- A geodesic circle is `2π`-periodic in the angle. -/
+/-- A geodesic circle is $`2\pi`-periodic in the angle. -/
 theorem periodic_geodesicCircle (r : ℝ) : Periodic (geodesicCircle b r) (2 * π) := fun θ ↦ by
   rw [geodesicCircle_def, geodesicCircle_def, periodic_circleMap 0 1 θ]
 
@@ -97,9 +105,10 @@ theorem contMDiffOn_geodesicCircle [I.Boundaryless] [T2Space M] {s : Set ℝ}
     (contDiff_const.smul (b.toContinuousLinearMap.contDiff.comp
       (contDiff_circleMap 0 1))).contMDiff.contMDiffOn hmem
 
-/-- The speed of a geodesic circle is the polar Jacobian `j(r, θ) = ‖d(exp_p)_(r e(θ)) (r e′(θ))‖`
-in the radial direction `e(θ) = b (circleMap 0 1 θ)` with angular vector
-`e′(θ) = b (circleMap 0 1 θ * Complex.I)`. -/
+/-- The speed of a geodesic circle is the polar Jacobian
+$`j(r, \theta) = \|d(\exp_p)_{r e(\theta)} (r e'(\theta))\|` in the radial direction
+$`e(\theta) = b(\operatorname{circleMap}(0, 1, \theta))` with angular vector
+$`e'(\theta) = b(\operatorname{circleMap}(0, 1, \theta) \cdot i)`. -/
 theorem norm_curveVelocity_geodesicCircle [I.Boundaryless] [T2Space M]
     (hmem : r • b (circleMap 0 1 θ) ∈ expDomain I M p) :
     ‖curveVelocity I (geodesicCircle b r) θ‖ =
@@ -110,7 +119,7 @@ theorem norm_curveVelocity_geodesicCircle [I.Boundaryless] [T2Space M]
   exact norm_curveVelocity_riemannianExp_const_smul he hmem
 
 /-- The length of an arc of a geodesic circle is the integral of the polar Jacobian over the
-angular interval: `j(r, θ) dθ` is arclength on the circle of radius `r`. -/
+angular interval: $`j(r, \theta)\, d\theta` is arclength on the circle of radius {lean}`r`. -/
 theorem pathELength_geodesicCircle [I.Boundaryless] [T2Space M] {θ₀ θ₁ : ℝ} (hθ : θ₀ ≤ θ₁)
     (hmem : ∀ θ ∈ Icc θ₀ θ₁, r • b (circleMap 0 1 θ) ∈ expDomain I M p) :
     Manifold.pathELength I (geodesicCircle b r) θ₀ θ₁ = ENNReal.ofReal
@@ -129,15 +138,15 @@ theorem pathELength_geodesicCircle [I.Boundaryless] [T2Space M] {θ₀ θ₁ : �
   have hθs : θ ∈ s := hmem θ (by rwa [uIcc_of_le hθ] at hθ')
   rw [curveVelocityWithin_of_mem_nhds (hs.mem_nhds hθs), norm_curveVelocity_geodesicCircle b hθs]
 
-/-- The polar Jacobian `j(r, θ)` along the unit circle of the framed tangent plane is
-`2π`-periodic in the angle. -/
+/-- The polar Jacobian $`j(r, \theta)` along the unit circle of the framed tangent plane is
+$`2\pi`-periodic in the angle. -/
 theorem periodic_polarJacobian_circleMap (r : ℝ) :
     Periodic (fun θ ↦
       polarJacobian p (b (circleMap 0 1 θ)) (b (circleMap 0 1 θ * Complex.I)) r) (2 * π) :=
   fun θ ↦ by simp only [periodic_circleMap 0 1 θ]
 
-/-- The length of a full turn of a geodesic circle is `∫ θ in 0..2π, j(r, θ)`, whatever the angle
-at which the turn starts. -/
+/-- The length of a full turn of a geodesic circle is $`\int_0^{2\pi} j(r, \theta)\, d\theta`,
+whatever the angle at which the turn starts. -/
 theorem pathELength_geodesicCircle_add_two_pi [I.Boundaryless] [T2Space M]
     {θ₀ : ℝ} (hmem : ∀ θ ∈ Icc θ₀ (θ₀ + 2 * π), r • b (circleMap 0 1 θ) ∈ expDomain I M p) :
     Manifold.pathELength I (geodesicCircle b r) θ₀ (θ₀ + 2 * π) = ENNReal.ofReal
@@ -147,7 +156,7 @@ theorem pathELength_geodesicCircle_add_two_pi [I.Boundaryless] [T2Space M]
     (periodic_polarJacobian_circleMap b r).intervalIntegral_add_eq θ₀ 0, zero_add]
 
 /-- Inside a normal domain, a geodesic circle of nonzero radius is injective on each half-open
-angular interval of length `2π`. -/
+angular interval of length $`2\pi`. -/
 theorem IsNormalDomain.injOn_geodesicCircle {U : Set (TangentSpace I p)}
     (h : IsNormalDomain I M p U) (hr : r ≠ 0) (θ₀ : ℝ)
     (hmem : ∀ θ ∈ Ico θ₀ (θ₀ + 2 * π), r • b (circleMap 0 1 θ) ∈ U) :

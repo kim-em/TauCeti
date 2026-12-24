@@ -13,6 +13,8 @@ import TauCeti.Geometry.Manifold.MFDeriv.Prod
 import TauCeti.Geometry.Manifold.Riemannian.ArcLength
 import TauCeti.Geometry.Manifold.Riemannian.PathELength
 
+set_option doc.verso true
+
 /-!
 # Path length in a Riemannian product
 

@@ -8,44 +8,54 @@ module
 public import TauCeti.Geometry.Manifold.Riemannian.IndexForm.Basic
 public import TauCeti.Geometry.Manifold.VectorBundle.SectionAlongCurve.Piecewise
 public import Mathlib.LinearAlgebra.BilinearForm.Properties
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The index form on piecewise smooth sections
 
-For a continuous piecewise `C^n` curve `γ` on `[a, b]` with `1 ≤ n`, the Riemannian index form
-descends to a symmetric real bilinear form `TauCeti.Manifold.piecewiseIndexForm` on
-`TauCeti.Manifold.PiecewiseContMDiffSectionAlong`, and restricts to
-`TauCeti.Manifold.endpointZeroIndexForm` on `PiecewiseContMDiffSectionAlong.endpointZero`.
+For a continuous piecewise $`C^n` curve $`\gamma` on $`[a, b]` with $`1 \le n`, the Riemannian index
+form descends to a symmetric real bilinear form {forward}`TauCeti.Manifold.piecewiseIndexForm` on
+{name}`TauCeti.Manifold.PiecewiseContMDiffSectionAlong`, and restricts to
+{forward}`TauCeti.Manifold.endpointZeroIndexForm` on
+{name (full := TauCeti.Manifold.PiecewiseContMDiffSectionAlong.endpointZero)}`PiecewiseContMDiffSectionAlong.endpointZero`.
 
-When `V` is `C²` on each piece `[τᵢ, τᵢ₊₁]` of a partition of `[a, b]` and `W` is continuous and
-piecewise `C¹`, integrating by parts on each piece expresses `indexForm I γ V W a b` as the
-endpoint boundary terms minus the interior covariant-derivative jump pairings
-`∑ j, ⟪D_t⁺ V(τⱼ₊₁) - D_t⁻ V(τⱼ₊₁), W(τⱼ₊₁)⟫` minus the sum of the piece Jacobi-operator integrals.
-For a broken Jacobi field the piece integrals vanish; for an unbroken Jacobi field on `[a, b]` the
-interior jumps also vanish.
+When $`V` is $`C^2` on each piece $`[\tau_i, \tau_{i+1}]` of a partition of $`[a, b]` and $`W` is
+continuous and piecewise $`C^1`, integrating by parts on each piece expresses
+$`\operatorname{indexForm}(I, \gamma, V, W, a, b)` as the endpoint boundary terms minus the interior
+covariant-derivative jump pairings
+$`\sum_j \langle D_t^+ V(\tau_{j+1}) - D_t^- V(\tau_{j+1}), W(\tau_{j+1}) \rangle` minus the sum of
+the piece Jacobi-operator integrals. For a broken Jacobi field the piece integrals vanish; for an
+unbroken Jacobi field on $`[a, b]` the interior jumps also vanish.
 
 ## Main definitions and results
 
-* `TauCeti.Manifold.IsPiecewiseContMDiffOn.intervalIntegrable_indexFormIntegrand`,
-  `TauCeti.Manifold.IsPiecewiseContMDiffOn.indexForm_add_left`,
-  `TauCeti.Manifold.IsPiecewiseContMDiffOn.indexForm_sum_left`, and right/subtraction/pointwise
-  variants: integrability and bilinearity of `indexForm` on continuous piecewise `C¹` fields.
-* `TauCeti.Manifold.indexForm_eq_inner_sub_inner_sub_sum_inner_sub_sum_integral`,
-  `TauCeti.Manifold.indexForm_eq_inner_sub_inner_sub_sum_inner_of_isJacobiFieldOn`, and
-  `TauCeti.Manifold.IsJacobiFieldOn.indexForm_eq_inner_sub_inner_of_isPiecewiseContMDiffOn`.
-* `TauCeti.Manifold.piecewiseIndexForm`, `TauCeti.Manifold.endpointZeroIndexForm`, and `@[simp]`
-  lemmas eliminating `extendByZero` on `ofPiecewise`, `ofContMDiffOn`, and `restrict`.
-* `TauCeti.Manifold.IsJacobiFieldOn.piecewiseIndexForm_eq_inner_sub_inner` and
-  `TauCeti.Manifold.IsJacobiFieldOn.piecewiseIndexForm_eq_zero_of_mem_endpointZero`: a Jacobi
-  field pairs with a bundled section through the boundary term, which vanishes on
-  `PiecewiseContMDiffSectionAlong.endpointZero`.
+* {forward}`TauCeti.Manifold.IsPiecewiseContMDiffOn.intervalIntegrable_indexFormIntegrand`,
+  {forward}`TauCeti.Manifold.IsPiecewiseContMDiffOn.indexForm_add_left`,
+  {forward}`TauCeti.Manifold.IsPiecewiseContMDiffOn.indexForm_sum_left`, and
+  right/subtraction/pointwise variants: integrability and bilinearity of
+  {name (full := TauCeti.Manifold.indexForm)}`indexForm` on continuous piecewise $`C^1` fields.
+* {forward}`TauCeti.Manifold.indexForm_eq_inner_sub_inner_sub_sum_inner_sub_sum_integral`,
+  {forward}`TauCeti.Manifold.indexForm_eq_inner_sub_inner_sub_sum_inner_of_isJacobiFieldOn`, and
+  {forward}`TauCeti.Manifold.IsJacobiFieldOn.indexForm_eq_inner_sub_inner_of_isPiecewiseContMDiffOn`.
+* {forward}`TauCeti.Manifold.piecewiseIndexForm`, {forward}`TauCeti.Manifold.endpointZeroIndexForm`,
+  and {attr}`@[simp]` lemmas eliminating
+  {name (full := TauCeti.Manifold.PiecewiseContMDiffSectionAlong.extendByZero)}`extendByZero` on
+  {name (full := TauCeti.Manifold.PiecewiseContMDiffSectionAlong.ofPiecewise)}`ofPiecewise`,
+  {name (full := TauCeti.Manifold.PiecewiseContMDiffSectionAlong.ofContMDiffOn)}`ofContMDiffOn`, and
+  {name (full := TauCeti.Manifold.PiecewiseContMDiffSectionAlong.restrict)}`restrict`.
+* {forward}`TauCeti.Manifold.IsJacobiFieldOn.piecewiseIndexForm_eq_inner_sub_inner` and
+  {forward}`TauCeti.Manifold.IsJacobiFieldOn.piecewiseIndexForm_eq_zero_of_mem_endpointZero`: a
+  Jacobi field pairs with a bundled section through the boundary term, which vanishes on
+  {name (full := TauCeti.Manifold.PiecewiseContMDiffSectionAlong.endpointZero)}`PiecewiseContMDiffSectionAlong.endpointZero`.
 
 ## References
 
-* J. Milnor, *Morse Theory*, Annals of Mathematics Studies 51, Princeton University Press (1963),
+* J. Milnor, _Morse Theory_, Annals of Mathematics Studies 51, Princeton University Press (1963),
   §§13–14.
-* M. P. do Carmo, *Riemannian Geometry*, Birkhäuser, 1992, Chapter 10.
-* J. M. Lee, *Introduction to Riemannian Manifolds*, 2nd ed., Springer GTM 176 (2018), Chapter 10.
+* M. P. do Carmo, _Riemannian Geometry_, Birkhäuser, 1992, Chapter 10.
+* J. M. Lee, _Introduction to Riemannian Manifolds_, 2nd ed., Springer GTM 176 (2018), Chapter 10.
 -/
 
 public section
@@ -64,10 +74,10 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [IsContMDiffRiemannianBundle I ∞ E (fun x : M ↦ TangentSpace I x)]
   {γ : ℝ → M} {V V' W W' : ∀ t, TangentSpace I (γ t)} {s : Set ℝ} {n : ℕ∞ω} {a b : ℝ}
 
-/-! ### Integrability and bilinearity on piecewise `C¹` fields -/
+/-! ### Integrability and bilinearity on piecewise $`C^1` fields -/
 
-/-- The integrand of the index form is interval integrable on `[a, b]` when both fields are
-piecewise `C¹` on `[a, b]`. -/
+/-- The integrand of the index form is interval integrable on $`[a, b]` when both fields are
+piecewise $`C^1` on $`[a, b]`. -/
 theorem IsPiecewiseContMDiffOn.intervalIntegrable_indexFormIntegrand
     (hV : IsPiecewiseContMDiffOn I.tangent 1 (fun r ↦ TotalSpace.mk' E (γ r) (V r)) a b)
     (hW : IsPiecewiseContMDiffOn I.tangent 1 (fun r ↦ TotalSpace.mk' E (γ r) (W r)) a b) :
@@ -78,7 +88,7 @@ theorem IsPiecewiseContMDiffOn.intervalIntegrable_indexFormIntegrand
       (uIcc_of_le huv.le ▸ contMDiff_snd.comp_contMDiffOn hpair))
     fun _ _ _ _ _ h₁ h₂ ↦ h₁.trans h₂
 
-/-- The index form is additive in its first slot on continuous piecewise `C¹` fields, even when
+/-- The index form is additive in its first slot on continuous piecewise $`C^1` fields, even when
 their witnessing partitions differ. -/
 @[to_fun IsPiecewiseContMDiffOn.indexForm_fun_add_left]
 theorem IsPiecewiseContMDiffOn.indexForm_add_left
@@ -116,7 +126,7 @@ theorem IsPiecewiseContMDiffOn.indexForm_add_left
       ih₁ hV₁ hV'₁ hW₁, ih₂ hV₂ hV'₂ hW₂]
     ring
 
-/-- The index form is additive in its second slot on continuous piecewise `C¹` fields. -/
+/-- The index form is additive in its second slot on continuous piecewise $`C^1` fields. -/
 @[to_fun IsPiecewiseContMDiffOn.indexForm_fun_add_right]
 theorem IsPiecewiseContMDiffOn.indexForm_add_right
     (hV : IsPiecewiseContMDiffOn I.tangent 1 (fun r ↦ TotalSpace.mk' E (γ r) (V r)) a b)
@@ -125,7 +135,7 @@ theorem IsPiecewiseContMDiffOn.indexForm_add_right
     indexForm I γ V (W + W') a b = indexForm I γ V W a b + indexForm I γ V W' a b := by
   rw [indexForm_comm, hW.indexForm_add_left hW' hV, indexForm_comm, indexForm_comm (V := W')]
 
-/-- The index form respects subtraction in its first slot on continuous piecewise `C¹` fields. -/
+/-- The index form respects subtraction in its first slot on continuous piecewise $`C^1` fields. -/
 @[to_fun IsPiecewiseContMDiffOn.indexForm_fun_sub_left]
 theorem IsPiecewiseContMDiffOn.indexForm_sub_left
     (hV : IsPiecewiseContMDiffOn I.tangent 1 (fun r ↦ TotalSpace.mk' E (γ r) (V r)) a b)
@@ -135,7 +145,7 @@ theorem IsPiecewiseContMDiffOn.indexForm_sub_left
   rw [sub_eq_add_neg, hV.indexForm_add_left (V' := -V') hV'.neg_sectionAlong hW,
     indexForm_neg_left, sub_eq_add_neg]
 
-/-- The index form respects subtraction in its second slot on continuous piecewise `C¹` fields. -/
+/-- The index form respects subtraction in its second slot on continuous piecewise $`C^1` fields. -/
 @[to_fun IsPiecewiseContMDiffOn.indexForm_fun_sub_right]
 theorem IsPiecewiseContMDiffOn.indexForm_sub_right
     (hV : IsPiecewiseContMDiffOn I.tangent 1 (fun r ↦ TotalSpace.mk' E (γ r) (V r)) a b)
@@ -144,7 +154,8 @@ theorem IsPiecewiseContMDiffOn.indexForm_sub_right
     indexForm I γ V (W - W') a b = indexForm I γ V W a b - indexForm I γ V W' a b := by
   rw [indexForm_comm, hW.indexForm_sub_left hW' hV, indexForm_comm, indexForm_comm (V := W')]
 
-/-- The quadratic index of `W - r • V` has cross term `-2 * r * indexForm I γ V W a b`. -/
+/-- The quadratic index of $`W - r \cdot V` has cross term {lean}`-2 * r * indexForm I γ V W a b`.
+-/
 theorem IsPiecewiseContMDiffOn.indexForm_sub_const_smul_self
     (hV : IsPiecewiseContMDiffOn I.tangent 1 (fun t ↦ TotalSpace.mk' E (γ t) (V t)) a b)
     (hW : IsPiecewiseContMDiffOn I.tangent 1 (fun t ↦ TotalSpace.mk' E (γ t) (W t)) a b)
@@ -179,7 +190,7 @@ theorem IsPiecewiseContMDiffOn.exists_indexForm_neg_of_indexForm_eq_zero_of_pos
   rw [hV.indexForm_sub_const_smul_self hW r, hVV, mul_zero, add_zero, mul_assoc, hr]
   linarith [le_abs_self (indexForm I γ W W a b), abs_nonneg (indexForm I γ W W a b)]
 
-/-- The index form commutes with finite sums of continuous piecewise `C¹` fields in its first
+/-- The index form commutes with finite sums of continuous piecewise $`C^1` fields in its first
 slot. -/
 @[to_fun IsPiecewiseContMDiffOn.indexForm_fun_sum_left]
 theorem IsPiecewiseContMDiffOn.indexForm_sum_left {ι : Type*} (A : Finset ι)
@@ -202,7 +213,7 @@ theorem IsPiecewiseContMDiffOn.indexForm_sum_left {ι : Type*} (A : Finset ι)
       (hX i (Finset.mem_insert_self i A)).indexForm_add_left hsum hW,
       ih fun j hj ↦ hX j (Finset.mem_insert_of_mem hj)]
 
-/-- The index form commutes with finite sums of continuous piecewise `C¹` fields in its second
+/-- The index form commutes with finite sums of continuous piecewise $`C^1` fields in its second
 slot. -/
 @[to_fun IsPiecewiseContMDiffOn.indexForm_fun_sum_right]
 theorem IsPiecewiseContMDiffOn.indexForm_sum_right {ι : Type*} (A : Finset ι)
@@ -216,10 +227,10 @@ theorem IsPiecewiseContMDiffOn.indexForm_sum_right {ι : Type*} (A : Finset ι)
 
 /-! ### Piecewise integration by parts and covariant-derivative jumps -/
 
-/-- **Piecewise integration by parts.** On a partition `τ₀ ≤ τ₁ ≤ ⋯ ≤ τ_{k+1}` where `V` is `C²`
-on each closed piece and `W` is `C¹` on each closed piece, the index form equals the endpoint
-boundary pairings minus the interior covariant-derivative jump pairings minus the sum of the piece
-Jacobi-operator integrals. -/
+/-- *Piecewise integration by parts.* On a partition $`\tau_0 \le \tau_1 \le \cdots \le \tau_{k+1}`
+where {lean}`V` is $`C^2` on each closed piece and {lean}`W` is $`C^1` on each closed piece, the
+index form equals the endpoint boundary pairings minus the interior covariant-derivative jump
+pairings minus the sum of the piece Jacobi-operator integrals. -/
 theorem indexForm_eq_inner_sub_inner_sub_sum_inner_sub_sum_integral {k : ℕ} (τ : Fin (k + 2) → ℝ)
     (hτ : ∀ i : Fin (k + 1), τ i.castSucc ≤ τ i.succ)
     (hV : ∀ i : Fin (k + 1), ContMDiffOn 𝓘(ℝ, ℝ) I.tangent 2
@@ -284,9 +295,9 @@ theorem indexForm_eq_inner_sub_inner_sub_sum_inner_sub_sum_integral {k : ℕ} (�
   rw [Fin.sum_univ_castSucc R, Fin.sum_univ_succ L, Finset.sum_sub_distrib]
   ring
 
-/-- **Broken-Jacobi integration by parts.** When `V` is a Jacobi field on each piece
-`[τᵢ, τᵢ₊₁]` of a partition and `W` is `C¹` on each piece, the index form reduces to the endpoint
-boundary pairings minus the interior covariant-derivative jump pairings. -/
+/-- *Broken-Jacobi integration by parts.* When {lean}`V` is a Jacobi field on each piece
+$`[\tau_i, \tau_{i+1}]` of a partition and {lean}`W` is $`C^1` on each piece, the index form reduces
+to the endpoint boundary pairings minus the interior covariant-derivative jump pairings. -/
 theorem indexForm_eq_inner_sub_inner_sub_sum_inner_of_isJacobiFieldOn {k : ℕ} (τ : Fin (k + 2) → ℝ)
     (hτ : ∀ i : Fin (k + 1), τ i.castSucc ≤ τ i.succ)
     (hV : ∀ i : Fin (k + 1), IsJacobiFieldOn I γ V (Icc (τ i.castSucc) (τ i.succ)))
@@ -320,9 +331,9 @@ theorem indexForm_eq_inner_sub_inner_sub_sum_inner_of_isJacobiFieldOn {k : ℕ} 
     exact intervalIntegral.integral_zero
   simp only [hzero, Finset.sum_const_zero, sub_zero]
 
-/-- **Jacobi integration by parts against a piecewise `C¹` field.** For an unbroken Jacobi field
-`V` on `s ⊇ [a, b]` and a continuous piecewise `C¹` field `W` on `[a, b]`,
-`I(V, W) = ⟪D_t V(b), W(b)⟫ - ⟪D_t V(a), W(a)⟫`. -/
+/-- *Jacobi integration by parts against a piecewise $`C^1` field.* For an unbroken Jacobi field
+{lean}`V` on $`s \supseteq [a, b]` and a continuous piecewise $`C^1` field {lean}`W` on $`[a, b]`,
+$`I(V, W) = \langle D_t V(b), W(b) \rangle - \langle D_t V(a), W(a) \rangle`. -/
 theorem IsJacobiFieldOn.indexForm_eq_inner_sub_inner_of_isPiecewiseContMDiffOn
     (hV : IsJacobiFieldOn I γ V s)
     (hW : IsPiecewiseContMDiffOn I.tangent 1 (fun r ↦ TotalSpace.mk' E (γ r) (W r)) a b)
@@ -378,8 +389,8 @@ theorem IsJacobiFieldOn.indexForm_eq_inner_of_eqOn_of_eqOn_zero
     hV.indexForm_eq_inner_sub_inner_of_isPiecewiseContMDiffOn hWleft Subset.rfl,
     hWa, inner_zero_right, sub_zero]
 
-/-- Every unbroken Jacobi field on `[a, b]` is index-orthogonal to every continuous piecewise `C¹`
-field vanishing at `a` and `b`. -/
+/-- Every unbroken Jacobi field on $`[a, b]` is index-orthogonal to every continuous piecewise
+$`C^1` field vanishing at {lean}`a` and {lean}`b`. -/
 theorem IsJacobiFieldOn.indexForm_eq_zero_of_isPiecewiseContMDiffOn
     (hV : IsJacobiFieldOn I γ V s)
     (hW : IsPiecewiseContMDiffOn I.tangent 1 (fun r ↦ TotalSpace.mk' E (γ r) (W r)) a b)
@@ -388,8 +399,9 @@ theorem IsJacobiFieldOn.indexForm_eq_zero_of_isPiecewiseContMDiffOn
   rw [hV.indexForm_eq_inner_sub_inner_of_isPiecewiseContMDiffOn hW hsub, hWa, hWb,
     inner_zero_right, inner_zero_right, sub_self]
 
-/-- Boundary-corrected Jacobi integration by parts for a continuous piecewise `C¹` test field:
-if `D_t V(a) + u` is orthogonal to `W(a)`, then `I(V, W) - ⟪u, W(a)⟫ = ⟪D_t V(b), W(b)⟫`. -/
+/-- Boundary-corrected Jacobi integration by parts for a continuous piecewise $`C^1` test field: if
+$`D_t V(a) + u` is orthogonal to $`W(a)`, then
+$`I(V, W) - \langle u, W(a) \rangle = \langle D_t V(b), W(b) \rangle`. -/
 theorem IsJacobiFieldOn.indexForm_sub_inner_eq_inner_of_isPiecewiseContMDiffOn
     (hV : IsJacobiFieldOn I γ V s)
     (hW : IsPiecewiseContMDiffOn I.tangent 1 (fun r ↦ TotalSpace.mk' E (γ r) (W r)) a b)
@@ -403,7 +415,10 @@ theorem IsJacobiFieldOn.indexForm_sub_inner_eq_inner_of_isPiecewiseContMDiffOn
 
 /-! ### The bilinear index form on bundled piecewise smooth sections -/
 
-/-- Eliminating `extendByZero` on `ofPiecewise` in the first slot of `indexForm`. -/
+/-- Eliminating
+{name (full := TauCeti.Manifold.PiecewiseContMDiffSectionAlong.extendByZero)}`extendByZero` on
+{name (full := TauCeti.Manifold.PiecewiseContMDiffSectionAlong.ofPiecewise)}`ofPiecewise` in the
+first slot of {name}`indexForm`. -/
 @[simp] theorem indexForm_extendByZero_ofPiecewise_left
     {hγ : IsPiecewiseContMDiffOn I n γ a b} (U W : ∀ t, TangentSpace I (γ t))
     (hU : IsPiecewiseContMDiffOn I.tangent n (fun t ↦ TotalSpace.mk' E (γ t) (U t)) a b) :
@@ -413,7 +428,10 @@ theorem IsJacobiFieldOn.indexForm_sub_inner_eq_inner_of_isPiecewiseContMDiffOn
     (fun t ht ↦ heq_of_eq (by rw [uIoo_of_lt hγ.lt] at ht; simp [Ioo_subset_Icc_self ht]))
     fun _ _ ↦ HEq.rfl
 
-/-- Eliminating `extendByZero` on `ofPiecewise` in the second slot of `indexForm`. -/
+/-- Eliminating
+{name (full := TauCeti.Manifold.PiecewiseContMDiffSectionAlong.extendByZero)}`extendByZero` on
+{name (full := TauCeti.Manifold.PiecewiseContMDiffSectionAlong.ofPiecewise)}`ofPiecewise` in the
+second slot of {name}`indexForm`. -/
 @[simp] theorem indexForm_extendByZero_ofPiecewise_right
     {hγ : IsPiecewiseContMDiffOn I n γ a b} (V U : ∀ t, TangentSpace I (γ t))
     (hU : IsPiecewiseContMDiffOn I.tangent n (fun t ↦ TotalSpace.mk' E (γ t) (U t)) a b) :
@@ -421,7 +439,10 @@ theorem IsJacobiFieldOn.indexForm_sub_inner_eq_inner_of_isPiecewiseContMDiffOn
       indexForm I γ V U a b := by
   rw [indexForm_comm, indexForm_extendByZero_ofPiecewise_left, indexForm_comm]
 
-/-- Eliminating `extendByZero` on `ofContMDiffOn` in the first slot of `indexForm`. -/
+/-- Eliminating
+{name (full := TauCeti.Manifold.PiecewiseContMDiffSectionAlong.extendByZero)}`extendByZero` on
+{name (full := TauCeti.Manifold.PiecewiseContMDiffSectionAlong.ofContMDiffOn)}`ofContMDiffOn` in the
+first slot of {name}`indexForm`. -/
 @[simp] theorem indexForm_extendByZero_ofContMDiffOn_left
     {hγ : IsPiecewiseContMDiffOn I n γ a b} (U W : ∀ t, TangentSpace I (γ t))
     (hU : ContMDiffOn 𝓘(ℝ, ℝ) I.tangent n (fun t ↦ TotalSpace.mk' E (γ t) (U t)) (Icc a b)) :
@@ -431,7 +452,10 @@ theorem IsJacobiFieldOn.indexForm_sub_inner_eq_inner_of_isPiecewiseContMDiffOn
     (fun t ht ↦ heq_of_eq (by rw [uIoo_of_lt hγ.lt] at ht; simp [Ioo_subset_Icc_self ht]))
     fun _ _ ↦ HEq.rfl
 
-/-- Eliminating `extendByZero` on `ofContMDiffOn` in the second slot of `indexForm`. -/
+/-- Eliminating
+{name (full := TauCeti.Manifold.PiecewiseContMDiffSectionAlong.extendByZero)}`extendByZero` on
+{name (full := TauCeti.Manifold.PiecewiseContMDiffSectionAlong.ofContMDiffOn)}`ofContMDiffOn` in the
+second slot of {name}`indexForm`. -/
 @[simp] theorem indexForm_extendByZero_ofContMDiffOn_right
     {hγ : IsPiecewiseContMDiffOn I n γ a b} (V U : ∀ t, TangentSpace I (γ t))
     (hU : ContMDiffOn 𝓘(ℝ, ℝ) I.tangent n (fun t ↦ TotalSpace.mk' E (γ t) (U t)) (Icc a b)) :
@@ -439,7 +463,10 @@ theorem IsJacobiFieldOn.indexForm_sub_inner_eq_inner_of_isPiecewiseContMDiffOn
       a b = indexForm I γ V U a b := by
   rw [indexForm_comm, indexForm_extendByZero_ofContMDiffOn_left, indexForm_comm]
 
-/-- Eliminating `extendByZero` on `restrict` in the first slot of `indexForm` over `[c, d]`. -/
+/-- Eliminating
+{name (full := TauCeti.Manifold.PiecewiseContMDiffSectionAlong.extendByZero)}`extendByZero` on
+{name (full := TauCeti.Manifold.PiecewiseContMDiffSectionAlong.restrict)}`restrict` in the
+first slot of {name}`indexForm` over $`[c, d]`. -/
 @[simp] theorem indexForm_extendByZero_restrict_left {hγ : IsPiecewiseContMDiffOn I n γ a b}
     {c d : ℝ} (hac : a ≤ c) (hcd : c < d) (hdb : d ≤ b)
     (V : PiecewiseContMDiffSectionAlong (F := E) (V := TangentSpace I) hγ)
@@ -450,7 +477,10 @@ theorem IsJacobiFieldOn.indexForm_sub_inner_eq_inner_of_isPiecewiseContMDiffOn
     rw [uIoo_of_lt hcd] at ht; simp [ht.1.le, ht.2.le, hac.trans ht.1.le, ht.2.le.trans hdb]))
     fun _ _ ↦ HEq.rfl
 
-/-- Eliminating `extendByZero` on `restrict` in the second slot of `indexForm` over `[c, d]`. -/
+/-- Eliminating
+{name (full := TauCeti.Manifold.PiecewiseContMDiffSectionAlong.extendByZero)}`extendByZero` on
+{name (full := TauCeti.Manifold.PiecewiseContMDiffSectionAlong.restrict)}`restrict` in the
+second slot of {name}`indexForm` over $`[c, d]`. -/
 @[simp] theorem indexForm_extendByZero_restrict_right {hγ : IsPiecewiseContMDiffOn I n γ a b}
     {c d : ℝ} (hac : a ≤ c) (hcd : c < d) (hdb : d ≤ b) (V : ∀ t, TangentSpace I (γ t))
     (W : PiecewiseContMDiffSectionAlong (F := E) (V := TangentSpace I) hγ) :
@@ -462,8 +492,8 @@ section Bundled
 
 variable (hγ : IsPiecewiseContMDiffOn I n γ a b) (hn : 1 ≤ n)
 
-/-- The Riemannian index form as a real bilinear form on bundled continuous piecewise `C^n`
-tangent sections along `γ` on `[a, b]`, for `1 ≤ n`. -/
+/-- The Riemannian index form as a real bilinear form on bundled continuous piecewise $`C^n`
+tangent sections along {lean}`γ` on $`[a, b]`, for $`1 \le n`. -/
 def piecewiseIndexForm :
     LinearMap.BilinForm ℝ (PiecewiseContMDiffSectionAlong (F := E) (V := TangentSpace I) hγ) :=
   LinearMap.mk₂ ℝ (fun V W ↦ indexForm I γ V.extendByZero W.extendByZero a b)
@@ -480,12 +510,13 @@ def piecewiseIndexForm :
         (W₂.isPiecewiseContMDiffOn_extendByZero.of_le hn))
     (fun c _ _ ↦ by rw [map_smul]; exact indexForm_const_smul_right c)
 
-/-- Defining formula for `piecewiseIndexForm` via canonical zero extensions. -/
+/-- Defining formula for {name}`piecewiseIndexForm` via canonical zero extensions. -/
 @[simp] theorem piecewiseIndexForm_apply
     (V W : PiecewiseContMDiffSectionAlong (F := E) (V := TangentSpace I) hγ) :
     piecewiseIndexForm hγ hn V W = indexForm I γ V.extendByZero W.extendByZero a b := (rfl)
 
-/-- `piecewiseIndexForm` equals the unbundled `indexForm` of any extensions agreeing on `(a, b)`. -/
+/-- {name}`piecewiseIndexForm` equals the unbundled {name}`indexForm` of any extensions agreeing on
+$`(a, b)`. -/
 theorem piecewiseIndexForm_eq_indexForm_of_eqOn_Ioo
     (V W : PiecewiseContMDiffSectionAlong (F := E) (V := TangentSpace I) hγ)
     {U U' : ∀ t, TangentSpace I (γ t)}
@@ -500,14 +531,16 @@ theorem piecewiseIndexForm_eq_indexForm_of_eqOn_Ioo
       rw [uIoo_of_lt hγ.lt] at ht
       exact (W.extendByZero_apply_of_mem (Ioo_subset_Icc_self ht)).trans (hU' t ht).symm))
 
-/-- Evaluating `piecewiseIndexForm` on fields from piecewise `C^n` sections recovers `indexForm`. -/
+/-- Evaluating {name}`piecewiseIndexForm` on fields from piecewise $`C^n` sections recovers
+{name}`indexForm`. -/
 theorem piecewiseIndexForm_ofPiecewise (U U' : ∀ t, TangentSpace I (γ t))
     (hU : IsPiecewiseContMDiffOn I.tangent n (fun t ↦ TotalSpace.mk' E (γ t) (U t)) a b)
     (hU' : IsPiecewiseContMDiffOn I.tangent n (fun t ↦ TotalSpace.mk' E (γ t) (U' t)) a b) :
     piecewiseIndexForm hγ hn (.ofPiecewise U hU) (.ofPiecewise U' hU') =
       indexForm I γ U U' a b := by simp
 
-/-- Evaluating `piecewiseIndexForm` on fields from `C^n` sections on `[a, b]` gives `indexForm`. -/
+/-- Evaluating {name}`piecewiseIndexForm` on fields from $`C^n` sections on $`[a, b]` gives
+{name}`indexForm`. -/
 theorem piecewiseIndexForm_ofContMDiffOn (U U' : ∀ t, TangentSpace I (γ t))
     (hU : ContMDiffOn 𝓘(ℝ, ℝ) I.tangent n (fun t ↦ TotalSpace.mk' E (γ t) (U t)) (Icc a b))
     (hU' : ContMDiffOn 𝓘(ℝ, ℝ) I.tangent n (fun t ↦ TotalSpace.mk' E (γ t) (U' t)) (Icc a b)) :
@@ -519,18 +552,19 @@ theorem piecewiseIndexForm_comm
     (V W : PiecewiseContMDiffSectionAlong (F := E) (V := TangentSpace I) hγ) :
     piecewiseIndexForm hγ hn V W = piecewiseIndexForm hγ hn W V := indexForm_comm
 
-/-- Symmetry of `piecewiseIndexForm` as `LinearMap.BilinForm.IsSymm`. -/
+/-- Symmetry of {name}`piecewiseIndexForm` as {name}`LinearMap.BilinForm.IsSymm`. -/
 theorem isSymm_piecewiseIndexForm : (piecewiseIndexForm hγ hn).IsSymm :=
   ⟨piecewiseIndexForm_comm hγ hn⟩
 
-/-- Lowering the differentiability order of bundled sections leaves `piecewiseIndexForm`
+/-- Lowering the differentiability order of bundled sections leaves {name}`piecewiseIndexForm`
 unchanged. -/
 theorem piecewiseIndexForm_ofLE {m : ℕ∞ω} (hnm : n ≤ m) {hγm : IsPiecewiseContMDiffOn I m γ a b}
     (V W : PiecewiseContMDiffSectionAlong (F := E) (V := TangentSpace I) hγm) :
     piecewiseIndexForm (hγm.of_le hnm) hn (.ofLE hnm V) (.ofLE hnm W) =
       piecewiseIndexForm hγm (hn.trans hnm) V W := by simp [piecewiseIndexForm_apply]
 
-/-- Splitting `[a, b]` at `c ∈ (a, b)` splits `piecewiseIndexForm` over `[a, c]` and `[c, b]`. -/
+/-- Splitting $`[a, b]` at $`c \in (a, b)` splits {name}`piecewiseIndexForm` over $`[a, c]` and
+$`[c, b]`. -/
 theorem piecewiseIndexForm_add_adjacent_intervals {c : ℝ} (hac : a < c) (hcb : c < b)
     (V W : PiecewiseContMDiffSectionAlong (F := E) (V := TangentSpace I) hγ) :
     piecewiseIndexForm (hγ.mono le_rfl hac hcb.le) hn
@@ -548,9 +582,9 @@ theorem piecewiseIndexForm_add_adjacent_intervals {c : ℝ} (hac : a < c) (hcb :
     ((hV1.mono hac.le hcb le_rfl).intervalIntegrable_indexFormIntegrand
       (hW1.mono hac.le hcb le_rfl))
 
-/-- **Jacobi integration by parts on piecewise smooth sections.** If the bundled section `U` is
-given on `[a, b]` by a Jacobi field `V` on a set containing `[a, b]`, then for every bundled section
-`W`, `I(U, W) = ⟪D_t V(b), W(b)⟫ - ⟪D_t V(a), W(a)⟫`. -/
+/-- *Jacobi integration by parts on piecewise smooth sections.* If the bundled section {lean}`U` is
+given on $`[a, b]` by a Jacobi field {lean}`V` on a set containing $`[a, b]`, then for every bundled
+section {lean}`W`, $`I(U, W) = \langle D_t V(b), W(b) \rangle - \langle D_t V(a), W(a) \rangle`. -/
 theorem IsJacobiFieldOn.piecewiseIndexForm_eq_inner_sub_inner (h : IsJacobiFieldOn I γ V s)
     (hsub : Icc a b ⊆ s) {U : PiecewiseContMDiffSectionAlong (F := E) (V := TangentSpace I) hγ}
     (hU : ∀ t : Icc a b, V t = U.val t)
@@ -568,9 +602,9 @@ theorem IsJacobiFieldOn.piecewiseIndexForm_eq_inner_sub_inner (h : IsJacobiField
     W.extendByZero_apply_of_mem ⟨hγ.lt.le, le_rfl⟩,
     W.extendByZero_apply_of_mem ⟨le_rfl, hγ.lt.le⟩]
 
-/-- **Jacobi fields are orthogonal to the fixed-endpoint sections.** If the bundled section `U` is
-given on `[a, b]` by a Jacobi field on a set containing `[a, b]`, then `I(U, W) = 0` for every
-bundled section `W` vanishing at `a` and `b`. -/
+/-- *Jacobi fields are orthogonal to the fixed-endpoint sections.* If the bundled section {lean}`U`
+is given on $`[a, b]` by a Jacobi field on a set containing $`[a, b]`, then $`I(U, W) = 0` for every
+bundled section {lean}`W` vanishing at {lean}`a` and {lean}`b`. -/
 theorem IsJacobiFieldOn.piecewiseIndexForm_eq_zero_of_mem_endpointZero
     (h : IsJacobiFieldOn I γ V s) (hsub : Icc a b ⊆ s)
     {U W : PiecewiseContMDiffSectionAlong (F := E) (V := TangentSpace I) hγ}
@@ -580,18 +614,19 @@ theorem IsJacobiFieldOn.piecewiseIndexForm_eq_zero_of_mem_endpointZero
   rw [h.piecewiseIndexForm_eq_inner_sub_inner hγ hn hsub hU, hW.1, hW.2, inner_zero_right,
     inner_zero_right, sub_zero]
 
-/-- The Riemannian index form restricted to `PiecewiseContMDiffSectionAlong.endpointZero`. -/
+/-- The Riemannian index form restricted to {name}`PiecewiseContMDiffSectionAlong.endpointZero`. -/
 def endpointZeroIndexForm :
     LinearMap.BilinForm ℝ
       (PiecewiseContMDiffSectionAlong.endpointZero (F := E) (V := TangentSpace I) (hγ := hγ)) :=
   (piecewiseIndexForm hγ hn).restrict _
 
-/-- Evaluating `endpointZeroIndexForm` delegates to `piecewiseIndexForm` on interval sections. -/
+/-- Evaluating {name}`endpointZeroIndexForm` delegates to {name}`piecewiseIndexForm` on interval
+sections. -/
 @[simp] theorem endpointZeroIndexForm_apply
     (V W : PiecewiseContMDiffSectionAlong.endpointZero (F := E) (V := TangentSpace I) (hγ := hγ)) :
     endpointZeroIndexForm hγ hn V W = piecewiseIndexForm hγ hn V.val W.val := (rfl)
 
-/-- Lowering differentiability order leaves `endpointZeroIndexForm` unchanged. -/
+/-- Lowering differentiability order leaves {name}`endpointZeroIndexForm` unchanged. -/
 theorem endpointZeroIndexForm_ofLE {m : ℕ∞ω} (hnm : n ≤ m) {hγm : IsPiecewiseContMDiffOn I m γ a b}
     (V W : PiecewiseContMDiffSectionAlong.endpointZero (F := E) (V := TangentSpace I) (hγ := hγm)) :
     endpointZeroIndexForm (hγm.of_le hnm) hn (PiecewiseContMDiffSectionAlong.endpointZeroOfLE hnm V)
@@ -604,7 +639,7 @@ theorem endpointZeroIndexForm_comm
     endpointZeroIndexForm hγ hn V W = endpointZeroIndexForm hγ hn W V :=
   piecewiseIndexForm_comm hγ hn V.val W.val
 
-/-- Symmetry of `endpointZeroIndexForm` as `LinearMap.BilinForm.IsSymm`. -/
+/-- Symmetry of {name}`endpointZeroIndexForm` as {name}`LinearMap.BilinForm.IsSymm`. -/
 theorem isSymm_endpointZeroIndexForm : (endpointZeroIndexForm hγ hn).IsSymm :=
   (isSymm_piecewiseIndexForm hγ hn).restrict _
 

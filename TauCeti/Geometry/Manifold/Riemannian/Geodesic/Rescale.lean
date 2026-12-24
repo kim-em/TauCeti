@@ -7,29 +7,35 @@ module
 
 public import TauCeti.Geometry.Manifold.Riemannian.Geodesic.Exponential
 public import TauCeti.Geometry.Manifold.Riemannian.Scaling
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Geodesics and the exponential map under constant rescaling of a metric
 
-Multiplying a Riemannian metric `g` on `M` by a positive constant `c` leaves the Levi-Civita
-connection unchanged on differentiable vector fields (`leviCivitaConnection_rescale_const_apply`),
+Multiplying a Riemannian metric $`g` on $`M` by a positive constant $`c` leaves the Levi-Civita
+connection unchanged on differentiable vector fields
+({name (full := Bundle.ContMDiffRiemannianMetric.leviCivitaConnection_rescale_const_apply)}`leviCivitaConnection_rescale_const_apply`),
 and therefore leaves Christoffel maps, along-curve covariant derivatives, covariant acceleration,
-geodesics, the geodesic spray, maximal geodesic intervals, maximal geodesics, `expDomain`, and
-`riemannianExp` unchanged.
+geodesics, the geodesic spray, maximal geodesic intervals, maximal geodesics,
+{name (full := TauCeti.Manifold.expDomain)}`expDomain`, and
+{name (full := TauCeti.Manifold.riemannianExp)}`riemannianExp` unchanged.
 
 ## Main results
 
-* `Bundle.ContMDiffRiemannianMetric.isGeodesicCurveOn_rescale_const_iff`,
-  `Bundle.ContMDiffRiemannianMetric.geodesicSpray_rescale_const`,
-  `Bundle.ContMDiffRiemannianMetric.geodesicInterval_rescale_const`,
-  `Bundle.ContMDiffRiemannianMetric.maximalGeodesic_rescale_const`,
-  `Bundle.ContMDiffRiemannianMetric.expDomain_rescale_const`,
-  `Bundle.ContMDiffRiemannianMetric.riemannianExp_rescale_const`: invariance under `g ↦ c g`.
+* {forward}`Bundle.ContMDiffRiemannianMetric.isGeodesicCurveOn_rescale_const_iff`,
+  {forward}`Bundle.ContMDiffRiemannianMetric.geodesicSpray_rescale_const`,
+  {forward}`Bundle.ContMDiffRiemannianMetric.geodesicInterval_rescale_const`,
+  {forward}`Bundle.ContMDiffRiemannianMetric.maximalGeodesic_rescale_const`,
+  {forward}`Bundle.ContMDiffRiemannianMetric.expDomain_rescale_const`,
+  {forward}`Bundle.ContMDiffRiemannianMetric.riemannianExp_rescale_const`: invariance under
+  $`g \mapsto c g`.
 
 ## References
 
-* J. M. Lee, *Introduction to Riemannian Manifolds*, 2nd ed., Springer GTM 176 (2018), Chapter 5.
-* L. I. Nicolaescu, *Lectures on the Geometry of Manifolds*, 2nd ed., World Scientific (2007),
+* J. M. Lee, _Introduction to Riemannian Manifolds_, 2nd ed., Springer GTM 176 (2018), Chapter 5.
+* L. I. Nicolaescu, _Lectures on the Geometry of Manifolds_, 2nd ed., World Scientific (2007),
   Chapter 4.
 -/
 
@@ -52,7 +58,7 @@ variable [IsManifold I 2 M] {n : ℕ∞ω}
   (g : ContMDiffRiemannianMetric I n E (fun x : M ↦ TangentSpace I x)) (hn : 1 ≤ n)
   {c : ℝ} (hc : 0 < c)
 
-/-- Multiplying a `C¹` metric by a positive constant does not change covariant differentiation
+/-- Multiplying a $`C^1` metric by a positive constant does not change covariant differentiation
 along a curve for the Levi-Civita connection. -/
 theorem alongCurveWithin_leviCivitaConnection_rescale_const
     (γ : ℝ → M) (V : ∀ r, TangentSpace I (γ r)) (s : Set ℝ) (t : ℝ) :
@@ -69,7 +75,7 @@ theorem alongCurveWithin_leviCivitaConnection_rescale_const
   alongCurveWithin_congr_covariantDerivative fun _ hY ↦
     leviCivitaConnection_rescale_const_apply g hn hc hY
 
-/-- Multiplying a `C¹` metric by a positive constant does not change the covariant acceleration of
+/-- Multiplying a $`C^1` metric by a positive constant does not change the covariant acceleration of
 a curve for the Levi-Civita connection. -/
 theorem accelerationWithin_leviCivitaConnection_rescale_const (γ : ℝ → M) (s : Set ℝ) (t : ℝ) :
     (letI : RiemannianBundle (fun x : M ↦ TangentSpace I x) :=
@@ -85,7 +91,7 @@ theorem accelerationWithin_leviCivitaConnection_rescale_const (γ : ℝ → M) (
   accelerationWithin_congr_covariantDerivative fun _ hY ↦
     leviCivitaConnection_rescale_const_apply g hn hc hY
 
-/-- Multiplying a `C¹` metric by a positive constant does not change which curves are geodesics on
+/-- Multiplying a $`C^1` metric by a positive constant does not change which curves are geodesics on
 a parameter set. -/
 theorem isGeodesicCurveOn_rescale_const_iff (γ : ℝ → M) (s : Set ℝ) :
     (letI : RiemannianBundle (fun x : M ↦ TangentSpace I x) :=
@@ -109,7 +115,7 @@ theorem isGeodesicCurveOn_rescale_const_iff (γ : ℝ → M) (s : Set ℝ) :
       IsContMDiffRiemannianBundle.of_le hn
     exact ⟨hu, hcγ, fun r hr ↦ (hacc r).trans (ha r hr)⟩
 
-/-- Multiplying a `C¹` metric by a positive constant does not change all-time geodesics. -/
+/-- Multiplying a $`C^1` metric by a positive constant does not change all-time geodesics. -/
 theorem isGeodesicCurve_rescale_const_iff (γ : ℝ → M) :
     (letI : RiemannianBundle (fun x : M ↦ TangentSpace I x) :=
         ⟨(g.rescale (fun _ ↦ c) contMDiff_const fun _ ↦ hc).toRiemannianMetric⟩;
@@ -122,7 +128,7 @@ theorem isGeodesicCurve_rescale_const_iff (γ : ℝ → M) :
       IsGeodesicCurve I γ) := by
   simp only [← isGeodesicCurveOn_univ, isGeodesicCurveOn_rescale_const_iff g hn hc γ univ]
 
-/-- Multiplying a `C¹` metric by a positive constant does not change geodesics with prescribed
+/-- Multiplying a $`C^1` metric by a positive constant does not change geodesics with prescribed
 initial data. -/
 theorem isGeodesicCurveOnFrom_rescale_const_iff
     (γ : ℝ → M) (s : Set ℝ) (p : M) (v : TangentSpace I p) :
@@ -147,7 +153,7 @@ theorem isGeodesicCurveOnFrom_rescale_const_iff
       IsContMDiffRiemannianBundle.of_le hn
     exact ⟨hgeo.2 hγ, h0, hi⟩
 
-/-- Multiplying a `C¹` metric by a positive constant leaves the geodesic spray unchanged. -/
+/-- Multiplying a $`C^1` metric by a positive constant leaves the geodesic spray unchanged. -/
 theorem geodesicSpray_rescale_const :
     (letI : RiemannianBundle (fun x : M ↦ TangentSpace I x) :=
         ⟨(g.rescale (fun _ ↦ c) contMDiff_const fun _ ↦ hc).toRiemannianMetric⟩;

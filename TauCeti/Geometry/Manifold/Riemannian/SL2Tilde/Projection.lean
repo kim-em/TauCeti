@@ -17,10 +17,12 @@ import all TauCeti.Geometry.Manifold.Riemannian.SL2Tilde.Basic
 -- Identify the inclusion with the open-subset inclusion in its differential.
 import all TauCeti.Geometry.Manifold.Riemannian.Hyperbolic.UpperHalfSpace.Basic
 
-/-!
-# The hyperbolic projection of `SL₂ℝ~`
+set_option doc.verso true
 
-The Sasaki model projects to the hyperbolic plane by `(x, y, z) ↦ (x, exp y)`.
+/-!
+# The hyperbolic projection of $`\widetilde{\mathrm{SL}_2\mathbb{R}}`
+
+The Sasaki model projects to the hyperbolic plane by $`(x, y, z) \mapsto (x, \exp y)`.
 Its differential is surjective and its horizontal metric is the pullback of the
 existing upper-half-space metric. The Sasaki metric and Ricci tensor together
 determine this pullback metric, so every Riemannian isometry preserves it.
@@ -30,9 +32,9 @@ right inverse for constructing such base maps.
 
 ## References
 
-* P. Scott, *The geometries of 3-manifolds*, Bull. London Math. Soc. 15 (1983),
-  401–487, Section 4, pp. 464–465 (the base action of the isometries of `SL₂ℝ~`).
-* J. M. Lee, *Introduction to Riemannian Manifolds*, second edition, Chapter 3
+* P. Scott, _The geometries of 3-manifolds_, Bull. London Math. Soc. 15 (1983), 401–487, Section 4,
+  pp. 464–465 (the base action of the isometries of $`\widetilde{\mathrm{SL}_2\mathbb{R}}`).
+* J. M. Lee, _Introduction to Riemannian Manifolds_, second edition, Chapter 3
   (Riemannian submersions and the upper-half-space metric).
 -/
 
@@ -51,7 +53,7 @@ local notation "J" => 𝓘(ℝ, P)
 local notation "K" => 𝓘(ℝ, Q)
 
 /-- The projection of the universal cover of the unit tangent bundle to the hyperbolic plane.
-The second coordinate of `SL2Tilde` is the logarithm of the upper-half-plane height. -/
+The second coordinate of {name}`SL2Tilde` is the logarithm of the upper-half-plane height. -/
 def projection (p : SL2Tilde) : UpperHalfSpace ℝ :=
   UpperHalfSpace.mk (WithLp.toLp 2 (p.x, exp p.y)) (exp_pos p.y)
 
@@ -127,7 +129,7 @@ private theorem projectionDerivative_apply (p : SL2Tilde) (u : P) :
     projectionDerivative p u = WithLp.toLp 2 (u.1, exp p.y * u.2.1) := by
   simp [projectionDerivative]
 
-/-- In coordinates the differential of the projection is `(dx, exp y * dy)`. -/
+/-- In coordinates the differential of the projection is $`(dx, e^{y} \, dy)`. -/
 @[simp] theorem tangentSpaceCastModel_mfderiv_projection (p : SL2Tilde)
     (u : TangentSpace J p) :
     tangentSpaceCastModel K (projection p) (mfderiv J K projection p u) =
@@ -218,9 +220,9 @@ private theorem inner_projection_coordinates (p : SL2Tilde) (u v : TangentSpace 
   linear_combination -(tangentSpaceCastModel J p u).1 *
     (tangentSpaceCastModel J p v).1 * he
 
-/-- The pullback of the hyperbolic metric is determined by the Sasaki metric and its Ricci
-tensor: its value is `(g - 2 Ricci) / 4`. This holds for all tangent vectors, including those
-with a nonzero vertical component. -/
+/-- The pullback of the hyperbolic metric is determined by the Sasaki metric and its Ricci tensor:
+its value is $`(g - 2 \operatorname{Ricci}) / 4`. This holds for all tangent vectors, including
+those with a nonzero vertical component. -/
 theorem inner_mfderiv_projection (p : SL2Tilde) (u v : TangentSpace J p) :
     inner ℝ (mfderiv J K projection p u) (mfderiv J K projection p v) =
       (inner ℝ u v - 2 * (CovariantDerivative.leviCivitaConnection J SL2Tilde).ricciTensor

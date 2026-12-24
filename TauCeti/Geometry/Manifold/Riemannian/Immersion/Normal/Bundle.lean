@@ -15,65 +15,76 @@ import TauCeti.Geometry.Manifold.Riemannian.Immersion.Projection
 import TauCeti.Geometry.Manifold.VectorBundle.Pullback
 import TauCeti.Topology.Algebra.Module.BilinearForm
 import TauCeti.Topology.VectorBundle.Riemannian.Hermitian
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The orthogonal normal bundle of an immersion
 
-Let `f : M → N` be an immersion into a manifold whose tangent spaces carry a Riemannian metric.
-Its normal space at `x : M` is the orthogonal complement of the range of `mfderiv I J f x` in
-`T_{f x} N` (`TauCeti.orthogonalNormalSpace`). These spaces are indexed by the source point, so
-two sheets of an immersion through one image point keep separate normal spaces. This file makes
-them a smooth vector bundle `ν_f`, a subbundle of the pulled-back tangent bundle `f *ᵖ TN`,
-together with the smooth orthogonal projection of `f *ᵖ TN` onto `ν_f`. This is the bundle in which
-the second fundamental form and the normal connection of an immersion take values.
+Let $`f : M \to N` be an immersion into a manifold whose tangent spaces carry a Riemannian metric.
+Its normal space at $`x : M` is the orthogonal complement of the range of
+$`\operatorname{mfderiv}(I, J, f, x)` in $`T_{f x} N` ({forward}`TauCeti.orthogonalNormalSpace`).
+These spaces are indexed by the source point, so two sheets of an immersion through one image point
+keep separate normal spaces. This file makes them a smooth vector bundle $`\nu_f`, a subbundle of
+the pulled-back tangent bundle $`f \mathbin{*^{p}} TN`, together with the smooth orthogonal
+projection of $`f \mathbin{*^{p}} TN` onto $`\nu_f`. This is the bundle in which the second
+fundamental form and the normal connection of an immersion take values.
 
-The normal spaces are closed (`TauCeti.isClosed_orthogonalNormalSpace`). When the range of the
-differential admits an orthogonal projection, for instance for a finite-dimensional source, so do
-the normal spaces, and their orthogonal complements are the tangent ranges
-(`TauCeti.orthogonal_orthogonalNormalSpace`). The normal space is then isometric to the quotient
-`T_{f x} N ⧸ range df_x` by `w ↦ [w]` (`TauCeti.orthogonalNormalSpaceEquivQuotient`, the inverse of
-Mathlib's `Submodule.quotientEquivOrthogonal`). For a finite-dimensional source, the orthogonal
-projection onto the normal space is `v ↦ v - df ((df* df)⁻¹ (df* v))`, where `df* df` is the
-pullback metric on `T_x M` (`TauCeti.starProjection_orthogonalNormalSpace_eq_sub_mfderiv_inverse`).
-It is a `C^m` self-map of `f *ᵖ TN` near every point where `f` is `C^n` with injective
-differential, for `m + 1 ≤ n` and a `C^m` metric
-(`TauCeti.contMDiffAt_starProjection_orthogonalNormalSpace`,
-`TauCeti.contMDiff_starProjection_orthogonalNormalSpace`). The smoothness is that of the projection
-onto `(range df)ᗮ`, `ContMDiffAt.starProjection_orthogonal_range_mfderiv` in
-`TauCeti.Geometry.Manifold.Riemannian.Immersion.Projection`.
+The normal spaces are closed ({forward}`TauCeti.isClosed_orthogonalNormalSpace`). When the range of
+the differential admits an orthogonal projection, for instance for a finite-dimensional source, so
+do the normal spaces, and their orthogonal complements are the tangent ranges
+({forward}`TauCeti.orthogonal_orthogonalNormalSpace`). The normal space is then isometric to the
+quotient $`T_{f(x)} N / \operatorname{range} df_x` by $`w \mapsto [w]`
+({forward}`TauCeti.orthogonalNormalSpaceEquivQuotient`, the inverse of Mathlib's
+{name}`Submodule.quotientEquivOrthogonal`). For a finite-dimensional source, the orthogonal
+projection onto the normal space is $`v \mapsto v - df ((df^* df)^{-1} (df^* v))`, where $`df^* df`
+is the pullback metric on $`T_x M`
+({forward}`TauCeti.starProjection_orthogonalNormalSpace_eq_sub_mfderiv_inverse`). It is a $`C^m`
+self-map of $`f \mathbin{*^{p}} TN` near every point where $`f` is $`C^n` with injective
+differential, for $`m + 1 \le n` and a $`C^m` metric
+({forward}`TauCeti.contMDiffAt_starProjection_orthogonalNormalSpace`,
+{forward}`TauCeti.contMDiff_starProjection_orthogonalNormalSpace`). The smoothness is that of the
+projection onto $`(\operatorname{range} df)^{\perp}`,
+{name}`ContMDiffAt.starProjection_orthogonal_range_mfderiv` in
+{module}`TauCeti.Geometry.Manifold.Riemannian.Immersion.Projection`.
 
-For a `C^n` immersion with `m + 1 ≤ n` into a finite-dimensional manifold, the normal spaces have
-`C^m` local frames (`TauCeti.hasLocalContMDiffSubbundleFrames_orthogonalNormalSpace`), the ranges
-of the normal projection, a `C^m` constant-rank fibrewise map, by the criterion
-`TauCeti.hasLocalContMDiffSubbundleFrames_of_contMDiff_totalSpace_range`. With the
-subspace topology of `f *ᵖ TN` they form a `C^m` vector bundle `ν_f` of rank `dim N - dim M`
-(`TauCeti.orthogonalNormalFiberBundle`, `TauCeti.orthogonalNormalVectorBundle`,
-`TauCeti.orthogonalNormalContMDiffVectorBundle`). The fibre bundle structure is a definition,
-not a global instance, since it depends on the regularity hypotheses: install it with `letI`, as
-the statements below do. Its atlas consists of the `C^m` local frames, so it depends on `m`, but
-not on `n` or on the proofs of the hypotheses (`TauCeti.orthogonalNormalFiberBundle_congr`). The
-inclusions of `ν_f` into `f *ᵖ TN` and `TN` are `C^m`
-(`TauCeti.contMDiff_orthogonalNormalSpace_inclusion`,
-`TauCeti.contMDiff_orthogonalNormalSpace_inclusion_tangentBundle`). For `k ≤ m`, a map into `ν_f`
-is `C^k` (within a set) exactly when it is `C^k` into `f *ᵖ TN`
-(`TauCeti.contMDiffWithinAt_orthogonalNormalSpace_mk_iff`), or when its base point is `C^k` and it
-is `C^k` into `TN` (`TauCeti.contMDiffWithinAt_orthogonalNormalSpace_mk_iff_tangentBundle`). The
-orthogonal projection of `f *ᵖ TN` onto `ν_f` is `C^m`
-(`TauCeti.contMDiff_orthogonalProjectionOnto_orthogonalNormalSpace`). For a continuous metric, the
-fibre norm of `ν_f` is continuous on its total space
-(`TauCeti.continuous_norm_orthogonalNormalSpace`, an instance of `TauCeti.continuous_norm_subbundle`
-for any family of subspaces of the fibres). No compactness, injectivity
-of `f`, boundarylessness or choice of normal frame is assumed. The identity map has zero normal
-spaces and a constant map has the whole ambient tangent space as normal space
-(`TauCeti.orthogonalNormalSpace_id`, `TauCeti.orthogonalNormalSpace_const`). Precomposition with a
-map whose differential is surjective does not change the normal space
-(`TauCeti.orthogonalNormalSpace_comp`).
+For a $`C^n` immersion with $`m + 1 \le n` into a finite-dimensional manifold, the normal spaces
+have $`C^m` local frames
+({forward}`TauCeti.hasLocalContMDiffSubbundleFrames_orthogonalNormalSpace`), the ranges of the
+normal projection, a $`C^m` constant-rank fibrewise map, by the criterion
+{name}`TauCeti.hasLocalContMDiffSubbundleFrames_of_contMDiff_totalSpace_range`. With the subspace
+topology of $`f \mathbin{*^{p}} TN` they form a $`C^m` vector bundle $`\nu_f` of rank
+$`\dim N - \dim M` ({forward}`TauCeti.orthogonalNormalFiberBundle`,
+{forward}`TauCeti.orthogonalNormalVectorBundle`,
+{forward}`TauCeti.orthogonalNormalContMDiffVectorBundle`). The fibre bundle structure is a
+definition, not a global instance, since it depends on the regularity hypotheses: install it with
+{tactic}`letI`, as the statements below do. Its atlas consists of the $`C^m` local frames, so it
+depends on $`m`, but not on $`n` or on the proofs of the hypotheses
+({forward}`TauCeti.orthogonalNormalFiberBundle_congr`). The inclusions of $`\nu_f` into
+$`f \mathbin{*^{p}} TN` and $`TN` are $`C^m`
+({forward}`TauCeti.contMDiff_orthogonalNormalSpace_inclusion`,
+{forward}`TauCeti.contMDiff_orthogonalNormalSpace_inclusion_tangentBundle`). For $`k \le m`, a map
+into $`\nu_f` is $`C^k` (within a set) exactly when it is $`C^k` into $`f \mathbin{*^{p}} TN`
+({forward}`TauCeti.contMDiffWithinAt_orthogonalNormalSpace_mk_iff`), or when its base point is
+$`C^k` and it is $`C^k` into $`TN`
+({forward}`TauCeti.contMDiffWithinAt_orthogonalNormalSpace_mk_iff_tangentBundle`). The orthogonal
+projection of $`f \mathbin{*^{p}} TN` onto $`\nu_f` is $`C^m`
+({forward}`TauCeti.contMDiff_orthogonalProjectionOnto_orthogonalNormalSpace`). For a continuous
+metric, the fibre norm of $`\nu_f` is continuous on its total space
+({forward}`TauCeti.continuous_norm_orthogonalNormalSpace`, an instance of
+{name}`TauCeti.continuous_norm_subbundle` for any family of subspaces of the fibres). No
+compactness, injectivity of $`f`, boundarylessness or choice of normal frame is assumed. The
+identity map has zero normal spaces and a constant map has the whole ambient tangent space as normal
+space ({forward}`TauCeti.orthogonalNormalSpace_id`, {forward}`TauCeti.orthogonalNormalSpace_const`).
+Precomposition with a map whose differential is surjective does not change the normal space
+({forward}`TauCeti.orthogonalNormalSpace_comp`).
 
 ## References
 
-* J. M. Lee, *Introduction to Riemannian Manifolds*, second edition, Chapter 8, the normal bundle
+* J. M. Lee, _Introduction to Riemannian Manifolds_, second edition, Chapter 8, the normal bundle
   of an immersed submanifold.
-* J. M. Lee, *Introduction to Smooth Manifolds*, second edition, Lemma 10.32.
+* J. M. Lee, _Introduction to Smooth Manifolds_, second edition, Lemma 10.32.
 -/
 
 public section
@@ -95,9 +106,9 @@ variable {E V H G M N K : Type*}
   [FunLike K M N] [ContinuousMapClass K M N]
 
 variable (I J) in
-/-- The normal space of a map `f : M → N` at `x : M`: the orthogonal complement of the range of
-the differential `mfderiv I J f x` in `T_{f x} N`. For an immersion these are the fibres of its
-normal bundle `ν_f`. -/
+/-- The normal space of a map $`f : M \to N` at $`x : M`: the orthogonal complement of the range of
+the differential {lean}`mfderiv I J f x` in $`T_{f x} N`. For an immersion these are the fibres of
+its normal bundle $`\nu_f`. -/
 def orthogonalNormalSpace (f : M → N) (x : M) : Submodule ℝ (TangentSpace J (f x)) :=
   (LinearMap.range (mfderiv I J f x).toLinearMap)ᗮ
 
@@ -168,15 +179,15 @@ theorem orthogonalNormalSpace_id (y : N) : orthogonalNormalSpace J J id y = ⊥ 
   simp
 
 /-- A constant map has the whole ambient tangent space as normal space; in particular so does
-a point immersed in `N`. -/
+a point immersed in {lean}`N`. -/
 @[simp]
 theorem orthogonalNormalSpace_const (y : N) (x : M) :
     orthogonalNormalSpace I J (fun _ : M ↦ y) x = ⊤ := by
   rw [orthogonalNormalSpace_def, mfderiv_const]
   simp
 
-/-- Precomposition with a map whose differential at `x'` is surjective does not change the normal
-space. -/
+/-- Precomposition with a map whose differential at {lean}`x'` is surjective does not change the
+normal space. -/
 theorem orthogonalNormalSpace_comp {E' H' M' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E']
     [TopologicalSpace H'] {I' : ModelWithCorners ℝ E' H'} [TopologicalSpace M']
     [ChartedSpace H' M'] {f : M → N} {ψ : M' → M} {x' : M'} (hf : MDifferentiableAt I J f (ψ x'))
@@ -186,8 +197,8 @@ theorem orthogonalNormalSpace_comp {E' H' M' : Type*} [NormedAddCommGroup E'] [N
   congr 1
   exact LinearMap.range_comp_of_range_eq_top _ (LinearMap.range_eq_top.mpr hψ')
 
-/-- The normal space of an immersion at `x` is a complement of `T_x M`: its dimension is
-`dim N - dim M`. -/
+/-- The normal space of an immersion at {lean}`x` is a complement of $`T_x M`: its dimension is
+$`\dim N - \dim M`. -/
 theorem finrank_orthogonalNormalSpace_add_finrank [FiniteDimensional ℝ V] {f : M → N} {x : M}
     (hinj : Function.Injective (mfderiv I J f x)) :
     finrank ℝ (orthogonalNormalSpace I J f x) + finrank ℝ E = finrank ℝ V := by
@@ -204,9 +215,9 @@ theorem finrank_orthogonalNormalSpace_eq_one [FiniteDimensional ℝ V] {f : M �
   have := finrank_orthogonalNormalSpace_add_finrank hinj
   omega
 
-/-- In codimension one, the images under a differential preserving inner products of an
-orthonormal basis `(eᵢ)` of `T_x M`, together with a unit normal vector `ν`, form an orthonormal
-basis of `T_{f x} N`, indexed by `Option ι` with `ν` at `none`. -/
+/-- In codimension one, the images under a differential preserving inner products of an orthonormal
+basis $`(e_i)` of $`T_x M`, together with a unit normal vector {lean}`ν`, form an orthonormal basis
+of $`T_{f x} N`, indexed by {lean}`Option ι` with {lean}`ν` at {name}`none`. -/
 theorem exists_orthonormalBasis_coe_eq_option_elim
     [RiemannianBundle (fun x : M ↦ TangentSpace I x)] {f : M → N} {x : M}
     (hg : ∀ v w : TangentSpace I x,
@@ -253,10 +264,11 @@ theorem orthogonal_orthogonalNormalSpace :
   rw [orthogonalNormalSpace_def]
   exact Submodule.orthogonal_orthogonal _
 
-/-- The orthogonal projection onto the normal space is the orthogonal projection onto the
-orthogonal complement of the range of the differential. Both sides are the same map:
-`orthogonalNormalSpace I J f x` is this orthogonal complement by definition
-(`TauCeti.orthogonalNormalSpace_def`), and `Submodule.HasOrthogonalProjection` is a `Prop`. -/
+/-- The orthogonal projection onto the normal space is the orthogonal projection onto the orthogonal
+complement of the range of the differential. Both sides are the same map:
+{lean}`orthogonalNormalSpace I J f x` is this orthogonal complement by definition
+({name}`TauCeti.orthogonalNormalSpace_def`), and {name}`Submodule.HasOrthogonalProjection` is a
+{lean}`Prop`. -/
 theorem starProjection_orthogonalNormalSpace :
     (orthogonalNormalSpace I J f x).starProjection =
       (LinearMap.range (mfderiv I J f x).toLinearMap)ᗮ.starProjection :=
@@ -269,12 +281,12 @@ section QuotientComparison
 variable (f : M → N) (x : M)
   [(LinearMap.range (mfderiv I J f x).toLinearMap).HasOrthogonalProjection]
 
-/-- The normal space `(range df_x)ᗮ` of a map at `x` is isometric to the quotient
-`T_{f x} N ⧸ range df_x` by `w ↦ [w]`, whenever the range of the differential admits an orthogonal
-projection, for instance for a finite-dimensional source. It is the inverse of Mathlib's isometry
-`Submodule.quotientEquivOrthogonal` between a quotient and the orthogonal complement of the
-subspace. The inverse is the orthogonal projection onto the normal space
-(`TauCeti.orthogonalNormalSpaceEquivQuotient_symm_mk`). -/
+/-- The normal space $`(\operatorname{range} df_x)^{\perp}` of a map at {lean}`x` is isometric to
+the quotient $`T_{f(x)} N / \operatorname{range} df_x` by $`w \mapsto [w]`, whenever the range of
+the differential admits an orthogonal projection, for instance for a finite-dimensional source. It
+is the inverse of Mathlib's isometry {name}`Submodule.quotientEquivOrthogonal` between a quotient
+and the orthogonal complement of the subspace. The inverse is the orthogonal projection onto the
+normal space ({forward}`TauCeti.orthogonalNormalSpaceEquivQuotient_symm_mk`). -/
 def orthogonalNormalSpaceEquivQuotient :
     orthogonalNormalSpace I J f x ≃ₗᵢ[ℝ]
       TangentSpace J (f x) ⧸ LinearMap.range (mfderiv I J f x).toLinearMap :=
@@ -306,10 +318,10 @@ section FiniteDimensionalSource
 
 variable [FiniteDimensional ℝ E]
 
-/-- The orthogonal projection onto the normal space subtracts the tangential component of an
-ambient vector `v`, which is `df ((df* df)⁻¹ (df* v))` for the pullback metric `df* df` on `T_x M`.
-For a finite-dimensional source, only injectivity of the differential at `x` is assumed; neither
-`f` nor the ambient metric need be regular. -/
+/-- The orthogonal projection onto the normal space subtracts the tangential component of an ambient
+vector {lean}`v`, which is $`df ((df^* df)^{-1} (df^* v))` for the pullback metric $`df^* df` on
+$`T_x M`. For a finite-dimensional source, only injectivity of the differential at {lean}`x` is
+assumed; neither {lean}`f` nor the ambient metric need be regular. -/
 theorem starProjection_orthogonalNormalSpace_eq_sub_mfderiv_inverse {f : M → N} {x : M}
     (hinj : Function.Injective (mfderiv I J f x)) (v : TangentSpace J (f x)) :
     let d := mfderiv I J f x
@@ -334,12 +346,12 @@ theorem starProjection_orthogonalNormalSpace_eq_sub_mfderiv_inverse {f : M → N
 variable {n m : ℕ∞ω} [IsManifold I 1 M] [IsManifold J 1 N]
   [IsContMDiffRiemannianBundle J m V (fun y : N ↦ TangentSpace J y)]
 
-/-- **The normal projection is smooth.** If `f` is `C^n` at `p.proj` with injective
-differential there, `m + 1 ≤ n` and the ambient metric is `C^m`, then orthogonal projection onto
-the normal spaces is a `C^m` self-map of the pulled-back tangent bundle `f *ᵖ TN` at `p`. Both
-the base point and the ambient vector may vary. This is
-`ContMDiffAt.starProjection_orthogonal_range_mfderiv`, since the normal projection is the projection
-onto `(range df)ᗮ`. -/
+/-- *The normal projection is smooth.* If {lean}`f` is $`C^n` at {lean}`p.proj` with injective
+differential there, $`m + 1 \le n` and the ambient metric is $`C^m`, then orthogonal projection onto
+the normal spaces is a $`C^m` self-map of the pulled-back tangent bundle $`f \mathbin{*^{p}} TN` at
+{lean}`p`. Both the base point and the ambient vector may vary. This is
+{name}`ContMDiffAt.starProjection_orthogonal_range_mfderiv`, since the normal projection is the
+projection onto $`(\operatorname{range} df)^{\perp}`. -/
 theorem contMDiffAt_starProjection_orthogonalNormalSpace {f : K}
     {p : TotalSpace V ((f : M → N) *ᵖ (TangentSpace J))} (hf : ContMDiffAt I J n f p.proj)
     (hinj : Function.Injective (mfderiv I J f p.proj)) (hm : m + 1 ≤ n) :
@@ -355,9 +367,10 @@ theorem contMDiffAt_starProjection_orthogonalNormalSpace {f : K}
   exact ((hf.starProjection_orthogonal_range_mfderiv hm hinj).comp p hbase).clm_bundle_apply
     (Pullback.contMDiffAt_lift f hfm (E := fun y : N ↦ TangentSpace J y))
 
-/-- **The normal projection is smooth.** For a `C^n` immersion `f` with `m + 1 ≤ n` and a `C^m`
-ambient metric, orthogonal projection onto the normal spaces is a `C^m` self-map of the
-pulled-back tangent bundle `f *ᵖ TN`. Both the base point and the ambient vector may vary. -/
+/-- *The normal projection is smooth.* For a $`C^n` immersion {lean}`f` with $`m + 1 \le n` and a
+$`C^m` ambient metric, orthogonal projection onto the normal spaces is a $`C^m` self-map of the
+pulled-back tangent bundle $`f \mathbin{*^{p}} TN`. Both the base point and the ambient vector may
+vary. -/
 theorem contMDiff_starProjection_orthogonalNormalSpace {f : K} (hf : ContMDiff I J n f)
     (hinj : ∀ x, Function.Injective (mfderiv I J f x)) (hm : m + 1 ≤ n) :
     ContMDiff (I.prod 𝓘(ℝ, V)) (I.prod 𝓘(ℝ, V)) m
@@ -368,18 +381,18 @@ theorem contMDiff_starProjection_orthogonalNormalSpace {f : K} (hf : ContMDiff I
 
 end FiniteDimensionalSource
 
-/-! ### The normal bundle `ν_f` -/
+/-! ### The normal bundle $`\nu_f` -/
 
 variable [FiniteDimensional ℝ V] {n m : ℕ∞ω} [IsManifold I 1 M] [IsManifold J 1 N]
   [IsContMDiffRiemannianBundle J m V (fun y : N ↦ TangentSpace J y)] [IsManifold J (m + 1) N]
 
-/-- **Local frames of the normal bundle.** For a `C^n` immersion `f` with `m + 1 ≤ n`, a `C^m`
-ambient metric and `dim N = dim M + r`, the normal spaces have `C^m` local frames of size `r` in
-the pulled-back tangent bundle `f *ᵖ TN`: they are the ranges of the normal projection, a `C^m`
-fibrewise map of constant rank `r`, so this is
-`TauCeti.hasLocalContMDiffSubbundleFrames_of_contMDiff_totalSpace_range`. By
-`TauCeti.HasLocalContMDiffSubbundleFrames.contMDiffVectorBundle` they form a `C^m` subbundle
-`ν_f` of `f *ᵖ TN`. -/
+/-- *Local frames of the normal bundle.* For a $`C^n` immersion {lean}`f` with $`m + 1 \le n`, a
+$`C^m` ambient metric and $`\dim N = \dim M + r`, the normal spaces have $`C^m` local frames of size
+{lean}`r` in the pulled-back tangent bundle $`f \mathbin{*^{p}} TN`: they are the ranges of the
+normal projection, a $`C^m` fibrewise map of constant rank {lean}`r`, so this is
+{name}`TauCeti.hasLocalContMDiffSubbundleFrames_of_contMDiff_totalSpace_range`. By
+{name}`TauCeti.HasLocalContMDiffSubbundleFrames.contMDiffVectorBundle` they form a $`C^m` subbundle
+$`\nu_f` of $`f \mathbin{*^{p}} TN`. -/
 theorem hasLocalContMDiffSubbundleFrames_orthogonalNormalSpace {r : ℕ} {f : K}
     (hf : ContMDiff I J n f) (hinj : ∀ x, Function.Injective (mfderiv I J f x))
     (hm : m + 1 ≤ n) (hr : finrank ℝ V = finrank ℝ E + r) :
@@ -406,20 +419,21 @@ theorem hasLocalContMDiffSubbundleFrames_orthogonalNormalSpace {r : ℕ} {f : K}
     hP hrange hfin
 
 variable (I J) in
-/-- The total space of the normal spaces of `f : M → N` carries the subspace topology
-(`TauCeti.subbundleTopology`) of the pulled-back tangent bundle `f *ᵖ TN`. The model-fibre
-parameter `P` of `Bundle.TotalSpace` plays no role. -/
+/-- The total space of the normal spaces of $`f : M \to N` carries the subspace topology
+({name}`TauCeti.subbundleTopology`) of the pulled-back tangent bundle $`f \mathbin{*^{p}} TN`. The
+model-fibre parameter {lean}`P` of {name}`Bundle.TotalSpace` plays no role. -/
 instance instTopologicalSpaceTotalSpaceOrthogonalNormalSpace (P : Type*) (f : M → N) :
     TopologicalSpace (TotalSpace P fun x ↦ orthogonalNormalSpace I J f x) :=
   subbundleTopology V (E := f *ᵖ (TangentSpace J)) (orthogonalNormalSpace I J f)
 
-/-- **The normal bundle `ν_f` of an immersion.** For a `C^n` immersion `f` with `m + 1 ≤ n`, a
-`C^m` ambient metric and `dim N = dim M + r`, the normal spaces `orthogonalNormalSpace I J f`
-form a fibre bundle over `M` with model fibre `Fin r → ℝ`, carrying the subspace topology from
-`f *ᵖ TN` (`TauCeti.HasLocalContMDiffSubbundleFrames.fiberBundle`). Install this definition
-locally with `letI`. Its trivializations are those of the `C^m` local frames of the normal
-spaces, so the structure depends on `m`; it does not depend on `n` or on the proofs `hf`, `hinj`,
-`hm` and `hr` (`TauCeti.orthogonalNormalFiberBundle_congr`). -/
+/-- *The normal bundle $`\nu_f` of an immersion.* For a $`C^n` immersion {lean}`f` with
+$`m + 1 \le n`, a $`C^m` ambient metric and $`\dim N = \dim M + r`, the normal spaces
+{lean}`orthogonalNormalSpace I J f` form a fibre bundle over {lean}`M` with model fibre
+{lean}`Fin r → ℝ`, carrying the subspace topology from $`f \mathbin{*^{p}} TN`
+({name}`TauCeti.HasLocalContMDiffSubbundleFrames.fiberBundle`). Install this definition locally with
+{tactic}`letI`. Its trivializations are those of the $`C^m` local frames of the normal spaces, so
+the structure depends on {lean}`m`; it does not depend on {lean}`n` or on the proofs {lean}`hf`,
+{lean}`hinj`, {lean}`hm` and {lean}`hr` ({forward}`TauCeti.orthogonalNormalFiberBundle_congr`). -/
 @[instance_reducible]
 def orthogonalNormalFiberBundle {r : ℕ} {f : K} (hf : ContMDiff I J n f)
     (hinj : ∀ x, Function.Injective (mfderiv I J f x))
@@ -427,9 +441,9 @@ def orthogonalNormalFiberBundle {r : ℕ} {f : K} (hf : ContMDiff I J n f)
     FiberBundle (Fin r → ℝ) fun x ↦ orthogonalNormalSpace I J f x :=
   (hasLocalContMDiffSubbundleFrames_orthogonalNormalSpace hf hinj hm hr).fiberBundle
 
-/-- The fibre bundle structure of `ν_f` is the one given by its `C^m` local frames
-(`TauCeti.HasLocalContMDiffSubbundleFrames.fiberBundle`); its trivializations are described by
-`TauCeti.HasLocalContMDiffSubbundleFrames.mem_trivializationAtlas_fiberBundle_iff`. -/
+/-- The fibre bundle structure of $`\nu_f` is the one given by its $`C^m` local frames
+({name}`TauCeti.HasLocalContMDiffSubbundleFrames.fiberBundle`); its trivializations are described by
+{name}`TauCeti.HasLocalContMDiffSubbundleFrames.mem_trivializationAtlas_fiberBundle_iff`. -/
 theorem orthogonalNormalFiberBundle_def {r : ℕ} {f : K} (hf : ContMDiff I J n f)
     (hinj : ∀ x, Function.Injective (mfderiv I J f x))
     (hm : m + 1 ≤ n) (hr : finrank ℝ V = finrank ℝ E + r) :
@@ -437,16 +451,18 @@ theorem orthogonalNormalFiberBundle_def {r : ℕ} {f : K} (hf : ContMDiff I J n 
       (hasLocalContMDiffSubbundleFrames_orthogonalNormalSpace hf hinj hm hr).fiberBundle :=
   (rfl)
 
-/-- The fibre bundle structure of `ν_f` depends only on the regularity `m` of its local frames:
-two `C^n` and `C^n'` immersion hypotheses with the same `m` give the same structure. -/
+/-- The fibre bundle structure of $`\nu_f` depends only on the regularity {lean}`m` of its local
+frames: two $`C^n` and $`C^{n'}` immersion hypotheses with the same {lean}`m` give the same
+structure.
+-/
 theorem orthogonalNormalFiberBundle_congr {r : ℕ} {n' : ℕ∞ω} {f : K} (hf : ContMDiff I J n f)
     (hf' : ContMDiff I J n' f) (hinj : ∀ x, Function.Injective (mfderiv I J f x))
     (hm : m + 1 ≤ n) (hm' : m + 1 ≤ n') (hr : finrank ℝ V = finrank ℝ E + r) :
     orthogonalNormalFiberBundle hf hinj hm hr = orthogonalNormalFiberBundle hf' hinj hm' hr :=
   (rfl)
 
-/-- **The normal bundle `ν_f` is a topological vector bundle**, with the fibre bundle structure
-`TauCeti.orthogonalNormalFiberBundle` installed by `letI`. -/
+/-- *The normal bundle $`\nu_f` is a topological vector bundle*, with the fibre bundle structure
+{name}`TauCeti.orthogonalNormalFiberBundle` installed by {tactic}`letI`. -/
 theorem orthogonalNormalVectorBundle {r : ℕ} {f : K} (hf : ContMDiff I J n f)
     (hinj : ∀ x, Function.Injective (mfderiv I J f x))
     (hm : m + 1 ≤ n) (hr : finrank ℝ V = finrank ℝ E + r) :
@@ -454,9 +470,10 @@ theorem orthogonalNormalVectorBundle {r : ℕ} {f : K} (hf : ContMDiff I J n f)
     VectorBundle ℝ (Fin r → ℝ) fun x ↦ orthogonalNormalSpace I J f x :=
   (hasLocalContMDiffSubbundleFrames_orthogonalNormalSpace hf hinj hm hr).vectorBundle
 
-/-- **The normal bundle `ν_f` is a `C^m` vector bundle**, a `C^m` subbundle of `f *ᵖ TN` of rank
-`r = dim N - dim M`, with the structures `TauCeti.orthogonalNormalFiberBundle` and
-`TauCeti.orthogonalNormalVectorBundle` installed by `letI`. -/
+/-- *The normal bundle $`\nu_f` is a $`C^m` vector bundle*, a $`C^m` subbundle of
+$`f \mathbin{*^{p}} TN` of rank $`r = \dim N - \dim M`, with the structures
+{name}`TauCeti.orthogonalNormalFiberBundle` and {name}`TauCeti.orthogonalNormalVectorBundle`
+installed by {tactic}`letI`. -/
 theorem orthogonalNormalContMDiffVectorBundle {r : ℕ} {f : K} (hf : ContMDiff I J n f)
     (hinj : ∀ x, Function.Injective (mfderiv I J f x))
     (hm : m + 1 ≤ n) (hr : finrank ℝ V = finrank ℝ E + r) :
@@ -468,7 +485,8 @@ theorem orthogonalNormalContMDiffVectorBundle {r : ℕ} {f : K} (hf : ContMDiff 
     (hf.of_le (le_self_add.trans hm))
   exact (hasLocalContMDiffSubbundleFrames_orthogonalNormalSpace hf hinj hm hr).contMDiffVectorBundle
 
-/-- The canonical inclusion `ν_f → f *ᵖ TN` of the normal bundle of an immersion is `C^m`. -/
+/-- The canonical inclusion $`\nu_f \to f \mathbin{*^{p}} TN` of the normal bundle of an immersion
+is $`C^m`. -/
 theorem contMDiff_orthogonalNormalSpace_inclusion {r : ℕ} {f : K} (hf : ContMDiff I J n f)
     (hinj : ∀ x, Function.Injective (mfderiv I J f x))
     (hm : m + 1 ≤ n) (hr : finrank ℝ V = finrank ℝ E + r) :
@@ -484,7 +502,9 @@ theorem contMDiff_orthogonalNormalSpace_inclusion {r : ℕ} {f : K} (hf : ContMD
   exact (hasLocalContMDiffSubbundleFrames_orthogonalNormalSpace hf hinj hm hr
     ).contMDiff_totalSpace_inclusion
 
-/-- The map `ν_f → TN` sending a normal vector at `x` to the same vector at `f x` is `C^m`. -/
+/-- The map $`\nu_f \to TN` sending a normal vector at {lean}`x` to the same vector at $`f(x)` is
+$`C^m`.
+-/
 theorem contMDiff_orthogonalNormalSpace_inclusion_tangentBundle {r : ℕ} {f : K}
     (hf : ContMDiff I J n f) (hinj : ∀ x, Function.Injective (mfderiv I J f x))
     (hm : m + 1 ≤ n) (hr : finrank ℝ V = finrank ℝ E + r) :
@@ -504,8 +524,9 @@ section UniversalProperty
 variable {EX HX X : Type*} [NormedAddCommGroup EX] [NormedSpace ℝ EX] [TopologicalSpace HX]
   {IX : ModelWithCorners ℝ EX HX} [TopologicalSpace X] [ChartedSpace HX X] {k : ℕ∞ω}
 
-/-- **Maps into the normal bundle.** For `k ≤ m`, a map into `f *ᵖ TN` whose values are normal
-vectors and which is `C^k` within `s` at `z₀` is `C^k` within `s` at `z₀` as a map into `ν_f`. -/
+/-- *Maps into the normal bundle.* For $`k \le m`, a map into $`f \mathbin{*^{p}} TN` whose values
+are normal vectors and which is $`C^k` within {lean}`s` at {lean}`z₀` is $`C^k` within {lean}`s` at
+{lean}`z₀` as a map into $`\nu_f`. -/
 theorem contMDiffWithinAt_orthogonalNormalSpace_mk {r : ℕ} {f : K} (hf : ContMDiff I J n f)
     (hinj : ∀ x, Function.Injective (mfderiv I J f x))
     (hm : m + 1 ≤ n) (hr : finrank ℝ V = finrank ℝ E + r) (hk : k ≤ m) {b : X → M}
@@ -524,8 +545,9 @@ theorem contMDiffWithinAt_orthogonalNormalSpace_mk {r : ℕ} {f : K} (hf : ContM
   exact (hasLocalContMDiffSubbundleFrames_orthogonalNormalSpace hf hinj hm hr
     ).contMDiffWithinAt_totalSpace_mk hk hw hmem
 
-/-- **Maps into the normal bundle.** For `k ≤ m`, a map into `f *ᵖ TN` whose values are normal
-vectors and which is `C^k` at `z₀` is `C^k` at `z₀` as a map into `ν_f`. -/
+/-- *Maps into the normal bundle.* For $`k \le m`, a map into $`f \mathbin{*^{p}} TN` whose values
+are normal vectors and which is $`C^k` at {lean}`z₀` is $`C^k` at {lean}`z₀` as a map into $`\nu_f`.
+-/
 theorem contMDiffAt_orthogonalNormalSpace_mk {r : ℕ} {f : K} (hf : ContMDiff I J n f)
     (hinj : ∀ x, Function.Injective (mfderiv I J f x))
     (hm : m + 1 ≤ n) (hr : finrank ℝ V = finrank ℝ E + r) (hk : k ≤ m) {b : X → M}
@@ -540,8 +562,9 @@ theorem contMDiffAt_orthogonalNormalSpace_mk {r : ℕ} {f : K} (hf : ContMDiff I
         TotalSpace (Fin r → ℝ) fun x ↦ orthogonalNormalSpace I J f x)) z₀ :=
   contMDiffWithinAt_orthogonalNormalSpace_mk hf hinj hm hr hk hw hmem
 
-/-- **Universal property of `ν_f` in `f *ᵖ TN`.** For `k ≤ m`, a map with normal values is `C^k`
-within `s` at `z₀` into `ν_f` exactly when it is `C^k` within `s` at `z₀` into `f *ᵖ TN`. -/
+/-- *Universal property of $`\nu_f` in $`f \mathbin{*^{p}} TN`.* For $`k \le m`, a map with normal
+values is $`C^k` within {lean}`s` at {lean}`z₀` into $`\nu_f` exactly when it is $`C^k` within
+{lean}`s` at {lean}`z₀` into $`f \mathbin{*^{p}} TN`. -/
 theorem contMDiffWithinAt_orthogonalNormalSpace_mk_iff {r : ℕ} {f : K} (hf : ContMDiff I J n f)
     (hinj : ∀ x, Function.Injective (mfderiv I J f x))
     (hm : m + 1 ≤ n) (hr : finrank ℝ V = finrank ℝ E + r) (hk : k ≤ m) {b : X → M}
@@ -560,8 +583,9 @@ theorem contMDiffWithinAt_orthogonalNormalSpace_mk_iff {r : ℕ} {f : K} (hf : C
       ).comp_contMDiffWithinAt z₀ h,
     fun h ↦ contMDiffWithinAt_orthogonalNormalSpace_mk hf hinj hm hr hk h hmem⟩
 
-/-- **Universal property of `ν_f` in `f *ᵖ TN`.** For `k ≤ m`, a map with normal values is `C^k`
-at `z₀` into `ν_f` exactly when it is `C^k` at `z₀` into `f *ᵖ TN`. -/
+/-- *Universal property of $`\nu_f` in $`f \mathbin{*^{p}} TN`.* For $`k \le m`, a map with normal
+values is $`C^k` at {lean}`z₀` into $`\nu_f` exactly when it is $`C^k` at {lean}`z₀` into
+$`f \mathbin{*^{p}} TN`. -/
 theorem contMDiffAt_orthogonalNormalSpace_mk_iff {r : ℕ} {f : K} (hf : ContMDiff I J n f)
     (hinj : ∀ x, Function.Injective (mfderiv I J f x))
     (hm : m + 1 ≤ n) (hr : finrank ℝ V = finrank ℝ E + r) (hk : k ≤ m) {b : X → M}
@@ -576,8 +600,9 @@ theorem contMDiffAt_orthogonalNormalSpace_mk_iff {r : ℕ} {f : K} (hf : ContMDi
         (fun z ↦ (⟨b z, w z⟩ : TotalSpace V ((f : M → N) *ᵖ (TangentSpace J)))) z₀ :=
   contMDiffWithinAt_orthogonalNormalSpace_mk_iff hf hinj hm hr hk hmem
 
-/-- **Universal property of `ν_f` in `f *ᵖ TN`.** For `k ≤ m`, a map with normal values is `C^k`
-on `s` into `ν_f` exactly when it is `C^k` on `s` into `f *ᵖ TN`. -/
+/-- *Universal property of $`\nu_f` in $`f \mathbin{*^{p}} TN`.* For $`k \le m`, a map with normal
+values is $`C^k` on {lean}`s` into $`\nu_f` exactly when it is $`C^k` on {lean}`s` into
+$`f \mathbin{*^{p}} TN`. -/
 theorem contMDiffOn_orthogonalNormalSpace_mk_iff {r : ℕ} {f : K} (hf : ContMDiff I J n f)
     (hinj : ∀ x, Function.Injective (mfderiv I J f x))
     (hm : m + 1 ≤ n) (hr : finrank ℝ V = finrank ℝ E + r) (hk : k ≤ m) {b : X → M}
@@ -592,8 +617,8 @@ theorem contMDiffOn_orthogonalNormalSpace_mk_iff {r : ℕ} {f : K} (hf : ContMDi
         (fun z ↦ (⟨b z, w z⟩ : TotalSpace V ((f : M → N) *ᵖ (TangentSpace J)))) s :=
   forall₂_congr fun _ _ ↦ contMDiffWithinAt_orthogonalNormalSpace_mk_iff hf hinj hm hr hk hmem
 
-/-- **Universal property of `ν_f` in `f *ᵖ TN`.** For `k ≤ m`, a map with normal values is `C^k`
-into `ν_f` exactly when it is `C^k` into `f *ᵖ TN`. -/
+/-- *Universal property of $`\nu_f` in $`f \mathbin{*^{p}} TN`.* For $`k \le m`, a map with normal
+values is $`C^k` into $`\nu_f` exactly when it is $`C^k` into $`f \mathbin{*^{p}} TN`. -/
 theorem contMDiff_orthogonalNormalSpace_mk_iff {r : ℕ} {f : K} (hf : ContMDiff I J n f)
     (hinj : ∀ x, Function.Injective (mfderiv I J f x))
     (hm : m + 1 ≤ n) (hr : finrank ℝ V = finrank ℝ E + r) (hk : k ≤ m) {b : X → M}
@@ -608,9 +633,10 @@ theorem contMDiff_orthogonalNormalSpace_mk_iff {r : ℕ} {f : K} (hf : ContMDiff
         (fun z ↦ (⟨b z, w z⟩ : TotalSpace V ((f : M → N) *ᵖ (TangentSpace J)))) :=
   forall_congr' fun _ ↦ contMDiffAt_orthogonalNormalSpace_mk_iff hf hinj hm hr hk hmem
 
-/-- **Universal property of `ν_f` in `TN`.** For `k ≤ m`, a map with normal values is `C^k` within
-`s` at `z₀` into `ν_f` exactly when its base point is `C^k` within `s` at `z₀` and the
-corresponding map into the ambient tangent bundle `TN` is `C^k` within `s` at `z₀`. -/
+/-- *Universal property of $`\nu_f` in $`TN`.* For $`k \le m`, a map with normal values is $`C^k`
+within {lean}`s` at {lean}`z₀` into $`\nu_f` exactly when its base point is $`C^k` within {lean}`s`
+at {lean}`z₀` and the corresponding map into the ambient tangent bundle $`TN` is $`C^k` within
+{lean}`s` at {lean}`z₀`. -/
 theorem contMDiffWithinAt_orthogonalNormalSpace_mk_iff_tangentBundle {r : ℕ} {f : K}
     (hf : ContMDiff I J n f) (hinj : ∀ x, Function.Injective (mfderiv I J f x))
     (hm : m + 1 ≤ n) (hr : finrank ℝ V = finrank ℝ E + r) (hk : k ≤ m) {b : X → M}
@@ -627,9 +653,9 @@ theorem contMDiffWithinAt_orthogonalNormalSpace_mk_iff_tangentBundle {r : ℕ} {
   (contMDiffWithinAt_orthogonalNormalSpace_mk_iff hf hinj hm hr hk hmem).trans
     (Pullback.contMDiffWithinAt_iff f ((hf (b z₀)).of_le ((hk.trans le_self_add).trans hm)))
 
-/-- **Universal property of `ν_f` in `TN`.** For `k ≤ m`, a map with normal values is `C^k` at
-`z₀` into `ν_f` exactly when its base point is `C^k` at `z₀` and the corresponding map into the
-ambient tangent bundle `TN` is `C^k` at `z₀`. -/
+/-- *Universal property of $`\nu_f` in $`TN`.* For $`k \le m`, a map with normal values is $`C^k` at
+{lean}`z₀` into $`\nu_f` exactly when its base point is $`C^k` at {lean}`z₀` and the corresponding
+map into the ambient tangent bundle $`TN` is $`C^k` at {lean}`z₀`. -/
 theorem contMDiffAt_orthogonalNormalSpace_mk_iff_tangentBundle {r : ℕ} {f : K}
     (hf : ContMDiff I J n f) (hinj : ∀ x, Function.Injective (mfderiv I J f x))
     (hm : m + 1 ≤ n) (hr : finrank ℝ V = finrank ℝ E + r) (hk : k ≤ m) {b : X → M}
@@ -645,9 +671,9 @@ theorem contMDiffAt_orthogonalNormalSpace_mk_iff_tangentBundle {r : ℕ} {f : K}
           (fun z ↦ (⟨f (b z), w z⟩ : TangentBundle J N)) z₀ :=
   contMDiffWithinAt_orthogonalNormalSpace_mk_iff_tangentBundle hf hinj hm hr hk hmem
 
-/-- **Universal property of `ν_f` in `TN`.** For `k ≤ m`, a map with normal values is `C^k` on `s`
-into `ν_f` exactly when its base point is `C^k` on `s` and the corresponding map into the ambient
-tangent bundle `TN` is `C^k` on `s`. -/
+/-- *Universal property of $`\nu_f` in $`TN`.* For $`k \le m`, a map with normal values is $`C^k` on
+{lean}`s` into $`\nu_f` exactly when its base point is $`C^k` on {lean}`s` and the corresponding map
+into the ambient tangent bundle $`TN` is $`C^k` on {lean}`s`. -/
 theorem contMDiffOn_orthogonalNormalSpace_mk_iff_tangentBundle {r : ℕ} {f : K}
     (hf : ContMDiff I J n f) (hinj : ∀ x, Function.Injective (mfderiv I J f x))
     (hm : m + 1 ≤ n) (hr : finrank ℝ V = finrank ℝ E + r) (hk : k ≤ m) {b : X → M}
@@ -664,9 +690,9 @@ theorem contMDiffOn_orthogonalNormalSpace_mk_iff_tangentBundle {r : ℕ} {f : K}
     contMDiffWithinAt_orthogonalNormalSpace_mk_iff_tangentBundle hf hinj hm hr hk hmem).trans
     forall₂_and
 
-/-- **Universal property of `ν_f` in `TN`.** For `k ≤ m`, a map with normal values is `C^k` into
-`ν_f` exactly when its base point is `C^k` and the corresponding map into the ambient tangent
-bundle `TN` is `C^k`. -/
+/-- *Universal property of $`\nu_f` in $`TN`.* For $`k \le m`, a map with normal values is $`C^k`
+into $`\nu_f` exactly when its base point is $`C^k` and the corresponding map into the ambient
+tangent bundle $`TN` is $`C^k`. -/
 theorem contMDiff_orthogonalNormalSpace_mk_iff_tangentBundle {r : ℕ} {f : K}
     (hf : ContMDiff I J n f) (hinj : ∀ x, Function.Injective (mfderiv I J f x))
     (hm : m + 1 ≤ n) (hr : finrank ℝ V = finrank ℝ E + r) (hk : k ≤ m) {b : X → M}
@@ -685,8 +711,8 @@ theorem contMDiff_orthogonalNormalSpace_mk_iff_tangentBundle {r : ℕ} {f : K}
 
 end UniversalProperty
 
-/-- **The normal projection into `ν_f` is smooth.** Orthogonal projection of the pulled-back
-tangent bundle `f *ᵖ TN` onto the normal bundle `ν_f` is `C^m`. -/
+/-- *The normal projection into $`\nu_f` is smooth.* Orthogonal projection of the pulled-back
+tangent bundle $`f \mathbin{*^{p}} TN` onto the normal bundle $`\nu_f` is $`C^m`. -/
 theorem contMDiff_orthogonalProjectionOnto_orthogonalNormalSpace {r : ℕ} {f : K}
     (hf : ContMDiff I J n f) (hinj : ∀ x, Function.Injective (mfderiv I J f x))
     (hm : m + 1 ≤ n) (hr : finrank ℝ V = finrank ℝ E + r) :
@@ -705,8 +731,9 @@ theorem contMDiff_orthogonalProjectionOnto_orthogonalNormalSpace {r : ℕ} {f : 
     fun q ↦ ((orthogonalNormalSpace I J f q.proj).orthogonalProjectionOnto q.snd).property
 
 omit [FiniteDimensional ℝ V] [IsManifold I 1 M] in
-/-- The fibre norm of the normal spaces of a map `f`, the norm of the ambient metric, is
-continuous on their total space with the subspace topology of `f *ᵖ TN`, for any model fibre. -/
+/-- The fibre norm of the normal spaces of a map {lean}`f`, the norm of the ambient metric, is
+continuous on their total space with the subspace topology of $`f \mathbin{*^{p}} TN`, for any model
+fibre. -/
 theorem continuous_norm_orthogonalNormalSpace
     [IsContinuousRiemannianBundle V (fun y : N ↦ TangentSpace J y)] (P : Type*) (f : M → N) :
     Continuous fun v : TotalSpace P (fun x ↦ orthogonalNormalSpace I J f x) ↦ ‖v.snd‖ :=

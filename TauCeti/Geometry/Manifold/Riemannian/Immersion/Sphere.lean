@@ -9,6 +9,8 @@ public import TauCeti.Geometry.Manifold.Immersion.Sphere
 public import TauCeti.Geometry.Manifold.Riemannian.Isometry.Basic
 public import TauCeti.Geometry.Manifold.Riemannian.Sphere.Basic
 
+set_option doc.verso true
+
 /-!
 # Round rigidity from a unit position differential
 
@@ -20,7 +22,7 @@ circle more than once.
 
 ## References
 
-* J. M. Lee, *Introduction to Riemannian Manifolds*, second edition, Chapter 8.
+* J. M. Lee, _Introduction to Riemannian Manifolds_, second edition, Chapter 8.
 * [Poincaré formalization](https://github.com/frenzymath/PoincareConjecture).
 * [Lean evaluation submissions](https://github.com/frenzymath/lean-eval-submissions).
 -/

@@ -10,25 +10,28 @@ public import TauCeti.Geometry.Manifold.Riemannian.SL2Tilde.Curvature
 import TauCeti.Analysis.Calculus.FDeriv.ConstantDirection
 import Mathlib.Topology.Connected.TotallyDisconnected
 
+set_option doc.verso true
+
 /-!
-# Vertical fibres under isometries of `SL₂ℝ~`
+# Vertical fibres under isometries of $`\widetilde{\mathrm{SL}_2\mathbb{R}}`
 
 Every Riemannian isometry carries a vertical fibre onto a vertical fibre. On all fibres
 it acts with the same sign: translation in the fibre parameter is either preserved
 or reversed everywhere. Thus its two base coordinates are independent of the fibre
-parameter, and its fibre coordinate is affine in that parameter with slope `±1`.
+parameter, and its fibre coordinate is affine in that parameter with slope $`\pm1`.
 
-The intrinsic vertical direction is supplied by `SL2Tilde.mfderiv_vertical_iff`.
-The Sasaki metric fixes the length of its image; connectedness makes the sign global.
-Integrating this differential constraint gives the fibre formula. This is the global
-fibre-preservation step in identifying the maximal isometry group of this geometry.
-The coordinate argument follows the sign-constancy and integration argument in
-`TauCeti.Geometry.Manifold.Riemannian.Sol.Height`.
+The intrinsic vertical direction is supplied by
+{name (full := TauCeti.SL2Tilde.mfderiv_vertical_iff)}`SL2Tilde.mfderiv_vertical_iff`. The Sasaki
+metric fixes the length of its image; connectedness makes the sign global. Integrating this
+differential constraint gives the fibre formula. This is the global fibre-preservation step in
+identifying the maximal isometry group of this geometry. The coordinate argument follows the
+sign-constancy and integration argument in
+{module -checked}`TauCeti.Geometry.Manifold.Riemannian.Sol.Height`.
 
 ## References
 
-* P. Scott, *The geometries of 3-manifolds*, Bull. London Math. Soc. 15 (1983),
-  401–487, Section 4 (the geometry `SL₂ℝ~` and its isometry group).
+* P. Scott, _The geometries of 3-manifolds_, Bull. London Math. Soc. 15 (1983),
+  401–487, Section 4 (the geometry $`\widetilde{\mathrm{SL}_2\mathbb{R}}` and its isometry group).
 -/
 
 public noncomputable section
@@ -77,7 +80,7 @@ private theorem vertical_derivative_sign_constant (Φ : Isom J SL2Tilde) (p : P)
     (mem_range_self p) (mem_range_self 0)
 
 /-- The differential of an isometry multiplies every vertical vector by a single
-sign `ε = ±1` independent of the point and the vector. -/
+sign $`\varepsilon = \pm1` independent of the point and the vector. -/
 theorem exists_mfderiv_vertical_eq (Φ : Isom J SL2Tilde) :
     ∃ ε : ℝ, (ε = 1 ∨ ε = -1) ∧ ∀ (p : SL2Tilde) (r : ℝ),
       tangentSpaceCastModel J (Φ p) (mfderiv J J Φ p (constantField (0, 0, r) p)) =

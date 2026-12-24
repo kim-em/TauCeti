@@ -8,6 +8,8 @@ module
 public import TauCeti.Geometry.Manifold.Riemannian.MetricBridge
 import TauCeti.Geometry.Manifold.MFDeriv.Chart.Basic
 
+set_option doc.verso true
+
 /-!
 # Derivative bound for Lipschitz maps into Riemannian manifolds
 

@@ -11,41 +11,46 @@ public import TauCeti.Geometry.Manifold.Riemannian.Boundary.Weingarten.Basic
 public import TauCeti.Geometry.Manifold.Riemannian.RegularDomain.Boundary
 import TauCeti.Geometry.Manifold.Riemannian.Gradient.NormedSpace
 import TauCeti.Geometry.Manifold.Riemannian.Hessian.NormSq
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Closed exteriors of balls with centre `c` and radius `R` as regular domains
+# Closed exteriors of balls with centre $`c` and radius $`R` as regular domains
 
-Let `E` be a real inner product space of dimension `n + 1` with its flat metric, `c ∈ E` and
-`R > 0`. The closed exterior `D = {x | ‖x - c‖ ≥ R}` of the open ball about `c` is the regular
-sublevel `{-‖x - c‖² ≤ -R²}` of `f = -‖· - c‖²` at its regular value `-R²`
-(`TauCeti.isRegularValue_neg_norm_sub_sq`), with its half-space atlas
-`TauCeti.closedExteriorSublevelChartedSpace` and the metric
-`TauCeti.closedExteriorSublevelRiemannianBundle` pulled back along the inclusion `j : D → E`. In
-the flat metric `f` has gradient `-2 (x - c)`
-(`TauCeti.Manifold.fromTangentSpace_mgradient_neg_norm_sub_sq_model_space`) and Hessian `-2 g`
-(`TauCeti.Manifold.hessian_neg_norm_sub_sq_model_space`). The boundary of `D` is the
-sphere `{‖x - c‖ = R}` (`TauCeti.boundary_closedExteriorSublevel`), and at a boundary point `x`
-this gives:
+Let $`E` be a real inner product space of dimension $`n + 1` with its flat metric, $`c \in E` and
+$`R > 0`. The closed exterior $`D = \{x \mid \|x - c\| \ge R\}` of the open ball about $`c` is the
+regular sublevel $`\{-\|x - c\|^2 \le -R^2\}` of $`f = -\|\cdot - c\|^2` at its regular value
+$`-R^2` ({name}`TauCeti.isRegularValue_neg_norm_sub_sq`), with its half-space atlas
+{forward}`TauCeti.closedExteriorSublevelChartedSpace` and the metric
+{forward}`TauCeti.closedExteriorSublevelRiemannianBundle` pulled back along the inclusion
+$`j : D \to E`. In the flat metric $`f` has gradient $`-2 (x - c)`
+({name}`TauCeti.Manifold.fromTangentSpace_mgradient_neg_norm_sub_sq_model_space`) and Hessian
+$`-2 g` ({name}`TauCeti.Manifold.hessian_neg_norm_sub_sq_model_space`). The boundary of $`D` is the
+sphere $`\{\|x - c\| = R\}` ({forward}`TauCeti.boundary_closedExteriorSublevel`), and at a boundary
+point $`x` this gives:
 
-* `dj(ν_in) = (x - c) / R`: the inward normal of the exterior points away from `c`
-  (`TauCeti.mfderiv_inwardUnitNormal_closedExteriorSublevel`);
-* `II = -h / R` for the induced metric `h` of the boundary sphere
-  (`TauCeti.boundarySecondFundamentalForm_closedExteriorSublevel`);
-* `S = -R⁻¹ id` (`TauCeti.boundaryWeingarten_closedExteriorSublevel`), every principal curvature
-  is `-1 / R` (`TauCeti.boundaryPrincipalCurvatures_closedExteriorSublevel`) and, for `n ≥ 1`, so
-  is the mean curvature (`TauCeti.boundaryMeanCurvature_closedExteriorSublevel`);
+* $`dj(\nu_{in}) = (x - c) / R`: the inward normal of the exterior points away from $`c`
+  ({forward}`TauCeti.mfderiv_inwardUnitNormal_closedExteriorSublevel`);
+* $`II = -h / R` for the induced metric $`h` of the boundary sphere
+  ({forward}`TauCeti.boundarySecondFundamentalForm_closedExteriorSublevel`);
+* $`S = -R^{-1} id` ({forward}`TauCeti.boundaryWeingarten_closedExteriorSublevel`), every principal
+  curvature is $`-1 / R` ({forward}`TauCeti.boundaryPrincipalCurvatures_closedExteriorSublevel`)
+  and, for $`n \ge 1`, so is the mean curvature
+  ({forward}`TauCeti.boundaryMeanCurvature_closedExteriorSublevel`);
 * the boundary is strictly concave at every point
-  (`TauCeti.isStrictlyConcaveAt_closedExteriorSublevel`, for every `n`).
+  ({forward}`TauCeti.isStrictlyConcaveAt_closedExteriorSublevel`, for every $`n`).
 
-Tangent lines enter the exterior to second order: for `‖q - c‖ = R` and `v ⊥ q - c`, the
-defining function `ρ = ‖x - c‖² - R²` satisfies `ρ(q + t v) = t² ‖v‖²`
-(`TauCeti.norm_add_smul_sub_sq_sub_sq_of_inner_eq_zero`, in
-`TauCeti.Analysis.InnerProductSpace.CompleteSquare`), so `q + t v` lies outside the closed ball
-for `t ≠ 0` and `v ≠ 0`.
+Tangent lines enter the exterior to second order: for $`\|q - c\| = R` and $`v \bot q - c`, the
+defining function $`\rho = \|x - c\|^2 - R^2` satisfies $`\rho(q + t v) = t^2 \|v\|^2`
+({name (scope := "TauCeti.Analysis.InnerProductSpace.CompleteSquare")}`TauCeti.norm_add_smul_sub_sq_sub_sq_of_inner_eq_zero`,
+in {module}`TauCeti.Analysis.InnerProductSpace.CompleteSquare`), so $`q + t v` lies outside the
+closed ball for $`t \ne 0` and $`v \ne 0`.
 
-The sets are written `{x : E | -‖x - c‖ ^ (2 : ℕ) ≤ -R ^ (2 : ℕ)}`: with an unannotated exponent,
-a numeral whose type is still pending inside a binder type blocks the instance search for the
-tangent bundle.
+The sets are written as in
+{lean}`fun {E : Type*} [NormedAddCommGroup E] (c : E) (R : ℝ) => {x : E | -‖x - c‖ ^ (2 : ℕ) ≤ -R ^ (2 : ℕ)}`:
+with an unannotated exponent, a numeral whose type is still pending inside a binder type blocks the
+instance search for the tangent bundle.
 
 ## References
 
@@ -65,15 +70,15 @@ namespace TauCeti
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   {n : ℕ} (c : E) {R : ℝ} (hR : 0 < R) (hn : finrank ℝ E = n + 1)
 
-/-- The half-space atlas of the closed exterior `{‖x - c‖ ≥ R} = {-‖x - c‖² ≤ -R²}`:
-`TauCeti.scalarRegularSublevelChartedSpace` for the negated squared distance to `c` at its
-regular value `-R²`. -/
+/-- The half-space atlas of the closed exterior $`\{\|x - c\| \ge R\} = \{-\|x - c\|^2 \le -R^2\}`:
+{name}`TauCeti.scalarRegularSublevelChartedSpace` for the negated squared distance to {lean}`c` at
+its regular value $`-R^2`. -/
 abbrev closedExteriorSublevelChartedSpace :
     ChartedSpace (EuclideanHalfSpace (n + 1)) {x : E | -‖x - c‖ ^ (2 : ℕ) ≤ -R ^ (2 : ℕ)} :=
   scalarRegularSublevelChartedSpace ((contMDiff_neg_norm_sub_sq c).of_le ENat.LEInfty.out)
     (isRegularValue_neg_norm_sub_sq c (neg_ne_zero.2 (pow_ne_zero 2 hR.ne'))) hn
 
-/-- The closed exterior `{‖x - c‖ ≥ R}` is a smooth manifold with boundary. -/
+/-- The closed exterior $`\{\|x - c\| \ge R\}` is a smooth manifold with boundary. -/
 theorem isManifold_closedExteriorSublevel :
     letI := closedExteriorSublevelChartedSpace c hR hn
     IsManifold (𝓡∂ (n + 1)) ∞ {x : E | -‖x - c‖ ^ (2 : ℕ) ≤ -R ^ (2 : ℕ)} :=
@@ -81,9 +86,9 @@ theorem isManifold_closedExteriorSublevel :
     (isRegularValue_neg_norm_sub_sq c (neg_ne_zero.2 (pow_ne_zero 2 hR.ne'))) hn
     ENat.LEInfty.out (contMDiff_neg_norm_sub_sq c)
 
-/-- The flat metric of `E` pulled back to the closed exterior `{‖x - c‖ ≥ R}` along its
-inclusion: `TauCeti.scalarRegularSublevelMetric` for the negated squared distance to `c` at
-`-R²`. -/
+/-- The flat metric of {lean}`E` pulled back to the closed exterior $`\{\|x - c\| \ge R\}` along its
+inclusion: {name}`TauCeti.scalarRegularSublevelMetric` for the negated squared distance to {lean}`c`
+at $`-R^2`. -/
 abbrev closedExteriorSublevelMetric :
     letI := closedExteriorSublevelChartedSpace c hR hn
     haveI := isManifold_closedExteriorSublevel c hR hn
@@ -92,8 +97,8 @@ abbrev closedExteriorSublevelMetric :
   scalarRegularSublevelMetric (contMDiff_neg_norm_sub_sq c)
     (isRegularValue_neg_norm_sub_sq c (neg_ne_zero.2 (pow_ne_zero 2 hR.ne'))) hn
 
-/-- The Riemannian structure of the closed exterior `{‖x - c‖ ≥ R}` given by
-`TauCeti.closedExteriorSublevelMetric`. -/
+/-- The Riemannian structure of the closed exterior $`\{\|x - c\| \ge R\}` given by
+{name}`TauCeti.closedExteriorSublevelMetric`. -/
 abbrev closedExteriorSublevelRiemannianBundle :
     letI := closedExteriorSublevelChartedSpace c hR hn
     RiemannianBundle
@@ -102,7 +107,7 @@ abbrev closedExteriorSublevelRiemannianBundle :
   haveI := isManifold_closedExteriorSublevel c hR hn
   ⟨(closedExteriorSublevelMetric c hR hn).toRiemannianMetric⟩
 
-/-- The metric `TauCeti.closedExteriorSublevelMetric` of the closed exterior is smooth. -/
+/-- The metric {name}`TauCeti.closedExteriorSublevelMetric` of the closed exterior is smooth. -/
 theorem isContMDiffRiemannianBundle_closedExteriorSublevel :
     letI := closedExteriorSublevelChartedSpace c hR hn
     haveI := isManifold_closedExteriorSublevel c hR hn
@@ -115,9 +120,9 @@ theorem isContMDiffRiemannianBundle_closedExteriorSublevel :
   ⟨(closedExteriorSublevelMetric c hR hn).inner, (closedExteriorSublevelMetric c hR hn).contMDiff,
     fun _ _ _ ↦ rfl⟩
 
-/-- **The boundary of the closed exterior is the sphere of radius `R` about `c`.** For its
-half-space atlas, the manifold boundary of `{‖x - c‖ ≥ R}` consists of its points with
-`‖x - c‖ = R`. -/
+/-- *The boundary of the closed exterior is the sphere of radius {lean}`R` about {lean}`c`.* For its
+half-space atlas, the manifold boundary of $`\{\|x - c\| \ge R\}` consists of its points with
+$`\|x - c\| = R`. -/
 theorem boundary_closedExteriorSublevel :
     letI := closedExteriorSublevelChartedSpace c hR hn
     (𝓡∂ (n + 1)).boundary {x : E | -‖x - c‖ ^ (2 : ℕ) ≤ -R ^ (2 : ℕ)} =
@@ -128,15 +133,15 @@ theorem boundary_closedExteriorSublevel :
   ext x
   exact neg_inj.trans (pow_left_inj₀ (norm_nonneg _) hR.le two_ne_zero)
 
-/-- A boundary point `x` of the closed exterior lies on the sphere: `‖x - c‖ = R`. -/
+/-- A boundary point $`x` of the closed exterior lies on the sphere: $`\|x - c\| = R`. -/
 theorem norm_sub_eq_of_mem_boundary_closedExteriorSublevel
     (q : letI := closedExteriorSublevelChartedSpace c hR hn
       (𝓡∂ (n + 1)).boundary {x : E | -‖x - c‖ ^ (2 : ℕ) ≤ -R ^ (2 : ℕ)}) :
     ‖((q : {x : E | -‖x - c‖ ^ (2 : ℕ) ≤ -R ^ (2 : ℕ)}) : E) - c‖ = R :=
   (Set.ext_iff.1 (boundary_closedExteriorSublevel c hR hn) q).1 q.property
 
-/-- **The inward unit normal of the closed exterior.** The differential of the inclusion `j` maps
-the inward unit normal at a boundary point `x` to `(x - c) / R`, pointing away from `c`. -/
+/-- *The inward unit normal of the closed exterior.* The differential of the inclusion $`j` maps
+the inward unit normal at a boundary point $`x` to $`(x - c) / R`, pointing away from {lean}`c`. -/
 theorem mfderiv_inwardUnitNormal_closedExteriorSublevel
     (q : letI := closedExteriorSublevelChartedSpace c hR hn
       (𝓡∂ (n + 1)).boundary {x : E | -‖x - c‖ ^ (2 : ℕ) ≤ -R ^ (2 : ℕ)}) :
@@ -160,8 +165,8 @@ theorem mfderiv_inwardUnitNormal_closedExteriorSublevel
   congr 1
   field_simp
 
-/-- **`II = -h / R` on the boundary of the closed exterior.** At a boundary point `q` of
-`{‖x - c‖ ≥ R}`, the second fundamental form is `-1 / R` times the induced metric. -/
+/-- *$`II = -h / R` on the boundary of the closed exterior.* At a boundary point {lean}`q` of
+$`\{\|x - c\| \ge R\}`, the second fundamental form is $`-1 / R` times the induced metric. -/
 theorem boundarySecondFundamentalForm_closedExteriorSublevel
     (q : letI := closedExteriorSublevelChartedSpace c hR hn
       (𝓡∂ (n + 1)).boundary {x : E | -‖x - c‖ ^ (2 : ℕ) ≤ -R ^ (2 : ℕ)}) :
@@ -186,7 +191,7 @@ theorem boundarySecondFundamentalForm_closedExteriorSublevel
     TauCeti.Manifold.inner_tangentSpace_vectorSpace, smul_eq_mul]
   field_simp
 
-/-- **The Weingarten map of the closed exterior** is `S = -R⁻¹ id`. -/
+/-- *The Weingarten map of the closed exterior* is $`S = -R^{-1} id`. -/
 theorem boundaryWeingarten_closedExteriorSublevel
     (q : letI := closedExteriorSublevelChartedSpace c hR hn
       (𝓡∂ (n + 1)).boundary {x : E | -‖x - c‖ ^ (2 : ℕ) ≤ -R ^ (2 : ℕ)}) :
@@ -202,7 +207,7 @@ theorem boundaryWeingarten_closedExteriorSublevel
   (boundaryWeingarten_eq_smul_id_iff q _).2
     (boundarySecondFundamentalForm_closedExteriorSublevel c hR hn q)
 
-/-- **Every principal curvature of the closed exterior is `-1 / R`.** -/
+/-- *Every principal curvature of the closed exterior is $`-1 / R`.* -/
 theorem boundaryPrincipalCurvatures_closedExteriorSublevel
     (q : letI := closedExteriorSublevelChartedSpace c hR hn
       (𝓡∂ (n + 1)).boundary {x : E | -‖x - c‖ ^ (2 : ℕ) ≤ -R ^ (2 : ℕ)}) (i : Fin n) :
@@ -218,7 +223,7 @@ theorem boundaryPrincipalCurvatures_closedExteriorSublevel
   boundaryPrincipalCurvatures_eq_of_boundaryWeingarten_eq_smul
     (boundaryWeingarten_closedExteriorSublevel c hR hn q) i
 
-/-- **The mean curvature of the closed exterior is `H = -1 / R`**, for `n ≥ 1`. -/
+/-- *The mean curvature of the closed exterior is $`H = -1 / R`*, for $`n \ge 1`. -/
 theorem boundaryMeanCurvature_closedExteriorSublevel [NeZero n]
     (q : letI := closedExteriorSublevelChartedSpace c hR hn
       (𝓡∂ (n + 1)).boundary {x : E | -‖x - c‖ ^ (2 : ℕ) ≤ -R ^ (2 : ℕ)}) :
@@ -234,8 +239,8 @@ theorem boundaryMeanCurvature_closedExteriorSublevel [NeZero n]
   boundaryMeanCurvature_eq_of_boundaryWeingarten_eq_smul
     (boundaryWeingarten_closedExteriorSublevel c hR hn q)
 
-/-- **The closed exterior `{‖x - c‖ ≥ R}` is strictly concave** at every boundary point:
-`II = -h / R` with `R > 0`. -/
+/-- *The closed exterior $`\{\|x - c\| \ge R\}` is strictly concave* at every boundary point:
+$`II = -h / R` with $`R > 0`. -/
 theorem isStrictlyConcaveAt_closedExteriorSublevel
     (q : letI := closedExteriorSublevelChartedSpace c hR hn
       (𝓡∂ (n + 1)).boundary {x : E | -‖x - c‖ ^ (2 : ℕ) ≤ -R ^ (2 : ℕ)}) :

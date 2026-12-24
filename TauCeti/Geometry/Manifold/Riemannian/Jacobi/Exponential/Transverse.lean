@@ -13,6 +13,8 @@ import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvature.Bian
 public import TauCeti.Analysis.InnerProductSpace.Compression
 import TauCeti.Topology.Algebra.Module.FiniteDimension
 
+set_option doc.verso true
+
 /-!
 # Radial and transverse exponential Jacobi operators
 
@@ -22,7 +24,7 @@ equation, nonsingularity and determinant identity independently of curvature com
 
 ## References
 
-* J. M. Lee, *Introduction to Riemannian Manifolds*, second edition, Chapter 11.
+* J. M. Lee, _Introduction to Riemannian Manifolds_, second edition, Chapter 11.
 * https://github.com/frenzymath/lean-eval-submissions
 * https://github.com/frenzymath/PoincareConjecture
 -/

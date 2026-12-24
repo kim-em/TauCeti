@@ -7,24 +7,30 @@ module
 
 public import TauCeti.Geometry.Manifold.Riemannian.SL2Tilde.Classification
 public import TauCeti.Geometry.Manifold.Riemannian.SL2Tilde.Kernel
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The hyperbolic base action of the Sasaki isometry group
 
-Every isometry of the universal-cover Sasaki model descends to a unique isometry of
-the hyperbolic plane. The descent respects composition, giving `baseIsomHom`. Its
-kernel is exactly the subgroup of vertical translations, canonically isomorphic to
-the additive group of real numbers. Two lifts of the same base isometry differ by a
-unique vertical translation. Conjugation acts on this kernel by a single sign.
+Every isometry of the universal-cover Sasaki model descends to a unique isometry of the hyperbolic
+plane. The descent respects composition, giving
+{forward (full := TauCeti.SL2Tilde.baseIsomHom)}`baseIsomHom`. Its kernel is exactly the subgroup of
+vertical translations, canonically isomorphic to the additive group of real numbers. Two lifts of
+the same base isometry differ by a unique vertical translation. Conjugation acts on this kernel by a
+single sign.
 
-These results identify the kernel in the full isometry-group classification. They do
-not assert that every hyperbolic isometry has a lift: surjectivity of `baseIsomHom`
-is a separate question.
+These results identify the kernel in the full isometry-group classification. They do not assert that
+every hyperbolic isometry has a lift: surjectivity of
+{forward (full := TauCeti.SL2Tilde.baseIsomHom)}`baseIsomHom` is a separate question.
 
-The construction uses `existsUnique_isometry_projection_eq_of_isometry` for descent,
-`eq_translate_of_base_eq` for the kernel, and `exists_apply_vertical_eq` for conjugation.
-Reference: P. Scott, *The geometries of 3-manifolds*, Bull. London Math. Soc.
-15 (1983), Section 4, pp. 464–465 (the unit-tangent-bundle model).
+The construction uses
+{name (full := TauCeti.SL2Tilde.existsUnique_isometry_projection_eq_of_isometry)}`existsUnique_isometry_projection_eq_of_isometry`
+for descent, {name (full := TauCeti.SL2Tilde.eq_translate_of_base_eq)}`eq_translate_of_base_eq` for
+the kernel, and {name (full := TauCeti.SL2Tilde.exists_apply_vertical_eq)}`exists_apply_vertical_eq`
+for conjugation. Reference: P. Scott, _The geometries of 3-manifolds_, Bull. London Math. Soc. 15
+(1983), Section 4, pp. 464–465 (the unit-tangent-bundle model).
 -/
 
 public noncomputable section
@@ -89,7 +95,7 @@ their fibre-translation parameter has no effect on the base. -/
   (baseIsomHom_eq_iff _ _).mpr (fun p => (projection_translate a s c p).symm)
 
 /-- Vertical translation is a faithful action of the additive group of real numbers.
-`Multiplicative` expresses this additive parameter as the source of a group homomorphism. -/
+{name}`Multiplicative` expresses this additive parameter as the source of a group homomorphism. -/
 def fiberTranslationHom : Multiplicative ℝ →* Isom J SL2Tilde where
   toFun c := translate 0 0 c.toAdd
   map_one' := translate_zero

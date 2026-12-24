@@ -12,6 +12,8 @@ public import TauCeti.Geometry.Manifold.DifferentialForm.Pullback.Smooth
 import TauCeti.Geometry.Manifold.Riemannian.Isometry.HodgeStar
 import TauCeti.Geometry.Manifold.Riemannian.Isometry.Restriction
 
+set_option doc.verso true
+
 /-!
 # Hodge star on open submanifolds
 

@@ -8,51 +8,56 @@ module
 public import TauCeti.Geometry.Manifold.Riemannian.Geodesic.Normal.BlowUp
 public import TauCeti.Geometry.Manifold.Riemannian.PositiveScalarCurvature.Isotopy
 public import TauCeti.Geometry.Manifold.Riemannian.Sphere.BlowUp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Small geodesic spheres are concordant to round spheres
 
-Let `h` be a smooth metric on an open subset `U` of a real inner product space `V` of dimension
-`n + 1 ≥ 3`, star-shaped about the origin, whose value at the origin is the inner product of `V`.
-For small `ρ > 0` the metric `h.sphereMetric ρ` that `h` induces on the sphere of radius `ρ`, read
-on the unit sphere, is concordant to the round metric of radius `ρ`
-(`Bundle.ContMDiffRiemannianMetric.exists_pos_forall_concordant_sphereMetric`): there is a metric
-of positive scalar curvature on the cylinder over the unit sphere which is `h.sphereMetric ρ + dt²`
-for `t ≤ 0` and the round cylinder of radius `ρ` for `t ≥ 1`. For the metric of a Riemannian
-manifold `M` of dimension `n + 1 ≥ 3` in normal coordinates at a point `p`, `h.sphereMetric ρ` is
-the metric of the geodesic sphere of radius `ρ` about `p`
-(`TauCeti.Manifold.IsNormalDomain.exists_pos_forall_concordant_sphereMetric`).
+Let $`h` be a smooth metric on an open subset $`U` of a real inner product space $`V` of dimension
+$`n + 1 \ge 3`, star-shaped about the origin, whose value at the origin is the inner product of
+$`V`. For small $`\rho > 0` the metric $`\operatorname{sphereMetric}(h, \rho)` that $`h` induces on
+the sphere of radius $`\rho`, read on the unit sphere, is concordant to the round metric of radius
+$`\rho` ({forward}`Bundle.ContMDiffRiemannianMetric.exists_pos_forall_concordant_sphereMetric`):
+there is a metric of positive scalar curvature on the cylinder over the unit sphere which is
+$`\operatorname{sphereMetric}(h, \rho) + dt^2` for $`t \le 0` and the round cylinder of radius
+$`\rho` for $`t \ge 1`. For the metric of a Riemannian manifold $`M` of dimension $`n + 1 \ge 3` in
+normal coordinates at a point $`p`, $`\operatorname{sphereMetric}(h, \rho)` is the metric of the
+geodesic sphere of radius $`\rho` about $`p`
+({forward}`TauCeti.Manifold.IsNormalDomain.exists_pos_forall_concordant_sphereMetric`).
 
-This is how the Gromov–Lawson construction for surgery on a point ends. Bending the metric near `p`
-produces a metric which, far along the bent region, is the product `g_ρ + du²` of the metric `g_ρ`
-of a small geodesic sphere with a line. A concordance from `g_ρ` to the round metric of radius `ρ`
-continues it into the round cylinder of radius `ρ`, which is the neck along which connected sums
-are glued.
+This is how the Gromov–Lawson construction for surgery on a point ends. Bending the metric near $`p`
+produces a metric which, far along the bent region, is the product $`g_{\rho} + du^2` of the metric
+$`g_{\rho}` of a small geodesic sphere with a line. A concordance from $`g_{\rho}` to the round
+metric of radius $`\rho` continues it into the round cylinder of radius $`\rho`, which is the neck
+along which connected sums are glued.
 
-The proof magnifies the sphere of radius `t r` to the sphere of radius `r`, for a fixed radius `r`
-whose sphere lies in `U`. This is the blow-up of `h` at scale `t`, which is continuous in
-`t ∈ [0, 1]` in the chart `C²` topology and at `t = 0` gives the round sphere of radius `r`
-(`Bundle.ContMDiffRiemannianMetric.tendsto_sphereMetric_blowUp_chartCk`). The round sphere of
-dimension `n ≥ 2` has positive scalar curvature, and positive scalar curvature is an open condition
-in the chart `C²` topology on the closed manifold `Sⁿ`. So for `t` small the blow-ups along
-`[0, t]` form a path of metrics of positive scalar curvature, an isotopy from the round sphere of
-radius `r` to `t⁻²` times the metric of the sphere of radius `t r`. Isotopic metrics are
-concordant (`JoinedIn.concordant`), and multiplying by `t²` gives the concordance for `ρ = t r`.
+The proof magnifies the sphere of radius $`t r` to the sphere of radius $`r`, for a fixed radius
+$`r` whose sphere lies in $`U`. This is the blow-up of $`h` at scale $`t`, which is continuous in
+$`t \in [0, 1]` in the chart $`C^2` topology and at $`t = 0` gives the round sphere of radius $`r`
+({name}`Bundle.ContMDiffRiemannianMetric.tendsto_sphereMetric_blowUp_chartCk`). The round sphere of
+dimension $`n \ge 2` has positive scalar curvature, and positive scalar curvature is an open
+condition in the chart $`C^2` topology on the closed manifold $`S^n`. So for $`t` small the blow-ups
+along $`[0, t]` form a path of metrics of positive scalar curvature, an isotopy from the round
+sphere of radius $`r` to $`t^{-2}` times the metric of the sphere of radius $`t r`. Isotopic metrics
+are concordant ({name}`JoinedIn.concordant`), and multiplying by $`t^2` gives the concordance for
+$`\rho = t r`.
 
 ## Main results
 
-* `Bundle.ContMDiffRiemannianMetric.exists_pos_forall_concordant_sphereMetric`: small spheres of a
-  metric on a star-shaped domain which is the inner product at the origin are concordant to round
+* {forward}`Bundle.ContMDiffRiemannianMetric.exists_pos_forall_concordant_sphereMetric`: small
+  spheres of a metric on a star-shaped domain which is the inner product at the origin are
+  concordant to round spheres of the same radius.
+* {forward}`TauCeti.Manifold.IsNormalDomain.exists_pos_forall_concordant_sphereMetric`: small
+  geodesic spheres of a Riemannian manifold of dimension at least $`3` are concordant to round
   spheres of the same radius.
-* `TauCeti.Manifold.IsNormalDomain.exists_pos_forall_concordant_sphereMetric`: small geodesic
-  spheres of a Riemannian manifold of dimension at least `3` are concordant to round spheres of the
-  same radius.
 
 ## References
 
 * M. Gromov, H. B. Lawson, *The classification of simply connected manifolds of positive scalar
   curvature*, Ann. of Math. 111 (1980), 423–434, proof of Theorem A.
-* J. Rosenberg, S. Stolz, *Metrics of positive scalar curvature and connections with surgery*,
+* J. Rosenberg, S. Stolz, _Metrics of positive scalar curvature and connections with surgery_,
   Surveys on surgery theory, Vol. 2, Ann. of Math. Stud. 149 (2001), 353–386, Section 3.
 -/
 
@@ -71,12 +76,13 @@ variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] {n : ℕ}
   [Fact (finrank ℝ V = n + 1)] {U : Opens V}
   (h : ContMDiffRiemannianMetric 𝓘(ℝ, V) ∞ V (fun x : U ↦ TangentSpace 𝓘(ℝ, V) x))
 
-/-- **Magnified small spheres are isotopic to the round sphere.** Let `h` be a metric on an open
-set `U`, star-shaped about the origin, of a real inner product space of dimension `n + 1 ≥ 3`, and
-suppose that `h` is the inner product at the origin. Let `r > 0` be a radius whose sphere lies in
-`U`. Then for all small scales `t`, the sphere metric of radius `r` of the blow-up of `h` at scale
-`t` is joined to the round metric of radius `r` by a path of metrics of positive scalar curvature,
-continuous in the chart `C²` topology. -/
+/-- *Magnified small spheres are isotopic to the round sphere.* Let {lean}`h` be a metric on an open
+set {lean}`U`, star-shaped about the origin, of a real inner product space of dimension
+$`n + 1 \ge 3`, and suppose that {lean}`h` is the inner product at the origin. Let $`r > 0` be a
+radius whose sphere lies in {lean}`U`. Then for all small scales $`t`, the sphere metric of radius
+{lean}`r` of the blow-up of {lean}`h` at scale $`t` is joined to the round metric of radius
+{lean}`r` by a path of metrics of positive scalar curvature, continuous in the chart $`C^2`
+topology. -/
 theorem exists_pos_forall_joinedIn_sphereMetric_blowUp (hU : StarConvex ℝ 0 (U : Set V))
     (hU0 : (0 : V) ∈ U) (h0 : ∀ ξ ζ : V, h.inner ⟨0, hU0⟩ ξ ζ = ⟪ξ, ζ⟫) (hn : 2 ≤ n) {r : ℝ}
     (hr : 0 < r) (hrU : ∀ u : sphere (0 : V) 1, r • (u : V) ∈ U) :
@@ -107,11 +113,11 @@ theorem exists_pos_forall_joinedIn_sphereMetric_blowUp (hU : StarConvex ℝ 0 (U
     Real.norm_of_nonneg hmem.1]
   exact hst.trans_lt ht
 
-/-- **Small spheres are concordant to round spheres.** Let `h` be a metric on an open set `U`,
-star-shaped about the origin, of a real inner product space of dimension `n + 1 ≥ 3`, and suppose
-that `h` is the inner product at the origin. Then for all small `ρ > 0` the metric which `h`
-induces on the sphere of radius `ρ`, read on the unit sphere, is concordant to the round metric of
-radius `ρ`. -/
+/-- *Small spheres are concordant to round spheres.* Let {lean}`h` be a metric on an open set
+{lean}`U`, star-shaped about the origin, of a real inner product space of dimension $`n + 1 \ge 3`,
+and suppose that {lean}`h` is the inner product at the origin. Then for all small $`\rho > 0` the
+metric which {lean}`h` induces on the sphere of radius $`\rho`, read on the unit sphere, is
+concordant to the round metric of radius $`\rho`. -/
 theorem exists_pos_forall_concordant_sphereMetric (hU : StarConvex ℝ 0 (U : Set V))
     (hU0 : (0 : V) ∈ U) (h0 : ∀ ξ ζ : V, h.inner ⟨0, hU0⟩ ξ ζ = ⟪ξ, ζ⟫) (hn : 2 ≤ n) :
     ∃ ρ₀ > 0, ∀ ρ (hρ : 0 < ρ), ρ < ρ₀ → ∀ hρU : ∀ u : sphere (0 : V) 1, ρ • (u : V) ∈ U,
@@ -150,10 +156,10 @@ variable
   [IsContMDiffRiemannianBundle I ∞ E (fun x : M ↦ TangentSpace I x)]
   {p : M} {U : Set (TangentSpace I p)} {n : ℕ} [Fact (finrank ℝ (TangentSpace I p) = n + 1)]
 
-/-- **Small geodesic spheres are concordant to round spheres.** Let `U` be a normal domain at a
-point `p` of a Riemannian manifold of dimension `n + 1 ≥ 3`. For all small `ρ > 0`, the metric of
-the geodesic sphere of radius `ρ` about `p`, read on the unit sphere of `T_p M` through
-`u ↦ exp_p (ρ • u)`, is concordant to the round metric of radius `ρ`. -/
+/-- *Small geodesic spheres are concordant to round spheres.* Let {lean}`U` be a normal domain at a
+point {lean}`p` of a Riemannian manifold of dimension $`n + 1 \ge 3`. For all small $`\rho > 0`, the
+metric of the geodesic sphere of radius $`\rho` about {lean}`p`, read on the unit sphere of $`T_p M`
+through $`u \mapsto \exp_p (\rho \cdot u)`, is concordant to the round metric of radius $`\rho`. -/
 theorem exists_pos_forall_concordant_sphereMetric (hU : IsNormalDomain I M p U) (hn : 2 ≤ n) :
     ∃ ρ₀ > 0, ∀ ρ (hρ : 0 < ρ), ρ < ρ₀ →
       ∀ hρU : ∀ u : sphere (0 : TangentSpace I p) 1, ρ • (u : TangentSpace I p) ∈ hU.opens,

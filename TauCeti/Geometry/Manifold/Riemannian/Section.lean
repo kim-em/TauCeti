@@ -9,29 +9,34 @@ public import TauCeti.Geometry.Manifold.Riemannian.Basic
 public import TauCeti.Geometry.Manifold.VectorBundle.Bilinear.Symmetric
 public import TauCeti.Geometry.Manifold.VectorBundle.Riemannian.Basic
 import TauCeti.Topology.Algebra.Module.BilinearForm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Riemannian metrics as positive symmetric sections
 
-The native `Bundle.ContMDiffRiemannianMetric` carrier embeds into the vector space of `C^n`
+The native {name}`Bundle.ContMDiffRiemannianMetric` carrier embeds into the vector space of $`C^n`
 bilinear sections. Its image is exactly the positive-definite symmetric sections when the model
 fibre is finite-dimensional. Thus the linear space of sections provides an ambient carrier for
 studying spaces of metrics, with no choice of a background metric on the fibres.
 
-`TauCeti.Manifold.positiveDefiniteBilinearSections` is the convex cone of such sections, and
-`Bundle.ContMDiffRiemannianMetric.positiveDefiniteSectionEquiv` gives the comparison in both
-directions. The reverse construction proves the native bounded-unit-set condition from finite
+{forward}`TauCeti.Manifold.positiveDefiniteBilinearSections` is the convex cone of such sections,
+and {forward}`Bundle.ContMDiffRiemannianMetric.positiveDefiniteSectionEquiv` gives the comparison in
+both directions. The reverse construction proves the native bounded-unit-set condition from finite
 dimensionality; positivity alone would not suffice in infinite dimensions. The forward map and
 convexity do not require finite dimensionality. All results allow boundary charts and arbitrary
-regularity `n`.
+regularity $`n`.
 
-The same comparison holds in the vector bundle `fun x ↦ symmetricBilinearMaps ℝ (V x) ℝ` of
-symmetric bilinear forms, which for the tangent bundle is `Sym²(T*M)`.
-`TauCeti.Manifold.positiveDefiniteSymmetricSections` is the convex cone of its positive-definite
-`C^n` sections, and `Bundle.ContMDiffRiemannianMetric.positiveDefiniteSymmetricSectionEquiv`
-identifies it with the native metrics, through the identification
-`TauCeti.Manifold.symmetricBilinearSectionEquiv` of `C^n` sections of the symmetric bundle with
-symmetric `C^n` bilinear sections.
+The same comparison holds in the vector bundle
+$`x \mapsto \operatorname{symmetricBilinearMaps}(\mathbb{R}, V(x), \mathbb{R})` of symmetric
+bilinear forms, which for the tangent bundle is $`\operatorname{Sym}^2(T\cdot M)`.
+{forward}`TauCeti.Manifold.positiveDefiniteSymmetricSections` is the convex cone of its
+positive-definite $`C^n` sections, and
+{forward}`Bundle.ContMDiffRiemannianMetric.positiveDefiniteSymmetricSectionEquiv` identifies it with
+the native metrics, through the identification
+{name}`TauCeti.Manifold.symmetricBilinearSectionEquiv` of $`C^n` sections of the symmetric bundle
+with symmetric $`C^n` bilinear sections.
 -/
 
 public section
@@ -53,7 +58,7 @@ variable
   [FiberBundle F V] [VectorBundle ℝ F V]
 
 variable (IB n F V) in
-/-- The cone of symmetric `C^n` bilinear sections positive on every nonzero diagonal vector. -/
+/-- The cone of symmetric $`C^n` bilinear sections positive on every nonzero diagonal vector. -/
 def positiveDefiniteBilinearSections : Set (BilinearSection IB F V ℝ n) :=
   {b | b ∈ symmetricBilinearSections ∧ ∀ x v, v ≠ 0 → 0 < b x v v}
 
@@ -76,11 +81,12 @@ theorem convex_positiveDefiniteBilinearSections :
     ⟨(mem_symmetricBilinearSections c).1 hc.1 x, hc.2 x⟩ ha hd had
   simpa using h.2
 
-/-! ### The cone in the bundle of symmetric bilinear forms -/
+/-! ## The cone in the bundle of symmetric bilinear forms -/
 
 variable (IB n F V) in
-/-- The cone of `C^n` sections of the bundle of symmetric bilinear forms that are positive on
-every nonzero vector. For the tangent bundle these are the metrics as sections of `Sym²(T*M)`. -/
+/-- The cone of $`C^n` sections of the bundle of symmetric bilinear forms that are positive on every
+nonzero vector. For the tangent bundle these are the metrics as sections of
+$`\operatorname{Sym}^2(T\cdot M)`. -/
 def positiveDefiniteSymmetricSections :
     Set Cₛ^n⟮IB; symmetricBilinearMaps ℝ F ℝ, fun x ↦ symmetricBilinearMaps ℝ (V x) ℝ⟯ :=
   {σ | ∀ x v, v ≠ 0 → 0 < (σ x : V x →L[ℝ] V x →L[ℝ] ℝ) v v}
@@ -128,7 +134,7 @@ variable
   [∀ x, TopologicalSpace (V x)] [∀ x, AddCommGroup (V x)] [∀ x, Module ℝ (V x)]
   [FiberBundle F V] [VectorBundle ℝ F V]
 
-/-- The bilinear section underlying a native `C^n` Riemannian metric. -/
+/-- The bilinear section underlying a native $`C^n` Riemannian metric. -/
 def toBilinearSection (g : ContMDiffRiemannianMetric IB n F V) : BilinearSection IB F V ℝ n :=
   ⟨g.inner, g.contMDiff⟩
 
@@ -149,7 +155,7 @@ theorem toBilinearSection_mem (g : ContMDiffRiemannianMetric IB n F V) :
     g.toBilinearSection ∈ positiveDefiniteBilinearSections IB n F V :=
   ⟨(mem_symmetricBilinearSections _).2 g.symm, g.pos⟩
 
-/-- A native `C^n` Riemannian metric as a `C^n` section of the bundle of symmetric bilinear
+/-- A native $`C^n` Riemannian metric as a $`C^n` section of the bundle of symmetric bilinear
 forms. -/
 def toSymmetricSection (g : ContMDiffRiemannianMetric IB n F V) :
     Cₛ^n⟮IB; symmetricBilinearMaps ℝ F ℝ, fun x ↦ symmetricBilinearMaps ℝ (V x) ℝ⟯ :=
@@ -233,7 +239,7 @@ theorem toBilinearSection_ofPositiveDefiniteSection (b : BilinearSection IB F V 
   ext x v w
   simp
 
-/-- Native finite-rank `C^n` metrics are exactly positive-definite symmetric `C^n` sections. -/
+/-- Native finite-rank $`C^n` metrics are exactly positive-definite symmetric $`C^n` sections. -/
 def positiveDefiniteSectionEquiv : ContMDiffRiemannianMetric IB n F V ≃
     positiveDefiniteBilinearSections IB n F V where
   toFun g := ⟨g.toBilinearSection, g.toBilinearSection_mem⟩
@@ -300,7 +306,7 @@ theorem toSymmetricSection_ofPositiveDefiniteSymmetricSection
   apply Subtype.ext
   simp
 
-/-- Native finite-rank `C^n` metrics are exactly the positive-definite `C^n` sections of the
+/-- Native finite-rank $`C^n` metrics are exactly the positive-definite $`C^n` sections of the
 bundle of symmetric bilinear forms. -/
 def positiveDefiniteSymmetricSectionEquiv : ContMDiffRiemannianMetric IB n F V ≃
     positiveDefiniteSymmetricSections IB n F V where

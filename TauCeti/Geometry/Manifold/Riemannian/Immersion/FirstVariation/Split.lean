@@ -11,6 +11,8 @@ import TauCeti.Geometry.Manifold.Riemannian.Adjoint
 import TauCeti.Geometry.Manifold.Riemannian.Immersion.Projection
 import TauCeti.Geometry.Manifold.VectorBundle.SectionAlongMap.Regularity
 
+set_option doc.verso true
+
 /-!
 # Tangential and normal terms in the first variation of volume
 

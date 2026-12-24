@@ -14,26 +14,28 @@ import TauCeti.Geometry.Manifold.VectorBundle.GramSchmidt
 import TauCeti.Geometry.Manifold.VectorBundle.SectionAlongMap.Regularity
 import TauCeti.Geometry.Manifold.VectorBundle.Hom.Basic
 
+set_option doc.verso true
+
 /-!
 # Tangent and normal projections along immersions
 
-For an immersion `f : M → N`, the tangent space of the immersed source at `x`
-is the range of `mfderiv I J f x` in `TangentSpace J (f x)`. Its orthogonal complement is
-its normal space. Both orthogonal projections preserve the regularity of tangent fields
-along `f`. In particular, projecting an ambient covariant derivative to its normal part
-is a regular operation, as required in the construction of the second fundamental form
-and the normal connection.
+For an immersion $`f : M \to N`, the tangent space of the immersed source at $`x` is the range of
+$`\operatorname{mfderiv}(I, J, f, x)` in $`\operatorname{TangentSpace}(J, f(x))`. Its orthogonal
+complement is its normal space. Both orthogonal projections preserve the regularity of tangent
+fields along $`f`. In particular, projecting an ambient covariant derivative to its normal part is a
+regular operation, as required in the construction of the second fundamental form and the normal
+connection.
 
-The projections use the native range, orthogonal complement and `Submodule.starProjection`.
+The projections use the native range, orthogonal complement and {name}`Submodule.starProjection`.
 They are taken separately over each source point, so the results apply to immersions with
 self-intersections, not only to embeddings. The proof orthogonalizes the image of a local
 source frame. No source metric is required. The statements allow models with corners and
-finite differentiability: `C^(n+1)` regularity of the map and `C^n` regularity of the ambient
-metric suffice, with only `C^1` manifold structure on the source and target.
+finite differentiability: $`C^{n+1}` regularity of the map and $`C^n` regularity of the ambient
+metric suffice, with only $`C^1` manifold structure on the source and target.
 
 ## References
 
-* J. M. Lee, *Introduction to Riemannian Manifolds*, second edition, Chapter 8
+* J. M. Lee, _Introduction to Riemannian Manifolds_, second edition, Chapter 8
   (tangential and normal projections in the Gauss formula).
 -/
 
@@ -57,7 +59,7 @@ variable
   [IsContMDiffRiemannianBundle J n F (fun y : N ↦ TangentSpace J y)]
   {f : M → N} {W : (x : M) → TangentSpace J (f x)} {x : M} {u : Set M}
 
-/-- Tangential projections form a `C^n` endomorphism field at a point where the differential
+/-- Tangential projections form a $`C^n` endomorphism field at a point where the differential
 is injective. Only the ambient manifold needs a metric; its model need not be finite-dimensional. -/
 theorem ContMDiffAt.starProjection_range_mfderiv
     (hf : ContMDiffAt I J m f x) (hnm : n + 1 ≤ m)
@@ -118,7 +120,7 @@ theorem ContMDiffAt.starProjection_range_mfderiv
     e.span_range_localFrame_map b (mfderiv I J f y).toLinearMap hy
   rw [InnerProductSpace.starProjection_eq_sum_rankOne_gramSchmidtNormed (fun i ↦ v i y) hspan]
 
-/-- Normal projections form a `C^n` endomorphism field at a point where the differential
+/-- Normal projections form a $`C^n` endomorphism field at a point where the differential
 is injective, without choosing a local normal frame or a finite-dimensional ambient model. -/
 theorem ContMDiffAt.starProjection_orthogonal_range_mfderiv
     (hf : ContMDiffAt I J m f x) (hnm : n + 1 ≤ m)
@@ -156,7 +158,7 @@ theorem ContMDiffWithinAt.starProjection_orthogonal_range_mfderiv_apply
       (fun y ↦ TotalSpace.mk' F (f y) ((mfderiv I J f y).rangeᗮ.starProjection (W y))) u x :=
   (hf.starProjection_orthogonal_range_mfderiv hnm hinj).contMDiffWithinAt.clm_bundle_apply hW
 
-/-- Tangential projection preserves `C^n` regularity at a point where the differential is
+/-- Tangential projection preserves $`C^n` regularity at a point where the differential is
 injective. Only the ambient manifold needs a metric. -/
 theorem ContMDiffAt.starProjection_range_mfderiv_apply
     (hf : ContMDiffAt I J m f x) (hnm : n + 1 ≤ m)
@@ -167,7 +169,7 @@ theorem ContMDiffAt.starProjection_range_mfderiv_apply
       (fun y ↦ TotalSpace.mk' F (f y) ((mfderiv I J f y).range.starProjection (W y))) x :=
   hW.contMDiffWithinAt.starProjection_range_mfderiv_apply hf hnm hinj
 
-/-- Normal projection along an immersion preserves `C^n` regularity at a point.
+/-- Normal projection along an immersion preserves $`C^n` regularity at a point.
 The normal space is the orthogonal complement of the differential's range in the ambient
 metric, including when the immersion has self-intersections. -/
 theorem ContMDiffAt.starProjection_orthogonal_range_mfderiv_apply
@@ -201,7 +203,7 @@ theorem ContMDiffOn.starProjection_orthogonal_range_mfderiv_apply
       (fun y ↦ TotalSpace.mk' F (f y) ((mfderiv I J f y).rangeᗮ.starProjection (W y))) u :=
   fun x hx ↦ (hW x hx).starProjection_orthogonal_range_mfderiv_apply (hf x hx) hnm (hinj x hx)
 
-/-- Tangential projection of a `C^n` field along a `C^(n+1)` immersion is `C^n`.
+/-- Tangential projection of a $`C^n` field along a $`C^{n+1}` immersion is $`C^n`.
 The ambient metric is allowed to vary with the point. -/
 theorem ContMDiff.starProjection_range_mfderiv_apply
     (hf : ContMDiff I J m f) (hnm : n + 1 ≤ m)
@@ -212,7 +214,7 @@ theorem ContMDiff.starProjection_range_mfderiv_apply
       (fun y ↦ TotalSpace.mk' F (f y) ((mfderiv I J f y).range.starProjection (W y))) :=
   fun x ↦ (hf x).starProjection_range_mfderiv_apply hnm (hinj x) (hW x)
 
-/-- Normal projection of a `C^n` field along a `C^(n+1)` immersion is `C^n`.
+/-- Normal projection of a $`C^n` field along a $`C^{n+1}` immersion is $`C^n`.
 The projection is onto the normal space over the source point, not a space attached to the
 possibly self-intersecting image. -/
 theorem ContMDiff.starProjection_orthogonal_range_mfderiv_apply
@@ -224,9 +226,11 @@ theorem ContMDiff.starProjection_orthogonal_range_mfderiv_apply
       (fun y ↦ TotalSpace.mk' F (f y) ((mfderiv I J f y).rangeᗮ.starProjection (W y))) :=
   fun x ↦ (hf x).starProjection_orthogonal_range_mfderiv_apply hnm (hinj x) (hW x)
 
-/-- The tangential projections of an immersion form a `C^n` endomorphism field
-along the immersion. Equivalently, they are a regular section of the endomorphism bundle of
-`f *ᵖ TangentSpace J`, via `Bundle.Pullback.contMDiff_hom_section_iff`. -/
+/-- The tangential projections of an immersion form a $`C^n` endomorphism field along the immersion.
+Equivalently, they are a regular section of the endomorphism bundle of
+{lean}`f *ᵖ (TangentSpace J : N → Type _)`, via
+{name (scope := "TauCeti.Geometry.Manifold.VectorBundle.Pullback")}`Bundle.Pullback.contMDiff_hom_section_iff`.
+-/
 theorem ContMDiff.starProjection_range_mfderiv
     (hf : ContMDiff I J m f) (hnm : n + 1 ≤ m)
     (hinj : ∀ y, Function.Injective (mfderiv I J f y)) :
@@ -236,7 +240,7 @@ theorem ContMDiff.starProjection_range_mfderiv
         (f y) (mfderiv I J f y).range.starProjection) :=
   fun x ↦ (hf x).starProjection_range_mfderiv hnm (hinj x)
 
-/-- The normal projections of an immersion form a `C^n` endomorphism field along
+/-- The normal projections of an immersion form a $`C^n` endomorphism field along
 it, for the ambient metric. Thus projection onto the normal spaces is regular without
 choosing a local normal frame. -/
 theorem ContMDiff.starProjection_orthogonal_range_mfderiv

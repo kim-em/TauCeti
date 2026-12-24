@@ -9,59 +9,67 @@ public import TauCeti.Analysis.InnerProductSpace.LinearPMap.HilbertComplex.Basic
 public import TauCeti.Geometry.Manifold.DeRham.Harmonic
 public import TauCeti.Geometry.Manifold.Riemannian.L2Form.Weak
 import TauCeti.Geometry.Manifold.Riemannian.Codifferential.Green
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Hodge–Kodaira decomposition of `L²` forms
+# The Hodge–Kodaira decomposition of $`L^2` forms
 
-On an oriented boundaryless Riemannian manifold `M` of dimension `m`, the space `L²Ωᵏ⁺¹(M)` of
-square-integrable `(k + 1)`-forms, `k + 2 ≤ m`, splits as the orthogonal sum
+On an oriented boundaryless Riemannian manifold $`M` of dimension $`m`, the space
+$`L^2\Omega^{k+1}(M)` of square-integrable $`(k + 1)`-forms, $`k + 2 \le m`, splits as the
+orthogonal sum
 
-`L²Ωᵏ⁺¹(M) = closure (d Ω_cᵏ) ⊕ ℋᵏ⁺¹ ⊕ closure (d* Ω_cᵏ⁺²)`
+$`L^2\Omega^{k+1}(M) = \operatorname{closure}(d(\Omega_c^k)) \oplus \mathcal{H}^{k+1} \oplus \operatorname{closure}(d^*(\Omega_c^{k+2}))`
 
-of the closures of the exterior derivatives and of the codifferentials of compactly supported
-smooth forms, and of the space `ℋᵏ⁺¹ = TauCeti.L2Form.harmonicSpace o hkl` of `L²` forms which
-are weakly closed and weakly coclosed. This is Kodaira's decomposition. The harmonic space is
-the orthogonal complement of the other two summands (`TauCeti.L2Form.harmonicSpace_eq_orthogonal`):
-a form lies in it when it is orthogonal to `dα` and `d*β` for all compactly supported smooth
-forms `α` and `β`.
+of the closures of the exterior derivatives and of the codifferentials of compactly supported smooth
+forms, and of the space $`\mathcal{H}^{k+1}` ({forward}`TauCeti.L2Form.harmonicSpace`) of $`L^2`
+forms which are weakly closed and weakly coclosed. This is Kodaira's decomposition. The harmonic
+space is the orthogonal complement of the other two summands
+({forward}`TauCeti.L2Form.harmonicSpace_eq_orthogonal`): a form lies in it when it is orthogonal to
+$`d\alpha` and $`d\cdot\beta` for all compactly supported smooth forms $`\alpha` and $`\beta`.
 
 The decomposition is that of the Hilbert complex formed by the exterior derivative of compactly
-supported smooth `k`-forms and the weak exterior derivative on `(k + 1)`-forms,
-`LinearPMap.topologicalClosure_range_sup_harmonicSpace_sup_topologicalClosure_range_adjoint`.
-A compactly supported smooth form lies in the harmonic space exactly when it is closed and
-coclosed (`TauCeti.L2Form.toL2Form_mem_harmonicSpace_iff`), that is when it is harmonic in the
-sense of `TauCeti.harmonicForms`; on a compact manifold every smooth form is compactly supported.
-That every form of `ℋᵏ⁺¹` is smooth, and that the two other summands are already closed on a
-compact manifold, are statements of elliptic regularity which this decomposition does not
-supply; the first is `TauCeti.L2Form.exists_smoothForm_ae_eq_of_mem_harmonicSpace`, the second
-`TauCeti.L2Form.range_adjoint_weakCodifferential_sup_harmonicSpace_sup_range_adjoint_weakExtDeriv`.
+supported smooth $`k`-forms and the weak exterior derivative on $`(k + 1)`-forms,
+{name}`LinearPMap.topologicalClosure_range_sup_harmonicSpace_sup_topologicalClosure_range_adjoint`.
+A compactly supported smooth form lies in the harmonic space exactly when it is closed and coclosed
+({forward}`TauCeti.L2Form.toL2Form_mem_harmonicSpace_iff`), that is when it is harmonic in the sense
+of {name}`TauCeti.harmonicForms`; on a compact manifold every smooth form is compactly supported.
+That every form of $`\mathcal{H}^{k+1}` is smooth, and that the two other summands are already
+closed on a compact manifold, are statements of elliptic regularity which this decomposition does
+not supply; the first is
+{name (scope := "TauCeti.Geometry.Manifold.Riemannian.L2Form.Laplacian.Regularity")}`TauCeti.L2Form.exists_smoothForm_ae_eq_of_mem_harmonicSpace`,
+the second
+{name (scope := "TauCeti.Geometry.Manifold.Riemannian.L2Form.Laplacian.ClosedRange")}`TauCeti.L2Form.range_adjoint_weakCodifferential_sup_harmonicSpace_sup_range_adjoint_weakExtDeriv`.
 
 ## Main definitions
 
-* `TauCeti.L2Form.harmonicSpace`: the weakly closed and weakly coclosed `L²` forms.
+* {forward}`TauCeti.L2Form.harmonicSpace`: the weakly closed and weakly coclosed $`L^2` forms.
 
 ## Main results
 
-All in the namespace `TauCeti.L2Form`:
+All in the namespace {name}`TauCeti.L2Form`:
 
-* `topologicalClosure_range_sup_harmonicSpace_sup_topologicalClosure_range`: the Hodge–Kodaira
-  decomposition; the pairwise orthogonality of its summands is
-  `isOrtho_topologicalClosure_range_mextDerivₗ_harmonicSpace`,
-  `isOrtho_harmonicSpace_topologicalClosure_range_codifferential` and
-  `isOrtho_topologicalClosure_range_mextDerivₗ_topologicalClosure_range_codifferential`.
-* `topologicalClosure_range_mextDerivₗ_sup_harmonicSpace`: a weakly closed `L²` form is the sum
-  of a limit of smooth exact forms and of a form of the harmonic space.
-* `toL2Form_mem_harmonicSpace_iff_mem_harmonicForms`: the compactly supported smooth forms in the
-  harmonic space are the harmonic forms.
-* `inner_toL2Form_hodgeLaplacian_eq_zero`: the harmonic space is orthogonal to the Hodge
-  Laplacians of compactly supported smooth forms.
+* {forward (full := TauCeti.L2Form.topologicalClosure_range_sup_harmonicSpace_sup_topologicalClosure_range)}`topologicalClosure_range_sup_harmonicSpace_sup_topologicalClosure_range`:
+  the Hodge–Kodaira decomposition; the pairwise orthogonality of its summands is
+  {forward (full := TauCeti.L2Form.isOrtho_topologicalClosure_range_mextDerivₗ_harmonicSpace)}`isOrtho_topologicalClosure_range_mextDerivₗ_harmonicSpace`,
+  {forward (full := TauCeti.L2Form.isOrtho_harmonicSpace_topologicalClosure_range_codifferential)}`isOrtho_harmonicSpace_topologicalClosure_range_codifferential`
+  and
+  {forward (full := TauCeti.L2Form.isOrtho_topologicalClosure_range_mextDerivₗ_topologicalClosure_range_codifferential)}`isOrtho_topologicalClosure_range_mextDerivₗ_topologicalClosure_range_codifferential`.
+* {forward (full := TauCeti.L2Form.topologicalClosure_range_mextDerivₗ_sup_harmonicSpace)}`topologicalClosure_range_mextDerivₗ_sup_harmonicSpace`:
+  a weakly closed $`L^2` form is the sum of a limit of smooth exact forms and of a form of the
+  harmonic space.
+* {forward (full := TauCeti.L2Form.toL2Form_mem_harmonicSpace_iff_mem_harmonicForms)}`toL2Form_mem_harmonicSpace_iff_mem_harmonicForms`:
+  the compactly supported smooth forms in the harmonic space are the harmonic forms.
+* {forward (full := TauCeti.L2Form.inner_toL2Form_hodgeLaplacian_eq_zero)}`inner_toL2Form_hodgeLaplacian_eq_zero`:
+  the harmonic space is orthogonal to the Hodge Laplacians of compactly supported smooth forms.
 
 ## References
 
-* K. Kodaira, *Harmonic fields in Riemannian manifolds (generalized potential theory)*, Ann. of
+* K. Kodaira, _Harmonic fields in Riemannian manifolds (generalized potential theory)_, Ann. of
   Math. 50 (1949), 587–665.
-* G. de Rham, *Variétés différentiables*, Hermann (1955), §32.
-* J. Brüning, M. Lesch, *Hilbert complexes*, J. Funct. Anal. 108 (1992), Lemma 2.1.
+* G. de Rham, _Variétés différentiables_, Hermann (1955), §32.
+* J. Brüning, M. Lesch, _Hilbert complexes_, J. Funct. Anal. 108 (1992), Lemma 2.1.
 -/
 
 public section
@@ -83,16 +91,16 @@ variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensi
   [MeasurableSpace M] [BorelSpace M] [SecondCountableTopology M] [IsManifold I ∞ M]
   [IsContMDiffRiemannianBundle I ∞ E (fun x : M ↦ TangentSpace I x)] {m k l : ℕ}
 
-/-- The Riemannian volume and the `L²` metric need only a continuous metric. -/
+/-- The Riemannian volume and the $`L^2` metric need only a continuous metric. -/
 local instance instIsContinuousRiemannianBundleTangentSpaceHodgeDecomposition :
     IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x) :=
   IsContMDiffRiemannianBundle.toIsContinuousRiemannianBundle
     (IB := I) (n := 1) (F := E) (V := fun x : M ↦ TangentSpace I x)
 
-/-- The **`L²` harmonic space** `ℋᵏ⁺¹` of an oriented Riemannian manifold of dimension
-`m = k + 2 + l`: the square-integrable `(k + 1)`-forms which are weakly closed and weakly
+/-- The *$`L^2` harmonic space* $`\mathcal{H}^{k+1}` of an oriented Riemannian manifold of dimension
+$`m = k + 2 + l`: the square-integrable $`(k + 1)`-forms which are weakly closed and weakly
 coclosed. It is the harmonic space of the Hilbert complex formed by the exterior derivative of
-compactly supported smooth `k`-forms and the weak exterior derivative of `(k + 1)`-forms. -/
+compactly supported smooth {lean}`k`-forms and the weak exterior derivative of $`(k + 1)`-forms. -/
 def harmonicSpace (o : Manifold.Orientation I M (Fin m)) (hkl : k + 1 + 1 + l = m) :
     Submodule ℝ (L2Form I M (k + 1)) :=
   LinearPMap.harmonicSpace (toL2Operator (compactlySupportedForms.mextDerivₗ I M k))
@@ -104,7 +112,7 @@ theorem harmonicSpace_def (o : Manifold.Orientation I M (Fin m)) (hkl : k + 1 + 
     harmonicSpace o hkl = (weakExtDeriv o hkl).ker ⊓ (weakCodifferential I M k).ker := by
   rw [harmonicSpace, LinearPMap.harmonicSpace_def, weakCodifferential_def]
 
-/-- An `L²` form lies in the harmonic space exactly when it is weakly closed and weakly
+/-- An $`L^2` form lies in the harmonic space exactly when it is weakly closed and weakly
 coclosed. -/
 @[simp]
 theorem mem_harmonicSpace_iff (o : Manifold.Orientation I M (Fin m)) (hkl : k + 1 + 1 + l = m)
@@ -115,8 +123,8 @@ theorem mem_harmonicSpace_iff (o : Manifold.Orientation I M (Fin m)) (hkl : k + 
 
 variable [T2Space M]
 
-/-- **Harmonic forms are orthogonal to exact and coexact forms.** The harmonic space consists of
-the `L²` forms orthogonal to the exterior derivatives and to the codifferentials of all compactly
+/-- *Harmonic forms are orthogonal to exact and coexact forms.* The harmonic space consists of
+the $`L^2` forms orthogonal to the exterior derivatives and to the codifferentials of all compactly
 supported smooth forms. -/
 theorem harmonicSpace_eq_orthogonal (o : Manifold.Orientation I M (Fin m))
     (hkl : k + 1 + 1 + l = m) :
@@ -126,7 +134,7 @@ theorem harmonicSpace_eq_orthogonal (o : Manifold.Orientation I M (Fin m))
   rw [← Submodule.inf_orthogonal, ← ker_weakCodifferential, ← ker_weakExtDeriv, inf_comm,
     harmonicSpace_def]
 
-/-- An `L²` form in the harmonic space is orthogonal to the Hodge Laplacian of every compactly
+/-- An $`L^2` form in the harmonic space is orthogonal to the Hodge Laplacian of every compactly
 supported smooth form. -/
 theorem inner_toL2Form_hodgeLaplacian_eq_zero (o : Manifold.Orientation I M (Fin m))
     (hkl : k + 1 + 1 + l = m) (hkl' : k + 1 + (l + 1) = m) {u : L2Form I M (k + 1)}
@@ -160,7 +168,7 @@ theorem isClosed_harmonicSpace (o : Manifold.Orientation I M (Fin m))
     IsClosed (harmonicSpace o hkl : Set (L2Form I M (k + 1))) :=
   LinearPMap.isClosed_harmonicSpace (dense_domain_toL2Operator _) (isClosed_weakExtDeriv o hkl)
 
-/-- The harmonic space is closed in the Hilbert space `L²Ωᵏ⁺¹(M)`, so it has an orthogonal
+/-- The harmonic space is closed in the Hilbert space $`L^2\Omega^{k+1}(M)`, so it has an orthogonal
 projection. -/
 instance hasOrthogonalProjection_harmonicSpace (o : Manifold.Orientation I M (Fin m))
     (hkl : k + 1 + 1 + l = m) : (harmonicSpace o hkl).HasOrthogonalProjection :=
@@ -196,7 +204,7 @@ private theorem topologicalClosure_range_adjoint_weakExtDeriv
   rw [LinearPMap.topologicalClosure_range_adjoint_eq_orthogonal_ker (isClosed_weakExtDeriv o hkl)
     (dense_domain_weakExtDeriv o hkl), ker_weakExtDeriv, Submodule.orthogonal_orthogonal_eq_closure]
 
-/-- **Exact and coexact forms are orthogonal**: on an oriented boundaryless manifold, the closures
+/-- *Exact and coexact forms are orthogonal*: on an oriented boundaryless manifold, the closures
 of the exterior derivatives and of the codifferentials of compactly supported smooth forms are
 orthogonal. -/
 theorem isOrtho_topologicalClosure_range_mextDerivₗ_topologicalClosure_range_codifferential
@@ -208,8 +216,8 @@ theorem isOrtho_topologicalClosure_range_mextDerivₗ_topologicalClosure_range_c
   exact LinearPMap.isOrtho_topologicalClosure_range_topologicalClosure_range_adjoint
     (dense_domain_weakExtDeriv o hkl) (range_toL2Operator_mextDerivₗ_le_ker_weakExtDeriv o hkl)
 
-/-- **The Hodge–Kodaira decomposition of weakly closed forms**: on an oriented boundaryless
-manifold, the weakly closed `L²` forms are the sums of a limit of exterior derivatives of
+/-- *The Hodge–Kodaira decomposition of weakly closed forms*: on an oriented boundaryless
+manifold, the weakly closed $`L^2` forms are the sums of a limit of exterior derivatives of
 compactly supported smooth forms and of a form of the harmonic space. -/
 theorem topologicalClosure_range_mextDerivₗ_sup_harmonicSpace (o : Manifold.Orientation I M (Fin m))
     (hkl : k + 1 + 1 + l = m) :
@@ -220,8 +228,8 @@ theorem topologicalClosure_range_mextDerivₗ_sup_harmonicSpace (o : Manifold.Or
   exact LinearPMap.topologicalClosure_range_sup_harmonicSpace (dense_domain_toL2Operator _)
     (isClosed_weakExtDeriv o hkl) (range_toL2Operator_mextDerivₗ_le_ker_weakExtDeriv o hkl)
 
-/-- **The Hodge–Kodaira decomposition**: on an oriented boundaryless Riemannian manifold of
-dimension `m = k + 2 + l`, every square-integrable `(k + 1)`-form is the sum of a limit of
+/-- *The Hodge–Kodaira decomposition*: on an oriented boundaryless Riemannian manifold of
+dimension $`m = k + 2 + l`, every square-integrable $`(k + 1)`-form is the sum of a limit of
 exterior derivatives of compactly supported smooth forms, of a weakly closed and weakly coclosed
 form, and of a limit of codifferentials of compactly supported smooth forms. The three summands
 are pairwise orthogonal. -/
@@ -236,7 +244,7 @@ theorem topologicalClosure_range_sup_harmonicSpace_sup_topologicalClosure_range
     (dense_domain_toL2Operator _) (isClosed_weakExtDeriv o hkl) (dense_domain_weakExtDeriv o hkl)
     (range_toL2Operator_mextDerivₗ_le_ker_weakExtDeriv o hkl)
 
-/-- On an oriented boundaryless manifold, a compactly supported smooth `(k + 1)`-form lies in the
+/-- On an oriented boundaryless manifold, a compactly supported smooth $`(k + 1)`-form lies in the
 harmonic space exactly when it is closed and coclosed. -/
 theorem toL2Form_mem_harmonicSpace_iff (o : Manifold.Orientation I M (Fin m))
     (hkl : k + 1 + 1 + l = m) {l' : ℕ} (hkl' : k + 1 + l' = m)
@@ -248,8 +256,8 @@ theorem toL2Form_mem_harmonicSpace_iff (o : Manifold.Orientation I M (Fin m))
     toL2Form_mem_ker_weakCodifferential_iff o hkl', ← coe_mextDerivₗ, ← coe_codifferential,
     Submodule.coe_eq_zero, Submodule.coe_eq_zero]
 
-/-- On an oriented boundaryless Riemannian manifold, a compactly supported smooth `(k + 1)`-form
-lies in the `L²` harmonic space exactly when it is harmonic. -/
+/-- On an oriented boundaryless Riemannian manifold, a compactly supported smooth $`(k + 1)`-form
+lies in the $`L^2` harmonic space exactly when it is harmonic. -/
 theorem toL2Form_mem_harmonicSpace_iff_mem_harmonicForms (o : Manifold.Orientation I M (Fin m))
     (hkl : k + 1 + 1 + l = m) {l' : ℕ} (hkl' : k + 1 + l' = m)
     (α : compactlySupportedForms I M (k + 1)) :

@@ -8,38 +8,46 @@ module
 public import TauCeti.Geometry.Manifold.Riemannian.Immersion.SecondFundamentalForm.Basic
 public import TauCeti.Geometry.Manifold.Riemannian.Immersion.SecondFundamentalForm.Norm
 public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.AlongMap.Metric
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Weingarten equation for an immersion into a Riemannian manifold
 
-Let `f : M → N` be a map into a manifold with a Riemannian metric and a metric-compatible
-covariant derivative `∇` on `TN`. For a field `ν` along `f` which is normal near `x`, the shape
-operator `S_ν` (`TauCeti.immersionShapeOperator`) and the second fundamental form `B`
-(`TauCeti.immersionSecondFundamentalForm`) are paired by the **Weingarten equation**
+Let $`f : M \to N` be a map into a manifold with a Riemannian metric and a metric-compatible
+covariant derivative $`\nabla` on $`TN`. For a field $`\nu` along $`f` which is normal near $`x`,
+the shape operator $`S_{\nu}` ({name}`TauCeti.immersionShapeOperator`) and the second fundamental
+form $`B` ({name}`TauCeti.immersionSecondFundamentalForm`) are paired by the *Weingarten equation*
 
-`⟪S_ν X, df Y⟫ = ⟪B(X, Y), ν⟫`.
+$`\langle S_{\nu} X, \operatorname{df}(Y) \rangle = \langle B(X, Y), \nu \rangle`.
 
-The proof differentiates `⟪ν, df Y⟫ = 0` in the direction `X` with the metric product rule
-along `f` (`CovariantDerivative.IsMetricCompatible.mvfderiv_inner_alongMap`): the tangential part
-of `∇_X ν` is `-S_ν X` and the normal part of `∇_X (df Y)` is `B(X, Y)`.
+The proof differentiates $`\langle \nu, \operatorname{df}(Y) \rangle = 0` in the direction $`X` with
+the metric product rule along $`f`
+({name}`CovariantDerivative.IsMetricCompatible.mvfderiv_inner_alongMap`): the tangential part of
+$`\nabla_X \nu` is $`-S_{\nu} X` and the normal part of $`\nabla_X (\operatorname{df}(Y))` is
+$`B(X, Y)`.
 
 For a torsion-free connection the second fundamental form is symmetric
-(`TauCeti.immersionSecondFundamentalForm_comm`), so the shape operator is self-adjoint:
-`⟪S_ν X, df Y⟫ = ⟪df X, S_ν Y⟫`. Both apply to the Levi-Civita connection of `N`.
+({name}`TauCeti.immersionSecondFundamentalForm_comm`), so the shape operator is self-adjoint:
+$`\langle S_{\nu} X, \operatorname{df}(Y) \rangle = \langle \operatorname{df}(X), S_{\nu} Y \rangle`.
+Both apply to the Levi-Civita connection of $`N`.
 
-For a map which is `C²` at `x`, extending tangent vectors at `x` to local fields gives the
-pointwise form `⟪∇_v ν, df w⟫ = -⟪B_x(v, w), ν⟫` with the pointwise second fundamental form
-`B_x` (`TauCeti.immersionSecondFundamentalFormAt`).
+For a map which is $`C^2` at $`x`, extending tangent vectors at $`x` to local fields gives the
+pointwise form
+$`\langle \nabla_v \nu, \operatorname{df}(w) \rangle = -\langle B_x(v, w), \nu \rangle` with the
+pointwise second fundamental form $`B_x` ({name}`TauCeti.immersionSecondFundamentalFormAt`).
 
 ## Main results
 
-* `TauCeti.inner_immersionShapeOperator_mfderiv`: the Weingarten equation.
-* `TauCeti.inner_immersionShapeOperator_mfderiv_comm`: self-adjointness of the shape operator.
-* `TauCeti.inner_alongMap_mfderiv_of_eventually_mem`: the pointwise Weingarten equation.
+* {forward}`TauCeti.inner_immersionShapeOperator_mfderiv`: the Weingarten equation.
+* {forward}`TauCeti.inner_immersionShapeOperator_mfderiv_comm`: self-adjointness of the shape
+  operator.
+* {forward}`TauCeti.inner_alongMap_mfderiv_of_eventually_mem`: the pointwise Weingarten equation.
 
 ## References
 
-* J. M. Lee, *Introduction to Riemannian Manifolds*, second edition, Chapter 8.
+* J. M. Lee, _Introduction to Riemannian Manifolds_, second edition, Chapter 8.
 -/
 
 public section
@@ -62,9 +70,10 @@ variable
   [IsContMDiffRiemannianBundle J 1 F (fun y : N ↦ TangentSpace J y)]
   {cov : CovariantDerivative J F (fun y : N ↦ TangentSpace J y)} {f : M → N} {x : M}
 
-/-- **The Weingarten equation.** For a metric-compatible covariant derivative, a map `f`
-differentiable at `x`, a field `ν` along `f` which is normal near `x`, and a field `Y` such that
-`df Y` has a differentiable reading at `x`, `⟪S_ν X, df Y⟫ = ⟪B(X, Y), ν⟫` at `x`. -/
+/-- *The Weingarten equation.* For a metric-compatible covariant derivative, a map {lean}`f`
+differentiable at {lean}`x`, a field {lean}`ν` along {lean}`f` which is normal near {lean}`x`, and a
+field {lean}`Y` such that $`\operatorname{df}(Y)` has a differentiable reading at {lean}`x`,
+$`\langle S_{\nu} X, \operatorname{df}(Y) \rangle = \langle B(X, Y), \nu \rangle` at {lean}`x`. -/
 theorem inner_immersionShapeOperator_mfderiv
     (hcov : CovariantDerivative.IsMetricCompatible (I := J) (V := fun y : N ↦ TangentSpace J y) cov)
     (hf : MDifferentiableAt I J f x) {ν : Π y : M, TangentSpace J (f y)}
@@ -86,10 +95,13 @@ theorem inner_immersionShapeOperator_mfderiv
     hN, real_inner_comm _ (ν x), ← inner_immersionSecondFundamentalForm_of_mem X Y hνx] at hd
   linarith
 
-/-- **The shape operator is self-adjoint.** For a metric-compatible torsion-free covariant
-derivative (the Levi-Civita connection), a map `f` which is `C²` at `x`, a field `ν` along `f`
-normal near `x`, and vector fields `X`, `Y` differentiable at `x` such that `df X` and `df Y` have
-differentiable readings at `x`, `⟪S_ν X, df Y⟫ = ⟪df X, S_ν Y⟫` at `x`. -/
+/-- *The shape operator is self-adjoint.* For a metric-compatible torsion-free covariant derivative
+(the Levi-Civita connection), a map {lean}`f` which is $`C^2` at {lean}`x`, a field {lean}`ν` along
+{lean}`f` normal near {lean}`x`, and vector fields {lean}`X`, {lean}`Y` differentiable at {lean}`x`
+such that $`\operatorname{df}(X)` and $`\operatorname{df}(Y)` have differentiable readings at
+{lean}`x`,
+$`\langle S_{\nu} X, \operatorname{df}(Y) \rangle = \langle \operatorname{df}(X), S_{\nu} Y \rangle`
+at {lean}`x`. -/
 theorem inner_immersionShapeOperator_mfderiv_comm [CompleteSpace E] [IsManifold I 2 M]
     (hcov : CovariantDerivative.IsMetricCompatible (I := J) (V := fun y : N ↦ TangentSpace J y) cov)
     (ht : cov.IsTorsionFree) (hf : ContMDiffAt I J 2 f x)
@@ -110,9 +122,10 @@ theorem inner_immersionShapeOperator_mfderiv_comm [CompleteSpace E] [IsManifold 
     inner_immersionShapeOperator_mfderiv hcov hf1 hν hνn Y hdX,
     immersionSecondFundamentalForm_comm ht hf hX hY]
 
-/-- **The Weingarten equation, pointwise.** For a metric-compatible connection, a map `f` which is
-`C²` at `x` and a field `ν` along `f` which is normal near `x` with differentiable reading at `x`,
-`⟪∇_v ν, df w⟫ = -⟪B_x(v, w), ν⟫`. -/
+/-- *The Weingarten equation, pointwise.* For a metric-compatible connection, a map {lean}`f` which
+is $`C^2` at {lean}`x` and a field {lean}`ν` along {lean}`f` which is normal near {lean}`x` with
+differentiable reading at {lean}`x`,
+$`\langle \nabla_v \nu, \operatorname{df}(w) \rangle = -\langle B_x(v, w), \nu \rangle`. -/
 theorem inner_alongMap_mfderiv_of_eventually_mem [FiniteDimensional ℝ E] [IsManifold I 2 M]
     (hcov : CovariantDerivative.IsMetricCompatible (I := J) (V := fun y : N ↦ TangentSpace J y) cov)
     (hf : ContMDiffAt I J 2 f x) {ν : Π y : M, TangentSpace J (f y)}

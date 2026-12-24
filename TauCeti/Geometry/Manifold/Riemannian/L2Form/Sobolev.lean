@@ -11,45 +11,52 @@ public import TauCeti.Geometry.Manifold.VectorBundle.Sobolev.BesselPotential
 import TauCeti.Analysis.Sobolev.BesselPotential.Duality
 import TauCeti.Geometry.Manifold.Sobolev.L2
 import TauCeti.Topology.VectorBundle.Riemannian.Hermitian
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# `L²` forms in the Sobolev spaces of a square chart partition
+# $`L^2` forms in the Sobolev spaces of a square chart partition
 
-Let `M` be a Riemannian manifold without boundary, modelled on `ℝⁿ`, with a smooth metric, and let
-`A` be a square chart partition of the bundle of `k`-forms
-(`TauCeti.SquareChartPartition`): finitely many charts with frames and cutoffs `χᵢ` with
-`∑ᵢ χᵢ² = 1`, so that `M` is compact. An `L²` form `u` acts on test forms through the metric,
-`β ↦ ⟪u, β⟫` (`TauCeti.L2Form.testPairing`), and this functional is `H^s` with respect to `A`
-when its localizations `χᵢ uᵢⱼ` in the charts of `A` lie in `H^s(ℝⁿ)`
-(`TauCeti.SquareChartPartition.MemSobolev`), with norm `(∑ᵢⱼ ‖χᵢ uᵢⱼ‖²_{H^s})^{1/2}`
-(`TauCeti.SquareChartPartition.sobolevSpace`).
+Let $`M` be a Riemannian manifold without boundary, modelled on $`\mathbb{R}^n`, with a smooth
+metric, and let $`A` be a square chart partition of the bundle of $`k`-forms
+({name}`TauCeti.SquareChartPartition`): finitely many charts with frames and cutoffs $`\chi_i` with
+$`\sum_i \chi_i^2 = 1`, so that $`M` is compact. An $`L^2` form $`u` acts on test forms through the
+metric, $`\beta \mapsto \langle u, \beta \rangle` ({name}`TauCeti.L2Form.testPairing`), and this
+functional is $`H^s` with respect to $`A` when its localizations $`\chi_i u_{ij}` in the charts of
+$`A` lie in $`H^s(\mathbb{R}^n)` ({name}`TauCeti.SquareChartPartition.MemSobolev`), with norm
+$`\left(\sum_{ij} \|\chi_i u_{ij}\|_{H^s}^2\right)^{1/2}`
+({name}`TauCeti.SquareChartPartition.sobolevSpace`).
 
-This file compares the norm of `L²Ωᵏ(M)` with the norm of `H⁰`. The functional of every `L²` form
-is `H⁰` (`TauCeti.L2Form.memSobolev_zero_testPairing`), and the `L²` norm of `u` is bounded by a
-constant times the `H⁰` norm of its functional
-(`TauCeti.L2Form.exists_norm_le_mul_norm_ofMemSobolev_zero`). Indeed
-`⟪u, β⟫ = ∑ᵢⱼ Re ⟨χᵢ uᵢⱼ, βᵢⱼ⟩` for the localizations `βᵢⱼ` of a test form `β`
-(`TauCeti.SquareChartPartition.reconstruction_localization`), and `‖βᵢⱼ‖_{L²} ≤ C ‖β‖_{L²}`: in the
-`i`-th chart, the frame coordinates of `β` are bounded by its Gram norm over the compact support of
-`χᵢ`, and Lebesgue measure is bounded there by the Riemannian volume. Since test forms are dense in
-`L²Ωᵏ(M)`, the bound `|⟪u, v⟫| ≤ C ‖u‖_{H⁰} ‖v‖` extends to all `v`, in particular to `v = u`.
+This file compares the norm of $`L^2\Omega^k(M)` with the norm of $`H^0`. The functional of every
+$`L^2` form is $`H^0` ({forward}`TauCeti.L2Form.memSobolev_zero_testPairing`), and the $`L^2` norm
+of $`u` is bounded by a constant times the $`H^0` norm of its functional
+({forward}`TauCeti.L2Form.exists_norm_le_mul_norm_ofMemSobolev_zero`). Indeed
+$`\langle u, \beta \rangle = \sum_{ij} \operatorname{Re} \langle \chi_i u_{ij}, \beta_{ij} \rangle`
+for the localizations $`\beta_{ij}` of a test form $`\beta`
+({name}`TauCeti.SquareChartPartition.reconstruction_localization`), and
+$`\|\beta_{ij}\|_{L^2} \le C \|\beta\|_{L^2}`: in the $`i`-th chart, the frame coordinates of
+$`\beta` are bounded by its Gram norm over the compact support of $`\chi_i`, and Lebesgue measure is
+bounded there by the Riemannian volume. Since test forms are dense in $`L^2\Omega^k(M)`, the bound
+$`|\langle u, v \rangle| \le C \|u\|_{H^0} \|v\|` extends to all $`v`, in particular to $`v = u`.
 
-Through the compact inclusions between the Sobolev spaces of `A`
-(`TauCeti.SquareChartPartition.isCompactOperator_inclusion`), this comparison turns bounds in `H^s`,
-`s > 0`, into compactness in `L²Ωᵏ(M)`; for the Hodge Laplacian this is
-`TauCeti.Geometry.Manifold.Riemannian.L2Form.Laplacian.CompactResolvent`.
+Through the compact inclusions between the Sobolev spaces of $`A`
+({name (scope := "TauCeti.Geometry.Manifold.VectorBundle.Sobolev.Rellich.BesselPotential")}`TauCeti.SquareChartPartition.isCompactOperator_inclusion`),
+this comparison turns bounds in $`H^s`, $`s > 0`, into compactness in $`L^2\Omega^k(M)`; for the
+Hodge Laplacian this is
+{module -checked}`TauCeti.Geometry.Manifold.Riemannian.L2Form.Laplacian.CompactResolvent`.
 
 ## Main results
 
-* `TauCeti.L2Form.memSobolev_zero_testPairing`: the functional of an `L²` form is `H⁰`.
-* `TauCeti.L2Form.exists_norm_le_mul_norm_ofMemSobolev_zero`: the `L²` norm of a form is bounded
-  by the `H⁰` norm of its functional.
+* {forward}`TauCeti.L2Form.memSobolev_zero_testPairing`: the functional of an $`L^2` form is $`H^0`.
+* {forward}`TauCeti.L2Form.exists_norm_le_mul_norm_ofMemSobolev_zero`: the $`L^2` norm of a form is
+  bounded by the $`H^0` norm of its functional.
 
 ## References
 
-* M. E. Taylor, *Partial Differential Equations I*, 2nd ed., Springer, 2011, Chapter 4, §3
+* M. E. Taylor, _Partial Differential Equations I_, 2nd ed., Springer, 2011, Chapter 4, §3
   (Sobolev spaces of sections of vector bundles over compact manifolds, defined through charts,
-  local frames and a partition of unity; `H⁰` is `L²`).
+  local frames and a partition of unity; $`H^0` is $`L^2`).
 -/
 
 public section
@@ -68,7 +75,7 @@ variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CoordinateSpa
     (fun x : M ↦ TangentSpace 𝓘(ℝ, CoordinateSpace n) x)]
   [MeasurableSpace M] [BorelSpace M] [SecondCountableTopology M] [T2Space M]
 
-/-- The Riemannian volume and the `L²` metric need only a continuous metric. -/
+/-- The Riemannian volume and the $`L^2` metric need only a continuous metric. -/
 local instance instIsContinuousRiemannianBundleTangentSpaceL2FormSobolev :
     IsContinuousRiemannianBundle (CoordinateSpace n)
       (fun x : M ↦ TangentSpace 𝓘(ℝ, CoordinateSpace n) x) :=
@@ -83,9 +90,9 @@ variable {ι : Type*} [Fintype ι]
     (fun x : M ↦ TangentSpace 𝓘(ℝ, CoordinateSpace n) x [⋀^Fin k]→L[ℝ] Trivial M ℝ x))
 
 omit [MeasurableSpace M] [BorelSpace M] [SecondCountableTopology M] [T2Space M] in
-/-- On the `i`-th chart source, the `i`-th test localization of a test form, read on `M`, is
-bounded by a multiple of its Gram norm: over the support of the `i`-th cutoff, the frame
-coordinates of a test form are bounded by its Gram norm. -/
+/-- On the {lean}`i`-th chart source, the {lean}`i`-th test localization of a test form, read on
+{lean}`M`, is bounded by a multiple of its Gram norm: over the support of the {lean}`i`-th cutoff,
+the frame coordinates of a test form are bounded by its Gram norm. -/
 private theorem exists_norm_testLocalization_le (i : ι)
     (j : Fin (Module.finrank ℝ (CoordinateSpace n [⋀^Fin k]→L[ℝ] ℝ))) :
     ∃ D : ℝ≥0, ∀ (β : BundleTest 𝓘(ℝ, CoordinateSpace n)
@@ -114,9 +121,9 @@ private theorem exists_norm_testLocalization_le (i : ι)
     (A.chartData i).chart.left_inv hx, Complex.norm_real, norm_mul]
   simpa [Module.Basis.coord_apply] using h
 
-/-- The test localizations of a test form are bounded in `L²` by its `L²` norm: in the chart, its
-frame coordinates are bounded by its Gram norm over the compact support of the cutoff, and Lebesgue
-measure is bounded there by the Riemannian volume. -/
+/-- The test localizations of a test form are bounded in $`L^2` by its $`L^2` norm: in the chart,
+its frame coordinates are bounded by its Gram norm over the compact support of the cutoff, and
+Lebesgue measure is bounded there by the Riemannian volume. -/
 private theorem exists_eLpNorm_testLocalization_le (i : ι)
     (j : Fin (Module.finrank ℝ (CoordinateSpace n [⋀^Fin k]→L[ℝ] ℝ))) :
     ∃ C : ℝ≥0, ∀ β : BundleTest 𝓘(ℝ, CoordinateSpace n) (CoordinateSpace n [⋀^Fin k]→L[ℝ] ℝ)
@@ -143,16 +150,16 @@ private theorem exists_eLpNorm_testLocalization_le (i : ι)
   · rw [norm_norm]
     exact hD β x hx
 
-/-- The functional of an `L²` form is `H⁰` with respect to every square chart partition of the
+/-- The functional of an $`L^2` form is $`H^0` with respect to every square chart partition of the
 bundle of forms. -/
 theorem memSobolev_zero_testPairing (u : L2Form 𝓘(ℝ, CoordinateSpace n) M k) :
     A.MemSobolev 0 (testPairing u) :=
   A.memSobolev_iff_forall_isLocallySobolevAt.2 (isLocallySobolevAt_zero_testPairing u)
 
-/-- **The `L²` norm is bounded by the `H⁰` norm.** For a square chart partition of the bundle of
-`k`-forms, the `L²` norm of a `k`-form `u` is bounded by a constant times the `H⁰` norm of its
-functional `β ↦ ⟪u, β⟫` on test forms, the norm `(∑ᵢⱼ ‖χᵢ uᵢⱼ‖²_{L²})^{1/2}` of its
-localizations. -/
+/-- *The $`L^2` norm is bounded by the $`H^0` norm.* For a square chart partition of the bundle of
+{lean}`k`-forms, the $`L^2` norm of a {lean}`k`-form $`u` is bounded by a constant times the $`H^0`
+norm of its functional $`\beta \mapsto \langle u, \beta \rangle` on test forms, the norm
+$`\left(\sum_{ij} \|\chi_i u_{ij}\|_{L^2}^2\right)^{1/2}` of its localizations. -/
 theorem exists_norm_le_mul_norm_ofMemSobolev_zero :
     ∃ C : ℝ, ∀ u : L2Form 𝓘(ℝ, CoordinateSpace n) M k,
       ‖u‖ ≤ C * ‖A.ofMemSobolev 0 (memSobolev_zero_testPairing A u)‖ := by

@@ -9,42 +9,47 @@ public import TauCeti.Geometry.Manifold.Riemannian.Geodesic.Exponential
 public import TauCeti.Geometry.Manifold.Riemannian.Jacobi.Uniqueness
 import TauCeti.Geometry.Manifold.Riemannian.Jacobi.Variation
 import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.AlongCurve.Surface
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Jacobi fields and the differential of the exponential map
 
-Let `p` be a point of a Riemannian manifold and `v, w ∈ T_p M`. Along the radial geodesic
-`γ(t) = exp_p (t v)`, defined on the maximal geodesic interval of `v`, the field
+Let $`p` be a point of a Riemannian manifold and $`v, w \in T_p M`. Along the radial geodesic
+$`\gamma(t) = \exp_p(t(v))`, defined on the maximal geodesic interval of $`v`, the field
 
-`J(t) = d(exp_p)_{t v} (t w)`
+$`J(t) = d(\exp_p)_{t v} (t w)`
 
-is the Jacobi field with initial data `J(0) = 0` and `D_t J(0) = w`. It is the variation field of
-the family of radial geodesics `t ↦ exp_p (t (v + q w))`, so it is a Jacobi field by
-`TauCeti.Manifold.isJacobiFieldOn_variationField`. Its initial covariant derivative is computed by
-the symmetry lemma `D_t ∂_q = D_q ∂_t`: at `t = 0` the transverse curve is constant at `p` and the
-initial velocities `v + q w` form an affine path in `T_p M` with derivative `w`.
+is the Jacobi field with initial data $`J(0) = 0` and $`D_t J(0) = w`. It is the variation field of
+the family of radial geodesics $`t \mapsto \exp_p(t (v + q w))`, so it is a Jacobi field by
+{name}`TauCeti.Manifold.isJacobiFieldOn_variationField`. Its initial covariant derivative is
+computed by the symmetry lemma $`D_t \partial_q = D_q \partial_t`: at $`t = 0` the transverse curve
+is constant at $`p` and the initial velocities $`v + q w` form an affine path in $`T_p M` with
+derivative $`w`.
 
-By uniqueness of Jacobi fields with given initial data, every Jacobi field `X` along `γ` with
-`X(0) = 0` and `D_t X(0) = w` is `X(t) = d(exp_p)_{t v} (t w)`. Thus the differential of the
-exponential map is computed by solving the Jacobi equation. This identification is the link
-between the kernel of `d(exp_p)` and Jacobi fields vanishing at two parameters, that is, conjugate
-points along `γ`, and it is the input for the expansion of the metric in normal coordinates. No
-completeness is assumed: everything happens on the natural domain of `exp_p`.
+By uniqueness of Jacobi fields with given initial data, every Jacobi field $`X` along $`\gamma` with
+$`X(0) = 0` and $`D_t X(0) = w` is $`X(t) = d(\exp_p)_{t v} (t w)`. Thus the differential of the
+exponential map is computed by solving the Jacobi equation. This identification is the link between
+the kernel of $`d(\exp_p)` and Jacobi fields vanishing at two parameters, that is, conjugate points
+along $`\gamma`, and it is the input for the expansion of the metric in normal coordinates. No
+completeness is assumed: everything happens on the natural domain of $`\exp_p`.
 
 ## Main results
 
-* `TauCeti.Manifold.isJacobiFieldOn_mfderiv_riemannianExp`: `t ↦ d(exp_p)_{t v} (t w)` is a
-  Jacobi field along `t ↦ exp_p (t v)` on the maximal geodesic interval of `v`.
-* `TauCeti.Manifold.alongCurveWithin_mfderiv_riemannianExp_zero`: its covariant derivative at
-  `t = 0` is `w`.
-* `TauCeti.Manifold.IsJacobiFieldOn.eq_mfderiv_riemannianExp`: a Jacobi field along the radial
-  geodesic with initial data `(0, w)` is `t ↦ d(exp_p)_{t v} (t w)`.
+* {forward}`TauCeti.Manifold.isJacobiFieldOn_mfderiv_riemannianExp`:
+  $`t \mapsto d(\exp_p)_{t v} (t w)` is a Jacobi field along $`t \mapsto \exp_p(t v)` on the maximal
+  geodesic interval of $`v`.
+* {forward}`TauCeti.Manifold.alongCurveWithin_mfderiv_riemannianExp_zero`: its covariant derivative
+  at $`t = 0` is $`w`.
+* {forward}`TauCeti.Manifold.IsJacobiFieldOn.eq_mfderiv_riemannianExp`: a Jacobi field along the
+  radial geodesic with initial data $`(0, w)` is $`t \mapsto d(\exp_p)_{t v} (t w)`.
 
 ## References
 
-* J. M. Lee, *Introduction to Riemannian Manifolds*, 2nd ed., Springer GTM 176 (2018),
+* J. M. Lee, _Introduction to Riemannian Manifolds_, 2nd ed., Springer GTM 176 (2018),
   Proposition 10.10.
-* M. P. do Carmo, *Riemannian Geometry*, Birkhäuser, 1992, Ch. 5, Corollary 2.5.
+* M. P. do Carmo, _Riemannian Geometry_, Birkhäuser, 1992, Ch. 5, Corollary 2.5.
 -/
 
 public section
@@ -64,14 +69,14 @@ variable
   [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
   [IsContMDiffRiemannianBundle I ∞ E (fun x : M ↦ TangentSpace I x)]
 
-/-- The radial variation `t ↦ exp_p (t (v + q w))` whose variation field at `q = 0` is
-`t ↦ d(exp_p)_{t v} (t w)`. -/
+/-- The radial variation $`t \mapsto \exp_p(t (v + q w))` whose variation field at $`q = 0` is
+$`t \mapsto d(\exp_p)_{t v} (t w)`. -/
 private abbrev radialFamily (p : M) (v w : TangentSpace I p) (q t : ℝ) : M :=
   riemannianExp I M p (t • (v + q • w))
 
-/-- **The differential of the exponential map along a ray is a Jacobi field.** For
-`v, w ∈ T_p M`, the field `t ↦ d(exp_p)_{t v} (t w)` is a Jacobi field along the radial geodesic
-`t ↦ exp_p (t v)` on the maximal geodesic interval of `v`. -/
+/-- *The differential of the exponential map along a ray is a Jacobi field.* For $`v, w \in T_p M`,
+the field $`t \mapsto d(\exp_p)_{t v} (t w)` is a Jacobi field along the radial geodesic
+$`t \mapsto \exp_p(t v)` on the maximal geodesic interval of {lean}`v`. -/
 theorem isJacobiFieldOn_mfderiv_riemannianExp (p : M) (v w : TangentSpace I p) :
     IsJacobiFieldOn I (fun t : ℝ ↦ riemannianExp I M p (t • v))
       (fun t ↦ mfderiv 𝓘(ℝ, TangentSpace I p) I (riemannianExp I M p) (t • v) (t • w))
@@ -85,7 +90,7 @@ theorem isJacobiFieldOn_mfderiv_riemannianExp (p : M) (v w : TangentSpace I p) :
   rw [radialVariation_zero hF] at hJ
   exact hJ.congr fun t ht ↦ (variationField_radialVariation hF ht).symm
 
-/-- The variation field of the radial family has covariant derivative `w` at `t = 0`. -/
+/-- The variation field of the radial family has covariant derivative {lean}`w` at $`t = 0`. -/
 private theorem alongCurve_variationField_radialFamily_zero (p : M) (v w : TangentSpace I p) :
     alongCurve (leviCivitaConnection I M) (radialFamily (I := I) p v w 0)
       (variationField I (radialFamily (I := I) p v w)) 0 = w := by
@@ -109,7 +114,7 @@ private theorem alongCurve_variationField_radialFamily_zero (p : M) (v w : Tange
     (Eventually.of_forall hvel)).trans (alongCurve_const_of_hasDerivAt _ p
       (by simpa using ((hasDerivAt_id (0 : ℝ)).smul_const w).const_add v))
 
-/-- **The initial covariant derivative of `t ↦ d(exp_p)_{t v} (t w)` is `w`.** -/
+/-- *The initial covariant derivative of $`t \mapsto d(\exp_p)_{t v} (t w)` is {lean}`w`.* -/
 @[simp] theorem alongCurveWithin_mfderiv_riemannianExp_zero (p : M) (v w : TangentSpace I p) :
     alongCurveWithin (leviCivitaConnection I M) (fun t : ℝ ↦ riemannianExp I M p (t • v))
       (fun t ↦ mfderiv 𝓘(ℝ, TangentSpace I p) I (riemannianExp I M p) (t • v) (t • w))
@@ -132,10 +137,10 @@ private theorem alongCurve_variationField_radialFamily_zero (p : M) (v w : Tange
   exact (alongCurve_congr _ (F 0) _ hfield).trans
     (alongCurve_variationField_radialFamily_zero p v w)
 
-/-- **Jacobi fields along a radial geodesic compute the differential of the exponential map.**
-Let `X` be a Jacobi field along `t ↦ exp_p (t v)` on a preconnected parameter set `s` inside the
-maximal geodesic interval of `v` and containing `0`. If `X(0) = 0` and `D_t X(0) = w`, then
-`X(t) = d(exp_p)_{t v} (t w)` for every `t ∈ s`. -/
+/-- *Jacobi fields along a radial geodesic compute the differential of the exponential map.* Let
+{lean}`X` be a Jacobi field along $`t \mapsto \exp_p(t v)` on a preconnected parameter set {lean}`s`
+inside the maximal geodesic interval of {lean}`v` and containing $`0`. If $`X(0) = 0` and
+$`D_t X(0) = w`, then $`X(t) = d(\exp_p)_{t v} (t w)` for every $`t \in s`. -/
 theorem IsJacobiFieldOn.eq_mfderiv_riemannianExp {p : M} {v w : TangentSpace I p}
     {X : ∀ t : ℝ, TangentSpace I (riemannianExp I M p (t • v))} {s : Set ℝ}
     (hX : IsJacobiFieldOn I (fun t : ℝ ↦ riemannianExp I M p (t • v)) X s)

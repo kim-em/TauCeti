@@ -12,75 +12,86 @@ import TauCeti.Analysis.InnerProductSpace.Gram.Pair
 import TauCeti.Geometry.Manifold.Riemannian.Basic
 import TauCeti.Geometry.Manifold.Riemannian.Geodesic.ConstantSpeed
 import TauCeti.Geometry.Manifold.Riemannian.Jacobi.Tangential
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Comparison estimates for Jacobi fields
 
 ## An upper curvature bound
 
-Let `J` be a Jacobi field along a geodesic `γ`, and let `ct_κ = s_κ' / s_κ` be the logarithmic
-derivative of the model sine `s_κ` of constant curvature `κ`. The Jacobi equation and the
-Riccati equation `ct_κ' = -ct_κ² - κ` give, wherever `s_κ(t - a) ≠ 0`,
+Let $`J` be a Jacobi field along a geodesic $`\gamma`, and let
+$`ct_{\kappa} = s_{\kappa}' / s_{\kappa}` be the logarithmic derivative of the model sine
+$`s_{\kappa}` of constant curvature $`\kappa`. The Jacobi equation and the Riccati equation
+$`ct_{\kappa}' = -ct_{\kappa}^2 - \kappa` give, wherever $`s_{\kappa}(t - a) \ne 0`,
 
-`(⟨D_t J, J⟩ - ct_κ(t - a) |J|²)' = |D_t J - ct_κ(t - a) J|² + κ |J|² - ⟨R(J, γ')γ', J⟩`.
+$`(\langle D_t J, J\rangle - ct_{\kappa}(t - a) |J|^2)' = |D_t J - ct_{\kappa}(t - a) J|^2 + \kappa |J|^2 - \langle R(J, \gamma')\gamma', J\rangle`.
 
-If `⟨R(J, γ')γ', J⟩ ≤ κ |J|²`, this derivative is nonnegative, so `⟨D_t J, J⟩ - ct_κ(t - a) |J|²`
-is nondecreasing. For a unit-speed geodesic and a field normal to it, the hypothesis is the
-sectional curvature bound `K(J, γ') ≤ κ`. If moreover `J(a) = 0`, this function tends to zero as
-`t` decreases to `a`, which gives
+If $`\langle R(J, \gamma')\gamma', J\rangle \le \kappa |J|^2`, this derivative is nonnegative, so
+$`\langle D_t J, J\rangle - ct_{\kappa}(t - a) |J|^2` is nondecreasing. For a unit-speed geodesic
+and a field normal to it, the hypothesis is the sectional curvature bound
+$`K(J, \gamma') \le \kappa`. If moreover $`J(a) = 0`, this function tends to zero as $`t` decreases
+to $`a`, which gives
 
-`ct_κ(t - a) |J(t)|² ≤ ⟨D_t J(t), J(t)⟩`
+$`ct_{\kappa}(t - a) |J(t)|^2 \le \langle D_t J(t), J(t)\rangle`
 
-for `t > a` before the first positive zero of `s_κ`. Since `⟨D_t J, J⟩ = |J| |J|'` where `J ≠ 0`,
-this bounds the logarithmic derivative of `|J|` from below by that of `s_κ(t - a)`. Covariant
-derivatives are taken within the parameter set, so the statements apply to closed intervals.
+for $`t > a` before the first positive zero of $`s_{\kappa}`. Since
+$`\langle D_t J, J\rangle = |J| |J|'` where $`J \ne 0`, this bounds the logarithmic derivative of
+$`|J|` from below by that of $`s_{\kappa}(t - a)`. Covariant derivatives are taken within the
+parameter set, so the statements apply to closed intervals.
 
 ## Rauch comparison
 
-Integrating the cotangent comparison: since `(s_κ(t - a)²)' = 2 ct_κ(t - a) s_κ(t - a)²` and
-`(|J|²)' = 2⟨D_t J, J⟩`, the ratio `|J(t)|² / s_κ(t - a)²` is nondecreasing for `t > a` before
-the first positive zero of `s_κ`, that is on `(a, a + π/√κ)` if `κ > 0` and for all `t > a` if
-`κ ≤ 0`, within the parameter set. This includes any zero of `J`. As `t` decreases to `a`,
-`|J(t)| / (t - a)` tends to `|D_t J(a)|` by `IsJacobiFieldOn.tendsto_norm_div_sub_nhdsGT` and
-`s_κ(t - a) / (t - a)` tends to `1`. Hence
+Integrating the cotangent comparison: since
+$`(s_{\kappa}(t - a)^2)' = 2 ct_{\kappa}(t - a) s_{\kappa}(t - a)^2` and
+$`(|J|^2)' = 2\langle D_t J, J\rangle`, the ratio $`|J(t)|^2 / s_{\kappa}(t - a)^2` is nondecreasing
+for $`t > a` before the first positive zero of $`s_{\kappa}`, that is on
+$`(a, a + \pi/\sqrt{\kappa})` if $`\kappa > 0` and for all $`t > a` if $`\kappa \le 0`, within the
+parameter set. This includes any zero of $`J`. As $`t` decreases to $`a`, $`|J(t)| / (t - a)` tends
+to $`|D_t J(a)|` by
+{name (full := TauCeti.Manifold.IsJacobiFieldOn.tendsto_norm_div_sub_nhdsGT)}`IsJacobiFieldOn.tendsto_norm_div_sub_nhdsGT`
+and $`s_{\kappa}(t - a) / (t - a)` tends to $`1`. Hence
 
-`s_κ(t - a) |D_t J(a)| ≤ |J(t)|`,
+$`s_{\kappa}(t - a) |D_t J(a)| \le |J(t)|`,
 
 the Rauch comparison under an upper curvature bound. In particular a Jacobi field with
-`J(a) = 0` and `D_t J(a) ≠ 0` has no zero before the first positive zero of the model sine.
+$`J(a) = 0` and $`D_t J(a) \ne 0` has no zero before the first positive zero of the model sine.
 
 ## Nonpositive curvature
 
 The norm-convexity theorem
-`IsJacobiFieldOn.convexOn_norm_of_sectionalCurvature_nonpos` applies to the radial
-Jacobi field `J(t) = d(exp_p)_(tv)(tw)`. Convexity and `J(0) = 0`
-show that `|J(t)| / t` cannot decrease for positive time. Continuity of `d(exp_p)` at the
-origin then gives `norm_le_norm_mfderiv_riemannianExp_of_sectionalCurvature_nonpos`:
-`|d(exp_p)_v(w)| ≥ |w|` on the natural exponential domain.
+{name (full := TauCeti.Manifold.IsJacobiFieldOn.convexOn_norm_of_sectionalCurvature_nonpos)}`IsJacobiFieldOn.convexOn_norm_of_sectionalCurvature_nonpos`
+applies to the radial Jacobi field $`J(t) = d(\exp_p)_{tv}(tw)`. Convexity and $`J(0) = 0` show that
+$`|J(t)| / t` cannot decrease for positive time. Continuity of $`d(\exp_p)` at the origin then gives
+{forward (full := TauCeti.Manifold.norm_le_norm_mfderiv_riemannianExp_of_sectionalCurvature_nonpos)}`norm_le_norm_mfderiv_riemannianExp_of_sectionalCurvature_nonpos`:
+$`|d(\exp_p)_v(w)| \ge |w|` on the natural exponential domain.
 
 ## Main results
 
-* `IsJacobiFieldOn.hasDerivWithinAt_inner_alongCurveWithin_self_sub_curvatureCotangent_mul_norm_sq`:
-  the derivative of `⟨D_t J, J⟩ - ct_κ(t - a) |J|²`.
-* `IsJacobiFieldOn.monotoneOn_inner_alongCurveWithin_self_sub_curvatureCotangent_mul_norm_sq`:
+* {forward (full := TauCeti.Manifold.IsJacobiFieldOn.hasDerivWithinAt_inner_alongCurveWithin_self_sub_curvatureCotangent_mul_norm_sq)}`IsJacobiFieldOn.hasDerivWithinAt_inner_alongCurveWithin_self_sub_curvatureCotangent_mul_norm_sq`:
+  the derivative of $`\langle D_t J, J\rangle - ct_{\kappa}(t - a) |J|^2`.
+* {forward (full := TauCeti.Manifold.IsJacobiFieldOn.monotoneOn_inner_alongCurveWithin_self_sub_curvatureCotangent_mul_norm_sq)}`IsJacobiFieldOn.monotoneOn_inner_alongCurveWithin_self_sub_curvatureCotangent_mul_norm_sq`:
   its monotonicity under an upper curvature bound.
-* `IsJacobiFieldOn.curvatureCotangent_mul_norm_sq_le_inner_alongCurveWithin_self`:
-  the comparison `ct_κ(b - a) |J(b)|² ≤ ⟨D_t J(b), J(b)⟩` for a Jacobi field vanishing at `a`.
-* `IsJacobiFieldOn.curvatureSine_mul_norm_alongCurveWithin_le_norm`: the Rauch comparison
-  `s_κ(b - a) |D_t J(a)| ≤ |J(b)|` under `⟨R(J, γ')γ', J⟩ ≤ κ |J|²`.
-* `IsJacobiFieldOn.curvatureSine_mul_norm_alongCurveWithin_le_norm_of_sectionalCurvature_le`:
-  the bound `s_{κ c²}(b - a) |D_t J(a)| ≤ |J(b)|` for a normal Jacobi field along a geodesic of
-  speed `c` under an upper sectional curvature bound `κ`.
-* `IsJacobiFieldOn.rauch_norm_ge_of_sectional_le`: its unit-speed form
-  `s_κ(b - a) |D_t J(a)| ≤ |J(b)|`.
-* `norm_le_norm_mfderiv_riemannianExp_of_sectionalCurvature_nonpos`:
+* {forward (full := TauCeti.Manifold.IsJacobiFieldOn.curvatureCotangent_mul_norm_sq_le_inner_alongCurveWithin_self)}`IsJacobiFieldOn.curvatureCotangent_mul_norm_sq_le_inner_alongCurveWithin_self`:
+  the comparison $`ct_{\kappa}(b - a) |J(b)|^2 \le \langle D_t J(b), J(b)\rangle` for a Jacobi field
+  vanishing at $`a`.
+* {forward (full := TauCeti.Manifold.IsJacobiFieldOn.curvatureSine_mul_norm_alongCurveWithin_le_norm)}`IsJacobiFieldOn.curvatureSine_mul_norm_alongCurveWithin_le_norm`:
+  the Rauch comparison $`s_{\kappa}(b - a) |D_t J(a)| \le |J(b)|` under
+  $`\langle R(J, \gamma')\gamma', J\rangle \le \kappa |J|^2`.
+* {forward (full := TauCeti.Manifold.IsJacobiFieldOn.curvatureSine_mul_norm_alongCurveWithin_le_norm_of_sectionalCurvature_le)}`IsJacobiFieldOn.curvatureSine_mul_norm_alongCurveWithin_le_norm_of_sectionalCurvature_le`:
+  the bound $`s_{\kappa c^2}(b - a) |D_t J(a)| \le |J(b)|` for a normal Jacobi field along a
+  geodesic of speed $`c` under an upper sectional curvature bound $`\kappa`.
+* {forward (full := TauCeti.Manifold.IsJacobiFieldOn.rauch_norm_ge_of_sectional_le)}`IsJacobiFieldOn.rauch_norm_ge_of_sectional_le`:
+  its unit-speed form $`s_{\kappa}(b - a) |D_t J(a)| \le |J(b)|`.
+* {forward (full := TauCeti.Manifold.norm_le_norm_mfderiv_riemannianExp_of_sectionalCurvature_nonpos)}`norm_le_norm_mfderiv_riemannianExp_of_sectionalCurvature_nonpos`:
   the differential of the exponential map does not decrease norms in nonpositive curvature.
 
 ## References
 
-* J. M. Lee, *Introduction to Riemannian Manifolds*, 2nd ed., Springer GTM 176 (2018),
+* J. M. Lee, _Introduction to Riemannian Manifolds_, 2nd ed., Springer GTM 176 (2018),
   Chapters 10–12 (Jacobi comparison and the Cartan–Hadamard theorem).
-* J.-H. Eschenburg, *Comparison Theorems in Riemannian Geometry*, lecture notes, Trento (1994),
+* J.-H. Eschenburg, _Comparison Theorems in Riemannian Geometry_, lecture notes, Trento (1994),
   §3, Theorem 3.3 and Rauch I.
 -/
 
@@ -104,9 +115,11 @@ variable
 
 namespace IsJacobiFieldOn
 
-/-- For a Jacobi field `J` along a geodesic `γ`, the function `⟨D_t J, J⟩ - ct_κ(t - a) |J|²`
-has derivative `|D_t J - ct_κ(t - a) J|² + κ |J|² - ⟨R(J, γ')γ', J⟩` wherever the model sine
-`s_κ(t - a)` is nonzero. Here `ct_κ = s_κ' / s_κ` is the logarithmic derivative of `s_κ`. -/
+/-- For a Jacobi field $`J` along a geodesic {lean}`γ`, the function
+$`\langle D_t J, J\rangle - ct_{\kappa}(t - a) |J|^2` has derivative
+$`|D_t J - ct_{\kappa}(t - a) J|^2 + \kappa |J|^2 - \langle R(J, \gamma')\gamma', J\rangle` wherever
+the model sine $`s_{\kappa}(t - a)` is nonzero. Here $`ct_{\kappa} = s_{\kappa}' / s_{\kappa}` is
+the logarithmic derivative of $`s_{\kappa}`. -/
 theorem hasDerivWithinAt_inner_alongCurveWithin_self_sub_curvatureCotangent_mul_norm_sq
     (h : IsJacobiFieldOn I γ V s) (ht : t ∈ s) (hmodel : curvatureSine κ (t - a) ≠ 0) :
     HasDerivWithinAt
@@ -123,9 +136,10 @@ theorem hasDerivWithinAt_inner_alongCurveWithin_self_sub_curvatureCotangent_mul_
   rw [norm_sub_sq_real, real_inner_smul_right, norm_smul, mul_pow, Real.norm_eq_abs, sq_abs]
   ring
 
-/-- Let `J` be a Jacobi field along a geodesic `γ` and let `u` be an interval of parameters on
-which the model sine `s_κ(t - a)` does not vanish. If `⟨R(J, γ')γ', J⟩ ≤ κ |J|²` in the interior
-of `u`, then `⟨D_t J, J⟩ - ct_κ(t - a) |J|²` is nondecreasing on `u`. -/
+/-- Let $`J` be a Jacobi field along a geodesic {lean}`γ` and let {lean}`u` be an interval of
+parameters on which the model sine $`s_{\kappa}(t - a)` does not vanish. If
+$`\langle R(J, \gamma')\gamma', J\rangle \le \kappa |J|^2` in the interior of {lean}`u`, then
+$`\langle D_t J, J\rangle - ct_{\kappa}(t - a) |J|^2` is nondecreasing on {lean}`u`. -/
 theorem monotoneOn_inner_alongCurveWithin_self_sub_curvatureCotangent_mul_norm_sq
     (h : IsJacobiFieldOn I γ V s) {u : Set ℝ} (hu : IsPreconnected u) (hus : u ⊆ s)
     (hmodel : ∀ t ∈ u, curvatureSine κ (t - a) ≠ 0)
@@ -141,8 +155,9 @@ theorem monotoneOn_inner_alongCurveWithin_self_sub_curvatureCotangent_mul_norm_s
     (fun t ht ↦ (hd t (interior_subset ht)).mono interior_subset)
     (fun t ht ↦ sub_nonneg.2 ((hR t ht).trans (le_add_of_nonneg_left (sq_nonneg _))))
 
-/-- At a zero `a` of a Jacobi field `J`, the function `⟨D_t J, J⟩ - ct_κ(t - a) |J|²` tends to
-zero as `t` decreases to `a`. -/
+/-- At a zero {lean}`a` of a Jacobi field $`J`, the function
+$`\langle D_t J, J\rangle - ct_{\kappa}(t - a) |J|^2` tends to zero as $`t` decreases to {lean}`a`.
+-/
 private theorem tendsto_inner_alongCurveWithin_self_sub_curvatureCotangent_mul_norm_sq
     (h : IsJacobiFieldOn I γ V s) (hab : a < b) (hs : Icc a b ⊆ s) (hVa : V a = 0) (κ : ℝ) :
     Tendsto (fun t ↦ ⟪alongCurveWithin (leviCivitaConnection I M) γ V s t, V t⟫_ℝ -
@@ -175,12 +190,14 @@ private theorem tendsto_inner_alongCurveWithin_self_sub_curvatureCotangent_mul_n
     ring
   simpa only [mul_zero, sub_zero] using hpair.sub hprod
 
-/-- **Jacobi field comparison under an upper curvature bound**, in logarithmic derivative form.
-Let `J` be a Jacobi field along a geodesic `γ` with `J(a) = 0` and `⟨R(J, γ')γ', J⟩ ≤ κ |J|²`
-on `(a, b)`, where `b - a < π / √κ` if `κ > 0`. Then `ct_κ(b - a) |J(b)|² ≤ ⟨D_t J(b), J(b)⟩`,
-with `ct_κ = s_κ' / s_κ` the logarithmic derivative of the model sine. For a unit-speed geodesic
-and a field normal to it, the curvature hypothesis is the sectional curvature bound
-`K(J, γ') ≤ κ`. -/
+/-- *Jacobi field comparison under an upper curvature bound*, in logarithmic derivative form. Let
+$`J` be a Jacobi field along a geodesic {lean}`γ` with $`J(a) = 0` and
+$`\langle R(J, \gamma')\gamma', J\rangle \le \kappa |J|^2` on $`(a, b)`, where
+$`b - a < \pi / \sqrt{\kappa}` if $`\kappa > 0`. Then
+$`ct_{\kappa}(b - a) |J(b)|^2 \le \langle D_t J(b), J(b)\rangle`, with
+$`ct_{\kappa} = s_{\kappa}' / s_{\kappa}` the logarithmic derivative of the model sine. For a
+unit-speed geodesic and a field normal to it, the curvature hypothesis is the sectional curvature
+bound $`K(J, \gamma') \le \kappa`. -/
 theorem curvatureCotangent_mul_norm_sq_le_inner_alongCurveWithin_self
     (h : IsJacobiFieldOn I γ V s) (hab : a ≤ b) (hs : Icc a b ⊆ s) (hVa : V a = 0)
     (hbound : 0 < κ → b - a < π / √κ)
@@ -200,10 +217,10 @@ theorem curvatureCotangent_mul_norm_sq_le_inner_alongCurveWithin_self
   filter_upwards [Ioc_mem_nhdsGT hab] with t ht
   exact hmono ht (right_mem_Ioc.2 hab) ht.2
 
-/-- Let `J` be a Jacobi field along a geodesic `γ` with `J(a) = 0` and
-`⟨R(J, γ')γ', J⟩ ≤ κ |J|²` on `(a, b)`, where `b - a < π / √κ` if `κ > 0`. Then
-`|J(t)|² / s_κ(t - a)²` is nondecreasing on `(a, b]`, with `s_κ` the model sine of
-curvature `κ`. -/
+/-- Let $`J` be a Jacobi field along a geodesic {lean}`γ` with $`J(a) = 0` and
+$`\langle R(J, \gamma')\gamma', J\rangle \le \kappa |J|^2` on $`(a, b)`, where
+$`b - a < \pi / \sqrt{\kappa}` if $`\kappa > 0`. Then $`|J(t)|^2 / s_{\kappa}(t - a)^2` is
+nondecreasing on $`(a, b]`, with $`s_{\kappa}` the model sine of curvature {lean}`κ`. -/
 theorem monotoneOn_norm_sq_div_curvatureSine_sq
     (h : IsJacobiFieldOn I γ V s) (hs : Icc a b ⊆ s) (hVa : V a = 0)
     (hbound : 0 < κ → b - a < π / √κ)
@@ -236,12 +253,13 @@ theorem monotoneOn_norm_sq_div_curvatureSine_sq
   refine div_nonneg ?_ (sq_nonneg _)
   nlinarith
 
-/-- **Rauch comparison under an upper curvature bound.** Let `J` be a Jacobi field along a
-geodesic `γ` with `J(a) = 0` and `⟨R(J, γ')γ', J⟩ ≤ κ |J|²` on `(a, b)`, where `b - a < π / √κ`
-if `κ > 0`. Then `s_κ(b - a) |D_t J(a)| ≤ |J(b)|`, with `s_κ` the model sine of curvature `κ`.
-In particular `J` has no zero in `(a, b]` unless `D_t J(a) = 0`. For a unit-speed geodesic and a
-normal field the curvature hypothesis is the sectional curvature bound `K(J, γ') ≤ κ`; see
-`IsJacobiFieldOn.rauch_norm_ge_of_sectional_le`. -/
+/-- *Rauch comparison under an upper curvature bound.* Let $`J` be a Jacobi field along a geodesic
+{lean}`γ` with $`J(a) = 0` and $`\langle R(J, \gamma')\gamma', J\rangle \le \kappa |J|^2` on
+$`(a, b)`, where $`b - a < \pi / \sqrt{\kappa}` if $`\kappa > 0`. Then
+$`s_{\kappa}(b - a) |D_t J(a)| \le |J(b)|`, with $`s_{\kappa}` the model sine of curvature
+{lean}`κ`. In particular $`J` has no zero in $`(a, b]` unless $`D_t J(a) = 0`. For a unit-speed
+geodesic and a normal field the curvature hypothesis is the sectional curvature bound
+$`K(J, \gamma') \le \kappa`; see {forward}`IsJacobiFieldOn.rauch_norm_ge_of_sectional_le`. -/
 theorem curvatureSine_mul_norm_alongCurveWithin_le_norm
     (h : IsJacobiFieldOn I γ V s) (hab : a ≤ b) (hs : Icc a b ⊆ s) (hVa : V a = 0)
     (hbound : 0 < κ → b - a < π / √κ)
@@ -273,11 +291,12 @@ theorem curvatureSine_mul_norm_alongCurveWithin_le_norm
     two_ne_zero).1 ?_
   linarith
 
-/-- **Rauch comparison under an upper sectional curvature bound**, at arbitrary speed. Let `γ`
-be a geodesic and `J` a Jacobi field along it with `J(a) = 0` and `D_t J(a)` orthogonal to `γ'(a)`.
-If every plane containing `γ'(t)` has sectional curvature at most `κ` for `t ∈ (a, b)`, and
-`b - a < π / √(κ c²)` when `κ c² > 0`, where `c = |γ'(a)|`, then
-`s_{κ c²}(b - a) |D_t J(a)| ≤ |J(b)|`, with `s_{κ c²}` the model sine of curvature `κ c²`. -/
+/-- *Rauch comparison under an upper sectional curvature bound*, at arbitrary speed. Let {lean}`γ`
+be a geodesic and $`J` a Jacobi field along it with $`J(a) = 0` and $`D_t J(a)` orthogonal to
+$`\gamma'(a)`. If every plane containing $`\gamma'(t)` has sectional curvature at most {lean}`κ` for
+$`t \in (a, b)`, and $`b - a < \pi / \sqrt{\kappa c^2}` when $`\kappa c^2 > 0`, where
+$`c = |\gamma'(a)|`, then $`s_{\kappa c^2}(b - a) |D_t J(a)| \le |J(b)|`, with $`s_{\kappa c^2}` the
+model sine of curvature $`\kappa c^2`. -/
 theorem curvatureSine_mul_norm_alongCurveWithin_le_norm_of_sectionalCurvature_le
     (h : IsJacobiFieldOn I γ V s) (hab : a ≤ b) (hs : Icc a b ⊆ s) (hVa : V a = 0)
     (hnormal : ⟪alongCurveWithin (leviCivitaConnection I M) γ V s a,
@@ -317,11 +336,12 @@ theorem curvatureSine_mul_norm_alongCurveWithin_le_norm_of_sectionalCurvature_le
     hspeed] at hc
   linarith
 
-/-- **Rauch comparison under an upper sectional curvature bound.** Let `γ` be a geodesic with
-`|γ'(a)| = 1` and `J` a Jacobi field along it with `J(a) = 0` and `D_t J(a)` orthogonal to
-`γ'(a)`. If every plane containing `γ'(t)` has sectional curvature at most `κ` for `t ∈ (a, b)`,
-and `b - a < π / √κ` when `κ > 0`, then `s_κ(b - a) |D_t J(a)| ≤ |J(b)|`, with `s_κ` the model
-sine of curvature `κ`. -/
+/-- *Rauch comparison under an upper sectional curvature bound.* Let {lean}`γ` be a geodesic with
+$`|\gamma'(a)| = 1` and $`J` a Jacobi field along it with $`J(a) = 0` and $`D_t J(a)` orthogonal to
+$`\gamma'(a)`. If every plane containing $`\gamma'(t)` has sectional curvature at most {lean}`κ` for
+$`t \in (a, b)`, and $`b - a < \pi / \sqrt{\kappa}` when $`\kappa > 0`, then
+$`s_{\kappa}(b - a) |D_t J(a)| \le |J(b)|`, with $`s_{\kappa}` the model sine of curvature
+{lean}`κ`. -/
 theorem rauch_norm_ge_of_sectional_le
     (h : IsJacobiFieldOn I γ V s) (hab : a ≤ b) (hs : Icc a b ⊆ s)
     (hunit : ‖curveVelocityWithin I γ s a‖ = 1) (hVa : V a = 0)
@@ -338,7 +358,7 @@ theorem rauch_norm_ge_of_sectional_le
 
 end IsJacobiFieldOn
 
-/-- In nonpositive sectional curvature along the radial segment from `0` to `v`, the
+/-- In nonpositive sectional curvature along the radial segment from $`0` to {lean}`v`, the
 exponential differential does not decrease any tangent norm. The segment lies in the natural
 exponential domain; completeness, unit speed and orthogonality to the radial vector are not
 required. -/

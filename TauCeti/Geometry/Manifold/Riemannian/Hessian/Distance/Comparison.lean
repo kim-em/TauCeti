@@ -10,6 +10,8 @@ public import TauCeti.Geometry.Manifold.Riemannian.Jacobi.Comparison
 public import TauCeti.Geometry.Manifold.Riemannian.Jacobi.Exponential.Basic
 public import TauCeti.Geometry.Manifold.Riemannian.Jacobi.Tangential
 public import TauCeti.Geometry.Manifold.IsManifold.Basic
+
+set_option doc.verso true
 public import
   TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvature.Sectional.Basic
 
@@ -29,7 +31,7 @@ comparison arguments.
 
 ## References
 
-* J. M. Lee, *Introduction to Riemannian Manifolds*, 2nd ed., Springer GTM 176 (2018),
+* J. M. Lee, _Introduction to Riemannian Manifolds_, 2nd ed., Springer GTM 176 (2018),
   Chapters 10–12. The comparison uses the Jacobi-field pairing form of Rauch's theorem.
 * Adapted from Riccardo Brasca's
   [ColdingMinicozziTheory](https://github.com/riccardobrasca/ColdingMinicozziTheory/commit/e72c7041e99bf60f2c8a6616a4dc06f43f7afd18)

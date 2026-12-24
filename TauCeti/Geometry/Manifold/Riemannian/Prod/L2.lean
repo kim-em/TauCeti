@@ -11,31 +11,37 @@ public import TauCeti.Analysis.InnerProductSpace.L2.TensorProduct
 public import TauCeti.Analysis.InnerProductSpace.TensorProduct.HilbertBasis
 public import TauCeti.Geometry.Manifold.Riemannian.Prod.Volume
 public import TauCeti.MeasureTheory.Function.Lp.CastMeasure
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# `L²` of a Riemannian product as a completed tensor product
+# $`L^2` of a Riemannian product as a completed tensor product
 
-Let `M` and `N` be second countable manifolds with continuous Riemannian metrics, and give `M × N`
-the product metric. The space `L²(M × N)` of the Riemannian volume is the completed Hilbert tensor
-product `L²(M) ⊗̂ L²(N)`, through the unitary sending `f ⊗ g` to `(x, y) ↦ f x * g y`: the unitary
-`MeasureTheory.Lp.completedTensorProdEquiv` onto `L²` of the product of the volumes, read in
-`L²(M × N)` through the equality `TauCeti.riemannianVolume_prod` of the Riemannian volume of
-`M × N` with the product of the volumes.
+Let $`M` and $`N` be second countable manifolds with continuous Riemannian metrics, and give
+$`M \times N` the product metric. The space $`L^2(M \times N)` of the Riemannian volume is the
+completed Hilbert tensor product $`L^2(M) \hat{\otimes} L^2(N)`, through the unitary sending
+$`f \otimes g` to $`(x, y) \mapsto f(x) g(y)`: the unitary
+{name}`MeasureTheory.Lp.completedTensorProdEquiv` onto $`L^2` of the product of the volumes, read in
+$`L^2(M \times N)` through the equality {name}`TauCeti.riemannianVolume_prod` of the Riemannian
+volume of $`M \times N` with the product of the volumes.
 
 ## Main results
 
-* `TauCeti.Manifold.prodL2Equiv`: the unitary `L²(M) ⊗̂ L²(N) ≃ L²(M × N)`.
-* `TauCeti.Manifold.prodL2Equiv_coe_tmul`, `TauCeti.Manifold.prodL2Equiv_symm_cast_prodMul`: its
-  values on elementary tensors, and those of its inverse on pointwise products.
-* `TauCeti.Manifold.prodL2Equiv_rTensorCompletion_symm_projection_coe_finset`,
-  `TauCeti.Manifold.prodL2Equiv_lTensorCompletion_symm_projection_coe_finset`: the amplifications
-  `S ⊗ 1` and `1 ⊗ S'`, read on `L²(M × N)`, composed with the projection onto finitely many
-  vectors `(x, y) ↦ bᵢ x * b'ⱼ y` of the product of Hilbert bases `b` and `b'` of the factors, are
-  finite sums of rank-one operators.
+* {forward}`TauCeti.Manifold.prodL2Equiv`: the unitary
+  $`L^2(M) \hat{\otimes} L^2(N) \simeq L^2(M \times N)`.
+* {forward}`TauCeti.Manifold.prodL2Equiv_coe_tmul`,
+  {forward}`TauCeti.Manifold.prodL2Equiv_symm_cast_prodMul`: its values on elementary tensors, and
+  those of its inverse on pointwise products.
+* {forward}`TauCeti.Manifold.prodL2Equiv_rTensorCompletion_symm_projection_coe_finset`,
+  {forward}`TauCeti.Manifold.prodL2Equiv_lTensorCompletion_symm_projection_coe_finset`: the
+  amplifications $`S \otimes 1` and $`1 \otimes S'`, read on $`L^2(M \times N)`, composed with the
+  projection onto finitely many vectors $`(x, y) \mapsto b_i(x) b'_j(y)` of the product of Hilbert
+  bases $`b` and $`b'` of the factors, are finite sums of rank-one operators.
 
 ## References
 
-* M. Reed and B. Simon, *Methods of Modern Mathematical Physics I: Functional Analysis*, Academic
+* M. Reed and B. Simon, _Methods of Modern Mathematical Physics I: Functional Analysis_, Academic
   Press, 1980, §II.4 (tensor products of Hilbert spaces).
 -/
 
@@ -63,17 +69,18 @@ variable
   [IsContinuousRiemannianBundle F (fun y : N ↦ TangentSpace J y)]
 
 variable (I M J N) in
-/-- **`L²` of a Riemannian product is the completed tensor product of the `L²` spaces.** The
-unitary `L²(M) ⊗̂ L²(N) ≃ L²(M × N)` sending `f ⊗ g` to `(x, y) ↦ f x * g y`: the unitary
-`MeasureTheory.Lp.completedTensorProdEquiv` onto `L²` of the product of the volumes, read in `L²`
-of the Riemannian volume of `M × N` through `TauCeti.riemannianVolume_prod`. -/
+/-- *$`L^2` of a Riemannian product is the completed tensor product of the $`L^2` spaces.* The
+unitary $`L^2(M) \hat{\otimes} L^2(N) \simeq L^2(M \times N)` sending $`f \otimes g` to
+$`(x, y) \mapsto f(x) g(y)`: the unitary {name}`MeasureTheory.Lp.completedTensorProdEquiv` onto
+$`L^2` of the product of the volumes, read in $`L^2` of the Riemannian volume of $`M \times N`
+through {name}`TauCeti.riemannianVolume_prod`. -/
 def prodL2Equiv :
     Completion (Lp ℝ 2 (riemannianVolume I M) ⊗[ℝ] Lp ℝ 2 (riemannianVolume J N)) ≃ₗᵢ[ℝ]
       Lp ℝ 2 (riemannianVolume (I.prod J) (M × N)) :=
   Lp.completedTensorProdEquiv.trans (castLpₗᵢ riemannianVolume_prod.symm)
 
-/-- `prodL2Equiv` sends `f ⊗ g` to the class of the pointwise product `(x, y) ↦ f x * g y`
-(`MeasureTheory.Lp.prodMul`), read in `L²(M × N)`. -/
+/-- {name}`prodL2Equiv` sends $`f \otimes g` to the class of the pointwise product
+$`(x, y) \mapsto f(x) g(y)` ({name}`MeasureTheory.Lp.prodMul`), read in $`L^2(M \times N)`. -/
 @[simp]
 theorem prodL2Equiv_coe_tmul (f : Lp ℝ 2 (riemannianVolume I M))
     (g : Lp ℝ 2 (riemannianVolume J N)) :
@@ -82,9 +89,10 @@ theorem prodL2Equiv_coe_tmul (f : Lp ℝ 2 (riemannianVolume I M))
       castLpₗᵢ (𝕜 := ℝ) riemannianVolume_prod.symm (Lp.prodMul f g) := by
   rw [prodL2Equiv, LinearIsometryEquiv.trans_apply, Lp.completedTensorProdEquiv_coe_tmul]
 
-/-- The inverse of `prodL2Equiv` sends the class of the pointwise product `(x, y) ↦ f x * g y`,
-read in `L²(M × N)`, back to `f ⊗ g`. The left-hand side is the `simp` normal form
-(`TauCeti.castLpₗᵢ_apply`) of `(prodL2Equiv I M J N).symm (castLpₗᵢ _ (Lp.prodMul f g))`. -/
+/-- The inverse of {name}`prodL2Equiv` sends the class of the pointwise product
+$`(x, y) \mapsto f(x) g(y)`, read in $`L^2(M \times N)`, back to $`f \otimes g`. The left-hand side
+is the {tactic}`simp` normal form ({name}`TauCeti.castLpₗᵢ_apply`) of
+{lean}`(prodL2Equiv I M J N).symm (castLpₗᵢ (𝕜 := ℝ) _ (Lp.prodMul f g))`. -/
 @[simp]
 theorem prodL2Equiv_symm_cast_prodMul (f : Lp ℝ 2 (riemannianVolume I M))
     (g : Lp ℝ 2 (riemannianVolume J N)) :
@@ -100,11 +108,12 @@ section Amplification
 variable {ι κ : Type*} (b : HilbertBasis ι ℝ (Lp ℝ 2 (riemannianVolume I M)))
   (b' : HilbertBasis κ ℝ (Lp ℝ 2 (riemannianVolume J N)))
 
-/-- **The amplification `S ⊗ 1` on a finite product-basis projection.** Let `b` and `b'` be Hilbert
-bases of `L²(M)` and `L²(N)`, and `B` the Hilbert basis of `L²(M × N)` of the products
-`(x, y) ↦ bᵢ x * b'ⱼ y`. For a bounded operator `S` on `L²(M)`, the amplification `S ⊗ 1` read on
-`L²(M × N)` and composed with the projection onto `B p`, `p ∈ s`, for a finite set `s` of pairs, is
-the finite sum of the rank-one operators `f ↦ ⟪B p, f⟫ (S bᵢ) ⊠ b'ⱼ`. -/
+/-- *The amplification $`S \otimes 1` on a finite product-basis projection.* Let {lean}`b` and
+{lean}`b'` be Hilbert bases of $`L^2(M)` and $`L^2(N)`, and $`B` the Hilbert basis of
+$`L^2(M \times N)` of the products $`(x, y) \mapsto b_i(x) b'_j(y)`. For a bounded operator
+{lean}`S` on $`L^2(M)`, the amplification $`S \otimes 1` read on $`L^2(M \times N)` and composed
+with the projection onto $`B(p)`, $`p \in s`, for a finite set {lean}`s` of pairs, is the finite sum
+of the rank-one operators $`f \mapsto \langle B(p), f \rangle \, S(b_i) \boxtimes b'_j`. -/
 theorem prodL2Equiv_rTensorCompletion_symm_projection_coe_finset
     (S : Lp ℝ 2 (riemannianVolume I M) →L[ℝ] Lp ℝ 2 (riemannianVolume I M)) (s : Finset (ι × κ))
     (f : Lp ℝ 2 (riemannianVolume (I.prod J) (M × N))) :
@@ -118,11 +127,12 @@ theorem prodL2Equiv_rTensorCompletion_symm_projection_coe_finset
     HilbertBasis.tensorProduct_apply', ContinuousLinearMap.rTensorCompletion_tmul,
     prodL2Equiv_coe_tmul]
 
-/-- **The amplification `1 ⊗ S'` on a finite product-basis projection.** Let `b` and `b'` be Hilbert
-bases of `L²(M)` and `L²(N)`, and `B` the Hilbert basis of `L²(M × N)` of the products
-`(x, y) ↦ bᵢ x * b'ⱼ y`. For a bounded operator `S'` on `L²(N)`, the amplification `1 ⊗ S'` read on
-`L²(M × N)` and composed with the projection onto `B p`, `p ∈ s`, for a finite set `s` of pairs, is
-the finite sum of the rank-one operators `f ↦ ⟪B p, f⟫ bᵢ ⊠ (S' b'ⱼ)`. -/
+/-- *The amplification $`1 \otimes S'` on a finite product-basis projection.* Let {lean}`b` and
+{lean}`b'` be Hilbert bases of $`L^2(M)` and $`L^2(N)`, and $`B` the Hilbert basis of
+$`L^2(M \times N)` of the products $`(x, y) \mapsto b_i(x) b'_j(y)`. For a bounded operator
+{lean}`S'` on $`L^2(N)`, the amplification $`1 \otimes S'` read on $`L^2(M \times N)` and composed
+with the projection onto $`B(p)`, $`p \in s`, for a finite set {lean}`s` of pairs, is the finite sum
+of the rank-one operators $`f \mapsto \langle B(p), f \rangle \, b_i \boxtimes S'(b'_j)`. -/
 theorem prodL2Equiv_lTensorCompletion_symm_projection_coe_finset
     (S' : Lp ℝ 2 (riemannianVolume J N) →L[ℝ] Lp ℝ 2 (riemannianVolume J N))
     (s : Finset (ι × κ)) (f : Lp ℝ 2 (riemannianVolume (I.prod J) (M × N))) :

@@ -12,47 +12,52 @@ import TauCeti.Geometry.Manifold.ExtChartAt.Prod
 import TauCeti.Geometry.Manifold.Measure.Prod
 import TauCeti.MeasureTheory.Integral.Lebesgue.Gram
 import TauCeti.Geometry.Manifold.VectorBundle.Tangent.Prod.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Riemannian volume of a product
 
-Give `M × N` the product of Riemannian metrics on `M` and `N`
-(`TauCeti.Manifold.instRiemannianBundleProd`). Its Riemannian volume is the product of the
-Riemannian volumes of the factors (`TauCeti.riemannianVolume_prod`):
+Give $`M \times N` the product of Riemannian metrics on $`M` and $`N`
+({name}`TauCeti.Manifold.instRiemannianBundleProd`). Its Riemannian volume is the product of the
+Riemannian volumes of the factors ({forward}`TauCeti.riemannianVolume_prod`):
 
-`dV_{M × N} = dV_M ⊗ dV_N`.
+$`dV_{M \times N} = dV_M \otimes dV_N`.
 
-So integrals over `M × N` are iterated integrals over the factors, by Fubini's theorem, and
-`L²(M × N)` is `L²(dV_M ⊗ dV_N)`. Together with `MeasureTheory.Lp.completedTensorProdEquiv`, this
-identifies `L²(M × N)` with the completed Hilbert tensor product `L²(M) ⊗̂ L²(N)`, in which the
-functions `f(x) g(y)` are the elementary tensors, as for the eigenfunction expansion of the
-Laplacian of a product.
+So integrals over $`M \times N` are iterated integrals over the factors, by Fubini's theorem, and
+$`L^2(M \times N)` is $`L^2(dV_M \otimes dV_N)`. Together with
+{name (scope := "TauCeti.Analysis.InnerProductSpace.L2.TensorProduct")}`MeasureTheory.Lp.completedTensorProdEquiv`,
+this identifies $`L^2(M \times N)` with the completed Hilbert tensor product
+$`L^2(M) \mathbin{\hat{\otimes}} L^2(N)`, in which the functions $`f(x) g(y)` are the elementary
+tensors, as for the eigenfunction expansion of the Laplacian of a product.
 
 ## The argument
 
-In the preferred chart of `M × N`, the product of the preferred charts of `M` and `N`, the inverse
-tangent trivialization acts componentwise
-(`TauCeti.Manifold.tangentSpaceProdEquiv_symmL_trivializationAt`), so the product metric read in
-coordinates is the block-diagonal form `LinearMap.BilinForm.prod` of the metrics of the factors
-read in their charts. The chart density is the Gram density of this form in `Module.finBasis`
-(`TauCeti.chartVolumeDensity_eq_sqrt_det`), and the coordinate measure weighted by a Gram density
-does not depend on the basis; in the product basis the Gram matrix is block diagonal and the Haar
-measure is the product of the Haar measures
-(`Module.Basis.setLIntegral_ofReal_sqrt_det_toMatrix_prod`). Hence the two measures agree on
+In the preferred chart of $`M \times N`, the product of the preferred charts of $`M` and $`N`, the
+inverse tangent trivialization acts componentwise
+({name}`TauCeti.Manifold.tangentSpaceProdEquiv_symmL_trivializationAt`), so the product metric read
+in coordinates is the block-diagonal form {name}`LinearMap.BilinForm.prod` of the metrics of the
+factors read in their charts. The chart density is the Gram density of this form in
+{name}`Module.finBasis` ({name}`TauCeti.chartVolumeDensity_eq_sqrt_det`), and the coordinate measure
+weighted by a Gram density does not depend on the basis; in the product basis the Gram matrix is
+block diagonal and the Haar measure is the product of the Haar measures
+({name}`Module.Basis.setLIntegral_ofReal_sqrt_det_toMatrix_prod`). Hence the two measures agree on
 products of measurable subsets of chart sources. The factor volumes are locally finite, hence
-`σ`-finite on second countable manifolds, so the measures agree everywhere
-(`TauCeti.eq_prod_of_apply_prod_chart_source`).
+$`\sigma`-finite on second countable manifolds, so the measures agree everywhere
+({name}`TauCeti.eq_prod_of_apply_prod_chart_source`).
 
-The route follows the product formula for top-form measures, `TauCeti.RoughForm.measure_eq_prod`.
+The route follows the product formula for top-form measures,
+{name (scope := "TauCeti.Geometry.Manifold.DifferentialForm.Integration.Measure.Prod")}`TauCeti.RoughForm.measure_eq_prod`.
 
 ## Main results
 
-* `TauCeti.riemannianVolume_prod`: the Riemannian volume of a product of second countable
+* {forward}`TauCeti.riemannianVolume_prod`: the Riemannian volume of a product of second countable
   Riemannian manifolds is the product of the Riemannian volumes.
 
 ## References
 
-* J. M. Lee, *Introduction to Riemannian Manifolds*, 2nd ed., Springer GTM 176 (2018),
+* J. M. Lee, _Introduction to Riemannian Manifolds_, 2nd ed., Springer GTM 176 (2018),
   Proposition 2.44 (the Riemannian density in coordinates) and Chapter 2 (product metrics).
 -/
 
@@ -141,9 +146,9 @@ private theorem riemannianVolume_prod_of_subset {α : M} {β : N} {s : Set M} {t
   simpa only [prodChartedSpace_chartAt, OpenPartialHomeomorph.prod_source, extChartAt_source]
     using mk_mem_prod hz₁ hz₂
 
-/-- **The Riemannian volume of a product is the product of the Riemannian volumes.** For second
-countable Riemannian manifolds `M` and `N` with continuous metrics, the Riemannian volume of the
-product metric on `M × N` is `dV_M ⊗ dV_N`. -/
+/-- *The Riemannian volume of a product is the product of the Riemannian volumes.* For second
+countable Riemannian manifolds {lean}`M` and {lean}`N` with continuous metrics, the Riemannian
+volume of the product metric on $`M \times N` is $`dV_M \otimes dV_N`. -/
 theorem riemannianVolume_prod :
     riemannianVolume (I.prod J) (M × N) = (riemannianVolume I M).prod (riemannianVolume J N) :=
   eq_prod_of_apply_prod_chart_source fun _ _ _ _ hs ht hsα htβ ↦

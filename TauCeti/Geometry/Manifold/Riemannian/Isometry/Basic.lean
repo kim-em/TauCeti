@@ -9,6 +9,9 @@ public import TauCeti.Geometry.Manifold.Diffeomorph.Basic
 public import Mathlib.Geometry.Manifold.Riemannian.Basic
 public import Mathlib.Geometry.Manifold.Riemannian.PathELength
 public import TauCeti.Geometry.Manifold.Algebra.SMul.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth Riemannian isometries
@@ -18,11 +21,11 @@ on each tangent space. The inverse and composite are again smooth Riemannian iso
 is the natural map for transporting the Levi-Civita connection and geodesics.
 
 The pointwise condition says that the pullback of the metric on the target is the metric on the
-source; see J. M. Lee, *Introduction to Riemannian Manifolds*, 2nd ed., Chapter 2. Isometries
-preserve tangent-vector norms and the Riemannian length `pathELength` of every curve.
+source; see J. M. Lee, _Introduction to Riemannian Manifolds_, 2nd ed., Chapter 2. Isometries
+preserve tangent-vector norms and the Riemannian length {name}`Manifold.pathELength` of every curve.
 
-An element of a group acting on `M` by smooth maps, whose differential preserves the metric, is a
-smooth Riemannian isometry (`TauCeti.RiemannianIsometry.constSMul`).
+An element of a group acting on $`M` by smooth maps, whose differential preserves the metric, is a
+smooth Riemannian isometry ({forward}`TauCeti.RiemannianIsometry.constSMul`).
 -/
 
 public section
@@ -290,8 +293,9 @@ section SMul
 
 variable {G : Type*} [Group G] [MulAction G M] [ContMDiffConstSMul I ∞ G M]
 
-/-- An element `a` of a group acting by smooth maps, whose differential preserves the metric, as a
-Riemannian isometry of `M`. Its underlying diffeomorphism is `Diffeomorph.constSmul`. -/
+/-- An element {lean}`a` of a group acting by smooth maps, whose differential preserves the metric,
+as a Riemannian isometry of {lean}`M`. Its underlying diffeomorphism is
+{name}`Diffeomorph.constSmul`. -/
 def constSMul (a : G)
     (ha : ∀ (y : M) (v w : TangentSpace I y),
       inner ℝ (mfderiv I I (a • ·) y v) (mfderiv I I (a • ·) y w) = inner ℝ v w) :
@@ -305,23 +309,24 @@ variable {a : G}
   {ha : ∀ (y : M) (v w : TangentSpace I y),
     inner ℝ (mfderiv I I (a • ·) y v) (mfderiv I I (a • ·) y w) = inner ℝ v w}
 
-/-- The underlying diffeomorphism of `constSMul a ha` is `Diffeomorph.constSmul I ∞ a`. -/
+/-- The underlying diffeomorphism of {lean}`constSMul a ha` is
+{lean}`(Diffeomorph.constSmul I ∞ a : M ≃ₘ^∞⟮I, I⟯ M)`. -/
 @[simp]
 theorem toDiffeomorph_constSMul :
     (constSMul a ha).toDiffeomorph = Diffeomorph.constSmul I ∞ a :=
   (rfl)
 
-/-- The isometry given by `a` is the function `x ↦ a • x`. -/
+/-- The isometry given by {lean}`a` is the function $`x \mapsto a \cdot x`. -/
 @[simp]
 theorem coe_constSMul : ⇑(constSMul a ha) = (a • ·) := by
   rw [← coe_toDiffeomorph, toDiffeomorph_constSMul, Diffeomorph.coe_constSmul]
 
-/-- The inverse of the isometry given by `a` is the function `x ↦ a⁻¹ • x`. -/
+/-- The inverse of the isometry given by {lean}`a` is the function $`x \mapsto a^{-1} \cdot x`. -/
 @[simp]
 theorem coe_constSMul_symm : ⇑(constSMul a ha).symm = (a⁻¹ • ·) := by
   rw [coe_symm, toDiffeomorph_constSMul, Diffeomorph.coe_constSmul_symm]
 
-/-- The inverse of the isometry given by `a` is the isometry given by `a⁻¹`. -/
+/-- The inverse of the isometry given by {lean}`a` is the isometry given by $`a^{-1}`. -/
 theorem symm_constSMul
     (ha' : ∀ (y : M) (v w : TangentSpace I y),
       inner ℝ (mfderiv I I (a⁻¹ • ·) y v) (mfderiv I I (a⁻¹ • ·) y w) = inner ℝ v w) :

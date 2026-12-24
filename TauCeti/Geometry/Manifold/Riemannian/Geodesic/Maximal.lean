@@ -9,16 +9,19 @@ public import TauCeti.Geometry.Manifold.Riemannian.Geodesic.Reparametrization
 public import TauCeti.Geometry.Manifold.Riemannian.Geodesic.Smoothness
 public import TauCeti.Geometry.Manifold.IntegralCurve.Maximal
 public import TauCeti.Topology.FiberBundle.Separation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Maximal intervals of geodesics
 
-For initial data `(p, v)`, this file defines the set of times covered by open intervals carrying
-geodesic witnesses with those initial data and proves that it is an open interval in `ℝ`.  On a
-boundaryless manifold, it proves local existence, uniqueness on overlapping intervals, and that
-this interval contains zero.  The key homogeneity theorem identifies the interval for `a • v` with
-the inverse scalar image of the interval for `v`; this is the domain statement used later by the
-exponential map.
+For initial data $`(p, v)`, this file defines the set of times covered by open intervals carrying
+geodesic witnesses with those initial data and proves that it is an open interval in $`\mathbb{R}`.
+On a boundaryless manifold, it proves local existence, uniqueness on overlapping intervals, and that
+this interval contains zero. The key homogeneity theorem identifies the interval for $`a \cdot v`
+with the inverse scalar image of the interval for $`v`; this is the domain statement used later by
+the exponential map.
 
 The interval is defined as a union of geodesic witnesses, so the definition itself does not choose
 one geodesic on the union.  Its membership characterization is suitable for downstream arguments
@@ -27,23 +30,24 @@ results.
 
 ## Main definitions and results
 
-* `TauCeti.Manifold.geodesicInterval` is the maximal interval of geodesic existence.
-* `TauCeti.Manifold.exists_geodesicCurveOnFrom_Ioo` gives local geodesic existence on a
+* {forward}`TauCeti.Manifold.geodesicInterval` is the maximal interval of geodesic existence.
+* {forward}`TauCeti.Manifold.exists_geodesicCurveOnFrom_Ioo` gives local geodesic existence on a
   boundaryless manifold.
-* `TauCeti.Manifold.isOpen_geodesicInterval` and
-  `TauCeti.Manifold.ordConnected_geodesicInterval` give its interval structure.
-* `TauCeti.Manifold.mem_geodesicInterval_iff` extracts a geodesic witness from membership.
-* `TauCeti.Manifold.IsGeodesicCurveOn.sub_mem_geodesicInterval`: for a geodesic `γ` on an open
-  interval and interior parameters `τ`, `t`, the time `t - τ` lies in the maximal interval with
-  initial data `(γ τ, γ'(τ))`.
-* `TauCeti.Manifold.IsGeodesicCurveOnFrom.eqOn_of_inter` gives uniqueness on overlapping intervals
-  for a boundaryless Hausdorff manifold.
-* `TauCeti.Manifold.mem_geodesicInterval_smul_iff` is the precise nonzero scalar domain relation.
+* {forward}`TauCeti.Manifold.isOpen_geodesicInterval` and
+  {forward}`TauCeti.Manifold.ordConnected_geodesicInterval` give its interval structure.
+* {forward}`TauCeti.Manifold.mem_geodesicInterval_iff` extracts a geodesic witness from membership.
+* {forward}`TauCeti.Manifold.IsGeodesicCurveOn.sub_mem_geodesicInterval`: for a geodesic $`\gamma`
+  on an open interval and interior parameters $`\tau`, $`t`, the time $`t - \tau` lies in the
+  maximal interval with initial data $`(\gamma \tau, \gamma'(\tau))`.
+* {forward}`TauCeti.Manifold.IsGeodesicCurveOnFrom.eqOn_of_inter` gives uniqueness on overlapping
+  intervals for a boundaryless Hausdorff manifold.
+* {forward}`TauCeti.Manifold.mem_geodesicInterval_smul_iff` is the precise nonzero scalar domain
+  relation.
 
 ## References
 
-* M. P. do Carmo, *Riemannian Geometry*, Birkhäuser, 1992, Ch. 3, §2.
-* J. Lee, *Introduction to Riemannian Manifolds*, GTM 176, 2018, Ch. 5.
+* M. P. do Carmo, _Riemannian Geometry_, Birkhäuser, 1992, Ch. 3, §2.
+* J. Lee, _Introduction to Riemannian Manifolds_, GTM 176, 2018, Ch. 5.
 -/
 
 public section
@@ -104,19 +108,19 @@ theorem exists_geodesicCurveOnFrom_Ioo [I.Boundaryless]
 /-! ### The maximal interval -/
 
 variable (I M) in
-/-- The union of times covered by open-interval geodesic witnesses with initial data `(p, v)`. -/
+/-- The union of times covered by open-interval geodesic witnesses with initial data $`(p, v)`. -/
 def geodesicInterval (p : M) (v : TangentSpace I p) : Set ℝ :=
   {t | ∃ γ a b, IsGeodesicCurveOnFrom I γ (Ioo a b) p v ∧ t ∈ Ioo a b}
 
-/-- Membership in `geodesicInterval` is witnessed by a geodesic on an open interval containing the
-given time. -/
+/-- Membership in {name}`geodesicInterval` is witnessed by a geodesic on an open interval containing
+the given time. -/
 theorem mem_geodesicInterval_iff {p : M} {v : TangentSpace I p} {t : ℝ} :
     t ∈ geodesicInterval I M p v ↔
       ∃ γ a b, IsGeodesicCurveOnFrom I γ (Ioo a b) p v ∧ t ∈ Ioo a b := by
   rfl
 
-/-- Every geodesic witness with initial data `(p, v)` is defined inside
-`geodesicInterval I M p v`. -/
+/-- Every geodesic witness with initial data $`(p, v)` is defined inside
+{lean}`geodesicInterval I M p v`. -/
 theorem IsGeodesicCurveOnFrom.subset_geodesicInterval
     {p : M} {v : TangentSpace I p} {γ : ℝ → M} {a b : ℝ}
     (h : IsGeodesicCurveOnFrom I γ (Ioo a b) p v) :
@@ -124,8 +128,9 @@ theorem IsGeodesicCurveOnFrom.subset_geodesicInterval
   intro t ht
   exact ⟨γ, a, b, h, ht⟩
 
-/-- For a geodesic `γ` on an open interval `(a, b)` and `τ, t ∈ (a, b)`, the time `t - τ` lies in
-the maximal interval of the geodesic with initial data `(γ τ, γ'(τ))`. -/
+/-- For a geodesic {lean}`γ` on an open interval $`(a, b)` and $`\tau, t \in (a, b)`, the time
+$`t - \tau` lies in the maximal interval of the geodesic with initial data
+$`(\gamma \tau, \gamma'(\tau))`. -/
 theorem IsGeodesicCurveOn.sub_mem_geodesicInterval {γ : ℝ → M} {a b τ t : ℝ}
     (hγ : IsGeodesicCurveOn I γ (Ioo a b)) (hτ : τ ∈ Ioo a b) (ht : t ∈ Ioo a b) :
     t - τ ∈ geodesicInterval I M (γ τ) (curveVelocity I γ τ) :=
@@ -180,7 +185,7 @@ theorem isOpen_geodesicInterval {p : M} {v : TangentSpace I p} :
   rintro t ⟨γ, a, b, hγ, ht⟩
   exact ⟨Ioo a b, hγ.subset_geodesicInterval, isOpen_Ioo, ht⟩
 
-/-- The maximal geodesic interval is order-connected, hence an interval in `ℝ`. -/
+/-- The maximal geodesic interval is order-connected, hence an interval in $`\mathbb{R}`. -/
 theorem ordConnected_geodesicInterval {p : M} {v : TangentSpace I p} :
     (geodesicInterval I M p v).OrdConnected := by
   refine ⟨fun p hp q hq t ht ↦ ?_⟩
@@ -196,7 +201,7 @@ theorem isPreconnected_geodesicInterval {p : M} {v : TangentSpace I p} :
   ordConnected_geodesicInterval.isPreconnected
 
 /-- A nonempty maximal geodesic interval contains the initial parameter: any geodesic witness is
-defined on an open interval around `0`. Unlike `zero_mem_geodesicInterval`, this needs no
+defined on an open interval around $`0`. Unlike {forward}`zero_mem_geodesicInterval`, this needs no
 boundarylessness. -/
 theorem zero_mem_geodesicInterval_of_mem {p : M} {v : TangentSpace I p} {t : ℝ}
     (h : t ∈ geodesicInterval I M p v) : (0 : ℝ) ∈ geodesicInterval I M p v := by

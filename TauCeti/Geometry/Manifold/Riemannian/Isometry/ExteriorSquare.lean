@@ -11,6 +11,8 @@ public import TauCeti.LinearAlgebra.ExteriorPower.Basic
 import TauCeti.Analysis.InnerProductSpace.ExteriorPower.Basic
 import Mathlib.LinearAlgebra.Charpoly.ToMatrix
 
+set_option doc.verso true
+
 /-!
 # Curvature endomorphisms under local Riemannian isometries
 
@@ -21,16 +23,17 @@ the same characteristic polynomial, so their eigenvalues and algebraic multiplic
 The eigenvector equation is transported in both directions.
 
 These statements use Mathlib's Gram inner product on exterior powers and the existing
-`CovariantDerivative.curvatureEndomorphism`, whose convention is
-`⟪Rop(u ∧ v), w ∧ z⟫ = ⟪R(u,v)z,w⟫`. They follow from
-`IsLocalRiemannianIsometry.mfderiv_curvatureTensor` and
-`exteriorPower.inner_map_map`; no new exterior bundle or metric is introduced.
-Local isometries need not be globally injective or surjective, so the results also apply
-in individual sheets of a Riemannian covering.
+{name}`CovariantDerivative.curvatureEndomorphism`, whose convention is
+$`\langle \operatorname{Rop}(u \wedge v), w \wedge z \rangle = \langle R(u,v)z, w \rangle`. They
+follow from
+{name (full := TauCeti.IsLocalRiemannianIsometry.mfderiv_curvatureTensor)}`IsLocalRiemannianIsometry.mfderiv_curvatureTensor`
+and {name}`exteriorPower.inner_map_map`; no new exterior bundle or metric is introduced. Local
+isometries need not be globally injective or surjective, so the results also apply in individual
+sheets of a Riemannian covering.
 
 ## References
 
-* J. M. Lee, *Introduction to Riemannian Manifolds*, 2nd ed., Springer GTM 176 (2018),
+* J. M. Lee, _Introduction to Riemannian Manifolds_, 2nd ed., Springer GTM 176 (2018),
   Chapters 7–8 (curvature naturality and the curvature operator).
 -/
 

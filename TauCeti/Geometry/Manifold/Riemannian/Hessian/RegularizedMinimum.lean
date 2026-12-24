@@ -10,22 +10,25 @@ public import TauCeti.Geometry.Manifold.Riemannian.Hessian.ChainRule
 import TauCeti.Geometry.Manifold.ContMDiff.Defs
 import Mathlib.Geometry.Manifold.ContMDiff.Constructions
 import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hessian bounds for smooth finite minima
 
-The Hessian of a regularized minimum is bounded above by the derivative-weighted
-average of the input Hessians. Inputs separated from the minimum by a strict value
-gap have zero weight. For a finite family of `Cᵏ` functions, with `k ≥ 2`,
-`exists_contMDiff_hessian_le_approx_iInf` gives a `Cᵏ` function whose values approximate
-the pointwise minimum uniformly from below and preserve a common upper Hessian bound
-for the nearby inputs. This permits Hessian-controlled smoothing of minima of cutoff
-extensions in the exhaustion step of Kleiner and Lott, Theorem 46.1.
-The estimates hold on `C²` manifolds with `C¹` metrics, including at boundary points.
+The Hessian of a regularized minimum is bounded above by the derivative-weighted average of the
+input Hessians. Inputs separated from the minimum by a strict value gap have zero weight. For a
+finite family of $`C^k` functions, with $`k \ge 2`,
+{forward (full := TauCeti.Manifold.exists_contMDiff_hessian_le_approx_iInf)}`exists_contMDiff_hessian_le_approx_iInf`
+gives a $`C^k` function whose values approximate the pointwise minimum uniformly from below and
+preserve a common upper Hessian bound for the nearby inputs. This permits Hessian-controlled
+smoothing of minima of cutoff extensions in the exhaustion step of Kleiner and Lott, Theorem 46.1.
+The estimates hold on $`C^2` manifolds with $`C^1` metrics, including at boundary points.
 
 ## References
 
-* B. Kleiner and J. Lott, *Notes on Perelman's papers*, Theorem 46.1,
+* B. Kleiner and J. Lott, _Notes on Perelman's papers_, Theorem 46.1,
   [arXiv:math/0605667](https://arxiv.org/abs/math/0605667).
 * https://github.com/frenzymath/lean-eval-submissions
 * https://github.com/frenzymath/PoincareConjecture
@@ -43,7 +46,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   {n : ℕ} {f : Fin (n + 1) → M → ℝ} {x : M} {δ : ℝ}
 
-/-- A finite regularized minimum is `Cᵏ` at `x` whenever each input is `Cᵏ` at `x`. -/
+/-- A finite regularized minimum is $`C^k` at {lean}`x` whenever each input is $`C^k` at {lean}`x`.
+-/
 theorem contMDiffAt_finiteRegularizedMin (hδ : 0 < δ) {k : ℕ∞}
     (hf : ∀ i, ContMDiffAt I 𝓘(ℝ) k (f i) x) :
     ContMDiffAt I 𝓘(ℝ) k (fun y ↦ finiteRegularizedMin δ hδ n (fun i ↦ f i y)) x := by
@@ -129,9 +133,9 @@ theorem hessian_finiteRegularizedMin_le (hδ : 0 < δ)
       · exact mul_le_mul_of_nonneg_left (hB i hi) (finiteRegularizedMinWeight_nonneg δ hδ n _ i)
     _ = B := by simp only [← Finset.sum_mul, sum_finiteRegularizedMinWeight, one_mul]
 
-/-- For `k ≥ 2`, the pointwise minimum of finitely many `Cᵏ` functions admits a `Cᵏ` function
-that approximates it uniformly from below within `ε`. On a prescribed set the approximant retains
-the common Hessian bound of inputs whose values lie within a fixed positive distance of the
+/-- For $`k \ge 2`, the pointwise minimum of finitely many $`C^k` functions admits a $`C^k` function
+that approximates it uniformly from below within {lean}`ε`. On a prescribed set the approximant
+retains the common Hessian bound of inputs whose values lie within a fixed positive distance of the
 minimum. -/
 theorem exists_contMDiff_hessian_le_approx_iInf {k : ℕ∞} (hk : 2 ≤ k)
     (hf : ∀ i, ContMDiff I 𝓘(ℝ) k (f i))

@@ -10,44 +10,50 @@ import TauCeti.Geometry.Manifold.Riemannian.Basic
 import TauCeti.Geometry.Manifold.Riemannian.Geodesic.Exponential.VariableBase
 import TauCeti.Topology.VectorBundle.Radius
 import TauCeti.Topology.VectorBundle.Riemannian.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Uniformly normal neighbourhoods
 
-The exponential map with a variable base point, `(x, v) ↦ (x, exp_x v)`, is a local
+The exponential map with a variable base point, $`(x, v) \mapsto (x, \exp_x v)`, is a local
 diffeomorphism at every zero vector of the tangent bundle
-(`TauCeti.Manifold.isLocalDiffeomorphAt_prodMk_proj_riemannianExp_zeroSection`).
-Consequently every point `p` has a *uniformly normal* neighbourhood: there are a neighbourhood
-`W` of `p` and a radius `r > 0` such that, for every `q ∈ W`, the ball of radius `r` in `T_q M`
-is a normal domain at `q` and its exponential image contains all of `W`. The radius is uniform
-in the base point, unlike the radius of `TauCeti.Manifold.exists_isNormalDomain_ball`, which
-depends on the point. Near a compact set of base points a single positive radius gives normal
-domains at all of them.
+({name}`TauCeti.Manifold.isLocalDiffeomorphAt_prodMk_proj_riemannianExp_zeroSection`). Consequently
+every point $`p` has a _uniformly normal_ neighbourhood: there are a neighbourhood $`W` of $`p` and
+a radius $`r > 0` such that, for every $`q \in W`, the ball of radius $`r` in $`T_q M` is a normal
+domain at $`q` and its exponential image contains all of $`W`. The radius is uniform in the base
+point, unlike the radius of {name}`TauCeti.Manifold.exists_isNormalDomain_ball`, which depends on
+the point. Near a compact set of base points a single positive radius gives normal domains at all of
+them.
 
 These neighbourhoods are the starting point for geodesically convex neighbourhoods and for
 coordinates built from the Riemannian distance to finitely many nearby centres.
 
 ## Main definitions and results
 
-* `TauCeti.Manifold.IsUniformlyNormal`: a subset `U` of `M` admits a single positive radius `r`
-  such that at every `q ∈ U`, the tangent ball `B(0, r)` is a normal domain whose exponential image
-  contains `U`; monotone under inclusion (`IsUniformlyNormal.mono`) and closed under intersections
-  of nonempty families (`IsUniformlyNormal.iInter`, `IsUniformlyNormal.biInter`).
-* `TauCeti.Manifold.exists_mem_nhds_forall_isNormalDomain_ball` and
-  `TauCeti.Manifold.exists_isOpen_mem_isUniformlyNormal`: every point has an open uniformly normal
-  neighbourhood.
-* `TauCeti.Manifold.IsNormalDomain.eventually_isNormalDomain_ball`: any strictly smaller
+* {forward}`TauCeti.Manifold.IsUniformlyNormal`: a subset $`U` of $`M` admits a single positive
+  radius $`r` such that at every $`q \in U`, the tangent ball $`B(0, r)` is a normal domain whose
+  exponential image contains $`U`; monotone under inclusion
+  ({forward (full := TauCeti.Manifold.IsUniformlyNormal.mono)}`IsUniformlyNormal.mono`) and closed
+  under intersections of nonempty families
+  ({forward (full := TauCeti.Manifold.IsUniformlyNormal.iInter)}`IsUniformlyNormal.iInter`,
+  {forward (full := TauCeti.Manifold.IsUniformlyNormal.biInter)}`IsUniformlyNormal.biInter`).
+* {forward}`TauCeti.Manifold.exists_mem_nhds_forall_isNormalDomain_ball` and
+  {forward}`TauCeti.Manifold.exists_isOpen_mem_isUniformlyNormal`: every point has an open uniformly
+  normal neighbourhood.
+* {forward}`TauCeti.Manifold.IsNormalDomain.eventually_isNormalDomain_ball`: any strictly smaller
   positive radius than a normal ball remains normal at nearby centres.
-* `IsCompact.exists_pos_exists_isOpen_superset_forall_isNormalDomain_ball`: on an open
+* {forward}`IsCompact.exists_pos_exists_isOpen_superset_forall_isNormalDomain_ball`: on an open
   neighbourhood of a compact set, one positive radius gives normal domains at every point.
 
 ## References
 
-* M. P. do Carmo, *Riemannian Geometry*, Birkhäuser, 1992, Ch. 3, §3, Theorem 3.7 (totally normal
+* M. P. do Carmo, _Riemannian Geometry_, Birkhäuser, 1992, Ch. 3, §3, Theorem 3.7 (totally normal
   neighbourhoods), whose proof applies the inverse function theorem to the same map.
-* J. M. Lee, *Introduction to Riemannian Manifolds*, 2nd ed., Springer GTM 176, 2018, Ch. 6
+* J. M. Lee, _Introduction to Riemannian Manifolds_, 2nd ed., Springer GTM 176, 2018, Ch. 6
   (uniformly normal neighbourhoods).
-* E. Mäder-Baumdicker and J. Seidel, *The Injectivity Radius of Souls of Alexandrov Spaces*,
+* E. Mäder-Baumdicker and J. Seidel, _The Injectivity Radius of Souls of Alexandrov Spaces_,
   Proposition 4.20, https://arxiv.org/abs/2310.03369v3.
 -/
 
@@ -70,9 +76,9 @@ variable
 section UniformlyNormal
 
 variable (I) in
-/-- A subset `U` of a Riemannian manifold is *uniformly normal* (in the sense of Lee, Ch. 6) if
-there exists a single radius `r > 0` such that at every point `q ∈ U`, the tangent ball `B(0, r)`
-is a normal domain whose exponential image contains `U`. -/
+/-- A subset {lean}`U` of a Riemannian manifold is _uniformly normal_ (in the sense of Lee, Ch. 6)
+if there exists a single radius $`r > 0` such that at every point $`q \in U`, the tangent ball
+$`B(0, r)` is a normal domain whose exponential image contains {lean}`U`. -/
 def IsUniformlyNormal (U : Set M) : Prop :=
   ∃ r > 0, ∀ ⦃q⦄, q ∈ U → IsNormalDomain I M q (Metric.ball 0 r) ∧
     U ⊆ riemannianExp I M q '' Metric.ball 0 r
@@ -112,7 +118,7 @@ theorem IsUniformlyNormal.biInter {ι : Type*} {s : Set ι} {U : ι → Set M} (
     (hU : ∀ i ∈ s, IsUniformlyNormal I (U i)) : IsUniformlyNormal I (⋂ i ∈ s, U i) :=
   (hU hs.some hs.some_mem).mono (biInter_subset_of_mem hs.some_mem)
 
-/-- Chosen positive uniform normal radius of a uniformly normal set `U`. -/
+/-- Chosen positive uniform normal radius of a uniformly normal set {lean}`U`. -/
 def IsUniformlyNormal.normalRadius {U : Set M} (hU : IsUniformlyNormal I U) : ℝ :=
   (isUniformlyNormal_def.1 hU).choose
 
@@ -135,8 +141,9 @@ section Existence
 
 variable [I.Boundaryless] [T2Space M]
 
-/-- A tangent ball at `q` is a normal domain as soon as all its vectors lie in a set of tangent
-vectors on which `(x, v) ↦ (x, exp_x v)` is injective, a local diffeomorphism and defined. -/
+/-- A tangent ball at {lean}`q` is a normal domain as soon as all its vectors lie in a set of
+tangent vectors on which $`(x, v) \mapsto (x, \exp_x v)` is injective, a local diffeomorphism and
+defined. -/
 private theorem isNormalDomain_ball_of_injOn {O : Set (TangentBundle I M)}
     (hinj : InjOn (fun z : TangentBundle I M ↦ (z.proj, riemannianExp I M z.proj z.snd)) O)
     (hO : ∀ z ∈ O, IsLocalDiffeomorphAt I.tangent (I.prod I) ∞
@@ -187,10 +194,10 @@ theorem IsNormalDomain.eventually_isNormalDomain_ball {p : M} {r R : ℝ}
   exact isNormalDomain_ball_of_injOn (hinjU.mono inter_subset_left)
     (fun z hz ↦ ⟨hlocU ⟨z, hz.1⟩, hz.2⟩) hr (fun v hv ↦ hq v hv.le)
 
-/-- **Uniformly normal neighbourhoods.** Every point `p` has a neighbourhood `W` with a radius
-`r > 0` such that, for every `q ∈ W`, the tangent ball of radius `r` at `q` is a normal domain whose
-exponential image contains `W`. In particular `W` lies in a normal neighbourhood of each of its
-points. -/
+/-- *Uniformly normal neighbourhoods.* Every point {lean}`p` has a neighbourhood $`W` with a radius
+$`r > 0` such that, for every $`q \in W`, the tangent ball of radius $`r` at $`q` is a normal domain
+whose exponential image contains $`W`. In particular $`W` lies in a normal neighbourhood of each of
+its points. -/
 theorem exists_mem_nhds_forall_isNormalDomain_ball (p : M) :
     ∃ r : ℝ, 0 < r ∧ ∃ W ∈ 𝓝 p, ∀ q ∈ W, IsNormalDomain I M q (Metric.ball 0 r) ∧
       W ⊆ riemannianExp I M q '' Metric.ball 0 r := by
@@ -248,9 +255,9 @@ theorem exists_isOpen_mem_isUniformlyNormal (p : M) :
     ⟨r, hr, fun q hq ↦ ⟨(hnorm q (interior_subset hq)).1,
       interior_subset.trans (hnorm q (interior_subset hq)).2⟩⟩⟩
 
-/-- **A uniform normal radius near a compact set.** For a compact set `K` of points there are a
-radius `r > 0` and an open set `U ⊇ K` such that the tangent ball of radius `r` at every point of
-`U` is a normal domain. -/
+/-- *A uniform normal radius near a compact set.* For a compact set {lean}`K` of points there are a
+radius $`r > 0` and an open set $`U \supseteq K` such that the tangent ball of radius $`r` at every
+point of $`U` is a normal domain. -/
 theorem _root_.IsCompact.exists_pos_exists_isOpen_superset_forall_isNormalDomain_ball {K : Set M}
     (hK : IsCompact K) :
     ∃ r : ℝ, 0 < r ∧ ∃ U : Set M, IsOpen U ∧ K ⊆ U ∧

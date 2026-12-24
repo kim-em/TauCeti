@@ -9,36 +9,39 @@ public import TauCeti.Geometry.Manifold.Riemannian.Geodesic.Normal.Basic
 public import TauCeti.Geometry.Manifold.Riemannian.Geodesic.Gauss.Basic
 import Mathlib.Analysis.Calculus.Deriv.Slope
 import Mathlib.Analysis.Calculus.ContDiff.Deriv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The polar Jacobian of the Riemannian exponential map
 
-For a unit radial direction `v` and an angular vector `w` at `p`, the polar Jacobian
-`polarJacobian p v w r = ‖d(exp_p)_(r v)(r w)‖` is the length of the angular Jacobi field
-supplied by the differential of the exponential map. In geodesic polar coordinates
-`F(r, θ) = exp_p(r e(θ))` on a surface, with `e(θ)` the unit circle in angular arclength and
-`w = e′(θ)`, it is the coefficient `j` of `F*g = dr² + j² dθ²`.
+For a unit radial direction $`v` and an angular vector $`w` at $`p`, the polar Jacobian
+$`\operatorname{polarJacobian}(p, v, w, r) = \|d(\exp_p)_{r v}(r w)\|` is the length of the angular
+Jacobi field supplied by the differential of the exponential map. In geodesic polar coordinates
+$`F(r, \theta) = \exp_p(r e(\theta))` on a surface, with $`e(\theta)` the unit circle in angular
+arclength and $`w = e'(\theta)`, it is the coefficient $`j` of $`F^* g = dr^2 + j^2 \, d\theta^2`.
 
 ## Main results
 
-* `TauCeti.Manifold.norm_curveVelocity_riemannianExp_const_smul`: the speed of a curve
-  `t ↦ exp_p (r • e t)` of constant radial parameter is the polar Jacobian.
-* `TauCeti.Manifold.inner_mfderiv_riemannianExp_polar`: the polar form of the pulled-back metric,
-  from the Gauss lemma.
-* `TauCeti.Manifold.IsNormalDomain.polarJacobian_pos`: positivity away from the centre inside a
-  normal domain.
-* `TauCeti.Manifold.hasDerivWithinAt_polarJacobian_zero`: `j(0) = 0` and `j_r(0) = ‖w‖`, as a
-  right derivative.
-* `TauCeti.Manifold.IsNormalDomain.contDiffOn_polarJacobian` and
-  `TauCeti.Manifold.tendsto_deriv_polarJacobian_zero`: smoothness away from the centre, and the
-  right limit of the radial derivative at the centre.
+* {forward}`TauCeti.Manifold.norm_curveVelocity_riemannianExp_const_smul`: the speed of a curve
+  $`t \mapsto \exp_p(r \cdot e(t))` of constant radial parameter is the polar Jacobian.
+* {forward}`TauCeti.Manifold.inner_mfderiv_riemannianExp_polar`: the polar form of the pulled-back
+  metric, from the Gauss lemma.
+* {forward}`TauCeti.Manifold.IsNormalDomain.polarJacobian_pos`: positivity away from the centre
+  inside a normal domain.
+* {forward}`TauCeti.Manifold.hasDerivWithinAt_polarJacobian_zero`: $`j(0) = 0` and
+  $`j_r(0) = \|w\|`, as a right derivative.
+* {forward}`TauCeti.Manifold.IsNormalDomain.contDiffOn_polarJacobian` and
+  {forward}`TauCeti.Manifold.tendsto_deriv_polarJacobian_zero`: smoothness away from the centre, and
+  the right limit of the radial derivative at the centre.
 
 All domains of the exponential map remain explicit; no curvature hypothesis is made.
 
 ## References
 
-* J. M. Lee, *Introduction to Riemannian Manifolds*, second edition, Chapters 6 and 10.
-* M. P. do Carmo, *Differential Geometry of Curves and Surfaces*, §4-6.
+* J. M. Lee, _Introduction to Riemannian Manifolds_, second edition, Chapters 6 and 10.
+* M. P. do Carmo, _Differential Geometry of Curves and Surfaces_, §4-6.
 -/
 
 public noncomputable section
@@ -56,9 +59,9 @@ variable
   [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
   [IsContMDiffRiemannianBundle I ∞ E (fun x : M ↦ TangentSpace I x)]
 
-/-- The polar Jacobian `‖d(exp_p)_(r v)(r w)‖` of the exponential map at `p`, for a radial
-direction `v` and an angular vector `w`. In geodesic polar coordinates with angular arclength it is
-the coefficient `j` of `F*g = dr² + j² dθ²`. -/
+/-- The polar Jacobian $`\|d(\exp_p)_{r v}(r w)\|` of the exponential map at {lean}`p`, for a radial
+direction {lean}`v` and an angular vector {lean}`w`. In geodesic polar coordinates with angular
+arclength it is the coefficient $`j` of $`F^* g = dr^2 + j^2 \, d\theta^2`. -/
 def polarJacobian (p : M) (v w : TangentSpace I p) (r : ℝ) : ℝ :=
   ‖mfderiv 𝓘(ℝ, TangentSpace I p) I (riemannianExp I M p) (r • v) (r • w)‖
 
@@ -107,8 +110,8 @@ theorem IsNormalDomain.polarJacobian_pos {U : Set (TangentSpace I p)}
     h.injective_mfderiv_riemannianExp hmem (hz.trans (map_zero _).symm)
   exact (smul_ne_zero hr hw) heq
 
-/-- The speed of the curve `t ↦ exp_p (r • e t)` of constant radial parameter `r` is the polar
-Jacobian in the direction `e t` with angular vector the velocity of `e`. -/
+/-- The speed of the curve $`t \mapsto \exp_p(r \cdot e(t))` of constant radial parameter {lean}`r`
+is the polar Jacobian in the direction {lean}`e t` with angular vector the velocity of {lean}`e`. -/
 theorem norm_curveVelocity_riemannianExp_const_smul {e : ℝ → TangentSpace I p}
     {e' : TangentSpace I p} {t : ℝ} (he : HasDerivAt e e' t)
     (hmem : r • e t ∈ expDomain I M p) :
@@ -147,7 +150,7 @@ theorem inner_mfderiv_riemannianExp_polar
   exact hL
 
 /-- The first-order one-sided initial limit of the polar Jacobian. For an angular
-arclength vector `w`, its value is one. -/
+arclength vector {lean}`w`, its value is one. -/
 theorem tendsto_polarJacobian_div (p : M) (v w : TangentSpace I p) :
     Tendsto (fun r : ℝ ↦ polarJacobian (I := I) p v w r / r) (𝓝[>] 0) (𝓝 ‖w‖) := by
   have h := (continuousAt_norm_angular_riemannianExp_zero (I := I) p v w).tendsto
@@ -157,7 +160,7 @@ theorem tendsto_polarJacobian_div (p : M) (v w : TangentSpace I p) :
   rw [polarJacobian_eq_abs_mul, abs_of_pos hr, mul_div_cancel_left₀ _ hr.ne']
 
 /-- The polar Jacobian has the right derivative prescribed by its angular initial vector.
-In angular arclength parametrization this is `j_r(0) = 1`. -/
+In angular arclength parametrization this is $`j_r(0) = 1`. -/
 theorem hasDerivWithinAt_polarJacobian_zero (p : M) (v w : TangentSpace I p) :
     HasDerivWithinAt (polarJacobian (I := I) p v w) ‖w‖ (Ici 0) 0 := by
   rw [hasDerivWithinAt_iff_tendsto_slope, Set.Ici_sdiff_left]

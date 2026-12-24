@@ -8,13 +8,15 @@ module
 public import TauCeti.Geometry.Manifold.Riemannian.Isometry.Local
 public import TauCeti.Geometry.Manifold.MFDeriv.Curve
 
+set_option doc.verso true
+
 /-!
 # Actual tangent pairings under local Riemannian isometries
 
 Local isometries preserve pairings of actual native curve velocities, including one-sided
 velocities at boundary endpoints and explicit transports between equal tangent fibres.
 
-Adapted from Riccardo Brasca's `ForTauCeti` formalization.
+Adapted from Riccardo Brasca's ForTauCeti formalization.
 -/
 
 public noncomputable section

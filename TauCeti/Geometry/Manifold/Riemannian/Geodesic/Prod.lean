@@ -8,6 +8,8 @@ module
 public import TauCeti.Geometry.Manifold.Riemannian.Geodesic.Basic
 public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.AlongCurve.Prod
 
+set_option doc.verso true
+
 /-!
 # Geodesics of product Riemannian manifolds
 

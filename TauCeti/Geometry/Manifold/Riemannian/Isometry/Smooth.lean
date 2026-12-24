@@ -18,94 +18,103 @@ import TauCeti.Geometry.Manifold.Riemannian.Geodesic.Normal.Distortion
 import TauCeti.Geometry.Manifold.Riemannian.Geodesic.Normal.Uniform
 import TauCeti.Geometry.Manifold.Riemannian.Restriction.Distance
 import TauCeti.Topology.MetricSpace.Isometry.Restrict
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smoothness of distance-preserving maps of Riemannian manifolds
 
-Every distance-preserving map `f : M → N` between smooth boundaryless Riemannian manifolds into a
-complete manifold is smooth and preserves the Riemannian metric (`Isometry.contMDiff`,
-`Isometry.inner_mfderiv`), and without completeness or connectedness assumptions every map that
-restricts locally to an open-image distance-preserving map — in particular every metric equivalence
-`M ≃ᵢ N` between extended-metric Riemannian manifolds — is smooth and a smooth local or global
-Riemannian isometry
-(`TauCeti.Manifold.isLocalRiemannianIsometry_of_forall_exists_isometry_domRestrict`,
-`IsometryEquiv.toRiemannianIsometry`).
+Every distance-preserving map $`f : M \to N` between smooth boundaryless Riemannian manifolds into a
+complete manifold is smooth and preserves the Riemannian metric ({forward}`Isometry.contMDiff`,
+{forward}`Isometry.inner_mfderiv`), and without completeness or connectedness assumptions every map
+that restricts locally to an open-image distance-preserving map — in particular every metric
+equivalence $`M \simeq_{\mathrm{i}} N` between extended-metric Riemannian manifolds — is smooth and
+a smooth local or global Riemannian isometry
+({forward}`TauCeti.Manifold.isLocalRiemannianIsometry_of_forall_exists_isometry_domRestrict`,
+{forward}`IsometryEquiv.toRiemannianIsometry`).
 
 Two complementary arguments are combined:
 
-1. **Palais's radial-geodesic argument for complete targets of arbitrary codimension.** When `N` is
-   a complete Riemannian manifold with finite distances, distance-preserving maps send short radial
-   geodesics to radial geodesics (`Isometry.apply_riemannianExp_smul`), so
-   `A v = log_{f p} (f (exp_p v))` preserves norms and scales along rays. Exponential and
+1. *Palais's radial-geodesic argument for complete targets of arbitrary codimension.* When $`N` is a
+   complete Riemannian manifold with finite distances, distance-preserving maps send short radial
+   geodesics to radial geodesics ({name}`Isometry.apply_riemannianExp_smul`), so
+   $`A(v) = \log_{f(p)}(f(\exp_p(v)))` preserves norms and scales along rays. Exponential and
    logarithmic distortion bounds near the origin
-   (`exists_isNormalDomain_ball_dist_riemannianExp_bounds`) together with ray scaling show that `A`
-   preserves distances on a ball, hence agrees there with a linear isometry `L`
-   (`TauCeti.exists_linearIsometry_eqOn_ball`), giving `f = exp_{f p} ∘ L ∘ log_p` near `p`. For
-   extended distances, `f` restricts to the finite-distance components of `p` and `f p`, which are
-   open submanifolds with finite distances to which this argument applies.
+   ({name (full := TauCeti.Manifold.exists_isNormalDomain_ball_dist_riemannianExp_bounds)}`exists_isNormalDomain_ball_dist_riemannianExp_bounds`)
+   together with ray scaling show that $`A` preserves distances on a ball, hence agrees there with a
+   linear isometry $`L` ({name}`TauCeti.exists_linearIsometry_eqOn_ball`), giving
+   $`f = \exp_{f p} \circ L \circ \log_p` near $`p`. For extended distances, $`f` restricts to the
+   finite-distance components of $`p` and $`f(p)`, which are open submanifolds with finite distances
+   to which this argument applies.
 
-2. **Squared-distance coordinate charts without completeness.** Near `p ∈ M` at which `f` restricts
-   to an isometry on an open neighbourhood `U` with `f '' U ∈ 𝓝 (f p)`, choosing a squared-distance
-   chart `Φ` around `f p` (`exists_partialDiffeomorph_pi_toReal_edist_sq`) whose centres
-   `y i = f (a i)` come from points `a i` inside a uniformly normal ball around `p` expresses `f`
-   locally as `Φ.symm (fun i ↦ (edist (a i) ·).toReal ^ 2)`, a composition of smooth maps. Applying
-   the same argument to the local inverse yields a smooth local diffeomorphism, and comparing the
-   germ in normal coordinates along radial rays shows `‖df_p v‖ = ‖v‖`, hence `df_p` preserves inner
-   products by polarization. This requires neither completeness nor finite distance across
-   disconnected components (`EMetricSpace`).
+2. *Squared-distance coordinate charts without completeness.* Near $`p \in M` at which $`f`
+   restricts to an isometry on an open neighbourhood $`U` with $`f(U) \in \mathcal{N}(f(p))`,
+   choosing a squared-distance chart $`\Phi` around $`f(p)`
+   ({name (full := TauCeti.Manifold.exists_partialDiffeomorph_pi_toReal_edist_sq)}`exists_partialDiffeomorph_pi_toReal_edist_sq`)
+   whose centres $`y_i = f(a_i)` come from points $`a_i` inside a uniformly normal ball around $`p`
+   expresses $`f` locally as
+   $`\Phi^{-1}\bigl(i \mapsto \operatorname{toReal}(\operatorname{edist}(a_i, \cdot))^2\bigr)`, a
+   composition of smooth maps. Applying the same argument to the local inverse yields a smooth local
+   diffeomorphism, and comparing the germ in normal coordinates along radial rays shows
+   $`\|df_p v\| = \|v\|`, hence $`df_p` preserves inner products by polarization. This requires
+   neither completeness nor finite distance across disconnected components ({name}`EMetricSpace`).
 
 ## Main definitions
 
-* `IsometryEquiv.toRiemannianIsometry`: a metric equivalence `M ≃ᵢ N` between smooth boundaryless
-  Riemannian manifolds promoted to a smooth `TauCeti.RiemannianIsometry`.
-* `Isometry.riemannianIsometryOfCompactSpace`: a distance-preserving self-map of a compact
-  boundaryless Riemannian manifold promoted to an element of `TauCeti.Isom I M`.
-* `TauCeti.RiemannianIsometry.isometryEquivEquiv`: the equivalence
-  `RiemannianIsometry I J M N ≃ (M ≃ᵢ N)`.
-* `TauCeti.RiemannianIsometry.isometryEquivMulEquiv`: the group isomorphism
-  `Isom I M ≃* (M ≃ᵢ M)`.
+* {forward}`IsometryEquiv.toRiemannianIsometry`: a metric equivalence $`M \simeq_{\mathrm{i}} N`
+  between smooth boundaryless Riemannian manifolds promoted to a smooth
+  {name}`TauCeti.RiemannianIsometry`.
+* {forward}`Isometry.riemannianIsometryOfCompactSpace`: a distance-preserving self-map of a compact
+  boundaryless Riemannian manifold promoted to an element of {name}`TauCeti.Isom` for $`I` and $`M`.
+* {forward}`TauCeti.RiemannianIsometry.isometryEquivEquiv`: the equivalence
+  $`\operatorname{RiemannianIsometry}(I, J, M, N) \simeq (M \simeq_{\mathrm{i}} N)`.
+* {forward}`TauCeti.RiemannianIsometry.isometryEquivMulEquiv`: the group isomorphism
+  $`\operatorname{Isom}(I, M) \simeq_{*} (M \simeq_{\mathrm{i}} M)`.
 
 ## Main results
 
-* `Isometry.exists_linearIsometry_apply_riemannianExp_eq`: `f (exp_p v) = exp_{f p} (L v)` on a
-  normal ball for a linear isometry `L : T_p M →ₗᵢ[ℝ] T_{f p} N`, when `N` is complete.
-* `Isometry.contMDiff`, `Isometry.inner_mfderiv`: a distance-preserving map between
-  extended-metric Riemannian manifolds into a complete one is smooth and its differential preserves
-  inner products; no connectedness, completeness or surjectivity is needed on the source.
-* `Isometry.norm_mfderiv`, `Isometry.exists_linearIsometry_mfderiv_eq`: its differential preserves
-  norms and is a linear isometry of tangent spaces.
-* `Isometry.exists_apply_riemannianExp_eq_mfderiv`: near `p`, a distance-preserving map into a
-  complete manifold is determined by its value and differential at `p`, as
-  `f (exp_p v) = exp_{f p} (d f_p v)`.
-* `MDifferentiableAt.norm_mfderiv_eq_of_eventually_edist_eq`,
-  `MDifferentiableAt.inner_mfderiv_eq_of_eventually_edist_eq`: a map differentiable at `p` that
-  preserves extended distances from `p` near `p` preserves norms and inner products on `T_p M`.
-* `TauCeti.Manifold.contMDiffAt_of_isometry_domRestrict`,
-  `TauCeti.Manifold.isLocalDiffeomorphAt_of_isometry_domRestrict`,
-  `TauCeti.Manifold.isLocalRiemannianIsometry_of_forall_exists_isometry_domRestrict`: local
+* {forward}`Isometry.exists_linearIsometry_apply_riemannianExp_eq`:
+  $`f(\exp_p(v)) = \exp_{f(p)}(L(v))` on a normal ball for a linear isometry $`L` from $`T_p M` to
+  $`T_{f(p)} N`, when $`N` is complete.
+* {forward}`Isometry.contMDiff`, {forward}`Isometry.inner_mfderiv`: a distance-preserving map
+  between extended-metric Riemannian manifolds into a complete one is smooth and its differential
+  preserves inner products; no connectedness, completeness or surjectivity is needed on the source.
+* {forward}`Isometry.norm_mfderiv`, {forward}`Isometry.exists_linearIsometry_mfderiv_eq`: its
+  differential preserves norms and is a linear isometry of tangent spaces.
+* {forward}`Isometry.exists_apply_riemannianExp_eq_mfderiv`: near $`p`, a distance-preserving map
+  into a complete manifold is determined by its value and differential at $`p`, as
+  $`f(\exp_p(v)) = \exp_{f(p)}(d f_p(v))`.
+* {forward}`MDifferentiableAt.norm_mfderiv_eq_of_eventually_edist_eq`,
+  {forward}`MDifferentiableAt.inner_mfderiv_eq_of_eventually_edist_eq`: a map differentiable at $`p`
+  that preserves extended distances from $`p` near $`p` preserves norms and inner products on
+  $`T_p M`.
+* {forward}`TauCeti.Manifold.contMDiffAt_of_isometry_domRestrict`,
+  {forward}`TauCeti.Manifold.isLocalDiffeomorphAt_of_isometry_domRestrict`,
+  {forward}`TauCeti.Manifold.isLocalRiemannianIsometry_of_forall_exists_isometry_domRestrict`: local
   smoothness, local diffeomorphism, and local Riemannian isometry from local open-image metric
   isometries without completeness.
-* `Isometry.isLocalRiemannianIsometry_of_isOpen_range`: a metric isometry with open range is a
-  smooth local Riemannian isometry.
-* `IsometryEquiv.contMDiff`: every metric equivalence `M ≃ᵢ N` is smooth.
-* `TauCeti.RiemannianIsometry.exists_coe_eq_iff_isometry_and_surjective`,
-  `TauCeti.RiemannianIsometry.exists_isom_coe_eq_iff_isometry`: smooth Riemannian isometries are
-  characterized among maps by preserving the Riemannian distance (and surjectivity, automatic for
-  self-maps of compact manifolds).
+* {forward}`Isometry.isLocalRiemannianIsometry_of_isOpen_range`: a metric isometry with open range
+  is a smooth local Riemannian isometry.
+* {forward}`IsometryEquiv.contMDiff`: every metric equivalence $`M \simeq_{\mathrm{i}} N` is smooth.
+* {forward}`TauCeti.RiemannianIsometry.exists_coe_eq_iff_isometry_and_surjective`,
+  {forward}`TauCeti.RiemannianIsometry.exists_isom_coe_eq_iff_isometry`: smooth Riemannian
+  isometries are characterized among maps by preserving the Riemannian distance (and surjectivity,
+  automatic for self-maps of compact manifolds).
 
 ## References
 
-* S. B. Myers and N. E. Steenrod, *The group of isometries of a Riemannian manifold*, Ann. of
+* S. B. Myers and N. E. Steenrod, _The group of isometries of a Riemannian manifold_, Ann. of
   Math. (2) 40 (1939), 400–416.
-* R. S. Palais, *On the differentiability of isometries*, Proc. Amer. Math. Soc. 8 (1957),
+* R. S. Palais, _On the differentiability of isometries_, Proc. Amer. Math. Soc. 8 (1957),
   805–807.
-* S. Kobayashi and K. Nomizu, *Foundations of Differential Geometry*, Vol. I, Interscience, 1963,
+* S. Kobayashi and K. Nomizu, _Foundations of Differential Geometry_, Vol. I, Interscience, 1963,
   Ch. IV, Theorem 3.10.
-* S. Kobayashi, *Transformation Groups in Differential Geometry*, Springer, 1972, Ch. II, §1.
-* M. Taylor, *Measure Theory and Integration*, Graduate Studies in Mathematics 76, AMS, 2006,
-  Appendix E; and *Finsler structures and smoothness of isometries*, Proc. Amer. Math. Soc. 134
+* S. Kobayashi, _Transformation Groups in Differential Geometry_, Springer, 1972, Ch. II, §1.
+* M. Taylor, _Measure Theory and Integration_, Graduate Studies in Mathematics 76, AMS, 2006,
+  Appendix E; and _Finsler structures and smoothness of isometries_, Proc. Amer. Math. Soc. 134
   (2006), no. 8, 2419–2423.
-* P. Petersen, *Riemannian Geometry*, 3rd ed., Springer GTM 171, 2016, §5.6.2.
+* P. Petersen, _Riemannian Geometry_, 3rd ed., Springer GTM 171, 2016, §5.6.2.
 -/
 
 public section
@@ -135,8 +144,8 @@ variable
 
 namespace MDifferentiableAt
 
-/-- If `f : M → N` is differentiable at `p` and preserves extended distances from `p` on a
-neighbourhood of `p`, then `df_p` preserves tangent-vector norms. -/
+/-- If $`f : M \to N` is differentiable at {lean}`p` and preserves extended distances from {lean}`p`
+on a neighbourhood of {lean}`p`, then $`df_p` preserves tangent-vector norms. -/
 theorem norm_mfderiv_eq_of_eventually_edist_eq {f : M → N} {p : M}
     (hf : MDifferentiableAt I J f p) (hedist : ∀ᶠ x in 𝓝 p, edist (f p) (f x) = edist p x)
     (v : TangentSpace I p) :
@@ -168,8 +177,8 @@ theorem norm_mfderiv_eq_of_eventually_edist_eq {f : M → N} {p : M}
   exact hΨ.norm_apply_eq_of_eventually_norm_sub_eq
     (by simpa [riemannianExp_zero, hN.riemannianLog_self] using hnorm_ev) v
 
-/-- If `f : M → N` is differentiable at `p` and preserves extended distances from `p` on a
-neighbourhood of `p`, then `df_p` preserves inner products of tangent vectors. -/
+/-- If $`f : M \to N` is differentiable at {lean}`p` and preserves extended distances from {lean}`p`
+on a neighbourhood of {lean}`p`, then $`df_p` preserves inner products of tangent vectors. -/
 theorem inner_mfderiv_eq_of_eventually_edist_eq {f : M → N} {p : M}
     (hf : MDifferentiableAt I J f p) (hedist : ∀ᶠ x in 𝓝 p, edist (f p) (f x) = edist p x)
     (v w : TangentSpace I p) :
@@ -203,9 +212,10 @@ namespace Isometry
 
 variable {f : M → N}
 
-/-- Let `A` be a norm-preserving map between tangent spaces of `M` at `p` and `N` at `f p` with
-`f ∘ exp_p = exp_{f p} ∘ A` on a ball. If `f` preserves distances, then near the origin `A`
-changes distances by at most any factor `c > 1` in either direction. -/
+/-- Let {lean}`A` be a norm-preserving map between tangent spaces of {lean}`M` at {lean}`p` and
+{lean}`N` at {lean}`f p` with $`f \circ \exp_p = \exp_{f p} \circ A` on a ball. If {lean}`f`
+preserves distances, then near the origin {lean}`A` changes distances by at most any factor $`c > 1`
+in either direction. -/
 private theorem exists_pos_norm_sub_bounds (hf : Isometry f) {p : M}
     {A : TangentSpace I p → TangentSpace J (f p)} {ρ : ℝ} (hρ : 0 < ρ)
     (hexp : ∀ v ∈ ball (0 : TangentSpace I p) ρ,
@@ -253,10 +263,10 @@ private theorem exists_pos_norm_sub_bounds (hf : Isometry f) {p : M}
 
 variable [CompleteSpace N]
 
-/-- **A distance-preserving map is a linear isometry in normal coordinates.** Let `f` preserve
-the Riemannian distances, with `N` complete. Then there are a normal ball of some radius `ρ > 0`
-at `p` and a linear isometry `L` from `T_p M` to `T_{f p} N` such that
-`f (exp_p v) = exp_{f p} (L v)` for every `v` in that ball. -/
+/-- *A distance-preserving map is a linear isometry in normal coordinates.* Let {lean}`f` preserve
+the Riemannian distances, with {lean}`N` complete. Then there are a normal ball of some radius
+$`\rho > 0` at {lean}`p` and a linear isometry $`L` from $`T_p M` to $`T_{f p} N` such that
+$`f(\exp_p(v)) = \exp_{f(p)}(L(v))` for every $`v` in that ball. -/
 theorem exists_linearIsometry_apply_riemannianExp_eq (hf : Isometry f) (p : M) :
     ∃ ρ > 0, IsNormalDomain I M p (ball 0 ρ) ∧
       ∃ L : TangentSpace I p →ₗᵢ[ℝ] TangentSpace J (f p),
@@ -293,7 +303,7 @@ theorem exists_linearIsometry_apply_riemannianExp_eq (hf : Isometry f) (p : M) :
     fun v hv ↦ by rw [hexp v hv, hL hv]⟩
 
 /-- A distance-preserving map between Riemannian manifolds with finite distances, into a complete
-manifold, is smooth. `Isometry.contMDiff` extends this to extended distances. -/
+manifold, is smooth. {forward}`Isometry.contMDiff` extends this to extended distances. -/
 private theorem contMDiff_of_metricSpace (hf : Isometry f) : ContMDiff I J ∞ f := by
   intro p
   obtain ⟨ρ, -, hn, L, hL⟩ := hf.exists_linearIsometry_apply_riemannianExp_eq (I := I) (J := J) p
@@ -339,7 +349,7 @@ namespace Isometry
 
 variable {f : M → N}
 
-/-- **Myers–Steenrod: a distance-preserving map between Riemannian manifolds is smooth.** The
+/-- *Myers–Steenrod: a distance-preserving map between Riemannian manifolds is smooth.* The
 manifolds are finite-dimensional and without boundary, their extended distances are the
 Riemannian distances, and the target is complete; no connectedness, completeness, compactness or
 surjectivity is needed on the source. -/
@@ -355,7 +365,7 @@ theorem contMDiff (hf : Isometry f) : ContMDiff I J ∞ f := by
   rw [show Subtype.val ∘ g = f ∘ Subtype.val from Set.MapsTo.restrict_commutes ..] at h
   exact contMDiffAt_subtype_iff.1 h
 
-/-- **A distance-preserving map preserves the Riemannian metric.** The differential of a map
+/-- *A distance-preserving map preserves the Riemannian metric.* The differential of a map
 between Riemannian manifolds which preserves their Riemannian distances, into a complete
 manifold, preserves inner products of tangent vectors. -/
 theorem inner_mfderiv (hf : Isometry f) (x : M) (v w : TangentSpace I x) :
@@ -363,15 +373,15 @@ theorem inner_mfderiv (hf : Isometry f) (x : M) (v w : TangentSpace I x) :
   ((hf.contMDiff (I := I) (J := J) x).mdifferentiableAt (by simp))
     |>.inner_mfderiv_eq_of_eventually_edist_eq (.of_forall (hf.edist_eq x)) v w
 
-/-- **The differential of a distance-preserving map preserves norms** of tangent vectors, when
+/-- *The differential of a distance-preserving map preserves norms* of tangent vectors, when
 the target is complete. -/
 theorem norm_mfderiv (hf : Isometry f) (x : M) (v : TangentSpace I x) :
     ‖mfderiv I J f x v‖ = ‖v‖ :=
   ((hf.contMDiff (I := I) (J := J) x).mdifferentiableAt (by simp))
     |>.norm_mfderiv_eq_of_eventually_edist_eq (.of_forall (hf.edist_eq x)) v
 
-/-- **The differential of a distance-preserving map is a linear isometry.** The differential at
-`x` of a map between Riemannian manifolds which preserves their Riemannian distances, into a
+/-- *The differential of a distance-preserving map is a linear isometry.* The differential at
+{lean}`x` of a map between Riemannian manifolds which preserves their Riemannian distances, into a
 complete manifold, is a linear isometry of tangent spaces. -/
 theorem exists_linearIsometry_mfderiv_eq (hf : Isometry f) (x : M) :
     ∃ L : TangentSpace I x →ₗᵢ[ℝ] TangentSpace J (f x),
@@ -404,8 +414,8 @@ namespace Isometry
 
 variable {f : M → N}
 
-/-- The differential of a distance-preserving map at `x` is the linear isometry through which it
-acts in normal coordinates. -/
+/-- The differential of a distance-preserving map at {lean}`x` is the linear isometry through which
+it acts in normal coordinates. -/
 private theorem mfderiv_apply_eq_of_apply_riemannianExp (hf : Isometry f) {x : M}
     {L : TangentSpace I x →ₗᵢ[ℝ] TangentSpace J (f x)} {ρ : ℝ} (hρ : 0 < ρ)
     (hL : ∀ v ∈ ball (0 : TangentSpace I x) ρ,
@@ -446,9 +456,10 @@ private theorem mfderiv_apply_eq_of_apply_riemannianExp (hf : Isometry f) {x : M
   rw [hf0 _ (riemannianExp_zero x), hexp0 _ (map_zero L)] at hu
   exact hu
 
-/-- **A distance-preserving map is determined near `p` by its value and differential at `p`.**
-If `f` preserves the Riemannian distances and `N` is complete, then there is a normal ball of some
-radius `ρ > 0` at `p` such that `f (exp_p v) = exp_{f p} (d f_p v)` for every `v` in that ball. -/
+/-- *A distance-preserving map is determined near {lean}`p` by its value and differential at
+{lean}`p`.* If {lean}`f` preserves the Riemannian distances and {lean}`N` is complete, then there is
+a normal ball of some radius $`\rho > 0` at {lean}`p` such that
+$`f(\exp_p(v)) = \exp_{f(p)}(d f_p(v))` for every $`v` in that ball. -/
 theorem exists_apply_riemannianExp_eq_mfderiv (hf : Isometry f) (p : M) :
     ∃ ρ > 0, IsNormalDomain I M p (ball 0 ρ) ∧
       ∀ v ∈ ball (0 : TangentSpace I p) ρ,
@@ -482,9 +493,9 @@ variable
 
 namespace TauCeti.Manifold
 
-/-- **Local smoothness of metric isometries.** If `f : M → N` restricts to a metric isometry on an
-open neighbourhood `U` of `p` and `f '' U` is a neighbourhood of `f p`, then `f` is smooth at
-`p`. -/
+/-- *Local smoothness of metric isometries.* If $`f : M \to N` restricts to a metric isometry on an
+open neighbourhood {lean}`U` of {lean}`p` and $`f '' U` is a neighbourhood of {lean}`f p`, then
+{lean}`f` is smooth at {lean}`p`. -/
 theorem contMDiffAt_of_isometry_domRestrict {f : M → N} {U : Set M} {p : M} (hU : IsOpen U)
     (hp : p ∈ U) (hf : Isometry (U.domRestrict f)) (hfU : f '' U ∈ 𝓝 (f p)) :
     ContMDiffAt I J ∞ f p := by
@@ -534,8 +545,8 @@ theorem contMDiffAt_of_isometry_domRestrict {f : M → N} {U : Set M} {p : M} (h
     exact (Φ.left_inv hz.2).symm
   exact ((Φ.symm.contMDiffOn.comp hcoord_smooth hmaps).congr hcongr).contMDiffAt (hOo.mem_nhds hpO)
 
-/-- If `f : M → N` restricts to a metric isometry on an open neighbourhood `U` of `p` and
-`f '' U ∈ 𝓝 (f p)`, then `f` is a smooth local diffeomorphism at `p`. -/
+/-- If $`f : M \to N` restricts to a metric isometry on an open neighbourhood {lean}`U` of {lean}`p`
+and {lean}`f '' U ∈ 𝓝 (f p)`, then {lean}`f` is a smooth local diffeomorphism at {lean}`p`. -/
 theorem isLocalDiffeomorphAt_of_isometry_domRestrict {f : M → N} {U : Set M} {p : M}
     (hU : IsOpen U) (hp : p ∈ U) (hf : Isometry (U.domRestrict f)) (hfU : f '' U ∈ 𝓝 (f p)) :
     IsLocalDiffeomorphAt I J ∞ f p := by
@@ -576,8 +587,9 @@ theorem isLocalDiffeomorphAt_of_isometry_domRestrict {f : M → N} {U : Set M} {
           (mem_of_superset (hU'o.mem_nhds (hg_mem hy)) hU'_sub_im)).contMDiffWithinAt }
   exact TauCeti.isLocalDiffeomorphAt_of_eqOn (Φ := Ψ) hpU' (eqOn_refl f U')
 
-/-- If `f : M → N` restricts around each point `p : M` to a metric isometry on an open
-neighbourhood `U` with `f '' U ∈ 𝓝 (f p)`, then `f` is a smooth local Riemannian isometry. -/
+/-- If $`f : M \to N` restricts around each point $`p : M` to a metric isometry on an open
+neighbourhood $`U` with $`f(U) \in \mathcal{N}(f(p))`, then {lean}`f` is a smooth local Riemannian
+isometry. -/
 theorem isLocalRiemannianIsometry_of_forall_exists_isometry_domRestrict {f : M → N}
     (hf : ∀ p : M, ∃ U : Set M, IsOpen U ∧ p ∈ U ∧ Isometry (U.domRestrict f) ∧ f '' U ∈ 𝓝 (f p)) :
     TauCeti.IsLocalRiemannianIsometry I J f where
@@ -599,42 +611,43 @@ end TauCeti.Manifold
 
 namespace Isometry
 
-/-- A metric isometry `f : M → N` whose range is a neighbourhood of `f p` is smooth at `p`. -/
+/-- A metric isometry $`f : M \to N` whose range is a neighbourhood of {lean}`f p` is smooth at
+{lean}`p`. -/
 theorem contMDiffAt_of_range_mem_nhds {f : M → N} (hf : Isometry f) {p : M}
     (hr : range f ∈ 𝓝 (f p)) : ContMDiffAt I J ∞ f p :=
   contMDiffAt_of_isometry_domRestrict isOpen_univ (mem_univ p)
     (hf.comp isometry_subtypeVal) (by simpa only [image_univ] using hr)
 
-/-- A metric isometry `f : M → N` whose range is a neighbourhood of `f p` is a smooth local
-diffeomorphism at `p`. -/
+/-- A metric isometry $`f : M \to N` whose range is a neighbourhood of {lean}`f p` is a smooth local
+diffeomorphism at {lean}`p`. -/
 theorem isLocalDiffeomorphAt_of_range_mem_nhds {f : M → N} (hf : Isometry f) {p : M}
     (hr : range f ∈ 𝓝 (f p)) : IsLocalDiffeomorphAt I J ∞ f p :=
   isLocalDiffeomorphAt_of_isometry_domRestrict isOpen_univ (mem_univ p)
     (hf.comp isometry_subtypeVal) (by simpa only [image_univ] using hr)
 
-/-- A metric isometry `f : M → N` with open range is smooth. -/
+/-- A metric isometry $`f : M \to N` with open range is smooth. -/
 theorem contMDiff_of_isOpen_range {f : M → N} (hf : Isometry f) (hr : IsOpen (range f)) :
     ContMDiff I J ∞ f :=
   fun p ↦ hf.contMDiffAt_of_range_mem_nhds (hr.mem_nhds (mem_range_self p))
 
-/-- A metric isometry `f : M → N` with open range is a smooth local diffeomorphism. -/
+/-- A metric isometry $`f : M \to N` with open range is a smooth local diffeomorphism. -/
 theorem isLocalDiffeomorph_of_isOpen_range {f : M → N} (hf : Isometry f)
     (hr : IsOpen (range f)) : IsLocalDiffeomorph I J ∞ f :=
   fun p ↦ hf.isLocalDiffeomorphAt_of_range_mem_nhds (hr.mem_nhds (mem_range_self p))
 
-/-- A metric isometry `f : M → N` with open range is a smooth local Riemannian isometry. -/
+/-- A metric isometry $`f : M \to N` with open range is a smooth local Riemannian isometry. -/
 theorem isLocalRiemannianIsometry_of_isOpen_range {f : M → N} (hf : Isometry f)
     (hr : IsOpen (range f)) : TauCeti.IsLocalRiemannianIsometry I J f :=
   isLocalRiemannianIsometry_of_forall_exists_isometry_domRestrict fun p ↦
     ⟨univ, isOpen_univ, mem_univ p, hf.comp isometry_subtypeVal,
       by simpa only [image_univ] using hr.mem_nhds (mem_range_self p)⟩
 
-/-- A surjective metric isometry `f : M → N` is smooth. -/
+/-- A surjective metric isometry $`f : M \to N` is smooth. -/
 theorem contMDiff_of_surjective {f : M → N} (hf : Isometry f) (hsurj : Surjective f) :
     ContMDiff I J ∞ f :=
   hf.contMDiff_of_isOpen_range (hsurj.range_eq.symm ▸ isOpen_univ)
 
-/-- A surjective metric isometry `f : M → N` is a smooth local Riemannian isometry. -/
+/-- A surjective metric isometry $`f : M \to N` is a smooth local Riemannian isometry. -/
 theorem isLocalRiemannianIsometry_of_surjective {f : M → N} (hf : Isometry f)
     (hsurj : Surjective f) : TauCeti.IsLocalRiemannianIsometry I J f :=
   hf.isLocalRiemannianIsometry_of_isOpen_range (hsurj.range_eq.symm ▸ isOpen_univ)
@@ -644,14 +657,14 @@ end Isometry
 namespace IsometryEquiv
 
 variable (I J) in
-/-- **Myers–Steenrod smoothness theorem.** Every metric equivalence `e : M ≃ᵢ N` between smooth
+/-- *Myers–Steenrod smoothness theorem.* Every metric equivalence {lean}`e : M ≃ᵢ N` between smooth
 boundaryless Riemannian manifolds is smooth. -/
 protected theorem contMDiff (e : M ≃ᵢ N) : ContMDiff I J ∞ e :=
   e.isometry.contMDiff_of_surjective e.surjective
 
 variable (I J) in
-/-- Promote a metric equivalence `e : M ≃ᵢ N` between smooth boundaryless Riemannian manifolds to a
-smooth `TauCeti.RiemannianIsometry`. -/
+/-- Promote a metric equivalence {lean}`e : M ≃ᵢ N` between smooth boundaryless Riemannian manifolds
+to a smooth {name}`TauCeti.RiemannianIsometry`. -/
 def toRiemannianIsometry (e : M ≃ᵢ N) : TauCeti.RiemannianIsometry I J M N where
   toDiffeomorph :=
     { toEquiv := e.toEquiv
@@ -666,13 +679,13 @@ def toRiemannianIsometry (e : M ≃ᵢ N) : TauCeti.RiemannianIsometry I J M N w
 theorem coe_toRiemannianIsometry (e : M ≃ᵢ N) : ⇑(e.toRiemannianIsometry I J) = ⇑e :=
   (rfl)
 
-/-- The underlying equivalence of `e.toRiemannianIsometry I J` is that of `e`. -/
+/-- The underlying equivalence of {lean}`e.toRiemannianIsometry I J` is that of {lean}`e`. -/
 @[simp]
 theorem toEquiv_toRiemannianIsometry (e : M ≃ᵢ N) :
     (e.toRiemannianIsometry I J).toEquiv = e.toEquiv :=
   (rfl)
 
-/-- Applying `e.toRiemannianIsometry I J` evaluates `e`. -/
+/-- Applying {lean}`e.toRiemannianIsometry I J` evaluates {lean}`e`. -/
 @[simp]
 theorem toRiemannianIsometry_apply (e : M ≃ᵢ N) (x : M) : e.toRiemannianIsometry I J x = e x :=
   (rfl)
@@ -685,7 +698,7 @@ theorem toRiemannianIsometry_symm (e : M ≃ᵢ N) :
   apply (EquivLike.injective (e.toRiemannianIsometry I J))
   simp
 
-/-- Evaluating `(e.toRiemannianIsometry I J).symm` agrees with `e.symm`. -/
+/-- Evaluating {lean}`(e.toRiemannianIsometry I J).symm` agrees with {lean}`e.symm`. -/
 @[simp]
 theorem coe_toRiemannianIsometry_symm (e : M ≃ᵢ N) :
     ⇑(e.toRiemannianIsometry I J).symm = ⇑e.symm := by
@@ -699,21 +712,22 @@ theorem toRiemannianIsometry_refl :
   simp only [toRiemannianIsometry_apply, TauCeti.RiemannianIsometry.refl_apply,
     IsometryEquiv.coe_eq_toEquiv, IsometryEquiv.refl, Equiv.refl_apply]
 
-/-- Forgetting smoothness after `toRiemannianIsometry` recovers the original metric equivalence. -/
+/-- Forgetting smoothness after {name}`toRiemannianIsometry` recovers the original metric
+equivalence. -/
 @[simp]
 theorem toIsometryEquiv_toRiemannianIsometry (e : M ≃ᵢ N) :
     ((e.toRiemannianIsometry I J : TauCeti.RiemannianIsometry I J M N) : M ≃ᵢ N) = e := by
   ext x
   simp
 
-/-- Promoting `1 : M ≃ᵢ M` gives `1 : TauCeti.Isom I M`. -/
+/-- Promoting {lean}`1 : M ≃ᵢ M` gives {lean}`1 : TauCeti.Isom I M`. -/
 @[simp]
 theorem toRiemannianIsometry_one :
     (1 : M ≃ᵢ M).toRiemannianIsometry I I = (1 : TauCeti.Isom I M) := by
   ext x
   simp
 
-/-- Promoting a product in `M ≃ᵢ M` gives the product in `TauCeti.Isom I M`. -/
+/-- Promoting a product in {lean}`M ≃ᵢ M` gives the product in {lean}`TauCeti.Isom I M`. -/
 @[simp]
 theorem toRiemannianIsometry_mul (e₁ e₂ : M ≃ᵢ M) :
     (e₁ * e₂).toRiemannianIsometry I I =
@@ -721,21 +735,22 @@ theorem toRiemannianIsometry_mul (e₁ e₂ : M ≃ᵢ M) :
   ext x
   simp
 
-/-- Promoting an inverse in `M ≃ᵢ M` gives the inverse in `TauCeti.Isom I M`. -/
+/-- Promoting an inverse in {lean}`M ≃ᵢ M` gives the inverse in {lean}`TauCeti.Isom I M`. -/
 @[simp]
 theorem toRiemannianIsometry_inv (e : M ≃ᵢ M) :
     e⁻¹.toRiemannianIsometry I I = (e.toRiemannianIsometry I I)⁻¹ :=
   eq_inv_of_mul_eq_one_left
     (by rw [← toRiemannianIsometry_mul, inv_mul_cancel, toRiemannianIsometry_one])
 
-/-- Promoting a quotient in `M ≃ᵢ M` gives the quotient in `TauCeti.Isom I M`. -/
+/-- Promoting a quotient in {lean}`M ≃ᵢ M` gives the quotient in {lean}`TauCeti.Isom I M`. -/
 @[simp]
 theorem toRiemannianIsometry_div (e₁ e₂ : M ≃ᵢ M) :
     (e₁ / e₂).toRiemannianIsometry I I =
       e₁.toRiemannianIsometry I I / e₂.toRiemannianIsometry I I := by
   simp [div_eq_mul_inv]
 
-/-- Promoting a natural power in `M ≃ᵢ M` gives the natural power in `TauCeti.Isom I M`. -/
+/-- Promoting a natural power in {lean}`M ≃ᵢ M` gives the natural power in {lean}`TauCeti.Isom I M`.
+-/
 @[simp]
 theorem toRiemannianIsometry_pow (e : M ≃ᵢ M) (n : ℕ) :
     (e ^ n).toRiemannianIsometry I I = e.toRiemannianIsometry I I ^ n := by
@@ -743,7 +758,8 @@ theorem toRiemannianIsometry_pow (e : M ≃ᵢ M) (n : ℕ) :
   | zero => simp
   | succ n ih => simp [pow_succ, ih]
 
-/-- Promoting an integer power in `M ≃ᵢ M` gives the integer power in `TauCeti.Isom I M`. -/
+/-- Promoting an integer power in {lean}`M ≃ᵢ M` gives the integer power in
+{lean}`TauCeti.Isom I M`. -/
 @[simp]
 theorem toRiemannianIsometry_zpow (e : M ≃ᵢ M) (n : ℤ) :
     (e ^ n).toRiemannianIsometry I I = e.toRiemannianIsometry I I ^ n := by
@@ -779,21 +795,21 @@ def riemannianIsometryOfCompactSpace [CompactSpace M] {f : M → M} (hf : Isomet
     TauCeti.Isom I M :=
   hf.isometryEquivOfCompactSpace.toRiemannianIsometry I I
 
-/-- `hf.riemannianIsometryOfCompactSpace I` is `hf.isometryEquivOfCompactSpace` promoted via
-`IsometryEquiv.toRiemannianIsometry`. -/
+/-- {lean}`hf.riemannianIsometryOfCompactSpace I` is {lean}`hf.isometryEquivOfCompactSpace` promoted
+via {name}`IsometryEquiv.toRiemannianIsometry`. -/
 theorem riemannianIsometryOfCompactSpace_def [CompactSpace M] {f : M → M} (hf : Isometry f) :
     hf.riemannianIsometryOfCompactSpace I =
       hf.isometryEquivOfCompactSpace.toRiemannianIsometry I I :=
   (rfl)
 
-/-- The underlying map of `hf.riemannianIsometryOfCompactSpace I` is `f`. -/
+/-- The underlying map of {lean}`hf.riemannianIsometryOfCompactSpace I` is {lean}`f`. -/
 @[simp]
 theorem coe_riemannianIsometryOfCompactSpace [CompactSpace M] {f : M → M} (hf : Isometry f) :
     ⇑(hf.riemannianIsometryOfCompactSpace I) = f := by
   simp [riemannianIsometryOfCompactSpace_def]
 
-/-- Forgetting smoothness on `hf.riemannianIsometryOfCompactSpace I` recovers
-`hf.isometryEquivOfCompactSpace`. -/
+/-- Forgetting smoothness on {lean}`hf.riemannianIsometryOfCompactSpace I` recovers
+{lean}`hf.isometryEquivOfCompactSpace`. -/
 @[simp]
 theorem toIsometryEquiv_riemannianIsometryOfCompactSpace [CompactSpace M] {f : M → M}
     (hf : Isometry f) :
@@ -813,26 +829,28 @@ theorem toRiemannianIsometry_toIsometryEquiv (Φ : RiemannianIsometry I J M N) :
   simp
 
 variable (I J M N) in
-/-- **Equivalence between smooth Riemannian isometries and metric equivalences.** -/
+/-- *Equivalence between smooth Riemannian isometries and metric equivalences.* -/
 def isometryEquivEquiv : RiemannianIsometry I J M N ≃ (M ≃ᵢ N) where
   toFun Φ := (Φ : M ≃ᵢ N)
   invFun e := e.toRiemannianIsometry I J
   left_inv := toRiemannianIsometry_toIsometryEquiv
   right_inv := IsometryEquiv.toIsometryEquiv_toRiemannianIsometry
 
-/-- `isometryEquivEquiv` sends a smooth Riemannian isometry to its underlying metric equivalence. -/
+/-- {name}`isometryEquivEquiv` sends a smooth Riemannian isometry to its underlying metric
+equivalence. -/
 @[simp]
 theorem isometryEquivEquiv_apply (Φ : RiemannianIsometry I J M N) :
     isometryEquivEquiv I J M N Φ = (Φ : M ≃ᵢ N) :=
   (rfl)
 
-/-- `isometryEquivEquiv.symm` promotes a metric equivalence via `toRiemannianIsometry`. -/
+/-- {lean}`(isometryEquivEquiv I J M N).symm` promotes a metric equivalence via
+{name (full := IsometryEquiv.toRiemannianIsometry)}`toRiemannianIsometry`. -/
 @[simp]
 theorem isometryEquivEquiv_symm_apply (e : M ≃ᵢ N) :
     (isometryEquivEquiv I J M N).symm e = e.toRiemannianIsometry I J :=
   (rfl)
 
-/-- A map `f : M → N` between smooth boundaryless Riemannian manifolds is the underlying map of a
+/-- A map $`f : M \to N` between smooth boundaryless Riemannian manifolds is the underlying map of a
 smooth Riemannian isometry if and only if it is a surjective metric isometry. -/
 theorem exists_coe_eq_iff_isometry_and_surjective {f : M → N} :
     (∃ Φ : RiemannianIsometry I J M N, ⇑Φ = f) ↔ Isometry f ∧ Surjective f := by
@@ -846,42 +864,44 @@ theorem exists_coe_eq_iff_isometry_and_surjective {f : M → N} :
       (IsometryEquiv.coe_toRiemannianIsometry e).trans <|
         (IsometryEquiv.coe_mk _ _).trans (Equiv.coe_ofBijective f _)⟩
 
-/-- On a compact smooth boundaryless Riemannian manifold, a self-map `f : M → M` is the underlying
-map of a smooth Riemannian self-isometry if and only if it preserves the Riemannian distance. -/
+/-- On a compact smooth boundaryless Riemannian manifold, a self-map $`f : M \to M` is the
+underlying map of a smooth Riemannian self-isometry if and only if it preserves the Riemannian
+distance. -/
 theorem exists_isom_coe_eq_iff_isometry [CompactSpace M] {f : M → M} :
     (∃ Φ : Isom I M, ⇑Φ = f) ↔ Isometry f :=
   exists_coe_eq_iff_isometry_and_surjective.trans
     ⟨And.left, fun hf ↦ ⟨hf, hf.surjective_of_compactSpace⟩⟩
 
-/-- On a compact smooth boundaryless Riemannian manifold, the underlying maps of `Isom I M` are
-precisely the metric isometries `M → M`. -/
+/-- On a compact smooth boundaryless Riemannian manifold, the underlying maps of {lean}`Isom I M`
+are precisely the metric isometries $`M \to M`. -/
 theorem range_coe_isom [CompactSpace M] :
     range ((⇑) : Isom I M → M → M) = {f : M → M | Isometry f} :=
   Set.ext fun _ ↦ exists_isom_coe_eq_iff_isometry
 
 variable (I M) in
-/-- **Group isomorphism between `Isom I M` and `M ≃ᵢ M`.** -/
+/-- *Group isomorphism between {lean}`Isom I M` and {lean}`M ≃ᵢ M`.* -/
 def isometryEquivMulEquiv : Isom I M ≃* (M ≃ᵢ M) where
   toEquiv := isometryEquivEquiv I I M M
   map_mul' _ _ := by
     ext x
     simp
 
-/-- The underlying equivalence of `isometryEquivMulEquiv` is `isometryEquivEquiv`. -/
+/-- The underlying equivalence of {name}`isometryEquivMulEquiv` is {name}`isometryEquivEquiv`. -/
 @[simp]
 theorem toEquiv_isometryEquivMulEquiv :
     (isometryEquivMulEquiv I M : Isom I M ≃ (M ≃ᵢ M)) = isometryEquivEquiv I I M M :=
   (rfl)
 
 -- See note [hom simp lemma priority]
-/-- `isometryEquivMulEquiv` sends an element of `Isom I M` to its metric equivalence. -/
+/-- {name}`isometryEquivMulEquiv` sends an element of {lean}`Isom I M` to its metric equivalence. -/
 @[simp low]
 theorem isometryEquivMulEquiv_apply (Φ : Isom I M) :
     isometryEquivMulEquiv I M Φ = (Φ : M ≃ᵢ M) :=
   isometryEquivEquiv_apply Φ
 
 -- See note [hom simp lemma priority]
-/-- `isometryEquivMulEquiv.symm` promotes a self-metric equivalence via `toRiemannianIsometry`. -/
+/-- {lean}`(isometryEquivMulEquiv I M).symm` promotes a self-metric equivalence via
+{name (full := IsometryEquiv.toRiemannianIsometry)}`toRiemannianIsometry`. -/
 @[simp low]
 theorem isometryEquivMulEquiv_symm_apply (e : M ≃ᵢ M) :
     (isometryEquivMulEquiv I M).symm e = e.toRiemannianIsometry I I :=

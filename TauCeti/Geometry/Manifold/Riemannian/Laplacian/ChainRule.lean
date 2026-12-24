@@ -8,15 +8,17 @@ module
 public import TauCeti.Geometry.Manifold.Riemannian.Hessian.ChainRule
 import Mathlib.Tactic
 
+set_option doc.verso true
+
 /-!
 # The pointwise Laplace–Beltrami chain rule
 
-Tracing the native Hessian chain rule gives the Laplacian chain rule under pointwise `C²`
+Tracing the native Hessian chain rule gives the Laplacian chain rule under pointwise $`C^2`
 regularity, without global regularity or a common open range for the scalar profile.
 
 ## References
 
-* J. M. Lee, *Introduction to Riemannian Manifolds*, Chapter 3.
+* J. M. Lee, _Introduction to Riemannian Manifolds_, Chapter 3.
 * https://github.com/frenzymath/lean-eval-submissions
 * https://github.com/frenzymath/PoincareConjecture
 -/

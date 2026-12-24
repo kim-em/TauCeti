@@ -10,39 +10,44 @@ public import TauCeti.Geometry.Manifold.Riemannian.Immersion.Gauss.Manifold
 public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.LeviCivita.Regularity
 import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Torsion
 import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvature.VectorSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Gauss equation for the boundary of a regular domain
 
-Let `j : M → N` be a local Riemannian isometry from a smooth Riemannian manifold with boundary
-`M`, modelled on `𝓡∂ (n + 1)`, into a smooth Riemannian manifold `N`, and let `ρ : N → ℝ` be such
-that `ρ ∘ j` is a boundary defining function of `M` near `q ∈ ∂M`. Write `ι : ∂M → M` for the
-inclusion of the boundary, `g = j ∘ ι : ∂M → N` and `II` for the second fundamental form of the
-boundary. If `∂M` carries a metric which is the induced metric `h` on a neighbourhood of `q`, with
-Levi-Civita connection `∇^{∂M}` and curvature tensor `R^{∂M}`, then for tangent vectors
-`X, Y, Z, W` at `q`,
+Let $`j : M \to N` be a local Riemannian isometry from a smooth Riemannian manifold with boundary
+$`M`, modelled on $`\mathcal{R}\partial (n + 1)`, into a smooth Riemannian manifold $`N`, and let
+$`\rho : N \to \mathbb{R}` be such that $`\rho \circ j` is a boundary defining function of $`M` near
+$`q \in \partial M`. Write $`\iota : \partial M \to M` for the inclusion of the boundary,
+$`g = j \circ \iota : \partial M \to N` and $`\mathrm{II}` for the second fundamental form of the
+boundary. If $`\partial M` carries a metric which is the induced metric $`h` on a neighbourhood of
+$`q`, with Levi-Civita connection $`\nabla^{\partial M}` and curvature tensor $`R^{\partial M}`,
+then for tangent vectors $`X, Y, Z, W` at $`q`,
 
-`⟪R^{∂M}(X, Y) Z, W⟫ = ⟪R^N(dg X, dg Y) dg Z, dg W⟫ + II(X, W) II(Y, Z) - II(X, Z) II(Y, W)`
+$`\langle R^{\partial M}(X, Y) Z, W\rangle = \langle R^N(dg(X), dg(Y)) dg(Z), dg(W)\rangle + \mathrm{II}(X, W) \mathrm{II}(Y, Z) - \mathrm{II}(X, Z) \mathrm{II}(Y, W)`
 
-(`TauCeti.IsBoundaryDefiningFunctionOn.inner_curvatureTensor_eq_inner_curvatureTensor_add`),
-with Lee's sign convention `R(X, Y) Z = ∇_X ∇_Y Z - ∇_Y ∇_X Z - ∇_[X, Y] Z` for both curvature
-tensors. Only the values of `R^N` at `j q ∈ j(M)` enter. Its sectional contraction is
-`K^{∂M}(X, Y) = K^N(dg X, dg Y) + (II(X, X) II(Y, Y) - II(X, Y)²) / det Gram(X, Y)`
-(`TauCeti.IsBoundaryDefiningFunctionOn.sectionalCurvature_eq_sectionalCurvature_add`).
+({forward}`TauCeti.IsBoundaryDefiningFunctionOn.inner_curvatureTensor_eq_inner_curvatureTensor_add`),
+with Lee's sign convention
+$`R(X, Y) Z = \nabla_X \nabla_Y Z - \nabla_Y \nabla_X Z - \nabla_{[X, Y]} Z` for both curvature
+tensors. Only the values of $`R^N` at $`j q \in j(M)` enter. Its sectional contraction is
+$`K^{\partial M}(X, Y) = K^N(dg(X), dg(Y)) + \frac{\mathrm{II}(X, X) \mathrm{II}(Y, Y) - \mathrm{II}(X, Y)^2}{\det \operatorname{Gram}(X, Y)}`
+({forward}`TauCeti.IsBoundaryDefiningFunctionOn.sectionalCurvature_eq_sectionalCurvature_add`).
 
-This is the Gauss equation of the immersion `g`
-(`TauCeti.inner_curvatureTensor_eq_inner_curvatureTensor_add`), rewritten with the second
-fundamental form `B = II • dj(ν_in)` of `g`
-(`TauCeti.IsBoundaryDefiningFunctionOn.immersionSecondFundamentalFormAt_comp_subtypeVal`) and
-`|dj(ν_in)| = 1`.
+This is the Gauss equation of the immersion $`g`
+({name}`TauCeti.inner_curvatureTensor_eq_inner_curvatureTensor_add`), rewritten with the second
+fundamental form $`B = \mathrm{II} \bullet dj(\nu_{in})` of $`g`
+({name}`TauCeti.IsBoundaryDefiningFunctionOn.immersionSecondFundamentalFormAt_comp_subtypeVal`) and
+$`|dj(\nu_{in})| = 1`.
 
-When `N = F` is a flat inner product space, the ambient term vanishes and
-`K^{∂M}(X, Y) = (II(X, X) II(Y, Y) - II(X, Y)²) / det Gram(X, Y)`
-(`TauCeti.IsBoundaryDefiningFunctionOn.sectionalCurvature_eq_of_flat`).
+When $`N = F` is a flat inner product space, the ambient term vanishes and
+$`K^{\partial M}(X, Y) = \frac{\mathrm{II}(X, X) \mathrm{II}(Y, Y) - \mathrm{II}(X, Y)^2}{\det \operatorname{Gram}(X, Y)}`
+({forward}`TauCeti.IsBoundaryDefiningFunctionOn.sectionalCurvature_eq_of_flat`).
 
 ## References
 
-* J. M. Lee, *Introduction to Riemannian Manifolds*, 2nd ed., Springer GTM 176 (2018), Chapter 8.
+* J. M. Lee, _Introduction to Riemannian Manifolds_, 2nd ed., Springer GTM 176 (2018), Chapter 8.
 -/
 
 public section
@@ -87,8 +92,8 @@ omit [T2Space M]
     (fun y : (𝓡∂ (n + 1)).boundary M ↦ TangentSpace 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) y)]
   [FiniteDimensional ℝ F] [T2Space N] [IsManifold J ∞ N]
   [IsContMDiffRiemannianBundle J ∞ F (fun y : N ↦ TangentSpace J y)] in
-/-- If the metric of `∂M` is the induced metric at `y`, then the differential of `j ∘ ι` at `y`
-preserves inner products. -/
+/-- If the metric of $`\partial M` is the induced metric at {lean}`y`, then the differential of
+$`j \circ \iota` at {lean}`y` preserves inner products. -/
 private theorem inner_mfderiv_comp_subtypeVal (hj : IsLocalRiemannianIsometry (𝓡∂ (n + 1)) J j)
     (y : (𝓡∂ (n + 1)).boundary M)
     (hh : ∀ u w : TangentSpace 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) y,
@@ -106,12 +111,14 @@ private theorem inner_mfderiv_comp_subtypeVal (hj : IsLocalRiemannianIsometry (�
   rw [mfderiv_comp_apply y hj1 hι, mfderiv_comp_apply y hj1 hι, hj.inner_mfderiv, hh,
     boundaryInducedForm_apply]
 
-/-- **The Gauss equation for the boundary of a regular domain.** Let `j : M → N` be a local
-Riemannian isometry, `ρ` be `C²` at `j q` with `ρ ∘ j` a boundary defining function of `M` near
-`q ∈ ∂M`, and let the metric of `∂M` be the induced metric `h` on an open set `V ∋ q`. For the
-Levi-Civita connections of `∂M` and `N` and tangent vectors `X, Y, Z, W` at `q`,
-`⟪R^{∂M}(X, Y) Z, W⟫ = ⟪R^N(dg X, dg Y) dg Z, dg W⟫ + II(X, W) II(Y, Z) - II(X, Z) II(Y, W)`,
-where `g = j ∘ ι : ∂M → N` and `II` is the second fundamental form of the boundary. -/
+/-- *The Gauss equation for the boundary of a regular domain.* Let $`j : M \to N` be a local
+Riemannian isometry, {lean}`ρ` be $`C^2` at {lean}`j q` with $`\rho \circ j` a boundary defining
+function of {lean}`M` near $`q \in \partial M`, and let the metric of $`\partial M` be the induced
+metric {lean}`h` on an open set $`V \ni q`. For the Levi-Civita connections of $`\partial M` and
+{lean}`N` and tangent vectors $`X, Y, Z, W` at {lean}`q`,
+$`\langle R^{\partial M}(X, Y) Z, W\rangle = \langle R^N(dg(X), dg(Y)) dg(Z), dg(W)\rangle + \mathrm{II}(X, W) \mathrm{II}(Y, Z) - \mathrm{II}(X, Z) \mathrm{II}(Y, W)`,
+where $`g = j \circ \iota : \partial M \to N` and $`\mathrm{II}` is the second fundamental form of
+the boundary. -/
 theorem IsBoundaryDefiningFunctionOn.inner_curvatureTensor_eq_inner_curvatureTensor_add
     (h : covM.IsLeviCivitaConnection) (hρU : IsBoundaryDefiningFunctionOn n (ρ ∘ j) U)
     (hj : IsLocalRiemannianIsometry (𝓡∂ (n + 1)) J j) (hqU : (q : M) ∈ U)
@@ -145,10 +152,11 @@ theorem IsBoundaryDefiningFunctionOn.inner_curvatureTensor_eq_inner_curvatureTen
     norm_inwardUnitNormal, one_pow, mul_one, Function.comp_apply]
   ring
 
-/-- **The sectional curvature of the boundary of a regular domain.** In the setting of
-`TauCeti.IsBoundaryDefiningFunctionOn.inner_curvatureTensor_eq_inner_curvatureTensor_add`, for
-tangent vectors `X, Y` at `q`, the sectional curvature of `∂M` is
-`K^{∂M}(X, Y) = K^N(dg X, dg Y) + (II(X, X) II(Y, Y) - II(X, Y)²) / det Gram(X, Y)`. -/
+/-- *The sectional curvature of the boundary of a regular domain.* In the setting of
+{name}`TauCeti.IsBoundaryDefiningFunctionOn.inner_curvatureTensor_eq_inner_curvatureTensor_add`, for
+tangent vectors $`X, Y` at {lean}`q`, the sectional curvature of $`\partial M` is
+$`K^{\partial M}(X, Y) = K^N(dg(X), dg(Y)) + \frac{\mathrm{II}(X, X) \mathrm{II}(Y, Y) - \mathrm{II}(X, Y)^2}{\det \operatorname{Gram}(X, Y)}`.
+-/
 theorem IsBoundaryDefiningFunctionOn.sectionalCurvature_eq_sectionalCurvature_add
     [IsContMDiffRiemannianBundle 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) 2 (EuclideanSpace ℝ (Fin n))
       (fun y : (𝓡∂ (n + 1)).boundary M ↦ TangentSpace 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) y)]
@@ -204,11 +212,13 @@ variable {n : ℕ} {M : Type*} [TopologicalSpace M] [T2Space M]
   {j : M → F} {ρ : F → ℝ} {U : Set M} {q : (𝓡∂ (n + 1)).boundary M}
   {V : Set ((𝓡∂ (n + 1)).boundary M)}
 
-/-- **The Gauss equation in a flat ambient space.** Let `j : M → F` be a local Riemannian
-isometry into a flat inner product space, `ρ` be `C²` at `j q` with `ρ ∘ j` a boundary defining
-function of `M` near `q ∈ ∂M`, and let the metric of `∂M` be the induced metric on an open set
-`V ∋ q`. Then the sectional curvature of `∂M` at `q` is
-`K(X, Y) = (II(X, X) II(Y, Y) - II(X, Y)²) / det Gram(X, Y)`. -/
+/-- *The Gauss equation in a flat ambient space.* Let $`j : M \to F` be a local Riemannian isometry
+into a flat inner product space, {lean}`ρ` be $`C^2` at {lean}`j q` with $`\rho \circ j` a boundary
+defining function of {lean}`M` near $`q \in \partial M`, and let the metric of $`\partial M` be the
+induced metric on an open set $`V \ni q`. Then the sectional curvature of $`\partial M` at {lean}`q`
+is
+$`K(X, Y) = \frac{\mathrm{II}(X, X) \mathrm{II}(Y, Y) - \mathrm{II}(X, Y)^2}{\det \operatorname{Gram}(X, Y)}`.
+-/
 theorem IsBoundaryDefiningFunctionOn.sectionalCurvature_eq_of_flat
     (h : covM.IsLeviCivitaConnection) (hρU : IsBoundaryDefiningFunctionOn n (ρ ∘ j) U)
     (hj : IsLocalRiemannianIsometry (𝓡∂ (n + 1)) 𝓘(ℝ, F) j) (hqU : (q : M) ∈ U)

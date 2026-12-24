@@ -9,6 +9,8 @@ public import TauCeti.Geometry.Manifold.Riemannian.Sobolev.ContMDiffOne
 import TauCeti.Geometry.Manifold.Riemannian.Sobolev.Schrodinger
 import TauCeti.MeasureTheory.Integral.ContinuousMap
 
+set_option doc.verso true
+
 /-!
 # Schrödinger lower bounds for once differentiable tests
 
@@ -37,7 +39,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 
 local notation "ν" => riemannianVolume I M
 
-/-- A Rayleigh lower bound for smooth test functions also holds for `C¹` test functions. -/
+/-- A Rayleigh lower bound for smooth test functions also holds for $`C^1` test functions. -/
 theorem schrodinger_rayleigh_bound_of_forall_smooth [I.Boundaryless] [T2Space M]
     {V : M → ℝ} (hV : MemLp V ∞ ν) (c : ℝ)
     (hbound : ∀ v : C^∞⟮I, M; ℝ⟯,

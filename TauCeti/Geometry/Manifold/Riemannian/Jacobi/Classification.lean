@@ -9,6 +9,8 @@ public import TauCeti.Geometry.Manifold.Riemannian.Jacobi.Model
 public import TauCeti.Geometry.Manifold.Riemannian.Jacobi.Tangential
 import TauCeti.Geometry.Manifold.Riemannian.Geodesic.ConstantSpeed
 
+set_option doc.verso true
+
 /-!
 # All Jacobi fields in constant curvature
 
@@ -23,13 +25,14 @@ The parameter set stays explicit and may be a closed interval. The formulas incl
 velocity: the tangential term vanishes, the normal projections are identities, and the model
 coefficients reduce to one and the affine parameter. No completeness assumption is needed.
 
-The construction uses the normal-field solution theorem in `Jacobi.Model` and the tangential
-splitting and its covariant differentiation laws in `Jacobi.Tangential`.
+The construction uses the normal-field solution theorem in
+{module}`TauCeti.Geometry.Manifold.Riemannian.Jacobi.Model` and the tangential splitting and its
+covariant differentiation laws in {module}`TauCeti.Geometry.Manifold.Riemannian.Jacobi.Tangential`.
 
 ## References
 
-* J. M. Lee, *Introduction to Riemannian Manifolds*, 2nd ed., Chapter 10.
-* M. P. do Carmo, *Riemannian Geometry*, Chapter 5, Section 2.
+* J. M. Lee, _Introduction to Riemannian Manifolds_, 2nd ed., Chapter 10.
+* M. P. do Carmo, _Riemannian Geometry_, Chapter 5, Section 2.
 -/
 
 public section

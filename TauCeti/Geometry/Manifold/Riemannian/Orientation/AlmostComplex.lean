@@ -10,13 +10,15 @@ public import TauCeti.Geometry.Manifold.VectorBundle.Hom.Basic
 public import TauCeti.Geometry.Symplectic.Manifold.AlmostComplex.Basic
 import TauCeti.Analysis.InnerProductSpace.TwoDim
 
+set_option doc.verso true
+
 /-!
 # The almost complex structure of an oriented Riemannian surface
 
 The positive right-angle rotation in each tangent plane defines a smooth almost complex
 structure. This construction needs only smoothness of the metric and orientation.
 
-Ported from Riccardo Brasca's `ForTauCeti` formalization.
+Ported from Riccardo Brasca's ForTauCeti formalization.
 -/
 
 public section

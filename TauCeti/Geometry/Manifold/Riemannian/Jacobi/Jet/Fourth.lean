@@ -11,13 +11,15 @@ import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvature.Deri
 import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.AlongCurve.Hom
 import TauCeti.Geometry.Manifold.VectorBundle.Bilinear.Section
 
+set_option doc.verso true
+
 /-!
 # Fourth covariant derivatives at a zero of a Jacobi field
 
-Along a geodesic with velocity `T`, differentiating the Jacobi equation gives
-`D³J = -(∇_T R)(J,T)T - R(DJ,T)T`. At a zero of `J`, one more derivative gives
-`D⁴J = -2(∇_T R)(DJ,T)T`. In particular the radial exponential variation has
-fourth derivative `-2(∇_v R)(w,v)v` at the origin.
+Along a geodesic with velocity $`T`, differentiating the Jacobi equation gives
+$`D^3 J = -(\nabla_T R)(J,T)T - R(DJ,T)T`. At a zero of $`J`, one more derivative gives
+$`D^4 J = -2(\nabla_T R)(DJ,T)T`. In particular the radial exponential variation has
+fourth derivative $`-2(\nabla_v R)(w,v)v` at the origin.
 
 These are exact covariant derivatives on the original tangent fibres. They identify the
 curvature-derivative term needed to compute cubic normal-coordinate metric coefficients;
@@ -27,10 +29,10 @@ No completeness, nonzero speed or orthogonality assumption is required.
 
 ## References
 
-* J. M. Lee, *Introduction to Riemannian Manifolds*, second edition, Chapters 7 and 10.
-* The calculation uses the native `IsJacobiFieldOn` equation,
-  `CovariantDerivative.alongCurveWithin_curvatureTensor`, and
-  `CovariantDerivative.contMDiff_derivCurvatureTensorCLM`.
+* J. M. Lee, _Introduction to Riemannian Manifolds_, second edition, Chapters 7 and 10.
+* The calculation uses the native {name}`TauCeti.Manifold.IsJacobiFieldOn` equation,
+  {name}`CovariantDerivative.alongCurveWithin_curvatureTensor`, and
+  {name}`CovariantDerivative.contMDiff_derivCurvatureTensorCLM`.
 -/
 
 public section
@@ -50,7 +52,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {γ : ℝ → M} {J : ∀ t, TangentSpace I (γ t)} {s : Set ℝ} {a : ℝ}
 
 /-- The third covariant derivative of a Jacobi field along a geodesic is
-`-(∇_T R)(J,T)T - R(DJ,T)T`, with `T` its velocity. -/
+$`-(\nabla_T R)(J,T)T - R(DJ,T)T`, with $`T` its velocity. -/
 theorem IsJacobiFieldOn.alongCurveWithin_three (hJ : IsJacobiFieldOn I γ J s)
     (ha : a ∈ s) :
     alongCurveWithin (leviCivitaConnection I M) γ
@@ -83,7 +85,7 @@ theorem IsJacobiFieldOn.alongCurveWithin_three (hJ : IsJacobiFieldOn I γ J s)
   simp only [hDT, map_zero, LinearMap.zero_apply, add_zero, neg_one_smul, neg_add_rev]
   abel
 
-/-- The coefficient `J ↦ (∇_T R)(J,T)T` has a differentiable lift along a geodesic. -/
+/-- The coefficient $`J \mapsto (\nabla_T R)(J,T)T` has a differentiable lift along a geodesic. -/
 private theorem IsGeodesicCurveOn.mdifferentiableWithinAt_derivJacobiOperator
     (hγ : IsGeodesicCurveOn I γ s) (ha : a ∈ s) :
     -- Cache the operator-space norms while elaborating the statement as well as its proof.
@@ -161,7 +163,8 @@ private theorem IsGeodesicCurveOn.mdifferentiableWithinAt_derivJacobiOperator
     hswap' hvel).mdifferentiableWithinAt (by simp)
 
 /-- At a zero of a Jacobi field, the fourth covariant derivative is
-`D⁴J = -2(∇_T R)(DJ,T)T`. The formula holds within the parameter set, including endpoints. -/
+$`D^4 J = -2(\nabla_T R)(DJ,T)T`. The formula holds within the parameter set, including endpoints.
+-/
 theorem IsJacobiFieldOn.alongCurveWithin_four_of_eq_zero
     (hJ : IsJacobiFieldOn I γ J s) (ha : a ∈ s) (hzero : J a = 0) :
     alongCurveWithin (leviCivitaConnection I M) γ
@@ -216,8 +219,8 @@ theorem IsJacobiFieldOn.alongCurveWithin_four_of_eq_zero
   simp only [neg_one_smul, neg_add_rev]
   module
 
-/-- The radial exponential Jacobi field `J(t) = d(exp_p)_(tv)(tw)` has fourth covariant
-derivative `-2(∇_v R)(w,v)v` at zero. The exponential is used on its natural geodesic interval. -/
+/-- The radial exponential Jacobi field $`J(t) = d(\exp_p)_{tv}(tw)` has fourth covariant derivative
+$`-2(\nabla_v R)(w,v)v` at zero. The exponential is used on its natural geodesic interval. -/
 theorem alongCurveWithin_four_mfderiv_riemannianExp_zero [I.Boundaryless]
     (p : M) (v w : TangentSpace I p) :
     let γ := fun t : ℝ ↦ riemannianExp I M p (t • v)

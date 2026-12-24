@@ -8,6 +8,8 @@ module
 public import TauCeti.Geometry.Manifold.Riemannian.Geodesic.Normal.Frame.Basic
 public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Metric.Dual
 
+set_option doc.verso true
+
 /-!
 # Geodesic coframes
 
@@ -17,13 +19,13 @@ cotangent bundle. The coefficient of a one-form in this coframe is its evaluatio
 corresponding tangent-frame vector. At the centre, differentiating that coefficient therefore
 computes the corresponding component of the covariant derivative of the one-form.
 
-The construction uses `normalOrthonormalFrame`, Mathlib's `IsLocalFrameOn`, and the induced
-`CovariantDerivative.hom` connection to the trivial real line; it introduces no new cotangent
-carrier or connection.
+The construction uses {name}`TauCeti.Manifold.normalOrthonormalFrame`, Mathlib's
+{name}`IsLocalFrameOn`, and the induced {name}`CovariantDerivative.hom` connection to the trivial
+real line; it introduces no new cotangent carrier or connection.
 
 ## References
 
-* J. M. Lee, *Introduction to Riemannian Manifolds*, second edition, Chapters 4–5
+* J. M. Lee, _Introduction to Riemannian Manifolds_, second edition, Chapters 4–5
   (dual connections and geodesic frames).
 -/
 

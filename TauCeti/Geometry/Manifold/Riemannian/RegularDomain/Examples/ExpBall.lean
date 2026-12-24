@@ -14,33 +14,42 @@ import TauCeti.Geometry.Manifold.Morse.CriticalPoints
 import TauCeti.Geometry.Manifold.Riemannian.Gradient.NormedSpace
 import TauCeti.Geometry.Manifold.Riemannian.Laplacian
 import TauCeti.Geometry.Manifold.RegularValue.Scalar.Outward
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The closed unit ball through the defining function `e^{⟪e, x⟫} (1 - ‖x‖²)`
+# The closed unit ball through the defining function $`e^{\langle e, x \rangle} (1 - \|x\|^2)`
 
-Let `E` be a real inner product space of dimension `n + 1` with its flat metric, and `e : E`. The
-function `ρ(x) = e^{⟪e, x⟫} (1 - ‖x‖²)` has `0` as a regular value and `{ρ ≥ 0}` is the closed unit
-ball (`TauCeti.isRegularValue_exp_inner_mul_one_sub_norm_sq`,
-`TauCeti.setOf_nonneg_exp_inner_mul_one_sub_norm_sq`). This file builds the regular domain
-`{ρ ≥ 0} = {-ρ ≤ 0}` from this defining function (`TauCeti.expInnerBallFun` for `-ρ`, with the
-atlas `TauCeti.expInnerBallChartedSpace` and the pulled-back metric
-`TauCeti.expInnerBallRiemannianBundle`), whose boundary is the unit sphere
-(`TauCeti.mem_boundary_expInnerBall_iff`) with tangent vectors orthogonal to the point
-(`TauCeti.inner_mfderiv_subtypeVal_expInnerBall_boundary`), and computes its boundary geometry with
-the formulas of `TauCeti.boundarySecondFundamentalForm_scalarRegularSublevel_apply`.
+Let $`E` be a real inner product space of dimension $`n + 1` with its flat metric, and $`e : E`. The
+function $`\rho(x) = e^{\langle e, x \rangle} (1 - \|x\|^2)` has $`0` as a regular value and
+$`\{\rho \ge 0\}` is the closed unit ball
+({name}`TauCeti.isRegularValue_exp_inner_mul_one_sub_norm_sq`,
+{name}`TauCeti.setOf_nonneg_exp_inner_mul_one_sub_norm_sq`). This file builds the regular domain
+$`\{\rho \ge 0\} = \{-\rho \le 0\}` from this defining function ({forward}`TauCeti.expInnerBallFun`
+for $`-\rho`, with the atlas {forward}`TauCeti.expInnerBallChartedSpace` and the pulled-back metric
+{forward}`TauCeti.expInnerBallRiemannianBundle`), whose boundary is the unit sphere
+({forward}`TauCeti.mem_boundary_expInnerBall_iff`) with tangent vectors orthogonal to the point
+({forward}`TauCeti.inner_mfderiv_subtypeVal_expInnerBall_boundary`), and computes its boundary
+geometry with the formulas of
+{name}`TauCeti.boundarySecondFundamentalForm_scalarRegularSublevel_apply`.
 
-On the unit sphere and for vectors `U`, `W` orthogonal to the point `x`, the multiplier `e^{⟪e, x⟫}`
-multiplies both the tangential Hessian and the length of the gradient of `-ρ`:
-`Hess(-ρ)(U, W) = 2 e^{⟪e, x⟫} ⟪U, W⟫` (`TauCeti.hessian_expInnerBallFun`) and
-`|grad(-ρ)| = 2 e^{⟪e, x⟫}` (`TauCeti.norm_mgradient_expInnerBallFun`). So the second fundamental
-form of the boundary sphere is its induced metric, `II = h`
-(`TauCeti.boundarySecondFundamentalForm_expInnerBall`), as for the defining function `1 - ‖x‖²`
-(`TauCeti.boundarySecondFundamentalForm_normSqSublevel_one_eq_boundaryInducedForm`).
+On the unit sphere and for vectors $`U`, $`W` orthogonal to the point $`x`, the multiplier
+$`e^{\langle e, x \rangle}` multiplies both the tangential Hessian and the length of the gradient of
+$`-\rho`: $`\operatorname{Hess}(-\rho)(U, W) = 2 e^{\langle e, x \rangle} \langle U, W \rangle`
+({forward}`TauCeti.hessian_expInnerBallFun`) and
+$`|\operatorname{grad}(-\rho)| = 2 e^{\langle e, x \rangle}`
+({forward}`TauCeti.norm_mgradient_expInnerBallFun`). So the second fundamental form of the boundary
+sphere is its induced metric, $`\mathrm{II} = h`
+({forward}`TauCeti.boundarySecondFundamentalForm_expInnerBall`), as for the defining function
+$`1 - \|x\|^2`
+({name}`TauCeti.boundarySecondFundamentalForm_normSqSublevel_one_eq_boundaryInducedForm`).
 
 The agreement is no accident: the identity of points is a Riemannian isometry from the closed unit
-ball built from `1 - ‖x‖²` onto the one built from `ρ`
-(`TauCeti.normSqSublevelRiemannianIsometryExpInnerBall`), an instance of the independence of a
-regular domain from its defining function (`TauCeti.scalarRegularSublevelRiemannianIsometryOfEq`).
+ball built from $`1 - \|x\|^2` onto the one built from $`\rho`
+({forward}`TauCeti.normSqSublevelRiemannianIsometryExpInnerBall`), an instance of the independence
+of a regular domain from its defining function
+({name}`TauCeti.scalarRegularSublevelRiemannianIsometryOfEq`).
 -/
 
 public section
@@ -54,12 +63,14 @@ namespace TauCeti
 
 variable {n : ℕ} {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
-/-- The function `-ρ(x) = -e^{⟪e, x⟫} (1 - ‖x‖²)`, whose sublevel `{-ρ ≤ 0}` is the closed unit
-ball. -/
+/-- The function $`-\rho(x) = -e^{\langle e, x \rangle} (1 - \|x\|^2)`, whose sublevel
+$`\{-\rho \le 0\}` is the closed unit ball. -/
 abbrev expInnerBallFun (e : E) : E → ℝ :=
   fun x ↦ -(Real.exp ⟪e, x⟫ * (1 - ‖x‖ ^ 2))
 
-/-- The derivative of `-ρ` at `y`: `e^{⟪e, y⟫} (2 ⟪y, ·⟫ - (1 - ‖y‖²) ⟪e, ·⟫)`. -/
+/-- The derivative of $`-\rho` at {lean}`y`:
+$`e^{\langle e, y \rangle} (2 \langle y, \cdot \rangle - (1 - \|y\|^2) \langle e, \cdot \rangle)`.
+-/
 private def expInnerBallDeriv (e y : E) : E →L[ℝ] ℝ :=
   Real.exp ⟪e, y⟫ • ((2 : ℝ) • innerSL ℝ y - (1 - ‖y‖ ^ 2) • innerSL ℝ e)
 
@@ -73,50 +84,53 @@ private theorem hasFDerivAt_expInnerBallFun (e x : E) :
     smul_eq_mul]
   ring
 
-/-- The function `-ρ(x) = -e^{⟪e, x⟫} (1 - ‖x‖²)` is smooth. -/
+/-- The function $`-\rho(x) = -e^{\langle e, x \rangle} (1 - \|x\|^2)` is smooth. -/
 theorem contDiff_expInnerBallFun (e : E) : ContDiff ℝ ∞ (expInnerBallFun e) := by
   have hI : ContDiff ℝ ∞ fun x : E ↦ ⟪e, x⟫ := (innerSL ℝ e).contDiff
   exact (hI.exp.mul (contDiff_const.sub (contDiff_norm_sq ℝ))).neg
 
-/-- The function `-ρ(x) = -e^{⟪e, x⟫} (1 - ‖x‖²)` is smooth, as a map of manifolds. -/
+/-- The function $`-\rho(x) = -e^{\langle e, x \rangle} (1 - \|x\|^2)` is smooth, as a map of
+manifolds. -/
 theorem contMDiff_expInnerBallFun (e : E) : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ) ∞ (expInnerBallFun e) :=
   (contDiff_expInnerBallFun e).contMDiff
 
-/-- `0` is a regular value of `-ρ(x) = -e^{⟪e, x⟫} (1 - ‖x‖²)`. -/
+/-- $`0` is a regular value of $`-\rho(x) = -e^{\langle e, x \rangle} (1 - \|x\|^2)`. -/
 theorem isRegularValue_expInnerBallFun (e : E) :
     IsRegularValue 𝓘(ℝ, E) 𝓘(ℝ) (expInnerBallFun e) 0 :=
   (isRegularValue_neg_iff (g := fun x : E ↦ Real.exp ⟪e, x⟫ * (1 - ‖x‖ ^ 2)) (c := 0)).2
     (by rw [neg_zero]; exact isRegularValue_exp_inner_mul_one_sub_norm_sq e)
 
-/-- The sublevel `{-ρ ≤ 0}` is the closed unit ball. -/
+/-- The sublevel $`\{-\rho \le 0\}` is the closed unit ball. -/
 theorem setOf_expInnerBallFun_nonpos (e : E) :
     {x : E | expInnerBallFun e x ≤ 0} = Metric.closedBall 0 1 := by
   rw [← setOf_nonneg_exp_inner_mul_one_sub_norm_sq e]
   ext x
   simp
 
-/-- The closed unit ball `{‖x‖² ≤ 1}` is the sublevel `{-ρ ≤ 0}` of
-`-ρ(x) = -e^{⟪e, x⟫} (1 - ‖x‖²)`. -/
+/-- The closed unit ball $`\{\|x\|^2 \le 1\}` is the sublevel $`\{-\rho \le 0\}` of
+$`-\rho(x) = -e^{\langle e, x \rangle} (1 - \|x\|^2)`. -/
 theorem setOf_norm_sq_le_one_eq_setOf_expInnerBallFun_nonpos (e : E) :
     {x : E | ‖x‖ ^ (2 : ℕ) ≤ 1} = {x : E | expInnerBallFun e x ≤ 0} := by
   ext x
   simp [mul_nonneg_iff_of_pos_left (Real.exp_pos _)]
 
-/-- `-ρ` vanishes exactly on the unit sphere. -/
+/-- $`-\rho` vanishes exactly on the unit sphere. -/
 theorem expInnerBallFun_eq_zero_iff (e : E) {x : E} : expInnerBallFun e x = 0 ↔ ‖x‖ = 1 := by
   rw [neg_eq_zero, mul_eq_zero, or_iff_right (Real.exp_pos _).ne', sub_eq_zero, eq_comm,
     pow_eq_one_iff_of_nonneg (norm_nonneg _) two_ne_zero]
 
 omit [InnerProductSpace ℝ E] in
-/-- On the unit sphere, `1 - ‖x‖² = 0`. -/
+/-- On the unit sphere, $`1 - \|x\|^2 = 0`. -/
 private theorem one_sub_norm_sq_eq_zero_of_norm_eq_one {x : E} (hx : ‖x‖ = 1) :
     1 - ‖x‖ ^ 2 = 0 := by
   rw [hx]
   norm_num
 
-/-- The second derivative of `-ρ` on vectors orthogonal to a point `x` of the unit sphere, by the
-product rule `TauCeti.fderiv_fderiv_fun_mul_apply`: the factor `1 - ‖x‖²` and its derivative in
-the directions `U`, `W` vanish, leaving `-e^{⟪e, x⟫} D²(1 - ‖·‖²)(U, W)`. -/
+/-- The second derivative of $`-\rho` on vectors orthogonal to a point {lean}`x` of the unit sphere,
+by the product rule {name}`TauCeti.fderiv_fderiv_fun_mul_apply`: the factor $`1 - \|x\|^2` and its
+derivative in the directions {lean}`U`, {lean}`W` vanish, leaving
+$`-e^{\langle e, x \rangle} D^2(1 - \|\cdot\|^2)(U, W)`.
+-/
 private theorem fderiv_fderiv_expInnerBallFun (e : E) {x : E}
     (hx : ‖x‖ = 1) {U W : E} (hU : ⟪x, U⟫ = 0) (hW : ⟪x, W⟫ = 0) :
     fderiv ℝ (fderiv ℝ (expInnerBallFun e)) x U W = 2 * Real.exp ⟪e, x⟫ * ⟪U, W⟫ := by
@@ -131,8 +145,9 @@ private theorem fderiv_fderiv_expInnerBallFun (e : E) {x : E}
   simp only [neg_apply, smul_apply, coe_innerSL_apply, hU, hW]
   ring
 
-/-- **The tangential Hessian of `-ρ` on the unit sphere**: at `x` with `‖x‖ = 1`, for `U` and
-`W` orthogonal to `x`, `Hess(-ρ)(U, W) = 2 e^{⟪e, x⟫} ⟪U, W⟫`. -/
+/-- *The tangential Hessian of $`-\rho` on the unit sphere*: at {lean}`x` with $`\|x\| = 1`, for
+{lean}`U` and {lean}`W` orthogonal to {lean}`x`,
+$`\operatorname{Hess}(-\rho)(U, W) = 2 e^{\langle e, x \rangle} \langle U, W \rangle`. -/
 theorem hessian_expInnerBallFun [FiniteDimensional ℝ E] (e : E) {x : E} (hx : ‖x‖ = 1)
     {U W : TangentSpace 𝓘(ℝ, E) x} (hU : ⟪x, NormedSpace.fromTangentSpace x U⟫ = 0)
     (hW : ⟪x, NormedSpace.fromTangentSpace x W⟫ = 0) :
@@ -146,7 +161,8 @@ theorem hessian_expInnerBallFun [FiniteDimensional ℝ E] (e : E) {x : E} (hx : 
   simp only [Matrix.cons_val, NormedSpace.fromTangentSpace_apply] at hU hW ⊢
   exact fderiv_fderiv_expInnerBallFun e hx hU hW
 
-/-- On the unit sphere the derivative of `-ρ` is `2 e^{⟪e, x⟫} ⟪x, ·⟫`. -/
+/-- On the unit sphere the derivative of $`-\rho` is
+$`2 e^{\langle e, x \rangle} \langle x, \cdot \rangle`. -/
 private theorem expInnerBallDeriv_of_norm_eq_one (e : E) {x : E} (hx : ‖x‖ = 1) :
     expInnerBallDeriv e x = (2 * Real.exp ⟪e, x⟫) • innerSL ℝ x := by
   ext v
@@ -154,14 +170,15 @@ private theorem expInnerBallDeriv_of_norm_eq_one (e : E) {x : E} (hx : ‖x‖ =
     smul_apply, smul_eq_mul]
   ring
 
-/-- On the unit sphere, the derivative of `-ρ` vanishes exactly on the vectors orthogonal to the
+/-- On the unit sphere, the derivative of $`-\rho` vanishes exactly on the vectors orthogonal to the
 point. -/
 private theorem expInnerBallDeriv_apply_eq_zero_iff (e : E) {x : E} (hx : ‖x‖ = 1) (v : E) :
     expInnerBallDeriv e x v = 0 ↔ ⟪x, v⟫ = 0 := by
   rw [expInnerBallDeriv_of_norm_eq_one e hx, smul_apply, innerSL_apply_apply, smul_eq_mul,
     mul_eq_zero, or_iff_right (by positivity)]
 
-/-- The length of the gradient of `-ρ` at a point `x` of the unit sphere is `2 e^{⟪e, x⟫}`. -/
+/-- The length of the gradient of $`-\rho` at a point {lean}`x` of the unit sphere is
+{lean}`2 * Real.exp ⟪e, x⟫`. -/
 theorem norm_mgradient_expInnerBallFun [FiniteDimensional ℝ E] (e : E) {x : E} (hx : ‖x‖ = 1) :
     ‖Manifold.mgradient 𝓘(ℝ, E) (expInnerBallFun e) x‖ = 2 * Real.exp ⟪e, x⟫ := by
   rw [Manifold.norm_mgradient_eq_norm_gradient_of_eq rfl, gradient,
@@ -170,38 +187,38 @@ theorem norm_mgradient_expInnerBallFun [FiniteDimensional ℝ E] (e : E) {x : E}
 
 variable [FiniteDimensional ℝ E] (e : E) (hn : finrank ℝ E = n + 1)
 
-/-- The half-space atlas of the closed unit ball `{-ρ ≤ 0}` defined through
-`ρ(x) = e^{⟪e, x⟫} (1 - ‖x‖²)`: `TauCeti.scalarRegularSublevelChartedSpace` for `-ρ` at its regular
-value `0`. -/
+/-- The half-space atlas of the closed unit ball $`\{-\rho \le 0\}` defined through
+$`\rho(x) = e^{\langle e, x \rangle} (1 - \|x\|^2)`:
+{name}`TauCeti.scalarRegularSublevelChartedSpace` for $`-\rho` at its regular value $`0`. -/
 abbrev expInnerBallChartedSpace :
     ChartedSpace (EuclideanHalfSpace (n + 1)) {x : E | expInnerBallFun e x ≤ 0} :=
   scalarRegularSublevelChartedSpace ((contMDiff_expInnerBallFun e).of_le ENat.LEInfty.out)
     (isRegularValue_expInnerBallFun e) hn
 
-/-- A point of the closed unit ball `{-ρ ≤ 0}` is a boundary point exactly when it lies on the
-unit sphere. -/
+/-- A point of the closed unit ball $`\{-\rho \le 0\}` is a boundary point exactly when it lies on
+the unit sphere. -/
 theorem mem_boundary_expInnerBall_iff (x : {x : E | expInnerBallFun e x ≤ 0}) :
     letI := expInnerBallChartedSpace e hn
     x ∈ (𝓡∂ (n + 1)).boundary {x : E | expInnerBallFun e x ≤ 0} ↔ ‖(x : E)‖ = 1 := by
   rw [boundary_scalarRegularSublevel (isRegularValue_expInnerBallFun e) hn ENat.LEInfty.out
     (contMDiff_expInnerBallFun e), mem_ofPred_eq, expInnerBallFun_eq_zero_iff]
 
-/-- A boundary point of the closed unit ball `{-ρ ≤ 0}` lies on the unit sphere. -/
+/-- A boundary point of the closed unit ball $`\{-\rho \le 0\}` lies on the unit sphere. -/
 theorem norm_eq_one_of_mem_boundary_expInnerBall
     (q : letI := expInnerBallChartedSpace e hn
       (𝓡∂ (n + 1)).boundary {x : E | expInnerBallFun e x ≤ 0}) :
     ‖((q : {x : E | expInnerBallFun e x ≤ 0}) : E)‖ = 1 :=
   (mem_boundary_expInnerBall_iff e hn q).1 q.property
 
-/-- The closed unit ball `{-ρ ≤ 0}` is a smooth manifold with boundary. -/
+/-- The closed unit ball $`\{-\rho \le 0\}` is a smooth manifold with boundary. -/
 theorem isManifold_expInnerBall :
     letI := expInnerBallChartedSpace e hn
     IsManifold (𝓡∂ (n + 1)) ∞ {x : E | expInnerBallFun e x ≤ 0} :=
   isManifold_scalarRegularSublevel (isRegularValue_expInnerBallFun e) hn ENat.LEInfty.out
     (contMDiff_expInnerBallFun e)
 
-/-- At a point `q` of the boundary sphere of the closed unit ball `{-ρ ≤ 0}`, the tangent vectors
-of the boundary, read in `E`, are orthogonal to `q`. -/
+/-- At a point {lean}`q` of the boundary sphere of the closed unit ball $`\{-\rho \le 0\}`, the
+tangent vectors of the boundary, read in {lean}`E`, are orthogonal to {lean}`q`. -/
 theorem inner_mfderiv_subtypeVal_expInnerBall_boundary
     (q : letI := expInnerBallChartedSpace e hn
       (𝓡∂ (n + 1)).boundary {x : E | expInnerBallFun e x ≤ 0})
@@ -224,7 +241,7 @@ theorem inner_mfderiv_subtypeVal_expInnerBall_boundary
   exact (expInnerBallDeriv_apply_eq_zero_iff e
     (norm_eq_one_of_mem_boundary_expInnerBall e hn q) _).1 h0
 
-/-- The flat metric pulled back to the closed unit ball `{-ρ ≤ 0}` along its inclusion, as a
+/-- The flat metric pulled back to the closed unit ball $`\{-\rho \le 0\}` along its inclusion, as a
 Riemannian bundle structure. -/
 abbrev expInnerBallRiemannianBundle :
     letI := expInnerBallChartedSpace e hn
@@ -235,7 +252,7 @@ abbrev expInnerBallRiemannianBundle :
   ⟨(scalarRegularSublevelMetric (contMDiff_expInnerBallFun e)
       (isRegularValue_expInnerBallFun e) hn).toRiemannianMetric⟩
 
-/-- The pulled-back metric of the closed unit ball `{-ρ ≤ 0}` is smooth. -/
+/-- The pulled-back metric of the closed unit ball $`\{-\rho \le 0\}` is smooth. -/
 theorem isContMDiffRiemannianBundle_expInnerBall :
     letI := expInnerBallChartedSpace e hn
     haveI := isManifold_expInnerBall e hn
@@ -245,8 +262,9 @@ theorem isContMDiffRiemannianBundle_expInnerBall :
   isContMDiffRiemannianBundle_scalarRegularSublevel (contMDiff_expInnerBallFun e)
     (isRegularValue_expInnerBallFun e) hn
 
-/-- **`II = h` through the defining function `e^{⟪e, x⟫} (1 - ‖x‖²)`.** For the closed unit ball
-`{ρ ≥ 0}` built from `ρ(x) = e^{⟪e, x⟫} (1 - ‖x‖²)`, the second fundamental form of the boundary
+/-- *$`\mathrm{II} = h` through the defining function $`e^{\langle e, x \rangle} (1 - \|x\|^2)`.*
+For the closed unit ball $`\{\rho \ge 0\}` built from
+$`\rho(x) = e^{\langle e, x \rangle} (1 - \|x\|^2)`, the second fundamental form of the boundary
 sphere is its induced metric. -/
 theorem boundarySecondFundamentalForm_expInnerBall
     (q : letI := expInnerBallChartedSpace e hn
@@ -273,10 +291,11 @@ theorem boundarySecondFundamentalForm_expInnerBall
   have hexp := (Real.exp_pos ⟪e, (q : E)⟫).ne'
   field_simp
 
-/-- **The two presentations of the closed unit ball agree.** The identity of points is a
-Riemannian isometry from the closed unit ball `{‖x‖² ≤ 1}`, the regular domain of the defining
-function `1 - ‖x‖²`, onto the closed unit ball `{-ρ ≤ 0}` built from
-`ρ(x) = e^{⟪e, x⟫} (1 - ‖x‖²)`, each with its atlas and its pulled-back flat metric. -/
+/-- *The two presentations of the closed unit ball agree.* The identity of points is a Riemannian
+isometry from the closed unit ball $`\{\|x\|^2 \le 1\}`, the regular domain of the defining function
+$`1 - \|x\|^2`, onto the closed unit ball $`\{-\rho \le 0\}` built from
+$`\rho(x) = e^{\langle e, x \rangle} (1 - \|x\|^2)`, each with its atlas and its pulled-back flat
+metric. -/
 def normSqSublevelRiemannianIsometryExpInnerBall :
     letI := normSqSublevelChartedSpace one_pos hn
     haveI := isManifold_normSqSublevel one_pos hn ENat.LEInfty.out
@@ -290,8 +309,8 @@ def normSqSublevelRiemannianIsometryExpInnerBall :
     (isRegularValue_norm_sq one_ne_zero) hn (contMDiff_expInnerBallFun e)
     (isRegularValue_expInnerBallFun e) (setOf_norm_sq_le_one_eq_setOf_expInnerBallFun_nonpos e)
 
-/-- The Riemannian isometry `TauCeti.normSqSublevelRiemannianIsometryExpInnerBall` is the identity
-on points. -/
+/-- The Riemannian isometry {name}`TauCeti.normSqSublevelRiemannianIsometryExpInnerBall` is the
+identity on points. -/
 @[simp]
 theorem coe_normSqSublevelRiemannianIsometryExpInnerBall_apply (x : {x : E | ‖x‖ ^ (2 : ℕ) ≤ 1}) :
     letI := normSqSublevelChartedSpace one_pos hn
@@ -303,8 +322,8 @@ theorem coe_normSqSublevelRiemannianIsometryExpInnerBall_apply (x : {x : E | ‖
     (normSqSublevelRiemannianIsometryExpInnerBall e hn x : E) = x :=
   coe_scalarRegularSublevelRiemannianIsometryOfEq_apply _ _ hn _ _ _ x
 
-/-- The inverse of the Riemannian isometry `TauCeti.normSqSublevelRiemannianIsometryExpInnerBall`
-is the identity on points. -/
+/-- The inverse of the Riemannian isometry
+{name}`TauCeti.normSqSublevelRiemannianIsometryExpInnerBall` is the identity on points. -/
 @[simp]
 theorem coe_normSqSublevelRiemannianIsometryExpInnerBall_symm_apply
     (x : {x : E | expInnerBallFun e x ≤ 0}) :

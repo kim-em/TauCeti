@@ -8,44 +8,48 @@ module
 public import TauCeti.Geometry.Manifold.Riemannian.Examples.OpenUnitBall
 public import TauCeti.Geometry.Manifold.Riemannian.Geodesic.HopfRinow
 import TauCeti.Geometry.Manifold.VectorBundle.Tangent.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Geodesics of the real open unit ball
 
-The Euclidean metric restricted to the open unit ball in `ℝ` is an example where every point
-is joined to the centre by a minimizing geodesic, but geodesics cannot all be continued
+The Euclidean metric restricted to the open unit ball in $`\mathbb{R}` is an example where every
+point is joined to the centre by a minimizing geodesic, but geodesics cannot all be continued
 indefinitely, and the space is neither complete nor proper.
 
-Abstractly, some initial velocity at each point has a maximal geodesic whose domain does not
-contain time `1`; this follows from the Hopf–Rinow equivalence and the failure of metric
-completeness proved in `TauCeti.RealOpenUnitBall.not_completeSpace`. The geodesics can also be
-computed. A geodesic has constant speed, so in the coordinate of `ℝ` it is an affine line
-`t ↦ p + t * v` on its maximal interval. Conversely, the geodesic runs along this line for as
-long as the line stays in the ball: at a finite endpoint of its maximal interval inside the ball,
-it would stay in a compact set, contradicting the escape lemma
-`TauCeti.Manifold.eventually_notMem_nhdsLT_maximalGeodesic`. In particular a unit-speed geodesic
-from the centre is defined exactly on `(-1, 1)` and reaches the missing boundary in finite time.
+Abstractly, some initial velocity at each point has a maximal geodesic whose domain does not contain
+time $`1`; this follows from the Hopf–Rinow equivalence and the failure of metric completeness
+proved in {name}`TauCeti.RealOpenUnitBall.not_completeSpace`. The geodesics can also be computed. A
+geodesic has constant speed, so in the coordinate of $`\mathbb{R}` it is an affine line
+$`t \mapsto p + t \cdot v` on its maximal interval. Conversely, the geodesic runs along this line
+for as long as the line stays in the ball: at a finite endpoint of its maximal interval inside the
+ball, it would stay in a compact set, contradicting the escape lemma
+{name}`TauCeti.Manifold.eventually_notMem_nhdsLT_maximalGeodesic`. In particular a unit-speed
+geodesic from the centre is defined exactly on $`(-1, 1)` and reaches the missing boundary in finite
+time.
 
 ## Main results
 
-* `TauCeti.RealOpenUnitBall.not_isGeodesicallyCompleteAt`: the open unit ball is not
+* {forward}`TauCeti.RealOpenUnitBall.not_isGeodesicallyCompleteAt`: the open unit ball is not
   geodesically complete at any point.
-* `TauCeti.RealOpenUnitBall.coe_maximalGeodesic`: on its maximal interval, a maximal geodesic
-  is the affine line `t ↦ p + t * v`.
-* `TauCeti.RealOpenUnitBall.geodesicInterval_eq`: the maximal interval is the set of times at
-  which that line stays in the ball.
-* `TauCeti.RealOpenUnitBall.geodesicInterval_center_of_norm_eq_one` and
-  `TauCeti.RealOpenUnitBall.tendsto_abs_coe_maximalGeodesic_center`: a unit-speed geodesic from
-  the centre is defined exactly on `(-1, 1)` and tends to the boundary as `t → 1⁻`.
-* `TauCeti.RealOpenUnitBall.isGeodesicCurveOn_radialSegment`: the radial segment from the centre
-  is a geodesic on `[0, 1]`.
-* `TauCeti.RealOpenUnitBall.exists_isGeodesicCurveOn_Icc_pathELength_eq_edist`: every point is
-  joined to the centre by a geodesic on `[0, 1]` realizing the distance, although the space is
+* {forward}`TauCeti.RealOpenUnitBall.coe_maximalGeodesic`: on its maximal interval, a maximal
+  geodesic is the affine line $`t \mapsto p + t \cdot v`.
+* {forward}`TauCeti.RealOpenUnitBall.geodesicInterval_eq`: the maximal interval is the set of times
+  at which that line stays in the ball.
+* {forward}`TauCeti.RealOpenUnitBall.geodesicInterval_center_of_norm_eq_one` and
+  {forward}`TauCeti.RealOpenUnitBall.tendsto_abs_coe_maximalGeodesic_center`: a unit-speed geodesic
+  from the centre is defined exactly on $`(-1, 1)` and tends to the boundary as $`t \to 1^-`.
+* {forward}`TauCeti.RealOpenUnitBall.isGeodesicCurveOn_radialSegment`: the radial segment from the
+  centre is a geodesic on $`[0, 1]`.
+* {forward}`TauCeti.RealOpenUnitBall.exists_isGeodesicCurveOn_Icc_pathELength_eq_edist`: every point
+  is joined to the centre by a geodesic on $`[0, 1]` realizing the distance, although the space is
   not proper.
 
 ## References
 
-* M. P. do Carmo, *Riemannian Geometry*, Birkhäuser, 1992, Ch. 7, §2 (the open-ball example
+* M. P. do Carmo, _Riemannian Geometry_, Birkhäuser, 1992, Ch. 7, §2 (the open-ball example
   of an incomplete Riemannian manifold).
 -/
 public section
@@ -66,7 +70,7 @@ theorem not_isGeodesicallyCompleteAt (p : realOpenUnitBall) :
     ((Manifold.completeSpace_iff_isGeodesicallyCompleteAt (I := 𝓘(ℝ, ℝ)) p).2 h)
 
 /-- Some maximal geodesic starting at any point of the open unit ball is undefined at time
-`1`. -/
+$`1`. -/
 theorem exists_one_notMem_geodesicInterval (p : realOpenUnitBall) :
     ∃ v : TangentSpace 𝓘(ℝ, ℝ) p,
       (1 : ℝ) ∉ Manifold.geodesicInterval 𝓘(ℝ, ℝ) realOpenUnitBall p v := by
@@ -75,7 +79,8 @@ theorem exists_one_notMem_geodesicInterval (p : realOpenUnitBall) :
 
 /-! ### The geodesics of the open unit ball -/
 
-/-- Read in the coordinate of `ℝ`, a curve in the open unit ball has its velocity as derivative. -/
+/-- Read in the coordinate of $`\mathbb{R}`, a curve in the open unit ball has its velocity as
+derivative. -/
 private theorem hasDerivAt_coe {γ : ℝ → realOpenUnitBall} {s : Set ℝ} {t : ℝ} (hs : s ∈ 𝓝 t)
     (hγ : MDiffAt γ t) :
     HasDerivAt (fun r ↦ (γ r : ℝ)) (NormedSpace.fromTangentSpace (γ t : ℝ)
@@ -102,8 +107,9 @@ private theorem hasDerivAt_coe {γ : ℝ → realOpenUnitBall} {s : Set ℝ} {t 
 
 variable (p : realOpenUnitBall) (v : TangentSpace 𝓘(ℝ, ℝ) p)
 
-/-- On its maximal interval, the maximal geodesic of the open unit ball from `p` with initial
-velocity `v` is the affine line `t ↦ p + t * v`, read in the coordinate of `ℝ`. -/
+/-- On its maximal interval, the maximal geodesic of the open unit ball from {lean}`p` with initial
+velocity {lean}`v` is the affine line $`t \mapsto p + t \cdot v`, read in the coordinate of
+$`\mathbb{R}`. -/
 theorem coe_maximalGeodesic {t : ℝ} (ht : t ∈ geodesicInterval 𝓘(ℝ, ℝ) realOpenUnitBall p v) :
     (maximalGeodesic 𝓘(ℝ, ℝ) realOpenUnitBall p v t : ℝ) =
       p + t * NormedSpace.fromTangentSpace (p : ℝ) (tangentSpaceOpenEquiv p v) := by
@@ -147,8 +153,8 @@ theorem coe_maximalGeodesic {t : ℝ} (ht : t ∈ geodesicInterval 𝓘(ℝ, ℝ
     (fun s hs ↦ (hconst hs).trans (hline s).deriv.symm) zero_mem_geodesicInterval ?_ ht
   simp [f, γ, maximalGeodesic_zero]
 
-/-- If the affine line `t ↦ p + t * v` stays in the open unit ball up to a time `t ≥ 0`, then the
-maximal geodesic with initial data `(p, v)` is defined at time `t`. -/
+/-- If the affine line $`t \mapsto p + t \cdot v` stays in the open unit ball up to a time
+$`t \ge 0`, then the maximal geodesic with initial data $`(p, v)` is defined at time {lean}`t`. -/
 private theorem mem_geodesicInterval_of_nonneg {t : ℝ} (ht0 : 0 ≤ t)
     (ht : |(p : ℝ) + t * NormedSpace.fromTangentSpace (p : ℝ) (tangentSpaceOpenEquiv p v)| < 1) :
     t ∈ geodesicInterval 𝓘(ℝ, ℝ) realOpenUnitBall p v := by
@@ -175,8 +181,8 @@ private theorem mem_geodesicInterval_of_nonneg {t : ℝ} (ht0 : 0 ≤ t)
   rw [mem_preimage, coe_maximalGeodesic p v hs.2]
   exact ⟨s, ⟨hs.1.1, hs.1.2.le⟩, rfl⟩
 
-/-- **The maximal interval of a geodesic in the open unit ball** is the set of times at which the
-affine line `t ↦ p + t * v` stays in the ball. -/
+/-- *The maximal interval of a geodesic in the open unit ball* is the set of times at which the
+affine line $`t \mapsto p + t \cdot v` stays in the ball. -/
 theorem geodesicInterval_eq :
     geodesicInterval 𝓘(ℝ, ℝ) realOpenUnitBall p v =
       {t | |(p : ℝ) + t * NormedSpace.fromTangentSpace (p : ℝ) (tangentSpaceOpenEquiv p v)| <
@@ -199,7 +205,7 @@ theorem geodesicInterval_eq :
       simpa using hneg
 
 /-- From the centre of the open unit ball, a unit-speed geodesic is defined exactly for times in
-`(-1, 1)`. -/
+$`(-1, 1)`. -/
 theorem geodesicInterval_center_of_norm_eq_one {v : TangentSpace 𝓘(ℝ, ℝ) center} (hv : ‖v‖ = 1) :
     geodesicInterval 𝓘(ℝ, ℝ) realOpenUnitBall center v = Ioo (-1) 1 := by
   rw [geodesicInterval_eq]
@@ -209,8 +215,8 @@ theorem geodesicInterval_center_of_norm_eq_one {v : TangentSpace 𝓘(ℝ, ℝ) 
   ext t
   simp only [mem_ofPred_eq, mem_Ioo, coe_center, zero_add, abs_mul, hc, mul_one, abs_lt]
 
-/-- **A unit-speed geodesic from the centre reaches the missing boundary in finite time**: as
-`t → 1⁻`, the end of its maximal interval, its coordinate tends to the boundary of the ball. -/
+/-- *A unit-speed geodesic from the centre reaches the missing boundary in finite time*: as
+$`t \to 1^-`, the end of its maximal interval, its coordinate tends to the boundary of the ball. -/
 theorem tendsto_abs_coe_maximalGeodesic_center {v : TangentSpace 𝓘(ℝ, ℝ) center}
     (hv : ‖v‖ = 1) :
     Tendsto (fun t ↦ |(maximalGeodesic 𝓘(ℝ, ℝ) realOpenUnitBall center v t : ℝ)|) (𝓝[<] 1)
@@ -227,7 +233,7 @@ theorem tendsto_abs_coe_maximalGeodesic_center {v : TangentSpace 𝓘(ℝ, ℝ) 
     coe_maximalGeodesic center v htJ
   rw [hγ, coe_center, zero_add, abs_mul, hc, mul_one, abs_of_pos ht.1, id]
 
-/-- The radial segment from the centre to `q` is a geodesic on `[0, 1]`. -/
+/-- The radial segment from the centre to {lean}`q` is a geodesic on $`[0, 1]`. -/
 theorem isGeodesicCurveOn_radialSegment (q : realOpenUnitBall) :
     IsGeodesicCurveOn 𝓘(ℝ, ℝ) (radialSegment q) (Icc 0 1) := by
   set v : TangentSpace 𝓘(ℝ, ℝ) center := (tangentSpaceOpenEquiv center).symm
@@ -243,9 +249,10 @@ theorem isGeodesicCurveOn_radialSegment (q : realOpenUnitBall) :
     (uniqueDiffOn_Icc zero_lt_one) hJ).congr fun t ht ↦ Subtype.ext ?_
   rw [coe_radialSegment q t ht, coe_maximalGeodesic center v (hJ ht), hc, coe_center, zero_add]
 
-/-- Every point `q` of the open unit ball is joined to the centre by a geodesic on `[0, 1]` whose
-length is the distance from the centre to `q`. Since the open unit ball is not proper
-(`not_properSpace`), minimizing geodesics from one point do not by themselves imply properness. -/
+/-- Every point {lean}`q` of the open unit ball is joined to the centre by a geodesic on $`[0, 1]`
+whose length is the distance from the centre to {lean}`q`. Since the open unit ball is not proper
+({name}`not_properSpace`), minimizing geodesics from one point do not by themselves imply
+properness. -/
 theorem exists_isGeodesicCurveOn_Icc_pathELength_eq_edist (q : realOpenUnitBall) :
     ∃ γ : ℝ → realOpenUnitBall, IsGeodesicCurveOn 𝓘(ℝ, ℝ) γ (Icc 0 1) ∧ γ 0 = center ∧
       γ 1 = q ∧ pathELength 𝓘(ℝ, ℝ) γ 0 1 = edist center q :=

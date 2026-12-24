@@ -13,52 +13,63 @@ import TauCeti.Analysis.InnerProductSpace.UnitVector
 import Mathlib.Analysis.Calculus.ContDiff.WithLp
 import Mathlib.Analysis.SpecialFunctions.Arcosh
 import Mathlib.Analysis.InnerProductSpace.Calculus
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The hyperbolic distance on the upper half-space model
 
-This file equips the upper half-space model `UpperHalfSpace E` with the distance of its
-hyperbolic metric `(‖dx‖² + dt²) / t²`, as a `MetricSpace` instance, and computes it in closed
-form: for `p = (x, s)` and `q = (y, t)`,
+This file equips the upper half-space model $`\operatorname{UpperHalfSpace}(E)` with the distance of
+its hyperbolic metric $`(\|dx\|^2 + dt^2) / t^2`, as a {name}`MetricSpace` instance, and computes it
+in closed form: for $`p = (x, s)` and $`q = (y, t)`,
 
-`cosh (dist p q) = 1 + ‖p - q‖² / (2 s t)`,
+$`\cosh(\operatorname{dist}(p, q)) = 1 + \|p - q\|^2 / (2 s t)`,
 
-where `‖p - q‖` is the Euclidean distance in `E × ℝ`. This is the formula of
-`UpperHalfPlane.cosh_dist` in every dimension, and the basic tool for computing with the
+where $`\|p - q\|` is the Euclidean distance in $`E \times \mathbb{R}`. This is the formula of
+{name}`UpperHalfPlane.cosh_dist` in every dimension, and the basic tool for computing with the
 hyperbolic distance, for instance for Dirichlet domains.
 
 ## Main definitions
 
-* `TauCeti.UpperHalfSpace.instMetricSpace`: the hyperbolic distance on `UpperHalfSpace E`, the
-  metric space structure `TauCeti.MetricSpace.ofRiemannianMetric` of its Riemannian metric.
+* {forward}`TauCeti.UpperHalfSpace.instMetricSpace`: the hyperbolic distance on
+  $`\operatorname{UpperHalfSpace}(E)`, the metric space structure
+  {name}`TauCeti.MetricSpace.ofRiemannianMetric` of its Riemannian metric.
 
 ## Main results
 
-* `TauCeti.UpperHalfSpace.instCompleteSpace`: in finite dimension the distance is complete.
-* `TauCeti.UpperHalfSpace.instProperSpace`: in finite dimension closed balls are compact.
-* `TauCeti.UpperHalfSpace.lipschitzWith_one_of_coe_comp_eq`: a map between upper half-spaces
-  that is the restriction of a `C¹`, `1`-Lipschitz map of the ambient Euclidean spaces and does
-  not decrease height is `1`-Lipschitz for the hyperbolic distances.
-* `TauCeti.UpperHalfSpace.dist_eq`: `dist p q = 2 arsinh (‖p - q‖ / (2 √(s t)))`.
-* `TauCeti.UpperHalfSpace.cosh_dist`: `cosh (dist p q) = 1 + ‖p - q‖² / (2 s t)`.
-* `TauCeti.UpperHalfSpace.dist_eq_dist_iff_height_mul_dist_sq_eq`: `dist x p = dist x q` holds
-  exactly when `height q * ‖x - p‖² = height p * ‖x - q‖²` in `WithLp 2 (E × ℝ)`.
-* `TauCeti.UpperHalfSpace.dist_of_fst_eq`: on a vertical line, `dist p q = |log t - log s|`.
+* {forward}`TauCeti.UpperHalfSpace.instCompleteSpace`: in finite dimension the distance is complete.
+* {forward}`TauCeti.UpperHalfSpace.instProperSpace`: in finite dimension closed balls are compact.
+* {forward}`TauCeti.UpperHalfSpace.lipschitzWith_one_of_coe_comp_eq`: a map between upper
+  half-spaces that is the restriction of a $`C^1`, $`1`-Lipschitz map of the ambient Euclidean
+  spaces and does not decrease height is $`1`-Lipschitz for the hyperbolic distances.
+* {forward}`TauCeti.UpperHalfSpace.dist_eq`:
+  $`\operatorname{dist}(p, q) = 2 \operatorname{arsinh}(\|p - q\| / (2 \sqrt{s t}))`.
+* {forward}`TauCeti.UpperHalfSpace.cosh_dist`:
+  $`\cosh(\operatorname{dist}(p, q)) = 1 + \|p - q\|^2 / (2 s t)`.
+* {forward}`TauCeti.UpperHalfSpace.dist_eq_dist_iff_height_mul_dist_sq_eq`:
+  $`\operatorname{dist}(x, p) = \operatorname{dist}(x, q)` holds exactly when
+  $`\operatorname{height}(q) \cdot \|x - p\|^2 = \operatorname{height}(p) \cdot \|x - q\|^2` in
+  {forward_lean}`WithLp 2 (E × ℝ)`.
+* {forward}`TauCeti.UpperHalfSpace.dist_of_fst_eq`: on a vertical line,
+  $`\operatorname{dist}(p, q) = |\log t - \log s|`.
 
 ## Implementation notes
 
-The computation reduces to the upper half-plane. Write `a = x` and let `e` be the unit vector in
-the direction of `y - x` (or `e = 0` if `y = x`). The maps
-`(u, r) ↦ (a + u e, r)` from `UpperHalfSpace ℝ` to `UpperHalfSpace E` and
-`(z, r) ↦ (⟪z - a, e⟫, √(‖z - a - ⟪z - a, e⟫ e‖² + r²))` back are both restrictions of
-`1`-Lipschitz maps of the ambient Euclidean spaces that do not decrease height, so they do not
-increase hyperbolic distance (`TauCeti.UpperHalfSpace.lipschitzWith_one_of_coe_comp_eq`).
-Their composite fixes `p` and `q`, so the hyperbolic distance from `p` to `q` is that of their
-images in the two-dimensional model, which is Mathlib's distance on `ℍ`.
+The computation reduces to the upper half-plane. Write $`a = x` and let $`e` be the unit vector in
+the direction of $`y - x` (or $`e = 0` if $`y = x`). The maps $`(u, r) \mapsto (a + u e, r)` from
+{forward_lean (ns := TauCeti.UpperHalfSpace)}`UpperHalfSpace ℝ` to
+$`\operatorname{UpperHalfSpace}(E)` and
+$`(z, r) \mapsto (\langle z - a, e \rangle, \sqrt{\|z - a - \langle z - a, e \rangle e\|^2 + r^2})`
+back are both restrictions of $`1`-Lipschitz maps of the ambient Euclidean spaces that do not
+decrease height, so they do not increase hyperbolic distance
+({forward}`TauCeti.UpperHalfSpace.lipschitzWith_one_of_coe_comp_eq`). Their composite fixes $`p` and
+$`q`, so the hyperbolic distance from $`p` to $`q` is that of their images in the two-dimensional
+model, which is Mathlib's distance on $`\mathbb{H}`.
 
 ## References
 
-* J. G. Ratcliffe, *Foundations of Hyperbolic Manifolds*, 3rd ed., Springer GTM 149 (2019),
+* J. G. Ratcliffe, _Foundations of Hyperbolic Manifolds_, 3rd ed., Springer GTM 149 (2019),
   §4.6 (the distance formula in the upper half-space model).
 -/
 
@@ -75,8 +86,8 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F]
 
 /-- The hyperbolic distance on the upper half-space model: the distance of the Riemannian metric
-`(‖dx‖² + dt²) / t²`, the infimum of the hyperbolic lengths of `C¹` paths. Its topology is the
-topology of `UpperHalfSpace E` as an open subset of `E × ℝ`. -/
+$`(\|dx\|^2 + dt^2) / t^2`, the infimum of the hyperbolic lengths of $`C^1` paths. Its topology is
+the topology of {lean}`UpperHalfSpace E` as an open subset of $`E \times \mathbb{R}`. -/
 instance instMetricSpace : MetricSpace (UpperHalfSpace E) :=
   MetricSpace.ofRiemannianMetric 𝓘(ℝ, WithLp 2 (E × ℝ)) (UpperHalfSpace E)
 
@@ -88,9 +99,9 @@ instance instCompleteSpace [FiniteDimensional ℝ E] : CompleteSpace (UpperHalfS
 instance instProperSpace [FiniteDimensional ℝ E] : ProperSpace (UpperHalfSpace E) :=
   TauCeti.Manifold.properSpace_of_completeSpace 𝓘(ℝ, WithLp 2 (E × ℝ))
 
-/-- A map between upper half-spaces that is the restriction of a `C¹` map `A` of the ambient
-Euclidean spaces is `1`-Lipschitz for the hyperbolic distances when `A` is `1`-Lipschitz for the
-Euclidean distances and the map does not decrease height. -/
+/-- A map between upper half-spaces that is the restriction of a $`C^1` map {lean}`A` of the ambient
+Euclidean spaces is $`1`-Lipschitz for the hyperbolic distances when {lean}`A` is $`1`-Lipschitz for
+the Euclidean distances and the map does not decrease height. -/
 theorem lipschitzWith_one_of_coe_comp_eq {f : UpperHalfSpace E → UpperHalfSpace F}
     {A : WithLp 2 (E × ℝ) → WithLp 2 (F × ℝ)} (hcomp : coe ∘ f = A ∘ coe)
     (hA : ∀ x : UpperHalfSpace E, ContDiffAt ℝ 1 A x) (hlip : LipschitzWith 1 A)
@@ -115,7 +126,7 @@ theorem lipschitzWith_one_of_coe_comp_eq {f : UpperHalfSpace E → UpperHalfSpac
   exact IsRiemannianManifold.lipschitzWith_of_norm_mfderiv_le hf one_ne_zero hbound
 
 /-- The distance formula in the two-dimensional model, transported from Mathlib's
-`UpperHalfPlane.dist_eq` along `TauCeti.UpperHalfPlane.upperHalfSpaceIsometry`. -/
+{name}`UpperHalfPlane.dist_eq` along {name}`TauCeti.UpperHalfPlane.upperHalfSpaceIsometry`. -/
 private theorem dist_eq_of_real (p q : UpperHalfSpace ℝ) :
     dist p q = 2 * arsinh (dist (p : WithLp 2 (ℝ × ℝ)) q / (2 * √(height p * height q))) := by
   rw [← TauCeti.UpperHalfPlane.upperHalfSpaceIsometryEquiv.symm.dist_eq p q,
@@ -125,7 +136,8 @@ private theorem dist_eq_of_real (p q : UpperHalfSpace ℝ) :
 
 /-! ### Comparison maps with the two-dimensional model -/
 
-/-- The ambient map `(u, r) ↦ (a + u e, r)` from `ℝ × ℝ` to `E × ℝ`. -/
+/-- The ambient map $`(u, r) \mapsto (a + u e, r)` from $`\mathbb{R} \times \mathbb{R}` to
+$`E \times \mathbb{R}`. -/
 private def inclAmbient (a e : E) (y : WithLp 2 (ℝ × ℝ)) : WithLp 2 (E × ℝ) :=
   WithLp.toLp 2 (a + y.fst • e, y.snd)
 
@@ -144,13 +156,14 @@ private theorem lipschitzWith_inclAmbient (a : E) {e : E} (he : ‖e‖ ≤ 1) :
       mul_le_of_le_one_right (abs_nonneg (y.fst - y'.fst)) he
   · simp [inclAmbient]
 
-/-- The ambient map `(z, r) ↦ (z - a - ⟪z - a, e⟫ e, r)`, whose norm is the second coordinate of
-the projection to the two-dimensional model. -/
+/-- The ambient map $`(z, r) \mapsto (z - a - \langle z - a, e \rangle e, r)`, whose norm is the
+second coordinate of the projection to the two-dimensional model. -/
 private def orthAmbient (a e : E) (y : WithLp 2 (E × ℝ)) : WithLp 2 (E × ℝ) :=
   WithLp.toLp 2 (y.fst - a - ⟪y.fst - a, e⟫ • e, y.snd)
 
-/-- The ambient map `(z, r) ↦ (⟪z - a, e⟫, √(‖z - a - ⟪z - a, e⟫ e‖² + r²))` from `E × ℝ` to
-`ℝ × ℝ`. -/
+/-- The ambient map
+$`(z, r) \mapsto (\langle z - a, e \rangle, \sqrt{\|z - a - \langle z - a, e \rangle e\|^2 + r^2})`
+from $`E \times \mathbb{R}` to $`\mathbb{R} \times \mathbb{R}`. -/
 private def projAmbient (a e : E) (y : WithLp 2 (E × ℝ)) : WithLp 2 (ℝ × ℝ) :=
   WithLp.toLp 2 (⟪y.fst - a, e⟫, ‖orthAmbient a e y‖)
 
@@ -201,7 +214,8 @@ private theorem lipschitzWith_projAmbient (a : E) {e : E} (he : ‖e‖ ≤ 1) :
   rw [h₁, sq_abs, dist_eq_norm (y.fst)]
   nlinarith [pow_le_pow_left₀ dist_nonneg h₂ 2]
 
-/-- The map `(u, r) ↦ (a + u e, r)` from the two-dimensional model to `UpperHalfSpace E`. -/
+/-- The map $`(u, r) \mapsto (a + u e, r)` from the two-dimensional model to
+{lean}`UpperHalfSpace E`. -/
 private def incl (a e : E) (x : UpperHalfSpace ℝ) : UpperHalfSpace E :=
   mk (inclAmbient a e x) (by simpa [inclAmbient] using height_pos x)
 
@@ -216,8 +230,9 @@ private theorem height_le_norm_orthAmbient (a e : E) (x : UpperHalfSpace E) :
     height x ≤ ‖orthAmbient a e x‖ := by
   simpa [abs_of_pos (height_pos x)] using abs_snd_le_norm_orthAmbient a e x
 
-/-- The map `(z, r) ↦ (⟪z - a, e⟫, √(‖z - a - ⟪z - a, e⟫ e‖² + r²))` from `UpperHalfSpace E` to the
-two-dimensional model. -/
+/-- The map
+$`(z, r) \mapsto (\langle z - a, e \rangle, \sqrt{\|z - a - \langle z - a, e \rangle e\|^2 + r^2})`
+from {lean}`UpperHalfSpace E` to the two-dimensional model. -/
 private def proj (a e : E) (x : UpperHalfSpace E) : UpperHalfSpace ℝ :=
   mk (projAmbient a e x) <| (height_pos x).trans_le <| by
     simpa [projAmbient] using height_le_norm_orthAmbient a e x
@@ -246,8 +261,10 @@ private theorem lipschitzWith_proj (a : E) {e : E} (he : ‖e‖ ≤ 1) :
 /-! ### The distance formula -/
 
 /-- The hyperbolic distance on the upper half-space model in terms of the Euclidean distance of
-`E × ℝ`: `dist p q = 2 arsinh (‖p - q‖ / (2 √(s t)))` for points `p` and `q` of heights `s` and
-`t`. This is the analogue of `UpperHalfPlane.dist_eq`. -/
+$`E \times \mathbb{R}`:
+$`\operatorname{dist}(p, q) = 2 \operatorname{arsinh}(\|p - q\| / (2 \sqrt{s t}))` for points
+{lean}`p` and {lean}`q` of heights $`s` and $`t`. This is the analogue of
+{name}`UpperHalfPlane.dist_eq`. -/
 theorem dist_eq (p q : UpperHalfSpace E) :
     dist p q = 2 * arsinh (dist (p : WithLp 2 (E × ℝ)) q / (2 * √(height p * height q))) := by
   -- Project to the plane through `p` and `q` spanned by the vertical direction and the unit
@@ -290,9 +307,9 @@ theorem dist_eq (p q : UpperHalfSpace E) :
   rw [heq, dist_eq_of_real, hdist, hp₂, hq₂]
 
 /-- The closed formula for the hyperbolic distance on the upper half-space model:
-`cosh (dist p q) = 1 + ‖p - q‖² / (2 s t)` for points `p` and `q` of heights `s` and `t`, where
-`‖p - q‖` is the Euclidean distance of `E × ℝ`. This is the analogue of
-`UpperHalfPlane.cosh_dist`. -/
+$`\cosh(\operatorname{dist}(p, q)) = 1 + \|p - q\|^2 / (2 s t)` for points {lean}`p` and {lean}`q`
+of heights $`s` and $`t`, where $`\|p - q\|` is the Euclidean distance of $`E \times \mathbb{R}`.
+This is the analogue of {name}`UpperHalfPlane.cosh_dist`. -/
 theorem cosh_dist (p q : UpperHalfSpace E) :
     cosh (dist p q) = 1 + dist (p : WithLp 2 (E × ℝ)) q ^ 2 / (2 * height p * height q) := by
   have hp := height_pos p
@@ -301,8 +318,10 @@ theorem cosh_dist (p q : UpperHalfSpace E) :
   field_simp
   ring
 
-/-- A point `x` of the upper half-space is at equal hyperbolic distance from `p` and `q` exactly
-when `height q * ‖x - p‖² = height p * ‖x - q‖²` for the Euclidean distance of `E × ℝ`. -/
+/-- A point {lean}`x` of the upper half-space is at equal hyperbolic distance from {lean}`p` and
+{lean}`q` exactly when
+$`\operatorname{height}(q) \cdot \|x - p\|^2 = \operatorname{height}(p) \cdot \|x - q\|^2` for the
+Euclidean distance of $`E \times \mathbb{R}`. -/
 theorem dist_eq_dist_iff_height_mul_dist_sq_eq {p q : UpperHalfSpace E} (x : UpperHalfSpace E) :
     dist x p = dist x q ↔
       height q * dist (x : WithLp 2 (E × ℝ)) p ^ 2 =
@@ -317,7 +336,7 @@ theorem dist_eq_dist_iff_height_mul_dist_sq_eq {p q : UpperHalfSpace E} (x : Upp
   · linear_combination 2 * height x * h
 
 /-- On a vertical line the hyperbolic distance is the distance of the logarithms of the heights:
-`dist (x, s) (x, t) = |log t - log s|`. -/
+$`\operatorname{dist}((x, s), (x, t)) = |\log t - \log s|`. -/
 theorem dist_of_fst_eq {p q : UpperHalfSpace E}
     (h : (p : WithLp 2 (E × ℝ)).fst = (q : WithLp 2 (E × ℝ)).fst) :
     dist p q = dist (log (height p)) (log (height q)) := by

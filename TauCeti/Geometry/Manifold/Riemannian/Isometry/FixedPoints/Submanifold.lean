@@ -11,76 +11,82 @@ public import TauCeti.Geometry.Manifold.LinearSlice
 
 import TauCeti.Geometry.Manifold.Riemannian.Isometry.FixedPoints.Components
 import TauCeti.Topology.Algebra.ConstMulAction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The fixed set of a group of isometries is an embedded submanifold
 
-Let a group `K` act on a Riemannian manifold `M` by smooth isometries. No topology or Lie group
-structure on `K` is required. Near each point `p` of the common fixed set `M^K`, the Riemannian
-logarithm at `p` is a smooth chart flattening `M^K` onto the subspace
+Let a group $`K` act on a Riemannian manifold $`M` by smooth isometries. No topology or Lie group
+structure on $`K` is required. Near each point $`p` of the common fixed set $`M^K`, the Riemannian
+logarithm at $`p` is a smooth chart flattening $`M^K` onto the subspace
 
-`V_p = {v ∈ T_p M | d(k •)_p v = v for every k ∈ K}`
+$`V_p = \{v \in T_p M \mid d(k \cdot)_p v = v \text{ for every } k \in K\}`
 
-(`TauCeti.fixedTangentSubspace I K p`, defined for any group action), by
-`TauCeti.exists_isSliceChart_fixedPoints`. This file
-turns these slice charts into embedded submanifold structures.
+({name}`TauCeti.fixedTangentSubspace` applied to $`I`, $`K` and $`p`, defined for any group action),
+by {name}`TauCeti.exists_isSliceChart_fixedPoints`. This file turns these slice charts into embedded
+submanifold structures.
 
-* **Local constancy of the dimension.** If `w ∈ V_p` lies in a normal ball at a fixed point `p`,
-  then `q = exp_p w` is fixed, and differentiating the naturality of the exponential map,
-  `k • exp_p v = exp_p (d(k •)_p v)`, at `w` shows that the invertible differential
-  `D = d(exp_p)_w` conjugates `d(k •)_p` into `d(k •)_q`
-  (`TauCeti.mfderiv_smul_mfderiv_riemannianExp`). Hence `D` carries `V_p` onto `V_q`
-  (`TauCeti.comap_mfderiv_riemannianExp_fixedTangentSubspace`), and the two
-  spaces have the same dimension
-  (`TauCeti.Manifold.IsNormalDomain.finrank_fixedTangentSubspace_riemannianExp`). So
-  `z ↦ dim V_z` is locally constant on `M^K`
-  (`TauCeti.isLocallyConstant_finrank_fixedTangentSubspace`), and every connected subset
-  of `M^K` lies in one of the sets
-  `M^K_d = {p ∈ M^K | dim V_p = d}` (`TauCeti.fixedPointsOfFinrank I K M d`)
-  (`TauCeti.subset_fixedPointsOfFinrank_of_isPreconnected`). Different components may have
-  different dimensions. Since the fixed set is closed, each `M^K_d` is closed in `M`
-  (`TauCeti.isClosed_fixedPointsOfFinrank`).
-* **Submanifold structure.** For a subspace `L` of the model of dimension `d`, every subset of
-  `M^K_d` open in `M^K` is a smooth manifold modelled on `L` whose inclusion into `M` is a smooth
-  embedding, and the tangent image of the inclusion at each point `p` is exactly `V_p`
-  (`TauCeti.exists_isSmoothEmbedding_of_subset_fixedPointsOfFinrank`). Near each of its points
-  such a subset is the fixed set, which the Riemannian logarithm flattens. This applies to `M^K_d`
-  itself (`TauCeti.exists_isSmoothEmbedding_fixedPointsOfFinrank`) and to each connected component
-  of `M^K`, which is open in `M^K` since `M^K` is locally connected
-  (`TauCeti.exists_isSmoothEmbedding_connectedComponentIn_fixedPoints`). The inclusion `⊆` of the
-  tangent image in `V_p` holds because every `k •` is the identity on `M^K`, so its differential
-  fixes the tangent image of the inclusion; equality follows by counting dimensions, the
-  differential of an embedding being injective.
+* *Local constancy of the dimension.* If $`w \in V_p` lies in a normal ball at a fixed point $`p`,
+  then $`q = \exp_p w` is fixed, and differentiating the naturality of the exponential map,
+  $`k \cdot \exp_p v = \exp_p (d(k \cdot)_p v)`, at $`w` shows that the invertible differential
+  $`D = d(\exp_p)_w` conjugates $`d(k \cdot)_p` into $`d(k \cdot)_q`
+  ({name}`TauCeti.mfderiv_smul_mfderiv_riemannianExp`). Hence $`D` carries $`V_p` onto $`V_q`
+  ({forward}`TauCeti.comap_mfderiv_riemannianExp_fixedTangentSubspace`), and the two spaces have the
+  same dimension
+  ({forward}`TauCeti.Manifold.IsNormalDomain.finrank_fixedTangentSubspace_riemannianExp`). So
+  $`z \mapsto \dim V_z` is locally constant on $`M^K`
+  ({forward}`TauCeti.isLocallyConstant_finrank_fixedTangentSubspace`), and every connected subset of
+  $`M^K` lies in one of the sets $`M^K_d = \{p \in M^K \mid \dim V_p = d\}`
+  ({forward}`TauCeti.fixedPointsOfFinrank` applied to $`I`, $`K`, $`M` and $`d`)
+  ({forward}`TauCeti.subset_fixedPointsOfFinrank_of_isPreconnected`). Different components may have
+  different dimensions. Since the fixed set is closed, each $`M^K_d` is closed in $`M`
+  ({forward}`TauCeti.isClosed_fixedPointsOfFinrank`).
+* *Submanifold structure.* For a subspace $`L` of the model of dimension $`d`, every subset of
+  $`M^K_d` open in $`M^K` is a smooth manifold modelled on $`L` whose inclusion into $`M` is a
+  smooth embedding, and the tangent image of the inclusion at each point $`p` is exactly $`V_p`
+  ({forward}`TauCeti.exists_isSmoothEmbedding_of_subset_fixedPointsOfFinrank`). Near each of its
+  points such a subset is the fixed set, which the Riemannian logarithm flattens. This applies to
+  $`M^K_d` itself ({forward}`TauCeti.exists_isSmoothEmbedding_fixedPointsOfFinrank`) and to each
+  connected component of $`M^K`, which is open in $`M^K` since $`M^K` is locally connected
+  ({forward}`TauCeti.exists_isSmoothEmbedding_connectedComponentIn_fixedPoints`). The inclusion
+  $`\subseteq` of the tangent image in $`V_p` holds because every $`k \cdot` is the identity on
+  $`M^K`, so its differential fixes the tangent image of the inclusion; equality follows by counting
+  dimensions, the differential of an embedding being injective.
 
-Neither completeness of the metric nor compactness of `M` or `K` is used. The ambient manifold is
+Neither completeness of the metric nor compactness of $`M` or $`K` is used. The ambient manifold is
 boundaryless and modelled on a finite-dimensional real normed space, the setting of the normal
 balls of the exponential map and of the embedded submanifold structures induced by slice charts
-(`TauCeti.exists_isSmoothEmbedding_of_finrankSubspaceCharts`).
+({name}`TauCeti.exists_isSmoothEmbedding_of_finrankSubspaceCharts`).
 
 ## Main results
 
-* `TauCeti.comap_mfderiv_riemannianExp_fixedTangentSubspace`: the differential of `exp_p` at a
-  fixed vector `w`, where it is injective, carries exactly the vectors of `V_p` into `V_{exp_p w}`.
-* `TauCeti.Manifold.IsNormalDomain.finrank_fixedTangentSubspace_riemannianExp`: `V_{exp_p w}` and
-  `V_p` have the same dimension for a fixed vector `w` of a normal domain at a fixed point `p`.
-* `TauCeti.isLocallyConstant_finrank_fixedTangentSubspace`: the dimension of the fixed tangent
-  subspace is locally constant on the fixed set.
-* `TauCeti.isOpen_preimage_val_fixedPointsOfFinrank`: the sets `M^K_d`, which partition the fixed
-  set, are open in it.
-* `TauCeti.isClosed_fixedPointsOfFinrank`: each `M^K_d` is closed in `M`.
-* `TauCeti.subset_fixedPointsOfFinrank_of_isPreconnected`: a connected subset of the fixed set has a
-  single dimension.
-* `TauCeti.exists_isSmoothEmbedding_of_subset_fixedPointsOfFinrank`: each subset of `M^K_d` open in
-  `M^K` is a smooth embedded submanifold with tangent spaces the fixed tangent subspaces.
-* `TauCeti.exists_isSmoothEmbedding_fixedPointsOfFinrank`,
-  `TauCeti.exists_isSmoothEmbedding_connectedComponentIn_fixedPoints`: so is each `M^K_d`, and so
-  is each connected component of `M^K`.
+* {forward}`TauCeti.comap_mfderiv_riemannianExp_fixedTangentSubspace`: the differential of $`\exp_p`
+  at a fixed vector $`w`, where it is injective, carries exactly the vectors of $`V_p` into
+  $`V_{\exp_p w}`.
+* {forward}`TauCeti.Manifold.IsNormalDomain.finrank_fixedTangentSubspace_riemannianExp`:
+  $`V_{\exp_p w}` and $`V_p` have the same dimension for a fixed vector $`w` of a normal domain at a
+  fixed point $`p`.
+* {forward}`TauCeti.isLocallyConstant_finrank_fixedTangentSubspace`: the dimension of the fixed
+  tangent subspace is locally constant on the fixed set.
+* {forward}`TauCeti.isOpen_preimage_val_fixedPointsOfFinrank`: the sets $`M^K_d`, which partition
+  the fixed set, are open in it.
+* {forward}`TauCeti.isClosed_fixedPointsOfFinrank`: each $`M^K_d` is closed in $`M`.
+* {forward}`TauCeti.subset_fixedPointsOfFinrank_of_isPreconnected`: a connected subset of the fixed
+  set has a single dimension.
+* {forward}`TauCeti.exists_isSmoothEmbedding_of_subset_fixedPointsOfFinrank`: each subset of
+  $`M^K_d` open in $`M^K` is a smooth embedded submanifold with tangent spaces the fixed tangent
+  subspaces.
+* {forward}`TauCeti.exists_isSmoothEmbedding_fixedPointsOfFinrank`,
+  {forward}`TauCeti.exists_isSmoothEmbedding_connectedComponentIn_fixedPoints`: so is each $`M^K_d`,
+  and so is each connected component of $`M^K`.
 
 ## References
 
-* A. Cannas da Silva, *Lectures on Symplectic Geometry*, Lecture Notes in Mathematics 1764,
+* A. Cannas da Silva, _Lectures on Symplectic Geometry_, Lecture Notes in Mathematics 1764,
   Springer, 2001, Homework 21, exercise 2.
-* S. Kobayashi, *Fixed points of isometries*, Nagoya Mathematical Journal 13 (1958), 63–68.
+* S. Kobayashi, _Fixed points of isometries_, Nagoya Mathematical Journal 13 (1958), 63–68.
 -/
 
 public section
@@ -105,10 +111,11 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 
 include hK
 
-/-- **The exponential differential detects fixed tangent vectors.** Let a group act by isometries
-fixing `p`, and let `w` be a tangent vector at `p` fixed by every differential `d(k •)_p`, such that
-the differential `D` of `exp_p` at `w` is injective. Then a tangent vector `v` at `p` is fixed by
-every `d(k •)_p` exactly when `D v` is fixed by every differential at `exp_p w`. -/
+/-- *The exponential differential detects fixed tangent vectors.* Let a group act by isometries
+fixing {lean}`p`, and let {lean}`w` be a tangent vector at {lean}`p` fixed by every differential
+$`d(k \cdot)_p`, such that the differential $`D` of $`\exp_p` at {lean}`w` is injective. Then a
+tangent vector $`v` at {lean}`p` is fixed by every $`d(k \cdot)_p` exactly when $`D v` is fixed by
+every differential at $`\exp_p w`. -/
 theorem comap_mfderiv_riemannianExp_fixedTangentSubspace {p : M} (hp : p ∈ fixedPoints K M)
     {w : TangentSpace I p} (hw : ∀ k : K, mfderiv I I (k • ·) p w = w)
     (hinj : Function.Injective (mfderiv 𝓘(ℝ, TangentSpace I p) I (riemannianExp I M p) w)) :
@@ -128,10 +135,10 @@ theorem comap_mfderiv_riemannianExp_fixedTangentSubspace {p : M} (hp : p ∈ fix
   rw [mfderiv_smul_mfderiv_riemannianExp (hK k) (hp k) (hw k)]
   exact hinj.eq_iff
 
-/-- **The fixed tangent subspaces along the exponential image of a fixed vector.** For a group
-acting by isometries fixing `p`, and a vector `w` of a normal domain at `p` fixed by every
-differential `d(k •)_p`, the fixed tangent subspace at `exp_p w` has the same dimension as that
-at `p`. -/
+/-- *The fixed tangent subspaces along the exponential image of a fixed vector.* For a group acting
+by isometries fixing {lean}`p`, and a vector {lean}`w` of a normal domain at {lean}`p` fixed by
+every differential $`d(k \cdot)_p`, the fixed tangent subspace at $`\exp_p w` has the same dimension
+as that at {lean}`p`. -/
 theorem Manifold.IsNormalDomain.finrank_fixedTangentSubspace_riemannianExp {p : M}
     {U : Set (TangentSpace I p)} {w : TangentSpace I p} (hU : IsNormalDomain I M p U)
     (hp : p ∈ fixedPoints K M) (hwU : w ∈ U) (hw : ∀ k : K, mfderiv I I (k • ·) p w = w) :
@@ -146,7 +153,7 @@ theorem Manifold.IsNormalDomain.finrank_fixedTangentSubspace_riemannianExp {p : 
     (congrArg (fun V : Submodule ℝ (TangentSpace I p) ↦ Module.finrank ℝ V)
       (Submodule.comap_equiv_eq_map_symm D.toLinearEquiv _).symm)
 
-/-- **The dimension of the fixed tangent subspace is locally constant on the fixed set.** -/
+/-- *The dimension of the fixed tangent subspace is locally constant on the fixed set.* -/
 theorem isLocallyConstant_finrank_fixedTangentSubspace :
     IsLocallyConstant fun z : MulAction.fixedPoints K M ↦
       Module.finrank ℝ (fixedTangentSubspace I K (z : M)) := by
@@ -167,9 +174,9 @@ theorem isOpen_preimage_val_fixedPointsOfFinrank (d : ℕ) :
   ext z
   exact mem_fixedPointsOfFinrank.trans (and_iff_right z.property)
 
-/-- **Each part of the fixed set of a given dimension is closed.** The fixed set is closed, and the
-part of it on which the fixed tangent subspace has dimension `d` is a fiber of a locally constant
-function on it. -/
+/-- *Each part of the fixed set of a given dimension is closed.* The fixed set is closed, and the
+part of it on which the fixed tangent subspace has dimension {lean}`d` is a fiber of a locally
+constant function on it. -/
 theorem isClosed_fixedPointsOfFinrank (d : ℕ) :
     IsClosed (fixedPointsOfFinrank I K M d) := by
   have : ContinuousConstSMul K M :=
@@ -183,10 +190,10 @@ theorem isClosed_fixedPointsOfFinrank (d : ℕ) :
   rintro ⟨y, hy, rfl⟩
   exact mem_fixedPointsOfFinrank.2 ⟨y.property, hy⟩
 
-/-- **A connected part of the fixed set has a single dimension.** A preconnected subset of the
-fixed set containing a point `p` lies in the part of the fixed set where the fixed tangent
-subspace has the dimension it has at `p`; in particular so does the connected component of `p`
-in the fixed set. -/
+/-- *A connected part of the fixed set has a single dimension.* A preconnected subset of the fixed
+set containing a point {lean}`p` lies in the part of the fixed set where the fixed tangent subspace
+has the dimension it has at {lean}`p`; in particular so does the connected component of {lean}`p` in
+the fixed set. -/
 theorem subset_fixedPointsOfFinrank_of_isPreconnected {C : Set M} (hC : IsPreconnected C)
     (hCK : C ⊆ MulAction.fixedPoints K M) {p : M} (hp : p ∈ C) :
     C ⊆ fixedPointsOfFinrank I K M
@@ -199,8 +206,9 @@ theorem subset_fixedPointsOfFinrank_of_isPreconnected {C : Set M} (hC : IsPrecon
     (isLocallyConstant_finrank_fixedTangentSubspace hK).apply_eq_of_isPreconnected
       hC' (x := ⟨z, hCK hz⟩) (y := ⟨p, hCK hp⟩) hz hp⟩
 
-/-- A smooth chart near a fixed point `y`, with values in the model vector space, flattening the
-fixed set onto the fixed tangent subspace at `y`: the Riemannian logarithm on a normal ball. -/
+/-- A smooth chart near a fixed point {lean}`y`, with values in the model vector space, flattening
+the fixed set onto the fixed tangent subspace at {lean}`y`: the Riemannian logarithm on a normal
+ball. -/
 private theorem exists_sliceChart_fixedPoints {y : M} (hy : y ∈ fixedPoints K M) :
     ∃ q : OpenPartialHomeomorph M E, y ∈ q.source ∧
       (∀ z ∈ q.source, ContMDiffAt I 𝓘(ℝ, E) ∞ q z) ∧
@@ -216,11 +224,11 @@ private theorem exists_sliceChart_fixedPoints {y : M} (hy : y ∈ fixedPoints K 
   · exact ((φ.symm.contMDiffOn (B.symm z) hz).contMDiffAt
       (φ.symm.open_source.mem_nhds hz)).comp z B.symm.contDiff.contMDiff.contMDiffAt
 
-/-- **Open parts of the fixed set of a single dimension are embedded submanifolds.** Let `s` be a
-subset of the fixed set, open in it, at whose points the fixed tangent subspace has dimension
-`d`. For a subspace `L` of the model of dimension `d`, `s` is a smooth manifold modelled on `L`,
-whose inclusion into `M` is a smooth embedding with tangent image the fixed tangent subspace at
-every point. -/
+/-- *Open parts of the fixed set of a single dimension are embedded submanifolds.* Let {lean}`s` be
+a subset of the fixed set, open in it, at whose points the fixed tangent subspace has dimension
+{lean}`d`. For a subspace {lean}`L` of the model of dimension {lean}`d`, {lean}`s` is a smooth
+manifold modelled on {lean}`L`, whose inclusion into {lean}`M` is a smooth embedding with tangent
+image the fixed tangent subspace at every point. -/
 theorem exists_isSmoothEmbedding_of_subset_fixedPointsOfFinrank {s : Set M} {d : ℕ}
     {L : Submodule ℝ E} (hL : Module.finrank ℝ L = d) (hsd : s ⊆ fixedPointsOfFinrank I K M d)
     (hs : IsOpen ((↑) ⁻¹' s : Set (MulAction.fixedPoints K M))) :
@@ -260,10 +268,10 @@ theorem exists_isSmoothEmbedding_of_subset_fixedPointsOfFinrank {s : Set M} {d :
     (mem_fixedPointsOfFinrank.1 (hsd y.property)).2]
   exact hL
 
-/-- **The fixed set of a group of isometries is an embedded submanifold.** For a subspace `L` of
-the model of dimension `d`, the points of the fixed set at which the fixed tangent subspace has
-dimension `d` form a smooth manifold modelled on `L`, whose inclusion into `M` is a smooth
-embedding with tangent image the fixed tangent subspace at every point. -/
+/-- *The fixed set of a group of isometries is an embedded submanifold.* For a subspace {lean}`L` of
+the model of dimension {lean}`d`, the points of the fixed set at which the fixed tangent subspace
+has dimension {lean}`d` form a smooth manifold modelled on {lean}`L`, whose inclusion into {lean}`M`
+is a smooth embedding with tangent image the fixed tangent subspace at every point. -/
 theorem exists_isSmoothEmbedding_fixedPointsOfFinrank {d : ℕ} {L : Submodule ℝ E}
     (hL : Module.finrank ℝ L = d) :
     ∃ C : ChartedSpace L (fixedPointsOfFinrank I K M d), letI := C
@@ -275,11 +283,11 @@ theorem exists_isSmoothEmbedding_fixedPointsOfFinrank {d : ℕ} {L : Submodule �
   exists_isSmoothEmbedding_of_subset_fixedPointsOfFinrank hK hL subset_rfl
     (isOpen_preimage_val_fixedPointsOfFinrank hK d)
 
-/-- **The connected components of the fixed set of a group of isometries are embedded
-submanifolds.** For a fixed point `p` and a subspace `L` of the model of the dimension of the fixed
-tangent subspace at `p`, the connected component of `p` in the fixed set is a smooth manifold
-modelled on `L`, whose inclusion into `M` is a smooth embedding with tangent image the fixed
-tangent subspace at every point. -/
+/-- *The connected components of the fixed set of a group of isometries are embedded submanifolds.*
+For a fixed point {lean}`p` and a subspace {lean}`L` of the model of the dimension of the fixed
+tangent subspace at {lean}`p`, the connected component of {lean}`p` in the fixed set is a smooth
+manifold modelled on {lean}`L`, whose inclusion into {lean}`M` is a smooth embedding with tangent
+image the fixed tangent subspace at every point. -/
 theorem exists_isSmoothEmbedding_connectedComponentIn_fixedPoints {p : M}
     (hp : p ∈ fixedPoints K M) {L : Submodule ℝ E}
     (hL : Module.finrank ℝ L = Module.finrank ℝ (fixedTangentSubspace I K p)) :

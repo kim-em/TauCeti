@@ -9,6 +9,8 @@ public import Mathlib.Geometry.Manifold.Riemannian.Basic
 public import TauCeti.Geometry.Manifold.Riemannian.Gradient.Basic
 import TauCeti.Geometry.Manifold.Riemannian.Geodesic.Gauss.Distance
 
+set_option doc.verso true
+
 /-!
 # Gradient lower bound from distance increments
 
@@ -18,7 +20,7 @@ The proof uses exact radial distances in normal coordinates.
 
 ## References
 
-* J. Morgan and G. Tian, *Ricci Flow and the Poincaré Conjecture*, Proposition 2.3.
+* J. Morgan and G. Tian, _Ricci Flow and the Poincaré Conjecture_, Proposition 2.3.
 * [LeanEval submissions](https://github.com/frenzymath/lean-eval-submissions)
 * [Poincaré conjecture formalization](https://github.com/frenzymath/PoincareConjecture)
 -/
@@ -38,7 +40,7 @@ variable {E H M : Type*}
   [IsContMDiffRiemannianBundle I ∞ E (fun x : M ↦ TangentSpace I x)]
   [IsRiemannianManifold I M]
 
-/-- If a real function attains an increment of `r` at distance `r` from `x` for arbitrarily
+/-- If a real function attains an increment of $`r` at distance $`r` from {lean}`x` for arbitrarily
 small positive radii, its gradient at a differentiable point has norm at least one. -/
 theorem one_le_norm_mgradient_of_frequently_exists_dist_eq {f : M → ℝ} {x : M}
     (hf : MDifferentiableAt I 𝓘(ℝ) f x)

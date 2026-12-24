@@ -12,48 +12,57 @@ public import TauCeti.Geometry.Manifold.Riemannian.Isometry.Local
 public import TauCeti.Geometry.Manifold.Riemannian.Pullback.Basic
 public import TauCeti.Geometry.Manifold.Riemannian.Restriction.Basic
 public import TauCeti.Geometry.Manifold.SMulGroupoid
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Riemannian metric of an `(Isom X, X)`-manifold
+# The Riemannian metric of an $`(\operatorname{Isom} X, X)`-manifold
 
-Let `X` be a Riemannian manifold and `M` an `(Isom X, X)`-manifold: a space with an `X`-valued
-atlas whose transition maps are locally Riemannian isometries of `X`
-(`[ChartedSpace X M] [HasGroupoid M (smulGroupoid (Isom I X) X)]`). For a model geometry `X`,
-this is a geometric structure on `M` modelled on `X`. Such an `M` inherits a Riemannian metric
-from `X`: read the metric of `X` through any chart. The transition maps preserve the metric of
-`X`, so the result does not depend on the chart, and it is the unique metric on `M` for which every
-chart is a local isometry. This is the metric with respect to which completeness of the geometric
+Let $`X` be a Riemannian manifold and $`M` an $`(\operatorname{Isom} X, X)`-manifold: a space with
+an $`X`-valued atlas whose transition maps are locally Riemannian isometries of $`X` (an instance
+of {name}`ChartedSpace` for $`X` and $`M`, and of {name}`HasGroupoid` for $`M` and the groupoid
+{name (full := TauCeti.smulGroupoid)}`smulGroupoid` of the isometry group
+{name (full := TauCeti.Isom)}`Isom` acting on $`X`). For a model geometry $`X`, this
+is a geometric structure on $`M` modelled on $`X`. Such an $`M` inherits a Riemannian metric from
+$`X`: read the metric of $`X` through any chart. The transition maps preserve the metric of $`X`, so
+the result does not depend on the chart, and it is the unique metric on $`M` for which every chart
+is a local isometry. This is the metric with respect to which completeness of the geometric
 structure is measured (Thurston, Proposition 3.4.15).
 
-Throughout, `M` carries the composite charts `ChartedSpace.comp H X M`, obtained by following
-its `X`-valued charts with the charts of `X`; this is the smooth structure of
-`isManifold_of_hasGroupoid_smulGroupoid`, and it is not an instance, so the statements install it
-with `letI`. A `(G, X)`-manifold for a group `G` acting on `X` through Riemannian isometries is an
-`(Isom X, X)`-manifold by `smulGroupoid_le`, so everything here applies to it.
+Throughout, $`M` carries the composite charts {name}`ChartedSpace.comp` applied to $`H`, $`X` and
+$`M`, obtained by following its $`X`-valued charts with the charts of $`X`; this is the smooth
+structure of
+{name (full := TauCeti.isManifold_of_hasGroupoid_smulGroupoid)}`isManifold_of_hasGroupoid_smulGroupoid`,
+and it is not an instance, so the statements install it with {tactic}`letI`. A $`(G, X)`-manifold
+for a group $`G` acting on $`X` through Riemannian isometries is an
+$`(\operatorname{Isom} X, X)`-manifold by {name (full := TauCeti.smulGroupoid_le)}`smulGroupoid_le`,
+so everything here applies to it.
 
 ## Main definitions
 
-* `TauCeti.chartRiemannianMetric`: the metric of `X` read on `M` through the preferred charts.
-* `TauCeti.contMDiffChartRiemannianMetric`: the same metric, bundled with its smoothness: it is
-  `C^n` whenever the metric of `X` is.
+* {forward}`TauCeti.chartRiemannianMetric`: the metric of $`X` read on $`M` through the preferred
+  charts.
+* {forward}`TauCeti.contMDiffChartRiemannianMetric`: the same metric, bundled with its smoothness:
+  it is $`C^n` whenever the metric of $`X` is.
 
 ## Main results
 
-* `TauCeti.chartRiemannianMetric_inner`: at `x`, the metric is the metric of `X` pulled back along
-  the derivative of the preferred chart at `x`.
-* `TauCeti.inner_mfderiv_of_mem_atlas`: every chart of `M` is a local isometry to `X`.
-* `TauCeti.eq_chartRiemannianMetric_iff`: the metric read through the charts is the only Riemannian
-  metric on `M` for which every chart is a local isometry.
-* `TauCeti.isContMDiffRiemannianBundle_chartRiemannianMetric`: installed as the Riemannian bundle
-  structure of `M`, the metric is `C^n` whenever the metric of `X` is.
-* `TauCeti.isLocalRiemannianIsometry_restrict_of_mem_atlas`: a chart of `M`, restricted to its
-  source, is a local Riemannian isometry to `X`.
+* {forward}`TauCeti.chartRiemannianMetric_inner`: at $`x`, the metric is the metric of $`X` pulled
+  back along the derivative of the preferred chart at $`x`.
+* {forward}`TauCeti.inner_mfderiv_of_mem_atlas`: every chart of $`M` is a local isometry to $`X`.
+* {forward}`TauCeti.eq_chartRiemannianMetric_iff`: the metric read through the charts is the only
+  Riemannian metric on $`M` for which every chart is a local isometry.
+* {forward}`TauCeti.isContMDiffRiemannianBundle_chartRiemannianMetric`: installed as the Riemannian
+  bundle structure of $`M`, the metric is $`C^n` whenever the metric of $`X` is.
+* {forward}`TauCeti.isLocalRiemannianIsometry_restrict_of_mem_atlas`: a chart of $`M`, restricted to
+  its source, is a local Riemannian isometry to $`X`.
 
 ## References
 
-* W. P. Thurston, *Three-Dimensional Geometry and Topology, Vol. 1*, Princeton University Press,
+* W. P. Thurston, _Three-Dimensional Geometry and Topology, Vol. 1_, Princeton University Press,
   1997, Section 3.3 ((G, X)-manifolds) and Section 3.4 (the metric a (G, X)-manifold inherits from
-  a `G`-invariant metric on `X`, Proposition 3.4.15).
+  a $`G`-invariant metric on $`X`, Proposition 3.4.15).
 -/
 
 public section
@@ -74,9 +83,9 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 /-! ### The metric read through the charts -/
 
 variable (I X M) in
-/-- The Riemannian metric of `X` read on `M` through its preferred `X`-valued charts: at `x`, it is
-the inner product of `X` at `chartAt X x x`. The tangent spaces of `M` are those of the composite
-charts `ChartedSpace.comp H X M`. -/
+/-- The Riemannian metric of {lean}`X` read on {lean}`M` through its preferred {lean}`X`-valued
+charts: at $`x`, it is the inner product of {lean}`X` at $`\operatorname{chartAt}(X, x, x)`. The
+tangent spaces of {lean}`M` are those of the composite charts {lean}`ChartedSpace.comp H X M`. -/
 def chartRiemannianMetric :
     letI := ChartedSpace.comp H X M
     RiemannianMetric (fun x : M ↦ TangentSpace I x) :=
@@ -89,8 +98,8 @@ def chartRiemannianMetric :
     isVonNBounded x :=
       RiemannianBundle.g.isVonNBounded (E := fun p : X ↦ TangentSpace I p) (chartAt X x x) }
 
-/-- At `x`, the metric read through the charts is the metric of `X` pulled back along the
-derivative of the preferred chart at `x`. -/
+/-- At {lean}`x`, the metric read through the charts is the metric of {lean}`X` pulled back along
+the derivative of the preferred chart at {lean}`x`. -/
 @[simp]
 theorem chartRiemannianMetric_inner (x : M) :
     letI := ChartedSpace.comp H X M
@@ -105,8 +114,8 @@ theorem chartRiemannianMetric_inner (x : M) :
 
 variable [HasGroupoid M (smulGroupoid (Isom I X) X)]
 
-/-- Every chart of an `(Isom X, X)`-manifold is a local isometry from the metric read through the
-charts to the metric of `X`. -/
+/-- Every chart of an $`(\operatorname{Isom} X, X)`-manifold is a local isometry from the metric
+read through the charts to the metric of {lean}`X`. -/
 theorem inner_mfderiv_of_mem_atlas {e : OpenPartialHomeomorph M X} (he : e ∈ atlas X M) {y : M}
     (hy : y ∈ e.source) :
     letI := ChartedSpace.comp H X M
@@ -122,8 +131,8 @@ theorem inner_mfderiv_of_mem_atlas {e : OpenPartialHomeomorph M X} (he : e ∈ a
   rw [hd, hγ.eq_of_nhds]
   exact γ.inner_mfderiv (chartAt X y y) v w
 
-/-- The metric read through the charts is the only Riemannian metric on an `(Isom X, X)`-manifold
-for which every chart is a local isometry to `X`. -/
+/-- The metric read through the charts is the only Riemannian metric on an
+$`(\operatorname{Isom} X, X)`-manifold for which every chart is a local isometry to {lean}`X`. -/
 theorem eq_chartRiemannianMetric_iff
     (g : letI := ChartedSpace.comp H X M; RiemannianMetric (fun x : M ↦ TangentSpace I x)) :
     letI := ChartedSpace.comp H X M
@@ -146,8 +155,9 @@ variable [IsManifold I 1 X] {n : ℕ∞ω}
   [IsContMDiffRiemannianBundle I n E (fun x : X ↦ TangentSpace I x)]
 
 variable (I X M n) in
-/-- The metric of an `(Isom X, X)`-manifold read through its charts, bundled as a `C^n` Riemannian
-metric for the smooth structure of the composite charts, when the metric of `X` is `C^n`. -/
+/-- The metric of an $`(\operatorname{Isom} X, X)`-manifold read through its charts, bundled as a
+$`C^n` Riemannian metric for the smooth structure of the composite charts, when the metric of
+{lean}`X` is $`C^n`. -/
 def contMDiffChartRiemannianMetric :
     letI := ChartedSpace.comp H X M
     haveI := isManifold_of_hasGroupoid_smulGroupoid I 1 (Isom I X) (X := X) M
@@ -169,8 +179,8 @@ def contMDiffChartRiemannianMetric :
         ContMDiffRiemannianMetric.ofIsContMDiffRiemannianBundle_inner]
       exact (inner_mfderiv_of_mem_atlas (chart_mem_atlas X x₀) hy v w).symm }
 
-/-- The inner product of `contMDiffChartRiemannianMetric` is that of the metric read through the
-charts. -/
+/-- The inner product of {name}`contMDiffChartRiemannianMetric` is that of the metric read through
+the charts. -/
 @[simp]
 theorem contMDiffChartRiemannianMetric_inner :
     letI := ChartedSpace.comp H X M
@@ -178,8 +188,8 @@ theorem contMDiffChartRiemannianMetric_inner :
     (contMDiffChartRiemannianMetric I X M n).inner = (chartRiemannianMetric I X M).inner :=
   (rfl)
 
-/-- Forgetting smoothness of `contMDiffChartRiemannianMetric` gives the metric read through the
-charts. -/
+/-- Forgetting smoothness of {name}`contMDiffChartRiemannianMetric` gives the metric read through
+the charts. -/
 @[simp]
 theorem contMDiffChartRiemannianMetric_toRiemannianMetric :
     letI := ChartedSpace.comp H X M
@@ -187,8 +197,8 @@ theorem contMDiffChartRiemannianMetric_toRiemannianMetric :
     (contMDiffChartRiemannianMetric I X M n).toRiemannianMetric = chartRiemannianMetric I X M :=
   (rfl)
 
-/-- Installed as the Riemannian bundle structure of an `(Isom X, X)`-manifold, the metric read
-through the charts is `C^n` whenever the metric of `X` is. -/
+/-- Installed as the Riemannian bundle structure of an $`(\operatorname{Isom} X, X)`-manifold, the
+metric read through the charts is $`C^n` whenever the metric of {lean}`X` is. -/
 theorem isContMDiffRiemannianBundle_chartRiemannianMetric :
     letI := ChartedSpace.comp H X M
     haveI := isManifold_of_hasGroupoid_smulGroupoid I 1 (Isom I X) (X := X) M
@@ -206,8 +216,8 @@ end Smoothness
 
 section LocalIsometry
 
-/-- The derivative of a chart `e` restricted to its source is the derivative of `e` after that of
-the inclusion of the source. -/
+/-- The derivative of a chart {lean}`e` restricted to its source is the derivative of {lean}`e`
+after that of the inclusion of the source. -/
 private theorem mfderiv_restrict_of_mem_atlas {e : OpenPartialHomeomorph M X}
     (he : e ∈ atlas X M) (y : (⟨e.source, e.open_source⟩ : Opens M)) :
     letI := ChartedSpace.comp H X M
@@ -223,8 +233,9 @@ private theorem mfderiv_restrict_of_mem_atlas {e : OpenPartialHomeomorph M X}
 variable [IsManifold I ∞ X] [IsContMDiffRiemannianBundle I ∞ E (fun x : X ↦ TangentSpace I x)]
 
 variable (I) in
-/-- A chart `e` of an `(Isom X, X)`-manifold, restricted to its source, is a local Riemannian
-isometry from the chart metric restricted to the source to the metric of `X`. -/
+/-- A chart {lean}`e` of an $`(\operatorname{Isom} X, X)`-manifold, restricted to its source, is a
+local Riemannian isometry from the chart metric restricted to the source to the metric of {lean}`X`.
+-/
 theorem isLocalRiemannianIsometry_restrict_of_mem_atlas {e : OpenPartialHomeomorph M X}
     (he : e ∈ atlas X M) :
     letI := ChartedSpace.comp H X M

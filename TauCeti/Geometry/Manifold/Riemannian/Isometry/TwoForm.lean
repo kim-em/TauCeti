@@ -8,6 +8,8 @@ module
 public import TauCeti.Geometry.Manifold.Riemannian.Isometry.ExteriorSquare
 public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvature.TwoForm
 
+set_option doc.verso true
+
 /-!
 # Naturality of the two-form curvature operator
 
@@ -17,8 +19,8 @@ No global injectivity or surjectivity is needed.
 
 ## References
 
-* J. M. Lee, *Introduction to Riemannian Manifolds*, second edition, Chapters 7–8.
-* `TauCeti.IsLocalRiemannianIsometry.map_curvatureEndomorphism`.
+* J. M. Lee, _Introduction to Riemannian Manifolds_, second edition, Chapters 7–8.
+* {name}`TauCeti.IsLocalRiemannianIsometry.map_curvatureEndomorphism`.
 -/
 
 public section

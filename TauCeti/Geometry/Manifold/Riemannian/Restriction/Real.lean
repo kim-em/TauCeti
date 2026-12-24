@@ -7,10 +7,12 @@ module
 
 public import TauCeti.Geometry.Manifold.Riemannian.Restriction.NormedSpace
 
+set_option doc.verso true
+
 /-!
 # Radial calculus on open subsets of the real line
 
-For the restriction of the standard Euclidean metric to any open subset of `ℝ`,
+For the restriction of the standard Euclidean metric to any open subset of $`\mathbb{R}`,
 the Laplace–Beltrami operator is the second derivative and the squared gradient
 norm is the square of the first derivative. Only pointwise regularity is needed.
 These identities supply the radial terms in warped-product curvature formulas.
@@ -43,7 +45,7 @@ theorem restrictOpenTangentSpace_real_inner_self {U : Opens ℝ} {n : ℕ∞ω}
 
 
 /-- The Laplace–Beltrami operator of the restricted Euclidean metric on an open
-subset of `ℝ` is the ordinary second derivative. -/
+subset of $`\mathbb{R}` is the ordinary second derivative. -/
 theorem laplaceBeltrami_restrictOpenTangentSpace_real_eq_deriv_deriv
     (U : Opens ℝ) {f : ℝ → ℝ} {x : U} (hf : ContDiffAt ℝ 2 f (x : ℝ)) :
     let g := (riemannianMetricVectorSpace ℝ).ofLE (m := ∞) le_top
@@ -56,7 +58,7 @@ theorem laplaceBeltrami_restrictOpenTangentSpace_real_eq_deriv_deriv
   simp [iteratedDeriv_succ]
 
 /-- The squared gradient norm for the restricted Euclidean metric on an open
-subset of `ℝ` is the square of the ordinary derivative. -/
+subset of $`\mathbb{R}` is the square of the ordinary derivative. -/
 theorem sq_norm_mgradient_restrictOpenTangentSpace_real_eq_sq_deriv
     (U : Opens ℝ) {f : ℝ → ℝ} {x : U} (hf : DifferentiableAt ℝ f (x : ℝ)) :
     let g := (riemannianMetricVectorSpace ℝ).ofLE (m := ∞) le_top

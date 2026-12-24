@@ -11,26 +11,31 @@ import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.AlongCurve.Met
 import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvature.DifferentiatedSymmetries
 import Mathlib.Tactic.Module
 
+set_option doc.verso true
+
 /-!
 # Quadratic and cubic metric jets in normal coordinates
 
-For a normal coordinate field `X_w` along the radial geodesic `γ(t) = exp_p(t v)`, its second and
-third covariant derivatives at zero are `-R(w,v)v / 3` and `-(∇_v R)(w,v)v / 2`. Consequently the
-second and third radial derivatives of the normal-coordinate metric coefficient at zero are
-`-2 ⟪R(w,v)v,z⟫ / 3` and `-⟪(∇_v R)(w,v)v,z⟫`. These are exact derivatives at the centre; they
-require no completeness, unit vectors, or orthogonality hypotheses.
+For a normal coordinate field $`X_w` along the radial geodesic $`\gamma(t) = \exp_p(t v)`, its
+second and third covariant derivatives at zero are $`-R(w,v)v / 3` and $`-(\nabla_v R)(w,v)v / 2`.
+Consequently the second and third radial derivatives of the normal-coordinate metric coefficient at
+zero are $`-2 \langle R(w,v)v, z \rangle / 3` and $`-\langle (\nabla_v R)(w,v)v, z \rangle`. These
+are exact derivatives at the centre; they require no completeness, unit vectors, or orthogonality
+hypotheses.
 
-The calculation uses the radial Jacobi field `t X_w(γ(t))` and its initial third and fourth
-covariant derivatives `IsJacobiFieldOn.alongCurveWithin_three_of_eq_zero` and
-`IsJacobiFieldOn.alongCurveWithin_four_of_eq_zero`, followed by metric compatibility and the
-algebraic symmetries of `R` and `∇R`. Thus both curvature coefficients are obtained directly from
-the Jacobi equation.
+The calculation uses the radial Jacobi field $`t X_w(\gamma(t))` and its initial third and fourth
+covariant derivatives
+{name (full := TauCeti.Manifold.IsJacobiFieldOn.alongCurveWithin_three_of_eq_zero)}`IsJacobiFieldOn.alongCurveWithin_three_of_eq_zero`
+and
+{name (full := TauCeti.Manifold.IsJacobiFieldOn.alongCurveWithin_four_of_eq_zero)}`IsJacobiFieldOn.alongCurveWithin_four_of_eq_zero`,
+followed by metric compatibility and the algebraic symmetries of $`R` and $`\nabla R`. Thus both
+curvature coefficients are obtained directly from the Jacobi equation.
 
 ## References
 
-* J. M. Lee, *Introduction to Riemannian Manifolds*, second edition, Springer, 2018, Chapters 5,
+* J. M. Lee, _Introduction to Riemannian Manifolds_, second edition, Springer, 2018, Chapters 5,
   7, and 10 (normal coordinates, curvature symmetries, and Jacobi fields).
-* L. Brewin, *Riemann normal coordinate expansions using Cadabra*, Classical and Quantum Gravity
+* L. Brewin, _Riemann normal coordinate expansions using Cadabra_, Classical and Quantum Gravity
   26 (2009), 175017, §5 and §11 (third-order metric jet in Riemann normal coordinates).
 -/
 
@@ -100,7 +105,7 @@ private theorem differentiableWithinAt_sectionCoord_radial (v : TangentSpace I p
     (FiberBundle.mem_baseSet_trivializationAt E (TangentSpace I) _)
 
 omit [I.Boundaryless] [T2Space M] in
-/-- Radial covariant product rule for `r ↦ r • Y r`. -/
+/-- Radial covariant product rule for $`r \mapsto r \cdot Y r`. -/
 private theorem alongCurveWithin_id_smul (h : IsNormalDomain I M p U)
     (v : TangentSpace I p)
     (Y : ∀ t : ℝ, TangentSpace I (riemannianExp I M p (t • v)))
@@ -117,8 +122,8 @@ private theorem alongCurveWithin_id_smul (h : IsNormalDomain I M p U)
       differentiableWithinAt_id (differentiableWithinAt_sectionCoord_radial v Y hY ht)
 
 omit [I.Boundaryless] [T2Space M] in
-/-- Differentiating `c • Y r + r • D Y r` along a radial geodesic gives
-`(c + 1) • D Y t + t • D (D Y) t`. -/
+/-- Differentiating $`c \cdot Y r + r \cdot D Y r` along a radial geodesic gives
+$`(c + 1) \cdot D Y(t) + t \cdot D(D Y)(t)`. -/
 private theorem alongCurveWithin_const_smul_add_id_smul (h : IsNormalDomain I M p U)
     (v : TangentSpace I p) (c : ℝ)
     (Y : ∀ t : ℝ, TangentSpace I (riemannianExp I M p (t • v)))
@@ -190,7 +195,7 @@ private theorem alongCurveWithin_three_radialField_apply (h : IsNormalDomain I M
   simpa only [show (2 + 1 : ℝ) = 3 by norm_num] using
     h.alongCurveWithin_const_smul_add_id_smul v 2 (D X) hDX ht
 
-/-- The radial Jacobi field is `t` times its normal coordinate field; differentiating
+/-- The radial Jacobi field is $`t` times its normal coordinate field; differentiating
 this product three times at zero gives three times the second derivative of the latter. -/
 private theorem alongCurveWithin_three_radialField (h : IsNormalDomain I M p U)
     (v w : TangentSpace I p) :
@@ -203,8 +208,8 @@ private theorem alongCurveWithin_three_radialField (h : IsNormalDomain I M p U)
   simpa only [zero_smul, add_zero] using
     h.alongCurveWithin_three_radialField_apply v w (t := 0) (by simpa using h.zero_mem)
 
-/-- Differentiating `t • X_w(γ t)` four times at zero gives four times the third covariant
-derivative of `X_w` at zero. -/
+/-- Differentiating $`t \cdot X_w(\gamma t)` four times at zero gives four times the third covariant
+derivative of $`X_w` at zero. -/
 private theorem alongCurveWithin_four_radialField (h : IsNormalDomain I M p U)
     (v w : TangentSpace I p) :
     let γ := fun t : ℝ ↦ riemannianExp I M p (t • v)
@@ -227,7 +232,8 @@ private theorem alongCurveWithin_four_radialField (h : IsNormalDomain I M p U)
   simpa only [show (3 + 1 : ℝ) = 4 by norm_num, zero_smul, add_zero] using
     h.alongCurveWithin_const_smul_add_id_smul v 3 (D (D X)) hDDX h0
 
-/-- Along a radial geodesic, `t • X_w(γ t)` is the Jacobi field `d(exp_p)_{t v}(t w)`. -/
+/-- Along a radial geodesic, $`t \cdot X_w(\gamma t)` is the Jacobi field $`d(\exp_p)_{t v}(t w)`.
+-/
 private theorem isJacobiFieldOn_smul_radialField (h : IsNormalDomain I M p U)
     (v w : TangentSpace I p) :
     IsJacobiFieldOn I (fun t : ℝ ↦ riemannianExp I M p (t • v))
@@ -240,7 +246,7 @@ private theorem isJacobiFieldOn_smul_radialField (h : IsNormalDomain I M p U)
     (congrArg (t • ·) (h.normalCoordinateField_riemannianExp ht w)).trans
       ((mfderiv 𝓘(ℝ, TangentSpace I p) I (riemannianExp I M p) (t • v)).map_smul t w).symm
 
-/-- The initial covariant derivative of `t • X_w(γ t)` at zero is `X_w(γ 0)`. -/
+/-- The initial covariant derivative of $`t \cdot X_w(\gamma t)` at zero is $`X_w(\gamma 0)`. -/
 private theorem alongCurveWithin_smul_radialField_zero (h : IsNormalDomain I M p U)
     (v w : TangentSpace I p) :
     alongCurveWithin (leviCivitaConnection I M) (fun t : ℝ ↦ riemannianExp I M p (t • v))
@@ -251,21 +257,21 @@ private theorem alongCurveWithin_smul_radialField_zero (h : IsNormalDomain I M p
     h.alongCurveWithin_id_smul v _ (h.contMDiffOn_radialField v w) (t := 0)
       (by simpa using h.zero_mem)
 
-/-- A radial geodesic starts at `p` at parameter `0`. -/
+/-- A radial geodesic starts at {lean}`p` at parameter $`0`. -/
 private theorem riemannianExp_zero_smul (p : M) (v : TangentSpace I p) :
     riemannianExp I M p ((0 : ℝ) • v) = p :=
   (congrArg (riemannianExp I M p) (zero_smul ℝ v)).trans (riemannianExp_zero p)
 
-/-- At `t = 0`, a radial normal coordinate field evaluates to its defining vector `u` in the
-common model fibre `E`. -/
+/-- At $`t = 0`, a radial normal coordinate field evaluates to its defining vector {lean}`u` in the
+common model fibre {lean}`E`. -/
 private theorem normalCoordinateField_zero_smul (h : IsNormalDomain I M p U)
     (v u : TangentSpace I p) :
     (normalCoordinateField I M p U u (riemannianExp I M p ((0 : ℝ) • v)) : E) = u :=
   (congrArg (fun q ↦ (normalCoordinateField I M p U u q : E))
     (riemannianExp_zero_smul p v)).trans (h.normalCoordinateField_self u)
 
-/-- At `t = 0`, the velocity of `t ↦ exp_p (t • v)` within the radial normal domain is `v` in the
-common model fibre `E`. -/
+/-- At $`t = 0`, the velocity of $`t \mapsto \exp_p (t \cdot v)` within the radial normal domain is
+{lean}`v` in the common model fibre {lean}`E`. -/
 private theorem curveVelocityWithin_riemannianExp_smul_zero (h : IsNormalDomain I M p U)
     (v : TangentSpace I p) :
     (curveVelocityWithin I (fun t : ℝ ↦ riemannianExp I M p (t • v))
@@ -275,8 +281,8 @@ private theorem curveVelocityWithin_riemannianExp_smul_zero (h : IsNormalDomain 
   rw [curveVelocityWithin_of_mem_nhds (hs.mem_nhds h0)]
   exact curveVelocity_riemannianExp_smul_zero p v
 
-/-- Transports the Riemannian inner product of two vectors at `exp_p (0 • v)` to `T_pM` once they
-are identified with vectors `a', b' ∈ T_pM` in the shared model carrier `E`. -/
+/-- Transports the Riemannian inner product of two vectors at $`\exp_p (0 \cdot v)` to $`T_pM` once
+they are identified with vectors $`a', b' \in T_pM` in the shared model carrier {lean}`E`. -/
 private theorem inner_riemannianExp_zero_smul_eq {p : M} {v : TangentSpace I p}
     {a b : TangentSpace I (riemannianExp I M p ((0 : ℝ) • v))}
     {a' b' : TangentSpace I p} (ha : (a : E) = a') (hb : (b : E) = b') :
@@ -290,7 +296,7 @@ private theorem inner_riemannianExp_zero_smul_eq {p : M} {v : TangentSpace I p}
   exact hbase.trans (by rw [ha, hb])
 
 /-- The second radial covariant derivative of a normal coordinate field at its centre.
-The parameter domain is the inverse image of the normal domain under `t ↦ t v`. -/
+The parameter domain is the inverse image of the normal domain under $`t \mapsto t v`. -/
 theorem alongCurveWithin_two_normalCoordinateField_zero (h : IsNormalDomain I M p U)
     (v w : TangentSpace I p) :
     let γ := fun t : ℝ ↦ riemannianExp I M p (t • v)
@@ -330,8 +336,8 @@ theorem alongCurveWithin_two_normalCoordinateField_zero (h : IsNormalDomain I M 
   exact hleft.symm.trans (hdiv.trans hright)
 
 /-- The third radial covariant derivative of a normal coordinate field at its centre is
-`-(1 / 2) • (∇_v R)(w, v)v`. The parameter domain is the inverse image of the normal domain
-under `t ↦ t • v`. -/
+$`-(1 / 2) \cdot (\nabla_v R)(w, v)v`. The parameter domain is the inverse image of the normal
+domain under $`t \mapsto t \cdot v`. -/
 theorem alongCurveWithin_three_normalCoordinateField_zero (h : IsNormalDomain I M p U)
     (v w : TangentSpace I p) :
     let γ := fun t : ℝ ↦ riemannianExp I M p (t • v)
@@ -476,7 +482,7 @@ private theorem deriv_deriv_inner_radialField (h : IsNormalDomain I M p U)
     h.deriv_deriv_inner_radialField_apply v w z (t := 0) (by simpa using h.zero_mem)
 
 /-- Differentiating a normal-coordinate metric coefficient three times at zero; because
-`D X_w(0) = D X_z(0) = 0`, all mixed terms vanish, leaving only the two third-derivative terms. -/
+$`D X_w(0) = D X_z(0) = 0`, all mixed terms vanish, leaving only the two third-derivative terms. -/
 private theorem deriv_deriv_deriv_inner_radialField (h : IsNormalDomain I M p U)
     (v w z : TangentSpace I p) :
     let γ := fun t : ℝ ↦ riemannianExp I M p (t • v)
@@ -513,7 +519,7 @@ private theorem deriv_deriv_deriv_inner_radialField (h : IsNormalDomain I M p U)
     add_zero, zero_add]
 
 /-- The second radial derivative of a metric coefficient in normal coordinates.
-This pins the quadratic coefficient to `-⟪R(w,v)v,z⟫ / 3`, with the curvature sign
+This pins the quadratic coefficient to $`-\langle R(w,v)v, z \rangle / 3`, with the curvature sign
 for which the round unit sphere has positive sectional curvature. -/
 theorem deriv_deriv_inner_normalCoordinateField_zero (h : IsNormalDomain I M p U)
     (v w z : TangentSpace I p) :
@@ -538,7 +544,8 @@ theorem deriv_deriv_inner_normalCoordinateField_zero (h : IsNormalDomain I M p U
   ring
 
 /-- The third radial derivative of a metric coefficient in normal coordinates is
-`-⟪(∇_v R)(w,v)v, z⟫`, pinning the cubic Taylor coefficient at `-(1/6) ⟪(∇_v R)(w,v)v, z⟫`. -/
+$`-\langle (\nabla_v R)(w,v)v, z \rangle`, pinning the cubic Taylor coefficient at
+$`-(1/6) \langle (\nabla_v R)(w,v)v, z \rangle`. -/
 theorem deriv_deriv_deriv_inner_normalCoordinateField_zero (h : IsNormalDomain I M p U)
     (v w z : TangentSpace I p) :
     deriv (deriv (deriv (fun t : ℝ ↦
@@ -565,8 +572,8 @@ theorem deriv_deriv_deriv_inner_normalCoordinateField_zero (h : IsNormalDomain I
   ring
 
 omit [I.Boundaryless] [T2Space M] in
-/-- Near the origin of `T_pM`, the inner product of differentials of `exp_p` agrees with the
-inner product of the corresponding normal coordinate fields along `exp_p`. -/
+/-- Near the origin of $`T_pM`, the inner product of differentials of $`\exp_p` agrees with the
+inner product of the corresponding normal coordinate fields along $`\exp_p`. -/
 theorem eventuallyEq_inner_mfderiv_riemannianExp (h : IsNormalDomain I M p U)
     (w z : TangentSpace I p) :
     (fun v ↦ inner ℝ (mfderiv 𝓘(ℝ, TangentSpace I p) I (riemannianExp I M p) v w)

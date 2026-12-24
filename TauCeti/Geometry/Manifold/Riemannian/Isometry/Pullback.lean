@@ -8,54 +8,58 @@ module
 public import TauCeti.Geometry.Manifold.Riemannian.Isometry.Curvature
 public import TauCeti.Geometry.Manifold.Riemannian.Pullback.Immersion
 public import TauCeti.Geometry.Manifold.Riemannian.Curvature.Norm.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Metrics induced along diffeomorphisms and local isometries, and naturality of curvature
 
-Let `Φ : M → N` be a diffeomorphism and `g` a Riemannian metric on `N`. The metric `Φ^* g` it
-induces on `M` (`TauCeti.immersionMetric`, which for a smooth `g` is the smooth pullback
-`Bundle.ContMDiffRiemannianMetric.pullback` by
-`Bundle.ContMDiffRiemannianMetric.immersionMetric_eq_pullback`) is the metric for which `Φ`
-becomes a Riemannian isometry `(M, Φ^* g) → (N, g)`. Conversely a Riemannian isometry, or a local
-Riemannian isometry, induces the metric its source already has. These statements need no
-regularity of `g`.
+Let $`\Phi : M \to N` be a diffeomorphism and $`g` a Riemannian metric on $`N`. The metric
+$`\Phi^* g` it induces on $`M` ({name}`TauCeti.immersionMetric`, which for a smooth $`g` is the
+smooth pullback {name}`Bundle.ContMDiffRiemannianMetric.pullback` by
+{name}`Bundle.ContMDiffRiemannianMetric.immersionMetric_eq_pullback`) is the metric for which
+$`\Phi` becomes a Riemannian isometry $`(M, \Phi^* g) \to (N, g)`. Conversely a Riemannian isometry,
+or a local Riemannian isometry, induces the metric its source already has. These statements need no
+regularity of $`g`.
 
-Now let `g` be smooth, so that `Φ^* g` is the smooth pullback. Every curvature quantity is
-natural under Riemannian isometries, so the curvature of `Φ^* g` at `x` is the curvature of `g` at
-`Φ x`. In particular the scalar curvature satisfies `Scal(Φ^* g) = Scal(g) ∘ Φ`; this is the
-diffeomorphism-invariance used for positive scalar curvature metrics, and the sectional curvature
-of `Φ^* g` on a plane is that of `g` on its image plane. Since curvature is natural under local
-Riemannian isometries, the same formula holds along any smooth map whose differential
-is invertible at every point, such as a reparametrisation of the `ℝ` factor of `M × ℝ`.
+Now let $`g` be smooth, so that $`\Phi^* g` is the smooth pullback. Every curvature quantity is
+natural under Riemannian isometries, so the curvature of $`\Phi^* g` at $`x` is the curvature of
+$`g` at $`\Phi x`. In particular the scalar curvature satisfies
+$`\operatorname{Scal}(\Phi^* g) = \operatorname{Scal}(g) \circ \Phi`; this is the
+diffeomorphism-invariance used for positive scalar curvature metrics, and the sectional curvature of
+$`\Phi^* g` on a plane is that of $`g` on its image plane. Since curvature is natural under local
+Riemannian isometries, the same formula holds along any smooth map whose differential is invertible
+at every point, such as a reparametrisation of the $`\mathbb{R}` factor of $`M \times \mathbb{R}`.
 
 ## Main definitions and results
 
-* `Diffeomorph.immersionMetricRiemannianIsometry`: a diffeomorphism `Φ` as a Riemannian isometry
-  from the metric `Φ^* g` it induces to `g`. No regularity of `g` is needed.
-* `TauCeti.RiemannianIsometry.immersionMetric_eq`,
-  `TauCeti.IsLocalRiemannianIsometry.immersionMetric_eq`: a Riemannian isometry, or a local
+* {forward}`Diffeomorph.immersionMetricRiemannianIsometry`: a diffeomorphism $`\Phi` as a Riemannian
+  isometry from the metric $`\Phi^* g` it induces to $`g`. No regularity of $`g` is needed.
+* {forward}`TauCeti.RiemannianIsometry.immersionMetric_eq`,
+  {forward}`TauCeti.IsLocalRiemannianIsometry.immersionMetric_eq`: a Riemannian isometry, or a local
   Riemannian isometry, induces the metric its source already has.
-* `Bundle.ContMDiffRiemannianMetric.isLocalRiemannianIsometry_pullback_of_isInvertible`: a
-  smooth map `f` whose differential is invertible at every point is a local Riemannian isometry
-  from `f^* g` to `g`.
-* `Bundle.ContMDiffRiemannianMetric.sectionalCurvature_pullback_of_isInvertible`: the sectional
-  curvature of `f^* g` on the plane spanned by `u, v` at `x` is that of `g` on the plane spanned by
-  `df_x u, df_x v` at `f x`.
-* `Bundle.ContMDiffRiemannianMetric.ricciTensor_pullback_of_isInvertible`: the Ricci tensor of
-  `f^* g` on `u, v` at `x` is that of `g` on `df_x u, df_x v` at `f x`.
-* `ricciTensor_pullback_ofIsContMDiffRiemannianBundle_of_isInvertible`: the same for the
-  installed metric of `N`.
-* `Bundle.ContMDiffRiemannianMetric.scalarCurvature_pullback_of_isInvertible`: the scalar
-  curvature of `f^* g` at `x` is the scalar curvature of `g` at `f x`, for any smooth map `f` whose
-  differential is invertible at every point.
-* `Bundle.ContMDiffRiemannianMetric.riemannCurvatureNorm_pullback_of_isInvertible`: the same
-  preservation law for the full curvature norm.
-* `Bundle.ContMDiffRiemannianMetric.scalarCurvature_pullback`: in particular, along a
-  diffeomorphism `Φ`, `Scal(Φ^* g) = Scal(g) ∘ Φ`.
+* {forward}`Bundle.ContMDiffRiemannianMetric.isLocalRiemannianIsometry_pullback_of_isInvertible`: a
+  smooth map $`f` whose differential is invertible at every point is a local Riemannian isometry
+  from $`f^* g` to $`g`.
+* {forward}`Bundle.ContMDiffRiemannianMetric.sectionalCurvature_pullback_of_isInvertible`: the
+  sectional curvature of $`f^* g` on the plane spanned by $`u, v` at $`x` is that of $`g` on the
+  plane spanned by $`df_x u, df_x v` at $`f(x)`.
+* {forward}`Bundle.ContMDiffRiemannianMetric.ricciTensor_pullback_of_isInvertible`: the Ricci tensor
+  of $`f^* g` on $`u, v` at $`x` is that of $`g` on $`df_x u, df_x v` at $`f(x)`.
+* {forward (full := Bundle.ContMDiffRiemannianMetric.ricciTensor_pullback_ofIsContMDiffRiemannianBundle_of_isInvertible)}`ricciTensor_pullback_ofIsContMDiffRiemannianBundle_of_isInvertible`:
+  the same for the installed metric of $`N`.
+* {forward}`Bundle.ContMDiffRiemannianMetric.scalarCurvature_pullback_of_isInvertible`: the scalar
+  curvature of $`f^* g` at $`x` is the scalar curvature of $`g` at $`f(x)`, for any smooth map $`f`
+  whose differential is invertible at every point.
+* {forward}`Bundle.ContMDiffRiemannianMetric.riemannCurvatureNorm_pullback_of_isInvertible`: the
+  same preservation law for the full curvature norm.
+* {forward}`Bundle.ContMDiffRiemannianMetric.scalarCurvature_pullback`: in particular, along a
+  diffeomorphism $`\Phi`, $`\operatorname{Scal}(\Phi^* g) = \operatorname{Scal}(g) \circ \Phi`.
 
 ## References
 
-* J. M. Lee, *Introduction to Riemannian Manifolds*, 2nd ed., Springer GTM 176 (2018),
+* J. M. Lee, _Introduction to Riemannian Manifolds_, 2nd ed., Springer GTM 176 (2018),
   Chapter 2 (pullback metrics) and Proposition 7.6 (naturality of curvature).
 -/
 
@@ -79,10 +83,11 @@ variable [RiemannianBundle (fun y : N ↦ TangentSpace J y)]
 
 namespace Diffeomorph
 
-/-- A diffeomorphism `Φ : M → N` is a Riemannian isometry from the metric it induces on `M` to the
-metric of `N`. No regularity of the metric of `N` is needed; for a smooth metric `g`, the source
-metric is the smooth pullback `g.pullback Φ` by
-`Bundle.ContMDiffRiemannianMetric.immersionMetric_eq_pullback`. -/
+/-- A diffeomorphism $`\Phi : M \to N` is a Riemannian isometry from the metric it induces on
+{lean}`M` to the metric of {lean}`N`. No regularity of the metric of {lean}`N` is needed; for a
+smooth metric $`g`, the source metric is the smooth pullback
+{name}`Bundle.ContMDiffRiemannianMetric.pullback` of $`g` along {lean}`Φ` by
+{name}`Bundle.ContMDiffRiemannianMetric.immersionMetric_eq_pullback`. -/
 def immersionMetricRiemannianIsometry (Φ : M ≃ₘ^∞⟮I, J⟯ N) :
     letI := TauCeti.immersionMetric Φ fun x ↦ (Φ.isInvertible_mfderiv (by simp) (x := x)).injective
     TauCeti.RiemannianIsometry I J M N :=
@@ -90,14 +95,14 @@ def immersionMetricRiemannianIsometry (Φ : M ≃ₘ^∞⟮I, J⟯ N) :
   { toDiffeomorph := Φ
     inner_mfderiv' := fun x v w ↦ (TauCeti.immersionMetric_inner Φ _ x v w).symm }
 
-/-- The underlying diffeomorphism of `Φ.immersionMetricRiemannianIsometry` is `Φ`. -/
+/-- The underlying diffeomorphism of {lean}`Φ.immersionMetricRiemannianIsometry` is {lean}`Φ`. -/
 @[simp]
 theorem toDiffeomorph_immersionMetricRiemannianIsometry (Φ : M ≃ₘ^∞⟮I, J⟯ N) :
     letI := TauCeti.immersionMetric Φ fun x ↦ (Φ.isInvertible_mfderiv (by simp) (x := x)).injective
     Φ.immersionMetricRiemannianIsometry.toDiffeomorph = Φ :=
   (rfl)
 
-/-- As a function, `Φ.immersionMetricRiemannianIsometry` is `Φ`. -/
+/-- As a function, {lean}`Φ.immersionMetricRiemannianIsometry` is {lean}`Φ`. -/
 @[simp]
 theorem coe_immersionMetricRiemannianIsometry (Φ : M ≃ₘ^∞⟮I, J⟯ N) :
     letI := TauCeti.immersionMetric Φ fun x ↦ (Φ.isInvertible_mfderiv (by simp) (x := x)).injective
@@ -108,14 +113,14 @@ end Diffeomorph
 
 variable [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
 
-/-- A Riemannian isometry `Φ : M → N` induces the metric `M` already has. -/
+/-- A Riemannian isometry $`\Phi : M \to N` induces the metric {lean}`M` already has. -/
 theorem TauCeti.RiemannianIsometry.immersionMetric_eq (Φ : TauCeti.RiemannianIsometry I J M N) :
     TauCeti.immersionMetric Φ
         (fun x ↦ TauCeti.injective_mfderiv_of_inner_mfderiv fun v ↦ Φ.inner_mfderiv x v v) =
       ‹RiemannianBundle (fun x : M ↦ TangentSpace I x)› :=
   TauCeti.immersionMetric_eq_of_inner_mfderiv Φ.inner_mfderiv
 
-/-- A local Riemannian isometry `f : M → N` induces the metric `M` already has. -/
+/-- A local Riemannian isometry $`f : M \to N` induces the metric {lean}`M` already has. -/
 theorem TauCeti.IsLocalRiemannianIsometry.immersionMetric_eq {f : M → N}
     (hf : TauCeti.IsLocalRiemannianIsometry I J f) :
     TauCeti.immersionMetric f (fun x ↦ (hf.isInvertible_mfderiv x).injective) =
@@ -130,7 +135,7 @@ variable [FiniteDimensional ℝ F] [T2Space M] [T2Space N] [IsManifold I ∞ M] 
 
 omit [FiniteDimensional ℝ F] [T2Space M] [T2Space N] in
 /-- A smooth map whose differential is invertible at every point is a local Riemannian isometry
-from the pulled-back metric `f^* g` to `g`. -/
+from the pulled-back metric $`f^* g` to {lean}`g`. -/
 theorem isLocalRiemannianIsometry_pullback_of_isInvertible
     (g : ContMDiffRiemannianMetric J ∞ F (fun y : N ↦ TangentSpace J y)) {f : M → N}
     (hf : ContMDiff I J (∞ + 1) f) (hinv : ∀ x, (mfderiv I J f x).IsInvertible) :
@@ -145,9 +150,9 @@ theorem isLocalRiemannianIsometry_pullback_of_isInvertible
     isInvertible_mfderiv := hinv
     inner_mfderiv := fun x v w ↦ (g.pullback_inner f hf _ x v w).symm }
 
-/-- **Scalar curvature of a pullback along a local diffeomorphism.** If the differential of a
-smooth map `f` is invertible at every point, the scalar curvature of `f^* g` at `x` is the scalar
-curvature of `g` at `f x`. -/
+/-- *Scalar curvature of a pullback along a local diffeomorphism.* If the differential of a smooth
+map {lean}`f` is invertible at every point, the scalar curvature of $`f^* g` at {lean}`x` is the
+scalar curvature of {lean}`g` at {lean}`f x`. -/
 theorem scalarCurvature_pullback_of_isInvertible
     (g : ContMDiffRiemannianMetric J ∞ F (fun y : N ↦ TangentSpace J y)) {f : M → N}
     (hf : ContMDiff I J (∞ + 1) f) (hinv : ∀ x, (mfderiv I J f x).IsInvertible) (x : M) :
@@ -171,10 +176,10 @@ theorem riemannCurvatureNorm_pullback_of_isInvertible
   rw [riemannCurvatureNorm_def, riemannCurvatureNorm_def,
     (g.isLocalRiemannianIsometry_pullback_of_isInvertible hf hinv).riemannCurvatureNorm_map x]
 
-/-- **Sectional curvature of a pullback along a local diffeomorphism.** If the differential of a
-smooth map `f` is invertible at every point, the sectional curvature of `f^* g` on the plane
-spanned by `u, v` at `x` is the sectional curvature of `g` on the plane spanned by `df_x u, df_x v`
-at `f x`. -/
+/-- *Sectional curvature of a pullback along a local diffeomorphism.* If the differential of a
+smooth map {lean}`f` is invertible at every point, the sectional curvature of $`f^* g` on the plane
+spanned by $`u, v` at {lean}`x` is the sectional curvature of {lean}`g` on the plane spanned by
+$`df_x u, df_x v` at {lean}`f x`. -/
 theorem sectionalCurvature_pullback_of_isInvertible
     (g : ContMDiffRiemannianMetric J ∞ F (fun y : N ↦ TangentSpace J y)) {f : M → N}
     (hf : ContMDiff I J (∞ + 1) f) (hinv : ∀ x, (mfderiv I J f x).IsInvertible)
@@ -193,9 +198,9 @@ theorem sectionalCurvature_pullback_of_isInvertible
   exact ((isLocalRiemannianIsometry_pullback_of_isInvertible g hf hinv).sectionalCurvature_mfderiv
     x u v).symm
 
-/-- **Ricci tensor of a pullback along a local diffeomorphism.** If the differential of a smooth
-map `f` is invertible at every point, the Ricci tensor of `f^* g` on `u, v` at `x` is the Ricci
-tensor of `g` on `df_x u, df_x v` at `f x`. -/
+/-- *Ricci tensor of a pullback along a local diffeomorphism.* If the differential of a smooth map
+{lean}`f` is invertible at every point, the Ricci tensor of $`f^* g` on $`u, v` at {lean}`x` is the
+Ricci tensor of {lean}`g` on $`df_x u, df_x v` at {lean}`f x`. -/
 theorem ricciTensor_pullback_of_isInvertible
     (g : ContMDiffRiemannianMetric J ∞ F (fun y : N ↦ TangentSpace J y)) {f : M → N}
     (hf : ContMDiff I J (∞ + 1) f) (hinv : ∀ x, (mfderiv I J f x).IsInvertible)
@@ -212,9 +217,10 @@ theorem ricciTensor_pullback_of_isInvertible
   exact ((isLocalRiemannianIsometry_pullback_of_isInvertible g hf hinv).ricciTensor_mfderiv
     x u v).symm
 
-/-- **Ricci tensor of a pullback of the installed metric.** If the differential of a smooth map
-`f` is invertible at every point, the Ricci tensor of the pullback of the installed metric of `N`
-along `f` on `u, v` at `x` is the Ricci tensor of `N` on `df_x u, df_x v` at `f x`. -/
+/-- *Ricci tensor of a pullback of the installed metric.* If the differential of a smooth map
+{lean}`f` is invertible at every point, the Ricci tensor of the pullback of the installed metric of
+{lean}`N` along {lean}`f` on $`u, v` at {lean}`x` is the Ricci tensor of {lean}`N` on
+$`df_x u, df_x v` at {lean}`f x`. -/
 theorem ricciTensor_pullback_ofIsContMDiffRiemannianBundle_of_isInvertible
     [RiemannianBundle (fun y : N ↦ TangentSpace J y)]
     [IsContMDiffRiemannianBundle J ∞ F (fun y : N ↦ TangentSpace J y)] {f : M → N}
@@ -243,8 +249,9 @@ theorem ricciTensor_pullback_ofIsContMDiffRiemannianBundle_of_isInvertible
   exact ((hg ▸ g.isLocalRiemannianIsometry_pullback_of_isInvertible hf hinv :
     TauCeti.IsLocalRiemannianIsometry I J f).ricciTensor_mfderiv x u v).symm
 
-/-- **Diffeomorphism invariance of scalar curvature.** The scalar curvature of the metric
-`Φ^* g` pulled back along a diffeomorphism `Φ` is the scalar curvature of `g` composed with `Φ`. -/
+/-- *Diffeomorphism invariance of scalar curvature.* The scalar curvature of the metric $`\Phi^* g`
+pulled back along a diffeomorphism {lean}`Φ` is the scalar curvature of {lean}`g` composed with
+{lean}`Φ`. -/
 @[simp]
 theorem scalarCurvature_pullback
     (g : ContMDiffRiemannianMetric J ∞ F (fun y : N ↦ TangentSpace J y))

@@ -7,34 +7,40 @@ module
 
 public import TauCeti.Geometry.Manifold.Riemannian.Isometry.Action
 public import TauCeti.Geometry.Manifold.Riemannian.Prod.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Isometries of products of Riemannian manifolds
 
-For the product metric on `M × N` (`TauCeti.Geometry.Manifold.Riemannian.Prod.Basic`), the product
-`Φ × Ψ` of Riemannian isometries is again a Riemannian isometry. Products of self-isometries give a
-group homomorphism `Isom(M) × Isom(N) → Isom(M × N)`, injective when both factors are nonempty.
-Consequently a product of homogeneous Riemannian manifolds is homogeneous: if `Isom(M)` acts
-transitively on `M` and `Isom(N)` on `N`, then `Isom(M × N)` acts transitively on `M × N`. This is
-how the product model geometries `S² × ℝ` and `ℍ² × ℝ` among Thurston's eight inherit their
-homogeneity from their factors.
+For the product metric on $`M \times N` ({module}`TauCeti.Geometry.Manifold.Riemannian.Prod.Basic`),
+the product $`\Phi \times \Psi` of Riemannian isometries is again a Riemannian isometry. Products of
+self-isometries give a group homomorphism
+$`\operatorname{Isom}(M) \times \operatorname{Isom}(N) \to \operatorname{Isom}(M \times N)`,
+injective when both factors are nonempty. Consequently a product of homogeneous Riemannian manifolds
+is homogeneous: if $`\operatorname{Isom}(M)` acts transitively on $`M` and $`\operatorname{Isom}(N)`
+on $`N`, then $`\operatorname{Isom}(M \times N)` acts transitively on $`M \times N`. This is how the
+product model geometries $`S^2 \times \mathbb{R}` and $`\mathbb{H}^2 \times \mathbb{R}` among
+Thurston's eight inherit their homogeneity from their factors.
 
 ## Main definitions
 
-* `TauCeti.RiemannianIsometry.prodCongr`: the product of two Riemannian isometries.
-* `TauCeti.RiemannianIsometry.prodCongrHom`: the homomorphism `Isom(M) × Isom(N) → Isom(M × N)`.
+* {forward}`TauCeti.RiemannianIsometry.prodCongr`: the product of two Riemannian isometries.
+* {forward}`TauCeti.RiemannianIsometry.prodCongrHom`: the homomorphism
+  $`\operatorname{Isom}(M) \times \operatorname{Isom}(N) \to \operatorname{Isom}(M \times N)`.
 
 ## Main results
 
-* `TauCeti.RiemannianIsometry.prodCongrHom_injective`: the homomorphism is injective when `M` and
-  `N` are nonempty.
-* `TauCeti.RiemannianIsometry.isPretransitive_prod`: a product of homogeneous Riemannian manifolds
-  is homogeneous.
+* {forward}`TauCeti.RiemannianIsometry.prodCongrHom_injective`: the homomorphism is injective when
+  $`M` and $`N` are nonempty.
+* {forward}`TauCeti.RiemannianIsometry.isPretransitive_prod`: a product of homogeneous Riemannian
+  manifolds is homogeneous.
 
 ## References
 
-* P. Scott, *The geometries of 3-manifolds*, Bull. London Math. Soc. 15 (1983) 401–487
-  (the product geometries `S² × ℝ` and `ℍ² × ℝ`).
+* P. Scott, _The geometries of 3-manifolds_, Bull. London Math. Soc. 15 (1983) 401–487
+  (the product geometries $`S^2 \times \mathbb{R}` and $`\mathbb{H}^2 \times \mathbb{R}`).
 -/
 
 public section
@@ -68,8 +74,8 @@ variable
   {N' : Type*} [TopologicalSpace N'] [ChartedSpace G' N']
   [RiemannianBundle (fun y : N' ↦ TangentSpace J' y)]
 
-/-- The product `Φ × Ψ` of two Riemannian isometries is a Riemannian isometry between the products,
-for the product metrics. -/
+/-- The product $`\Phi \times \Psi` of two Riemannian isometries is a Riemannian isometry between
+the products, for the product metrics. -/
 def prodCongr (Φ : RiemannianIsometry I I' M M') (Ψ : RiemannianIsometry J J' N N') :
     RiemannianIsometry (I.prod J) (I'.prod J') (M × N) (M' × N') where
   -- Mathlib's `Diffeomorph.prodCongr` requires `N` and `N'` to share a model vector space, so the
@@ -101,8 +107,8 @@ theorem prodCongr_apply (Φ : RiemannianIsometry I I' M M') (Ψ : RiemannianIsom
     (p : M × N) : Φ.prodCongr Ψ p = (Φ p.1, Ψ p.2) :=
   (rfl)
 
-/-- When `N` and `N'` share a model vector space, the underlying diffeomorphism of a product of
-isometries is Mathlib's product of diffeomorphisms. -/
+/-- When {lean}`N` and $`N'` share a model vector space, the underlying diffeomorphism of a product
+of isometries is Mathlib's product of diffeomorphisms. -/
 @[simp]
 theorem toDiffeomorph_prodCongr {G'' : Type*} [TopologicalSpace G'']
     {J'' : ModelWithCorners ℝ F G''} {N'' : Type*} [TopologicalSpace N''] [ChartedSpace G'' N'']
@@ -130,7 +136,8 @@ theorem refl_prodCongr_refl :
 end Congr
 
 variable (I M J N) in
-/-- Products of isometries give a group homomorphism `Isom(M) × Isom(N) → Isom(M × N)`. -/
+/-- Products of isometries give a group homomorphism
+$`\operatorname{Isom}(M) \times \operatorname{Isom}(N) \to \operatorname{Isom}(M \times N)`. -/
 def prodCongrHom : Isom I M × Isom J N →* Isom (I.prod J) (M × N) where
   toFun Φ := Φ.1.prodCongr Φ.2
   map_one' := refl_prodCongr_refl
@@ -151,9 +158,9 @@ theorem prodCongrHom_injective [Nonempty M] [Nonempty N] :
   · simpa using congrArg Prod.fst (DFunLike.congr_fun h (x', y))
   · simpa using congrArg Prod.snd (DFunLike.congr_fun h (x, y'))
 
-/-- A product of homogeneous Riemannian manifolds is homogeneous: if the isometry groups of `M`
-and of `N` act transitively, then so does the isometry group of `M × N`, already through products
-of isometries. -/
+/-- A product of homogeneous Riemannian manifolds is homogeneous: if the isometry groups of
+{lean}`M` and of {lean}`N` act transitively, then so does the isometry group of $`M \times N`,
+already through products of isometries. -/
 instance isPretransitive_prod [MulAction.IsPretransitive (Isom I M) M]
     [MulAction.IsPretransitive (Isom J N) N] :
     MulAction.IsPretransitive (Isom (I.prod J) (M × N)) (M × N) where

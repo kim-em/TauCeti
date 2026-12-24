@@ -9,17 +9,19 @@ public import Mathlib.Analysis.InnerProductSpace.Basic
 public import TauCeti.Geometry.Manifold.Riemannian.IndexForm.Basic
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 
+set_option doc.verso true
+
 /-!
 # A negative index-form direction from a parallel normal field
 
-Let `a < b`. If a field `V` along a curve `γ` is `C¹` on `[a, b]`, parallel, nonzero and
-orthogonal to the curve velocity on the open interval `(a, b)`, the curve velocity is nonzero on
-`(a, b)`, and the curvature is positive for every independent pair of tangent vectors at the
-points of `γ` on `(a, b)`, then the index form of `V` is strictly negative.
+Let $`a < b`. If a field $`V` along a curve $`\gamma` is $`C^1` on $`[a, b]`, parallel, nonzero and
+orthogonal to the curve velocity on the open interval $`(a, b)`, the curve velocity is nonzero on
+$`(a, b)`, and the curvature is positive for every independent pair of tangent vectors at the
+points of $`\gamma` on $`(a, b)`, then the index form of $`V` is strictly negative.
 
 ## References
 
-* J. Milnor, *Morse Theory*, Princeton University Press, 1963, Part II (second variation and the
+* J. Milnor, _Morse Theory_, Princeton University Press, 1963, Part II (second variation and the
   index form).
 -/
 
@@ -39,9 +41,9 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   [IsContMDiffRiemannianBundle I ∞ E (fun x : M ↦ TangentSpace I x)]
   {γ : ℝ → M} {V : ∀ t, TangentSpace I (γ t)}
 
-/-- **A nonzero parallel normal field gives a negative index-form direction.** With `a < b`, a
-`C¹` lift on `[a, b]` and nonzero velocity, parallelism, normality, nonvanishing and positive
-curvature on the open interval `(a, b)`, the index form of `V` is strictly negative. -/
+/-- *A nonzero parallel normal field gives a negative index-form direction.* With $`a < b`, a
+$`C^1` lift on $`[a, b]` and nonzero velocity, parallelism, normality, nonvanishing and positive
+curvature on the open interval $`(a, b)`, the index form of {lean}`V` is strictly negative. -/
 theorem indexForm_neg_of_parallel_normal {a b : ℝ} (hab : a < b)
     (hVsmooth : ContMDiffOn 𝓘(ℝ, ℝ) I.tangent 1
       (fun t ↦ TotalSpace.mk' E (γ t) (V t)) (Icc a b))

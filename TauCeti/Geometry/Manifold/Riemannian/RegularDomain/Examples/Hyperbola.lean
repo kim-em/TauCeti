@@ -8,29 +8,33 @@ module
 public import TauCeti.Geometry.Manifold.Riemannian.RegularDomain.Examples.GraphEpigraph
 public import TauCeti.Geometry.Manifold.Riemannian.Boundary.Convexity.Uniform
 public import TauCeti.Analysis.SpecialFunctions.Sqrt
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The region above a hyperbola branch as a regular domain
 
-The region `M = {y ≥ √(1 + x²)}` above the upper branch of the hyperbola `y² - x² = 1` in the
-Euclidean plane is the region above the graph of `w(x) = √(1 + x²)` (`TauCeti.graphEpigraph`), a
-regular domain whose boundary is the hyperbola branch. Since `w'(x) = x / √(1 + x²)` and
-`w''(x) = (1 + x²)^{-3/2}`, the curvature of the branch at `(x, √(1 + x²))` is
-`w'' / (1 + w'²)^{3/2} = (1 + 2x²)^{-3/2}`:
+The region $`M = \{y \ge \sqrt{1 + x^2}\}` above the upper branch of the hyperbola $`y^2 - x^2 = 1`
+in the Euclidean plane is the region above the graph of $`w(x) = \sqrt{1 + x^2}`
+({name}`TauCeti.graphEpigraph`), a regular domain whose boundary is the hyperbola branch. Since
+$`w'(x) = x / \sqrt{1 + x^2}` and $`w''(x) = (1 + x^2)^{-3/2}`, the curvature of the branch at
+$`(x, \sqrt{1 + x^2})` is $`w'' / (1 + w'^2)^{3/2} = (1 + 2x^2)^{-3/2}`:
 
-* the second fundamental form of the boundary is `(1 + 2x²)^{-3/2}` times its induced metric
-  (`TauCeti.boundarySecondFundamentalForm_graphEpigraph_sqrt_one_add_sq`), and this is the
-  principal curvature (`TauCeti.boundaryPrincipalCurvatures_graphEpigraph_sqrt_one_add_sq`);
+* the second fundamental form of the boundary is $`(1 + 2x^2)^{-3/2}` times its induced metric
+  ({forward}`TauCeti.boundarySecondFundamentalForm_graphEpigraph_sqrt_one_add_sq`), and this is the
+  principal curvature
+  ({forward}`TauCeti.boundaryPrincipalCurvatures_graphEpigraph_sqrt_one_add_sq`);
 * the boundary is strictly convex at every point
-  (`TauCeti.isStrictlyConvexBoundary_graphEpigraph_sqrt_one_add_sq`);
-* but there is no `c > 0` with `II ≥ c h` on the whole boundary
-  (`TauCeti.not_exists_pos_mul_le_boundarySecondFundamentalForm_graphEpigraph_sqrt_one_add_sq`),
-  since the curvature tends to `0` as `|x| → ∞`.
+  ({forward}`TauCeti.isStrictlyConvexBoundary_graphEpigraph_sqrt_one_add_sq`);
+* but there is no $`c > 0` with $`\mathrm{II} \ge c\, h` on the whole boundary
+  ({forward}`TauCeti.not_exists_pos_mul_le_boundarySecondFundamentalForm_graphEpigraph_sqrt_one_add_sq`),
+  since the curvature tends to $`0` as $`|x| \to \infty`.
 
 So the uniform bound for a compact strictly convex boundary
-(`TauCeti.IsStrictlyConvexBoundary.exists_pos_le_boundaryPrincipalCurvatures`) needs the
+({name}`TauCeti.IsStrictlyConvexBoundary.exists_pos_le_boundaryPrincipalCurvatures`) needs the
 compactness of the boundary, and indeed the hyperbola branch is not compact
-(`TauCeti.not_compactSpace_boundary_graphEpigraph_sqrt_one_add_sq`).
+({forward}`TauCeti.not_compactSpace_boundary_graphEpigraph_sqrt_one_add_sq`).
 -/
 
 public section
@@ -45,9 +49,9 @@ namespace TauCeti
 /-- The Euclidean plane. -/
 local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
-/-- **The second fundamental form of the hyperbola branch.** At `q = (x, √(1 + x²))` the second
-fundamental form of the boundary of `{y ≥ √(1 + x²)}` is `(1 + 2x²)^{-3/2}` times its induced
-metric. -/
+/-- *The second fundamental form of the hyperbola branch.* At $`q = (x, \sqrt{1 + x^2})` the second
+fundamental form of the boundary of $`\{y \ge \sqrt{1 + x^2}\}` is $`(1 + 2x^2)^{-3/2}` times its
+induced metric. -/
 theorem boundarySecondFundamentalForm_graphEpigraph_sqrt_one_add_sq
     (q : letI := graphEpigraphChartedSpace Real.contDiff_sqrt_one_add_sq
       (𝓡∂ (1 + 1)).boundary (graphEpigraph fun x : ℝ ↦ √(1 + x ^ 2))) :
@@ -59,8 +63,8 @@ theorem boundarySecondFundamentalForm_graphEpigraph_sqrt_one_add_sq
       (√(1 + 2 * (q : ℝ²) 0 ^ 2) ^ 3)⁻¹ • boundaryInducedForm q := by
   rw [boundarySecondFundamentalForm_graphEpigraph_eq_smul, Real.curvature_sqrt_one_add_sq]
 
-/-- **The principal curvature of the hyperbola branch** at `q = (x, √(1 + x²))` is
-`(1 + 2x²)^{-3/2}`. -/
+/-- *The principal curvature of the hyperbola branch* at $`q = (x, \sqrt{1 + x^2})` is
+$`(1 + 2x^2)^{-3/2}`. -/
 theorem boundaryPrincipalCurvatures_graphEpigraph_sqrt_one_add_sq
     (q : letI := graphEpigraphChartedSpace Real.contDiff_sqrt_one_add_sq
       (𝓡∂ (1 + 1)).boundary (graphEpigraph fun x : ℝ ↦ √(1 + x ^ 2))) (i : Fin 1) :
@@ -77,8 +81,8 @@ theorem boundaryPrincipalCurvatures_graphEpigraph_sqrt_one_add_sq
     ((boundaryWeingarten_eq_smul_id_iff q _).2
       (boundarySecondFundamentalForm_graphEpigraph_sqrt_one_add_sq q)) i
 
-/-- **The hyperbola branch is strictly convex**: the boundary of `{y ≥ √(1 + x²)}` is strictly
-convex at every point. -/
+/-- *The hyperbola branch is strictly convex*: the boundary of $`\{y \ge \sqrt{1 + x^2}\}` is
+strictly convex at every point. -/
 theorem isStrictlyConvexBoundary_graphEpigraph_sqrt_one_add_sq :
     letI := graphEpigraphChartedSpace Real.contDiff_sqrt_one_add_sq
     haveI := isManifold_graphEpigraph Real.contDiff_sqrt_one_add_sq
@@ -93,9 +97,10 @@ theorem isStrictlyConvexBoundary_graphEpigraph_sqrt_one_add_sq :
   rw [isStrictlyConvexAt_graphEpigraph_iff, Real.iter_deriv_two_sqrt_one_add_sq]
   positivity
 
-/-- **No uniform convexity bound on the hyperbola branch.** Although the boundary of
-`{y ≥ √(1 + x²)}` is strictly convex everywhere, there is no `c > 0` with `II_q(u, u) ≥ c h_q(u, u)`
-for all `q` and `u`: the curvature `(1 + 2x²)^{-3/2}` tends to `0` as `|x| → ∞`. -/
+/-- *No uniform convexity bound on the hyperbola branch.* Although the boundary of
+$`\{y \ge \sqrt{1 + x^2}\}` is strictly convex everywhere, there is no $`c > 0` with
+$`\mathrm{II}_q(u, u) \ge c\, h_q(u, u)` for all $`q` and $`u`: the curvature $`(1 + 2x^2)^{-3/2}`
+tends to $`0` as $`|x| \to \infty`. -/
 theorem not_exists_pos_mul_le_boundarySecondFundamentalForm_graphEpigraph_sqrt_one_add_sq :
     letI := graphEpigraphChartedSpace Real.contDiff_sqrt_one_add_sq
     haveI := isManifold_graphEpigraph Real.contDiff_sqrt_one_add_sq
@@ -137,9 +142,9 @@ theorem not_exists_pos_mul_le_boundarySecondFundamentalForm_graphEpigraph_sqrt_o
   rw [hq0] at hle
   exact absurd (le_of_mul_le_mul_right hle (boundaryInducedForm_self_pos q hu)) (not_le.2 hκ)
 
-/-- **The hyperbola branch is not compact**, as the uniform convexity bound for compact strictly
-convex boundaries shows: the boundary of `{y ≥ √(1 + x²)}` is strictly convex, without a uniform
-bound. -/
+/-- *The hyperbola branch is not compact*, as the uniform convexity bound for compact strictly
+convex boundaries shows: the boundary of $`\{y \ge \sqrt{1 + x^2}\}` is strictly convex, without a
+uniform bound. -/
 theorem not_compactSpace_boundary_graphEpigraph_sqrt_one_add_sq :
     letI := graphEpigraphChartedSpace Real.contDiff_sqrt_one_add_sq
     ¬CompactSpace ((𝓡∂ (1 + 1)).boundary (graphEpigraph fun x : ℝ ↦ √(1 + x ^ 2))) := by

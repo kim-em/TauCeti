@@ -16,65 +16,72 @@ import Mathlib.Analysis.SpecialFunctions.SmoothTransition
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 import TauCeti.Analysis.SpecialFunctions.SmoothTransition
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Gromov–Lawson bending curve
 
-In the Gromov–Lawson surgery construction, a sphere `S^k` of codimension `q = n - k ≥ 3` in a
-Riemannian `n`-manifold `M` of positive scalar curvature is replaced by a handle. Let `r` be the
-distance to `S^k`. Inside `M × ℝ`, with the product metric `g + dt²`, one considers the
-hypersurface `T = {(x, t) | (r x, t) ∈ γ}` for a curve `γ` in the `(r, t)` half-plane. The curve
-starts as the `r`-axis `t = 0`, so that `T` agrees with `M × {0}` away from `S^k`, and bends until
-it becomes the vertical line `r = r_∞`, along which `T` is the cylinder `∂(tube of radius r_∞) × ℝ`.
+In the Gromov–Lawson surgery construction, a sphere $`S^k` of codimension $`q = n - k \ge 3` in a
+Riemannian $`n`-manifold $`M` of positive scalar curvature is replaced by a handle. Let $`r` be the
+distance to $`S^k`. Inside $`M \times \mathbb{R}`, with the product metric $`g + dt^2`, one
+considers the hypersurface $`T = \{(x, t) \mid (r(x), t) \in \gamma\}` for a curve $`\gamma` in the
+$`(r, t)` half-plane. The curve starts as the $`r`-axis $`t = 0`, so that $`T` agrees with
+$`M \times \{0\}` away from $`S^k`, and bends until it becomes the vertical line $`r = r_{\infty}`,
+along which $`T` is the cylinder $`\partial(\text{tube of radius } r_{\infty}) \times \mathbb{R}`.
 
-Write `θ` for the angle between the normal of `γ` and the `t`-axis (equivalently, the angle from
-the `-r` direction to the tangent of `γ`) and `k` for the curvature of `γ`. Among the principal
-curvatures of the distance tube at radius `r`, `q - 1` are `-1/r + O(1)` and the remaining `n - q`
-are `O(1)`. With these estimates the Gauss equation gives the scalar curvature of the induced metric
-on `T` as `R_M` plus the bending term
-`(q - 1) (q - 2) sin² θ / r² - 2 (q - 1) k sin θ / r`
-plus an error bounded by `C sin θ (sin θ / r + sin θ + k)` for a constant `C` depending only on the
-geometry of the tube, when `k ≥ 0`. So if `R_M ≥ R₀ > 0` on the tube, the induced metric has
+Write $`\theta` for the angle between the normal of $`\gamma` and the $`t`-axis (equivalently, the
+angle from the $`-r` direction to the tangent of $`\gamma`) and $`k` for the curvature of $`\gamma`.
+Among the principal curvatures of the distance tube at radius $`r`, $`q - 1` are $`-1/r + O(1)` and
+the remaining $`n - q` are $`O(1)`. With these estimates the Gauss equation gives the scalar
+curvature of the induced metric on $`T` as $`R_M` plus the bending term
+$`(q - 1) (q - 2) \sin^2 \theta / r^2 - 2 (q - 1) k \sin \theta / r` plus an error bounded by
+$`C \sin \theta (\sin \theta / r + \sin \theta + k)` for a constant $`C` depending only on the
+geometry of the tube, when $`k \ge 0`. So if $`R_M \ge R_0 > 0` on the tube, the induced metric has
 positive scalar curvature as soon as the curve satisfies
-`0 < R₀ + (q - 1) (q - 2) sin² θ / r² - 2 (q - 1) k sin θ / r - C sin θ (sin θ / r + sin θ + k)`
-along its whole length. That curvature computation is not carried out here. This file constructs
-the curves, for all `q ≥ 3`, `R₀ > 0`, `C` and every tube radius.
+$`0 < R_0 + (q - 1) (q - 2) \sin^2 \theta / r^2 - 2 (q - 1) k \sin \theta / r - C \sin \theta (\sin \theta / r + \sin \theta + k)`
+along its whole length. That curvature computation is not carried out here. This file constructs the
+curves, for all $`q \ge 3`, $`R_0 > 0`, $`C` and every tube radius.
 
-The curve is given by a parametrisation `u ↦ (r u, h u)` with velocity `v u (-cos θ u, sin θ u)`
-for a positive speed `v`, so that its curvature is `θ' / v`. The predicate
-`TauCeti.IsGromovLawsonBendingCurve q R₀ C r₀ r h θ v` records the shape of the curve and the
-inequality above, and `TauCeti.exists_isGromovLawsonBendingCurve` constructs one.
+The curve is given by a parametrisation $`u \mapsto (r u, h u)` with velocity
+$`v(u) (-\cos \theta(u), \sin \theta(u))` for a positive speed $`v`, so that its curvature is
+$`\theta' / v`. The predicate {forward_lean}`TauCeti.IsGromovLawsonBendingCurve q R₀ C r₀ r h θ v`
+records the shape of the curve and the inequality above, and
+{forward}`TauCeti.exists_isGromovLawsonBendingCurve` constructs one.
 
-The construction has three stages. First a small-angle bend from `0` to an angle `θ₀`, in which
-the curvature is so small that the bending term is dominated by `R₀`; then a straight segment at
-angle `θ₀`, along which `r` shrinks; then a final bend from `θ₀` to `π / 2`. In the final bend
-`sin θ ≥ sin θ₀` stays bounded below and the curvature is at most a small multiple of
-`sin θ / r`, so the negative term `2 (q - 1) k sin θ / r` is dominated by the positive term
-`(q - 1) (q - 2) sin² θ / r²`. Since the dominant terms scale like `r⁻²`, the final bend has to
-shrink `r` by a factor depending on `θ₀`. Taking the speed proportional to `r` makes this
-automatic: `r u = r₁ exp (-∫₀ᵘ w cos θ)` for a positive weight `w`, which stays positive however
-far the curve bends.
+The construction has three stages. First a small-angle bend from $`0` to an angle $`\theta_0`, in
+which the curvature is so small that the bending term is dominated by $`R_0`; then a straight
+segment at angle $`\theta_0`, along which $`r` shrinks; then a final bend from $`\theta_0` to
+$`\pi / 2`. In the final bend $`\sin \theta \ge \sin \theta_0` stays bounded below and the curvature
+is at most a small multiple of $`\sin \theta / r`, so the negative term
+$`2 (q - 1) k \sin \theta / r` is dominated by the positive term
+$`(q - 1) (q - 2) \sin^2 \theta / r^2`. Since the dominant terms scale like $`r^{-2}`, the final
+bend has to shrink $`r` by a factor depending on $`\theta_0`. Taking the speed proportional to $`r`
+makes this automatic: $`r(u) = r_1 \exp\left(-\int_0^u w \cos \theta\right)` for a positive weight
+$`w`, which stays positive however far the curve bends.
 
 ## Main definitions
 
-* `TauCeti.IsGromovLawsonBendingCurve`: a Gromov–Lawson bending curve.
+* {forward}`TauCeti.IsGromovLawsonBendingCurve`: a Gromov–Lawson bending curve.
 
 ## Main results
 
-* `TauCeti.exists_isGromovLawsonBendingCurve`: a Gromov–Lawson bending curve exists for every
-  codimension `q ≥ 3`, lower bound `R₀ > 0`, error constant `C` and tube radius `r₀ > 0`.
-* `TauCeti.IsGromovLawsonBendingCurve.mono`: a bending curve for some constants is one for a
-  larger lower bound, a smaller error constant and a larger tube radius.
-* `TauCeti.IsGromovLawsonBendingCurve.exists_radius_eq`: a bending curve ends in a vertical line
-  `r = ρ` with `0 < ρ < r₀`.
-* `TauCeti.IsGromovLawsonBendingCurve.radius_of_nonpos`: a unit speed bending curve has radius
-  `r u = r 0 - u` along its initial horizontal part.
+* {forward}`TauCeti.exists_isGromovLawsonBendingCurve`: a Gromov–Lawson bending curve exists for
+  every codimension $`q \ge 3`, lower bound $`R_0 > 0`, error constant $`C` and tube radius
+  $`r_0 > 0`.
+* {forward}`TauCeti.IsGromovLawsonBendingCurve.mono`: a bending curve for some constants is one for
+  a larger lower bound, a smaller error constant and a larger tube radius.
+* {forward}`TauCeti.IsGromovLawsonBendingCurve.exists_radius_eq`: a bending curve ends in a vertical
+  line $`r = \rho` with $`0 < \rho < r_0`.
+* {forward}`TauCeti.IsGromovLawsonBendingCurve.radius_of_nonpos`: a unit speed bending curve has
+  radius $`r(u) = r(0) - u` along its initial horizontal part.
 
 ## References
 
 * M. Gromov, H. B. Lawson, *The classification of simply connected manifolds of positive scalar
   curvature*, Ann. of Math. 111 (1980), 423–434, proof of Theorem A.
-* J. Rosenberg, S. Stolz, *Metrics of positive scalar curvature and connections with surgery*,
+* J. Rosenberg, S. Stolz, _Metrics of positive scalar curvature and connections with surgery_,
   Surveys on surgery theory, Vol. 2, Ann. of Math. Stud. 149 (2001), 353–386, Section 3.
 -/
 
@@ -87,17 +94,19 @@ open scoped ContDiff
 
 namespace TauCeti
 
-/-- `IsGromovLawsonBendingCurve q R₀ C r₀ r h θ v` states that `u ↦ (r u, h u)` is a
-Gromov–Lawson bending curve in the half-plane of the distance `r > 0` to a core sphere of
-codimension `q` and the cylinder coordinate `h`: its velocity is `v u (-cos θ u, sin θ u)` for a
-smooth speed `v > 0` and a smooth nondecreasing angle `θ`. For `u ≤ 0` it runs along the `r`-axis,
-from `r = ∞` down to the radius `r 0 < r₀`, so it only bends inside the tube of radius `r₀`;
-eventually it is a vertical line `θ = π / 2` traversed upwards. Along the whole curve, with
-curvature `k = θ' / v`,
-`0 < R₀ + (q - 1) (q - 2) sin² θ / r² - 2 (q - 1) k sin θ / r - C sin θ (sin θ / r + sin θ + k)`.
-This is the inequality which, as explained in the module docstring, makes the hypersurface swept
-out by the curve have positive scalar curvature when the ambient scalar curvature is at least `R₀`
-on the tube of radius `r₀` and `C` controls the principal curvature errors of the tube. -/
+/-- {lean}`IsGromovLawsonBendingCurve q R₀ C r₀ r h θ v` states that $`u \mapsto (r u, h u)` is a
+Gromov–Lawson bending curve in the half-plane of the distance $`r > 0` to a core sphere of
+codimension {lean}`q` and the cylinder coordinate {lean}`h`: its velocity is
+$`v(u) (-\cos \theta(u), \sin \theta(u))` for a smooth speed $`v > 0` and a smooth nondecreasing
+angle {lean}`θ`. For $`u \le 0` it runs along the {lean}`r`-axis, from $`r = \infty` down to the
+radius {lean}`r 0 < r₀`, so it only bends inside the tube of radius {lean}`r₀`; eventually it is a
+vertical line $`\theta = \pi / 2` traversed upwards. Along the whole curve, with curvature
+$`k = \theta' / v`,
+$`0 < R_0 + (q - 1) (q - 2) \sin^2 \theta / r^2 - 2 (q - 1) k \sin \theta / r - C \sin \theta (\sin \theta / r + \sin \theta + k)`.
+This is the inequality which, as explained in the module docstring, makes the hypersurface swept out
+by the curve have positive scalar curvature when the ambient scalar curvature is at least {lean}`R₀`
+on the tube of radius {lean}`r₀` and {lean}`C` controls the principal curvature errors of the tube.
+-/
 structure IsGromovLawsonBendingCurve (q : ℕ) (R₀ C r₀ : ℝ) (r h θ v : ℝ → ℝ) : Prop where
   contDiff_angle : ContDiff ℝ ∞ θ
   contDiff_speed : ContDiff ℝ ∞ v
@@ -141,13 +150,13 @@ theorem contDiff_height (hγ : IsGromovLawsonBendingCurve q R₀ C r₀ r h θ v
 theorem angle_nonneg (hγ : IsGromovLawsonBendingCurve q R₀ C r₀ r h θ v) (u : ℝ) : 0 ≤ θ u :=
   hγ.angle_of_nonpos (min_le_right u 0) ▸ hγ.monotone_angle (min_le_left u 0)
 
-/-- The angle of a bending curve is at most `π / 2`. -/
+/-- The angle of a bending curve is at most $`\pi / 2`. -/
 theorem angle_le_pi_div_two (hγ : IsGromovLawsonBendingCurve q R₀ C r₀ r h θ v) (u : ℝ) :
     θ u ≤ π / 2 := by
   obtain ⟨b, hb⟩ := hγ.exists_angle_eq
   exact hb _ (le_max_right u b) ▸ hγ.monotone_angle (le_max_left u b)
 
-/-- The curvature `θ' / v` of a bending curve is nonnegative. -/
+/-- The curvature $`\theta' / v` of a bending curve is nonnegative. -/
 theorem deriv_angle_div_speed_nonneg (hγ : IsGromovLawsonBendingCurve q R₀ C r₀ r h θ v)
     (u : ℝ) : 0 ≤ deriv θ u / v u :=
   div_nonneg hγ.monotone_angle.deriv_nonneg (hγ.speed_pos u).le
@@ -159,15 +168,15 @@ theorem antitone_radius (hγ : IsGromovLawsonBendingCurve q R₀ C r₀ r h θ v
   exact mul_nonneg (hγ.speed_pos u).le <| cos_nonneg_of_mem_Icc
     ⟨by linarith [hγ.angle_nonneg u, pi_pos], hγ.angle_le_pi_div_two u⟩
 
-/-- A point of a bending curve outside the tube of radius `r₀` lies on the initial horizontal
-part `u < 0`. -/
+/-- A point of a bending curve outside the tube of radius {lean}`r₀` lies on the initial horizontal
+part $`u < 0`. -/
 theorem neg_of_le_radius (hγ : IsGromovLawsonBendingCurve q R₀ C r₀ r h θ v) {u : ℝ}
     (hu : r₀ ≤ r u) : u < 0 := by
   by_contra! h0
   exact (hγ.radius_zero_lt.trans_le hu).not_ge (hγ.antitone_radius h0)
 
-/-- A bending curve ends in a vertical line `r = ρ`, traversed upwards, for some radius
-`0 < ρ < r₀`. -/
+/-- A bending curve ends in a vertical line $`r = \rho`, traversed upwards, for some radius
+$`0 < \rho < r_0`. -/
 theorem exists_radius_eq (hγ : IsGromovLawsonBendingCurve q R₀ C r₀ r h θ v) :
     ∃ b ρ, 0 < ρ ∧ ρ < r₀ ∧ ∀ u, b ≤ u → θ u = π / 2 ∧ r u = ρ := by
   obtain ⟨b, hb⟩ := hγ.exists_angle_eq
@@ -179,8 +188,8 @@ theorem exists_radius_eq (hγ : IsGromovLawsonBendingCurve q R₀ C r₀ r h θ 
   have hx : θ x = π / 2 := hb x ((le_max_left b 0).trans hx.1)
   simpa [hx] using (hγ.hasDerivAt_radius x).hasDerivWithinAt
 
-/-- On the initial horizontal part `u ≤ 0` of a bending curve with unit speed, the radius is
-`r u = r 0 - u`. -/
+/-- On the initial horizontal part $`u \le 0` of a bending curve with unit speed, the radius is
+{lean}`r u = r 0 - u`. -/
 theorem radius_of_nonpos (hγ : IsGromovLawsonBendingCurve q R₀ C r₀ r h θ 1) {u : ℝ}
     (hu : u ≤ 0) : r u = r 0 - u := by
   have hd (x : ℝ) (hx : x ≤ 0) : HasDerivAt (fun u ↦ r u + u) 0 x :=
@@ -191,8 +200,9 @@ theorem radius_of_nonpos (hγ : IsGromovLawsonBendingCurve q R₀ C r₀ r h θ 
     (fun x hx ↦ (hd x hx.2.le).hasDerivWithinAt) 0 ⟨hu, le_rfl⟩
   linarith
 
-/-- A bending curve for the constants `R₀`, `C` and `r₀` is also one for a larger lower bound
-`R₀'`, a smaller error constant `C'` and a larger tube radius `r₀'`. -/
+/-- A bending curve for the constants {lean}`R₀`, {lean}`C` and {lean}`r₀` is also one for a larger
+lower bound {lean}`R₀'`, a smaller error constant {lean}`C'` and a larger tube radius {lean}`r₀'`.
+-/
 theorem mono (hγ : IsGromovLawsonBendingCurve q R₀ C r₀ r h θ v) {R₀' C' r₀' : ℝ}
     (hR : R₀ ≤ R₀') (hC : C' ≤ C) (hr : r₀ ≤ r₀') :
     IsGromovLawsonBendingCurve q R₀' C' r₀' r h θ v :=
@@ -209,8 +219,9 @@ end IsGromovLawsonBendingCurve
 
 /-! ### The construction -/
 
-/-- The quadratic inequality behind the bending curve: for `r` small compared to `1 / C`, the
-bending inequality follows from `3 m k s / r < R₀ + m (m - 1) s² / (2 r²)`, where `m = q - 1`. -/
+/-- The quadratic inequality behind the bending curve: for {lean}`r` small compared to $`1 / C`, the
+bending inequality follows from $`3 m k s / r < R_0 + m (m - 1) s^2 / (2 r^2)`, where $`m = q - 1`.
+-/
 private theorem bending_pos {q R₀ C r s k : ℝ} (hq : 3 ≤ q) (hC : 0 ≤ C) (hr : 0 < r)
     (hCr : 2 * (C + 1) * r ≤ 1) (hs : 0 ≤ s) (hk : 0 ≤ k)
     (h : 3 * (q - 1) * k * s / r < R₀ + (q - 1) * (q - 2) * s ^ 2 / (2 * r ^ 2)) :
@@ -233,17 +244,17 @@ private theorem bending_pos {q R₀ C r s k : ℝ} (hq : 3 ≤ q) (hC : 0 ≤ C)
   have hB : 0 ≤ (q - 1) * x - C := by nlinarith
   nlinarith [mul_nonneg (sq_nonneg s) hA, mul_nonneg (mul_nonneg hk hs) hB]
 
-/-- The angle of the constructed bending curve: a smooth step from `0` to `θ₀` on `[0, 1]`,
-followed by a smooth step from `θ₀` to `π / 2` on `[2, 3]`. -/
+/-- The angle of the constructed bending curve: a smooth step from $`0` to {lean}`θ₀` on $`[0, 1]`,
+followed by a smooth step from {lean}`θ₀` to $`\pi / 2` on $`[2, 3]`. -/
 private def bendAngle (θ₀ u : ℝ) : ℝ :=
   θ₀ * smoothTransition u + (π / 2 - θ₀) * smoothTransition (u - 2)
 
-/-- The weight of the constructed bending curve, the ratio of its speed to its radius: `1` up to
-`u = 1` and `W` from `u = 2`. -/
+/-- The weight of the constructed bending curve, the ratio of its speed to its radius: $`1` up to
+$`u = 1` and {lean}`W` from $`u = 2`. -/
 private def bendWeight (W u : ℝ) : ℝ :=
   1 + (W - 1) * smoothTransition (u - 1)
 
-/-- The logarithm of `r₁ / r` along the constructed bending curve. -/
+/-- The logarithm of $`r_1 / r` along the constructed bending curve. -/
 private def bendLogRadius (θ₀ W u : ℝ) : ℝ :=
   ∫ τ in (0 : ℝ)..u, bendWeight W τ * cos (bendAngle θ₀ τ)
 
@@ -429,7 +440,8 @@ private theorem tendsto_bendHeight_atTop (hr₁ : 0 < r₁) (hW : 1 ≤ W) :
   have := (div_le_iff₀ hc).1 (le_sub_iff_add_le'.2 (le_of_max_le_right ha))
   linarith
 
-/-- The first stage: during the small-angle bend `[0, 1]` the bending term is at most `R₀ / 2`. -/
+/-- The first stage: during the small-angle bend $`[0, 1]` the bending term is at most $`R_0 / 2`.
+-/
 private theorem bend_first_le {q R₀ K : ℝ} (hq : 3 ≤ q) (hR₀ : 0 ≤ R₀) (hr₁ : 0 < r₁)
     (h₀ : 0 ≤ θ₀) (hK : ∀ x, deriv smoothTransition x ≤ K)
     (hθ₀ : 6 * (q - 1) * K * θ₀ ≤ R₀ * (r₁ * exp (-1)) ^ 2) {u : ℝ} (hu : 0 ≤ u) :
@@ -457,8 +469,8 @@ private theorem bend_first_le {q R₀ K : ℝ} (hq : 3 ≤ q) (hR₀ : 0 ≤ R�
     simp only [mul_zero, zero_div, zero_mul]
     linarith
 
-/-- The final bend: from `u = 2` on, the bending term is at most the positive term
-`(q - 1) (q - 2) sin² θ / (2 r²)`. -/
+/-- The final bend: from $`u = 2` on, the bending term is at most the positive term
+$`(q - 1) (q - 2) \sin^2 \theta / (2 r^2)`. -/
 private theorem bend_second_le {q K : ℝ} (hq : 3 ≤ q) (hr₁ : 0 < r₁) (h₀ : 0 < θ₀)
     (h₁ : θ₀ ≤ π / 2) (hW : 1 ≤ W) (hK : ∀ x, deriv smoothTransition x ≤ K)
     (hWθ₀ : 3 * π * K ≤ W * sin θ₀) (u : ℝ) :
@@ -524,11 +536,12 @@ private theorem bend_scalar_pos {q R₀ C K : ℝ} (hq : 3 ≤ q) (hR₀ : 0 < R
 
 end Construction
 
-/-- **The Gromov–Lawson bending curve.** For every codimension `q ≥ 3`, lower bound `R₀ > 0` for
-the ambient scalar curvature, error constant `C` and tube radius `r₀ > 0` there is a bending
-curve: a smooth curve in the `(r, t)` half-plane which is the `r`-axis outside the tube of radius
-`r₀`, ends in a vertical line, and along which
-`0 < R₀ + (q - 1) (q - 2) sin² θ / r² - 2 (q - 1) k sin θ / r - C sin θ (sin θ / r + sin θ + k)`. -/
+/-- *The Gromov–Lawson bending curve.* For every codimension $`q \ge 3`, lower bound $`R_0 > 0` for
+the ambient scalar curvature, error constant {lean}`C` and tube radius $`r_0 > 0` there is a bending
+curve: a smooth curve in the $`(r, t)` half-plane which is the $`r`-axis outside the tube of radius
+{lean}`r₀`, ends in a vertical line, and along which
+$`0 < R_0 + (q - 1) (q - 2) \sin^2 \theta / r^2 - 2 (q - 1) k \sin \theta / r - C \sin \theta (\sin \theta / r + \sin \theta + k)`.
+-/
 theorem exists_isGromovLawsonBendingCurve {q : ℕ} (hq : 3 ≤ q) {R₀ r₀ : ℝ} (hR₀ : 0 < R₀)
     (C : ℝ) (hr₀ : 0 < r₀) :
     ∃ r h θ v : ℝ → ℝ, IsGromovLawsonBendingCurve q R₀ C r₀ r h θ v := by

@@ -15,77 +15,82 @@ import TauCeti.Analysis.Calculus.ParametricIntegral.Basic
 import TauCeti.Geometry.Manifold.MFDeriv.Parametric.Basic
 import TauCeti.Geometry.Manifold.Riemannian.FirstVariation.Exponential
 import TauCeti.Geometry.Manifold.Riemannian.Geodesic.FirstVariation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The second variation of length
 
-Let `F : ℝ → ℝ → M` be a two-parameter family of curves in a Riemannian manifold, with central
-curve `γ = F 0`, variation field `V(t) = ∂_s F (0, t)` and transverse acceleration
-`A(t) = D_s ∂_s F (0, t)`. This file computes the second derivative at `s = 0` of the length
-`L(s) = ∫_a^b ‖∂_t F (s, t)‖ dt` of the curves `F s`, for a family which is `C³` near
+Let $`F : \mathbb{R} \to \mathbb{R} \to M` be a two-parameter family of curves in a Riemannian
+manifold, with central curve $`\gamma = F 0`, variation field `V(t) = ∂_s F (0, t)` and transverse
+acceleration `A(t) = D_s ∂_s F (0, t)`. This file computes the second derivative at $`s = 0` of the
+length `L(s) = ∫_a^b ‖∂_t F (s, t)‖ dt` of the curves `F s`, for a family which is $`C^3` near
 `{0} × [a, b]`.
 
 At a regular parameter, the speed is the square root of the squared speed, whose first two
 transverse derivatives are `2 ⟪D_t V, γ'⟫` and `2 (‖D_t V‖² - ⟪R(V, γ') γ', V⟫ + ⟪D_t A, γ'⟫)`
-(`TauCeti.Manifold.hasDerivAt_deriv_norm_sq_curveVelocity`). Hence the second transverse
+({name}`TauCeti.Manifold.hasDerivAt_deriv_norm_sq_curveVelocity`). Hence the second transverse
 derivative of the speed is
 
 `(‖D_t V‖² - ⟪R(V, γ') γ', V⟫ + ⟪D_t A, γ'⟫) / ‖γ'‖ - ⟪D_t V, γ'⟫² / ‖γ'‖³`.
 
-If `γ` has constant speed `C > 0`, integrating and comparing with the second variation of energy
-`TauCeti.Manifold.hasDerivAt_deriv_energy` gives
+If $`\gamma` has constant speed $`C > 0`, integrating and comparing with the second variation of
+energy {name}`TauCeti.Manifold.hasDerivAt_deriv_energy` gives
 
 `L''(0) = E''(0) / C - (∫_a^b ⟪D_t V, γ'⟫² dt) / C³`.
 
-Along a geodesic, write `V^⊥ = V - ⟪V, γ'⟫ γ' / ‖γ'‖²` for the normal part of `V`, the orthogonal
-projection of `V` onto the orthogonal complement of the velocity. Covariant differentiation
+Along a geodesic, write `V^⊥ = V - ⟪V, γ'⟫ γ' / ‖γ'‖²` for the normal part of $`V`, the orthogonal
+projection of $`V` onto the orthogonal complement of the velocity. Covariant differentiation
 commutes with this projection, and the curvature term does not see the tangential part, so the
-index-form integrand of `V^⊥` is that of `V` minus `⟪D_t V, γ'⟫² / ‖γ'‖²`
-(`TauCeti.Manifold.IsGeodesicCurveOn.indexFormIntegrand_sub_starProjection_singleton`, in
-`TauCeti.Geometry.Manifold.Riemannian.IndexForm.Normal`). For a unit-speed
-geodesic this gives the **second variation of length with free endpoints**
+index-form integrand of `V^⊥` is that of $`V` minus `⟪D_t V, γ'⟫² / ‖γ'‖²`
+({name}`TauCeti.Manifold.IsGeodesicCurveOn.indexFormIntegrand_sub_starProjection_singleton`, in
+{module}`TauCeti.Geometry.Manifold.Riemannian.IndexForm.Normal`). For a unit-speed
+geodesic this gives the *second variation of length with free endpoints*
 
 `L''(0) = ∫_a^b (‖D_t V^⊥‖² - ⟪R(V^⊥, γ') γ', V^⊥⟫) dt + ⟪A(b), γ'(b)⟫ - ⟪A(a), γ'(a)⟫`.
 
-Only the normal part of `V` enters the integral. In particular, a variation with fixed endpoints
-whose variation field is tangent to `γ`, such as a reparametrization, has vanishing second
+Only the normal part of $`V` enters the integral. In particular, a variation with fixed endpoints
+whose variation field is tangent to $`\gamma`, such as a reparametrization, has vanishing second
 variation of length.
 
 ## Main results
 
-* `TauCeti.Manifold.hasDerivAt_deriv_norm_curveVelocity`: the second transverse derivative of the
-  speed at a regular parameter.
-* `TauCeti.Manifold.hasDerivAt_deriv_toReal_pathELength_of_curveVelocity_ne_zero`: the second
-  variation of length of a regular curve, as the integral of the second transverse derivatives of
-  the speed.
-* `TauCeti.Manifold.hasDerivAt_deriv_toReal_pathELength`: the second variation of length of a
-  constant-speed curve, in terms of the second variation of energy.
-* `TauCeti.Manifold.hasDerivAt_deriv_toReal_pathELength_of_norm_curveVelocity_eq_one`: **the second
-  variation of length** of a unit-speed geodesic with free endpoints, and its constant-speed
-  version `TauCeti.Manifold.hasDerivAt_deriv_toReal_pathELength_of_acceleration_eq_zero`.
-* `IsFixedEndpointVariation.hasDerivAt_deriv_toReal_pathELength_of_norm_curveVelocity_eq_one`:
-  with fixed endpoints, the second variation of length of a unit-speed geodesic is the index form
-  of the normal part of the variation field, and it vanishes for tangential variation fields
-  (`TauCeti.Manifold.IsFixedEndpointVariation.hasDerivAt_deriv_toReal_pathELength_of_mem_span`).
+* {forward}`TauCeti.Manifold.hasDerivAt_deriv_norm_curveVelocity`: the second transverse derivative
+  of the speed at a regular parameter.
+* {forward}`TauCeti.Manifold.hasDerivAt_deriv_toReal_pathELength_of_curveVelocity_ne_zero`: the
+  second variation of length of a regular curve, as the integral of the second transverse
+  derivatives of the speed.
+* {forward}`TauCeti.Manifold.hasDerivAt_deriv_toReal_pathELength`: the second variation of length of
+  a constant-speed curve, in terms of the second variation of energy.
+* {forward}`TauCeti.Manifold.hasDerivAt_deriv_toReal_pathELength_of_norm_curveVelocity_eq_one`: *the
+  second variation of length* of a unit-speed geodesic with free endpoints, and its constant-speed
+  version {forward}`TauCeti.Manifold.hasDerivAt_deriv_toReal_pathELength_of_acceleration_eq_zero`.
+* {forward (full := TauCeti.Manifold.IsFixedEndpointVariation.hasDerivAt_deriv_toReal_pathELength_of_norm_curveVelocity_eq_one)}`IsFixedEndpointVariation.hasDerivAt_deriv_toReal_pathELength_of_norm_curveVelocity_eq_one`:
+  with fixed endpoints, the second variation of length of a unit-speed geodesic is the index form of
+  the normal part of the variation field, and it vanishes for tangential variation fields
+  ({forward}`TauCeti.Manifold.IsFixedEndpointVariation.hasDerivAt_deriv_toReal_pathELength_of_mem_span`).
 * `hasDerivAt_deriv_toReal_pathELength_of_isGeodesicCurveOn`,
-  `IsFixedEndpointVariation.hasDerivAt_deriv_toReal_pathELength_of_isGeodesicCurveOn`,
-  `hasDerivAt_deriv_toReal_pathELength_of_isGeodesicCurveOn_of_curveVelocityLift_eq`,
-  `hasDerivAt_deriv_toReal_pathELength_of_isGeodesicCurveOn_of_mem_span_curveVelocity`,
-  and `IsGeodesicCurveOn.hasDerivAt_deriv_toReal_pathELength_exponentialVariation`:
+  {forward (full := TauCeti.Manifold.IsFixedEndpointVariation.hasDerivAt_deriv_toReal_pathELength_of_isGeodesicCurveOn)}`IsFixedEndpointVariation.hasDerivAt_deriv_toReal_pathELength_of_isGeodesicCurveOn`,
+  {forward (full := TauCeti.Manifold.hasDerivAt_deriv_toReal_pathELength_of_isGeodesicCurveOn_of_curveVelocityLift_eq)}`hasDerivAt_deriv_toReal_pathELength_of_isGeodesicCurveOn_of_curveVelocityLift_eq`,
+  {forward (full := TauCeti.Manifold.hasDerivAt_deriv_toReal_pathELength_of_isGeodesicCurveOn_of_mem_span_curveVelocity)}`hasDerivAt_deriv_toReal_pathELength_of_isGeodesicCurveOn_of_mem_span_curveVelocity`,
+  and
+  {forward (full := TauCeti.Manifold.IsGeodesicCurveOn.hasDerivAt_deriv_toReal_pathELength_exponentialVariation)}`IsGeodesicCurveOn.hasDerivAt_deriv_toReal_pathELength_exponentialVariation`:
   second variation of length along `IsGeodesicCurveOn` geodesics, smoothly closed variations, and
   exponential variations.
 * `indexForm_sub_starProjection_nonneg_of_isLocalMin_pathELength`,
-  `IsFixedEndpointVariation.indexForm_sub_starProjection_nonneg_of_isLocalMin_pathELength`,
-  `indexForm_sub_starProjection_nonneg_of_isLocalMin_pathELength_of_curveVelocityLift_eq`,
-  `indexForm_sub_starProjection_nonneg_of_isLocalMin_pathELength_exponentialVariation`,
-  and `eventually_pathELength_exponentialVariation_lt_of_indexForm_sub_starProjection_neg`:
+  {forward (full := TauCeti.Manifold.IsFixedEndpointVariation.indexForm_sub_starProjection_nonneg_of_isLocalMin_pathELength)}`IsFixedEndpointVariation.indexForm_sub_starProjection_nonneg_of_isLocalMin_pathELength`,
+  {forward (full := TauCeti.Manifold.indexForm_sub_starProjection_nonneg_of_isLocalMin_pathELength_of_curveVelocityLift_eq)}`indexForm_sub_starProjection_nonneg_of_isLocalMin_pathELength_of_curveVelocityLift_eq`,
+  {forward (full := TauCeti.Manifold.indexForm_sub_starProjection_nonneg_of_isLocalMin_pathELength_exponentialVariation)}`indexForm_sub_starProjection_nonneg_of_isLocalMin_pathELength_exponentialVariation`,
+  and
+  {forward (full := TauCeti.Manifold.eventually_pathELength_exponentialVariation_lt_of_indexForm_sub_starProjection_neg)}`eventually_pathELength_exponentialVariation_lt_of_indexForm_sub_starProjection_neg`:
   normal index-form nonnegativity at local minima of length and strict `pathELength` shortening.
 
 ## References
 
-* J. Cheeger, D. G. Ebin, *Comparison Theorems in Riemannian Geometry*, North-Holland, 1975,
+* J. Cheeger, D. G. Ebin, _Comparison Theorems in Riemannian Geometry_, North-Holland, 1975,
   Ch. 1, the second variation formula for arc length.
-* J. M. Lee, *Introduction to Riemannian Manifolds*, GTM 176, 2nd ed., 2018, Ch. 10, the second
+* J. M. Lee, _Introduction to Riemannian Manifolds_, GTM 176, 2nd ed., 2018, Ch. 10, the second
   variation formula.
 -/
 
@@ -108,13 +113,13 @@ variable
 
 /-! ### The second transverse derivative of the speed -/
 
-/-- **The second transverse derivative of the speed.** At a parameter `t` where the family is `C³`
-and the central curve `γ = F 0` has nonzero velocity, the derivative at `s = 0` of
+/-- *The second transverse derivative of the speed.* At a parameter {lean}`t` where the family is
+$`C^3` and the central curve $`\gamma = F 0` has nonzero velocity, the derivative at $`s = 0` of
 `s ↦ d/ds ‖∂_t F (s, t)‖` is
 
 `(I_t(V, V) + ⟪D_t A(t), γ'(t)⟫) / ‖γ'(t)‖ - ⟪D_t V(t), γ'(t)⟫² / ‖γ'(t)‖³`,
 
-where `V` is the variation field, `A(r) = D_s ∂_s F (0, r)` is the transverse acceleration and
+where $`V` is the variation field, `A(r) = D_s ∂_s F (0, r)` is the transverse acceleration and
 `I_t(V, V) = ‖D_t V‖² - ⟪R(V, γ') γ', V⟫` is the integrand of the index form. -/
 theorem hasDerivAt_deriv_norm_curveVelocity {t : ℝ}
     (hF : ContMDiffAt 𝓘(ℝ, ℝ × ℝ) I 3 (fun z : ℝ × ℝ ↦ F z.1 z.2) (0, t))
@@ -154,9 +159,9 @@ theorem hasDerivAt_deriv_norm_curveVelocity {t : ℝ}
 /-! ### Differentiating the length twice -/
 
 omit [FiniteDimensional ℝ E] [T2Space M] in
-/-- **Differentiating the length twice under the integral sign.** For a family which is `C³` at
-every point of `{0} × [a, b]` and whose central curve has nonzero velocity on `[a, b]`, the
-derivative of the length of `F s` has at `s = 0` the derivative the integral of the second
+/-- *Differentiating the length twice under the integral sign.* For a family which is $`C^3` at
+every point of `{0} × [a, b]` and whose central curve has nonzero velocity on $`[a, b]`, the
+derivative of the length of `F s` has at $`s = 0` the derivative the integral of the second
 transverse derivatives of the speed. -/
 private theorem hasDerivAt_deriv_toReal_pathELength_integral {a b : ℝ} (hab : a ≤ b)
     (hF : ∀ t ∈ Icc a b, ContMDiffAt 𝓘(ℝ, ℝ × ℝ) I 3 (fun z : ℝ × ℝ ↦ F z.1 z.2) (0, t))
@@ -168,14 +173,14 @@ private theorem hasDerivAt_deriv_toReal_pathELength_integral {a b : ℝ} (hab : 
   exact (TauCeti.hasDerivAt_deriv_intervalIntegral_of_contDiffOn hWo hL hsub).2
     |>.congr_of_eventuallyEq hlength.deriv
 
-/-- **The second variation of length of a regular curve.** Let `F` be a two-parameter family which
-is `C³` at every point of `{0} × [a, b]`, whose central curve `γ = F 0` has nonzero velocity on
-`[a, b]`. Then the derivative of the length of `F s` between `a` and `b` is differentiable at
-`s = 0`, with derivative
+/-- *The second variation of length of a regular curve.* Let {lean}`F` be a two-parameter family
+which is $`C^3` at every point of `{0} × [a, b]`, whose central curve $`\gamma = F 0` has nonzero
+velocity on $`[a, b]`. Then the derivative of the length of `F s` between {lean}`a` and {lean}`b` is
+differentiable at $`s = 0`, with derivative
 
 `∫_a^b (I_t(V, V) + ⟪D_t A, γ'⟫) / ‖γ'‖ - ⟪D_t V, γ'⟫² / ‖γ'‖³ dt`,
 
-where `V` is the variation field, `A(t) = D_s ∂_s F (0, t)` the transverse acceleration and `I_t`
+where $`V` is the variation field, `A(t) = D_s ∂_s F (0, t)` the transverse acceleration and $`I_t`
 the integrand of the index form. The endpoints of the curves `F s` are not required to be fixed. -/
 theorem hasDerivAt_deriv_toReal_pathELength_of_curveVelocity_ne_zero {a b : ℝ} (hab : a ≤ b)
     (hF : ∀ t ∈ Icc a b, ContMDiffAt 𝓘(ℝ, ℝ × ℝ) I 3 (fun z : ℝ × ℝ ↦ F z.1 z.2) (0, t))
@@ -193,17 +198,16 @@ theorem hasDerivAt_deriv_toReal_pathELength_of_curveVelocity_ne_zero {a b : ℝ}
       rw [uIcc_of_le hab] at ht
       exact (hasDerivAt_deriv_norm_curveVelocity (hF t ht) (hγ t ht)).deriv)
 
-/-- **The second variation of length of a constant-speed curve.** Let `F` be a two-parameter
-family which is `C³` at every point of `{0} × [a, b]`, whose central curve `γ = F 0` has constant
-speed `C > 0` on `[a, b]`. Then the derivative of the length of `F s` between `a` and `b` is
-differentiable at `s = 0`, with derivative
+/-- *The second variation of length of a constant-speed curve.* Let {lean}`F` be a two-parameter
+family which is $`C^3` at every point of `{0} × [a, b]`, whose central curve $`\gamma = F 0` has
+constant speed $`C > 0` on $`[a, b]`. Then the derivative of the length of `F s` between {lean}`a`
+and {lean}`b` is differentiable at $`s = 0`, with derivative
 
-`(I(V, V) + ⟪A(b), γ'(b)⟫ - ⟪A(a), γ'(a)⟫ - ∫_a^b ⟪A, D_t γ'⟫ dt) / C -
-  (∫_a^b ⟪D_t V, γ'⟫² dt) / C³`,
+`(I(V, V) + ⟪A(b), γ'(b)⟫ - ⟪A(a), γ'(a)⟫ - ∫_a^b ⟪A, D_t γ'⟫ dt) / C - (∫_a^b ⟪D_t V, γ'⟫² dt) / C³`,
 
-where `I` is the index form, `V` the variation field and `A(t) = D_s ∂_s F (0, t)` the transverse
-acceleration. The first term is the second variation of energy
-`TauCeti.Manifold.hasDerivAt_deriv_energy` divided by `C`. -/
+where {lean}`I` is the index form, $`V` the variation field and `A(t) = D_s ∂_s F (0, t)` the
+transverse acceleration. The first term is the second variation of energy
+{name}`TauCeti.Manifold.hasDerivAt_deriv_energy` divided by {lean}`C`. -/
 theorem hasDerivAt_deriv_toReal_pathELength {a b : ℝ} (hab : a ≤ b)
     (hF : ∀ t ∈ Icc a b, ContMDiffAt 𝓘(ℝ, ℝ × ℝ) I 3 (fun z : ℝ × ℝ ↦ F z.1 z.2) (0, t))
     {C : ℝ} (hC : 0 < C) (hγ : ∀ t ∈ Icc a b, ‖curveVelocity I (F 0) t‖ = C) :
@@ -246,13 +250,14 @@ theorem hasDerivAt_deriv_toReal_pathELength {a b : ℝ} (hab : a ≤ b)
 
 /-! ### The second variation of length along a geodesic -/
 
-/-- **The second variation of length of a constant-speed geodesic.** Let `F` be a two-parameter
-family which is `C³` at every point of `{0} × [a, b]`, whose central curve `γ = F 0` has
-vanishing covariant acceleration on `(a, b)` and constant speed `C > 0` on `[a, b]`. Let
-`V^⊥ = V - proj_{γ'} V` be the normal part of the variation field `V`, and `A(t) = D_s ∂_s F (0, t)`
-the transverse acceleration. Then the derivative of the length of `F s` between `a` and `b` is
-differentiable at `s = 0`, with derivative `(I(V^⊥, V^⊥) + ⟪A(b), γ'(b)⟫ - ⟪A(a), γ'(a)⟫) / C`,
-where `I` is the index form. The endpoints of the curves `F s` are not required to be fixed. -/
+/-- *The second variation of length of a constant-speed geodesic.* Let {lean}`F` be a two-parameter
+family which is $`C^3` at every point of `{0} × [a, b]`, whose central curve $`\gamma = F 0` has
+vanishing covariant acceleration on $`(a, b)` and constant speed $`C > 0` on $`[a, b]`. Let
+`V^⊥ = V - proj_{γ'} V` be the normal part of the variation field $`V`, and
+`A(t) = D_s ∂_s F (0, t)` the transverse acceleration. Then the derivative of the length of `F s`
+between {lean}`a` and {lean}`b` is differentiable at $`s = 0`, with derivative
+`(I(V^⊥, V^⊥) + ⟪A(b), γ'(b)⟫ - ⟪A(a), γ'(a)⟫) / C`, where {lean}`I` is the index form. The
+endpoints of the curves `F s` are not required to be fixed. -/
 theorem hasDerivAt_deriv_toReal_pathELength_of_acceleration_eq_zero {a b : ℝ} (hab : a ≤ b)
     (hF : ∀ t ∈ Icc a b, ContMDiffAt 𝓘(ℝ, ℝ × ℝ) I 3 (fun z : ℝ × ℝ ↦ F z.1 z.2) (0, t))
     (hacc : ∀ t ∈ Ioo a b, acceleration (leviCivitaConnection I M) (F 0) t = 0)
@@ -318,14 +323,14 @@ theorem hasDerivAt_deriv_toReal_pathELength_of_acceleration_eq_zero {a b : ℝ} 
   field_simp
   ring
 
-/-- **The second variation of length of a unit-speed geodesic.** Let `F` be a two-parameter family
-which is `C³` at every point of `{0} × [a, b]`, whose central curve `γ = F 0` has vanishing
-covariant acceleration on `(a, b)` and unit speed on `[a, b]`. Then the derivative of the length
-of `F s` between `a` and `b` is differentiable at `s = 0`, with derivative
+/-- *The second variation of length of a unit-speed geodesic.* Let {lean}`F` be a two-parameter
+family which is $`C^3` at every point of `{0} × [a, b]`, whose central curve $`\gamma = F 0` has
+vanishing covariant acceleration on $`(a, b)` and unit speed on $`[a, b]`. Then the derivative of
+the length of `F s` between {lean}`a` and {lean}`b` is differentiable at $`s = 0`, with derivative
 
 `∫_a^b (‖D_t V^⊥‖² - ⟪R(V^⊥, γ') γ', V^⊥⟫) dt + ⟪A(b), γ'(b)⟫ - ⟪A(a), γ'(a)⟫`,
 
-where `V^⊥ = V - ⟪V, γ'⟫ γ'` is the normal part of the variation field `V`, written as
+where `V^⊥ = V - ⟪V, γ'⟫ γ'` is the normal part of the variation field $`V`, written as
 `V - proj_{γ'} V`, and `A(t) = D_s ∂_s F (0, t)` is the transverse acceleration. The integral is
 the index form of `V^⊥`. The endpoints of the curves `F s` are not required to be fixed. -/
 theorem hasDerivAt_deriv_toReal_pathELength_of_norm_curveVelocity_eq_one {a b : ℝ}
@@ -345,11 +350,11 @@ theorem hasDerivAt_deriv_toReal_pathELength_of_norm_curveVelocity_eq_one {a b : 
   simpa only [div_one] using
     hasDerivAt_deriv_toReal_pathELength_of_acceleration_eq_zero hab hF hacc zero_lt_one hγ
 
-/-- **The second variation of length with fixed endpoints.** For a `C³` variation `F` with fixed
-endpoints of a curve `γ = F 0` which has vanishing covariant acceleration on `(a, b)` and unit
-speed on `[a, b]`, the derivative of the length of `F s` between `a` and `b` is differentiable at
-`s = 0`, with derivative the index form `I(V^⊥, V^⊥)` of the normal part
-`V^⊥ = V - proj_{γ'} V` of the variation field `V`. -/
+/-- *The second variation of length with fixed endpoints.* For a $`C^3` variation {lean}`F` with
+fixed endpoints of a curve $`\gamma = F 0` which has vanishing covariant acceleration on $`(a, b)`
+and unit speed on $`[a, b]`, the derivative of the length of `F s` between {lean}`a` and {lean}`b`
+is differentiable at $`s = 0`, with derivative the index form `I(V^⊥, V^⊥)` of the normal part
+`V^⊥ = V - proj_{γ'} V` of the variation field $`V`. -/
 theorem IsFixedEndpointVariation.hasDerivAt_deriv_toReal_pathELength_of_norm_curveVelocity_eq_one
     {a b : ℝ} (hab : a ≤ b) (hF : IsFixedEndpointVariation I 3 F a b)
     (hacc : ∀ t ∈ Ioo a b, acceleration (leviCivitaConnection I M) (F 0) t = 0)
@@ -370,10 +375,11 @@ theorem IsFixedEndpointVariation.hasDerivAt_deriv_toReal_pathELength_of_norm_cur
     TauCeti.Manifold.hasDerivAt_deriv_toReal_pathELength_of_norm_curveVelocity_eq_one hab hF' hacc
       hγ
 
-/-- **Tangential variations do not change length to second order.** For a `C³` variation `F` with
-fixed endpoints of a curve `γ = F 0` which has vanishing covariant acceleration on `(a, b)` and
-unit speed on `[a, b]`, if the variation field is tangent to `γ` on `(a, b)`, as for a family of
-reparametrizations, then the second derivative of the length of `F s` vanishes at `s = 0`. -/
+/-- *Tangential variations do not change length to second order.* For a $`C^3` variation {lean}`F`
+with fixed endpoints of a curve $`\gamma = F 0` which has vanishing covariant acceleration on
+$`(a, b)` and unit speed on $`[a, b]`, if the variation field is tangent to $`\gamma` on $`(a, b)`,
+as for a family of reparametrizations, then the second derivative of the length of `F s` vanishes at
+$`s = 0`. -/
 theorem IsFixedEndpointVariation.hasDerivAt_deriv_toReal_pathELength_of_mem_span
     {a b : ℝ} (hab : a ≤ b) (hF : IsFixedEndpointVariation I 3 F a b)
     (hacc : ∀ t ∈ Ioo a b, acceleration (leviCivitaConnection I M) (F 0) t = 0)
@@ -396,9 +402,9 @@ theorem IsFixedEndpointVariation.hasDerivAt_deriv_toReal_pathELength_of_mem_span
       (fun t ht ↦ heq_of_eq (hpt t ht))
   rw [hzero, indexForm_fun_zero_left]
 
-/-- **Second variation of length of a constant-speed geodesic.** Let `F` be `C³` along
-`{0} × [a, b]` with `a ≤ b`, whose central curve `γ = F 0` is a geodesic on `(a, b)` of constant
-speed `C > 0` on `[a, b]`. Then
+/-- *Second variation of length of a constant-speed geodesic.* Let {lean}`F` be $`C^3` along
+`{0} × [a, b]` with $`a \le b`, whose central curve $`\gamma = F 0` is a geodesic on $`(a, b)` of
+constant speed $`C > 0` on $`[a, b]`. Then
 
 `d²/ds² L(F s) |₀ = (I(V^⊥, V^⊥) + ⟪A(b), γ'(b)⟫ - ⟪A(a), γ'(a)⟫) / C`,
 
@@ -424,10 +430,10 @@ theorem hasDerivAt_deriv_toReal_pathELength_of_isGeodesicCurveOn {a b : ℝ} (ha
     exact hγ.accelerationWithin_eq_zero t ht
   exact hasDerivAt_deriv_toReal_pathELength_of_acceleration_eq_zero hab hF hacc hC hspeed
 
-/-- **Second variation of length for a fixed-endpoint variation of a constant-speed geodesic.** For
-a `C³` fixed-endpoint variation `F` on `[a, b]` (`a ≤ b`) whose central curve `γ = F 0` is a
-geodesic on `(a, b)` of constant speed `C > 0` on `[a, b]`, the second derivative of length at
-`s = 0` is `I(V^⊥, V^⊥) / C`. -/
+/-- *Second variation of length for a fixed-endpoint variation of a constant-speed geodesic.* For a
+$`C^3` fixed-endpoint variation {lean}`F` on $`[a, b]` ($`a \le b`) whose central curve
+$`\gamma = F 0` is a geodesic on $`(a, b)` of constant speed $`C > 0` on $`[a, b]`, the second
+derivative of length at $`s = 0` is `I(V^⊥, V^⊥) / C`. -/
 theorem IsFixedEndpointVariation.hasDerivAt_deriv_toReal_pathELength_of_isGeodesicCurveOn
     {a b : ℝ} (hab : a ≤ b) (hF : IsFixedEndpointVariation I 3 F a b)
     (hγ : IsGeodesicCurveOn I (F 0) (Ioo a b))
@@ -442,11 +448,13 @@ theorem IsFixedEndpointVariation.hasDerivAt_deriv_toReal_pathELength_of_isGeodes
     (fun t ht ↦ hF.contMDiffAt t (by rwa [uIcc_of_le hab])) hγ hC hspeed).congr_deriv ?_
   simp [hF.acceleration_left_eq_zero, hF.acceleration_right_eq_zero]
 
-/-- **Second variation of length of a smoothly closed geodesic.** If `F` is `C³` along
-`{0} × [a, b]` (`a ≤ b`), its nearby curves are closed (`F s a = F s b` near `0`), and its central
-curve `γ = F 0` is a geodesic on `(a, b)` of constant speed `C > 0` on `[a, b]` with matching
-endpoint velocity lifts `curveVelocityLift I γ a = curveVelocityLift I γ b`, then the boundary
-transverse-acceleration pairings cancel and `d²/ds² L(F s) |₀ = I(V^⊥, V^⊥) / C`. -/
+/-- *Second variation of length of a smoothly closed geodesic.* If {lean}`F` is $`C^3` along
+`{0} × [a, b]` ($`a \le b`), its nearby curves are closed (`F s a = F s b` near $`0`), and its
+central curve $`\gamma = F 0` is a geodesic on $`(a, b)` of constant speed $`C > 0` on $`[a, b]`
+with matching endpoint velocity lifts
+$`\operatorname{curveVelocityLift}(I, \gamma, a) = \operatorname{curveVelocityLift}(I, \gamma, b)`,
+then the boundary transverse-acceleration pairings cancel and `d²/ds² L(F s) |₀ = I(V^⊥, V^⊥) / C`.
+-/
 theorem hasDerivAt_deriv_toReal_pathELength_of_isGeodesicCurveOn_of_curveVelocityLift_eq
     {a b : ℝ} (hab : a ≤ b)
     (hF : ∀ t ∈ Icc a b, ContMDiffAt 𝓘(ℝ, ℝ × ℝ) I 3 (fun z : ℝ × ℝ ↦ F z.1 z.2) (0, t))
@@ -465,9 +473,9 @@ theorem hasDerivAt_deriv_toReal_pathELength_of_isGeodesicCurveOn_of_curveVelocit
   rw [inner_acceleration_fst_curveVelocity_eq_of_curveVelocityLift_eq hper hvel,
     add_sub_cancel_right]
 
-/-- **Tangential fields contribute no normal index term to the second variation of length.** Along
-a constant-speed geodesic (`C > 0`) on `(a, b)` (`a ≤ b`), if the variation field `V` is tangential
-on `(a, b)`, then `I(V^⊥, V^⊥) = 0`, leaving only the boundary term
+/-- *Tangential fields contribute no normal index term to the second variation of length.* Along a
+constant-speed geodesic ($`C > 0`) on $`(a, b)` ($`a \le b`), if the variation field $`V` is
+tangential on $`(a, b)`, then `I(V^⊥, V^⊥) = 0`, leaving only the boundary term
 `(⟪A(b), γ'(b)⟫ - ⟪A(a), γ'(a)⟫) / C` (so the second variation vanishes when the endpoint pairings
 cancel). -/
 theorem hasDerivAt_deriv_toReal_pathELength_of_isGeodesicCurveOn_of_mem_span_curveVelocity
@@ -491,10 +499,10 @@ theorem hasDerivAt_deriv_toReal_pathELength_of_isGeodesicCurveOn_of_mem_span_cur
 
 /-! ### Nonnegativity of `I(V^⊥, V^⊥)` at local minima of length -/
 
-/-- **Nonnegativity of `I(V^⊥, V^⊥)` at a local minimum of length.** Let `F` be `C³` along
-`{0} × [a, b]` (`a ≤ b`), whose central curve `γ = F 0` is a geodesic on `(a, b)` of constant speed
-`C > 0` on `[a, b]` with endpoint transverse-acceleration pairings satisfying
-`⟪A(b), γ'(b)⟫ ≤ ⟪A(a), γ'(a)⟫`. If `s ↦ pathELength I (F s) a b` has a local minimum at `s = 0`,
+/-- *Nonnegativity of `I(V^⊥, V^⊥)` at a local minimum of length.* Let {lean}`F` be $`C^3` along
+`{0} × [a, b]` ($`a \le b`), whose central curve $`\gamma = F 0` is a geodesic on $`(a, b)` of
+constant speed $`C > 0` on $`[a, b]` with endpoint transverse-acceleration pairings satisfying
+`⟪A(b), γ'(b)⟫ ≤ ⟪A(a), γ'(a)⟫`. If `s ↦ pathELength I (F s) a b` has a local minimum at $`s = 0`,
 then `0 ≤ I(V^⊥, V^⊥)`. -/
 theorem indexForm_sub_starProjection_nonneg_of_isLocalMin_pathELength {a b : ℝ} (hab : a ≤ b)
     (hF : ∀ t ∈ Icc a b, ContMDiffAt 𝓘(ℝ, ℝ × ℝ) I 3 (fun z : ℝ × ℝ ↦ F z.1 z.2) (0, t))
@@ -522,10 +530,10 @@ theorem indexForm_sub_starProjection_nonneg_of_isLocalMin_pathELength {a b : ℝ
     div_nonneg_iff] at hnn
   linarith [hnn.resolve_right (not_and_of_not_right _ hC.not_ge) |>.1]
 
-/-- **Nonnegativity of `I(V^⊥, V^⊥)` at a local minimum of length for fixed endpoints.** If `F` is
-a `C³` fixed-endpoint variation on `[a, b]` (`a ≤ b`) of a geodesic `γ = F 0` on `(a, b)` of
-constant speed `C > 0` on `[a, b]` and `s ↦ pathELength I (F s) a b` has a local minimum at
-`s = 0`, then `0 ≤ I(V^⊥, V^⊥)`. -/
+/-- *Nonnegativity of `I(V^⊥, V^⊥)` at a local minimum of length for fixed endpoints.* If {lean}`F`
+is a $`C^3` fixed-endpoint variation on $`[a, b]` ($`a \le b`) of a geodesic $`\gamma = F 0` on
+$`(a, b)` of constant speed $`C > 0` on $`[a, b]` and `s ↦ pathELength I (F s) a b` has a local
+minimum at $`s = 0`, then `0 ≤ I(V^⊥, V^⊥)`. -/
 theorem IsFixedEndpointVariation.indexForm_sub_starProjection_nonneg_of_isLocalMin_pathELength
     {a b : ℝ} (hab : a ≤ b) (hF : IsFixedEndpointVariation I 3 F a b)
     (hγ : IsGeodesicCurveOn I (F 0) (Ioo a b))
@@ -540,10 +548,10 @@ theorem IsFixedEndpointVariation.indexForm_sub_starProjection_nonneg_of_isLocalM
     (fun t ht ↦ hF.contMDiffAt t (by rwa [uIcc_of_le hab])) hγ hC hspeed
     (by simp [hF.acceleration_left_eq_zero, hF.acceleration_right_eq_zero]) hmin
 
-/-- **Nonnegativity of `I(V^⊥, V^⊥)` at a local minimum of length for closed geodesics.** If `F` is
-`C³` along `{0} × [a, b]` (`a ≤ b`) with `F s a = F s b` near `0`, `γ = F 0` is a geodesic on
-`(a, b)` of constant speed `C > 0` on `[a, b]` with matching endpoint velocity lifts, and
-`s ↦ pathELength I (F s) a b` has a local minimum at `s = 0`, then `0 ≤ I(V^⊥, V^⊥)`. -/
+/-- *Nonnegativity of `I(V^⊥, V^⊥)` at a local minimum of length for closed geodesics.* If {lean}`F`
+is $`C^3` along `{0} × [a, b]` ($`a \le b`) with `F s a = F s b` near $`0`, $`\gamma = F 0` is a
+geodesic on $`(a, b)` of constant speed $`C > 0` on $`[a, b]` with matching endpoint velocity lifts,
+and `s ↦ pathELength I (F s) a b` has a local minimum at $`s = 0`, then `0 ≤ I(V^⊥, V^⊥)`. -/
 theorem indexForm_sub_starProjection_nonneg_of_isLocalMin_pathELength_of_curveVelocityLift_eq
     {a b : ℝ} (hab : a ≤ b)
     (hF : ∀ t ∈ Icc a b, ContMDiffAt 𝓘(ℝ, ℝ × ℝ) I 3 (fun z : ℝ × ℝ ↦ F z.1 z.2) (0, t))
@@ -568,10 +576,10 @@ variable [I.Boundaryless] {γ : ℝ → M} {V : ∀ t, TangentSpace I (γ t)}
 
 namespace IsGeodesicCurveOn
 
-/-- **Second variation of length along an exponential variation of a constant-speed geodesic.** For
-a geodesic `γ` on `(a, b)` of constant speed `C > 0` on `(a, b)` (`a ≤ b`) and any field `V` along
-`γ` whose lift to the tangent bundle is `C³` on `[a, b]` (even with moving endpoints),
-`d²/ds² L(exp_(γ ·) (s • V ·)) |₀ = I(V^⊥, V^⊥) / C`. -/
+/-- *Second variation of length along an exponential variation of a constant-speed geodesic.* For a
+geodesic {lean}`γ` on $`(a, b)` of constant speed $`C > 0` on $`(a, b)` ($`a \le b`) and any field
+{lean}`V` along {lean}`γ` whose lift to the tangent bundle is $`C^3` on $`[a, b]` (even with moving
+endpoints), `d²/ds² L(exp_(γ ·) (s • V ·)) |₀ = I(V^⊥, V^⊥) / C`. -/
 theorem hasDerivAt_deriv_toReal_pathELength_exponentialVariation
     {a b : ℝ} (hγ : IsGeodesicCurveOn I γ (Ioo a b)) (hab : a ≤ b)
     (hV : ContMDiffOn 𝓘(ℝ, ℝ) I.tangent 3
@@ -608,10 +616,10 @@ theorem hasDerivAt_deriv_toReal_pathELength_exponentialVariation
     (fun t ht ↦ hEq t (uIoo_subset_uIcc_self ht))
     (fun t ht ↦ hEq t (uIoo_subset_uIcc_self ht))))
 
-/-- **Second variation of length along an exponential variation of a unit-speed geodesic.** For a
-geodesic `γ` on `(a, b)` of unit speed on `(a, b)` (`a ≤ b`) and any field `V` along `γ` whose lift
-to the tangent bundle is `C³` on `[a, b]` (with free or fixed endpoints),
-`d²/ds² L(exp_(γ ·) (s • V ·)) |₀ = I(V^⊥, V^⊥)` where `V^⊥ = V - ⟪V, γ'⟫ γ'`. -/
+/-- *Second variation of length along an exponential variation of a unit-speed geodesic.* For a
+geodesic {lean}`γ` on $`(a, b)` of unit speed on $`(a, b)` ($`a \le b`) and any field {lean}`V`
+along {lean}`γ` whose lift to the tangent bundle is $`C^3` on $`[a, b]` (with free or fixed
+endpoints), `d²/ds² L(exp_(γ ·) (s • V ·)) |₀ = I(V^⊥, V^⊥)` where `V^⊥ = V - ⟪V, γ'⟫ γ'`. -/
 theorem hasDerivAt_deriv_toReal_pathELength_exponentialVariation_of_norm_curveVelocity_eq_one
     {a b : ℝ} (hγ : IsGeodesicCurveOn I γ (Ioo a b)) (hab : a ≤ b)
     (hV : ContMDiffOn 𝓘(ℝ, ℝ) I.tangent 3
@@ -626,10 +634,10 @@ theorem hasDerivAt_deriv_toReal_pathELength_exponentialVariation_of_norm_curveVe
   rw [indexForm_sub_starProjection_eq_of_norm_curveVelocity_eq_one (by rwa [uIoo_of_le hab]) V V,
     div_one]
 
-/-- **Second variation of length along a normal exponential variation.** For a geodesic `γ` on
-`(a, b)` of constant speed `C > 0` on `(a, b)` (`a ≤ b`) and a field `V` along `γ` with a `C³` lift
-on `[a, b]` which is orthogonal to `γ'` on `(a, b)`, the normal component of `V` agrees with `V`
-on `(a, b)`, which suffices for equality of the index forms, so
+/-- *Second variation of length along a normal exponential variation.* For a geodesic {lean}`γ` on
+$`(a, b)` of constant speed $`C > 0` on $`(a, b)` ($`a \le b`) and a field {lean}`V` along {lean}`γ`
+with a $`C^3` lift on $`[a, b]` which is orthogonal to $`\gamma'` on $`(a, b)`, the normal component
+of {lean}`V` agrees with {lean}`V` on $`(a, b)`, which suffices for equality of the index forms, so
 `d²/ds² L(exp_(γ ·) (s • V ·)) |₀ = I(V, V) / C`. -/
 theorem hasDerivAt_deriv_toReal_pathELength_exponentialVariation_of_orthogonal
     {a b : ℝ} (hγ : IsGeodesicCurveOn I γ (Ioo a b)) (hab : a ≤ b)
@@ -647,10 +655,11 @@ theorem hasDerivAt_deriv_toReal_pathELength_exponentialVariation_of_orthogonal
 
 end IsGeodesicCurveOn
 
-/-- **Nonnegativity of `I(V^⊥, V^⊥)` at a local minimum of length along an exponential variation.**
-Let `γ` be a geodesic on `(a, b)` of constant speed `C > 0` on `(a, b)` (`a ≤ b`), and `V` a field
-along `γ` with a `C³` lift on `[a, b]`. If `s ↦ pathELength I (exponentialVariation I γ V s) a b`
-has a local minimum at `s = 0`, then `0 ≤ I(V^⊥, V^⊥)`. -/
+/-- *Nonnegativity of `I(V^⊥, V^⊥)` at a local minimum of length along an exponential variation.*
+Let {lean}`γ` be a geodesic on $`(a, b)` of constant speed $`C > 0` on $`(a, b)` ($`a \le b`), and
+{lean}`V` a field along {lean}`γ` with a $`C^3` lift on $`[a, b]`. If
+`s ↦ pathELength I (exponentialVariation I γ V s) a b` has a local minimum at $`s = 0`, then
+`0 ≤ I(V^⊥, V^⊥)`. -/
 theorem indexForm_sub_starProjection_nonneg_of_isLocalMin_pathELength_exponentialVariation
     {a b : ℝ} (hab : a ≤ b)
     (hV : ContMDiffOn 𝓘(ℝ, ℝ) I.tangent 3
@@ -669,11 +678,13 @@ theorem indexForm_sub_starProjection_nonneg_of_isLocalMin_pathELength_exponentia
   rw [(hγ.hasDerivAt_deriv_toReal_pathELength_exponentialVariation hab hV hC hspeed).deriv] at hnn
   exact (div_nonneg_iff.mp hnn).resolve_right (not_and_of_not_right _ hC.not_ge) |>.1
 
-/-- **Negative normal index form strictly decreases `pathELength`.** Let `γ` be a geodesic on
-`(a, b)` of constant speed `C > 0` on `(a, b)` (`a ≤ b`), and `V` a field along `γ` with a `C³`
-lift on `[a, b]` whose endpoint pairings satisfy `⟪V(b), γ'_[a,b](b)⟫ = ⟪V(a), γ'_[a,b](a)⟫`. If
-`I(V^⊥, V^⊥) < 0`, then for every sufficiently small `s ≠ 0` the curve `exp_(γ ·) (s • V ·)` has
-strictly smaller `pathELength` (in `ℝ≥0∞`) than `γ`. -/
+/-- *Negative normal index form strictly decreases
+{name (full := Manifold.pathELength)}`pathELength`.* Let {lean}`γ` be a geodesic on $`(a, b)` of
+constant speed $`C > 0` on $`(a, b)` ($`a \le b`), and {lean}`V` a field along {lean}`γ` with a
+$`C^3` lift on $`[a, b]` whose endpoint pairings satisfy
+`⟪V(b), γ'_[a,b](b)⟫ = ⟪V(a), γ'_[a,b](a)⟫`. If `I(V^⊥, V^⊥) < 0`, then for every sufficiently small
+$`s \ne 0` the curve $`\exp_{\gamma \cdot} (s \cdot V \cdot)` has strictly smaller
+{name (full := Manifold.pathELength)}`pathELength` (in $`\mathbb{R}\ge0\infty`) than {lean}`γ`. -/
 theorem eventually_pathELength_exponentialVariation_lt_of_indexForm_sub_starProjection_neg
     {a b : ℝ} (hab : a ≤ b)
     (hV : ContMDiffOn 𝓘(ℝ, ℝ) I.tangent 3

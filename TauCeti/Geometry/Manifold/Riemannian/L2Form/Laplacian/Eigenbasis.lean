@@ -8,51 +8,54 @@ module
 public import TauCeti.Geometry.Manifold.Riemannian.L2Form.Laplacian.CompactResolvent
 import TauCeti.Analysis.InnerProductSpace.LinearPMap.Eigenbasis
 import TauCeti.Analysis.InnerProductSpace.LinearPMap.Spectral.Cutoff
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The eigenform decomposition of the Hodge Laplacian
 
-Let `M` be a compact oriented Riemannian manifold without boundary, modelled on `ℝⁿ`, with a smooth
-metric, of dimension `m = k + 2 + l`, and let `Δ` be the self-adjoint Hodge Laplacian on the space
-`L²Ωᵏ⁺¹(M)` of square-integrable `(k + 1)`-forms (`TauCeti.L2Form.hodgeLaplacian`). This file
-proves that `L²Ωᵏ⁺¹(M)` has a Hilbert basis of smooth eigenforms of `Δ`, whose eigenvalues are
-nonnegative and have no finite accumulation point
-(`TauCeti.L2Form.exists_hilbertBasis_hodgeLaplacian_eq_smul`). This is the spectral decomposition
-of the Hodge Laplacian; its eigenforms for the eigenvalue `0` are the harmonic forms
-(`TauCeti.L2Form.ker_hodgeLaplacian`).
+Let $`M` be a compact oriented Riemannian manifold without boundary, modelled on $`\mathbb{R}^n`,
+with a smooth metric, of dimension $`m = k + 2 + l`, and let $`\Delta` be the self-adjoint Hodge
+Laplacian on the space $`L^2\Omega^{k+1}(M)` of square-integrable $`(k + 1)`-forms
+({name}`TauCeti.L2Form.hodgeLaplacian`). This file proves that $`L^2\Omega^{k+1}(M)` has a Hilbert
+basis of smooth eigenforms of $`\Delta`, whose eigenvalues are nonnegative and have no finite
+accumulation point ({forward}`TauCeti.L2Form.exists_hilbertBasis_hodgeLaplacian_eq_smul`). This is
+the spectral decomposition of the Hodge Laplacian; its eigenforms for the eigenvalue $`0` are the
+harmonic forms ({name}`TauCeti.L2Form.ker_hodgeLaplacian`).
 
-* **The eigenbasis.** `Δ` is self-adjoint (`TauCeti.L2Form.isSelfAdjoint_hodgeLaplacian`), `-1`
-  lies in its resolvent set, and the resolvent there is compact
-  (`TauCeti.L2Form.hasCompactResolvent_hodgeLaplacian`). A self-adjoint operator whose resolvent is
-  compact at a real point has a Hilbert basis of eigenvectors in its domain
-  (`IsSelfAdjoint.exists_hilbertBasis_forall_apply_eq_smul_of_isCompactOperator_resolvent`).
-* **The eigenvalues.** They are nonnegative since `⟪Δ u, u⟫ ≥ 0`
-  (`TauCeti.L2Form.inner_hodgeLaplacian_self_nonneg`), and only finitely many basis vectors have
-  eigenvalue at most any given bound, since the resolvent is compact
-  (`LinearPMap.HasCompactResolvent.finite_setOf_le`).
-* **Smoothness.** If `Δ u = c u` and `u` is `H^s` near a point, then so is `Δ u`, so `u` is
-  `H^(s + 2)` there by elliptic regularity
-  (`TauCeti.L2Form.isLocallySobolevAt_testPairing_of_hodgeLaplacian`). Starting from `H⁰`, an
-  eigenform is `H^s` near every point for every real `s`
-  (`TauCeti.L2Form.isLocallySobolevAt_testPairing_of_hodgeLaplacian_eq_smul`), so it agrees almost
-  everywhere with a smooth form
-  (`TauCeti.L2Form.exists_smoothForm_ae_eq_of_hodgeLaplacian_eq_smul`).
-  On a compact manifold it is the class of a smooth form `α` with `Δα = c α`
-  (`TauCeti.L2Form.exists_toL2Form_eq_of_hodgeLaplacian_eq_smul`).
+* *The eigenbasis.* $`\Delta` is self-adjoint ({name}`TauCeti.L2Form.isSelfAdjoint_hodgeLaplacian`),
+  $`-1` lies in its resolvent set, and the resolvent there is compact
+  ({name}`TauCeti.L2Form.hasCompactResolvent_hodgeLaplacian`). A self-adjoint operator whose
+  resolvent is compact at a real point has a Hilbert basis of eigenvectors in its domain
+  ({name}`IsSelfAdjoint.exists_hilbertBasis_forall_apply_eq_smul_of_isCompactOperator_resolvent`).
+* *The eigenvalues.* They are nonnegative since $`\langle \Delta u, u \rangle \ge 0`
+  ({name}`TauCeti.L2Form.inner_hodgeLaplacian_self_nonneg`), and only finitely many basis vectors
+  have eigenvalue at most any given bound, since the resolvent is compact
+  ({name}`LinearPMap.HasCompactResolvent.finite_setOf_le`).
+* *Smoothness.* If $`\Delta u = c u` and $`u` is $`H^s` near a point, then so is $`\Delta u`, so
+  $`u` is $`H^{s + 2}` there by elliptic regularity
+  ({name}`TauCeti.L2Form.isLocallySobolevAt_testPairing_of_hodgeLaplacian`). Starting from $`H^0`,
+  an eigenform is $`H^s` near every point for every real $`s`
+  ({name}`TauCeti.L2Form.isLocallySobolevAt_testPairing_of_hodgeLaplacian_eq_smul`), so it agrees
+  almost everywhere with a smooth form
+  ({name}`TauCeti.L2Form.exists_smoothForm_ae_eq_of_hodgeLaplacian_eq_smul`). On a compact manifold
+  it is the class of a smooth form $`\alpha` with $`\Delta\alpha = c \alpha`
+  ({name}`TauCeti.L2Form.exists_toL2Form_eq_of_hodgeLaplacian_eq_smul`).
 
 ## Main results
 
-* `TauCeti.L2Form.exists_hilbertBasis_hodgeLaplacian_eq_smul`: the eigenform decomposition, a
-  Hilbert basis of `L²Ωᵏ⁺¹(M)` of smooth eigenforms of `Δ` with nonnegative eigenvalues, finitely
-  many of them below any bound.
+* {forward}`TauCeti.L2Form.exists_hilbertBasis_hodgeLaplacian_eq_smul`: the eigenform decomposition,
+  a Hilbert basis of $`L^2\Omega^{k+1}(M)` of smooth eigenforms of $`\Delta` with nonnegative
+  eigenvalues, finitely many of them below any bound.
 
 ## References
 
-* F. W. Warner, *Foundations of Differentiable Manifolds and Lie Groups*, Graduate Texts in
+* F. W. Warner, _Foundations of Differentiable Manifolds and Lie Groups_, Graduate Texts in
   Mathematics 94, Springer (1983), Chapter 6 (elliptic regularity and the Hodge theorem).
-* M. E. Taylor, *Partial Differential Equations I*, 2nd ed., Springer, 2011, Chapter 5, §8
+* M. E. Taylor, _Partial Differential Equations I_, 2nd ed., Springer, 2011, Chapter 5, §8
   (the Hodge decomposition, through the compact resolvent of the Hodge Laplacian).
-* M. Reed and B. Simon, *Methods of Modern Mathematical Physics IV: Analysis of Operators*,
+* M. Reed and B. Simon, _Methods of Modern Mathematical Physics IV: Analysis of Operators_,
   §XIII.14 (operators with compact resolvent).
 -/
 
@@ -73,7 +76,7 @@ variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CoordinateSpa
   [MeasurableSpace M] [BorelSpace M] [SecondCountableTopology M] [T2Space M]
   {m l : ℕ} (o : Manifold.Orientation 𝓘(ℝ, CoordinateSpace n) M (Fin m))
 
-/-- The Riemannian volume and the `L²` metric need only a continuous metric. -/
+/-- The Riemannian volume and the $`L^2` metric need only a continuous metric. -/
 local instance instIsContinuousRiemannianBundleTangentSpaceLaplacianEigenbasis :
     IsContinuousRiemannianBundle (CoordinateSpace n)
       (fun x : M ↦ TangentSpace 𝓘(ℝ, CoordinateSpace n) x) :=
@@ -87,16 +90,17 @@ open compactlySupportedForms
 
 /-! ### The eigenform decomposition -/
 
-/-- **The eigenform decomposition of the Hodge Laplacian.** On a compact oriented Riemannian
-manifold without boundary, the space `L²Ωᵏ⁺¹(M)` of square-integrable `(k + 1)`-forms in an
-intermediate degree has a Hilbert basis `b` of eigenforms of the Hodge Laplacian,
-`Δ (b i) = λ i • b i`, such that
+/-- *The eigenform decomposition of the Hodge Laplacian.* On a compact oriented Riemannian manifold
+without boundary, the space $`L^2\Omega^{k+1}(M)` of square-integrable $`(k + 1)`-forms in an
+intermediate degree has a Hilbert basis $`b` of eigenforms of the Hodge Laplacian,
+$`\Delta(b(i)) = \lambda(i) \cdot b(i)`, such that
 
-* every eigenvalue `λ i` is nonnegative;
-* for every `C`, only finitely many `i` have `λ i ≤ C`;
-* every `b i` is the class of a smooth form `α` with `Δα = λ i • α`.
+* every eigenvalue $`\lambda(i)` is nonnegative;
+* for every $`C`, only finitely many $`i` have $`\lambda(i) \le C`;
+* every $`b(i)` is the class of a smooth form $`\alpha` with
+  $`\Delta\alpha = \lambda(i) \cdot \alpha`.
 
-The basis is indexed by a set of `L²` forms, as in `exists_hilbertBasis`. -/
+The basis is indexed by a set of $`L^2` forms, as in {name}`exists_hilbertBasis`. -/
 theorem exists_hilbertBasis_hodgeLaplacian_eq_smul [CompactSpace M] (hkl : k + 1 + 1 + l = m) :
     ∃ (s : Set (L2Form 𝓘(ℝ, CoordinateSpace n) M (k + 1)))
       (b : HilbertBasis s ℝ (L2Form 𝓘(ℝ, CoordinateSpace n) M (k + 1))) (lam : s → ℝ),

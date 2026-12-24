@@ -17,28 +17,31 @@ import TauCeti.Geometry.Manifold.MFDeriv.Curve
 import TauCeti.Geometry.Manifold.Riemannian.Basic
 import TauCeti.Geometry.Manifold.Riemannian.MetricBridge.Derivative
 import TauCeti.Geometry.Manifold.Riemannian.SubsetLipschitz
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Geodesic collars between sphere maps
 
 Join nearby values of two sphere maps by the short normal geodesic. On the
-annulus from radius `1 / 2` to radius `1`, the interpolation time is affine
+annulus from radius $`1 / 2` to radius $`1`, the interpolation time is affine
 in the radius. The two boundary traces preserve the original parameters.
 
-The regularity, radial derivative, and area estimates concern the closed annulus.
-For `C^m` boundary maps the collar is `C^m` there if an open neighborhood of the
-first map's range has a common normal radius exceeding the boundary gap.
-For `C¹` maps the norm of the radial derivative is twice the corresponding distance.
-`TauCeti.exists_lipschitzOnWith_geodesicCollar` gives a Lipschitz bound in dimension
-at least two. For collars in dimension `n + 1` with boundary gap at most `d` and Lipschitz
-constant `L`, `TauCeti.parametricAreaOn_geodesicCollar_le` bounds the area by `2 * d * L ^ n`
-times the annulus volume. `TauCeti.fillingArea_le_add_parametricAreaOn_geodesicCollar`
-uses this collar to compare the filling areas.
+The regularity, radial derivative, and area estimates concern the closed annulus. For $`C^m`
+boundary maps the collar is $`C^m` there if an open neighborhood of the first map's range has a
+common normal radius exceeding the boundary gap. For $`C^1` maps the norm of the radial derivative
+is twice the corresponding distance. {forward}`TauCeti.exists_lipschitzOnWith_geodesicCollar` gives
+a Lipschitz bound in dimension at least two. For collars in dimension $`n + 1` with boundary gap at
+most $`d` and Lipschitz constant $`L`, {forward}`TauCeti.parametricAreaOn_geodesicCollar_le` bounds
+the area by $`2 \cdot d \cdot L^n` times the annulus volume.
+{forward}`TauCeti.fillingArea_le_add_parametricAreaOn_geodesicCollar` uses this collar to compare
+the filling areas.
 
 ## References
 
-* J. Morgan and G. Tian, *Ricci Flow and the Poincaré Conjecture*, §18.3.
-* J. Morgan and G. Tian, *Ricci Flow and the Poincaré Conjecture*, proof of Lemma 19.2.
+* J. Morgan and G. Tian, _Ricci Flow and the Poincaré Conjecture_, §18.3.
+* J. Morgan and G. Tian, _Ricci Flow and the Poincaré Conjecture_, proof of Lemma 19.2.
 * [LeanEval submissions](https://github.com/frenzymath/lean-eval-submissions)
 * [Poincaré conjecture formalization](https://github.com/frenzymath/PoincareConjecture)
 -/
@@ -64,10 +67,10 @@ variable [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [NormedSpace ℝ F] [Nontrivial F]
 
 variable (I) in
-/-- At a nonzero point `x` of unit direction `p = x / ‖x‖`, interpolate from `u p` to `v p`
-at time `2 * ‖x‖ - 1`, using the exponential at `u p` and its logarithm on the ball of radius
-`r`. This gives the geodesic collar on `1/2 ≤ ‖x‖ ≤ 1`. Outside it the formula extends the map,
-with the value at zero taken from `u` at a chosen unit direction. -/
+/-- At a nonzero point {lean}`x` of unit direction $`p = x / \|x\|`, interpolate from $`u(p)` to
+$`v(p)` at time $`2 \cdot \|x\| - 1`, using the exponential at $`u(p)` and its logarithm on the ball
+of radius {lean}`r`. This gives the geodesic collar on $`1/2 \le \|x\| \le 1`. Outside it the
+formula extends the map, with the value at zero taken from {lean}`u` at a chosen unit direction. -/
 def geodesicCollar (r : ℝ) (u v : sphere (0 : F) 1 → M) (x : F) : M :=
   open Classical in
   let e : sphere (0 : F) 1 := Classical.choice
@@ -239,9 +242,9 @@ theorem norm_mfderiv_geodesicCollar_radial
 
 variable [FiniteDimensional ℝ F]
 
-/-- A geodesic collar between nearby `C¹` sphere maps is Lipschitz on the closed annulus
-`1/2 ≤ ‖x‖ ≤ 1` for the Riemannian distance when the parameter space `F` has dimension at
-least two. -/
+/-- A geodesic collar between nearby $`C^1` sphere maps is Lipschitz on the closed annulus
+$`1/2 \le \|x\| \le 1` for the Riemannian distance when the parameter space {lean}`F` has dimension
+at least two. -/
 theorem exists_lipschitzOnWith_geodesicCollar
     (hn : 1 ≤ n) {r : ℝ} {u v : sphere (0 : F) 1 → M}
     (hu : ContMDiff (𝓡 n) I 1 u) (hv : ContMDiff (𝓡 n) I 1 v)
@@ -290,9 +293,9 @@ theorem fillingArea_le_add_parametricAreaOn_geodesicCollar
     (fun p ↦ by simpa only [one_div] using geodesicCollar_half_smul r u v p)
     (fun p ↦ geodesicCollar_coe_sphere u v p (hnormal p) (hclose p))
 
-/-- For a geodesic collar in dimension `n + 1` with Lipschitz constant `L`, the area is
-bounded by `2 * d * L ^ n` times the annulus volume if corresponding sphere values are at
-distance at most `d`. -/
+/-- For a geodesic collar in dimension $`n + 1` with Lipschitz constant {lean}`L`, the area is
+bounded by $`2 \cdot d \cdot L^n` times the annulus volume if corresponding sphere values are at
+distance at most {lean}`d`. -/
 theorem parametricAreaOn_geodesicCollar_le
     {r : ℝ}
     {u v : sphere (0 : F) 1 → M} (hu : ContMDiff (𝓡 n) I 1 u) (hv : ContMDiff (𝓡 n) I 1 v)

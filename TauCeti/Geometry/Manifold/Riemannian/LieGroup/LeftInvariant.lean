@@ -15,63 +15,69 @@ import Mathlib.Topology.Algebra.Module.FiniteDimensionBilinear
 import TauCeti.Geometry.Manifold.Riemannian.Pullback.Basic
 import TauCeti.Geometry.Manifold.Riemannian.Section
 import TauCeti.LinearAlgebra.QuadraticForm.PosDef
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Left-invariant Riemannian metrics on Lie groups
 
-A positive-definite symmetric bilinear form `b` on the Lie algebra `T₁G` of a finite-dimensional
-Lie group `G` extends to a unique Riemannian metric for which the left-invariant vector fields
-`X_a = mulInvariantVectorField a` have constant inner products `⟪X_a, X_c⟫ = b(a, c)`: at `x`,
-evaluate `b` on the translates of two tangent vectors back to the identity by `L_{x⁻¹}`. This
-metric is smooth, and every left translation preserves it. If `b` is moreover invariant under the
-adjoint action, `b(Ad_g a, Ad_g c) = b(a, c)`, then right translations preserve it too, so it is
-bi-invariant.
+A positive-definite symmetric bilinear form $`b` on the Lie algebra $`T_1G` of a finite-dimensional
+Lie group $`G` extends to a unique Riemannian metric for which the left-invariant vector fields
+$`X_a = \operatorname{mulInvariantVectorField}(a)` have constant inner products
+$`\langle X_a, X_c \rangle = b(a, c)`: at $`x`, evaluate $`b` on the translates of two tangent
+vectors back to the identity by $`L_{x^{-1}}`. This metric is smooth, and every left translation
+preserves it. If $`b` is moreover invariant under the adjoint action,
+$`b(\operatorname{Ad}_g a, \operatorname{Ad}_g c) = b(a, c)`, then right translations preserve it
+too, so it is bi-invariant.
 
-Conversely, for any Riemannian metric on `G` in which the left-invariant fields have constant inner
-products, left multiplication is a homomorphism from `G` to the isometry group. That group then
-acts transitively, so `G` is a homogeneous Riemannian manifold. In finite dimensions a homogeneous
+Conversely, for any Riemannian metric on $`G` in which the left-invariant fields have constant inner
+products, left multiplication is a homomorphism from $`G` to the isometry group. That group then
+acts transitively, so $`G` is a homogeneous Riemannian manifold. In finite dimensions a homogeneous
 Riemannian manifold is complete
-(`TauCeti.completeSpace_of_isPretransitive_isom_of_finiteDimensional`), hence every left-invariant
-metric on a finite-dimensional Lie group is complete for its Riemannian distance. No compactness
-or connectedness of `G` is needed.
+({name}`TauCeti.completeSpace_of_isPretransitive_isom_of_finiteDimensional`), hence every
+left-invariant metric on a finite-dimensional Lie group is complete for its Riemannian distance. No
+compactness or connectedness of $`G` is needed.
 
 The hypothesis that left-invariant fields have constant inner products is the one under which
-`TauCeti.Geometry.Manifold.Riemannian.LieGroup.BiInvariant` computes the Levi-Civita connection and
-curvature of a left-invariant metric; `inner_mulInvariantVectorField_leftInvariantMetric` supplies
-it for the metric constructed here.
+{module -checked}`TauCeti.Geometry.Manifold.Riemannian.LieGroup.BiInvariant` computes the
+Levi-Civita connection and curvature of a left-invariant metric;
+{forward (full := TauCeti.inner_mulInvariantVectorField_leftInvariantMetric)}`inner_mulInvariantVectorField_leftInvariantMetric`
+supplies it for the metric constructed here.
 
 ## Main definitions
 
-* `TauCeti.leftInvariantBilinearForm b`: the left-invariant extension of a bilinear form `b` on
-  `T₁G`.
-* `TauCeti.leftInvariantMetric`: the left-invariant Riemannian metric determined by an inner
-  product `b` on `T₁G`.
-* `TauCeti.mulLeftIsom`: left multiplication, as a homomorphism from `G` to the isometry group of
-  a left-invariant metric.
+* {forward}`TauCeti.leftInvariantBilinearForm` of $`b`: the left-invariant extension of a bilinear
+  form $`b` on $`T_1G`.
+* {forward}`TauCeti.leftInvariantMetric`: the left-invariant Riemannian metric determined by an
+  inner product $`b` on $`T_1G`.
+* {forward}`TauCeti.mulLeftIsom`: left multiplication, as a homomorphism from $`G` to the isometry
+  group of a left-invariant metric.
 
 ## Main results
 
-* `TauCeti.contMDiff_leftInvariantBilinearForm`: the left-invariant extension of `b` is a `C^m`
-  section on a `C^n` Lie group when `m + 1 ≤ n`.
-* `TauCeti.leftInvariantMetric_inner_mulInvariantVectorField`: `⟪X_a, X_c⟫ = b(a, c)` everywhere,
-  and `TauCeti.eq_leftInvariantMetric`: this property characterizes the metric.
-* `TauCeti.leftInvariantMetric_inner_mfderiv_mul_left`: left translations are isometries.
-* `TauCeti.exists_leftInvariantMetric`: every finite-dimensional real `C^n` Lie group admits a
-  `C^m` left-invariant metric when `m + 1 ≤ n`.
-* `TauCeti.leftInvariantMetric_inner_mfderiv_mul_right`: for an `Ad`-invariant `b`, right
-  translations are isometries too.
-* `TauCeti.isPretransitive_isom_of_inner_mulInvariantVectorField`: a Lie group with a
+* {forward}`TauCeti.contMDiff_leftInvariantBilinearForm`: the left-invariant extension of $`b` is a
+  $`C^m` section on a $`C^n` Lie group when $`m + 1 \le n`.
+* {forward}`TauCeti.leftInvariantMetric_inner_mulInvariantVectorField`:
+  $`\langle X_a, X_c \rangle = b(a, c)` everywhere, and {forward}`TauCeti.eq_leftInvariantMetric`:
+  this property characterizes the metric.
+* {forward}`TauCeti.leftInvariantMetric_inner_mfderiv_mul_left`: left translations are isometries.
+* {forward}`TauCeti.exists_leftInvariantMetric`: every finite-dimensional real $`C^n` Lie group
+  admits a $`C^m` left-invariant metric when $`m + 1 \le n`.
+* {forward}`TauCeti.leftInvariantMetric_inner_mfderiv_mul_right`: for an
+  $`\operatorname{Ad}`-invariant $`b`, right translations are isometries too.
+* {forward}`TauCeti.isPretransitive_isom_of_inner_mulInvariantVectorField`: a Lie group with a
   left-invariant metric is homogeneous.
-* `TauCeti.completeSpace_of_inner_mulInvariantVectorField`,
-  `TauCeti.completeSpace_ofRiemannianMetric_of_inner_mulInvariantVectorField` and
-  `TauCeti.completeSpace_leftInvariantMetric`: left-invariant metrics on finite-dimensional Lie
-  groups are complete.
+* {forward}`TauCeti.completeSpace_of_inner_mulInvariantVectorField`,
+  {forward}`TauCeti.completeSpace_ofRiemannianMetric_of_inner_mulInvariantVectorField` and
+  {forward}`TauCeti.completeSpace_leftInvariantMetric`: left-invariant metrics on finite-dimensional
+  Lie groups are complete.
 
 ## References
 
-* J. M. Lee, *Introduction to Riemannian Manifolds*, 2nd ed., Springer GTM 176 (2018),
+* J. M. Lee, _Introduction to Riemannian Manifolds_, 2nd ed., Springer GTM 176 (2018),
   Chapter 3 (invariant metrics on Lie groups) and Chapter 6 (homogeneous manifolds are complete).
-* J. Milnor, *Curvatures of left invariant metrics on Lie groups*, Advances in Math. 21 (1976),
+* J. Milnor, _Curvatures of left invariant metrics on Lie groups_, Advances in Math. 21 (1976),
   293–329.
 -/
 
@@ -92,8 +98,9 @@ section LeftTranslation
 variable {G : Type*} [TopologicalSpace G] [ChartedSpace H G] [Group G]
   [RiemannianBundle (fun x : G ↦ TangentSpace I x)]
 
-/-- If the left-invariant vector fields have constant inner products, `⟪X_a, X_c⟫ = ⟪a, c⟫` at
-every point, then every left translation preserves the inner product of tangent vectors. -/
+/-- If the left-invariant vector fields have constant inner products,
+$`\langle X_a, X_c \rangle = \langle a, c \rangle` at every point, then every left translation
+preserves the inner product of tangent vectors. -/
 theorem inner_mfderiv_mul_left_of_inner_mulInvariantVectorField [ContMDiffMul I 1 G]
     (hL : ∀ (x : G) (a c : TangentSpace I (1 : G)),
       inner ℝ (mulInvariantVectorField a x) (mulInvariantVectorField c x) = inner ℝ a c)
@@ -109,15 +116,17 @@ section Construction
 
 variable {G : Type*} [TopologicalSpace G] [ChartedSpace H G] [Group G]
 
-/-- The left-invariant extension of a bilinear form `b` on the Lie algebra `T₁G`: at `x`, it
-evaluates `b` on the translates of two tangent vectors back to the identity by `L_{x⁻¹}`. -/
+/-- The left-invariant extension of a bilinear form {lean}`b` on the Lie algebra $`T_1G`: at
+{lean}`x`, it evaluates {lean}`b` on the translates of two tangent vectors back to the identity by
+$`L_{x^{-1}}`. -/
 def leftInvariantBilinearForm
     (b : TangentSpace I (1 : G) →L[ℝ] TangentSpace I (1 : G) →L[ℝ] ℝ) (x : G) :
     TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ :=
   (ContinuousLinearMap.precomp ℝ (mfderiv I I (x⁻¹ * ·) x)).comp
     (b.comp (mfderiv I I (x⁻¹ * ·) x))
 
-/-- The left-invariant extension of `b` evaluates `b` on the translates to the identity. -/
+/-- The left-invariant extension of {lean}`b` evaluates {lean}`b` on the translates to the identity.
+-/
 @[simp]
 theorem leftInvariantBilinearForm_apply
     (b : TangentSpace I (1 : G) →L[ℝ] TangentSpace I (1 : G) →L[ℝ] ℝ) (x : G)
@@ -126,8 +135,8 @@ theorem leftInvariantBilinearForm_apply
       b (mfderiv I I (x⁻¹ * ·) x v) (mfderiv I I (x⁻¹ * ·) x w) :=
   (rfl)
 
-/-- The left-invariant extension of a bilinear form on the Lie algebra of a `C^n` Lie group is a
-`C^m` section of the bundle of bilinear forms on the tangent bundle, when `m + 1 ≤ n`. -/
+/-- The left-invariant extension of a bilinear form on the Lie algebra of a $`C^n` Lie group is a
+$`C^m` section of the bundle of bilinear forms on the tangent bundle, when $`m + 1 \le n`. -/
 theorem contMDiff_leftInvariantBilinearForm [IsManifold I 1 G] {m n : ℕ∞ω} [LieGroup I n G]
     (hmn : m + 1 ≤ n)
     (b : TangentSpace I (1 : G) →L[ℝ] TangentSpace I (1 : G) →L[ℝ] ℝ) :
@@ -152,16 +161,17 @@ theorem contMDiff_leftInvariantBilinearForm [IsManifold I 1 G] {m n : ℕ∞ω} 
       (((contMDiff_inv I n).comp contMDiff_fst).mul contMDiff_snd).contMDiffAt
       contMDiffAt_id hmn
 
-/-- On a `C^n` Lie group with `m + 1 ≤ n`, multiplication is `C^1`. -/
+/-- On a $`C^n` Lie group with $`m + 1 \le n`, multiplication is $`C^1`. -/
 private theorem contMDiffMul_one_of_add_one_le {m n : ℕ∞ω} [LieGroup I n G]
     (hmn : m + 1 ≤ n) : ContMDiffMul I 1 G :=
   ContMDiffMul.of_le (le_add_self.trans hmn)
 
 variable [FiniteDimensional ℝ E] [IsManifold I 1 G] {m n : ℕ∞ω} [LieGroup I n G]
 
-/-- The **left-invariant Riemannian metric** on a Lie group determined by an inner product `b` on
-its Lie algebra `T₁G`: the inner product of two tangent vectors at `x` is `b` evaluated on their
-translates to the identity by `L_{x⁻¹}`. It is `C^m` on a `C^n` Lie group when `m + 1 ≤ n`. -/
+/-- The *left-invariant Riemannian metric* on a Lie group determined by an inner product {lean}`b`
+on its Lie algebra $`T_1G`: the inner product of two tangent vectors at $`x` is {lean}`b` evaluated
+on their translates to the identity by $`L_{x^{-1}}`. It is $`C^m` on a $`C^n` Lie group when
+$`m + 1 \le n`. -/
 def leftInvariantMetric (hmn : m + 1 ≤ n)
     (b : TangentSpace I (1 : G) →L[ℝ] TangentSpace I (1 : G) →L[ℝ] ℝ)
     (hsymm : ∀ v w, b v w = b w v) (hpos : ∀ v, v ≠ 0 → 0 < b v v) :
@@ -176,14 +186,14 @@ def leftInvariantMetric (hmn : m + 1 ≤ n)
 variable (hmn : m + 1 ≤ n) (b : TangentSpace I (1 : G) →L[ℝ] TangentSpace I (1 : G) →L[ℝ] ℝ)
   (hsymm : ∀ v w, b v w = b w v) (hpos : ∀ v, v ≠ 0 → 0 < b v v)
 
-/-- The left-invariant metric evaluates `b` on the translates to the identity. -/
+/-- The left-invariant metric evaluates {lean}`b` on the translates to the identity. -/
 @[simp low]
 theorem leftInvariantMetric_inner (x : G) (v w : TangentSpace I x) :
     (leftInvariantMetric hmn b hsymm hpos).inner x v w =
       b (mfderiv I I (x⁻¹ * ·) x v) (mfderiv I I (x⁻¹ * ·) x w) :=
   ContMDiffRiemannianMetric.ofPositiveDefiniteSection_inner _ _ x v w
 
-/-- At the identity, the left-invariant metric is `b`. -/
+/-- At the identity, the left-invariant metric is {lean}`b`. -/
 @[simp]
 theorem leftInvariantMetric_inner_one :
     (leftInvariantMetric hmn b hsymm hpos).inner 1 = b := by
@@ -191,7 +201,7 @@ theorem leftInvariantMetric_inner_one :
   rw [leftInvariantMetric_inner, mfderiv_one_inv_mul_apply, mfderiv_one_inv_mul_apply]
 
 /-- Left-invariant vector fields have constant inner products for the left-invariant metric:
-`⟪X_a, X_c⟫ = b(a, c)` at every point. -/
+$`\langle X_a, X_c \rangle = b(a, c)` at every point. -/
 @[simp]
 theorem leftInvariantMetric_inner_mulInvariantVectorField (x : G)
     (a c : TangentSpace I (1 : G)) :
@@ -201,9 +211,10 @@ theorem leftInvariantMetric_inner_mulInvariantVectorField (x : G)
   rw [leftInvariantMetric_inner, mfderiv_inv_mul_mulInvariantVectorField,
     mfderiv_inv_mul_mulInvariantVectorField]
 
-/-- For the Riemannian bundle structure given by the left-invariant metric of `b`, the
-left-invariant vector fields have the constant inner products `⟪X_a, X_c⟫ = ⟪a, c⟫`: this is the
-hypothesis of `TauCeti.mulLeftIsom` and of the completeness theorems below. -/
+/-- For the Riemannian bundle structure given by the left-invariant metric of {lean}`b`, the
+left-invariant vector fields have the constant inner products
+$`\langle X_a, X_c \rangle = \langle a, c \rangle`: this is the hypothesis of
+{forward}`TauCeti.mulLeftIsom` and of the completeness theorems below. -/
 theorem inner_mulInvariantVectorField_leftInvariantMetric (x : G)
     (a c : TangentSpace I (1 : G)) :
     letI : RiemannianBundle (fun x : G ↦ TangentSpace I x) :=
@@ -229,7 +240,7 @@ theorem leftInvariantMetric_inner_mfderiv_mul_left (g x : G) (v w : TangentSpace
     (inner_mulInvariantVectorField_leftInvariantMetric hmn b hsymm hpos) g x v w
 
 /-- A Riemannian metric in which the left-invariant vector fields have the constant inner products
-`⟪X_a, X_c⟫ = b(a, c)` is the left-invariant metric of `b`. -/
+$`\langle X_a, X_c \rangle = b(a, c)` is the left-invariant metric of {lean}`b`. -/
 theorem eq_leftInvariantMetric (g : ContMDiffRiemannianMetric I m E (fun x : G ↦ TangentSpace I x))
     (hg : ∀ (x : G) (a c : TangentSpace I (1 : G)),
       g.inner x (mulInvariantVectorField a x) (mulInvariantVectorField c x) = b a c) :
@@ -247,8 +258,8 @@ section Existence
 variable {G : Type*} [TopologicalSpace G] [ChartedSpace H G] [Group G]
   [FiniteDimensional ℝ E] [IsManifold I 1 G] {m n : ℕ∞ω} [LieGroup I n G]
 
-/-- Every finite-dimensional real `C^n` Lie group admits a `C^m` left-invariant Riemannian metric
-when `m + 1 ≤ n`. -/
+/-- Every finite-dimensional real $`C^n` Lie group admits a $`C^m` left-invariant Riemannian metric
+when $`m + 1 \le n`. -/
 theorem exists_leftInvariantMetric (hmn : m + 1 ≤ n) :
     ∃ g : ContMDiffRiemannianMetric I m E (fun x : G ↦ TangentSpace I x),
       ∀ (h x : G) (u v : TangentSpace I x),
@@ -272,8 +283,10 @@ variable [FiniteDimensional ℝ E] {G : Type*} [TopologicalSpace G] [ChartedSpac
   (b : TangentSpace I (1 : G) →L[ℝ] TangentSpace I (1 : G) →L[ℝ] ℝ)
   (hsymm : ∀ v w, b v w = b w v) (hpos : ∀ v, v ≠ 0 → 0 < b v v)
 
-/-- If `b` is invariant under the adjoint action, `b(Ad_g a, Ad_g c) = b(a, c)`, then right
-translations also preserve the left-invariant metric of `b`, which is therefore bi-invariant. -/
+/-- If {lean}`b` is invariant under the adjoint action,
+$`b(\operatorname{Ad}_g a, \operatorname{Ad}_g c) = b(a, c)`, then right translations also preserve
+the left-invariant metric of {lean}`b`, which is therefore bi-invariant.
+-/
 theorem leftInvariantMetric_inner_mfderiv_mul_right
     (had : ∀ (g : G) (a c : TangentSpace I (1 : G)),
       b (Lie.adjointContinuousLinearMap g a) (Lie.adjointContinuousLinearMap g c) = b a c)
@@ -296,7 +309,7 @@ variable {G : Type*} [TopologicalSpace G] [ChartedSpace H G] [Group G]
 
 variable [LieGroup I ∞ G]
 
-/-- Left multiplication by `g`, as an isometry of a left-invariant metric. -/
+/-- Left multiplication by {lean}`g`, as an isometry of a left-invariant metric. -/
 private def mulLeftIsometry
     (hL : ∀ (x : G) (a c : TangentSpace I (1 : G)),
       inner ℝ (mulInvariantVectorField a x) (mulInvariantVectorField c x) = inner ℝ a c)
@@ -325,7 +338,7 @@ def mulLeftIsom
     rw [RiemannianIsometry.mul_apply]
     exact mul_assoc g g' x
 
-/-- The isometry `mulLeftIsom hL g` is left multiplication by `g`. -/
+/-- The isometry {lean}`mulLeftIsom hL g` is left multiplication by {lean}`g`. -/
 @[simp]
 theorem mulLeftIsom_apply
     (hL : ∀ (x : G) (a c : TangentSpace I (1 : G)),
@@ -348,7 +361,7 @@ section Completeness
 
 variable [FiniteDimensional ℝ E]
 
-/-- **Left-invariant metrics are complete.** A finite-dimensional Lie group with a left-invariant
+/-- *Left-invariant metrics are complete.* A finite-dimensional Lie group with a left-invariant
 Riemannian metric is complete for its Riemannian distance. -/
 theorem completeSpace_of_inner_mulInvariantVectorField
     {G : Type*} [PseudoEMetricSpace G] [ChartedSpace H G] [Group G] [LieGroup I ∞ G]
@@ -364,7 +377,7 @@ variable {G : Type*} [TopologicalSpace G] [T2Space G] [ChartedSpace H G] [Group 
 
 /-- A finite-dimensional Hausdorff Lie group with a continuous left-invariant Riemannian metric is
 complete for the distance that this metric induces. A Lie group is a topological group, hence
-regular, which is what `EMetricSpace.ofRiemannianMetric` needs. -/
+regular, which is what {name}`EMetricSpace.ofRiemannianMetric` needs. -/
 theorem completeSpace_ofRiemannianMetric_of_inner_mulInvariantVectorField
     [RiemannianBundle (fun x : G ↦ TangentSpace I x)]
     [IsContinuousRiemannianBundle E (fun x : G ↦ TangentSpace I x)]
@@ -378,8 +391,8 @@ theorem completeSpace_ofRiemannianMetric_of_inner_mulInvariantVectorField
   have := isPretransitive_isom_of_inner_mulInvariantVectorField hL
   completeSpace_ofRiemannianMetric_of_isPretransitive_isom (I := I) G
 
-/-- The left-invariant metric of an inner product `b` on the Lie algebra of a finite-dimensional
-Hausdorff Lie group is complete for the distance that it induces. -/
+/-- The left-invariant metric of an inner product {lean}`b` on the Lie algebra of a
+finite-dimensional Hausdorff Lie group is complete for the distance that it induces. -/
 theorem completeSpace_leftInvariantMetric {m : ℕ∞ω} (hm : m + 1 ≤ ∞)
     (b : TangentSpace I (1 : G) →L[ℝ] TangentSpace I (1 : G) →L[ℝ] ℝ)
     (hsymm : ∀ v w, b v w = b w v) (hpos : ∀ v, v ≠ 0 → 0 < b v v) :

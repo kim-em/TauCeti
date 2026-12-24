@@ -10,6 +10,8 @@ import TauCeti.Geometry.Manifold.ContMDiff.MFDeriv
 public import TauCeti.Geometry.Manifold.Riemannian.Pullback.Basic
 import TauCeti.Geometry.Manifold.VectorBundle.GramSchmidt
 
+set_option doc.verso true
+
 /-!
 # Tangential trace of an ambient bilinear form
 

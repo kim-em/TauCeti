@@ -9,16 +9,18 @@ public import TauCeti.Geometry.Manifold.Riemannian.ParametricArea.Basic
 public import TauCeti.Geometry.Manifold.VectorBundle.Riemannian.Conformal
 import TauCeti.Analysis.Matrix.Determinant.Sqrt
 
+set_option doc.verso true
+
 /-!
 # Parametric Jacobians for rescaled metrics
 
-For maps from an `n`-dimensional real vector space, rescaling the target metric multiplies
-the Jacobian by the `n`th power of the square root of the scale at the image point.
+For maps from an $`n`-dimensional real vector space, rescaling the target metric multiplies
+the Jacobian by the $`n`th power of the square root of the scale at the image point.
 For a planar parametrization, this gives a factor equal to the scale itself.
 
 ## References
 
-* J. Morgan and G. Tian, *Ricci Flow and the Poincaré Conjecture*, §18.3.
+* J. Morgan and G. Tian, _Ricci Flow and the Poincaré Conjecture_, §18.3.
 * https://github.com/frenzymath/lean-eval-submissions
 * https://github.com/frenzymath/PoincareConjecture
 -/

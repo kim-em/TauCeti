@@ -9,12 +9,15 @@ public import TauCeti.AlgebraicTopology.FundamentalGroup.Product
 public import TauCeti.AlgebraicTopology.Sphere.SimplyConnected
 public import TauCeti.Geometry.Manifold.Riemannian.ModelGeometry.Basic
 
+set_option doc.verso true
+
 /-!
 # Simple connectedness of Thurston's model geometries
 
 All eight model spaces are simply connected. The spherical factors use simple connectedness of
-spheres of dimension at least two; the Euclidean, hyperbolic, Nil, Sol, and `SL₂ℝ~` models are
-contractible. The two product geometries use the product theorem for simple connectedness.
+spheres of dimension at least two; the Euclidean, hyperbolic, Nil, Sol, and
+$`\widetilde{\mathrm{SL}_2(\mathbb{R})}` models are contractible. The two product geometries use the
+product theorem for simple connectedness.
 
 Thus a free, properly discontinuous quotient of any model has that model as its universal
 cover, not merely as a covering space. Together with local path connectedness from the basic
@@ -22,9 +25,9 @@ model geometry module, this enables covering-space lifting and uniqueness result
 
 ## References
 
-* P. Scott, *The geometries of 3-manifolds*, Bull. London Math. Soc. 15 (1983), 401–487,
+* P. Scott, _The geometries of 3-manifolds_, Bull. London Math. Soc. 15 (1983), 401–487,
   Sections 1 and 4.
-* W. P. Thurston, *Three-Dimensional Geometry and Topology*, Vol. 1, Princeton University
+* W. P. Thurston, _Three-Dimensional Geometry and Topology_, Vol. 1, Princeton University
   Press (1997), Sections 3.4 and 3.8.
 -/
 

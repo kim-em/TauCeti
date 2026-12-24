@@ -10,10 +10,12 @@ import TauCeti.Geometry.Manifold.MFDeriv.Constancy
 import TauCeti.Geometry.Manifold.Riemannian.Basic
 import TauCeti.Geometry.Manifold.Riemannian.VolumeDensity.Support
 
+set_option doc.verso true
+
 /-!
 # Harmonic functions on closed Riemannian manifolds
 
-A real `C²` function with vanishing Laplace–Beltrami operator on a compact manifold without
+A real $`C^2` function with vanishing Laplace–Beltrami operator on a compact manifold without
 boundary has zero gradient. On a preconnected manifold it is therefore constant. This is the
 energy argument for the scalar-flat case of conformal metric rigidity: Green's first identity
 gives zero Dirichlet energy, and the full support of Riemannian volume turns almost-everywhere
@@ -21,7 +23,7 @@ vanishing into pointwise vanishing.
 
 ## References
 
-* J. M. Lee, *Introduction to Riemannian Manifolds*, 2nd ed., Chapter 2 (the Laplacian).
+* J. M. Lee, _Introduction to Riemannian Manifolds_, 2nd ed., Chapter 2 (the Laplacian).
 -/
 
 public section
@@ -38,7 +40,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
   [IsContMDiffRiemannianBundle I 1 E (fun x : M ↦ TangentSpace I x)]
 
-/-- A harmonic `C²` function on a compact boundaryless Riemannian manifold has zero gradient.
+/-- A harmonic $`C^2` function on a compact boundaryless Riemannian manifold has zero gradient.
 No connectedness assumption is needed. -/
 theorem mgradient_eq_zero_of_laplaceBeltrami_eq_zero {u : M → ℝ}
     (hu : ContMDiff I 𝓘(ℝ) 2 u) (hΔ : ∀ x, laplaceBeltrami I u x = 0) (x : M) :
@@ -55,7 +57,7 @@ theorem mgradient_eq_zero_of_laplaceBeltrami_eq_zero {u : M → ℝ}
   have hzero := congrFun ((hcont.ae_eq_iff_eq _ continuous_zero).mp hae) x
   exact norm_eq_zero.mp (sq_eq_zero_iff.mp hzero)
 
-/-- A harmonic `C²` function on a preconnected compact boundaryless Riemannian manifold takes
+/-- A harmonic $`C^2` function on a preconnected compact boundaryless Riemannian manifold takes
 the same value at any two points. -/
 theorem apply_eq_of_laplaceBeltrami_eq_zero [PreconnectedSpace M] {u : M → ℝ}
     (hu : ContMDiff I 𝓘(ℝ) 2 u) (hΔ : ∀ x, laplaceBeltrami I u x = 0) (x y : M) :

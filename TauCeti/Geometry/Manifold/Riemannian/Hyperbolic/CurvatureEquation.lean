@@ -9,59 +9,66 @@ public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvatu
 import TauCeti.Geometry.Manifold.ContMDiff.Log
 import TauCeti.Geometry.Manifold.Riemannian.MaximumPrinciple
 import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvature.Polarization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The curvature equation for conformal metrics on surfaces
 
-Let `g` be a smooth Riemannian metric on a surface and `ĝ = e^(2φ) g` a conformal metric. In
-dimension two the scalar curvature is twice the Gaussian curvature, and the conformal change of
-scalar curvature becomes `Scal^ĝ = e^(-2φ) (Scal^g - 2 Δφ)`, with `Δ = div ∘ grad` the
-Laplace–Beltrami operator of `g`. Thus `ĝ` has constant Gaussian curvature `-1` exactly when
-`φ` solves the curvature equation
-(`Bundle.ContMDiffRiemannianMetric.scalarCurvature_rescale_eq_iff_of_finrank_eq_two`)
+Let $`g` be a smooth Riemannian metric on a surface and $`\hat g = e^{2\varphi} g` a conformal
+metric. In dimension two the scalar curvature is twice the Gaussian curvature, and the conformal
+change of scalar curvature becomes
+$`\operatorname{Scal}^{\hat g} = e^{-2\varphi} (\operatorname{Scal}^g - 2 \Delta\varphi)`, with
+$`\Delta = \operatorname{div} \circ \operatorname{grad}` the Laplace–Beltrami operator of $`g`. Thus
+{forward_lean}`ĝ` has constant Gaussian curvature $`-1` exactly when $`\varphi` solves the curvature
+equation ({name}`Bundle.ContMDiffRiemannianMetric.scalarCurvature_rescale_eq_iff_of_finrank_eq_two`)
 
-`Δ⁺φ + K + e^(2φ) = 0`,
+$`\Delta^+\varphi + K + e^{2\varphi} = 0`,
 
-where `Δ⁺ = -Δ` is the nonnegative Laplacian and `K = Scal^g / 2` the Gaussian curvature of `g`.
-This is the equation whose solution on a closed surface of negative Euler characteristic gives
-the hyperbolic metric in a conformal class. Since the curvature tensor of a surface is determined
-by its scalar curvature, the solutions of this equation are exactly the conformal factors for which
-`ĝ` has constant curvature `-1` in the tensor form
-`R(w,u)v = -(⟪u,v⟫ w - ⟪w,v⟫ u)`
-(`Bundle.ContMDiffRiemannianMetric.isConstantCurvatureTensor_rescale_iff_of_finrank_eq_two`).
+where $`\Delta^+ = -\Delta` is the nonnegative Laplacian and $`K = \operatorname{Scal}^g / 2` the
+Gaussian curvature of $`g`. This is the equation whose solution on a closed surface of negative
+Euler characteristic gives the hyperbolic metric in a conformal class. Since the curvature tensor of
+a surface is determined by its scalar curvature, the solutions of this equation are exactly the
+conformal factors for which {forward_lean}`ĝ` has constant curvature $`-1` in the tensor form
+$`R(w,u)v = -(\langle u,v\rangle w - \langle w,v\rangle u)`
+({forward}`Bundle.ContMDiffRiemannianMetric.isConstantCurvatureTensor_rescale_iff_of_finrank_eq_two`).
 
-On a closed surface the right side of `Δφ = K + e^(2φ)` is strictly increasing in `φ`, so the
-maximum principle controls solutions: evaluating the equation at a maximum or a minimum of `φ`
-gives the barriers `min (-K) ≤ e^(2φ) ≤ max (-K)`, forces `K` to be negative somewhere, and the
-comparison principle gives uniqueness of the conformal factor. The statements below are proved
-for every constant negative scalar curvature `c`, the hyperbolic case being `c = -2`.
+On a closed surface the right side of $`\Delta\varphi = K + e^{2\varphi}` is strictly increasing in
+$`\varphi`, so the maximum principle controls solutions: evaluating the equation at a maximum or a
+minimum of $`\varphi` gives the barriers $`\min (-K) \le e^{2\varphi} \le \max (-K)`, forces $`K` to
+be negative somewhere, and the comparison principle gives uniqueness of the conformal factor. The
+statements below are proved for every constant negative scalar curvature $`c`, the hyperbolic case
+being $`c = -2`.
 
 ## Main results
 
-* `Bundle.ContMDiffRiemannianMetric.isConstantCurvatureTensor_rescale_iff_of_finrank_eq_two`:
-  `e^(2φ) g` has constant curvature `-1` exactly when `φ` solves the curvature equation.
-* `Bundle.ContMDiffRiemannianMetric.apply_le_of_scalarCurvature_rescale_eq`,
-  `Bundle.ContMDiffRiemannianMetric.le_apply_of_scalarCurvature_rescale_eq`: the upper and
+* {forward}`Bundle.ContMDiffRiemannianMetric.isConstantCurvatureTensor_rescale_iff_of_finrank_eq_two`:
+  $`e^{2\varphi} g` has constant curvature $`-1` exactly when $`\varphi` solves the curvature
+  equation.
+* {forward}`Bundle.ContMDiffRiemannianMetric.apply_le_of_scalarCurvature_rescale_eq`,
+  {forward}`Bundle.ContMDiffRiemannianMetric.le_apply_of_scalarCurvature_rescale_eq`: the upper and
   lower barriers for the conformal factor.
-* `Bundle.ContMDiffRiemannianMetric.exists_scalarCurvature_neg_of_scalarCurvature_rescale_eq`:
+* {forward}`Bundle.ContMDiffRiemannianMetric.exists_scalarCurvature_neg_of_scalarCurvature_rescale_eq`:
   the sign obstruction.
-* `Bundle.ContMDiffRiemannianMetric.eq_of_scalarCurvature_rescale_eq`: uniqueness of the metric
-  of constant negative curvature in a conformal class of a closed surface.
-* `TauCeti.Manifold.eq_of_neg_laplaceBeltrami_add_add_exp_eq_zero`: on a compact boundaryless
-  Riemannian manifold, the equation `-laplaceBeltrami I φ + K + e^(2φ) = 0` has at most one `C²`
+* {forward}`Bundle.ContMDiffRiemannianMetric.eq_of_scalarCurvature_rescale_eq`: uniqueness of the
+  metric of constant negative curvature in a conformal class of a closed surface.
+* {forward}`TauCeti.Manifold.eq_of_neg_laplaceBeltrami_add_add_exp_eq_zero`: on a compact
+  boundaryless Riemannian manifold, the equation
+  $`-\operatorname{laplaceBeltrami}(I, \varphi) + K + e^{2\varphi} = 0` has at most one $`C^2`
   solution.
 
 ## References
 
-* J. L. Kazdan and F. W. Warner, *Curvature functions for compact 2-manifolds*, Ann. of Math. 99
+* J. L. Kazdan and F. W. Warner, _Curvature functions for compact 2-manifolds_, Ann. of Math. 99
   (1974), 14–47.
 * M. S. Berger, *Riemannian structures of prescribed Gaussian curvature for compact
   2-manifolds*, J. Differential Geom. 5 (1971), 325–332.
 
 ## Attribution
 
-`TauCeti.Manifold.eq_of_neg_laplaceBeltrami_add_add_exp_eq_zero` is adapted from the uniqueness
-argument of
+{forward}`TauCeti.Manifold.eq_of_neg_laplaceBeltrami_add_add_exp_eq_zero` is adapted from the
+uniqueness argument of
 [TauCetiProject/TauCeti#40536](https://github.com/TauCetiProject/TauCeti/pull/40536).
 -/
 
@@ -79,8 +86,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {M : Type*} [TopologicalSpace M] [T2Space M] [ChartedSpace H M] [IsManifold I ∞ M]
   (g : ContMDiffRiemannianMetric I ∞ E (fun x : M ↦ TangentSpace I x))
 
-/-- If `f g` has constant scalar curvature `c` on a surface, the logarithmic conformal factor
-`log f / 2` solves `Δ (log f / 2) = Scal^g / 2 - (c / 2) f`. -/
+/-- If $`f g` has constant scalar curvature {lean}`c` on a surface, the logarithmic conformal factor
+$`\log f / 2` solves $`\Delta (\log f / 2) = \operatorname{Scal}^g / 2 - (c / 2) f`. -/
 private theorem laplaceBeltrami_half_log (hE : finrank ℝ E = 2)
     {f : M → ℝ} (hf : ContMDiff I 𝓘(ℝ) ∞ f) (hf_pos : ∀ x, 0 < f x) {c : ℝ}
     (h : ∀ x, (g.rescale f hf hf_pos).scalarCurvature x = c) (x : M) :
@@ -92,10 +99,11 @@ private theorem laplaceBeltrami_half_log (hE : finrank ℝ E = 2)
   rw [← hfφ x] at this
   linarith
 
-/-- **The hyperbolic curvature equation on a surface.** Let `g` be a smooth metric on a surface
-and `f = e^(2φ)` a smooth positive function. Then `f g` has constant curvature `-1` exactly when
-`φ` solves `Δ⁺φ + K + e^(2φ) = 0` everywhere, where `Δ⁺ = -div grad` is the nonnegative
-Laplacian of `g` and `K = Scal^g / 2` its Gaussian curvature. -/
+/-- *The hyperbolic curvature equation on a surface.* Let {lean}`g` be a smooth metric on a surface
+and $`f = e^{2\varphi}` a smooth positive function. Then $`f g` has constant curvature $`-1` exactly
+when {lean}`φ` solves $`\Delta^+\varphi + K + e^{2\varphi} = 0` everywhere, where
+$`\Delta^+ = -\operatorname{div} \operatorname{grad}` is the nonnegative Laplacian of {lean}`g` and
+$`K = \operatorname{Scal}^g / 2` its Gaussian curvature. -/
 theorem isConstantCurvatureTensor_rescale_iff_of_finrank_eq_two (hE : finrank ℝ E = 2)
     {f : M → ℝ} (hf : ContMDiff I 𝓘(ℝ) ∞ f) (hf_pos : ∀ x, 0 < f x) {φ : M → ℝ}
     (hfφ : ∀ x, f x = Real.exp (2 * φ x)) :
@@ -108,14 +116,15 @@ theorem isConstantCurvatureTensor_rescale_iff_of_finrank_eq_two (hE : finrank �
   constructor <;> intro h <;> linarith
 
 omit [FiniteDimensional ℝ E] [T2Space M] [IsManifold I ∞ M] in
-/-- The logarithmic conformal factor `log f / 2` of a smooth positive function is `C²`. -/
+/-- The logarithmic conformal factor $`\log f / 2` of a smooth positive function is $`C^2`. -/
 private theorem contMDiff_half_log {f : M → ℝ} (hf : ContMDiff I 𝓘(ℝ) ∞ f)
     (hf_pos : ∀ x, 0 < f x) : ContMDiff I 𝓘(ℝ) 2 (fun y ↦ Real.log (f y) / 2) :=
   ((hf.of_le (by simp)).log fun y ↦ (hf_pos y).ne').div_const 2
 
-/-- **Upper barrier.** On a closed surface, let `f g` have constant negative scalar curvature
-`c`. If `c C ≤ Scal^g` everywhere, then `f ≤ C`; for `c = -2` this says that the conformal factor
-of a metric of Gaussian curvature `-1` is at most `max (-K)`, with `K = Scal^g / 2`. -/
+/-- *Upper barrier.* On a closed surface, let $`f g` have constant negative scalar curvature
+{lean}`c`. If $`c C \le \operatorname{Scal}^g` everywhere, then $`f \le C`; for $`c = -2` this says
+that the conformal factor of a metric of Gaussian curvature $`-1` is at most $`\max (-K)`, with
+$`K = \operatorname{Scal}^g / 2`. -/
 theorem apply_le_of_scalarCurvature_rescale_eq [CompactSpace M] [I.Boundaryless]
     (hE : finrank ℝ E = 2) {f : M → ℝ} (hf : ContMDiff I 𝓘(ℝ) ∞ f) (hf_pos : ∀ x, 0 < f x)
     {c : ℝ} (hc : c < 0) (h : ∀ x, (g.rescale f hf hf_pos).scalarCurvature x = c) {C : ℝ}
@@ -135,9 +144,10 @@ theorem apply_le_of_scalarCurvature_rescale_eq [CompactSpace M] [I.Boundaryless]
   have hx : f x ≤ f x₀ := hx₀ (Set.mem_univ x)
   nlinarith [hC x₀]
 
-/-- **Lower barrier.** On a closed surface, let `f g` have constant negative scalar curvature
-`c`. If `Scal^g ≤ c C` everywhere, then `C ≤ f`; for `c = -2` this says that the conformal factor
-of a metric of Gaussian curvature `-1` is at least `min (-K)`, with `K = Scal^g / 2`. -/
+/-- *Lower barrier.* On a closed surface, let $`f g` have constant negative scalar curvature
+{lean}`c`. If $`\operatorname{Scal}^g \le c C` everywhere, then $`C \le f`; for $`c = -2` this says
+that the conformal factor of a metric of Gaussian curvature $`-1` is at least $`\min (-K)`, with
+$`K = \operatorname{Scal}^g / 2`. -/
 theorem le_apply_of_scalarCurvature_rescale_eq [CompactSpace M] [I.Boundaryless]
     (hE : finrank ℝ E = 2) {f : M → ℝ} (hf : ContMDiff I 𝓘(ℝ) ∞ f) (hf_pos : ∀ x, 0 < f x)
     {c : ℝ} (hc : c < 0) (h : ∀ x, (g.rescale f hf hf_pos).scalarCurvature x = c) {C : ℝ}
@@ -157,8 +167,9 @@ theorem le_apply_of_scalarCurvature_rescale_eq [CompactSpace M] [I.Boundaryless]
   have hx : f x₀ ≤ f x := hx₀ (Set.mem_univ x)
   nlinarith [hC x₀]
 
-/-- **Sign obstruction.** If a metric `g` on a nonempty closed surface is conformal to a metric of
-constant negative scalar curvature, then the scalar curvature of `g` is negative somewhere. -/
+/-- *Sign obstruction.* If a metric {lean}`g` on a nonempty closed surface is conformal to a metric
+of constant negative scalar curvature, then the scalar curvature of {lean}`g` is negative somewhere.
+-/
 theorem exists_scalarCurvature_neg_of_scalarCurvature_rescale_eq [CompactSpace M]
     [I.Boundaryless] [Nonempty M] (hE : finrank ℝ E = 2) {f : M → ℝ}
     (hf : ContMDiff I 𝓘(ℝ) ∞ f) (hf_pos : ∀ x, 0 < f x) {c : ℝ} (hc : c < 0)
@@ -170,10 +181,10 @@ theorem exists_scalarCurvature_neg_of_scalarCurvature_rescale_eq [CompactSpace M
     (fun y ↦ by simpa using hnonneg y) x
   linarith [hf_pos x]
 
-/-- **Uniqueness of the constant negative curvature metric in a conformal class.** On a closed
-surface, two metrics `f₁ g` and `f₂ g` conformal to `g` with the same constant negative scalar
-curvature coincide. In particular a conformal class contains at most one metric of Gaussian
-curvature `-1`. -/
+/-- *Uniqueness of the constant negative curvature metric in a conformal class.* On a closed
+surface, two metrics $`f_1 g` and $`f_2 g` conformal to {lean}`g` with the same constant negative
+scalar curvature coincide. In particular a conformal class contains at most one metric of Gaussian
+curvature $`-1`. -/
 theorem eq_of_scalarCurvature_rescale_eq [CompactSpace M] [I.Boundaryless]
     (hE : finrank ℝ E = 2) {f₁ f₂ : M → ℝ} (hf₁ : ContMDiff I 𝓘(ℝ) ∞ f₁)
     (hf₁_pos : ∀ x, 0 < f₁ x) (hf₂ : ContMDiff I 𝓘(ℝ) ∞ f₂) (hf₂_pos : ∀ x, 0 < f₂ x)
@@ -214,8 +225,9 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
   [IsContMDiffRiemannianBundle I 1 E (fun x : M ↦ TangentSpace I x)]
 
-/-- **Uniqueness for the curvature equation.** On a compact boundaryless Riemannian manifold, two
-`C²` solutions of `Δ⁺φ + K + e^(2φ) = 0` coincide, for any function `K`. -/
+/-- *Uniqueness for the curvature equation.* On a compact boundaryless Riemannian manifold, two
+$`C^2` solutions of $`\Delta^+\varphi + K + e^{2\varphi} = 0` coincide, for any function {lean}`K`.
+-/
 theorem eq_of_neg_laplaceBeltrami_add_add_exp_eq_zero {K φ ψ : M → ℝ}
     (hφ : ContMDiff I 𝓘(ℝ) 2 φ) (hψ : ContMDiff I 𝓘(ℝ) 2 ψ)
     (hφK : ∀ x, -laplaceBeltrami I φ x + K x + Real.exp (2 * φ x) = 0)

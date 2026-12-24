@@ -16,53 +16,58 @@ import TauCeti.Geometry.Manifold.Riemannian.Isometry.Pullback
 import TauCeti.Geometry.Manifold.Riemannian.Isometry.Restriction
 import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvature.Radial
 import TauCeti.Analysis.Normed.MulAction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Rotationally symmetric metrics and the Gromov–Lawson bending term
 
-A rotationally symmetric metric on the cylinder `Sⁿ × ℝ` is `e^(2 w(t)) (g_(Sⁿ) + dt²)` for a
-smooth *profile* `w : ℝ → ℝ`. In the arclength coordinate `σ = ∫ e^w dt` it is the warped product
-`dσ² + f(σ)² g_(Sⁿ)` with `f = e^w`. Its scalar curvature is
+A rotationally symmetric metric on the cylinder $`S^n \times \mathbb{R}` is
+$`e^{2 w(t)} (g_{S^n} + dt^2)` for a smooth _profile_ $`w : \mathbb{R} \to \mathbb{R}`. In the
+arclength coordinate $`\sigma = \int e^w \, dt` it is the warped product
+$`d\sigma^2 + f(\sigma)^2 g_{S^n}` with $`f = e^w`. Its scalar curvature is
 
-`n e^(-2 w) ((n - 1) (1 - w'²) - 2 w'')`.
+$`n e^{-2 w} ((n - 1) (1 - w'^2) - 2 w'')`.
 
-Under polar coordinates `y = e^t u` the cylinder is the punctured space `V ∖ {0}` of an inner
-product space `V` of dimension `n + 1`, and the metric is the Euclidean metric multiplied by
-`e^(2 (w(log ‖y‖) - log ‖y‖))`. The formula is therefore an instance of the conformal change of
-scalar curvature, applied to a radial conformal exponent
-(`TauCeti.scalarCurvature_rescale_exp_radial`); locality and diffeomorphism invariance of scalar
-curvature transport it to the cylinder.
+Under polar coordinates $`y = e^t u` the cylinder is the punctured space $`V \setminus \{0\}` of an
+inner product space $`V` of dimension $`n + 1`, and the metric is the Euclidean metric multiplied by
+$`e^{2 (w(\log \|y\|) - \log \|y\|)}`. The formula is therefore an instance of the conformal change
+of scalar curvature, applied to a radial conformal exponent
+({name}`TauCeti.scalarCurvature_rescale_exp_radial`); locality and diffeomorphism invariance of
+scalar curvature transport it to the cylinder.
 
-In the Gromov–Lawson surgery construction, a curve `u ↦ (r u, h u)` in the half-plane `r > 0` with
-velocity `r u (-cos θ u, sin θ u)` sweeps out the hypersurface `{(r(u) x, h(u)) | x ∈ S^(q - 1)}`
-of `ℝ^q × ℝ`, and its induced metric is `r² (g_(S^(q - 1)) + du²)`: the profile is `w = log r`,
-with `w' = -cos θ`. The curve has curvature `k = θ' / r`, and the scalar curvature is the bending
-term `(q - 1) (q - 2) sin² θ / r² - 2 (q - 1) k sin θ / r` of the construction. This is the case
-of a point in flat space; around a sphere `S^k` in a curved manifold the bending term is the
-leading part of the scalar curvature of the bent tube.
+In the Gromov–Lawson surgery construction, a curve $`u \mapsto (r u, h u)` in the half-plane
+$`r > 0` with velocity $`r(u) (-\cos \theta(u), \sin \theta(u))` sweeps out the hypersurface
+$`\{(r(u) x, h(u)) \mid x \in S^{q - 1}\}` of $`\mathbb{R}^q \times \mathbb{R}`, and its induced
+metric is $`r^2 (g_{S^{q - 1}} + du^2)`: the profile is $`w = \log r`, with $`w' = -\cos \theta`.
+The curve has curvature $`k = \theta' / r`, and the scalar curvature is the bending term
+$`(q - 1) (q - 2) \sin^2 \theta / r^2 - 2 (q - 1) k \sin \theta / r` of the construction. This is
+the case of a point in flat space; around a sphere $`S^k` in a curved manifold the bending term is
+the leading part of the scalar curvature of the bent tube.
 
 ## Main definitions
 
-* `TauCeti.rotationalMetric`: the rotationally symmetric metric `e^(2 w(t)) (g_(Sⁿ) + dt²)` on
-  `Sⁿ × ℝ`.
+* {forward}`TauCeti.rotationalMetric`: the rotationally symmetric metric
+  $`e^{2 w(t)} (g_{S^n} + dt^2)` on $`S^n \times \mathbb{R}`.
 
 ## Main results
 
-* `TauCeti.inner_mvfderiv_exp_smul_coe_sphere`: polar coordinates pull the Euclidean metric back to
-  `e^(2 t) (g_(Sⁿ) + dt²)`.
-* `TauCeti.scalarCurvature_rotationalMetric`: the scalar curvature of a rotationally symmetric
-  metric.
-* `TauCeti.inner_mvfderiv_smul_coe_sphere_add_mul_mvfderiv`: a curve with speed equal to its radius
-  sweeps out a hypersurface with induced metric `r² (g_(Sⁿ) + du²)`.
-* `TauCeti.scalarCurvature_rotationalMetric_log`: the Gromov–Lawson bending term is the scalar
-  curvature of that induced metric.
+* {forward}`TauCeti.inner_mvfderiv_exp_smul_coe_sphere`: polar coordinates pull the Euclidean metric
+  back to $`e^{2 t} (g_{S^n} + dt^2)`.
+* {forward}`TauCeti.scalarCurvature_rotationalMetric`: the scalar curvature of a rotationally
+  symmetric metric.
+* {forward}`TauCeti.inner_mvfderiv_smul_coe_sphere_add_mul_mvfderiv`: a curve with speed equal to
+  its radius sweeps out a hypersurface with induced metric $`r^2 (g_{S^n} + du^2)`.
+* {forward}`TauCeti.scalarCurvature_rotationalMetric_log`: the Gromov–Lawson bending term is the
+  scalar curvature of that induced metric.
 
 ## References
 
 * M. Gromov, H. B. Lawson, *The classification of simply connected manifolds of positive scalar
   curvature*, Ann. of Math. 111 (1980), 423–434, proof of Theorem A.
-* P. Petersen, *Riemannian Geometry*, 3rd ed., Springer GTM 171 (2016), the rotationally
-  symmetric metrics `dr² + f(r)² g_(Sⁿ)` of Chapter 4.
+* P. Petersen, _Riemannian Geometry_, 3rd ed., Springer GTM 171 (2016), the rotationally
+  symmetric metrics $`dr^2 + f(r)^2 g_{S^n}` of Chapter 4.
 -/
 
 public section
@@ -81,8 +86,8 @@ section Polar
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] {n : ℕ}
   [Fact (finrank ℝ V = n + 1)]
 
-/-- **The Euclidean metric in polar coordinates.** Polar coordinates `(u, t) ↦ e^t u` pull the
-inner product of `V` back to `e^(2 t)` times the cylinder metric `g_(Sⁿ) + dt²`. -/
+/-- *The Euclidean metric in polar coordinates.* Polar coordinates $`(u, t) \mapsto e^t u` pull the
+inner product of {lean}`V` back to $`e^{2 t}` times the cylinder metric $`g_{S^n} + dt^2`. -/
 theorem inner_mvfderiv_exp_smul_coe_sphere (p : sphere (0 : V) 1 × ℝ)
     (v w : TangentSpace ((𝓡 n).prod 𝓘(ℝ)) p) :
     ⟪mvfderiv ((𝓡 n).prod 𝓘(ℝ)) (fun q : sphere (0 : V) 1 × ℝ ↦ exp q.2 • (q.1 : V)) p v,
@@ -102,9 +107,10 @@ section Rotational
 variable (V : Type*) [NormedAddCommGroup V] [InnerProductSpace ℝ V] {n : ℕ}
   [Fact (finrank ℝ V = n + 1)]
 
-/-- The **rotationally symmetric metric** `e^(2 w(t)) (g_(Sⁿ) + dt²)` on the cylinder `Sⁿ × ℝ`
-with smooth profile `w`. In the arclength coordinate `σ = ∫ e^w dt` it is the warped product
-`dσ² + f(σ)² g_(Sⁿ)` with `f = e^w`. -/
+/-- The *rotationally symmetric metric* $`e^{2 w(t)} (g_{S^n} + dt^2)` on the cylinder
+$`S^n \times \mathbb{R}` with smooth profile {lean}`w`. In the arclength coordinate
+$`\sigma = \int e^w \, dt` it is the warped product $`d\sigma^2 + f(\sigma)^2 g_{S^n}` with
+$`f = e^w`. -/
 def rotationalMetric {w : ℝ → ℝ} (hw : ContDiff ℝ ∞ w) :
     ContMDiffRiemannianMetric ((𝓡 n).prod 𝓘(ℝ)) ∞ (EuclideanSpace ℝ (Fin n) × ℝ)
       (fun p : sphere (0 : V) 1 × ℝ ↦ TangentSpace ((𝓡 n).prod 𝓘(ℝ)) p) :=
@@ -113,7 +119,7 @@ def rotationalMetric {w : ℝ → ℝ} (hw : ContDiff ℝ ∞ w) :
 
 variable {V}
 
-/-- The rotationally symmetric metric is `e^(2 w(t))` times the cylinder metric. -/
+/-- The rotationally symmetric metric is $`e^{2 w(t)}` times the cylinder metric. -/
 @[simp]
 theorem rotationalMetric_inner {w : ℝ → ℝ} (hw : ContDiff ℝ ∞ w) (p : sphere (0 : V) 1 × ℝ)
     (v v' : TangentSpace ((𝓡 n).prod 𝓘(ℝ)) p) :
@@ -121,9 +127,9 @@ theorem rotationalMetric_inner {w : ℝ → ℝ} (hw : ContDiff ℝ ∞ w) (p : 
       exp (2 * w p.2) * ((sphereRoundMetric (E := V)).ofLE le_top).cylinder.inner p v v' := by
   rw [rotationalMetric, ContMDiffRiemannianMetric.rescale_inner]
 
-/-- **Scalar curvature of a rotationally symmetric metric.** The metric
-`e^(2 w(t)) (g_(Sⁿ) + dt²)` on `Sⁿ × ℝ` has scalar curvature
-`n e^(-2 w(t)) ((n - 1) (1 - w'(t)²) - 2 w''(t))` at `(u, t)`. -/
+/-- *Scalar curvature of a rotationally symmetric metric.* The metric
+$`e^{2 w(t)} (g_{S^n} + dt^2)` on $`S^n \times \mathbb{R}` has scalar curvature
+$`n e^{-2 w(t)} ((n - 1) (1 - w'(t)^2) - 2 w''(t))` at $`(u, t)`. -/
 theorem scalarCurvature_rotationalMetric {w : ℝ → ℝ} (hw : ContDiff ℝ ∞ w)
     (p : sphere (0 : V) 1 × ℝ) :
     (rotationalMetric (n := n) V hw).scalarCurvature p =
@@ -177,12 +183,14 @@ open TauCeti.Manifold (tangentSpaceProdEquiv)
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] {n : ℕ}
   [Fact (finrank ℝ V = n + 1)]
 
-/-- **The hypersurface swept out by a bending curve.** Let `t ↦ (r t, h t)` be a curve in the
-half-plane `r > 0` with velocity `r t (-cos θ t, sin θ t)`, so that its speed is its radius. The
-hypersurface `{(r(t) u, h(t)) | u ∈ Sⁿ}` of `V × ℝ`, parametrised by `(u, t) ↦ (r(t) u, h(t))`,
-has induced metric `r(t)² (g_(Sⁿ) + dt²)`: the rotationally symmetric metric with profile
-`log r`. The Euclidean metric of `V × ℝ` pairs the `V`-components by the inner product of `V` and
-multiplies the `ℝ`-components. Only the derivatives of `r` and `h` at `t` enter at `(u, t)`. -/
+/-- *The hypersurface swept out by a bending curve.* Let $`t \mapsto (r t, h t)` be a curve in the
+half-plane $`r > 0` with velocity $`r(t) (-\cos \theta(t), \sin \theta(t))`, so that its speed is
+its radius. The hypersurface $`\{(r(t) u, h(t)) \mid u \in S^n\}` of $`V \times \mathbb{R}`,
+parametrised by $`(u, t) \mapsto (r(t) u, h(t))`, has induced metric $`r(t)^2 (g_{S^n} + dt^2)`: the
+rotationally symmetric metric with profile $`\log r`. The Euclidean metric of $`V \times \mathbb{R}`
+pairs the {lean}`V`-components by the inner product of {lean}`V` and multiplies the
+$`\mathbb{R}`-components. Only the derivatives of {lean}`r` and {lean}`h` at $`t` enter at
+$`(u, t)`. -/
 theorem inner_mvfderiv_smul_coe_sphere_add_mul_mvfderiv {r h θ : ℝ → ℝ} (hr : ContDiff ℝ ∞ r)
     (hr_pos : ∀ t, 0 < r t) (p : sphere (0 : V) 1 × ℝ)
     (hr' : HasDerivAt r (-(r p.2 * cos (θ p.2))) p.2) (hh' : HasDerivAt h (r p.2 * sin (θ p.2)) p.2)
@@ -205,14 +213,14 @@ theorem inner_mvfderiv_smul_coe_sphere_add_mul_mvfderiv {r h θ : ℝ → ℝ} (
   linear_combination (r p.2 ^ 2 * NormedSpace.fromTangentSpace p.2 (tangentSpaceProdEquiv p v).2 *
     NormedSpace.fromTangentSpace p.2 (tangentSpaceProdEquiv p v').2) * sin_sq_add_cos_sq (θ p.2)
 
-/-- **The Gromov–Lawson bending term.** Let `r > 0` be smooth with `r' = -r cos θ`: the radius of a
-curve in the half-plane, parametrised with speed `r`, whose velocity makes the angle `θ` with the
-`-r` direction. The rotationally symmetric metric `r(t)² (g_(Sⁿ) + dt²)`, the induced metric of the
-hypersurface swept out by the curve
-(`TauCeti.inner_mvfderiv_smul_coe_sphere_add_mul_mvfderiv`), has scalar curvature
-`n (n - 1) sin² θ / r² - 2 n k sin θ / r`, where `k = θ' / r` is the curvature of the curve. With
-`n = q - 1` this is the bending term of the Gromov–Lawson surgery construction in codimension `q`.
-At `(u, t)` the equation `r' = -r cos θ` is only needed near `t`. -/
+/-- *The Gromov–Lawson bending term.* Let $`r > 0` be smooth with $`r' = -r \cos \theta`: the radius
+of a curve in the half-plane, parametrised with speed {lean}`r`, whose velocity makes the angle
+{lean}`θ` with the $`-r` direction. The rotationally symmetric metric $`r(t)^2 (g_{S^n} + dt^2)`,
+the induced metric of the hypersurface swept out by the curve
+({name}`TauCeti.inner_mvfderiv_smul_coe_sphere_add_mul_mvfderiv`), has scalar curvature
+$`n (n - 1) \sin^2 \theta / r^2 - 2 n k \sin \theta / r`, where $`k = \theta' / r` is the curvature
+of the curve. With $`n = q - 1` this is the bending term of the Gromov–Lawson surgery construction
+in codimension $`q`. At $`(u, t)` the equation $`r' = -r \cos \theta` is only needed near $`t`. -/
 theorem scalarCurvature_rotationalMetric_log {r θ : ℝ → ℝ} (hr : ContDiff ℝ ∞ r)
     (hr_pos : ∀ t, 0 < r t) (p : sphere (0 : V) 1 × ℝ)
     (hr' : ∀ᶠ t in 𝓝 p.2, HasDerivAt r (-(r t * cos (θ t))) t) (hθ : DifferentiableAt ℝ θ p.2) :

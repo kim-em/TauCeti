@@ -14,26 +14,28 @@ import TauCeti.Analysis.ODE.ScalarComparison
 import TauCeti.Geometry.Manifold.Riemannian.WithMetric.Distance
 import Mathlib.Analysis.Calculus.Deriv.MeanValue
 
+set_option doc.verso true
+
 /-!
 # Ricci bounds and distance comparison between time slices
 
-For a family of smooth Riemannian metrics satisfying the diagonal Ricci equation, a quadratic
-Ricci bound gives two-sided exponential comparison of metric pairings. Applying the intrinsic
-distance comparison theorem to the identity diffeomorphism between the native metric copies
-gives distortion factor `exp (K * |t - s|)`. The same bounds imply joint continuity of extended
-distance and propagate completeness from one time slice.
+For a family of smooth Riemannian metrics satisfying the diagonal Ricci equation, a quadratic Ricci
+bound gives two-sided exponential comparison of metric pairings. Applying the intrinsic distance
+comparison theorem to the identity diffeomorphism between the native metric copies gives distortion
+factor $`\exp (K \cdot |t - s|)`. The same bounds imply joint continuity of extended distance and
+propagate completeness from one time slice.
 
 The pointwise comparison allows arbitrary convex time sets, including their endpoints.
 It is available for the native Levi-Civita Ricci tensor and in a reciprocal form for the
 Ricci tensor of the bundled metrics. The distance conclusions use a global spatial Ricci bound.
 
 A one-sided comparison needs only the diagonal Ricci equation and an upper Ricci bound in
-the interior of `[a, b]`, and continuity of the pairing on the closed interval. It bounds the
-pairing at `a` by `exp (2 * K * (b - a))` times the pairing at `b`.
+the interior of $`[a, b]`, and continuity of the pairing on the closed interval. It bounds the
+pairing at $`a` by $`\exp (2 \cdot K \cdot (b - a))` times the pairing at $`b`.
 
 ## References
 
-* J. Morgan and G. Tian, *Ricci Flow and the Poincaré Conjecture*, Lemma 3.15(1).
+* J. Morgan and G. Tian, _Ricci Flow and the Poincaré Conjecture_, Lemma 3.15(1).
 * Formalization references: https://github.com/frenzymath/lean-eval-submissions and
   https://github.com/frenzymath/PoincareConjecture.
 -/
@@ -148,9 +150,9 @@ theorem inner_self_exp_bounds_of_ricci_bound {S : Set ℝ} (hS : Convex ℝ S)
     simpa only [c, q, neg_mul] using h
   · simpa only [c, q, mul_comm] using hu
 
-/-- If the metric pairing satisfies the diagonal Ricci equation `∂ₜ g(v,v) = -2 Ric(v,v)`
-and a quadratic Ricci bound on a convex time set, then the same exponential factor bounds the
-pairing in both time directions. -/
+/-- If the metric pairing satisfies the diagonal Ricci equation
+$`\partial_t g(v,v) = -2 \operatorname{Ric}(v,v)` and a quadratic Ricci bound on a convex time set,
+then the same exponential factor bounds the pairing in both time directions. -/
 theorem inner_self_le_exp_mul_and_le_exp_mul_of_ricci_bound {S : Set ℝ} (hS : Convex ℝ S)
     (x : M) (v : TangentSpace I x)
     (heq : ∀ t ∈ S, HasDerivWithinAt (fun τ ↦ (g τ).inner x v v)
@@ -188,8 +190,8 @@ theorem inner_self_le_exp_sq_of_ricci_bound {S : Set ℝ} (hS : Convex ℝ S)
   rw [← he]
   exact (inner_self_exp_bounds_of_ricci_bound g hS x v heq K hRic hs ht).2
 
-/-- A global Ricci quadratic bound controls the intrinsic extended distance between two time
-slices by `exp (K * |t - s|)`. The distance is that of the native copies carrying the two metrics;
+/-- A global Ricci quadratic bound controls the intrinsic extended distance between two time slices
+by $`\exp (K \cdot |t - s|)`. The distance is that of the native copies carrying the two metrics;
 points in distinct components and included time endpoints are allowed. -/
 theorem riemannianEDist_le_exp_mul_of_ricci_bound {S : Set ℝ} (hS : Convex ℝ S)
     (heq : ∀ t ∈ S, ∀ x (v : TangentSpace I x),
@@ -237,9 +239,9 @@ theorem exp_mul_riemannianEDist_le_of_ricci_bound {S : Set ℝ} (hS : Convex ℝ
   WithMetric.exp_mul_riemannianEDist_le_of_le_exp_mul g K
     (riemannianEDist_le_exp_mul_of_ricci_bound g hS heq K hRic ht hs x y)
 
-/-- Under a global Ricci quadratic bound, intrinsic extended distance is jointly continuous in
-time and both spatial endpoints, on the included convex time set. The codomain is `ℝ≥0∞` with its
-order topology, so no finiteness or connectedness premise is required. -/
+/-- Under a global Ricci quadratic bound, intrinsic extended distance is jointly continuous in time
+and both spatial endpoints, on the included convex time set. The codomain is $`\mathbb{R}\ge0\infty`
+with its order topology, so no finiteness or connectedness premise is required. -/
 theorem continuousOn_riemannianEDist_of_ricci_bound {S : Set ℝ} (hS : Convex ℝ S)
     (heq : ∀ t ∈ S, ∀ x (v : TangentSpace I x),
       HasDerivWithinAt (fun τ ↦ (g τ).inner x v v)

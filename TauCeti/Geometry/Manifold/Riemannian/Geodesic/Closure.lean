@@ -9,23 +9,26 @@ public import TauCeti.Geometry.Manifold.Riemannian.Geodesic.Basic
 public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.AlongCurve.Regularity
 public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.LeviCivita.Regularity
 public import TauCeti.Topology.FiberBundle.Separation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The geodesic equation at the endpoints of a closed interval
 
-A curve which is `C²` within a nondegenerate closed interval `[a, b]` and satisfies the geodesic
-equation on the open interval `(a, b)` satisfies it on `[a, b]`, with the derivatives at `a` and
-`b` taken within `[a, b]`. Indeed, the covariant acceleration within `[a, b]` is continuous on
-`[a, b]` as a curve in the tangent bundle, and it agrees with the zero section on the dense subset
-`(a, b)`.
+A curve which is $`C^2` within a nondegenerate closed interval $`[a, b]` and satisfies the geodesic
+equation on the open interval $`(a, b)` satisfies it on $`[a, b]`, with the derivatives at $`a` and
+$`b` taken within $`[a, b]`. Indeed, the covariant acceleration within $`[a, b]` is continuous on
+$`[a, b]` as a curve in the tangent bundle, and it agrees with the zero section on the dense subset
+$`(a, b)`.
 
-Only a `C¹` metric is needed, and the manifold may have boundary or corners. Nothing is assumed
-about the curve outside `[a, b]`.
+Only a $`C^1` metric is needed, and the manifold may have boundary or corners. Nothing is assumed
+about the curve outside $`[a, b]`.
 
 ## Main results
 
-* `TauCeti.Manifold.isGeodesicCurveOn_Icc_of_isGeodesicCurveOn_Ioo`: a `C²` curve on `[a, b]`
-  which is a geodesic on `(a, b)` is a geodesic on `[a, b]`.
+* {forward}`TauCeti.Manifold.isGeodesicCurveOn_Icc_of_isGeodesicCurveOn_Ioo`: a $`C^2` curve on
+  $`[a, b]` which is a geodesic on $`(a, b)` is a geodesic on $`[a, b]`.
 -/
 
 public section
@@ -43,8 +46,8 @@ variable
   [IsContMDiffRiemannianBundle I 1 E (fun x : M ↦ TangentSpace I x)]
   {γ : ℝ → M} {a b : ℝ}
 
-/-- **The geodesic equation extends to the endpoints.** If `a < b` and `γ` is `C²` within `[a, b]`
-and a geodesic on `(a, b)`, then `γ` is a geodesic on `[a, b]`. -/
+/-- *The geodesic equation extends to the endpoints.* If $`a < b` and {lean}`γ` is $`C^2` within
+$`[a, b]` and a geodesic on $`(a, b)`, then {lean}`γ` is a geodesic on $`[a, b]`. -/
 theorem isGeodesicCurveOn_Icc_of_isGeodesicCurveOn_Ioo (hab : a < b)
     (hγ : ContMDiffOn 𝓘(ℝ, ℝ) I 2 γ (Icc a b)) (hgeo : IsGeodesicCurveOn I γ (Ioo a b)) :
     IsGeodesicCurveOn I γ (Icc a b) := by

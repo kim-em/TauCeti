@@ -10,36 +10,46 @@ public import TauCeti.Geometry.Manifold.RegularValue.NormSq
 import TauCeti.Geometry.Manifold.Riemannian.Gradient.NormedSpace
 import TauCeti.Geometry.Manifold.Riemannian.InwardUnitNormal
 import TauCeti.Geometry.Manifold.Riemannian.Laplacian
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Quadric sublevels and the ellipse
 
-Let `E` be a real inner product space of dimension `n + 1` with its flat metric, `A` a continuous
-linear endomorphism of `E` and `c ≠ 0`. Then `c` is a regular value of the quadratic form
-`x ↦ ⟪A x, x⟫` (`ContinuousLinearMap.isRegularValue_inner_apply_self`), so the quadric sublevel
-`D = {⟪A x, x⟫ ≤ c}` is a manifold with boundary; we give it the metric pulled back along the
-inclusion `j : D → E`. At a boundary point `x`, `A x ≠ 0`
-(`TauCeti.apply_ne_zero_of_mem_boundary_quadricSublevel`). Write `U = dj dι u`, `W = dj dι w` for
-the inclusion `ι : ∂D → D`, so that `h(u, w) = ⟪U, W⟫`
-(`TauCeti.boundaryInducedForm_quadricSublevel_apply`). If `A` is symmetric, the quadratic form has
-gradient `2 A x` (`LinearMap.IsSymmetric.hasGradientAt_inner_apply_self`) and Hessian
-`2 ⟪A v, w⟫` (`LinearMap.IsSymmetric.hessian_inner_apply_self_model_space`), and:
+Let $`E` be a real inner product space of dimension $`n + 1` with its flat metric, $`A` a continuous
+linear endomorphism of $`E` and $`c \ne 0`. Then $`c` is a regular value of the quadratic form
+$`x \mapsto \langle A x, x \rangle` ({name}`ContinuousLinearMap.isRegularValue_inner_apply_self`),
+so the quadric sublevel $`D = \{\langle A x, x \rangle \le c\}` is a manifold with boundary; we give
+it the metric pulled back along the inclusion $`j : D \to E`. At a boundary point $`x`, $`A x \ne 0`
+({forward}`TauCeti.apply_ne_zero_of_mem_boundary_quadricSublevel`). Write $`U = dj\, d\iota\, u`,
+$`W = dj\, d\iota\, w` for the inclusion $`\iota : \partial D \to D`, so that
+$`h(u, w) = \langle U, W \rangle` ({forward}`TauCeti.boundaryInducedForm_quadricSublevel_apply`). If
+$`A` is symmetric, the quadratic form has gradient $`2 A x`
+({name (scope := "TauCeti.Analysis.InnerProductSpace.Calculus")}`LinearMap.IsSymmetric.hasGradientAt_inner_apply_self`)
+and Hessian $`2 \langle A v, w \rangle`
+({name}`LinearMap.IsSymmetric.hessian_inner_apply_self_model_space`), and:
 
-* `dj(ν_in) = -A x / |A x|` (`TauCeti.mfderiv_inwardUnitNormal_quadricSublevel`), so a tangent
-  vector `V` of `D` is tangent to the boundary iff `dj V ⊥ A x`
-  (`TauCeti.mem_boundaryTangentSpace_quadricSublevel_iff`), and the vectors `U` are exactly those
-  orthogonal to `A x` (`TauCeti.inner_mfderiv_boundary_quadricSublevel_eq_zero`,
-  `TauCeti.exists_mfderiv_boundary_quadricSublevel_eq_iff`);
-* `II_q(u, w) = ⟪A U, W⟫ / |A x|` (`TauCeti.boundarySecondFundamentalForm_quadricSublevel_apply`).
+* $`dj(\nu_{\mathrm{in}}) = -A x / |A x|`
+  ({forward}`TauCeti.mfderiv_inwardUnitNormal_quadricSublevel`), so a tangent vector $`V` of $`D` is
+  tangent to the boundary iff $`dj V \bot A x`
+  ({forward}`TauCeti.mem_boundaryTangentSpace_quadricSublevel_iff`), and the vectors $`U` are
+  exactly those orthogonal to $`A x`
+  ({forward}`TauCeti.inner_mfderiv_boundary_quadricSublevel_eq_zero`,
+  {forward}`TauCeti.exists_mfderiv_boundary_quadricSublevel_eq_iff`);
+* $`\mathrm{II}_q(u, w) = \langle A U, W \rangle / |A x|`
+  ({forward}`TauCeti.boundarySecondFundamentalForm_quadricSublevel_apply`).
 
-**The ellipse**: for `a, b > 0` the solid ellipse `{x₀²/a² + x₁²/b² ≤ 1} ⊆ ℝ²`
-(`TauCeti.solidEllipse`, `TauCeti.mem_solidEllipse_iff`) is the quadric sublevel of
-`A = diag(a⁻², b⁻²)` (`TauCeti.inner_ellipseOperator_apply_self`). At its vertex `(a, 0)` the
-tangent line is the `x₁`-axis, `|A x| = 1/a` and `II = (a / b²) h`
-(`TauCeti.boundarySecondFundamentalForm_solidEllipse_vertex`): the curvature of the ellipse at its
-vertex is `a/b²`.
+*The ellipse*: for $`a, b > 0` the solid ellipse
+$`\{x_0^2/a^2 + x_1^2/b^2 \le 1\} \subseteq \mathbb{R}^2` ({forward}`TauCeti.solidEllipse`,
+{forward}`TauCeti.mem_solidEllipse_iff`) is the quadric sublevel of
+$`A = \operatorname{diag}(a^{-2}, b^{-2})` ({forward}`TauCeti.inner_ellipseOperator_apply_self`). At
+its vertex $`(a, 0)` the tangent line is the $`x_1`-axis, $`|A x| = 1/a` and
+$`\mathrm{II} = (a / b^2)\, h`
+({forward}`TauCeti.boundarySecondFundamentalForm_solidEllipse_vertex`): the curvature of the ellipse
+at its vertex is $`a/b^2`.
 
-The sets are written `{x : E | ⟪A x, x⟫ ≤ c}`.
+The sets are written $`\{x \in E \mid \langle A x, x \rangle \le c\}`.
 -/
 
 public section
@@ -53,29 +63,32 @@ namespace TauCeti
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
-/-! ### The quadric sublevel `{⟪A x, x⟫ ≤ c}` -/
+/-! ## The quadric sublevel $`\{\langle A x, x \rangle \le c\}` -/
 
 section Sublevel
 
 variable [FiniteDimensional ℝ E] (A : E →L[ℝ] E) (hA : (A : E →ₗ[ℝ] E).IsSymmetric) {n : ℕ}
   {c : ℝ} (hc : c ≠ 0) (hn : finrank ℝ E = n + 1)
 
-/-- The half-space atlas of the quadric sublevel `{⟪A x, x⟫ ≤ c}`:
-`TauCeti.scalarRegularSublevelChartedSpace` for `x ↦ ⟪A x, x⟫` at its regular value `c`. -/
+/-- The half-space atlas of the quadric sublevel $`\{\langle A x, x \rangle \le c\}`:
+{name}`TauCeti.scalarRegularSublevelChartedSpace` for $`x \mapsto \langle A x, x \rangle` at its
+regular value {lean}`c`.
+-/
 abbrev quadricSublevelChartedSpace :
     ChartedSpace (EuclideanHalfSpace (n + 1)) {x : E | ⟪A x, x⟫ ≤ c} :=
   scalarRegularSublevelChartedSpace (A.contMDiff_inner_apply_self.of_le ENat.LEInfty.out)
     (A.isRegularValue_inner_apply_self hc) hn
 
-/-- The quadric sublevel `{⟪A x, x⟫ ≤ c}` is a smooth manifold with boundary. -/
+/-- The quadric sublevel $`\{\langle A x, x \rangle \le c\}` is a smooth manifold with boundary. -/
 theorem isManifold_quadricSublevel :
     letI := quadricSublevelChartedSpace A hc hn
     IsManifold (𝓡∂ (n + 1)) ∞ {x : E | ⟪A x, x⟫ ≤ c} :=
   isManifold_scalarRegularSublevel (A.isRegularValue_inner_apply_self hc) hn ENat.LEInfty.out
     A.contMDiff_inner_apply_self
 
-/-- The flat metric of `E` pulled back to the quadric sublevel `{⟪A x, x⟫ ≤ c}` along its
-inclusion: `TauCeti.scalarRegularSublevelMetric` for `x ↦ ⟪A x, x⟫` at `c`. -/
+/-- The flat metric of {lean}`E` pulled back to the quadric sublevel
+$`\{\langle A x, x \rangle \le c\}` along its inclusion: {name}`TauCeti.scalarRegularSublevelMetric`
+for $`x \mapsto \langle A x, x \rangle` at {lean}`c`. -/
 abbrev quadricSublevelMetric :
     letI := quadricSublevelChartedSpace A hc hn
     haveI := isManifold_quadricSublevel A hc hn
@@ -85,7 +98,7 @@ abbrev quadricSublevelMetric :
     (A.isRegularValue_inner_apply_self hc) hn
 
 /-- The Riemannian structure of the quadric sublevel given by
-`TauCeti.quadricSublevelMetric`. -/
+{name}`TauCeti.quadricSublevelMetric`. -/
 abbrev quadricSublevelRiemannianBundle :
     letI := quadricSublevelChartedSpace A hc hn
     RiemannianBundle (fun x : {x : E | ⟪A x, x⟫ ≤ c} ↦ TangentSpace (𝓡∂ (n + 1)) x) :=
@@ -93,7 +106,7 @@ abbrev quadricSublevelRiemannianBundle :
   haveI := isManifold_quadricSublevel A hc hn
   ⟨(quadricSublevelMetric A hc hn).toRiemannianMetric⟩
 
-/-- The metric `TauCeti.quadricSublevelMetric` of the quadric sublevel is smooth. -/
+/-- The metric {name}`TauCeti.quadricSublevelMetric` of the quadric sublevel is smooth. -/
 theorem isContMDiffRiemannianBundle_quadricSublevel :
     letI := quadricSublevelChartedSpace A hc hn
     haveI := isManifold_quadricSublevel A hc hn
@@ -105,7 +118,8 @@ theorem isContMDiffRiemannianBundle_quadricSublevel :
   isContMDiffRiemannianBundle_scalarRegularSublevel A.contMDiff_inner_apply_self
     (A.isRegularValue_inner_apply_self hc) hn
 
-/-- A boundary point `x` of the quadric sublevel lies on the quadric: `⟪A x, x⟫ = c`. -/
+/-- A boundary point $`x` of the quadric sublevel lies on the quadric:
+$`\langle A x, x \rangle = c`. -/
 theorem inner_apply_self_eq_of_mem_boundary_quadricSublevel
     (q : letI := quadricSublevelChartedSpace A hc hn
       (𝓡∂ (n + 1)).boundary {x : E | ⟪A x, x⟫ ≤ c}) :
@@ -113,7 +127,8 @@ theorem inner_apply_self_eq_of_mem_boundary_quadricSublevel
   (Set.ext_iff.1 (boundary_scalarRegularSublevel (A.isRegularValue_inner_apply_self hc) hn
     le_rfl (A.contMDiff_inner_apply_self.of_le ENat.LEInfty.out)) q).1 q.property
 
-/-- At a boundary point `x` of the quadric sublevel, `A x ≠ 0`, since `⟪A x, x⟫ = c ≠ 0`. -/
+/-- At a boundary point $`x` of the quadric sublevel, $`A x \ne 0`, since
+$`\langle A x, x \rangle = c \ne 0`. -/
 theorem apply_ne_zero_of_mem_boundary_quadricSublevel
     (q : letI := quadricSublevelChartedSpace A hc hn
       (𝓡∂ (n + 1)).boundary {x : E | ⟪A x, x⟫ ≤ c}) :
@@ -123,9 +138,9 @@ theorem apply_ne_zero_of_mem_boundary_quadricSublevel
   rw [h, inner_zero_left] at h'
   exact hc h'.symm
 
-/-- **The induced metric of the boundary of the quadric sublevel** is the inner product of `E`:
-`h_q(u, w) = ⟪U, W⟫`, where `U = dj dι u`, `W = dj dι w` for the inclusions `j : D → E` and
-`ι : ∂D → D`. -/
+/-- *The induced metric of the boundary of the quadric sublevel* is the inner product of {lean}`E`:
+$`h_q(u, w) = \langle U, W \rangle`, where $`U = dj\, d\iota\, u`, $`W = dj\, d\iota\, w` for the
+inclusions $`j : D \to E` and $`\iota : \partial D \to D`. -/
 theorem boundaryInducedForm_quadricSublevel_apply
     (q : letI := quadricSublevelChartedSpace A hc hn
       (𝓡∂ (n + 1)).boundary {x : E | ⟪A x, x⟫ ≤ c})
@@ -150,15 +165,15 @@ theorem boundaryInducedForm_quadricSublevel_apply
     TauCeti.Manifold.inner_tangentSpace_vectorSpace, NormedSpace.fromTangentSpace_apply,
     NormedSpace.fromTangentSpace_apply]
 
-/-! The normal and the second fundamental form, for a symmetric `A`. -/
+/-! The normal and the second fundamental form, for a symmetric $`A`. -/
 
 section Symmetric
 
 variable {A}
 include hA
 
-/-- **The inward unit normal of the quadric sublevel.** The differential of the inclusion `j` maps
-the inward unit normal at a boundary point `x` to `-A x / ‖A x‖`. -/
+/-- *The inward unit normal of the quadric sublevel.* The differential of the inclusion $`j` maps
+the inward unit normal at a boundary point $`x` to $`-A x / \|A x\|`. -/
 theorem mfderiv_inwardUnitNormal_quadricSublevel
     (q : letI := quadricSublevelChartedSpace A hc hn
       (𝓡∂ (n + 1)).boundary {x : E | ⟪A x, x⟫ ≤ c}) :
@@ -180,9 +195,9 @@ theorem mfderiv_inwardUnitNormal_quadricSublevel
   congr 1
   field_simp
 
-/-- **Tangency to the boundary of the quadric sublevel.** A tangent vector `V` of the quadric
-sublevel at a boundary point `x` is tangent to the boundary exactly when its image `dj V` in `E`
-under the inclusion `j : D → E` is orthogonal to `A x`. -/
+/-- *Tangency to the boundary of the quadric sublevel.* A tangent vector {lean}`V` of the quadric
+sublevel at a boundary point $`x` is tangent to the boundary exactly when its image
+$`\operatorname{dj}(V)` in {lean}`E` under the inclusion $`j : D \to E` is orthogonal to $`A x`. -/
 theorem mem_boundaryTangentSpace_quadricSublevel_iff
     (q : letI := quadricSublevelChartedSpace A hc hn
       (𝓡∂ (n + 1)).boundary {x : E | ⟪A x, x⟫ ≤ c})
@@ -207,8 +222,9 @@ theorem mem_boundaryTangentSpace_quadricSublevel_iff
   exact aux _ _ _
     (inv_ne_zero (norm_ne_zero_iff.2 (apply_ne_zero_of_mem_boundary_quadricSublevel A hc hn q)))
 
-/-- **Tangent vectors of the boundary of the quadric sublevel** are orthogonal to `A x`: read in
-`E` through the inclusions `ι : ∂D → D` and `j : D → E`, `⟪dj dι u, A x⟫ = 0`. -/
+/-- *Tangent vectors of the boundary of the quadric sublevel* are orthogonal to $`A x`: read in
+{lean}`E` through the inclusions $`\iota : \partial D \to D` and $`j : D \to E`,
+$`\langle dj\, d\iota\, u, A x \rangle = 0`. -/
 theorem inner_mfderiv_boundary_quadricSublevel_eq_zero
     (q : letI := quadricSublevelChartedSpace A hc hn
       (𝓡∂ (n + 1)).boundary {x : E | ⟪A x, x⟫ ≤ c})
@@ -227,9 +243,9 @@ theorem inner_mfderiv_boundary_quadricSublevel_eq_zero
   (mem_boundaryTangentSpace_quadricSublevel_iff hA hc hn q _).1
     (mfderiv_subtypeVal_mem_boundaryTangentSpace q u)
 
-/-- **The tangent space of the boundary of the quadric sublevel.** Read in `E` through the
-inclusions `ι : ∂D → D` and `j : D → E`, the tangent vectors of the boundary at `x` are exactly the
-vectors orthogonal to `A x`. -/
+/-- *The tangent space of the boundary of the quadric sublevel.* Read in {lean}`E` through the
+inclusions $`\iota : \partial D \to D` and $`j : D \to E`, the tangent vectors of the boundary at
+$`x` are exactly the vectors orthogonal to $`A x`. -/
 theorem exists_mfderiv_boundary_quadricSublevel_eq_iff
     (q : letI := quadricSublevelChartedSpace A hc hn
       (𝓡∂ (n + 1)).boundary {x : E | ⟪A x, x⟫ ≤ c}) (U : E) :
@@ -257,9 +273,9 @@ theorem exists_mfderiv_boundary_quadricSublevel_eq_iff
     obtain ⟨u, hu⟩ := hV
     exact ⟨u, congrArg _ hu⟩
 
-/-- **The second fundamental form of the quadric.** At a boundary point `x` of the quadric
-sublevel, `II_q(u, w) = ⟪A U, W⟫ / ‖A x‖`, where `U = dj dι u`, `W = dj dι w` for the inclusions
-`j : D → E` and `ι : ∂D → D`. -/
+/-- *The second fundamental form of the quadric.* At a boundary point $`x` of the quadric sublevel,
+$`\mathrm{II}_q(u, w) = \langle A U, W \rangle / \|A x\|`, where $`U = dj\, d\iota\, u`,
+$`W = dj\, d\iota\, w` for the inclusions $`j : D \to E` and $`\iota : \partial D \to D`. -/
 theorem boundarySecondFundamentalForm_quadricSublevel_apply
     (q : letI := quadricSublevelChartedSpace A hc hn
       (𝓡∂ (n + 1)).boundary {x : E | ⟪A x, x⟫ ≤ c})
@@ -292,34 +308,36 @@ end Sublevel
 
 section Ellipse
 
-/-- The symmetric operator `diag(a⁻², b⁻²)` on `ℝ²`, `x ↦ (x₀ / a², x₁ / b²)`, whose quadric
-`⟪A x, x⟫ = x₀²/a² + x₁²/b²` (`TauCeti.inner_ellipseOperator_apply_self`) defines the ellipse with
-semi-axes `a` and `b`. -/
+/-- The symmetric operator $`\operatorname{diag}(a^{-2}, b^{-2})` on $`\mathbb{R}^2`,
+$`x \mapsto (x_0 / a^2, x_1 / b^2)`, whose quadric $`\langle A x, x \rangle = x_0^2/a^2 + x_1^2/b^2`
+({forward}`TauCeti.inner_ellipseOperator_apply_self`) defines the ellipse with semi-axes {lean}`a`
+and {lean}`b`. -/
 def ellipseOperator (a b : ℝ) : EuclideanSpace ℝ (Fin 2) →L[ℝ] EuclideanSpace ℝ (Fin 2) :=
   (a⁻¹ ^ 2) • (EuclideanSpace.proj (0 : Fin 2)).smulRight (EuclideanSpace.single 0 1) +
     (b⁻¹ ^ 2) • (EuclideanSpace.proj (1 : Fin 2)).smulRight (EuclideanSpace.single 1 1)
 
-/-- The coordinates of `diag(a⁻², b⁻²) x`. -/
+/-- The coordinates of $`\operatorname{diag}(a^{-2}, b^{-2})\, x`. -/
 @[simp]
 theorem ellipseOperator_apply (a b : ℝ) (x : EuclideanSpace ℝ (Fin 2)) :
     ellipseOperator a b x = !₂[a⁻¹ ^ 2 * x 0, b⁻¹ ^ 2 * x 1] := by
   ext i
   fin_cases i <;> simp [ellipseOperator]
 
-/-- `⟪diag(a⁻², b⁻²) v, w⟫ = v₀ w₀ / a² + v₁ w₁ / b²`. -/
+/-- $`\langle \operatorname{diag}(a^{-2}, b^{-2})\, v, w \rangle = v_0 w_0 / a^2 + v_1 w_1 / b^2`.
+-/
 theorem inner_ellipseOperator_apply (a b : ℝ) (v w : EuclideanSpace ℝ (Fin 2)) :
     ⟪ellipseOperator a b v, w⟫ = a⁻¹ ^ 2 * v 0 * w 0 + b⁻¹ ^ 2 * v 1 * w 1 := by
   rw [ellipseOperator_apply, EuclideanSpace.inner_eq_star_dotProduct]
   simp [dotProduct, Fin.sum_univ_two]
   ring
 
-/-- The quadric of `diag(a⁻², b⁻²)` is `x₀²/a² + x₁²/b²`. -/
+/-- The quadric of $`\operatorname{diag}(a^{-2}, b^{-2})` is $`x_0^2/a^2 + x_1^2/b^2`. -/
 theorem inner_ellipseOperator_apply_self (a b : ℝ) (x : EuclideanSpace ℝ (Fin 2)) :
     ⟪ellipseOperator a b x, x⟫ = x 0 ^ 2 / a ^ 2 + x 1 ^ 2 / b ^ 2 := by
   rw [inner_ellipseOperator_apply]
   field_simp
 
-/-- `diag(a⁻², b⁻²)` is symmetric. -/
+/-- $`\operatorname{diag}(a^{-2}, b^{-2})` is symmetric. -/
 theorem isSymmetric_ellipseOperator (a b : ℝ) :
     ((ellipseOperator a b : EuclideanSpace ℝ (Fin 2) →L[ℝ] EuclideanSpace ℝ (Fin 2)) :
       EuclideanSpace ℝ (Fin 2) →ₗ[ℝ] EuclideanSpace ℝ (Fin 2)).IsSymmetric := by
@@ -328,20 +346,21 @@ theorem isSymmetric_ellipseOperator (a b : ℝ) :
   rw [inner_ellipseOperator_apply, real_inner_comm, inner_ellipseOperator_apply]
   ring
 
-/-- The solid ellipse `{x₀²/a² + x₁²/b² ≤ 1} ⊆ ℝ²` with semi-axes `a` and `b`, as the quadric
-sublevel `{⟪A x, x⟫ ≤ 1}` of `A = diag(a⁻², b⁻²)`. -/
+/-- The solid ellipse $`\{x_0^2/a^2 + x_1^2/b^2 \le 1\} \subseteq \mathbb{R}^2` with semi-axes
+{lean}`a` and {lean}`b`, as the quadric sublevel $`\{\langle A x, x \rangle \le 1\}` of
+$`A = \operatorname{diag}(a^{-2}, b^{-2})`. -/
 abbrev solidEllipse (a b : ℝ) : Set (EuclideanSpace ℝ (Fin 2)) :=
   {x | ⟪ellipseOperator a b x, x⟫ ≤ 1}
 
 variable {a b : ℝ}
 
-/-- A point of `ℝ²` lies in the solid ellipse iff `x₀²/a² + x₁²/b² ≤ 1`. -/
+/-- A point of $`\mathbb{R}^2` lies in the solid ellipse iff $`x_0^2/a^2 + x_1^2/b^2 \le 1`. -/
 theorem mem_solidEllipse_iff {x : EuclideanSpace ℝ (Fin 2)} :
     x ∈ solidEllipse a b ↔ x 0 ^ 2 / a ^ 2 + x 1 ^ 2 / b ^ 2 ≤ 1 := by
   rw [Set.mem_ofPred_eq, inner_ellipseOperator_apply_self]
 
 variable (a b) in
-/-- The half-space atlas of the solid ellipse, `TauCeti.quadricSublevelChartedSpace`. -/
+/-- The half-space atlas of the solid ellipse, {name}`TauCeti.quadricSublevelChartedSpace`. -/
 abbrev solidEllipseChartedSpace :
     ChartedSpace (EuclideanHalfSpace (1 + 1)) (solidEllipse a b) :=
   quadricSublevelChartedSpace (ellipseOperator a b) one_ne_zero
@@ -356,8 +375,8 @@ theorem isManifold_solidEllipse :
     finrank_euclideanSpace_fin
 
 variable (a b) in
-/-- The flat metric of `ℝ²` restricted to the solid ellipse,
-`TauCeti.quadricSublevelRiemannianBundle`. -/
+/-- The flat metric of $`\mathbb{R}^2` restricted to the solid ellipse,
+{name}`TauCeti.quadricSublevelRiemannianBundle`. -/
 abbrev solidEllipseRiemannianBundle :
     letI := solidEllipseChartedSpace a b
     RiemannianBundle (fun x : solidEllipse a b ↦ TangentSpace (𝓡∂ (1 + 1)) x) :=
@@ -365,7 +384,7 @@ abbrev solidEllipseRiemannianBundle :
     finrank_euclideanSpace_fin
 
 variable (a b) in
-/-- The metric `TauCeti.solidEllipseRiemannianBundle` of the solid ellipse is smooth. -/
+/-- The metric {name}`TauCeti.solidEllipseRiemannianBundle` of the solid ellipse is smooth. -/
 theorem isContMDiffRiemannianBundle_solidEllipse :
     letI := solidEllipseChartedSpace a b
     haveI := isManifold_solidEllipse a b
@@ -375,8 +394,10 @@ theorem isContMDiffRiemannianBundle_solidEllipse :
   isContMDiffRiemannianBundle_quadricSublevel (ellipseOperator a b) one_ne_zero
     finrank_euclideanSpace_fin
 
-/-- At a point `x` with `diag(a⁻², b⁻²) x = (a⁻¹, 0)`, for vectors `U`, `W` orthogonal to it (on
-the `x₁`-axis), `⟪diag(a⁻², b⁻²) U, W⟫ / a⁻¹ = (a / b²) ⟪U, W⟫`. -/
+/-- At a point {lean}`x` with $`\operatorname{diag}(a^{-2}, b^{-2})\, x = (a^{-1}, 0)`, for vectors
+{lean}`U`, {lean}`W` orthogonal to it (on the $`x_1`-axis),
+$`\langle \operatorname{diag}(a^{-2}, b^{-2})\, U, W \rangle / a^{-1} = (a / b^2) \langle U, W \rangle`.
+-/
 private theorem inner_ellipseOperator_div_of_vertex (ha : 0 < a) {x U W : EuclideanSpace ℝ (Fin 2)}
     (hx : ellipseOperator a b x = !₂[a⁻¹, 0]) (hU : ⟪U, ellipseOperator a b x⟫ = 0)
     (hW : ⟪W, ellipseOperator a b x⟫ = 0) :
@@ -389,10 +410,11 @@ private theorem inner_ellipseOperator_div_of_vertex (ha : 0 < a) {x U W : Euclid
   field_simp
   ring
 
-/-- **The curvature of the ellipse at its vertex.** For `a > 0`, at the vertex `(a, 0)` of
-the solid ellipse `{x₀²/a² + x₁²/b² ≤ 1} ⊆ ℝ²`, the quadric sublevel of `diag(a⁻², b⁻²)`, the
-second fundamental form of the boundary is `II = (a / b²) h`. For `a < 0` the vertex formula fails:
-`‖A x‖ = 1/|a|` and `II = (|a| / b²) h`. -/
+/-- *The curvature of the ellipse at its vertex.* For $`a > 0`, at the vertex $`(a, 0)` of the solid
+ellipse $`\{x_0^2/a^2 + x_1^2/b^2 \le 1\} \subseteq \mathbb{R}^2`, the quadric sublevel of
+$`\operatorname{diag}(a^{-2}, b^{-2})`, the second fundamental form of the boundary is
+$`\mathrm{II} = (a / b^2)\, h`. For $`a < 0` the vertex formula fails: $`\|A x\| = 1/|a|` and
+$`\mathrm{II} = (|a| / b^2)\, h`. -/
 theorem boundarySecondFundamentalForm_solidEllipse_vertex (ha : 0 < a)
     (q : letI := solidEllipseChartedSpace a b
       (𝓡∂ (1 + 1)).boundary (solidEllipse a b))

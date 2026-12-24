@@ -13,47 +13,56 @@ public import TauCeti.Geometry.Manifold.Riemannian.VolumeDensity.Volume
 public import TauCeti.LinearAlgebra.LinearPMap.CommonDomain
 import TauCeti.Analysis.InnerProductSpace.LinearPMap.CommonDomain
 import TauCeti.Geometry.Manifold.Riemannian.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The initial Laplacian on compactly supported smooth functions
 
-Let `M` be a smooth Riemannian manifold without boundary, Hausdorff and σ-compact, with its
-Riemannian volume `dV`. The test functions, the compactly supported smooth complex functions
-(`TauCeti.LieTestFunction I M`), embed injectively into `L²(M, dV)`
-(`TauCeti.LieTestFunction.toL2`), since `dV` charges every nonempty open set, and their classes
-are dense (`TauCeti.LieTestFunction.denseRange_toL2`) by the fundamental lemma of the calculus of
-variations on manifolds.
+Let $`M` be a smooth Riemannian manifold without boundary, Hausdorff and σ-compact, with its
+Riemannian volume $`dV`. The test functions, the compactly supported smooth complex functions
+({name}`TauCeti.LieTestFunction` of $`I` and $`M`), embed injectively into $`L^2(M, dV)`
+({name}`TauCeti.LieTestFunction.toL2`), since $`dV` charges every nonempty open set, and their
+classes are dense ({name}`TauCeti.LieTestFunction.denseRange_toL2`) by the fundamental lemma of the
+calculus of variations on manifolds.
 
-The **initial Laplacian** `Δ₀` (`TauCeti.Manifold.initialNegLaplacian`) is the partial operator on
-`L²(M, dV)` with domain the classes of compactly supported smooth functions and action
-`[u] ↦ [Δu]` (built with `LinearMap.domainOperator`), where `Δ = −div grad` is the nonnegative
-Laplacian `TauCeti.Manifold.complexNegLaplacian`. It is densely defined, symmetric by Green's
-formula, and nonnegative: `⟪u, Δ₀u⟫ = ∫ ⟨du, du⟩_g dV`. Hence it is closable, with closure the
-minimal Laplacian, and contained in its adjoint, the maximal Laplacian.
+The *initial Laplacian* $`\Delta_0` ({forward}`TauCeti.Manifold.initialNegLaplacian`) is the partial
+operator on $`L^2(M, dV)` with domain the classes of compactly supported smooth functions and action
+$`[u] \mapsto [\Delta u]` (built with {name}`LinearMap.domainOperator`), where
+$`\Delta = -\operatorname{div} \operatorname{grad}` is the nonnegative Laplacian
+{name}`TauCeti.Manifold.complexNegLaplacian`. It is densely defined, symmetric by Green's formula,
+and nonnegative: $`\langle u, \Delta_0 u \rangle = \int \langle du, du \rangle_g \, dV`. Hence it is
+closable, with closure the minimal Laplacian, and contained in its adjoint, the maximal Laplacian.
 
 ## Main definitions
 
-* `TauCeti.Manifold.testNegLaplacian I M`: the Laplacian as a linear endomorphism of the test
-  functions `TauCeti.LieTestFunction I M`.
-* `TauCeti.Manifold.initialNegLaplacian I M`: the initial Laplacian `Δ₀`.
+* {forward}`TauCeti.Manifold.testNegLaplacian` of $`I` and $`M`: the Laplacian as a linear
+  endomorphism of the test functions {name}`TauCeti.LieTestFunction` of $`I` and $`M`.
+* {forward}`TauCeti.Manifold.initialNegLaplacian` of $`I` and $`M`: the initial Laplacian
+  $`\Delta_0`.
 
 ## Main results
 
-* `TauCeti.Manifold.dense_domain_initialNegLaplacian`: `Δ₀` is densely defined.
-* `TauCeti.Manifold.isFormalAdjoint_initialNegLaplacian`: `Δ₀` is symmetric.
-* `TauCeti.Manifold.inner_initialNegLaplacian`: `⟪u, Δ₀v⟫ = ∫ ⟨du, dv⟩_g dV`,
-  `TauCeti.Manifold.inner_initialNegLaplacian_self`: `⟪u, Δ₀u⟫ = ∫ ⟨du, du⟩_g dV`, and
-  `TauCeti.Manifold.re_inner_initialNegLaplacian_self_nonneg`: this is nonnegative.
-* `TauCeti.Manifold.initialNegLaplacian_le_adjoint`,
-  `TauCeti.Manifold.isClosable_initialNegLaplacian`: `Δ₀ ≤ Δ₀†`, so `Δ₀` is closable.
-* `TauCeti.Manifold.testNegLaplacian_conj`: `Δ(ū) = conj(Δu)` on test functions, and
-  `TauCeti.Manifold.star_mem_domain_initialNegLaplacian_iff`,
-  `TauCeti.Manifold.initialNegLaplacian_star`: the domain of `Δ₀` is closed under `star` and
-  `Δ₀ (star f) = star (Δ₀ f)`.
+* {forward}`TauCeti.Manifold.dense_domain_initialNegLaplacian`: $`\Delta_0` is densely defined.
+* {forward}`TauCeti.Manifold.isFormalAdjoint_initialNegLaplacian`: $`\Delta_0` is symmetric.
+* {forward}`TauCeti.Manifold.inner_initialNegLaplacian`:
+  $`\langle u, \Delta_0 v \rangle = \int \langle du, dv \rangle_g \, dV`,
+  {forward}`TauCeti.Manifold.inner_initialNegLaplacian_self`:
+  $`\langle u, \Delta_0 u \rangle = \int \langle du, du \rangle_g \, dV`, and
+  {forward}`TauCeti.Manifold.re_inner_initialNegLaplacian_self_nonneg`: this is nonnegative.
+* {forward}`TauCeti.Manifold.initialNegLaplacian_le_adjoint`,
+  {forward}`TauCeti.Manifold.isClosable_initialNegLaplacian`: $`\Delta_0 \le \Delta_0^\dagger`, so
+  $`\Delta_0` is closable.
+* {forward}`TauCeti.Manifold.testNegLaplacian_conj`:
+  $`\Delta(\bar{u}) = \operatorname{conj}(\Delta u)` on test functions, and
+  {forward}`TauCeti.Manifold.star_mem_domain_initialNegLaplacian_iff`,
+  {forward}`TauCeti.Manifold.initialNegLaplacian_star`: the domain of $`\Delta_0` is closed under
+  {name}`star` and $`\Delta_0(\operatorname{star}(f)) = \operatorname{star}(\Delta_0(f))`.
 
 ## References
 
-* A. Grigor'yan, *Heat Kernel and Analysis on Manifolds*, AMS/IP Studies in Advanced
+* A. Grigor'yan, _Heat Kernel and Analysis on Manifolds_, AMS/IP Studies in Advanced
   Mathematics 47 (2009), Chapter 3.
 * M. Braverman, O. Milatovic, M. Shubin, *Essential self-adjointness of Schrödinger-type
   operators on manifolds*, Russian Math. Surveys 57 (2002), arXiv:math/0201231, §2.1 (the
@@ -78,8 +87,8 @@ variable {I M} [FiniteDimensional ℝ E] [IsManifold I ∞ M]
   [IsContMDiffRiemannianBundle I ∞ E (fun x : M ↦ TangentSpace I x)]
 
 variable (I M) in
-/-- The nonnegative Laplacian `Δ = −div grad` of a smooth Riemannian manifold, as a complex-linear
-map of the compactly supported smooth functions. -/
+/-- The nonnegative Laplacian $`\Delta = -\operatorname{div} \operatorname{grad}` of a smooth
+Riemannian manifold, as a complex-linear map of the compactly supported smooth functions. -/
 def testNegLaplacian : LieTestFunction I M →ₗ[ℂ] LieTestFunction I M where
   toFun u := ⟨complexNegLaplacian I u,
     contMDiff_complexNegLaplacian (n := ∞) (m := ∞) (k := ∞) (by simp) (by simp)
@@ -90,7 +99,7 @@ def testNegLaplacian : LieTestFunction I M →ₗ[ℂ] LieTestFunction I M where
   map_smul' c u := LieTestFunction.ext fun x ↦
     complexNegLaplacian_smul I c (u.contMDiff_natCast 2) x
 
-/-- `testNegLaplacian` is the nonnegative Laplacian `complexNegLaplacian`. -/
+/-- {name}`testNegLaplacian` is the nonnegative Laplacian {name}`complexNegLaplacian`. -/
 @[simp]
 theorem coe_testNegLaplacian (u : LieTestFunction I M) :
     (testNegLaplacian I M u : M → ℂ) = complexNegLaplacian I u :=
@@ -101,7 +110,8 @@ local instance instIsContinuousRiemannianBundleTangentSpaceInitial :
     IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x) :=
   IsContMDiffRiemannianBundle.toIsContinuousRiemannianBundle (IB := I) (n := ∞)
 
-/-- The Laplacian of test functions commutes with complex conjugation: `Δ(ū) = conj(Δu)`. -/
+/-- The Laplacian of test functions commutes with complex conjugation:
+$`\Delta(\bar{u}) = \operatorname{conj}(\Delta u)`. -/
 @[simp]
 theorem testNegLaplacian_conj (u : LieTestFunction I M) :
     testNegLaplacian I M (LieTestFunction.conj u) =
@@ -117,10 +127,11 @@ section Definition
 variable [LindelofSpace M] [MeasurableSpace M] [BorelSpace M]
 
 variable (I M) in
-/-- The **initial Laplacian** `Δ₀` of a smooth Riemannian manifold without boundary: the partial
-operator on `L²(M, dV)` whose domain is the space of classes of compactly supported smooth
-functions and which maps the class of `u` to the class of `Δu`, where `Δ = −div grad` is the
-nonnegative Laplacian. Its closure is the minimal Laplacian. -/
+/-- The *initial Laplacian* $`\Delta_0` of a smooth Riemannian manifold without boundary: the
+partial operator on $`L^2(M, dV)` whose domain is the space of classes of compactly supported smooth
+functions and which maps the class of $`u` to the class of $`\Delta u`, where
+$`\Delta = -\operatorname{div} \operatorname{grad}` is the nonnegative Laplacian. Its closure is the
+minimal Laplacian. -/
 def initialNegLaplacian :
     Lp ℂ 2 (riemannianVolume I M) →ₗ.[ℂ] Lp ℂ 2 (riemannianVolume I M) :=
   (LieTestFunction.toL2 (riemannianVolume I M)).domainOperator
@@ -141,14 +152,16 @@ theorem mem_domain_initialNegLaplacian_iff {f : Lp ℂ 2 (riemannianVolume I M)}
       ∃ u : LieTestFunction I M, LieTestFunction.toL2 (riemannianVolume I M) u = f :=
   LinearMap.mem_domain_domainOperator_iff _ _ _
 
-/-- The initial Laplacian maps the class of a test function `u` to the class of `Δu`. -/
+/-- The initial Laplacian maps the class of a test function {lean}`u` to the class of $`\Delta u`.
+-/
 theorem initialNegLaplacian_apply {x : (initialNegLaplacian I M).domain} {u : LieTestFunction I M}
     (hu : LieTestFunction.toL2 (riemannianVolume I M) u = x) :
     initialNegLaplacian I M x =
       LieTestFunction.toL2 (riemannianVolume I M) (testNegLaplacian I M u) :=
   LinearMap.domainOperator_apply _ _ _ hu
 
-/-- The initial Laplacian maps the class of a test function `u` to the class of `Δu`. -/
+/-- The initial Laplacian maps the class of a test function {lean}`u` to the class of $`\Delta u`.
+-/
 @[simp]
 theorem initialNegLaplacian_toL2 (u : LieTestFunction I M)
     (hu : LieTestFunction.toL2 (riemannianVolume I M) u ∈ (initialNegLaplacian I M).domain) :
@@ -169,7 +182,8 @@ theorem star_mem_domain_initialNegLaplacian_iff {f : Lp ℂ 2 (riemannianVolume 
   ⟨fun h ↦ star_star f ▸ star_mem_domain_initialNegLaplacian h,
     star_mem_domain_initialNegLaplacian⟩
 
-/-- **The initial Laplacian commutes with complex conjugation:** `Δ₀ (star f) = star (Δ₀ f)`. -/
+/-- *The initial Laplacian commutes with complex conjugation:*
+$`\Delta_0(\operatorname{star}(f)) = \operatorname{star}(\Delta_0(f))`. -/
 theorem initialNegLaplacian_star (f : (initialNegLaplacian I M).domain) :
     initialNegLaplacian I M ⟨star (f : Lp ℂ 2 (riemannianVolume I M)),
         star_mem_domain_initialNegLaplacian f.property⟩ =
@@ -191,7 +205,7 @@ theorem dense_domain_initialNegLaplacian :
 
 variable [I.Boundaryless]
 
-/-- **The initial Laplacian is symmetric**, by Green's formula. -/
+/-- *The initial Laplacian is symmetric*, by Green's formula. -/
 theorem isFormalAdjoint_initialNegLaplacian :
     (initialNegLaplacian I M).IsFormalAdjoint (initialNegLaplacian I M) :=
   LinearMap.isFormalAdjoint_domainOperator_iff.2 fun u v ↦ by
@@ -200,7 +214,7 @@ theorem isFormalAdjoint_initialNegLaplacian :
     (v.contMDiff_natCast 2) (u.contMDiff_natCast 2) (.inl u.hasCompactSupport)).symm
 
 /-- The sesquilinear form of the initial Laplacian is the Dirichlet form:
-`⟪u, Δ₀v⟫ = ∫ ⟨du, dv⟩_g dV`. -/
+$`\langle u, \Delta_0 v \rangle = \int \langle du, dv \rangle_g \, dV`. -/
 theorem inner_initialNegLaplacian (u v : LieTestFunction I M) :
     ⟪LieTestFunction.toL2 (riemannianVolume I M) u,
         initialNegLaplacian I M ⟨_, mem_domain_initialNegLaplacian_iff.2 ⟨v, rfl⟩⟩⟫_ℂ =
@@ -210,14 +224,14 @@ theorem inner_initialNegLaplacian (u v : LieTestFunction I M) :
     (.inl u.hasCompactSupport)
 
 /-- The quadratic form of the initial Laplacian is the Dirichlet energy:
-`⟪u, Δ₀u⟫ = ∫ ⟨du, du⟩_g dV`. -/
+$`\langle u, \Delta_0 u \rangle = \int \langle du, du \rangle_g \, dV`. -/
 theorem inner_initialNegLaplacian_self (u : LieTestFunction I M) :
     ⟪LieTestFunction.toL2 (riemannianVolume I M) u,
         initialNegLaplacian I M ⟨_, mem_domain_initialNegLaplacian_iff.2 ⟨u, rfl⟩⟩⟫_ℂ =
       ∫ x, gradientPairing I u u x ∂riemannianVolume I M :=
   inner_initialNegLaplacian u u
 
-/-- **The initial Laplacian is nonnegative.** -/
+/-- *The initial Laplacian is nonnegative.* -/
 theorem re_inner_initialNegLaplacian_self_nonneg (x : (initialNegLaplacian I M).domain) :
     0 ≤ RCLike.re ⟪(x : Lp ℂ 2 (riemannianVolume I M)), initialNegLaplacian I M x⟫_ℂ := by
   obtain ⟨x, hx⟩ := x

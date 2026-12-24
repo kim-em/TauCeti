@@ -9,75 +9,85 @@ public import TauCeti.Analysis.InnerProductSpace.Variational.TensorProduct
 public import TauCeti.Geometry.Manifold.Riemannian.Prod.Eigenbasis
 public import TauCeti.Geometry.Manifold.Riemannian.Prod.L2
 import TauCeti.Topology.Algebra.InfiniteSum.Real
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Sobolev space `H¹` of a closed product as an intersection of tensor products
+# The Sobolev space $`H^1` of a closed product as an intersection of tensor products
 
-Let `M` and `N` be closed manifolds with smooth Riemannian metrics, and give `M × N` the product
-metric. The space `L²(M × N)` is the completed Hilbert tensor product `L²(M) ⊗̂ L²(N)`, through the
-unitary `U` sending `f ⊗ g` to `(x, y) ↦ f x * g y` (`TauCeti.Manifold.prodL2Equiv`, from
-`TauCeti.Geometry.Manifold.Riemannian.Prod.L2`). Inside it lie the two completed
-tensor products
+Let $`M` and $`N` be closed manifolds with smooth Riemannian metrics, and give $`M \times N` the
+product metric. The space $`L^2(M \times N)` is the completed Hilbert tensor product
+$`L^2(M) \mathbin{\widehat{\otimes}} L^2(N)`, through the unitary $`U` sending $`f \otimes g` to
+$`(x, y) \mapsto f(x) \cdot g(y)` ({name}`TauCeti.Manifold.prodL2Equiv`, from
+{module}`TauCeti.Geometry.Manifold.Riemannian.Prod.L2`). Inside it lie the two completed tensor
+products
 
-`H¹(M) ⊗̂ L²(N)` and `L²(M) ⊗̂ H¹(N)`,
+$`H^1(M) \mathbin{\widehat{\otimes}} L^2(N)` and $`L^2(M) \mathbin{\widehat{\otimes}} H^1(N)`,
 
-the images of the amplifications `ι_M ⊗ 1` and `1 ⊗ ι_N` of the inclusions `ι : H¹ → L²`
-(`ContinuousLinearMap.rTensorCompletion`, `ContinuousLinearMap.lTensorCompletion`): the functions
-with one derivative in the `M`-direction, respectively in the `N`-direction. This file proves that
-`H¹(M × N)` is their intersection,
+the images of the amplifications $`\iota_M \otimes 1` and $`1 \otimes \iota_N` of the inclusions
+$`\iota : H^1 \to L^2` ({name}`ContinuousLinearMap.rTensorCompletion`,
+{name}`ContinuousLinearMap.lTensorCompletion`): the functions with one derivative in the
+$`M`-direction, respectively in the $`N`-direction. This file proves that $`H^1(M \times N)` is
+their intersection,
 
-`U f ∈ H¹(M × N) ↔ f ∈ H¹(M) ⊗̂ L²(N) ∧ f ∈ L²(M) ⊗̂ H¹(N)`
+$`U f \in H^1(M \times N) \iff f \in H^1(M) \mathbin{\widehat{\otimes}} L^2(N) \wedge f \in L^2(M) \mathbin{\widehat{\otimes}} H^1(N)`
 
-(`TauCeti.Manifold.SobolevH1.mem_range_toLp_prod_iff`), with the norm identity
+({forward}`TauCeti.Manifold.SobolevH1.mem_range_toLp_prod_iff`), with the norm identity
 
-`‖w‖²_{H¹(M × N)} + ‖w‖²_{L²} = ‖x‖²_{H¹(M) ⊗̂ L²(N)} + ‖y‖²_{L²(M) ⊗̂ H¹(N)}`
+$`\|w\|^2_{H^1(M \times N)} + \|w\|^2_{L^2} = \|x\|^2_{H^1(M) \mathbin{\widehat{\otimes}} L^2(N)} + \|y\|^2_{L^2(M) \mathbin{\widehat{\otimes}} H^1(N)}`
 
-for the representatives `x` and `y` of `w` in the two tensor products
-(`TauCeti.Manifold.SobolevH1.norm_sq_add_norm_toLp_sq_eq_norm_sq_add_norm_sq`). This is the scalar
-case of the comparison between `H¹` of a product and the common domain of amplified first order
-operators on the two factors; for sections of vector bundles it is
-`CovariantDerivative.SobolevH1.castₗᵢ_completedTensorProdEquiv_mem_range_toLp_iff`. Separately, the
-products `(x, y) ↦ f x * g y` of smooth functions are dense in `H¹(M × N)`
-(`TauCeti.Manifold.SobolevH1.dense_span_ofSmooth_comp_fst_mul_comp_snd`), since the eigenfunction
-expansion in the product basis converges in `H¹(M × N)`.
+for the representatives $`x` and $`y` of $`w` in the two tensor products
+({forward}`TauCeti.Manifold.SobolevH1.norm_sq_add_norm_toLp_sq_eq_norm_sq_add_norm_sq`). This is the
+scalar case of the comparison between $`H^1` of a product and the common domain of amplified first
+order operators on the two factors; for sections of vector bundles it is
+{name (scope := "TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.SobolevH1.TensorIntersection")}`TauCeti.CovariantDerivative.SobolevH1.castₗᵢ_completedTensorProdEquiv_mem_range_toLp_iff`.
+Separately, the products $`(x, y) \mapsto f(x) \cdot g(y)` of smooth functions are dense in
+$`H^1(M \times N)`
+({forward}`TauCeti.Manifold.SobolevH1.dense_span_ofSmooth_comp_fst_mul_comp_snd`), since the
+eigenfunction expansion in the product basis converges in $`H^1(M \times N)`.
 
 ## The argument
 
-Choose smooth eigenfunctions `Δ uᵢ = -μᵢ uᵢ` on `M` and `Δ vⱼ = -νⱼ vⱼ` on `N` whose classes form
-Hilbert bases `b` of `L²(M)` and `b'` of `L²(N)`
-(`TauCeti.Manifold.SobolevH1.exists_hilbertBasis_smoothLaplaceBeltrami_eq_neg_smul`). The products
-`uᵢ ⊠ vⱼ` are eigenfunctions of the Laplacian of `M × N` with eigenvalues `μᵢ + νⱼ`
-(`TauCeti.Manifold.smoothLaplaceBeltrami_prod_mul_of_eq_neg_smul`), and their classes are the images
-under `U` of the product basis `bᵢ ⊗ b'ⱼ` of `L²(M) ⊗̂ L²(N)`. In the coordinates
-`aᵢⱼ = ⟪bᵢ ⊗ b'ⱼ, f⟫`, the three spaces are described by weighted square summability:
+Choose smooth eigenfunctions $`\Delta u_i = -\mu_i u_i` on $`M` and $`\Delta v_j = -\nu_j v_j` on
+$`N` whose classes form Hilbert bases $`b` of $`L^2(M)` and $`b'` of $`L^2(N)`
+({name}`TauCeti.Manifold.SobolevH1.exists_hilbertBasis_smoothLaplaceBeltrami_eq_neg_smul`). The
+products $`u_i \boxtimes v_j` are eigenfunctions of the Laplacian of $`M \times N` with eigenvalues
+$`\mu_i + \nu_j` ({name}`TauCeti.Manifold.smoothLaplaceBeltrami_prod_mul_of_eq_neg_smul`), and their
+classes are the images under $`U` of the product basis $`b_i \otimes b'_j` of
+$`L^2(M) \mathbin{\widehat{\otimes}} L^2(N)`. In the coordinates
+$`a_{ij} = \langle b_i \otimes b'_j, f \rangle`, the three spaces are described by weighted square
+summability:
 
-* `U f ∈ H¹(M × N)` iff `∑ (μᵢ + νⱼ + 1) aᵢⱼ² < ∞`
-  (`TauCeti.Manifold.SobolevH1.mem_range_toLp_iff_summable`);
-* `f ∈ H¹(M) ⊗̂ L²(N)` iff `∑ (μᵢ + 1) aᵢⱼ² < ∞`
-  (`ContinuousLinearMap.mem_range_rTensorCompletion_iff_summable`);
-* `f ∈ L²(M) ⊗̂ H¹(N)` iff `∑ (νⱼ + 1) aᵢⱼ² < ∞`
-  (`ContinuousLinearMap.mem_range_lTensorCompletion_iff_summable`).
+* $`U f \in H^1(M \times N)` iff $`\sum (\mu_i + \nu_j + 1) a_{ij}^2 < \infty`
+  ({name}`TauCeti.Manifold.SobolevH1.mem_range_toLp_iff_summable`);
+* $`f \in H^1(M) \mathbin{\widehat{\otimes}} L^2(N)` iff $`\sum (\mu_i + 1) a_{ij}^2 < \infty`
+  ({name}`ContinuousLinearMap.mem_range_rTensorCompletion_iff_summable`);
+* $`f \in L^2(M) \mathbin{\widehat{\otimes}} H^1(N)` iff $`\sum (\nu_j + 1) a_{ij}^2 < \infty`
+  ({name}`ContinuousLinearMap.mem_range_lTensorCompletion_iff_summable`).
 
-Since `μᵢ, νⱼ ≥ 0`, the first weight is at least each of the other two and at most their sum, so the
-first condition is the conjunction of the other two (`TauCeti.summable_add_add_one_mul_sq_iff`).
-The squared norms are the same weighted sums, and `(μᵢ + νⱼ + 1) + 1 = (μᵢ + 1) + (νⱼ + 1)` gives
-the norm identity.
+Since $`\mu_i, \nu_j \ge 0`, the first weight is at least each of the other two and at most their
+sum, so the first condition is the conjunction of the other two
+({name}`TauCeti.summable_add_add_one_mul_sq_iff`). The squared norms are the same weighted sums, and
+$`(\mu_i + \nu_j + 1) + 1 = (\mu_i + 1) + (\nu_j + 1)` gives the norm identity.
 
 ## Main results
 
-* `TauCeti.Manifold.SobolevH1.mem_range_toLp_prod_iff`: `H¹(M × N)` is the intersection of
-  `H¹(M) ⊗̂ L²(N)` and `L²(M) ⊗̂ H¹(N)` inside `L²(M × N) = L²(M) ⊗̂ L²(N)`.
-* `TauCeti.Manifold.SobolevH1.norm_sq_add_norm_toLp_sq_eq_norm_sq_add_norm_sq`: the norm of
-  `H¹(M × N)` in terms of the norms of the two tensor products.
-* `TauCeti.Manifold.SobolevH1.dense_span_ofSmooth_comp_fst_mul_comp_snd`: products of smooth
-  functions on the two factors are dense in `H¹(M × N)`.
+* {forward}`TauCeti.Manifold.SobolevH1.mem_range_toLp_prod_iff`: $`H^1(M \times N)` is the
+  intersection of $`H^1(M) \mathbin{\widehat{\otimes}} L^2(N)` and
+  $`L^2(M) \mathbin{\widehat{\otimes}} H^1(N)` inside
+  $`L^2(M \times N) = L^2(M) \mathbin{\widehat{\otimes}} L^2(N)`.
+* {forward}`TauCeti.Manifold.SobolevH1.norm_sq_add_norm_toLp_sq_eq_norm_sq_add_norm_sq`: the norm of
+  $`H^1(M \times N)` in terms of the norms of the two tensor products.
+* {forward}`TauCeti.Manifold.SobolevH1.dense_span_ofSmooth_comp_fst_mul_comp_snd`: products of
+  smooth functions on the two factors are dense in $`H^1(M \times N)`.
 
 ## References
 
-* M. Reed and B. Simon, *Methods of Modern Mathematical Physics I: Functional Analysis*, Academic
+* M. Reed and B. Simon, _Methods of Modern Mathematical Physics I: Functional Analysis_, Academic
   Press, 1980, §II.4 (tensor products of Hilbert spaces), and §VIII.10 (tensor products of
   operators).
-* M. Berger, P. Gauduchon, E. Mazet, *Le spectre d'une variété riemannienne*, Lecture Notes in
+* M. Berger, P. Gauduchon, E. Mazet, _Le spectre d'une variété riemannienne_, Lecture Notes in
   Mathematics 194, Springer (1971), Chapter III (the spectrum of a Riemannian product).
 -/
 
@@ -109,8 +119,9 @@ variable
   [IsContMDiffRiemannianBundle J ∞ F (fun y : N ↦ TangentSpace J y)]
 
 /-- The data of the argument: smooth eigenbases of the two factors, and the product basis of
-`L²(M × N)` given by the products of the eigenfunctions, which is the image of the tensor product
-basis under the unitary `L²(M) ⊗̂ L²(N) ≃ L²(M × N)`. -/
+$`L^2(M \times N)` given by the products of the eigenfunctions, which is the image of the tensor
+product basis under the unitary $`L^2(M) \mathbin{\widehat{\otimes}} L^2(N) \simeq L^2(M \times N)`.
+-/
 private theorem exists_eigenbasis_prod :
     ∃ (ι : Set (Lp ℝ 2 (riemannianVolume I M))) (κ : Set (Lp ℝ 2 (riemannianVolume J N)))
       (b : HilbertBasis ι ℝ (Lp ℝ 2 (riemannianVolume I M)))
@@ -137,12 +148,15 @@ private theorem exists_eigenbasis_prod :
       (Manifold.smoothLaplaceBeltrami_prod_mul_of_eq_neg_smul (hμ p.1) (hν p.2)),
     fun p ↦ ⟨u p.1, v p.2, rfl⟩⟩
 
-/-- **`H¹` of a product is the intersection of two tensor products.** Let `M` and `N` be closed
-manifolds with smooth Riemannian metrics, and identify `L²(M × N)` with the completed Hilbert
-tensor product `L²(M) ⊗̂ L²(N)` through the unitary `U = prodL2Equiv I M J N` sending `f ⊗ g` to
-`(x, y) ↦ f x * g y`. Then `U f` lies in `H¹(M × N)` if and only if `f` lies both in
-`H¹(M) ⊗̂ L²(N)` and in `L²(M) ⊗̂ H¹(N)`, the images of the amplifications of the inclusions
-`H¹ → L²` of the factors. -/
+/-- *$`H^1` of a product is the intersection of two tensor products.* Let {lean}`M` and {lean}`N` be
+closed manifolds with smooth Riemannian metrics, and identify $`L^2(M \times N)` with the completed
+Hilbert tensor product $`L^2(M) \mathbin{\widehat{\otimes}} L^2(N)` through the unitary
+$`U = \operatorname{prodL2Equiv}(I, M, J, N)` sending $`f \otimes g` to
+$`(x, y) \mapsto f(x) \cdot g(y)`. Then $`U f` lies in $`H^1(M \times N)` if and only if {lean}`f`
+lies both in $`H^1(M) \mathbin{\widehat{\otimes}} L^2(N)` and in
+$`L^2(M) \mathbin{\widehat{\otimes}} H^1(N)`, the images of the amplifications of the inclusions
+$`H^1 \to L^2` of the factors.
+-/
 theorem mem_range_toLp_prod_iff
     (f : Completion (Lp ℝ 2 (riemannianVolume I M) ⊗[ℝ] Lp ℝ 2 (riemannianVolume J N))) :
     prodL2Equiv I M J N f ∈ Set.range (toLp : SobolevH1 (I.prod J) (M × N) →L[ℝ] _) ↔
@@ -161,11 +175,14 @@ theorem mem_range_toLp_prod_iff
     ContinuousLinearMap.mem_range_lTensorCompletion_iff_summable b hv
       fun j ↦ inner_eq_mul_inner_toLp_of_mem_weakEigenspace (hν j)]
 
-/-- **The norm of `H¹` of a product.** Let `M` and `N` be closed manifolds with smooth Riemannian
-metrics, and identify `L²(M × N)` with `L²(M) ⊗̂ L²(N)` through the unitary
-`U = prodL2Equiv I M J N` sending `f ⊗ g` to `(x, y) ↦ f x * g y`. If `w ∈ H¹(M × N)` has the
-representatives `x ∈ H¹(M) ⊗̂ L²(N)` and `y ∈ L²(M) ⊗̂ H¹(N)`, then
-`‖w‖²_{H¹} + ‖w‖²_{L²} = ‖x‖² + ‖y‖²`. -/
+/-- *The norm of $`H^1` of a product.* Let {lean}`M` and {lean}`N` be closed manifolds with smooth
+Riemannian metrics, and identify $`L^2(M \times N)` with
+$`L^2(M) \mathbin{\widehat{\otimes}} L^2(N)` through the unitary
+$`U = \operatorname{prodL2Equiv}(I, M, J, N)` sending $`f \otimes g` to
+$`(x, y) \mapsto f(x) \cdot g(y)`. If $`w \in H^1(M \times N)` has the representatives
+$`x \in H^1(M) \mathbin{\widehat{\otimes}} L^2(N)` and
+$`y \in L^2(M) \mathbin{\widehat{\otimes}} H^1(N)`, then
+$`\|w\|^2_{H^1} + \|w\|^2_{L^2} = \|x\|^2 + \|y\|^2`. -/
 theorem norm_sq_add_norm_toLp_sq_eq_norm_sq_add_norm_sq (w : SobolevH1 (I.prod J) (M × N))
     {x : Completion (SobolevH1 I M ⊗[ℝ] Lp ℝ 2 (riemannianVolume J N))}
     {y : Completion (Lp ℝ 2 (riemannianVolume I M) ⊗[ℝ] SobolevH1 J N)}
@@ -196,9 +213,10 @@ theorem norm_sq_add_norm_toLp_sq_eq_norm_sq_add_norm_sq (w : SobolevH1 (I.prod J
   convert hxs.add hys using 2 with p
   ring
 
-/-- **Products of smooth functions are dense in `H¹(M × N)`.** For closed manifolds `M` and `N`
-with smooth Riemannian metrics, the finite sums of the functions `(x, y) ↦ f x * g y`, for smooth
-`f` on `M` and `g` on `N`, are dense in `H¹(M × N)`. -/
+/-- *Products of smooth functions are dense in $`H^1(M \times N)`.* For closed manifolds {lean}`M`
+and {lean}`N` with smooth Riemannian metrics, the finite sums of the functions
+$`(x, y) \mapsto f(x) \cdot g(y)`, for smooth $`f` on {lean}`M` and $`g` on {lean}`N`, are dense in
+$`H^1(M \times N)`. -/
 theorem dense_span_ofSmooth_comp_fst_mul_comp_snd :
     Dense (Submodule.span ℝ (Set.range fun p : C^∞⟮I, M; ℝ⟯ × C^∞⟮J, N; ℝ⟯ ↦
       ofSmooth (p.1.comp ContMDiffMap.fst * p.2.comp ContMDiffMap.snd)) :

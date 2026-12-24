@@ -12,21 +12,25 @@ public import TauCeti.Geometry.Manifold.Riemannian.Restriction.Basic
 import TauCeti.Geometry.Manifold.Boundary.DefiningFunction.Sublevel
 import TauCeti.Geometry.Manifold.Riemannian.Isometry.Restriction
 import TauCeti.Geometry.Manifold.Riemannian.RegularDomain.Examples.DistanceLevelSet
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The punctured ball: a non-compact regular domain
 
-Let `E` be a real inner product space of dimension `n + 1` with its flat metric, and let
-`U = E ∖ {0}` (`TauCeti.puncturedSpace E`) be the open submanifold with the restricted metric.
-For `c > 0` the squared norm `x(z) = ‖z‖²` on `U` has `c` as a regular value
-(`TauCeti.isRegularValue_norm_sq_puncturedSpace`), so `{x ≤ c}` is a regular domain of `U`
-with defining function `c - x`. As a subset of `E` it is the punctured closed ball
-`closedBall 0 √c ∖ {0}` (`TauCeti.image_subtypeVal_puncturedBallSublevel`), and for `E ≠ 0` it
-is not compact (`TauCeti.not_isCompact_puncturedBallSublevel`,
-`TauCeti.noncompactSpace_puncturedBallSublevel`): `0` is a limit point of it outside `U`. The
-level sets of `x` are strictly concave from the superlevel sets on `U`, so the boundary of the
-punctured ball, with the metric pulled back from `U`, is strictly convex at every point
-(`TauCeti.isStrictlyConvexAt_puncturedBallSublevel`).
+Let $`E` be a real inner product space of dimension $`n + 1` with its flat metric, and let
+$`U = E \setminus \{0\}` ({name}`TauCeti.puncturedSpace` of $`E`) be the open submanifold with the
+restricted metric. For $`c > 0` the squared norm $`x(z) = \|z\|^2` on $`U` has $`c` as a regular
+value ({forward}`TauCeti.isRegularValue_norm_sq_puncturedSpace`), so $`\{x \le c\}` is a regular
+domain of $`U` with defining function $`c - x`. As a subset of $`E` it is the punctured closed ball
+$`\operatorname{closedBall}(0, \sqrt{c}) \setminus \{0\}`
+({forward}`TauCeti.image_subtypeVal_puncturedBallSublevel`), and for $`E \ne 0` it is not compact
+({forward}`TauCeti.not_isCompact_puncturedBallSublevel`,
+{forward}`TauCeti.noncompactSpace_puncturedBallSublevel`): $`0` is a limit point of it outside $`U`.
+The level sets of $`x` are strictly concave from the superlevel sets on $`U`, so the boundary of the
+punctured ball, with the metric pulled back from $`U`, is strictly convex at every point
+({forward}`TauCeti.isStrictlyConvexAt_puncturedBallSublevel`).
 
 This example shows that a regular domain need not be compact.
 -/
@@ -42,20 +46,20 @@ namespace TauCeti
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {n : ℕ} {c : ℝ}
 
-/-- The squared norm on the punctured space `E ∖ {0}` is smooth. -/
+/-- The squared norm on the punctured space $`E \setminus \{0\}` is smooth. -/
 theorem contMDiff_norm_sq_puncturedSpace :
     ContMDiff 𝓘(ℝ, E) 𝓘(ℝ) ∞ (fun z : puncturedSpace E ↦ ‖(z : E)‖ ^ (2 : ℕ)) :=
   (contDiff_norm_sq ℝ).contMDiff.comp contMDiff_subtypeVal
 
-/-- Every nonzero value of the squared norm on the punctured space `E ∖ {0}` is a regular
+/-- Every nonzero value of the squared norm on the punctured space $`E \setminus \{0\}` is a regular
 value. -/
 theorem isRegularValue_norm_sq_puncturedSpace (hc : c ≠ 0) :
     IsRegularValue 𝓘(ℝ, E) 𝓘(ℝ) (fun z : puncturedSpace E ↦ ‖(z : E)‖ ^ (2 : ℕ)) c :=
   (isRegularValue_norm_sq hc).restrict (puncturedSpace E)
 
 omit [InnerProductSpace ℝ E] in
-/-- **The punctured ball is the punctured closed ball.** As a subset of `E`, the sublevel set
-`{‖z‖² ≤ c}` of the punctured space is `closedBall 0 √c ∖ {0}`. -/
+/-- *The punctured ball is the punctured closed ball.* As a subset of {lean}`E`, the sublevel set
+$`\{\|z\|^2 \le c\}` of the punctured space is {lean}`Metric.closedBall (0 : E) √c \ {0}`. -/
 theorem image_subtypeVal_puncturedBallSublevel (hc : 0 ≤ c) :
     (Subtype.val : puncturedSpace E → E) '' {z : puncturedSpace E | ‖(z : E)‖ ^ (2 : ℕ) ≤ c} =
       Metric.closedBall 0 √c \ {0} := by
@@ -65,9 +69,9 @@ theorem image_subtypeVal_puncturedBallSublevel (hc : 0 ≤ c) :
   rw [Real.le_sqrt (norm_nonneg x) hc]
   tauto
 
-/-- **The punctured ball is not compact.** For `c > 0` and `E ≠ 0`, the sublevel set
-`{‖z‖² ≤ c}` of the punctured space is not compact: as a subset of `E` it is
-`closedBall 0 √c ∖ {0}`, which is not closed. -/
+/-- *The punctured ball is not compact.* For $`c > 0` and $`E \ne 0`, the sublevel set
+$`\{\|z\|^2 \le c\}` of the punctured space is not compact: as a subset of {lean}`E` it is
+{lean}`Metric.closedBall (0 : E) √c \ {0}`, which is not closed. -/
 theorem not_isCompact_puncturedBallSublevel [Nontrivial E] (hc : 0 < c) :
     ¬ IsCompact {z : puncturedSpace E | ‖(z : E)‖ ^ (2 : ℕ) ≤ c} := by
   intro hK
@@ -77,8 +81,8 @@ theorem not_isCompact_puncturedBallSublevel [Nontrivial E] (hc : 0 < c) :
     (Filter.Eventually.frequently (f := nhdsWithin (0 : E) {0}ᶜ)
       (mem_nhdsWithin_of_mem_nhds (Metric.closedBall_mem_nhds 0 (Real.sqrt_pos.2 hc)))))).2 rfl
 
-/-- **The punctured ball is a non-compact manifold.** For `c > 0` and `E ≠ 0`, the regular
-domain `{‖z‖² ≤ c}` of the punctured space is a non-compact space. -/
+/-- *The punctured ball is a non-compact manifold.* For $`c > 0` and $`E \ne 0`, the regular
+domain $`\{\|z\|^2 \le c\}` of the punctured space is a non-compact space. -/
 theorem noncompactSpace_puncturedBallSublevel [Nontrivial E] (hc : 0 < c) :
     NoncompactSpace {z : puncturedSpace E | ‖(z : E)‖ ^ (2 : ℕ) ≤ c} :=
   ⟨fun h ↦ not_isCompact_puncturedBallSublevel hc
@@ -86,9 +90,9 @@ theorem noncompactSpace_puncturedBallSublevel [Nontrivial E] (hc : 0 < c) :
 
 variable [FiniteDimensional ℝ E] (hc : 0 < c) (hn : finrank ℝ E = n + 1)
 
-/-- The half-space atlas of the punctured ball `{z ∈ E ∖ {0} | ‖z‖² ≤ c}`:
-`TauCeti.scalarRegularSublevelChartedSpace` for the squared norm on the punctured space at its
-regular value `c`. -/
+/-- The half-space atlas of the punctured ball $`\{z \in E \setminus \{0\} \mid \|z\|^2 \le c\}`:
+{name}`TauCeti.scalarRegularSublevelChartedSpace` for the squared norm on the punctured space at its
+regular value {lean}`c`. -/
 abbrev puncturedBallSublevelChartedSpace :
     ChartedSpace (EuclideanHalfSpace (n + 1))
       {z : puncturedSpace E | ‖(z : E)‖ ^ (2 : ℕ) ≤ c} :=
@@ -103,8 +107,9 @@ theorem isManifold_puncturedBallSublevel :
   isManifold_scalarRegularSublevel (isRegularValue_norm_sq_puncturedSpace hc.ne') hn
     ENat.LEInfty.out contMDiff_norm_sq_puncturedSpace
 
-/-- The flat metric of `E`, restricted to `E ∖ {0}`, pulled back to the punctured ball along
-its inclusion: `TauCeti.scalarRegularSublevelMetric` for the squared norm at `c`. -/
+/-- The flat metric of {lean}`E`, restricted to $`E \setminus \{0\}`, pulled back to the punctured
+ball along its inclusion: {name}`TauCeti.scalarRegularSublevelMetric` for the squared norm at
+{lean}`c`. -/
 abbrev puncturedBallSublevelRiemannianBundle :
     letI := puncturedBallSublevelChartedSpace hc hn
     RiemannianBundle (fun z : {z : puncturedSpace E | ‖(z : E)‖ ^ (2 : ℕ) ≤ c} ↦
@@ -114,7 +119,7 @@ abbrev puncturedBallSublevelRiemannianBundle :
   ⟨(scalarRegularSublevelMetric contMDiff_norm_sq_puncturedSpace
     (isRegularValue_norm_sq_puncturedSpace hc.ne') hn).toRiemannianMetric⟩
 
-/-- The metric `TauCeti.puncturedBallSublevelRiemannianBundle` of the punctured ball is
+/-- The metric {name}`TauCeti.puncturedBallSublevelRiemannianBundle` of the punctured ball is
 smooth. -/
 theorem isContMDiffRiemannianBundle_puncturedBallSublevel :
     letI := puncturedBallSublevelChartedSpace hc hn
@@ -126,10 +131,10 @@ theorem isContMDiffRiemannianBundle_puncturedBallSublevel :
   isContMDiffRiemannianBundle_scalarRegularSublevel contMDiff_norm_sq_puncturedSpace
     (isRegularValue_norm_sq_puncturedSpace hc.ne') hn
 
-/-- **The punctured ball has strictly convex boundary.** For `c > 0`, the regular domain
-`{‖z‖² ≤ c}` of the punctured space `E ∖ {0}`, with its half-space atlas and the metric pulled
-back from the flat metric, has strictly convex boundary at every point: the level set of `‖·‖²`
-through every nonzero point is strictly concave from the superlevel sets. -/
+/-- *The punctured ball has strictly convex boundary.* For $`c > 0`, the regular domain
+$`\{\|z\|^2 \le c\}` of the punctured space $`E \setminus \{0\}`, with its half-space atlas and the
+metric pulled back from the flat metric, has strictly convex boundary at every point: the level set
+of $`\|\cdot\|^2` through every nonzero point is strictly concave from the superlevel sets. -/
 theorem isStrictlyConvexAt_puncturedBallSublevel
     (q : letI := puncturedBallSublevelChartedSpace hc hn
       (𝓡∂ (n + 1)).boundary {z : puncturedSpace E | ‖(z : E)‖ ^ (2 : ℕ) ≤ c}) :

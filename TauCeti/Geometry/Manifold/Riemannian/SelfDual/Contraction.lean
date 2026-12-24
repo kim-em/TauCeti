@@ -10,62 +10,75 @@ public import TauCeti.Geometry.Manifold.Riemannian.SelfDual.Basic
 public import TauCeti.Geometry.Manifold.DifferentialForm.Interior
 import TauCeti.Geometry.Manifold.DifferentialForm.Integration.Regularity
 import TauCeti.Geometry.Manifold.Riemannian.HodgeStar.Pairing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The energy identity of a two-form split along a unit vector field
 
-Let `M` be an oriented Riemannian four-manifold with a unit vector field `T` and its dual
-one-form `σ = ⟪T, ·⟫`; on a product `S¹ × Y` with the product metric these are `T = ∂ₛ` and
-`σ = ds`. For a real two-form `F`, write `ι_T F` for its interior product with `T` and
-`F⁺ = (F + ⋆F) / 2` for its self-dual part. Pointwise,
+Let $`M` be an oriented Riemannian four-manifold with a unit vector field $`T` and its dual one-form
+$`\sigma = \langle\!\langle T, \cdot \rangle\!\rangle`; on a product $`S^1 \times Y` with the
+product metric these are $`T = \partial_s` and $`\sigma = ds`. For a real two-form $`F`, write
+$`\iota_T F` for its interior product with $`T` and $`F^+ = (F + \star F) / 2` for its self-dual
+part. Pointwise,
 
-`2 ⟨σ ∧ ι_T F, F⁺⟩ vol = |ι_T F|² vol + (F ∧ F) / 2`
+$`2 \langle\sigma \land \iota_T F, F^+\rangle \operatorname{vol} = |\iota_T F|^2 \operatorname{vol} + (F \land F) / 2`
 
-(`TauCeti.RoughForm.two_smul_inner_wedge_interior_selfDualPart_smul_riemannianVolumeForm`). This
-is the identity of `⋀² V` proved in `Orientation.inner_ιMulti_twoVectorContraction_add_hodgeStar`,
-read on the fibres of the bundle of forms: for alternating forms on an oriented four-dimensional
-inner product space it says
-`⟨σ ∧ ι_T F, F + ⋆F⟩ = |ι_T F|² + ⟨F, ⋆F⟩ / 2`
-(`Orientation.alternatingFormInner_wedge_curryLeft_add_formHodgeStar`), and `F ∧ F = ⟨F, ⋆F⟩ vol`.
+({forward}`TauCeti.RoughForm.two_smul_inner_wedge_interior_selfDualPart_smul_riemannianVolumeForm`).
+This is the identity of $`\bigwedge^2 V` proved in
+{name}`Orientation.inner_ιMulti_twoVectorContraction_add_hodgeStar`, read on the fibres of the
+bundle of forms: for alternating forms on an oriented four-dimensional inner product space it says
+$`\langle\sigma \land \iota_T F, F + \star F\rangle = |\iota_T F|^2 + \langle F, \star F\rangle / 2`
+({name}`Orientation.alternatingFormInner_wedge_curryLeft_add_formHodgeStar`), and
+$`F \land F = \langle F, \star F\rangle \operatorname{vol}`.
 
-Integrating over `M`, for a compactly supported two-form `F`,
+Integrating over $`M`, for a compactly supported two-form $`F`,
 
-`2 ∫_M ⟨σ ∧ ι_T F, F⁺⟩ vol = ∫_M |ι_T F|² vol + (∫_M F ∧ F) / 2`
+$`2 \int_M \langle\sigma \land \iota_T F, F^+\rangle \operatorname{vol} = \int_M |\iota_T F|^2 \operatorname{vol} + \left(\int_M F \land F\right) / 2`
 
-(`TauCeti.SmoothForm.two_mul_integralTopForm_inner_wedge_interior_selfDualPart`). When `F` is
-moreover closed and `M` is boundaryless, `∫_M F ∧ F = ⟨[F] ∪ [F], [M]⟩` is the Poincaré pairing of
-the de Rham class of `F` with itself
-(`SmoothForm.two_mul_integralTopForm_inner_wedge_interior_selfDualPart_eq_add_poincarePairing`).
+({forward}`TauCeti.SmoothForm.two_mul_integralTopForm_inner_wedge_interior_selfDualPart`). When $`F`
+is moreover closed and $`M` is boundaryless, $`\int_M F \land F = \langle[F] \cup [F], [M]\rangle`
+is the Poincaré pairing of the de Rham class of $`F` with itself
+({forward (full := TauCeti.SmoothForm.two_mul_integralTopForm_inner_wedge_interior_selfDualPart_eq_add_poincarePairing)}`SmoothForm.two_mul_integralTopForm_inner_wedge_interior_selfDualPart_eq_add_poincarePairing`).
 
-This is the curvature half of the energy identity for the unperturbed Seiberg–Witten equations
-on a product `S¹ × Y`. There the Dirac operator splits as `c(ds) ∇_T + B_A`. When `ψ` solves
-`F_A⁺ = q(ψ)`, `D_A ψ = 0`, the real curvature `F = -i F_A` has `F⁺ = q(ψ)`, so
-`2 ⟨ds ∧ ι_T F, F⁺⟩ = Re⟪ψ, C(i (ds ∧ ι_T F)) ψ⟫ / 2`, the pairing with `ψ` of the curvature term
-of `D_A²` (`TauCeti.SeibergWitten.inner_quadraticTwoForm_eq_re_inner`; the fibrewise evaluation
-of that term is `TauCeti.SeibergWitten.re_inner_I_div_two_smul_ι_mul_ι_twoVectorContraction`).
-With `[F] = -2π c₁(L)` the topological term `⟨[F] ∪ [F], [M]⟩ / 2` is `2π² ⟨c₁(L)², [M]⟩`. The
-Weitzenböck formula for the split Dirac operator, which turns the integrated identity into
-`0 = ‖∇_T ψ‖² + ‖B_A ψ‖² + ‖ι_T F_A‖² + 2π² ⟨c₁(L)², [M]⟩`, is not part of this file. When
-`⟨c₁(L)², [S¹ × Y]⟩ ≥ 0`, that identity forces `ι_T F_A = 0` and `⟨c₁(L)², [S¹ × Y]⟩ = 0`, which
-rules out solutions on `Spinᶜ` structures whose determinant class is not pulled back from `Y`.
+This is the curvature half of the energy identity for the unperturbed Seiberg–Witten equations on a
+product $`S^1 \times Y`. There the Dirac operator splits as $`c(ds) \nabla_T + B_A`. When $`\psi`
+solves $`F_A^+ = q(\psi)`, $`D_A \psi = 0`, the real curvature $`F = -i F_A` has $`F^+ = q(\psi)`,
+so
+$`2 \langle ds \land \iota_T F, F^+\rangle = \operatorname{Re}\langle\!\langle \psi, C(i (ds \land \iota_T F)) \psi \rangle\!\rangle / 2`,
+the pairing with $`\psi` of the curvature term of $`D_A^2`
+({name (scope := "TauCeti.Analysis.PDE.SeibergWitten.QuadraticTwoForm")}`TauCeti.SeibergWitten.inner_quadraticTwoForm_eq_re_inner`;
+the fibrewise evaluation of that term is
+{name (scope := "TauCeti.Analysis.PDE.SeibergWitten.Product.Energy")}`TauCeti.SeibergWitten.re_inner_I_div_two_smul_ι_mul_ι_twoVectorContraction`).
+With $`[F] = -2\pi c_1(L)` the topological term $`\langle[F] \cup [F], [M]\rangle / 2` is
+$`2\pi^2 \langle c_1(L)^2, [M]\rangle`. The Weitzenböck formula for the split Dirac operator, which
+turns the integrated identity into
+$`0 = \|\nabla_T \psi\|^2 + \|B_A \psi\|^2 + \|\iota_T F_A\|^2 + 2\pi^2 \langle c_1(L)^2, [M]\rangle`,
+is not part of this file. When $`\langle c_1(L)^2, [S^1 \times Y]\rangle \ge 0`, that identity
+forces $`\iota_T F_A = 0` and $`\langle c_1(L)^2, [S^1 \times Y]\rangle = 0`, which rules out
+solutions on $`\operatorname{Spin}^c` structures whose determinant class is not pulled back from
+$`Y`.
 
 ## Main results
 
-* `TauCeti.RoughForm.two_smul_inner_wedge_interior_selfDualPart_smul_riemannianVolumeForm`: the
-  pointwise identity of top forms on an oriented Riemannian four-manifold.
-* `TauCeti.SmoothForm.two_mul_integralTopForm_inner_wedge_interior_selfDualPart`: the integrated
-  identity for a compactly supported two-form.
-* `SmoothForm.two_mul_integralTopForm_inner_wedge_interior_selfDualPart_eq_add_poincarePairing`:
-  the integrated identity for a compactly supported closed two-form on a boundaryless manifold,
-  with the Poincaré pairing of `[F]` with itself.
-* `SmoothForm.interior_eq_zero_and_integralTopForm_wedge_eq_zero_of_integralTopForm_nonpos`:
-  if `∫_M ⟨σ ∧ ι_T F, F⁺⟩ vol ≤ 0` and `∫_M F ∧ F ≥ 0`, then `ι_T F = 0` and `∫_M F ∧ F = 0`.
-* `SmoothForm.interior_eq_zero_and_poincarePairing_eq_zero_of_integralTopForm_nonpos`:
-  the same with the Poincaré pairing `⟨[F] ∪ [F], [M]⟩` in place of `∫_M F ∧ F`.
+* {forward}`TauCeti.RoughForm.two_smul_inner_wedge_interior_selfDualPart_smul_riemannianVolumeForm`:
+  the pointwise identity of top forms on an oriented Riemannian four-manifold.
+* {forward}`TauCeti.SmoothForm.two_mul_integralTopForm_inner_wedge_interior_selfDualPart`: the
+  integrated identity for a compactly supported two-form.
+* {forward (full := TauCeti.SmoothForm.two_mul_integralTopForm_inner_wedge_interior_selfDualPart_eq_add_poincarePairing)}`SmoothForm.two_mul_integralTopForm_inner_wedge_interior_selfDualPart_eq_add_poincarePairing`:
+  the integrated identity for a compactly supported closed two-form on a boundaryless manifold, with
+  the Poincaré pairing of $`[F]` with itself.
+* {forward (full := TauCeti.SmoothForm.interior_eq_zero_and_integralTopForm_wedge_eq_zero_of_integralTopForm_nonpos)}`SmoothForm.interior_eq_zero_and_integralTopForm_wedge_eq_zero_of_integralTopForm_nonpos`:
+  if $`\int_M \langle\sigma \land \iota_T F, F^+\rangle \operatorname{vol} \le 0` and
+  $`\int_M F \land F \ge 0`, then $`\iota_T F = 0` and $`\int_M F \land F = 0`.
+* {forward (full := TauCeti.SmoothForm.interior_eq_zero_and_poincarePairing_eq_zero_of_integralTopForm_nonpos)}`SmoothForm.interior_eq_zero_and_poincarePairing_eq_zero_of_integralTopForm_nonpos`:
+  the same with the Poincaré pairing $`\langle[F] \cup [F], [M]\rangle` in place of
+  $`\int_M F \land F`.
 
 ## References
 
-* C. H. Taubes, *The Seiberg–Witten invariants and symplectic forms*, Math. Res. Lett. 1 (1994),
+* C. H. Taubes, _The Seiberg–Witten invariants and symplectic forms_, Math. Res. Lett. 1 (1994),
   809–822.
 * J. W. Morgan, *The Seiberg–Witten equations and applications to the topology of smooth
   four-manifolds*, Mathematical Notes 44, Princeton University Press, 1996, §5.2.
@@ -90,15 +103,15 @@ variable [IsManifold I 1 M] [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
   (o : Manifold.Orientation I M (Fin (2 + 2))) {T : (x : M) → TangentSpace I x}
   {σ : RoughForm I M ℝ 1}
 
-/-- **The pointwise energy identity of a two-form split along a unit vector field.** On an
-oriented Riemannian four-manifold, let `T` be a unit vector field with dual one-form
-`σ = ⟪T, ·⟫` and let `F` be a two-form. Then
+/-- *The pointwise energy identity of a two-form split along a unit vector field.* On an
+oriented Riemannian four-manifold, let {lean}`T` be a unit vector field with dual one-form
+$`\sigma = \langle\!\langle T, \cdot \rangle\!\rangle` and let {lean}`F` be a two-form. Then
 
-`2 ⟨σ ∧ ι_T F, F⁺⟩ vol = |ι_T F|² vol + (F ∧ F) / 2`,
+$`2 \langle\sigma \land \iota_T F, F^+\rangle \operatorname{vol} = |\iota_T F|^2 \operatorname{vol} + (F \land F) / 2`,
 
-where `F⁺ = (F + ⋆F) / 2` is the self-dual part of `F` and `vol` the Riemannian volume form. On a
-product `S¹ × Y` with `T = ∂ₛ` and `σ = ds`, this evaluates the curvature term of the square of
-the Dirac operator at a Seiberg–Witten solution. -/
+where $`F^+ = (F + \star F) / 2` is the self-dual part of {lean}`F` and $`\operatorname{vol}` the
+Riemannian volume form. On a product $`S^1 \times Y` with $`T = \partial_s` and $`\sigma = ds`, this
+evaluates the curvature term of the square of the Dirac operator at a Seiberg–Witten solution. -/
 theorem two_smul_inner_wedge_interior_selfDualPart_smul_riemannianVolumeForm
     (hT : ∀ x, ‖T x‖ = 1)
     (hσ : ∀ x, σ x =
@@ -135,13 +148,14 @@ variable [IsManifold I ∞ M] [RiemannianBundle (fun x : M ↦ TangentSpace I x)
   (o : Manifold.Orientation I M (Fin (2 + 2))) {T : (x : M) → TangentSpace I x}
   {σ : RoughForm I M ℝ 1}
 
-/-- **The integrated energy identity of a two-form split along a unit vector field.** On an
-oriented Riemannian four-manifold, let `T` be a smooth unit vector field with dual one-form
-`σ = ⟪T, ·⟫` and let `F` be a compactly supported two-form. Then
+/-- *The integrated energy identity of a two-form split along a unit vector field.* On an oriented
+Riemannian four-manifold, let {lean}`T` be a smooth unit vector field with dual one-form
+$`\sigma = \langle\!\langle T, \cdot \rangle\!\rangle` and let {lean}`F` be a compactly supported
+two-form. Then
 
-`2 ∫_M ⟨σ ∧ ι_T F, F⁺⟩ vol = ∫_M |ι_T F|² vol + (∫_M F ∧ F) / 2`,
+$`2 \int_M \langle\sigma \land \iota_T F, F^+\rangle \operatorname{vol} = \int_M |\iota_T F|^2 \operatorname{vol} + \left(\int_M F \land F\right) / 2`,
 
-where `F⁺` is the self-dual part of `F`. -/
+where $`F^+` is the self-dual part of {lean}`F`. -/
 theorem two_mul_integralTopForm_inner_wedge_interior_selfDualPart
     (hT : ∀ x, ‖T x‖ = 1) (hTs : ContMDiff I I.tangent ∞ fun x ↦ (T x : TangentBundle I M))
     (hσ : ∀ x, σ x =
@@ -174,10 +188,11 @@ theorem two_mul_integralTopForm_inner_wedge_interior_selfDualPart
     integralTopForm_smul]
   ring
 
-/-- **Vanishing from the integrated energy identity.** On an oriented Riemannian four-manifold,
-let `T` be a smooth unit vector field with dual one-form `σ = ⟪T, ·⟫` and let `F` be a compactly
-supported two-form. If `∫_M ⟨σ ∧ ι_T F, F⁺⟩ vol ≤ 0` and `∫_M F ∧ F ≥ 0`, then `ι_T F = 0` and
-`∫_M F ∧ F = 0`. -/
+/-- *Vanishing from the integrated energy identity.* On an oriented Riemannian four-manifold, let
+{lean}`T` be a smooth unit vector field with dual one-form
+$`\sigma = \langle\!\langle T, \cdot \rangle\!\rangle` and let {lean}`F` be a compactly supported
+two-form. If $`\int_M \langle\sigma \land \iota_T F, F^+\rangle \operatorname{vol} \le 0` and
+$`\int_M F \land F \ge 0`, then $`\iota_T F = 0` and $`\int_M F \land F = 0`. -/
 theorem interior_eq_zero_and_integralTopForm_wedge_eq_zero_of_integralTopForm_nonpos
     (hT : ∀ x, ‖T x‖ = 1) (hTs : ContMDiff I I.tangent ∞ fun x ↦ (T x : TangentBundle I M))
     (hσ : ∀ x, σ x =
@@ -205,15 +220,17 @@ section Closed
 
 variable [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M]
 
-/-- **The integrated energy identity of a closed two-form split along a unit vector field.** On
-an oriented boundaryless Riemannian four-manifold, let `T` be a smooth unit vector field with dual
-one-form `σ = ⟪T, ·⟫` and let `F` be a compactly supported closed two-form. Then
+/-- *The integrated energy identity of a closed two-form split along a unit vector field.* On an
+oriented boundaryless Riemannian four-manifold, let {lean}`T` be a smooth unit vector field with
+dual one-form $`\sigma = \langle\!\langle T, \cdot \rangle\!\rangle` and let {lean}`F` be a
+compactly supported closed two-form. Then
 
-`2 ∫_M ⟨σ ∧ ι_T F, F⁺⟩ vol = ∫_M |ι_T F|² vol + ⟨[F] ∪ [F], [M]⟩ / 2`,
+$`2 \int_M \langle\sigma \land \iota_T F, F^+\rangle \operatorname{vol} = \int_M |\iota_T F|^2 \operatorname{vol} + \langle[F] \cup [F], [M]\rangle / 2`,
 
-where `F⁺` is the self-dual part of `F` and the last term is the Poincaré pairing of the de Rham
-class of `F` with itself. For the real curvature `F = -i F_A` of a unitary connection on a line
-`L` over a closed four-manifold, `[F] = -2π c₁(L)` and the last term is `2π² ⟨c₁(L)², [M]⟩`. -/
+where $`F^+` is the self-dual part of {lean}`F` and the last term is the Poincaré pairing of the de
+Rham class of {lean}`F` with itself. For the real curvature $`F = -i F_A` of a unitary connection on
+a line $`L` over a closed four-manifold, $`[F] = -2\pi c_1(L)` and the last term is
+$`2\pi^2 \langle c_1(L)^2, [M]\rangle`. -/
 theorem two_mul_integralTopForm_inner_wedge_interior_selfDualPart_eq_add_poincarePairing
     (hT : ∀ x, ‖T x‖ = 1) (hTs : ContMDiff I I.tangent ∞ fun x ↦ (T x : TangentBundle I M))
     (hσ : ∀ x, σ x =
@@ -231,16 +248,20 @@ theorem two_mul_integralTopForm_inner_wedge_interior_selfDualPart_eq_add_poincar
   exact two_mul_integralTopForm_inner_wedge_interior_selfDualPart o hT hTs hσ
     ((mem_compactlySupportedClosedForms I).mp hF).1
 
-/-- **Vanishing from the integrated energy identity of a closed two-form.** On an oriented
-boundaryless Riemannian four-manifold, let `T` be a smooth unit vector field with dual one-form
-`σ = ⟪T, ·⟫` and let `F` be a compactly supported closed two-form. If
-`∫_M ⟨σ ∧ ι_T F, F⁺⟩ vol ≤ 0` and `⟨[F] ∪ [F], [M]⟩ ≥ 0`, then `ι_T F = 0` and
-`⟨[F] ∪ [F], [M]⟩ = 0`.
+/-- *Vanishing from the integrated energy identity of a closed two-form.* On an oriented
+boundaryless Riemannian four-manifold, let {lean}`T` be a smooth unit vector field with dual
+one-form $`\sigma = \langle\!\langle T, \cdot \rangle\!\rangle` and let {lean}`F` be a compactly
+supported closed two-form. If
+$`\int_M \langle\sigma \land \iota_T F, F^+\rangle \operatorname{vol} \le 0` and
+$`\langle[F] \cup [F], [M]\rangle \ge 0`, then $`\iota_T F = 0` and
+$`\langle[F] \cup [F], [M]\rangle = 0`.
 
-For an unperturbed Seiberg–Witten solution on `S¹ × Y` with `T = ∂ₛ`, `σ = ds` and `F = -i F_A`,
-the Weitzenböck formula for the split Dirac operator identifies `2 ∫_M ⟨σ ∧ ι_T F, F⁺⟩ vol` with
-`-‖∇_T ψ‖² - ‖B_A ψ‖² ≤ 0`, and `⟨[F] ∪ [F], [M]⟩ = 4π² ⟨c₁(L)², [M]⟩`, a positive multiple of
-the expected dimension of the moduli space. -/
+For an unperturbed Seiberg–Witten solution on $`S^1 \times Y` with $`T = \partial_s`, $`\sigma = ds`
+and $`F = -i F_A`, the Weitzenböck formula for the split Dirac operator identifies
+$`2 \int_M \langle\sigma \land \iota_T F, F^+\rangle \operatorname{vol}` with
+$`-\|\nabla_T \psi\|^2 - \|B_A \psi\|^2 \le 0`, and
+$`\langle[F] \cup [F], [M]\rangle = 4\pi^2 \langle c_1(L)^2, [M]\rangle`, a positive multiple of the
+expected dimension of the moduli space. -/
 theorem interior_eq_zero_and_poincarePairing_eq_zero_of_integralTopForm_nonpos
     (hT : ∀ x, ‖T x‖ = 1) (hTs : ContMDiff I I.tangent ∞ fun x ↦ (T x : TangentBundle I M))
     (hσ : ∀ x, σ x =

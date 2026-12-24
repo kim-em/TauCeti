@@ -13,6 +13,8 @@ import TauCeti.Geometry.Manifold.Riemannian.VolumeDensity.InnerProductSpace
 import TauCeti.Geometry.Manifold.Riemannian.VolumeDensity.Rescale
 import TauCeti.Geometry.Manifold.Riemannian.WithMetric.Prod
 
+set_option doc.verso true
+
 /-!
 # Intrinsic ball volumes for Riemannian products
 
@@ -106,7 +108,7 @@ local instance : IsContinuousRiemannianBundle ℝ (TangentSpace 𝓘(ℝ) : ℝ 
   IsContMDiffRiemannianBundle.toIsContinuousRiemannianBundle (IB := 𝓘(ℝ)) (n := ∞)
 
 /-- The volume of an intrinsic ball in the product with the standard real line is at most
-`2r` times the volume of the factor ball of the same radius `r`. -/
+$`2r` times the volume of the factor ball of the same radius {lean}`r`. -/
 theorem riemannianVolume_eball_real_prodTangentSpace_le
     (g : ContMDiffRiemannianMetric I n E (TangentSpace I : M → Type _)) (a : ℝ) (x : M) (r : ℝ) :
     letI : EMetricSpace (WithMetric ((gℝ).prodTangentSpace g)) :=
@@ -170,8 +172,8 @@ theorem le_riemannianVolume_riemannianEDist_lt_prodTangentSpace
   exact le_riemannianVolume_riemannianEDist_lt_prod (I := I) (J := J)
     (toWithMetric g₁ p.1, toWithMetric g₂ p.2) r s
 
-/-- In a cylinder, the volume of an intrinsic ball of radius `r + s` is bounded below by the
-base ball volume of radius `r` times the interval length `2s`. -/
+/-- In a cylinder, the volume of an intrinsic ball of radius $`r + s` is bounded below by the
+base ball volume of radius {lean}`r` times the interval length $`2s`. -/
 theorem le_riemannianVolume_riemannianEDist_lt_cylinder [IsManifold I ∞ M]
     (g : ContMDiffRiemannianMetric I ∞ E (TangentSpace I : M → Type _))
     (p : M × ℝ) (r : ℝ≥0∞) (s : ℝ) :

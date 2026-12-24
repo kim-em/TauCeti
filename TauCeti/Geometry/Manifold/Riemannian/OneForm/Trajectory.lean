@@ -11,21 +11,25 @@ import TauCeti.Geometry.Manifold.MFDeriv.Curve
 import Mathlib.Analysis.Calculus.Deriv.MeanValue
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 
+set_option doc.verso true
+
 /-!
 # Negative metric-dual trajectories of one-forms
 
-Trajectories are native manifold integral curves of `-α.metricDual`. Along a local primitive
-`f` they satisfy `d(f ∘ γ)/dt = -‖α.metricDual ∘ γ‖²`. Consequently potentials are antitone,
-strictly so on segments avoiding zeros, and their drop is the integral of the squared speed.
-All these statements apply on the domain of a local primitive; no global exactness is assumed.
+Trajectories are native manifold integral curves of $`-\operatorname{metricDual}(\alpha)`. Along a
+local primitive $`f` they satisfy
+$`\frac{d(f \circ \gamma)}{dt} = -\|\operatorname{metricDual}(\alpha) \circ \gamma\|^2`.
+Consequently potentials are antitone, strictly so on segments avoiding zeros, and their drop is the
+integral of the squared speed. All these statements apply on the domain of a local primitive; no
+global exactness is assumed.
 
-On a compact boundaryless manifold a `C¹` one-form with a `C¹` metric has global negative-dual
+On a compact boundaryless manifold a $`C^1` one-form with a $`C^1` metric has global negative-dual
 trajectories through every point, by the maximal integral-curve completeness theorem.
 
 ## References
 
-* A. Pajitnov, *Circle-valued Morse Theory*, de Gruyter 2006, Chapter 1.
-* M. Hutchings, *Reidemeister torsion in generalized Morse theory*, Forum Math. 14 (2002), §1.
+* A. Pajitnov, _Circle-valued Morse Theory_, de Gruyter 2006, Chapter 1.
+* M. Hutchings, _Reidemeister torsion in generalized Morse theory_, Forum Math. 14 (2002), §1.
 -/
 
 public noncomputable section
@@ -100,7 +104,7 @@ theorem IsPrimitiveOn.integral_norm_metricDual_sq_eq_sub
   simpa only [neg_neg] using ((hd t (mem_Icc_of_Ioo ht)).hasDerivAt
     (Icc_mem_nhds ht.1 ht.2)).hasDerivWithinAt
 
-/-- A `C¹` form on a compact boundaryless manifold has a global negative-dual trajectory
+/-- A $`C^1` form on a compact boundaryless manifold has a global negative-dual trajectory
 through every point. This uses maximal-flow completeness, with no global potential. -/
 theorem IsSmoothForm.exists_isMIntegralCurve_neg_metricDual [IsManifold I 2 M]
     [IsContMDiffRiemannianBundle I 1 E (fun x : M ↦ TangentSpace I x)]

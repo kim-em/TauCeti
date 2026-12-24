@@ -12,50 +12,57 @@ import TauCeti.Geometry.Manifold.Riemannian.Geodesic.ConstantSpeed
 import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.AlongCurve.Metric
 import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvature.Polarization
 import Mathlib.Analysis.SpecialFunctions.Sqrt
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Jacobi fields in constant curvature
 
-Along a geodesic `γ` whose points all have sectional curvature `κ`, the curvature term of the
-Jacobi equation acts on fields orthogonal to the velocity as multiplication by `κ |γ'|²`, so a
-normal Jacobi field satisfies `D²J = -λ J` with the constant `λ = κ |γ'|²`. This file solves that
-equation explicitly, without assuming parallel frames along `γ`.
+Along a geodesic $`\gamma` whose points all have sectional curvature $`\kappa`, the curvature term
+of the Jacobi equation acts on fields orthogonal to the velocity as multiplication by
+$`\kappa |\gamma'|^2`, so a normal Jacobi field satisfies $`D^2 J = -\lambda J` with the constant
+$`\lambda = \kappa |\gamma'|^2`. This file solves that equation explicitly, without assuming
+parallel frames along $`\gamma`.
 
-If `φ` solves the scalar equation `φ'' = -λ φ`, then `φ' J - φ DJ` is parallel along `γ`. Taking
-the fundamental pair `φ, ψ` of solutions with `φ(a) = 0, φ'(a) = 1` and `ψ(a) = 1, ψ'(a) = 0`, the
-scalar Wronskian `ψ φ' - φ ψ'` is identically one, so every normal Jacobi field is
+If $`\varphi` solves the scalar equation $`\varphi'' = -\lambda \varphi`, then
+$`\varphi' J - \varphi DJ` is parallel along $`\gamma`. Taking the fundamental pair $`\varphi, \psi`
+of solutions with $`\varphi(a) = 0, \varphi'(a) = 1` and $`\psi(a) = 1, \psi'(a) = 0`, the scalar
+Wronskian $`\psi \varphi' - \varphi \psi'` is identically one, so every normal Jacobi field is
 
-`J(t) = ψ(t) P(t) + φ(t) Q(t)`
+$`J(t) = \psi(t) P(t) + \varphi(t) Q(t)`
 
-with `P` and `Q` parallel, `P(a) = J(a)` and `Q(a) = DJ(a)`. For `λ > 0`, `λ = 0` and `λ < 0` the
-pair is `(sin, cos)`, `(t, 1)` and `(sinh, cosh)` after rescaling. Since parallel fields keep their
-inner products, this determines `|J|` from the initial data.
+with $`P` and $`Q` parallel, $`P(a) = J(a)` and $`Q(a) = DJ(a)`. For $`\lambda > 0`, $`\lambda = 0`
+and $`\lambda < 0` the pair is $`(\sin, \cos)`, $`(t, 1)` and $`(\sinh, \cosh)` after rescaling.
+Since parallel fields keep their inner products, this determines $`|J|` from the initial data.
 
-For `κ > 0` and a geodesic of speed `c > 0`, a normal Jacobi field vanishing at `a` has
-`|J(t)| = |sin(√κ c (t - a))| / (√κ c) · |DJ(a)|`. It vanishes again at `a + π / (√κ c)`, and a
-nonzero one does not vanish strictly in between. Absence of two zeros in nonpositive curvature,
-without constancy or normality assumptions, is proved in `Jacobi.Convexity`.
+For $`\kappa > 0` and a geodesic of speed $`c > 0`, a normal Jacobi field vanishing at $`a` has
+$`|J(t)| = |\sin(\sqrt{\kappa} c (t - a))| / (\sqrt{\kappa} c) \cdot |DJ(a)|`. It vanishes again at
+$`a + \pi / (\sqrt{\kappa} c)`, and a nonzero one does not vanish strictly in between. Absence of
+two zeros in nonpositive curvature, without constancy or normality assumptions, is proved in
+the Jacobi convexity file (Jacobi.Convexity).
 
 ## Main results
 
-* `TauCeti.Manifold.IsJacobiFieldOn.alongCurveWithin_alongCurveWithin_eq_neg_smul`: the Jacobi
-  equation of a normal field at a point of sectional curvature `κ`.
-* `TauCeti.Manifold.IsJacobiFieldOn.alongCurveWithin_smul_sub_smul_eq_zero`: the parallel field
-  `φ' J - φ DJ`.
-* `TauCeti.Manifold.IsJacobiFieldOn.exists_eq_smul_add_smul`: the decomposition
-  `J = ψ P + φ Q` with parallel `P`, `Q`.
-* `TauCeti.Manifold.IsJacobiFieldOn.norm_sq_eq` and
-  `TauCeti.Manifold.IsJacobiFieldOn.norm_eq_abs_mul_norm`: the resulting formulas for `|J(t)|`.
-* `TauCeti.Manifold.IsJacobiFieldOn.norm_eq_abs_sin_mul_norm`,
-  `TauCeti.Manifold.IsJacobiFieldOn.apply_add_pi_div_eq_zero` and
-  `TauCeti.Manifold.IsJacobiFieldOn.apply_eq_zero_iff_of_abs_sub_lt`: conjugate points in positive
-  curvature.
+* {forward}`TauCeti.Manifold.IsJacobiFieldOn.alongCurveWithin_alongCurveWithin_eq_neg_smul`: the
+  Jacobi equation of a normal field at a point of sectional curvature $`\kappa`.
+* {forward}`TauCeti.Manifold.IsJacobiFieldOn.alongCurveWithin_smul_sub_smul_eq_zero`: the parallel
+  field $`\varphi' J - \varphi DJ`.
+* {forward}`TauCeti.Manifold.IsJacobiFieldOn.exists_eq_smul_add_smul`: the decomposition
+  $`J = \psi P + \varphi Q` with parallel $`P`, $`Q`.
+* {forward}`TauCeti.Manifold.IsJacobiFieldOn.norm_sq_eq` and
+  {forward}`TauCeti.Manifold.IsJacobiFieldOn.norm_eq_abs_mul_norm`: the resulting formulas for
+  $`|J(t)|`.
+* {forward}`TauCeti.Manifold.IsJacobiFieldOn.norm_eq_abs_sin_mul_norm`,
+  {forward}`TauCeti.Manifold.IsJacobiFieldOn.apply_add_pi_div_eq_zero` and
+  {forward}`TauCeti.Manifold.IsJacobiFieldOn.apply_eq_zero_iff_of_abs_sub_lt`: conjugate points in
+  positive curvature.
 
 ## References
 
-* J. M. Lee, *Introduction to Riemannian Manifolds*, 2nd ed., Springer GTM 176 (2018),
+* J. M. Lee, _Introduction to Riemannian Manifolds_, 2nd ed., Springer GTM 176 (2018),
   Chapter 10 (Jacobi fields and conjugate points in constant curvature).
-* M. P. do Carmo, *Riemannian Geometry*, Birkhäuser (1992), Chapter 5, Section 2 (Jacobi fields
+* M. P. do Carmo, _Riemannian Geometry_, Birkhäuser (1992), Chapter 5, Section 2 (Jacobi fields
   on manifolds of constant curvature).
 -/
 
@@ -77,8 +84,8 @@ variable
   [IsContMDiffRiemannianBundle I ∞ E (fun x : M ↦ TangentSpace I x)]
   {γ : ℝ → M} {V : ∀ t, TangentSpace I (γ t)} {s : Set ℝ} {a t κ : ℝ}
 
-/-- At a point of sectional curvature `κ`, the Jacobi equation for a field orthogonal to the
-velocity reads `D²J = -κ |γ'|² J`. -/
+/-- At a point of sectional curvature {lean}`κ`, the Jacobi equation for a field orthogonal to the
+velocity reads $`D^2 J = -\kappa |\gamma'|^2 J`. -/
 theorem IsJacobiFieldOn.alongCurveWithin_alongCurveWithin_eq_neg_smul
     (h : IsJacobiFieldOn I γ V s) (ht : t ∈ s)
     (hκ : (leviCivitaConnection I M).HasSectionalCurvatureAt
@@ -90,7 +97,7 @@ theorem IsJacobiFieldOn.alongCurveWithin_alongCurveWithin_eq_neg_smul
   rw [h.alongCurveWithin_alongCurveWithin_eq ht,
     hκ.curvatureTensor_apply_self_of_inner_eq_zero (torsion_leviCivitaConnection_eq_zero I) hV]
 
-/-- The combination `f J - g DJ` of a Jacobi field and its covariant derivative, with
+/-- The combination $`f J - g DJ` of a Jacobi field and its covariant derivative, with
 differentiable coefficients, has differentiable coordinate readings. -/
 private theorem IsJacobiFieldOn.differentiableWithinAt_sectionCoord_smul_sub_smul
     (h : IsJacobiFieldOn I γ V s) (ht : t ∈ s) {f g : ℝ → ℝ}
@@ -108,9 +115,10 @@ private theorem IsJacobiFieldOn.differentiableWithinAt_sectionCoord_smul_sub_smu
   exact (hf.differentiableWithinAt.smul (h.differentiableWithinAt_sectionCoord ht)).sub
     (hg.differentiableWithinAt.smul (h.differentiableWithinAt_sectionCoord_alongCurveWithin ht))
 
-/-- **Parallel combinations of a normal Jacobi field.** On a preconnected parameter set along
-which the sectional curvature is `κ`, let `J` be a Jacobi field orthogonal to the velocity and let
-`φ` solve `φ'' = -κ |γ'|² φ`, the speed being constant. Then `φ' J - φ DJ` is parallel. -/
+/-- *Parallel combinations of a normal Jacobi field.* On a preconnected parameter set along which
+the sectional curvature is {lean}`κ`, let $`J` be a Jacobi field orthogonal to the velocity and let
+{lean}`φ` solve $`\varphi'' = -\kappa |\gamma'|^2 \varphi`, the speed being constant. Then
+$`\varphi' J - \varphi DJ` is parallel. -/
 theorem IsJacobiFieldOn.alongCurveWithin_smul_sub_smul_eq_zero
     (h : IsJacobiFieldOn I γ V s) (hs : IsPreconnected s) (ha : a ∈ s)
     (hκ : ∀ t ∈ s, (leviCivitaConnection I M).HasSectionalCurvatureAt
@@ -151,11 +159,12 @@ theorem IsJacobiFieldOn.alongCurveWithin_smul_sub_smul_eq_zero
     h.alongCurveWithin_alongCurveWithin_eq_neg_smul ht (hκ t ht) (hV t ht), hc]
   module
 
-/-- **Normal Jacobi fields in constant curvature.** On a preconnected parameter set along which the
-sectional curvature is `κ`, let `J` be a Jacobi field orthogonal to the velocity. Let `φ`, `ψ` solve
-`f'' = -κ |γ'|² f` with `φ(a) = 0`, `φ'(a) = 1`, `ψ(a) = 1` and `ψ'(a) = 0`. Then
-`J = ψ P + φ Q` for parallel fields `P` and `Q` along `γ` with `P(a) = J(a)` and `Q(a) = DJ(a)`,
-whose coordinate readings are differentiable on `s`. -/
+/-- *Normal Jacobi fields in constant curvature.* On a preconnected parameter set along which the
+sectional curvature is {lean}`κ`, let $`J` be a Jacobi field orthogonal to the velocity. Let
+{lean}`φ`, {lean}`ψ` solve $`f'' = -\kappa |\gamma'|^2 f` with $`\varphi(a) = 0`,
+$`\varphi'(a) = 1`, $`\psi(a) = 1` and $`\psi'(a) = 0`. Then $`J = \psi P + \varphi Q` for parallel
+fields $`P` and $`Q` along {lean}`γ` with $`P(a) = J(a)` and $`Q(a) = DJ(a)`, whose coordinate
+readings are differentiable on {lean}`s`. -/
 theorem IsJacobiFieldOn.exists_eq_smul_add_smul
     (h : IsJacobiFieldOn I γ V s) (hs : IsPreconnected s) (ha : a ∈ s)
     (hκ : ∀ t ∈ s, (leviCivitaConnection I M).HasSectionalCurvatureAt
@@ -190,9 +199,10 @@ theorem IsJacobiFieldOn.exists_eq_smul_add_smul
     calc V t = (ψ t * φ' t - φ t * ψ' t) • V t := by rw [hw, one_smul]
       _ = _ := by module
 
-/-- **The length of a normal Jacobi field in constant curvature.** Under the hypotheses of
-`IsJacobiFieldOn.exists_eq_smul_add_smul`,
-`|J(t)|² = ψ(t)² |J(a)|² + 2 ψ(t) φ(t) ⟨J(a), DJ(a)⟩ + φ(t)² |DJ(a)|²`. -/
+/-- *The length of a normal Jacobi field in constant curvature.* Under the hypotheses of
+{name}`IsJacobiFieldOn.exists_eq_smul_add_smul`,
+$`|J(t)|^2 = \psi(t)^2 |J(a)|^2 + 2 \psi(t) \varphi(t) \langle J(a), DJ(a)\rangle + \varphi(t)^2 |DJ(a)|^2`.
+-/
 theorem IsJacobiFieldOn.norm_sq_eq
     (h : IsJacobiFieldOn I γ V s) (hs : IsPreconnected s) (ha : a ∈ s)
     (hκ : ∀ t ∈ s, (leviCivitaConnection I M).HasSectionalCurvatureAt
@@ -232,9 +242,9 @@ theorem IsJacobiFieldOn.norm_sq_eq
     hPP, real_inner_comm p q, hPQ, hQQ, inner_neg_left, inner_neg_right, neg_neg]
   ring
 
-/-- Under the hypotheses of `IsJacobiFieldOn.exists_eq_smul_add_smul`, a normal Jacobi field
-vanishing at `a` has `|J(t)| = |φ(t)| |DJ(a)|`. In particular, it vanishes identically when
-`DJ(a) = 0`. -/
+/-- Under the hypotheses of {name}`IsJacobiFieldOn.exists_eq_smul_add_smul`, a normal Jacobi field
+vanishing at {lean}`a` has $`|J(t)| = |\varphi(t)| |DJ(a)|`. In particular, it vanishes identically
+when $`DJ(a) = 0`. -/
 theorem IsJacobiFieldOn.norm_eq_abs_mul_norm
     (h : IsJacobiFieldOn I γ V s) (hs : IsPreconnected s) (ha : a ∈ s)
     (hκ : ∀ t ∈ s, (leviCivitaConnection I M).HasSectionalCurvatureAt
@@ -253,9 +263,9 @@ theorem IsJacobiFieldOn.norm_eq_abs_mul_norm
   rw [hsq, mul_pow, sq_abs]
   ring
 
-/-- **Normal Jacobi fields in positive constant curvature.** Along a geodesic of speed `c > 0`
-through points of sectional curvature `κ > 0`, a normal Jacobi field vanishing at `a` has
-`|J(t)| = |sin(√κ c (t - a))| / (√κ c) · |DJ(a)|`. -/
+/-- *Normal Jacobi fields in positive constant curvature.* Along a geodesic of speed $`c > 0`
+through points of sectional curvature $`\kappa > 0`, a normal Jacobi field vanishing at {lean}`a`
+has $`|J(t)| = |\sin(\sqrt{\kappa} c (t - a))| / (\sqrt{\kappa} c) \cdot |DJ(a)|`. -/
 theorem IsJacobiFieldOn.norm_eq_abs_sin_mul_norm
     (h : IsJacobiFieldOn I γ V s) (hs : IsPreconnected s) (ha : a ∈ s)
     (hκ : ∀ t ∈ s, (leviCivitaConnection I M).HasSectionalCurvatureAt
@@ -286,9 +296,9 @@ theorem IsJacobiFieldOn.norm_eq_abs_sin_mul_norm
   rw [h.norm_eq_abs_mul_norm hs ha hκ hV hsin hcos hcos' hsin' (by simp) (by simp) (by simp)
     (by simp) hVa ht, abs_div, abs_of_pos hν]
 
-/-- **Conjugate points in positive constant curvature.** Along a geodesic of speed `c > 0` through
-points of sectional curvature `κ > 0`, a normal Jacobi field vanishing at `a` vanishes again at
-`a + π / (√κ c)`. -/
+/-- *Conjugate points in positive constant curvature.* Along a geodesic of speed $`c > 0` through
+points of sectional curvature $`\kappa > 0`, a normal Jacobi field vanishing at {lean}`a` vanishes
+again at $`a + \pi / (\sqrt{\kappa} c)`. -/
 theorem IsJacobiFieldOn.apply_add_pi_div_eq_zero
     (h : IsJacobiFieldOn I γ V s) (hs : IsPreconnected s) (ha : a ∈ s)
     (hκ : ∀ t ∈ s, (leviCivitaConnection I M).HasSectionalCurvatureAt
@@ -302,10 +312,10 @@ theorem IsJacobiFieldOn.apply_add_pi_div_eq_zero
   rw [← norm_eq_zero, h.norm_eq_abs_sin_mul_norm hs ha hκ hV hκpos hγ' hVa hb, add_sub_cancel_left,
     mul_div_cancel₀ _ hν.ne', Real.sin_pi, abs_zero, zero_div, zero_mul]
 
-/-- **No earlier conjugate points in positive constant curvature.** Along a geodesic of speed
-`c > 0` through points of sectional curvature `κ > 0`, a normal Jacobi field vanishing at `a`
-vanishes at a parameter `t ≠ a` with `|t - a| < π / (√κ c)` only when `DJ(a) = 0`. By
-`IsJacobiFieldOn.norm_eq_abs_mul_norm` such a field vanishes identically. -/
+/-- *No earlier conjugate points in positive constant curvature.* Along a geodesic of speed $`c > 0`
+through points of sectional curvature $`\kappa > 0`, a normal Jacobi field vanishing at {lean}`a`
+vanishes at a parameter $`t \ne a` with $`|t - a| < \pi / (\sqrt{\kappa} c)` only when $`DJ(a) = 0`.
+By {name}`IsJacobiFieldOn.norm_eq_abs_mul_norm` such a field vanishes identically. -/
 theorem IsJacobiFieldOn.apply_eq_zero_iff_of_abs_sub_lt
     (h : IsJacobiFieldOn I γ V s) (hs : IsPreconnected s) (ha : a ∈ s)
     (hκ : ∀ t ∈ s, (leviCivitaConnection I M).HasSectionalCurvatureAt

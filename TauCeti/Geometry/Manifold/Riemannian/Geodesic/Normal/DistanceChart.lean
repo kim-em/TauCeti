@@ -8,53 +8,59 @@ module
 public import TauCeti.Geometry.Manifold.Riemannian.Geodesic.Gauss.Distance
 import Mathlib.Analysis.InnerProductSpace.PiL2
 import TauCeti.Geometry.Manifold.Riemannian.Geodesic.Normal.Uniform
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Local coordinates from squared Riemannian distances
 
-Near any point `p` of a smooth boundaryless Riemannian manifold `M` of dimension `d`, the squared
-Riemannian distances `z ↦ (edist (y i) z).toReal ^ 2` to `d` nearby centres `y i` placed along the
-rays of an orthonormal basis of `T_p M` form a smooth local coordinate system around `p`.
+Near any point $`p` of a smooth boundaryless Riemannian manifold $`M` of dimension $`d`, the squared
+Riemannian distances $`z \mapsto \operatorname{edist}(y(i), z)^2` to $`d` nearby centres $`y(i)`
+placed along the rays of an orthonormal basis of $`T_p M` form a smooth local coordinate system
+around $`p`.
 
-In a uniformly normal open neighbourhood `W` of `p` of radius `r > 0`, the tangent ball `B(0, r)`
-is a normal domain at every `q ∈ W`. Choosing an orthonormal basis `b` of `T_p M` and a small
-nonzero step `t` with `|t| < r` such that each `y i = exp_p (t • b i)` lies in `W`, the map
-`z ↦ fun i ↦ (edist (y i) z).toReal ^ 2` is smooth on `⋂ i, eball (y i) r`. By the reversed-geodesic
-formula for the differential of squared distance (`IsNormalDomain.mvfderiv_toReal_edist_sq_apply`),
-its differential at `p` sends `w ∈ T_p M` to `i ↦ (-2 * t) * ⟪b i, w⟫`, as `log_p (y i) = t • b i`.
-Because `b` is an orthonormal basis and `t ≠ 0`, this differential is injective between spaces of
-the same finite dimension, so the manifold inverse function theorem
-(`TauCeti.isLocalDiffeomorphAt_of_injective_mfderiv`) produces a smooth partial diffeomorphism onto
-an open subset of `Fin d → ℝ` whose coordinates are squared distances to points inside any
-prescribed neighbourhood of `p`.
+In a uniformly normal open neighbourhood $`W` of $`p` of radius $`r > 0`, the tangent ball
+$`B(0, r)` is a normal domain at every $`q \in W`. Choosing an orthonormal basis $`b` of $`T_p M`
+and a small nonzero step $`t` with $`|t| < r` such that each $`y(i) = \exp_p(t \cdot b(i))` lies in
+$`W`, the map $`z \mapsto (i \mapsto \operatorname{edist}(y(i), z)^2)` is smooth on
+$`\bigcap_i \operatorname{eball}(y(i), r)`. By the reversed-geodesic formula for the differential of
+squared distance
+({name (full := TauCeti.Manifold.IsNormalDomain.mvfderiv_toReal_edist_sq_apply)}`IsNormalDomain.mvfderiv_toReal_edist_sq_apply`),
+its differential at $`p` sends $`w \in T_p M` to $`i \mapsto (-2 t) \langle b(i), w \rangle`, as
+$`\log_p(y(i)) = t \cdot b(i)`. Because $`b` is an orthonormal basis and $`t \ne 0`, this
+differential is injective between spaces of the same finite dimension, so the manifold inverse
+function theorem ({name}`TauCeti.isLocalDiffeomorphAt_of_injective_mfderiv`) produces a smooth
+partial diffeomorphism onto an open subset of {forward_lean}`Fin d → ℝ` whose coordinates are
+squared distances to points inside any prescribed neighbourhood of $`p`.
 
 Because these coordinates depend only on the Riemannian distance function, a metric isometry pulls
-a squared-distance chart around `f p` back to a tuple of smooth squared-distance functions around
-`p`, reducing smoothness of metric isometries to smoothness of chart inverses.
+a squared-distance chart around $`f(p)` back to a tuple of smooth squared-distance functions around
+$`p`, reducing smoothness of metric isometries to smoothness of chart inverses.
 
 ## Main results
 
-* `TauCeti.Manifold.contMDiffOn_pi_toReal_edist_sq`: a finite tuple of squared distances from
-  normal-ball centres `y i` is smooth on the intersection of their open `r`-balls.
-* `TauCeti.Manifold.mvfderiv_pi_toReal_edist_sq_apply`: its differential at `p` has `i`-th
-  component `-2 * ⟪log_p (y i), ·⟫`.
-* `TauCeti.Manifold.IsNormalDomain.isLocalDiffeomorphAt_pi_toReal_edist_sq_riemannianExp`: placing
-  centres at `exp_p (t • b i)` along an orthonormal basis `b` of `T_p M` gives a smooth local
-  diffeomorphism at `p`.
-* `TauCeti.Manifold.exists_partialDiffeomorph_pi_toReal_edist_sq`: inside any neighbourhood `s` of
-  `p`, there exist `d = finrank ℝ E` centres `y i ∈ s` such that
-  `z ↦ fun i ↦ (edist (y i) z).toReal ^ 2` restricts to a smooth partial diffeomorphism on an open
-  neighbourhood of `p` contained in `s`.
+* {forward}`TauCeti.Manifold.contMDiffOn_pi_toReal_edist_sq`: a finite tuple of squared distances
+  from normal-ball centres $`y(i)` is smooth on the intersection of their open $`r`-balls.
+* {forward}`TauCeti.Manifold.mvfderiv_pi_toReal_edist_sq_apply`: its differential at $`p` has
+  $`i`-th component $`-2 \langle \log_p(y(i)), \cdot \rangle`.
+* {forward}`TauCeti.Manifold.IsNormalDomain.isLocalDiffeomorphAt_pi_toReal_edist_sq_riemannianExp`:
+  placing centres at $`\exp_p(t \cdot b(i))` along an orthonormal basis $`b` of $`T_p M` gives a
+  smooth local diffeomorphism at $`p`.
+* {forward}`TauCeti.Manifold.exists_partialDiffeomorph_pi_toReal_edist_sq`: inside any neighbourhood
+  $`s` of $`p`, there exist $`d = \operatorname{finrank}(\mathbb{R}, E)` centres $`y i \in s` such
+  that $`z \mapsto (i \mapsto \operatorname{edist}(y(i), z)^2)` restricts to a smooth partial
+  diffeomorphism on an open neighbourhood of $`p` contained in $`s`.
 
 ## References
 
-* M. Taylor, *Measure Theory and Integration*, Graduate Studies in Mathematics 76, AMS, 2006,
-  Appendix E; and *Finsler structures and smoothness of isometries*, Proc. Amer. Math. Soc. 134
+* M. Taylor, _Measure Theory and Integration_, Graduate Studies in Mathematics 76, AMS, 2006,
+  Appendix E; and _Finsler structures and smoothness of isometries_, Proc. Amer. Math. Soc. 134
   (2006), no. 8, 2419–2423 (distance coordinates via Gauss's lemma and the inverse function
   theorem).
-* S. Kobayashi, K. Nomizu, *Foundations of Differential Geometry*, Vol. I, Interscience, 1963,
+* S. Kobayashi, K. Nomizu, _Foundations of Differential Geometry_, Vol. I, Interscience, 1963,
   Ch. IV, Theorem 3.10 (Myers–Steenrod theorem).
-* P. Petersen, *Riemannian Geometry*, 3rd ed., Springer GTM 171, 2016, §5.6.2 (distance
+* P. Petersen, _Riemannian Geometry_, 3rd ed., Springer GTM 171, 2016, §5.6.2 (distance
   coordinates).
 -/
 
@@ -75,9 +81,10 @@ variable
   [IsContMDiffRiemannianBundle I ∞ E (fun x : M ↦ TangentSpace I x)]
   [IsRiemannianManifold I M]
 
-/-- A finite tuple of squared Riemannian distances `z ↦ fun i ↦ (edist (y i) z).toReal ^ 2` is
-smooth on the intersection of the open balls of radius `r` about the centres `y i`, whenever the
-open tangent ball of radius `r` lies in a normal domain at each `y i`. -/
+/-- A finite tuple of squared Riemannian distances
+$`z \mapsto (i \mapsto \operatorname{edist}(y(i), z)^2)` is smooth on the intersection of the open
+balls of radius {lean}`r` about the centres $`y(i)`, whenever the open tangent ball of radius
+{lean}`r` lies in a normal domain at each $`y(i)`. -/
 theorem contMDiffOn_pi_toReal_edist_sq {ι : Type*} [Fintype ι] {y : ι → M} {r : ℝ}
     {U : ∀ i, Set (TangentSpace I (y i))} (hy : ∀ i, IsNormalDomain I M (y i) (U i))
     (hU : ∀ i, Metric.ball 0 r ⊆ U i) :
@@ -86,9 +93,10 @@ theorem contMDiffOn_pi_toReal_edist_sq {ι : Type*} [Fintype ι] {y : ι → M} 
   contMDiffOn_pi_module_iff.2 fun i ↦
     ((hy i).contMDiffOn_toReal_edist_sq (hU i)).mono (iInter_subset _ i)
 
-/-- At a point `p` at distance less than `r` from each normal-ball centre `y i`, the `i`-th
-component of the differential of `z ↦ fun j ↦ (edist (y j) z).toReal ^ 2` is
-`-2 * ⟪log_p (y i), ·⟫`. -/
+/-- At a point {lean}`p` at distance less than {lean}`r` from each normal-ball centre {lean}`y i`,
+the {lean}`i`-th component of the differential of
+{lean}`fun z : M ↦ fun j : ι ↦ (edist (y j) z).toReal ^ 2` is
+$`-2 \langle \log_p(y(i)), \cdot \rangle`. -/
 theorem mvfderiv_pi_toReal_edist_sq_apply {ι : Type*} [Fintype ι] {y : ι → M} {p : M} {r : ℝ}
     {U : ∀ i, Set (TangentSpace I (y i))} {V : Set (TangentSpace I p)}
     (hy : ∀ i, IsNormalDomain I M (y i) (U i)) (hU : ∀ i, Metric.ball 0 r ⊆ U i)
@@ -109,10 +117,11 @@ theorem mvfderiv_pi_toReal_edist_sq_apply {ι : Type*} [Fintype ι] {y : ι → 
   simpa only [Function.comp_def, ContinuousLinearMap.proj_apply] using
     hproj.symm.trans ((hy i).mvfderiv_toReal_edist_sq_apply (hU i) hp hV (hyp i) w)
 
-/-- **Squared-distance coordinates along an orthonormal frame.** If `b` is an orthonormal basis of
-`T_p M`, `t ≠ 0` satisfies `|t| < r`, and the open tangent ball of radius `r` is a normal domain at
-`p` and at every point `y i = exp_p (t • b i)`, then `z ↦ fun i ↦ (edist (y i) z).toReal ^ 2` is a
-smooth local diffeomorphism at `p`. -/
+/-- *Squared-distance coordinates along an orthonormal frame.* If {lean}`b` is an orthonormal basis
+of $`T_p M`, $`t \ne 0` satisfies $`|t| < r`, and the open tangent ball of radius {lean}`r` is a
+normal domain at {lean}`p` and at every point $`y(i) = \exp_p(t \cdot b(i))`, then
+$`z \mapsto (i \mapsto \operatorname{edist}(y(i), z)^2)` is a smooth local diffeomorphism at
+{lean}`p`. -/
 theorem IsNormalDomain.isLocalDiffeomorphAt_pi_toReal_edist_sq_riemannianExp
     {ι : Type*} [Fintype ι] {p : M} {r t : ℝ} (hp : IsNormalDomain I M p (Metric.ball 0 r))
     (b : OrthonormalBasis ι ℝ (TangentSpace I p)) (ht : t ≠ 0) (htr : |t| < r)
@@ -153,11 +162,13 @@ theorem IsNormalDomain.isLocalDiffeomorphAt_pi_toReal_edist_sq_riemannianExp
       Module.finrank_eq_card_basis b.toBasis
     exact hcard.trans (Module.finrank_pi ℝ).symm
 
-/-- **Existence of squared-distance coordinate charts.** Given any point `p` of a boundaryless
-Riemannian manifold and any neighbourhood `s ∈ 𝓝 p`, there exist `d = finrank ℝ E` centres
-`y i ∈ s` and a smooth partial diffeomorphism `Φ` onto an open subset of `Fin d → ℝ` whose source
-is an open neighbourhood of `p` contained in `s`, such that `Φ z i = (edist (y i) z).toReal ^ 2`
-for every `z ∈ Φ.source` and `i : Fin d`. -/
+/-- *Existence of squared-distance coordinate charts.* Given any point {lean}`p` of a boundaryless
+Riemannian manifold and any neighbourhood {lean}`s ∈ 𝓝 p`, there exist
+$`d = \operatorname{finrank}(\mathbb{R}, E)` centres $`y i \in s` and a smooth partial
+diffeomorphism $`\Phi` onto an open subset of {forward_lean}`Fin d → ℝ` whose source is an open
+neighbourhood of {lean}`p` contained in {lean}`s`, such that
+$`\Phi(z)(i) = \operatorname{edist}(y(i), z)^2` for every $`z` in the source of $`\Phi` and
+$`i \in \operatorname{Fin}(d)`. -/
 theorem exists_partialDiffeomorph_pi_toReal_edist_sq (p : M) {s : Set M} (hs : s ∈ 𝓝 p) :
     ∃ (y : Fin (Module.finrank ℝ E) → M)
       (Φ : PartialDiffeomorph I 𝓘(ℝ, Fin (Module.finrank ℝ E) → ℝ)

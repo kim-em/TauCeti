@@ -8,6 +8,8 @@ module
 public import TauCeti.Geometry.Manifold.Riemannian.Geodesic.Lifting
 import TauCeti.Geometry.Manifold.Riemannian.Geodesic.Completeness
 
+set_option doc.verso true
+
 /-!
 # Exponential fiber multiplicity from the center fiber
 
@@ -18,7 +20,7 @@ there gives a radial minimizing geodesic, whose lifts stay distinct.
 
 ## References
 
-* J. Morgan and G. Tian, *Ricci Flow and the Poincaré Conjecture*, Theorem 1.36.
+* J. Morgan and G. Tian, _Ricci Flow and the Poincaré Conjecture_, Theorem 1.36.
 * https://github.com/frenzymath/lean-eval-submissions
 * https://github.com/frenzymath/PoincareConjecture
 -/
@@ -36,7 +38,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
   [IsContMDiffRiemannianBundle I ∞ E (fun x : M ↦ TangentSpace I x)] [IsRiemannianManifold I M]
 
-/-- A curve shorter than `r` gives a fiber point of norm at most `r` by lifting from zero. -/
+/-- A curve shorter than {lean}`r` gives a fiber point of norm at most {lean}`r` by lifting from
+zero. -/
 private theorem exists_riemannianExp_eq_and_mem_closedBall_of_edist_lt {p x : M} {r R : ℝ}
     (hx : edist p x < ENNReal.ofReal r) (hrR : r < R)
     (hinj : ∀ v ∈ ball (0 : TangentSpace I p) R,
@@ -85,8 +88,8 @@ private theorem exists_riemannianExp_eq_and_norm_eq_edist_toReal {p x : M} {r R 
     simpa only [ENNReal.toReal_ofReal (norm_nonneg v)] using
       ENNReal.toReal_mono ENNReal.ofReal_ne_top hbound
 
-/-- A chosen family of distinct center preimages with radial margin `r` lifts to a family of
-the same size in each fiber over the intrinsic ball of radius `r`. Every new preimage has norm
+/-- A chosen family of distinct center preimages with radial margin {lean}`r` lifts to a family of
+the same size in each fiber over the intrinsic ball of radius {lean}`r`. Every new preimage has norm
 at most the starting norm plus the distance travelled. -/
 theorem exists_injective_riemannianExp_fiber_of_mem_eball {p x : M} {ι : Type*}
     {r R : ℝ} (hx : x ∈ eball p (ENNReal.ofReal r))

@@ -9,6 +9,8 @@ public import TauCeti.Geometry.Manifold.Riemannian.ParametricArea.Filling.Geodes
 import Mathlib.Topology.MetricSpace.Thickening
 import TauCeti.Topology.MetricSpace.Annulus
 
+set_option doc.verso true
+
 /-!
 # Stability of filling area under geodesic collars
 
@@ -19,8 +21,8 @@ areas. The estimate uses the prescribed sphere parametrizations of the disks.
 
 ## References
 
-* J. Morgan and G. Tian, *Ricci Flow and the Poincaré Conjecture*, §18.3.
-* J. Morgan and G. Tian, *Ricci Flow and the Poincaré Conjecture*, proof of Lemma 19.2.
+* J. Morgan and G. Tian, _Ricci Flow and the Poincaré Conjecture_, §18.3.
+* J. Morgan and G. Tian, _Ricci Flow and the Poincaré Conjecture_, proof of Lemma 19.2.
 * [LeanEval submissions](https://github.com/frenzymath/lean-eval-submissions)
 * [Poincaré conjecture formalization](https://github.com/frenzymath/PoincareConjecture)
 -/
@@ -42,8 +44,8 @@ variable {E F H M : Type*} {n : ℕ}
   [NormedAddCommGroup F] [InnerProductSpace ℝ F] [Nontrivial F] [FiniteDimensional ℝ F]
   [Fact (Module.finrank ℝ F = n + 1)] [MeasurableSpace F] [BorelSpace F]
 
-/-- A forward geodesic collar carries finite filling area from `u` to `v`. The increase
-in real filling area is bounded by twice the boundary gap times the `n`th power of the
+/-- A forward geodesic collar carries finite filling area from {lean}`u` to {lean}`v`. The increase
+in real filling area is bounded by twice the boundary gap times the {lean}`n`th power of the
 collar Lipschitz constant and the volume of the annulus. -/
 theorem fillingArea_ne_top_and_toReal_le_add_of_geodesicCollar
     {r : ℝ}
@@ -76,7 +78,7 @@ theorem fillingArea_ne_top_and_toReal_le_add_of_geodesicCollar
   simpa only [ENNReal.toReal_mul, ENNReal.toReal_ofNat, ENNReal.toReal_pow, ENNReal.coe_toReal, A]
     using hreal
 
-/-- In parameter dimension at least two, a short geodesic collar between nearby `C¹`
+/-- In parameter dimension at least two, a short geodesic collar between nearby $`C^1`
 sphere maps preserves finiteness of filling area. -/
 theorem fillingArea_ne_top_of_edist_lt
     (hn : 1 ≤ n) {r : ℝ} {u v : sphere (0 : F) 1 → M}
@@ -90,7 +92,7 @@ theorem fillingArea_ne_top_of_edist_lt
     (d := r.toNNReal) (fun p ↦ (hclose p).le.trans_eq (ENNReal.ofNNReal_toNNReal r).symm)
     hL hfinite).1
 
-/-- For nearby `C¹` sphere maps with a common normal radius and finite filling area for `u`,
+/-- For nearby $`C^1` sphere maps with a common normal radius and finite filling area for {lean}`u`,
 a common Lipschitz bound for both oriented collars controls the difference of real filling areas. -/
 theorem abs_sub_toReal_fillingArea_le_of_geodesicCollar
     {r : ℝ}

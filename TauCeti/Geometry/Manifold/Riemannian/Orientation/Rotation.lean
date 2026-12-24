@@ -9,27 +9,33 @@ public import TauCeti.Geometry.Manifold.Riemannian.VolumeForm
 public import TauCeti.Geometry.Manifold.VectorBundle.Riemannian.Riesz
 public import Mathlib.Analysis.InnerProductSpace.TwoDim
 import TauCeti.Geometry.Manifold.Riemannian.Orientation.Preserving
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Regularity of the right-angle rotation on an oriented Riemannian surface
 
-An orientation `o` of a Riemannian surface orients every tangent plane (`orientationAt`), and
-Mathlib's `Orientation.rightAngleRotation` rotates each tangent plane by `+π/2`. Applied to a
-tangent vector field `s`, this rotation gives a field `J s` as regular as `s` and the metric
-(`TauCeti.Manifold.Orientation.contMDiffAt_rightAngleRotation`,
-`TauCeti.Manifold.Orientation.contMDiff_rightAngleRotation`).
+An orientation $`o` of a Riemannian surface orients every tangent plane
+({name}`TauCeti.Manifold.Orientation.orientationAt`), and Mathlib's
+{name}`Orientation.rightAngleRotation` rotates each tangent plane by $`+\pi/2`. Applied to a tangent
+vector field $`s`, this rotation gives a field $`J(s)` as regular as $`s` and the metric
+({forward}`TauCeti.Manifold.Orientation.contMDiffAt_rightAngleRotation`,
+{forward}`TauCeti.Manifold.Orientation.contMDiff_rightAngleRotation`).
 
-The metric identifies `J s` with the Riesz dual of the covector `w ↦ vol(s, w)`, where `vol` is the
-Riemannian volume form (`Orientation.inner_rightAngleRotation_left`). The regularity of `J s` thus
-follows from that of the volume form (`TauCeti.isSmoothForm_riemannianVolumeForm`) and of the Riesz
-dual (`Riemannian.Tensor.contMDiffAt_rieszDual`); no local frame appears in the statement.
+The metric identifies $`J(s)` with the Riesz dual of the covector
+$`w \mapsto \operatorname{vol}(s, w)`, where $`\operatorname{vol}` is the Riemannian volume form
+({name}`Orientation.inner_rightAngleRotation_left`). The regularity of $`J(s)` thus follows from
+that of the volume form ({name}`TauCeti.isSmoothForm_riemannianVolumeForm`) and of the Riesz dual
+({name}`Riemannian.Tensor.contMDiffAt_rieszDual`); no local frame appears in the statement.
 
-Pointwise, a pair of unit vectors `(v₀, v₁)` satisfies `v₁ = J v₀` exactly when its oriented area is
-one (`TauCeti.Manifold.Orientation.eq_rightAngleRotation_iff_riemannianVolumeForm_eq_one`).
+Pointwise, a pair of unit vectors $`(v_0, v_1)` satisfies $`v_1 = J v_0` exactly when its oriented
+area is one
+({forward}`TauCeti.Manifold.Orientation.eq_rightAngleRotation_iff_riemannianVolumeForm_eq_one`).
 
 ## References
 
-* J. M. Lee, *Introduction to Riemannian Manifolds*, second edition, Chapters 2 and 9.
+* J. M. Lee, _Introduction to Riemannian Manifolds_, second edition, Chapters 2 and 9.
 -/
 
 public section
@@ -41,11 +47,12 @@ noncomputable section
 
 namespace Complex
 
-/-- Under the canonical identification of the tangent space of `ℂ` with `ℂ`, the right-angle
-rotation for the standard model orientation is multiplication by `Complex.I`.
+/-- Under the canonical identification of the tangent space of $`\mathbb{C}` with $`\mathbb{C}`, the
+right-angle rotation for the standard model orientation is multiplication by {name}`Complex.I`.
 
-Adapted from Giada Franz's unit-disk orientation check in `ForTauCeti`,
-[8502f52e](https://github.com/riccardobrasca/ColdingMinicozziTheory/commit/8502f52e18020541617643a93db6b41c83b93064). -/
+Adapted from Giada Franz's unit-disk orientation check in ForTauCeti,
+[8502f52e](https://github.com/riccardobrasca/ColdingMinicozziTheory/commit/8502f52e18020541617643a93db6b41c83b93064).
+-/
 theorem fromTangentSpace_rotation_complex (x : ℂ) (v : TangentSpace 𝓘(ℝ, ℂ) x) :
     letI := (Manifold.Orientation.model (I := 𝓘(ℝ, ℂ)) Complex.orientation
       (by simp)).fact_finrank_tangentSpace x
@@ -85,8 +92,8 @@ theorem rightAngleRotation_tangentSpace_congr
   subst hp hv
   rfl
 
-/-- A pair of unit tangent vectors `(v₀, v₁)` satisfies `v₁ = J v₀` exactly when it has
-oriented area one, `vol(v₀, v₁) = 1`. -/
+/-- A pair of unit tangent vectors $`(v_0, v_1)` satisfies $`v_1 = J v_0` exactly when it has
+oriented area one, $`\operatorname{vol}(v_0, v_1) = 1`. -/
 theorem eq_rightAngleRotation_iff_riemannianVolumeForm_eq_one
     (o : Manifold.Orientation I M (Fin 2)) {x : M} {v₀ v₁ : TangentSpace I x}
     (h₀ : ‖v₀‖ = 1) (h₁ : ‖v₁‖ = 1) :
@@ -99,9 +106,9 @@ theorem eq_rightAngleRotation_iff_riemannianVolumeForm_eq_one
 variable {n : ℕ∞ω} [IsManifold I (n + 1) M]
   [IsContMDiffRiemannianBundle I n E (TangentSpace I : M → Type _)]
 
-/-- **The right-angle rotation preserves regularity at a point.** On a Riemannian surface with a
-`C^n` metric, oriented by `o`, rotating a tangent vector field `s` by `+π/2` in each tangent plane
-gives a field which is `C^n` at every point where `s` is. -/
+/-- *The right-angle rotation preserves regularity at a point.* On a Riemannian surface with a
+$`C^n` metric, oriented by {lean}`o`, rotating a tangent vector field {lean}`s` by $`+\pi/2` in each
+tangent plane gives a field which is $`C^n` at every point where {lean}`s` is. -/
 theorem contMDiffAt_rightAngleRotation (o : Manifold.Orientation I M (Fin 2))
     {s : Π x : M, TangentSpace I x} {x : M} (hs : CMDiffAt n (T% s) x) :
     CMDiffAt n (T% (fun y ↦ letI := o.fact_finrank_tangentSpace y
@@ -142,9 +149,9 @@ theorem contMDiffAt_rightAngleRotation (o : Manifold.Orientation I M (Fin 2))
   exact hd.congr_of_eventuallyEq (Filter.Eventually.of_forall fun y ↦
     congrArg (TotalSpace.mk' E y) (hJ y))
 
-/-- **The right-angle rotation preserves regularity.** On a Riemannian surface with a `C^n`
-metric, oriented by `o`, rotating a `C^n` tangent vector field by `+π/2` in each tangent plane
-gives a `C^n` field. -/
+/-- *The right-angle rotation preserves regularity.* On a Riemannian surface with a $`C^n` metric,
+oriented by {lean}`o`, rotating a $`C^n` tangent vector field by $`+\pi/2` in each tangent plane
+gives a $`C^n` field. -/
 theorem contMDiff_rightAngleRotation (o : Manifold.Orientation I M (Fin 2))
     {s : Π x : M, TangentSpace I x} (hs : CMDiff n (T% s)) :
     CMDiff n (T% (fun x ↦ letI := o.fact_finrank_tangentSpace x

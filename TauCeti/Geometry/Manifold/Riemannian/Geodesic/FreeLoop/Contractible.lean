@@ -9,70 +9,79 @@ public import TauCeti.Geometry.Manifold.Riemannian.Geodesic.FreeLoop.Approximati
 public import TauCeti.Geometry.Manifold.Riemannian.Geodesic.VertexSlide
 import TauCeti.Geometry.Manifold.Topology
 import TauCeti.Topology.Homotopy.Homotopic.PathComponent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Approximating compact families of contractible loops by broken geodesics
 
-Let `M` be a Riemannian manifold whose distance is the Riemannian distance, and let `r > 0` be a
-radius such that the tangent ball of radius `r` at every point is a normal domain. Abouzaid's
-finite-dimensional approximation of the free loop space `𝓛M` uses the distance cuts
-`𝓛ⁿM = {q ∈ Mⁿ⁺¹ | d(qᵢ, qᵢ₋₁) ≤ δᵢ}` for cut-offs `δᵢ < r`, the maps `geoⁿ : 𝓛ⁿM → 𝓛M` to the
-closed broken geodesics through their vertices, and the sampling maps `evₙ₊₁` of free loops at
-`n + 1` equally spaced times. This file restricts the approximation to the component `𝓛₀M` of
-contractible free loops (`TauCeti.MooreFreeLoopSpace.contractibleLoops`), the loop space on which
-the constant loops `M → 𝓛₀M` and the based path fibration over the constant loop live.
+Let $`M` be a Riemannian manifold whose distance is the Riemannian distance, and let $`r > 0` be a
+radius such that the tangent ball of radius $`r` at every point is a normal domain. Abouzaid's
+finite-dimensional approximation of the free loop space $`\mathcal{L}M` uses the distance cuts
+$`\mathcal{L}^nM = \{q \in M^{n+1} \mid d(q_i, q_{i-1}) \le \delta_i\}` for cut-offs
+$`\delta_i < r`, the maps $`\operatorname{geo}^n : \mathcal{L}^nM \to \mathcal{L}M` to the closed
+broken geodesics through their vertices, and the sampling maps $`ev_{n+1}` of free loops at $`n + 1`
+equally spaced times. This file restricts the approximation to the component $`\mathcal{L}_0M` of
+contractible free loops ({name}`TauCeti.MooreFreeLoopSpace.contractibleLoops`), the loop space on
+which the constant loops $`M \to \mathcal{L}_0M` and the based path fibration over the constant loop
+live.
 
-The **contractible distance cut** `𝓛ⁿ₀M` is the set of tuples of `𝓛ⁿM` whose closed broken
-geodesic is contractible (`TauCeti.Manifold.contractibleCyclicDistanceCut`). It contains the
-constant tuples, and it is closed in `Mⁿ⁺¹`
-(`TauCeti.Manifold.isClosed_contractibleCyclicDistanceCut`), hence compact when `M` is: two tuples
-of `𝓛ⁿM` that are close are joined by a path of tuples with consecutive distances less than `r`,
-along which the broken geodesics form a path of free loops, so the tuples of `𝓛ⁿM` with a
-noncontractible broken geodesic form a relatively open subset of the closed set `𝓛ⁿM`. Repeating
-the first vertex does not change the broken geodesic
-(`TauCeti.Manifold.cyclicDistanceCutBrokenGeodesic_cyclicDistanceCutRepeatFirstIterate`), so it
-maps one contractible distance cut to another.
+The *contractible distance cut* $`\mathcal{L}^n_0M` is the set of tuples of $`\mathcal{L}^nM` whose
+closed broken geodesic is contractible ({forward}`TauCeti.Manifold.contractibleCyclicDistanceCut`).
+It contains the constant tuples, and it is closed in $`M^{n+1}`
+({forward}`TauCeti.Manifold.isClosed_contractibleCyclicDistanceCut`), hence compact when $`M` is:
+two tuples of $`\mathcal{L}^nM` that are close are joined by a path of tuples with consecutive
+distances less than $`r`, along which the broken geodesics form a path of free loops, so the tuples
+of $`\mathcal{L}^nM` with a noncontractible broken geodesic form a relatively open subset of the
+closed set $`\mathcal{L}^nM`. Repeating the first vertex does not change the broken geodesic
+({name}`TauCeti.Manifold.cyclicDistanceCutBrokenGeodesic_cyclicDistanceCutRepeatFirstIterate`), so
+it maps one contractible distance cut to another.
 
 The two halves of the comparison between the approximations and the free loop space restrict to
 the contractible loops, because every homotopy involved moves loops inside their path components:
 
-* on a compact family `K ⊆ 𝓛₀M`, every sufficiently fine sampling maps `K` into a contractible
-  distance cut, and `geoⁿ ∘ evₙ₊₁ : K → 𝓛₀M` is homotopic to the inclusion through contractible
-  loops (`TauCeti.Manifold.exists_contractibleCyclicDistanceCutBrokenGeodesic_comp_homotopic`);
-* repeating the first vertex `k` more times and sampling the broken geodesics at `n + k + 1`
+* on a compact family $`K \subseteq \mathcal{L}_0M`, every sufficiently fine sampling maps $`K` into
+  a contractible distance cut, and $`\operatorname{geo}^n \circ ev_{n+1} : K \to \mathcal{L}_0M` is
+  homotopic to the inclusion through contractible loops
+  ({forward}`TauCeti.Manifold.exists_contractibleCyclicDistanceCutBrokenGeodesic_comp_homotopic`);
+* repeating the first vertex $`k` more times and sampling the broken geodesics at $`n + k + 1`
   equally spaced times are homotopic maps between contractible distance cuts
-  (`homotopic_contractibleCyclicDistanceCutRepeatFirstIterate_sampleBrokenGeodesic`).
+  ({forward (full := TauCeti.Manifold.homotopic_contractibleCyclicDistanceCutRepeatFirstIterate_sampleBrokenGeodesic)}`homotopic_contractibleCyclicDistanceCutRepeatFirstIterate_sampleBrokenGeodesic`).
 
-Together with the maps `ιⁿ` between the contractible distance cuts, these are the inputs that
-`TauCeti.isColimitMapCoconeSingularHomologyOfCompactApprox` needs to compute the homology of `𝓛₀M`
-as the colimit of the homology of the cuts.
+Together with the maps $`\iota^n` between the contractible distance cuts, these are the inputs that
+{name (scope := "TauCeti.AlgebraicTopology.Singular.CompactApproximation")}`TauCeti.isColimitMapCoconeSingularHomologyOfCompactApprox`
+needs to compute the homology of $`\mathcal{L}_0M` as the colimit of the homology of the cuts.
 
 ## Main definitions
 
-* `TauCeti.Manifold.contractibleCyclicDistanceCut`: the contractible distance cut `𝓛ⁿ₀M`.
-* `TauCeti.Manifold.contractibleCyclicDistanceCutBrokenGeodesic`: the map `geoⁿ : 𝓛ⁿ₀M → 𝓛₀M`.
-* `TauCeti.Manifold.contractibleCyclicDistanceCutRepeatFirstIterate`: the map
-  `𝓛ⁿ₀M → 𝓛ⁿ⁺ᵏ₀M` repeating the first vertex `k` more times.
-* `TauCeti.Manifold.contractibleCyclicDistanceCutSampleBrokenGeodesic`: the map
-  `evₙ₊ₖ₊₁ ∘ geoⁿ : 𝓛ⁿ₀M → 𝓛ⁿ⁺ᵏ₀M`.
-* `TauCeti.Manifold.contractibleCyclicDistanceCutSampleBrokenGeodesicHomotopy`: the homotopy
-  between the last two, sliding the sampled vertices along the broken geodesics.
+* {forward}`TauCeti.Manifold.contractibleCyclicDistanceCut`: the contractible distance cut
+  $`\mathcal{L}^n_0M`.
+* {forward}`TauCeti.Manifold.contractibleCyclicDistanceCutBrokenGeodesic`: the map
+  $`\operatorname{geo}^n : \mathcal{L}^n_0M \to \mathcal{L}_0M`.
+* {forward}`TauCeti.Manifold.contractibleCyclicDistanceCutRepeatFirstIterate`: the map
+  $`\mathcal{L}^n_0M \to \mathcal{L}^{n+k}_0M` repeating the first vertex $`k` more times.
+* {forward}`TauCeti.Manifold.contractibleCyclicDistanceCutSampleBrokenGeodesic`: the map
+  $`ev_{n+k+1} \circ \operatorname{geo}^n : \mathcal{L}^n_0M \to \mathcal{L}^{n+k}_0M`.
+* {forward}`TauCeti.Manifold.contractibleCyclicDistanceCutSampleBrokenGeodesicHomotopy`: the
+  homotopy between the last two, sliding the sampled vertices along the broken geodesics.
 
 ## Main results
 
-* `TauCeti.Manifold.isClosed_contractibleCyclicDistanceCut`: the contractible distance cut is
-  closed.
-* `TauCeti.Manifold.exists_contractibleCyclicDistanceCutBrokenGeodesic_comp_homotopic`: on a
-  compact family of contractible free loops, every sufficiently fine `geoⁿ ∘ evₙ₊₁` is homotopic
-  to the inclusion in `𝓛₀M`.
-* `TauCeti.Manifold.homotopic_contractibleCyclicDistanceCutRepeatFirstIterate_sampleBrokenGeodesic`:
-  `ιⁿ⁺ᵏ⁻¹ ∘ ⋯ ∘ ιⁿ ≃ evₙ₊ₖ₊₁ ∘ geoⁿ` as maps `𝓛ⁿ₀M → 𝓛ⁿ⁺ᵏ₀M`.
+* {forward}`TauCeti.Manifold.isClosed_contractibleCyclicDistanceCut`: the contractible distance cut
+  is closed.
+* {forward}`TauCeti.Manifold.exists_contractibleCyclicDistanceCutBrokenGeodesic_comp_homotopic`: on
+  a compact family of contractible free loops, every sufficiently fine
+  $`\operatorname{geo}^n \circ ev_{n+1}` is homotopic to the inclusion in $`\mathcal{L}_0M`.
+* {forward}`TauCeti.Manifold.homotopic_contractibleCyclicDistanceCutRepeatFirstIterate_sampleBrokenGeodesic`:
+  $`\iota^{n+k-1} \circ \cdots \circ \iota^n \simeq ev_{n+k+1} \circ \operatorname{geo}^n` as maps
+  $`\mathcal{L}^n_0M \to \mathcal{L}^{n+k}_0M`.
 
 ## References
 
-* M. Abouzaid, *Symplectic cohomology and Viterbo's theorem*, in *Free loop spaces in geometry and
+* M. Abouzaid, _Symplectic cohomology and Viterbo's theorem_, in *Free loop spaces in geometry and
   topology*, IRMA Lect. Math. Theor. Phys. 24, Eur. Math. Soc., 2015, §11.2, Proposition 11.2.4.
-* J. Milnor, *Morse theory*, Annals of Mathematics Studies 51, Princeton University Press, 1963,
+* J. Milnor, _Morse theory_, Annals of Mathematics Studies 51, Princeton University Press, 1963,
   §16.
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Floer homology with DG coefficients.
   Applications to cotangent bundles*, arXiv:2404.07953, §4.3.
@@ -102,9 +111,11 @@ section Cut
 
 variable {n : ℕ} {δ : Fin (n + 1) → ℝ}
 
-/-- **The contractible distance cut** `𝓛ⁿ₀M`: for cut-offs `δ i < r`, the tuples `q` of the distance
-cut `𝓛ⁿM = {q | dist (q i) (q (i - 1)) ≤ δ i}` whose closed broken geodesic `geoⁿ q`
-(`TauCeti.Manifold.cyclicDistanceCutBrokenGeodesic`) is a contractible free loop. -/
+/-- *The contractible distance cut* $`\mathcal{L}^n_0M`: for cut-offs $`\delta i < r`, the tuples
+$`q` of the distance cut
+$`\mathcal{L}^nM = \{q \mid \operatorname{dist}(q(i), q(i - 1)) \le \delta(i)\}` whose closed broken
+geodesic $`\operatorname{geo}^n(q)` ({name}`TauCeti.Manifold.cyclicDistanceCutBrokenGeodesic`) is a
+contractible free loop. -/
 def contractibleCyclicDistanceCut (hδ : ∀ i, δ i < r) : Set (Fin (n + 1) → M) :=
   {q | ∃ hq : q ∈ cyclicDistanceCut δ,
     cyclicDistanceCutBrokenGeodesic hr hδ ⟨q, hq⟩ ∈ contractibleLoops M}
@@ -146,7 +157,7 @@ private theorem mem_contractibleCyclicDistanceCut_of_joined {m : ℕ} {δ' : Fin
   (mem_contractibleCyclicDistanceCut hr).2 ⟨p.property,
     mem_contractibleLoops_of_joined (cyclicDistanceCutBrokenGeodesic_mem_contractibleLoops hr hq) h⟩
 
-/-- **The contractible distance cut is closed** in the space of tuples. -/
+/-- *The contractible distance cut is closed* in the space of tuples. -/
 theorem isClosed_contractibleCyclicDistanceCut (hδ : ∀ i, δ i < r) :
     IsClosed (contractibleCyclicDistanceCut hr hδ) := by
   have : LocallyPathConnectedSpace M := I.locallyPathConnectedSpace_of_chartedSpace M
@@ -180,9 +191,10 @@ theorem isCompact_contractibleCyclicDistanceCut [CompactSpace M] (hδ : ∀ i, �
     IsCompact (contractibleCyclicDistanceCut hr hδ) :=
   (isClosed_contractibleCyclicDistanceCut hr hδ).isCompact
 
-/-- **The broken geodesics through the tuples of a contractible distance cut**,
-`geoⁿ : 𝓛ⁿ₀M → 𝓛₀M`: the restriction of `TauCeti.Manifold.cyclicDistanceCutBrokenGeodesic` to the
-contractible distance cut, with values in the contractible free loops. -/
+/-- *The broken geodesics through the tuples of a contractible distance cut*,
+$`\operatorname{geo}^n : \mathcal{L}^n_0M \to \mathcal{L}_0M`: the restriction of
+{name}`TauCeti.Manifold.cyclicDistanceCutBrokenGeodesic` to the contractible distance cut, with
+values in the contractible free loops. -/
 def contractibleCyclicDistanceCutBrokenGeodesic (hδ : ∀ i, δ i < r) :
     C(contractibleCyclicDistanceCut hr hδ, contractibleLoops M) where
   toFun q := ⟨cyclicDistanceCutBrokenGeodesic hr hδ
@@ -207,11 +219,12 @@ section Compact
 
 include hr
 
-/-- **The compact-family approximation of the contractible loops by broken geodesics.** For a
-compact family `K` of contractible free Moore loops and `ε > 0` there is `N` such that for every
-`n ≥ N` and all cut-offs `ε ≤ δ i < r`, the sampling `evₙ₊₁` at `n + 1` times maps `K` into the
-contractible distance cut `𝓛ⁿ₀M`, and `geoⁿ ∘ evₙ₊₁ : K → 𝓛₀M` is homotopic to the inclusion of `K`
-through contractible loops. -/
+/-- *The compact-family approximation of the contractible loops by broken geodesics.* For a compact
+family {lean}`K` of contractible free Moore loops and $`\varepsilon > 0` there is $`N` such that for
+every $`n \ge N` and all cut-offs $`\varepsilon \le \delta i < r`, the sampling $`ev_{n+1}` at
+$`n + 1` times maps {lean}`K` into the contractible distance cut $`\mathcal{L}^n_0M`, and
+$`\operatorname{geo}^n \circ ev_{n+1} : K \to \mathcal{L}_0M` is homotopic to the inclusion of
+{lean}`K` through contractible loops. -/
 theorem exists_contractibleCyclicDistanceCutBrokenGeodesic_comp_homotopic
     {K : Set (contractibleLoops M)} (hK : IsCompact K) {ε : ℝ} (hε : 0 < ε) :
     ∃ N : ℕ, ∀ n ≥ N, ∀ δ : Fin (n + 1) → ℝ, (∀ i, ε ≤ δ i) → ∀ hδ : ∀ i, δ i < r,
@@ -253,7 +266,7 @@ section Slide
 
 variable {n : ℕ} {δ : Fin (n + 1) → ℝ}
 
-/-- Repeating the first vertex `k` more times maps a contractible distance cut to another one,
+/-- Repeating the first vertex {lean}`k` more times maps a contractible distance cut to another one,
 since it does not change the broken geodesic. -/
 theorem cyclicDistanceCutRepeatFirstIterate_mem_contractibleCyclicDistanceCut {k : ℕ}
     {δ' : Fin (n + k + 1) → ℝ} (hδ : ∀ i, δ i < r) (hδ' : ∀ j, δ' j < r)
@@ -265,9 +278,11 @@ theorem cyclicDistanceCutRepeatFirstIterate_mem_contractibleCyclicDistanceCut {k
     rw [cyclicDistanceCutBrokenGeodesic_cyclicDistanceCutRepeatFirstIterate hr hδ hδ' h]
     exact cyclicDistanceCutBrokenGeodesic_mem_contractibleLoops hr hq⟩
 
-/-- **`ιⁿ⁺ᵏ⁻¹ ∘ ⋯ ∘ ιⁿ : 𝓛ⁿ₀M → 𝓛ⁿ⁺ᵏ₀M`**, repeating the first vertex `k` more times
-(`TauCeti.cyclicDistanceCutRepeatFirstIterate`) between contractible distance cuts, for cut-offs
-`δ i < r` and `δ' j < r` with `δ (j - k) ≤ δ' j` for every `j`. -/
+/-- *$`\iota^{n+k-1} \circ \cdots \circ \iota^n : \mathcal{L}^n_0M \to \mathcal{L}^{n+k}_0M`*,
+repeating the first vertex {lean}`k` more times
+({name}`TauCeti.cyclicDistanceCutRepeatFirstIterate`) between contractible distance cuts, for
+cut-offs $`\delta i < r` and $`\delta' j < r` with $`\delta (j - k) \le \delta' j` for every $`j`.
+-/
 def contractibleCyclicDistanceCutRepeatFirstIterate (k : ℕ) {δ' : Fin (n + k + 1) → ℝ}
     (hδ : ∀ i, δ i < r) (hδ' : ∀ j, δ' j < r)
     (h : ∀ j : Fin (n + k + 1), δ ⟨j - k, by omega⟩ ≤ δ' j) :
@@ -289,7 +304,9 @@ theorem coe_contractibleCyclicDistanceCutRepeatFirstIterate_apply (k : ℕ)
         ⟨q, contractibleCyclicDistanceCut_subset hr hδ q.property⟩ :=
   (rfl)
 
-/-- `geoⁿ⁺ᵏ ∘ ιⁿ⁺ᵏ⁻¹ ∘ ⋯ ∘ ιⁿ = geoⁿ` on contractible distance cuts. -/
+/--
+$`\operatorname{geo}^{n+k} \circ \iota^{n+k-1} \circ \cdots \circ \iota^n = \operatorname{geo}^n`
+on contractible distance cuts. -/
 @[simp]
 theorem contractibleCyclicDistanceCutBrokenGeodesic_contractibleCyclicDistanceCutRepeatFirstIterate
     (k : ℕ) {δ' : Fin (n + k + 1) → ℝ} (hδ : ∀ i, δ i < r) (hδ' : ∀ j, δ' j < r)
@@ -317,9 +334,10 @@ private theorem cyclicDistanceCutSampleBrokenGeodesicHomotopy_mem {k : ℕ}
   exact (((cyclicDistanceCutSampleBrokenGeodesicHomotopy hr hδ hδδ' hm).evalAt _).map
     (map_continuous (cyclicDistanceCutBrokenGeodesic hr hδ'))).mem_pathComponent t
 
-/-- Sampling the broken geodesic through a tuple of a contractible distance cut at `n + k + 1`
-equally spaced times gives a tuple of a contractible distance cut, for cut-offs `δ i < r` and
-`δ' j < r` with `δ (j - k) ≤ δ' j` and `∑ i, δ i ≤ (n + k + 1) * δ' j` for every `j`. -/
+/-- Sampling the broken geodesic through a tuple of a contractible distance cut at $`n + k + 1`
+equally spaced times gives a tuple of a contractible distance cut, for cut-offs $`\delta i < r` and
+$`\delta' j < r` with $`\delta (j - k) \le \delta' j` and {lean}`∀ j, ∑ i, δ i ≤ (n + k + 1) * δ' j`
+for every $`j`. -/
 theorem cyclicDistanceCutSampleBrokenGeodesic_mem_contractibleCyclicDistanceCut {k : ℕ}
     {δ' : Fin (n + k + 1) → ℝ} (hδ : ∀ i, δ i < r) (hδ' : ∀ j, δ' j < r)
     (hδδ' : ∀ j : Fin (n + k + 1), δ ⟨j - k, by omega⟩ ≤ δ' j)
@@ -331,10 +349,12 @@ theorem cyclicDistanceCutSampleBrokenGeodesic_mem_contractibleCyclicDistanceCut 
   have h := cyclicDistanceCutSampleBrokenGeodesicHomotopy_mem hr hδ hδ' hδδ' hm 1 hq
   rwa [ContinuousMap.Homotopy.apply_one] at h
 
-/-- **Sampling broken geodesics, `evₙ₊ₖ₊₁ ∘ geoⁿ : 𝓛ⁿ₀M → 𝓛ⁿ⁺ᵏ₀M`,** between contractible distance
-cuts: the restriction of `TauCeti.Manifold.cyclicDistanceCutSampleBrokenGeodesic`, for cut-offs
-`δ i < r` and `δ' j < r` with `δ (j - k) ≤ δ' j` and `∑ i, δ i ≤ (n + k + 1) * δ' j` for every
-`j`. -/
+/-- *Sampling broken geodesics,
+$`ev_{n+k+1} \circ \operatorname{geo}^n : \mathcal{L}^n_0M \to \mathcal{L}^{n+k}_0M`,* between
+contractible distance cuts: the restriction of
+{name}`TauCeti.Manifold.cyclicDistanceCutSampleBrokenGeodesic`, for cut-offs $`\delta i < r` and
+$`\delta' j < r` with $`\delta (j - k) \le \delta' j` and {lean}`∀ j, ∑ i, δ i ≤ (n + k + 1) * δ' j`
+for every $`j`. -/
 def contractibleCyclicDistanceCutSampleBrokenGeodesic {k : ℕ} {δ' : Fin (n + k + 1) → ℝ}
     (hδ : ∀ i, δ i < r) (hδ' : ∀ j, δ' j < r)
     (hδδ' : ∀ j : Fin (n + k + 1), δ ⟨j - k, by omega⟩ ≤ δ' j)
@@ -358,10 +378,10 @@ theorem coe_contractibleCyclicDistanceCutSampleBrokenGeodesic_apply {k : ℕ}
         ⟨q, contractibleCyclicDistanceCut_subset hr hδ q.property⟩ :=
   (rfl)
 
-/-- **Sliding the sampled vertices along the broken geodesics, inside the contractible distance
-cuts.** The homotopy `TauCeti.Manifold.cyclicDistanceCutSampleBrokenGeodesicHomotopy` from the
-iterate repeating the first vertex `k` more times to `evₙ₊ₖ₊₁ ∘ geoⁿ`, restricted to maps between
-the contractible distance cuts. -/
+/-- *Sliding the sampled vertices along the broken geodesics, inside the contractible distance
+cuts.* The homotopy {name}`TauCeti.Manifold.cyclicDistanceCutSampleBrokenGeodesicHomotopy` from the
+iterate repeating the first vertex {lean}`k` more times to $`ev_{n+k+1} \circ \operatorname{geo}^n`,
+restricted to maps between the contractible distance cuts. -/
 def contractibleCyclicDistanceCutSampleBrokenGeodesicHomotopy {k : ℕ}
     {δ' : Fin (n + k + 1) → ℝ} (hδ : ∀ i, δ i < r) (hδ' : ∀ j, δ' j < r)
     (hδδ' : ∀ j : Fin (n + k + 1), δ ⟨j - k, by omega⟩ ≤ δ' j)
@@ -384,11 +404,12 @@ def contractibleCyclicDistanceCutSampleBrokenGeodesicHomotopy {k : ℕ}
     exact congrArg Subtype.val
       ((cyclicDistanceCutSampleBrokenGeodesicHomotopy hr hδ hδδ' hm).apply_one _)
 
-/-- **`ιⁿ⁺ᵏ⁻¹ ∘ ⋯ ∘ ιⁿ ≃ evₙ₊ₖ₊₁ ∘ geoⁿ` on contractible distance cuts.** For cut-offs `δ i < r` and
-`δ' j < r` with `δ (j - k) ≤ δ' j` and `∑ i, δ i ≤ (n + k + 1) * δ' j` for every `j`, repeating the
-first vertex `k` more times and sampling the broken geodesics at `n + k + 1` equally spaced times
-are homotopic maps from the contractible distance cut with cut-offs `δ` to the one with cut-offs
-`δ'`. -/
+/-- *$`\iota^{n+k-1} \circ \cdots \circ \iota^n \simeq ev_{n+k+1} \circ \operatorname{geo}^n` on
+contractible distance cuts.* For cut-offs $`\delta i < r` and $`\delta' j < r` with
+$`\delta (j - k) \le \delta' j` and {lean}`∀ j, ∑ i, δ i ≤ (n + k + 1) * δ' j` for every $`j`,
+repeating the first vertex {lean}`k` more times and sampling the broken geodesics at $`n + k + 1`
+equally spaced times are homotopic maps from the contractible distance cut with cut-offs {lean}`δ`
+to the one with cut-offs {lean}`δ'`. -/
 theorem homotopic_contractibleCyclicDistanceCutRepeatFirstIterate_sampleBrokenGeodesic {k : ℕ}
     {δ' : Fin (n + k + 1) → ℝ} (hδ : ∀ i, δ i < r) (hδ' : ∀ j, δ' j < r)
     (hδδ' : ∀ j : Fin (n + k + 1), δ ⟨j - k, by omega⟩ ≤ δ' j)

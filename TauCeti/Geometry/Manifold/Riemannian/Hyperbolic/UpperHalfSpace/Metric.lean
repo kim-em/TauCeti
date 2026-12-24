@@ -9,17 +9,19 @@ public import TauCeti.Geometry.Manifold.Riemannian.Hyperbolic.UpperHalfSpace.Cur
 public import TauCeti.Geometry.Manifold.Riemannian.Hyperbolic.Completeness
 public import TauCeti.Geometry.Manifold.Riemannian.Hyperbolic
 
+set_option doc.verso true
+
 /-!
 # The complete hyperbolic metric on upper half-space
 
-Package the standard metric `(‖dx‖² + dt²) / t²` with its proved completeness and
-constant-curvature tensor as a `HyperbolicMetric`. This gives an explicit metric witness
-for hyperbolic space in every positive dimension, usable by the hyperbolic volume API.
-The underlying Riemannian metric is exactly the previously installed upper-half-space metric.
+Package the standard metric $`(\|dx\|^2 + dt^2) / t^2` with its proved completeness and
+constant-curvature tensor as a {name}`TauCeti.HyperbolicMetric`. This gives an explicit metric
+witness for hyperbolic space in every positive dimension, usable by the hyperbolic volume API. The
+underlying Riemannian metric is exactly the previously installed upper-half-space metric.
 
 ## References
 
-* J. M. Lee, *Introduction to Riemannian Manifolds*, second edition, Chapter 3
+* J. M. Lee, _Introduction to Riemannian Manifolds_, second edition, Chapter 3
   (hyperbolic space in the upper-half-space model).
 -/
 
@@ -37,7 +39,7 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
 local notation "P" => WithLp 2 (E × ℝ)
 local notation "J" => 𝓘(ℝ, P)
 
-/-- The standard complete metric of constant curvature `-1` on upper half-space. -/
+/-- The standard complete metric of constant curvature $`-1` on upper half-space. -/
 def hyperbolicMetric : HyperbolicMetric (I := J) (M := UpperHalfSpace E) where
   metric := { riemannianMetric with contMDiff := riemannianMetric.contMDiff.of_le le_top }
   complete := completeSpace_of_riemannianMetric

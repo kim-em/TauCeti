@@ -10,23 +10,26 @@ public import TauCeti.Geometry.Manifold.Riemannian.Scaling
 public import TauCeti.Geometry.Manifold.Riemannian.WithMetric.Basic
 import TauCeti.Geometry.Manifold.Riemannian.WithMetric.Exponential
 import TauCeti.Geometry.Manifold.Riemannian.WithMetric.Isometry
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Normal balls under constant rescaling of a metric
 
-Multiplying a smooth Riemannian metric `g` by a positive constant `c` leaves the exponential map
-unchanged while scaling tangent norms by `√c`. Consequently, an open tangent ball `Metric.ball 0 r`
-is a normal domain at `p` for `c • g` if and only if `Metric.ball 0 (r / √c)` is a normal domain
-at `p` for `g`.
+Multiplying a smooth Riemannian metric $`g` by a positive constant $`c` leaves the exponential map
+unchanged while scaling tangent norms by $`\sqrt{c}`. Consequently, an open tangent ball
+{forward_lean}`Metric.ball 0 r` is a normal domain at $`p` for $`c \cdot g` if and only if
+{forward_lean}`Metric.ball 0 (r / √c)` is a normal domain at $`p` for $`g`.
 
 ## Main results
 
-* `TauCeti.WithMetric.isNormalDomain_ball_rescale_const_iff`: normal tangent balls under constant
-  rescaling `g ↦ c g`.
+* {forward}`TauCeti.WithMetric.isNormalDomain_ball_rescale_const_iff`: normal tangent balls under
+  constant rescaling $`g \mapsto c g`.
 
 ## References
 
-* J. M. Lee, *Introduction to Riemannian Manifolds*, 2nd ed., Springer GTM 176 (2018), Chapter 5.
+* J. M. Lee, _Introduction to Riemannian Manifolds_, 2nd ed., Springer GTM 176 (2018), Chapter 5.
 -/
 
 public section
@@ -45,7 +48,8 @@ variable
   (g : ContMDiffRiemannianMetric I ∞ E (fun x : M ↦ TangentSpace I x))
   [I.Boundaryless] [T2Space M]
 
-/-- Forward implication for normal tangent balls under constant rescaling of `g` by `c > 0`. -/
+/-- Forward implication for normal tangent balls under constant rescaling of {lean}`g` by $`c > 0`.
+-/
 private theorem isNormalDomain_ball_rescale_const_of_div {c : ℝ} (hc : 0 < c) {p : M} {r : ℝ}
     (h : IsNormalDomain I (WithMetric g) (toWithMetric g p) (Metric.ball 0 (r / √c))) :
     IsNormalDomain I (WithMetric (g.rescale (fun _ ↦ c) contMDiff_const fun _ ↦ hc))
@@ -75,8 +79,8 @@ private theorem isNormalDomain_ball_rescale_const_of_div {c : ℝ} (hc : 0 < c) 
     (fun v _ ↦ riemannianExp_mfderiv_diffeomorphWithMetric_rescale_const g hc p₀ v)
     Φ.injective.injOn
 
-/-- **Normal tangent balls under constant metric rescaling.** Multiplying `g` by `c > 0` scales the
-radius of normal tangent balls by `√c`. -/
+/-- *Normal tangent balls under constant metric rescaling.* Multiplying {lean}`g` by $`c > 0` scales
+the radius of normal tangent balls by $`\sqrt{c}`. -/
 theorem isNormalDomain_ball_rescale_const_iff {c : ℝ} (hc : 0 < c) (p : M) (r : ℝ) :
     IsNormalDomain I (WithMetric (g.rescale (fun _ ↦ c) contMDiff_const fun _ ↦ hc))
         (toWithMetric _ p) (Metric.ball 0 r) ↔

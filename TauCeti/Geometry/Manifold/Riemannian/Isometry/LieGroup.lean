@@ -8,57 +8,61 @@ module
 public import TauCeti.Geometry.Lie.CompactUnitary
 public import TauCeti.Geometry.Manifold.Riemannian.Isometry.CompactOpen
 import TauCeti.Analysis.Calculus.IteratedFDeriv.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The isometry group of a compact Riemannian manifold is a Lie group
 
-Let `M` be a compact smooth boundaryless Riemannian manifold whose distance is the Riemannian
-distance. Its group `M ≃ᵢ M` of metric isometries, with the compact-open topology, has no small
-subgroups (`IsometryEquiv.hasNoSmallSubgroups`). Since it is a compact Hausdorff group, it
-therefore carries the structure of a finite-dimensional real Lie group
-(`IsometryEquiv.exists_lieGroup`), by `TauCeti.Lie.HasNoSmallSubgroups.exists_lieGroup`. This is
-the Lie group part of the Myers–Steenrod theorem; isometry groups of compact fibres are the
-compact structure groups of Riemannian fibre bundles. The atlas obtained this way is abstract:
-the smoothness of the evaluation map `(e, x) ↦ e x` for it is not established here.
+Let $`M` be a compact smooth boundaryless Riemannian manifold whose distance is the Riemannian
+distance. Its group $`M \simeq_{\mathrm{i}} M` of metric isometries, with the compact-open topology,
+has no small subgroups ({forward}`IsometryEquiv.hasNoSmallSubgroups`). Since it is a compact
+Hausdorff group, it therefore carries the structure of a finite-dimensional real Lie group
+({forward}`IsometryEquiv.exists_lieGroup`), by
+{name}`TauCeti.Lie.HasNoSmallSubgroups.exists_lieGroup`. This is the Lie group part of the
+Myers–Steenrod theorem; isometry groups of compact fibres are the compact structure groups of
+Riemannian fibre bundles. The atlas obtained this way is abstract: the smoothness of the evaluation
+map $`(e, x) \mapsto e x` for it is not established here.
 
 The underlying local statement holds on every smooth boundaryless Riemannian manifold, compact or
 not: an isometry all of whose powers stay close enough to the identity fixes a neighbourhood of a
-given point (`IsometryEquiv.exists_nhds_one_forall_pow_mem_eqOn`).
+given point ({forward}`IsometryEquiv.exists_nhds_one_forall_pow_mem_eqOn`).
 
 ## Main results
 
-* `IsometryEquiv.exists_nhds_one_forall_pow_mem_eqOn`: an isometry all of whose powers lie in a
-  suitable neighbourhood of the identity fixes a neighbourhood of a given point.
-* `IsometryEquiv.hasNoSmallSubgroups`: the isometry group of a compact Riemannian manifold has no
-  small subgroups.
-* `IsometryEquiv.exists_lieGroup`: the isometry group of a compact Riemannian manifold is a
+* {forward}`IsometryEquiv.exists_nhds_one_forall_pow_mem_eqOn`: an isometry all of whose powers lie
+  in a suitable neighbourhood of the identity fixes a neighbourhood of a given point.
+* {forward}`IsometryEquiv.hasNoSmallSubgroups`: the isometry group of a compact Riemannian manifold
+  has no small subgroups.
+* {forward}`IsometryEquiv.exists_lieGroup`: the isometry group of a compact Riemannian manifold is a
   finite-dimensional real Lie group.
 
 ## Implementation notes
 
-The local statement is proved in one chart. Fix `x : M` and the extended chart `φ` at `x`.
+The local statement is proved in one chart. Fix $`x : M` and the extended chart $`\varphi` at $`x`.
 Isometries are smooth, and the identification of the compact-open topology with the weak Whitney
-topology (`IsometryEquiv.continuous_toContMDiffMap`) shows that an isometry `e` close to the
-identity keeps a closed coordinate ball `B` around `φ x` inside the chart, with coordinate
-representative `φ ∘ e ∘ φ.symm` whose derivative is within `1 / 2` of the identity on `B`.
-Suppose every power `g ^ k` of `g` is that close, write `g_k` for the coordinate representative
-of `g ^ k`, and let `z` be a point near `φ x` with `w = g_1 z`. Then `g_k w = g_(k + 1) z`, so the
-differences `g_k w - g_k z` telescope to `g_N z - z`, which stays bounded. On the other hand, the
-mean value inequality makes each difference `g_k w - g_k z` lie within `‖w - z‖ / 2` of `w - z`,
-so `N ‖w - z‖ / 2 ≤ ‖g_N z - z‖` for every `N`. Hence `w = z`. Finitely many of the resulting
-neighbourhoods cover the compact manifold `M`.
+topology ({name}`IsometryEquiv.continuous_toContMDiffMap`) shows that an isometry $`e` close to the
+identity keeps a closed coordinate ball $`B` around $`\varphi x` inside the chart, with coordinate
+representative $`\varphi \circ e \circ \varphi^{-1}` whose derivative is within $`1 / 2` of the
+identity on $`B`. Suppose every power $`g^k` of $`g` is that close, write $`g_k` for the coordinate
+representative of $`g^k`, and let $`z` be a point near $`\varphi x` with $`w = g_1 z`. Then
+$`g_k w = g_{k + 1} z`, so the differences $`g_k w - g_k z` telescope to $`g_N z - z`, which stays
+bounded. On the other hand, the mean value inequality makes each difference $`g_k w - g_k z` lie
+within $`\|w - z\| / 2` of $`w - z`, so $`N \|w - z\| / 2 \le \|g_N z - z\|` for every $`N`. Hence
+$`w = z`. Finitely many of the resulting neighbourhoods cover the compact manifold $`M`.
 
 This is the averaging argument of Bochner and Montgomery for groups of differentiable
-transformations, with the finite averages `(1 / N) ∑_(k < N) g_k` along the powers of a single
+transformations, with the finite averages $`(1 / N) \sum_{k < N} g_k` along the powers of a single
 isometry in place of an average over a compact subgroup.
 
 ## References
 
-* S. B. Myers and N. E. Steenrod, *The group of isometries of a Riemannian manifold*, Ann. of
+* S. B. Myers and N. E. Steenrod, _The group of isometries of a Riemannian manifold_, Ann. of
   Math. (2) 40 (1939), 400–416.
 * S. Bochner and D. Montgomery, *Groups of differentiable and real or complex analytic
   transformations*, Ann. of Math. (2) 46 (1945), 685–694.
-* S. Kobayashi, *Transformation Groups in Differential Geometry*, Springer, 1972, Ch. II, §1.
+* S. Kobayashi, _Transformation Groups in Differential Geometry_, Springer, 1972, Ch. II, §1.
 -/
 
 public section
@@ -67,10 +71,10 @@ open Bundle Filter Function Manifold Metric Set Topology
 open scoped ContDiff Manifold TauCeti.ManifoldWeakWhitney TauCeti.DiffeomorphWeakWhitney
   TauCeti.RiemannianIsometryWeakWhitney
 
-/-- If maps `f k` are uniformly `C¹`-close to the identity on a convex set `s` containing `z` and
-`w`, satisfy `f k w = f (k + 1) z` and `f 0 z = z`, and the orbit `f k z` stays within a bounded
-distance of `z`, then `w = z`. Here `f k` stands for the `k`-th power of a map sending `z` to `w`,
-written in a chart. -/
+/-- If maps $`f(k)` are uniformly $`C^1`-close to the identity on a convex set {lean}`s` containing
+{lean}`z` and {lean}`w`, satisfy {lean}`∀ k, f k w = f (k + 1) z` and {lean}`f 0 z = z`, and the
+orbit $`f(k)(z)` stays within a bounded distance of {lean}`z`, then $`w = z`. Here $`f(k)` stands
+for the $`k`-th power of a map sending {lean}`z` to {lean}`w`, written in a chart. -/
 private theorem eq_of_forall_hasFDerivWithinAt_sub_le
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {s : Set E} (hs : Convex ℝ s)
     {f : ℕ → E → E} {f' : ℕ → E → E →L[ℝ] E}
@@ -113,7 +117,8 @@ variable
   [IsContMDiffRiemannianBundle I ∞ E (fun x : M ↦ TangentSpace I x)]
   [IsRiemannianManifold I M]
 
-/-- A weak Whitney chart test on the smooth map underlying an isometry `e`, in terms of `e`. -/
+/-- A weak Whitney chart test on the smooth map underlying an isometry {lean}`e`, in terms of
+{lean}`e`. -/
 private theorem mem_chartJetSet_iff (e : M ≃ᵢ M) (x : M) (m : ℕ)
     (K : Set (extChartAt I x).target) (V : Set (E [×m]→L[ℝ] E)) :
     (e.toRiemannianIsometry I I).toDiffeomorph.toContMDiffMap ∈
@@ -124,9 +129,9 @@ private theorem mem_chartJetSet_iff (e : M ≃ᵢ M) (x : M) (m : ℕ)
   simp only [ContMDiffMap.mem_chartJetSet, Diffeomorph.coe_coe,
     TauCeti.RiemannianIsometry.coe_toDiffeomorph, IsometryEquiv.coe_toRiemannianIsometry]
 
-/-- Isometries near the identity map a closed coordinate ball around `x` into the chart at `x`,
-with coordinate `m`-jets on that ball in any open set `V` that contains the identity's `m`-jets
-there. -/
+/-- Isometries near the identity map a closed coordinate ball around {lean}`x` into the chart at
+{lean}`x`, with coordinate {lean}`m`-jets on that ball in any open set {lean}`V` that contains the
+identity's {lean}`m`-jets there. -/
 private theorem eventually_iteratedFDerivWithin_chart_mem (x : M) (m : ℕ) {ρ : ℝ}
     (hBT : closedBall (extChartAt I x x) ρ ⊆ (extChartAt I x).target)
     {V : Set (E [×m]→L[ℝ] E)} (hV : IsOpen V)
@@ -155,8 +160,8 @@ private theorem eventually_iteratedFDerivWithin_chart_mem (x : M) (m : ℕ) {ρ 
   rw [mem_preimage, mem_chartJetSet_iff] at he
   exact he ⟨z, hBT hzB⟩ hzB
 
-/-- Isometries near the identity map a closed coordinate ball around `x` into the chart at `x`,
-with coordinate derivative within `1 / 2` of the identity on that ball. -/
+/-- Isometries near the identity map a closed coordinate ball around {lean}`x` into the chart at
+{lean}`x`, with coordinate derivative within $`1 / 2` of the identity on that ball. -/
 private theorem eventually_norm_fderiv_chart_sub_id_lt (x : M) {ρ : ℝ}
     (hBT : closedBall (extChartAt I x x) ρ ⊆ (extChartAt I x).target) :
     ∀ᶠ e : M ≃ᵢ M in 𝓝 1, ∀ z ∈ closedBall (extChartAt I x x) ρ,
@@ -178,8 +183,8 @@ private theorem eventually_norm_fderiv_chart_sub_id_lt (x : M) {ρ : ℝ}
     mem_ball_iff_norm] at h₂
   exact ⟨h₁, h₂⟩
 
-/-- Isometries near the identity map a closed coordinate ball of radius `r` around `x` into the
-chart at `x`, with coordinate values in the ball of radius `ρ > r`. -/
+/-- Isometries near the identity map a closed coordinate ball of radius {lean}`r` around {lean}`x`
+into the chart at {lean}`x`, with coordinate values in the ball of radius $`\rho > r`. -/
 private theorem eventually_mem_ball_chart (x : M) {r ρ : ℝ}
     (hBT : closedBall (extChartAt I x x) r ⊆ (extChartAt I x).target) (hr : r < ρ) :
     ∀ᶠ e : M ≃ᵢ M in 𝓝 1, ∀ z ∈ closedBall (extChartAt I x x) r,
@@ -198,10 +203,10 @@ private theorem eventually_mem_ball_chart (x : M) {r ρ : ℝ}
 
 variable (I) in
 include I in
-/-- **Isometries with all powers near the identity fix a neighbourhood.** For every point `x` of a
-smooth boundaryless Riemannian manifold, there are a neighbourhood `U` of the identity in the
-isometry group `M ≃ᵢ M` and a neighbourhood `W` of `x` such that every isometry all of whose powers
-lie in `U` fixes `W` pointwise. -/
+/-- *Isometries with all powers near the identity fix a neighbourhood.* For every point {lean}`x` of
+a smooth boundaryless Riemannian manifold, there are a neighbourhood $`U` of the identity in the
+isometry group {lean}`M ≃ᵢ M` and a neighbourhood $`W` of {lean}`x` such that every isometry all of
+whose powers lie in $`U` fixes $`W` pointwise. -/
 theorem exists_nhds_one_forall_pow_mem_eqOn (x : M) :
     ∃ U ∈ 𝓝 (1 : M ≃ᵢ M), ∃ W ∈ 𝓝 x, ∀ g : M ≃ᵢ M, (∀ n : ℕ, g ^ n ∈ U) → EqOn g id W := by
   set φ := extChartAt I x
@@ -256,9 +261,9 @@ variable [CompactSpace M]
 
 variable (I) in
 include I in
-/-- **The isometry group of a compact Riemannian manifold has no small subgroups.** On a compact
-smooth boundaryless Riemannian manifold `M`, some neighbourhood of the identity in `M ≃ᵢ M`, with
-the compact-open topology, contains no nontrivial subgroup. -/
+/-- *The isometry group of a compact Riemannian manifold has no small subgroups.* On a compact
+smooth boundaryless Riemannian manifold {lean}`M`, some neighbourhood of the identity in
+{lean}`M ≃ᵢ M`, with the compact-open topology, contains no nontrivial subgroup. -/
 theorem hasNoSmallSubgroups : TauCeti.HasNoSmallSubgroups (M ≃ᵢ M) := by
   choose U hU W hW hfix using exists_nhds_one_forall_pow_mem_eqOn I (M := M)
   obtain ⟨t, ht⟩ := CompactSpace.elim_nhds_subcover W hW
@@ -270,10 +275,10 @@ theorem hasNoSmallSubgroups : TauCeti.HasNoSmallSubgroups (M ≃ᵢ M) := by
 
 variable (I) in
 include I in
-/-- **The isometry group of a compact Riemannian manifold is a Lie group.** On a compact smooth
-boundaryless Riemannian manifold `M`, the compact group `M ≃ᵢ M` of metric isometries, with the
-compact-open topology, carries a smooth atlas modelled on a Euclidean space for which it is a Lie
-group. -/
+/-- *The isometry group of a compact Riemannian manifold is a Lie group.* On a compact smooth
+boundaryless Riemannian manifold {lean}`M`, the compact group {lean}`M ≃ᵢ M` of metric isometries,
+with the compact-open topology, carries a smooth atlas modelled on a Euclidean space for which it is
+a Lie group. -/
 theorem exists_lieGroup :
     ∃ (d : ℕ) (atlas : ChartedSpace (EuclideanSpace ℝ (Fin d)) (M ≃ᵢ M)),
       letI := atlas

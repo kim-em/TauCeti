@@ -8,16 +8,20 @@ module
 public import TauCeti.Geometry.Manifold.Riemannian.Jacobi.Conjugate.Basic
 public import TauCeti.Geometry.Manifold.Riemannian.Jacobi.Existence
 import TauCeti.Geometry.Manifold.IsManifold.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The two-point boundary value problem for Jacobi fields
 
-Along a geodesic `γ` on a preconnected parameter set `s`, the values of a Jacobi field at two
-parameters `a, b ∈ s` form a linear map from `jacobiFieldSpace` to `T_{γ a} M × T_{γ b} M`.
-Its kernel is the endpoint-zero space `endpointJacobiFieldSpace`, so for `a ≠ b` it is injective
-exactly when `a` and `b` are not conjugate. Both spaces have dimension `2 * dim M`, so injectivity
-and surjectivity coincide: the boundary value problem `J(a) = u`, `J(b) = w` is solvable for every
-`u` and `w` exactly when it is uniquely solvable, exactly when `a` and `b` are not conjugate.
+Along a geodesic $`\gamma` on a preconnected parameter set $`s`, the values of a Jacobi field at two
+parameters $`a, b \in s` form a linear map from {name}`TauCeti.Manifold.jacobiFieldSpace` to
+$`T_{\gamma a} M \times T_{\gamma b} M`. Its kernel is the endpoint-zero space
+{name}`TauCeti.Manifold.endpointJacobiFieldSpace`, so for $`a \ne b` it is injective exactly when
+$`a` and $`b` are not conjugate. Both spaces have dimension $`2 \cdot \dim M`, so injectivity and
+surjectivity coincide: the boundary value problem $`J(a) = u`, $`J(b) = w` is solvable for every
+$`u` and $`w` exactly when it is uniquely solvable, exactly when $`a` and $`b` are not conjugate.
 
 This is the interpolation step of the finite-dimensional reduction in the Morse index theorem:
 on a subdivision whose consecutive parameters are not conjugate, each piece of the broken Jacobi
@@ -26,21 +30,24 @@ at the two ends of that piece.
 
 ## Main definitions and results
 
-* `TauCeti.Manifold.jacobiEndpointValues`: the pair of values at `a` and `b`, as a linear map.
-* `TauCeti.Manifold.ker_jacobiEndpointValues`: its kernel is `endpointJacobiFieldSpace`.
-* `TauCeti.Manifold.jacobiEndpointValues_injective_iff` and
-  `TauCeti.Manifold.jacobiEndpointValues_surjective_iff`: either property is equivalent to
+* {forward}`TauCeti.Manifold.jacobiEndpointValues`: the pair of values at $`a` and $`b`, as a linear
+  map.
+* {forward}`TauCeti.Manifold.ker_jacobiEndpointValues`: its kernel is
+  {name}`TauCeti.Manifold.endpointJacobiFieldSpace`.
+* {forward}`TauCeti.Manifold.jacobiEndpointValues_injective_iff` and
+  {forward}`TauCeti.Manifold.jacobiEndpointValues_surjective_iff`: either property is equivalent to
   non-conjugacy of distinct parameters.
-* `TauCeti.Manifold.jacobiEndpointValuesEquiv`: for non-conjugate parameters, the endpoint values
-  identify `jacobiFieldSpace` with `T_{γ a} M × T_{γ b} M`.
-* `TauCeti.Manifold.IsGeodesicCurveOn.exists_isJacobiFieldOn_of_not_isConjugateOn`: existence of
-  a Jacobi field with prescribed values at two non-conjugate parameters.
+* {forward}`TauCeti.Manifold.jacobiEndpointValuesEquiv`: for non-conjugate parameters, the endpoint
+  values identify {name}`TauCeti.Manifold.jacobiFieldSpace` with
+  $`T_{\gamma a} M \times T_{\gamma b} M`.
+* {forward}`TauCeti.Manifold.IsGeodesicCurveOn.exists_isJacobiFieldOn_of_not_isConjugateOn`:
+  existence of a Jacobi field with prescribed values at two non-conjugate parameters.
 
 ## References
 
-* J. Milnor, *Morse Theory*, Annals of Mathematics Studies 51, Princeton University Press (1963),
+* J. Milnor, _Morse Theory_, Annals of Mathematics Studies 51, Princeton University Press (1963),
   §15 (Jacobi fields with prescribed values at two non-conjugate parameters).
-* J. M. Lee, *Introduction to Riemannian Manifolds*, 2nd ed., Springer GTM 176 (2018), Chapter 10.
+* J. M. Lee, _Introduction to Riemannian Manifolds_, 2nd ed., Springer GTM 176 (2018), Chapter 10.
 -/
 
 public section
@@ -93,7 +100,7 @@ theorem jacobiEndpointValues_injective_iff (hγ : IsGeodesicCurveOn I γ s)
 variable [I.Boundaryless]
 
 /-- On a preconnected parameter set, the space of Jacobi fields and the space of endpoint values
-have the same dimension `2 * dim M`. -/
+have the same dimension $`2 \cdot \dim M`. -/
 private theorem finrank_jacobiFieldSpace_eq_finrank_prod (hγ : IsGeodesicCurveOn I γ s)
     (hs : IsPreconnected s) (ha : a ∈ s) :
     Module.finrank ℝ (jacobiFieldSpace hγ) =
@@ -101,7 +108,7 @@ private theorem finrank_jacobiFieldSpace_eq_finrank_prod (hγ : IsGeodesicCurveO
   rw [finrank_jacobiFieldSpace hγ hs ha, Module.finrank_prod, TauCeti.finrank_tangentSpace,
     TauCeti.finrank_tangentSpace, two_mul]
 
-/-- **Fredholm alternative for Jacobi fields.** For distinct parameters of a preconnected
+/-- *Fredholm alternative for Jacobi fields.* For distinct parameters of a preconnected
 parameter set, every pair of endpoint values is attained by a Jacobi field exactly when the two
 parameters are not conjugate. -/
 theorem jacobiEndpointValues_surjective_iff (hγ : IsGeodesicCurveOn I γ s)
@@ -112,9 +119,9 @@ theorem jacobiEndpointValues_surjective_iff (hγ : IsGeodesicCurveOn I γ s)
     LinearMap.injective_iff_surjective_of_finrank_eq_finrank
       (finrank_jacobiFieldSpace_eq_finrank_prod hγ hs ha)]
 
-/-- **Jacobi fields with prescribed endpoint values.** For two non-conjugate parameters of a
+/-- *Jacobi fields with prescribed endpoint values.* For two non-conjugate parameters of a
 preconnected parameter set, the values at the two parameters identify the space of Jacobi fields
-with `T_{γ a} M × T_{γ b} M`. -/
+with $`T_{\gamma a} M \times T_{\gamma b} M`. -/
 def jacobiEndpointValuesEquiv (hγ : IsGeodesicCurveOn I γ s) (hs : IsPreconnected s)
     (ha : a ∈ s) (hb : b ∈ s) (hab : a ≠ b) (hconj : ¬ IsConjugateOn I γ s a b) :
     jacobiFieldSpace hγ ≃ₗ[ℝ] TangentSpace I (γ a) × TangentSpace I (γ b) :=
@@ -122,7 +129,8 @@ def jacobiEndpointValuesEquiv (hγ : IsGeodesicCurveOn I γ s) (hs : IsPreconnec
     ⟨(jacobiEndpointValues_injective_iff hγ ha hb hab).2 hconj,
       (jacobiEndpointValues_surjective_iff hγ hs ha hb hab).2 hconj⟩
 
-/-- Coercing `jacobiEndpointValuesEquiv` to a linear map recovers `jacobiEndpointValues`. -/
+/-- Coercing {name}`jacobiEndpointValuesEquiv` to a linear map recovers
+{name}`jacobiEndpointValues`. -/
 @[simp]
 theorem toLinearMap_jacobiEndpointValuesEquiv (hγ : IsGeodesicCurveOn I γ s)
     (hs : IsPreconnected s) (ha : a ∈ s) (hb : b ∈ s) (hab : a ≠ b)
@@ -138,7 +146,7 @@ theorem jacobiEndpointValuesEquiv_apply (hγ : IsGeodesicCurveOn I γ s)
     jacobiEndpointValuesEquiv hγ hs ha hb hab hconj V = (V.val a, V.val b) :=
   (rfl)
 
-/-- The Jacobi field with prescribed endpoint values takes the first value at `a`. -/
+/-- The Jacobi field with prescribed endpoint values takes the first value at {lean}`a`. -/
 @[simp]
 theorem jacobiEndpointValuesEquiv_symm_apply_left (hγ : IsGeodesicCurveOn I γ s)
     (hs : IsPreconnected s) (ha : a ∈ s) (hb : b ∈ s) (hab : a ≠ b)
@@ -146,7 +154,7 @@ theorem jacobiEndpointValuesEquiv_symm_apply_left (hγ : IsGeodesicCurveOn I γ 
     ((jacobiEndpointValuesEquiv hγ hs ha hb hab hconj).symm d).val a = d.1 :=
   congrArg Prod.fst ((jacobiEndpointValuesEquiv hγ hs ha hb hab hconj).apply_symm_apply d)
 
-/-- The Jacobi field with prescribed endpoint values takes the second value at `b`. -/
+/-- The Jacobi field with prescribed endpoint values takes the second value at {lean}`b`. -/
 @[simp]
 theorem jacobiEndpointValuesEquiv_symm_apply_right (hγ : IsGeodesicCurveOn I γ s)
     (hs : IsPreconnected s) (ha : a ∈ s) (hb : b ∈ s) (hab : a ≠ b)
@@ -154,7 +162,7 @@ theorem jacobiEndpointValuesEquiv_symm_apply_right (hγ : IsGeodesicCurveOn I γ
     ((jacobiEndpointValuesEquiv hγ hs ha hb hab hconj).symm d).val b = d.2 :=
   congrArg Prod.snd ((jacobiEndpointValuesEquiv hγ hs ha hb hab hconj).apply_symm_apply d)
 
-/-- **Existence of Jacobi fields with prescribed endpoint values.** Along a geodesic on a
+/-- *Existence of Jacobi fields with prescribed endpoint values.* Along a geodesic on a
 preconnected parameter set, any two values at two distinct non-conjugate parameters are attained by
 a Jacobi field. -/
 theorem IsGeodesicCurveOn.exists_isJacobiFieldOn_of_not_isConjugateOn

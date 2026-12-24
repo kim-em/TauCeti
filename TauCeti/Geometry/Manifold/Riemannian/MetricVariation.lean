@@ -9,30 +9,33 @@ public import TauCeti.Analysis.Calculus.MetricVariation
 public import TauCeti.Geometry.Manifold.ContMDiff.Subtype
 public import TauCeti.Geometry.Manifold.Riemannian.Restriction.Basic
 public import TauCeti.Geometry.Manifold.Riemannian.EVariationComparison
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Metric variation of paths in open Riemannian submanifolds
 
-For an open submanifold of an inner-product space, the restricted Riemannian metric is the
-ambient metric.  Consequently the total metric variation of a `C¹` path is exactly its
-`Manifold.pathELength`: both are the integral of the norm of the ambient derivative.  This file
+For an open submanifold of an inner-product space, the restricted Riemannian metric is the ambient
+metric. Consequently the total metric variation of a $`C^1` path is exactly its
+{name}`Manifold.pathELength`: both are the integral of the norm of the ambient derivative. This file
 connects the vector-valued metric-variation identity with the canonical Riemannian path-length API.
 
-Riemannian path length is lower semicontinuous when `C¹` paths converge pointwise to a
+Riemannian path length is lower semicontinuous when $`C^1` paths converge pointwise to a
 differentiable path in any open submanifold of an inner-product space.
 
 ## Main results
 
-* `TauCeti.Manifold.eVariationOn_eq_pathELength_open`: total metric variation equals Riemannian path
-  length for a `C¹` path in any open submanifold of an inner-product space.
-* `TauCeti.Manifold.pathELength_le_liminf_open`: path length is lower semicontinuous under
-  pointwise convergence of `C¹` paths to a differentiable path in that submanifold.
-* `TauCeti.Manifold.pathELength_le_liminf_open_of_tendstoUniformlyOn`: the same lower
+* {forward}`TauCeti.Manifold.eVariationOn_eq_pathELength_open`: total metric variation equals
+  Riemannian path length for a $`C^1` path in any open submanifold of an inner-product space.
+* {forward}`TauCeti.Manifold.pathELength_le_liminf_open`: path length is lower semicontinuous under
+  pointwise convergence of $`C^1` paths to a differentiable path in that submanifold.
+* {forward}`TauCeti.Manifold.pathELength_le_liminf_open_of_tendstoUniformlyOn`: the same lower
   semicontinuity result under uniform convergence on the interval.
 
 ## References
 
-* M. P. do Carmo, *Riemannian Geometry*, Chapter 7, Section 2.
+* M. P. do Carmo, _Riemannian Geometry_, Chapter 7, Section 2.
 
 -/
 
@@ -48,9 +51,9 @@ namespace TauCeti.Manifold
 variable {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F]
   {U : Opens F} {γ : ℝ → U} {a b : ℝ}
 
-/-- **Metric variation equals Riemannian path length on an open submanifold.** If `U` is an open
-subset of an inner-product space and `γ` is `C¹` on `[a, b]`, then the total variation of `γ` for
-the restricted metric is its Riemannian path length. -/
+/-- *Metric variation equals Riemannian path length on an open submanifold.* If {lean}`U` is an open
+subset of an inner-product space and {lean}`γ` is $`C^1` on $`[a, b]`, then the total variation of
+{lean}`γ` for the restricted metric is its Riemannian path length. -/
 theorem eVariationOn_eq_pathELength_open
     (hγ : CMDiff[Icc a b] 1 γ) :
     eVariationOn γ (Icc a b) = Manifold.pathELength 𝓘(ℝ, F) γ a b := by
@@ -75,9 +78,10 @@ theorem eVariationOn_eq_pathELength_open
     _ = Manifold.pathELength 𝓘(ℝ, F) γ a b :=
       Manifold.pathELength_subtypeVal_comp.symm
 
-/-- **Lower semicontinuity on an open submanifold.** Let `γᵢ` be eventually `C¹` on a fixed compact
-interval and converge pointwise there to a differentiable path `γ`. For the restricted Riemannian
-metric on an open subset, the length of `γ` is at most the `liminf` of the lengths of `γᵢ`. -/
+/-- *Lower semicontinuity on an open submanifold.* Let $`\gamma_i` be eventually $`C^1` on a fixed
+compact interval and converge pointwise there to a differentiable path {lean}`γ`. For the restricted
+Riemannian metric on an open subset, the length of {lean}`γ` is at most the {name}`liminf` of the
+lengths of $`\gamma_i`. -/
 theorem pathELength_le_liminf_open
     {ι : Type*} {l : Filter ι} {γi : ι → ℝ → U}
     (hγi : ∀ᶠ i in l, CMDiff[Icc a b] 1 (γi i))
@@ -104,10 +108,10 @@ theorem pathELength_le_liminf_open
       liminf_congr (hγi.mono fun i _ ↦
         Manifold.pathELength_subtypeVal_comp.symm)
 
-/-- **Lower semicontinuity under uniform convergence on an open submanifold.** Let `γᵢ` be
-eventually `C¹` on a fixed compact interval, converge uniformly there to a differentiable path `γ`,
-and use the restricted Riemannian metric on an open subset. Then the length of `γ` is at most the
-`liminf` of the lengths of `γᵢ`. -/
+/-- *Lower semicontinuity under uniform convergence on an open submanifold.* Let $`\gamma_i` be
+eventually $`C^1` on a fixed compact interval, converge uniformly there to a differentiable path
+{lean}`γ`, and use the restricted Riemannian metric on an open subset. Then the length of {lean}`γ`
+is at most the {name}`liminf` of the lengths of $`\gamma_i`. -/
 theorem pathELength_le_liminf_open_of_tendstoUniformlyOn
     {ι : Type*} {l : Filter ι} {γi : ι → ℝ → U}
     (hγi : ∀ᶠ i in l, CMDiff[Icc a b] 1 (γi i))

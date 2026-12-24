@@ -8,22 +8,24 @@ module
 public import TauCeti.Geometry.Manifold.Riemannian.Laplacian
 import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Metric.Norm
 
+set_option doc.verso true
+
 /-!
 # Differentiating the squared norm of a Riemannian gradient
 
-For a locally `C²` real function and a `C¹` Riemannian metric, metric compatibility
+For a locally $`C^2` real function and a $`C^1` Riemannian metric, metric compatibility
 differentiates the squared gradient norm. Symmetry of the native Hessian identifies its
 gradient with twice the covariant derivative of the original gradient in its own direction.
 These identities hold in every dimension and require no boundary or global topological
 assumptions.
 
-These identities are ported from Otis Chodosh's `ForTauCeti` formalization in
+These identities are ported from Otis Chodosh's ForTauCeti formalization in
 [ColdingMinicozziTheory](https://github.com/riccardobrasca/ColdingMinicozziTheory), module
-`ForTauCeti/Geometry/Manifold/Riemannian/Gradient/NormSq.lean`.
+ForTauCeti/Geometry/Manifold/Riemannian/Gradient/NormSq.lean.
 
 ## References
 
-* J. M. Lee, *Introduction to Riemannian Manifolds*, second edition, Chapter 3.
+* J. M. Lee, _Introduction to Riemannian Manifolds_, second edition, Chapter 3.
 -/
 
 public noncomputable section

@@ -12,57 +12,64 @@ public import TauCeti.Geometry.Manifold.Riemannian.Homogeneous
 public import TauCeti.Topology.Algebra.Group.Quotient.Basic
 import TauCeti.GroupTheory.Coset.Basic
 import TauCeti.Geometry.Manifold.Riemannian.Pullback.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Homogeneous and normal homogeneous metrics on `G ⧸ K`
+# Homogeneous and normal homogeneous metrics on $`G / K`
 
-Let `K` be a closed subgroup of a finite-dimensional Lie group `G`, so that the coset space
-`G ⧸ K` is a smooth manifold (`Subgroup.quotientChartedSpaceOfIsClosed`) on which `G` acts
-smoothly, with base point `o = [1]` and projection `π : G → G ⧸ K`.
+Let $`K` be a closed subgroup of a finite-dimensional Lie group $`G`, so that the coset space
+$`G / K` is a smooth manifold ({name}`Subgroup.quotientChartedSpaceOfIsClosed`) on which $`G` acts
+smoothly, with base point $`o = [1]` and projection $`\pi : G \to G / K`.
 
-A positive-definite symmetric bilinear form `β` on `T_o(G ⧸ K)` that is invariant under the
-isotropy action `k ↦ d(k •)_o` of `K` extends to a unique `G`-invariant Riemannian metric on
-`G ⧸ K`: at `x = g • o` the inner product evaluates `β` on the translates by `g⁻¹`, and invariance
-under `K` makes this independent of the representative `g`. The metric is smooth because near
-each point `g` can be chosen as a smooth local section of the submersion `π`. Through `dπ_1`
-restricted to an `Ad(K)`-stable complement `𝔪` of the Lie algebra `𝔨` of `K`, these forms
-correspond to the `Ad(K)`-invariant inner products on `𝔪`
-(`TauCeti.Geometry.Manifold.Riemannian.LieGroup.ReductiveComplement`,
-`Subgroup.reductiveHomogeneousMetric`).
+A positive-definite symmetric bilinear form $`\beta` on $`T_o(G / K)` that is invariant under the
+isotropy action $`k \mapsto d(k \cdot)_o` of $`K` extends to a unique $`G`-invariant Riemannian
+metric on $`G / K`: at $`x = g \cdot o` the inner product evaluates $`\beta` on the translates by
+$`g^{-1}`, and invariance under $`K` makes this independent of the representative $`g`. The metric
+is smooth because near each point $`g` can be chosen as a smooth local section of the submersion
+$`\pi`. Through $`d\pi_1` restricted to an $`\operatorname{Ad}(K)`-stable complement $`\mathfrak{m}`
+of the Lie algebra $`\mathfrak{k}` of $`K`, these forms correspond to the
+$`\operatorname{Ad}(K)`-invariant inner products on $`\mathfrak{m}`
+({module -checked}`TauCeti.Geometry.Manifold.Riemannian.LieGroup.ReductiveComplement`,
+{name (scope := "TauCeti.Geometry.Manifold.Riemannian.LieGroup.ReductiveComplement")}`Subgroup.reductiveHomogeneousMetric`).
 
-For a Riemannian metric on `G` whose inner product at the identity is `Ad(K)`-invariant, the
-horizontal inner product at `o`, transported from `𝔪 = 𝔨^⊥` by the horizontal lift, is
-isotropy-invariant. If the metric on `G` is moreover left-invariant, `π` is a Riemannian
-submersion onto the resulting homogeneous metric. When the inner product at the identity is
-`Ad(G)`-invariant, so that the left-invariant metric on `G` is bi-invariant, this is the *normal
-homogeneous metric*.
+For a Riemannian metric on $`G` whose inner product at the identity is
+$`\operatorname{Ad}(K)`-invariant, the horizontal inner product at $`o`, transported from
+$`\mathfrak{m} = \mathfrak{k}^\perp` by the horizontal lift, is isotropy-invariant. If the metric on
+$`G` is moreover left-invariant, $`\pi` is a Riemannian submersion onto the resulting homogeneous
+metric. When the inner product at the identity is $`\operatorname{Ad}(G)`-invariant, so that the
+left-invariant metric on $`G` is bi-invariant, this is the *normal homogeneous metric*.
 
 ## Main definitions
 
-* `Subgroup.homogeneousMetric`: the `G`-invariant metric on `G ⧸ K` determined by an
-  isotropy-invariant inner product on `T_o(G ⧸ K)`.
-* `Subgroup.horizontalLiftOne`, `Subgroup.horizontalInnerOne`: the inverse of `dπ_1` on
-  `(ker dπ_1)^⊥` and the inner product it induces on `T_o(G ⧸ K)`, the instances of
-  `Subgroup.complementLiftOne` and `Subgroup.complementForm` for the complement `(ker dπ_1)^⊥`.
-* `Subgroup.normalHomogeneousMetric`: the normal homogeneous metric of an `Ad(G)`-invariant inner
-  product at the identity of `G`.
+* {forward}`Subgroup.homogeneousMetric`: the $`G`-invariant metric on $`G / K` determined by an
+  isotropy-invariant inner product on $`T_o(G / K)`.
+* {forward}`Subgroup.horizontalLiftOne`, {forward}`Subgroup.horizontalInnerOne`: the inverse of
+  $`d\pi_1` on $`(\ker d\pi_1)^\perp` and the inner product it induces on $`T_o(G / K)`, the
+  instances of {name}`Subgroup.complementLiftOne` and {name}`Subgroup.complementForm` for the
+  complement $`(\ker d\pi_1)^\perp`.
+* {forward}`Subgroup.normalHomogeneousMetric`: the normal homogeneous metric of an
+  $`\operatorname{Ad}(G)`-invariant inner product at the identity of $`G`.
 
 ## Main results
 
-* `Subgroup.homogeneousMetric_inner_mfderiv_smul`: `G` acts by isometries of the homogeneous
-  metric, and `Subgroup.eq_homogeneousMetric`: every `G`-invariant metric is homogeneous.
-* `Subgroup.horizontalInnerOne_mfderiv_smul`: the horizontal inner product is isotropy-invariant.
-* `Subgroup.isRiemannianSubmersion_quotientMk_homogeneousMetric` and
-  `Subgroup.isRiemannianSubmersion_quotientMk_normalHomogeneousMetric`: `G → G ⧸ K` is a
+* {forward}`Subgroup.homogeneousMetric_inner_mfderiv_smul`: $`G` acts by isometries of the
+  homogeneous metric, and {forward}`Subgroup.eq_homogeneousMetric`: every $`G`-invariant metric is
+  homogeneous.
+* {forward}`Subgroup.horizontalInnerOne_mfderiv_smul`: the horizontal inner product is
+  isotropy-invariant.
+* {forward}`Subgroup.isRiemannianSubmersion_quotientMk_homogeneousMetric` and
+  {forward}`Subgroup.isRiemannianSubmersion_quotientMk_normalHomogeneousMetric`: $`G \to G / K` is a
   Riemannian submersion.
-* `Subgroup.completeSpace_ofRiemannianMetric_of_inner_mfderiv_smul`: every `G`-invariant metric on
-  `G ⧸ K` is complete.
+* {forward}`Subgroup.completeSpace_ofRiemannianMetric_of_inner_mfderiv_smul`: every $`G`-invariant
+  metric on $`G / K` is complete.
 
 ## References
 
-* J. Cheeger, D. G. Ebin, *Comparison Theorems in Riemannian Geometry*, North-Holland (1975),
+* J. Cheeger, D. G. Ebin, _Comparison Theorems in Riemannian Geometry_, North-Holland (1975),
   Chapter 3 (homogeneous spaces and normal homogeneous metrics).
-* J. M. Lee, *Introduction to Riemannian Manifolds*, 2nd ed., Springer GTM 176 (2018),
+* J. M. Lee, _Introduction to Riemannian Manifolds_, 2nd ed., Springer GTM 176 (2018),
   Chapter 2 (homogeneous spaces and Riemannian submersions) and Chapter 6 (completeness).
 -/
 
@@ -87,11 +94,12 @@ section Metric
 variable (hK : IsClosed (K : Set G))
 
 variable (I K) in
-/-- The pullback of a bilinear form `β` on the tangent space at the base point `o = [1]` of
-`G ⧸ K` to the tangent space at `x`, along the translation by the inverse of the chosen
-representative `x.out` of `x`. When `β` is invariant under the isotropy action of `K`, this does
-not depend on the representative (`homogeneousBilinearForm_apply_of_mk_eq`), and it is the value at
-`x` of the `G`-invariant extension of `β`. -/
+/-- The pullback of a bilinear form {lean}`β` on the tangent space at the base point $`o = [1]` of
+$`G / K` to the tangent space at {lean}`x`, along the translation by the inverse of the chosen
+representative {lean}`x.out` of {lean}`x`. When {lean}`β` is invariant under the isotropy action of
+{lean}`K`, this does not depend on the representative
+({forward}`homogeneousBilinearForm_apply_of_mk_eq`), and it is the value at {lean}`x` of the
+{lean}`G`-invariant extension of {lean}`β`. -/
 def homogeneousBilinearForm
     (β : letI := quotientChartedSpaceOfIsClosed I hK
       TangentSpace 𝓘(ℝ, QuotientModelSpace I K) ((1 : G) : G ⧸ K) →L[ℝ]
@@ -111,8 +119,9 @@ variable {β : letI := quotientChartedSpaceOfIsClosed I hK
       TangentSpace 𝓘(ℝ, QuotientModelSpace I K) ((1 : G) : G ⧸ K) →L[ℝ]
         TangentSpace 𝓘(ℝ, QuotientModelSpace I K) ((1 : G) : G ⧸ K) →L[ℝ] ℝ}
 
-/-- `homogeneousBilinearForm` evaluates `β` on the translates to the base point by the inverse of
-the chosen representative of `x`; for isotropy-invariant `β` this is the homogeneous extension. -/
+/-- {name}`homogeneousBilinearForm` evaluates {lean}`β` on the translates to the base point by the
+inverse of the chosen representative of {lean}`x`; for isotropy-invariant {lean}`β` this is the
+homogeneous extension. -/
 @[simp]
 theorem homogeneousBilinearForm_apply (x : G ⧸ K) :
     letI := quotientChartedSpaceOfIsClosed I hK
@@ -124,9 +133,9 @@ theorem homogeneousBilinearForm_apply (x : G ⧸ K) :
           (fun y : G ⧸ K ↦ x.out⁻¹ • y) x w) :=
   fun _ _ ↦ rfl
 
-/-- **Independence of the representative.** If `β` is invariant under the isotropy action of
-`K` on the tangent space at `o`, then the homogeneous extension of `β` may be computed with any
-representative `g` of `x`. -/
+/-- *Independence of the representative.* If {lean}`β` is invariant under the isotropy action of
+{lean}`K` on the tangent space at $`o`, then the homogeneous extension of {lean}`β` may be computed
+with any representative {lean}`g` of {lean}`x`. -/
 theorem homogeneousBilinearForm_apply_of_mk_eq
     (hβ : letI := quotientChartedSpaceOfIsClosed I hK
       ∀ k ∈ K, ∀ u v, β (mfderiv 𝓘(ℝ, QuotientModelSpace I K) 𝓘(ℝ, QuotientModelSpace I K)
@@ -152,9 +161,9 @@ theorem homogeneousBilinearForm_apply_of_mk_eq
   rw [homogeneousBilinearForm_apply, ← key, ← key]
   exact (hβ _ (K.inv_mem hk) _ _).symm
 
-/-- **Smoothness of the homogeneous extension.** If `β` is invariant under the isotropy action of
-`K`, then its `G`-invariant extension is a smooth section of the bundle of bilinear forms on the
-tangent bundle of `G ⧸ K`. -/
+/-- *Smoothness of the homogeneous extension.* If {lean}`β` is invariant under the isotropy action
+of {lean}`K`, then its {lean}`G`-invariant extension is a smooth section of the bundle of bilinear
+forms on the tangent bundle of $`G / K`. -/
 theorem contMDiff_homogeneousBilinearForm
     (hβ : letI := quotientChartedSpaceOfIsClosed I hK
       ∀ k ∈ K, ∀ u v, β (mfderiv 𝓘(ℝ, QuotientModelSpace I K) 𝓘(ℝ, QuotientModelSpace I K)
@@ -208,11 +217,12 @@ theorem contMDiff_homogeneousBilinearForm
     exact TotalSpace.ext (hpt x hx) HEq.rfl
 
 variable (hK) in
-/-- **The `G`-invariant metric on `G ⧸ K` determined by an isotropy-invariant inner product.**
-A positive-definite symmetric bilinear form `β` on the tangent space at the base point
-`o = [1]`, invariant under the isotropy action `k ↦ d(k •)_o` of `K`, extends uniquely to a
-`G`-invariant Riemannian metric on the homogeneous space: at `x`, the inner product evaluates `β`
-on the translates to `o` by the inverse of any representative of `x`. -/
+/-- *The {lean}`G`-invariant metric on $`G / K` determined by an isotropy-invariant inner product.*
+A positive-definite symmetric bilinear form {lean}`β` on the tangent space at the base point
+$`o = [1]`, invariant under the isotropy action $`k \mapsto d(k \cdot)_o` of {lean}`K`, extends
+uniquely to a {lean}`G`-invariant Riemannian metric on the homogeneous space: at $`x`, the inner
+product evaluates {lean}`β` on the translates to $`o` by the inverse of any representative of $`x`.
+-/
 def homogeneousMetric (hsymm : ∀ u v, β u v = β v u) (hpos : ∀ u, u ≠ 0 → 0 < β u u)
     (hβ : letI := quotientChartedSpaceOfIsClosed I hK
       ∀ k ∈ K, ∀ u v, β (mfderiv 𝓘(ℝ, QuotientModelSpace I K) 𝓘(ℝ, QuotientModelSpace I K)
@@ -239,7 +249,7 @@ variable {hsymm : ∀ u v, β u v = β v u} {hpos : ∀ u, u ≠ 0 → 0 < β u 
           (mfderiv 𝓘(ℝ, QuotientModelSpace I K) 𝓘(ℝ, QuotientModelSpace I K)
           (fun y : G ⧸ K ↦ k • y) ((1 : G) : G ⧸ K) v) = β u v}
 
-/-- The homogeneous metric is the homogeneous extension of `β`. -/
+/-- The homogeneous metric is the homogeneous extension of {lean}`β`. -/
 @[simp low]
 theorem homogeneousMetric_inner (x : G ⧸ K) :
     letI := quotientChartedSpaceOfIsClosed I hK
@@ -250,7 +260,7 @@ theorem homogeneousMetric_inner (x : G ⧸ K) :
   haveI := isManifold_quotientOfIsClosed (I := I) hK
   fun v w ↦ ContMDiffRiemannianMetric.ofPositiveDefiniteSection_inner _ _ x v w
 
-/-- The homogeneous metric evaluates `β` on the translates to the base point by the inverse of
+/-- The homogeneous metric evaluates {lean}`β` on the translates to the base point by the inverse of
 any representative. -/
 theorem homogeneousMetric_inner_of_mk_eq {g : G} {x : G ⧸ K} (hg : (g : G ⧸ K) = x) :
     letI := quotientChartedSpaceOfIsClosed I hK
@@ -264,7 +274,7 @@ theorem homogeneousMetric_inner_of_mk_eq {g : G} {x : G ⧸ K} (hg : (g : G ⧸ 
   rw [homogeneousMetric_inner]
   exact homogeneousBilinearForm_apply_of_mk_eq hβ hg v w
 
-/-- At the base point `o = [1]`, the homogeneous metric is `β`. -/
+/-- At the base point $`o = [1]`, the homogeneous metric is {lean}`β`. -/
 @[simp]
 theorem homogeneousMetric_inner_one :
     letI := quotientChartedSpaceOfIsClosed I hK
@@ -281,7 +291,7 @@ theorem homogeneousMetric_inner_one :
   -- at `o`: the two fibres coincide only up to defeq, so `simp` cannot rewrite across them.
   rfl
 
-/-- **`G` acts by isometries of the homogeneous metric.** -/
+/-- *{lean}`G` acts by isometries of the homogeneous metric.* -/
 theorem homogeneousMetric_inner_mfderiv_smul (g : G) (x : G ⧸ K) :
     letI := quotientChartedSpaceOfIsClosed I hK
     haveI := isManifold_quotientOfIsClosed (I := I) hK
@@ -303,8 +313,8 @@ theorem homogeneousMetric_inner_mfderiv_smul (g : G) (x : G ⧸ K) :
     homogeneousBilinearForm_apply]
 
 variable (hsymm hpos hβ) in
-/-- **Uniqueness of `G`-invariant metrics.** A Riemannian metric on `G ⧸ K` for which `G` acts by
-isometries is the homogeneous metric of its value at the base point. -/
+/-- *Uniqueness of {lean}`G`-invariant metrics.* A Riemannian metric on $`G / K` for which {lean}`G`
+acts by isometries is the homogeneous metric of its value at the base point. -/
 theorem eq_homogeneousMetric
     (m : letI := quotientChartedSpaceOfIsClosed I hK
       haveI := isManifold_quotientOfIsClosed (I := I) hK
@@ -347,10 +357,10 @@ variable (hK : IsClosed (K : Set G))
 variable [RiemannianBundle (fun g : G ↦ TangentSpace I g)]
 
 variable (I K) in
-/-- **The horizontal lift at the identity.** The inverse of the restriction of `dπ_1` to the
-orthogonal complement `𝔪 = 𝔨^⊥` of its kernel `𝔨`, for the inner product at the identity, where
-`π` is the projection `G → G ⧸ K`: the lift `Subgroup.complementLiftOne` through the complement
-`𝔨^⊥`. -/
+/-- *The horizontal lift at the identity.* The inverse of the restriction of $`d\pi_1` to the
+orthogonal complement $`\mathfrak{m} = \mathfrak{k}^\perp` of its kernel $`\mathfrak{k}`, for the
+inner product at the identity, where $`\pi` is the projection $`G \to G / K`: the lift
+{name}`Subgroup.complementLiftOne` through the complement $`\mathfrak{k}^\perp`. -/
 def horizontalLiftOne :
     letI := quotientChartedSpaceOfIsClosed I hK
     TangentSpace 𝓘(ℝ, QuotientModelSpace I K) ((1 : G) : G ⧸ K) →L[ℝ] TangentSpace I (1 : G) :=
@@ -358,7 +368,7 @@ def horizontalLiftOne :
   complementLiftOne I K hK (mfderiv I 𝓘(ℝ, QuotientModelSpace I K)
     (QuotientGroup.mk : G → G ⧸ K) 1).ker.isCompl_orthogonal.symm
 
-/-- The horizontal lift at the identity is the lift through the complement `𝔨^⊥`. -/
+/-- The horizontal lift at the identity is the lift through the complement $`\mathfrak{k}^\perp`. -/
 theorem horizontalLiftOne_eq_complementLiftOne :
     letI := quotientChartedSpaceOfIsClosed I hK
     horizontalLiftOne I K hK = complementLiftOne I K hK (mfderiv I 𝓘(ℝ, QuotientModelSpace I K)
@@ -373,7 +383,7 @@ theorem horizontalLiftOne_mem :
       (QuotientGroup.mk : G → G ⧸ K) 1).kerᗮ :=
   complementLiftOne_mem
 
-/-- The horizontal lift at the identity is a right inverse of `dπ_1`. -/
+/-- The horizontal lift at the identity is a right inverse of $`d\pi_1`. -/
 @[simp]
 theorem mfderiv_quotientMk_horizontalLiftOne :
     letI := quotientChartedSpaceOfIsClosed I hK
@@ -391,9 +401,10 @@ theorem horizontalLiftOne_mfderiv_quotientMk {a : TangentSpace I (1 : G)} :
   complementLiftOne_mfderiv_quotientMk
 
 variable (I K) in
-/-- **The horizontal inner product at the base point.** The inner product on `T_o(G ⧸ K)` that
-makes the horizontal lift at the identity an isometry onto `𝔪 = 𝔨^⊥`: the form
-`Subgroup.complementForm` transported from the inner product at the identity through `𝔨^⊥`. -/
+/-- *The horizontal inner product at the base point.* The inner product on $`T_o(G / K)` that makes
+the horizontal lift at the identity an isometry onto $`\mathfrak{m} = \mathfrak{k}^\perp`: the form
+{name}`Subgroup.complementForm` transported from the inner product at the identity through
+$`\mathfrak{k}^\perp`. -/
 def horizontalInnerOne :
     letI := quotientChartedSpaceOfIsClosed I hK
     TangentSpace 𝓘(ℝ, QuotientModelSpace I K) ((1 : G) : G ⧸ K) →L[ℝ]
@@ -404,7 +415,7 @@ def horizontalInnerOne :
     (innerSL ℝ : TangentSpace I (1 : G) →L[ℝ] TangentSpace I (1 : G) →L[ℝ] ℝ)
 
 /-- The horizontal inner product is the form transported from the inner product at the identity
-through the complement `𝔨^⊥`. -/
+through the complement $`\mathfrak{k}^\perp`. -/
 theorem horizontalInnerOne_eq_complementForm :
     letI := quotientChartedSpaceOfIsClosed I hK
     horizontalInnerOne I K hK = complementForm I K hK (mfderiv I 𝓘(ℝ, QuotientModelSpace I K)
@@ -421,9 +432,10 @@ theorem horizontalInnerOne_apply :
       inner ℝ (horizontalLiftOne I K hK u) (horizontalLiftOne I K hK v) :=
   fun u v ↦ complementForm_apply u v
 
-/-- **`𝔨^⊥` is `Ad(K)`-stable.** If the inner product at the identity of `G` is invariant under
-`Ad(K)`, then `Ad(K)` preserves the orthogonal complement `𝔪 = 𝔨^⊥` of `𝔨 = ker dπ_1`, so that
-`𝔨^⊥` is a reductive complement. -/
+/-- *$`\mathfrak{k}^\perp` is $`\operatorname{Ad}(K)`-stable.* If the inner product at the identity
+of {lean}`G` is invariant under $`\operatorname{Ad}(K)`, then $`\operatorname{Ad}(K)` preserves the
+orthogonal complement $`\mathfrak{m} = \mathfrak{k}^\perp` of $`\mathfrak{k} = \ker d\pi_1`, so that
+$`\mathfrak{k}^\perp` is a reductive complement. -/
 theorem adjointContinuousLinearMap_mem_orthogonal_ker_mfderiv_quotientMk
     (hAd : ∀ k ∈ K, ∀ a c : TangentSpace I (1 : G),
       inner ℝ (E := TangentSpace I (1 : G)) (Lie.adjointContinuousLinearMap (I := I) k a)
@@ -447,9 +459,10 @@ theorem adjointContinuousLinearMap_mem_orthogonal_ker_mfderiv_quotientMk
   rw [← Lie.adjointContinuousLinearMap_adjointContinuousLinearMap_inv k w, hAd k hk]
   exact ha _ (hker k⁻¹ (K.inv_mem hk) w hw)
 
-/-- **Equivariance of the horizontal lift.** If the inner product at the identity of `G` is
-invariant under `Ad(K)`, then for `k ∈ K` the horizontal lift of the isotropy translate
-`d(k •)_o u` is `Ad_k` applied to the horizontal lift of `u`. -/
+/-- *Equivariance of the horizontal lift.* If the inner product at the identity of {lean}`G` is
+invariant under $`\operatorname{Ad}(K)`, then for $`k \in K` the horizontal lift of the isotropy
+translate $`d(k \cdot)_o u` is $`\operatorname{Ad}_k` applied to the horizontal lift of {lean}`u`.
+-/
 theorem horizontalLiftOne_mfderiv_smul
     (hAd : ∀ k ∈ K, ∀ a c : TangentSpace I (1 : G),
       inner ℝ (E := TangentSpace I (1 : G)) (Lie.adjointContinuousLinearMap (I := I) k a)
@@ -463,9 +476,9 @@ theorem horizontalLiftOne_mfderiv_smul
   complementLiftOne_mfderiv_smul hk
     (adjointContinuousLinearMap_mem_orthogonal_ker_mfderiv_quotientMk hK hAd k hk)
 
-/-- **Isotropy invariance of the horizontal inner product.** If the inner product at the identity
-of `G` is invariant under `Ad(K)`, then the horizontal inner product at the base point of `G ⧸ K`
-is invariant under the isotropy action of `K`. -/
+/-- *Isotropy invariance of the horizontal inner product.* If the inner product at the identity of
+{lean}`G` is invariant under $`\operatorname{Ad}(K)`, then the horizontal inner product at the base
+point of $`G / K` is invariant under the isotropy action of {lean}`K`. -/
 theorem horizontalInnerOne_mfderiv_smul
     (hAd : ∀ k ∈ K, ∀ a c : TangentSpace I (1 : G),
       inner ℝ (E := TangentSpace I (1 : G)) (Lie.adjointContinuousLinearMap (I := I) k a)
@@ -494,10 +507,10 @@ theorem horizontalInnerOne_pos :
       u ≠ 0 → 0 < horizontalInnerOne I K hK u u :=
   complementForm_pos fun _ _ ha ↦ real_inner_self_pos.2 ha
 
-/-- **`G → G ⧸ K` is a Riemannian submersion.** Let `G` carry a left-invariant Riemannian metric
-whose inner product at the identity is invariant under `Ad(K)`. Then the projection onto `G ⧸ K`
-is a Riemannian submersion for the `G`-invariant metric `homogeneousMetric` of the horizontal inner
-product at the base point. -/
+/-- *$`G \to G / K` is a Riemannian submersion.* Let {lean}`G` carry a left-invariant Riemannian
+metric whose inner product at the identity is invariant under $`\operatorname{Ad}(K)`. Then the
+projection onto $`G / K` is a Riemannian submersion for the {lean}`G`-invariant metric
+{name}`homogeneousMetric` of the horizontal inner product at the base point. -/
 theorem isRiemannianSubmersion_quotientMk_homogeneousMetric
     (hL : ∀ (x : G) (a c : TangentSpace I (1 : G)),
       inner ℝ (mulInvariantVectorField a x) (mulInvariantVectorField c x) =
@@ -536,10 +549,11 @@ theorem isRiemannianSubmersion_quotientMk_homogeneousMetric
     homogeneousMetric_inner_of_mk_eq rfl, key, horizontalInnerOne_apply,
     horizontalLiftOne_mfderiv_quotientMk hK ha]
 
-/-- **The normal homogeneous metric on `G ⧸ K`.** For a Riemannian metric on `G` whose inner
-product at the identity is `Ad(G)`-invariant, the `G`-invariant metric on `G ⧸ K` whose inner
-product at the base point makes the horizontal lift an isometry onto `𝔪 = 𝔨^⊥`. Only the inner
-product at the identity of `G` is used. -/
+/-- *The normal homogeneous metric on $`G / K`.* For a Riemannian metric on {lean}`G` whose inner
+product at the identity is $`\operatorname{Ad}(G)`-invariant, the {lean}`G`-invariant metric on
+$`G / K` whose inner product at the base point makes the horizontal lift an isometry onto
+$`\mathfrak{m} = \mathfrak{k}^\perp`. Only the inner product at the identity of {lean}`G` is used.
+-/
 def normalHomogeneousMetric
     (hAd : ∀ (g : G) (a c : TangentSpace I (1 : G)),
       inner ℝ (E := TangentSpace I (1 : G)) (Lie.adjointContinuousLinearMap (I := I) g a)
@@ -562,8 +576,8 @@ theorem normalHomogeneousMetric_eq
         (horizontalInnerOne_mfderiv_smul (I := I) hK fun k _ ↦ hAd k) :=
   (rfl)
 
-/-- **For a bi-invariant metric on `G`, the projection `G → G ⧸ K` is a Riemannian submersion
-onto the normal homogeneous metric.** -/
+/-- *For a bi-invariant metric on {lean}`G`, the projection $`G \to G / K` is a Riemannian
+submersion onto the normal homogeneous metric.* -/
 theorem isRiemannianSubmersion_quotientMk_normalHomogeneousMetric
     (hL : ∀ (x : G) (a c : TangentSpace I (1 : G)),
       inner ℝ (mulInvariantVectorField a x) (mulInvariantVectorField c x) =
@@ -585,9 +599,9 @@ section Completeness
 
 variable (hK : IsClosed (K : Set G))
 
-/-- **`G`-invariant metrics on `G ⧸ K` are complete.** For a continuous Riemannian metric on the
-homogeneous space of a closed subgroup for which `G` acts by isometries, the Riemannian distance is
-complete. -/
+/-- *{lean}`G`-invariant metrics on $`G / K` are complete.* For a continuous Riemannian metric on
+the homogeneous space of a closed subgroup for which {lean}`G` acts by isometries, the Riemannian
+distance is complete. -/
 theorem completeSpace_ofRiemannianMetric_of_inner_mfderiv_smul :
     letI := quotientChartedSpaceOfIsClosed I hK
     haveI := isManifold_quotientOfIsClosed (I := I) hK
@@ -616,7 +630,7 @@ theorem completeSpace_ofRiemannianMetric_of_inner_mfderiv_smul :
   exact completeSpace_ofRiemannianMetric_of_isPretransitive_isom (I := 𝓘(ℝ, QuotientModelSpace I K))
     (G ⧸ K)
 
-/-- **Homogeneous metrics are complete.** The `G`-invariant metric on `G ⧸ K` determined by an
+/-- *Homogeneous metrics are complete.* The {lean}`G`-invariant metric on $`G / K` determined by an
 isotropy-invariant inner product at the base point is complete for its Riemannian distance. -/
 theorem completeSpace_homogeneousMetric
     {β : letI := quotientChartedSpaceOfIsClosed I hK

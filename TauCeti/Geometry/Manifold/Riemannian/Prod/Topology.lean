@@ -11,25 +11,31 @@ public import TauCeti.Analysis.Normed.Operator.Bilinear
 import TauCeti.Analysis.Calculus.Bilinear
 import TauCeti.Geometry.Manifold.ExtChartAt
 import TauCeti.Geometry.Manifold.VectorBundle.Tangent.Prod.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Products of continuous families of metrics
 
-In the product chart at `(x, y)`, the product metric `g × h` on `M × N` is the orthogonal sum of
-the coordinate metric of `g` in the chart at `x`, read on the first coordinate, and that of `h` in
-the chart at `y`, read on the second. Each of its coordinate derivatives is therefore the sum of
-the corresponding derivatives of the two factors, taken in the directions of their own coordinates
-(`iteratedFDeriv_chartMetric_prodTangentSpace_apply`).
+In the product chart at $`(x, y)`, the product metric $`g \times h` on $`M \times N` is the
+orthogonal sum of the coordinate metric of $`g` in the chart at $`x`, read on the first coordinate,
+and that of $`h` in the chart at $`y`, read on the second. Each of its coordinate derivatives is
+therefore the sum of the corresponding derivatives of the two factors, taken in the directions of
+their own coordinates
+({forward (full := Bundle.ContMDiffRiemannianMetric.iteratedFDeriv_chartMetric_prodTangentSpace_apply)}`iteratedFDeriv_chartMetric_prodTangentSpace_apply`).
 
-Consequently the product of metrics respects the chart Cᵏ topologies: a family of product metrics
-is continuous exactly when both factor families are (`continuous_prodTangentSpace_iff`), for every
-derivative order, including the chart C² and C∞ topologies. The parameter space is arbitrary, and
-neither manifold needs to be compact; the converse direction only needs both manifolds to be
-nonempty, so that a coordinate derivative of one factor can be read off along a slice through a
-point of the other.
+Consequently the product of metrics respects the chart Cᵏ topologies: a family of product metrics is
+continuous exactly when both factor families are
+({forward (full := Bundle.ContMDiffRiemannianMetric.continuous_prodTangentSpace_iff)}`continuous_prodTangentSpace_iff`),
+for every derivative order, including the chart C² and C∞ topologies. The parameter space is
+arbitrary, and neither manifold needs to be compact; the converse direction only needs both
+manifolds to be nonempty, so that a coordinate derivative of one factor can be read off along a
+slice through a point of the other.
 
 The topology and its family criterion are those of
-`Bundle.ContMDiffRiemannianMetric.chartCkTopology` and `continuous_chartCk_iff`.
+{name}`Bundle.ContMDiffRiemannianMetric.chartCkTopology` and
+{name (full := Bundle.ContMDiffRiemannianMetric.continuous_chartCk_iff)}`continuous_chartCk_iff`.
 -/
 
 public section
@@ -72,8 +78,8 @@ private local instance : NormedAddCommGroup (E × F →L[ℝ] E × F →L[ℝ] �
 private local instance : NormedSpace ℝ (E × F →L[ℝ] E × F →L[ℝ] ℝ) :=
   ContinuousLinearMap.toNormedSpace
 
-/-- In the product chart at `(x, y)`, the product metric pairs two vectors of `E × F` as the sum
-of the pairings of their components by the coordinate metrics of the factors. -/
+/-- In the product chart at $`(x, y)`, the product metric pairs two vectors of $`E \times F` as the
+sum of the pairings of their components by the coordinate metrics of the factors. -/
 theorem chartMetric_prodTangentSpace_apply
     (g : ContMDiffRiemannianMetric I ∞ E (fun x : M ↦ TangentSpace I x))
     (h : ContMDiffRiemannianMetric J ∞ F (fun y : N ↦ TangentSpace J y))
@@ -156,7 +162,7 @@ private theorem iteratedFDeriv_chartMetric_prodTangentSpace
   -- similarly for the second coordinate.
   rfl
 
-/-- In the product chart at `(x, y)`, every coordinate derivative of the product metric is the sum
+/-- In the product chart at $`(x, y)`, every coordinate derivative of the product metric is the sum
 of the coordinate derivatives of the factors, taken in the directions of their own coordinates. -/
 theorem iteratedFDeriv_chartMetric_prodTangentSpace_apply
     (g : ContMDiffRiemannianMetric I ∞ E (fun x : M ↦ TangentSpace I x))
@@ -172,8 +178,8 @@ theorem iteratedFDeriv_chartMetric_prodTangentSpace_apply
     ContinuousMultilinearMap.compContinuousLinearMap_apply, pullbackBilinL_apply,
     ContinuousLinearMap.coe_fst', ContinuousLinearMap.coe_snd']
 
-/-- Along the slice through a point of the chart target of `y`, the coordinate derivatives of a
-metric `g` on the first factor are recovered from those of `g × h`. -/
+/-- Along the slice through a point of the chart target of {lean}`y`, the coordinate derivatives of
+a metric {lean}`g` on the first factor are recovered from those of $`g \times h`. -/
 private theorem iteratedFDeriv_chartMetric_eq_of_prodTangentSpace
     (g : ContMDiffRiemannianMetric I ∞ E (fun x : M ↦ TangentSpace I x))
     (h : ContMDiffRiemannianMetric J ∞ F (fun y : N ↦ TangentSpace J y))
@@ -188,8 +194,8 @@ private theorem iteratedFDeriv_chartMetric_eq_of_prodTangentSpace
     iteratedFDeriv_chartMetric_prodTangentSpace_apply g h x y m hz, ContinuousLinearMap.inl_apply,
     map_zero, add_zero]
 
-/-- Along the slice through a point of the chart target of `x`, the coordinate derivatives of a
-metric `h` on the second factor are recovered from those of `g × h`. -/
+/-- Along the slice through a point of the chart target of {lean}`x`, the coordinate derivatives of
+a metric {lean}`h` on the second factor are recovered from those of $`g \times h`. -/
 private theorem iteratedFDeriv_chartMetric_eq_of_prodTangentSpace'
     (g : ContMDiffRiemannianMetric I ∞ E (fun x : M ↦ TangentSpace I x))
     (h : ContMDiffRiemannianMetric J ∞ F (fun y : N ↦ TangentSpace J y))

@@ -15,53 +15,57 @@ import TauCeti.Analysis.Normed.Module.Dual.Reflexive.WeakCompact
 import TauCeti.Geometry.Manifold.Riemannian.Poisson
 import TauCeti.MeasureTheory.Function.L2Space
 import TauCeti.MeasureTheory.Integral.Exp.AddMul
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Minimizing the Liouville energy on a closed surface
 
-The Liouville energy extends to the Hilbert completion `SobolevH1 I M` as
-`J(w) = D(w,w)/2 + ⟪K,w⟫L² + (∫ exp(2w) dV)/2`.
-On a closed surface Trudinger's inequality makes the exponential term finite and locally
-bounded. Its convexity then gives norm continuity. Consequently the energy is continuous,
-convex and weakly lower semicontinuous. The smooth coercivity estimate extends by density;
-when `∫ K dV < 0`, bounded energy implies bounded `H¹` norm. Weak compactness of Hilbert
-balls therefore gives a minimizer on the completed space.
+The Liouville energy extends to the Hilbert completion {name}`TauCeti.Manifold.SobolevH1` of $`I`
+and $`M` as $`J(w) = D(w,w)/2 + \langle K, w\rangle_{L^2} + \left(\int \exp(2w) \, dV\right)/2`. On
+a closed surface Trudinger's inequality makes the exponential term finite and locally bounded. Its
+convexity then gives norm continuity. Consequently the energy is continuous, convex and weakly lower
+semicontinuous. The smooth coercivity estimate extends by density; when $`\int K \, dV < 0`, bounded
+energy implies bounded $`H^1` norm. Weak compactness of Hilbert balls therefore gives a minimizer on
+the completed space.
 
-Trudinger's inequality also makes `J` differentiable along lines: `t ↦ J(w + t v)` has derivative
-`D(w, v) + ⟪K, v⟫_{L²} + ∫ e^(2w) v dV` at `t = 0`. A minimizer `w` is therefore a weak solution
-of the curvature equation `Δ⁺w + K + e^(2w) = 0`,
+Trudinger's inequality also makes $`J` differentiable along lines: $`t \mapsto J(w + t v)` has
+derivative $`D(w, v) + \langle K, v\rangle_{L^2} + \int e^{2w} v \, dV` at $`t = 0`. A minimizer
+$`w` is therefore a weak solution of the curvature equation $`\Delta^+w + K + e^{2w} = 0`,
 
-`D(w, v) = -∫ (K + e^(2w)) v dV` for every `v ∈ H¹(M)`,
+$`D(w, v) = -\int (K + e^{2w}) v \, dV` for every $`v \in H^1(M)`,
 
 in the form of the weak Poisson equation of
-`TauCeti.Manifold.SobolevH1.existsUnique_dirichletForm_eq` with right-hand side `-(K + e^(2w))`.
-Testing a weak solution against the constant `1` gives the area normalization
-`∫ e^(2w) dV = -∫ K dV`.
+{name}`TauCeti.Manifold.SobolevH1.existsUnique_dirichletForm_eq` with right-hand side
+$`-(K + e^{2w})`. Testing a weak solution against the constant $`1` gives the area normalization
+$`\int e^{2w} \, dV = -\int K \, dV`.
 
-These are variational statements without a regularity assertion: a smooth solution of the
-curvature equation requires elliptic regularity in addition. The direct-method argument follows
-the existing formalization of `TauCeti.Vortex.exists_forall_sobolevReducedFunctional_le`.
+These are variational statements without a regularity assertion: a smooth solution of the curvature
+equation requires elliptic regularity in addition. The direct-method argument follows the existing
+formalization of
+{name (scope := "TauCeti.Analysis.PDE.Vortex.Minimizer")}`TauCeti.Vortex.exists_forall_sobolevReducedFunctional_le`.
 
 ## Main results
 
-* `TauCeti.Manifold.SobolevH1.exists_forall_liouvilleEnergy_le`: the Liouville energy attains its
-  minimum on `H¹(M)` when `∫ K dV < 0`.
-* `TauCeti.Manifold.SobolevH1.hasDerivAt_liouvilleEnergy_add_smul`: the first variation of the
-  Liouville energy on `H¹(M)`.
-* `TauCeti.Manifold.SobolevH1.dirichletForm_eq_integral_of_forall_liouvilleEnergy_le`: the weak
-  Euler–Lagrange equation of a minimizer.
-* `TauCeti.Manifold.SobolevH1.integral_exp_two_mul_eq_neg_integral_of_forall_dirichletForm_eq`:
+* {forward}`TauCeti.Manifold.SobolevH1.exists_forall_liouvilleEnergy_le`: the Liouville energy
+  attains its minimum on $`H^1(M)` when $`\int K \, dV < 0`.
+* {forward}`TauCeti.Manifold.SobolevH1.hasDerivAt_liouvilleEnergy_add_smul`: the first variation of
+  the Liouville energy on $`H^1(M)`.
+* {forward}`TauCeti.Manifold.SobolevH1.dirichletForm_eq_integral_of_forall_liouvilleEnergy_le`: the
+  weak Euler–Lagrange equation of a minimizer.
+* {forward}`TauCeti.Manifold.SobolevH1.integral_exp_two_mul_eq_neg_integral_of_forall_dirichletForm_eq`:
   the area normalization of a weak solution.
-* `TauCeti.Manifold.SobolevH1.exists_forall_dirichletForm_eq_integral_neg_add_exp_mul`:
-  existence of a weak solution of the curvature equation when `∫ K dV < 0`.
+* {forward}`TauCeti.Manifold.SobolevH1.exists_forall_dirichletForm_eq_integral_neg_add_exp_mul`:
+  existence of a weak solution of the curvature equation when $`\int K \, dV < 0`.
 
 ## References
 
 * M. S. Berger, *Riemannian structures of prescribed Gaussian curvature for compact
   2-manifolds*, J. Differential Geom. 5 (1971), 325–332.
-* J. L. Kazdan and F. W. Warner, *Curvature functions for compact 2-manifolds*, Ann. of Math. 99
+* J. L. Kazdan and F. W. Warner, _Curvature functions for compact 2-manifolds_, Ann. of Math. 99
   (1974), 14–47, §3.
-* H. Brezis, *Functional Analysis, Sobolev Spaces and Partial Differential Equations*,
+* H. Brezis, _Functional Analysis, Sobolev Spaces and Partial Differential Equations_,
   Springer (2011), Corollary 3.9 and Chapter 8.
 -/
 
@@ -157,9 +161,10 @@ theorem lowerSemicontinuous_liouvilleEnergy (hE : Module.finrank ℝ E = 2)
   (convexOn_liouvilleEnergy hE K).quasiconvexOn.lowerSemicontinuous_comp_toWeakSpace_symm
     (continuous_liouvilleEnergy hE K).lowerSemicontinuous
 
-/-- **The first variation of the Sobolev Liouville energy.** On a closed surface, for
-`K ∈ L²(M)` and `w, v ∈ H¹(M)`, the function `t ↦ J(w + t v)` has derivative
-`D(w, v) + ⟪K, v⟫_{L²} + ∫ e^(2w) v dV` at `t = 0`, where `D` is the Dirichlet form. -/
+/-- *The first variation of the Sobolev Liouville energy.* On a closed surface, for $`K \in L^2(M)`
+and $`w, v \in H^1(M)`, the function $`t \mapsto J(w + t v)` has derivative
+$`D(w, v) + \langle K, v\rangle_{L^2} + \int e^{2w} v \, dV` at $`t = 0`, where $`D` is the
+Dirichlet form. -/
 theorem hasDerivAt_liouvilleEnergy_add_smul (hE : Module.finrank ℝ E = 2)
     (K : Lp ℝ 2 (riemannianVolume I M)) (w v : SobolevH1 I M) :
     HasDerivAt (fun t : ℝ ↦ (w + t • v).liouvilleEnergy K)
@@ -199,10 +204,10 @@ theorem hasDerivAt_liouvilleEnergy_add_smul (hE : Module.finrank ℝ E = 2)
     rw [hint]
     ring
 
-/-- **The weak Euler–Lagrange equation of the Liouville energy.** On a closed surface, let
-`K ∈ L²(M)` and let `w ∈ H¹(M)` minimize the Liouville energy. Then `w` is a weak solution of the
-curvature equation `Δ⁺w + K + e^(2w) = 0`: for every `v ∈ H¹(M)`,
-`D(w, v) = -∫ (K + e^(2w)) v dV`, where `D` is the Dirichlet form. -/
+/-- *The weak Euler–Lagrange equation of the Liouville energy.* On a closed surface, let
+$`K \in L^2(M)` and let $`w \in H^1(M)` minimize the Liouville energy. Then {lean}`w` is a weak
+solution of the curvature equation $`\Delta^+w + K + e^{2w} = 0`: for every $`v \in H^1(M)`,
+$`D(w, v) = -\int (K + e^{2w}) v \, dV`, where $`D` is the Dirichlet form. -/
 theorem dirichletForm_eq_integral_of_forall_liouvilleEnergy_le (hE : Module.finrank ℝ E = 2)
     (K : Lp ℝ 2 (riemannianVolume I M)) {w : SobolevH1 I M}
     (hw : ∀ v : SobolevH1 I M, w.liouvilleEnergy K ≤ v.liouvilleEnergy K) (v : SobolevH1 I M) :
@@ -220,9 +225,10 @@ theorem dirichletForm_eq_integral_of_forall_liouvilleEnergy_le (hE : Module.finr
     ((Lp.memLp K).integrable_mul (Lp.memLp (toLp v))) hexp, ← hK]
   linarith
 
-/-- **Area normalization.** On a closed surface, if `w ∈ H¹(M)` is a weak solution of the
-curvature equation `Δ⁺w + K + e^(2w) = 0` for `K ∈ L²(M)`, then `∫ e^(2w) dV = -∫ K dV`. When `K`
-is the Gaussian curvature, this says that the conformal metric `e^(2w) g` has area `-∫ K dV`. -/
+/-- *Area normalization.* On a closed surface, if $`w \in H^1(M)` is a weak solution of the
+curvature equation $`\Delta^+w + K + e^{2w} = 0` for $`K \in L^2(M)`, then
+$`\int e^{2w} \, dV = -\int K \, dV`. When {lean}`K` is the Gaussian curvature, this says that the
+conformal metric $`e^{2w} g` has area $`-\int K \, dV`. -/
 theorem integral_exp_two_mul_eq_neg_integral_of_forall_dirichletForm_eq
     (hE : Module.finrank ℝ E = 2) (K : Lp ℝ 2 (riemannianVolume I M)) {w : SobolevH1 I M}
     (hw : ∀ v : SobolevH1 I M, dirichletForm w v =
@@ -238,8 +244,8 @@ theorem integral_exp_two_mul_eq_neg_integral_of_forall_dirichletForm_eq
 
 variable [PreconnectedSpace M]
 
-/-- **Coercivity on the completion.** Negative total curvature controls both the Dirichlet
-energy and the mean of every `H¹` function by its Liouville energy. -/
+/-- *Coercivity on the completion.* Negative total curvature controls both the Dirichlet
+energy and the mean of every $`H^1` function by its Liouville energy. -/
 theorem exists_le_liouvilleEnergy_add (hE : Module.finrank ℝ E = 2)
     (K : Lp ℝ 2 (riemannianVolume I M)) (hK : ∫ x, K x ∂riemannianVolume I M < 0) :
     ∃ C : ℝ, ∀ w : SobolevH1 I M,
@@ -265,7 +271,7 @@ theorem exists_le_liouvilleEnergy_add (hE : Module.finrank ℝ E = 2)
   simpa only [real_inner_self_eq_norm_sq] using hC u (u.contMDiff.of_le (by simp))
 
 /-- Sublevel sets of the Liouville energy on a closed surface of negative total curvature
-are bounded in the `H¹` norm. -/
+are bounded in the $`H^1` norm. -/
 theorem exists_norm_le_of_liouvilleEnergy_le (hE : Module.finrank ℝ E = 2)
     (K : Lp ℝ 2 (riemannianVolume I M)) (hK : ∫ x, K x ∂riemannianVolume I M < 0)
     (c : ℝ) :
@@ -303,9 +309,9 @@ theorem exists_norm_le_of_liouvilleEnergy_le (hE : Module.finrank ℝ E = 2)
       exact add_le_add (mul_le_mul_of_nonneg_left hD (by positivity))
         (mul_le_mul_of_nonneg_left hintsq (inv_nonneg.mpr measureReal_nonneg))
 
-/-- **Existence of a Sobolev minimizer.** On a closed connected Riemannian surface, the
-Liouville energy for square-integrable `K` with negative integral attains its minimum on `H¹`.
-No smoothness or solution of the curvature equation is assumed. -/
+/-- *Existence of a Sobolev minimizer.* On a closed connected Riemannian surface, the Liouville
+energy for square-integrable {lean}`K` with negative integral attains its minimum on $`H^1`. No
+smoothness or solution of the curvature equation is assumed. -/
 theorem exists_forall_liouvilleEnergy_le (hE : Module.finrank ℝ E = 2)
     (K : Lp ℝ 2 (riemannianVolume I M)) (hK : ∫ x, K x ∂riemannianVolume I M < 0) :
     ∃ w : SobolevH1 I M, ∀ v : SobolevH1 I M, w.liouvilleEnergy K ≤ v.liouvilleEnergy K := by
@@ -327,9 +333,10 @@ theorem exists_forall_liouvilleEnergy_le (hE : Module.finrank ℝ E = 2)
     simp only [LinearEquiv.symm_apply_apply] at h0
     exact h0.trans (le_of_lt (not_le.mp fun h ↦ hv (hR v h)))
 
-/-- **Existence of a weak solution of the curvature equation.** On a closed connected Riemannian
-surface, for `K ∈ L²(M)` with negative integral, there is `w ∈ H¹(M)` solving
-`Δ⁺w + K + e^(2w) = 0` weakly: `D(w, v) = -∫ (K + e^(2w)) v dV` for every `v ∈ H¹(M)`. -/
+/-- *Existence of a weak solution of the curvature equation.* On a closed connected Riemannian
+surface, for $`K \in L^2(M)` with negative integral, there is $`w \in H^1(M)` solving
+$`\Delta^+w + K + e^{2w} = 0` weakly: $`D(w, v) = -\int (K + e^{2w}) v \, dV` for every
+$`v \in H^1(M)`. -/
 theorem exists_forall_dirichletForm_eq_integral_neg_add_exp_mul (hE : Module.finrank ℝ E = 2)
     (K : Lp ℝ 2 (riemannianVolume I M)) (hK : ∫ x, K x ∂riemannianVolume I M < 0) :
     ∃ w : SobolevH1 I M, ∀ v : SobolevH1 I M, dirichletForm w v =

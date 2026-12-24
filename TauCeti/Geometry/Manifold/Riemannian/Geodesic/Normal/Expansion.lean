@@ -15,33 +15,38 @@ import TauCeti.Analysis.Calculus.SecondDerivative
 import TauCeti.Analysis.Calculus.SecondOrderExpansion
 import TauCeti.Analysis.Calculus.Taylor.Integral
 import TauCeti.LinearAlgebra.Multilinear.Polarization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Uniform quadratic and cubic expansions of the exponential metric
 
-The exponential pullback metric at `p` has Taylor expansion
-`⟪w, z⟫ - ⅓ ⟪R(w, v)v, z⟫ - ⅙ ⟪(∇_v R)(w, v)v, z⟫` at the origin, with quadratic remainder bounded
-by `C * ‖v‖³ * ‖w‖ * ‖z‖` and cubic remainder bounded by `C * ‖v‖⁴ * ‖w‖ * ‖z‖` on a sufficiently
-small tangent ball, using one constant for all input vectors and requiring no completeness
-assumption. On any normal domain `U`, both expansions transfer to the normal-coordinate metric
-coefficients `⟪X_w(exp_p v), X_z(exp_p v)⟫` and to orthonormal frames, and for orthonormal `T, Y`
-they yield the angular squared-length expansions
-`‖d exp_p(t T)(t Y)‖² = t² - ⅓ K(T, Y) t⁴ + O(|t|⁵)` and
-`t² - ⅓ K(T, Y) t⁴ - ⅙ ⟪(∇_T R)(Y, T)T, Y⟫ t⁵ + O(|t|⁶)`. When `(∇R)_p = 0` (for example on a
-locally symmetric space), the cubic term vanishes and the quadratic expansion is already accurate
-to `O(‖v‖⁴)`.
+The exponential pullback metric at $`p` has Taylor expansion
+$`\langle w, z\rangle - \tfrac{1}{3} \langle R(w, v)v, z\rangle - \tfrac{1}{6} \langle (\nabla_v R)(w, v)v, z\rangle`
+at the origin, with quadratic remainder bounded by $`C \cdot \|v\|^3 \cdot \|w\| \cdot \|z\|` and
+cubic remainder bounded by $`C \cdot \|v\|^4 \cdot \|w\| \cdot \|z\|` on a sufficiently small
+tangent ball, using one constant for all input vectors and requiring no completeness assumption. On
+any normal domain $`U`, both expansions transfer to the normal-coordinate metric coefficients
+$`\langle X_w(\exp_p(v)), X_z(\exp_p(v))\rangle` and to orthonormal frames, and for orthonormal
+$`T, Y` they yield the angular squared-length expansions
+$`\|d \exp_p(t T)(t Y)\|^2 = t^2 - \tfrac{1}{3} K(T, Y) t^4 + O(|t|^5)` and
+$`t^2 - \tfrac{1}{3} K(T, Y) t^4 - \tfrac{1}{6} \langle (\nabla_T R)(Y, T)T, Y\rangle t^5 + O(|t|^6)`.
+When $`(\nabla R)_p = 0` (for example on a locally symmetric space), the cubic term vanishes and the
+quadratic expansion is already accurate to $`O(\|v\|^4)`.
 
 The curvature and curvature-derivative coefficients come from the Jacobi-field jet calculations in
-`Geodesic.Normal.Jet`. Applying the completeness-free multivariate Taylor estimates to the
-bilinear-form-valued pullback `riemannianExpPullbackMetric` gives uniformity in the two metric
-inputs; polarizing its second and third derivatives gives `D²(exp_p^* g)_0` and `D³(exp_p^* g)_0`
-on arbitrary directions.
+{module}`TauCeti.Geometry.Manifold.Riemannian.Geodesic.Normal.Jet`. Applying the completeness-free
+multivariate Taylor estimates to the bilinear-form-valued pullback
+{forward (full := TauCeti.Manifold.riemannianExpPullbackMetric)}`riemannianExpPullbackMetric` gives
+uniformity in the two metric inputs; polarizing its second and third derivatives gives
+$`D^2(\exp_p^* g)_0` and $`D^3(\exp_p^* g)_0` on arbitrary directions.
 
 ## References
 
-* J. M. Lee, *Introduction to Riemannian Manifolds*, second edition, Springer, 2018, Chapters 5,
+* J. M. Lee, _Introduction to Riemannian Manifolds_, second edition, Springer, 2018, Chapters 5,
   7, and 10 (normal coordinates, curvature symmetries, and Jacobi fields).
-* L. Brewin, *Riemann normal coordinate expansions using Cadabra*, Classical and Quantum Gravity
+* L. Brewin, _Riemann normal coordinate expansions using Cadabra_, Classical and Quantum Gravity
   26 (2009), 175017, §5 and eq. (11.1) (cubic normal-coordinate metric expansion).
 -/
 
@@ -76,7 +81,8 @@ local instance instNormedSpaceTangentSpaceDual (p : M) :
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [T2Space M] [IsManifold I ∞ M]
   [IsContMDiffRiemannianBundle I ∞ E (fun x : M ↦ TangentSpace I x)] in
 /-- The operator norm on continuous bilinear forms on a tangent space, cached so third Fréchet
-derivatives of `riemannianExpPullbackMetric` elaborate within default instance-search limits. -/
+derivatives of {forward}`riemannianExpPullbackMetric` elaborate within default instance-search
+limits. -/
 local instance instNormedAddCommGroupTangentSpaceBilin (p : M) :
     NormedAddCommGroup (TangentSpace I p →L[ℝ] TangentSpace I p →L[ℝ] ℝ) :=
   inferInstance
@@ -90,8 +96,10 @@ local instance instNormedSpaceTangentSpaceBilin (p : M) :
   inferInstance
 
 variable (I M) in
-/-- The exponential pullback metric at `p`, as a map from `T_pM` to the fixed space of continuous
-bilinear forms on `T_pM`: `v` is sent to `(w, z) ↦ ⟪d exp_p(v) w, d exp_p(v) z⟫`. -/
+/-- The exponential pullback metric at {lean}`p`, as a map from $`T_pM` to the fixed space of
+continuous bilinear forms on $`T_pM`: {lean}`v` is sent to
+$`(w, z) \mapsto \langle d \exp_p(v) w, d \exp_p(v) z\rangle`.
+-/
 def riemannianExpPullbackMetric (p : M) (v : TangentSpace I p) :
     TangentSpace I p →L[ℝ] TangentSpace I p →L[ℝ] ℝ :=
   let L := mfderiv 𝓘(ℝ, TangentSpace I p) I (riemannianExp I M p) v
@@ -105,7 +113,7 @@ theorem riemannianExpPullbackMetric_apply (p : M) (v w z : TangentSpace I p) :
       inner ℝ (mfderiv 𝓘(ℝ, TangentSpace I p) I (riemannianExp I M p) v w)
         (mfderiv 𝓘(ℝ, TangentSpace I p) I (riemannianExp I M p) v z) := (rfl)
 
-/-- At the origin, the exponential pullback metric is the metric of `T_pM`. -/
+/-- At the origin, the exponential pullback metric is the metric of $`T_pM`. -/
 @[simp]
 theorem riemannianExpPullbackMetric_zero (p : M) :
     riemannianExpPullbackMetric I M p 0 = innerSL ℝ := by
@@ -157,7 +165,7 @@ theorem fderiv_riemannianExpPullbackMetric_zero (p : M) :
   simpa only [zero_apply, Function.comp_def] using congrArg (fun L ↦ L v) hzF.fderiv
 
 /-- The second derivative of the exponential pullback metric at the origin, on a repeated
-direction `v`, is `-(2/3) ⟪R(w,v)v,z⟫`. -/
+direction {lean}`v`, is $`-\tfrac{2}{3} \langle R(w,v)v,z\rangle`. -/
 theorem fderiv_fderiv_riemannianExpPullbackMetric_apply_self (p : M) (v w z : TangentSpace I p) :
     fderiv ℝ (fderiv ℝ (riemannianExpPullbackMetric I M p)) 0 v v w z =
       -(2 / 3 : ℝ) * inner ℝ ((leviCivitaConnection I M).curvatureTensor p w v v) z := by
@@ -176,8 +184,9 @@ theorem fderiv_fderiv_riemannianExpPullbackMetric_apply_self (p : M) (v w z : Ta
   simpa only [f, riemannianExpPullbackMetric_apply] using
     deriv_deriv_inner_mfderiv_riemannianExp_zero (I := I) p v w z
 
-/-- **Polarized second derivative of the exponential pullback metric at the origin.** Evaluating
-`D²(exp_p^* g)_0` on two directions `u₁, u₂` gives `-⅓ (⟪R(w, u₁)u₂, z⟫ + ⟪R(w, u₂)u₁, z⟫)`. -/
+/-- *Polarized second derivative of the exponential pullback metric at the origin.* Evaluating
+$`D^2(\exp_p^* g)_0` on two directions $`u_1, u_2` gives
+$`-\tfrac{1}{3} (\langle R(w, u_1)u_2, z\rangle + \langle R(w, u_2)u_1, z\rangle)`. -/
 theorem fderiv_fderiv_riemannianExpPullbackMetric_zero_apply
     (p : M) (u₁ u₂ w z : TangentSpace I p) :
     fderiv ℝ (fderiv ℝ (riemannianExpPullbackMetric I M p)) 0 u₁ u₂ w z =
@@ -193,8 +202,8 @@ theorem fderiv_fderiv_riemannianExpPullbackMetric_zero_apply
     fderiv_fderiv_riemannianExpPullbackMetric_apply_self, hsymm] at hself
   linarith
 
-/-- An operator-norm `O(‖v‖ ^ k)` approximation `P` to `riemannianExpPullbackMetric` at `0` yields a
-uniform pointwise bound on a tangent ball inside `expDomain`. -/
+/-- An operator-norm $`O(\|v\|^k)` approximation {lean}`P` to {name}`riemannianExpPullbackMetric` at
+$`0` yields a uniform pointwise bound on a tangent ball inside {name}`expDomain`. -/
 private theorem exists_ball_abs_inner_mfderiv_riemannianExp_sub_le_of_isBigO (p : M)
     (P : TangentSpace I p → TangentSpace I p →L[ℝ] TangentSpace I p →L[ℝ] ℝ) (k : ℕ)
     (hP : (fun v ↦ riemannianExpPullbackMetric I M p v - P v) =O[𝓝 0] fun v ↦ ‖v‖ ^ k) :
@@ -214,8 +223,8 @@ private theorem exists_ball_abs_inner_mfderiv_riemannianExp_sub_le_of_isBigO (p 
       (mul_le_mul_of_nonneg_right (hball v hv).1 (norm_nonneg w)) (norm_nonneg z))
 
 omit [I.Boundaryless] in
-/-- Transfers a uniform ball bound on `⟪d exp_p(v) w, d exp_p(v) z⟫` to normal coordinate vector
-fields on a smaller ball inside `U`. -/
+/-- Transfers a uniform ball bound on $`\langle d \exp_p(v) w, d \exp_p(v) z\rangle` to normal
+coordinate vector fields on a smaller ball inside {lean}`U`. -/
 private theorem exists_abs_inner_normalCoordinateField_of_expDomain_bound
     {p : M} {U : Set (TangentSpace I p)} (h : IsNormalDomain I M p U) (k : ℕ)
     (Q : TangentSpace I p → TangentSpace I p → TangentSpace I p → ℝ)
@@ -240,9 +249,9 @@ private theorem exists_abs_inner_normalCoordinateField_of_expDomain_bound
   exact hb v (Metric.ball_subset_ball (min_le_left r₁ r₂) hv) w z
 
 omit [I.Boundaryless] in
-/-- Specializes a uniform ball bound on `⟪d exp_p(v) w, d exp_p(v) z⟫` (with an optional
-higher-order correction `Q v w z`) to `(v, w, z) = (t • T, t • Y, t • Y)` for an orthonormal pair
-`T, Y`. -/
+/-- Specializes a uniform ball bound on $`\langle d \exp_p(v) w, d \exp_p(v) z\rangle` (with an
+optional higher-order correction $`Q(v, w, z)`) to $`(v, w, z) = (t \cdot T, t \cdot Y, t \cdot Y)`
+for an orthonormal pair $`T, Y`. -/
 private theorem exists_abs_norm_sq_mfderiv_riemannianExp_of_ball_bound (p : M) (k : ℕ)
     (Q : TangentSpace I p → TangentSpace I p → TangentSpace I p → ℝ)
     (hb : ∃ r > 0, ∃ C > 0, Metric.ball (0 : TangentSpace I p) r ⊆ expDomain I M p ∧
@@ -280,8 +289,8 @@ private theorem exists_abs_norm_sq_mfderiv_riemannianExp_of_ball_bound (p : M) (
   · rw [pow_succ, pow_succ]
     ring
 
-/-- **Uniform quadratic expansion of the exponential metric.** The error is bounded by
-`C ‖v‖³ ‖w‖ ‖z‖` on one tangent ball, independently of `w` and `z`. The ball lies in the
+/-- *Uniform quadratic expansion of the exponential metric.* The error is bounded by
+$`C \|v\|^3 \|w\| \|z\|` on one tangent ball, independently of $`w` and $`z`. The ball lies in the
 natural exponential domain; no completeness assumption is needed. -/
 theorem exists_abs_inner_mfderiv_riemannianExp_sub_le (p : M) :
     ∃ r > 0, ∃ C > 0, Metric.ball (0 : TangentSpace I p) r ⊆ expDomain I M p ∧
@@ -306,9 +315,9 @@ theorem exists_abs_inner_mfderiv_riemannianExp_sub_le (p : M) :
 
 namespace IsNormalDomain
 
-/-- **Uniform quadratic expansion of normal-coordinate metric coefficients.** On a small tangent
-ball inside any normal domain `U`, `⟪X_w(exp_p v), X_z(exp_p v)⟫` equals
-`⟪w, z⟫ - ⅓ ⟪R(w, v)v, z⟫` up to `C ‖v‖³ ‖w‖ ‖z‖`. -/
+/-- *Uniform quadratic expansion of normal-coordinate metric coefficients.* On a small tangent
+ball inside any normal domain {lean}`U`, $`\langle X_w(\exp_p(v)), X_z(\exp_p(v))\rangle` equals
+$`\langle w, z\rangle - \tfrac{1}{3} \langle R(w, v)v, z\rangle` up to $`C \|v\|^3 \|w\| \|z\|`. -/
 theorem exists_abs_inner_normalCoordinateField_sub_le
     {p : M} {U : Set (TangentSpace I p)} (h : IsNormalDomain I M p U) :
     ∃ r > 0, ∃ C > 0, Metric.ball (0 : TangentSpace I p) r ⊆ U ∧
@@ -321,10 +330,11 @@ theorem exists_abs_inner_normalCoordinateField_sub_le
     (fun _ _ _ ↦ 0)
     (by simpa only [add_zero] using exists_abs_inner_mfderiv_riemannianExp_sub_le (I := I) p)
 
-/-- **Coordinate form of the quadratic normal-coordinate metric expansion.** On a small tangent
-ball inside any normal domain `U`, the metric coefficients of any orthonormal family `(e_i)`
-satisfy `g_{ij}(exp_p v) = δ_{ij} - ⅓ ⟪R(e_i, v)v, e_j⟫ + O(‖v‖³)`, with one radius and one
-constant independent of the orthonormal family and indices. -/
+/-- *Coordinate form of the quadratic normal-coordinate metric expansion.* On a small tangent ball
+inside any normal domain {lean}`U`, the metric coefficients of any orthonormal family $`(e_i)`
+satisfy
+$`g_{ij}(\exp_p(v)) = \delta_{ij} - \tfrac{1}{3} \langle R(e_i, v)v, e_j\rangle + O(\|v\|^3)`, with
+one radius and one constant independent of the orthonormal family and indices. -/
 theorem exists_abs_inner_normalCoordinateField_orthonormal_sub_le
     {p : M} {U : Set (TangentSpace I p)} (h : IsNormalDomain I M p U)
     (ι : Type*) [DecidableEq ι] :
@@ -343,8 +353,8 @@ theorem exists_abs_inner_normalCoordinateField_orthonormal_sub_le
 
 end IsNormalDomain
 
-/-- **The angular squared-length expansion.** One radius and one error constant work for
-all orthonormal pairs at `p`, for positive and negative times. The curvature term has the
+/-- *The angular squared-length expansion.* One radius and one error constant work for
+all orthonormal pairs at {lean}`p`, for positive and negative times. The curvature term has the
 sign for which the unit round sphere has positive sectional curvature. -/
 theorem exists_abs_norm_sq_mfderiv_riemannianExp_sub_le (p : M) :
     ∃ r > 0, ∃ C > 0, ∀ T Y : TangentSpace I p, Orthonormal ℝ ![T, Y] →
@@ -357,7 +367,7 @@ theorem exists_abs_norm_sq_mfderiv_riemannianExp_sub_le (p : M) :
     (by simpa only [add_zero] using exists_abs_inner_mfderiv_riemannianExp_sub_le (I := I) p)
 
 /-- The third derivative of the exponential pullback metric at the origin, on a repeated
-direction `v`, is `-⟪(∇_v R)(w,v)v,z⟫`. -/
+direction {lean}`v`, is $`-\langle (\nabla_v R)(w,v)v,z\rangle`. -/
 theorem fderiv_fderiv_fderiv_riemannianExpPullbackMetric_apply_self
     (p : M) (v w z : TangentSpace I p) :
     fderiv ℝ (fderiv ℝ (fderiv ℝ (riemannianExpPullbackMetric I M p))) 0 v v v w z =
@@ -383,9 +393,9 @@ theorem fderiv_fderiv_fderiv_riemannianExpPullbackMetric_apply_self
   simpa only [f, riemannianExpPullbackMetric_apply] using
     deriv_deriv_deriv_inner_mfderiv_riemannianExp_zero (I := I) p v w z
 
-/-- **Polarized third derivative of the exponential pullback metric at the origin.** Evaluating
-`D³(exp_p^* g)_0` on three directions `u₁, u₂, u₃` gives `-⅙` times the sum of
-`⟪(∇_a R)(w, b)c, z⟫` over the six permutations of `(u₁, u₂, u₃)`. -/
+/-- *Polarized third derivative of the exponential pullback metric at the origin.* Evaluating
+$`D^3(\exp_p^* g)_0` on three directions $`u_1, u_2, u_3` gives $`-\tfrac{1}{6}` times the sum of
+$`\langle (\nabla_a R)(w, b)c, z\rangle` over the six permutations of $`(u_1, u_2, u_3)`. -/
 theorem fderiv_fderiv_fderiv_riemannianExpPullbackMetric_zero_apply
     (p : M) (u₁ u₂ u₃ w z : TangentSpace I p) :
     fderiv ℝ (fderiv ℝ (fderiv ℝ (riemannianExpPullbackMetric I M p))) 0 u₁ u₂ u₃ w z =
@@ -435,8 +445,8 @@ theorem fderiv_fderiv_fderiv_riemannianExpPullbackMetric_zero_apply
   dsimp only [S, R3] at hsum
   linarith
 
-/-- If the covariant derivative of the Riemann curvature tensor vanishes at `p` (for instance on a
-locally symmetric space), the third derivative of the exponential pullback metric at the origin
+/-- If the covariant derivative of the Riemann curvature tensor vanishes at {lean}`p` (for instance
+on a locally symmetric space), the third derivative of the exponential pullback metric at the origin
 vanishes. -/
 theorem
     fderiv_fderiv_fderiv_riemannianExpPullbackMetric_zero_eq_zero_of_derivCurvatureTensor_eq_zero
@@ -446,10 +456,11 @@ theorem
   ext u₁ u₂ u₃ w z
   simp [fderiv_fderiv_fderiv_riemannianExpPullbackMetric_zero_apply, hR]
 
-/-- **Uniform cubic expansion of the exponential metric.** On a small tangent ball in the natural
-exponential domain, `⟪d exp_p(v) w, d exp_p(v) z⟫` equals
-`⟪w, z⟫ - ⅓ ⟪R(w, v)v, z⟫ - ⅙ ⟪(∇_v R)(w, v)v, z⟫` up to `C ‖v‖⁴ ‖w‖ ‖z‖`, with one radius and one
-constant for all input vectors and no completeness assumption. -/
+/-- *Uniform cubic expansion of the exponential metric.* On a small tangent ball in the natural
+exponential domain, $`\langle d \exp_p(v) w, d \exp_p(v) z\rangle` equals
+$`\langle w, z\rangle - \tfrac{1}{3} \langle R(w, v)v, z\rangle - \tfrac{1}{6} \langle (\nabla_v R)(w, v)v, z\rangle`
+up to $`C \|v\|^4 \|w\| \|z\|`, with one radius and one constant for all input vectors and no
+completeness assumption. -/
 theorem exists_abs_inner_mfderiv_riemannianExp_sub_add_derivCurvatureTensor_le (p : M) :
     ∃ r > 0, ∃ C > 0, Metric.ball (0 : TangentSpace I p) r ⊆ expDomain I M p ∧
       ∀ v ∈ Metric.ball (0 : TangentSpace I p) r, ∀ w z : TangentSpace I p,
@@ -475,9 +486,9 @@ theorem exists_abs_inner_mfderiv_riemannianExp_sub_add_derivCurvatureTensor_le (
   rw [innerSL_apply_apply]
   ring
 
-/-- **Quartic accuracy of the quadratic metric expansion when `(∇R)_p = 0`.** At a point where the
-covariant derivative of the Riemann curvature tensor vanishes (for instance on any locally
-symmetric space), the quadratic normal-coordinate expansion already has `O(‖v‖⁴)` remainder. -/
+/-- *Quartic accuracy of the quadratic metric expansion when $`(\nabla R)_p = 0`.* At a point where
+the covariant derivative of the Riemann curvature tensor vanishes (for instance on any locally
+symmetric space), the quadratic normal-coordinate expansion already has $`O(\|v\|^4)` remainder. -/
 theorem
     exists_abs_inner_mfderiv_riemannianExp_sub_le_mul_norm_pow_four_of_derivCurvatureTensor_eq_zero
     {p : M}
@@ -495,9 +506,10 @@ theorem
 
 namespace IsNormalDomain
 
-/-- **Uniform cubic expansion of normal-coordinate metric coefficients.** On a small tangent ball
-inside any normal domain `U`, `⟪X_w(exp_p v), X_z(exp_p v)⟫` equals
-`⟪w, z⟫ - ⅓ ⟪R(w, v)v, z⟫ - ⅙ ⟪(∇_v R)(w, v)v, z⟫` up to `C ‖v‖⁴ ‖w‖ ‖z‖`. -/
+/-- *Uniform cubic expansion of normal-coordinate metric coefficients.* On a small tangent ball
+inside any normal domain {lean}`U`, $`\langle X_w(\exp_p(v)), X_z(\exp_p(v))\rangle` equals
+$`\langle w, z\rangle - \tfrac{1}{3} \langle R(w, v)v, z\rangle - \tfrac{1}{6} \langle (\nabla_v R)(w, v)v, z\rangle`
+up to $`C \|v\|^4 \|w\| \|z\|`. -/
 theorem exists_abs_inner_normalCoordinateField_sub_add_derivCurvatureTensor_le
     {p : M} {U : Set (TangentSpace I p)} (h : IsNormalDomain I M p U) :
     ∃ r > 0, ∃ C > 0, Metric.ball (0 : TangentSpace I p) r ⊆ U ∧
@@ -511,10 +523,11 @@ theorem exists_abs_inner_normalCoordinateField_sub_add_derivCurvatureTensor_le
   exists_abs_inner_normalCoordinateField_of_expDomain_bound h 4 _
     (exists_abs_inner_mfderiv_riemannianExp_sub_add_derivCurvatureTensor_le (I := I) p)
 
-/-- **Coordinate form of the cubic normal-coordinate metric expansion.** On a small tangent ball
-inside any normal domain `U`, the metric coefficients of any orthonormal family `(e_i)` satisfy
-`g_{ij}(exp_p v) = δ_{ij} - ⅓ ⟪R(e_i, v)v, e_j⟫ - ⅙ ⟪(∇_v R)(e_i, v)v, e_j⟫ + O(‖v‖⁴)`, with one
-radius and one constant independent of the orthonormal family and indices. -/
+/-- *Coordinate form of the cubic normal-coordinate metric expansion.* On a small tangent ball
+inside any normal domain {lean}`U`, the metric coefficients of any orthonormal family $`(e_i)`
+satisfy
+$`g_{ij}(\exp_p(v)) = \delta_{ij} - \tfrac{1}{3} \langle R(e_i, v)v, e_j\rangle - \tfrac{1}{6} \langle (\nabla_v R)(e_i, v)v, e_j\rangle + O(\|v\|^4)`,
+with one radius and one constant independent of the orthonormal family and indices. -/
 theorem exists_abs_inner_normalCoordinateField_orthonormal_sub_add_derivCurvatureTensor_le
     {p : M} {U : Set (TangentSpace I p)} (h : IsNormalDomain I M p U)
     (ι : Type*) [DecidableEq ι] :
@@ -536,8 +549,9 @@ theorem exists_abs_inner_normalCoordinateField_orthonormal_sub_add_derivCurvatur
 
 end IsNormalDomain
 
-/-- **The fifth-order angular squared-length expansion.** One radius and one error constant work
-for all orthonormal pairs at `p`, for positive and negative times, giving `O(|t|⁶)` remainder. -/
+/-- *The fifth-order angular squared-length expansion.* One radius and one error constant work for
+all orthonormal pairs at {lean}`p`, for positive and negative times, giving $`O(|t|^6)` remainder.
+-/
 theorem exists_abs_norm_sq_mfderiv_riemannianExp_sub_add_derivCurvatureTensor_le (p : M) :
     ∃ r > 0, ∃ C > 0, ∀ T Y : TangentSpace I p, Orthonormal ℝ ![T, Y] →
       ∀ t : ℝ, |t| < r → t • T ∈ expDomain I M p ∧

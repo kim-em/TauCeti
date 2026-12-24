@@ -9,49 +9,75 @@ public import TauCeti.Geometry.Manifold.Riemannian.DivergenceTheorem.Basic
 import TauCeti.Basic.Complex.Basic
 import TauCeti.Geometry.Manifold.ContMDiff.Complex
 import TauCeti.Topology.Algebra.Support.Complex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The nonnegative Laplacian on complex functions
 
-On a Riemannian manifold, the nonnegative Laplacian of a complex function `u` is
-`Δu = −(Δ_g (Re u) + i Δ_g (Im u))` (`TauCeti.Manifold.complexNegLaplacian`), where
-`Δ_g = div ∘ grad` is `TauCeti.Manifold.laplaceBeltrami`. The pointwise Hermitian pairing of the
-differentials (`TauCeti.Manifold.gradientPairing`) is
-`⟨dv, du⟩_g = g(∇ Re v, ∇ Re u) + g(∇ Im v, ∇ Im u) + i (g(∇ Re v, ∇ Im u) − g(∇ Im v, ∇ Re u))`,
-conjugate-linear in `v`.
+On a Riemannian manifold, the nonnegative Laplacian of a complex function $`u` is
+$`\Delta u = -(\Delta_g(\operatorname{Re} u) + i \Delta_g(\operatorname{Im} u))`
+({forward}`TauCeti.Manifold.complexNegLaplacian`), where
+$`\Delta_g = \operatorname{div} \circ \operatorname{grad}` is
+{name}`TauCeti.Manifold.laplaceBeltrami`. The pointwise Hermitian pairing of the differentials
+({forward}`TauCeti.Manifold.gradientPairing`) is
+$`\langle dv, du\rangle_g = g(\nabla \operatorname{Re} v, \nabla \operatorname{Re} u) + g(\nabla \operatorname{Im} v, \nabla \operatorname{Im} u) + i (g(\nabla \operatorname{Re} v, \nabla \operatorname{Im} u) - g(\nabla \operatorname{Im} v, \nabla \operatorname{Re} u))`,
+conjugate-linear in $`v`.
 
-On a manifold without boundary, Green's formula reads `∫ conj(v) Δu dV = ∫ ⟨dv, du⟩_g dV` for a
-`C²` function `u` and a `C¹` function `v`, one of them compactly supported
-(`TauCeti.Manifold.integral_conj_mul_complexNegLaplacian`), and hence
-`∫ conj(v) Δu dV = ∫ conj(Δv) u dV` when both are `C²` and one of them is compactly supported
-(`TauCeti.Manifold.integral_conj_mul_complexNegLaplacian_right_eq_left`).
+On a manifold without boundary, Green's formula reads
+$`\int \operatorname{conj}(v) \Delta u \, dV = \int \langle dv, du\rangle_g \, dV` for a $`C^2`
+function $`u` and a $`C^1` function $`v`, one of them compactly supported
+({forward}`TauCeti.Manifold.integral_conj_mul_complexNegLaplacian`), and hence
+$`\int \operatorname{conj}(v) \Delta u \, dV = \int \operatorname{conj}(\Delta v) u \, dV` when both
+are $`C^2` and one of them is compactly supported
+({forward}`TauCeti.Manifold.integral_conj_mul_complexNegLaplacian_right_eq_left`).
 
 ## Main definitions
 
-* `TauCeti.Manifold.complexNegLaplacian I u`: the nonnegative Laplacian `−div grad` of a complex
-  function, applied to its real and imaginary parts.
-* `TauCeti.Manifold.gradientPairing I v u`: the pointwise Hermitian pairing `⟨dv, du⟩_g`.
+* {forward}`TauCeti.Manifold.complexNegLaplacian` applied to $`I` and $`u`: the nonnegative
+  Laplacian $`-\operatorname{div} \operatorname{grad}` of a complex function, applied to its real
+  and imaginary parts.
+* {forward}`TauCeti.Manifold.gradientPairing` applied to $`I`, $`v` and $`u`: the pointwise
+  Hermitian pairing $`\langle dv, du\rangle_g`.
 
 ## Main results
 
-* `TauCeti.Manifold.complexNegLaplacian_add`, `complexNegLaplacian_smul`,
-  `complexNegLaplacian_neg`, `complexNegLaplacian_sub`: complex linearity on `C²` functions;
-  `complexNegLaplacian_conj`: commutation with complex conjugation. Each has an
-  `_of_contMDiffAt` form assuming only `C²` regularity at the point.
-  `complexNegLaplacian_const`: constants are killed.
-* `TauCeti.Manifold.contMDiff_complexNegLaplacian`, `continuous_complexNegLaplacian`,
-  `HasCompactSupport.complexNegLaplacian`: like `laplaceBeltrami`, the nonnegative Laplacian loses
-  two derivatives and preserves compact support.
-* `TauCeti.Manifold.gradientPairing_add_left`, `gradientPairing_add_right`,
-  `gradientPairing_smul_left`, `gradientPairing_smul_right`: the pairing is conjugate-linear in
-  `v` and linear in `u` at points where the functions are differentiable.
-* `TauCeti.Manifold.gradientPairing_self`: `⟨du, du⟩_g = |∇ Re u|² + |∇ Im u|²`.
-* `TauCeti.Manifold.integral_conj_mul_complexNegLaplacian`: Green's formula.
-* `TauCeti.Manifold.integral_conj_mul_complexNegLaplacian_right_eq_left`: symmetry of `Δ`.
+* {forward}`TauCeti.Manifold.complexNegLaplacian_add`,
+  {forward (full := TauCeti.Manifold.complexNegLaplacian_smul)}`complexNegLaplacian_smul`,
+  {forward (full := TauCeti.Manifold.complexNegLaplacian_neg)}`complexNegLaplacian_neg`,
+  {forward (full := TauCeti.Manifold.complexNegLaplacian_sub)}`complexNegLaplacian_sub`: complex
+  linearity on $`C^2` functions;
+  {forward (full := TauCeti.Manifold.complexNegLaplacian_conj)}`complexNegLaplacian_conj`:
+  commutation with complex conjugation. Each has a form assuming only $`C^2` regularity at the
+  point:
+  {forward}`TauCeti.Manifold.complexNegLaplacian_add_of_contMDiffAt`,
+  {forward}`TauCeti.Manifold.complexNegLaplacian_smul_of_contMDiffAt`,
+  {forward}`TauCeti.Manifold.complexNegLaplacian_neg_of_contMDiffAt`,
+  {forward}`TauCeti.Manifold.complexNegLaplacian_sub_of_contMDiffAt` and
+  {forward}`TauCeti.Manifold.complexNegLaplacian_conj_of_contMDiffAt`.
+  {forward (full := TauCeti.Manifold.complexNegLaplacian_const)}`complexNegLaplacian_const`:
+  constants are killed.
+* {forward}`TauCeti.Manifold.contMDiff_complexNegLaplacian`,
+  {forward (full := TauCeti.Manifold.continuous_complexNegLaplacian)}`continuous_complexNegLaplacian`,
+  {forward}`HasCompactSupport.complexNegLaplacian`: like
+  {name (full := TauCeti.Manifold.laplaceBeltrami)}`laplaceBeltrami`, the nonnegative Laplacian
+  loses two derivatives and preserves compact support.
+* {forward}`TauCeti.Manifold.gradientPairing_add_left`,
+  {forward (full := TauCeti.Manifold.gradientPairing_add_right)}`gradientPairing_add_right`,
+  {forward (full := TauCeti.Manifold.gradientPairing_smul_left)}`gradientPairing_smul_left`,
+  {forward (full := TauCeti.Manifold.gradientPairing_smul_right)}`gradientPairing_smul_right`: the
+  pairing is conjugate-linear in $`v` and linear in $`u` at points where the functions are
+  differentiable.
+* {forward}`TauCeti.Manifold.gradientPairing_self`:
+  $`\langle du, du\rangle_g = |\nabla \operatorname{Re} u|^2 + |\nabla \operatorname{Im} u|^2`.
+* {forward}`TauCeti.Manifold.integral_conj_mul_complexNegLaplacian`: Green's formula.
+* {forward}`TauCeti.Manifold.integral_conj_mul_complexNegLaplacian_right_eq_left`: symmetry of
+  $`\Delta`.
 
 ## References
 
-* A. Grigor'yan, *Heat Kernel and Analysis on Manifolds*, AMS/IP Studies in Advanced
+* A. Grigor'yan, _Heat Kernel and Analysis on Manifolds_, AMS/IP Studies in Advanced
   Mathematics 47 (2009), Chapter 3 (the Laplace operator and Green's formula).
 -/
 
@@ -73,9 +99,12 @@ section GradientPairing
 
 variable [IsManifold I 1 M]
 
-/-- The pointwise Hermitian pairing `⟨dv, du⟩_g` of the differentials of two complex functions,
-conjugate-linear in `v`: `g(∇ Re v, ∇ Re u) + g(∇ Im v, ∇ Im u)` plus `i` times
-`g(∇ Re v, ∇ Im u) − g(∇ Im v, ∇ Re u)`. -/
+/-- The pointwise Hermitian pairing $`\langle dv, du\rangle_g` of the differentials of two complex
+functions, conjugate-linear in {lean}`v`:
+$`g(\nabla \operatorname{Re} v, \nabla \operatorname{Re} u) + g(\nabla \operatorname{Im} v, \nabla \operatorname{Im} u)`
+plus $`i` times
+$`g(\nabla \operatorname{Re} v, \nabla \operatorname{Im} u) - g(\nabla \operatorname{Im} v, \nabla \operatorname{Re} u)`.
+-/
 def gradientPairing (v u : M → ℂ) (x : M) : ℂ :=
   ((inner ℝ (mgradient I (fun y ↦ (v y).re) x) (mgradient I (fun y ↦ (u y).re) x) +
       inner ℝ (mgradient I (fun y ↦ (v y).im) x) (mgradient I (fun y ↦ (u y).im) x) : ℝ) : ℂ) +
@@ -83,7 +112,7 @@ def gradientPairing (v u : M → ℂ) (x : M) : ℂ :=
       ((inner ℝ (mgradient I (fun y ↦ (v y).re) x) (mgradient I (fun y ↦ (u y).im) x) -
         inner ℝ (mgradient I (fun y ↦ (v y).im) x) (mgradient I (fun y ↦ (u y).re) x) : ℝ) : ℂ)
 
-/-- Unfolding `gradientPairing` into inner products of the gradients of the real and imaginary
+/-- Unfolding {name}`gradientPairing` into inner products of the gradients of the real and imaginary
 parts. -/
 theorem gradientPairing_def (v u : M → ℂ) (x : M) :
     gradientPairing I v u x =
@@ -95,7 +124,9 @@ theorem gradientPairing_def (v u : M → ℂ) (x : M) :
         ℂ) := by
   rw [gradientPairing]
 
-/-- The real part of `⟨dv, du⟩_g` is `g(∇ Re v, ∇ Re u) + g(∇ Im v, ∇ Im u)`. -/
+/-- The real part of $`\langle dv, du\rangle_g` is
+$`g(\nabla \operatorname{Re} v, \nabla \operatorname{Re} u) + g(\nabla \operatorname{Im} v, \nabla \operatorname{Im} u)`.
+-/
 @[simp]
 theorem re_gradientPairing (v u : M → ℂ) (x : M) :
     (gradientPairing I v u x).re =
@@ -103,7 +134,9 @@ theorem re_gradientPairing (v u : M → ℂ) (x : M) :
         inner ℝ (mgradient I (fun y ↦ (v y).im) x) (mgradient I (fun y ↦ (u y).im) x) := by
   simp [gradientPairing_def]
 
-/-- The imaginary part of `⟨dv, du⟩_g` is `g(∇ Re v, ∇ Im u) − g(∇ Im v, ∇ Re u)`. -/
+/-- The imaginary part of $`\langle dv, du\rangle_g` is
+$`g(\nabla \operatorname{Re} v, \nabla \operatorname{Im} u) - g(\nabla \operatorname{Im} v, \nabla \operatorname{Re} u)`.
+-/
 @[simp]
 theorem im_gradientPairing (v u : M → ℂ) (x : M) :
     (gradientPairing I v u x).im =
@@ -111,7 +144,8 @@ theorem im_gradientPairing (v u : M → ℂ) (x : M) :
         inner ℝ (mgradient I (fun y ↦ (v y).im) x) (mgradient I (fun y ↦ (u y).re) x) := by
   simp [gradientPairing_def]
 
-/-- The pairing is Hermitian: `conj ⟨du, dv⟩_g = ⟨dv, du⟩_g`. -/
+/-- The pairing is Hermitian:
+$`\operatorname{conj} \langle du, dv\rangle_g = \langle dv, du\rangle_g`. -/
 @[simp]
 theorem conj_gradientPairing (v u : M → ℂ) (x : M) :
     conj (gradientPairing I u v x) = gradientPairing I v u x := by
@@ -125,7 +159,8 @@ theorem conj_gradientPairing (v u : M → ℂ) (x : M) :
   · simp only [Complex.conj_im, im_gradientPairing]
     linarith
 
-/-- `⟨du, du⟩_g = |∇ Re u|² + |∇ Im u|²`, a nonnegative real number. -/
+/-- $`\langle du, du\rangle_g = |\nabla \operatorname{Re} u|^2 + |\nabla \operatorname{Im} u|^2`, a
+nonnegative real number. -/
 theorem gradientPairing_self (u : M → ℂ) (x : M) :
     gradientPairing I u u x =
       ((‖mgradient I (fun y ↦ (u y).re) x‖ ^ 2 + ‖mgradient I (fun y ↦ (u y).im) x‖ ^ 2 : ℝ) :
@@ -149,7 +184,7 @@ theorem gradientPairing_add_right (v : M → ℂ) {u w : M → ℂ} {x : M}
   apply Complex.ext <;> simp only [re_gradientPairing, im_gradientPairing, Complex.add_re,
     Complex.add_im, hre, him, inner_add_right] <;> ring
 
-/-- The pairing is linear over `ℂ` in its second argument at a point where the function is
+/-- The pairing is linear over $`\mathbb{C}` in its second argument at a point where the function is
 differentiable. -/
 theorem gradientPairing_smul_right (v : M → ℂ) (c : ℂ) {u : M → ℂ} {x : M}
     (hu : MDifferentiableAt I 𝓘(ℝ, ℂ) u x) :
@@ -186,13 +221,14 @@ end GradientPairing
 
 variable [IsManifold I 2 M] [IsContMDiffRiemannianBundle I 1 E (fun x : M ↦ TangentSpace I x)]
 
-/-- The nonnegative Laplacian `Δu = −div grad u` of a complex function on a Riemannian manifold:
-minus `laplaceBeltrami` applied to the real and imaginary parts. -/
+/-- The nonnegative Laplacian $`\Delta u = -\operatorname{div} \operatorname{grad} u` of a complex
+function on a Riemannian manifold: minus {name}`laplaceBeltrami` applied to the real and imaginary
+parts. -/
 def complexNegLaplacian (u : M → ℂ) (x : M) : ℂ :=
   -((laplaceBeltrami I (fun y ↦ (u y).re) x : ℂ) +
     Complex.I * (laplaceBeltrami I (fun y ↦ (u y).im) x : ℂ))
 
-/-- Unfolding `complexNegLaplacian` into the Laplace–Beltrami operator of the real and
+/-- Unfolding {name}`complexNegLaplacian` into the Laplace–Beltrami operator of the real and
 imaginary parts. -/
 theorem complexNegLaplacian_def (u : M → ℂ) (x : M) :
     complexNegLaplacian I u x =
@@ -200,13 +236,13 @@ theorem complexNegLaplacian_def (u : M → ℂ) (x : M) :
         Complex.I * (laplaceBeltrami I (fun y ↦ (u y).im) x : ℂ)) := by
   rw [complexNegLaplacian]
 
-/-- The real part of `Δu` is `−Δ_g (Re u)`. -/
+/-- The real part of $`\Delta u` is $`-\Delta_g(\operatorname{Re} u)`. -/
 @[simp]
 theorem re_complexNegLaplacian (u : M → ℂ) (x : M) :
     (complexNegLaplacian I u x).re = -laplaceBeltrami I (fun y ↦ (u y).re) x := by
   simp [complexNegLaplacian_def]
 
-/-- The imaginary part of `Δu` is `−Δ_g (Im u)`. -/
+/-- The imaginary part of $`\Delta u` is $`-\Delta_g(\operatorname{Im} u)`. -/
 @[simp]
 theorem im_complexNegLaplacian (u : M → ℂ) (x : M) :
     (complexNegLaplacian I u x).im = -laplaceBeltrami I (fun y ↦ (u y).im) x := by
@@ -218,7 +254,7 @@ theorem complexNegLaplacian_const (c : ℂ) (x : M) :
     complexNegLaplacian I (fun _ ↦ c) x = 0 := by
   simp [complexNegLaplacian_def]
 
-/-- The nonnegative Laplacian is additive at a point where both functions are `C²`. -/
+/-- The nonnegative Laplacian is additive at a point where both functions are $`C^2`. -/
 theorem complexNegLaplacian_add_of_contMDiffAt {u v : M → ℂ} {x : M}
     (hu : ContMDiffAt I 𝓘(ℝ, ℂ) 2 u x) (hv : ContMDiffAt I 𝓘(ℝ, ℂ) 2 v x) :
     complexNegLaplacian I (u + v) x = complexNegLaplacian I u x + complexNegLaplacian I v x := by
@@ -231,14 +267,14 @@ theorem complexNegLaplacian_add_of_contMDiffAt {u v : M → ℂ} {x : M}
     laplaceBeltrami_add_of_contMDiffAt I (hu.re) (hv.re),
     laplaceBeltrami_add_of_contMDiffAt I (hu.im) (hv.im)] <;> ring
 
-/-- The nonnegative Laplacian is additive on `C²` functions. -/
+/-- The nonnegative Laplacian is additive on $`C^2` functions. -/
 theorem complexNegLaplacian_add {u v : M → ℂ} (hu : ContMDiff I 𝓘(ℝ, ℂ) 2 u)
     (hv : ContMDiff I 𝓘(ℝ, ℂ) 2 v) (x : M) :
     complexNegLaplacian I (u + v) x = complexNegLaplacian I u x + complexNegLaplacian I v x :=
   complexNegLaplacian_add_of_contMDiffAt I (hu x) (hv x)
 
 /-- The nonnegative Laplacian commutes with multiplication by a complex scalar at a point where
-the function is `C²`. -/
+the function is $`C^2`. -/
 theorem complexNegLaplacian_smul_of_contMDiffAt (c : ℂ) {u : M → ℂ} {x : M}
     (hu : ContMDiffAt I 𝓘(ℝ, ℂ) 2 u x) :
     complexNegLaplacian I (c • u) x = c * complexNegLaplacian I u x := by
@@ -256,25 +292,25 @@ theorem complexNegLaplacian_smul_of_contMDiffAt (c : ℂ) {u : M → ℂ} {x : M
       laplaceBeltrami_smul_of_contMDiffAt I _ (hu.re)]
     ring
 
-/-- The nonnegative Laplacian commutes with multiplication by a complex scalar on `C²`
+/-- The nonnegative Laplacian commutes with multiplication by a complex scalar on $`C^2`
 functions. -/
 theorem complexNegLaplacian_smul (c : ℂ) {u : M → ℂ} (hu : ContMDiff I 𝓘(ℝ, ℂ) 2 u) (x : M) :
     complexNegLaplacian I (c • u) x = c * complexNegLaplacian I u x :=
   complexNegLaplacian_smul_of_contMDiffAt I c (hu x)
 
-/-- The nonnegative Laplacian commutes with negation at a point where the function is `C²`. -/
+/-- The nonnegative Laplacian commutes with negation at a point where the function is $`C^2`. -/
 theorem complexNegLaplacian_neg_of_contMDiffAt {u : M → ℂ} {x : M}
     (hu : ContMDiffAt I 𝓘(ℝ, ℂ) 2 u x) :
     complexNegLaplacian I (-u) x = -complexNegLaplacian I u x := by
   simpa using complexNegLaplacian_smul_of_contMDiffAt I (-1) hu
 
-/-- The nonnegative Laplacian commutes with negation on `C²` functions. -/
+/-- The nonnegative Laplacian commutes with negation on $`C^2` functions. -/
 theorem complexNegLaplacian_neg {u : M → ℂ} (hu : ContMDiff I 𝓘(ℝ, ℂ) 2 u) (x : M) :
     complexNegLaplacian I (-u) x = -complexNegLaplacian I u x :=
   complexNegLaplacian_neg_of_contMDiffAt I (hu x)
 
 /-- The nonnegative Laplacian commutes with subtraction at a point where both functions are
-`C²`. -/
+$`C^2`. -/
 theorem complexNegLaplacian_sub_of_contMDiffAt {u v : M → ℂ} {x : M}
     (hu : ContMDiffAt I 𝓘(ℝ, ℂ) 2 u x) (hv : ContMDiffAt I 𝓘(ℝ, ℂ) 2 v x) :
     complexNegLaplacian I (u - v) x = complexNegLaplacian I u x - complexNegLaplacian I v x := by
@@ -282,14 +318,14 @@ theorem complexNegLaplacian_sub_of_contMDiffAt {u v : M → ℂ} {x : M}
   rw [sub_eq_add_neg, complexNegLaplacian_add_of_contMDiffAt I hu hv',
     complexNegLaplacian_neg_of_contMDiffAt I hv, sub_eq_add_neg]
 
-/-- The nonnegative Laplacian commutes with subtraction on `C²` functions. -/
+/-- The nonnegative Laplacian commutes with subtraction on $`C^2` functions. -/
 theorem complexNegLaplacian_sub {u v : M → ℂ} (hu : ContMDiff I 𝓘(ℝ, ℂ) 2 u)
     (hv : ContMDiff I 𝓘(ℝ, ℂ) 2 v) (x : M) :
     complexNegLaplacian I (u - v) x = complexNegLaplacian I u x - complexNegLaplacian I v x :=
   complexNegLaplacian_sub_of_contMDiffAt I (hu x) (hv x)
 
 /-- The nonnegative Laplacian commutes with complex conjugation at a point where the function is
-`C²`. -/
+$`C^2`. -/
 theorem complexNegLaplacian_conj_of_contMDiffAt {u : M → ℂ} {x : M}
     (hu : ContMDiffAt I 𝓘(ℝ, ℂ) 2 u x) :
     complexNegLaplacian I (fun y ↦ conj (u y)) x = conj (complexNegLaplacian I u x) := by
@@ -298,7 +334,7 @@ theorem complexNegLaplacian_conj_of_contMDiffAt {u : M → ℂ} {x : M}
   rw [← Pi.neg_def,
     I.laplaceBeltrami_neg_of_mdifferentiableAt_mgradient (mdifferentiableAt_mgradient hu.im)]
 
-/-- The nonnegative Laplacian commutes with complex conjugation on `C²` functions. -/
+/-- The nonnegative Laplacian commutes with complex conjugation on $`C^2` functions. -/
 theorem complexNegLaplacian_conj {u : M → ℂ} (hu : ContMDiff I 𝓘(ℝ, ℂ) 2 u) (x : M) :
     complexNegLaplacian I (fun y ↦ conj (u y)) x = conj (complexNegLaplacian I u x) :=
   complexNegLaplacian_conj_of_contMDiffAt I (hu x)
@@ -313,8 +349,8 @@ protected theorem _root_.HasCompactSupport.complexNegLaplacian {u : M → ℂ}
   simp [complexNegLaplacian_def]
 
 variable {I} in
-/-- On a `C^m` manifold with a `C^k` Riemannian metric, the nonnegative Laplacian of a
-`C^(n + 2)` complex function is `C^n` when `n + 2 ≤ m` and `n + 1 ≤ k`. -/
+/-- On a $`C^m` manifold with a $`C^k` Riemannian metric, the nonnegative Laplacian of a
+$`C^{n + 2}` complex function is $`C^n` when $`n + 2 \le m` and $`n + 1 \le k`. -/
 theorem contMDiff_complexNegLaplacian {n m k : ℕ∞ω} [IsManifold I m M]
     [IsContMDiffRiemannianBundle I k E (fun x : M ↦ TangentSpace I x)]
     (hm : n + 2 ≤ m) (hk : n + 1 ≤ k) {u : M → ℂ} (hu : ContMDiff I 𝓘(ℝ, ℂ) (n + 2) u) :
@@ -327,7 +363,7 @@ theorem contMDiff_complexNegLaplacian {n m k : ℕ∞ω} [IsManifold I m M]
   simp [complexNegLaplacian_def]
 
 variable {I} in
-/-- For a `C¹` Riemannian metric, the nonnegative Laplacian of a `C²` complex function is
+/-- For a $`C^1` Riemannian metric, the nonnegative Laplacian of a $`C^2` complex function is
 continuous. -/
 theorem continuous_complexNegLaplacian {u : M → ℂ} (hu : ContMDiff I 𝓘(ℝ, ℂ) 2 u) :
     Continuous (complexNegLaplacian I u) :=
@@ -359,9 +395,9 @@ private theorem real_green {f g : M → ℝ} (hf : ContMDiff I 𝓘(ℝ) 1 f)
       hcont₂.integrable_of_hasCompactSupport hic,
       integral_mul_laplaceBeltrami_of_hasCompactSupport_right hf hg hgc⟩
 
-/-- **Green's formula** for the nonnegative Laplacian on a manifold without boundary: for a `C²`
-function `u` and a `C¹` function `v`, one of which has compact support,
-`∫ conj(v) Δu dV = ∫ ⟨dv, du⟩_g dV`. -/
+/-- *Green's formula* for the nonnegative Laplacian on a manifold without boundary: for a $`C^2`
+function {lean}`u` and a $`C^1` function {lean}`v`, one of which has compact support,
+$`\int \operatorname{conj}(v) \Delta u \, dV = \int \langle dv, du\rangle_g \, dV`. -/
 theorem integral_conj_mul_complexNegLaplacian {u v : M → ℂ} (hu : ContMDiff I 𝓘(ℝ, ℂ) 2 u)
     (hv : ContMDiff I 𝓘(ℝ, ℂ) 1 v) (hvu : HasCompactSupport v ∨ HasCompactSupport u) :
     ∫ x, conj (v x) * complexNegLaplacian I u x ∂riemannianVolume I M =
@@ -406,8 +442,9 @@ theorem integral_conj_mul_complexNegLaplacian {u v : M → ℂ} (hu : ContMDiff 
     rw [← hLi, ← hRi, integral_neg, integral_sub h₃ h₄, integral_sub h₃' h₄', e₃, e₄]
     ring
 
-/-- The nonnegative Laplacian is symmetric on a manifold without boundary: for `C²` functions
-`u` and `v`, one of which has compact support, `∫ conj(v) Δu dV = ∫ conj(Δv) u dV`. -/
+/-- The nonnegative Laplacian is symmetric on a manifold without boundary: for $`C^2` functions
+{lean}`u` and {lean}`v`, one of which has compact support,
+$`\int \operatorname{conj}(v) \Delta u \, dV = \int \operatorname{conj}(\Delta v) u \, dV`. -/
 theorem integral_conj_mul_complexNegLaplacian_right_eq_left {u v : M → ℂ}
     (hu : ContMDiff I 𝓘(ℝ, ℂ) 2 u) (hv : ContMDiff I 𝓘(ℝ, ℂ) 2 v)
     (hvu : HasCompactSupport v ∨ HasCompactSupport u) :

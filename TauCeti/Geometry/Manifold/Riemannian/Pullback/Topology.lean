@@ -11,50 +11,60 @@ import TauCeti.Analysis.Calculus.ContDiff.Bounds
 import TauCeti.Analysis.Normed.Operator.Bilinear
 import TauCeti.Geometry.Manifold.Diffeomorph.Basic
 import TauCeti.Geometry.Manifold.MFDeriv.Chart.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pullback and change of charts in the chart Cᵏ topologies
 
-Let `f : M → N` be a smooth immersion. Read in the chart at `x'` of `M` and the chart at `x` of `N`,
-the pullback metric `f^* g` is the congruence of the chart metric of `g` by the derivative of the
-transition map `τ = (extChartAt x) ∘ f ∘ (extChartAt x').symm`:
-`(f^* g)_{x'}(z) (u, w) = g_x(τ z) (Dτ_z u, Dτ_z w)` (`chartMetric_pullback`). The two charts need
-not be centred at corresponding points.
+Let $`f : M \to N` be a smooth immersion. Read in the chart at $`x'` of $`M` and the chart at $`x`
+of $`N`, the pullback metric $`f^* g` is the congruence of the chart metric of $`g` by the
+derivative of the transition map
+$`\tau = \operatorname{extChartAt}(x) \circ f \circ \operatorname{extChartAt}(x')^{-1}`:
+$`(f^* g)_{x'}(z)(u, w) = g_x(\tau(z))(D\tau_z u, D\tau_z w)`
+({forward (full := Bundle.ContMDiffRiemannianMetric.chartMetric_pullback)}`chartMetric_pullback`).
+The two charts need not be centred at corresponding points.
 
-The right-hand side is linear in `g` and involves only `τ` and its first derivative. Hence the
-coordinate derivatives of `f^* g` of order at most `m` near a point are controlled by those of `g`
-near its image under `τ`, with constants independent of `g`
-(`exists_mem_nhds_tendstoUniformlyOn_iteratedFDeriv_chartMetric_pullback`). Therefore pulling back
-along a fixed smooth immersion is continuous for the chart Cᵏ topologies
-(`continuous_pullback_chartCk`), and pulling back along a diffeomorphism is a homeomorphism of the
-spaces of smooth metrics (`Diffeomorph.pullbackMetricHomeomorph`). This is the metric-family law of
-pullback: a continuous family of metrics on `N` pulls back to a continuous family on `M`.
+The right-hand side is linear in $`g` and involves only $`\tau` and its first derivative. Hence the
+coordinate derivatives of $`f^* g` of order at most $`m` near a point are controlled by those of
+$`g` near its image under $`\tau`, with constants independent of $`g`
+({forward (full := Bundle.ContMDiffRiemannianMetric.exists_mem_nhds_tendstoUniformlyOn_iteratedFDeriv_chartMetric_pullback)}`exists_mem_nhds_tendstoUniformlyOn_iteratedFDeriv_chartMetric_pullback`).
+Therefore pulling back along a fixed smooth immersion is continuous for the chart Cᵏ topologies
+({forward (full := Bundle.ContMDiffRiemannianMetric.continuous_pullback_chartCk)}`continuous_pullback_chartCk`),
+and pulling back along a diffeomorphism is a homeomorphism of the spaces of smooth metrics
+({forward}`Diffeomorph.pullbackMetricHomeomorph`). This is the metric-family law of pullback: a
+continuous family of metrics on $`N` pulls back to a continuous family on $`M`.
 
-For `f` the identity the same estimate compares the coordinate derivatives of one metric in two
-charts of `M`. Hence the chart Cᵏ topology, defined through the charts at all points of `M`, is
-already determined by any family of compact sets in chart targets whose interiors cover `M`
-(`tendsto_chartCk_iff_of_forall_mem_nhds`), and is the topology induced by the charts at the points
-of any set whose chart domains cover `M` (`chartCkTopology_eq_induced`). On a compact manifold
-finitely many charts suffice: convergence in the chart Cᵏ topology is uniform convergence of the
-coordinate derivatives of order at most `k` on finitely many compact chart sets
-(`exists_finset_tendsto_chartCk_iff`). For finite `k` these are finitely many sup-seminorms of
-coordinate derivatives.
+For $`f` the identity the same estimate compares the coordinate derivatives of one metric in two
+charts of $`M`. Hence the chart Cᵏ topology, defined through the charts at all points of $`M`, is
+already determined by any family of compact sets in chart targets whose interiors cover $`M`
+({forward (full := Bundle.ContMDiffRiemannianMetric.tendsto_chartCk_iff_of_forall_mem_nhds)}`tendsto_chartCk_iff_of_forall_mem_nhds`),
+and is the topology induced by the charts at the points of any set whose chart domains cover $`M`
+({forward (full := Bundle.ContMDiffRiemannianMetric.chartCkTopology_eq_induced)}`chartCkTopology_eq_induced`).
+On a compact manifold finitely many charts suffice: convergence in the chart Cᵏ topology is uniform
+convergence of the coordinate derivatives of order at most $`k` on finitely many compact chart sets
+({forward (full := Bundle.ContMDiffRiemannianMetric.exists_finset_tendsto_chartCk_iff)}`exists_finset_tendsto_chartCk_iff`).
+For finite $`k` these are finitely many sup-seminorms of coordinate derivatives.
 
 ## Main results
 
-* `Bundle.ContMDiffRiemannianMetric.chartMetric_pullback`: the pullback metric in arbitrary charts.
-* `Bundle.ContMDiffRiemannianMetric.continuous_pullback_chartCk`: pulling back along a smooth
-  immersion is continuous in the chart Cᵏ topologies.
-* `Diffeomorph.pullbackMetricHomeomorph`: a diffeomorphism `M ≃ N` induces a homeomorphism from
-  the smooth metrics on `N` to those on `M` by pulling back, for each chart Cᵏ topology.
-* `Bundle.ContMDiffRiemannianMetric.chartCkTopology_eq_induced`: the chart Cᵏ topology is induced
-  by the charts at the points of any set whose chart domains cover `M`.
-* `Bundle.ContMDiffRiemannianMetric.exists_finset_tendsto_chartCk_iff`: on a compact manifold the
-  chart Cᵏ topologies of all orders are described by the same finitely many compact chart sets.
+* {forward}`Bundle.ContMDiffRiemannianMetric.chartMetric_pullback`: the pullback metric in arbitrary
+  charts.
+* {forward}`Bundle.ContMDiffRiemannianMetric.continuous_pullback_chartCk`: pulling back along a
+  smooth immersion is continuous in the chart Cᵏ topologies.
+* {forward}`Diffeomorph.pullbackMetricHomeomorph`: a diffeomorphism $`M \simeq N` induces a
+  homeomorphism from the smooth metrics on $`N` to those on $`M` by pulling back, for each chart Cᵏ
+  topology.
+* {forward}`Bundle.ContMDiffRiemannianMetric.chartCkTopology_eq_induced`: the chart Cᵏ topology is
+  induced by the charts at the points of any set whose chart domains cover $`M`.
+* {forward}`Bundle.ContMDiffRiemannianMetric.exists_finset_tendsto_chartCk_iff`: on a compact
+  manifold the chart Cᵏ topologies of all orders are described by the same finitely many compact
+  chart sets.
 
 ## References
 
-* M. Hirsch, *Differential Topology*, GTM 33, Chapter 2, §1, for the weak Cʳ topology defined
+* M. Hirsch, _Differential Topology_, GTM 33, Chapter 2, §1, for the weak Cʳ topology defined
   through local charts.
 -/
 
@@ -74,14 +84,15 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {H' : Type*} [TopologicalSpace H'] {J : ModelWithCorners ℝ F H'}
   {N : Type*} [TopologicalSpace N] [ChartedSpace H' N] [IsManifold J ∞ N]
 
-/-- The pullback metric read in the chart at `x'` is the chart metric of `g` at `x`, evaluated at
-the image under the transition map `τ = (extChartAt J x) ∘ f ∘ (extChartAt I x').symm` and pulled
-back along the derivative of `τ` within the model range.
+/-- The pullback metric read in the chart at {lean}`x'` is the chart metric of {lean}`g` at
+{lean}`x`, evaluated at the image under the transition map $`\tau` =
+{lean}`(extChartAt J x) ∘ f ∘ (extChartAt I x').symm` and pulled back along the derivative of
+$`\tau` within the model range.
 
-The metric `g` is smooth because `TauCeti.Manifold.ContMDiffNondegenerateMetric.chartMetric`,
-like the chart C² topology built from it, is only defined for smooth metrics; `pullback` then
-requires `f` to be smooth as well. The charts are arbitrary and need not be centred at
-corresponding points. -/
+The metric {lean}`g` is smooth because
+{name}`TauCeti.Manifold.ContMDiffNondegenerateMetric.chartMetric`, like the chart C² topology built
+from it, is only defined for smooth metrics; {name}`pullback` then requires {lean}`f` to be smooth
+as well. The charts are arbitrary and need not be centred at corresponding points. -/
 theorem chartMetric_pullback
     (g : ContMDiffRiemannianMetric J ∞ F (fun y : N ↦ TangentSpace J y)) {f : M → N}
     (hf : ContMDiff I J (∞ + 1) f) (hinj : ∀ x, Function.Injective (mfderiv I J f x))
@@ -161,9 +172,9 @@ private local instance : NormedSpace ℝ (E →L[ℝ] F →L[ℝ] ℝ) :=
   ContinuousLinearMap.toNormedSpace
 
 omit [J.Boundaryless] in
-/-- The difference of the order-`m` derivatives of two chart metrics, each equal to `L y` applied
-to the chart metric at `x` along `τ` on an open set `W`, is the derivative within `W` of `L`
-applied to the difference of the chart metrics. -/
+/-- The difference of the order-{lean}`m` derivatives of two chart metrics, each equal to $`L(y)`
+applied to the chart metric at {lean}`x` along {lean}`τ` on an open set {lean}`W`, is the derivative
+within {lean}`W` of {lean}`L` applied to the difference of the chart metrics. -/
 private theorem iteratedFDeriv_chartMetric_pullback_sub_eq
     {f : M → N} (hf : ContMDiff I J (∞ + 1) f) (hinj : ∀ x, Function.Injective (mfderiv I J f x))
     {g₀ : ContMDiffRiemannianMetric J ∞ F (fun y : N ↦ TangentSpace J y)} {x' : M} {x : N}
@@ -194,10 +205,10 @@ private theorem iteratedFDeriv_chartMetric_pullback_sub_eq
     (heq.iteratedFDeriv ℝ m).self_of_nhds, iteratedFDerivWithin_of_isOpen m hW hz]
 
 omit [NormedSpace ℝ E] [FiniteDimensional ℝ E] in
-/-- If the order-`j` derivatives of the chart metrics `g i` at `x` converge to those of `g₀`
-uniformly on the compact subsets of `V`, then those of their differences with `g₀`, read at the
-image under `τ`, converge uniformly to `0` on a compact set `B` that `τ` maps into `V` and into
-the chart target. -/
+/-- If the order-{lean}`j` derivatives of the chart metrics $`g(i)` at {lean}`x` converge to those
+of {lean}`g₀` uniformly on the compact subsets of {lean}`V`, then those of their differences with
+{lean}`g₀`, read at the image under {lean}`τ`, converge uniformly to $`0` on a compact set {lean}`B`
+that {lean}`τ` maps into {lean}`V` and into the chart target. -/
 private theorem tendstoUniformlyOn_iteratedFDerivWithin_chartMetric_sub
     {ι : Type*} {l : Filter ι}
     {g : ι → ContMDiffRiemannianMetric J ∞ F (fun y : N ↦ TangentSpace J y)}
@@ -220,10 +231,11 @@ private theorem tendstoUniformlyOn_iteratedFDerivWithin_chartMetric_sub
     (hg j hj (τ '' B) (image_subset_iff.mpr hτV) (hBc.image_of_continuousOn hτc))
   exact (h.comp τ).mono (subset_preimage_image τ B)
 
-/-- Near each point `z₀` of a chart target of `M`, the order-`m` coordinate derivatives of the
-pullbacks `f^* (g i)` converge uniformly to those of `f^* g₀`, provided the coordinate derivatives
-of order at most `m` of the metrics `g i`, read in some chart of `N` at `x` containing the image
-point, converge uniformly on the compact subsets of a neighbourhood `V` of that image point. -/
+/-- Near each point {lean}`z₀` of a chart target of {lean}`M`, the order-{lean}`m` coordinate
+derivatives of the pullbacks $`f^*(g(i))` converge uniformly to those of $`f^* g_0`, provided the
+coordinate derivatives of order at most {lean}`m` of the metrics $`g(i)`, read in some chart of
+{lean}`N` at {lean}`x` containing the image point, converge uniformly on the compact subsets of a
+neighbourhood {lean}`V` of that image point. -/
 theorem exists_mem_nhds_tendstoUniformlyOn_iteratedFDeriv_chartMetric_pullback
     {f : M → N} (hf : ContMDiff I J (∞ + 1) f) (hinj : ∀ x, Function.Injective (mfderiv I J f x))
     {ι : Type*} {l : Filter ι}
@@ -294,8 +306,8 @@ theorem exists_mem_nhds_tendstoUniformlyOn_iteratedFDeriv_chartMetric_pullback
   exact hi z hz
 
 /-- Pulling back along a fixed smooth immersion is continuous for the chart Cᵏ topologies: if
-metrics `g` on `N` converge to `g₀` with their coordinate derivatives of order at most `k`,
-uniformly on compact chart sets, then so do their pullbacks to `M`. -/
+metrics $`g` on {lean}`N` converge to $`g_0` with their coordinate derivatives of order at most
+{lean}`k`, uniformly on compact chart sets, then so do their pullbacks to {lean}`M`. -/
 theorem continuous_pullback_chartCk (k : ℕ∞) {f : M → N} (hf : ContMDiff I J (∞ + 1) f)
     (hinj : ∀ x, Function.Injective (mfderiv I J f x)) :
     letI := chartCkTopology (I := J) (M := N) k
@@ -326,11 +338,11 @@ theorem continuous_pullback_chartCk (k : ℕ∞) {f : M → N} (hf : ContMDiff I
 
 /-! ### Independence of the choice of charts -/
 
-/-- **The chart Cᵏ topology is determined by any cover by compact chart sets.** Let `K i` be
-compact sets in the chart targets at points `c i` such that every point of `M` is mapped by one of
-these charts into the interior of the corresponding `K i`. Then metrics converge in the chart Cᵏ
-topology exactly when their coordinate derivatives of order at most `k` in these charts converge
-uniformly on these sets. -/
+/-- *The chart Cᵏ topology is determined by any cover by compact chart sets.* Let $`K(i)` be compact
+sets in the chart targets at points $`c(i)` such that every point of {lean}`M` is mapped by one of
+these charts into the interior of the corresponding $`K(i)`. Then metrics converge in the chart Cᵏ
+topology exactly when their coordinate derivatives of order at most {lean}`k` in these charts
+converge uniformly on these sets. -/
 theorem tendsto_chartCk_iff_of_forall_mem_nhds (k : ℕ∞) {κ : Type*} {c : κ → M} {K : κ → Set E}
     (hKc : ∀ i, IsCompact (K i)) (hKt : ∀ i, K i ⊆ (extChartAt I (c i)).target)
     (hcover : ∀ y : M, ∃ i, y ∈ (extChartAt I (c i)).source ∧ K i ∈ 𝓝 (extChartAt I (c i) y))
@@ -367,9 +379,9 @@ theorem tendsto_chartCk_iff_of_forall_mem_nhds (k : ℕ∞) {κ : Type*} {c : κ
   exact (tendstoLocallyUniformlyOn_iff_forall_isCompact (isOpen_extChartAt_target x')).mp hloc
     K' hK't hK'
 
-/-- **Atlas independence of the chart Cᵏ topology.** The chart Cᵏ topology is the topology induced
-by the coordinate derivatives of order at most `k` in the charts at the points of any set `S`
-whose chart domains cover `M`. -/
+/-- *Atlas independence of the chart Cᵏ topology.* The chart Cᵏ topology is the topology induced by
+the coordinate derivatives of order at most {lean}`k` in the charts at the points of any set
+{lean}`S` whose chart domains cover {lean}`M`. -/
 theorem chartCkTopology_eq_induced (k : ℕ∞) {S : Set M}
     (hS : ∀ y : M, ∃ x ∈ S, y ∈ (chartAt H x).source) :
     withMetricOperatorNorms E in
@@ -399,12 +411,12 @@ theorem chartCkTopology_eq_induced (k : ℕ∞) {S : Set M}
   have h : Tendsto F (comap F (𝓝 (F g₀))) (𝓝 (F g₀)) := tendsto_comap
   exact tendsto_pi_nhds.mp (tendsto_pi_nhds.mp h i.val.1) ⟨m, hm⟩
 
-/-- **Finite-atlas description of the chart Cᵏ topology.** On a compact manifold there are
-finitely many points `x` and compact sets `K x` in their chart targets such that metrics converge
-in the chart Cᵏ topology exactly when their coordinate derivatives of order at most `k` in these
-finitely many charts converge uniformly on these sets. The same finite atlas works for every
-order `k`. For finite `k` this is convergence for finitely many seminorms, the suprema over `K x`
-of the norms of these derivatives. -/
+/-- *Finite-atlas description of the chart Cᵏ topology.* On a compact manifold there are finitely
+many points $`x` and compact sets $`K(x)` in their chart targets such that metrics converge in the
+chart Cᵏ topology exactly when their coordinate derivatives of order at most $`k` in these finitely
+many charts converge uniformly on these sets. The same finite atlas works for every order $`k`. For
+finite $`k` this is convergence for finitely many seminorms, the suprema over $`K(x)` of the norms
+of these derivatives. -/
 theorem exists_finset_tendsto_chartCk_iff [CompactSpace M] :
     ∃ (s : Finset M) (K : M → Set E),
       (∀ x ∈ s, IsCompact (K x) ∧ K x ⊆ (extChartAt I x).target) ∧
@@ -448,9 +460,9 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {H' : Type*} [TopologicalSpace H'] {J : ModelWithCorners ℝ F H'} [J.Boundaryless]
   {N : Type*} [TopologicalSpace N] [ChartedSpace H' N] [IsManifold J ∞ N]
 
-/-- Pulling smooth metrics back along a diffeomorphism `Φ : M ≃ N` is a homeomorphism from the
-metrics on `N` to the metrics on `M`, for the chart Cᵏ topologies. Its inverse pulls back along
-`Φ.symm`. -/
+/-- Pulling smooth metrics back along a diffeomorphism $`\Phi : M \simeq N` is a homeomorphism from
+the metrics on {lean}`N` to the metrics on {lean}`M`, for the chart Cᵏ topologies. Its inverse pulls
+back along {lean}`Φ.symm`. -/
 def pullbackMetricHomeomorph (k : ℕ∞) (Φ : M ≃ₘ^∞⟮I, J⟯ N) :
     letI := chartCkTopology (I := J) (M := N) k
     letI := chartCkTopology (I := I) (M := M) k
@@ -471,15 +483,15 @@ def pullbackMetricHomeomorph (k : ℕ∞) (Φ : M ≃ₘ^∞⟮I, J⟯ N) :
     continuous_toFun := continuous_pullback_chartCk k _ _
     continuous_invFun := continuous_pullback_chartCk k _ _ }
 
-/-- The homeomorphism induced by a diffeomorphism `Φ` pulls metrics back along `Φ`. -/
+/-- The homeomorphism induced by a diffeomorphism {lean}`Φ` pulls metrics back along {lean}`Φ`. -/
 theorem pullbackMetricHomeomorph_apply (k : ℕ∞) (Φ : M ≃ₘ^∞⟮I, J⟯ N)
     (g : Bundle.ContMDiffRiemannianMetric J ∞ F (fun y : N ↦ TangentSpace J y))
     (hf : ContMDiff I J (∞ + 1) Φ) (hinj : ∀ x, Function.Injective (mfderiv I J Φ x)) :
     Φ.pullbackMetricHomeomorph k g = g.pullback Φ hf hinj :=
   (rfl)
 
-/-- The inverse of the homeomorphism induced by a diffeomorphism `Φ` pulls metrics back along
-`Φ.symm`. -/
+/-- The inverse of the homeomorphism induced by a diffeomorphism {lean}`Φ` pulls metrics back along
+{lean}`Φ.symm`. -/
 theorem pullbackMetricHomeomorph_symm_apply (k : ℕ∞) (Φ : M ≃ₘ^∞⟮I, J⟯ N)
     (g : Bundle.ContMDiffRiemannianMetric I ∞ E (fun x : M ↦ TangentSpace I x))
     (hf : ContMDiff J I (∞ + 1) Φ.symm) (hinj : ∀ y, Function.Injective (mfderiv J I Φ.symm y)) :
@@ -488,8 +500,8 @@ theorem pullbackMetricHomeomorph_symm_apply (k : ℕ∞) (Φ : M ≃ₘ^∞⟮I,
     (Φ.pullbackMetricHomeomorph k).symm g = g.pullback Φ.symm hf hinj :=
   (rfl)
 
-/-- The metric induced by `Φ` pairs two tangent vectors as `g` pairs their images under the
-differential of `Φ`. -/
+/-- The metric induced by {lean}`Φ` pairs two tangent vectors as {lean}`g` pairs their images under
+the differential of {lean}`Φ`. -/
 @[simp]
 theorem pullbackMetricHomeomorph_apply_inner (k : ℕ∞) (Φ : M ≃ₘ^∞⟮I, J⟯ N)
     (g : Bundle.ContMDiffRiemannianMetric J ∞ F (fun y : N ↦ TangentSpace J y)) (x : M)
@@ -498,8 +510,8 @@ theorem pullbackMetricHomeomorph_apply_inner (k : ℕ∞) (Φ : M ≃ₘ^∞⟮I
       g.inner (Φ x) (mfderiv I J Φ x v) (mfderiv I J Φ x w) :=
   pullback_inner ..
 
-/-- The metric induced by the inverse of `Φ` pairs two tangent vectors as `g` pairs their images
-under the differential of `Φ.symm`. -/
+/-- The metric induced by the inverse of {lean}`Φ` pairs two tangent vectors as {lean}`g` pairs
+their images under the differential of {lean}`Φ.symm`. -/
 @[simp]
 theorem pullbackMetricHomeomorph_symm_apply_inner (k : ℕ∞) (Φ : M ≃ₘ^∞⟮I, J⟯ N)
     (g : Bundle.ContMDiffRiemannianMetric I ∞ E (fun x : M ↦ TangentSpace I x)) (y : N)

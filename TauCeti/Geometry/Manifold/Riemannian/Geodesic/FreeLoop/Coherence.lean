@@ -11,68 +11,76 @@ public import TauCeti.Topology.Homotopy.Path
 public import TauCeti.Topology.PathSpace.Moore.Reparametrization
 import Mathlib.AlgebraicTopology.FundamentalGroupoid.InducedMaps
 import TauCeti.Data.Fin.PartialProd
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coherence of the broken-geodesic approximation of the free loop space
 
-Let `M` be a Riemannian manifold whose distance is the Riemannian distance, and let `r` be a radius
-such that the tangent ball of radius `r` at every point is a normal domain. The closed broken
-geodesics through the tuples of the distance cuts `𝓛ⁿM` form a cocone `geoⁿ : 𝓛ⁿM → 𝓛M` over
-the sequence of distance cuts (`TauCeti.Manifold.cyclicDistanceCutCocone`). This file proves that
-it approximates the free loop space coherently on compact sets
-(`TauCeti.Manifold.isCoherentCompactApprox_cyclicDistanceCutCocone`), in the sense of
-`CategoryTheory.Limits.Cocone.IsCoherentCompactApprox`. So do its restrictions to a union `S` of
-path components of the free loop space, such as the contractible loops `𝓛₀M`, by
-`CategoryTheory.Limits.Cocone.IsCoherentCompactApprox.restrictPreimage`. This controls base
+Let $`M` be a Riemannian manifold whose distance is the Riemannian distance, and let $`r` be a
+radius such that the tangent ball of radius $`r` at every point is a normal domain. The closed
+broken geodesics through the tuples of the distance cuts $`\mathcal{L}^nM` form a cocone
+$`\operatorname{geo}^n : \mathcal{L}^nM \to \mathcal{L}M` over the sequence of distance cuts
+({name}`TauCeti.Manifold.cyclicDistanceCutCocone`). This file proves that it approximates the free
+loop space coherently on compact sets
+({forward}`TauCeti.Manifold.isCoherentCompactApprox_cyclicDistanceCutCocone`), in the sense of
+{name}`CategoryTheory.Limits.Cocone.IsCoherentCompactApprox`. So do its restrictions to a union $`S`
+of path components of the free loop space, such as the contractible loops $`\mathcal{L}_0M`, by
+{name}`CategoryTheory.Limits.Cocone.IsCoherentCompactApprox.restrictPreimage`. This controls base
 points: it gives the homotopy groups of the free loop space
-(`TauCeti.Geometry.Manifold.Riemannian.Geodesic.FreeLoop.HomotopyClass`) and its homology with
-local coefficients (`TauCeti.Geometry.Manifold.Riemannian.Geodesic.FreeLoop.LocalCoefficients`).
+({module -checked}`TauCeti.Geometry.Manifold.Riemannian.Geodesic.FreeLoop.HomotopyClass`) and its
+homology with local coefficients
+({module -checked}`TauCeti.Geometry.Manifold.Riemannian.Geodesic.FreeLoop.LocalCoefficients`).
 
-The coherence concerns the two homotopies of the approximation: at a late stage `𝓛ᵐM`, the
-homotopy `G` from the broken geodesics through the samples of a loop to the loop itself, and the
-homotopy `H` sliding the vertices of a tuple `q` of `𝓛ᵐM` along its broken geodesic `γ` to the
-samples of `γ`, must agree over `𝓛M`: the path traced by `geoᵐ ∘ H` from `γ` must be homotopic,
-with fixed end points, to the path traced by `G` at `γ`
-(`TauCeti.Manifold.homotopic_map_evalAt_cyclicDistanceCutSampleBrokenGeodesicHomotopy`).
+The coherence concerns the two homotopies of the approximation: at a late stage $`\mathcal{L}^mM`,
+the homotopy $`G` from the broken geodesics through the samples of a loop to the loop itself, and
+the homotopy $`H` sliding the vertices of a tuple $`q` of $`\mathcal{L}^mM` along its broken
+geodesic $`\gamma` to the samples of $`\gamma`, must agree over $`\mathcal{L}M`: the path traced by
+$`\operatorname{geo}^m \circ H` from $`\gamma` must be homotopic, with fixed end points, to the path
+traced by $`G` at $`\gamma`
+({forward}`TauCeti.Manifold.homotopic_map_evalAt_cyclicDistanceCutSampleBrokenGeodesicHomotopy`).
 
-The proof reparametrizes `γ` by time maps (`TauCeti.MooreFreeLoopSpace.reparam`), the paths
-`g : I → ℝ` from `0` to the length `L` of `γ`, which form a convex and hence simply connected set.
+The proof reparametrizes $`\gamma` by time maps ({name}`TauCeti.MooreFreeLoopSpace.reparam`), the
+paths $`g : I \to \mathbb{R}` from $`0` to the length $`L` of $`\gamma`, which form a convex and
+hence simply connected set.
 
-* Read on the unit interval, a tuple of times `τ₀ ≤ ⋯ ≤ τₘ` is a time map with arcs of equal
-  duration, and the reparametrization of `γ` by it has the samples `γ(τⱼ)`. Along the segment of
-  time maps from the vertex times of `q` to the time map `s ↦ L s`, the samples of the
-  reparametrized loops are exactly the slid vertices.
-* At the vertex times, `γ` is reparametrized into the closed broken geodesic through `q` with arcs
-  of equal duration. Straightening its arcs only reparametrizes it, since the radial geodesic from
-  a vertex to a point of its arc runs along that arc
-  (`TauCeti.Manifold.geodesicInterpolation_brokenGeodesicLoop_apply`), and changing the durations
-  of the arcs only reparametrizes it too. So `G` at this loop runs along reparametrizations of `γ`.
-* The square of `G` along the path of reparametrized loops
-  (`Path.Homotopic.map_trans_evalAt`) has these two paths of reparametrizations as one pair of
-  sides, which are homotopic because the time maps are simply connected, and `geoᵐ ∘ H` and the
-  path of `G` at `γ` as the other pair.
+* Read on the unit interval, a tuple of times $`\tau_0 \le \cdots \le \tau_m` is a time map with
+  arcs of equal duration, and the reparametrization of $`\gamma` by it has the samples
+  $`\gamma(\tau_j)`. Along the segment of time maps from the vertex times of $`q` to the time map
+  $`s \mapsto L s`, the samples of the reparametrized loops are exactly the slid vertices.
+* At the vertex times, $`\gamma` is reparametrized into the closed broken geodesic through $`q` with
+  arcs of equal duration. Straightening its arcs only reparametrizes it, since the radial geodesic
+  from a vertex to a point of its arc runs along that arc
+  ({name}`TauCeti.Manifold.geodesicInterpolation_brokenGeodesicLoop_apply`), and changing the
+  durations of the arcs only reparametrizes it too. So $`G` at this loop runs along
+  reparametrizations of $`\gamma`.
+* The square of $`G` along the path of reparametrized loops
+  ({name}`Path.Homotopic.map_trans_evalAt`) has these two paths of reparametrizations as one pair of
+  sides, which are homotopic because the time maps are simply connected, and
+  $`\operatorname{geo}^m \circ H` and the path of $`G` at $`\gamma` as the other pair.
 
-Every loop of the square is based at the first vertex `x` of `q`: the reparametrizations of `γ`
-keep its base point (`TauCeti.MooreFreeLoopSpace.basepoint_reparam`), and so does the
-straightening. So the square is run in the Moore loops based at `x`, and the two paths are
+Every loop of the square is based at the first vertex $`x` of $`q`: the reparametrizations of
+$`\gamma` keep its base point ({name}`TauCeti.MooreFreeLoopSpace.basepoint_reparam`), and so does
+the straightening. So the square is run in the Moore loops based at $`x`, and the two paths are
 homotopic through based loops
-(`TauCeti.Manifold.homotopic_of_toFreeLoop_eq_cyclicDistanceCutSampleBrokenGeodesicHomotopy`);
+({forward}`TauCeti.Manifold.homotopic_of_toFreeLoop_eq_cyclicDistanceCutSampleBrokenGeodesicHomotopy`);
 reading this homotopy in the free loop space gives the free statement. The based statement is the
-one the coherence of the approximation of the based loop space needs, since a homotopy of free
-loops between two paths of based loops need not keep the base point.
+one the coherence of the approximation of the based loop space needs, since a homotopy of free loops
+between two paths of based loops need not keep the base point.
 
 ## Main results
 
-* `TauCeti.Manifold.homotopic_map_evalAt_cyclicDistanceCutSampleBrokenGeodesicHomotopy`: sliding
-  the vertices and straightening the arcs agree up to homotopy.
-* `TauCeti.Manifold.homotopic_of_toFreeLoop_eq_cyclicDistanceCutSampleBrokenGeodesicHomotopy`: they
-  agree up to homotopy through loops based at the first vertex.
-* `TauCeti.Manifold.isCoherentCompactApprox_cyclicDistanceCutCocone`: the broken geodesics
+* {forward}`TauCeti.Manifold.homotopic_map_evalAt_cyclicDistanceCutSampleBrokenGeodesicHomotopy`:
+  sliding the vertices and straightening the arcs agree up to homotopy.
+* {forward}`TauCeti.Manifold.homotopic_of_toFreeLoop_eq_cyclicDistanceCutSampleBrokenGeodesicHomotopy`:
+  they agree up to homotopy through loops based at the first vertex.
+* {forward}`TauCeti.Manifold.isCoherentCompactApprox_cyclicDistanceCutCocone`: the broken geodesics
   approximate the free loop space coherently on compact sets.
 
 ## References
 
-* M. Abouzaid, *Symplectic cohomology and Viterbo's theorem*, in *Free loop spaces in geometry and
+* M. Abouzaid, _Symplectic cohomology and Viterbo's theorem_, in *Free loop spaces in geometry and
   topology*, IRMA Lect. Math. Theor. Phys. 24, Eur. Math. Soc., 2015, §11.2, Proposition 11.2.4.
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Morse homology with differential graded
   coefficients*, Progress in Mathematics 360, Birkhäuser, 2025, §13.2, Propositions 13.2.2 and
@@ -107,17 +115,18 @@ section TimeMap
 variable {m : ℕ} {δ : Fin (m + 1) → ℝ} (hδ : ∀ i, δ i < r) (q : cyclicDistanceCut (X := M) δ)
 
 include hδ in
-/-- Consecutive vertices of `q` are less than `r` apart. -/
+/-- Consecutive vertices of {lean}`q` are less than {lean}`r` apart. -/
 private theorem dist_val_sub_one_lt (i : Fin (m + 1)) : dist (q.val i) (q.val (i - 1)) < r :=
   (mem_cyclicDistanceCut.1 q.property i).trans_lt (hδ i)
 
 include hδ in
-/-- Consecutive vertices of `q` are less than `r` apart, read forwards. -/
+/-- Consecutive vertices of {lean}`q` are less than {lean}`r` apart, read forwards. -/
 private theorem dist_val_add_one_lt (i : Fin (m + 1)) : dist (q.val i) (q.val (i + 1)) < r :=
   dist_add_one_lt_of_forall_dist_sub_one_lt (dist_val_sub_one_lt hδ q) i
 
-/-- The time `d(q 0, q 1) + ⋯ + d(q (j - 1), q j)` at which the closed broken geodesic through `q`
-passes through its `j`-th vertex, the last one being `q 0` again at the length of the loop. -/
+/-- The time $`d(q 0, q 1) + \cdots + d(q (j - 1), q j)` at which the closed broken geodesic through
+{lean}`q` passes through its {lean}`j`-th vertex, the last one being $`q(0)` again at the length of
+the loop. -/
 private def vertexTime (j : Fin (m + 2)) : ℝ :=
   (Fin.partialSum (fun k ↦ nnDist (q.val k) (q.val (k + 1))) j : ℝ≥0)
 
@@ -132,7 +141,7 @@ private theorem vertexTime_last :
     vertexTime q (Fin.last (m + 1)) = (cyclicDistanceCutBrokenGeodesic hr hδ q).length := by
   rw [vertexTime, cyclicDistanceCutBrokenGeodesic_apply, length_brokenGeodesicLoop_eq_partialSum]
 
-/-- An edge of the broken geodesic through `q` is at most its length. -/
+/-- An edge of the broken geodesic through {lean}`q` is at most its length. -/
 private theorem nnDist_le_length (i : Fin (m + 1)) :
     nnDist (q.val i) (q.val (i + 1)) ≤ (cyclicDistanceCutBrokenGeodesic hr hδ q).length := by
   rw [cyclicDistanceCutBrokenGeodesic_apply, length_brokenGeodesicLoop_eq_partialSum,
@@ -140,7 +149,7 @@ private theorem nnDist_le_length (i : Fin (m + 1)) :
   exact Finset.single_le_sum (f := fun k ↦ nnDist (q.val k) (q.val (k + 1)))
     (fun _ _ ↦ by positivity) (Finset.mem_univ i)
 
-/-- If the loop through `q` has length zero, consecutive vertex times agree. -/
+/-- If the loop through {lean}`q` has length zero, consecutive vertex times agree. -/
 private theorem vertexTime_succ_of_length_eq_zero (i : Fin (m + 1))
     (h : (cyclicDistanceCutBrokenGeodesic hr hδ q).length / (m + 1) = 0) :
     vertexTime q i.castSucc = vertexTime q i.succ := by
@@ -149,7 +158,7 @@ private theorem vertexTime_succ_of_length_eq_zero (i : Fin (m + 1))
   rw [vertexTime_succ, nonpos_iff_eq_zero.1 ((nnDist_le_length hr hδ q i).trans hL.le),
     NNReal.coe_zero, add_zero]
 
-/-- The vertex times, with arcs of equal duration, as a broken Moore path in `ℝ`. -/
+/-- The vertex times, with arcs of equal duration, as a broken Moore path in $`\mathbb{R}`. -/
 private def vertexTimePath : MoorePath ℝ :=
   brokenMoorePath isPathInterpolation_segment (m + 1) (vertexTime q)
     (fun _ ↦ (cyclicDistanceCutBrokenGeodesic hr hδ q).length / (m + 1)) fun i ↦
@@ -160,7 +169,7 @@ private theorem length_vertexTimePath :
   rw [vertexTimePath, length_brokenMoorePath, Finset.sum_const, Finset.card_univ,
     Fintype.card_fin, nsmul_eq_mul, Nat.cast_succ, mul_div_cancel₀ _ (by positivity)]
 
-/-- The vertex time path passes through the `j`-th vertex time at `j / (m + 1)`. -/
+/-- The vertex time path passes through the {lean}`j`-th vertex time at $`j / (m + 1)`. -/
 private theorem toUnitPath_vertexTimePath_arcPoint (j : Fin (m + 2)) :
     (vertexTimePath hr hδ q).toUnitPath (unitInterval.arcPoint (m + 1) j 0) = vertexTime q j := by
   induction j using Fin.lastCases with
@@ -181,8 +190,8 @@ private theorem toUnitPath_vertexTimePath_arcPoint (j : Fin (m + 2)) :
       MoorePath.rescale_apply, mul_zero, zero_div, MoorePath.ofUnitPath_apply]
     simp
 
-/-- The vertex times of the closed broken geodesic through `q`, run with arcs of equal duration on
-the unit interval, as a time map of its duration. -/
+/-- The vertex times of the closed broken geodesic through {lean}`q`, run with arcs of equal
+duration on the unit interval, as a time map of its duration. -/
 private def vertexTimeMap :
     MooreFreeLoopSpace.timeMaps (cyclicDistanceCutBrokenGeodesic hr hδ q).length :=
   ⟨(vertexTimePath hr hδ q).toUnitPath, MooreFreeLoopSpace.mem_timeMaps.2 ⟨by
@@ -218,8 +227,8 @@ private theorem brokenPath_vertexTimeMap :
   congr 2
   exact brokenMoorePath_congr _ _ _ rfl (funext fun _ ↦ by rw [length_vertexTimePath])
 
-/-- On its `i`-th arc the vertex time map runs at constant speed from the `i`-th vertex time to
-the next one. -/
+/-- On its {lean}`i`-th arc the vertex time map runs at constant speed from the {lean}`i`-th vertex
+time to the next one. -/
 private theorem vertexTimeMap_arcPoint (i : Fin (m + 1)) (a : unitInterval) :
     (vertexTimeMap hr hδ q : C(unitInterval, ℝ)) (unitInterval.arcPoint (m + 1) i a) =
       vertexTime q i.castSucc + a * nnDist (q.val i) (q.val (i + 1)) := by
@@ -234,9 +243,10 @@ private theorem vertexTimeMap_arcPoint (i : Fin (m + 1)) (a : unitInterval) :
     AffineMap.lineMap_apply_module, smul_eq_mul]
   ring
 
-/-- **The arcs of the vertex time map are carried to radial geodesics.** Along the closed broken
-geodesic `γ` through `q`, the segment from the `i`-th vertex time to any time of the `i`-th arc of
-the vertex time map is carried to the radial geodesic between the corresponding points of `γ`. -/
+/-- *The arcs of the vertex time map are carried to radial geodesics.* Along the closed broken
+geodesic $`\gamma` through {lean}`q`, the segment from the {lean}`i`-th vertex time to any time of
+the {lean}`i`-th arc of the vertex time map is carried to the radial geodesic between the
+corresponding points of $`\gamma`. -/
 private theorem geodesicInterpolation_extend_vertexTimeMap {i : ℕ} (hi : i < m + 1)
     (a : unitInterval) :
     geodesicInterpolation hr
@@ -274,15 +284,15 @@ private theorem geodesicInterpolation_extend_vertexTimeMap {i : ℕ} (hi : i < m
     ring
   rw [hu, MoorePath.extend_coe, cyclicDistanceCutBrokenGeodesic_apply]
 
-/-- The closed broken geodesic through `q` is at `q i` at the `i`-th vertex time. -/
+/-- The closed broken geodesic through {lean}`q` is at $`q(i)` at the {lean}`i`-th vertex time. -/
 private theorem extend_vertexTime_castSucc (i : Fin (m + 1)) :
     (cyclicDistanceCutBrokenGeodesic hr hδ q).toMoorePath.extend (vertexTime q i.castSucc) =
       q.val i := by
   rw [vertexTime, MoorePath.extend_coe, cyclicDistanceCutBrokenGeodesic_apply,
     brokenGeodesicLoop_apply_partialSum]
 
-/-- The closed broken geodesic through `q` is at `q (i + 1)` at the `(i + 1)`-st vertex time, the
-last one being `q 0`. -/
+/-- The closed broken geodesic through {lean}`q` is at $`q(i + 1)` at the $`(i + 1)`-st vertex time,
+the last one being $`q(0)`. -/
 private theorem extend_vertexTime_succ (i : Fin (m + 1)) :
     (cyclicDistanceCutBrokenGeodesic hr hδ q).toMoorePath.extend (vertexTime q i.succ) =
       q.val (i + 1) := by
@@ -293,8 +303,8 @@ private theorem extend_vertexTime_succ (i : Fin (m + 1)) :
     ⟨(q.val i, q.val (i + 1)), dist_val_add_one_lt hδ q i⟩
   rwa [MoorePath.target_def, length_geodesicSegment] at h
 
-/-- The closed sampled vertices of the reparametrization of `γ` by the vertex time map are the
-points of `γ` at the vertex times. -/
+/-- The closed sampled vertices of the reparametrization of $`\gamma` by the vertex time map are the
+points of $`\gamma` at the vertex times. -/
 private theorem closedSample_reparam_vertexTimeMap (j : Fin (m + 2)) :
     ((cyclicDistanceCutBrokenGeodesic hr hδ q).reparam (vertexTimeMap hr hδ q)).closedSample
       (m + 1) j =
@@ -313,7 +323,7 @@ private def straightenVertexTimeMap : C(unitInterval × unitInterval, ℝ) :=
       fun _ _ _ _ ↦ trivial).comp (by fun_prop : Continuous fun p : unitInterval × unitInterval ↦
         ((), p.1, p.2))⟩
 
-/-- The straightened vertex time map at time `t`, a time map. -/
+/-- The straightened vertex time map at time {lean}`t`, a time map. -/
 private def straightenedTimeMap (t : unitInterval) :
     MooreFreeLoopSpace.timeMaps (cyclicDistanceCutBrokenGeodesic hr hδ q).length :=
   ⟨(straightenVertexTimeMap hr hδ q).curry t, MooreFreeLoopSpace.mem_timeMaps.2
@@ -343,7 +353,7 @@ private theorem straightenTimeMapPath_apply (t : unitInterval) :
     straightenTimeMapPath hr hδ q t = straightenedTimeMap hr hδ q t :=
   (rfl)
 
-/-- **Straightening the reparametrization by the vertex time map** is reparametrizing by the
+/-- *Straightening the reparametrization by the vertex time map* is reparametrizing by the
 straightened vertex time map. -/
 private theorem arcStraighteningMap_reparam_vertexTimeMap
     (hA : (cyclicDistanceCutBrokenGeodesic hr hδ q).reparam (vertexTimeMap hr hδ q) ∈
@@ -367,14 +377,14 @@ private theorem arcStraighteningMap_reparam_vertexTimeMap
 
 /-! #### Changing the durations of the arcs of the reparametrization -/
 
-/-- The sum of the edges of `q` is the length of the closed broken geodesic through it. -/
+/-- The sum of the edges of {lean}`q` is the length of the closed broken geodesic through it. -/
 private theorem sum_nnDist_eq_length :
     ∑ i, nnDist (q.val i) (q.val (i + 1)) = (cyclicDistanceCutBrokenGeodesic hr hδ q).length := by
   rw [cyclicDistanceCutBrokenGeodesic_apply, length_brokenGeodesicLoop_eq_partialSum,
     Fin.partialSum_last]
 
-/-- The durations of the arcs at the time `s` of the homotopy changing the durations of the
-reparametrization by the vertex time map: `(1 - s) L / (m + 1) + s d(q i, q (i + 1))`. -/
+/-- The durations of the arcs at the time {lean}`s` of the homotopy changing the durations of the
+reparametrization by the vertex time map: $`(1 - s) L / (m + 1) + s\, d(q(i), q(i + 1))`. -/
 private def durationTime (s : unitInterval) (i : Fin (m + 1)) : ℝ≥0 :=
   unitInterval.toNNReal (unitInterval.symm s) *
       ((cyclicDistanceCutBrokenGeodesic hr hδ q).length / (m + 1)) +
@@ -394,7 +404,7 @@ private theorem durationTime_one (i : Fin (m + 1)) :
     durationTime hr hδ q 1 i = nnDist (q.val i) (q.val (i + 1)) := by
   simp [durationTime]
 
-/-- The vertex times run with the durations of the arcs at the time `s`. -/
+/-- The vertex times run with the durations of the arcs at the time {lean}`s`. -/
 private def durationPath (s : unitInterval) : MoorePath ℝ :=
   brokenMoorePath isPathInterpolation_segment (m + 1) (vertexTime q) (durationTime hr hδ q s)
     fun i ↦ ⟨trivial, fun h ↦ by
@@ -409,7 +419,7 @@ private theorem length_durationPath (s : unitInterval) :
   rw [Nat.cast_succ, mul_div_cancel₀ _ (by positivity), ← add_mul, add_comm,
     unitInterval.toNNReal_add_toNNReal_symm, one_mul]
 
-/-- The durations at the time `s`, as a time map. -/
+/-- The durations at the time {lean}`s`, as a time map. -/
 private def durationTimeMap (s : unitInterval) :
     MooreFreeLoopSpace.timeMaps (cyclicDistanceCutBrokenGeodesic hr hδ q).length :=
   ⟨(durationPath hr hδ q s).toUnitPath, MooreFreeLoopSpace.mem_timeMaps.2 ⟨by
@@ -422,7 +432,7 @@ private theorem coe_durationTimeMap (s : unitInterval) :
   (rfl)
 
 /-- The homotopy changing the durations of the arcs, as a path of time maps from the vertex time
-map to the time map `s ↦ L s`. -/
+map to the time map $`s \mapsto L s`. -/
 private def durationTimeMapPath :
     Path (vertexTimeMap hr hδ q)
       (MooreFreeLoopSpace.mulTimeMap (cyclicDistanceCutBrokenGeodesic hr hδ q).length) where
@@ -455,7 +465,7 @@ private theorem durationTimeMapPath_apply (s : unitInterval) :
     durationTimeMapPath hr hδ q s = durationTimeMap hr hδ q s :=
   (rfl)
 
-/-- **Changing the durations of the arcs of the reparametrization by the vertex time map** is
+/-- *Changing the durations of the arcs of the reparametrization by the vertex time map* is
 reparametrizing by the time maps of the durations. -/
 private theorem brokenPathDurationHomotopy_reparam_vertexTimeMap
     (hA : (cyclicDistanceCutBrokenGeodesic hr hδ q).reparam (vertexTimeMap hr hδ q) ∈
@@ -508,8 +518,8 @@ private theorem brokenPathDurationHomotopy_reparam_vertexTimeMap
 
 /-! #### The slide as a segment of time maps -/
 
-/-- The segment of time maps from the vertex time map to `s ↦ L s`. Reparametrizing the closed
-broken geodesic through `q` along it samples the times of the slide of the vertices. -/
+/-- The segment of time maps from the vertex time map to $`s \mapsto L s`. Reparametrizing the
+closed broken geodesic through {lean}`q` along it samples the times of the slide of the vertices. -/
 private def slideTimeMapPath :
     Path (vertexTimeMap hr hδ q)
       (MooreFreeLoopSpace.mulTimeMap (cyclicDistanceCutBrokenGeodesic hr hδ q).length) where
@@ -531,8 +541,8 @@ private theorem coe_slideTimeMapPath_apply (u : unitInterval) :
           C(unitInterval, ℝ)) :=
   (rfl)
 
-/-- At the `j`-th vertex time of the subdivision, the slide time map is at the `j`-th time of the
-slide. -/
+/-- At the {lean}`j`-th vertex time of the subdivision, the slide time map is at the {lean}`j`-th
+time of the slide. -/
 private theorem slideTimeMapPath_apply_arcPoint_zero (u : unitInterval) (j : Fin (m + 1)) :
     (slideTimeMapPath hr hδ q u : C(unitInterval, ℝ)) (unitInterval.arcPoint (m + 1) j 0) =
       ((slideTimes hr hδ (k := 0) u q j : ℝ≥0) : ℝ) := by
@@ -557,7 +567,7 @@ private theorem sample_reparam_slideTimeMapPath (u : unitInterval) (j : Fin (m +
   rw [MoorePath.sample_eq_toUnitPath_arcPoint, MooreFreeLoopSpace.toUnitPath_reparam,
     ContinuousMap.comp_apply, slideTimeMapPath_apply_arcPoint_zero, MoorePath.extend_coe]
 
-/-- The closed broken geodesic through `q` is `1`-Lipschitz, also read on `ℝ`. -/
+/-- The closed broken geodesic through {lean}`q` is $`1`-Lipschitz, also read on $`\mathbb{R}`. -/
 private theorem lipschitzWith_extend_cyclicDistanceCutBrokenGeodesic :
     LipschitzWith 1 (cyclicDistanceCutBrokenGeodesic hr hδ q).toMoorePath.extend := by
   have h := (lipschitzWith_brokenGeodesicLoop hr m q.val (dist_val_sub_one_lt hδ q)).comp
@@ -570,7 +580,7 @@ private theorem lipschitzWith_extend_cyclicDistanceCutBrokenGeodesic :
   exact h
 
 /-- The reparametrizations along the slide time map have short arcs, provided that the loop is
-shorter than `(m + 1) r`. -/
+shorter than $`(m + 1) r`. -/
 private theorem reparam_slideTimeMapPath_mem_arcsWithin
     (hL : ((cyclicDistanceCutBrokenGeodesic hr hδ q).length : ℝ) < (m + 1) * r)
     (u : unitInterval) :
@@ -630,7 +640,7 @@ private theorem brokenGeodesicLoop_eq_of_eq {n : ℕ} {x y : Fin (n + 1) → M}
   subst h
   rfl
 
-/-- The reparametrization of `γ` by the vertex time map has short arcs. -/
+/-- The reparametrization of $`\gamma` by the vertex time map has short arcs. -/
 private theorem reparam_vertexTimeMap_mem_arcsWithin
     (hL : ((cyclicDistanceCutBrokenGeodesic hr hδ q).length : ℝ) < (m + 1) * r) :
     (cyclicDistanceCutBrokenGeodesic hr hδ q).reparam (vertexTimeMap hr hδ q) ∈
@@ -638,7 +648,7 @@ private theorem reparam_vertexTimeMap_mem_arcsWithin
   (slideTimeMapPath hr hδ q).source ▸ reparam_slideTimeMapPath_mem_arcsWithin hr hδ q hL 0
 
 /-- The loops reparametrized along the slide time map, as a path of loops with short arcs from the
-reparametrization by the vertex time map to `γ`. -/
+reparametrization by the vertex time map to $`\gamma`. -/
 private def slideLoopPath
     (hL : ((cyclicDistanceCutBrokenGeodesic hr hδ q).length : ℝ) < (m + 1) * r)
     (hγ : cyclicDistanceCutBrokenGeodesic hr hδ q ∈
@@ -660,8 +670,8 @@ private theorem coe_slideLoopPath_apply
       (cyclicDistanceCutBrokenGeodesic hr hδ q).reparam (slideTimeMapPath hr hδ q u) :=
   (rfl)
 
-/-- The broken geodesic through the samples of the reparametrization of `γ` by the vertex time map
-is `γ`. -/
+/-- The broken geodesic through the samples of the reparametrization of $`\gamma` by the vertex time
+map is $`\gamma`. -/
 private theorem sampleBrokenGeodesicLoop_reparam_vertexTimeMap
     (hL : ((cyclicDistanceCutBrokenGeodesic hr hδ q).length : ℝ) < (m + 1) * r) :
     sampleBrokenGeodesicLoop hr m ⟨_, reparam_vertexTimeMap_mem_arcsWithin hr hδ q hL⟩ =
@@ -677,9 +687,9 @@ private theorem sampleBrokenGeodesicLoop_reparam_vertexTimeMap
   have hj : (⟨j - 0, by omega⟩ : Fin (m + 1)) = j := Fin.ext (Nat.sub_zero _)
   rw [hj, cyclicDistanceCutBrokenGeodesic_apply, brokenGeodesicLoop_apply_partialSum]
 
-/-- Straightening the arcs of the reparametrization of `γ` by the vertex time map runs along the
-reparametrizations of `γ` by the straightened vertex time maps, and then by the time maps of the
-changing durations. -/
+/-- Straightening the arcs of the reparametrization of $`\gamma` by the vertex time map runs along
+the reparametrizations of $`\gamma` by the straightened vertex time maps, and then by the time maps
+of the changing durations. -/
 private theorem evalAt_sampleBrokenGeodesicLoopHomotopy_reparam_vertexTimeMap
     (hL : ((cyclicDistanceCutBrokenGeodesic hr hδ q).length : ℝ) < (m + 1) * r) :
     (sampleBrokenGeodesicLoopHomotopy hr m).evalAt
@@ -699,7 +709,7 @@ private theorem evalAt_sampleBrokenGeodesicLoopHomotopy_reparam_vertexTimeMap
       straightenTimeMapPath_apply]
   · rw [brokenPathDurationHomotopy_reparam_vertexTimeMap, durationTimeMapPath_apply]
 
-/-- The cut-offs of a slide bound the length of the loop below `(m + 1) r`. -/
+/-- The cut-offs of a slide bound the length of the loop below $`(m + 1) r`. -/
 private theorem length_lt_of_sum_le {δ' : Fin (m + 0 + 1) → ℝ} (hδ' : ∀ j, δ' j < r)
     (hm : ∀ j, ∑ i, δ i ≤ ((m + 0 + 1 : ℕ) : ℝ) * δ' j) :
     ((cyclicDistanceCutBrokenGeodesic hr hδ q).length : ℝ) < (m + 1) * r :=
@@ -712,8 +722,8 @@ private theorem length_lt_of_sum_le {δ' : Fin (m + 0 + 1) → ℝ} (hδ' : ∀ 
 
 /-! #### Within the loops based at the first vertex -/
 
-/-- The sampled vertices of the broken geodesics along the slide are those of the
-reparametrizations of `γ` along the slide time map, so the broken geodesics through them agree. -/
+/-- The sampled vertices of the broken geodesics along the slide are those of the reparametrizations
+of $`\gamma` along the slide time map, so the broken geodesics through them agree. -/
 private theorem cyclicDistanceCutBrokenGeodesic_slide_eq
     {δ' : Fin (m + 0 + 1) → ℝ} (hδ' : ∀ j, δ' j < r)
     (hδδ' : ∀ j : Fin (m + 0 + 1), δ ⟨j - 0, by omega⟩ ≤ δ' j)
@@ -731,20 +741,20 @@ private theorem cyclicDistanceCutBrokenGeodesic_slide_eq
   exact (sample_reparam_slideTimeMapPath hr hδ q u j).symm
 
 variable (m) in
-/-- The loops with `m + 1` short arcs based at `x`. -/
+/-- The loops with $`m + 1` short arcs based at {lean}`x`. -/
 private abbrev basedArcs (x : M) :
     Set (MooreFreeLoopSpace.arcsWithin {p : M × M | dist p.1 p.2 < r} (m + 1)) :=
   {γ | (γ : MooreFreeLoopSpace M).basepoint = x}
 
 variable (m) in
-/-- The loops with short arcs based at `x`, read as Moore loops at `x`. -/
+/-- The loops with short arcs based at {lean}`x`, read as Moore loops at {lean}`x`. -/
 private def basedArcsInclusion (x : M) : C(basedArcs (r := r) m x, MooreLoopSpace M x) :=
   MooreLoopSpace.codRestrictFreeLoop
     ((ContinuousMap.subtypeVal _).comp (ContinuousMap.subtypeVal _)) fun γ ↦ γ.property
 
 variable (m) in
-/-- The broken geodesics through the samples of the loops with short arcs based at `x`, read as
-Moore loops at `x`. -/
+/-- The broken geodesics through the samples of the loops with short arcs based at {lean}`x`, read
+as Moore loops at {lean}`x`. -/
 private def basedSampleBrokenGeodesicLoop (x : M) :
     C(basedArcs (r := r) m x, MooreLoopSpace M x) :=
   MooreLoopSpace.codRestrictFreeLoop
@@ -752,8 +762,8 @@ private def basedSampleBrokenGeodesicLoop (x : M) :
     fun γ ↦ (basepoint_sampleBrokenGeodesicLoop hr m γ.val).trans γ.property
 
 variable (m) in
-/-- The straightening homotopy of the loops with short arcs based at `x`, read in the Moore loops
-at `x`: it keeps the base point. -/
+/-- The straightening homotopy of the loops with short arcs based at {lean}`x`, read in the Moore
+loops at {lean}`x`: it keeps the base point. -/
 private def basedSampleBrokenGeodesicLoopHomotopy (x : M) :
     (basedArcsInclusion m x).Homotopy (basedSampleBrokenGeodesicLoop hr m x) :=
   MooreLoopSpace.codRestrictFreeLoopHomotopy
@@ -775,8 +785,8 @@ private theorem toFreeLoop_basedSampleBrokenGeodesicLoopHomotopy_apply {x : M}
       sampleBrokenGeodesicLoopHomotopy hr m (p.1, p.2.val) :=
   MooreLoopSpace.toFreeLoop_codRestrictFreeLoopHomotopy_apply _ _ p
 
-/-- The slide of the reparametrizations of `γ`, as a path of loops with short arcs based at the
-base point `x` of `γ`. -/
+/-- The slide of the reparametrizations of $`\gamma`, as a path of loops with short arcs based at
+the base point {lean}`x` of $`\gamma`. -/
 private def basedSlideLoopPath {x : M}
     (hL : ((cyclicDistanceCutBrokenGeodesic hr hδ q).length : ℝ) < (m + 1) * r)
     (hγ : cyclicDistanceCutBrokenGeodesic hr hδ q ∈
@@ -798,8 +808,8 @@ private theorem coe_basedSlideLoopPath_apply {x : M}
   (congrArg Subtype.val (Path.codRestrict_coe _ _ u)).trans
     (coe_slideLoopPath_apply hr hδ q hL hγ u)
 
-/-- The broken geodesic through the samples of the reparametrization of `γ` by the vertex time map
-is `γ`, read as Moore loops at `x`. -/
+/-- The broken geodesic through the samples of the reparametrization of $`\gamma` by the vertex time
+map is $`\gamma`, read as Moore loops at {lean}`x`. -/
 private theorem basedSampleBrokenGeodesicLoop_reparam_vertexTimeMap {x : M}
     (hL : ((cyclicDistanceCutBrokenGeodesic hr hδ q).length : ℝ) < (m + 1) * r)
     (hγ : cyclicDistanceCutBrokenGeodesic hr hδ q ∈
@@ -812,10 +822,10 @@ private theorem basedSampleBrokenGeodesicLoop_reparam_vertexTimeMap {x : M}
     rw [toFreeLoop_basedSampleBrokenGeodesicLoop_apply, toFreeLoop_basedArcsInclusion_apply]
     exact sampleBrokenGeodesicLoop_reparam_vertexTimeMap hr hδ q hL
 
-/-- **The square of the straightening homotopy along the slide, in the based loops.** The path of
-loops of the straightening homotopy at `γ` is homotopic, through loops based at the base point `x`
-of `γ`, to the path of broken geodesics through the samples of the reparametrizations of `γ` along
-the slide time map. -/
+/-- *The square of the straightening homotopy along the slide, in the based loops.* The path of
+loops of the straightening homotopy at $`\gamma` is homotopic, through loops based at the base point
+{lean}`x` of $`\gamma`, to the path of broken geodesics through the samples of the
+reparametrizations of $`\gamma` along the slide time map. -/
 private theorem homotopic_evalAt_basedSampleBrokenGeodesicLoopHomotopy {x : M}
     (hL : ((cyclicDistanceCutBrokenGeodesic hr hδ q).length : ℝ) < (m + 1) * r)
     (hγ : cyclicDistanceCutBrokenGeodesic hr hδ q ∈
@@ -861,16 +871,17 @@ private theorem homotopic_evalAt_basedSampleBrokenGeodesicLoopHomotopy {x : M}
     ((Path.Homotopic.map_trans_evalAt (basedSampleBrokenGeodesicLoopHomotopy hr m x) _).trans
       (Path.Homotopic.hcomp hside (Path.Homotopic.refl _)))
 
-/-- **Sliding the vertices and straightening the arcs agree up to homotopy through based loops.**
-Let `q` lie in a distance cut of stage `m` and let `γ` be the closed broken geodesic through it,
-with arcs short enough to be straightened. Every loop of the path of closed broken geodesics
-through the slid vertices of `q`, and every loop of the path straightening the arcs of `γ`, is
-based at the first vertex of `q`. Read in the Moore loops based at that point `x`, the two paths
-are homotopic with fixed end points: paths `P₁` and `P₂` of Moore loops at `x` whose loops are
-those of the two paths, read as free loops, are homotopic. The free form,
-`TauCeti.Manifold.homotopic_map_evalAt_cyclicDistanceCutSampleBrokenGeodesicHomotopy`, follows
-from it; the converse fails in general, since a homotopy of free loops need not keep the base
-point. -/
+/-- *Sliding the vertices and straightening the arcs agree up to homotopy through based loops.* Let
+{lean}`q` lie in a distance cut of stage {lean}`m` and let $`\gamma` be the closed broken geodesic
+through it, with arcs short enough to be straightened. Every loop of the path of closed broken
+geodesics through the slid vertices of {lean}`q`, and every loop of the path straightening the arcs
+of $`\gamma`, is based at the first vertex of {lean}`q`. Read in the Moore loops based at that point
+{lean}`x`, the two paths are homotopic with fixed end points: paths {lean}`P₁` and {lean}`P₂` of
+Moore loops at {lean}`x` whose loops are those of the two paths, read as free loops, are homotopic.
+The free form,
+{forward}`TauCeti.Manifold.homotopic_map_evalAt_cyclicDistanceCutSampleBrokenGeodesicHomotopy`,
+follows from it; the converse fails in general, since a homotopy of free loops need not keep the
+base point. -/
 theorem homotopic_of_toFreeLoop_eq_cyclicDistanceCutSampleBrokenGeodesicHomotopy
     {δ' : Fin (m + 0 + 1) → ℝ} (hδ' : ∀ j, δ' j < r)
     (hδδ' : ∀ j : Fin (m + 0 + 1), δ ⟨j - 0, by omega⟩ ≤ δ' j)
@@ -903,14 +914,14 @@ theorem homotopic_of_toFreeLoop_eq_cyclicDistanceCutSampleBrokenGeodesicHomotopy
   · rw [h₂, ContinuousMap.Homotopy.evalAt_apply,
       toFreeLoop_basedSampleBrokenGeodesicLoopHomotopy_apply]
 
-/-- **Sliding the vertices and straightening the arcs agree up to homotopy.** Let `q` lie in a
-distance cut of stage `m` and let `γ` be the closed broken geodesic through it, with arcs short
-enough to be straightened. Sliding the vertices `q` along `γ` to its equally spaced samples, and
-taking the closed broken geodesics through the slid vertices, is a path of loops from `γ` to the
-closed broken geodesic through the samples of `γ`. It is homotopic, with fixed end points, to the
-path of loops along which the arcs of `γ` are straightened between its samples and then run at
-unit speed. This is the coherence of the two homotopies of the compact-family approximation of the
-free loop space by broken geodesics. -/
+/-- *Sliding the vertices and straightening the arcs agree up to homotopy.* Let {lean}`q` lie in a
+distance cut of stage {lean}`m` and let $`\gamma` be the closed broken geodesic through it, with
+arcs short enough to be straightened. Sliding the vertices {lean}`q` along $`\gamma` to its equally
+spaced samples, and taking the closed broken geodesics through the slid vertices, is a path of loops
+from $`\gamma` to the closed broken geodesic through the samples of $`\gamma`. It is homotopic, with
+fixed end points, to the path of loops along which the arcs of $`\gamma` are straightened between
+its samples and then run at unit speed. This is the coherence of the two homotopies of the
+compact-family approximation of the free loop space by broken geodesics. -/
 theorem homotopic_map_evalAt_cyclicDistanceCutSampleBrokenGeodesicHomotopy
     {δ' : Fin (m + 0 + 1) → ℝ} (hδ' : ∀ j, δ' j < r)
     (hδδ' : ∀ j : Fin (m + 0 + 1), δ ⟨j - 0, by omega⟩ ≤ δ' j)
@@ -973,12 +984,13 @@ section Coherence
 variable {δ : (n : ℕ) → Fin (n + 1) → ℝ}
 
 include hr in
-/-- **The two homotopies of the approximation by broken geodesics are coherent.** For a compact
-family `K` of tuples of the distance cut `𝓛ʲM` and a compact family `K'` of free loops containing
-their broken geodesics, at a late enough stage `𝓛ᵐM`: the samples `e` of the loops of `K'`, the
-homotopy `G` straightening the loops of `K'` into the broken geodesics through their samples, and
-the homotopy `H` sliding the vertices of the repeated tuples of `K` to the samples of their broken
-geodesics agree over the free loop space up to homotopy with fixed end points. -/
+/-- *The two homotopies of the approximation by broken geodesics are coherent.* For a compact family
+$`K` of tuples of the distance cut $`\mathcal{L}^jM` and a compact family $`K'` of free loops
+containing their broken geodesics, at a late enough stage $`\mathcal{L}^mM`: the samples $`e` of the
+loops of $`K'`, the homotopy $`G` straightening the loops of $`K'` into the broken geodesics through
+their samples, and the homotopy {lean}`H` sliding the vertices of the repeated tuples of $`K` to the
+samples of their broken geodesics agree over the free loop space up to homotopy with fixed end
+points. -/
 theorem isCoherentCompactApprox_cyclicDistanceCutCocone (hpos : 0 < δ 0 0)
     (hlt : ∀ n i, δ n i < r) (hδ : ∀ n i j, δ n i ≤ δ (n + 1) j) :
     (cyclicDistanceCutCocone hr hlt hpos.le hδ).IsCoherentCompactApprox := by

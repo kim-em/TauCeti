@@ -9,18 +9,20 @@ public import TauCeti.Geometry.Manifold.Riemannian.OneForm.Pullback
 public import TauCeti.Geometry.Manifold.Riemannian.OneForm.Trajectory
 public import TauCeti.Geometry.Manifold.Riemannian.ArcLength
 
+set_option doc.verso true
+
 /-!
 # Length of negative-dual trajectories away from zeros
 
-A lower bound `c > 0` for the norm of a one-form's metric dual bounds trajectory length by the
-potential drop divided by `c`. The bound also applies to just the times spent away from zeros,
+A lower bound $`c > 0` for the norm of a one-form's metric dual bounds trajectory length by the
+potential drop divided by $`c`. The bound also applies to just the times spent away from zeros,
 even when the trajectory returns to a critical neighborhood between those times. A compact
 region disjoint from the zero locus supplies a uniform positive lower bound. On a Riemannian
 covering the same constant applies to trajectories on every sheet over this region.
 
 ## References
 
-* M. Hutchings, *Reidemeister torsion in generalized Morse theory*, Forum Math. 14 (2002),
+* M. Hutchings, _Reidemeister torsion in generalized Morse theory_, Forum Math. 14 (2002),
   §1.3, p. 212.
 -/
 
@@ -39,8 +41,8 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {α : RoughForm I M ℝ 1} {f : M → ℝ} {U : Set M} {γ : ℝ → M}
   {s T : Set ℝ} {a b c : ℝ}
 
-/-- On any measurable selection of interior times where the dual norm is at least `c > 0`,
-the length of a negative-dual trajectory is bounded by its total potential drop divided by `c`.
+/-- On any measurable selection of interior times where the dual norm is at least $`c > 0`, the
+length of a negative-dual trajectory is bounded by its total potential drop divided by {lean}`c`.
 The primitive is only required on the region containing the finite trajectory segment. -/
 theorem IsPrimitiveOn.setLIntegral_enorm_curveVelocity_le_of_le_norm_metricDual
     (hf : IsPrimitiveOn α f U) (hα : IsSmoothForm I 0 α)
@@ -83,8 +85,8 @@ theorem IsPrimitiveOn.setLIntegral_enorm_curveVelocity_le_of_le_norm_metricDual
       rw [← ofReal_integral_eq_lintegral_ofReal hint
         (Eventually.of_forall fun t ↦ div_nonneg (sq_nonneg _) hc.le), heq]
 
-/-- If a whole trajectory segment stays where the dual norm is at least `c > 0`, its native
-Riemannian path length is bounded by the potential drop divided by `c`. -/
+/-- If a whole trajectory segment stays where the dual norm is at least $`c > 0`, its native
+Riemannian path length is bounded by the potential drop divided by {lean}`c`. -/
 theorem IsPrimitiveOn.pathELength_le_of_le_norm_metricDual
     (hf : IsPrimitiveOn α f U) (hα : IsSmoothForm I 0 α)
     (hγ : IsMIntegralCurveOn γ (-α.metricDual) s) (hU : MapsTo γ (Icc a b) U)

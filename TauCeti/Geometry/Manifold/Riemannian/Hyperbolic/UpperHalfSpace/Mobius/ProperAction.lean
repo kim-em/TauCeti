@@ -8,41 +8,52 @@ module
 public import Mathlib.Topology.Algebra.Group.Matrix
 public import Mathlib.Topology.Algebra.ProperAction.Basic
 public import TauCeti.Geometry.Manifold.Riemannian.Hyperbolic.UpperHalfSpace.Mobius.Distance
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The proper action of `PSL(2, ℂ)` on hyperbolic three-space
+# The proper action of $`\operatorname{PSL}(2, \mathbb{C})` on hyperbolic three-space
 
-The Möbius action of `SL(2, ℂ)` on hyperbolic three-space `ℍ³ = UpperHalfSpace ℂ` is jointly
-continuous, and it is proper: the orbit map `A ↦ A • basePoint` at the base point `(0, 1)` is a
-proper map. The reason is the distance formula
+The Möbius action of $`\operatorname{SL}(2, \mathbb{C})` on hyperbolic three-space $`\mathbb{H}^3` =
+{lean}`TauCeti.UpperHalfSpace ℂ` is jointly continuous, and it is proper: the orbit map
+{lean}`fun A : Matrix.SpecialLinearGroup (Fin 2) ℂ ↦ A • (TauCeti.UpperHalfSpace.basePoint : TauCeti.UpperHalfSpace ℂ)`
+at the base point $`(0, 1)` is a proper map. The reason is the distance formula
 
-`cosh (dist (A • basePoint) basePoint) = (|a|² + |b|² + |c|² + |d|²) / 2`
+$`\cosh(\operatorname{dist}(A \cdot \operatorname{basePoint}, \operatorname{basePoint})) = (|a|^2 + |b|^2 + |c|^2 + |d|^2) / 2`
 
-for `A = (a b; c d)` (`TauCeti.UpperHalfSpace.cosh_dist_smul_basePoint`), so the matrices
-carrying the base point into a bounded set have bounded entries. Both properties descend to
-`PSL(2, ℂ)` along the open quotient map `SL(2, ℂ) → PSL(2, ℂ)`.
+for $`A = \begin{pmatrix} a & b \\ c & d \end{pmatrix}`
+({forward}`TauCeti.UpperHalfSpace.cosh_dist_smul_basePoint`), so the matrices carrying the base
+point into a bounded set have bounded entries. Both properties descend to
+$`\operatorname{PSL}(2, \mathbb{C})` along the open quotient map
+$`\operatorname{SL}(2, \mathbb{C}) \to \operatorname{PSL}(2, \mathbb{C})`.
 
-Properness of the action is what makes discrete subgroups of `PSL(2, ℂ)`, the Kleinian groups,
-act properly discontinuously on `ℍ³`; it is the three-dimensional counterpart of Mathlib's
-`UpperHalfPlane.instProperSMul` for `SL(2, ℝ)` acting on the upper half-plane.
+Properness of the action is what makes discrete subgroups of $`\operatorname{PSL}(2, \mathbb{C})`,
+the Kleinian groups, act properly discontinuously on $`\mathbb{H}^3`; it is the three-dimensional
+counterpart of Mathlib's {name}`UpperHalfPlane.instProperSMul` for
+$`\operatorname{SL}(2, \mathbb{R})` acting on the upper half-plane.
 
 ## Main results
 
-* `ContinuousSMul SL(2, ℂ) (UpperHalfSpace ℂ)` and `ContinuousSMul PSL(2, ℂ) (UpperHalfSpace ℂ)`:
-  the Möbius action is jointly continuous.
-* `TauCeti.UpperHalfSpace.cosh_dist_smul_basePoint`: the displacement of the base point by `A` in
-  terms of the entries of `A`.
-* `TauCeti.UpperHalfSpace.isProperMap_smul_basePoint`,
-  `TauCeti.UpperHalfSpace.isProperMap_psl_smul_basePoint`: the orbit maps at the base point are
-  proper.
-* `ProperSMul SL(2, ℂ) (UpperHalfSpace ℂ)` and `ProperSMul PSL(2, ℂ) (UpperHalfSpace ℂ)`: the
-  Möbius action is proper.
+* {name}`ContinuousSMul` for $`\operatorname{SL}(2, \mathbb{C})` acting on
+  {lean}`TauCeti.UpperHalfSpace ℂ` and {name}`ContinuousSMul` for
+  $`\operatorname{PSL}(2, \mathbb{C})` acting on {lean}`TauCeti.UpperHalfSpace ℂ`: the Möbius action
+  is jointly continuous.
+* {forward}`TauCeti.UpperHalfSpace.cosh_dist_smul_basePoint`: the displacement of the base point by
+  $`A` in terms of the entries of $`A`.
+* {forward}`TauCeti.UpperHalfSpace.isProperMap_smul_basePoint`,
+  {forward}`TauCeti.UpperHalfSpace.isProperMap_psl_smul_basePoint`: the orbit maps at the base point
+  are proper.
+* {name}`ProperSMul` for $`\operatorname{SL}(2, \mathbb{C})` acting on
+  {lean}`TauCeti.UpperHalfSpace ℂ` and {name}`ProperSMul` for $`\operatorname{PSL}(2, \mathbb{C})`
+  acting on {lean}`TauCeti.UpperHalfSpace ℂ`: the Möbius action is proper.
 
 ## References
 
-* J. Elstrodt, F. Grunewald, J. Mennicke, *Groups Acting on Hyperbolic Space*, Springer (1998),
-  Chapter 1, Proposition 1.6 (the distance formula `2 cosh d(j, A j) = ‖A‖²`) and §2.1 (discrete
-  subgroups of `PSL(2, ℂ)` act properly discontinuously on `ℍ³`).
+* J. Elstrodt, F. Grunewald, J. Mennicke, _Groups Acting on Hyperbolic Space_, Springer (1998),
+  Chapter 1, Proposition 1.6 (the distance formula $`2 \cosh d(j, A j) = \|A\|^2`) and §2.1
+  (discrete subgroups of $`\operatorname{PSL}(2, \mathbb{C})` act properly discontinuously on
+  $`\mathbb{H}^3`).
 -/
 
 public section
@@ -60,9 +71,9 @@ theorem continuous_denom : Continuous fun p : SL(2, ℂ) × UpperHalfSpace ℂ �
   simp only [denom_def]
   fun_prop
 
-/-- The Möbius action of `SL(2, ℂ)` on `ℍ³` is jointly continuous: the coordinates of `A • p`
-are rational functions of the entries of `A` and the coordinates of `p`, with nonvanishing
-denominator `denom A p`. -/
+/-- The Möbius action of $`\operatorname{SL}(2, \mathbb{C})` on $`\mathbb{H}^3` is jointly
+continuous: the coordinates of $`A \cdot p` are rational functions of the entries of $`A` and the
+coordinates of $`p`, with nonvanishing denominator {forward_lean}`denom A p`. -/
 instance : ContinuousSMul SL(2, ℂ) (UpperHalfSpace ℂ) where
   continuous_smul := by
     rw [isOpenEmbedding_coe.isInducing.continuous_iff]
@@ -76,16 +87,21 @@ instance : ContinuousSMul SL(2, ℂ) (UpperHalfSpace ℂ) where
     simp only [fst_smul, height_smul]
     fun_prop (disch := first | exact hJ0 | exact fun q ↦ denom_ne_zero q.1 q.2)
 
-/-- The Möbius action of `PSL(2, ℂ)` on `ℍ³` is jointly continuous, since that of `SL(2, ℂ)` is
-and `SL(2, ℂ) → PSL(2, ℂ)` is an open quotient map. -/
+/-- The Möbius action of $`\operatorname{PSL}(2, \mathbb{C})` on $`\mathbb{H}^3` is jointly
+continuous, since that of $`\operatorname{SL}(2, \mathbb{C})` is and
+$`\operatorname{SL}(2, \mathbb{C}) \to \operatorname{PSL}(2, \mathbb{C})` is an open quotient map.
+-/
 instance : ContinuousSMul PSL(2, ℂ) (UpperHalfSpace ℂ) where
   continuous_smul := by
     rw [← (QuotientGroup.isOpenQuotientMap_mk.prodMap IsOpenQuotientMap.id).continuous_comp_iff]
     exact continuous_smul (M := SL(2, ℂ)) (X := UpperHalfSpace ℂ)
 
-/-- **The displacement of the base point.** For `A = (a b; c d)` in `SL(2, ℂ)`,
-`cosh (dist (A • basePoint) basePoint) = (|a|² + |b|² + |c|² + |d|²) / 2`. This is the analogue
-of `Matrix.SpecialLinearGroup.cosh_dist_smul_I` for the upper half-plane. -/
+/-- *The displacement of the base point.* For $`A = \begin{pmatrix} a & b \\ c & d \end{pmatrix}` in
+$`\operatorname{SL}(2, \mathbb{C})`,
+$`\cosh(\operatorname{dist}(A \cdot \operatorname{basePoint}, \operatorname{basePoint})) = (|a|^2 + |b|^2 + |c|^2 + |d|^2) / 2`.
+This is the analogue of
+{name (scope := "TauCeti.Analysis.Complex.UpperHalfPlane.Displacement")}`Matrix.SpecialLinearGroup.cosh_dist_smul_I`
+for the upper half-plane. -/
 theorem cosh_dist_smul_basePoint (A : SL(2, ℂ)) :
     cosh (dist (A • (basePoint : UpperHalfSpace ℂ)) basePoint) =
       (‖A 0 0‖ ^ 2 + ‖A 0 1‖ ^ 2 + ‖A 1 0‖ ^ 2 + ‖A 1 1‖ ^ 2) / 2 := by
@@ -114,9 +130,11 @@ theorem cosh_dist_smul_basePoint (A : SL(2, ℂ)) :
   field_simp
   ring
 
-/-- **The orbit map at the base point is proper.** If `A • basePoint` lies in a compact set
-`K ⊆ ℍ³`, then `cosh (dist (A • basePoint) basePoint)` is bounded, so by
-`cosh_dist_smul_basePoint` the entries of `A` are bounded. -/
+/-- *The orbit map at the base point is proper.* If
+{forward_lean}`(A : SL(2, ℂ)) • (basePoint : UpperHalfSpace ℂ)` lies in a compact set
+$`K \subseteq \mathbb{H}^3`, then
+$`\cosh(\operatorname{dist}(A \cdot \operatorname{basePoint}, \operatorname{basePoint}))` is
+bounded, so by {name}`cosh_dist_smul_basePoint` the entries of $`A` are bounded. -/
 theorem isProperMap_smul_basePoint :
     IsProperMap fun A : SL(2, ℂ) ↦ A • (basePoint : UpperHalfSpace ℂ) := by
   refine isProperMap_iff_isCompact_preimage.mpr ⟨by fun_prop, fun K hK ↦ ?_⟩
@@ -135,18 +153,20 @@ theorem isProperMap_smul_basePoint :
   fin_cases i <;> fin_cases k <;> simp only [Fin.zero_eta, Fin.mk_one, Fin.isValue] <;>
     nlinarith [sq_nonneg ‖A 0 0‖, sq_nonneg ‖A 0 1‖, sq_nonneg ‖A 1 0‖, sq_nonneg ‖A 1 1‖]
 
-/-- The Möbius action of `SL(2, ℂ)` on `ℍ³` is proper. -/
+/-- The Möbius action of $`\operatorname{SL}(2, \mathbb{C})` on $`\mathbb{H}^3` is proper. -/
 instance : ProperSMul SL(2, ℂ) (UpperHalfSpace ℂ) :=
   MulAction.properSMul_of_proper_orbitMap isProperMap_smul_basePoint
 
-/-- The orbit map `g ↦ g • basePoint` of `PSL(2, ℂ)` is proper, since its composite with the
-quotient map `SL(2, ℂ) → PSL(2, ℂ)` is the proper orbit map of `SL(2, ℂ)`. -/
+/-- The orbit map {lean}`fun g : PSL(2, ℂ) ↦ g • (basePoint : UpperHalfSpace ℂ)` of
+$`\operatorname{PSL}(2, \mathbb{C})` is proper, since its composite with the quotient map
+$`\operatorname{SL}(2, \mathbb{C}) \to \operatorname{PSL}(2, \mathbb{C})` is the proper orbit map of
+$`\operatorname{SL}(2, \mathbb{C})`. -/
 theorem isProperMap_psl_smul_basePoint :
     IsProperMap fun g : PSL(2, ℂ) ↦ g • (basePoint : UpperHalfSpace ℂ) :=
   isProperMap_of_comp_of_surj QuotientGroup.continuous_mk (by fun_prop) isProperMap_smul_basePoint
     QuotientGroup.mk_surjective
 
-/-- The Möbius action of `PSL(2, ℂ)` on `ℍ³` is proper. -/
+/-- The Möbius action of $`\operatorname{PSL}(2, \mathbb{C})` on $`\mathbb{H}^3` is proper. -/
 instance : ProperSMul PSL(2, ℂ) (UpperHalfSpace ℂ) :=
   MulAction.properSMul_of_proper_orbitMap isProperMap_psl_smul_basePoint
 

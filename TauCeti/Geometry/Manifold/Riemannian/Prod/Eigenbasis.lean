@@ -13,50 +13,59 @@ public import TauCeti.Geometry.Manifold.Riemannian.Prod.Volume
 public import TauCeti.Geometry.Manifold.Riemannian.Sobolev.Eigenbasis
 public import TauCeti.MeasureTheory.Function.Lp.CastMeasure
 import TauCeti.Geometry.Manifold.ContMDiffMap.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The eigenfunction expansion of the Laplacian of a closed product
 
-Let `M` and `N` be closed manifolds with smooth Riemannian metrics, and give `M × N` the product
-metric. The Laplace–Beltrami operator `Δ = div grad` of the product splits as
-`Δ_{M × N} = Δ_M ⊗ 1 + 1 ⊗ Δ_N` (`TauCeti.Manifold.laplaceBeltrami_prod`), so the product
-`f ⊠ g : (x, y) ↦ f x * g y` of eigenfunctions `Δ f = -a f` and `Δ g = -b g` is an eigenfunction
-with `Δ (f ⊠ g) = -(a + b) (f ⊠ g)`
-(`TauCeti.Manifold.smoothLaplaceBeltrami_prod_mul_of_eq_neg_smul`).
-This file proves that such products span every eigenspace of `Δ_{M × N}`: the eigenfunction
-expansions of the factors multiply to an eigenfunction expansion of the product.
+Let $`M` and $`N` be closed manifolds with smooth Riemannian metrics, and give $`M \times N` the
+product metric. The Laplace–Beltrami operator $`\Delta = \operatorname{div} \operatorname{grad}` of
+the product splits as $`\Delta_{M \times N} = \Delta_M \otimes 1 + 1 \otimes \Delta_N`
+({name}`TauCeti.Manifold.laplaceBeltrami_prod`), so the product
+$`f \boxtimes g : (x, y) \mapsto f(x) g(y)` of eigenfunctions $`\Delta f = -a f` and
+$`\Delta g = -b g` is an eigenfunction with $`\Delta (f \boxtimes g) = -(a + b) (f \boxtimes g)`
+({forward}`TauCeti.Manifold.smoothLaplaceBeltrami_prod_mul_of_eq_neg_smul`). This file proves that
+such products span every eigenspace of $`\Delta_{M \times N}`: the eigenfunction expansions of the
+factors multiply to an eigenfunction expansion of the product.
 
-Let `uᵢ` and `vⱼ` be smooth eigenfunctions, `Δ uᵢ = -μᵢ uᵢ` and `Δ vⱼ = -νⱼ vⱼ`, whose classes form
-Hilbert bases of `L²(M)` and `L²(N)`, as provided by
-`TauCeti.Manifold.SobolevH1.exists_hilbertBasis_smoothLaplaceBeltrami_eq_neg_smul`.
+Let $`u_i` and $`v_j` be smooth eigenfunctions, $`\Delta u_i = -\mu_i u_i` and
+$`\Delta v_j = -\nu_j v_j`, whose classes form Hilbert bases of $`L^2(M)` and $`L^2(N)`, as provided
+by {name}`TauCeti.Manifold.SobolevH1.exists_hilbertBasis_smoothLaplaceBeltrami_eq_neg_smul`.
 
-* **The product eigenbasis.** The classes of the products `uᵢ ⊠ vⱼ` form a Hilbert basis of
-  `L²(M × N)` (`TauCeti.Manifold.SobolevH1.exists_hilbertBasis_toLp_ofSmooth_prod_mul`). The
-  Riemannian volume of `M × N` is the product of the volumes (`TauCeti.riemannianVolume_prod`), so
-  the class of `uᵢ ⊠ vⱼ` is the pointwise product of the classes of `uᵢ` and `vⱼ`
-  (`TauCeti.Manifold.SobolevH1.toLp_ofSmooth_prod_mul`), and pointwise products of Hilbert bases
-  of the factors form a Hilbert basis of `L²` of the product measure (`HilbertBasis.prod`).
-  Through the unitary `L²(M) ⊗̂ L²(N) ≃ L²(M × N)` (`TauCeti.Manifold.prodL2Equiv`), the class of
-  `uᵢ ⊠ vⱼ` is the image of `bᵢ ⊗ b'ⱼ`
-  (`TauCeti.Manifold.SobolevH1.toLp_ofSmooth_prod_mul_eq_mapₗᵢ_tensorProduct`).
-* **Multiplicities.** The `(-c)`-eigenspace of `Δ_{M × N}` on smooth functions has dimension the
-  number of pairs `(i, j)` with `μᵢ + νⱼ = c`
-  (`TauCeti.Manifold.SobolevH1.finrank_eigenspace_smoothLaplaceBeltrami_prod_eq_ncard`), and it is
-  spanned by the products `uᵢ ⊠ vⱼ` with `μᵢ + νⱼ = c`
-  (`TauCeti.Manifold.SobolevH1.eigenspace_smoothLaplaceBeltrami_prod_eq_span`).
-* **The spectrum.** Consequently `-c` is an eigenvalue of `Δ_{M × N}` exactly when `c = a + b` for
-  eigenvalues `-a` of `Δ_M` and `-b` of `Δ_N`
-  (`TauCeti.Manifold.SobolevH1.hasEigenvalue_smoothLaplaceBeltrami_prod_iff`). For instance, the
-  eigenvalues of `-Δ` on the circle `ℝ / 2πℤ` are the squares `k²`, so those on the flat torus
-  `S¹ × S¹` are the sums `k² + l²` of two squares.
+* *The product eigenbasis.* The classes of the products $`u_i \boxtimes v_j` form a Hilbert basis of
+  $`L^2(M \times N)`
+  ({forward}`TauCeti.Manifold.SobolevH1.exists_hilbertBasis_toLp_ofSmooth_prod_mul`). The Riemannian
+  volume of $`M \times N` is the product of the volumes ({name}`TauCeti.riemannianVolume_prod`), so
+  the class of $`u_i \boxtimes v_j` is the pointwise product of the classes of $`u_i` and $`v_j`
+  ({forward}`TauCeti.Manifold.SobolevH1.toLp_ofSmooth_prod_mul`), and pointwise products of Hilbert
+  bases of the factors form a Hilbert basis of $`L^2` of the product measure
+  ({name}`HilbertBasis.prod`). Through the unitary
+  $`L^2(M) \mathbin{\hat{\otimes}} L^2(N) \simeq L^2(M \times N)`
+  ({name}`TauCeti.Manifold.prodL2Equiv`), the class of $`u_i \boxtimes v_j` is the image of
+  $`b_i \otimes b'_j`
+  ({forward}`TauCeti.Manifold.SobolevH1.toLp_ofSmooth_prod_mul_eq_mapₗᵢ_tensorProduct`).
+* *Multiplicities.* The $`(-c)`-eigenspace of $`\Delta_{M \times N}` on smooth functions has
+  dimension the number of pairs $`(i, j)` with $`\mu_i + \nu_j = c`
+  ({forward}`TauCeti.Manifold.SobolevH1.finrank_eigenspace_smoothLaplaceBeltrami_prod_eq_ncard`),
+  and it is spanned by the products $`u_i \boxtimes v_j` with $`\mu_i + \nu_j = c`
+  ({forward}`TauCeti.Manifold.SobolevH1.eigenspace_smoothLaplaceBeltrami_prod_eq_span`).
+* *The spectrum.* Consequently $`-c` is an eigenvalue of $`\Delta_{M \times N}` exactly when
+  $`c = a + b` for eigenvalues $`-a` of $`\Delta_M` and $`-b` of $`\Delta_N`
+  ({forward}`TauCeti.Manifold.SobolevH1.hasEigenvalue_smoothLaplaceBeltrami_prod_iff`). For
+  instance, the eigenvalues of $`-\Delta` on the circle $`\mathbb{R} / 2\pi\mathbb{Z}` are the
+  squares $`k^2`, so those on the flat torus $`S^1 \times S^1` are the sums $`k^2 + l^2` of two
+  squares.
 
-The rough Laplacian of the flat connection on the trivial line bundle is `-Δ`, so these are also the
-product eigenfunction expansions of the shifted connection Laplacians `1 + ∇*∇` of trivial line
-bundles, with eigenvalues `(1 + μᵢ) + (1 + νⱼ) - 1` on `M × N`.
+The rough Laplacian of the flat connection on the trivial line bundle is $`-\Delta`, so these are
+also the product eigenfunction expansions of the shifted connection Laplacians
+$`1 + \nabla\cdot\nabla` of trivial line bundles, with eigenvalues $`(1 + \mu_i) + (1 + \nu_j) - 1`
+on $`M \times N`.
 
 ## References
 
-* M. Berger, P. Gauduchon, E. Mazet, *Le spectre d'une variété riemannienne*, Lecture Notes in
+* M. Berger, P. Gauduchon, E. Mazet, _Le spectre d'une variété riemannienne_, Lecture Notes in
   Mathematics 194, Springer (1971), Chapter III (the spectrum of a Riemannian product).
 -/
 
@@ -81,8 +90,9 @@ variable
   [RiemannianBundle (fun y : N ↦ TangentSpace J y)]
   [IsContMDiffRiemannianBundle J ∞ F (fun y : N ↦ TangentSpace J y)]
 
-/-- **The Laplacian of a product of smooth functions** on `M × N`, as smooth functions:
-`Δ (f ⊠ g) = (Δ f) ⊠ g + f ⊠ (Δ g)`, where `f ⊠ g` is `(x, y) ↦ f x * g y`. -/
+/-- *The Laplacian of a product of smooth functions* on $`M \times N`, as smooth functions:
+$`\Delta (f \boxtimes g) = (\Delta f) \boxtimes g + f \boxtimes (\Delta g)`, where $`f \boxtimes g`
+is $`(x, y) \mapsto f(x) g(y)`. -/
 theorem smoothLaplaceBeltrami_prod_mul (f : C^∞⟮I, M; ℝ⟯) (g : C^∞⟮J, N; ℝ⟯) :
     smoothLaplaceBeltrami (I.prod J) (M × N) (f.comp ContMDiffMap.fst * g.comp ContMDiffMap.snd) =
       (smoothLaplaceBeltrami I M f).comp ContMDiffMap.fst * g.comp ContMDiffMap.snd +
@@ -93,8 +103,9 @@ theorem smoothLaplaceBeltrami_prod_mul (f : C^∞⟮I, M; ℝ⟯) (g : C^∞⟮J
   exact laplaceBeltrami_prod_mul (f.contMDiff.of_le (by simp)).contMDiffAt
     (g.contMDiff.of_le (by simp)).contMDiffAt
 
-/-- **A product of eigenfunctions is an eigenfunction.** If `Δ f = -a f` on `M` and `Δ g = -b g`
-on `N`, then `Δ (f ⊠ g) = -(a + b) (f ⊠ g)` on `M × N`. -/
+/-- *A product of eigenfunctions is an eigenfunction.* If $`\Delta f = -a f` on {lean}`M` and
+$`\Delta g = -b g` on {lean}`N`, then $`\Delta (f \boxtimes g) = -(a + b) (f \boxtimes g)` on
+$`M \times N`. -/
 theorem smoothLaplaceBeltrami_prod_mul_of_eq_neg_smul {f : C^∞⟮I, M; ℝ⟯}
     {g : C^∞⟮J, N; ℝ⟯} {a b : ℝ} (hf : smoothLaplaceBeltrami I M f = -a • f)
     (hg : smoothLaplaceBeltrami J N g = -b • g) :
@@ -126,10 +137,10 @@ variable
   [RiemannianBundle (fun y : N ↦ TangentSpace J y)]
   [IsContinuousRiemannianBundle F (fun y : N ↦ TangentSpace J y)]
 
-/-- **The class of a product of smooth functions** in `L²(M × N)` is the pointwise product
-`(x, y) ↦ f x * g y` of the classes of `f` in `L²(M)` and of `g` in `L²(N)`
-(`MeasureTheory.Lp.prodMul`), read in `L²(M × N)` through the equality of the Riemannian volume of
-`M × N` with the product of the volumes. -/
+/-- *The class of a product of smooth functions* in $`L^2(M \times N)` is the pointwise product
+$`(x, y) \mapsto f(x) g(y)` of the classes of {lean}`f` in $`L^2(M)` and of {lean}`g` in $`L^2(N)`
+({name}`MeasureTheory.Lp.prodMul`), read in $`L^2(M \times N)` through the equality of the
+Riemannian volume of $`M \times N` with the product of the volumes. -/
 theorem toLp_ofSmooth_prod_mul (f : C^∞⟮I, M; ℝ⟯) (g : C^∞⟮J, N; ℝ⟯) :
     toLp (ofSmooth (f.comp ContMDiffMap.fst * g.comp ContMDiffMap.snd)) =
       castLpₗᵢ (𝕜 := ℝ) riemannianVolume_prod.symm
@@ -153,9 +164,11 @@ theorem toLp_ofSmooth_prod_mul (f : C^∞⟮I, M; ℝ⟯) (g : C^∞⟮J, N; ℝ
   simp only [ContMDiffMap.coe_mul, Pi.mul_apply, ContMDiffMap.comp_apply,
     ContMDiffMap.fst_apply, ContMDiffMap.snd_apply]
 
-/-- **The product eigenbasis.** If the classes of smooth functions `uᵢ` form a Hilbert basis of
-`L²(M)` and those of `vⱼ` a Hilbert basis of `L²(N)`, then the classes of the products
-`(x, y) ↦ uᵢ x * vⱼ y` form a Hilbert basis of `L²(M × N)`, indexed by the pairs `(i, j)`. -/
+/-- *The product eigenbasis.* If the classes of smooth functions $`u_i` form a Hilbert basis of
+$`L^2(M)` and those of $`v_j` a Hilbert basis of $`L^2(N)`, then the classes of the products
+$`(x, y) \mapsto u_i(x) v_j(y)` form a Hilbert basis of $`L^2(M \times N)`, indexed by the pairs
+$`(i, j)`.
+-/
 theorem exists_hilbertBasis_toLp_ofSmooth_prod_mul {ι κ : Type*}
     (b : HilbertBasis ι ℝ (Lp ℝ 2 (riemannianVolume I M)))
     (b' : HilbertBasis κ ℝ (Lp ℝ 2 (riemannianVolume J N))) {u : ι → C^∞⟮I, M; ℝ⟯}
@@ -168,11 +181,12 @@ theorem exists_hilbertBasis_toLp_ofSmooth_prod_mul {ι κ : Type*}
     rw [HilbertBasis.mapₗᵢ_apply, HilbertBasis.prod_apply, toLp_ofSmooth_prod_mul,
       hu, hv]⟩
 
-/-- **The product eigenbasis as a tensor product basis.** If the classes of smooth functions `uᵢ`
-form a Hilbert basis `b` of `L²(M)` and those of `vⱼ` a Hilbert basis `b'` of `L²(N)`, then the
-class of the product `(x, y) ↦ uᵢ x * vⱼ y` is the image of `bᵢ ⊗ b'ⱼ` under the unitary
-`L²(M) ⊗̂ L²(N) ≃ L²(M × N)`, the vector indexed by `(i, j)` of the Hilbert basis
-`(b.tensorProduct b').mapₗᵢ (prodL2Equiv I M J N)` of `L²(M × N)`. -/
+/-- *The product eigenbasis as a tensor product basis.* If the classes of smooth functions $`u_i`
+form a Hilbert basis {lean}`b` of $`L^2(M)` and those of $`v_j` a Hilbert basis {lean}`b'` of
+$`L^2(N)`, then the class of the product $`(x, y) \mapsto u_i(x) v_j(y)` is the image of
+$`b_i \otimes b'_j` under the unitary
+$`L^2(M) \mathbin{\hat{\otimes}} L^2(N) \simeq L^2(M \times N)`, the vector indexed by $`(i, j)` of
+the Hilbert basis {lean}`(b.tensorProduct b').mapₗᵢ (prodL2Equiv I M J N)` of $`L^2(M \times N)`. -/
 theorem toLp_ofSmooth_prod_mul_eq_mapₗᵢ_tensorProduct {ι κ : Type*}
     {b : HilbertBasis ι ℝ (Lp ℝ 2 (riemannianVolume I M))}
     {b' : HilbertBasis κ ℝ (Lp ℝ 2 (riemannianVolume J N))} {u : ι → C^∞⟮I, M; ℝ⟯}
@@ -206,10 +220,11 @@ variable
   {b' : HilbertBasis κ ℝ (Lp ℝ 2 (riemannianVolume J N))} {u : ι → C^∞⟮I, M; ℝ⟯}
   {v : κ → C^∞⟮J, N; ℝ⟯} {μ : ι → ℝ} {ν : κ → ℝ}
 
-/-- **Multiplicities of the eigenvalues of the Laplacian of a product.** Let the classes of smooth
-functions `uᵢ` with `Δ uᵢ = -μᵢ uᵢ` form a Hilbert basis of `L²(M)`, and those of `vⱼ` with
-`Δ vⱼ = -νⱼ vⱼ` a Hilbert basis of `L²(N)`. Then the `(-c)`-eigenspace of the Laplacian of `M × N`
-on smooth functions has dimension the number of pairs `(i, j)` with `μᵢ + νⱼ = c`. -/
+/-- *Multiplicities of the eigenvalues of the Laplacian of a product.* Let the classes of smooth
+functions $`u_i` with $`\Delta u_i = -\mu_i u_i` form a Hilbert basis of $`L^2(M)`, and those of
+$`v_j` with $`\Delta v_j = -\nu_j v_j` a Hilbert basis of $`L^2(N)`. Then the $`(-c)`-eigenspace of
+the Laplacian of $`M \times N` on smooth functions has dimension the number of pairs $`(i, j)` with
+$`\mu_i + \nu_j = c`. -/
 theorem finrank_eigenspace_smoothLaplaceBeltrami_prod_eq_ncard
     (hu : ∀ i, toLp (ofSmooth (u i)) = b i) (hv : ∀ j, toLp (ofSmooth (v j)) = b' j)
     (hμ : ∀ i, smoothLaplaceBeltrami I M (u i) = -μ i • u i)
@@ -221,11 +236,11 @@ theorem finrank_eigenspace_smoothLaplaceBeltrami_prod_eq_ncard
     (fun ij ↦ Manifold.smoothLaplaceBeltrami_prod_mul_of_eq_neg_smul (hμ ij.1)
       (hν ij.2)) c
 
-/-- **The eigenspaces of the Laplacian of a product are spanned by products of eigenfunctions.**
-Let the classes of smooth functions `uᵢ` with `Δ uᵢ = -μᵢ uᵢ` form a Hilbert basis of `L²(M)`, and
-those of `vⱼ` with `Δ vⱼ = -νⱼ vⱼ` a Hilbert basis of `L²(N)`. Then the `(-c)`-eigenspace of the
-Laplacian of `M × N` on smooth functions is spanned by the products `(x, y) ↦ uᵢ x * vⱼ y` with
-`μᵢ + νⱼ = c`. -/
+/-- *The eigenspaces of the Laplacian of a product are spanned by products of eigenfunctions.* Let
+the classes of smooth functions $`u_i` with $`\Delta u_i = -\mu_i u_i` form a Hilbert basis of
+$`L^2(M)`, and those of $`v_j` with $`\Delta v_j = -\nu_j v_j` a Hilbert basis of $`L^2(N)`. Then
+the $`(-c)`-eigenspace of the Laplacian of $`M \times N` on smooth functions is spanned by the
+products $`(x, y) \mapsto u_i(x) v_j(y)` with $`\mu_i + \nu_j = c`. -/
 theorem eigenspace_smoothLaplaceBeltrami_prod_eq_span
     (hu : ∀ i, toLp (ofSmooth (u i)) = b i) (hv : ∀ j, toLp (ofSmooth (v j)) = b' j)
     (hμ : ∀ i, smoothLaplaceBeltrami I M (u i) = -μ i • u i)
@@ -257,9 +272,9 @@ theorem eigenspace_smoothLaplaceBeltrami_prod_eq_span
       finrank_eigenspace_smoothLaplaceBeltrami_prod_eq_ncard hu hv hμ hν,
       Set.ncard_eq_toFinset_card', Set.toFinset_card]
 
-/-- **The spectrum of the Laplacian of a product.** `-c` is an eigenvalue of the Laplacian of
-`M × N` on smooth functions exactly when `c = a + b` for an eigenvalue `-a` of the Laplacian of `M`
-and an eigenvalue `-b` of the Laplacian of `N`. -/
+/-- *The spectrum of the Laplacian of a product.* $`-c` is an eigenvalue of the Laplacian of
+$`M \times N` on smooth functions exactly when $`c = a + b` for an eigenvalue $`-a` of the Laplacian
+of {lean}`M` and an eigenvalue $`-b` of the Laplacian of {lean}`N`. -/
 theorem hasEigenvalue_smoothLaplaceBeltrami_prod_iff (c : ℝ) :
     Module.End.HasEigenvalue (smoothLaplaceBeltrami (I.prod J) (M × N)) (-c) ↔
       ∃ a b, Module.End.HasEigenvalue (smoothLaplaceBeltrami I M) (-a) ∧

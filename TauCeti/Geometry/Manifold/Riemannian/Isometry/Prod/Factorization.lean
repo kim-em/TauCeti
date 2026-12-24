@@ -8,6 +8,8 @@ module
 public import TauCeti.Geometry.Manifold.Diffeomorph.Prod
 public import TauCeti.Geometry.Manifold.Riemannian.Isometry.Prod.Basic
 
+set_option doc.verso true
+
 /-!
 # Factorization of product Riemannian isometries
 
@@ -22,9 +24,9 @@ groups.
 
 ## References
 
-* J. M. Lee, *Introduction to Riemannian Manifolds*, 2nd ed., Springer GTM 176, Chapter 2
+* J. M. Lee, _Introduction to Riemannian Manifolds_, 2nd ed., Springer GTM 176, Chapter 2
   (product metrics and Riemannian isometries).
-* P. Scott, *The geometries of 3-manifolds*, Bull. London Math. Soc. 15 (1983), 401–487,
+* P. Scott, _The geometries of 3-manifolds_, Bull. London Math. Soc. 15 (1983), 401–487,
   Section 4 (the product geometries).
 -/
 

@@ -11,54 +11,57 @@ import TauCeti.Geometry.Manifold.Riemannian.VolumeDensity.Support
 import TauCeti.MeasureTheory.Function.Lp.LIntegralRpow
 import TauCeti.MeasureTheory.Function.LpSeminorm.Oscillation
 import TauCeti.MeasureTheory.Integral.Average.Oscillation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Poincaré–Wirtinger inequality on a closed Riemannian manifold
 
-Let `M` be a compact connected manifold without boundary with a continuous Riemannian metric and
-its Riemannian volume `dV`. For `1 ≤ p < ∞`, the **Poincaré–Wirtinger inequality** says that there
-is a constant `C` with
+Let $`M` be a compact connected manifold without boundary with a continuous Riemannian metric and
+its Riemannian volume $`dV`. For $`1 \le p < \infty`, the *Poincaré–Wirtinger inequality* says that
+there is a constant $`C` with
 
-`‖u - ⨍ u‖_{Lᵖ} ≤ C ‖∇u‖_{Lᵖ}`
+$`\| u - ⨍ u \|_{L^p} \le C \| \nabla u \|_{L^p}`
 
-for every `C¹` function `u`, where `⨍ u` is the mean of `u` with respect to `dV`
-(`TauCeti.Manifold.exists_eLpNorm_sub_average_le_mul_eLpNorm_mgradient`). It is the coercivity
-estimate of variational problems on `M` normalized by the mean: on functions of mean zero the
-Dirichlet energy `∫ |∇u|² dV` controls the full `H¹` norm. This is the estimate needed to invert the
-Laplacian on functions of mean zero, and to minimize functionals such as
-`∫ (|∇u|² / 2 + K u + e^(2u) / 2) dV`, whose critical points solve the Gaussian curvature equation
-`Δ⁺u + K + e^(2u) = 0` on a closed surface.
+for every $`C^1` function $`u`, where $`⨍ u` is the mean of $`u` with respect to $`dV`
+({forward}`TauCeti.Manifold.exists_eLpNorm_sub_average_le_mul_eLpNorm_mgradient`). It is the
+coercivity estimate of variational problems on $`M` normalized by the mean: on functions of mean
+zero the Dirichlet energy $`\int |\nabla u|^2 \, dV` controls the full $`H^1` norm. This is the
+estimate needed to invert the Laplacian on functions of mean zero, and to minimize functionals such
+as $`\int \left(\frac{|\nabla u|^2}{2} + K u + \frac{e^{2u}}{2}\right) dV`, whose critical points
+solve the Gaussian curvature equation $`\Delta^+u + K + e^{2u} = 0` on a closed surface.
 
 The proof first localizes the Poincaré–Wirtinger inequality on a ball of the model space,
-`TauCeti.lintegral_enorm_sub_setAverage_rpow_le_of_convex`. Near each point `c`, in a coordinate
-ball around the chart image of `c`, the chart density is comparable to its value at `c` and the
-coordinate derivative of every function is bounded by a fixed multiple of the length of its
-gradient, so on the chart preimage of the ball `u` is within a fixed multiple of `‖∇u‖_{Lᵖ(M)}`
-of a constant in `Lᵖ`
-(`TauCeti.Manifold.exists_isOpen_eLpNorm_restrict_sub_le_mul_eLpNorm_mgradient`). Finitely many
-such neighbourhoods cover `M`, and since `M` is connected the local constants chain together to a
-single one (`TauCeti.exists_eLpNorm_sub_const_le_of_isOpen_cover`). Replacing that constant by the
-mean costs at most a factor `2` (`TauCeti.eLpNorm_sub_setAverage_le`).
+{name}`TauCeti.lintegral_enorm_sub_setAverage_rpow_le_of_convex`. Near each point $`c`, in a
+coordinate ball around the chart image of $`c`, the chart density is comparable to its value at $`c`
+and the coordinate derivative of every function is bounded by a fixed multiple of the length of its
+gradient, so on the chart preimage of the ball $`u` is within a fixed multiple of
+$`\|\nabla u\|_{L^p(M)}` of a constant in $`L^p`
+({forward}`TauCeti.Manifold.exists_isOpen_eLpNorm_restrict_sub_le_mul_eLpNorm_mgradient`). Finitely
+many such neighbourhoods cover $`M`, and since $`M` is connected the local constants chain together
+to a single one ({name}`TauCeti.exists_eLpNorm_sub_const_le_of_isOpen_cover`). Replacing that
+constant by the mean costs at most a factor $`2` ({name}`TauCeti.eLpNorm_sub_setAverage_le`).
 
 Connectedness cannot be dropped: on a disjoint union of two closed manifolds a function equal to
 different constants on the two components has vanishing gradient but is not equal to its mean.
 
 ## Main results
 
-* `TauCeti.Manifold.exists_isOpen_eLpNorm_restrict_sub_le_mul_eLpNorm_mgradient`: the local
-  local estimate, near any point of a manifold without boundary, of the `Lᵖ` oscillation of `u`
-  on a neighbourhood `V` by the `Lᵖ` norm of `∇u` over all of `M`.
-* `TauCeti.Manifold.exists_eLpNorm_sub_average_le_mul_eLpNorm_mgradient`: the Poincaré–Wirtinger
-  inequality on a closed connected Riemannian manifold.
-* `TauCeti.Manifold.exists_integral_sq_sub_average_le_mul_integral_norm_sq_mgradient`: its `L²`
-  case in integral form, `∫ (u - ⨍ u)² dV ≤ C ∫ ‖∇u‖² dV`.
+* {forward}`TauCeti.Manifold.exists_isOpen_eLpNorm_restrict_sub_le_mul_eLpNorm_mgradient`: the local
+  local estimate, near any point of a manifold without boundary, of the $`L^p` oscillation of $`u`
+  on a neighbourhood $`V` by the $`L^p` norm of $`\nabla u` over all of $`M`.
+* {forward}`TauCeti.Manifold.exists_eLpNorm_sub_average_le_mul_eLpNorm_mgradient`: the
+  Poincaré–Wirtinger inequality on a closed connected Riemannian manifold.
+* {forward}`TauCeti.Manifold.exists_integral_sq_sub_average_le_mul_integral_norm_sq_mgradient`: its
+  $`L^2` case in integral form, $`\int (u - ⨍ u)^2 \, dV \le C \int \| \nabla u \|^2 \, dV`.
 
 ## References
 
-* T. Aubin, *Some Nonlinear Problems in Riemannian Geometry*, Springer (1998), Chapter 2.
-* E. Hebey, *Nonlinear Analysis on Manifolds: Sobolev Spaces and Inequalities*, Courant Lecture
+* T. Aubin, _Some Nonlinear Problems in Riemannian Geometry_, Springer (1998), Chapter 2.
+* E. Hebey, _Nonlinear Analysis on Manifolds: Sobolev Spaces and Inequalities_, Courant Lecture
   Notes 5 (1999), Chapter 3.
-* D. Gilbarg and N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* D. Gilbarg and N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Springer (2001), Lemma 7.16 and §7.8.
 -/
 
@@ -82,10 +85,11 @@ variable [MeasurableSpace M] [BorelSpace M]
 
 attribute [local instance] extChartAtMeasurableSpaceE extChartAtBorelSpaceE
 
-/-- **A local oscillation bound near a point.** Let `1 ≤ p < ∞`, on a manifold without boundary with
-a continuous Riemannian metric. Every point `c` lies in an open set `V` with a constant `C` such
-that every `C¹` function `u` satisfies `‖u - a‖_{Lᵖ(V)} ≤ C ‖∇u‖_{Lᵖ(M)}` for some constant `a`.
-The gradient norm on the right is taken over all of `M`, not only over `V`. -/
+/-- *A local oscillation bound near a point.* Let $`1 \le p < \infty`, on a manifold without
+boundary with a continuous Riemannian metric. Every point {lean}`c` lies in an open set $`V` with a
+constant $`C` such that every $`C^1` function $`u` satisfies
+$`\|u - a\|_{L^p(V)} \le C \|\nabla u\|_{L^p(M)}` for some constant $`a`. The gradient norm on the
+right is taken over all of {lean}`M`, not only over $`V`. -/
 theorem exists_isOpen_eLpNorm_restrict_sub_le_mul_eLpNorm_mgradient [LindelofSpace M]
     {p : ℝ≥0∞} (hp : 1 ≤ p) (hp' : p ≠ ∞) (c : M) :
     ∃ V, IsOpen V ∧ c ∈ V ∧ ∃ C : ℝ≥0, ∀ u : M → ℝ, ContMDiff I 𝓘(ℝ) 1 u →
@@ -166,10 +170,10 @@ theorem exists_isOpen_eLpNorm_restrict_sub_le_mul_eLpNorm_mgradient [LindelofSpa
         simp only [← mul_assoc] at hscal ⊢
         gcongr
 
-/-- **The Poincaré–Wirtinger inequality on a closed Riemannian manifold.** Let `1 ≤ p < ∞`, on a
-compact connected manifold without boundary with a continuous Riemannian metric. There is a
-constant `C` such that `‖u - ⨍ u‖_{Lᵖ} ≤ C ‖∇u‖_{Lᵖ}` for every `C¹` function `u`, where `⨍ u` is
-the mean of `u` with respect to the Riemannian volume. -/
+/-- *The Poincaré–Wirtinger inequality on a closed Riemannian manifold.* Let $`1 \le p < \infty`, on
+a compact connected manifold without boundary with a continuous Riemannian metric. There is a
+constant $`C` such that $`\| u - ⨍ u \|_{L^p} \le C \| \nabla u \|_{L^p}` for every $`C^1` function
+$`u`, where $`⨍ u` is the mean of $`u` with respect to the Riemannian volume. -/
 theorem exists_eLpNorm_sub_average_le_mul_eLpNorm_mgradient [CompactSpace M]
     [PreconnectedSpace M] {p : ℝ≥0∞} (hp : 1 ≤ p) (hp' : p ≠ ∞) :
     ∃ C : ℝ≥0, ∀ u : M → ℝ, ContMDiff I 𝓘(ℝ) 1 u →
@@ -192,9 +196,9 @@ theorem exists_eLpNorm_sub_average_le_mul_eLpNorm_mgradient [CompactSpace M]
     _ ≤ 2 * (K * eLpNorm (fun x ↦ ‖mgradient I u x‖) p (riemannianVolume I M)) := by gcongr
     _ = _ := by push_cast; ring
 
-/-- **The `L²` Poincaré–Wirtinger inequality in integral form.** On a compact connected manifold
-without boundary with a continuous Riemannian metric, there is a constant `C` such that
-`∫ (u - ⨍ u)² dV ≤ C ∫ ‖∇u‖² dV` for every `C¹` function `u`. -/
+/-- *The $`L^2` Poincaré–Wirtinger inequality in integral form.* On a compact connected manifold
+without boundary with a continuous Riemannian metric, there is a constant $`C` such that
+$`\int (u - ⨍ u)^2 \, dV \le C \int \| \nabla u \|^2 \, dV` for every $`C^1` function $`u`. -/
 theorem exists_integral_sq_sub_average_le_mul_integral_norm_sq_mgradient [CompactSpace M]
     [PreconnectedSpace M] :
     ∃ C : ℝ≥0, ∀ u : M → ℝ, ContMDiff I 𝓘(ℝ) 1 u →

@@ -7,40 +7,43 @@ module
 
 public import TauCeti.Geometry.Manifold.Riemannian.PositiveScalarCurvature.Topology
 public import TauCeti.Geometry.Manifold.VectorBundle.Riemannian.Interpolation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Interpolation near a metric of positive scalar curvature
 
-Fix a smooth weight `f : M → [0, 1]`, and write `(1 - f) g + f h` for the interpolation
-`Bundle.ContMDiffRiemannianMetric.convexCombinationFun` of two metrics `g` and `h`. Even when `g`
-and `h` have positive scalar curvature, the interpolation need not: its scalar curvature involves
-the first and second derivatives of `f` and of both metrics, not only the scalar curvatures of `g`
-and `h`. Suppose instead that `g` and `h` are both close, in the chart C² topology, to a single
-metric `g₀` whose scalar curvature is positive on a compact set `L` of points. For the fixed
-weight `f`, interpolation is continuous in the chart C² topology
-(`Bundle.ContMDiffRiemannianMetric.continuous_convexCombinationFun`) and fixes `g₀` when both
-metrics equal `g₀`, and scalar curvature depends continuously on the metric in that topology.
-Hence the scalar curvature of the interpolation on `L` is bounded below by one positive constant
-for all such `g` and `h`; this holds on an arbitrary manifold `M`. When `M` itself is
-compact, positive scalar curvature is a C²-open condition
-(`Bundle.ContMDiffRiemannianMetric.isOpen_setOf_hasPositiveScalarCurvature_chartC2`), so if `g₀`
-has positive scalar curvature, then so has the interpolation, at every point of `M`.
+Fix a smooth weight $`f : M \to [0, 1]`, and write $`(1 - f) g + f h` for the interpolation
+{name}`Bundle.ContMDiffRiemannianMetric.convexCombinationFun` of two metrics $`g` and $`h`. Even
+when $`g` and $`h` have positive scalar curvature, the interpolation need not: its scalar curvature
+involves the first and second derivatives of $`f` and of both metrics, not only the scalar
+curvatures of $`g` and $`h`. Suppose instead that $`g` and $`h` are both close, in the chart C²
+topology, to a single metric $`g_0` whose scalar curvature is positive on a compact set $`L` of
+points. For the fixed weight $`f`, interpolation is continuous in the chart C² topology
+({name}`Bundle.ContMDiffRiemannianMetric.continuous_convexCombinationFun`) and fixes $`g_0` when
+both metrics equal $`g_0`, and scalar curvature depends continuously on the metric in that topology.
+Hence the scalar curvature of the interpolation on $`L` is bounded below by one positive constant
+for all such $`g` and $`h`; this holds on an arbitrary manifold $`M`. When $`M` itself is compact,
+positive scalar curvature is a C²-open condition
+({name}`Bundle.ContMDiffRiemannianMetric.isOpen_setOf_hasPositiveScalarCurvature_chartC2`), so if
+$`g_0` has positive scalar curvature, then so has the interpolation, at every point of $`M`.
 
 This is how a metric of positive scalar curvature is joined across a collar to a C²-close model
 metric, such as a product metric near the boundary of a surgery region, with a uniform positive
 margin rather than by a partition-of-unity average of two metrics of positive scalar curvature.
-There the weight `f` is a cutoff in the collar coordinate.
+There the weight $`f` is a cutoff in the collar coordinate.
 
 ## Main results
 
-* `IsCompact.exists_pos_eventually_forall_le_scalarCurvature_convexCombinationFun`: if `g₀` has
-  positive scalar curvature on a compact set `L`, then for all pairs `(g, h)` close enough to
-  `(g₀, g₀)` in the chart C² topology, `(1 - f) g + f h` has scalar curvature on `L` bounded below
-  by a common positive constant.
-* `HasPositiveScalarCurvature.eventually_hasPositiveScalarCurvature_convexCombinationFun`, in the
-  namespace `Bundle.ContMDiffRiemannianMetric`: on a compact manifold, if `g₀` has positive scalar
-  curvature, then so has `(1 - f) g + f h` for all pairs `(g, h)` close enough to `(g₀, g₀)` in
-  the chart C² topology.
+* {forward}`IsCompact.exists_pos_eventually_forall_le_scalarCurvature_convexCombinationFun`: if
+  $`g_0` has positive scalar curvature on a compact set $`L`, then for all pairs $`(g, h)` close
+  enough to $`(g_0, g_0)` in the chart C² topology, $`(1 - f) g + f h` has scalar curvature on $`L`
+  bounded below by a common positive constant.
+* {forward (full := Bundle.ContMDiffRiemannianMetric.HasPositiveScalarCurvature.eventually_hasPositiveScalarCurvature_convexCombinationFun)}`HasPositiveScalarCurvature.eventually_hasPositiveScalarCurvature_convexCombinationFun`,
+  in the namespace {name}`Bundle.ContMDiffRiemannianMetric`: on a compact manifold, if $`g_0` has
+  positive scalar curvature, then so has $`(1 - f) g + f h` for all pairs $`(g, h)` close enough to
+  $`(g_0, g_0)` in the chart C² topology.
 
 ## References
 
@@ -59,11 +62,11 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {M : Type*} [TopologicalSpace M] [T2Space M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-/-- **Interpolation near a metric of positive scalar curvature keeps a uniform scalar gap.** Let
-`f : M → [0, 1]` be smooth, and let `g₀` have positive scalar curvature at every point of a
-compact set `L`. Then there is `ε > 0` such that `(1 - f) g + f h` has scalar curvature at least
-`ε` on `L` for all pairs `(g, h)` close enough to `(g₀, g₀)` in the chart C² topology. The
-manifold need not be compact. -/
+/-- *Interpolation near a metric of positive scalar curvature keeps a uniform scalar gap.* Let
+$`f : M \to [0, 1]` be smooth, and let {lean}`g₀` have positive scalar curvature at every point of a
+compact set {lean}`L`. Then there is $`\varepsilon > 0` such that $`(1 - f) g + f h` has scalar
+curvature at least $`\varepsilon` on {lean}`L` for all pairs $`(g, h)` close enough to $`(g_0, g_0)`
+in the chart C² topology. The manifold need not be compact. -/
 theorem IsCompact.exists_pos_eventually_forall_le_scalarCurvature_convexCombinationFun
     {L : Set M} (hL : IsCompact L)
     {g₀ : ContMDiffRiemannianMetric I ∞ E (fun x : M ↦ TangentSpace I x)}
@@ -79,10 +82,10 @@ theorem IsCompact.exists_pos_eventually_forall_le_scalarCurvature_convexCombinat
 
 namespace Bundle.ContMDiffRiemannianMetric
 
-/-- **Interpolation near a metric of positive scalar curvature has positive scalar curvature.**
-On a compact manifold, let `g₀` have positive scalar curvature and let `f : M → [0, 1]` be smooth.
-Then `(1 - f) g + f h` has positive scalar curvature for all pairs `(g, h)` close enough to
-`(g₀, g₀)` in the chart C² topology. -/
+/-- *Interpolation near a metric of positive scalar curvature has positive scalar curvature.* On a
+compact manifold, let {lean}`g₀` have positive scalar curvature and let $`f : M \to [0, 1]` be
+smooth. Then $`(1 - f) g + f h` has positive scalar curvature for all pairs $`(g, h)` close enough
+to $`(g_0, g_0)` in the chart C² topology. -/
 theorem HasPositiveScalarCurvature.eventually_hasPositiveScalarCurvature_convexCombinationFun
     [CompactSpace M] {g₀ : ContMDiffRiemannianMetric I ∞ E (fun x : M ↦ TangentSpace I x)}
     (hg₀ : g₀.HasPositiveScalarCurvature) (f : M → ℝ) (hf : ContMDiff I 𝓘(ℝ) ∞ f)

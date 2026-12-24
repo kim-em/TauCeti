@@ -11,6 +11,8 @@ public import TauCeti.Geometry.Manifold.Flow.FlowOut
 public import TauCeti.Geometry.Manifold.Flow.LevelProduct
 public import TauCeti.Geometry.Manifold.Riemannian.Prod.Basic
 
+set_option doc.verso true
+
 /-!
 # Potential translation along unit-gradient flows
 
@@ -33,7 +35,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I 1 M] [T2Space M]
   [RiemannianBundle (TangentSpace I : M → Type _)] {f : M → ℝ}
 
-/-- A unit gradient translates its potential at unit speed along its complete `C¹` flow. -/
+/-- A unit gradient translates its potential at unit speed along its complete $`C^1` flow. -/
 theorem apply_globalFlow_mgradient_eq_add
     (hv : ContMDiff I I.tangent 1 (T% (mgradient I f)))
     (hc : IsCompleteVectorField (mgradient I f))

@@ -9,58 +9,67 @@ public import TauCeti.AlgebraicTopology.UniversalCover.LensSpace.Basic
 public import TauCeti.Geometry.Manifold.Riemannian.ModelGeometry.Basic
 public import TauCeti.Geometry.Manifold.SMulGroupoid
 import TauCeti.GroupTheory.GroupAction.Free
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Geometric structures modelled on Thurston's eight geometries
 
-A space `M` has a *geometric structure* modelled on one of Thurston's eight geometries `G`, with
-model space `X = G.Space`, when `M` is homeomorphic to an orbit space `X / Γ` of a subgroup `Γ` of
-the full isometry group `Isom X` acting freely and properly discontinuously on `X`. This is the
-notion in the statement of the geometrization theorem: each piece of the prime and torus
-decomposition of a closed orientable 3-manifold admits a geometric structure.
+A space $`M` has a _geometric structure_ modelled on one of Thurston's eight geometries $`G`, with
+model space $`X` of $`G`, when $`M` is homeomorphic to an orbit space $`X / \Gamma` of a subgroup
+$`\Gamma` of the full isometry group $`\operatorname{Isom}(X)` acting freely and properly
+discontinuously on $`X`. This is the notion in the statement of the geometrization theorem: each
+piece of the prime and torus decomposition of a closed orientable 3-manifold admits a geometric
+structure.
 
-Thurston and Scott equivalently describe a geometric structure as a complete `(Isom X, X)`-structure
-on `M`, that is, a complete locally homogeneous metric locally isometric to `X`. Every model space
-`X` is simply connected, so the developing map of a complete structure identifies `M` with such a
-quotient `X / Γ`; the quotient description is therefore taken as the definition here. In the other
-direction, the orbit space `X / Γ` carries the `(Isom X, X)`-atlas pushed forward from `X`
-(`TauCeti.hasGroupoid_smulGroupoid_quotient_subgroup`), so a space with a geometric structure is an
-`(Isom X, X)`-manifold (`TauCeti.HasGeometricStructure.exists_hasGroupoid`). In particular it is a
-smooth manifold and inherits a Riemannian metric from `X`
-(`TauCeti.Geometry.Manifold.Riemannian.SMulGroupoid.Basic`).
+Thurston and Scott equivalently describe a geometric structure as a complete
+$`(\operatorname{Isom}(X), X)`-structure on $`M`, that is, a complete locally homogeneous metric
+locally isometric to $`X`. Every model space $`X` is simply connected, so the developing map of a
+complete structure identifies $`M` with such a quotient $`X / \Gamma`; the quotient description is
+therefore taken as the definition here. In the other direction, the orbit space $`X / \Gamma`
+carries the $`(\operatorname{Isom}(X), X)`-atlas pushed forward from $`X`
+({name}`TauCeti.hasGroupoid_smulGroupoid_quotient_subgroup`), so a space with a geometric structure
+is an $`(\operatorname{Isom}(X), X)`-manifold
+({forward}`TauCeti.HasGeometricStructure.exists_hasGroupoid`). In particular it is a smooth manifold
+and inherits a Riemannian metric from $`X`
+({module -checked}`TauCeti.Geometry.Manifold.Riemannian.SMulGroupoid.Basic`).
 
-The structure is defined for a topological space `M`, up to homeomorphism. For 3-manifolds this
+The structure is defined for a topological space $`M`, up to homeomorphism. For 3-manifolds this
 agrees with the smooth notion, since by Moise's theorem every topological 3-manifold has a smooth
 structure, unique up to diffeomorphism.
 
-As a first family of examples, every three-dimensional lens space `L(m; ℓ₀, ℓ₁)` is a spherical
-manifold: its lens group acts on the unit sphere of `ℂ²` by unitary rotations, which a real linear
-isometry `ℂ² ≃ ℝ⁴` turns into isometries of the round three-sphere.
+As a first family of examples, every three-dimensional lens space $`L(m; \ell_0, \ell_1)` is a
+spherical manifold: its lens group acts on the unit sphere of $`\mathbb{C}^2` by unitary rotations,
+which a real linear isometry $`\mathbb{C}^2 \simeq \mathbb{R}^4` turns into isometries of the round
+three-sphere.
 
 ## Main definitions
 
-* `TauCeti.HasGeometricStructure M G`: `M` is homeomorphic to `G.Space / Γ` for a subgroup `Γ` of
-  `Isom G.Space` acting freely and properly discontinuously.
+* {forward}`TauCeti.HasGeometricStructure` of $`M` and $`G`: $`M` is homeomorphic to the quotient
+  $`X / \Gamma` of the model space $`X` of $`G` for a subgroup $`\Gamma` of
+  $`\operatorname{Isom}(X)` acting freely and properly discontinuously.
 
 ## Main results
 
-* `TauCeti.hasGeometricStructure_iff_exists_isQuotientMap`: a geometric structure is a quotient map
-  `G.Space → M` whose fibres are the orbits of such a subgroup.
-* `TauCeti.hasGeometricStructure_quotient` and `TauCeti.hasGeometricStructure_space`: every such
-  orbit space, and in particular the model space itself, has a geometric structure.
-* `Homeomorph.hasGeometricStructure_iff`: having a geometric structure is invariant under
+* {forward}`TauCeti.hasGeometricStructure_iff_exists_isQuotientMap`: a geometric structure is a
+  quotient map from the model space of $`G` to $`M` whose fibres are the orbits of such a subgroup.
+* {forward}`TauCeti.hasGeometricStructure_quotient` and
+  {forward}`TauCeti.hasGeometricStructure_space`: every such orbit space, and in particular the
+  model space itself, has a geometric structure.
+* {forward}`Homeomorph.hasGeometricStructure_iff`: having a geometric structure is invariant under
   homeomorphism.
-* `TauCeti.HasGeometricStructure.exists_hasGroupoid`: a space with a geometric structure is an
-  `(Isom X, X)`-manifold.
-* `TauCeti.LensSpace.hasGeometricStructure_spherical`: three-dimensional lens spaces are spherical
-  manifolds.
+* {forward}`TauCeti.HasGeometricStructure.exists_hasGroupoid`: a space with a geometric structure is
+  an $`(\operatorname{Isom}(X), X)`-manifold.
+* {forward}`TauCeti.LensSpace.hasGeometricStructure_spherical`: three-dimensional lens spaces are
+  spherical manifolds.
 
 ## References
 
-* P. Scott, *The geometries of 3-manifolds*, Bull. London Math. Soc. 15 (1983), 401–487,
+* P. Scott, _The geometries of 3-manifolds_, Bull. London Math. Soc. 15 (1983), 401–487,
   Sections 1 and 4.
-* W. P. Thurston, *Three-Dimensional Geometry and Topology*, Vol. 1, Princeton University
-  Press (1997), Sections 3.4 (complete `(G, X)`-structures and the developing map) and 3.8
+* W. P. Thurston, _Three-Dimensional Geometry and Topology_, Vol. 1, Princeton University
+  Press (1997), Sections 3.4 (complete $`(G, X)`-structures and the developing map) and 3.8
   (model geometries and geometric manifolds).
 -/
 
@@ -73,9 +82,10 @@ namespace TauCeti
 
 variable {M N : Type*} [TopologicalSpace M] [TopologicalSpace N] {G : ModelGeometry}
 
-/-- A topological space `M` has a **geometric structure** modelled on the Thurston geometry `G` if
-it is homeomorphic to the orbit space `X / Γ` of a subgroup `Γ` of the isometry group of the model
-space `X = G.Space` acting freely and properly discontinuously on `X`. -/
+/-- A topological space {lean}`M` has a *geometric structure* modelled on the Thurston geometry
+{lean}`G` if it is homeomorphic to the orbit space $`X / \Gamma` of a subgroup $`\Gamma` of the
+isometry group of the model space $`X` of $`G` acting freely and properly discontinuously on $`X`.
+-/
 def HasGeometricStructure (M : Type*) [TopologicalSpace M] (G : ModelGeometry) : Prop :=
   ∃ Γ : Subgroup (Isom G.model G.Space), ProperlyDiscontinuousSMul Γ G.Space ∧
     IsCancelSMul Γ G.Space ∧ Nonempty (M ≃ₜ MulAction.orbitRel.Quotient Γ G.Space)
@@ -87,7 +97,7 @@ theorem hasGeometricStructure_quotient (Γ : Subgroup (Isom G.model G.Space))
     HasGeometricStructure (MulAction.orbitRel.Quotient Γ G.Space) G :=
   ⟨Γ, ‹_›, ‹_›, ⟨Homeomorph.refl _⟩⟩
 
-/-- Having a geometric structure modelled on `G` is invariant under homeomorphism. -/
+/-- Having a geometric structure modelled on {lean}`G` is invariant under homeomorphism. -/
 theorem _root_.Homeomorph.hasGeometricStructure_iff (e : M ≃ₜ N) :
     HasGeometricStructure M G ↔ HasGeometricStructure N G := by
   constructor
@@ -96,9 +106,9 @@ theorem _root_.Homeomorph.hasGeometricStructure_iff (e : M ≃ₜ N) :
   · rintro ⟨Γ, hΓ, hfree, ⟨f⟩⟩
     exact ⟨Γ, hΓ, hfree, ⟨e.trans f⟩⟩
 
-/-- If a quotient map from the model space `G.Space` onto `M` identifies exactly the points in the
-same orbit of a group of isometries acting freely and properly discontinuously, then `M` has a
-geometric structure modelled on `G`. -/
+/-- If a quotient map from the model space {lean}`G.Space` onto {lean}`M` identifies exactly the
+points in the same orbit of a group of isometries acting freely and properly discontinuously, then
+{lean}`M` has a geometric structure modelled on {lean}`G`. -/
 theorem hasGeometricStructure_of_isQuotientMap (Γ : Subgroup (Isom G.model G.Space))
     [ProperlyDiscontinuousSMul Γ G.Space] [IsCancelSMul Γ G.Space] {f : G.Space → M}
     (hf : IsQuotientMap f) (hfib : ∀ x y, f x = f y ↔ MulAction.orbitRel Γ G.Space x y) :
@@ -110,9 +120,9 @@ theorem hasGeometricStructure_of_isQuotientMap (Γ : Subgroup (Isom G.model G.Sp
       Quotient.inductionOn₂ x y fun x y hxy ↦ Quotient.sound ((hfib x y).1 hxy)⟩
   exact ⟨Γ, ‹_›, ‹_›, ⟨(hq.homeomorph q).symm⟩⟩
 
-/-- A space has a geometric structure modelled on `G` exactly when it is the target of a quotient
-map from the model space `G.Space` whose fibres are the orbits of a group of isometries acting
-freely and properly discontinuously. -/
+/-- A space has a geometric structure modelled on {lean}`G` exactly when it is the target of a
+quotient map from the model space {lean}`G.Space` whose fibres are the orbits of a group of
+isometries acting freely and properly discontinuously. -/
 theorem hasGeometricStructure_iff_exists_isQuotientMap :
     HasGeometricStructure M G ↔ ∃ Γ : Subgroup (Isom G.model G.Space),
       ProperlyDiscontinuousSMul Γ G.Space ∧ IsCancelSMul Γ G.Space ∧
@@ -137,9 +147,9 @@ theorem hasGeometricStructure_space : HasGeometricStructure G.Space G :=
     rintro ⟨γ, rfl⟩
     simp [Subsingleton.elim γ 1]
 
-/-- A space with a geometric structure modelled on `G` is an `(Isom X, X)`-manifold for the model
-space `X = G.Space`: it has an `X`-valued atlas whose transition maps are locally restrictions of
-isometries of `X`. -/
+/-- A space with a geometric structure modelled on {lean}`G` is an
+$`(\operatorname{Isom}(X), X)`-manifold for the model space $`X` of $`G`: it has an $`X`-valued
+atlas whose transition maps are locally restrictions of isometries of $`X`. -/
 theorem HasGeometricStructure.exists_hasGroupoid (h : HasGeometricStructure M G) :
     ∃ _ : ChartedSpace G.Space M, HasGroupoid M (smulGroupoid (Isom G.model G.Space) G.Space) := by
   obtain ⟨Γ, hΓ, hfree, ⟨e⟩⟩ := h
@@ -157,9 +167,10 @@ namespace LensSpace
 
 variable (m : ℕ) [NeZero m] (ℓ : Fin 2 → (ZMod m)ˣ)
 
-/-- **Three-dimensional lens spaces are spherical manifolds.** A real linear isometry `ℂ² ≃ ℝ⁴`
-carries the lens group, acting on the unit sphere of `ℂ²`, to a finite group of isometries of the
-round three-sphere acting freely, and the lens space is its orbit space. -/
+/-- *Three-dimensional lens spaces are spherical manifolds.* A real linear isometry
+$`\mathbb{C}^2 \simeq \mathbb{R}^4` carries the lens group, acting on the unit sphere of
+$`\mathbb{C}^2`, to a finite group of isometries of the round three-sphere acting freely, and the
+lens space is its orbit space. -/
 theorem hasGeometricStructure_spherical :
     HasGeometricStructure (LensSpace m ℓ) .spherical := by
   have hrank : Module.finrank ℝ (EuclideanSpace ℂ (Fin 2)) = 4 := by

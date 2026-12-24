@@ -17,76 +17,95 @@ import TauCeti.Geometry.Manifold.ContMDiff.FiniteDimension
 import TauCeti.Geometry.Manifold.ContMDiffMap.Basic
 import TauCeti.Geometry.Manifold.Riemannian.FormMetric
 import TauCeti.Geometry.Manifold.VectorBundle.Riemannian.ChartGram
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Hodge star of differential forms on an oriented Riemannian manifold
 
-On an oriented Riemannian manifold `M` of dimension `m = k + l`, the Hodge star of the tangent
-spaces, `Orientation.formHodgeStar`, applied fibrewise sends real `k`-forms to real `l`-forms.
-At a single point `x` it is packaged as a continuous linear equivalence `TauCeti.formHodgeStarCLE`
-with underlying continuous linear map `TauCeti.formHodgeStarCLM`, and on rough sections it gives
-`TauCeti.RoughForm.hodgeStar`. Fibrewise it satisfies `α ∧ ⋆β = ⟨α, β⟩ vol`, with `vol` the
-Riemannian volume form, `⋆⋆ = (-1) ^ (k l)`, and it changes sign with the orientation. On functions
-it is `⋆f = f vol`, with inverse `⋆(f vol) = f`, and on differentials of functions it is
-`⋆df = ι_(grad f) vol`; these identities express the codifferential of `df` through the divergence
-of the gradient.
+On an oriented Riemannian manifold $`M` of dimension $`m = k + l`, the Hodge star of the tangent
+spaces, {name}`Orientation.formHodgeStar`, applied fibrewise sends real $`k`-forms to real
+$`l`-forms. At a single point $`x` it is packaged as a continuous linear equivalence
+{forward}`TauCeti.formHodgeStarCLE` with underlying continuous linear map
+{forward}`TauCeti.formHodgeStarCLM`, and on rough sections it gives
+{forward}`TauCeti.RoughForm.hodgeStar`. Fibrewise it satisfies
+$`\alpha \wedge \star\beta = \langle\alpha, \beta\rangle \operatorname{vol}`, with
+$`\operatorname{vol}` the Riemannian volume form, $`\star\star = (-1)^{k l}`, and it changes sign
+with the orientation. On functions it is $`\star f = f \operatorname{vol}`, with inverse
+$`\star(f \operatorname{vol}) = f`, and on differentials of functions it is
+$`\star df = \iota_{\operatorname{grad} f} \operatorname{vol}`; these identities express the
+codifferential of $`df` through the divergence of the gradient.
 
-For a `C^n` metric on a `C^(n+1)` manifold the star preserves `C^n` regularity at each point
-(`TauCeti.RoughForm.contMDiffAt_hodgeStar`) and globally (`TauCeti.IsSmoothForm.hodgeStar`), so it
-restricts to a linear map of smooth forms, `TauCeti.SmoothForm.hodgeStar`, defines a `C^n` section
-of the `Hom` bundle between exterior form bundles (`TauCeti.contMDiff_formHodgeStarCLM`), and
-induces a `C^n` diffeomorphism between their total spaces (`TauCeti.formHodgeStarDiffeomorph`). In
-the frame `(∂ᵢ)` of a tangent trivialization the star is computed by
-`(⋆α)(w) = ∑ α(∂_{i₁}, …, ∂_{iₖ}) vol(gⁱ¹ʲ∂ⱼ, …, gⁱᵏʲ∂ⱼ, w)` through the inverse metric `gⁱʲ`
-(`Orientation.formHodgeStar_apply_eq_volumeForm_mul_sum`), and the inverse metric, the volume form
-and the coefficients of `α` are all `C^n`. Smoothness is tested on the values on fixed tuples of
-model vectors (`TauCeti.contMDiffAt_continuousAlternatingMap_apply`).
+For a $`C^n` metric on a $`C^{n+1}` manifold the star preserves $`C^n` regularity at each point
+({forward}`TauCeti.RoughForm.contMDiffAt_hodgeStar`) and globally
+({forward}`TauCeti.IsSmoothForm.hodgeStar`), so it restricts to a linear map of smooth forms,
+{forward}`TauCeti.SmoothForm.hodgeStar`, defines a $`C^n` section of the $`\operatorname{Hom}`
+bundle between exterior form bundles ({forward}`TauCeti.contMDiff_formHodgeStarCLM`), and induces a
+$`C^n` diffeomorphism between their total spaces ({forward}`TauCeti.formHodgeStarDiffeomorph`). In
+the frame $`(\partial_i)` of a tangent trivialization the star is computed by
+$`(\star\alpha)(w) = \sum \alpha(\partial_{i_1}, \ldots, \partial_{i_k}) \operatorname{vol}(g^{i_1 j}\partial_j, \ldots, g^{i_k j}\partial_j, w)`
+through the inverse metric $`g^{ij}`
+({name}`Orientation.formHodgeStar_apply_eq_volumeForm_mul_sum`), and the inverse metric, the volume
+form and the coefficients of $`\alpha` are all $`C^n`. Smoothness is tested on the values on fixed
+tuples of model vectors ({name}`TauCeti.contMDiffAt_continuousAlternatingMap_apply`).
 
 ## Main definitions
 
-* `TauCeti.formHodgeStarCLE`, `TauCeti.formHodgeStarCLM`: the fibrewise Hodge star on exterior
-  form fibres as a continuous linear equivalence and continuous linear map.
-* `TauCeti.formHodgeStarDiffeomorph`: the `C^n` diffeomorphism between the total spaces of real
-  `k`-forms and `l`-forms induced by the Hodge star.
-* `TauCeti.RoughForm.hodgeStar`: the Hodge star of rough real forms.
-* `TauCeti.SmoothForm.hodgeStar`: the Hodge star of smooth real forms.
-* `TauCeti.SmoothForm.innerZeroForm`: the smooth zero-form `⋆(α ∧ ⋆β)` representing `⟨α, β⟩`.
+* {forward}`TauCeti.formHodgeStarCLE`, {forward}`TauCeti.formHodgeStarCLM`: the fibrewise Hodge star
+  on exterior form fibres as a continuous linear equivalence and continuous linear map.
+* {forward}`TauCeti.formHodgeStarDiffeomorph`: the $`C^n` diffeomorphism between the total spaces of
+  real $`k`-forms and $`l`-forms induced by the Hodge star.
+* {forward}`TauCeti.RoughForm.hodgeStar`: the Hodge star of rough real forms.
+* {forward}`TauCeti.SmoothForm.hodgeStar`: the Hodge star of smooth real forms.
+* {forward}`TauCeti.SmoothForm.innerZeroForm`: the smooth zero-form
+  $`\star(\alpha \wedge \star\beta)` representing $`\langle\alpha, \beta\rangle`.
 
 ## Main results
 
-* `TauCeti.RoughForm.contMDiffAt_hodgeStar`, `TauCeti.IsSmoothForm.hodgeStar`: the Hodge star
-  preserves `C^n` regularity of forms locally and globally.
-* `TauCeti.IsSmoothForm.exists_contMDiff_eq_smul_riemannianVolumeForm`,
-  `TauCeti.IsSmoothForm.exists_continuous_eq_smul_riemannianVolumeForm`: a `C^n` top form is a
-  `C^n` function times the volume form, and a continuous one, for a continuous metric, is a
+* {forward}`TauCeti.RoughForm.contMDiffAt_hodgeStar`, {forward}`TauCeti.IsSmoothForm.hodgeStar`: the
+  Hodge star preserves $`C^n` regularity of forms locally and globally.
+* {forward}`TauCeti.IsSmoothForm.exists_contMDiff_eq_smul_riemannianVolumeForm`,
+  {forward}`TauCeti.IsSmoothForm.exists_continuous_eq_smul_riemannianVolumeForm`: a $`C^n` top form
+  is a $`C^n` function times the volume form, and a continuous one, for a continuous metric, is a
   continuous function times the volume form.
-* `TauCeti.contMDiff_formHodgeStarCLM`, `TauCeti.contMDiff_formHodgeStar_totalSpace`: `C^n`
-  regularity of the Hodge star as a `Hom`-bundle section and on total spaces.
-* `TauCeti.RoughForm.wedge_hodgeStar_apply`: `α ∧ ⋆β = ⟨α, β⟩ vol`, and its smooth-form version
-  `TauCeti.SmoothForm.inner_smul_riemannianVolumeForm_eq_wedge_hodgeStar`.
-* `TauCeti.SmoothForm.innerZeroForm_apply`, `TauCeti.SmoothForm.hodgeStar_wedge_zero_right`:
-  pointwise evaluation of `innerZeroForm` and right `C^∞(M)`-linearity of `SmoothForm.hodgeStar`.
-* `TauCeti.RoughForm.hodgeStar_hodgeStar`: `⋆⋆α = (-1) ^ (k l) α`.
-* `TauCeti.RoughForm.hodgeStar_ofFunction`, `TauCeti.RoughForm.hodgeStar_smul_riemannianVolumeForm`:
-  `⋆f = f vol` and `⋆(f vol) = f`.
-* `TauCeti.SmoothForm.coe_hodgeStar_ofFunction_one`,
-  `TauCeti.SmoothForm.exists_eq_funSMulₗ_hodgeStar_ofFunction_one`: `⋆1 = vol`, and every smooth
-  top-degree form is a smooth function times `⋆1`.
-* `TauCeti.RoughForm.hodgeStar_eq_interior_metricDual`: `⋆α = ι_(α♯) vol` for a one-form `α`, and
-  `TauCeti.RoughForm.hodgeStar_mextDeriv_ofFunction`: `⋆df = ι_(grad f) vol`.
-* `TauCeti.RoughForm.hodgeStar_hodgeStar_of_even`,
-  `TauCeti.RoughForm.alternatingFormInner_hodgeStar_left`: in an even middle degree the star is
-  an involution and is pointwise self-adjoint.
-* `TauCeti.RoughForm.wedge_self_apply_eq_alternatingFormInner_hodgeStar`: `α ∧ α = ⟨α, ⋆α⟩ vol` for
-  any middle-degree form `α`.
-* `TauCeti.RoughForm.hodgeStar_model_apply`, `TauCeti.RoughForm.hodgeStar_model`: on a
-  finite-dimensional inner product space `V` with its standard Riemannian metric and a constant
-  orientation, the Hodge star is the Hodge star `Orientation.formHodgeStar` of `V` applied
-  pointwise, since the identity of `V` is an isometry onto each tangent space.
+* {forward}`TauCeti.contMDiff_formHodgeStarCLM`,
+  {forward}`TauCeti.contMDiff_formHodgeStar_totalSpace`: $`C^n` regularity of the Hodge star as a
+  $`\operatorname{Hom}`-bundle section and on total spaces.
+* {forward}`TauCeti.RoughForm.wedge_hodgeStar_apply`:
+  $`\alpha \wedge \star\beta = \langle\alpha, \beta\rangle \operatorname{vol}`, and its smooth-form
+  version {forward}`TauCeti.SmoothForm.inner_smul_riemannianVolumeForm_eq_wedge_hodgeStar`.
+* {forward}`TauCeti.SmoothForm.innerZeroForm_apply`,
+  {forward}`TauCeti.SmoothForm.hodgeStar_wedge_zero_right`: pointwise evaluation of
+  {forward (full := TauCeti.SmoothForm.innerZeroForm)}`innerZeroForm` and right
+  $`C^{\infty}(M)`-linearity of
+  {forward (full := TauCeti.SmoothForm.hodgeStar)}`SmoothForm.hodgeStar`.
+* {forward}`TauCeti.RoughForm.hodgeStar_hodgeStar`: $`\star\star\alpha = (-1)^{k l} \alpha`.
+* {forward}`TauCeti.RoughForm.hodgeStar_ofFunction`,
+  {forward}`TauCeti.RoughForm.hodgeStar_smul_riemannianVolumeForm`:
+  $`\star f = f \operatorname{vol}` and $`\star(f \operatorname{vol}) = f`.
+* {forward}`TauCeti.SmoothForm.coe_hodgeStar_ofFunction_one`,
+  {forward}`TauCeti.SmoothForm.exists_eq_funSMulₗ_hodgeStar_ofFunction_one`:
+  $`\star 1 = \operatorname{vol}`, and every smooth top-degree form is a smooth function times
+  $`\star 1`.
+* {forward}`TauCeti.RoughForm.hodgeStar_eq_interior_metricDual`:
+  $`\star\alpha = \iota_{\alpha^\sharp} \operatorname{vol}` for a one-form $`\alpha`, and
+  {forward}`TauCeti.RoughForm.hodgeStar_mextDeriv_ofFunction`:
+  $`\star df = \iota_{\operatorname{grad} f} \operatorname{vol}`.
+* {forward}`TauCeti.RoughForm.hodgeStar_hodgeStar_of_even`,
+  {forward}`TauCeti.RoughForm.alternatingFormInner_hodgeStar_left`: in an even middle degree the
+  star is an involution and is pointwise self-adjoint.
+* {forward}`TauCeti.RoughForm.wedge_self_apply_eq_alternatingFormInner_hodgeStar`:
+  $`\alpha \wedge \alpha = \langle\alpha, \star\alpha\rangle \operatorname{vol}` for any
+  middle-degree form $`\alpha`.
+* {forward}`TauCeti.RoughForm.hodgeStar_model_apply`, {forward}`TauCeti.RoughForm.hodgeStar_model`:
+  on a finite-dimensional inner product space $`V` with its standard Riemannian metric and a
+  constant orientation, the Hodge star is the Hodge star {name}`Orientation.formHodgeStar` of $`V`
+  applied pointwise, since the identity of $`V` is an isometry onto each tangent space.
 
 ## References
 
-* F. W. Warner, *Foundations of Differentiable Manifolds and Lie Groups*, Graduate Texts in
+* F. W. Warner, _Foundations of Differentiable Manifolds and Lie Groups_, Graduate Texts in
   Mathematics 94, Springer (1983), §6.1.
 -/
 
@@ -110,7 +129,7 @@ variable [IsManifold I 1 M] [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
 
 omit [FiniteDimensional ℝ E] in
 /-- The smooth real wedge at a point is the wedge of the values. The metric only supplies the
-norm on the tangent spaces that `ContinuousAlternatingMap.wedge` requires. -/
+norm on the tangent spaces that {name}`ContinuousAlternatingMap.wedge` requires. -/
 theorem SmoothForm.coe_wedge_apply (φ : SmoothForm I M ℝ k) (ψ : SmoothForm I M ℝ l) (x : M) :
     (SmoothForm.wedge φ ψ).val x = (φ.val x).wedge (ψ.val x) := by
   rw [SmoothForm.coe_wedge, RoughForm.wedge_def, RoughForm.wedgeWith_apply',
@@ -118,9 +137,9 @@ theorem SmoothForm.coe_wedge_apply (φ : SmoothForm I M ℝ k) (ψ : SmoothForm 
 
 namespace RoughForm
 
-/-- The Hodge star of rough real `k`-forms on an oriented Riemannian manifold of dimension
-`m = k + l`: at each point, the Hodge star `Orientation.formHodgeStar` of the tangent space for
-the metric and the orientation. -/
+/-- The Hodge star of rough real {lean}`k`-forms on an oriented Riemannian manifold of dimension
+$`m = k + l`: at each point, the Hodge star {name}`Orientation.formHodgeStar` of the tangent space
+for the metric and the orientation. -/
 def hodgeStar (o : Manifold.Orientation I M (Fin m)) (hkl : k + l = m) :
     RoughForm I M ℝ k →ₗ[ℝ] RoughForm I M ℝ l :=
   LinearMap.pi fun x ↦
@@ -138,9 +157,10 @@ theorem hodgeStar_apply (o : Manifold.Orientation I M (Fin m)) (hkl : k + l = m)
          (hkl.trans (o.fact_finrank_tangentSpace x).out.symm) (φ x)) :=
   (rfl)
 
-/-- **The wedge characterization of the Hodge star**: `α ∧ ⋆β = ⟨α, β⟩ vol` at every point, where
-`⟨·, ·⟩` is the pointwise inner product of forms and `vol` the Riemannian volume form, read in
-degree `k + l = m`. -/
+/-- *The wedge characterization of the Hodge star*:
+$`\alpha \wedge \star\beta = \langle\alpha, \beta\rangle \operatorname{vol}` at every point, where
+$`\langle\cdot, \cdot\rangle` is the pointwise inner product of forms and $`\operatorname{vol}` the
+Riemannian volume form, read in degree $`k + l = m`. -/
 theorem wedge_hodgeStar_apply (o : Manifold.Orientation I M (Fin m)) (hkl : k + l = m)
     (α β : RoughForm I M ℝ k) (x : M) (v : Fin (k + l) → TangentSpace I x) :
     (α x).wedge (hodgeStar o hkl β x) v =
@@ -161,7 +181,8 @@ theorem inner_smul_riemannianVolumeForm_eq_wedge_hodgeStar
     wedge_def, wedgeWith_apply', ← ContinuousAlternatingMap.wedge_def] using
     (wedge_hodgeStar_apply o rfl φ γ x v).symm
 
-/-- **The square of the Hodge star**: `⋆⋆α = (-1) ^ (k l) α` for a `k`-form `α`. -/
+/-- *The square of the Hodge star*: $`\star\star\alpha = (-1)^{k l} \alpha` for a {lean}`k`-form
+{lean}`α`. -/
 theorem hodgeStar_hodgeStar (o : Manifold.Orientation I M (Fin m)) (hkl : k + l = m)
     (hlk : l + k = m) (α : RoughForm I M ℝ k) :
     hodgeStar o hlk (hodgeStar o hkl α) = (-1 : ℝ) ^ (k * l) • α := by
@@ -169,14 +190,15 @@ theorem hodgeStar_hodgeStar (o : Manifold.Orientation I M (Fin m)) (hkl : k + l 
   let := o.fact_finrank_tangentSpace x
   rw [hodgeStar_apply, hodgeStar_apply, Orientation.formHodgeStar_formHodgeStar, Pi.smul_apply]
 
-/-- In an even middle degree the Hodge star of forms is an involution, `⋆⋆α = α`. -/
+/-- In an even middle degree the Hodge star of forms is an involution, $`\star\star\alpha = \alpha`.
+-/
 @[simp]
 theorem hodgeStar_hodgeStar_of_even (o : Manifold.Orientation I M (Fin (k + k))) (hk : Even k)
     (α : RoughForm I M ℝ k) : hodgeStar o rfl (hodgeStar o rfl α) = α := by
   rw [hodgeStar_hodgeStar, (hk.mul_right k).neg_one_pow, one_smul]
 
 /-- In an even middle degree the Hodge star of forms is pointwise self-adjoint:
-`⟨⋆α, β⟩ = ⟨α, ⋆β⟩` at every point. -/
+$`\langle\star\alpha, \beta\rangle = \langle\alpha, \star\beta\rangle` at every point. -/
 theorem alternatingFormInner_hodgeStar_left (o : Manifold.Orientation I M (Fin (k + k)))
     (hk : Even k) (α β : RoughForm I M ℝ k) (x : M) :
     alternatingFormInner (TangentSpace I x) k (hodgeStar o rfl α x) (β x) =
@@ -185,8 +207,9 @@ theorem alternatingFormInner_hodgeStar_left (o : Manifold.Orientation I M (Fin (
   rw [hodgeStar_apply, hodgeStar_apply]
   exact (o.orientationAt x).alternatingFormInner_formHodgeStar_left hk _ (α x) (β x)
 
-/-- The wedge square of a middle-degree form is `α ∧ α = ⟨α, ⋆α⟩ vol`, where `vol`
-is the Riemannian volume form. -/
+/-- The wedge square of a middle-degree form is
+$`\alpha \wedge \alpha = \langle\alpha, \star\alpha\rangle \operatorname{vol}`, where
+$`\operatorname{vol}` is the Riemannian volume form. -/
 theorem wedge_self_apply_eq_alternatingFormInner_hodgeStar
     (o : Manifold.Orientation I M (Fin (k + k))) (α : RoughForm I M ℝ k) (x : M)
     (v : Fin (k + k) → TangentSpace I x) :
@@ -211,7 +234,8 @@ theorem hodgeStar_neg_orientation (o : Manifold.Orientation I M (Fin m)) (hkl : 
   rw [hodgeStar_apply, Pi.neg_apply, hodgeStar_apply, Manifold.Orientation.orientationAt_neg,
     Orientation.formHodgeStar_neg_orientation]
 
-/-- The Hodge star of a function is the function times the volume form, `⋆f = f vol`. -/
+/-- The Hodge star of a function is the function times the volume form,
+$`\star f = f \operatorname{vol}`. -/
 @[simp]
 theorem hodgeStar_ofFunction (o : Manifold.Orientation I M (Fin m)) (hm : 0 + m = m)
     (f : M → ℝ) :
@@ -221,7 +245,8 @@ theorem hodgeStar_ofFunction (o : Manifold.Orientation I M (Fin m)) (hm : 0 + m 
   rw [hodgeStar_apply, ofFunction_apply_eq_constOfIsEmpty,
     Orientation.formHodgeStar_constOfIsEmpty, riemannianVolumeForm_def]
 
-/-- The Hodge star of a function times the volume form is the function, `⋆(f vol) = f`. -/
+/-- The Hodge star of a function times the volume form is the function,
+$`\star(f \operatorname{vol}) = f`. -/
 @[simp]
 theorem hodgeStar_smul_riemannianVolumeForm (o : Manifold.Orientation I M (Fin m))
     (hm : m + 0 = m) (f : M → ℝ) :
@@ -233,9 +258,9 @@ theorem hodgeStar_smul_riemannianVolumeForm (o : Manifold.Orientation I M (Fin m
   ext v
   simp
 
-/-- **The Hodge star of a one-form**: on an oriented Riemannian manifold of dimension `l + 1`,
-the star of a one-form `α` is the contraction of the volume form with its metric dual,
-`⋆α = ι_(α♯) vol`. -/
+/-- *The Hodge star of a one-form*: on an oriented Riemannian manifold of dimension $`l + 1`,
+the star of a one-form {lean}`α` is the contraction of the volume form with its metric dual,
+$`\star\alpha = \iota_{\alpha^\sharp} \operatorname{vol}`. -/
 theorem hodgeStar_eq_interior_metricDual (o : Manifold.Orientation I M (Fin (l + 1)))
     (hl : 1 + l = l + 1) (α : RoughForm I M ℝ 1) :
     hodgeStar o hl α = (riemannianVolumeForm o).interior α.metricDual := by
@@ -252,9 +277,9 @@ theorem hodgeStar_eq_interior_metricDual (o : Manifold.Orientation I M (Fin (l +
   cases i using Fin.cases <;> simp only [Fin.cons_zero, Fin.cons_succ, Matrix.cons_val_zero,
     Matrix.cons_val_succ]
 
-/-- **The Hodge star of a differential**: on an oriented Riemannian manifold of dimension
-`l + 1`, the star of the differential of a function is the contraction of the volume form with the
-gradient, `⋆df = ι_(grad f) vol`. -/
+/-- *The Hodge star of a differential*: on an oriented Riemannian manifold of dimension
+$`l + 1`, the star of the differential of a function is the contraction of the volume form with the
+gradient, $`\star df = \iota_{\operatorname{grad} f} \operatorname{vol}`. -/
 theorem hodgeStar_mextDeriv_ofFunction (o : Manifold.Orientation I M (Fin (l + 1)))
     (hl : 1 + l = l + 1) (f : M → ℝ) :
     hodgeStar o hl (mextDeriv (ofFunction I f)) =
@@ -270,7 +295,8 @@ theorem tsupport_hodgeStar_subset (o : Manifold.Orientation I M (Fin m)) (hkl : 
   rw [hodgeStar_apply]
   exact (congrArg _ hφ).trans (map_zero _)
 
-/-- The top form `⟨α, β⟩ vol` is supported in the support of `α`. -/
+/-- The top form $`\langle\alpha, \beta\rangle \operatorname{vol}` is supported in the support of
+{lean}`α`. -/
 theorem tsupport_inner_smul_riemannianVolumeForm_subset (o : Manifold.Orientation I M (Fin m))
     (α β : RoughForm I M ℝ k) :
     _root_.tsupport (α := E [⋀^Fin m]→L[ℝ] ℝ)
@@ -282,7 +308,8 @@ theorem tsupport_inner_smul_riemannianVolumeForm_subset (o : Manifold.Orientatio
     (by simp [show α x = 0 from hα] :
       alternatingFormInner (TangentSpace I x) k (α x) (β x) • riemannianVolumeForm o x = 0)
 
-/-- The top form `⟨α, β⟩ vol` is compactly supported when `α` is. -/
+/-- The top form $`\langle\alpha, \beta\rangle \operatorname{vol}` is compactly supported when
+{lean}`α` is. -/
 theorem isCompact_tsupport_inner_smul_riemannianVolumeForm (o : Manifold.Orientation I M (Fin m))
     (α β : RoughForm I M ℝ k) (hα : IsCompact (_root_.tsupport (α := E [⋀^Fin k]→L[ℝ] ℝ) α)) :
     IsCompact (_root_.tsupport (α := E [⋀^Fin m]→L[ℝ] ℝ)
@@ -291,7 +318,7 @@ theorem isCompact_tsupport_inner_smul_riemannianVolumeForm (o : Manifold.Orienta
   hα.of_isClosed_subset (_root_.isClosed_tsupport _)
     (tsupport_inner_smul_riemannianVolumeForm_subset o α β)
 
-/-- The wedge `α ∧ ⋆β` is compactly supported when `α` or `β` is. -/
+/-- The wedge $`\alpha \wedge \star\beta` is compactly supported when {lean}`α` or {lean}`β` is. -/
 theorem isCompact_tsupport_wedge_hodgeStar {j : ℕ} (o : Manifold.Orientation I M (Fin m))
     (hjl : j + l = m) (α : RoughForm I M ℝ k) (β : RoughForm I M ℝ j)
     (h : IsCompact (_root_.tsupport (α := E [⋀^Fin k]→L[ℝ] ℝ) α) ∨
@@ -307,21 +334,21 @@ theorem isCompact_tsupport_wedge_hodgeStar {j : ℕ} (o : Manifold.Orientation I
 
 end RoughForm
 
-/-- The fibrewise Hodge star on real `k`-forms at `x`, as a continuous linear equivalence
-`(TangentSpace I x [⋀^Fin k]→L[ℝ] ℝ) ≃L[ℝ] TangentSpace I x [⋀^Fin l]→L[ℝ] ℝ`. -/
+/-- The fibrewise Hodge star on real {lean}`k`-forms at {lean}`x`, as a continuous linear
+equivalence {lean}`(TangentSpace I x [⋀^Fin k]→L[ℝ] ℝ) ≃L[ℝ] TangentSpace I x [⋀^Fin l]→L[ℝ] ℝ`. -/
 def formHodgeStarCLE (o : Manifold.Orientation I M (Fin m)) (hkl : k + l = m) (x : M) :
     (TangentSpace I x [⋀^Fin k]→L[ℝ] ℝ) ≃L[ℝ] TangentSpace I x [⋀^Fin l]→L[ℝ] ℝ :=
   letI := o.fact_finrank_tangentSpace x
   ((o.orientationAt x).formHodgeStar
     (hkl.trans (o.fact_finrank_tangentSpace x).out.symm)).toContinuousLinearEquiv
 
-/-- The fibrewise Hodge star on real `k`-forms at `x`, as a continuous linear map
-`(TangentSpace I x [⋀^Fin k]→L[ℝ] ℝ) →L[ℝ] TangentSpace I x [⋀^Fin l]→L[ℝ] ℝ`. -/
+/-- The fibrewise Hodge star on real {lean}`k`-forms at {lean}`x`, as a continuous linear map
+{lean}`(TangentSpace I x [⋀^Fin k]→L[ℝ] ℝ) →L[ℝ] TangentSpace I x [⋀^Fin l]→L[ℝ] ℝ`. -/
 def formHodgeStarCLM (o : Manifold.Orientation I M (Fin m)) (hkl : k + l = m) (x : M) :
     (TangentSpace I x [⋀^Fin k]→L[ℝ] ℝ) →L[ℝ] TangentSpace I x [⋀^Fin l]→L[ℝ] ℝ :=
   (formHodgeStarCLE o hkl x).toContinuousLinearMap
 
-/-- Coercing `formHodgeStarCLE` to a continuous linear map gives `formHodgeStarCLM`. -/
+/-- Coercing {name}`formHodgeStarCLE` to a continuous linear map gives {name}`formHodgeStarCLM`. -/
 @[simp]
 theorem coe_formHodgeStarCLE (o : Manifold.Orientation I M (Fin m)) (hkl : k + l = m) (x : M) :
     (formHodgeStarCLE o hkl x :
@@ -329,7 +356,8 @@ theorem coe_formHodgeStarCLE (o : Manifold.Orientation I M (Fin m)) (hkl : k + l
       formHodgeStarCLM o hkl x :=
   (rfl)
 
-/-- `formHodgeStarCLE` evaluates as `Orientation.formHodgeStar` on the tangent space at `x`. -/
+/-- {name}`formHodgeStarCLE` evaluates as {name}`Orientation.formHodgeStar` on the tangent space at
+{lean}`x`. -/
 theorem formHodgeStarCLE_apply (o : Manifold.Orientation I M (Fin m)) (hkl : k + l = m) (x : M)
     (α : TangentSpace I x [⋀^Fin k]→L[ℝ] ℝ) :
     formHodgeStarCLE o hkl x α =
@@ -338,7 +366,8 @@ theorem formHodgeStarCLE_apply (o : Manifold.Orientation I M (Fin m)) (hkl : k +
          (hkl.trans (o.fact_finrank_tangentSpace x).out.symm) α) :=
   (rfl)
 
-/-- `formHodgeStarCLM` evaluates as `Orientation.formHodgeStar` on the tangent space at `x`. -/
+/-- {name}`formHodgeStarCLM` evaluates as {name}`Orientation.formHodgeStar` on the tangent space at
+{lean}`x`. -/
 theorem formHodgeStarCLM_apply (o : Manifold.Orientation I M (Fin m)) (hkl : k + l = m) (x : M)
     (α : TangentSpace I x [⋀^Fin k]→L[ℝ] ℝ) :
     formHodgeStarCLM o hkl x α =
@@ -347,13 +376,14 @@ theorem formHodgeStarCLM_apply (o : Manifold.Orientation I M (Fin m)) (hkl : k +
          (hkl.trans (o.fact_finrank_tangentSpace x).out.symm) α) :=
   (rfl)
 
-/-- `RoughForm.hodgeStar` at `x` applies `formHodgeStarCLM` to `φ x`. -/
+/-- {name}`RoughForm.hodgeStar` at {lean}`x` applies {name}`formHodgeStarCLM` to {lean}`φ x`. -/
 theorem RoughForm.hodgeStar_eq_formHodgeStarCLM (o : Manifold.Orientation I M (Fin m))
     (hkl : k + l = m) (φ : RoughForm I M ℝ k) (x : M) :
     RoughForm.hodgeStar o hkl φ x = formHodgeStarCLM o hkl x (φ x) :=
   (rfl)
 
-/-- **The square of the fibrewise Hodge star**: `⋆ ∘ ⋆ = (-1) ^ (k l) • id`. -/
+/-- *The square of the fibrewise Hodge star*:
+$`\star \circ \star = (-1)^{k l} \cdot \operatorname{id}`. -/
 theorem formHodgeStarCLM_comp_formHodgeStarCLM (o : Manifold.Orientation I M (Fin m))
     (hkl : k + l = m) (hlk : l + k = m) (x : M) :
     (formHodgeStarCLM o hlk x).comp (formHodgeStarCLM o hkl x) =
@@ -362,7 +392,7 @@ theorem formHodgeStarCLM_comp_formHodgeStarCLM (o : Manifold.Orientation I M (Fi
   let := o.fact_finrank_tangentSpace x
   simp [formHodgeStarCLM_apply, Orientation.formHodgeStar_formHodgeStar]
 
-/-- The inverse of `formHodgeStarCLE` is `(-1) ^ (k l)` times the reverse-degree Hodge star. -/
+/-- The inverse of {name}`formHodgeStarCLE` is $`(-1)^{k l}` times the reverse-degree Hodge star. -/
 theorem formHodgeStarCLE_symm_apply (o : Manifold.Orientation I M (Fin m)) (hkl : k + l = m)
     (hlk : l + k = m) (x : M) (β : TangentSpace I x [⋀^Fin l]→L[ℝ] ℝ) :
     (formHodgeStarCLE o hkl x).symm β = (-1 : ℝ) ^ (k * l) • formHodgeStarCLE o hlk x β := by
@@ -372,7 +402,8 @@ theorem formHodgeStarCLE_symm_apply (o : Manifold.Orientation I M (Fin m)) (hkl 
     formHodgeStarCLE_apply, Orientation.formHodgeStar_formHodgeStar, smul_smul,
     mul_comm l k, ← pow_add, ← two_mul, Even.neg_one_pow ⟨k * l, two_mul _⟩, one_smul]
 
-/-- In an even middle degree, `formHodgeStarCLM` is an involution: `⋆ ∘ ⋆ = id`. -/
+/-- In an even middle degree, {name}`formHodgeStarCLM` is an involution:
+$`\star \circ \star = \operatorname{id}`. -/
 @[simp]
 theorem formHodgeStarCLM_comp_self_of_even (o : Manifold.Orientation I M (Fin (k + k)))
     (hk : Even k) (x : M) :
@@ -380,7 +411,7 @@ theorem formHodgeStarCLM_comp_self_of_even (o : Manifold.Orientation I M (Fin (k
       ContinuousLinearMap.id ℝ (TangentSpace I x [⋀^Fin k]→L[ℝ] ℝ) := by
   rw [formHodgeStarCLM_comp_formHodgeStarCLM o rfl rfl x, (hk.mul_right k).neg_one_pow, one_smul]
 
-/-- In an even middle degree, `formHodgeStarCLE` is its own inverse. -/
+/-- In an even middle degree, {name}`formHodgeStarCLE` is its own inverse. -/
 @[simp]
 theorem formHodgeStarCLE_symm_of_even (o : Manifold.Orientation I M (Fin (k + k)))
     (hk : Even k) (x : M) :
@@ -388,7 +419,7 @@ theorem formHodgeStarCLE_symm_of_even (o : Manifold.Orientation I M (Fin (k + k)
   ext α v
   rw [formHodgeStarCLE_symm_apply o rfl rfl x α, (hk.mul_right k).neg_one_pow, one_smul]
 
-/-- Reversing the orientation negates `formHodgeStarCLM`. -/
+/-- Reversing the orientation negates {name}`formHodgeStarCLM`. -/
 @[simp]
 theorem formHodgeStarCLM_neg_orientation (o : Manifold.Orientation I M (Fin m)) (hkl : k + l = m)
     (x : M) : formHodgeStarCLM (-o) hkl x = -formHodgeStarCLM o hkl x := by
@@ -396,7 +427,8 @@ theorem formHodgeStarCLM_neg_orientation (o : Manifold.Orientation I M (Fin m)) 
   let := o.fact_finrank_tangentSpace x
   simp [formHodgeStarCLM_apply, Manifold.Orientation.orientationAt_neg]
 
-/-- `formHodgeStarCLM` preserves the Gram inner product `alternatingFormInner` on every fibre. -/
+/-- {name}`formHodgeStarCLM` preserves the Gram inner product {name}`alternatingFormInner` on every
+fibre. -/
 theorem alternatingFormInner_formHodgeStarCLM (o : Manifold.Orientation I M (Fin m))
     (hkl : k + l = m) (x : M) (α β : TangentSpace I x [⋀^Fin k]→L[ℝ] ℝ) :
     alternatingFormInner (TangentSpace I x) l
@@ -405,7 +437,8 @@ theorem alternatingFormInner_formHodgeStarCLM (o : Manifold.Orientation I M (Fin
   let := o.fact_finrank_tangentSpace x
   exact (o.orientationAt x).alternatingFormInner_formHodgeStar _ α β
 
-/-- In an even middle degree, `formHodgeStarCLM` is self-adjoint for `alternatingFormInner`. -/
+/-- In an even middle degree, {name}`formHodgeStarCLM` is self-adjoint for
+{name}`alternatingFormInner`. -/
 theorem alternatingFormInner_formHodgeStarCLM_left (o : Manifold.Orientation I M (Fin (k + k)))
     (hk : Even k) (x : M) (α β : TangentSpace I x [⋀^Fin k]→L[ℝ] ℝ) :
     alternatingFormInner (TangentSpace I x) k (formHodgeStarCLM o rfl x α) β =
@@ -413,10 +446,10 @@ theorem alternatingFormInner_formHodgeStarCLM_left (o : Manifold.Orientation I M
   let := o.fact_finrank_tangentSpace x
   exact (o.orientationAt x).alternatingFormInner_formHodgeStar_left hk _ α β
 
-/-- The Hodge star in the frame of a tangent trivialization: at a point `y` of the base set of the
-trivialization at `x`, with frame `e.symmL y ∘ b` for `b` the standard basis of the model space,
-`⋆φ` is computed from the values of `φ` on the frame, the volume of the frame and the inverse
-chart Gram matrix. -/
+/-- The Hodge star in the frame of a tangent trivialization: at a point {lean}`y` of the base set of
+the trivialization at {lean}`x`, with frame {name}`Bundle.Trivialization.symmL` of $`e` at $`y`
+composed with $`b` for $`b` the standard basis of the model space, $`\star\varphi` is computed from
+the values of {lean}`φ` on the frame, the volume of the frame and the inverse chart Gram matrix. -/
 private theorem hodgeStar_symmL_apply (o : Manifold.Orientation I M (Fin m)) (hkl : k + l = m)
     (φ : RoughForm I M ℝ k) (σ : Fin (finrank ℝ E) ≃ Fin m) {x y : M}
     (hy : y ∈ (trivializationAt E (TangentSpace I) x).baseSet) (v : Fin l → E) :
@@ -470,8 +503,9 @@ section Smooth
 variable {n : WithTop ℕ∞} [IsManifold I (n + 1) M]
   [IsContMDiffRiemannianBundle I n E (fun x : M ↦ TangentSpace I x)]
 
-/-- **Local regularity of the Hodge star**: if a rough `k`-form is `C^n` as an alternating-bundle
-section at `x`, then its Hodge star is `C^n` at `x`, for a `C^n` metric on a `C^(n+1)` manifold. -/
+/-- *Local regularity of the Hodge star*: if a rough {lean}`k`-form is $`C^n` as an
+alternating-bundle section at {lean}`x`, then its Hodge star is $`C^n` at {lean}`x`, for a $`C^n`
+metric on a $`C^{n+1}` manifold. -/
 theorem RoughForm.contMDiffAt_hodgeStar (o : Manifold.Orientation I M (Fin m)) (hkl : k + l = m)
     {φ : RoughForm I M ℝ k} {x : M}
     (hφ : ContMDiffAt I (I.prod 𝓘(ℝ, E [⋀^Fin k]→L[ℝ] ℝ)) n
@@ -528,14 +562,15 @@ theorem RoughForm.contMDiffAt_hodgeStar (o : Manifold.Orientation I M (Fin m)) (
   rw [hodgeStar_symmL_apply o hkl φ σ hy v]
   simp only [Function.comp_def, D, AlternatingMap.coe_toContinuousAlternatingMap, W, G', b, e]
 
-/-- **The Hodge star of a `C^n` form is `C^n`**, for a `C^n` metric on a `C^(n+1)` manifold. -/
+/-- *The Hodge star of a $`C^n` form is $`C^n`*, for a $`C^n` metric on a $`C^{n+1}` manifold. -/
 theorem IsSmoothForm.hodgeStar (o : Manifold.Orientation I M (Fin m)) (hkl : k + l = m)
     {φ : RoughForm I M ℝ k} (hφ : IsSmoothForm I n φ) :
     IsSmoothForm I n (RoughForm.hodgeStar o hkl φ) :=
   (isSmoothForm_def n _).2 fun x ↦ RoughForm.contMDiffAt_hodgeStar o hkl (hφ.contMDiff x)
 
-/-- **A `C^n` top form is a `C^n` function times the volume form**: it is `(⋆η) vol`, with `⋆η`
-of class `C^n`, for a `C^n` metric on a `C^(n+1)` manifold. -/
+/-- *A $`C^n` top form is a $`C^n` function times the volume form*: it is
+$`(\star\eta) \operatorname{vol}`, with $`\star\eta` of class $`C^n`, for a $`C^n` metric on a
+$`C^{n+1}` manifold. -/
 theorem IsSmoothForm.exists_contMDiff_eq_smul_riemannianVolumeForm
     (o : Manifold.Orientation I M (Fin m)) {η : RoughForm I M ℝ m} (hη : IsSmoothForm I n η) :
     ∃ f : M → ℝ, ContMDiff I 𝓘(ℝ) n f ∧ η = fun x ↦ f x • riemannianVolumeForm o x := by
@@ -546,8 +581,8 @@ theorem IsSmoothForm.exists_contMDiff_eq_smul_riemannianVolumeForm
   rw [RoughForm.hodgeStar_ofFunction, mul_zero, pow_zero, one_smul] at hη'
   exact ⟨_, hstar, hη'.symm⟩
 
-/-- **The Hodge star is a `C^n` section of the `Hom` bundle** from real `k`-forms to real
-`l`-forms, for a `C^n` metric on a `C^(n+1)` manifold. -/
+/-- *The Hodge star is a $`C^n` section of the $`\operatorname{Hom}` bundle* from real
+{lean}`k`-forms to real {lean}`l`-forms, for a $`C^n` metric on a $`C^{n+1}` manifold. -/
 theorem contMDiff_formHodgeStarCLM (o : Manifold.Orientation I M (Fin m)) (hkl : k + l = m) :
     ContMDiff I (I.prod 𝓘(ℝ, (E [⋀^Fin k]→L[ℝ] ℝ) →L[ℝ] E [⋀^Fin l]→L[ℝ] ℝ)) n
       (fun x ↦ TotalSpace.mk' ((E [⋀^Fin k]→L[ℝ] ℝ) →L[ℝ] E [⋀^Fin l]→L[ℝ] ℝ)
@@ -579,8 +614,8 @@ theorem contMDiff_formHodgeStarCLM (o : Manifold.Orientation I M (Fin m)) (hkl :
   rw [ek.symmL_apply hyk, Trivialization.continuousLinearMapAt_apply_of_mem ℝ _ hyl]
   rfl
 
-/-- The Hodge star induces a `C^n` map between the total spaces of real `k`-forms and real
-`l`-forms. -/
+/-- The Hodge star induces a $`C^n` map between the total spaces of real {lean}`k`-forms and real
+{lean}`l`-forms. -/
 theorem contMDiff_formHodgeStar_totalSpace (o : Manifold.Orientation I M (Fin m))
     (hkl : k + l = m) :
     ContMDiff (I.prod 𝓘(ℝ, E [⋀^Fin k]→L[ℝ] ℝ)) (I.prod 𝓘(ℝ, E [⋀^Fin l]→L[ℝ] ℝ)) n
@@ -595,10 +630,10 @@ theorem contMDiff_formHodgeStar_totalSpace (o : Manifold.Orientation I M (Fin m)
 
 end Smooth
 
-/-- **A continuous top form is a continuous function times the volume form**, for a continuous
-metric: the `C^0` case of
-`TauCeti.IsSmoothForm.exists_contMDiff_eq_smul_riemannianVolumeForm`, whose `C^0` metric
-hypothesis is not found by instance search from `IsContinuousRiemannianBundle`. -/
+/-- *A continuous top form is a continuous function times the volume form*, for a continuous
+metric: the $`C^0` case of
+{name}`TauCeti.IsSmoothForm.exists_contMDiff_eq_smul_riemannianVolumeForm`, whose $`C^0` metric
+hypothesis is not found by instance search from {name}`IsContinuousRiemannianBundle`. -/
 theorem IsSmoothForm.exists_continuous_eq_smul_riemannianVolumeForm
     [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)]
     (o : Manifold.Orientation I M (Fin m)) {η : RoughForm I M ℝ m} (hη : IsSmoothForm I 0 η) :
@@ -609,8 +644,8 @@ theorem IsSmoothForm.exists_continuous_eq_smul_riemannianVolumeForm
   obtain ⟨f, hf, rfl⟩ := hη.exists_contMDiff_eq_smul_riemannianVolumeForm o
   exact ⟨f, hf.continuous, rfl⟩
 
-/-- The `C^n` diffeomorphism between the total spaces of real `k`-forms and real `l`-forms
-induced by the Hodge star. -/
+/-- The $`C^n` diffeomorphism between the total spaces of real {lean}`k`-forms and real
+{lean}`l`-forms induced by the Hodge star. -/
 def formHodgeStarDiffeomorph (n : WithTop ℕ∞) [IsManifold I (n + 1) M]
     [IsContMDiffRiemannianBundle I n E (fun x : M ↦ TangentSpace I x)]
     (o : Manifold.Orientation I M (Fin m)) (hkl : k + l = m) :
@@ -622,7 +657,8 @@ def formHodgeStarDiffeomorph (n : WithTop ℕ∞) [IsManifold I (n + 1) M]
     (E₂ := fun x : M ↦ TangentSpace I x [⋀^Fin l]→L[ℝ] ℝ)
     (formHodgeStarCLE o hkl) (contMDiff_formHodgeStar_totalSpace o hkl)
 
-/-- `formHodgeStarDiffeomorph` acts on `(x, α)` by `formHodgeStarCLE` in the fibre over `x`. -/
+/-- {name}`formHodgeStarDiffeomorph` acts on $`(x, \alpha)` by {name}`formHodgeStarCLE` in the fibre
+over $`x`. -/
 @[simp]
 theorem formHodgeStarDiffeomorph_apply (n : WithTop ℕ∞) [IsManifold I (n + 1) M]
     [IsContMDiffRiemannianBundle I n E (fun x : M ↦ TangentSpace I x)]
@@ -631,7 +667,8 @@ theorem formHodgeStarDiffeomorph_apply (n : WithTop ℕ∞) [IsManifold I (n + 1
     formHodgeStarDiffeomorph n o hkl p = ⟨p.proj, formHodgeStarCLE o hkl p.proj p.snd⟩ :=
   bundleDiffeomorph_apply _ _ p
 
-/-- The inverse of `formHodgeStarDiffeomorph` acts in each fibre by `(formHodgeStarCLE o hkl x)⁻¹`.
+/-- The inverse of {name}`formHodgeStarDiffeomorph` acts in each fibre by
+the inverse of {lean}`formHodgeStarCLE o hkl` at $`x`.
 -/
 @[simp]
 theorem formHodgeStarDiffeomorph_symm_apply (n : WithTop ℕ∞) [IsManifold I (n + 1) M]
@@ -646,7 +683,7 @@ namespace SmoothForm
 
 variable [IsManifold I ∞ M] [IsContMDiffRiemannianBundle I ∞ E (fun x : M ↦ TangentSpace I x)]
 
-/-- The Hodge star of smooth real `k`-forms on an oriented manifold of dimension `m = k + l`
+/-- The Hodge star of smooth real {lean}`k`-forms on an oriented manifold of dimension $`m = k + l`
 with a smooth Riemannian metric. -/
 def hodgeStar (o : Manifold.Orientation I M (Fin m)) (hkl : k + l = m) :
     SmoothForm I M ℝ k →ₗ[ℝ] SmoothForm I M ℝ l :=
@@ -673,14 +710,15 @@ theorem coe_hodgeStar (o : Manifold.Orientation I M (Fin m)) (hkl : k + l = m)
     (hodgeStar o hkl φ : RoughForm I M ℝ l) = RoughForm.hodgeStar o hkl φ :=
   (rfl)
 
-/-- **The square of the Hodge star of smooth forms**: `⋆⋆α = (-1) ^ (k l) α`. -/
+/-- *The square of the Hodge star of smooth forms*: $`\star\star\alpha = (-1)^{k l} \alpha`. -/
 theorem hodgeStar_hodgeStar (o : Manifold.Orientation I M (Fin m)) (hkl : k + l = m)
     (hlk : l + k = m) (α : SmoothForm I M ℝ k) :
     hodgeStar o hlk (hodgeStar o hkl α) = (-1 : ℝ) ^ (k * l) • α :=
   Subtype.ext (RoughForm.hodgeStar_hodgeStar o hkl hlk α)
 
-/-- **The wedge characterization of the Hodge star of smooth forms**: the top form
-`⟨α, β⟩ vol` is the degree transport of the smooth form `α ∧ ⋆β`. -/
+/-- *The wedge characterization of the Hodge star of smooth forms*: the top form
+$`\langle\alpha, \beta\rangle \operatorname{vol}` is the degree transport of the smooth form
+$`\alpha \wedge \star\beta`. -/
 theorem inner_smul_riemannianVolumeForm_eq_wedge_hodgeStar (o : Manifold.Orientation I M (Fin m))
     (hkl : k + l = m) (α β : SmoothForm I M ℝ k) :
     (fun x ↦ alternatingFormInner (TangentSpace I x) k (α.val x) (β.val x) •
@@ -691,7 +729,7 @@ theorem inner_smul_riemannianVolumeForm_eq_wedge_hodgeStar (o : Manifold.Orienta
   simpa only [LinearEquiv.cast_refl, LinearEquiv.refl_apply, coe_wedge, coe_hodgeStar] using
     RoughForm.inner_smul_riemannianVolumeForm_eq_wedge_hodgeStar o α.val β.val
 
-/-- The top form `⟨α, β⟩ vol` of two smooth forms is smooth. -/
+/-- The top form $`\langle\alpha, \beta\rangle \operatorname{vol}` of two smooth forms is smooth. -/
 theorem isSmoothForm_inner_smul_riemannianVolumeForm (o : Manifold.Orientation I M (Fin m))
     (hkl : k + l = m) (α β : SmoothForm I M ℝ k) :
     IsSmoothForm I ∞ (fun x ↦ alternatingFormInner (TangentSpace I x) k (α.val x) (β.val x) •
@@ -706,7 +744,7 @@ theorem hodgeStar_neg_orientation (o : Manifold.Orientation I M (Fin m)) (hkl : 
   Subtype.ext (RoughForm.hodgeStar_neg_orientation o hkl α)
 
 /-- The Hodge star of smooth forms commutes with multiplication by a smooth function,
-`⋆(f α) = f ⋆α`. -/
+$`\star(f \alpha) = f \star\alpha`. -/
 @[simp]
 theorem hodgeStar_funSMulₗ (o : Manifold.Orientation I M (Fin m)) (hkl : k + l = m)
     (f : C^∞⟮I, M; ℝ⟯) (α : SmoothForm I M ℝ k) :
@@ -714,7 +752,8 @@ theorem hodgeStar_funSMulₗ (o : Manifold.Orientation I M (Fin m)) (hkl : k + l
   Subtype.ext <| funext fun x ↦ by
     simp only [coe_hodgeStar, RoughForm.hodgeStar_apply, coe_funSMulₗ, map_smul]
 
-/-- The Hodge star of the constant function `1` is the Riemannian volume form, `⋆1 = vol`. -/
+/-- The Hodge star of the constant function $`1` is the Riemannian volume form,
+$`\star 1 = \operatorname{vol}`. -/
 theorem coe_hodgeStar_ofFunction_one (o : Manifold.Orientation I M (Fin m)) (hm : 0 + m = m) :
     (hodgeStar o hm (ofFunction (ContMDiffMap.const 1 : C^∞⟮I, M; ℝ⟯)) : RoughForm I M ℝ m) =
       riemannianVolumeForm o := by
@@ -722,8 +761,9 @@ theorem coe_hodgeStar_ofFunction_one (o : Manifold.Orientation I M (Fin m)) (hm 
   funext y
   rw [ContMDiffMap.const_apply, one_smul]
 
-/-- **Every top-degree smooth form is a smooth function times the volume form** `⋆1`: on a
-manifold of dimension `m = k`, a smooth `k`-form `α` is `g ⋆1` for the smooth function `g = ⋆α`. -/
+/-- *Every top-degree smooth form is a smooth function times the volume form* $`\star 1`: on a
+manifold of dimension $`m = k`, a smooth {lean}`k`-form {lean}`α` is $`g \star 1` for the smooth
+function $`g = \star\alpha`. -/
 theorem exists_eq_funSMulₗ_hodgeStar_ofFunction_one (o : Manifold.Orientation I M (Fin m))
     (hkl : k + 0 = m) (hlk : 0 + k = m) (α : SmoothForm I M ℝ k) :
     ∃ g : C^∞⟮I, M; ℝ⟯,
@@ -737,20 +777,21 @@ theorem exists_eq_funSMulₗ_hodgeStar_ofFunction_one (o : Manifold.Orientation 
   rw [mul_zero, pow_zero, one_smul] at h2
   rw [← h2, hg, ofFunction_eq_funSMulₗ_one, hodgeStar_funSMulₗ]
 
-/-- The smooth zero-form `⋆(α ∧ ⋆β)`, linear in `β`, representing the pointwise inner product
-`⟨α, β⟩` of smooth `k`-forms on an oriented Riemannian `(k + l)`-manifold. -/
+/-- The smooth zero-form $`\star(\alpha \wedge \star\beta)`, linear in $`\beta`, representing the
+pointwise inner product $`\langle\alpha, \beta\rangle` of smooth {lean}`k`-forms on an oriented
+Riemannian $`(k + l)`-manifold. -/
 def innerZeroForm (o : Manifold.Orientation I M (Fin (k + l)))
     (α : SmoothForm I M ℝ k) : SmoothForm I M ℝ k →ₗ[ℝ] SmoothForm I M ℝ 0 :=
   hodgeStar o (Nat.add_zero (k + l)) ∘ₗ wedge α ∘ₗ hodgeStar o rfl
 
-/-- Unfolding `innerZeroForm` as `⋆(α ∧ ⋆β)`. -/
+/-- Unfolding {name}`innerZeroForm` as $`\star(\alpha \wedge \star\beta)`. -/
 theorem innerZeroForm_def (o : Manifold.Orientation I M (Fin (k + l)))
     (α β : SmoothForm I M ℝ k) :
     innerZeroForm o α β = hodgeStar o (Nat.add_zero (k + l)) (wedge α (hodgeStar o rfl β)) :=
   (rfl)
 
-/-- Evaluating `innerZeroForm o α β` at `x : M` recovers `alternatingFormInner` of `α_x` and
-`β_x`. -/
+/-- Evaluating {lean}`innerZeroForm o α β` at $`x : M` recovers {name}`alternatingFormInner` of
+$`\alpha_x` and $`\beta_x`. -/
 @[simp]
 theorem innerZeroForm_apply (o : Manifold.Orientation I M (Fin (k + l)))
     (α β : SmoothForm I M ℝ k) (x : M) (u : Fin 0 → TangentSpace I x) :
@@ -790,9 +831,9 @@ variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDim
 
 namespace RoughForm
 
-/-- The Hodge star of a form on `V`, for the constant orientation `o` and the standard Riemannian
-metric, is the Hodge star `Orientation.formHodgeStar` of the oriented inner product space `V`
-applied to its values. -/
+/-- The Hodge star of a form on {lean}`V`, for the constant orientation {lean}`o` and the standard
+Riemannian metric, is the Hodge star {name}`Orientation.formHodgeStar` of the oriented inner product
+space {lean}`V` applied to its values. -/
 theorem hodgeStar_model_apply (hkl : k + l = n) (φ : RoughForm 𝓘(ℝ, V) V ℝ k) (x : V) :
     hodgeStar (Manifold.Orientation.model (I := 𝓘(ℝ, V)) o
         ((Fintype.card_fin n).trans (Fact.out : finrank ℝ V = n).symm)) hkl φ x =
@@ -811,9 +852,9 @@ theorem hodgeStar_model_apply (hkl : k + l = n) (φ : RoughForm 𝓘(ℝ, V) V �
   rw [hodgeStar_apply, Manifold.Orientation.orientationAt_model]
   exact h
 
-/-- The Hodge star of a form on `V`, for the constant orientation `o` and the standard Riemannian
-metric, is the Hodge star `Orientation.formHodgeStar` of the oriented inner product space `V`
-applied pointwise. -/
+/-- The Hodge star of a form on {lean}`V`, for the constant orientation {lean}`o` and the standard
+Riemannian metric, is the Hodge star {name}`Orientation.formHodgeStar` of the oriented inner product
+space {lean}`V` applied pointwise. -/
 theorem hodgeStar_model (hkl : k + l = n) (φ : RoughForm 𝓘(ℝ, V) V ℝ k) :
     (hodgeStar (Manifold.Orientation.model (I := 𝓘(ℝ, V)) o
         ((Fintype.card_fin n).trans (Fact.out : finrank ℝ V = n).symm)) hkl φ :

@@ -7,21 +7,27 @@ module
 
 public import TauCeti.Geometry.Manifold.Riemannian.Geodesic.Euclidean
 public import TauCeti.Geometry.Manifold.Riemannian.Geodesic.InjectivityRadius.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Injectivity radius of real inner-product spaces
 
-Every finite-dimensional real inner-product space has `inj(p) = ⊤` at every point `p` and
-`inj(F) = ⊤`, because the exponential map is translation by `p` and `Set.univ` is a normal domain.
+Every finite-dimensional real inner-product space has $`\operatorname{inj}(p) = \top` at every point
+$`p` and $`\operatorname{inj}(F) = \top`, because the exponential map is translation by $`p` and
+{name}`Set.univ` is a normal domain.
 
 ## Main results
 
-* `TauCeti.Manifold.injectivityRadiusAt_model_space`: `inj(p) = ⊤` on real inner-product spaces.
-* `TauCeti.Manifold.injectivityRadius_model_space`: `inj(F) = ⊤` on real inner-product spaces.
+* {forward}`TauCeti.Manifold.injectivityRadiusAt_model_space`: $`\operatorname{inj}(p) = \top` on
+  real inner-product spaces.
+* {forward}`TauCeti.Manifold.injectivityRadius_model_space`: $`\operatorname{inj}(F) = \top` on real
+  inner-product spaces.
 
 ## References
 
-* J. M. Lee, *Introduction to Riemannian Manifolds*, 2nd ed., Springer GTM 176 (2018), Chapter 10.
+* J. M. Lee, _Introduction to Riemannian Manifolds_, 2nd ed., Springer GTM 176 (2018), Chapter 10.
 -/
 
 public section

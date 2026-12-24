@@ -10,111 +10,124 @@ public import TauCeti.Geometry.Manifold.DeRham.CompactSupport
 public import TauCeti.Geometry.Manifold.Riemannian.Codifferential.Basic
 import TauCeti.LinearAlgebra.Eigenspace.Involution
 import TauCeti.LinearAlgebra.Eigenspace.Separation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Self-dual and anti-self-dual forms on an oriented Riemannian manifold
 
-Let `M` be an oriented Riemannian manifold of dimension `k + k` with `k` even, for instance a
-four-manifold and `k = 2`. On each exterior-form fibre `Λᵏ T*_x M`, the Hodge star
-(`TauCeti.formHodgeStarCLM`) is an involution, splitting the fibre orthogonally into its `+1` and
-`-1` eigenspaces `Λ⁺_x` (`TauCeti.selfDualSubspace`) and `Λ⁻_x` (`TauCeti.antiSelfDualSubspace`)
-via the projections `P±_x = (1 ± ⋆) / 2` (`TauCeti.selfDualProjCLM`, `TauCeti.antiSelfDualProjCLM`,
-and their codomain-restricted linear counterparts `TauCeti.selfDualProj`,
-`TauCeti.antiSelfDualProj`). When `0 < k`, both fibre subspaces have dimension
+Let $`M` be an oriented Riemannian manifold of dimension $`k + k` with $`k` even, for instance a
+four-manifold and $`k = 2`. On each exterior-form fibre `Λᵏ T*_x M`, the Hodge star
+({name}`TauCeti.formHodgeStarCLM`) is an involution, splitting the fibre orthogonally into its $`+1`
+and $`-1` eigenspaces $`\Lambda^+_x` ({forward}`TauCeti.selfDualSubspace`) and $`\Lambda^-_x`
+({forward}`TauCeti.antiSelfDualSubspace`) via the projections `P±_x = (1 ± ⋆) / 2`
+({forward}`TauCeti.selfDualProjCLM`, {forward}`TauCeti.antiSelfDualProjCLM`, and their
+codomain-restricted linear counterparts {forward}`TauCeti.selfDualProj`,
+{forward}`TauCeti.antiSelfDualProj`). When $`0 < k`, both fibre subspaces have dimension
 `(k + k).choose k / 2`: three for two-forms on a four-manifold.
 
 Globally, in even middle degree, the Hodge star `⋆` of middle-degree forms
-(`TauCeti.RoughForm.hodgeStar`) is an involution, `⋆⋆ = 1`. Its `+1` and `-1` eigenspaces are the
-**self-dual** forms `Ω⁺` (`TauCeti.RoughForm.selfDualForms`) and the **anti-self-dual** forms `Ω⁻`
-(`TauCeti.RoughForm.antiSelfDualForms`), the rough sections of the eigenbundles `Λ⁺` and `Λ⁻` of
-`Λᵏ T*M`. In every middle degree, a form decomposes algebraically as `α = α⁺ + α⁻` into its
-self-dual part `α⁺ = (α + ⋆α) / 2` (`TauCeti.RoughForm.selfDualPart`) and its anti-self-dual part
-`α⁻ = (α - ⋆α) / 2` (`TauCeti.RoughForm.antiSelfDualPart`); when `k` is even, these are the
-projections `(1 ± ⋆) / 2` onto `Ω±`, and `Ω⁺ ⊕ Ω⁻` is all of the middle-degree forms.
+({name}`TauCeti.RoughForm.hodgeStar`) is an involution, `⋆⋆ = 1`. Its $`+1` and $`-1` eigenspaces
+are the *self-dual* forms $`\Omega^+` ({forward}`TauCeti.RoughForm.selfDualForms`) and the
+*anti-self-dual* forms $`\Omega^-` ({forward}`TauCeti.RoughForm.antiSelfDualForms`), the rough
+sections of the eigenbundles $`\Lambda^+` and $`\Lambda^-` of $`\Lambda^k(T)\cdot M`. In every
+middle degree, a form decomposes algebraically as $`\alpha = \alpha^+ + \alpha^-` into its self-dual
+part `α⁺ = (α + ⋆α) / 2` ({forward}`TauCeti.RoughForm.selfDualPart`) and its anti-self-dual part
+`α⁻ = (α - ⋆α) / 2` ({forward}`TauCeti.RoughForm.antiSelfDualPart`); when $`k` is even, these are
+the projections `(1 ± ⋆) / 2` onto $`\Omega\pm`, and $`\Omega^+ \oplus \Omega^-` is all of the
+middle-degree forms.
 
 Since `⋆` is a pointwise isometry, self-dual and anti-self-dual covectors are orthogonal in every
-middle degree, and `⟨α, β⟩ = ⟨P⁺ α, P⁺ β⟩ + ⟨P⁻ α, P⁻ β⟩` (`|α|² = |α⁺|² + |α⁻|²`). In every
-middle degree, the wedge square is `α ∧ α = (|α⁺|² - |α⁻|²) vol`. For the curvature `F` of a
-connection on a four-manifold this compares the integral of `F ∧ F`, a characteristic number, with
-the energies of `F⁺` and `F⁻`; the curvature equation of the Seiberg–Witten equations prescribes
-the self-dual part `F⁺`.
+middle degree, and
+$`\langle\alpha, \beta\rangle = \langle P^+ \alpha, P^+ \beta\rangle + \langle P^- \alpha, P^- \beta\rangle`
+(`|α|² = |α⁺|² + |α⁻|²`). In every middle degree, the wedge square is `α ∧ α = (|α⁺|² - |α⁻|²) vol`.
+For the curvature $`F` of a connection on a four-manifold this compares the integral of
+$`F \land F`, a characteristic number, with the energies of $`F^+` and $`F^-`; the curvature
+equation of the Seiberg–Witten equations prescribes the self-dual part $`F^+`.
 
-For a `C^n` metric on a `C^(n+1)` manifold both `(1 ± ⋆) / 2` maps preserve `C^n` forms; on smooth
-forms they are `TauCeti.SmoothForm.selfDualPart` and `TauCeti.SmoothForm.antiSelfDualPart`, which
-for even `k` project onto the smooth self-dual and anti-self-dual forms
-`TauCeti.SmoothForm.selfDualForms` and `TauCeti.SmoothForm.antiSelfDualForms`. Reversing the
-orientation negates `⋆` and so exchanges the two parts
-(`TauCeti.RoughForm.selfDualPart_neg_orientation`,
-`TauCeti.RoughForm.antiSelfDualPart_neg_orientation`) and the smooth self-dual and anti-self-dual
-forms (`TauCeti.SmoothForm.selfDualForms_neg_orientation`,
-`TauCeti.SmoothForm.antiSelfDualForms_neg_orientation`).
+For a $`C^n` metric on a $`C^{n+1}` manifold both `(1 ± ⋆) / 2` maps preserve $`C^n` forms; on
+smooth forms they are {forward}`TauCeti.SmoothForm.selfDualPart` and
+{forward}`TauCeti.SmoothForm.antiSelfDualPart`, which for even $`k` project onto the smooth
+self-dual and anti-self-dual forms {forward}`TauCeti.SmoothForm.selfDualForms` and
+{forward}`TauCeti.SmoothForm.antiSelfDualForms`. Reversing the orientation negates `⋆` and so
+exchanges the two parts ({forward}`TauCeti.RoughForm.selfDualPart_neg_orientation`,
+{forward}`TauCeti.RoughForm.antiSelfDualPart_neg_orientation`) and the smooth self-dual and
+anti-self-dual forms ({forward}`TauCeti.SmoothForm.selfDualForms_neg_orientation`,
+{forward}`TauCeti.SmoothForm.antiSelfDualForms_neg_orientation`).
 
 The integrated energy identities and their applications to closed and exact forms are in
-`TauCeti.Geometry.Manifold.Riemannian.SelfDual.Energy`.
+{module -checked}`TauCeti.Geometry.Manifold.Riemannian.SelfDual.Energy`.
 
 ## Main definitions
 
-* `TauCeti.selfDualSubspace`, `TauCeti.antiSelfDualSubspace`: the fibrewise `+1` and `-1`
-  eigenspaces `Λ⁺_x, Λ⁻_x ⊆ Λᵏ T*_x M` of the Hodge star.
-* `TauCeti.selfDualProjCLM`, `TauCeti.antiSelfDualProjCLM`, `TauCeti.selfDualProj`,
-  `TauCeti.antiSelfDualProj`: the fibrewise operators `(1 ± ⋆) / 2` on `Λᵏ T*_x M`, and for even
-  `k` their codomain-restricted projections onto `Λ±_x`.
-* `TauCeti.RoughForm.selfDualForms`, `TauCeti.RoughForm.antiSelfDualForms`: the `+1` and `-1`
-  eigenspaces of the Hodge star of middle-degree forms.
-* `TauCeti.RoughForm.selfDualPart`, `TauCeti.RoughForm.antiSelfDualPart`: the maps
-  `α ↦ (α ± ⋆α) / 2` (projections onto `Ω±` when `k` is even).
-* `TauCeti.SmoothForm.selfDualPart`, `TauCeti.SmoothForm.antiSelfDualPart`: the corresponding
-  `(1 ± ⋆) / 2` maps on smooth forms.
-* `TauCeti.SmoothForm.selfDualForms`, `TauCeti.SmoothForm.antiSelfDualForms`: the smooth
-  self-dual and anti-self-dual forms, the `+1` and `-1` eigenspaces of the Hodge star of smooth
-  middle-degree forms.
+* {forward}`TauCeti.selfDualSubspace`, {forward}`TauCeti.antiSelfDualSubspace`: the fibrewise $`+1`
+  and $`-1` eigenspaces `Λ⁺_x, Λ⁻_x ⊆ Λᵏ T*_x M` of the Hodge star.
+* {forward}`TauCeti.selfDualProjCLM`, {forward}`TauCeti.antiSelfDualProjCLM`,
+  {forward}`TauCeti.selfDualProj`, {forward}`TauCeti.antiSelfDualProj`: the fibrewise operators
+  `(1 ± ⋆) / 2` on `Λᵏ T*_x M`, and for even $`k` their codomain-restricted projections onto `Λ±_x`.
+* {forward}`TauCeti.RoughForm.selfDualForms`, {forward}`TauCeti.RoughForm.antiSelfDualForms`: the
+  $`+1` and $`-1` eigenspaces of the Hodge star of middle-degree forms.
+* {forward}`TauCeti.RoughForm.selfDualPart`, {forward}`TauCeti.RoughForm.antiSelfDualPart`: the maps
+  `α ↦ (α ± ⋆α) / 2` (projections onto $`\Omega\pm` when $`k` is even).
+* {forward}`TauCeti.SmoothForm.selfDualPart`, {forward}`TauCeti.SmoothForm.antiSelfDualPart`: the
+  corresponding `(1 ± ⋆) / 2` maps on smooth forms.
+* {forward}`TauCeti.SmoothForm.selfDualForms`, {forward}`TauCeti.SmoothForm.antiSelfDualForms`: the
+  smooth self-dual and anti-self-dual forms, the $`+1` and $`-1` eigenspaces of the Hodge star of
+  smooth middle-degree forms.
 
 ## Main results
 
-* `TauCeti.isCompl_selfDualSubspace_antiSelfDualSubspace`,
-  `TauCeti.alternatingFormInner_eq_zero_of_mem_selfDualSubspace_of_mem_antiSelfDualSubspace`,
-  `TauCeti.alternatingFormInner_eq_add_selfDualProjCLM_antiSelfDualProjCLM`: for even `k` each
-  fibre splits orthogonally as `Λ⁺_x ⊕ Λ⁻_x`, and in every middle degree the Gram pairing
-  satisfies `⟨α, β⟩ = ⟨P⁺_x α, P⁺_x β⟩ + ⟨P⁻_x α, P⁻_x β⟩`.
-* `TauCeti.finrank_selfDualSubspace`, `TauCeti.finrank_antiSelfDualSubspace`,
-  `TauCeti.finrank_selfDualSubspace_two`, `TauCeti.finrank_antiSelfDualSubspace_two`: the fibre
-  dimensions `(k + k).choose k / 2` for even `0 < k`, and `3` for `k = 2`.
-* `TauCeti.RoughForm.isProj_selfDualPart`, `TauCeti.RoughForm.isProj_antiSelfDualPart`: for even
-  `k`, the projections onto `Ω⁺` and `Ω⁻`, with kernels `Ω⁻` and `Ω⁺`.
-* `TauCeti.RoughForm.isCompl_selfDualForms_antiSelfDualForms`: for even `k`, `Ω⁺ ⊕ Ω⁻` is all of
-  the middle-degree forms.
-* `TauCeti.RoughForm.inner_smul_riemannianVolumeForm_eq_wedge_of_mem_selfDualForms` and its
+* {forward}`TauCeti.isCompl_selfDualSubspace_antiSelfDualSubspace`,
+  {forward}`TauCeti.alternatingFormInner_eq_zero_of_mem_selfDualSubspace_of_mem_antiSelfDualSubspace`,
+  {forward}`TauCeti.alternatingFormInner_eq_add_selfDualProjCLM_antiSelfDualProjCLM`: for even $`k`
+  each fibre splits orthogonally as $`\Lambda^+_x \oplus \Lambda^-_x`, and in every middle degree
+  the Gram pairing satisfies
+  $`\langle\alpha, \beta\rangle = \langle P^+_x \alpha, P^+_x \beta\rangle + \langle P^-_x \alpha, P^-_x \beta\rangle`.
+* {forward}`TauCeti.finrank_selfDualSubspace`, {forward}`TauCeti.finrank_antiSelfDualSubspace`,
+  {forward}`TauCeti.finrank_selfDualSubspace_two`,
+  {forward}`TauCeti.finrank_antiSelfDualSubspace_two`: the fibre dimensions `(k + k).choose k / 2`
+  for even $`0 < k`, and $`3` for $`k = 2`.
+* {forward}`TauCeti.RoughForm.isProj_selfDualPart`,
+  {forward}`TauCeti.RoughForm.isProj_antiSelfDualPart`: for even $`k`, the projections onto
+  $`\Omega^+` and $`\Omega^-`, with kernels $`\Omega^-` and $`\Omega^+`.
+* {forward}`TauCeti.RoughForm.isCompl_selfDualForms_antiSelfDualForms`: for even $`k`,
+  $`\Omega^+ \oplus \Omega^-` is all of the middle-degree forms.
+* {forward}`TauCeti.RoughForm.inner_smul_riemannianVolumeForm_eq_wedge_of_mem_selfDualForms` and its
   anti-self-dual counterpart express the pairing with a Hodge eigenform as a signed wedge.
-* `TauCeti.RoughForm.alternatingFormInner_eq_zero_of_mem_selfDualForms`: self-dual and
+* {forward}`TauCeti.RoughForm.alternatingFormInner_eq_zero_of_mem_selfDualForms`: self-dual and
   anti-self-dual forms are pointwise orthogonal.
-* `TauCeti.RoughForm.alternatingFormInner_selfDualPart_of_mem_selfDualForms`,
-  `TauCeti.RoughForm.alternatingFormInner_antiSelfDualPart_of_mem_antiSelfDualForms`: pairing with
-  a self-dual, or anti-self-dual, form sees only the self-dual, or anti-self-dual, part.
-* `TauCeti.RoughForm.alternatingFormInner_self_eq_add`: `|α|² = |α⁺|² + |α⁻|²` pointwise in every
-  middle degree.
-* `TauCeti.RoughForm.wedge_self_apply`: `α ∧ α = (|α⁺|² - |α⁻|²) vol` in every middle degree.
-* `TauCeti.RoughForm.map_proj_selfDualForms`, `TauCeti.RoughForm.map_proj_antiSelfDualForms`: the
-  values at `x` of rough (anti-)self-dual forms are `selfDualSubspace o x` and
-  `antiSelfDualSubspace o x`.
-* `TauCeti.IsSmoothForm.selfDualPart`, `TauCeti.IsSmoothForm.antiSelfDualPart`: the `(1 ± ⋆) / 2`
-  maps preserve `C^n` forms.
-* `TauCeti.SmoothForm.isProj_selfDualPart`, `TauCeti.SmoothForm.isProj_antiSelfDualPart`: for even
-  `k`, on smooth forms they are the projections onto the smooth `Ω⁺` and `Ω⁻`, which are the smooth
-  forms lying in the rough `Ω⁺` and `Ω⁻` (`TauCeti.SmoothForm.coe_mem_selfDualForms_iff`).
-* `TauCeti.SmoothForm.selfDualPart_eq_self_of_mem_selfDualForms`,
-  `TauCeti.SmoothForm.antiSelfDualPart_eq_zero_of_mem_selfDualForms` and their anti-self-dual
-  counterparts: in every middle degree, a smooth self-dual form is its own self-dual part and has
-  no anti-self-dual part.
-* `TauCeti.SmoothForm.selfDualPart_wedge_zero_right`,
-  `TauCeti.SmoothForm.alternatingFormEquiv_symm_selfDualPart`,
-  `TauCeti.SmoothForm.hodgeStar_alternatingFormEquiv_symm_of_mem_selfDualForms`: right
-  `C^∞(M)`-linearity and fibrewise `k`-vector characterization of smooth self-dual forms.
+* {forward}`TauCeti.RoughForm.alternatingFormInner_selfDualPart_of_mem_selfDualForms`,
+  {forward}`TauCeti.RoughForm.alternatingFormInner_antiSelfDualPart_of_mem_antiSelfDualForms`:
+  pairing with a self-dual, or anti-self-dual, form sees only the self-dual, or anti-self-dual,
+  part.
+* {forward}`TauCeti.RoughForm.alternatingFormInner_self_eq_add`: `|α|² = |α⁺|² + |α⁻|²` pointwise in
+  every middle degree.
+* {forward}`TauCeti.RoughForm.wedge_self_apply`: `α ∧ α = (|α⁺|² - |α⁻|²) vol` in every middle
+  degree.
+* {forward}`TauCeti.RoughForm.map_proj_selfDualForms`,
+  {forward}`TauCeti.RoughForm.map_proj_antiSelfDualForms`: the values at $`x` of rough
+  (anti-)self-dual forms are `selfDualSubspace o x` and `antiSelfDualSubspace o x`.
+* {forward}`TauCeti.IsSmoothForm.selfDualPart`, {forward}`TauCeti.IsSmoothForm.antiSelfDualPart`:
+  the `(1 ± ⋆) / 2` maps preserve $`C^n` forms.
+* {forward}`TauCeti.SmoothForm.isProj_selfDualPart`,
+  {forward}`TauCeti.SmoothForm.isProj_antiSelfDualPart`: for even $`k`, on smooth forms they are the
+  projections onto the smooth $`\Omega^+` and $`\Omega^-`, which are the smooth forms lying in the
+  rough $`\Omega^+` and $`\Omega^-` ({forward}`TauCeti.SmoothForm.coe_mem_selfDualForms_iff`).
+* {forward}`TauCeti.SmoothForm.selfDualPart_eq_self_of_mem_selfDualForms`,
+  {forward}`TauCeti.SmoothForm.antiSelfDualPart_eq_zero_of_mem_selfDualForms` and their
+  anti-self-dual counterparts: in every middle degree, a smooth self-dual form is its own self-dual
+  part and has no anti-self-dual part.
+* {forward}`TauCeti.SmoothForm.selfDualPart_wedge_zero_right`,
+  {forward}`TauCeti.SmoothForm.alternatingFormEquiv_symm_selfDualPart`,
+  {forward}`TauCeti.SmoothForm.hodgeStar_alternatingFormEquiv_symm_of_mem_selfDualForms`: right
+  $`C^{\infty}(M)`-linearity and fibrewise $`k`-vector characterization of smooth self-dual forms.
 
 ## References
 
 * M. F. Atiyah, N. J. Hitchin and I. M. Singer, *Self-duality in four-dimensional Riemannian
   geometry*, Proc. R. Soc. Lond. A 362 (1978), 425–461, §1.
-* S. K. Donaldson and P. B. Kronheimer, *The Geometry of Four-Manifolds*, Oxford University
+* S. K. Donaldson and P. B. Kronheimer, _The Geometry of Four-Manifolds_, Oxford University
   Press (1990), §1.1.
 -/
 
@@ -138,21 +151,21 @@ variable {k : ℕ}
 
 /-! ### Fibrewise self-dual and anti-self-dual subspaces -/
 
-/-- The subspace `Λ⁺_x` of self-dual real `k`-forms at `x`, defined as the `+1`-eigenspace of the
-fibrewise Hodge star `formHodgeStarCLM o rfl x`. -/
+/-- The subspace $`\Lambda^+_x` of self-dual real {lean}`k`-forms at {lean}`x`, defined as the
+$`+1`-eigenspace of the fibrewise Hodge star {lean}`formHodgeStarCLM o rfl x`. -/
 def selfDualSubspace (o : Manifold.Orientation I M (Fin (k + k))) (x : M) :
     Submodule ℝ (TangentSpace I x [⋀^Fin k]→L[ℝ] ℝ) :=
   Module.End.eigenspace
     (formHodgeStarCLM o rfl x : Module.End ℝ (TangentSpace I x [⋀^Fin k]→L[ℝ] ℝ)) 1
 
-/-- The subspace `Λ⁻_x` of anti-self-dual real `k`-forms at `x`, defined as the `-1`-eigenspace of
-the fibrewise Hodge star `formHodgeStarCLM o rfl x`. -/
+/-- The subspace $`\Lambda^-_x` of anti-self-dual real {lean}`k`-forms at {lean}`x`, defined as the
+$`-1`-eigenspace of the fibrewise Hodge star {lean}`formHodgeStarCLM o rfl x`. -/
 def antiSelfDualSubspace (o : Manifold.Orientation I M (Fin (k + k))) (x : M) :
     Submodule ℝ (TangentSpace I x [⋀^Fin k]→L[ℝ] ℝ) :=
   Module.End.eigenspace
     (formHodgeStarCLM o rfl x : Module.End ℝ (TangentSpace I x [⋀^Fin k]→L[ℝ] ℝ)) (-1)
 
-/-- A covector `α ∈ Λᵏ T*_x M` lies in `selfDualSubspace o x` if and only if `⋆α = α`. -/
+/-- A covector `α ∈ Λᵏ T*_x M` lies in {lean}`selfDualSubspace o x` if and only if `⋆α = α`. -/
 @[simp]
 theorem mem_selfDualSubspace_iff {o : Manifold.Orientation I M (Fin (k + k))} {x : M}
     {α : TangentSpace I x [⋀^Fin k]→L[ℝ] ℝ} :
@@ -160,7 +173,7 @@ theorem mem_selfDualSubspace_iff {o : Manifold.Orientation I M (Fin (k + k))} {x
   rw [selfDualSubspace, Module.End.mem_eigenspace_iff, one_smul]
   rfl
 
-/-- A covector `α ∈ Λᵏ T*_x M` lies in `antiSelfDualSubspace o x` if and only if `⋆α = -α`. -/
+/-- A covector `α ∈ Λᵏ T*_x M` lies in {lean}`antiSelfDualSubspace o x` if and only if `⋆α = -α`. -/
 @[simp]
 theorem mem_antiSelfDualSubspace_iff {o : Manifold.Orientation I M (Fin (k + k))} {x : M}
     {α : TangentSpace I x [⋀^Fin k]→L[ℝ] ℝ} :
@@ -182,7 +195,7 @@ theorem antiSelfDualSubspace_neg_orientation (o : Manifold.Orientation I M (Fin 
     antiSelfDualSubspace (-o) x = selfDualSubspace o x := by
   rw [← selfDualSubspace_neg_orientation, neg_neg]
 
-/-- Self-dual and anti-self-dual covectors at `x` meet trivially. -/
+/-- Self-dual and anti-self-dual covectors at {lean}`x` meet trivially. -/
 theorem disjoint_selfDualSubspace_antiSelfDualSubspace
     (o : Manifold.Orientation I M (Fin (k + k))) (x : M) :
     Disjoint (selfDualSubspace o x) (antiSelfDualSubspace o x) :=
@@ -190,8 +203,8 @@ theorem disjoint_selfDualSubspace_antiSelfDualSubspace
     (formHodgeStarCLM o rfl x : Module.End ℝ (TangentSpace I x [⋀^Fin k]→L[ℝ] ℝ))
     (by norm_num : (1 : ℝ) ≠ -1) 1 1
 
-/-- Self-dual and anti-self-dual covectors at `x` are orthogonal for `alternatingFormInner` in
-every middle degree `k`. -/
+/-- Self-dual and anti-self-dual covectors at {lean}`x` are orthogonal for
+{name}`alternatingFormInner` in every middle degree {lean}`k`. -/
 theorem alternatingFormInner_eq_zero_of_mem_selfDualSubspace_of_mem_antiSelfDualSubspace
     (o : Manifold.Orientation I M (Fin (k + k))) {x : M}
     {α β : TangentSpace I x [⋀^Fin k]→L[ℝ] ℝ}
@@ -201,7 +214,7 @@ theorem alternatingFormInner_eq_zero_of_mem_selfDualSubspace_of_mem_antiSelfDual
   rw [mem_selfDualSubspace_iff.mp hα, mem_antiSelfDualSubspace_iff.mp hβ, map_neg] at h
   linarith
 
-/-- In an even middle degree, `formHodgeStarCLM` is an involution on every fibre. -/
+/-- In an even middle degree, {name}`formHodgeStarCLM` is an involution on every fibre. -/
 theorem formHodgeStarCLM_involutive (o : Manifold.Orientation I M (Fin (k + k))) (hk : Even k)
     (x : M) :
     Function.Involutive (formHodgeStarCLM o rfl x) :=
@@ -209,37 +222,39 @@ theorem formHodgeStarCLM_involutive (o : Manifold.Orientation I M (Fin (k + k)))
 
 /-! ### Fibrewise `(1 ± ⋆) / 2` operators and eigenprojections -/
 
-/-- The fibrewise continuous linear operator `P⁺_x = (1 + ⋆) / 2` on real `k`-forms at `x`. When
-`k` is even, `P⁺_x` is the orthogonal projection onto `selfDualSubspace o x`. -/
+/-- The fibrewise continuous linear operator `P⁺_x = (1 + ⋆) / 2` on real {lean}`k`-forms at
+{lean}`x`. When {lean}`k` is even, $`P^+_x` is the orthogonal projection onto
+{lean}`selfDualSubspace o x`. -/
 def selfDualProjCLM (o : Manifold.Orientation I M (Fin (k + k))) (x : M) :
     (TangentSpace I x [⋀^Fin k]→L[ℝ] ℝ) →L[ℝ] TangentSpace I x [⋀^Fin k]→L[ℝ] ℝ :=
   (2⁻¹ : ℝ) • (ContinuousLinearMap.id ℝ _ + formHodgeStarCLM o rfl x)
 
-/-- The fibrewise continuous linear operator `P⁻_x = (1 - ⋆) / 2` on real `k`-forms at `x`. When
-`k` is even, `P⁻_x` is the orthogonal projection onto `antiSelfDualSubspace o x`. -/
+/-- The fibrewise continuous linear operator `P⁻_x = (1 - ⋆) / 2` on real {lean}`k`-forms at
+{lean}`x`. When {lean}`k` is even, $`P^-_x` is the orthogonal projection onto
+{lean}`antiSelfDualSubspace o x`. -/
 def antiSelfDualProjCLM (o : Manifold.Orientation I M (Fin (k + k))) (x : M) :
     (TangentSpace I x [⋀^Fin k]→L[ℝ] ℝ) →L[ℝ] TangentSpace I x [⋀^Fin k]→L[ℝ] ℝ :=
   (2⁻¹ : ℝ) • (ContinuousLinearMap.id ℝ _ - formHodgeStarCLM o rfl x)
 
-/-- Defining formula `(1 + ⋆) / 2` for `selfDualProjCLM`. -/
+/-- Defining formula `(1 + ⋆) / 2` for {name}`selfDualProjCLM`. -/
 theorem selfDualProjCLM_def (o : Manifold.Orientation I M (Fin (k + k))) (x : M) :
     selfDualProjCLM o x =
       (2⁻¹ : ℝ) • (ContinuousLinearMap.id ℝ _ + formHodgeStarCLM o rfl x) :=
   (rfl)
 
-/-- Defining formula `(1 - ⋆) / 2` for `antiSelfDualProjCLM`. -/
+/-- Defining formula `(1 - ⋆) / 2` for {name}`antiSelfDualProjCLM`. -/
 theorem antiSelfDualProjCLM_def (o : Manifold.Orientation I M (Fin (k + k))) (x : M) :
     antiSelfDualProjCLM o x =
       (2⁻¹ : ℝ) • (ContinuousLinearMap.id ℝ _ - formHodgeStarCLM o rfl x) :=
   (rfl)
 
-/-- Explicit formula `(α + ⋆α) / 2` for `selfDualProjCLM`. -/
+/-- Explicit formula `(α + ⋆α) / 2` for {name}`selfDualProjCLM`. -/
 theorem selfDualProjCLM_apply (o : Manifold.Orientation I M (Fin (k + k))) (x : M)
     (α : TangentSpace I x [⋀^Fin k]→L[ℝ] ℝ) :
     selfDualProjCLM o x α = (2⁻¹ : ℝ) • (α + formHodgeStarCLM o rfl x α) :=
   (rfl)
 
-/-- Explicit formula `(α - ⋆α) / 2` for `antiSelfDualProjCLM`. -/
+/-- Explicit formula `(α - ⋆α) / 2` for {name}`antiSelfDualProjCLM`. -/
 theorem antiSelfDualProjCLM_apply (o : Manifold.Orientation I M (Fin (k + k))) (x : M)
     (α : TangentSpace I x [⋀^Fin k]→L[ℝ] ℝ) :
     antiSelfDualProjCLM o x α = (2⁻¹ : ℝ) • (α - formHodgeStarCLM o rfl x α) :=
@@ -260,21 +275,21 @@ private theorem antiSelfDualProjCLM_eq_halfOneAdd
   rw [antiSelfDualProjCLM_def, halfOneAdd_def, invOf_eq_inv, ContinuousLinearMap.one_def]
   congr 1
 
-/-- Reversing the orientation exchanges `selfDualProjCLM` and `antiSelfDualProjCLM`. -/
+/-- Reversing the orientation exchanges {name}`selfDualProjCLM` and {name}`antiSelfDualProjCLM`. -/
 @[simp]
 theorem selfDualProjCLM_neg_orientation (o : Manifold.Orientation I M (Fin (k + k))) (x : M) :
     selfDualProjCLM (-o) x = antiSelfDualProjCLM o x := by
   ext α v
   simp [selfDualProjCLM_apply, antiSelfDualProjCLM_apply, sub_eq_add_neg]
 
-/-- Reversing the orientation exchanges `antiSelfDualProjCLM` and `selfDualProjCLM`. -/
+/-- Reversing the orientation exchanges {name}`antiSelfDualProjCLM` and {name}`selfDualProjCLM`. -/
 @[simp]
 theorem antiSelfDualProjCLM_neg_orientation (o : Manifold.Orientation I M (Fin (k + k))) (x : M) :
     antiSelfDualProjCLM (-o) x = selfDualProjCLM o x := by
   rw [← selfDualProjCLM_neg_orientation, neg_neg]
 
 /-- The fibrewise operators `P⁺_x = (1 + ⋆) / 2` and `P⁻_x = (1 - ⋆) / 2` sum to the identity on
-every fibre (forming complementary eigenspace projections when `k` is even). -/
+every fibre (forming complementary eigenspace projections when {lean}`k` is even). -/
 @[simp]
 theorem selfDualProjCLM_add_antiSelfDualProjCLM
     (o : Manifold.Orientation I M (Fin (k + k))) (x : M) :
@@ -284,8 +299,9 @@ theorem selfDualProjCLM_add_antiSelfDualProjCLM
   rw [selfDualProjCLM_eq_halfOneAdd, antiSelfDualProjCLM_eq_halfOneAdd]
   exact halfOneAdd_add_halfOneAdd_neg ℝ (formHodgeStarCLM o rfl x)
 
-/-- Every middle-degree covector `α` is the sum `P⁺_x α + P⁻_x α` of its `(1 + ⋆) / 2` and
-`(1 - ⋆) / 2` parts (its self-dual and anti-self-dual projections when `k` is even). -/
+/-- Every middle-degree covector {lean}`α` is the sum $`P^+_x \alpha + P^-_x \alpha` of its
+`(1 + ⋆) / 2` and `(1 - ⋆) / 2` parts (its self-dual and anti-self-dual projections when {lean}`k`
+is even). -/
 @[simp]
 theorem selfDualProjCLM_add_antiSelfDualProjCLM_apply
     (o : Manifold.Orientation I M (Fin (k + k))) (x : M)
@@ -293,7 +309,7 @@ theorem selfDualProjCLM_add_antiSelfDualProjCLM_apply
     selfDualProjCLM o x α + antiSelfDualProjCLM o x α = α :=
   congr($(selfDualProjCLM_add_antiSelfDualProjCLM o x) α)
 
-/-- The difference `P⁺_x - P⁻_x` of `(1 + ⋆) / 2` and `(1 - ⋆) / 2` is the fibrewise Hodge star
+/-- The difference $`P^+_x - P^-_x` of `(1 + ⋆) / 2` and `(1 - ⋆) / 2` is the fibrewise Hodge star
 `⋆`. -/
 @[simp]
 theorem selfDualProjCLM_sub_antiSelfDualProjCLM
@@ -321,7 +337,8 @@ def antiSelfDualProj (o : Manifold.Orientation I M (Fin (k + k))) (hk : Even k) 
     (g := (formHodgeStarCLM o rfl x : Module.End ℝ (TangentSpace I x [⋀^Fin k]→L[ℝ] ℝ)))
     (formHodgeStarCLM_involutive o hk x) (by norm_num : (-1 : ℝ) * -1 = 1)
 
-/-- Coercing `selfDualProj` back to the ambient exterior-form fibre gives `selfDualProjCLM`. -/
+/-- Coercing {name}`selfDualProj` back to the ambient exterior-form fibre gives
+{name}`selfDualProjCLM`. -/
 @[simp]
 theorem coe_selfDualProj_apply (o : Manifold.Orientation I M (Fin (k + k))) (hk : Even k)
     (x : M) (α : TangentSpace I x [⋀^Fin k]→L[ℝ] ℝ) :
@@ -336,8 +353,8 @@ theorem coe_selfDualProj_apply (o : Manifold.Orientation I M (Fin (k + k))) (hk 
   rw [Module.End.coe_eigenProjOfInvolutive_apply, invOf_eq_inv, one_smul,
     ContinuousLinearMap.coe_coe, selfDualProjCLM_apply]
 
-/-- Coercing `antiSelfDualProj` back to the ambient exterior-form fibre gives
-`antiSelfDualProjCLM`. -/
+/-- Coercing {name}`antiSelfDualProj` back to the ambient exterior-form fibre gives
+{name}`antiSelfDualProjCLM`. -/
 @[simp]
 theorem coe_antiSelfDualProj_apply (o : Manifold.Orientation I M (Fin (k + k))) (hk : Even k)
     (x : M) (α : TangentSpace I x [⋀^Fin k]→L[ℝ] ℝ) :
@@ -353,7 +370,7 @@ theorem coe_antiSelfDualProj_apply (o : Manifold.Orientation I M (Fin (k + k))) 
   rw [Module.End.coe_eigenProjOfInvolutive_apply, invOf_eq_inv, neg_one_smul,
     ContinuousLinearMap.coe_coe, antiSelfDualProjCLM_apply, sub_eq_add_neg]
 
-/-- `selfDualProj` fixes every element of `selfDualSubspace o x`. -/
+/-- {name}`selfDualProj` fixes every element of {lean}`selfDualSubspace o x`. -/
 @[simp]
 theorem selfDualProj_coe (o : Manifold.Orientation I M (Fin (k + k))) (hk : Even k)
     (x : M) (v : selfDualSubspace o x) :
@@ -363,7 +380,7 @@ theorem selfDualProj_coe (o : Manifold.Orientation I M (Fin (k + k))) (hk : Even
     (g := (formHodgeStarCLM o rfl x : Module.End ℝ (TangentSpace I x [⋀^Fin k]→L[ℝ] ℝ)))
     (formHodgeStarCLM_involutive o hk x) (one_mul (1 : ℝ)) v
 
-/-- `antiSelfDualProj` fixes every element of `antiSelfDualSubspace o x`. -/
+/-- {name}`antiSelfDualProj` fixes every element of {lean}`antiSelfDualSubspace o x`. -/
 @[simp]
 theorem antiSelfDualProj_coe (o : Manifold.Orientation I M (Fin (k + k))) (hk : Even k)
     (x : M) (v : antiSelfDualSubspace o x) :
@@ -373,7 +390,7 @@ theorem antiSelfDualProj_coe (o : Manifold.Orientation I M (Fin (k + k))) (hk : 
     (g := (formHodgeStarCLM o rfl x : Module.End ℝ (TangentSpace I x [⋀^Fin k]→L[ℝ] ℝ)))
     (formHodgeStarCLM_involutive o hk x) (by norm_num : (-1 : ℝ) * -1 = 1) v
 
-/-- `selfDualProj` kills every element of `antiSelfDualSubspace o x`. -/
+/-- {name}`selfDualProj` kills every element of {lean}`antiSelfDualSubspace o x`. -/
 @[simp]
 theorem selfDualProj_coe_antiSelfDualSubspace (o : Manifold.Orientation I M (Fin (k + k)))
     (hk : Even k) (x : M) (v : antiSelfDualSubspace o x) :
@@ -383,7 +400,7 @@ theorem selfDualProj_coe_antiSelfDualSubspace (o : Manifold.Orientation I M (Fin
     (g := (formHodgeStarCLM o rfl x : Module.End ℝ (TangentSpace I x [⋀^Fin k]→L[ℝ] ℝ)))
     (formHodgeStarCLM_involutive o hk x) (one_mul (1 : ℝ)) (by norm_num : (1 : ℝ) * -1 = -1) v
 
-/-- `antiSelfDualProj` kills every element of `selfDualSubspace o x`. -/
+/-- {name}`antiSelfDualProj` kills every element of {lean}`selfDualSubspace o x`. -/
 @[simp]
 theorem antiSelfDualProj_coe_selfDualSubspace (o : Manifold.Orientation I M (Fin (k + k)))
     (hk : Even k) (x : M) (v : selfDualSubspace o x) :
@@ -394,20 +411,21 @@ theorem antiSelfDualProj_coe_selfDualSubspace (o : Manifold.Orientation I M (Fin
     (formHodgeStarCLM_involutive o hk x) (by norm_num : (-1 : ℝ) * -1 = 1)
     (by norm_num : (-1 : ℝ) * 1 = -1) v
 
-/-- In an even middle degree, `selfDualProjCLM` maps every covector into `selfDualSubspace o x`. -/
+/-- In an even middle degree, {name}`selfDualProjCLM` maps every covector into
+{lean}`selfDualSubspace o x`. -/
 theorem selfDualProjCLM_mem_selfDualSubspace (o : Manifold.Orientation I M (Fin (k + k)))
     (hk : Even k) (x : M) (α : TangentSpace I x [⋀^Fin k]→L[ℝ] ℝ) :
     selfDualProjCLM o x α ∈ selfDualSubspace o x :=
   coe_selfDualProj_apply o hk x α ▸ (selfDualProj o hk x α).property
 
-/-- In an even middle degree, `antiSelfDualProjCLM` maps every covector into
-`antiSelfDualSubspace o x`. -/
+/-- In an even middle degree, {name}`antiSelfDualProjCLM` maps every covector into
+{lean}`antiSelfDualSubspace o x`. -/
 theorem antiSelfDualProjCLM_mem_antiSelfDualSubspace (o : Manifold.Orientation I M (Fin (k + k)))
     (hk : Even k) (x : M) (α : TangentSpace I x [⋀^Fin k]→L[ℝ] ℝ) :
     antiSelfDualProjCLM o x α ∈ antiSelfDualSubspace o x :=
   coe_antiSelfDualProj_apply o hk x α ▸ (antiSelfDualProj o hk x α).property
 
-/-- `selfDualProjCLM` fixes every self-dual covector. -/
+/-- {name}`selfDualProjCLM` fixes every self-dual covector. -/
 @[simp]
 theorem selfDualProjCLM_eq_self_of_mem {o : Manifold.Orientation I M (Fin (k + k))} {x : M}
     {α : TangentSpace I x [⋀^Fin k]→L[ℝ] ℝ} (hα : α ∈ selfDualSubspace o x) :
@@ -415,7 +433,7 @@ theorem selfDualProjCLM_eq_self_of_mem {o : Manifold.Orientation I M (Fin (k + k
   rw [selfDualProjCLM_apply, mem_selfDualSubspace_iff.mp hα, ← two_smul ℝ α,
     inv_smul_smul₀ two_ne_zero]
 
-/-- `antiSelfDualProjCLM` fixes every anti-self-dual covector. -/
+/-- {name}`antiSelfDualProjCLM` fixes every anti-self-dual covector. -/
 @[simp]
 theorem antiSelfDualProjCLM_eq_self_of_mem {o : Manifold.Orientation I M (Fin (k + k))} {x : M}
     {α : TangentSpace I x [⋀^Fin k]→L[ℝ] ℝ} (hα : α ∈ antiSelfDualSubspace o x) :
@@ -423,21 +441,21 @@ theorem antiSelfDualProjCLM_eq_self_of_mem {o : Manifold.Orientation I M (Fin (k
   rw [← selfDualProjCLM_neg_orientation]
   exact selfDualProjCLM_eq_self_of_mem ((selfDualSubspace_neg_orientation o x).symm ▸ hα)
 
-/-- `selfDualProjCLM` vanishes on `α` if and only if `α` is anti-self-dual. -/
+/-- {name}`selfDualProjCLM` vanishes on {lean}`α` if and only if {lean}`α` is anti-self-dual. -/
 theorem selfDualProjCLM_eq_zero_iff {o : Manifold.Orientation I M (Fin (k + k))} {x : M}
     {α : TangentSpace I x [⋀^Fin k]→L[ℝ] ℝ} :
     selfDualProjCLM o x α = 0 ↔ α ∈ antiSelfDualSubspace o x := by
   rw [selfDualProjCLM_apply, smul_eq_zero_iff_right (inv_ne_zero two_ne_zero),
     add_eq_zero_iff_neg_eq, mem_antiSelfDualSubspace_iff, eq_comm]
 
-/-- `antiSelfDualProjCLM` vanishes on `α` if and only if `α` is self-dual. -/
+/-- {name}`antiSelfDualProjCLM` vanishes on {lean}`α` if and only if {lean}`α` is self-dual. -/
 theorem antiSelfDualProjCLM_eq_zero_iff {o : Manifold.Orientation I M (Fin (k + k))} {x : M}
     {α : TangentSpace I x [⋀^Fin k]→L[ℝ] ℝ} :
     antiSelfDualProjCLM o x α = 0 ↔ α ∈ selfDualSubspace o x := by
   rw [← selfDualProjCLM_neg_orientation, selfDualProjCLM_eq_zero_iff,
     antiSelfDualSubspace_neg_orientation]
 
-/-- In an even middle degree, `selfDualProjCLM` is idempotent. -/
+/-- In an even middle degree, {name}`selfDualProjCLM` is idempotent. -/
 theorem isIdempotentElem_selfDualProjCLM (o : Manifold.Orientation I M (Fin (k + k)))
     (hk : Even k) (x : M) :
     IsIdempotentElem (selfDualProjCLM o x) := by
@@ -445,7 +463,7 @@ theorem isIdempotentElem_selfDualProjCLM (o : Manifold.Orientation I M (Fin (k +
   rw [selfDualProjCLM_eq_halfOneAdd]
   exact isIdempotentElem_halfOneAdd ℝ (formHodgeStarCLM_comp_self_of_even o hk x)
 
-/-- In an even middle degree, `antiSelfDualProjCLM` is idempotent. -/
+/-- In an even middle degree, {name}`antiSelfDualProjCLM` is idempotent. -/
 theorem isIdempotentElem_antiSelfDualProjCLM (o : Manifold.Orientation I M (Fin (k + k)))
     (hk : Even k) (x : M) :
     IsIdempotentElem (antiSelfDualProjCLM o x) := by
@@ -453,7 +471,7 @@ theorem isIdempotentElem_antiSelfDualProjCLM (o : Manifold.Orientation I M (Fin 
   rw [antiSelfDualProjCLM_eq_halfOneAdd]
   exact isIdempotentElem_halfOneAdd_neg ℝ (formHodgeStarCLM_comp_self_of_even o hk x)
 
-/-- In an even middle degree, `P⁺_x ∘ P⁻_x = 0`. -/
+/-- In an even middle degree, $`P^+_x \circ P^-_x = 0`. -/
 @[simp]
 theorem selfDualProjCLM_comp_antiSelfDualProjCLM (o : Manifold.Orientation I M (Fin (k + k)))
     (hk : Even k) (x : M) :
@@ -463,14 +481,15 @@ theorem selfDualProjCLM_comp_antiSelfDualProjCLM (o : Manifold.Orientation I M (
     antiSelfDualProjCLM_eq_halfOneAdd]
   exact halfOneAdd_mul_halfOneAdd_neg ℝ (formHodgeStarCLM_comp_self_of_even o hk x)
 
-/-- In an even middle degree, `P⁻_x ∘ P⁺_x = 0`. -/
+/-- In an even middle degree, $`P^-_x \circ P^+_x = 0`. -/
 @[simp]
 theorem antiSelfDualProjCLM_comp_selfDualProjCLM (o : Manifold.Orientation I M (Fin (k + k)))
     (hk : Even k) (x : M) :
     (antiSelfDualProjCLM o x).comp (selfDualProjCLM o x) = 0 := by
   simpa using selfDualProjCLM_comp_antiSelfDualProjCLM (-o) hk x
 
-/-- In an even middle degree, the range of `selfDualProjCLM` is `selfDualSubspace o x`. -/
+/-- In an even middle degree, the range of {name}`selfDualProjCLM` is {lean}`selfDualSubspace o x`.
+-/
 @[simp]
 theorem range_selfDualProjCLM (o : Manifold.Orientation I M (Fin (k + k))) (hk : Even k)
     (x : M) :
@@ -480,7 +499,8 @@ theorem range_selfDualProjCLM (o : Manifold.Orientation I M (Fin (k + k))) (hk :
   rintro ⟨β, rfl⟩
   exact selfDualProjCLM_mem_selfDualSubspace o hk x β
 
-/-- In an even middle degree, the range of `antiSelfDualProjCLM` is `antiSelfDualSubspace o x`. -/
+/-- In an even middle degree, the range of {name}`antiSelfDualProjCLM` is
+{lean}`antiSelfDualSubspace o x`. -/
 @[simp]
 theorem range_antiSelfDualProjCLM (o : Manifold.Orientation I M (Fin (k + k))) (hk : Even k)
     (x : M) :
@@ -488,22 +508,22 @@ theorem range_antiSelfDualProjCLM (o : Manifold.Orientation I M (Fin (k + k))) (
   rw [← selfDualProjCLM_neg_orientation, range_selfDualProjCLM (-o) hk x,
     selfDualSubspace_neg_orientation]
 
-/-- The kernel of `selfDualProjCLM` is `antiSelfDualSubspace o x`. -/
+/-- The kernel of {name}`selfDualProjCLM` is {lean}`antiSelfDualSubspace o x`. -/
 @[simp]
 theorem ker_selfDualProjCLM (o : Manifold.Orientation I M (Fin (k + k))) (x : M) :
     (selfDualProjCLM o x).ker = antiSelfDualSubspace o x := by
   ext α
   exact selfDualProjCLM_eq_zero_iff
 
-/-- The kernel of `antiSelfDualProjCLM` is `selfDualSubspace o x`. -/
+/-- The kernel of {name}`antiSelfDualProjCLM` is {lean}`selfDualSubspace o x`. -/
 @[simp]
 theorem ker_antiSelfDualProjCLM (o : Manifold.Orientation I M (Fin (k + k))) (x : M) :
     (antiSelfDualProjCLM o x).ker = selfDualSubspace o x := by
   ext α
   exact antiSelfDualProjCLM_eq_zero_iff
 
-/-- **Fibrewise direct-sum decomposition**: in an even middle degree, `Λ⁺_x` and `Λ⁻_x` are
-complementary subspaces of `Λᵏ T*_x M`. -/
+/-- *Fibrewise direct-sum decomposition*: in an even middle degree, $`\Lambda^+_x` and
+$`\Lambda^-_x` are complementary subspaces of `Λᵏ T*_x M`. -/
 theorem isCompl_selfDualSubspace_antiSelfDualSubspace
     (o : Manifold.Orientation I M (Fin (k + k))) (hk : Even k) (x : M) :
     IsCompl (selfDualSubspace o x) (antiSelfDualSubspace o x) :=
@@ -511,7 +531,8 @@ theorem isCompl_selfDualSubspace_antiSelfDualSubspace
     (T := (formHodgeStarCLM o rfl x : Module.End ℝ (TangentSpace I x [⋀^Fin k]→L[ℝ] ℝ)))
     (formHodgeStarCLM_involutive o hk x)
 
-/-- In an even middle degree, `selfDualProjCLM` is self-adjoint for `alternatingFormInner`. -/
+/-- In an even middle degree, {name}`selfDualProjCLM` is self-adjoint for
+{name}`alternatingFormInner`. -/
 theorem alternatingFormInner_selfDualProjCLM_left (o : Manifold.Orientation I M (Fin (k + k)))
     (hk : Even k) (x : M) (α β : TangentSpace I x [⋀^Fin k]→L[ℝ] ℝ) :
     alternatingFormInner (TangentSpace I x) k (selfDualProjCLM o x α) β =
@@ -519,7 +540,8 @@ theorem alternatingFormInner_selfDualProjCLM_left (o : Manifold.Orientation I M 
   simp only [selfDualProjCLM_apply, map_smul, map_add, LinearMap.smul_apply, LinearMap.add_apply,
     alternatingFormInner_formHodgeStarCLM_left o hk x α β]
 
-/-- In an even middle degree, `antiSelfDualProjCLM` is self-adjoint for `alternatingFormInner`. -/
+/-- In an even middle degree, {name}`antiSelfDualProjCLM` is self-adjoint for
+{name}`alternatingFormInner`. -/
 theorem alternatingFormInner_antiSelfDualProjCLM_left (o : Manifold.Orientation I M (Fin (k + k)))
     (hk : Even k) (x : M) (α β : TangentSpace I x [⋀^Fin k]→L[ℝ] ℝ) :
     alternatingFormInner (TangentSpace I x) k (antiSelfDualProjCLM o x α) β =
@@ -527,9 +549,10 @@ theorem alternatingFormInner_antiSelfDualProjCLM_left (o : Manifold.Orientation 
   rw [← selfDualProjCLM_neg_orientation]
   exact alternatingFormInner_selfDualProjCLM_left (-o) hk x α β
 
-/-- **Gram pairing identity under `(1 ± ⋆) / 2`**: `⟨α, β⟩ = ⟨P⁺_x α, P⁺_x β⟩ + ⟨P⁻_x α, P⁻_x β⟩`
-at every point and in every middle degree `k`. When `k` is even, this expresses the orthogonal
-decomposition of the Gram pairing along `Λ⁺_x ⊕ Λ⁻_x`. -/
+/-- *Gram pairing identity under `(1 ± ⋆) / 2`*:
+$`\langle\alpha, \beta\rangle = \langle P^+_x \alpha, P^+_x \beta\rangle + \langle P^-_x \alpha, P^-_x \beta\rangle`
+at every point and in every middle degree {lean}`k`. When {lean}`k` is even, this expresses the
+orthogonal decomposition of the Gram pairing along $`\Lambda^+_x \oplus \Lambda^-_x`. -/
 theorem alternatingFormInner_eq_add_selfDualProjCLM_antiSelfDualProjCLM
     (o : Manifold.Orientation I M (Fin (k + k))) (x : M)
     (α β : TangentSpace I x [⋀^Fin k]→L[ℝ] ℝ) :
@@ -545,8 +568,8 @@ theorem alternatingFormInner_eq_add_selfDualProjCLM_antiSelfDualProjCLM
 
 /-! ### Fibre dimensions -/
 
-/-- Twice the dimension of `selfDualSubspace o x` is `(k + k).choose k` in an even positive middle
-degree. -/
+/-- Twice the dimension of {lean}`selfDualSubspace o x` is {lean}`(k + k).choose k` in an even
+positive middle degree. -/
 theorem two_mul_finrank_selfDualSubspace (o : Manifold.Orientation I M (Fin (k + k)))
     (hk : Even k) (hk₀ : 0 < k) (x : M) :
     2 * finrank ℝ (selfDualSubspace o x) = (k + k).choose k := by
@@ -559,38 +582,38 @@ theorem two_mul_finrank_selfDualSubspace (o : Manifold.Orientation I M (Fin (k +
   rw [selfDualSubspace, heq]
   exact (o.orientationAt x).two_mul_finrank_eigenspace_formHodgeStar_one hk hk₀ _
 
-/-- Twice the dimension of `antiSelfDualSubspace o x` is `(k + k).choose k` in an even positive
-middle degree. -/
+/-- Twice the dimension of {lean}`antiSelfDualSubspace o x` is {lean}`(k + k).choose k` in an even
+positive middle degree. -/
 theorem two_mul_finrank_antiSelfDualSubspace (o : Manifold.Orientation I M (Fin (k + k)))
     (hk : Even k) (hk₀ : 0 < k) (x : M) :
     2 * finrank ℝ (antiSelfDualSubspace o x) = (k + k).choose k := by
   rw [← selfDualSubspace_neg_orientation]
   exact two_mul_finrank_selfDualSubspace (-o) hk hk₀ x
 
-/-- **Rank of `Λ⁺`**: in an even positive middle degree, each fibre `selfDualSubspace o x` has
-dimension `(k + k).choose k / 2`. -/
+/-- *Rank of $`\Lambda^+`*: in an even positive middle degree, each fibre
+{lean}`selfDualSubspace o x` has dimension {lean}`(k + k).choose k / 2`. -/
 theorem finrank_selfDualSubspace (o : Manifold.Orientation I M (Fin (k + k)))
     (hk : Even k) (hk₀ : 0 < k) (x : M) :
     finrank ℝ (selfDualSubspace o x) = (k + k).choose k / 2 := by
   have h := two_mul_finrank_selfDualSubspace o hk hk₀ x
   omega
 
-/-- **Rank of `Λ⁻`**: in an even positive middle degree, each fibre `antiSelfDualSubspace o x` has
-dimension `(k + k).choose k / 2`. -/
+/-- *Rank of $`\Lambda^-`*: in an even positive middle degree, each fibre
+{lean}`antiSelfDualSubspace o x` has dimension {lean}`(k + k).choose k / 2`. -/
 theorem finrank_antiSelfDualSubspace (o : Manifold.Orientation I M (Fin (k + k)))
     (hk : Even k) (hk₀ : 0 < k) (x : M) :
     finrank ℝ (antiSelfDualSubspace o x) = (k + k).choose k / 2 := by
   rw [← selfDualSubspace_neg_orientation]
   exact finrank_selfDualSubspace (-o) hk hk₀ x
 
-/-- **On an oriented Riemannian four-manifold, `Λ⁺` has rank three.** -/
+/-- *On an oriented Riemannian four-manifold, $`\Lambda^+` has rank three.* -/
 @[simp]
 theorem finrank_selfDualSubspace_two (o : Manifold.Orientation I M (Fin (2 + 2))) (x : M) :
     finrank ℝ (selfDualSubspace o x) = 3 := by
   rw [finrank_selfDualSubspace o even_two Nat.zero_lt_two x]
   decide
 
-/-- **On an oriented Riemannian four-manifold, `Λ⁻` has rank three.** -/
+/-- *On an oriented Riemannian four-manifold, $`\Lambda^-` has rank three.* -/
 @[simp]
 theorem finrank_antiSelfDualSubspace_two (o : Manifold.Orientation I M (Fin (2 + 2))) (x : M) :
     finrank ℝ (antiSelfDualSubspace o x) = 3 := by
@@ -605,13 +628,13 @@ namespace RoughForm
 
 /-! ### Self-dual and anti-self-dual forms -/
 
-/-- The **self-dual** middle-degree forms `Ω⁺`: the `+1` eigenspace of the Hodge star, the forms
-with `⋆α = α`. -/
+/-- The *self-dual* middle-degree forms $`\Omega^+`: the $`+1` eigenspace of the Hodge star, the
+forms with `⋆α = α`. -/
 def selfDualForms : Submodule ℝ (RoughForm I M ℝ k) :=
   Module.End.eigenspace (hodgeStar o rfl) 1
 
-/-- The **anti-self-dual** middle-degree forms `Ω⁻`: the `-1` eigenspace of the Hodge star, the
-forms with `⋆α = -α`. -/
+/-- The *anti-self-dual* middle-degree forms $`\Omega^-`: the $`-1` eigenspace of the Hodge star,
+the forms with `⋆α = -α`. -/
 def antiSelfDualForms : Submodule ℝ (RoughForm I M ℝ k) :=
   Module.End.eigenspace (hodgeStar o rfl) (-1)
 
@@ -643,30 +666,31 @@ theorem mem_antiSelfDualForms_iff_forall_mem_antiSelfDualSubspace {φ : RoughFor
     φ ∈ antiSelfDualForms o ↔ ∀ x, φ x ∈ antiSelfDualSubspace o x := by
   simp [funext_iff, ← hodgeStar_eq_formHodgeStarCLM]
 
-/-- The **self-dual part** `α⁺ = (α + ⋆α) / 2` of a middle-degree form. -/
+/-- The *self-dual part* `α⁺ = (α + ⋆α) / 2` of a middle-degree form. -/
 def selfDualPart : RoughForm I M ℝ k →ₗ[ℝ] RoughForm I M ℝ k :=
   (2⁻¹ : ℝ) • (LinearMap.id + hodgeStar o rfl)
 
-/-- The **anti-self-dual part** `α⁻ = (α - ⋆α) / 2` of a middle-degree form. -/
+/-- The *anti-self-dual part* `α⁻ = (α - ⋆α) / 2` of a middle-degree form. -/
 def antiSelfDualPart : RoughForm I M ℝ k →ₗ[ℝ] RoughForm I M ℝ k :=
   (2⁻¹ : ℝ) • (LinearMap.id - hodgeStar o rfl)
 
-/-- The self-dual part as an explicit combination of `α` and `⋆α`. -/
+/-- The self-dual part as an explicit combination of {lean}`α` and `⋆α`. -/
 theorem selfDualPart_apply (α : RoughForm I M ℝ k) :
     selfDualPart o α = (2⁻¹ : ℝ) • (α + hodgeStar o rfl α) :=
   (rfl)
 
-/-- The anti-self-dual part as an explicit combination of `α` and `⋆α`. -/
+/-- The anti-self-dual part as an explicit combination of {lean}`α` and `⋆α`. -/
 theorem antiSelfDualPart_apply (α : RoughForm I M ℝ k) :
     antiSelfDualPart o α = (2⁻¹ : ℝ) • (α - hodgeStar o rfl α) :=
   (rfl)
 
-/-- `RoughForm.selfDualPart` at `x` applies `selfDualProjCLM` to `φ x`. -/
+/-- {name}`RoughForm.selfDualPart` at {lean}`x` applies {name}`selfDualProjCLM` to {lean}`φ x`. -/
 theorem selfDualPart_eq_selfDualProjCLM (φ : RoughForm I M ℝ k) (x : M) :
     selfDualPart o φ x = selfDualProjCLM o x (φ x) := by
   simp [selfDualPart_apply, selfDualProjCLM_apply, formHodgeStarCLM_apply]
 
-/-- `RoughForm.antiSelfDualPart` at `x` applies `antiSelfDualProjCLM` to `φ x`. -/
+/-- {name}`RoughForm.antiSelfDualPart` at {lean}`x` applies {name}`antiSelfDualProjCLM` to
+{lean}`φ x`. -/
 theorem antiSelfDualPart_eq_antiSelfDualProjCLM (φ : RoughForm I M ℝ k) (x : M) :
     antiSelfDualPart o φ x = antiSelfDualProjCLM o x (φ x) := by
   simp [antiSelfDualPart_apply, antiSelfDualProjCLM_apply, formHodgeStarCLM_apply]
@@ -782,22 +806,24 @@ theorem antiSelfDualPart_selfDualPart (hk : Even k) (α : RoughForm I M ℝ k) :
   rw [← LinearMap.mem_ker, ker_antiSelfDualPart]
   exact (isProj_selfDualPart o hk).map_mem α
 
-/-- **The splitting `Ω⁺ ⊕ Ω⁻`**: in an even middle degree, the self-dual and anti-self-dual forms
-are complementary. -/
+/-- *The splitting $`\Omega^+ \oplus \Omega^-`*: in an even middle degree, the self-dual and
+anti-self-dual forms are complementary. -/
 theorem isCompl_selfDualForms_antiSelfDualForms (hk : Even k) :
     IsCompl (selfDualForms o) (antiSelfDualForms o) := by
   simpa using (isProj_selfDualPart o hk).isCompl
 
 /-! ### Pointwise orthogonality and the wedge square -/
 
-/-- For a self-dual middle-degree form `γ`, the top form `⟨φ, γ⟩ vol` equals `φ ∧ γ`. -/
+/-- For a self-dual middle-degree form {lean}`γ`, the top form
+$`\langle\varphi, \gamma\rangle \operatorname{vol}` equals $`\varphi \land \gamma`. -/
 theorem inner_smul_riemannianVolumeForm_eq_wedge_of_mem_selfDualForms
     (φ : RoughForm I M ℝ k) {γ : RoughForm I M ℝ k} (hγ : γ ∈ selfDualForms o) :
     (fun x ↦ alternatingFormInner (TangentSpace I x) k (φ x) (γ x) • riemannianVolumeForm o x) =
       φ.wedge γ := by
   rw [inner_smul_riemannianVolumeForm_eq_wedge_hodgeStar, mem_selfDualForms.mp hγ]
 
-/-- For an anti-self-dual middle-degree form `γ`, the top form `⟨φ, γ⟩ vol` equals `φ ∧ (-γ)`. -/
+/-- For an anti-self-dual middle-degree form {lean}`γ`, the top form
+$`\langle\varphi, \gamma\rangle \operatorname{vol}` equals $`\varphi \land (-\gamma)`. -/
 theorem inner_smul_riemannianVolumeForm_eq_wedge_neg_of_mem_antiSelfDualForms
     (φ : RoughForm I M ℝ k) {γ : RoughForm I M ℝ k} (hγ : γ ∈ antiSelfDualForms o) :
     (fun x ↦ alternatingFormInner (TangentSpace I x) k (φ x) (γ x) • riemannianVolumeForm o x) =
@@ -820,8 +846,8 @@ theorem alternatingFormInner_selfDualPart_antiSelfDualPart (hk : Even k)
   alternatingFormInner_eq_zero_of_mem_selfDualForms o ((isProj_selfDualPart o hk).map_mem α)
     ((isProj_antiSelfDualPart o hk).map_mem β) x
 
-/-- Pairing with a self-dual form sees only the self-dual part: `⟨α⁺, γ⟩ = ⟨α, γ⟩` at every
-point. -/
+/-- Pairing with a self-dual form sees only the self-dual part:
+$`\langle\alpha^+, \gamma\rangle = \langle\alpha, \gamma\rangle` at every point. -/
 theorem alternatingFormInner_selfDualPart_of_mem_selfDualForms
     (α : RoughForm I M ℝ k) {γ : RoughForm I M ℝ k} (hγ : γ ∈ selfDualForms o) (x : M) :
     alternatingFormInner (TangentSpace I x) k (selfDualPart o α x) (γ x) =
@@ -832,8 +858,8 @@ theorem alternatingFormInner_selfDualPart_of_mem_selfDualForms
     map_zero, add_zero] using
     (alternatingFormInner_eq_add_selfDualProjCLM_antiSelfDualProjCLM o x (α x) (γ x)).symm
 
-/-- Pairing with an anti-self-dual form sees only the anti-self-dual part: `⟨α⁻, γ⟩ = ⟨α, γ⟩` at
-every point. -/
+/-- Pairing with an anti-self-dual form sees only the anti-self-dual part:
+$`\langle\alpha^-, \gamma\rangle = \langle\alpha, \gamma\rangle` at every point. -/
 theorem alternatingFormInner_antiSelfDualPart_of_mem_antiSelfDualForms
     (α : RoughForm I M ℝ k) {γ : RoughForm I M ℝ k} (hγ : γ ∈ antiSelfDualForms o) (x : M) :
     alternatingFormInner (TangentSpace I x) k (antiSelfDualPart o α x) (γ x) =
@@ -844,8 +870,9 @@ theorem alternatingFormInner_antiSelfDualPart_of_mem_antiSelfDualForms
     map_zero, zero_add] using
     (alternatingFormInner_eq_add_selfDualProjCLM_antiSelfDualProjCLM o x (α x) (γ x)).symm
 
-/-- **Pointwise energy identity under `(1 ± ⋆) / 2`**: `|α|² = |α⁺|² + |α⁻|²` at every point and in
-every middle degree `k` (Pythagoras for the orthogonal splitting `Ω⁺ ⊕ Ω⁻` when `k` is even). -/
+/-- *Pointwise energy identity under `(1 ± ⋆) / 2`*: `|α|² = |α⁺|² + |α⁻|²` at every point and in
+every middle degree {lean}`k` (Pythagoras for the orthogonal splitting $`\Omega^+ \oplus \Omega^-`
+when {lean}`k` is even). -/
 theorem alternatingFormInner_self_eq_add (α : RoughForm I M ℝ k) (x : M) :
     alternatingFormInner (TangentSpace I x) k (α x) (α x) =
       alternatingFormInner (TangentSpace I x) k (selfDualPart o α x) (selfDualPart o α x) +
@@ -854,8 +881,8 @@ theorem alternatingFormInner_self_eq_add (α : RoughForm I M ℝ k) (x : M) :
   rw [selfDualPart_eq_selfDualProjCLM, antiSelfDualPart_eq_antiSelfDualProjCLM]
   exact alternatingFormInner_eq_add_selfDualProjCLM_antiSelfDualProjCLM o x (α x) (α x)
 
-/-- **The wedge square of a middle-degree form**: `α ∧ α = (|α⁺|² - |α⁻|²) vol`, where `vol` is
-the Riemannian volume form. -/
+/-- *The wedge square of a middle-degree form*: `α ∧ α = (|α⁺|² - |α⁻|²) vol`, where
+$`\operatorname{vol}` is the Riemannian volume form. -/
 theorem wedge_self_apply (α : RoughForm I M ℝ k) (x : M)
     (v : Fin (k + k) → TangentSpace I x) :
     α.wedge α x v =
@@ -873,10 +900,10 @@ theorem wedge_self_apply (α : RoughForm I M ℝ k) (x : M)
   rw [alternatingFormInner_comm (selfDualPart o α x) (antiSelfDualPart o α x)]
   ring
 
-/-! ### The fibres of `Λ⁺` and `Λ⁻` -/
+/-! ### The fibres of $`\Lambda^+` and $`\Lambda^-` -/
 
-/-- The fibre of `Λ⁺` at `x`: the values at `x` of the self-dual forms make up
-`selfDualSubspace o x`. -/
+/-- The fibre of $`\Lambda^+` at {lean}`x`: the values at {lean}`x` of the self-dual forms make up
+{lean}`selfDualSubspace o x`. -/
 theorem map_proj_selfDualForms (x : M) :
     (selfDualForms o).map (LinearMap.proj x) = selfDualSubspace o x := by
   classical
@@ -888,8 +915,8 @@ theorem map_proj_selfDualForms (x : M) :
   · simpa using ha
   · simp [Pi.single_eq_of_ne hy]
 
-/-- The fibre of `Λ⁻` at `x`: the values at `x` of the anti-self-dual forms make up
-`antiSelfDualSubspace o x`. -/
+/-- The fibre of $`\Lambda^-` at {lean}`x`: the values at {lean}`x` of the anti-self-dual forms make
+up {lean}`antiSelfDualSubspace o x`. -/
 theorem map_proj_antiSelfDualForms (x : M) :
     (antiSelfDualForms o).map (LinearMap.proj x) = antiSelfDualSubspace o x := by
   classical
@@ -910,12 +937,12 @@ section Smooth
 variable {n : WithTop ℕ∞} [IsManifold I (n + 1) M]
   [IsContMDiffRiemannianBundle I n E (fun x : M ↦ TangentSpace I x)]
 
-/-- The self-dual part of a `C^n` form is `C^n`, for a `C^n` metric on a `C^(n+1)` manifold. -/
+/-- The self-dual part of a $`C^n` form is $`C^n`, for a $`C^n` metric on a $`C^{n+1}` manifold. -/
 theorem IsSmoothForm.selfDualPart {α : RoughForm I M ℝ k} (hα : IsSmoothForm I n α) :
     IsSmoothForm I n (RoughForm.selfDualPart o α) :=
   (hα.add (hα.hodgeStar o rfl)).smul _
 
-/-- The anti-self-dual part of a `C^n` form is `C^n`, for a `C^n` metric on a `C^(n+1)`
+/-- The anti-self-dual part of a $`C^n` form is $`C^n`, for a $`C^n` metric on a $`C^{n+1}`
 manifold. -/
 theorem IsSmoothForm.antiSelfDualPart {α : RoughForm I M ℝ k} (hα : IsSmoothForm I n α) :
     IsSmoothForm I n (RoughForm.antiSelfDualPart o α) := by
@@ -1030,8 +1057,8 @@ theorem antiSelfDualPart_neg_orientation (α : SmoothForm I M ℝ k) :
     antiSelfDualPart (-o) α = selfDualPart o α :=
   Subtype.ext (RoughForm.antiSelfDualPart_neg_orientation o α)
 
-/-- The **self-dual** smooth middle-degree forms `Ω⁺`: the `+1` eigenspace of the Hodge star, the
-smooth forms with `⋆α = α`. -/
+/-- The *self-dual* smooth middle-degree forms $`\Omega^+`: the $`+1` eigenspace of the Hodge star,
+the smooth forms with `⋆α = α`. -/
 def selfDualForms : Submodule ℝ (SmoothForm I M ℝ k) :=
   Module.End.eigenspace (hodgeStar o rfl) 1
 
@@ -1041,8 +1068,8 @@ instance instAddCommGroupSelfDualForms : AddCommGroup (selfDualForms o) :=
 instance instModuleSelfDualForms : Module ℝ (selfDualForms o) :=
   Submodule.module _
 
-/-- The **anti-self-dual** smooth middle-degree forms `Ω⁻`: the `-1` eigenspace of the Hodge star,
-the smooth forms with `⋆α = -α`. -/
+/-- The *anti-self-dual* smooth middle-degree forms $`\Omega^-`: the $`-1` eigenspace of the Hodge
+star, the smooth forms with `⋆α = -α`. -/
 def antiSelfDualForms : Submodule ℝ (SmoothForm I M ℝ k) :=
   Module.End.eigenspace (hodgeStar o rfl) (-1)
 
@@ -1161,7 +1188,7 @@ theorem antiSelfDualPart_eq_self_of_mem_antiSelfDualForms {α : SmoothForm I M �
   simpa [selfDualPart_eq_zero_of_mem_antiSelfDualForms o hα] using
     selfDualPart_add_antiSelfDualPart o α
 
-/-- `SmoothForm.selfDualPart` commutes with right multiplication by a smooth zero-form. -/
+/-- {name}`SmoothForm.selfDualPart` commutes with right multiplication by a smooth zero-form. -/
 theorem selfDualPart_wedge_zero_right (φ : SmoothForm I M ℝ k) (f : SmoothForm I M ℝ 0) :
     selfDualPart o (wedge φ f) = wedge (selfDualPart o φ) f := by
   apply Subtype.ext
@@ -1176,8 +1203,8 @@ theorem selfDualPart_wedge_zero_right (φ : SmoothForm I M ℝ k) (f : SmoothFor
   rw [hh]
   ring
 
-/-- Under `alternatingFormEquiv`, `SmoothForm.selfDualPart` acts fibrewise as `(1 / 2) (y + ⋆y)` on
-`⋀ᵏ T_x M`. -/
+/-- Under {name}`alternatingFormEquiv`, {name}`SmoothForm.selfDualPart` acts fibrewise as
+`(1 / 2) (y + ⋆y)` on `⋀ᵏ T_x M`. -/
 theorem alternatingFormEquiv_symm_selfDualPart (η : SmoothForm I M ℝ k) (x : M) :
     (letI := o.fact_finrank_tangentSpace x
      (alternatingFormEquiv (TangentSpace I x) k).symm ((selfDualPart o η).val x)) =
@@ -1192,8 +1219,8 @@ theorem alternatingFormEquiv_symm_selfDualPart (η : SmoothForm I M ℝ k) (x : 
     coe_selfDualPart, RoughForm.selfDualPart_apply, Pi.smul_apply, Pi.add_apply,
     RoughForm.hodgeStar_apply]
 
-/-- Every smooth self-dual `k`-form `η ∈ selfDualForms o` corresponds at `x` to a self-dual
-`k`-vector under `alternatingFormEquiv`. -/
+/-- Every smooth self-dual {lean}`k`-form {lean}`η ∈ selfDualForms o` corresponds at {lean}`x` to a
+self-dual {lean}`k`-vector under {name}`alternatingFormEquiv`. -/
 theorem hodgeStar_alternatingFormEquiv_symm_of_mem_selfDualForms
     {η : SmoothForm I M ℝ k} (hη : η ∈ selfDualForms o) (x : M) :
     (letI := o.fact_finrank_tangentSpace x

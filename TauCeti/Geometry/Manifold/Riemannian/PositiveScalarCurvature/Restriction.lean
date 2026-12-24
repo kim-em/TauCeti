@@ -9,6 +9,8 @@ public import TauCeti.Geometry.Manifold.Riemannian.PositiveScalarCurvature.Basic
 public import TauCeti.Geometry.Manifold.Riemannian.Restriction.Topology
 public import Mathlib.Topology.Connected.PathConnected
 
+set_option doc.verso true
+
 /-!
 # Restriction of positive-scalar-curvature isotopies
 

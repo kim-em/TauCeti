@@ -8,12 +8,15 @@ module
 public import TauCeti.Geometry.Manifold.Riemannian.Isometry.LeviCivita
 public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.AlongCurve.Metric
 import TauCeti.Geometry.Manifold.VectorBundle.SectionAlongCurve.Tangent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Covariant differentiation along curves under local Riemannian isometries
 
-For a local Riemannian isometry `f : M → N`, covariant differentiation along a curve commutes
-with the tangent map of `f`. This is the along-curve form of the naturality of the Levi-Civita
+For a local Riemannian isometry $`f : M \to N`, covariant differentiation along a curve commutes
+with the tangent map of $`f`. This is the along-curve form of the naturality of the Levi-Civita
 connection. It applies to differentiable tangent fields along arbitrary parameter sets with
 unique derivatives, including closed intervals.
 
@@ -24,12 +27,14 @@ velocity field of a curve is generally not the restriction of an ambient vector 
 
 ## Main results
 
-* `mfderiv_alongCurveWithin_mpullback`: naturality for a field pulled back from the target.
-* `mfderiv_alongCurveWithin`: naturality for an arbitrary differentiable tangent field along the
-  curve.
-* `mfderiv_alongCurve`: the unrestricted form.
+* {forward (full := TauCeti.IsLocalRiemannianIsometry.mfderiv_alongCurveWithin_mpullback)}`mfderiv_alongCurveWithin_mpullback`:
+  naturality for a field pulled back from the target.
+* {forward (full := TauCeti.IsLocalRiemannianIsometry.mfderiv_alongCurveWithin)}`mfderiv_alongCurveWithin`:
+  naturality for an arbitrary differentiable tangent field along the curve.
+* {forward (full := TauCeti.IsLocalRiemannianIsometry.mfderiv_alongCurve)}`mfderiv_alongCurve`: the
+  unrestricted form.
 
-See do Carmo, *Riemannian Geometry*, Chapter 2, Theorem 3.6.
+See do Carmo, _Riemannian Geometry_, Chapter 2, Theorem 3.6.
 -/
 
 public section
@@ -115,9 +120,9 @@ private theorem differentiableWithinAt_sectionCoord_mpullback
     (hX.comp_mdifferentiableWithinAt t hγ)
     (FiberBundle.mem_baseSet_trivializationAt E (TangentSpace I) (γ t))
 
-/-- Pairing both sides of `mfderiv_alongCurveWithin` against a differentiable field on the target
-gives the same number: the metric-compatible product rules on source and target differentiate the
-same inner product. -/
+/-- Pairing both sides of {forward}`mfderiv_alongCurveWithin` against a differentiable field on the
+target gives the same number: the metric-compatible product rules on source and target differentiate
+the same inner product. -/
 private theorem inner_mfderiv_alongCurveWithin_eq (hf : IsLocalRiemannianIsometry I J f)
     {γ : ℝ → M} {V : ∀ r, TangentSpace I (γ r)} {s : Set ℝ} {t : ℝ}
     (hs : UniqueDiffWithinAt ℝ s t)
@@ -185,13 +190,13 @@ private theorem inner_mfderiv_alongCurveWithin_eq (hf : IsLocalRiemannianIsometr
   dsimp only [W] at hderiv hsecond
   linarith [hsource, htarget, hderiv, hsecond]
 
-/-- **Naturality of covariant differentiation along a curve under a local Riemannian isometry.**
+/-- *Naturality of covariant differentiation along a curve under a local Riemannian isometry.*
 The differential of an isometry carries the Levi-Civita derivative of a differentiable tangent
-field along `γ` to the derivative of the transported field along `f ∘ γ`.
+field along {lean}`γ` to the derivative of the transported field along $`f \circ \gamma`.
 
-The hypothesis `hV` expresses differentiability of the tangent field in local bundle
-coordinates. Where `s` does not have unique derivatives at `t`, both sides take the junk value
-`0`. -/
+The hypothesis {lean}`hV` expresses differentiability of the tangent field in local bundle
+coordinates. Where {lean}`s` does not have unique derivatives at {lean}`t`, both sides take the junk
+value $`0`. -/
 theorem mfderiv_alongCurveWithin (hf : IsLocalRiemannianIsometry I J f)
     {γ : ℝ → M} {V : ∀ r, TangentSpace I (γ r)} {s : Set ℝ} {t : ℝ}
     (hγ : MDifferentiableWithinAt 𝓘(ℝ, ℝ) I γ s t)

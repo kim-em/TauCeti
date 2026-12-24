@@ -11,26 +11,31 @@ public import TauCeti.Geometry.Manifold.Riemannian.SL2Tilde.Reflection
 public import TauCeti.Geometry.Manifold.Riemannian.Isometry.UpperHalfSpace
 import TauCeti.Analysis.Normed.Operator.LinearIsometryEquiv.Determinant
 import TauCeti.GroupTheory.QuotientGroup.KerEquiv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Lifting hyperbolic isometries to `SL₂ℝ~`
+# Lifting hyperbolic isometries to $`\widetilde{\mathrm{SL}_2\mathbb{R}}`
 
 Every isometry of the hyperbolic plane lifts to an isometry of the Sasaki model
-`SL₂ℝ~`. The proof uses the explicit normal form for upper-half-plane isometries.
-Similarities lift through `SL2Tilde.translate`, with `SL2Tilde.reflection` supplying
-the nontrivial linear isometry of the boundary line. The product
-`SL2Tilde.inversion * SL2Tilde.reflection` lifts inversion in the unit circle.
-Conjugating this lift by similarities gives inversions with arbitrary centre and
+$`\widetilde{\mathrm{SL}_2\mathbb{R}}`. The proof uses the explicit normal form for upper-half-plane
+isometries. Similarities lift through
+{name (full := TauCeti.SL2Tilde.translate)}`SL2Tilde.translate`, with
+{name (full := TauCeti.SL2Tilde.reflection)}`SL2Tilde.reflection` supplying the nontrivial linear
+isometry of the boundary line. The product
+{forward_lean (ns := TauCeti.SL2Tilde)}`SL2Tilde.inversion * SL2Tilde.reflection` lifts inversion in
+the unit circle. Conjugating this lift by similarities gives inversions with arbitrary centre and
 nonzero radius.
 
-Together with `SL2Tilde.ker_baseIsomHom`, surjectivity identifies the full isometry
-group up to the vertical-translation kernel.
+Together with {name (full := TauCeti.SL2Tilde.ker_baseIsomHom)}`SL2Tilde.ker_baseIsomHom`,
+surjectivity identifies the full isometry group up to the vertical-translation kernel.
 
 References:
 
-* P. Scott, *The geometries of 3-manifolds*, Bull. London Math. Soc. 15 (1983),
-  Section 4, pp. 464–465 (the isometry group of `SL₂ℝ~`).
-* J. G. Ratcliffe, *Foundations of Hyperbolic Manifolds*, third edition,
+* P. Scott, _The geometries of 3-manifolds_, Bull. London Math. Soc. 15 (1983),
+  Section 4, pp. 464–465 (the isometry group of $`\widetilde{\mathrm{SL}_2\mathbb{R}}`).
+* J. G. Ratcliffe, _Foundations of Hyperbolic Manifolds_, third edition,
   Section 4.6 (the upper-half-space isometry normal form).
 -/
 
@@ -44,8 +49,8 @@ namespace TauCeti.SL2Tilde
 local notation "J" => 𝓘(ℝ, ℝ × ℝ × ℝ)
 local notation "K" => 𝓘(ℝ, WithLp 2 (ℝ × ℝ))
 
-/-- The lifted reflection induces the reflection `x + iy ↦ -x + iy` of the upper half-plane in
-the imaginary axis. -/
+/-- The lifted reflection induces the reflection $`x + iy \mapsto -x + iy` of the upper half-plane
+in the imaginary axis. -/
 @[simp] theorem baseIsomHom_reflection :
     baseIsomHom reflection =
       UpperHalfSpace.similarity 1 one_pos (LinearIsometryEquiv.neg ℝ) 0 := by
@@ -91,7 +96,8 @@ private theorem exists_lift_similarity (c : ℝ) (hc : 0 < c) (A : ℝ ≃ₗᵢ
     rw [ht, UpperHalfSpace.similarity_mul_similarity]
     congr <;> simp
 
-/-- Every isometry of the hyperbolic plane has a Sasaki isometry lift to `SL₂ℝ~`. -/
+/-- Every isometry of the hyperbolic plane has a Sasaki isometry lift to
+$`\widetilde{\mathrm{SL}_2\mathbb{R}}`. -/
 theorem baseIsomHom_surjective : Surjective baseIsomHom := by
   intro Ψ
   rcases UpperHalfSpace.exists_eq_similarity_or_exists_eq_inversion_mul_similarity Ψ with
@@ -107,8 +113,9 @@ theorem baseIsomHom_surjective : Surjective baseIsomHom := by
       UpperHalfSpace.inversion_eq_similarity_mul_inversion_mul_similarity a R hR]
 
 /-- The first isomorphism theorem for the hyperbolic base action: the isometry group of
-`SL₂ℝ~`, modulo the kernel of vertical translations, is the full isometry group of the
-hyperbolic plane. The kernel is identified explicitly by `ker_baseIsomHom`. -/
+$`\widetilde{\mathrm{SL}_2\mathbb{R}}`, modulo the kernel of vertical translations, is the full
+isometry group of the hyperbolic plane. The kernel is identified explicitly by
+{name}`ker_baseIsomHom`. -/
 def baseIsomQuotientMulEquiv :
     (Isom J SL2Tilde ⧸ baseIsomHom.ker) ≃* Isom K (UpperHalfSpace ℝ) :=
   QuotientGroup.quotientKerEquivOfSurjective baseIsomHom baseIsomHom_surjective

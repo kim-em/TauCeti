@@ -10,57 +10,68 @@ public import TauCeti.Geometry.Manifold.Riemannian.LieGroup.BiInvariant
 public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvature.Scalar.Basic
 import TauCeti.Analysis.InnerProductSpace.Nondegenerate
 import TauCeti.Geometry.Manifold.IsManifold.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Ricci curvature of a bi-invariant metric
 
-Let `G` be a Lie group with an *ad-invariant left-invariant* metric: the left-invariant vector
-fields `X_a = mulInvariantVectorField a` have constant inner products, and the inner product at
-the identity satisfies `⟪⁅a, b⁆, c⟫ = -⟪b, ⁅a, c⁆⟫`. Every bi-invariant metric is of this kind.
-Its curvature on left-invariant fields is `R(X_a, X_b) X_c = -¼ X_⁅⁅a, b⁆, c⁆`
-(`CovariantDerivative.IsLeviCivitaConnection.curvatureTensor_mulInvariantVectorField`). Taking the
-trace `Ric(u, v) = trace (w ↦ R(w, u) v)` of `c ↦ -¼ ⁅⁅c, a⁆, b⁆ = -¼ (ad b ∘ ad a) c` gives
+Let $`G` be a Lie group with an _ad-invariant left-invariant_ metric: the left-invariant vector
+fields $`X_a = \operatorname{mulInvariantVectorField}(a)` have constant inner products, and the
+inner product at the identity satisfies $`\langle [a, b], c\rangle = -\langle b, [a, c]\rangle`.
+Every bi-invariant metric is of this kind. Its curvature on left-invariant fields is
+$`R(X_a, X_b) X_c = -\frac{1}{4} X_{[[a, b], c]}`
+({name}`CovariantDerivative.IsLeviCivitaConnection.curvatureTensor_mulInvariantVectorField`). Taking
+the trace $`\operatorname{Ric}(u, v) = \operatorname{trace}(w \mapsto R(w, u) v)` of
+$`c \mapsto -\frac{1}{4} [[c, a], b] = -\frac{1}{4} (\operatorname{ad}(b) \circ \operatorname{ad}(a))(c)`
+gives
 
-`Ric(X_a, X_b) = -¼ B(a, b)`,
+$`\operatorname{Ric}(X_a, X_b) = -\frac{1}{4} B(a, b)`,
 
-where `B = killingForm ℝ 𝔤` is the Killing form `B(a, b) = trace (ad a ∘ ad b)` of the Lie algebra
-`𝔤 = T₁G`. The Ricci tensor is therefore the same bilinear form on `𝔤` at every point, independent
-of the choice of ad-invariant inner product.
+where $`B = \operatorname{killingForm}(\mathbb{R}, \mathfrak{g})` is the Killing form
+$`B(a, b) = \operatorname{trace}(ad(a) \circ ad(b))` of the Lie algebra $`\mathfrak{g} = T_1G`. The
+Ricci tensor is therefore the same bilinear form on $`\mathfrak{g}` at every point, independent of
+the choice of ad-invariant inner product.
 
 Since the inner product at the identity is a positive-definite invariant form, the Killing form is
-nonpositive and vanishes on the diagonal exactly on the centre of `𝔤`
-(`LinearMap.BilinForm.killingForm_self_eq_zero_iff_of_posDef`). Hence an ad-invariant
-left-invariant metric has nonnegative Ricci curvature, `Ric(X_a, X_a) = 0` exactly when `a` is
-central, and the Ricci tensor is positive definite at some (equivalently every) point exactly when
-`𝔤` has trivial centre.
+nonpositive and vanishes on the diagonal exactly on the centre of $`\mathfrak{g}`
+({name}`LinearMap.BilinForm.killingForm_self_eq_zero_iff_of_posDef`). Hence an ad-invariant
+left-invariant metric has nonnegative Ricci curvature, $`\operatorname{Ric}(X_a, X_a) = 0` exactly
+when $`a` is central, and the Ricci tensor is positive definite at some (equivalently every) point
+exactly when $`\mathfrak{g}` has trivial centre.
 
-When the metric at the identity is the negative of the Killing form, `⟪a, b⟫ = -B(a, b)`, which
-requires the Killing form to be negative definite (as it is for the Lie algebra of a compact
-semisimple group), the metric is Einstein:
-`Ric = ¼ g`, and its scalar curvature is `dim G / 4`. For instance `SU(2)` with `g = -B` is the
-round three-sphere of radius `2√2`, whose Ricci tensor is `2 r⁻² g = ¼ g`.
+When the metric at the identity is the negative of the Killing form,
+$`\langle a, b\rangle = -B(a, b)`, which requires the Killing form to be negative definite (as it is
+for the Lie algebra of a compact semisimple group), the metric is Einstein:
+$`\operatorname{Ric} = \frac{1}{4} g`, and its scalar curvature is $`\dim G / 4`. For instance
+$`\operatorname{SU}(2)` with $`g = -B` is the round three-sphere of radius $`2\sqrt{2}`, whose Ricci
+tensor is $`2 r^{-2} g = \frac{1}{4} g`.
 
 ## Main results
 
-* `CovariantDerivative.IsLeviCivitaConnection.ricciTensor_mulInvariantVectorField`: for an
-  ad-invariant left-invariant metric, `Ric(X_a g, X_b g) = -¼ B(a, b)` at every point `g`.
-* `CovariantDerivative.IsLeviCivitaConnection.ricciTensor_one`: at the identity, the Ricci tensor
-  is `-¼` times the Killing form.
-* `CovariantDerivative.IsLeviCivitaConnection.ricciTensor_self_nonneg`: such a metric has
+* {forward}`CovariantDerivative.IsLeviCivitaConnection.ricciTensor_mulInvariantVectorField`: for an
+  ad-invariant left-invariant metric, $`\operatorname{Ric}(X_a(g), X_b(g)) = -\frac{1}{4} B(a, b)`
+  at every point $`g`.
+* {forward}`CovariantDerivative.IsLeviCivitaConnection.ricciTensor_one`: at the identity, the Ricci
+  tensor is $`-\frac{1}{4}` times the Killing form.
+* {forward}`CovariantDerivative.IsLeviCivitaConnection.ricciTensor_self_nonneg`: such a metric has
   nonnegative Ricci curvature.
-* `CovariantDerivative.IsLeviCivitaConnection.ricciTensor_mulInvariantVectorField_self_eq_zero_iff`:
-  `Ric(X_a g, X_a g) = 0` exactly when `a` is central.
-* `CovariantDerivative.IsLeviCivitaConnection.posDef_ricciTensor_iff_center_eq_bot`: the Ricci
-  tensor is positive definite at a point exactly when the Lie algebra has trivial centre.
-* `CovariantDerivative.IsLeviCivitaConnection.ricciTensor_eq_of_inner_eq_neg_killingForm` and
-  `CovariantDerivative.IsLeviCivitaConnection.scalarCurvature_eq_of_inner_eq_neg_killingForm`: for
-  the metric `-B`, `Ric = ¼ g` and the scalar curvature is `dim G / 4`.
+* {forward}`CovariantDerivative.IsLeviCivitaConnection.ricciTensor_mulInvariantVectorField_self_eq_zero_iff`:
+  $`\operatorname{Ric}(X_a(g), X_a(g)) = 0` exactly when $`a` is central.
+* {forward}`CovariantDerivative.IsLeviCivitaConnection.posDef_ricciTensor_iff_center_eq_bot`: the
+  Ricci tensor is positive definite at a point exactly when the Lie algebra has trivial centre.
+* {forward}`CovariantDerivative.IsLeviCivitaConnection.ricciTensor_eq_of_inner_eq_neg_killingForm`
+  and
+  {forward}`CovariantDerivative.IsLeviCivitaConnection.scalarCurvature_eq_of_inner_eq_neg_killingForm`:
+  for the metric $`-B`, $`\operatorname{Ric} = \frac{1}{4} g` and the scalar curvature is
+  $`\dim G / 4`.
 
 ## References
 
-* J. Milnor, *Curvatures of left invariant metrics on Lie groups*, Advances in Math. 21 (1976),
+* J. Milnor, _Curvatures of left invariant metrics on Lie groups_, Advances in Math. 21 (1976),
   293–329, §7.
-* J. Cheeger and D. G. Ebin, *Comparison Theorems in Riemannian Geometry*, North-Holland (1975),
+* J. Cheeger and D. G. Ebin, _Comparison Theorems in Riemannian Geometry_, North-Holland (1975),
   Chapter 3.
 -/
 
@@ -83,9 +94,9 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {cov : CovariantDerivative I E (fun g : G ↦ TangentSpace I g)}
   [ContMDiffCovariantDerivative cov ∞]
 
-/-- For an **ad-invariant left-invariant metric** on a Lie group, in particular a bi-invariant
-metric, the Ricci tensor on values of left-invariant fields is `-¼` times the Killing form of the
-Lie algebra: `Ric(X_a g, X_b g) = -¼ B(a, b)`. -/
+/-- For an *ad-invariant left-invariant metric* on a Lie group, in particular a bi-invariant metric,
+the Ricci tensor on values of left-invariant fields is $`-\frac{1}{4}` times the Killing form of the
+Lie algebra: $`\operatorname{Ric}(X_a(g), X_b(g)) = -\frac{1}{4} B(a, b)`. -/
 theorem ricciTensor_mulInvariantVectorField (hcov : cov.IsLeviCivitaConnection)
     (hL : ∀ (g : G) (a b : TangentSpace I (1 : G)),
       inner ℝ (mulInvariantVectorField a g) (mulInvariantVectorField b g) = inner ℝ a b)
@@ -113,7 +124,7 @@ theorem ricciTensor_mulInvariantVectorField (hcov : cov.IsLeviCivitaConnection)
     ← killingForm_apply_apply, LieModule.traceForm_comm]
 
 /-- For an ad-invariant left-invariant metric on a Lie group, the Ricci tensor at the identity is
-`-¼` times the Killing form of the Lie algebra. -/
+$`-\frac{1}{4}` times the Killing form of the Lie algebra. -/
 theorem ricciTensor_one (hcov : cov.IsLeviCivitaConnection)
     (hL : ∀ (g : G) (a b : TangentSpace I (1 : G)),
       inner ℝ (mulInvariantVectorField a g) (mulInvariantVectorField b g) = inner ℝ a b)
@@ -125,8 +136,9 @@ theorem ricciTensor_one (hcov : cov.IsLeviCivitaConnection)
   simp only [mulInvariantVectorField_one] at h
   rw [h, LinearMap.smul_apply, LinearMap.smul_apply, smul_eq_mul]
 
-/-- For an ad-invariant left-invariant metric on a Lie group, `Ric(X_a g, X_a g) = 0` exactly when
-`a` lies in the centre of the Lie algebra. -/
+/-- For an ad-invariant left-invariant metric on a Lie group,
+$`\operatorname{Ric}(X_a(g), X_a(g)) = 0` exactly when {lean}`a` lies in the centre of the Lie
+algebra. -/
 theorem ricciTensor_mulInvariantVectorField_self_eq_zero_iff (hcov : cov.IsLeviCivitaConnection)
     (hL : ∀ (g : G) (a b : TangentSpace I (1 : G)),
       inner ℝ (mulInvariantVectorField a g) (mulInvariantVectorField b g) = inner ℝ a b)
@@ -142,7 +154,7 @@ theorem ricciTensor_mulInvariantVectorField_self_eq_zero_iff (hcov : cov.IsLeviC
     TauCeti.posDef_toQuadraticMap_innerₗ had a
 
 /-- An ad-invariant left-invariant metric on a Lie group, in particular a bi-invariant metric, has
-**nonnegative Ricci curvature**. -/
+*nonnegative Ricci curvature*. -/
 theorem ricciTensor_self_nonneg (hcov : cov.IsLeviCivitaConnection)
     (hL : ∀ (g : G) (a b : TangentSpace I (1 : G)),
       inner ℝ (mulInvariantVectorField a g) (mulInvariantVectorField b g) = inner ℝ a b)
@@ -158,8 +170,8 @@ theorem ricciTensor_self_nonneg (hcov : cov.IsLeviCivitaConnection)
       (innerₗ (TangentSpace I (1 : G))) TauCeti.isSymm_innerₗ
       TauCeti.posDef_toQuadraticMap_innerₗ had a))
 
-/-- For an ad-invariant left-invariant metric on a Lie group, the Ricci tensor is **positive
-definite** at a point `g` exactly when the Lie algebra has trivial centre. In particular it is
+/-- For an ad-invariant left-invariant metric on a Lie group, the Ricci tensor is *positive
+definite* at a point {lean}`g` exactly when the Lie algebra has trivial centre. In particular it is
 positive definite at one point if and only if it is at every point. -/
 theorem posDef_ricciTensor_iff_center_eq_bot (hcov : cov.IsLeviCivitaConnection)
     (hL : ∀ (g : G) (a b : TangentSpace I (1 : G)),
@@ -185,9 +197,10 @@ theorem posDef_ricciTensor_iff_center_eq_bot (hcov : cov.IsLeviCivitaConnection)
   obtain ⟨a, rfl⟩ := e.surjective u
   exact (h a).2 (hpos a (e.map_ne_zero_iff.1 hu))
 
-/-- A left-invariant metric whose inner product at the identity is the negative of the Killing
-form, `⟪a, b⟫ = -B(a, b)`, is **Einstein with constant `¼`**: `Ric = ¼ g` at every point. Such an
-inner product is automatically ad-invariant. -/
+/-- A left-invariant metric whose inner product at the identity is the negative of the Killing form,
+$`\langle a, b\rangle = -B(a, b)`, is *Einstein with constant $`\frac{1}{4}`*:
+$`\operatorname{Ric} = \frac{1}{4} g` at every point. Such an inner product is automatically
+ad-invariant. -/
 theorem ricciTensor_eq_of_inner_eq_neg_killingForm (hcov : cov.IsLeviCivitaConnection)
     (hL : ∀ (g : G) (a b : TangentSpace I (1 : G)),
       inner ℝ (mulInvariantVectorField a g) (mulInvariantVectorField b g) = inner ℝ a b)
@@ -209,7 +222,7 @@ theorem ricciTensor_eq_of_inner_eq_neg_killingForm (hcov : cov.IsLeviCivitaConne
   ring
 
 /-- A left-invariant metric whose inner product at the identity is the negative of the Killing
-form has constant **scalar curvature `dim G / 4`**. -/
+form has constant *scalar curvature $`\dim G / 4`*. -/
 theorem scalarCurvature_eq_of_inner_eq_neg_killingForm (hcov : cov.IsLeviCivitaConnection)
     (hL : ∀ (g : G) (a b : TangentSpace I (1 : G)),
       inner ℝ (mulInvariantVectorField a g) (mulInvariantVectorField b g) = inner ℝ a b)

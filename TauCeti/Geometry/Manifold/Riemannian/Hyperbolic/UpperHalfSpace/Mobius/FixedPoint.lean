@@ -7,39 +7,45 @@ module
 
 public import TauCeti.Geometry.Manifold.Riemannian.Hyperbolic.UpperHalfSpace.Mobius.Basic
 import TauCeti.LinearAlgebra.Matrix.ProjectiveSpecialLinearGroup.ComplexTrace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Fixed points of elliptic and finite-order Möbius transformations of `ℍ³`
+# Fixed points of elliptic and finite-order Möbius transformations of $`\mathbb{H}^3`
 
-A matrix `A = (a b; c d)` of `SL(2, ℂ)` whose trace is a real number `r` with `-2 < r < 2`, an
-elliptic element, fixes a point of hyperbolic three-space `ℍ³ = UpperHalfSpace ℂ`
-(`TauCeti.UpperHalfSpace.exists_smul_eq_self_of_trace_eq_ofReal`). The fixed points are the
-points of a geodesic, the axis of `A`; an explicit one is
+A matrix $`A = \begin{pmatrix} a & b \\ c & d \end{pmatrix}` of $`\operatorname{SL}(2, \mathbb{C})`
+whose trace is a real number $`r` with $`-2 < r < 2`, an elliptic element, fixes a point of
+hyperbolic three-space $`\mathbb{H}^3 =` {lean}`TauCeti.UpperHalfSpace ℂ`
+({forward}`TauCeti.UpperHalfSpace.exists_smul_eq_self_of_trace_eq_ofReal`). The fixed points are the
+points of a geodesic, the axis of $`A`; an explicit one is
 
-* `((a - d) / (2 c), √(4 - r²) / (2 |c|))` if `c ≠ 0`, the point of the axis above the midpoint
-  of the two fixed points `(a - d ± √(r² - 4)) / (2 c)` of `A` on the Riemann sphere;
-* `(a b / (1 - a²), 1)` if `c = 0`, when `|a| = 1` and `a² ≠ 1`, so that `A` acts as the rotation
-  `w ↦ a² w + a b` of the horizontal coordinate, which fixes every height.
+* $`((a - d) / (2 c), \sqrt{4 - r^2} / (2 |c|))` if $`c \ne 0`, the point of the axis above the
+  midpoint of the two fixed points $`(a - d \pm \sqrt{r^2 - 4}) / (2 c)` of $`A` on the Riemann
+  sphere;
+* $`(a b / (1 - a^2), 1)` if $`c = 0`, when $`|a| = 1` and $`a^2 \ne 1`, so that $`A` acts as the
+  rotation $`w \mapsto a^2 w + a b` of the horizontal coordinate, which fixes every height.
 
-Since a nontrivial element of finite order of `PSL(2, ℂ)` has representatives of real trace in
-`(-2, 2)` (`IsOfFinOrder.trace_mem_image_ofReal_Ioo`), every element of finite order of
-`PSL(2, ℂ)` fixes a point of `ℍ³` (`TauCeti.UpperHalfSpace.exists_smul_eq_self_of_isOfFinOrder`).
-This is the step showing that a discrete subgroup of `PSL(2, ℂ)` acts freely on `ℍ³` exactly when
-it is torsion free.
+Since a nontrivial element of finite order of $`\operatorname{PSL}(2, \mathbb{C})` has
+representatives of real trace in $`(-2, 2)` ({name}`IsOfFinOrder.trace_mem_image_ofReal_Ioo`), every
+element of finite order of $`\operatorname{PSL}(2, \mathbb{C})` fixes a point of $`\mathbb{H}^3`
+({forward}`TauCeti.UpperHalfSpace.exists_smul_eq_self_of_isOfFinOrder`). This is the step showing
+that a discrete subgroup of $`\operatorname{PSL}(2, \mathbb{C})` acts freely on $`\mathbb{H}^3`
+exactly when it is torsion free.
 
 ## Main results
 
-* `TauCeti.UpperHalfSpace.exists_smul_eq_self_of_trace_eq_ofReal`: an elliptic matrix of
-  `SL(2, ℂ)` fixes a point of `ℍ³`.
-* `TauCeti.UpperHalfSpace.exists_smul_eq_self_of_isOfFinOrder`: an element of finite order of
-  `PSL(2, ℂ)` fixes a point of `ℍ³`.
+* {forward}`TauCeti.UpperHalfSpace.exists_smul_eq_self_of_trace_eq_ofReal`: an elliptic matrix of
+  $`\operatorname{SL}(2, \mathbb{C})` fixes a point of $`\mathbb{H}^3`.
+* {forward}`TauCeti.UpperHalfSpace.exists_smul_eq_self_of_isOfFinOrder`: an element of finite order
+  of $`\operatorname{PSL}(2, \mathbb{C})` fixes a point of $`\mathbb{H}^3`.
 
 ## References
 
-* J. Elstrodt, F. Grunewald, J. Mennicke, *Groups Acting on Hyperbolic Space*, Springer (1998),
-  Chapter 1, §1 (the classification of elements of `PSL(2, ℂ)` by trace, and the fixed points of
-  elliptic elements in `ℍ³`).
-* A. F. Beardon, *The Geometry of Discrete Groups*, Springer GTM 91 (1983), §4.3.
+* J. Elstrodt, F. Grunewald, J. Mennicke, _Groups Acting on Hyperbolic Space_, Springer (1998),
+  Chapter 1, §1 (the classification of elements of $`\operatorname{PSL}(2, \mathbb{C})` by trace,
+  and the fixed points of elliptic elements in $`\mathbb{H}^3`).
+* A. F. Beardon, _The Geometry of Discrete Groups_, Springer GTM 91 (1983), §4.3.
 -/
 
 public section
@@ -49,8 +55,8 @@ open scoped MatrixGroups
 
 namespace TauCeti.UpperHalfSpace
 
-/-- An upper triangular elliptic matrix `(a b; 0 a⁻¹)`, `a + a⁻¹ ∈ (-2, 2)`, fixes the point
-`(a b / (1 - a²), 1)`. -/
+/-- An upper triangular elliptic matrix $`\begin{pmatrix} a & b \\ 0 & a^{-1} \end{pmatrix}`,
+$`a + a^{-1} \in (-2, 2)`, fixes the point $`(a b / (1 - a^2), 1)`. -/
 private theorem exists_smul_eq_self_of_apply_one_zero_eq_zero {A : SL(2, ℂ)} (hc : A 1 0 = 0)
     {r : ℝ} (htr : A 0 0 + A 1 1 = r) (hr : r ∈ Ioo (-2) 2) :
     ∃ p : UpperHalfSpace ℂ, A • p = p := by
@@ -94,8 +100,8 @@ private theorem exists_smul_eq_self_of_apply_one_zero_eq_zero {A : SL(2, ℂ)} (
     ring
   · rw [height_smul_of_apply_one_zero_eq_zero hc, hnorm, one_mul]
 
-/-- A matrix `(a b; c d)` with `c ≠ 0` and real trace `r ∈ (-2, 2)` fixes the point
-`((a - d) / (2 c), √(4 - r²) / (2 |c|))`. -/
+/-- A matrix $`\begin{pmatrix} a & b \\ c & d \end{pmatrix}` with $`c \ne 0` and real trace
+$`r \in (-2, 2)` fixes the point $`((a - d) / (2 c), \sqrt{4 - r^2} / (2 |c|))`. -/
 private theorem exists_smul_eq_self_of_apply_one_zero_ne_zero {A : SL(2, ℂ)} (hc : A 1 0 ≠ 0)
     {r : ℝ} (htr : A 0 0 + A 1 1 = r) (hr : r ∈ Ioo (-2) 2) :
     ∃ p : UpperHalfSpace ℂ, A • p = p := by
@@ -138,8 +144,9 @@ private theorem exists_smul_eq_self_of_apply_one_zero_ne_zero {A : SL(2, ℂ)} (
     linear_combination (-8 * (r : ℂ)) * hdet
   · rw [height_smul, hJ, div_one]
 
-/-- **Elliptic matrices fix a point of `ℍ³`.** A matrix of `SL(2, ℂ)` whose trace is a real
-number in `(-2, 2)` fixes a point of `ℍ³`. -/
+/-- *Elliptic matrices fix a point of $`\mathbb{H}^3`.* A matrix of
+$`\operatorname{SL}(2, \mathbb{C})` whose trace is a real number in $`(-2, 2)` fixes a point of
+$`\mathbb{H}^3`. -/
 theorem exists_smul_eq_self_of_trace_eq_ofReal {A : SL(2, ℂ)} {r : ℝ} (htr : A.val.trace = r)
     (hr : r ∈ Ioo (-2) 2) : ∃ p : UpperHalfSpace ℂ, A • p = p := by
   rw [trace_fin_two] at htr
@@ -147,8 +154,9 @@ theorem exists_smul_eq_self_of_trace_eq_ofReal {A : SL(2, ℂ)} {r : ℝ} (htr :
   · exact exists_smul_eq_self_of_apply_one_zero_eq_zero hc htr hr
   · exact exists_smul_eq_self_of_apply_one_zero_ne_zero hc htr hr
 
-/-- **Elements of finite order of `PSL(2, ℂ)` fix a point of `ℍ³`.** The identity fixes every
-point, and a nontrivial element of finite order is elliptic. -/
+/-- *Elements of finite order of $`\operatorname{PSL}(2, \mathbb{C})` fix a point of
+$`\mathbb{H}^3`.* The identity fixes every point, and a nontrivial element of finite order is
+elliptic. -/
 theorem exists_smul_eq_self_of_isOfFinOrder {g : PSL(2, ℂ)} (hg : IsOfFinOrder g) :
     ∃ p : UpperHalfSpace ℂ, g • p = p := by
   induction g using QuotientGroup.induction_on with | H A =>

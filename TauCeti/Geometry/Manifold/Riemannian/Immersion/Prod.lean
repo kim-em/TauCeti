@@ -7,29 +7,32 @@ module
 
 public import TauCeti.Geometry.Manifold.Riemannian.Immersion.Minimal
 public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.LeviCivita.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Slices of a Riemannian product
 
-Give `M × N` the product of the Riemannian metrics of `M` and `N`. For `q ∈ N` the slice
-`ι_q : M → M × N`, `x ↦ (x, q)`, has differential `v ↦ (v, 0)`, so it is an isometric immersion.
-It is totally geodesic: for a vector field `Y` on `M`, the field `dι_q(Y)` along `ι_q` is the
-restriction of the product field `(Y, 0)`, whose covariant derivative in the direction `(v, 0)`
-is `(∇_v Y, 0) = dι_q(∇_v Y)`, a tangent vector of the slice. In particular every slice is
-minimal.
+Give $`M \times N` the product of the Riemannian metrics of $`M` and $`N`. For $`q \in N` the slice
+$`\iota_q : M \to M \times N`, $`x \mapsto (x, q)`, has differential $`v \mapsto (v, 0)`, so it is
+an isometric immersion. It is totally geodesic: for a vector field $`Y` on $`M`, the field
+$`d\iota_q(Y)` along $`\iota_q` is the restriction of the product field $`(Y, 0)`, whose covariant
+derivative in the direction $`(v, 0)` is $`(\nabla_v Y, 0) = d\iota_q(\nabla_v Y)`, a tangent vector
+of the slice. In particular every slice is minimal.
 
 ## Main results
 
-* `TauCeti.Manifold.immersionSecondFundamentalFormAt_prodMk_const`: the form vanishes.
-* `TauCeti.Manifold.isMinimalImmersion_prodMk_const`: a slice is a minimal immersion.
+* {forward}`TauCeti.Manifold.immersionSecondFundamentalFormAt_prodMk_const`: the form vanishes.
+* {forward}`TauCeti.Manifold.isMinimalImmersion_prodMk_const`: a slice is a minimal immersion.
 
 ## References
 
 Adapted from Giada Franz's formalization in
-ColdingMinicozziTheory at commit `06591152bd92`.
+ColdingMinicozziTheory at commit 06591152bd92.
 https://github.com/riccardobrasca/ColdingMinicozziTheory/commit/06591152bd92
 
-* J. M. Lee, *Introduction to Riemannian Manifolds*, 2nd ed., Springer GTM 176 (2018),
+* J. M. Lee, _Introduction to Riemannian Manifolds_, 2nd ed., Springer GTM 176 (2018),
   Chapters 2 and 8.
 -/
 

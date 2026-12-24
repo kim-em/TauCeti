@@ -7,39 +7,44 @@ module
 
 public import TauCeti.Geometry.Manifold.Riemannian.Hyperbolic
 public import TauCeti.Geometry.Manifold.Riemannian.VolumeDensity.Volume
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hyperbolic metrics of finite volume
 
-A complete hyperbolic manifold need not be compact: the complement of a hyperbolic knot in `S³`,
+A complete hyperbolic manifold need not be compact: the complement of a hyperbolic knot in $`S^3`,
 and more generally the interior of every non-Seifert-fibred piece of the geometric (JSJ)
 decomposition of a closed orientable irreducible 3-manifold, carries a complete hyperbolic metric
-of *finite volume*, with cusps at its ends. This is the notion of hyperbolicity in the
+of _finite volume_, with cusps at its ends. This is the notion of hyperbolicity in the
 geometrization theorem. This file records it, for the Riemannian volume measure
-`TauCeti.riemannianVolume` of the bundled metric.
+{name}`TauCeti.riemannianVolume` of the bundled metric.
 
 On a compact manifold the Riemannian volume is a finite measure, so there the condition is
 automatic, and a compact manifold is hyperbolic of finite volume exactly when it is hyperbolic.
 
 ## Main definitions
 
-* `TauCeti.HyperbolicMetric.HasFiniteVolume`: the Riemannian volume of a hyperbolic metric is a
-  finite measure.
-* `TauCeti.IsFiniteVolumeHyperbolic`: a manifold carries a hyperbolic metric of finite volume.
+* {forward}`TauCeti.HyperbolicMetric.HasFiniteVolume`: the Riemannian volume of a hyperbolic metric
+  is a finite measure.
+* {forward}`TauCeti.IsFiniteVolumeHyperbolic`: a manifold carries a hyperbolic metric of finite
+  volume.
 
 ## Main results
 
-* `TauCeti.isFiniteVolumeHyperbolic_iff`: the definition, for any Borel measurable structure.
-* `TauCeti.HyperbolicMetric.hasFiniteVolume_of_compactSpace`: on a compact manifold every
+* {forward}`TauCeti.isFiniteVolumeHyperbolic_iff`: the definition, for any Borel measurable
+  structure.
+* {forward}`TauCeti.HyperbolicMetric.hasFiniteVolume_of_compactSpace`: on a compact manifold every
   hyperbolic metric has finite volume.
-* `TauCeti.isFiniteVolumeHyperbolic_iff_isHyperbolic`: so a compact manifold is hyperbolic of
-  finite volume exactly when it is hyperbolic.
+* {forward}`TauCeti.isFiniteVolumeHyperbolic_iff_isHyperbolic`: so a compact manifold is hyperbolic
+  of finite volume exactly when it is hyperbolic.
 
 ## References
 
-* W. P. Thurston, *Three-dimensional manifolds, Kleinian groups and hyperbolic geometry*, Bull.
+* W. P. Thurston, _Three-dimensional manifolds, Kleinian groups and hyperbolic geometry_, Bull.
   Amer. Math. Soc. (N.S.) 6 (1982), 357–381.
-* J. G. Ratcliffe, *Foundations of Hyperbolic Manifolds*, 3rd ed., Graduate Texts in
+* J. G. Ratcliffe, _Foundations of Hyperbolic Manifolds_, 3rd ed., Graduate Texts in
   Mathematics 149, Springer (2019), Chapter 10 (hyperbolic 3-manifolds).
 -/
 
@@ -59,7 +64,7 @@ namespace HyperbolicMetric
 
 variable [MeasurableSpace M] [BorelSpace M]
 
-/-- A hyperbolic metric **has finite volume** when its Riemannian volume measure is finite. -/
+/-- A hyperbolic metric *has finite volume* when its Riemannian volume measure is finite. -/
 def HasFiniteVolume (g : HyperbolicMetric (I := I) (M := M)) : Prop :=
   letI : RiemannianBundle (fun x : M ↦ TangentSpace I x) := ⟨g.metric.toRiemannianMetric⟩
   letI : IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x) :=
@@ -67,7 +72,7 @@ def HasFiniteVolume (g : HyperbolicMetric (I := I) (M := M)) : Prop :=
       (IB := I) (n := ∞) (F := E) (V := fun x : M ↦ TangentSpace I x)
   IsFiniteMeasure (riemannianVolume I M)
 
-/-- The defining property of `TauCeti.HyperbolicMetric.HasFiniteVolume`. -/
+/-- The defining property of {name}`TauCeti.HyperbolicMetric.HasFiniteVolume`. -/
 theorem hasFiniteVolume_iff (g : HyperbolicMetric (I := I) (M := M)) :
     g.HasFiniteVolume ↔
       letI : RiemannianBundle (fun x : M ↦ TangentSpace I x) := ⟨g.metric.toRiemannianMetric⟩
@@ -90,10 +95,10 @@ theorem hasFiniteVolume_of_compactSpace [CompactSpace M] (g : HyperbolicMetric (
 end HyperbolicMetric
 
 variable (I M) in
-/-- A manifold is **hyperbolic of finite volume** when it carries a complete smooth metric of
-constant curvature `-1` whose Riemannian volume is finite. The volume is taken for the Borel
-`σ`-algebra; `TauCeti.isFiniteVolumeHyperbolic_iff` restates this for any Borel measurable
-structure on `M`. -/
+/-- A manifold is *hyperbolic of finite volume* when it carries a complete smooth metric of constant
+curvature $`-1` whose Riemannian volume is finite. The volume is taken for the Borel
+$`\sigma`-algebra; {forward}`TauCeti.isFiniteVolumeHyperbolic_iff` restates this for any Borel
+measurable structure on {lean}`M`. -/
 def IsFiniteVolumeHyperbolic : Prop :=
   letI : MeasurableSpace M := borel M
   haveI : BorelSpace M := ⟨rfl⟩

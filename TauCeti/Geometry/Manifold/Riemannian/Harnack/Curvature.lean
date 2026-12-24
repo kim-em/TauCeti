@@ -9,6 +9,8 @@ public import TauCeti.Geometry.Manifold.Riemannian.Curvature.Bounds
 public import TauCeti.Geometry.Manifold.Riemannian.Distance
 public import TauCeti.Geometry.Manifold.Riemannian.WithMetric.Basic
 
+set_option doc.verso true
+
 /-!
 # Pointwise curvature bounds from Harnack comparison
 
@@ -19,7 +21,7 @@ the later center scalar values tend to zero and the local hypotheses hold eventu
 
 ## References
 
-* B. Kleiner and J. Lott, *Notes on Perelman's papers*, Section 41 and Appendix F.
+* B. Kleiner and J. Lott, _Notes on Perelman's papers_, Section 41 and Appendix F.
 * [Lean evaluation submissions](https://github.com/frenzymath/lean-eval-submissions)
 * [Poincaré Conjecture](https://github.com/frenzymath/PoincareConjecture)
 -/

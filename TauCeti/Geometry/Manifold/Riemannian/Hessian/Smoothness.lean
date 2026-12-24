@@ -11,19 +11,21 @@ import TauCeti.Geometry.Manifold.Riemannian.ModelSpace
 import TauCeti.Geometry.Manifold.Riemannian.Isometry.Parametrization
 import TauCeti.Geometry.Manifold.Riemannian.Hessian.Isometry
 
+set_option doc.verso true
+
 /-!
 # Smoothness from prescribed Hessians
 
 In linear coordinates, the Hessian equation is a first-order equation for the differential.
-Regularity of its coefficients therefore improves an initially `C²` potential.
+Regularity of its coefficients therefore improves an initially $`C^2` potential.
 On a smooth Riemannian manifold this gives smoothness near an interior point when the Hessian
 is a smooth scalar multiple of the metric.
 
 ## References
 
-* `PoincareMT.LeviCivitaData.contDiffOn_of_C2_hessian_eq_smooth_mul_metric` and
-  `PoincareMT.LeviCivitaData.contMDiff_of_C2_hessian_eq_smooth_mul_metric` in the public
-  formalizations https://github.com/frenzymath/lean-eval-submissions and
+* The coordinate lemma that a $`C^2` function whose Hessian is a smooth multiple of the metric
+  is smooth, and its manifold counterpart, stating that such a function is smooth as a map on
+  the manifold in the public formalizations https://github.com/frenzymath/lean-eval-submissions and
   https://github.com/frenzymath/PoincareConjecture.
 -/
 
@@ -38,7 +40,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [RiemannianBundle (fun x : E ↦ TangentSpace 𝓘(ℝ, E) x)]
   [IsContMDiffRiemannianBundle 𝓘(ℝ, E) ∞ E (fun x : E ↦ TangentSpace 𝓘(ℝ, E) x)]
 
-/-- A `C²` model-space function with smooth prescribed Hessian coefficients
+/-- A $`C^2` model-space function with smooth prescribed Hessian coefficients
 is smooth on its open domain. The metric need not be the constant Euclidean metric. -/
 theorem contDiffOn_of_hessian_eq_model_space {U : Set E} (hU : IsOpen U) {f : E → ℝ}
     {A : E → E →L[ℝ] E →L[ℝ] ℝ}
@@ -63,7 +65,7 @@ theorem contDiffOn_of_hessian_eq_model_space {U : Set E} (hU : IsOpen U) {f : E 
   simpa only [add_apply, ContinuousLinearMap.comp_apply,
     ContinuousLinearMap.compL_apply] using sub_eq_iff_eq_add.mp hh.symm
 
-/-- A `C²` model-space potential with Hessian `a g`, for smooth `a`, is smooth. -/
+/-- A $`C^2` model-space potential with Hessian $`a\,g`, for smooth {lean}`a`, is smooth. -/
 theorem contDiffOn_of_hessian_eq_mul_inner_model_space {U : Set E} (hU : IsOpen U) {f a : E → ℝ}
     (hf : ContDiffOn ℝ 2 f U) (ha : ContDiffOn ℝ ∞ a U)
     (heq : ∀ x ∈ U, ∀ v w : TangentSpace 𝓘(ℝ, E) x,
@@ -86,7 +88,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
   [IsContMDiffRiemannianBundle I ∞ E (fun x : M ↦ TangentSpace I x)]
 
-/-- A `C²` potential with smooth pure-trace Hessian is smooth at interior points of its domain.
+/-- A $`C^2` potential with smooth pure-trace Hessian is smooth at interior points of its domain.
 Only the selected point must lie in the interior of the manifold. -/
 theorem contMDiffAt_of_hessian_eq_mul_inner {U : Set M} (hU : IsOpen U) {u a : M → ℝ}
     {x : M} (hx : x ∈ U) (hxi : I.IsInteriorPoint x)
@@ -104,7 +106,7 @@ theorem contMDiffAt_of_hessian_eq_mul_inner {U : Set M} (hU : IsOpen U) {u a : M
       hfiso.inner_mfderiv]
     simp only [Function.comp_apply])
 
-/-- A `C²` potential with smooth pure-trace Hessian on an open subset of a boundaryless
+/-- A $`C^2` potential with smooth pure-trace Hessian on an open subset of a boundaryless
 manifold is smooth on that subset. -/
 theorem contMDiffOn_of_hessian_eq_mul_inner [BoundarylessManifold I M] {U : Set M}
     (hU : IsOpen U) {u a : M → ℝ} (hu : ContMDiffOn I 𝓘(ℝ) 2 u U)

@@ -10,11 +10,13 @@ public import TauCeti.Geometry.Manifold.Riemannian.VolumeDensity.Relative.Basic
 import TauCeti.Geometry.Manifold.Riemannian.Gradient.Isometry
 import TauCeti.Geometry.Manifold.Riemannian.WithMetric.Isometry
 
+set_option doc.verso true
+
 /-!
 # Scalar Schrödinger forms with a reference volume
 
-The native scalar form can be integrated against a fixed metric's volume by multiplying
-by the relative volume density and transporting the gradient along `ofWithMetric`.
+The native scalar form can be integrated against a fixed metric's volume by multiplying by the
+relative volume density and transporting the gradient along {name}`TauCeti.WithMetric.ofWithMetric`.
 -/
 
 public noncomputable section
@@ -33,7 +35,7 @@ open TauCeti TauCeti.Manifold
 variable [LindelofSpace M]
 
 /-- Express the scalar Schrödinger form using a fixed reference volume and the relative
-volume density. The gradient on the underlying manifold is computed with the metric `g`. -/
+volume density. The gradient on the underlying manifold is computed with the metric {lean}`g`. -/
 theorem scalarSchrodingerForm_eq_integral_relativeVolumeDensity
     (r g : ContMDiffRiemannianMetric I ∞ E (TangentSpace I : M → Type _))
     (P : M → ℝ) {φ : M → ℝ} (hφ : MDifferentiable I 𝓘(ℝ) φ) :

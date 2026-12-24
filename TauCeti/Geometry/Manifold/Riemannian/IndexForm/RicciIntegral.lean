@@ -14,6 +14,8 @@ import TauCeti.Geometry.Manifold.Riemannian.Distance
 import TauCeti.Geometry.Manifold.Riemannian.ArcLength
 import TauCeti.Geometry.Manifold.Riemannian.SecondVariation.Basic
 
+set_option doc.verso true
+
 /-!
 # Ricci integrals on minimizing geodesics
 
@@ -24,7 +26,7 @@ unweighted integral from a quadratic Ricci upper bound along the segment.
 
 ## References
 
-* J. Morgan and G. Tian, *Ricci Flow and the Poincaré Conjecture*, Claim 9.47.
+* J. Morgan and G. Tian, _Ricci Flow and the Poincaré Conjecture_, Claim 9.47.
 * [Lean evaluation submissions](https://github.com/frenzymath/lean-eval-submissions)
 * [Poincaré Conjecture](https://github.com/frenzymath/PoincareConjecture)
 -/
@@ -196,9 +198,9 @@ theorem IsGeodesicCurveOn.integral_ricciTensor_le
           hweight hK))
     _ = _ := by ring
 
-/-- On a minimizing segment contained in the interior of the geodesic's parameter domain,
-an upper bound `K * c ^ 2` for `c ≥ 0` controls the Ricci integral after division by `c`.
-A constant-speed geodesic can take `c` to be its speed. -/
+/-- On a minimizing segment contained in the interior of the geodesic's parameter domain, an upper
+bound $`K \cdot c^2` for $`c \ge 0` controls the Ricci integral after division by {lean}`c`. A
+constant-speed geodesic can take {lean}`c` to be its speed. -/
 theorem IsGeodesicCurveOn.integral_ricciTensor_div_le
     (hγ : IsGeodesicCurveOn I γ s) (hab : a ≤ b) (hsub : Icc a b ⊆ interior s)
     (hmin : Manifold.pathELength I γ a b = edist (γ a) (γ b))
@@ -225,7 +227,7 @@ variable {N : Type*} [MetricSpace N] [ChartedSpace H N] [IsManifold I ∞ N]
   [IsRiemannianManifold I N] {η : ℝ → N} {x y : N} {r K scale : ℝ}
 
 /-- A Ricci bound on the initial-point ball controls the normalized Ricci integral over
-`[0, 1]` in the interior of the geodesic's parameter domain. The speed on that segment
+$`[0, 1]` in the interior of the geodesic's parameter domain. The speed on that segment
 equals the endpoint distance, which is less than the ball radius. -/
 theorem IsGeodesicCurveOn.integral_ricciTensor_div_le_of_ball
     (hη : IsGeodesicCurveOn I η s) (hsub : Icc 0 1 ⊆ interior s)

@@ -223,7 +223,7 @@ theorem coe_basedCyclicDistanceCutSampleBrokenGeodesic_apply {n : ℕ} {δ : Fin
   rw [basedCyclicDistanceCutSampleBrokenGeodesic, coe_basedCyclicDistanceCutRestrict_apply,
     coe_cyclicDistanceCutSampleBrokenGeodesic_apply]
 
-/-- *$`\iota^{n+k-1} \circ \cdots \circ \iota^n \simeq \operatorname{ev}_{n+k+1} \circ \operatorname{geo}^n`
+/-- *$`\iota^{n+k-1} \circ \cdots \circ \iota^n \simeq \mathrm{ev}_{n+k+1} \circ \mathrm{geo}^n`
 on based distance cuts.* For cut-offs $`\delta i < r` with $`\delta (j - k) \le \delta' j` and
 $`\sum_i \delta(i) \le (n + k + 1) \cdot \delta'(j)` for every $`j`, repeating the first vertex
 {lean}`k` more times and sampling the broken geodesics at $`n + k + 1` equally spaced times are

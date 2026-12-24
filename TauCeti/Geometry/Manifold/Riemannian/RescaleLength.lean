@@ -8,15 +8,17 @@ module
 public import Mathlib.Geometry.Manifold.Riemannian.PathELength
 public import TauCeti.Geometry.Manifold.VectorBundle.Riemannian.Conformal
 
+set_option doc.verso true
+
 /-!
 # Path lengths under constant rescaling
 
-Multiplying a Riemannian metric by a positive constant `c` multiplies the extended length of
-each path by `√c`.
+Multiplying a Riemannian metric by a positive constant $`c` multiplies the extended length of
+each path by $`\sqrt{c}`.
 
 ## References
 
-* J. M. Lee, *Introduction to Riemannian Manifolds*, 2nd ed., Springer GTM 176 (2018),
+* J. M. Lee, _Introduction to Riemannian Manifolds_, 2nd ed., Springer GTM 176 (2018),
   Chapter 2.
 -/
 
@@ -35,8 +37,8 @@ variable
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I 1 M]
   (g : ContMDiffRiemannianMetric I n E (fun x : M ↦ TangentSpace I x)) {c : ℝ} (hc : 0 < c)
 
-/-- Multiplying a metric by a positive constant `c` multiplies the length of every path by
-`√c`. -/
+/-- Multiplying a metric by a positive constant {lean}`c` multiplies the length of every path by
+$`\sqrt{c}`. -/
 theorem pathELength_rescale_const (γ : ℝ → M) (a b : ℝ) :
     (letI : RiemannianBundle (fun x : M ↦ TangentSpace I x) :=
         ⟨(g.rescale (fun _ ↦ c) contMDiff_const fun _ ↦ hc).toRiemannianMetric⟩;

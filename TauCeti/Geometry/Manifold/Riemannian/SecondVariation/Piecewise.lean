@@ -14,67 +14,77 @@ import TauCeti.Analysis.Calculus.DerivativeTest
 import TauCeti.Geometry.Manifold.Riemannian.FirstVariation.Exponential
 import TauCeti.Geometry.Manifold.Riemannian.Geodesic.FirstVariation
 import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.AlongCurve.Acceleration
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Second variation of energy for piecewise smooth variations
 
-Let `F : ℝ → ℝ → M` be a continuous piecewise `C³` two-parameter family on a nondecreasing
-partition `τ₀ ≤ τ₁ ≤ ⋯ ≤ τ_{n+1}`, witnessed by smooth extensions `G i` which are `C³` on
-`{0} × [τ_i, τ_{i+1}]` and agree with `F` on `[τ_i, τ_{i+1}]` for all variation parameters near `0`.
-Near `s = 0` the energy of `F s` is the sum of the piece energies of `G i s`, and each piece energy
-is differentiable near `s = 0` (`TauCeti.Manifold.eventually_differentiableAt_energy`), so `d/ds E`
-is locally the sum of the piece derivatives. Differentiating a second time at `s = 0` using
-`TauCeti.Manifold.hasDerivAt_deriv_energy` on each piece gives:
+Let $`F : \mathbb{R} \to \mathbb{R} \to M` be a continuous piecewise $`C^3` two-parameter family on
+a nondecreasing partition $`\tau_0 \le \tau_1 \le \cdots \le \tau_{n+1}`, witnessed by smooth
+extensions $`G(i)` which are $`C^3` on $`\{0\} \times [\tau_i, \tau_{i+1}]` and agree with $`F` on
+$`[\tau_i, \tau_{i+1}]` for all variation parameters near $`0`. Near $`s = 0` the energy of $`F(s)`
+is the sum of the piece energies of $`G(i, s)`, and each piece energy is differentiable near
+$`s = 0` ({name}`TauCeti.Manifold.eventually_differentiableAt_energy`), so $`d/\operatorname{ds}(E)`
+is locally the sum of the piece derivatives. Differentiating a second time at $`s = 0` using
+{name}`TauCeti.Manifold.hasDerivAt_deriv_energy` on each piece gives:
 
-* the sum of the piece index forms `I(V_i, V_i)`;
-* the outer boundary transverse-acceleration pairings `⟪A_n(τ_{n+1}), γ'_n(τ_{n+1})⟫` and
-  `-⟪A_0(τ_0), γ'_0(τ_0)⟫`;
-* at each interior vertex `τ_{j+1}`, the jump `⟪A_j(τ_{j+1}), γ'_j(τ_{j+1})⟫ -
-  ⟪A_{j+1}(τ_{j+1}), γ'_{j+1}(τ_{j+1})⟫` of the transverse acceleration of the moving vertex paired
-  with the incoming minus outgoing velocity;
-* minus the sum of the bulk longitudinal-acceleration integrals `∫_{τ_i}^{τ_{i+1}} ⟪A_i, D_t γ'_i⟫`.
+* the sum of the piece index forms $`I(V_i, V_i)`;
+* the outer boundary transverse-acceleration pairings
+  $`\langle A_n(\tau_{n+1}), \gamma'_n(\tau_{n+1}) \rangle` and
+  $`-\langle A_0(\tau_0), \gamma'_0(\tau_0) \rangle`;
+* at each interior vertex $`\tau_{j+1}`, the jump
+  $`\langle A_j(\tau_{j+1}), \gamma'_j(\tau_{j+1}) \rangle - \langle A_{j+1}(\tau_{j+1}), \gamma'_{j+1}(\tau_{j+1}) \rangle`
+  of the transverse acceleration of the moving vertex paired with the incoming minus outgoing
+  velocity;
+* minus the sum of the bulk longitudinal-acceleration integrals
+  $`\int_{\tau_i}^{\tau_{i+1}} \langle A_i, D_t \gamma'_i \rangle`.
 
-When `F` is the exponential variation `(s, t) ↦ exp_(γ t) (s • V t)` of a curve `γ` along a
-continuous piecewise `C³` tangent field `V` on `[a, b]` (`IsPiecewiseContMDiffOn` or a bundled
-`PiecewiseContMDiffSectionAlong`), each transverse curve is geodesic near `s = 0` and therefore has
-vanishing covariant acceleration at `s = 0` (including at the partition vertices), so all outer,
-corner, and bulk transverse-acceleration terms vanish, while
-`TauCeti.Manifold.sum_indexForm_adjacent_intervals` combines the piece index forms into the single
-unrestricted `TauCeti.Manifold.indexForm I γ V V`.
-Along a geodesic `γ` on `(a, b)` with cancelling outer first-variation pairings, any continuous
-piecewise `C³` field `V` with `I(V, V) < 0` therefore strictly decreases the energy of
-`exp_(γ ·) (s • V ·)` for small `s ≠ 0` — the broken-field shortening principle of Morse index
-theory.
+When $`F` is the exponential variation $`(s, t) \mapsto \exp_{\gamma t} (s \cdot V t)` of a curve
+$`\gamma` along a continuous piecewise $`C^3` tangent field $`V` on $`[a, b]`
+({name (full := TauCeti.Manifold.IsPiecewiseContMDiffOn)}`IsPiecewiseContMDiffOn` or a bundled
+{name (full := TauCeti.Manifold.PiecewiseContMDiffSectionAlong)}`PiecewiseContMDiffSectionAlong`),
+each transverse curve is geodesic near $`s = 0` and therefore has vanishing covariant acceleration
+at $`s = 0` (including at the partition vertices), so all outer, corner, and bulk
+transverse-acceleration terms vanish, while
+{name}`TauCeti.Manifold.sum_indexForm_adjacent_intervals` combines the piece index forms into the
+single unrestricted `TauCeti.Manifold.indexForm I γ V V`. Along a geodesic $`\gamma` on $`(a, b)`
+with cancelling outer first-variation pairings, any continuous piecewise $`C^3` field $`V` with
+$`I(V, V) < 0` therefore strictly decreases the energy of $`\exp_{\gamma \cdot} (s \cdot V \cdot)`
+for small $`s \ne 0` — the broken-field shortening principle of Morse index theory.
 
 ## Main results
 
-* `TauCeti.Manifold.hasDerivAt_deriv_energy_piecewise`: **second variation of energy** for a
-  continuous piecewise `C³` family, including all outer and interior corner transverse-acceleration
-  terms.
-* `TauCeti.Manifold.hasDerivAt_deriv_energy_piecewise_of_fixed_endpoints`: specialization to
-  stationary outer endpoints.
-* `TauCeti.Manifold.hasDerivAt_deriv_energy_piecewise_of_isGeodesicCurveOn` and
-  `TauCeti.Manifold.hasDerivAt_deriv_energy_piecewise_of_isGeodesicCurveOn_of_fixed_endpoints`:
+* {forward}`TauCeti.Manifold.hasDerivAt_deriv_energy_piecewise`: *second variation of energy* for a
+  continuous piecewise $`C^3` family, including all outer and interior corner
+  transverse-acceleration terms.
+* {forward}`TauCeti.Manifold.hasDerivAt_deriv_energy_piecewise_of_fixed_endpoints`: specialization
+  to stationary outer endpoints.
+* {forward}`TauCeti.Manifold.hasDerivAt_deriv_energy_piecewise_of_isGeodesicCurveOn` and
+  {forward}`TauCeti.Manifold.hasDerivAt_deriv_energy_piecewise_of_isGeodesicCurveOn_of_fixed_endpoints`:
   specializations to broken-geodesic central curves with free or stationary outer endpoints.
-* `hasDerivAt_deriv_energy_exponentialVariation_of_isPiecewiseContMDiffOn` and
-  `PiecewiseContMDiffSectionAlong.hasDerivAt_deriv_energy_exponentialVariation` (in
-  `TauCeti.Manifold`): second variation of energy along the exponential variation of a continuous
-  piecewise `C³` field equals `I(V, V)`.
-* `indexForm_nonneg_of_isLocalMin_energy_exponentialVariation_of_isPiecewiseContMDiffOn`,
-  `PiecewiseContMDiffSectionAlong.indexForm_nonneg_of_isLocalMin_energy_exponentialVariation`,
-  `eventually_energy_exponentialVariation_lt_of_indexForm_neg_of_isPiecewiseContMDiffOn`, and
-  `PiecewiseContMDiffSectionAlong.eventually_energy_exponentialVariation_lt_of_indexForm_neg`
-  (in `TauCeti.Manifold`): local-minimum nonnegativity and strict energy shortening for piecewise
-  `C³` fields.
+* {forward (full := TauCeti.Manifold.hasDerivAt_deriv_energy_exponentialVariation_of_isPiecewiseContMDiffOn)}`hasDerivAt_deriv_energy_exponentialVariation_of_isPiecewiseContMDiffOn`
+  and
+  {forward (full := TauCeti.Manifold.PiecewiseContMDiffSectionAlong.hasDerivAt_deriv_energy_exponentialVariation)}`PiecewiseContMDiffSectionAlong.hasDerivAt_deriv_energy_exponentialVariation`
+  (in the namespace TauCeti.Manifold): second variation of energy along the exponential variation of
+  a continuous piecewise $`C^3` field equals $`I(V, V)`.
+* {forward (full := TauCeti.Manifold.indexForm_nonneg_of_isLocalMin_energy_exponentialVariation_of_isPiecewiseContMDiffOn)}`indexForm_nonneg_of_isLocalMin_energy_exponentialVariation_of_isPiecewiseContMDiffOn`,
+  {forward (full := TauCeti.Manifold.PiecewiseContMDiffSectionAlong.indexForm_nonneg_of_isLocalMin_energy_exponentialVariation)}`PiecewiseContMDiffSectionAlong.indexForm_nonneg_of_isLocalMin_energy_exponentialVariation`,
+  {forward (full := TauCeti.Manifold.eventually_energy_exponentialVariation_lt_of_indexForm_neg_of_isPiecewiseContMDiffOn)}`eventually_energy_exponentialVariation_lt_of_indexForm_neg_of_isPiecewiseContMDiffOn`,
+  and
+  {forward (full := TauCeti.Manifold.PiecewiseContMDiffSectionAlong.eventually_energy_exponentialVariation_lt_of_indexForm_neg)}`PiecewiseContMDiffSectionAlong.eventually_energy_exponentialVariation_lt_of_indexForm_neg`
+  (in the namespace TauCeti.Manifold): local-minimum nonnegativity and strict energy shortening for
+  piecewise $`C^3` fields.
 
 ## References
 
-* J. Milnor, *Morse Theory*, Annals of Mathematics Studies 51, Princeton University Press, 1963,
+* J. Milnor, _Morse Theory_, Annals of Mathematics Studies 51, Princeton University Press, 1963,
   §13 and §15 (broken variations and the index theorem).
-* J. M. Lee, *Introduction to Riemannian Manifolds*, 2nd ed., Springer GTM 176 (2018), Chapter 10
+* J. M. Lee, _Introduction to Riemannian Manifolds_, 2nd ed., Springer GTM 176 (2018), Chapter 10
   (where the length counterpart of the second variation formula and piecewise smooth vector fields
   are developed).
-* M. P. do Carmo, *Riemannian Geometry*, Birkhäuser, 1992, Chapter 9, §2 and Chapter 10, §2.
+* M. P. do Carmo, _Riemannian Geometry_, Birkhäuser, 1992, Chapter 9, §2 and Chapter 10, §2.
 -/
 
 public section
@@ -95,11 +105,11 @@ variable
 
 /-! ### Piecewise smooth two-parameter families -/
 
-/-- **Second variation of energy for a continuous piecewise `C³` family.** At each interior vertex
-`τ_{j+1}` the corner contribution is the pairing of the incoming extension's transverse acceleration
-with its incoming velocity minus the corresponding outgoing pairing; since adjacent extensions agree
-along the moving vertex near `s = 0`, both transverse accelerations represent the acceleration of
-that vertex. -/
+/-- *Second variation of energy for a continuous piecewise $`C^3` family.* At each interior vertex
+$`\tau_{j+1}` the corner contribution is the pairing of the incoming extension's transverse
+acceleration with its incoming velocity minus the corresponding outgoing pairing; since adjacent
+extensions agree along the moving vertex near $`s = 0`, both transverse accelerations represent the
+acceleration of that vertex. -/
 theorem hasDerivAt_deriv_energy_piecewise {n : ℕ} (τ : Fin (n + 2) → ℝ)
     (hτ : Monotone τ) {F : ℝ → ℝ → M} {G : Fin (n + 1) → ℝ → ℝ → M}
     (hG : ∀ i t, t ∈ Icc (τ i.castSucc) (τ i.succ) →
@@ -135,7 +145,7 @@ theorem hasDerivAt_deriv_energy_piecewise {n : ℕ} (τ : Fin (n + 2) → ℝ)
   dsimp only [A] at hboundary ⊢
   simp only [add_sub_assoc, Finset.sum_sub_distrib, Finset.sum_add_distrib, hboundary]; ring
 
-/-- **Second variation of energy for a piecewise `C³` family with fixed outer endpoints.**
+/-- *Second variation of energy for a piecewise $`C^3` family with fixed outer endpoints.*
 Stationary outer endpoints kill the two outer transverse-acceleration pairings while retaining all
 interior corner jump terms. -/
 theorem hasDerivAt_deriv_energy_piecewise_of_fixed_endpoints {n : ℕ} (τ : Fin (n + 2) → ℝ)
@@ -165,10 +175,10 @@ theorem hasDerivAt_deriv_energy_piecewise_of_fixed_endpoints {n : ℕ} (τ : Fin
       (eventually_eq_right_of_piecewise hτ hFG hb),
     inner_zero_left, inner_zero_left]; ring
 
-/-- **Second variation of energy of a broken geodesic.** When each smooth extension's central curve
-`G i 0` is a geodesic on the open subinterval `(τ_i, τ_{i+1})`, the bulk longitudinal-acceleration
-integrals vanish, leaving the sum of piece index forms, the outer endpoint transverse-acceleration
-pairings, and the interior corner jumps. -/
+/-- *Second variation of energy of a broken geodesic.* When each smooth extension's central curve
+$`G(i, 0)` is a geodesic on the open subinterval $`(\tau_i, \tau_{i+1})`, the bulk
+longitudinal-acceleration integrals vanish, leaving the sum of piece index forms, the outer endpoint
+transverse-acceleration pairings, and the interior corner jumps. -/
 theorem hasDerivAt_deriv_energy_piecewise_of_isGeodesicCurveOn {n : ℕ} (τ : Fin (n + 2) → ℝ)
     (hτ : Monotone τ) {F : ℝ → ℝ → M} {G : Fin (n + 1) → ℝ → ℝ → M}
     (hG : ∀ i t, t ∈ Icc (τ i.castSucc) (τ i.succ) →
@@ -192,10 +202,10 @@ theorem hasDerivAt_deriv_energy_piecewise_of_isGeodesicCurveOn {n : ℕ} (τ : F
   rw [Finset.sum_eq_zero fun i _ ↦ (hγ i).integral_inner_acceleration_eq_zero
     (by rw [uIoo_of_le (hτ (Fin.castSucc_le_succ i))]) _, sub_zero]
 
-/-- **Second variation of energy of a broken geodesic with fixed outer endpoints.** When each smooth
-extension's central curve `G i 0` is a geodesic on `(τ_i, τ_{i+1})` and the outer endpoints are
-stationary, only the sum of piece index forms and the interior corner transverse-acceleration jumps
-remain. -/
+/-- *Second variation of energy of a broken geodesic with fixed outer endpoints.* When each smooth
+extension's central curve $`G(i, 0)` is a geodesic on $`(\tau_i, \tau_{i+1})` and the outer
+endpoints are stationary, only the sum of piece index forms and the interior corner
+transverse-acceleration jumps remain. -/
 theorem hasDerivAt_deriv_energy_piecewise_of_isGeodesicCurveOn_of_fixed_endpoints {n : ℕ}
     (τ : Fin (n + 2) → ℝ) (hτ : Monotone τ) {F : ℝ → ℝ → M} {G : Fin (n + 1) → ℝ → ℝ → M}
     (hG : ∀ i t, t ∈ Icc (τ i.castSucc) (τ i.succ) →
@@ -226,10 +236,11 @@ section PiecewiseExponential
 
 variable [I.Boundaryless] {γ : ℝ → M} {V : ∀ t, TangentSpace I (γ t)}
 
-/-- **Second variation of energy along a piecewise `C³` exponential variation.** Let `V` be a
-continuous piecewise `C³` tangent field along `γ` on `[a, b]` (`IsPiecewiseContMDiffOn`). Then
-`d²/ds² E(exp_(γ ·) (s • V ·)) |₀ = I(V, V)`, where `I(V, V)` is the single unrestricted
-`TauCeti.Manifold.indexForm` over `[a, b]`. -/
+/-- *Second variation of energy along a piecewise $`C^3` exponential variation.* Let {lean}`V` be a
+continuous piecewise $`C^3` tangent field along {lean}`γ` on $`[a, b]`
+({name}`IsPiecewiseContMDiffOn`). Then
+$`\frac{d^2}{ds^2} E(\exp_{\gamma \cdot} (s \cdot V \cdot)) \big|_0 = I(V, V)`, where $`I(V, V)` is
+the single unrestricted {name}`TauCeti.Manifold.indexForm` over $`[a, b]`. -/
 theorem hasDerivAt_deriv_energy_exponentialVariation_of_isPiecewiseContMDiffOn {a b : ℝ}
     (hV : IsPiecewiseContMDiffOn I.tangent 3
       (fun t ↦ TotalSpace.mk' E (γ t) (V t)) a b) :
@@ -249,9 +260,9 @@ theorem hasDerivAt_deriv_energy_exponentialVariation_of_isPiecewiseContMDiffOn {
   rw [sum_indexForm_adjacent_intervals τ fun i ↦ intervalIntegrable_indexFormIntegrand
     ((hpi i).of_le (by norm_num)) ((hpi i).of_le (by norm_num)), hτa, hτb]
 
-/-- **Second variation of energy along a bundled piecewise smooth section.** Specialization of
-`hasDerivAt_deriv_energy_exponentialVariation_of_isPiecewiseContMDiffOn` to a bundled section
-`W : PiecewiseContMDiffSectionAlong hγp` (`3 ≤ n`) extended by zero outside `[a, b]`. -/
+/-- *Second variation of energy along a bundled piecewise smooth section.* Specialization of
+{name}`hasDerivAt_deriv_energy_exponentialVariation_of_isPiecewiseContMDiffOn` to a bundled section
+{lean}`W : PiecewiseContMDiffSectionAlong hγp` ($`3 \le n`) extended by zero outside $`[a, b]`. -/
 theorem PiecewiseContMDiffSectionAlong.hasDerivAt_deriv_energy_exponentialVariation
     {n : ℕ∞ω} {a b : ℝ} {hγp : IsPiecewiseContMDiffOn I n γ a b} (hn : 3 ≤ n)
     (W : PiecewiseContMDiffSectionAlong (F := E) (V := TangentSpace I) hγp) :
@@ -260,9 +271,10 @@ theorem PiecewiseContMDiffSectionAlong.hasDerivAt_deriv_energy_exponentialVariat
   hasDerivAt_deriv_energy_exponentialVariation_of_isPiecewiseContMDiffOn
     (W.isPiecewiseContMDiffOn_extendByZero.of_le hn)
 
-/-- **Nonnegativity of the index form on piecewise `C³` fields at a local minimum of the energy.**
-If `V` is continuous piecewise `C³` along `γ` on `[a, b]` and `s ↦ E(exp_(γ ·) (s • V ·))` has a
-local minimum at `s = 0`, then `0 ≤ I(V, V)`. -/
+/-- *Nonnegativity of the index form on piecewise $`C^3` fields at a local minimum of the energy.*
+If {lean}`V` is continuous piecewise $`C^3` along {lean}`γ` on $`[a, b]` and
+$`s \mapsto E(\exp_{\gamma \cdot} (s \cdot V \cdot))` has a local minimum at $`s = 0`, then
+$`0 \le I(V, V)`. -/
 theorem indexForm_nonneg_of_isLocalMin_energy_exponentialVariation_of_isPiecewiseContMDiffOn
     {a b : ℝ} (hV : IsPiecewiseContMDiffOn I.tangent 3
       (fun t ↦ TotalSpace.mk' E (γ t) (V t)) a b)
@@ -280,10 +292,10 @@ theorem indexForm_nonneg_of_isLocalMin_energy_exponentialVariation_of_isPiecewis
       ((hpi i).of_le (by norm_num))).congr_of_eventuallyEq heq).continuousAt) hmin
   rwa [(hasDerivAt_deriv_energy_exponentialVariation_of_isPiecewiseContMDiffOn hV).deriv] at hnn
 
-/-- **Nonnegativity of the index form on a bundled piecewise smooth section at a local minimum of
-the energy.** Specialization of
-`indexForm_nonneg_of_isLocalMin_energy_exponentialVariation_of_isPiecewiseContMDiffOn` to a bundled
-section `W : PiecewiseContMDiffSectionAlong hγp` (`3 ≤ n`). -/
+/-- *Nonnegativity of the index form on a bundled piecewise smooth section at a local minimum of the
+energy.* Specialization of
+{name}`indexForm_nonneg_of_isLocalMin_energy_exponentialVariation_of_isPiecewiseContMDiffOn` to a
+bundled section {lean}`W : PiecewiseContMDiffSectionAlong hγp` ($`3 \le n`). -/
 theorem PiecewiseContMDiffSectionAlong.indexForm_nonneg_of_isLocalMin_energy_exponentialVariation
     {n : ℕ∞ω} {a b : ℝ} {hγp : IsPiecewiseContMDiffOn I n γ a b} (hn : 3 ≤ n)
     (W : PiecewiseContMDiffSectionAlong (F := E) (V := TangentSpace I) hγp)
@@ -292,10 +304,12 @@ theorem PiecewiseContMDiffSectionAlong.indexForm_nonneg_of_isLocalMin_energy_exp
   indexForm_nonneg_of_isLocalMin_energy_exponentialVariation_of_isPiecewiseContMDiffOn
     (W.isPiecewiseContMDiffOn_extendByZero.of_le hn) hmin
 
-/-- **Broken-field energy shortening along a geodesic.** Let `γ` be a geodesic on `(a, b)` and `V`
-a continuous piecewise `C³` field along `γ` on `[a, b]` whose outer endpoint pairings satisfy
-`⟪V(b), γ'_[a,b](b)⟫ = ⟪V(a), γ'_[a,b](a)⟫` (for instance `V(a) = 0` and `V(b) = 0`). If
-`I(V, V) < 0`, then `E(exp_(γ ·) (s • V ·)) < E(γ)` for all sufficiently small `s ≠ 0`. -/
+/-- *Broken-field energy shortening along a geodesic.* Let {lean}`γ` be a geodesic on $`(a, b)` and
+{lean}`V` a continuous piecewise $`C^3` field along {lean}`γ` on $`[a, b]` whose outer endpoint
+pairings satisfy
+$`\langle V(b), \gamma'_{[a,b]}(b) \rangle = \langle V(a), \gamma'_{[a,b]}(a) \rangle` (for instance
+$`V(a) = 0` and $`V(b) = 0`). If $`I(V, V) < 0`, then
+$`E(\exp_{\gamma \cdot} (s \cdot V \cdot)) < E(\gamma)` for all sufficiently small $`s \ne 0`. -/
 theorem eventually_energy_exponentialVariation_lt_of_indexForm_neg_of_isPiecewiseContMDiffOn
     {a b : ℝ} (hγ : IsGeodesicCurveOn I γ (Ioo a b)) (hV : IsPiecewiseContMDiffOn I.tangent 3
       (fun t ↦ TotalSpace.mk' E (γ t) (V t)) a b)
@@ -317,10 +331,10 @@ theorem eventually_energy_exponentialVariation_lt_of_indexForm_neg_of_isPiecewis
   simpa only [exponentialVariation_zero] using TauCeti.eventually_gt_of_deriv_deriv_neg
     hneg' hd₁_zero hd₁.continuousAt
 
-/-- **Broken-field energy shortening along a geodesic for a bundled piecewise smooth section.**
+/-- *Broken-field energy shortening along a geodesic for a bundled piecewise smooth section.*
 Specialization of
-`eventually_energy_exponentialVariation_lt_of_indexForm_neg_of_isPiecewiseContMDiffOn` to a bundled
-section `W : PiecewiseContMDiffSectionAlong hγp` (`3 ≤ n`). -/
+{name}`eventually_energy_exponentialVariation_lt_of_indexForm_neg_of_isPiecewiseContMDiffOn` to a
+bundled section {lean}`W : PiecewiseContMDiffSectionAlong hγp` ($`3 \le n`). -/
 theorem PiecewiseContMDiffSectionAlong.eventually_energy_exponentialVariation_lt_of_indexForm_neg
     {n : ℕ∞ω} {a b : ℝ} {hγp : IsPiecewiseContMDiffOn I n γ a b} (hn : 3 ≤ n)
     (hγ : IsGeodesicCurveOn I γ (Ioo a b))

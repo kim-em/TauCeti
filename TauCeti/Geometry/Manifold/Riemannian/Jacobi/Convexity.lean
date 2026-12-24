@@ -11,21 +11,26 @@ import Mathlib.Analysis.Convex.Deriv
 import Mathlib.Analysis.Convex.Jensen
 import Mathlib.Analysis.SpecialFunctions.Sqrt
 import Mathlib.Analysis.Calculus.Deriv.Inv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Jacobi fields in nonpositive sectional curvature
 
 The Jacobi equation and the metric product rule give
-`(⟨DJ, J⟩)' = |DJ|² - ⟨R(J, γ')γ', J⟩`
-(`IsJacobiFieldOn.hasDerivWithinAt_inner_alongCurveWithin_self`). Consequently the squared
-norm of a Jacobi field is convex along a geodesic through points of nonpositive sectional curvature.
-There is no orthogonality or constant-speed normalization requirement on the field.
-The statements use derivatives within the parameter set and apply to closed intervals.
+$`(\langle DJ, J\rangle)' = |DJ|^2 - \langle R(J, \gamma')\gamma', J\rangle`
+({name (full := TauCeti.Manifold.IsJacobiFieldOn.hasDerivWithinAt_inner_alongCurveWithin_self)}`IsJacobiFieldOn.hasDerivWithinAt_inner_alongCurveWithin_self`).
+Consequently the squared norm of a Jacobi field is convex along a geodesic through points of
+nonpositive sectional curvature. There is no orthogonality or constant-speed normalization
+requirement on the field. The statements use derivatives within the parameter set and apply to
+closed intervals.
 
 The norm itself is also convex, including across zeros of the field, by
-`IsJacobiFieldOn.convexOn_norm_of_sectionalCurvature_nonpos`. At a zero the norm need
-not be differentiable; regularizing by `sqrt (|J|² + ε)` and taking the limit handles
-these points. Norm convexity supplies the expanding estimate for the exponential differential.
+{forward (full := TauCeti.Manifold.IsJacobiFieldOn.convexOn_norm_of_sectionalCurvature_nonpos)}`IsJacobiFieldOn.convexOn_norm_of_sectionalCurvature_nonpos`.
+At a zero the norm need not be differentiable; regularizing by $`\sqrt{|J|^2 + \varepsilon}` and
+taking the limit handles these points. Norm convexity supplies the expanding estimate for the
+exponential differential.
 
 A Jacobi field vanishing at two distinct parameters is zero on the interval between them
 by convexity, and then everywhere on a preconnected parameter set by initial-value uniqueness.
@@ -36,7 +41,7 @@ and include constant geodesics and dimensions zero and one.
 
 ## References
 
-* J. M. Lee, *Introduction to Riemannian Manifolds*, 2nd ed., Springer GTM 176 (2018),
+* J. M. Lee, _Introduction to Riemannian Manifolds_, 2nd ed., Springer GTM 176 (2018),
   Chapters 10–12 (Jacobi fields and the Cartan–Hadamard theorem).
 -/
 

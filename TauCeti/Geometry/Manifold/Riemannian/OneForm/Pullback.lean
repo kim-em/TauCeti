@@ -8,6 +8,8 @@ module
 public import TauCeti.Geometry.Manifold.Riemannian.OneForm.Basic
 public import TauCeti.Geometry.Manifold.Riemannian.Isometry.Local
 
+set_option doc.verso true
+
 /-!
 # Metric duals under local isometries
 
@@ -15,7 +17,8 @@ The differential of a local Riemannian isometry takes the metric dual of a pulle
 one-form to the original metric dual. This relates the vector fields that generate the
 positive and negative metric-dual flows on a covering with its pullback metric.
 
-The inner-product characterization parallels `IsLocalRiemannianIsometry.mfderiv_mgradient_comp`
+The inner-product characterization parallels
+{name (scope := "TauCeti.Geometry.Manifold.Riemannian.Gradient.Isometry")}`IsLocalRiemannianIsometry.mfderiv_mgradient_comp`
 for gradients of functions.
 -/
 

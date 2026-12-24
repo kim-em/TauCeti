@@ -8,71 +8,83 @@ module
 public import TauCeti.Geometry.Manifold.Riemannian.Isometry.Geodesic
 public import TauCeti.Geometry.Manifold.Riemannian.Geodesic.Exponential
 public import TauCeti.Geometry.Manifold.Riemannian.Geodesic.Normal.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Maximal geodesics and the exponential map under Riemannian isometries
 
-A smooth Riemannian isometry `Φ : M → N` carries geodesics with initial data `(p, v)` to
-geodesics with initial data `(Φ p, dΦ_p v)`. Consequently it preserves the maximal geodesic
-interval, intertwines the maximal geodesics, `Φ ∘ γ_{p, v} = γ_{Φ p, dΦ_p v}`, carries the natural
-domain of the exponential map at `p` onto the one at `Φ p`, and intertwines the exponential maps,
-`Φ ∘ exp_p = exp_{Φ p} ∘ dΦ_p`. The identities for the maximal geodesic and the exponential map
-hold for every time and every tangent vector, since both sides take the same junk value off the
-natural domains.
+A smooth Riemannian isometry $`\Phi : M \to N` carries geodesics with initial data $`(p, v)` to
+geodesics with initial data $`(\Phi(p), d\Phi_p(v))`. Consequently it preserves the maximal geodesic
+interval, intertwines the maximal geodesics,
+$`\Phi \circ \gamma_{p, v} = \gamma_{\Phi(p), d\Phi_p(v)}`, carries the natural domain of the
+exponential map at $`p` onto the one at $`\Phi p`, and intertwines the exponential maps,
+$`\Phi \circ \exp_p = \exp_{\Phi(p)} \circ d\Phi_p`. The identities for the maximal geodesic and the
+exponential map hold for every time and every tangent vector, since both sides take the same junk
+value off the natural domains.
 
-A local Riemannian isometry `f : M → N` still carries a geodesic with initial data `(p, v)` to a
-geodesic with initial data `(f p, df_p v)`, so it maps the maximal geodesic interval at `(p, v)`
-into the one at `(f p, df_p v)` and intertwines the exponential maps on the natural domain at `p`.
-No injectivity of `f` is used; for a Riemannian covering this computes the exponential map of the
-base. When every geodesic leaving `p` is defined for all time, `f` intertwines the maximal
+A local Riemannian isometry $`f : M \to N` still carries a geodesic with initial data $`(p, v)` to a
+geodesic with initial data $`(f p, df_p v)`, so it maps the maximal geodesic interval at $`(p, v)`
+into the one at $`(f p, df_p v)` and intertwines the exponential maps on the natural domain at $`p`.
+No injectivity of $`f` is used; for a Riemannian covering this computes the exponential map of the
+base. When every geodesic leaving $`p` is defined for all time, $`f` intertwines the maximal
 geodesics and the exponential maps at every time and every tangent vector. Without completeness
 this fails: the inclusion of an open subset is a local isometry along which a geodesic of the
 ambient manifold can outlive its lifts.
 
 This is the naturality of the exponential map under isometries; see J. Lee, *Introduction to
 Riemannian Manifolds*, 2nd ed., Chapter 5 (naturality of the exponential map), and do Carmo,
-*Riemannian Geometry*, Chapter 3, Section 2, for the exponential map itself.
+_Riemannian Geometry_, Chapter 3, Section 2, for the exponential map itself.
 
 ## Main results
 
-* `RiemannianIsometry.geodesicInterval_mfderiv`: an isometry preserves maximal geodesic
-  intervals.
-* `RiemannianIsometry.maximalGeodesic_mfderiv`: an isometry intertwines maximal geodesics.
-* `RiemannianIsometry.mfderiv_image_expDomain`: the differential of an isometry maps the domain of
-  the exponential map onto the domain at the image point.
-* `RiemannianIsometry.riemannianExp_mfderiv`: an isometry intertwines the exponential maps.
-* `IsLocalRiemannianIsometry.geodesicInterval_subset_geodesicInterval_mfderiv`: a local isometry
-  maps maximal geodesic intervals into maximal geodesic intervals.
-* `IsLocalRiemannianIsometry.maximalGeodesic_mfderiv_of_mem`,
-  `IsLocalRiemannianIsometry.riemannianExp_mfderiv_of_mem`: a local isometry intertwines the
-  maximal geodesics and the exponential maps on their natural domains.
-* `IsLocalRiemannianIsometry.maximalGeodesic_mfderiv`,
-  `IsLocalRiemannianIsometry.riemannianExp_mfderiv`: with completeness at `p`, a local isometry
-  intertwines the maximal geodesics and the exponential maps.
-* `IsLocalRiemannianIsometry.riemannianLog_apply_riemannianExp`: `log_{f p} (f (exp_p v)) = df_p v`
-  whenever `v` is in the domain of `exp_p` and `df_p v` lies in a normal domain at `f p`.
-* `RiemannianIsometry.image_riemannianExp_image_ball`: an isometry carries `exp_p '' ball 0 r` onto
-  `exp_{Φ p} '' ball 0 r`.
-* `RiemannianIsometry.riemannianLog_apply`: if `dΦ_p` maps a normal domain `U` at `p` into a normal
-  domain `V` at `Φ p`, then `log_{Φ p} (Φ q) = dΦ_p (log_p q)` on the normal neighbourhood
-  `exp_p '' U`.
-* `RiemannianIsometry.isNormalDomain_mfderiv_image`, `RiemannianIsometry.isNormalDomain_ball_iff`:
+* {forward (full := TauCeti.RiemannianIsometry.geodesicInterval_mfderiv)}`RiemannianIsometry.geodesicInterval_mfderiv`:
+  an isometry preserves maximal geodesic intervals.
+* {forward (full := TauCeti.RiemannianIsometry.maximalGeodesic_mfderiv)}`RiemannianIsometry.maximalGeodesic_mfderiv`:
+  an isometry intertwines maximal geodesics.
+* {forward (full := TauCeti.RiemannianIsometry.mfderiv_image_expDomain)}`RiemannianIsometry.mfderiv_image_expDomain`:
+  the differential of an isometry maps the domain of the exponential map onto the domain at the
+  image point.
+* {forward (full := TauCeti.RiemannianIsometry.riemannianExp_mfderiv)}`RiemannianIsometry.riemannianExp_mfderiv`:
+  an isometry intertwines the exponential maps.
+* {forward (full := TauCeti.IsLocalRiemannianIsometry.geodesicInterval_subset_geodesicInterval_mfderiv)}`IsLocalRiemannianIsometry.geodesicInterval_subset_geodesicInterval_mfderiv`:
+  a local isometry maps maximal geodesic intervals into maximal geodesic intervals.
+* {forward (full := TauCeti.IsLocalRiemannianIsometry.maximalGeodesic_mfderiv_of_mem)}`IsLocalRiemannianIsometry.maximalGeodesic_mfderiv_of_mem`,
+  {forward (full := TauCeti.IsLocalRiemannianIsometry.riemannianExp_mfderiv_of_mem)}`IsLocalRiemannianIsometry.riemannianExp_mfderiv_of_mem`:
+  a local isometry intertwines the maximal geodesics and the exponential maps on their natural
+  domains.
+* {forward (full := TauCeti.IsLocalRiemannianIsometry.maximalGeodesic_mfderiv)}`IsLocalRiemannianIsometry.maximalGeodesic_mfderiv`,
+  {forward (full := TauCeti.IsLocalRiemannianIsometry.riemannianExp_mfderiv)}`IsLocalRiemannianIsometry.riemannianExp_mfderiv`:
+  with completeness at $`p`, a local isometry intertwines the maximal geodesics and the exponential
+  maps.
+* {forward (full := TauCeti.IsLocalRiemannianIsometry.riemannianLog_apply_riemannianExp)}`IsLocalRiemannianIsometry.riemannianLog_apply_riemannianExp`:
+  $`\log_{f(p)}(f(\exp_p(v))) = df_p(v)` whenever $`v` is in the domain of $`\exp_p` and $`df_p v`
+  lies in a normal domain at $`f(p)`.
+* {forward (full := TauCeti.RiemannianIsometry.image_riemannianExp_image_ball)}`RiemannianIsometry.image_riemannianExp_image_ball`:
+  an isometry carries $`\exp_p '' \operatorname{ball}(0, r)` onto
+  $`\exp_{\Phi(p)} '' \operatorname{ball}(0, r)`.
+* {forward (full := TauCeti.RiemannianIsometry.riemannianLog_apply)}`RiemannianIsometry.riemannianLog_apply`:
+  if $`d\Phi_p` maps a normal domain $`U` at $`p` into a normal domain $`V` at $`\Phi p`, then
+  $`\log_{\Phi(p)}(\Phi(q)) = d\Phi_p(\log_p(q))` on the normal neighbourhood $`\exp_p '' U`.
+* {forward (full := TauCeti.RiemannianIsometry.isNormalDomain_mfderiv_image)}`RiemannianIsometry.isNormalDomain_mfderiv_image`,
+  {forward (full := TauCeti.RiemannianIsometry.isNormalDomain_ball_iff)}`RiemannianIsometry.isNormalDomain_ball_iff`:
   isometries preserve normal domains and normal tangent balls.
-* `TauCeti.riemannianExp_mfderiv_smul`, `TauCeti.smul_riemannianExp_image_ball`: for an element `a`
-  of a group acting by smooth maps, whose differential preserves the metric,
-  `exp_{a • x} (d(a •)_x v) = a • exp_x v`, and `a` carries `exp_x '' ball 0 r` onto
-  `exp_{a • x} '' ball 0 r`.
-* `TauCeti.riemannianExp_mfderiv_smul_of_smul_eq` and
-  `TauCeti.smul_riemannianExp_image_ball_of_smul_eq`: the specializations at a point `x` with
-  `a • x = x`.
-* `TauCeti.mfderiv_smul_mfderiv_riemannianExp`: at a point `x` with `a • x = x` and a tangent
-  vector `w` fixed by `d(a •)_x`, the differential of `exp_x` at `w` intertwines `d(a •)_x` with
-  `d(a •)_{exp_x w}`.
+* {forward}`TauCeti.riemannianExp_mfderiv_smul`, {forward}`TauCeti.smul_riemannianExp_image_ball`:
+  for an element $`a` of a group acting by smooth maps, whose differential preserves the metric,
+  $`\exp_{a \cdot x} (d(a \cdot)_x v) = a \cdot \exp_x v`, and $`a` carries
+  $`\exp_x '' \operatorname{ball}(0, r)` onto $`\exp_{a \cdot x} '' \operatorname{ball}(0, r)`.
+* {forward}`TauCeti.riemannianExp_mfderiv_smul_of_smul_eq` and
+  {forward}`TauCeti.smul_riemannianExp_image_ball_of_smul_eq`: the specializations at a point $`x`
+  with $`a \cdot x = x`.
+* {forward}`TauCeti.mfderiv_smul_mfderiv_riemannianExp`: at a point $`x` with $`a \cdot x = x` and a
+  tangent vector $`w` fixed by $`d(a \cdot)_x`, the differential of $`\exp_x` at $`w` intertwines
+  $`d(a \cdot)_x` with $`d(a \cdot)_{\exp_x w}`.
 
 ## References
 
-* M. P. do Carmo, *Riemannian Geometry*, Birkhäuser, 1992, Ch. 7, §3, Lemma 3.3.
-* J. M. Lee, *Introduction to Riemannian Manifolds*, 2nd ed., Springer GTM 176 (2018), Chapter 5
+* M. P. do Carmo, _Riemannian Geometry_, Birkhäuser, 1992, Ch. 7, §3, Lemma 3.3.
+* J. M. Lee, _Introduction to Riemannian Manifolds_, 2nd ed., Springer GTM 176 (2018), Chapter 5
   (naturality of geodesics and of the exponential map) and Chapter 6 (Riemannian coverings).
 -/
 
@@ -103,8 +115,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 namespace IsLocalRiemannianIsometry
 
-/-- A local Riemannian isometry maps the maximal geodesic interval at `(p, v)` into the maximal
-geodesic interval at `(f p, df_p v)`. -/
+/-- A local Riemannian isometry maps the maximal geodesic interval at $`(p, v)` into the maximal
+geodesic interval at $`(f p, df_p v)`. -/
 theorem geodesicInterval_subset_geodesicInterval_mfderiv (hf : IsLocalRiemannianIsometry I J f)
     (p : M) (v : TangentSpace I p) :
     geodesicInterval I M p v ⊆ geodesicInterval J N (f p) (mfderiv I J f p v) := by
@@ -114,23 +126,24 @@ theorem geodesicInterval_subset_geodesicInterval_mfderiv (hf : IsLocalRiemannian
     ⟨f ∘ γ, a, b, hf.isGeodesicCurveOnFrom_comp hγ, ht'⟩
 
 /-- The differential of a local Riemannian isometry maps the natural domain of the exponential
-map at `p` into the natural domain at `f p`. -/
+map at {lean}`p` into the natural domain at {lean}`f p`. -/
 theorem mfderiv_mem_expDomain (hf : IsLocalRiemannianIsometry I J f)
     (hv : v ∈ expDomain I M p) :
     mfderiv I J f p v ∈ expDomain J N (f p) :=
   mem_expDomain_iff.2
     (hf.geodesicInterval_subset_geodesicInterval_mfderiv p v (mem_expDomain_iff.1 hv))
 
-/-- A local Riemannian isometry carries any geodesic with initial data `(p, v)` to the
-maximal geodesic with initial data `(f p, df_p v)` on its interval of definition. -/
+/-- A local Riemannian isometry carries any geodesic with initial data $`(p, v)` to the
+maximal geodesic with initial data $`(f p, df_p v)` on its interval of definition. -/
 theorem maximalGeodesic_mfderiv_eq [J.Boundaryless] [T2Space N]
     (hf : IsLocalRiemannianIsometry I J f) {a b t : ℝ}
     (hγ : IsGeodesicCurveOnFrom I γ (Ioo a b) p v) (ht : t ∈ Ioo a b) :
     maximalGeodesic J N (f p) (mfderiv I J f p v) t = f (γ t) := by
   rw [(hf.isGeodesicCurveOnFrom_comp hγ).eqOn_maximalGeodesic ht, Function.comp_apply]
 
-/-- **The exponential map through a local isometry.** If the geodesic `γ` from `p` with velocity
-`v` is defined on an open interval containing `1`, then `exp_{f p}(df_p v) = f (γ 1)`. -/
+/-- *The exponential map through a local isometry.* If the geodesic {lean}`γ` from {lean}`p` with
+velocity {lean}`v` is defined on an open interval containing $`1`, then
+$`\exp_{f p}(df_p v) = f (\gamma 1)`. -/
 theorem riemannianExp_mfderiv_eq [J.Boundaryless] [T2Space N]
     (hf : IsLocalRiemannianIsometry I J f) {a b : ℝ}
     (hγ : IsGeodesicCurveOnFrom I γ (Ioo a b) p v) (h1 : (1 : ℝ) ∈ Ioo a b) :
@@ -151,8 +164,8 @@ theorem maximalGeodesic_mfderiv_of_mem [I.Boundaryless] [J.Boundaryless]
   exact hf.maximalGeodesic_mfderiv_eq
     (hz.isGeodesicCurveOnFrom_proj (uniqueDiffOn_Ioo a b) h0 hz0) ht'
 
-/-- If every geodesic leaving `p` is defined for all time, a local Riemannian isometry `f`
-intertwines the maximal geodesics leaving `p` and `f p`. -/
+/-- If every geodesic leaving {lean}`p` is defined for all time, a local Riemannian isometry
+{lean}`f` intertwines the maximal geodesics leaving {lean}`p` and {lean}`f p`. -/
 theorem maximalGeodesic_mfderiv [I.Boundaryless] [J.Boundaryless] [T2Space N]
     (hf : IsLocalRiemannianIsometry I J f) (hp : IsGeodesicallyCompleteAt I M p)
     (v : TangentSpace I p) (t : ℝ) :
@@ -168,9 +181,9 @@ theorem riemannianExp_mfderiv_of_mem [I.Boundaryless] [J.Boundaryless]
   simpa only [riemannianExp_def] using
     hf.maximalGeodesic_mfderiv_of_mem (mem_expDomain_iff.1 hv)
 
-/-- **Naturality of the exponential map under a local isometry.** If every geodesic leaving `p`
-is defined for all time, a local Riemannian isometry `f` satisfies
-`exp_{f p} (df_p v) = f (exp_p v)` for every tangent vector `v` at `p`. -/
+/-- *Naturality of the exponential map under a local isometry.* If every geodesic leaving {lean}`p`
+is defined for all time, a local Riemannian isometry {lean}`f` satisfies
+$`\exp_{f(p)}(df_p(v)) = f(\exp_p(v))` for every tangent vector {lean}`v` at {lean}`p`. -/
 theorem riemannianExp_mfderiv [I.Boundaryless] [J.Boundaryless] [T2Space N]
     (hf : IsLocalRiemannianIsometry I J f) (hp : IsGeodesicallyCompleteAt I M p)
     (v : TangentSpace I p) :
@@ -178,10 +191,11 @@ theorem riemannianExp_mfderiv [I.Boundaryless] [J.Boundaryless] [T2Space N]
   hf.riemannianExp_mfderiv_of_mem
     (mem_expDomain_iff.2 (hp.geodesicInterval_eq_univ v ▸ mem_univ 1))
 
-/-- A local Riemannian isometry carries the exponential map at `p` to the logarithm at `f p`:
-`log_{f p} (f (exp_p v)) = df_p v` whenever `v` lies in the domain of `exp_p` and `df_p v` lies in
-a normal domain `V` at `f p`. Unlike `TauCeti.RiemannianIsometry.riemannianLog_apply`, this needs
-no normal domain at `p`. -/
+/-- A local Riemannian isometry carries the exponential map at {lean}`p` to the logarithm at
+{lean}`f p`: $`\log_{f(p)}(f(\exp_p(v))) = df_p(v)` whenever {lean}`v` lies in the domain of
+$`\exp_p` and $`df_p v` lies in a normal domain {lean}`V` at {lean}`f p`. Unlike
+{forward}`TauCeti.RiemannianIsometry.riemannianLog_apply`, this needs no normal domain at {lean}`p`.
+-/
 theorem riemannianLog_apply_riemannianExp [I.Boundaryless] [J.Boundaryless] [T2Space N]
     (hf : IsLocalRiemannianIsometry I J f) (hv : v ∈ expDomain I M p)
     {V : Set (TangentSpace J (f p))} (hV : IsNormalDomain J N (f p) V)
@@ -196,8 +210,8 @@ namespace RiemannianIsometry
 /-! ### Maximal intervals -/
 
 /-- A smooth Riemannian isometry preserves the maximal geodesic interval: the maximal interval of
-the geodesic with initial data `(Φ p, dΦ_p v)` is that of the geodesic with initial data
-`(p, v)`. -/
+the geodesic with initial data $`(\Phi(p), d\Phi_p(v))` is that of the geodesic with initial data
+$`(p, v)`. -/
 @[simp]
 theorem geodesicInterval_mfderiv (Φ : RiemannianIsometry I J M N) (p : M)
     (v : TangentSpace I p) :
@@ -211,9 +225,9 @@ theorem geodesicInterval_mfderiv (Φ : RiemannianIsometry I J M N) (p : M)
     exact h
   · exact Φ.isLocalRiemannianIsometry.geodesicInterval_subset_geodesicInterval_mfderiv p v
 
-/-- A smooth Riemannian isometry intertwines the maximal geodesics with corresponding initial
-data, at every time `t`: the identity holds on the common maximal interval, and off it both sides
-take the junk value `Φ p`. -/
+/-- A smooth Riemannian isometry intertwines the maximal geodesics with corresponding initial data,
+at every time {lean}`t`: the identity holds on the common maximal interval, and off it both sides
+take the junk value {lean}`Φ p`. -/
 @[simp]
 theorem maximalGeodesic_mfderiv [I.Boundaryless] [J.Boundaryless] [T2Space M]
     (Φ : RiemannianIsometry I J M N) (p : M) (v : TangentSpace I p) (t : ℝ) :
@@ -227,32 +241,32 @@ theorem maximalGeodesic_mfderiv [I.Boundaryless] [J.Boundaryless] [T2Space M]
 
 /-! ### The exponential map -/
 
-/-- A tangent vector at `Φ p` of the form `dΦ_p v` lies in the domain of the exponential map at
-`Φ p` exactly when `v` lies in the domain of the exponential map at `p`. -/
+/-- A tangent vector at {lean}`Φ p` of the form $`d\Phi_p(v)` lies in the domain of the exponential
+map at {lean}`Φ p` exactly when {lean}`v` lies in the domain of the exponential map at {lean}`p`. -/
 theorem mfderiv_mem_expDomain_iff (Φ : RiemannianIsometry I J M N) {p : M}
     {v : TangentSpace I p} :
     mfderiv I J Φ p v ∈ expDomain J N (Φ p) ↔ v ∈ expDomain I M p := by
   simp only [mem_expDomain_iff, Φ.geodesicInterval_mfderiv]
 
 /-- The differential of a smooth Riemannian isometry maps the domain of the exponential map at
-`p` onto the domain of the exponential map at `Φ p`. -/
+{lean}`p` onto the domain of the exponential map at {lean}`Φ p`. -/
 theorem mfderiv_image_expDomain (Φ : RiemannianIsometry I J M N) (p : M) :
     mfderiv I J Φ p '' expDomain I M p = expDomain J N (Φ p) := by
   ext w
   obtain ⟨v, rfl⟩ := Φ.mfderiv_surjective p w
   rw [(Φ.mfderiv_injective p).mem_set_image, Φ.mfderiv_mem_expDomain_iff]
 
-/-- A smooth Riemannian isometry intertwines the exponential maps, `Φ ∘ exp_p = exp_{Φ p} ∘ dΦ_p`,
-on every tangent vector: the identity holds on the natural domain, and off it both sides take the
-junk value `Φ p`. -/
+/-- A smooth Riemannian isometry intertwines the exponential maps,
+$`\Phi \circ \exp_p = \exp_{\Phi(p)} \circ d\Phi_p`, on every tangent vector: the identity holds on
+the natural domain, and off it both sides take the junk value {lean}`Φ p`. -/
 @[simp]
 theorem riemannianExp_mfderiv [I.Boundaryless] [J.Boundaryless] [T2Space M]
     (Φ : RiemannianIsometry I J M N) (p : M) (v : TangentSpace I p) :
     riemannianExp J N (Φ p) (mfderiv I J Φ p v) = Φ (riemannianExp I M p v) := by
   simp only [riemannianExp_def, Φ.maximalGeodesic_mfderiv]
 
-/-- A smooth Riemannian isometry carries the image under `exp_p` of the ball of radius `r` about
-the origin onto the image under `exp_{Φ p}` of the ball of the same radius. -/
+/-- A smooth Riemannian isometry carries the image under $`\exp_p` of the ball of radius {lean}`r`
+about the origin onto the image under $`\exp_{\Phi p}` of the ball of the same radius. -/
 theorem image_riemannianExp_image_ball [I.Boundaryless] [J.Boundaryless]
     [T2Space M]
     (Φ : RiemannianIsometry I J M N) (p : M) (r : ℝ) :
@@ -262,9 +276,11 @@ theorem image_riemannianExp_image_ball [I.Boundaryless] [J.Boundaryless]
   rw [← h, image_image, image_image]
   exact image_congr fun v _ ↦ (Φ.riemannianExp_mfderiv p v).symm
 
-/-- A smooth Riemannian isometry intertwines Riemannian logarithms: if `dΦ_p` maps a normal domain
-`U` at `p` into a normal domain `V` at `Φ p`, then `log_{Φ p} (Φ q) = dΦ_p (log_p q)` for every
-`q` in the normal neighbourhood `exp_p '' U`. -/
+/-- A smooth Riemannian isometry intertwines Riemannian logarithms: if $`d\Phi_p` maps a normal
+domain {lean}`U` at {lean}`p` into a normal domain {lean}`V` at {lean}`Φ p`, then
+$`\log_{\Phi(p)}(\Phi(q)) = d\Phi_p(\log_p(q))` for every {lean}`q` in the normal neighbourhood
+$`\exp_p '' U`.
+-/
 theorem riemannianLog_apply [I.Boundaryless] [J.Boundaryless] [T2Space M]
     (Φ : RiemannianIsometry I J M N) {p : M} {U : Set (TangentSpace I p)}
     {V : Set (TangentSpace J (Φ p))} (hU : IsNormalDomain I M p U)
@@ -275,8 +291,8 @@ theorem riemannianLog_apply [I.Boundaryless] [J.Boundaryless] [T2Space M]
   rw [← Φ.riemannianExp_mfderiv, hU.riemannianLog_riemannianExp hv,
     hV.riemannianLog_riemannianExp (hUV hv)]
 
-/-- The differential of a smooth Riemannian isometry carries normal domains at `p` to normal domains
-at `Φ p`. -/
+/-- The differential of a smooth Riemannian isometry carries normal domains at {lean}`p` to normal
+domains at {lean}`Φ p`. -/
 theorem isNormalDomain_mfderiv_image [I.Boundaryless] [J.Boundaryless] [T2Space M]
     (Φ : RiemannianIsometry I J M N) {p : M}
     {U : Set (TangentSpace I p)} (h : IsNormalDomain I M p U) :
@@ -295,8 +311,8 @@ theorem isNormalDomain_mfderiv_image [I.Boundaryless] [J.Boundaryless] [T2Space 
       rw [hL, Φ.riemannianExp_mfderiv p v])
     Φ.toDiffeomorph.injective.injOn
 
-/-- A smooth Riemannian isometry preserves whether an open tangent ball of radius `r` is a normal
-domain. -/
+/-- A smooth Riemannian isometry preserves whether an open tangent ball of radius {lean}`r` is a
+normal domain. -/
 theorem isNormalDomain_ball_iff [I.Boundaryless] [J.Boundaryless] [T2Space M]
     (Φ : RiemannianIsometry I J M N) (p : M) (r : ℝ) :
     IsNormalDomain J N (Φ p) (Metric.ball 0 r) ↔ IsNormalDomain I M p (Metric.ball 0 r) := by
@@ -323,8 +339,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [IsManifold I ∞ M]
   [IsContMDiffRiemannianBundle I ∞ E (fun x : M ↦ TangentSpace I x)] [I.Boundaryless] [T2Space M]
 
-/-- **Isometric actions intertwine exponential maps.** If the differential of the action of `a`
-preserves the metric, then `exp_{a • x} (d(a •)_x v) = a • exp_x v`. -/
+/-- *Isometric actions intertwine exponential maps.* If the differential of the action of {lean}`a`
+preserves the metric, then $`\exp_{a \cdot x} (d(a \cdot)_x v) = a \cdot \exp_x v`. -/
 theorem riemannianExp_mfderiv_smul
     (ha : ∀ (y : M) (v w : TangentSpace I y),
       inner ℝ (mfderiv I I (a • ·) y v) (mfderiv I I (a • ·) y w) = inner ℝ v w)
@@ -334,9 +350,9 @@ theorem riemannianExp_mfderiv_smul
   rw [RiemannianIsometry.coe_constSMul] at h
   exact h
 
-/-- If the differential of the action of `a` preserves the metric, then `a` carries the image
-under `exp_x` of the ball of radius `r` about the origin onto the image under `exp_{a • x}` of the
-ball of the same radius. -/
+/-- If the differential of the action of {lean}`a` preserves the metric, then {lean}`a` carries the
+image under $`\exp_x` of the ball of radius {lean}`r` about the origin onto the image under
+$`\exp_{a \cdot x}` of the ball of the same radius. -/
 theorem smul_riemannianExp_image_ball
     (ha : ∀ (y : M) (v w : TangentSpace I y),
       inner ℝ (mfderiv I I (a • ·) y v) (mfderiv I I (a • ·) y w) = inner ℝ v w)
@@ -347,8 +363,9 @@ theorem smul_riemannianExp_image_ball
   rw [← image_smul]
   exact h
 
-/-- At a point `x` fixed by `a`, if the differential of the action of `a` preserves the metric,
-then the exponential map intertwines `a` with its differential: `exp_x (d(a •)_x v) = a • exp_x v`.
+/-- At a point {lean}`x` fixed by {lean}`a`, if the differential of the action of {lean}`a`
+preserves the metric, then the exponential map intertwines {lean}`a` with its differential:
+$`\exp_x (d(a \cdot)_x v) = a \cdot \exp_x v`.
 -/
 theorem riemannianExp_mfderiv_smul_of_smul_eq
     (ha : ∀ (y : M) (v w : TangentSpace I y),
@@ -359,9 +376,10 @@ theorem riemannianExp_mfderiv_smul_of_smul_eq
   rw [hx] at h
   exact h
 
-/-- **The exponential map intertwines differentials at fixed points.** Let `a` act by an isometry
-fixing `x` and a tangent vector `w` at `x`. Then the differential `D` of `exp_x` at `w` satisfies
-`d(a •)_y ∘ D = D ∘ d(a •)_x` at `y = exp_x w`. -/
+/-- *The exponential map intertwines differentials at fixed points.* Let {lean}`a` act by an
+isometry fixing {lean}`x` and a tangent vector {lean}`w` at {lean}`x`. Then the differential $`D` of
+$`\exp_x` at {lean}`w` satisfies $`d(a \cdot)_y \circ D = D \circ d(a \cdot)_x` at $`y = \exp_x w`.
+-/
 theorem mfderiv_smul_mfderiv_riemannianExp
     (ha : ∀ (y : M) (v w : TangentSpace I y),
       inner ℝ (mfderiv I I (a • ·) y v) (mfderiv I I (a • ·) y w) = inner ℝ v w)
@@ -393,8 +411,9 @@ theorem mfderiv_smul_mfderiv_riemannianExp
   have hv := DFunLike.congr_fun h v
   rwa [hAw] at hv
 
-/-- At a point `x` fixed by `a`, if the differential of the action of `a` preserves the metric,
-then the image under `exp_x` of every ball about the origin of `T_x M` is invariant under `a`. -/
+/-- At a point {lean}`x` fixed by {lean}`a`, if the differential of the action of {lean}`a`
+preserves the metric, then the image under $`\exp_x` of every ball about the origin of $`T_x M` is
+invariant under {lean}`a`. -/
 theorem smul_riemannianExp_image_ball_of_smul_eq
     (ha : ∀ (y : M) (v w : TangentSpace I y),
       inner ℝ (mfderiv I I (a • ·) y v) (mfderiv I I (a • ·) y w) = inner ℝ v w)

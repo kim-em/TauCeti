@@ -9,6 +9,8 @@ public import TauCeti.Analysis.PDE.Ellipticity.BilinearForm
 public import TauCeti.Geometry.Manifold.Riemannian.Gradient.Basic
 public import TauCeti.Geometry.Manifold.VectorField.CoordinateFrame.EuclideanGradient
 
+set_option doc.verso true
+
 /-!
 # The gradient inner product in Euclidean chart coordinates
 

@@ -7,6 +7,9 @@ module
 
 public import TauCeti.Geometry.Manifold.Riemannian.Geodesic.Basic
 public import TauCeti.Geometry.Manifold.Riemannian.Isometry.AlongCurve.Acceleration
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Geodesics under Riemannian isometries
@@ -17,24 +20,27 @@ initial velocity of the image geodesic. For a global isometry, applying the resu
 gives equivalences for interval-aware geodesics, all-time geodesics, and geodesics with initial
 data.
 
-This is the geodesic form of naturality of the Levi-Civita connection; see do Carmo,
-*Riemannian Geometry*, Chapter 2, Theorem 3.6, and Chapter 3, Section 2. The equivalence for
-geodesics with prescribed initial data is the input for showing that an isometry preserves
-maximal geodesic intervals and intertwines the exponential maps, `Φ ∘ exp_p = exp_{Φ p} ∘ dΦ_p`.
+This is the geodesic form of naturality of the Levi-Civita connection; see do Carmo, _Riemannian
+Geometry_, Chapter 2, Theorem 3.6, and Chapter 3, Section 2. The equivalence for geodesics with
+prescribed initial data is the input for showing that an isometry preserves maximal geodesic
+intervals and intertwines the exponential maps, $`\Phi \circ \exp_p = \exp_{\Phi(p)} \circ d\Phi_p`.
 
 ## Main results
 
-* `IsLocalRiemannianIsometry.isGeodesicCurveOn_comp`: local isometries preserve geodesics.
-* `IsLocalRiemannianIsometry.isGeodesicCurveOn_comp_iff`: reflection for `C²` source curves.
-* `IsLocalRiemannianIsometry.isGeodesicCurveOnFrom_comp`: local isometries carry the initial point
-  and velocity of a geodesic through their differential.
-* `IsLocalRiemannianIsometry.isGeodesicCurveOnFrom_comp_iff`: reflection for `C²` source curves
-  with the prescribed initial point.
-* `RiemannianIsometry.isGeodesicCurveOn_comp_iff`: an isometry preserves the geodesic equation
-  on a parameter set.
-* `RiemannianIsometry.isGeodesicCurve_comp_iff`: the all-time specialization.
-* `RiemannianIsometry.isGeodesicCurveOnFrom_comp_iff`: the initial point and velocity are carried
-  by the isometry and its differential.
+* {forward (full := TauCeti.IsLocalRiemannianIsometry.isGeodesicCurveOn_comp)}`IsLocalRiemannianIsometry.isGeodesicCurveOn_comp`:
+  local isometries preserve geodesics.
+* {forward (full := TauCeti.IsLocalRiemannianIsometry.isGeodesicCurveOn_comp_iff)}`IsLocalRiemannianIsometry.isGeodesicCurveOn_comp_iff`:
+  reflection for $`C^2` source curves.
+* {forward (full := TauCeti.IsLocalRiemannianIsometry.isGeodesicCurveOnFrom_comp)}`IsLocalRiemannianIsometry.isGeodesicCurveOnFrom_comp`:
+  local isometries carry the initial point and velocity of a geodesic through their differential.
+* {forward (full := TauCeti.IsLocalRiemannianIsometry.isGeodesicCurveOnFrom_comp_iff)}`IsLocalRiemannianIsometry.isGeodesicCurveOnFrom_comp_iff`:
+  reflection for $`C^2` source curves with the prescribed initial point.
+* {forward (full := TauCeti.RiemannianIsometry.isGeodesicCurveOn_comp_iff)}`RiemannianIsometry.isGeodesicCurveOn_comp_iff`:
+  an isometry preserves the geodesic equation on a parameter set.
+* {forward (full := TauCeti.RiemannianIsometry.isGeodesicCurve_comp_iff)}`RiemannianIsometry.isGeodesicCurve_comp_iff`:
+  the all-time specialization.
+* {forward (full := TauCeti.RiemannianIsometry.isGeodesicCurveOnFrom_comp_iff)}`RiemannianIsometry.isGeodesicCurveOnFrom_comp_iff`:
+  the initial point and velocity are carried by the isometry and its differential.
 -/
 
 public section
@@ -74,7 +80,7 @@ theorem isGeodesicCurveOn_comp {f : M → N} (hf : IsLocalRiemannianIsometry I J
     (hf.accelerationWithin_comp_eq_zero_iff h.uniqueDiffOn h.contMDiffOn ht).2
       (h.accelerationWithin_eq_zero t ht)
 
-/-- A `C²` curve is a geodesic exactly when its image under a local Riemannian isometry is.
+/-- A $`C^2` curve is a geodesic exactly when its image under a local Riemannian isometry is.
 The source regularity prevents discontinuous changes between different local sheets. -/
 theorem isGeodesicCurveOn_comp_iff {f : M → N} (hf : IsLocalRiemannianIsometry I J f)
     {γ : ℝ → M} {s : Set ℝ} (hγ : ContMDiffOn 𝓘(ℝ, ℝ) I 2 γ s) :
@@ -83,8 +89,8 @@ theorem isGeodesicCurveOn_comp_iff {f : M → N} (hf : IsLocalRiemannianIsometry
   exact (hf.accelerationWithin_comp_eq_zero_iff h.uniqueDiffOn hγ ht).1
     (h.accelerationWithin_eq_zero t ht)
 
-/-- A local Riemannian isometry carries a geodesic with initial data `(p, v)` to a geodesic with
-initial data `(f p, df_p v)`. -/
+/-- A local Riemannian isometry carries a geodesic with initial data $`(p, v)` to a geodesic with
+initial data $`(f p, df_p v)`. -/
 theorem isGeodesicCurveOnFrom_comp {f : M → N} (hf : IsLocalRiemannianIsometry I J f)
     {γ : ℝ → M} {s : Set ℝ} {p : M} {v : TangentSpace I p}
     (hγ : IsGeodesicCurveOnFrom I γ s p v) :
@@ -96,8 +102,9 @@ theorem isGeodesicCurveOnFrom_comp {f : M → N} (hf : IsLocalRiemannianIsometry
   rw [← hlift]
   rfl
 
-/-- A `C²` curve starting at `p` has initial velocity `v` and is a geodesic exactly when its
-image under a local Riemannian isometry has the corresponding initial data and is a geodesic. -/
+/-- A $`C^2` curve starting at {lean}`p` has initial velocity {lean}`v` and is a geodesic exactly
+when its image under a local Riemannian isometry has the corresponding initial data and is a
+geodesic. -/
 theorem isGeodesicCurveOnFrom_comp_iff {f : M → N} (hf : IsLocalRiemannianIsometry I J f)
     {γ : ℝ → M} {s : Set ℝ} {p : M} {v : TangentSpace I p}
     (hγ : ContMDiffOn 𝓘(ℝ, ℝ) I 2 γ s) (hp : γ 0 = p) :

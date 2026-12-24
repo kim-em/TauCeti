@@ -9,6 +9,8 @@ public import TauCeti.Geometry.Manifold.Riemannian.Distance
 public import TauCeti.Topology.UniformSpace.Complete
 public import TauCeti.Geometry.Manifold.Riemannian.Pullback.Basic
 
+set_option doc.verso true
+
 /-!
 # Completeness through a closed embedded map
 

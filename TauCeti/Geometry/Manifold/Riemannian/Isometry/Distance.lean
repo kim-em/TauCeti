@@ -8,20 +8,24 @@ module
 public import TauCeti.Geometry.Manifold.Riemannian.Isometry.Group
 public import TauCeti.Geometry.Manifold.Riemannian.Isometry.Local
 import TauCeti.Geometry.Manifold.Riemannian.Distance
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Riemannian isometries preserve distance
 
-A native local Riemannian isometry, with source possibly having boundary or corners, preserves
-the length of each curve, so it does not increase the Riemannian extended distance
-(`TauCeti.IsLocalRiemannianIsometry.riemannianEDist_le`). Applying this to a smooth Riemannian
-isometry and to its inverse shows that the isometry preserves the infimum of curve lengths, even
-when that infimum is infinite because the points lie in different components. When the ambient
-extended distances are the Riemannian distances, the smooth isometry is also an isometry of
-extended metric spaces, and coercing `Isom I M` to `M ≃ᵢ M` preserves the group operations.
+A native local Riemannian isometry, with source possibly having boundary or corners, preserves the
+length of each curve, so it does not increase the Riemannian extended distance
+({forward}`TauCeti.IsLocalRiemannianIsometry.riemannianEDist_le`). Applying this to a smooth
+Riemannian isometry and to its inverse shows that the isometry preserves the infimum of curve
+lengths, even when that infimum is infinite because the points lie in different components. When the
+ambient extended distances are the Riemannian distances, the smooth isometry is also an isometry of
+extended metric spaces, and coercing $`\operatorname{Isom}(I, M)` to the isometric equivalences
+$`M \simeq_{i} M` of extended metric spaces preserves the group operations.
 
 The geometric fact is the invariance of Riemannian distance under isometries; see J. M. Lee,
-*Introduction to Riemannian Manifolds*, 2nd ed., Chapter 2.
+_Introduction to Riemannian Manifolds_, 2nd ed., Chapter 2.
 -/
 
 public section
@@ -45,7 +49,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [RiemannianBundle (fun y : N ↦ TangentSpace J y)]
 
 /-- A native local Riemannian isometry does not increase the Riemannian extended distance: every
-`C¹` curve joining `x` to `y` is carried to a curve of the same length joining `f x` to `f y`. -/
+$`C^1` curve joining {lean}`x` to {lean}`y` is carried to a curve of the same length joining
+{lean}`f x` to {lean}`f y`. -/
 theorem _root_.TauCeti.IsLocalRiemannianIsometry.riemannianEDist_le
     {f : M → N} (hf : IsLocalRiemannianIsometry I J f) (x y : M) :
     Manifold.riemannianEDist J (f x) (f y) ≤ Manifold.riemannianEDist I x y := by
@@ -84,7 +89,7 @@ theorem _root_.TauCeti.IsLocalRiemannianIsometry.mapsTo_eball
       (by simpa only [Metric.mem_eball, IsRiemannianManifold.out (I := I)] using hy)
 
 /-- A smooth Riemannian isometry between spaces equipped with their Riemannian extended distances
-is an isometry of extended metric spaces; in particular it coerces to `M ≃ᵢ N`. -/
+is an isometry of extended metric spaces; in particular it coerces to {lean}`M ≃ᵢ N`. -/
 instance : IsometryClass (RiemannianIsometry I J M N) M N where
   isometry Φ := by
     intro x y
@@ -99,7 +104,7 @@ theorem toIsometryEquiv_symm (Φ : RiemannianIsometry I J M N) :
   apply (Φ : M ≃ᵢ N).injective
   simp
 
-/-- Evaluating the inverse of `(Φ : M ≃ᵢ N)` agrees with `Φ.symm`. -/
+/-- Evaluating the inverse of {lean}`(Φ : M ≃ᵢ N)` agrees with {lean}`Φ.symm`. -/
 @[simp]
 theorem coe_toIsometryEquiv_symm (Φ : RiemannianIsometry I J M N) :
     ⇑(Φ : M ≃ᵢ N).symm = ⇑Φ.symm := by
@@ -128,32 +133,32 @@ theorem toIsometryEquiv_trans (Φ : RiemannianIsometry I J M N)
   ext x
   simp
 
-/-- The unit of `Isom I M` coerces to the unit of `M ≃ᵢ M`. -/
+/-- The unit of {lean}`Isom I M` coerces to the unit of {lean}`M ≃ᵢ M`. -/
 @[simp]
 theorem toIsometryEquiv_one : ((1 : Isom I M) : M ≃ᵢ M) = 1 := by
   ext x
   simp
 
-/-- Coercing `Isom I M` to `M ≃ᵢ M` preserves multiplication. -/
+/-- Coercing {lean}`Isom I M` to {lean}`M ≃ᵢ M` preserves multiplication. -/
 @[simp]
 theorem toIsometryEquiv_mul (Φ Ψ : Isom I M) :
     ((Φ * Ψ : Isom I M) : M ≃ᵢ M) = (Φ : M ≃ᵢ M) * (Ψ : M ≃ᵢ M) := by
   ext x
   simp
 
-/-- Coercing `Isom I M` to `M ≃ᵢ M` preserves inversion. -/
+/-- Coercing {lean}`Isom I M` to {lean}`M ≃ᵢ M` preserves inversion. -/
 @[simp]
 theorem toIsometryEquiv_inv (Φ : Isom I M) :
     ((Φ⁻¹ : Isom I M) : M ≃ᵢ M) = (Φ : M ≃ᵢ M)⁻¹ :=
   eq_inv_of_mul_eq_one_left (by rw [← toIsometryEquiv_mul, inv_mul_cancel, toIsometryEquiv_one])
 
-/-- Coercing `Isom I M` to `M ≃ᵢ M` preserves division. -/
+/-- Coercing {lean}`Isom I M` to {lean}`M ≃ᵢ M` preserves division. -/
 @[simp]
 theorem toIsometryEquiv_div (Φ Ψ : Isom I M) :
     ((Φ / Ψ : Isom I M) : M ≃ᵢ M) = (Φ : M ≃ᵢ M) / (Ψ : M ≃ᵢ M) := by
   simp [div_eq_mul_inv]
 
-/-- Coercing `Isom I M` to `M ≃ᵢ M` preserves natural powers. -/
+/-- Coercing {lean}`Isom I M` to {lean}`M ≃ᵢ M` preserves natural powers. -/
 @[simp]
 theorem toIsometryEquiv_pow (Φ : Isom I M) (n : ℕ) :
     ((Φ ^ n : Isom I M) : M ≃ᵢ M) = (Φ : M ≃ᵢ M) ^ n := by
@@ -161,7 +166,7 @@ theorem toIsometryEquiv_pow (Φ : Isom I M) (n : ℕ) :
   | zero => simp
   | succ n ih => simp [pow_succ, ih]
 
-/-- Coercing `Isom I M` to `M ≃ᵢ M` preserves integer powers. -/
+/-- Coercing {lean}`Isom I M` to {lean}`M ≃ᵢ M` preserves integer powers. -/
 @[simp]
 theorem toIsometryEquiv_zpow (Φ : Isom I M) (n : ℤ) :
     ((Φ ^ n : Isom I M) : M ≃ᵢ M) = (Φ : M ≃ᵢ M) ^ n := by

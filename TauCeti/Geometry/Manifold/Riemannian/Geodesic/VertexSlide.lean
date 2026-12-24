@@ -9,57 +9,65 @@ public import Mathlib.Topology.Homotopy.Basic
 public import TauCeti.Geometry.Manifold.Riemannian.Geodesic.Broken
 public import TauCeti.Topology.PathSpace.Moore.Sampling
 import TauCeti.Topology.Algebra.Monoid
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sliding the sampled vertices along a broken geodesic
 
-Abouzaid's finite-dimensional approximation of the free loop space of a Riemannian manifold `M`
-uses the distance cuts `𝓛ⁿM = {q ∈ Mⁿ⁺¹ | d(qᵢ, qᵢ₋₁) ≤ δᵢ}`, the maps `geoⁿ : 𝓛ⁿM → 𝓛M` to the
-closed broken geodesics through their vertices
-(`TauCeti.Manifold.cyclicDistanceCutBrokenGeodesic`), the embeddings `ιⁿ : 𝓛ⁿM → 𝓛ⁿ⁺¹M`
-repeating the first vertex (`TauCeti.cyclicDistanceCutRepeatFirst`), and the sampling maps
-`evₘ₊₁ : 𝓛M → Mᵐ⁺¹` at `m + 1` equally spaced times (`TauCeti.MoorePath.sample`). This file
-proves that sampling a broken geodesic finely enough gives back its vertices up to homotopy: for
-`m = n + k`, the composite `evₘ₊₁ ∘ geoⁿ` lands in a distance cut `𝓛ᵐM` and is homotopic inside it
-to the iterate `ιᵐ⁻¹ ∘ ⋯ ∘ ιⁿ` repeating the first vertex `k` more times
-(`TauCeti.Manifold.cyclicDistanceCutSampleBrokenGeodesicHomotopy`). This is the step of the proof
-that the colimit of the approximations is weakly equivalent to the free loop space which shows
-injectivity on homotopy groups: a sphere in `𝓛ⁿM` whose broken geodesics bound in `𝓛M` already
-bounds in some `𝓛ᵐM`.
+Abouzaid's finite-dimensional approximation of the free loop space of a Riemannian manifold $`M`
+uses the distance cuts $`\mathcal{L}^nM = \{q \in M^{n+1} \mid d(q_i, q_{i-1}) \le \delta_i\}`, the
+maps $`\operatorname{geo}^n : \mathcal{L}^nM \to \mathcal{L}M` to the closed broken geodesics
+through their vertices ({name}`TauCeti.Manifold.cyclicDistanceCutBrokenGeodesic`), the embeddings
+$`\iota^n : \mathcal{L}^nM \to \mathcal{L}^{n+1}M` repeating the first vertex
+({name}`TauCeti.cyclicDistanceCutRepeatFirst`), and the sampling maps
+$`\operatorname{ev}_{m+1} : \mathcal{L}M \to M^{m+1}` at $`m + 1` equally spaced times
+({name}`TauCeti.MoorePath.sample`). This file proves that sampling a broken geodesic finely enough
+gives back its vertices up to homotopy: for $`m = n + k`, the composite
+$`\operatorname{ev}_{m+1} \circ \operatorname{geo}^n` lands in a distance cut $`\mathcal{L}^mM` and
+is homotopic inside it to the iterate $`\iota^{m-1} \circ \cdots \circ \iota^n` repeating the first
+vertex $`k` more times ({forward}`TauCeti.Manifold.cyclicDistanceCutSampleBrokenGeodesicHomotopy`).
+This is the step of the proof that the colimit of the approximations is weakly equivalent to the
+free loop space which shows injectivity on homotopy groups: a sphere in $`\mathcal{L}^nM` whose
+broken geodesics bound in $`\mathcal{L}M` already bounds in some $`\mathcal{L}^mM`.
 
 The homotopy slides the sampled vertices along the broken geodesic. The closed broken geodesic
-through `q` is `1`-Lipschitz in its time (`TauCeti.Manifold.lipschitzWith_brokenGeodesicLoop`),
-and it passes through the vertex `qᵢ` at the time `d(q₀, q₁) + ⋯ + d(qᵢ₋₁, qᵢ)`
-(`TauCeti.Manifold.brokenGeodesicLoop_apply_partialSum`). Evaluated at these vertex times, with the
-first one repeated, it gives the iterate of `ι`; evaluated at the equally spaced times it gives the
-samples. Along the linear interpolation between the two families of times, the consecutive times
-stay ordered and their gaps stay below the cut-offs: the gaps between vertex times are the edges
-of `q`, and the gaps between equally spaced times are the length divided by `m + 1`
-(`TauCeti.combo_mem_cyclicDistanceCutTimes`). Since the broken geodesic is
-`1`-Lipschitz, the interpolated samples lie in the distance cut all along.
+through $`q` is $`1`-Lipschitz in its time
+({name}`TauCeti.Manifold.lipschitzWith_brokenGeodesicLoop`), and it passes through the vertex $`q_i`
+at the time $`d(q_0, q_1) + \cdots + d(q_{i-1}, q_i)`
+({name}`TauCeti.Manifold.brokenGeodesicLoop_apply_partialSum`). Evaluated at these vertex times,
+with the first one repeated, it gives the iterate of $`\iota`; evaluated at the equally spaced times
+it gives the samples. Along the linear interpolation between the two families of times, the
+consecutive times stay ordered and their gaps stay below the cut-offs: the gaps between vertex times
+are the edges of $`q`, and the gaps between equally spaced times are the length divided by $`m + 1`
+({name}`TauCeti.combo_mem_cyclicDistanceCutTimes`). Since the broken geodesic is $`1`-Lipschitz, the
+interpolated samples lie in the distance cut all along.
 
 ## Main definitions
 
-* `TauCeti.Manifold.slideTimes`: the times at which the slide samples the broken geodesic.
-* `TauCeti.Manifold.cyclicDistanceCutSampleBrokenGeodesic`: the composite `evₘ₊₁ ∘ geoⁿ` of
-  distance cuts.
-* `TauCeti.Manifold.cyclicDistanceCutSampleBrokenGeodesicHomotopy`: the homotopy from the iterate
-  of `ι` to `evₘ₊₁ ∘ geoⁿ`.
+* {forward}`TauCeti.Manifold.slideTimes`: the times at which the slide samples the broken geodesic.
+* {forward}`TauCeti.Manifold.cyclicDistanceCutSampleBrokenGeodesic`: the composite
+  $`\operatorname{ev}_{m+1} \circ \operatorname{geo}^n` of distance cuts.
+* {forward}`TauCeti.Manifold.cyclicDistanceCutSampleBrokenGeodesicHomotopy`: the homotopy from the
+  iterate of $`\iota` to $`\operatorname{ev}_{m+1} \circ \operatorname{geo}^n`.
 
 ## Main results
 
-* `TauCeti.Manifold.sample_cyclicDistanceCutBrokenGeodesic_mem_cyclicDistanceCut`: the equally
-  spaced samples of a broken geodesic through a tuple of a distance cut lie in a distance cut.
-* `TauCeti.Manifold.coe_cyclicDistanceCutSampleBrokenGeodesicHomotopy_apply_zero`: the slide keeps
-  the first vertex.
-* `TauCeti.Manifold.homotopic_cyclicDistanceCutRepeatFirstIterate_sampleBrokenGeodesic`:
-  `ιᵐ⁻¹ ∘ ⋯ ∘ ιⁿ ≃ evₘ₊₁ ∘ geoⁿ` as maps `𝓛ⁿM → 𝓛ᵐM`.
+* {forward}`TauCeti.Manifold.sample_cyclicDistanceCutBrokenGeodesic_mem_cyclicDistanceCut`: the
+  equally spaced samples of a broken geodesic through a tuple of a distance cut lie in a distance
+  cut.
+* {forward}`TauCeti.Manifold.coe_cyclicDistanceCutSampleBrokenGeodesicHomotopy_apply_zero`: the
+  slide keeps the first vertex.
+* {forward}`TauCeti.Manifold.homotopic_cyclicDistanceCutRepeatFirstIterate_sampleBrokenGeodesic`:
+  $`\iota^{m-1} \circ \cdots \circ \iota^n \simeq \operatorname{ev}_{m+1} \circ \operatorname{geo}^n`
+  as maps $`\mathcal{L}^nM \to \mathcal{L}^mM`.
 
 ## References
 
-* M. Abouzaid, *Symplectic cohomology and Viterbo's theorem*, in *Free loop spaces in geometry and
+* M. Abouzaid, _Symplectic cohomology and Viterbo's theorem_, in *Free loop spaces in geometry and
   topology*, IRMA Lect. Math. Theor. Phys. 24, Eur. Math. Soc., 2015, §11.2, Proposition 11.2.4.
-* J. Milnor, *Morse theory*, Annals of Mathematics Studies 51, Princeton University Press, 1963,
+* J. Milnor, _Morse theory_, Annals of Mathematics Studies 51, Princeton University Press, 1963,
   §16.
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Floer homology with DG coefficients.
   Applications to cotangent bundles*, arXiv:2404.07953, §4.3.
@@ -88,9 +96,10 @@ section Cut
 
 include hr
 
-/-- The `m + 1` equally spaced samples of the closed broken geodesic through a tuple of the distance
-cut with cut-offs `δ` lie in the distance cut with cut-offs `δ'` when `∑ i, δ i ≤ (m + 1) * δ' j`
-for every `j`: the broken geodesic is `1`-Lipschitz and its length is at most `∑ i, δ i`. -/
+/-- The $`m + 1` equally spaced samples of the closed broken geodesic through a tuple of the
+distance cut with cut-offs {lean}`δ` lie in the distance cut with cut-offs {lean}`δ'` when
+$`\sum_i \delta(i) \le (m + 1) \cdot \delta'(j)` for every $`j`: the broken geodesic is
+$`1`-Lipschitz and its length is at most {lean}`∑ i, δ i`. -/
 theorem sample_cyclicDistanceCutBrokenGeodesic_mem_cyclicDistanceCut {n : ℕ}
     {δ : Fin (n + 1) → ℝ} (hδ : ∀ i, δ i < r) {m : ℕ} {δ' : Fin (m + 1) → ℝ}
     (hm : ∀ j, ∑ i, δ i ≤ ((m + 1 : ℕ) : ℝ) * δ' j) (q : cyclicDistanceCut (X := M) δ) :
@@ -102,10 +111,12 @@ theorem sample_cyclicDistanceCutBrokenGeodesic_mem_cyclicDistanceCut {n : ℕ}
   exact MooreFreeLoopSpace.apply_mem_cyclicDistanceCut (lipschitzWith_brokenGeodesicLoop hr _ _ _)
     (mul_div_mem_cyclicDistanceCutTimes fun j ↦ hL.trans (hm j))
 
-/-- **Sampling broken geodesics, `evₘ₊₁ ∘ geoⁿ : 𝓛ⁿM → 𝓛ᵐM`.** For cut-offs `δ i < r`, the `m + 1`
-equally spaced samples (`TauCeti.MoorePath.sample`) of the closed broken geodesic through each tuple
-of the distance cut with cut-offs `δ`, as a continuous map to the distance cut with cut-offs `δ'`,
-when `∑ i, δ i ≤ (m + 1) * δ' j` for every `j`. -/
+/-- *Sampling broken geodesics,
+$`\operatorname{ev}_{m+1} \circ \operatorname{geo}^n : \mathcal{L}^nM \to \mathcal{L}^mM`.* For
+cut-offs $`\delta i < r`, the $`m + 1` equally spaced samples ({name}`TauCeti.MoorePath.sample`) of
+the closed broken geodesic through each tuple of the distance cut with cut-offs {lean}`δ`, as a
+continuous map to the distance cut with cut-offs {lean}`δ'`, when
+$`\sum_i \delta(i) \le (m + 1) \cdot \delta'(j)` for every $`j`. -/
 def cyclicDistanceCutSampleBrokenGeodesic {n : ℕ} {δ : Fin (n + 1) → ℝ} (hδ : ∀ i, δ i < r)
     (m : ℕ) {δ' : Fin (m + 1) → ℝ} (hm : ∀ j, ∑ i, δ i ≤ ((m + 1 : ℕ) : ℝ) * δ' j) :
     C(cyclicDistanceCut (X := M) δ, cyclicDistanceCut (X := M) δ') where
@@ -122,16 +133,18 @@ theorem coe_cyclicDistanceCutSampleBrokenGeodesic_apply {n : ℕ} {δ : Fin (n +
       (cyclicDistanceCutBrokenGeodesic hr hδ q).toMoorePath.sample (m + 1) :=
   (rfl)
 
-/-- The first sample of the broken geodesic through `q` is its base point, the first vertex `q₀`. -/
+/-- The first sample of the broken geodesic through {lean}`q` is its base point, the first vertex
+$`q_0`. -/
 theorem coe_cyclicDistanceCutSampleBrokenGeodesic_apply_zero {n : ℕ} {δ : Fin (n + 1) → ℝ}
     (hδ : ∀ i, δ i < r) (m : ℕ) {δ' : Fin (m + 1) → ℝ}
     (hm : ∀ j, ∑ i, δ i ≤ ((m + 1 : ℕ) : ℝ) * δ' j) (q : cyclicDistanceCut (X := M) δ) :
     (cyclicDistanceCutSampleBrokenGeodesic hr hδ m hm q : Fin (m + 1) → M) 0 = q.val 0 := by
   simp
 
-/-- The times of the slide at `s`: the convex combination `(1 - s) aⱼ + s bⱼ` of the time `aⱼ` at
-which the closed broken geodesic through `q` passes through the `j`-th vertex of
-`(q₀, …, q₀, q₁, …, qₙ)` and the equally spaced time `bⱼ = L j / (n + k + 1)` for its length `L`. -/
+/-- The times of the slide at {lean}`s`: the convex combination $`(1 - s) a_j + s b_j` of the time
+$`a_j` at which the closed broken geodesic through {lean}`q` passes through the {lean}`j`-th vertex
+of $`(q_0, \ldots, q_0, q_1, \ldots, q_n)` and the equally spaced time $`b_j = L j / (n + k + 1)`
+for its length $`L`. -/
 def slideTimes {n k : ℕ} {δ : Fin (n + 1) → ℝ} (hδ : ∀ i, δ i < r) (s : unitInterval)
     (q : cyclicDistanceCut (X := M) δ) (j : Fin (n + k + 1)) : ℝ≥0 :=
   unitInterval.toNNReal (unitInterval.symm s) *
@@ -183,8 +196,8 @@ private theorem continuous_slideTimes {n k : ℕ} {δ : Fin (n + 1) → ℝ} (h�
     ((map_continuous (cyclicDistanceCutBrokenGeodesic hr hδ)).comp continuous_snd)).mul
     continuous_const
 
-/-- The samples of the broken geodesic through `q` at the times of the slide lie in the distance
-cut. -/
+/-- The samples of the broken geodesic through {lean}`q` at the times of the slide lie in the
+distance cut. -/
 private theorem slide_mem_cyclicDistanceCut {n k : ℕ} {δ : Fin (n + 1) → ℝ}
     {δ' : Fin (n + k + 1) → ℝ} (hδ : ∀ i, δ i < r)
     (hδδ' : ∀ j : Fin (n + k + 1), δ ⟨j - k, by omega⟩ ≤ δ' j)
@@ -205,15 +218,16 @@ private theorem slide_mem_cyclicDistanceCut {n k : ℕ} {δ : Fin (n + 1) → �
   exact MooreFreeLoopSpace.apply_mem_cyclicDistanceCut hLip (combo_mem_cyclicDistanceCutTimes
     hvertex (mul_div_mem_cyclicDistanceCutTimes fun j ↦ hL.trans (hm j)) s)
 
-/-- **Sliding the sampled vertices along the broken geodesics.** For cut-offs `δ i < r` with
-`δ (j - k) ≤ δ' j` and `∑ i, δ i ≤ (n + k + 1) * δ' j` for every `j`, the homotopy of maps from the
-distance cut with cut-offs `δ` to the one with cut-offs `δ'` from the iterate
-`ιⁿ⁺ᵏ⁻¹ ∘ ⋯ ∘ ιⁿ` repeating the first vertex `k` more times
-(`TauCeti.cyclicDistanceCutRepeatFirstIterate`) to the samples `evₙ₊ₖ₊₁ ∘ geoⁿ` of the broken
-geodesics (`TauCeti.Manifold.cyclicDistanceCutSampleBrokenGeodesic`). At time `s` it evaluates the
-broken geodesic through `q` at the times `(1 - s) aⱼ + s bⱼ`, where `aⱼ` is the time at which it
-passes through the `j`-th vertex of `(q₀, …, q₀, q₁, …, qₙ)` and `bⱼ = L j / (n + k + 1)` for its
-length `L`. -/
+/-- *Sliding the sampled vertices along the broken geodesics.* For cut-offs $`\delta i < r` with
+$`\delta (j - k) \le \delta' j` and $`\sum_i \delta(i) \le (n + k + 1) \cdot \delta'(j)` for every
+$`j`, the homotopy of maps from the distance cut with cut-offs {lean}`δ` to the one with cut-offs
+{lean}`δ'` from the iterate $`\iota^{n+k-1} \circ \cdots \circ \iota^n` repeating the first vertex
+{lean}`k` more times ({name}`TauCeti.cyclicDistanceCutRepeatFirstIterate`) to the samples
+$`\operatorname{ev}_{n+k+1} \circ \operatorname{geo}^n` of the broken geodesics
+({name}`TauCeti.Manifold.cyclicDistanceCutSampleBrokenGeodesic`). At time $`s` it evaluates the
+broken geodesic through $`q` at the times $`(1 - s) a_j + s b_j`, where $`a_j` is the time at which
+it passes through the $`j`-th vertex of $`(q_0, \ldots, q_0, q_1, \ldots, q_n)` and
+$`b_j = L j / (n + k + 1)` for its length $`L`. -/
 def cyclicDistanceCutSampleBrokenGeodesicHomotopy {n k : ℕ} {δ : Fin (n + 1) → ℝ}
     {δ' : Fin (n + k + 1) → ℝ} (hδ : ∀ i, δ i < r)
     (hδδ' : ∀ j : Fin (n + k + 1), δ ⟨j - k, by omega⟩ ≤ δ' j)
@@ -235,8 +249,8 @@ def cyclicDistanceCutSampleBrokenGeodesicHomotopy {n k : ℕ} {δ : Fin (n + 1) 
     simp only [slideTimes_one, coe_cyclicDistanceCutSampleBrokenGeodesic_apply,
       MoorePath.sample_apply, MooreFreeLoopSpace.length_toMoorePath]
 
-/-- At `p = (s, q)`, the `j`-th vertex of the slide is the broken geodesic through `q` evaluated at
-the `j`-th time of the slide at `s`. -/
+/-- At $`p = (s, q)`, the {lean}`j`-th vertex of the slide is the broken geodesic through $`q`
+evaluated at the {lean}`j`-th time of the slide at $`s`. -/
 theorem coe_cyclicDistanceCutSampleBrokenGeodesicHomotopy_apply {n k : ℕ}
     {δ : Fin (n + 1) → ℝ} {δ' : Fin (n + k + 1) → ℝ} (hδ : ∀ i, δ i < r)
     (hδδ' : ∀ j : Fin (n + k + 1), δ ⟨j - k, by omega⟩ ≤ δ' j)
@@ -246,9 +260,9 @@ theorem coe_cyclicDistanceCutSampleBrokenGeodesicHomotopy_apply {n k : ℕ}
       (cyclicDistanceCutBrokenGeodesic hr hδ p.2).toMoorePath (slideTimes hr hδ p.1 p.2 j) :=
   (rfl)
 
-/-- **The slide keeps the first vertex.** For the vertex `0` both families of times are `0`, so at
-every time of the slide the first vertex is the base point `q₀` of the broken geodesic through `q`.
-So the slide restricts to the tuples with a prescribed first vertex. -/
+/-- *The slide keeps the first vertex.* For the vertex $`0` both families of times are $`0`, so at
+every time of the slide the first vertex is the base point $`q_0` of the broken geodesic through
+$`q`. So the slide restricts to the tuples with a prescribed first vertex. -/
 @[simp]
 theorem coe_cyclicDistanceCutSampleBrokenGeodesicHomotopy_apply_zero {n k : ℕ}
     {δ : Fin (n + 1) → ℝ} {δ' : Fin (n + k + 1) → ℝ} (hδ : ∀ i, δ i < r)
@@ -262,10 +276,12 @@ theorem coe_cyclicDistanceCutSampleBrokenGeodesicHomotopy_apply_zero {n k : ℕ}
   rw [coe_cyclicDistanceCutSampleBrokenGeodesicHomotopy_apply, h0]
   simp [← MoorePath.source_def]
 
-/-- **`ιⁿ⁺ᵏ⁻¹ ∘ ⋯ ∘ ιⁿ ≃ evₙ₊ₖ₊₁ ∘ geoⁿ`.** For cut-offs `δ i < r` with `δ (j - k) ≤ δ' j` and
-`∑ i, δ i ≤ (n + k + 1) * δ' j` for every `j`, repeating the first vertex `k` more times and
-sampling the broken geodesics at `n + k + 1` equally spaced times are homotopic maps from the
-distance cut with cut-offs `δ` to the one with cut-offs `δ'`. -/
+/-- *$`\iota^{n+k-1} \circ \cdots \circ \iota^n
+\simeq \operatorname{ev}_{n+k+1} \circ \operatorname{geo}^n`.*
+For cut-offs $`\delta i < r` with $`\delta (j - k) \le \delta' j` and
+$`\sum_i \delta(i) \le (n + k + 1) \cdot \delta'(j)` for every $`j`, repeating the first vertex
+{lean}`k` more times and sampling the broken geodesics at $`n + k + 1` equally spaced times are
+homotopic maps from the distance cut with cut-offs {lean}`δ` to the one with cut-offs {lean}`δ'`. -/
 theorem homotopic_cyclicDistanceCutRepeatFirstIterate_sampleBrokenGeodesic {n k : ℕ}
     {δ : Fin (n + 1) → ℝ} {δ' : Fin (n + k + 1) → ℝ} (hδ : ∀ i, δ i < r)
     (hδδ' : ∀ j : Fin (n + k + 1), δ ⟨j - k, by omega⟩ ≤ δ' j)

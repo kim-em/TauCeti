@@ -14,10 +14,12 @@ import Mathlib.Analysis.Calculus.Deriv.Pow
 import all TauCeti.Geometry.Manifold.Riemannian.Hyperbolic.UpperHalfSpace.Basic
 import all TauCeti.Geometry.Manifold.VectorBundle.Tangent.Basic
 
+set_option doc.verso true
+
 /-!
 # The Levi-Civita connection in the upper half-space
 
-Compute the Levi-Civita connection of the metric `(‖dx‖² + dt²) / t²` on constant coordinate
+Compute the Levi-Civita connection of the metric $`(\|dx\|^2 + dt^2) / t^2` on constant coordinate
 fields and identify its Christoffel map. These formulas give the connection coefficients used
 to compute the curvature of the upper-half-space model. They hold over any finite-dimensional
 real inner product space of horizontal coordinates, including dimension zero.
@@ -26,12 +28,12 @@ The Euclidean inner product in the formulas is the model-space inner product; th
 metric is divided by the square of the height. The order of the Christoffel-map arguments
 follows the local-frame API: field value first, differentiation direction second.
 
-The calculation uses Mathlib's `CovariantDerivative.leviCivitaConnection` through the Koszul
+The calculation uses Mathlib's {name}`CovariantDerivative.leviCivitaConnection` through the Koszul
 formula, and the existing inherited tangent-bundle trivializations of open submanifolds.
 
 ## References
 
-* J. M. Lee, *Introduction to Riemannian Manifolds*, second edition, Chapter 3
+* J. M. Lee, _Introduction to Riemannian Manifolds_, second edition, Chapter 3
   (upper half-space metric) and Theorem 5.10 (Koszul formula).
 -/
 
@@ -49,7 +51,7 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 local notation "P" => WithLp 2 (E × ℝ)
 local notation "J" => 𝓘(ℝ, P)
 
-/-- The vector field with constant value `v` in the inherited upper-half-space coordinates. -/
+/-- The vector field with constant value {lean}`v` in the inherited upper-half-space coordinates. -/
 def constantField (v : P) (x : UpperHalfSpace E) : TangentSpace J x :=
   (tangentSpaceCastModel J x).symm v
 
@@ -115,9 +117,9 @@ private theorem mvfderiv_inner_constantField (u v w : P) (x : UpperHalfSpace E) 
   field_simp [(height_pos x).ne']
 
 variable [FiniteDimensional ℝ E] in
-/-- In the upper-half-space coordinates, the Levi-Civita derivative of the constant field
-`v` in direction `u` is `(⟪u,v⟫ eₜ - uₜ v - vₜ u) / t`, where `eₜ` is the vertical unit vector.
-The tangent-space identifications read the result in the Euclidean model. -/
+/-- In the upper-half-space coordinates, the Levi-Civita derivative of the constant field {lean}`v`
+in direction {lean}`u` is $`(\langle u, v\rangle e_t - u_t v - v_t u) / t`, where $`e_t` is the
+vertical unit vector. The tangent-space identifications read the result in the Euclidean model. -/
 @[simp] theorem leviCivitaConnection_const_apply (x : UpperHalfSpace E) (u v : P) :
     tangentSpaceCastModel J x
       (leviCivitaConnection J (UpperHalfSpace E) (constantField v) x
@@ -188,8 +190,8 @@ private theorem frameCovariantDerivative_constantField {ι : Type*} [Fintype ι]
 
 variable [FiniteDimensional ℝ E] in
 /-- The Christoffel map of the upper-half-space metric in its inherited coordinates,
-independently of the finite basis used to construct the map. The first input `v` is the field
-value and the second input `u` is the direction of differentiation. -/
+independently of the finite basis used to construct the map. The first input {lean}`v` is the field
+value and the second input {lean}`u` is the direction of differentiation. -/
 @[simp] theorem christoffelMap_leviCivitaConnection_apply {ι : Type*} [Fintype ι]
     (b : Module.Basis ι ℝ P)
     (x : UpperHalfSpace E) (u v : P) :

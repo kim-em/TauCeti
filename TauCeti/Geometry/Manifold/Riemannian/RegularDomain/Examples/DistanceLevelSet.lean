@@ -9,28 +9,34 @@ public import TauCeti.Geometry.Manifold.Riemannian.RegularDomain.ConcaveLevelSet
 import TauCeti.Geometry.Manifold.MFDeriv.Inner
 import TauCeti.Geometry.Manifold.Riemannian.Hessian.NormSq
 import TauCeti.Geometry.Manifold.Riemannian.Laplacian
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The distance to a point: level sets concave from the superlevel sets
 
-Let `E` be a real inner product space with its flat metric and `z₀ ∈ E`. Away from `z₀`, the
-distance `r(z) = ‖z - z₀‖` is smooth, with differential `dr = ⟪z - z₀, ·⟫ / r`
-(`TauCeti.mvfderiv_norm_sub_model_space_apply`, in `TauCeti.Geometry.Manifold.MFDeriv.Inner`) and
-Hessian `Hess r = (g - dr ⊗ dr) / r` (`TauCeti.Manifold.hessian_norm_sub_model_space`, in
-`TauCeti.Geometry.Manifold.Riemannian.Hessian.NormSq`). On `ker dr` the Hessian is `g / r`,
-which is positive definite, so the level set of `r` through every `y ≠ z₀` is strictly concave
-from the superlevel sets (`TauCeti.isStrictlyConcaveLevelSetAt_norm_sub`). The same holds for the
-squared distance `r²`, exactly away from `z₀`
-(`TauCeti.isStrictlyConcaveLevelSetAt_norm_sub_sq_iff`); for `z₀ = 0` its level sets are strictly
-concave from the superlevel sets on `E ∖ {0}` but not on `E`
-(`TauCeti.isStrictlyConcaveLevelSetOn_norm_sq`, `TauCeti.not_isStrictlyConcaveLevelSetOn_norm_sq`).
+Let $`E` be a real inner product space with its flat metric and $`z_0 \in E`. Away from $`z_0`, the
+distance $`r(z) = \|z - z_0\|` is smooth, with differential
+$`dr = \langle z - z_0, \cdot \rangle / r` ({name}`TauCeti.mvfderiv_norm_sub_model_space_apply`, in
+{module}`TauCeti.Geometry.Manifold.MFDeriv.Inner`) and Hessian
+$`\operatorname{Hess} r = (g - dr \otimes dr) / r`
+({name}`TauCeti.Manifold.hessian_norm_sub_model_space`, in
+{module}`TauCeti.Geometry.Manifold.Riemannian.Hessian.NormSq`). On $`\ker dr` the Hessian is
+$`g / r`, which is positive definite, so the level set of $`r` through every $`y \ne z_0` is
+strictly concave from the superlevel sets ({forward}`TauCeti.isStrictlyConcaveLevelSetAt_norm_sub`).
+The same holds for the squared distance $`r^2`, exactly away from $`z_0`
+({forward}`TauCeti.isStrictlyConcaveLevelSetAt_norm_sub_sq_iff`); for $`z_0 = 0` its level sets are
+strictly concave from the superlevel sets on $`E \setminus \{0\}` but not on $`E`
+({forward}`TauCeti.isStrictlyConcaveLevelSetOn_norm_sq`,
+{forward}`TauCeti.not_isStrictlyConcaveLevelSetOn_norm_sq`).
 
-Stefanov–Uhlmann–Vasy's example is `x(z) = ‖z - z₀‖ - s` on `E ∖ {z₀}`, for the constant
-`s = sup_M ‖· - z₀‖` of a compact `M`: it has the same differential and Hessian as `r`
-(`TauCeti.mvfderiv_sub_const`, `TauCeti.Manifold.hessian_sub_const`), and its level sets are
-strictly concave from the superlevel sets on `E ∖ {z₀}`
-(`TauCeti.isStrictlyConcaveLevelSetOn_norm_sub_sub`). Only the constant `s` depends on `M`, so the
-statements here are for an arbitrary `s : ℝ`.
+Stefanov–Uhlmann–Vasy's example is $`x(z) = \|z - z_0\| - s` on $`E \setminus \{z_0\}`, for the
+constant $`s = \sup_M \|\cdot - z_0\|` of a compact $`M`: it has the same differential and Hessian
+as $`r` ({name}`TauCeti.mvfderiv_sub_const`, {name}`TauCeti.Manifold.hessian_sub_const`), and its
+level sets are strictly concave from the superlevel sets on $`E \setminus \{z_0\}`
+({forward}`TauCeti.isStrictlyConcaveLevelSetOn_norm_sub_sub`). Only the constant $`s` depends on
+$`M`, so the statements here are for an arbitrary $`s : \mathbb{R}`.
 
 ## References
 
@@ -53,9 +59,10 @@ section LevelSet
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
 
-/-- **Check: the squared distance to `c`.** In the flat metric, the level set of `‖· - c‖²`
-through `y` is strictly concave from the superlevel sets iff `y ≠ c`: its differential
-`2 ⟪y - c, ·⟫` vanishes only at `c`, and its Hessian is `2 g`. -/
+/-- *Check: the squared distance to {lean}`c`.* In the flat metric, the level set of
+$`\|\cdot - c\|^2` through {lean}`y` is strictly concave from the superlevel sets iff $`y \ne c`:
+its differential $`2 \langle y - c, \cdot \rangle` vanishes only at {lean}`c`, and its Hessian is
+$`2 g`. -/
 theorem isStrictlyConcaveLevelSetAt_norm_sub_sq_iff {c y : E} :
     IsStrictlyConcaveLevelSetAt 𝓘(ℝ, E) (fun z : E ↦ ‖z - c‖ ^ (2 : ℕ)) y ↔ y ≠ c := by
   refine ⟨fun h hy ↦ h.mvfderiv_ne_zero (mvfderiv_norm_sub_sq_model_space_eq_zero_iff.2 hy),
@@ -65,29 +72,29 @@ theorem isStrictlyConcaveLevelSetAt_norm_sub_sq_iff {c y : E} :
   exact mul_pos two_pos (real_inner_self_pos.2
     ((map_ne_zero_iff _ (NormedSpace.fromTangentSpace y).injective).2 hv0))
 
-/-- **Check: the squared norm.** In the flat metric, the level set of `‖·‖²` through `y` is
-strictly concave from the superlevel sets iff `y ≠ 0`: the case `c = 0` of
-`TauCeti.isStrictlyConcaveLevelSetAt_norm_sub_sq_iff`. -/
+/-- *Check: the squared norm.* In the flat metric, the level set of $`\|\cdot\|^2` through {lean}`y`
+is strictly concave from the superlevel sets iff $`y \ne 0`: the case $`c = 0` of
+{name}`TauCeti.isStrictlyConcaveLevelSetAt_norm_sub_sq_iff`. -/
 theorem isStrictlyConcaveLevelSetAt_norm_sq_iff {y : E} :
     IsStrictlyConcaveLevelSetAt 𝓘(ℝ, E) (fun z : E ↦ ‖z‖ ^ 2) y ↔ y ≠ 0 := by
   simpa using isStrictlyConcaveLevelSetAt_norm_sub_sq_iff (c := (0 : E)) (y := y)
 
-/-- **Check: the squared norm away from `0`.** The level sets of `‖·‖²` are strictly concave from
-the superlevel sets on the complement of `0`. -/
+/-- *Check: the squared norm away from $`0`.* The level sets of $`\|\cdot\|^2` are strictly concave
+from the superlevel sets on the complement of $`0`. -/
 theorem isStrictlyConcaveLevelSetOn_norm_sq :
     IsStrictlyConcaveLevelSetOn 𝓘(ℝ, E) (fun z : E ↦ ‖z‖ ^ 2) {0}ᶜ :=
   isStrictlyConcaveLevelSetOn_iff.2 fun _ hy ↦ isStrictlyConcaveLevelSetAt_norm_sq_iff.2 hy
 
-/-- **Check: the squared norm on the whole space.** The level sets of `‖·‖²` are not strictly
-concave from the superlevel sets on all of `E`, since `d‖·‖²` vanishes at `0`. -/
+/-- *Check: the squared norm on the whole space.* The level sets of $`\|\cdot\|^2` are not strictly
+concave from the superlevel sets on all of {lean}`E`, since $`d\|\cdot\|^2` vanishes at $`0`. -/
 theorem not_isStrictlyConcaveLevelSetOn_norm_sq :
     ¬IsStrictlyConcaveLevelSetOn 𝓘(ℝ, E) (fun z : E ↦ ‖z‖ ^ 2) univ :=
   fun h ↦ isStrictlyConcaveLevelSetAt_norm_sq_iff.1 (isStrictlyConcaveLevelSetOn_iff.1 h 0
     (mem_univ _)) rfl
 
-/-- **Check: the distance to `c`.** In the flat metric, the level set of `‖· - c‖` through every
-`y ≠ c` is strictly concave from the superlevel sets: `Hess ‖· - c‖ = g / ‖y - c‖` on the kernel
-of its differential. -/
+/-- *Check: the distance to {lean}`c`.* In the flat metric, the level set of $`\|\cdot - c\|`
+through every $`y \ne c` is strictly concave from the superlevel sets:
+$`\operatorname{Hess} \|\cdot - c\| = g / \|y - c\|` on the kernel of its differential. -/
 theorem isStrictlyConcaveLevelSetAt_norm_sub {c y : E} (hy : y ≠ c) :
     IsStrictlyConcaveLevelSetAt 𝓘(ℝ, E) (fun z : E ↦ ‖z - c‖) y := by
   have hr : 0 < ‖y - c‖ := norm_pos_iff.2 (sub_ne_zero.2 hy)
@@ -97,14 +104,16 @@ theorem isStrictlyConcaveLevelSetAt_norm_sub {c y : E} (hy : y ≠ c) :
   exact div_pos (real_inner_self_pos.2
     ((map_ne_zero_iff _ (NormedSpace.fromTangentSpace y).injective).2 hv0)) hr
 
-/-- **Check: Stefanov–Uhlmann–Vasy's function.** For every `s : ℝ`, the level set of
-`x = ‖· - z₀‖ - s` through every `y ≠ z₀` is strictly concave from the superlevel sets. -/
+/-- *Check: Stefanov–Uhlmann–Vasy's function.* For every $`s : \mathbb{R}`, the level set of
+$`x = \|\cdot - z_0\| - s` through every $`y \ne z_0` is strictly concave from the superlevel sets.
+-/
 theorem isStrictlyConcaveLevelSetAt_norm_sub_sub {z₀ y : E} (hy : y ≠ z₀) (s : ℝ) :
     IsStrictlyConcaveLevelSetAt 𝓘(ℝ, E) (fun z : E ↦ ‖z - z₀‖ - s) y :=
   (isStrictlyConcaveLevelSetAt_sub_const_iff _ s y).2 (isStrictlyConcaveLevelSetAt_norm_sub hy)
 
-/-- **Check: Stefanov–Uhlmann–Vasy's function on `E ∖ {z₀}`.** For every `s : ℝ`, the level sets
-of `x = ‖· - z₀‖ - s` are strictly concave from the superlevel sets on the complement of `z₀`. -/
+/-- *Check: Stefanov–Uhlmann–Vasy's function on $`E \setminus \{z_0\}`.* For every
+$`s : \mathbb{R}`, the level sets of $`x = \|\cdot - z_0\| - s` are strictly concave from the
+superlevel sets on the complement of {lean}`z₀`. -/
 theorem isStrictlyConcaveLevelSetOn_norm_sub_sub (z₀ : E) (s : ℝ) :
     IsStrictlyConcaveLevelSetOn 𝓘(ℝ, E) (fun z : E ↦ ‖z - z₀‖ - s) {z₀}ᶜ :=
   isStrictlyConcaveLevelSetOn_iff.2 fun _ hy ↦ isStrictlyConcaveLevelSetAt_norm_sub_sub hy s

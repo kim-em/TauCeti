@@ -8,28 +8,33 @@ module
 public import TauCeti.Geometry.Manifold.Riemannian.Gradient.Lipschitz.Basic
 public import Mathlib.Analysis.Calculus.TangentCone.Real
 public import TauCeti.Topology.MetricSpace.RayCutTime
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The gradient of distance to a set at a minimizing endpoint
 
-On a Riemannian manifold, let `γ` be a `1`-Lipschitz curve on `[0, b]`, with
-`b > 0`, `γ 0 ∈ S`, and `Metric.infDist (γ b) S = b`. If `γ` is differentiable within this
-interval at `b` with unit terminal velocity, and distance to `S` is differentiable at `γ b`,
-then its gradient equals that terminal velocity whenever the endpoint lies in the manifold interior.
+On a Riemannian manifold, let $`\gamma` be a $`1`-Lipschitz curve on $`[0, b]`, with $`b > 0`,
+$`\gamma 0 \in S`, and $`\operatorname{infDist}(\gamma(b), S) = b` (see {name}`Metric.infDist`). If
+$`\gamma` is differentiable within this interval at $`b` with unit terminal velocity, and distance
+to $`S` is differentiable at $`\gamma b`, then its gradient equals that terminal velocity whenever
+the endpoint lies in the manifold interior.
 
 Thus the terminal velocity of a curve satisfying these hypotheses is determined by its
-endpoint. In particular, the gradient has norm `1` at such an endpoint.
+endpoint. In particular, the gradient has norm $`1` at such an endpoint.
 
-* `mgradient_infDist_eq_curveVelocityWithin_of_minimizing_of_isInteriorPoint` uses the velocity
-  within `[0, b]`.
-* `mgradient_infDist_eq_curveVelocity_of_minimizing_of_isInteriorPoint` uses the ordinary
-  velocity when `γ` is differentiable at `b`.
+* {forward (full := TauCeti.Manifold.mgradient_infDist_eq_curveVelocityWithin_of_minimizing_of_isInteriorPoint)}`mgradient_infDist_eq_curveVelocityWithin_of_minimizing_of_isInteriorPoint`
+  uses the velocity within $`[0, b]`.
+* {forward (full := TauCeti.Manifold.mgradient_infDist_eq_curveVelocity_of_minimizing_of_isInteriorPoint)}`mgradient_infDist_eq_curveVelocity_of_minimizing_of_isInteriorPoint`
+  uses the ordinary velocity when $`\gamma` is differentiable at $`b`.
 
 Both formulas specialize to every endpoint on a boundaryless manifold.
 
 The interior-point formulas are adapted from Riccardo Brasca's
-[ColdingMinicozziTheory](https://github.com/riccardobrasca/ColdingMinicozziTheory), commit
-`6477ec20`, module `ForTauCeti/Geometry/Manifold/Riemannian/Gradient/DistanceToSet.lean`.
+[ColdingMinicozziTheory](https://github.com/riccardobrasca/ColdingMinicozziTheory), commit 6477ec20,
+module
+[ForTauCeti/Geometry/Manifold/Riemannian/Gradient/DistanceToSet.lean](https://github.com/riccardobrasca/ColdingMinicozziTheory/blob/6477ec20/ForTauCeti/Geometry/Manifold/Riemannian/Gradient/DistanceToSet.lean).
 -/
 
 public section
@@ -45,10 +50,11 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)]
   {γ : ℝ → M} {S : Set M} {b : ℝ}
 omit [BoundarylessManifold I M] in
-/-- Let `γ` be `1`-Lipschitz on `[0, b]`, with `b > 0`, `γ 0 ∈ S`, and
-`Metric.infDist (γ b) S = b`. If `γ` is differentiable within `[0, b]` at `b` with unit terminal
-velocity, `γ b` is an interior point, and distance to `S` is differentiable at `γ b`, then its
-gradient equals `curveVelocityWithin I γ (Icc 0 b) b`. -/
+/-- Let {lean}`γ` be $`1`-Lipschitz on $`[0, b]`, with $`b > 0`, {lean}`γ 0 ∈ S`, and
+{lean}`Metric.infDist (γ b) S = b`. If {lean}`γ` is differentiable within $`[0, b]` at {lean}`b`
+with unit terminal velocity, {lean}`γ b` is an interior point, and distance to {lean}`S` is
+differentiable at {lean}`γ b`, then its gradient equals {lean}`curveVelocityWithin I γ (Icc 0 b) b`.
+-/
 theorem mgradient_infDist_eq_curveVelocityWithin_of_minimizing_of_isInteriorPoint (hb : 0 < b)
     (hLip : LipschitzOnWith 1 γ (Icc 0 b)) (h0 : γ 0 ∈ S)
     (hmin : Metric.infDist (γ b) S = b)
@@ -79,10 +85,10 @@ theorem mgradient_infDist_eq_curveVelocityWithin_of_minimizing_of_isInteriorPoin
   exact (inner_eq_one_iff_of_norm_eq_one (le_antisymm hnorm hcauchy) hunit).1 hinner
 
 omit [BoundarylessManifold I M] in
-/-- Let `γ` be `1`-Lipschitz on `[0, b]`, with `b > 0`, `γ 0 ∈ S`, and
-`Metric.infDist (γ b) S = b`. If `γ` is differentiable at `b` with unit velocity, `γ b` is an
-interior point, and distance to `S` is differentiable at `γ b`, then its gradient equals
-`curveVelocity I γ b`. -/
+/-- Let {lean}`γ` be $`1`-Lipschitz on $`[0, b]`, with $`b > 0`, {lean}`γ 0 ∈ S`, and
+{lean}`Metric.infDist (γ b) S = b`. If {lean}`γ` is differentiable at {lean}`b` with unit velocity,
+{lean}`γ b` is an interior point, and distance to {lean}`S` is differentiable at {lean}`γ b`, then
+its gradient equals {lean}`curveVelocity I γ b`. -/
 theorem mgradient_infDist_eq_curveVelocity_of_minimizing_of_isInteriorPoint (hb : 0 < b)
     (hLip : LipschitzOnWith 1 γ (Icc 0 b)) (h0 : γ 0 ∈ S)
     (hmin : Metric.infDist (γ b) S = b)
@@ -98,10 +104,10 @@ theorem mgradient_infDist_eq_curveVelocity_of_minimizing_of_isInteriorPoint (hb 
   exact (mgradient_infDist_eq_curveVelocityWithin_of_minimizing_of_isInteriorPoint hb hLip h0 hmin
     hγ.mdifferentiableWithinAt (by rwa [hVel]) hx hd).trans hVel
 
-/-- Let `γ` be `1`-Lipschitz on `[0, b]`, with `b > 0`, `γ 0 ∈ S`, and
-`Metric.infDist (γ b) S = b`. If `γ` is differentiable within `[0, b]` at `b` with unit terminal
-velocity, and distance to `S` is differentiable at `γ b`, then its gradient equals
-`curveVelocityWithin I γ (Icc 0 b) b`. -/
+/-- Let {lean}`γ` be $`1`-Lipschitz on $`[0, b]`, with $`b > 0`, {lean}`γ 0 ∈ S`, and
+{lean}`Metric.infDist (γ b) S = b`. If {lean}`γ` is differentiable within $`[0, b]` at {lean}`b`
+with unit terminal velocity, and distance to {lean}`S` is differentiable at {lean}`γ b`, then its
+gradient equals {lean}`curveVelocityWithin I γ (Icc 0 b) b`. -/
 theorem mgradient_infDist_eq_curveVelocityWithin_of_minimizing (hb : 0 < b)
     (hLip : LipschitzOnWith 1 γ (Icc 0 b)) (h0 : γ 0 ∈ S)
     (hmin : Metric.infDist (γ b) S = b)
@@ -112,9 +118,10 @@ theorem mgradient_infDist_eq_curveVelocityWithin_of_minimizing (hb : 0 < b)
   mgradient_infDist_eq_curveVelocityWithin_of_minimizing_of_isInteriorPoint hb hLip h0 hmin hγ hunit
     BoundarylessManifold.isInteriorPoint hd
 
-/-- Let `γ` be `1`-Lipschitz on `[0, b]`, with `b > 0`, `γ 0 ∈ S`, and
-`Metric.infDist (γ b) S = b`. If `γ` is differentiable at `b` with unit velocity, and distance
-to `S` is differentiable at `γ b`, then its gradient equals `curveVelocity I γ b`. -/
+/-- Let {lean}`γ` be $`1`-Lipschitz on $`[0, b]`, with $`b > 0`, {lean}`γ 0 ∈ S`, and
+{lean}`Metric.infDist (γ b) S = b`. If {lean}`γ` is differentiable at {lean}`b` with unit velocity,
+and distance to {lean}`S` is differentiable at {lean}`γ b`, then its gradient equals
+{lean}`curveVelocity I γ b`. -/
 theorem mgradient_infDist_eq_curveVelocity_of_minimizing (hb : 0 < b)
     (hLip : LipschitzOnWith 1 γ (Icc 0 b)) (h0 : γ 0 ∈ S)
     (hmin : Metric.infDist (γ b) S = b)

@@ -9,51 +9,64 @@ public import TauCeti.Geometry.Manifold.Riemannian.Geodesic.FreeLoop.Approximati
 public import TauCeti.Geometry.Manifold.Riemannian.Geodesic.VertexSlide
 public import TauCeti.Topology.Homotopy.Homotopic.PathComponent
 public import TauCeti.Topology.PathComponent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Approximating the components of the free loop space by broken geodesics
 
-Let `M` be a Riemannian manifold whose distance is the Riemannian distance, `r > 0` a radius such
-that the tangent ball of radius `r` at every point is a normal domain, and `S` a union of path
-components of the free Moore loop space `𝓛M`: for instance the component `𝓛₀M` of the
-contractible loops, or the free loops in a given free homotopy class. The free loop space is
-approximated by the distance cuts `𝓛ⁿM = {q ∈ Mⁿ⁺¹ | d(qᵢ, qᵢ₋₁) ≤ δᵢ}` through the closed broken
-geodesic maps `geoⁿ : 𝓛ⁿM → 𝓛M` (`TauCeti.Manifold.cyclicDistanceCutBrokenGeodesic`). The part of
-`𝓛ⁿM` approximating `S` is the preimage `(geoⁿ)⁻¹(S)`, mapped to `S` by the restriction of `geoⁿ`
-(`ContinuousMap.restrictPreimage`).
+Let $`M` be a Riemannian manifold whose distance is the Riemannian distance, $`r > 0` a radius such
+that the tangent ball of radius $`r` at every point is a normal domain, and $`S` a union of path
+components of the free Moore loop space $`\mathcal{L}M`: for instance the component
+$`\mathcal{L}_0M` of the contractible loops, or the free loops in a given free homotopy class. The
+free loop space is approximated by the distance cuts
+$`\mathcal{L}^nM = \{q \in M^{n+1} \mid d(q_i, q_{i-1}) \le \delta_i\}` through the closed broken
+geodesic maps $`\operatorname{geo}^n : \mathcal{L}^nM \to \mathcal{L}M`
+({name}`TauCeti.Manifold.cyclicDistanceCutBrokenGeodesic`). The part of $`\mathcal{L}^nM`
+approximating $`S` is the preimage $`(\operatorname{geo}^n)^{-1}(S)`, mapped to $`S` by the
+restriction of $`\operatorname{geo}^n` ({name}`ContinuousMap.restrictPreimage`).
 
-The two properties of the approximation of `𝓛M` hold for these restrictions, so that they
-approximate `S` in the same way.
+The two properties of the approximation of $`\mathcal{L}M` hold for these restrictions, so that they
+approximate $`S` in the same way.
 
-* **Compact families.** For a compact family `K ⊆ S`, every sufficiently fine sampling `evₙ` maps
-  `K` into `(geoⁿ)⁻¹(S)`, and `geoⁿ ∘ evₙ` is homotopic to the inclusion of `K` as maps `K → S`
-  (`TauCeti.Manifold.exists_restrictPreimage_cyclicDistanceCutBrokenGeodesic_comp_homotopic`).
-* **The vertex slide.** Repeating the first vertex `k` more times, `ιⁿ⁺ᵏ⁻¹ ∘ ⋯ ∘ ιⁿ`, and the
-  composite `evₙ₊ₖ₊₁ ∘ geoⁿ` both map `(geoⁿ)⁻¹(S)` into `(geoⁿ⁺ᵏ)⁻¹(S)`
-  (`TauCeti.Manifold.mapsTo_cyclicDistanceCutRepeatFirstIterate_preimage`,
-  `TauCeti.Manifold.mapsTo_cyclicDistanceCutSampleBrokenGeodesic_preimage`), and they are homotopic
-  as such maps
-  (`homotopic_mapsToRestrict_cyclicDistanceCutRepeatFirstIterate_sampleBrokenGeodesic`).
+* *Compact families.* For a compact family $`K \subseteq S`, every sufficiently fine sampling
+  $`ev_n` maps $`K` into $`(\operatorname{geo}^n)^{-1}(S)`, and
+  $`\operatorname{geo}^n \circ \operatorname{ev}_n` is homotopic to the inclusion of $`K` as maps
+  $`K \to S`
+  ({forward}`TauCeti.Manifold.exists_restrictPreimage_cyclicDistanceCutBrokenGeodesic_comp_homotopic`).
+* *The vertex slide.* Repeating the first vertex $`k` more times,
+  $`\iota^{n+k-1} \circ \cdots \circ \iota^n`, and the composite
+  $`\operatorname{ev}_{n+k+1} \circ \operatorname{geo}^n` both map $`(\operatorname{geo}^n)^{-1}(S)`
+  into $`(\operatorname{geo}^{n+k})^{-1}(S)`
+  ({forward}`TauCeti.Manifold.mapsTo_cyclicDistanceCutRepeatFirstIterate_preimage`,
+  {forward}`TauCeti.Manifold.mapsTo_cyclicDistanceCutSampleBrokenGeodesic_preimage`), and they are
+  homotopic as such maps
+  ({forward (full := TauCeti.Manifold.homotopic_mapsToRestrict_cyclicDistanceCutRepeatFirstIterate_sampleBrokenGeodesic)}`homotopic_mapsToRestrict_cyclicDistanceCutRepeatFirstIterate_sampleBrokenGeodesic`).
 
 Both follow from the statements for all free loops
-(`TauCeti.Manifold.exists_cyclicDistanceCutBrokenGeodesic_comp_homotopic`,
-`TauCeti.Manifold.homotopic_cyclicDistanceCutRepeatFirstIterate_sampleBrokenGeodesic`), because a
-homotopy moves each point inside its path component (`ContinuousMap.Homotopic.codRestrict`). For
-the vertex slide the relevant union of path components is `(geoⁿ⁺ᵏ)⁻¹(S)`, which is one since
-`geoⁿ⁺ᵏ` is continuous, and `geoⁿ⁺ᵏ ∘ (ιⁿ⁺ᵏ⁻¹ ∘ ⋯ ∘ ιⁿ) = geoⁿ`
-(`TauCeti.Manifold.cyclicDistanceCutBrokenGeodesic_cyclicDistanceCutRepeatFirstIterate`).
+({name}`TauCeti.Manifold.exists_cyclicDistanceCutBrokenGeodesic_comp_homotopic`,
+{name}`TauCeti.Manifold.homotopic_cyclicDistanceCutRepeatFirstIterate_sampleBrokenGeodesic`),
+because a homotopy moves each point inside its path component
+({name}`ContinuousMap.Homotopic.codRestrict`). For the vertex slide the relevant union of path
+components is $`(\operatorname{geo}^{n+k})^{-1}(S)`, which is one since $`\operatorname{geo}^{n+k}`
+is continuous, and
+$`\operatorname{geo}^{n+k} \circ (\iota^{n+k-1} \circ \cdots \circ \iota^n) = \operatorname{geo}^n`
+({name}`TauCeti.Manifold.cyclicDistanceCutBrokenGeodesic_cyclicDistanceCutRepeatFirstIterate`).
 
 ## Main results
 
-* `TauCeti.Manifold.exists_restrictPreimage_cyclicDistanceCutBrokenGeodesic_comp_homotopic`: on a
-  compact family of free loops in `S`, every sufficiently fine `geoⁿ ∘ evₙ` is homotopic to the
-  inclusion through loops in `S`.
-* `homotopic_mapsToRestrict_cyclicDistanceCutRepeatFirstIterate_sampleBrokenGeodesic`:
-  `ιⁿ⁺ᵏ⁻¹ ∘ ⋯ ∘ ιⁿ ≃ evₙ₊ₖ₊₁ ∘ geoⁿ` as maps `(geoⁿ)⁻¹(S) → (geoⁿ⁺ᵏ)⁻¹(S)`.
+* {forward}`TauCeti.Manifold.exists_restrictPreimage_cyclicDistanceCutBrokenGeodesic_comp_homotopic`:
+  on a compact family of free loops in $`S`, every sufficiently fine
+  $`\operatorname{geo}^n \circ \operatorname{ev}_n` is homotopic to the inclusion through loops in
+  $`S`.
+* {forward (full := TauCeti.Manifold.homotopic_mapsToRestrict_cyclicDistanceCutRepeatFirstIterate_sampleBrokenGeodesic)}`homotopic_mapsToRestrict_cyclicDistanceCutRepeatFirstIterate_sampleBrokenGeodesic`:
+  $`\iota^{n+k-1} \circ \cdots \circ \iota^n \simeq \operatorname{ev}_{n+k+1} \circ \operatorname{geo}^n`
+  as maps $`(\operatorname{geo}^n)^{-1}(S) \to (\operatorname{geo}^{n+k})^{-1}(S)`.
 
 ## References
 
-* M. Abouzaid, *Symplectic cohomology and Viterbo's theorem*, in *Free loop spaces in geometry and
+* M. Abouzaid, _Symplectic cohomology and Viterbo's theorem_, in *Free loop spaces in geometry and
   topology*, IRMA Lect. Math. Theor. Phys. 24, Eur. Math. Soc., 2015, §11.2, Proposition 11.2.4.
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Floer homology with DG coefficients.
   Applications to cotangent bundles*, arXiv:2404.07953, §4.3.
@@ -81,11 +94,13 @@ include hr
 
 /-! ### Compact families -/
 
-/-- **The compact-family approximation of a union of components of the free loop space.** Let `S`
-be a union of path components of the free loop space, `K ⊆ S` a compact family and `ε > 0`. There
-is `N` such that for every `n ≥ N` and all cut-offs `ε ≤ δ i < r`, the sampling `evₙ` at `n + 1`
-times maps `K` into the part `(geoⁿ)⁻¹(S)` of the distance cut whose broken geodesics lie in `S`,
-and `geoⁿ ∘ evₙ` is homotopic to the inclusion of `K` as maps `K → S`. -/
+/-- *The compact-family approximation of a union of components of the free loop space.* Let
+{lean}`S` be a union of path components of the free loop space, $`K \subseteq S` a compact family
+and $`\varepsilon > 0`. There is $`N` such that for every $`n \ge N` and all cut-offs
+$`\varepsilon \le \delta i < r`, the sampling $`ev_n` at $`n + 1` times maps {lean}`K` into the part
+$`(\operatorname{geo}^n)^{-1}(S)` of the distance cut whose broken geodesics lie in {lean}`S`, and
+$`\operatorname{geo}^n \circ \operatorname{ev}_n` is homotopic to the inclusion of {lean}`K` as maps
+$`K \to S`. -/
 theorem exists_restrictPreimage_cyclicDistanceCutBrokenGeodesic_comp_homotopic
     (hS : ∀ γ ∈ S, pathComponent γ ⊆ S) {K : Set (MooreFreeLoopSpace M)} (hK : IsCompact K)
     (hKS : K ⊆ S) {ε : ℝ} (hε : 0 < ε) :
@@ -112,9 +127,9 @@ section Slide
 
 variable {n k : ℕ} {δ : Fin (n + 1) → ℝ} {δ' : Fin (n + k + 1) → ℝ}
 
-/-- Repeating the first vertex `k` more times maps the part of a distance cut whose broken
-geodesics lie in a set `S` of free loops into the corresponding part of the larger distance cut,
-since it does not change the broken geodesics. -/
+/-- Repeating the first vertex {lean}`k` more times maps the part of a distance cut whose broken
+geodesics lie in a set {lean}`S` of free loops into the corresponding part of the larger distance
+cut, since it does not change the broken geodesics. -/
 theorem mapsTo_cyclicDistanceCutRepeatFirstIterate_preimage (hδ : ∀ i, δ i < r)
     (hδ' : ∀ j, δ' j < r) (hδδ' : ∀ j : Fin (n + k + 1), δ ⟨j - k, by omega⟩ ≤ δ' j)
     (S : Set (MooreFreeLoopSpace M)) :
@@ -123,9 +138,9 @@ theorem mapsTo_cyclicDistanceCutRepeatFirstIterate_preimage (hδ : ∀ i, δ i <
       (cyclicDistanceCutBrokenGeodesic hr hδ' ⁻¹' S) := fun _ hq ↦ by
   rwa [mem_preimage, cyclicDistanceCutBrokenGeodesic_cyclicDistanceCutRepeatFirstIterate]
 
-/-- Sampling the broken geodesics at `n + k + 1` equally spaced times maps the part of a distance
-cut whose broken geodesics lie in a union `S` of path components of the free loop space into the
-corresponding part of the larger distance cut. -/
+/-- Sampling the broken geodesics at $`n + k + 1` equally spaced times maps the part of a distance
+cut whose broken geodesics lie in a union {lean}`S` of path components of the free loop space into
+the corresponding part of the larger distance cut. -/
 theorem mapsTo_cyclicDistanceCutSampleBrokenGeodesic_preimage
     (hS : ∀ γ ∈ S, pathComponent γ ⊆ S) (hδ : ∀ i, δ i < r) (hδ' : ∀ j, δ' j < r)
     (hδδ' : ∀ j : Fin (n + k + 1), δ ⟨j - k, by omega⟩ ≤ δ' j)
@@ -138,12 +153,14 @@ theorem mapsTo_cyclicDistanceCutSampleBrokenGeodesic_preimage
     (homotopic_cyclicDistanceCutRepeatFirstIterate_sampleBrokenGeodesic hr hδ hδδ' hm)).apply_mem
       hS (mapsTo_cyclicDistanceCutRepeatFirstIterate_preimage hr hδ hδ' hδδ' S hq)
 
-/-- **`ιⁿ⁺ᵏ⁻¹ ∘ ⋯ ∘ ιⁿ ≃ evₙ₊ₖ₊₁ ∘ geoⁿ` over a union of components of the free loop space.** For
-a union `S` of path components of the free loop space and cut-offs as in
-`TauCeti.Manifold.homotopic_cyclicDistanceCutRepeatFirstIterate_sampleBrokenGeodesic`, below `r`,
-repeating the first vertex `k` more times and sampling the broken geodesics at `n + k + 1` equally
-spaced times are homotopic maps from the part `(geoⁿ)⁻¹(S)` of the distance cut with cut-offs `δ`
-to the part `(geoⁿ⁺ᵏ)⁻¹(S)` of the one with cut-offs `δ'`. -/
+/-- *$`\iota^{n+k-1} \circ \cdots \circ \iota^n \simeq \mathrm{ev}_{n+k+1} \circ \mathrm{geo}^n`
+over a union of components of the free loop space.* For a union {lean}`S` of path components of the
+free loop space and cut-offs as in
+{name}`TauCeti.Manifold.homotopic_cyclicDistanceCutRepeatFirstIterate_sampleBrokenGeodesic`, below
+{lean}`r`, repeating the first vertex {lean}`k` more times and sampling the broken geodesics at
+$`n + k + 1` equally spaced times are homotopic maps from the part $`(\operatorname{geo}^n)^{-1}(S)`
+of the distance cut with cut-offs {lean}`δ` to the part $`(\operatorname{geo}^{n+k})^{-1}(S)` of the
+one with cut-offs {lean}`δ'`. -/
 theorem homotopic_mapsToRestrict_cyclicDistanceCutRepeatFirstIterate_sampleBrokenGeodesic
     (hS : ∀ γ ∈ S, pathComponent γ ⊆ S) (hδ : ∀ i, δ i < r) (hδ' : ∀ j, δ' j < r)
     (hδδ' : ∀ j : Fin (n + k + 1), δ ⟨j - k, by omega⟩ ≤ δ' j)

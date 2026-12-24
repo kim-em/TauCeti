@@ -9,52 +9,55 @@ public import TauCeti.Geometry.Manifold.Riemannian.Isometry.Tangent.Basic
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.Basic
 import TauCeti.Geometry.Manifold.Riemannian.Basic
 import TauCeti.Geometry.Manifold.VectorBundle.Section.Extension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Local Riemannian isometries
 
-A *local Riemannian isometry* `f : M → N` is a smooth map whose differential at every point is an
+A _local Riemannian isometry_ $`f : M \to N` is a smooth map whose differential at every point is an
 invertible linear map preserving the Riemannian inner product. Unlike a Riemannian isometry
-(`TauCeti.RiemannianIsometry`), it need not be injective or surjective: the inclusion of an open
-submanifold carrying the restricted metric, the inclusion of one component of a disjoint union, and
-a Riemannian covering map are all local Riemannian isometries.
+({name}`TauCeti.RiemannianIsometry`), it need not be injective or surjective: the inclusion of an
+open submanifold carrying the restricted metric, the inclusion of one component of a disjoint union,
+and a Riemannian covering map are all local Riemannian isometries.
 
 Every local construction of Riemannian geometry is natural under local Riemannian isometries,
-since pulling vector fields back along `f` only involves the differential of `f` at each point.
+since pulling vector fields back along $`f` only involves the differential of $`f` at each point.
 This file sets up the pointwise API used to transport the Levi-Civita connection and the curvature
 along such maps. The equal-fibre inner-product and tangent-norm preservation lemmas are adapted
-from Riccardo Brasca's `ForTauCeti` formalization.
+from Riccardo Brasca's ForTauCeti formalization.
 
 ## Main definitions and results
 
-* `TauCeti.IsLocalRiemannianIsometry`: a smooth map with invertible differentials preserving the
-  inner product.
-* `TauCeti.IsLocalRiemannianIsometry.exists_linearIsometryEquiv_eq_mfderiv`: the differential at
-  each point is a linear isometric equivalence of tangent spaces.
-* `TauCeti.IsLocalRiemannianIsometry.mfderiv_apply_mpullback`: the differential sends a pulled-back
-  vector field to the original field.
-* `TauCeti.IsLocalRiemannianIsometry.inner_mpullback`: pulling back vector fields preserves their
-  pointwise inner products.
-* `TauCeti.IsLocalRiemannianIsometry.exists_contMDiff_mpullback_apply_eq`: every tangent vector is
-  the value of the pullback of a smooth vector field.
-* `TauCeti.IsLocalRiemannianIsometry.isLocalDiffeomorph`: out of a boundaryless manifold, a local
-  Riemannian isometry is a local diffeomorphism, by the inverse function theorem.
-* `TauCeti.IsLocalRiemannianIsometry.id` and `TauCeti.IsLocalRiemannianIsometry.comp`: the identity
-  and composites.
-* `TauCeti.IsLocalRiemannianIsometry.of_comp_left`: cancel a local Riemannian isometry on the
-  left of a smooth composition.
-* `TauCeti.RiemannianIsometry.isLocalRiemannianIsometry`: a Riemannian isometry is a local
+* {forward}`TauCeti.IsLocalRiemannianIsometry`: a smooth map with invertible differentials
+  preserving the inner product.
+* {forward}`TauCeti.IsLocalRiemannianIsometry.exists_linearIsometryEquiv_eq_mfderiv`: the
+  differential at each point is a linear isometric equivalence of tangent spaces.
+* {forward}`TauCeti.IsLocalRiemannianIsometry.mfderiv_apply_mpullback`: the differential sends a
+  pulled-back vector field to the original field.
+* {forward}`TauCeti.IsLocalRiemannianIsometry.inner_mpullback`: pulling back vector fields preserves
+  their pointwise inner products.
+* {forward}`TauCeti.IsLocalRiemannianIsometry.exists_contMDiff_mpullback_apply_eq`: every tangent
+  vector is the value of the pullback of a smooth vector field.
+* {forward}`TauCeti.IsLocalRiemannianIsometry.isLocalDiffeomorph`: out of a boundaryless manifold, a
+  local Riemannian isometry is a local diffeomorphism, by the inverse function theorem.
+* {forward}`TauCeti.IsLocalRiemannianIsometry.id` and
+  {forward}`TauCeti.IsLocalRiemannianIsometry.comp`: the identity and composites.
+* {forward}`TauCeti.IsLocalRiemannianIsometry.of_comp_left`: cancel a local Riemannian isometry on
+  the left of a smooth composition.
+* {forward}`TauCeti.RiemannianIsometry.isLocalRiemannianIsometry`: a Riemannian isometry is a local
   Riemannian isometry.
-* `Bundle.ContMDiffRiemannianMetric.isLocalRiemannianIsometry_smul`: with a metric `g` installed,
-  an element of a group acting smoothly on `M` whose differential preserves `g` acts by a local
-  Riemannian isometry.
+* {forward}`Bundle.ContMDiffRiemannianMetric.isLocalRiemannianIsometry_smul`: with a metric $`g`
+  installed, an element of a group acting smoothly on $`M` whose differential preserves $`g` acts by
+  a local Riemannian isometry.
 
-The cancellation theorem `TauCeti.IsLocalRiemannianIsometry.of_comp_left` is adapted from
-Riccardo Brasca's `ForTauCeti` formalization.
+The cancellation theorem {forward}`TauCeti.IsLocalRiemannianIsometry.of_comp_left` is adapted from
+Riccardo Brasca's ForTauCeti formalization.
 
 ## References
 
-* J. M. Lee, *Introduction to Riemannian Manifolds*, 2nd ed., Springer GTM 176 (2018), Chapter 2
+* J. M. Lee, _Introduction to Riemannian Manifolds_, 2nd ed., Springer GTM 176 (2018), Chapter 2
   (local isometries).
 -/
 
@@ -77,7 +80,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [RiemannianBundle (fun y : N ↦ TangentSpace J y)]
 
 variable (I J) in
-/-- A smooth map `f : M → N` between Riemannian manifolds is a local Riemannian isometry if its
+/-- A smooth map $`f : M \to N` between Riemannian manifolds is a local Riemannian isometry if its
 differential at every point is an invertible continuous linear map preserving the inner product
 of tangent vectors. -/
 structure IsLocalRiemannianIsometry (f : M → N) : Prop where
@@ -132,22 +135,23 @@ theorem exists_linearIsometryEquiv_eq_mfderiv (hf : IsLocalRiemannianIsometry I 
   exists_linearIsometryEquiv_eq_mfderiv_of_isInvertible (hf.isInvertible_mfderiv x)
     (hf.inner_mfderiv x)
 
-/-- A local Riemannian isometry defined at `x` forces the model spaces to have equal finrank. -/
+/-- A local Riemannian isometry defined at {lean}`x` forces the model spaces to have equal finrank.
+-/
 theorem finrank_eq (hf : IsLocalRiemannianIsometry I J f) (x : M) :
     Module.finrank ℝ E = Module.finrank ℝ F := by
   obtain ⟨e, _⟩ := hf.exists_linearIsometryEquiv_eq_mfderiv x
   exact e.toLinearEquiv.finrank_eq
 
-/-- The differential of a local Riemannian isometry sends the pullback of a vector field at `x` to
-the value of the field at `f x`. -/
+/-- The differential of a local Riemannian isometry sends the pullback of a vector field at
+{lean}`x` to the value of the field at {lean}`f x`. -/
 @[simp]
 theorem mfderiv_apply_mpullback (hf : IsLocalRiemannianIsometry I J f)
     (V : Π y : N, TangentSpace J y) (x : M) :
     mfderiv I J f x (mpullback I J f V x) = V (f x) :=
   (hf.isInvertible_mfderiv x).self_apply_inverse _
 
-/-- The pullback of a vector field along a local Riemannian isometry takes the value `v` at `x`
-exactly when the field takes the value `df_x v` at `f x`. -/
+/-- The pullback of a vector field along a local Riemannian isometry takes the value {lean}`v` at
+{lean}`x` exactly when the field takes the value $`df_x v` at {lean}`f x`. -/
 theorem mpullback_apply_eq_iff (hf : IsLocalRiemannianIsometry I J f)
     (V : Π y : N, TangentSpace J y) {x : M} (v : TangentSpace I x) :
     mpullback I J f V x = v ↔ V (f x) = mfderiv I J f x v := by
@@ -185,8 +189,9 @@ section Extension
 
 variable [FiniteDimensional ℝ F] [IsManifold J ∞ N] [T2Space N]
 
-/-- Every tangent vector `u` at `x` is the value at `x` of the pullback of a smooth vector field
-on `N`, namely of any smooth field taking the value `df_x u` at `f x`. -/
+/-- Every tangent vector {lean}`u` at {lean}`x` is the value at {lean}`x` of the pullback of a
+smooth vector field on {lean}`N`, namely of any smooth field taking the value $`df_x u` at
+{lean}`f x`. -/
 theorem exists_contMDiff_mpullback_apply_eq (hf : IsLocalRiemannianIsometry I J f) {x : M}
     (u : TangentSpace I x) :
     ∃ X : Π y : N, TangentSpace J y,
@@ -200,8 +205,8 @@ section LocalDiffeomorph
 
 variable [CompleteSpace E] [BoundarylessManifold I M]
 
-/-- A local Riemannian isometry out of a boundaryless manifold is a `C^n` local diffeomorphism for
-every `1 ≤ n ≤ ∞`, by the inverse function theorem. -/
+/-- A local Riemannian isometry out of a boundaryless manifold is a $`C^n` local diffeomorphism for
+every $`1 \le n \le \infty`, by the inverse function theorem. -/
 theorem isLocalDiffeomorph (hf : IsLocalRiemannianIsometry I J f) {n : ℕ∞ω}
     [IsManifold I n M] [IsManifold J n N] (hn : 1 ≤ n) (hn' : n ≤ ∞) :
     IsLocalDiffeomorph I J n f :=
@@ -278,8 +283,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I 1 M] {n : ℕ∞ω}
   {G : Type*} [Group G] [MulAction G M] [ContMDiffConstSMul I ∞ G M]
 
-/-- With `g` installed on `M`, an element `a` of a group acting smoothly on `M`, whose
-differential preserves `g`, acts by a local Riemannian isometry. -/
+/-- With {lean}`g` installed on {lean}`M`, an element {lean}`a` of a group acting smoothly on
+{lean}`M`, whose differential preserves {lean}`g`, acts by a local Riemannian isometry. -/
 theorem isLocalRiemannianIsometry_smul
     (g : ContMDiffRiemannianMetric I n E (fun x : M ↦ TangentSpace I x)) (a : G)
     (ha : ∀ (x : M) (v w : TangentSpace I x),

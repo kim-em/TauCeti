@@ -9,27 +9,33 @@ public import TauCeti.Geometry.Manifold.Riemannian.Gradient.Basic
 public import Mathlib.Analysis.Normed.Module.Normalize
 import Mathlib.Analysis.SpecialFunctions.Sqrt
 import Mathlib.Geometry.Manifold.VectorBundle.ContMDiffSection
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The unit gradient
 
-On a Riemannian manifold, the gradient of a function `f : M → ℝ` scaled to unit length,
-`NormedSpace.normalize (mgradient I f x)`, is the unit normal at a regular point `x` to the level
-set of `f` through `x`, pointing towards increasing `f`. Its inner product with a tangent vector
-`v` is `df_x v / ‖grad f x‖`, so it is orthogonal to the kernel of `df_x` and `df_x` takes the
-value `‖grad f x‖` on it. For a `C^{n+1}` function and a `C^n` metric it is a `C^n` vector field
-near every point where the gradient does not vanish.
+On a Riemannian manifold, the gradient of a function $`f : M \to \mathbb{R}` scaled to unit length,
+$`\operatorname{normalize}(\operatorname{mgradient}(I, f, x))`, is the unit normal at a regular
+point $`x` to the level set of $`f` through $`x`, pointing towards increasing $`f`. Its inner
+product with a tangent vector $`v` is $`df_x(v) / \|\operatorname{grad} f(x)\|`, so it is orthogonal
+to the kernel of $`df_x` and $`df_x` takes the value $`\|\operatorname{grad} f(x)\|` on it. For a
+$`C^{n+1}` function and a $`C^n` metric it is a $`C^n` vector field near every point where the
+gradient does not vanish.
 
 ## Main results
 
-* `TauCeti.Manifold.inner_normalize_mgradient`: `⟪grad f x / ‖grad f x‖, v⟫ = df_x v / ‖grad f x‖`.
-* `TauCeti.Manifold.mvfderiv_normalize_mgradient`: `df_x (grad f x / ‖grad f x‖) = ‖grad f x‖`.
-* `TauCeti.Manifold.contMDiffAt_norm_mgradient`: the norm of the gradient of a function that is
-  `C^{n+1}` at a point with nonzero gradient is `C^n` at that point, for a `C^n` metric.
-* `TauCeti.Manifold.contMDiffAt_normalize_mgradient`: the unit gradient of a function that is
-  `C^{n+1}` at a point with nonzero gradient is `C^n` at that point, for a `C^n` metric.
-* `TauCeti.Manifold.contMDiff_normalize_mgradient`: the unit gradient of a `C^{n+1}` function with
-  nowhere vanishing gradient is a `C^n` vector field.
+* {forward}`TauCeti.Manifold.inner_normalize_mgradient`:
+  $`\langle \operatorname{grad} f(x) / \|\operatorname{grad} f(x)\|, v \rangle = df_x(v) / \|\operatorname{grad} f(x)\|`.
+* {forward}`TauCeti.Manifold.mvfderiv_normalize_mgradient`:
+  $`df_x(\operatorname{grad} f(x) / \|\operatorname{grad} f(x)\|) = \|\operatorname{grad} f(x)\|`.
+* {forward}`TauCeti.Manifold.contMDiffAt_norm_mgradient`: the norm of the gradient of a function
+  that is $`C^{n+1}` at a point with nonzero gradient is $`C^n` at that point, for a $`C^n` metric.
+* {forward}`TauCeti.Manifold.contMDiffAt_normalize_mgradient`: the unit gradient of a function that
+  is $`C^{n+1}` at a point with nonzero gradient is $`C^n` at that point, for a $`C^n` metric.
+* {forward}`TauCeti.Manifold.contMDiff_normalize_mgradient`: the unit gradient of a $`C^{n+1}`
+  function with nowhere vanishing gradient is a $`C^n` vector field.
 -/
 
 public section
@@ -44,13 +50,16 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I 1 M]
   [RiemannianBundle (fun x : M ↦ TangentSpace I x)] {f : M → ℝ} {x : M}
 
-/-- The inner product of the unit gradient with a tangent vector `v` is `df_x v / ‖grad f x‖`. -/
+/-- The inner product of the unit gradient with a tangent vector {lean}`v` is
+$`df_x(v) / \|\operatorname{grad} f(x)\|`.
+-/
 @[simp]
 theorem inner_normalize_mgradient (v : TangentSpace I x) :
     ⟪NormedSpace.normalize (mgradient I f x), v⟫_ℝ = ‖mgradient I f x‖⁻¹ * mvfderiv I f x v := by
   rw [NormedSpace.normalize, real_inner_smul_left, inner_mgradient]
 
-/-- The differential of `f` takes the value `‖grad f x‖` on the unit gradient. -/
+/-- The differential of {lean}`f` takes the value $`\|\operatorname{grad} f(x)\|` on the unit
+gradient. -/
 theorem mvfderiv_normalize_mgradient :
     mvfderiv I f x (NormedSpace.normalize (mgradient I f x)) = ‖mgradient I f x‖ := by
   rw [← inner_mgradient, real_inner_comm, inner_normalize_mgradient, mvfderiv_apply_mgradient,
@@ -62,8 +71,8 @@ theorem mvfderiv_normalize_mgradient :
 variable {n : ℕ∞ω} [IsManifold I (n + 1) M]
   [IsContMDiffRiemannianBundle I n E (fun x : M ↦ TangentSpace I x)]
 
-/-- For a `C^n` metric, the norm of the gradient of a function that is `C^{n+1}` at a point where
-its gradient does not vanish is `C^n` at that point. -/
+/-- For a $`C^n` metric, the norm of the gradient of a function that is $`C^{n+1}` at a point where
+its gradient does not vanish is $`C^n` at that point. -/
 theorem contMDiffAt_norm_mgradient (hf : ContMDiffAt I 𝓘(ℝ) (n + 1) f x)
     (hx : mgradient I f x ≠ 0) :
     ContMDiffAt I 𝓘(ℝ) n (fun y ↦ ‖mgradient I f y‖) x := by
@@ -77,8 +86,8 @@ theorem contMDiffAt_norm_mgradient (hf : ContMDiffAt I 𝓘(ℝ) (n + 1) f x)
     (Real.contDiffAt_sqrt hne).comp_contMDiffAt
       (f := fun y ↦ ⟪mgradient I f y, mgradient I f y⟫_ℝ) hsq
 
-/-- For a `C^n` metric, the unit gradient of a function that is `C^{n+1}` at a point where its
-gradient does not vanish is `C^n` at that point. -/
+/-- For a $`C^n` metric, the unit gradient of a function that is $`C^{n+1}` at a point where its
+gradient does not vanish is $`C^n` at that point. -/
 theorem contMDiffAt_normalize_mgradient (hf : ContMDiffAt I 𝓘(ℝ) (n + 1) f x)
     (hx : mgradient I f x ≠ 0) :
     ContMDiffAt I I.tangent n
@@ -86,8 +95,8 @@ theorem contMDiffAt_normalize_mgradient (hf : ContMDiffAt I 𝓘(ℝ) (n + 1) f 
   ((contMDiffAt_norm_mgradient hf hx).inv₀ (norm_ne_zero_iff.mpr hx)).smul_section
     (contMDiffAt_mgradient hf)
 
-/-- For a `C^n` metric, the unit gradient of a `C^{n+1}` function with nowhere vanishing gradient
-is a `C^n` vector field. -/
+/-- For a $`C^n` metric, the unit gradient of a $`C^{n+1}` function with nowhere vanishing gradient
+is a $`C^n` vector field. -/
 theorem contMDiff_normalize_mgradient (hf : ContMDiff I 𝓘(ℝ) (n + 1) f)
     (hx : ∀ x, mgradient I f x ≠ 0) :
     ContMDiff I I.tangent n

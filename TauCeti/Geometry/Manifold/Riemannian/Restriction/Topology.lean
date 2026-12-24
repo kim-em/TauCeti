@@ -10,6 +10,8 @@ public import TauCeti.Geometry.Manifold.VectorBundle.Riemannian.Topology
 import TauCeti.Geometry.Manifold.ExtChartAt
 import TauCeti.Geometry.Manifold.Riemannian.Pullback.Topology
 
+set_option doc.verso true
+
 /-!
 # Restriction of continuous families of Riemannian metrics
 
@@ -18,9 +20,10 @@ C∞. The coordinate metric of a restriction is the ambient coordinate metric on
 chart target, so all its coordinate derivatives agree there as well. No compactness of the
 manifold or parameter space is needed.
 
-The coordinate computation uses `chartMetric_pullback`: for the open inclusion the transition
-map between inherited and ambient charts is the identity. The topology is the compact-open
-derivative topology of Hirsch, *Differential Topology*, Chapter 2, §1.
+The coordinate computation uses
+{name (full := Bundle.ContMDiffRiemannianMetric.chartMetric_pullback)}`chartMetric_pullback`: for
+the open inclusion the transition map between inherited and ambient charts is the identity. The
+topology is the compact-open derivative topology of Hirsch, _Differential Topology_, Chapter 2, §1.
 -/
 
 public section

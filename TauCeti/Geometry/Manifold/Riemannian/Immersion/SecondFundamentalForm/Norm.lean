@@ -15,23 +15,25 @@ import Mathlib.Geometry.Manifold.VectorBundle.Riemannian
 import TauCeti.Geometry.Manifold.VectorBundle.SectionAlongMap.Tangent
 import TauCeti.Topology.VectorBundle.Riemannian.Hermitian
 
+set_option doc.verso true
+
 /-!
 # Squared norm of the second fundamental form
 
-The second fundamental form of a `C²` map is tensorial in both tangent
+The second fundamental form of a $`C^2` map is tensorial in both tangent
 arguments. Its squared Hilbert–Schmidt norm is the sum of the squares of its coefficients in
-any orthonormal tangent frame. Along an immersion that is `C^{k+2}`, its squared norm is `C^k`
+any orthonormal tangent frame. Along an immersion that is $`C^{k+2}`, its squared norm is $`C^k`
 for compatible metric regularities, including at boundary and corner points of the source; the
 proof uses the regularity of the second fundamental form,
-`TauCeti.contMDiffAt_immersionSecondFundamentalForm`.
+{name}`TauCeti.contMDiffAt_immersionSecondFundamentalForm`.
 
 The squared norm uses Otis Chodosh's intrinsic two-slot Hilbert–Schmidt construction,
-`TauCeti.bilinearHilbertSchmidtEnergy`, from
-`TauCeti.Analysis.InnerProductSpace.HilbertSchmidt.Bilinear`.
+{name (scope := "TauCeti.Analysis.InnerProductSpace.HilbertSchmidt.Bilinear")}`TauCeti.bilinearHilbertSchmidtEnergy`,
+from {module}`TauCeti.Analysis.InnerProductSpace.HilbertSchmidt.Bilinear`.
 
 ## References
 
-* J. M. Lee, *Introduction to Riemannian Manifolds*, second edition, Chapters 7–8.
+* J. M. Lee, _Introduction to Riemannian Manifolds_, second edition, Chapters 7–8.
 -/
 
 public section
@@ -72,8 +74,8 @@ private theorem tensorialAt_immersionSecondFundamentalForm_right
 
 variable (cov f x) in
 open Classical in
-/-- The pointwise bilinear form induced by `immersionSecondFundamentalForm` at points where the
-map is `C²`. It is zero at other points. -/
+/-- The pointwise bilinear form induced by {name}`immersionSecondFundamentalForm` at points where
+the map is $`C^2`. It is zero at other points. -/
 noncomputable def immersionSecondFundamentalFormAt :
     TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] TangentSpace J (f x) :=
   if hf : ContMDiffAt I J 2 f x then
@@ -82,7 +84,7 @@ noncomputable def immersionSecondFundamentalFormAt :
       (fun X _ ↦ tensorialAt_immersionSecondFundamentalForm_right hf X)
   else 0
 
-/-- The pointwise second fundamental form vanishes outside the `C²` locus. -/
+/-- The pointwise second fundamental form vanishes outside the $`C^2` locus. -/
 @[simp]
 theorem immersionSecondFundamentalFormAt_of_not_contMDiffAt
     (hf : ¬ ContMDiffAt I J 2 f x) : immersionSecondFundamentalFormAt (I := I) cov f x = 0 := by
@@ -168,9 +170,9 @@ variable [IsManifold I (k + 1 + 1) M]
   [RiemannianBundle (fun y : M ↦ TangentSpace I y)]
   [IsContMDiffRiemannianBundle I (k + 1) E (fun y : M ↦ TangentSpace I y)]
 
-/-- The squared norm of the second fundamental form is `C^k` at a point of a
-`C^{k+2}` immersion, for a `C^{k+1}` source metric, a `C^k` ambient metric, and a
-`C^k` covariant derivative. -/
+/-- The squared norm of the second fundamental form is $`C^k` at a point of a
+$`C^{k+2}` immersion, for a $`C^{k+1}` source metric, a $`C^k` ambient metric, and a
+$`C^k` covariant derivative. -/
 theorem contMDiffAt_immersionSecondFundamentalFormNormSq
     (hf : ContMDiffAt I J (k + 1 + 1) f x) (hinj : Function.Injective (mfderiv I J f x)) :
     ContMDiffAt I 𝓘(ℝ) k (immersionSecondFundamentalFormNormSq (I := I) cov f) x := by
@@ -207,7 +209,7 @@ theorem contMDiffAt_immersionSecondFundamentalFormNormSq
       ((hX.contMDiffAt hs hy i).mdifferentiableAt (by simp))
       ((hX.contMDiffAt hs hy j).mdifferentiableAt (by simp)))
 
-/-- The squared norm of the second fundamental form of a `C^{k+2}` immersion is `C^k`. -/
+/-- The squared norm of the second fundamental form of a $`C^{k+2}` immersion is $`C^k`. -/
 theorem contMDiff_immersionSecondFundamentalFormNormSq
     (hf : ContMDiff I J (k + 1 + 1) f) (hinj : ∀ y, Function.Injective (mfderiv I J f y)) :
     ContMDiff I 𝓘(ℝ) k (immersionSecondFundamentalFormNormSq (I := I) cov f) :=
@@ -224,7 +226,7 @@ variable [IsManifold J ∞ N] [T2Space N]
   {cov : CovariantDerivative J F (TangentSpace J : N → Type _)} {f : M → N} {x : M}
   [ContMDiffCovariantDerivative cov 0]
 
-/-- The squared norm of the second fundamental form of a `C²` immersion is continuous at source
+/-- The squared norm of the second fundamental form of a $`C^2` immersion is continuous at source
 points with injective differential, including boundary and corner points. -/
 theorem continuousAt_immersionSecondFundamentalFormNormSq
     (hf : ContMDiffAt I J 2 f x) (hinj : Function.Injective (mfderiv I J f x)) :
@@ -238,7 +240,7 @@ theorem continuousAt_immersionSecondFundamentalFormNormSq
     (hf := by simpa only [zero_add, one_add_one_eq_two] using hf) hinj
   exact hreg.continuousAt
 
-/-- The squared norm of the second fundamental form of a `C²` immersion is continuous on the
+/-- The squared norm of the second fundamental form of a $`C^2` immersion is continuous on the
 entire source. -/
 theorem continuous_immersionSecondFundamentalFormNormSq
     (hf : ContMDiff I J 2 f) (hinj : ∀ y, Function.Injective (mfderiv I J f y)) :

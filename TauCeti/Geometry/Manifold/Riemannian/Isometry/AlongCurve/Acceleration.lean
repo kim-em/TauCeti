@@ -9,25 +9,27 @@ public import TauCeti.Geometry.Manifold.Riemannian.Isometry.AlongCurve
 public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.AlongCurve.Acceleration
 public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.LeviCivita.Regularity
 
+set_option doc.verso true
+
 /-!
 # Acceleration and second covariant derivatives under local Riemannian isometries
 
 The differential of a local Riemannian isometry carries the covariant acceleration of a
-`C²` curve to that of its image. Since this differential is injective, vanishing acceleration
+$`C^2` curve to that of its image. Since this differential is injective, vanishing acceleration
 can also be tested after composing with the local isometry. These statements apply to curves
 lifted through Riemannian covering sheets, without a global inverse or a completeness assumption.
 
 The derivatives are taken within an explicit parameter set with unique derivatives, including
-closed intervals. The unrestricted forms apply to globally `C²` curves.
+closed intervals. The unrestricted forms apply to globally $`C^2` curves.
 For smooth metrics the same naturality holds for the second covariant derivative of any field
-with a `C²` tangent-bundle lift, without an assumed Jacobi equation.
+with a $`C^2` tangent-bundle lift, without an assumed Jacobi equation.
 
 The argument specializes the arbitrary-field naturality theorem
-`TauCeti.IsLocalRiemannianIsometry.mfderiv_alongCurveWithin` to the curve's velocity.
+{name}`TauCeti.IsLocalRiemannianIsometry.mfderiv_alongCurveWithin` to the curve's velocity.
 
 ## References
 
-* M. P. do Carmo, *Riemannian Geometry*, Birkhäuser, 1992, Chapter 2, Theorem 3.6.
+* M. P. do Carmo, _Riemannian Geometry_, Birkhäuser, 1992, Chapter 2, Theorem 3.6.
 -/
 
 public section
@@ -67,7 +69,7 @@ theorem mfderiv_accelerationWithin (hf : IsLocalRiemannianIsometry I J f)
     hf.mfderiv_alongCurveWithin ((hγ.mdifferentiableOn (by norm_num)) t ht) hcoord,
     alongCurveWithin_congr _ _ _ (eventually_mem_nhdsWithin.mono hvelocity) (hvelocity t ht)]
 
-/-- The acceleration of a `C²` curve vanishes exactly when that of its image under a local
+/-- The acceleration of a $`C^2` curve vanishes exactly when that of its image under a local
 Riemannian isometry vanishes. -/
 theorem accelerationWithin_comp_eq_zero_iff (hf : IsLocalRiemannianIsometry I J f)
     (hs : UniqueDiffOn ℝ s) (hγ : ContMDiffOn 𝓘(ℝ, ℝ) I 2 γ s) (ht : t ∈ s) :
@@ -84,7 +86,7 @@ theorem mfderiv_acceleration (hf : IsLocalRiemannianIsometry I J f)
   rw [← accelerationWithin_univ, ← accelerationWithin_univ]
   exact hf.mfderiv_accelerationWithin uniqueDiffOn_univ hγ.contMDiffOn (mem_univ t)
 
-/-- A globally `C²` curve has zero acceleration exactly when its image under a local
+/-- A globally $`C^2` curve has zero acceleration exactly when its image under a local
 Riemannian isometry does. -/
 theorem acceleration_comp_eq_zero_iff (hf : IsLocalRiemannianIsometry I J f)
     (hγ : ContMDiff 𝓘(ℝ, ℝ) I 2 γ) (t : ℝ) :
@@ -99,7 +101,7 @@ variable [IsManifold I ∞ M]
   [IsContMDiffRiemannianBundle I ∞ E (fun x : M ↦ TangentSpace I x)]
 
 /-- A local Riemannian isometry commutes with the second covariant derivative of a field with
-`C²` tangent-bundle lift. No geodesic or Jacobi equation is assumed. -/
+$`C^2` tangent-bundle lift. No geodesic or Jacobi equation is assumed. -/
 theorem mfderiv_alongCurveWithin_alongCurveWithin (hf : IsLocalRiemannianIsometry I J f)
     {V : ∀ r, TangentSpace I (γ r)} (hs : UniqueDiffOn ℝ s)
     (hV : ContMDiffOn 𝓘(ℝ, ℝ) I.tangent 2

@@ -9,6 +9,8 @@ public import TauCeti.Geometry.Manifold.Riemannian.IndexForm.Basic
 public import TauCeti.Analysis.SpecialFunctions.Trigonometric.Curvature.Cotangent
 import TauCeti.Geometry.Manifold.VectorBundle.Scalar
 
+set_option doc.verso true
+
 /-!
 # Index minimization and upper Jacobi comparison
 
@@ -19,7 +21,7 @@ constant-curvature bound for the terminal Jacobi pairing.
 
 ## References
 
-* J. M. Lee, *Introduction to Riemannian Manifolds*, second edition, Chapter 10.
+* J. M. Lee, _Introduction to Riemannian Manifolds_, second edition, Chapter 10.
 * [lean-eval-submissions](https://github.com/frenzymath/lean-eval-submissions).
 * [PoincareConjecture](https://github.com/frenzymath/PoincareConjecture).
 -/

@@ -9,6 +9,8 @@ public import TauCeti.Geometry.Manifold.Riemannian.Hessian.Distance.Comparison
 import TauCeti.Geometry.Manifold.Riemannian.Hessian.ChainRule
 import TauCeti.Geometry.Manifold.Riemannian.Hessian.SquaredDistance
 
+set_option doc.verso true
+
 /-!
 # Hessian comparison for squared distance
 
@@ -18,7 +20,7 @@ the transverse coefficient is twice the distance times the model cotangent.
 
 ## References
 
-* J. Morgan and G. Tian, *Ricci Flow and the Poincaré Conjecture*, Theorem 1.36.
+* J. Morgan and G. Tian, _Ricci Flow and the Poincaré Conjecture_, Theorem 1.36.
 * [Lean evaluation submissions](https://github.com/frenzymath/lean-eval-submissions).
 * [Poincaré Conjecture](https://github.com/frenzymath/PoincareConjecture).
 -/

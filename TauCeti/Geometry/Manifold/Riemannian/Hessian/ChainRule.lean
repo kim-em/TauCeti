@@ -11,19 +11,22 @@ public import TauCeti.Geometry.Manifold.Riemannian.Gradient.ChainRule
 import Mathlib.Analysis.Calculus.Deriv.Pow
 import TauCeti.Geometry.Manifold.ContMDiff.Defs
 
+set_option doc.verso true
+
 /-!
 # The chain rule for the Riemannian Hessian
 
-If `h : ℝ → ℝ` is `C²` near `f x` and `f` is `C²` at `x`, then
+If $`h : \mathbb{R} \to \mathbb{R}` is $`C^2` near $`f(x)` and $`f` is $`C^2` at $`x`, then
 
-`Hess (h ∘ f) = h'(f) Hess f + h''(f) df ⊗ df`
+$`\operatorname{Hess}(h \circ f) = h'(f) \operatorname{Hess} f + h''(f)\, df \otimes df`
 
-at `x`. The gradient chain rule gives `grad (h ∘ f) = h'(f) • grad f` near `x`, and the Leibniz
-rule of the Levi-Civita connection differentiates this product. Only pointwise `C²` regularity
-of `f` and a `C¹` metric are needed. The square `f ^ 2` is the special case used for squared
-distance functions.
+at $`x`. The gradient chain rule gives
+$`\operatorname{grad}(h \circ f) = h'(f) \cdot \operatorname{grad}(f)` near $`x`, and the Leibniz
+rule of the Levi-Civita connection differentiates this product. Only pointwise $`C^2` regularity of
+$`f` and a $`C^1` metric are needed. The square $`f^2` is the special case used for squared distance
+functions.
 
-See J. M. Lee, *Introduction to Riemannian Manifolds*, second edition, Chapter 5.
+See J. M. Lee, _Introduction to Riemannian Manifolds_, second edition, Chapter 5.
 -/
 
 public noncomputable section
@@ -39,8 +42,10 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
   [IsContMDiffRiemannianBundle I 1 E (fun x : M ↦ TangentSpace I x)]
 
-/-- **Chain rule for the Hessian.** If `h` is `C²` near `f x` and `f` is `C²` at `x`, then
-`Hess (h ∘ f) = h'(f) Hess f + h''(f) df ⊗ df` at `x`. -/
+/-- *Chain rule for the Hessian.* If {lean}`h` is $`C^2` near {lean}`f x` and {lean}`f` is $`C^2` at
+{lean}`x`, then
+$`\operatorname{Hess}(h \circ f) = h'(f) \operatorname{Hess} f + h''(f)\, df \otimes df` at
+{lean}`x`. -/
 theorem hessian_comp {h : ℝ → ℝ} {f : M → ℝ} {x : M} (hh : ContDiffAt ℝ 2 h (f x))
     (hf : ContMDiffAt I 𝓘(ℝ) 2 f x) (v w : TangentSpace I x) :
     hessian I (h ∘ f) x v w =
@@ -79,7 +84,8 @@ theorem hessian_comp {h : ℝ → ℝ} {f : M → ℝ} {x : M} (hh : ContDiffAt 
     real_inner_smul_left, inner_mgradient, hdg, I.hessian_eq_inner_leviCivitaConnection_mgradient,
     G, g, cov, Function.comp_apply]
 
-/-- The Hessian of `a - f` is the opposite of the Hessian of `f`, for `f` that is `C²` at `x`. -/
+/-- The Hessian of $`a - f` is the opposite of the Hessian of {lean}`f`, for {lean}`f` that is
+$`C^2` at {lean}`x`. -/
 theorem hessian_const_sub (a : ℝ) {f : M → ℝ} {x : M} (hf : ContMDiffAt I 𝓘(ℝ) 2 f x)
     (v w : TangentSpace I x) :
     hessian I (fun y ↦ a - f y) x v w = -hessian I f x v w := by
@@ -88,7 +94,7 @@ theorem hessian_const_sub (a : ℝ) {f : M → ℝ} {x : M} (hf : ContMDiffAt I 
   rwa [hd, deriv_const, zero_mul, zero_mul, add_zero, neg_one_mul] at h
 
 /-- Adding a constant does not change the Hessian, without a differentiability assumption:
-`f` and `f + a` have the same gradient. -/
+{lean}`f` and $`f + a` have the same gradient. -/
 @[simp]
 theorem hessian_add_const (f : M → ℝ) (a : ℝ) (x : M) (v w : TangentSpace I x) :
     hessian I (fun y ↦ f y + a) x v w = hessian I f x v w := by
@@ -96,14 +102,14 @@ theorem hessian_add_const (f : M → ℝ) (a : ℝ) (x : M) (v w : TangentSpace 
     ← I.hessian_eq_inner_leviCivitaConnection_mgradient]
 
 /-- Subtracting a constant does not change the Hessian, without a differentiability assumption:
-`f` and `f - a` have the same gradient. -/
+{lean}`f` and $`f - a` have the same gradient. -/
 @[simp]
 theorem hessian_sub_const (f : M → ℝ) (a : ℝ) (x : M) (v w : TangentSpace I x) :
     hessian I (fun y ↦ f y - a) x v w = hessian I f x v w := by
   rw [I.hessian_eq_inner_leviCivitaConnection_mgradient, mgradient_sub_const,
     ← I.hessian_eq_inner_leviCivitaConnection_mgradient]
 
-/-- The Hessian of the square of a `C²` function. -/
+/-- The Hessian of the square of a $`C^2` function. -/
 theorem hessian_sq {f : M → ℝ} {x : M} (hf : ContMDiffAt I 𝓘(ℝ) 2 f x)
     (v w : TangentSpace I x) :
     hessian I (fun y ↦ f y ^ 2) x v w =

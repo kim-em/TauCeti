@@ -8,6 +8,8 @@ module
 public import TauCeti.Geometry.Manifold.Riemannian.Geodesic.InjectivityRadius.Basic
 public import Mathlib.Topology.Semicontinuity.Basic
 
+set_option doc.verso true
+
 /-!
 # Lower semicontinuity of the injectivity radius
 
@@ -18,8 +20,8 @@ and attains its minimum on any nonempty compact set.
 
 ## References
 
-* J. M. Lee, *Introduction to Riemannian Manifolds*, second edition, Chapter 6.
-* E. Mäder-Baumdicker and J. Seidel, *The Injectivity Radius of Souls of Alexandrov Spaces*,
+* J. M. Lee, _Introduction to Riemannian Manifolds_, second edition, Chapter 6.
+* E. Mäder-Baumdicker and J. Seidel, _The Injectivity Radius of Souls of Alexandrov Spaces_,
   Proposition 4.20, https://arxiv.org/abs/2310.03369v3.
 * https://github.com/frenzymath/lean-eval-submissions
 * https://github.com/frenzymath/PoincareConjecture

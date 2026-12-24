@@ -10,6 +10,8 @@ import TauCeti.Analysis.ODE.DysonSeries.ContDiff
 import Mathlib.Analysis.Convex.PathConnected
 import TauCeti.Geometry.Manifold.VectorBundle.SectionAlongMap.Regularity
 
+set_option doc.verso true
+
 /-!
 # Smooth radial parallel transport
 
@@ -24,7 +26,7 @@ centre.
 
 ## References
 
-* J. M. Lee, *Introduction to Riemannian Manifolds*, second edition, Chapter 4.
+* J. M. Lee, _Introduction to Riemannian Manifolds_, second edition, Chapter 4.
 * Formalization references: https://github.com/frenzymath/lean-eval-submissions and
   https://github.com/frenzymath/PoincareConjecture.
 -/
@@ -346,7 +348,7 @@ theorem radialParallelEndpoint_zero (h : IsNormalDomain I M p U)
 
 /-- The endpoint section along all scaled rays is jointly smooth wherever the scaled radial
 endpoint lies in the normal domain. On each unit segment this is the actual native transport,
-by `radialParallelEndpoint_smul`. -/
+by {name}`radialParallelEndpoint_smul`. -/
 theorem contMDiffOn_radialParallelEndpoint_radial_joint (h : IsNormalDomain I M p U)
     (b : OrthonormalBasis ι ℝ (TangentSpace I p)) (a : TangentSpace I p) :
     ContMDiffOn 𝓘(ℝ, TangentSpace I p × ℝ) (I.prod 𝓘(ℝ, E)) ∞

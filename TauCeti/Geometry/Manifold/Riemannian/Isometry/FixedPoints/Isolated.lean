@@ -7,27 +7,30 @@ module
 
 public import TauCeti.Geometry.Manifold.Riemannian.Invariant
 public import TauCeti.Geometry.Manifold.Riemannian.Isometry.FixedPoints
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Isolated fixed points have no invariant tangent vectors
 
-Let a group `K` act on a manifold `M` by smooth isometries of a Riemannian metric, and let `p` be a
-fixed point of `K`. The Riemannian logarithm at `p` flattens the fixed set `M^K` near `p` onto the
-subspace `V^K` of tangent vectors at `p` fixed by the differential of every element of `K`
-(`TauCeti.exists_isSliceChart_fixedPoints`). So the exponential images of the small multiples of
-a vector of `V^K` are fixed points converging to `p`. If `p` is an isolated fixed point, they all
-equal `p`, and the vector is zero: an isolated fixed point has no nonzero tangent vector fixed by
-the differentials of all group elements (`TauCeti.eq_zero_of_forall_mfderiv_smul_eq`).
+Let a group $`K` act on a manifold $`M` by smooth isometries of a Riemannian metric, and let $`p` be
+a fixed point of $`K`. The Riemannian logarithm at $`p` flattens the fixed set $`M^K` near $`p` onto
+the subspace $`V^K` of tangent vectors at $`p` fixed by the differential of every element of $`K`
+({name}`TauCeti.exists_isSliceChart_fixedPoints`). So the exponential images of the small multiples
+of a vector of $`V^K` are fixed points converging to $`p`. If $`p` is an isolated fixed point, they
+all equal $`p`, and the vector is zero: an isolated fixed point has no nonzero tangent vector fixed
+by the differentials of all group elements ({forward}`TauCeti.eq_zero_of_forall_mfderiv_smul_eq`).
 
-A compact Lie group acting smoothly on a σ-compact manifold preserves a smooth Riemannian metric,
-so the same holds for such actions with no metric given
-(`TauCeti.eq_zero_of_forall_mfderiv_smul_eq_of_compactSpace`). This is the hypothesis under which
-the generic components of the moment map of a Hamiltonian torus action are Morse functions
-(`TauCeti.SmoothTwoForm.IsMomentMap.dense_setOf_isMorse`).
+A compact Lie group acting smoothly on a σ-compact manifold preserves a smooth Riemannian metric, so
+the same holds for such actions with no metric given
+({forward}`TauCeti.eq_zero_of_forall_mfderiv_smul_eq_of_compactSpace`). This is the hypothesis under
+which the generic components of the moment map of a Hamiltonian torus action are Morse functions
+({name (scope := "TauCeti.Geometry.Symplectic.Hamiltonian.MomentMap.Hessian")}`TauCeti.SmoothTwoForm.IsMomentMap.dense_setOf_isMorse`).
 
 ## References
 
-* A. Cannas da Silva, *Lectures on Symplectic Geometry*, Lecture Notes in Mathematics 1764,
+* A. Cannas da Silva, _Lectures on Symplectic Geometry_, Lecture Notes in Mathematics 1764,
   Springer, 2001, Homework 21, exercise 2.
 -/
 
@@ -42,9 +45,9 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M] {p : M}
 
-/-- **An isolated fixed point has no invariant tangent vectors.** For a group acting by smooth
-isometries and an isolated point `p` of its fixed set, the only tangent vector at `p` fixed by
-the differential of every group element is zero. -/
+/-- *An isolated fixed point has no invariant tangent vectors.* For a group acting by smooth
+isometries and an isolated point {lean}`p` of its fixed set, the only tangent vector at {lean}`p`
+fixed by the differential of every group element is zero. -/
 theorem eq_zero_of_forall_mfderiv_smul_eq [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
     [IsContMDiffRiemannianBundle I ∞ E (fun x : M ↦ TangentSpace I x)]
     {K : Type*} [Group K] [MulAction K M] [ContMDiffConstSMul I ∞ K M]
@@ -75,9 +78,10 @@ theorem eq_zero_of_forall_mfderiv_smul_eq [RiemannianBundle (fun x : M ↦ Tange
   have htv : t • v = 0 := by rw [← ψ.right_inv ht.2, ht.1, hψp]
   exact (smul_eq_zero.1 htv).resolve_left ht0
 
-/-- **An isolated fixed point of a compact group action has no invariant tangent vectors.** For a
-compact Lie group acting smoothly on a σ-compact manifold and an isolated point `p` of its fixed
-set, the only tangent vector at `p` fixed by the differential of every group element is zero. -/
+/-- *An isolated fixed point of a compact group action has no invariant tangent vectors.* For a
+compact Lie group acting smoothly on a σ-compact manifold and an isolated point {lean}`p` of its
+fixed set, the only tangent vector at {lean}`p` fixed by the differential of every group element is
+zero. -/
 theorem eq_zero_of_forall_mfderiv_smul_eq_of_compactSpace [SigmaCompactSpace M]
     {E' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E'] {H' : Type*} [TopologicalSpace H']
     (J : ModelWithCorners ℝ E' H') {G : Type*} [Group G] [TopologicalSpace G]

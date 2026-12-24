@@ -8,6 +8,8 @@ module
 public import TauCeti.Geometry.Manifold.Riemannian.Laplacian
 public import TauCeti.Geometry.Manifold.Riemannian.Isometry.LeviCivita
 
+set_option doc.verso true
+
 /-!
 # Hessians and local Riemannian isometries
 
@@ -17,14 +19,15 @@ identifying their metric instances. The result uses the native Levi-Civita conne
 naturality under local Riemannian isometries.
 
 Taking traces in orthonormal bases, the Laplace–Beltrami operator is natural as well:
-`Δ_M (u ∘ f) = (Δ_N u) ∘ f` for every local Riemannian isometry `f : M → N`. Applied to the
-covering map of a quotient by a free isometric action, this says that the Laplacian of a pulled-back
-function is the pullback of the Laplacian on the quotient; applied to an isometry `q` of `M`, it
-says that the Laplacian commutes with the action `u ↦ u ∘ q⁻¹` on functions.
+$`\Delta_M (u \circ f) = (\Delta_N u) \circ f` for every local Riemannian isometry $`f : M \to N`.
+Applied to the covering map of a quotient by a free isometric action, this says that the Laplacian
+of a pulled-back function is the pullback of the Laplacian on the quotient; applied to an isometry
+$`q` of $`M`, it says that the Laplacian commutes with the action $`u \mapsto u \circ q^{-1}` on
+functions.
 
 ## References
 
-* J. M. Lee, *Introduction to Riemannian Manifolds*, Chapter 5 (naturality of the connection).
+* J. M. Lee, _Introduction to Riemannian Manifolds_, Chapter 5 (naturality of the connection).
 -/
 
 public section
@@ -85,7 +88,7 @@ theorem hessian_comp {f : M → N} (hf : IsLocalRiemannianIsometry I J f)
   exact congrArg (fun L ↦ L v) hdirectional
 
 /-- A local Riemannian isometry pulls back the Laplace–Beltrami operator:
-`Δ_M (u ∘ f) = (Δ_N u) ∘ f` at every point where `u` is `C²`. -/
+$`\Delta_M (u \circ f) = (\Delta_N u) \circ f` at every point where {lean}`u` is $`C^2`. -/
 theorem laplaceBeltrami_comp {f : M → N} (hf : IsLocalRiemannianIsometry I J f)
     {u : N → ℝ} {x : M} (hu : ContMDiffAt J 𝓘(ℝ) 2 u (f x)) :
     laplaceBeltrami I (u ∘ f) x = laplaceBeltrami J u (f x) := by

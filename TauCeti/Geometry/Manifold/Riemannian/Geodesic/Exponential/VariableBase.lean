@@ -14,49 +14,54 @@ import TauCeti.Geometry.Manifold.VectorBundle.Scalar
 import TauCeti.Geometry.Manifold.VectorBundle.Trivialization
 import TauCeti.Topology.IsLocalHomeomorph.Basic
 import TauCeti.Topology.VectorBundle.Riemannian.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The exponential map with a variable base point
 
-Consider the exponential map with a variable base point, `(x, v) ↦ (x, exp_x v)`, from the
-tangent bundle `TM` to `M × M`. It is smooth on the open set of tangent vectors in the natural
-domain of the exponential map. At the zero vector `0_p` of `T_p M`, the tangent space of `TM`
-splits as `T_p M × T_p M` (the horizontal and vertical summands of
-`TauCeti.Bundle.zeroSectionTangentEquiv`), and in this splitting the differential of the map is
-`(u, v) ↦ (u, u + v)`: the zero section goes to the diagonal, and the fibre over `p` is sent
-through `exp_p`, whose differential at the origin is the identity. This differential is
-invertible, so by the inverse function theorem the map is a local diffeomorphism at `0_p`.
-At a vector `v` in the domain of `exp_q`, the map is a local diffeomorphism at `⟨q, v⟩` exactly
-when its restriction `exp_q` to the fibre over `q` is one at `v`. Hence on a tube of tangent balls
-of radius `r` over a set `W` of points `q` at which `exp_q` is an injective local diffeomorphism on
-the ball, the map is an injective local diffeomorphism, and for open `W` its image is open.
+Consider the exponential map with a variable base point, $`(x, v) \mapsto (x, \exp_x v)`, from the
+tangent bundle $`TM` to $`M \times M`. It is smooth on the open set of tangent vectors in the
+natural domain of the exponential map. At the zero vector $`0_p` of $`T_p M`, the tangent space of
+$`TM` splits as $`T_p M \times T_p M` (the horizontal and vertical summands of
+{name}`TauCeti.Bundle.zeroSectionTangentEquiv`), and in this splitting the differential of the map
+is $`(u, v) \mapsto (u, u + v)`: the zero section goes to the diagonal, and the fibre over $`p` is
+sent through $`\exp_p`, whose differential at the origin is the identity. This differential is
+invertible, so by the inverse function theorem the map is a local diffeomorphism at $`0_p`. At a
+vector $`v` in the domain of $`\exp_q`, the map is a local diffeomorphism at $`\langle q, v\rangle`
+exactly when its restriction $`\exp_q` to the fibre over $`q` is one at $`v`. Hence on a tube of
+tangent balls of radius $`r` over a set $`W` of points $`q` at which $`\exp_q` is an injective local
+diffeomorphism on the ball, the map is an injective local diffeomorphism, and for open $`W` its
+image is open.
 
 ## Main results
 
-* `TauCeti.Manifold.contMDiffOn_prodMk_proj_riemannianExp`: the map `(x, v) ↦ (x, exp_x v)` is
-  smooth where the exponential map is defined.
-* `TauCeti.Manifold.mfderiv_prodMk_proj_riemannianExp_zeroSection_apply`: the differential of
-  `(x, v) ↦ (x, exp_x v)` at a zero vector is `(u, v) ↦ (u, u + v)`.
-* `TauCeti.Manifold.isLocalDiffeomorphAt_prodMk_proj_riemannianExp_zeroSection`: the
-  variable-base inverse function theorem, `(x, v) ↦ (x, exp_x v)` is a local diffeomorphism at
-  every zero vector.
-* `TauCeti.Manifold.isLocalDiffeomorphAt_riemannianExp_of_prodMk`: where `(x, v) ↦ (x, exp_x v)`
-  is a local diffeomorphism, so is `exp_q` on the fibre.
-* `TauCeti.Manifold.isLocalDiffeomorphAt_prodMk_proj_riemannianExp`,
-  `TauCeti.Manifold.isLocalDiffeomorphAt_prodMk_proj_riemannianExp_iff`: conversely, where `exp_q`
-  is a local diffeomorphism, so is `(x, v) ↦ (x, exp_x v)`.
-* `TauCeti.Manifold.isLocalDiffeomorphOn_prodMk_proj_riemannianExp`,
-  `TauCeti.Manifold.injOn_prodMk_proj_riemannianExp`: on the tube of tangent vectors of norm less
-  than `r` over a set `W` of points `q` at which `exp_q` is an injective local diffeomorphism on the
-  tangent ball of radius `r`, so is `(x, v) ↦ (x, exp_x v)`.
-* `TauCeti.Manifold.isOpen_setOf_mem_riemannianExp_image_ball`: for such an open `W`, the pairs
-  `(x, y)` with `x ∈ W` and `y ∈ exp_x '' B(0, r)` form an open subset of `M × M`.
+* {forward}`TauCeti.Manifold.contMDiffOn_prodMk_proj_riemannianExp`: the map
+  $`(x, v) \mapsto (x, \exp_x v)` is smooth where the exponential map is defined.
+* {forward}`TauCeti.Manifold.mfderiv_prodMk_proj_riemannianExp_zeroSection_apply`: the differential
+  of $`(x, v) \mapsto (x, \exp_x v)` at a zero vector is $`(u, v) \mapsto (u, u + v)`.
+* {forward}`TauCeti.Manifold.isLocalDiffeomorphAt_prodMk_proj_riemannianExp_zeroSection`: the
+  variable-base inverse function theorem, $`(x, v) \mapsto (x, \exp_x v)` is a local diffeomorphism
+  at every zero vector.
+* {forward}`TauCeti.Manifold.isLocalDiffeomorphAt_riemannianExp_of_prodMk`: where
+  $`(x, v) \mapsto (x, \exp_x v)` is a local diffeomorphism, so is $`\exp_q` on the fibre.
+* {forward}`TauCeti.Manifold.isLocalDiffeomorphAt_prodMk_proj_riemannianExp`,
+  {forward}`TauCeti.Manifold.isLocalDiffeomorphAt_prodMk_proj_riemannianExp_iff`: conversely, where
+  $`\exp_q` is a local diffeomorphism, so is $`(x, v) \mapsto (x, \exp_x v)`.
+* {forward}`TauCeti.Manifold.isLocalDiffeomorphOn_prodMk_proj_riemannianExp`,
+  {forward}`TauCeti.Manifold.injOn_prodMk_proj_riemannianExp`: on the tube of tangent vectors of
+  norm less than $`r` over a set $`W` of points $`q` at which $`\exp_q` is an injective local
+  diffeomorphism on the tangent ball of radius $`r`, so is $`(x, v) \mapsto (x, \exp_x v)`.
+* {forward}`TauCeti.Manifold.isOpen_setOf_mem_riemannianExp_image_ball`: for such an open $`W`, the
+  pairs $`(x, y)` with $`x \in W` and $`y \in \exp_x '' B(0, r)` form an open subset of
+  $`M \times M`.
 
 ## References
 
-* M. P. do Carmo, *Riemannian Geometry*, Birkhäuser, 1992, Ch. 3, §3, Theorem 3.7 (totally normal
+* M. P. do Carmo, _Riemannian Geometry_, Birkhäuser, 1992, Ch. 3, §3, Theorem 3.7 (totally normal
   neighbourhoods), whose proof applies the inverse function theorem to the same map.
-* J. M. Lee, *Introduction to Riemannian Manifolds*, 2nd ed., Springer GTM 176, 2018, Ch. 6
+* J. M. Lee, _Introduction to Riemannian Manifolds_, 2nd ed., Springer GTM 176, 2018, Ch. 6
   (uniformly normal neighbourhoods).
 -/
 
@@ -76,8 +81,8 @@ variable
   [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
   [IsContMDiffRiemannianBundle I ∞ E (fun x : M ↦ TangentSpace I x)]
 
-/-- The map `(x, v) ↦ (x, exp_x v)` is smooth on the open subset of the tangent bundle where the
-exponential map is naturally defined. -/
+/-- The map $`(x, v) \mapsto (x, \exp_x v)` is smooth on the open subset of the tangent bundle where
+the exponential map is naturally defined. -/
 theorem contMDiffOn_prodMk_proj_riemannianExp :
     ContMDiffOn I.tangent (I.prod I) ∞
       (fun z : TangentBundle I M ↦ (z.proj, riemannianExp I M z.proj z.snd))
@@ -85,9 +90,9 @@ theorem contMDiffOn_prodMk_proj_riemannianExp :
   (Bundle.contMDiff_proj (TangentSpace I)).contMDiffOn.prodMk
     contMDiffOn_riemannianExp_tangentBundle
 
-/-- **The differential of `(x, v) ↦ (x, exp_x v)` at a zero vector.** In the splitting of the
-tangent space of `TM` at `0_p` into horizontal and vertical parts, it sends `(u, v)` to
-`(u, u + v)`. -/
+/-- *The differential of $`(x, v) \mapsto (x, \exp_x v)` at a zero vector.* In the splitting of the
+tangent space of $`TM` at $`0_p` into horizontal and vertical parts, it sends $`(u, v)` to
+$`(u, u + v)`. -/
 theorem mfderiv_prodMk_proj_riemannianExp_zeroSection_apply (p : M) (u v : TangentSpace I p) :
     mfderiv I.tangent (I.prod I)
       (fun z : TangentBundle I M ↦ (z.proj, riemannianExp I M z.proj z.snd))
@@ -127,8 +132,8 @@ theorem mfderiv_prodMk_proj_riemannianExp_zeroSection_apply (p : M) (u v : Tange
   rw [h1, h2]
   exact (Prod.mk_add_mk u 0 u v).trans (congrArg (·, u + v) (add_zero u))
 
-/-- **The variable-base inverse function theorem.** The map `(x, v) ↦ (x, exp_x v)` from the
-tangent bundle to `M × M` is a local diffeomorphism at every zero vector. -/
+/-- *The variable-base inverse function theorem.* The map $`(x, v) \mapsto (x, \exp_x v)` from the
+tangent bundle to $`M \times M` is a local diffeomorphism at every zero vector. -/
 theorem isLocalDiffeomorphAt_prodMk_proj_riemannianExp_zeroSection (p : M) :
     IsLocalDiffeomorphAt I.tangent (I.prod I) ∞
       (fun z : TangentBundle I M ↦ (z.proj, riemannianExp I M z.proj z.snd))
@@ -147,8 +152,9 @@ theorem isLocalDiffeomorphAt_prodMk_proj_riemannianExp_zeroSection (p : M) :
   exact (congrArg A (e.apply_symm_apply (u, v))).trans
     ((ContinuousLinearEquiv.skewProd_apply _ _ _ (u, v)).trans (congrArg (u, ·) (add_comm v u)))
 
-/-- Where `(x, v) ↦ (x, exp_x v)` is a local diffeomorphism, so is its restriction `exp_q` to the
-fibre over `q`: the differential of `exp_q` is the vertical part of an invertible differential. -/
+/-- Where $`(x, v) \mapsto (x, \exp_x v)` is a local diffeomorphism, so is its restriction $`\exp_q`
+to the fibre over {lean}`q`: the differential of $`\exp_q` is the vertical part of an invertible
+differential. -/
 theorem isLocalDiffeomorphAt_riemannianExp_of_prodMk {q : M} {v : TangentSpace I q}
     (hv : v ∈ expDomain I M q)
     (h : IsLocalDiffeomorphAt I.tangent (I.prod I) ∞
@@ -185,9 +191,9 @@ theorem isLocalDiffeomorphAt_riemannianExp_of_prodMk {q : M} {v : TangentSpace I
     BoundarylessManifold.isInteriorPoint (by simp)
     (e := (LinearEquiv.ofBijective _ hbij).toContinuousLinearEquiv) rfl
 
-/-- Where `exp_q` is a local diffeomorphism at `v ∈ expDomain I M q`, so is
-`(x, v) ↦ (x, exp_x v)` at `⟨q, v⟩`. This is the converse of
-`isLocalDiffeomorphAt_riemannianExp_of_prodMk`. -/
+/-- Where $`\exp_q` is a local diffeomorphism at {lean}`v ∈ expDomain I M q`, so is
+$`(x, v) \mapsto (x, \exp_x v)` at $`\langle q, v\rangle`. This is the converse of
+{name}`isLocalDiffeomorphAt_riemannianExp_of_prodMk`. -/
 theorem isLocalDiffeomorphAt_prodMk_proj_riemannianExp {q : M} {v : TangentSpace I q}
     (hv : v ∈ expDomain I M q)
     (h : IsLocalDiffeomorphAt 𝓘(ℝ, TangentSpace I q) I ∞ (riemannianExp I M q) v) :
@@ -220,8 +226,8 @@ theorem isLocalDiffeomorphAt_prodMk_proj_riemannianExp {q : M} {v : TangentSpace
   rw [ContinuousLinearMap.coe_coe, ← mfderiv_comp_apply v hexpd hιd, hfun] at hξ
   rw [(h.isInvertible_mfderiv (by simp)).injective.eq_iff' (map_zero _) |>.1 hξ.2, map_zero]
 
-/-- At `v ∈ expDomain I M q`, the map `(x, v) ↦ (x, exp_x v)` is a local diffeomorphism at
-`⟨q, v⟩` exactly when `exp_q` is one at `v`. -/
+/-- At {lean}`v ∈ expDomain I M q`, the map $`(x, v) \mapsto (x, \exp_x v)` is a local
+diffeomorphism at $`\langle q, v\rangle` exactly when $`\exp_q` is one at {lean}`v`. -/
 theorem isLocalDiffeomorphAt_prodMk_proj_riemannianExp_iff {q : M} {v : TangentSpace I q}
     (hv : v ∈ expDomain I M q) :
     IsLocalDiffeomorphAt I.tangent (I.prod I) ∞
@@ -232,9 +238,9 @@ theorem isLocalDiffeomorphAt_prodMk_proj_riemannianExp_iff {q : M} {v : TangentS
 
 variable {W : Set M} {r : ℝ}
 
-/-- On the tube of tangent vectors of norm less than `r` over a set `W` of points `q` at which the
-tangent ball of radius `r` lies in the domain of `exp_q` and `exp_q` is a local diffeomorphism on
-it, the map `(x, v) ↦ (x, exp_x v)` is a local diffeomorphism. -/
+/-- On the tube of tangent vectors of norm less than {lean}`r` over a set {lean}`W` of points $`q`
+at which the tangent ball of radius {lean}`r` lies in the domain of $`\exp_q` and $`\exp_q` is a
+local diffeomorphism on it, the map $`(x, v) \mapsto (x, \exp_x v)` is a local diffeomorphism. -/
 theorem isLocalDiffeomorphOn_prodMk_proj_riemannianExp
     (hsub : ∀ q ∈ W, Metric.ball 0 r ⊆ expDomain I M q)
     (hloc : ∀ q ∈ W,
@@ -247,9 +253,9 @@ theorem isLocalDiffeomorphOn_prodMk_proj_riemannianExp
   exact isLocalDiffeomorphAt_prodMk_proj_riemannianExp (hsub q hq hvr) (hloc q hq ⟨v, hvr⟩)
 
 omit [I.Boundaryless] [T2Space M] in
-/-- On the tube of tangent vectors of norm less than `r` over a set `W` of points `q` at which
-`exp_q` is injective on the tangent ball of radius `r`, the map `(x, v) ↦ (x, exp_x v)` is
-injective. -/
+/-- On the tube of tangent vectors of norm less than {lean}`r` over a set {lean}`W` of points $`q`
+at which $`\exp_q` is injective on the tangent ball of radius {lean}`r`, the map
+$`(x, v) \mapsto (x, \exp_x v)` is injective. -/
 theorem injOn_prodMk_proj_riemannianExp
     (hW : ∀ q ∈ W, InjOn (riemannianExp I M q) (Metric.ball 0 r)) :
     InjOn (fun z : TangentBundle I M ↦ (z.proj, riemannianExp I M z.proj z.snd))
@@ -259,8 +265,9 @@ theorem injOn_prodMk_proj_riemannianExp
   exact congrArg (TotalSpace.mk q) (hW q hq (mem_ball_zero_iff.2 hv) (mem_ball_zero_iff.2 hv') h)
 
 omit [I.Boundaryless] [T2Space M] in
-/-- The image of the tube of tangent vectors of norm less than `r` over `W` under
-`(x, v) ↦ (x, exp_x v)` consists of the pairs `(x, y)` with `x ∈ W` and `y ∈ exp_x '' B(0, r)`. -/
+/-- The image of the tube of tangent vectors of norm less than {lean}`r` over {lean}`W` under
+$`(x, v) \mapsto (x, \exp_x v)` consists of the pairs $`(x, y)` with $`x \in W` and
+$`y \in \exp_x '' B(0, r)`. -/
 theorem image_prodMk_proj_riemannianExp_setOf_norm_lt :
     (fun z : TangentBundle I M ↦ (z.proj, riemannianExp I M z.proj z.snd)) ''
         {z | z.proj ∈ W ∧ ‖z.snd‖ < r} =
@@ -273,9 +280,9 @@ theorem image_prodMk_proj_riemannianExp_setOf_norm_lt :
   · rintro ⟨hx, v, hv, hy⟩
     exact ⟨⟨x, v⟩, ⟨hx, mem_ball_zero_iff.1 hv⟩, Prod.ext rfl hy⟩
 
-/-- For an open set `W` of points `q` at which the tangent ball of radius `r` lies in the domain of
-`exp_q` and `exp_q` is a local diffeomorphism on it, the pairs `(x, y)` with `x ∈ W` and
-`y ∈ exp_x '' B(0, r)` form an open subset of `M × M`. -/
+/-- For an open set {lean}`W` of points $`q` at which the tangent ball of radius {lean}`r` lies in
+the domain of $`\exp_q` and $`\exp_q` is a local diffeomorphism on it, the pairs $`(x, y)` with
+$`x \in W` and $`y \in \exp_x '' B(0, r)` form an open subset of $`M \times M`. -/
 theorem isOpen_setOf_mem_riemannianExp_image_ball (hWo : IsOpen W)
     (hsub : ∀ q ∈ W, Metric.ball 0 r ⊆ expDomain I M q)
     (hloc : ∀ q ∈ W,

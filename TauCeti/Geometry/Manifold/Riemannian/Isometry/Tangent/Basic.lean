@@ -9,33 +9,36 @@ public import TauCeti.Geometry.Manifold.Riemannian.Isometry.Basic
 public import TauCeti.Geometry.Manifold.Diffeomorph.Tangent
 public import Mathlib.Geometry.Manifold.LocalDiffeomorph
 import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tangent maps of Riemannian isometries
 
-The differential of a smooth Riemannian isometry at each point is a linear isometric equivalence
-of tangent spaces. Its inverse is the differential of the inverse Riemannian isometry. Together
-with the tangent-bundle diffeomorphism `Diffeomorph.tangent`, this is the tangent-level transport
+The differential of a smooth Riemannian isometry at each point is a linear isometric equivalence of
+tangent spaces. Its inverse is the differential of the inverse Riemannian isometry. Together with
+the tangent-bundle diffeomorphism {name}`Diffeomorph.tangent`, this is the tangent-level transport
 used for initial velocities and velocity lifts of curves.
 
 ## Main definitions and results
 
-* `TauCeti.RiemannianIsometry.mfderivToLinearIsometryEquiv`: the differential as a linear
+* {forward}`TauCeti.RiemannianIsometry.mfderivToLinearIsometryEquiv`: the differential as a linear
   isometric equivalence between tangent spaces.
-* `TauCeti.RiemannianIsometry.mfderivToLinearIsometryEquiv_symm_apply`: the inverse equivalence is
-  the differential of the inverse isometry.
-* `TauCeti.RiemannianIsometry.mfderivToLinearIsometryEquiv_refl_apply`,
-  `TauCeti.RiemannianIsometry.mfderivToLinearIsometryEquiv_trans_apply`: the differential of the
-  identity is the identity, and the chain rule for a composite of isometries.
-* `TauCeti.RiemannianIsometry.continuousAt_inCoordinates_mfderivToLinearIsometryEquiv`: the
+* {forward}`TauCeti.RiemannianIsometry.mfderivToLinearIsometryEquiv_symm_apply`: the inverse
+  equivalence is the differential of the inverse isometry.
+* {forward}`TauCeti.RiemannianIsometry.mfderivToLinearIsometryEquiv_refl_apply`,
+  {forward}`TauCeti.RiemannianIsometry.mfderivToLinearIsometryEquiv_trans_apply`: the differential
+  of the identity is the identity, and the chain rule for a composite of isometries.
+* {forward}`TauCeti.RiemannianIsometry.continuousAt_inCoordinates_mfderivToLinearIsometryEquiv`: the
   differentials are continuous in tangent coordinates.
-* `TauCeti.RiemannianIsometry.toDiffeomorph_tangent_apply`: the tangent-bundle lift has this
-  fibrewise linear-isometry equivalence as its fibre map.
-* `TauCeti.RiemannianIsometry.mfderiv_image_ball`: the differential maps each ball of `T_x M` onto
-  the ball of the same radius about the image of its centre.
-* `TauCeti.mfderiv_smul_image_ball`, `TauCeti.mfderiv_smul_image_ball_of_smul_eq`: the same for the
-  action of a group element whose differential preserves the metric; at a fixed point `x` of the
-  element, every ball about the origin of `T_x M` is invariant.
+* {forward}`TauCeti.RiemannianIsometry.toDiffeomorph_tangent_apply`: the tangent-bundle lift has
+  this fibrewise linear-isometry equivalence as its fibre map.
+* {forward}`TauCeti.RiemannianIsometry.mfderiv_image_ball`: the differential maps each ball of
+  $`T_x M` onto the ball of the same radius about the image of its centre.
+* {forward}`TauCeti.mfderiv_smul_image_ball`, {forward}`TauCeti.mfderiv_smul_image_ball_of_smul_eq`:
+  the same for the action of a group element whose differential preserves the metric; at a fixed
+  point $`x` of the element, every ball about the origin of $`T_x M` is invariant.
 -/
 
 public section
@@ -58,8 +61,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 /-- The differential of a smooth Riemannian isometry at a point, as a linear isometric
 equivalence of tangent spaces. Its underlying linear equivalence is Mathlib's
-`Diffeomorph.mfderivToContinuousLinearEquiv`, bundled isometrically with Mathlib's
-`LinearEquiv.isometryOfInner`. -/
+{name}`Diffeomorph.mfderivToContinuousLinearEquiv`, bundled isometrically with Mathlib's
+{name}`LinearEquiv.isometryOfInner`. -/
 def mfderivToLinearIsometryEquiv (Φ : RiemannianIsometry I J M N) (x : M) :
     TangentSpace I x ≃ₗᵢ[ℝ] TangentSpace J (Φ x) :=
   LinearEquiv.isometryOfInner
@@ -72,7 +75,7 @@ def mfderivToLinearIsometryEquiv (Φ : RiemannianIsometry I J M N) (x : M) :
       exact (congrArg₂ (inner ℝ) (DFunLike.congr_fun he v) (DFunLike.congr_fun he w)).trans
         (Φ.inner_mfderiv x v w)
 
-/-- The underlying function of `mfderivToLinearIsometryEquiv` is the manifold differential. -/
+/-- The underlying function of {name}`mfderivToLinearIsometryEquiv` is the manifold differential. -/
 @[simp]
 theorem coe_mfderivToLinearIsometryEquiv (Φ : RiemannianIsometry I J M N) (x : M) :
     ⇑(Φ.mfderivToLinearIsometryEquiv x) = fun v ↦ mfderiv I J Φ x v := by
@@ -80,7 +83,8 @@ theorem coe_mfderivToLinearIsometryEquiv (Φ : RiemannianIsometry I J M N) (x : 
   exact DFunLike.congr_fun
     (Diffeomorph.mfderivToContinuousLinearEquiv_coe Φ.toDiffeomorph (by simp)) v
 
-/-- Applying `mfderivToLinearIsometryEquiv` is the same as applying the manifold differential. -/
+/-- Applying {name}`mfderivToLinearIsometryEquiv` is the same as applying the manifold differential.
+-/
 @[simp]
 theorem mfderivToLinearIsometryEquiv_apply (Φ : RiemannianIsometry I J M N) (x : M)
     (v : TangentSpace I x) :
@@ -100,8 +104,8 @@ theorem mfderiv_surjective (Φ : RiemannianIsometry I J M N) (x : M) :
   simpa only [coe_mfderivToLinearIsometryEquiv] using
     (Φ.mfderivToLinearIsometryEquiv x).surjective
 
-/-- The differential of a Riemannian isometry at `x` maps the ball of radius `r` about `v` in
-`T_x M` onto the ball of radius `r` about its image in `T_{Φ x} N`. -/
+/-- The differential of a Riemannian isometry at {lean}`x` maps the ball of radius {lean}`r` about
+{lean}`v` in $`T_x M` onto the ball of radius {lean}`r` about its image in $`T_{\Phi x} N`. -/
 @[simp]
 theorem mfderiv_image_ball (Φ : RiemannianIsometry I J M N) (x : M) (v : TangentSpace I x)
     (r : ℝ) :
@@ -110,7 +114,7 @@ theorem mfderiv_image_ball (Φ : RiemannianIsometry I J M N) (x : M) (v : Tangen
     (Φ.mfderivToLinearIsometryEquiv x).image_ball v r
 
 /-- The inverse of the differential equivalence is the differential of the inverse Riemannian
-isometry at `Φ x`. -/
+isometry at {lean}`Φ x`. -/
 @[simp]
 theorem mfderivToLinearIsometryEquiv_symm_apply (Φ : RiemannianIsometry I J M N) (x : M)
     (v : TangentSpace J (Φ x)) :
@@ -146,7 +150,7 @@ variable {G : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G]
   {P : Type*} [TopologicalSpace P] [ChartedSpace H'' P]
   [RiemannianBundle (fun z : P ↦ TangentSpace K z)]
 
-/-- **Chain rule**: the differential of a composite of isometries is the composite of their
+/-- *Chain rule*: the differential of a composite of isometries is the composite of their
 differentials. -/
 theorem mfderivToLinearIsometryEquiv_trans_apply (Φ : RiemannianIsometry I J M N)
     (Ψ : RiemannianIsometry J K N P) (x : M) (v : TangentSpace I x) :
@@ -168,9 +172,9 @@ theorem toDiffeomorph_tangent_apply [IsManifold I 1 M] [IsManifold J 1 N]
   rw [Diffeomorph.coe_tangent, mfderivToLinearIsometryEquiv_apply]
   rfl
 
-/-- **The differentials of a smooth Riemannian isometry are continuous in tangent
-coordinates**: the representation of `dΦ_x` in the tangent coordinates at `x₀` and `Φ x₀` is
-continuous in `x` at `x₀`. -/
+/-- *The differentials of a smooth Riemannian isometry are continuous in tangent coordinates*: the
+representation of $`d\Phi_x` in the tangent coordinates at {lean}`x₀` and {lean}`Φ x₀` is continuous
+in $`x` at {lean}`x₀`. -/
 theorem continuousAt_inCoordinates_mfderivToLinearIsometryEquiv [IsManifold I 1 M]
     [IsManifold J 1 N] (Φ : RiemannianIsometry I J M N) (x₀ : M) :
     ContinuousAt (fun x ↦ ContinuousLinearMap.inCoordinates E (TangentSpace I) F (TangentSpace J)
@@ -194,9 +198,9 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
   {G : Type*} [Group G] [MulAction G M] [ContMDiffConstSMul I ∞ G M] {a : G}
 
-/-- If the differential of the action of `a` preserves the metric, then its differential at `x`
-maps the ball of radius `r` about `v` in `T_x M` onto the ball of radius `r` about its image in
-`T_{a • x} M`. -/
+/-- If the differential of the action of {lean}`a` preserves the metric, then its differential at
+{lean}`x` maps the ball of radius {lean}`r` about {lean}`v` in $`T_x M` onto the ball of radius
+{lean}`r` about its image in $`T_{a \cdot x} M`. -/
 theorem mfderiv_smul_image_ball
     (ha : ∀ (y : M) (v w : TangentSpace I y),
       inner ℝ (mfderiv I I (a • ·) y v) (mfderiv I I (a • ·) y w) = inner ℝ v w)
@@ -206,8 +210,9 @@ theorem mfderiv_smul_image_ball
   rw [RiemannianIsometry.coe_constSMul] at h
   exact h
 
-/-- If the differential of the action of `a` preserves the metric and `a` fixes `x`, then its
-differential at `x` leaves invariant every ball about the origin of `T_x M`. -/
+/-- If the differential of the action of {lean}`a` preserves the metric and {lean}`a` fixes
+{lean}`x`, then its differential at {lean}`x` leaves invariant every ball about the origin of
+$`T_x M`. -/
 theorem mfderiv_smul_image_ball_of_smul_eq
     (ha : ∀ (y : M) (v w : TangentSpace I y),
       inner ℝ (mfderiv I I (a • ·) y v) (mfderiv I I (a • ·) y w) = inner ℝ v w)

@@ -12,26 +12,32 @@ import TauCeti.Geometry.Manifold.Riemannian.Geodesic.Smoothness
 import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.AlongCurve.Bootstrap
 import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvature.Smoothness
 import TauCeti.Geometry.Manifold.VectorBundle.Scalar
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smoothness and gluing of Jacobi fields
 
-On a smooth Riemannian manifold (with or without boundary), every `C²` Jacobi field is smooth, as
+On a smooth Riemannian manifold (with or without boundary), every $`C^2` Jacobi field is smooth, as
 is its covariant derivative. These statements concern the actual tangent-bundle lifts of sections
 along the geodesic. They hold within the parameter set, including the endpoints of nondegenerate
-closed intervals, imply ordinary smoothness at interior parameters, and give piecewise `C^n`
-regularity (`n ≤ ∞`) on nondegenerate closed intervals (`IsJacobiFieldOn.isPiecewiseContMDiffOn`).
+closed intervals, imply ordinary smoothness at interior parameters, and give piecewise $`C^n`
+regularity ($`n \le \infty`) on nondegenerate closed intervals
+({forward (full := TauCeti.Manifold.IsJacobiFieldOn.isPiecewiseContMDiffOn)}`IsJacobiFieldOn.isPiecewiseContMDiffOn`).
 
-Using the boundaryless-free geodesic regularity from `Geodesic.Smoothness`, the Jacobi equation
-makes the second covariant derivative as regular as the field itself. Solving the fixed-chart
-covariant derivative formula for the ordinary derivative upgrades the field and its first covariant
-derivative together, and also glues Jacobi fields across interior vertices of a closed interval when
-their one-sided covariant derivatives agree (`IsJacobiFieldOn.union_Icc`,
-`isJacobiFieldOn_Icc_of_partition`).
+Using the boundaryless-free geodesic regularity from
+{module}`TauCeti.Geometry.Manifold.Riemannian.Geodesic.Smoothness`, the Jacobi equation makes the
+second covariant derivative as regular as the field itself. Solving the fixed-chart covariant
+derivative formula for the ordinary derivative upgrades the field and its first covariant derivative
+together, and also glues Jacobi fields across interior vertices of a closed interval when their
+one-sided covariant derivatives agree
+({forward (full := TauCeti.Manifold.IsJacobiFieldOn.union_Icc)}`IsJacobiFieldOn.union_Icc`,
+{forward (full := TauCeti.Manifold.isJacobiFieldOn_Icc_of_partition)}`isJacobiFieldOn_Icc_of_partition`).
 
 ## References
 
-* J. M. Lee, *Introduction to Riemannian Manifolds*, 2nd ed., Chapter 10.
+* J. M. Lee, _Introduction to Riemannian Manifolds_, 2nd ed., Chapter 10.
 -/
 
 public section
@@ -52,7 +58,7 @@ variable
   [IsContMDiffRiemannianBundle I ∞ E (fun x : M ↦ TangentSpace I x)]
   {γ : ℝ → M} {J : ∀ t, TangentSpace I (γ t)} {s : Set ℝ}
 
-/-- If the lift of a Jacobi field is `C^(n + 1)` within its parameter set, so is the lift of its
+/-- If the lift of a Jacobi field is $`C^{n + 1}` within its parameter set, so is the lift of its
 second covariant derivative. -/
 private theorem IsJacobiFieldOn.contMDiffOn_alongCurveWithin_alongCurveWithin
     (h : IsJacobiFieldOn I γ J s) (n : ℕ)
@@ -103,7 +109,7 @@ private theorem IsJacobiFieldOn.contMDiffOn_nat_pair (h : IsJacobiFieldOn I γ J
       contMDiffOn_succ_of_alongCurveWithin cov γ (alongCurveWithin cov γ J s)
         (by omega) hcov h.uniqueDiffOn hγ' ih.2 hDDJ⟩
 
-/-- A `C²` Jacobi field along a geodesic of a smooth metric is smooth within its
+/-- A $`C^2` Jacobi field along a geodesic of a smooth metric is smooth within its
 parameter set, including at closed interval endpoints. -/
 theorem IsJacobiFieldOn.contMDiffOn_infty (h : IsJacobiFieldOn I γ J s) :
     ContMDiffOn 𝓘(ℝ, ℝ) I.tangent ∞
@@ -126,17 +132,17 @@ theorem IsJacobiFieldOn.contMDiffAt_infty (h : IsJacobiFieldOn I γ J s) {t : �
     ContMDiffAt 𝓘(ℝ, ℝ) I.tangent ∞ (fun r ↦ TotalSpace.mk' E (γ r) (J r)) t :=
   h.contMDiffOn_infty.contMDiffAt ht
 
-/-- Every Jacobi field on `[a, b]` (`a < b`) has a piecewise `C^n` tangent-bundle lift on `[a, b]`
-for every `n ≤ ∞`, without requiring `M` to be boundaryless. -/
+/-- Every Jacobi field on $`[a, b]` ($`a < b`) has a piecewise $`C^n` tangent-bundle lift on
+$`[a, b]` for every $`n \le \infty`, without requiring {lean}`M` to be boundaryless. -/
 theorem IsJacobiFieldOn.isPiecewiseContMDiffOn {n : ℕ∞ω} [ENat.LEInfty n]
     {a b : ℝ} (hab : a < b) (h : IsJacobiFieldOn I γ J (Icc a b)) :
     IsPiecewiseContMDiffOn I.tangent n (fun r ↦ TotalSpace.mk' E (γ r) (J r)) a b :=
   .of_contMDiffOn hab (h.contMDiffOn_infty.of_le ENat.LEInfty.out)
 
-/-- **Two-piece Jacobi gluing.** If `γ` is a geodesic on `[a, b]` and `V` is a Jacobi field on
-`[a, c]` and on `[c, b]` whose left and right covariant derivatives agree at `c` when `a < c < b`,
-then `V` is a Jacobi field on `[a, b]`. When `c ≤ a` or `b ≤ c`, one piece already covers
-`[a, b]`. -/
+/-- *Two-piece Jacobi gluing.* If {lean}`γ` is a geodesic on $`[a, b]` and {lean}`V` is a Jacobi
+field on $`[a, c]` and on $`[c, b]` whose left and right covariant derivatives agree at {lean}`c`
+when $`a < c < b`, then {lean}`V` is a Jacobi field on $`[a, b]`. When $`c \le a` or $`b \le c`, one
+piece already covers $`[a, b]`. -/
 theorem IsJacobiFieldOn.union_Icc {V : ∀ t, TangentSpace I (γ t)} {a c b : ℝ}
     (h₁ : IsJacobiFieldOn I γ V (Icc a c)) (h₂ : IsJacobiFieldOn I γ V (Icc c b))
     (hγ : IsGeodesicCurveOn I γ (Icc a b))
@@ -194,9 +200,10 @@ theorem IsJacobiFieldOn.union_Icc {V : ∀ t, TangentSpace I (γ t)} {a c b : �
       ← hvel₂ r ⟨hcr, hr.2⟩]
     exact h₂.equation r ⟨hcr, hr.2⟩
 
-/-- **Partition Jacobi gluing.** If `γ` is a geodesic on `[a, b]` and `V` solves the Jacobi
-equation on each closed piece of a strict partition `τ` of `[a, b]` with matching one-sided
-covariant derivatives at every interior vertex, then `V` is an unbroken Jacobi field on `[a, b]`. -/
+/-- *Partition Jacobi gluing.* If {lean}`γ` is a geodesic on $`[a, b]` and {lean}`V` solves the
+Jacobi equation on each closed piece of a strict partition {lean}`τ` of $`[a, b]` with matching
+one-sided covariant derivatives at every interior vertex, then {lean}`V` is an unbroken Jacobi field
+on $`[a, b]`. -/
 theorem isJacobiFieldOn_Icc_of_partition {V : ∀ t, TangentSpace I (γ t)}
     {a b : ℝ} {k : ℕ} (τ : Fin (k + 2) → ℝ) (hτa : τ 0 = a) (hτb : τ (Fin.last (k + 1)) = b)
     (hτ : ∀ i : Fin (k + 1), τ i.castSucc < τ i.succ)

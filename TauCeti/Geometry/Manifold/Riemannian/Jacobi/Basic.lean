@@ -16,22 +16,25 @@ import TauCeti.Geometry.Manifold.VectorBundle.Scalar
 import TauCeti.Geometry.Manifold.VectorBundle.SectionAlongMap.Regularity
 import Mathlib.Analysis.Calculus.MeanValue
 
+set_option doc.verso true
+
 /-!
 # Jacobi fields and their conserved Wronskian
 
-A Jacobi field is a `C²` tangent field along a geodesic satisfying
-`D²J + R(J, γ')γ' = 0`. Both derivatives are the native covariant derivatives within
+A Jacobi field is a $`C^2` tangent field along a geodesic satisfying
+$`D^2J + R(J, \gamma')\gamma' = 0`. Both derivatives are the native covariant derivatives within
 the stated parameter set, so closed nondegenerate intervals are allowed. The section
 retains its original tangent-space fibres and is not required to extend to an ambient field.
 
-The Jacobi equation is linear, is unchanged by restriction to sets with unique derivatives,
-and depends only on the curve and tangent-bundle lift on its parameter set. For two solutions,
-the Wronskian `⟨DJ, K⟩ - ⟨J, DK⟩` is constant on every preconnected parameter set. This
-conservation law is the bilinear identity underlying the symmetry of the geodesic index form.
+The Jacobi equation is linear, is unchanged by restriction to sets with unique derivatives, and
+depends only on the curve and tangent-bundle lift on its parameter set. For two solutions, the
+Wronskian $`\langle DJ, K\rangle - \langle J, DK\rangle` is constant on every preconnected parameter
+set. This conservation law is the bilinear identity underlying the symmetry of the geodesic index
+form.
 
 ## References
 
-* J. M. Lee, *Introduction to Riemannian Manifolds*, 2nd ed., Springer GTM 176 (2018),
+* J. M. Lee, _Introduction to Riemannian Manifolds_, 2nd ed., Springer GTM 176 (2018),
   Chapter 10 (Jacobi fields and the Wronskian identity).
 -/
 
@@ -54,15 +57,16 @@ variable
   {γ : ℝ → M} {V W : ∀ t, TangentSpace I (γ t)} {s u : Set ℝ} {t : ℝ}
 
 variable (I γ V s) in
-/-- A `C²` Jacobi field along a geodesic on `s`, for the Levi-Civita connection.
+/-- A $`C^2` Jacobi field along a geodesic on {lean}`s`, for the Levi-Civita connection.
 The geodesic supplies the unique-derivative hypothesis on the parameter set. -/
 structure IsJacobiFieldOn : Prop where
   /-- The base curve is a geodesic on the parameter set. -/
   isGeodesicCurveOn : IsGeodesicCurveOn I γ s
-  /-- The section is `C²` as a map to the tangent bundle. -/
+  /-- The section is $`C^2` as a map to the tangent bundle. -/
   contMDiffOn : ContMDiffOn 𝓘(ℝ, ℝ) I.tangent 2
     (fun r ↦ TotalSpace.mk' E (γ r) (V r)) s
-  /-- The Jacobi equation, with the convention `R(X,Y)Z = [∇_X,∇_Y]Z - ∇_[X,Y]Z`. -/
+  /-- The Jacobi equation, with the convention $`R(X,Y)Z = [\nabla_X,\nabla_Y]Z - \nabla_{[X,Y]}Z`.
+-/
   equation : ∀ r ∈ s,
     alongCurveWithin (leviCivitaConnection I M) γ
         (alongCurveWithin (leviCivitaConnection I M) γ V s) s r +
@@ -93,7 +97,7 @@ theorem IsJacobiFieldOn.differentiableWithinAt_sectionCoord
     ((h.contMDiffOn t ht).mdifferentiableWithinAt (by norm_num))
     (FiberBundle.mem_baseSet_trivializationAt E (TangentSpace I) (γ t))
 
-/-- The first covariant derivative of a Jacobi field has a `C¹` tangent-bundle lift. -/
+/-- The first covariant derivative of a Jacobi field has a $`C^1` tangent-bundle lift. -/
 theorem IsJacobiFieldOn.contMDiffOn_alongCurveWithin (h : IsJacobiFieldOn I γ V s) :
     ContMDiffOn 𝓘(ℝ, ℝ) I.tangent 1
       (fun r ↦ TotalSpace.mk' E (γ r)
@@ -145,9 +149,9 @@ theorem IsJacobiFieldOn.const_smul (h : IsJacobiFieldOn I γ V s) (c : ℝ) :
     simpa only [alongCurveWithin_const_smul, map_smul, LinearMap.smul_apply, ← smul_add,
       smul_zero] using congrArg (c • ·) (h.equation r hr)
 
-/-- Being a Jacobi field on `s` depends only on the curve and the tangent-bundle lift of the field
-on `s`. This transports Jacobi fields across curves that agree on `s`, such as a geodesic and its
-reparametrized maximal geodesic. -/
+/-- Being a Jacobi field on {lean}`s` depends only on the curve and the tangent-bundle lift of the
+field on {lean}`s`. This transports Jacobi fields across curves that agree on {lean}`s`, such as a
+geodesic and its reparametrized maximal geodesic. -/
 theorem IsJacobiFieldOn.congr_totalSpace
     {δ : ℝ → M} {W : ∀ t, TangentSpace I (δ t)}
     (h : IsJacobiFieldOn I γ V s)
@@ -248,8 +252,10 @@ theorem IsJacobiFieldOn.mono (h : IsJacobiFieldOn I γ V s)
   rw [hvel]
   exact h.equation r (hus hr)
 
-/-- The pairing `⟪D_t V, W⟫` of a Jacobi field with a differentiable field has derivative
-`⟪D_t V, D_t W⟫ - ⟪R(V, γ')γ', W⟫`. -/
+/-- The pairing $`\langle\!\langle D_t V, W\rangle\!\rangle` of a Jacobi field with a differentiable
+field has derivative
+$`\langle\!\langle D_t V, D_t W\rangle\!\rangle - \langle\!\langle R(V, \gamma')\gamma', W\rangle\!\rangle`.
+-/
 theorem IsJacobiFieldOn.hasDerivWithinAt_inner_alongCurveWithin
     (h : IsJacobiFieldOn I γ V s) {t : ℝ} (ht : t ∈ s)
     (hW : MDifferentiableWithinAt 𝓘(ℝ, ℝ) I.tangent
@@ -296,8 +302,8 @@ theorem IsJacobiFieldOn.hasDerivWithinAt_wronskian (hV : IsJacobiFieldOn I γ V 
   simp only [inner_neg_left, inner_neg_right, hcurv]
   ring
 
-/-- **Conservation of the Jacobi Wronskian.** For two Jacobi fields on a preconnected
-parameter set, `⟨DV, W⟩ - ⟨V, DW⟩` has the same value at any two parameters. -/
+/-- *Conservation of the Jacobi Wronskian.* For two Jacobi fields on a preconnected parameter set,
+$`\langle DV, W\rangle - \langle V, DW\rangle` has the same value at any two parameters. -/
 theorem IsJacobiFieldOn.wronskian_eq (hV : IsJacobiFieldOn I γ V s)
     (hW : IsJacobiFieldOn I γ W s) (hs : IsPreconnected s) {a b : ℝ}
     (ha : a ∈ s) (hb : b ∈ s) :

@@ -8,6 +8,8 @@ module
 public import TauCeti.Geometry.Manifold.Riemannian.Immersion.TangentialTrace
 public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvature.Ricci
 
+set_option doc.verso true
+
 /-!
 # Continuity of the tangential Ricci trace
 

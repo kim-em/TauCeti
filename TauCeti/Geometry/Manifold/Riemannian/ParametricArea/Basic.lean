@@ -10,24 +10,27 @@ public import TauCeti.Analysis.InnerProductSpace.UnitarilyInvariantSeminorm.Frob
 public import Mathlib.MeasureTheory.Integral.Bochner.Basic
 import TauCeti.Analysis.InnerProductSpace.Gram.Pair
 import TauCeti.Analysis.InnerProductSpace.NormDet.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Parametric area and Dirichlet energy
 
-The parametric area of a map from a finite-dimensional Euclidean domain is the integral
-of the Riemannian Jacobian. Its Dirichlet energy density is half the squared Frobenius
-norm of its manifold derivative. In dimension two area is at most energy. Area only depends on
-the germs of the map at almost every point of the carrier, vanishes for constant maps, and is
-invariant under linear changes of parameters.
-If the parametrization is differentiable almost everywhere on the carrier and the outer map is
-differentiable with differential norm at most `C` at the corresponding image points, the area
-of the composite is at most `C ^ dim F` times the original area.
-The estimate `parametricAreaOn_le_mul_volume_of_directional_bound` bounds area in domain
-dimension `n + 1` by a directional bound times a uniform bound to the power `n` times volume.
+The parametric area of a map from a finite-dimensional Euclidean domain is the integral of the
+Riemannian Jacobian. Its Dirichlet energy density is half the squared Frobenius norm of its manifold
+derivative. In dimension two area is at most energy. Area only depends on the germs of the map at
+almost every point of the carrier, vanishes for constant maps, and is invariant under linear changes
+of parameters. If the parametrization is differentiable almost everywhere on the carrier and the
+outer map is differentiable with differential norm at most $`C` at the corresponding image points,
+the area of the composite is at most $`C^{\dim F}` times the original area. The estimate
+{forward (full := TauCeti.parametricAreaOn_le_mul_volume_of_directional_bound)}`parametricAreaOn_le_mul_volume_of_directional_bound`
+bounds area in domain dimension $`n + 1` by a directional bound times a uniform bound to the power
+$`n` times volume.
 
 ## References
 
-* J. Morgan and G. Tian, *Ricci Flow and the Poincaré Conjecture*, §18.3.
+* J. Morgan and G. Tian, _Ricci Flow and the Poincaré Conjecture_, §18.3.
 * https://github.com/frenzymath/lean-eval-submissions
 * https://github.com/frenzymath/PoincareConjecture
 -/
@@ -144,11 +147,13 @@ theorem parametricAreaOn_eq_lintegral {ι : Type*} [Fintype ι]
   unfold parametricAreaOn
   simp only [riemannianJacobian_eq_normDet]
 
-/-- Suppose that almost everywhere on `s`, `f` is differentiable and `g` is differentiable at
-`f x` with differential norm at most `C`. Then the composite area is at most `C ^ dim F` times
-the original area. This extends the planar integration step in
-[`m67PostcomposeDisk_area_le`](https://github.com/frenzymath/lean-eval-submissions/blob/4e26ba44d2a12aea8ab6b676307e8ef99c51298e/submissions/poincare_3d_smooth/Submission/PoincareLib/Geometry/RicciFlow/Extinction/Width/Transport/Event/Geometry.lean#L60)
-to arbitrary dimension. -/
+/-- Suppose that almost everywhere on {lean}`s`, {lean}`f` is differentiable and {lean}`g` is
+differentiable at $`f(x)` with differential norm at most {lean}`C`. Then the composite area is at
+most $`C^{\dim F}` times the original area. This extends the planar integration step in
+[m67PostcomposeDisk_area_le][Geometry-60] to arbitrary dimension.
+
+[Geometry-60]: https://github.com/frenzymath/lean-eval-submissions/blob/4e26ba44d2a12aea8ab6b676307e8ef99c51298e/submissions/poincare_3d_smooth/Submission/PoincareLib/Geometry/RicciFlow/Extinction/Width/Transport/Event/Geometry.lean#L60
+-/
 theorem _root_.Filter.Eventually.parametricAreaOn_postcomp_le {E' H' N : Type*}
     [NormedAddCommGroup E'] [NormedSpace ℝ E'] [TopologicalSpace H']
     {J : ModelWithCorners ℝ E' H'} [TopologicalSpace N] [ChartedSpace H' N]
@@ -251,8 +256,8 @@ theorem parametricAreaOn_comp_continuousLinearEquiv {G : Type*}
         rw [parametricAreaOn_eq_lintegral e f s, e.addHaar_eq_volume]
         simp only [b, riemannianJacobian_eq_normDet]
 
-/-- Parametric area is invariant under dilation of the parameters: precomposing with `x ↦ c • x`
-for `c ≠ 0` and pulling the carrier back along it gives the same area. -/
+/-- Parametric area is invariant under dilation of the parameters: precomposing with
+$`x \mapsto c \cdot x` for $`c \ne 0` and pulling the carrier back along it gives the same area. -/
 theorem parametricAreaOn_comp_smul {c : ℝ} (hc : c ≠ 0) (f : F → M) (s : Set F) :
     parametricAreaOn I (fun x ↦ f (c • x)) ((c • ·) ⁻¹' s) = parametricAreaOn I f s :=
   parametricAreaOn_comp_continuousLinearEquiv (ContinuousLinearEquiv.smulLeft (Units.mk0 c hc)) f s

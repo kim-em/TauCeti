@@ -14,62 +14,66 @@ public import TauCeti.Geometry.Manifold.Riemannian.Section
 public import Mathlib.MeasureTheory.Group.Integral
 public import TauCeti.RepresentationTheory.Compact.Haar
 import TauCeti.Geometry.Manifold.VectorBundle.Riemannian.Existence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Invariant Riemannian metrics for finite and compact group actions
 
 Average the pullbacks of a Riemannian metric over a group acting by diffeomorphisms. The result is
 a metric preserved by every element of the group, including elements acting trivially. Its
-regularity is `C^n` when the metric is `C^n` and the action is `C^(n+1)`. In particular a smooth
+regularity is $`C^n` when the metric is $`C^n` and the action is $`C^{n+1}`. In particular a smooth
 action of a finite group, or of a compact Lie group, admits a smooth
 invariant metric whenever the manifold admits a smooth metric.
 
-For a finite group, `TauCeti.averageRiemannianMetric` is the arithmetic mean of the pulled-back
-metrics; it combines `TauCeti.meanRiemannianMetric` with
-`Bundle.ContMDiffRiemannianMetric.pullback`. Such metrics give invariant orthonormal frame
+For a finite group, {forward}`TauCeti.averageRiemannianMetric` is the arithmetic mean of the
+pulled-back metrics; it combines {name}`TauCeti.meanRiemannianMetric` with
+{name}`Bundle.ContMDiffRiemannianMetric.pullback`. Such metrics give invariant orthonormal frame
 bundles on finite quotient charts.
 
-For a compact manifold `G` acting jointly `C^(n+1)` on a manifold `M`, and a
-probability measure `μ` on `G`, `TauCeti.measureAverageRiemannianMetric J μ g` is the metric
+For a compact manifold $`G` acting jointly $`C^{n+1}` on a manifold $`M`, and a
+probability measure $`\mu` on $`G`, {forward}`TauCeti.measureAverageRiemannianMetric`, applied to
+the model $`J` of $`G`, to $`\mu` and to a metric $`g` on $`M`, is the metric
 
-`⟨v, w⟩_x = ∫ g_{a • x}(d(a •)_x v, d(a •)_x w) dμ(a)`.
+$`\langle v, w \rangle_x = \int g_{a \bullet x}\left(d(a \bullet)_x v, d(a \bullet)_x w\right) \, d\mu(a)`.
 
-It is positive definite because each `d(a •)_x` is invertible. It is `C^n` because, read in a
-bundle chart, the pulled-back forms depend `C^n` on the point and the group element
-(`Bundle.contMDiffAt_trivializationAt_bilinearForm_pullback`), so their average is `C^n` by
-differentiation under the integral over the compact parameter manifold `G`
-(`TauCeti.contMDiffAt_parametric_integral`). When `μ` is right-invariant, for instance the
-normalized Haar measure `TauCeti.haarProb`, every element of `G` acts by an isometry of the
+It is positive definite because each $`d(a \cdot)_x` is invertible. It is $`C^n` because, read in a
+bundle chart, the pulled-back forms depend $`C^n` on the point and the group element
+({name}`Bundle.contMDiffAt_trivializationAt_bilinearForm_pullback`), so their average is $`C^n` by
+differentiation under the integral over the compact parameter manifold $`G`
+({name}`TauCeti.contMDiffAt_parametric_integral`). When $`\mu` is right-invariant, for instance the
+normalized Haar measure {name}`TauCeti.haarProb`, every element of $`G` acts by an isometry of the
 averaged metric, and an already invariant metric is unchanged by averaging. A compact Lie group
 acting smoothly by symplectomorphisms thus has an invariant metric, the input from which an
 invariant compatible almost complex structure is obtained by polar normalization.
 
 ## Main definitions
 
-* `TauCeti.averageRiemannianMetric`: the average of a metric over a finite group action.
-* `TauCeti.measureAverageRiemannianMetric`: the average of a metric over a compact group action
-  against a probability measure on the group.
+* {forward}`TauCeti.averageRiemannianMetric`: the average of a metric over a finite group action.
+* {forward}`TauCeti.measureAverageRiemannianMetric`: the average of a metric over a compact group
+  action against a probability measure on the group.
 
 ## Main results
 
-* `TauCeti.averageRiemannianMetric_inner_mfderiv`,
-  `TauCeti.measureAverageRiemannianMetric_inner_mfderiv`: the group acts by isometries of the
-  averaged metric.
-* `TauCeti.averageRiemannianMetric_eq_self_iff`,
-  `TauCeti.measureAverageRiemannianMetric_eq_self_iff`: averaging fixes exactly the invariant
-  metrics.
-* `TauCeti.exists_contMDiffRiemannianMetric_inner_mfderiv`: a compact topological group that is a
-  manifold, acting jointly `C^(n+1)` on a finite-dimensional manifold with a `C^n`
-  metric, preserves some `C^n` metric.
-* `TauCeti.of_forall_riemannianBundle_inner_mfderiv`: to prove a statement about a smooth action
-  of such a group on a σ-compact Hausdorff manifold, it suffices to prove it for every smooth
+* {forward}`TauCeti.averageRiemannianMetric_inner_mfderiv`,
+  {forward}`TauCeti.measureAverageRiemannianMetric_inner_mfderiv`: the group acts by isometries of
+  the averaged metric.
+* {forward}`TauCeti.averageRiemannianMetric_eq_self_iff`,
+  {forward}`TauCeti.measureAverageRiemannianMetric_eq_self_iff`: averaging fixes exactly the
+  invariant metrics.
+* {forward}`TauCeti.exists_contMDiffRiemannianMetric_inner_mfderiv`: a compact topological group
+  that is a manifold, acting jointly $`C^{n+1}` on a finite-dimensional manifold with a $`C^n`
+  metric, preserves some $`C^n` metric.
+* {forward}`TauCeti.of_forall_riemannianBundle_inner_mfderiv`: to prove a statement about a smooth
+  action of such a group on a σ-compact Hausdorff manifold, it suffices to prove it for every smooth
   Riemannian metric preserved by the action.
 
 ## References
 
-* A. Adem, J. Leida and Y. Ruan, *Orbifolds and Stringy Topology*, Cambridge University Press
+* A. Adem, J. Leida and Y. Ruan, _Orbifolds and Stringy Topology_, Cambridge University Press
   (2007), Chapter 1, for invariant metrics on finite quotient charts.
-* G. E. Bredon, *Introduction to Compact Transformation Groups*, Academic Press (1972),
+* G. E. Bredon, _Introduction to Compact Transformation Groups_, Academic Press (1972),
   Chapter VI, for invariant Riemannian metrics of smooth compact group actions.
 -/
 
@@ -80,8 +84,8 @@ open scoped Manifold ContDiff
 
 namespace TauCeti
 
-/-- Pulling a metric back along `a • ·` and then along `b • ·` is pulling it back along
-`(b * a) • ·`. -/
+/-- Pulling a metric back along $`a \cdot \cdot` and then along $`b \cdot \cdot` is pulling it back
+along $`(b \cdot a) \cdot \cdot`. -/
 private theorem inner_mfderiv_smul_mfderiv_smul {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I 1 M] {n : ℕ∞ω}
@@ -182,8 +186,8 @@ private local instance : NormedSpace ℝ (E →L[ℝ] ℝ) := ContinuousLinearMa
 
 variable {G : Type*} [Group G] [MulAction G M] {n : ℕ∞}
 
-/-- The pullback `(v, w) ↦ g_{a x}(d(a •)_x v, d(a •)_x w)` of a metric by the action of `a`,
-read as a bilinear form on the model vector space. -/
+/-- The pullback $`(v, w) \mapsto g_{a x}(d(a \cdot)_x v, d(a \cdot)_x w)` of a metric by the action
+of {lean}`a`, read as a bilinear form on the model vector space. -/
 private def pullbackSMulInner (g : ContMDiffRiemannianMetric I n E (TangentSpace I : M → Type _))
     (a : G) (x : M) : E →L[ℝ] E →L[ℝ] ℝ :=
   -- `TangentSpace I x` is definitionally `E`. The `@id` ascription reads the form on `T_x M` as a
@@ -199,8 +203,8 @@ variable {E' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E']
 
 include J
 
-/-- In the trivialization at `x₀`, the pullbacks of a metric by the action are jointly `C^n` in
-the point and the group element. -/
+/-- In the trivialization at {lean}`x₀`, the pullbacks of a metric by the action are jointly $`C^n`
+in the point and the group element. -/
 private theorem contMDiffAt_trivializationAt_pullbackSMul
     (g : ContMDiffRiemannianMetric I n E (TangentSpace I : M → Type _)) (x₀ : M) (a₀ : G) :
     ContMDiffAt (I.prod J) 𝓘(ℝ, E →L[ℝ] E →L[ℝ] ℝ) n
@@ -264,7 +268,7 @@ private theorem averageInner_apply
 
 variable [IsManifold I n M] [IsManifold J n G]
 
-/-- The averaged forms are a `C^n` section of the bundle of bilinear forms. -/
+/-- The averaged forms are a $`C^n` section of the bundle of bilinear forms. -/
 private theorem contMDiff_averageInner
     (g : ContMDiffRiemannianMetric I n E (TangentSpace I : M → Type _)) :
     ContMDiff I (I.prod 𝓘(ℝ, E →L[ℝ] E →L[ℝ] ℝ)) n
@@ -289,16 +293,17 @@ private theorem contMDiff_averageInner
 
 variable [FiniteDimensional ℝ E]
 
-/-- **The average of a Riemannian metric over a compact group action.** For a group `G` acting
-jointly `C^(n+1)` on a finite-dimensional manifold `M`, with `G` a compact manifold
-carrying a probability measure `μ`, this is the `C^n` metric
+/-- *The average of a Riemannian metric over a compact group action.* For a group {lean}`G` acting
+jointly $`C^{n+1}` on a finite-dimensional manifold {lean}`M`, with {lean}`G` a compact manifold
+carrying a probability measure {lean}`μ`, this is the $`C^n` metric
 
-`⟨v, w⟩_x = ∫ g_{a • x}(d(a •)_x v, d(a •)_x w) dμ(a)`.
+$`\langle v, w \rangle_x = \int g_{a \bullet x}\left(d(a \bullet)_x v, d(a \bullet)_x w\right) \, d\mu(a)`.
 
-When `μ` is right-invariant, for instance the normalized Haar measure `TauCeti.haarProb`, every
-element of `G` acts by an isometry of it
-(`TauCeti.measureAverageRiemannianMetric_inner_mfderiv`), and it agrees with `g` exactly when `g`
-is already invariant (`TauCeti.measureAverageRiemannianMetric_eq_self_iff`). -/
+When {lean}`μ` is right-invariant, for instance the normalized Haar measure
+{name}`TauCeti.haarProb`, every element of {lean}`G` acts by an isometry of it
+({forward}`TauCeti.measureAverageRiemannianMetric_inner_mfderiv`), and it agrees with {lean}`g`
+exactly when {lean}`g` is already invariant
+({forward}`TauCeti.measureAverageRiemannianMetric_eq_self_iff`). -/
 def measureAverageRiemannianMetric
     (g : ContMDiffRiemannianMetric I n E (TangentSpace I : M → Type _)) :
     ContMDiffRiemannianMetric I n E (TangentSpace I : M → Type _) :=
@@ -380,9 +385,9 @@ theorem measureAverageRiemannianMetric_idempotent
 
 omit [MeasurableSpace G] [OpensMeasurableSpace G] [IsProbabilityMeasure μ] [MeasurableMul G]
   [μ.IsMulRightInvariant] in
-/-- **Invariant metrics for compact group actions.** If a compact topological group that is a
-manifold acts jointly `C^(n+1)` on a finite-dimensional manifold that carries a
-`C^n` Riemannian metric, then that manifold carries a `C^n` Riemannian metric for which every
+/-- *Invariant metrics for compact group actions.* If a compact topological group that is a
+manifold acts jointly $`C^{n+1}` on a finite-dimensional manifold that carries a
+$`C^n` Riemannian metric, then that manifold carries a $`C^n` Riemannian metric for which every
 element of the group acts by isometries. -/
 theorem exists_contMDiffRiemannianMetric_inner_mfderiv [IsTopologicalGroup G]
     (g : ContMDiffRiemannianMetric I n E (TangentSpace I : M → Type _)) :
@@ -408,7 +413,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 
 include J
 
-/-- **Reduction to an invariant smooth metric.** A compact group acting smoothly on a σ-compact
+/-- *Reduction to an invariant smooth metric.* A compact group acting smoothly on a σ-compact
 Hausdorff manifold preserves a smooth Riemannian metric, the Haar average of the
 pullbacks of any smooth metric. So to prove a statement it suffices to prove it for an arbitrary
 smooth Riemannian metric preserved by the action. -/

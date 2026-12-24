@@ -12,23 +12,27 @@ import TauCeti.Geometry.Manifold.Riemannian.Geodesic.Normal.Segment.Homotopy
 import TauCeti.Geometry.Manifold.Riemannian.PiecewisePath
 import TauCeti.Topology.Circle.AddCircle
 import TauCeti.Topology.Circle.Metric
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth approximation of compact families by sampled geodesic polygons
 
-On a compact Riemannian manifold, sample every loop of a compact family on the
-same mesh and interpolate with collared short geodesics. The smooth loops vary
-continuously in the compact-open topology. The approximation agrees with the
-input at the mesh points and the family homotopy fixes those points.
-For an input loop that is `C¹` after composition with `Circle.exp`,
-`exists_smoothLoopFamily_dist_lt_homotopicRel` bounds the length of its smooth approximation
-over one period by the length of the input over that period.
-The theorem `exists_finite_smoothLoop_net` gives a finite net of smooth loops for every
-compact family and every positive tolerance in the sup distance.
+On a compact Riemannian manifold, sample every loop of a compact family on the same mesh and
+interpolate with collared short geodesics. The smooth loops vary continuously in the compact-open
+topology. The approximation agrees with the input at the mesh points and the family homotopy fixes
+those points. For an input loop that is $`C^1` after composition with {name}`Circle.exp`,
+{forward (full := TauCeti.Manifold.exists_smoothLoopFamily_dist_lt_homotopicRel)}`exists_smoothLoopFamily_dist_lt_homotopicRel`
+bounds the length of its smooth approximation over one period by the length of the input over that
+period. The theorem
+{forward (full := TauCeti.Manifold.exists_finite_smoothLoop_net)}`exists_finite_smoothLoop_net`
+gives a finite net of smooth loops for every compact family and every positive tolerance in the sup
+distance.
 
 ## References
 
-* J. Morgan and G. Tian, *Ricci Flow and the Poincaré Conjecture*, §19.7.
+* J. Morgan and G. Tian, _Ricci Flow and the Poincaré Conjecture_, §19.7.
 * [lean-eval-submissions](https://github.com/frenzymath/lean-eval-submissions)
 * [PoincareConjecture](https://github.com/frenzymath/PoincareConjecture)
 -/
@@ -50,7 +54,7 @@ variable
   {X : Type*} [TopologicalSpace X] (f : C(X, C(Circle, M)))
   {r : ℝ} (hr : ∀ q : M, IsNormalDomain I M q (ball 0 r))
 
-/-- The angular coordinate of a real mesh index for a subdivision into `n` arcs. -/
+/-- The angular coordinate of a real mesh index for a subdivision into {lean}`n` arcs. -/
 private def meshAngle (n : ℕ) (t : ℝ) : ℝ :=
   t * (2 * π / n)
 
@@ -249,7 +253,7 @@ public section
 compact family of loops gives a continuous family of smooth loops.
 These loops agree with the original family at the samples, are uniformly close in the
 sup distance, and are homotopic to the original family relative to the samples.
-The approximation of each `C¹` input loop has length no greater than the input. -/
+The approximation of each $`C^1` input loop has length no greater than the input. -/
 theorem exists_smoothLoopFamily_dist_lt_homotopicRel [CompactSpace M] [CompactSpace X] {ε : ℝ}
     (hε : 0 < ε) :
     ∃ N : ℕ, 0 < N ∧ ∀ n ≥ N, ∃ g : C(X, C(Circle, M)),

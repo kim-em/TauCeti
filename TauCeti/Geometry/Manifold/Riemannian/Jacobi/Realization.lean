@@ -13,6 +13,9 @@ import TauCeti.Geometry.Manifold.Riemannian.Geodesic.InitialData
 import TauCeti.Geometry.Manifold.Riemannian.Jacobi.Flow
 import TauCeti.Geometry.Manifold.Riemannian.Jacobi.Reparametrization
 import TauCeti.Geometry.Manifold.Riemannian.Jacobi.Uniqueness
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Realizing Jacobi fields by geodesic variations
@@ -21,34 +24,38 @@ Every Jacobi field along a geodesic on a preconnected parameter set is the varia
 smooth family of geodesics obtained by varying the initial position and velocity at a chosen base
 parameter. Around each compact subset of the parameter set, this family is jointly smooth on a
 product of open sets and all its curves are geodesics on a common open time domain. When the
-parameter set itself is compact (for instance a closed interval `[a, b]`), a single smooth geodesic
+parameter set itself is compact (for instance a closed interval $`[a, b]`), a single smooth geodesic
 variation covers the entire parameter set. No completeness is required: the common domain comes
 from openness of the natural geodesic-flow domain and compactness of the chosen time set.
 
 The variation realizes the given field and therefore its covariant velocity. Endpoint values are
 prescribed only to first order by the field; the nearby geodesics need not have fixed endpoints.
 
-The initial-state construction uses `TangentSpace.exists_smooth_initialData`. Along a maximal
-geodesic containing zero, this directly feeds into the geodesic-flow variation in `Jacobi.Flow` and
-initial-data uniqueness (`IsJacobiFieldOn.eq_of_eq_of_alongCurveWithin_eq`). Along an arbitrary
-geodesic on a preconnected set, `IsGeodesicCurveOn.maximalGeodesic_sub_eq_of_isPreconnected`
+The initial-state construction uses {name}`TangentSpace.exists_smooth_initialData`. Along a maximal
+geodesic containing zero, this directly feeds into the geodesic-flow variation in
+{module}`TauCeti.Geometry.Manifold.Riemannian.Jacobi.Flow` and initial-data uniqueness
+({name (full := TauCeti.Manifold.IsJacobiFieldOn.eq_of_eq_of_alongCurveWithin_eq)}`IsJacobiFieldOn.eq_of_eq_of_alongCurveWithin_eq`).
+Along an arbitrary geodesic on a preconnected set,
+{name (full := TauCeti.Manifold.IsGeodesicCurveOn.maximalGeodesic_sub_eq_of_isPreconnected)}`IsGeodesicCurveOn.maximalGeodesic_sub_eq_of_isPreconnected`
 identifies the central curve on the parameter set with a time-translated maximal geodesic.
 
 ## Main results
 
-* `IsJacobiFieldOn.exists_geodesicVariation_maximalGeodesic_of_isCompact_of_subset`:
-  realization of a Jacobi field along `maximalGeodesic I M p v` around a compact subset, with
-  `F 0 = maximalGeodesic I M p v` globally on `ℝ`.
-* `IsJacobiFieldOn.exists_geodesicVariation_of_isCompact_of_subset`: realization of a Jacobi field
-  along any geodesic on a preconnected parameter set around any compact subset.
-* `IsJacobiFieldOn.exists_geodesicVariation_of_isCompact`: realization of a Jacobi field along any
-  geodesic on a compact preconnected parameter set on an open neighbourhood of the whole set.
+* {forward (full := TauCeti.Manifold.IsJacobiFieldOn.exists_geodesicVariation_maximalGeodesic_of_isCompact_of_subset)}`IsJacobiFieldOn.exists_geodesicVariation_maximalGeodesic_of_isCompact_of_subset`:
+  realization of a Jacobi field along $`\operatorname{maximalGeodesic}(I, M, p, v)` around a compact
+  subset, with $`F(0) = \operatorname{maximalGeodesic}(I, M, p, v)` globally on $`\mathbb{R}`.
+* {forward (full := TauCeti.Manifold.IsJacobiFieldOn.exists_geodesicVariation_of_isCompact_of_subset)}`IsJacobiFieldOn.exists_geodesicVariation_of_isCompact_of_subset`:
+  realization of a Jacobi field along any geodesic on a preconnected parameter set around any
+  compact subset.
+* {forward (full := TauCeti.Manifold.IsJacobiFieldOn.exists_geodesicVariation_of_isCompact)}`IsJacobiFieldOn.exists_geodesicVariation_of_isCompact`:
+  realization of a Jacobi field along any geodesic on a compact preconnected parameter set on an
+  open neighbourhood of the whole set.
 
 ## References
 
-* J. M. Lee, *Introduction to Riemannian Manifolds*, 2nd ed., Springer GTM 176 (2018), Chapter 10,
+* J. M. Lee, _Introduction to Riemannian Manifolds_, 2nd ed., Springer GTM 176 (2018), Chapter 10,
   Theorem 10.4 (realization of Jacobi fields by variations through geodesics).
-* M. P. do Carmo, *Riemannian Geometry*, Birkhäuser (1992), Chapter 5, Proposition 2.4.
+* M. P. do Carmo, _Riemannian Geometry_, Birkhäuser (1992), Chapter 5, Proposition 2.4.
 -/
 
 public section
@@ -68,9 +75,9 @@ variable
   [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
   [IsContMDiffRiemannianBundle I ∞ E (fun x : M ↦ TangentSpace I x)]
 
-/-- Construct a smooth geodesic variation of `maximalGeodesic I M p v` around a compact subset of
-its natural interval whose variation field on `geodesicInterval I M p v` has prescribed initial
-value `u` and initial covariant derivative `w`. -/
+/-- Construct a smooth geodesic variation of {lean}`maximalGeodesic I M p v` around a compact subset
+of its natural interval whose variation field on {lean}`geodesicInterval I M p v` has prescribed
+initial value {lean}`u` and initial covariant derivative {lean}`w`. -/
 private theorem exists_geodesicVariation_maximalGeodesic_initialData
     (p : M) (v u w : TangentSpace I p) {K₀ : Set ℝ} (hK₀ : IsCompact K₀)
     (hdom : K₀ ⊆ geodesicInterval I M p v) :
@@ -108,8 +115,9 @@ variable {p : M} {v : TangentSpace I p} {s : Set ℝ}
   {J : ∀ t, TangentSpace I (maximalGeodesic I M p v t)}
 
 /-- A Jacobi field along a maximal geodesic is realized by a smooth geodesic variation on a common
-open time domain around every prescribed compact subset, with central curve equal globally on `ℝ`
-to `maximalGeodesic I M p v`. The nearby curves are not asserted to have fixed endpoints. -/
+open time domain around every prescribed compact subset, with central curve equal globally on
+$`\mathbb{R}` to {lean}`maximalGeodesic I M p v`. The nearby curves are not asserted to have fixed
+endpoints. -/
 theorem IsJacobiFieldOn.exists_geodesicVariation_maximalGeodesic_of_isCompact_of_subset
     (hJ : IsJacobiFieldOn I (maximalGeodesic I M p v) J s)
     (hs : IsPreconnected s) (h0 : 0 ∈ s)
@@ -134,10 +142,11 @@ end Maximal
 
 section General
 
-/-- **Realization of Jacobi fields by geodesic variations.** Every Jacobi field along a geodesic on
-a preconnected parameter set `s` is realized by a smooth geodesic variation on a common open time
-domain `V` around any compact subset `K ⊆ s`. On all of `s`, the central curve `F 0` agrees with `γ`
-and the tangent-bundle lift of `variationField I F` agrees with that of `J`. -/
+/-- *Realization of Jacobi fields by geodesic variations.* Every Jacobi field along a geodesic on a
+preconnected parameter set {lean}`s` is realized by a smooth geodesic variation on a common open
+time domain $`V` around any compact subset $`K \subseteq s`. On all of {lean}`s`, the central curve
+$`F(0)` agrees with {lean}`γ` and the tangent-bundle lift of $`\operatorname{variationField}(I, F)`
+agrees with that of {lean}`J`. -/
 theorem IsJacobiFieldOn.exists_geodesicVariation_of_isCompact_of_subset
     {γ : ℝ → M} {s : Set ℝ} {J : ∀ t, TangentSpace I (γ t)}
     (hJ : IsJacobiFieldOn I γ J s) (hs : IsPreconnected s)
@@ -210,9 +219,9 @@ theorem IsJacobiFieldOn.exists_geodesicVariation_of_isCompact_of_subset
     exact TotalSpace.ext (hF0_eq ht)
       ((heq_of_eq hvar).trans (TauCeti.heq_tangentSpaceCast (hcurve_max ht).symm _).symm)
 
-/-- Every Jacobi field along a geodesic on a compact preconnected parameter set `s` (such as a
-closed interval `[a, b]`) is realized by a single smooth geodesic variation defined on a product of
-open sets `U ×ˢ V` with `0 ∈ U` and `s ⊆ V`. -/
+/-- Every Jacobi field along a geodesic on a compact preconnected parameter set {lean}`s` (such as a
+closed interval $`[a, b]`) is realized by a single smooth geodesic variation defined on a product of
+open sets {forward_lean}`U ×ˢ V` with $`0 \in U` and $`s \subseteq V`. -/
 theorem IsJacobiFieldOn.exists_geodesicVariation_of_isCompact
     {γ : ℝ → M} {s : Set ℝ} {J : ∀ t, TangentSpace I (γ t)}
     (hJ : IsJacobiFieldOn I γ J s) (hs : IsPreconnected s) (hK : IsCompact s) :

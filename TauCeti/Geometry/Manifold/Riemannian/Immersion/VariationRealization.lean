@@ -13,11 +13,13 @@ import TauCeti.Geometry.Manifold.Immersion.Family
 import TauCeti.Geometry.Manifold.Riemannian.Geodesic.Exponential
 import TauCeti.Geometry.Manifold.VectorBundle.Scalar
 
+set_option doc.verso true
+
 /-!
 # Realizing compactly supported fields by variations of immersions
 
-A compactly supported `C^n` field along an immersion into a smooth Riemannian manifold
-without boundary is the initial velocity of a jointly `C^n` family of immersions.
+A compactly supported $`C^n` field along an immersion into a smooth Riemannian manifold
+without boundary is the initial velocity of a jointly $`C^n` family of immersions.
 The exponential map supplies the family on a small parameter interval. Compactness of
 the support gives uniform domain and injectivity bounds. A smooth cutoff of the
 parameter gives a family defined for all real parameters and fixed off the same support.
@@ -42,8 +44,8 @@ variable {E H M F G N : Type*}
   [IsContMDiffRiemannianBundle J ∞ F (fun y : N ↦ TangentSpace J y)]
   {n : ℕ∞ω} [ENat.LEInfty n] {f : M → N} {X : ∀ x, TangentSpace J (f x)}
 
-/-- Every compactly supported `C^n` field along an immersion is the initial velocity of a jointly
-`C^n` family of immersions, with (1 ≤ n). The family agrees with the initial immersion outside
+/-- Every compactly supported $`C^n` field along an immersion is the initial velocity of a jointly
+$`C^n` family of immersions, with (1 ≤ n). The family agrees with the initial immersion outside
 the same compact set for all real parameters. -/
 theorem exists_contMDiff_immersionFamily_of_isCompact
     (hn : 1 ≤ n)

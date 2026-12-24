@@ -8,27 +8,31 @@ module
 public import TauCeti.Geometry.Manifold.Riemannian.GeometricStructure.Basic
 public import TauCeti.Geometry.Manifold.Riemannian.Hyperbolic.UpperHalfSpace.Curvature
 public import TauCeti.Geometry.Manifold.Riemannian.SMulGroupoid.Curvature
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Closed hyperbolic geometric manifolds are hyperbolic
 
-A space with a geometric structure modelled on hyperbolic space `ℍ³`
-(`TauCeti.HasGeometricStructure` for `TauCeti.ModelGeometry.hyperbolic`) is a quotient `ℍ³ / Γ`
-by a free, properly discontinuous group of isometries. Hyperbolic volume, Mostow rigidity and the
-statements built on them instead ask for a complete Riemannian metric of constant curvature `-1`
-(`TauCeti.IsHyperbolic`). This file connects the two: the metric of `ℍ³`, read through the
-`(Isom ℍ³, ℍ³)`-atlas of the quotient, has constant curvature `-1`
-(`TauCeti.isConstantCurvatureTensor_contMDiffChartRiemannianMetric`), and it is complete when the
-quotient is compact.
+A space with a geometric structure modelled on hyperbolic space $`\mathbb{H}^3`
+({name}`TauCeti.HasGeometricStructure` for {name}`TauCeti.ModelGeometry.hyperbolic`) is a quotient
+$`\mathbb{H}^3 / \Gamma` by a free, properly discontinuous group of isometries. Hyperbolic volume,
+Mostow rigidity and the statements built on them instead ask for a complete Riemannian metric of
+constant curvature $`-1` ({name}`TauCeti.IsHyperbolic`). This file connects the two: the metric of
+$`\mathbb{H}^3`, read through the $`(\operatorname{Isom}(\mathbb{H}^3), \mathbb{H}^3)`-atlas of the
+quotient, has constant curvature $`-1`
+({name}`TauCeti.isConstantCurvatureTensor_contMDiffChartRiemannianMetric`), and it is complete when
+the quotient is compact.
 
 ## Main results
 
-* `TauCeti.HasGeometricStructure.exists_isHyperbolic`: a compact connected space with a hyperbolic
-  geometric structure is a smooth manifold carrying a hyperbolic metric.
+* {forward}`TauCeti.HasGeometricStructure.exists_isHyperbolic`: a compact connected space with a
+  hyperbolic geometric structure is a smooth manifold carrying a hyperbolic metric.
 
 ## References
 
-* W. P. Thurston, *Three-Dimensional Geometry and Topology, Vol. 1*, Princeton University Press,
+* W. P. Thurston, _Three-Dimensional Geometry and Topology, Vol. 1_, Princeton University Press,
   1997, Sections 3.4 and 3.8.
 -/
 
@@ -38,9 +42,9 @@ open scoped Manifold ContDiff
 
 namespace TauCeti
 
-/-- **Closed hyperbolic geometric manifolds are hyperbolic.** A compact connected space with a
+/-- *Closed hyperbolic geometric manifolds are hyperbolic.* A compact connected space with a
 geometric structure modelled on hyperbolic space has a smooth structure, modelled on the charts of
-`ℍ³`, for which it carries a complete Riemannian metric of constant curvature `-1`. -/
+$`\mathbb{H}^3`, for which it carries a complete Riemannian metric of constant curvature $`-1`. -/
 theorem HasGeometricStructure.exists_isHyperbolic {M : Type*} [TopologicalSpace M]
     [CompactSpace M] [T3Space M] [PreconnectedSpace M]
     (h : HasGeometricStructure M .hyperbolic) :

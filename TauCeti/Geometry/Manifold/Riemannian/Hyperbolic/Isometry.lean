@@ -8,11 +8,13 @@ module
 public import TauCeti.Geometry.Manifold.Riemannian.Hyperbolic
 public import TauCeti.Geometry.Manifold.Riemannian.Isometry.Basic
 
+set_option doc.verso true
+
 /-!
 # Isometries between hyperbolic metrics
 
-This file specializes the generic `RiemannianIsometry` API to bundled hyperbolic metrics, with
-each metric supplying its own Riemannian bundle instance.
+This file specializes the generic {name}`TauCeti.RiemannianIsometry` API to bundled hyperbolic
+metrics, with each metric supplying its own Riemannian bundle instance.
 -/
 
 public section

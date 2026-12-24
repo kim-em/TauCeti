@@ -25,11 +25,11 @@ Let $`M` be a Riemannian manifold whose distance is the Riemannian distance, and
 radius such that the tangent ball of radius $`r` at every point is a normal domain; on a compact
 manifold such a radius exists
 ({name}`TauCeti.Manifold.exists_pos_contMDiffAt_riemannianExp_smul_riemannianLog`). Two points $`x`,
-$`y` at distance less than $`r` are joined by the radial geodesic `s ↦ exp_x (s • log_x y)`,
-$`s \in [0, 1]`, which is minimizing and depends continuously on $`(x, y)`. Travelled at unit speed
-it is a Moore path of length $`\operatorname{dist}(x, y)`, the *geodesic segment* from $`x` to $`y`
-({forward}`TauCeti.Manifold.geodesicSegment`): at time $`t` it is at
-$`\exp_x(\min(t / \operatorname{dist}(x, y), 1) \cdot \log_x y)`, and it is an isometry from
+$`y` at distance less than $`r` are joined by the radial geodesic
+$`s \mapsto \exp_x(s \cdot \log_x y)`, $`s \in [0, 1]`, which is minimizing and depends continuously
+on $`(x, y)`. Travelled at unit speed it is a Moore path of length $`\operatorname{dist}(x, y)`, the
+*geodesic segment* from $`x` to $`y` ({forward}`TauCeti.Manifold.geodesicSegment`): at time $`t` it
+is at $`\exp_x(\min(t / \operatorname{dist}(x, y), 1) \cdot \log_x y)`, and it is an isometry from
 $`[0, \operatorname{dist}(x, y)]` onto its image. The segment from a point to itself is the constant
 Moore path of length zero, which is a strict unit for concatenation; this is why the segment is
 parametrized by arc length rather than on the unit interval. On the unit interval, the radial
@@ -43,20 +43,21 @@ length the sum of the consecutive distances. It is the broken Moore path
 {name}`TauCeti.brokenMoorePath` of the geodesic interpolation in which each arc lasts the distance
 between its end points ({forward}`TauCeti.Manifold.brokenGeodesic_eq_brokenMoorePath`). It is
 $`1`-Lipschitz in its time ({forward}`TauCeti.Manifold.lipschitzWith_brokenGeodesic`) and passes
-through `q i` at the partial sum of the first $`i` consecutive distances
+through $`q(i)` at the partial sum of the first $`i` consecutive distances
 ({forward}`TauCeti.Manifold.brokenGeodesic_apply_partialSum`). Closing it up with the segment from
-`q n` back to `q 0` gives the closed broken geodesic, a free Moore loop
+$`q(n)` back to $`q(0)` gives the closed broken geodesic, a free Moore loop
 ({forward}`TauCeti.Manifold.brokenGeodesicLoop`). On the tuples of a cyclic distance cut
-`𝓛ⁿM = {q | dist (q i) (q (i - 1)) ≤ δ i}` with all cut-offs below $`r`, this is a continuous map
+$`\mathcal{L}^nM = \{q \mid \operatorname{dist}(q(i), q(i - 1)) \le \delta(i)\}` with all cut-offs
+below $`r`, this is a continuous map
 
-`geoⁿ : 𝓛ⁿM → 𝓛M`
+$`\operatorname{geo}^n : \mathcal{L}^nM \to \mathcal{L}M`
 
 ({forward}`TauCeti.Manifold.cyclicDistanceCutBrokenGeodesic`), the map of the finite-dimensional
 approximation of the free loop space by broken geodesics. It sends constant tuples to constant loops
 of length zero, and because the segment of length zero is a strict unit, it is strictly compatible
 with the embedding $`\iota^n : \mathcal{L}^nM \to \mathcal{L}^{n+1}M` repeating the first vertex
 ({forward}`TauCeti.Manifold.cyclicDistanceCutBrokenGeodesic_cyclicDistanceCutRepeatFirst`):
-`geoⁿ⁺¹ ∘ ιⁿ = geoⁿ`, and so with its iterates
+$`\operatorname{geo}^{n+1} \circ \iota^n = \operatorname{geo}^n`, and so with its iterates
 ({forward}`TauCeti.Manifold.cyclicDistanceCutBrokenGeodesic_cyclicDistanceCutRepeatFirstIterate`).
 
 ## Main definitions
@@ -67,7 +68,8 @@ with the embedding $`\iota^n : \mathcal{L}^nM \to \mathcal{L}^{n+1}M` repeating 
   distance less than $`r`, as a Moore path, continuous in its endpoints.
 * {forward}`TauCeti.Manifold.brokenGeodesic`: the broken geodesic through a tuple of points.
 * {forward}`TauCeti.Manifold.brokenGeodesicLoop`: the closed broken geodesic through a cyclic tuple.
-* {forward}`TauCeti.Manifold.cyclicDistanceCutBrokenGeodesic`: the map `geoⁿ` on a distance cut.
+* {forward}`TauCeti.Manifold.cyclicDistanceCutBrokenGeodesic`: the map $`\operatorname{geo}^n` on a
+  distance cut.
 
 ## Main results
 
@@ -90,9 +92,9 @@ with the embedding $`\iota^n : \mathcal{L}^nM \to \mathcal{L}^{n+1}M` repeating 
 * {forward}`TauCeti.Manifold.geodesicInterpolation_brokenGeodesicLoop_apply`: the radial geodesic
   from a vertex of a closed broken geodesic to a point of the following arc runs along that arc.
 * {forward}`TauCeti.Manifold.cyclicDistanceCutBrokenGeodesic_cyclicDistanceCutRepeatFirst`:
-  `geoⁿ⁺¹ ∘ ιⁿ = geoⁿ`.
+  $`\operatorname{geo}^{n+1} \circ \iota^n = \operatorname{geo}^n`.
 * {forward}`TauCeti.Manifold.cyclicDistanceCutBrokenGeodesic_cyclicDistanceCutRepeatFirstIterate`:
-  `geoⁿ⁺ᵏ ∘ ιⁿ⁺ᵏ⁻¹ ∘ ⋯ ∘ ιⁿ = geoⁿ`.
+  $`\operatorname{geo}^{n+k} \circ \iota^{n+k-1} \circ \cdots \circ \iota^n = \operatorname{geo}^n`.
 
 ## References
 
@@ -161,8 +163,8 @@ theorem geodesicSegmentUnitPath_of_eq (p : {p : M × M // dist p.1 p.2 < r}) (hp
     riemannianExp_zero]
 
 /-- *Geodesic interpolation*: for points $`x`, $`y` at distance less than {lean}`r`, the radial
-geodesic `s ↦ exp_x (s • log_x y)` from $`x` to $`y` on the unit interval, and the constant path at
-$`x` otherwise. -/
+geodesic $`s \mapsto \exp_x(s \cdot \log_x y)` from $`x` to $`y` on the unit interval, and the
+constant path at $`x` otherwise. -/
 def geodesicInterpolation (p : M × M) : C(unitInterval, M) :=
   if h : dist p.1 p.2 < r then geodesicSegmentUnitPath hr ⟨p, h⟩ else ContinuousMap.const _ p.1
 
@@ -189,7 +191,7 @@ theorem isPathInterpolation_geodesicInterpolation :
 
 /-- *The geodesic segment* from $`x` to $`y`, for points at distance less than {lean}`r`: the Moore
 path of length $`\operatorname{dist}(x, y)` running along the radial geodesic
-`s ↦ exp_x (s • log_x y)` at unit speed, so that it is at
+$`s \mapsto \exp_x(s \cdot \log_x y)` at unit speed, so that it is at
 $`\exp_x(\min(t / \operatorname{dist}(x, y), 1) \cdot \log_x y)` at time $`t`
 ({forward}`TauCeti.Manifold.geodesicSegment_apply`). It depends continuously on the pair $`(x, y)`,
 and the segment from a point to itself is the constant path of length zero
@@ -349,7 +351,7 @@ private theorem tail_nnDist_castSucc_succ {n : ℕ} (q : Fin (n + 2) → M) :
 include hr
 
 /-- *The broken geodesic* through points $`q 0, \ldots, q n` whose consecutive distances are less
-than {lean}`r`: the concatenation of the geodesic segments from `q i` to $`q(i + 1)`, that is, the
+than {lean}`r`: the concatenation of the geodesic segments from $`q(i)` to $`q(i + 1)`, that is, the
 broken Moore path of the geodesic interpolation in which each arc lasts the distance between its end
 points. -/
 def brokenGeodesic (n : ℕ) (q : Fin (n + 1) → M)
@@ -482,7 +484,7 @@ theorem brokenGeodesic_apply_partialSum (n : ℕ) (q : Fin (n + 1) → M)
 
 /-- *Between two vertices the broken geodesic runs along the geodesic segment joining them:* at the
 time $`d(q 0, q 1) + \cdots + d(q (i - 1), q i) + t`, for $`t \le d(q i, q (i + 1))`, it is at the
-point of time {lean}`t` of the geodesic segment from `q i` to $`q(i + 1)`. -/
+point of time {lean}`t` of the geodesic segment from $`q(i)` to $`q(i + 1)`. -/
 theorem brokenGeodesic_apply_partialSum_add (n : ℕ) (q : Fin (n + 1) → M)
     (h : ∀ i : Fin n, dist (q i.castSucc) (q i.succ) < r) (i : Fin n) {t : ℝ≥0}
     (ht : t ≤ nnDist (q i.castSucc) (q i.succ)) :
@@ -528,8 +530,8 @@ end Broken
 section Loop
 
 /-- If every point of a cyclic tuple $`q 0, \ldots, q n` is at distance less than {lean}`r` from the
-preceding one, `q n` preceding {lean}`q 0`, then consecutive points of $`q 0, \ldots, q n, q 0` are
-at distance less than {lean}`r`. -/
+preceding one, $`q(n)` preceding {lean}`q 0`, then consecutive points of $`q 0, \ldots, q n, q 0`
+are at distance less than {lean}`r`. -/
 private theorem forall_dist_snoc_lt {n : ℕ} {q : Fin (n + 1) → M}
     (h : ∀ i, dist (q i) (q (i - 1)) < r) (i : Fin (n + 1)) :
     dist ((Fin.snoc q (q 0) : Fin (n + 2) → M) i.castSucc)
@@ -546,9 +548,9 @@ private theorem nnDist_snoc_castSucc_succ {n : ℕ} (q : Fin (n + 1) → M) :
 include hr
 
 /-- *The closed broken geodesic* through a cyclic tuple $`q 0, \ldots, q n` in which every point is
-at distance less than {lean}`r` from the preceding one, `q n` preceding {lean}`q 0`: the free Moore
-loop at {lean}`q 0` concatenating the geodesic segments from {lean}`q 0` to {lean}`q 1`, …, from
-$`q(n - 1)` to `q n`, and from `q n` back to {lean}`q 0`. -/
+at distance less than {lean}`r` from the preceding one, $`q(n)` preceding {lean}`q 0`: the free
+Moore loop at {lean}`q 0` concatenating the geodesic segments from {lean}`q 0` to {lean}`q 1`, …,
+from $`q(n - 1)` to $`q(n)`, and from $`q(n)` back to {lean}`q 0`. -/
 def brokenGeodesicLoop (n : ℕ) (q : Fin (n + 1) → M) (h : ∀ i, dist (q i) (q (i - 1)) < r) :
     MooreFreeLoopSpace M where
   toMoorePath := brokenGeodesic hr (n + 1) (Fin.snoc q (q 0)) (forall_dist_snoc_lt h)
@@ -686,9 +688,9 @@ theorem brokenGeodesicLoop_apply_partialSum_add (n : ℕ) (q : Fin (n + 1) → M
 
 /-- *The initial parts of the arcs of a closed broken geodesic are radial geodesics.* Let $`T` be
 the time $`d(q 0, q 1) + \cdots + d(q (i - 1), q i)` at which the closed broken geodesic $`\gamma`
-through {lean}`q` passes through {lean}`q i`, and `d = d(q i, q (i + 1))`. For $`a \in [0, 1]`, the
-radial geodesic from $`\gamma T = q i` to `γ (T + a d)` is at `γ (T + u a d)` at the parameter
-{lean}`u`: it runs along $`\gamma`. -/
+through {lean}`q` passes through {lean}`q i`, and $`d = d(q(i), q(i + 1))`. For $`a \in [0, 1]`, the
+radial geodesic from $`\gamma T = q i` to $`\gamma(T + a d)` is at $`\gamma(T + u a d)` at the
+parameter {lean}`u`: it runs along $`\gamma`. -/
 theorem geodesicInterpolation_brokenGeodesicLoop_apply (n : ℕ) (q : Fin (n + 1) → M)
     (h : ∀ i, dist (q i) (q (i - 1)) < r) (i : Fin (n + 1)) (a u : unitInterval) :
     geodesicInterpolation hr ((brokenGeodesicLoop hr n q h).toMoorePath
@@ -757,9 +759,11 @@ section Cut
 
 include hr
 
-/-- *The broken geodesics through the tuples of a distance cut*, `geoⁿ : 𝓛ⁿM → 𝓛M`: for cut-offs
-$`\delta i < r`, the closed broken geodesic through each cyclic tuple of the distance cut
-`{q | dist (q i) (q (i - 1)) ≤ δ i}`, as a continuous map to the free Moore loop space. -/
+/-- *The broken geodesics through the tuples of a distance cut*,
+$`\operatorname{geo}^n : \mathcal{L}^nM \to \mathcal{L}M`: for cut-offs $`\delta i < r`, the closed
+broken geodesic through each cyclic tuple of the distance cut
+$`\{q \mid \operatorname{dist}(q(i), q(i - 1)) \le \delta(i)\}`, as a continuous map to the free
+Moore loop space. -/
 def cyclicDistanceCutBrokenGeodesic {n : ℕ} {δ : Fin (n + 1) → ℝ} (hδ : ∀ i, δ i < r) :
     C(cyclicDistanceCut (X := M) δ, MooreFreeLoopSpace M) where
   toFun q := brokenGeodesicLoop hr n q.val fun i ↦ (mem_cyclicDistanceCut.1 q.property i).trans_lt
@@ -776,9 +780,9 @@ theorem cyclicDistanceCutBrokenGeodesic_apply {n : ℕ} {δ : Fin (n + 1) → �
           :=
   (rfl)
 
-/-- *`geoⁿ⁺¹ ∘ ιⁿ = geoⁿ`.* The broken geodesics through a tuple of a distance cut and through the
-tuple obtained by repeating its first vertex ({name}`TauCeti.cyclicDistanceCutRepeatFirst`) are
-equal free Moore loops. -/
+/-- *$`\operatorname{geo}^{n+1} \circ \iota^n = \operatorname{geo}^n`.* The broken geodesics through
+a tuple of a distance cut and through the tuple obtained by repeating its first vertex
+({name}`TauCeti.cyclicDistanceCutRepeatFirst`) are equal free Moore loops. -/
 theorem cyclicDistanceCutBrokenGeodesic_cyclicDistanceCutRepeatFirst {n : ℕ} {δ : Fin (n + 1) → ℝ}
     {δ' : Fin (n + 2) → ℝ} (hδ : ∀ i, δ i < r) (hδ' : ∀ i, δ' i < r) (h₀ : δ 0 ≤ δ' 0)
     (h₁ : 0 ≤ δ' 1) (h : ∀ i : Fin n, δ i.succ ≤ δ' i.succ.succ)
@@ -788,9 +792,10 @@ theorem cyclicDistanceCutBrokenGeodesic_cyclicDistanceCutRepeatFirst {n : ℕ} {
   simp only [cyclicDistanceCutBrokenGeodesic_apply, coe_cyclicDistanceCutRepeatFirst_apply]
   exact brokenGeodesicLoop_cons hr n q.val _ _
 
-/-- *`geoⁿ⁺ᵏ ∘ ιⁿ⁺ᵏ⁻¹ ∘ ⋯ ∘ ιⁿ = geoⁿ`.* The broken geodesics through a tuple of a distance cut
-and through the tuple obtained by repeating its first vertex {lean}`k` more times
-({name}`TauCeti.cyclicDistanceCutRepeatFirstIterate`) are equal free Moore loops. -/
+/-- *$`\operatorname{geo}^{n+k}\circ\iota^{n+k-1}\circ\cdots\circ\iota^n=\operatorname{geo}^n`.*
+The broken geodesics through a tuple of a distance cut and through the tuple obtained by repeating
+its first vertex {lean}`k` more times ({name}`TauCeti.cyclicDistanceCutRepeatFirstIterate`) are
+equal free Moore loops. -/
 theorem cyclicDistanceCutBrokenGeodesic_cyclicDistanceCutRepeatFirstIterate {n k : ℕ}
     {δ : Fin (n + 1) → ℝ} {δ' : Fin (n + k + 1) → ℝ} (hδ : ∀ i, δ i < r) (hδ' : ∀ j, δ' j < r)
     (h : ∀ j : Fin (n + k + 1), δ ⟨j - k, by omega⟩ ≤ δ' j) (q : cyclicDistanceCut (X := M) δ) :

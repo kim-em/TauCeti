@@ -10,12 +10,14 @@ public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.AlongCu
 import TauCeti.Geometry.Manifold.VectorBundle.Scalar
 import TauCeti.Geometry.Manifold.VectorBundle.SectionAlongMap.Regularity
 
+set_option doc.verso true
+
 /-!
 # Jacobi fields along constant geodesics
 
-Along the constant geodesic at `x`, the Jacobi equation is the ordinary equation
-`J'' = 0` in the fixed tangent space at `x`. Its solutions on a preconnected parameter
-set are exactly the affine fields `t ↦ u + (t - a) • v`. Here `u` and `v` are arbitrary
+Along the constant geodesic at $`x`, the Jacobi equation is the ordinary equation
+$`J'' = 0` in the fixed tangent space at $`x`. Its solutions on a preconnected parameter
+set are exactly the affine fields $`t \mapsto u + (t - a) \cdot v`. Here $`u` and $`v` are arbitrary
 initial position and covariant velocity; no curvature hypothesis is needed.
 
 The classification is equality on the parameter set, allowing closed nondegenerate
@@ -24,7 +26,7 @@ tangent field on the whole real line.
 
 ## References
 
-* J. M. Lee, *Introduction to Riemannian Manifolds*, second edition, Chapter 10
+* J. M. Lee, _Introduction to Riemannian Manifolds_, second edition, Chapter 10
   (the Jacobi equation and determination by initial data).
 -/
 

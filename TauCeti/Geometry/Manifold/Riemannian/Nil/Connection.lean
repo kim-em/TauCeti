@@ -11,45 +11,51 @@ public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Coordin
 public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.LeviCivita.VectorSpace
 import all TauCeti.Geometry.Manifold.Riemannian.Nil.Basic
 import TauCeti.Analysis.Calculus.FDeriv.ContinuousLinearMap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Levi-Civita connection of Nil
 
-This file computes the Levi-Civita connection of the model geometry `Nil`, the space `ℝ³` with
-coordinates `(x, y, z)` and the left-invariant metric `dx² + dy² + (dz - x dy)²`. Writing
-`θ(v) = v₃ - x v₂` for the contact form `dz - x dy`, the Christoffel formula of the first kind
-shows that at a point with first coordinate `x` the derivative of the constant field `v` in the
-direction `u` is
+This file computes the Levi-Civita connection of the model geometry
+{forward_lean (ns := TauCeti.Nil)}`Nil`, the space $`\mathbb{R}^3` with coordinates $`(x, y, z)` and
+the left-invariant metric $`dx^2 + dy^2 + (dz - x dy)^2`. Writing $`\theta(v) = v_3 - x v_2` for the
+contact form $`dz - x\,dy`, the Christoffel formula of the first kind shows that at a point with
+first coordinate $`x` the derivative of the constant field $`v` in the direction $`u` is
 
-`Γ(u, v) = ½ (u₂ θ(v) + v₂ θ(u), -(u₁ θ(v) + v₁ θ(u)), -(u₁ v₂ + v₁ u₂) - x (u₁ θ(v) + v₁ θ(u)))`.
+$`\Gamma(u, v) = \tfrac{1}{2} \left(u_2 \theta(v) + v_2 \theta(u), -(u_1 \theta(v) + v_1 \theta(u)), -(u_1 v_2 + v_1 u_2) - x (u_1 \theta(v) + v_1 \theta(u))\right)`.
 
-This is also the Christoffel map of `Nil` in its global chart, the input of the coordinate
-formula for the curvature tensor.
+This is also the Christoffel map of {forward_lean (ns := TauCeti.Nil)}`Nil` in its global chart, the
+input of the coordinate formula for the curvature tensor.
 
-The left-invariant vector fields `X_a = mulInvariantVectorField a` of `Nil` are the left
-translates `X_a(p) = (a₁, a₂, a₃ + x a₂)` of the tangent vectors `a` at the identity. In
-particular `E₁ = ∂_x`, `E₂ = ∂_y + x ∂_z` and `E₃ = ∂_z` form a left-invariant orthonormal frame,
-with `[E₁, E₂] = E₃` the only nonzero bracket. The Levi-Civita connection preserves
-left-invariant fields:
-`∇_{X_a} X_b = X_c` with `c = ½ (a₂ b₃ + b₂ a₃, -(a₁ b₃ + b₁ a₃), a₁ b₂ - a₂ b₁)`. This is the
-classical table `∇_{E₁} E₂ = ½ E₃ = -∇_{E₂} E₁`, `∇_{E₁} E₃ = ∇_{E₃} E₁ = -½ E₂`,
-`∇_{E₂} E₃ = ∇_{E₃} E₂ = ½ E₁`, with all other entries zero.
+The left-invariant vector fields $`X_a = \operatorname{mulInvariantVectorField}(a)` of
+{forward_lean (ns := TauCeti.Nil)}`Nil` are the left translates $`X_a(p) = (a_1, a_2, a_3 + x a_2)`
+of the tangent vectors $`a` at the identity. In particular $`E_1 = \partial_x`,
+$`E_2 = \partial_y + x \partial_z` and $`E_3 = \partial_z` form a left-invariant orthonormal frame,
+with $`[E_1, E_2] = E_3` the only nonzero bracket. The Levi-Civita connection preserves
+left-invariant fields: $`\nabla_{X_a} X_b = X_c` with
+$`c = \tfrac{1}{2} (a_2 b_3 + b_2 a_3, -(a_1 b_3 + b_1 a_3), a_1 b_2 - a_2 b_1)`. This is the
+classical table $`\nabla_{E_1} E_2 = \tfrac{1}{2} E_3 = -\nabla_{E_2} E_1`,
+$`\nabla_{E_1} E_3 = \nabla_{E_3} E_1 = -\tfrac{1}{2} E_2`,
+$`\nabla_{E_2} E_3 = \nabla_{E_3} E_2 = \tfrac{1}{2} E_1`, with all other entries zero.
 
 ## Main results
 
-* `TauCeti.Nil.leviCivitaConnection_const_apply`: the Levi-Civita derivative of a constant field.
-* `TauCeti.Nil.christoffelMap_leviCivitaConnection_apply`: the Christoffel map of `Nil` in its
-  global chart, in any basis.
-* `TauCeti.Nil.tangentSpaceCastModel_mulInvariantVectorField`: the value of the left-invariant
-  field `X_a` in the model space.
-* `TauCeti.Nil.leviCivitaConnection_mulInvariantVectorField`: the Levi-Civita connection on
+* {forward}`TauCeti.Nil.leviCivitaConnection_const_apply`: the Levi-Civita derivative of a constant
+  field.
+* {forward}`TauCeti.Nil.christoffelMap_leviCivitaConnection_apply`: the Christoffel map of
+  {forward_lean (ns := TauCeti.Nil)}`Nil` in its global chart, in any basis.
+* {forward}`TauCeti.Nil.tangentSpaceCastModel_mulInvariantVectorField`: the value of the
+  left-invariant field $`X_a` in the model space.
+* {forward}`TauCeti.Nil.leviCivitaConnection_mulInvariantVectorField`: the Levi-Civita connection on
   left-invariant fields.
 
 ## References
 
-* P. Scott, *The geometries of 3-manifolds*, Bull. London Math. Soc. 15 (1983) 401–487,
+* P. Scott, _The geometries of 3-manifolds_, Bull. London Math. Soc. 15 (1983) 401–487,
   Section 4 (the geometry Nil).
-* J. M. Lee, *Introduction to Riemannian Manifolds*, 2nd ed., Springer GTM 176 (2018),
+* J. M. Lee, _Introduction to Riemannian Manifolds_, 2nd ed., Springer GTM 176 (2018),
   Chapter 5 (the Koszul formula and the Christoffel symbols of a metric in coordinates).
 -/
 
@@ -70,8 +76,8 @@ private theorem differentiableAt_form (x : R3) :
     DifferentiableAt ℝ (fun r : R3 ↦ form r.1) x :=
   contDiff_form.differentiable (by simp) x
 
-/-- The derivative of the metric coefficients: only the first coordinate `x` enters the metric,
-through the contact form `dz - x dy`. -/
+/-- The derivative of the metric coefficients: only the first coordinate {name}`x` enters the
+metric, through the contact form $`dz - x\,dy`. -/
 private theorem fderiv_form_apply (x u a b : R3) :
     fderiv ℝ (fun r : R3 ↦ form r.1) x u a b =
       -u.1 * (a.2.1 * (b.2.2 - x.1 * b.2.1) + b.2.1 * (a.2.2 - x.1 * a.2.1)) := by
@@ -97,15 +103,16 @@ private theorem fderiv_form_apply (x u a b : R3) :
   simp
   ring
 
-/-- The Christoffel map of `Nil` at a point with first coordinate `t`, with the direction `u`
-first and the field value `v` second. -/
+/-- The Christoffel map of {name}`Nil` at a point with first coordinate {lean}`t`, with the
+direction {lean}`u` first and the field value {lean}`v` second. -/
 private def christoffel (t : ℝ) (u v : R3) : R3 :=
   ((u.2.1 * (v.2.2 - t * v.2.1) + v.2.1 * (u.2.2 - t * u.2.1)) / 2,
     -(u.1 * (v.2.2 - t * v.2.1) + v.1 * (u.2.2 - t * u.2.1)) / 2,
     -(u.1 * v.2.1 + v.1 * u.2.1) / 2 -
       t * (u.1 * (v.2.2 - t * v.2.1) + v.1 * (u.2.2 - t * u.2.1)) / 2)
 
-/-- `christoffel` solves the Christoffel formula of the first kind for the metric of `Nil`. -/
+/-- {name}`christoffel` solves the Christoffel formula of the first kind for the metric of
+{name}`Nil`. -/
 private theorem two_mul_form_christoffel (x u v w : R3) :
     2 * form x.1 (christoffel x.1 u v) w =
       fderiv ℝ (fun r : R3 ↦ form r.1) x u v w + fderiv ℝ (fun r : R3 ↦ form r.1) x v w u -
@@ -118,8 +125,10 @@ a type synonym for `ℝ³` with the same charts, the computation below applies t
 results of `TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.LeviCivita.VectorSpace`
 at the point `toProd p`, with the metric instance of `Nil` read as a metric on `ℝ³`. -/
 
-/-- The Levi-Civita derivative `∇_u V` at `p` of a vector field `V` on `Nil`, read in `ℝ³`, is its
-flat derivative plus the Christoffel map `christoffel p.x u (V p)`. -/
+/-- The Levi-Civita derivative $`\nabla_u V` at {lean}`p` of a vector field {lean}`V` on
+{name}`Nil`, read in $`\mathbb{R}^3`, is its flat derivative plus the Christoffel map
+{lean}`christoffel p.x u (V p)`.
+-/
 private theorem leviCivitaConnection_eq_fderiv_add (p : Nil)
     (V : Π q : Nil, TangentSpace 𝓘(ℝ, R3) q)
     (hV : DifferentiableAt ℝ (fun r : R3 ↦ tangentSpaceCastModel 𝓘(ℝ, R3) (toProd.symm r)
@@ -141,10 +150,10 @@ private theorem leviCivitaConnection_eq_fderiv_add (p : Nil)
     (F := R3) (g := fun r ↦ form r.1) (x := toProd p) (V := V) hg hV u
     _ fun w ↦ two_mul_form_christoffel (toProd p) u _ w
 
-/-- The Levi-Civita derivative of the constant field `v` of `Nil` in the direction `u`, at a point
-`p` with first coordinate `x`, is
-`½ (u₂ θ(v) + v₂ θ(u), -(u₁ θ(v) + v₁ θ(u)), -(u₁ v₂ + v₁ u₂) - x (u₁ θ(v) + v₁ θ(u)))`, where
-`θ(v) = v₃ - x v₂`. Tangent vectors are read in the model space `ℝ³`. -/
+/-- The Levi-Civita derivative of the constant field {lean}`v` of {name}`Nil` in the direction
+{lean}`u`, at a point {lean}`p` with first coordinate {name}`x`, is
+$`\tfrac{1}{2} \left(u_2 \theta(v) + v_2 \theta(u), -(u_1 \theta(v) + v_1 \theta(u)), -(u_1 v_2 + v_1 u_2) - x (u_1 \theta(v) + v_1 \theta(u))\right)`,
+where $`\theta(v) = v_3 - x v_2`. Tangent vectors are read in the model space $`\mathbb{R}^3`. -/
 @[simp]
 theorem leviCivitaConnection_const_apply (p : Nil) (u v : R3) :
     tangentSpaceCastModel 𝓘(ℝ, R3) p
@@ -160,9 +169,9 @@ theorem leviCivitaConnection_const_apply (p : Nil) (u v : R3) :
     zero_add] at h
   rw [h, christoffel]
 
-/-- The Christoffel map of `Nil` in its global chart, for any basis of `ℝ³`: with the field value
-`v` first and the direction `u` second, it is the derivative of the constant field `v` computed in
-`leviCivitaConnection_const_apply`. -/
+/-- The Christoffel map of {name}`Nil` in its global chart, for any basis of $`\mathbb{R}^3`: with
+the field value {lean}`v` first and the direction {lean}`u` second, it is the derivative of the
+constant field {lean}`v` computed in {name}`leviCivitaConnection_const_apply`. -/
 @[simp]
 theorem christoffelMap_leviCivitaConnection_apply {ι : Type*} [Fintype ι]
     (b : Module.Basis ι ℝ R3) (p : Nil) (u v : R3) :
@@ -179,9 +188,9 @@ theorem christoffelMap_leviCivitaConnection_apply {ι : Type*} [Fintype ι]
 
 /-! ### Left-invariant vector fields -/
 
-/-- The left-invariant vector field `mulInvariantVectorField a` of `Nil`, the left translate of
-the tangent vector `a` at the identity, has value `(a₁, a₂, a₃ + x a₂)` at a point with first
-coordinate `x`, read in the model space `ℝ³`. -/
+/-- The left-invariant vector field $`\operatorname{mulInvariantVectorField}(a)` of {name}`Nil`, the
+left translate of the tangent vector {lean}`a` at the identity, has value $`(a_1, a_2, a_3 + x a_2)`
+at a point with first coordinate {name}`x`, read in the model space $`\mathbb{R}^3`. -/
 @[simp]
 theorem tangentSpaceCastModel_mulInvariantVectorField (a : R3) (p : Nil) :
     tangentSpaceCastModel 𝓘(ℝ, R3) p (mulInvariantVectorField (I := 𝓘(ℝ, R3)) a p) =
@@ -193,9 +202,9 @@ theorem tangentSpaceCastModel_mulInvariantVectorField (a : R3) (p : Nil) :
     smul_apply, ContinuousLinearMap.coe_fst', ContinuousLinearMap.coe_snd',
     ContinuousLinearMap.coe_comp, Function.comp_apply, smul_eq_mul]
 
-/-- **The Levi-Civita connection of Nil on left-invariant fields.** The Levi-Civita derivative of
-the left-invariant field `X_b` along `X_a` is the left-invariant field `X_c` with
-`c = ½ (a₂ b₃ + b₂ a₃, -(a₁ b₃ + b₁ a₃), a₁ b₂ - a₂ b₁)`. -/
+/-- *The Levi-Civita connection of Nil on left-invariant fields.* The Levi-Civita derivative of
+the left-invariant field $`X_b` along $`X_a` is the left-invariant field $`X_c` with
+$`c = \tfrac{1}{2} (a_2 b_3 + b_2 a_3, -(a_1 b_3 + b_1 a_3), a_1 b_2 - a_2 b_1)`. -/
 theorem leviCivitaConnection_mulInvariantVectorField (a b : R3) (p : Nil) :
     leviCivitaConnection 𝓘(ℝ, R3) Nil (mulInvariantVectorField (I := 𝓘(ℝ, R3)) b) p
         (mulInvariantVectorField (I := 𝓘(ℝ, R3)) a p) =

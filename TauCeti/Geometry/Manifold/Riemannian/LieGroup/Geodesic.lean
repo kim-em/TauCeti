@@ -10,6 +10,9 @@ public import TauCeti.Geometry.Lie.Exponential.Basic
 public import TauCeti.Geometry.Lie.Interior
 public import TauCeti.Geometry.Manifold.Riemannian.Geodesic.Exponential
 import TauCeti.Geometry.Manifold.Riemannian.LieGroup.BiInvariant
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Geodesics and the Lie exponential
@@ -26,21 +29,22 @@ to be compact or connected.
 
 ## Main results
 
-* `TauCeti.Manifold.isGeodesicCurve_mulInvariantIntegralCurve`: integral curves of invariant
-  fields are geodesics.
-* `TauCeti.Manifold.isGeodesicCurveOnFrom_mulInvariantIntegralCurve`: the same with prescribed
-  initial point and velocity.
-* `TauCeti.Manifold.riemannianExp_mulInvariantVectorField`: the Riemannian exponential is a
+* {forward}`TauCeti.Manifold.isGeodesicCurve_mulInvariantIntegralCurve`: integral curves of
+  invariant fields are geodesics.
+* {forward}`TauCeti.Manifold.isGeodesicCurveOnFrom_mulInvariantIntegralCurve`: the same with
+  prescribed initial point and velocity.
+* {forward}`TauCeti.Manifold.riemannianExp_mulInvariantVectorField`: the Riemannian exponential is a
   left translate of the Lie exponential.
-* `TauCeti.Manifold.riemannianExp_eq_mul_mulInvariantExp`: the formula for an arbitrary initial
-  velocity, translated back to the identity.
-* `TauCeti.Manifold.riemannianExp_one_eq_mulInvariantExp`: at the identity the tangent-space
-  exponentials agree.
-* `TauCeti.Manifold.riemannianExp_one_eq_lieExp`: the corresponding derivation-based identity.
+* {forward}`TauCeti.Manifold.riemannianExp_eq_mul_mulInvariantExp`: the formula for an arbitrary
+  initial velocity, translated back to the identity.
+* {forward}`TauCeti.Manifold.riemannianExp_one_eq_mulInvariantExp`: at the identity the
+  tangent-space exponentials agree.
+* {forward}`TauCeti.Manifold.riemannianExp_one_eq_lieExp`: the corresponding derivation-based
+  identity.
 
 ## References
 
-* A. Kirillov Jr., *An Introduction to Lie Groups and Lie Algebras*, Cambridge Studies in
+* A. Kirillov Jr., _An Introduction to Lie Groups and Lie Algebras_, Cambridge Studies in
   Advanced Mathematics 113 (2008), §3.11, Exercise 3.14(2).
 -/
 
@@ -123,7 +127,7 @@ theorem riemannianExp_mulInvariantVectorField (a : TangentSpace I (1 : G)) (x : 
     mulInvariantIntegralCurve_eq_const_mul]
   simp only [← mulInvariantExp_eq_mulInvariantIntegralCurve]
 
-/-- The Riemannian exponential at `x` is the left translate of the Lie exponential, with the
+/-- The Riemannian exponential at {lean}`x` is the left translate of the Lie exponential, with the
 initial velocity translated to the identity. -/
 theorem riemannianExp_eq_mul_mulInvariantExp (x : G) (v : TangentSpace I x) :
     riemannianExp I G x v = x * mulInvariantExp (I := I) (mfderiv I I (x⁻¹ * ·) x v) := by

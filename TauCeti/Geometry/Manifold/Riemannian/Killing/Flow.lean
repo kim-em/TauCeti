@@ -10,22 +10,25 @@ public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.AlongCu
 public import TauCeti.Geometry.Manifold.Flow.Basic
 import TauCeti.Geometry.Manifold.Riemannian.Geodesic.Maximal
 
+set_option doc.verso true
+
 /-!
 # Metric conservation in variations through Killing trajectories
 
-The transverse velocity `V(t) = ∂q F(0,t)` of a family of integral curves of `X` satisfies
-`D_t V = ∇_V X`. Consequently its squared norm has derivative `2⟨∇_V X,V⟩`.
-For a Killing field this derivative vanishes, so transverse lengths are conserved on each
-connected time interval. Applied to `F(q,t) = flowOf X t (c q)`, this is the metric-preservation
-calculation for the local flow, with its actual domain of existence retained.
+The transverse velocity $`V(t) = \partial q F(0,t)` of a family of integral curves of $`X` satisfies
+$`D_t V = \nabla_V X`. Consequently its squared norm has derivative
+$`2\langle \nabla_V X, V\rangle`. For a Killing field this derivative vanishes, so transverse
+lengths are conserved on each connected time interval. Applied to
+$`F(q,t) = \operatorname{flowOf}(X, t, c(q))`, this is the metric-preservation calculation for the
+local flow, with its actual domain of existence retained.
 
 The variational equation is supplied by
-`CovariantDerivative.alongCurve_curveVelocity_eq_covariantDerivative`; the Killing equation
-is `TauCeti.Manifold.IsKillingField.inner_covariantDerivative_eq_neg`.
+{name}`CovariantDerivative.alongCurve_curveVelocity_eq_covariantDerivative`; the Killing equation
+is {name}`TauCeti.Manifold.IsKillingField.inner_covariantDerivative_eq_neg`.
 
 ## References
 
-* P. Petersen, *Riemannian Geometry*, third edition, Chapter 8
+* P. Petersen, _Riemannian Geometry_, third edition, Chapter 8
   (Killing fields and local isometries).
 -/
 
@@ -64,7 +67,7 @@ theorem IsKillingField.hasDerivAt_inner_variationField_self (h : IsKillingField 
   simpa only [← variationField_apply, hz] using hp
 
 /-- Transverse lengths in a family of integral curves of a Killing field are constant on
-every open connected time domain on which the family is `C²` near its central trajectory. -/
+every open connected time domain on which the family is $`C^2` near its central trajectory. -/
 theorem IsKillingField.norm_variationField_eq (h : IsKillingField I X)
     {s : Set ℝ} (hs : IsOpen s) (hconn : IsPreconnected s)
     (hF : ∀ t ∈ s, ContMDiffAt 𝓘(ℝ, ℝ × ℝ) I 2

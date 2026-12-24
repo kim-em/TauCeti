@@ -8,6 +8,8 @@ module
 public import TauCeti.Geometry.Manifold.Riemannian.Geodesic.Normal.Frame.Connection.Basic
 import Mathlib.Analysis.InnerProductSpace.Calculus
 
+set_option doc.verso true
+
 /-!
 # Dependence of the normal-frame connection matrix on its direction
 

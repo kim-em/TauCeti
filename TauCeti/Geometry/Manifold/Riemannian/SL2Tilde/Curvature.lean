@@ -14,26 +14,31 @@ import TauCeti.Geometry.Manifold.Riemannian.Isometry.Curvature
 -- The derivative bridge uses the inherited model-space atlas of the type synonym.
 import all TauCeti.Geometry.Manifold.Riemannian.SL2Tilde.Basic
 
+set_option doc.verso true
+
 /-!
-# Curvature of the Sasaki metric on `SL₂ℝ~`
+# Curvature of the Sasaki metric on $`\widetilde{SL_2\mathbb{R}}`
 
 Compute curvature and Ricci curvature for the metric
-`exp (-2y) dx² + dy² + (dz + exp (-y) dx)²` in global coordinates. The Ricci tensor is
-`-(3/2) (exp (-2y) dx² + dy²) + (1/2) (dz + exp (-y) dx)²`. Its eigenspace with
-eigenvalue `1/2` is exactly the vertical fibre direction. Since isometries preserve Ricci
+$`\exp (-2y) dx^2 + dy^2 + (dz + \exp (-y) dx)^2` in global coordinates. The Ricci tensor is
+$`-(3/2) (\exp (-2y) dx^2 + dy^2) + (1/2) (dz + \exp (-y) dx)^2`. Its eigenspace with
+eigenvalue $`1/2` is exactly the vertical fibre direction. Since isometries preserve Ricci
 curvature, this identifies the intrinsic direction they must preserve when determining
 the full isometry group.
 
-The sign convention is `R(u,v)w = ∇ᵤ∇ᵥw - ∇ᵥ∇ᵤw - ∇_[u,v]w`. The calculation follows
-the constant-field and trace argument of `TauCeti.Sol.curvatureTensor_eq`, using
-`SL2Tilde.leviCivitaConnection_const_apply` for the actual Sasaki connection.
+The sign convention is $`R(u,v)w = \nabla_u \nabla_v w - \nabla_v \nabla_u w - \nabla_{[u,v]} w`.
+The calculation follows the constant-field and trace argument of
+{name (scope := "TauCeti.Geometry.Manifold.Riemannian.Sol.Curvature")}`TauCeti.Sol.curvatureTensor_eq`,
+using
+{name (full := TauCeti.SL2Tilde.leviCivitaConnection_const_apply)}`SL2Tilde.leviCivitaConnection_const_apply`
+for the actual Sasaki connection.
 
 ## References
 
-* J. M. Lee, *Introduction to Riemannian Manifolds*, second edition, Chapter 7
+* J. M. Lee, _Introduction to Riemannian Manifolds_, second edition, Chapter 7
   (curvature and Ricci contraction).
-* P. Scott, *The geometries of 3-manifolds*, Bull. London Math. Soc. 15 (1983),
-  401–487, Section 4 (the geometry `SL₂ℝ~` and its isometry group).
+* P. Scott, _The geometries of 3-manifolds_, Bull. London Math. Soc. 15 (1983),
+  401–487, Section 4 (the geometry $`\widetilde{SL_2\mathbb{R}}` and its isometry group).
 -/
 
 public noncomputable section
@@ -129,8 +134,8 @@ private theorem second_connection_const (p : SL2Tilde) (u v w : P) :
   ext <;> simp [connectionCoeff, constantCoeff, positiveCoeff, negativeCoeff,
     doubleNegativeCoeff] <;> ring
 
-/-- Curvature of the Sasaki metric on `SL₂ℝ~`, in global coordinates. The first two
-vectors are the curvature directions and the third is the vector acted on. -/
+/-- Curvature of the Sasaki metric on $`\widetilde{SL_2\mathbb{R}}`, in global coordinates. The
+first two vectors are the curvature directions and the third is the vector acted on. -/
 @[simp] theorem curvatureTensor_eq (p : SL2Tilde) (a b c : TangentSpace J p) :
     let u := tangentSpaceCastModel J p a
     let v := tangentSpaceCastModel J p b
@@ -169,8 +174,8 @@ vectors are the curvature directions and the third is the vector acted on. -/
   all_goals rw [hsq]
   all_goals ring
 
-/-- Ricci curvature of the Sasaki metric is `-3/2` times the horizontal metric plus
-`1/2` times the square of the vertical connection form `dz + exp (-y) dx`. -/
+/-- Ricci curvature of the Sasaki metric is $`-3/2` times the horizontal metric plus
+$`1/2` times the square of the vertical connection form $`dz + \exp(-y)\, dx`. -/
 @[simp↓] theorem ricciTensor_eq (p : SL2Tilde) (u v : TangentSpace J p) :
     ∇.ricciTensor p u v =
       -(3 / 2 : ℝ) * (exp (-2 * p.y) * (tangentSpaceCastModel J p u).1 *
@@ -192,7 +197,7 @@ vectors are the curvature directions and the third is the vector acted on. -/
   rw [hsq]
   ring
 
-/-- The Ricci eigenspace with eigenvalue `1/2` is precisely the vertical fibre direction.
+/-- The Ricci eigenspace with eigenvalue $`1/2` is precisely the vertical fibre direction.
 The eigenvalue is taken relative to the Sasaki inner product, rather than the coordinate
 Euclidean inner product. -/
 -- Recognize the intrinsic eigenvector equation before expanding its two bilinear forms.
@@ -212,8 +217,9 @@ Euclidean inner product. -/
   · rintro ⟨hx, hy⟩ v
     simp [ricciTensor_eq, inner_def, hx, hy, mul_assoc]
 
-/-- Every Riemannian isometry of `SL₂ℝ~` preserves the vertical fibre direction.
-Both implications are included: a tangent vector is vertical exactly when its image is. -/
+/-- Every Riemannian isometry of $`\widetilde{SL_2\mathbb{R}}` preserves the vertical fibre
+direction. Both implications are included: a tangent vector is vertical exactly when its image is.
+-/
 theorem mfderiv_vertical_iff (Φ : Isom J SL2Tilde) (p : SL2Tilde)
     (u : TangentSpace J p) :
     ((tangentSpaceCastModel J (Φ p) (mfderiv J J Φ p u)).1 = 0 ∧

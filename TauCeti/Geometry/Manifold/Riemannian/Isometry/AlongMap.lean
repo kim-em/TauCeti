@@ -8,35 +8,39 @@ module
 public import TauCeti.Geometry.Manifold.Riemannian.Isometry.LeviCivita
 public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.AlongMap.Metric
 public import TauCeti.Geometry.Manifold.VectorBundle.SectionAlongMap.Tangent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Covariant differentiation along maps under local Riemannian isometries
 
-For a local Riemannian isometry `f : M → N` and a map `γ : P → M` from any manifold `P`,
-covariant differentiation of tangent fields along `γ` commutes with the tangent map of `f`:
+For a local Riemannian isometry $`f : M \to N` and a map $`\gamma : P \to M` from any manifold $`P`,
+covariant differentiation of tangent fields along $`\gamma` commutes with the tangent map of $`f`:
 
-`df (∇ᴹ_v V) = ∇ᴺ_v (df V)`,
+$`\operatorname{df}(\nabla^M_v V) = \nabla^N_v(\operatorname{df}(V))`,
 
-where `df V : p ↦ df_{γ p} (V p)` is the transported field along `f ∘ γ`, `v ∈ T_pP`, and both
-sides use Levi-Civita connections. This is the along-map form of the naturality of the Levi-Civita
-connection, and specialises at `P = ℝ` to the unrestricted along-curve form
-`TauCeti.IsLocalRiemannianIsometry.mfderiv_alongCurve`. It applies to fields along `γ` that are
-not restrictions of vector fields on `M`, such as the differential `df Y` of an immersion or a
-normal field along it, and so transports the submanifold geometry of an immersion `γ` into `M` to
-that of `f ∘ γ`.
+where $`df V : p \mapsto df_{\gamma p} (V p)` is the transported field along $`f \circ \gamma`,
+$`v \in T_pP`, and both sides use Levi-Civita connections. This is the along-map form of the
+naturality of the Levi-Civita connection, and specialises at $`P = \mathbb{R}` to the unrestricted
+along-curve form
+{name (scope := "TauCeti.Geometry.Manifold.Riemannian.Isometry.AlongCurve")}`TauCeti.IsLocalRiemannianIsometry.mfderiv_alongCurve`.
+It applies to fields along $`\gamma` that are not restrictions of vector fields on $`M`, such as the
+differential $`\operatorname{df}(Y)` of an immersion or a normal field along it, and so transports
+the submanifold geometry of an immersion $`\gamma` into $`M` to that of $`f \circ \gamma`.
 
 ## Main results
 
-* `TauCeti.IsLocalRiemannianIsometry.mfderiv_alongMap_of_isLeviCivitaConnection`:
-  **naturality of covariant differentiation along maps** under local Riemannian isometries, for
-  any Levi-Civita connections on `M` and `N`.
-* `TauCeti.IsLocalRiemannianIsometry.mfderiv_alongMap`: the same statement for Mathlib's
-  `CovariantDerivative.leviCivitaConnection`.
+* {forward}`TauCeti.IsLocalRiemannianIsometry.mfderiv_alongMap_of_isLeviCivitaConnection`:
+  *naturality of covariant differentiation along maps* under local Riemannian isometries, for
+  any Levi-Civita connections on $`M` and $`N`.
+* {forward}`TauCeti.IsLocalRiemannianIsometry.mfderiv_alongMap`: the same statement for Mathlib's
+  {name}`CovariantDerivative.leviCivitaConnection`.
 
 ## References
 
-* M. P. do Carmo, *Riemannian Geometry*, Birkhäuser, 1992, Ch. 2, Thm. 3.6.
-* J. M. Lee, *Introduction to Riemannian Manifolds*, 2nd ed., GTM 176, 2018, Prop. 5.13.
+* M. P. do Carmo, _Riemannian Geometry_, Birkhäuser, 1992, Ch. 2, Thm. 3.6.
+* J. M. Lee, _Introduction to Riemannian Manifolds_, 2nd ed., GTM 176, 2018, Prop. 5.13.
 -/
 
 public section
@@ -72,12 +76,13 @@ variable [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
   [IsContMDiffRiemannianBundle J 1 F (fun y : N ↦ TangentSpace J y)]
   {f : M → N}
 
-/-- **Naturality of covariant differentiation along maps under local Riemannian isometries.**
-Let `f : M → N` be a local Riemannian isometry and `∇ᴹ`, `∇ᴺ` Levi-Civita connections. For a map
-`γ : P → M` differentiable at `t` and a tangent field `V` along `γ` whose coordinate reading is
-differentiable at `t`, the differential of `f` carries the covariant derivative of `V` along `γ`
-to the covariant derivative of the transported field `df V` along `f ∘ γ`:
-`df (∇ᴹ_v V) = ∇ᴺ_v (df V)` for every `v ∈ T_tP`. -/
+/-- *Naturality of covariant differentiation along maps under local Riemannian isometries.* Let
+$`f : M \to N` be a local Riemannian isometry and $`\nabla^M`, $`\nabla^N` Levi-Civita connections.
+For a map $`\gamma : P \to M` differentiable at {lean}`t` and a tangent field {lean}`V` along
+{lean}`γ` whose coordinate reading is differentiable at {lean}`t`, the differential of {lean}`f`
+carries the covariant derivative of {lean}`V` along {lean}`γ` to the covariant derivative of the
+transported field $`\operatorname{df}(V)` along $`f \circ \gamma`:
+$`\operatorname{df}(\nabla^M_v V) = \nabla^N_v(\operatorname{df}(V))` for every $`v \in T_tP`. -/
 theorem mfderiv_alongMap_of_isLeviCivitaConnection (hf : IsLocalRiemannianIsometry I J f)
     {covM : CovariantDerivative I E (fun x : M ↦ TangentSpace I x)}
     {covN : CovariantDerivative J F (fun y : N ↦ TangentSpace J y)}
@@ -130,8 +135,9 @@ theorem mfderiv_alongMap_of_isLeviCivitaConnection (hf : IsLocalRiemannianIsomet
   rw [hleft]
   linarith
 
-/-- **Naturality of covariant differentiation along maps under local Riemannian isometries**, for
-Mathlib's `CovariantDerivative.leviCivitaConnection`: `df (∇ᴹ_v V) = ∇ᴺ_v (df V)`. -/
+/-- *Naturality of covariant differentiation along maps under local Riemannian isometries*, for
+Mathlib's {name}`CovariantDerivative.leviCivitaConnection`:
+$`\operatorname{df}(\nabla^M_v V) = \nabla^N_v(\operatorname{df}(V))`. -/
 theorem mfderiv_alongMap (hf : IsLocalRiemannianIsometry I J f)
     {γ : P → M} {V : ∀ p, TangentSpace I (γ p)} {t : P} (hγ : MDifferentiableAt K I γ t)
     (hV : MDifferentiableAt K 𝓘(ℝ, E) (sectionCoord ℝ (F := E) γ V (γ t)) t)

@@ -12,12 +12,14 @@ import TauCeti.Geometry.Manifold.IsManifold.Basic
 import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvature.SecondCovariantDerivative
 import TauCeti.Geometry.Manifold.VectorBundle.Section.Extension
 
+set_option doc.verso true
+
 /-!
 # Curvature identities for pure-trace Hessians
 
-For a smooth real function satisfying `Hess f = a g`, differentiate
-`∇ grad f = a Id` and apply the Ricci identity. Tracing gives
-`Ric(v, grad f) = (1 - n) da(v)` in dimension `n`.
+For a smooth real function satisfying $`\operatorname{Hess} f = a g`, differentiate
+$`\nabla \operatorname{grad} f = a \operatorname{Id}` and apply the Ricci identity. Tracing gives
+$`\operatorname{Ric}(v, \operatorname{grad} f) = (1 - n)\, da(v)` in dimension $`n`.
 -/
 
 public noncomputable section
@@ -35,7 +37,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 
 local notation "∇" => leviCivitaConnection I M
 
-/-- If `Hess f = a g`, the second covariant derivative of the gradient is `da ⊗ Id`. -/
+/-- If $`\operatorname{Hess} f = a g`, the second covariant derivative of the gradient is
+$`da \otimes \operatorname{Id}`. -/
 theorem secondCovariantDerivative_mgradient_of_hessian_eq_mul_inner {f a : M → ℝ}
     (hf : ContMDiff I 𝓘(ℝ) ∞ f) {x : M} (ha : MDiffAt a x)
     (h : ∀ x (u v : TangentSpace I x), hessian I f x u v = a x * inner ℝ u v)
@@ -55,7 +58,8 @@ theorem secondCovariantDerivative_mgradient_of_hessian_eq_mul_inner {f a : M →
     leviCivitaConnection_mgradient_of_hessian_eq_mul_inner (h x)]
   simp
 
-/-- The Ricci identity for a pure-trace Hessian: `R(u,v) grad f = da(u) v - da(v) u`. -/
+/-- The Ricci identity for a pure-trace Hessian:
+$`R(u,v) \operatorname{grad} f = da(u)\, v - da(v)\, u`. -/
 theorem curvatureTensor_mgradient_of_hessian_eq_mul_inner {f a : M → ℝ}
     (hf : ContMDiff I 𝓘(ℝ) ∞ f) {x : M} (ha : MDiffAt a x)
     (h : ∀ x (u v : TangentSpace I x), hessian I f x u v = a x * inner ℝ u v)
@@ -72,7 +76,8 @@ theorem curvatureTensor_mgradient_of_hessian_eq_mul_inner {f a : M → ℝ}
     secondCovariantDerivative_mgradient_of_hessian_eq_mul_inner hf ha h,
     secondCovariantDerivative_mgradient_of_hessian_eq_mul_inner hf ha h]
 
-/-- Tracing the pure-trace Hessian identity gives `Ric(v, grad f) = (1 - n) da(v)`. -/
+/-- Tracing the pure-trace Hessian identity gives
+$`\operatorname{Ric}(v, \operatorname{grad} f) = (1 - n)\, da(v)`. -/
 theorem ricciTensor_mgradient_of_hessian_eq_mul_inner {f a : M → ℝ}
     (hf : ContMDiff I 𝓘(ℝ) ∞ f) {x : M} (ha : MDiffAt a x)
     (h : ∀ x (u v : TangentSpace I x), hessian I f x u v = a x * inner ℝ u v)

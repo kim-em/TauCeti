@@ -11,6 +11,8 @@ import TauCeti.Geometry.Manifold.Riemannian.Basic
 import TauCeti.Geometry.Manifold.Riemannian.Geodesic.Gauss.Distance
 import TauCeti.Geometry.Manifold.Riemannian.MetricBridge
 
+set_option doc.verso true
+
 /-!
 # Norm distortion in normal coordinates
 
@@ -32,7 +34,7 @@ longer than their normal coordinates are apart.
 ## References
 
 * D. Azagra, J. Ferrera, F. López-Mesas and Y. Rangel,
-  *Smooth approximation of Lipschitz functions on Riemannian manifolds*,
+  _Smooth approximation of Lipschitz functions on Riemannian manifolds_,
   J. Math. Anal. Appl. 326 (2007), 1370–1378, Section 2.
 -/
 
@@ -177,9 +179,9 @@ theorem exists_isNormalDomain_ball_lipschitzOnWith_riemannianExp (p : M) {c : �
     (fun v hv w ↦ (hb v hv w).2)⟩
 
 omit [T2Space M] in
-/-- A `C¹` curve which starts at `exp_p v` for `v` in the tangent ball of radius `R / 3` and leaves
-the normal neighbourhood `exp_p '' ball 0 R` is at least as long as the distance from `v` to any
-`w` in the ball of radius `R / 3`. -/
+/-- A $`C^1` curve which starts at $`\exp_p v` for {lean}`v` in the tangent ball of radius $`R / 3`
+and leaves the normal neighbourhood $`\exp_p '' \operatorname{ball}(0, R)` is at least as long as
+the distance from {lean}`v` to any {lean}`w` in the ball of radius $`R / 3`. -/
 private theorem IsNormalDomain.edist_le_pathELength_of_not_mapsTo {p : M} {R : ℝ}
     (hn : IsNormalDomain I M p (Metric.ball 0 R)) {v w : TangentSpace I p}
     (hv : v ∈ Metric.ball 0 (R / 3)) (hw : w ∈ Metric.ball 0 (R / 3)) {γ : ℝ → M}
@@ -266,7 +268,7 @@ variable {M : Type*} [MetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [IsRiemannianManifold I M]
 
 /-- On a sufficiently small normal ball the exponential map changes distances by at most any
-prescribed factor `c > 1` in either direction. Distances on the target are its intrinsic
+prescribed factor $`c > 1` in either direction. Distances on the target are its intrinsic
 Riemannian distances. -/
 theorem exists_isNormalDomain_ball_dist_riemannianExp_bounds (p : M) {c : ℝ≥0} (hc : 1 < c) :
     ∃ r > 0, IsNormalDomain I M p (Metric.ball 0 r) ∧

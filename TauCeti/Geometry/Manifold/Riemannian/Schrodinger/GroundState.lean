@@ -10,31 +10,35 @@ public import TauCeti.Geometry.Manifold.Riemannian.Sobolev.Regularity.Basic
 import TauCeti.Geometry.Manifold.Riemannian.MaximumPrinciple.Strong.Elliptic
 import TauCeti.Geometry.Manifold.Riemannian.Sobolev.Abs
 import TauCeti.Geometry.Manifold.Riemannian.VolumeDensity.Support
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lowest smooth Schrödinger eigenfunction
 
 On a nonempty closed smooth Riemannian manifold a smooth real potential has a smooth eigenfunction
 at the bottom of its Rayleigh quotient
-(`TauCeti.Manifold.exists_lowest_smoothSchrodingerEigenpair`). The weak minimum is attained by
-compact embedding, and elliptic regularity applies with the eigenvalue absorbed into the
+({forward}`TauCeti.Manifold.exists_lowest_smoothSchrodingerEigenpair`). The weak minimum is attained
+by compact embedding, and elliptic regularity applies with the eigenvalue absorbed into the
 potential: a weak eigenfunction, tested against smooth functions, is smooth
-(`TauCeti.Manifold.exists_ofSmooth_of_weakSchrodingerEigenfunction`).
+({forward}`TauCeti.Manifold.exists_ofSmooth_of_weakSchrodingerEigenfunction`).
 
-On a closed connected manifold the lowest eigenvalue `μ` of `Δ⁺ + q`, `Δ⁺ = -Δ`, is simple and
-has an eigenfunction which is positive everywhere
-(`TauCeti.Manifold.exists_pos_eigenfunction_neg_laplaceBeltrami_add`). If `g` is an eigenfunction
-for `μ`, then `|g|` lies in `H¹(M)` with the same Rayleigh quotient
-(`TauCeti.Manifold.SobolevH1.exists_toLp_eq_abs_and_dirichletForm_le`), so it is again a weak, hence
-smooth, eigenfunction. Since `Δ|g| = (q - μ) |g|`, the strong maximum principle
-`TauCeti.Manifold.pos_of_laplaceBeltrami_le_mul` makes `|g|` positive everywhere unless `g = 0`.
-Applied to `v - t φ`, with `t` chosen so that it vanishes at one point, this gives simplicity.
+On a closed connected manifold the lowest eigenvalue $`\mu` of $`\Delta^+ + q`,
+$`\Delta^+ = -\Delta`, is simple and has an eigenfunction which is positive everywhere
+({forward}`TauCeti.Manifold.exists_pos_eigenfunction_neg_laplaceBeltrami_add`). If $`g` is an
+eigenfunction for $`\mu`, then $`|g|` lies in $`H^1(M)` with the same Rayleigh quotient
+({name}`TauCeti.Manifold.SobolevH1.exists_toLp_eq_abs_and_dirichletForm_le`), so it is again a weak,
+hence smooth, eigenfunction. Since $`\Delta|g| = (q - \mu) |g|`, the strong maximum principle
+{name}`TauCeti.Manifold.pos_of_laplaceBeltrami_le_mul` makes $`|g|` positive everywhere unless
+$`g = 0`. Applied to $`v - t \varphi`, with $`t` chosen so that it vanishes at one point, this gives
+simplicity.
 
 ## References
 
-* L. C. Evans, *Partial Differential Equations*, 2nd ed., American Mathematical Society (2010),
+* L. C. Evans, _Partial Differential Equations_, 2nd ed., American Mathematical Society (2010),
   §6.5.1 (the principal eigenvalue of a symmetric elliptic operator).
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Theorem 8.38.
 -/
 
@@ -55,10 +59,12 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [T2Space M] [MeasurableSpace M] [BorelSpace M] [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
   [IsContMDiffRiemannianBundle I ∞ E (fun x : M ↦ TangentSpace I x)]
 
-/-- **Elliptic regularity for Schrödinger eigenfunctions.** On a closed manifold, let `V` be a
-smooth potential with `L^∞` class `pV`. If `w ∈ H¹(M)` weakly solves `Δ⁺ w + V w = lam w` against
-smooth test functions, that is `D(w, φ) + P_V(w, φ) = lam ⟪w, φ⟫_{L²}` for every smooth `φ`, then
-`w` is a smooth function `u` with `-Δ u + V u = lam u` everywhere. -/
+/-- *Elliptic regularity for Schrödinger eigenfunctions.* On a closed manifold, let {lean}`V` be a
+smooth potential with $`L^{\infty}` class {lean}`pV`. If $`w \in H^1(M)` weakly solves
+$`\Delta^+(w) + V(w) = \operatorname{lam}(w)` against smooth test functions, that is
+$`D(w, \varphi) + P_V(w, \varphi) = \operatorname{lam} \langle w, \varphi \rangle_{L^2}` for every
+smooth $`\varphi`, then {lean}`w` is a smooth function $`u` with
+$`-\Delta(u) + V(u) = \operatorname{lam}(u)` everywhere. -/
 theorem exists_ofSmooth_of_weakSchrodingerEigenfunction {V : M → ℝ}
     (hV : ContMDiff I 𝓘(ℝ) ∞ V) (pV : Lp ℝ ∞ (riemannianVolume I M))
     (hrepV : pV =ᵐ[riemannianVolume I M] V)
@@ -127,9 +133,9 @@ theorem exists_lowest_smoothSchrodingerEigenpair [Nonempty M]
 
 /-! ### The principal eigenfunction -/
 
-/-- At the lowest eigenvalue `μ` of `Δ⁺ + V`, the absolute value of a smooth eigenfunction is a
-smooth eigenfunction, and on a preconnected manifold it is positive everywhere unless the
-eigenfunction vanishes identically. -/
+/-- At the lowest eigenvalue {lean}`μ` of $`\Delta^+ + V`, the absolute value of a smooth
+eigenfunction is a smooth eigenfunction, and on a preconnected manifold it is positive everywhere
+unless the eigenfunction vanishes identically. -/
 private theorem exists_abs_eigenfunction [PreconnectedSpace M] {V : M → ℝ}
     (hV : ContMDiff I 𝓘(ℝ) ∞ V) (pV : Lp ℝ ∞ (riemannianVolume I M))
     (hrepV : pV =ᵐ[riemannianVolume I M] V) {μ : ℝ}
@@ -164,11 +170,12 @@ private theorem exists_abs_eigenfunction [PreconnectedSpace M] {V : M → ℝ}
     (hV.continuous.sub continuous_const) (fun x ↦ by rw [hψg]; exact abs_nonneg _)
     (fun x ↦ by linarith [hψ x]) (p := p) (by rw [hψg]; exact abs_pos.2 hp)
 
-/-- **The principal eigenfunction of a Schrödinger operator.** On a closed connected Riemannian
-manifold `M`, let `q` be a smooth potential. The lowest eigenvalue `μ` of `Δ⁺ + q`, where
-`Δ⁺ = -Δ`, has a smooth eigenfunction `φ` which is positive everywhere, every smooth eigenfunction
-for `μ` is a multiple of `φ`, and `μ` is the least Rayleigh quotient
-`(∫ ‖∇u‖² + q u²) / ∫ u²` of the smooth functions `u`. -/
+/-- *The principal eigenfunction of a Schrödinger operator.* On a closed connected Riemannian
+manifold {lean}`M`, let {lean}`q` be a smooth potential. The lowest eigenvalue $`\mu` of
+$`\Delta^+ + q`, where $`\Delta^+ = -\Delta`, has a smooth eigenfunction $`\varphi` which is
+positive everywhere, every smooth eigenfunction for $`\mu` is a multiple of $`\varphi`, and $`\mu`
+is the least Rayleigh quotient $`\left(\int \|\nabla u\|^2 + q u^2\right) / \int u^2` of the smooth
+functions $`u`. -/
 theorem exists_pos_eigenfunction_neg_laplaceBeltrami_add [ConnectedSpace M] {q : M → ℝ}
     (hq : ContMDiff I 𝓘(ℝ) ∞ q) :
     ∃ (μ : ℝ) (φ : M → ℝ), ContMDiff I 𝓘(ℝ) ∞ φ ∧ (∀ x, 0 < φ x) ∧

@@ -20,66 +20,76 @@ import TauCeti.Analysis.SpecialFunctions.Hyperbolic
 import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvature.Radial
 import TauCeti.Geometry.Manifold.VectorBundle.Riemannian.Basic
 import TauCeti.Analysis.Normed.MulAction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The torpedo metric
 
-The *torpedo metric* of Gromov and Lawson is a rotationally symmetric metric of positive scalar
-curvature on `ℝⁿ`, `n ≥ 3`, which is a round spherical cap near the centre and the product cylinder
-`ℝ × S^(n - 1)` outside a ball. Torpedo metrics are the building blocks of the Gromov–Lawson
-surgery construction, where they are glued in along a product boundary collar.
+The _torpedo metric_ of Gromov and Lawson is a rotationally symmetric metric of positive scalar
+curvature on $`\mathbb{R}^n`, $`n \ge 3`, which is a round spherical cap near the centre and the
+product cylinder $`\mathbb{R} \times S^{n - 1}` outside a ball. Torpedo metrics are the building
+blocks of the Gromov–Lawson surgery construction, where they are glued in along a product boundary
+collar.
 
-Here the metric is built in conformal coordinates. On a real inner product space `F` of dimension
-`n`, `TauCeti.torpedoMetric F` is the Euclidean metric multiplied by `e^(2 Φ(‖y‖))`, with
-`Φ = TauCeti.torpedoExponent`. In the logarithmic radial variable `s = log ‖y‖` the Euclidean metric
-is `e^(2 s) (ds² + g_(S^(n - 1)))`, so the torpedo metric is `e^(2 w(s)) (ds² + g_(S^(n - 1)))`
-with the *torpedo profile* `w = TauCeti.torpedoProfile`, `Φ(ρ) = w(log ρ) - log ρ`:
+Here the metric is built in conformal coordinates. On a real inner product space $`F` of dimension
+$`n`, {forward}`TauCeti.torpedoMetric` applied to $`F` is the Euclidean metric multiplied by
+$`e^{2 \Phi(\|y\|)}`, with {forward_lean}`Φ = TauCeti.torpedoExponent`. In the logarithmic radial
+variable $`s = \log \|y\|` the Euclidean metric is $`e^{2 s} (ds^2 + g_{S^{n - 1}})`, so the torpedo
+metric is $`e^{2 w(s)} (ds^2 + g_{S^{n - 1}})` with the _torpedo profile_
+{forward_lean}`w = TauCeti.torpedoProfile`, $`\Phi(\rho) = w(\log \rho) - \log \rho`:
 
-* for `s ≤ -2`, `w(s) = log R - log (cosh s)` with `R = TauCeti.torpedoCapRadius`, and the metric
-  is the round metric `(2 R / (1 + ‖y‖²))² ⟪ξ, η⟫` (on tangent vectors `ξ`, `η`) of the sphere of
-  radius `R` in stereographic coordinates;
-* for `s ≥ -1`, `w(s) = 0`, and the metric is the cylinder metric `‖y‖⁻² ⟪ξ, η⟫ = ds² + dθ²`.
+* for $`s \le -2`, $`w(s) = \log R - \log(\operatorname{cosh}(s))` with
+  {forward_lean}`R = TauCeti.torpedoCapRadius`, and the metric is the round metric
+  $`\left(\frac{2 R}{1 + \|y\|^2}\right)^2 \langle \xi, \eta \rangle` (on tangent vectors $`\xi`,
+  $`\eta`) of the sphere of radius $`R` in stereographic coordinates;
+* for $`s \ge -1`, $`w(s) = 0`, and the metric is the cylinder metric
+  $`\|y\|^{-2} \langle \xi, \eta \rangle = ds^2 + d\theta^2`.
 
-The slope `v = w' = TauCeti.torpedoSlope` is `-tanh s` on the cap, cut off by a smooth step, so it
-is antitone with `0 ≤ v < 1`. By the conformal change formula, away from the centre the scalar
-curvature is `(n - 1) e^(-2 w) ((n - 2) (1 - v²) - 2 v')`, which is positive for `n ≥ 3`; it is
-`(n - 1) (n - 2)` on the cylindrical end. A compactness argument on the transition region gives a
-uniform positive lower bound. In every dimension the scalar curvature is nonnegative. In the
-arclength radial coordinate `r = ∫ e^w ds` the metric takes the form `dr² + f(r)² g_(S^(n - 1))`,
-`f = e^w`, in which it is usually described.
+The slope $`v = w'`, {forward}`TauCeti.torpedoSlope` is $`-\operatorname{tanh}(s)` on the cap, cut
+off by a smooth step, so it is antitone with $`0 \le v < 1`. By the conformal change formula, away
+from the centre the scalar curvature is $`(n - 1) e^{-2 w} ((n - 2) (1 - v^2) - 2 v')`, which is
+positive for $`n \ge 3`; it is $`(n - 1) (n - 2)` on the cylindrical end. A compactness argument on
+the transition region gives a uniform positive lower bound. In every dimension the scalar curvature
+is nonnegative. In the arclength radial coordinate $`r = \int e^w \, ds` the metric takes the form
+$`dr^2 + f(r)^2 g_{S^{n - 1}}`, $`f = e^w`, in which it is usually described.
 
 ## Main definitions
 
-* `TauCeti.torpedoSlope`, `TauCeti.torpedoProfile`: the slope `v` and the profile `w`.
-* `TauCeti.torpedoCapRadius`: the radius `R` of the round cap.
-* `TauCeti.torpedoExponent`: the conformal exponent `Φ`.
-* `TauCeti.torpedoMetric`: the torpedo metric on `F`.
+* {forward}`TauCeti.torpedoSlope`, {forward}`TauCeti.torpedoProfile`: the slope $`v` and the profile
+  $`w`.
+* {forward}`TauCeti.torpedoCapRadius`: the radius $`R` of the round cap.
+* {forward}`TauCeti.torpedoExponent`: the conformal exponent $`\Phi`.
+* {forward}`TauCeti.torpedoMetric`: the torpedo metric on $`F`.
 
 ## Main results
 
-* `TauCeti.torpedoMetric_inner_of_le`, `TauCeti.torpedoMetric_inner_of_ge`: the round cap and the
-  cylindrical end.
-* `TauCeti.scalarCurvature_torpedoMetric_of_ne_zero`: the scalar curvature away from the centre.
-* `TauCeti.scalarCurvature_torpedoMetric_of_ge`: the scalar curvature of the cylindrical end.
-* `TauCeti.scalarCurvature_torpedoMetric_nonneg`: the scalar curvature is nonnegative in every
+* {forward}`TauCeti.torpedoMetric_inner_of_le`, {forward}`TauCeti.torpedoMetric_inner_of_ge`: the
+  round cap and the cylindrical end.
+* {forward}`TauCeti.scalarCurvature_torpedoMetric_of_ne_zero`: the scalar curvature away from the
+  centre.
+* {forward}`TauCeti.scalarCurvature_torpedoMetric_of_ge`: the scalar curvature of the cylindrical
+  end.
+* {forward}`TauCeti.scalarCurvature_torpedoMetric_nonneg`: the scalar curvature is nonnegative in
+  every dimension.
+* {forward}`TauCeti.exists_pos_le_scalarCurvature_torpedoMetric`: a uniform positive lower bound for
+  the scalar curvature in dimension at least $`3`.
+* {forward}`TauCeti.hasPositiveScalarCurvature_torpedoMetric`: the torpedo metric has positive
+  scalar curvature in dimension at least $`3`.
+* {forward}`TauCeti.hasPositiveScalarCurvature_torpedoMetric_prodTangentSpace`: the product of the
+  torpedo metric with a metric of positive scalar curvature has positive scalar curvature, in every
   dimension.
-* `TauCeti.exists_pos_le_scalarCurvature_torpedoMetric`: a uniform positive lower bound for the
-  scalar curvature in dimension at least `3`.
-* `TauCeti.hasPositiveScalarCurvature_torpedoMetric`: the torpedo metric has positive scalar
-  curvature in dimension at least `3`.
-* `TauCeti.hasPositiveScalarCurvature_torpedoMetric_prodTangentSpace`: the product of the torpedo
-  metric with a metric of positive scalar curvature has positive scalar curvature, in every
-  dimension.
-* `TauCeti.torpedoMetric_inner_mfderiv_exp_smul_coe_sphere`: the torpedo metric in polar
-  coordinates `y = e^t u` is `e^(2 w(t)) (g_(Sⁿ) + dt²)`, and
-  `TauCeti.torpedoMetric_inner_mfderiv_exp_smul_coe_sphere_of_ge`: on its cylindrical end `t ≥ -1`
-  it is the cylinder metric `g_(Sⁿ) + dt²`.
+* {forward}`TauCeti.torpedoMetric_inner_mfderiv_exp_smul_coe_sphere`: the torpedo metric in polar
+  coordinates $`y = e^t u` is $`e^{2 w(t)} (g_{S^n} + dt^2)`, and
+  {forward}`TauCeti.torpedoMetric_inner_mfderiv_exp_smul_coe_sphere_of_ge`: on its cylindrical end
+  $`t \ge -1` it is the cylinder metric $`g_{S^n} + dt^2`.
 
 ## References
 
 * M. Gromov, H. B. Lawson, *The classification of simply connected manifolds of positive scalar
   curvature*, Ann. of Math. 111 (1980), 423–434.
-* M. Walsh, *Metrics of positive scalar curvature and generalised Morse functions, Part I*,
+* M. Walsh, _Metrics of positive scalar curvature and generalised Morse functions, Part I_,
   Mem. Amer. Math. Soc. 209 (2011), no. 983, Section 1.
 -/
 
@@ -95,18 +105,19 @@ namespace TauCeti
 
 /-! ### The torpedo profile -/
 
-/-- The slope `v = w'` of the torpedo profile `w`, in the logarithmic radial variable
-`s = log ‖y‖`: it is `-tanh s` for `s ≤ -2`, the slope of the round metric, and `0` for
-`s ≥ -1`, the slope of the cylinder; in between `-tanh s` is cut off by a smooth step. -/
+/-- The slope $`v = w'` of the torpedo profile $`w`, in the logarithmic radial variable
+$`s = \log \|y\|`: it is {lean}`-tanh s` for $`s \le -2`, the slope of the round metric, and $`0`
+for $`s \ge -1`, the slope of the cylinder; in between {lean}`-tanh s` is cut off by a smooth step.
+-/
 def torpedoSlope (s : ℝ) : ℝ :=
   -tanh s * (1 - smoothTransition (s + 2))
 
-/-- The defining formula of the slope: `-tanh s` cut off by a smooth step. -/
+/-- The defining formula of the slope: {lean}`-tanh s` cut off by a smooth step. -/
 theorem torpedoSlope_def (s : ℝ) :
     torpedoSlope s = -tanh s * (1 - smoothTransition (s + 2)) := by
   rw [torpedoSlope]
 
-/-- On the round cap the slope is `-tanh s`, the slope of `-log (cosh s)`. -/
+/-- On the round cap the slope is {lean}`-tanh s`, the slope of {lean}`-log (cosh s)`. -/
 theorem torpedoSlope_of_le {s : ℝ} (hs : s ≤ -2) : torpedoSlope s = -tanh s := by
   rw [torpedoSlope, smoothTransition.zero_of_nonpos (by linarith), sub_zero, mul_one]
 
@@ -126,7 +137,7 @@ theorem torpedoSlope_nonneg (s : ℝ) : 0 ≤ torpedoSlope s := by
   · refine mul_nonneg ?_ (sub_nonneg.2 (smoothTransition.le_one _))
     linarith [tanh_neg_iff.2 (by linarith : s < 0)]
 
-/-- The slope is less than `1`, so `1 - v²` is positive. -/
+/-- The slope is less than $`1`, so $`1 - v^2` is positive. -/
 theorem torpedoSlope_lt_one (s : ℝ) : torpedoSlope s < 1 := by
   have h1 : -tanh s < 1 := by linarith [neg_one_lt_tanh s]
   rcases le_or_gt (-tanh s) 0 with h | h
@@ -136,8 +147,8 @@ theorem torpedoSlope_lt_one (s : ℝ) : torpedoSlope s < 1 := by
           linarith [smoothTransition.nonneg (s + 2)])
       _ < 1 := h1
 
-/-- The slope is antitone: it decreases from `-tanh s` on the cap to `0` on the cylindrical
-end. -/
+/-- The slope is antitone: it decreases from {forward_lean}`-tanh s` on the cap to $`0` on the
+cylindrical end. -/
 theorem antitone_torpedoSlope : Antitone torpedoSlope := by
   intro a b hab
   rcases le_or_gt (-1) b with hb | hb
@@ -155,18 +166,18 @@ theorem deriv_torpedoSlope_nonpos (s : ℝ) : deriv torpedoSlope s ≤ 0 :=
   ((contDiff_torpedoSlope.differentiable (by simp)) s).hasDerivAt.nonpos_of_antitone
     antitone_torpedoSlope
 
-/-- The slope is stationary on the cylindrical end, where it attains its minimum `0`. -/
+/-- The slope is stationary on the cylindrical end, where it attains its minimum $`0`. -/
 theorem deriv_torpedoSlope_of_ge {s : ℝ} (hs : -1 ≤ s) : deriv torpedoSlope s = 0 := by
   refine IsLocalMin.deriv_eq_zero (Filter.Eventually.of_forall fun τ ↦ ?_)
   rw [torpedoSlope_of_ge hs]
   exact torpedoSlope_nonneg τ
 
-/-- The torpedo profile `w`: the primitive of the slope `TauCeti.torpedoSlope` vanishing at `-1`,
-hence on the whole cylindrical end `[-1, ∞)`. -/
+/-- The torpedo profile $`w`: the primitive of the slope {name}`TauCeti.torpedoSlope` vanishing at
+$`-1`, hence on the whole cylindrical end $`[-1, \infty)`. -/
 def torpedoProfile (s : ℝ) : ℝ :=
   ∫ τ in (-1 : ℝ)..s, torpedoSlope τ
 
-/-- The defining formula of the torpedo profile: the integral of the slope from `-1`. -/
+/-- The defining formula of the torpedo profile: the integral of the slope from $`-1`. -/
 theorem torpedoProfile_def (s : ℝ) : torpedoProfile s = ∫ τ in (-1 : ℝ)..s, torpedoSlope τ := by
   rw [torpedoProfile]
 
@@ -192,8 +203,8 @@ theorem torpedoProfile_of_ge {s : ℝ} (hs : -1 ≤ s) : torpedoProfile s = 0 :=
   rw [uIcc_of_le hs] at hτ
   exact torpedoSlope_of_ge hτ.1
 
-/-- The radius `R` of the round cap of the torpedo metric, the constant for which
-`w(s) = log R - log (cosh s)` on the cap `s ≤ -2`. -/
+/-- The radius $`R` of the round cap of the torpedo metric, the constant for which
+$`w(s) = \log R - \log(\operatorname{cosh}(s))` on the cap $`s \le -2`. -/
 def torpedoCapRadius : ℝ :=
   cosh 2 * exp (torpedoProfile (-2))
 
@@ -205,8 +216,8 @@ theorem torpedoCapRadius_def : torpedoCapRadius = cosh 2 * exp (torpedoProfile (
 theorem torpedoCapRadius_pos : 0 < torpedoCapRadius :=
   mul_pos (cosh_pos 2) (exp_pos _)
 
-/-- On the round cap the torpedo profile is `log R - log (cosh s)`, so that the metric
-`e^(2 w(s)) (ds² + g_(S^(n - 1)))` is the round metric of radius `R`. -/
+/-- On the round cap the torpedo profile is {forward_lean}`log R - log (cosh s)`, so that the metric
+$`e^{2 w(s)} (ds^2 + g_{S^{n - 1}})` is the round metric of radius $`R`. -/
 theorem torpedoProfile_of_le {s : ℝ} (hs : s ≤ -2) :
     torpedoProfile s = log torpedoCapRadius - log (cosh s) := by
   have hint : IntervalIntegrable torpedoSlope MeasureTheory.volume (-1) (-2) :=
@@ -226,24 +237,25 @@ theorem torpedoProfile_of_le {s : ℝ} (hs : s ≤ -2) :
 
 /-! ### The conformal exponent -/
 
-/-- The exponent `Φ` of the conformal factor `e^(2 Φ(‖y‖))` of the torpedo metric, as a function of
-the radius `ρ = ‖y‖`: `Φ(ρ) = w(log ρ) - log ρ` for `ρ ≠ 0`, with the torpedo profile `w`, and
-`Φ(0) = log (2 R)`, with `R` the radius of the round cap. -/
+/-- The exponent $`\Phi` of the conformal factor $`e^{2 \Phi(\|y\|)}` of the torpedo metric, as a
+function of the radius $`\rho = \|y\|`: $`\Phi(\rho) = w(\log \rho) - \log \rho` for $`\rho \ne 0`,
+with the torpedo profile $`w`, and $`\Phi(0) = \log (2 R)`, with $`R` the radius of the round cap.
+-/
 def torpedoExponent (ρ : ℝ) : ℝ :=
   if ρ = 0 then log (2 * torpedoCapRadius) else torpedoProfile (log ρ) - log ρ
 
-/-- Away from the centre the conformal exponent is `w(log ρ) - log ρ`. -/
+/-- Away from the centre the conformal exponent is $`w(\log \rho) - \log \rho`. -/
 theorem torpedoExponent_of_ne_zero {ρ : ℝ} (hρ : ρ ≠ 0) :
     torpedoExponent ρ = torpedoProfile (log ρ) - log ρ := by
   simp [torpedoExponent, hρ]
 
-/-- At the centre the conformal exponent is `log (2 R)`. -/
+/-- At the centre the conformal exponent is $`\log(2 R)`. -/
 @[simp]
 theorem torpedoExponent_zero : torpedoExponent 0 = log (2 * torpedoCapRadius) := by
   simp [torpedoExponent]
 
-/-- On the round cap `ρ ≤ e⁻²` the conformal factor `e^(2 Φ(ρ))` is `(2 R / (1 + ρ²))²`, that of
-the round sphere of radius `R` in stereographic coordinates. -/
+/-- On the round cap $`\rho \le e^{-2}` the conformal factor $`e^{2 \Phi(\rho)}` is
+$`(2 R / (1 + \rho^2))^2`, that of the round sphere of radius $`R` in stereographic coordinates. -/
 theorem torpedoExponent_of_le {ρ : ℝ} (h₀ : 0 ≤ ρ) (h : ρ ≤ exp (-2)) :
     torpedoExponent ρ = log (2 * torpedoCapRadius / (1 + ρ ^ 2)) := by
   rcases h₀.eq_or_lt with rfl | hρ
@@ -257,7 +269,8 @@ theorem torpedoExponent_of_le {ρ : ℝ} (h₀ : 0 ≤ ρ) (h : ρ ≤ exp (-2))
     cosh_log hρ, hfrac, log_div hR.ne' (by positivity), log_mul hc.ne' hρ.ne']
   ring
 
-/-- On the cylindrical end `e⁻¹ ≤ ρ` the conformal factor `e^(2 Φ(ρ))` is `ρ⁻²`. -/
+/-- On the cylindrical end $`e^{-1} \le \rho` the conformal factor $`e^{2 \Phi(\rho)}` is
+$`\rho^{-2}`. -/
 theorem torpedoExponent_of_ge {ρ : ℝ} (h : exp (-1) ≤ ρ) : torpedoExponent ρ = -log ρ := by
   have hρ : 0 < ρ := (exp_pos _).trans_le h
   rw [torpedoExponent_of_ne_zero hρ.ne', torpedoProfile_of_ge ((le_log_iff_exp_le hρ).2 h),
@@ -266,7 +279,7 @@ theorem torpedoExponent_of_ge {ρ : ℝ} (h : exp (-1) ≤ ρ) : torpedoExponent
 variable {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F]
 
 open Filter Topology in
-/-- The conformal exponent `y ↦ Φ(‖y‖)` is smooth, also at the centre. -/
+/-- The conformal exponent $`y \mapsto \Phi(\|y\|)` is smooth, also at the centre. -/
 theorem contDiff_torpedoExponent_norm : ContDiff ℝ ∞ fun y : F ↦ torpedoExponent ‖y‖ := by
   rw [contDiff_iff_contDiffAt]
   intro y
@@ -292,23 +305,25 @@ theorem contDiff_torpedoExponent_norm : ContDiff ℝ ∞ fun y : F ↦ torpedoEx
 /-! ### The torpedo metric -/
 
 variable (F) in
-/-- The **torpedo metric** on a real inner product space `F`: the Euclidean metric multiplied by
-the conformal factor `e^(2 Φ(‖y‖))`. It is the round metric of radius `torpedoCapRadius` in
-stereographic coordinates on the ball of radius `e⁻²`, and the cylinder metric `‖y‖⁻² ⟪ξ, η⟫` of
-`ℝ × S^(n - 1)` outside the ball of radius `e⁻¹`. -/
+/-- The *torpedo metric* on a real inner product space {lean}`F`: the Euclidean metric multiplied by
+the conformal factor $`e^{2 \Phi(\|y\|)}`. It is the round metric of radius {name}`torpedoCapRadius`
+in stereographic coordinates on the ball of radius $`e^{-2}`, and the cylinder metric
+$`\|y\|^{-2} \langle \xi, \eta \rangle` of $`\mathbb{R} \times S^{n - 1}` outside the ball of radius
+$`e^{-1}`. -/
 def torpedoMetric : ContMDiffRiemannianMetric 𝓘(ℝ, F) ∞ F (fun y : F ↦ TangentSpace 𝓘(ℝ, F) y) :=
   ((riemannianMetricVectorSpace F).ofLE le_top).rescale (fun y ↦ exp (2 * torpedoExponent ‖y‖))
     (contDiff_const.mul contDiff_torpedoExponent_norm).exp.contMDiff fun _ ↦ exp_pos _
 
-/-- The torpedo metric is the Euclidean metric multiplied by `e^(2 Φ(‖y‖))`. -/
+/-- The torpedo metric is the Euclidean metric multiplied by $`e^{2 \Phi(\|y\|)}`. -/
 theorem torpedoMetric_inner (y : F) (v w : TangentSpace 𝓘(ℝ, F) y) :
     (torpedoMetric F).inner y v w = exp (2 * torpedoExponent ‖y‖) *
       ⟪NormedSpace.fromTangentSpace y v, NormedSpace.fromTangentSpace y w⟫_ℝ := by
   rw [torpedoMetric, ContMDiffRiemannianMetric.rescale_inner,
     ContMDiffRiemannianMetric.ofLE_inner, riemannianMetricVectorSpace_inner]
 
-/-- On the ball of radius `e⁻²` the torpedo metric is `(2 R / (1 + ‖y‖²))² ⟪v, w⟫`, the round
-metric of the sphere of radius `R = torpedoCapRadius` in stereographic coordinates. -/
+/-- On the ball of radius $`e^{-2}` the torpedo metric is
+$`\left(\frac{2 R}{1 + \|y\|^2}\right)^2 \langle v, w \rangle`, the round metric of the sphere of
+radius {forward_lean}`R = torpedoCapRadius` in stereographic coordinates. -/
 theorem torpedoMetric_inner_of_le {y : F} (h : ‖y‖ ≤ exp (-2)) (v w : TangentSpace 𝓘(ℝ, F) y) :
     (torpedoMetric F).inner y v w = (2 * torpedoCapRadius / (1 + ‖y‖ ^ 2)) ^ 2 *
       ⟪NormedSpace.fromTangentSpace y v, NormedSpace.fromTangentSpace y w⟫_ℝ := by
@@ -317,8 +332,9 @@ theorem torpedoMetric_inner_of_le {y : F} (h : ‖y‖ ≤ exp (-2)) (v w : Tang
   rw [torpedoMetric_inner, torpedoExponent_of_le (norm_nonneg y) h, mul_comm (2 : ℝ), exp_mul,
     exp_log ha, rpow_two]
 
-/-- Outside the ball of radius `e⁻¹` the torpedo metric is the cylinder metric `‖y‖⁻² ⟪v, w⟫`:
-in the coordinates `y = e^s θ`, with `s ∈ ℝ` and `θ` in the unit sphere, it is `ds² + dθ²`. -/
+/-- Outside the ball of radius $`e^{-1}` the torpedo metric is the cylinder metric
+$`\|y\|^{-2} \langle v, w \rangle`: in the coordinates $`y = e^s \theta`, with $`s \in \mathbb{R}`
+and $`\theta` in the unit sphere, it is $`ds^2 + d\theta^2`. -/
 theorem torpedoMetric_inner_of_ge {y : F} (h : exp (-1) ≤ ‖y‖) (v w : TangentSpace 𝓘(ℝ, F) y) :
     (torpedoMetric F).inner y v w = (‖y‖ ^ 2)⁻¹ *
       ⟪NormedSpace.fromTangentSpace y v, NormedSpace.fromTangentSpace y w⟫_ℝ := by
@@ -334,9 +350,9 @@ open Module
 
 variable [FiniteDimensional ℝ F]
 
-/-- **Scalar curvature of the torpedo metric.** Away from the centre, with `s = log ‖y‖`, the
-torpedo profile `w` and its slope `v = w'`, the scalar curvature of the torpedo metric on a space
-of dimension `n` is `(n - 1) e^(-2 w(s)) ((n - 2) (1 - v(s)²) - 2 v'(s))`. -/
+/-- *Scalar curvature of the torpedo metric.* Away from the centre, with $`s = \log \|y\|`, the
+torpedo profile $`w` and its slope $`v = w'`, the scalar curvature of the torpedo metric on a space
+of dimension $`n` is $`(n - 1) e^{-2 w(s)} ((n - 2) (1 - v(s)^2) - 2 v'(s))`. -/
 theorem scalarCurvature_torpedoMetric_of_ne_zero {y : F} (hy : y ≠ 0) :
     (torpedoMetric F).scalarCurvature y =
       (finrank ℝ F - 1) * exp (-2 * torpedoProfile (log ‖y‖)) *
@@ -347,8 +363,8 @@ theorem scalarCurvature_torpedoMetric_of_ne_zero {y : F} (hy : y ≠ 0) :
   filter_upwards [isOpen_ne.mem_nhds hy] with z hz
   exact torpedoExponent_of_ne_zero (norm_ne_zero_iff.2 hz)
 
-/-- On the cylindrical end the torpedo metric has the scalar curvature `(n - 1) (n - 2)` of the
-cylinder `ℝ × S^(n - 1)`. -/
+/-- On the cylindrical end the torpedo metric has the scalar curvature $`(n - 1) (n - 2)` of the
+cylinder $`\mathbb{R} \times S^{n - 1}`. -/
 theorem scalarCurvature_torpedoMetric_of_ge {y : F} (h : exp (-1) ≤ ‖y‖) :
     (torpedoMetric F).scalarCurvature y = (finrank ℝ F - 1) * (finrank ℝ F - 2) := by
   have hρ : 0 < ‖y‖ := (exp_pos _).trans_le h
@@ -357,8 +373,8 @@ theorem scalarCurvature_torpedoMetric_of_ge {y : F} (h : exp (-1) ≤ ‖y‖) :
     torpedoSlope_of_ge hs, deriv_torpedoSlope_of_ge hs]
   simp
 
-/-- **The torpedo metric has nonnegative scalar curvature** in every dimension, including the
-dimensions `n ≤ 2` in which it does not have positive scalar curvature. -/
+/-- *The torpedo metric has nonnegative scalar curvature* in every dimension, including the
+dimensions $`n \le 2` in which it does not have positive scalar curvature. -/
 theorem scalarCurvature_torpedoMetric_nonneg (y : F) : 0 ≤ (torpedoMetric F).scalarCurvature y := by
   rcases subsingleton_or_nontrivial F with hF | hF
   · exact ((torpedoMetric F).scalarCurvature_eq_zero_of_subsingleton y).ge
@@ -381,9 +397,9 @@ theorem scalarCurvature_torpedoMetric_nonneg (y : F) : 0 ≤ (torpedoMetric F).s
   refine mul_nonneg (mul_nonneg (by linarith) (exp_pos _).le) ?_
   nlinarith [mul_nonneg (sub_nonneg.2 hn) (by nlinarith : (0 : ℝ) ≤ 1 - torpedoSlope (log ‖z‖) ^ 2)]
 
-/-- A uniform positive lower bound for the positive factor `e^(-2 w) (1 - v²)` of the scalar
-curvature: it is `R⁻²` on the round cap, `1` on the cylindrical end, and positive on the compact
-transition interval. -/
+/-- A uniform positive lower bound for the positive factor $`e^{-2 w} (1 - v^2)` of the scalar
+curvature: it is $`R^{-2}` on the round cap, $`1` on the cylindrical end, and positive on the
+compact transition interval. -/
 private theorem exists_pos_le_exp_mul_one_sub_torpedoSlope_sq :
     ∃ c > 0, ∀ s, c ≤ exp (-2 * torpedoProfile s) * (1 - torpedoSlope s ^ 2) := by
   set m := fun s ↦ exp (-2 * torpedoProfile s) * (1 - torpedoSlope s ^ 2)
@@ -414,7 +430,7 @@ private theorem exists_pos_le_exp_mul_one_sub_torpedoSlope_sq :
     simp [torpedoProfile_of_ge hs', torpedoSlope_of_ge hs']
   · exact (min_le_left _ _).trans (hs₀ ⟨hs.le, hs'.le⟩)
 
-/-- **The torpedo metric has uniformly positive scalar curvature** in dimension `n ≥ 3`: its scalar
+/-- *The torpedo metric has uniformly positive scalar curvature* in dimension $`n \ge 3`: its scalar
 curvature is bounded below by a positive constant. -/
 theorem exists_pos_le_scalarCurvature_torpedoMetric (hn : 3 ≤ finrank ℝ F) :
     ∃ c > 0, ∀ y, c ≤ (torpedoMetric F).scalarCurvature y := by
@@ -439,7 +455,7 @@ theorem exists_pos_le_scalarCurvature_torpedoMetric (hn : 3 ≤ finrank ℝ F) :
   have : Nontrivial F := Module.nontrivial_of_finrank_pos (lt_of_lt_of_le (by norm_num) hn)
   exact (torpedoMetric F).le_scalarCurvature_of_dense (dense_compl_singleton 0) hne
 
-/-- **The torpedo metric has positive scalar curvature** in dimension `n ≥ 3`. -/
+/-- *The torpedo metric has positive scalar curvature* in dimension $`n \ge 3`. -/
 theorem hasPositiveScalarCurvature_torpedoMetric (hn : 3 ≤ finrank ℝ F) :
     (torpedoMetric F).HasPositiveScalarCurvature := by
   obtain ⟨c, hc, hle⟩ := exists_pos_le_scalarCurvature_torpedoMetric hn
@@ -452,9 +468,9 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {N : Type*} [TopologicalSpace N] [T2Space N] [ChartedSpace H N] [IsManifold J ∞ N]
   {g : ContMDiffRiemannianMetric J ∞ E (fun x : N ↦ TangentSpace J x)}
 
-/-- The product of the torpedo metric on `F` with a metric `g` of positive scalar curvature has
-positive scalar curvature, in every dimension of `F`: the torpedo factor contributes nonnegative
-scalar curvature. -/
+/-- The product of the torpedo metric on {lean}`F` with a metric {lean}`g` of positive scalar
+curvature has positive scalar curvature, in every dimension of {lean}`F`: the torpedo factor
+contributes nonnegative scalar curvature. -/
 theorem hasPositiveScalarCurvature_torpedoMetric_prodTangentSpace
     (hg : g.HasPositiveScalarCurvature) :
     ((torpedoMetric F).prodTangentSpace g).HasPositiveScalarCurvature :=
@@ -474,9 +490,10 @@ open TauCeti.Manifold (tangentSpaceProdEquiv)
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] {n : ℕ}
   [Fact (finrank ℝ V = n + 1)]
 
-/-- **The torpedo metric in polar coordinates.** In the coordinates `y = e^t u`, with `t ∈ ℝ` and
-`u` in the unit sphere, the torpedo metric is `e^(2 w(t)) (g_(Sⁿ) + dt²)`, where `w` is the torpedo
-profile: the rotationally symmetric metric `TauCeti.rotationalMetric` with profile `w`. -/
+/-- *The torpedo metric in polar coordinates.* In the coordinates $`y = e^t u`, with
+$`t \in \mathbb{R}` and $`u` in the unit sphere, the torpedo metric is
+$`e^{2 w(t)} (g_{S^n} + dt^2)`, where {lean}`w` is the torpedo profile: the rotationally symmetric
+metric {name}`TauCeti.rotationalMetric` with profile {lean}`w`. -/
 theorem torpedoMetric_inner_mfderiv_exp_smul_coe_sphere (p : sphere (0 : V) 1 × ℝ)
     (v w : TangentSpace ((𝓡 n).prod 𝓘(ℝ)) p) :
     (torpedoMetric V).inner (exp p.2 • (p.1 : V))
@@ -495,8 +512,8 @@ theorem torpedoMetric_inner_mfderiv_exp_smul_coe_sphere (p : sphere (0 : V) 1 ×
     ← exp_add, hnorm, torpedoExponent_of_ne_zero (exp_pos _).ne', log_exp]
   ring_nf
 
-/-- On the cylindrical end `t ≥ -1`, the torpedo metric in polar coordinates `y = e^t u` is the
-cylinder metric `g_(Sⁿ) + dt²`. -/
+/-- On the cylindrical end $`t \ge -1`, the torpedo metric in polar coordinates $`y = e^t u` is the
+cylinder metric $`g_{S^n} + dt^2`. -/
 theorem torpedoMetric_inner_mfderiv_exp_smul_coe_sphere_of_ge {p : sphere (0 : V) 1 × ℝ}
     (hp : -1 ≤ p.2) (v w : TangentSpace ((𝓡 n).prod 𝓘(ℝ)) p) :
     (torpedoMetric V).inner (exp p.2 • (p.1 : V))

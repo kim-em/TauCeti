@@ -14,57 +14,74 @@ import TauCeti.Geometry.Manifold.Riemannian.Restriction.Distance
 import Mathlib.Analysis.Normed.Module.Ray
 import TauCeti.Geometry.Manifold.Riemannian.Basic
 import TauCeti.Topology.MetricSpace.Length
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Minimizing radial geodesics
 
-Let `M` be a Riemannian manifold whose distance is the Riemannian distance, and suppose that the
-exponential map at `p` is defined on the open tangent ball of radius `R`.  Then every point `q`
-with `dist p q < R` is reached from `p` by a *minimizing* radial geodesic: there is a tangent
-vector `v` with `exp_p v = q` and `‖v‖ = dist p q`. In particular `exp_p` maps the tangent ball
-of radius `R` onto the metric ball of radius `R`, without any completeness of `M` or injectivity
-of `exp_p`.
+Let $`M` be a Riemannian manifold whose distance is the Riemannian distance, and suppose that the
+exponential map at $`p` is defined on the open tangent ball of radius $`R`. Then every point $`q`
+with $`\operatorname{dist}(p, q) < R` is reached from $`p` by a _minimizing_ radial geodesic: there
+is a tangent vector $`v` with $`\exp_p v = q` and $`\|v\| = \operatorname{dist} p q`. In particular
+$`\exp_p` maps the tangent ball of radius $`R` onto the metric ball of radius $`R`, without any
+completeness of $`M` or injectivity of $`\exp_p`.
 
-If the exponential map at `p` is defined on all of `T_p M`, this applies to every point `q`, so
-that the geodesic `t ↦ exp_p (t • v)` on `[0, 1]` joins `p` to `q`, has length `dist p q`, and
-each of its subsegments realizes the distance between its endpoints.
+If the exponential map at $`p` is defined on all of $`T_p M`, this applies to every point $`q`, so
+that the geodesic $`t \mapsto \exp_p (t \cdot v)` on $`[0, 1]` joins $`p` to $`q`, has length
+$`\operatorname{dist}(p, q)`, and each of its subsegments realizes the distance between its
+endpoints.
 
-Combined with `properSpace_of_expDomain_eq_univ_of_exists_riemannianExp_eq_and_norm_le_dist`,
+Combined with
+{name (full := TauCeti.Manifold.properSpace_of_expDomain_eq_univ_of_exists_riemannianExp_eq_and_norm_le_dist)}`properSpace_of_expDomain_eq_univ_of_exists_riemannianExp_eq_and_norm_le_dist`,
 this shows that an everywhere-defined exponential map at a single point makes the manifold proper,
-and, through `expDomain_eq_univ_of_completeSpace`, that a complete Riemannian manifold is proper.
+and, through
+{name (full := TauCeti.Manifold.expDomain_eq_univ_of_completeSpace)}`expDomain_eq_univ_of_completeSpace`,
+that a complete Riemannian manifold is proper.
 
 ## Main results
 
-In the namespace `TauCeti.Manifold`:
+In the namespace TauCeti.Manifold:
 
-* `exists_contMDiff_norm_curveVelocity_eq_edist_toReal_div`: finite-distance points of a complete
-  Riemannian extended metric space are joined by a `C²` constant-speed curve.
-* `exists_riemannianExp_eq_and_norm_eq_dist_of_ball_subset_expDomain`: **if `exp_p` is defined on
-  the tangent ball of radius `R`, every point `q` with `dist p q < R` is `exp_p v` for a tangent
-  vector `v` with `‖v‖ = dist p q`.**
-* `exists_riemannianExp_eq_and_norm_eq_dist`: if `exp_p` is everywhere defined, every point is
-  `exp_p v` for a tangent vector `v` with `‖v‖ = dist p q`.
-* `image_riemannianExp_ball_of_ball_subset_expDomain`: if `exp_p` is defined on the tangent ball
-  of radius `R`, it maps this ball onto the metric ball of radius `R`.
-* `dist_riemannianExp_smul_riemannianExp_smul`: along such a minimizing initial velocity, the
-  radial geodesic on `[0, 1]` travels at constant speed `dist p q` in the metric sense.
-* `dist_riemannianExp_smul_riemannianExp_smul_of_mem_Icc`: the same constant metric speed for
-  `s, t ∈ [0, a]` along a minimizing vector `a • v`.
-* `dist_riemannianExp_smul_eq_norm` and `dist_riemannianExp_smul_eq_norm_of_le`: shorter
-  radial segments in a minimizing direction are minimizing.
-* `isClosed_setOf_dist_riemannianExp_eq_norm`: if `exp_p` is everywhere defined, the tangent
-  vectors `v` at `p` with `dist p (exp_p v) = ‖v‖` form a closed set.
-* `exists_isGeodesicCurveOn_Icc_pathELength_eq_edist`: **a minimizing geodesic segment joins `p`
-  to every point**, and each of its subsegments realizes the distance between its endpoints.
-* `properSpace_of_expDomain_eq_univ`: an everywhere-defined exponential map at one point makes
-  the manifold proper.
-* `properSpace_of_completeSpace`: a complete Riemannian manifold is proper.
+* {forward (full := TauCeti.Manifold.exists_contMDiff_norm_curveVelocity_eq_edist_toReal_div)}`exists_contMDiff_norm_curveVelocity_eq_edist_toReal_div`:
+  finite-distance points of a complete Riemannian extended metric space are joined by a $`C^2`
+  constant-speed curve.
+* {forward (full := TauCeti.Manifold.exists_riemannianExp_eq_and_norm_eq_dist_of_ball_subset_expDomain)}`exists_riemannianExp_eq_and_norm_eq_dist_of_ball_subset_expDomain`:
+  *if $`\exp_p` is defined on the tangent ball of radius $`R`, every point $`q` with
+  $`\operatorname{dist}(p, q) < R` is $`\exp_p v` for a tangent vector $`v` with
+  $`\|v\| = \operatorname{dist} p q`.*
+* {forward (full := TauCeti.Manifold.exists_riemannianExp_eq_and_norm_eq_dist)}`exists_riemannianExp_eq_and_norm_eq_dist`:
+  if $`\exp_p` is everywhere defined, every point is $`\exp_p v` for a tangent vector $`v` with
+  $`\|v\| = \operatorname{dist} p q`.
+* {forward (full := TauCeti.Manifold.image_riemannianExp_ball_of_ball_subset_expDomain)}`image_riemannianExp_ball_of_ball_subset_expDomain`:
+  if $`\exp_p` is defined on the tangent ball of radius $`R`, it maps this ball onto the metric ball
+  of radius $`R`.
+* {forward (full := TauCeti.Manifold.dist_riemannianExp_smul_riemannianExp_smul)}`dist_riemannianExp_smul_riemannianExp_smul`:
+  along such a minimizing initial velocity, the radial geodesic on $`[0, 1]` travels at constant
+  speed $`\operatorname{dist}(p, q)` in the metric sense.
+* {forward (full := TauCeti.Manifold.dist_riemannianExp_smul_riemannianExp_smul_of_mem_Icc)}`dist_riemannianExp_smul_riemannianExp_smul_of_mem_Icc`:
+  the same constant metric speed for $`s, t \in [0, a]` along a minimizing vector $`a \cdot v`.
+* {forward (full := TauCeti.Manifold.dist_riemannianExp_smul_eq_norm)}`dist_riemannianExp_smul_eq_norm`
+  and
+  {forward (full := TauCeti.Manifold.dist_riemannianExp_smul_eq_norm_of_le)}`dist_riemannianExp_smul_eq_norm_of_le`:
+  shorter radial segments in a minimizing direction are minimizing.
+* {forward (full := TauCeti.Manifold.isClosed_setOf_dist_riemannianExp_eq_norm)}`isClosed_setOf_dist_riemannianExp_eq_norm`:
+  if $`\exp_p` is everywhere defined, the tangent vectors $`v` at $`p` with
+  $`\operatorname{dist} p (\exp_p v) = \|v\|` form a closed set.
+* {forward (full := TauCeti.Manifold.exists_isGeodesicCurveOn_Icc_pathELength_eq_edist)}`exists_isGeodesicCurveOn_Icc_pathELength_eq_edist`:
+  *a minimizing geodesic segment joins $`p` to every point*, and each of its subsegments realizes
+  the distance between its endpoints.
+* {forward (full := TauCeti.Manifold.properSpace_of_expDomain_eq_univ)}`properSpace_of_expDomain_eq_univ`:
+  an everywhere-defined exponential map at one point makes the manifold proper.
+* {forward (full := TauCeti.Manifold.properSpace_of_completeSpace)}`properSpace_of_completeSpace`: a
+  complete Riemannian manifold is proper.
 
 ## References
 
-* M. P. do Carmo, *Riemannian Geometry*, Birkhäuser, 1992, Ch. 7, §2, Thm. 2.8, the implication
+* M. P. do Carmo, _Riemannian Geometry_, Birkhäuser, 1992, Ch. 7, §2, Thm. 2.8, the implication
   from assertion (a) to assertion (f), and the implications (a) ⇒ (b) and (c) ⇒ (b).
-* J. M. Lee, *Introduction to Riemannian Manifolds*, Springer, 2018, Ch. 6, Lemma 6.18 and
+* J. M. Lee, _Introduction to Riemannian Manifolds_, Springer, 2018, Ch. 6, Lemma 6.18 and
   Thm. 6.19.
 * [LeanEval submissions](https://github.com/frenzymath/lean-eval-submissions) and
   [Poincaré conjecture formalization](https://github.com/frenzymath/PoincareConjecture).
@@ -96,10 +113,11 @@ lemma above produces a minimizing broken geodesic extension. The corner lemma ma
 a later point of `γ`, contradicting maximality. Only the times in `[0, r]` are used, so it suffices
 that `exp_p` is defined on the tangent ball of a radius larger than `r`. -/
 
-/-- **A minimizing broken geodesic does not break.**  Let `γ` be the maximal geodesic from `p`
-with unit initial velocity, let `s > 0` be a time at which `γ` is defined, and let `w` be a tangent
-vector at `γ s` in the domain of the exponential map such that `γ` is defined at time `s + ‖w‖`.
-If `exp_{γ s} w` is at distance at least `s + ‖w‖` from `p`, it is `γ (s + ‖w‖)`. -/
+/-- *A minimizing broken geodesic does not break.* Let $`\gamma` be the maximal geodesic from
+{lean}`p` with unit initial velocity, let $`s > 0` be a time at which $`\gamma` is defined, and let
+{lean}`w` be a tangent vector at $`\gamma s` in the domain of the exponential map such that
+$`\gamma` is defined at time $`s + \|w\|`. If $`\exp_{\gamma s} w` is at distance at least
+$`s + \|w\|` from {lean}`p`, it is $`\gamma (s + \|w\|)`. -/
 private theorem riemannianExp_eq_maximalGeodesic_add {p : M} {u : TangentSpace I p}
     (hu1 : ‖u‖ = 1) {s : ℝ} (hs : 0 < s) (hsJ : s ∈ geodesicInterval I M p u)
     {w : TangentSpace I (maximalGeodesic I M p u s)}
@@ -135,10 +153,11 @@ private theorem riemannianExp_eq_maximalGeodesic_add {p : M} {u : TangentSpace I
     _ = riemannianExp I M (maximalGeodesic I M p u s) (‖w‖ • V) := congrArg _ hw'
     _ = _ := hexp ‖w‖ hend
 
-/-- **The minimizing direction propagates.**  Let `γ` be the maximal geodesic from `p` with unit
-initial velocity, defined at least on `[0, dist p q]`, and let `0 < s < dist p q` be a time at
-which `γ s` lies on a minimizing path to `q`, in the sense that `dist (γ s) q ≤ dist p q - s`.
-Then some later time `s' ≤ dist p q` has the same property. -/
+/-- *The minimizing direction propagates.* Let $`\gamma` be the maximal geodesic from {lean}`p` with
+unit initial velocity, defined at least on {lean}`[0, dist p q]`, and let
+$`0 < s < \operatorname{dist}(p, q)` be a time at which $`\gamma s` lies on a minimizing path to
+{lean}`q`, in the sense that $`\operatorname{dist}(\gamma(s), q) \le \operatorname{dist}(p, q) - s`.
+Then some later time $`s' \le \operatorname{dist} p q` has the same property. -/
 private theorem exists_gt_dist_maximalGeodesic_le {p q : M} {u : TangentSpace I p}
     (hu : Icc (0 : ℝ) (dist p q) ⊆ geodesicInterval I M p u) (hu1 : ‖u‖ = 1) {s : ℝ}
     (hs : 0 < s) (hsr : s < dist p q) (hsq : dist (maximalGeodesic I M p u s) q ≤ dist p q - s) :
@@ -166,10 +185,11 @@ private theorem exists_gt_dist_maximalGeodesic_le {p q : M} {u : TangentSpace I 
 
 variable {p : M}
 
-/-- **Radial minimizing geodesics inside a ball of the exponential domain.**  If the exponential
-map at `p` is defined on the open tangent ball of radius `R`, then every point `q` with
-`dist p q < R` is `exp_p v` for a tangent vector `v` with `‖v‖ = dist p q`. Neither completeness
-of `M` nor injectivity of `exp_p` is assumed. -/
+/-- *Radial minimizing geodesics inside a ball of the exponential domain.* If the exponential map at
+{lean}`p` is defined on the open tangent ball of radius {lean}`R`, then every point {lean}`q` with
+{lean}`dist p q < R` is $`\exp_p v` for a tangent vector $`v` with
+$`\|v\| = \operatorname{dist} p q`. Neither completeness of {lean}`M` nor injectivity of $`\exp_p`
+is assumed. -/
 theorem exists_riemannianExp_eq_and_norm_eq_dist_of_ball_subset_expDomain {R : ℝ}
     (ha : ball (0 : TangentSpace I p) R ⊆ expDomain I M p) {q : M} (hq : dist p q < R) :
     ∃ v : TangentSpace I p, riemannianExp I M p v = q ∧ ‖v‖ = dist p q := by
@@ -215,16 +235,16 @@ theorem exists_riemannianExp_eq_and_norm_eq_dist_of_ball_subset_expDomain {R : �
   rw [hγexp]
   exact dist_le_zero.1 hγr
 
-/-- **An everywhere-defined exponential map reaches every point minimally.**  If the exponential
-map at `p` is defined on all of `T_p M`, then every point `q` is `exp_p v` for a tangent vector `v`
-with `‖v‖ = dist p q`. -/
+/-- *An everywhere-defined exponential map reaches every point minimally.* If the exponential map at
+{lean}`p` is defined on all of $`T_p M`, then every point {lean}`q` is $`\exp_p v` for a tangent
+vector $`v` with $`\|v\| = \operatorname{dist} p q`. -/
 theorem exists_riemannianExp_eq_and_norm_eq_dist (ha : expDomain I M p = univ) (q : M) :
     ∃ v : TangentSpace I p, riemannianExp I M p v = q ∧ ‖v‖ = dist p q :=
   exists_riemannianExp_eq_and_norm_eq_dist_of_ball_subset_expDomain (ha ▸ subset_univ _)
     (lt_add_one (dist p q))
 
-/-- Any two points of a complete Riemannian manifold are joined over `[a,b]` by a geodesic
-with constant speed equal to their distance divided by `b - a`. The geodesic extends to all
+/-- Any two points of a complete Riemannian manifold are joined over $`[a,b]` by a geodesic
+with constant speed equal to their distance divided by $`b - a`. The geodesic extends to all
 real times. -/
 theorem exists_isGeodesicCurve_norm_curveVelocity_eq_dist_div [CompleteSpace M]
     {a b : ℝ} (hab : a < b) (p q : M) :
@@ -271,7 +291,7 @@ variable {N : Type*} [EMetricSpace N] [ChartedSpace H N] [IsManifold I ∞ N]
   {a b : ℝ} {x y : N}
 
 /-- Points at finite distance in a complete Riemannian extended metric space are joined by a
-`C²` curve with constant speed equal to their distance divided by the elapsed time. -/
+$`C^2` curve with constant speed equal to their distance divided by the elapsed time. -/
 theorem exists_contMDiff_norm_curveVelocity_eq_edist_toReal_div
     (hab : a < b) (hpq : edist x y < ⊤) :
     ∃ α : ℝ → N, α a = x ∧ α b = y ∧ ContMDiff 𝓘(ℝ) I 2 α ∧
@@ -296,9 +316,9 @@ theorem exists_contMDiff_norm_curveVelocity_eq_edist_toReal_div
 
 end ExtendedMetric
 
-/-- **Exponential images of tangent balls are metric balls.**  If the exponential map at `p` is
-defined on the open tangent ball of radius `R`, it maps that ball onto the open metric ball of
-radius `R` about `p`. Injectivity of `exp_p` is not required. -/
+/-- *Exponential images of tangent balls are metric balls.*  If the exponential map at {lean}`p` is
+defined on the open tangent ball of radius {lean}`R`, it maps that ball onto the open metric ball of
+radius {lean}`R` about {lean}`p`. Injectivity of $`\exp_p` is not required. -/
 theorem image_riemannianExp_ball_of_ball_subset_expDomain {R : ℝ}
     (ha : ball (0 : TangentSpace I p) R ⊆ expDomain I M p) :
     riemannianExp I M p '' ball 0 R = ball p R := by
@@ -313,8 +333,8 @@ theorem image_riemannianExp_ball_of_ball_subset_expDomain {R : ℝ}
     exact ⟨v, by rwa [mem_ball, dist_zero_right, hv], hvq⟩
 
 omit [IsRiemannianManifold I M] in
-/-- If the exponential map at `p` is defined on all of `T_p M`, the tangent vectors `v` at `p`
-with `dist p (exp_p v) = ‖v‖` form a closed set. -/
+/-- If the exponential map at {lean}`p` is defined on all of $`T_p M`, the tangent vectors $`v` at
+{lean}`p` with $`\operatorname{dist} p (\exp_p v) = \|v\|` form a closed set. -/
 theorem isClosed_setOf_dist_riemannianExp_eq_norm (ha : expDomain I M p = univ) :
     IsClosed {v : TangentSpace I p | dist p (riemannianExp I M p v) = ‖v‖} := by
   have hexp : Continuous (riemannianExp I M p) := by
@@ -322,10 +342,11 @@ theorem isClosed_setOf_dist_riemannianExp_eq_norm (ha : expDomain I M p = univ) 
     exact continuousOn_riemannianExp p
   exact isClosed_eq (continuous_const.dist hexp) continuous_norm
 
-/-- **Minimizing radial geodesics travel at constant metric speed.**  If
-`‖v‖ ≤ dist p (exp_p v)` (so that `v` lies in the domain of `exp_p` and equality holds, by
-`mem_expDomain_of_norm_le_dist` and `dist_riemannianExp_le`), then for all `s, t ∈ [0, 1]` the
-points `exp_p (s • v)` and `exp_p (t • v)` are at distance `|s - t| * ‖v‖`. -/
+/-- *Minimizing radial geodesics travel at constant metric speed.* If
+$`\|v\| \le \operatorname{dist} p (\exp_p v)` (so that {lean}`v` lies in the domain of $`\exp_p` and
+equality holds, by {name}`mem_expDomain_of_norm_le_dist` and {name}`dist_riemannianExp_le`), then
+for all $`s, t \in [0, 1]` the points $`\exp_p (s \cdot v)` and $`\exp_p (t \cdot v)` are at
+distance $`|s - t| \cdot \|v\|`. -/
 theorem dist_riemannianExp_smul_riemannianExp_smul {v : TangentSpace I p}
     (hmin : ‖v‖ ≤ dist p (riemannianExp I M p v)) {s t : ℝ}
     (hs : s ∈ Icc (0 : ℝ) 1) (ht : t ∈ Icc (0 : ℝ) 1) :
@@ -346,8 +367,9 @@ theorem dist_riemannianExp_smul_riemannianExp_smul {v : TangentSpace I p}
       exact hlip a b ha hb
   rw [hgeo.dist_eq s hs t ht, hnorm]
 
-/-- **Subsegments of minimizing radial segments are minimizing.** If
-`dist p (exp_p v) = ‖v‖`, then `dist p (exp_p (t • v)) = ‖t • v‖` for every `t ∈ [0, 1]`. -/
+/-- *Subsegments of minimizing radial segments are minimizing.* If
+$`\operatorname{dist} p (\exp_p v) = \|v\|`, then
+$`\operatorname{dist} p (\exp_p (t \cdot v)) = \|t \cdot v\|` for every $`t \in [0, 1]`. -/
 theorem dist_riemannianExp_smul_eq_norm {v : TangentSpace I p}
     (hmin : dist p (riemannianExp I M p v) = ‖v‖) {t : ℝ} (ht : t ∈ Icc (0 : ℝ) 1) :
     dist p (riemannianExp I M p (t • v)) = ‖t • v‖ := by
@@ -355,9 +377,9 @@ theorem dist_riemannianExp_smul_eq_norm {v : TangentSpace I p}
     (left_mem_Icc.2 zero_le_one) ht
   simpa [norm_smul, abs_of_nonneg ht.1] using h
 
-/-- **Minimizing radial geodesics travel at constant metric speed, rescaled form.** If
-`dist p (exp_p (a • v)) = ‖a • v‖`, then for all `s, t ∈ [0, a]` the points `exp_p (s • v)` and
-`exp_p (t • v)` are at distance `|s - t| * ‖v‖`. -/
+/-- *Minimizing radial geodesics travel at constant metric speed, rescaled form.* If
+$`\operatorname{dist} p (\exp_p (a \cdot v)) = \|a \cdot v\|`, then for all $`s, t \in [0, a]` the
+points $`\exp_p (s \cdot v)` and $`\exp_p (t \cdot v)` are at distance $`|s - t| \cdot \|v\|`. -/
 theorem dist_riemannianExp_smul_riemannianExp_smul_of_mem_Icc {v : TangentSpace I p}
     {a s t : ℝ} (hmin : dist p (riemannianExp I M p (a • v)) = ‖a • v‖) (hs : s ∈ Icc 0 a)
     (ht : t ∈ Icc 0 a) :
@@ -371,9 +393,10 @@ theorem dist_riemannianExp_smul_riemannianExp_smul_of_mem_Icc {v : TangentSpace 
   rw [h, norm_smul, ← sub_div, abs_div, Real.norm_of_nonneg ha.le, abs_of_pos ha]
   field_simp
 
-/-- **Shorter radial segments in a minimizing direction are minimizing.** If
-`dist p (exp_p (a • v)) = ‖a • v‖`, then `dist p (exp_p (b • v)) = ‖b • v‖` for every `b` with
-`0 ≤ b ≤ a`. -/
+/-- *Shorter radial segments in a minimizing direction are minimizing.* If
+$`\operatorname{dist} p (\exp_p (a \cdot v)) = \|a \cdot v\|`, then
+$`\operatorname{dist} p (\exp_p (b \cdot v)) = \|b \cdot v\|` for every {lean}`b` with
+$`0 \le b \le a`. -/
 theorem dist_riemannianExp_smul_eq_norm_of_le {v : TangentSpace I p} {a b : ℝ}
     (hmin : dist p (riemannianExp I M p (a • v)) = ‖a • v‖)
     (hb : 0 ≤ b) (hba : b ≤ a) :
@@ -382,10 +405,10 @@ theorem dist_riemannianExp_smul_eq_norm_of_le {v : TangentSpace I p} {a b : ℝ}
     dist_riemannianExp_smul_riemannianExp_smul_of_mem_Icc hmin
       (left_mem_Icc.2 (hb.trans hba)) ⟨hb, hba⟩
 
-/-- **An everywhere-defined exponential map yields minimizing geodesics.**  If the exponential map
-at `p` is defined on all of `T_p M`, then every point `q` is joined to `p` by a geodesic segment
-`γ` on `[0, 1]` whose length is the distance from `p` to `q`; moreover each of its subsegments
-realizes the distance between its endpoints. -/
+/-- *An everywhere-defined exponential map yields minimizing geodesics.* If the exponential map at
+{lean}`p` is defined on all of $`T_p M`, then every point {lean}`q` is joined to {lean}`p` by a
+geodesic segment $`\gamma` on $`[0, 1]` whose length is the distance from {lean}`p` to {lean}`q`;
+moreover each of its subsegments realizes the distance between its endpoints. -/
 theorem exists_isGeodesicCurveOn_Icc_pathELength_eq_edist (ha : expDomain I M p = univ) (q : M) :
     ∃ γ : ℝ → M, IsGeodesicCurveOn I γ (Icc 0 1) ∧ γ 0 = p ∧ γ 1 = q ∧
       pathELength I γ 0 1 = edist p q ∧
@@ -413,8 +436,8 @@ theorem exists_isGeodesicCurveOn_Icc_pathELength_eq_edist (ha : expDomain I M p 
   · rw [hsub 0 (left_mem_Icc.2 zero_le_one) 1 (right_mem_Icc.2 zero_le_one) zero_le_one,
       maximalGeodesic_zero, ← riemannianExp_def, hvq]
 
-/-- **An everywhere-defined exponential map makes the manifold proper.**  If the exponential map
-at a single point `p` is defined on all of `T_p M`, every closed bounded subset of `M` is
+/-- *An everywhere-defined exponential map makes the manifold proper.* If the exponential map at a
+single point {lean}`p` is defined on all of $`T_p M`, every closed bounded subset of {lean}`M` is
 compact. -/
 theorem properSpace_of_expDomain_eq_univ (ha : expDomain I M p = univ) : ProperSpace M :=
   properSpace_of_expDomain_eq_univ_of_exists_riemannianExp_eq_and_norm_le_dist ha fun q ↦
@@ -422,8 +445,8 @@ theorem properSpace_of_expDomain_eq_univ (ha : expDomain I M p = univ) : ProperS
 
 variable (I) in
 include I in
-/-- **A complete Riemannian manifold is proper**: its closed bounded subsets are compact.  The
-model `I` cannot be inferred from the conclusion, so it is an explicit argument. -/
+/-- *A complete Riemannian manifold is proper*: its closed bounded subsets are compact.  The
+model {lean}`I` cannot be inferred from the conclusion, so it is an explicit argument. -/
 theorem properSpace_of_completeSpace [CompleteSpace M] : ProperSpace M := by
   rcases isEmpty_or_nonempty M with hM | ⟨⟨p⟩⟩
   · infer_instance

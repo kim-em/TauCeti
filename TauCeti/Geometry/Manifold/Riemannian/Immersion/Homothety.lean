@@ -11,40 +11,47 @@ public import TauCeti.Geometry.Manifold.Riemannian.Sphere.Radius
 public import TauCeti.Geometry.Manifold.Riemannian.WithMetric.Basic
 public import TauCeti.Geometry.Manifold.VectorBundle.Riemannian.Conformal
 import TauCeti.Geometry.Manifold.VectorField.Regularity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Immersions into a Euclidean space under a homothety
 
-Let `f : M → F` be a map into a finite-dimensional inner product space `F` with its flat
-Levi-Civita connection, and let `c ≠ 0`. The map `c • f` has the same normal spaces as `f`
-(`TauCeti.orthogonalNormalSpace_const_smul`), and its second fundamental form is `c` times that of
-`f` (`TauCeti.immersionSecondFundamentalFormAt_const_smul`): the derivative of `df` scales by `c`.
+Let $`f : M \to F` be a map into a finite-dimensional inner product space $`F` with its flat
+Levi-Civita connection, and let $`c \ne 0`. The map $`c \cdot f` has the same normal spaces as $`f`
+({forward}`TauCeti.orthogonalNormalSpace_const_smul`), and its second fundamental form is $`c` times
+that of $`f` ({forward}`TauCeti.immersionSecondFundamentalFormAt_const_smul`): the derivative of
+$`df` scales by $`c`.
 
-For the same metric on `M`, the mean curvature vector of `c • f` is `c H`
-(`TauCeti.immersionMeanCurvatureVector_const_smul`). Rescaling the metric `g` of `M` by a smooth
-function `u > 0` multiplies the mean curvature vector at `x` by `(u x)⁻¹`
-(`TauCeti.immersionMeanCurvatureVector_rescale`): an orthonormal basis of `T_x M` for `u g` is
-`(√(u x))⁻¹` times one for `g`. The metric that `c • f` induces from a metric `g` induced by `f`
-is `c² g`, so on the copy `TauCeti.WithMetric` of `M` carrying `c² g` the map `c • f` has mean
-curvature vector `c⁻¹ H` (`TauCeti.immersionMeanCurvatureVector_const_smul_rescale`).
+For the same metric on $`M`, the mean curvature vector of $`c \cdot f` is $`c H`
+({forward}`TauCeti.immersionMeanCurvatureVector_const_smul`). Rescaling the metric $`g` of $`M` by a
+smooth function $`u > 0` multiplies the mean curvature vector at $`x` by $`(u x)^{-1}`
+({forward}`TauCeti.immersionMeanCurvatureVector_rescale`): an orthonormal basis of $`T_x M` for
+$`u g` is $`(\sqrt{u x})^{-1}` times one for $`g`. The metric that $`c \cdot f` induces from a
+metric $`g` induced by $`f` is $`c^2 g`, so on the copy {name}`TauCeti.WithMetric` of $`M` carrying
+$`c^2 g` the map $`c \cdot f` has mean curvature vector $`c^{-1} H`
+({forward}`TauCeti.immersionMeanCurvatureVector_const_smul_rescale`).
 
-For `r > 0`, the sphere of radius `r` in a Euclidean space `E`, `dim E = n + 1`, is the image of
-the unit sphere `Sⁿ` under `x ↦ r x`, which induces the round metric of radius `r`,
-`TauCeti.sphereRoundMetricOfRadius`, that is `r² g` for the round metric `g` of `Sⁿ`. With the
-unit sphere's `H = -x`, its mean curvature vector at `r x` is `-x / r`
-(`TauCeti.immersionMeanCurvatureVector_const_smul_sphere`): the mean curvature of a round sphere is
-the inverse of its radius.
+For $`r > 0`, the sphere of radius $`r` in a Euclidean space $`E`, $`\dim E = n + 1`, is the image
+of the unit sphere $`S^n` under $`x \mapsto r x`, which induces the round metric of radius $`r`,
+{name}`TauCeti.sphereRoundMetricOfRadius`, that is $`r^2 g` for the round metric $`g` of $`S^n`.
+With the unit sphere's $`H = -x`, its mean curvature vector at $`r x` is $`-x / r`
+({forward}`TauCeti.immersionMeanCurvatureVector_const_smul_sphere`): the mean curvature of a round
+sphere is the inverse of its radius.
 
 ## Main results
 
-* `TauCeti.orthogonalNormalSpace_const_smul`: `ν_{c • f} = ν_f`.
-* `TauCeti.immersionSecondFundamentalFormAt_const_smul`: `B^{c • f} = c B^f`.
-* `TauCeti.immersionMeanCurvatureVector_const_smul`: `H^{c • f} = c H^f` for the same metric.
-* `TauCeti.immersionMeanCurvatureVector_rescale`: `H_x = (u x)⁻¹ H^g_x` for the metric `u g`.
-* `TauCeti.immersionMeanCurvatureVector_const_smul_rescale`: `H^{c • f} = c⁻¹ H^f` for the
-  induced metrics `c² g` and `g`.
-* `TauCeti.immersionMeanCurvatureVector_const_smul_sphere`: `H = -x / r` on the sphere of radius
-  `r`.
+* {forward}`TauCeti.orthogonalNormalSpace_const_smul`: $`\nu_{c \cdot f} = \nu_f`.
+* {forward}`TauCeti.immersionSecondFundamentalFormAt_const_smul`: $`B^{c \cdot f} = c B^f`.
+* {forward}`TauCeti.immersionMeanCurvatureVector_const_smul`: $`H^{c \cdot f} = c H^f` for the same
+  metric.
+* {forward}`TauCeti.immersionMeanCurvatureVector_rescale`: $`H_x = (u x)^{-1} H^g_x` for the metric
+  $`u g`.
+* {forward}`TauCeti.immersionMeanCurvatureVector_const_smul_rescale`: $`H^{c \cdot f} = c^{-1} H^f`
+  for the induced metrics $`c^2 g` and $`g`.
+* {forward}`TauCeti.immersionMeanCurvatureVector_const_smul_sphere`: $`H = -x / r` on the sphere of
+  radius $`r`.
 -/
 
 public section
@@ -62,8 +69,8 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [TopologicalSpace M] [ChartedSpace H M]
   {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F]
 
-/-- **Normal spaces under a homothety**: for `c ≠ 0`, the map `c • f` has the normal spaces of
-`f`. -/
+/-- *Normal spaces under a homothety*: for $`c \ne 0`, the map $`c \cdot f` has the normal spaces of
+{lean}`f`. -/
 theorem orthogonalNormalSpace_const_smul {f : M → F} {x : M} {c : ℝ} (hc : c ≠ 0) :
     orthogonalNormalSpace I 𝓘(ℝ, F) (fun y ↦ c • f y) x = orthogonalNormalSpace I 𝓘(ℝ, F) f x := by
   rw [orthogonalNormalSpace_def, orthogonalNormalSpace_def, mfderiv_fun_const_smul_field,
@@ -72,8 +79,8 @@ theorem orthogonalNormalSpace_const_smul {f : M → F} {x : M} {c : ℝ} (hc : c
 
 variable [FiniteDimensional ℝ E] [FiniteDimensional ℝ F] [IsManifold I 2 M]
 
-/-- **The second fundamental form under a homothety**: for `c ≠ 0`,
-`B^{c • f}_x(v, w) = c B^f_x(v, w)`. -/
+/-- *The second fundamental form under a homothety*: for $`c \ne 0`,
+$`B^{c \cdot f}_x(v, w) = c B^f_x(v, w)`. -/
 theorem immersionSecondFundamentalFormAt_const_smul {f : M → F} {x : M} {c : ℝ} (hc : c ≠ 0)
     (v w : TangentSpace I x) :
     immersionSecondFundamentalFormAt (leviCivitaConnection 𝓘(ℝ, F) F) (fun y ↦ c • f y) x v
@@ -129,8 +136,8 @@ section MeanCurvature
 
 variable [RiemannianBundle (fun y : M ↦ TangentSpace I y)]
 
-/-- **The mean curvature vector under a homothety of the target**: for `c ≠ 0`,
-`H^{c • f}_x = c H^f_x` for the same metric on `M`. -/
+/-- *The mean curvature vector under a homothety of the target*: for $`c \ne 0`,
+$`H^{c \cdot f}_x = c H^f_x` for the same metric on {lean}`M`. -/
 theorem immersionMeanCurvatureVector_const_smul {f : M → F} {x : M} {c : ℝ} (hc : c ≠ 0) :
     immersionMeanCurvatureVector (I := I) (leviCivitaConnection 𝓘(ℝ, F) F) (fun y ↦ c • f y) x =
       c • immersionMeanCurvatureVector (I := I) (leviCivitaConnection 𝓘(ℝ, F) F) f x := by
@@ -143,9 +150,10 @@ theorem immersionMeanCurvatureVector_const_smul {f : M → F} {x : M} {c : ℝ} 
 
 variable {k : ℕ∞ω} {g : ContMDiffRiemannianMetric I k E (fun y : M ↦ TangentSpace I y)}
 
-/-- **The mean curvature vector under a conformal rescaling of the metric.** Let `g` be the
-metric of `M` and `u > 0` a smooth function. On the copy of `M` carrying `u g`, the map `f` has
-mean curvature vector `(u x)⁻¹ H` at `x`, where `H` is the mean curvature vector of `f` for `g`. -/
+/-- *The mean curvature vector under a conformal rescaling of the metric.* Let {lean}`g` be the
+metric of {lean}`M` and $`u > 0` a smooth function. On the copy of {lean}`M` carrying $`u g`, the
+map {lean}`f` has mean curvature vector $`(u x)^{-1} H` at $`x`, where {lean}`H` is the mean
+curvature vector of {lean}`f` for {lean}`g`. -/
 theorem immersionMeanCurvatureVector_rescale
     (hg : ∀ y (v w : TangentSpace I y), g.inner y v w = ⟪v, w⟫_ℝ) {u : M → ℝ}
     (hu : ContMDiff I 𝓘(ℝ) k u) (hu_pos : ∀ y, 0 < u y) {f : M → F}
@@ -204,9 +212,10 @@ theorem immersionMeanCurvatureVector_rescale
   rw [immersionMeanCurvatureVector_eq_sum b', immersionMeanCurvatureVector_eq_sum b]
   simp only [b', OrthonormalBasis.coe_mk, hterm, ← Finset.smul_sum, smul_comm a⁻¹]
 
-/-- **The mean curvature vector under a homothety.** Let `g` be the metric of `M` and `c ≠ 0`. On
-the copy of `M` carrying `c² g`, the metric induced by `c • f` when `f` induces `g`, the map
-`c • f` has mean curvature vector `c⁻¹ H`, where `H` is the mean curvature vector of `f`. -/
+/-- *The mean curvature vector under a homothety.* Let {lean}`g` be the metric of {lean}`M` and
+$`c \ne 0`. On the copy of {lean}`M` carrying $`c^2 g`, the metric induced by $`c \cdot f` when
+{lean}`f` induces {lean}`g`, the map $`c \cdot f` has mean curvature vector $`c^{-1} H`, where
+{lean}`H` is the mean curvature vector of {lean}`f`. -/
 theorem immersionMeanCurvatureVector_const_smul_rescale
     (hg : ∀ y (v w : TangentSpace I y), g.inner y v w = ⟪v, w⟫_ℝ) {c : ℝ} (hc : c ≠ 0)
     {f : M → F} (p : WithMetric (g.rescale (fun _ ↦ c ^ 2) contMDiff_const fun _ ↦ by positivity)) :
@@ -233,9 +242,9 @@ open Metric
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   {n : ℕ} [Fact (finrank ℝ E = n + 1)]
 
-/-- **The mean curvature vector of a round sphere**: for `r > 0`, the unit sphere `Sⁿ`, `n > 0`,
-carrying the round metric of radius `r`, induced by `x ↦ r x`, has mean curvature vector
-`H = -x / r` at `r x`. -/
+/-- *The mean curvature vector of a round sphere*: for $`r > 0`, the unit sphere $`S^n`, $`n > 0`,
+carrying the round metric of radius {lean}`r`, induced by $`x \mapsto r x`, has mean curvature
+vector $`H = -x / r` at $`r x`. -/
 theorem immersionMeanCurvatureVector_const_smul_sphere (hn : n ≠ 0) {r : ℝ} (hr : 0 < r)
     (p : WithMetric (sphereRoundMetricOfRadius (E := E) (n := n) r hr)) :
     (immersionMeanCurvatureVector (I := 𝓡 n) (leviCivitaConnection 𝓘(ℝ, E) E)

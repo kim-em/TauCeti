@@ -11,6 +11,9 @@ public import TauCeti.Geometry.Manifold.Riemannian.Geodesic.Normal.Basic
 public import Mathlib.Geometry.Manifold.Riemannian.PathELength
 import Mathlib.Analysis.InnerProductSpace.Calculus
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.ContDiff
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Polar length comparison in a normal domain
@@ -21,26 +24,30 @@ the speed of its image under the exponential map.  Integrating this estimate sho
 inside a normal neighbourhood has length at least the absolute change in the norm of its logarithm.
 
 The comparison needs no nonvanishing hypothesis, so it also covers curves passing through the
-centre of the normal neighbourhood.  Corner smoothing extends it from `C¹` curves to piecewise
-`C¹` curves, between any two ordered parameters of such a curve.
+centre of the normal neighbourhood.  Corner smoothing extends it from $`C^1` curves to piecewise
+$`C^1` curves, between any two ordered parameters of such a curve.
 
 ## Main results
 
-* `TauCeti.Manifold.abs_inner_le_norm_mul_norm_mfderiv_riemannianExp`: the pointwise radial
+* {forward}`TauCeti.Manifold.abs_inner_le_norm_mul_norm_mfderiv_riemannianExp`: the pointwise radial
   differential estimate.
-* `IsNormalDomain.ofReal_abs_norm_riemannianLog_sub_norm_riemannianLog_le_pathELength`: the polar
-  length comparison for a `C¹` curve in a normal neighbourhood.
-* `IsNormalDomain.ofReal_abs_norm_riemannianLog_sub_norm_riemannianLog_le_pathELength_of_piecewise`:
-  the same comparison for a piecewise `C¹` curve, between any two ordered parameters.
+* {forward (full := TauCeti.Manifold.IsNormalDomain.ofReal_abs_norm_riemannianLog_sub_norm_riemannianLog_le_pathELength)}`IsNormalDomain.ofReal_abs_norm_riemannianLog_sub_norm_riemannianLog_le_pathELength`:
+  the polar length comparison for a $`C^1` curve in a normal neighbourhood.
+* {forward (full := TauCeti.Manifold.IsNormalDomain.ofReal_abs_norm_riemannianLog_sub_norm_riemannianLog_le_pathELength_of_piecewise)}`IsNormalDomain.ofReal_abs_norm_riemannianLog_sub_norm_riemannianLog_le_pathELength_of_piecewise`:
+  the same comparison for a piecewise $`C^1` curve, between any two ordered parameters.
 
 ## References
 
-* M. P. do Carmo, *Riemannian Geometry*, Birkhäuser, 1992, Ch. 3, §3, Proposition 3.6.
-* J. M. Lee, *Introduction to Riemannian Manifolds*, GTM 176, 2nd ed., 2018, Ch. 6.
-* The smoothed-radius argument follows `DoCarmoLib/Riemannian/Exponential/Minimizing.lean` in the
-  Apache-2.0 [`frenzymath/Poincare-Conjecture`](https://github.com/frenzymath/Poincare-Conjecture)
-  repository, revision `24f32e4d600878bfaac6bc2f2f9324175571c321`, adapted to Tau Ceti's
-  intrinsic exponential map and normal-domain API.
+* M. P. do Carmo, _Riemannian Geometry_, Birkhäuser, 1992, Ch. 3, §3, Proposition 3.6.
+* J. M. Lee, _Introduction to Riemannian Manifolds_, GTM 176, 2nd ed., 2018, Ch. 6.
+* The smoothed-radius argument follows
+  [DoCarmoLib/Riemannian/Exponential/Minimizing.lean][Minimizing] in the Apache-2.0
+  [frenzymath/Poincare-Conjecture](https://github.com/frenzymath/Poincare-Conjecture) repository,
+  revision [24f32e4d600878bfaac6bc2f2f9324175571c321][PoincareConjecture-24f32e4], adapted to Tau
+  Ceti's intrinsic exponential map and normal-domain API.
+
+[Minimizing]: https://github.com/frenzymath/Poincare-Conjecture/blob/24f32e4d600878bfaac6bc2f2f9324175571c321/formalized-sources/DoCarmo/DoCarmoLib/Riemannian/Exponential/Minimizing.lean
+[PoincareConjecture-24f32e4]: https://github.com/frenzymath/Poincare-Conjecture/tree/24f32e4d600878bfaac6bc2f2f9324175571c321
 -/
 
 public section
@@ -62,7 +69,7 @@ variable [FiniteDimensional ℝ E] [I.Boundaryless]
   [IsContMDiffRiemannianBundle I ∞ E (fun x : M ↦ TangentSpace I x)]
   [T2Space M]
 
-/-- **The pointwise polar inequality.** The radial component of a tangent vector at `v` is no
+/-- *The pointwise polar inequality.* The radial component of a tangent vector at {lean}`v` is no
 larger than the norm of its image under the differential of the Riemannian exponential map. -/
 theorem abs_inner_le_norm_mul_norm_mfderiv_riemannianExp {p : M}
     {v w : TangentSpace I p} (hv : v ∈ expDomain I M p) :
@@ -80,7 +87,8 @@ theorem abs_inner_le_norm_mul_norm_mfderiv_riemannianExp {p : M}
     _ = ‖v‖ * ‖mfderiv 𝓘(ℝ, TangentSpace I p) I (riemannianExp I M p) v w‖ := by
       rw [norm_mfderiv_riemannianExp_radial hv]
 
-/-- The pointwise polar inequality divided by the smoothed radius `√(⟪v, v⟫ + δ)`, for `δ ≥ 0`. -/
+/-- The pointwise polar inequality divided by the smoothed radius {lean}`√(inner ℝ v v + δ)`, for
+$`\delta \ge 0`. -/
 theorem abs_inner_div_sqrt_inner_add_le_norm_mfderiv_riemannianExp {p : M}
     {v w : TangentSpace I p} {δ : ℝ} (hδ : 0 ≤ δ) (hv : v ∈ expDomain I M p) :
     |inner ℝ v w| / Real.sqrt (inner ℝ v v + δ) ≤
@@ -99,8 +107,9 @@ theorem abs_inner_div_sqrt_inner_add_le_norm_mfderiv_riemannianExp {p : M}
           Real.sqrt (inner ℝ v v + δ) := by
       rw [mul_comm]
 
-/-- The derivative of the smoothed radius `√(⟪w ·, w ·⟫ + δ)`, for `δ > 0`, along a `C¹` path `w`
-in the natural domain of `exp_p` is dominated by the speed of `exp_p ∘ w`.
+/-- The derivative of the smoothed radius {lean}`fun u ↦ √(inner ℝ (w u) (w u) + δ)`, for
+$`\delta > 0`, along a $`C^1` path {lean}`w` in the natural domain of $`\exp_p` is dominated by the
+speed of $`\exp_p \circ w`.
 
 This is the pointwise polar inequality divided by a radius that has been smoothed at the origin,
 where the norm itself is not differentiable. -/
@@ -154,8 +163,9 @@ private theorem enorm_derivWithin_sqrt_real_inner_add_le_enorm_mfderiv {p : M}
         curveVelocity_riemannianExp_comp hwt (hdom htIcc)]
       rfl
 
-/-- The smoothed radius `√(⟪w ·, w ·⟫ + δ)`, for `δ > 0`, changes along a `C¹` path `w` in the
-natural domain of `exp_p` by at most the length of `exp_p ∘ w`. -/
+/-- The smoothed radius {lean}`fun u ↦ √(inner ℝ (w u) (w u) + δ)`, for $`\delta > 0`, changes along
+a $`C^1` path {lean}`w` in the natural domain of $`\exp_p` by at most the length of
+$`\exp_p \circ w`. -/
 private theorem ofReal_abs_sqrt_real_inner_add_sub_le_pathELength_riemannianExp {p : M}
     {w : ℝ → TangentSpace I p} {a b δ : ℝ} (hab : a ≤ b) (hδ : 0 < δ)
     (hw : ContDiffOn ℝ 1 w (Icc a b))
@@ -195,11 +205,11 @@ private theorem ofReal_abs_sqrt_real_inner_add_sub_le_pathELength_riemannianExp 
     _ = Manifold.pathELength I (riemannianExp I M p ∘ w) a b :=
       Manifold.pathELength_eq_lintegral_mfderiv_Ioo.symm
 
-/-- **Polar length comparison for the exponential map.** If a `C¹` path `w` in the tangent
-space stays in the natural domain of `exp_p`, then the length of `exp_p ∘ w` is at least the
-absolute change in the radial norm of `w`.
+/-- *Polar length comparison for the exponential map.* If a $`C^1` path {lean}`w` in the tangent
+space stays in the natural domain of $`\exp_p`, then the length of $`\exp_p \circ w` is at least the
+absolute change in the radial norm of {lean}`w`.
 
-No nonvanishing hypothesis is imposed on `w`, so the bound also applies to paths through the
+No nonvanishing hypothesis is imposed on {lean}`w`, so the bound also applies to paths through the
 origin. -/
 theorem ofReal_abs_norm_sub_norm_le_pathELength_riemannianExp {p : M}
     {w : ℝ → TangentSpace I p} {a b : ℝ} (hab : a ≤ b)
@@ -226,7 +236,7 @@ theorem ofReal_abs_norm_sub_norm_le_pathELength_riemannianExp {p : M}
   exact le_of_tendsto htend (eventually_mem_nhdsWithin.mono fun δ hδ ↦
     ofReal_abs_sqrt_real_inner_add_sub_le_pathELength_riemannianExp hab hδ hw hdom)
 
-/-- **Polar length comparison in a normal neighbourhood.** Along a `C¹` curve contained in the
+/-- *Polar length comparison in a normal neighbourhood.* Along a $`C^1` curve contained in the
 image of a normal domain, the absolute change in the norm of its Riemannian logarithm is at most
 the length of the curve. -/
 theorem IsNormalDomain.ofReal_abs_norm_riemannianLog_sub_norm_riemannianLog_le_pathELength
@@ -250,8 +260,8 @@ theorem IsNormalDomain.ofReal_abs_norm_riemannianLog_sub_norm_riemannianLog_le_p
   rw [Manifold.pathELength_congr hc] at hpolar
   exact hpolar
 
-/-- A `C¹` curve from the centre of a normal neighbourhood to a point `q` has length at least
-the norm of `log_p q`. -/
+/-- A $`C^1` curve from the centre of a normal neighbourhood to a point $`q` has length at least
+the norm of $`\log_p q`. -/
 theorem IsNormalDomain.ofReal_norm_riemannianLog_le_pathELength
     {p : M} {U : Set (TangentSpace I p)} (h : IsNormalDomain I M p U)
     {γ : ℝ → M} {a b : ℝ} (hab : a ≤ b)
@@ -266,7 +276,7 @@ namespace IsNormalDomain
 
 variable {p : M} {U : Set (TangentSpace I p)} {γ : ℝ → M} {a b : ℝ}
 
-/-- **Polar length comparison for broken curves.** Along a piecewise `C¹` curve contained in the
+/-- *Polar length comparison for broken curves.* Along a piecewise $`C^1` curve contained in the
 image of a normal domain, the absolute change in the norm of its Riemannian logarithm between two
 ordered parameters is at most the length of the curve between them. -/
 theorem ofReal_abs_norm_riemannianLog_sub_norm_riemannianLog_le_pathELength_of_piecewise
@@ -285,8 +295,8 @@ theorem ofReal_abs_norm_riemannianLog_sub_norm_riemannianLog_le_pathELength_of_p
   exact h.ofReal_abs_norm_riemannianLog_sub_norm_riemannianLog_le_pathELength zero_le_one
     hη.contMDiffOn hηU
 
-/-- Along a piecewise `C¹` curve starting at the centre `p` of a normal neighbourhood, the length
-travelled up to any parameter `t` is at least the norm of `log_p (γ t)`. -/
+/-- Along a piecewise $`C^1` curve starting at the centre {lean}`p` of a normal neighbourhood, the
+length travelled up to any parameter {lean}`t` is at least the norm of $`\log_p(\gamma(t))`. -/
 theorem ofReal_norm_riemannianLog_le_pathELength_of_piecewise
     (h : IsNormalDomain I M p U) (hγ : IsPiecewiseContMDiffOn I 1 γ a b)
     (hγU : MapsTo γ (Icc a b) (riemannianExp I M p '' U)) (hγa : γ a = p) {t : ℝ}

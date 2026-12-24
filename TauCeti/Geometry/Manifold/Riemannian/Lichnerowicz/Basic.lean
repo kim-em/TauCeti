@@ -11,13 +11,15 @@ import TauCeti.Geometry.Manifold.Riemannian.Basic
 import TauCeti.Geometry.Manifold.Riemannian.DivergenceTheorem.Basic
 import TauCeti.Geometry.Manifold.MFDeriv.NormedSpace
 
+set_option doc.verso true
+
 /-!
 # The Lichnerowicz eigenvalue estimate
 
-On a closed Riemannian manifold of dimension `n ≥ 2` with `Ric ≥ (n - 1) k g`,
+On a closed Riemannian manifold of dimension $`n \ge 2` with $`\operatorname{Ric} \ge (n - 1) k g`,
 every nonzero smooth eigenfunction of the nonnegative scalar Laplacian with positive
-eigenvalue `λ` satisfies `λ ≥ n k`. The sign convention here is
-`laplaceBeltrami f = -λ f`.
+eigenvalue $`\lambda` satisfies $`\lambda \ge n k`. The sign convention here is
+$`\operatorname{laplaceBeltrami}(f) = -\lambda f`.
 The estimate applies to every positive eigenvalue, including the first one.
 
 The proof integrates the Bochner inequality and uses Green's identity. The pointwise
@@ -27,7 +29,7 @@ No existence of eigenfunctions or rigidity of the equality case is asserted here
 
 ## References
 
-* P. Petersen, *Riemannian Geometry*, 3rd ed., Chapter 9 (the Bochner technique
+* P. Petersen, _Riemannian Geometry_, 3rd ed., Chapter 9 (the Bochner technique
   and the Lichnerowicz estimate).
 -/
 
@@ -49,8 +51,9 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 variable [T2Space M] [IsManifold I ∞ M]
   [IsContMDiffRiemannianBundle I ∞ E (fun x : M ↦ TangentSpace I x)]
 
-/-- The dimension-weighted Bochner inequality under a Ricci lower bound. It is local,
-requires no dimension restriction, and uses `Δ = div grad` rather than `Δ⁺`. -/
+/-- The dimension-weighted Bochner inequality under a Ricci lower bound. It is local, requires no
+dimension restriction, and uses $`\Delta = \operatorname{div} \operatorname{grad}` rather than
+$`\Delta^+`. -/
 theorem le_finrank_mul_laplaceBeltrami_norm_sq_mgradient
     (hf : ContMDiff I 𝓘(ℝ) ∞ f) (x : M)
     (hRic : ∀ v : TangentSpace I x,
@@ -79,10 +82,11 @@ local instance : IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)
   IsContMDiffRiemannianBundle.toIsContinuousRiemannianBundle
     (IB := I) (n := ∞) (F := E) (V := fun x : M ↦ TangentSpace I x)
 
-/-- **The Lichnerowicz estimate.** On a closed manifold of dimension `n ≥ 2` with
-`Ric ≥ (n - 1) k g`, every positive eigenvalue with a nonzero smooth eigenfunction
-is at least `n k`. The eigen-equation is stated for the native `Δ = div grad`.
-The real lower bound `k` need not be positive. -/
+/-- *The Lichnerowicz estimate.* On a closed manifold of dimension $`n \ge 2` with
+$`\operatorname{Ric} \ge (n - 1) k g`, every positive eigenvalue with a nonzero smooth eigenfunction
+is at least $`n k`. The eigen-equation is stated for the native
+$`\Delta = \operatorname{div} \operatorname{grad}`. The real lower bound {lean}`k` need not be
+positive. -/
 theorem finrank_mul_le_of_laplaceBeltrami_eq_neg_mul
     (hn : 2 ≤ Module.finrank ℝ E) (hf : ContMDiff I 𝓘(ℝ) ∞ f)
     (hlam : 0 < lam) (heig : ∀ x, laplaceBeltrami I f x = -lam * f x)

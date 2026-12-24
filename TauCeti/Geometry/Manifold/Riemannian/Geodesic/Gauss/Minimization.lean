@@ -9,13 +9,15 @@ public import TauCeti.Geometry.Manifold.Riemannian.EDistComparison
 public import TauCeti.Geometry.Manifold.Riemannian.Geodesic.Gauss.Polar.Basic
 public import TauCeti.Geometry.Manifold.Riemannian.Geodesic.RadialLength
 
+set_option doc.verso true
+
 /-!
 # Radial minimization inside a normal neighbourhood
 
 The radial geodesic from the centre of a normal neighbourhood to one of its points minimizes
-Riemannian length among the `C¹` curves that stay in that neighbourhood. The Gauss lemma gives a
+Riemannian length among the $`C^1` curves that stay in that neighbourhood. The Gauss lemma gives a
 lower bound by the change in the norm of the logarithm; the radial geodesic attains that bound.
-Corner smoothing extends the comparison to piecewise `C¹` competitors without changing their
+Corner smoothing extends the comparison to piecewise $`C^1` competitors without changing their
 endpoints or length while keeping them inside the normal neighbourhood.
 
 This local comparison is the input for the escape argument that turns radial length into the
@@ -23,8 +25,8 @@ Riemannian distance, whose infimum ranges over paths that may leave the normal n
 
 ## References
 
-* M. P. do Carmo, *Riemannian Geometry*, Birkhäuser, 1992, Ch. 3, §3.
-* J. M. Lee, *Introduction to Riemannian Manifolds*, Springer, 2018, Ch. 6.
+* M. P. do Carmo, _Riemannian Geometry_, Birkhäuser, 1992, Ch. 3, §3.
+* J. M. Lee, _Introduction to Riemannian Manifolds_, Springer, 2018, Ch. 6.
 -/
 
 public section
@@ -45,9 +47,9 @@ variable [FiniteDimensional ℝ E] [I.Boundaryless]
   [RiemannianBundle (fun x : M ↦ TangentSpace I x)] [IsManifold I ∞ M]
   [IsContMDiffRiemannianBundle I ∞ E (fun x : M ↦ TangentSpace I x)]
 
-/-- **A radial geodesic minimizes length inside a normal neighbourhood.** Any `C¹` curve from
-`p` to `exp_p v` that remains in the image of a normal domain containing `v` has length at least
-that of the radial geodesic. -/
+/-- *A radial geodesic minimizes length inside a normal neighbourhood.* Any $`C^1` curve from
+{lean}`p` to $`\exp_p v` that remains in the image of a normal domain containing {lean}`v` has
+length at least that of the radial geodesic. -/
 theorem IsNormalDomain.pathELength_riemannianExp_smul_le
     {p : M} {U : Set (TangentSpace I p)} (h : IsNormalDomain I M p U)
     {v : TangentSpace I p} (hv : v ∈ U)
@@ -61,7 +63,7 @@ theorem IsNormalDomain.pathELength_riemannianExp_smul_le
     hab hγ hγU hγa
   simpa only [hγb, h.riemannianLog_riemannianExp hv, ofReal_norm] using hbound
 
-/-- A radial geodesic also minimizes against piecewise `C¹` competitors in the normal
+/-- A radial geodesic also minimizes against piecewise $`C^1` competitors in the normal
 neighbourhood, including broken paths with finitely many corners. The competitor may have any
 nondegenerate compact parameter interval. -/
 theorem IsNormalDomain.pathELength_riemannianExp_smul_le_of_piecewise

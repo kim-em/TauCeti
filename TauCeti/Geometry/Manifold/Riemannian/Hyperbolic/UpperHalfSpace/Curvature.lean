@@ -14,17 +14,19 @@ import TauCeti.Geometry.Manifold.IsManifold.Basic
 import all TauCeti.Geometry.Manifold.Riemannian.Hyperbolic.UpperHalfSpace.Basic
 import all TauCeti.Geometry.Manifold.VectorBundle.Tangent.Basic
 
+set_option doc.verso true
+
 /-!
 # Curvature of the upper-half-space metric
 
-The metric `(‖dx‖² + dt²) / t²` has constant-curvature tensor with parameter `-1`.
+The metric $`(\|dx\|^2 + dt^2) / t^2` has constant-curvature tensor with parameter $`-1`.
 The computation uses the Levi-Civita connection on constant coordinate fields and its
 Leibniz rule, then reads the result in the hyperbolic tangent metric. It applies to every
 finite-dimensional real inner product space of horizontal coordinates, including dimension zero.
 
 ## References
 
-* J. M. Lee, *Introduction to Riemannian Manifolds*, second edition, Chapter 3
+* J. M. Lee, _Introduction to Riemannian Manifolds_, second edition, Chapter 3
   (the upper-half-space model) and Theorem 8.34 (its constant sectional curvature).
 -/
 
@@ -100,7 +102,7 @@ private theorem connectionNumerator_curvature (u v w : P) :
   rw [real_inner_comm v u]
   module
 
-/-- The upper-half-space curvature tensor is the constant-curvature tensor with parameter `-1`,
+/-- The upper-half-space curvature tensor is the constant-curvature tensor with parameter $`-1`,
 with inner products taken in the hyperbolic tangent metric. -/
 @[simp] theorem curvatureTensor_eq (x : UpperHalfSpace E) (u v w : TangentSpace J x) :
     ∇.curvatureTensor x u v w =
@@ -124,14 +126,14 @@ with inner products taken in the hyperbolic tangent metric. -/
     div_eq_mul_inv, inv_pow, smul_sub, smul_smul]
   module
 
-/-- Every tangent two-plane of the upper-half-space model has sectional curvature `-1`. -/
+/-- Every tangent two-plane of the upper-half-space model has sectional curvature $`-1`. -/
 theorem hasConstantSectionalCurvature :
     ∇.HasConstantSectionalCurvature (isMetricCompatible_leviCivitaConnection J) (-1) :=
   ∇.hasConstantSectionalCurvature_of_curvatureTensor_eq_smul_inner_sub
     (isMetricCompatible_leviCivitaConnection J) (-1) curvatureTensor_eq
 
 /-- The scalar curvature of hyperbolic space is minus its dimension times its horizontal
-dimension. For the hyperbolic plane (`E = ℝ`) this is `-2`. -/
+dimension. For the hyperbolic plane ($`E = \mathbb{R}`) this is $`-2`. -/
 @[simp] theorem scalarCurvature_eq (x : UpperHalfSpace E) :
     ∇.scalarCurvature x = -((Module.finrank ℝ E + 1 : ℝ) * Module.finrank ℝ E) := by
   rw [∇.scalarCurvature_eq_of_curvatureTensor_eq_smul_inner_sub x (-1)

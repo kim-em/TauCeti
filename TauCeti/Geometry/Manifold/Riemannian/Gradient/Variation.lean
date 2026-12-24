@@ -11,6 +11,8 @@ import TauCeti.Geometry.Manifold.MFDeriv.Parametric.Basic
 import TauCeti.Analysis.Calculus.FDeriv.ContinuousLinearMap
 import TauCeti.Geometry.Manifold.VectorBundle.NondegenerateMetric.Musical
 
+set_option doc.verso true
+
 /-!
 # Variation of gradient energy
 
@@ -19,7 +21,7 @@ norm has a time derivative with a differential term and an inverse-metric term.
 
 ## References
 
-* J. Morgan and G. Tian, *Ricci Flow and the Poincaré Conjecture*, Lemma 9.33.
+* J. Morgan and G. Tian, _Ricci Flow and the Poincaré Conjecture_, Lemma 9.33.
 * https://github.com/frenzymath/lean-eval-submissions
 * https://github.com/frenzymath/PoincareConjecture
 -/
@@ -67,7 +69,7 @@ theorem gradientNormSq_def
        ‖mgradient I f x‖ ^ 2) :=
   (rfl)
 
-/-- A `C^(n+1)` potential has `C^n` squared gradient norm in the installed metric. -/
+/-- A $`C^{n+1}` potential has $`C^n` squared gradient norm in the installed metric. -/
 theorem contMDiff_gradientNormSq {n : ℕ∞}
     (g : ContMDiffRiemannianMetric I ∞ E (TangentSpace I : M → Type _))
     {f : M → ℝ} (hf : ContMDiff I 𝓘(ℝ) ((n : ℕ∞ω) + 1) f) :
@@ -112,7 +114,8 @@ variable {g : ℝ → ContMDiffRiemannianMetric I ∞ E (TangentSpace I : M → 
   {h : E →L[ℝ] E →L[ℝ] ℝ}
 
 /-- For a moving metric and scalar function, the squared gradient norm has derivative
-`2 d(∂ₜ f)(∇f) - h(∇f, ∇f)`, where `h` is the metric velocity at the point. -/
+$`2\, d(\partial_t f)(\nabla f) - h(\nabla f, \nabla f)`, where {lean}`h` is the metric velocity at
+the point. -/
 theorem hasDerivAt_gradientNormSq
     (hg : ∀ u v, HasDerivAt (fun s ↦ (g s).inner x u v) (h u v) t)
     (hf : ContMDiffAt (𝓘(ℝ).prod I) 𝓘(ℝ) 2 (uncurry f) (t, x)) :

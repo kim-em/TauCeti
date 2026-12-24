@@ -9,77 +9,89 @@ public import TauCeti.Geometry.Manifold.Riemannian.Prod.Eigenbasis
 public import TauCeti.Geometry.Manifold.Riemannian.Prod.L2
 public import TauCeti.Geometry.Manifold.Riemannian.Sobolev.Truncation
 import TauCeti.Geometry.Manifold.ContMDiffMap.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Spectral truncation of the Laplacian of a closed product
 
-Let `M` and `N` be closed manifolds with smooth Riemannian metrics, and give `M × N` the product
-metric. Let `uᵢ` and `vⱼ` be smooth eigenfunctions, `Δ uᵢ = -μᵢ uᵢ` and `Δ vⱼ = -νⱼ vⱼ`, whose
-classes form Hilbert bases `b` of `L²(M)` and `b'` of `L²(N)`. The classes of the products
-`uᵢ ⊠ vⱼ : (x, y) ↦ uᵢ x * vⱼ y` form the Hilbert basis
+Let $`M` and $`N` be closed manifolds with smooth Riemannian metrics, and give $`M \times N` the
+product metric. Let $`u_i` and $`v_j` be smooth eigenfunctions, $`\Delta u_i = -\mu_i u_i` and
+$`\Delta v_j = -\nu_j v_j`, whose classes form Hilbert bases $`b` of $`L^2(M)` and $`b'` of
+$`L^2(N)`. The classes of the products $`u_i \boxtimes v_j : (x, y) \mapsto u_i(x) \cdot v_j(y)`
+form the Hilbert basis
 
-`B = (b.tensorProduct b').mapₗᵢ (prodL2Equiv I M J N)`
+$`B = ` the image of {name}`HilbertBasis.tensorProduct` of $`b` and $`b'` under
+{name}`HilbertBasis.mapₗᵢ` with {name}`TauCeti.Manifold.prodL2Equiv` $`I, M, J, N`
 
-of `L²(M × N)`, the image of the product basis of `L²(M) ⊗̂ L²(N)`, and `uᵢ ⊠ vⱼ` is an
-eigenfunction of `-Δ` on `M × N` with eigenvalue `μᵢ + νⱼ`
-(`TauCeti.Manifold.smoothLaplaceBeltrami_prod_mul_of_eq_neg_smul`).
-Since the rough Laplacian of the flat connection on the trivial line bundle is `-Δ`, the shifted
-connection Laplacians `L = 1 + ∇*∇` of `M`, `N` and `M × N` have the eigenvalues `1 + μᵢ`, `1 + νⱼ`
-and `(1 + μᵢ) + (1 + νⱼ) - 1 = μᵢ + νⱼ + 1` in these bases. The spectral truncation of the product
-Laplacian at `R²` is the projection
+of $`L^2(M \times N)`, the image of the product basis of $`L^2(M) \hat{\otimes} L^2(N)`, and
+$`u_i \boxtimes v_j` is an eigenfunction of $`-\Delta` on $`M \times N` with eigenvalue
+$`\mu_i + \nu_j` ({name}`TauCeti.Manifold.smoothLaplaceBeltrami_prod_mul_of_eq_neg_smul`). Since the
+rough Laplacian of the flat connection on the trivial line bundle is $`-\Delta`, the shifted
+connection Laplacians $`L = 1 + \nabla\cdot\nabla` of $`M`, $`N` and $`M \times N` have the
+eigenvalues $`1 + \mu_i`, $`1 + \nu_j` and $`(1 + \mu_i) + (1 + \nu_j) - 1 = \mu_i + \nu_j + 1` in
+these bases. The spectral truncation of the product Laplacian at $`R^2` is the projection
 
-`Π_R = B.projection {(i, j) | μᵢ + νⱼ + 1 ≤ R²}`
+$`\Pi_R = B.\operatorname{projection}\{(i, j) \mid \mu_i + \nu_j + 1 \le R^2\}`
 
-onto the products of eigenfunctions with eigenvalue of `L_{M × N}` at most `R²`. This file shows:
+onto the products of eigenfunctions with eigenvalue of $`L_{M \times N}` at most $`R^2`. This file
+shows:
 
-* only finitely many pairs `(i, j)` are kept by `Π_R`
-  (`TauCeti.Manifold.SobolevH1.finite_setOf_add_add_one_le`), so `Π_R` is the projection onto the
-  `Finset` of those pairs, to which the amplification formulas
-  `TauCeti.Manifold.prodL2Equiv_rTensorCompletion_symm_projection_coe_finset` and
-  `TauCeti.Manifold.prodL2Equiv_lTensorCompletion_symm_projection_coe_finset` of
-  `TauCeti.Geometry.Manifold.Riemannian.Prod.L2` apply;
-* `Π_R` has finite rank
-  (`TauCeti.Manifold.SobolevH1.hasFiniteRange_projection_setOf_add_add_one_le`);
-* every bounded operator `T` on `L²(M × N)` is approximated by `T ∘ Π_R` in the operator norm from
-  `H¹(M × N)` to the target, `‖T ∘ J - T ∘ Π_R ∘ J‖ ≤ ‖T‖ / R`, where `J : H¹(M × N) → L²(M × N)`
-  is the value map
-  (`TauCeti.Manifold.SobolevH1.norm_comp_toLp_sub_comp_projection_prod_comp_toLp_le`).
+* only finitely many pairs $`(i, j)` are kept by $`\Pi_R`
+  ({forward}`TauCeti.Manifold.SobolevH1.finite_setOf_add_add_one_le`), so $`\Pi_R` is the projection
+  onto the {name}`Finset` of those pairs, to which the amplification formulas
+  {name}`TauCeti.Manifold.prodL2Equiv_rTensorCompletion_symm_projection_coe_finset` and
+  {name}`TauCeti.Manifold.prodL2Equiv_lTensorCompletion_symm_projection_coe_finset` of
+  {module}`TauCeti.Geometry.Manifold.Riemannian.Prod.L2` apply;
+* $`\Pi_R` has finite rank
+  ({forward}`TauCeti.Manifold.SobolevH1.hasFiniteRange_projection_setOf_add_add_one_le`);
+* every bounded operator $`T` on $`L^2(M \times N)` is approximated by $`T \circ \Pi_R` in the
+  operator norm from $`H^1(M \times N)` to the target,
+  $`\|T \circ J - T \circ \Pi_R \circ J\| \le \|T\| / R`, where
+  $`J : H^1(M \times N) \to L^2(M \times N)` is the value map
+  ({forward}`TauCeti.Manifold.SobolevH1.norm_comp_toLp_sub_comp_projection_prod_comp_toLp_le`).
 
-Combined with the amplification formulas of `TauCeti.Geometry.Manifold.Riemannian.Prod.L2`: for
-the amplification `S ⊗ 1` of a bounded operator `S` on `L²(M)`, read on `L²(M × N)` through the
-unitary `L²(M) ⊗̂ L²(N) ≃ L²(M × N)`, the truncation `(S ⊗ 1) ∘ Π_R` is the finite sum of rank-one
-operators `f ↦ ⟪uᵢ ⊠ vⱼ, f⟫ (S uᵢ) ⊠ vⱼ` over the pairs kept by `Π_R`
-(`TauCeti.Manifold.prodL2Equiv_rTensorCompletion_symm_projection_coe_finset`), and likewise for
-`1 ⊗ S'` (`TauCeti.Manifold.prodL2Equiv_lTensorCompletion_symm_projection_coe_finset`).
-When every `S bᵢ` is the class of a smooth function `wᵢ`, as for a smoothing operator `S`, this
-finite sum is the integral operator of the smooth kernel
+Combined with the amplification formulas of {module}`TauCeti.Geometry.Manifold.Riemannian.Prod.L2`:
+for the amplification $`S \otimes 1` of a bounded operator $`S` on $`L^2(M)`, read on
+$`L^2(M \times N)` through the unitary $`L^2(M) \hat{\otimes} L^2(N) \simeq L^2(M \times N)`, the
+truncation $`(S \otimes 1) \circ \Pi_R` is the finite sum of rank-one operators
+$`f \mapsto \langle u_i \boxtimes v_j, f \rangle \, (S u_i) \boxtimes v_j` over the pairs kept by
+$`\Pi_R` ({name}`TauCeti.Manifold.prodL2Equiv_rTensorCompletion_symm_projection_coe_finset`), and
+likewise for $`1 \otimes S'`
+({name}`TauCeti.Manifold.prodL2Equiv_lTensorCompletion_symm_projection_coe_finset`). When every
+$`S b_i` is the class of a smooth function $`w_i`, as for a smoothing operator $`S`, this finite sum
+is the integral operator of the smooth kernel
 
-`K((x, y), (x', y')) = ∑ wᵢ(x) vⱼ(y) uᵢ(x') vⱼ(y')`
+$`K((x, y), (x', y')) = \sum w_i(x) v_j(y) u_i(x') v_j(y')`
 
-on `(M × N) × (M × N)`, for any finite set of pairs in place of those kept by `Π_R`
-(`TauCeti.Manifold.SobolevH1.exists_rTensorCompletion_comp_projection_eq_integralOperatorL2`), and
-likewise for `1 ⊗ S'`
-(`TauCeti.Manifold.SobolevH1.exists_lTensorCompletion_comp_projection_eq_integralOperatorL2`).
-This is the case `M × N` of the single-manifold statement
-`TauCeti.Manifold.SobolevH1.exists_comp_projection_eq_integralOperatorL2`.
+on $`(M \times N) \times (M \times N)`, for any finite set of pairs in place of those kept by
+$`\Pi_R`
+({forward}`TauCeti.Manifold.SobolevH1.exists_rTensorCompletion_comp_projection_eq_integralOperatorL2`),
+and likewise for $`1 \otimes S'`
+({forward}`TauCeti.Manifold.SobolevH1.exists_lTensorCompletion_comp_projection_eq_integralOperatorL2`).
+This is the case $`M \times N` of the single-manifold statement
+{name}`TauCeti.Manifold.SobolevH1.exists_comp_projection_eq_integralOperatorL2`.
 
-Together these approximate the bounded amplified terms `S ⊗ 1` and `1 ⊗ S'` of an operator on
-`M × N`, in the norm of `H¹(M × N) → L²(M × N)`, by integral operators with smooth kernels, with
-error at most `‖S‖ / R` (respectively `‖S'‖ / R`); the statements record only that such kernels
-exist, while the proofs use the kernels of the truncations above. To prove them, apply the
-truncation estimate to the amplification read on `L²(M × N)`, whose norm is at most `‖S‖` by
-`ContinuousLinearMap.norm_rTensorCompletion_le` (or `ContinuousLinearMap.norm_lTensorCompletion_le`)
-and the unitarity of `prodL2Equiv`. These are
-`exists_norm_rTensorCompletion_comp_toLp_sub_integralOperatorL2_comp_toLp_le` and
-`exists_norm_lTensorCompletion_comp_toLp_sub_integralOperatorL2_comp_toLp_le` in the namespace
-`TauCeti.Manifold.SobolevH1`. Such amplified terms arise as the smoothing remainders of the factors
-of an external product of two elliptic operators.
+Together these approximate the bounded amplified terms $`S \otimes 1` and $`1 \otimes S'` of an
+operator on $`M \times N`, in the norm of $`H^1(M \times N) \to L^2(M \times N)`, by integral
+operators with smooth kernels, with error at most $`\|S\| / R` (respectively $`\|S'\| / R`); the
+statements record only that such kernels exist, while the proofs use the kernels of the truncations
+above. To prove them, apply the truncation estimate to the amplification read on $`L^2(M \times N)`,
+whose norm is at most $`\|S\|` by {name}`ContinuousLinearMap.norm_rTensorCompletion_le` (or
+{name}`ContinuousLinearMap.norm_lTensorCompletion_le`) and the unitarity of
+{name}`TauCeti.Manifold.prodL2Equiv`. These are
+{forward (full := TauCeti.Manifold.SobolevH1.exists_norm_rTensorCompletion_comp_toLp_sub_integralOperatorL2_comp_toLp_le)}`exists_norm_rTensorCompletion_comp_toLp_sub_integralOperatorL2_comp_toLp_le`
+and
+{forward (full := TauCeti.Manifold.SobolevH1.exists_norm_lTensorCompletion_comp_toLp_sub_integralOperatorL2_comp_toLp_le)}`exists_norm_lTensorCompletion_comp_toLp_sub_integralOperatorL2_comp_toLp_le`
+in the namespace {name}`TauCeti.Manifold.SobolevH1`. Such amplified terms arise as the smoothing
+remainders of the factors of an external product of two elliptic operators.
 
 ## References
 
-* M. F. Atiyah and I. M. Singer, *The index of elliptic operators: I*, Ann. of Math. 87 (1968),
+* M. F. Atiyah and I. M. Singer, _The index of elliptic operators: I_, Ann. of Math. 87 (1968),
   §9 (the product of two elliptic operators).
-* M. Berger, P. Gauduchon, E. Mazet, *Le spectre d'une variété riemannienne*, Lecture Notes in
+* M. Berger, P. Gauduchon, E. Mazet, _Le spectre d'une variété riemannienne_, Lecture Notes in
   Mathematics 194, Springer (1971), Chapter III (the spectrum of a Riemannian product).
 -/
 
@@ -111,9 +123,10 @@ variable
   {b' : HilbertBasis κ ℝ (Lp ℝ 2 (riemannianVolume J N))}
   {u : ι → C^∞⟮I, M; ℝ⟯} {v : κ → C^∞⟮J, N; ℝ⟯} {μ : ι → ℝ} {ν : κ → ℝ}
 
-/-- **Finiteness of the product spectral truncation indices.** Let `uᵢ` and `vⱼ` be smooth
-eigenfunctions, `Δ uᵢ = -μᵢ uᵢ` and `Δ vⱼ = -νⱼ vⱼ`, whose classes form Hilbert bases `b` of `L²(M)`
-and `b'` of `L²(N)`. Then only finitely many pairs `(i, j)` satisfy `μᵢ + νⱼ + 1 ≤ C`. -/
+/-- *Finiteness of the product spectral truncation indices.* Let $`u_i` and $`v_j` be smooth
+eigenfunctions, $`\Delta u_i = -\mu_i u_i` and $`\Delta v_j = -\nu_j v_j`, whose classes form
+Hilbert bases {lean}`b` of $`L^2(M)` and {lean}`b'` of $`L^2(N)`. Then only finitely many pairs
+$`(i, j)` satisfy $`\mu_i + \nu_j + 1 \le C`. -/
 theorem finite_setOf_add_add_one_le (hu : ∀ i, toLp (ofSmooth (u i)) = b i)
     (hμ : ∀ i, smoothLaplaceBeltrami I M (u i) = -μ i • u i)
     (hv : ∀ j, toLp (ofSmooth (v j)) = b' j)
@@ -124,10 +137,11 @@ theorem finite_setOf_add_add_one_le (hu : ∀ i, toLp (ofSmooth (u i)) = b i)
     (fun p ↦ ofSmooth_mem_weakEigenspace_of_smoothLaplaceBeltrami_eq
       (Manifold.smoothLaplaceBeltrami_prod_mul_of_eq_neg_smul (hμ p.1) (hν p.2))) C
 
-/-- **The spectral truncation of the product Laplacian has finite rank.** Let `uᵢ` and `vⱼ` be
-smooth eigenfunctions, `Δ uᵢ = -μᵢ uᵢ` and `Δ vⱼ = -νⱼ vⱼ`, whose classes form Hilbert bases `b` of
-`L²(M)` and `b'` of `L²(N)`. In the product basis `B` of `L²(M × N)`, the projection onto the
-products `uᵢ ⊠ vⱼ` with `μᵢ + νⱼ + 1 ≤ C` has finite rank. -/
+/-- *The spectral truncation of the product Laplacian has finite rank.* Let $`u_i` and $`v_j` be
+smooth eigenfunctions, $`\Delta u_i = -\mu_i u_i` and $`\Delta v_j = -\nu_j v_j`, whose classes form
+Hilbert bases {lean}`b` of $`L^2(M)` and {lean}`b'` of $`L^2(N)`. In the product basis $`B` of
+$`L^2(M \times N)`, the projection onto the products $`u_i \boxtimes v_j` with
+$`\mu_i + \nu_j + 1 \le C` has finite rank. -/
 theorem hasFiniteRange_projection_setOf_add_add_one_le (hu : ∀ i, toLp (ofSmooth (u i)) = b i)
     (hμ : ∀ i, smoothLaplaceBeltrami I M (u i) = -μ i • u i)
     (hv : ∀ j, toLp (ofSmooth (v j)) = b' j)
@@ -139,15 +153,17 @@ theorem hasFiniteRange_projection_setOf_add_add_one_le (hu : ∀ i, toLp (ofSmoo
         Lp ℝ 2 (riemannianVolume (I.prod J) (M × N))).HasFiniteRange :=
   HilbertBasis.hasFiniteRange_projection _ _ (finite_setOf_add_add_one_le hu hμ hv hν C)
 
-/-- **The spectral truncation estimate on a closed product.** Let `uᵢ` and `vⱼ` be smooth
-eigenfunctions, `Δ uᵢ = -μᵢ uᵢ` and `Δ vⱼ = -νⱼ vⱼ`, whose classes form Hilbert bases `b` of `L²(M)`
-and `b'` of `L²(N)`, and let `Π_R = B.projection {(i, j) | μᵢ + νⱼ + 1 ≤ R²}` be the spectral
-truncation at `R²` of the shifted Laplacian of `M × N` in the product basis `B` of `L²(M × N)`.
-For every bounded operator `T` on `L²(M × N)` and `R > 0`,
+/-- *The spectral truncation estimate on a closed product.* Let $`u_i` and $`v_j` be smooth
+eigenfunctions, $`\Delta u_i = -\mu_i u_i` and $`\Delta v_j = -\nu_j v_j`, whose classes form
+Hilbert bases {lean}`b` of $`L^2(M)` and {lean}`b'` of $`L^2(N)`, and let
+$`\Pi_R = B.\operatorname{projection}\{(i, j) \mid \mu_i + \nu_j + 1 \le R^2\}` be the spectral
+truncation at $`R^2` of the shifted Laplacian of $`M \times N` in the product basis $`B` of
+$`L^2(M \times N)`. For every bounded operator {lean}`T` on $`L^2(M \times N)` and $`R > 0`,
 
-`‖T ∘ J - T ∘ Π_R ∘ J‖ ≤ ‖T‖ / R`
+$`\|T \circ J - T \circ \Pi_R \circ J\| \le \|T\| / R`
 
-in the operator norm from `H¹(M × N)`, where `J : H¹(M × N) → L²(M × N)` is the value map. -/
+in the operator norm from $`H^1(M \times N)`, where $`J : H^1(M \times N) \to L^2(M \times N)` is
+the value map. -/
 theorem norm_comp_toLp_sub_comp_projection_prod_comp_toLp_le
     (hu : ∀ i, toLp (ofSmooth (u i)) = b i) (hμ : ∀ i, smoothLaplaceBeltrami I M (u i) = -μ i • u i)
     (hv : ∀ j, toLp (ofSmooth (v j)) = b' j)
@@ -167,8 +183,9 @@ theorem norm_comp_toLp_sub_comp_projection_prod_comp_toLp_le
 /-! ### Smooth kernels of the truncated amplifications -/
 
 omit [I.Boundaryless] [J.Boundaryless] [T2Space M] [T2Space N] in
-/-- The amplification `S ⊗ 1`, read on `L²(M × N)`, sends the product basis vector `B (i, j)`, the
-class of `uᵢ ⊠ vⱼ`, to the class of `f ⊠ vⱼ` when `S bᵢ` is the class of the smooth function `f`. -/
+/-- The amplification $`S \otimes 1`, read on $`L^2(M \times N)`, sends the product basis vector
+$`B(i, j)`, the class of $`u_i \boxtimes v_j`, to the class of $`f \boxtimes v_j` when $`S b_i` is
+the class of the smooth function {lean}`f`. -/
 private theorem rTensorCompletion_mapₗᵢ_tensorProduct (hv : ∀ j, toLp (ofSmooth (v j)) = b' j)
     (S : Lp ℝ 2 (riemannianVolume I M) →L[ℝ] Lp ℝ 2 (riemannianVolume I M)) {p : ι × κ}
     {f : C^∞⟮I, M; ℝ⟯} (hf : S (b p.1) = toLp (ofSmooth f)) :
@@ -184,9 +201,9 @@ private theorem rTensorCompletion_mapₗᵢ_tensorProduct (hv : ∀ j, toLp (ofS
     toLp_ofSmooth_prod_mul]
 
 omit [I.Boundaryless] [J.Boundaryless] [T2Space M] [T2Space N] in
-/-- The amplification `1 ⊗ S'`, read on `L²(M × N)`, sends the product basis vector `B (i, j)`, the
-class of `uᵢ ⊠ vⱼ`, to the class of `uᵢ ⊠ g` when `S' b'ⱼ` is the class of the smooth function
-`g`. -/
+/-- The amplification $`1 \otimes S'`, read on $`L^2(M \times N)`, sends the product basis vector
+$`B(i, j)`, the class of $`u_i \boxtimes v_j`, to the class of $`u_i \boxtimes g` when $`S' b'_j` is
+the class of the smooth function {lean}`g`. -/
 private theorem lTensorCompletion_mapₗᵢ_tensorProduct (hu : ∀ i, toLp (ofSmooth (u i)) = b i)
     (S' : Lp ℝ 2 (riemannianVolume J N) →L[ℝ] Lp ℝ 2 (riemannianVolume J N)) {p : ι × κ}
     {g : C^∞⟮J, N; ℝ⟯} (hg : S' (b' p.2) = toLp (ofSmooth g)) :
@@ -202,16 +219,17 @@ private theorem lTensorCompletion_mapₗᵢ_tensorProduct (hu : ∀ i, toLp (ofS
     toLp_ofSmooth_prod_mul]
 
 omit [I.Boundaryless] [J.Boundaryless] in
-/-- **The truncated amplification `(S ⊗ 1) ∘ Π` has a smooth kernel.** Let the classes of smooth
-functions `uᵢ` and `vⱼ` form Hilbert bases `b` of `L²(M)` and `b'` of `L²(N)`, let `B` be the
-product basis of `L²(M × N)` and `s` a finite set of pairs. For a bounded operator `S` on `L²(M)`
-sending each `bᵢ`, `(i, j) ∈ s`, to the class of a smooth function `wᵢ`, as a smoothing operator
-does, the amplification `S ⊗ 1`, read on `L²(M × N)` and composed with the projection onto the
-`B (i, j)`, `(i, j) ∈ s`, is the integral operator of the smooth kernel
+/-- *The truncated amplification $`(S \otimes 1) \circ \Pi` has a smooth kernel.* Let the classes of
+smooth functions $`u_i` and $`v_j` form Hilbert bases {lean}`b` of $`L^2(M)` and {lean}`b'` of
+$`L^2(N)`, let $`B` be the product basis of $`L^2(M \times N)` and {lean}`s` a finite set of pairs.
+For a bounded operator {lean}`S` on $`L^2(M)` sending each $`b_i`, $`(i, j) \in s`, to the class of
+a smooth function $`w_i`, as a smoothing operator does, the amplification $`S \otimes 1`, read on
+$`L^2(M \times N)` and composed with the projection onto the $`B(i, j)`, $`(i, j) \in s`, is the
+integral operator of the smooth kernel
 
-`K((x, y), (x', y')) = ∑_{(i, j) ∈ s} wᵢ(x) vⱼ(y) uᵢ(x') vⱼ(y')`
+$`K((x, y), (x', y')) = \sum_{(i, j) \in s} w_i(x) v_j(y) u_i(x') v_j(y')`
 
-on `(M × N) × (M × N)`. -/
+on $`(M \times N) \times (M \times N)`. -/
 theorem exists_rTensorCompletion_comp_projection_eq_integralOperatorL2
     (hu : ∀ i, toLp (ofSmooth (u i)) = b i) (hv : ∀ j, toLp (ofSmooth (v j)) = b' j)
     (S : Lp ℝ 2 (riemannianVolume I M) →L[ℝ] Lp ℝ 2 (riemannianVolume I M))
@@ -234,16 +252,17 @@ theorem exists_rTensorCompletion_comp_projection_eq_integralOperatorL2
     by simpa only [ContinuousLinearMap.comp_assoc] using hT⟩
 
 omit [I.Boundaryless] [J.Boundaryless] in
-/-- **The truncated amplification `(1 ⊗ S') ∘ Π` has a smooth kernel.** Let the classes of smooth
-functions `uᵢ` and `vⱼ` form Hilbert bases `b` of `L²(M)` and `b'` of `L²(N)`, let `B` be the
-product basis of `L²(M × N)` and `s` a finite set of pairs. For a bounded operator `S'` on `L²(N)`
-sending each `b'ⱼ`, `(i, j) ∈ s`, to the class of a smooth function `w'ⱼ`, the amplification
-`1 ⊗ S'`, read on `L²(M × N)` and composed with the projection onto the `B (i, j)`, `(i, j) ∈ s`,
-is the integral operator of the smooth kernel
+/-- *The truncated amplification $`(1 \otimes S') \circ \Pi` has a smooth kernel.* Let the classes
+of smooth functions $`u_i` and $`v_j` form Hilbert bases {lean}`b` of $`L^2(M)` and {lean}`b'` of
+$`L^2(N)`, let $`B` be the product basis of $`L^2(M \times N)` and {lean}`s` a finite set of pairs.
+For a bounded operator {lean}`S'` on $`L^2(N)` sending each $`b'_j`, $`(i, j) \in s`, to the class
+of a smooth function $`w'_j`, the amplification $`1 \otimes S'`, read on $`L^2(M \times N)` and
+composed with the projection onto the $`B(i, j)`, $`(i, j) \in s`, is the integral operator of the
+smooth kernel
 
-`K((x, y), (x', y')) = ∑_{(i, j) ∈ s} uᵢ(x) w'ⱼ(y) uᵢ(x') vⱼ(y')`
+$`K((x, y), (x', y')) = \sum_{(i, j) \in s} u_i(x) w'_j(y) u_i(x') v_j(y')`
 
-on `(M × N) × (M × N)`. -/
+on $`(M \times N) \times (M \times N)`. -/
 theorem exists_lTensorCompletion_comp_projection_eq_integralOperatorL2
     (hu : ∀ i, toLp (ofSmooth (u i)) = b i) (hv : ∀ j, toLp (ofSmooth (v j)) = b' j)
     (S' : Lp ℝ 2 (riemannianVolume J N) →L[ℝ] Lp ℝ 2 (riemannianVolume J N))
@@ -265,19 +284,22 @@ theorem exists_lTensorCompletion_comp_projection_eq_integralOperatorL2
   exact ⟨K, fun z z' ↦ by simp [hK, ContMDiffMap.fst_apply, ContMDiffMap.snd_apply],
     by simpa only [ContinuousLinearMap.comp_assoc] using hT⟩
 
-/-- **Approximation of `S ⊗ 1` by operators with smooth kernels in `H¹(M × N)`.** Let `uᵢ` and `vⱼ`
-be smooth eigenfunctions, `Δ uᵢ = -μᵢ uᵢ` and `Δ vⱼ = -νⱼ vⱼ`, whose classes form Hilbert bases `b`
-of `L²(M)` and `b'` of `L²(N)`, and let `S` be a bounded operator on `L²(M)` sending each `bᵢ`
-with `μᵢ + 1 ≤ R²` to the class of a smooth function, as a smoothing operator does. For `R > 0`
-there is an integral operator `T_K` with a smooth kernel `K` on `(M × N) × (M × N)` approximating
-the amplification `S ⊗ 1`, read on `L²(M × N)`, in the operator norm from `H¹(M × N)`:
+/-- *Approximation of $`S \otimes 1` by operators with smooth kernels in $`H^1(M \times N)`.* Let
+$`u_i` and $`v_j` be smooth eigenfunctions, $`\Delta u_i = -\mu_i u_i` and
+$`\Delta v_j = -\nu_j v_j`, whose classes form Hilbert bases {lean}`b` of $`L^2(M)` and {lean}`b'`
+of $`L^2(N)`, and let {lean}`S` be a bounded operator on $`L^2(M)` sending each $`b_i` with
+$`\mu_i + 1 \le R^2` to the class of a smooth function, as a smoothing operator does. For $`R > 0`
+there is an integral operator $`T_K` with a smooth kernel $`K` on
+$`(M \times N) \times (M \times N)` approximating the amplification $`S \otimes 1`, read on
+$`L^2(M \times N)`, in the operator norm from $`H^1(M \times N)`:
 
-`‖(S ⊗ 1) ∘ J - T_K ∘ J‖ ≤ ‖S‖ / R`,
+$`\|(S \otimes 1) \circ J - T_K \circ J\| \le \|S\| / R`,
 
-where `J : H¹(M × N) → L²(M × N)` is the value map. The statement records only that such a `K`
-exists. For the explicit smooth kernel of `S ⊗ 1` composed with the projection onto finitely
-many vectors of the product basis, see
-`TauCeti.Manifold.SobolevH1.exists_rTensorCompletion_comp_projection_eq_integralOperatorL2`. -/
+where $`J : H^1(M \times N) \to L^2(M \times N)` is the value map. The statement records only that
+such a $`K` exists. For the explicit smooth kernel of $`S \otimes 1` composed with the projection
+onto finitely many vectors of the product basis, see
+{name}`TauCeti.Manifold.SobolevH1.exists_rTensorCompletion_comp_projection_eq_integralOperatorL2`.
+-/
 theorem exists_norm_rTensorCompletion_comp_toLp_sub_integralOperatorL2_comp_toLp_le
     (hu : ∀ i, toLp (ofSmooth (u i)) = b i) (hμ : ∀ i, smoothLaplaceBeltrami I M (u i) = -μ i • u i)
     (hv : ∀ j, toLp (ofSmooth (v j)) = b' j)
@@ -307,19 +329,22 @@ theorem exists_norm_rTensorCompletion_comp_toLp_sub_integralOperatorL2_comp_toLp
       ContinuousLinearMap.opNorm_comp_linearIsometryEquiv] using
       ContinuousLinearMap.norm_rTensorCompletion_le S) hR.le)⟩
 
-/-- **Approximation of `1 ⊗ S'` by operators with smooth kernels in `H¹(M × N)`.** Let `uᵢ` and
-`vⱼ` be smooth eigenfunctions, `Δ uᵢ = -μᵢ uᵢ` and `Δ vⱼ = -νⱼ vⱼ`, whose classes form Hilbert bases
-`b` of `L²(M)` and `b'` of `L²(N)`, and let `S'` be a bounded operator on `L²(N)` sending each
-`b'ⱼ` with `νⱼ + 1 ≤ R²` to the class of a smooth function. For `R > 0` there is an integral
-operator `T_K` with a smooth kernel `K` on `(M × N) × (M × N)` approximating the amplification
-`1 ⊗ S'`, read on `L²(M × N)`, in the operator norm from `H¹(M × N)`:
+/-- *Approximation of $`1 \otimes S'` by operators with smooth kernels in $`H^1(M \times N)`.* Let
+$`u_i` and $`v_j` be smooth eigenfunctions, $`\Delta u_i = -\mu_i u_i` and
+$`\Delta v_j = -\nu_j v_j`, whose classes form Hilbert bases {lean}`b` of $`L^2(M)` and {lean}`b'`
+of $`L^2(N)`, and let {lean}`S'` be a bounded operator on $`L^2(N)` sending each $`b'_j` with
+$`\nu_j + 1 \le R^2` to the class of a smooth function. For $`R > 0` there is an integral operator
+$`T_K` with a smooth kernel $`K` on $`(M \times N) \times (M \times N)` approximating the
+amplification $`1 \otimes S'`, read on $`L^2(M \times N)`, in the operator norm from
+$`H^1(M \times N)`:
 
-`‖(1 ⊗ S') ∘ J - T_K ∘ J‖ ≤ ‖S'‖ / R`,
+$`\|(1 \otimes S') \circ J - T_K \circ J\| \le \|S'\| / R`,
 
-where `J : H¹(M × N) → L²(M × N)` is the value map. The statement records only that such a `K`
-exists. For the explicit smooth kernel of `1 ⊗ S'` composed with the projection onto finitely
-many vectors of the product basis, see
-`TauCeti.Manifold.SobolevH1.exists_lTensorCompletion_comp_projection_eq_integralOperatorL2`. -/
+where $`J : H^1(M \times N) \to L^2(M \times N)` is the value map. The statement records only that
+such a $`K` exists. For the explicit smooth kernel of $`1 \otimes S'` composed with the projection
+onto finitely many vectors of the product basis, see
+{name}`TauCeti.Manifold.SobolevH1.exists_lTensorCompletion_comp_projection_eq_integralOperatorL2`.
+-/
 theorem exists_norm_lTensorCompletion_comp_toLp_sub_integralOperatorL2_comp_toLp_le
     (hu : ∀ i, toLp (ofSmooth (u i)) = b i) (hμ : ∀ i, smoothLaplaceBeltrami I M (u i) = -μ i • u i)
     (hv : ∀ j, toLp (ofSmooth (v j)) = b' j)

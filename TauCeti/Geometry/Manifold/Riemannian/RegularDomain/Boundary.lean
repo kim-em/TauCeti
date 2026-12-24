@@ -10,33 +10,38 @@ public import TauCeti.Geometry.Manifold.Riemannian.Boundary.SecondFundamentalFor
 public import TauCeti.Geometry.Manifold.Riemannian.Hessian.ChainRule
 public import TauCeti.Geometry.Manifold.Riemannian.Hessian.Isometry
 public import TauCeti.Geometry.Manifold.Riemannian.RegularDomain.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The inward normal and the second fundamental form of a regular domain
 
-Let `j : M → N` be a local Riemannian isometry from a Riemannian manifold with boundary `M` into a
-Riemannian manifold `N`, and let `ρ : N → ℝ` be such that `ρ ∘ j` is a boundary defining function
-of `M` near `q ∈ ∂M`. Then the boundary geometry of `M` at `q` is read off `ρ` in `N`:
+Let $`j : M \to N` be a local Riemannian isometry from a Riemannian manifold with boundary $`M` into
+a Riemannian manifold $`N`, and let $`\rho : N \to \mathbb{R}` be such that $`\rho \circ j` is a
+boundary defining function of $`M` near $`q \in \partial M`. Then the boundary geometry of $`M` at
+$`q` is read off $`\rho` in $`N`:
 
-* `dj(ν_in) = grad ρ / |grad ρ|` at `j q`
-  (`TauCeti.IsBoundaryDefiningFunctionOn.mfderiv_inwardUnitNormal_of_comp`);
-* `II_q(u, w) = -Hess^N ρ(dj dι u, dj dι w) / |grad^N ρ|`
-  (`TauCeti.IsBoundaryDefiningFunctionOn.boundarySecondFundamentalForm_apply_of_comp`).
+* $`dj(\nu_{\mathrm{in}}) = \operatorname{grad} \rho / |\operatorname{grad} \rho|` at $`j(q)`
+  ({forward}`TauCeti.IsBoundaryDefiningFunctionOn.mfderiv_inwardUnitNormal_of_comp`);
+* $`\mathrm{II}_q(u, w) = -\operatorname{Hess}^N \rho(dj(d\iota(u)), dj(d\iota(w))) / |\operatorname{grad}^N \rho|`
+  ({forward}`TauCeti.IsBoundaryDefiningFunctionOn.boundarySecondFundamentalForm_apply_of_comp`).
 
-For the regular sublevel `D = {f ≤ a}` of a smooth function `f` on a boundaryless Riemannian
-manifold `N`, with the pulled-back metric (`TauCeti.scalarRegularSublevelMetric`), the inclusion is
-a local Riemannian isometry and `a - f` restricts to a global boundary defining function, so at a
-point of the level `f⁻¹(a)`:
+For the regular sublevel $`D = \{f \le a\}` of a smooth function $`f` on a boundaryless Riemannian
+manifold $`N`, with the pulled-back metric ({name}`TauCeti.scalarRegularSublevelMetric`), the
+inclusion is a local Riemannian isometry and $`a - f` restricts to a global boundary defining
+function, so at a point of the level $`f^{-1}(a)`:
 
-* `h(u, w) = ⟨dj dι u, dj dι w⟩_N` for the induced metric `h` of the level
-  (`TauCeti.boundaryInducedForm_scalarRegularSublevel_apply`);
-* `dj(ν_in) = -grad f / |grad f|`
-  (`TauCeti.mfderiv_inwardUnitNormal_scalarRegularSublevel`);
-* `II(u, w) = Hess^N f(dj dι u, dj dι w) / |grad^N f|`
-  (`TauCeti.boundarySecondFundamentalForm_scalarRegularSublevel_apply`).
+* $`h(u, w) = \langle dj(d\iota(u)), dj(d\iota(w)) \rangle_N` for the induced metric $`h` of the
+  level ({forward}`TauCeti.boundaryInducedForm_scalarRegularSublevel_apply`);
+* $`dj(\nu_{\mathrm{in}}) = -\operatorname{grad} f / |\operatorname{grad} f|`
+  ({forward}`TauCeti.mfderiv_inwardUnitNormal_scalarRegularSublevel`);
+* $`\mathrm{II}(u, w) = \operatorname{Hess}^N f(dj(d\iota(u)), dj(d\iota(w))) / |\operatorname{grad}^N f|`
+  ({forward}`TauCeti.boundarySecondFundamentalForm_scalarRegularSublevel_apply`).
 
-Writing a regular domain `D_ρ = {ρ ≥ 0}` as the sublevel `{-ρ ≤ 0}`, these are the formulas
-`dj(ν_in) = grad ρ / |grad ρ|` and `II_{D_ρ} = -Hess^N ρ / |dρ|`.
+Writing a regular domain $`D_\rho = \{\rho \ge 0\}` as the sublevel $`\{-\rho \le 0\}`, these are
+the formulas $`dj(\nu_{\mathrm{in}}) = \operatorname{grad} \rho / |\operatorname{grad} \rho|` and
+$`\mathrm{II}_{D_\rho} = -\operatorname{Hess}^N \rho / |d\rho|`.
 
 ## References
 
@@ -72,8 +77,9 @@ omit [IsManifold (𝓡∂ (n + 1)) 2 M]
     (fun x : M ↦ TangentSpace (𝓡∂ (n + 1)) x)]
   [FiniteDimensional ℝ F] [IsManifold J 2 N]
   [IsContMDiffRiemannianBundle J 1 F (fun y : N ↦ TangentSpace J y)] in
-/-- If `j` is a local Riemannian isometry, then `dj ∘ dι : T_q∂M → T_{j q}N` is injective, where
-`ι : ∂M → M` is the inclusion of the boundary. -/
+/-- If {lean}`j` is a local Riemannian isometry, then
+$`dj \circ d\iota : T_q\partial M \to T_{j(q)}N` is injective, where $`\iota : \partial M \to M` is
+the inclusion of the boundary. -/
 theorem IsLocalRiemannianIsometry.injective_mfderiv_comp_mfderiv_subtypeVal
     (hj : IsLocalRiemannianIsometry (𝓡∂ (n + 1)) J j) (q : (𝓡∂ (n + 1)).boundary M) :
     Function.Injective fun u : TangentSpace 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) q ↦
@@ -84,8 +90,9 @@ theorem IsLocalRiemannianIsometry.injective_mfderiv_comp_mfderiv_subtypeVal
 omit [IsContMDiffRiemannianBundle (𝓡∂ (n + 1)) 1 (EuclideanSpace ℝ (Fin (n + 1)))
     (fun x : M ↦ TangentSpace (𝓡∂ (n + 1)) x)]
   [IsContMDiffRiemannianBundle J 1 F (fun y : N ↦ TangentSpace J y)] in
-/-- If `j` is a local Riemannian isometry and `ρ ∘ j` is a boundary defining function near
-`q ∈ ∂M`, then the gradient of `ρ` at `j q` is nonzero: `0 < |grad ρ (j q)|`. -/
+/-- If {lean}`j` is a local Riemannian isometry and $`\rho \circ j` is a boundary defining function
+near $`q \in \partial M`, then the gradient of {lean}`ρ` at {lean}`j q` is nonzero:
+$`0 < |\operatorname{grad} \rho(j(q))|`. -/
 theorem IsBoundaryDefiningFunctionOn.norm_mgradient_pos_of_comp
     (hρU : IsBoundaryDefiningFunctionOn n (ρ ∘ j) U)
     (hj : IsLocalRiemannianIsometry (𝓡∂ (n + 1)) J j) (hqU : (q : M) ∈ U)
@@ -96,9 +103,10 @@ theorem IsBoundaryDefiningFunctionOn.norm_mgradient_pos_of_comp
 omit [IsContMDiffRiemannianBundle (𝓡∂ (n + 1)) 1 (EuclideanSpace ℝ (Fin (n + 1)))
     (fun x : M ↦ TangentSpace (𝓡∂ (n + 1)) x)]
   [IsContMDiffRiemannianBundle J 1 F (fun y : N ↦ TangentSpace J y)] in
-/-- **The inward unit normal through a defining function in the ambient manifold.** If `j` is a
-local Riemannian isometry and `ρ ∘ j` is a boundary defining function near `q ∈ ∂M`, then
-`dj(ν_in) = grad ρ / |grad ρ|` at `j q`. -/
+/-- *The inward unit normal through a defining function in the ambient manifold.* If {lean}`j` is a
+local Riemannian isometry and $`\rho \circ j` is a boundary defining function near
+$`q \in \partial M`, then
+$`dj(\nu_{\mathrm{in}}) = \operatorname{grad} \rho / |\operatorname{grad} \rho|` at {lean}`j q`. -/
 theorem IsBoundaryDefiningFunctionOn.mfderiv_inwardUnitNormal_of_comp
     (hρU : IsBoundaryDefiningFunctionOn n (ρ ∘ j) U)
     (hj : IsLocalRiemannianIsometry (𝓡∂ (n + 1)) J j) (hqU : (q : M) ∈ U)
@@ -113,9 +121,11 @@ theorem IsBoundaryDefiningFunctionOn.mfderiv_inwardUnitNormal_of_comp
   rw [hj.mfderiv_mgradient_comp hρ, map_smul, hj.norm_mvfderiv_comp_eq_norm_mgradient hρ] at h
   exact (eq_inv_smul_iff₀ hpos.ne').2 h.symm
 
-/-- **The second fundamental form through a defining function in the ambient manifold.** If `j` is
-a local Riemannian isometry and `ρ ∘ j` is a boundary defining function near `q ∈ ∂M`, then
-`II_q(u, w) = -Hess^N ρ(dj dι u, dj dι w) / |grad^N ρ|`, where `ι : ∂M → M` is the inclusion. -/
+/-- *The second fundamental form through a defining function in the ambient manifold.* If {lean}`j`
+is a local Riemannian isometry and $`\rho \circ j` is a boundary defining function near
+$`q \in \partial M`, then
+$`\mathrm{II}_q(u, w) = -\operatorname{Hess}^N \rho(dj(d\iota(u)), dj(d\iota(w))) / |\operatorname{grad}^N \rho|`,
+where $`\iota : \partial M \to M` is the inclusion. -/
 theorem IsBoundaryDefiningFunctionOn.boundarySecondFundamentalForm_apply_of_comp
     (hρU : IsBoundaryDefiningFunctionOn n (ρ ∘ j) U)
     (hj : IsLocalRiemannianIsometry (𝓡∂ (n + 1)) J j) (hqU : (q : M) ∈ U)
@@ -144,10 +154,11 @@ variable {n : ℕ} {E H N : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [F
 variable (hf : ContMDiff I 𝓘(ℝ) ∞ f) (hreg : IsRegularValue I 𝓘(ℝ) f a)
   (hn : finrank ℝ E = n + 1)
 
-/-- **The induced metric of the boundary of a regular sublevel.** For the regular sublevel
-`D = {f ≤ a}` with the pulled-back metric, the induced metric of the level `f⁻¹(a)` at `q` is the
-metric of `N` applied to the tangent vectors pushed forward along the inclusions
-`ι : ∂D → D` and `j : D → N`: `h_q(u, w) = ⟨dj dι u, dj dι w⟩_N`. -/
+/-- *The induced metric of the boundary of a regular sublevel.* For the regular sublevel
+$`D = \{f \le a\}` with the pulled-back metric, the induced metric of the level $`f^{-1}(a)` at
+{lean}`q` is the metric of {lean}`N` applied to the tangent vectors pushed forward along the
+inclusions $`\iota : \partial D \to D` and $`j : D \to N`:
+$`h_q(u, w) = \langle dj(d\iota(u)), dj(d\iota(w)) \rangle_N`. -/
 theorem boundaryInducedForm_scalarRegularSublevel_apply
     (q : letI := scalarRegularSublevelChartedSpace (hf.of_le ENat.LEInfty.out) hreg hn
       (𝓡∂ (n + 1)).boundary {x | f x ≤ a})
@@ -171,10 +182,11 @@ theorem boundaryInducedForm_scalarRegularSublevel_apply
   rw [boundaryInducedForm_apply,
     ← (isLocalRiemannianIsometry_subtypeVal_scalarRegularSublevel hf hreg hn).inner_mfderiv]
 
-/-- **The inward unit normal of a regular sublevel.** For the regular sublevel `D = {f ≤ a}` with
-the pulled-back metric, the differential of the inclusion `j` maps the inward unit normal at a
-point of the level `f⁻¹(a)` to `-grad f / |grad f|`. For a regular domain `{ρ ≥ 0} = {-ρ ≤ 0}`
-this is `dj(ν_in) = grad ρ / |grad ρ|`. -/
+/-- *The inward unit normal of a regular sublevel.* For the regular sublevel $`D = \{f \le a\}` with
+the pulled-back metric, the differential of the inclusion $`j` maps the inward unit normal at a
+point of the level $`f^{-1}(a)` to $`-\operatorname{grad} f / |\operatorname{grad} f|`. For a
+regular domain $`\{\rho \ge 0\} = \{-\rho \le 0\}` this is
+$`dj(\nu_{\mathrm{in}}) = \operatorname{grad} \rho / |\operatorname{grad} \rho|`. -/
 theorem mfderiv_inwardUnitNormal_scalarRegularSublevel
     (q : letI := scalarRegularSublevelChartedSpace (hf.of_le ENat.LEInfty.out) hreg hn
       (𝓡∂ (n + 1)).boundary {x | f x ≤ a}) :
@@ -197,10 +209,12 @@ theorem mfderiv_inwardUnitNormal_scalarRegularSublevel
     (mdifferentiableAt_const.sub hfx)
   rw [h, Manifold.mgradient_const_sub, norm_neg, smul_neg]
 
-/-- **The second fundamental form of a regular sublevel.** For the regular sublevel
-`D = {f ≤ a}` with the pulled-back metric, at a point `q` of the level `f⁻¹(a)`,
-`II_q(u, w) = Hess^N f(dj dι u, dj dι w) / |grad^N f|`, where `j : D → N` and `ι : ∂D → D` are the
-inclusions. For a regular domain `{ρ ≥ 0} = {-ρ ≤ 0}` this is `II = -Hess^N ρ / |dρ|`. -/
+/-- *The second fundamental form of a regular sublevel.* For the regular sublevel $`D = \{f \le a\}`
+with the pulled-back metric, at a point {lean}`q` of the level $`f^{-1}(a)`,
+$`\mathrm{II}_q(u, w) = \operatorname{Hess}^N f(dj(d\iota(u)), dj(d\iota(w))) / |\operatorname{grad}^N f|`,
+where $`j : D \to N` and $`\iota : \partial D \to D` are the inclusions. For a regular domain
+$`\{\rho \ge 0\} = \{-\rho \le 0\}` this is $`\mathrm{II} = -\operatorname{Hess}^N \rho / |d\rho|`.
+-/
 theorem boundarySecondFundamentalForm_scalarRegularSublevel_apply
     (q : letI := scalarRegularSublevelChartedSpace (hf.of_le ENat.LEInfty.out) hreg hn
       (𝓡∂ (n + 1)).boundary {x | f x ≤ a})

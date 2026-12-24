@@ -6,46 +6,52 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Geometry.Manifold.Riemannian.Geodesic.Completeness
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Properness from an everywhere-defined minimizing exponential map
 
-The Riemannian distance from `p` to `exp_p v` is at most `‖v‖` (`dist_riemannianExp_le`), so
-`exp_p` maps the closed ball of radius `r` in `T_p M` into the closed ball of radius `r` about `p`.
-Suppose in addition that every point `q` of the latter ball is reached from `p` by a *minimizing*
-initial velocity, one with `exp_p v = q` and `‖v‖ ≤ dist p q` (equality then follows from the
-distance bound).  The closed ball of radius `r` about `p` is then exactly the image under `exp_p`
-of the closed ball of radius `r` in `T_p M`.  When moreover `exp_p` is defined on all of `T_p M`,
-it is continuous there, so each closed ball about `p` is the continuous image of a compact ball of
-the finite-dimensional tangent space and is compact; the closed balls about other points are closed
-subsets of these, and the manifold is a proper metric space.
+The Riemannian distance from $`p` to $`\exp_p v` is at most $`\|v\|`
+({name (full := TauCeti.Manifold.dist_riemannianExp_le)}`dist_riemannianExp_le`), so $`\exp_p` maps
+the closed ball of radius $`r` in $`T_p M` into the closed ball of radius $`r` about $`p`. Suppose
+in addition that every point $`q` of the latter ball is reached from $`p` by a _minimizing_ initial
+velocity, one with $`\exp_p v = q` and $`\|v\| \le \operatorname{dist} p q` (equality then follows
+from the distance bound). The closed ball of radius $`r` about $`p` is then exactly the image under
+$`\exp_p` of the closed ball of radius $`r` in $`T_p M`. When moreover $`\exp_p` is defined on all
+of $`T_p M`, it is continuous there, so each closed ball about $`p` is the continuous image of a
+compact ball of the finite-dimensional tangent space and is compact; the closed balls about other
+points are closed subsets of these, and the manifold is a proper metric space.
 
 This is the step from assertions (a) and (f) to assertion (b) of do Carmo's Hopf–Rinow theorem,
 in a Riemannian manifold whose ambient distance is the Riemannian one.  Existence of minimizing
 initial velocities is a hypothesis of these results, not a consequence of the distance bound, and
-properness does not follow from it alone: continuity of `exp_p` on the whole tangent space, that
+properness does not follow from it alone: continuity of $`\exp_p` on the whole tangent space, that
 is assertion (a), is what makes the closed balls compact.  Metric completeness then follows from
-Mathlib's `complete_of_proper`.
+Mathlib's {name}`complete_of_proper`.
 
 ## Main results
 
-In the namespace `TauCeti.Manifold`:
+In the namespace TauCeti.Manifold:
 
-* `image_riemannianExp_closedBall_subset`: `exp_p` maps the closed tangent ball of radius `r` into
-  the closed ball of radius `r` about `p`.
-* `closedBall_eq_image_riemannianExp`: with minimizing initial velocities, the closed ball of
-  radius `r` about `p` is the image of the closed tangent ball of radius `r`.
-* `isCompact_closedBall_of_expDomain_eq_univ_of_exists_riemannianExp_eq_and_norm_le_dist`: it is
-  compact when moreover `exp_p` is everywhere defined.
-* `properSpace_of_expDomain_eq_univ_of_exists_riemannianExp_eq_and_norm_le_dist`: **an
-  everywhere-defined exponential map with minimizing initial velocities makes the manifold
-  proper.**
+* {forward (full := TauCeti.Manifold.image_riemannianExp_closedBall_subset)}`image_riemannianExp_closedBall_subset`:
+  $`\exp_p` maps the closed tangent ball of radius $`r` into the closed ball of radius $`r` about
+  $`p`.
+* {forward (full := TauCeti.Manifold.closedBall_eq_image_riemannianExp)}`closedBall_eq_image_riemannianExp`:
+  with minimizing initial velocities, the closed ball of radius $`r` about $`p` is the image of the
+  closed tangent ball of radius $`r`.
+* {forward (full := TauCeti.Manifold.isCompact_closedBall_of_expDomain_eq_univ_of_exists_riemannianExp_eq_and_norm_le_dist)}`isCompact_closedBall_of_expDomain_eq_univ_of_exists_riemannianExp_eq_and_norm_le_dist`:
+  it is compact when moreover $`\exp_p` is everywhere defined.
+* {forward (full := TauCeti.Manifold.properSpace_of_expDomain_eq_univ_of_exists_riemannianExp_eq_and_norm_le_dist)}`properSpace_of_expDomain_eq_univ_of_exists_riemannianExp_eq_and_norm_le_dist`:
+  *an everywhere-defined exponential map with minimizing initial velocities makes the manifold
+  proper.*
 
 ## References
 
-* M. P. do Carmo, *Riemannian Geometry*, Birkhäuser, 1992, Ch. 7, §2, Thm. 2.8, the implication
+* M. P. do Carmo, _Riemannian Geometry_, Birkhäuser, 1992, Ch. 7, §2, Thm. 2.8, the implication
   from assertions (a) and (f) to assertion (b).
-* J. M. Lee, *Introduction to Riemannian Manifolds*, Springer, 2018, Ch. 6, Thm. 6.19.
+* J. M. Lee, _Introduction to Riemannian Manifolds_, Springer, 2018, Ch. 6, Thm. 6.19.
 -/
 
 public section
@@ -69,15 +75,15 @@ variable [FiniteDimensional ℝ E]
 
 /-! ### Closed balls as images of tangent balls
 
-The results with a minimizing hypothesis assume that every point `q` of the closed ball of radius
-`r` about `p` is reached from `p` by a *minimizing initial velocity*: a tangent vector `v` with
-`exp_p v = q` and `‖v‖ ≤ dist p q`, so that `‖v‖ = dist p q` by `dist_riemannianExp_le`.  This is
-assertion (f) of the Hopf–Rinow theorem at the base point `p`, read on the initial velocities of
-the minimizing geodesics. -/
+The results with a minimizing hypothesis assume that every point $`q` of the closed ball of radius
+$`r` about $`p` is reached from $`p` by a _minimizing initial velocity_: a tangent vector $`v` with
+$`\exp_p v = q` and $`\|v\| \le \operatorname{dist} p q`, so that $`\|v\| = \operatorname{dist} p q`
+by {name}`dist_riemannianExp_le`. This is assertion (f) of the Hopf–Rinow theorem at the base point
+$`p`, read on the initial velocities of the minimizing geodesics. -/
 
-/-- If every point of the closed ball of radius `r` about `p` is reached from `p` by a minimizing
-initial velocity, that ball is contained in the image under `exp_p` of the closed tangent ball of
-radius `r`. -/
+/-- If every point of the closed ball of radius {lean}`r` about {lean}`p` is reached from {lean}`p`
+by a minimizing initial velocity, that ball is contained in the image under $`\exp_p` of the closed
+tangent ball of radius {lean}`r`. -/
 theorem closedBall_subset_image_riemannianExp
     (hmin : ∀ q ∈ closedBall p r, ∃ v : TangentSpace I p,
       riemannianExp I M p v = q ∧ ‖v‖ ≤ dist p q) :
@@ -88,18 +94,18 @@ theorem closedBall_subset_image_riemannianExp
 
 variable [I.Boundaryless] [IsRiemannianManifold I M]
 
-/-- The exponential map sends the closed tangent ball of radius `r` into the closed ball of
-radius `r` about the base point. -/
+/-- The exponential map sends the closed tangent ball of radius {lean}`r` into the closed ball of
+radius {lean}`r` about the base point. -/
 theorem image_riemannianExp_closedBall_subset (p : M) (r : ℝ) :
     riemannianExp I M p '' closedBall 0 r ⊆ closedBall p r := by
   rintro _ ⟨v, hv, rfl⟩
   rw [mem_closedBall, dist_comm]
   exact (dist_riemannianExp_le p v).trans (mem_closedBall_zero_iff.1 hv)
 
-/-- **Closed balls are exponential images of tangent balls.**  If every point of the closed ball
-of radius `r` about `p` is reached from `p` by a minimizing initial velocity, that ball is the
-image under `exp_p` of the closed tangent ball of radius `r`.  No injectivity of `exp_p` on that
-ball is asserted. -/
+/-- *Closed balls are exponential images of tangent balls.* If every point of the closed ball of
+radius {lean}`r` about {lean}`p` is reached from {lean}`p` by a minimizing initial velocity, that
+ball is the image under $`\exp_p` of the closed tangent ball of radius {lean}`r`. No injectivity of
+$`\exp_p` on that ball is asserted. -/
 theorem closedBall_eq_image_riemannianExp
     (hmin : ∀ q ∈ closedBall p r, ∃ v : TangentSpace I p,
       riemannianExp I M p v = q ∧ ‖v‖ ≤ dist p q) :
@@ -109,9 +115,9 @@ theorem closedBall_eq_image_riemannianExp
 
 /-! ### Properness -/
 
-/-- If the exponential map at `p` is defined on all of `T_p M` and every point of the closed ball
-of radius `r` about `p` is reached from `p` by a minimizing initial velocity, that ball is
-compact. -/
+/-- If the exponential map at {lean}`p` is defined on all of $`T_p M` and every point of the closed
+ball of radius {lean}`r` about {lean}`p` is reached from {lean}`p` by a minimizing initial velocity,
+that ball is compact. -/
 theorem isCompact_closedBall_of_expDomain_eq_univ_of_exists_riemannianExp_eq_and_norm_le_dist
     (ha : expDomain I M p = univ)
     (hmin : ∀ q ∈ closedBall p r, ∃ v : TangentSpace I p,
@@ -123,11 +129,11 @@ theorem isCompact_closedBall_of_expDomain_eq_univ_of_exists_riemannianExp_eq_and
   exact (isCompact_closedBall (0 : TangentSpace I p) r).image_of_continuousOn
     ((continuousOn_riemannianExp (I := I) (M := M) p).mono (ha ▸ subset_univ _))
 
-/-- **An everywhere-defined exponential map with minimizing initial velocities makes the manifold
-proper.**  If `exp_p` is defined on all of `T_p M` and every point is reached from `p` by a
-minimizing initial velocity, then every closed bounded subset of `M` is compact.  This is the
+/-- *An everywhere-defined exponential map with minimizing initial velocities makes the manifold
+proper.*  If $`\exp_p` is defined on all of $`T_p M` and every point is reached from {lean}`p` by a
+minimizing initial velocity, then every closed bounded subset of {lean}`M` is compact.  This is the
 implication from assertions (a) and (f) to assertion (b) of do Carmo's Hopf–Rinow theorem; metric
-completeness of `M` follows by `complete_of_proper`. -/
+completeness of {lean}`M` follows by {name}`complete_of_proper`. -/
 theorem properSpace_of_expDomain_eq_univ_of_exists_riemannianExp_eq_and_norm_le_dist
     (ha : expDomain I M p = univ)
     (hmin : ∀ q : M, ∃ v : TangentSpace I p, riemannianExp I M p v = q ∧ ‖v‖ ≤ dist p q) :

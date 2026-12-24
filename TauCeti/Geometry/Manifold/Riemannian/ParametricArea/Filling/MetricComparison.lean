@@ -8,6 +8,8 @@ module
 public import TauCeti.Geometry.Manifold.Riemannian.ParametricArea.Filling
 import TauCeti.Geometry.Manifold.Riemannian.ParametricArea.MetricComparison
 
+set_option doc.verso true
+
 /-!
 # Filling area under a change of metric
 
@@ -17,7 +19,7 @@ extended distance on the target.
 
 ## References
 
-* J. Morgan and G. Tian, *Ricci Flow and the Poincaré Conjecture*, §18.3.
+* J. Morgan and G. Tian, _Ricci Flow and the Poincaré Conjecture_, §18.3.
 * [LeanEval Poincaré submissions](https://github.com/frenzymath/lean-eval-submissions).
 * [Poincaré conjecture formalization](https://github.com/frenzymath/PoincareConjecture).
 -/

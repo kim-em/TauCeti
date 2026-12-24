@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Geometry.Manifold.Riemannian.Laplacian
 
+set_option doc.verso true
+
 /-!
 # The Hessian of a solution of the eikonal equation
 
@@ -14,7 +16,7 @@ If the gradient of a twice differentiable real function has locally constant len
 Hessian vanishes whenever one of its arguments is the gradient. This follows from metric
 compatibility of the Levi–Civita connection and Hessian symmetry.
 
-See J. M. Lee, *Introduction to Riemannian Manifolds*, second edition, Chapter 11.
+See J. M. Lee, _Introduction to Riemannian Manifolds_, second edition, Chapter 11.
 -/
 
 public noncomputable section

@@ -11,25 +11,27 @@ import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.AlongCurve.Hom
 import TauCeti.Geometry.Manifold.VectorBundle.Bilinear.Section
 import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvature.Smoothness
 
+set_option doc.verso true
+
 /-!
 # The initial third covariant derivative of a Jacobi field
 
-If a Jacobi field `J` vanishes at `a`, then
-`D³J(a) = -R(DJ(a), γ'(a)) γ'(a)`. In particular the radial Jacobi field
-`J(t) = d(exp_p)_(t v) (t w)` has third covariant derivative `-R(w,v)v` at zero.
+If a Jacobi field $`J` vanishes at $`a`, then
+$`D^3 J(a) = -R(DJ(a), \gamma'(a)) \gamma'(a)`. In particular the radial Jacobi field
+$`J(t) = d(\exp_p)_{t v} (t w)` has third covariant derivative $`-R(w,v)v` at zero.
 These identities identify the first curvature correction in the initial jet of
 an exponential variation, before taking Taylor remainders or choosing a parallel frame.
 
-We use the native Jacobi equation and smoothness of its curvature coefficient.
-The product rule at a zero of a field eliminates the derivative of that coefficient.
-The central inputs are `CovariantDerivative.contMDiff_curvatureTensorCLM` and
-`isJacobiFieldOn_mfderiv_riemannianExp`.
-All derivatives are within the stated parameter set, so the general formula also
-applies at endpoints of nondegenerate closed intervals. No completeness is required.
+We use the native Jacobi equation and smoothness of its curvature coefficient. The product rule at a
+zero of a field eliminates the derivative of that coefficient. The central inputs are
+{name}`CovariantDerivative.contMDiff_curvatureTensorCLM` and
+{name (full := TauCeti.Manifold.isJacobiFieldOn_mfderiv_riemannianExp)}`isJacobiFieldOn_mfderiv_riemannianExp`.
+All derivatives are within the stated parameter set, so the general formula also applies at
+endpoints of nondegenerate closed intervals. No completeness is required.
 
 ## References
 
-* J. M. Lee, *Introduction to Riemannian Manifolds*, second edition, Chapters 7 and 10
+* J. M. Lee, _Introduction to Riemannian Manifolds_, second edition, Chapters 7 and 10
   (curvature convention, Jacobi equation and exponential variations).
 -/
 
@@ -93,7 +95,7 @@ private theorem IsGeodesicCurveOn.contMDiffOn_jacobiOperator
     hswap' (hvel r hr)
 
 /-- At a zero of a Jacobi field, its third covariant derivative is
-`D³J = -R(DJ, γ')γ'`. Derivatives are taken within the same parameter set. -/
+$`D^3 J = -R(DJ, \gamma')\gamma'`. Derivatives are taken within the same parameter set. -/
 theorem IsJacobiFieldOn.alongCurveWithin_three_of_eq_zero
     (hJ : IsJacobiFieldOn I γ J s) (ha : a ∈ s) (hzero : J a = 0) :
     alongCurveWithin (leviCivitaConnection I M) γ
@@ -119,8 +121,8 @@ theorem IsJacobiFieldOn.alongCurveWithin_three_of_eq_zero
     alongCurveWithin_const_smul, hprod]
   simp only [A, ContinuousLinearMap.flip_apply, curvatureTensorCLM_apply, neg_one_smul]
 
-/-- The radial exponential Jacobi field `t ↦ d(exp_p)_(t v) (t w)` has third covariant
-derivative `-R(w,v)v` at zero, with the native curvature sign convention. -/
+/-- The radial exponential Jacobi field $`t \mapsto d(\exp_p)_{t v} (t w)` has third covariant
+derivative $`-R(w,v)v` at zero, with the native curvature sign convention. -/
 theorem alongCurveWithin_three_mfderiv_riemannianExp_zero [I.Boundaryless] (p : M)
     (v w : TangentSpace I p) :
     let γ := fun t : ℝ ↦ riemannianExp I M p (t • v)

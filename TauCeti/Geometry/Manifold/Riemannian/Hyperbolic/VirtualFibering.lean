@@ -7,6 +7,9 @@ module
 
 public import TauCeti.Geometry.Manifold.Riemannian.Hyperbolic
 public import TauCeti.Topology.VirtuallyFibered
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The virtual fibering conjecture
@@ -14,37 +17,39 @@ public import TauCeti.Topology.VirtuallyFibered
 Thurston asked whether every hyperbolic 3-manifold has a finite cover that is a surface bundle
 over the circle (Kirby's problem 3.51). For closed manifolds this was proved by Agol. This file
 states it: every compact connected smooth 3-manifold without boundary that admits a hyperbolic
-metric (`TauCeti.IsHyperbolic`) is virtually fibered (`TauCeti.IsVirtuallyFibered`).
+metric ({name}`TauCeti.IsHyperbolic`) is virtually fibered ({name}`TauCeti.IsVirtuallyFibered`).
 
-A closed 3-manifold is modelled here on `EuclideanSpace ℝ (Fin 3)` with the boundaryless model
-`𝓡 3`, and is compact and connected. The `[MetricSpace M]` hypothesis supplies the ambient
-metric structure required by this statement, while a `HyperbolicMetric` witness carries its own
-Riemannian metric for the completeness field. Orientability is not assumed; Agol's theorem
-covers non-orientable manifolds by passing to the orientation double cover.
+A closed 3-manifold is modelled here on {lean}`EuclideanSpace ℝ (Fin 3)` with the boundaryless model
+$`\mathcal{R} 3`, and is compact and connected. The {forward_lean}`[MetricSpace M]` hypothesis
+supplies the ambient metric structure required by this statement, while a
+{name}`TauCeti.HyperbolicMetric` witness carries its own Riemannian metric for the completeness
+field. Orientability is not assumed; Agol's theorem covers non-orientable manifolds by passing to
+the orientation double cover.
 
 The conclusion asks for a finite cover homeomorphic to a mapping torus, the topological form of a
-fibration over the circle recorded by `TauCeti.FibersOverCircle`. A surface bundle over the circle
-is the mapping torus of its monodromy, so Agol's theorem gives this conclusion.
+fibration over the circle recorded by {name}`TauCeti.FibersOverCircle`. A surface bundle over the
+circle is the mapping torus of its monodromy, so Agol's theorem gives this conclusion.
 
 The conjecture is stated, not proved.
 
 ## Main definitions
 
-* `TauCeti.VirtualFiberingConjecture`: every closed hyperbolic 3-manifold is virtually fibered.
+* {forward}`TauCeti.VirtualFiberingConjecture`: every closed hyperbolic 3-manifold is virtually
+  fibered.
 
 ## Main results
 
-* `TauCeti.VirtualFiberingConjecture.isVirtuallyFibered`: applying the conjecture to a closed
-  hyperbolic 3-manifold.
-* `TauCeti.virtualFiberingConjecture_iff`: the defining characterization.
+* {forward}`TauCeti.VirtualFiberingConjecture.isVirtuallyFibered`: applying the conjecture to a
+  closed hyperbolic 3-manifold.
+* {forward}`TauCeti.virtualFiberingConjecture_iff`: the defining characterization.
 
 ## References
 
-* R. Kirby (ed.), *Problems in Low-Dimensional Topology*, Problem 3.51, in *Geometric Topology*,
+* R. Kirby (ed.), _Problems in Low-Dimensional Topology_, Problem 3.51, in _Geometric Topology_,
   AMS/IP Stud. Adv. Math. 2.2 (1997).
-* I. Agol, *The virtual Haken conjecture* (with an appendix by I. Agol, D. Groves and J. Manning),
+* I. Agol, _The virtual Haken conjecture_ (with an appendix by I. Agol, D. Groves and J. Manning),
   Doc. Math. 18 (2013), 1045–1087.
-* I. Agol, *Criteria for virtual fibering*, J. Topol. 1 (2008), 269–284.
+* I. Agol, _Criteria for virtual fibering_, J. Topol. 1 (2008), 269–284.
 -/
 
 public section
@@ -55,9 +60,9 @@ universe u
 
 namespace TauCeti
 
-/-- The **virtual fibering conjecture** (Thurston's question, Kirby's problem 3.51; a theorem of
-Agol): every closed hyperbolic 3-manifold `M`, that is a compact connected smooth 3-manifold
-without boundary admitting a complete Riemannian metric of constant curvature `-1`, has a connected
+/-- The *virtual fibering conjecture* (Thurston's question, Kirby's problem 3.51; a theorem of
+Agol): every closed hyperbolic 3-manifold $`M`, that is a compact connected smooth 3-manifold
+without boundary admitting a complete Riemannian metric of constant curvature $`-1`, has a connected
 finite-sheeted covering space that fibers over the circle. -/
 def VirtualFiberingConjecture : Prop :=
   ∀ (M : Type u) [MetricSpace M] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M]

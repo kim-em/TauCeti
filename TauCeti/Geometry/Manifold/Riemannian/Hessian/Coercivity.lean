@@ -14,26 +14,32 @@ import TauCeti.Topology.Algebra.Module.BilinearForm
 import TauCeti.Topology.VectorBundle.Riemannian.Comparison
 import TauCeti.Topology.VectorBundle.Section
 import TauCeti.Topology.VectorBundle.Smul
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coercivity of the Hessian near the kernel of the differential
 
-Let `N` be a Riemannian manifold and `x : N → ℝ` a function that is `C²` at `q` such that
-`Hess x_q` is positive on the nonzero vectors of `ker dx_q`. By Finsler's lemma,
-`Hess x_q + K dx_q ⊗ dx_q` is then positive definite for a large `K`, and since
-`Hess x + K dx ⊗ dx` is a continuous field of bilinear forms, it is uniformly coercive near `q`
-(`TauCeti.exists_pos_eventually_mul_norm_sq_le_hessian_add_mul_sq`). Consequently `Hess x` is
-uniformly positive near `q` on the vectors that `dx` almost annihilates
-(`TauCeti.exists_pos_eventually_mul_norm_sq_le_hessian`).
+Let $`N` be a Riemannian manifold and $`x : N \to \mathbb{R}` a function that is $`C^2` at $`q` such
+that $`\operatorname{Hess} x_q` is positive on the nonzero vectors of $`\ker dx_q`. By Finsler's
+lemma, $`\operatorname{Hess} x_q + K\, dx_q \otimes dx_q` is then positive definite for a large
+$`K`, and since $`\operatorname{Hess} x + K\, dx \otimes dx` is a continuous field of bilinear
+forms, it is uniformly coercive near $`q`
+({forward}`TauCeti.exists_pos_eventually_mul_norm_sq_le_hessian_add_mul_sq`). Consequently
+$`\operatorname{Hess} x` is uniformly positive near $`q` on the vectors that $`dx` almost
+annihilates ({forward}`TauCeti.exists_pos_eventually_mul_norm_sq_le_hessian`).
 
 ## Main results
 
-* `TauCeti.exists_pos_eventually_mul_norm_sq_le_hessian_add_mul_sq`: Finsler's lemma near `q`,
-  `c ‖v‖² ≤ Hess x(v, v) + K (dx v)²` for tangent vectors at points near `q`.
-* `TauCeti.exists_pos_eventually_mul_norm_sq_le_hessian`: `|dx v| ≤ δ ‖v‖` implies
-  `C₀ ‖v‖² ≤ Hess x(v, v)` near `q`.
-* `TauCeti.exists_eventually_abs_hessian_le_and_sq_mvfderiv_le`: near a point where `φ` is `C²`,
-  `|Hess φ(v, v)| ≤ A ‖v‖²` and `(dφ v)² ≤ B ‖v‖²`.
+* {forward}`TauCeti.exists_pos_eventually_mul_norm_sq_le_hessian_add_mul_sq`: Finsler's lemma near
+  $`q`, $`c \|v\|^2 \le \operatorname{Hess} x(v, v) + K (dx(v))^2` for tangent vectors at points
+  near $`q`.
+* {forward}`TauCeti.exists_pos_eventually_mul_norm_sq_le_hessian`: $`|dx v| \le \delta \|v\|`
+  implies $`C_0 \|v\|^2 \le \operatorname{Hess} x(v, v)` near $`q`.
+* {forward}`TauCeti.exists_eventually_abs_hessian_le_and_sq_mvfderiv_le`: near a point where
+  $`\varphi` is $`C^2`, $`|\operatorname{Hess} \varphi(v, v)| \le A \|v\|^2` and
+  $`(d\varphi(v))^2 \le B \|v\|^2`.
 
 ## References
 
@@ -59,8 +65,10 @@ variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimension
   [IsContMDiffRiemannianBundle J 1 F (fun y : N ↦ TangentSpace J y)]
   {x φ : N → ℝ} {q : N}
 
-/-- The square `dx ⊗ dx = ⟪grad x, ·⟫ ⟪grad x, ·⟫` of the differential of a function that is `C²`
-at `q` is a field of bilinear forms continuous at `q`. -/
+/-- The square
+$`dx \otimes dx = \langle \operatorname{grad} x, \cdot\rangle \langle \operatorname{grad} x, \cdot\rangle`
+of the differential of a function that is $`C^2` at {lean}`q` is a field of bilinear forms
+continuous at {lean}`q`. -/
 private theorem continuousAt_mgradient_smulRight (hx : ContMDiffAt J 𝓘(ℝ) 2 x q) :
     ContinuousAt (fun y ↦ TotalSpace.mk' (F →L[ℝ] F →L[ℝ] ℝ)
       (E := fun y : N ↦ TangentSpace J y →L[ℝ] TangentSpace J y →L[ℝ] ℝ) y
@@ -72,15 +80,18 @@ private theorem continuousAt_mgradient_smulRight (hx : ContMDiffAt J 𝓘(ℝ) 2
   exact hGG.continuousAt
 
 omit [IsContMDiffRiemannianBundle J 1 F (fun y : N ↦ TangentSpace J y)] in
-/-- The diagonal of `⟪grad x, ·⟫ ⟪grad x, ·⟫` is `(dx v)²`. -/
+/-- The diagonal of
+$`\langle \operatorname{grad} x, \cdot\rangle \langle \operatorname{grad} x, \cdot\rangle` is
+$`(dx v)^2`. -/
 private theorem innerSL_mgradient_smulRight_apply_self (y : N) (v : TangentSpace J y) :
     (innerSL ℝ (mgradient J x y)).smulRight (innerSL ℝ (mgradient J x y)) v v =
       mvfderiv J x y v ^ 2 := by
   simp only [ContinuousLinearMap.smulRight_apply, smul_apply, innerSL_apply_apply,
     inner_mgradient, smul_eq_mul, sq]
 
-/-- **Finsler's lemma at a point.** If `Hess x_q` is positive on the nonzero vectors of
-`ker dx_q`, then `Hess x_q + K dx_q ⊗ dx_q` is positive definite for some `K ≥ 0`. -/
+/-- *Finsler's lemma at a point.* If $`\operatorname{Hess} x_q` is positive on the nonzero vectors
+of $`\ker dx_q`, then $`\operatorname{Hess} x_q + K\, dx_q \otimes dx_q` is positive definite for
+some $`K \ge 0`. -/
 private theorem exists_nonneg_forall_pos_hessian_add_mul_sq
     (hpos : ∀ v : TangentSpace J q, v ≠ 0 → mvfderiv J x q v = 0 → 0 < hessian J x q v v) :
     ∃ K ≥ 0, ∀ v : TangentSpace J q, v ≠ 0 → 0 < hessian J x q v v + K * mvfderiv J x q v ^ 2 := by
@@ -98,9 +109,10 @@ private theorem exists_nonneg_forall_pos_hessian_add_mul_sq
   rw [innerSL_mgradient_smulRight_apply_self, ModelWithCorners.hessianForm_apply] at this
   linarith [mul_pos hc (pow_pos (norm_pos_iff.2 hv) 2)]
 
-/-- **Finsler's lemma near a point.** If `x` is `C²` at `q` and `Hess x_q` is positive on the
-nonzero vectors of `ker dx_q`, then there are `c > 0` and `K ≥ 0` with
-`c ‖v‖² ≤ Hess x(v, v) + K (dx v)²` for every tangent vector `v` at every point near `q`. -/
+/-- *Finsler's lemma near a point.* If {lean}`x` is $`C^2` at {lean}`q` and
+$`\operatorname{Hess} x_q` is positive on the nonzero vectors of $`\ker dx_q`, then there are
+$`c > 0` and $`K \ge 0` with $`c \|v\|^2 \le \operatorname{Hess} x(v, v) + K (dx(v))^2` for every
+tangent vector $`v` at every point near {lean}`q`. -/
 theorem exists_pos_eventually_mul_norm_sq_le_hessian_add_mul_sq (hx : ContMDiffAt J 𝓘(ℝ) 2 x q)
     (hpos : ∀ v : TangentSpace J q, v ≠ 0 → mvfderiv J x q v = 0 → 0 < hessian J x q v v) :
     ∃ c > 0, ∃ K ≥ 0, ∀ᶠ y in 𝓝 q, ∀ v : TangentSpace J y,
@@ -125,10 +137,10 @@ theorem exists_pos_eventually_mul_norm_sq_le_hessian_add_mul_sq (hx : ContMDiffA
   rw [nhdsWithin_univ] at hev
   exact ⟨c, hc, K, hK, hev.mono fun y hy v ↦ hlin y v ▸ hy v⟩
 
-/-- **Uniform positivity of the Hessian near the kernel of the differential.** If `x` is `C²` at
-`q` and `Hess x_q` is positive on the nonzero vectors of `ker dx_q`, there are `C₀, δ > 0` with
-`C₀ ‖v‖² ≤ Hess x(v, v)` for every tangent vector `v` at every point near `q` with
-`|dx v| ≤ δ ‖v‖`. -/
+/-- *Uniform positivity of the Hessian near the kernel of the differential.* If {lean}`x` is $`C^2`
+at {lean}`q` and $`\operatorname{Hess} x_q` is positive on the nonzero vectors of $`\ker dx_q`,
+there are $`C_0, \delta > 0` with $`C_0 \|v\|^2 \le \operatorname{Hess} x(v, v)` for every tangent
+vector $`v` at every point near {lean}`q` with $`|dx v| \le \delta \|v\|`. -/
 theorem exists_pos_eventually_mul_norm_sq_le_hessian (hx : ContMDiffAt J 𝓘(ℝ) 2 x q)
     (hpos : ∀ v : TangentSpace J q, v ≠ 0 → mvfderiv J x q v = 0 → 0 < hessian J x q v v) :
     ∃ C₀ > 0, ∃ δ > 0, ∀ᶠ y in 𝓝 q, ∀ v : TangentSpace J y,
@@ -150,8 +162,9 @@ theorem exists_pos_eventually_mul_norm_sq_le_hessian (hx : ContMDiffAt J 𝓘(�
   nlinarith [hy v, mul_le_mul_of_nonneg_left hsq hK, sq_nonneg ‖v‖]
 
 
-/-- Near a point where `φ` is `C²`, its Hessian and differential are bounded:
-`|Hess φ(v, v)| ≤ A ‖v‖²` and `(dφ v)² ≤ B ‖v‖²` with `A, B ≥ 0`. -/
+/-- Near a point where {lean}`φ` is $`C^2`, its Hessian and differential are bounded:
+$`|\operatorname{Hess} \varphi(v, v)| \le A \|v\|^2` and $`(d\varphi(v))^2 \le B \|v\|^2` with
+$`A, B \ge 0`. -/
 theorem exists_eventually_abs_hessian_le_and_sq_mvfderiv_le
     (hφ : ContMDiffAt J 𝓘(ℝ) 2 φ q) :
     ∃ A ≥ 0, ∃ B ≥ 0, ∀ᶠ y in 𝓝 q, ∀ v : TangentSpace J y,

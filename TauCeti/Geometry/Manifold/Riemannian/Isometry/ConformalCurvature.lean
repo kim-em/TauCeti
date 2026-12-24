@@ -9,12 +9,15 @@ public import TauCeti.Geometry.Manifold.Riemannian.Isometry.Curvature
 public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvature.Weyl.Integrability
 import TauCeti.Geometry.Manifold.Riemannian.Gradient.Isometry
 import TauCeti.Geometry.Manifold.Riemannian.Hessian.Isometry
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Conformal curvature tensors under local Riemannian isometries
 
 A local Riemannian isometry preserves the Schouten tensor, its covariant derivative, the Weyl
-tensor of type `(0,4)`, and the Cotton tensor. In particular, vanishing of Weyl or Cotton is
+tensor of type $`(0,4)`, and the Cotton tensor. In particular, vanishing of Weyl or Cotton is
 unchanged under passage to isometric coordinates or restriction to an open submanifold. These
 identities permit the local conformal flattening equation and its integrability obstruction to
 be compared on manifolds and in coordinates.
@@ -24,25 +27,33 @@ different model spaces; equality of their dimensions follows from the invertible
 No global injectivity, surjectivity, orientation, or dimension bound is needed. In the exceptional
 dimensions the statements respect the totalized definitions of Schouten and Weyl.
 
-The covariant derivative of Schouten is evaluated with the derivative direction last, and the
-Cotton convention is `C(u,v,w) = (∇_w P)(u,v) - (∇_v P)(u,w)`. Its transport follows from the
+The covariant derivative of Schouten is evaluated with the derivative direction last, and the Cotton
+convention is $`C(u,v,w) = (\nabla_w P)(u,v) - (\nabla_v P)(u,w)`. Its transport follows from the
 Schouten identity, the scalar chain rule and naturality of the Levi-Civita connection.
 
 ## Main results
 
-In `TauCeti.IsLocalRiemannianIsometry`:
+In {name}`TauCeti.IsLocalRiemannianIsometry`:
 
-* `schoutenTensor_mfderiv`, `weylTensor_mfderiv`, `derivSchoutenTensor_mfderiv` and
-  `cottonTensor_mfderiv`: evaluation of the transported tensors.
-* `weylTensor_eq_zero_iff` and `cottonTensor_eq_zero_iff`: pointwise vanishing is preserved
-  and reflected, even when the map is only a local isometry.
-* `conformalFlatteningForm_mfderiv` and `hessian_comp_eq_conformalFlatteningForm_iff`: the
-  right side and the full conformal flattening equation are natural under local isometries.
+* {forward (full := TauCeti.IsLocalRiemannianIsometry.schoutenTensor_mfderiv)}`schoutenTensor_mfderiv`,
+  {forward (full := TauCeti.IsLocalRiemannianIsometry.weylTensor_mfderiv)}`weylTensor_mfderiv`,
+  {forward (full := TauCeti.IsLocalRiemannianIsometry.derivSchoutenTensor_mfderiv)}`derivSchoutenTensor_mfderiv`
+  and
+  {forward (full := TauCeti.IsLocalRiemannianIsometry.cottonTensor_mfderiv)}`cottonTensor_mfderiv`:
+  evaluation of the transported tensors.
+* {forward (full := TauCeti.IsLocalRiemannianIsometry.weylTensor_eq_zero_iff)}`weylTensor_eq_zero_iff`
+  and
+  {forward (full := TauCeti.IsLocalRiemannianIsometry.cottonTensor_eq_zero_iff)}`cottonTensor_eq_zero_iff`:
+  pointwise vanishing is preserved and reflected, even when the map is only a local isometry.
+* {forward (full := TauCeti.IsLocalRiemannianIsometry.conformalFlatteningForm_mfderiv)}`conformalFlatteningForm_mfderiv`
+  and
+  {forward (full := TauCeti.IsLocalRiemannianIsometry.hessian_comp_eq_conformalFlatteningForm_iff)}`hessian_comp_eq_conformalFlatteningForm_iff`:
+  the right side and the full conformal flattening equation are natural under local isometries.
 
 ## References
 
-* A. L. Besse, *Einstein Manifolds*, Springer (1987), Section 1.G.
-* J. M. Lee and T. H. Parker, *The Yamabe problem*, Bull. Amer. Math. Soc. 17 (1987), Section 2.
+* A. L. Besse, _Einstein Manifolds_, Springer (1987), Section 1.G.
+* J. M. Lee and T. H. Parker, _The Yamabe problem_, Bull. Amer. Math. Soc. 17 (1987), Section 2.
 -/
 
 public section
@@ -75,7 +86,7 @@ theorem schoutenTensor_mfderiv (hf : IsLocalRiemannianIsometry I J f) (x : M)
   simp only [schoutenTensor_apply, e.toLinearEquiv.finrank_eq, hf.ricciTensor_mfderiv,
     hf.scalarCurvature_map, hf.inner_mfderiv]
 
-/-- A local Riemannian isometry preserves the Weyl tensor of type `(0,4)`. -/
+/-- A local Riemannian isometry preserves the Weyl tensor of type $`(0,4)`. -/
 theorem weylTensor_mfderiv (hf : IsLocalRiemannianIsometry I J f) (x : M)
     (u v w z : TangentSpace I x) :
     (leviCivitaConnection J N).weylTensor (f x) (mfderiv I J f x u) (mfderiv I J f x v)
@@ -159,8 +170,9 @@ theorem cottonTensor_eq_zero_iff (hf : IsLocalRiemannianIsometry I J f) (x : M) 
     rw [hf.cottonTensor_mfderiv, h]
     simp
 
-/-- The right side `P + ξ♭ ⊗ ξ♭ - |ξ|² g / 2` of the conformal flattening equation is
-preserved by a local Riemannian isometry, for every value of the fibre variable `ξ`. -/
+/-- The right side $`P + \xi^\flat \otimes \xi^\flat - |\xi|^2 g / 2` of the conformal flattening
+equation is preserved by a local Riemannian isometry, for every value of the fibre variable
+{lean}`ξ`. -/
 theorem conformalFlatteningForm_mfderiv (hf : IsLocalRiemannianIsometry I J f) (x : M)
     (ξ u v : TangentSpace I x) :
     (leviCivitaConnection J N).conformalFlatteningForm (f x) (mfderiv I J f x ξ)
@@ -169,7 +181,7 @@ theorem conformalFlatteningForm_mfderiv (hf : IsLocalRiemannianIsometry I J f) (
   simp only [conformalFlatteningForm_apply, ← real_inner_self_eq_norm_sq,
     hf.schoutenTensor_mfderiv, hf.inner_mfderiv]
 
-/-- The pullback of a `C²` function solves the conformal flattening equation at `x` exactly
+/-- The pullback of a $`C^2` function solves the conformal flattening equation at {lean}`x` exactly
 when the function solves it at the image point. The isometry need not be globally injective. -/
 theorem hessian_comp_eq_conformalFlatteningForm_iff (hf : IsLocalRiemannianIsometry I J f)
     {φ : N → ℝ} {x : M} (hφ : ContMDiffAt J 𝓘(ℝ) 2 φ (f x)) :

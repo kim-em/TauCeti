@@ -12,52 +12,59 @@ import TauCeti.Geometry.Manifold.ContMDiff.Prod
 import TauCeti.Geometry.Manifold.MFDeriv.Chart.EndpointVariation
 import TauCeti.Geometry.Manifold.Riemannian.ArcLength
 import TauCeti.Geometry.Manifold.Riemannian.Geodesic.ConstantSpeed
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Shortest geodesics to a set leave it orthogonally
 
-Let `N` be a subset of a boundaryless Riemannian manifold `M` and `p` a point of `M`. Suppose a
-geodesic `γ` on `[a, b]` from a point `γ a` of `N` to `γ b = p` has length at most the distance
-`infEDist p N` from `p` to `N`, so that it realizes this distance. This file proves that `γ`
-leaves `N` orthogonally: its initial velocity is orthogonal to the velocity at `0` of every `C²`
-curve `σ` with `σ 0 = γ a` and `σ s ∈ N` for `s` near `0`. When `N`
-contains, near `γ a`, the image of a `C²` map `f`, for instance a parametrization of an embedded
-submanifold, the initial velocity therefore lies in the normal space of `f`, the orthogonal
-complement of the range of its differential (`TauCeti.orthogonalNormalSpace`).
+Let $`N` be a subset of a boundaryless Riemannian manifold $`M` and $`p` a point of $`M`. Suppose a
+geodesic $`\gamma` on $`[a, b]` from a point $`\gamma a` of $`N` to $`\gamma b = p` has length at
+most the distance $`\operatorname{infEDist}(p, N)` from $`p` to $`N`, so that it realizes this
+distance. This file proves that $`\gamma` leaves $`N` orthogonally: its initial velocity is
+orthogonal to the velocity at $`0` of every $`C^2` curve $`\sigma` with $`\sigma 0 = \gamma a` and
+$`\sigma s \in N` for $`s` near $`0`. When $`N` contains, near $`\gamma a`, the image of a $`C^2`
+map $`f`, for instance a parametrization of an embedded submanifold, the initial velocity therefore
+lies in the normal space of $`f`, the orthogonal complement of the range of its differential
+({name}`TauCeti.orthogonalNormalSpace`).
 
 The proof is the first variation of length with a moving endpoint. The endpoint variation of
-`TauCeti.Manifold.exists_contMDiffAt_endpointVariation` moves the initial point of `γ` along `σ`
-and fixes the endpoint `p`. Its curves near `γ` join a point of `N` to `p`, so they are at least
-as long as `infEDist p N`, hence at least as long as `γ`. The length therefore has a local
-minimum at `γ`, and by `TauCeti.Manifold.inner_variationField_curveVelocity_eq_of_isLocalExtr`
-the boundary terms of its first variation agree. The term at `p` vanishes because `p` is fixed,
-and the term at `γ a` is the inner product of the two velocities.
+{name}`TauCeti.Manifold.exists_contMDiffAt_endpointVariation` moves the initial point of $`\gamma`
+along $`\sigma` and fixes the endpoint $`p`. Its curves near $`\gamma` join a point of $`N` to $`p`,
+so they are at least as long as $`\operatorname{infEDist}(p, N)`, hence at least as long as
+$`\gamma`. The length therefore has a local minimum at $`\gamma`, and by
+{name}`TauCeti.Manifold.inner_variationField_curveVelocity_eq_of_isLocalExtr` the boundary terms of
+its first variation agree. The term at $`p` vanishes because $`p` is fixed, and the term at
+$`\gamma a` is the inner product of the two velocities.
 
-In a complete Riemannian manifold, a closed nonempty set `N` has a point nearest to any `p`, by
-properness, and a minimizing geodesic joins them (`exists_isGeodesicCurve_pathELength_eq_infEDist`).
-Hence the distance from `p` to `N` is attained by a geodesic which leaves `N` orthogonally.
+In a complete Riemannian manifold, a closed nonempty set $`N` has a point nearest to any $`p`, by
+properness, and a minimizing geodesic joins them
+({forward (full := TauCeti.Manifold.exists_isGeodesicCurve_pathELength_eq_infEDist)}`exists_isGeodesicCurve_pathELength_eq_infEDist`).
+Hence the distance from $`p` to $`N` is attained by a geodesic which leaves $`N` orthogonally.
 
 ## Main results
 
-In the namespace `TauCeti.Manifold`:
+In the namespace TauCeti.Manifold:
 
-* `inner_curveVelocity_eq_zero_of_pathELength_le_infEDist`: a geodesic on `[a, b]` whose length is
-  at most the distance from `γ b` to `N` is orthogonal at `γ a` to every `C²` curve in `N` through
-  `γ a`.
-* `IsGeodesicCurve.inner_curveVelocity_eq_zero_of_pathELength_le_infEDist`: the same for a
-  geodesic defined for all time.
-* `curveVelocity_mem_orthogonalNormalSpace_of_pathELength_le_infEDist`: the initial velocity of
-  such a geodesic lies in the normal space `TauCeti.orthogonalNormalSpace` at an interior point of
-  any `C²` map whose values near that point lie in `N`.
-* `exists_isGeodesicCurve_pathELength_eq_infEDist`: in a complete Riemannian manifold, the
-  distance from a point to a closed nonempty set is realized by a geodesic segment from a point of
-  the set.
+* {forward (full := TauCeti.Manifold.inner_curveVelocity_eq_zero_of_pathELength_le_infEDist)}`inner_curveVelocity_eq_zero_of_pathELength_le_infEDist`:
+  a geodesic on $`[a, b]` whose length is at most the distance from $`\gamma b` to $`N` is
+  orthogonal at $`\gamma a` to every $`C^2` curve in $`N` through $`\gamma a`.
+* {forward (full := TauCeti.Manifold.IsGeodesicCurve.inner_curveVelocity_eq_zero_of_pathELength_le_infEDist)}`IsGeodesicCurve.inner_curveVelocity_eq_zero_of_pathELength_le_infEDist`:
+  the same for a geodesic defined for all time.
+* {forward (full := TauCeti.Manifold.curveVelocity_mem_orthogonalNormalSpace_of_pathELength_le_infEDist)}`curveVelocity_mem_orthogonalNormalSpace_of_pathELength_le_infEDist`:
+  the initial velocity of such a geodesic lies in the normal space
+  {name}`TauCeti.orthogonalNormalSpace` at an interior point of any $`C^2` map whose values near
+  that point lie in $`N`.
+* {forward (full := TauCeti.Manifold.exists_isGeodesicCurve_pathELength_eq_infEDist)}`exists_isGeodesicCurve_pathELength_eq_infEDist`:
+  in a complete Riemannian manifold, the distance from a point to a closed nonempty set is realized
+  by a geodesic segment from a point of the set.
 
 ## References
 
-* M. P. do Carmo, *Riemannian Geometry*, Birkhäuser, 1992, Ch. 9, §2, Proposition 2.4 and its
+* M. P. do Carmo, _Riemannian Geometry_, Birkhäuser, 1992, Ch. 9, §2, Proposition 2.4 and its
   application to geodesics minimizing the distance to a submanifold.
-* J. M. Lee, *Introduction to Riemannian Manifolds*, GTM 176, 2nd ed., 2018, Ch. 6, the first
+* J. M. Lee, _Introduction to Riemannian Manifolds_, GTM 176, 2nd ed., 2018, Ch. 6, the first
   variation formula and its consequence for curves minimizing the distance to a submanifold.
 -/
 
@@ -80,11 +87,11 @@ variable
 
 open scoped InnerProductSpace
 
-/-- **A shortest geodesic to a set leaves it orthogonally.** Let `γ` be `C²` at every point of
-`[a, b]` (`a < b`) and a geodesic on `(a, b)`, whose length on `[a, b]` is at most the distance
-`infEDist (γ b) N` from its endpoint to a set `N`. Then its initial velocity is orthogonal to the
-velocity at `0` of every curve `σ` which is `C²` at `0`, with `σ 0 = γ a` and `σ s ∈ N` for `s`
-near `0`. -/
+/-- *A shortest geodesic to a set leaves it orthogonally.* Let {lean}`γ` be $`C^2` at every point of
+$`[a, b]` ($`a < b`) and a geodesic on $`(a, b)`, whose length on $`[a, b]` is at most the distance
+{lean}`infEDist (γ b) N` from its endpoint to a set {lean}`N`. Then its initial velocity is
+orthogonal to the velocity at $`0` of every curve {lean}`σ` which is $`C^2` at $`0`, with
+{lean}`σ 0 = γ a` and $`\sigma s \in N` for $`s` near $`0`. -/
 theorem inner_curveVelocity_eq_zero_of_pathELength_le_infEDist (hab : a < b)
     (hγ : ∀ t ∈ Icc a b, ContMDiffAt 𝓘(ℝ, ℝ) I 2 γ t) (hgeo : IsGeodesicCurveOn I γ (Ioo a b))
     (hmin : Manifold.pathELength I γ a b ≤ infEDist (γ b) N)
@@ -130,10 +137,11 @@ theorem inner_curveVelocity_eq_zero_of_pathELength_le_infEDist (hab : a < b)
     variationField_eq_zero (Eventually.of_forall fun s ↦ (hFb s).trans (hFb 0).symm),
     inner_zero_left, variationField_apply, EventuallyEq.curveVelocity_eq hFa] at heq
 
-/-- **A shortest all-time geodesic to a set leaves it orthogonally.** Let `γ` be a geodesic
-defined for all time and `a < b`. If the length of `γ` on `[a, b]` is at most the distance
-`infEDist (γ b) N` from its endpoint to a set `N`, then `γ'(a)` is orthogonal to the velocity at
-`0` of every curve `σ` which is `C²` at `0`, with `σ 0 = γ a` and `σ s ∈ N` for `s` near `0`. -/
+/-- *A shortest all-time geodesic to a set leaves it orthogonally.* Let {lean}`γ` be a geodesic
+defined for all time and $`a < b`. If the length of {lean}`γ` on $`[a, b]` is at most the distance
+{lean}`infEDist (γ b) N` from its endpoint to a set {lean}`N`, then $`\gamma'(a)` is orthogonal to
+the velocity at $`0` of every curve {lean}`σ` which is $`C^2` at $`0`, with {lean}`σ 0 = γ a` and
+$`\sigma s \in N` for $`s` near $`0`. -/
 theorem IsGeodesicCurve.inner_curveVelocity_eq_zero_of_pathELength_le_infEDist
     (hγ : IsGeodesicCurve I γ) (hab : a < b)
     (hmin : Manifold.pathELength I γ a b ≤ infEDist (γ b) N)
@@ -150,12 +158,13 @@ variable {E' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E']
   {H' : Type*} [TopologicalSpace H'] {I' : ModelWithCorners ℝ E' H'}
   {P : Type*} [TopologicalSpace P] [ChartedSpace H' P]
 
-/-- **A shortest geodesic to a submanifold is normal to it.** Let `γ` be `C²` at every point of
-`[a, b]` (`a < b`) and a geodesic on `(a, b)`, whose length on `[a, b]` is at most the distance
-`infEDist (γ b) N` from its endpoint to a set `N`. If `f` is `C²` at an interior point `x` with
-`f x = γ a` and `f y ∈ N` for `y` near `x`, then the initial velocity of `γ` lies in the normal
-space `TauCeti.orthogonalNormalSpace I' I f x`, the orthogonal complement of the range of
-`mfderiv I' I f x`. -/
+/-- *A shortest geodesic to a submanifold is normal to it.* Let {lean}`γ` be $`C^2` at every point
+of $`[a, b]` ($`a < b`) and a geodesic on $`(a, b)`, whose length on $`[a, b]` is at most the
+distance {lean}`infEDist (γ b) N` from its endpoint to a set {lean}`N`. If {lean}`f` is $`C^2` at an
+interior point {lean}`x` with {lean}`f x = γ a` and $`f y \in N` for $`y` near {lean}`x`, then the
+initial velocity of {lean}`γ` lies in the normal space
+{lean}`TauCeti.orthogonalNormalSpace I' I f x`, the orthogonal complement of the range of
+{lean}`mfderiv I' I f x`. -/
 theorem curveVelocity_mem_orthogonalNormalSpace_of_pathELength_le_infEDist (hab : a < b)
     (hγ : ∀ t ∈ Icc a b, ContMDiffAt 𝓘(ℝ, ℝ) I 2 γ t) (hgeo : IsGeodesicCurveOn I γ (Ioo a b))
     (hmin : Manifold.pathELength I γ a b ≤ infEDist (γ b) N) {f : P → M} {x : P}
@@ -190,10 +199,11 @@ variable
   [IsContMDiffRiemannianBundle I ∞ E (fun x : M ↦ TangentSpace I x)] [IsRiemannianManifold I M]
   [CompleteSpace M]
 
-/-- **The distance to a closed set is realized by a geodesic.** In a complete Riemannian manifold,
-for a closed nonempty set `N` and a point `p`, there is a geodesic `γ` defined for all time, with
-`γ 0 ∈ N` and `γ 1 = p`, whose length on `[0, 1]` is the distance from `p` to `N`. By
-`IsGeodesicCurve.inner_curveVelocity_eq_zero_of_pathELength_le_infEDist`, it leaves `N`
+/-- *The distance to a closed set is realized by a geodesic.* In a complete Riemannian manifold, for
+a closed nonempty set {lean}`N` and a point {lean}`p`, there is a geodesic $`\gamma` defined for all
+time, with $`\gamma 0 \in N` and $`\gamma 1 = p`, whose length on $`[0, 1]` is the distance from
+{lean}`p` to {lean}`N`. By
+{name}`IsGeodesicCurve.inner_curveVelocity_eq_zero_of_pathELength_le_infEDist`, it leaves {lean}`N`
 orthogonally. -/
 theorem exists_isGeodesicCurve_pathELength_eq_infEDist {N : Set M} (hN : IsClosed N)
     (hne : N.Nonempty) (p : M) :

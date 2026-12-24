@@ -12,46 +12,52 @@ import TauCeti.Geometry.Manifold.Riemannian.Geodesic.ConstantSpeed
 import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvature.Metric
 import TauCeti.Geometry.Manifold.VectorBundle.Scalar
 import TauCeti.Geometry.Manifold.VectorBundle.SectionAlongMap.Regularity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The index form of the normal part of a field
 
-Along a geodesic `γ`, write `J^⊥ = J - proj_{γ'} J` for the normal part of a field `J` along `γ`,
-its orthogonal projection onto the orthogonal complement of the velocity. Covariant
-differentiation commutes with this projection
-(`TauCeti.Manifold.IsGeodesicCurveOn.alongCurveWithin_sub_starProjection_singleton`), and the
-curvature term `⟪R(J, γ') γ', J⟫` does not see the tangential part of `J`. Hence the index-form
-integrand of `J^⊥` is that of `J` minus `‖proj_{γ'} D_t J‖²`, and more generally for two fields
-`V`, `W` with `C¹` tangent-bundle lifts on `uIcc a b`,
+Along a geodesic $`\gamma`, write $`J^\perp = J - \operatorname{proj}_{\gamma'} J` for the normal
+part of a field $`J` along $`\gamma`, its orthogonal projection onto the orthogonal complement of
+the velocity. Covariant differentiation commutes with this projection
+({name}`TauCeti.Manifold.IsGeodesicCurveOn.alongCurveWithin_sub_starProjection_singleton`), and the
+curvature term $`\langle R(J, \gamma') \gamma', J \rangle` does not see the tangential part of $`J`.
+Hence the index-form integrand of $`J^\perp` is that of $`J` minus
+$`\|\operatorname{proj}_{\gamma'} D_t J\|^2`, and more generally for two fields $`V`, $`W` with
+$`C^1` tangent-bundle lifts on $`\operatorname{uIcc}(a, b)`,
 
-`I(V^⊥, W^⊥) = I(V, W) - ∫_a^b ⟪D_t V, γ'⟫ ⟪D_t W, γ'⟫ / ‖γ'‖² dt`.
+$`I(V^\perp, W^\perp) = I(V, W) - \int_a^b \langle D_t V, \gamma' \rangle \langle D_t W, \gamma' \rangle / \|\gamma'\|^2 \, dt`.
 
-In particular, every differentiable tangential field `V` (`V t ∈ ℝ ∙ γ'(t)`) is `indexForm`-
-orthogonal to every differentiable normal field `W` (`⟪W t, γ'(t)⟫ = 0`).
+In particular, every differentiable tangential field $`V` ($`V t \in \mathbb{R} \cdot \gamma'(t)`)
+is {name}`TauCeti.Manifold.indexForm`- orthogonal to every differentiable normal field $`W`
+($`\langle W(t), \gamma'(t) \rangle = 0`).
 
 ## Main results
 
-* `TauCeti.Manifold.IsGeodesicCurveOn.indexFormIntegrandWithin_sub_starProjection_singleton` and
-  `TauCeti.Manifold.IsGeodesicCurveOn.indexFormIntegrand_sub_starProjection_singleton`: the
-  index-form integrand of the normal part of a field is that of the field minus the squared
+* {forward}`TauCeti.Manifold.IsGeodesicCurveOn.indexFormIntegrandWithin_sub_starProjection_singleton`
+  and {forward}`TauCeti.Manifold.IsGeodesicCurveOn.indexFormIntegrand_sub_starProjection_singleton`:
+  the index-form integrand of the normal part of a field is that of the field minus the squared
   tangential part of its covariant derivative.
-* `TauCeti.Manifold.IsGeodesicCurveOn.indexForm_sub_starProjection_singleton`: integrated bilinear
-  normal-projection formula `I(V^⊥, W^⊥) = I(V, W) - ∫ ⟪D_t V, γ'⟫ ⟪D_t W, γ'⟫ / ‖γ'‖²`.
-* `TauCeti.Manifold.indexForm_sub_starProjection_eq_of_norm_curveVelocity_eq_one`: rewrite
-  `I(V^⊥, W^⊥)` along a unit-speed curve using `V - ⟪V, γ'⟫ γ'`.
-* `TauCeti.Manifold.indexForm_sub_starProjection_congr_of_totalSpaceMk_eq`: normal index forms
-  depend only on the tangent-bundle lifts of the fields on `uIoo a b`.
-* `TauCeti.Manifold.IsGeodesicCurveOn.indexForm_eq_zero_of_mem_span_curveVelocity_of_orthogonal`:
-  any differentiable tangential field along a geodesic is `indexForm`-orthogonal to any
-  differentiable normal field.
-* `TauCeti.Manifold.IsGeodesicCurveOn.indexForm_smul_curveVelocity_eq_zero_of_orthogonal`:
-  corollary for explicit tangential fields `f • γ'`.
+* {forward}`TauCeti.Manifold.IsGeodesicCurveOn.indexForm_sub_starProjection_singleton`: integrated
+  bilinear normal-projection formula
+  $`I(V^\perp, W^\perp) = I(V, W) - \int \langle D_t V, \gamma' \rangle \langle D_t W, \gamma' \rangle / \|\gamma'\|^2`.
+* {forward}`TauCeti.Manifold.indexForm_sub_starProjection_eq_of_norm_curveVelocity_eq_one`: rewrite
+  $`I(V^\perp, W^\perp)` along a unit-speed curve using $`V - \langle V, \gamma' \rangle \gamma'`.
+* {forward}`TauCeti.Manifold.indexForm_sub_starProjection_congr_of_totalSpaceMk_eq`: normal index
+  forms depend only on the tangent-bundle lifts of the fields on $`\operatorname{uIoo}(a, b)`.
+* {forward}`TauCeti.Manifold.IsGeodesicCurveOn.indexForm_eq_zero_of_mem_span_curveVelocity_of_orthogonal`:
+  any differentiable tangential field along a geodesic is
+  {name}`TauCeti.Manifold.indexForm`-orthogonal to any differentiable normal field.
+* {forward}`TauCeti.Manifold.IsGeodesicCurveOn.indexForm_smul_curveVelocity_eq_zero_of_orthogonal`:
+  corollary for explicit tangential fields $`f \cdot \gamma'`.
 
 ## References
 
-* J. M. Lee, *Introduction to Riemannian Manifolds*, 2nd ed., Springer GTM 176 (2018),
+* J. M. Lee, _Introduction to Riemannian Manifolds_, 2nd ed., Springer GTM 176 (2018),
   Chapter 10.
-* M. P. do Carmo, *Riemannian Geometry*, Birkhäuser, 1992, Chapter 10, §2.
+* M. P. do Carmo, _Riemannian Geometry_, Birkhäuser, 1992, Chapter 10, §2.
 -/
 
 public section
@@ -94,11 +100,11 @@ theorem IsGeodesicCurve.contMDiff_sub_starProjection_singleton
   refine (hJ.sub_sectionAlong (hc.smul_totalSpace hvel)).congr fun t ↦ ?_
   simp [Submodule.starProjection_singleton, hγ.norm_curveVelocity_eq t 0, c]
 
-/-- **The index form sees only the normal part, up to its tangential derivative.** Along a
-geodesic on a preconnected parameter set, let `J^⊥ = J - proj_{γ'} J` be the normal part of a
-field `J` whose coordinates are differentiable at `t`. Then the index-form integrand of `J^⊥`
-against itself is that of `J` minus `‖proj_{γ'} D_t J‖²`, computed with derivatives within the
-parameter set. -/
+/-- *The index form sees only the normal part, up to its tangential derivative.* Along a geodesic on
+a preconnected parameter set, let $`J^\perp = J - \operatorname{proj}_{\gamma'} J` be the normal
+part of a field {lean}`J` whose coordinates are differentiable at {lean}`t`. Then the index-form
+integrand of $`J^\perp` against itself is that of {lean}`J` minus
+$`\|\operatorname{proj}_{\gamma'} D_t J\|^2`, computed with derivatives within the parameter set. -/
 theorem IsGeodesicCurveOn.indexFormIntegrandWithin_sub_starProjection_singleton
     (h : IsGeodesicCurveOn I γ s) (hs : IsPreconnected s) (ht : t ∈ s)
     (hJ : DifferentiableWithinAt ℝ (sectionCoord ℝ (F := E) γ J (γ t)) s t) :
@@ -127,10 +133,10 @@ theorem IsGeodesicCurveOn.indexFormIntegrandWithin_sub_starProjection_singleton
   linarith
 
 /-- The unrestricted form of
-`TauCeti.Manifold.IsGeodesicCurveOn.indexFormIntegrandWithin_sub_starProjection_singleton`: along
-a geodesic on a preconnected neighbourhood of `t`, the index-form integrand of the normal part
-`J - proj_{γ'} J` of a field `J` with differentiable coordinates at `t` is that of `J` minus
-`‖proj_{γ'} D_t J‖²`. -/
+{name}`TauCeti.Manifold.IsGeodesicCurveOn.indexFormIntegrandWithin_sub_starProjection_singleton`:
+along a geodesic on a preconnected neighbourhood of {lean}`t`, the index-form integrand of the
+normal part $`J - \operatorname{proj}_{\gamma'} J` of a field {lean}`J` with differentiable
+coordinates at {lean}`t` is that of {lean}`J` minus $`\|\operatorname{proj}_{\gamma'} D_t J\|^2`. -/
 theorem IsGeodesicCurveOn.indexFormIntegrand_sub_starProjection_singleton
     (h : IsGeodesicCurveOn I γ s) (hs : IsPreconnected s) (hst : s ∈ 𝓝 t)
     (hJ : DifferentiableAt ℝ (sectionCoord ℝ (F := E) γ J (γ t)) t) :
@@ -204,12 +210,14 @@ private theorem indexFormIntegrand_sub_starProjection_singleton_bilinear
     Submodule.inner_sub_starProjection_singleton]
   ring
 
-/-- **Normal-projection formula for the index form along a geodesic.** Let `γ` be a geodesic on
-`uIoo a b` and let `V`, `W` have `C¹` tangent-bundle lifts on `uIcc a b`. Then the index form of
-their normal components `V^⊥(t) = V(t) - (ℝ ∙ γ'(t)).starProjection (V(t))` and
-`W^⊥(t) = W(t) - (ℝ ∙ γ'(t)).starProjection (W(t))` satisfies
+/-- *Normal-projection formula for the index form along a geodesic.* Let {lean}`γ` be a geodesic on
+{lean}`uIoo a b` and let {lean}`V`, {lean}`W` have $`C^1` tangent-bundle lifts on {lean}`uIcc a b`.
+Then the index form of their normal components
+$`V^\perp(t) = V(t) - \operatorname{starProjection}_{\mathbb{R} \cdot \gamma'(t)}(V(t))` and
+$`W^\perp(t) = W(t) - \operatorname{starProjection}_{\mathbb{R} \cdot \gamma'(t)}(W(t))` satisfies
 
-`I(V^⊥, W^⊥) = I(V, W) - ∫_a^b ⟪D_t V(t), γ'(t)⟫ * ⟪D_t W(t), γ'(t)⟫ / ‖γ'(t)‖² dt`. -/
+$`I(V^\perp, W^\perp) = I(V, W) - \int_a^b \langle D_t V(t), \gamma'(t) \rangle \cdot \langle D_t W(t), \gamma'(t) \rangle / \|\gamma'(t)\|^2 \, dt`.
+-/
 theorem IsGeodesicCurveOn.indexForm_sub_starProjection_singleton
     {γ : ℝ → M} {V W : ∀ t, TangentSpace I (γ t)} {a b : ℝ}
     (hγ : IsGeodesicCurveOn I γ (uIoo a b))
@@ -269,8 +277,9 @@ theorem IsGeodesicCurveOn.indexForm_sub_starProjection_singleton
   exact indexFormIntegrand_sub_starProjection_singleton_bilinear
     hγ hmemIoo (hdiff V hV) (hdiff W hW)
 
-/-- Along a unit-speed curve on `uIoo a b`, the normal-projection index form `I(V^⊥, W^⊥)` equals
-the index form of `V - ⟪V, γ'⟫ • γ'` and `W - ⟪W, γ'⟫ • γ'`. -/
+/-- Along a unit-speed curve on {lean}`uIoo a b`, the normal-projection index form
+$`I(V^\perp, W^\perp)` equals the index form of $`V - \langle V, \gamma' \rangle \cdot \gamma'` and
+$`W - \langle W, \gamma' \rangle \cdot \gamma'`. -/
 theorem indexForm_sub_starProjection_eq_of_norm_curveVelocity_eq_one
     {a b : ℝ} {γ : ℝ → M} (hspeed : ∀ t ∈ uIoo a b, ‖curveVelocity I γ t‖ = 1)
     (V W : ∀ t, TangentSpace I (γ t)) :
@@ -287,7 +296,7 @@ theorem indexForm_sub_starProjection_eq_of_norm_curveVelocity_eq_one
   exact indexForm_congr (fun _ _ ↦ rfl) (hproj V) (hproj W)
 
 /-- The normal-projection index form depends only on the tangent-bundle lifts of the curves and
-fields on the open parameter interval `uIoo a b`. -/
+fields on the open parameter interval {lean}`uIoo a b`. -/
 theorem indexForm_sub_starProjection_congr_of_totalSpaceMk_eq {γ₁ γ₂ : ℝ → M}
     {V₁ : ∀ t, TangentSpace I (γ₁ t)} {V₂ : ∀ t, TangentSpace I (γ₂ t)}
     {W₁ : ∀ t, TangentSpace I (γ₁ t)} {W₂ : ∀ t, TangentSpace I (γ₂ t)}
@@ -316,10 +325,11 @@ theorem indexForm_sub_starProjection_congr_of_totalSpaceMk_eq {γ₁ γ₂ : ℝ
     (fun t ht ↦ hsub (hV t ht) (hvel t ht))
     (fun t ht ↦ hsub (hW t ht) (hvel t ht))
 
-/-- **Tangential fields are `indexForm`-orthogonal to normal fields along a geodesic.** If `γ` is a
-geodesic on `uIoo a b`, `V` and `W` have differentiable coordinates on `uIoo a b`, `V t ∈ ℝ ∙ γ'(t)`
-for every `t ∈ uIoo a b`, and `W` is orthogonal to `γ'` everywhere on `uIoo a b`, then
-`I(V, W) = 0`. -/
+/-- *Tangential fields are {name}`indexForm`-orthogonal to normal fields along a geodesic.* If
+{lean}`γ` is a geodesic on {lean}`uIoo a b`, {lean}`V` and {lean}`W` have differentiable coordinates
+on {lean}`uIoo a b`, $`V t \in \mathbb{R} \cdot \gamma'(t)` for every
+$`t \in \operatorname{uIoo}(a, b)`, and {lean}`W` is orthogonal to $`\gamma'` everywhere on
+{lean}`uIoo a b`, then $`I(V, W) = 0`. -/
 theorem IsGeodesicCurveOn.indexForm_eq_zero_of_mem_span_curveVelocity_of_orthogonal
     {γ : ℝ → M} {V W : ∀ t, TangentSpace I (γ t)} {a b : ℝ}
     (hγ : IsGeodesicCurveOn I γ (uIoo a b))
@@ -363,9 +373,10 @@ theorem IsGeodesicCurveOn.indexForm_eq_zero_of_mem_span_curveVelocity_of_orthogo
   simp only [hlhs, hDW0, mul_zero, zero_div, sub_zero] at hsplit
   exact hsplit.symm
 
-/-- **Tangential fields `f • γ'` are `indexForm`-orthogonal to normal fields along a geodesic.**
-Corollary of `IsGeodesicCurveOn.indexForm_eq_zero_of_mem_span_curveVelocity_of_orthogonal` for an
-explicit scalar multiple `f • γ'`. -/
+/-- *Tangential fields $`f \cdot \gamma'` are {name}`indexForm`-orthogonal to normal fields along a
+geodesic.* Corollary of
+{name}`IsGeodesicCurveOn.indexForm_eq_zero_of_mem_span_curveVelocity_of_orthogonal` for an explicit
+scalar multiple $`f \cdot \gamma'`. -/
 theorem IsGeodesicCurveOn.indexForm_smul_curveVelocity_eq_zero_of_orthogonal
     {γ : ℝ → M} {f : ℝ → ℝ} {W : ∀ t, TangentSpace I (γ t)} {a b : ℝ}
     (hγ : IsGeodesicCurveOn I γ (uIoo a b))

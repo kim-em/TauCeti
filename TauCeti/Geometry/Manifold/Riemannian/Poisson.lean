@@ -11,50 +11,57 @@ import TauCeti.Geometry.Manifold.Riemannian.Poincare
 import TauCeti.MeasureTheory.Function.L2Space.Pairing
 import TauCeti.MeasureTheory.Integral.Average.InnerProduct
 import TauCeti.MeasureTheory.Integral.ContinuousMap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Poisson equation on a closed Riemannian manifold
 
-Let `M` be a compact connected manifold without boundary, with a continuous Riemannian metric, its
-Riemannian volume `dV` and the Sobolev space `H¹(M)` (`TauCeti.Manifold.SobolevH1`). This file
-inverts the nonnegative Laplacian `Δ⁺ = -div grad` on functions of mean zero, in the weak sense.
+Let $`M` be a compact connected manifold without boundary, with a continuous Riemannian metric, its
+Riemannian volume $`dV` and the Sobolev space $`H^1(M)` ({name}`TauCeti.Manifold.SobolevH1`). This
+file inverts the nonnegative Laplacian $`\Delta^+ = -\operatorname{div} \operatorname{grad}` on
+functions of mean zero, in the weak sense.
 
-The weak form of the Poisson equation `Δ⁺w = f`, for `f ∈ L²(M)`, asks for `w ∈ H¹(M)` with
+The weak form of the Poisson equation $`\Delta^+w = f`, for $`f \in L^2(M)`, asks for
+$`w \in H^1(M)` with
 
-`D(w, v) = ∫ f v dV` for every `v ∈ H¹(M)`,
+$`D(w, v) = \int f v \, dV` for every $`v \in H^1(M)`,
 
-where `D` is the Dirichlet form (`TauCeti.Manifold.SobolevH1.dirichletForm`), the continuous
-extension of `∫ ⟪∇w, ∇v⟫ dV`. Testing against the constant function `1` shows that `∫ f dV = 0` is
-necessary, and the solution can only be unique up to an additive constant, since constants have
-vanishing Dirichlet energy. Conversely, for `∫ f dV = 0` there is exactly one weak solution of
-mean zero (`TauCeti.Manifold.SobolevH1.existsUnique_dirichletForm_eq`).
+where $`D` is the Dirichlet form ({name}`TauCeti.Manifold.SobolevH1.dirichletForm`), the continuous
+extension of $`\int \langle \nabla w, \nabla v \rangle \, dV`. Testing against the constant function
+$`1` shows that $`\int f \, dV = 0` is necessary, and the solution can only be unique up to an
+additive constant, since constants have vanishing Dirichlet energy. Conversely, for
+$`\int f \, dV = 0` there is exactly one weak solution of mean zero
+({forward}`TauCeti.Manifold.SobolevH1.existsUnique_dirichletForm_eq`).
 
-The proof is the Lax–Milgram theorem, applied on all of `H¹(M)` to the form
-`B(w, v) = D(w, v) + (∫ w dV) (∫ v dV)`. Its coercivity is the Poincaré–Wirtinger inequality of
-`TauCeti/Geometry/Manifold/Riemannian/Poincare.lean`, which extends from smooth functions to
-`H¹(M)` by continuity in the form
+The proof is the Lax–Milgram theorem, applied on all of $`H^1(M)` to the form
+$`B(w, v) = D(w, v) + \left(\int w \, dV\right) \left(\int v \, dV\right)`. Its coercivity is the
+Poincaré–Wirtinger inequality of {module}`TauCeti.Geometry.Manifold.Riemannian.Poincare`, which
+extends from smooth functions to $`H^1(M)` by continuity in the form
 
-`‖w‖²_{L²} ≤ C D(w, w) + (∫ w dV)² / Vol(M)`
+$`\|w\|^2_{L^2} \le C D(w, w) + \left(\int w \, dV\right)^2 / \operatorname{Vol}(M)`
 
-(`TauCeti.Manifold.SobolevH1.exists_norm_toLp_sq_le`). For a `C¹` metric, Green's identity turns
-the weak equation against a smooth test function `φ` into the distributional one,
-`∫ w Δ⁺φ dV = ∫ f φ dV` (`TauCeti.Manifold.SobolevH1.exists_integral_mul_neg_laplaceBeltrami_eq`).
+({forward}`TauCeti.Manifold.SobolevH1.exists_norm_toLp_sq_le`). For a $`C^1` metric, Green's
+identity turns the weak equation against a smooth test function $`\varphi` into the distributional
+one, $`\int w \Delta^+\varphi \, dV = \int f \varphi \, dV`
+({forward}`TauCeti.Manifold.SobolevH1.exists_integral_mul_neg_laplaceBeltrami_eq`).
 
 ## Main results
 
-* `TauCeti.Manifold.SobolevH1.exists_norm_toLp_sq_le`: the Poincaré–Wirtinger inequality on
-  `H¹(M)`.
-* `TauCeti.Manifold.SobolevH1.existsUnique_dirichletForm_eq`: existence and uniqueness of the weak
-  solution of mean zero of `Δ⁺w = f` for `∫ f dV = 0`.
-* `TauCeti.Manifold.SobolevH1.exists_forall_dirichletForm_eq_iff`: the weak equation `Δ⁺w = f`
-  is solvable exactly when `∫ f dV = 0`.
-* `TauCeti.Manifold.SobolevH1.exists_integral_mul_neg_laplaceBeltrami_eq`: the distributional
-  form of the solution.
+* {forward}`TauCeti.Manifold.SobolevH1.exists_norm_toLp_sq_le`: the Poincaré–Wirtinger inequality on
+  $`H^1(M)`.
+* {forward}`TauCeti.Manifold.SobolevH1.existsUnique_dirichletForm_eq`: existence and uniqueness of
+  the weak solution of mean zero of $`\Delta^+w = f` for $`\int f \, dV = 0`.
+* {forward}`TauCeti.Manifold.SobolevH1.exists_forall_dirichletForm_eq_iff`: the weak equation
+  $`\Delta^+w = f` is solvable exactly when $`\int f \, dV = 0`.
+* {forward}`TauCeti.Manifold.SobolevH1.exists_integral_mul_neg_laplaceBeltrami_eq`: the
+  distributional form of the solution.
 
 ## References
 
-* T. Aubin, *Some Nonlinear Problems in Riemannian Geometry*, Springer (1998), Theorem 4.7.
-* J. L. Kazdan and F. W. Warner, *Curvature functions for compact 2-manifolds*, Ann. of Math. 99
+* T. Aubin, _Some Nonlinear Problems in Riemannian Geometry_, Springer (1998), Theorem 4.7.
+* J. L. Kazdan and F. W. Warner, _Curvature functions for compact 2-manifolds_, Ann. of Math. 99
   (1974), 14–47, §2.
 -/
 
@@ -73,7 +80,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [MeasurableSpace M] [BorelSpace M] [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
   [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)]
 
-/-- The integral `∫ w dV` of the value of an element of `H¹(M)`, as a continuous linear
+/-- The integral $`\int w \, dV` of the value of an element of $`H^1(M)`, as a continuous linear
 functional. -/
 private def integralCLM : StrongDual ℝ (SobolevH1 I M) :=
   (innerSL ℝ (toLp (ofSmooth (1 : C^∞⟮I, M; ℝ⟯)))).comp toLp
@@ -83,14 +90,15 @@ private theorem integralCLM_apply (w : SobolevH1 I M) :
   rw [integralCLM, ContinuousLinearMap.comp_apply, innerSL_apply_apply, real_inner_comm,
     integral_toLp_eq_inner_toLp_ofSmooth_one]
 
-/-- The value of the constant function `1` has integral `Vol(M)`. -/
+/-- The value of the constant function $`1` has integral $`\operatorname{Vol}(M)`. -/
 private theorem integral_toLp_ofSmooth_one :
     ∫ x, toLp (ofSmooth (1 : C^∞⟮I, M; ℝ⟯)) x ∂riemannianVolume I M =
       (riemannianVolume I M).real univ := by
   rw [integral_congr_ae (toLp_ofSmooth_ae_eq 1)]
   simp
 
-/-- The form `B(w, v) = D(w, v) + (∫ w dV) (∫ v dV)` on `H¹(M)`. -/
+/-- The form $`B(w, v) = D(w, v) + \left(\int w \, dV\right) \left(\int v \, dV\right)` on
+$`H^1(M)`. -/
 private def poissonForm : SobolevH1 I M →L[ℝ] SobolevH1 I M →L[ℝ] ℝ :=
   dirichletForm + (ContinuousLinearMap.mul ℝ ℝ).bilinearComp integralCLM integralCLM
 
@@ -100,9 +108,10 @@ private theorem poissonForm_apply (w v : SobolevH1 I M) :
 
 variable [I.Boundaryless] [PreconnectedSpace M]
 
-/-- **The Poincaré–Wirtinger inequality on `H¹(M)`.** On a closed connected manifold with a
-continuous metric there is a constant `C` such that every `w ∈ H¹(M)` satisfies
-`‖w‖²_{L²} ≤ C D(w, w) + (∫ w dV)² / Vol(M)`, where `D` is the Dirichlet form. -/
+/-- *The Poincaré–Wirtinger inequality on $`H^1(M)`.* On a closed connected manifold with a
+continuous metric there is a constant $`C` such that every $`w \in H^1(M)` satisfies
+$`\|w\|^2_{L^2} \le C D(w, w) + \left(\int w \, dV\right)^2 / \operatorname{Vol}(M)`, where $`D` is
+the Dirichlet form. -/
 theorem exists_norm_toLp_sq_le :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ w : SobolevH1 I M,
       ‖toLp w‖ ^ 2 ≤ C * dirichletForm w w +
@@ -134,8 +143,8 @@ theorem exists_norm_toLp_sq_le :
   rw [hsplit, hmean]
   linarith [hC u hu]
 
-/-- The form `D(w, v) + (∫ w dV) (∫ v dV)` is coercive on `H¹(M)`, by the Poincaré–Wirtinger
-inequality. -/
+/-- The form $`D(w, v) + \left(\int w \, dV\right) \left(\int v \, dV\right)` is coercive on
+$`H^1(M)`, by the Poincaré–Wirtinger inequality. -/
 private theorem isCoercive_poissonForm : IsCoercive (poissonForm (I := I) (M := M)) := by
   obtain ⟨C, hC0, hC⟩ := exists_norm_toLp_sq_le (I := I) (M := M)
   set V := (riemannianVolume I M).real univ
@@ -148,10 +157,10 @@ private theorem isCoercive_poissonForm : IsCoercive (poissonForm (I := I) (M := 
   rw [poissonForm_apply, mul_assoc, ← sq, inv_mul_le_iff₀ (by positivity)]
   nlinarith [sq_nonneg (integralCLM w)]
 
-/-- **The weak Poisson equation on a closed manifold.** On a closed connected manifold with a
-continuous metric, let `f ∈ L²(M)` have integral zero. Then there is exactly one `w ∈ H¹(M)` of
-integral zero solving `Δ⁺w = f` weakly, that is, with `D(w, v) = ∫ f v dV` for every
-`v ∈ H¹(M)`, where `D` is the Dirichlet form. -/
+/-- *The weak Poisson equation on a closed manifold.* On a closed connected manifold with a
+continuous metric, let $`f \in L^2(M)` have integral zero. Then there is exactly one $`w \in H^1(M)`
+of integral zero solving $`\Delta^+w = f` weakly, that is, with $`D(w, v) = \int f v \, dV` for
+every $`v \in H^1(M)`, where $`D` is the Dirichlet form. -/
 theorem existsUnique_dirichletForm_eq (f : Lp ℝ 2 (riemannianVolume I M))
     (hf : ∫ x, f x ∂riemannianVolume I M = 0) :
     ∃! w : SobolevH1 I M, ∫ x, toLp w x ∂riemannianVolume I M = 0 ∧
@@ -181,9 +190,9 @@ theorem existsUnique_dirichletForm_eq (f : Lp ℝ 2 (riemannianVolume I M))
   · rw [← hℓ, ← hw v, poissonForm_apply, hw0, zero_mul, add_zero]
   · rw [poissonForm_apply, integralCLM_apply w', hw'0, zero_mul, add_zero, hw', hℓ]
 
-/-- **Solvability of the weak Poisson equation.** On a closed connected manifold with a
-continuous metric, the equation `Δ⁺w = f` has a weak solution `w ∈ H¹(M)` exactly when
-`∫ f dV = 0`. -/
+/-- *Solvability of the weak Poisson equation.* On a closed connected manifold with a
+continuous metric, the equation $`\Delta^+w = f` has a weak solution $`w \in H^1(M)` exactly when
+$`\int f \, dV = 0`. -/
 theorem exists_forall_dirichletForm_eq_iff (f : Lp ℝ 2 (riemannianVolume I M)) :
     (∃ w : SobolevH1 I M,
         ∀ v, dirichletForm w v = ∫ x, f x * toLp v x ∂riemannianVolume I M) ↔
@@ -198,9 +207,10 @@ theorem exists_forall_dirichletForm_eq_iff (f : Lp ℝ 2 (riemannianVolume I M))
 variable [IsManifold I ∞ M] [T2Space M]
   [IsContMDiffRiemannianBundle I 1 E (fun x : M ↦ TangentSpace I x)]
 
-/-- **The distributional Poisson equation.** On a closed connected manifold with a `C¹` metric,
-let `f ∈ L²(M)` have integral zero. Then there is `w ∈ H¹(M)` of integral zero with
-`∫ w Δ⁺φ dV = ∫ f φ dV` for every smooth function `φ`, where `Δ⁺ = -div grad`. -/
+/-- *The distributional Poisson equation.* On a closed connected manifold with a $`C^1` metric, let
+$`f \in L^2(M)` have integral zero. Then there is $`w \in H^1(M)` of integral zero with
+$`\int w \Delta^+\varphi \, dV = \int f \varphi \, dV` for every smooth function $`\varphi`, where
+$`\Delta^+ = -\operatorname{div} \operatorname{grad}`. -/
 theorem exists_integral_mul_neg_laplaceBeltrami_eq (f : Lp ℝ 2 (riemannianVolume I M))
     (hf : ∫ x, f x ∂riemannianVolume I M = 0) :
     ∃ w : SobolevH1 I M, ∫ x, toLp w x ∂riemannianVolume I M = 0 ∧

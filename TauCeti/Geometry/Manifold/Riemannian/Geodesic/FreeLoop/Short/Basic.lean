@@ -11,18 +11,20 @@ public import TauCeti.Geometry.Manifold.Riemannian.Geodesic.Broken
 public import TauCeti.Topology.Circle.Loop
 public import TauCeti.Topology.MappingSpace.FreeLoop
 
+set_option doc.verso true
+
 /-!
 # Radial contraction of short free loops
 
-A free loop whose image lies in a normal ball centred at its value at `1` can be contracted
-to the constant loop by radial geodesics. The contraction preserves evaluation at `1`, and at
-parameter `s ∈ [0, 1]` it multiplies each point's distance to the centre by `s`.
+A free loop whose image lies in a normal ball centred at its value at $`1` can be contracted
+to the constant loop by radial geodesics. The contraction preserves evaluation at $`1`, and at
+parameter $`s \in [0, 1]` it multiplies each point's distance to the centre by $`s`.
 Consequently the loops in their evaluation balls deform onto the constant loops, relative
 to all constant loops, with no regularity requirement on the loops.
 
 ## References
 
-* J. Morgan and G. Tian, *Ricci Flow and the Poincaré Conjecture*, Lemma 18.27.
+* J. Morgan and G. Tian, _Ricci Flow and the Poincaré Conjecture_, Lemma 18.27.
 * [lean-eval-submissions](https://github.com/frenzymath/lean-eval-submissions)
 * [PoincareConjecture](https://github.com/frenzymath/PoincareConjecture)
 -/
@@ -38,21 +40,22 @@ namespace TauCeti.Manifold
 
 variable {M : Type*} [MetricSpace M]
 
-/-- Free loops whose images lie in the open radius-`r` ball centred at their value at `1`. -/
+/-- Free loops whose images lie in the open radius-{lean}`r` ball centred at their value at $`1`. -/
 def freeLoopsInEvalBall (r : ℝ) : Set C(Circle, M) :=
   {γ | ∀ z, dist (γ 1) (γ z) < r}
 
-/-- Membership means that every point of the loop is within radius `r` of its evaluation. -/
+/-- Membership means that every point of the loop is within radius {lean}`r` of its evaluation. -/
 @[simp] theorem mem_freeLoopsInEvalBall {r : ℝ} {γ : C(Circle, M)} :
     γ ∈ freeLoopsInEvalBall r ↔ ∀ z, dist (γ 1) (γ z) < r :=
   Iff.rfl
 
-/-- A radius-`r` evaluation ball contains the constant loop at its centre when `r > 0`. -/
+/-- A radius-{lean}`r` evaluation ball contains the constant loop at its centre when $`r > 0`. -/
 theorem const_mem_freeLoopsInEvalBall {r : ℝ} (hr : 0 < r) (x : M) :
     ContinuousMap.const Circle x ∈ freeLoopsInEvalBall r :=
   mem_freeLoopsInEvalBall.2 fun _ ↦ by simpa using hr
 
-/-- A loop of length less than `r` lies in the radius-`r` ball at its evaluation point. -/
+/-- A loop of length less than {lean}`r` lies in the radius-{lean}`r` ball at its evaluation point.
+-/
 theorem mem_freeLoopsInEvalBall_of_eVariationOn_lt {r : ℝ} {γ : C(Circle, M)}
     (hlen : eVariationOn (γ ∘ unitToCircle) univ < ENNReal.ofReal r) :
     γ ∈ freeLoopsInEvalBall r := by
@@ -71,7 +74,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [IsRiemannianManifold I M] {r : ℝ}
   (hN : ∀ x : M, IsNormalDomain I M x (ball 0 r))
 
-/-- The loop obtained by moving every point a fraction `s` along its radial geodesic from
+/-- The loop obtained by moving every point a fraction $`s` along its radial geodesic from
 the evaluation point. The construction is continuous in the parameter and the loop. -/
 def radialFreeLoop : C(unitInterval × freeLoopsInEvalBall (M := M) r, C(Circle, M)) :=
   ContinuousMap.curry

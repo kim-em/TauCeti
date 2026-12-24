@@ -10,55 +10,60 @@ public import TauCeti.Geometry.Manifold.MFDeriv.InjectivePoint
 public import TauCeti.Topology.MetricSpace.Antilipschitz.Basic
 import TauCeti.Analysis.Calculus.FDeriv.Antilipschitz
 import TauCeti.Geometry.Manifold.Riemannian.MetricBridge
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Injective points in Riemannian manifolds are quantitatively injective
 
-Let `f : M → N` be a map between Riemannian manifolds, both carrying their Riemannian distances. A
-point `x` is an injective point of `f` (`TauCeti.IsInjectivePoint`) when the manifold derivative of
-`f` at `x` is injective and `x` is the only point with image `f x`. This file shows that, for a
-continuous map differentiable at `x`, from a compact boundaryless source modelled on a
-finite-dimensional space, this qualitative condition is equivalent to the quantitative one
+Let $`f : M \to N` be a map between Riemannian manifolds, both carrying their Riemannian distances.
+A point $`x` is an injective point of $`f` ({name}`TauCeti.IsInjectivePoint`) when the manifold
+derivative of $`f` at $`x` is injective and $`x` is the only point with image $`f(x)`. This file
+shows that, for a continuous map differentiable at $`x`, from a compact boundaryless source modelled
+on a finite-dimensional space, this qualitative condition is equivalent to the quantitative one
 
-`dist x y ≤ K * dist (f x) (f y)` for every `y` in `M`,
+$`\operatorname{dist}(x, y) \le K \cdot \operatorname{dist}(f(x), f(y))` for every $`y` in $`M`,
 
-that is, `f` is antilipschitz from `x` (`TauCeti.AntilipschitzWithFrom`), for some constant `K`.
+that is, $`f` is antilipschitz from $`x` ({name}`TauCeti.AntilipschitzWithFrom`), for some constant
+$`K`.
 
-* **Near `x`.** If the derivative of `f` at `x` is injective, then
-  `dist x y ≤ K * dist (f x) (f y)` for `y` near `x`
-  (`TauCeti.exists_eventually_dist_le_mul_dist_of_injective_mfderiv`). In the extended charts at
-  `x` and `f x` this is the corresponding estimate for the coordinate expression of `f`, whose
-  derivative is the manifold derivative
-  (`HasFDerivWithinAt.exists_eventually_dist_le_mul_dist`), and both charts are bi-Lipschitz at
-  their centres for the Riemannian distances
-  (`TauCeti.Manifold.exists_eventually_dist_extChartAt_le_mul_dist`,
-  `TauCeti.Manifold.exists_eventually_dist_le_mul_dist_extChartAt`). The source may have boundary
-  here. Conversely, on a boundaryless source, such a bound near `x` at a point of
+* *Near $`x`.* If the derivative of $`f` at $`x` is injective, then
+  $`\operatorname{dist}(x, y) \le K \cdot \operatorname{dist}(f(x), f(y))` for $`y` near $`x`
+  ({forward}`TauCeti.exists_eventually_dist_le_mul_dist_of_injective_mfderiv`). In the extended
+  charts at $`x` and $`f(x)` this is the corresponding estimate for the coordinate expression of
+  $`f`, whose derivative is the manifold derivative
+  ({name}`HasFDerivWithinAt.exists_eventually_dist_le_mul_dist`), and both charts are bi-Lipschitz
+  at their centres for the Riemannian distances
+  ({name}`TauCeti.Manifold.exists_eventually_dist_extChartAt_le_mul_dist`,
+  {name}`TauCeti.Manifold.exists_eventually_dist_le_mul_dist_extChartAt`). The source may have
+  boundary here. Conversely, on a boundaryless source, such a bound near $`x` at a point of
   differentiability makes the derivative injective
-  (`MDifferentiableAt.injective_mfderiv_of_eventually_dist_le_mul_dist`), by
-  `HasFDerivAt.antilipschitzWith_of_eventually_dist_le_mul_dist`.
-* **On a compact source.** If moreover `x` is alone in its fibre and `f` is continuous, the bound
-  near `x` extends to all of a compact source
-  (`Continuous.exists_antilipschitzWithFrom_of_eventually`). Hence, for a continuous map
-  differentiable at `x`, `x` is an injective point exactly when `f` is antilipschitz from `x` with
-  some constant (`Continuous.isInjectivePoint_iff_exists_antilipschitzWithFrom`), and a
-  differentiable map is somewhere injective exactly when it is antilipschitz from some point with
-  some constant (`Continuous.isSomewhereInjective_iff_exists_antilipschitzWithFrom`). Away from a
-  closed set `s`, the injective points `x` with `f x ∉ s` are those from which `f` is antilipschitz
-  with some constant `n : ℕ` while `f x` lies at distance at least `1 / n` from `s`
-  (`Continuous.isInjectivePoint_and_notMem_iff_exists_nat_antilipschitzWithFrom_inv_le_infEDist`).
+  ({forward}`MDifferentiableAt.injective_mfderiv_of_eventually_dist_le_mul_dist`), by
+  {name}`HasFDerivAt.antilipschitzWith_of_eventually_dist_le_mul_dist`.
+* *On a compact source.* If moreover $`x` is alone in its fibre and $`f` is continuous, the bound
+  near $`x` extends to all of a compact source
+  ({name}`Continuous.exists_antilipschitzWithFrom_of_eventually`). Hence, for a continuous map
+  differentiable at $`x`, $`x` is an injective point exactly when $`f` is antilipschitz from $`x`
+  with some constant ({forward}`Continuous.isInjectivePoint_iff_exists_antilipschitzWithFrom`), and
+  a differentiable map is somewhere injective exactly when it is antilipschitz from some point with
+  some constant ({forward}`Continuous.isSomewhereInjective_iff_exists_antilipschitzWithFrom`). Away
+  from a closed set $`s`, the injective points $`x` with $`f x \notin s` are those from which $`f`
+  is antilipschitz with some constant $`n : \mathbb{N}` while $`f(x)` lies at distance at least
+  $`1 / n` from $`s`
+  ({forward}`Continuous.isInjectivePoint_and_notMem_iff_exists_nat_antilipschitzWithFrom_inv_le_infEDist`).
 
-For a fixed constant `K` the pairs of a continuous map and a point from which it is antilipschitz
-with constant `K` form a closed set (`TauCeti.isClosed_setOfPred_antilipschitzWithFrom`). In the
-transversality theory of pseudoholomorphic spheres, these sets intersected with a bound `K` on the
-derivatives are the pieces of the exhaustion of the simple curves, the somewhere injective ones.
+For a fixed constant $`K` the pairs of a continuous map and a point from which it is antilipschitz
+with constant $`K` form a closed set ({name}`TauCeti.isClosed_setOfPred_antilipschitzWithFrom`). In
+the transversality theory of pseudoholomorphic spheres, these sets intersected with a bound $`K` on
+the derivatives are the pieces of the exhaustion of the simple curves, the somewhere injective ones.
 The theorems above say that, for continuous differentiable maps from a compact boundaryless
 Riemannian source modelled on a finite-dimensional space, every somewhere injective map satisfies
-the first condition for some `K`, and only those do.
+the first condition for some $`K`, and only those do.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., American
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., American
   Mathematical Society Colloquium Publications 52, 2012, §2.5 (simple curves and injective
   points) and §3.2 (the exhaustion of the simple curves in the proof of transversality).
 -/
@@ -84,10 +89,10 @@ variable {M : Type*} [PseudoMetricSpace M] [ChartedSpace H M] [IsManifold I 1 M]
   [IsContinuousRiemannianBundle E' (fun y : N ↦ TangentSpace J y)]
   {f : M → N} {x : M}
 
-/-- **A lower distance bound near a point with injective derivative.** For a map between Riemannian
-manifolds, the source modelled on a finite-dimensional space, whose manifold derivative at `x` is
-injective, `dist x y ≤ K * dist (f x) (f y)` for every `y` near `x`, for some constant `K`. The
-source may have boundary. -/
+/-- *A lower distance bound near a point with injective derivative.* For a map between Riemannian
+manifolds, the source modelled on a finite-dimensional space, whose manifold derivative at {lean}`x`
+is injective, $`\operatorname{dist}(x, y) \le K \cdot \operatorname{dist}(f(x), f(y))` for every
+$`y` near {lean}`x`, for some constant $`K`. The source may have boundary. -/
 theorem exists_eventually_dist_le_mul_dist_of_injective_mfderiv [FiniteDimensional ℝ E]
     (hinj : Injective (mfderiv I J f x)) :
     ∃ K : ℝ≥0, ∀ᶠ y in 𝓝 x, dist x y ≤ K * dist (f x) (f y) := by
@@ -121,10 +126,10 @@ theorem exists_eventually_dist_le_mul_dist_of_injective_mfderiv [FiniteDimension
     _ ≤ K₀ * (K₁ * (K₂ * dist (f x) (f y))) := by gcongr
     _ = (K₀ * K₁ * K₂ : ℝ≥0) * dist (f x) (f y) := by push_cast; ring
 
-/-- **A lower distance bound near a point makes the derivative injective.** For a map between
-Riemannian manifolds, the source without boundary, differentiable at `x`, if
-`dist x y ≤ K * dist (f x) (f y)` for every `y` near `x`, then the manifold derivative of `f` at `x`
-is injective. -/
+/-- *A lower distance bound near a point makes the derivative injective.* For a map between
+Riemannian manifolds, the source without boundary, differentiable at {lean}`x`, if
+$`\operatorname{dist}(x, y) \le K \cdot \operatorname{dist}(f(x), f(y))` for every $`y` near
+{lean}`x`, then the manifold derivative of {lean}`f` at {lean}`x` is injective. -/
 theorem _root_.MDifferentiableAt.injective_mfderiv_of_eventually_dist_le_mul_dist [I.Boundaryless]
     {K : ℝ≥0} (hf : MDifferentiableAt I J f x) (hK : ∀ᶠ y in 𝓝 x, dist x y ≤ K * dist (f x) (f y)) :
     Injective (mfderiv I J f x) := by
@@ -169,11 +174,12 @@ variable {M : Type*} [MetricSpace M] [CompactSpace M] [ChartedSpace H M] [IsMani
   [IsContinuousRiemannianBundle E' (fun y : N ↦ TangentSpace J y)]
   [FiniteDimensional ℝ E] [I.Boundaryless] {f : M → N}
 
-/-- **Injective points are quantitatively injective.** Let `f : M → N` be a continuous map between
+/-- *Injective points are quantitatively injective.* Let $`f : M \to N` be a continuous map between
 Riemannian manifolds, the source compact, without boundary and modelled on a finite-dimensional
-space, and let `f` be differentiable at `x`. Then `x` is an injective point of `f` if and only if
-`f` is antilipschitz from `x` with some constant `K`: `dist x y ≤ K * dist (f x) (f y)` for every
-`y` in `M`. -/
+space, and let {lean}`f` be differentiable at {lean}`x`. Then {lean}`x` is an injective point of
+{lean}`f` if and only if {lean}`f` is antilipschitz from {lean}`x` with some constant $`K`:
+$`\operatorname{dist}(x, y) \le K \cdot \operatorname{dist}(f(x), f(y))` for every $`y` in
+{lean}`M`. -/
 theorem _root_.Continuous.isInjectivePoint_iff_exists_antilipschitzWithFrom {x : M}
     (hf : Continuous f) (hfx : MDifferentiableAt I J f x) :
     IsInjectivePoint I J f x ↔ ∃ K, AntilipschitzWithFrom K f x := by
@@ -183,7 +189,7 @@ theorem _root_.Continuous.isInjectivePoint_iff_exists_antilipschitzWithFrom {x :
   · exact hfx.injective_mfderiv_of_eventually_dist_le_mul_dist
       (.of_forall (antilipschitzWithFrom_iff_le_mul_dist.1 hK))
 
-/-- **Somewhere injective maps are quantitatively injective somewhere.** A continuous
+/-- *Somewhere injective maps are quantitatively injective somewhere.* A continuous
 differentiable map between Riemannian manifolds, the source compact, without boundary and modelled
 on a finite-dimensional space, is somewhere injective if and only if it is antilipschitz from some
 point with some constant. -/
@@ -193,13 +199,14 @@ theorem _root_.Continuous.isSomewhereInjective_iff_exists_antilipschitzWithFrom
   simp only [isSomewhereInjective_iff, hf.isInjectivePoint_iff_exists_antilipschitzWithFrom (hdf _)]
   exact exists_comm
 
-/-- **Injective points away from a closed set are quantitatively so.** Let `f : M → N` be a
+/-- *Injective points away from a closed set are quantitatively so.* Let $`f : M \to N` be a
 continuous map between Riemannian manifolds, the source compact, without boundary and modelled on a
-finite-dimensional space, let `f` be differentiable at `x`, and let `s` be a closed subset of `N`.
-Then `x` is an injective point of `f` with `f x ∉ s` if and only if, for some natural number `n`,
-`f` is antilipschitz from `x` with constant `n` and `f x` lies at extended distance at least `1 / n`
-from `s`. Both conditions weaken as `n` grows, so they define a countable increasing exhaustion of
-the pairs of a map and an injective point away from `s`. -/
+finite-dimensional space, let {lean}`f` be differentiable at {lean}`x`, and let {lean}`s` be a
+closed subset of {lean}`N`. Then {lean}`x` is an injective point of {lean}`f` with {lean}`f x ∉ s`
+if and only if, for some natural number $`n`, {lean}`f` is antilipschitz from {lean}`x` with
+constant $`n` and {lean}`f x` lies at extended distance at least $`1 / n` from {lean}`s`. Both
+conditions weaken as $`n` grows, so they define a countable increasing exhaustion of the pairs of a
+map and an injective point away from {lean}`s`. -/
 theorem
   _root_.Continuous.isInjectivePoint_and_notMem_iff_exists_nat_antilipschitzWithFrom_inv_le_infEDist
     {x : M} (hf : Continuous f) (hfx : MDifferentiableAt I J f x) {s : Set N} (hs : IsClosed s) :

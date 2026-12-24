@@ -10,21 +10,24 @@ public import TauCeti.Geometry.Manifold.RegularValue.Scalar.Boundary
 public import TauCeti.Geometry.Manifold.Riemannian.Immersion.Normal.Bundle
 public import TauCeti.Geometry.Manifold.Riemannian.RegularDomain.Outward
 
+set_option doc.verso true
+
 /-!
 # Boundary atlas and outward normals of an embedded regular level
 
-Let `a` be a regular value of a `C¹` function `φ` that is `C^m`, with `1 ≤ m`, at every point of
-the level `{φ = a}`. A `C^m` embedding onto that level is a `C^m` diffeomorphism onto the native
-boundary of the regular sublevel `{φ ≤ a}`.
+Let $`a` be a regular value of a $`C^1` function $`\varphi` that is $`C^m`, with $`1 \le m`, at
+every point of the level $`\{\varphi = a\}`. A $`C^m` embedding onto that level is a $`C^m`
+diffeomorphism onto the native boundary of the regular sublevel $`\{\varphi \le a\}`.
 
-If the tangent image of a map at `x` is the kernel of `dφ` at its image point, a unit vector `ν`
-orthogonal to that tangent image satisfies `grad φ = dφ(ν) • ν` there. So for a smooth `φ` and a
-unit vector `ν` orthogonal to an embedded level with `dφ(ν) > 0`, the differential of inclusion
-sends the native outward unit normal of the sublevel `{φ ≤ a}` to `ν`, and that of the superlevel
-`{-φ ≤ -a}` to `-ν`.
+If the tangent image of a map at $`x` is the kernel of $`d\varphi` at its image point, a unit vector
+$`\nu` orthogonal to that tangent image satisfies
+$`\operatorname{grad} \varphi = d\varphi(\nu) \cdot \nu` there. So for a smooth $`\varphi` and a
+unit vector $`\nu` orthogonal to an embedded level with $`d\varphi(\nu) > 0`, the differential of
+inclusion sends the native outward unit normal of the sublevel $`\{\varphi \le a\}` to $`\nu`, and
+that of the superlevel $`\{-\varphi \le -a\}` to $`-\nu`.
 
-The regular sublevel construction uses J. M. Lee, *Introduction to Smooth Manifolds*,
-2nd ed., Proposition 5.47. See also J. M. Lee, *Introduction to Riemannian Manifolds*,
+The regular sublevel construction uses J. M. Lee, _Introduction to Smooth Manifolds_,
+2nd ed., Proposition 5.47. See also J. M. Lee, _Introduction to Riemannian Manifolds_,
 2nd ed., Chapter 2, for the outward unit normal.
 -/
 
@@ -43,9 +46,10 @@ variable {E V H G M N : Type*}
   [TopologicalSpace M] [ChartedSpace H M] [TopologicalSpace N] [ChartedSpace G N]
   [J.Boundaryless]
 
-/-- Let `a` be a regular value of a `C¹` function `φ` that is `C^m`, with `1 ≤ m`, at every point
-of the level `{φ = a}`. If that level is the image of a `C^m` embedding `f`, the regular-sublevel
-boundary atlas makes `f` a `C^m` diffeomorphism onto the boundary of `{φ ≤ a}`. -/
+/-- Let {lean}`a` be a regular value of a $`C^1` function {lean}`φ` that is $`C^m`, with $`1 \le m`,
+at every point of the level $`\{\varphi = a\}`. If that level is the image of a $`C^m` embedding
+{lean}`f`, the regular-sublevel boundary atlas makes {lean}`f` a $`C^m` diffeomorphism onto the
+boundary of $`\{\varphi \le a\}`. -/
 theorem SmoothEmbedding.exists_diffeomorph_scalarRegularSublevelBoundary {m : ℕ∞ω}
     [IsManifold J m N] (f : SmoothEmbedding I J m M N) (hm : 1 ≤ m) {φ : N → ℝ} {a : ℝ}
     (hφ : ContMDiff J 𝓘(ℝ, ℝ) 1 φ) (hφm : ∀ y, φ y = a → ContMDiffAt J 𝓘(ℝ, ℝ) m φ y)
@@ -67,9 +71,9 @@ theorem SmoothEmbedding.exists_diffeomorph_scalarRegularSublevelBoundary {m : �
 variable [RiemannianBundle (fun y : N ↦ TangentSpace J y)]
 
 omit [J.Boundaryless] in
-/-- If the tangent image of a map `f` at `x` is the kernel of the differential of `φ` at `f x`, then
-for a unit vector `ν` at `f x` orthogonal to that tangent image, the gradient of `φ` at `f x` is
-`dφ(ν) • ν`. -/
+/-- If the tangent image of a map {lean}`f` at {lean}`x` is the kernel of the differential of
+{lean}`φ` at {lean}`f x`, then for a unit vector {lean}`ν` at {lean}`f x` orthogonal to that tangent
+image, the gradient of {lean}`φ` at {lean}`f x` is $`d\varphi(\nu) \cdot \nu`. -/
 theorem mgradient_eq_mvfderiv_smul_of_range_mfderiv_eq_ker [IsManifold J 1 N] {f : M → N}
     {φ : N → ℝ} {x : M} (hker : (mfderiv I J f x).range = (mfderiv J 𝓘(ℝ, ℝ) φ (f x)).ker)
     {ν : TangentSpace J (f x)} (hν : ‖ν‖ = 1) (horth : ν ∈ orthogonalNormalSpace I J f x) :
@@ -93,10 +97,11 @@ theorem mgradient_eq_mvfderiv_smul_of_range_mfderiv_eq_ker [IsManifold J 1 N] {f
 
 variable [IsManifold J ∞ N] [IsContMDiffRiemannianBundle J ∞ V (fun y : N ↦ TangentSpace J y)]
 
-/-- Let `a` be a regular value of a smooth `φ`, whose level `{φ = a}` is the image of a `C¹`
-embedding `f`. Let `ν` be a unit vector at `f x` orthogonal to the image of the differential of `f`
-with `dφ(ν) > 0`. At the boundary point of the sublevel `{φ ≤ a}` over `f x`, the differential of
-the inclusion sends the native outward unit normal for the pullback metric to `ν`. -/
+/-- Let {lean}`a` be a regular value of a smooth {lean}`φ`, whose level $`\{\varphi = a\}` is the
+image of a $`C^1` embedding {lean}`f`. Let {lean}`ν` be a unit vector at {lean}`f x` orthogonal to
+the image of the differential of {lean}`f` with $`d\varphi(\nu) > 0`. At the boundary point of the
+sublevel $`\{\varphi \le a\}` over {lean}`f x`, the differential of the inclusion sends the native
+outward unit normal for the pullback metric to {lean}`ν`. -/
 theorem SmoothEmbedding.mfderiv_subtypeVal_outwardUnitNormal_scalarRegularSublevel_eq
     (f : SmoothEmbedding I J 1 M N) {φ : N → ℝ} {a : ℝ} (hφ : ContMDiff J 𝓘(ℝ, ℝ) ∞ φ)
     (hreg : IsRegularValue J 𝓘(ℝ, ℝ) φ a) (hlevel : {y | φ y = a} = range f)
@@ -122,11 +127,12 @@ theorem SmoothEmbedding.mfderiv_subtypeVal_outwardUnitNormal_scalarRegularSublev
     mgradient_eq_mvfderiv_smul_of_range_mfderiv_eq_ker hker hν horth,
     NormedSpace.normalize_smul_of_pos hderiv, NormedSpace.normalize_eq_self_of_norm_eq_one hν]
 
-/-- Let `a` be a regular value of a smooth `φ`, whose level `{φ = a}` is the image of a `C¹`
-embedding `f`. Let `ν` be a unit vector at `f x` orthogonal to the image of the differential of `f`
-with `dφ(ν) > 0`, for the original `φ`. Present the superlevel `{φ ≥ a}` as the sublevel
-`{-φ ≤ -a}`. At its boundary point over `f x`, the differential of the inclusion sends the native
-outward unit normal for the pullback metric to `-ν`. -/
+/-- Let {lean}`a` be a regular value of a smooth {lean}`φ`, whose level $`\{\varphi = a\}` is the
+image of a $`C^1` embedding {lean}`f`. Let {lean}`ν` be a unit vector at {lean}`f x` orthogonal to
+the image of the differential of {lean}`f` with $`d\varphi(\nu) > 0`, for the original {lean}`φ`.
+Present the superlevel $`\{\varphi \ge a\}` as the sublevel $`\{-\varphi \le -a\}`. At its boundary
+point over {lean}`f x`, the differential of the inclusion sends the native outward unit normal for
+the pullback metric to $`-\nu`. -/
 theorem SmoothEmbedding.mfderiv_subtypeVal_outwardUnitNormal_scalarRegularSuperlevel_eq
     (f : SmoothEmbedding I J 1 M N) {φ : N → ℝ} {a : ℝ} (hφ : ContMDiff J 𝓘(ℝ, ℝ) ∞ φ)
     (hreg : IsRegularValue J 𝓘(ℝ, ℝ) φ a) (hlevel : {y | φ y = a} = range f)

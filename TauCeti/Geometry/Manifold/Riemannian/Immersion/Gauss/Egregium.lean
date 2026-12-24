@@ -8,41 +8,47 @@ module
 public import TauCeti.Analysis.InnerProductSpace.Symmetric.TwoDimensional
 public import TauCeti.Geometry.Manifold.Riemannian.Immersion.Gauss.Manifold
 public import TauCeti.Geometry.Manifold.Riemannian.Immersion.MeanCurvature
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Theorema Egregium for hypersurfaces
 
-Let `f : M → N` be a map of Riemannian manifolds which is `C³` and preserves inner products on
-an open set `U ∋ x`, with second fundamental form `B` at `x`
-(`TauCeti.immersionSecondFundamentalFormAt`), for the Levi-Civita connections of `M` and `N`.
-Suppose that `f` has codimension one at `x`: the normal space `(range df_x)^⊥` is a line, spanned by
-a unit vector `ν`. Then `B` is scalar, `B(u, w) = ⟪S_ν u, w⟫ ν`, where `S_ν` is the shape operator
-of `f` at `x` in the direction `ν` (`TauCeti.immersionShapeOperatorAt`,
-`TauCeti.immersionSecondFundamentalFormAt_eq_inner_smul`). Substituting this in the
-sectional contraction of the Gauss equation
-(`TauCeti.sectionalCurvature_eq_sectionalCurvature_add`) gives, for every hypersurface,
+Let $`f : M \to N` be a map of Riemannian manifolds which is $`C^3` and preserves inner products on
+an open set $`U \ni x`, with second fundamental form $`B` at $`x`
+({name}`TauCeti.immersionSecondFundamentalFormAt`), for the Levi-Civita connections of $`M` and
+$`N`. Suppose that $`f` has codimension one at $`x`: the normal space
+$`(\operatorname{range} df_x)^{\perp}` is a line, spanned by a unit vector $`\nu`. Then $`B` is
+scalar, $`B(u, w) = \langle S_{\nu} u, w \rangle \nu`, where $`S_{\nu}` is the shape operator of
+$`f` at $`x` in the direction $`\nu` ({name}`TauCeti.immersionShapeOperatorAt`,
+{name}`TauCeti.immersionSecondFundamentalFormAt_eq_inner_smul`). Substituting this in the sectional
+contraction of the Gauss equation ({name}`TauCeti.sectionalCurvature_eq_sectionalCurvature_add`)
+gives, for every hypersurface,
 
-`sec^M(u, v) = sec^N(df u, df v) + (⟪S_ν u, u⟫ ⟪S_ν v, v⟫ - ⟪S_ν u, v⟫²) / det Gram(u, v)`
+$`\operatorname{sec}^M(u, v) = \operatorname{sec}^N(df(u), df(v)) + (\langle S_{\nu} u, u \rangle \langle S_{\nu} v, v \rangle - \langle S_{\nu} u, v \rangle^2) / \det \operatorname{Gram}(u, v)`
 
-(`TauCeti.sectionalCurvature_eq_sectionalCurvature_add_shapeOperator`). For a surface, `dim M = 2`,
-the numerator is `det S_ν · det Gram(u, v)` for every pair `u, v`
-(`LinearMap.IsSymmetric.inner_mul_inner_sub_inner_sq_eq_det_mul_det_gram`), so the Gauss curvature
-of `M` at `x` is the sectional curvature of `N` on the tangent plane plus `det S_ν`
-(`TauCeti.sectionalCurvature_eq_sectionalCurvature_add_det`): **Theorema Egregium**. In a flat
-ambient space the Gauss curvature is `det S_ν`, the product of the two principal curvatures, which
-is a priori extrinsic but is determined by the metric of `M`. Reversing `ν` negates `S_ν` and
-leaves `det S_ν` unchanged in even dimension (`TauCeti.det_immersionShapeOperatorAt_neg`), so the
-statement does not depend on the choice of unit normal.
+({forward}`TauCeti.sectionalCurvature_eq_sectionalCurvature_add_shapeOperator`). For a surface,
+$`\dim M = 2`, the numerator is $`\det S_{\nu} \cdot \det \operatorname{Gram}(u, v)` for every pair
+$`u, v` ({name}`LinearMap.IsSymmetric.inner_mul_inner_sub_inner_sq_eq_det_mul_det_gram`), so the
+Gauss curvature of $`M` at $`x` is the sectional curvature of $`N` on the tangent plane plus
+$`\det S_{\nu}` ({forward}`TauCeti.sectionalCurvature_eq_sectionalCurvature_add_det`): *Theorema
+Egregium*. In a flat ambient space the Gauss curvature is $`\det S_{\nu}`, the product of the two
+principal curvatures, which is a priori extrinsic but is determined by the metric of $`M`. Reversing
+$`\nu` negates $`S_{\nu}` and leaves $`\det S_{\nu}` unchanged in even dimension
+({name}`TauCeti.det_immersionShapeOperatorAt_neg`), so the statement does not depend on the choice
+of unit normal.
 
 ## Main results
 
-* `TauCeti.sectionalCurvature_eq_sectionalCurvature_add_shapeOperator`: the sectional curvatures
-  of a hypersurface through its shape operator.
-* `TauCeti.sectionalCurvature_eq_sectionalCurvature_add_det`: Theorema Egregium for surfaces.
+* {forward}`TauCeti.sectionalCurvature_eq_sectionalCurvature_add_shapeOperator`: the sectional
+  curvatures of a hypersurface through its shape operator.
+* {forward}`TauCeti.sectionalCurvature_eq_sectionalCurvature_add_det`: Theorema Egregium for
+  surfaces.
 
 ## References
 
-* J. M. Lee, *Introduction to Riemannian Manifolds*, 2nd ed., Springer GTM 176 (2018),
+* J. M. Lee, _Introduction to Riemannian Manifolds_, 2nd ed., Springer GTM 176 (2018),
   Chapter 8 (the Gauss equation for hypersurfaces and the Theorema Egregium), the convention
   reference of the RiemannianGeometry roadmap.
 -/
@@ -72,11 +78,14 @@ variable
   {cov : CovariantDerivative J F (fun y : N ↦ TangentSpace J y)}
   [CovariantDerivative.ContMDiffCovariantDerivative cov ∞] {f : M → N} {U : Set M} {x : M}
 
-/-- **The Gauss equation for hypersurfaces.** Let `f : M → N` be a map which is `C³` and whose
-differential preserves inner products on an open set `U ∋ x`, `∇^M` the Levi-Civita connection of
-`M` and `∇^N` a smooth metric-compatible torsion-free connection on `N`. If the normal space of `f`
-at `x` is a line spanned by the unit vector `ν`, then the sectional curvature of `M` on `u, v` is
-that of `N` on `df u, df v` plus `(⟪S_ν u, u⟫ ⟪S_ν v, v⟫ - ⟪S_ν u, v⟫²) / det Gram(u, v)`. -/
+/-- *The Gauss equation for hypersurfaces.* Let $`f : M \to N` be a map which is $`C^3` and whose
+differential preserves inner products on an open set $`U \ni x`, $`\nabla^M` the Levi-Civita
+connection of {lean}`M` and $`\nabla^N` a smooth metric-compatible torsion-free connection on
+{lean}`N`. If the normal space of {lean}`f` at {lean}`x` is a line spanned by the unit vector
+{lean}`ν`, then the sectional curvature of {lean}`M` on $`u, v` is that of {lean}`N` on
+$`\operatorname{df}(u), \operatorname{df}(v)` plus
+$`(\langle S_{\nu} u, u \rangle \langle S_{\nu} v, v \rangle - \langle S_{\nu} u, v \rangle^2) / \det \operatorname{Gram}(u, v)`.
+-/
 theorem sectionalCurvature_eq_sectionalCurvature_add_shapeOperator
     [IsContMDiffRiemannianBundle I 2 E (fun x : M ↦ TangentSpace I x)]
     [IsContMDiffRiemannianBundle J 2 F (fun y : N ↦ TangentSpace J y)]
@@ -99,12 +108,14 @@ theorem sectionalCurvature_eq_sectionalCurvature_add_shapeOperator
     Real.norm_eq_abs, mul_pow, sq_abs]
   ring
 
-/-- **Theorema Egregium.** Let `f : M → N` be a map from a surface, `dim M = 2`, which is `C³` and
-whose differential preserves inner products on an open set `U ∋ x`, `∇^M` the Levi-Civita
-connection of `M` and `∇^N` a smooth metric-compatible torsion-free connection on `N`. If the normal
-space of `f` at `x` is a line spanned by the unit vector `ν`, then for linearly independent
-`u, v` the sectional (Gauss) curvature of `M` at `x` is the sectional curvature of `N` on
-`df u, df v` plus the determinant of the shape operator `S_ν`. -/
+/-- *Theorema Egregium.* Let $`f : M \to N` be a map from a surface, $`\dim M = 2`, which is $`C^3`
+and whose differential preserves inner products on an open set $`U \ni x`, $`\nabla^M` the
+Levi-Civita connection of {lean}`M` and $`\nabla^N` a smooth metric-compatible torsion-free
+connection on {lean}`N`. If the normal space of {lean}`f` at {lean}`x` is a line spanned by the unit
+vector {lean}`ν`, then for linearly independent $`u, v` the sectional (Gauss) curvature of {lean}`M`
+at {lean}`x` is the sectional curvature of {lean}`N` on
+$`\operatorname{df}(u), \operatorname{df}(v)` plus the determinant of the shape operator $`S_{\nu}`.
+-/
 theorem sectionalCurvature_eq_sectionalCurvature_add_det
     [IsContMDiffRiemannianBundle I 2 E (fun x : M ↦ TangentSpace I x)]
     [IsContMDiffRiemannianBundle J 2 F (fun y : N ↦ TangentSpace J y)]

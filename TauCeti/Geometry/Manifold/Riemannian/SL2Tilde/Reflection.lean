@@ -10,15 +10,19 @@ public import TauCeti.Geometry.Manifold.Riemannian.SL2Tilde.Basic
 -- The model is a type synonym with the charts of its coordinate space. Access that
 -- identification when proving smoothness and computing the differential of a linear map.
 import all TauCeti.Geometry.Manifold.Riemannian.SL2Tilde.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Lifted reflection of the hyperbolic plane on `SL₂ℝ~`
+# Lifted reflection of the hyperbolic plane on $`\widetilde{\mathrm{SL}_2\mathbb{R}}`
 
-The hyperbolic reflection `x + i eʸ ↦ -x + i eʸ` lifts to the Riemannian isometry
-`(x, y, z) ↦ (-x, y, -z)` of the unwound unit tangent bundle. Reversing the fibre coordinate
-as well as the horizontal coordinate negates the connection form `dz + e⁻ʸ dx`, and hence
-preserves its square in the Sasaki metric. Reflection fixes the origin, has order two,
-and conjugates `translate a s c` to `translate (-a) s (-c)`.
+The hyperbolic reflection $`x + i e^y \mapsto -x + i e^y` lifts to the Riemannian isometry
+$`(x, y, z) \mapsto (-x, y, -z)` of the unwound unit tangent bundle. Reversing the fibre coordinate
+as well as the horizontal coordinate negates the connection form $`dz + e^{-y} dx`, and hence
+preserves its square in the Sasaki metric. Reflection fixes the origin, has order two, and
+conjugates {forward_lean (ns := TauCeti.SL2Tilde)}`translate a s c` to
+{forward_lean (ns := TauCeti.SL2Tilde)}`translate (-a) s (-c)`.
 
 This provides the reflection generator alongside the existing orientation-preserving
 affine lifts. It is needed to include base-orientation-reversing isometries when describing
@@ -26,11 +30,11 @@ the full isometry group; no exhaustion of that group is asserted here.
 
 ## References
 
-* P. Scott, *The geometries of 3-manifolds*, Bull. London Math. Soc. 15 (1983),
+* P. Scott, _The geometries of 3-manifolds_, Bull. London Math. Soc. 15 (1983),
   401–487, Section 4 (the geometry of the universal cover of the unit tangent bundle).
 * The construction follows the linear isometries in
-  `TauCeti.Geometry.Manifold.Riemannian.Sol.Isotropy` and the coordinate differential
-  calculation for `SL2Tilde.translate`.
+  {module -checked}`TauCeti.Geometry.Manifold.Riemannian.Sol.Isotropy` and the coordinate
+  differential calculation for {name (full := TauCeti.SL2Tilde.translate)}`SL2Tilde.translate`.
 -/
 
 public section
@@ -87,7 +91,7 @@ private theorem inner_mfderiv_reflectionFun (p : SL2Tilde)
   ring
 
 /-- The lifted hyperbolic reflection, reversing both the horizontal and fibre coordinates
-of `SL₂ℝ~`, as an isometry of its Sasaki metric. -/
+of $`\widetilde{\mathrm{SL}_2\mathbb{R}}`, as an isometry of its Sasaki metric. -/
 def reflection : Isom 𝓘(ℝ, ℝ × ℝ × ℝ) SL2Tilde where
   toFun := reflectionFun
   invFun := reflectionFun

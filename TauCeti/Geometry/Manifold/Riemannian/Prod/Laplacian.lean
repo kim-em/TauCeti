@@ -8,55 +8,61 @@ module
 public import TauCeti.Geometry.Manifold.Riemannian.Laplacian
 public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.LeviCivita.Prod
 import TauCeti.Geometry.Manifold.ContMDiff.Defs
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Laplace–Beltrami operator of a product metric
 
-Give `M × N` the product of Riemannian metrics on `M` and `N`. For a function `u` on `M × N`
-which is `C²` at `p = (x, y)`, this file shows that its Hessian, on tangent vectors of one
-factor, is the Hessian of the corresponding slice of `u`:
+Give $`M \times N` the product of Riemannian metrics on $`M` and $`N`. For a function $`u` on
+$`M \times N` which is $`C^2` at $`p = (x, y)`, this file shows that its Hessian, on tangent vectors
+of one factor, is the Hessian of the corresponding slice of $`u`:
 
-`Hess u ((v, 0), (w, 0)) = Hess (u(·, y)) (v, w)`,
+$`\operatorname{Hess} u((v, 0), (w, 0)) = \operatorname{Hess}(u(\cdot, y))(v, w)`,
 
-`Hess u ((0, v), (0, w)) = Hess (u(x, ·)) (v, w)`,
+$`\operatorname{Hess} u((0, v), (0, w)) = \operatorname{Hess}(u(x, \cdot))(v, w)`,
 
-and that the Laplace–Beltrami operator `Δ = div ∘ grad` of the product splits as the sum of the
-Laplacians of the two slices:
+and that the Laplace–Beltrami operator $`\Delta = \operatorname{div} \circ \operatorname{grad}` of
+the product splits as the sum of the Laplacians of the two slices:
 
-`Δ u (x, y) = Δ (u(·, y)) x + Δ (u(x, ·)) y`.
+$`\Delta u (x, y) = \Delta (u(\cdot, y)) x + \Delta (u(x, \cdot)) y`.
 
-So `Δ_{M × N} = Δ_M ⊗ 1 + 1 ⊗ Δ_N`, with no condition on the factors beyond the regularity of
-their metrics. In particular a product of functions `f(x) g(y)` has Laplacian
-`(Δ f) g + f (Δ g)`, and a product of eigenfunctions is an eigenfunction whose eigenvalue is the
-sum of the two eigenvalues: on a flat torus `S¹ × S¹`, `cos(kx) cos(ly)` satisfies
-`Δ u = -(k² + l²) u`. That such products exhaust the spectrum of a closed product is a
-completeness statement about eigenbases, which is not proved here. Since the rough Laplacian
-of the flat connection on the trivial line bundle is `-Δ`
-(`CovariantDerivative.roughLaplacian_trivial`), the splitting is also the identity
-`∇*∇_{M × N} = ∇*∇_M ⊗ 1 + 1 ⊗ ∇*∇_N` for trivial line bundles.
+So $`\Delta_{M \times N} = \Delta_M \otimes 1 + 1 \otimes \Delta_N`, with no condition on the
+factors beyond the regularity of their metrics. In particular a product of functions $`f(x) g(y)`
+has Laplacian $`(\Delta f) g + f (\Delta g)`, and a product of eigenfunctions is an eigenfunction
+whose eigenvalue is the sum of the two eigenvalues: on a flat torus $`S^1 \times S^1`,
+$`\cos(kx) \cos(ly)` satisfies $`\Delta u = -(k^2 + l^2) u`. That such products exhaust the spectrum
+of a closed product is a completeness statement about eigenbases, which is not proved here. Since
+the rough Laplacian of the flat connection on the trivial line bundle is $`-\Delta`
+({name (scope := "TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.RoughLaplacian")}`TauCeti.CovariantDerivative.roughLaplacian_trivial`),
+the splitting is also the identity
+$`\nabla^*\nabla_{M \times N} = \nabla^*\nabla_M \otimes 1 + 1 \otimes \nabla^*\nabla_N` for trivial
+line bundles.
 
 The Hessian is computed on product vector fields: the Levi-Civita connection of the product
-metric differentiates a field `(Y, 0)` along `(X, 0)` as the Levi-Civita connection of `M`
-(`TauCeti.Manifold.leviCivitaConnection_prodVectorField`), and the derivative of a function on
-`M × N` along a vector `(v, 0)` is the derivative of its slice
-(`MDifferentiableAt.mvfderiv_prod_eq_apply_of_snd_eq_zero`). The Laplacian is the trace of the
+metric differentiates a field $`(Y, 0)` along $`(X, 0)` as the Levi-Civita connection of $`M`
+({name}`TauCeti.Manifold.leviCivitaConnection_prodVectorField`), and the derivative of a function on
+$`M \times N` along a vector $`(v, 0)` is the derivative of its slice
+({name}`MDifferentiableAt.mvfderiv_prod_eq_apply_of_snd_eq_zero`). The Laplacian is the trace of the
 Hessian in the orthonormal basis of the product tangent space obtained from orthonormal bases of
 the factors.
 
 ## Main results
 
-* `TauCeti.Manifold.hessian_prod_mk_zero`, `TauCeti.Manifold.hessian_prod_zero_mk`: the Hessian of
-  a function on a product, on vectors tangent to one factor.
-* `TauCeti.Manifold.laplaceBeltrami_prod`: the Laplacian of a product metric is the sum of the
-  Laplacians of the slices.
-* `TauCeti.Manifold.laplaceBeltrami_prod_mul`: the Laplacian of `f(x) g(y)` is
-  `(Δ f)(x) g(y) + f(x) (Δ g)(y)`.
-* `TauCeti.Manifold.laplaceBeltrami_prod_mul_of_eq_neg_mul`: a product of eigenfunctions with
-  eigenvalues `λ` and `μ` is an eigenfunction with eigenvalue `λ + μ`.
+* {forward}`TauCeti.Manifold.hessian_prod_mk_zero`,
+  {forward}`TauCeti.Manifold.hessian_prod_zero_mk`: the Hessian of a function on a product, on
+  vectors tangent to one factor.
+* {forward}`TauCeti.Manifold.laplaceBeltrami_prod`: the Laplacian of a product metric is the sum of
+  the Laplacians of the slices.
+* {forward}`TauCeti.Manifold.laplaceBeltrami_prod_mul`: the Laplacian of $`f(x) g(y)` is
+  $`(\Delta f)(x) g(y) + f(x) (\Delta g)(y)`.
+* {forward}`TauCeti.Manifold.laplaceBeltrami_prod_mul_of_eq_neg_mul`: a product of eigenfunctions
+  with eigenvalues $`\lambda` and $`\mu` is an eigenfunction with eigenvalue $`\lambda + \mu`.
 
 ## References
 
-* J. M. Lee, *Introduction to Riemannian Manifolds*, 2nd ed., Springer GTM 176 (2018), Chapter 2
+* J. M. Lee, _Introduction to Riemannian Manifolds_, 2nd ed., Springer GTM 176 (2018), Chapter 2
   (the divergence and the Laplacian), Chapter 4 (the covariant Hessian, Example 4.22) and
   Chapter 5 (the Levi-Civita connection).
 -/
@@ -85,8 +91,9 @@ variable
   [FiniteDimensional ℝ F] [IsManifold J 2 N] [RiemannianBundle (fun y : N ↦ TangentSpace J y)]
   [IsContMDiffRiemannianBundle J 1 F (fun y : N ↦ TangentSpace J y)]
 
-/-- **The Hessian of a function on a product, on vectors tangent to the first factor**, is the
-Hessian of its slice through `p`: `Hess u ((v, 0), (w, 0)) = Hess (u(·, p.2)) (v, w)`. -/
+/-- *The Hessian of a function on a product, on vectors tangent to the first factor*, is the Hessian
+of its slice through {lean}`p`:
+$`\operatorname{Hess} u((v, 0), (w, 0)) = \operatorname{Hess}(u(\cdot, p_2))(v, w)`. -/
 theorem hessian_prod_mk_zero (hu : ContMDiffAt (I.prod J) 𝓘(ℝ) 2 u p)
     (v w : TangentSpace I p.1) :
     hessian (I.prod J) u p ((v, 0) : TangentSpace I p.1 × TangentSpace J p.2)
@@ -130,8 +137,9 @@ theorem hessian_prod_mk_zero (hu : ContMDiffAt (I.prod J) 𝓘(ℝ) 2 u p)
     -- The second factor contributes `∇_0 0 = 0`.
     rw [show Z p.2 = 0 from rfl, map_zero, map_zero, add_zero]
 
-/-- **The Hessian of a function on a product, on vectors tangent to the second factor**, is the
-Hessian of its slice through `p`: `Hess u ((0, v), (0, w)) = Hess (u(p.1, ·)) (v, w)`. -/
+/-- *The Hessian of a function on a product, on vectors tangent to the second factor*, is the
+Hessian of its slice through {lean}`p`:
+$`\operatorname{Hess} u((0, v), (0, w)) = \operatorname{Hess}(u(p_1, \cdot))(v, w)`. -/
 theorem hessian_prod_zero_mk (hu : ContMDiffAt (I.prod J) 𝓘(ℝ) 2 u p)
     (v w : TangentSpace J p.2) :
     hessian (I.prod J) u p ((0, v) : TangentSpace I p.1 × TangentSpace J p.2)
@@ -175,8 +183,8 @@ theorem hessian_prod_zero_mk (hu : ContMDiffAt (I.prod J) 𝓘(ℝ) 2 u p)
     -- The first factor contributes `∇_0 0 = 0`.
     rw [show Z p.1 = 0 from rfl, map_zero, map_zero, zero_add]
 
-/-- **The Laplace–Beltrami operator of a product metric** is the sum of the Laplacians of the two
-slices through the point: `Δ u (x, y) = Δ (u(·, y)) x + Δ (u(x, ·)) y`. -/
+/-- *The Laplace–Beltrami operator of a product metric* is the sum of the Laplacians of the two
+slices through the point: $`\Delta u (x, y) = \Delta (u(\cdot, y)) x + \Delta (u(x, \cdot)) y`. -/
 theorem laplaceBeltrami_prod (hu : ContMDiffAt (I.prod J) 𝓘(ℝ) 2 u p) :
     laplaceBeltrami (I.prod J) u p =
       laplaceBeltrami I (fun x ↦ u (x, p.2)) p.1 + laplaceBeltrami J (fun y ↦ u (p.1, y)) p.2 := by
@@ -193,8 +201,8 @@ theorem laplaceBeltrami_prod (hu : ContMDiffAt (I.prod J) 𝓘(ℝ) 2 u p) :
     LinearMap.inl_apply, LinearMap.inr_apply, tangentSpaceProdEquiv_symm_apply,
     hessian_prod_mk_zero hu, hessian_prod_zero_mk hu]
 
-/-- **The Laplacian of a product of functions** on a product metric is
-`Δ (f ⊗ g) = (Δ f) ⊗ g + f ⊗ (Δ g)`. -/
+/-- *The Laplacian of a product of functions* on a product metric is
+$`\Delta (f \otimes g) = (\Delta f) \otimes g + f \otimes (\Delta g)`. -/
 theorem laplaceBeltrami_prod_mul {f : M → ℝ} {g : N → ℝ} (hf : ContMDiffAt I 𝓘(ℝ) 2 f p.1)
     (hg : ContMDiffAt J 𝓘(ℝ) 2 g p.2) :
     laplaceBeltrami (I.prod J) (fun q ↦ f q.1 * g q.2) p =
@@ -208,8 +216,9 @@ theorem laplaceBeltrami_prod_mul {f : M → ℝ} {g : N → ℝ} (hf : ContMDiff
   rw [h₁, h₂, laplaceBeltrami_smul_of_contMDiffAt I _ hf,
     laplaceBeltrami_smul_of_contMDiffAt J _ hg, mul_comm (g p.2)]
 
-/-- **Products of eigenfunctions** on a product metric are eigenfunctions, with the sum of the
-eigenvalues: if `Δ f = -λ f` and `Δ g = -μ g`, then `Δ (f ⊗ g) = -(λ + μ) (f ⊗ g)`. -/
+/-- *Products of eigenfunctions* on a product metric are eigenfunctions, with the sum of the
+eigenvalues: if $`\Delta f = -\lambda f` and $`\Delta g = -\mu g`, then
+$`\Delta (f \otimes g) = -(\lambda + \mu) (f \otimes g)`. -/
 theorem laplaceBeltrami_prod_mul_of_eq_neg_mul {f : M → ℝ} {g : N → ℝ} {lam mu : ℝ}
     (hf : ContMDiffAt I 𝓘(ℝ) 2 f p.1) (hg : ContMDiffAt J 𝓘(ℝ) 2 g p.2)
     (hfeig : laplaceBeltrami I f p.1 = -lam * f p.1)

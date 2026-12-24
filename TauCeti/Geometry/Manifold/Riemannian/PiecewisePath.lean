@@ -7,30 +7,34 @@ module
 
 public import Mathlib.Geometry.Manifold.Riemannian.PathELength
 public import TauCeti.Geometry.Manifold.PiecewisePath
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Piecewise smooth Riemannian paths
 
 This file extends the metric-independent piecewise smooth path API with Riemannian length results.
-It proves that the sum of `Manifold.pathELength` over any ordered partition is the length on the
-whole interval. Consequently the sum used to compute the length of a piecewise-`C¹` path is
+It proves that the sum of {name}`Manifold.pathELength` over any ordered partition is the length on
+the whole interval. Consequently the sum used to compute the length of a piecewise-$`C^1` path is
 independent of its witnessing partition and, more generally, of every refinement.
 
 ## Main results
 
-* `TauCeti.Manifold.sum_pathELength_eq`: summing `Manifold.pathELength` over an ordered partition
-  gives the length on the whole interval.
-* `TauCeti.Manifold.sum_pathELength_eq_of_endpoints_eq`: two ordered partitions with the same
-  endpoints compute the same length.
-* `TauCeti.Manifold.IsPiecewiseContMDiffOn.exists_partition_sum_pathELength_eq`: a piecewise
-  smooth path has a witnessing partition whose piece lengths sum to its `pathELength`.
+* {forward}`TauCeti.Manifold.sum_pathELength_eq`: summing {name}`Manifold.pathELength` over an
+  ordered partition gives the length on the whole interval.
+* {forward}`TauCeti.Manifold.sum_pathELength_eq_of_endpoints_eq`: two ordered partitions with the
+  same endpoints compute the same length.
+* {forward}`TauCeti.Manifold.IsPiecewiseContMDiffOn.exists_partition_sum_pathELength_eq`: a
+  piecewise smooth path has a witnessing partition whose piece lengths sum to its
+  {name (full := Manifold.pathELength)}`pathELength`.
 
-These lemmas rest on Mathlib's `Manifold.pathELength_add`; no separate notion of Riemannian length
-is introduced.
+These lemmas rest on Mathlib's {name}`Manifold.pathELength_add`; no separate notion of Riemannian
+length is introduced.
 
 ## References
 
-* M. P. do Carmo, *Riemannian Geometry*, Chapter 1, Definition 2.9 and Chapter 7, Section 2.
+* M. P. do Carmo, _Riemannian Geometry_, Chapter 1, Definition 2.9 and Chapter 7, Section 2.
 -/
 
 public section
@@ -53,10 +57,10 @@ variable
 
 variable [∀ x : M, ENorm (TangentSpace I x)]
 
-/-- **Path length is additive over every finite ordered partition.** The sum of the lengths of
+/-- *Path length is additive over every finite ordered partition.* The sum of the lengths of
 the restrictions to consecutive pieces is the length over the interval between the first and last
 partition points. No regularity hypothesis is needed: this is finite iteration of Mathlib's
-`Manifold.pathELength_add`. -/
+{name}`Manifold.pathELength_add`. -/
 theorem sum_pathELength_eq {r : ℕ} (τ : Fin (r + 1) → ℝ)
     (hτ : ∀ i : Fin r, τ i.castSucc ≤ τ i.succ) :
     ∑ i : Fin r, Manifold.pathELength I γ (τ i.castSucc) (τ i.succ) =
@@ -91,8 +95,8 @@ theorem sum_pathELength_eq_of_endpoints_eq
       ∑ i : Fin s, Manifold.pathELength I γ (σ i.castSucc) (σ i.succ) := by
   rw [sum_pathELength_eq τ hτ, sum_pathELength_eq σ hσ, h₀, h₁]
 
-/-- A piecewise smooth path admits a strict partition on which it is smooth and whose sum of
-piece lengths is exactly its `Manifold.pathELength` on the full interval. This is the form used to
+/-- A piecewise smooth path admits a strict partition on which it is smooth and whose sum of piece
+lengths is exactly its {name}`Manifold.pathELength` on the full interval. This is the form used to
 iterate corner smoothing over a partition. -/
 theorem IsPiecewiseContMDiffOn.exists_partition_sum_pathELength_eq
     (h : IsPiecewiseContMDiffOn I n γ a b) :

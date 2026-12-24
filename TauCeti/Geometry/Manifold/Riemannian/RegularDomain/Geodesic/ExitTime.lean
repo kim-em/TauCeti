@@ -7,26 +7,29 @@ module
 
 public import TauCeti.Geometry.Manifold.Riemannian.Geodesic.ExitTime
 public import TauCeti.Geometry.Manifold.Riemannian.RegularDomain.Geodesic.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The exit time of a regular sublevel
 
-Let `(N, g)` be a Hausdorff boundaryless Riemannian manifold and `D = {f ≤ a}` the sublevel at a
-regular value `a` of a smooth `f : N → ℝ`, a Riemannian manifold with boundary for the pulled-back
-metric. Its exit time `TauCeti.Manifold.exitTime` is defined intrinsically, with the geodesics of
-`D` itself. This file computes it through the geodesic flow of `N`:
+Let $`(N, g)` be a Hausdorff boundaryless Riemannian manifold and $`D = \{f \le a\}` the sublevel at
+a regular value $`a` of a smooth $`f : N \to \mathbb{R}`, a Riemannian manifold with boundary for
+the pulled-back metric. Its exit time {name}`TauCeti.Manifold.exitTime` is defined intrinsically,
+with the geodesics of $`D` itself. This file computes it through the geodesic flow of $`N`:
 
-* `TauCeti.exitTime_scalarRegularSublevel_eq_iSup`: **the realisation formula**, with its pointwise
-  form `TauCeti.exists_isGeodesicCurveOnFrom_scalarRegularSublevel_Icc_iff`. For `p ∈ D` and
-  `v ∈ T_p D`, `τ(p, v)` is the supremum of the `T` such that `[0, T]` lies in the maximal interval
-  of the geodesic of `N` with initial data `(j p, dj v)` and that geodesic maps `[0, T]` into `D`,
-  where `j : D → N` is the inclusion. So `τ` is the time at which the ambient geodesic leaves `D`,
-  or reaches the end of its maximal interval.
-* `TauCeti.exitTime_scalarRegularSublevel_pos_of_lt` and
-  `TauCeti.exitTime_scalarRegularSublevel_pos_of_isOutwardPointing_neg`: the exit time is positive
-  at interior points `{f < a}` and for inward vectors at boundary points. Outward vectors have exit
-  time `0` by `TauCeti.Manifold.exitTime_eq_zero_of_isOutwardPointing`, on any manifold modelled on
-  the half-space.
+* {forward}`TauCeti.exitTime_scalarRegularSublevel_eq_iSup`: *the realisation formula*, with its
+  pointwise form {forward}`TauCeti.exists_isGeodesicCurveOnFrom_scalarRegularSublevel_Icc_iff`. For
+  $`p \in D` and $`v \in T_p D`, $`\tau(p, v)` is the supremum of the $`T` such that $`[0, T]` lies
+  in the maximal interval of the geodesic of $`N` with initial data $`(j(p), \operatorname{dj}(v))`
+  and that geodesic maps $`[0, T]` into $`D`, where $`j : D \to N` is the inclusion. So $`\tau` is
+  the time at which the ambient geodesic leaves $`D`, or reaches the end of its maximal interval.
+* {forward}`TauCeti.exitTime_scalarRegularSublevel_pos_of_lt` and
+  {forward}`TauCeti.exitTime_scalarRegularSublevel_pos_of_isOutwardPointing_neg`: the exit time is
+  positive at interior points $`\{f < a\}` and for inward vectors at boundary points. Outward
+  vectors have exit time $`0` by {name}`TauCeti.Manifold.exitTime_eq_zero_of_isOutwardPointing`, on
+  any manifold modelled on the half-space.
 
 ## References
 
@@ -53,11 +56,11 @@ variable {n : ℕ} {E H N : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [F
 variable (hf : ContMDiff I 𝓘(ℝ) ∞ f) (hreg : IsRegularValue I 𝓘(ℝ) f a)
   (hn : finrank ℝ E = n + 1)
 
-/-- A geodesic of the regular sublevel `D = {f ≤ a}` on `[0, T]`, `T > 0`, with initial data
-`(p, v)` exists exactly when `[0, T]` lies in the maximal interval of the geodesic of `N` with
-initial data `(j p, dj v)` and that geodesic maps `[0, T]` into `D`, where `j : D → N` is the
-inclusion. This is the pointwise form of the realisation formula
-`TauCeti.exitTime_scalarRegularSublevel_eq_iSup`. -/
+/-- A geodesic of the regular sublevel $`D = \{f \le a\}` on $`[0, T]`, $`T > 0`, with initial data
+$`(p, v)` exists exactly when $`[0, T]` lies in the maximal interval of the geodesic of {lean}`N`
+with initial data $`(j(p), \operatorname{dj}(v))` and that geodesic maps $`[0, T]` into $`D`, where
+$`j : D \to N` is the inclusion. This is the pointwise form of the realisation formula
+{forward}`TauCeti.exitTime_scalarRegularSublevel_eq_iSup`. -/
 theorem exists_isGeodesicCurveOnFrom_scalarRegularSublevel_Icc_iff {p : {x | f x ≤ a}}
     {v : letI := scalarRegularSublevelChartedSpace (hf.of_le ENat.LEInfty.out) hreg hn
       TangentSpace (𝓡∂ (n + 1)) p} {T : ℝ} (hT : 0 < T) :
@@ -90,12 +93,13 @@ theorem exists_isGeodesicCurveOnFrom_scalarRegularSublevel_Icc_iff {p : {x | f x
         (uniqueDiffOn_Icc hT) hsub ⟨le_rfl, hT.le⟩) hmaps
     exact ⟨γ, hγ⟩
 
-/-- **The realisation formula for the exit time.** On the regular sublevel `D = {f ≤ a}` of a
-Hausdorff boundaryless Riemannian manifold `N`, with the pulled-back metric, the exit time of
-`(p, v)` is the supremum of the `T` such that `[0, T]` lies in the maximal interval of the geodesic
-of `N` with initial data `(j p, dj v)` and that geodesic maps `[0, T]` into `D`, where `j : D → N`
-is the inclusion. In particular `τ` is computed from the geodesic flow of `N`: it is the time at
-which the ambient geodesic leaves `D`, or reaches the end of its maximal interval. -/
+/-- *The realisation formula for the exit time.* On the regular sublevel $`D = \{f \le a\}` of a
+Hausdorff boundaryless Riemannian manifold {lean}`N`, with the pulled-back metric, the exit time of
+$`(p, v)` is the supremum of the $`T` such that $`[0, T]` lies in the maximal interval of the
+geodesic of {lean}`N` with initial data $`(j(p), \operatorname{dj}(v))` and that geodesic maps
+$`[0, T]` into $`D`, where $`j : D \to N` is the inclusion. In particular $`\tau` is computed from
+the geodesic flow of {lean}`N`: it is the time at which the ambient geodesic leaves $`D`, or reaches
+the end of its maximal interval. -/
 theorem exitTime_scalarRegularSublevel_eq_iSup {p : {x | f x ≤ a}}
     (v : letI := scalarRegularSublevelChartedSpace (hf.of_le ENat.LEInfty.out) hreg hn
       TangentSpace (𝓡∂ (n + 1)) p) :
@@ -125,9 +129,9 @@ theorem exitTime_scalarRegularSublevel_eq_iSup {p : {x | f x ≤ a}}
   · exact le_iSup₂_of_le T
       ((exists_isGeodesicCurveOnFrom_scalarRegularSublevel_Icc_iff hf hreg hn hT0).2 hT) le_rfl
 
-/-- **Geodesics from interior points do not exit at once.** At a point `p` of the interior
-`{f < a}` of the regular sublevel `D = {f ≤ a}`, with the pulled-back metric, every tangent vector
-has positive exit time. -/
+/-- *Geodesics from interior points do not exit at once.* At a point {lean}`p` of the interior
+$`\{f < a\}` of the regular sublevel $`D = \{f \le a\}`, with the pulled-back metric, every tangent
+vector has positive exit time. -/
 theorem exitTime_scalarRegularSublevel_pos_of_lt {p : {x | f x ≤ a}} (hp : f p < a)
     (v : letI := scalarRegularSublevelChartedSpace (hf.of_le ENat.LEInfty.out) hreg hn
       TangentSpace (𝓡∂ (n + 1)) p) :
@@ -145,9 +149,9 @@ theorem exitTime_scalarRegularSublevel_pos_of_lt {p : {x | f x ≤ a}} (hp : f p
     hγ.mono (uniqueDiffOn_Icc (by positivity)) (fun t ht ↦ ⟨?_, ?_⟩) ⟨le_rfl, by positivity⟩⟩ <;>
     linarith [ht.1, ht.2]
 
-/-- **Inward geodesics do not exit at once.** At a point `p` of the boundary `f⁻¹(a)` of the
-regular sublevel `D = {f ≤ a}`, with the pulled-back metric, an inward tangent vector `v` (that
-is, `-v` points outward) has positive exit time. -/
+/-- *Inward geodesics do not exit at once.* At a point {lean}`p` of the boundary $`f^{-1}(a)` of the
+regular sublevel $`D = \{f \le a\}`, with the pulled-back metric, an inward tangent vector {lean}`v`
+(that is, $`-v` points outward) has positive exit time. -/
 theorem exitTime_scalarRegularSublevel_pos_of_isOutwardPointing_neg {p : {x | f x ≤ a}}
     {v : letI := scalarRegularSublevelChartedSpace (hf.of_le ENat.LEInfty.out) hreg hn
       TangentSpace (𝓡∂ (n + 1)) p}

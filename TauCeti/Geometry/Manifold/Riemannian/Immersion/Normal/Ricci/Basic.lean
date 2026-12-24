@@ -10,6 +10,8 @@ public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvatu
 import TauCeti.Analysis.InnerProductSpace.Trace.Basic
 import TauCeti.Geometry.Manifold.Riemannian.Immersion.TwoSided
 
+set_option doc.verso true
+
 /-!
 # Normal contraction of the ambient Ricci tensor
 
@@ -35,7 +37,7 @@ variable {E H M V G N : Type*}
   [CovariantDerivative.ContMDiffCovariantDerivative cov ∞]
 
 /-- The metric trace of the ambient Ricci tensor on the orthogonal complement of the
-differential of `f`. -/
+differential of {lean}`f`. -/
 def normalRicciTrace (f : M → N) (x : M) : ℝ :=
   let ι := (orthogonalNormalSpace I J f x).subtype
   LinearMap.BilinMap.metricTrace ((cov.ricciTensor (f x)).compl₁₂ ι ι)
@@ -66,7 +68,7 @@ theorem normalRicciTrace_eq_ricciTensor_of_codim_one {f : M → N} {x : M}
   normalRicciTrace_eq_ricciTensor_of_finrank_eq_one cov
     (finrank_orthogonalNormalSpace_eq_one hinj hr) ν hν
 
-/-- The normal Ricci scalar of a `C¹` hypersurface immersion is continuous. A local unit
+/-- The normal Ricci scalar of a $`C^1` hypersurface immersion is continuous. A local unit
 normal supplies the expression near each point, including on one-sided hypersurfaces. -/
 theorem continuous_normalRicciTrace_of_codim_one [IsManifold I 1 M]
     [IsContMDiffRiemannianBundle J 0 V (fun y : N ↦ TangentSpace J y)]

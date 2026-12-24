@@ -9,31 +9,36 @@ public import Mathlib.Analysis.InnerProductSpace.NormDet
 public import TauCeti.Geometry.Manifold.Riemannian.Geodesic.Exponential
 import TauCeti.Analysis.InnerProductSpace.NormDet.Basic
 import TauCeti.Geometry.Manifold.Riemannian.Geodesic.Gauss.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The geometric Jacobian `normDet` of the Riemannian exponential map
+# The geometric Jacobian {name}`LinearMap.normDet` of the Riemannian exponential map
 
-Gauss's lemma implies that at every vector `v ∈ expDomain I M p`, the differential `d(exp_p)_v`
-preserves the radial length `‖v‖` and maps the angular hyperplane `(ℝ ∙ v)ᗮ` orthogonally to
-`d(exp_p)_v v`. Factoring `LinearMap.normDet` along the orthogonal splitting
-`T_p M = (ℝ ∙ v) ⊕ (ℝ ∙ v)ᗮ` therefore reduces the `n`-dimensional Jacobian of `d(exp_p)_v` to the
-`(n - 1)`-dimensional Jacobian of its restriction to `(ℝ ∙ v)ᗮ`. At the origin `v = 0`, `d(exp_p)_0`
-is the identity isometry, so its Jacobian is `1`.
+Gauss's lemma implies that at every vector $`v \in \operatorname{expDomain}(I, M, p)`, the
+differential $`d(\exp_p)_v` preserves the radial length $`\|v\|` and maps the angular hyperplane
+$`(\mathbb{R} \cdot v)^\perp` orthogonally to $`d(\exp_p)_v v`. Factoring {name}`LinearMap.normDet`
+along the orthogonal splitting $`T_p M = (\mathbb{R} \cdot v) \oplus (\mathbb{R} \cdot v)^\perp`
+therefore reduces the $`n`-dimensional Jacobian of $`d(\exp_p)_v` to the $`(n - 1)`-dimensional
+Jacobian of its restriction to $`(\mathbb{R} \cdot v)^\perp`. At the origin $`v = 0`, $`d(\exp_p)_0`
+is the identity isometry, so its Jacobian is $`1`.
 
 These identities depend only on Gauss's lemma and require no curvature bounds, Jacobi-field
 estimates, or completeness hypotheses.
 
 ## Main results
 
-* `TauCeti.Manifold.normDet_mfderiv_riemannianExp_zero`: at the origin of `T_p M`,
-  `normDet (d(exp_p)_0) = 1`.
-* `TauCeti.Manifold.normDet_mfderiv_riemannianExp_eq_orthogonal`: for nonzero `v ∈ expDomain I M p`,
-  `normDet (d(exp_p)_v)` equals the `normDet` of `d(exp_p)_v` restricted to `(ℝ ∙ v)ᗮ`.
+* {forward}`TauCeti.Manifold.normDet_mfderiv_riemannianExp_zero`: at the origin of $`T_p M`,
+  $`\operatorname{normDet}(d(\exp_p)_0) = 1`.
+* {forward}`TauCeti.Manifold.normDet_mfderiv_riemannianExp_eq_orthogonal`: for nonzero
+  $`v \in \operatorname{expDomain}(I, M, p)`, $`\operatorname{normDet}(d(\exp_p)_v)` equals the
+  {name}`LinearMap.normDet` of $`d(\exp_p)_v` restricted to $`(\mathbb{R} \cdot v)^\perp`.
 
 ## References
 
-* M. P. do Carmo, *Riemannian Geometry*, Birkhäuser, 1992, Ch. 3, §3.
-* J. M. Lee, *Introduction to Riemannian Manifolds*, 2nd ed., Springer GTM 176 (2018), Chapter 6.
+* M. P. do Carmo, _Riemannian Geometry_, Birkhäuser, 1992, Ch. 3, §3.
+* J. M. Lee, _Introduction to Riemannian Manifolds_, 2nd ed., Springer GTM 176 (2018), Chapter 6.
 -/
 
 public section
@@ -54,8 +59,8 @@ variable
   [IsContMDiffRiemannianBundle I ∞ E (fun x : M ↦ TangentSpace I x)]
   {p : M} {v : TangentSpace I p}
 
-/-- At the origin of `T_p M`, the differential of `exp_p` is the identity, so its `normDet` is
-`1`. -/
+/-- At the origin of $`T_p M`, the differential of $`\exp_p` is the identity, so its
+{name}`LinearMap.normDet` is $`1`. -/
 @[simp]
 theorem normDet_mfderiv_riemannianExp_zero (p : M) :
     LinearMap.normDet (U := TangentSpace I p)
@@ -71,10 +76,10 @@ theorem normDet_mfderiv_riemannianExp_zero (p : M) :
         rw [mfderiv_riemannianExp_apply_zero, riemannianExp_zero] }
   exact Φ.normDet_eq_one
 
-/-- **Radial-angular factorization of the exponential Jacobian.** By Gauss's lemma, at every
-nonzero `v ∈ expDomain I M p`, the differential `d(exp_p)_v` preserves the length of `v` and maps
-`(ℝ ∙ v)ᗮ` orthogonally to `d(exp_p)_v v`, so its `normDet` equals the `normDet` of its
-restriction to `(ℝ ∙ v)ᗮ`. -/
+/-- *Radial-angular factorization of the exponential Jacobian.* By Gauss's lemma, at every nonzero
+{lean}`v ∈ expDomain I M p`, the differential $`d(\exp_p)_v` preserves the length of {lean}`v` and
+maps {lean}`(ℝ ∙ v)ᗮ` orthogonally to $`d(\exp_p)_v v`, so its {name}`LinearMap.normDet` equals the
+{name}`LinearMap.normDet` of its restriction to {lean}`(ℝ ∙ v)ᗮ`. -/
 theorem normDet_mfderiv_riemannianExp_eq_orthogonal
     (hv : v ∈ expDomain I M p) (hv0 : v ≠ 0) :
     LinearMap.normDet (U := TangentSpace I p)

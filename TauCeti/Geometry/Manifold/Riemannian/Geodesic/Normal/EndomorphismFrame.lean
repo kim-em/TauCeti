@@ -10,27 +10,30 @@ public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Hom
 import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Metric.Hom
 import Mathlib.LinearAlgebra.Matrix.ToLin
 
+set_option doc.verso true
+
 /-!
 # Endomorphism frames induced by geodesic frames
 
-A normal orthonormal tangent frame `eᵢ` induces the matrix-unit frame
-`Eᵢⱼ(v) = ⟪eⱼ, v⟫ eᵢ` of the native tangent endomorphism bundle.
+A normal orthonormal tangent frame $`e_i` induces the matrix-unit frame
+$`E_{ij}(v) = \langle e_j, v \rangle e_i` of the native tangent endomorphism bundle.
 It is smooth on the normal neighbourhood and parallel at its centre for the
 induced Hom connection. Thus differentiating endomorphism components at that
 point computes their covariant derivatives without connection corrections.
 
-The pointwise frame is Mathlib's `Basis.end`, transported to continuous linear
-maps. No Hilbert space structure on the operator-norm endomorphism bundle is
+The pointwise frame is Mathlib's {name (full := Module.Basis.end)}`Basis.end`, transported to
+continuous linear maps. No Hilbert space structure on the operator-norm endomorphism bundle is
 asserted. In particular the construction applies in dimension zero as well.
 
 ## References
 
-* J. M. Lee, *Introduction to Riemannian Manifolds*, second edition, Chapters 4–5
+* J. M. Lee, _Introduction to Riemannian Manifolds_, second edition, Chapters 4–5
   (induced tensor frames and geodesic frames).
-* `normalOrthonormalFrame` supplies the tangent frame and its central parallelism;
-  `CovariantDerivative.hom` supplies the induced endomorphism connection, and the general
-  metric comparisons `CovariantDerivative.IsMetricCompatible.inner_hom_apply_eq_mvfderiv_inner`
-  and `CovariantDerivative.IsMetricCompatible.hom_rankOne_eq_zero` specialise to the centre.
+* {name}`TauCeti.Manifold.normalOrthonormalFrame` supplies the tangent frame and its central
+  parallelism; {name}`CovariantDerivative.hom` supplies the induced endomorphism connection, and the
+  general metric comparisons
+  {name}`CovariantDerivative.IsMetricCompatible.inner_hom_apply_eq_mvfderiv_inner` and
+  {name}`CovariantDerivative.IsMetricCompatible.hom_rankOne_eq_zero` specialise to the centre.
 -/
 
 public noncomputable section

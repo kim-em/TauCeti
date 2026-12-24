@@ -9,52 +9,59 @@ public import TauCeti.Geometry.Manifold.Riemannian.Basic
 public import TauCeti.Geometry.Manifold.Riemannian.Distance
 public import TauCeti.Geometry.Manifold.Riemannian.Pullback.Basic
 public import TauCeti.Geometry.Manifold.VectorBundle.Tangent.Prod.Icc
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Restrictions of Riemannian metrics
 
-This file restricts a `C^n` Riemannian metric to an open submanifold. Mathlib models the tangent
+This file restricts a $`C^n` Riemannian metric to an open submanifold. Mathlib models the tangent
 space of a manifold on the model vector space itself, so the restricted metric is pointwise the
-ambient metric; the content is that this family is `C^n` for the inherited manifold and tangent
+ambient metric; the content is that this family is $`C^n` for the inherited manifold and tangent
 bundle structures.
 
-It also restricts a `C^n` metric on `M × ℝ` to the manifold with boundary `M × [a, b]`, as the
-pullback along the inclusion, whose differential is invertible also at the boundary.
+It also restricts a $`C^n` metric on $`M \times \mathbb{R}` to the manifold with boundary
+$`M \times [a, b]`, as the pullback along the inclusion, whose differential is invertible also at
+the boundary.
 
 ## Main definitions
 
-* `Bundle.RiemannianMetric.restrictOpenTangentSpace`: restriction of a fibrewise Riemannian metric.
-* `Bundle.ContMDiffRiemannianMetric.restrictOpenTangentSpace`: restriction of a `C^n` Riemannian
+* {forward}`Bundle.RiemannianMetric.restrictOpenTangentSpace`: restriction of a fibrewise Riemannian
   metric.
-* `Bundle.ContMDiffRiemannianMetric.restrictOpenTangentSpace_eq_of_inner_eq`: metrics that agree
-  on an open set have equal restrictions to it.
-* `Bundle.ContMDiffRiemannianMetric.restrictOpenTangentSpace_rescale`: restricting a conformally
-  rescaled metric commutes with rescaling.
-* `TauCeti.Manifold.contMDiffRiemannianMetricOpen`: the ambient instance metric restricted to an
-  open submanifold.
-* `TauCeti.Manifold.tangentSpaceOpenLinearIsometryEquiv`: for the inherited metric, the
+* {forward}`Bundle.ContMDiffRiemannianMetric.restrictOpenTangentSpace`: restriction of a $`C^n`
+  Riemannian metric.
+* {forward}`Bundle.ContMDiffRiemannianMetric.restrictOpenTangentSpace_eq_of_inner_eq`: metrics that
+  agree on an open set have equal restrictions to it.
+* {forward}`Bundle.ContMDiffRiemannianMetric.restrictOpenTangentSpace_rescale`: restricting a
+  conformally rescaled metric commutes with rescaling.
+* {forward}`TauCeti.Manifold.contMDiffRiemannianMetricOpen`: the ambient instance metric restricted
+  to an open submanifold.
+* {forward}`TauCeti.Manifold.tangentSpaceOpenLinearIsometryEquiv`: for the inherited metric, the
   identification of the tangent spaces of an open submanifold and of the ambient manifold is a
   linear isometric equivalence.
-* `TauCeti.Manifold.instRiemannianBundleOpen`,
-  `TauCeti.Manifold.instIsContinuousRiemannianBundleOpen`, and
-  `TauCeti.Manifold.instIsContMDiffRiemannianBundleOpen`: the corresponding scoped instances.
-* `Bundle.ContMDiffRiemannianMetric.riemannianBundle_restrictOpenTangentSpace_eq`: restricting the
-  ambient `RiemannianBundle` of a bundled metric `g` to an open submanifold agrees with installing
-  `g.restrictOpenTangentSpace`.
-* `TauCeti.Manifold.pathELength_subtypeVal_comp`: the length of a curve in an open submanifold
-  equals the length of its composition with the inclusion into the ambient manifold.
-* `TopologicalSpace.Opens.riemannianEDist_le_riemannianEDist_subtype`: restriction to an open
-  submanifold cannot decrease Riemannian distance.
-* `Bundle.ContMDiffRiemannianMetric.restrictIcc`: the restriction of a metric on `M × ℝ` to
-  `M × [a, b]`.
+* {forward}`TauCeti.Manifold.instRiemannianBundleOpen`,
+  {forward}`TauCeti.Manifold.instIsContinuousRiemannianBundleOpen`, and
+  {forward}`TauCeti.Manifold.instIsContMDiffRiemannianBundleOpen`: the corresponding scoped
+  instances.
+* {forward}`Bundle.ContMDiffRiemannianMetric.riemannianBundle_restrictOpenTangentSpace_eq`:
+  restricting the ambient {forward_lean (ns := Bundle.ContMDiffRiemannianMetric)}`RiemannianBundle`
+  of a bundled metric $`g` to an open submanifold agrees with installing
+  {forward}`Bundle.ContMDiffRiemannianMetric.restrictOpenTangentSpace` of $`g`.
+* {forward}`TauCeti.Manifold.pathELength_subtypeVal_comp`: the length of a curve in an open
+  submanifold equals the length of its composition with the inclusion into the ambient manifold.
+* {forward}`TopologicalSpace.Opens.riemannianEDist_le_riemannianEDist_subtype`: restriction to an
+  open submanifold cannot decrease Riemannian distance.
+* {forward}`Bundle.ContMDiffRiemannianMetric.restrictIcc`: the restriction of a metric on
+  $`M \times \mathbb{R}` to $`M \times [a, b]`.
 
-The three instances are in the `TauCeti` scope; use `open scoped TauCeti` to install them. In
-particular, under the usual separation hypotheses this makes `EMetricSpace.ofRiemannianMetric`
+The three instances are in the TauCeti scope; use {lit}`open scoped TauCeti` to install them. In
+particular, under the usual separation hypotheses this makes {name}`EMetricSpace.ofRiemannianMetric`
 available on the open submanifold.
 
 ## References
 
-* M. P. do Carmo, *Riemannian Geometry*, Birkhäuser, 1992, Ch. 1, §2.
+* M. P. do Carmo, _Riemannian Geometry_, Birkhäuser, 1992, Ch. 1, §2.
 -/
 
 public section
@@ -133,14 +140,14 @@ variable
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} {n : ℕ∞ω}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I 1 M]
 
-/-- Restrict a `C^n` Riemannian metric on a manifold to an open submanifold. -/
+/-- Restrict a $`C^n` Riemannian metric on a manifold to an open submanifold. -/
 noncomputable def restrictOpenTangentSpace
     (g : ContMDiffRiemannianMetric I n E (fun x : M ↦ TangentSpace I x)) (U : Opens M) :
     ContMDiffRiemannianMetric I n E (fun x : U ↦ TangentSpace I x) :=
   { g.toRiemannianMetric.restrictOpenTangentSpace U with
   contMDiff x := TauCeti.Manifold.contMDiffAt_restrictOpenTangentSpaceBilinear (g.contMDiff x) }
 
-/-- Restricting a `C^n` Riemannian metric evaluates the ambient metric through the canonical
+/-- Restricting a $`C^n` Riemannian metric evaluates the ambient metric through the canonical
 tangent-space identification. -/
 @[simp]
 theorem restrictOpenTangentSpace_inner
@@ -170,7 +177,7 @@ theorem restrictOpenTangentSpace_eq_pullback [FiniteDimensional ℝ E]
   simp only [restrictOpenTangentSpace_inner, pullback_inner,
     TauCeti.Manifold.mfderiv_subtype_val, ContinuousLinearEquiv.coe_coe]
 
-/-- Forgetting `C^n` regularity after restricting a metric gives its fibrewise restriction. -/
+/-- Forgetting $`C^n` regularity after restricting a metric gives its fibrewise restriction. -/
 @[simp]
 theorem restrictOpenTangentSpace_toRiemannianMetric
     (g : ContMDiffRiemannianMetric I n E (fun x : M ↦ TangentSpace I x)) (U : Opens M) :
@@ -178,7 +185,8 @@ theorem restrictOpenTangentSpace_toRiemannianMetric
       g.toRiemannianMetric.restrictOpenTangentSpace U := by
   rfl
 
-/-- Two `C^n` Riemannian metrics that agree on an open set `U` have equal restrictions to `U`. -/
+/-- Two $`C^n` Riemannian metrics that agree on an open set {lean}`U` have equal restrictions to
+{lean}`U`. -/
 theorem restrictOpenTangentSpace_eq_of_inner_eq
     {g₁ g₂ : ContMDiffRiemannianMetric I n E (fun x : M ↦ TangentSpace I x)} (U : Opens M)
     (h : ∀ x ∈ U, g₁.inner x = g₂.inner x) :
@@ -186,8 +194,8 @@ theorem restrictOpenTangentSpace_eq_of_inner_eq
   ext x v w
   simp only [restrictOpenTangentSpace_inner, h x x.property]
 
-/-- Restricting a conformally rescaled metric `f g` to an open submanifold `U` equals rescaling
-the restricted metric by `f ∘ Subtype.val`. -/
+/-- Restricting a conformally rescaled metric $`f g` to an open submanifold {lean}`U` equals
+rescaling the restricted metric by {lean}`f ∘ Subtype.val`. -/
 @[simp]
 theorem restrictOpenTangentSpace_rescale
     (g : ContMDiffRiemannianMetric I n E (fun x : M ↦ TangentSpace I x)) (U : Opens M)
@@ -207,7 +215,7 @@ variable
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} {n : ℕ∞ω}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I 1 M]
 
-/-- The `C^n` Riemannian metric on an open submanifold obtained by restricting the ambient
+/-- The $`C^n` Riemannian metric on an open submanifold obtained by restricting the ambient
 metric. -/
 noncomputable def contMDiffRiemannianMetricOpen
     [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
@@ -272,7 +280,7 @@ theorem Manifold.instIsContinuousRiemannianBundleOpen
 
 scoped[TauCeti] attribute [instance] Manifold.instIsContinuousRiemannianBundleOpen
 
-/-- The restricted Riemannian bundle is as `C^n` as the ambient one. -/
+/-- The restricted Riemannian bundle is as $`C^n` as the ambient one. -/
 theorem Manifold.instIsContMDiffRiemannianBundleOpen
     [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
     [IsContMDiffRiemannianBundle I n E (fun x : M ↦ TangentSpace I x)] (U : Opens M) :
@@ -359,9 +367,9 @@ theorem enorm_tangentSpace_open
     ‖v‖ₑ = ‖tangentSpaceOpenEquiv (I := I) x v‖ₑ := by
   simp only [eNorm, nnNorm, norm_tangentSpace_open]
 
-/-- For the Riemannian metric inherited by an open submanifold `U`, the identification
-`tangentSpaceOpenEquiv` of the tangent spaces of `U` and `M` at `x ∈ U` is a linear isometric
-equivalence. -/
+/-- For the Riemannian metric inherited by an open submanifold {lean}`U`, the identification
+{name}`tangentSpaceOpenEquiv` of the tangent spaces of {lean}`U` and {lean}`M` at $`x \in U` is a
+linear isometric equivalence. -/
 def tangentSpaceOpenLinearIsometryEquiv
     [RiemannianBundle (fun x : M ↦ TangentSpace I x)] (U : Opens M) (x : U) :
     letI := instRiemannianBundleOpen (I := I) U
@@ -370,7 +378,7 @@ def tangentSpaceOpenLinearIsometryEquiv
   { (tangentSpaceOpenEquiv (I := I) x).toLinearEquiv with
     norm_map' := fun v ↦ (norm_tangentSpace_open U x v).symm }
 
-/-- As a function, `tangentSpaceOpenLinearIsometryEquiv` is `tangentSpaceOpenEquiv`. -/
+/-- As a function, {name}`tangentSpaceOpenLinearIsometryEquiv` is {name}`tangentSpaceOpenEquiv`. -/
 @[simp]
 theorem coe_tangentSpaceOpenLinearIsometryEquiv
     [RiemannianBundle (fun x : M ↦ TangentSpace I x)] (U : Opens M) (x : U) :
@@ -378,8 +386,8 @@ theorem coe_tangentSpaceOpenLinearIsometryEquiv
     ⇑(tangentSpaceOpenLinearIsometryEquiv (I := I) U x) = tangentSpaceOpenEquiv (I := I) x :=
   (rfl)
 
-/-- For the Riemannian metric inherited by an open submanifold `U`, precomposition with the inverse
-of the identification `tangentSpaceOpenEquiv` preserves operator norms. -/
+/-- For the Riemannian metric inherited by an open submanifold {lean}`U`, precomposition with the
+inverse of the identification {name}`tangentSpaceOpenEquiv` preserves operator norms. -/
 theorem opNorm_comp_tangentSpaceOpenEquiv_symm
     [RiemannianBundle (fun x : M ↦ TangentSpace I x)] (U : Opens M) (x : U)
     {G : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G] :
@@ -397,9 +405,9 @@ theorem opNorm_comp_tangentSpaceOpenEquiv_symm
 
 end Manifold
 
-/-- Installing a bundled `C^n` Riemannian metric `g` as the ambient `RiemannianBundle` instance and
-restricting to an open submanifold `U` gives the same `RiemannianBundle` instance on `U` as
-installing `g.restrictOpenTangentSpace U`. -/
+/-- Installing a bundled $`C^n` Riemannian metric {lean}`g` as the ambient {name}`RiemannianBundle`
+instance and restricting to an open submanifold {lean}`U` gives the same {name}`RiemannianBundle`
+instance on {lean}`U` as installing {lean}`g.restrictOpenTangentSpace U`. -/
 theorem _root_.Bundle.ContMDiffRiemannianMetric.riemannianBundle_restrictOpenTangentSpace_eq
     {n : ℕ∞ω} [IsManifold I 1 M]
     (g : ContMDiffRiemannianMetric I n E (fun x : M ↦ TangentSpace I x)) (U : Opens M) :
@@ -421,9 +429,9 @@ variable
   [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
   {U : Opens M}
 
-/-- Path length is intrinsic: restricting the metric of `M` to an open submanifold `U` does not
-change the length of a curve read in `U`. (Where the curve is not differentiable both integrands
-take the junk value `0`.) -/
+/-- Path length is intrinsic: restricting the metric of {lean}`M` to an open submanifold {lean}`U`
+does not change the length of a curve read in {lean}`U`. (Where the curve is not differentiable both
+integrands take the junk value $`0`.) -/
 @[simp]
 theorem pathELength_subtypeVal_comp {γ : ℝ → U} {a b : ℝ} :
     pathELength I γ a b = pathELength I ((Subtype.val : U → M) ∘ γ) a b := by
@@ -477,23 +485,24 @@ variable
     (fun p : M × ℝ ↦ TangentSpace (I.prod 𝓘(ℝ)) p))
 
 variable (a b) in
-/-- The restriction of a metric `G` on `M × ℝ` to the manifold with boundary `M × [a, b]`: the
-pullback of `G` along the inclusion. -/
+/-- The restriction of a metric {lean}`G` on $`M \times \mathbb{R}` to the manifold with boundary
+$`M \times [a, b]`: the pullback of {lean}`G` along the inclusion. -/
 noncomputable def restrictIcc :
     ContMDiffRiemannianMetric (I.prod (𝓡∂ 1)) n (E × EuclideanSpace ℝ (Fin 1))
       (fun p : M × Icc a b ↦ TangentSpace (I.prod (𝓡∂ 1)) p) :=
   G.pullback (Prod.map id Subtype.val) (contMDiff_id.prodMap contMDiff_subtypeVal_Icc)
     fun p ↦ (TauCeti.Manifold.isInvertible_mfderiv_prodMap_id_subtypeVal_Icc p).injective
 
-/-- The restriction of `G` to `M × [a, b]` is the pullback of `G` along the inclusion. -/
+/-- The restriction of {lean}`G` to $`M \times [a, b]` is the pullback of {lean}`G` along the
+inclusion. -/
 theorem restrictIcc_eq_pullback :
     G.restrictIcc a b =
       G.pullback (Prod.map id Subtype.val) (contMDiff_id.prodMap contMDiff_subtypeVal_Icc)
         fun p ↦ (TauCeti.Manifold.isInvertible_mfderiv_prodMap_id_subtypeVal_Icc p).injective :=
   (rfl)
 
-/-- The restriction of `G` to `M × [a, b]` at `(x, t)` is `G` at `(x, t)`, evaluated on the images
-of the tangent vectors under the differential of the inclusion. -/
+/-- The restriction of {lean}`G` to $`M \times [a, b]` at $`(x, t)` is {lean}`G` at $`(x, t)`,
+evaluated on the images of the tangent vectors under the differential of the inclusion. -/
 @[simp]
 theorem restrictIcc_inner (p : M × Icc a b) (v w : TangentSpace (I.prod (𝓡∂ 1)) p) :
     (G.restrictIcc a b).inner p v w =
@@ -503,7 +512,8 @@ theorem restrictIcc_inner (p : M × Icc a b) (v w : TangentSpace (I.prod (𝓡�
   G.pullback_inner _ _ _ p v w
 
 variable {G} in
-/-- The restriction of `G` to `M × [a, b]` at `(x, t)` only depends on `G` at `(x, t)`. -/
+/-- The restriction of {lean}`G` to $`M \times [a, b]` at $`(x, t)` only depends on {lean}`G` at
+$`(x, t)`. -/
 theorem restrictIcc_inner_congr
     {G' : ContMDiffRiemannianMetric (I.prod 𝓘(ℝ)) n (E × ℝ)
       (fun p : M × ℝ ↦ TangentSpace (I.prod 𝓘(ℝ)) p)} {p : M × Icc a b}

@@ -9,55 +9,58 @@ public import TauCeti.Analysis.Normed.Lp.ProdLp
 public import TauCeti.Geometry.Euclidean.Inversion
 public import TauCeti.Geometry.Manifold.Riemannian.Hyperbolic.UpperHalfSpace.Basic
 public import TauCeti.Geometry.Manifold.Riemannian.Isometry.Ext
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The isometry group of the upper half-space model
 
-For `R ≠ 0` and a point `(a, 0)` of the boundary hyperplane `E × {0}`, the Euclidean inversion
-`x ↦ (a, 0) + (R / ‖x - (a, 0)‖) ^ 2 • (x - (a, 0))` preserves the open upper half-space of
-`E × ℝ`. It scales tangent vectors and the height `t` by the same factor
-`(R / ‖x - (a, 0)‖) ^ 2`, so it is an isometry of the hyperbolic metric `(‖dx‖² + dt²) / t²`.
+For $`R \ne 0` and a point $`(a, 0)` of the boundary hyperplane $`E \times \{0\}`, the Euclidean
+inversion $`x \mapsto (a, 0) + (R / \|x - (a, 0)\|)^2 \cdot (x - (a, 0))` preserves the open upper
+half-space of $`E \times \mathbb{R}`. It scales tangent vectors and the height $`t` by the same
+factor $`(R / \|x - (a, 0)\|)^2`, so it is an isometry of the hyperbolic metric
+$`(\|dx\|^2 + dt^2) / t^2`.
 
-Together with the similarities `(x, t) ↦ (c • A x + b, c • t)` of
-`TauCeti.UpperHalfSpace.similarity`, these inversions exhaust the isometry group of the upper
-half-space model when `E` is finite-dimensional: every isometry is a similarity, or a similarity
+Together with the similarities $`(x, t) \mapsto (c \cdot A x + b, c \cdot t)` of
+{name}`TauCeti.UpperHalfSpace.similarity`, these inversions exhaust the isometry group of the upper
+half-space model when $`E` is finite-dimensional: every isometry is a similarity, or a similarity
 followed by one inversion. This is the classical description of the isometries of hyperbolic space
-in the upper half-space model as the Möbius transformations preserving the upper half-space,
-written in an explicit normal form.
-With `E = EuclideanSpace ℝ (Fin 2)` it describes the full isometry group of the hyperbolic model
-geometry `ℍ³`.
+in the upper half-space model as the Möbius transformations preserving the upper half-space, written
+in an explicit normal form. With {forward_lean}`E = EuclideanSpace ℝ (Fin 2)` it describes the full
+isometry group of the hyperbolic model geometry $`\mathbb{H}^3`.
 
 The classification uses that an isometry of a connected Riemannian manifold is determined by its
-value and differential at one point (`TauCeti.RiemannianIsometry.ext_of_mfderiv_eq`). After a
-similarity, an isometry fixes `(0, 1)`, where the hyperbolic metric is the Euclidean one, so its
-differential there is a linear isometry of `E × ℝ`. If that differential fixes the vertical unit
-vector, it is the differential of a linear similarity; otherwise it is the differential of a
-linear similarity followed by the inversion in the sphere through `(0, 1)` whose differential
-exchanges the vertical vector with its image.
+value and differential at one point ({name}`TauCeti.RiemannianIsometry.ext_of_mfderiv_eq`). After a
+similarity, an isometry fixes $`(0, 1)`, where the hyperbolic metric is the Euclidean one, so its
+differential there is a linear isometry of $`E \times \mathbb{R}`. If that differential fixes the
+vertical unit vector, it is the differential of a linear similarity; otherwise it is the
+differential of a linear similarity followed by the inversion in the sphere through $`(0, 1)` whose
+differential exchanges the vertical vector with its image.
 
 ## Main definitions
 
-* `TauCeti.UpperHalfSpace.inversion`: the inversion in the sphere of radius `|R|` centred at the
-  boundary point `(a, 0)`, as an isometry of the upper half-space model.
+* {forward}`TauCeti.UpperHalfSpace.inversion`: the inversion in the sphere of radius $`|R|` centred
+  at the boundary point $`(a, 0)`, as an isometry of the upper half-space model.
 
 ## Main results
 
-* `TauCeti.UpperHalfSpace.tangentSpaceCastModel_mfderiv_inversion`: the differential of an
+* {forward}`TauCeti.UpperHalfSpace.tangentSpaceCastModel_mfderiv_inversion`: the differential of an
   inversion is a positive multiple of a reflection.
-* `TauCeti.UpperHalfSpace.inversion_mul_self`: inversions are involutions.
-* `TauCeti.UpperHalfSpace.inversion_eq_similarity_mul_inversion_mul_similarity`: every inversion
-  is the horizontal translation by `-a`, then the unit inversion about the origin, then the
-  scaling by `R ^ 2` about the origin, then the horizontal translation by `a`.
-* `TauCeti.UpperHalfSpace.exists_eq_similarity_or_exists_eq_inversion_mul_similarity`: every
-  isometry of the upper half-space model with finite-dimensional `E` is a similarity or an
+* {forward}`TauCeti.UpperHalfSpace.inversion_mul_self`: inversions are involutions.
+* {forward}`TauCeti.UpperHalfSpace.inversion_eq_similarity_mul_inversion_mul_similarity`: every
+  inversion is the horizontal translation by $`-a`, then the unit inversion about the origin, then
+  the scaling by $`R^2` about the origin, then the horizontal translation by $`a`.
+* {forward}`TauCeti.UpperHalfSpace.exists_eq_similarity_or_exists_eq_inversion_mul_similarity`:
+  every isometry of the upper half-space model with finite-dimensional $`E` is a similarity or an
   inversion composed with a similarity.
 
 ## References
 
-* J. G. Ratcliffe, *Foundations of Hyperbolic Manifolds*, 3rd ed., Springer GTM 149 (2019),
+* J. G. Ratcliffe, _Foundations of Hyperbolic Manifolds_, 3rd ed., Springer GTM 149 (2019),
   §4.6 (the upper half-space model, whose isometries are the Möbius transformations preserving
   it).
-* J. M. Lee, *Introduction to Riemannian Manifolds*, 2nd ed., Springer GTM 176 (2018),
+* J. M. Lee, _Introduction to Riemannian Manifolds_, 2nd ed., Springer GTM 176 (2018),
   Chapter 3 (the isometries of the upper half-space model) and Proposition 5.22 (an isometry is
   determined by its value and differential at one point).
 -/
@@ -74,15 +77,15 @@ namespace TauCeti.UpperHalfSpace
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
 omit [InnerProductSpace ℝ E] in
-/-- The scale factor `(R / ‖x - (a, 0)‖) ^ 2` of the inversion in the sphere of radius `|R|` about
-`(a, 0)` at the point `x` is positive. -/
+/-- The scale factor $`(R / \|x - (a, 0)\|)^2` of the inversion in the sphere of radius $`|R|` about
+$`(a, 0)` at the point {lean}`x` is positive. -/
 private theorem inversion_factor_pos (a : E) {R : ℝ} (hR : R ≠ 0) (x : UpperHalfSpace E) :
     0 < (R / dist (x : WithLp 2 (E × ℝ)) (WithLp.toLp 2 (a, 0))) ^ 2 := by
   have hd : dist (x : WithLp 2 (E × ℝ)) (WithLp.toLp 2 (a, 0)) ≠ 0 :=
     dist_ne_zero.2 (coe_ne_toLp x a)
   positivity
 
-/-- The underlying map of `inversion a R hR`. -/
+/-- The underlying map of {lean}`inversion a R hR`. -/
 private def inversionMap (a : E) (R : ℝ) (hR : R ≠ 0) (x : UpperHalfSpace E) :
     UpperHalfSpace E :=
   mk (EuclideanGeometry.inversion (WithLp.toLp 2 (a, 0)) R x) (by
@@ -125,10 +128,10 @@ private theorem tangentSpaceCastModel_mfderiv_inversionMap (a : E) (R : ℝ) (hR
     (EuclideanGeometry.hasFDerivAt_inversion (coe_ne_toLp x a))
     (coe_comp_inversionMap a R hR) v
 
-/-- The inversion `x ↦ (a, 0) + (R / ‖x - (a, 0)‖) ^ 2 • (x - (a, 0))` in the sphere of radius
-`|R|` centred at the boundary point `(a, 0)`, as an isometry of the upper half-space model: it
-scales tangent vectors and the height by the same factor `(R / ‖x - (a, 0)‖) ^ 2`.
-Geometrically, it is the hyperbolic reflection in the hemisphere `‖x - (a, 0)‖ = |R|`. -/
+/-- The inversion $`x \mapsto (a, 0) + (R / \|x - (a, 0)\|)^2 \cdot (x - (a, 0))` in the sphere of
+radius $`|R|` centred at the boundary point $`(a, 0)`, as an isometry of the upper half-space model:
+it scales tangent vectors and the height by the same factor $`(R / \|x - (a, 0)\|)^2`.
+Geometrically, it is the hyperbolic reflection in the hemisphere $`\|x - (a, 0)\| = |R|`. -/
 def inversion (a : E) (R : ℝ) (hR : R ≠ 0) : Isom 𝓘(ℝ, WithLp 2 (E × ℝ)) (UpperHalfSpace E) where
   toFun := inversionMap a R hR
   invFun := inversionMap a R hR
@@ -152,30 +155,30 @@ def inversion (a : E) (R : ℝ) (hR : R ≠ 0) : Isom 𝓘(ℝ, WithLp 2 (E × �
       dist_ne_zero.2 (coe_ne_toLp x a)
     field_simp
 
-/-- The coercion of `inversion a R hR` to a function is `inversionMap a R hR`: the coercion of an
-isometry is the `toFun` field of its underlying equivalence. -/
+/-- The coercion of {lean}`inversion a R hR` to a function is {lean}`inversionMap a R hR`: the
+coercion of an isometry is the {name}`Equiv.toFun` field of its underlying equivalence. -/
 private theorem coe_inversion (a : E) (R : ℝ) (hR : R ≠ 0) :
     ⇑(inversion a R hR) = inversionMap a R hR :=
   (rfl)
 
-/-- The isometry `inversion a R hR` is the Euclidean inversion in the sphere of radius `|R|` about
-`(a, 0)`. -/
+/-- The isometry {lean}`inversion a R hR` is the Euclidean inversion in the sphere of radius $`|R|`
+about $`(a, 0)`. -/
 @[simp]
 theorem coe_inversion_apply (a : E) (R : ℝ) (hR : R ≠ 0) (x : UpperHalfSpace E) :
     (inversion a R hR x : WithLp 2 (E × ℝ)) =
       EuclideanGeometry.inversion (WithLp.toLp 2 (a, 0)) R x := by
   rw [coe_inversion, coe_inversionMap]
 
-/-- The inversion `inversion a R hR` multiplies the height of `x` by
-`(R / ‖x - (a, 0)‖) ^ 2`. -/
+/-- The inversion {lean}`inversion a R hR` multiplies the height of {lean}`x` by
+$`(R / \|x - (a, 0)\|)^2`. -/
 @[simp]
 theorem height_inversion_apply (a : E) (R : ℝ) (hR : R ≠ 0) (x : UpperHalfSpace E) :
     height (inversion a R hR x) =
       (R / dist (x : WithLp 2 (E × ℝ)) (WithLp.toLp 2 (a, 0))) ^ 2 * height x := by
   rw [coe_inversion, height_inversionMap]
 
-/-- The differential of `inversion a R hR` at `x` is `(R / ‖x - (a, 0)‖) ^ 2` times the
-reflection in the hyperplane orthogonal to `x - (a, 0)`. -/
+/-- The differential of {lean}`inversion a R hR` at {lean}`x` is $`(R / \|x - (a, 0)\|)^2` times the
+reflection in the hyperplane orthogonal to $`x - (a, 0)`. -/
 theorem tangentSpaceCastModel_mfderiv_inversion (a : E) (R : ℝ) (hR : R ≠ 0)
     (x : UpperHalfSpace E) (v : TangentSpace 𝓘(ℝ, WithLp 2 (E × ℝ)) x) :
     tangentSpaceCastModel 𝓘(ℝ, WithLp 2 (E × ℝ)) (inversion a R hR x)
@@ -204,9 +207,9 @@ theorem inversion_mul_self (a : E) (R : ℝ) (hR : R ≠ 0) :
 theorem inversion_inv (a : E) (R : ℝ) (hR : R ≠ 0) : (inversion a R hR)⁻¹ = inversion a R hR :=
   inv_eq_of_mul_eq_one_left (inversion_mul_self a R hR)
 
-/-- The inversion in the sphere of radius `|R|` about `(a, 0)` is the composite of the horizontal
-translation by `-a`, the inversion in the unit sphere about the origin, the scaling by `R ^ 2`
-about the origin, and the horizontal translation by `a`, in that order. -/
+/-- The inversion in the sphere of radius $`|R|` about $`(a, 0)` is the composite of the horizontal
+translation by $`-a`, the inversion in the unit sphere about the origin, the scaling by $`R^2`
+about the origin, and the horizontal translation by {lean}`a`, in that order. -/
 theorem inversion_eq_similarity_mul_inversion_mul_similarity (a : E) (R : ℝ) (hR : R ≠ 0) :
     inversion a R hR =
       similarity (R ^ 2) (sq_pos_of_ne_zero hR) (.refl ℝ E) a * inversion 0 1 one_ne_zero *
@@ -233,7 +236,7 @@ theorem inversion_eq_similarity_mul_inversion_mul_similarity (a : E) (R : ℝ) (
 
 section Classification
 
-/-- The differential of an isometry at `(0, 1)`, read in the model `E × ℝ`. -/
+/-- The differential of an isometry at $`(0, 1)`, read in the model $`E \times \mathbb{R}`. -/
 private def mfderivBase (Φ : Isom 𝓘(ℝ, WithLp 2 (E × ℝ)) (UpperHalfSpace E)) :
     WithLp 2 (E × ℝ) →L[ℝ] WithLp 2 (E × ℝ) :=
   (tangentSpaceCastModel 𝓘(ℝ, WithLp 2 (E × ℝ)) (Φ basePoint) :
@@ -249,8 +252,8 @@ private theorem mfderivBase_apply
         ((tangentSpaceCastModel 𝓘(ℝ, WithLp 2 (E × ℝ)) basePoint).symm p)) := by
   simp only [mfderivBase, ContinuousLinearMap.comp_apply, ContinuousLinearEquiv.coe_coe]
 
-/-- An isometry fixing `(0, 1)` has a Euclidean linear isometry as differential there, since the
-hyperbolic metric at height `1` is the Euclidean one. -/
+/-- An isometry fixing $`(0, 1)` has a Euclidean linear isometry as differential there, since the
+hyperbolic metric at height $`1` is the Euclidean one. -/
 private theorem inner_mfderivBase {Φ : Isom 𝓘(ℝ, WithLp 2 (E × ℝ)) (UpperHalfSpace E)}
     (he : Φ basePoint = basePoint) (p q : WithLp 2 (E × ℝ)) :
     inner ℝ (mfderivBase Φ p) (mfderivBase Φ q) = inner ℝ p q := by
@@ -264,8 +267,9 @@ private theorem inner_mfderivBase {Φ : Isom 𝓘(ℝ, WithLp 2 (E × ℝ)) (Upp
   rw [mfderivBase_apply, mfderivBase_apply]
   exact h
 
-/-- For a unit vector `u` of height less than `1`, the reflection in the hyperplane orthogonal to
-`(0, 1) - (a, 0)`, with `a = (1 - u.snd)⁻¹ • u.fst`, sends `u` to the vertical vector `(0, 1)`. -/
+/-- For a unit vector {lean}`u` of height less than $`1`, the reflection in the hyperplane
+orthogonal to $`(0, 1) - (a, 0)`, with $`a = ` {lean}`(1 - u.snd)⁻¹ • u.fst`, sends {lean}`u` to the
+vertical vector $`(0, 1)`. -/
 private theorem reflection_apply_eq_toLp_zero_one {u : WithLp 2 (E × ℝ)} (hnorm : ‖u‖ = 1)
     (hs : u.snd < 1) :
     (ℝ ∙ (WithLp.toLp 2 ((0 : E), (1 : ℝ)) -
@@ -283,8 +287,8 @@ private theorem reflection_apply_eq_toLp_zero_one {u : WithLp 2 (E × ℝ)} (hno
 
 variable [FiniteDimensional ℝ E]
 
-/-- An isometry fixing `(0, 1)` whose differential there fixes the vertical unit vector is a
-linear isometry of `E` acting on the first coordinate. -/
+/-- An isometry fixing $`(0, 1)` whose differential there fixes the vertical unit vector is a
+linear isometry of {lean}`E` acting on the first coordinate. -/
 private theorem exists_eq_similarity_of_mfderivBase
     {Φ : Isom 𝓘(ℝ, WithLp 2 (E × ℝ)) (UpperHalfSpace E)} (he : Φ basePoint = basePoint)
     (hv : mfderivBase Φ (WithLp.toLp 2 (0, 1)) = WithLp.toLp 2 (0, 1)) :
@@ -326,8 +330,8 @@ private theorem exists_eq_similarity_of_mfderivBase
         basePoint v)
     exact (hL v).trans h.symm
 
-/-- An isometry fixing `(0, 1)` is a linear isometry of `E` acting on the first coordinate,
-possibly followed by an inversion in a sphere through `(0, 1)` centred on the boundary. -/
+/-- An isometry fixing $`(0, 1)` is a linear isometry of {lean}`E` acting on the first coordinate,
+possibly followed by an inversion in a sphere through $`(0, 1)` centred on the boundary. -/
 private theorem eq_similarity_or_eq_inversion_mul_similarity_of_apply_basePoint
     {Φ : Isom 𝓘(ℝ, WithLp 2 (E × ℝ)) (UpperHalfSpace E)} (he : Φ basePoint = basePoint) :
     (∃ A : E ≃ₗᵢ[ℝ] E, Φ = similarity 1 one_pos A 0) ∨
@@ -376,10 +380,10 @@ private theorem eq_similarity_or_eq_inversion_mul_similarity_of_apply_basePoint
   obtain ⟨A, hA⟩ := exists_eq_similarity_of_mfderivBase hfix hv
   exact ⟨a, _, hR, A, by rw [← hA, ← mul_assoc, inversion_mul_self, one_mul]⟩
 
-/-- **Isometries of the upper half-space model.** When `E` is finite-dimensional, every isometry
+/-- *Isometries of the upper half-space model.* When {lean}`E` is finite-dimensional, every isometry
 of the upper half-space model of hyperbolic space is either a similarity
-`(x, t) ↦ (c • A x + b, c • t)` or such a similarity followed by the inversion in a sphere centred
-on the boundary hyperplane `t = 0`. -/
+$`(x, t) \mapsto (c \cdot A x + b, c \cdot t)` or such a similarity followed by the inversion in a
+sphere centred on the boundary hyperplane $`t = 0`. -/
 theorem exists_eq_similarity_or_exists_eq_inversion_mul_similarity
     (Φ : Isom 𝓘(ℝ, WithLp 2 (E × ℝ)) (UpperHalfSpace E)) :
     (∃ (c : ℝ) (hc : 0 < c) (A : E ≃ₗᵢ[ℝ] E) (b : E), Φ = similarity c hc A b) ∨

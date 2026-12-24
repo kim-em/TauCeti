@@ -18,65 +18,74 @@ import TauCeti.Geometry.Manifold.Flow.Complete
 import TauCeti.Geometry.Manifold.IntegralCurve.Basic
 import TauCeti.Geometry.Manifold.MFDeriv.Curve
 import TauCeti.Geometry.Manifold.SmoothEmbedding.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Transport of the levels of a proper map along a segment of regular values
 
-Let `μ : M → F` be a smooth proper map from a boundaryless manifold to a finite-dimensional real
-vector space, and let `c₀, c₁ ∈ F` be joined by a segment lying in an open set `U` of values over
-which every point is a regular point of `μ`, such as a chamber of regular values of a moment map.
-This file constructs a smooth flow `ψ` on `M` which moves the levels over the segment along it at
-unit speed: writing `c_s = c₀ + s (c₁ - c₀)`,
+Let $`\mu : M \to F` be a smooth proper map from a boundaryless manifold to a finite-dimensional
+real vector space, and let $`c_0, c_1 \in F` be joined by a segment lying in an open set $`U` of
+values over which every point is a regular point of $`\mu`, such as a chamber of regular values of a
+moment map. This file constructs a smooth flow $`\psi` on $`M` which moves the levels over the
+segment along it at unit speed: writing $`c_s = c_0 + s (c_1 - c_0)`,
 
-`μ (ψ_(b - a) x) = c_b` whenever `μ x = c_a` and `a, b ∈ [0, 1]`,
+$`\mu (\psi_{b - a} x) = c_b` whenever $`\mu x = c_a` and $`a, b \in [0, 1]`,
 
-so `ψ_(b - a)` maps the level `μ⁻¹(c_a)` bijectively onto the level `μ⁻¹(c_b)`, with inverse
-`ψ_(a - b)`. The flow commutes with every symmetry of `μ` that is an isometry of a chosen metric.
-For a compact group acting smoothly and preserving `μ`, the flow can therefore be chosen
-equivariant, `ψ_t (g • x) = g • ψ_t x`
-(`TauCeti.Manifold.exists_equivariant_flow_apply_eq_add_smul`).
-On the level `μ⁻¹(c₀)`, the map `(x, t) ↦ ψ_t x` for `t ∈ [0, 1]` moves `μ` linearly from `c₀` to
-`c₁`, commutes with the action, and its differential carries each fundamental vector field of the
-action to itself (`TauCeti.mfderiv_fundamentalVectorField_of_map_smul`). Restricted to levels
-that carry manifold structures for which their inclusions are smooth embeddings, such as regular
-levels, the time-one map is a `G`-equivariant diffeomorphism `μ⁻¹(c₀) ≃ μ⁻¹(c₁)`, and
-`(z, t) ↦ ψ_t z` is a smooth equivariant homotopy from the inclusion of `μ⁻¹(c₀)` to that of
-`μ⁻¹(c₁)` composed with this diffeomorphism
-(`TauCeti.Manifold.exists_equivariant_diffeomorph_levels`). This homotopy is the input of the
-Duistermaat–Heckman variation of reduced forms
-(`TauCeti.SmoothTwoForm.IsMomentMap.homotopyOperator_mpullback_apply_eq_neg`). For a moment map
-read in a basis of its Lie algebra, with the levels presented as images of equivariant smooth
-embeddings, the same restriction is
-`TauCeti.SmoothTwoForm.IsMomentMap.exists_equivariant_diffeomorph_and_homotopy`, and for the
-regular levels themselves `exists_equivariant_diffeomorph_levelSubMulAction_and_homotopy` in the
-namespace `TauCeti.SmoothTwoForm.IsEquivariantMomentMap`, both in
-`TauCeti.Geometry.Symplectic.Hamiltonian.Reduction.LevelFlow`.
+so $`\psi_{b - a}` maps the level $`\mu^{-1}(c_a)` bijectively onto the level $`\mu^{-1}(c_b)`, with
+inverse $`\psi_{a - b}`. The flow commutes with every symmetry of $`\mu` that is an isometry of a
+chosen metric. For a compact group acting smoothly and preserving $`\mu`, the flow can therefore be
+chosen equivariant, $`\psi_t (g \cdot x) = g \cdot \psi_t x`
+({forward}`TauCeti.Manifold.exists_equivariant_flow_apply_eq_add_smul`). On the level
+$`\mu^{-1}(c_0)`, the map $`(x, t) \mapsto \psi_t x` for $`t \in [0, 1]` moves $`\mu` linearly from
+$`c_0` to $`c_1`, commutes with the action, and its differential carries each fundamental vector
+field of the action to itself
+({name (scope := "TauCeti.Geometry.Lie.FundamentalVectorField")}`TauCeti.mfderiv_fundamentalVectorField_of_map_smul`).
+Restricted to levels that carry manifold structures for which their inclusions are smooth
+embeddings, such as regular levels, the time-one map is a $`G`-equivariant diffeomorphism
+$`\mu^{-1}(c_0) \simeq \mu^{-1}(c_1)`, and $`(z, t) \mapsto \psi_t z` is a smooth equivariant
+homotopy from the inclusion of $`\mu^{-1}(c_0)` to that of $`\mu^{-1}(c_1)` composed with this
+diffeomorphism ({forward}`TauCeti.Manifold.exists_equivariant_diffeomorph_levels`). This homotopy is
+the input of the Duistermaat–Heckman variation of reduced forms
+({name (scope := "TauCeti.Geometry.Symplectic.Manifold.DuistermaatHeckman.Variation")}`TauCeti.SmoothTwoForm.IsMomentMap.homotopyOperator_mpullback_apply_eq_neg`).
+For a moment map read in a basis of its Lie algebra, with the levels presented as images of
+equivariant smooth embeddings, the same restriction is
+{name (scope := "TauCeti.Geometry.Symplectic.Hamiltonian.Reduction.LevelFlow")}`TauCeti.SmoothTwoForm.IsMomentMap.exists_equivariant_diffeomorph_and_homotopy`,
+and for the regular levels themselves
+{name (scope := "TauCeti.Geometry.Symplectic.Hamiltonian.Reduction.LevelFlow") (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.exists_equivariant_diffeomorph_levelSubMulAction_and_homotopy)}`exists_equivariant_diffeomorph_levelSubMulAction_and_homotopy`
+in the namespace
+{name (scope := "TauCeti.Geometry.Symplectic.Hamiltonian.EquivariantMomentMap.Basic")}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap`,
+both in {module -checked}`TauCeti.Geometry.Symplectic.Hamiltonian.Reduction.LevelFlow`.
 
-The flow is that of the vector field `V = ρ(μ) gradientLift I μ (c₁ - c₀)`: the gradient lift of
-the direction `c₁ - c₀` (`TauCeti.Manifold.gradientLift`), cut off by a smooth bump `ρ` on `F`
-which is `1` on the segment and supported in a compact neighbourhood of it inside `U`. It is smooth
+The flow is that of the vector field
+$`V = \rho(\mu) \operatorname{gradientLift}(I, \mu, c_1 - c_0)`: the gradient lift of the direction
+$`c_1 - c_0` ({name}`TauCeti.Manifold.gradientLift`), cut off by a smooth bump $`\rho` on $`F` which
+is $`1` on the segment and supported in a compact neighbourhood of it inside $`U`. It is smooth
 because the gradient lift is smooth near regular points, and complete because it vanishes off the
-compact preimage of the support of `ρ`. Along a flow line, `μ` solves the Lipschitz equation
-`y' = ρ(y) (c₁ - c₀)`, which the straight line `s ↦ c_s`, `s ∈ [0, 1]`, also solves; by uniqueness
-of solutions a flow line through `μ⁻¹(c_a)` follows that line. An isometry preserving `μ` preserves
-the gradient lift (`TauCeti.Manifold.mfderiv_gradientLift`) and the bump `ρ ∘ μ`, so it maps flow
-lines to flow lines.
+compact preimage of the support of $`\rho`. Along a flow line, $`\mu` solves the Lipschitz equation
+$`y' = \rho(y) (c_1 - c_0)`, which the straight line $`s \mapsto c_s`, $`s \in [0, 1]`, also solves;
+by uniqueness of solutions a flow line through $`\mu^{-1}(c_a)` follows that line. An isometry
+preserving $`\mu` preserves the gradient lift ({name}`TauCeti.Manifold.mfderiv_gradientLift`) and
+the bump $`\rho \circ \mu`, so it maps flow lines to flow lines.
 
 ## Main results
 
-* `TauCeti.Manifold.exists_flow_apply_eq_add_smul`: for a smooth Riemannian metric, a smooth flow
-  moving the levels over the segment along it and commuting with the isometries preserving `μ`.
-* `TauCeti.Manifold.exists_equivariant_flow_apply_eq_add_smul`: for a smooth action of a compact
-  group preserving `μ`, a smooth equivariant flow moving the levels over the segment along it.
-* `TauCeti.Manifold.exists_equivariant_diffeomorph_levels`: the levels over the endpoints of the
-  segment are equivariantly diffeomorphic, through an equivariant homotopy along which `μ` moves
-  linearly.
+* {forward}`TauCeti.Manifold.exists_flow_apply_eq_add_smul`: for a smooth Riemannian metric, a
+  smooth flow moving the levels over the segment along it and commuting with the isometries
+  preserving $`\mu`.
+* {forward}`TauCeti.Manifold.exists_equivariant_flow_apply_eq_add_smul`: for a smooth action of a
+  compact group preserving $`\mu`, a smooth equivariant flow moving the levels over the segment
+  along it.
+* {forward}`TauCeti.Manifold.exists_equivariant_diffeomorph_levels`: the levels over the endpoints
+  of the segment are equivariantly diffeomorphic, through an equivariant homotopy along which $`\mu`
+  moves linearly.
 
 ## References
 
 * J. J. Duistermaat and G. J. Heckman, *On the variation in the cohomology of the symplectic form
   of the reduced phase space*, Inventiones Mathematicae 69 (1982), 259–268, Section 2.
-* A. Cannas da Silva, *Lectures on Symplectic Geometry*, Lecture Notes in Mathematics 1764,
+* A. Cannas da Silva, _Lectures on Symplectic Geometry_, Lecture Notes in Mathematics 1764,
   Springer, 2001, Section 30.3.
 -/
 
@@ -95,9 +104,10 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
   {μ : M → F} {U : Set F} {c₀ c₁ : F}
 
-/-- A solution of `y' = ρ(y) w`, for a bump `ρ` equal to `1` on the segment `[c₀, c₀ + w]`,
-which passes through the point `c₀ + a w` of the segment at time `a ∈ [0, 1]` runs along the
-segment at unit speed: `y b = c₀ + b w` for every `b ∈ [0, 1]`. -/
+/-- A solution of $`y' = \rho(y) w`, for a bump {lean}`ρ` equal to $`1` on the segment
+$`[c_0, c_0 + w]`, which passes through the point $`c_0 + a w` of the segment at time
+$`a \in [0, 1]` runs along the segment at unit speed: $`y b = c_0 + b w` for every $`b \in [0, 1]`.
+-/
 private theorem apply_eq_add_smul_of_hasDerivAt {ρ : F → ℝ} {w : F} {C : NNReal}
     (hC : LipschitzWith C fun z ↦ ρ z • w) (hρ1 : ∀ s ∈ Icc (0 : ℝ) 1, ρ (c₀ + s • w) = 1)
     {y : ℝ → F} (hy : ∀ s, HasDerivAt y (ρ (y s) • w) s) {a b : ℝ} (ha : a ∈ Icc (0 : ℝ) 1)
@@ -124,11 +134,11 @@ section Riemannian
 
 variable [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
 
-/-- The gradient lift of `w` cut off by `ρ ∘ μ`. -/
+/-- The gradient lift of {lean}`w` cut off by $`\rho \circ \mu`. -/
 private def cutoffLift (μ : M → F) (ρ : F → ℝ) (w : F) (x : M) : TangentSpace I x :=
   ρ (μ x) • gradientLift I μ w x
 
-/-- The differential of `μ` along the cut-off gradient lift is `ρ(μ x) w`. -/
+/-- The differential of {lean}`μ` along the cut-off gradient lift is $`\rho(\mu x) w`. -/
 private theorem mvfderiv_cutoffLift {ρ : F → ℝ} (hρU : tsupport ρ ⊆ U)
     (hreg : ∀ x, μ x ∈ U → IsRegularPoint I 𝓘(ℝ, F) μ x) (w : F) (x : M) :
     mvfderiv I μ x (cutoffLift μ ρ w x) = ρ (μ x) • w := by
@@ -137,7 +147,7 @@ private theorem mvfderiv_cutoffLift {ρ : F → ℝ} (hρU : tsupport ρ ⊆ U)
   have hρ0 : ρ (μ x) = 0 := image_eq_zero_of_notMem_tsupport fun h ↦ hx (hρU h)
   rw [cutoffLift, hρ0, zero_smul, zero_smul, map_zero]
 
-/-- An isometry preserving `μ` preserves the cut-off gradient lift. -/
+/-- An isometry preserving {lean}`μ` preserves the cut-off gradient lift. -/
 private theorem mfderiv_cutoffLift {ρ : F → ℝ} (hμ : ContMDiff I 𝓘(ℝ, F) ∞ μ)
     {f : M → M} (hf : MDifferentiable I I f)
     (hinner : ∀ x (v w : TangentSpace I x),
@@ -151,7 +161,7 @@ private theorem mfderiv_cutoffLift {ρ : F → ℝ} (hμ : ContMDiff I 𝓘(ℝ,
 variable [IsManifold I ∞ M] [IsContMDiffRiemannianBundle I ∞ E (fun x : M ↦ TangentSpace I x)]
   [FiniteDimensional ℝ F]
 
-/-- The cut-off gradient lift is smooth when `ρ ∘ μ` is supported over regular values. -/
+/-- The cut-off gradient lift is smooth when $`\rho \circ \mu` is supported over regular values. -/
 private theorem contMDiff_cutoffLift (hμ : ContMDiff I 𝓘(ℝ, F) ∞ μ) {ρ : F → ℝ}
     (hρ : ContDiff ℝ ∞ ρ) (hρU : tsupport ρ ⊆ U)
     (hreg : ∀ x, μ x ∈ U → IsRegularPoint I 𝓘(ℝ, F) μ x) (w : F) :
@@ -170,14 +180,14 @@ private theorem contMDiff_cutoffLift (hμ : ContMDiff I 𝓘(ℝ, F) ∞ μ) {ρ
 
 variable [T2Space M] [BoundarylessManifold I M]
 
-/-- **Transport of levels along a segment of regular values.** Let `μ : M → F` be a smooth proper
-map from a boundaryless Riemannian manifold with a smooth metric, and let the segment
-`[c₀, c₁]` lie in an open set `U` of values over which every point is a regular point of `μ`. Then
-there is a smooth flow `ψ` on `M` which moves the levels over the segment along it at unit speed:
-if `μ x = c₀ + a (c₁ - c₀)` and `a, b ∈ [0, 1]`, then `μ (ψ_(b - a) x) = c₀ + b (c₁ - c₀)`. In
-particular `ψ_1` maps `μ⁻¹(c₀)` bijectively onto `μ⁻¹(c₁)`. The flow commutes with every
-differentiable map `f` preserving `μ` whose differential preserves the inner product:
-`f (ψ_t x) = ψ_t (f x)`. -/
+/-- *Transport of levels along a segment of regular values.* Let $`\mu : M \to F` be a smooth proper
+map from a boundaryless Riemannian manifold with a smooth metric, and let the segment $`[c_0, c_1]`
+lie in an open set {lean}`U` of values over which every point is a regular point of {lean}`μ`. Then
+there is a smooth flow $`\psi` on {lean}`M` which moves the levels over the segment along it at unit
+speed: if $`\mu x = c_0 + a (c_1 - c_0)` and $`a, b \in [0, 1]`, then
+$`\mu (\psi_{b - a} x) = c_0 + b (c_1 - c_0)`. In particular $`\psi_1` maps $`\mu^{-1}(c_0)`
+bijectively onto $`\mu^{-1}(c_1)`. The flow commutes with every differentiable map $`f` preserving
+{lean}`μ` whose differential preserves the inner product: $`f(\psi_t(x)) = \psi_t(f(x))`. -/
 theorem exists_flow_apply_eq_add_smul (hμ : ContMDiff I 𝓘(ℝ, F) ∞ μ) (hμp : IsProperMap μ)
     (hU : IsOpen U) (hreg : ∀ x, μ x ∈ U → IsRegularPoint I 𝓘(ℝ, F) μ x)
     (hseg : segment ℝ c₀ c₁ ⊆ U) :
@@ -227,12 +237,13 @@ theorem exists_flow_apply_eq_add_smul (hμ : ContMDiff I 𝓘(ℝ, F) ∞ μ) (h
 
 end Riemannian
 
-/-- **Equivariant transport of levels along a segment of regular values.** Let a compact group `G`
-act smoothly on a σ-compact boundaryless manifold `M`, and let `μ : M → F` be a smooth proper
-`G`-invariant map. If the segment `[c₀, c₁]` lies in an open set `U` of values over which every
-point is a regular point of `μ`, there is a smooth `G`-equivariant flow `ψ` on `M`,
-`ψ_t (g • x) = g • ψ_t x`, which moves the levels over the segment along it at unit speed: if
-`μ x = c₀ + a (c₁ - c₀)` and `a, b ∈ [0, 1]`, then `μ (ψ_(b - a) x) = c₀ + b (c₁ - c₀)`. -/
+/-- *Equivariant transport of levels along a segment of regular values.* Let a compact group
+{lean}`G` act smoothly on a σ-compact boundaryless manifold {lean}`M`, and let $`\mu : M \to F` be a
+smooth proper {lean}`G`-invariant map. If the segment $`[c_0, c_1]` lies in an open set {lean}`U` of
+values over which every point is a regular point of {lean}`μ`, there is a smooth
+{lean}`G`-equivariant flow $`\psi` on {lean}`M`, $`\psi_t (g \cdot x) = g \cdot \psi_t x`, which
+moves the levels over the segment along it at unit speed: if $`\mu x = c_0 + a (c_1 - c_0)` and
+$`a, b \in [0, 1]`, then $`\mu (\psi_{b - a} x) = c_0 + b (c_1 - c_0)`. -/
 theorem exists_equivariant_flow_apply_eq_add_smul [IsManifold I ∞ M] [T2Space M]
     [BoundarylessManifold I M] [SigmaCompactSpace M] [FiniteDimensional ℝ F]
     {E' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E']
@@ -253,18 +264,20 @@ theorem exists_equivariant_flow_apply_eq_add_smul [IsManifold I ∞ M] [T2Space 
     ((ContMDiffSMul.contMDiff_const_smul (I := J) (I' := I) (M := M) (n := ∞) g).mdifferentiable
       (by simp)) (hinner g) (funext fun y ↦ hμG g y) t x).symm⟩
 
-/-- **Equivariant identification of the levels over a segment of regular values.** Let a compact
-group `G` act smoothly on a σ-compact boundaryless manifold `M`, let `μ : M → F` be a smooth proper
-`G`-invariant map, and let the segment `[c₀, c₁]` lie in an open set `U` of values over which every
-point is a regular point of `μ`. Let the levels `L₀ = {x // p₀ x}` and `L₁ = {x // p₁ x}`, with
-`p_i x ↔ μ x = c_i`, carry manifold structures for which their inclusions into `M` are smooth
-embeddings, and actions of `G` for which the inclusions are equivariant.
+/-- *Equivariant identification of the levels over a segment of regular values.* Let a compact group
+{lean}`G` act smoothly on a σ-compact boundaryless manifold {lean}`M`, let $`\mu : M \to F` be a
+smooth proper {lean}`G`-invariant map, and let the segment $`[c_0, c_1]` lie in an open set
+{lean}`U` of values over which every point is a regular point of {lean}`μ`. Let the levels $`L_0 =`
+{lean}`{x // p₀ x}` and $`L_1 =` {lean}`{x // p₁ x}`, with $`p_i x \leftrightarrow \mu x = c_i`,
+carry manifold structures for which their inclusions into {lean}`M` are smooth embeddings, and
+actions of {lean}`G` for which the inclusions are equivariant.
 
-Then there are a `G`-equivariant diffeomorphism `e : L₀ ≃ L₁` and a smooth `G`-equivariant homotopy
-`Φ : L₀ × [0, 1] → M` from the inclusion of `L₀` to the inclusion of `L₁` composed with `e`, along
-which `μ` moves linearly from `c₀` to `c₁`: `μ (Φ (z, t)) = c₀ + t (c₁ - c₀)`. Both come from the
-flow `ψ` of `TauCeti.Manifold.exists_equivariant_flow_apply_eq_add_smul`, as `Φ (z, t) = ψ_t z` and
-`e z = ψ_1 z`. -/
+Then there are a {lean}`G`-equivariant diffeomorphism $`e : L_0 \simeq L_1` and a smooth
+{lean}`G`-equivariant homotopy $`\Phi : L_0 \times [0, 1] \to M` from the inclusion of $`L_0` to the
+inclusion of $`L_1` composed with $`e`, along which {lean}`μ` moves linearly from {lean}`c₀` to
+{lean}`c₁`: $`\mu (\Phi (z, t)) = c_0 + t (c_1 - c_0)`. Both come from the flow $`\psi` of
+{name}`TauCeti.Manifold.exists_equivariant_flow_apply_eq_add_smul`, as $`\Phi (z, t) = \psi_t z` and
+$`e z = \psi_1 z`. -/
 theorem exists_equivariant_diffeomorph_levels [IsManifold I ∞ M] [T2Space M]
     [BoundarylessManifold I M] [SigmaCompactSpace M] [FiniteDimensional ℝ F]
     {E' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E']

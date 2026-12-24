@@ -11,6 +11,8 @@ public import TauCeti.Topology.Circle.Loop
 import TauCeti.Geometry.Manifold.Instances.Sphere.Basic
 import TauCeti.Topology.EMetricSpace.BoundedVariation
 
+set_option doc.verso true
+
 /-!
 # Length of a regular free loop
 
@@ -19,7 +21,7 @@ length over a full turn in the angular parameter.
 
 ## References
 
-* J. Morgan and G. Tian, *Ricci Flow and the Poincaré Conjecture*, §18.4.2.
+* J. Morgan and G. Tian, _Ricci Flow and the Poincaré Conjecture_, §18.4.2.
 * https://github.com/frenzymath/lean-eval-submissions
 * https://github.com/frenzymath/PoincareConjecture
 -/

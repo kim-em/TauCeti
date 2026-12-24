@@ -31,21 +31,22 @@ circle-valued loop on a sufficiently small circle about $`0` satisfying the form
 
 $`\zeta \mapsto \langle t_0, X / \|X\| \rangle + \langle t_1, X / \|X\| \rangle i` at $`g(r \zeta)`.
 
-Every such loop has degree {name}`TauCeti.zeroSign` applied to $`I`, $`X` and $`p`, the sign of the determinant of the derivative
-of $`X` at $`p` ({forward}`TauCeti.eventually_degree_toBasedLoop_eq_zeroSign`). So the index of a
-nondegenerate zero, defined by the sign of the Jacobian, is the winding number of the field around
-the zero, measured by any such loop in a positively oriented frame.
+Every such loop has degree {name}`TauCeti.zeroSign` applied to $`I`, $`X` and $`p`, the sign of the
+determinant of the derivative of $`X` at $`p`
+({forward}`TauCeti.eventually_degree_toBasedLoop_eq_zeroSign`). So the index of a nondegenerate
+zero, defined by the sign of the Jacobian, is the winding number of the field around the zero,
+measured by any such loop in a positively oriented frame.
 
-The frame coefficients $`c = \langle t_0, X \rangle + \langle t_1, X \rangle i` of $`X`, composed with $`g`, form a map of the
-plane vanishing at $`0`. The metric-pairing product rule at a zero
+The frame coefficients $`c = \langle t_0, X \rangle + \langle t_1, X \rangle i` of $`X`, composed
+with $`g`, form a map of the plane vanishing at $`0`. The metric-pairing product rule at a zero
 ({name}`MDifferentiableAt.hasFDerivAt_inner_add_inner_mul_I_comp_of_eq_zero`) gives the derivative
-of $`c \circ g` as $`A \circ DX \circ dg`, where $`DX` is the linearization of $`X` at $`p`, its chart
-derivative `TauCeti.vectorFieldChartDerivative I X p`
+of $`c \circ g` as $`A \circ DX \circ dg`, where $`DX` is the linearization of $`X` at $`p`, its
+chart derivative {name}`TauCeti.vectorFieldChartDerivative` of $`X` at $`p`
 ({name}`TauCeti.sectionLinearization_apply_eq_vectorFieldChartDerivative`), and
-$`A(v) = \langle t_0(p), v \rangle + \langle t_1(p), v \rangle i`. Only continuity of the frame and metric enters this rule. The
-determinant is $`\det DX` times the determinant of $`dg` read in the frame at $`p`. The second factor
-is positive, because $`g` preserves orientation and the frame is positively oriented. The planar
-theorem
+$`A(v) = \langle t_0(p), v \rangle + \langle t_1(p), v \rangle i`. Only continuity of the frame and
+metric enters this rule. The determinant is $`\det DX` times the determinant of $`dg` read in the
+frame at $`p`. The second factor is positive, because $`g` preserves orientation and the frame is
+positively oriented. The planar theorem
 {name (scope := "TauCeti.Analysis.Complex.NondegenerateZeroDegree")}`HasFDerivAt.eventually_degree_toBasedLoop_eq_sign_det`,
 in its form for sections
 ({name}`MDifferentiableAt.eventually_degree_toBasedLoop_eq_sign_det_of_eq_zero`), then computes the
@@ -54,8 +55,9 @@ $`c / \|X\|` along the circle and has norm one, which forces $`\|c\| = \|X\|` th
 
 This is the step of Chern's proof of the Gauss–Bonnet theorem that identifies the integral of the
 angle form around a zero of $`X`, $`-2\pi` times the degree of this loop
-({name (scope := "TauCeti.Geometry.Manifold.DifferentialForm.Integration.Winding")}`TauCeti.integralTopForm_mextDeriv_ofFunction_wedge_eq_neg_two_pi_mul_degree`), with $`-2\pi` times
-the index {name}`TauCeti.zeroSign` applied to $`I`, $`X` and $`p` that the Poincaré–Hopf theorem sums
+({name (scope := "TauCeti.Geometry.Manifold.DifferentialForm.Integration.Winding")}`TauCeti.integralTopForm_mextDeriv_ofFunction_wedge_eq_neg_two_pi_mul_degree`),
+with $`-2\pi` times the index {name}`TauCeti.zeroSign` applied to $`I`, $`X` and $`p` that the
+Poincaré–Hopf theorem sums
 ({name (scope := "TauCeti.Geometry.Manifold.Morse.PoincareHopf")}`TauCeti.IsMorse.finsum_sign_det_vectorFieldChartDerivative_mgradient`).
 
 ## Main results
@@ -154,7 +156,8 @@ private theorem det_framePairing_comp_pos (o : Manifold.Orientation I M (Fin 2))
 oriented at {lean}`p`, and let $`D : \mathbb{R}^2 \simeq T_p M` preserve orientation. If
 $`Dh = D \circ e` for the identification $`e` of $`\mathbb{C}` with $`\mathbb{R}^2` by
 {name}`Complex.orthonormalBasisOneI`, then for every endomorphism {lean}`K` of the model space, the
-map $`w \mapsto \langle t_0(p), K(Dh(w)) \rangle + \langle t_1(p), K(Dh(w)) \rangle i` has determinant of the sign of $`\det K`. -/
+map $`w \mapsto \langle t_0(p), K(Dh(w)) \rangle + \langle t_1(p), K(Dh(w)) \rangle i` has
+determinant of the sign of $`\det K`. -/
 private theorem sign_det_frameCoeff_comp (o : Manifold.Orientation I M (Fin 2))
     (hor : 0 < riemannianVolumeForm o p ![t 0 p, t 1 p])
     (D : EuclideanSpace ℝ (Fin 2) ≃L[ℝ] TangentSpace I p)

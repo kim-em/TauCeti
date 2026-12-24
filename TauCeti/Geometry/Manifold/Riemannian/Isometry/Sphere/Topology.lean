@@ -10,10 +10,12 @@ public import TauCeti.Geometry.Manifold.Riemannian.Isometry.Topology
 public import TauCeti.Geometry.Manifold.Riemannian.Isometry.Sphere.Classification
 public import Mathlib.Topology.Algebra.ContinuousMonoidHom
 
+set_option doc.verso true
+
 /-!
 # The orthogonal group is homeomorphic to the round-sphere isometry group
 
-The algebraic identification `LinearIsometryEquiv.unitSphereIsomMulEquiv` is a homeomorphic
+The algebraic identification {name}`LinearIsometryEquiv.unitSphereIsomMulEquiv` is a homeomorphic
 group isomorphism for the operator norm topology on ambient linear isometries and the weak
 Whitney topology on Riemannian isometries of the sphere. This includes the zero-dimensional
 sphere, which consists of two points.
@@ -25,9 +27,9 @@ by the norm of that vector.
 
 ## References
 
-* W. P. Thurston, *Three-Dimensional Geometry and Topology*, Vol. 1, §3.8
+* W. P. Thurston, _Three-Dimensional Geometry and Topology_, Vol. 1, §3.8
   (the spherical model geometry and its full isometry group).
-* M. Hirsch, *Differential Topology*, Springer GTM 33, Chapter 2 (Whitney topologies).
+* M. Hirsch, _Differential Topology_, Springer GTM 33, Chapter 2 (Whitney topologies).
 -/
 
 public section

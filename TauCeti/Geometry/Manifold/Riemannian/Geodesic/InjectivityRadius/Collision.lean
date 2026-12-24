@@ -9,6 +9,8 @@ public import TauCeti.Geometry.Manifold.Riemannian.Geodesic.InjectivityRadius.Di
 import TauCeti.Geometry.Manifold.Riemannian.Geodesic.Extension
 import TauCeti.Geometry.Manifold.IsManifold.Basic
 
+set_option doc.verso true
+
 /-!
 # Injectivity radius bounds from geodesic collisions
 
@@ -20,7 +22,7 @@ admits a shortcut along the shorter segment and the remaining tail.
 ## References
 
 * E. Mäder-Baumdicker and J. Seidel, arXiv:2310.03369v3, Corollary 4.12.
-* J. Morgan and G. Tian, *Ricci Flow and the Poincaré Conjecture*, Theorem 1.36.
+* J. Morgan and G. Tian, _Ricci Flow and the Poincaré Conjecture_, Theorem 1.36.
 * https://github.com/frenzymath/lean-eval-submissions
 * https://github.com/frenzymath/PoincareConjecture
 -/
@@ -104,7 +106,7 @@ theorem injectivityRadiusAt_le_enorm_add_enorm_div_two_of_riemannianExp_eq
       injectivityRadiusAt_le_ofReal_norm_add_norm_div_two_of_riemannianExp_eq_of_norm_lt
         hw hv he.symm hgt
 
-/-- Two geodesic segments on `[a, b]` with common endpoints that differ on the interval bound
+/-- Two geodesic segments on $`[a, b]` with common endpoints that differ on the interval bound
 the injectivity radius at their initial point by the average of their lengths. -/
 theorem IsGeodesicCurveOn.injectivityRadiusAt_le_pathELength_add_pathELength_div_two
     {γ η : ℝ → M} {a b : ℝ} (hγ : IsGeodesicCurveOn I γ (Icc a b))
@@ -147,7 +149,7 @@ theorem IsGeodesicCurveOn.injectivityRadiusAt_le_pathELength_add_pathELength_div
     injectivityRadiusAt_le_enorm_add_enorm_div_two_of_riemannianExp_eq hγdom hηdom hne'
       ((hγe hb).symm.trans (hend.trans (hηe hb)))
 
-/-- Two geodesic segments on `[a, b]` with common endpoints that differ on the interval bound
+/-- Two geodesic segments on $`[a, b]` with common endpoints that differ on the interval bound
 the injectivity radius at their terminal point by the average of their lengths. -/
 theorem IsGeodesicCurveOn.injectivityRadiusAt_end_le_pathELength_add_pathELength_div_two
     {γ η : ℝ → M} {a b : ℝ} (hγ : IsGeodesicCurveOn I γ (Icc a b))

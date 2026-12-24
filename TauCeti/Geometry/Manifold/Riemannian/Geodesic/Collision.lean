@@ -16,6 +16,8 @@ import TauCeti.Topology.OpenPartialHomeomorph.Collision
 import TauCeti.Topology.MetricSpace.Collision
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.Basic
 
+set_option doc.verso true
+
 /-!
 # First collisions of the Riemannian exponential map
 
@@ -29,8 +31,8 @@ radius of the collision ball.
 
 ## References
 
-* J. Cheeger and D. Ebin, *Comparison Theorems in Riemannian Geometry*, Lemma 5.6.
-* J. Morgan and G. Tian, *Ricci Flow and the Poincaré Conjecture*, Theorem 1.36
+* J. Cheeger and D. Ebin, _Comparison Theorems in Riemannian Geometry_, Lemma 5.6.
+* J. Morgan and G. Tian, _Ricci Flow and the Poincaré Conjecture_, Theorem 1.36
   (the volume-to-injectivity application).
 * https://github.com/frenzymath/lean-eval-submissions
 * https://github.com/frenzymath/PoincareConjecture
@@ -162,7 +164,7 @@ private theorem isLocalMin_max_half_sq_norm_inverse_riemannianExp
       ((sq_le_sq₀ (norm_nonneg _) (norm_nonneg _)).mpr hy) (by norm_num : (0 : ℝ) ≤ 2)).trans
       (le_max_right _ _)
 
-/-- **Klingenberg's return-direction lemma.** At a least collision of the exponential map,
+/-- *Klingenberg's return-direction lemma.* At a least collision of the exponential map,
 if both vectors are nonsingular, their lengths agree and
 their terminal radial velocities are opposite. -/
 theorem norm_eq_and_mfderiv_eq_neg_of_minimal_riemannianExp_collision
@@ -199,7 +201,7 @@ theorem norm_eq_and_mfderiv_eq_neg_of_minimal_riemannianExp_collision
     simp only [real_inner_self_eq_norm_sq, hnorm]
   exact hgv.trans (hequal.trans hgw.symm)
 
-/-- **An attained Klingenberg first collision.** If the exponential map is
+/-- *An attained Klingenberg first collision.* If the exponential map is
 nonsingular on a closed tangent ball but is not injective there, it has a least positive
 collision. The colliding vectors have equal norms and opposite terminal radial velocities. -/
 theorem exists_norm_eq_and_mfderiv_eq_neg_of_not_injOn_riemannianExp
@@ -237,8 +239,8 @@ theorem exists_norm_eq_and_mfderiv_eq_neg_of_not_injOn_riemannianExp
   · simpa only [hnorm, max_self] using hpos
   · simpa only [hnorm, max_self] using hmin
 
-/-- If the exponential is nonsingular on a closed tangent ball of radius `r` but fails to be
-injective there, there is a nonzero radial return of length at most `2 * r`. -/
+/-- If the exponential is nonsingular on a closed tangent ball of radius {lean}`r` but fails to be
+injective there, there is a nonzero radial return of length at most $`2 \cdot r`. -/
 theorem exists_mem_expDomain_and_ne_zero_and_norm_le_and_riemannianExp_eq_of_not_injOn_riemannianExp
     {r : ℝ} (hreg : ∀ z ∈ closedBall (0 : TangentSpace I p) r,
       Function.Injective (mfderiv 𝓘(ℝ, TangentSpace I p) I (riemannianExp I M p) z))

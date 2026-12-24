@@ -9,6 +9,8 @@ public import TauCeti.Geometry.Manifold.Riemannian.Isometry.Distance
 public import TauCeti.Geometry.Manifold.Riemannian.VolumeDensity.Isometry
 import TauCeti.Geometry.Manifold.Riemannian.Distance
 
+set_option doc.verso true
+
 /-! # Riemannian isometries preserve intrinsic ball volume -/
 
 public section

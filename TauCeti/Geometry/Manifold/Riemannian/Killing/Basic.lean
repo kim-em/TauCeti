@@ -16,61 +16,70 @@ import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Metric.Basic
 import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Regularity
 import TauCeti.Geometry.Manifold.VectorBundle.Section.Extension
 import TauCeti.Geometry.Manifold.VectorField.LieBracket
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Killing vector fields
 
-A *Killing vector field* on a Riemannian manifold is a smooth vector field `X` along which the
+A _Killing vector field_ on a Riemannian manifold is a smooth vector field $`X` along which the
 metric has vanishing Lie derivative:
 
-`X ⟪Y, Z⟫ = ⟪[X, Y], Z⟫ + ⟪Y, [X, Z]⟫` for all smooth vector fields `Y`, `Z`.
+$`X \langle Y, Z\rangle = \langle [X, Y], Z\rangle + \langle Y, [X, Z]\rangle` for all smooth vector
+fields $`Y`, $`Z`.
 
 Classically, Killing fields are the vector fields whose local flows act by isometries; this file
 works with the infinitesimal condition, which involves only the metric and the Lie bracket. For a
-metric-compatible torsion-free connection `∇`, such as the Levi-Civita connection, the Lie
-derivative of the metric is `(𝓛_X g)(Y, Z) = ⟪∇_Y X, Z⟫ + ⟪Y, ∇_Z X⟫`, so a
-smooth field is Killing exactly when `∇X` is skew-adjoint at every point (the *Killing equation*).
-In particular a parallel vector field, `∇X = 0`, is Killing, a Killing field of constant length
-satisfies `∇_X X = 0`, and a Killing field is divergence-free, since its divergence is the trace
-of the skew-adjoint map `∇X`.
+metric-compatible torsion-free connection $`\nabla`, such as the Levi-Civita connection, the Lie
+derivative of the metric is
+$`(\mathcal{L}_X g)(Y, Z) = \langle \nabla_Y X, Z\rangle + \langle Y, \nabla_Z X\rangle`, so a
+smooth field is Killing exactly when $`\nabla X` is skew-adjoint at every point (the _Killing
+equation_). In particular a parallel vector field, $`\nabla X = 0`, is Killing, a Killing field of
+constant length satisfies $`\nabla_X X = 0`, and a Killing field is divergence-free, since its
+divergence is the trace of the skew-adjoint map $`\nabla X`.
 
 Differentiating the Killing equation and combining it with the Ricci identity and the first
-Bianchi identity determines the whole second covariant derivative of `X` by the curvature:
+Bianchi identity determines the whole second covariant derivative of $`X` by the curvature:
 
-`∇²X(Y, Z) = R(Y, X) Z`, where `∇²X(Y, Z) = ∇_Y ∇_Z X - ∇_{∇_Y Z} X`.
+$`\nabla^2 X(Y, Z) = R(Y, X) Z`, where
+$`\nabla^2 X(Y, Z) = \nabla_Y \nabla_Z X - \nabla_{\nabla_Y Z} X`.
 
-Evaluated along a geodesic `γ` this gives `D_t² (X ∘ γ) = ∇²X(γ', γ') = -R(X, γ') γ'`, so the
+Evaluated along a geodesic $`\gamma` this gives
+$`D_t^2 (X \circ \gamma) = \nabla^2 X(\gamma', \gamma') = -R(X, \gamma') \gamma'`, so the
 restriction of a Killing field to every geodesic is a Jacobi field.
 
 ## Main definitions and results
 
-* `TauCeti.Manifold.IsKillingField`: a smooth vector field along which the Lie derivative of the
-  metric vanishes.
-* `CovariantDerivative.IsMetricCompatible.isKillingField_iff`: for a metric-compatible
+* {forward}`TauCeti.Manifold.IsKillingField`: a smooth vector field along which the Lie derivative
+  of the metric vanishes.
+* {forward}`CovariantDerivative.IsMetricCompatible.isKillingField_iff`: for a metric-compatible
   torsion-free connection, a vector field is Killing exactly when it is smooth and satisfies the
-  Killing equation `⟪∇_u X, v⟫ = -⟪u, ∇_v X⟫`.
-* `CovariantDerivative.IsMetricCompatible.isKillingField_iff_inner_self`: the equivalent
-  diagonal equation `⟪∇_u X, u⟫ = 0`.
-* `CovariantDerivative.IsMetricCompatible.isKillingField_of_forall_eq_zero`: a smooth parallel
-  vector field is a Killing field.
-* `TauCeti.Manifold.IsKillingField.covariantDerivative_self_eq_zero`: a Killing field of constant
-  length is geodesic, `∇_X X = 0`.
-* `TauCeti.Manifold.IsKillingField.divergence_eq_zero`: a Killing field is divergence-free.
-* `TauCeti.Manifold.isKillingField_zero`, `TauCeti.Manifold.IsKillingField.add` and
-  `TauCeti.Manifold.IsKillingField.const_smul`: Killing fields form a real vector space.
-* `TauCeti.Manifold.IsKillingField.secondCovariantDerivative_eq_curvatureTensor`: the identity
-  `∇²X(u, v) = R(u, X) v`.
-* `TauCeti.Manifold.IsKillingField.alongCurveWithin_alongCurveWithin_eq` and
-  `TauCeti.Manifold.IsKillingField.isJacobiFieldOn`: along a geodesic,
-  `D_t² (X ∘ γ) = -R(X, γ') γ'`, so a Killing field restricts to a Jacobi field.
+  Killing equation $`\langle \nabla_u X, v\rangle = -\langle u, \nabla_v X\rangle`.
+* {forward}`CovariantDerivative.IsMetricCompatible.isKillingField_iff_inner_self`: the equivalent
+  diagonal equation $`\langle \nabla_u X, u\rangle = 0`.
+* {forward}`CovariantDerivative.IsMetricCompatible.isKillingField_of_forall_eq_zero`: a smooth
+  parallel vector field is a Killing field.
+* {forward}`TauCeti.Manifold.IsKillingField.covariantDerivative_self_eq_zero`: a Killing field of
+  constant length is geodesic, $`\nabla_X X = 0`.
+* {forward}`TauCeti.Manifold.IsKillingField.divergence_eq_zero`: a Killing field is divergence-free.
+* {forward}`TauCeti.Manifold.isKillingField_zero`, {forward}`TauCeti.Manifold.IsKillingField.add`
+  and {forward}`TauCeti.Manifold.IsKillingField.const_smul`: Killing fields form a real vector
+  space.
+* {forward}`TauCeti.Manifold.IsKillingField.secondCovariantDerivative_eq_curvatureTensor`: the
+  identity $`\nabla^2 X(u, v) = R(u, X) v`.
+* {forward}`TauCeti.Manifold.IsKillingField.alongCurveWithin_alongCurveWithin_eq` and
+  {forward}`TauCeti.Manifold.IsKillingField.isJacobiFieldOn`: along a geodesic,
+  $`D_t^2 (X \circ \gamma) = -R(X, \gamma') \gamma'`, so a Killing field restricts to a Jacobi
+  field.
 
 ## References
 
-* M. P. do Carmo, *Riemannian Geometry*, Birkhäuser, 1992, Chapter 3, exercises on Killing
+* M. P. do Carmo, _Riemannian Geometry_, Birkhäuser, 1992, Chapter 3, exercises on Killing
   fields (the Killing equation), and Chapter 5 (Jacobi fields).
-* P. Petersen, *Riemannian Geometry*, 3rd ed., Springer GTM 171 (2016), Chapter 8 (Killing
-  fields, and the formula `∇²X(Y, Z) = R(Y, X) Z` for their second covariant derivative).
-* J. M. Lee, *Introduction to Riemannian Manifolds*, 2nd ed., Springer GTM 176 (2018),
+* P. Petersen, _Riemannian Geometry_, 3rd ed., Springer GTM 171 (2016), Chapter 8 (Killing
+  fields, and the formula $`\nabla^2 X(Y, Z) = R(Y, X) Z` for their second covariant derivative).
+* J. M. Lee, _Introduction to Riemannian Manifolds_, 2nd ed., Springer GTM 176 (2018),
   Chapters 4 and 7 (the second covariant derivative and the Ricci identity) and Chapter 10
   (Jacobi fields).
 -/
@@ -92,8 +101,9 @@ variable
   {X : Π x : M, TangentSpace I x}
 
 variable (I X) in
-/-- A **Killing vector field**: a smooth vector field `X` along which the Lie derivative of the
-metric vanishes, `X ⟪Y, Z⟫ = ⟪[X, Y], Z⟫ + ⟪Y, [X, Z]⟫` for all smooth vector fields `Y`, `Z`. -/
+/-- A *Killing vector field*: a smooth vector field {lean}`X` along which the Lie derivative of the
+metric vanishes, $`X \langle Y, Z\rangle = \langle [X, Y], Z\rangle + \langle Y, [X, Z]\rangle` for
+all smooth vector fields $`Y`, $`Z`. -/
 structure IsKillingField : Prop where
   /-- A Killing field is smooth. -/
   contMDiff : CMDiff ∞ (T% X)
@@ -145,9 +155,10 @@ variable [FiniteDimensional ℝ E]
 
 variable [T2Space M]
 
-/-- **The Killing equation.** For a metric-compatible torsion-free connection `∇`, such as the
-Levi-Civita connection, a vector field `X` is Killing exactly when it is smooth and `∇X` is
-skew-adjoint at every point: `⟪∇_u X, v⟫ = -⟪u, ∇_v X⟫`. -/
+/-- *The Killing equation.* For a metric-compatible torsion-free connection $`\nabla`, such as the
+Levi-Civita connection, a vector field {lean}`X` is Killing exactly when it is smooth and
+$`\nabla X` is skew-adjoint at every point:
+$`\langle \nabla_u X, v\rangle = -\langle u, \nabla_v X\rangle`. -/
 theorem _root_.CovariantDerivative.IsMetricCompatible.isKillingField_iff
     (hcov : CovariantDerivative.IsMetricCompatible (V := fun y : M ↦ TangentSpace I y) cov)
     (ht : cov.torsion = 0) :
@@ -167,8 +178,8 @@ theorem _root_.CovariantDerivative.IsMetricCompatible.isKillingField_iff
     rw [h x (Y x) (Z x)] at hLie
     linarith
 
-/-- **The diagonal Killing equation.** For a metric-compatible torsion-free connection,
-a vector field is Killing exactly when it is smooth and `⟪∇_u X, u⟫ = 0` at every point.
+/-- *The diagonal Killing equation.* For a metric-compatible torsion-free connection, a vector field
+is Killing exactly when it is smooth and $`\langle \nabla_u X, u\rangle = 0` at every point.
 Polarization recovers the full Killing equation. -/
 theorem _root_.CovariantDerivative.IsMetricCompatible.isKillingField_iff_inner_self
     (hcov : CovariantDerivative.IsMetricCompatible (V := fun y : M ↦ TangentSpace I y) cov)
@@ -185,18 +196,19 @@ theorem _root_.CovariantDerivative.IsMetricCompatible.isKillingField_iff_inner_s
     have hc := real_inner_comm u (cov X x v)
     linarith
 
-/-- **The Killing equation** for a Killing field: for a metric-compatible torsion-free
-connection, `∇X` is skew-adjoint, `⟪∇_u X, v⟫ = -⟪u, ∇_v X⟫`. -/
+/-- *The Killing equation* for a Killing field: for a metric-compatible torsion-free connection,
+$`\nabla X` is skew-adjoint, $`\langle \nabla_u X, v\rangle = -\langle u, \nabla_v X\rangle`. -/
 theorem IsKillingField.inner_covariantDerivative_eq_neg (h : IsKillingField I X)
     (hcov : CovariantDerivative.IsMetricCompatible (V := fun y : M ↦ TangentSpace I y) cov)
     (ht : cov.torsion = 0) (x : M) (u v : TangentSpace I x) :
     inner ℝ (cov X x u) v = -inner ℝ u (cov X x v) :=
   ((hcov.isKillingField_iff ht).1 h).2 x u v
 
-/-- **A Killing field of constant length is geodesic**: for a metric-compatible torsion-free
-connection, a Killing field `X` of constant norm satisfies `∇_X X = 0`. Indeed, by the Killing
-equation, `⟪∇_X X, v⟫ = -⟪X, ∇_v X⟫`, which is half the derivative of the constant `‖X‖²` along
-`v`. On a product `S¹ × Y` with the product metric, the unit field `∂ₛ` is such a field. -/
+/-- *A Killing field of constant length is geodesic*: for a metric-compatible torsion-free
+connection, a Killing field {lean}`X` of constant norm satisfies $`\nabla_X X = 0`. Indeed, by the
+Killing equation, $`\langle \nabla_X X, v\rangle = -\langle X, \nabla_v X\rangle`, which is half the
+derivative of the constant $`\|X\|^2` along $`v`. On a product $`S^1 \times Y` with the product
+metric, the unit field $`\partial_s` is such a field. -/
 theorem IsKillingField.covariantDerivative_self_eq_zero (h : IsKillingField I X)
     (hcov : CovariantDerivative.IsMetricCompatible (V := fun y : M ↦ TangentSpace I y) cov)
     (ht : cov.torsion = 0) {c : ℝ} (hc : ∀ x, ‖X x‖ = c) (x : M) :
@@ -212,9 +224,9 @@ theorem IsKillingField.covariantDerivative_self_eq_zero (h : IsKillingField I X)
     zero_apply] at hd
   linarith [real_inner_comm (X x) (cov X x v)]
 
-/-- **Parallel vector fields are Killing.** For a metric-compatible torsion-free connection `∇`,
-a smooth vector field with `∇X = 0` is a Killing field. On a product `S¹ × Y` with the product
-metric, the unit field `∂ₛ` is such a field. -/
+/-- *Parallel vector fields are Killing.* For a metric-compatible torsion-free connection $`\nabla`,
+a smooth vector field with $`\nabla X = 0` is a Killing field. On a product $`S^1 \times Y` with the
+product metric, the unit field $`\partial_s` is such a field. -/
 theorem _root_.CovariantDerivative.IsMetricCompatible.isKillingField_of_forall_eq_zero
     (hcov : CovariantDerivative.IsMetricCompatible (V := fun y : M ↦ TangentSpace I y) cov)
     (ht : cov.torsion = 0) (hX : CMDiff ∞ (T% X)) (h : ∀ x, cov X x = 0) :
@@ -240,8 +252,8 @@ section Divergence
 variable [FiniteDimensional ℝ E] [T2Space M]
   [IsContMDiffRiemannianBundle I 1 E (fun x : M ↦ TangentSpace I x)]
 
-/-- **A Killing field is divergence-free.** The divergence is the trace of the Levi-Civita
-covariant derivative `∇X`, which is skew-adjoint for a Killing field. -/
+/-- *A Killing field is divergence-free.* The divergence is the trace of the Levi-Civita
+covariant derivative $`\nabla X`, which is skew-adjoint for a Killing field. -/
 theorem IsKillingField.divergence_eq_zero (h : IsKillingField I X) (x : M) :
     divergence I X x = 0 := by
   have hX := ((isMetricCompatible_leviCivitaConnection I).isKillingField_iff_inner_self
@@ -258,9 +270,9 @@ variable [FiniteDimensional ℝ E] [T2Space M]
   {cov : CovariantDerivative I E (fun x : M ↦ TangentSpace I x)}
   [ContMDiffCovariantDerivative cov ∞]
 
-/-- The second covariant derivative of a Killing field is skew-adjoint in its last two
-arguments: `⟪∇²X(u, v), w⟫ = -⟪v, ∇²X(u, w)⟫`. This is the covariant derivative of the Killing
-equation. -/
+/-- The second covariant derivative of a Killing field is skew-adjoint in its last two arguments:
+$`\langle \nabla^2 X(u, v), w\rangle = -\langle v, \nabla^2 X(u, w)\rangle`. This is the covariant
+derivative of the Killing equation. -/
 theorem IsKillingField.inner_secondCovariantDerivative_eq_neg (h : IsKillingField I X)
     (hcov : CovariantDerivative.IsMetricCompatible (V := fun y : M ↦ TangentSpace I y) cov)
     (ht : cov.torsion = 0) (x : M) (u v w : TangentSpace I x) :
@@ -294,8 +306,9 @@ theorem IsKillingField.inner_secondCovariantDerivative_eq_neg (h : IsKillingFiel
   simp only [A, B] at hderiv
   linarith
 
-/-- **The second covariant derivative of a Killing field** is determined by curvature:
-`∇²X(u, v) = R(u, X) v`, where `∇²X(u, v) = ∇_u ∇_v X - ∇_{∇_u v} X`, for any metric-compatible
+/-- *The second covariant derivative of a Killing field* is determined by curvature:
+$`\nabla^2 X(u, v) = R(u, X) v`, where
+$`\nabla^2 X(u, v) = \nabla_u \nabla_v X - \nabla_{\nabla_u v} X`, for any metric-compatible
 torsion-free connection. -/
 theorem IsKillingField.secondCovariantDerivative_eq_curvatureTensor (h : IsKillingField I X)
     (hcov : CovariantDerivative.IsMetricCompatible (V := fun y : M ↦ TangentSpace I y) cov)
@@ -352,9 +365,12 @@ variable [FiniteDimensional ℝ E] [T2Space M]
   [IsContMDiffRiemannianBundle I ∞ E (fun x : M ↦ TangentSpace I x)]
   {γ : ℝ → M} {s : Set ℝ} {t : ℝ}
 
-/-- Along a geodesic, the second covariant derivative of the restriction of a Killing field `X`,
-tested against a smooth vector field `Z`, is `⟪D_t² (X ∘ γ), Z⟫ = -⟪γ', ∇²X(γ', Z)⟫`. Both sides
-come from differentiating `⟪D_t (X ∘ γ), Z⟫ = ⟪∇_{γ'} X, Z⟫ = -⟪γ', ∇_Z X⟫` along `γ`. -/
+/-- Along a geodesic, the second covariant derivative of the restriction of a Killing field
+{lean}`X`, tested against a smooth vector field {lean}`Z`, is
+$`\langle D_t^2 (X \circ \gamma), Z\rangle = -\langle \gamma', \nabla^2 X(\gamma', Z)\rangle`. Both
+sides come from differentiating
+$`\langle D_t (X \circ \gamma), Z\rangle = \langle \nabla_{\gamma'} X, Z\rangle = -\langle \gamma', \nabla_Z X\rangle`
+along {lean}`γ`. -/
 private theorem IsKillingField.inner_alongCurveWithin_alongCurveWithin_eq
     (h : IsKillingField I X) (hγ : IsGeodesicCurveOn I γ s) (ht : t ∈ s)
     {Z : Π x : M, TangentSpace I x} (hZ : CMDiff ∞ (T% Z)) :
@@ -415,8 +431,8 @@ private theorem IsKillingField.inner_alongCurveWithin_alongCurveWithin_eq
   have hcross := hskew (γ t) (γ' t) (leviCivitaConnection I M Z (γ t) (γ' t))
   linarith
 
-/-- **The Jacobi equation for a Killing field.** Along a geodesic `γ`, the restriction of a
-Killing field `X` satisfies `D_t² (X ∘ γ) = -R(X, γ') γ'`. -/
+/-- *The Jacobi equation for a Killing field.* Along a geodesic {lean}`γ`, the restriction of a
+Killing field {lean}`X` satisfies $`D_t^2 (X \circ \gamma) = -R(X, \gamma') \gamma'`. -/
 theorem IsKillingField.alongCurveWithin_alongCurveWithin_eq (h : IsKillingField I X)
     (hγ : IsGeodesicCurveOn I γ s) (ht : t ∈ s) :
     alongCurveWithin (leviCivitaConnection I M) γ
@@ -447,7 +463,7 @@ theorem IsKillingField.alongCurveWithin_alongCurveWithin_eq (h : IsKillingField 
   simp only [LinearMap.neg_apply, inner_neg_left] at hsym₆
   linarith
 
-/-- **A Killing field restricts to a Jacobi field along every geodesic.** -/
+/-- *A Killing field restricts to a Jacobi field along every geodesic.* -/
 theorem IsKillingField.isJacobiFieldOn (h : IsKillingField I X) (hγ : IsGeodesicCurveOn I γ s) :
     IsJacobiFieldOn I γ (fun r ↦ X (γ r)) s where
   isGeodesicCurveOn := hγ

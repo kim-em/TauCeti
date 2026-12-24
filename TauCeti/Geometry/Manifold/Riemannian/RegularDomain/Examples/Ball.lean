@@ -9,31 +9,36 @@ public import TauCeti.Geometry.Manifold.Riemannian.RegularDomain.Boundary
 public import TauCeti.Geometry.Manifold.RegularValue.Scalar.Examples.Sphere
 import TauCeti.Geometry.Manifold.Riemannian.Gradient.NormedSpace
 import TauCeti.Geometry.Manifold.Riemannian.Laplacian
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The closed ball of radius `√c` as a regular domain
+# The closed ball of radius $`\sqrt{c}` as a regular domain
 
-Let `E` be a real inner product space of dimension `n + 1` with its flat metric, and `c > 0`. The
-ball `D = {x | ‖x‖² ≤ c}` is the regular sublevel of the squared norm at its regular value `c`
-(`TauCeti.isRegularValue_norm_sq`), with its half-space atlas
-`TauCeti.normSqSublevelChartedSpace` and the metric `TauCeti.normSqSublevelMetric` pulled back
-along the inclusion `j : D → E`. Its boundary is the sphere of radius `√c`
-(`TauCeti.boundary_normSqSublevel`), and the formulas of
-`TauCeti.mfderiv_inwardUnitNormal_scalarRegularSublevel` and
-`TauCeti.boundarySecondFundamentalForm_scalarRegularSublevel_apply`, with `grad ‖·‖² = 2x`,
-`|grad ‖·‖²| = 2√c` on the sphere and `Hess ‖·‖² = 2g`, give:
+Let $`E` be a real inner product space of dimension $`n + 1` with its flat metric, and $`c > 0`. The
+ball $`D = \{x \mid \|x\|^2 \le c\}` is the regular sublevel of the squared norm at its regular
+value $`c` ({name}`TauCeti.isRegularValue_norm_sq`), with its half-space atlas
+{name}`TauCeti.normSqSublevelChartedSpace` and the metric {forward}`TauCeti.normSqSublevelMetric`
+pulled back along the inclusion $`j : D \to E`. Its boundary is the sphere of radius $`\sqrt{c}`
+({name}`TauCeti.boundary_normSqSublevel`), and the formulas of
+{name}`TauCeti.mfderiv_inwardUnitNormal_scalarRegularSublevel` and
+{name}`TauCeti.boundarySecondFundamentalForm_scalarRegularSublevel_apply`, with
+$`\operatorname{grad} \|\cdot\|^2 = 2x`, $`|\operatorname{grad} \|\cdot\|^2| = 2\sqrt{c}` on the
+sphere and $`\operatorname{Hess} \|\cdot\|^2 = 2g`, give:
 
-* `dj(ν_in) = -x / √c` at a boundary point `x`
-  (`TauCeti.mfderiv_inwardUnitNormal_normSqSublevel`); for `c = 1` this is `dj(ν_in) = -x`
-  (`TauCeti.mfderiv_inwardUnitNormal_normSqSublevel_one`), which agrees with
-  `grad ρ / |grad ρ| = -2x / 2` for the defining function `ρ = 1 - |x|²` of the unit ball;
-* `II = h / √c`, where `h` is the induced metric of the boundary sphere
-  (`TauCeti.boundarySecondFundamentalForm_normSqSublevel_eq_inv_sqrt_smul_boundaryInducedForm`), so
-  the sphere of radius `√c` is totally umbilic, and `II = h` for `c = 1`
-  (`TauCeti.boundarySecondFundamentalForm_normSqSublevel_one_eq_boundaryInducedForm`).
+* $`dj(\nu_{in}) = -x / \sqrt{c}` at a boundary point $`x`
+  ({forward}`TauCeti.mfderiv_inwardUnitNormal_normSqSublevel`); for $`c = 1` this is
+  $`dj(\nu_{in}) = -x` ({forward}`TauCeti.mfderiv_inwardUnitNormal_normSqSublevel_one`), which
+  agrees with $`\operatorname{grad} \rho / |\operatorname{grad} \rho| = -2x / 2` for the defining
+  function $`\rho = 1 - |x|^2` of the unit ball;
+* $`\mathrm{II} = h / \sqrt{c}`, where $`h` is the induced metric of the boundary sphere
+  ({forward}`TauCeti.boundarySecondFundamentalForm_normSqSublevel_eq_inv_sqrt_smul_boundaryInducedForm`),
+  so the sphere of radius $`\sqrt{c}` is totally umbilic, and $`\mathrm{II} = h` for $`c = 1`
+  ({forward}`TauCeti.boundarySecondFundamentalForm_normSqSublevel_one_eq_boundaryInducedForm`).
 
-The sets are written `{x : E | ‖x‖ ^ (2 : ℕ) ≤ c}`: with an unannotated exponent, a numeral whose
-type is still pending inside a binder type blocks the instance search for the tangent bundle.
+The sets are written {lit}`{x : E | ‖x‖ ^ (2 : ℕ) ≤ c}`: with an unannotated exponent, a numeral
+whose type is still pending inside a binder type blocks the instance search for the tangent bundle.
 -/
 
 public section
@@ -48,9 +53,9 @@ namespace TauCeti
 variable {n : ℕ} {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   {c : ℝ} (hc : 0 < c) (hn : finrank ℝ E = n + 1)
 
-/-- The flat metric of `E` pulled back to the closed ball `{‖x‖² ≤ c}` along its inclusion, for the
-atlas `TauCeti.normSqSublevelChartedSpace`: `TauCeti.scalarRegularSublevelMetric` for the squared
-norm at its regular value `c`. -/
+/-- The flat metric of {lean}`E` pulled back to the closed ball $`\{\|x\|^2 \le c\}` along its
+inclusion, for the atlas {name}`TauCeti.normSqSublevelChartedSpace`:
+{name}`TauCeti.scalarRegularSublevelMetric` for the squared norm at its regular value {lean}`c`. -/
 abbrev normSqSublevelMetric :
     letI := normSqSublevelChartedSpace hc hn
     haveI := isManifold_normSqSublevel hc hn ENat.LEInfty.out
@@ -58,8 +63,8 @@ abbrev normSqSublevelMetric :
       (fun x : {x : E | ‖x‖ ^ (2 : ℕ) ≤ c} ↦ TangentSpace (𝓡∂ (n + 1)) x) :=
   scalarRegularSublevelMetric (contDiff_norm_sq ℝ).contMDiff (isRegularValue_norm_sq hc.ne') hn
 
-/-- The Riemannian structure of the closed ball `{‖x‖² ≤ c}` given by the pulled-back metric
-`TauCeti.normSqSublevelMetric`. -/
+/-- The Riemannian structure of the closed ball $`\{\|x\|^2 \le c\}` given by the pulled-back metric
+{name}`TauCeti.normSqSublevelMetric`. -/
 abbrev normSqSublevelRiemannianBundle :
     letI := normSqSublevelChartedSpace hc hn
     RiemannianBundle (fun x : {x : E | ‖x‖ ^ (2 : ℕ) ≤ c} ↦ TangentSpace (𝓡∂ (n + 1)) x) :=
@@ -67,8 +72,8 @@ abbrev normSqSublevelRiemannianBundle :
   haveI := isManifold_normSqSublevel hc hn ENat.LEInfty.out
   ⟨(normSqSublevelMetric hc hn).toRiemannianMetric⟩
 
-/-- The pulled-back metric `TauCeti.normSqSublevelMetric` of the closed ball `{‖x‖² ≤ c}` is
-smooth. -/
+/-- The pulled-back metric {name}`TauCeti.normSqSublevelMetric` of the closed ball
+$`\{\|x\|^2 \le c\}` is smooth. -/
 theorem isContMDiffRiemannianBundle_normSqSublevel :
     letI := normSqSublevelChartedSpace hc hn
     haveI := isManifold_normSqSublevel hc hn ENat.LEInfty.out
@@ -80,9 +85,9 @@ theorem isContMDiffRiemannianBundle_normSqSublevel :
   letI := normSqSublevelRiemannianBundle hc hn
   ⟨(normSqSublevelMetric hc hn).inner, (normSqSublevelMetric hc hn).contMDiff, fun _ _ _ ↦ rfl⟩
 
-/-- **The inward unit normal of the ball of radius `√c`.** For the regular sublevel
-`D = {‖x‖² ≤ c}` with the pulled-back metric, the differential of the inclusion `j` maps the
-inward unit normal at a boundary point `x` to `-x / √c`. -/
+/-- *The inward unit normal of the ball of radius $`\sqrt{c}`.* For the regular sublevel
+$`D = \{\|x\|^2 \le c\}` with the pulled-back metric, the differential of the inclusion $`j` maps
+the inward unit normal at a boundary point $`x` to $`-x / \sqrt{c}`. -/
 theorem mfderiv_inwardUnitNormal_normSqSublevel
     (q : letI := normSqSublevelChartedSpace hc hn
       (𝓡∂ (n + 1)).boundary {x : E | ‖x‖ ^ (2 : ℕ) ≤ c}) :
@@ -106,10 +111,10 @@ theorem mfderiv_inwardUnitNormal_normSqSublevel
   congr 1
   field_simp
 
-/-- **The inward unit normal of the closed unit ball.** For the regular sublevel `{‖x‖² ≤ 1}`,
-the differential of the inclusion `j` maps the inward unit normal at a point `x` of the unit sphere
-to `-x`. The atlas is `TauCeti.normSqSublevelChartedSpace` at `c = 1`, the atlas of
-`TauCeti.normSqSublevelBoundaryDiffeomorphSphere`. -/
+/-- *The inward unit normal of the closed unit ball.* For the regular sublevel $`\{\|x\|^2 \le 1\}`,
+the differential of the inclusion $`j` maps the inward unit normal at a point $`x` of the unit
+sphere to $`-x`. The atlas is {name}`TauCeti.normSqSublevelChartedSpace` at $`c = 1`, the atlas of
+{name}`TauCeti.normSqSublevelBoundaryDiffeomorphSphere`. -/
 theorem mfderiv_inwardUnitNormal_normSqSublevel_one
     (q : letI := normSqSublevelChartedSpace (E := E) one_pos hn
       (𝓡∂ (n + 1)).boundary {x : E | ‖x‖ ^ (2 : ℕ) ≤ 1}) :
@@ -120,9 +125,10 @@ theorem mfderiv_inwardUnitNormal_normSqSublevel_one
         (inwardUnitNormal q) = -((q : {x : E | ‖x‖ ^ (2 : ℕ) ≤ 1}) : E) := by
   rw [mfderiv_inwardUnitNormal_normSqSublevel one_pos hn q, Real.sqrt_one, inv_one, one_smul]
 
-/-- **The second fundamental form of the sphere of radius `√c`.** For the regular sublevel
-`D = {‖x‖² ≤ c}` with the pulled-back metric, at a boundary point `q`,
-`II_q(u, w) = ⟨dj dι u, dj dι w⟩ / √c`, where `j : D → E` and `ι : ∂D → D` are the inclusions. -/
+/-- *The second fundamental form of the sphere of radius $`\sqrt{c}`.* For the regular sublevel
+$`D = \{\|x\|^2 \le c\}` with the pulled-back metric, at a boundary point {lean}`q`,
+$`\mathrm{II}_q(u, w) = \langle dj(d\iota(u)), dj(d\iota(w)) \rangle / \sqrt{c}`, where
+$`j : D \to E` and $`\iota : \partial D \to D` are the inclusions. -/
 theorem boundarySecondFundamentalForm_normSqSublevel_apply
     (q : letI := normSqSublevelChartedSpace hc hn
       (𝓡∂ (n + 1)).boundary {x : E | ‖x‖ ^ (2 : ℕ) ≤ c})
@@ -146,9 +152,9 @@ theorem boundarySecondFundamentalForm_normSqSublevel_apply
     norm_eq_sqrt_of_mem_boundary_normSqSublevel hc hn q, mul_div_mul_left _ _ two_ne_zero,
     TauCeti.Manifold.inner_tangentSpace_vectorSpace]
 
-/-- **`II = h / √c` on the sphere of radius `√c`.** For the regular sublevel `D = {‖x‖² ≤ c}`
-with the pulled-back metric, the second fundamental form of the boundary sphere is `1 / √c` times
-its induced metric. -/
+/-- *$`\mathrm{II} = h / \sqrt{c}` on the sphere of radius $`\sqrt{c}`.* For the regular sublevel
+$`D = \{\|x\|^2 \le c\}` with the pulled-back metric, the second fundamental form of the boundary
+sphere is $`1 / \sqrt{c}` times its induced metric. -/
 theorem boundarySecondFundamentalForm_normSqSublevel_eq_inv_sqrt_smul_boundaryInducedForm
     (q : letI := normSqSublevelChartedSpace hc hn
       (𝓡∂ (n + 1)).boundary {x : E | ‖x‖ ^ (2 : ℕ) ≤ c}) :
@@ -168,8 +174,8 @@ theorem boundarySecondFundamentalForm_normSqSublevel_eq_inv_sqrt_smul_boundaryIn
       (isRegularValue_norm_sq hc.ne') hn).inner_mfderiv,
     TauCeti.Manifold.inner_tangentSpace_vectorSpace, smul_eq_mul, div_eq_inv_mul]
 
-/-- **`II = h` on the unit sphere.** For the regular sublevel `{‖x‖² ≤ 1}` with the pulled-back
-metric, the second fundamental form of the unit sphere is its induced metric. -/
+/-- *$`\mathrm{II} = h` on the unit sphere.* For the regular sublevel $`\{\|x\|^2 \le 1\}` with the
+pulled-back metric, the second fundamental form of the unit sphere is its induced metric. -/
 theorem boundarySecondFundamentalForm_normSqSublevel_one_eq_boundaryInducedForm
     (q : letI := normSqSublevelChartedSpace (E := E) one_pos hn
       (𝓡∂ (n + 1)).boundary {x : E | ‖x‖ ^ (2 : ℕ) ≤ 1}) :

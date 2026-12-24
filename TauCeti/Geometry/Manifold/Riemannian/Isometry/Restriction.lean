@@ -14,58 +14,64 @@ public import TauCeti.Geometry.Manifold.Riemannian.Restriction.Basic
 import TauCeti.Geometry.Manifold.ContMDiff.Subtype
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.Basic
 import TauCeti.Geometry.Manifold.MFDeriv.NormedSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Curvature of a metric restricted to an open submanifold
 
-Let `g` be a smooth Riemannian metric on `M` and `U ⊆ M` an open set. The inclusion
-`U → M` is a local Riemannian isometry from the restricted metric `g|_U`
-(`Bundle.ContMDiffRiemannianMetric.restrictOpenTangentSpace`) to `g`, so every curvature quantity
-of `g|_U` at `x ∈ U` is that of `g` at `x`. In particular `Scal(g|_U) = Scal(g)` on `U`.
+Let $`g` be a smooth Riemannian metric on $`M` and $`U \subseteq M` an open set. The inclusion
+$`U \to M` is a local Riemannian isometry from the restricted metric $`g|_U`
+({name}`Bundle.ContMDiffRiemannianMetric.restrictOpenTangentSpace`) to $`g`, so every curvature
+quantity of $`g|_U` at $`x \in U` is that of $`g` at $`x`. In particular
+$`\operatorname{Scal}(g|_U) = \operatorname{Scal}(g)` on $`U`.
 
 Consequently scalar curvature and the full curvature norm are local in the metric. Two metrics
 that agree near a point have the same scalar curvature and curvature norm there. Constructions
 that alter a metric away from an open set can use these comparisons to keep their curvature
 estimates on that set.
 
-Likewise, the restriction of a metric on `M × ℝ` to the manifold with boundary `M × [a, b]`
-(`Bundle.ContMDiffRiemannianMetric.restrictIcc`) is a pullback along a map with invertible
-differential, so its scalar curvature at `(x, t)` is that of the metric at `(x, t)`.
+Likewise, the restriction of a metric on $`M \times \mathbb{R}` to the manifold with boundary
+$`M \times [a, b]` ({name}`Bundle.ContMDiffRiemannianMetric.restrictIcc`) is a pullback along a map
+with invertible differential, so its scalar curvature at $`(x, t)` is that of the metric at
+$`(x, t)`.
 
 ## Main results
 
-* `TauCeti.IsLocalRiemannianIsometry.subtype_val` and
-  `TauCeti.IsLocalRiemannianIsometry.inclusion`: the inclusions of open submanifolds equipped
-  with `TauCeti.Manifold.instRiemannianBundleOpen` are local Riemannian isometries.
-* `TauCeti.RiemannianIsometry.inner_mfderiv_liftOpens`: reading a smooth Riemannian isometry
-  between open submanifolds as an ambient partial diffeomorphism preserves tangent-space inner
-  products on the domain open set.
-* `TauCeti.exists_riemannianIsometry_ball_of_inner_mfderiv_eq`: a smooth map into an inner-product
-  space `F` whose differential is a linear isometry near an interior point restricts to a smooth
-  `RiemannianIsometry` from an open submanifold onto an open ball around `0 : F`.
-* `Bundle.ContMDiffRiemannianMetric.isLocalRiemannianIsometry_restrictOpenTangentSpace`: the
-  inclusion of an open submanifold is a local Riemannian isometry from the restricted metric.
-* `Bundle.ContMDiffRiemannianMetric.scalarCurvature_restrictOpenTangentSpace`: the scalar
+* {forward}`TauCeti.IsLocalRiemannianIsometry.subtype_val` and
+  {forward}`TauCeti.IsLocalRiemannianIsometry.inclusion`: the inclusions of open submanifolds
+  equipped with {name}`TauCeti.Manifold.instRiemannianBundleOpen` are local Riemannian isometries.
+* {forward}`TauCeti.RiemannianIsometry.inner_mfderiv_liftOpens`: reading a smooth Riemannian
+  isometry between open submanifolds as an ambient partial diffeomorphism preserves tangent-space
+  inner products on the domain open set.
+* {forward}`TauCeti.exists_riemannianIsometry_ball_of_inner_mfderiv_eq`: a smooth map into an
+  inner-product space $`F` whose differential is a linear isometry near an interior point restricts
+  to a smooth {name}`TauCeti.RiemannianIsometry` from an open submanifold onto an open ball around
+  $`0 : F`.
+* {forward}`Bundle.ContMDiffRiemannianMetric.isLocalRiemannianIsometry_restrictOpenTangentSpace`:
+  the inclusion of an open submanifold is a local Riemannian isometry from the restricted metric.
+* {forward}`Bundle.ContMDiffRiemannianMetric.scalarCurvature_restrictOpenTangentSpace`: the scalar
   curvature of the restricted metric is the scalar curvature of the metric.
-* `Bundle.ContMDiffRiemannianMetric.scalarCurvature_eq_of_eventually_inner_eq`: metrics that agree
-  near a point have the same scalar curvature at `x`.
-* `Bundle.ContMDiffRiemannianMetric.eqOn_scalarCurvature`: metrics that agree on an open set have
-  the same scalar curvature on it.
-* `Bundle.ContMDiffRiemannianMetric.riemannCurvatureNorm_restrictOpenTangentSpace` and
-  `Bundle.ContMDiffRiemannianMetric.eqOn_riemannCurvatureNorm`: open restriction preserves the
-  full curvature norm and gives equality of the norms wherever two metrics agree on an open set.
-* `curvatureTensor_leviCivitaConnection_restrictOpenTangentSpace_eq_zero_iff` (in
-  `Bundle.ContMDiffRiemannianMetric`): vanishing of the curvature tensor is preserved and reflected
-  on an open submanifold.
-* `curvatureTensor_leviCivitaConnection_eq_of_eventually_inner_eq` (in
-  `Bundle.ContMDiffRiemannianMetric`): metrics that agree near a point have the same Levi-Civita
-  curvature tensor there.
-* `Bundle.ContMDiffRiemannianMetric.scalarCurvature_restrictIcc`: restriction to `M × [a, b]`
-  preserves scalar curvature.
+* {forward}`Bundle.ContMDiffRiemannianMetric.scalarCurvature_eq_of_eventually_inner_eq`: metrics
+  that agree near a point have the same scalar curvature at $`x`.
+* {forward}`Bundle.ContMDiffRiemannianMetric.eqOn_scalarCurvature`: metrics that agree on an open
+  set have the same scalar curvature on it.
+* {forward}`Bundle.ContMDiffRiemannianMetric.riemannCurvatureNorm_restrictOpenTangentSpace` and
+  {forward}`Bundle.ContMDiffRiemannianMetric.eqOn_riemannCurvatureNorm`: open restriction preserves
+  the full curvature norm and gives equality of the norms wherever two metrics agree on an open set.
+* {forward (full := Bundle.ContMDiffRiemannianMetric.curvatureTensor_leviCivitaConnection_restrictOpenTangentSpace_eq_zero_iff)}`curvatureTensor_leviCivitaConnection_restrictOpenTangentSpace_eq_zero_iff`
+  (in {name}`Bundle.ContMDiffRiemannianMetric`): vanishing of the curvature tensor is preserved and
+  reflected on an open submanifold.
+* {forward (full := Bundle.ContMDiffRiemannianMetric.curvatureTensor_leviCivitaConnection_eq_of_eventually_inner_eq)}`curvatureTensor_leviCivitaConnection_eq_of_eventually_inner_eq`
+  (in {name}`Bundle.ContMDiffRiemannianMetric`): metrics that agree near a point have the same
+  Levi-Civita curvature tensor there.
+* {forward}`Bundle.ContMDiffRiemannianMetric.scalarCurvature_restrictIcc`: restriction to
+  $`M \times [a, b]` preserves scalar curvature.
 
 ## References
 
-* J. M. Lee, *Introduction to Riemannian Manifolds*, 2nd ed., Springer GTM 176 (2018), Chapter 2
+* J. M. Lee, _Introduction to Riemannian Manifolds_, 2nd ed., Springer GTM 176 (2018), Chapter 2
   (local isometries) and Proposition 7.6 (naturality of the curvature tensor).
 -/
 
@@ -84,8 +90,9 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 
-/-- The inclusion `(Subtype.val : U → M)` of an open submanifold, equipped with the restricted
-Riemannian bundle `TauCeti.Manifold.instRiemannianBundleOpen U`, is a local Riemannian isometry. -/
+/-- The inclusion {lean}`(Subtype.val : U → M)` of an open submanifold, equipped with the restricted
+Riemannian bundle {name}`TauCeti.Manifold.instRiemannianBundleOpen` applied to $`U`, is a local
+Riemannian isometry. -/
 theorem IsLocalRiemannianIsometry.subtype_val
     [RiemannianBundle (fun x : M ↦ TangentSpace I x)] (U : Opens M) :
     IsLocalRiemannianIsometry I I (Subtype.val : U → M) where
@@ -98,8 +105,8 @@ theorem IsLocalRiemannianIsometry.subtype_val
     -- `RiemannianBundle` installs `RiemannianBundle.g.inner` as the fibre `Inner.inner`.
     rfl
 
-/-- The inclusion `Opens.inclusion h : U → V` between nested open submanifolds, each equipped with
-the restricted Riemannian bundle `TauCeti.Manifold.instRiemannianBundleOpen`, is a local
+/-- The inclusion {lean}`Opens.inclusion h : U → V` between nested open submanifolds, each equipped
+with the restricted Riemannian bundle {name}`TauCeti.Manifold.instRiemannianBundleOpen`, is a local
 Riemannian isometry. -/
 theorem IsLocalRiemannianIsometry.inclusion
     [RiemannianBundle (fun x : M ↦ TangentSpace I x)] {U V : Opens M} (h : U ≤ V) :
@@ -118,9 +125,9 @@ theorem IsLocalRiemannianIsometry.inclusion
       Manifold.tangentSpaceOpenEquiv_mfderiv_inclusion_apply,
       Manifold.tangentSpaceOpenEquiv_mfderiv_inclusion_apply]
 
-/-- Reading a smooth Riemannian isometry `Ψ : U → V` between open submanifolds as an ambient
-partial diffeomorphism (`PartialDiffeomorph.liftOpens`) preserves tangent-space inner products at
-every point of `U`. -/
+/-- Reading a smooth Riemannian isometry $`\Psi : U \to V` between open submanifolds as an ambient
+partial diffeomorphism ({name}`PartialDiffeomorph.liftOpens`) preserves tangent-space inner products
+at every point of {lean}`U`. -/
 theorem RiemannianIsometry.inner_mfderiv_liftOpens
     [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
     {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
@@ -154,10 +161,11 @@ theorem RiemannianIsometry.inner_mfderiv_liftOpens
     Manifold.mfderiv_subtype_val_apply (I := I) x v] at h
   exact h.symm
 
-/-- If a smooth map `Φ : M → F` sends an interior point `x₀` to `0`, has differential `L` at `x₀`
-for a linear isometric equivalence `L : TangentSpace I x₀ ≃ₗᵢ[ℝ] F`, and preserves inner products on
-tangent spaces across an open neighbourhood `W₂ ⊆ U` of `x₀`, then `Φ` restricts to a smooth
-`RiemannianIsometry` from an open neighbourhood `W ⊆ U` of `x₀` onto an open ball around `0 : F`. -/
+/-- If a smooth map $`\Phi : M \to F` sends an interior point {lean}`x₀` to $`0`, has differential
+{lean}`L` at {lean}`x₀` for a linear isometric equivalence {lean}`L : TangentSpace I x₀ ≃ₗᵢ[ℝ] F`,
+and preserves inner products on tangent spaces across an open neighbourhood $`W_2 \subseteq U` of
+{lean}`x₀`, then {lean}`Φ` restricts to a smooth {name}`RiemannianIsometry` from an open
+neighbourhood $`W \subseteq U` of {lean}`x₀` onto an open ball around $`0 : F`. -/
 theorem exists_riemannianIsometry_ball_of_inner_mfderiv_eq
     [FiniteDimensional ℝ E] [IsManifold I ∞ M] [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
     {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F]
@@ -243,8 +251,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 
-/-- The inclusion of an open submanifold `U ⊆ M` is a local Riemannian isometry from the
-restriction of a metric `g` to `U` to the metric `g` itself. -/
+/-- The inclusion of an open submanifold $`U \subseteq M` is a local Riemannian isometry from the
+restriction of a metric {lean}`g` to {lean}`U` to the metric {lean}`g` itself. -/
 theorem isLocalRiemannianIsometry_restrictOpenTangentSpace [IsManifold I 1 M] {n : ℕ∞ω}
     (g : ContMDiffRiemannianMetric I n E (fun x : M ↦ TangentSpace I x)) (U : Opens M) :
     letI : RiemannianBundle (fun x : U ↦ TangentSpace I x) :=
@@ -257,8 +265,8 @@ theorem isLocalRiemannianIsometry_restrictOpenTangentSpace [IsManifold I 1 M] {n
 
 variable [FiniteDimensional ℝ E] [T2Space M] [IsManifold I ∞ M]
 
-/-- **Scalar curvature is local.** The scalar curvature of the restriction of a metric `g` to an
-open submanifold `U` is the scalar curvature of `g` at each point of `U`. -/
+/-- *Scalar curvature is local.* The scalar curvature of the restriction of a metric {lean}`g` to an
+open submanifold {lean}`U` is the scalar curvature of {lean}`g` at each point of {lean}`U`. -/
 @[simp]
 theorem scalarCurvature_restrictOpenTangentSpace
     (g : ContMDiffRiemannianMetric I ∞ E (fun x : M ↦ TangentSpace I x)) (U : Opens M) (x : U) :
@@ -269,8 +277,8 @@ theorem scalarCurvature_restrictOpenTangentSpace
   rw [scalarCurvature_def, scalarCurvature_def,
     (g.isLocalRiemannianIsometry_restrictOpenTangentSpace U).scalarCurvature_map x]
 
-/-- **Locality of scalar curvature.** Two metrics that agree on a neighbourhood of `x` have the
-same scalar curvature at `x`. -/
+/-- *Locality of scalar curvature.* Two metrics that agree on a neighbourhood of {lean}`x` have the
+same scalar curvature at {lean}`x`. -/
 theorem scalarCurvature_eq_of_eventually_inner_eq
     {g₁ g₂ : ContMDiffRiemannianMetric I ∞ E (fun x : M ↦ TangentSpace I x)} {x : M}
     (h : ∀ᶠ y in 𝓝 x, g₁.inner y = g₂.inner y) :
@@ -315,9 +323,9 @@ theorem eqOn_riemannCurvatureNorm
     Set.EqOn g₁.riemannCurvatureNorm g₂.riemannCurvatureNorm U := fun _ hx ↦
   riemannCurvatureNorm_eq_of_eventually_inner_eq (eventually_of_mem (hU.mem_nhds hx) h)
 
-/-- **Flatness of the restriction to an open submanifold.** The restriction of a smooth metric `g`
-to an open submanifold `U` has vanishing curvature tensor at `x : U` if and only if `g` has
-vanishing curvature tensor at `(x : M)`. -/
+/-- *Flatness of the restriction to an open submanifold.* The restriction of a smooth metric
+{lean}`g` to an open submanifold {lean}`U` has vanishing curvature tensor at $`x : U` if and only if
+{lean}`g` has vanishing curvature tensor at $`(x : M)`. -/
 @[simp]
 theorem curvatureTensor_leviCivitaConnection_restrictOpenTangentSpace_eq_zero_iff
     (g : ContMDiffRiemannianMetric I ∞ E (fun x : M ↦ TangentSpace I x)) (U : Opens M) (x : U) :
@@ -332,8 +340,8 @@ theorem curvatureTensor_leviCivitaConnection_restrictOpenTangentSpace_eq_zero_if
   exact ((g.isLocalRiemannianIsometry_restrictOpenTangentSpace U).curvatureTensor_eq_zero_iff
     x).symm
 
-/-- **Locality of the Riemann curvature tensor.** Two smooth metrics that agree on a neighbourhood
-of `x` have the same Levi-Civita curvature tensor at `x`. -/
+/-- *Locality of the Riemann curvature tensor.* Two smooth metrics that agree on a neighbourhood
+of {lean}`x` have the same Levi-Civita curvature tensor at {lean}`x`. -/
 theorem curvatureTensor_leviCivitaConnection_eq_of_eventually_inner_eq
     {g₁ g₂ : ContMDiffRiemannianMetric I ∞ E (fun x : M ↦ TangentSpace I x)} {x : M}
     (h : ∀ᶠ y in 𝓝 x, g₁.inner y = g₂.inner y) :
@@ -375,8 +383,8 @@ theorem curvatureTensor_leviCivitaConnection_eq_of_eventually_inner_eq
     xW w
   rw [hcurv g₁, hcurv g₂, hres]
 
-/-- The scalar curvature of the restriction of a metric `G` on `M × ℝ` to `M × [a, b]` at
-`(x, t)` is that of `G` at `(x, t)`. -/
+/-- The scalar curvature of the restriction of a metric {lean}`G` on $`M \times \mathbb{R}` to
+$`M \times [a, b]` at $`(x, t)` is that of {lean}`G` at $`(x, t)`. -/
 @[simp]
 theorem scalarCurvature_restrictIcc {a b : ℝ} [Fact (a < b)]
     (G : ContMDiffRiemannianMetric (I.prod 𝓘(ℝ)) ∞ (E × ℝ)

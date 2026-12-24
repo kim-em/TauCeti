@@ -9,6 +9,8 @@ public import TauCeti.Geometry.Manifold.Riemannian.Hessian.Distance.SquaredCompa
 import Mathlib.Analysis.Convex.Deriv
 import TauCeti.Geometry.Manifold.Riemannian.Hessian.Geodesic
 
+set_option doc.verso true
+
 /-!
 # Squared-distance convexity under a radial curvature bound
 
@@ -19,7 +21,7 @@ sum is strictly convex if any one geodesic has distinct endpoints.
 
 ## References
 
-* J. Morgan and G. Tian, *Ricci Flow and the Poincaré Conjecture*, Theorem 1.36.
+* J. Morgan and G. Tian, _Ricci Flow and the Poincaré Conjecture_, Theorem 1.36.
 * [Lean evaluation submissions](https://github.com/frenzymath/lean-eval-submissions).
 * [Poincaré Conjecture](https://github.com/frenzymath/PoincareConjecture).
 -/

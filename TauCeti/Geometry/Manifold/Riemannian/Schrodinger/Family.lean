@@ -10,16 +10,20 @@ public import TauCeti.Geometry.Manifold.Riemannian.Schrodinger.Relative
 import TauCeti.Geometry.Manifold.Riemannian.VolumeDensity.Relative.DensityFamily
 public import TauCeti.Geometry.Manifold.VectorBundle.Riemannian.Topology
 import TauCeti.MeasureTheory.Integral.Bochner.Set
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuity of scalar Schrödinger forms under changes of metric
 
-The scalar form `∫ (|∇φ|² + P φ²) dV_g` uses the native gradient and volume on the copy
-`WithMetric g`. For a common compactly supported test, this form depends continuously on
-jointly continuous families of metrics and potentials. The theorem
-`tendsto_scalarSchrodingerForm` gives convergence under chart C⁰ convergence of metrics and
-compact-open convergence of potentials. Consequently, nonnegativity of the form on a fixed
-compactly supported `C¹` test passes to such limits.
+The scalar form $`\int (|\nabla \varphi|^2 + P \varphi^2) \, dV_g` uses the native gradient and
+volume on the copy $`\operatorname{WithMetric}(g)`. For a common compactly supported test, this form
+depends continuously on jointly continuous families of metrics and potentials. The theorem
+{forward (full := TauCeti.Manifold.tendsto_scalarSchrodingerForm)}`tendsto_scalarSchrodingerForm`
+gives convergence under chart C⁰ convergence of metrics and compact-open convergence of potentials.
+Consequently, nonnegativity of the form on a fixed compactly supported $`C^1` test passes to such
+limits.
 -/
 
 public noncomputable section
@@ -38,7 +42,7 @@ open Bundle.ContMDiffRiemannianMetric
 
 variable [LindelofSpace M]
 
-/-- The native scalar form on a compactly supported `C¹` test is continuous under
+/-- The native scalar form on a compactly supported $`C^1` test is continuous under
 jointly continuous changes of the metric tensor and the potential. -/
 theorem continuous_scalarSchrodingerForm
     (g : A → ContMDiffRiemannianMetric I ∞ E (TangentSpace I : M → Type _))
@@ -88,7 +92,7 @@ variable [I.Boundaryless]
 local notation "Metrics" => ContMDiffRiemannianMetric I ∞ E (TangentSpace I : M → Type _)
 
 /-- Compact convergence of the metric coefficients and potentials implies convergence of the
-native scalar Schrödinger forms on every compactly supported `C¹` test. -/
+native scalar Schrödinger forms on every compactly supported $`C^1` test. -/
 theorem tendsto_scalarSchrodingerForm
     {ι : Type*} {l : Filter ι} {g : ι → Metrics} {g₀ : Metrics}
     {P : ι → C(M, ℝ)} {P₀ : C(M, ℝ)}

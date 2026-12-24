@@ -10,6 +10,8 @@ import TauCeti.Analysis.InnerProductSpace.Orthonormal.Multilinear
 import TauCeti.Geometry.Manifold.Riemannian.Basic
 import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.LeviCivita.Regularity
 
+set_option doc.verso true
+
 /-!
 # Small connection coefficients in normal coordinates
 
@@ -18,9 +20,9 @@ sufficiently small neighbourhood of the center, uniformly in the two coordinate 
 
 ## References
 
-* J. M. Lee, *Introduction to Riemannian Manifolds*, Chapter 5.
-* <https://github.com/frenzymath/lean-eval-submissions>
-* <https://github.com/frenzymath/PoincareConjecture>
+* J. M. Lee, _Introduction to Riemannian Manifolds_, Chapter 5.
+* {url}`https://github.com/frenzymath/lean-eval-submissions`
+* {url}`https://github.com/frenzymath/PoincareConjecture`
 -/
 
 public noncomputable section

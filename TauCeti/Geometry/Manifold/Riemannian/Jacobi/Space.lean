@@ -8,14 +8,17 @@ module
 public import TauCeti.Geometry.Manifold.Riemannian.Jacobi.Uniqueness
 import TauCeti.Geometry.Manifold.IsManifold.Basic
 import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The vector space of Jacobi fields on a parameter set
 
-`jacobiFieldSpace` represents Jacobi fields on a prescribed parameter set by their
-canonical zero extensions. Regularity and covariant derivatives are taken only within
-that set; no regularity across its boundary is asserted. Values outside the set are
-fixed to zero, so equality is determined by the actual section on the set.
+{forward (full := TauCeti.Manifold.jacobiFieldSpace)}`jacobiFieldSpace` represents Jacobi fields on
+a prescribed parameter set by their canonical zero extensions. Regularity and covariant derivatives
+are taken only within that set; no regularity across its boundary is asserted. Values outside the
+set are fixed to zero, so equality is determined by the actual section on the set.
 
 Initial value and covariant derivative give an injective linear map on a nonempty
 preconnected parameter set. Consequently this space is finite dimensional, of dimension
@@ -23,7 +26,7 @@ at most twice the manifold dimension. Surjectivity of the initial-data map is no
 
 ## References
 
-* J. M. Lee, *Introduction to Riemannian Manifolds*, second edition, Chapter 10
+* J. M. Lee, _Introduction to Riemannian Manifolds_, second edition, Chapter 10
   (initial data and uniqueness for Jacobi fields).
 -/
 
@@ -45,7 +48,7 @@ variable
   [IsContMDiffRiemannianBundle I ∞ E (fun x : M ↦ TangentSpace I x)]
   {γ : ℝ → M} {s : Set ℝ}
 
-/-- Jacobi fields on `s`, represented by their zero extensions outside `s`. -/
+/-- Jacobi fields on {lean}`s`, represented by their zero extensions outside {lean}`s`. -/
 def jacobiFieldSpace (hγ : IsGeodesicCurveOn I γ s) :
     Submodule ℝ (∀ t, TangentSpace I (γ t)) where
   carrier := {V | IsJacobiFieldOn I γ V s ∧ ∀ t ∉ s, V t = 0}

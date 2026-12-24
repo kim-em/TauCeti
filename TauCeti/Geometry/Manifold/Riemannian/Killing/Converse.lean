@@ -10,6 +10,8 @@ public import TauCeti.Geometry.Manifold.Flow.Basic
 import TauCeti.Geometry.Manifold.Riemannian.Geodesic.Exponential
 import TauCeti.Geometry.Manifold.Riemannian.VariationField
 
+set_option doc.verso true
+
 /-!
 # Infinitesimal generators of metric-preserving flows
 
@@ -19,11 +21,12 @@ neither the field nor the metric needs to be complete.
 
 The proof differentiates the squared length of a transported transverse velocity at time zero.
 Metric compatibility and the symmetry lemma identify its derivative with
-`2 ⟪∇_u X, u⟫`. Polarization gives the Killing equation.
+$`2 \langle \nabla_u X, u \rangle`. Polarization gives the Killing equation.
 
-The central formal inputs are `hasDerivAt_norm_sq_curveVelocity`, the covariant derivative
-pullback formula, and the native maximal flow's smooth dependence on initial points.
-See Petersen, *Riemannian Geometry*, third edition, Chapter 8, for the local-flow
+The central formal inputs are
+{name (full := TauCeti.Manifold.hasDerivAt_norm_sq_curveVelocity)}`hasDerivAt_norm_sq_curveVelocity`,
+the covariant derivative pullback formula, and the native maximal flow's smooth dependence on
+initial points. See Petersen, _Riemannian Geometry_, third edition, Chapter 8, for the local-flow
 characterization of Killing fields.
 -/
 
@@ -46,9 +49,10 @@ variable
   {X : Π x : M, TangentSpace I x}
 
 omit [IsContMDiffRiemannianBundle I ∞ E (fun x : M ↦ TangentSpace I x)] in
-/-- If the flow of `X` preserves the norm of `u` for small times, then the squared norm of the
-transverse velocity at `0` of the flowed curve `q ↦ flowOf X t (γ q)` is locally constant in
-`t`, for any curve `γ` through `p` with velocity `u`. -/
+/-- If the flow of {lean}`X` preserves the norm of {lean}`u` for small times, then the squared norm
+of the transverse velocity at $`0` of the flowed curve
+$`q \mapsto \operatorname{flowOf}(X, t)(\gamma(q))` is locally constant in $`t`, for any curve
+{lean}`γ` through {lean}`p` with velocity {lean}`u`. -/
 theorem eventually_norm_sq_curveVelocity_flowOf_eq
     (hX₁ : CMDiff 1 (T% X)) {p : M} {u : TangentSpace I p} {γ : ℝ → M}
     (hγ : MDifferentiableAt 𝓘(ℝ) I γ 0) (hγ₀ : γ 0 = p) (hvel : curveVelocity I γ 0 = u)

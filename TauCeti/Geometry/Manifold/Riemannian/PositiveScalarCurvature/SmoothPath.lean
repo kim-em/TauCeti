@@ -7,52 +7,57 @@ module
 
 public import TauCeti.Geometry.Manifold.Riemannian.PositiveScalarCurvature.Concordance
 public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvature.CompTime
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth paths of metrics of positive scalar curvature give concordances
 
-A smooth path `t ↦ g t` of metrics on `M` is recorded by a smooth metric `G` on `M × ℝ` which is
-the cylinder metric `g t + dt²` at every point `(x, t)`; this encodes joint smoothness of the path
-in `(x, t)`. Even when every `g t` has positive scalar curvature, `G` need not: its scalar
-curvature at `(x, t)` differs from that of `g t` at `x` by terms in the first and second
-`t`-derivatives of the path. Running the path slowly makes these terms small. If every `g t` with
-`t ∈ [0, 1]` has positive scalar curvature, `M` is compact and the path is constant for `t ≤ 0`
-and for `t ≥ 1`, then for every small `c` the metric `g (c t) + dt²` has positive scalar curvature.
-For `c > 0` it is `g 0 + dt²` where `t ≤ 0` and `g 1 + dt²` where `t ≥ 1 / c`, so `g 0` and `g 1`
-are concordant.
+A smooth path $`t \mapsto g t` of metrics on $`M` is recorded by a smooth metric $`G` on
+$`M \times \mathbb{R}` which is the cylinder metric $`g t + dt^2` at every point $`(x, t)`; this
+encodes joint smoothness of the path in $`(x, t)`. Even when every $`g t` has positive scalar
+curvature, $`G` need not: its scalar curvature at $`(x, t)` differs from that of $`g t` at $`x` by
+terms in the first and second $`t`-derivatives of the path. Running the path slowly makes these
+terms small. If every $`g t` with $`t \in [0, 1]` has positive scalar curvature, $`M` is compact and
+the path is constant for $`t \le 0` and for $`t \ge 1`, then for every small $`c` the metric
+$`g(c t) + dt^2` has positive scalar curvature. For $`c > 0` it is $`g 0 + dt^2` where $`t \le 0`
+and $`g 1 + dt^2` where $`t \ge 1 / c`, so $`g 0` and $`g 1` are concordant.
 
-The slowed metric is `Bundle.ContMDiffRiemannianMetric.compTime`, from
-`TauCeti.Geometry.Manifold.VectorBundle.Riemannian.CompTime`: for a smooth `φ : ℝ → ℝ`, the
-metric on `M × ℝ` whose value at `(x, t)` is the value of `G` at `(x, φ t)`, on the same tangent
-vectors. Unlike the pullback `Bundle.ContMDiffRiemannianMetric.reparamTime`, it does not multiply
-the `ℝ`-components of tangent vectors by `φ'`.
+The slowed metric is {name}`Bundle.ContMDiffRiemannianMetric.compTime`, from
+{module}`TauCeti.Geometry.Manifold.VectorBundle.Riemannian.CompTime`: for a smooth
+$`\varphi : \mathbb{R} \to \mathbb{R}`, the metric on $`M \times \mathbb{R}` whose value at
+$`(x, t)` is the value of $`G` at $`(x, \varphi t)`, on the same tangent vectors. Unlike the
+pullback {name}`Bundle.ContMDiffRiemannianMetric.reparamTime`, it does not multiply the
+$`\mathbb{R}`-components of tangent vectors by $`\varphi'`.
 
-For the scalar curvature, read the metrics `τ ↦ G (x, s + c τ)` in the chart at `(x, 0)`: their
-chart metric is that of `G` along the affine map `(z, τ) ↦ (z, s + c τ)`, so their coordinate
-`2`-jets depend continuously on `(c, s)` and the chart point. At `c = 0` the metric is the cylinder
-over `g s`, whose scalar curvature at `(x, 0)` is that of `g s` at `x`. Since scalar curvature is a
-continuous function of the coordinate `2`-jet
-(`TauCeti.Manifold.continuousAt_scalarCurvature_of_continuousAt_chartMetric`), compactness of
-`[0, 1] × M` gives a uniform range of `c`. Translating `(x, t)` to `(x, 0)` identifies the scalar
-curvature of `g (c t) + dt²` at `(x, t)` with the value at `(c, c t, x)`. The continuity in
-`(c, s)` and the translation invariance are
-`Bundle.ContMDiffRiemannianMetric.continuousAt_scalarCurvature_compTime_affine` and
-`Bundle.ContMDiffRiemannianMetric.scalarCurvature_compTime_of_eq_add`, from
-`TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvature.CompTime`.
+For the scalar curvature, read the metrics $`\tau \mapsto G(x, s + c \tau)` in the chart at
+$`(x, 0)`: their chart metric is that of $`G` along the affine map
+$`(z, \tau) \mapsto (z, s + c \tau)`, so their coordinate $`2`-jets depend continuously on $`(c, s)`
+and the chart point. At $`c = 0` the metric is the cylinder over $`g s`, whose scalar curvature at
+$`(x, 0)` is that of $`g s` at $`x`. Since scalar curvature is a continuous function of the
+coordinate $`2`-jet
+({name}`TauCeti.Manifold.continuousAt_scalarCurvature_of_continuousAt_chartMetric`), compactness of
+$`[0, 1] \times M` gives a uniform range of $`c`. Translating $`(x, t)` to $`(x, 0)` identifies the
+scalar curvature of $`g(c t) + dt^2` at $`(x, t)` with the value at $`(c, c t, x)`. The continuity
+in $`(c, s)` and the translation invariance are
+{name}`Bundle.ContMDiffRiemannianMetric.continuousAt_scalarCurvature_compTime_affine` and
+{name}`Bundle.ContMDiffRiemannianMetric.scalarCurvature_compTime_of_eq_add`, from
+{module}`TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvature.CompTime`.
 
 ## Main results
 
-* `Bundle.ContMDiffRiemannianMetric.eventually_hasPositiveScalarCurvature_compTime_mul`: a smooth
-  path of metrics of positive scalar curvature on a compact manifold, run slowly enough, gives a
-  metric of positive scalar curvature on `M × ℝ`.
-* `Bundle.ContMDiffRiemannianMetric.concordant_of_forall_inner_eq_cylinder`: the ends of a smooth
-  path of metrics of positive scalar curvature on a compact manifold are concordant.
+* {forward}`Bundle.ContMDiffRiemannianMetric.eventually_hasPositiveScalarCurvature_compTime_mul`: a
+  smooth path of metrics of positive scalar curvature on a compact manifold, run slowly enough,
+  gives a metric of positive scalar curvature on $`M \times \mathbb{R}`.
+* {forward}`Bundle.ContMDiffRiemannianMetric.concordant_of_forall_inner_eq_cylinder`: the ends of a
+  smooth path of metrics of positive scalar curvature on a compact manifold are concordant.
 
 ## References
 
 * M. Gromov, H. B. Lawson, *The classification of simply connected manifolds of positive
   scalar curvature*, Ann. of Math. 111 (1980), 423–434.
-* S. Stolz, *Positive scalar curvature—constructions and obstructions*, arXiv:2202.05904, for
+* S. Stolz, _Positive scalar curvature—constructions and obstructions_, arXiv:2202.05904, for
   the statement that isotopic metrics of positive scalar curvature are concordant.
 -/
 
@@ -79,7 +84,7 @@ variable [FiniteDimensional ℝ E] [T2Space M]
 variable {g : ℝ → ContMDiffRiemannianMetric I ∞ E (fun x : M ↦ TangentSpace I x)}
 
 omit [FiniteDimensional ℝ E] [T2Space M] in
-/-- Where `c t` lies in a region on which the path is constant, the slowed metric is a cylinder. -/
+/-- Where $`c t` lies in a region on which the path is constant, the slowed metric is a cylinder. -/
 private theorem compTime_mul_inner_of_eq (hG : ∀ p : M × ℝ, G.inner p = (g p.2).cylinder.inner p)
     {c s : ℝ} {p : M × ℝ} (hp : g (c * p.2) = g s) :
     (G.compTime (φ := (c * ·)) (contDiff_const.mul contDiff_id)).inner p =
@@ -88,11 +93,11 @@ private theorem compTime_mul_inner_of_eq (hG : ∀ p : M × ℝ, G.inner p = (g 
   dsimp only
   rw [hp, cylinder_inner_mk]
 
-/-- **Slowing down a path of metrics of positive scalar curvature.** Let `G` be a metric on
-`M × ℝ`, for a compact manifold `M`, which is the cylinder metric `g t + dt²` at every `(x, t)`.
-If `g t` has positive scalar curvature for `t ∈ [0, 1]` and the path is constant for `t ≤ 0` and
-for `t ≥ 1`, then for all `c` close to `0` the metric `g (c t) + dt²` has positive scalar
-curvature. -/
+/-- *Slowing down a path of metrics of positive scalar curvature.* Let {lean}`G` be a metric on
+$`M \times \mathbb{R}`, for a compact manifold {lean}`M`, which is the cylinder metric $`g t + dt^2`
+at every $`(x, t)`. If $`g t` has positive scalar curvature for $`t \in [0, 1]` and the path is
+constant for $`t \le 0` and for $`t \ge 1`, then for all $`c` close to $`0` the metric
+$`g(c t) + dt^2` has positive scalar curvature. -/
 theorem eventually_hasPositiveScalarCurvature_compTime_mul [I.Boundaryless] [CompactSpace M]
     (hG : ∀ p : M × ℝ, G.inner p = (g p.2).cylinder.inner p)
     (hpos : ∀ t ∈ Icc (0 : ℝ) 1, (g t).HasPositiveScalarCurvature)
@@ -139,10 +144,12 @@ theorem eventually_hasPositiveScalarCurvature_compTime_mul [I.Boundaryless] [Com
     rw [← h]
     exact hc (c * p.2, p.1) ⟨⟨hp, hp'⟩, mem_univ _⟩
 
-/-- **Smooth paths of metrics of positive scalar curvature give concordances.** Let `G` be a metric
-on `M × ℝ`, for a compact manifold `M`, which is the cylinder metric `g t + dt²` at every
-`(x, t)`. If `g t` has positive scalar curvature for `t ∈ [0, 1]` and the path is constant for
-`t ≤ 0` and for `t ≥ 1`, then `g 0` and `g 1` are concordant. -/
+/-- *Smooth paths of metrics of positive scalar curvature give concordances.* Let {lean}`G` be a
+metric on $`M \times \mathbb{R}`, for a compact manifold {lean}`M`, which is the cylinder metric
+$`g t + dt^2` at every $`(x, t)`. If $`g t` has positive scalar curvature for $`t \in [0, 1]` and
+the path is constant for $`t \le 0` and for $`t \ge 1`, then {lean}`g 0` and {lean}`g 1` are
+concordant.
+-/
 theorem concordant_of_forall_inner_eq_cylinder [I.Boundaryless] [CompactSpace M]
     (hG : ∀ p : M × ℝ, G.inner p = (g p.2).cylinder.inner p)
     (hpos : ∀ t ∈ Icc (0 : ℝ) 1, (g t).HasPositiveScalarCurvature)
