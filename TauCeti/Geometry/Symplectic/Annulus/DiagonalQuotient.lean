@@ -11,72 +11,82 @@ public import TauCeti.Geometry.Symplectic.Annulus.CyclicAction
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.Composition
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.Prod.Basic
 import TauCeti.Topology.Algebra.Module.ContinuousLinearMap.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The smooth diagonal quotient of configuration space
 
-The configurations of a chain of strip maps are the points `q : ι → ℝ` of the position space, and
-lifts of annulus maps make everything invariant under the simultaneous integer translation
-`q ↦ q + k • 1`. This file makes the quotient
+The configurations of a chain of strip maps are the points $`q : \iota \to \mathbb{R}` of the
+position space, and lifts of annulus maps make everything invariant under the simultaneous integer
+translation $`q \mapsto q + k \cdot 1`. This file makes the quotient
 
-`(ι → ℝ) ⧸ ℤ 1`
+$`(\iota \to \mathbb{R}) / \mathbb{Z} 1`
 
 of the position space by the diagonal integers a smooth manifold, identifies it with a circle times
 a vector space, and descends the cyclic action of a chain of strip maps to it, together with its
 critical points.
 
 The quotient carries the manifold structure of a quotient of a vector space by a discrete subgroup
-(`AddSubgroup.instChartedSpaceDiscreteQuotient`, `AddSubgroup.instIsManifoldDiscreteQuotient`),
-modelled on the position space itself, for which the projection is a local diffeomorphism
-(`AddSubgroup.isLocalDiffeomorph_quotientMk`).
+({name}`AddSubgroup.instChartedSpaceDiscreteQuotient`,
+{name}`AddSubgroup.instIsManifoldDiscreteQuotient`), modelled on the position space itself, for
+which the projection is a local diffeomorphism ({name}`AddSubgroup.isLocalDiffeomorph_quotientMk`).
 
-**Coordinates.** For an index `i₀`, the map `q ↦ (q_(i₀) mod 1, (q_i - q_(i₀))_(i ≠ i₀))` descends
-to a diffeomorphism
+*Coordinates.* For an index $`i_0`, the map
+$`q \mapsto (q_{i_0} \bmod 1, (q_i - q_{i_0})_{i \ne i_0})` descends to a diffeomorphism
 
-`(ι → ℝ) ⧸ ℤ 1 ≃ (ℝ / ℤ) × ({i // i ≠ i₀} → ℝ)`
+$`(\iota \to \mathbb{R}) / \mathbb{Z} 1 \simeq (\mathbb{R} / \mathbb{Z}) \times (\{i \mid i \ne i_0\} \to \mathbb{R})`
 
-(`TauCeti.diagonalQuotientDiffeomorph`). As a map it is the additive equivalence
-`TauCeti.diagonalQuotientAddEquiv` (`TauCeti.coe_diagonalQuotientDiffeomorph`), which sends the
-class of `q` to these coordinates (`TauCeti.diagonalQuotientAddEquiv_coe`), and whose inverse sends
-`(t mod 1, v)` to the class of the configuration with `q_(i₀) = t` and `q_i = t + v_i`
-(`TauCeti.diagonalQuotientAddEquiv_symm_coe`).
-So the quotient is the product of a circle with a vector space of one dimension less than `ι → ℝ`.
-The diagonal integers are the kernel of these coordinates, so they are closed
-(`TauCeti.isClosed_zmultiples_one`) and the quotient is Hausdorff.
+({forward}`TauCeti.diagonalQuotientDiffeomorph`). As a map it is the additive equivalence
+{forward}`TauCeti.diagonalQuotientAddEquiv` ({forward}`TauCeti.coe_diagonalQuotientDiffeomorph`),
+which sends the class of $`q` to these coordinates
+({forward}`TauCeti.diagonalQuotientAddEquiv_coe`), and whose inverse sends $`(t \bmod 1, v)` to the
+class of the configuration with $`q_{i_0} = t` and $`q_i = t + v_i`
+({forward}`TauCeti.diagonalQuotientAddEquiv_symm_coe`). So the quotient is the product of a circle
+with a vector space of one dimension less than $`\iota \to \mathbb{R}`. The diagonal integers are
+the kernel of these coordinates, so they are closed ({forward}`TauCeti.isClosed_zmultiples_one`) and
+the quotient is Hausdorff.
 
-**The cyclic action.** For generating functions `S_i`, `i ∈ ℤ/N`, invariant under the diagonal
-translation `(x, X) ↦ (x + 1, X + 1)`, the cyclic action `W(q) = Σ_i S_i(q_i, q_(i+1))`
-(`TauCeti.cyclicAction`) is invariant under the diagonal integers, and descends to the function
-`TauCeti.quotientCyclicAction` on the quotient. It is `C^n` at the class of `q` as soon as every
-`S_i` is `C^n` at the edge `(q_i, q_(i+1))` (`TauCeti.contMDiffAt_quotientCyclicAction`), and its
-differential at the class of `q`, composed with the differential of the projection, is the
-derivative of `W` at `q` (`TauCeti.mvfderiv_quotientCyclicAction_comp`). So the class of `q` is a
-critical point of the descended action exactly when `q` is a critical point of `W`
-(`TauCeti.mvfderiv_quotientCyclicAction_eq_zero_iff`). With this, the chain dictionary on the strip
-(`TauCeti.exists_periodic_prodMap_coe_ne_of_isStripGenerating`) reads: two distinct critical points
-of the descended action, at classes of configurations whose edges lie in the generating domains,
-give two periodic chains whose initial states are distinct points of the annulus.
+*The cyclic action.* For generating functions $`S_i`, $`i \in \mathbb{Z}/N`, invariant under the
+diagonal translation $`(x, X) \mapsto (x + 1, X + 1)`, the cyclic action
+$`W(q) = \Sigma_i S_i(q_i, q_{i+1})` ({name}`TauCeti.cyclicAction`) is invariant under the diagonal
+integers, and descends to the function {forward}`TauCeti.quotientCyclicAction` on the quotient. It
+is $`C^n` at the class of $`q` as soon as every $`S_i` is $`C^n` at the edge $`(q_i, q_{i+1})`
+({forward}`TauCeti.contMDiffAt_quotientCyclicAction`), and its differential at the class of $`q`,
+composed with the differential of the projection, is the derivative of $`W` at $`q`
+({forward}`TauCeti.mvfderiv_quotientCyclicAction_comp`). So the class of $`q` is a critical point of
+the descended action exactly when $`q` is a critical point of $`W`
+({forward}`TauCeti.mvfderiv_quotientCyclicAction_eq_zero_iff`). With this, the chain dictionary on
+the strip ({name}`TauCeti.exists_periodic_prodMap_coe_ne_of_isStripGenerating`) reads: two distinct
+critical points of the descended action, at classes of configurations whose edges lie in the
+generating domains, give two periodic chains whose initial states are distinct points of the
+annulus.
 
-**Compactness.** The quotient is not compact, but a closed set of configurations which is invariant
-under the diagonal integers and on which the differences `q_i - q_(i₀)` are bounded has compact
-image (`TauCeti.isCompact_image_mk_of_forall_abs_sub_le`): every class has a representative with
-`q_(i₀) ∈ [0, 1]`.
+*Compactness.* The quotient is not compact, but a closed set of configurations which is invariant
+under the diagonal integers and on which the differences $`q_i - q_{i_0}` are bounded has compact
+image ({forward}`TauCeti.isCompact_image_mk_of_forall_abs_sub_le`): every class has a representative
+with $`q_{i_0} \in [0, 1]`.
 
 ## Main definitions
 
-* `TauCeti.diagonalQuotientDiffeomorph i₀ n`: the `C^n` diffeomorphism
-  `(ι → ℝ) ⧸ ℤ 1 ≃ (ℝ / ℤ) × ({i // i ≠ i₀} → ℝ)`.
-* `TauCeti.quotientCyclicAction hS`: the cyclic action on the diagonal quotient.
+* {forward}`TauCeti.diagonalQuotientDiffeomorph` applied to i₀ and n: the $`C^n` diffeomorphism
+  $`(\iota \to \mathbb{R}) / \mathbb{Z} 1 \simeq (\mathbb{R} / \mathbb{Z}) \times (\{i \mid i \ne i_0\} \to \mathbb{R})`.
+* {forward}`TauCeti.quotientCyclicAction` applied to hS: the cyclic action on the diagonal quotient.
 
 ## Main results
 
-* `TauCeti.diagonalQuotientAddEquiv_coe`, `TauCeti.diagonalQuotientAddEquiv_symm_coe`: the
-  coordinates of the diagonal quotient and their inverse.
-* `TauCeti.isCompact_image_mk_of_forall_abs_sub_le`: compact subsets of the diagonal quotient.
-* `TauCeti.contMDiffAt_quotientCyclicAction`, `TauCeti.contMDiff_quotientCyclicAction`: the
-  descended action is as smooth as the generating functions.
-* `TauCeti.mvfderiv_quotientCyclicAction_comp`,
-  `TauCeti.mvfderiv_quotientCyclicAction_eq_zero_iff`: its differential, and its critical points.
+* {forward}`TauCeti.diagonalQuotientAddEquiv_coe`,
+  {forward}`TauCeti.diagonalQuotientAddEquiv_symm_coe`: the coordinates of the diagonal quotient and
+  their inverse.
+* {forward}`TauCeti.isCompact_image_mk_of_forall_abs_sub_le`: compact subsets of the diagonal
+  quotient.
+* {forward}`TauCeti.contMDiffAt_quotientCyclicAction`,
+  {forward}`TauCeti.contMDiff_quotientCyclicAction`: the descended action is as smooth as the
+  generating functions.
+* {forward}`TauCeti.mvfderiv_quotientCyclicAction_comp`,
+  {forward}`TauCeti.mvfderiv_quotientCyclicAction_eq_zero_iff`: its differential, and its critical
+  points.
 
 ## References
 
@@ -99,15 +109,16 @@ section Coordinates
 
 variable {ι : Type*} (i₀ : ι)
 
-/-- The **diagonal coordinates** `q ↦ (q_(i₀) mod 1, (q_i - q_(i₀))_(i ≠ i₀))` of the position
-space, as an additive map to `(ℝ / ℤ) × ({i // i ≠ i₀} → ℝ)`. -/
+/-- The *diagonal coordinates* $`q \mapsto (q_{i_0} \bmod 1, (q_i - q_{i_0})_{i \ne i_0})` of the
+position space, as an additive map to
+$`(\mathbb{R} / \mathbb{Z}) \times (\{i \mid i \ne i_0\} \to \mathbb{R})`. -/
 def diagonalCoordinates : (ι → ℝ) →+ AddCircle (1 : ℝ) × ({i // i ≠ i₀} → ℝ) :=
   ((QuotientAddGroup.mk' _).comp (Pi.evalAddMonoidHom (fun _ ↦ ℝ) i₀)).prod
     { toFun := fun q (i : {i // i ≠ i₀}) ↦ q i - q i₀
       map_zero' := by ext; simp
       map_add' := fun q q' ↦ by ext; simp only [Pi.add_apply]; ring }
 
-/-- The diagonal coordinates of `q` are `(q_(i₀) mod 1, (q_i - q_(i₀))_(i ≠ i₀))`. -/
+/-- The diagonal coordinates of {lean}`q` are $`(q_{i_0} \bmod 1, (q_i - q_{i_0})_{i \ne i_0})`. -/
 @[simp]
 theorem diagonalCoordinates_apply (q : ι → ℝ) :
     diagonalCoordinates i₀ q =
@@ -133,8 +144,8 @@ theorem ker_diagonalCoordinates :
     exact ⟨⟨k, by simp⟩, funext fun i ↦ by simp⟩
 
 omit i₀ in
-/-- The diagonal integers are closed in the position space, as the kernel of the continuous
-diagonal coordinates. So the diagonal quotient is Hausdorff, by `QuotientAddGroup.instT3Space`. -/
+/-- The diagonal integers are closed in the position space, as the kernel of the continuous diagonal
+coordinates. So the diagonal quotient is Hausdorff, by {name}`QuotientAddGroup.instT3Space`. -/
 instance isClosed_zmultiples_one : IsClosed (AddSubgroup.zmultiples (1 : ι → ℝ) : Set (ι → ℝ)) := by
   rcases isEmpty_or_nonempty ι with hι | ⟨⟨i₀⟩⟩
   · exact Set.subsingleton_of_subsingleton.isClosed
@@ -147,16 +158,16 @@ instance isClosed_zmultiples_one : IsClosed (AddSubgroup.zmultiples (1 : ι → 
 
 variable [DecidableEq ι]
 
-/-- The configuration `q_(i₀) = t`, `q_i = t + v_i` for `i ≠ i₀`, a section of the diagonal
-coordinates over `ℝ × ({i // i ≠ i₀} → ℝ)`: the sum of the diagonal configuration `t • 1` and the
-extension of `v` by zero at `i₀`. -/
+/-- The configuration $`q_{i_0} = t`, $`q_i = t + v_i` for $`i \ne i_0`, a section of the diagonal
+coordinates over {lean}`ℝ × ({i // i ≠ i₀} → ℝ)`: the sum of the diagonal configuration $`t \cdot 1`
+and the extension of $`v` by zero at {lean}`i₀`. -/
 def diagonalSection : ℝ × ({i // i ≠ i₀} → ℝ) →L[ℝ] (ι → ℝ) :=
   (ContinuousLinearMap.smulRight (ContinuousLinearMap.id ℝ ℝ) (1 : ι → ℝ)).coprod
     (ContinuousLinearMap.pi fun i ↦
       if h : i = i₀ then 0
       else ContinuousLinearMap.proj (R := ℝ) (φ := fun _ : {i // i ≠ i₀} ↦ ℝ) ⟨i, h⟩)
 
-/-- The coordinates of `diagonalSection`, as a single formula. -/
+/-- The coordinates of {name}`diagonalSection`, as a single formula. -/
 theorem diagonalSection_apply (p : ℝ × ({i // i ≠ i₀} → ℝ)) (i : ι) :
     diagonalSection i₀ p i = p.1 + if h : i = i₀ then 0 else p.2 ⟨i, h⟩ := by
   by_cases h : i = i₀ <;> simp [diagonalSection, h]
@@ -171,21 +182,21 @@ theorem diagonalSection_apply_of_ne (p : ℝ × ({i // i ≠ i₀} → ℝ)) {i 
     diagonalSection i₀ p i = p.1 + p.2 ⟨i, h⟩ := by
   simp [diagonalSection_apply, h]
 
-/-- The coordinates of `diagonalSection` off `i₀`, indexed by `{i // i ≠ i₀}`. -/
+/-- The coordinates of {name}`diagonalSection` off {lean}`i₀`, indexed by {lean}`{i // i ≠ i₀}`. -/
 @[simp]
 theorem diagonalSection_apply_coe (p : ℝ × ({i // i ≠ i₀} → ℝ)) (i : {i // i ≠ i₀}) :
     diagonalSection i₀ p i = p.1 + p.2 i :=
   diagonalSection_apply_of_ne i₀ p i.property
 
-/-- The diagonal coordinates of the configuration `q_(i₀) = t`, `q_i = t + v_i` are
-`(t mod 1, v)`. -/
+/-- The diagonal coordinates of the configuration $`q_{i_0} = t`, $`q_i = t + v_i` are
+$`(t \bmod 1, v)`. -/
 theorem diagonalCoordinates_diagonalSection (p : ℝ × ({i // i ≠ i₀} → ℝ)) :
     diagonalCoordinates i₀ (diagonalSection i₀ p) = ((p.1 : AddCircle (1 : ℝ)), p.2) := by
   refine Prod.ext (by simp) (funext fun i ↦ ?_)
   simp
 
 omit [DecidableEq ι] in
-/-- The diagonal coordinates are onto: `diagonalSection` is a section. -/
+/-- The diagonal coordinates are onto: {name}`diagonalSection` is a section. -/
 theorem diagonalCoordinates_surjective : Function.Surjective (diagonalCoordinates i₀) := by
   classical
   rintro ⟨θ, v⟩
@@ -193,23 +204,24 @@ theorem diagonalCoordinates_surjective : Function.Surjective (diagonalCoordinate
   exact ⟨diagonalSection i₀ (t, v), diagonalCoordinates_diagonalSection i₀ (t, v)⟩
 
 omit [DecidableEq ι] in
-/-- The additive equivalence `(ι → ℝ) ⧸ ℤ 1 ≃ (ℝ / ℤ) × ({i // i ≠ i₀} → ℝ)` induced by the
-diagonal coordinates. -/
+/-- The additive equivalence
+$`(\iota \to \mathbb{R}) / \mathbb{Z} 1 \simeq (\mathbb{R} / \mathbb{Z}) \times (\{i \mid i \ne i_0\} \to \mathbb{R})`
+induced by the diagonal coordinates. -/
 def diagonalQuotientAddEquiv :
     (ι → ℝ) ⧸ AddSubgroup.zmultiples (1 : ι → ℝ) ≃+ AddCircle (1 : ℝ) × ({i // i ≠ i₀} → ℝ) :=
   (QuotientAddGroup.quotientAddEquivOfEq (ker_diagonalCoordinates i₀).symm).trans
     (QuotientAddGroup.quotientKerEquivOfSurjective _ (diagonalCoordinates_surjective i₀))
 
 omit [DecidableEq ι] in
-/-- The additive equivalence sends the class of `q` to its diagonal coordinates. -/
+/-- The additive equivalence sends the class of {lean}`q` to its diagonal coordinates. -/
 @[simp]
 theorem diagonalQuotientAddEquiv_coe (q : ι → ℝ) :
     diagonalQuotientAddEquiv i₀ (q : (ι → ℝ) ⧸ AddSubgroup.zmultiples (1 : ι → ℝ)) =
       diagonalCoordinates i₀ q :=
   (rfl)
 
-/-- The inverse of the additive equivalence sends `(t mod 1, v)` to the class of the configuration
-`q_(i₀) = t`, `q_i = t + v_i`. -/
+/-- The inverse of the additive equivalence sends $`(t \bmod 1, v)` to the class of the
+configuration $`q_{i_0} = t`, $`q_i = t + v_i`. -/
 @[simp]
 theorem diagonalQuotientAddEquiv_symm_coe (t : ℝ) (v : {i // i ≠ i₀} → ℝ) :
     (diagonalQuotientAddEquiv i₀).symm ((t : AddCircle (1 : ℝ)), v) =
@@ -219,7 +231,7 @@ theorem diagonalQuotientAddEquiv_symm_coe (t : ℝ) (v : {i // i ≠ i₀} → �
 
 variable [Fintype ι] (n : ℕ∞ω)
 
-/-- The diagonal coordinates descend to a `C^n` map on the diagonal quotient. -/
+/-- The diagonal coordinates descend to a $`C^n` map on the diagonal quotient. -/
 private theorem contMDiff_diagonalQuotientAddEquiv :
     ContMDiff 𝓘(ℝ, ι → ℝ) (𝓘(ℝ).prod 𝓘(ℝ, {i // i ≠ i₀} → ℝ)) n
       (diagonalQuotientAddEquiv i₀) := by
@@ -234,7 +246,7 @@ private theorem contMDiff_diagonalQuotientAddEquiv :
   rw [h]
   exact ((AddCircle.contMDiff_coe 1 n).comp P.contMDiff).prodMk L.contMDiff
 
-/-- The inverse of the diagonal coordinates on the diagonal quotient is `C^n`. -/
+/-- The inverse of the diagonal coordinates on the diagonal quotient is $`C^n`. -/
 private theorem contMDiff_diagonalQuotientAddEquiv_symm :
     ContMDiff (𝓘(ℝ).prod 𝓘(ℝ, {i // i ≠ i₀} → ℝ)) 𝓘(ℝ, ι → ℝ) n
       (diagonalQuotientAddEquiv i₀).symm := by
@@ -258,9 +270,10 @@ private theorem contMDiff_diagonalQuotientAddEquiv_symm :
   exact ((AddSubgroup.zmultiples (1 : ι → ℝ)).isLocalDiffeomorph_quotientMk
     (I := 𝓘(ℝ, ι → ℝ)) (n := n)).contMDiff.comp hs
 
-/-- **The diagonal quotient is a circle times a vector space.** The `C^n` diffeomorphism
+/-- *The diagonal quotient is a circle times a vector space.* The $`C^n` diffeomorphism
 
-`(ι → ℝ) ⧸ ℤ 1 ≃ (ℝ / ℤ) × ({i // i ≠ i₀} → ℝ)`, `[q] ↦ (q_(i₀) mod 1, (q_i - q_(i₀))_(i ≠ i₀))`,
+$`(\iota \to \mathbb{R}) / \mathbb{Z} 1 \simeq (\mathbb{R} / \mathbb{Z}) \times (\{i \mid i \ne i_0\} \to \mathbb{R})`,
+$`[q] \mapsto (q_{i_0} \bmod 1, (q_i - q_{i_0})_{i \ne i_0})`,
 
 for the quotient manifold structure on the quotient of the position space by the diagonal integers.
 It is additive. -/
@@ -272,13 +285,13 @@ def diagonalQuotientDiffeomorph :
   contMDiff_toFun := contMDiff_diagonalQuotientAddEquiv i₀ n
   contMDiff_invFun := contMDiff_diagonalQuotientAddEquiv_symm i₀ n
 
-/-- As a map, the diffeomorphism is the additive equivalence `diagonalQuotientAddEquiv`. -/
+/-- As a map, the diffeomorphism is the additive equivalence {name}`diagonalQuotientAddEquiv`. -/
 @[simp]
 theorem coe_diagonalQuotientDiffeomorph :
     ⇑(diagonalQuotientDiffeomorph i₀ n) = diagonalQuotientAddEquiv i₀ :=
   (rfl)
 
-/-- As a map, the inverse diffeomorphism is the inverse of `diagonalQuotientAddEquiv`. -/
+/-- As a map, the inverse diffeomorphism is the inverse of {name}`diagonalQuotientAddEquiv`. -/
 @[simp]
 theorem coe_diagonalQuotientDiffeomorph_symm :
     ⇑(diagonalQuotientDiffeomorph i₀ n).symm = (diagonalQuotientAddEquiv i₀).symm :=
@@ -292,10 +305,11 @@ section Compact
 
 variable {ι : Type*} [Finite ι]
 
-/-- **Compactness on the diagonal quotient.** Let `K` be a closed set of configurations, invariant
-under the diagonal integer translations `q ↦ q + k • 1`, on which the differences `q_i - q_(i₀)`
-from one position are bounded. Then the image of `K` in the diagonal quotient is compact, although
-`K` itself is not bounded: every class has a representative with `q_(i₀) ∈ [0, 1]`. -/
+/-- *Compactness on the diagonal quotient.* Let {lean}`K` be a closed set of configurations,
+invariant under the diagonal integer translations $`q \mapsto q + k \cdot 1`, on which the
+differences $`q_i - q_{i_0}` from one position are bounded. Then the image of {lean}`K` in the
+diagonal quotient is compact, although {lean}`K` itself is not bounded: every class has a
+representative with $`q_{i_0} \in [0, 1]`. -/
 theorem isCompact_image_mk_of_forall_abs_sub_le {K : Set (ι → ℝ)} (hK : IsClosed K)
     (hKper : ∀ q ∈ K, ∀ k : ℤ, q + k • (1 : ι → ℝ) ∈ K) (i₀ : ι) {C : ℝ}
     (hC : ∀ q ∈ K, ∀ i, |q i - q i₀| ≤ C) :
@@ -337,11 +351,11 @@ section CyclicAction
 
 variable {N : ℕ} [NeZero N] {S : ZMod N → ℝ × ℝ → ℝ} (hS : ∀ i, Function.Periodic (S i) (1, 1))
 
-/-- **The cyclic action on the diagonal quotient.** If the generating functions `S_i` are invariant
-under the diagonal translation `(x, X) ↦ (x + 1, X + 1)`, the cyclic action
-`W(q) = Σ_i S_i(q_i, q_(i+1))` is invariant under the diagonal integers
-(`TauCeti.periodic_cyclicAction`), and descends to the quotient of the configuration space by the
-diagonal integers. -/
+/-- *The cyclic action on the diagonal quotient.* If the generating functions $`S_i` are invariant
+under the diagonal translation $`(x, X) \mapsto (x + 1, X + 1)`, the cyclic action
+$`W(q) = \Sigma_i S_i(q_i, q_{i+1})` is invariant under the diagonal integers
+({name}`TauCeti.periodic_cyclicAction`), and descends to the quotient of the configuration space by
+the diagonal integers. -/
 def quotientCyclicAction : (ZMod N → ℝ) ⧸ AddSubgroup.zmultiples (1 : ZMod N → ℝ) → ℝ :=
   (periodic_cyclicAction hS).lift
 
@@ -357,8 +371,8 @@ theorem quotientCyclicAction_comp_mk :
     quotientCyclicAction hS ∘ QuotientAddGroup.mk = cyclicAction S :=
   funext (quotientCyclicAction_coe hS)
 
-/-- The cyclic action on the diagonal quotient is `C^n` at the class of a configuration `q` if every
-generating function `S_i` is `C^n` at the edge `(q_i, q_(i+1))`. -/
+/-- The cyclic action on the diagonal quotient is $`C^n` at the class of a configuration {lean}`q`
+if every generating function $`S_i` is $`C^n` at the edge $`(q_i, q_{i+1})`. -/
 theorem contMDiffAt_quotientCyclicAction {n : ℕ∞ω} {q : ZMod N → ℝ}
     (h : ∀ i, ContDiffAt ℝ n (S i) (q i, q (i + 1))) :
     ContMDiffAt 𝓘(ℝ, ZMod N → ℝ) 𝓘(ℝ) n (quotientCyclicAction hS)
@@ -368,16 +382,16 @@ theorem contMDiffAt_quotientCyclicAction {n : ℕ∞ω} {q : ZMod N → ℝ}
     quotientCyclicAction_comp_mk, contMDiffAt_iff_contDiffAt]
   exact contDiffAt_cyclicAction h
 
-/-- The cyclic action on the diagonal quotient is `C^n` if the generating functions are. -/
+/-- The cyclic action on the diagonal quotient is $`C^n` if the generating functions are. -/
 theorem contMDiff_quotientCyclicAction {n : ℕ∞ω} (h : ∀ i, ContDiff ℝ n (S i)) :
     ContMDiff 𝓘(ℝ, ZMod N → ℝ) 𝓘(ℝ) n (quotientCyclicAction hS) := by
   intro x
   obtain ⟨q, rfl⟩ := QuotientAddGroup.mk_surjective x
   exact contMDiffAt_quotientCyclicAction hS fun i ↦ (h i).contDiffAt
 
-/-- **The differential of the cyclic action on the diagonal quotient.** Composed with the
-differential of the projection at a configuration `q`, it is the derivative of the cyclic action
-`W` at `q`. No differentiability is assumed: where `W` is not differentiable, neither is its
+/-- *The differential of the cyclic action on the diagonal quotient.* Composed with the differential
+of the projection at a configuration {lean}`q`, it is the derivative of the cyclic action $`W` at
+{lean}`q`. No differentiability is assumed: where $`W` is not differentiable, neither is its
 descent, and both sides vanish. -/
 theorem mvfderiv_quotientCyclicAction_comp (q : ZMod N → ℝ) :
     (mvfderiv 𝓘(ℝ, ZMod N → ℝ) (quotientCyclicAction hS)
@@ -392,9 +406,9 @@ theorem mvfderiv_quotientCyclicAction_comp (q : ZMod N → ℝ) :
   -- two tangent identifications agree by `Function.comp_apply`
   rfl
 
-/-- **Critical points of the cyclic action on the diagonal quotient.** The class of a configuration
-`q` is a critical point of the descended cyclic action exactly when `q` is a critical point of the
-cyclic action `W`. -/
+/-- *Critical points of the cyclic action on the diagonal quotient.* The class of a configuration
+{lean}`q` is a critical point of the descended cyclic action exactly when {lean}`q` is a critical
+point of the cyclic action $`W`. -/
 theorem mvfderiv_quotientCyclicAction_eq_zero_iff (q : ZMod N → ℝ) :
     mvfderiv 𝓘(ℝ, ZMod N → ℝ) (quotientCyclicAction hS)
         (q : (ZMod N → ℝ) ⧸ AddSubgroup.zmultiples (1 : ZMod N → ℝ)) = 0 ↔

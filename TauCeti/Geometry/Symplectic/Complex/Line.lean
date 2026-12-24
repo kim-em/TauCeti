@@ -17,60 +17,64 @@ public import TauCeti.Geometry.Symplectic.Complex.Module.Basic
 public import TauCeti.Geometry.Symplectic.SymplecticTransport
 public import TauCeti.Geometry.Symplectic.Lagrangian.Basic
 public import TauCeti.Geometry.Symplectic.Wirtinger
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The standard compatible triple on the complex line
 
 The complex line serves both as the local model for holomorphic-curve domains and as the
 one-dimensional target model for elementary checks.
-`TauCeti.Geometry.Symplectic.Standard.Compatible` builds the standard compatible triple on a
-doubled real inner-product space `V × V`; this file transports the case `V = ℝ` across Mathlib's
-real-linear equivalence `Complex.equivRealProdCLM.symm`.
+{module}`TauCeti.Geometry.Symplectic.Standard.Compatible` builds the standard compatible triple on a
+doubled real inner-product space $`V \times V`; this file transports the case $`V = \mathbb{R}`
+across Mathlib's real-linear equivalence {lean}`Complex.equivRealProdCLM.symm`.
 
-The resulting almost complex structure on `ℂ` is multiplication by `Complex.I`, and the
-transported symplectic form is the standard area form
-`ω(z, w) = z.re * w.im - z.im * w.re`. Compatibility is inherited from the transported standard
-model, giving a concrete non-vacuous model for the pointwise `J`-holomorphic and energy API.
-The sign of `Im (J 1)` classifies the two orientation components of plane complex structures;
-conjugating the coordinates exchanges them.
+The resulting almost complex structure on $`\mathbb{C}` is multiplication by {name}`Complex.I`, and
+the transported symplectic form is the standard area form
+$`\omega(z, w) = \operatorname{re}(z) \operatorname{im}(w) - \operatorname{im}(z) \operatorname{re}(w)`.
+Compatibility is inherited from the transported standard model, giving a concrete non-vacuous model
+for the pointwise $`J`-holomorphic and energy API. The sign of $`\operatorname{Im}(J(1))` classifies
+the two orientation components of plane complex structures; conjugating the coordinates exchanges
+them.
 
 ## Main declarations
 
-* `TauCeti.stdComplexSymplecticForm`: the standard symplectic area form on `ℂ`.
-* `TauCeti.isComplexLinearMap_equivRealProdCLM_symm` and
-  `TauCeti.isSymplectomorphism_equivRealProdCLM_symm`: the coordinate equivalence preserves
+* {forward}`TauCeti.stdComplexSymplecticForm`: the standard symplectic area form on $`\mathbb{C}`.
+* {forward}`TauCeti.isComplexLinearMap_equivRealProdCLM_symm` and
+  {forward}`TauCeti.isSymplectomorphism_equivRealProdCLM_symm`: the coordinate equivalence preserves
   the standard complex and symplectic structures.
-* `TauCeti.stdComplexSymplecticForm_compatible`: compatibility of the standard area form with
-  the standard complex structure.
-* `TauCeti.isLagrangian_stdComplexSymplecticForm_of_finrank_eq_one`: every real line in `ℂ`
-  is Lagrangian for the standard area form.
-* `TauCeti.stdComplexSymplecticForm_apply_ofComplexModule`: area paired with multiplication
-  by `I` is the norm square.
-* `TauCeti.stdComplexSymplecticForm_apply_ofComplexModule_eq_inner`: the metric `ω(·, I ·)` of
-  the standard triple is the real inner product.
-* `TauCeti.stdComplexSymplecticForm_wedgeNorm`: in real dimension two the metric area
-  `|v ∧ w|_g` of the standard triple is `|ω(v, w)|`, so the Wirtinger inequality
-  `ω(v, w) ≤ |v ∧ w|_g` is an equality exactly when `ω(v, w) ≥ 0`.
-* `TauCeti.stdComplexSymplecticForm_smul_sub_smul`: a real-linear map `v ↦ α v - β ⟪z, v⟫ z`
-  scales the area form by its determinant.
-* `TauCeti.stdComplexSymplecticForm_mul_mul`: multiplication by `u` scales the area form by
-  `‖u‖²`, so rotations preserve it.
-* `TauCeti.stdComplexSymplecticForm_eq_im_conj_mul`: the area spanned by `u` and `v` is
-  `Im (conj u v)`.
-* `TauCeti.stdComplexSymplecticForm_mul_right`: the area spanned by `u w` and `v w` is
-  `‖w‖² Im (conj u v)`.
-* `TauCeti.stdComplexSymplecticForm_tames_iff_im_pos` and
-  `TauCeti.stdComplexSymplecticForm_tames_or_tames_transport_conj`: the orientation criterion
-  and coverage of both components by the usual and conjugate real coordinates.
-* `TauCeti.AlmostComplexStructure.transport_conjCLE_apply`: transporting a structure along
+* {forward}`TauCeti.stdComplexSymplecticForm_compatible`: compatibility of the standard area form
+  with the standard complex structure.
+* {forward}`TauCeti.isLagrangian_stdComplexSymplecticForm_of_finrank_eq_one`: every real line in
+  $`\mathbb{C}` is Lagrangian for the standard area form.
+* {forward}`TauCeti.stdComplexSymplecticForm_apply_ofComplexModule`: area paired with multiplication
+  by $`I` is the norm square.
+* {forward}`TauCeti.stdComplexSymplecticForm_apply_ofComplexModule_eq_inner`: the metric
+  $`\omega(\cdot, I \cdot)` of the standard triple is the real inner product.
+* {forward}`TauCeti.stdComplexSymplecticForm_wedgeNorm`: in real dimension two the metric area
+  $`|v \land w|_g` of the standard triple is $`|\omega(v, w)|`, so the Wirtinger inequality
+  $`\omega(v, w) \le |v \land w|_g` is an equality exactly when $`\omega(v, w) \ge 0`.
+* {forward}`TauCeti.stdComplexSymplecticForm_smul_sub_smul`: a real-linear map
+  $`v \mapsto \alpha v - \beta \langle z, v \rangle z` scales the area form by its determinant.
+* {forward}`TauCeti.stdComplexSymplecticForm_mul_mul`: multiplication by $`u` scales the area form
+  by $`\|u\|^2`, so rotations preserve it.
+* {forward}`TauCeti.stdComplexSymplecticForm_eq_im_conj_mul`: the area spanned by $`u` and $`v` is
+  $`\operatorname{Im}(\operatorname{conj}(u, v))`.
+* {forward}`TauCeti.stdComplexSymplecticForm_mul_right`: the area spanned by $`u w` and $`v w` is
+  $`\|w\|^2 \operatorname{Im}(\operatorname{conj}(u) v)`.
+* {forward}`TauCeti.stdComplexSymplecticForm_tames_iff_im_pos` and
+  {forward}`TauCeti.stdComplexSymplecticForm_tames_or_tames_transport_conj`: the orientation
+  criterion and coverage of both components by the usual and conjugate real coordinates.
+* {forward}`TauCeti.AlmostComplexStructure.transport_conjCLE_apply`: transporting a structure along
   complex conjugation conjugates it.
-* `LinearMap.BilinForm.IsAlt.injective_of_apply_one_I_ne_zero`: a real-linear map from `ℂ` on
-  whose frame `(1, I)` an alternating form does not vanish is injective, so a map on whose tangent
-  frames a symplectic form is positive is an immersion.
+* {forward}`LinearMap.BilinForm.IsAlt.injective_of_apply_one_I_ne_zero`: a real-linear map from
+  $`\mathbb{C}` on whose frame $`(1, I)` an alternating form does not vanish is injective, so a map
+  on whose tangent frames a symplectic form is positive is an immersion.
 
-The conventions follow McDuff--Salamon, *J-holomorphic Curves and Symplectic Topology*,
-Section 2.1: the standard complex line is `ℝ²` with `J(x, y) = (-y, x)` and
-`ω((x₁, y₁), (x₂, y₂)) = x₁ y₂ - y₁ x₂`.
+The conventions follow McDuff--Salamon, _J-holomorphic Curves and Symplectic Topology_,
+Section 2.1: the standard complex line is $`\mathbb{R}^2` with $`J(x, y) = (-y, x)` and
+$`\omega((x_1, y_1), (x_2, y_2)) = x_1 y_2 - y_1 x_2`.
 -/
 
 public section
@@ -80,7 +84,8 @@ namespace TauCeti
 open Complex Module
 open scoped InnerProductSpace
 
-/-- The standard symplectic area form on `ℂ`, transported from the standard form on `ℝ × ℝ`. -/
+/-- The standard symplectic area form on $`\mathbb{C}`, transported from the standard form on
+$`\mathbb{R} \times \mathbb{R}`. -/
 noncomputable def stdComplexSymplecticForm : SymplecticForm ℂ :=
   (stdSymplecticForm (V := ℝ)).transport Complex.equivRealProdCLM.symm.toLinearEquiv
 
@@ -93,8 +98,8 @@ private lemma product_transport_equivRealProdCLM_symm_eq_ofComplexModule :
     simp [AlmostComplexStructure.ofComplexModule_apply, Complex.equivRealProdCLM_symm_apply,
       Complex.mul_re, Complex.mul_im]
 
-/-- The real-coordinate equivalence from `ℝ × ℝ` to `ℂ` is complex-linear for the standard
-complex structures. -/
+/-- The real-coordinate equivalence from $`\mathbb{R} \times \mathbb{R}` to $`\mathbb{C}` is
+complex-linear for the standard complex structures. -/
 lemma isComplexLinearMap_equivRealProdCLM_symm :
     IsComplexLinearMap (AlmostComplexStructure.product ℝ)
       (AlmostComplexStructure.ofComplexModule ℂ)
@@ -103,8 +108,8 @@ lemma isComplexLinearMap_equivRealProdCLM_symm :
   exact AlmostComplexStructure.isComplexLinearMap_transport (AlmostComplexStructure.product ℝ)
     Complex.equivRealProdCLM.symm.toLinearEquiv
 
-/-- The real-coordinate equivalence from `ℂ` to `ℝ × ℝ` is complex-linear for the standard
-complex structures. -/
+/-- The real-coordinate equivalence from $`\mathbb{C}` to $`\mathbb{R} \times \mathbb{R}` is
+complex-linear for the standard complex structures. -/
 lemma isComplexLinearMap_equivRealProdCLM :
     IsComplexLinearMap (AlmostComplexStructure.ofComplexModule ℂ)
       (AlmostComplexStructure.product ℝ)
@@ -113,21 +118,21 @@ lemma isComplexLinearMap_equivRealProdCLM :
   exact AlmostComplexStructure.isComplexLinearMap_symm_transport (AlmostComplexStructure.product ℝ)
     Complex.equivRealProdCLM.symm.toLinearEquiv
 
-/-- The standard symplectic form on `ℂ` is the usual coordinate area form. -/
+/-- The standard symplectic form on $`\mathbb{C}` is the usual coordinate area form. -/
 @[simp]
 lemma stdComplexSymplecticForm_apply (z w : ℂ) :
     stdComplexSymplecticForm z w = z.re * w.im - z.im * w.re := by
   simp [stdComplexSymplecticForm]
   ring
 
-/-- The associated compatible metric on `ℂ` is the standard real dot product. -/
+/-- The associated compatible metric on $`\mathbb{C}` is the standard real dot product. -/
 lemma stdComplexSymplecticForm_associatedBilinForm (z w : ℂ) :
     stdComplexSymplecticForm.associatedBilinForm (AlmostComplexStructure.ofComplexModule ℂ) z w =
       z.re * w.re + z.im * w.im := by
   simp [SymplecticForm.associatedBilinForm_apply, AlmostComplexStructure.ofComplexModule_apply]
 
-/-- The real-coordinate equivalence from `ℝ × ℝ` to `ℂ` is a symplectomorphism for the
-standard symplectic forms. -/
+/-- The real-coordinate equivalence from $`\mathbb{R} \times \mathbb{R}` to $`\mathbb{C}` is a
+symplectomorphism for the standard symplectic forms. -/
 lemma isSymplectomorphism_equivRealProdCLM_symm :
     SymplecticForm.IsSymplectomorphism (stdSymplecticForm (V := ℝ)) stdComplexSymplecticForm
       Complex.equivRealProdCLM.symm.toLinearEquiv := by
@@ -135,28 +140,29 @@ lemma isSymplectomorphism_equivRealProdCLM_symm :
     (ω₁ := stdSymplecticForm (V := ℝ)) (ω₂ := stdComplexSymplecticForm)
     (e := Complex.equivRealProdCLM.symm.toLinearEquiv)).mpr rfl
 
-/-- The real-coordinate equivalence from `ℂ` to `ℝ × ℝ` is a symplectomorphism for the
-standard symplectic forms. -/
+/-- The real-coordinate equivalence from $`\mathbb{C}` to $`\mathbb{R} \times \mathbb{R}` is a
+symplectomorphism for the standard symplectic forms. -/
 lemma isSymplectomorphism_equivRealProdCLM :
     SymplecticForm.IsSymplectomorphism stdComplexSymplecticForm (stdSymplecticForm (V := ℝ))
       Complex.equivRealProdCLM.toLinearEquiv :=
   isSymplectomorphism_equivRealProdCLM_symm.symm
 
-/-- The standard symplectic form on `ℂ` is invariant under multiplication by `I`. -/
+/-- The standard symplectic form on $`\mathbb{C}` is invariant under multiplication by {name}`I`. -/
 lemma stdComplexSymplecticForm_invariant :
     stdComplexSymplecticForm.Invariant (AlmostComplexStructure.ofComplexModule ℂ) := by
   rw [← product_transport_equivRealProdCLM_symm_eq_ofComplexModule]
   exact (stdSymplecticForm_invariant_product (V := ℝ)).transport
     Complex.equivRealProdCLM.symm.toLinearEquiv
 
-/-- The standard symplectic form on `ℂ` tames multiplication by `I`. -/
+/-- The standard symplectic form on $`\mathbb{C}` tames multiplication by {name}`I`. -/
 lemma stdComplexSymplecticForm_tames :
     stdComplexSymplecticForm.Tames (AlmostComplexStructure.ofComplexModule ℂ) := by
   rw [← product_transport_equivRealProdCLM_symm_eq_ofComplexModule]
   exact (stdSymplecticForm_tames_product (V := ℝ)).transport
     Complex.equivRealProdCLM.symm.toLinearEquiv
 
-/-- The standard symplectic area form on `ℂ` is compatible with the standard complex structure. -/
+/-- The standard symplectic area form on $`\mathbb{C}` is compatible with the standard complex
+structure. -/
 lemma stdComplexSymplecticForm_compatible :
     stdComplexSymplecticForm.Compatible (AlmostComplexStructure.ofComplexModule ℂ) := by
   rw [← product_transport_equivRealProdCLM_symm_eq_ofComplexModule]
@@ -176,16 +182,18 @@ theorem stdComplexSymplecticForm_apply_ofComplexModule (z : ℂ) :
   simp [stdComplexSymplecticForm_apply, AlmostComplexStructure.ofComplexModule_apply,
     Complex.normSq_apply]
 
-/-- The metric `ω(·, I ·)` of the standard compatible triple on `ℂ` is the real inner product. -/
+/-- The metric $`\omega(\cdot, I \cdot)` of the standard compatible triple on $`\mathbb{C}` is the
+real inner product. -/
 theorem stdComplexSymplecticForm_apply_ofComplexModule_eq_inner (v w : ℂ) :
     stdComplexSymplecticForm v (AlmostComplexStructure.ofComplexModule ℂ w) = ⟪v, w⟫_ℝ := by
   simp [stdComplexSymplecticForm_apply, AlmostComplexStructure.ofComplexModule_apply, Complex.inner]
   ring
 
-/-- On the complex line the metric area `|v ∧ w|_g` of the standard compatible triple is the
-absolute value of the area form: `|v ∧ w|² = |v|² |w|² - ⟪v, w⟫² = ω(v, w)²` is Lagrange's
-identity. So the Wirtinger inequality `ω(v, w) ≤ |v ∧ w|_g` is an equality exactly when
-`ω(v, w) ≥ 0`. -/
+/-- On the complex line the metric area $`|v \land w|_g` of the standard compatible triple is the
+absolute value of the area form:
+$`|v \land w|^2 = |v|^2 |w|^2 - \langle v, w \rangle^2 = \omega(v, w)^2` is Lagrange's identity. So
+the Wirtinger inequality $`\omega(v, w) \le |v \land w|_g` is an equality exactly when
+$`\omega(v, w) \ge 0`. -/
 @[simp]
 theorem stdComplexSymplecticForm_wedgeNorm (v w : ℂ) :
     stdComplexSymplecticForm.wedgeNorm (AlmostComplexStructure.ofComplexModule ℂ) v w =
@@ -195,8 +203,8 @@ theorem stdComplexSymplecticForm_wedgeNorm (v w : ℂ) :
   simp only [stdComplexSymplecticForm_associatedBilinForm, stdComplexSymplecticForm_apply]
   ring
 
-/-- A real-linear map `v ↦ α v - β ⟪z, v⟫ z` of `ℂ` scales the area form by its determinant
-`α (α - β |z|²)`. -/
+/-- A real-linear map $`v \mapsto \alpha v - \beta \langle z, v \rangle z` of $`\mathbb{C}` scales
+the area form by its determinant $`\alpha (\alpha - \beta |z|^2)`. -/
 theorem stdComplexSymplecticForm_smul_sub_smul (α β : ℝ) (z v w : ℂ) :
     stdComplexSymplecticForm (α • v - (β * ⟪z, v⟫_ℝ) • z) (α • w - (β * ⟪z, w⟫_ℝ) • z) =
       α * (α - β * ‖z‖ ^ 2) * stdComplexSymplecticForm v w := by
@@ -205,8 +213,9 @@ theorem stdComplexSymplecticForm_smul_sub_smul (α β : ℝ) (z v w : ℂ) :
     Complex.conj_re, Complex.conj_im, Complex.sq_norm, Complex.normSq_apply]
   ring
 
-/-- Multiplication by `u` scales the area form by `‖u‖²`, the determinant of `v ↦ u v`. In
-particular rotations, multiplications by complex numbers of norm one, preserve it. -/
+/-- Multiplication by {lean}`u` scales the area form by $`\|u\|^2`, the determinant of
+$`v \mapsto u v`. In particular rotations, multiplications by complex numbers of norm one, preserve
+it. -/
 theorem stdComplexSymplecticForm_mul_mul (u v w : ℂ) :
     stdComplexSymplecticForm (u * v) (u * w) = ‖u‖ ^ 2 * stdComplexSymplecticForm v w := by
   simp only [stdComplexSymplecticForm_apply, Complex.mul_re, Complex.mul_im, Complex.sq_norm,
@@ -214,14 +223,16 @@ theorem stdComplexSymplecticForm_mul_mul (u v w : ℂ) :
   ring
 
 open scoped ComplexConjugate in
-/-- The area spanned by `u` and `v` is `Im (conj u v)`. -/
+/-- The area spanned by {lean}`u` and {lean}`v` is $`\operatorname{Im}(\operatorname{conj}(u, v))`.
+-/
 theorem stdComplexSymplecticForm_eq_im_conj_mul (u v : ℂ) :
     stdComplexSymplecticForm u v = (conj u * v).im := by
   simp only [stdComplexSymplecticForm_apply, Complex.mul_im, Complex.conj_re, Complex.conj_im]
   ring
 
 open scoped ComplexConjugate in
-/-- The area spanned by `u w` and `v w` is `‖w‖² Im (conj u v)`. -/
+/-- The area spanned by $`u w` and $`v w` is $`\|w\|^2 \operatorname{Im}(\operatorname{conj}(u) v)`.
+-/
 theorem stdComplexSymplecticForm_mul_right (u v w : ℂ) :
     stdComplexSymplecticForm (u * w) (v * w) = ‖w‖ ^ 2 * (conj u * v).im := by
   rw [mul_comm u, mul_comm v, stdComplexSymplecticForm_mul_mul,
@@ -243,8 +254,8 @@ theorem AlmostComplexStructure.im_apply_one_ne_zero (J : AlmostComplexStructure 
   have he := congrArg Complex.im ((planeBasis J).sum_repr Complex.I)
   simp [Fin.sum_univ_two, planeBasis_apply, h, Complex.real_smul] at he
 
-/-- The orientation component of a complex structure on the real plane is detected at one.
-The standard area form tames exactly the component for which `Im (J 1)` is positive. -/
+/-- The orientation component of a complex structure on the real plane is detected at one. The
+standard area form tames exactly the component for which $`\operatorname{Im}(J(1))` is positive. -/
 theorem stdComplexSymplecticForm_tames_iff_im_pos (J : AlmostComplexStructure ℂ) :
     stdComplexSymplecticForm.Tames J ↔ 0 < (J 1).im := by
   constructor
@@ -294,7 +305,8 @@ theorem stdComplexSymplecticForm_tames_or_tames_transport_conj (J : AlmostComple
   exact (lt_or_gt_of_ne (AlmostComplexStructure.im_apply_one_ne_zero J)).symm
 
 open scoped ComplexConjugate in
-/-- Transporting a structure along complex conjugation conjugates it: `v ↦ conj (J (conj v))`. -/
+/-- Transporting a structure along complex conjugation conjugates it:
+$`v \mapsto \operatorname{conj}(J(\operatorname{conj}(v)))`. -/
 theorem AlmostComplexStructure.transport_conjCLE_apply (J : AlmostComplexStructure ℂ) (v : ℂ) :
     J.transport conjCLE.toLinearEquiv v = conj (J (conj v)) := by
   rw [AlmostComplexStructure.transport_apply, ContinuousLinearEquiv.coe_symm_toLinearEquiv,
@@ -304,10 +316,10 @@ end TauCeti
 
 namespace LinearMap.BilinForm
 
-/-- **Nonvanishing on a frame forces injectivity.** If an alternating form `B` does not vanish on
-the images `L 1` and `L I` of the frame `(1, I)` under a real-linear map `L : ℂ → V`, then `L` is
-injective: these images are linearly independent, since `B` is alternating, and `(1, I)` spans
-`ℂ`. -/
+/-- *Nonvanishing on a frame forces injectivity.* If an alternating form {lean}`B` does not vanish
+on the images {lean}`L 1` and {lean}`L Complex.I` of the frame $`(1, I)` under a real-linear map
+$`L : \mathbb{C} \to V`, then {lean}`L` is injective: these images are linearly independent, since
+{lean}`B` is alternating, and $`(1, I)` spans $`\mathbb{C}`. -/
 theorem IsAlt.injective_of_apply_one_I_ne_zero {V : Type*} [AddCommGroup V] [Module ℝ V]
     {B : LinearMap.BilinForm ℝ V} (hB : B.IsAlt) {L : ℂ →ₗ[ℝ] V}
     (h : B (L 1) (L Complex.I) ≠ 0) : Function.Injective L := by

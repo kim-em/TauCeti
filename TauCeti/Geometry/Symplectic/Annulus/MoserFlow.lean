@@ -18,68 +18,74 @@ import TauCeti.Dynamics.Flow.Variational
 import TauCeti.Geometry.Symplectic.Liouville.Plane
 import TauCeti.Topology.Algebra.Module.Determinant
 import TauCeti.Topology.Algebra.Module.Alternating.TopDegree
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Moser flow of a periodic density on the annulus strip
 
-Let `ρ = 1 + g` be a `C^r` density on the plane (`r ≥ 1`), `1`-periodic in the first coordinate
-and positive on the strip `ℝ × [0, 1]`, so that `ρ dx ∧ dy` is an area form on the strip covering
-the closed annulus `(ℝ / ℤ) × [0, 1]`. Suppose the annulus has the same area for `ρ dx ∧ dy` as
-for `dx ∧ dy`, that is `∫₀¹ ∫₀¹ g(x, y) dx dy = 0`. This file integrates the Moser vector field
-`X_t = (1 + t g)⁻¹ (-b, a)` of `TauCeti.Geometry.Symplectic.Area.StripMoser`
-(`TauCeti.stripMoserVectorField`) on the strip, and shows that its time-one map `ψ₁` is a
-diffeomorphism pulling `ρ dx ∧ dy` back to `dx ∧ dy`:
+Let $`\rho = 1 + g` be a $`C^r` density on the plane ($`r \ge 1`), $`1`-periodic in the first
+coordinate and positive on the strip $`\mathbb{R} \times [0, 1]`, so that $`\rho dx \land dy` is an
+area form on the strip covering the closed annulus $`(\mathbb{R} / \mathbb{Z}) \times [0, 1]`.
+Suppose the annulus has the same area for $`\rho dx \land dy` as for $`dx \land dy`, that is
+$`\int_0^1 \int_0^1 g(x, y) \, dx \, dy = 0`. This file integrates the Moser vector field
+$`X_t = (1 + t g)^{-1} (-b, a)` of {module}`TauCeti.Geometry.Symplectic.Area.StripMoser`
+({name}`TauCeti.stripMoserVectorField`) on the strip, and shows that its time-one map $`\psi_1` is a
+diffeomorphism pulling $`\rho dx \land dy` back to $`dx \land dy`:
 
-`ρ(ψ₁ p) det Dψ₁(p) = 1` for every `p` in the strip.
+$`\rho(\psi_1(p)) \det D\psi_1(p) = 1` for every $`p` in the strip.
 
 This is the correction that makes a smooth isotopy of the closed annulus area preserving: if a
-diffeomorphism `h` of the strip satisfies `h^* (dx ∧ dy) = ρ dx ∧ dy`, then `h ∘ ψ₁` preserves
-`dx ∧ dy`. The construction keeps everything the annulus needs: each `ψ_t` commutes with the
-deck translation `(x, y) ↦ (x + 1, y)`, maps each of the boundary lines `y = 0` and `y = 1`
-into itself, and maps the strip bijectively onto itself.
+diffeomorphism $`h` of the strip satisfies $`h^* (dx \land dy) = \rho \, dx \land dy`, then
+$`h \circ \psi_1` preserves $`dx \land dy`. The construction keeps everything the annulus needs:
+each $`\psi_t` commutes with the deck translation $`(x, y) \mapsto (x + 1, y)`, maps each of the
+boundary lines $`y = 0` and $`y = 1` into itself, and maps the strip bijectively onto itself.
 
-An isotopy `h_u`, `u ∈ [0, 1]`, has a whole family of densities `1 + g u`, one for each `u`, and its
-correction `h_u ∘ ψ_u` must again depend smoothly on `u`. So the construction is carried out for a
-family `g`, jointly `C^r` in the parameter and the point. The Moser flows `ψ_u` of the densities
-`1 + g u` are then jointly `C^r` in `u` and the point, together with their inverses, and `ψ_u` is
-the identity on the strip whenever `g u` vanishes on the strip, because the Moser vector field only
-reads its density there (`TauCeti.stripMoserVectorField_eq_zero_of_eqOn`). So the correction leaves
-`h_u` unchanged on the strip when `h_u` already preserves area there, for example at the endpoints
-of an isotopy from the identity to an area-preserving map.
+An isotopy $`h_u`, $`u \in [0, 1]`, has a whole family of densities $`1 + g(u)`, one for each $`u`,
+and its correction $`h_u \circ \psi_u` must again depend smoothly on $`u`. So the construction is
+carried out for a family $`g`, jointly $`C^r` in the parameter and the point. The Moser flows
+$`\psi_u` of the densities $`1 + g(u)` are then jointly $`C^r` in $`u` and the point, together with
+their inverses, and $`\psi_u` is the identity on the strip whenever $`g(u)` vanishes on the strip,
+because the Moser vector field only reads its density there
+({name}`TauCeti.stripMoserVectorField_eq_zero_of_eqOn`). So the correction leaves $`h_u` unchanged
+on the strip when $`h_u` already preserves area there, for example at the endpoints of an isotopy
+from the identity to an area-preserving map.
 
-The field `X_t` is only defined where `1 + t g ≠ 0`, which contains `[0, 1] × (ℝ × [0, 1])`, and
-it is not globally Lipschitz there. So the proof cuts it off, by a bump function equal to one
-near `[0, 1]` in the parameter, in the time and in the height coordinate, to a field that is
-`C^r`, periodic in `x`, and supported in a band of bounded parameter, time and height. A `C¹` field
-with these properties is globally Lipschitz, and its global time-dependent flow
-`TauCeti.timeDependentFlow` exists. Its second component vanishes on both boundary lines, because
-`X_t` is tangent to them. By uniqueness of solutions of the scalar equation satisfied by the
-height, the flow preserves both boundary lines (`TauCeti.timeDependentFlow_snd_eq_of_snd_eq`), and
-then, by the intermediate value theorem, the strip (`TauCeti.timeDependentFlow_snd_mem_Icc`). On
-the strip the cut-off field is `X_t` for `t ∈ [0, 1]`, so Moser's identity
-(`TauCeti.compContinuousLinearMap_fderiv_eq_of_stripMoserVectorField`) applies along every orbit
-starting in the strip. Periodicity of the flow follows from uniqueness of solutions as well
-(`TauCeti.timeDependentFlow_add_const`). Smoothness in the parameter comes from the flow on
-`(ℝ × ℝ) × ℝ` of the field `(X_t, 0)`, which freezes the parameter and is `C^r` in all its
-variables; by uniqueness of solutions its orbits are those of the flows of the individual fields
-(`TauCeti.timeDependentFlow_freeze`).
+The field $`X_t` is only defined where $`1 + t g \ne 0`, which contains
+$`[0, 1] \times (\mathbb{R} \times [0, 1])`, and it is not globally Lipschitz there. So the proof
+cuts it off, by a bump function equal to one near $`[0, 1]` in the parameter, in the time and in the
+height coordinate, to a field that is $`C^r`, periodic in $`x`, and supported in a band of bounded
+parameter, time and height. A $`C^1` field with these properties is globally Lipschitz, and its
+global time-dependent flow {name}`TauCeti.timeDependentFlow` exists. Its second component vanishes
+on both boundary lines, because $`X_t` is tangent to them. By uniqueness of solutions of the scalar
+equation satisfied by the height, the flow preserves both boundary lines
+({name}`TauCeti.timeDependentFlow_snd_eq_of_snd_eq`), and then, by the intermediate value theorem,
+the strip ({name}`TauCeti.timeDependentFlow_snd_mem_Icc`). On the strip the cut-off field is $`X_t`
+for $`t \in [0, 1]`, so Moser's identity
+({name}`TauCeti.compContinuousLinearMap_fderiv_eq_of_stripMoserVectorField`) applies along every
+orbit starting in the strip. Periodicity of the flow follows from uniqueness of solutions as well
+({name}`TauCeti.timeDependentFlow_add_const`). Smoothness in the parameter comes from the flow on
+$`(\mathbb{R} \times \mathbb{R}) \times \mathbb{R}` of the field $`(X_t, 0)`, which freezes the
+parameter and is $`C^r` in all its variables; by uniqueness of solutions its orbits are those of the
+flows of the individual fields ({name}`TauCeti.timeDependentFlow_freeze`).
 
 ## Main results
 
-* `TauCeti.exists_stripMoserFlow_family`: the Moser flows of a family of periodic densities of
-  the correct total area exist on the strip, consist of `C^r` diffeomorphisms of the plane
-  commuting with the deck translation, depend jointly `C^r` on the parameter, and are the identity
-  for the density `1`; for parameters in `[0, 1]` they preserve both boundary lines and the strip,
-  and their time-one maps pull `(1 + g u) dx ∧ dy` back to `dx ∧ dy`.
-* `TauCeti.exists_stripMoserFlow`: the case of a single density.
-* `TauCeti.exists_det_fderiv_comp_stripMoserFlow_eq_one`: a path of maps `h u` of the strip with
-  Jacobian determinants `1 + g u` becomes area preserving after composing with the time-one maps of
-  the Moser flows, smoothly in `u` and without changing `h u` on the strip when `g u` vanishes
-  there.
+* {forward}`TauCeti.exists_stripMoserFlow_family`: the Moser flows of a family of periodic densities
+  of the correct total area exist on the strip, consist of $`C^r` diffeomorphisms of the plane
+  commuting with the deck translation, depend jointly $`C^r` on the parameter, and are the identity
+  for the density $`1`; for parameters in $`[0, 1]` they preserve both boundary lines and the strip,
+  and their time-one maps pull $`(1 + g u) dx \land dy` back to $`dx \land dy`.
+* {forward}`TauCeti.exists_stripMoserFlow`: the case of a single density.
+* {forward}`TauCeti.exists_det_fderiv_comp_stripMoserFlow_eq_one`: a path of maps $`h(u)` of the
+  strip with Jacobian determinants $`1 + g(u)` becomes area preserving after composing with the
+  time-one maps of the Moser flows, smoothly in $`u` and without changing $`h(u)` on the strip when
+  $`g(u)` vanishes there.
 
 ## References
 
-* J. Moser, *On the volume elements on a manifold*, Trans. Amer. Math. Soc. 120 (1965),
+* J. Moser, _On the volume elements on a manifold_, Trans. Amer. Math. Soc. 120 (1965),
   286–294.
 * Charles Conley and Eduard Zehnder, *The Birkhoff–Lewis fixed point theorem and a conjecture of
   V. I. Arnold*, Invent. Math. 73 (1983), 33–49.
@@ -98,14 +104,14 @@ variable {g : ℝ → ℝ × ℝ → ℝ}
 
 /-! ### Uniform positivity near the strip -/
 
-/-- On `[0, 1]`, `1 + t c = (1 - t) + t (1 + c)` is a convex combination of `1` and `1 + c`, so it
-is positive when `1 + c` is. -/
+/-- On $`[0, 1]`, {lean}`1 + t * c = (1 - t) + t * (1 + c)` is a convex combination of $`1` and
+$`1 + c`, so it is positive when $`1 + c` is. -/
 private theorem one_add_mul_pos {t c : ℝ} (ht : t ∈ Icc (0 : ℝ) 1) (hc : 0 < 1 + c) :
     0 < 1 + t * c := by
   obtain ⟨ht₀, ht₁⟩ := ht
   nlinarith [mul_nonneg (sub_nonneg.2 ht₁) hc.le, mul_nonneg ht₀ hc.le]
 
-/-- A point of `[-d, 1 + d]` lies within `d` of `[0, 1]`. -/
+/-- A point of $`[-d, 1 + d]` lies within {lean}`d` of $`[0, 1]`. -/
 private theorem exists_mem_Icc_dist_le {d t : ℝ} (hd : 0 ≤ d) (ht : t ∈ Icc (-d) (1 + d)) :
     ∃ t₀ ∈ Icc (0 : ℝ) 1, dist t t₀ ≤ d := by
   rcases le_total t 0 with h0 | h0
@@ -118,9 +124,9 @@ private theorem exists_mem_Icc_dist_le {d t : ℝ} (hd : 0 ≤ d) (ht : t ∈ Ic
     rw [Real.dist_eq, abs_le]
     constructor <;> linarith [ht.2]
 
-/-- For a family of periodic functions `g u` with `1 + g u` positive on the strip for `u ∈ [0, 1]`,
-the densities `1 + t g u` stay positive, uniformly in `x`, for the parameter `u`, the time `t` and
-the height `y` in a neighbourhood `[-d, 1 + d]` of `[0, 1]`. -/
+/-- For a family of periodic functions $`g(u)` with $`1 + g(u)` positive on the strip for
+$`u \in [0, 1]`, the densities $`1 + t \, g(u)` stay positive, uniformly in $`x`, for the parameter
+$`u`, the time $`t` and the height $`y` in a neighbourhood $`[-d, 1 + d]` of $`[0, 1]`. -/
 private theorem exists_pos_forall_one_add_mul_pos (hg : Continuous (uncurry g))
     (hper : ∀ u x y, g u (x + 1, y) = g u (x, y))
     (hpos : ∀ u ∈ Icc (0 : ℝ) 1, ∀ x, ∀ y ∈ Icc (0 : ℝ) 1, 0 < 1 + g u (x, y)) :
@@ -154,8 +160,8 @@ private theorem exists_pos_forall_one_add_mul_pos (hg : Continuous (uncurry g))
 
 /-! ### The cut-off Moser field -/
 
-/-- The Moser vector field of `g u` cut off by the bump `χ`, centred at `1 / 2`, in the parameter
-`u`, the time `t` and the height coordinate. -/
+/-- The Moser vector field of {lean}`g u` cut off by the bump {lean}`χ`, centred at $`1 / 2`, in the
+parameter {lean}`u`, the time {lean}`t` and the height coordinate. -/
 private def cutoffField (g : ℝ → ℝ × ℝ → ℝ) (χ : ContDiffBump (1 / 2 : ℝ)) (u t : ℝ)
     (p : ℝ × ℝ) : ℝ × ℝ :=
   (χ u * χ t * χ p.2) • stripMoserVectorField (g u) t p
@@ -179,8 +185,8 @@ private theorem cutoffField_eventuallyEq_zero (χ : ContDiffBump (1 / 2 : ℝ))
       (notMem_tsupport_iff_eventuallyEq.1 hq)] with q' hq'
     simp [cutoffField, hq']
 
-/-- The cut-off field is `C^n` when `g` is jointly `C^n` and `1 + t g u` does not vanish on the
-support of the cut-off. -/
+/-- The cut-off field is $`C^n` when {lean}`g` is jointly $`C^n` and $`1 + t \, g(u)` does not
+vanish on the support of the cut-off. -/
 private theorem contDiff_cutoffField {n : ℕ∞} (hg : ContDiff ℝ n (uncurry g))
     (χ : ContDiffBump (1 / 2 : ℝ))
     (hχ : ∀ u ∈ closedBall (1 / 2 : ℝ) χ.rOut, ∀ t ∈ closedBall (1 / 2 : ℝ) χ.rOut,
@@ -198,8 +204,9 @@ private theorem contDiff_cutoffField {n : ℕ∞} (hg : ContDiff ℝ n (uncurry 
       ((contDiffOn_parametric_stripMoserVectorField hg).contDiffAt (hopen.mem_nhds hne))
   · exact contDiffAt_const.congr_of_eventuallyEq (cutoffField_eventuallyEq_zero χ hq)
 
-/-- A `C¹` cut-off field which is periodic in `x` is globally Lipschitz
-(`Function.Periodic.exists_lipschitzWith_of_isCompact`): one period of its support is compact. -/
+/-- A $`C^1` cut-off field which is periodic in $`x` is globally Lipschitz
+({name}`Function.Periodic.exists_lipschitzWith_of_isCompact`): one period of its support is compact.
+-/
 private theorem exists_lipschitzWith_cutoffField (χ : ContDiffBump (1 / 2 : ℝ))
     (hF : ContDiff ℝ 1 fun q : ℝ × ℝ × (ℝ × ℝ) ↦ cutoffField g χ q.1 q.2.1 q.2.2)
     (hper : ∀ u t x y, cutoffField g χ u t (x + 1, y) = cutoffField g χ u t (x, y)) :
@@ -219,10 +226,11 @@ private theorem exists_lipschitzWith_cutoffField (χ : ContDiffBump (1 / 2 : ℝ
     by simpa [B] using hB.2.2⟩
   simpa using fst_add_neg_floor_mem q.2.2
 
-/-- The cut-off Moser fields: a family `Y u` of fields on the plane, jointly `C^r` and Lipschitz in
-the parameter, the time and the point, periodic in `x`, tangent to the bottom boundary line of the
-strip, and zero when `g u` is. For `u ∈ [0, 1]`, `Y u` is moreover tangent to the top boundary line
-and equal to the Moser field of `g u` near every point of the strip at the times `t ∈ [0, 1]`. -/
+/-- The cut-off Moser fields: a family $`Y(u)` of fields on the plane, jointly $`C^r` and Lipschitz
+in the parameter, the time and the point, periodic in $`x`, tangent to the bottom boundary line of
+the strip, and zero when $`g(u)` is. For $`u \in [0, 1]`, $`Y(u)` is moreover tangent to the top
+boundary line and equal to the Moser field of $`g(u)` near every point of the strip at the times
+$`t \in [0, 1]`. -/
 private theorem exists_cutoff_stripMoserVectorField {r : ℕ∞} (hr : 1 ≤ r)
     (hg : ContDiff ℝ r (uncurry g)) (hper : ∀ u x y, g u (x + 1, y) = g u (x, y))
     (hpos : ∀ u ∈ Icc (0 : ℝ) 1, ∀ x, ∀ y ∈ Icc (0 : ℝ) 1, 0 < 1 + g u (x, y))
@@ -268,10 +276,10 @@ private theorem exists_cutoff_stripMoserVectorField {r : ℕ∞} (hr : 1 ≤ r)
 
 /-! ### The Moser flow -/
 
-/-- The flow of a globally Lipschitz `C^r` field on the plane which is tangent to both boundary
-lines of the strip and equals the Moser field of `1 + g` near the strip at the times `t ∈ [0, 1]`
-moves the points of the strip along the Moser field, maps the strip bijectively onto itself, and
-its time-one map pulls `(1 + g) dx ∧ dy` back to `dx ∧ dy` on the strip. -/
+/-- The flow of a globally Lipschitz $`C^r` field on the plane which is tangent to both boundary
+lines of the strip and equals the Moser field of $`1 + g` near the strip at the times
+$`t \in [0, 1]` moves the points of the strip along the Moser field, maps the strip bijectively onto
+itself, and its time-one map pulls $`(1 + g) dx \land dy` back to $`dx \land dy` on the strip. -/
 private theorem timeDependentFlow_of_eventuallyEq_stripMoserVectorField {r : ℕ∞} (hr : 1 ≤ r)
     {g : ℝ × ℝ → ℝ} (hg : ContDiff ℝ r g) (hpos : ∀ x, ∀ y ∈ Icc (0 : ℝ) 1, 0 < 1 + g (x, y))
     {Y : ℝ → ℝ × ℝ → ℝ × ℝ} {K : ℝ≥0} (hS : LipschitzWith K (timeDependentSuspension Y))
@@ -310,22 +318,23 @@ private theorem timeDependentFlow_of_eventuallyEq_stripMoserVectorField {r : ℕ
     Prod.realPlaneDx_wedge_realPlaneDy_finTwoProd] at hb
   simpa [mul_comm] using hb
 
-/-- **The Moser flows of a family of densities on the annulus strip.** Let `1 + g u` be a family
-of densities on the plane, jointly `C^r` in the parameter `u` and the point (`r ≥ 1`),
-`1`-periodic in `x`, and for `u ∈ [0, 1]` positive on the strip `ℝ × [0, 1]` with
-`∫₀¹ ∫₀¹ g u (x, y) dx dy = 0`, so that `(1 + g u) dx ∧ dy` gives the annulus the same area as
-`dx ∧ dy`. Then there is a family `ψ u t` of `C^r` diffeomorphisms of the plane such that
+/-- *The Moser flows of a family of densities on the annulus strip.* Let $`1 + g(u)` be a family of
+densities on the plane, jointly $`C^r` in the parameter $`u` and the point ($`r \ge 1`),
+$`1`-periodic in $`x`, and for $`u \in [0, 1]` positive on the strip $`\mathbb{R} \times [0, 1]`
+with $`\int_0^1 \int_0^1 g(u)(x, y) \, dx \, dy = 0`, so that $`(1 + g u) dx \land dy` gives the
+annulus the same area as $`dx \land dy`. Then there is a family $`\psi u t` of $`C^r`
+diffeomorphisms of the plane such that
 
-* for each time `t`, `ψ u t p` and its inverse are jointly `C^r` in the parameter `u` and the
-  point `p`;
-* `ψ u 0 = id`, and `ψ u t = id` for every `t` whenever `g u = 0`;
-* each `ψ u t` commutes with the deck translation `(x, y) ↦ (x + 1, y)` and maps the boundary line
-  `y = 0` into itself;
-* for `u ∈ [0, 1]`: for `t ∈ [0, 1]` the orbit of every point of the strip solves
-  `∂ₜ ψ u t = X_t ∘ ψ u t` for the Moser vector field `X_t` of `g u`
-  (`TauCeti.stripMoserVectorField`); each `ψ u t` maps the boundary line `y = 1` into itself and
-  the strip bijectively onto itself; and `ψ u 1` pulls `(1 + g u) dx ∧ dy` back to `dx ∧ dy` on
-  the strip: `(1 + g u (ψ u 1 p)) det D(ψ u 1)(p) = 1`. -/
+* for each time $`t`, $`\psi u t p` and its inverse are jointly $`C^r` in the parameter $`u` and the
+  point $`p`;
+* $`\psi u 0 = id`, and $`\psi u t = id` for every $`t` whenever $`g(u) = 0`;
+* each $`\psi u t` commutes with the deck translation $`(x, y) \mapsto (x + 1, y)` and maps the
+  boundary line $`y = 0` into itself;
+* for $`u \in [0, 1]`: for $`t \in [0, 1]` the orbit of every point of the strip solves
+  $`\partial_t \psi(u, t) = X_t \circ \psi(u, t)` for the Moser vector field $`X_t` of $`g(u)`
+  ({name}`TauCeti.stripMoserVectorField`); each $`\psi u t` maps the boundary line $`y = 1` into
+  itself and the strip bijectively onto itself; and $`\psi u 1` pulls $`(1 + g u) dx \land dy` back
+  to $`dx \land dy` on the strip: $`(1 + g(u)(\psi(u, 1)(p))) \det D(\psi(u, 1))(p) = 1`. -/
 theorem exists_stripMoserFlow_family {r : ℕ∞} (hr : 1 ≤ r) (hg : ContDiff ℝ r (uncurry g))
     (hper : ∀ u x y, g u (x + 1, y) = g u (x, y))
     (hpos : ∀ u ∈ Icc (0 : ℝ) 1, ∀ x, ∀ y ∈ Icc (0 : ℝ) 1, 0 < 1 + g u (x, y))
@@ -376,19 +385,21 @@ theorem exists_stripMoserFlow_family {r : ℕ∞} (hr : 1 ≤ r) (hg : ContDiff 
     hYX
   exact ⟨horbit, fun t x ↦ timeDependentFlow_snd_eq_of_snd_eq (hS u) h₁ 0 t rfl, hbij, hdet⟩
 
-/-- **The Moser flow on the annulus strip.** Let `1 + g` be a `C^r` density (`r ≥ 1`),
-`1`-periodic in `x`, positive on the strip `ℝ × [0, 1]`, with `∫₀¹ ∫₀¹ g(x, y) dx dy = 0`, so that
-`(1 + g) dx ∧ dy` gives the annulus the same area as `dx ∧ dy`. Then there is a family `ψ_t` of
-`C^r` diffeomorphisms of the plane such that
+/-- *The Moser flow on the annulus strip.* Let $`1 + g` be a $`C^r` density ($`r \ge 1`),
+$`1`-periodic in $`x`, positive on the strip $`\mathbb{R} \times [0, 1]`, with
+$`\int_0^1 \int_0^1 g(x, y) \, dx \, dy = 0`, so that $`(1 + g) dx \land dy` gives the annulus the
+same area as $`dx \land dy`. Then there is a family $`\psi_t` of $`C^r` diffeomorphisms of the plane
+such that
 
-* `ψ₀ = id`, and for `t ∈ [0, 1]` the orbit of every point of the strip solves
-  `∂ₜ ψ_t = X_t ∘ ψ_t` for the Moser vector field `X_t` (`TauCeti.stripMoserVectorField`);
-* each `ψ_t` commutes with the deck translation `(x, y) ↦ (x + 1, y)`, maps each boundary line
-  `y = 0` and `y = 1` into itself, and maps the strip bijectively onto itself;
-* `ψ₁` pulls `(1 + g) dx ∧ dy` back to `dx ∧ dy` on the strip:
-  `(1 + g (ψ₁ p)) det Dψ₁(p) = 1`.
+* $`\psi_0 = id`, and for $`t \in [0, 1]` the orbit of every point of the strip solves
+  $`\partial_t \psi_t = X_t \circ \psi_t` for the Moser vector field $`X_t`
+  ({name}`TauCeti.stripMoserVectorField`);
+* each $`\psi_t` commutes with the deck translation $`(x, y) \mapsto (x + 1, y)`, maps each boundary
+  line $`y = 0` and $`y = 1` into itself, and maps the strip bijectively onto itself;
+* $`\psi_1` pulls $`(1 + g) dx \land dy` back to $`dx \land dy` on the strip:
+  $`(1 + g(\psi_1(p))) \det D\psi_1(p) = 1`.
 
-This is the constant family of `TauCeti.exists_stripMoserFlow_family`. -/
+This is the constant family of {name}`TauCeti.exists_stripMoserFlow_family`. -/
 theorem exists_stripMoserFlow {r : ℕ∞} (hr : 1 ≤ r) {g : ℝ × ℝ → ℝ} (hg : ContDiff ℝ r g)
     (hper : ∀ x y, g (x + 1, y) = g (x, y)) (hpos : ∀ x, ∀ y ∈ Icc (0 : ℝ) 1, 0 < 1 + g (x, y))
     (harea : ∫ y in (0 : ℝ)..1, stripRowMean g y = 0) :
@@ -407,17 +418,18 @@ theorem exists_stripMoserFlow {r : ℕ∞} (hr : 1 ≤ r) {g : ℝ × ℝ → �
 
 /-! ### Area-preserving correction of an isotopy -/
 
-/-- **Area-preserving correction of a path of maps of the strip.** Let `h u`, `u ∈ [0, 1]`, be
-maps of the plane with Jacobian determinants `det D(h u) = 1 + g u` on the strip `ℝ × [0, 1]`,
-where the densities `1 + g u` satisfy the hypotheses of `TauCeti.exists_stripMoserFlow_family`.
-Then there are `C^r` diffeomorphisms `ψ u` of the plane, jointly `C^r` in `u` and the point
-together with their inverses, such that every `h u ∘ ψ u`, `u ∈ [0, 1]`, preserves `dx ∧ dy` on
-the strip. Each `ψ u` commutes with the deck translation `(x, y) ↦ (x + 1, y)`; for `u ∈ [0, 1]`
-it maps each of the boundary lines `y = 0` and `y = 1` into itself and the strip bijectively onto
-itself; `ψ u = id` whenever `g u` vanishes identically on the plane; and for `u ∈ [0, 1]`, `ψ u` is
-the identity on the strip whenever `g u` vanishes on the strip. So the correction leaves `h u`
-unchanged on the strip when `h u` already preserves `dx ∧ dy` there, for example at the endpoints
-of an isotopy from `id` to an area-preserving map. -/
+/-- *Area-preserving correction of a path of maps of the strip.* Let $`h(u)`, $`u \in [0, 1]`, be
+maps of the plane with Jacobian determinants $`\det D(h(u)) = 1 + g(u)` on the strip
+$`\mathbb{R} \times [0, 1]`, where the densities $`1 + g(u)` satisfy the hypotheses of
+{name}`TauCeti.exists_stripMoserFlow_family`. Then there are $`C^r` diffeomorphisms $`\psi u` of the
+plane, jointly $`C^r` in $`u` and the point together with their inverses, such that every
+$`h u \circ \psi u`, $`u \in [0, 1]`, preserves $`dx \land dy` on the strip. Each $`\psi u` commutes
+with the deck translation $`(x, y) \mapsto (x + 1, y)`; for $`u \in [0, 1]` it maps each of the
+boundary lines $`y = 0` and $`y = 1` into itself and the strip bijectively onto itself;
+$`\psi u = id` whenever $`g(u)` vanishes identically on the plane; and for $`u \in [0, 1]`,
+$`\psi u` is the identity on the strip whenever $`g(u)` vanishes on the strip. So the correction
+leaves $`h(u)` unchanged on the strip when $`h(u)` already preserves $`dx \land dy` there, for
+example at the endpoints of an isotopy from {name}`id` to an area-preserving map. -/
 theorem exists_det_fderiv_comp_stripMoserFlow_eq_one {r : ℕ∞} (hr : 1 ≤ r)
     (hg : ContDiff ℝ r (uncurry g)) (hper : ∀ u x y, g u (x + 1, y) = g u (x, y))
     (hpos : ∀ u ∈ Icc (0 : ℝ) 1, ∀ x, ∀ y ∈ Icc (0 : ℝ) 1, 0 < 1 + g u (x, y))

@@ -7,60 +7,65 @@ module
 
 public import TauCeti.Geometry.Symplectic.Cotangent.Bundle.Domain
 import TauCeti.Topology.FiberBundle.Separation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Shells of covectors: the outward direction on a disconnected boundary
 
-Let `M` be a smooth Riemannian manifold without boundary, with cotangent bundle `T*M`, canonical
-form `ω = -dλ` and radial field `Z = p ∂_p`, the Liouville field of the primitive `-λ`, whose flow
-is the fibre dilation `ψ_t(p) = e^t p` (`TauCeti.flowOf_vectorBundleEulerField`). Every cosphere
-bundle `{‖p‖ = c}`, `c > 0`, is transverse to `Z`, since the norm of covectors differentiates `Z`
-to `‖p‖` (`TauCeti.CotangentBundle.mfderiv_norm_snd_vectorBundleEulerField`).
+Let $`M` be a smooth Riemannian manifold without boundary, with cotangent bundle $`T\cdot M`,
+canonical form $`\omega = -d\lambda` and radial field $`Z = p \partial_p`, the Liouville field of
+the primitive $`-\lambda`, whose flow is the fibre dilation $`\psi_t(p) = e^t p`
+({name}`TauCeti.flowOf_vectorBundleEulerField`). Every cosphere bundle $`\{\|p\| = c\}`, $`c > 0`,
+is transverse to $`Z`, since the norm of covectors differentiates $`Z` to $`\|p\|`
+({name}`TauCeti.CotangentBundle.mfderiv_norm_snd_vectorBundleEulerField`).
 
 The graph construction in the proof of Corollary E of Barraud, Damian, Humilière and Oancea asks
-that `Z` point out of a domain `U` along all of its boundary `Σ = ∂U`, so that `Ū` is a Liouville
-domain. On a connected `Σ` transversality forces this
-(`TauCeti.isLiouvilleDomain_setOf_le_of_isPreconnected`). This file shows on shells of covectors
-that on a disconnected `Σ` it is a genuine hypothesis, and that a single inward component spoils
-the outward ones too.
+that $`Z` point out of a domain $`U` along all of its boundary $`\Sigma = \partial U`, so that
+{forward_lean}`Ū` is a Liouville domain. On a connected $`\Sigma` transversality forces this
+({name (scope := "TauCeti.Geometry.Symplectic.Liouville.Outward")}`TauCeti.isLiouvilleDomain_setOf_le_of_isPreconnected`).
+This file shows on shells of covectors that on a disconnected $`\Sigma` it is a genuine hypothesis,
+and that a single inward component spoils the outward ones too.
 
-* **One shell.** For `0 < a < b` the closed shell `Ū = {a ≤ ‖p‖ ≤ b}` has as boundary the two
-  cosphere bundles `{‖p‖ = a}` and `{‖p‖ = b}` (`TauCeti.CotangentBundle.frontier_shell`), both
-  transverse to `Z`. Along the inner one `Z` points into the shell: its trajectories enter the
-  open shell `{a < ‖p‖ < b}` for the times `0 < t < log (b / a)`
-  (`TauCeti.CotangentBundle.flowOf_mem_shell_of_norm_snd_eq`, for the shell's own inner sphere).
-  So the conclusion of
-  `TauCeti.IsLiouvilleDomain.flowOf_notMem` fails, and so does that of
-  `TauCeti.IsLiouvilleDomain.injOn_flowOf`: the flow-out `(z, t) ↦ ψ_t(z)` of the boundary is not
-  injective, since the inner sphere reaches the outer one at time `log (b / a)`
-  (`TauCeti.CotangentBundle.not_injOn_flowOf_frontier_shell`).
-* **Two shells.** For `0 < a ≤ b < c ≤ d` let `Ū = {a ≤ ‖p‖ ≤ b} ∪ {c ≤ ‖p‖ ≤ d}`. The sphere
-  `{‖p‖ = b}` lies on its boundary
-  (`TauCeti.CotangentBundle.mem_frontier_shell_union_of_norm_snd_eq`), and `Z` points out of `Ū`
-  along it: the trajectories leave `Ū` for the times `0 < t < log (c / b)`
-  (`TauCeti.CotangentBundle.flowOf_notMem_shell_union_of_norm_snd_eq`). Yet they enter the outer
-  shell `{c < ‖p‖ < d}` for the times `log (c / b) < t < log (d / b)`
-  (`TauCeti.CotangentBundle.flowOf_mem_shell_of_norm_snd_eq`), against the conclusion of
-  `TauCeti.IsLiouvilleDomain.flowOf_notMem` for this outward component.
+* *One shell.* For $`0 < a < b` the closed shell $`\bar{U} = \{a \le \|p\| \le b\}` has as boundary
+  the two cosphere bundles $`\{\|p\| = a\}` and $`\{\|p\| = b\}`
+  ({forward}`TauCeti.CotangentBundle.frontier_shell`), both transverse to $`Z`. Along the inner one
+  $`Z` points into the shell: its trajectories enter the open shell $`\{a < \|p\| < b\}` for the
+  times $`0 < t < \log (b / a)` ({forward}`TauCeti.CotangentBundle.flowOf_mem_shell_of_norm_snd_eq`,
+  for the shell's own inner sphere). So the conclusion of
+  {name}`TauCeti.IsLiouvilleDomain.flowOf_notMem` fails, and so does that of
+  {name}`TauCeti.IsLiouvilleDomain.injOn_flowOf`: the flow-out $`(z, t) \mapsto \psi_t(z)` of the
+  boundary is not injective, since the inner sphere reaches the outer one at time $`\log (b / a)`
+  ({forward}`TauCeti.CotangentBundle.not_injOn_flowOf_frontier_shell`).
+* *Two shells.* For $`0 < a \le b < c \le d` let
+  $`\bar{U} = \{a \le \|p\| \le b\} \cup \{c \le \|p\| \le d\}`. The sphere $`\{\|p\| = b\}` lies on
+  its boundary ({forward}`TauCeti.CotangentBundle.mem_frontier_shell_union_of_norm_snd_eq`), and
+  $`Z` points out of {forward_lean}`Ū` along it: the trajectories leave {forward_lean}`Ū` for the
+  times $`0 < t < \log (c / b)`
+  ({forward}`TauCeti.CotangentBundle.flowOf_notMem_shell_union_of_norm_snd_eq`). Yet they enter the
+  outer shell $`\{c < \|p\| < d\}` for the times $`\log (c / b) < t < \log (d / b)`
+  ({forward}`TauCeti.CotangentBundle.flowOf_mem_shell_of_norm_snd_eq`), against the conclusion of
+  {name}`TauCeti.IsLiouvilleDomain.flowOf_notMem` for this outward component.
 
-Neither closed set is a Liouville domain for `-λ`, as no nonempty set of nonzero covectors is
-(`TauCeti.CotangentBundle.not_isLiouvilleDomain_of_forall_snd_ne_zero`). For a compact `M` the
-outer boundary component of a shell still bounds one: the closed codisc bundle `{‖p‖ ≤ b}` of
-radius `b > 0`, which contains the zero section and has boundary `{‖p‖ = b}`
-(`TauCeti.CotangentBundle.isLiouvilleDomain_setOf_norm_snd_le`,
-`TauCeti.CotangentBundle.frontier_setOf_norm_snd_le`). This is how the conclusion of Corollary E
-for a shell is reached through its outer component.
+Neither closed set is a Liouville domain for $`-\lambda`, as no nonempty set of nonzero covectors is
+({name}`TauCeti.CotangentBundle.not_isLiouvilleDomain_of_forall_snd_ne_zero`). For a compact $`M`
+the outer boundary component of a shell still bounds one: the closed codisc bundle
+$`\{\|p\| \le b\}` of radius $`b > 0`, which contains the zero section and has boundary
+$`\{\|p\| = b\}` ({name}`TauCeti.CotangentBundle.isLiouvilleDomain_setOf_norm_snd_le`,
+{name}`TauCeti.CotangentBundle.frontier_setOf_norm_snd_le`). This is how the conclusion of Corollary
+E for a shell is reached through its outer component.
 
 ## Main results
 
-* `TauCeti.CotangentBundle.frontier_shell`: the boundary of a shell is its two spheres.
-* `TauCeti.CotangentBundle.not_injOn_flowOf_frontier_shell`: the radial flow-out of the boundary
-  of a shell is not injective.
-* `TauCeti.CotangentBundle.flowOf_mem_shell_of_norm_snd_eq`: the radial flow from a sphere
+* {forward}`TauCeti.CotangentBundle.frontier_shell`: the boundary of a shell is its two spheres.
+* {forward}`TauCeti.CotangentBundle.not_injOn_flowOf_frontier_shell`: the radial flow-out of the
+  boundary of a shell is not injective.
+* {forward}`TauCeti.CotangentBundle.flowOf_mem_shell_of_norm_snd_eq`: the radial flow from a sphere
   crosses every shell further out; in particular it enters a shell through its inner sphere.
-* `TauCeti.CotangentBundle.flowOf_notMem_shell_union_of_norm_snd_eq`: for two shells the radial
-  flow leaves their union along the outer sphere of the inner shell, before it enters the outer
-  shell.
+* {forward}`TauCeti.CotangentBundle.flowOf_notMem_shell_union_of_norm_snd_eq`: for two shells the
+  radial flow leaves their union along the outer sphere of the inner shell, before it enters the
+  outer shell.
 
 ## References
 
@@ -87,7 +92,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 
 omit [FiniteDimensional ℝ E] [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
   [IsContMDiffRiemannianBundle I (⊤ : ℕ∞) E (fun x : M ↦ TangentSpace I x)] in
-/-- The radial flow line `t ↦ e^t p` of a covector is continuous, and passes through it at `0`. -/
+/-- The radial flow line $`t \mapsto e^t p` of a covector is continuous, and passes through it at
+$`0`. -/
 private theorem tendsto_flowOf_nhds_zero (z : CotangentBundle I M) :
     Tendsto (fun t : ℝ ↦ flowOf (vectorBundleEulerField I) t z) (𝓝 0) (𝓝 z) := by
   simp_rw [flowOf_vectorBundleEulerField]
@@ -98,7 +104,7 @@ private theorem tendsto_flowOf_nhds_zero (z : CotangentBundle I M) :
 
 omit [FiniteDimensional ℝ E] [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
   [IsContMDiffRiemannianBundle I (⊤ : ℕ∞) E (fun x : M ↦ TangentSpace I x)] in
-/-- A point of a set whose radial flow line leaves the set at times arbitrarily close to `0` lies
+/-- A point of a set whose radial flow line leaves the set at times arbitrarily close to $`0` lies
 on the boundary of the set. -/
 private theorem mem_frontier_of_eventually_flowOf_notMem {W : Set (CotangentBundle I M)}
     {z : CotangentBundle I M} (hz : z ∈ W) {l : Filter ℝ} [l.NeBot] (hl : l ≤ 𝓝 0)
@@ -110,10 +116,10 @@ private theorem mem_frontier_of_eventually_flowOf_notMem {W : Set (CotangentBund
 
 /-! ### One shell -/
 
-/-- **The boundary of a shell of covectors is its two spheres.** For `0 < a ≤ b`, the boundary of
-the shell `{a ≤ ‖p‖ ≤ b}` is the union of the cosphere bundles `{‖p‖ = a}` and `{‖p‖ = b}`: the
-radial flow leaves the shell through the inner sphere backwards in time, and through the outer
-one forwards. -/
+/-- *The boundary of a shell of covectors is its two spheres.* For $`0 < a \le b`, the boundary of
+the shell $`\{a \le \|p\| \le b\}` is the union of the cosphere bundles $`\{\|p\| = a\}` and
+$`\{\|p\| = b\}`: the radial flow leaves the shell through the inner sphere backwards in time, and
+through the outer one forwards. -/
 theorem frontier_shell {a b : ℝ} (ha : 0 < a) (hab : a ≤ b) :
     frontier {z : CotangentBundle I M | a ≤ ‖z.snd‖ ∧ ‖z.snd‖ ≤ b} =
       {z | ‖z.snd‖ = a} ∪ {z | ‖z.snd‖ = b} := by
@@ -146,18 +152,18 @@ theorem frontier_shell {a b : ℝ} (ha : 0 < a) (hab : a ≤ b) :
 
 omit [FiniteDimensional ℝ E]
   [IsContMDiffRiemannianBundle I (⊤ : ℕ∞) E (fun x : M ↦ TangentSpace I x)] in
-/-- **The radial flow from a sphere crosses every shell further out.** For a covector of norm
-`b > 0` and `0 < c`, `0 < d`, the radial flow lies in the open shell `{c < ‖p‖ < d}` at the times
-`log (c / b) < t < log (d / b)`.
+/-- *The radial flow from a sphere crosses every shell further out.* For a covector of norm $`b > 0`
+and $`0 < c`, $`0 < d`, the radial flow lies in the open shell $`\{c < \|p\| < d\}` at the times
+$`\log (c / b) < t < \log (d / b)`.
 
-For `c = b` this says that along the inner sphere of the shell `{b ≤ ‖p‖ ≤ d}` the radial field
-points into it, for the times `0 < t < log (d / b)`. With two shells `{a ≤ ‖p‖ ≤ b}` and
-`{c ≤ ‖p‖ ≤ d}`, `b < c`, the radial field points out of their union along the outer sphere
-`{‖p‖ = b}` of the inner one
-(`TauCeti.CotangentBundle.flowOf_notMem_shell_union_of_norm_snd_eq`), and yet the flow from this
-boundary component enters the outer shell: one inward boundary component spoils the outward ones
-too. A Liouville domain is never entered by the Liouville flow through its boundary
-(`TauCeti.IsLiouvilleDomain.flowOf_notMem`). -/
+For $`c = b` this says that along the inner sphere of the shell $`\{b \le \|p\| \le d\}` the radial
+field points into it, for the times $`0 < t < \log (d / b)`. With two shells
+$`\{a \le \|p\| \le b\}` and $`\{c \le \|p\| \le d\}`, $`b < c`, the radial field points out of
+their union along the outer sphere $`\{\|p\| = b\}` of the inner one
+({forward}`TauCeti.CotangentBundle.flowOf_notMem_shell_union_of_norm_snd_eq`), and yet the flow from
+this boundary component enters the outer shell: one inward boundary component spoils the outward
+ones too. A Liouville domain is never entered by the Liouville flow through its boundary
+({name}`TauCeti.IsLiouvilleDomain.flowOf_notMem`). -/
 theorem flowOf_mem_shell_of_norm_snd_eq {b c d t : ℝ} (hb : 0 < b) (hc : 0 < c) (hd : 0 < d)
     {z : CotangentBundle I M} (hz : ‖z.snd‖ = b) (hct : Real.log (c / b) < t)
     (htd : t < Real.log (d / b)) :
@@ -167,12 +173,12 @@ theorem flowOf_mem_shell_of_norm_snd_eq {b c d t : ℝ} (hb : 0 < b) (hc : 0 < c
   exact ⟨(Real.log_lt_iff_lt_exp (div_pos hc hb)).1 hct,
     (Real.lt_log_iff_exp_lt (div_pos hd hb)).1 htd⟩
 
-/-- **The radial flow-out of the boundary of a shell is not injective.** On a nonempty manifold of
-positive dimension, for `0 < a < b`, the map `(z, t) ↦ e^t z` is not injective on the product of
-the boundary of the shell `{a ≤ ‖p‖ ≤ b}` with `ℝ`: a covector `z` of norm `a` and the covector
-`(b / a) z` of norm `b` reach `(b / a) z` at the times `log (b / a)` and `0`. The Liouville
-trajectories through the boundary of a Liouville domain are disjoint
-(`TauCeti.IsLiouvilleDomain.injOn_flowOf`). -/
+/-- *The radial flow-out of the boundary of a shell is not injective.* On a nonempty manifold of
+positive dimension, for $`0 < a < b`, the map $`(z, t) \mapsto e^t z` is not injective on the
+product of the boundary of the shell $`\{a \le \|p\| \le b\}` with $`\mathbb{R}`: a covector $`z` of
+norm {lean}`a` and the covector $`(b / a) z` of norm {lean}`b` reach $`(b / a) z` at the times
+$`\log (b / a)` and $`0`. The Liouville trajectories through the boundary of a Liouville domain are
+disjoint ({name}`TauCeti.IsLiouvilleDomain.injOn_flowOf`). -/
 theorem not_injOn_flowOf_frontier_shell [Nonempty M] [Nontrivial E] {a b : ℝ} (ha : 0 < a)
     (hab : a < b) :
     ¬ InjOn (fun p : CotangentBundle I M × ℝ ↦ flowOf (vectorBundleEulerField I) p.2 p.1)
@@ -194,9 +200,9 @@ theorem not_injOn_flowOf_frontier_shell [Nonempty M] [Nontrivial E] {a b : ℝ} 
 
 omit [FiniteDimensional ℝ E]
   [IsContMDiffRiemannianBundle I (⊤ : ℕ∞) E (fun x : M ↦ TangentSpace I x)] in
-/-- **Along the outer sphere of the inner of two shells the radial field points outwards.** For
-`0 < b < c` and a covector of norm `b`, the radial flow avoids the union of the shells
-`{a ≤ ‖p‖ ≤ b}` and `{c ≤ ‖p‖ ≤ d}` at the times `0 < t < log (c / b)`. -/
+/-- *Along the outer sphere of the inner of two shells the radial field points outwards.* For
+$`0 < b < c` and a covector of norm {lean}`b`, the radial flow avoids the union of the shells
+$`\{a \le \|p\| \le b\}` and $`\{c \le \|p\| \le d\}` at the times $`0 < t < \log (c / b)`. -/
 theorem flowOf_notMem_shell_union_of_norm_snd_eq {a b c d t : ℝ} (hb : 0 < b) (hbc : b < c)
     {z : CotangentBundle I M} (hz : ‖z.snd‖ = b) (ht₀ : 0 < t) (ht : t < Real.log (c / b)) :
     flowOf (vectorBundleEulerField I) t z ∉
@@ -210,9 +216,9 @@ theorem flowOf_notMem_shell_union_of_norm_snd_eq {a b c d t : ℝ} (hb : 0 < b) 
 
 omit [FiniteDimensional ℝ E]
   [IsContMDiffRiemannianBundle I (⊤ : ℕ∞) E (fun x : M ↦ TangentSpace I x)] in
-/-- **The outer sphere of the inner of two shells lies on the boundary of their union.** For
-`a ≤ b < c` with `0 < b`, a covector of norm `b` is a boundary point of the union of the shells
-`{a ≤ ‖p‖ ≤ b}` and `{c ≤ ‖p‖ ≤ d}`. -/
+/-- *The outer sphere of the inner of two shells lies on the boundary of their union.* For
+$`a \le b < c` with $`0 < b`, a covector of norm {lean}`b` is a boundary point of the union of the
+shells $`\{a \le \|p\| \le b\}` and $`\{c \le \|p\| \le d\}`. -/
 theorem mem_frontier_shell_union_of_norm_snd_eq {a b c d : ℝ} (hb : 0 < b) (hab : a ≤ b)
     (hbc : b < c) {z : CotangentBundle I M} (hz : ‖z.snd‖ = b) :
     z ∈ frontier ({z : CotangentBundle I M | a ≤ ‖z.snd‖ ∧ ‖z.snd‖ ≤ b} ∪

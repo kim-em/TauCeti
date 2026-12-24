@@ -8,39 +8,45 @@ module
 public import TauCeti.Geometry.Symplectic.Cotangent.GeneratingFunction.Legendre
 public import TauCeti.Geometry.Symplectic.Hamiltonian.FreeParticle
 import TauCeti.Analysis.Calculus.FDeriv.ContinuousLinearMap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Generating functions of free motion
 
-On a real Hilbert space `E`, a free particle of mass `m` moves for time `t` by the linear map
-`φ_t(q, p) = (q + (t / m) p♯, p)` of the cotangent space `E × E'`
-(`TauCeti.freeParticleEvolution`), where `p♯` is the Riesz representative of the covector `p`.
-This file describes `φ_t` by generating functions, with the conventions of
-`TauCeti.Geometry.Symplectic.Cotangent.GeneratingFunction.Basic`: `(q, p)` is the source and
-`(Q, P)` the target of the generated relation.
+On a real Hilbert space $`E`, a free particle of mass $`m` moves for time $`t` by the linear map
+$`\varphi_t(q, p) = (q + (t / m) p^\sharp, p)` of the cotangent space $`E \times E'`
+({name}`TauCeti.freeParticleEvolution`), where $`p^\sharp` is the Riesz representative of the
+covector $`p`. This file describes $`\varphi_t` by generating functions, with the conventions of
+{module}`TauCeti.Geometry.Symplectic.Cotangent.GeneratingFunction.Basic`: $`(q, p)` is the source
+and $`(Q, P)` the target of the generated relation.
 
-* **First kind.** For `m ≠ 0` and `t ≠ 0`, the function
-  `S(q, Q) = -m ‖q - Q‖² / (2t)` (`TauCeti.freeParticleGeneratingFunction`) has invertible mixed
-  Hessian `(m / t) ⟪δQ, δq⟫`, its target projection is `φ_t` applied to its source projection
-  (`TauCeti.cotangentGeneratingTarget_freeParticleGeneratingFunction`), and so the map it generates
-  is `φ_t` near every point
-  (`TauCeti.cotangentGeneratedMap_freeParticleGeneratingFunction_eventuallyEq`). At `t = 0` the
-  position projection `(q, p) ↦ (q, Q)` of `φ_t` is not invertible and no first-kind function
-  generates it.
-* **Second kind.** For every `t`, including `t = 0`, the function
-  `F₂(q, P) = P(q) + t ‖P‖² / (2m)` (`TauCeti.freeParticleSecondKindGeneratingFunction`), that is
-  `P(q)` plus `t` times the kinetic energy, relates `(q, p)` to `(Q, P)` in the sense of
-  `TauCeti.CotangentSecondKindRelated` exactly when `(Q, P) = φ_t(q, p)`
-  (`TauCeti.cotangentSecondKindRelated_freeParticleSecondKindGeneratingFunction_iff`). At `t = 0`
-  it is `P(q)`, which generates the identity. For `m ≠ 0` and `t ≠ 0` it is, near every point, the
-  partial Legendre transform `TauCeti.cotangentPartialLegendre` of the first-kind function
-  (`TauCeti.cotangentPartialLegendre_freeParticleGeneratingFunction_eventuallyEq`).
+* *First kind.* For $`m \ne 0` and $`t \ne 0`, the function $`S(q, Q) = -m \|q - Q\|^2 / (2t)`
+  ({forward}`TauCeti.freeParticleGeneratingFunction`) has invertible mixed Hessian
+  $`(m / t) \langle \delta Q, \delta q \rangle`, its target projection is $`\varphi_t` applied to
+  its source projection
+  ({forward}`TauCeti.cotangentGeneratingTarget_freeParticleGeneratingFunction`), and so the map it
+  generates is $`\varphi_t` near every point
+  ({forward}`TauCeti.cotangentGeneratedMap_freeParticleGeneratingFunction_eventuallyEq`). At
+  $`t = 0` the position projection $`(q, p) \mapsto (q, Q)` of $`\varphi_t` is not invertible and no
+  first-kind function generates it.
+* *Second kind.* For every $`t`, including $`t = 0`, the function
+  $`F_2(q, P) = P(q) + t \|P\|^2 / (2m)`
+  ({forward}`TauCeti.freeParticleSecondKindGeneratingFunction`), that is $`P(q)` plus $`t` times the
+  kinetic energy, relates $`(q, p)` to $`(Q, P)` in the sense of
+  {name}`TauCeti.CotangentSecondKindRelated` exactly when $`(Q, P) = \varphi_t(q, p)`
+  ({forward}`TauCeti.cotangentSecondKindRelated_freeParticleSecondKindGeneratingFunction_iff`). At
+  $`t = 0` it is $`P(q)`, which generates the identity. For $`m \ne 0` and $`t \ne 0` it is, near
+  every point, the partial Legendre transform {name}`TauCeti.cotangentPartialLegendre` of the
+  first-kind function
+  ({forward}`TauCeti.cotangentPartialLegendre_freeParticleGeneratingFunction_eventuallyEq`).
 
 ## References
 
-* V. I. Arnold, *Mathematical Methods of Classical Mechanics*, second edition, Springer, 1989,
+* V. I. Arnold, _Mathematical Methods of Classical Mechanics_, second edition, Springer, 1989,
   §48 (generating functions).
-* A. Cannas da Silva, *Lectures on Symplectic Geometry*, Lecture Notes in Mathematics 1764,
+* A. Cannas da Silva, _Lectures on Symplectic Geometry_, Lecture Notes in Mathematics 1764,
   Springer, 2001, Section 4 (generating functions).
 -/
 
@@ -57,8 +63,8 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
 /-! ### The generating function of the first kind -/
 
-/-- The generating function `S(q, Q) = -m ‖q - Q‖² / (2t)` of the motion for time `t` of a free
-particle of mass `m`. -/
+/-- The generating function $`S(q, Q) = -m \|q - Q\|^2 / (2t)` of the motion for time {lean}`t` of a
+free particle of mass {lean}`m`. -/
 def freeParticleGeneratingFunction (m t : ℝ) (x : E × E) : ℝ :=
   -m * ‖x.1 - x.2‖ ^ 2 / (2 * t)
 
@@ -90,7 +96,8 @@ private theorem fderiv_freeParticleGeneratingFunction_eq_linearMap (m t : ℝ) :
     innerSL_apply_apply, smul_eq_mul, nsmul_eq_mul]
   ring
 
-/-- The derivative of `S(q, Q) = -m ‖q - Q‖² / (2t)` applied to a variation `(δq, δQ)`. -/
+/-- The derivative of $`S(q, Q) = -m \|q - Q\|^2 / (2t)` applied to a variation
+$`(\delta q, \delta Q)`. -/
 theorem fderiv_freeParticleGeneratingFunction (m t : ℝ) (y u : E × E) :
     fderiv ℝ (freeParticleGeneratingFunction m t) y u =
       -(m / t) * ⟪y.1 - y.2, u.1 - u.2⟫ := by
@@ -98,8 +105,9 @@ theorem fderiv_freeParticleGeneratingFunction (m t : ℝ) (y u : E × E) :
     Function.comp_apply, precomp_apply, _root_.sub_apply, coe_fst', coe_snd', innerSL_apply_apply,
     smul_eq_mul]
 
-/-- The second derivative of `S(q, Q) = -m ‖q - Q‖² / (2t)` applied to variations `(δq, δQ)` and
-`(δq', δQ')` is `-(m / t) ⟪δq - δQ, δq' - δQ'⟫`. -/
+/-- The second derivative of $`S(q, Q) = -m \|q - Q\|^2 / (2t)` applied to variations
+$`(\delta q, \delta Q)` and $`(\delta q', \delta Q')` is
+$`-(m / t) \langle \delta q - \delta Q, \delta q' - \delta Q' \rangle`. -/
 theorem fderiv_fderiv_freeParticleGeneratingFunction_apply_apply (m t : ℝ) (x u v : E × E) :
     fderiv ℝ (fderiv ℝ (freeParticleGeneratingFunction m t)) x u v =
       -(m / t) * ⟪u.1 - u.2, v.1 - v.2⟫ := by
@@ -107,7 +115,8 @@ theorem fderiv_fderiv_freeParticleGeneratingFunction_apply_apply (m t : ℝ) (x 
   simp only [_root_.smul_apply, coe_comp, Function.comp_apply, precomp_apply, _root_.sub_apply,
     coe_fst', coe_snd', innerSL_apply_apply, smul_eq_mul]
 
-/-- The mixed Hessian of the free-particle generating function is `(m / t) ⟪δQ, δq⟫`. -/
+/-- The mixed Hessian of the free-particle generating function is
+$`(m / t) \langle \delta Q, \delta q \rangle`. -/
 theorem cotangentMixedHessian_freeParticleGeneratingFunction_apply_apply (m t : ℝ) (x : E × E)
     (b a : E) :
     cotangentMixedHessian (freeParticleGeneratingFunction m t) x b a = m / t * ⟪b, a⟫ := by
@@ -115,7 +124,8 @@ theorem cotangentMixedHessian_freeParticleGeneratingFunction_apply_apply (m t : 
   simp only [zero_sub, sub_zero, inner_neg_left]
   ring
 
-/-- The negative `Q,Q` Hessian of the free-particle generating function is `(m / t) ⟪δQ, δQ'⟫`. -/
+/-- The negative $`Q,Q` Hessian of the free-particle generating function is
+$`(m / t) \langle \delta Q, \delta Q' \rangle`. -/
 theorem cotangentLegendreHessian_freeParticleGeneratingFunction_apply_apply (m t : ℝ)
     (x : E × E) (b c : E) :
     cotangentLegendreHessian (freeParticleGeneratingFunction m t) x b c = m / t * ⟪b, c⟫ := by
@@ -125,7 +135,7 @@ theorem cotangentLegendreHessian_freeParticleGeneratingFunction_apply_apply (m t
   ring
 
 /-- The momentum of the source projection of the free-particle generating function:
-`p(δq) = (m / t) ⟪Q - q, δq⟫`. -/
+$`p(\delta q) = (m / t) \langle Q - q, \delta q \rangle`. -/
 theorem cotangentGeneratingSource_freeParticleGeneratingFunction_snd_apply (m t : ℝ) (x : E × E)
     (a : E) :
     (cotangentGeneratingSource (freeParticleGeneratingFunction m t) x).2 a =
@@ -135,7 +145,7 @@ theorem cotangentGeneratingSource_freeParticleGeneratingFunction_snd_apply (m t 
   ring
 
 /-- The momentum of the target projection of the free-particle generating function:
-`P(δQ) = (m / t) ⟪Q - q, δQ⟫`. -/
+$`P(\delta Q) = (m / t) \langle Q - q, \delta Q \rangle`. -/
 theorem cotangentGeneratingTarget_freeParticleGeneratingFunction_snd_apply (m t : ℝ) (x : E × E)
     (b : E) :
     (cotangentGeneratingTarget (freeParticleGeneratingFunction m t) x).2 b =
@@ -146,8 +156,8 @@ theorem cotangentGeneratingTarget_freeParticleGeneratingFunction_snd_apply (m t 
 
 variable [CompleteSpace E]
 
-/-- The source projection of the free-particle generating function: `p = (m / t) (Q - q)♭`,
-where `v♭ = ⟪v, ·⟫`. -/
+/-- The source projection of the free-particle generating function: $`p = (m / t) (Q - q)^\flat`,
+where $`v^\flat = \langle v, \cdot \rangle`. -/
 @[simp]
 theorem cotangentGeneratingSource_freeParticleGeneratingFunction (m t : ℝ) (q Q : E) :
     cotangentGeneratingSource (freeParticleGeneratingFunction m t) (q, Q) =
@@ -157,7 +167,7 @@ theorem cotangentGeneratingSource_freeParticleGeneratingFunction (m t : ℝ) (q 
   · simp only [cotangentGeneratingSource_freeParticleGeneratingFunction_snd_apply,
       _root_.smul_apply, smul_eq_mul, toDual_apply_apply]
 
-/-- The target projection of the free-particle generating function: `P = (m / t) (Q - q)♭`. -/
+/-- The target projection of the free-particle generating function: $`P = (m / t) (Q - q)^\flat`. -/
 @[simp]
 theorem cotangentGeneratingTarget_freeParticleGeneratingFunction_apply (m t : ℝ) (q Q : E) :
     cotangentGeneratingTarget (freeParticleGeneratingFunction m t) (q, Q) =
@@ -169,24 +179,25 @@ theorem cotangentGeneratingTarget_freeParticleGeneratingFunction_apply (m t : �
 
 variable {m t : ℝ}
 
-/-- For `m ≠ 0` and `t ≠ 0` the mixed Hessian of the free-particle generating function is
-invertible: it is `m / t` times the Riesz isomorphism. -/
+/-- For $`m \ne 0` and $`t \ne 0` the mixed Hessian of the free-particle generating function is
+invertible: it is $`m / t` times the Riesz isomorphism. -/
 theorem isInvertible_cotangentMixedHessian_freeParticleGeneratingFunction (hm : m ≠ 0)
     (ht : t ≠ 0) (x : E × E) :
     (cotangentMixedHessian (freeParticleGeneratingFunction m t) x).IsInvertible :=
   isInvertible_of_apply_apply_eq_mul_inner (div_ne_zero hm ht)
     (cotangentMixedHessian_freeParticleGeneratingFunction_apply_apply m t x)
 
-/-- For `m ≠ 0` and `t ≠ 0` the negative `Q,Q` Hessian of the free-particle generating function is
-invertible, so its partial Legendre transform is defined near every point. -/
+/-- For $`m \ne 0` and $`t \ne 0` the negative $`Q,Q` Hessian of the free-particle generating
+function is invertible, so its partial Legendre transform is defined near every point. -/
 theorem isInvertible_cotangentLegendreHessian_freeParticleGeneratingFunction (hm : m ≠ 0)
     (ht : t ≠ 0) (x : E × E) :
     (cotangentLegendreHessian (freeParticleGeneratingFunction m t) x).IsInvertible :=
   isInvertible_of_apply_apply_eq_mul_inner (div_ne_zero hm ht)
     (cotangentLegendreHessian_freeParticleGeneratingFunction_apply_apply m t x)
 
-/-- **The free particle.** For `m ≠ 0` and `t ≠ 0` the generating function
-`-m ‖q - Q‖² / (2t)` relates `(q, p)` to the free motion `(q + (t / m) p♯, p)` of `(q, p)`. -/
+/-- *The free particle.* For $`m \ne 0` and $`t \ne 0` the generating function
+$`-m \|q - Q\|^2 / (2t)` relates $`(q, p)` to the free motion $`(q + (t / m) p^\sharp, p)` of
+$`(q, p)`. -/
 theorem cotangentGeneratingTarget_freeParticleGeneratingFunction (hm : m ≠ 0) (ht : t ≠ 0)
     (x : E × E) :
     cotangentGeneratingTarget (freeParticleGeneratingFunction m t) x =
@@ -199,8 +210,8 @@ theorem cotangentGeneratingTarget_freeParticleGeneratingFunction (hm : m ≠ 0) 
     cotangentGeneratingTarget_freeParticleGeneratingFunction_apply, freeParticleEvolution_apply,
     h, smul_smul, div_mul_div_cancel₀ hm, div_self ht, one_smul, add_sub_cancel]
 
-/-- **The map generated by the free-particle generating function** is, near each point, the free
-motion `(q, p) ↦ (q + (t / m) p♯, p)`. -/
+/-- *The map generated by the free-particle generating function* is, near each point, the free
+motion $`(q, p) \mapsto (q + (t / m) p^\sharp, p)`. -/
 theorem cotangentGeneratedMap_freeParticleGeneratingFunction_eventuallyEq (hm : m ≠ 0)
     (ht : t ≠ 0) {x₀ : E × E} (hS : ContDiffAt ℝ 2 (freeParticleGeneratingFunction m t) x₀)
     (hM : (cotangentMixedHessian (freeParticleGeneratingFunction m t) x₀).IsInvertible) :
@@ -213,9 +224,9 @@ theorem cotangentGeneratedMap_freeParticleGeneratingFunction_eventuallyEq (hm : 
 
 /-! ### The generating function of the second kind -/
 
-/-- The generating function of the second kind `F₂(q, P) = P(q) + t ‖P‖² / (2m)` of the motion
-for time `t` of a free particle of mass `m`: the pairing `P(q)` plus `t` times the kinetic
-energy. -/
+/-- The generating function of the second kind $`F_2(q, P) = P(q) + t \|P\|^2 / (2m)` of the motion
+for time {lean}`t` of a free particle of mass {lean}`m`: the pairing $`P(q)` plus {lean}`t` times
+the kinetic energy. -/
 def freeParticleSecondKindGeneratingFunction (m t : ℝ) (y : E × StrongDual ℝ E) : ℝ :=
   y.2 y.1 + t * freeParticleHamiltonian m y
 
@@ -224,8 +235,8 @@ theorem freeParticleSecondKindGeneratingFunction_apply (m t : ℝ) (y : E × Str
     freeParticleSecondKindGeneratingFunction m t y = y.2 y.1 + t * ‖y.2‖ ^ 2 / (2 * m) := by
   rw [freeParticleSecondKindGeneratingFunction, freeParticleHamiltonian_apply, mul_div_assoc]
 
-/-- The derivative of `F₂(q, P) = P(q) + t ‖P‖² / (2m)` at `(q, P)` is
-`(δq, δP) ↦ P(δq) + δP(q + (t / m) P♯)`. -/
+/-- The derivative of $`F_2(q, P) = P(q) + t \|P\|^2 / (2m)` at $`(q, P)` is
+$`(\delta q, \delta P) \mapsto P(\delta q) + \delta P(q + (t / m) P^\sharp)`. -/
 theorem hasFDerivAt_freeParticleSecondKindGeneratingFunction (m t : ℝ) (y : E × StrongDual ℝ E) :
     HasFDerivAt (freeParticleSecondKindGeneratingFunction m t)
       (y.2.comp (fst ℝ E (StrongDual ℝ E)) +
@@ -238,9 +249,9 @@ theorem hasFDerivAt_freeParticleSecondKindGeneratingFunction (m t : ℝ) (y : E 
     _root_.smul_apply, freeParticleEvolution_apply_fst, map_add, map_smul, smul_eq_mul]
   ring
 
-/-- **The free particle, second kind.** For every time `t`, including `t = 0`, the function
-`F₂(q, P) = P(q) + t ‖P‖² / (2m)` relates `(q, p)` to `(Q, P)` exactly when `(Q, P)` is the
-free motion `(q + (t / m) p♯, p)` of `(q, p)`. -/
+/-- *The free particle, second kind.* For every time {lean}`t`, including $`t = 0`, the function
+$`F_2(q, P) = P(q) + t \|P\|^2 / (2m)` relates $`(q, p)` to $`(Q, P)` exactly when $`(Q, P)` is the
+free motion $`(q + (t / m) p^\sharp, p)` of $`(q, p)`. -/
 @[simp]
 theorem cotangentSecondKindRelated_freeParticleSecondKindGeneratingFunction_iff (m t : ℝ)
     (x y : E × StrongDual ℝ E) :
@@ -260,9 +271,9 @@ theorem cotangentSecondKindRelated_freeParticleSecondKindGeneratingFunction_iff 
   · rintro rfl
     simp
 
-/-- **`F₂` is the partial Legendre transform of `S`.** For `m ≠ 0` and `t ≠ 0`, near every
-mixed-coordinate point the second-kind function `P(q) + t ‖P‖² / (2m)` is the partial Legendre
-transform of the first-kind function `-m ‖q - Q‖² / (2t)`. -/
+/-- *$`F_2` is the partial Legendre transform of $`S`.* For $`m \ne 0` and $`t \ne 0`, near every
+mixed-coordinate point the second-kind function $`P(q) + t \|P\|^2 / (2m)` is the partial Legendre
+transform of the first-kind function $`-m \|q - Q\|^2 / (2t)`. -/
 theorem cotangentPartialLegendre_freeParticleGeneratingFunction_eventuallyEq (hm : m ≠ 0)
     (ht : t ≠ 0) {x₀ : E × E} (hS : ContDiffAt ℝ 2 (freeParticleGeneratingFunction m t) x₀)
     (hM : (cotangentLegendreHessian (freeParticleGeneratingFunction m t) x₀).IsInvertible) :
@@ -287,7 +298,7 @@ theorem cotangentPartialLegendre_freeParticleGeneratingFunction_eventuallyEq (hm
   field_simp
   ring
 
-/-- At time zero, `F₂(q, P) = P(q)` generates the identity. -/
+/-- At time zero, $`F_2(q, P) = P(q)` generates the identity. -/
 theorem cotangentSecondKindRelated_freeParticleSecondKindGeneratingFunction_zero_iff (m : ℝ)
     (x y : E × StrongDual ℝ E) :
     CotangentSecondKindRelated (freeParticleSecondKindGeneratingFunction m 0) x y ↔ y = x := by

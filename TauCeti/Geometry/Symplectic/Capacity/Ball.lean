@@ -13,55 +13,60 @@ import TauCeti.Geometry.Symplectic.Capacity.Levels
 import TauCeti.Geometry.Symplectic.CompatibleMetric
 import TauCeti.Geometry.Symplectic.Hamiltonian.Hessian
 import TauCeti.Geometry.Symplectic.Hamiltonian.Manifold.Naturality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The `π₁`-sensitive capacity of a ball is at least its area
+# The $`\pi_1`-sensitive capacity of a ball is at least its area
 
-Let `V` be a nonzero finite-dimensional real inner product space with a symplectic form `ω` and an
-almost complex structure `J` whose metric `ω(·, J ·)` is the inner product, such as `ℂⁿ` with its
-standard symplectic form and complex structure. Every complex line through the centre of the ball
-`B²ⁿ(r)` of radius `r` meets it in a disc of symplectic area `π r²`. This file proves the lower
-bound
+Let $`V` be a nonzero finite-dimensional real inner product space with a symplectic form $`\omega`
+and an almost complex structure $`J` whose metric $`\omega(\cdot, J \cdot)` is the inner product,
+such as $`\mathbb{C}^n` with its standard symplectic form and complex structure. Every complex line
+through the centre of the ball $`B^{2n}(r)` of radius $`r` meets it in a disc of symplectic area
+$`\pi r^2`. This file proves the lower bound
 
-`π r² ≤ c°_HZ(U; W)`
+$`\pi r^2 \le c^\circ_{HZ}(U; W)`
 
-for every set `U` containing a ball of radius `r` and every set `W` in which contractibility is
-tested (`TauCeti.SymplecticForm.ofReal_pi_mul_sq_le_contractibleHZCapacity`). In particular the
-ball `B` of radius `r` has `π r² ≤ c°_HZ(B)`. The Hofer–Zehnder capacity of the ball is exactly
-`π r²`; the upper bound rests on an existence theorem for periodic orbits and is not proved here.
-On the complex line with its standard area form this is the bound for a disc
-(`TauCeti.ofReal_pi_mul_sq_le_contractibleHZCapacity`).
+for every set $`U` containing a ball of radius $`r` and every set $`W` in which contractibility is
+tested ({forward}`TauCeti.SymplecticForm.ofReal_pi_mul_sq_le_contractibleHZCapacity`). In particular
+the ball $`B` of radius $`r` has $`\pi r^2 \le c^\circ_{HZ}(B)`. The Hofer–Zehnder capacity of the
+ball is exactly $`\pi r^2`; the upper bound rests on an existence theorem for periodic orbits and is
+not proved here. On the complex line with its standard area form this is the bound for a disc
+({forward}`TauCeti.ofReal_pi_mul_sq_le_contractibleHZCapacity`).
 
-The lower bound comes from the squared distance `F(y) = ‖y - p‖²`. Its Hamiltonian vector field is
-the infinitesimal rotation `y ↦ -2 J (y - p)` about `p`
-(`TauCeti.SymplecticForm.hamiltonianVectorField_norm_sub_sq`), which is `2`-Lipschitz since `J` is
-an isometry. By Yorke's theorem (`Function.Periodic.eq_const_of_hasDerivAt_of_lipschitzOnWith`) a
-periodic orbit of a `2`-Lipschitz field with period `T < π` is constant. This is independent of any
-contractibility, so no level of `F` carries a closed characteristic of period less than `π`,
-contractible in any `W`. The level-set lower bound
-`TauCeti.SmoothTwoForm.IsNondegenerate.ofReal_mul_sub_le_contractibleHZCapacity` then gives
-`τ (b - a) ≤ c°_HZ(U; W)` for every `τ < π` and `0 < a < b < r²`, and letting `τ → π`, `a → 0`
-and `b → r²` gives `π r²`.
+The lower bound comes from the squared distance $`F(y) = \|y - p\|^2`. Its Hamiltonian vector field
+is the infinitesimal rotation $`y \mapsto -2 J (y - p)` about $`p`
+({name}`TauCeti.SymplecticForm.hamiltonianVectorField_norm_sub_sq`), which is $`2`-Lipschitz since
+$`J` is an isometry. By Yorke's theorem
+({name}`Function.Periodic.eq_const_of_hasDerivAt_of_lipschitzOnWith`) a periodic orbit of a
+$`2`-Lipschitz field with period $`T < \pi` is constant. This is independent of any contractibility,
+so no level of $`F` carries a closed characteristic of period less than $`\pi`, contractible in any
+$`W`. The level-set lower bound
+{name}`TauCeti.SmoothTwoForm.IsNondegenerate.ofReal_mul_sub_le_contractibleHZCapacity` then gives
+$`\tau (b - a) \le c^\circ_{HZ}(U; W)` for every $`\tau < \pi` and $`0 < a < b < r^2`, and letting
+$`\tau \to \pi`, $`a \to 0` and $`b \to r^2` gives $`\pi r^2`.
 
-The nonzero hypothesis on `V` is needed: on the zero space the ball of every radius is a point, an
+The nonzero hypothesis on $`V` is needed: on the zero space the ball of every radius is a point, an
 admissible Hamiltonian must vanish on a nonempty open set, hence everywhere, and the capacity is
-`0`.
+$`0`.
 
 ## Main results
 
-* `TauCeti.SymplecticForm.ofReal_pi_mul_sq_le_contractibleHZCapacity`: in a symplectic vector space
-  with a compatible complex structure, a set containing a ball of radius `r` has `π₁`-sensitive
-  capacity at least `π r²`, whatever set contractibility is tested in.
-* `TauCeti.ofReal_pi_mul_sq_le_contractibleHZCapacity`: on the complex line with its standard area
-  form, a set containing a disc of radius `r` has `π₁`-sensitive capacity at least `π r²`.
+* {forward}`TauCeti.SymplecticForm.ofReal_pi_mul_sq_le_contractibleHZCapacity`: in a symplectic
+  vector space with a compatible complex structure, a set containing a ball of radius $`r` has
+  $`\pi_1`-sensitive capacity at least $`\pi r^2`, whatever set contractibility is tested in.
+* {forward}`TauCeti.ofReal_pi_mul_sq_le_contractibleHZCapacity`: on the complex line with its
+  standard area form, a set containing a disc of radius $`r` has $`\pi_1`-sensitive capacity at
+  least $`\pi r^2`.
 
 ## References
 
-* H. Hofer, E. Zehnder, *Symplectic Invariants and Hamiltonian Dynamics*, Birkhäuser, 1994,
+* H. Hofer, E. Zehnder, _Symplectic Invariants and Hamiltonian Dynamics_, Birkhäuser, 1994,
   Chapter 3 (radial Hamiltonians and the capacity of the ball).
-* D. McDuff, D. Salamon, *Introduction to Symplectic Topology*, 3rd ed., Oxford, 2017,
+* D. McDuff, D. Salamon, _Introduction to Symplectic Topology_, 3rd ed., Oxford, 2017,
   Section 12.3.
-* J. A. Yorke, *Periods of periodic solutions and the Lipschitz constant*, Proc. Amer. Math. Soc.
+* J. A. Yorke, _Periods of periodic solutions and the Lipschitz constant_, Proc. Amer. Math. Soc.
   22 (1969), 509–512.
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Floer homology with DG coefficients.
   Applications to cotangent bundles*, arXiv:2404.07953, Definition 6.1 and the remarks after it.
@@ -81,10 +86,11 @@ namespace SymplecticForm
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
   {ω : SymplecticForm V} {J : AlmostComplexStructure V}
 
-/-- If the inner product of `V` is the metric `ω(·, J ·)`, no level `‖y - p‖² = s` of the squared
-distance to `p` carries a closed characteristic of period at most `τ < π`, whatever set
-contractibility is tested in: the Hamiltonian vector field `y ↦ -2 J (y - p)` is `2`-Lipschitz, so
-by Yorke's theorem its periodic orbits of period less than `π` are constant. -/
+/-- If the inner product of {lean}`V` is the metric $`\omega(\cdot, J \cdot)`, no level
+$`\|y - p\|^2 = s` of the squared distance to {lean}`p` carries a closed characteristic of period at
+most $`\tau < \pi`, whatever set contractibility is tested in: the Hamiltonian vector field
+$`y \mapsto -2 J (y - p)` is $`2`-Lipschitz, so by Yorke's theorem its periodic orbits of period
+less than $`\pi` are constant. -/
 private theorem not_hasContractibleClosedCharacteristicOfPeriodLE_norm_sub_sq
     (hg : ∀ v w, ω v (J w) = ⟪v, w⟫) (p : V) (W : Set V) (s : ℝ) {τ : ℝ} (hτ : τ < Real.pi) :
     ¬ω.constSmooth.HasContractibleClosedCharacteristicOfPeriodLE W (fun y ↦ ‖y - p‖ ^ 2) s τ := by
@@ -106,11 +112,11 @@ private theorem not_hasContractibleClosedCharacteristicOfPeriodLE_norm_sub_sq
   · push_cast
     linarith
 
-/-- **The `π₁`-sensitive capacity of a ball is at least its area.** Let `V` be a nonzero
-symplectic vector space whose inner product is the metric `ω(·, J ·)` of a compatible complex
-structure `J`. A set `U` containing the ball of radius `r ≥ 0` about some point has
-`c°_HZ(U; W) ≥ π r²`, whatever set `W` contractibility is tested in. In particular the ball `B`
-of radius `r` has `c°_HZ(B) ≥ π r²`. -/
+/-- *The $`\pi_1`-sensitive capacity of a ball is at least its area.* Let {lean}`V` be a nonzero
+symplectic vector space whose inner product is the metric $`\omega(\cdot, J \cdot)` of a compatible
+complex structure {lean}`J`. A set {lean}`U` containing the ball of radius $`r \ge 0` about some
+point has $`c^\circ_{HZ}(U; W) \ge \pi r^2`, whatever set {lean}`W` contractibility is tested in. In
+particular the ball $`B` of radius {lean}`r` has $`c^\circ_{HZ}(B) \ge \pi r^2`. -/
 theorem ofReal_pi_mul_sq_le_contractibleHZCapacity [Nontrivial V]
     (hg : ∀ v w, ω v (J w) = ⟪v, w⟫) {p : V} {r : ℝ} (hr : 0 ≤ r) {W U : Set V}
     (hU : ball p r ⊆ U) :
@@ -157,10 +163,10 @@ theorem ofReal_pi_mul_sq_le_contractibleHZCapacity [Nontrivial V]
 
 end SymplecticForm
 
-/-- **The `π₁`-sensitive capacity of a disc is at least its area.** On the complex line with its
-standard area form, a set `U` containing the disc of radius `r ≥ 0` about some point has
-`c°_HZ(U; W) ≥ π r²`, whatever set `W` contractibility is tested in. In particular the disc `D` of
-radius `r` has `c°_HZ(D) ≥ π r²`. -/
+/-- *The $`\pi_1`-sensitive capacity of a disc is at least its area.* On the complex line with its
+standard area form, a set {lean}`U` containing the disc of radius $`r \ge 0` about some point has
+$`c^\circ_{HZ}(U; W) \ge \pi r^2`, whatever set {lean}`W` contractibility is tested in. In
+particular the disc $`D` of radius {lean}`r` has $`c^\circ_{HZ}(D) \ge \pi r^2`. -/
 theorem ofReal_pi_mul_sq_le_contractibleHZCapacity {p : ℂ} {r : ℝ} (hr : 0 ≤ r) {W U : Set ℂ}
     (hU : ball p r ⊆ U) :
     ENNReal.ofReal (Real.pi * r ^ 2) ≤

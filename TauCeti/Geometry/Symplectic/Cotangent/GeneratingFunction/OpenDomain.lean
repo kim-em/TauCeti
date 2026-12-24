@@ -11,6 +11,9 @@ import TauCeti.Geometry.Manifold.ChartedSpace
 import TauCeti.Geometry.Manifold.ContMDiffMap.Extension
 import TauCeti.Geometry.Manifold.DifferentialForm.Opens
 import TauCeti.Geometry.Manifold.MFDeriv.Opens
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Generating functions on open domains
@@ -20,41 +23,42 @@ manifolds. The source and target covectors and the mixed Hessian depend only on 
 Consequently, a smooth extension of this germ gives a local canonical transformation whose
 entire branch stays inside the original domain.
 
-`TauCeti.CotangentBundle.exists_partialDiffeomorph_of_isInvertible_mixedHessian` constructs this
-transformation `Φ`, its smooth branch `β`, the two covector identities, and the exact Liouville
-primitive `λ - Φ^* λ = d(S ∘ β)`. The branch is unique among continuous local right inverses of the
-source projection through the specified point. The construction uses the globally smooth
-generated-map API and a smooth bump extension; no regularity outside the given open domain is
-needed.
+{forward}`TauCeti.CotangentBundle.exists_partialDiffeomorph_of_isInvertible_mixedHessian` constructs
+this transformation $`\Phi`, its smooth branch $`\beta`, the two covector identities, and the exact
+Liouville primitive $`\lambda - \Phi^* \lambda = d(S \circ \beta)`. The branch is unique among
+continuous local right inverses of the source projection through the specified point. The
+construction uses the globally smooth generated-map API and a smooth bump extension; no regularity
+outside the given open domain is needed.
 
 The bump extension needs Hausdorff base manifolds, but the generated relation is local in the base
-as well: restricting `S` to a product `U × V` of open subsets does not change its mixed Hessian
-(`TauCeti.mixedHessian_comp_prodMap_subtype_val`), and the cotangent inclusions `T*U → T*M`,
-`T*V → T*N` carry the source and target projections of the restriction to those of `S`
-(`TauCeti.CotangentBundle.openInclusion_generatingSource`,
-`TauCeti.CotangentBundle.openInclusion_generatingTarget`). Chart domains are Hausdorff, so the
-construction is carried out over the chart domains at the base point and read in the ambient
-cotangent bundles (`TauCeti.CotangentBundle.exists_partialDiffeomorph_openInclusion_eq`). The
+as well: restricting $`S` to a product $`U \times V` of open subsets does not change its mixed
+Hessian ({name}`TauCeti.mixedHessian_comp_prodMap_subtype_val`), and the cotangent inclusions
+$`T\cdot U \to T\cdot M`, $`T\cdot V \to T\cdot N` carry the source and target projections of the
+restriction to those of $`S` ({forward}`TauCeti.CotangentBundle.openInclusion_generatingSource`,
+{forward}`TauCeti.CotangentBundle.openInclusion_generatingTarget`). Chart domains are Hausdorff, so
+the construction is carried out over the chart domains at the base point and read in the ambient
+cotangent bundles ({name}`TauCeti.CotangentBundle.exists_partialDiffeomorph_openInclusion_eq`). The
 cotangent inclusion pulls the Liouville form back to the Liouville form
-(`TauCeti.CotangentBundle.mpullback_openInclusion_liouvilleForm`) and has surjective differential,
-so the exact primitive survives this transfer; and a competing branch in the ambient bundles is
-read over the chart domains, where the branch is unique. Thus neither the transformation, nor its
-primitive, nor the uniqueness of its branch needs a Hausdorff hypothesis.
+({name}`TauCeti.CotangentBundle.mpullback_openInclusion_liouvilleForm`) and has surjective
+differential, so the exact primitive survives this transfer; and a competing branch in the ambient
+bundles is read over the chart domains, where the branch is unique. Thus neither the transformation,
+nor its primitive, nor the uniqueness of its branch needs a Hausdorff hypothesis.
 
-`TauCeti.CotangentBundle.exists_diffeomorph_opens_of_isInvertible_mixedHessian` states the result
-as a diffeomorphism `φ : U → V` between open sets `U ⊆ T*M` and `V ⊆ T*N` which pulls the
-canonical symplectic form of `T*N`, restricted to `V`, back to that of `T*M`, restricted to `U`.
-It sends `(q₀, d_q S (x))` to `(Q₀, -d_Q S (x))`, and its graph lies in the relation
-`p = d_q S (q, Q)`, `P = -d_Q S (q, Q)` with `(q, Q)` in the domain of `S`. It is an exact
-symplectomorphism: for the branch `b (q, p) = (q, Q)`, `λ_M - φ^* λ_N = d(S ∘ b)` on `U`. It is
-unique as a germ (`TauCeti.CotangentBundle.eventually_apply_eq_of_isInvertible_mixedHessian`): any
-two maps defined near `(q₀, d_q S (x))`, continuous there, which send it to `(Q₀, -d_Q S (x))` and
+{forward}`TauCeti.CotangentBundle.exists_diffeomorph_opens_of_isInvertible_mixedHessian` states the
+result as a diffeomorphism $`\varphi : U \to V` between open sets $`U \subseteq T\cdot M` and
+$`V \subseteq T\cdot N` which pulls the canonical symplectic form of $`T\cdot N`, restricted to
+$`V`, back to that of $`T\cdot M`, restricted to $`U`. It sends $`(q_0, d_q S (x))` to
+$`(Q_0, -d_Q S (x))`, and its graph lies in the relation $`p = d_q S (q, Q)`, $`P = -d_Q S (q, Q)`
+with $`(q, Q)` in the domain of $`S`. It is an exact symplectomorphism: for the branch
+$`b(q, p) = (q, Q)`, $`\lambda_M - \varphi^* \lambda_N = d(S \circ b)` on $`U`. It is unique as a
+germ ({forward}`TauCeti.CotangentBundle.eventually_apply_eq_of_isInvertible_mixedHessian`): any two
+maps defined near $`(q_0, d_q S (x))`, continuous there, which send it to $`(Q_0, -d_Q S (x))` and
 satisfy the generated relation agree on a neighbourhood of it.
 
 ## References
 
-* A. Cannas da Silva, *Lectures on Symplectic Geometry*, Section 4.2.
-* V. I. Arnold, *Mathematical Methods of Classical Mechanics*, second edition, Section 48.
+* A. Cannas da Silva, _Lectures on Symplectic Geometry_, Section 4.2.
+* V. I. Arnold, _Mathematical Methods of Classical Mechanics_, second edition, Section 48.
 -/
 
 public section
@@ -74,8 +78,8 @@ namespace TauCeti.CotangentBundle
 
 /-! ### Restricting generating functions to open subsets -/
 
-/-- The cotangent inclusion of an open subset `U ⊆ M` carries the source projection of the
-restriction of `S` to `U × V` to the source projection of `S`. -/
+/-- The cotangent inclusion of an open subset $`U \subseteq M` carries the source projection of the
+restriction of {lean}`S` to $`U \times V` to the source projection of {lean}`S`. -/
 theorem openInclusion_generatingSource {U : Opens M} {V : Opens N} (S : M × N → ℝ) (y : U × V) :
     openInclusion U (generatingSource I (S ∘ Prod.map Subtype.val Subtype.val) y) =
       generatingSource I S (Prod.map Subtype.val Subtype.val y) := by
@@ -85,8 +89,8 @@ theorem openInclusion_generatingSource {U : Opens M} {V : Opens N} (S : M × N �
     Manifold.tangentSpaceOpenEquiv_symm_apply]
   exact congrArg (· v) (Manifold.mvfderiv_comp_subtype_val (J := I) (fun q ↦ S (q, (y.2 : N))) y.1)
 
-/-- The cotangent inclusion of an open subset `V ⊆ N` carries the target projection of the
-restriction of `S` to `U × V` to the target projection of `S`. -/
+/-- The cotangent inclusion of an open subset $`V \subseteq N` carries the target projection of the
+restriction of {lean}`S` to $`U \times V` to the target projection of {lean}`S`. -/
 theorem openInclusion_generatingTarget {U : Opens M} {V : Opens N} (S : M × N → ℝ) (y : U × V) :
     openInclusion V (generatingTarget J (S ∘ Prod.map Subtype.val Subtype.val) y) =
       generatingTarget J S (Prod.map Subtype.val Subtype.val y) := by
@@ -106,8 +110,8 @@ section T2
 variable [T2Space M] [T2Space N]
 
 /-- Local generation on an open domain, for Hausdorff base manifolds: the case of
-`TauCeti.CotangentBundle.exists_partialDiffeomorph_of_isInvertible_mixedHessian` in which a smooth
-bump extension of the germ of `S` at `x` exists. -/
+{forward}`TauCeti.CotangentBundle.exists_partialDiffeomorph_of_isInvertible_mixedHessian` in which a
+smooth bump extension of the germ of {lean}`S` at {lean}`x` exists. -/
 private theorem exists_partialDiffeomorph_of_isInvertible_mixedHessian_of_t2Space
     {W : Set (M × N)} (hW : IsOpen W) (hxW : x ∈ W)
     (hS : ContMDiffOn (I.prod J) 𝓘(ℝ) ∞ S W)
@@ -202,10 +206,11 @@ private theorem exists_partialDiffeomorph_of_isInvertible_mixedHessian_of_t2Spac
 end T2
 
 omit [FiniteDimensional ℝ E] [BoundarylessManifold I M] in
-/-- A continuous local right inverse `γ` of the source projection of `S` through a point `y` of
-`U × V`, for open sets `U ⊆ M` and `V ⊆ N`, is read over `U × V` as a continuous local right
-inverse of the source projection of the restriction of `S` to `U × V`. So if the branch `β` of the
-restriction is unique, `γ` agrees near the source point with every `b` corresponding to `β`. -/
+/-- A continuous local right inverse {lean}`γ` of the source projection of {lean}`S` through a point
+{lean}`y` of $`U \times V`, for open sets $`U \subseteq M` and $`V \subseteq N`, is read over
+$`U \times V` as a continuous local right inverse of the source projection of the restriction of
+{lean}`S` to $`U \times V`. So if the branch {lean}`β` of the restriction is unique, {lean}`γ`
+agrees near the source point with every {lean}`b` corresponding to {lean}`β`. -/
 private theorem eventuallyEq_of_comp_openInclusion {U : Opens M} {V : Opens N} (y : U × V)
     {β : CotangentBundle I U → U × V} {b : CotangentBundle I M → M × N}
     (huniq : ∀ γ₀ : CotangentBundle I U → U × V,
@@ -264,15 +269,16 @@ private theorem eventuallyEq_of_comp_openInclusion {U : Opens M} {V : Opens N} (
   rw [← hιy, ← (isOpenEmbedding_openInclusion (I := I) U).map_nhds_eq]
   exact eventually_map.2 h
 
-/-- **Local generation on an open domain.** If `S` is smooth on an open `W` and its mixed Hessian
-is invertible at `x ∈ W`, there is a partial canonical transformation `Φ` through the generated
-covectors, together with a smooth local inverse `β` of the source projection taking values in `W`.
-On its whole source `Φ` satisfies the generated relation, preserves the canonical two-form, and has
-exact Liouville primitive `S ∘ β`: `λ - Φ^* λ = d(S ∘ β)`. The branch through `x` is unique as a
-germ among continuous local right inverses of the source projection.
+/-- *Local generation on an open domain.* If {lean}`S` is smooth on an open {lean}`W` and its mixed
+Hessian is invertible at $`x \in W`, there is a partial canonical transformation $`\Phi` through the
+generated covectors, together with a smooth local inverse $`\beta` of the source projection taking
+values in {lean}`W`. On its whole source $`\Phi` satisfies the generated relation, preserves the
+canonical two-form, and has exact Liouville primitive $`S \circ \beta`:
+$`\lambda - \Phi^* \lambda = d(S \circ \beta)`. The branch through {lean}`x` is unique as a germ
+among continuous local right inverses of the source projection.
 
-No Hausdorff hypothesis on `M` or `N` is needed: the construction takes place over the chart
-domains at `x`, and its result is read in the ambient cotangent bundles. -/
+No Hausdorff hypothesis on {lean}`M` or {lean}`N` is needed: the construction takes place over the
+chart domains at {lean}`x`, and its result is read in the ambient cotangent bundles. -/
 theorem exists_partialDiffeomorph_of_isInvertible_mixedHessian
     {W : Set (M × N)} (hW : IsOpen W) (hxW : x ∈ W)
     (hS : ContMDiffOn (I.prod J) 𝓘(ℝ) ∞ S W)
@@ -348,17 +354,20 @@ theorem exists_partialDiffeomorph_of_isInvertible_mixedHessian
     exact eventuallyEq_of_comp_openInclusion y huniq
       (eventually_of_mem (Φ.open_source.mem_nhds hyΦ) fun a ha ↦ hb ha) hγ hγx hγsrc
 
-/-- **Generating functions give symplectomorphisms between open sets.** Let `S` be smooth on an
-open set `W ⊆ M × N` whose mixed Hessian `d_Q (d_q S)` is invertible at `x ∈ W`. Then there are
-open sets `U ⊆ T*M` and `V ⊆ T*N` and a diffeomorphism `φ : U → V` pulling the canonical
-symplectic form of `T*N`, restricted to `V`, back to that of `T*M`, restricted to `U`. It sends
-`(q₀, d_q S (x))` to `(Q₀, -d_Q S (x))`, and every `z = (q, p) ∈ U` with `φ z = (Q, P)` satisfies
-`(q, Q) ∈ W`, `p = d_q S (q, Q)` and `P = -d_Q S (q, Q)`. The symplectomorphism is exact: with the
-branch `b (z) = (q, Q)`, the Liouville forms satisfy `λ_M - φ^* λ_N = d(S ∘ b)` on `U`.
+/-- *Generating functions give symplectomorphisms between open sets.* Let {lean}`S` be smooth on an
+open set $`W \subseteq M \times N` whose mixed Hessian $`d_Q (d_q S)` is invertible at $`x \in W`.
+Then there are open sets $`U \subseteq T\cdot M` and $`V \subseteq T\cdot N` and a diffeomorphism
+$`\varphi : U \to V` pulling the canonical symplectic form of $`T\cdot N`, restricted to $`V`, back
+to that of $`T\cdot M`, restricted to $`U`. It sends $`(q_0, d_q S (x))` to $`(Q_0, -d_Q S (x))`,
+and every $`z = (q, p) \in U` with $`\varphi z = (Q, P)` satisfies $`(q, Q) \in W`,
+$`p = d_q S (q, Q)` and $`P = -d_Q S (q, Q)`. The symplectomorphism is exact: with the branch
+$`b(z) = (q, Q)`, the Liouville forms satisfy $`\lambda_M - \varphi^* \lambda_N = d(S \circ b)` on
+$`U`.
 
-No Hausdorff hypothesis on `M` or `N` is needed: the construction takes place over the chart
-domains at `x`. By `TauCeti.CotangentBundle.eventually_apply_eq_of_isInvertible_mixedHessian`, any
-two such maps agree near `(q₀, d_q S (x))`. -/
+No Hausdorff hypothesis on {lean}`M` or {lean}`N` is needed: the construction takes place over the
+chart domains at {lean}`x`. By
+{forward}`TauCeti.CotangentBundle.eventually_apply_eq_of_isInvertible_mixedHessian`, any two such
+maps agree near $`(q_0, d_q S (x))`. -/
 theorem exists_diffeomorph_opens_of_isInvertible_mixedHessian
     {W : Set (M × N)} (hW : IsOpen W) (hxW : x ∈ W)
     (hS : ContMDiffOn (I.prod J) 𝓘(ℝ) ∞ S W)
@@ -419,12 +428,13 @@ theorem exists_diffeomorph_opens_of_isInvertible_mixedHessian
       mpullback_subtype_val_apply]
     exact hprim z z.property
 
-/-- **Uniqueness of the symplectomorphism generated by `S`.** Let `S` be smooth on an open set
-`W ⊆ M × N` whose mixed Hessian is invertible at `x ∈ W`. Any two maps `φ₁`, `φ₂` defined on open
-sets of `T*M`, continuous at `(q₀, d_q S (x))` and sending it to `(Q₀, -d_Q S (x))`, and satisfying
-the generated relation `p = d_q S (q, Q)`, `P = -d_Q S (q, Q)` for `φᵢ (q, p) = (Q, P)`, agree on a
-neighbourhood of `(q₀, d_q S (x))`. In particular this applies to the symplectomorphisms of
-`TauCeti.CotangentBundle.exists_diffeomorph_opens_of_isInvertible_mixedHessian`. -/
+/-- *Uniqueness of the symplectomorphism generated by {lean}`S`.* Let {lean}`S` be smooth on an open
+set $`W \subseteq M \times N` whose mixed Hessian is invertible at $`x \in W`. Any two maps
+{lean}`φ₁`, {lean}`φ₂` defined on open sets of $`T\cdot M`, continuous at $`(q_0, d_q S (x))` and
+sending it to $`(Q_0, -d_Q S (x))`, and satisfying the generated relation $`p = d_q S (q, Q)`,
+$`P = -d_Q S (q, Q)` for $`\varphi_i (q, p) = (Q, P)`, agree on a neighbourhood of
+$`(q_0, d_q S (x))`. In particular this applies to the symplectomorphisms of
+{name}`TauCeti.CotangentBundle.exists_diffeomorph_opens_of_isInvertible_mixedHessian`. -/
 theorem eventually_apply_eq_of_isInvertible_mixedHessian
     {W : Set (M × N)} (hW : IsOpen W) (hxW : x ∈ W)
     (hS : ContMDiffOn (I.prod J) 𝓘(ℝ) ∞ S W)

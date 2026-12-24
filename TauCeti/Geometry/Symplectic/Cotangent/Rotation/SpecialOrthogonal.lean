@@ -9,66 +9,78 @@ public import TauCeti.Geometry.Lie.FundamentalVectorField.SpecialOrthogonal
 public import TauCeti.Geometry.Lie.Subgroup.Unitary.SpecialOrthogonal
 public import TauCeti.Geometry.Symplectic.Cotangent.Rotation
 public import TauCeti.Geometry.Symplectic.Hamiltonian.MomentMap.LieAlgebraValued
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The moment map of the cotangent-lifted special orthogonal group
 
-The special orthogonal group `SO(n) = Matrix.specialOrthogonalGroup n ℝ` is a Lie group
-(`TauCeti.Geometry.Manifold.Instances.Unitary.Special`) acting smoothly on `ℝⁿ = n → ℝ` by matrix
-multiplication, `g • v = g *ᵥ v`. Its cotangent lift to the manifold `T*ℝⁿ` has the group-level
-moment map `⟨μ(q, p), ξ⟩ = p(ξ_V(q))` (`TauCeti.CotangentBundle.momentMap`), which is
-coadjoint-equivariant (`TauCeti.CotangentBundle.isEquivariantMomentMap_momentMap`). This file
-identifies it with the rotation moment map `A ↦ p(A q)` of `so(n)` (`TauCeti.rotationMomentMap`):
+The special orthogonal group $`\operatorname{SO}(n)` = {name}`Matrix.specialOrthogonalGroup` of $`n`
+over $`\mathbb{R}` is a Lie group ({module}`TauCeti.Geometry.Manifold.Instances.Unitary.Special`)
+acting smoothly on $`\mathbb{R}^n = n \to \mathbb{R}` by matrix multiplication, $`g \cdot v = g v`.
+Its cotangent lift to the manifold $`T\cdot\mathbb{R}^n` has the group-level moment map
+$`\langle\mu(q, p), \xi\rangle = p(\xi_V(q))` ({name}`TauCeti.CotangentBundle.momentMap`), which is
+coadjoint-equivariant ({name}`TauCeti.CotangentBundle.isEquivariantMomentMap_momentMap`). This file
+identifies it with the rotation moment map $`A \mapsto p(A q)` of $`\operatorname{so}(n)`
+({name}`TauCeti.rotationMomentMap`):
 
-`μ(q, p) = rotationMomentMap (q, p) ∘ Ψ`
+$`\mu(q, p) = \operatorname{rotationMomentMap}(q, p) \circ \Psi`
 
-in the global coordinates `T*ℝⁿ ≃ ℝⁿ × (ℝⁿ)*`, where `Ψ` is the identification of the Lie algebra
-of `SO(n)` with `so(n)` by the differential of the inclusion into the matrices
-(`TauCeti.specialOrthogonalLieAlgebraEquiv`). Since the rotation moment map is the restriction of
-the moment map `TauCeti.cotangentMomentMap` of `gl(n)` along `so(n) → gl(n)`
-(`TauCeti.rotationMomentMap_eq_comp`), so is `μ`. The proof uses the fundamental vector fields
-`ξ_V(v) = Ψ(ξ) *ᵥ v` (`TauCeti.fundamentalVectorField_specialOrthogonalGroup`).
+in the global coordinates $`T\cdot\mathbb{R}^n \simeq \mathbb{R}^n \times (\mathbb{R}^n)^*`, where
+$`\Psi` is the identification of the Lie algebra of $`\operatorname{SO}(n)` with
+$`\operatorname{so}(n)` by the differential of the inclusion into the matrices
+({name}`TauCeti.specialOrthogonalLieAlgebraEquiv`). Since the rotation moment map is the restriction
+of the moment map {name}`TauCeti.cotangentMomentMap` of $`\operatorname{gl}(n)` along
+$`so(n) \to gl(n)` ({name}`TauCeti.rotationMomentMap_eq_comp`), so is $`\mu`. The proof uses the
+fundamental vector fields $`\xi_V(v) = \Psi(\xi) v`
+({name}`TauCeti.fundamentalVectorField_specialOrthogonalGroup`).
 
-In dimension three, through the hat map `u ↦ (v ↦ u ⨯₃ v)` (`TauCeti.soThreeEquiv`), the moment
-map is the angular momentum: `⟨μ(q, p), ξ⟩ = u ⬝ᵥ (q ⨯₃ p)` when `Ψ(ξ) = û`
-(`TauCeti.cotangentAngularMomentum`). The same statements for the orthogonal group `O(V)` of a
-Euclidean space are `TauCeti.CotangentBundle.momentMap_unitary_eq_cotangentMomentMap_comp` and
-`TauCeti.CotangentBundle.momentMap_unitary_apply_eq_inner_angularMomentum`. Read in the dual of
-the Lie algebra of `SO(3)`, identified with `ℝ³` by `TauCeti.specialOrthogonalThreeDualEquiv`,
-this says `μ(q, p) = ν_(q ⨯₃ p)`. In the coordinates `T*ℝⁿ ≃ ℝⁿ × (ℝⁿ)*` a rotation `g` acts by
-`(q, p) ↦ (g q, p ∘ g⁻¹)`.
+In dimension three, through the hat map $`u \mapsto (v \mapsto u \times v)`
+({name}`TauCeti.soThreeEquiv`), the moment map is the angular momentum:
+$`\langle\mu(q, p), \xi\rangle = u \cdot (q \times p)` when $`\Psi(\xi) = \hat{u}`
+({name}`TauCeti.cotangentAngularMomentum`). The same statements for the orthogonal group $`O(V)` of
+a Euclidean space are {name}`TauCeti.CotangentBundle.momentMap_unitary_eq_cotangentMomentMap_comp`
+and {name}`TauCeti.CotangentBundle.momentMap_unitary_apply_eq_inner_angularMomentum`. Read in the
+dual of the Lie algebra of $`\operatorname{SO}(3)`, identified with $`\mathbb{R}^3` by
+{name}`TauCeti.specialOrthogonalThreeDualEquiv`, this says $`\mu(q, p) = \nu_{q \times p}`. In the
+coordinates $`T\cdot\mathbb{R}^n \simeq \mathbb{R}^n \times (\mathbb{R}^n)^*` a rotation $`g` acts
+by $`(q, p) \mapsto (g q, p \circ g^{-1})`.
 
-Read in the Lie algebra of `SO(3)` itself, through the invariant dot product
-`B(û, v̂) = u ⬝ᵥ v` (`TauCeti.specialOrthogonalThreeForm`), the momentum map is the infinitesimal
-rotation about the angular momentum, `μ_B(q, p) = (q ⨯₃ p)^`
-(`TauCeti.lieAlgebraMomentMap`). As `μ` is coadjoint-equivariant and `B` is invariant, `μ_B` is
-equivariant for the adjoint action `Ad_g û = (g u)^`, so the angular momentum is equivariant:
-`(g q) ⨯₃ (g p) = g (q ⨯₃ p)`.
+Read in the Lie algebra of $`\operatorname{SO}(3)` itself, through the invariant dot product
+$`B(\hat{u}, \hat{v}) = u \cdot v` ({name}`TauCeti.specialOrthogonalThreeForm`), the momentum map is
+the infinitesimal rotation about the angular momentum, $`\mu_B(q, p) = (q \times p)^{\wedge}`
+({name}`TauCeti.lieAlgebraMomentMap`). As $`\mu` is coadjoint-equivariant and $`B` is invariant,
+$`\mu_B` is equivariant for the adjoint action $`\operatorname{Ad}_g \hat{u} = (g u)^{\wedge}`, so
+the angular momentum is equivariant: $`(g q) \times (g p) = g (q \times p)`.
 
 ## Main results
 
-* `TauCeti.CotangentBundle.momentMap_specialOrthogonalGroup_eq_rotationMomentMap_comp`: the
-  moment map of the cotangent-lifted action of `SO(n)` on `T*ℝⁿ` is the rotation moment map.
-* `momentMap_specialOrthogonalGroup_apply_eq_dotProduct_cotangentAngularMomentum`, in the
-  namespace `TauCeti.CotangentBundle`: for `SO(3)` the moment map is the angular momentum
-  `q ⨯₃ p`; `TauCeti.CotangentBundle.momentMap_specialOrthogonalGroup_eq` is the same statement
-  in the dual of the Lie algebra, `μ(q, p) = ν_(q ⨯₃ p)`.
-* `TauCeti.CotangentBundle.fst_modelSpaceDiffeomorph_smul`,
-  `TauCeti.CotangentBundle.snd_modelSpaceDiffeomorph_smul_apply`: the cotangent-lifted action of
-  `SO(n)` in coordinates.
-* `TauCeti.CotangentBundle.momentMap_specialOrthogonalGroup_surjective`: for `SO(3)` the moment
-  map is onto.
-* `TauCeti.CotangentBundle.lieAlgebraMomentMap_momentMap_specialOrthogonalGroup`: for `SO(3)`
-  the momentum map with values in the Lie algebra, through the invariant dot product, is
-  `(q ⨯₃ p)^`.
-* `TauCeti.CotangentBundle.cotangentAngularMomentum_smul`: the angular momentum is equivariant.
+* {forward}`TauCeti.CotangentBundle.momentMap_specialOrthogonalGroup_eq_rotationMomentMap_comp`: the
+  moment map of the cotangent-lifted action of $`\operatorname{SO}(n)` on $`T\cdot\mathbb{R}^n` is
+  the rotation moment map.
+* {forward (full := TauCeti.CotangentBundle.momentMap_specialOrthogonalGroup_apply_eq_dotProduct_cotangentAngularMomentum)}`momentMap_specialOrthogonalGroup_apply_eq_dotProduct_cotangentAngularMomentum`,
+  in the namespace {name}`TauCeti.CotangentBundle`: for $`\operatorname{SO}(3)` the moment map is
+  the angular momentum $`q \times p`;
+  {forward}`TauCeti.CotangentBundle.momentMap_specialOrthogonalGroup_eq` is the same statement in
+  the dual of the Lie algebra, $`\mu(q, p) = \nu_{q \times p}`.
+* {forward}`TauCeti.CotangentBundle.fst_modelSpaceDiffeomorph_smul`,
+  {forward}`TauCeti.CotangentBundle.snd_modelSpaceDiffeomorph_smul_apply`: the cotangent-lifted
+  action of $`\operatorname{SO}(n)` in coordinates.
+* {forward}`TauCeti.CotangentBundle.momentMap_specialOrthogonalGroup_surjective`: for
+  $`\operatorname{SO}(3)` the moment map is onto.
+* {forward}`TauCeti.CotangentBundle.lieAlgebraMomentMap_momentMap_specialOrthogonalGroup`: for
+  $`\operatorname{SO}(3)` the momentum map with values in the Lie algebra, through the invariant dot
+  product, is $`(q \times p)^{\wedge}`.
+* {forward}`TauCeti.CotangentBundle.cotangentAngularMomentum_smul`: the angular momentum is
+  equivariant.
 
 ## References
 
-* J. E. Marsden, T. S. Ratiu, *Introduction to Mechanics and Symmetry*, 2nd ed., Texts in Applied
+* J. E. Marsden, T. S. Ratiu, _Introduction to Mechanics and Symmetry_, 2nd ed., Texts in Applied
   Mathematics 17, Springer, 1999, Sections 11.4 and 12.1 (the angular momentum as the momentum
   map of cotangent-lifted rotations).
-* A. Cannas da Silva, *Lectures on Symplectic Geometry*, Lecture Notes in Mathematics 1764,
+* A. Cannas da Silva, _Lectures on Symplectic Geometry_, Lecture Notes in Mathematics 1764,
   Springer, 2001, Section 22.4.
 -/
 
@@ -89,14 +101,16 @@ variable {n : Type*} [Fintype n] [DecidableEq n]
 
 namespace CotangentBundle
 
-/-- **The moment map of the cotangent-lifted action of `SO(n)` is the rotation moment map.** The
-special orthogonal group `SO(n)` acts on `ℝⁿ = n → ℝ` by matrix multiplication. The moment map
-`⟨μ(q, p), ξ⟩ = p(ξ_V(q))` of its cotangent lift to `T*ℝⁿ` is, in the global coordinates
-`T*ℝⁿ ≃ ℝⁿ × (ℝⁿ)*`, the rotation moment map `A ↦ p(A q)` (`TauCeti.rotationMomentMap`), read
-through the identification of the Lie algebra of `SO(n)` with `so(n)`
-(`TauCeti.specialOrthogonalLieAlgebraEquiv`). In particular it is the restriction of the moment
-map `TauCeti.cotangentMomentMap` of `gl(n)` along `so(n) → gl(n)`
-(`TauCeti.rotationMomentMap_eq_comp`). -/
+/-- *The moment map of the cotangent-lifted action of $`\operatorname{SO}(n)` is the rotation moment
+map.* The special orthogonal group $`\operatorname{SO}(n)` acts on
+$`\mathbb{R}^n = n \to \mathbb{R}` by matrix multiplication. The moment map
+$`\langle\mu(q, p), \xi\rangle = p(\xi_V(q))` of its cotangent lift to $`T\cdot\mathbb{R}^n` is, in
+the global coordinates $`T\cdot\mathbb{R}^n \simeq \mathbb{R}^n \times (\mathbb{R}^n)^*`, the
+rotation moment map $`A \mapsto p(A q)` ({name}`TauCeti.rotationMomentMap`), read through the
+identification of the Lie algebra of $`\operatorname{SO}(n)` with $`\operatorname{so}(n)`
+({name}`TauCeti.specialOrthogonalLieAlgebraEquiv`). In particular it is the restriction of the
+moment map {name}`TauCeti.cotangentMomentMap` of $`\operatorname{gl}(n)` along $`so(n) \to gl(n)`
+({name}`TauCeti.rotationMomentMap_eq_comp`). -/
 theorem momentMap_specialOrthogonalGroup_eq_rotationMomentMap_comp
     (z : CotangentBundle 𝓘(ℝ, n → ℝ) (n → ℝ)) :
     momentMap (Matrix.specialUnitaryGroup.model n ℝ)
@@ -109,11 +123,13 @@ theorem momentMap_specialOrthogonalGroup_eq_rotationMomentMap_comp
   -- Both sides are `X *ᵥ v` for the matrix `X` of `ξ`, read in the tangent space at `v`.
   rfl
 
-/-- **The moment map of the cotangent-lifted action of `SO(3)` is the angular momentum.** For the
-element `ξ` of the Lie algebra of `SO(3)` whose infinitesimal rotation is `v ↦ u ⨯₃ v`, that is,
-with `ξ` corresponding to `û` under `TauCeti.specialOrthogonalLieAlgebraEquiv` and the hat map
-`TauCeti.soThreeEquiv`, the moment map of the cotangent lift to `T*ℝ³` is
-`⟨μ(q, p), ξ⟩ = u ⬝ᵥ (q ⨯₃ p)` (`TauCeti.cotangentAngularMomentum`). -/
+/-- *The moment map of the cotangent-lifted action of $`\operatorname{SO}(3)` is the angular
+momentum.* For the element {lean}`ξ` of the Lie algebra of $`\operatorname{SO}(3)` whose
+infinitesimal rotation is $`v \mapsto u \times v`, that is, with {lean}`ξ` corresponding to
+{forward_lean}`û` under {name}`TauCeti.specialOrthogonalLieAlgebraEquiv` and the hat map
+{name}`TauCeti.soThreeEquiv`, the moment map of the cotangent lift to $`T\cdot\mathbb{R}^3` is
+$`\langle\mu(q, p), \xi\rangle = u \cdot (q \times p)` ({name}`TauCeti.cotangentAngularMomentum`).
+-/
 theorem momentMap_specialOrthogonalGroup_apply_eq_dotProduct_cotangentAngularMomentum
     (z : CotangentBundle 𝓘(ℝ, Fin 3 → ℝ) (Fin 3 → ℝ))
     (ξ : GroupLieAlgebra (Matrix.specialUnitaryGroup.model (Fin 3) ℝ)
@@ -132,7 +148,7 @@ section Coordinates
 
 open _root_.Matrix
 
-/-- The differential of the rotation `v ↦ g v` of `ℝⁿ` is `g`. -/
+/-- The differential of the rotation $`v \mapsto g v` of $`\mathbb{R}^n` is {lean}`g`. -/
 private theorem mfderiv_smul_specialOrthogonalGroup (g : Matrix.specialOrthogonalGroup n ℝ)
     (x w : n → ℝ) :
     mfderiv 𝓘(ℝ, n → ℝ) 𝓘(ℝ, n → ℝ) (fun v : n → ℝ ↦ g • v) x w = g • w := by
@@ -147,7 +163,8 @@ private theorem mfderiv_smul_specialOrthogonalGroup (g : Matrix.specialOrthogona
   -- definition but blocks rewriting with the matrix lemmas; there `toLin' g w = g *ᵥ w`.
   rfl
 
-/-- In the coordinates `T*ℝⁿ ≃ ℝⁿ × (ℝⁿ)*`, the rotation `g` moves the base point `q` to `g q`. -/
+/-- In the coordinates $`T\cdot\mathbb{R}^n \simeq \mathbb{R}^n \times (\mathbb{R}^n)^*`, the
+rotation {lean}`g` moves the base point $`q` to $`g q`. -/
 theorem fst_modelSpaceDiffeomorph_smul (g : Matrix.specialOrthogonalGroup n ℝ)
     (z : CotangentBundle 𝓘(ℝ, n → ℝ) (n → ℝ)) :
     (modelSpaceDiffeomorph (n → ℝ) (g • z)).1 =
@@ -155,8 +172,8 @@ theorem fst_modelSpaceDiffeomorph_smul (g : Matrix.specialOrthogonalGroup n ℝ)
   rw [modelSpaceDiffeomorph_apply, modelSpaceDiffeomorph_apply, proj_smul, Submonoid.smul_def,
     smul_eq_mulVec]
 
-/-- In the coordinates `T*ℝⁿ ≃ ℝⁿ × (ℝⁿ)*`, the rotation `g` moves the covector `p` to
-`p ∘ g⁻¹`. -/
+/-- In the coordinates $`T\cdot\mathbb{R}^n \simeq \mathbb{R}^n \times (\mathbb{R}^n)^*`, the
+rotation {lean}`g` moves the covector $`p` to $`p \circ g^{-1}`. -/
 theorem snd_modelSpaceDiffeomorph_smul_apply (g : Matrix.specialOrthogonalGroup n ℝ)
     (z : CotangentBundle 𝓘(ℝ, n → ℝ) (n → ℝ)) (w : n → ℝ) :
     (modelSpaceDiffeomorph (n → ℝ) (g • z)).2 w =
@@ -167,7 +184,7 @@ theorem snd_modelSpaceDiffeomorph_smul_apply (g : Matrix.specialOrthogonalGroup 
   rw [modelSpaceDiffeomorph_apply, modelSpaceDiffeomorph_apply]
   exact h
 
-/-! ### The moment map and the action in coordinates for `SO(3)` -/
+/-! ### The moment map and the action in coordinates for $`\operatorname{SO}(3)` -/
 
 /-- The rotation group `SO(3)`. -/
 local notation "SO₃" => Matrix.specialOrthogonalGroup (Fin 3) ℝ
@@ -175,8 +192,8 @@ local notation "SO₃" => Matrix.specialOrthogonalGroup (Fin 3) ℝ
 /-- The cotangent bundle `T*ℝ³`. -/
 local notation "T*ℝ³" => CotangentBundle 𝓘(ℝ, Fin 3 → ℝ) (Fin 3 → ℝ)
 
-/-- **The moment map of the cotangent-lifted rotations is the angular momentum**, read in the dual
-of the Lie algebra of `SO(3)`: `μ(q, p) = ν_(q ⨯₃ p)`. -/
+/-- *The moment map of the cotangent-lifted rotations is the angular momentum*, read in the dual
+of the Lie algebra of $`\operatorname{SO}(3)`: $`\mu(q, p) = \nu_{q \times p}`. -/
 theorem momentMap_specialOrthogonalGroup_eq (z : T*ℝ³) :
     momentMap (Matrix.specialUnitaryGroup.model (Fin 3) ℝ) SO₃ z =
       specialOrthogonalThreeDualEquiv
@@ -185,9 +202,9 @@ theorem momentMap_specialOrthogonalGroup_eq (z : T*ℝ³) :
   rw [momentMap_specialOrthogonalGroup_apply_eq_dotProduct_cotangentAngularMomentum,
     specialOrthogonalThreeDualEquiv_apply, dotProduct_comm]
 
-/-- **Every covector is a value of the angular momentum**: the moment map of the cotangent-lifted
-rotations of `ℝ³` is onto the dual of the Lie algebra of `SO(3)`, so each of its levels is
-nonempty. -/
+/-- *Every covector is a value of the angular momentum*: the moment map of the cotangent-lifted
+rotations of $`\mathbb{R}^3` is onto the dual of the Lie algebra of $`\operatorname{SO}(3)`, so each
+of its levels is nonempty. -/
 theorem momentMap_specialOrthogonalGroup_surjective :
     Function.Surjective
       (momentMap (Matrix.specialUnitaryGroup.model (Fin 3) ℝ) SO₃ : T*ℝ³ → _) := by
@@ -197,11 +214,11 @@ theorem momentMap_specialOrthogonalGroup_surjective :
   rw [momentMap_specialOrthogonalGroup_eq, Diffeomorph.apply_symm_apply, hx,
     LinearEquiv.apply_symm_apply]
 
-/-- **The momentum map of the cotangent-lifted rotations, with values in the Lie algebra, is the
-angular momentum.** Read in the Lie algebra of `SO(3)` through the invariant dot product
-`B = TauCeti.specialOrthogonalThreeForm`, the momentum map of the cotangent lift to `T*ℝ³` is
-`μ_B(q, p) = (q ⨯₃ p)^`, the infinitesimal rotation `v ↦ (q ⨯₃ p) ⨯₃ v` about the angular
-momentum. -/
+/-- *The momentum map of the cotangent-lifted rotations, with values in the Lie algebra, is the
+angular momentum.* Read in the Lie algebra of $`\operatorname{SO}(3)` through the invariant dot
+product {forward_lean}`B = TauCeti.specialOrthogonalThreeForm`, the momentum map of the cotangent
+lift to $`T\cdot\mathbb{R}^3` is $`\mu_B(q, p) = (q \times p)^{\wedge}`, the infinitesimal rotation
+$`v \mapsto (q \times p) \times v` about the angular momentum. -/
 theorem lieAlgebraMomentMap_momentMap_specialOrthogonalGroup (z : T*ℝ³) :
     lieAlgebraMomentMap specialOrthogonalThreeForm nondegenerate_specialOrthogonalThreeForm
         (momentMap (Matrix.specialUnitaryGroup.model (Fin 3) ℝ) SO₃) z =
@@ -210,10 +227,11 @@ theorem lieAlgebraMomentMap_momentMap_specialOrthogonalGroup (z : T*ℝ³) :
   rw [lieAlgebraMomentMap_eq_iff, specialOrthogonalThreeForm_specialOrthogonalThreeEquiv,
     momentMap_specialOrthogonalGroup_eq]
 
-/-- **The angular momentum is equivariant**: rotating a covector `p` at `q` by `g ∈ SO(3)` rotates
-its angular momentum, `(g q) ⨯₃ (g p) = g (q ⨯₃ p)`. The momentum map of the cotangent lift is
-coadjoint-equivariant, so its values in the Lie algebra, the infinitesimal rotations
-`(q ⨯₃ p)^`, are equivariant for the adjoint action `Ad_g û = (g u)^`. -/
+/-- *The angular momentum is equivariant*: rotating a covector $`p` at $`q` by
+$`g \in \operatorname{SO}(3)` rotates its angular momentum, $`(g q) \times (g p) = g (q \times p)`.
+The momentum map of the cotangent lift is coadjoint-equivariant, so its values in the Lie algebra,
+the infinitesimal rotations $`(q \times p)^{\wedge}`, are equivariant for the adjoint action
+$`\operatorname{Ad}_g \hat{u} = (g u)^{\wedge}`. -/
 theorem cotangentAngularMomentum_smul (g : SO₃) (z : T*ℝ³) :
     cotangentAngularMomentum (modelSpaceDiffeomorph (Fin 3 → ℝ) (g • z)) =
       (g : Matrix (Fin 3) (Fin 3) ℝ) *ᵥ

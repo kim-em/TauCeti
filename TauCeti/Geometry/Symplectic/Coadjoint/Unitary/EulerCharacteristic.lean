@@ -11,80 +11,91 @@ public import TauCeti.Analysis.Matrix.UnitaryGroup.Weyl
 public import TauCeti.Geometry.Symplectic.Coadjoint.Height.Poincare
 public import TauCeti.Geometry.Symplectic.Coadjoint.Unitary.Stabilizer
 import TauCeti.Analysis.CStarAlgebra.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Euler characteristic of the coadjoint orbits of `U(n)`
+# The Euler characteristic of the coadjoint orbits of $`U(n)`
 
-Every coadjoint orbit of the unitary group `U(n) = unitary (Matrix (Fin n) (Fin n) ℂ)` passes
-through a diagonal covector `ν_s = ⟨diag(s), ·⟩`, `s ∈ ℝⁿ` (`TauCeti.unitaryTorusDualInclusion`),
-read on the Lie algebra of `U(n)` through `TauCeti.unitaryLieAlgebraEquiv`. This file computes the
-Euler characteristic of the orbit manifold `O_s = U(n) ⧸ U(n)_s`: if the entries of `s` take the
-distinct values `a` with multiplicities `m_a`, then
+Every coadjoint orbit of the unitary group $`U(n)` =
+{forward_lean (ns := TauCeti)}`unitary (Matrix (Fin n) (Fin n) ℂ)` passes through a diagonal
+covector $`\nu_s = \langle\operatorname{diag}(s), \cdot\rangle`, $`s \in \mathbb{R}^n`
+({name}`TauCeti.unitaryTorusDualInclusion`), read on the Lie algebra of $`U(n)` through
+{name}`TauCeti.unitaryLieAlgebraEquiv`. This file computes the Euler characteristic of the orbit
+manifold $`O_s = U(n) / U(n)_s`: if the entries of $`s` take the distinct values $`a` with
+multiplicities $`m_a`, then
 
-`χ(O_s) · ∏_a m_a! = n!`
+$`\chi(O_s) \cdot \prod_a m_a! = n!`
 
-(`TauCeti.eulerChar_quotient_stabilizer_unitaryTorusDualInclusion_comp_mul_prod`), that is,
-`χ(O_s)` is the number `n! / ∏_a m_a!` of distinct rearrangements of `s`. In particular the full
-flag manifold, the orbit of an `s` with distinct entries, has `χ = n!`
-(`TauCeti.eulerChar_quotient_stabilizer_unitaryTorusDualInclusion_comp_of_injective`), and the
-projective space `ℂPⁿ⁻¹`, the orbit of a rank-one diagonal projector such as `diag(1, 0, …, 0)`,
-has `χ = n` (`TauCeti.eulerChar_quotient_stabilizer_unitaryTorusDualInclusion_single_comp`). For
-`U(3)` these give `χ(ℂP²) = 3 = |S₃ / (S₁ × S₂)|` and `χ(U(3) / T) = 6 = |S₃|`.
+({forward}`TauCeti.eulerChar_quotient_stabilizer_unitaryTorusDualInclusion_comp_mul_prod`), that is,
+$`\chi(O_s)` is the number $`n! / \prod_a m_a!` of distinct rearrangements of $`s`. In particular
+the full flag manifold, the orbit of an $`s` with distinct entries, has $`\chi = n!`
+({forward}`TauCeti.eulerChar_quotient_stabilizer_unitaryTorusDualInclusion_comp_of_injective`), and
+the projective space $`\mathbb{C}P^{n-1}`, the orbit of a rank-one diagonal projector such as
+$`\operatorname{diag}(1, 0, \ldots, 0)`, has $`\chi = n`
+({forward}`TauCeti.eulerChar_quotient_stabilizer_unitaryTorusDualInclusion_single_comp`). For
+$`U(3)` these give $`\chi(\mathbb{C}P^2) = 3 = |S_3 / (S_1 \times S_2)|` and
+$`\chi(U(3) / T) = 6 = |S_3|`.
 
-The statements take the finite CW type of the orbit as an instance argument, as Bott's theorem
-does; a compact manifold has one (`TauCeti.FiniteCWType.of_isManifold`).
+The statements take the finite CW type of the orbit as an instance argument, as Bott's theorem does;
+a compact manifold has one
+({name (scope := "TauCeti.Geometry.Manifold.Morse.CWModel")}`TauCeti.FiniteCWType.of_isManifold`).
 
-The computation specializes Bott's theorem `χ(O_μ) = [W : W_μ]` for a compact Lie group
-(`TauCeti.Lie.eulerChar_quotient_stabilizer_coadjointRepresentation_eq_index`) to `U(n)`, with its
-diagonal maximal torus `T` (`TauCeti.isMaximalTorus_unitaryTorus`) and its Weyl group
-`W = N(T) / T ≅ Sₙ` (`TauCeti.unitaryTorusNormalizerQuotientMulEquivPerm`). Three facts connect
-the two sides.
+The computation specializes Bott's theorem $`\chi(O_{\mu}) = [W : W_{\mu}]` for a compact Lie group
+({name}`TauCeti.Lie.eulerChar_quotient_stabilizer_coadjointRepresentation_eq_index`) to $`U(n)`,
+with its diagonal maximal torus $`T` ({name}`TauCeti.isMaximalTorus_unitaryTorus`) and its Weyl
+group $`W = N(T) / T \cong S_n` ({name}`TauCeti.unitaryTorusNormalizerQuotientMulEquivPerm`). Three
+facts connect the two sides.
 
-* **The adjoint stabilizer of `i diag(s)`.** A unitary matrix `U` fixes `ξ_s = i diag(s)` under
-  the adjoint action exactly when `U_(j k) = 0` whenever `s_j ≠ s_k`
-  (`TauCeti.mem_stabilizer_adjointRepresentation_symm_unitaryTorusLieMap_iff`). This is also
-  the condition for `U` to fix `ν_s`
-  (`TauCeti.mem_stabilizer_coadjointRepresentation_unitaryTorusDualInclusion_comp_iff`), so the
-  coadjoint stabilizer of `ν_s` is the adjoint stabilizer of `ξ_s`
-  (`TauCeti.stabilizer_coadjointRepresentation_unitaryTorusDualInclusion_comp_eq`), which is the
-  coadjoint stabilizer of the covector of `ξ_s` under any invariant inner product.
-* **`ξ_s` lies in the Lie algebra of the torus.** Diagonal matrices commute with `diag(s)`, so `T`
-  fixes `ξ_s`, the one-parameter subgroup of `ξ_s` commutes with `T`, and it lies in `T` because
-  `T` is its own centralizer (`TauCeti.centralizer_unitaryTorus`)
-  (`symm_symm_unitaryTorusLieMap_mem_lieSubalgebraOfSubgroup_unitaryTorus`,
-  in the namespace `TauCeti`). As a point of that Lie subalgebra it is
-  `TauCeti.unitaryTorusLieSubalgebraPoint s`.
-* **The Weyl stabilizer is the stabilizer of `s` in `Sₙ`.** A normalizer element is a monomial
-  matrix `diag(z) P`, whose row `k` has its single nonzero entry in the column `σ⁻¹ k`, where
-  `σ` is its coordinate permutation. So it fixes `ξ_s` exactly when `s ∘ σ = s`
-  (`TauCeti.mem_stabilizer_weylAdjointRepresentation_unitaryTorus_iff`).
+* *The adjoint stabilizer of $`i \operatorname{diag}(s)`.* A unitary matrix $`U` fixes
+  $`\xi_s = i \operatorname{diag}(s)` under the adjoint action exactly when $`U_{j k} = 0` whenever
+  $`s_j \ne s_k` ({name}`TauCeti.mem_stabilizer_adjointRepresentation_symm_unitaryTorusLieMap_iff`).
+  This is also the condition for $`U` to fix $`\nu_s`
+  ({name}`TauCeti.mem_stabilizer_coadjointRepresentation_unitaryTorusDualInclusion_comp_iff`), so
+  the coadjoint stabilizer of $`\nu_s` is the adjoint stabilizer of $`\xi_s`
+  ({name}`TauCeti.stabilizer_coadjointRepresentation_unitaryTorusDualInclusion_comp_eq`), which is
+  the coadjoint stabilizer of the covector of $`\xi_s` under any invariant inner product.
+* *$`\xi_s` lies in the Lie algebra of the torus.* Diagonal matrices commute with
+  $`\operatorname{diag}(s)`, so $`T` fixes $`\xi_s`, the one-parameter subgroup of $`\xi_s` commutes
+  with $`T`, and it lies in $`T` because $`T` is its own centralizer
+  ({name}`TauCeti.centralizer_unitaryTorus`)
+  ({forward (full := TauCeti.symm_symm_unitaryTorusLieMap_mem_lieSubalgebraOfSubgroup_unitaryTorus)}`symm_symm_unitaryTorusLieMap_mem_lieSubalgebraOfSubgroup_unitaryTorus`,
+  in the namespace TauCeti). As a point of that Lie subalgebra it is
+  {forward_lean (ns := TauCeti)}`TauCeti.unitaryTorusLieSubalgebraPoint (s : Fin n → ℝ)`.
+* *The Weyl stabilizer is the stabilizer of $`s` in $`S_n`.* A normalizer element is a monomial
+  matrix $`\operatorname{diag}(z) P`, whose row $`k` has its single nonzero entry in the column
+  $`\sigma^{-1} k`, where $`\sigma` is its coordinate permutation. So it fixes $`\xi_s` exactly when
+  $`s \circ \sigma = s`
+  ({forward}`TauCeti.mem_stabilizer_weylAdjointRepresentation_unitaryTorus_iff`).
 
-The number of permutations with `s ∘ σ = s` is `∏_a m_a!` (`DomMulAct.stabilizer_card'`), and
-`[W : W_μ] |W_μ| = |W| = n!`.
+The number of permutations with $`s \circ \sigma = s` is $`\prod_a m_a!`
+({name}`DomMulAct.stabilizer_card'`), and $`[W : W_{\mu}] |W_{\mu}| = |W| = n!`.
 
 ## Main definitions
 
-* `TauCeti.unitaryTorusLieSubalgebraPoint`: the point `i diag(s)` of the Lie algebra of the
-  diagonal torus, as a left-invariant derivation.
+* {forward}`TauCeti.unitaryTorusLieSubalgebraPoint`: the point $`i \operatorname{diag}(s)` of the
+  Lie algebra of the diagonal torus, as a left-invariant derivation.
 
 ## Main results
 
-* `TauCeti.natCard_stabilizer_weylAdjointRepresentation_unitaryTorus`: the Weyl stabilizer of
-  `i diag(s)` has `∏_a m_a!` elements.
-* `TauCeti.stabilizer_weylAdjointRepresentation_unitaryTorus_eq_bot`: it is trivial when the
-  entries of `s` are distinct.
-* `TauCeti.eulerChar_quotient_stabilizer_unitaryTorusDualInclusion_comp_mul_prod`:
-  `χ(O_s) ∏_a m_a! = n!`.
-* `TauCeti.eulerChar_quotient_stabilizer_unitaryTorusDualInclusion_comp_of_injective`: the full
-  flag manifold has `χ = n!`.
-* `TauCeti.eulerChar_quotient_stabilizer_unitaryTorusDualInclusion_single_comp`: `χ(ℂPⁿ⁻¹) = n`.
+* {forward}`TauCeti.natCard_stabilizer_weylAdjointRepresentation_unitaryTorus`: the Weyl stabilizer
+  of $`i \operatorname{diag}(s)` has $`\prod_a m_a!` elements.
+* {forward}`TauCeti.stabilizer_weylAdjointRepresentation_unitaryTorus_eq_bot`: it is trivial when
+  the entries of $`s` are distinct.
+* {forward}`TauCeti.eulerChar_quotient_stabilizer_unitaryTorusDualInclusion_comp_mul_prod`:
+  $`\chi(O_s) \prod_a m_a! = n!`.
+* {forward}`TauCeti.eulerChar_quotient_stabilizer_unitaryTorusDualInclusion_comp_of_injective`: the
+  full flag manifold has $`\chi = n!`.
+* {forward}`TauCeti.eulerChar_quotient_stabilizer_unitaryTorusDualInclusion_single_comp`:
+  $`\chi(\mathbb{C}P^{n-1}) = n`.
 
 ## References
 
-* R. Bott, *An application of the Morse theory to the topology of Lie-groups*, Bull. Soc. Math.
+* R. Bott, _An application of the Morse theory to the topology of Lie-groups_, Bull. Soc. Math.
   France 84 (1956), 251–281, Theorem III and Proposition 11.5.
-* T. Bröcker and T. tom Dieck, *Representations of Compact Lie Groups*, Graduate Texts in
-  Mathematics 98, Springer, 1985, Chapter IV, §3 (the Weyl group of `U(n)`).
+* T. Bröcker and T. tom Dieck, _Representations of Compact Lie Groups_, Graduate Texts in
+  Mathematics 98, Springer, 1985, Chapter IV, §3 (the Weyl group of $`U(n)`).
 -/
 
 public section
@@ -104,9 +115,9 @@ section Torus
 
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 
-/-- **`i diag(s)` lies in the Lie algebra of the diagonal torus of `U(n)`.** The left-invariant
-derivation of the element of the Lie algebra of `U(n)` corresponding to `i diag(s)` lies in the Lie
-algebra of the diagonal torus. -/
+/-- *$`i \operatorname{diag}(s)` lies in the Lie algebra of the diagonal torus of $`U(n)`.* The
+left-invariant derivation of the element of the Lie algebra of $`U(n)` corresponding to
+$`i \operatorname{diag}(s)` lies in the Lie algebra of the diagonal torus. -/
 theorem symm_symm_unitaryTorusLieMap_mem_lieSubalgebraOfSubgroup_unitaryTorus
     (s : ι → ℝ) :
     (leftInvariantDerivationLieEquivGroupLieAlgebra (I := Unitary.model (Matrix ι ι ℂ))
@@ -136,8 +147,8 @@ theorem symm_symm_unitaryTorusLieMap_mem_lieSubalgebraOfSubgroup_unitaryTorus
   rw [Lie.stabilizer_adjointRepresentation_eq_centralizer, Subgroup.mem_centralizer_iff] at hgξ
   exact (hgξ _ ⟨t, rfl⟩).symm
 
-/-- The point `i diag(s)` of the Lie algebra of the diagonal torus of `U(n)`, as a left-invariant
-derivation in the Lie subalgebra of the torus. -/
+/-- The point $`i \operatorname{diag}(s)` of the Lie algebra of the diagonal torus of $`U(n)`, as a
+left-invariant derivation in the Lie subalgebra of the torus. -/
 def unitaryTorusLieSubalgebraPoint (s : ι → ℝ) :
     (Lie.lieSubalgebraOfSubgroup (I := Unitary.model (Matrix ι ι ℂ))
       (unitaryTorus ι)).toSubmodule :=
@@ -158,9 +169,10 @@ section Weyl
 
 variable {n : ℕ}
 
-/-- **The Weyl stabilizer of `i diag(s)` is the stabilizer of `s` in `Sₙ`.** Under the
-identification of the Weyl group of `U(n)` with the symmetric group, an element fixes `i diag(s)`
-exactly when its permutation `σ` satisfies `s ∘ σ = s`. -/
+/-- *The Weyl stabilizer of $`i \operatorname{diag}(s)` is the stabilizer of {lean}`s` in $`S_n`.*
+Under the identification of the Weyl group of $`U(n)` with the symmetric group, an element fixes
+$`i \operatorname{diag}(s)` exactly when its permutation $`\sigma` satisfies $`s \circ \sigma = s`.
+-/
 theorem mem_stabilizer_weylAdjointRepresentation_unitaryTorus_iff (s : Fin n → ℝ)
     (w : (unitaryTorus (Fin n)).normalizerQuotient) :
     w ∈ ((unitaryTorus (Fin n)).weylAdjointRepresentation
@@ -185,9 +197,10 @@ theorem mem_stabilizer_weylAdjointRepresentation_unitaryTorus_iff (s : Fin n →
     rintro rfl
     exact (hjk (by simpa using congrFun h (σ⁻¹ j))).elim
 
-/-- **The order of the Weyl stabilizer of `i diag(s)`.** If the entries of `s ∈ ℝⁿ` take the
-distinct values `a` with multiplicities `m_a`, the stabilizer of `i diag(s)` in the Weyl group of
-`U(n)` has `∏_a m_a!` elements, those of the stabilizer of `s` in `Sₙ`. -/
+/-- *The order of the Weyl stabilizer of $`i \operatorname{diag}(s)`.* If the entries of
+$`s \in \mathbb{R}^n` take the distinct values $`a` with multiplicities $`m_a`, the stabilizer of
+$`i \operatorname{diag}(s)` in the Weyl group of $`U(n)` has $`\prod_a m_a!` elements, those of the
+stabilizer of {lean}`s` in $`S_n`. -/
 theorem natCard_stabilizer_weylAdjointRepresentation_unitaryTorus (s : Fin n → ℝ) :
     Nat.card (((unitaryTorus (Fin n)).weylAdjointRepresentation
         (I := Unitary.model (Matrix (Fin n) (Fin n) ℂ))).stabilizer
@@ -198,8 +211,9 @@ theorem natCard_stabilizer_weylAdjointRepresentation_unitaryTorus (s : Fin n →
     (mem_stabilizer_weylAdjointRepresentation_unitaryTorus_iff s)), Nat.card_eq_fintype_card,
     DomMulAct.stabilizer_card']
 
-/-- **A regular element of the diagonal torus has trivial Weyl stabilizer.** If `s ∈ ℝⁿ` has
-distinct entries, only the identity of the Weyl group `Sₙ` of `U(n)` fixes `i diag(s)`. -/
+/-- *A regular element of the diagonal torus has trivial Weyl stabilizer.* If $`s \in \mathbb{R}^n`
+has distinct entries, only the identity of the Weyl group $`S_n` of $`U(n)` fixes
+$`i \operatorname{diag}(s)`. -/
 theorem stabilizer_weylAdjointRepresentation_unitaryTorus_eq_bot {s : Fin n → ℝ}
     (hs : Function.Injective s) :
     ((unitaryTorus (Fin n)).weylAdjointRepresentation
@@ -210,9 +224,10 @@ theorem stabilizer_weylAdjointRepresentation_unitaryTorus_eq_bot {s : Fin n → 
     ← unitaryTorusNormalizerQuotientMulEquivPerm.map_eq_one_iff]
   exact ⟨fun h ↦ Equiv.ext fun k ↦ hs (congrFun h k), fun h ↦ by simp [h]⟩
 
-/-- **The Euler characteristic of a coadjoint orbit of `U(n)`.** If the entries of `s ∈ ℝⁿ` take
-the distinct values `a` with multiplicities `m_a`, the coadjoint orbit of `U(n)` through
-`⟨diag(s), ·⟩` has Euler characteristic `n! / ∏_a m_a!`: `χ ∏_a m_a! = n!`. -/
+/-- *The Euler characteristic of a coadjoint orbit of $`U(n)`.* If the entries of
+$`s \in \mathbb{R}^n` take the distinct values $`a` with multiplicities $`m_a`, the coadjoint orbit
+of $`U(n)` through $`\langle\operatorname{diag}(s), \cdot\rangle` has Euler characteristic
+$`n! / \prod_a m_a!`: $`\chi \prod_a m_a! = n!`. -/
 theorem eulerChar_quotient_stabilizer_unitaryTorusDualInclusion_comp_mul_prod (s : Fin n → ℝ)
     [FiniteCWType (unitary (Matrix (Fin n) (Fin n) ℂ) ⧸
       (Lie.coadjointRepresentation ℝ (Unitary.model (Matrix (Fin n) (Fin n) ℂ))
@@ -261,9 +276,9 @@ theorem eulerChar_quotient_stabilizer_unitaryTorusDualInclusion_comp_mul_prod (s
     natCard_normalizerQuotient_unitaryTorus] at hindex
   exact_mod_cast hindex
 
-/-- **The Euler characteristic of the full flag manifold of `U(n)` is `n!`.** The coadjoint orbit
-of `U(n)` through `⟨diag(s), ·⟩` for `s` with distinct entries, the full flag manifold
-`U(n) / T`, has Euler characteristic `n! = |Sₙ|`. -/
+/-- *The Euler characteristic of the full flag manifold of $`U(n)` is $`n!`.* The coadjoint orbit of
+$`U(n)` through $`\langle\operatorname{diag}(s), \cdot\rangle` for {lean}`s` with distinct entries,
+the full flag manifold $`U(n) / T`, has Euler characteristic $`n! = |S_n|`. -/
 theorem eulerChar_quotient_stabilizer_unitaryTorusDualInclusion_comp_of_injective {s : Fin n → ℝ}
     (hs : Function.Injective s)
     [FiniteCWType (unitary (Matrix (Fin n) (Fin n) ℂ) ⧸
@@ -285,9 +300,10 @@ theorem eulerChar_quotient_stabilizer_unitaryTorusDualInclusion_comp_of_injectiv
     Fintype.card_eq_one_iff.mpr ⟨⟨j, rfl⟩, fun k ↦ Subtype.ext (hs k.property)⟩
   simp [hj]
 
-/-- **The Euler characteristic of `ℂPⁿ⁻¹` is `n`.** The coadjoint orbit of `U(n)` through the
-covector `⟨E_(i i), ·⟩` of a rank-one diagonal projector, the complex projective space `ℂPⁿ⁻¹`,
-has Euler characteristic `n = |Sₙ / (S₁ × Sₙ₋₁)|`. -/
+/-- *The Euler characteristic of $`\mathbb{C}P^{n-1}` is {lean}`n`.* The coadjoint orbit of $`U(n)`
+through the covector $`\langle E_{i i}, \cdot\rangle` of a rank-one diagonal projector, the complex
+projective space $`\mathbb{C}P^{n-1}`, has Euler characteristic $`n = |S_n / (S_1 \times S_{n-1})|`.
+-/
 theorem eulerChar_quotient_stabilizer_unitaryTorusDualInclusion_single_comp (i : Fin n)
     [FiniteCWType (unitary (Matrix (Fin n) (Fin n) ℂ) ⧸
       (Lie.coadjointRepresentation ℝ (Unitary.model (Matrix (Fin n) (Fin n) ℂ))

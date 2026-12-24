@@ -9,43 +9,49 @@ public import TauCeti.Geometry.Symplectic.Area.PuncturedDisc
 import TauCeti.Analysis.Calculus.BumpFunction.FiniteDimension
 import TauCeti.MeasureTheory.Measure.Haar.NormedSpace
 import Mathlib.Order.CompleteLattice.Finset
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Symplectic area on a disc with holes
 
-Let `(V, ω)` be a symplectic vector space. A *disc with holes* is a closed disc
-`‖z - z₀‖ ≤ ρ` with finitely many open discs `‖z - cᵢ‖ < rᵢ` removed, where the closed holes lie in
-the closed disc and do not overlap: `‖cᵢ - z₀‖ + rᵢ ≤ ρ` and `rᵢ + rⱼ ≤ ‖cᵢ - cⱼ‖` for `i ≠ j`.
-The holes may touch each other and the outer circle. This file proves Stokes' formula for the
-symplectic area of a map `u` which is `C²` at every point of the disc with holes:
+Let $`(V, \omega)` be a symplectic vector space. A _disc with holes_ is a closed disc
+$`\|z - z_0\| \le \rho` with finitely many open discs $`\|z - c_i\| < r_i` removed, where the closed
+holes lie in the closed disc and do not overlap: $`\|c_i - z_0\| + r_i \le \rho` and
+$`r_i + r_j \le \|c_i - c_j\|` for $`i \ne j`. The holes may touch each other and the outer circle.
+This file proves Stokes' formula for the symplectic area of a map $`u` which is $`C^2` at every
+point of the disc with holes:
 
-`∫ u^*ω = a(u ∘ γ_{z₀, ρ}) - ∑ i, a(u ∘ γ_{cᵢ, rᵢ})`
+$`\int u^*\omega = a(u \circ \gamma_{z_0, \rho}) - \sum_i a(u \circ \gamma_{c_i, r_i})`
 
-(`SymplecticForm.integral_fderiv_apply_closedBall_sdiff_biUnion_ball`). Here
-`γ_{c, r}(t) = c + r e^{2πit}` runs once counterclockwise around the circle of radius `r` about
-`c`, and `a` is the loop area `TauCeti.SymplecticForm.loopArea`, the integral of the primitive
-`λₓ(v) = ½ ω(x, v)` of `ω`. Nothing is assumed about `u` inside the holes, so the formula applies
-to maps on punctured spheres, whose punctures lie in the holes.
+({forward (full := TauCeti.SymplecticForm.integral_fderiv_apply_closedBall_sdiff_biUnion_ball)}`SymplecticForm.integral_fderiv_apply_closedBall_sdiff_biUnion_ball`).
+Here $`\gamma_{c, r}(t) = c + r e^{2\pi i t}` runs once counterclockwise around the circle of radius
+$`r` about $`c`, and $`a` is the loop area {name}`TauCeti.SymplecticForm.loopArea`, the integral of
+the primitive $`\lambda_x(v) = \tfrac{1}{2} \omega(x, v)` of $`\omega`. Nothing is assumed about
+$`u` inside the holes, so the formula applies to maps on punctured spheres, whose punctures lie in
+the holes.
 
 The truncations of the domains of Floer theory are discs with holes: the truncation of the
 thrice-punctured sphere, bounded by the circles of its three cylindrical ends
-(`SymplecticForm.integral_fderiv_apply_truncation`), and the truncations of spheres with finitely
-many moving input ends, which make up the associativity family of the pair-of-pants product
-(`SymplecticForm.integral_fderiv_apply_closedBall_sdiff_iUnion_ball_eq_sum_loopArea_sub`). On
-these domains the formula turns the symplectic area term of the energy identity into the loop
-areas of the end loops, and hence the energy into the signed sum of the Hamiltonian actions of
-the end loops minus the integrated curvature.
+({name (scope := "TauCeti.Geometry.Symplectic.Area.ThricePuncturedSphere")}`TauCeti.SymplecticForm.integral_fderiv_apply_truncation`),
+and the truncations of spheres with finitely many moving input ends, which make up the associativity
+family of the pair-of-pants product
+({name (scope := "TauCeti.Geometry.Symplectic.Area.ThricePuncturedSphere")}`TauCeti.SymplecticForm.integral_fderiv_apply_closedBall_sdiff_iUnion_ball_eq_sum_loopArea_sub`).
+On these domains the formula turns the symplectic area term of the energy identity into the loop
+areas of the end loops, and hence the energy into the signed sum of the Hamiltonian actions of the
+end loops minus the integrated curvature.
 
-The proof removes one hole at a time. A bump function cuts `u` off inside the hole, away from its
-boundary circle (`TauCeti.exists_contDiffAt_closedBall_eventuallyEq`); the cut-off map is `C²` on
-the closed hole, where Stokes' formula on a closed disc
-(`SymplecticForm.integral_fderiv_apply_closedBall_eq_loopArea`) applies, and it agrees with `u`
-outside the hole.
+The proof removes one hole at a time. A bump function cuts $`u` off inside the hole, away from its
+boundary circle ({name}`TauCeti.exists_contDiffAt_closedBall_eventuallyEq`); the cut-off map is
+$`C^2` on the closed hole, where Stokes' formula on a closed disc
+({name (full := TauCeti.SymplecticForm.integral_fderiv_apply_closedBall_eq_loopArea)}`SymplecticForm.integral_fderiv_apply_closedBall_eq_loopArea`)
+applies, and it agrees with $`u` outside the hole.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., AMS
-  Colloquium Publications **52**, 2012, Sections 4.5 and 8.1.
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., AMS
+  Colloquium Publications *52*, 2012, Sections 4.5 and 8.1.
 -/
 
 public section
@@ -59,10 +65,11 @@ variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
 
 variable [FiniteDimensional ℝ V]
 
-/-- **Removing one hole.** Let the open disc `‖z - c‖ < r` lie in a compact set `D`, and let `u` be
-`C²` at every point of `D` outside it. Then a map `v` which is `C²` on all of `D` and agrees with
-`u` outside the hole computes the symplectic area of `u` over `D` minus the hole: it is the area of
-`v` over `D` minus the loop area of the boundary circle of the hole. -/
+/-- *Removing one hole.* Let the open disc $`\|z - c\| < r` lie in a compact set {lean}`D`, and let
+{lean}`u` be $`C^2` at every point of {lean}`D` outside it. Then a map $`v` which is $`C^2` on all
+of {lean}`D` and agrees with {lean}`u` outside the hole computes the symplectic area of {lean}`u`
+over {lean}`D` minus the hole: it is the area of $`v` over {lean}`D` minus the loop area of the
+boundary circle of the hole. -/
 private theorem exists_integral_fderiv_apply_sdiff_ball (ω : SymplecticForm V) {D : Set ℂ}
     (hD : IsCompact D) {c : ℂ} {r : ℝ} (hr : 0 < r) (hBD : ball c r ⊆ D) {u : ℂ → V}
     (hu : ∀ z ∈ D \ ball c r, ContDiffAt ℝ 2 u z) :
@@ -106,13 +113,14 @@ private theorem exists_integral_fderiv_apply_sdiff_ball (ω : SymplecticForm V) 
     ω.integrableOn_fderiv_apply_of_contDiffAt hD fun z hz ↦ (hvD z hz).of_le (by norm_num)
   rw [← hout, setIntegral_sdiff measurableSet_ball hint hBD, hball]
 
-/-- **Stokes' formula for symplectic area on a disc with holes.** Let the closed discs
-`‖z - cᵢ‖ ≤ rᵢ`, `i ∈ s`, lie in the closed disc `‖z - z₀‖ ≤ ρ` and have pairwise disjoint
-interiors. If `u` is `C²` at every point of the disc with these holes removed, then its symplectic
-area over it is the loop area of the outer boundary circle minus the loop areas of the boundary
-circles of the holes, all traversed once counterclockwise:
+/-- *Stokes' formula for symplectic area on a disc with holes.* Let the closed discs
+$`\|z - c_i\| \le r_i`, $`i \in s`, lie in the closed disc $`\|z - z_0\| \le \rho` and have pairwise
+disjoint interiors. If {lean}`u` is $`C^2` at every point of the disc with these holes removed, then
+its symplectic area over it is the loop area of the outer boundary circle minus the loop areas of
+the boundary circles of the holes, all traversed once counterclockwise:
 
-`∫ u^*ω = a(t ↦ u(z₀ + ρ e^{2πit})) - ∑ i ∈ s, a(t ↦ u(cᵢ + rᵢ e^{2πit}))`. -/
+$`\int u^*\omega = a(t \mapsto u(z_0 + \rho e^{2\pi i t})) - \sum_{i \in s} a(t \mapsto u(c_i + r_i e^{2\pi i t}))`.
+-/
 theorem integral_fderiv_apply_closedBall_sdiff_biUnion_ball (ω : SymplecticForm V) {ι : Type*}
     (s : Finset ι) {u : ℂ → V} (z₀ : ℂ) {ρ : ℝ} (hρ : 0 < ρ) (c : ι → ℂ) {r : ι → ℝ}
     (hr : ∀ i ∈ s, 0 < r i) (hout : ∀ i ∈ s, ‖c i - z₀‖ + r i ≤ ρ)

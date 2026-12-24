@@ -14,76 +14,83 @@ import TauCeti.Analysis.SpecialFunctions.Sigmoid
 import TauCeti.Analysis.SpecialFunctions.SmoothTransition
 import TauCeti.Geometry.Manifold.DifferentialForm.Pullback.PartialDiffeomorph
 import TauCeti.MeasureTheory.Integral.IntegralEqImproper
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The area of a cap lifted along a convergent end
 
-Let `u : ℝ × ℝ → M` be a smooth map of period one in its second coordinate into a compact
-manifold, such as the end of a Floer cylinder, of a pair of pants or of a PSS plane read in end
-coordinates. Its loops `t ↦ u (s, t)` along `s ∈ [0, ∞)` trace a free homotopy of loops `F` from
-its loop `γ₀` at height `0` to its asymptotic loop `γ₁` (`TauCeti.asymptoticLoopHomotopy` of `u`
-clamped at the height `0`), and caps of `γ₀` lift along `F` to caps of `γ₁`
-(`TauCeti.Floer.RawCap.transportAlong`). For a free homotopy given by a smooth map of the square,
-lifting changes the area of a cap by minus the integral of the closed two-form over the square
-(`TauCeti.Floer.RawCap.area_transportAlong_of_forall_apply_eq`). This file proves the same for the
-half-infinite cylinder, so that areas of cap classes of asymptotic orbits are integrals over the
+Let $`u : \mathbb{R} \times \mathbb{R} \to M` be a smooth map of period one in its second coordinate
+into a compact manifold, such as the end of a Floer cylinder, of a pair of pants or of a PSS plane
+read in end coordinates. Its loops $`t \mapsto u (s, t)` along $`s \in [0, \infty)` trace a free
+homotopy of loops $`F` from its loop $`\gamma_0` at height $`0` to its asymptotic loop $`\gamma_1`
+({name}`TauCeti.asymptoticLoopHomotopy` of $`u` clamped at the height $`0`), and caps of $`\gamma_0`
+lift along $`F` to caps of $`\gamma_1` ({name}`TauCeti.Floer.RawCap.transportAlong`). For a free
+homotopy given by a smooth map of the square, lifting changes the area of a cap by minus the
+integral of the closed two-form over the square
+({name}`TauCeti.Floer.RawCap.area_transportAlong_of_forall_apply_eq`). This file proves the same for
+the half-infinite cylinder, so that areas of cap classes of asymptotic orbits are integrals over the
 ends of the maps that reach them.
 
-**The hypothesis.** The loops converge in `C¹`, read through a smooth chart: a partial
-diffeomorphism `Φ` from `M` to a finite-dimensional normed space `V`, whose source contains `u`
-beyond some height, and a smooth loop `ξ` in its target, with `Φ ∘ u` converging to the stationary
-cylinder `(s, t) ↦ ξ t` together with its derivative, uniformly in `t`. Then `γ₁ = Φ⁻¹ ∘ ξ`. This
-is the form of the exponential convergence of a Floer solution at a nondegenerate orbit in a
-symplectic chart
+*The hypothesis.* The loops converge in $`C^1`, read through a smooth chart: a partial
+diffeomorphism $`\Phi` from $`M` to a finite-dimensional normed space $`V`, whose source contains
+$`u` beyond some height, and a smooth loop $`\xi` in its target, with $`\Phi \circ u` converging to
+the stationary cylinder $`(s, t) \mapsto \xi t` together with its derivative, uniformly in $`t`.
+Then $`\gamma_1 = \Phi^{-1} \circ \xi`. This is the form of the exponential convergence of a Floer
+solution at a nondegenerate orbit in a symplectic chart
 (`IsNondegenerate.exists_pos_eventually_norm_sub_add_norm_fderiv_sub_smulRight_le_exp`, in the
-namespace `TauCeti.SmoothTwoForm`).
-The convergence of the derivatives is what controls the area swept out between the loops of `u`
-and `γ₁`, which `C⁰` convergence of loops of unbounded length does not.
+namespace {name}`TauCeti.SmoothTwoForm`). The convergence of the derivatives is what controls the
+area swept out between the loops of $`u` and $`\gamma_1`, which $`C^0` convergence of loops of
+unbounded length does not.
 
-**The results.** For a closed `C¹` two-form `φ`, if `γ₀` and `γ₁` have smooth based caps, then for
-every raw cap `D` of `γ₀` the integrals of `φ` over `u` on `[0, T] × [0, 1]` converge as `T → ∞`,
-to the area of `D` minus the area of the lifted cap
-(`TauCeti.Floer.RawCap.tendsto_rectangleIntegral_area_sub_area_transportAlong`). If `u^* φ` is
-integrable over the half-cylinder `[0, ∞) × [0, 1]`,
+*The results.* For a closed $`C^1` two-form $`\varphi`, if $`\gamma_0` and $`\gamma_1` have smooth
+based caps, then for every raw cap $`D` of $`\gamma_0` the integrals of $`\varphi` over $`u` on
+$`[0, T] \times [0, 1]` converge as $`T \to \infty`, to the area of $`D` minus the area of the
+lifted cap ({forward}`TauCeti.Floer.RawCap.tendsto_rectangleIntegral_area_sub_area_transportAlong`).
+If `u^* φ` is integrable over the half-cylinder $`[0, \infty) \times [0, 1]`,
 
 `area (transportAlong F D) = area D - ∫_{[0, ∞) × [0, 1]} u^* φ`
 
-(`TauCeti.Floer.RawCap.area_transportAlong_eq_sub_setIntegral`), and the same holds for cap
-classes (`TauCeti.Floer.SphericalCapClass.area_transportAlong_eq_sub_setIntegral`), since the
-rectangles `[0, T] × [0, 1]` exhaust the half-cylinder
-(`TauCeti.tendsto_setIntegral_Icc_prod_setIntegral_Ici_prod`).
+({forward}`TauCeti.Floer.RawCap.area_transportAlong_eq_sub_setIntegral`), and the same holds for cap
+classes ({forward}`TauCeti.Floer.SphericalCapClass.area_transportAlong_eq_sub_setIntegral`), since
+the rectangles $`[0, T] \times [0, 1]` exhaust the half-cylinder
+({name}`TauCeti.tendsto_setIntegral_Icc_prod_setIntegral_Ici_prod`).
 
-**The proof.** Beyond a height `T`, blend `u` towards the stationary cylinder through the chart,
-`v = Φ⁻¹ ((1 - β) Φ ∘ u + β ξ)` with `β = smoothTransition (s - T)`, so that `v` agrees with `u` up
-to the height `T` and is the stationary cylinder over `γ₁` beyond `T + 1`. Two continuous families
-of cylinders with the same asymptotic loops, first blending with weights in `[0, 1]` and then
-reparametrizing the height by the sigmoid, deform `F` into the smooth free homotopy
-`(r, t) ↦ v ((T + 1) r, t)` without changing the lifted cap
-(`TauCeti.Floer.RawCap.exists_transportAlong_eq_of_continuous`, in
-`TauCeti.Geometry.Symplectic.Floer.Cap.Transport`). So the area of the lifted cap is
-the area of `D` minus the integrals of `φ` over `u` on `[0, T] × [0, 1]` and over `v` on the collar
-`[T, T + 1] × [0, 1]`. On the collar the partial derivatives of `Φ ∘ v` along `s` are `O(ε)` and
-those along `t` are bounded, when `Φ ∘ u` is `ε`-close to the stationary cylinder in `C¹`, while
-`φ` read through `Φ⁻¹` is bounded near the range of `ξ`; so the integral over the collar tends to
-`0` as `T → ∞`.
+*The proof.* Beyond a height $`T`, blend $`u` towards the stationary cylinder through the chart,
+$`v = \Phi^{-1} ((1 - \beta) \Phi \circ u + \beta \xi)` with
+$`\beta = \operatorname{smoothTransition}(s - T)`, so that $`v` agrees with $`u` up to the height
+$`T` and is the stationary cylinder over $`\gamma_1` beyond $`T + 1`. Two continuous families of
+cylinders with the same asymptotic loops, first blending with weights in $`[0, 1]` and then
+reparametrizing the height by the sigmoid, deform $`F` into the smooth free homotopy
+$`(r, t) \mapsto v ((T + 1) r, t)` without changing the lifted cap
+({name}`TauCeti.Floer.RawCap.exists_transportAlong_eq_of_continuous`, in
+{module}`TauCeti.Geometry.Symplectic.Floer.Cap.Transport`). So the area of the lifted cap is the
+area of $`D` minus the integrals of $`\varphi` over $`u` on $`[0, T] \times [0, 1]` and over $`v` on
+the collar $`[T, T + 1] \times [0, 1]`. On the collar the partial derivatives of $`\Phi \circ v`
+along $`s` are $`O(\varepsilon)` and those along $`t` are bounded, when $`\Phi \circ u` is
+$`\varepsilon`-close to the stationary cylinder in $`C^1`, while $`\varphi` read through
+$`\Phi^{-1}` is bounded near the range of $`\xi`; so the integral over the collar tends to $`0` as
+$`T \to \infty`.
 
 ## Main results
 
-* `TauCeti.Floer.RawCap.tendsto_rectangleIntegral_area_sub_area_transportAlong`: the integrals of
-  `φ` over `u` up to the height `T` converge to the change of area of a raw cap lifted along `u`.
-* `TauCeti.Floer.RawCap.area_transportAlong_eq_sub_setIntegral`,
-  `TauCeti.Floer.SphericalCapClass.area_transportAlong_eq_sub_setIntegral`: for an integrable
-  pullback, lifting a raw cap or a cap class along `u` subtracts the integral of `φ` over the
-  half-cylinder from its area.
-* `TauCeti.Floer.ConvergentEnd.source_and_conv_of_eqOn`,
-  `TauCeti.Floer.ConvergentEnd.source_and_conv_of_forall_ge_eq`: the convergence hypothesis holds
-  for an end that agrees beyond some height with an end satisfying it, or with a loop.
+* {forward}`TauCeti.Floer.RawCap.tendsto_rectangleIntegral_area_sub_area_transportAlong`: the
+  integrals of $`\varphi` over $`u` up to the height $`T` converge to the change of area of a raw
+  cap lifted along $`u`.
+* {forward}`TauCeti.Floer.RawCap.area_transportAlong_eq_sub_setIntegral`,
+  {forward}`TauCeti.Floer.SphericalCapClass.area_transportAlong_eq_sub_setIntegral`: for an
+  integrable pullback, lifting a raw cap or a cap class along $`u` subtracts the integral of
+  $`\varphi` over the half-cylinder from its area.
+* {forward}`TauCeti.Floer.ConvergentEnd.source_and_conv_of_eqOn`,
+  {forward}`TauCeti.Floer.ConvergentEnd.source_and_conv_of_forall_ge_eq`: the convergence hypothesis
+  holds for an end that agrees beyond some height with an end satisfying it, or with a loop.
 
 ## References
 
-* H. Hofer and D. A. Salamon, *Floer homology and Novikov rings*, in *The Floer memorial volume*,
+* H. Hofer and D. A. Salamon, _Floer homology and Novikov rings_, in _The Floer memorial volume_,
   Progr. Math. 133 (1995), 483–524, Section 3, on capped orbits and the energy of cylinders.
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
   Math. Ser. 7 (1999), Lecture 2, on the exponential convergence of Floer trajectories at their
   ends.
 -/
@@ -103,8 +110,8 @@ variable {E H M V W : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topolog
 
 namespace ConvergentEnd
 
-/-- The cylinder `u` with its end beyond the height `T` blended, through the chart `Φ`, towards the
-loop `ξ` with weight `l`. -/
+/-- The cylinder {lean}`u` with its end beyond the height {lean}`T` blended, through the chart
+{lean}`Φ`, towards the loop {lean}`ξ` with weight {lean}`l`. -/
 private def blend (Φ : PartialDiffeomorph I 𝓘(ℝ, V) M V ∞) (ξ : ℝ → V) (u : ℝ × ℝ → M) (T l : ℝ)
     (z : ℝ × ℝ) : M :=
   if z.1 ≤ T then u z else
@@ -114,7 +121,7 @@ private theorem blend_of_le {Φ : PartialDiffeomorph I 𝓘(ℝ, V) M V ∞} {ξ
     {T l : ℝ} {z : ℝ × ℝ} (hz : z.1 ≤ T) : blend Φ ξ u T l z = u z := by
   simp [blend, hz]
 
-/-- Beyond `T` the blended cylinder is read through `Φ` as the convex combination. -/
+/-- Beyond {lean}`T` the blended cylinder is read through {lean}`Φ` as the convex combination. -/
 private theorem blend_eq_symm {Φ : PartialDiffeomorph I 𝓘(ℝ, V) M V ∞} {ξ : ℝ → V} {u : ℝ × ℝ → M}
     {T l : ℝ} {z : ℝ × ℝ} (hu : u z ∈ Φ.source) :
     blend Φ ξ u T l z =
@@ -127,7 +134,7 @@ private theorem blend_eq_symm {Φ : PartialDiffeomorph I 𝓘(ℝ, V) M V ∞} {
 
 variable {Φ : PartialDiffeomorph I 𝓘(ℝ, V) M V ∞} {ξ : ℝ → V} {u : ℝ × ℝ → M} {δ T : ℝ}
 
-/-- The map read through `Φ` beyond the height `T - 1`. -/
+/-- The map read through {lean}`Φ` beyond the height $`T - 1`. -/
 private def blendCoord (Φ : PartialDiffeomorph I 𝓘(ℝ, V) M V ∞) (ξ : ℝ → V) (u : ℝ × ℝ → M) (T : ℝ)
     (q : ℝ × ℝ × ℝ) : V :=
   Φ (u q.2) + (q.1 * smoothTransition (q.2.1 - T)) • (ξ q.2.2 - Φ (u q.2))
@@ -143,8 +150,9 @@ private theorem blendCoord_mem_target (hδ : Metric.cthickening δ (range ξ) �
     blendCoord Φ ξ u T q ∈ Φ.target :=
   hδ (blendCoord_mem_cthickening hq hl₀ hl₁)
 
-/-- The height `(1 - μ) min (max s 0) (T + 1) + μ (T + 1) σ(s)`, joining the clamp of `s` to
-`[0, T + 1]` (at `μ = 0`) with its reparametrization by the sigmoid `σ` (at `μ = 1`). -/
+/-- The height `(1 - μ) min (max s 0) (T + 1) + μ (T + 1) σ(s)`, joining the clamp of $`s` to
+$`[0, T + 1]` (at $`\mu = 0`) with its reparametrization by the sigmoid $`\sigma` (at $`\mu = 1`).
+-/
 private def sigmoidHeight (T : ℝ) (q : unitInterval × ℝ × ℝ) : ℝ :=
   (1 - (q.1 : ℝ)) * min (max q.2.1 0) (T + 1) + q.1 * ((T + 1) * Real.sigmoid q.2.1)
 
@@ -152,7 +160,7 @@ private theorem continuous_sigmoidHeight (T : ℝ) : Continuous (sigmoidHeight T
   unfold sigmoidHeight
   fun_prop
 
-/-- At `-∞` the height tends to `0`, locally uniformly in `μ`. -/
+/-- At $`-\infty` the height tends to $`0`, locally uniformly in {lean}`μ`. -/
 private theorem tendsto_sigmoidHeight_atBot (hT : 0 ≤ T) (μ : unitInterval) (t : ℝ) :
     Tendsto (sigmoidHeight T) (𝓝 μ ×ˢ (atBot ×ˢ 𝓝 t)) (𝓝 0) := by
   have hμ : Tendsto (fun q : unitInterval × ℝ × ℝ ↦ (q.1 : ℝ)) (𝓝 μ ×ˢ (atBot ×ˢ 𝓝 t)) (𝓝 μ) :=
@@ -166,7 +174,7 @@ private theorem tendsto_sigmoidHeight_atBot (hT : 0 ≤ T) (μ : unitInterval) (
   filter_upwards [hs.eventually_le_atBot 0] with q hq
   simp [sigmoidHeight, max_eq_right hq, min_eq_left (by linarith : (0 : ℝ) ≤ T + 1)]
 
-/-- At `+∞` the height tends to `T + 1`, locally uniformly in `μ`. -/
+/-- At $`+\infty` the height tends to $`T + 1`, locally uniformly in {lean}`μ`. -/
 private theorem tendsto_sigmoidHeight_atTop (μ : unitInterval) (t : ℝ) :
     Tendsto (sigmoidHeight T) (𝓝 μ ×ˢ (atTop ×ˢ 𝓝 t)) (𝓝 (T + 1)) := by
   have hμ : Tendsto (fun q : unitInterval × ℝ × ℝ ↦ (q.1 : ℝ)) (𝓝 μ ×ˢ (atTop ×ˢ 𝓝 t)) (𝓝 μ) :=
@@ -187,12 +195,12 @@ variable (hδ : Metric.cthickening δ (range ξ) ⊆ Φ.target)
 include hδ hgood
 
 omit hδ in
-/-- Beyond `T - 1` the blended cylinder is `Φ⁻¹` of its coordinate expression. -/
+/-- Beyond $`T - 1` the blended cylinder is $`\Phi^{-1}` of its coordinate expression. -/
 private theorem blend_eq_symm_blendCoord {l : ℝ} {z : ℝ × ℝ} (hz : T - 1 < z.1) :
     blend Φ ξ u T l z = Φ.symm (blendCoord Φ ξ u T (l, z)) :=
   blend_eq_symm (hgood z.1 hz z.2).1
 
-/-- The blended cylinders are continuous jointly in the weight `l ∈ [0, 1]` and the point. -/
+/-- The blended cylinders are continuous jointly in the weight $`l \in [0, 1]` and the point. -/
 private theorem continuous_blend (hu : Continuous u) (hξ : Continuous ξ) :
     Continuous fun q : unitInterval × ℝ × ℝ ↦ blend Φ ξ u T q.1 q.2 := by
   refine continuous_iff_continuousAt.2 fun q ↦ ?_
@@ -229,14 +237,14 @@ private theorem continuous_blend (hu : Continuous u) (hξ : Continuous ξ) :
       (f := fun q : unitInterval × ℝ × ℝ ↦ blendCoord Φ ξ u T ((q.1 : ℝ), q.2)) hc).congr h.symm
 
 omit hδ in
-/-- Beyond `T - 1` the cylinder read through `Φ` is smooth. -/
+/-- Beyond $`T - 1` the cylinder read through {lean}`Φ` is smooth. -/
 private theorem contDiffAt_comp (hu : ContMDiff 𝓘(ℝ, ℝ × ℝ) I ∞ u) {z : ℝ × ℝ} (hz : T - 1 < z.1) :
     ContDiffAt ℝ ∞ (fun z ↦ Φ (u z)) z :=
   contMDiffAt_iff_contDiffAt.1
     ((Φ.contMDiffOn.contMDiffAt (Φ.open_source.mem_nhds (hgood _ hz z.2).1)).comp z (hu z))
 
 omit hδ in
-/-- The coordinate expression of the blended cylinder is smooth beyond `T - 1`. -/
+/-- The coordinate expression of the blended cylinder is smooth beyond $`T - 1`. -/
 private theorem contDiffAt_blendCoord (hu : ContMDiff 𝓘(ℝ, ℝ × ℝ) I ∞ u) (hξ : ContDiff ℝ ∞ ξ)
     (l : ℝ)
     {z : ℝ × ℝ} (hz : T - 1 < z.1) :
@@ -247,7 +255,7 @@ private theorem contDiffAt_blendCoord (hu : ContMDiff 𝓘(ℝ, ℝ × ℝ) I �
     (contDiffAt_fst.sub contDiffAt_const))).smul
     ((hξ.contDiffAt.comp z contDiffAt_snd).sub hΦu))
 
-/-- The blended cylinder with a weight `l ∈ [0, 1]` is smooth. -/
+/-- The blended cylinder with a weight $`l \in [0, 1]` is smooth. -/
 private theorem contMDiff_blend (hu : ContMDiff 𝓘(ℝ, ℝ × ℝ) I ∞ u) (hξ : ContDiff ℝ ∞ ξ) {l : ℝ}
     (hl₀ : 0 ≤ l) (hl₁ : l ≤ 1) : ContMDiff 𝓘(ℝ, ℝ × ℝ) I ∞ (blend Φ ξ u T l) := by
   intro z
@@ -266,9 +274,9 @@ private theorem contMDiff_blend (hu : ContMDiff 𝓘(ℝ, ℝ × ℝ) I ∞ u) (
       (contDiffAt_blendCoord hgood hu hξ l hq).contMDiffAt).congr_of_eventuallyEq h
 
 omit hδ hgood in
-/-- The partial derivatives of the coordinate expression of the fully blended cylinder: along `s`
-it is `(1 - β) ∂ₛ(Φ ∘ u) + β' (ξ - Φ ∘ u)`, along `t` it is `(1 - β) ∂ₜ(Φ ∘ u) + β ξ'`, for the
-transition `β = smoothTransition (s - T)`. -/
+/-- The partial derivatives of the coordinate expression of the fully blended cylinder: along $`s`
+it is `(1 - β) ∂ₛ(Φ ∘ u) + β' (ξ - Φ ∘ u)`, along $`t` it is `(1 - β) ∂ₜ(Φ ∘ u) + β ξ'`, for the
+transition $`\beta = \operatorname{smoothTransition}(s - T)`. -/
 private theorem fderiv_blendCoord_apply {z : ℝ × ℝ} (hA : DifferentiableAt ℝ (fun z ↦ Φ (u z)) z)
     (hξ : DifferentiableAt ℝ ξ z.2) (v : ℝ × ℝ) :
     fderiv ℝ (fun z ↦ blendCoord Φ ξ u T (1, z)) z v =
@@ -292,8 +300,9 @@ private theorem fderiv_blendCoord_apply {z : ℝ × ℝ} (hA : DifferentiableAt 
   module
 
 omit hδ hgood in
-/-- Along `s`, the coordinate expression of the fully blended cylinder has derivative of norm at
-most `(1 + L) ε` where `Φ ∘ u` is `ε`-close in `C¹` to the stationary cylinder over `ξ`. -/
+/-- Along $`s`, the coordinate expression of the fully blended cylinder has derivative of norm at
+most $`(1 + L) \varepsilon` where $`\Phi \circ u` is {lean}`ε`-close in $`C^1` to the stationary
+cylinder over {lean}`ξ`. -/
 private theorem norm_fderiv_blendCoord_fst_le {z : ℝ × ℝ}
     (hA : DifferentiableAt ℝ (fun z ↦ Φ (u z)) z) (hξ : DifferentiableAt ℝ ξ z.2) {L ε : ℝ}
     (hL : ∀ x, ‖deriv smoothTransition x‖ ≤ L) (h₀ : ‖Φ (u z) - ξ z.2‖ ≤ ε)
@@ -317,9 +326,9 @@ private theorem norm_fderiv_blendCoord_fst_le {z : ℝ × ℝ}
     _ = (1 + L) * ε := by ring
 
 omit hδ hgood in
-/-- Along `t`, the coordinate expression of the fully blended cylinder has derivative of norm at
-most `2 C + ε` where `Φ ∘ u` is `ε`-close in `C¹` to the stationary cylinder over `ξ` and `ξ'` is
-bounded by `C`. -/
+/-- Along $`t`, the coordinate expression of the fully blended cylinder has derivative of norm at
+most $`2 C + \varepsilon` where $`\Phi \circ u` is {lean}`ε`-close in $`C^1` to the stationary
+cylinder over {lean}`ξ` and $`\xi'` is bounded by {lean}`C`. -/
 private theorem norm_fderiv_blendCoord_snd_le {z : ℝ × ℝ}
     (hA : DifferentiableAt ℝ (fun z ↦ Φ (u z)) z) (hξ : DifferentiableAt ℝ ξ z.2) {C ε : ℝ}
     (hC : ‖deriv ξ z.2‖ ≤ C)
@@ -345,8 +354,8 @@ private theorem norm_fderiv_blendCoord_snd_le {z : ℝ × ℝ}
     _ = 2 * C + ε := by ring
 
 omit hδ hgood in
-/-- With weight `0` the blended cylinder is the cylinder itself, if its part beyond `T` lies in the
-source of `Φ`. -/
+/-- With weight $`0` the blended cylinder is the cylinder itself, if its part beyond {lean}`T` lies
+in the source of {lean}`Φ`. -/
 private theorem blend_zero (hsrc : ∀ z : ℝ × ℝ, T < z.1 → u z ∈ Φ.source) :
     blend Φ ξ u T 0 = u := by
   funext z
@@ -356,7 +365,8 @@ private theorem blend_zero (hsrc : ∀ z : ℝ × ℝ, T < z.1 → u z ∈ Φ.so
     exact Φ.left_inv (hsrc z (not_le.1 hz))
 
 omit hδ hgood in
-/-- Beyond `T + 1` the fully blended cylinder is the stationary cylinder over `Φ⁻¹ ∘ ξ`. -/
+/-- Beyond $`T + 1` the fully blended cylinder is the stationary cylinder over
+$`\Phi^{-1} \circ \xi`. -/
 private theorem blend_one_of_le {z : ℝ × ℝ} (hz : T + 1 ≤ z.1) :
     blend Φ ξ u T 1 z = Φ.symm (ξ z.2) := by
   have : ¬ z.1 ≤ T := by linarith
@@ -364,15 +374,15 @@ private theorem blend_one_of_le {z : ℝ × ℝ} (hz : T + 1 ≤ z.1) :
     smoothTransition.one_of_one_le (by linarith : 1 ≤ z.1 - T), one_smul, add_sub_cancel]
 
 omit hδ hgood in
-/-- The blended cylinders of a `1`-periodic cylinder and loop are `1`-periodic. -/
+/-- The blended cylinders of a $`1`-periodic cylinder and loop are $`1`-periodic. -/
 private theorem blend_add_one (hup : ∀ z : ℝ × ℝ, u (z.1, z.2 + 1) = u z) (hξp : Periodic ξ 1)
     (l : ℝ) (z : ℝ × ℝ) : blend Φ ξ u T l (z.1, z.2 + 1) = blend Φ ξ u T l z := by
   simp only [blend, hup, hξp z.2]
 
 omit hδ hgood in
-/-- **The blended family at `+∞`.** If the cylinder read through `Φ` converges to `ξ` uniformly in
-the angle, the loops of the blended cylinders converge to `Φ⁻¹ ∘ ξ`, locally uniformly in the
-weight. -/
+/-- *The blended family at $`+\infty`.* If the cylinder read through {lean}`Φ` converges to
+{lean}`ξ` uniformly in the angle, the loops of the blended cylinders converge to
+$`\Phi^{-1} \circ \xi`, locally uniformly in the weight. -/
 private theorem tendsto_blend_atTop (hξ : Continuous ξ) (hξΦ : ∀ t, ξ t ∈ Φ.target)
     (htend : Tendsto (fun z : ℝ × ℝ ↦ Φ (u z) - ξ z.2) (atTop ×ˢ ⊤) (𝓝 0)) (μ : unitInterval)
     (t : ℝ) : Tendsto (fun q : unitInterval × ℝ × ℝ ↦ blend Φ ξ u T q.1 (max q.2.1 0, q.2.2))
@@ -405,8 +415,8 @@ private theorem tendsto_blend_atTop (hξ : Continuous ξ) (hξΦ : ∀ t, ξ t �
   module
 
 omit hδ hgood in
-/-- **The blended family at `-∞`.** For `T ≥ 0` the loops of the blended cylinders clamped at the
-height `0` are eventually the loop of `u` at height `0`. -/
+/-- *The blended family at $`-\infty`.* For $`T \ge 0` the loops of the blended cylinders clamped at
+the height $`0` are eventually the loop of {lean}`u` at height $`0`. -/
 private theorem tendsto_blend_atBot (hu : Continuous u) (hT : 0 ≤ T) (μ : unitInterval) (t : ℝ) :
     Tendsto (fun q : unitInterval × ℝ × ℝ ↦ blend Φ ξ u T q.1 (max q.2.1 0, q.2.2))
       (𝓝 μ ×ˢ (atBot ×ˢ 𝓝 t)) (𝓝 (u (0, t))) := by
@@ -423,7 +433,7 @@ section Deformation
 variable {x y : M} {γ₀ : Path x x} {γ₁ : Path y y}
 
 omit hδ hgood in
-/-- The fully blended cylinder does not change when its height is clamped at `T + 1`. -/
+/-- The fully blended cylinder does not change when its height is clamped at $`T + 1`. -/
 private theorem blend_one_min (a t : ℝ) :
     blend Φ ξ u T 1 (min a (T + 1), t) = blend Φ ξ u T 1 (a, t) := by
   rcases le_total a (T + 1) with h | h
@@ -431,9 +441,9 @@ private theorem blend_one_min (a t : ℝ) :
   · rw [min_eq_right h, blend_one_of_le (z := (T + 1, t)) le_rfl,
       blend_one_of_le (z := (a, t)) h]
 
-/-- **Reparametrizing by the sigmoid.** A free homotopy of loops traced by the fully blended
-cylinder `v`, clamped at the height `0`, transports raw caps as the smooth free homotopy
-`(r, t) ↦ v((T + 1) r, t)`. -/
+/-- *Reparametrizing by the sigmoid.* A free homotopy of loops traced by the fully blended
+cylinder $`v`, clamped at the height $`0`, transports raw caps as the smooth free homotopy
+$`(r, t) \mapsto v((T + 1) r, t)`. -/
 private theorem exists_transportAlong_eq_sigmoid (hu : ContMDiff 𝓘(ℝ, ℝ × ℝ) I ∞ u)
     (hup : ∀ z : ℝ × ℝ, u (z.1, z.2 + 1) = u z) (hξ : ContDiff ℝ ∞ ξ) (hξp : Periodic ξ 1)
     (hT : 0 ≤ T)
@@ -477,9 +487,10 @@ private theorem exists_transportAlong_eq_sigmoid (hu : ContMDiff 𝓘(ℝ, ℝ �
   rw [hG r t hr]
   simp [a, sigmoidHeight, Real.sigmoid_log_div_one_sub hr.1 hr.2, mul_comm]
 
-/-- **Deforming to the blended cylinder.** Transport of a raw cap along the free homotopy of loops
-traced by `u` from its loop at height `0` to its asymptotic loop `Φ⁻¹ ∘ ξ` is transport along the
-smooth free homotopy `(r, t) ↦ v((T + 1) r, t)` of the fully blended cylinder `v`. -/
+/-- *Deforming to the blended cylinder.* Transport of a raw cap along the free homotopy of loops
+traced by {lean}`u` from its loop at height $`0` to its asymptotic loop $`\Phi^{-1} \circ \xi` is
+transport along the smooth free homotopy $`(r, t) \mapsto v((T + 1) r, t)` of the fully blended
+cylinder $`v`. -/
 private theorem exists_transportAlong_eq_blend (hu : ContMDiff 𝓘(ℝ, ℝ × ℝ) I ∞ u)
     (hup : ∀ z : ℝ × ℝ, u (z.1, z.2 + 1) = u z) (hξ : ContDiff ℝ ∞ ξ) (hξp : Periodic ξ 1)
     (hξΦ : ∀ t, ξ t ∈ Φ.target)
@@ -516,18 +527,18 @@ variable [IsManifold I 1 M] [FiniteDimensional ℝ V] {φ : RoughForm I M W 2}
 
 omit hδ hgood in
 variable (Φ φ) in
-/-- The form `φ` read through `Φ⁻¹`, as a flat form on the model space `V`. -/
+/-- The form {lean}`φ` read through $`\Phi^{-1}`, as a flat form on the model space {lean}`V`. -/
 private def chartForm : V → V [⋀^Fin 2]→L[ℝ] W := mpullback 𝓘(ℝ, V) I Φ.symm φ
 
 omit hδ hgood [IsManifold I 1 M] [FiniteDimensional ℝ V] in
-/-- The norm bound of `φ` read through `Φ⁻¹` on a pair of vectors. -/
+/-- The norm bound of {lean}`φ` read through $`\Phi^{-1}` on a pair of vectors. -/
 private theorem norm_chartForm_apply_le (p a b : V) :
     ‖chartForm Φ φ p ![a, b]‖ ≤ ‖chartForm Φ φ p‖ * (‖a‖ * ‖b‖) := by
   simpa [Fin.prod_univ_two] using (chartForm Φ φ p).le_opNorm ![a, b]
 
 omit hδ [IsManifold I 1 M] [FiniteDimensional ℝ V] in
-/-- On the collar, the integrand of the integral of `φ` over the fully blended cylinder, read
-through `Φ`, is bounded by `B (1 + L) ε (2 C + ε)`. -/
+/-- On the collar, the integrand of the integral of {lean}`φ` over the fully blended cylinder, read
+through {lean}`Φ`, is bounded by $`B (1 + L) \varepsilon (2 C + \varepsilon)`. -/
 private theorem norm_chartForm_blendCoord_le (hu : ContMDiff 𝓘(ℝ, ℝ × ℝ) I ∞ u)
     (hξ : ContDiff ℝ ∞ ξ) {B L C ε : ℝ}
     (hB : ∀ p ∈ Metric.cthickening δ (range ξ), ‖chartForm Φ φ p‖ ≤ B)
@@ -554,9 +565,9 @@ private theorem norm_chartForm_blendCoord_le (hu : ContMDiff 𝓘(ℝ, ℝ × �
     _ ≤ B * ((1 + L) * ε * (2 * C + ε)) := by gcongr
 
 omit [IsManifold I 1 M] [FiniteDimensional ℝ V] in
-/-- **The collar estimate.** If beyond `T` the cylinder read through `Φ` is `ε`-close in `C¹` to
-the stationary cylinder over `ξ`, the integral of `φ` over the collar `[T, T + 1] × [0, 1]` of the
-blended cylinder is `O(ε)`. -/
+/-- *The collar estimate.* If beyond {lean}`T` the cylinder read through {lean}`Φ` is
+{lean}`ε`-close in $`C^1` to the stationary cylinder over {lean}`ξ`, the integral of {lean}`φ` over
+the collar $`[T, T + 1] \times [0, 1]` of the blended cylinder is $`O(\varepsilon)`. -/
 private theorem norm_rectangleIntegral_blend_le (hu : ContMDiff 𝓘(ℝ, ℝ × ℝ) I ∞ u)
     (hξ : ContDiff ℝ ∞ ξ) {B L C ε : ℝ}
     (hB : ∀ p ∈ Metric.cthickening δ (range ξ), ‖chartForm Φ φ p‖ ≤ B)
@@ -602,9 +613,10 @@ section Area
 variable [FiniteDimensional ℝ E] [I.Boundaryless] [IsManifold I ∞ M] [CompactSpace M] [T2Space M]
   {φ : RoughForm I M W 2} {x y : M} {γ₀ : Path x x} {γ₁ : Path y y}
 
-/-- **The area along the blended cylinder.** Transport of a raw cap along the smooth free homotopy
-`(r, t) ↦ v((T + 1) r, t)` of the fully blended cylinder subtracts the integral of `φ` over `u` on
-`[0, T] × [0, 1]` and over `v` on the collar `[T, T + 1] × [0, 1]` from its area. -/
+/-- *The area along the blended cylinder.* Transport of a raw cap along the smooth free homotopy
+$`(r, t) \mapsto v((T + 1) r, t)` of the fully blended cylinder subtracts the integral of {lean}`φ`
+over {lean}`u` on $`[0, T] \times [0, 1]` and over $`v` on the collar $`[T, T + 1] \times [0, 1]`
+from its area. -/
 private theorem area_transportAlong_eq_sub (hφ : IsSmoothForm I 1 φ) (hdφ : mextDeriv φ = 0)
     (hu : ContMDiff 𝓘(ℝ, ℝ × ℝ) I ∞ u) (hup : ∀ z : ℝ × ℝ, u (z.1, z.2 + 1) = u z)
     (hξ : ContDiff ℝ ∞ ξ) (hξp : Periodic ξ 1) (hT : 0 ≤ T)
@@ -649,7 +661,8 @@ private theorem apply_sigmoid
   rw [hF _ t ⟨Real.sigmoid_pos s, Real.sigmoid_lt_one s⟩, unitInterval.coe_sigmoid,
     Real.log_sigmoid_div_one_sub]
 
-/-- The loop `γ₀` at which the free homotopy starts is the loop of `u` at height `0`. -/
+/-- The loop {lean}`γ₀` at which the free homotopy starts is the loop of {lean}`u` at height $`0`.
+-/
 private theorem apply_zero_eq [T2Space M]
     (hF : ∀ r t : unitInterval, (r : ℝ) ∈ Ioo 0 1 →
       F (r, t) = u (max (Real.log (r / (1 - r))) 0, t)) (t : unitInterval) :
@@ -661,7 +674,8 @@ private theorem apply_zero_eq [T2Space M]
   filter_upwards [eventually_le_atBot 0] with s hs
   simp [apply_sigmoid hF, max_eq_right hs]
 
-/-- The loop `γ₁` at which the free homotopy ends is the asymptotic loop `Φ⁻¹ ∘ ξ` of `u`. -/
+/-- The loop {lean}`γ₁` at which the free homotopy ends is the asymptotic loop
+$`\Phi^{-1} \circ \xi` of {lean}`u`. -/
 private theorem apply_one_eq [T2Space M] (hξΦ : ∀ t, ξ t ∈ Φ.target)
     (hsrc : ∀ᶠ s in atTop, ∀ t, u (s, t) ∈ Φ.source)
     (htend : Tendsto (fun z : ℝ × ℝ ↦ Φ (u z) - ξ z.2) (atTop ×ˢ ⊤) (𝓝 0))
@@ -682,7 +696,8 @@ private theorem apply_one_eq [T2Space M] (hξΦ : ∀ t, ξ t ∈ Φ.target)
   simp [apply_sigmoid hF, max_eq_left hs₀, Φ.left_inv (hs t)]
 
 /-- A neighbourhood of the asymptotic loop in which the blending takes place: a closed thickening of
-the range of `ξ` inside the target of `Φ`, and a height beyond which `u` stays in it. -/
+the range of {lean}`ξ` inside the target of {lean}`Φ`, and a height beyond which {lean}`u` stays in
+it. -/
 private theorem exists_cthickening_subset_target (hξ : Continuous ξ) (hξp : Periodic ξ 1)
     (hξΦ : ∀ t, ξ t ∈ Φ.target) (hsrc : ∀ᶠ s in atTop, ∀ t, u (s, t) ∈ Φ.source)
     (htend : Tendsto (fun z : ℝ × ℝ ↦ Φ (u z) - ξ z.2) (atTop ×ˢ ⊤) (𝓝 0)) :
@@ -696,7 +711,8 @@ private theorem exists_cthickening_subset_target (hξ : Continuous ξ) (hξp : P
   obtain ⟨s₀, hs₀⟩ := (hsrc.and hclose).exists_forall_of_atTop
   exact ⟨s₀, fun s hs t ↦ ⟨(hs₀ s hs).1 t, (hs₀ s hs).2 t⟩⟩
 
-/-- `C⁰` convergence of the cylinder read through `Φ` to `ξ`, uniformly in the angle. -/
+/-- $`C^0` convergence of the cylinder read through {lean}`Φ` to {lean}`ξ`, uniformly in the angle.
+-/
 private theorem tendsto_sub_of_forall_eventually
     (hconv : ∀ ε > 0, ∀ᶠ s in atTop, ∀ t, ‖Φ (u (s, t)) - ξ t‖ +
       ‖fderiv ℝ (Φ ∘ u) (s, t) - (ContinuousLinearMap.snd ℝ ℝ ℝ).smulRight (deriv ξ t)‖ ≤ ε) :
@@ -707,8 +723,8 @@ private theorem tendsto_sub_of_forall_eventually
   linarith [hs t, norm_nonneg (fderiv ℝ (Φ ∘ u) (s, t) -
     (ContinuousLinearMap.snd ℝ ℝ ℝ).smulRight (deriv ξ t))]
 
-/-- Bounds for the collar estimate: of `φ` read through `Φ⁻¹` near the range of `ξ`, of the
-derivative of the transition function and of the derivative of `ξ`. -/
+/-- Bounds for the collar estimate: of {lean}`φ` read through $`\Phi^{-1}` near the range of
+{lean}`ξ`, of the derivative of the transition function and of the derivative of {lean}`ξ`. -/
 private theorem exists_collar_bounds [IsManifold I 1 M] [FiniteDimensional ℝ V]
     {φ : RoughForm I M W 2}
     (hφ : IsSmoothForm I 0 φ) (hξ : ContDiff ℝ ∞ ξ) (hξp : Periodic ξ 1) {δ : ℝ}
@@ -727,8 +743,9 @@ private theorem exists_collar_bounds [IsManifold I 1 M] [FiniteDimensional ℝ V
     (hC _ (mem_range_self 0)), hB, hL, fun t ↦ hC _ (mem_range_self t)⟩
 
 omit [TopologicalSpace H] [TopologicalSpace M] [ChartedSpace H M] in
-/-- The choice of `ε` in the collar estimate:
-`B (1 + L) ε (2 C + ε) ≤ K ε ≤ K η / (2 (K + 1)) < η` for `K = B (1 + L) (2 C + 1)`. -/
+/-- The choice of {lean}`ε` in the collar estimate:
+$`B (1 + L) \varepsilon (2 C + \varepsilon) \le K \varepsilon \le K \eta / (2 (K + 1)) < \eta` for
+`K = B (1 + L) (2 C + 1)`. -/
 private theorem collar_lt {B L C η ε : ℝ} (hB : 0 ≤ B) (hL : 0 ≤ L) (hC : 0 ≤ C) (hη : 0 < η)
     (hε₀ : 0 ≤ ε) (hε₁ : ε ≤ 1) (hε₂ : ε ≤ η / (2 * (B * (1 + L) * (2 * C + 1) + 1))) :
     B * ((1 + L) * ε * (2 * C + ε)) < η := by
@@ -744,10 +761,10 @@ private theorem collar_lt {B L C η ε : ℝ} (hB : 0 ≤ B) (hL : 0 ≤ L) (hC 
       rw [mul_div_assoc', div_lt_iff₀ (by positivity)]
       nlinarith
 
-/-- **The collars vanish in the limit.** If beyond some height the cylinder read through `Φ`
-converges in `C¹` to the stationary cylinder over `ξ`, uniformly in the angle, the integral of a
-continuous two-form over the collar `[T, T + 1] × [0, 1]` of the fully blended cylinder tends to
-`0` as `T → ∞`. -/
+/-- *The collars vanish in the limit.* If beyond some height the cylinder read through {lean}`Φ`
+converges in $`C^1` to the stationary cylinder over {lean}`ξ`, uniformly in the angle, the integral
+of a continuous two-form over the collar $`[T, T + 1] \times [0, 1]` of the fully blended cylinder
+tends to $`0` as $`T \to \infty`. -/
 private theorem tendsto_rectangleIntegral_blend [IsManifold I 1 M] [FiniteDimensional ℝ V]
     {φ : RoughForm I M W 2}
     (hφ : IsSmoothForm I 0 φ) (hu : ContMDiff 𝓘(ℝ, ℝ × ℝ) I ∞ u) (hξ : ContDiff ℝ ∞ ξ)
@@ -788,9 +805,9 @@ section Hypothesis
 variable {n : WithTop ℕ∞} {Φ : PartialDiffeomorph I 𝓘(ℝ, V) M V n} {ξ : ℝ → V}
   {v w : ℝ × ℝ → M} {a : ℝ}
 
-/-- **The convergence hypothesis only depends on the end at large heights.** If `v` agrees with
-`w` beyond the height `a` and the loops of `w` converge in `C¹` to `ξ` through the chart `Φ`, then
-so do the loops of `v`. -/
+/-- *The convergence hypothesis only depends on the end at large heights.* If {lean}`v` agrees with
+{lean}`w` beyond the height {lean}`a` and the loops of {lean}`w` converge in $`C^1` to {lean}`ξ`
+through the chart {lean}`Φ`, then so do the loops of {lean}`v`. -/
 theorem source_and_conv_of_eqOn (h : EqOn v w {z | a < z.1})
     (hsrc : ∀ᶠ s in atTop, ∀ t, w (s, t) ∈ Φ.source)
     (hconv : ∀ ε > 0, ∀ᶠ s in atTop, ∀ t, ‖Φ (w (s, t)) - ξ t‖ +
@@ -808,9 +825,9 @@ theorem source_and_conv_of_eqOn (h : EqOn v w {z | a < z.1})
     rw [h (x := (s, t)) hs.2, he.fderiv_eq]
     exact hs.1 t
 
-/-- **An end which is eventually constant in the height converges in `C¹`**: if beyond the height
-`a` the end is the loop `ℓ`, which lies in the source of the chart `Φ` and is differentiable read
-through it, then its loops converge to `ℓ` in `C¹` through `Φ`. -/
+/-- *An end which is eventually constant in the height converges in $`C^1`*: if beyond the height
+{lean}`a` the end is the loop {lean}`ℓ`, which lies in the source of the chart {lean}`Φ` and is
+differentiable read through it, then its loops converge to {lean}`ℓ` in $`C^1` through {lean}`Φ`. -/
 theorem source_and_conv_of_forall_ge_eq {ℓ : ℝ → M} (hℓ : ∀ t, ℓ t ∈ Φ.source)
     (hv : ∀ s t, a ≤ s → v (s, t) = ℓ t) (hd : Differentiable ℝ fun t ↦ Φ (ℓ t)) :
     (∀ᶠ s in atTop, ∀ t, v (s, t) ∈ Φ.source) ∧
@@ -845,15 +862,17 @@ variable [FiniteDimensional ℝ E] [I.Boundaryless] [IsManifold I ∞ M] [Compac
   [FiniteDimensional ℝ V] {φ : RoughForm I M W 2} {u : ℝ × ℝ → M}
   {Φ : PartialDiffeomorph I 𝓘(ℝ, V) M V ∞} {ξ : ℝ → V} {x y : M} {γ₀ : Ω M x} {γ₁ : Ω M y}
 
-/-- **The area of a cap lifted along a convergent end.** Let `u` be a smooth map of the plane of
-period one in its second coordinate, into a compact manifold, whose loops converge in `C¹` as
-`s → ∞`, read through a chart `Φ` with values in a normed space `V`, to the loop `ξ` of `V`:
-beyond some height `u` lies in the source of `Φ`, and `Φ ∘ u` converges to the stationary
-cylinder `(s, t) ↦ ξ t` with its first derivative, uniformly in `t`. Let `F` be the free homotopy
-of loops traced by `u` along `[0, ∞)`, from its loop `γ₀` at height `0` to its asymptotic loop
-`γ₁ = Φ⁻¹ ∘ ξ`, and let `φ` be a closed `C¹` two-form. If both loops have smooth based caps, then
-for every raw cap `D` of `γ₀` the integral of `φ` over `u` on `[0, T] × [0, 1]` converges as
-`T → ∞`, to the area of `D` minus that of the cap lifted along `F`. -/
+/-- *The area of a cap lifted along a convergent end.* Let {lean}`u` be a smooth map of the plane of
+period one in its second coordinate, into a compact manifold, whose loops converge in $`C^1` as
+$`s \to \infty`, read through a chart {lean}`Φ` with values in a normed space {lean}`V`, to the loop
+{lean}`ξ` of {lean}`V`: beyond some height {lean}`u` lies in the source of {lean}`Φ`, and
+$`\Phi \circ u` converges to the stationary cylinder $`(s, t) \mapsto \xi t` with its first
+derivative, uniformly in $`t`. Let {lean}`F` be the free homotopy of loops traced by {lean}`u` along
+$`[0, \infty)`, from its loop {lean}`γ₀` at height $`0` to its asymptotic loop
+$`\gamma_1 = \Phi^{-1} \circ \xi`, and let {lean}`φ` be a closed $`C^1` two-form. If both loops have
+smooth based caps, then for every raw cap {lean}`D` of {lean}`γ₀` the integral of {lean}`φ` over
+{lean}`u` on $`[0, T] \times [0, 1]` converges as $`T \to \infty`, to the area of {lean}`D` minus
+that of the cap lifted along {lean}`F`. -/
 theorem RawCap.tendsto_rectangleIntegral_area_sub_area_transportAlong (hφ : IsSmoothForm I 1 φ)
     (hdφ : mextDeriv φ = 0) (hu : ContMDiff 𝓘(ℝ, ℝ × ℝ) I ∞ u)
     (hup : ∀ z : ℝ × ℝ, u (z.1, z.2 + 1) = u z) (hξ : ContDiff ℝ ∞ ξ) (hξp : Periodic ξ 1)
@@ -886,11 +905,11 @@ theorem RawCap.tendsto_rectangleIntegral_area_sub_area_transportAlong (hφ : IsS
   rw [e, ConvergentEnd.area_transportAlong_eq_sub hδ hgood hφ hdφ hu hup hξ hξp hT₀ G hG h₀ h₁ D]
   abel
 
-/-- **The area of a cap lifted along a convergent end**, for an integrable pullback. Under the
-hypotheses of `TauCeti.Floer.RawCap.tendsto_rectangleIntegral_area_sub_area_transportAlong`, if
-`u^* φ` is integrable over the half-cylinder `[0, ∞) × [0, 1]`, lifting a raw cap of the loop of
-`u` at height `0` along `u` to its asymptotic loop subtracts the integral of `φ` over the
-half-cylinder from its area. -/
+/-- *The area of a cap lifted along a convergent end*, for an integrable pullback. Under the
+hypotheses of {name}`TauCeti.Floer.RawCap.tendsto_rectangleIntegral_area_sub_area_transportAlong`,
+if `u^* φ` is integrable over the half-cylinder $`[0, \infty) \times [0, 1]`, lifting a raw cap of
+the loop of {lean}`u` at height $`0` along {lean}`u` to its asymptotic loop subtracts the integral
+of {lean}`φ` over the half-cylinder from its area. -/
 theorem RawCap.area_transportAlong_eq_sub_setIntegral (hφ : IsSmoothForm I 1 φ)
     (hdφ : mextDeriv φ = 0) (hu : ContMDiff 𝓘(ℝ, ℝ × ℝ) I ∞ u)
     (hup : ∀ z : ℝ × ℝ, u (z.1, z.2 + 1) = u z) (hξ : ContDiff ℝ ∞ ξ) (hξp : Periodic ξ 1)
@@ -940,10 +959,10 @@ variable {E H V : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topological
   {u : ℝ × ℝ → M} {Φ : PartialDiffeomorph I 𝓘(ℝ, V) M V ((⊤ : ℕ∞) : WithTop ℕ∞)} {ξ : ℝ → V}
   {x y : M} {γ₀ : Ω M x} {γ₁ : Ω M y}
 
-/-- **The area of a cap class lifted along a convergent end.** Under the hypotheses of
-`TauCeti.Floer.RawCap.area_transportAlong_eq_sub_setIntegral`, lifting a cap class of the loop of
-`u` at height `0` along `u` to its asymptotic loop subtracts the integral of `σ` over the
-half-cylinder `[0, ∞) × [0, 1]` from its area. -/
+/-- *The area of a cap class lifted along a convergent end.* Under the hypotheses of
+{name}`TauCeti.Floer.RawCap.area_transportAlong_eq_sub_setIntegral`, lifting a cap class of the loop
+of {lean}`u` at height $`0` along {lean}`u` to its asymptotic loop subtracts the integral of
+{lean}`σ` over the half-cylinder $`[0, \infty) \times [0, 1]` from its area. -/
 theorem area_transportAlong_eq_sub_setIntegral
     (hu : ContMDiff 𝓘(ℝ, ℝ × ℝ) I ((⊤ : ℕ∞) : WithTop ℕ∞) u)
     (hup : ∀ z : ℝ × ℝ, u (z.1, z.2 + 1) = u z) (hξ : ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) ξ)

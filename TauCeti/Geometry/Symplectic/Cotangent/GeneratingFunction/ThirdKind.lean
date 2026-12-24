@@ -8,24 +8,26 @@ module
 public import Mathlib.Topology.OpenPartialHomeomorph.Composition
 public import TauCeti.Geometry.Symplectic.Cotangent.GeneratingFunction.Legendre
 
+set_option doc.verso true
+
 /-!
 # Generating functions of the third kind
 
-Changing from `(q,Q)` to `(p,Q)`, with `p = ∂_q S`, gives the partial Legendre
-transform `F₃(p,Q) = S(q,Q) - p(q)`. Its differential is
-`dF₃(δp,δQ) = -δp(q) - P(δQ)`, where `P = -∂_Q S`.
+Changing from $`(q,Q)` to $`(p,Q)`, with $`p = \partial_q S`, gives the partial Legendre
+transform $`F_3(p,Q) = S(q,Q) - p(q)`. Its differential is
+$`dF_3(\delta p,\delta Q) = -\delta p(q) - P(\delta Q)`, where $`P = -\partial_Q S`.
 Thus this change of generating function describes the same cotangent relation.
 
-The chart is constructed when the `q,q` Hessian is invertible. Its open source and
+The chart is constructed when the $`q,q` Hessian is invertible. Its open source and
 target specify where the inverse branch is valid. We reuse the second-kind transform
-of the reversed generating function `R(Q,q) = -S(q,Q)`, rather than construct another
+of the reversed generating function $`R(Q,q) = -S(q,Q)`, rather than construct another
 inverse function. All constructions work on real Banach spaces and hence on the local
 models of finite-dimensional cotangent bundles. Covector evaluations express the
 transition identities without identifying a space with its double dual.
 
 ## References
 
-* V. I. Arnold, *Mathematical Methods of Classical Mechanics*, second edition,
+* V. I. Arnold, _Mathematical Methods of Classical Mechanics_, second edition,
   Springer, 1989, §48 (generating functions).
 -/
 
@@ -43,7 +45,7 @@ variable {V W : Type*}
 variable [NormedAddCommGroup V] [NormedSpace ℝ V]
   [NormedAddCommGroup W] [NormedSpace ℝ W]
 
-/-- The third-kind change of variables `(q,Q) ↦ (p,Q)`, with `p = ∂_q S`. -/
+/-- The third-kind change of variables $`(q,Q) \mapsto (p,Q)`, with $`p = \partial_q S`. -/
 def cotangentThirdKindProjection (S : V × W → ℝ) (x : V × W) : StrongDual ℝ V × W :=
   ((cotangentGeneratingSource S x).2, x.2)
 
@@ -57,7 +59,7 @@ theorem cotangentThirdKindProjection_snd (S : V × W → ℝ) (x : V × W) :
     (cotangentThirdKindProjection S x).2 = x.2 :=
   (rfl)
 
-/-- A `C^(n+1)` generating function has a `C^n` third-kind projection. -/
+/-- A $`C^{n+1}` generating function has a $`C^n` third-kind projection. -/
 theorem contDiffAt_cotangentThirdKindProjection {S : V × W → ℝ} {x : V × W}
     {n : WithTop ℕ∞} (hS : ContDiffAt ℝ (n + 1) S x) :
     ContDiffAt ℝ n (cotangentThirdKindProjection S) x :=
@@ -72,7 +74,7 @@ theorem cotangentLegendreProjection_reverse (S : V × W → ℝ) (x : V × W) :
   · simp
   · simp [cotangentGeneratingTarget_reverse S x]
 
-/-- The `q,q` Hessian, whose invertibility permits replacing `q` by `p`. -/
+/-- The $`q,q` Hessian, whose invertibility permits replacing $`q` by $`p`. -/
 def cotangentSourceHessian (S : V × W → ℝ) (x : V × W) :
     V →L[ℝ] StrongDual ℝ V :=
   precomp ℝ (inl ℝ V W) ∘L fderiv ℝ (fderiv ℝ S) x ∘L inl ℝ V W
@@ -82,7 +84,7 @@ theorem cotangentSourceHessian_apply_apply (S : V × W → ℝ) (x : V × W) (a 
     cotangentSourceHessian S x a b = fderiv ℝ (fderiv ℝ S) x (a, 0) (b, 0) :=
   (rfl)
 
-/-- The second-kind Hessian of the reversed relation is the original `q,q` Hessian. -/
+/-- The second-kind Hessian of the reversed relation is the original $`q,q` Hessian. -/
 theorem cotangentLegendreHessian_reverse (S : V × W → ℝ) (x : V × W) :
     cotangentLegendreHessian (cotangentGeneratingReverse S) x.swap =
       cotangentSourceHessian S x := by
@@ -98,7 +100,7 @@ theorem cotangentLegendreHessian_reverse (S : V × W → ℝ) (x : V × W) :
     e.comp_right_fderiv]
   simp [E, e]
 
-/-- An invertible `q,q` Hessian is an invertible second-kind Hessian of the reversed
+/-- An invertible $`q,q` Hessian is an invertible second-kind Hessian of the reversed
 relation. -/
 theorem isInvertible_cotangentLegendreHessian_reverse {S : V × W → ℝ} {x : V × W}
     (hM : (cotangentSourceHessian S x).IsInvertible) :
@@ -109,7 +111,7 @@ section Chart
 
 variable [CompleteSpace V] [CompleteSpace W] {S : V × W → ℝ} {x₀ : V × W}
 
-/-- The third-kind chart `(q,Q) ↦ (p,Q)`, obtained from the second-kind chart
+/-- The third-kind chart $`(q,Q) \mapsto (p,Q)`, obtained from the second-kind chart
 of the reversed relation. Its source and target are the valid coordinate domains. -/
 def cotangentThirdKindChart (hS : ContDiffAt ℝ 2 S x₀)
     (hM : (cotangentSourceHessian S x₀).IsInvertible) :
@@ -122,7 +124,7 @@ def cotangentThirdKindChart (hS : ContDiffAt ℝ 2 S x₀)
 variable (hS : ContDiffAt ℝ 2 S x₀)
   (hM : (cotangentSourceHessian S x₀).IsInvertible)
 
-/-- The chart evaluates to `(∂_q S,Q)`. -/
+/-- The chart evaluates to $`(\partial_q S,Q)`. -/
 @[simp]
 theorem cotangentThirdKindChart_apply (x : V × W) :
     cotangentThirdKindChart hS hM x = cotangentThirdKindProjection S x := by
@@ -151,7 +153,7 @@ theorem cotangentThirdKindChart_symm_projection :
   rw [← cotangentThirdKindChart_apply hS hM x₀]
   exact (cotangentThirdKindChart hS hM).left_inv (mem_cotangentThirdKindChart_source hS hM)
 
-/-- Every local left inverse of `(q,Q) ↦ (p,Q)` agrees with this inverse branch as a germ. -/
+/-- Every local left inverse of $`(q,Q) \mapsto (p,Q)` agrees with this inverse branch as a germ. -/
 theorem eventuallyEq_cotangentThirdKindChart_symm {g : StrongDual ℝ V × W → V × W}
     (hg : ∀ᶠ x in 𝓝 x₀, g (cotangentThirdKindProjection S x) = x) :
     g =ᶠ[𝓝 (cotangentThirdKindProjection S x₀)] (cotangentThirdKindChart hS hM).symm := by
@@ -171,8 +173,8 @@ theorem cotangentThirdKindChart_symm_apply (y : StrongDual ℝ V × W) :
         (isInvertible_cotangentLegendreHessian_reverse hM)).symm y.swap).swap := by
   simp [cotangentThirdKindChart, OpenPartialHomeomorph.trans_symm_eq_symm_trans_symm]
 
-/-- The inverse chart is `C^n` at the distinguished mixed-coordinate point for
-`C^(n+1)` input, including smooth input. -/
+/-- The inverse chart is $`C^n` at the distinguished mixed-coordinate point for
+$`C^{n+1}` input, including smooth input. -/
 theorem contDiffAt_cotangentThirdKindChart_symm {n : WithTop ℕ∞}
     (hSn : ContDiffAt ℝ (n + 1) S x₀) :
     ContDiffAt ℝ n (cotangentThirdKindChart hS hM).symm
@@ -200,7 +202,7 @@ theorem cotangentThirdKindLegendre_def (y : StrongDual ℝ V × W) :
         y.1 ((cotangentThirdKindChart hS hM).symm y).1 :=
   (rfl)
 
-/-- In position coordinates the transform is `S - p(q)`. -/
+/-- In position coordinates the transform is $`S - p(q)`. -/
 theorem cotangentThirdKindLegendre_cotangentThirdKindProjection {x : V × W}
     (hx : x ∈ (cotangentThirdKindChart hS hM).source) :
     cotangentThirdKindLegendre hS hM (cotangentThirdKindProjection S x) =
@@ -219,8 +221,8 @@ private theorem thirdKindLegendre_eq_neg_partialLegendre :
     cotangentThirdKindChart_symm_apply, cotangentGeneratingReverse_apply]
   simp [sub_eq_add_neg, add_comm]
 
-/-- The partial Legendre transform is `C^n` at the distinguished mixed-coordinate point
-for `C^(n+1)` input. -/
+/-- The partial Legendre transform is $`C^n` at the distinguished mixed-coordinate point
+for $`C^{n+1}` input. -/
 theorem contDiffAt_cotangentThirdKindLegendre {n : WithTop ℕ∞}
     (hSn : ContDiffAt ℝ (n + 1) S x₀) :
     ContDiffAt ℝ n (cotangentThirdKindLegendre hS hM)
@@ -234,9 +236,9 @@ theorem contDiffAt_cotangentThirdKindLegendre {n : WithTop ℕ∞}
   exact (hf.comp _
     (ContinuousLinearEquiv.prodComm ℝ (StrongDual ℝ V) W).contDiff.contDiffAt).neg
 
-/-- **Third-kind transition identities.** Near the distinguished mixed-coordinate point,
-`dF₃(δp,δQ) = -δp(q) - P(δQ)`. Here `(q,Q)` is the constructed inverse branch,
-and `P = -∂_Q S(q,Q)`. -/
+/-- *Third-kind transition identities.* Near the distinguished mixed-coordinate point,
+$`dF_3(\delta p,\delta Q) = -\delta p(q) - P(\delta Q)`. Here $`(q,Q)` is the constructed inverse
+branch, and $`P = -\partial_Q S(q,Q)`. -/
 theorem eventually_fderiv_cotangentThirdKindLegendre :
     ∀ᶠ y in 𝓝 (cotangentThirdKindProjection S x₀), ∀ u : StrongDual ℝ V × W,
       fderiv ℝ (cotangentThirdKindLegendre hS hM) y u =

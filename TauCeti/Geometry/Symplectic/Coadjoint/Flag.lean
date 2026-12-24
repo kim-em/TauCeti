@@ -7,89 +7,100 @@ module
 
 public import TauCeti.Geometry.Symplectic.Coadjoint.Grassmannian
 public import TauCeti.Topology.Grassmannian.StarProjection.OrthogonalLines
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The full flag manifold as a regular coadjoint orbit of `U(n)`
+# The full flag manifold as a regular coadjoint orbit of $`U(n)`
 
-Identify `𝔲(n)*` with the Hermitian matrices by the trace pairing `⟨H, X⟩ = -i tr(H X)`
-(`TauCeti.unitaryTracePairing`). Record the full flag manifold of `ℂⁿ = EuclideanSpace ℂ ι` by its
-unitary model: the orthogonal decompositions `ℂⁿ = ⨁ᵢ Lᵢ` into lines indexed by `ι`
-(`Euclidean.grassmannian.orthogonalLines ℂ (EuclideanSpace ℂ ι) ι`), each line `Lᵢ` given by its
-orthogonal projector `Πᵢ`. For `ι = Fin n` these are the complete flags
-`V₁ ⊂ ⋯ ⊂ Vₙ = ℂⁿ`, with `Vₖ = L₀ ⊕ ⋯ ⊕ Lₖ₋₁`.
+Identify $`\mathfrak{u}(n)^*` with the Hermitian matrices by the trace pairing
+$`\langle H, X\rangle = -i tr(H X)` ({name}`TauCeti.unitaryTracePairing`). Record the full flag
+manifold of $`\mathbb{C}^n`, that is {forward_lean}`EuclideanSpace ℂ ι` by its unitary model: the
+orthogonal decompositions $`\mathbb{C}^n = \bigoplus_i L_i` into lines indexed by $`\iota`
+({forward_lean}`Euclidean.grassmannian.orthogonalLines ℂ (EuclideanSpace ℂ ι) ι`), each line
+$`L_i` given by its orthogonal projector $`\Pi_i`. For {forward_lean}`ι = Fin n` these are the
+complete flags $`V_1 \subset \cdots \subset V_n = \mathbb{C}^n`, with
+$`V_k = L_0 \oplus \cdots \oplus L_{k-1}`.
 
-For real weights `s : ι → ℝ`, the Hermitian matrix `∑ᵢ sᵢ Πᵢ` has eigenvalue `sᵢ` on `Lᵢ`, and
-gives the covector
+For real weights $`s : \iota \to \mathbb{R}`, the Hermitian matrix $`\sum_i s_i \Pi_i` has
+eigenvalue $`s_i` on $`L_i`, and gives the covector
 
-`μ_s(L) = ∑ᵢ sᵢ ⟨Πᵢ, ·⟩ = ⟨∑ᵢ sᵢ Πᵢ, ·⟩`
+$`\mu_s(L) = \sum_i s_i \langle \Pi_i, \cdot\rangle = \langle \sum_i s_i \Pi_i, \cdot\rangle`
 
-on `𝔲(n)` (`Euclidean.grassmannian.orthogonalLines.unitaryCovector s`), the sum of the covectors
-`Euclidean.grassmannian.unitaryCovector` of the lines weighted by `s`; it is defined on all
-families of lines, and studied on the orthogonal decompositions. This file shows that `μ_s`
-maps the flag manifold onto the coadjoint orbit of `⟨diag(s), ·⟩`, bijectively when the weights
-are pairwise distinct, that is, when the orbit is regular.
+on $`\mathfrak{u}(n)` ({forward}`Euclidean.grassmannian.orthogonalLines.unitaryCovector` applied to
+$`s`), the sum of the covectors {name}`Euclidean.grassmannian.unitaryCovector` of the lines weighted
+by $`s`; it is defined on all families of lines, and studied on the orthogonal decompositions. This
+file shows that $`\mu_s` maps the flag manifold onto the coadjoint orbit of
+$`\langle\operatorname{diag}(s), \cdot\rangle`, bijectively when the weights are pairwise distinct,
+that is, when the orbit is regular.
 
-* **Equivariance.** A unitary matrix `A` moves `Πᵢ` to `A Πᵢ Aᴴ`, so
-  `μ_s(A • L) = Ad*_A μ_s(L)`
-  (`Euclidean.grassmannian.orthogonalLines.unitaryCovector_smul`).
-* **The orbit.** The decomposition into the coordinate lines `ℂ eᵢ` has the covector
-  `⟨diag(s), ·⟩`
-  (`Euclidean.grassmannian.orthogonalLines.unitaryCovector_spanLine_single`). Since the unitary
-  group acts transitively on orthogonal decompositions into lines
-  (`Euclidean.grassmannian.exists_unitary_smul_eq_of_mem_orthogonalLines`), the image of `μ_s` is
-  the coadjoint orbit of `⟨diag(s), ·⟩`
-  (`Euclidean.grassmannian.orthogonalLines.image_unitaryCovector`), for all weights `s`.
-* **Injectivity.** For pairwise distinct weights, `Lⱼ` is the `sⱼ`-eigenspace of `∑ᵢ sᵢ Πᵢ`, so
-  `μ_s` is injective on the flag manifold
-  (`Euclidean.grassmannian.orthogonalLines.injOn_unitaryCovector`), and the coadjoint
-  stabilizer of `μ_s(L)` is the stabilizer of the decomposition `L`
-  (`orthogonalLines.mem_stabilizer_unitaryCoadjointRepresentation_unitaryCovector_iff`, in the
-  namespace `Euclidean.grassmannian`).
+* *Equivariance.* A unitary matrix $`A` moves $`\Pi_i` to $`A \Pi_i A^H`, so
+  $`\mu_s(A \cdot L) = \operatorname{Ad}^*_A \mu_s(L)`
+  ({forward}`Euclidean.grassmannian.orthogonalLines.unitaryCovector_smul`).
+* *The orbit.* The decomposition into the coordinate lines $`\mathbb{C} e_i` has the covector
+  $`\langle\operatorname{diag}(s), \cdot\rangle`
+  ({forward}`Euclidean.grassmannian.orthogonalLines.unitaryCovector_spanLine_single`). Since the
+  unitary group acts transitively on orthogonal decompositions into lines
+  ({name}`Euclidean.grassmannian.exists_unitary_smul_eq_of_mem_orthogonalLines`), the image of
+  $`\mu_s` is the coadjoint orbit of $`\langle\operatorname{diag}(s), \cdot\rangle`
+  ({forward}`Euclidean.grassmannian.orthogonalLines.image_unitaryCovector`), for all weights $`s`.
+* *Injectivity.* For pairwise distinct weights, $`L_j` is the $`s_j`-eigenspace of
+  $`\sum_i s_i \Pi_i`, so $`\mu_s` is injective on the flag manifold
+  ({forward}`Euclidean.grassmannian.orthogonalLines.injOn_unitaryCovector`), and the coadjoint
+  stabilizer of $`\mu_s(L)` is the stabilizer of the decomposition $`L`
+  ({forward (full := Euclidean.grassmannian.orthogonalLines.mem_stabilizer_unitaryCoadjointRepresentation_unitaryCovector_iff)}`orthogonalLines.mem_stabilizer_unitaryCoadjointRepresentation_unitaryCovector_iff`,
+  in the namespace {name}`Euclidean.grassmannian`).
 
-So for pairwise distinct weights, `μ_s` is a bijection of the full flag manifold onto the regular
-coadjoint orbit of `⟨diag(s), ·⟩` (`Euclidean.grassmannian.orthogonalLines.bijOn_unitaryCovector`),
-whose tangent model `𝔲(n)/𝔲(n)_μ` has real dimension
-`n (n - 1)`, twice the number of positive roots
-(`TauCeti.finrank_quotient_lieAnnihilator_unitaryTorusDualInclusion_of_injective`). For `U(3)` and
-`s = (1, 0, -1)` this is the six-dimensional orbit of `⟨diag(1, 0, -1), ·⟩`. The singular orbits
-of `⟨diag(1_s), ·⟩` for a subset `s` are the Grassmannians of
-`TauCeti.Geometry.Symplectic.Coadjoint.Grassmannian`.
+So for pairwise distinct weights, $`\mu_s` is a bijection of the full flag manifold onto the regular
+coadjoint orbit of $`\langle\operatorname{diag}(s), \cdot\rangle`
+({forward}`Euclidean.grassmannian.orthogonalLines.bijOn_unitaryCovector`), whose tangent model
+$`\mathfrak{u}(n)/\mathfrak{u}(n)_{\mu}` has real dimension $`n(n - 1)`, twice the number of
+positive roots
+({name}`TauCeti.finrank_quotient_lieAnnihilator_unitaryTorusDualInclusion_of_injective`). For
+$`U(3)` and $`s = (1, 0, -1)` this is the six-dimensional orbit of
+$`\langle\operatorname{diag}(1, 0, -1), \cdot\rangle`. The singular orbits of
+$`\langle\operatorname{diag}(1_s), \cdot\rangle` for a subset $`s` are the Grassmannians of
+{module}`TauCeti.Geometry.Symplectic.Coadjoint.Grassmannian`.
 
-* **The torus moment map.** Restricted to the Lie algebra of the diagonal torus, `μ_s(L)` is the
-  weighted sum `∑ᵢ sᵢ diag(Πᵢ)` of the projector diagonals of the lines
-  (`Euclidean.grassmannian.orthogonalLines.unitaryTorusRestriction_unitaryCovector`), and by
-  Kostant's theorem for `U(n)` the image of the flag manifold is the permutohedron, the convex hull
-  of the rearrangements of `s`
-  (`Euclidean.grassmannian.orthogonalLines.image_unitaryTorusRestriction_unitaryCovector`).
+* *The torus moment map.* Restricted to the Lie algebra of the diagonal torus, $`\mu_s(L)` is the
+  weighted sum $`\sum_i s_i \operatorname{diag}(\Pi_i)` of the projector diagonals of the lines
+  ({forward}`Euclidean.grassmannian.orthogonalLines.unitaryTorusRestriction_unitaryCovector`), and
+  by Kostant's theorem for $`U(n)` the image of the flag manifold is the permutohedron, the convex
+  hull of the rearrangements of $`s`
+  ({forward}`Euclidean.grassmannian.orthogonalLines.image_unitaryTorusRestriction_unitaryCovector`).
 
 A smooth structure on the flag manifold and the Kirillov–Kostant–Souriau form on it are not
 treated here.
 
 ## Main definitions
 
-* `Euclidean.grassmannian.orthogonalLines.unitaryCovector s`: the covector
-  `⟨∑ᵢ sᵢ Πᵢ, ·⟩` on `𝔲(n)` of a family of lines of `ℂⁿ`.
+* {forward}`Euclidean.grassmannian.orthogonalLines.unitaryCovector` applied to $`s`: the covector
+  $`\langle \sum_i s_i \Pi_i, \cdot\rangle` on $`\mathfrak{u}(n)` of a family of lines of
+  $`\mathbb{C}^n`.
 
 ## Main results
 
-* `Euclidean.grassmannian.orthogonalLines.unitaryCovector_smul`: `μ_s` is coadjoint equivariant.
-* `Euclidean.grassmannian.orthogonalLines.image_unitaryCovector`: the image of the flag manifold
-  under `μ_s` is the coadjoint orbit of `⟨diag(s), ·⟩`.
-* `Euclidean.grassmannian.orthogonalLines.injOn_unitaryCovector`,
-  `Euclidean.grassmannian.orthogonalLines.bijOn_unitaryCovector`: for pairwise distinct weights,
-  `μ_s` is a bijection of the flag manifold onto the coadjoint orbit of `⟨diag(s), ·⟩`.
-* `orthogonalLines.mem_stabilizer_unitaryCoadjointRepresentation_unitaryCovector_iff`, in the
-  namespace `Euclidean.grassmannian`: the coadjoint stabilizer of `μ_s(L)` is the stabilizer of
-  `L`.
-* `Euclidean.grassmannian.orthogonalLines.image_unitaryTorusRestriction_unitaryCovector`: the torus
-  moment image of the flag manifold is the permutohedron.
+* {forward}`Euclidean.grassmannian.orthogonalLines.unitaryCovector_smul`: $`\mu_s` is coadjoint
+  equivariant.
+* {forward}`Euclidean.grassmannian.orthogonalLines.image_unitaryCovector`: the image of the flag
+  manifold under $`\mu_s` is the coadjoint orbit of $`\langle\operatorname{diag}(s), \cdot\rangle`.
+* {forward}`Euclidean.grassmannian.orthogonalLines.injOn_unitaryCovector`,
+  {forward}`Euclidean.grassmannian.orthogonalLines.bijOn_unitaryCovector`: for pairwise distinct
+  weights, $`\mu_s` is a bijection of the flag manifold onto the coadjoint orbit of
+  $`\langle\operatorname{diag}(s), \cdot\rangle`.
+* {forward (full := Euclidean.grassmannian.orthogonalLines.mem_stabilizer_unitaryCoadjointRepresentation_unitaryCovector_iff)}`orthogonalLines.mem_stabilizer_unitaryCoadjointRepresentation_unitaryCovector_iff`,
+  in the namespace {name}`Euclidean.grassmannian`: the coadjoint stabilizer of $`\mu_s(L)` is the
+  stabilizer of $`L`.
+* {forward}`Euclidean.grassmannian.orthogonalLines.image_unitaryTorusRestriction_unitaryCovector`:
+  the torus moment image of the flag manifold is the permutohedron.
 
 ## References
 
-* A. A. Kirillov, *Lectures on the Orbit Method*, Graduate Studies in Mathematics 64, AMS, 2004,
-  Section 1.2 (coadjoint orbits of `U(n)`).
-* V. Guillemin and S. Sternberg, *Symplectic Techniques in Physics*, Cambridge University Press,
-  1984, Section 26 (flag manifolds as coadjoint orbits of `U(n)`).
+* A. A. Kirillov, _Lectures on the Orbit Method_, Graduate Studies in Mathematics 64, AMS, 2004,
+  Section 1.2 (coadjoint orbits of $`U(n)`).
+* V. Guillemin and S. Sternberg, _Symplectic Techniques in Physics_, Cambridge University Press,
+  1984, Section 26 (flag manifolds as coadjoint orbits of $`U(n)`).
 -/
 
 public section
@@ -106,11 +117,13 @@ namespace orthogonalLines
 
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 
-/-- The covector `μ_s(L) = ∑ᵢ sᵢ ⟨Πᵢ, ·⟩ = ⟨∑ᵢ sᵢ Πᵢ, ·⟩` on `𝔲(n)` of a family `L` of lines of
-`ℂⁿ`, with projectors `Πᵢ`, for real weights `s`. On the orthogonal decompositions of `ℂⁿ` into
-lines, it maps the full flag manifold onto the coadjoint orbit of `⟨diag(s), ·⟩`
-(`Euclidean.grassmannian.orthogonalLines.image_unitaryCovector`), injectively for pairwise
-distinct weights (`Euclidean.grassmannian.orthogonalLines.injOn_unitaryCovector`). -/
+/-- The covector
+$`\mu_s(L) = \sum_i s_i \langle \Pi_i, \cdot\rangle = \langle \sum_i s_i \Pi_i, \cdot\rangle` on
+$`\mathfrak{u}(n)` of a family {lean}`L` of lines of $`\mathbb{C}^n`, with projectors $`\Pi_i`, for
+real weights {lean}`s`. On the orthogonal decompositions of $`\mathbb{C}^n` into lines, it maps the
+full flag manifold onto the coadjoint orbit of $`\langle\operatorname{diag}(s), \cdot\rangle`
+({forward}`Euclidean.grassmannian.orthogonalLines.image_unitaryCovector`), injectively for pairwise
+distinct weights ({forward}`Euclidean.grassmannian.orthogonalLines.injOn_unitaryCovector`). -/
 def unitaryCovector (s : ι → ℝ) (L : ι → grassmannian ℂ (EuclideanSpace ℂ ι) 1) :
     Module.Dual ℝ (unitaryLieAlgebra ι) :=
   ∑ i, s i • grassmannian.unitaryCovector (L i)
@@ -121,8 +134,9 @@ theorem unitaryCovector_def (s : ι → ℝ) (L : ι → grassmannian ℂ (Eucli
 
 /-! ### Equivariance -/
 
-/-- **`μ_s` is coadjoint equivariant**: for a unitary matrix `A`, acting on families of lines
-through its unitary operator of `ℂⁿ`, `μ_s(A • L) = Ad*_A μ_s(L)`. -/
+/-- *$`\mu_s` is coadjoint equivariant*: for a unitary matrix {lean}`A`, acting on families of lines
+through its unitary operator of $`\mathbb{C}^n`,
+$`\mu_s(A \cdot L) = \operatorname{Ad}^*_A \mu_s(L)`. -/
 @[simp]
 theorem unitaryCovector_smul (s : ι → ℝ) (A : unitaryGroup ι ℂ)
     (L : ι → grassmannian ℂ (EuclideanSpace ℂ ι) 1) :
@@ -132,8 +146,9 @@ theorem unitaryCovector_smul (s : ι → ℝ) (A : unitaryGroup ι ℂ)
 
 /-! ### The orbit -/
 
-/-- **The coordinate lines have the diagonal covector**: for the decomposition of `ℂⁿ` into the
-coordinate lines `ℂ eᵢ`, `∑ᵢ sᵢ Πᵢ = diag(s)`, so its covector `μ_s` is `⟨diag(s), ·⟩`. -/
+/-- *The coordinate lines have the diagonal covector*: for the decomposition of $`\mathbb{C}^n` into
+the coordinate lines $`\mathbb{C} e_i`, $`\sum_i s_i \Pi_i = \operatorname{diag}(s)`, so its
+covector $`\mu_s` is $`\langle\operatorname{diag}(s), \cdot\rangle`. -/
 theorem unitaryCovector_spanLine_single (s : ι → ℝ) :
     unitaryCovector s (fun i ↦ spanLine ℂ (EuclideanSpace.single i (1 : ℂ))
         (EuclideanSpace.orthonormal_single.ne_zero i)) =
@@ -152,12 +167,14 @@ theorem unitaryCovector_spanLine_single (s : ι → ℝ) :
   ext j
   simp [Finset.sum_apply, Pi.single_apply]
 
-/-- **The flag manifold maps onto the coadjoint orbit of `⟨diag(s), ·⟩`**: the image of
-`μ_s(L) = ⟨∑ᵢ sᵢ Πᵢ, ·⟩` on the orthogonal decompositions of `ℂⁿ` into lines is the orbit of
-`⟨diag(s), ·⟩` under the coadjoint representation of `U(n)`, since `μ_s` is equivariant, sends the
-coordinate lines to `⟨diag(s), ·⟩`, and `U(n)` acts transitively on the decompositions. With
-`Euclidean.grassmannian.orthogonalLines.injOn_unitaryCovector`, `μ_s` is a bijection onto this
-orbit for pairwise distinct weights. -/
+/-- *The flag manifold maps onto the coadjoint orbit of
+$`\langle\operatorname{diag}(s), \cdot\rangle`*: the image of
+$`\mu_s(L) = \langle \sum_i s_i \Pi_i, \cdot\rangle` on the orthogonal decompositions of
+$`\mathbb{C}^n` into lines is the orbit of $`\langle\operatorname{diag}(s), \cdot\rangle` under the
+coadjoint representation of $`U(n)`, since $`\mu_s` is equivariant, sends the coordinate lines to
+$`\langle\operatorname{diag}(s), \cdot\rangle`, and $`U(n)` acts transitively on the decompositions.
+With {forward}`Euclidean.grassmannian.orthogonalLines.injOn_unitaryCovector`, $`\mu_s` is a
+bijection onto this orbit for pairwise distinct weights. -/
 theorem image_unitaryCovector (s : ι → ℝ) :
     unitaryCovector s '' (orthogonalLines ℂ (EuclideanSpace ℂ ι) ι) =
       range fun A : unitaryGroup ι ℂ ↦
@@ -181,7 +198,8 @@ theorem image_unitaryCovector (s : ι → ℝ) :
 
 /-! ### Injectivity -/
 
-/-- Two families of lines with the same covector `μ_s` have the same operator `∑ᵢ sᵢ Πᵢ`. -/
+/-- Two families of lines with the same covector $`\mu_s` have the same operator
+$`\sum_i s_i \Pi_i`. -/
 private theorem sum_smul_eq_of_unitaryCovector_eq {s : ι → ℝ}
     {L L' : ι → grassmannian ℂ (EuclideanSpace ℂ ι) 1}
     (h : unitaryCovector s L = unitaryCovector s L') :
@@ -197,27 +215,28 @@ private theorem sum_smul_eq_of_unitaryCovector_eq {s : ι → ℝ}
     StarAlgEquiv.apply_symm_apply] at h''
   exact h''
 
-/-- **`μ_s` is injective on the flag manifold for pairwise distinct weights**: the line `Lⱼ` of an
-orthogonal decomposition is the `sⱼ`-eigenspace of `∑ᵢ sᵢ Πᵢ`, which the trace pairing recovers
-from `μ_s(L)`. -/
+/-- *$`\mu_s` is injective on the flag manifold for pairwise distinct weights*: the line $`L_j` of
+an orthogonal decomposition is the $`s_j`-eigenspace of $`\sum_i s_i \Pi_i`, which the trace pairing
+recovers from $`\mu_s(L)`. -/
 theorem injOn_unitaryCovector {s : ι → ℝ} (hs : Function.Injective s) :
     InjOn (unitaryCovector s) (orthogonalLines ℂ (EuclideanSpace ℂ ι) ι) := fun _ hL _ hL' h ↦
   eq_of_sum_smul_eq_sum_smul (by simp) hL hL' (Complex.ofReal_injective.comp hs)
     (sum_smul_eq_of_unitaryCovector_eq h)
 
-/-- **The full flag manifold is the regular coadjoint orbit of `⟨diag(s), ·⟩`**: for pairwise
-distinct weights, `μ_s` is a bijection of the orthogonal decompositions of `ℂⁿ` into lines onto
-the coadjoint orbit of `⟨diag(s), ·⟩`. -/
+/-- *The full flag manifold is the regular coadjoint orbit of
+$`\langle\operatorname{diag}(s), \cdot\rangle`*: for pairwise distinct weights, $`\mu_s` is a
+bijection of the orthogonal decompositions of $`\mathbb{C}^n` into lines onto the coadjoint orbit of
+$`\langle\operatorname{diag}(s), \cdot\rangle`. -/
 theorem bijOn_unitaryCovector {s : ι → ℝ} (hs : Function.Injective s) :
     BijOn (unitaryCovector s) (orthogonalLines ℂ (EuclideanSpace ℂ ι) ι)
       (range fun A : unitaryGroup ι ℂ ↦
         unitaryCoadjointRepresentation ι A (unitaryTorusDualInclusion ι s)) :=
   image_unitaryCovector s ▸ (injOn_unitaryCovector hs).bijOn_image
 
-/-- **The coadjoint stabilizer of `μ_s(L)` is the stabilizer of `L`** for an orthogonal
-decomposition `L` of `ℂⁿ` into lines and pairwise distinct weights: since `μ_s` is injective and
-equivariant, a unitary matrix fixes the covector `μ_s(L)` exactly when its unitary operator fixes
-each line of `L`. -/
+/-- *The coadjoint stabilizer of $`\mu_s(L)` is the stabilizer of {lean}`L`* for an orthogonal
+decomposition {lean}`L` of $`\mathbb{C}^n` into lines and pairwise distinct weights: since $`\mu_s`
+is injective and equivariant, a unitary matrix fixes the covector $`\mu_s(L)` exactly when its
+unitary operator fixes each line of {lean}`L`. -/
 theorem mem_stabilizer_unitaryCoadjointRepresentation_unitaryCovector_iff {s : ι → ℝ}
     (hs : Function.Injective s) {L : ι → grassmannian ℂ (EuclideanSpace ℂ ι) 1}
     (hL : L ∈ orthogonalLines ℂ (EuclideanSpace ℂ ι) ι) {A : unitaryGroup ι ℂ} :
@@ -228,9 +247,10 @@ theorem mem_stabilizer_unitaryCoadjointRepresentation_unitaryCovector_iff {s : �
 
 /-! ### The torus moment map and the permutohedron -/
 
-/-- **The torus moment map of a family of lines**: the restriction of `μ_s(L) = ⟨∑ᵢ sᵢ Πᵢ, ·⟩` to
-the Lie algebra of the diagonal torus is `∑ᵢ sᵢ diag(Πᵢ)`, the weighted sum of the projector
-diagonals of the lines. -/
+/-- *The torus moment map of a family of lines*: the restriction of
+$`\mu_s(L) = \langle \sum_i s_i \Pi_i, \cdot\rangle` to the Lie algebra of the diagonal torus is
+$`\sum_i s_i \operatorname{diag}(\Pi_i)`, the weighted sum of the projector diagonals of the lines.
+-/
 @[simp]
 theorem unitaryTorusRestriction_unitaryCovector (s : ι → ℝ)
     (L : ι → grassmannian ℂ (EuclideanSpace ℂ ι) 1) :
@@ -238,11 +258,12 @@ theorem unitaryTorusRestriction_unitaryCovector (s : ι → ℝ)
       ∑ i, s i • (L i : EuclideanSpace ℂ ι →L[ℂ] EuclideanSpace ℂ ι).range.projectorDiagonal := by
   simp [unitaryCovector_def]
 
-/-- **The torus moment image of the flag manifold is the permutohedron**: the restrictions of the
-covectors `μ_s(L)` of the orthogonal decompositions of `ℂⁿ` into lines to the Lie algebra of the
-diagonal torus form the convex hull of the rearrangements of `s`. This is Kostant's convexity
-theorem for `U(n)` on the coadjoint orbit of `⟨diag(s), ·⟩`, read through
-`Euclidean.grassmannian.orthogonalLines.image_unitaryCovector`. -/
+/-- *The torus moment image of the flag manifold is the permutohedron*: the restrictions of the
+covectors $`\mu_s(L)` of the orthogonal decompositions of $`\mathbb{C}^n` into lines to the Lie
+algebra of the diagonal torus form the convex hull of the rearrangements of {lean}`s`. This is
+Kostant's convexity theorem for $`U(n)` on the coadjoint orbit of
+$`\langle\operatorname{diag}(s), \cdot\rangle`, read through
+{name}`Euclidean.grassmannian.orthogonalLines.image_unitaryCovector`. -/
 theorem image_unitaryTorusRestriction_unitaryCovector (s : ι → ℝ) :
     (fun L ↦ unitaryTorusRestriction ι (unitaryCovector s L)) ''
         (orthogonalLines ℂ (EuclideanSpace ℂ ι) ι) =

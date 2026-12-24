@@ -8,33 +8,39 @@ module
 public import TauCeti.Geometry.Symplectic.Cotangent.Bundle.LatticeQuotient.DevelopingMap
 public import TauCeti.Geometry.Symplectic.Cotangent.Bundle.LatticeQuotient.PeriodLattice
 public import TauCeti.Geometry.Symplectic.Hamiltonian.Liouville.Period.GlobalActionAngle
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# No global action–angle coordinates on `T*B/Λ` over a non-injective developing map
+# No global action–angle coordinates on $`T\cdot B/\Lambda` over a non-injective developing map
 
-Let `α` be a global frame of closed one-forms on a connected boundaryless base `B`, with
-`α_i = p' • d a_i` for a map `a : B → ℝ^ι`, the developing map of the torus bundle
-`T*B/Λ = TauCeti.CotangentBundle.LatticeQuotient α hα`. If `a` is not injective, then `T*B/Λ`
-has no global action–angle coordinates, for any period `p > 0` of the angles
-(`TauCeti.CotangentBundle.LatticeQuotient.not_exists_injective_actionAngle_of_not_injective`).
+Let $`\alpha` be a global frame of closed one-forms on a connected boundaryless base $`B`, with
+$`\alpha_i = p' \cdot d a_i` for a map $`a : B \to \mathbb{R}^{\iota}`, the developing map of the
+torus bundle $`T^*B/\Lambda`, that is {name}`TauCeti.CotangentBundle.LatticeQuotient` applied to
+$`\alpha` and $`h\alpha`. If $`a` is not injective, then $`T\cdot B/\Lambda` has no global
+action–angle coordinates, for any period $`p > 0` of the angles
+({forward}`TauCeti.CotangentBundle.LatticeQuotient.not_exists_injective_actionAngle_of_not_injective`).
 
-The actions `J` of such coordinates would be injective
-(`IsLagrangianFibration.injective_of_actionAngle`, in the namespace
-`TauCeti.SmoothTwoForm.IsNondegenerate`), and the covectors `p • dJ_i` would span the period
-lattice (`IsLagrangianTorusFibration.periodLattice_eq_closure_of_actionAngle`), which is `Λ`
-(`TauCeti.CotangentBundle.LatticeQuotient.periodLattice_eq_closure`). After rescaling `J` by
-`p / p'`, this contradicts `TauCeti.CotangentBundle.LatticeQuotient.not_injective_of_mem_span`.
+The actions $`J` of such coordinates would be injective
+({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianFibration.injective_of_actionAngle)}`IsLagrangianFibration.injective_of_actionAngle`,
+in the namespace {name}`TauCeti.SmoothTwoForm.IsNondegenerate`), and the covectors $`p \cdot dJ_i`
+would span the period lattice
+({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianTorusFibration.periodLattice_eq_closure_of_actionAngle)}`IsLagrangianTorusFibration.periodLattice_eq_closure_of_actionAngle`),
+which is $`\Lambda` ({name}`TauCeti.CotangentBundle.LatticeQuotient.periodLattice_eq_closure`).
+After rescaling $`J` by $`p / p'`, this contradicts
+{name}`TauCeti.CotangentBundle.LatticeQuotient.not_injective_of_mem_span`.
 
 The statement combines Duistermaat's criterion for general fibrations, which is downstream of
-`TauCeti.CotangentBundle.LatticeQuotient.not_injective_of_mem_span`, with the period lattice of
-`T*B/Λ`, so it lives in its own file. An explicit example is the polar rectangle
-(`TauCeti.not_exists_injective_actionAngle_polarRectangle`).
+{name}`TauCeti.CotangentBundle.LatticeQuotient.not_injective_of_mem_span`, with the period lattice
+of $`T\cdot B/\Lambda`, so it lives in its own file. An explicit example is the polar rectangle
+({name (scope := "TauCeti.Geometry.Symplectic.Cotangent.Bundle.LatticeQuotient.PolarRectangle")}`TauCeti.not_exists_injective_actionAngle_polarRectangle`).
 
 ## References
 
-* J. J. Duistermaat, *On global action-angle coordinates*, Comm. Pure Appl. Math. 33 (1980),
+* J. J. Duistermaat, _On global action-angle coordinates_, Comm. Pure Appl. Math. 33 (1980),
   687–706.
-* R. Sjamaar, *Hans Duistermaat's contributions to Poisson geometry*, Bull. Braz. Math. Soc.
+* R. Sjamaar, _Hans Duistermaat's contributions to Poisson geometry_, Bull. Braz. Math. Soc.
   (N.S.) 42 (2011), 783–803, arXiv:1110.5627, pp. 6–10 (Duistermaat's criterion).
 -/
 
@@ -54,11 +60,13 @@ variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensi
   (hα : IsLocalFrameOn I (E →L[ℝ] ℝ) ∞ (fun i x ↦ SmoothForm.degreeOneEquiv (α i) x) univ)
   (hclosed : ∀ i, (α i).IsClosed)
 
-/-- **A non-injective developing map rules out global action–angle coordinates.** Let `α` be a
-global frame of closed one-forms with `α_i = p' • d a_i`, for `p' ≠ 0` and a `C¹` map `a` which is
-not injective, on a preconnected base. Then for every period `p > 0` no injective local
-diffeomorphism `Φ` from the torus bundle `T*B/Λ` into `T*(ℝ/pℤ)^ι` pulls the canonical symplectic
-form back to the symplectic form of `T*B/Λ` and has actions `J ∘ π` for some `J : B → ℝ^ι`. -/
+/-- *A non-injective developing map rules out global action–angle coordinates.* Let {lean}`α` be a
+global frame of closed one-forms with $`\alpha_i = p' \cdot d a_i`, for $`p' \ne 0` and a $`C^1` map
+{lean}`a` which is not injective, on a preconnected base. Then for every period $`p > 0` no
+injective local diffeomorphism $`\Phi` from the torus bundle $`T\cdot B/\Lambda` into
+$`T^*(\mathbb{R}/p\mathbb{Z})^{\iota}` pulls the canonical symplectic form back to the symplectic
+form of $`T\cdot B/\Lambda` and has actions $`J \circ \pi` for some $`J : B \to \mathbb{R}^{\iota}`.
+-/
 theorem not_exists_injective_actionAngle_of_not_injective {p' : ℝ} (hp' : p' ≠ 0)
     {a : B → ι → ℝ} (ha : ContMDiff I 𝓘(ℝ, ι → ℝ) 1 a)
     (hαa : ∀ i x v, SmoothForm.degreeOneEquiv (α i) x v = p' * mfderiv I 𝓘(ℝ, ι → ℝ) a x v i)

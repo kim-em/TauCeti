@@ -9,56 +9,66 @@ public import Mathlib.Topology.Instances.AddCircle.Defs
 public import TauCeti.Geometry.Symplectic.Cotangent.GeneratingFunction.Chain
 import TauCeti.Analysis.Calculus.PeriodicDeriv
 import TauCeti.Data.ZMod.Induction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The cyclic action of a chain of strip maps and its diagonal quotient
 
-Let `F_i`, `i ∈ ℤ/N`, be maps of the plane `ℝ × ℝ`, with coordinates `(x, y)`, such as lifts to the
-strip `ℝ × [0, 1]` of area-preserving twist maps of the annulus `(ℝ / ℤ) × [0, 1]`, and let `S_i`
-be generating functions for them in the mixed coordinates `(x, X)`, with the convention
+Let $`F_i`, $`i \in \mathbb{Z}/N`, be maps of the plane $`\mathbb{R} \times \mathbb{R}`, with
+coordinates $`(x, y)`, such as lifts to the strip $`\mathbb{R} \times [0, 1]` of area-preserving
+twist maps of the annulus $`(\mathbb{R} / \mathbb{Z}) \times [0, 1]`, and let $`S_i` be generating
+functions for them in the mixed coordinates $`(x, X)`, with the convention
 
-`y = -∂₁ S_i(x, X)`,  `Y = ∂₂ S_i(x, X)`  whenever `F_i(x, y) = (X, Y)`.
+$`y = -\partial_1 S_i(x, X)`,  $`Y = \partial_2 S_i(x, X)`  whenever $`F_i(x, y) = (X, Y)`.
 
-This is the convention of `TauCeti.stripGeneratingFunction`; it is the negative of the convention
-`p = d₁S`, `P = -d₂S` of `TauCeti.CotangentBundle.generatingSource`. The point
-`(x, -∂₁ S(x, X))` is `TauCeti.stripGeneratingSource S (x, X)` and the point `(X, ∂₂ S(x, X))` is
-`TauCeti.stripGeneratingTarget S (x, X)`. Negating `S` negates both momenta
-(`TauCeti.stripGeneratingSource_neg_snd`, `TauCeti.stripGeneratingTarget_neg_snd`).
+This is the convention of
+{name (scope := "TauCeti.Geometry.Symplectic.Annulus.GeneratingFunction")}`TauCeti.stripGeneratingFunction`;
+it is the negative of the convention $`p = d_1S`, $`P = -d_2S` of
+{name}`TauCeti.CotangentBundle.generatingSource`. The point $`(x, -\partial_1 S(x, X))` is
+{forward_lean}`TauCeti.stripGeneratingSource S (x, X)` and the point $`(X, \partial_2 S(x, X))` is
+{forward_lean}`TauCeti.stripGeneratingTarget S (x, X)`. Negating $`S` negates both momenta
+({forward}`TauCeti.stripGeneratingSource_neg_snd`,
+{forward}`TauCeti.stripGeneratingTarget_neg_snd`).
 
-The **cyclic action** `W(x) = Σ_i S_i(x_i, x_(i+1))` (`TauCeti.cyclicAction`) of a configuration
-`x : ℤ/N → ℝ` has partial derivatives `∂_(x_i) W = Y_(i-1) - y_i`
-(`TauCeti.hasFDerivAt_cyclicAction`, `TauCeti.fderiv_cyclicAction_apply`), so its critical
-points are the configurations along which the outgoing momentum of each map is the incoming
-momentum of the next (`TauCeti.fderiv_cyclicAction_eq_zero_iff`). When each `S_i` generates `F_i`
-(`TauCeti.IsStripGenerating`), taking positions is a bijection from the periodic chains `z_i`,
-`F_i(z_i) = z_(i+1)`, to the critical configurations
-(`TauCeti.exists_equiv_periodic_of_isStripGenerating`). Such a chain records a fixed point `z_0`
-of the composite `F_(N-1) ∘ ⋯ ∘ F_0` together with its intermediate states. This is the strip
-form of the chain dictionary `TauCeti.CotangentBundle.exists_equiv_periodic_of_generating`, stated
-with the Fréchet derivative on `ℤ/N → ℝ` and in the sign convention above.
+The *cyclic action* $`W(x) = \Sigma_i S_i(x_i, x_{i+1})` ({name}`TauCeti.cyclicAction`) of a
+configuration $`x : \mathbb{Z}/N \to \mathbb{R}` has partial derivatives
+$`\partial_{x_i} W = Y_{i-1} - y_i` ({name}`TauCeti.hasFDerivAt_cyclicAction`,
+{forward}`TauCeti.fderiv_cyclicAction_apply`), so its critical points are the configurations along
+which the outgoing momentum of each map is the incoming momentum of the next
+({forward}`TauCeti.fderiv_cyclicAction_eq_zero_iff`). When each $`S_i` generates $`F_i`
+({forward}`TauCeti.IsStripGenerating`), taking positions is a bijection from the periodic chains
+$`z_i`, $`F_i(z_i) = z_{i+1}`, to the critical configurations
+({forward}`TauCeti.exists_equiv_periodic_of_isStripGenerating`). Such a chain records a fixed point
+$`z_0` of the composite $`F_{N-1} \circ \cdots \circ F_0` together with its intermediate states.
+This is the strip form of the chain dictionary
+{name}`TauCeti.CotangentBundle.exists_equiv_periodic_of_generating`, stated with the Fréchet
+derivative on $`\mathbb{Z}/N \to \mathbb{R}` and in the sign convention above.
 
-Lifts of annulus maps commute with the deck translation `(x, y) ↦ (x + 1, y)`, and their
-generating functions are invariant under the diagonal translation `(x, X) ↦ (x + 1, X + 1)`. Then
-`W` is invariant under the diagonal translation `x ↦ x + 1` of configurations
-(`TauCeti.periodic_cyclicAction`), and so are its derivative and its critical set; what matters of
-a critical configuration is its image in the quotient of `ℤ/N → ℝ` by the diagonal integers
-`AddSubgroup.zmultiples 1`. The *block* `TauCeti.cyclicBlock W` of the configurations whose every
-edge `(x_i, x_(i+1))` lies in `W_i` is invariant under the diagonal integers too, when the sets
-`W_i` are invariant under `(x, X) ↦ (x + 1, X + 1)`
-(`TauCeti.add_zsmul_one_mem_cyclicBlock_iff`). On the quotient the dictionary is injective on the
-annulus point `(x_0 mod 1, y_0)`: two periodic chains have the same initial annulus point exactly
-when their positions differ by a diagonal integer translation
-(`TauCeti.prodMap_coe_eq_prodMap_coe_iff_mk_eq_mk_of_isStripGenerating`). Hence two distinct
-critical points of `W` on the quotient give two periodic chains whose fixed points `z_0` are
-distinct points of the annulus (`TauCeti.exists_periodic_prodMap_coe_ne_of_isStripGenerating`), so
-different lifts of one annulus point are not counted twice.
+Lifts of annulus maps commute with the deck translation $`(x, y) \mapsto (x + 1, y)`, and their
+generating functions are invariant under the diagonal translation $`(x, X) \mapsto (x + 1, X + 1)`.
+Then $`W` is invariant under the diagonal translation $`x \mapsto x + 1` of configurations
+({name}`TauCeti.periodic_cyclicAction`), and so are its derivative and its critical set; what
+matters of a critical configuration is its image in the quotient of $`\mathbb{Z}/N \to \mathbb{R}`
+by the diagonal integers {lean}`AddSubgroup.zmultiples (1 : ZMod 2 → ℝ)`. The _block_
+{forward_lean}`TauCeti.cyclicBlock W` of the configurations whose every edge $`(x_i, x_{i+1})` lies
+in $`W_i` is invariant under the diagonal integers too, when the sets $`W_i` are invariant under
+$`(x, X) \mapsto (x + 1, X + 1)` ({forward}`TauCeti.add_zsmul_one_mem_cyclicBlock_iff`). On the
+quotient the dictionary is injective on the annulus point $`(x_0 \bmod 1, y_0)`: two periodic chains
+have the same initial annulus point exactly when their positions differ by a diagonal integer
+translation ({forward}`TauCeti.prodMap_coe_eq_prodMap_coe_iff_mk_eq_mk_of_isStripGenerating`). Hence
+two distinct critical points of $`W` on the quotient give two periodic chains whose fixed points
+$`z_0` are distinct points of the annulus
+({forward}`TauCeti.exists_periodic_prodMap_coe_ne_of_isStripGenerating`), so different lifts of one
+annulus point are not counted twice.
 
 ## References
 
 * C. C. Conley and E. Zehnder, *The Birkhoff–Lewis fixed point theorem and a conjecture of
   V. I. Arnold*, Inventiones Mathematicae 73 (1983), 33–49 (the finite-dimensional action on
   broken configurations).
-* A. Cannas da Silva, *Lectures on Symplectic Geometry*, Lecture Notes in Mathematics 1764,
+* A. Cannas da Silva, _Lectures on Symplectic Geometry_, Lecture Notes in Mathematics 1764,
   Springer, 2001, Section 5.1 (periodic points and generating functions).
 -/
 
@@ -70,13 +80,15 @@ namespace TauCeti
 
 /-! ### Source and target points in the strip convention -/
 
-/-- The **source point** `(x, -∂₁ S(x, X))` of the strip map generated by `S : ℝ × ℝ → ℝ` over
-the pair of positions `(x, X)`, in the convention `y = -∂₁ S`, `Y = ∂₂ S`. -/
+/-- The *source point* $`(x, -\partial_1 S(x, X))` of the strip map generated by
+$`S : \mathbb{R} \times \mathbb{R} \to \mathbb{R}` over the pair of positions $`(x, X)`, in the
+convention $`y = -\partial_1 S`, $`Y = \partial_2 S`. -/
 noncomputable def stripGeneratingSource (S : ℝ × ℝ → ℝ) (x : ℝ × ℝ) : ℝ × ℝ :=
   (x.1, -fderiv ℝ S x (1, 0))
 
-/-- The **target point** `(X, ∂₂ S(x, X))` of the strip map generated by `S : ℝ × ℝ → ℝ` over
-the pair of positions `(x, X)`, in the convention `y = -∂₁ S`, `Y = ∂₂ S`. -/
+/-- The *target point* $`(X, \partial_2 S(x, X))` of the strip map generated by
+$`S : \mathbb{R} \times \mathbb{R} \to \mathbb{R}` over the pair of positions $`(x, X)`, in the
+convention $`y = -\partial_1 S`, $`Y = \partial_2 S`. -/
 noncomputable def stripGeneratingTarget (S : ℝ × ℝ → ℝ) (x : ℝ × ℝ) : ℝ × ℝ :=
   (x.2, fderiv ℝ S x (0, 1))
 
@@ -114,32 +126,32 @@ theorem stripGeneratingTarget_neg_snd (x : ℝ × ℝ) :
     (stripGeneratingTarget (fun z ↦ -S z) x).2 = -(stripGeneratingTarget S x).2 := by
   rw [stripGeneratingTarget_snd, stripGeneratingTarget_snd, fderiv_fun_neg, neg_apply]
 
-/-- If `S` has derivative `Y dX - y dx` at `(x, X)`, that is `∂₁ S = -y` and `∂₂ S = Y`, then
-its source point over `(x, X)` is `(x, y)`. -/
+/-- If {lean}`S` has derivative $`Y\,dX - y\,dx` at $`(x, X)`, that is $`\partial_1 S = -y` and
+$`\partial_2 S = Y`, then its source point over $`(x, X)` is $`(x, y)`. -/
 theorem stripGeneratingSource_eq_of_hasFDerivAt {x X y Y : ℝ}
     (h : HasFDerivAt S (Y • snd ℝ ℝ ℝ - y • fst ℝ ℝ ℝ) (x, X)) :
     stripGeneratingSource S (x, X) = (x, y) := by
   simp [stripGeneratingSource, h.fderiv]
 
-/-- If `S` has derivative `Y dX - y dx` at `(x, X)`, that is `∂₁ S = -y` and `∂₂ S = Y`, then
-its target point over `(x, X)` is `(X, Y)`. -/
+/-- If {lean}`S` has derivative $`Y\,dX - y\,dx` at $`(x, X)`, that is $`\partial_1 S = -y` and
+$`\partial_2 S = Y`, then its target point over $`(x, X)` is $`(X, Y)`. -/
 theorem stripGeneratingTarget_eq_of_hasFDerivAt {x X y Y : ℝ}
     (h : HasFDerivAt S (Y • snd ℝ ℝ ℝ - y • fst ℝ ℝ ℝ) (x, X)) :
     stripGeneratingTarget S (x, X) = (X, Y) := by
   simp [stripGeneratingTarget, h.fderiv]
 
-/-- If `S` is invariant under the diagonal translation `(x, X) ↦ (x + c, X + c)`, then
-translating both positions by `c` translates the source point by `c` horizontally and leaves its
-momentum unchanged. -/
+/-- If {lean}`S` is invariant under the diagonal translation $`(x, X) \mapsto (x + c, X + c)`, then
+translating both positions by {lean}`c` translates the source point by {lean}`c` horizontally and
+leaves its momentum unchanged. -/
 theorem stripGeneratingSource_add {c : ℝ} (hS : Function.Periodic S (c, c)) (x X : ℝ) :
     stripGeneratingSource S (x + c, X + c) = (x + c, (stripGeneratingSource S (x, X)).2) := by
   have h := hS.fderiv (𝕜 := ℝ) (x, X)
   rw [Prod.mk_add_mk] at h
   exact Prod.ext (stripGeneratingSource_fst _) (by simp only [stripGeneratingSource_snd, h])
 
-/-- If `S` is invariant under the diagonal translation `(x, X) ↦ (x + c, X + c)`, then
-translating both positions by `c` translates the target point by `c` horizontally and leaves its
-momentum unchanged. -/
+/-- If {lean}`S` is invariant under the diagonal translation $`(x, X) \mapsto (x + c, X + c)`, then
+translating both positions by {lean}`c` translates the target point by {lean}`c` horizontally and
+leaves its momentum unchanged. -/
 theorem stripGeneratingTarget_add {c : ℝ} (hS : Function.Periodic S (c, c)) (x X : ℝ) :
     stripGeneratingTarget S (x + c, X + c) = (X + c, (stripGeneratingTarget S (x, X)).2) := by
   have h := hS.fderiv (𝕜 := ℝ) (x, X)
@@ -150,9 +162,9 @@ theorem stripGeneratingTarget_add {c : ℝ} (hS : Function.Periodic S (c, c)) (x
 
 variable {N : ℕ} [NeZero N]
 
-/-- **The partial derivatives of the cyclic action.** If each `S_i` is differentiable at the edge
-`(q_i, q_(i+1))`, the derivative of `W(q) = Σ_i S_i(q_i, q_(i+1))` at `q` pairs `v` with
-`Σ_i v_i (∂₁ S_i(q_i, q_(i+1)) + ∂₂ S_(i-1)(q_(i-1), q_i))`. -/
+/-- *The partial derivatives of the cyclic action.* If each $`S_i` is differentiable at the edge
+$`(q_i, q_{i+1})`, the derivative of $`W(q) = \Sigma_i S_i(q_i, q_{i+1})` at {lean}`q` pairs
+{lean}`v` with $`\Sigma_i v_i (\partial_1 S_i(q_i, q_{i+1}) + \partial_2 S_{i-1}(q_{i-1}, q_i))`. -/
 theorem fderiv_cyclicAction_apply {S : ZMod N → ℝ × ℝ → ℝ} {q : ZMod N → ℝ}
     (hS : ∀ i, DifferentiableAt ℝ (S i) (q i, q (i + 1))) (v : ZMod N → ℝ) :
     fderiv ℝ (cyclicAction S) q v =
@@ -173,11 +185,11 @@ theorem fderiv_cyclicAction_apply {S : ZMod N → ℝ × ℝ → ℝ} {q : ZMod 
   congr 1
   exact Fintype.sum_equiv (Equiv.addRight 1) _ _ fun i ↦ by simp
 
-/-- **Critical points of the cyclic action.** If each `S_i` is differentiable at the edge
-`(q_i, q_(i+1))`, then `q` is a critical point of `W(q) = Σ_i S_i(q_i, q_(i+1))` exactly when at
-every vertex the target point `(q_i, ∂₂ S_(i-1)(q_(i-1), q_i))` of the map generated by `S_(i-1)`
-is the source point `(q_i, -∂₁ S_i(q_i, q_(i+1)))` of the map generated by `S_i`, that is
-`Y_(i-1) = y_i`. -/
+/-- *Critical points of the cyclic action.* If each $`S_i` is differentiable at the edge
+$`(q_i, q_{i+1})`, then {lean}`q` is a critical point of $`W(q) = \Sigma_i S_i(q_i, q_{i+1})`
+exactly when at every vertex the target point $`(q_i, \partial_2 S_{i-1}(q_{i-1}, q_i))` of the map
+generated by $`S_{i-1}` is the source point $`(q_i, -\partial_1 S_i(q_i, q_{i+1}))` of the map
+generated by $`S_i`, that is $`Y_{i-1} = y_i`. -/
 theorem fderiv_cyclicAction_eq_zero_iff {S : ZMod N → ℝ × ℝ → ℝ} {q : ZMod N → ℝ}
     (hS : ∀ i, DifferentiableAt ℝ (S i) (q i, q (i + 1))) :
     fderiv ℝ (cyclicAction S) q = 0 ↔
@@ -200,37 +212,38 @@ theorem fderiv_cyclicAction_eq_zero_iff {S : ZMod N → ℝ × ℝ → ℝ} {q :
 
 /-! ### Periodic chains and critical configurations -/
 
-/-- `S : ℝ × ℝ → ℝ` **generates** the map `F` of the plane on the set `D` over the set `W` of pairs
-of positions, in the strip convention `y = -∂₁ S`, `Y = ∂₂ S`: taking the pair of positions
-`(x, X)` of a point `(x, y) ∈ D` and of its image `(X, Y) = F(x, y)` maps `D` onto `W`, and at
-each such pair `S` has derivative `Y dX - y dx`. -/
+/-- $`S : \mathbb{R} \times \mathbb{R} \to \mathbb{R}` *generates* the map {lean}`F` of the plane on
+the set {lean}`D` over the set {lean}`W` of pairs of positions, in the strip convention
+$`y = -\partial_1 S`, $`Y = \partial_2 S`: taking the pair of positions $`(x, X)` of a point
+$`(x, y) \in D` and of its image $`(X, Y) = F(x, y)` maps {lean}`D` onto {lean}`W`, and at each such
+pair {lean}`S` has derivative $`Y\,dX - y\,dx`. -/
 structure IsStripGenerating (S : ℝ × ℝ → ℝ) (F : ℝ × ℝ → ℝ × ℝ) (D W : Set (ℝ × ℝ)) :
     Prop where
-  /-- The pair of positions of a point of `D` and of its image lies in `W`. -/
+  /-- The pair of positions of a point of {lean}`D` and of its image lies in {lean}`W`. -/
   mapsTo : Set.MapsTo (fun p ↦ (p.1, (F p).1)) D W
-  /-- Every point of `W` is the pair of positions of a point of `D` and of its image. -/
+  /-- Every point of {lean}`W` is the pair of positions of a point of {lean}`D` and of its image. -/
   surjOn : Set.SurjOn (fun p ↦ (p.1, (F p).1)) D W
-  /-- At the pair of positions of `p ∈ D`, `S` has derivative `Y dX - y dx`, where `(x, y) = p`
-  and `(X, Y) = F p`. -/
+  /-- At the pair of positions of $`p \in D`, {lean}`S` has derivative $`Y\,dX - y\,dx`, where
+  $`(x, y) = p` and $`(X, Y) = F(p)`. -/
   hasFDerivAt : ∀ p ∈ D, HasFDerivAt S ((F p).2 • snd ℝ ℝ ℝ - p.2 • fst ℝ ℝ ℝ) (p.1, (F p).1)
 
 namespace IsStripGenerating
 
 variable {S : ℝ × ℝ → ℝ} {F : ℝ × ℝ → ℝ × ℝ} {D W : Set (ℝ × ℝ)} {x : ℝ × ℝ}
 
-/-- A generating function is differentiable at every pair of positions in `W`. -/
+/-- A generating function is differentiable at every pair of positions in {lean}`W`. -/
 theorem differentiableAt (h : IsStripGenerating S F D W) (hx : x ∈ W) :
     DifferentiableAt ℝ S x := by
   obtain ⟨p, hp, rfl⟩ := h.surjOn hx
   exact (h.hasFDerivAt p hp).differentiableAt
 
-/-- Over each pair of positions in `W`, the source point lies in `D`. -/
+/-- Over each pair of positions in {lean}`W`, the source point lies in {lean}`D`. -/
 theorem stripGeneratingSource_mem (h : IsStripGenerating S F D W) (hx : x ∈ W) :
     stripGeneratingSource S x ∈ D := by
   obtain ⟨p, hp, rfl⟩ := h.surjOn hx
   rwa [stripGeneratingSource_eq_of_hasFDerivAt (h.hasFDerivAt p hp)]
 
-/-- Over each pair of positions in `W`, the map sends the source point to the target point. -/
+/-- Over each pair of positions in {lean}`W`, the map sends the source point to the target point. -/
 theorem apply_stripGeneratingSource (h : IsStripGenerating S F D W) (hx : x ∈ W) :
     F (stripGeneratingSource S x) = stripGeneratingTarget S x := by
   obtain ⟨p, hp, rfl⟩ := h.surjOn hx
@@ -241,8 +254,8 @@ end IsStripGenerating
 
 variable {S : ZMod N → ℝ × ℝ → ℝ} {F : ZMod N → ℝ × ℝ → ℝ × ℝ} {D W : ZMod N → Set (ℝ × ℝ)}
 
-/-- The **block** of configurations with edges in the sets `W_i`: the configurations `q` with
-`(q_i, q_(i+1)) ∈ W_i` for every `i`. -/
+/-- The *block* of configurations with edges in the sets $`W_i`: the configurations $`q` with
+$`(q_i, q_{i+1}) \in W_i` for every $`i`. -/
 def cyclicBlock (W : ZMod N → Set (ℝ × ℝ)) : Set (ZMod N → ℝ) :=
   {q | ∀ i, (q i, q (i + 1)) ∈ W i}
 
@@ -261,15 +274,16 @@ private theorem stripGeneratingSource_eq_of_chain
   rw [← (hz i).2]
   exact stripGeneratingSource_eq_of_hasFDerivAt ((hgen i).hasFDerivAt _ (hz i).1)
 
-/-- **The chain dictionary on the strip.** Let `S_i`, `i ∈ ℤ/N`, be real functions on `ℝ × ℝ`
-generating maps `F_i` of the plane on sets `D_i` over sets `W_i` in the convention
-`y = -∂₁ S_i`, `Y = ∂₂ S_i` (`TauCeti.IsStripGenerating`): every `p ∈ D_i` has its pair of
-positions `(p.1, (F_i p).1)` in `W_i`, at which `S_i` has derivative `Y dX - y dx` with
-`(x, y) = p` and `(X, Y) = F_i p`, and every point of `W_i` is such a pair of positions. Then
-taking positions is a bijection from the periodic chains `z_i ∈ D_i`, `F_i(z_i) = z_(i+1)`, onto
-the critical points of the cyclic action `Σ_i S_i(q_i, q_(i+1))` on the configurations with every
-edge `(q_i, q_(i+1))` in `W_i`. Its inverse sends a critical
-configuration to the source points `(q_i, -∂₁ S_i(q_i, q_(i+1)))`. -/
+/-- *The chain dictionary on the strip.* Let $`S_i`, $`i \in \mathbb{Z}/N`, be real functions on
+$`\mathbb{R} \times \mathbb{R}` generating maps $`F_i` of the plane on sets $`D_i` over sets $`W_i`
+in the convention $`y = -\partial_1 S_i`, $`Y = \partial_2 S_i` ({name}`TauCeti.IsStripGenerating`):
+every $`p \in D_i` has its pair of positions $`(p_1, F_i(p)_1)` in $`W_i`, at which $`S_i` has
+derivative $`Y\,dX - y\,dx` with $`(x, y) = p` and $`(X, Y) = F_i p`, and every point of $`W_i` is
+such a pair of positions. Then taking positions is a bijection from the periodic chains
+$`z_i \in D_i`, $`F_i(z_i) = z_{i+1}`, onto the critical points of the cyclic action
+$`\Sigma_i S_i(q_i, q_{i+1})` on the configurations with every edge $`(q_i, q_{i+1})` in $`W_i`. Its
+inverse sends a critical configuration to the source points $`(q_i, -\partial_1 S_i(q_i, q_{i+1}))`.
+-/
 theorem exists_equiv_periodic_of_isStripGenerating
     (hgen : ∀ i, IsStripGenerating (S i) (F i) (D i) (W i)) :
     ∃ e : {z : ZMod N → ℝ × ℝ // ∀ i, z i ∈ D i ∧ F i (z i) = z (i + 1)} ≃
@@ -315,24 +329,24 @@ theorem mk_eq_mk_iff_exists_forall_eq_add_intCast {ι : Type*} {q q' : ι → �
   constructor <;> intro h <;> linarith
 
 omit [NeZero N] in
-/-- The diagonal translate of a configuration by an integer `k`. -/
+/-- The diagonal translate of a configuration by an integer {lean}`k`. -/
 private theorem add_zsmul_one_apply (q : ZMod N → ℝ) (k : ℤ) (i : ZMod N) :
     (q + k • (1 : ZMod N → ℝ)) i = q i + k := by
   simp
 
 omit [NeZero N] in
-/-- **The block is invariant under the diagonal integers** when every `W_i` is invariant under the
-diagonal translation `(x, X) ↦ (x + 1, X + 1)`. -/
+/-- *The block is invariant under the diagonal integers* when every $`W_i` is invariant under the
+diagonal translation $`(x, X) \mapsto (x + 1, X + 1)`. -/
 theorem add_zsmul_one_mem_cyclicBlock_iff (hW : ∀ i x, x + (1, 1) ∈ W i ↔ x ∈ W i)
     (q : ZMod N → ℝ) (k : ℤ) : q + k • (1 : ZMod N → ℝ) ∈ cyclicBlock W ↔ q ∈ cyclicBlock W := by
   refine forall_congr' fun i ↦ ?_
   have hP : Function.Periodic (· ∈ W i) ((1, 1) : ℝ × ℝ) := fun x ↦ propext (hW i x)
   simpa [add_zsmul_one_apply] using Iff.of_eq (hP.zsmul k (q i, q (i + 1)))
 
-/-- Two periodic chains whose initial states differ by an integer horizontal translation `k` have
-positions differing by the diagonal translation by `k`: the translate by `k` of the positions of
-the first chain is a critical configuration, whose chain starts at the initial state of the second
-chain. -/
+/-- Two periodic chains whose initial states differ by an integer horizontal translation {lean}`k`
+have positions differing by the diagonal translation by {lean}`k`: the translate by {lean}`k` of the
+positions of the first chain is a critical configuration, whose chain starts at the initial state of
+the second chain. -/
 private theorem chain_fst_eq_add_of_eq_add
     (hgen : ∀ i, IsStripGenerating (S i) (F i) (D i) (W i))
     (hS : ∀ i, Function.Periodic (S i) (1, 1)) (hWper : ∀ i x, x + (1, 1) ∈ W i ↔ x ∈ W i)
@@ -359,13 +373,13 @@ private theorem chain_fst_eq_add_of_eq_add
   rw [← h]
   simp [r, he]
 
-/-- **The annulus point of a periodic chain determines it up to diagonal translation.** Let the
-`S_i` generate the maps `F_i` on the sets `D_i` over the `W_i` (`TauCeti.IsStripGenerating`), and
-let the `S_i` and `W_i` be invariant under the diagonal translation `(x, X) ↦ (x + 1, X + 1)`.
-Then two periodic chains `z`, `z'` of the `F_i` have the same initial annulus point,
-`(x_0 mod 1, y_0) = (x'_0 mod 1, y'_0)`, exactly when their positions differ by a diagonal
-integer translation, that is, have the same image in the quotient of `ℤ/N → ℝ` by the diagonal
-integers. -/
+/-- *The annulus point of a periodic chain determines it up to diagonal translation.* Let the $`S_i`
+generate the maps $`F_i` on the sets $`D_i` over the $`W_i` ({name}`TauCeti.IsStripGenerating`), and
+let the $`S_i` and $`W_i` be invariant under the diagonal translation
+$`(x, X) \mapsto (x + 1, X + 1)`. Then two periodic chains {lean}`z`, {lean}`z'` of the $`F_i` have
+the same initial annulus point, $`(x_0 \bmod 1, y_0) = (x'_0 \bmod 1, y'_0)`, exactly when their
+positions differ by a diagonal integer translation, that is, have the same image in the quotient of
+$`\mathbb{Z}/N \to \mathbb{R}` by the diagonal integers. -/
 theorem prodMap_coe_eq_prodMap_coe_iff_mk_eq_mk_of_isStripGenerating
     (hgen : ∀ i, IsStripGenerating (S i) (F i) (D i) (W i))
     (hS : ∀ i, Function.Periodic (S i) (1, 1)) (hWper : ∀ i x, x + (1, 1) ∈ W i ↔ x ∈ W i)
@@ -394,14 +408,14 @@ theorem prodMap_coe_eq_prodMap_coe_iff_mk_eq_mk_of_isStripGenerating
     rw [QuotientAddGroup.eq, AddSubgroup.mem_zmultiples_iff]
     exact ⟨k, by simp⟩
 
-/-- **Distinct critical points on the diagonal quotient give distinct annulus fixed points.**
-Under the hypotheses of
-`TauCeti.prodMap_coe_eq_prodMap_coe_iff_mk_eq_mk_of_isStripGenerating`, let `q` and `q'` be
-critical configurations of the cyclic action with edges in the `W_i` whose images in the quotient
-of `ℤ/N → ℝ` by the diagonal integers are distinct. Then they are the positions of periodic chains
-`z`, `z'` of the `F_i` whose initial states are distinct points `(x_0 mod 1, y_0)` of the annulus.
-These chains record fixed points `z_0`, `z'_0` of the composite `F_(N-1) ∘ ⋯ ∘ F_0`, with their
-intermediate states, which are not deck translates of each other. -/
+/-- *Distinct critical points on the diagonal quotient give distinct annulus fixed points.* Under
+the hypotheses of {name}`TauCeti.prodMap_coe_eq_prodMap_coe_iff_mk_eq_mk_of_isStripGenerating`, let
+{lean}`q` and {lean}`q'` be critical configurations of the cyclic action with edges in the $`W_i`
+whose images in the quotient of $`\mathbb{Z}/N \to \mathbb{R}` by the diagonal integers are
+distinct. Then they are the positions of periodic chains $`z`, $`z'` of the $`F_i` whose initial
+states are distinct points $`(x_0 \bmod 1, y_0)` of the annulus. These chains record fixed points
+$`z_0`, $`z'_0` of the composite $`F_{N-1} \circ \cdots \circ F_0`, with their intermediate states,
+which are not deck translates of each other. -/
 theorem exists_periodic_prodMap_coe_ne_of_isStripGenerating
     (hgen : ∀ i, IsStripGenerating (S i) (F i) (D i) (W i))
     (hS : ∀ i, Function.Periodic (S i) (1, 1)) (hWper : ∀ i x, x + (1, 1) ∈ W i ↔ x ∈ W i)

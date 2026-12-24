@@ -29,7 +29,8 @@ finite-dimensional real vector space $`V` and the domain any locally compact Hau
 with a measure that is positive on open sets and finite on compact sets. The complex structures on
 $`V` form a $`C^n` family $`J : X \to \operatorname{AlmostComplexStructure}(V)` indexed by a
 finite-dimensional real vector space $`X`, and the other inputs are maps $`u : S \to X`,
-$`w : S \to V` and a covector field $`\eta : S \to (V \to_{L[\mathbb{R}]} \mathbb{R})`, continuous near a point $`z_0`. Write the
+$`w : S \to V` and a covector field $`\eta : S \to (V \to_{L[\mathbb{R}]} \mathbb{R})`,
+continuous near a point $`z_0`. Write the
 injective point condition as $`\operatorname{comap}(u, \mathcal{N}(u(z_0))) \le \mathcal{N}(z_0)`;
 for a continuous map on a compact domain whose fibre over $`u z_0` is $`\{z_0\}` it follows from
 {name}`IsClosedMap.comap_nhds_le` and {name}`nhdsSet_singleton`. If $`w z_0 \ne 0` and

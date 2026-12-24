@@ -7,38 +7,47 @@ module
 
 public import TauCeti.Geometry.Manifold.Morse.LocalDiffeomorph
 public import TauCeti.Geometry.Symplectic.Coadjoint.Map
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Heights on coadjoint orbits along homomorphisms of Lie groups
 
-Let `φ : K →* G` be a homomorphism of real Lie groups with finite-dimensional boundaryless models
-whose differential `dφ : 𝔨 → 𝔤` at the identity is surjective, and let `ν ∈ 𝔤*`. The map
-`Φ : [k] ↦ [φ k]` from the coadjoint orbit of `ν ∘ dφ ∈ 𝔨*` to the coadjoint orbit of `ν` is a local
+Let $`\varphi : K \to G` be a homomorphism of real Lie groups with finite-dimensional boundaryless
+models whose differential $`d\varphi : \mathfrak{k} \to \mathfrak{g}` at the identity is surjective,
+and let $`\nu \in \mathfrak{g}^*`. The map $`\Phi : [k] \mapsto [\varphi k]` from the coadjoint
+orbit of $`\nu \circ d\varphi \in \mathfrak{k}^*` to the coadjoint orbit of $`\nu` is a local
 diffeomorphism pulling back the Kirillov–Kostant–Souriau form
-(`MonoidHom.coadjointOrbitQuotientMap`), and a symplectomorphism when `φ` meets every coset of
-`G_ν` (`MonoidHom.coadjointOrbitDiffeomorph`). The main example is a covering homomorphism
-`K → K ⧸ Γ` by a discrete central subgroup `Γ`, such as `SU(2) → SO(3)`: the two groups have
-different integral character lattices, but the same real coadjoint orbits.
+({name}`MonoidHom.coadjointOrbitQuotientMap`), and a symplectomorphism when $`\varphi` meets every
+coset of $`G_{\nu}` ({name}`MonoidHom.coadjointOrbitDiffeomorph`). The main example is a covering
+homomorphism $`K \to K / \Gamma` by a discrete central subgroup $`\Gamma`, such as
+$`\operatorname{SU}(2) \to \operatorname{SO}(3)`: the two groups have different integral character
+lattices, but the same real coadjoint orbits.
 
-This file shows that `Φ` carries the Morse theory of heights. For `ξ ∈ 𝔨` the height `f_ξ` on the
-orbit of `ν ∘ dφ` is the height of `dφ ξ` read through `Φ`,
+This file shows that $`\Phi` carries the Morse theory of heights. For $`\xi \in \mathfrak{k}` the
+height $`f_{\xi}` on the orbit of $`\nu \circ d\varphi` is the height of $`d\varphi(\xi)` read
+through $`\Phi`,
 
-`f_ξ = f_(dφ ξ) ∘ Φ`
+$`f_{\xi} = f_{d\varphi(\xi)} \circ \Phi`
 
-(`MonoidHom.orbitMap_comp_groupLieAlgebraMap_apply_eq_comp`), and since `dφ` is surjective every
-height on the orbit of `ν` arises in this way. Hence `Φ` matches the critical points
-(`MonoidHom.mem_criticalPoints_orbitMap_comp_groupLieAlgebraMap_apply_iff`), their nondegeneracy
-(`MonoidHom.isManifoldNondegenerateCriticalPoint_orbitMap_comp_groupLieAlgebraMap_apply_iff`) and
-their Morse indices (`MonoidHom.manifoldMorseIndex_orbitMap_comp_groupLieAlgebraMap_apply`), and
-heights are Morse on one orbit exactly when they are on the other, once `φ` meets every coset of
-`G_ν` (`MonoidHom.isMorse_orbitMap_comp_groupLieAlgebraMap_apply_iff`). In particular finite
-central coverings preserve the Morse indices of heights.
+({forward}`MonoidHom.orbitMap_comp_groupLieAlgebraMap_apply_eq_comp`), and since $`d\varphi` is
+surjective every height on the orbit of $`\nu` arises in this way. Hence $`\Phi` matches the
+critical points
+({forward}`MonoidHom.mem_criticalPoints_orbitMap_comp_groupLieAlgebraMap_apply_iff`), their
+nondegeneracy
+({forward}`MonoidHom.isManifoldNondegenerateCriticalPoint_orbitMap_comp_groupLieAlgebraMap_apply_iff`)
+and their Morse indices
+({forward}`MonoidHom.manifoldMorseIndex_orbitMap_comp_groupLieAlgebraMap_apply`), and heights are
+Morse on one orbit exactly when they are on the other, once $`\varphi` meets every coset of
+$`G_{\nu}` ({forward}`MonoidHom.isMorse_orbitMap_comp_groupLieAlgebraMap_apply_iff`). In particular
+finite central coverings preserve the Morse indices of heights.
 
 ## References
 
-* R. Bott, *An application of the Morse theory to the topology of Lie groups*, Bull. Soc. Math.
+* R. Bott, _An application of the Morse theory to the topology of Lie groups_, Bull. Soc. Math.
   France 84 (1956), 251–281.
-* A. A. Kirillov, *Lectures on the Orbit Method*, Graduate Studies in Mathematics 64, AMS, 2004,
+* A. A. Kirillov, _Lectures on the Orbit Method_, Graduate Studies in Mathematics 64, AMS, 2004,
   Section 1.2.
 -/
 
@@ -63,9 +72,9 @@ variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensi
   (ν : Dual ℝ (GroupLieAlgebra I G)) (ξ : GroupLieAlgebra J K)
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [FiniteDimensional ℝ F] [J.Boundaryless] in
-/-- **Heights along a homomorphism.** The height of `ξ ∈ 𝔨` on the coadjoint orbit of `ν ∘ dφ` is
-the height of `dφ ξ` on the coadjoint orbit of `ν`, read through the induced map
-`[k] ↦ [φ k]` of coadjoint orbits. -/
+/-- *Heights along a homomorphism.* The height of $`\xi \in \mathfrak{k}` on the coadjoint orbit of
+$`\nu \circ d\varphi` is the height of $`d\varphi(\xi)` on the coadjoint orbit of {lean}`ν`, read
+through the induced map $`[k] \mapsto [\varphi k]` of coadjoint orbits. -/
 theorem orbitMap_comp_groupLieAlgebraMap_apply_eq_comp :
     (fun x ↦ (coadjointRepresentation ℝ J K).orbitMap
         (ν.comp (φ.groupLieAlgebraMap J I).toLinearMap) x ξ) =
@@ -79,9 +88,10 @@ variable {ν ξ}
   {x : K ⧸ (coadjointRepresentation ℝ J K).stabilizer
     (ν.comp (φ.groupLieAlgebraMap J I).toLinearMap)}
 
-/-- **Critical points of heights along a homomorphism.** A point `x` of the coadjoint orbit of
-`ν ∘ dφ` is a critical point of the height of `ξ` exactly when its image `[φ k]` is a critical point
-of the height of `dφ ξ` on the coadjoint orbit of `ν`. -/
+/-- *Critical points of heights along a homomorphism.* A point {lean}`x` of the coadjoint orbit of
+$`\nu \circ d\varphi` is a critical point of the height of {lean}`ξ` exactly when its image
+$`[\varphi k]` is a critical point of the height of $`d\varphi(\xi)` on the coadjoint orbit of
+{lean}`ν`. -/
 theorem mem_criticalPoints_orbitMap_comp_groupLieAlgebraMap_apply_iff :
     x ∈ criticalPoints
         𝓘(ℝ, Subgroup.QuotientModelSpace J ((coadjointRepresentation ℝ J K).stabilizer
@@ -95,10 +105,10 @@ theorem mem_criticalPoints_orbitMap_comp_groupLieAlgebraMap_apply_iff :
   exact (φ.isLocalDiffeomorph_coadjointOrbitQuotientMap hdφ ν x).mem_criticalPoints_comp_iff
     (by simp)
 
-/-- **Nondegenerate critical points of heights along a homomorphism.** A point `x` of the
-coadjoint orbit of `ν ∘ dφ` is a nondegenerate critical point of the height of `ξ` exactly when its
-image `[φ k]` is a nondegenerate critical point of the height of `dφ ξ` on the coadjoint orbit of
-`ν`. -/
+/-- *Nondegenerate critical points of heights along a homomorphism.* A point {lean}`x` of the
+coadjoint orbit of $`\nu \circ d\varphi` is a nondegenerate critical point of the height of
+{lean}`ξ` exactly when its image $`[\varphi k]` is a nondegenerate critical point of the height of
+$`d\varphi(\xi)` on the coadjoint orbit of {lean}`ν`. -/
 theorem isManifoldNondegenerateCriticalPoint_orbitMap_comp_groupLieAlgebraMap_apply_iff :
     IsManifoldNondegenerateCriticalPoint
         𝓘(ℝ, Subgroup.QuotientModelSpace J ((coadjointRepresentation ℝ J K).stabilizer
@@ -113,10 +123,10 @@ theorem isManifoldNondegenerateCriticalPoint_orbitMap_comp_groupLieAlgebraMap_ap
   exact (φ.isLocalDiffeomorph_coadjointOrbitQuotientMap hdφ ν x
     ).isManifoldNondegenerateCriticalPoint_comp_iff (by simp)
 
-/-- **Morse indices of heights along a homomorphism.** At a critical point `x` of the height of `ξ`
-on the coadjoint orbit of `ν ∘ dφ`, its Morse index is the Morse index of the height of `dφ ξ` at
-the image `[φ k]` on the coadjoint orbit of `ν`. In particular a finite central covering preserves
-the Morse indices of heights. -/
+/-- *Morse indices of heights along a homomorphism.* At a critical point {lean}`x` of the height of
+{lean}`ξ` on the coadjoint orbit of $`\nu \circ d\varphi`, its Morse index is the Morse index of the
+height of $`d\varphi(\xi)` at the image $`[\varphi k]` on the coadjoint orbit of {lean}`ν`. In
+particular a finite central covering preserves the Morse indices of heights. -/
 theorem manifoldMorseIndex_orbitMap_comp_groupLieAlgebraMap_apply
     (hx : x ∈ criticalPoints
       𝓘(ℝ, Subgroup.QuotientModelSpace J ((coadjointRepresentation ℝ J K).stabilizer
@@ -138,9 +148,9 @@ theorem manifoldMorseIndex_orbitMap_comp_groupLieAlgebraMap_apply
     ((ν.contMDiff_orbitMap_coadjointRepresentation_apply _).contMDiffAt.of_le (by simp)) hcrit
 
 include hdφ in
-/-- **Morse heights pull back along a homomorphism.** If the height of `dφ ξ` is a Morse function
-on the coadjoint orbit of `ν`, then the height of `ξ` is a Morse function on the coadjoint orbit of
-`ν ∘ dφ`. -/
+/-- *Morse heights pull back along a homomorphism.* If the height of $`d\varphi(\xi)` is a Morse
+function on the coadjoint orbit of {lean}`ν`, then the height of {lean}`ξ` is a Morse function on
+the coadjoint orbit of $`\nu \circ d\varphi`. -/
 theorem isMorse_orbitMap_comp_groupLieAlgebraMap_apply
     (h : IsMorse 𝓘(ℝ, Subgroup.QuotientModelSpace I ((coadjointRepresentation ℝ I G).stabilizer ν))
       (fun y ↦ (coadjointRepresentation ℝ I G).orbitMap ν y (φ.groupLieAlgebraMap J I ξ))) :
@@ -153,10 +163,10 @@ theorem isMorse_orbitMap_comp_groupLieAlgebraMap_apply
   exact h.comp_isLocalDiffeomorph (φ.isLocalDiffeomorph_coadjointOrbitQuotientMap hdφ ν)
 
 include hdφ in
-/-- **Morse heights along a homomorphism meeting every coset.** If moreover `φ` meets every coset
-of `G_ν`, for instance if `φ` is surjective, then the height of `ξ` is a Morse function on the
-coadjoint orbit of `ν ∘ dφ` exactly when the height of `dφ ξ` is a Morse function on the coadjoint
-orbit of `ν`. -/
+/-- *Morse heights along a homomorphism meeting every coset.* If moreover {lean}`φ` meets every
+coset of $`G_{\nu}`, for instance if {lean}`φ` is surjective, then the height of {lean}`ξ` is a
+Morse function on the coadjoint orbit of $`\nu \circ d\varphi` exactly when the height of
+$`d\varphi(\xi)` is a Morse function on the coadjoint orbit of {lean}`ν`. -/
 theorem isMorse_orbitMap_comp_groupLieAlgebraMap_apply_iff
     (hφ : Surjective
       ((QuotientGroup.mk : G → G ⧸ (coadjointRepresentation ℝ I G).stabilizer ν) ∘ φ)) :

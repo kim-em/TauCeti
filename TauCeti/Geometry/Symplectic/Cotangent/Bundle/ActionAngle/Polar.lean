@@ -12,80 +12,90 @@ import TauCeti.Geometry.Manifold.LocalDiffeomorph.Composition
 import TauCeti.Geometry.Symplectic.Hamiltonian.CentralForce.Coordinates
 import TauCeti.LinearAlgebra.Determinant.Basic
 import TauCeti.LinearAlgebra.Determinant.Cons
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The punctured plane as a neighbourhood of the zero section of `T*S¹`
+# The punctured plane as a neighbourhood of the zero section of $`T\cdot S^1`
 
-Let `V` be a real inner product plane with an orthonormal basis `b`, so that `(V, dx ∧ dy)` is the
-standard symplectic plane in the coordinates `(x, y)` of `b`, and let `S¹ = ℝ / 2πℤ`, read as the
-one-dimensional torus `Fin 1 → AddCircle (2 * π)`, whose cotangent bundle carries the global
-action–angle coordinates `(θ, I)` of `TauCeti.CotangentBundle.actionAngleCover`, with canonical
-form `ω = dθ ∧ dI`. For a radial profile `h : ℝ → ℝ`, this file studies the map
+Let $`V` be a real inner product plane with an orthonormal basis $`b`, so that $`(V, dx \land dy)`
+is the standard symplectic plane in the coordinates $`(x, y)` of $`b`, and let
+$`S^1 = \mathbb{R} / 2\pi\mathbb{Z}`, read as the one-dimensional torus
+$`\operatorname{Fin}(1) \to \operatorname{AddCircle}(2\pi)`, whose cotangent bundle carries the
+global action–angle coordinates $`(\theta, I)` of {name}`TauCeti.CotangentBundle.actionAngleCover`,
+with canonical form $`\omega = d\theta \land dI`. For a radial profile
+$`h : \mathbb{R} \to \mathbb{R}`, this file studies the map
 
-`Φ_h : V → T*S¹`, `q ↦ h(‖q‖) dθ` at the polar angle `θ(q)`
+$`\Phi_h : V \to T\cdot S^1`, $`q \mapsto h(\|q\|)\, d\theta` at the polar angle $`\theta(q)`
 
-(`TauCeti.CotangentBundle.polarCovector`): in polar coordinates `q = r e_r(θ)` it is
-`(r, θ) ↦ (θ, I = h(r))`. Its actions are `h(‖q‖)`, so the circle `‖q‖ = c` goes to the zero
-section exactly when `h(c) = 0`, each point to the zero covector over its own angle.
+({forward}`TauCeti.CotangentBundle.polarCovector`): in polar coordinates $`q = r e_r(\theta)` it is
+$`(r, \theta) \mapsto (\theta, I = h(r))`. Its actions are $`h(\|q\|)`, so the circle $`\|q\| = c`
+goes to the zero section exactly when $`h(c) = 0`, each point to the zero covector over its own
+angle.
 
-Away from the origin, `Φ_h` pulls the canonical form back to a multiple of the area form:
+Away from the origin, $`\Phi_h` pulls the canonical form back to a multiple of the area form:
 
-`Φ_h^* (dθ ∧ dI) = -(h'(r) / r) dx ∧ dy`,  `r = ‖q‖`
+$`\Phi_h^* (d\theta \land dI) = -(h'(r) / r)\, dx \land dy`,  $`r = \|q\|`
 
-(`TauCeti.CotangentBundle.eval₂_symplecticForm_mfderiv_polarCovector`). Indeed
-`dx ∧ dy = r dr ∧ dθ` while `dθ ∧ d(h(r)) = -h'(r) dr ∧ dθ`. Hence `Φ_h` is symplectic on the
-punctured plane exactly when `h'(r) = -r` for every `r > 0`
-(`TauCeti.CotangentBundle.forall_eval₂_symplecticForm_mfderiv_polarCovector_eq_det_iff`).
+({forward}`TauCeti.CotangentBundle.eval₂_symplecticForm_mfderiv_polarCovector`). Indeed
+$`dx \land dy = r\, dr \land d\theta` while $`d\theta \land d(h(r)) = -h'(r)\, dr \land d\theta`.
+Hence $`\Phi_h` is symplectic on the punctured plane exactly when $`h'(r) = -r` for every $`r > 0`
+({forward}`TauCeti.CotangentBundle.forall_eval₂_symplecticForm_mfderiv_polarCovector_eq_det_iff`).
 
-For `h(r) = (1 - r²) / 2` this holds: the map `(r, θ) ↦ (θ, (1 - r²) / 2)` is symplectic and sends
-the unit circle, a Lagrangian curve of the plane, to the zero section
-(`TauCeti.CotangentBundle.eval₂_symplecticForm_mfderiv_polarCovector_one_sub_sq_div_two`). It is
-injective on the punctured plane, a local diffeomorphism there, and its image is the set
-`{I < 1 / 2}` of covectors with action less than `1 / 2`, which contains the zero section
-(`TauCeti.CotangentBundle.injOn_polarCovector_one_sub_sq_div_two`,
-`TauCeti.CotangentBundle.isLocalDiffeomorphAt_polarCovector_one_sub_sq_div_two`,
-`TauCeti.CotangentBundle.polarCovector_one_sub_sq_div_two_image_compl_zero`). So it identifies the
-punctured plane, a neighbourhood of the unit circle, symplectically with a neighbourhood of the
-zero section of `T*S¹`, sending each point of the circle to the zero covector over its angle: an
-explicit instance of Weinstein's Lagrangian neighbourhood theorem.
+For $`h(r) = (1 - r^2) / 2` this holds: the map $`(r, \theta) \mapsto (\theta, (1 - r^2) / 2)` is
+symplectic and sends the unit circle, a Lagrangian curve of the plane, to the zero section
+({forward}`TauCeti.CotangentBundle.eval₂_symplecticForm_mfderiv_polarCovector_one_sub_sq_div_two`).
+It is injective on the punctured plane, a local diffeomorphism there, and its image is the set
+$`\{I < 1 / 2\}` of covectors with action less than $`1 / 2`, which contains the zero section
+({forward}`TauCeti.CotangentBundle.injOn_polarCovector_one_sub_sq_div_two`,
+{forward}`TauCeti.CotangentBundle.isLocalDiffeomorphAt_polarCovector_one_sub_sq_div_two`,
+{forward}`TauCeti.CotangentBundle.polarCovector_one_sub_sq_div_two_image_compl_zero`). So it
+identifies the punctured plane, a neighbourhood of the unit circle, symplectically with a
+neighbourhood of the zero section of $`T\cdot S^1`, sending each point of the circle to the zero
+covector over its angle: an explicit instance of Weinstein's Lagrangian neighbourhood theorem.
 
-The profile `h(r) = 1 - r` also sends the unit circle to the zero section, and it agrees with
-`(1 - r²) / 2` to first order at `r = 1`. But it pulls `dθ ∧ dI` back to `(1 / r) dx ∧ dy`
-(`TauCeti.CotangentBundle.eval₂_symplecticForm_mfderiv_polarCovector_one_sub`), so it is symplectic
-only along the circle.
+The profile $`h(r) = 1 - r` also sends the unit circle to the zero section, and it agrees with
+$`(1 - r^2) / 2` to first order at $`r = 1`. But it pulls $`d\theta \land dI` back to
+$`(1 / r) dx \land dy`
+({forward}`TauCeti.CotangentBundle.eval₂_symplecticForm_mfderiv_polarCovector_one_sub`), so it is
+symplectic only along the circle.
 
 ## Main definitions
 
-* `TauCeti.CotangentBundle.polarCovector b h`: the covector `h(‖q‖) dθ` over the polar angle of `q`.
+* {forward}`TauCeti.CotangentBundle.polarCovector` applied to $`b` and $`h`: the covector
+  $`h(\|q\|)\, d\theta` over the polar angle of $`q`.
 
 ## Main results
 
-* `TauCeti.CotangentBundle.polarCovector_smul_polarRadialUnit`: in polar coordinates `Φ_h` is
-  `(r, θ) ↦ (θ, h(r))`.
-* `TauCeti.CotangentBundle.polarCovector_eq_zeroSection_iff`: `Φ_h` sends the circle `‖q‖ = c`
-  to the zero section exactly when `h(c) = 0`; when `h(r) = 0`,
-  `TauCeti.CotangentBundle.polarCovector_smul_polarRadialUnit_eq_zeroSection` sends `r e_r(θ)` to
-  the zero covector at `θ`.
-* `TauCeti.CotangentBundle.eval₂_symplecticForm_mfderiv_polarCovector`:
-  `Φ_h^* (dθ ∧ dI) = -(h'(r) / r) dx ∧ dy` on the punctured plane.
-* `TauCeti.CotangentBundle.forall_eval₂_symplecticForm_mfderiv_polarCovector_eq_det_iff`: `Φ_h` is
-  symplectic on the punctured plane exactly when `h'(r) = -r` for `r > 0`.
-* `TauCeti.CotangentBundle.contMDiffAt_polarCovector`,
-  `TauCeti.CotangentBundle.isLocalDiffeomorphAt_polarCovector`,
-  `TauCeti.CotangentBundle.injOn_polarCovector`,
-  `TauCeti.CotangentBundle.polarCovector_image_compl_zero`: smoothness, local diffeomorphism where
-  `h' ≠ 0`, injectivity for `h` injective on `(0, ∞)`, and the image of the punctured plane.
-* `TauCeti.CotangentBundle.eval₂_symplecticForm_mfderiv_polarCovector_one_sub_sq_div_two`,
-  `TauCeti.CotangentBundle.isLocalDiffeomorphAt_polarCovector_one_sub_sq_div_two`,
-  `TauCeti.CotangentBundle.injOn_polarCovector_one_sub_sq_div_two`,
-  `TauCeti.CotangentBundle.polarCovector_one_sub_sq_div_two_image_compl_zero`: the profile
-  `(1 - r²) / 2` identifies the punctured plane symplectically with `{I < 1 / 2}` in `T*S¹`.
-* `TauCeti.CotangentBundle.eval₂_symplecticForm_mfderiv_polarCovector_one_sub`: the profile
-  `1 - r` gives `(1 / r) dx ∧ dy`.
+* {forward}`TauCeti.CotangentBundle.polarCovector_smul_polarRadialUnit`: in polar coordinates
+  $`\Phi_h` is $`(r, \theta) \mapsto (\theta, h(r))`.
+* {forward}`TauCeti.CotangentBundle.polarCovector_eq_zeroSection_iff`: $`\Phi_h` sends the circle
+  $`\|q\| = c` to the zero section exactly when $`h(c) = 0`; when $`h(r) = 0`,
+  {forward}`TauCeti.CotangentBundle.polarCovector_smul_polarRadialUnit_eq_zeroSection` sends
+  $`r e_r(\theta)` to the zero covector at $`\theta`.
+* {forward}`TauCeti.CotangentBundle.eval₂_symplecticForm_mfderiv_polarCovector`:
+  $`\Phi_h^* (d\theta \land dI) = -(h'(r) / r)\, dx \land dy` on the punctured plane.
+* {forward}`TauCeti.CotangentBundle.forall_eval₂_symplecticForm_mfderiv_polarCovector_eq_det_iff`:
+  $`\Phi_h` is symplectic on the punctured plane exactly when $`h'(r) = -r` for $`r > 0`.
+* {forward}`TauCeti.CotangentBundle.contMDiffAt_polarCovector`,
+  {forward}`TauCeti.CotangentBundle.isLocalDiffeomorphAt_polarCovector`,
+  {forward}`TauCeti.CotangentBundle.injOn_polarCovector`,
+  {forward}`TauCeti.CotangentBundle.polarCovector_image_compl_zero`: smoothness, local
+  diffeomorphism where $`h' \ne 0`, injectivity for $`h` injective on $`(0, \infty)`, and the image
+  of the punctured plane.
+* {forward}`TauCeti.CotangentBundle.eval₂_symplecticForm_mfderiv_polarCovector_one_sub_sq_div_two`,
+  {forward}`TauCeti.CotangentBundle.isLocalDiffeomorphAt_polarCovector_one_sub_sq_div_two`,
+  {forward}`TauCeti.CotangentBundle.injOn_polarCovector_one_sub_sq_div_two`,
+  {forward}`TauCeti.CotangentBundle.polarCovector_one_sub_sq_div_two_image_compl_zero`: the profile
+  $`(1 - r^2) / 2` identifies the punctured plane symplectically with $`\{I < 1 / 2\}` in
+  $`T\cdot S^1`.
+* {forward}`TauCeti.CotangentBundle.eval₂_symplecticForm_mfderiv_polarCovector_one_sub`: the profile
+  $`1 - r` gives $`(1 / r) dx \land dy`.
 
 ## References
 
-* A. Cannas da Silva, *Lectures on Symplectic Geometry*, Lecture Notes in Mathematics 1764,
+* A. Cannas da Silva, _Lectures on Symplectic Geometry_, Lecture Notes in Mathematics 1764,
   Springer, 2001, Theorem 9.3 (Weinstein's Lagrangian neighbourhood theorem).
 -/
 
@@ -100,47 +110,49 @@ namespace TauCeti
 
 namespace CotangentBundle
 
-/-- The circle of angles has positive period `2π`. -/
+/-- The circle of angles has positive period $`2\pi`. -/
 local instance polarCovectorTwoPiPos : Fact (0 < 2 * π) := ⟨two_pi_pos⟩
 
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
   (b : OrthonormalBasis (Fin 2) ℝ V)
 
-/-- The covector `h(‖q‖) dθ` of the circle `S¹ = Fin 1 → AddCircle (2 * π)`, over the polar angle
-of `q` in the frame `(b₀, b₁)`: in polar coordinates `q = r e_r(θ)` it is the covector with angle
-`θ` and action `I = h(r)`. -/
+/-- The covector $`h(\|q\|)\, d\theta` of the circle $`S^1` = {lean}`Fin 1 → AddCircle (2 * π)`,
+over the polar angle of {lean}`q` in the frame $`(b_0, b_1)`: in polar coordinates
+$`q = r e_r(\theta)` it is the covector with angle $`\theta` and action $`I = h(r)`. -/
 def polarCovector (h : ℝ → ℝ) (q : V) :
     CotangentBundle (ModelWithCorners.pi fun _ : Fin 1 ↦ 𝓘(ℝ)) (Fin 1 → AddCircle (2 * π)) :=
   actionAngleCover (2 * π) (fun _ ↦ (polarAngle (b 0) (b 1) q).toReal, fun _ ↦ h ‖q‖)
 
-/-- The defining formula of `Φ_h`: the covector with angle the polar angle of `q` and action
-`h(‖q‖)`. -/
+/-- The defining formula of $`\Phi_h`: the covector with angle the polar angle of {lean}`q` and
+action $`h(\|q\|)`. -/
 theorem polarCovector_def (h : ℝ → ℝ) (q : V) :
     polarCovector b h q =
       actionAngleCover (2 * π) (fun _ ↦ (polarAngle (b 0) (b 1) q).toReal, fun _ ↦ h ‖q‖) :=
   (rfl)
 
-/-- The covector `Φ_h(q)` evaluates a tangent vector `v` of the circle as `h(‖q‖) v`. -/
+/-- The covector $`\Phi_h(q)` evaluates a tangent vector {lean}`v` of the circle as $`h(\|q\|) v`.
+-/
 @[simp]
 theorem polarCovector_snd_apply (h : ℝ → ℝ) (q : V) (v : Fin 1 → ℝ) :
     (polarCovector b h q).snd v = h ‖q‖ * v 0 := by
   rw [polarCovector_def, actionAngleCover_snd_apply, Fin.sum_univ_one]
 
-/-- The covector `Φ_h(q)` lies over the polar angle of `q`. -/
+/-- The covector $`\Phi_h(q)` lies over the polar angle of {lean}`q`. -/
 @[simp]
 theorem proj_polarCovector (h : ℝ → ℝ) (q : V) :
     (polarCovector b h q).proj =
       fun _ ↦ (((polarAngle (b 0) (b 1) q).toReal : ℝ) : AddCircle (2 * π)) := by
   rw [polarCovector, proj_actionAngleCover]
 
-/-- **The action of `Φ_h(q)` is `h(‖q‖)`.** -/
+/-- *The action of $`\Phi_h(q)` is $`h(\|q\|)`.* -/
 @[simp]
 theorem torusActions_polarCovector (h : ℝ → ℝ) (q : V) :
     torusActions (2 * π) (polarCovector b h q) = fun _ ↦ h ‖q‖ := by
   rw [polarCovector, torusActions_actionAngleCover]
 
-/-- **`Φ_h` sends the circle `‖q‖ = c` to the zero section exactly when `h(c) = 0`.** The covector
-`Φ_h(q)` is the zero covector over the polar angle of `q` exactly when `h(‖q‖) = 0`. -/
+/-- *$`\Phi_h` sends the circle $`\|q\| = c` to the zero section exactly when $`h(c) = 0`.* The
+covector $`\Phi_h(q)` is the zero covector over the polar angle of {lean}`q` exactly when
+$`h(\|q\|) = 0`. -/
 theorem polarCovector_eq_zeroSection_iff (h : ℝ → ℝ) (q : V) :
     polarCovector b h q =
         zeroSection ((Fin 1 → ℝ) →L[ℝ] ℝ)
@@ -162,8 +174,8 @@ theorem polarCovector_eq_zeroSection_iff (h : ℝ → ℝ) (q : V) :
 
 /-! ### Polar coordinates on the real cover -/
 
-/-- **`Φ_h` in polar coordinates.** For `r > 0`, `Φ_h(r e_r(θ))` is the covector with angle `θ`
-and action `h(r)`. -/
+/-- *$`\Phi_h` in polar coordinates.* For $`r > 0`, $`\Phi_h(r e_r(\theta))` is the covector with
+angle {lean}`θ` and action $`h(r)`. -/
 theorem polarCovector_smul_polarRadialUnit {r : ℝ} (hr : 0 < r) (θ : ℝ) (h : ℝ → ℝ) :
     polarCovector b h (r • polarRadialUnit (b 0) (b 1) θ) =
       actionAngleCover (2 * π) (fun _ ↦ θ, fun _ ↦ h r) := by
@@ -176,8 +188,8 @@ theorem polarCovector_smul_polarRadialUnit {r : ℝ} (hr : 0 < r) (θ : ℝ) (h 
   simp only [Pi.add_apply]
   linear_combination hk
 
-/-- **`Φ_h` sends the circle `‖q‖ = r` to the zero section, angle by angle.** When `h(r) = 0` for a
-radius `r > 0`, the covector `Φ_h(r e_r(θ))` is the zero covector at `θ`. -/
+/-- *$`\Phi_h` sends the circle $`\|q\| = r` to the zero section, angle by angle.* When $`h(r) = 0`
+for a radius $`r > 0`, the covector $`\Phi_h(r e_r(\theta))` is the zero covector at {lean}`θ`. -/
 theorem polarCovector_smul_polarRadialUnit_eq_zeroSection {h : ℝ → ℝ} {r : ℝ} (hr : 0 < r)
     (hh : h r = 0) (θ : ℝ) :
     polarCovector b h (r • polarRadialUnit (b 0) (b 1) θ) =
@@ -194,11 +206,11 @@ theorem polarCovector_smul_polarRadialUnit_eq_zeroSection {h : ℝ → ℝ} {r :
 
 /-! ### The pullback of the canonical form -/
 
-/-- The covector field `Φ_h` in polar coordinates, `(r, θ) ↦ (θ, I = h(r))`. -/
+/-- The covector field $`\Phi_h` in polar coordinates, $`(r, \theta) \mapsto (\theta, I = h(r))`. -/
 private def polarActionAngle (h : ℝ → ℝ) (x : ℝ × ℝ) : (Fin 1 → ℝ) × (Fin 1 → ℝ) :=
   (fun _ ↦ x.2, fun _ ↦ h x.1)
 
-/-- The derivative of `(r, θ) ↦ (θ, h(r))`: `(a, c) ↦ (c, h'(r) a)`. -/
+/-- The derivative of $`(r, \theta) \mapsto (\theta, h(r))`: $`(a, c) \mapsto (c, h'(r) a)`. -/
 private def polarActionAngleDeriv (h : ℝ → ℝ) (x : ℝ × ℝ) :
     ℝ × ℝ →L[ℝ] (Fin 1 → ℝ) × (Fin 1 → ℝ) :=
   (ContinuousLinearMap.pi fun _ : Fin 1 ↦ ContinuousLinearMap.snd ℝ ℝ ℝ).prod
@@ -210,8 +222,8 @@ private theorem hasFDerivAt_polarActionAngle {h : ℝ → ℝ} {x : ℝ × ℝ}
   refine (hasFDerivAt_pi'.2 fun _ ↦ hasFDerivAt_snd).prodMk (hasFDerivAt_pi'.2 fun _ ↦ ?_)
   exact (hh.hasDerivAt.comp_hasFDerivAt x hasFDerivAt_fst).congr_fderiv (by ext <;> simp)
 
-/-- `Φ_h` in polar coordinates `(r, θ) ↦ r e_r` agrees with `κ ∘ polarActionAngle` near every
-point with `r > 0`. -/
+/-- $`\Phi_h` in polar coordinates $`(r, \theta) \mapsto r e_r` agrees with $`\kappa \circ`
+{name}`polarActionAngle` near every point with $`r > 0`. -/
 private theorem polarCovector_comp_smul_polarRadialUnit_eventuallyEq {x : ℝ × ℝ} (hr : 0 < x.1)
     (h : ℝ → ℝ) :
     polarCovector b h ∘ (fun x : ℝ × ℝ ↦ x.1 • polarRadialUnit (b 0) (b 1) x.2) =ᶠ[nhds x]
@@ -219,8 +231,8 @@ private theorem polarCovector_comp_smul_polarRadialUnit_eventuallyEq {x : ℝ ×
   ((isOpen_lt continuous_const continuous_fst).eventually_mem hr).mono fun y hy ↦
     polarCovector_smul_polarRadialUnit b hy y.2 h
 
-/-- `Φ_h^* (dθ ∧ dI) = -(h'(r) / r) dx ∧ dy` at a point of polar coordinates `(r, θ)`, `r > 0`,
-on the images of tangent vectors under polar coordinates. -/
+/-- $`\Phi_h^* (d\theta \land dI) = -(h'(r) / r)\, dx \land dy` at a point of polar coordinates
+$`(r, \theta)`, $`r > 0`, on the images of tangent vectors under polar coordinates. -/
 private theorem eval₂_symplecticForm_mfderiv_polarCovector_smul_polarRadialUnit {h : ℝ → ℝ}
     {x : ℝ × ℝ} (hr : 0 < x.1) (hh : DifferentiableAt ℝ h x.1) (a c : ℝ × ℝ) :
     SmoothBundleForm.eval₂
@@ -265,9 +277,10 @@ private theorem eval₂_symplecticForm_mfderiv_polarCovector_smul_polarRadialUni
     ring
   simpa [polarActionAngleDeriv] using key
 
-/-- **The pullback of the canonical form.** Away from the origin, the map `Φ_h : q ↦ h(‖q‖) dθ`
-pulls the canonical form `dθ ∧ dI` of `T*S¹` back to `-(h'(r) / r) dx ∧ dy`, where `r = ‖q‖` and
-`dx ∧ dy` is the area form of the basis `b`. -/
+/-- *The pullback of the canonical form.* Away from the origin, the map
+$`\Phi_h : q \mapsto h(\|q\|)\, d\theta` pulls the canonical form $`d\theta \land dI` of
+$`T\cdot S^1` back to $`-(h'(r) / r) dx \land dy`, where $`r = \|q\|` and $`dx \land dy` is the area
+form of the basis {lean}`b`. -/
 theorem eval₂_symplecticForm_mfderiv_polarCovector {h : ℝ → ℝ} {q : V} (hq : q ≠ 0)
     (hh : DifferentiableAt ℝ h ‖q‖) (u v : TangentSpace 𝓘(ℝ, V) q) :
     SmoothBundleForm.eval₂
@@ -289,10 +302,10 @@ theorem eval₂_symplecticForm_mfderiv_polarCovector {h : ℝ → ℝ} {q : V} (
   obtain ⟨c, rfl⟩ := hsurj v
   exact eval₂_symplecticForm_mfderiv_polarCovector_smul_polarRadialUnit b hr hh a c
 
-/-- **`Φ_h` is symplectic exactly when `h'(r) = -r`.** For a profile `h` differentiable on
-`(0, ∞)`, the map `Φ_h` pulls the canonical form `dθ ∧ dI` of `T*S¹` back to the area form
-`dx ∧ dy` of the basis `b` at every point of the punctured plane exactly when `h'(r) = -r` for every
-`r > 0`. -/
+/-- *$`\Phi_h` is symplectic exactly when $`h'(r) = -r`.* For a profile {lean}`h` differentiable on
+$`(0, \infty)`, the map $`\Phi_h` pulls the canonical form $`d\theta \land dI` of $`T\cdot S^1` back
+to the area form $`dx \land dy` of the basis {lean}`b` at every point of the punctured plane exactly
+when $`h'(r) = -r` for every $`r > 0`. -/
 theorem forall_eval₂_symplecticForm_mfderiv_polarCovector_eq_det_iff {h : ℝ → ℝ}
     (hh : ∀ r, 0 < r → DifferentiableAt ℝ h r) :
     (∀ q : V, q ≠ 0 → ∀ u v : TangentSpace 𝓘(ℝ, V) q,
@@ -327,10 +340,10 @@ private theorem hasDerivAt_one_sub_sq_div_two (r : ℝ) :
   convert ((hasDerivAt_pow 2 r).const_sub 1).div_const 2 using 1
   ring
 
-/-- **The profile `(1 - r²) / 2` is symplectic.** The map `(r, θ) ↦ (θ, I = (1 - r²) / 2)` pulls
-the canonical form `dθ ∧ dI` of `T*S¹` back to the area form `dx ∧ dy` of the punctured plane. It
-sends the unit circle to the zero section
-(`TauCeti.CotangentBundle.polarCovector_eq_zeroSection_iff`). -/
+/-- *The profile $`(1 - r^2) / 2` is symplectic.* The map
+$`(r, \theta) \mapsto (\theta, I = (1 - r^2) / 2)` pulls the canonical form $`d\theta \land dI` of
+$`T\cdot S^1` back to the area form $`dx \land dy` of the punctured plane. It sends the unit circle
+to the zero section ({name}`TauCeti.CotangentBundle.polarCovector_eq_zeroSection_iff`). -/
 theorem eval₂_symplecticForm_mfderiv_polarCovector_one_sub_sq_div_two {q : V} (hq : q ≠ 0)
     (u v : TangentSpace 𝓘(ℝ, V) q) :
     SmoothBundleForm.eval₂
@@ -345,9 +358,9 @@ theorem eval₂_symplecticForm_mfderiv_polarCovector_one_sub_sq_div_two {q : V} 
     fun r _ ↦ (hasDerivAt_one_sub_sq_div_two r).differentiableAt).2
     (fun r _ ↦ (hasDerivAt_one_sub_sq_div_two r).deriv) q hq u v
 
-/-- **The profile `1 - r` is not symplectic off the unit circle.** Like the profile
-`(1 - r²) / 2`, the map `(r, θ) ↦ (θ, I = 1 - r)` sends the unit circle to the zero section, but it
-pulls the canonical form `dθ ∧ dI` back to `(1 / r) dx ∧ dy`. -/
+/-- *The profile $`1 - r` is not symplectic off the unit circle.* Like the profile $`(1 - r^2) / 2`,
+the map $`(r, \theta) \mapsto (\theta, I = 1 - r)` sends the unit circle to the zero section, but it
+pulls the canonical form $`d\theta \land dI` back to $`(1 / r) dx \land dy`. -/
 theorem eval₂_symplecticForm_mfderiv_polarCovector_one_sub {q : V} (hq : q ≠ 0)
     (u v : TangentSpace 𝓘(ℝ, V) q) :
     SmoothBundleForm.eval₂
@@ -365,7 +378,7 @@ theorem eval₂_symplecticForm_mfderiv_polarCovector_one_sub {q : V} (hq : q ≠
 
 /-! ### The neighbourhood of the unit circle -/
 
-/-- **`Φ_h` is smooth off the origin** wherever the profile `h` is smooth at `‖q‖`. -/
+/-- *$`\Phi_h` is smooth off the origin* wherever the profile {lean}`h` is smooth at $`\|q\|`. -/
 theorem contMDiffAt_polarCovector {h : ℝ → ℝ} {q : V} (hq : q ≠ 0)
     (hh : ContDiffAt ℝ ∞ h ‖q‖) :
     ContMDiffAt 𝓘(ℝ, V) ((ModelWithCorners.pi fun _ : Fin 1 ↦ 𝓘(ℝ)).prod
@@ -379,7 +392,8 @@ theorem contMDiffAt_polarCovector {h : ℝ → ℝ} {q : V} (hq : q ≠ 0)
   exact ((contMDiff_actionAngleCover (2 * π) _).comp x hg.contMDiffAt).congr_of_eventuallyEq
     (polarCovector_comp_smul_polarRadialUnit_eventuallyEq b hr h)
 
-/-- **`Φ_h` is injective on the punctured plane when `h` is injective on `(0, ∞)`.** -/
+/-- *$`\Phi_h` is injective on the punctured plane when {lean}`h` is injective on $`(0, \infty)`.*
+-/
 theorem injOn_polarCovector {h : ℝ → ℝ} (hh : InjOn h (Ioi 0)) :
     InjOn (polarCovector b h) {0}ᶜ := by
   intro q hq q' hq' hqq'
@@ -401,9 +415,9 @@ theorem injOn_polarCovector {h : ℝ → ℝ} (hh : InjOn h (Ioi 0)) :
   rw [← norm_smul_polarRadialUnit_of_coe_eq_polarAngle b hq (Real.Angle.coe_toReal _),
     ← norm_smul_polarRadialUnit_of_coe_eq_polarAngle b hq' (Real.Angle.coe_toReal _), hn, hθ]
 
-/-- **`Φ_h` is a local diffeomorphism where `h' ≠ 0`.** At `q ≠ 0` with `h` smooth near `‖q‖` and
-`h'(‖q‖) ≠ 0`, the pullback `-(h'(r) / r) dx ∧ dy` of `dθ ∧ dI` is nondegenerate, so the
-differential of `Φ_h` is injective. -/
+/-- *$`\Phi_h` is a local diffeomorphism where $`h' \ne 0`.* At $`q \ne 0` with {lean}`h` smooth
+near $`\|q\|` and $`h'(\|q\|) \ne 0`, the pullback $`-(h'(r) / r) dx \land dy` of
+$`d\theta \land dI` is nondegenerate, so the differential of $`\Phi_h` is injective. -/
 theorem isLocalDiffeomorphAt_polarCovector {h : ℝ → ℝ} {q : V} (hq : q ≠ 0)
     (hh : ∀ᶠ r in nhds ‖q‖, ContDiffAt ℝ ∞ h r) (hh' : deriv h ‖q‖ ≠ 0) :
     IsLocalDiffeomorphAt 𝓘(ℝ, V) ((ModelWithCorners.pi fun _ : Fin 1 ↦ 𝓘(ℝ)).prod
@@ -432,8 +446,8 @@ theorem isLocalDiffeomorphAt_polarCovector {h : ℝ → ℝ} {q : V} (hq : q ≠
     exact b.toBasis.eq_zero_of_forall_det_eq_zero h
   · simp [Module.finrank_eq_card_basis b.toBasis, ContinuousLinearMap.dual_finrank_eq]
 
-/-- **The image of the punctured plane.** `Φ_h` maps the punctured plane onto the covectors of
-`T*S¹` whose action is a value of `h` on `(0, ∞)`. -/
+/-- *The image of the punctured plane.* $`\Phi_h` maps the punctured plane onto the covectors of
+$`T\cdot S^1` whose action is a value of {lean}`h` on $`(0, \infty)`. -/
 theorem polarCovector_image_compl_zero (h : ℝ → ℝ) :
     polarCovector b h '' {0}ᶜ = {z | torusActions (2 * π) z 0 ∈ h '' Ioi 0} := by
   ext z
@@ -454,23 +468,23 @@ theorem polarCovector_image_compl_zero (h : ℝ → ℝ) :
       · rw [Subsingleton.elim i 0]
         exact hz
 
-/-- **The profile `(1 - r²) / 2` is injective on the punctured plane.** -/
+/-- *The profile $`(1 - r^2) / 2` is injective on the punctured plane.* -/
 theorem injOn_polarCovector_one_sub_sq_div_two :
     InjOn (polarCovector b fun r ↦ (1 - r ^ 2) / 2) {0}ᶜ :=
   injOn_polarCovector b fun r hr r' hr' h ↦
     (sq_eq_sq₀ (le_of_lt hr) (le_of_lt hr')).1 (by linarith [h])
 
-/-- **The profile `(1 - r²) / 2` is a local diffeomorphism on the punctured plane.** -/
+/-- *The profile $`(1 - r^2) / 2` is a local diffeomorphism on the punctured plane.* -/
 theorem isLocalDiffeomorphAt_polarCovector_one_sub_sq_div_two {q : V} (hq : q ≠ 0) :
     IsLocalDiffeomorphAt 𝓘(ℝ, V) ((ModelWithCorners.pi fun _ : Fin 1 ↦ 𝓘(ℝ)).prod
       𝓘(ℝ, (Fin 1 → ℝ) →L[ℝ] ℝ)) ∞ (polarCovector b fun r ↦ (1 - r ^ 2) / 2) q :=
   isLocalDiffeomorphAt_polarCovector b hq (Filter.Eventually.of_forall fun _ ↦ by fun_prop)
     (by rw [(hasDerivAt_one_sub_sq_div_two _).deriv]; simpa using hq)
 
-/-- **The image of the punctured plane is `{I < 1 / 2}`.** The profile `(1 - r²) / 2` maps the
-punctured plane onto the covectors of `T*S¹` with action less than `1 / 2`. This set contains the
-zero section, and it is open since the action map is continuous
-(`TauCeti.CotangentBundle.contMDiff_torusActions`). -/
+/-- *The image of the punctured plane is $`\{I < 1 / 2\}`.* The profile $`(1 - r^2) / 2` maps the
+punctured plane onto the covectors of $`T\cdot S^1` with action less than $`1 / 2`. This set
+contains the zero section, and it is open since the action map is continuous
+({name}`TauCeti.CotangentBundle.contMDiff_torusActions`). -/
 theorem polarCovector_one_sub_sq_div_two_image_compl_zero :
     (polarCovector b fun r ↦ (1 - r ^ 2) / 2) '' {0}ᶜ =
       {z | torusActions (2 * π) z 0 < 1 / 2} := by

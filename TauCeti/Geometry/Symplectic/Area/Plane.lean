@@ -12,47 +12,52 @@ import TauCeti.Analysis.Complex.Conformal.Area
 import Mathlib.MeasureTheory.Measure.Lebesgue.Complex
 import Mathlib.Analysis.Calculus.Deriv.Shift
 import Mathlib.MeasureTheory.Integral.IntegralEqImproper
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite-energy planes in a symplectic vector space have zero area
 
-Let `(V, ω)` be a symplectic vector space and let `u : ℂ → V` be a `C²` map of finite energy, in
-the sense that `‖du‖²` is integrable over the plane. Then the symplectic area of `u` vanishes:
+Let $`(V, \omega)` be a symplectic vector space and let $`u : \mathbb{C} \to V` be a $`C^2` map of
+finite energy, in the sense that $`\|du\|^2` is integrable over the plane. Then the symplectic area
+of $`u` vanishes:
 
-`∫_ℂ ω(∂ₛu, ∂ₜu) = 0`
+$`\int_{\mathbb{C}} \omega(\partial_s u, \partial_t u) = 0`
 
-(`TauCeti.SymplecticForm.integral_fderiv_apply_eq_zero`). This is Stokes' formula on the sphere
-`ℂ ∪ {∞}` for the exact form `ω = dλ`, `λₓ = ½ ω(x, ·)`, but no extension of `u` across `∞` is
-assumed, and `u` need not be bounded. The area of the disc of radius `R` is the action of its
-boundary circle for `λ`, that is half the integral of `ω(u, ∂_θ u)` along that circle
-(`TauCeti.SymplecticForm.integral_fderiv_apply_closedBall`). In the coordinate `w = z⁻¹` at
-infinity the map `w ↦ u w⁻¹` has finite energy on the punctured unit disc, because the inversion
-is conformal (`TauCeti.integrableOn_norm_fderiv_comp_inv_sq_iff`), and its circle of radius `r` is
-the circle of `u` of radius `r⁻¹` traversed backwards
-(`TauCeti.SymplecticForm.integral_apply_deriv_comp_inv_circleMap`). Finite energy near the
+({forward}`TauCeti.SymplecticForm.integral_fderiv_apply_eq_zero`). This is Stokes' formula on the
+sphere $`\mathbb{C} \cup \{\infty\}` for the exact form $`\omega = d\lambda`,
+$`\lambda_x = \tfrac{1}{2} \omega(x, \cdot)`, but no extension of $`u` across $`\infty` is assumed,
+and $`u` need not be bounded. The area of the disc of radius $`R` is the action of its boundary
+circle for $`\lambda`, that is half the integral of $`\omega(u, \partial_\theta u)` along that
+circle ({name}`TauCeti.SymplecticForm.integral_fderiv_apply_closedBall`). In the coordinate
+$`w = z^{-1}` at infinity the map $`w \mapsto u w^{-1}` has finite energy on the punctured unit
+disc, because the inversion is conformal ({name}`TauCeti.integrableOn_norm_fderiv_comp_inv_sq_iff`),
+and its circle of radius $`r` is the circle of $`u` of radius $`r^{-1}` traversed backwards
+({forward}`TauCeti.SymplecticForm.integral_apply_deriv_comp_inv_circleMap`). Finite energy near the
 puncture gives arbitrarily small circles with arbitrarily small action
-(`TauCeti.SymplecticForm.exists_tendsto_integral_apply_circleMap_nhds_zero`). So `u` has
+({name}`TauCeti.SymplecticForm.exists_tendsto_integral_apply_circleMap_nhds_zero`). So $`u` has
 arbitrarily large circles with arbitrarily small action, and the areas of the discs they bound
 converge to the total area.
 
-The same holds in the real coordinates `ℝ × ℝ ≃ ℂ` used for Floer equations
-(`TauCeti.SymplecticForm.integral_fderiv_stdComplexLine_eq_zero`). Since the area density of a
-pseudoholomorphic map is nonnegative, it follows that finite-energy pseudoholomorphic planes in a
-symplectic vector space are constant; this consequence is proved in
-`TauCeti.Geometry.Symplectic.JHolomorphic.Energy.Rigidity`.
+The same holds in the real coordinates $`\mathbb{R} \times \mathbb{R} \simeq \mathbb{C}` used for
+Floer equations ({forward}`TauCeti.SymplecticForm.integral_fderiv_stdComplexLine_eq_zero`). Since
+the area density of a pseudoholomorphic map is nonnegative, it follows that finite-energy
+pseudoholomorphic planes in a symplectic vector space are constant; this consequence is proved in
+{module -checked}`TauCeti.Geometry.Symplectic.JHolomorphic.Energy.Rigidity`.
 
 ## Main results
 
-* `TauCeti.SymplecticForm.integral_apply_deriv_comp_inv_circleMap`: inversion reverses the
+* {forward}`TauCeti.SymplecticForm.integral_apply_deriv_comp_inv_circleMap`: inversion reverses the
   boundary circles.
-* `TauCeti.SymplecticForm.integral_fderiv_apply_eq_zero`: a `C²` finite-energy map `ℂ → V` has
-  zero symplectic area.
-* `TauCeti.SymplecticForm.integral_fderiv_stdComplexLine_eq_zero`: the same for maps
-  `ℝ × ℝ → V`.
+* {forward}`TauCeti.SymplecticForm.integral_fderiv_apply_eq_zero`: a $`C^2` finite-energy map
+  $`\mathbb{C} \to V` has zero symplectic area.
+* {forward}`TauCeti.SymplecticForm.integral_fderiv_stdComplexLine_eq_zero`: the same for maps
+  $`\mathbb{R} \times \mathbb{R} \to V`.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, 2nd ed., Section 4.1
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, 2nd ed., Section 4.1
   (energy and area) and Section 4.5 (the end of a finite-energy plane).
 -/
 
@@ -70,9 +75,10 @@ namespace SymplecticForm
 variable [FiniteDimensional ℝ V]
 
 omit [FiniteDimensional ℝ V] in
-/-- **Inversion reverses the boundary circles.** The circle of radius `r` of `w ↦ u w⁻¹` is the
-circle of radius `r⁻¹` of `u` traversed backwards, so the integrals of `ω(u, ∂_θ u)` along them,
-twice their actions for the primitive `λₓ = ½ ω(x, ·)`, are opposite. -/
+/-- *Inversion reverses the boundary circles.* The circle of radius {lean}`r` of
+$`w \mapsto u w^{-1}` is the circle of radius $`r^{-1}` of {lean}`u` traversed backwards, so the
+integrals of $`\omega(u, \partial_\theta u)` along them, twice their actions for the primitive
+$`\lambda_x = \tfrac{1}{2} \omega(x, \cdot)`, are opposite. -/
 theorem integral_apply_deriv_comp_inv_circleMap (ω : SymplecticForm V) (u : ℂ → V) (r : ℝ) :
     ∫ θ in -π..π, ω (u (circleMap 0 r θ)⁻¹) (deriv (fun θ ↦ u (circleMap 0 r θ)⁻¹) θ) =
       -∫ θ in -π..π, ω (u (circleMap 0 r⁻¹ θ)) (deriv (fun θ ↦ u (circleMap 0 r⁻¹ θ)) θ) := by
@@ -81,10 +87,10 @@ theorem integral_apply_deriv_comp_inv_circleMap (ω : SymplecticForm V) (u : ℂ
     intervalIntegral.integral_comp_neg (fun θ ↦ ω (u (circleMap 0 r⁻¹ θ))
       (deriv (fun θ ↦ u (circleMap 0 r⁻¹ θ)) θ)), neg_neg]
 
-/-- **A finite-energy plane has zero symplectic area.** For a `C²` map `u : ℂ → V` into a
-symplectic vector space with `‖du‖²` integrable over the plane, the integral of the area density
-`ω(∂ₛu, ∂ₜu)` over the plane is zero. No boundedness of `u` and no extension across `∞` is
-assumed. -/
+/-- *A finite-energy plane has zero symplectic area.* For a $`C^2` map $`u : \mathbb{C} \to V` into
+a symplectic vector space with $`\|du\|^2` integrable over the plane, the integral of the area
+density $`\omega(\partial_s u, \partial_t u)` over the plane is zero. No boundedness of {lean}`u`
+and no extension across $`\infty` is assumed. -/
 theorem integral_fderiv_apply_eq_zero (ω : SymplecticForm V) {u : ℂ → V} (hu : ContDiff ℝ 2 u)
     (henergy : Integrable fun z ↦ ‖fderiv ℝ u z‖ ^ 2) :
     ∫ z, ω (fderiv ℝ u z 1) (fderiv ℝ u z I) = 0 := by
@@ -117,9 +123,9 @@ theorem integral_fderiv_apply_eq_zero (ω : SymplecticForm V) {u : ℂ → V} (h
     ((aecover_closedBall (x := (0 : ℂ)) hR).integral_tendsto_of_countably_generated harea) ?_
   simpa only [hdisc, mul_zero] using haction.const_mul (1 / 2 : ℝ)
 
-/-- **A finite-energy plane has zero symplectic area, in real coordinates.** For a `C²` map
-`u : ℝ × ℝ → V` into a symplectic vector space with `‖du‖²` integrable over the plane, the
-integral of `ω(∂ₛu, ∂ₜu)` over the plane is zero. -/
+/-- *A finite-energy plane has zero symplectic area, in real coordinates.* For a $`C^2` map
+$`u : \mathbb{R} \times \mathbb{R} \to V` into a symplectic vector space with $`\|du\|^2` integrable
+over the plane, the integral of $`\omega(\partial_s u, \partial_t u)` over the plane is zero. -/
 theorem integral_fderiv_stdComplexLine_eq_zero (ω : SymplecticForm V) {u : ℝ × ℝ → V}
     (hu : ContDiff ℝ 2 u) (henergy : Integrable fun z ↦ ‖fderiv ℝ u z‖ ^ 2) :
     ∫ z, ω (fderiv ℝ u z stdComplexLineReal) (fderiv ℝ u z stdComplexLineImag) = 0 := by

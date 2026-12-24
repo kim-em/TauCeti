@@ -13,93 +13,101 @@ import TauCeti.Analysis.Calculus.Bilinear
 import TauCeti.Analysis.Calculus.FDeriv.Prod
 import TauCeti.Geometry.Manifold.MFDeriv.Chart.Basic
 import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.LeviCivita.Nondegenerate.Existence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The geodesic spray is the Lagrangian vector field of the kinetic energy
 
-Let `g` be a smooth symmetric nondegenerate metric on a finite-dimensional manifold `M`, of any
-signature (`TauCeti.Manifold.ContMDiffNondegenerateMetric`), and let
-`L(v) = ½ g(v, v)` be its kinetic Lagrangian (`TauCeti.mechanicalLagrangian g 0`). Its Legendre
-map `FL(v) = g(v, ·)` pulls the canonical symplectic form of `T*M` back to the Cartan two-form
-`ω_L` on `TM`, and the *Lagrangian vector field* is the Hamiltonian vector field `X_E` of the energy
-`E_L(v) = ½ g(v, v)` for `ω_L`, with `ι_(X_E) ω_L = dE_L`.
+Let $`g` be a smooth symmetric nondegenerate metric on a finite-dimensional manifold $`M`, of any
+signature ({name}`TauCeti.Manifold.ContMDiffNondegenerateMetric`), and let
+$`L(v) = \tfrac{1}{2} g(v, v)` be its kinetic Lagrangian ({name}`TauCeti.mechanicalLagrangian`
+applied to $`g` and $`0`). Its Legendre map $`FL(v) = g(v, \cdot)` pulls the canonical symplectic
+form of $`T\cdot M` back to the Cartan two-form $`\omega_L` on $`TM`, and the _Lagrangian vector
+field_ is the Hamiltonian vector field $`X_E` of the energy $`E_L(v) = \tfrac{1}{2} g(v, v)` for
+$`\omega_L`, with $`\iota_{X_E} \omega_L = dE_L`.
 
-This file proves that `X_E` is the spray of the Levi-Civita connection of `g`: read in the chart
-of `TM` at a tangent vector `v` at `x`, it is
+This file proves that $`X_E` is the spray of the Levi-Civita connection of $`g`: read in the chart
+of $`TM` at a tangent vector $`v` at $`x`, it is
 
-`X_E(v) = (v, -Γ_x(v, v))`,
+$`X_E(v) = (v, -\Gamma_x(v, v))`,
 
-where `Γ` is the Christoffel map of any Levi-Civita connection of `g` in the trivialization at `x`
-(`IsLeviCivitaConnection.hamiltonianVectorField_lagrangianEnergy_mechanicalLagrangian_zero`, in the
-namespace `TauCeti.Manifold.ContMDiffNondegenerateMetric` like the other results on `g`).
-The computation takes place in the chart at `v`, where `FL(q, u) = (q, G(q) u)` and
-`E_L(q, u) = ½ G(q)(u, u)` for the chart metric `G`. The canonical form gives
-`ω_L((a, b), (a', b')) = (G b' + DG(a') u)(a) - (G b + DG(a) u)(a')` at `(q, u)`, and metric
-compatibility in coordinates, `DG(a)(v, w) = G(Γ(v, a), w) + G(v, Γ(w, a))`, together with the
-symmetry of `G` and of `Γ` (torsion freeness) turns `ω_L((u, -Γ(u, u)), ·)` into `dE_L`
-(`IsLeviCivitaConnection.eval₂_cartanTwoForm_mechanicalLagrangian_zero`).
-This pointwise identity holds at boundary and corner points as well; identifying `X_E` itself uses
-the nondegeneracy of `ω_L`, which is known on boundaryless tangent bundles.
+where $`\Gamma` is the Christoffel map of any Levi-Civita connection of $`g` in the trivialization
+at $`x`
+({forward (full := TauCeti.Manifold.ContMDiffNondegenerateMetric.IsLeviCivitaConnection.hamiltonianVectorField_lagrangianEnergy_mechanicalLagrangian_zero)}`IsLeviCivitaConnection.hamiltonianVectorField_lagrangianEnergy_mechanicalLagrangian_zero`,
+in the namespace {name}`TauCeti.Manifold.ContMDiffNondegenerateMetric` like the other results on
+$`g`). The computation takes place in the chart at $`v`, where $`FL(q, u) = (q, G(q) u)` and
+$`E_L(q, u) = \tfrac{1}{2} G(q)(u, u)` for the chart metric $`G`. The canonical form gives
+$`\omega_L((a, b), (a', b')) = (G b' + DG(a') u)(a) - (G b + DG(a) u)(a')` at $`(q, u)`, and metric
+compatibility in coordinates, $`DG(a)(v, w) = G(\Gamma(v, a), w) + G(v, \Gamma(w, a))`, together
+with the symmetry of $`G` and of $`\Gamma` (torsion freeness) turns
+$`\omega_L((u, -\Gamma(u, u)), \cdot)` into $`dE_L`
+({forward (full := TauCeti.Manifold.ContMDiffNondegenerateMetric.IsLeviCivitaConnection.eval₂_cartanTwoForm_mechanicalLagrangian_zero)}`IsLeviCivitaConnection.eval₂_cartanTwoForm_mechanicalLagrangian_zero`).
+This pointwise identity holds at boundary and corner points as well; identifying $`X_E` itself uses
+the nondegeneracy of $`\omega_L`, which is known on boundaryless tangent bundles.
 
-For a Riemannian metric, given by the ambient Riemannian bundle instance, the Levi-Civita
-connection is Mathlib's `CovariantDerivative.leviCivitaConnection`, so the Lagrangian vector field
-of `½ ‖v‖²` is the geodesic spray `TauCeti.Manifold.geodesicSpray`
-(`TauCeti.hamiltonianVectorField_lagrangianEnergy_eq_geodesicSpray`). The Hamiltonian of this
-hyperregular Lagrangian is the kinetic energy `‖p‖² / 2` of covectors
-(`TauCeti.IsHyperregularLagrangian.hamiltonian_eq_kineticEnergy`, in
-`TauCeti.Geometry.Symplectic.Cotangent.Bundle.Legendre.Metric` with the hyperregularity and the
-Riesz identities of the Legendre map), so the Legendre map carries the
-geodesic spray to the cogeodesic field, the Hamiltonian vector field of the kinetic energy for the
-canonical symplectic form (`TauCeti.mfderiv_legendreMap_geodesicSpray`). Hence the metric geodesic
-flow is the kinetic Hamiltonian flow: a `C²` curve `γ` is a geodesic exactly when the Legendre
-transform `t ↦ g(γ'(t), ·)` of its velocity is an integral curve of the cogeodesic field.
-The equivalence also holds within any parameter set with unique derivatives
-(`TauCeti.isMIntegralCurveOn_legendreMap_comp_curveVelocityLiftWithin_iff`). These results
+For a Riemannian metric, given by the ambient Riemannian bundle instance, the Levi-Civita connection
+is Mathlib's {name}`CovariantDerivative.leviCivitaConnection`, so the Lagrangian vector field of
+$`\tfrac{1}{2} \|v\|^2` is the geodesic spray {name}`TauCeti.Manifold.geodesicSpray`
+({forward}`TauCeti.hamiltonianVectorField_lagrangianEnergy_eq_geodesicSpray`). The Hamiltonian of
+this hyperregular Lagrangian is the kinetic energy $`\|p\|^2 / 2` of covectors
+({name}`TauCeti.IsHyperregularLagrangian.hamiltonian_eq_kineticEnergy`, in
+{module}`TauCeti.Geometry.Symplectic.Cotangent.Bundle.Legendre.Metric` with the hyperregularity and
+the Riesz identities of the Legendre map), so the Legendre map carries the geodesic spray to the
+cogeodesic field, the Hamiltonian vector field of the kinetic energy for the canonical symplectic
+form ({forward}`TauCeti.mfderiv_legendreMap_geodesicSpray`). Hence the metric geodesic flow is the
+kinetic Hamiltonian flow: a $`C^2` curve $`\gamma` is a geodesic exactly when the Legendre transform
+$`t \mapsto g(\gamma'(t), \cdot)` of its velocity is an integral curve of the cogeodesic field. The
+equivalence also holds within any parameter set with unique derivatives
+({forward}`TauCeti.isMIntegralCurveOn_legendreMap_comp_curveVelocityLiftWithin_iff`). These results
 specialize the conjugacy of Lagrangian and Hamiltonian flows of a hyperregular Lagrangian
-(`TauCeti.IsHyperregularLagrangian.isMIntegralCurveOn_legendreMap_comp_iff`,
-`TauCeti.IsHyperregularLagrangian.legendreMap_flowOf_hamiltonianVectorField`). The Legendre map
-inverts the Riesz isomorphism and is isometric on fibres, so the flow results are also stated for
-an arbitrary initial covector `p`, whose geodesic starts with the Riesz dual of `p`. On a
+({name}`TauCeti.IsHyperregularLagrangian.isMIntegralCurveOn_legendreMap_comp_iff`,
+{name}`TauCeti.IsHyperregularLagrangian.legendreMap_flowOf_hamiltonianVectorField`). The Legendre
+map inverts the Riesz isomorphism and is isometric on fibres, so the flow results are also stated
+for an arbitrary initial covector $`p`, whose geodesic starts with the Riesz dual of $`p`. On a
 boundaryless manifold every kinetic Hamiltonian trajectory on a parameter set with unique
 derivatives projects to a geodesic there, and the Legendre map conjugates the maximal flows and
 their domains; no geodesic completeness is assumed.
 
 ## Main results
 
-In the namespace `TauCeti.Manifold.ContMDiffNondegenerateMetric`:
+In the namespace {name}`TauCeti.Manifold.ContMDiffNondegenerateMetric`:
 
-* `IsLeviCivitaConnection.hamiltonianVectorField_lagrangianEnergy_mechanicalLagrangian_zero`: the
-  Lagrangian vector field of the kinetic Lagrangian is the spray `(v, -Γ(v, v))`.
-* `hamiltonianVectorField_lagrangianEnergy_mechanicalLagrangian_zero`: on a boundaryless manifold,
-  the same formula with `Γ` the Christoffel symbols of the chart metric, with no connection given.
+* {forward (full := TauCeti.Manifold.ContMDiffNondegenerateMetric.IsLeviCivitaConnection.hamiltonianVectorField_lagrangianEnergy_mechanicalLagrangian_zero)}`IsLeviCivitaConnection.hamiltonianVectorField_lagrangianEnergy_mechanicalLagrangian_zero`:
+  the Lagrangian vector field of the kinetic Lagrangian is the spray $`(v, -\Gamma(v, v))`.
+* {forward (full := TauCeti.Manifold.ContMDiffNondegenerateMetric.hamiltonianVectorField_lagrangianEnergy_mechanicalLagrangian_zero)}`hamiltonianVectorField_lagrangianEnergy_mechanicalLagrangian_zero`:
+  on a boundaryless manifold, the same formula with $`\Gamma` the Christoffel symbols of the chart
+  metric, with no connection given.
 
-In the namespace `TauCeti`:
+In the namespace TauCeti:
 
-* `TauCeti.hamiltonianVectorField_lagrangianEnergy_eq_geodesicSpray`: for a Riemannian metric it is
-  the geodesic spray.
-* `TauCeti.isMIntegralCurve_curveVelocityLift_hamiltonianVectorField_iff`: a `C²` curve is a
-  geodesic exactly when its velocity lift is an integral curve of the Lagrangian vector field.
-* `TauCeti.mfderiv_legendreMap_geodesicSpray`: the Legendre map carries the geodesic spray to the
+* {forward}`TauCeti.hamiltonianVectorField_lagrangianEnergy_eq_geodesicSpray`: for a Riemannian
+  metric it is the geodesic spray.
+* {forward}`TauCeti.isMIntegralCurve_curveVelocityLift_hamiltonianVectorField_iff`: a $`C^2` curve
+  is a geodesic exactly when its velocity lift is an integral curve of the Lagrangian vector field.
+* {forward}`TauCeti.mfderiv_legendreMap_geodesicSpray`: the Legendre map carries the geodesic spray
+  to the cogeodesic field.
+* {forward}`TauCeti.isMIntegralCurve_legendreMap_comp_curveVelocityLift_iff`: a $`C^2` curve is a
+  geodesic exactly when the Legendre transform of its velocity lift is an integral curve of the
   cogeodesic field.
-* `TauCeti.isMIntegralCurve_legendreMap_comp_curveVelocityLift_iff`: a `C²` curve is a geodesic
-  exactly when the Legendre transform of its velocity lift is an integral curve of the
-  cogeodesic field.
-* `TauCeti.isMIntegralCurveOn_legendreMap_comp_curveVelocityLiftWithin_iff`: the equivalence on
-  parameter sets, including finite-lifetime geodesics.
-* `TauCeti.isGeodesicCurveOn_proj_of_isMIntegralCurveOn_kineticEnergy`: kinetic Hamiltonian
+* {forward}`TauCeti.isMIntegralCurveOn_legendreMap_comp_curveVelocityLiftWithin_iff`: the
+  equivalence on parameter sets, including finite-lifetime geodesics.
+* {forward}`TauCeti.isGeodesicCurveOn_proj_of_isMIntegralCurveOn_kineticEnergy`: kinetic Hamiltonian
   trajectories on parameter sets with unique derivatives project to geodesics there.
-* `TauCeti.legendreMap_flowOf_geodesicSpray` and
-  `TauCeti.mem_flowDomain_kineticEnergy_legendreMap_iff`: conjugacy of the maximal flows and
-  identification of their time domains with the maximal geodesic interval.
-* `TauCeti.flowOf_kineticEnergy`, `TauCeti.proj_flowOf_kineticEnergy` and
-  `TauCeti.mem_flowDomain_kineticEnergy_iff`: the kinetic Hamiltonian flow through an arbitrary
-  covector `p`, read through the maximal geodesic with initial velocity the Riesz dual of `p`.
+* {forward}`TauCeti.legendreMap_flowOf_geodesicSpray` and
+  {forward}`TauCeti.mem_flowDomain_kineticEnergy_legendreMap_iff`: conjugacy of the maximal flows
+  and identification of their time domains with the maximal geodesic interval.
+* {forward}`TauCeti.flowOf_kineticEnergy`, {forward}`TauCeti.proj_flowOf_kineticEnergy` and
+  {forward}`TauCeti.mem_flowDomain_kineticEnergy_iff`: the kinetic Hamiltonian flow through an
+  arbitrary covector $`p`, read through the maximal geodesic with initial velocity the Riesz dual of
+  $`p`.
 
 ## References
 
-* R. Abraham, J. E. Marsden, *Foundations of Mechanics*, 2nd ed., Benjamin/Cummings, 1978,
+* R. Abraham, J. E. Marsden, _Foundations of Mechanics_, 2nd ed., Benjamin/Cummings, 1978,
   Section 3.7 (the geodesic spray as the Lagrangian vector field of the kinetic energy).
-* J. E. Marsden, T. S. Ratiu, *Introduction to Mechanics and Symmetry*, 2nd ed., Texts in Applied
+* J. E. Marsden, T. S. Ratiu, _Introduction to Mechanics and Symmetry_, 2nd ed., Texts in Applied
   Mathematics 17, Springer, 1999, Section 7.5.
 -/
 
@@ -122,9 +130,9 @@ section Chart
 
 variable (g : Manifold.ContMDiffNondegenerateMetric (I := I) (M := M))
 
-/-- **The Legendre map of a mechanical Lagrangian in a chart.** Read in the preferred charts at
-`z` and at its Legendre transform, it is `(q, u) ↦ (q, G(q) u)`, for the chart metric `G` of
-`g` at `z.proj`. -/
+/-- *The Legendre map of a mechanical Lagrangian in a chart.* Read in the preferred charts at
+{lean}`z` and at its Legendre transform, it is $`(q, u) \mapsto (q, G(q) u)`, for the chart metric
+$`G` of {lean}`g` at {lean}`z.proj`. -/
 private theorem writtenInExtChartAt_legendreMap_mechanicalLagrangian (V : M → ℝ)
     (z : TangentBundle I M) {w : E × E} (hw : w ∈ (extChartAt I.tangent z).target) :
     writtenInExtChartAt I.tangent (I.prod 𝓘(ℝ, E →L[ℝ] ℝ)) z
@@ -139,7 +147,8 @@ private theorem writtenInExtChartAt_legendreMap_mechanicalLagrangian (V : M → 
   refine Prod.ext ((extChartAt I z.proj).right_inv hw1) (ContinuousLinearMap.ext fun u ↦ ?_)
   rw [g.chartMetric_apply hw1, ContinuousLinearMap.comp_apply, Trivialization.symmL_apply _ hb]
 
-/-- **The energy of the kinetic Lagrangian in a chart** is `(q, u) ↦ ½ G(q)(u, u)`. -/
+/-- *The energy of the kinetic Lagrangian in a chart* is $`(q, u) \mapsto \tfrac{1}{2} G(q)(u, u)`.
+-/
 private theorem writtenInExtChartAt_lagrangianEnergy_mechanicalLagrangian_zero
     (z : TangentBundle I M)
     {w : E × E} (hw : w ∈ (extChartAt I.tangent z).target) :
@@ -152,17 +161,17 @@ private theorem writtenInExtChartAt_lagrangianEnergy_mechanicalLagrangian_zero
     lagrangianEnergy_mechanicalLagrangian,
     g.chartMetric_apply (fst_mem_extChartAt_target z hw), Pi.zero_apply, add_zero]
 
-/-- The derivative of the Legendre map of a mechanical Lagrangian at `(x, u)`, read in charts:
-`(a, b) ↦ (a, G b + DG(a) u)` with `G` the chart metric at the chart image of `x`, `DG` its
-derivative and `u` the tangent coordinate. -/
+/-- The derivative of the Legendre map of a mechanical Lagrangian at $`(x, u)`, read in charts:
+$`(a, b) \mapsto (a, G b + DG(a) u)` with $`G` the chart metric at the chart image of {lean}`x`,
+$`DG` its derivative and {lean}`u` the tangent coordinate. -/
 private def legendreChartDeriv (x : M) (u : E) : E × E →L[ℝ] E × (E →L[ℝ] ℝ) :=
   (ContinuousLinearMap.fst ℝ E E).prod
     ((g.chartMetric x (extChartAt I x x)).comp (ContinuousLinearMap.snd ℝ E E) +
       ((fderivWithin ℝ (g.chartMetric x) (extChartAt I x).target
         (extChartAt I x x)).comp (ContinuousLinearMap.fst ℝ E E)).flip u)
 
-/-- The derivative of the energy of the kinetic Lagrangian at `(x, u)`, read in charts:
-`(a, b) ↦ ½ (G(u, b) + G(b, u) + DG(a)(u, u))`. -/
+/-- The derivative of the energy of the kinetic Lagrangian at $`(x, u)`, read in charts:
+$`(a, b) \mapsto \tfrac{1}{2} (G(u, b) + G(b, u) + DG(a)(u, u))`. -/
 private def energyChartDeriv (x : M) (u : E) : E × E →L[ℝ] ℝ :=
   (2⁻¹ : ℝ) • ((g.chartMetric x (extChartAt I x x) u).comp
       (ContinuousLinearMap.snd ℝ E E) +
@@ -192,7 +201,8 @@ private theorem energyChartDeriv_apply (x : M) (u : E) (w : E × E) :
     ContinuousLinearMap.flip_apply, ContinuousLinearMap.comp_apply,
     ContinuousLinearMap.coe_fst', ContinuousLinearMap.coe_snd']
 
-/-- The Legendre map of the kinetic Lagrangian has derivative `legendreChartDeriv` in charts. -/
+/-- The Legendre map of the kinetic Lagrangian has derivative {name}`legendreChartDeriv` in charts.
+-/
 private theorem hasMFDerivAt_legendreMap_mechanicalLagrangian_zero (z : TangentBundle I M) :
     HasMFDerivAt I.tangent (I.prod 𝓘(ℝ, E →L[ℝ] ℝ)) (legendreMap (mechanicalLagrangian g 0)) z
       (legendreChartDeriv g z.proj z.snd) := by
@@ -206,7 +216,7 @@ private theorem hasMFDerivAt_legendreMap_mechanicalLagrangian_zero (z : TangentB
     (contMDiff_legendreMap (m := 0) g.contMDiff_mechanicalLagrangian_zero (by simp) z).continuousAt
     hΦ fun _ hw ↦ writtenInExtChartAt_legendreMap_mechanicalLagrangian g 0 z hw
 
-/-- The energy of the kinetic Lagrangian has derivative `energyChartDeriv` in charts. -/
+/-- The energy of the kinetic Lagrangian has derivative {name}`energyChartDeriv` in charts. -/
 private theorem hasMFDerivAt_lagrangianEnergy_mechanicalLagrangian_zero (z : TangentBundle I M) :
     HasMFDerivAt I.tangent 𝓘(ℝ) (lagrangianEnergy (mechanicalLagrangian g 0)) z
       (energyChartDeriv g z.proj z.snd) := by
@@ -233,11 +243,12 @@ variable [FiniteDimensional ℝ E] {g : ContMDiffNondegenerateMetric (I := I) (M
   {cov : CovariantDerivative I E (fun x : M ↦ TangentSpace I x)}
 
 open Module in
-/-- **The spray of the Levi-Civita connection solves the Lagrangian equation of the kinetic
-energy.** For the kinetic Lagrangian `L(v) = ½ g(v, v)` of a nondegenerate metric `g` and a
-Levi-Civita connection of `g`, the vector `(v, -Γ_x(v, v))` at a tangent vector `v` at `x`, read in
-the chart of `TM` at `v` with `Γ` the Christoffel map in the trivialization at `x`, satisfies
-`ω_L((v, -Γ_x(v, v)), Y) = dE_L(Y)` for the Cartan two-form `ω_L` and the energy `E_L`. -/
+/-- *The spray of the Levi-Civita connection solves the Lagrangian equation of the kinetic energy.*
+For the kinetic Lagrangian $`L(v) = \tfrac{1}{2} g(v, v)` of a nondegenerate metric {lean}`g` and a
+Levi-Civita connection of {lean}`g`, the vector $`(v, -\Gamma_x(v, v))` at a tangent vector $`v` at
+$`x`, read in the chart of $`TM` at $`v` with $`\Gamma` the Christoffel map in the trivialization at
+$`x`, satisfies $`\omega_L((v, -\Gamma_x(v, v)), Y) = dE_L(Y)` for the Cartan two-form $`\omega_L`
+and the energy $`E_L`. -/
 theorem IsLeviCivitaConnection.eval₂_cartanTwoForm_mechanicalLagrangian_zero
     (hcov : g.IsLeviCivitaConnection cov)
     {ι : Type*} [Fintype ι] (basis : Basis ι ℝ E) (z : TangentBundle I M)
@@ -299,12 +310,12 @@ theorem IsLeviCivitaConnection.eval₂_cartanTwoForm_mechanicalLagrangian_zero
   ring
 
 open Module in
-/-- **The Lagrangian vector field of the kinetic energy is the spray of the Levi-Civita
-connection.** For the kinetic Lagrangian `L(v) = ½ g(v, v)` of a nondegenerate metric `g` on a
+/-- *The Lagrangian vector field of the kinetic energy is the spray of the Levi-Civita connection.*
+For the kinetic Lagrangian $`L(v) = \tfrac{1}{2} g(v, v)` of a nondegenerate metric {lean}`g` on a
 finite-dimensional manifold with boundaryless tangent bundle, the Hamiltonian vector field of the
-energy for the Cartan two-form is, at a tangent vector `v` at `x` and in the chart of `TM` at `v`,
-the vector `(v, -Γ_x(v, v))`, where `Γ` is the Christoffel map of a Levi-Civita connection of `g`
-in the trivialization at `x`. -/
+energy for the Cartan two-form is, at a tangent vector $`v` at $`x` and in the chart of $`TM` at
+$`v`, the vector $`(v, -\Gamma_x(v, v))`, where $`\Gamma` is the Christoffel map of a Levi-Civita
+connection of {lean}`g` in the trivialization at $`x`. -/
 theorem IsLeviCivitaConnection.hamiltonianVectorField_lagrangianEnergy_mechanicalLagrangian_zero
     [BoundarylessManifold I.tangent (TangentBundle I M)] (hcov : g.IsLeviCivitaConnection cov)
     {ι : Type*} [Fintype ι] (basis : Basis ι ℝ E) (z : TangentBundle I M) :
@@ -322,12 +333,12 @@ theorem IsLeviCivitaConnection.hamiltonianVectorField_lagrangianEnergy_mechanica
       (hcov.eval₂_cartanTwoForm_mechanicalLagrangian_zero basis))).symm z
 
 variable (g) in
-/-- **The Lagrangian vector field of the kinetic energy in chart Christoffel symbols.** For the
-kinetic Lagrangian `L(v) = ½ g(v, v)` of a nondegenerate metric `g` on a finite-dimensional
-boundaryless manifold, of any signature, the Hamiltonian vector field of the energy for the Cartan
-two-form is, at a tangent vector `v` at `x` and in the chart of `TM` at `v`, the vector
-`(v, -Γ(v, v))`, where `Γ` is the Christoffel symbol of the second kind of the chart metric at the
-chart image of `x`. -/
+/-- *The Lagrangian vector field of the kinetic energy in chart Christoffel symbols.* For the
+kinetic Lagrangian $`L(v) = \tfrac{1}{2} g(v, v)` of a nondegenerate metric {lean}`g` on a
+finite-dimensional boundaryless manifold, of any signature, the Hamiltonian vector field of the
+energy for the Cartan two-form is, at a tangent vector $`v` at $`x` and in the chart of $`TM` at
+$`v`, the vector $`(v, -\Gamma(v, v))`, where $`\Gamma` is the Christoffel symbol of the second kind
+of the chart metric at the chart image of $`x`. -/
 theorem hamiltonianVectorField_lagrangianEnergy_mechanicalLagrangian_zero [I.Boundaryless]
     (z : TangentBundle I M) :
     (cartanTwoForm (mechanicalLagrangian g 0)
@@ -357,9 +368,9 @@ section BoundarylessTangentBundle
 
 variable [BoundarylessManifold I.tangent (TangentBundle I M)]
 
-/-- **The geodesic spray is the Lagrangian vector field of the kinetic energy.** For the Lagrangian
-`½ ‖v‖²` of a Riemannian metric, the Hamiltonian vector field of the energy for the Cartan two-form
-is the geodesic spray. -/
+/-- *The geodesic spray is the Lagrangian vector field of the kinetic energy.* For the Lagrangian
+$`\tfrac{1}{2} \|v\|^2` of a Riemannian metric, the Hamiltonian vector field of the energy for the
+Cartan two-form is the geodesic spray. -/
 @[simp]
 theorem hamiltonianVectorField_lagrangianEnergy_eq_geodesicSpray :
     SmoothTwoForm.hamiltonianVectorField
@@ -377,8 +388,9 @@ theorem hamiltonianVectorField_lagrangianEnergy_eq_geodesicSpray :
   -- connection of the Riemannian metric is elaborated.
   rfl
 
-/-- **Geodesics are the motions of a free particle.** The velocity lift of a `C²` curve is an
-integral curve of the Lagrangian vector field of `½ ‖v‖²` exactly when the curve is a geodesic. -/
+/-- *Geodesics are the motions of a free particle.* The velocity lift of a $`C^2` curve is an
+integral curve of the Lagrangian vector field of $`\tfrac{1}{2} \|v\|^2` exactly when the curve is a
+geodesic. -/
 theorem isMIntegralCurve_curveVelocityLift_hamiltonianVectorField_iff
     {γ : ℝ → M} (hγ : ContMDiff 𝓘(ℝ) I 2 γ) :
     IsMIntegralCurve (curveVelocityLift I γ)
@@ -391,10 +403,10 @@ theorem isMIntegralCurve_curveVelocityLift_hamiltonianVectorField_iff
   rw [hamiltonianVectorField_lagrangianEnergy_eq_geodesicSpray]
   exact isMIntegralCurve_curveVelocityLift_iff hγ
 
-/-- **The Legendre map carries the geodesic spray to the cogeodesic field.** For the Lagrangian
-`½ ‖v‖²` of a Riemannian metric, the differential of the Legendre map `v ↦ ⟪v, ·⟫` sends the
-geodesic spray to the Hamiltonian vector field of the kinetic energy `‖p‖² / 2` for the canonical
-symplectic form of `T*M`. -/
+/-- *The Legendre map carries the geodesic spray to the cogeodesic field.* For the Lagrangian
+$`\tfrac{1}{2} \|v\|^2` of a Riemannian metric, the differential of the Legendre map
+$`v \mapsto \langle v, \cdot \rangle` sends the geodesic spray to the Hamiltonian vector field of
+the kinetic energy $`\|p\|^2 / 2` for the canonical symplectic form of $`T\cdot M`. -/
 theorem mfderiv_legendreMap_geodesicSpray
     (z : TangentBundle I M) :
     mfderiv I.tangent (I.prod 𝓘(ℝ, E →L[ℝ] ℝ))
@@ -430,7 +442,7 @@ theorem isMIntegralCurveOn_legendreMap_comp_iff_geodesicSpray
   exact h.isMIntegralCurveOn_legendreMap_comp_iff
     (ContMDiffNondegenerateMetric.ofRiemannianBundle I M).contMDiff_mechanicalLagrangian_zero
 
-/-- A `C²` curve is a geodesic on a parameter set with unique derivatives exactly when the
+/-- A $`C^2` curve is a geodesic on a parameter set with unique derivatives exactly when the
 Legendre transform of its within-velocity lift is an integral curve of the kinetic Hamiltonian
 vector field there. This includes finite-lifetime geodesics on incomplete manifolds. -/
 theorem isMIntegralCurveOn_legendreMap_comp_curveVelocityLiftWithin_iff
@@ -446,9 +458,10 @@ theorem isMIntegralCurveOn_legendreMap_comp_curveVelocityLiftWithin_iff
   rw [isMIntegralCurveOn_legendreMap_comp_iff_geodesicSpray]
   exact isMIntegralCurveOn_curveVelocityLiftWithin_iff hs hγ
 
-/-- **The geodesic flow is the cogeodesic flow.** A `C²` curve `γ` in a Riemannian manifold is a
-geodesic exactly when the Legendre transform `t ↦ ⟪γ'(t), ·⟫` of its velocity is an integral curve
-of the Hamiltonian vector field of the kinetic energy `‖p‖² / 2` on `T*M`. -/
+/-- *The geodesic flow is the cogeodesic flow.* A $`C^2` curve {lean}`γ` in a Riemannian manifold is
+a geodesic exactly when the Legendre transform $`t \mapsto \langle \gamma'(t), \cdot \rangle` of its
+velocity is an integral curve of the Hamiltonian vector field of the kinetic energy $`\|p\|^2 / 2`
+on $`T\cdot M`. -/
 theorem isMIntegralCurve_legendreMap_comp_curveVelocityLift_iff
     {γ : ℝ → M} (hγ : ContMDiff 𝓘(ℝ) I 2 γ) :
     IsMIntegralCurve
@@ -511,8 +524,8 @@ theorem flowOf_kineticEnergy (t : ℝ) (p : CotangentBundle I M) :
   rw [legendreMap_flowOf_geodesicSpray,
     legendreMap_mechanicalLagrangian_ofRiemannianBundle_rieszDual]
 
-/-- Projecting the kinetic Hamiltonian flow with initial covector `g(v, ·)` gives the maximal
-geodesic with initial data `(p, v)`. -/
+/-- Projecting the kinetic Hamiltonian flow with initial covector $`g(v, \cdot)` gives the maximal
+geodesic with initial data $`(p, v)`. -/
 theorem proj_flowOf_kineticEnergy_legendreMap
     (p : M) (v : TangentSpace I p) (t : ℝ) :
     (flowOf ((CotangentBundle.symplecticForm I M).hamiltonianVectorField
@@ -522,8 +535,8 @@ theorem proj_flowOf_kineticEnergy_legendreMap
           (TotalSpace.mk' E p v))).proj = maximalGeodesic I M p v t := by
   rw [← legendreMap_flowOf_geodesicSpray, proj_legendreMap, flowOf_apply, maximalGeodesic_def]
 
-/-- Projecting the kinetic Hamiltonian flow with initial covector `p` gives the maximal geodesic
-whose initial velocity is the Riesz dual of `p`. -/
+/-- Projecting the kinetic Hamiltonian flow with initial covector {lean}`p` gives the maximal
+geodesic whose initial velocity is the Riesz dual of {lean}`p`. -/
 theorem proj_flowOf_kineticEnergy (p : CotangentBundle I M) (t : ℝ) :
     (flowOf ((CotangentBundle.symplecticForm I M).hamiltonianVectorField
       (CotangentBundle.kineticEnergy I M)) t p).proj =
@@ -539,7 +552,7 @@ variable [I.Boundaryless]
 
 /-- Every integral curve of the kinetic Hamiltonian vector field on a parameter set with unique
 derivatives projects to a geodesic there; the integral-curve equation supplies the projection's
-`C²` regularity. -/
+$`C^2` regularity. -/
 theorem isGeodesicCurveOn_proj_of_isMIntegralCurveOn_kineticEnergy
     {δ : ℝ → CotangentBundle I M} {s : Set ℝ} (hs : UniqueDiffOn ℝ s)
     (hδ : IsMIntegralCurveOn δ ((CotangentBundle.symplecticForm I M).hamiltonianVectorField
@@ -556,8 +569,8 @@ theorem isGeodesicCurveOn_proj_of_isMIntegralCurveOn_kineticEnergy
   simpa only [Function.comp_apply, IsHyperregularLagrangian.proj_legendreDiffeomorph_symm_apply]
     using isGeodesicCurveOn_proj_of_isMIntegralCurveOn hs hγ
 
-/-- The kinetic Hamiltonian flow through the Legendre transform of `(p, v)` has exactly the
-maximal geodesic interval of `(p, v)` as its time domain. -/
+/-- The kinetic Hamiltonian flow through the Legendre transform of $`(p, v)` has exactly the
+maximal geodesic interval of $`(p, v)` as its time domain. -/
 theorem mem_flowDomain_kineticEnergy_legendreMap_iff
     (p : M) (v : TangentSpace I p) (t : ℝ) :
     (t, legendreMap
@@ -573,8 +586,8 @@ theorem mem_flowDomain_kineticEnergy_legendreMap_iff
     hamiltonianVectorField_lagrangianEnergy_eq_geodesicSpray, mem_flowDomain,
     maximalIntegralCurveInterval_geodesicSpray]
 
-/-- The kinetic Hamiltonian flow through a covector `p` has exactly the maximal geodesic interval
-of the Riesz dual of `p` as its time domain. -/
+/-- The kinetic Hamiltonian flow through a covector {lean}`p` has exactly the maximal geodesic
+interval of the Riesz dual of {lean}`p` as its time domain. -/
 theorem mem_flowDomain_kineticEnergy_iff (p : CotangentBundle I M) (t : ℝ) :
     (t, p) ∈ flowDomain ((CotangentBundle.symplecticForm I M).hamiltonianVectorField
         (CotangentBundle.kineticEnergy I M)) ↔

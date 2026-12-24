@@ -12,63 +12,70 @@ import TauCeti.Analysis.CStarAlgebra.Basic
 import TauCeti.Analysis.Matrix.UnitaryGroup.Basic
 import TauCeti.Geometry.Lie.Adjoint.Representation.Coadjoint.Stabilizer
 import TauCeti.LinearAlgebra.Matrix.Diagonal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The coadjoint stabilizers of the Lie group `U(n)` at diagonal covectors
+# The coadjoint stabilizers of the Lie group $`U(n)` at diagonal covectors
 
-Let `U(n) = unitary (Matrix ι ι ℂ)` be the unitary group with its native Lie-group structure, and
-read a covector `ν` on the matrix model `𝔲(n)` on the Lie algebra of `U(n)` through
-`TauCeti.unitaryLieAlgebraEquiv`. Every coadjoint orbit of `U(n)` passes through a diagonal
-covector `ν_s = ⟨diag(s), ·⟩` (`TauCeti.unitaryTorusDualInclusion`), the covector of the element
-`X = i diag(s)` of `𝔲(n)` under the invariant form `⟨X, Y⟩ = -Re tr(X Y)`. This file describes the
-stabilizer `U(n)_s` of `ν_s` under the coadjoint action, that is the centralizer of `X`.
+Let $`U(n) = \operatorname{unitary}(\operatorname{Matrix}(\iota, \iota, \mathbb{C}))` be the unitary
+group with its native Lie-group structure, and read a covector $`\nu` on the matrix model
+$`\mathfrak{u}(n)` on the Lie algebra of $`U(n)` through {name}`TauCeti.unitaryLieAlgebraEquiv`.
+Every coadjoint orbit of $`U(n)` passes through a diagonal covector
+$`\nu_s = \langle\operatorname{diag}(s), \cdot\rangle` ({name}`TauCeti.unitaryTorusDualInclusion`),
+the covector of the element $`X = i \operatorname{diag}(s)` of $`\mathfrak{u}(n)` under the
+invariant form $`\langle X, Y\rangle = -\operatorname{Re} tr(X Y)`. This file describes the
+stabilizer $`U(n)_s` of $`\nu_s` under the coadjoint action, that is the centralizer of $`X`.
 
-* **Block-diagonal matrices.** A unitary matrix `U` stabilizes `ν_s` exactly when its entries
-  `U_(j k)` vanish whenever `s_j ≠ s_k`
-  (`TauCeti.mem_stabilizer_coadjointRepresentation_unitaryTorusDualInclusion_comp_iff`): `U` is
-  block diagonal for the eigenspaces of `diag(s)`. The Lie algebra of `U(n)_s` has dimension the
-  number of ordered pairs `(j, k)` with `s_j = s_k`
-  (`TauCeti.finrank_lieSubalgebraOfSubgroup_stabilizer_unitaryTorusDualInclusion_comp_eq_card`).
-  The same condition says that `U` fixes `X = i diag(s)` under the adjoint action
-  (`TauCeti.mem_stabilizer_adjointRepresentation_symm_unitaryTorusLieMap_iff`), so the coadjoint
-  stabilizer of `ν_s` is the adjoint stabilizer of `X`
-  (`TauCeti.stabilizer_coadjointRepresentation_unitaryTorusDualInclusion_comp_eq`).
-* **Two eigenvalues.** If `s` takes two distinct values `a ≠ b`, on the images of `n` and `m`
-  under an equivalence `e : n ⊕ m ≃ ι`, then `U(n)_s` is the image of the block-diagonal embedding
-  `(A, B) ↦ diag(A, B)` of `U(n) × U(m)`, reindexed along `e`
-  (`TauCeti.stabilizer_coadjointRepresentation_unitaryTorusDualInclusion_comp_eq_range`). So
-  `U(n)_s ≅ U(n) × U(m)` as topological groups
-  (`TauCeti.unitaryBlockStabilizerContinuousMulEquiv`), and its Lie algebra has dimension
-  `|n|² + |m|²`
-  (`TauCeti.finrank_lieSubalgebraOfSubgroup_stabilizer_unitaryTorusDualInclusion_comp`).
+* *Block-diagonal matrices.* A unitary matrix $`U` stabilizes $`\nu_s` exactly when its entries
+  $`U_{j k}` vanish whenever $`s_j \ne s_k`
+  ({forward}`TauCeti.mem_stabilizer_coadjointRepresentation_unitaryTorusDualInclusion_comp_iff`):
+  $`U` is block diagonal for the eigenspaces of $`\operatorname{diag}(s)`. The Lie algebra of
+  $`U(n)_s` has dimension the number of ordered pairs $`(j, k)` with $`s_j = s_k`
+  ({forward}`TauCeti.finrank_lieSubalgebraOfSubgroup_stabilizer_unitaryTorusDualInclusion_comp_eq_card`).
+  The same condition says that $`U` fixes $`X = i \operatorname{diag}(s)` under the adjoint action
+  ({forward}`TauCeti.mem_stabilizer_adjointRepresentation_symm_unitaryTorusLieMap_iff`), so the
+  coadjoint stabilizer of $`\nu_s` is the adjoint stabilizer of $`X`
+  ({forward}`TauCeti.stabilizer_coadjointRepresentation_unitaryTorusDualInclusion_comp_eq`).
+* *Two eigenvalues.* If $`s` takes two distinct values $`a \ne b`, on the images of $`n` and $`m`
+  under an equivalence $`e : n \oplus m \simeq \iota`, then $`U(n)_s` is the image of the
+  block-diagonal embedding $`(A, B) \mapsto \operatorname{diag}(A, B)` of $`U(n) \times U(m)`,
+  reindexed along $`e`
+  ({forward}`TauCeti.stabilizer_coadjointRepresentation_unitaryTorusDualInclusion_comp_eq_range`).
+  So $`U(n)_s \cong U(n) \times U(m)` as topological groups
+  ({forward}`TauCeti.unitaryBlockStabilizerContinuousMulEquiv`), and its Lie algebra has dimension
+  $`|n|^2 + |m|^2`
+  ({forward}`TauCeti.finrank_lieSubalgebraOfSubgroup_stabilizer_unitaryTorusDualInclusion_comp`).
 
 These stabilizers are connected, as every coadjoint stabilizer of a compact connected Lie group is
-(`TauCeti.Lie.isConnected_stabilizer_coadjointRepresentation`); for two eigenvalues this is also
-visible from the product decomposition.
+({name (scope := "TauCeti.Geometry.Lie.Subgroup.Torus.Stabilizer")}`TauCeti.Lie.isConnected_stabilizer_coadjointRepresentation`);
+for two eigenvalues this is also visible from the product decomposition.
 
 ## Main results
 
-* `TauCeti.mem_stabilizer_coadjointRepresentation_unitaryTorusDualInclusion_comp_iff`: the
-  stabilizer of `ν_s` consists of the unitary matrices with `U_(j k) = 0` whenever `s_j ≠ s_k`.
-* `TauCeti.mem_stabilizer_adjointRepresentation_symm_unitaryTorusLieMap_iff`,
-  `TauCeti.stabilizer_coadjointRepresentation_unitaryTorusDualInclusion_comp_eq`: these are also
-  the matrices fixing `i diag(s)` under the adjoint action.
-* `TauCeti.stabilizer_adjointRepresentation_symm_unitaryTorusLieMap_eq_unitaryTorus`: for `s`
-  with distinct entries this stabilizer is the diagonal torus.
-* `TauCeti.finrank_lieSubalgebraOfSubgroup_stabilizer_unitaryTorusDualInclusion_comp_eq_card`:
-  its Lie algebra has dimension the number of ordered pairs `(j, k)` with `s_j = s_k`.
-* `TauCeti.stabilizer_coadjointRepresentation_unitaryTorusDualInclusion_comp_eq_range`,
-  `TauCeti.unitaryBlockStabilizerContinuousMulEquiv`: for two eigenvalues the stabilizer is
-  `U(n) × U(m)`, block diagonally embedded.
-* `TauCeti.finrank_lieSubalgebraOfSubgroup_stabilizer_unitaryTorusDualInclusion_comp`: its Lie
-  algebra has dimension `|n|² + |m|²`.
+* {forward}`TauCeti.mem_stabilizer_coadjointRepresentation_unitaryTorusDualInclusion_comp_iff`: the
+  stabilizer of $`\nu_s` consists of the unitary matrices with $`U_{j k} = 0` whenever
+  $`s_j \ne s_k`.
+* {forward}`TauCeti.mem_stabilizer_adjointRepresentation_symm_unitaryTorusLieMap_iff`,
+  {forward}`TauCeti.stabilizer_coadjointRepresentation_unitaryTorusDualInclusion_comp_eq`: these are
+  also the matrices fixing $`i \operatorname{diag}(s)` under the adjoint action.
+* {forward}`TauCeti.stabilizer_adjointRepresentation_symm_unitaryTorusLieMap_eq_unitaryTorus`: for
+  $`s` with distinct entries this stabilizer is the diagonal torus.
+* {forward}`TauCeti.finrank_lieSubalgebraOfSubgroup_stabilizer_unitaryTorusDualInclusion_comp_eq_card`:
+  its Lie algebra has dimension the number of ordered pairs $`(j, k)` with $`s_j = s_k`.
+* {forward}`TauCeti.stabilizer_coadjointRepresentation_unitaryTorusDualInclusion_comp_eq_range`,
+  {forward}`TauCeti.unitaryBlockStabilizerContinuousMulEquiv`: for two eigenvalues the stabilizer is
+  $`U(n) \times U(m)`, block diagonally embedded.
+* {forward}`TauCeti.finrank_lieSubalgebraOfSubgroup_stabilizer_unitaryTorusDualInclusion_comp`: its
+  Lie algebra has dimension $`|n|^2 + |m|^2`.
 
 ## References
 
-* T. Bröcker and T. tom Dieck, *Representations of Compact Lie Groups*, Graduate Texts in
+* T. Bröcker and T. tom Dieck, _Representations of Compact Lie Groups_, Graduate Texts in
   Mathematics 98, Springer, 1985, Chapter IV, § 2 (centralizers of tori).
-* A. A. Kirillov, *Lectures on the Orbit Method*, Graduate Studies in Mathematics 64, AMS, 2004,
-  Chapter 1 (coadjoint orbits of `U(n)`).
+* A. A. Kirillov, _Lectures on the Orbit Method_, Graduate Studies in Mathematics 64, AMS, 2004,
+  Chapter 1 (coadjoint orbits of $`U(n)`).
 -/
 
 public section
@@ -86,9 +93,10 @@ namespace TauCeti
 
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 
-/-- **The coadjoint stabilizer of a diagonal covector of `U(n)`.** Reading `⟨diag(s), ·⟩` on the
-Lie algebra of `U(n)` through `TauCeti.unitaryLieAlgebraEquiv`, a unitary matrix `U` fixes it under
-the coadjoint action exactly when `U_(j k) = 0` whenever `s_j ≠ s_k`. -/
+/-- *The coadjoint stabilizer of a diagonal covector of $`U(n)`.* Reading
+$`\langle\operatorname{diag}(s), \cdot\rangle` on the Lie algebra of $`U(n)` through
+{name}`TauCeti.unitaryLieAlgebraEquiv`, a unitary matrix {lean}`U` fixes it under the coadjoint
+action exactly when $`U_{j k} = 0` whenever $`s_j \ne s_k`. -/
 theorem mem_stabilizer_coadjointRepresentation_unitaryTorusDualInclusion_comp_iff {s : ι → ℝ}
     {U : unitary (Matrix ι ι ℂ)} :
     U ∈ (Lie.coadjointRepresentation ℝ (Unitary.model (Matrix ι ι ℂ))
@@ -100,9 +108,9 @@ theorem mem_stabilizer_coadjointRepresentation_unitaryTorusDualInclusion_comp_if
     Commute.symm_iff]
   exact commute_diagonal_iff.trans (by simp only [ne_eq, Complex.ofReal_inj])
 
-/-- **The adjoint stabilizer of `i diag(s)` in `U(n)`.** A unitary matrix `U` fixes the element
-of the Lie algebra of `U(n)` corresponding to `i diag(s)` under the adjoint action exactly when
-`U_(j k) = 0` whenever `s_j ≠ s_k`. -/
+/-- *The adjoint stabilizer of $`i \operatorname{diag}(s)` in $`U(n)`.* A unitary matrix {lean}`U`
+fixes the element of the Lie algebra of $`U(n)` corresponding to $`i \operatorname{diag}(s)` under
+the adjoint action exactly when $`U_{j k} = 0` whenever $`s_j \ne s_k`. -/
 theorem mem_stabilizer_adjointRepresentation_symm_unitaryTorusLieMap_iff {s : ι → ℝ}
     {U : unitary (Matrix ι ι ℂ)} :
     U ∈ (Lie.adjointRepresentation ℝ (Unitary.model (Matrix ι ι ℂ))
@@ -116,8 +124,8 @@ theorem mem_stabilizer_adjointRepresentation_symm_unitaryTorusLieMap_iff {s : ι
     commute_diagonal_iff]
   simp only [ne_eq, mul_right_inj' Complex.I_ne_zero, Complex.ofReal_inj]
 
-/-- **The coadjoint stabilizer of `⟨diag(s), ·⟩` is the adjoint stabilizer of `i diag(s)`** in the
-Lie group `U(n)`. -/
+/-- *The coadjoint stabilizer of $`\langle\operatorname{diag}(s), \cdot\rangle` is the adjoint
+stabilizer of $`i \operatorname{diag}(s)`* in the Lie group $`U(n)`. -/
 theorem stabilizer_coadjointRepresentation_unitaryTorusDualInclusion_comp_eq (s : ι → ℝ) :
     (Lie.coadjointRepresentation ℝ (Unitary.model (Matrix ι ι ℂ))
         (unitary (Matrix ι ι ℂ))).stabilizer
@@ -129,9 +137,9 @@ theorem stabilizer_coadjointRepresentation_unitaryTorusDualInclusion_comp_eq (s 
   rw [mem_stabilizer_coadjointRepresentation_unitaryTorusDualInclusion_comp_iff,
     mem_stabilizer_adjointRepresentation_symm_unitaryTorusLieMap_iff]
 
-/-- **The centralizer of a regular element of the diagonal torus.** If `s ∈ ℝⁿ` has distinct
-entries, the unitary matrices fixing `i diag(s)` under the adjoint action are exactly the diagonal
-ones. -/
+/-- *The centralizer of a regular element of the diagonal torus.* If $`s \in \mathbb{R}^n` has
+distinct entries, the unitary matrices fixing $`i \operatorname{diag}(s)` under the adjoint action
+are exactly the diagonal ones. -/
 theorem stabilizer_adjointRepresentation_symm_unitaryTorusLieMap_eq_unitaryTorus
     {s : ι → ℝ} (hs : Function.Injective s) :
     (Lie.adjointRepresentation ℝ (Unitary.model (Matrix ι ι ℂ))
@@ -142,9 +150,9 @@ theorem stabilizer_adjointRepresentation_symm_unitaryTorusLieMap_eq_unitaryTorus
   rw [mem_stabilizer_adjointRepresentation_symm_unitaryTorusLieMap_iff, mem_unitaryTorus_iff]
   exact ⟨fun h j k hjk ↦ h j k (hs.ne hjk), fun h j k hjk ↦ h (ne_of_apply_ne s hjk)⟩
 
-/-- **The dimension of a coadjoint stabilizer of `U(n)`.** The Lie algebra of the stabilizer of
-`⟨diag(s), ·⟩` in the Lie group `U(n)` has dimension the number of ordered pairs `(j, k)` with
-`s_j = s_k`. -/
+/-- *The dimension of a coadjoint stabilizer of $`U(n)`.* The Lie algebra of the stabilizer of
+$`\langle\operatorname{diag}(s), \cdot\rangle` in the Lie group $`U(n)` has dimension the number of
+ordered pairs $`(j, k)` with $`s_j = s_k`. -/
 theorem finrank_lieSubalgebraOfSubgroup_stabilizer_unitaryTorusDualInclusion_comp_eq_card
     (s : ι → ℝ) :
     finrank ℝ (Lie.lieSubalgebraOfSubgroup (I := Unitary.model (Matrix ι ι ℂ))
@@ -168,10 +176,11 @@ section TwoBlocks
 
 variable {n m : Type*} [Fintype n] [DecidableEq n] [Fintype m] [DecidableEq m]
 
-/-- **The coadjoint stabilizer of `U(n)` at a diagonal covector with two eigenvalues.** Let
-`e : n ⊕ m ≃ ι` and let `s` take the value `a` on the image of `n` and the value `b ≠ a` on the
-image of `m`. Then the stabilizer of `⟨diag(s), ·⟩` is the image of the block-diagonal embedding
-`(A, B) ↦ diag(A, B)` of `U(n) × U(m)`, reindexed along `e`. -/
+/-- *The coadjoint stabilizer of $`U(n)` at a diagonal covector with two eigenvalues.* Let
+$`e : n \oplus m \simeq \iota` and let {lean}`s` take the value {lean}`a` on the image of {lean}`n`
+and the value $`b \ne a` on the image of {lean}`m`. Then the stabilizer of
+$`\langle\operatorname{diag}(s), \cdot\rangle` is the image of the block-diagonal embedding
+$`(A, B) \mapsto \operatorname{diag}(A, B)` of $`U(n) \times U(m)`, reindexed along {lean}`e`. -/
 theorem stabilizer_coadjointRepresentation_unitaryTorusDualInclusion_comp_eq_range
     (e : n ⊕ m ≃ ι) {s : ι → ℝ} {a b : ℝ} (hab : a ≠ b)
     (hs : ∀ x, s (e x) = Sum.elim (fun _ ↦ a) (fun _ ↦ b) x) :
@@ -204,9 +213,11 @@ theorem stabilizer_coadjointRepresentation_unitaryTorusDualInclusion_comp_eq_ran
   · simpa [toBlocks₂₁] using congr_fun₂ h₂₁ i j
   · simp [hs] at hjk
 
-/-- **The coadjoint stabilizer of `U(n)` at a covector with two eigenvalues is `U(n) × U(m)`**, as a
-topological group, through the block-diagonal embedding `(A, B) ↦ diag(A, B)` reindexed along
-`e : n ⊕ m ≃ ι`, when `s` takes the value `a` on the image of `n` and `b ≠ a` on that of `m`. -/
+/-- *The coadjoint stabilizer of $`U(n)` at a covector with two eigenvalues is $`U(n) \times U(m)`*,
+as a topological group, through the block-diagonal embedding
+$`(A, B) \mapsto \operatorname{diag}(A, B)` reindexed along $`e : n \oplus m \simeq \iota`, when
+{lean}`s` takes the value {lean}`a` on the image of {lean}`n` and $`b \ne a` on that of {lean}`m`.
+-/
 def unitaryBlockStabilizerContinuousMulEquiv (e : n ⊕ m ≃ ι) {s : ι → ℝ} {a b : ℝ} (hab : a ≠ b)
     (hs : ∀ x, s (e x) = Sum.elim (fun _ ↦ a) (fun _ ↦ b) x) :
     unitary (Matrix n n ℂ) × unitary (Matrix m m ℂ) ≃ₜ*
@@ -230,8 +241,8 @@ def unitaryBlockStabilizerContinuousMulEquiv (e : n ⊕ m ≃ ι) {s : ι → �
     continuous_toFun := hf
     continuous_invFun := hf.continuous_symm_of_equiv_compact_to_t2 (f := f.toEquiv) }
 
-/-- `unitaryBlockStabilizerContinuousMulEquiv` sends `(A, B)` to the matrix `diag(A, B)` reindexed
-along `e`. -/
+/-- {name}`unitaryBlockStabilizerContinuousMulEquiv` sends $`(A, B)` to the matrix
+$`\operatorname{diag}(A, B)` reindexed along {lean}`e`. -/
 @[simp]
 theorem coe_unitaryBlockStabilizerContinuousMulEquiv_apply (e : n ⊕ m ≃ ι) {s : ι → ℝ} {a b : ℝ}
     (hab : a ≠ b) (hs : ∀ x, s (e x) = Sum.elim (fun _ ↦ a) (fun _ ↦ b) x)
@@ -243,8 +254,8 @@ theorem coe_unitaryBlockStabilizerContinuousMulEquiv_apply (e : n ⊕ m ≃ ι) 
     MulEquiv.subgroupCongr_apply, MonoidHom.ofInjective_apply]
   simp [coe_unitaryReindexContinuousMulEquiv_apply]
 
-/-- The first component of the inverse of `unitaryBlockStabilizerContinuousMulEquiv` is the upper
-left block of the matrix reindexed along `e.symm`. -/
+/-- The first component of the inverse of {name}`unitaryBlockStabilizerContinuousMulEquiv` is the
+upper left block of the matrix reindexed along {lean}`e.symm`. -/
 @[simp]
 theorem coe_fst_unitaryBlockStabilizerContinuousMulEquiv_symm_apply (e : n ⊕ m ≃ ι) {s : ι → ℝ}
     {a b : ℝ} (hab : a ≠ b) (hs : ∀ x, s (e x) = Sum.elim (fun _ ↦ a) (fun _ ↦ b) x)
@@ -256,8 +267,8 @@ theorem coe_fst_unitaryBlockStabilizerContinuousMulEquiv_symm_apply (e : n ⊕ m
   obtain ⟨p, rfl⟩ := (unitaryBlockStabilizerContinuousMulEquiv e hab hs).surjective U
   simp
 
-/-- The second component of the inverse of `unitaryBlockStabilizerContinuousMulEquiv` is the lower
-right block of the matrix reindexed along `e.symm`. -/
+/-- The second component of the inverse of {name}`unitaryBlockStabilizerContinuousMulEquiv` is the
+lower right block of the matrix reindexed along {lean}`e.symm`. -/
 @[simp]
 theorem coe_snd_unitaryBlockStabilizerContinuousMulEquiv_symm_apply (e : n ⊕ m ≃ ι) {s : ι → ℝ}
     {a b : ℝ} (hab : a ≠ b) (hs : ∀ x, s (e x) = Sum.elim (fun _ ↦ a) (fun _ ↦ b) x)
@@ -270,9 +281,11 @@ theorem coe_snd_unitaryBlockStabilizerContinuousMulEquiv_symm_apply (e : n ⊕ m
   simp
 
 omit [DecidableEq n] [DecidableEq m] in
-/-- **The dimension of a coadjoint stabilizer of `U(n)` with two eigenvalues.** When `s` takes
-the value `a` on the image of `n` and `b ≠ a` on that of `m`, under `e : n ⊕ m ≃ ι`, the Lie
-algebra of the stabilizer of `⟨diag(s), ·⟩` has dimension `|n|² + |m|²`, that of `U(n) × U(m)`. -/
+/-- *The dimension of a coadjoint stabilizer of $`U(n)` with two eigenvalues.* When {lean}`s` takes
+the value {lean}`a` on the image of {lean}`n` and $`b \ne a` on that of {lean}`m`, under
+$`e : n \oplus m \simeq \iota`, the Lie algebra of the stabilizer of
+$`\langle\operatorname{diag}(s), \cdot\rangle` has dimension $`|n|^2 + |m|^2`, that of
+$`U(n) \times U(m)`. -/
 theorem finrank_lieSubalgebraOfSubgroup_stabilizer_unitaryTorusDualInclusion_comp
     (e : n ⊕ m ≃ ι) {s : ι → ℝ} {a b : ℝ} (hab : a ≠ b)
     (hs : ∀ x, s (e x) = Sum.elim (fun _ ↦ a) (fun _ ↦ b) x) :

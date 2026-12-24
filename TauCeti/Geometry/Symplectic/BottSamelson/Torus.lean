@@ -13,117 +13,134 @@ public import TauCeti.Topology.ComplexProjectiveSpace.Projectivization.Unitary
 import TauCeti.Geometry.Manifold.SmoothEmbedding.Basic
 import TauCeti.Geometry.Symplectic.Hamiltonian.EquivariantMomentMap.Restrict
 import TauCeti.Geometry.Symplectic.Hamiltonian.Manifold.Naturality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The torus action on the word `121` Bott–Samelson variety and its moment map
+# The torus action on the word $`121` Bott–Samelson variety and its moment map
 
-The Bott–Samelson variety of the word `121` is
+The Bott–Samelson variety of the word $`121` is
 
-`X = {(L₁, P, L) | L₁ ⊆ P₀, L₁ ⊆ P, L ⊆ P}`,
+$`X = \{(L_1, P, L) \mid L_1 \subseteq P_0, L_1 \subseteq P, L \subseteq P\}`,
 
-with `L₁, L` lines and `P` a plane of `ℂ³` and `P₀ = span(e₀, e₁)`, modelled by triples
-`([v₁], [m], [v])` of points of `ℂP²`, the plane being `P = ker m`
-(`TauCeti.BottSamelson.variety`). For weights `a, b, c` it carries the restriction
-`ω = a σ₁ + b σ₂ + c σ₁` of the product of the Kirillov–Kostant–Souriau forms of the three
-coadjoint orbits of `U(3)` (`TauCeti.BottSamelson.varietyForm`), which is symplectic for positive
-weights. The full group `U(3)` does not preserve the fixed plane `P₀`, so `X` is not a
-`U(3)`-space; its diagonal torus is. This file constructs the action of that torus on `X` and
-computes its moment map.
+with $`L_1, L` lines and $`P` a plane of $`\mathbb{C}^3` and $`P_0 = \operatorname{span}(e_0, e_1)`,
+modelled by triples $`([v_1], [m], [v])` of points of $`\mathbb{C}P^2`, the plane being
+$`P = \ker m` ({name}`TauCeti.BottSamelson.variety`). For weights $`a, b, c` it carries the
+restriction $`\omega = a \sigma_1 + b \sigma_2 + c \sigma_1` of the product of the
+Kirillov–Kostant–Souriau forms of the three coadjoint orbits of $`U(3)`
+({name}`TauCeti.BottSamelson.varietyForm`), which is symplectic for positive weights. The full group
+$`U(3)` does not preserve the fixed plane $`P_0`, so $`X` is not a $`U(3)`-space; its diagonal torus
+is. This file constructs the action of that torus on $`X` and computes its moment map.
 
-**The action.** The torus `T = (S¹)³`, as `Fin 3 → Circle`, acts on `X` by the diagonal unitary
-matrices: `z` sends `(L₁, P, L)` to `(diag(z) L₁, diag(z) P, diag(z) L)`, that is,
+*The action.* The torus $`T = (S^1)^3`, as {lean}`Fin 3 → Circle`, acts on $`X` by the diagonal
+unitary matrices: $`z` sends $`(L_1, P, L)` to
+$`(\operatorname{diag}(z) L_1, \operatorname{diag}(z) P, \operatorname{diag}(z) L)`, that is,
 
-`z • ([v₁], [m], [v]) = ([z v₁], [z⁻¹ m], [z v])`
+$`z \cdot ([v_1], [m], [v]) = ([z v_1], [z^{-1} m], [z v])`
 
-with coordinatewise products (`TauCeti.BottSamelson.torusMap`, the action
-`TauCeti.BottSamelson.instMulActionVariety`), since `diag(z) (ker m) = ker (m ∘ diag(z)⁻¹)`. It
-preserves `P₀ = ker e₂` and the two incidences. Each element acts by a smooth map preserving `ω`
-(`TauCeti.BottSamelson.mpullback_smul_varietyForm`). Its kernel is exactly the diagonal circle
-`{(w, w, w)}` (`TauCeti.BottSamelson.forall_smul_eq_self_iff`): a scalar matrix fixes every line
-and every plane, while the triples `([e₀ + e₁], [e₂], [e₀ + e₁])` and `([e₀], [e₁], [e₀ + e₂])`
-of `X` are fixed by `z` only when `z₀ = z₁` and `z₀ = z₂`. So the effective torus `T / S¹` has
-dimension two.
+with coordinatewise products ({forward}`TauCeti.BottSamelson.torusMap`, the action
+{forward}`TauCeti.BottSamelson.instMulActionVariety`), since
+$`\operatorname{diag}(z)(\ker m) = \ker(m \circ \operatorname{diag}(z)^{-1})`. It preserves
+$`P_0 = \ker e_2` and the two incidences. Each element acts by a smooth map preserving $`\omega`
+({forward}`TauCeti.BottSamelson.mpullback_smul_varietyForm`). Its kernel is exactly the diagonal
+circle $`\{(w, w, w)\}` ({forward}`TauCeti.BottSamelson.forall_smul_eq_self_iff`): a scalar matrix
+fixes every line and every plane, while the triples $`([e_0 + e_1], [e_2], [e_0 + e_1])` and
+$`([e_0], [e_1], [e_0 + e_2])` of $`X` are fixed by $`z` only when $`z_0 = z_1` and $`z_0 = z_2`. So
+the effective torus $`T / S^1` has dimension two.
 
-**The moment map.** The moment map of the ambient diagonal `U(3)`-action is the covector of
-`H = a Π_{L₁} + b Π_P + c Π_L`, and its restriction to the Lie algebra of `T` is the diagonal
-`diag(H) ∈ ℝ³`. On `X` this is the map (`TauCeti.BottSamelson.varietyMoment`)
+*The moment map.* The moment map of the ambient diagonal $`U(3)`-action is the covector of
+$`H = a \Pi_{L_1} + b \Pi_P + c \Pi_L`, and its restriction to the Lie algebra of $`T` is the
+diagonal $`\operatorname{diag}(H) \in \mathbb{R}^3`. On $`X` this is the map
+({forward}`TauCeti.BottSamelson.varietyMoment`)
 
-`μ(L₁, P, L) = a diag(Π_{L₁}) + b diag(Π_P) + c diag(Π_L)`.
+$`\mu(L_1, P, L) = a \operatorname{diag}(\Pi_{L_1}) + b \operatorname{diag}(\Pi_P) + c \operatorname{diag}(\Pi_L)`.
 
-For `θ ∈ ℝ³` let `θ_X` be the velocity at `t = 0` of the orbit `t ↦ exp(i t θ) • x`
-(`TauCeti.BottSamelson.torusVectorField`), the infinitesimal generator of the one-parameter
-subgroup `exp(i t θ)` of `T`, generated by `i diag(θ)`. With the convention
-`ι_{θ_X} ω = d⟨μ, θ⟩`, `μ` is the moment map of the torus action: for every `θ` and all real
-weights,
+For $`\theta \in \mathbb{R}^3` let $`\theta_X` be the velocity at $`t = 0` of the orbit
+$`t \mapsto \exp(i t \theta) \cdot x` ({forward}`TauCeti.BottSamelson.torusVectorField`), the
+infinitesimal generator of the one-parameter subgroup $`\exp(i t \theta)` of $`T`, generated by
+$`i \operatorname{diag}(\theta)`. With the convention
+$`\iota_{\theta_X} \omega = d\langle\mu, \theta\rangle`, $`\mu` is the moment map of the torus
+action: for every $`\theta` and all real weights,
 
-`θ_X` is the Hamiltonian vector field of `x ↦ ∑ₖ θₖ μ(x)ₖ` for `ω`
+$`\theta_X` is the Hamiltonian vector field of $`x \mapsto \sum_k \theta_k \mu(x)_k` for $`\omega`
 
-(`TauCeti.BottSamelson.isHamiltonianVectorField_varietyForm_torusVectorField`).
+({forward}`TauCeti.BottSamelson.isHamiltonianVectorField_varietyForm_torusVectorField`).
 
-The proof restricts a computation on `ℂP² × ℂP² × ℂP²`. There the action of `exp(i t θ)` is the
-product of the diagonal circle actions with weights `θ`, `-θ` and `θ`
-(`TauCeti.BottSamelson.torusMap_circleExp`), whose velocities are the Hamiltonian vector fields of
-`-(∑ⱼ kⱼ |zⱼ|²) / ∑ⱼ |zⱼ|²` for `2π ω_FS`
-(`TauCeti.ComplexProjectiveSpace.isHamiltonianVectorField_projectiveDiagonalVectorField`). Since
-`X` is invariant, the inclusion carries `θ_X` to that product field
-(`TauCeti.BottSamelson.mfderiv_subtypeVal_torusVectorField`). The form `ω` is minus the restriction
-of `2π (a ω_FS ⊕ b ω_FS ⊕ c ω_FS)`
-(`TauCeti.BottSamelson.varietyForm_eq_neg_mpullback_kahlerAmbientForm`), and the resulting
-Hamiltonian is `⟨μ, θ⟩` up to the constant `b ∑ₖ θₖ`: at `[v]` the projector diagonal of the line
-`ℂ v` is `|vⱼ|² / ∑ₖ |vₖ|²`, and that of the plane `ker m` is `1 - |mⱼ|² / ∑ₖ |mₖ|²`.
+The proof restricts a computation on $`\mathbb{C}P^2 \times \mathbb{C}P^2 \times \mathbb{C}P^2`.
+There the action of $`\exp(i t \theta)` is the product of the diagonal circle actions with weights
+$`\theta`, $`-\theta` and $`\theta` ({forward}`TauCeti.BottSamelson.torusMap_circleExp`), whose
+velocities are the Hamiltonian vector fields of $`-(\sum_j k_j |z_j|^2) / \sum_j |z_j|^2` for
+$`2\pi \omega_{FS}`
+({name}`TauCeti.ComplexProjectiveSpace.isHamiltonianVectorField_projectiveDiagonalVectorField`).
+Since $`X` is invariant, the inclusion carries $`\theta_X` to that product field
+({forward}`TauCeti.BottSamelson.mfderiv_subtypeVal_torusVectorField`). The form $`\omega` is minus
+the restriction of $`2\pi (a \omega_{FS} \oplus b \omega_{FS} \oplus c \omega_{FS})`
+({name}`TauCeti.BottSamelson.varietyForm_eq_neg_mpullback_kahlerAmbientForm`), and the resulting
+Hamiltonian is $`\langle\mu, \theta\rangle` up to the constant $`b \sum_k \theta_k`: at $`[v]` the
+projector diagonal of the line $`\mathbb{C} v` is $`|v_j|^2 / \sum_k |v_k|^2`, and that of the plane
+$`\ker m` is $`1 - |m_j|^2 / \sum_k |m_k|^2`.
 
-The moment map is invariant under the torus (`TauCeti.BottSamelson.varietyMoment_smul`), its
-coordinates sum to `a + 2b + c` (`TauCeti.BottSamelson.sum_varietyMoment`), so its image lies in an
-affine plane, as the kernel of the action predicts, and for nonnegative weights its image is the
-hexagon `TauCeti.BottSamelson.momentPolygon` (`TauCeti.BottSamelson.range_varietyMoment`).
+The moment map is invariant under the torus ({forward}`TauCeti.BottSamelson.varietyMoment_smul`),
+its coordinates sum to $`a + 2b + c` ({forward}`TauCeti.BottSamelson.sum_varietyMoment`), so its
+image lies in an affine plane, as the kernel of the action predicts, and for nonnegative weights its
+image is the hexagon {name}`TauCeti.BottSamelson.momentPolygon`
+({forward}`TauCeti.BottSamelson.range_varietyMoment`).
 
-**The angle torus and the equivariant moment map.** The same torus, as the Lie group
-`T = (ℝ / 2πℤ)³` of angles, acts on `X` through the diagonal unitary matrices
-`D_θ = diag(e^{iθₖ})` (`TauCeti.unitaryAngleTorusHom`, the action
-`TauCeti.BottSamelson.instMulActionAngleTorusVariety`), by
-`θ • ([v₁], [m], [v]) = ([D_θ v₁], [D_θ⁻¹ m], [D_θ v])`
-(`TauCeti.BottSamelson.coe_smul_variety`). This action is smooth
-(`TauCeti.BottSamelson.instContMDiffSMulAngleTorusVariety`), and the ambient point
-`(L₁, P, L) ↦ (L₁, P^⊥, L)` intertwines it with the diagonal action of `U(3)` on
-`CP² × CP² × CP²` (`TauCeti.BottSamelson.ambientPoint_coe_smul`). Restricting the
-coadjoint-equivariant ambient moment map `H` along `θ ↦ D_θ`, whose differential is
-`θ ↦ i diag(θ)`, and pulling it back along this equivariant map shows that the action of `T` on
-`(X, ω)` is Hamiltonian with moment covector `θ ↦ ∑ₖ θₖ μₖ`
-(`TauCeti.BottSamelson.varietyMomentMap`,
-`TauCeti.BottSamelson.hamiltonianTorusData_varietyForm`).
+*The angle torus and the equivariant moment map.* The same torus, as the Lie group
+$`T = (\mathbb{R} / 2\pi\mathbb{Z})^3` of angles, acts on $`X` through the diagonal unitary matrices
+$`D_{\theta} = \operatorname{diag}(e^{i\theta_k})` ({name}`TauCeti.unitaryAngleTorusHom`, the action
+{forward}`TauCeti.BottSamelson.instMulActionAngleTorusVariety`), by
+$`\theta \cdot ([v_1], [m], [v]) = ([D_{\theta} v_1], [D_{\theta}^{-1} m], [D_{\theta} v])`
+({forward}`TauCeti.BottSamelson.coe_smul_variety`). This action is smooth
+({forward}`TauCeti.BottSamelson.instContMDiffSMulAngleTorusVariety`), and the ambient point
+$`(L_1, P, L) \mapsto (L_1, P^{\perp}, L)` intertwines it with the diagonal action of $`U(3)` on
+$`CP^2 \times CP^2 \times CP^2` ({forward}`TauCeti.BottSamelson.ambientPoint_coe_smul`). Restricting
+the coadjoint-equivariant ambient moment map $`H` along $`\theta \mapsto D_{\theta}`, whose
+differential is $`\theta \mapsto i \operatorname{diag}(\theta)`, and pulling it back along this
+equivariant map shows that the action of $`T` on $`(X, \omega)` is Hamiltonian with moment covector
+$`\theta \mapsto \sum_k \theta_k \mu_k` ({forward}`TauCeti.BottSamelson.varietyMomentMap`,
+{forward}`TauCeti.BottSamelson.hamiltonianTorusData_varietyForm`).
 
 ## Main definitions
 
-* `TauCeti.BottSamelson.torusMap`: the action of `z ∈ (S¹)³` on triples of points of `ℂP²`.
-* `TauCeti.BottSamelson.instMulActionVariety`: the action of the torus on `X`.
-* `TauCeti.BottSamelson.torusVectorField`: the vector field `θ_X` generated by `θ ∈ ℝ³`.
-* `TauCeti.BottSamelson.varietyMoment`: the torus moment map `μ` of `X`.
-* `TauCeti.BottSamelson.instMulActionAngleTorusVariety`: the action of `T = (ℝ / 2πℤ)³` on `X`.
-* `TauCeti.BottSamelson.varietyMomentMap`: the moment map, as a covector on the Lie algebra of
-  `T = (ℝ / 2πℤ)³`.
+* {forward}`TauCeti.BottSamelson.torusMap`: the action of $`z \in (S^1)^3` on triples of points of
+  $`\mathbb{C}P^2`.
+* {forward}`TauCeti.BottSamelson.instMulActionVariety`: the action of the torus on $`X`.
+* {forward}`TauCeti.BottSamelson.torusVectorField`: the vector field $`\theta_X` generated by
+  $`\theta \in \mathbb{R}^3`.
+* {forward}`TauCeti.BottSamelson.varietyMoment`: the torus moment map $`\mu` of $`X`.
+* {forward}`TauCeti.BottSamelson.instMulActionAngleTorusVariety`: the action of
+  $`T = (\mathbb{R} / 2\pi\mathbb{Z})^3` on $`X`.
+* {forward}`TauCeti.BottSamelson.varietyMomentMap`: the moment map, as a covector on the Lie algebra
+  of $`T = (\mathbb{R} / 2\pi\mathbb{Z})^3`.
 
 ## Main results
 
-* `TauCeti.BottSamelson.mpullback_smul_varietyForm`: the torus acts by symplectomorphisms.
-* `TauCeti.BottSamelson.forall_smul_eq_self_iff`: the kernel of the action is the diagonal circle.
-* `TauCeti.BottSamelson.mfderiv_subtypeVal_torusVectorField`: `θ_X` is the restriction of the
-  product of the velocities of the diagonal circle actions with weights `θ`, `-θ`, `θ`.
-* `TauCeti.BottSamelson.isHamiltonianVectorField_varietyForm_torusVectorField`: `μ` is the moment
-  map of the torus action, `ι_{θ_X} ω = d⟨μ, θ⟩`.
-* `TauCeti.BottSamelson.varietyMoment_smul`, `TauCeti.BottSamelson.sum_varietyMoment`,
-  `TauCeti.BottSamelson.range_varietyMoment`: the moment map is invariant, lies in the plane
-  `x + y + z = a + 2b + c`, and has the hexagon as image.
-* `TauCeti.BottSamelson.instContMDiffSMulAngleTorusVariety`: the action of `(ℝ / 2πℤ)³` is smooth.
-* `TauCeti.BottSamelson.ambientPoint_coe_smul`: the ambient point is equivariant.
-* `TauCeti.BottSamelson.hamiltonianTorusData_varietyForm`: the action of `(ℝ / 2πℤ)³` on `(X, ω)`
-  is Hamiltonian with moment map `μ`.
+* {forward}`TauCeti.BottSamelson.mpullback_smul_varietyForm`: the torus acts by symplectomorphisms.
+* {forward}`TauCeti.BottSamelson.forall_smul_eq_self_iff`: the kernel of the action is the diagonal
+  circle.
+* {forward}`TauCeti.BottSamelson.mfderiv_subtypeVal_torusVectorField`: $`\theta_X` is the
+  restriction of the product of the velocities of the diagonal circle actions with weights
+  $`\theta`, $`-\theta`, $`\theta`.
+* {forward}`TauCeti.BottSamelson.isHamiltonianVectorField_varietyForm_torusVectorField`: $`\mu` is
+  the moment map of the torus action, $`\iota_{\theta_X} \omega = d\langle\mu, \theta\rangle`.
+* {forward}`TauCeti.BottSamelson.varietyMoment_smul`,
+  {forward}`TauCeti.BottSamelson.sum_varietyMoment`,
+  {forward}`TauCeti.BottSamelson.range_varietyMoment`: the moment map is invariant, lies in the
+  plane $`x + y + z = a + 2b + c`, and has the hexagon as image.
+* {forward}`TauCeti.BottSamelson.instContMDiffSMulAngleTorusVariety`: the action of
+  $`(\mathbb{R} / 2\pi\mathbb{Z})^3` is smooth.
+* {forward}`TauCeti.BottSamelson.ambientPoint_coe_smul`: the ambient point is equivariant.
+* {forward}`TauCeti.BottSamelson.hamiltonianTorusData_varietyForm`: the action of
+  $`(\mathbb{R} / 2\pi\mathbb{Z})^3` on $`(X, \omega)` is Hamiltonian with moment map $`\mu`.
 
 ## References
 
-* A. Cannas da Silva, *Lectures on Symplectic Geometry*, Lecture Notes in Mathematics 1764,
+* A. Cannas da Silva, _Lectures on Symplectic Geometry_, Lecture Notes in Mathematics 1764,
   Springer, 2001, Lectures 22 and 27 (moment maps of torus actions, and of restrictions to
   invariant submanifolds).
-* L. Escobar, *Brick manifolds and toric varieties of brick polytopes*, Electron. J. Combin. 23
+* L. Escobar, _Brick manifolds and toric varieties of brick polytopes_, Electron. J. Combin. 23
   (2016), §3.2 and §4.1 (the torus action on Bott–Samelson varieties inside products of
   Grassmannians).
 -/
@@ -143,17 +160,19 @@ variable {a b c : ℝ}
 
 /-! ### The action of the torus -/
 
-/-- The **action of the torus `(S¹)³`** on triples of points of `ℂP²`: `z` sends
-`([v₁], [m], [v])` to `([z v₁], [z⁻¹ m], [z v])`, with coordinatewise products
-(`TauCeti.BottSamelson.torusMap_mk`). Reading `[v₁]` and `[v]` as lines and `[m]` as the plane
-`ker m`, this is the action of the diagonal unitary matrix `diag(z)` on lines and planes of `ℂ³`,
-since `diag(z) (ker m) = ker (m ∘ diag(z)⁻¹)`. -/
+/-- The *action of the torus $`(S^1)^3`* on triples of points of $`\mathbb{C}P^2`: {lean}`z` sends
+$`([v_1], [m], [v])` to $`([z v_1], [z^{-1} m], [z v])`, with coordinatewise products
+({forward}`TauCeti.BottSamelson.torusMap_mk`). Reading $`[v_1]` and $`[v]` as lines and $`[m]` as
+the plane $`\ker m`, this is the action of the diagonal unitary matrix $`\operatorname{diag}(z)` on
+lines and planes of $`\mathbb{C}^3`, since
+$`\operatorname{diag}(z)(\ker m) = \ker(m \circ \operatorname{diag}(z)^{-1})`. -/
 def torusMap (z : Fin 3 → Circle)
     (x : ℙ ℂ (Fin 3 → ℂ) × ℙ ℂ (Fin 3 → ℂ) × ℙ ℂ (Fin 3 → ℂ)) :
     ℙ ℂ (Fin 3 → ℂ) × ℙ ℂ (Fin 3 → ℂ) × ℙ ℂ (Fin 3 → ℂ) :=
   (z • x.1, z⁻¹ • x.2.1, z • x.2.2)
 
-/-- The torus map is the product of the actions of `z`, `z⁻¹` and `z` on the three factors. -/
+/-- The torus map is the product of the actions of {lean}`z`, $`z^{-1}` and {lean}`z` on the three
+factors. -/
 theorem torusMap_eq_prodMap (z : Fin 3 → Circle) :
     torusMap z = Prod.map (z • ·) (Prod.map (z⁻¹ • ·) (z • ·)) :=
   (rfl)
@@ -171,7 +190,7 @@ theorem torusMap_mk (z : Fin 3 → Circle) {v₁ m v : Fin 3 → ℂ} (hv₁ : v
   simp only [torusMap, Projectivization.smul_mk, Pi.smul_def', Circle.smul_def, smul_eq_mul,
     Pi.inv_apply]
 
-/-- **The torus preserves the variety**: it preserves `P₀ = ker e₂` and the incidences. -/
+/-- *The torus preserves the variety*: it preserves $`P_0 = \ker e_2` and the incidences. -/
 theorem torusMap_mem_variety (z : Fin 3 → Circle)
     {x : ℙ ℂ (Fin 3 → ℂ) × ℙ ℂ (Fin 3 → ℂ) × ℙ ℂ (Fin 3 → ℂ)} (hx : x ∈ variety) :
     torusMap z x ∈ variety := by
@@ -199,9 +218,11 @@ theorem torusMap_mul (z w : Fin 3 → Circle)
     torusMap (z * w) x = torusMap z (torusMap w x) := by
   simp only [torusMap, mul_inv, mul_smul]
 
-/-- **The action of the torus `(S¹)³` on the word `121` Bott–Samelson variety**: `z` sends
-`(L₁, P, L)` to `(diag(z) L₁, diag(z) P, diag(z) L)`, that is `([v₁], [m], [v])` to
-`([z v₁], [z⁻¹ m], [z v])` (`TauCeti.BottSamelson.coe_smul`). -/
+/-- *The action of the torus $`(S^1)^3` on the word $`121` Bott–Samelson variety*: $`z` sends
+$`(L_1, P, L)` to
+$`(\operatorname{diag}(z) L_1, \operatorname{diag}(z) P, \operatorname{diag}(z) L)`, that is
+$`([v_1], [m], [v])` to $`([z v_1], [z^{-1} m], [z v])` ({forward}`TauCeti.BottSamelson.coe_smul`).
+-/
 instance instMulActionVariety : MulAction (Fin 3 → Circle) variety where
   smul z x := ⟨torusMap z x, torusMap_mem_variety z x.property⟩
   one_smul x := Subtype.ext (torusMap_one x)
@@ -213,9 +234,9 @@ theorem coe_smul (z : Fin 3 → Circle) (x : variety) :
       torusMap z x :=
   (rfl)
 
-/-- **The one-parameter subgroups of the torus act by diagonal circle actions.** The element
-`exp(i t θ)` acts on `ℂP² × ℂP² × ℂP²` as the product of the diagonal actions of `t` with weights
-`θ`, `-θ` and `θ`. -/
+/-- *The one-parameter subgroups of the torus act by diagonal circle actions.* The element
+$`\exp(i t \theta)` acts on $`\mathbb{C}P^2 \times \mathbb{C}P^2 \times \mathbb{C}P^2` as the
+product of the diagonal actions of {lean}`t` with weights {lean}`θ`, $`-\theta` and {lean}`θ`. -/
 theorem torusMap_circleExp (θ : Fin 3 → ℝ) (t : ℝ) :
     torusMap (fun j ↦ Circle.exp (θ j * t)) =
       Prod.map (projectiveDiagonalAction θ t)
@@ -224,7 +245,7 @@ theorem torusMap_circleExp (θ : Fin 3 → ℝ) (t : ℝ) :
     funext fun j ↦ by rw [Pi.inv_apply, ← Circle.exp_neg, Pi.neg_apply, neg_mul]
   simp only [torusMap_eq_prodMap, hinv, circleExp_smul_eq_projectiveDiagonalAction]
 
-/-- The torus acts on `ℂP² × ℂP² × ℂP²` by smooth maps. -/
+/-- The torus acts on $`\mathbb{C}P^2 \times \mathbb{C}P^2 \times \mathbb{C}P^2` by smooth maps. -/
 theorem contMDiff_torusMap (z : Fin 3 → Circle) :
     ContMDiff (𝓘(ℝ, Fin 2 → ℂ).prod (𝓘(ℝ, Fin 2 → ℂ).prod 𝓘(ℝ, Fin 2 → ℂ)))
       (𝓘(ℝ, Fin 2 → ℂ).prod (𝓘(ℝ, Fin 2 → ℂ).prod 𝓘(ℝ, Fin 2 → ℂ))) ∞ (torusMap z) := by
@@ -239,7 +260,8 @@ theorem contMDiff_const_smul_variety (z : Fin 3 → Circle) :
     ((contMDiff_torusMap z).comp (isSmoothEmbedding_subtypeVal_variety_real ∞).contMDiff)
 
 variable (a b c) in
-/-- The torus preserves the form `2π (a ω_FS ⊕ b ω_FS ⊕ c ω_FS)` of `ℂP² × ℂP² × ℂP²`. -/
+/-- The torus preserves the form $`2\pi (a \omega_{FS} \oplus b \omega_{FS} \oplus c \omega_{FS})`
+of $`\mathbb{C}P^2 \times \mathbb{C}P^2 \times \mathbb{C}P^2`. -/
 theorem mpullback_torusMap_kahlerAmbientForm (z : Fin 3 → Circle) :
     SmoothForm.mpullback (torusMap z) (contMDiff_torusMap z) (kahlerAmbientForm a b c) =
       kahlerAmbientForm a b c := by
@@ -254,8 +276,8 @@ theorem mpullback_torusMap_kahlerAmbientForm (z : Fin 3 → Circle) :
   simp only [kahlerAmbientForm_def, SmoothForm.mpullback_smul, torusMap_eq_prodMap, h, h₂₃]
 
 variable (a b c) in
-/-- **The torus acts on the variety by symplectomorphisms**: every `z ∈ (S¹)³` preserves the form
-`ω = a σ₁ + b σ₂ + c σ₁` of `X`, for all weights. -/
+/-- *The torus acts on the variety by symplectomorphisms*: every $`z \in (S^1)^3` preserves the form
+$`\omega = a \sigma_1 + b \sigma_2 + c \sigma_1` of $`X`, for all weights. -/
 @[simp]
 theorem mpullback_smul_varietyForm (z : Fin 3 → Circle) :
     SmoothForm.mpullback (fun x : variety ↦ z • x) (contMDiff_const_smul_variety z)
@@ -267,8 +289,8 @@ theorem mpullback_smul_varietyForm (z : Fin 3 → Circle) :
 
 /-! ### The kernel of the action -/
 
-/-- **The kernel of the torus action is the diagonal circle.** An element `z` of `(S¹)³` fixes every
-point of the variety exactly when it is a scalar `(w, w, w)`. -/
+/-- *The kernel of the torus action is the diagonal circle.* An element {lean}`z` of $`(S^1)^3`
+fixes every point of the variety exactly when it is a scalar $`(w, w, w)`. -/
 theorem forall_smul_eq_self_iff {z : Fin 3 → Circle} :
     (∀ x : variety, z • x = x) ↔ ∃ w : Circle, z = fun _ ↦ w := by
   constructor
@@ -308,9 +330,10 @@ theorem forall_smul_eq_self_iff {z : Fin 3 → Circle} :
 
 /-! ### The velocity of the action -/
 
-/-- The orbit of a point of the variety under the one-parameter subgroup `t ↦ exp(i t θ)`, read in
-`ℂP² × ℂP² × ℂP²`, is the triple of its orbits under the diagonal circle actions with weights
-`θ`, `-θ` and `θ`. -/
+/-- The orbit of a point of the variety under the one-parameter subgroup
+$`t \mapsto \exp(i t \theta)`, read in $`\mathbb{C}P^2 \times \mathbb{C}P^2 \times \mathbb{C}P^2`,
+is the triple of its orbits under the diagonal circle actions with weights {lean}`θ`, $`-\theta` and
+{lean}`θ`. -/
 theorem coe_circleExp_smul (θ : Fin 3 → ℝ) (t : ℝ) (x : variety) :
     (((fun j ↦ Circle.exp (θ j * t)) • x : variety) :
         ℙ ℂ (Fin 3 → ℂ) × ℙ ℂ (Fin 3 → ℂ) × ℙ ℂ (Fin 3 → ℂ)) =
@@ -319,9 +342,10 @@ theorem coe_circleExp_smul (θ : Fin 3 → ℝ) (t : ℝ) (x : variety) :
         projectiveDiagonalAction θ t x.val.2.2) := by
   rw [coe_smul, torusMap_circleExp, Prod.map_apply', Prod.map_apply']
 
-/-- The orbit of a point of the variety under the one-parameter subgroup `t ↦ exp(i t θ)`, as a
-curve in `ℂP² × ℂP² × ℂP²`, is the triple of its orbits under the diagonal circle actions with
-weights `θ`, `-θ` and `θ`. -/
+/-- The orbit of a point of the variety under the one-parameter subgroup
+$`t \mapsto \exp(i t \theta)`, as a curve in
+$`\mathbb{C}P^2 \times \mathbb{C}P^2 \times \mathbb{C}P^2`, is the triple of its orbits under the
+diagonal circle actions with weights {lean}`θ`, $`-\theta` and {lean}`θ`. -/
 theorem subtypeVal_comp_circleExp_smul (θ : Fin 3 → ℝ) (x : variety) :
     Subtype.val ∘ (fun t ↦ (fun j ↦ Circle.exp (θ j * t)) • x) = fun t ↦
       (projectiveDiagonalAction θ t x.val.1, projectiveDiagonalAction (-θ) t x.val.2.1,
@@ -337,9 +361,9 @@ theorem contMDiff_circleExp_smul (θ : Fin 3 → ℝ) (x : variety) :
     ((contMDiff_projectiveDiagonalAction_apply _ _).prodMk
       (contMDiff_projectiveDiagonalAction_apply _ _))
 
-/-- The **vector field generated by `θ ∈ ℝ³`** on the variety: at `x`, the velocity at `t = 0` of
-the orbit `t ↦ exp(i t θ) • x`, the infinitesimal generator of the one-parameter subgroup
-`exp(i t θ)` of the torus. -/
+/-- The *vector field generated by $`\theta \in \mathbb{R}^3`* on the variety: at {lean}`x`, the
+velocity at $`t = 0` of the orbit $`t \mapsto \exp(i t \theta) \cdot x`, the infinitesimal generator
+of the one-parameter subgroup $`\exp(i t \theta)` of the torus. -/
 def torusVectorField (θ : Fin 3 → ℝ) (x : variety) : TangentSpace 𝓘(ℝ, Fin 3 → ℂ) x :=
   Manifold.curveVelocity 𝓘(ℝ, Fin 3 → ℂ) (fun t ↦ (fun j ↦ Circle.exp (θ j * t)) • x) 0
 
@@ -348,9 +372,9 @@ theorem torusVectorField_def (θ : Fin 3 → ℝ) (x : variety) :
       Manifold.curveVelocity 𝓘(ℝ, Fin 3 → ℂ) (fun t ↦ (fun j ↦ Circle.exp (θ j * t)) • x) 0 :=
   (rfl)
 
-/-- **The vector field generated by `θ` is the restriction of the ambient one**: the inclusion of
-the variety carries it to the triple of the velocities of the diagonal circle actions with weights
-`θ`, `-θ` and `θ` on the three factors `ℂP²`. -/
+/-- *The vector field generated by {lean}`θ` is the restriction of the ambient one*: the inclusion
+of the variety carries it to the triple of the velocities of the diagonal circle actions with
+weights {lean}`θ`, $`-\theta` and {lean}`θ` on the three factors $`\mathbb{C}P^2`. -/
 theorem mfderiv_subtypeVal_torusVectorField (θ : Fin 3 → ℝ) (x : variety) :
     mfderiv 𝓘(ℝ, Fin 3 → ℂ) (𝓘(ℝ, Fin 2 → ℂ).prod (𝓘(ℝ, Fin 2 → ℂ).prod 𝓘(ℝ, Fin 2 → ℂ)))
         Subtype.val x (torusVectorField θ x) =
@@ -391,10 +415,11 @@ theorem mfderiv_subtypeVal_torusVectorField (θ : Fin 3 → ℝ) (x : variety) :
 /-! ### The moment map -/
 
 variable (a b c) in
-/-- The **torus moment map of the variety**: the triple `(L₁, P, L)` goes to
-`μ(L₁, P, L) = a diag(Π_{L₁}) + b diag(Π_P) + c diag(Π_L)`, the diagonal of the moment covector
-`a Π_{L₁} + b Π_P + c Π_L` of the ambient `U(3)`-space. Here `P = L'^⊥` for the ambient point
-`(L₁, L', L)` (`TauCeti.BottSamelson.ambientPoint`). -/
+/-- The *torus moment map of the variety*: the triple $`(L_1, P, L)` goes to
+$`\mu(L_1, P, L) = a \operatorname{diag}(\Pi_{L_1}) + b \operatorname{diag}(\Pi_P) + c \operatorname{diag}(\Pi_L)`,
+the diagonal of the moment covector $`a \Pi_{L_1} + b \Pi_P + c \Pi_L` of the ambient $`U(3)`-space.
+Here $`P = L'^{\perp}` for the ambient point $`(L_1, L', L)`
+({name}`TauCeti.BottSamelson.ambientPoint`). -/
 def varietyMoment (x : variety) : Fin 3 → ℝ :=
   moment a b c (homeomorphFiniteGrassmannian 2 (ambientPoint x).1).toEuclidean
     (homeomorphFiniteGrassmannian 2 (ambientPoint x).2.1).toEuclideanᗮ
@@ -409,9 +434,9 @@ theorem varietyMoment_def (x : variety) :
   (rfl)
 
 variable (a b c) in
-/-- **The moment map in homogeneous coordinates.** At `([v₁], [m], [v])`, the projector diagonals
-of the lines `ℂ v₁` and `ℂ v` are `|v₁ᵢ|² / ∑ⱼ |v₁ⱼ|²` and `|vᵢ|² / ∑ⱼ |vⱼ|²`, and that of the
-plane `ker m` is `1 - |mᵢ|² / ∑ⱼ |mⱼ|²`. -/
+/-- *The moment map in homogeneous coordinates.* At $`([v_1], [m], [v])`, the projector diagonals of
+the lines $`\mathbb{C} v_1` and $`\mathbb{C} v` are $`|v_{1i}|^2 / \sum_j |v_{1j}|^2` and
+$`|v_i|^2 / \sum_j |v_j|^2`, and that of the plane $`\ker m` is $`1 - |m_i|^2 / \sum_j |m_j|^2`. -/
 @[simp]
 theorem varietyMoment_mk {v₁ m v : Fin 3 → ℂ} (hv₁ : v₁ ≠ 0) (hm : m ≠ 0) (hv : v ≠ 0)
     (hx : (Projectivization.mk ℂ v₁ hv₁, Projectivization.mk ℂ m hm, Projectivization.mk ℂ v hv) ∈
@@ -424,7 +449,7 @@ theorem varietyMoment_mk {v₁ m v : Fin 3 → ℂ} (hv₁ : v₁ ≠ 0) (hm : m
     Submodule.projectorDiagonal_span_singleton, EuclideanSpace.norm_sq_eq]
 
 variable (a b c) in
-/-- **The moment map is invariant under the torus**: the projector diagonals do not change when
+/-- *The moment map is invariant under the torus*: the projector diagonals do not change when
 the coordinates are multiplied by points of the circle. -/
 @[simp]
 theorem varietyMoment_smul (z : Fin 3 → Circle) (x : variety) :
@@ -438,15 +463,16 @@ theorem varietyMoment_smul (z : Fin 3 → Circle) (x : variety) :
   simp
 
 variable (a b c) in
-/-- **The moment map takes values in the plane `x + y + z = a + 2b + c`**: the projector diagonals
-of a line and of a plane sum to `1` and `2`. -/
+/-- *The moment map takes values in the plane $`x + y + z = a + 2b + c`*: the projector diagonals
+of a line and of a plane sum to $`1` and $`2`. -/
 theorem sum_varietyMoment (x : variety) : ∑ i, varietyMoment a b c x i = a + 2 * b + c :=
   sum_moment a b c (finiteGrassmannian.finrank_toEuclidean _)
     (finiteGrassmannian.finrank_orthogonal_toEuclidean _) (finiteGrassmannian.finrank_toEuclidean _)
 
-/-- **The moment image of the variety is the hexagon.** For nonnegative weights, the image of the
-torus moment map is `TauCeti.BottSamelson.momentPolygon`, cut out by `x + y + z = a + 2b + c`,
-`0 ≤ x, y, z`, `x ≤ a + b + c`, `y ≤ a + b + c` and `z ≤ b + c`. -/
+/-- *The moment image of the variety is the hexagon.* For nonnegative weights, the image of the
+torus moment map is {name}`TauCeti.BottSamelson.momentPolygon`, cut out by
+$`x + y + z = a + 2b + c`, $`0 \le x, y, z`, $`x \le a + b + c`, $`y \le a + b + c` and
+$`z \le b + c`. -/
 theorem range_varietyMoment (ha : 0 ≤ a) (hb : 0 ≤ b) (hc : 0 ≤ c) :
     Set.range (varietyMoment a b c) = momentPolygon a b c := by
   rw [← moment_ambientPoint_range ha hb hc]
@@ -454,9 +480,10 @@ theorem range_varietyMoment (ha : 0 ≤ a) (hb : 0 ≤ b) (hc : 0 ≤ c) :
   exact ⟨fun ⟨x, hx⟩ ↦ ⟨x, x.property, hx⟩, fun ⟨x, hx, hμ⟩ ↦ ⟨⟨x, hx⟩, hμ⟩⟩
 
 variable (a b c) in
-/-- The component of the moment map along `θ` is, up to the constant `b ∑ₖ θₖ`, minus the sum of
-the moment functions `-(∑ⱼ kⱼ |zⱼ|²) / ∑ⱼ |zⱼ|²` of the diagonal circle actions with weights `θ`,
-`-θ` and `θ` on the three factors, weighted by `a`, `b` and `c`. -/
+/-- The component of the moment map along {lean}`θ` is, up to the constant $`b \sum_k \theta_k`,
+minus the sum of the moment functions $`-(\sum_j k_j |z_j|^2) / \sum_j |z_j|^2` of the diagonal
+circle actions with weights {lean}`θ`, $`-\theta` and {lean}`θ` on the three factors, weighted by
+{lean}`a`, {lean}`b` and {lean}`c`. -/
 private theorem sum_mul_varietyMoment (θ : Fin 3 → ℝ) (x : variety) :
     ∑ k, θ k * varietyMoment a b c x k =
       (a * projectiveMomentFunction ℂ (-θ) x.val.1 +
@@ -469,10 +496,12 @@ private theorem sum_mul_varietyMoment (θ : Fin 3 → ℝ) (x : variety) :
   ring
 
 variable (a b c) in
-/-- **The torus moment map of the word `121` Bott–Samelson variety.** For every `θ ∈ ℝ³` and all
-real weights, the vector field `θ_X` generated by `θ` is the Hamiltonian vector field of
-`x ↦ ∑ₖ θₖ μ(x)ₖ` for the form `ω = a σ₁ + b σ₂ + c σ₁`, with the convention
-`ι_{θ_X} ω = d⟨μ, θ⟩`: `μ = diag(a Π_{L₁} + b Π_P + c Π_L)` is the moment map of the torus
+/-- *The torus moment map of the word $`121` Bott–Samelson variety.* For every
+$`\theta \in \mathbb{R}^3` and all real weights, the vector field $`\theta_X` generated by {lean}`θ`
+is the Hamiltonian vector field of $`x \mapsto \sum_k \theta_k \mu(x)_k` for the form
+$`\omega = a \sigma_1 + b \sigma_2 + c \sigma_1`, with the convention
+$`\iota_{\theta_X} \omega = d\langle\mu, \theta\rangle`:
+$`\mu = \operatorname{diag}(a(\Pi_{L_1}) + b(\Pi_P) + c(\Pi_L))` is the moment map of the torus
 action. -/
 theorem isHamiltonianVectorField_varietyForm_torusVectorField (θ : Fin 3 → ℝ) :
     (varietyForm a b c).IsHamiltonianVectorField (fun x ↦ ∑ k, θ k * varietyMoment a b c x k)
@@ -519,9 +548,10 @@ theorem isHamiltonianVectorField_varietyForm_torusVectorField (θ : Fin 3 → �
 
 /-! ### The angle torus and the equivariant moment map
 
-The same action, written for the Lie group `T = (ℝ / 2πℤ)³` of angles acting through the diagonal
-unitary matrices `D_θ = diag(e^{iθₖ})`, is the restriction of the diagonal `U(3)`-action on the
-ambient space, and its moment map is the restriction of the coadjoint-equivariant ambient one. -/
+The same action, written for the Lie group $`T = (\mathbb{R} / 2\pi\mathbb{Z})^3` of angles acting
+through the diagonal unitary matrices $`D_{\theta} = \operatorname{diag}(e^{i\theta_k})`, is the
+restriction of the diagonal $`U(3)`-action on the ambient space, and its moment map is the
+restriction of the coadjoint-equivariant ambient one. -/
 
 section AngleTorus
 
@@ -533,8 +563,9 @@ attribute [local instance] Matrix.l2OpNormedAlgebraReal
 
 local instance factTwoPiPos : Fact (0 < 2 * π) := ⟨Real.two_pi_pos⟩
 
-/-- The torus `T = (ℝ / 2πℤ)³` preserves the variety: `([D_θ v₁], [D_θ⁻¹ m], [D_θ v])` lies in `X`
-whenever `([v₁], [m], [v])` does, for `D_θ = diag(e^{iθₖ})`. -/
+/-- The torus $`T = (\mathbb{R} / 2\pi\mathbb{Z})^3` preserves the variety:
+$`([D_{\theta} v_1], [D_{\theta}^{-1} m], [D_{\theta} v])` lies in $`X` whenever
+$`([v_1], [m], [v])` does, for $`D_{\theta} = \operatorname{diag}(e^{i\theta_k})`. -/
 theorem smul_mem_variety (θ : Multiplicative (Fin 3 → AddCircle (2 * π)))
     {x : ℙ ℂ (Fin 3 → ℂ) × ℙ ℂ (Fin 3 → ℂ) × ℙ ℂ (Fin 3 → ℂ)} (hx : x ∈ variety) :
     (UnitaryGroup.toGL (unitaryAngleTorusHom (Fin 3) θ) • x.1,
@@ -559,17 +590,19 @@ theorem smul_mem_variety (θ : Multiplicative (Fin 3 → AddCircle (2 * π)))
   rw [coe_unitaryAngleTorusHom_inv, coe_unitaryAngleTorusHom]
   simp only [hdot, mulVec_diagonal, h₁, mul_zero, h₂, h₃, and_self]
 
-/-- The torus `T = (ℝ / 2πℤ)³` acts on the word `121` Bott–Samelson variety: an angle `θ` sends
-the flag `([v₁], [m], [v])` to `([D_θ v₁], [D_θ⁻¹ m], [D_θ v])`, for the diagonal unitary matrix
-`D_θ = diag(e^{iθₖ})`. -/
+/-- The torus $`T = (\mathbb{R} / 2\pi\mathbb{Z})^3` acts on the word $`121` Bott–Samelson variety:
+an angle $`\theta` sends the flag $`([v_1], [m], [v])` to
+$`([D_{\theta} v_1], [D_{\theta}^{-1} m], [D_{\theta} v])`, for the diagonal unitary matrix
+$`D_{\theta} = \operatorname{diag}(e^{i\theta_k})`. -/
 instance instSMulAngleTorusVariety :
     SMul (Multiplicative (Fin 3 → AddCircle (2 * π))) variety where
   smul θ x := ⟨(UnitaryGroup.toGL (unitaryAngleTorusHom (Fin 3) θ) • x.val.1,
     UnitaryGroup.toGL (unitaryAngleTorusHom (Fin 3) θ⁻¹) • x.val.2.1,
     UnitaryGroup.toGL (unitaryAngleTorusHom (Fin 3) θ) • x.val.2.2), smul_mem_variety θ x.property⟩
 
-/-- The torus acts on a flag `([v₁], [m], [v])` of the variety by `([D_θ v₁], [D_θ⁻¹ m], [D_θ v])`,
-with `D_θ = diag(e^{iθₖ})` acting through the general linear group. -/
+/-- The torus acts on a flag $`([v_1], [m], [v])` of the variety by
+$`([D_{\theta} v_1], [D_{\theta}^{-1} m], [D_{\theta} v])`, with
+$`D_{\theta} = \operatorname{diag}(e^{i\theta_k})` acting through the general linear group. -/
 @[simp]
 theorem coe_smul_variety (θ : Multiplicative (Fin 3 → AddCircle (2 * π))) (x : variety) :
     ((θ • x : variety) : ℙ ℂ (Fin 3 → ℂ) × ℙ ℂ (Fin 3 → ℂ) × ℙ ℂ (Fin 3 → ℂ)) =
@@ -578,9 +611,11 @@ theorem coe_smul_variety (θ : Multiplicative (Fin 3 → AddCircle (2 * π))) (x
         UnitaryGroup.toGL (unitaryAngleTorusHom (Fin 3) θ) • x.val.2.2) :=
   (rfl)
 
-/-- **The torus `T = (ℝ / 2πℤ)³` acts on the word `121` Bott–Samelson variety**, by
-`θ • ([v₁], [m], [v]) = ([D_θ v₁], [D_θ⁻¹ m], [D_θ v])` for `D_θ = diag(e^{iθₖ})`. On the flags
-`(L₁, P, L)` it acts by `D_θ` on lines and planes, since `D_θ (ker m) = ker (D_θ⁻¹ m)`. -/
+/-- *The torus $`T = (\mathbb{R} / 2\pi\mathbb{Z})^3` acts on the word $`121` Bott–Samelson
+variety*, by
+$`\theta \cdot ([v_1], [m], [v]) = ([D_{\theta} v_1], [D_{\theta}^{-1} m], [D_{\theta} v])` for
+$`D_{\theta} = \operatorname{diag}(e^{i\theta_k})`. On the flags $`(L_1, P, L)` it acts by
+$`D_{\theta}` on lines and planes, since $`D_{\theta}(\ker m) = \ker(D_{\theta}^{-1}(m))`. -/
 instance instMulActionAngleTorusVariety :
     MulAction (Multiplicative (Fin 3 → AddCircle (2 * π))) variety where
   one_smul x := Subtype.ext <| by
@@ -590,9 +625,11 @@ instance instMulActionAngleTorusVariety :
     rw [coe_smul_variety, coe_smul_variety, coe_smul_variety]
     simp only [mul_inv, map_mul, UnitaryGroup.toGL_mul, mul_smul]
 
-/-- Conjugation of `CP²` intertwines `D_θ⁻¹` with `D_θ`: the class of `conj (D_θ⁻¹ m)` is that of
-`D_θ (conj m)`, since `D_θ⁻¹ = conj D_θ`. On the plane factor of the ambient point, this says that
-the line orthogonal to `ker (D_θ⁻¹ m)` is `D_θ` applied to the line orthogonal to `ker m`. -/
+/-- Conjugation of $`CP^2` intertwines $`D_{\theta}^{-1}` with $`D_{\theta}`: the class of
+$`\operatorname{conj}(D_{\theta}^{-1}(m))` is that of $`D_{\theta}(\operatorname{conj}(m))`, since
+$`D_{\theta}^{-1} = \operatorname{conj}(D_{\theta})`. On the plane factor of the ambient point, this
+says that the line orthogonal to $`\ker(D_{\theta}^{-1}(m))` is $`D_{\theta}` applied to the line
+orthogonal to $`\ker m`. -/
 private theorem conjugation_unitaryAngleTorusHom_inv_smul
     (θ : Multiplicative (Fin 3 → AddCircle (2 * π))) (p : ComplexProjectiveSpace 2) :
     conjugation 2 (unitaryAngleTorusHom (Fin 3) θ⁻¹ • p) =
@@ -610,10 +647,12 @@ private theorem conjugation_unitaryAngleTorusHom_inv_smul
   funext k
   simp [mulVec_diagonal]
 
-/-- **The ambient point is equivariant.** The map `(L₁, P, L) ↦ (L₁, P^⊥, L)` from `X` to
-`CP² × CP² × CP²` sends `θ • x` to the image of the ambient point of `x` under the diagonal
-action of the unitary matrix `D_θ = diag(e^{iθₖ})`. On the plane factor, `ker (D_θ⁻¹ m)` has
-orthogonal line spanned by `conj (D_θ⁻¹ m) = D_θ (conj m)`. -/
+/-- *The ambient point is equivariant.* The map $`(L_1, P, L) \mapsto (L_1, P^{\perp}, L)` from $`X`
+to $`CP^2 \times CP^2 \times CP^2` sends $`\theta \cdot x` to the image of the ambient point of
+{lean}`x` under the diagonal action of the unitary matrix
+$`D_{\theta} = \operatorname{diag}(e^{i\theta_k})`. On the plane factor, $`\ker(D_{\theta}^{-1}(m))`
+has orthogonal line spanned by
+$`\operatorname{conj}(D_{\theta}^{-1}(m)) = D_{\theta}(\operatorname{conj}(m))`. -/
 theorem ambientPoint_coe_smul (θ : Multiplicative (Fin 3 → AddCircle (2 * π))) (x : variety) :
     ambientPoint (θ • x : variety) = unitaryAngleTorusHom (Fin 3) θ • ambientPoint x := by
   obtain ⟨⟨x₁, y, x₃⟩, hx⟩ := x
@@ -621,7 +660,7 @@ theorem ambientPoint_coe_smul (θ : Multiplicative (Fin 3 → AddCircle (2 * π)
   simp only [ambientPoint_apply, homeomorphProjectivization_symm_toGL_smul, Prod.smul_mk]
   rw [conjugation_unitaryAngleTorusHom_inv_smul]
 
-/-- **The torus action on the variety is smooth.** -/
+/-- *The torus action on the variety is smooth.* -/
 instance instContMDiffSMulAngleTorusVariety :
     ContMDiffSMul (ModelWithCorners.pi fun _ : Fin 3 ↦ 𝓘(ℝ)) 𝓘(ℝ, Fin 3 → ℂ) ∞
       (Multiplicative (Fin 3 → AddCircle (2 * π))) variety where
@@ -641,17 +680,20 @@ instance instContMDiffSMulAngleTorusVariety :
       ambientPointInv_ambientPoint]
 
 variable (a b c) in
-/-- The **moment map of the torus action** on the word `121` Bott–Samelson variety, as a covector
-on the Lie algebra `ℝ³` of `T = (ℝ / 2πℤ)³`: at the flag `x`, the covector `θ ↦ ∑ₖ θₖ μₖ` of the
-vector `μ = TauCeti.BottSamelson.varietyMoment a b c x`. -/
+/-- The *moment map of the torus action* on the word $`121` Bott–Samelson variety, as a covector on
+the Lie algebra $`\mathbb{R}^3` of $`T = (\mathbb{R} / 2\pi\mathbb{Z})^3`: at the flag {lean}`x`,
+the covector $`\theta \mapsto \sum_k \theta_k \mu_k` of the vector
+{forward_lean}`μ = TauCeti.BottSamelson.varietyMoment a b c x`. -/
 def varietyMomentMap (x : variety) :
     Module.Dual ℝ (GroupLieAlgebra (ModelWithCorners.pi fun _ : Fin 3 ↦ 𝓘(ℝ))
       (Multiplicative (Fin 3 → AddCircle (2 * π)))) :=
   Fintype.linearCombination ℝ (varietyMoment a b c x)
 
 variable (a b c) in
-/-- The moment map pairs `θ ∈ ℝ³` with the flag `x` as `∑ₖ θₖ μₖ`, for
-`μ = a diag(Π_{L₁}) + b diag(Π_P) + c diag(Π_L)`. -/
+/-- The moment map pairs $`\theta \in \mathbb{R}^3` with the flag {lean}`x` as
+$`\sum_k \theta_k \mu_k`, for
+$`\mu = a \operatorname{diag}(\Pi_{L_1}) + b \operatorname{diag}(\Pi_P) + c \operatorname{diag}(\Pi_L)`.
+-/
 @[simp]
 theorem varietyMomentMap_apply (x : variety) (θ : Fin 3 → ℝ) :
     varietyMomentMap a b c x θ = ∑ k, θ k * varietyMoment a b c x k := by
@@ -660,10 +702,12 @@ theorem varietyMomentMap_apply (x : variety) (θ : Fin 3 → ℝ) :
   simp only [Fintype.linearCombination_apply, smul_eq_mul]
 
 variable (a b c) in
-/-- **The torus action on the word `121` Bott–Samelson variety is Hamiltonian.** The torus
-`T = (ℝ / 2πℤ)³` acts on `X` by symplectomorphisms of the restriction `ω` of `a σ₁ + b σ₂ + c σ₁`,
-with the invariant moment map `μ = a diag(Π_{L₁}) + b diag(Π_P) + c diag(Π_L)`: for every
-`θ ∈ ℝ³`, the fundamental vector field `θ_X` satisfies `ι_(θ_X) ω = d⟨μ, θ⟩`. -/
+/-- *The torus action on the word $`121` Bott–Samelson variety is Hamiltonian.* The torus
+$`T = (\mathbb{R} / 2\pi\mathbb{Z})^3` acts on $`X` by symplectomorphisms of the restriction
+$`\omega` of $`a \sigma_1 + b \sigma_2 + c \sigma_1`, with the invariant moment map
+$`\mu = a \operatorname{diag}(\Pi_{L_1}) + b \operatorname{diag}(\Pi_P) + c \operatorname{diag}(\Pi_L)`:
+for every $`\theta \in \mathbb{R}^3`, the fundamental vector field $`\theta_X` satisfies
+$`\iota_{\theta_X} \omega = d\langle\mu, \theta\rangle`. -/
 theorem hamiltonianTorusData_varietyForm :
     (varietyForm a b c).HamiltonianTorusData (varietyMomentMap a b c) := by
   set φ := unitaryAngleTorusHom (Fin 3)

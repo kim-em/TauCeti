@@ -7,28 +7,31 @@ module
 
 public import Mathlib.Topology.Algebra.Order.Group
 public import Mathlib.Topology.Instances.Real.Lemmas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Selecting the levels of a broken limit
 
-A sequence of Floer cylinders that breaks is normalized by shifts `σ_0 ≤ σ_1 ≤ ⋯ ≤ σ_m`, one for
-each regular action value between its end actions, and the translates at each shift converge to a
-limit `g_i`. Two consecutive limits are related in one of two ways: either the difference of
-their shifts converges, and `g_(i+1)` is a translate of `g_i`, or it tends to infinity, and the
-two limits are joined at an orbit along a neck. The levels of the broken limit are obtained by
-keeping one limit out of each run of translates
-(`TauCeti.Floer.exists_levels_of_translate_or_neck`).
+A sequence of Floer cylinders that breaks is normalized by shifts
+$`\sigma_0 \le \sigma_1 \le \cdots \le \sigma_m`, one for each regular action value between its end
+actions, and the translates at each shift converge to a limit $`g_i`. Two consecutive limits are
+related in one of two ways: either the difference of their shifts converges, and $`g_{i+1}` is a
+translate of $`g_i`, or it tends to infinity, and the two limits are joined at an orbit along a
+neck. The levels of the broken limit are obtained by keeping one limit out of each run of translates
+({forward}`TauCeti.Floer.exists_levels_of_translate_or_neck`).
 
 This step is pure bookkeeping: it does not use the Floer equation. The limits are elements of any
-type `α`, and the orbits elements of any type `β`, with relations `S g x` (`g` starts at `x`),
-`T g x` (`g` ends at `x`) and a predicate `P` on orbits. The only property of translates that is
-used is that a limit starting at `x` has translates starting at `x`. So the lemma applies to
-Floer trajectories in a symplectic vector space, where the ends are uniform limits of loops, as
-well as to Floer cylinders in a manifold, whose loops converge after an embedding.
+type $`\alpha`, and the orbits elements of any type $`\beta`, with relations $`S(g, x)` ($`g` starts
+at $`x`), $`T(g, x)` ($`g` ends at $`x`) and a predicate $`P` on orbits. The only property of
+translates that is used is that a limit starting at $`x` has translates starting at $`x`. So the
+lemma applies to Floer trajectories in a symplectic vector space, where the ends are uniform limits
+of loops, as well as to Floer cylinders in a manifold, whose loops converge after an embedding.
 
 ## Main results
 
-* `TauCeti.Floer.exists_levels_of_translate_or_neck`: keeping one limit out of each run of
+* {forward}`TauCeti.Floer.exists_levels_of_translate_or_neck`: keeping one limit out of each run of
   translates gives a chain of levels from the start orbit to the end orbit, with diverging
   differences of shifts between consecutive levels.
 -/
@@ -39,13 +42,14 @@ open Filter Topology
 
 namespace TauCeti.Floer
 
-/-- **Keeping one limit out of each run of translates.** Let `g_0, …, g_m` be limits normalized by
-shifts `σ_i`, such that `g_0` starts at `x₀` and `g_m` ends at `x₁`, and any two consecutive ones
-are either translates of each other, with converging difference of shifts, so that `g_(i+1)`
-starts wherever `g_i` does, or meet at an orbit `x` with `P x`, with diverging difference of
-shifts. Then some of the `g_i`, the levels `g_(r_0), …, g_(r_ℓ)`, form a chain from `x₀` to `x₁`
-through orbits `y_j` with `P (y j)`, with diverging differences of shifts between consecutive
-levels; the first level is a bounded shift away from `g_0`. -/
+/-- *Keeping one limit out of each run of translates.* Let $`g_0, \ldots, g_m` be limits normalized
+by shifts $`\sigma_i`, such that $`g_0` starts at {lean}`x₀` and $`g_m` ends at {lean}`x₁`, and any
+two consecutive ones are either translates of each other, with converging difference of shifts, so
+that $`g_{i+1}` starts wherever $`g_i` does, or meet at an orbit $`x` with $`P(x)`, with diverging
+difference of shifts. Then some of the $`g_i`, the levels $`g_{r_0}, \ldots, g_{r_{\mathcal{l}}}`,
+form a chain from {lean}`x₀` to {lean}`x₁` through orbits $`y_j` with $`P(y(j))`, with diverging
+differences of shifts between consecutive levels; the first level is a bounded shift away from
+$`g_0`. -/
 theorem exists_levels_of_translate_or_neck {α β : Type*} {P : β → Prop} {S T : α → β → Prop} :
     ∀ (m : ℕ) (σ : Fin (m + 1) → ℕ → ℝ) (g : Fin (m + 1) → α) (x₀ x₁ : β),
       P x₀ → P x₁ → S (g 0) x₀ → T (g (Fin.last m)) x₁ →

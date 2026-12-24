@@ -18,89 +18,100 @@ public import TauCeti.Topology.FiberBundle.Separation
 public import Mathlib.Topology.Maps.Proper.CompactlyGenerated
 import Mathlib.Topology.Instances.ZMultiples
 import TauCeti.Geometry.Manifold.VectorBundle.SectionAlongMap.Regularity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The quotient of a cotangent bundle by the lattice of a coframe
 
-Let `α : ι → SmoothForm I B ℝ 1` be one-forms on a manifold `B` whose values form a basis of
-every cotangent space, that is, whose sections form a global frame of `T*B` in the sense of
-Mathlib's `IsLocalFrameOn` on `univ`. At each point `x` the integer combinations
-`∑ i, k i • α i x` form a full lattice `Λ_x` in `T*_x B`, and the integer vectors `k : ι → ℤ`
-act on `T*B` by translating each fibre by `∑ i, k i • α i`
-(`TauCeti.CotangentBundle.latticeForm α k`). This file constructs the quotient
+Let $`\alpha : \iota \to \operatorname{SmoothForm}(I, B, \mathbb{R}, 1)` be one-forms on a manifold
+$`B` whose values form a basis of every cotangent space, that is, whose sections form a global frame
+of $`T\cdot B` in the sense of Mathlib's {name}`IsLocalFrameOn` on {name}`Set.univ`. At each point
+$`x` the integer combinations $`\sum_i k_i \, \alpha_i(x)` form a full lattice $`\Lambda_x` in
+$`T^*_x B`, and the integer vectors $`k : \iota \to \mathbb{Z}` act on $`T\cdot B` by translating
+each fibre by $`\sum_i k_i \, \alpha_i` ({forward}`TauCeti.CotangentBundle.latticeForm` applied to α
+and k). This file constructs the quotient
 
-`T*B/Λ = TauCeti.CotangentBundle.LatticeQuotient α hα`
+$`T^*B/\Lambda` =
+{forward_lean (ns := TauCeti.CotangentBundle)}`TauCeti.CotangentBundle.LatticeQuotient α hα`
 
-and shows that its projection to `B` is a proper submersion with compact connected fibres, which
-are Lagrangian when the `α i` are closed.
+and shows that its projection to $`B` is a proper submersion with compact connected fibres, which
+are Lagrangian when the $`\alpha i` are closed.
 
-* The translation action of `Multiplicative (ι → ℤ)` on `T*B` (on the type synonym
-  `TauCeti.CotangentBundle.LatticeCover α hα`) is smooth and free, and it is properly
-  discontinuous because the coordinates of a covector in the frame depend continuously on the
-  covector and are shifted by `k`. So when `B` is a Hausdorff manifold modelled on a
-  finite-dimensional space, `T*B/Λ` is a smooth manifold and the orbit map
-  `TauCeti.CotangentBundle.LatticeQuotient.mk` is a local diffeomorphism.
+* The translation action of {name}`Multiplicative` applied to $`\iota \to \mathbb{Z}` on $`T\cdot B`
+  (on the type synonym {forward}`TauCeti.CotangentBundle.LatticeCover` applied to α and hα) is
+  smooth and free, and it is properly discontinuous because the coordinates of a covector in the
+  frame depend continuously on the covector and are shifted by $`k`. So when $`B` is a Hausdorff
+  manifold modelled on a finite-dimensional space, $`T\cdot B/\Lambda` is a smooth manifold and the
+  orbit map {forward}`TauCeti.CotangentBundle.LatticeQuotient.mk` is a local diffeomorphism.
 * The bundle projection descends to a proper submersion
-  `TauCeti.CotangentBundle.LatticeQuotient.proj hα : T*B/Λ → B`. Its fibre over `x` is the image
-  of the unit cube under `c ↦ [x, ∑ i, c i • α i x]`, so it is compact and connected.
-* If the forms `α i` are closed, every translation preserves the canonical symplectic form
-  `ω = -dλ`
-  (`TauCeti.CotangentBundle.mpullback_vectorBundleTranslateDiffeomorph_symplecticForm_eq_self_iff`),
-  so `ω` descends to a symplectic form on `T*B/Λ`
-  (`TauCeti.CotangentBundle.LatticeQuotient.symplecticForm`). Since the fibres of `T*B → B` are
-  Lagrangian (`TauCeti.CotangentBundle.isLagrangian_ker_mfderiv_proj`), so are the fibres of
-  `T*B/Λ → B`. The section `x ↦ [β x]` of `T*B/Λ` defined by a one-form `β` is Lagrangian
-  exactly when `β` is closed; in particular the zero section descends to a Lagrangian section.
+  {forward}`TauCeti.CotangentBundle.LatticeQuotient.proj` applied to hα, $`T\cdot B/\Lambda \to B`.
+  Its fibre over $`x` is the image of the unit cube under
+  $`c \mapsto [x, \sum_i c_i \, \alpha_i(x)]`, so it is compact and connected.
+* If the forms $`\alpha i` are closed, every translation preserves the canonical symplectic form
+  $`\omega = -d\lambda`
+  ({name}`TauCeti.CotangentBundle.mpullback_vectorBundleTranslateDiffeomorph_symplecticForm_eq_self_iff`),
+  so $`\omega` descends to a symplectic form on $`T\cdot B/\Lambda`
+  ({forward}`TauCeti.CotangentBundle.LatticeQuotient.symplecticForm`). Since the fibres of
+  $`T\cdot B \to B` are Lagrangian ({name}`TauCeti.CotangentBundle.isLagrangian_ker_mfderiv_proj`),
+  so are the fibres of $`T\cdot B/\Lambda \to B`. The section $`x \mapsto [\beta x]` of
+  $`T\cdot B/\Lambda` defined by a one-form $`\beta` is Lagrangian exactly when $`\beta` is closed;
+  in particular the zero section descends to a Lagrangian section.
 
 This is the canonical model of action-angle theory for a period lattice spanned by global closed
 one-forms, such as the differentials of global action coordinates.
 
 ## Main definitions
 
-* `TauCeti.CotangentBundle.latticeForm α k`: the integer combination `∑ i, k i • α i`.
-* `TauCeti.CotangentBundle.latticeTranslate α k`: the translation of the fibres of `T*B` by it.
-* `TauCeti.CotangentBundle.coord hα`: the coordinates of a covector in a frame `α` of one-forms
-  over a set `U`.
-* `TauCeti.CotangentBundle.LatticeCover α hα`: the cotangent bundle, with the translation action
-  of `Multiplicative (ι → ℤ)`.
-* `TauCeti.CotangentBundle.LatticeQuotient α hα`: its orbit space `T*B/Λ`.
-* `TauCeti.CotangentBundle.LatticeQuotient.mk`, `TauCeti.CotangentBundle.LatticeQuotient.proj`:
-  the quotient map `T*B → T*B/Λ` and the projection `T*B/Λ → B`.
-* `TauCeti.CotangentBundle.LatticeQuotient.lift`: the map out of `T*B/Λ` descended from a map
-  on `T*B` invariant under the lattice translations.
-* `TauCeti.CotangentBundle.LatticeQuotient.symplecticForm`: the descended symplectic form.
+* {forward}`TauCeti.CotangentBundle.latticeForm` applied to α and k: the integer combination
+  $`\sum_i k_i \, \alpha_i`.
+* {forward}`TauCeti.CotangentBundle.latticeTranslate` applied to α and k: the translation of the
+  fibres of $`T\cdot B` by it.
+* {forward}`TauCeti.CotangentBundle.coord` applied to hα: the coordinates of a covector in a frame
+  $`\alpha` of one-forms over a set $`U`.
+* {forward}`TauCeti.CotangentBundle.LatticeCover` applied to α and hα: the cotangent bundle, with
+  the translation action of {name}`Multiplicative` applied to $`\iota \to \mathbb{Z}`.
+* {forward}`TauCeti.CotangentBundle.LatticeQuotient` applied to α and hα: its orbit space
+  $`T\cdot B/\Lambda`.
+* {forward}`TauCeti.CotangentBundle.LatticeQuotient.mk`,
+  {forward}`TauCeti.CotangentBundle.LatticeQuotient.proj`: the quotient map
+  $`T\cdot B \to T\cdot B/\Lambda` and the projection $`T\cdot B/\Lambda \to B`.
+* {forward}`TauCeti.CotangentBundle.LatticeQuotient.lift`: the map out of $`T\cdot B/\Lambda`
+  descended from a map on $`T\cdot B` invariant under the lattice translations.
+* {forward}`TauCeti.CotangentBundle.LatticeQuotient.symplecticForm`: the descended symplectic form.
 
 ## Main results
 
-* `TauCeti.CotangentBundle.mpullback_latticeTranslate_symplecticForm_apply`: a lattice translation
-  preserves `ω` at the covectors over points where the `α i` are closed.
-* `TauCeti.CotangentBundle.exists_mem_Icc_eq_latticeTranslate`: over the domain of a frame, every
-  covector is a lattice translate of a covector with coordinates in the unit cube.
-* `TauCeti.CotangentBundle.LatticeQuotient.mk_eq_mk_iff`: two covectors have the same class
+* {forward}`TauCeti.CotangentBundle.mpullback_latticeTranslate_symplecticForm_apply`: a lattice
+  translation preserves $`\omega` at the covectors over points where the $`\alpha i` are closed.
+* {forward}`TauCeti.CotangentBundle.exists_mem_Icc_eq_latticeTranslate`: over the domain of a frame,
+  every covector is a lattice translate of a covector with coordinates in the unit cube.
+* {forward}`TauCeti.CotangentBundle.LatticeQuotient.mk_eq_mk_iff`: two covectors have the same class
   exactly when they differ by a lattice vector.
-* `TauCeti.CotangentBundle.LatticeQuotient.isLocalDiffeomorph_mk`: the quotient map is a local
-  diffeomorphism.
-* `TauCeti.CotangentBundle.LatticeQuotient.isSubmersionOfComplement_proj`,
-  `TauCeti.CotangentBundle.LatticeQuotient.isProperMap_proj`: the projection is a proper
+* {forward}`TauCeti.CotangentBundle.LatticeQuotient.isLocalDiffeomorph_mk`: the quotient map is a
+  local diffeomorphism.
+* {forward}`TauCeti.CotangentBundle.LatticeQuotient.isSubmersionOfComplement_proj`,
+  {forward}`TauCeti.CotangentBundle.LatticeQuotient.isProperMap_proj`: the projection is a proper
   submersion.
-* `TauCeti.CotangentBundle.LatticeQuotient.isCompact_proj_preimage_singleton`,
-  `TauCeti.CotangentBundle.LatticeQuotient.isConnected_proj_preimage_singleton`: its fibres are
-  compact and connected.
-* `TauCeti.CotangentBundle.LatticeQuotient.mpullback_mk_symplecticForm`,
-  `TauCeti.CotangentBundle.LatticeQuotient.isSymplectic_symplecticForm`: the descended form pulls
-  back to `ω` and is symplectic.
-* `TauCeti.CotangentBundle.LatticeQuotient.isLagrangian_ker_mfderiv_proj`: the fibres of the
-  projection are Lagrangian.
-* `TauCeti.CotangentBundle.LatticeQuotient.isLagrangianTorusFibration_proj`: the projection is a
-  regular Lagrangian torus fibration.
-* `TauCeti.CotangentBundle.LatticeQuotient.isLagrangianMap_mk_comp_section_iff`: the section
-  defined by a one-form is Lagrangian exactly when the form is closed.
+* {forward}`TauCeti.CotangentBundle.LatticeQuotient.isCompact_proj_preimage_singleton`,
+  {forward}`TauCeti.CotangentBundle.LatticeQuotient.isConnected_proj_preimage_singleton`: its fibres
+  are compact and connected.
+* {forward}`TauCeti.CotangentBundle.LatticeQuotient.mpullback_mk_symplecticForm`,
+  {forward}`TauCeti.CotangentBundle.LatticeQuotient.isSymplectic_symplecticForm`: the descended form
+  pulls back to $`\omega` and is symplectic.
+* {forward}`TauCeti.CotangentBundle.LatticeQuotient.isLagrangian_ker_mfderiv_proj`: the fibres of
+  the projection are Lagrangian.
+* {forward}`TauCeti.CotangentBundle.LatticeQuotient.isLagrangianTorusFibration_proj`: the projection
+  is a regular Lagrangian torus fibration.
+* {forward}`TauCeti.CotangentBundle.LatticeQuotient.isLagrangianMap_mk_comp_section_iff`: the
+  section defined by a one-form is Lagrangian exactly when the form is closed.
 
 ## References
 
-* J. J. Duistermaat, *On global action-angle coordinates*, Comm. Pure Appl. Math. 33 (1980),
-  687–706 (the period lattice `Λ ⊂ T*B` and the torus bundle `T*B/Λ`).
-* V. I. Arnold, *Mathematical Methods of Classical Mechanics*, 2nd ed., Graduate Texts in
+* J. J. Duistermaat, _On global action-angle coordinates_, Comm. Pure Appl. Math. 33 (1980),
+  687–706 (the period lattice $`\Lambda \subset T\cdot B` and the torus bundle $`T\cdot B/\Lambda`).
+* V. I. Arnold, _Mathematical Methods of Classical Mechanics_, 2nd ed., Graduate Texts in
   Mathematics 60, Springer, 1989, Section 49.
 -/
 
@@ -121,13 +132,13 @@ variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSp
 
 /-! ### Integer combinations of one-forms -/
 
-/-- The integer combination `∑ i, k i • α i` of a finite family of one-forms. Translating the
-fibres of `T*B` by these forms is the action of the lattice spanned by the `α i`. -/
+/-- The integer combination {lean}`∑ i, k i • α i` of a finite family of one-forms. Translating the
+fibres of $`T\cdot B` by these forms is the action of the lattice spanned by the $`\alpha i`. -/
 def latticeForm (α : ι → SmoothForm I B ℝ 1) (k : ι → ℤ) : SmoothForm I B ℝ 1 :=
   ∑ i, (k i : ℝ) • α i
 
-/-- The covector of `latticeForm α k` at `x` is the integer combination of the covectors of the
-`α i` at `x`. -/
+/-- The covector of {lean}`latticeForm α k` at {lean}`x` is the integer combination of the covectors
+of the $`\alpha i` at {lean}`x`. -/
 @[simp]
 theorem degreeOneEquiv_latticeForm_apply (α : ι → SmoothForm I B ℝ 1) (k : ι → ℤ) (x : B) :
     SmoothForm.degreeOneEquiv (latticeForm α k) x =
@@ -151,7 +162,7 @@ theorem isClosed_latticeForm {α : ι → SmoothForm I B ℝ 1} (hclosed : ∀ i
 
 variable {α : ι → SmoothForm I B ℝ 1}
 
-/-- The map `(x, c) ↦ ∑ i, c i • α i x` is smooth. -/
+/-- The map $`(x, c) \mapsto \sum_i c_i \, \alpha_i(x)` is smooth. -/
 theorem contMDiff_sum_smul :
     ContMDiff (I.prod 𝓘(ℝ, ι → ℝ)) (I.prod 𝓘(ℝ, E →L[ℝ] ℝ)) ∞
       (fun q : B × (ι → ℝ) ↦ (⟨q.1, ∑ i, q.2 i • SmoothForm.degreeOneEquiv (α i) q.1⟩ :
@@ -164,15 +175,15 @@ theorem contMDiff_sum_smul :
       ((SmoothForm.degreeOneEquiv (α i)).contMDiff.comp contMDiff_fst)
 
 variable (α) in
-/-- The translation of the fibres of `T*B` by the integer combination `latticeForm α k` of the
-one-forms `α i`, as a diffeomorphism of `T*B`. -/
+/-- The translation of the fibres of $`T\cdot B` by the integer combination {lean}`latticeForm α k`
+of the one-forms $`\alpha i`, as a diffeomorphism of $`T\cdot B`. -/
 def latticeTranslate (k : ι → ℤ) :
     CotangentBundle I B ≃ₘ⟮I.prod 𝓘(ℝ, E →L[ℝ] ℝ), I.prod 𝓘(ℝ, E →L[ℝ] ℝ)⟯ CotangentBundle I B :=
   vectorBundleTranslateDiffeomorph (SmoothForm.degreeOneEquiv (latticeForm α k))
     (SmoothForm.degreeOneEquiv (latticeForm α k)).contMDiff
 
 variable (α) in
-/-- The translation by `latticeForm α k` is the fibre translation by the covectors of this
+/-- The translation by {lean}`latticeForm α k` is the fibre translation by the covectors of this
 one-form. -/
 theorem latticeTranslate_def (k : ι → ℤ) :
     latticeTranslate α k =
@@ -181,16 +192,18 @@ theorem latticeTranslate_def (k : ι → ℤ) :
   (rfl)
 
 variable (α) in
-/-- The translation by `latticeForm α k` sends a covector `p` over `x` to
-`p + ∑ i, k i • α i x`. -/
+/-- The translation by {lean}`latticeForm α k` sends a covector $`p` over $`x` to
+$`p + \sum_i k_i \, \alpha_i(x)`. -/
 theorem latticeTranslate_apply (k : ι → ℤ) (z : CotangentBundle I B) :
     latticeTranslate α k z =
       ⟨z.proj, z.snd + ∑ i, (k i : ℝ) • SmoothForm.degreeOneEquiv (α i) z.proj⟩ := by
   rw [latticeTranslate, vectorBundleTranslateDiffeomorph_apply, degreeOneEquiv_latticeForm_apply]
 
-/-- **Lattice translations preserve the canonical symplectic form where the frame is closed.** At a
-covector over a point where the exterior derivatives of the one-forms `α i` vanish, the translation
-by `latticeForm α k` pulls the canonical symplectic form `ω = -dλ` back to itself. -/
+/-- *Lattice translations preserve the canonical symplectic form where the frame is closed.* At a
+covector over a point where the exterior derivatives of the one-forms $`\alpha i` vanish, the
+translation by {lean}`latticeForm α k` pulls the canonical symplectic form $`\omega = -d\lambda`
+back to itself.
+-/
 theorem mpullback_latticeTranslate_symplecticForm_apply {z : CotangentBundle I B}
     (hz : ∀ i, (mextDerivₗ I 1 (α i)).val z.proj = 0) (k : ι → ℤ) :
     (SmoothForm.mpullback _ (latticeTranslate α k).contMDiff (symplecticForm I B)).val z =
@@ -208,14 +221,14 @@ section Coord
 variable {U : Set B}
 
 omit [Fintype ι] in
-/-- The coordinates `c` of a covector `p = ∑ i, c i • α i x` in a frame `α` of `T*B` over a set
-`U`. They are meaningful for covectors over points of `U`. -/
+/-- The coordinates $`c` of a covector $`p = \sum_i c_i \, \alpha_i(x)` in a frame {lean}`α` of
+$`T\cdot B` over a set {lean}`U`. They are meaningful for covectors over points of {lean}`U`. -/
 def coord (hα : IsLocalFrameOn I (E →L[ℝ] ℝ) ∞ (fun i x ↦ SmoothForm.degreeOneEquiv (α i) x) U)
     (z : CotangentBundle I B) : ι → ℝ :=
   fun i ↦ hα.coeff i z.proj z.snd
 
 omit [Fintype ι] in
-/-- The coordinate `i` of a covector is its coefficient `i` in the frame. -/
+/-- The coordinate {lean}`i` of a covector is its coefficient {lean}`i` in the frame. -/
 @[simp]
 theorem coord_apply
     (hα : IsLocalFrameOn I (E →L[ℝ] ℝ) ∞ (fun i x ↦ SmoothForm.degreeOneEquiv (α i) x) U)
@@ -239,8 +252,8 @@ theorem eq_of_coord_eq [Finite ι]
   hα.eq_of_coeff_eq (t := fun _ ↦ u) (t' := fun _ ↦ v) hx fun i ↦ by
     simpa only [coord_apply] using congrFun h i
 
-/-- Over a point of the domain of the frame, translating by the lattice vector of `k` shifts the
-coordinates by `k`. -/
+/-- Over a point of the domain of the frame, translating by the lattice vector of {lean}`k` shifts
+the coordinates by {lean}`k`. -/
 theorem coord_add_sum
     (hα : IsLocalFrameOn I (E →L[ℝ] ℝ) ∞ (fun i x ↦ SmoothForm.degreeOneEquiv (α i) x) U)
     {x : B} (hx : x ∈ U) (p : TangentSpace I x →L[ℝ] ℝ) (k : ι → ℤ) :
@@ -272,10 +285,11 @@ end Coord
 /-! ### The translation action of the lattice -/
 
 variable (α) in
-/-- The cotangent bundle of `B`, carrying the action of `Multiplicative (ι → ℤ)` by which `k`
-translates each fibre by `∑ i, k i • α i`. Here the `α i` form a global frame of `T*B`. It is a
-type synonym of `TauCeti.CotangentBundle I B`, with the same topology and manifold structure, so
-that the cotangent bundle itself does not acquire an `α`-dependent action. -/
+/-- The cotangent bundle of {lean}`B`, carrying the action of {lean}`Multiplicative (ι → ℤ)` by
+which $`k` translates each fibre by $`\sum_i k_i \, \alpha_i`. Here the $`\alpha i` form a global
+frame of $`T\cdot B`. It is a type synonym of {lean}`TauCeti.CotangentBundle I B`, with the same
+topology and manifold structure, so that the cotangent bundle itself does not acquire an
+{lean}`α`-dependent action. -/
 @[expose] def LatticeCover
     (_hα : IsLocalFrameOn I (E →L[ℝ] ℝ) ∞ (fun i x ↦ SmoothForm.degreeOneEquiv (α i) x) univ) :
     Type _ :=
@@ -325,20 +339,22 @@ theorem contMDiff_ofCotangent_symm :
 instance : SMul (Multiplicative (ι → ℤ)) (LatticeCover α hα) where
   smul k z := ofCotangent hα (latticeTranslate α k.toAdd ((ofCotangent hα).symm z))
 
-/-- The integer vector `k` acts on the cover by the fibre translation by `latticeForm α k`. -/
+/-- The integer vector {lean}`k` acts on the cover by the fibre translation by
+{lean}`latticeForm α k`. -/
 theorem smul_def (k : Multiplicative (ι → ℤ)) (z : LatticeCover α hα) :
     k • z = ofCotangent hα (latticeTranslate α k.toAdd ((ofCotangent hα).symm z)) :=
   (rfl)
 
-/-- The integer vector `k` sends a covector `p` over `x` to `p + ∑ i, k i • α i x`. -/
+/-- The integer vector {lean}`k` sends a covector $`p` over $`x` to
+$`p + \sum_i k_i \, \alpha_i(x)`. -/
 @[simp]
 theorem smul_ofCotangent (k : Multiplicative (ι → ℤ)) (z : CotangentBundle I B) :
     k • ofCotangent hα z = ofCotangent hα
       ⟨z.proj, z.snd + ∑ i, (k.toAdd i : ℝ) • SmoothForm.degreeOneEquiv (α i) z.proj⟩ := by
   rw [smul_def, Equiv.symm_apply_apply, latticeTranslate_apply]
 
-/-- `Multiplicative (ι → ℤ)` acts on the cover by translating each fibre by the integer
-combinations of the `α i`. -/
+/-- {lean}`Multiplicative (ι → ℤ)` acts on the cover by translating each fibre by the integer
+combinations of the $`\alpha i`. -/
 instance : MulAction (Multiplicative (ι → ℤ)) (LatticeCover α hα) where
   one_smul z := by
     obtain ⟨z, rfl⟩ := (ofCotangent hα).surjective z
@@ -393,7 +409,7 @@ instance : ContMDiffConstSMul (I.prod 𝓘(ℝ, E →L[ℝ] ℝ)) ∞ (Multiplic
     simp_rw [smul_def]
     exact (latticeTranslate α k.toAdd).contMDiff
 
-/-- The action is free, since the `α i` are linearly independent at every point. -/
+/-- The action is free, since the $`\alpha i` are linearly independent at every point. -/
 instance : IsCancelSMul (Multiplicative (ι → ℤ)) (LatticeCover α hα) where
   left_cancel' k _ _ h := smul_left_cancel k h
   right_cancel' j k z h := by
@@ -410,10 +426,10 @@ instance : IsCancelSMul (Multiplicative (ι → ℤ)) (LatticeCover α hα) wher
 end LatticeCover
 
 variable (α) in
-/-- **The quotient `T*B/Λ`** of the cotangent bundle by the lattice `Λ` spanned at every point by
-a global frame `α i` of one-forms: the orbit space of the translation action of
-`Multiplicative (ι → ℤ)` on `T*B`. It is a smooth manifold when `B` is a Hausdorff manifold
-modelled on a finite-dimensional space. -/
+/-- *The quotient $`T\cdot B/\Lambda`* of the cotangent bundle by the lattice $`\Lambda` spanned at
+every point by a global frame $`\alpha i` of one-forms: the orbit space of the translation action of
+{lean}`Multiplicative (ι → ℤ)` on $`T\cdot B`. It is a smooth manifold when {lean}`B` is a Hausdorff
+manifold modelled on a finite-dimensional space. -/
 abbrev LatticeQuotient
     (hα : IsLocalFrameOn I (E →L[ℝ] ℝ) ∞ (fun i x ↦ SmoothForm.degreeOneEquiv (α i) x) univ) :
     Type _ :=
@@ -427,18 +443,19 @@ variable (hα : IsLocalFrameOn I (E →L[ℝ] ℝ) ∞ (fun i x ↦ SmoothForm.d
 
 /-! ### The quotient map and the projection -/
 
-/-- The class in `T*B/Λ` of a covector. -/
+/-- The class in $`T\cdot B/\Lambda` of a covector. -/
 def mk (z : CotangentBundle I B) : LatticeQuotient α hα := Quotient.mk _ (ofCotangent hα z)
 
 /-- The class of a covector is its orbit, read in the cover. -/
 theorem mk_def (z : CotangentBundle I B) : mk hα z = Quotient.mk _ (ofCotangent hα z) := (rfl)
 
-/-- Every point of `T*B/Λ` is the class of a covector. -/
+/-- Every point of $`T\cdot B/\Lambda` is the class of a covector. -/
 theorem mk_surjective : Function.Surjective (mk hα) := fun z ↦ by
   obtain ⟨w, rfl⟩ := Quotient.mk_surjective z
   exact ⟨(ofCotangent hα).symm w, rfl⟩
 
-/-- Two covectors have the same class in `T*B/Λ` exactly when they differ by a lattice vector. -/
+/-- Two covectors have the same class in $`T\cdot B/\Lambda` exactly when they differ by a lattice
+vector. -/
 theorem mk_eq_mk_iff {z w : CotangentBundle I B} :
     mk hα z = mk hα w ↔ ∃ k : ι → ℤ,
       z = ⟨w.proj, w.snd + ∑ i, (k i : ℝ) • SmoothForm.degreeOneEquiv (α i) w.proj⟩ := by
@@ -450,16 +467,16 @@ theorem mk_eq_mk_iff {z w : CotangentBundle I B} :
   · rintro ⟨k, rfl⟩
     exact ⟨Multiplicative.ofAdd k, by rw [smul_ofCotangent]; rfl⟩
 
-/-- Two covectors over the same point have the same class in `T*B/Λ` exactly when they differ by
-an integer combination of the `α i` at that point. -/
+/-- Two covectors over the same point have the same class in $`T\cdot B/\Lambda` exactly when they
+differ by an integer combination of the $`\alpha i` at that point. -/
 theorem mk_mk_eq_mk_mk_iff {x : B} {p q : TangentSpace I x →L[ℝ] ℝ} :
     mk hα ⟨x, p⟩ = mk hα ⟨x, q⟩ ↔
       ∃ k : ι → ℤ, p = q + ∑ i, (k i : ℝ) • SmoothForm.degreeOneEquiv (α i) x := by
   rw [mk_eq_mk_iff]
   exact exists_congr fun _ ↦ TotalSpace.mk_inj
 
-/-- The map `T*B/Λ → X` descended from a map `f : T*B → X` that is invariant under the lattice
-translations `ξ ↦ ξ + ∑ i, k i • α i`. -/
+/-- The map $`T\cdot B/\Lambda \to X` descended from a map $`f : T\cdot B \to X` that is invariant
+under the lattice translations $`\xi \mapsto \xi + \sum_i k_i \, \alpha_i`. -/
 def lift {X : Sort*} (f : CotangentBundle I B → X)
     (hf : ∀ (z : CotangentBundle I B) (k : ι → ℤ),
       f ⟨z.proj, z.snd + ∑ i, (k i : ℝ) • SmoothForm.degreeOneEquiv (α i) z.proj⟩ = f z) :
@@ -471,7 +488,7 @@ def lift {X : Sort*} (f : CotangentBundle I B → X)
     rw [hk]
     exact hf _ k
 
-/-- The descended map sends the class of a covector to the value of `f` at that covector. -/
+/-- The descended map sends the class of a covector to the value of {lean}`f` at that covector. -/
 @[simp]
 theorem lift_mk {X : Sort*} (f : CotangentBundle I B → X)
     (hf : ∀ (z : CotangentBundle I B) (k : ι → ℤ),
@@ -479,14 +496,14 @@ theorem lift_mk {X : Sort*} (f : CotangentBundle I B → X)
     (z : CotangentBundle I B) : lift hα f hf (mk hα z) = f z :=
   congrArg f ((ofCotangent hα).symm_apply_apply z)
 
-/-- The descended map lifts `f` through the quotient map. -/
+/-- The descended map lifts {lean}`f` through the quotient map. -/
 theorem lift_comp_mk {X : Sort*} (f : CotangentBundle I B → X)
     (hf : ∀ (z : CotangentBundle I B) (k : ι → ℤ),
       f ⟨z.proj, z.snd + ∑ i, (k i : ℝ) • SmoothForm.degreeOneEquiv (α i) z.proj⟩ = f z) :
     lift hα f hf ∘ mk hα = f :=
   funext (lift_mk hα f hf)
 
-/-- A map out of `T*B/Λ` that lifts `f` is the descended map. -/
+/-- A map out of $`T\cdot B/\Lambda` that lifts {lean}`f` is the descended map. -/
 theorem lift_unique {X : Sort*} (f : CotangentBundle I B → X)
     (hf : ∀ (z : CotangentBundle I B) (k : ι → ℤ),
       f ⟨z.proj, z.snd + ∑ i, (k i : ℝ) • SmoothForm.degreeOneEquiv (α i) z.proj⟩ = f z)
@@ -496,7 +513,7 @@ theorem lift_unique {X : Sort*} (f : CotangentBundle I B → X)
     rw [lift_mk]
     exact congrFun hg z
 
-/-- The quotient map `T*B → T*B/Λ` is continuous. -/
+/-- The quotient map $`T\cdot B \to T\cdot B/\Lambda` is continuous. -/
 theorem continuous_mk : Continuous (mk hα) := continuous_quot_mk
 
 private theorem proj_smul (k : Multiplicative (ι → ℤ)) (z : LatticeCover α hα) :
@@ -504,17 +521,18 @@ private theorem proj_smul (k : Multiplicative (ι → ℤ)) (z : LatticeCover α
   obtain ⟨z, rfl⟩ := (ofCotangent hα).surjective z
   simp only [smul_ofCotangent, Equiv.symm_apply_apply]
 
-/-- The projection `T*B/Λ → B`, descended from the bundle projection `T*B → B`. -/
+/-- The projection $`T\cdot B/\Lambda \to B`, descended from the bundle projection
+$`T\cdot B \to B`. -/
 def proj : LatticeQuotient α hα → B :=
   MulAction.orbitRelQuotientLift (G := Multiplicative (ι → ℤ))
     (fun z ↦ ((ofCotangent hα).symm z).proj) (proj_smul hα)
 
-/-- The class of a covector over `x` lies over `x`. -/
+/-- The class of a covector over $`x` lies over $`x`. -/
 @[simp]
 theorem proj_mk (z : CotangentBundle I B) : proj hα (mk hα z) = z.proj :=
   MulAction.orbitRelQuotientLift_mk (ofCotangent hα z)
 
-/-- The projection `T*B/Λ → B` lifts the bundle projection `T*B → B`. -/
+/-- The projection $`T\cdot B/\Lambda \to B` lifts the bundle projection $`T\cdot B \to B`. -/
 theorem proj_comp_mk : proj hα ∘ mk hα = TotalSpace.proj :=
   funext (proj_mk hα)
 
@@ -533,8 +551,8 @@ theorem exists_mem_Icc_mk_eq (z : CotangentBundle I B) :
   obtain ⟨c, hc, k, hk⟩ := exists_mem_Icc_eq_latticeTranslate hα (mem_univ z.proj)
   exact ⟨c, hc, ((mk_eq_mk_iff hα).mpr ⟨k, hk.trans (latticeTranslate_apply α k _)⟩).symm⟩
 
-/-- The fibre of `T*B/Λ` over `x` is the image of the unit cube under
-`c ↦ [x, ∑ i, c i • α i x]`. -/
+/-- The fibre of $`T\cdot B/\Lambda` over {lean}`x` is the image of the unit cube under
+$`c \mapsto [x, \sum_i c_i \, \alpha_i(x)]`. -/
 theorem proj_preimage_singleton (x : B) :
     proj hα ⁻¹' {x} =
       (fun c : ι → ℝ ↦ mk hα ⟨x, ∑ i, c i • SmoothForm.degreeOneEquiv (α i) x⟩) ''
@@ -548,13 +566,13 @@ theorem proj_preimage_singleton (x : B) :
   · rintro ⟨c, -, hc⟩
     simpa using (congrArg (proj hα) hc).symm
 
-/-- The fibres of `T*B/Λ → B` are compact. -/
+/-- The fibres of $`T\cdot B/\Lambda \to B` are compact. -/
 theorem isCompact_proj_preimage_singleton (x : B) : IsCompact (proj hα ⁻¹' {x}) := by
   rw [proj_preimage_singleton]
   exact (isCompact_univ_pi fun _ ↦ isCompact_Icc).image
     ((continuous_mk_sum_smul hα).comp (Continuous.prodMk_right x))
 
-/-- The fibres of `T*B/Λ → B` are connected. -/
+/-- The fibres of $`T\cdot B/\Lambda \to B` are connected. -/
 theorem isConnected_proj_preimage_singleton (x : B) : IsConnected (proj hα ⁻¹' {x}) := by
   rw [proj_preimage_singleton]
   exact (isConnected_univ_pi.mpr fun _ ↦ isConnected_Icc zero_le_one).image _
@@ -566,23 +584,24 @@ section Manifold
 
 variable [FiniteDimensional ℝ E] [T2Space B]
 
-/-- The quotient map `T*B → T*B/Λ` is a local diffeomorphism. -/
+/-- The quotient map $`T\cdot B \to T\cdot B/\Lambda` is a local diffeomorphism. -/
 theorem isLocalDiffeomorph_mk :
     IsLocalDiffeomorph (I.prod 𝓘(ℝ, E →L[ℝ] ℝ)) (I.prod 𝓘(ℝ, E →L[ℝ] ℝ)) ∞ (mk hα) :=
   isLocalDiffeomorph_quotientMk (G := Multiplicative (ι → ℤ)) (M := LatticeCover α hα)
     (I := I.prod 𝓘(ℝ, E →L[ℝ] ℝ)) (n := ∞)
 
-/-- The quotient map `T*B → T*B/Λ` is smooth. -/
+/-- The quotient map $`T\cdot B \to T\cdot B/\Lambda` is smooth. -/
 theorem contMDiff_mk :
     ContMDiff (I.prod 𝓘(ℝ, E →L[ℝ] ℝ)) (I.prod 𝓘(ℝ, E →L[ℝ] ℝ)) ∞ (mk hα) :=
   (isLocalDiffeomorph_mk hα).contMDiff
 
-/-- The projection `T*B/Λ → B` is smooth. -/
+/-- The projection $`T\cdot B/\Lambda \to B` is smooth. -/
 theorem contMDiff_proj : ContMDiff (I.prod 𝓘(ℝ, E →L[ℝ] ℝ)) I ∞ (proj hα) :=
   (contMDiff_orbitRelQuotientLift_iff (I := I.prod 𝓘(ℝ, E →L[ℝ] ℝ)) le_rfl).mpr
     (Bundle.contMDiff_proj (IB := I) (F := E →L[ℝ] ℝ) (fun x : B ↦ TangentSpace I x →L[ℝ] ℝ))
 
-/-- The projection `T*B/Λ → B` is a submersion, with the cotangent fibre as complement. -/
+/-- The projection $`T\cdot B/\Lambda \to B` is a submersion, with the cotangent fibre as
+complement. -/
 theorem isSubmersionOfComplement_proj :
     Manifold.IsSubmersionOfComplement (E →L[ℝ] ℝ) (I.prod 𝓘(ℝ, E →L[ℝ] ℝ)) I ∞ (proj hα) := by
   rw [← (isLocalDiffeomorph_mk hα).isSubmersionOfComplement_comp_iff (mk_surjective hα),
@@ -590,8 +609,8 @@ theorem isSubmersionOfComplement_proj :
   exact Bundle.isSubmersionOfComplement_proj (IB := I) (F := E →L[ℝ] ℝ)
     (V := fun x : B ↦ TangentSpace I x →L[ℝ] ℝ)
 
-/-- The projection `T*B/Λ → B` is proper: the preimage of a compact set `K` is the image of
-`K` times the unit cube. -/
+/-- The projection $`T\cdot B/\Lambda \to B` is proper: the preimage of a compact set $`K` is the
+image of $`K` times the unit cube. -/
 theorem isProperMap_proj : IsProperMap (proj hα) := by
   have : LocallyCompactSpace B := Manifold.locallyCompact_of_finiteDimensional I
   refine isProperMap_iff_isCompact_preimage.mpr ⟨(contMDiff_proj hα).continuous, fun K hK ↦ ?_⟩
@@ -614,7 +633,7 @@ theorem isProperMap_proj : IsProperMap (proj hα) := by
 
 /-! ### The symplectic form -/
 
-/-- The canonical symplectic form of `T*B`, read on the cover. -/
+/-- The canonical symplectic form of $`T\cdot B`, read on the cover. -/
 private def coverForm : SmoothTwoForm (I.prod 𝓘(ℝ, E →L[ℝ] ℝ)) (LatticeCover α hα) :=
   SmoothForm.mpullback (ofCotangent hα).symm (contMDiff_ofCotangent_symm hα)
     (CotangentBundle.symplecticForm I B)
@@ -639,15 +658,15 @@ private theorem mpullback_smul_coverForm (hclosed : ∀ i, (α i).IsClosed)
         (CotangentBundle.mpullback_vectorBundleTranslateDiffeomorph_symplecticForm_eq_self_iff
           _).mpr (isClosed_latticeForm hclosed k.toAdd)]
 
-/-- **The symplectic form of `T*B/Λ`.** When the frame consists of closed one-forms, the
-canonical symplectic form `ω = -dλ` of `T*B` is invariant under the lattice translations and
-descends to `T*B/Λ`. -/
+/-- *The symplectic form of $`T\cdot B/\Lambda`.* When the frame consists of closed one-forms, the
+canonical symplectic form $`\omega = -d\lambda` of $`T\cdot B` is invariant under the lattice
+translations and descends to $`T\cdot B/\Lambda`. -/
 def symplecticForm (hclosed : ∀ i, (α i).IsClosed) :
     SmoothTwoForm (I.prod 𝓘(ℝ, E →L[ℝ] ℝ)) (LatticeQuotient α hα) :=
   SmoothForm.descend (coverForm hα) (mpullback_smul_coverForm hα hclosed)
 
-/-- The symplectic form of `T*B/Λ` pulls back along the quotient map to the canonical symplectic
-form of `T*B`. -/
+/-- The symplectic form of $`T\cdot B/\Lambda` pulls back along the quotient map to the canonical
+symplectic form of $`T\cdot B`. -/
 theorem mpullback_mk_symplecticForm (hclosed : ∀ i, (α i).IsClosed) :
     SmoothForm.mpullback (mk hα) (contMDiff_mk hα) (symplecticForm hα hclosed) =
       CotangentBundle.symplecticForm I B := by
@@ -664,15 +683,15 @@ theorem mpullback_mk_symplecticForm (hclosed : ∀ i, (α i).IsClosed) :
       -- `ofCotangent hα` is the identity of the underlying type.
       LinearMap.congr_fun SmoothForm.mpullback_id _
 
-/-- The descended form on `T*B/Λ` is symplectic. -/
+/-- The descended form on $`T\cdot B/\Lambda` is symplectic. -/
 theorem isSymplectic_symplecticForm (hclosed : ∀ i, (α i).IsClosed) :
     (symplecticForm hα hclosed).IsSymplectic := by
   rw [← (isLocalDiffeomorph_mk hα).isSymplectic_mpullback_iff (mk_surjective hα),
     mpullback_mk_symplecticForm]
   exact CotangentBundle.isSymplectic_symplecticForm
 
-/-- **The fibres of `T*B/Λ → B` are Lagrangian.** At every point the vertical tangent space, the
-kernel of the differential of the projection, is a Lagrangian subspace for the descended
+/-- *The fibres of $`T\cdot B/\Lambda \to B` are Lagrangian.* At every point the vertical tangent
+space, the kernel of the differential of the projection, is a Lagrangian subspace for the descended
 symplectic form. -/
 theorem isLagrangian_ker_mfderiv_proj (hclosed : ∀ i, (α i).IsClosed) (y : LatticeQuotient α hα) :
     ((isSymplectic_symplecticForm hα hclosed).isNondegenerate.symplecticFormAt y).IsLagrangian
@@ -682,9 +701,9 @@ theorem isLagrangian_ker_mfderiv_proj (hclosed : ∀ i, (α i).IsClosed) (y : La
     (isSymplectic_symplecticForm hα hclosed).isNondegenerate
     (mpullback_mk_symplecticForm hα hclosed) (contMDiff_proj hα) (proj_comp_mk hα) z
 
-/-- **`T*B/Λ → B` is a regular Lagrangian torus fibration** for the descended symplectic form: a
-proper submersion with connected Lagrangian fibres. It is the model torus bundle of the period
-lattice spanned by a closed coframe. -/
+/-- *$`T\cdot B/\Lambda \to B` is a regular Lagrangian torus fibration* for the descended symplectic
+form: a proper submersion with connected Lagrangian fibres. It is the model torus bundle of the
+period lattice spanned by a closed coframe. -/
 theorem isLagrangianTorusFibration_proj (hclosed : ∀ i, (α i).IsClosed) :
     (isSymplectic_symplecticForm hα hclosed).isNondegenerate.IsLagrangianTorusFibration I
       (proj hα) where
@@ -695,8 +714,8 @@ theorem isLagrangianTorusFibration_proj (hclosed : ∀ i, (α i).IsClosed) :
 
 /-! ### Lagrangian sections -/
 
-/-- The section `x ↦ [β x]` of `T*B/Λ` defined by a one-form `β` pulls the descended symplectic
-form back to `-dβ`. -/
+/-- The section $`x \mapsto [\beta x]` of $`T\cdot B/\Lambda` defined by a one-form {lean}`β` pulls
+the descended symplectic form back to $`-d\beta`. -/
 theorem mpullback_mk_comp_section_symplecticForm (hclosed : ∀ i, (α i).IsClosed)
     (β : SmoothForm I B ℝ 1) :
     SmoothForm.mpullback
@@ -707,9 +726,9 @@ theorem mpullback_mk_comp_section_symplecticForm (hclosed : ∀ i, (α i).IsClos
   mpullback_comp_section_eq_neg_mextDerivₗ (contMDiff_mk hα)
     (mpullback_mk_symplecticForm hα hclosed) β
 
-/-- **Lagrangian sections.** The section `x ↦ [β x]` of `T*B/Λ` defined by a one-form `β` is a
-Lagrangian map exactly when `β` is closed. In particular the zero section of `T*B` descends to a
-Lagrangian section of `T*B/Λ`. -/
+/-- *Lagrangian sections.* The section $`x \mapsto [\beta x]` of $`T\cdot B/\Lambda` defined by a
+one-form {lean}`β` is a Lagrangian map exactly when {lean}`β` is closed. In particular the zero
+section of $`T\cdot B` descends to a Lagrangian section of $`T\cdot B/\Lambda`. -/
 theorem isLagrangianMap_mk_comp_section_iff (hclosed : ∀ i, (α i).IsClosed)
     (β : SmoothForm I B ℝ 1) :
     (isSymplectic_symplecticForm hα hclosed).isNondegenerate.IsLagrangianMap I

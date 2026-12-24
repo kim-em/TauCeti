@@ -8,6 +8,9 @@ module
 public import TauCeti.Algebra.Lie.BaseChange.Complex
 public import TauCeti.Geometry.Symplectic.Complex.Module.Basic
 public import TauCeti.Geometry.Symplectic.Transport
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Transported complex structures and Lie brackets
@@ -19,14 +22,15 @@ complex structure transport API.
 
 ## Main results
 
-* `LieEquiv.transport_ofRestrictScalars_apply_image`: multiplication by `I` at an image vector.
-* `LieEquiv.transport_ofRestrictScalars_lie_left` and
-  `LieEquiv.transport_ofRestrictScalars_lie_right`: bracket compatibility of the transported
-  canonical complex structure.
+* {forward}`LieEquiv.transport_ofRestrictScalars_apply_image`: multiplication by $`I` at an image
+  vector.
+* {forward}`LieEquiv.transport_ofRestrictScalars_lie_left` and
+  {forward}`LieEquiv.transport_ofRestrictScalars_lie_right`: bracket compatibility of the
+  transported canonical complex structure.
 
 ## References
 
-* J. Hilgert and K.-H. Neeb, *Structure and Geometry of Lie Groups*, Springer Monographs in
+* J. Hilgert and K.-H. Neeb, _Structure and Geometry of Lie Groups_, Springer Monographs in
   Mathematics (2012), §15.1, Definition 15.1.1.
 -/
 

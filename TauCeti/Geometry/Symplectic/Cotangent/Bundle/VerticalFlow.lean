@@ -9,39 +9,46 @@ public import TauCeti.Geometry.Manifold.Flow.Basic
 public import TauCeti.Geometry.Symplectic.Cotangent.Bundle.Liouville
 public import TauCeti.Geometry.Symplectic.Hamiltonian.Manifold
 import TauCeti.Topology.FiberBundle.Separation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hamiltonian flows of functions on the base of a cotangent bundle
 
-Let `M` be a manifold with cotangent bundle `π : T*M → M` and canonical symplectic form
-`ω = -dλ`. For a function `g` on `M`, the Hamiltonian vector field of `g ∘ π`, with the convention
-`ι_X ω = d(g ∘ π)`, is vertical: at a covector `p` over `x` it is the constant vertical vector
-`-dg_x` (`TauCeti.CotangentBundle.hamiltonianVectorField_comp_proj`). In the chart at `p`, where
-`ω((δq, δp), (δq', δp')) = δp'(δq) - δp(δq')`, the vector `(0, -dg_x)` pairs with `(δq', δp')`
-to `dg_x(δq') = d(g ∘ π)(δq', δp')`.
+Let $`M` be a manifold with cotangent bundle $`\pi : T\cdot M \to M` and canonical symplectic form
+$`\omega = -d\lambda`. For a function $`g` on $`M`, the Hamiltonian vector field of $`g \circ \pi`,
+with the convention $`\iota_X \omega = d(g \circ \pi)`, is vertical: at a covector $`p` over $`x` it
+is the constant vertical vector $`-dg_x`
+({forward}`TauCeti.CotangentBundle.hamiltonianVectorField_comp_proj`). In the chart at $`p`, where
+$`\omega((\delta q, \delta p), (\delta q', \delta p')) = \delta p'(\delta q) - \delta p(\delta q')`,
+the vector $`(0, -dg_x)` pairs with $`(\delta q', \delta p')` to
+$`dg_x(\delta q') = d(g \circ \pi)(\delta q', \delta p')`.
 
-Consequently, the Hamiltonian flow of `g ∘ π` translates each fibre:
+Consequently, the Hamiltonian flow of $`g \circ \pi` translates each fibre:
 
-`φ_t(x, p) = (x, p - t dg_x)`
+$`\varphi_t(x, p) = (x, p - t dg_x)`
 
-(`TauCeti.CotangentBundle.flowOf_hamiltonianVectorField_comp_proj`). The fibre over `x` is
-invariant and the flow is complete. This is the cotangent-bundle form of the action of `T*_x M`
-on the fibres of a Lagrangian fibration, by which a covector `dg_x` acts through the time-one map
-of the Hamiltonian flow of `g ∘ π`; on `T*M` itself the action of `β` is translation by `-β`.
+({forward}`TauCeti.CotangentBundle.flowOf_hamiltonianVectorField_comp_proj`). The fibre over $`x` is
+invariant and the flow is complete. This is the cotangent-bundle form of the action of $`T^*_x M` on
+the fibres of a Lagrangian fibration, by which a covector $`dg_x` acts through the time-one map of
+the Hamiltonian flow of $`g \circ \pi`; on $`T\cdot M` itself the action of $`\beta` is translation
+by $`-\beta`.
 
 ## Main results
 
-* `TauCeti.CotangentBundle.hamiltonianVectorField_comp_proj`: `X_(g ∘ π)(x, p) = (0, -dg_x)`.
-* `TauCeti.CotangentBundle.isMIntegralCurve_hamiltonianVectorField_comp_proj`: the curve
-  `t ↦ (x, p - t dg_x)` is an integral curve of `X_(g ∘ π)`.
-* `TauCeti.CotangentBundle.flowOf_hamiltonianVectorField_comp_proj`: the Hamiltonian flow of
-  `g ∘ π` is the fibre translation `(x, p) ↦ (x, p - t dg_x)`.
-* `TauCeti.CotangentBundle.flowOf_one_hamiltonianVectorField_comp_proj_comp_zeroSection`: the
-  time-one map of `g ∘ π` carries the zero section to the graph of `d(-g)`.
+* {forward}`TauCeti.CotangentBundle.hamiltonianVectorField_comp_proj`:
+  $`X_{g \circ \pi}(x, p) = (0, -dg_x)`.
+* {forward}`TauCeti.CotangentBundle.isMIntegralCurve_hamiltonianVectorField_comp_proj`: the curve
+  $`t \mapsto (x, p - t dg_x)` is an integral curve of $`X_{g \circ \pi}`.
+* {forward}`TauCeti.CotangentBundle.flowOf_hamiltonianVectorField_comp_proj`: the Hamiltonian flow
+  of $`g \circ \pi` is the fibre translation $`(x, p) \mapsto (x, p - t dg_x)`.
+* {forward}`TauCeti.CotangentBundle.flowOf_one_hamiltonianVectorField_comp_proj_comp_zeroSection`:
+  the time-one map of $`g \circ \pi` carries the zero section to the graph of $`d(-g)`.
 
 ## References
 
-* J. J. Duistermaat, *On global action-angle coordinates*, Comm. Pure Appl. Math. 33 (1980),
+* J. J. Duistermaat, _On global action-angle coordinates_, Comm. Pure Appl. Math. 33 (1980),
   687–706, Section 1.
 -/
 
@@ -60,9 +67,9 @@ variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensi
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H} {M : Type*} [TopologicalSpace M]
   [ChartedSpace H M] [IsManifold I ∞ M]
 
-/-- **The Hamiltonian vector field of a function on the base is vertical.** At a covector `z`
-over `x`, the Hamiltonian vector field of `g ∘ π` for the canonical symplectic form of `T*M` is
-the vertical vector `-dg_x`, read in the preferred chart at `z`. -/
+/-- *The Hamiltonian vector field of a function on the base is vertical.* At a covector {lean}`z`
+over $`x`, the Hamiltonian vector field of $`g \circ \pi` for the canonical symplectic form of
+$`T\cdot M` is the vertical vector $`-dg_x`, read in the preferred chart at {lean}`z`. -/
 theorem hamiltonianVectorField_comp_proj {g : M → ℝ} (z : CotangentBundle I M)
     (hg : MDifferentiableAt I 𝓘(ℝ) g z.proj) :
     (symplecticForm I M).hamiltonianVectorField (g ∘ TotalSpace.proj) z =
@@ -86,9 +93,10 @@ theorem hamiltonianVectorField_comp_proj {g : M → ℝ} (z : CotangentBundle I 
   rw [hσ.flat_hamiltonianVectorField]
   exact ContinuousLinearMap.ext hv
 
-/-- **The vertical lines are integral curves of `X_(g ∘ π)`.** If `g` is differentiable at `x`,
-then for every covector `p` over `x` the curve `t ↦ (x, p - t dg_x)` in the fibre over `x` is an
-integral curve of the Hamiltonian vector field of `g ∘ π`. -/
+/-- *The vertical lines are integral curves of $`X_{g \circ \pi}`.* If {lean}`g` is differentiable
+at {lean}`x`, then for every covector {lean}`p` over {lean}`x` the curve
+$`t \mapsto (x, p - t dg_x)` in the fibre over {lean}`x` is an integral curve of the Hamiltonian
+vector field of $`g \circ \pi`. -/
 theorem isMIntegralCurve_hamiltonianVectorField_comp_proj {g : M → ℝ} {x : M}
     (hg : MDifferentiableAt I 𝓘(ℝ) g x) (p : TangentSpace I x →L[ℝ] ℝ) :
     IsMIntegralCurve
@@ -110,9 +118,9 @@ theorem isMIntegralCurve_hamiltonianVectorField_comp_proj {g : M → ℝ} {x : M
 
 variable [T2Space M] [I.Boundaryless]
 
-/-- **The Hamiltonian flow of a function on the base translates the fibres.** For a `C²`
-function `g` on `M`, the Hamiltonian flow of `g ∘ π` on `T*M` moves a covector `p` over `x` to
-`p - t dg_x` at time `t`. -/
+/-- *The Hamiltonian flow of a function on the base translates the fibres.* For a $`C^2` function
+{lean}`g` on {lean}`M`, the Hamiltonian flow of $`g \circ \pi` on $`T\cdot M` moves a covector $`p`
+over $`x` to $`p - t dg_x` at time {lean}`t`. -/
 theorem flowOf_hamiltonianVectorField_comp_proj {g : M → ℝ} (hg : ContMDiff I 𝓘(ℝ) 2 g)
     (t : ℝ) (z : CotangentBundle I M) :
     flowOf ((symplecticForm I M).hamiltonianVectorField (g ∘ TotalSpace.proj)) t z =
@@ -126,9 +134,9 @@ theorem flowOf_hamiltonianVectorField_comp_proj {g : M → ℝ} (hg : ContMDiff 
     (hσ.contMDiff_hamiltonianVectorField (by simp) (by rw [one_add_one_eq_two]; exact hgπ)) hγ t
   simpa using h
 
-/-- **The time-one map of `g ∘ π` carries the zero section to the graph of `d(-g)`.** For a `C²`
-function `g` on `M`, the time-one map of the Hamiltonian flow of `g ∘ π` sends the zero covector
-`0_x` to `(x, -dg_x)`. -/
+/-- *The time-one map of $`g \circ \pi` carries the zero section to the graph of $`d(-g)`.* For a
+$`C^2` function {lean}`g` on {lean}`M`, the time-one map of the Hamiltonian flow of $`g \circ \pi`
+sends the zero covector $`0_x` to $`(x, -dg_x)`. -/
 theorem flowOf_one_hamiltonianVectorField_comp_proj_comp_zeroSection {g : M → ℝ}
     (hg : ContMDiff I 𝓘(ℝ) 2 g) :
     flowOf ((symplecticForm I M).hamiltonianVectorField (g ∘ TotalSpace.proj)) 1 ∘

@@ -16,93 +16,103 @@ public import TauCeti.Geometry.Symplectic.Cotangent.Bundle.MomentMap
 import TauCeti.Geometry.Manifold.MFDeriv.NormedSpace
 import TauCeti.Geometry.Manifold.MFDeriv.Prod
 import TauCeti.Geometry.Manifold.VectorField.Constant
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The left trivialization of the cotangent bundle of a Lie group
 
-Let `G` be a real Lie group modelled on `E`, with Lie algebra `𝔤 = GroupLieAlgebra I G`, whose
-underlying space is `E`. Moving covectors at the identity around with the cotangent lift of left
-multiplication identifies `T*G` with the product `G × 𝔤*`:
+Let $`G` be a real Lie group modelled on $`E`, with Lie algebra
+$`\mathfrak{g} = \operatorname{GroupLieAlgebra}(I, G)`, whose underlying space is $`E`. Moving
+covectors at the identity around with the cotangent lift of left multiplication identifies
+$`T\cdot G` with the product $`G \times \mathfrak{g}^*`:
 
-`Φ : G × (E →L[ℝ] ℝ) ≃ T*G`, `(g, a) ↦ g • a`,
+$`\Phi : G \times E^* \simeq T^*G`, where $`E^*` is the space of continuous $`\mathbb{R}`-linear
+maps from $`E` to $`\mathbb{R}`, $`(g, a) \mapsto g \cdot a`,
 
-where `a` is read as a covector at `1` (`TauCeti.CotangentBundle.leftTrivialization`). The covector
-`Φ (g, a)` at `g` is `a ∘ d(L_{g⁻¹})_g`, and `Φ` is a diffeomorphism. It intertwines left
-multiplication on the first factor with the cotangent-lifted action of `G`
-(`TauCeti.CotangentBundle.leftTrivialization_mul`). Right multiplication by `h` acts as
-`(g, a) ↦ (g h, Ad*_{h⁻¹} a)`: it relates `Φ (g, a)` to `Φ (g h, Ad*_{h⁻¹} a)` in the sense of
-`TauCeti.CotangentBundle.cotangentRel`
-(`TauCeti.CotangentBundle.cotangentRel_mul_right_leftTrivialization`).
+where $`a` is read as a covector at $`1` ({forward}`TauCeti.CotangentBundle.leftTrivialization`).
+The covector $`\Phi (g, a)` at $`g` is $`a \circ d(L_{g^{-1}})_g`, and $`\Phi` is a diffeomorphism.
+It intertwines left multiplication on the first factor with the cotangent-lifted action of $`G`
+({forward}`TauCeti.CotangentBundle.leftTrivialization_mul`). Right multiplication by $`h` acts as
+$`(g, a) \mapsto (g h, \operatorname{Ad}^*_{h^{-1}} a)`: it relates $`\Phi (g, a)` to
+$`\Phi(g h, \operatorname{Ad}^*_{h^{-1}} a)` in the sense of
+{name}`TauCeti.CotangentBundle.cotangentRel`
+({forward}`TauCeti.CotangentBundle.cotangentRel_mul_right_leftTrivialization`).
 
-In these coordinates the canonical forms of `T*G` are expressed through the left Maurer–Cartan form
-`θ_g = d(L_{g⁻¹})_g`. The Liouville form is `⟨a, θ⟩`: it sends a tangent vector `(v, α)` at
-`(g, a)` to `a (θ_g v)`
-(`TauCeti.CotangentBundle.mpullback_leftTrivialization_liouvilleForm_apply`).
-The canonical symplectic form `ω = -dλ` pairs `(v, α)` and `(w, β)` at `(g, a)` to
+In these coordinates the canonical forms of $`T\cdot G` are expressed through the left Maurer–Cartan
+form $`\theta_g = d(L_{g^{-1}})_g`. The Liouville form is $`\langle a, \theta\rangle`: it sends a
+tangent vector $`(v, \alpha)` at $`(g, a)` to $`a(\theta_g(v))`
+({forward}`TauCeti.CotangentBundle.mpullback_leftTrivialization_liouvilleForm_apply`). The canonical
+symplectic form $`\omega = -d\lambda` pairs $`(v, \alpha)` and $`(w, \beta)` at $`(g, a)` to
 
-`β (θ_g v) - α (θ_g w) + a ⁅θ_g v, θ_g w⁆`
+$`\beta(\theta_g(v)) - \alpha(\theta_g(w)) + a[\theta_g(v), \theta_g(w)]`
 
-(`TauCeti.CotangentBundle.eval₂_mpullback_leftTrivialization_symplecticForm`). The first two terms
-pair the group directions with the dual directions; the last is the Kirillov form of `a`, which is
-the restriction of `ω` to the slice `G × {a}`. The moment map of the cotangent lift of left
-multiplication becomes the coadjoint orbit map `(g, a) ↦ Ad*_g a`
-(`TauCeti.CotangentBundle.momentMap_leftTrivialization`).
+({forward}`TauCeti.CotangentBundle.eval₂_mpullback_leftTrivialization_symplecticForm`). The first
+two terms pair the group directions with the dual directions; the last is the Kirillov form of $`a`,
+which is the restriction of $`\omega` to the slice $`G \times \{a\}`. The moment map of the
+cotangent lift of left multiplication becomes the coadjoint orbit map
+$`(g, a) \mapsto \operatorname{Ad}^*_g a`
+({forward}`TauCeti.CotangentBundle.momentMap_leftTrivialization`).
 
-The formula for the symplectic form comes from the invariant formula for the exterior derivative
-on the product fields `(ξ^L, α)` and `(η^L, β)`, where `ξ^L` is the left-invariant vector field of
-`ξ ∈ 𝔤` and `α`, `β` are constant: the Liouville form takes the value `a ξ` on `(ξ^L, α)` at
-`(g, a)`, whose derivative along `(η^L, β)` is `β ξ`, and the bracket of the two fields is
-`(⁅ξ, η⁆^L, 0)`.
+The formula for the symplectic form comes from the invariant formula for the exterior derivative on
+the product fields $`(\xi^L, \alpha)` and $`(\eta^L, \beta)`, where $`\xi^L` is the left-invariant
+vector field of $`\xi \in \mathfrak{g}` and $`\alpha`, $`\beta` are constant: the Liouville form
+takes the value $`a \xi` on $`(\xi^L, \alpha)` at $`(g, a)`, whose derivative along
+$`(\eta^L, \beta)` is $`\beta \xi`, and the bracket of the two fields is $`([\xi, \eta]^L, 0)`.
 
-Pulling the left-trivialized symplectic form back along `id × f` for a smooth map `f : N → 𝔤*`
-gives the two-form `-d⟨f, θ⟩` on `G × N`, where the one-form `⟨f, θ⟩` sends `(v, u)` at `(g, n)`
-to `f n (θ_g v)`. It pairs `(v, u)` and `(w, u')` at `(g, n)` to
-`df_n u' (θ_g v) - df_n u (θ_g w) + f n ⁅θ_g v, θ_g w⁆`
-(`TauCeti.CotangentBundle.eval₂_mpullback_prodMap_leftTrivialization_symplecticForm`). With
-`f (η, v) = ν + η + μ_V v` on `N = 𝔪* × V` this is the form `-d⟨ν + η + μ_V(v), θ⟩` on
-`G × (𝔪* × V)` of the Marle–Guillemin–Sternberg local model of a Hamiltonian action near an orbit.
+Pulling the left-trivialized symplectic form back along $`id \times f` for a smooth map
+$`f : N \to \mathfrak{g}^*` gives the two-form $`-d\langle f, \theta\rangle` on $`G \times N`, where
+the one-form $`\langle f, \theta\rangle` sends $`(v, u)` at $`(g, n)` to $`f(n)(\theta_g(v))`. It
+pairs $`(v, u)` and $`(w, u')` at $`(g, n)` to
+$`df_n(u')(\theta_g(v)) - df_n(u)(\theta_g(w)) + f(n)[\theta_g(v), \theta_g(w)]`
+({forward}`TauCeti.CotangentBundle.eval₂_mpullback_prodMap_leftTrivialization_symplecticForm`). With
+$`f (\eta, v) = \nu + \eta + \mu_V v` on $`N = \mathfrak{m}^* \times V` this is the form
+$`-d\langle\nu + \eta + \mu_V(v), \theta\rangle` on $`G \times (\mathfrak{m}^* \times V)` of the
+Marle–Guillemin–Sternberg local model of a Hamiltonian action near an orbit.
 
 ## Main definitions
 
-* `TauCeti.CotangentBundle.leftTrivialization I G`: the diffeomorphism `G × 𝔤* ≃ T*G`,
-  `(g, a) ↦ g • a`.
+* {forward}`TauCeti.CotangentBundle.leftTrivialization` applied to $`I` and $`G`: the diffeomorphism
+  $`G \times \mathfrak{g}^* \simeq T\cdot G`, $`(g, a) \mapsto g \cdot a`.
 
 ## Main results
 
-* `TauCeti.CotangentBundle.leftTrivialization_snd_apply`: `Φ (g, a)` is the covector
-  `a ∘ d(L_{g⁻¹})_g` at `g`.
-* `TauCeti.CotangentBundle.leftTrivialization_symm_apply_fst`,
-  `TauCeti.CotangentBundle.leftTrivialization_symm_apply_snd_apply`: `Φ⁻¹` sends a covector `z` at
-  `g` to `(g, ξ ↦ z (ξ^L g))`.
-* `TauCeti.CotangentBundle.leftTrivialization_mul`: `Φ (h g, a) = h • Φ (g, a)`.
-* `TauCeti.CotangentBundle.cotangentRel_mul_right_leftTrivialization`: right multiplication by `h`
-  relates `Φ (g, a)` to `Φ (g h, Ad*_{h⁻¹} a)`.
-* `TauCeti.CotangentBundle.momentMap_leftTrivialization`: the cotangent moment map of left
-  multiplication is `(g, a) ↦ Ad*_g a`.
-* `TauCeti.CotangentBundle.fundamentalVectorField_leftTrivialization`: the fundamental vector
-  field of `ξ` at `(g, a)` is `(ξ^R(g), 0)`.
-* `TauCeti.CotangentBundle.coadjointRepresentation_proj_inv_momentMap`: the left-trivialized value
-  of a covector `z` over `g` is `Ad*_{g⁻¹} μ(z)`.
-* `TauCeti.CotangentBundle.eq_of_proj_eq_of_momentMap_eq`: a covector of `T*G` is determined by
-  its base point and its moment map.
-* `TauCeti.CotangentBundle.exists_momentMap_eq_and_proj_eq`: every pair of a base point and a
-  value of the moment map is realized by a covector of `T*G`.
-* `TauCeti.CotangentBundle.mpullback_leftTrivialization_liouvilleForm_apply`: the Liouville form is
-  `⟨a, θ⟩`.
-* `TauCeti.CotangentBundle.eval₂_mpullback_leftTrivialization_symplecticForm`: the symplectic form
-  pairs `(v, α)` and `(w, β)` to `β (θ v) - α (θ w) + a ⁅θ v, θ w⁆`.
-* `TauCeti.CotangentBundle.isSymplectic_mpullback_leftTrivialization_symplecticForm`: this form is
-  symplectic on `G × 𝔤*`.
-* `TauCeti.CotangentBundle.eval₂_mpullback_prodMap_leftTrivialization_symplecticForm`: the
-  two-form `-d⟨f, θ⟩` on `G × N`, the pullback along `id × f`.
+* {forward}`TauCeti.CotangentBundle.leftTrivialization_snd_apply`: $`\Phi (g, a)` is the covector
+  $`a \circ d(L_{g^{-1}})_g` at $`g`.
+* {forward}`TauCeti.CotangentBundle.leftTrivialization_symm_apply_fst`,
+  {forward}`TauCeti.CotangentBundle.leftTrivialization_symm_apply_snd_apply`: $`\Phi^{-1}` sends a
+  covector $`z` at $`g` to $`(g, \xi \mapsto z(\xi^L(g)))`.
+* {forward}`TauCeti.CotangentBundle.leftTrivialization_mul`: $`\Phi(h g, a) = h \cdot \Phi(g, a)`.
+* {forward}`TauCeti.CotangentBundle.cotangentRel_mul_right_leftTrivialization`: right multiplication
+  by $`h` relates $`\Phi (g, a)` to $`\Phi(g h, \operatorname{Ad}^*_{h^{-1}} a)`.
+* {forward}`TauCeti.CotangentBundle.momentMap_leftTrivialization`: the cotangent moment map of left
+  multiplication is $`(g, a) \mapsto \operatorname{Ad}^*_g a`.
+* {forward}`TauCeti.CotangentBundle.fundamentalVectorField_leftTrivialization`: the fundamental
+  vector field of $`\xi` at $`(g, a)` is $`(\xi^R(g), 0)`.
+* {forward}`TauCeti.CotangentBundle.coadjointRepresentation_proj_inv_momentMap`: the
+  left-trivialized value of a covector $`z` over $`g` is $`\operatorname{Ad}^*_{g^{-1}} \mu(z)`.
+* {forward}`TauCeti.CotangentBundle.eq_of_proj_eq_of_momentMap_eq`: a covector of $`T\cdot G` is
+  determined by its base point and its moment map.
+* {forward}`TauCeti.CotangentBundle.exists_momentMap_eq_and_proj_eq`: every pair of a base point and
+  a value of the moment map is realized by a covector of $`T\cdot G`.
+* {forward}`TauCeti.CotangentBundle.mpullback_leftTrivialization_liouvilleForm_apply`: the Liouville
+  form is $`\langle a, \theta\rangle`.
+* {forward}`TauCeti.CotangentBundle.eval₂_mpullback_leftTrivialization_symplecticForm`: the
+  symplectic form pairs $`(v, \alpha)` and $`(w, \beta)` to
+  $`\beta(\theta(v)) - \alpha(\theta(w)) + a[\theta(v), \theta(w)]`.
+* {forward}`TauCeti.CotangentBundle.isSymplectic_mpullback_leftTrivialization_symplecticForm`: this
+  form is symplectic on $`G \times \mathfrak{g}^*`.
+* {forward}`TauCeti.CotangentBundle.eval₂_mpullback_prodMap_leftTrivialization_symplecticForm`: the
+  two-form $`-d\langle f, \theta\rangle` on $`G \times N`, the pullback along $`id \times f`.
 
 ## References
 
-* J. E. Marsden, T. S. Ratiu, *Introduction to Mechanics and Symmetry*, 2nd ed., Texts in Applied
-  Mathematics 17, Springer, 1999 (the left trivialization of `T*G` and Lie–Poisson reduction).
-* C.-M. Marle, *Modèle d'action hamiltonienne d'un groupe de Lie sur une variété symplectique*,
+* J. E. Marsden, T. S. Ratiu, _Introduction to Mechanics and Symmetry_, 2nd ed., Texts in Applied
+  Mathematics 17, Springer, 1999 (the left trivialization of $`T\cdot G` and Lie–Poisson reduction).
+* C.-M. Marle, _Modèle d'action hamiltonienne d'un groupe de Lie sur une variété symplectique_,
   Rend. Sem. Mat. Univ. Politec. Torino 43 (1985), 227–251.
-* V. Guillemin, S. Sternberg, *A normal form for the moment map*, in *Differential Geometric
+* V. Guillemin, S. Sternberg, _A normal form for the moment map_, in *Differential Geometric
   Methods in Mathematical Physics*, Mathematical Physics Studies 6, Reidel, 1984, 161–175.
 -/
 
@@ -121,14 +131,14 @@ variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSp
   {I : ModelWithCorners ℝ E H} {G : Type*} [TopologicalSpace G] [ChartedSpace H G] [Group G]
   [LieGroup I ∞ G]
 
-/-! ### The diffeomorphism `G × 𝔤* ≃ T*G` -/
+/-! ### The diffeomorphism $`G \times \mathfrak{g}^* \simeq T\cdot G` -/
 
-/-- The covector `a` at the identity of `G`. -/
+/-- The covector {lean}`a` at the identity of {lean}`G`. -/
 private abbrev covectorAtOne (a : E →L[ℝ] ℝ) : CotangentBundle I G :=
   TotalSpace.mk' (E →L[ℝ] ℝ) (1 : G) a
 
 omit [LieGroup I ∞ G] in
-/-- A covector over the identity is the covector at `1` given by its own values. -/
+/-- A covector over the identity is the covector at $`1` given by its own values. -/
 private theorem covectorAtOne_snd {z : CotangentBundle I G} (hz : z.proj = 1) :
     covectorAtOne (I := I) (G := G) z.snd = z :=
   CotangentBundle.ext hz.symm fun _ ↦ rfl
@@ -137,12 +147,12 @@ private theorem covectorAtOne_snd {z : CotangentBundle I G} (hz : z.proj = 1) :
 private theorem proj_inv_smul_self (z : CotangentBundle I G) : (z.proj⁻¹ • z).proj = 1 := by
   rw [proj_smul, smul_eq_mul, inv_mul_cancel]
 
-/-- The underlying map `(g, a) ↦ g • a` of the left trivialization. -/
+/-- The underlying map $`(g, a) \mapsto g \cdot a` of the left trivialization. -/
 private def leftTrivializationFun (p : G × (E →L[ℝ] ℝ)) : CotangentBundle I G :=
   p.1 • covectorAtOne p.2
 
-/-- The inverse `z ↦ (π z, π z⁻¹ • z)` of the left trivialization, which moves a covector back to
-the identity. -/
+/-- The inverse $`z \mapsto (\pi z, \pi z^{-1} \cdot z)` of the left trivialization, which moves a
+covector back to the identity. -/
 private def leftTrivializationInvFun (z : CotangentBundle I G) : G × (E →L[ℝ] ℝ) :=
   (z.proj, (z.proj⁻¹ • z).snd)
 
@@ -174,10 +184,11 @@ private theorem contMDiff_leftTrivializationInvFun :
       (hcoord _ _ (proj_inv_smul_self z₀) (proj_inv_smul_self z)).symm)
 
 variable (I G) in
-/-- The **left trivialization** of the cotangent bundle of a Lie group: the diffeomorphism
-`G × 𝔤* ≃ T*G` sending `(g, a)` to the image `g • a` of the covector `a` at the identity under the
-cotangent lift of left multiplication by `g`, the covector `a ∘ d(L_{g⁻¹})_g` at `g`. The dual
-`𝔤*` of the Lie algebra is modelled by `E →L[ℝ] ℝ`, the cotangent fibre of the model. -/
+/-- The *left trivialization* of the cotangent bundle of a Lie group: the diffeomorphism
+$`G \times \mathfrak{g}^* \simeq T\cdot G` sending $`(g, a)` to the image $`g \cdot a` of the
+covector $`a` at the identity under the cotangent lift of left multiplication by $`g`, the covector
+$`a \circ d(L_{g^{-1}})_g` at $`g`. The dual $`\mathfrak{g}^*` of the Lie algebra is modelled by
+{lean}`E →L[ℝ] ℝ`, the cotangent fibre of the model. -/
 def leftTrivialization :
     (G × (E →L[ℝ] ℝ)) ≃ₘ⟮I.prod 𝓘(ℝ, E →L[ℝ] ℝ), I.prod 𝓘(ℝ, E →L[ℝ] ℝ)⟯ CotangentBundle I G where
   toFun := leftTrivializationFun
@@ -197,19 +208,19 @@ def leftTrivialization :
   contMDiff_toFun := contMDiff_leftTrivializationFun
   contMDiff_invFun := contMDiff_leftTrivializationInvFun
 
-/-- The left trivialization of `(g, a)` is the translate by `g` of the covector `a` at the
+/-- The left trivialization of $`(g, a)` is the translate by $`g` of the covector $`a` at the
 identity. -/
 theorem leftTrivialization_apply (p : G × (E →L[ℝ] ℝ)) :
     leftTrivialization I G p = p.1 • (TotalSpace.mk' (E →L[ℝ] ℝ) 1 p.2 : CotangentBundle I G) :=
   (rfl)
 
-/-- The left trivialization of `(g, a)` is a covector at `g`. -/
+/-- The left trivialization of $`(g, a)` is a covector at $`g`. -/
 @[simp]
 theorem proj_leftTrivialization (p : G × (E →L[ℝ] ℝ)) :
     (leftTrivialization I G p).proj = p.1 := by
   rw [leftTrivialization_apply, proj_smul, smul_eq_mul, mul_one]
 
-/-- The left trivialization of `(g, a)` is the covector `a ∘ d(L_{g⁻¹})_g` at `g`. -/
+/-- The left trivialization of $`(g, a)` is the covector $`a \circ d(L_{g^{-1}})_g` at $`g`. -/
 theorem leftTrivialization_snd_apply (p : G × (E →L[ℝ] ℝ)) (v : TangentSpace I p.1) :
     (leftTrivialization I G p).snd v = p.2 (mfderiv I I (p.1⁻¹ * ·) p.1 v) := by
   obtain ⟨g, a⟩ := p
@@ -221,15 +232,15 @@ theorem leftTrivialization_snd_apply (p : G × (E →L[ℝ] ℝ)) (v : TangentSp
   exact (smul_snd_apply (I := I) g (covectorAtOne (G := G) a) v).trans
     (congrArg a (key _ (mul_one g) v))
 
-/-- The left trivialization of `(g, a)` takes the value `a ξ` on the left-invariant vector field of
-`ξ`. -/
+/-- The left trivialization of $`(g, a)` takes the value $`a \xi` on the left-invariant vector field
+of {lean}`ξ`. -/
 @[simp]
 theorem leftTrivialization_snd_apply_mulInvariantVectorField (p : G × (E →L[ℝ] ℝ))
     (ξ : GroupLieAlgebra I G) :
     (leftTrivialization I G p).snd (mulInvariantVectorField ξ p.1) = p.2 ξ := by
   rw [leftTrivialization_snd_apply, mfderiv_inv_mul_mulInvariantVectorField]
 
-/-- The inverse of the left trivialization sends a covector at `g` to its base point and its
+/-- The inverse of the left trivialization sends a covector at $`g` to its base point and its
 translate to the identity. -/
 theorem leftTrivialization_symm_apply (z : CotangentBundle I G) :
     (leftTrivialization I G).symm z = (z.proj, (z.proj⁻¹ • z).snd) :=
@@ -241,8 +252,9 @@ theorem leftTrivialization_symm_apply_fst (z : CotangentBundle I G) :
     ((leftTrivialization I G).symm z).1 = z.proj :=
   (rfl)
 
-/-- The inverse of the left trivialization sends a covector `z` at `g` to the element of `𝔤*`
-whose value on `ξ` is the value of `z` on the left-invariant vector field of `ξ` at `g`. -/
+/-- The inverse of the left trivialization sends a covector {lean}`z` at $`g` to the element of
+$`\mathfrak{g}^*` whose value on {lean}`ξ` is the value of {lean}`z` on the left-invariant vector
+field of {lean}`ξ` at $`g`. -/
 @[simp]
 theorem leftTrivialization_symm_apply_snd_apply (z : CotangentBundle I G)
     (ξ : GroupLieAlgebra I G) :
@@ -251,15 +263,16 @@ theorem leftTrivialization_symm_apply_snd_apply (z : CotangentBundle I G)
   rw [Diffeomorph.apply_symm_apply] at h
   exact h.symm
 
-/-- **Equivariance.** The left trivialization intertwines left multiplication on the first factor
-with the cotangent-lifted action of `G` on `T*G`. -/
+/-- *Equivariance.* The left trivialization intertwines left multiplication on the first factor
+with the cotangent-lifted action of {lean}`G` on $`T\cdot G`. -/
 theorem leftTrivialization_mul (h g : G) (a : E →L[ℝ] ℝ) :
     leftTrivialization I G (h * g, a) = h • leftTrivialization I G (g, a) := by
   rw [leftTrivialization_apply, leftTrivialization_apply, mul_smul]
 
-/-- **Right translation in the left trivialization.** Right multiplication by `h` relates the
-covector `Φ (g, a)` to `Φ (g h, Ad*_{h⁻¹} a)`, where `(Ad*_{h⁻¹} a) ζ = a (Ad_h ζ)`: the covector
-at `g h` pulls back along `d(R_h)_g` to `Φ (g, a)`. -/
+/-- *Right translation in the left trivialization.* Right multiplication by {lean}`h` relates the
+covector $`\Phi (g, a)` to $`\Phi(g h, \operatorname{Ad}^*_{h^{-1}} a)`, where
+$`(\operatorname{Ad}^*_{h^{-1}} a)(\zeta) = a(\operatorname{Ad}_h(\zeta))`: the covector at
+{lean}`g * h` pulls back along $`d(R_h)_g` to $`\Phi (g, a)`. -/
 theorem cotangentRel_mul_right_leftTrivialization (g h : G) (a : E →L[ℝ] ℝ) :
     cotangentRel I I (· * h) (leftTrivialization I G (g, a))
       (leftTrivialization I G (g * h, a ∘L Lie.adjointContinuousLinearMap (I := I) h)) := by
@@ -283,8 +296,8 @@ theorem cotangentRel_mul_right_leftTrivialization (g h : G) (a : E →L[ℝ] ℝ
         (congrArg (leftTrivialization I G (x * h, b)).snd
           (Lie.mfderiv_mul_right_mulInvariantVectorField h x ξ).symm)
 
-/-- **The coadjoint orbit map is the cotangent moment map.** For the cotangent lift of left
-multiplication, the moment map of the covector `Φ (g, a)` is `Ad*_g a`. -/
+/-- *The coadjoint orbit map is the cotangent moment map.* For the cotangent lift of left
+multiplication, the moment map of the covector $`\Phi (g, a)` is $`\operatorname{Ad}^*_g a`. -/
 @[simp]
 theorem momentMap_leftTrivialization (p : G × (E →L[ℝ] ℝ)) :
     momentMap I G (leftTrivialization I G p) =
@@ -299,8 +312,9 @@ theorem momentMap_leftTrivialization (p : G × (E →L[ℝ] ℝ)) :
   -- `TangentSpace I 1`, which is only definitionally the model space `E`.
   rfl
 
-/-- The fundamental vector field of `ξ` for the cotangent lift of left multiplication, read in the
-left trivialization: at `(g, a)` it is `(ξ^R(g), 0)`, as `h • Φ (g, a) = Φ (h g, a)`. -/
+/-- The fundamental vector field of {lean}`ξ` for the cotangent lift of left multiplication, read in
+the left trivialization: at $`(g, a)` it is $`(\xi^R(g), 0)`, as
+$`h \cdot \Phi(g, a) = \Phi(h g, a)`. -/
 theorem fundamentalVectorField_leftTrivialization (ξ : GroupLieAlgebra I G)
     (p : G × (E →L[ℝ] ℝ)) :
     fundamentalVectorField (I.prod 𝓘(ℝ, E →L[ℝ] ℝ)) ξ (leftTrivialization I G p) =
@@ -326,8 +340,8 @@ theorem fundamentalVectorField_leftTrivialization (ξ : GroupLieAlgebra I G)
   -- `ContinuousLinearMap.inl_apply` cannot be rewritten here.
   exact h.symm
 
-/-- **The left-trivialized value from the moment map.** The covector `z` over `g` translates to the
-identity as `Ad*_{g⁻¹} μ(z)`, the second component of `Φ⁻¹ z`. -/
+/-- *The left-trivialized value from the moment map.* The covector {lean}`z` over $`g` translates to
+the identity as $`\operatorname{Ad}^*_{g^{-1}} \mu(z)`, the second component of $`\Phi^{-1} z`. -/
 theorem coadjointRepresentation_proj_inv_momentMap (z : CotangentBundle I G) :
     Lie.coadjointRepresentation ℝ I G z.proj⁻¹ (momentMap I G z) =
       (((leftTrivialization I G).symm z).2 : E →ₗ[ℝ] ℝ) := by
@@ -336,8 +350,8 @@ theorem coadjointRepresentation_proj_inv_momentMap (z : CotangentBundle I G) :
   rw [momentMap_leftTrivialization, proj_leftTrivialization, Diffeomorph.symm_apply_apply]
   exact Representation.inv_self_apply _ _ _
 
-/-- A covector of `T*G` is determined by its base point and its moment map for the cotangent lift
-of left multiplication. -/
+/-- A covector of $`T\cdot G` is determined by its base point and its moment map for the cotangent
+lift of left multiplication. -/
 theorem eq_of_proj_eq_of_momentMap_eq {z z' : CotangentBundle I G} (hπ : z.proj = z'.proj)
     (hμ : momentMap I G z = momentMap I G z') : z = z' := by
   have h := coadjointRepresentation_proj_inv_momentMap z
@@ -345,8 +359,9 @@ theorem eq_of_proj_eq_of_momentMap_eq {z z' : CotangentBundle I G} (hπ : z.proj
   rw [← (leftTrivialization I G).apply_symm_apply z, ← (leftTrivialization I G).apply_symm_apply z']
   exact congrArg _ (Prod.ext hπ (ContinuousLinearMap.coe_injective h.symm))
 
-/-- Every point `g` of `G` is the base point of a covector with any prescribed moment map `c` for
-the cotangent lift of left multiplication, namely the left translate of `Ad*_{g⁻¹} c`. -/
+/-- Every point {lean}`g` of {lean}`G` is the base point of a covector with any prescribed moment
+map {lean}`c` for the cotangent lift of left multiplication, namely the left translate of
+$`\operatorname{Ad}^*_{g^{-1}} c`. -/
 theorem exists_momentMap_eq_and_proj_eq [FiniteDimensional ℝ E]
     (c : Module.Dual ℝ (GroupLieAlgebra I G)) (g : G) :
     ∃ z : CotangentBundle I G, momentMap I G z = c ∧ z.proj = g := by
@@ -358,8 +373,8 @@ theorem exists_momentMap_eq_and_proj_eq [FiniteDimensional ℝ E]
 
 /-! ### The canonical forms in the left trivialization -/
 
-/-- **The Liouville form in the left trivialization** is `⟨a, θ⟩`: it sends a tangent vector
-`(v, α)` at `(g, a)` to `a (d(L_{g⁻¹})_g v)`. -/
+/-- *The Liouville form in the left trivialization* is $`\langle a, \theta\rangle`: it sends a
+tangent vector $`(v, \alpha)` at $`(g, a)` to $`a (d(L_{g^{-1}})_g v)`. -/
 theorem mpullback_leftTrivialization_liouvilleForm_apply (p : G × (E →L[ℝ] ℝ))
     (v : Fin 1 → TangentSpace (I.prod 𝓘(ℝ, E →L[ℝ] ℝ)) p) :
     (SmoothForm.mpullback (leftTrivialization I G) (leftTrivialization I G).contMDiff
@@ -369,16 +384,16 @@ theorem mpullback_leftTrivialization_liouvilleForm_apply (p : G × (E →L[ℝ] 
     (((leftTrivialization I G).contMDiff p).mdifferentiableAt (by simp)), mfderiv_fst]
   exact leftTrivialization_snd_apply p (v 0).1
 
-/-- The canonical symplectic form of `T*G`, read in the left trivialization, is a symplectic form
-on `G × 𝔤*`. -/
+/-- The canonical symplectic form of $`T\cdot G`, read in the left trivialization, is a symplectic
+form on $`G \times \mathfrak{g}^*`. -/
 theorem isSymplectic_mpullback_leftTrivialization_symplecticForm :
     SmoothTwoForm.IsSymplectic (SmoothForm.mpullback (leftTrivialization I G)
       (leftTrivialization I G).contMDiff (symplecticForm I G)) :=
   ((leftTrivialization I G).isLocalDiffeomorph.isSymplectic_mpullback_iff
     (leftTrivialization I G).surjective).2 isSymplectic_symplecticForm
 
-/-- The Liouville form in the left trivialization takes the value `a ξ` on a product field
-`(ξ^L, Y)` at `(g, a)`. -/
+/-- The Liouville form in the left trivialization takes the value $`a \xi` on a product field
+$`(\xi^L, Y)` at $`(g, a)`. -/
 private theorem liouville_prodVectorField (ξ : GroupLieAlgebra I G)
     (Y : Π a : E →L[ℝ] ℝ, TangentSpace 𝓘(ℝ, E →L[ℝ] ℝ) a) (p : G × (E →L[ℝ] ℝ)) :
     (SmoothForm.mpullback (leftTrivialization I G) (leftTrivialization I G).contMDiff
@@ -388,8 +403,8 @@ private theorem liouville_prodVectorField (ξ : GroupLieAlgebra I G)
 
 variable [CompleteSpace E]
 
-/-- The bracket of the product fields `(ξ^L, α)` and `(η^L, β)` on `G × 𝔤*`, with `α` and `β`
-constant, is `(⁅ξ, η⁆^L, 0)`. -/
+/-- The bracket of the product fields $`(\xi^L, \alpha)` and $`(\eta^L, \beta)` on
+$`G \times \mathfrak{g}^*`, with {lean}`α` and {lean}`β` constant, is $`([\xi, \eta]^L, 0)`. -/
 private theorem mlieBracket_prodVectorField_mulInvariantVectorField (ξ η : GroupLieAlgebra I G)
     (α β : E →L[ℝ] ℝ) (p : G × (E →L[ℝ] ℝ)) :
     mlieBracket (I.prod 𝓘(ℝ, E →L[ℝ] ℝ))
@@ -401,10 +416,11 @@ private theorem mlieBracket_prodVectorField_mulInvariantVectorField (ξ η : Gro
     (mdifferentiable_constVectorField β _), mlieBracket_constVectorField,
     ← mulInvariantVectorField_mlieBracket, ← GroupLieAlgebra.bracket_def]
 
-/-- **The canonical symplectic form in the left trivialization.** At `(g, a)` it pairs the tangent
-vectors `(v, α)` and `(w, β)` to `β (θ v) - α (θ w) + a ⁅θ v, θ w⁆`, where `θ = d(L_{g⁻¹})_g`
-translates tangent vectors at `g` to the Lie algebra and the last term is the Kirillov form of `a`
-(`Module.Dual.kirillovForm`). -/
+/-- *The canonical symplectic form in the left trivialization.* At $`(g, a)` it pairs the tangent
+vectors $`(v, \alpha)` and $`(w, \beta)` to
+$`\beta(\theta(v)) - \alpha(\theta(w)) + a[\theta(v), \theta(w)]`, where $`\theta = d(L_{g^{-1}})_g`
+translates tangent vectors at $`g` to the Lie algebra and the last term is the Kirillov form of $`a`
+({name}`Module.Dual.kirillovForm`). -/
 theorem eval₂_mpullback_leftTrivialization_symplecticForm (p : G × (E →L[ℝ] ℝ))
     (v w : TangentSpace (I.prod 𝓘(ℝ, E →L[ℝ] ℝ)) p) :
     (SmoothForm.mpullback (leftTrivialization I G) (leftTrivialization I G).contMDiff
@@ -459,9 +475,11 @@ theorem eval₂_mpullback_leftTrivialization_symplecticForm (p : G × (E →L[�
     (Module.Dual.kirillovForm_apply _ ξ η).trans (congrFun (ContinuousLinearMap.coe_coe p.2) _)
   linear_combination -hk
 
-/-- **The form `-d⟨f, θ⟩` on `G × N`.** Pulling the left-trivialized canonical symplectic form back
-along `id × f` for a smooth map `f : N → 𝔤*` gives the two-form that pairs `(v, u)` and `(w, u')`
-at `(g, n)` to `df_n u' (θ v) - df_n u (θ w) + f n ⁅θ v, θ w⁆`, where `θ = d(L_{g⁻¹})_g`. -/
+/-- *The form $`-d\langle f, \theta\rangle` on $`G \times N`.* Pulling the left-trivialized
+canonical symplectic form back along $`id \times f` for a smooth map $`f : N \to \mathfrak{g}^*`
+gives the two-form that pairs $`(v, u)` and $`(w, u')` at $`(g, n)` to
+$`df_n(u')(\theta(v)) - df_n(u)(\theta(w)) + f(n)[\theta(v), \theta(w)]`, where
+$`\theta = d(L_{g^{-1}})_g`. -/
 theorem eval₂_mpullback_prodMap_leftTrivialization_symplecticForm {EN HN : Type*}
     [NormedAddCommGroup EN] [NormedSpace ℝ EN] [TopologicalSpace HN]
     {IN : ModelWithCorners ℝ EN HN} {N : Type*} [TopologicalSpace N] [ChartedSpace HN N]

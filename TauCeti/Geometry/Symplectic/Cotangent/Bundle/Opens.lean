@@ -9,59 +9,68 @@ public import TauCeti.Geometry.Manifold.LocalDiffeomorph.OpenSubset
 public import TauCeti.Geometry.Manifold.VectorBundle.Cotangent.Opens
 public import TauCeti.Geometry.Symplectic.Cotangent.Bundle.Fiberwise
 import TauCeti.Geometry.Manifold.DifferentialForm.Opens
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Canonical cotangent forms on open restrictions
 
-The canonical inclusion `T*U → T*M` over an open submanifold preserves the Liouville form
-and the canonical symplectic form `ω = -dλ`. Thus the diffeomorphism
-`CotangentBundle.restrictOpen` identifies the intrinsic forms of `T*U` with the restrictions
-of the ambient forms to the open subset `π⁻¹(U)`. These formulas allow cotangent calculations
-to be restricted to arbitrary open sets without choosing coordinates or changing signs.
+The canonical inclusion $`T\cdot U \to T\cdot M` over an open submanifold preserves the Liouville
+form and the canonical symplectic form $`\omega = -d\lambda`. Thus the diffeomorphism
+{name (full := TauCeti.CotangentBundle.restrictOpen)}`CotangentBundle.restrictOpen` identifies the
+intrinsic forms of $`T\cdot U` with the restrictions of the ambient forms to the open subset
+$`\pi^{-1}(U)`. These formulas allow cotangent calculations to be restricted to arbitrary open sets
+without choosing coordinates or changing signs.
 
-The fibre translation and fibre dilation formulas of `T*M`
-(`TauCeti.CotangentBundle.mpullback_vectorBundleTranslateDiffeomorph_liouvilleForm` and its
-companions) transport along this identification to the open subset `π⁻¹(U)`, with data defined
-only on `U`.
+The fibre translation and fibre dilation formulas of $`T\cdot M`
+({name}`TauCeti.CotangentBundle.mpullback_vectorBundleTranslateDiffeomorph_liouvilleForm` and its
+companions) transport along this identification to the open subset $`\pi^{-1}(U)`, with data defined
+only on $`U`.
 
-* For a one-form `β` on `U`, the fibre translation
-  `TauCeti.CotangentBundle.overOpenTranslateDiffeomorph U β` of `π⁻¹(U)` sends a covector `p`
-  over `x ∈ U` to `p + β_x`. It pulls the restricted Liouville form back to `λ + π^*β` and the
-  restricted symplectic form back to `ω - π^*dβ`, so it is symplectic exactly when `β` is closed.
-  The one-form `β` need not extend to `M`; when it is the restriction of a one-form `α` on `M`,
-  the translation is the restriction of the fibre translation of `T*M` by `α`.
-* For a nowhere-zero function `a` on `U`, the fibre dilation
-  `TauCeti.CotangentBundle.overOpenScalarDiffeomorph U a` of `π⁻¹(U)` sends `p` over `x` to
-  `a(x) • p`. For a constant `c ≠ 0` it multiplies the restricted Liouville and symplectic forms
-  by `c`; when `a` is the restriction of a function on `M`, the dilation is the restriction of the
-  fibre dilation of `T*M`.
+* For a one-form $`\beta` on $`U`, the fibre translation
+  {forward_lean}`TauCeti.CotangentBundle.overOpenTranslateDiffeomorph U β` of $`\pi^{-1}(U)` sends
+  a covector $`p` over $`x \in U` to $`p + \beta_x`. It pulls the restricted Liouville form back to
+  $`\lambda + \pi^*\beta` and the restricted symplectic form back to $`\omega - \pi^*d\beta`, so it
+  is symplectic exactly when $`\beta` is closed. The one-form $`\beta` need not extend to $`M`; when
+  it is the restriction of a one-form $`\alpha` on $`M`, the translation is the restriction of the
+  fibre translation of $`T\cdot M` by $`\alpha`.
+* For a nowhere-zero function $`a` on $`U`, the fibre dilation
+  {forward_lean}`TauCeti.CotangentBundle.overOpenScalarDiffeomorph U a` of $`\pi^{-1}(U)` sends $`p`
+  over $`x` to $`a(x) \cdot p`. For a constant $`c \ne 0` it multiplies the restricted Liouville and
+  symplectic forms by $`c`; when $`a` is the restriction of a function on $`M`, the dilation is the
+  restriction of the fibre dilation of $`T\cdot M`.
 
-Both maps are the fibre translation or dilation of `T*U`, conjugated by
-`CotangentBundle.restrictOpen` through `Diffeomorph.diffCongr`. The dilation and its structural
-API live with `restrictOpen` in `TauCeti.Geometry.Manifold.VectorBundle.Cotangent.Opens`,
-since they involve no differential forms. The translation by `0` is the identity, translations
-compose by adding the one-forms, and the inverse translates by `-β`. The comparison with the
-ambient maps rests on the fact that the cotangent inclusion `T*U → T*M` intertwines translations
-and dilations of `T*U` by restricted data with those of `T*M`
-(`TauCeti.CotangentBundle.openInclusion_vectorBundleTranslateDiffeomorph`,
-`TauCeti.CotangentBundle.openInclusion_vectorBundleScalarDiffeomorph`).
+Both maps are the fibre translation or dilation of $`T\cdot U`, conjugated by
+{name (full := TauCeti.CotangentBundle.restrictOpen)}`CotangentBundle.restrictOpen` through
+{name}`Diffeomorph.diffCongr`. The dilation and its structural API live with
+{name (full := TauCeti.CotangentBundle.restrictOpen)}`restrictOpen` in
+{module}`TauCeti.Geometry.Manifold.VectorBundle.Cotangent.Opens`, since they involve no differential
+forms. The translation by $`0` is the identity, translations compose by adding the one-forms, and
+the inverse translates by $`-\beta`. The comparison with the ambient maps rests on the fact that the
+cotangent inclusion $`T\cdot U \to T\cdot M` intertwines translations and dilations of $`T\cdot U`
+by restricted data with those of $`T\cdot M`
+({forward}`TauCeti.CotangentBundle.openInclusion_vectorBundleTranslateDiffeomorph`,
+{name}`TauCeti.CotangentBundle.openInclusion_vectorBundleScalarDiffeomorph`).
 
-Canonical transformations defined only between the cotangent bundles of open subsets `U ⊆ M` and
-`V ⊆ N` are canonical transformations of the ambient cotangent bundles: conjugating by
-`CotangentBundle.restrictOpen` and reading the result in `T*M` and `T*N` gives a partial
-diffeomorphism which preserves the canonical symplectic forms and agrees with the original one
-through the cotangent inclusions
-(`TauCeti.CotangentBundle.exists_partialDiffeomorph_openInclusion_eq`). This lets a construction
-which needs Hausdorff base manifolds, such as a bump-function extension, be carried out over
-chart domains. Exact Liouville primitives transfer the same way. Write `ι` for the cotangent
-inclusions, and let `Φ : T*U → T*V` and `Ψ : T*M → T*N`, differentiable at `a` and `ι a`, satisfy
-`Ψ ∘ ι = ι ∘ Φ` near `a`. If `f` is an exact primitive of `Φ` at `a`, then any function `g` on
-`T*M`, differentiable at `ι a`, with `g ∘ ι = f` near `a` is an exact primitive of `Ψ` at `ι a`
-(`TauCeti.CotangentBundle.liouvilleForm_sub_mpullback_apply_openInclusion`).
+Canonical transformations defined only between the cotangent bundles of open subsets
+$`U \subseteq M` and $`V \subseteq N` are canonical transformations of the ambient cotangent
+bundles: conjugating by
+{name (full := TauCeti.CotangentBundle.restrictOpen)}`CotangentBundle.restrictOpen` and reading the
+result in $`T\cdot M` and $`T\cdot N` gives a partial diffeomorphism which preserves the canonical
+symplectic forms and agrees with the original one through the cotangent inclusions
+({forward}`TauCeti.CotangentBundle.exists_partialDiffeomorph_openInclusion_eq`). This lets a
+construction which needs Hausdorff base manifolds, such as a bump-function extension, be carried out
+over chart domains. Exact Liouville primitives transfer the same way. Write $`\iota` for the
+cotangent inclusions, and let $`\Phi : T\cdot U \to T\cdot V` and $`\Psi : T\cdot M \to T\cdot N`,
+differentiable at $`a` and $`\iota a`, satisfy $`\Psi \circ \iota = \iota \circ \Phi` near $`a`. If
+$`f` is an exact primitive of $`\Phi` at $`a`, then any function $`g` on $`T\cdot M`, differentiable
+at $`\iota a`, with $`g \circ \iota = f` near $`a` is an exact primitive of $`\Psi` at $`\iota a`
+({forward}`TauCeti.CotangentBundle.liouvilleForm_sub_mpullback_apply_openInclusion`).
 
 ## References
 
-* A. Cannas da Silva, *Lectures on Symplectic Geometry*, Section 2.
+* A. Cannas da Silva, _Lectures on Symplectic Geometry_, Section 2.
 -/
 
 public section
@@ -81,7 +90,7 @@ section Liouville
 
 variable [IsManifold I 2 M]
 
-/-- The canonical inclusion of `T*U` in `T*M` preserves the Liouville form. -/
+/-- The canonical inclusion of $`T\cdot U` in $`T\cdot M` preserves the Liouville form. -/
 @[simp]
 theorem mpullback_openInclusion_liouvilleForm (U : Opens M) :
     SmoothForm.mpullback (openInclusion U) (contMDiff_openInclusion U) (liouvilleForm I M) =
@@ -107,7 +116,7 @@ theorem mpullback_openInclusion_liouvilleForm (U : Opens M) :
   exact openInclusion_snd_apply_mfderiv U z _
 
 /-- The open-restriction diffeomorphism identifies the intrinsic Liouville form with the
-restriction of the ambient Liouville form to `π⁻¹(U)`. -/
+restriction of the ambient Liouville form to $`\pi^{-1}(U)`. -/
 @[simp]
 theorem mpullback_restrictOpen_liouvilleForm (U : Opens M) :
     SmoothForm.mpullback (restrictOpen U) (restrictOpen U).contMDiff
@@ -123,7 +132,8 @@ section Symplectic
 
 variable [IsManifold I ∞ M]
 
-/-- The canonical inclusion of `T*U` in `T*M` preserves the canonical symplectic form. -/
+/-- The canonical inclusion of $`T\cdot U` in $`T\cdot M` preserves the canonical symplectic form.
+-/
 @[simp]
 theorem mpullback_openInclusion_symplecticForm (U : Opens M) :
     SmoothForm.mpullback (openInclusion U) (contMDiff_openInclusion U) (symplecticForm I M) =
@@ -132,7 +142,7 @@ theorem mpullback_openInclusion_symplecticForm (U : Opens M) :
     ← SmoothForm.mextDerivₗ_mpullback, mpullback_openInclusion_liouvilleForm]
 
 /-- The open-restriction diffeomorphism identifies the intrinsic symplectic form with the
-restriction of the ambient symplectic form to `π⁻¹(U)`. -/
+restriction of the ambient symplectic form to $`\pi^{-1}(U)`. -/
 @[simp]
 theorem mpullback_restrictOpen_symplecticForm (U : Opens M) :
     SmoothForm.mpullback (restrictOpen U) (restrictOpen U).contMDiff
@@ -151,7 +161,7 @@ section FiberwiseLiouville
 variable [IsManifold I 2 M]
 
 /-- The inverse of the open-restriction diffeomorphism pulls the intrinsic Liouville form of
-`T*U` back to the restriction of the ambient Liouville form to `π⁻¹(U)`. -/
+$`T\cdot U` back to the restriction of the ambient Liouville form to $`\pi^{-1}(U)`. -/
 @[simp]
 theorem mpullback_restrictOpen_symm_liouvilleForm (U : Opens M) :
     SmoothForm.mpullback (restrictOpen U).symm (restrictOpen U).symm.contMDiff
@@ -160,8 +170,9 @@ theorem mpullback_restrictOpen_symm_liouvilleForm (U : Opens M) :
         contMDiff_subtypeVal (liouvilleForm I M) :=
   SmoothForm.mpullback_symm_eq_of_mpullback_eq (mpullback_restrictOpen_liouvilleForm U)
 
-/-- The cotangent inclusion `T*U → T*M` intertwines the fibre translation of `T*U` by the
-restriction to `U` of a one-form `α` on `M` with the fibre translation of `T*M` by `α`. -/
+/-- The cotangent inclusion $`T\cdot U \to T\cdot M` intertwines the fibre translation of
+$`T\cdot U` by the restriction to {lean}`U` of a one-form {lean}`α` on {lean}`M` with the fibre
+translation of $`T\cdot M` by {lean}`α`. -/
 theorem openInclusion_vectorBundleTranslateDiffeomorph (U : Opens M) (α : SmoothForm I M ℝ 1)
     (z : CotangentBundle I U) :
     openInclusion U (vectorBundleTranslateDiffeomorph
@@ -179,9 +190,9 @@ theorem openInclusion_vectorBundleTranslateDiffeomorph (U : Opens M) (α : Smoot
   exact congrArg (SmoothForm.degreeOneEquiv α _)
     ((Manifold.tangentSpaceOpenEquiv (I := I) _).apply_symm_apply v)
 
-/-- Conjugating a diffeomorphism `g` of `T*U` by the open-restriction diffeomorphism, the
-pullback of a restricted ambient form is computed from the pullback by `g` of the corresponding
-intrinsic form of `T*U`. -/
+/-- Conjugating a diffeomorphism {lean}`g` of $`T\cdot U` by the open-restriction diffeomorphism,
+the pullback of a restricted ambient form is computed from the pullback by {lean}`g` of the
+corresponding intrinsic form of $`T\cdot U`. -/
 private theorem mpullback_conj_restrictOpen {k : ℕ} (U : Opens M)
     (g : CotangentBundle I U ≃ₘ⟮I.prod 𝓘(ℝ, E →L[ℝ] ℝ), I.prod 𝓘(ℝ, E →L[ℝ] ℝ)⟯
       CotangentBundle I U)
@@ -207,26 +218,27 @@ private theorem mpullback_conj_restrictOpen {k : ℕ} (U : Opens M)
   exact (SmoothForm.mpullback_trans _ (restrictOpen U) _).trans
     ((congrArg (SmoothForm.mpullback _ _) hγ).trans (SmoothForm.mpullback_trans _ _ _))
 
-/-- The **fibre translation of `π⁻¹(U)` by a one-form `β` on `U`**: a covector `p` of `M` over a
-point `x ∈ U` is sent to `p + β_x`, where `β_x` is read as a covector of `M` through the
-identification `T_x U = T_x M`. It is the fibre translation of `T*U` by `β`, transported along
-the open-restriction diffeomorphism `T*U ≃ π⁻¹(U)`. The one-form `β` need not extend to `M`. -/
+/-- The *fibre translation of $`\pi^{-1}(U)` by a one-form {lean}`β` on {lean}`U`*: a covector $`p`
+of {lean}`M` over a point $`x \in U` is sent to $`p + \beta_x`, where $`\beta_x` is read as a
+covector of {lean}`M` through the identification $`T_x U = T_x M`. It is the fibre translation of
+$`T\cdot U` by {lean}`β`, transported along the open-restriction diffeomorphism
+$`T\cdot U \simeq \pi^{-1}(U)`. The one-form {lean}`β` need not extend to {lean}`M`. -/
 def overOpenTranslateDiffeomorph (U : Opens M) (β : SmoothForm I U ℝ 1) :
     overOpen (I := I) U ≃ₘ⟮I.prod 𝓘(ℝ, E →L[ℝ] ℝ), I.prod 𝓘(ℝ, E →L[ℝ] ℝ)⟯
       overOpen (I := I) U :=
   Diffeomorph.diffCongr (restrictOpen U) (vectorBundleTranslateDiffeomorph
     (SmoothForm.degreeOneEquiv β) (SmoothForm.degreeOneEquiv β).contMDiff)
 
-/-- The fibre translation of `π⁻¹(U)` is the conjugate of the fibre translation of `T*U` by the
-open-restriction diffeomorphism. -/
+/-- The fibre translation of $`\pi^{-1}(U)` is the conjugate of the fibre translation of $`T\cdot U`
+by the open-restriction diffeomorphism. -/
 theorem overOpenTranslateDiffeomorph_eq_diffCongr (U : Opens M) (β : SmoothForm I U ℝ 1) :
     overOpenTranslateDiffeomorph U β =
       Diffeomorph.diffCongr (restrictOpen U) (vectorBundleTranslateDiffeomorph
         (SmoothForm.degreeOneEquiv β) (SmoothForm.degreeOneEquiv β).contMDiff) :=
   (rfl)
 
-/-- The fibre translation of `π⁻¹(U)` by `β` adds to a covector over `x ∈ U` the value `β_x`,
-read as a covector of `M` through the identification `T_x U = T_x M`. -/
+/-- The fibre translation of $`\pi^{-1}(U)` by {lean}`β` adds to a covector over $`x \in U` the
+value $`\beta_x`, read as a covector of {lean}`M` through the identification $`T_x U = T_x M`. -/
 @[simp]
 theorem coe_overOpenTranslateDiffeomorph (U : Opens M) (β : SmoothForm I U ℝ 1)
     (z : overOpen (I := I) U) :
@@ -241,13 +253,13 @@ theorem coe_overOpenTranslateDiffeomorph (U : Opens M) (β : SmoothForm I U ℝ 
   refine CotangentBundle.ext rfl fun v ↦ ?_
   simp
 
-/-- The fibre translation of `π⁻¹(U)` covers the identity of `U`. -/
+/-- The fibre translation of $`\pi^{-1}(U)` covers the identity of {lean}`U`. -/
 theorem proj_overOpenTranslateDiffeomorph (U : Opens M) (β : SmoothForm I U ℝ 1)
     (z : overOpen (I := I) U) :
     (overOpenTranslateDiffeomorph U β z).val.proj = z.val.proj := by
   simp
 
-/-- Translating the fibres of `π⁻¹(U)` by the zero one-form is the identity. -/
+/-- Translating the fibres of $`\pi^{-1}(U)` by the zero one-form is the identity. -/
 @[simp]
 theorem overOpenTranslateDiffeomorph_zero (U : Opens M) :
     overOpenTranslateDiffeomorph U (0 : SmoothForm I U ℝ 1) =
@@ -255,7 +267,7 @@ theorem overOpenTranslateDiffeomorph_zero (U : Opens M) :
   (congrArg (Diffeomorph.diffCongr (restrictOpen U))
     (Diffeomorph.ext fun p ↦ by simp)).trans (map_one _)
 
-/-- Successive fibre translations of `π⁻¹(U)` add the one-forms on `U`. -/
+/-- Successive fibre translations of $`\pi^{-1}(U)` add the one-forms on {lean}`U`. -/
 theorem overOpenTranslateDiffeomorph_trans (U : Opens M) (β β' : SmoothForm I U ℝ 1) :
     (overOpenTranslateDiffeomorph U β).trans (overOpenTranslateDiffeomorph U β') =
       overOpenTranslateDiffeomorph U (β + β') :=
@@ -267,7 +279,8 @@ theorem overOpenTranslateDiffeomorph_trans (U : Opens M) (β β' : SmoothForm I 
     (congrArg _ ((vectorBundleTranslateDiffeomorph_trans _ _ _ _).trans
       (Diffeomorph.ext fun p ↦ by simp)))
 
-/-- The inverse of the fibre translation of `π⁻¹(U)` by `β` is the translation by `-β`. -/
+/-- The inverse of the fibre translation of $`\pi^{-1}(U)` by {lean}`β` is the translation by
+$`-\beta`. -/
 @[simp]
 theorem overOpenTranslateDiffeomorph_symm (U : Opens M) (β : SmoothForm I U ℝ 1) :
     (overOpenTranslateDiffeomorph U β).symm = overOpenTranslateDiffeomorph U (-β) :=
@@ -275,8 +288,8 @@ theorem overOpenTranslateDiffeomorph_symm (U : Opens M) (β : SmoothForm I U ℝ
     (congrArg _ ((vectorBundleTranslateDiffeomorph_symm _ _).trans
       (Diffeomorph.ext fun p ↦ by simp)))
 
-/-- For the restriction to `U` of a one-form `α` on `M`, the fibre translation of `π⁻¹(U)` is
-the restriction of the fibre translation of `T*M` by `α`. -/
+/-- For the restriction to {lean}`U` of a one-form {lean}`α` on {lean}`M`, the fibre translation of
+$`\pi^{-1}(U)` is the restriction of the fibre translation of $`T\cdot M` by {lean}`α`. -/
 theorem coe_overOpenTranslateDiffeomorph_mpullback_subtype_val (U : Opens M)
     (α : SmoothForm I M ℝ 1) (z : overOpen (I := I) U) :
     (overOpenTranslateDiffeomorph U (SmoothForm.mpullback Subtype.val contMDiff_subtypeVal α)
@@ -287,9 +300,9 @@ theorem coe_overOpenTranslateDiffeomorph_mpullback_subtype_val (U : Opens M)
     coe_restrictOpen, openInclusion_vectorBundleTranslateDiffeomorph, ← coe_restrictOpen,
     Diffeomorph.apply_symm_apply]
 
-/-- **Fibre translation of `π⁻¹(U)` shifts the Liouville form.** Translating the fibres over an
-open subset `U` by a one-form `β` on `U` pulls the restricted Liouville form back to itself plus
-the pullback of `β` along the projection `π⁻¹(U) → U`. -/
+/-- *Fibre translation of $`\pi^{-1}(U)` shifts the Liouville form.* Translating the fibres over an
+open subset {lean}`U` by a one-form {lean}`β` on {lean}`U` pulls the restricted Liouville form back
+to itself plus the pullback of {lean}`β` along the projection $`\pi^{-1}(U) \to U`. -/
 theorem mpullback_overOpenTranslateDiffeomorph_liouvilleForm (U : Opens M)
     (β : SmoothForm I U ℝ 1) :
     SmoothForm.mpullback (overOpenTranslateDiffeomorph U β)
@@ -305,9 +318,9 @@ theorem mpullback_overOpenTranslateDiffeomorph_liouvilleForm (U : Opens M)
     (congrArg _ (mpullback_vectorBundleTranslateDiffeomorph_liouvilleForm β)).trans <|
       (map_add _ _ _).trans (congrArg (· + _) (mpullback_restrictOpen_symm_liouvilleForm U))
 
-/-- **Fibre dilation of `π⁻¹(U)` rescales the Liouville form.** Multiplying the fibres over an
-open subset `U` by a nonzero real number `c` pulls the restricted Liouville form back to `c` times
-itself. -/
+/-- *Fibre dilation of $`\pi^{-1}(U)` rescales the Liouville form.* Multiplying the fibres over an
+open subset {lean}`U` by a nonzero real number {lean}`c` pulls the restricted Liouville form back to
+{lean}`c` times itself. -/
 theorem mpullback_overOpenScalarDiffeomorph_liouvilleForm (U : Opens M) {c : ℝ} (hc : c ≠ 0) :
     SmoothForm.mpullback (overOpenScalarDiffeomorph U (fun _ ↦ c) contMDiff_const fun _ ↦ hc)
         (overOpenScalarDiffeomorph U (fun _ ↦ c) contMDiff_const fun _ ↦ hc).contMDiff
@@ -327,7 +340,7 @@ section FiberwiseSymplectic
 variable [IsManifold I ∞ M]
 
 /-- The inverse of the open-restriction diffeomorphism pulls the intrinsic symplectic form of
-`T*U` back to the restriction of the ambient symplectic form to `π⁻¹(U)`. -/
+$`T\cdot U` back to the restriction of the ambient symplectic form to $`\pi^{-1}(U)`. -/
 @[simp]
 theorem mpullback_restrictOpen_symm_symplecticForm (U : Opens M) :
     SmoothForm.mpullback (restrictOpen U).symm (restrictOpen U).symm.contMDiff
@@ -336,9 +349,11 @@ theorem mpullback_restrictOpen_symm_symplecticForm (U : Opens M) :
         contMDiff_subtypeVal (symplecticForm I M) :=
   SmoothForm.mpullback_symm_eq_of_mpullback_eq (mpullback_restrictOpen_symplecticForm U)
 
-/-- **Fibre translation of `π⁻¹(U)` shifts the canonical symplectic form.** Translating the
-fibres over an open subset `U` by a one-form `β` on `U` pulls the restricted symplectic form back
-to itself minus the pullback of `dβ` along the projection `π⁻¹(U) → U`. -/
+/-- *Fibre translation of $`\pi^{-1}(U)` shifts the canonical symplectic form.* Translating the
+fibres over an open subset {lean}`U` by a one-form {lean}`β` on {lean}`U` pulls the restricted
+symplectic form back to itself minus the pullback of $`d\beta` along the projection
+$`\pi^{-1}(U) \to U`.
+-/
 theorem mpullback_overOpenTranslateDiffeomorph_symplecticForm (U : Opens M)
     (β : SmoothForm I U ℝ 1) :
     SmoothForm.mpullback (overOpenTranslateDiffeomorph U β)
@@ -354,9 +369,9 @@ theorem mpullback_overOpenTranslateDiffeomorph_symplecticForm (U : Opens M)
     (congrArg _ (mpullback_vectorBundleTranslateDiffeomorph_symplecticForm β)).trans <|
       (map_sub _ _ _).trans (congrArg (· - _) (mpullback_restrictOpen_symm_symplecticForm U))
 
-/-- **Fibre translation of `π⁻¹(U)` by a closed one-form is symplectic.** Translating the fibres
-over an open subset `U` by a one-form `β` on `U` preserves the restricted symplectic form exactly
-when `β` is closed. -/
+/-- *Fibre translation of $`\pi^{-1}(U)` by a closed one-form is symplectic.* Translating the fibres
+over an open subset {lean}`U` by a one-form {lean}`β` on {lean}`U` preserves the restricted
+symplectic form exactly when {lean}`β` is closed. -/
 theorem mpullback_overOpenTranslateDiffeomorph_symplecticForm_eq_self_iff (U : Opens M)
     (β : SmoothForm I U ℝ 1) :
     SmoothForm.mpullback (overOpenTranslateDiffeomorph U β)
@@ -374,9 +389,9 @@ theorem mpullback_overOpenTranslateDiffeomorph_symplecticForm_eq_self_iff (U : O
     ← mpullback_restrictOpen_symm_symplecticForm U, hinj.eq_iff]
   exact mpullback_vectorBundleTranslateDiffeomorph_symplecticForm_eq_self_iff β
 
-/-- **Fibre dilation of `π⁻¹(U)` rescales the canonical symplectic form.** Multiplying the fibres
-over an open subset `U` by a nonzero real number `c` pulls the restricted symplectic form back to
-`c` times itself. -/
+/-- *Fibre dilation of $`\pi^{-1}(U)` rescales the canonical symplectic form.* Multiplying the
+fibres over an open subset {lean}`U` by a nonzero real number {lean}`c` pulls the restricted
+symplectic form back to {lean}`c` times itself. -/
 theorem mpullback_overOpenScalarDiffeomorph_symplecticForm (U : Opens M) {c : ℝ} (hc : c ≠ 0) :
     SmoothForm.mpullback (overOpenScalarDiffeomorph U (fun _ ↦ c) contMDiff_const fun _ ↦ hc)
         (overOpenScalarDiffeomorph U (fun _ ↦ c) contMDiff_const fun _ ↦ hc).contMDiff
@@ -399,11 +414,12 @@ variable {E' H' N : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E']
   [TopologicalSpace H'] {J : ModelWithCorners ℝ E' H'} [TopologicalSpace N] [ChartedSpace H' N]
   [IsManifold I ∞ M] [IsManifold J ∞ N]
 
-/-- **Canonical transformations between open subsets, read in the ambient cotangent bundles.** Let
-`Φ : T*U → T*V` be a partial diffeomorphism between the cotangent bundles of open subsets `U ⊆ M`
-and `V ⊆ N`, with `U` nonempty, which preserves the canonical symplectic forms on its source.
-Through the cotangent inclusions it is a partial diffeomorphism `Ψ : T*M → T*N` with the same
-property: the source of `Ψ` is the image of the source of `Φ`, and `Ψ (ι z) = ι (Φ z)` there. -/
+/-- *Canonical transformations between open subsets, read in the ambient cotangent bundles.* Let
+$`\Phi : T\cdot U \to T\cdot V` be a partial diffeomorphism between the cotangent bundles of open
+subsets $`U \subseteq M` and $`V \subseteq N`, with {lean}`U` nonempty, which preserves the
+canonical symplectic forms on its source. Through the cotangent inclusions it is a partial
+diffeomorphism $`\Psi : T\cdot M \to T\cdot N` with the same property: the source of $`\Psi` is the
+image of the source of {lean}`Φ`, and $`\Psi(\iota(z)) = \iota(\Phi(z))` there. -/
 theorem exists_partialDiffeomorph_openInclusion_eq {U : Opens M} {V : Opens N} [Nonempty U]
     (Φ : PartialDiffeomorph (I.prod 𝓘(ℝ, E →L[ℝ] ℝ)) (J.prod 𝓘(ℝ, E' →L[ℝ] ℝ))
       (CotangentBundle I U) (CotangentBundle J V) ∞)
@@ -468,12 +484,14 @@ variable {E' H' N : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E']
   [TopologicalSpace H'] {J : ModelWithCorners ℝ E' H'} [TopologicalSpace N] [ChartedSpace H' N]
   [IsManifold I 2 M] [IsManifold J 2 N]
 
-/-- **Exact primitives through the cotangent inclusions.** Let `U ⊆ M` and `V ⊆ N` be open, and let
-`Φ : T*U → T*V` and `Ψ : T*M → T*N`, differentiable at `a ∈ T*U` and at `ι a` respectively,
-satisfy `Ψ ∘ ι = ι ∘ Φ` near `a`, for the cotangent inclusions `ι`. If `f` is an exact primitive
-of `Φ` at `a`, that is `λ_U - Φ^* λ_V = df` there, and `g` is a function on `T*M`, differentiable
-at `ι a`, with `g ∘ ι = f` near `a`, then `g` is an exact primitive of `Ψ` at `ι a`:
-`λ_M - Ψ^* λ_N = dg` there. -/
+/-- *Exact primitives through the cotangent inclusions.* Let $`U \subseteq M` and $`V \subseteq N`
+be open, and let $`\Phi : T\cdot U \to T\cdot V` and $`\Psi : T\cdot M \to T\cdot N`, differentiable
+at $`a \in T\cdot U` and at $`\iota a` respectively, satisfy $`\Psi \circ \iota = \iota \circ \Phi`
+near {lean}`a`, for the cotangent inclusions $`\iota`. If {lean}`f` is an exact primitive of
+{lean}`Φ` at {lean}`a`, that is $`\lambda_U - \Phi^* \lambda_V = df` there, and {lean}`g` is a
+function on $`T\cdot M`, differentiable at $`\iota a`, with $`g \circ \iota = f` near {lean}`a`,
+then {lean}`g` is an exact primitive of {lean}`Ψ` at $`\iota a`:
+$`\lambda_M - \Psi^* \lambda_N = dg` there. -/
 theorem liouvilleForm_sub_mpullback_apply_openInclusion {U : Opens M} {V : Opens N}
     {Φ : CotangentBundle I U → CotangentBundle J V}
     {Ψ : CotangentBundle I M → CotangentBundle J N} {f : CotangentBundle I U → ℝ}

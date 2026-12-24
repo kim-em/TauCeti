@@ -8,70 +8,80 @@ module
 public import TauCeti.Geometry.Manifold.Instances.ComplexProjectiveSpace.Conjugation
 public import TauCeti.Geometry.Symplectic.Coadjoint.ComplexProjectiveSpace.Hyperplane
 public import TauCeti.Topology.ComplexProjectiveSpace.Plucker
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The KKS form of the hyperplane orbit and the Plücker comparison for planes of `ℂ³`
+# The KKS form of the hyperplane orbit and the Plücker comparison for planes of $`\mathbb{C}^3`
 
-Identify `𝔲(n + 1)*` with the Hermitian matrices by the trace pairing `⟨H, X⟩ = -i tr(H X)`. The
-coadjoint orbit of `U(n + 1)` through `⟨diag(0, 1, …, 1), ·⟩` is the orbit of rank-`n` projectors,
-the Grassmannian of hyperplanes `W` of `ℂⁿ⁺¹`, with the inclusion moment map `W ↦ ⟨Π_W, ·⟩` and its
-Kirillov–Kostant–Souriau form `σ`. The orbit is already `CPⁿ` with `+2π ω_FS`, through a
-diffeomorphism `Φ` passing from a line `L` to the hyperplane `L^⊥`
-(`exists_diffeomorph_mpullback_two_pi_smul_eq_coadjointOrbitForm`, in the namespace
-`TauCeti.ComplexProjectiveSpace`). That passage is antiholomorphic, and composing with complex
-conjugation `TauCeti.ComplexProjectiveSpace.conjugation` corrects it. This file proves, for every
-`n`,
+Identify $`\mathfrak{u}(n + 1)^*` with the Hermitian matrices by the trace pairing
+$`\langle H, X\rangle = -i tr(H X)`. The coadjoint orbit of $`U(n + 1)` through
+$`\langle\operatorname{diag}(0, 1, \ldots, 1), \cdot\rangle` is the orbit of rank-$`n` projectors,
+the Grassmannian of hyperplanes $`W` of $`\mathbb{C}^{n+1}`, with the inclusion moment map
+$`W \mapsto \langle\Pi_W, \cdot\rangle` and its Kirillov–Kostant–Souriau form $`\sigma`. The orbit
+is already $`CP^n` with $`+2\pi \omega_{FS}`, through a diffeomorphism $`\Phi` passing from a line
+$`L` to the hyperplane $`L^\perp`
+({name (full := TauCeti.ComplexProjectiveSpace.exists_diffeomorph_mpullback_two_pi_smul_eq_coadjointOrbitForm)}`exists_diffeomorph_mpullback_two_pi_smul_eq_coadjointOrbitForm`,
+in the namespace {name}`TauCeti.ComplexProjectiveSpace`). That passage is antiholomorphic, and
+composing with complex conjugation {name}`TauCeti.ComplexProjectiveSpace.conjugation` corrects it.
+This file proves, for every $`n`,
 
-`σ = -2π (conjugation ∘ Φ)^* ω_FS`,
+$`\sigma = -2\pi (\operatorname{conjugation} \circ \Phi)^* \omega_{FS}`,
 
-and, for `n = 2`, where the orbit is the Grassmannian `Gr₂(ℂ³)` of planes, identifies
-`conjugation ∘ Φ` with the Plücker map, so that
+and, for $`n = 2`, where the orbit is the Grassmannian $`\operatorname{Gr}_2(\mathbb{C}^3)` of
+planes, identifies $`\operatorname{conjugation} \circ \Phi` with the Plücker map, so that
 
-`σ₂ = -2π Plücker^* ω_FS`.
+$`\sigma_2 = -2\pi \operatorname{Plücker}^* \omega_{FS}`.
 
-* **The Plücker point of a plane `L^⊥` of `ℂ³` is the conjugate line `conj L`.** The Plücker
-  coordinates of the plane spanned by `u` and `v` are the `2 × 2` minors of `(u, v)`, which are
-  the coordinates of the cross product `u ×₃ v` in the orthonormal basis
-  `(e₁ ∧ e₂, e₂ ∧ e₀, e₀ ∧ e₁)` of `⋀² ℂ³`; their class is the Plücker point of the plane
-  (`Euclidean.grassmannian.pluckerPoint`). For the plane `L^⊥` it is `conj L`
-  (`Euclidean.grassmannian.pluckerPoint_grassmannianOrthogonalHomeomorph_homeomorphGrassmannian`).
-  A different orthonormal basis of `⋀² ℂ³` changes the identification `ℙ(⋀² ℂ³) ≅ CP²` by a
-  unitary map, which preserves `ω_FS`
-  (`TauCeti.ComplexProjectiveSpace.mpullback_smul_fubiniStudyForm`).
-  For general `n` the hyperplane `x^⊥` is the hyperplane dual to `[conj x]`
-  (`TauCeti.ComplexProjectiveSpace.orthogonal_homeomorphProjectivization_conjugation_mk_iff`), but
-  no Plücker map of the hyperplane Grassmannian is formalized here, and the comparison with it is
-  made only for `n = 2`.
-* **The sign and the factor.** Conjugation reverses the Fubini–Study form
-  (`TauCeti.ComplexProjectiveSpace.mpullback_conjugation_fubiniStudyForm`), so the composite of the
-  orbit diffeomorphism `Φ` with conjugation pulls `-2π ω_FS` back to the KKS form
-  (`exists_diffeomorph_mpullback_conjugation_comp_neg_two_pi_smul_eq_coadjointOrbitForm`, in the
-  namespace `TauCeti.ComplexProjectiveSpace`). For `n = 2` the map sending an orbit point to the
-  Plücker point of its plane, read in `CP²`, is this composite, and pulls `-2π ω_FS` back to the
-  KKS form (`exists_diffeomorph_mpullback_pluckerPoint_neg_two_pi_smul_eq_coadjointOrbitForm`, in
-  the namespace `TauCeti.ComplexProjectiveSpace`).
+* *The Plücker point of a plane $`L^\perp` of $`\mathbb{C}^3` is the conjugate line
+  $`\operatorname{conj}(L)`.* The Plücker coordinates of the plane spanned by $`u` and $`v` are the
+  $`2 \times 2` minors of $`(u, v)`, which are the coordinates of the cross product $`u \times_3 v`
+  in the orthonormal basis $`(e_1 \land e_2, e_2 \land e_0, e_0 \land e_1)` of
+  $`\bigwedge^2 \mathbb{C}^3`; their class is the Plücker point of the plane
+  ({name}`Euclidean.grassmannian.pluckerPoint`). For the plane $`L^\perp` it is
+  $`\operatorname{conj}(L)`
+  ({name}`Euclidean.grassmannian.pluckerPoint_grassmannianOrthogonalHomeomorph_homeomorphGrassmannian`).
+  A different orthonormal basis of $`\bigwedge^2 \mathbb{C}^3` changes the identification
+  $`\mathbb{P}(\bigwedge^2 \mathbb{C}^3) \cong CP^2` by a unitary map, which preserves
+  $`\omega_{FS}` ({name}`TauCeti.ComplexProjectiveSpace.mpullback_smul_fubiniStudyForm`). For
+  general $`n` the hyperplane $`x^\perp` is the hyperplane dual to $`[\operatorname{conj}(x)]`
+  ({name}`TauCeti.ComplexProjectiveSpace.orthogonal_homeomorphProjectivization_conjugation_mk_iff`),
+  but no Plücker map of the hyperplane Grassmannian is formalized here, and the comparison with it
+  is made only for $`n = 2`.
+* *The sign and the factor.* Conjugation reverses the Fubini–Study form
+  ({name}`TauCeti.ComplexProjectiveSpace.mpullback_conjugation_fubiniStudyForm`), so the composite
+  of the orbit diffeomorphism $`\Phi` with conjugation pulls $`-2\pi \omega_{FS}` back to the KKS
+  form
+  ({forward (full := TauCeti.ComplexProjectiveSpace.exists_diffeomorph_mpullback_conjugation_comp_neg_two_pi_smul_eq_coadjointOrbitForm)}`exists_diffeomorph_mpullback_conjugation_comp_neg_two_pi_smul_eq_coadjointOrbitForm`,
+  in the namespace {name}`TauCeti.ComplexProjectiveSpace`). For $`n = 2` the map sending an orbit
+  point to the Plücker point of its plane, read in $`CP^2`, is this composite, and pulls
+  $`-2\pi \omega_{FS}` back to the KKS form
+  ({forward (full := TauCeti.ComplexProjectiveSpace.exists_diffeomorph_mpullback_pluckerPoint_neg_two_pi_smul_eq_coadjointOrbitForm)}`exists_diffeomorph_mpullback_pluckerPoint_neg_two_pi_smul_eq_coadjointOrbitForm`,
+  in the namespace {name}`TauCeti.ComplexProjectiveSpace`).
 
 For the orbit of rank-one projectors the Plücker map is the identity and the same normalization
-reads `σ = -2π ω_FS`
-(`TauCeti.ComplexProjectiveSpace.exists_diffeomorph_mpullback_eq_coadjointOrbitForm`), so both
-orbits of `U(3)` carry `-2π` times the pullback of the positive Fubini–Study form along the
+reads $`\sigma = -2\pi \omega_{FS}`
+({name}`TauCeti.ComplexProjectiveSpace.exists_diffeomorph_mpullback_eq_coadjointOrbitForm`), so both
+orbits of $`U(3)` carry $`-2\pi` times the pullback of the positive Fubini–Study form along the
 Plücker map.
 
 ## Main results
 
-* `exists_diffeomorph_mpullback_conjugation_comp_neg_two_pi_smul_eq_coadjointOrbitForm`, in the
-  namespace `TauCeti.ComplexProjectiveSpace`: the KKS form of the hyperplane orbit is `-2π` times
-  the pullback of `ω_FS` along `conjugation ∘ Φ`.
-* `exists_diffeomorph_mpullback_pluckerPoint_neg_two_pi_smul_eq_coadjointOrbitForm`, in the
-  namespace `TauCeti.ComplexProjectiveSpace`: the KKS form of the orbit of rank-two projectors of
-  `U(3)` is `-2π` times the pullback of `ω_FS` along the Plücker map of the planes of the orbit.
+* {forward (full := TauCeti.ComplexProjectiveSpace.exists_diffeomorph_mpullback_conjugation_comp_neg_two_pi_smul_eq_coadjointOrbitForm)}`exists_diffeomorph_mpullback_conjugation_comp_neg_two_pi_smul_eq_coadjointOrbitForm`,
+  in the namespace {name}`TauCeti.ComplexProjectiveSpace`: the KKS form of the hyperplane orbit is
+  $`-2\pi` times the pullback of $`\omega_{FS}` along $`\operatorname{conjugation} \circ \Phi`.
+* {forward (full := TauCeti.ComplexProjectiveSpace.exists_diffeomorph_mpullback_pluckerPoint_neg_two_pi_smul_eq_coadjointOrbitForm)}`exists_diffeomorph_mpullback_pluckerPoint_neg_two_pi_smul_eq_coadjointOrbitForm`,
+  in the namespace {name}`TauCeti.ComplexProjectiveSpace`: the KKS form of the orbit of rank-two
+  projectors of $`U(3)` is $`-2\pi` times the pullback of $`\omega_{FS}` along the Plücker map of
+  the planes of the orbit.
 
 ## References
 
-* P. Griffiths and J. Harris, *Principles of Algebraic Geometry*, Wiley, 1978, Chapter 1, Section 5
+* P. Griffiths and J. Harris, _Principles of Algebraic Geometry_, Wiley, 1978, Chapter 1, Section 5
   (the Plücker embedding and the Fubini–Study form of Grassmannians).
-* A. A. Kirillov, *Lectures on the Orbit Method*, Graduate Studies in Mathematics 64, AMS, 2004,
-  Section 1.2 (coadjoint orbits of `U(n)` and the Kirillov–Kostant–Souriau form).
+* A. A. Kirillov, _Lectures on the Orbit Method_, Graduate Studies in Mathematics 64, AMS, 2004,
+  Section 1.2 (coadjoint orbits of $`U(n)` and the Kirillov–Kostant–Souriau form).
 -/
 
 public section
@@ -94,17 +104,20 @@ section LieGroup
 attribute [local instance] Matrix.l2OpNormedAlgebraReal
   LieGroup.minSmoothness_of_isRCLikeNormedField
 
-/-- **The hyperplane orbit of `U(n + 1)` carries `-2π` times the pullback of `ω_FS` along
-`conjugation ∘ Φ`.** Let
-`ν = μ^⊥([e₀])`, the covector `⟨diag(0, 1, …, 1), ·⟩` of the coordinate hyperplane `e₀^⊥`, read on
-the Lie algebra of the Lie group `U(n + 1)`. The diffeomorphism `Φ : [g] ↦ g • [e₀]` from the
-homogeneous coadjoint orbit `U(n + 1) ⧸ U(n + 1)_ν` onto `CPⁿ` carries the orbit map
-`[g] ↦ Ad*_g ν` to the orthogonal moment map `μ^⊥(L) = ⟨Π_(L^⊥), ·⟩`, and the composite
-`conjugation ∘ Φ` pulls `-2π ω_FS` back to the Kirillov–Kostant–Souriau form of `ν`. The
-composite sends the orbit point of the hyperplane `L^⊥` to `conj L`, the point dual to `L^⊥`
-(`TauCeti.ComplexProjectiveSpace.orthogonal_homeomorphProjectivization_conjugation_mk_iff`). For
-`n = 2` it is the Plücker map of the planes of the orbit, by
-`exists_diffeomorph_mpullback_pluckerPoint_neg_two_pi_smul_eq_coadjointOrbitForm`. -/
+/-- *The hyperplane orbit of $`U(n + 1)` carries $`-2\pi` times the pullback of $`\omega_{FS}` along
+$`\operatorname{conjugation} \circ \Phi`.* Let $`\nu = \mu^\perp([e_0])`, the covector
+$`\langle\operatorname{diag}(0, 1, \ldots, 1), \cdot\rangle` of the coordinate hyperplane
+$`e_0^\perp`, read on the Lie algebra of the Lie group $`U(n + 1)`. The diffeomorphism
+$`\Phi : [g] \mapsto g \cdot [e_0]` from the homogeneous coadjoint orbit
+$`U(n + 1) / U(n + 1)_{\nu}` onto $`CP^n` carries the orbit map
+$`[g] \mapsto \operatorname{Ad}^*_g \nu` to the orthogonal moment map
+$`\mu^\perp(L) = \langle\Pi_{L^\perp}, \cdot\rangle`, and the composite
+$`\operatorname{conjugation} \circ \Phi` pulls $`-2\pi \omega_{FS}` back to the
+Kirillov–Kostant–Souriau form of $`\nu`. The composite sends the orbit point of the hyperplane
+$`L^\perp` to $`\operatorname{conj}(L)`, the point dual to $`L^\perp`
+({name}`TauCeti.ComplexProjectiveSpace.orthogonal_homeomorphProjectivization_conjugation_mk_iff`).
+For $`n = 2` it is the Plücker map of the planes of the orbit, by
+{forward}`exists_diffeomorph_mpullback_pluckerPoint_neg_two_pi_smul_eq_coadjointOrbitForm`. -/
 theorem exists_diffeomorph_mpullback_conjugation_comp_neg_two_pi_smul_eq_coadjointOrbitForm :
     ∃ Φ : Diffeomorph
         𝓘(ℝ, Subgroup.QuotientModelSpace (Unitary.model (Matrix (Fin (n + 1)) (Fin (n + 1)) ℂ))
@@ -131,16 +144,19 @@ theorem exists_diffeomorph_mpullback_conjugation_comp_neg_two_pi_smul_eq_coadjoi
     LinearMap.comp_apply, map_smul, mpullback_conjugation_fubiniStudyForm, smul_neg, ← neg_smul,
     neg_neg, hσ]
 
-/-- **The orbit of rank-two projectors of `U(3)` carries `σ₂ = -2π Plücker^* ω_FS`.** Let
-`ν = μ^⊥([e₀])`, the covector `⟨diag(0, 1, 1), ·⟩` of the coordinate plane `e₀^⊥` of `ℂ³`, read on
-the Lie algebra of the Lie group `U(3)`. Through the diffeomorphism `Φ : [g] ↦ g • [e₀]` from the
-homogeneous coadjoint orbit `U(3) ⧸ U(3)_ν` onto `CP²`, the orbit map sends a point `y` to the
-covector `⟨Π_(P_y), ·⟩` of the plane `P_y = (Φ y)^⊥` (`TauCeti.ComplexProjectiveSpace.`
-`unitaryCovector_grassmannianOrthogonalHomeomorph_homeomorphGrassmannian`). The map sending `y`
-to the Plücker point of `P_y` (`Euclidean.grassmannian.pluckerPoint`), read in `CP²` through
-homogeneous coordinates, pulls `-2π ω_FS` back to the Kirillov–Kostant–Souriau form of `ν`. It is
-smooth because it is `conjugation ∘ Φ` (`Euclidean.grassmannian.`
-`homeomorphProjectivization_symm_pluckerPoint_grassmannianOrthogonalHomeomorph`). -/
+/-- *The orbit of rank-two projectors of $`U(3)` carries
+$`\sigma_2 = -2\pi \operatorname{Plücker}^* \omega_{FS}`.* Let $`\nu = \mu^\perp([e_0])`, the
+covector $`\langle\operatorname{diag}(0, 1, 1), \cdot\rangle` of the coordinate plane $`e_0^\perp`
+of $`\mathbb{C}^3`, read on the Lie algebra of the Lie group $`U(3)`. Through the diffeomorphism
+$`\Phi : [g] \mapsto g \cdot [e_0]` from the homogeneous coadjoint orbit $`U(3) / U(3)_{\nu}` onto
+$`CP^2`, the orbit map sends a point $`y` to the covector $`\langle\Pi_{P_y}, \cdot\rangle` of the
+plane $`P_y = (\Phi(y))^\perp` (
+{name}`unitaryCovector_grassmannianOrthogonalHomeomorph_homeomorphGrassmannian`). The map sending
+$`y` to the Plücker point of $`P_y` ({name}`Euclidean.grassmannian.pluckerPoint`), read in $`CP^2`
+through homogeneous coordinates, pulls $`-2\pi \omega_{FS}` back to the Kirillov–Kostant–Souriau
+form of $`\nu`. It is smooth because it is $`\operatorname{conjugation} \circ \Phi` (in the
+namespace Euclidean.grassmannian,
+{name}`homeomorphProjectivization_symm_pluckerPoint_grassmannianOrthogonalHomeomorph`). -/
 theorem exists_diffeomorph_mpullback_pluckerPoint_neg_two_pi_smul_eq_coadjointOrbitForm
     (h : 1 + 2 = finrank ℂ (EuclideanSpace ℂ (Fin 3))) :
     ∃ Φ : Diffeomorph

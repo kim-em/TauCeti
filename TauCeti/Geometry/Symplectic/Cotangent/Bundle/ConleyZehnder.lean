@@ -18,129 +18,146 @@ import TauCeti.LinearAlgebra.Prod.LowerTriangular
 import TauCeti.Topology.VectorBundle.Contractible
 import TauCeti.Topology.UnitInterval.Contractible
 import TauCeti.Topology.VectorBundle.Frame.Periodic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Conley–Zehnder index in vertical frames of a cotangent bundle
 
-Let `T*M` be the cotangent bundle of a finite-dimensional manifold `M`, with its canonical
-symplectic form `ω = -dλ` (`TauCeti.CotangentBundle.symplecticForm`), and let `π : T*M → M` be the
-projection. The *vertical* tangent space at a covector `z` is the kernel of `dπ_z`, the tangent
-space of the fibre through `z`; it is a Lagrangian subspace
-(`TauCeti.CotangentBundle.isLagrangian_ker_mfderiv_proj`).
+Let $`T\cdot M` be the cotangent bundle of a finite-dimensional manifold $`M`, with its canonical
+symplectic form $`\omega = -d\lambda` ({name}`TauCeti.CotangentBundle.symplecticForm`), and let
+$`\pi : T\cdot M \to M` be the projection. The _vertical_ tangent space at a covector $`z` is the
+kernel of $`d\pi_z`, the tangent space of the fibre through $`z`; it is a Lagrangian subspace
+({name}`TauCeti.CotangentBundle.isLagrangian_ker_mfderiv_proj`).
 
-A *vertical frame* along a path `γ` in `T*M` is a symplectic frame `χ` along `γ`
-(`TauCeti.SmoothTwoForm.IsSymplecticFrame`) that carries a fixed subspace `L₀` of its model onto the
-vertical tangent spaces. Such an `L₀` is automatically Lagrangian, since `χ` is symplectic. This
-file shows that a family `Φ` of linear symplectic maps along a loop, such as the linearized flow
-of a Hamiltonian along a periodic orbit, has the same Conley–Zehnder index in any two vertical
-frames whose change of frame is a loop, such as two periodic vertical frames, whatever their models
-(`TauCeti.CotangentBundle.frameConleyZehnderIndex_eq_of_map_eq_ker_mfderiv_proj`): two such
+A _vertical frame_ along a path $`\gamma` in $`T\cdot M` is a symplectic frame $`\chi` along
+$`\gamma` ({name}`TauCeti.SmoothTwoForm.IsSymplecticFrame`) that carries a fixed subspace $`L_0` of
+its model onto the vertical tangent spaces. Such an $`L_0` is automatically Lagrangian, since
+$`\chi` is symplectic. This file shows that a family $`\Phi` of linear symplectic maps along a loop,
+such as the linearized flow of a Hamiltonian along a periodic orbit, has the same Conley–Zehnder
+index in any two vertical frames whose change of frame is a loop, such as two periodic vertical
+frames, whatever their models
+({forward}`TauCeti.CotangentBundle.frameConleyZehnderIndex_eq_of_map_eq_ker_mfderiv_proj`): two such
 frames differ by a loop preserving a Lagrangian, which has Maslov index zero. This is the
-independence among vertical frames that the canonical grading of Floer homology of cotangent
-bundles uses.
+independence among vertical frames that the canonical grading of Floer homology of cotangent bundles
+uses.
 
-Vertical frames exist along every continuous map `f : Y → T*M` from a contractible paracompact R₁
-space, with any model `(W, ω₀, L₀)` of the right dimension
-(`TauCeti.CotangentBundle.exists_isSymplecticFrame_map_eq_ker_mfderiv_proj`). The construction
-starts from any symplectic frame `φ` along `f` with model `ℂⁿ` and its form `Im ⟪·, ·⟫_ℂ`, and a
-frame `ψ` of `TM` along `π ∘ f`. Read in these frames, the differential of the projection is a
-continuous family of surjections `B y = ψ(y)⁻¹ ∘ dπ ∘ φ(y) : ℂⁿ → ℝⁿ` whose kernels are the
-Lagrangian subspaces `φ(y)⁻¹(ker dπ)`. A continuous family of linear symplectic isomorphisms
-`ℝⁿ × ℝⁿ ≃ ℂⁿ` carries `0 × ℝⁿ` onto these kernels
-(`TauCeti.exists_continuous_map_range_inr_eq_ker_of_isLagrangian`), and Witt's theorem moves
-`(ℝⁿ × ℝⁿ, 0 × ℝⁿ)` to `(W, L₀)`. These isomorphisms are chosen once for all surjections with
-Lagrangian kernel, so the resulting frame at `y` only depends on `f y`, `φ y` and `ψ y`.
+Vertical frames exist along every continuous map $`f : Y \to T\cdot M` from a contractible
+paracompact R₁ space, with any model $`(W, \omega_0, L_0)` of the right dimension
+({forward}`TauCeti.CotangentBundle.exists_isSymplecticFrame_map_eq_ker_mfderiv_proj`). The
+construction starts from any symplectic frame $`\varphi` along $`f` with model $`\mathbb{C}^n` and
+its form $`\operatorname{Im} \langle \cdot, \cdot \rangle_{\mathbb{C}}`, and a frame $`\psi` of
+$`TM` along $`\pi \circ f`. Read in these frames, the differential of the projection is a continuous
+family of surjections
+$`B(y) = \psi(y)^{-1} \circ d\pi \circ \varphi(y) : \mathbb{C}^n \to \mathbb{R}^n` whose kernels are
+the Lagrangian subspaces $`\varphi(y)^{-1}(\ker d\pi)`. A continuous family of linear symplectic
+isomorphisms $`\mathbb{R}^n \times \mathbb{R}^n \simeq \mathbb{C}^n` carries
+$`0 \times \mathbb{R}^n` onto these kernels
+({name}`TauCeti.exists_continuous_map_range_inr_eq_ker_of_isLagrangian`), and Witt's theorem moves
+$`(\mathbb{R}^n \times \mathbb{R}^n, 0 \times \mathbb{R}^n)` to $`(W, L_0)`. These isomorphisms are
+chosen once for all surjections with Lagrangian kernel, so the resulting frame at $`y` only depends
+on $`f(y)`, $`\varphi y` and $`\psi y`.
 
-Along a loop `γ` in `T*M` the same construction gives periodic vertical frames as soon as `TM` has a
-periodic frame `ψ` along the projected loop `π ∘ γ`
-(`TauCeti.CotangentBundle.exists_isSymplecticFrame_loop_map_eq_ker_mfderiv_proj`): `T(T*M)` has a
-periodic symplectic frame `φ` along every loop
-(`TauCeti.SmoothTwoForm.IsNondegenerate.exists_isSymplecticFrame_loop`), and then the frame built
-from `φ` and `ψ` closes up. No cap is needed, so this covers the loops that are not contractible. A
-periodic frame of `TM` along `π ∘ γ` is a trivialization of the pullback of `TM` to the circle. It
-is also necessary
-(`TauCeti.CotangentBundle.exists_isSymplecticFrame_loop_map_eq_ker_mfderiv_proj_iff`): the
+Along a loop $`\gamma` in $`T\cdot M` the same construction gives periodic vertical frames as soon
+as $`TM` has a periodic frame $`\psi` along the projected loop $`\pi \circ \gamma`
+({forward}`TauCeti.CotangentBundle.exists_isSymplecticFrame_loop_map_eq_ker_mfderiv_proj`):
+$`T(T\cdot M)` has a periodic symplectic frame $`\varphi` along every loop
+({name}`TauCeti.SmoothTwoForm.IsNondegenerate.exists_isSymplecticFrame_loop`), and then the frame
+built from $`\varphi` and $`\psi` closes up. No cap is needed, so this covers the loops that are not
+contractible. A periodic frame of $`TM` along $`\pi \circ \gamma` is a trivialization of the
+pullback of $`TM` to the circle. It is also necessary
+({forward}`TauCeti.CotangentBundle.exists_isSymplecticFrame_loop_map_eq_ker_mfderiv_proj_iff`): the
 differential of the projection carries a periodic vertical frame, restricted to a complement of
-`L₀`, to a periodic frame of `TM` along `π ∘ γ`.
+$`L_0`, to a periodic frame of $`TM` along $`\pi \circ \gamma`.
 
-On such loops the Conley–Zehnder index read in periodic vertical frames is the **canonical grading**
-`TauCeti.CotangentBundle.verticalConleyZehnderIndex`: it is the index read in a chosen periodic
-vertical frame with model `(ℝⁿ × ℝⁿ, ω_std, 0 × ℝⁿ)`, and the index read in every other periodic
-vertical frame, whatever its model (`TauCeti.CotangentBundle.verticalConleyZehnderIndex_eq`).
+On such loops the Conley–Zehnder index read in periodic vertical frames is the *canonical grading*
+{forward}`TauCeti.CotangentBundle.verticalConleyZehnderIndex`: it is the index read in a chosen
+periodic vertical frame with model
+$`(\mathbb{R}^n \times \mathbb{R}^n, \omega_{\mathrm{std}}, 0 \times \mathbb{R}^n)`, and the index
+read in every other periodic vertical frame, whatever its model
+({forward}`TauCeti.CotangentBundle.verticalConleyZehnderIndex_eq`).
 
-Over a cap `u : Y → T*M` of a contractible loop `γ = u ∘ β`, such a frame along `u`, restricted to
-`β`, is at once a periodic vertical frame along `γ` and a frame over the cap. So the Conley–Zehnder
-index read in any periodic vertical frame along `γ` is the one read in any symplectic frame over the
-cap (`TauCeti.CotangentBundle.frameConleyZehnderIndex_eq_comp_of_map_eq_ker_mfderiv_proj`): on
+Over a cap $`u : Y \to T\cdot M` of a contractible loop $`\gamma = u \circ \beta`, such a frame
+along $`u`, restricted to $`\beta`, is at once a periodic vertical frame along $`\gamma` and a frame
+over the cap. So the Conley–Zehnder index read in any periodic vertical frame along $`\gamma` is the
+one read in any symplectic frame over the cap
+({forward}`TauCeti.CotangentBundle.frameConleyZehnderIndex_eq_comp_of_map_eq_ker_mfderiv_proj`): on
 contractible orbits, the canonical grading by vertical frames agrees with the grading by caps
-(`TauCeti.CotangentBundle.verticalConleyZehnderIndex_eq_comp`).
+({forward}`TauCeti.CotangentBundle.verticalConleyZehnderIndex_eq_comp`).
 
-On loops that are not contractible, Floer theory grades a one-periodic orbit `γ` through a cylinder
-`u` from `γ` to a reference loop `γ₀` fixed in its free homotopy class, with a periodic reference
-frame `φ₀` along `γ₀` (`TauCeti.IsSmoothCylinder.conleyZehnderIndex`). If `φ₀` is vertical, a
-vertical frame along the whole cylinder corrects into a frame of the cylinder extending `φ₀` that
-is still vertical
-(`TauCeti.IsSmoothCylinder.exists_isCylinderFrame_of_isSymplecticFrame_of_map_eq`), and its
-restriction to `γ` is a periodic vertical frame. So `TM` has a periodic frame along `π ∘ γ`
-(`TauCeti.IsSmoothCylinder.exists_frame_proj_of_map_eq_ker_mfderiv_proj`), and the grading through
-the cylinder is the canonical grading
-(`TauCeti.IsSmoothCylinder.conleyZehnderIndex_eq_verticalConleyZehnderIndex`); in particular it
-does not depend on the cylinder. From any other periodic reference frame `φ₀'` the grading through
-cylinders is the canonical grading shifted by twice the Maslov index of the change of frame from
-`φ₀` to `φ₀'`, a constant on the free homotopy class
-(`TauCeti.IsSmoothCylinder.conleyZehnderIndex_eq_verticalConleyZehnderIndex_add`).
+On loops that are not contractible, Floer theory grades a one-periodic orbit $`\gamma` through a
+cylinder $`u` from $`\gamma` to a reference loop $`\gamma_0` fixed in its free homotopy class, with
+a periodic reference frame $`\varphi_0` along $`\gamma_0`
+({name}`TauCeti.IsSmoothCylinder.conleyZehnderIndex`). If $`\varphi_0` is vertical, a vertical frame
+along the whole cylinder corrects into a frame of the cylinder extending $`\varphi_0` that is still
+vertical ({name}`TauCeti.IsSmoothCylinder.exists_isCylinderFrame_of_isSymplecticFrame_of_map_eq`),
+and its restriction to $`\gamma` is a periodic vertical frame. So $`TM` has a periodic frame along
+$`\pi \circ \gamma`
+({forward}`TauCeti.IsSmoothCylinder.exists_frame_proj_of_map_eq_ker_mfderiv_proj`), and the grading
+through the cylinder is the canonical grading
+({forward}`TauCeti.IsSmoothCylinder.conleyZehnderIndex_eq_verticalConleyZehnderIndex`); in
+particular it does not depend on the cylinder. From any other periodic reference frame $`\varphi_0'`
+the grading through cylinders is the canonical grading shifted by twice the Maslov index of the
+change of frame from $`\varphi_0` to $`\varphi_0'`, a constant on the free homotopy class
+({forward}`TauCeti.IsSmoothCylinder.conleyZehnderIndex_eq_verticalConleyZehnderIndex_add`).
 
 Along a loop whose pulled-back tangent bundle is not orientable there is no periodic vertical frame,
-and vertical frames come back to themselves only up to a fixed **monodromy** `T`, `χ 1 = χ 0 ∘ T`.
-In the model `(F × F, ω_std)`, with vertical model the coordinate Lagrangian `0 × F`, the monodromy
-of a vertical frame is a linear symplectomorphism preserving `0 × F`, and its action on
-`(F × F) ⧸ (0 × F) ≅ F` is the monodromy of the frame of `TM` read off by `dπ` on a complement. So
-the orientation character of `TM` along `π ∘ γ` is `1` exactly when this action has positive
+and vertical frames come back to themselves only up to a fixed *monodromy* $`T`,
+$`\chi 1 = \chi 0 \circ T`. In the model $`(F \times F, \omega_{\mathrm{std}})`, with vertical model
+the coordinate Lagrangian $`0 \times F`, the monodromy of a vertical frame is a linear
+symplectomorphism preserving $`0 \times F`, and its action on $`(F \times F) / (0 \times F) \cong F`
+is the monodromy of the frame of $`TM` read off by $`d\pi` on a complement. So the orientation
+character of $`TM` along $`\pi \circ \gamma` is $`1` exactly when this action has positive
 determinant
-(`TauCeti.CotangentBundle.orientationCharacter_eq_one_iff_det_pos_of_map_eq_ker_mfderiv_proj`).
-Conversely every such `T` with the right sign is the monodromy of a vertical frame
-(`TauCeti.CotangentBundle.exists_isSymplecticFrame_monodromy_map_eq_ker_mfderiv_proj_iff`): correct
-a vertical frame along the path `γ` by a path joining its monodromy to `T` in the stabilizer of
-`0 × F` (`TauCeti.exists_path_stdSymplecticForm_of_det_pos`). For `T` the identity these are the
-periodic vertical frames, which exist exactly along the loops of orientation character `1`. For
-`T = R × R`, with `R` a reflection of `F`, the **twisted vertical frames** exist exactly along the
-other loops
-(`TauCeti.CotangentBundle.exists_isSymplecticFrame_twisted_iff_orientationCharacter_ne_one`). So
-every loop carries a periodic or a twisted vertical frame, according to its orientation character.
+({forward}`TauCeti.CotangentBundle.orientationCharacter_eq_one_iff_det_pos_of_map_eq_ker_mfderiv_proj`).
+Conversely every such $`T` with the right sign is the monodromy of a vertical frame
+({forward}`TauCeti.CotangentBundle.exists_isSymplecticFrame_monodromy_map_eq_ker_mfderiv_proj_iff`):
+correct a vertical frame along the path $`\gamma` by a path joining its monodromy to $`T` in the
+stabilizer of $`0 \times F` ({name}`TauCeti.exists_path_stdSymplecticForm_of_det_pos`). For $`T` the
+identity these are the periodic vertical frames, which exist exactly along the loops of orientation
+character $`1`. For $`T = R \times R`, with $`R` a reflection of $`F`, the *twisted vertical frames*
+exist exactly along the other loops
+({forward}`TauCeti.CotangentBundle.exists_isSymplecticFrame_twisted_iff_orientationCharacter_ne_one`).
+So every loop carries a periodic or a twisted vertical frame, according to its orientation
+character.
 
 ## Main definitions
 
-* `TauCeti.CotangentBundle.verticalConleyZehnderIndex`: the canonical grading, the Conley–Zehnder
-  index in periodic vertical frames along a loop whose projection carries a periodic frame of `TM`.
+* {forward}`TauCeti.CotangentBundle.verticalConleyZehnderIndex`: the canonical grading, the
+  Conley–Zehnder index in periodic vertical frames along a loop whose projection carries a periodic
+  frame of $`TM`.
 
 ## Main results
 
-* `TauCeti.CotangentBundle.frameConleyZehnderIndex_eq_of_map_eq_ker_mfderiv_proj`: vertical
+* {forward}`TauCeti.CotangentBundle.frameConleyZehnderIndex_eq_of_map_eq_ker_mfderiv_proj`: vertical
   frames whose change of frame is a loop give the same Conley–Zehnder index.
-* `TauCeti.CotangentBundle.exists_isSymplecticFrame_map_eq_ker_mfderiv_proj`: vertical frames
-  exist along maps from contractible paracompact R₁ spaces.
-* `TauCeti.CotangentBundle.exists_isSymplecticFrame_loop_map_eq_ker_mfderiv_proj`: periodic
-  vertical frames exist along loops whose projection carries a periodic frame of `TM`, and
-  `TauCeti.CotangentBundle.exists_isSymplecticFrame_loop_map_eq_ker_mfderiv_proj_iff`: only along
-  those.
-* `TauCeti.CotangentBundle.orientationCharacter_eq_one_iff_det_pos_of_map_eq_ker_mfderiv_proj`:
-  the orientation character of `π ∘ γ` is read by the monodromy of any vertical frame along `γ`.
-* `TauCeti.CotangentBundle.exists_isSymplecticFrame_monodromy_map_eq_ker_mfderiv_proj_iff`:
-  vertical frames with a prescribed monodromy `T` exist exactly when the sign of `T` matches the
+* {forward}`TauCeti.CotangentBundle.exists_isSymplecticFrame_map_eq_ker_mfderiv_proj`: vertical
+  frames exist along maps from contractible paracompact R₁ spaces.
+* {forward}`TauCeti.CotangentBundle.exists_isSymplecticFrame_loop_map_eq_ker_mfderiv_proj`: periodic
+  vertical frames exist along loops whose projection carries a periodic frame of $`TM`, and
+  {forward}`TauCeti.CotangentBundle.exists_isSymplecticFrame_loop_map_eq_ker_mfderiv_proj_iff`: only
+  along those.
+* {forward}`TauCeti.CotangentBundle.orientationCharacter_eq_one_iff_det_pos_of_map_eq_ker_mfderiv_proj`:
+  the orientation character of $`\pi \circ \gamma` is read by the monodromy of any vertical frame
+  along $`\gamma`.
+* {forward}`TauCeti.CotangentBundle.exists_isSymplecticFrame_monodromy_map_eq_ker_mfderiv_proj_iff`:
+  vertical frames with a prescribed monodromy $`T` exist exactly when the sign of $`T` matches the
   orientation character, and twisted ones
-  (`TauCeti.CotangentBundle.exists_isSymplecticFrame_twisted_iff_orientationCharacter_ne_one`)
-  exactly along the loops reversing orientations of `TM`.
-* `TauCeti.CotangentBundle.frameConleyZehnderIndex_eq_comp_of_map_eq_ker_mfderiv_proj`: along a
-  capped loop, the Conley–Zehnder index in a periodic vertical frame is the one in a frame over the
-  cap.
-* `TauCeti.CotangentBundle.verticalConleyZehnderIndex_eq`: the canonical grading is the index in
-  every periodic vertical frame, and `TauCeti.CotangentBundle.verticalConleyZehnderIndex_eq_comp`:
-  on a capped loop it is the cap grading.
-* `TauCeti.IsSmoothCylinder.exists_frame_proj_of_map_eq_ker_mfderiv_proj`: a loop joined by a
-  cylinder to a loop with a periodic vertical frame carries the canonical grading.
-* `TauCeti.IsSmoothCylinder.conleyZehnderIndex_eq_verticalConleyZehnderIndex`: the grading through
-  a cylinder from a vertical reference frame is the canonical grading, and
-  `TauCeti.IsSmoothCylinder.conleyZehnderIndex_eq_verticalConleyZehnderIndex_add`: from any
+  ({forward}`TauCeti.CotangentBundle.exists_isSymplecticFrame_twisted_iff_orientationCharacter_ne_one`)
+  exactly along the loops reversing orientations of $`TM`.
+* {forward}`TauCeti.CotangentBundle.frameConleyZehnderIndex_eq_comp_of_map_eq_ker_mfderiv_proj`:
+  along a capped loop, the Conley–Zehnder index in a periodic vertical frame is the one in a frame
+  over the cap.
+* {forward}`TauCeti.CotangentBundle.verticalConleyZehnderIndex_eq`: the canonical grading is the
+  index in every periodic vertical frame, and
+  {forward}`TauCeti.CotangentBundle.verticalConleyZehnderIndex_eq_comp`: on a capped loop it is the
+  cap grading.
+* {forward}`TauCeti.IsSmoothCylinder.exists_frame_proj_of_map_eq_ker_mfderiv_proj`: a loop joined by
+  a cylinder to a loop with a periodic vertical frame carries the canonical grading.
+* {forward}`TauCeti.IsSmoothCylinder.conleyZehnderIndex_eq_verticalConleyZehnderIndex`: the grading
+  through a cylinder from a vertical reference frame is the canonical grading, and
+  {forward}`TauCeti.IsSmoothCylinder.conleyZehnderIndex_eq_verticalConleyZehnderIndex_add`: from any
   periodic reference frame it is the canonical grading shifted by a Maslov index on the reference
   loop.
 
@@ -149,8 +166,8 @@ every loop carries a periodic or a twisted vertical frame, according to its orie
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Floer homology with DG coefficients.
   Applications to cotangent bundles*, arXiv:2404.07953, §4.2 (the canonical grading of Floer
   homology of cotangent bundles).
-* M. Abouzaid, *Symplectic cohomology and Viterbo's theorem*, in *Free loop spaces in geometry and
-  topology*, IRMA Lect. Math. Theor. Phys. **24**, EMS, 2015, §1.4 (gradings from trivializations
+* M. Abouzaid, _Symplectic cohomology and Viterbo's theorem_, in *Free loop spaces in geometry and
+  topology*, IRMA Lect. Math. Theor. Phys. *24*, EMS, 2015, §1.4 (gradings from trivializations
   of the vertical distribution).
 -/
 
@@ -171,8 +188,9 @@ variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensi
   {ω₀ : SymplecticForm W} {ω' : SymplecticForm W'} {L₀ : Submodule ℝ W} {L₀' : Submodule ℝ W'}
 
 omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ W] in
-/-- A subspace `L₀` of the model that a symplectic frame along a map into `T*M` carries onto the
-vertical tangent space at one point is Lagrangian, since the vertical tangent spaces are. -/
+/-- A subspace {lean}`L₀` of the model that a symplectic frame along a map into $`T\cdot M` carries
+onto the vertical tangent space at one point is Lagrangian, since the vertical tangent spaces are.
+-/
 private theorem isLagrangian_of_map_eq_ker_mfderiv_proj {Y : Type*} [TopologicalSpace Y]
     {f : Y → CotangentBundle I M}
     {χ : ∀ y, W ≃L[ℝ] TangentSpace (I.prod 𝓘(ℝ, E →L[ℝ] ℝ)) (f y)}
@@ -183,12 +201,13 @@ private theorem isLagrangian_of_map_eq_ker_mfderiv_proj {Y : Type*} [Topological
   (hχ.isLagrangian_map_iff isSymplectic_symplecticForm.isNondegenerate y).1
     (hL ▸ isLagrangian_ker_mfderiv_proj (f y))
 
-/-- **The Conley–Zehnder index in vertical frames.** Let `γ` be a path in `T*M` and `Φ` a family
-of linear maps along `γ` preserving the canonical symplectic form. Let `χ` and `χ'` be symplectic
-frames along `γ`, with models `(W, ω₀)` and `(W', ω')`, whose change of frame
-`t ↦ χ(t)⁻¹ ∘ χ'(t)` is a loop, for instance periodic frames along a loop, and carrying subspaces
-`L₀` of `W` and `L₀'` of `W'` onto the vertical tangent spaces `ker dπ` along `γ`. Then the
-Conley–Zehnder index of `Φ` is the same in both frames. -/
+/-- *The Conley–Zehnder index in vertical frames.* Let {lean}`γ` be a path in $`T\cdot M` and
+{lean}`Φ` a family of linear maps along {lean}`γ` preserving the canonical symplectic form. Let
+{lean}`χ` and {lean}`χ'` be symplectic frames along {lean}`γ`, with models $`(W, \omega_0)` and
+$`(W', \omega')`, whose change of frame $`t \mapsto \chi(t)^{-1} \circ \chi'(t)` is a loop, for
+instance periodic frames along a loop, and carrying subspaces {lean}`L₀` of {lean}`W` and
+{lean}`L₀'` of {lean}`W'` onto the vertical tangent spaces $`\ker d\pi` along {lean}`γ`. Then the
+Conley–Zehnder index of {lean}`Φ` is the same in both frames. -/
 theorem frameConleyZehnderIndex_eq_of_map_eq_ker_mfderiv_proj
     {γ : unitInterval → CotangentBundle I M}
     {Φ : ∀ t, TangentSpace (I.prod 𝓘(ℝ, E →L[ℝ] ℝ)) (γ 0) ≃L[ℝ]
@@ -215,8 +234,8 @@ theorem frameConleyZehnderIndex_eq_of_map_eq_ker_mfderiv_proj
 
 section Existence
 
-/-- The model `ℂⁿ` of symplectic frames of `T*M`, `n = dim M`, has the real dimension of the model
-`E × E*` of `T*M`. -/
+/-- The model $`\mathbb{C}^n` of symplectic frames of $`T\cdot M`, $`n = \dim M`, has the real
+dimension of the model $`E \times E^*` of $`T\cdot M`. -/
 private theorem finrank_euclideanSpace_complex_eq_finrank_prod :
     finrank ℝ (EuclideanSpace ℂ (Fin (finrank ℝ E))) = finrank ℝ (E × (E →L[ℝ] ℝ)) := by
   rw [finrank_real_of_complex, finrank_euclideanSpace_fin, Module.finrank_prod,
@@ -224,8 +243,9 @@ private theorem finrank_euclideanSpace_complex_eq_finrank_prod :
   ring
 
 omit [FiniteDimensional ℝ W] in
-/-- A subspace `L₀` of the model that a symplectic frame along a map into `T*M` carries onto the
-vertical tangent space at one point is Lagrangian, and the model has the dimension of `T*M`. -/
+/-- A subspace {lean}`L₀` of the model that a symplectic frame along a map into $`T\cdot M` carries
+onto the vertical tangent space at one point is Lagrangian, and the model has the dimension of
+$`T\cdot M`. -/
 private theorem isLagrangian_and_finrank_eq_of_map_eq_ker_mfderiv_proj {Y : Type*}
     [TopologicalSpace Y] {f : Y → CotangentBundle I M}
     {χ : ∀ y, W ≃L[ℝ] TangentSpace (I.prod 𝓘(ℝ, E →L[ℝ] ℝ)) (f y)}
@@ -240,8 +260,9 @@ private theorem isLagrangian_and_finrank_eq_of_map_eq_ker_mfderiv_proj {Y : Type
     finrank ℝ (E × (E →L[ℝ] ℝ)) = 2 * finrank ℝ E)
 
 omit [FiniteDimensional ℝ E] in
-/-- At equal points `p = q` of `T*M`, the differentials of the projection agree. Their domains are
-the same model space only definitionally, so they are compared on vectors of the model. -/
+/-- At equal points $`p = q` of $`T\cdot M`, the differentials of the projection agree. Their
+domains are the same model space only definitionally, so they are compared on vectors of the model.
+-/
 private theorem mfderiv_proj_apply_congr {p q : CotangentBundle I M} (h : p = q)
     (u : E × (E →L[ℝ] ℝ)) :
     mfderiv (I.prod 𝓘(ℝ, E →L[ℝ] ℝ)) I (TotalSpace.proj : CotangentBundle I M → M) p u =
@@ -250,8 +271,8 @@ private theorem mfderiv_proj_apply_congr {p q : CotangentBundle I M} (h : p = q)
   rfl
 
 omit [FiniteDimensional ℝ E] in
-/-- At equal points `p = q` of `T*M`, the differentials of the projection give the same points of
-`TM`. -/
+/-- At equal points $`p = q` of $`T\cdot M`, the differentials of the projection give the same
+points of $`TM`. -/
 private theorem mk'_mfderiv_proj_apply_congr {p q : CotangentBundle I M} (h : p = q)
     (u : E × (E →L[ℝ] ℝ)) :
     TotalSpace.mk' E p.proj
@@ -261,10 +282,12 @@ private theorem mk'_mfderiv_proj_apply_congr {p q : CotangentBundle I M} (h : p 
   subst h
   rfl
 
-/-- The differential of the projection `T*M → M`, read in a frame `φ` of `T(T*M)` along a map `f`
-and in a frame `ψ` of `TM` along `π ∘ f`, is a continuous family of surjections `G → ℝⁿ` whose
-kernels are the preimages of the vertical tangent spaces, and whose value at `y` only depends on
-`f y`, `φ y` and `ψ y`. -/
+/-- The differential of the projection $`T\cdot M \to M`, read in a frame {lean}`φ` of
+$`T(T\cdot M)` along a map {lean}`f` and in a frame {lean}`ψ` of $`TM` along $`\pi \circ f`, is a
+continuous family of surjections $`G \to \mathbb{R}^n` whose kernels are the preimages of the
+vertical tangent spaces, and whose value at $`y` only depends on $`f(y)`, $`\varphi y` and
+$`\psi y`.
+-/
 private theorem exists_continuous_ker_eq_comap_ker_mfderiv_proj {Y : Type*} [TopologicalSpace Y]
     {f : Y → CotangentBundle I M} {G : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G]
     [FiniteDimensional ℝ G] {φ : ∀ y, G ≃L[ℝ] TangentSpace (I.prod 𝓘(ℝ, E →L[ℝ] ℝ)) (f y)}
@@ -305,11 +328,12 @@ private theorem exists_continuous_ker_eq_comap_ker_mfderiv_proj {Y : Type*} [Top
     simp only [ContinuousLinearMap.comp_apply, ContinuousLinearEquiv.coe_coe, hφy]
     exact congrArg eF.symm ((congrArg (ψ y).symm (hdπ _)).trans (hψs _))
 
-/-- **Vertical frames from frames of `T(T*M)` and of `TM`.** Let `φ` be a symplectic frame of
-`T(T*M)` along a map `f`, with model `ℂⁿ` and its form `Im ⟪·, ·⟫_ℂ`, and `ψ` a frame of `TM` along
-`π ∘ f`. Then there is a symplectic frame `χ` along `f`, with any model `(W, ω₀)` of the right
-dimension, carrying `L₀` onto the vertical tangent spaces, whose value at `y` only depends on `f y`,
-`φ y` and `ψ y`. -/
+/-- *Vertical frames from frames of $`T(T\cdot M)` and of $`TM`.* Let {lean}`φ` be a symplectic
+frame of $`T(T\cdot M)` along a map {lean}`f`, with model $`\mathbb{C}^n` and its form
+$`\operatorname{Im} \langle \cdot, \cdot \rangle_{\mathbb{C}}`, and {lean}`ψ` a frame of $`TM` along
+$`\pi \circ f`. Then there is a symplectic frame $`\chi` along {lean}`f`, with any model
+$`(W, \omega_0)` of the right dimension, carrying {lean}`L₀` onto the vertical tangent spaces, whose
+value at $`y` only depends on $`f(y)`, $`\varphi y` and $`\psi y`. -/
 private theorem exists_isSymplecticFrame_map_eq_ker_mfderiv_proj_of_frame {Y : Type*}
     [TopologicalSpace Y] {f : Y → CotangentBundle I M}
     {φ : ∀ y, EuclideanSpace ℂ (Fin (finrank ℝ E)) ≃L[ℝ]
@@ -377,11 +401,12 @@ private theorem exists_isSymplecticFrame_map_eq_ker_mfderiv_proj_of_frame {Y : T
 
 variable [T2Space M] [SigmaCompactSpace M]
 
-/-- **Vertical frames exist over contractible spaces.** Let `f : Y → T*M` be a continuous map from a
-contractible paracompact R₁ space, such as a path, a disc or the domain of a cap of a loop, and let
-`L₀` be a Lagrangian subspace of a symplectic vector space `(W, ω₀)` of the dimension of `T*M`. Then
-there is a symplectic frame `χ` of `T(T*M)` along `f`, with model `(W, ω₀)`, carrying `L₀` onto the
-vertical tangent spaces `ker dπ` at every point. -/
+/-- *Vertical frames exist over contractible spaces.* Let $`f : Y \to T\cdot M` be a continuous map
+from a contractible paracompact R₁ space, such as a path, a disc or the domain of a cap of a loop,
+and let {lean}`L₀` be a Lagrangian subspace of a symplectic vector space $`(W, \omega_0)` of the
+dimension of $`T\cdot M`. Then there is a symplectic frame $`\chi` of $`T(T\cdot M)` along
+{lean}`f`, with model $`(W, \omega_0)`, carrying {lean}`L₀` onto the vertical tangent spaces
+$`\ker d\pi` at every point. -/
 theorem exists_isSymplecticFrame_map_eq_ker_mfderiv_proj {Y : Type*} [TopologicalSpace Y]
     [R1Space Y] [ParacompactSpace Y] [ContractibleSpace Y] {f : Y → CotangentBundle I M}
     (hf : Continuous f) (hL₀ : ω₀.IsLagrangian L₀) (hW : finrank ℝ W = 2 * finrank ℝ E) :
@@ -400,15 +425,17 @@ theorem exists_isSymplecticFrame_map_eq_ker_mfderiv_proj {Y : Type*} [Topologica
   obtain ⟨χ, hχ, hχL, -⟩ := exists_isSymplecticFrame_map_eq_ker_mfderiv_proj_of_frame hφ hψ hL₀ hW
   exact ⟨χ, hχ, hχL⟩
 
-/-- **Periodic vertical frames along loops.** Let `γ` be a continuous loop in `T*M`,
-`γ 0 = γ 1`, along whose projection `π ∘ γ` the tangent bundle of `M` has a periodic frame `ψ`, and
-let `L₀` be a Lagrangian subspace of a symplectic vector space `(W, ω₀)` of the dimension of `T*M`.
-Then there is a periodic symplectic frame `χ` of `T(T*M)` along `γ`, with model `(W, ω₀)`,
-carrying `L₀` onto the vertical tangent spaces `ker dπ` at every point.
+/-- *Periodic vertical frames along loops.* Let {lean}`γ` be a continuous loop in $`T\cdot M`,
+{lean}`γ 0 = γ 1`, along whose projection $`\pi \circ \gamma` the tangent bundle of {lean}`M` has a
+periodic frame {lean}`ψ`, and let {lean}`L₀` be a Lagrangian subspace of a symplectic vector space
+$`(W, \omega_0)` of the dimension of $`T\cdot M`. Then there is a periodic symplectic frame $`\chi`
+of $`T(T\cdot M)` along {lean}`γ`, with model $`(W, \omega_0)`, carrying {lean}`L₀` onto the
+vertical tangent spaces $`\ker d\pi` at every point.
 
-A periodic frame of `TM` along `π ∘ γ` is a trivialization of the pullback of `TM` to the circle,
-and the vertical tangent spaces along `γ` are the fibres of `T*M` along `π ∘ γ`, so a periodic
-vertical frame trivializes the pullback of `T*M`: the hypothesis cannot be dropped. -/
+A periodic frame of $`TM` along $`\pi \circ \gamma` is a trivialization of the pullback of $`TM` to
+the circle, and the vertical tangent spaces along {lean}`γ` are the fibres of $`T\cdot M` along
+$`\pi \circ \gamma`, so a periodic vertical frame trivializes the pullback of $`T\cdot M`: the
+hypothesis cannot be dropped. -/
 theorem exists_isSymplecticFrame_loop_map_eq_ker_mfderiv_proj
     {γ : unitInterval → CotangentBundle I M} (hγ : Continuous γ) (hγ₀₁ : γ 0 = γ 1)
     {ψ : ∀ t, E ≃L[ℝ] TangentSpace I (γ t).proj}
@@ -429,13 +456,14 @@ theorem exists_isSymplecticFrame_loop_map_eq_ker_mfderiv_proj
     exists_isSymplecticFrame_map_eq_ker_mfderiv_proj_of_frame hφ hψ hL₀ hW
   exact ⟨χ, hχ, hχloc 0 1 hγ₀₁ hφ₀₁ hψ₀₁, hχL⟩
 
-/-- **The canonical grading of a contractible orbit is its cap grading.** Let `u : Y → T*M` be a
-cap, a continuous map from a contractible paracompact R₁ space such as a disc, and `β` a loop in
-`Y`, so that `γ = u ∘ β` is a contractible loop in `T*M`. Let `Φ` be a family of linear maps along
-`γ` preserving the canonical symplectic form, such as the linearized Hamiltonian flow along a
-contractible periodic orbit. For a periodic vertical frame `χ` along `γ` and any symplectic frame
-`φ` along the cap, the Conley–Zehnder index of `Φ` read in `χ` equals the one read in `φ` along `β`:
-the grading by periodic vertical frames agrees with the grading by caps. -/
+/-- *The canonical grading of a contractible orbit is its cap grading.* Let $`u : Y \to T\cdot M` be
+a cap, a continuous map from a contractible paracompact R₁ space such as a disc, and {lean}`β` a
+loop in {lean}`Y`, so that $`\gamma = u \circ \beta` is a contractible loop in $`T\cdot M`. Let
+{lean}`Φ` be a family of linear maps along $`\gamma` preserving the canonical symplectic form, such
+as the linearized Hamiltonian flow along a contractible periodic orbit. For a periodic vertical
+frame {lean}`χ` along $`\gamma` and any symplectic frame {lean}`φ` along the cap, the Conley–Zehnder
+index of {lean}`Φ` read in {lean}`χ` equals the one read in {lean}`φ` along {lean}`β`: the grading
+by periodic vertical frames agrees with the grading by caps. -/
 theorem frameConleyZehnderIndex_eq_comp_of_map_eq_ker_mfderiv_proj {Y : Type*}
     [TopologicalSpace Y] [R1Space Y] [ParacompactSpace Y] [ContractibleSpace Y]
     {u : Y → CotangentBundle I M} {y₀ : Y} (β : Path y₀ y₀)
@@ -482,9 +510,10 @@ end Existence
 section Converse
 
 omit [FiniteDimensional ℝ W] in
-/-- **The horizontal part of a vertical frame.** If `χ` is a continuous frame of `T(T*M)` along `f`
-carrying `L₀` onto the vertical tangent spaces, and `j : E → W` is a linear map meeting `L₀` only
-in `0`, then `v ↦ dπ (χ y (j v))` is a continuous frame of `TM` along `π ∘ f`. -/
+/-- *The horizontal part of a vertical frame.* If {lean}`χ` is a continuous frame of $`T(T\cdot M)`
+along {lean}`f` carrying {lean}`L₀` onto the vertical tangent spaces, and $`j : E \to W` is a linear
+map meeting {lean}`L₀` only in $`0`, then $`v \mapsto d\pi(\chi(y)(j(v)))` is a continuous frame of
+$`TM` along $`\pi \circ f`. -/
 private theorem exists_frame_eq_mfderiv_proj_apply {Y : Type*} [TopologicalSpace Y]
     {f : Y → CotangentBundle I M} {χ : ∀ y, W ≃L[ℝ] TangentSpace (I.prod 𝓘(ℝ, E →L[ℝ] ℝ)) (f y)}
     (hχ : Continuous fun q : Y × W ↦
@@ -521,11 +550,12 @@ private theorem exists_frame_eq_mfderiv_proj_apply {Y : Type*} [TopologicalSpace
 
 variable [T2Space M] [SigmaCompactSpace M]
 
-/-- **Periodic vertical frames exist exactly along the loops whose projection pulls back a trivial
-tangent bundle.** Let `γ` be a loop in `T*M` and `L₀` a Lagrangian subspace of a symplectic vector
-space `(W, ω₀)` of the dimension of `T*M`. There is a periodic symplectic frame of `T(T*M)` along
-`γ`, with model `(W, ω₀)`, carrying `L₀` onto the vertical tangent spaces, exactly when `TM` has a
-periodic frame along the loop `π ∘ γ`. -/
+/-- *Periodic vertical frames exist exactly along the loops whose projection pulls back a trivial
+tangent bundle.* Let {lean}`γ` be a loop in $`T\cdot M` and {lean}`L₀` a Lagrangian subspace of a
+symplectic vector space $`(W, \omega_0)` of the dimension of $`T\cdot M`. There is a periodic
+symplectic frame of $`T(T\cdot M)` along {lean}`γ`, with model $`(W, \omega_0)`, carrying {lean}`L₀`
+onto the vertical tangent spaces, exactly when $`TM` has a periodic frame along the loop
+$`\pi \circ \gamma`. -/
 theorem exists_isSymplecticFrame_loop_map_eq_ker_mfderiv_proj_iff
     {γ : unitInterval → CotangentBundle I M} (hγ : Continuous γ) (hγ₀₁ : γ 0 = γ 1)
     (hL₀ : ω₀.IsLagrangian L₀) (hW : finrank ℝ W = 2 * finrank ℝ E) :
@@ -561,11 +591,12 @@ end Converse
 section Monodromy
 
 omit [FiniteDimensional ℝ W] in
-/-- **The orientation character reads the monodromy of a vertical frame.** Let `γ` be a loop in
-`T*M` and `χ` a continuous frame of `T(T*M)` along `γ`, with model `F × F`, carrying `0 × F` onto
-the vertical tangent spaces and with monodromy `T`, that is, `χ 1 = χ 0 ∘ T`. Then the
-orientation character of `TM` along the projected loop `π ∘ γ` is `1` exactly when the action
-`a ↦ (T (a, 0)).1` of `T` on `(F × F) ⧸ (0 × F) ≅ F` has positive determinant. -/
+/-- *The orientation character reads the monodromy of a vertical frame.* Let {lean}`γ` be a loop in
+$`T\cdot M` and {lean}`χ` a continuous frame of $`T(T\cdot M)` along {lean}`γ`, with model
+$`F \times F`, carrying $`0 \times F` onto the vertical tangent spaces and with monodromy {lean}`T`,
+that is, $`\chi 1 = \chi 0 \circ T`. Then the orientation character of $`TM` along the projected
+loop $`\pi \circ \gamma` is $`1` exactly when the action {lean}`fun a ↦ (T (a, 0)).1` of {lean}`T`
+on $`(F \times F) / (0 \times F) \cong F` has positive determinant. -/
 theorem orientationCharacter_eq_one_iff_det_pos_of_map_eq_ker_mfderiv_proj {F ι : Type*}
     [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F] [Fintype ι]
     (hι : Fintype.card ι = finrank ℝ E) {γ : unitInterval → CotangentBundle I M}
@@ -625,10 +656,11 @@ theorem orientationCharacter_eq_one_iff_det_pos_of_map_eq_ker_mfderiv_proj {F ι
 variable {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F]
 
 omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ F] in
-/-- **The monodromy of a vertical frame lies in the stabilizer of `0 × F`.** For a symplectic frame
-`χ` along a loop `γ` in `T*M`, with model `(F × F, ω_std)`, carrying `0 × F` onto the vertical
-tangent spaces, the monodromy `S = (χ 0)⁻¹ ∘ χ 1` is a linear symplectomorphism mapping `0 × F`
-into itself. -/
+/-- *The monodromy of a vertical frame lies in the stabilizer of $`0 \times F`.* For a symplectic
+frame {lean}`χ` along a loop {lean}`γ` in $`T\cdot M`, with model
+$`(F \times F, \omega_{\mathrm{std}})`, carrying $`0 \times F` onto the vertical tangent spaces, the
+monodromy $`S = (\chi 0)^{-1} \circ \chi 1` is a linear symplectomorphism mapping $`0 \times F` into
+itself. -/
 private theorem stdSymplecticForm_monodromy_of_map_eq_ker_mfderiv_proj
     {γ : unitInterval → CotangentBundle I M} (hγ₀₁ : γ 0 = γ 1)
     {χ : ∀ t, (F × F) ≃L[ℝ] TangentSpace (I.prod 𝓘(ℝ, E →L[ℝ] ℝ)) (γ t)}
@@ -667,17 +699,20 @@ private theorem stdSymplecticForm_monodromy_of_map_eq_ker_mfderiv_proj
 
 variable [T2Space M] [SigmaCompactSpace M]
 
-/-- **Vertical frames with prescribed monodromy.** Let `γ` be a loop in `T*M`, and `T` a linear
-symplectomorphism of `(F × F, ω_std)` mapping the coordinate Lagrangian `0 × F` into itself, for a
-real inner product space `F` of the dimension of `M`. Then `T(T*M)` has a symplectic frame `χ`
-along `γ` with model `(F × F, ω_std)`, carrying `0 × F` onto the vertical tangent spaces, with
-monodromy `T`, that is, `χ 1 = χ 0 ∘ T`, exactly when the action `a ↦ (T (a, 0)).1` of `T` on
-`(F × F) ⧸ (0 × F) ≅ F` has positive determinant if and only if the orientation character of `TM`
-along the projected loop `π ∘ γ` is `1`.
+/-- *Vertical frames with prescribed monodromy.* Let {lean}`γ` be a loop in $`T\cdot M`, and
+{lean}`T` a linear symplectomorphism of $`(F \times F, \omega_{\mathrm{std}})` mapping the
+coordinate Lagrangian $`0 \times F` into itself, for a real inner product space {lean}`F` of the
+dimension of {lean}`M`. Then $`T(T\cdot M)` has a symplectic frame $`\chi` along {lean}`γ` with
+model $`(F \times F, \omega_{\mathrm{std}})`, carrying $`0 \times F` onto the vertical tangent
+spaces, with monodromy {lean}`T`, that is, $`\chi 1 = \chi 0 \circ T`, exactly when the action
+{lean}`fun a ↦ (T (a, 0)).1` of {lean}`T` on $`(F \times F) / (0 \times F) \cong F` has positive
+determinant if and only if the orientation character of $`TM` along the projected loop
+$`\pi \circ \gamma` is $`1`.
 
-For `T` the identity these are the periodic vertical frames, and for `T = R × R` with `R` a
-reflection they are the twisted vertical frames
-(`TauCeti.CotangentBundle.exists_isSymplecticFrame_twisted_iff_orientationCharacter_ne_one`). -/
+For {lean}`T` the identity these are the periodic vertical frames, and for $`T = R \times R` with
+$`R` a reflection they are the twisted vertical frames
+({forward}`TauCeti.CotangentBundle.exists_isSymplecticFrame_twisted_iff_orientationCharacter_ne_one`).
+-/
 theorem exists_isSymplecticFrame_monodromy_map_eq_ker_mfderiv_proj_iff {ι : Type*} [Fintype ι]
     (hι : Fintype.card ι = finrank ℝ E) {γ : unitInterval → CotangentBundle I M}
     (hγ : Continuous γ) (hγ₀₁ : γ 0 = γ 1) (hF : finrank ℝ F = finrank ℝ E)
@@ -748,13 +783,14 @@ theorem exists_isSymplecticFrame_monodromy_map_eq_ker_mfderiv_proj_iff {ι : Typ
     rw [hcomp, Submodule.map_comp, map_prod_bot_top_eq_of_stdSymplecticForm (hAω t) (hAL t),
       hχL t]
 
-/-- **Twisted vertical frames exist exactly along the loops reversing orientations of `TM`.** Let
-`γ` be a loop in `T*M` and `R` a linear isometry of a real inner product space `F` of the dimension
-of `M`, of negative determinant, such as a reflection. Then `T(T*M)` has a symplectic frame `χ`
-along `γ`, with model `(F × F, ω_std)`, carrying `0 × F` onto the vertical tangent spaces and
-twisted by `R × R`, that is, `χ 1 (a, b) = χ 0 (R a, R b)`, exactly when the orientation character
-of `TM` along the projected loop `π ∘ γ` is not `1`, that is, when the pullback of `TM` to the
-circle traced by `π ∘ γ` is not orientable. -/
+/-- *Twisted vertical frames exist exactly along the loops reversing orientations of $`TM`.* Let
+{lean}`γ` be a loop in $`T\cdot M` and {lean}`R` a linear isometry of a real inner product space
+{lean}`F` of the dimension of {lean}`M`, of negative determinant, such as a reflection. Then
+$`T(T\cdot M)` has a symplectic frame $`\chi` along {lean}`γ`, with model
+$`(F \times F, \omega_{\mathrm{std}})`, carrying $`0 \times F` onto the vertical tangent spaces and
+twisted by $`R \times R`, that is, $`\chi 1 (a, b) = \chi 0 (R a, R b)`, exactly when the
+orientation character of $`TM` along the projected loop $`\pi \circ \gamma` is not $`1`, that is,
+when the pullback of $`TM` to the circle traced by $`\pi \circ \gamma` is not orientable. -/
 theorem exists_isSymplecticFrame_twisted_iff_orientationCharacter_ne_one {ι : Type*} [Fintype ι]
     (hι : Fintype.card ι = finrank ℝ E) {γ : unitInterval → CotangentBundle I M}
     (hγ : Continuous γ) (hγ₀₁ : γ 0 = γ 1) (hF : finrank ℝ F = finrank ℝ E)
@@ -793,8 +829,8 @@ variable [T2Space M] [SigmaCompactSpace M] {γ : unitInterval → CotangentBundl
     TangentSpace (I.prod 𝓘(ℝ, E →L[ℝ] ℝ)) (γ t)}
 
 /-- Periodic vertical frames along a loop with a periodic frame of the base, with model
-`(ℝⁿ × ℝⁿ, ω_std)` and vertical model `0 × ℝⁿ`: the frames in which the canonical grading is
-read. -/
+$`(\mathbb{R}^n \times \mathbb{R}^n, \omega_{\mathrm{std}})` and vertical model
+$`0 \times \mathbb{R}^n`: the frames in which the canonical grading is read. -/
 private theorem exists_isSymplecticFrame_loop_std (hγ : Continuous γ) (hγ₀₁ : γ 0 = γ 1)
     (hT : ∃ ψ : ∀ t, E ≃L[ℝ] TangentSpace I (γ t).proj,
       (Continuous fun q : unitInterval × E ↦ TotalSpace.mk' E (γ q.1).proj (ψ q.1 q.2)) ∧
@@ -813,14 +849,16 @@ private theorem exists_isSymplecticFrame_loop_std (hγ : Continuous γ) (hγ₀�
     hT.choose_spec.2 SymplecticForm.isLagrangian_prod_bot_top
     (by rw [Module.finrank_prod, finrank_euclideanSpace_fin]; ring)
 
-/-- **The canonical grading in a cotangent bundle.** Let `γ` be a continuous loop in `T*M` along
-whose projection `π ∘ γ` the tangent bundle of `M` has a periodic frame, and let `Φ` be a continuous
-family of linear maps along `γ` preserving the canonical symplectic form, such as the linearized
-flow of a Hamiltonian along a one-periodic orbit. This is the Conley–Zehnder index of `Φ` read in a
-periodic vertical frame along `γ` with model `(ℝⁿ × ℝⁿ, ω_std)` and vertical model `0 × ℝⁿ`. It is
-the index read in every periodic vertical frame, whatever its model
-(`TauCeti.CotangentBundle.verticalConleyZehnderIndex_eq`), and on a capped loop it is the index
-read in a frame over the cap (`TauCeti.CotangentBundle.verticalConleyZehnderIndex_eq_comp`). -/
+/-- *The canonical grading in a cotangent bundle.* Let {lean}`γ` be a continuous loop in $`T\cdot M`
+along whose projection $`\pi \circ \gamma` the tangent bundle of {lean}`M` has a periodic frame, and
+let {lean}`Φ` be a continuous family of linear maps along {lean}`γ` preserving the canonical
+symplectic form, such as the linearized flow of a Hamiltonian along a one-periodic orbit. This is
+the Conley–Zehnder index of {lean}`Φ` read in a periodic vertical frame along {lean}`γ` with model
+$`(\mathbb{R}^n \times \mathbb{R}^n, \omega_{\mathrm{std}})` and vertical model
+$`0 \times \mathbb{R}^n`. It is the index read in every periodic vertical frame, whatever its model
+({forward}`TauCeti.CotangentBundle.verticalConleyZehnderIndex_eq`), and on a capped loop it is the
+index read in a frame over the cap
+({forward}`TauCeti.CotangentBundle.verticalConleyZehnderIndex_eq_comp`). -/
 def verticalConleyZehnderIndex (hγ : Continuous γ) (hγ₀₁ : γ 0 = γ 1)
     (hT : ∃ ψ : ∀ t, E ≃L[ℝ] TangentSpace I (γ t).proj,
       (Continuous fun q : unitInterval × E ↦ TotalSpace.mk' E (γ q.1).proj (ψ q.1 q.2)) ∧
@@ -833,9 +871,10 @@ def verticalConleyZehnderIndex (hγ : Continuous γ) (hγ₀₁ : γ 0 = γ 1)
     (stdSymplecticForm (V := EuclideanSpace ℝ (Fin (finrank ℝ E))))
     (exists_isSymplecticFrame_loop_std hγ hγ₀₁ hT).choose_spec.1 hΦ hΦσ
 
-/-- **The canonical grading in any periodic vertical frame.** The canonical grading of `Φ` along
-the loop `γ` is the Conley–Zehnder index of `Φ` read in any periodic symplectic frame along `γ`,
-with any model `(W, ω₀)`, that carries a subspace `L₀` of `W` onto the vertical tangent spaces. -/
+/-- *The canonical grading in any periodic vertical frame.* The canonical grading of {lean}`Φ` along
+the loop {lean}`γ` is the Conley–Zehnder index of {lean}`Φ` read in any periodic symplectic frame
+along {lean}`γ`, with any model $`(W, \omega_0)`, that carries a subspace {lean}`L₀` of {lean}`W`
+onto the vertical tangent spaces. -/
 theorem verticalConleyZehnderIndex_eq (hγ : Continuous γ) (hγ₀₁ : γ 0 = γ 1)
     (hT : ∃ ψ : ∀ t, E ≃L[ℝ] TangentSpace I (γ t).proj,
       (Continuous fun q : unitInterval × E ↦ TotalSpace.mk' E (γ q.1).proj (ψ q.1 q.2)) ∧
@@ -856,10 +895,11 @@ theorem verticalConleyZehnderIndex_eq (hγ : Continuous γ) (hγ₀₁ : γ 0 = 
   exact frameConleyZehnderIndex_eq_of_map_eq_ker_mfderiv_proj hχ hχ'
     (SmoothTwoForm.trans_symm_zero_eq_trans_symm_one hχ₀₁ hχ'₀₁) hL hL' hΦ hΦσ
 
-/-- **The canonical grading of a capped loop is its cap grading.** Let `u : Y → T*M` be a cap, a
-continuous map from a contractible paracompact R₁ space such as a disc, and `β` a loop in `Y`, so
-that `γ = u ∘ β` is a contractible loop in `T*M`. Then the canonical grading of `Φ` along `γ` is the
-Conley–Zehnder index of `Φ` read in any symplectic frame along the cap. -/
+/-- *The canonical grading of a capped loop is its cap grading.* Let $`u : Y \to T\cdot M` be a cap,
+a continuous map from a contractible paracompact R₁ space such as a disc, and {lean}`β` a loop in
+{lean}`Y`, so that $`\gamma = u \circ \beta` is a contractible loop in $`T\cdot M`. Then the
+canonical grading of {lean}`Φ` along $`\gamma` is the Conley–Zehnder index of {lean}`Φ` read in any
+symplectic frame along the cap. -/
 theorem verticalConleyZehnderIndex_eq_comp {Y : Type*} [TopologicalSpace Y] [R1Space Y]
     [ParacompactSpace Y] [ContractibleSpace Y] {u : Y → CotangentBundle I M} {y₀ : Y}
     (β : Path y₀ y₀) (hγ : Continuous (u ∘ β)) (hγ₀₁ : (u ∘ β) 0 = (u ∘ β) 1)
@@ -887,8 +927,8 @@ end Grading
 section CylinderGrading
 
 omit [FiniteDimensional ℝ E] in
-/-- At equal points `p = q` of `T*M`, the vertical tangent spaces agree. Their ambient spaces are
-the same model space only definitionally, so the subspaces are compared as subspaces of it. -/
+/-- At equal points $`p = q` of $`T\cdot M`, the vertical tangent spaces agree. Their ambient spaces
+are the same model space only definitionally, so the subspaces are compared as subspaces of it. -/
 theorem ker_mfderiv_proj_congr {p q : CotangentBundle I M} (h : p = q) :
     (mfderiv (I.prod 𝓘(ℝ, E →L[ℝ] ℝ)) I (TotalSpace.proj : CotangentBundle I M → M) p).ker =
       (mfderiv (I.prod 𝓘(ℝ, E →L[ℝ] ℝ)) I (TotalSpace.proj : CotangentBundle I M → M) q).ker := by
@@ -899,10 +939,10 @@ variable [T2Space M] [SigmaCompactSpace M] {γ γ₀ : ℝ → CotangentBundle I
   {u : ℝ × ℝ → CotangentBundle I M}
   {φ₀ φ₀' : ∀ t : unitInterval, W ≃L[ℝ] TangentSpace (I.prod 𝓘(ℝ, E →L[ℝ] ℝ)) (γ₀ t)}
 
-/-- Over a smooth cylinder `u` from `γ` to `γ₀`, a periodic vertical reference frame along `γ₀`
-extends to a frame of the cylinder whose restriction to `γ` is a periodic frame carrying the same
-model subspace onto the vertical tangent spaces. The model subspace is Lagrangian, and the model
-has the dimension of `T*M`. -/
+/-- Over a smooth cylinder {lean}`u` from {lean}`γ` to {lean}`γ₀`, a periodic vertical reference
+frame along {lean}`γ₀` extends to a frame of the cylinder whose restriction to {lean}`γ` is a
+periodic frame carrying the same model subspace onto the vertical tangent spaces. The model subspace
+is Lagrangian, and the model has the dimension of $`T\cdot M`. -/
 private theorem exists_isCylinderFrame_map_eq_ker_mfderiv_proj
     (hu : IsSmoothCylinder (I.prod 𝓘(ℝ, E →L[ℝ] ℝ)) γ γ₀ u)
     (hφ₀ : SmoothTwoForm.IsSymplecticFrame (symplecticForm I M) ω₀
@@ -933,11 +973,11 @@ private theorem exists_isCylinderFrame_map_eq_ker_mfderiv_proj
   exact ⟨hL₀, hW, _, hχ, fun v ↦ (hχ.periodic 0 v).symm,
     fun t ↦ (hχL _).trans (ker_mfderiv_proj_congr (hu.apply_zero t))⟩
 
-/-- **Loops joined by a cylinder to a loop with a periodic vertical frame carry the canonical
-grading.** If a smooth cylinder `u` runs from the loop `γ` to a loop `γ₀` along which `T(T*M)` has a
-periodic vertical frame, then `TM` has a periodic frame along the projected loop `π ∘ γ`: this is
-the hypothesis under which the canonical grading
-`TauCeti.CotangentBundle.verticalConleyZehnderIndex` is defined along `γ`. -/
+/-- *Loops joined by a cylinder to a loop with a periodic vertical frame carry the canonical
+grading.* If a smooth cylinder {lean}`u` runs from the loop {lean}`γ` to a loop {lean}`γ₀` along
+which $`T(T\cdot M)` has a periodic vertical frame, then $`TM` has a periodic frame along the
+projected loop $`\pi \circ \gamma`: this is the hypothesis under which the canonical grading
+{name}`TauCeti.CotangentBundle.verticalConleyZehnderIndex` is defined along {lean}`γ`. -/
 theorem _root_.TauCeti.IsSmoothCylinder.exists_frame_proj_of_map_eq_ker_mfderiv_proj
     (hu : IsSmoothCylinder (I.prod 𝓘(ℝ, E →L[ℝ] ℝ)) γ γ₀ u)
     (hφ₀ : SmoothTwoForm.IsSymplecticFrame (symplecticForm I M) ω₀
@@ -962,13 +1002,14 @@ theorem _root_.TauCeti.IsSmoothCylinder.exists_frame_proj_of_map_eq_ker_mfderiv_
   exact (exists_isSymplecticFrame_loop_map_eq_ker_mfderiv_proj_iff hγ hγ₀₁ hL₀ hW).1
     ⟨_, hχ.isSymplecticFrame_apply_zero hu, hχ₀₁, hχL⟩
 
-/-- **The canonical grading is the grading through cylinders from a vertical reference frame.**
-Let `u` be a smooth cylinder from a loop `γ` to a reference loop `γ₀` in `T*M`, and `φ₀` a periodic
-symplectic frame along `γ₀` carrying a subspace `L₀` of its model onto the vertical tangent spaces.
-For a continuous family `Φ` of linear maps along `γ` preserving the canonical symplectic form, such
-as the linearized flow along a one-periodic orbit, the Conley–Zehnder index of `Φ` through `u` from
-the reference frame `φ₀` is the canonical grading of `Φ` along `γ`. In particular it does not
-depend on the cylinder `u`. -/
+/-- *The canonical grading is the grading through cylinders from a vertical reference frame.* Let
+{lean}`u` be a smooth cylinder from a loop {lean}`γ` to a reference loop {lean}`γ₀` in $`T\cdot M`,
+and {lean}`φ₀` a periodic symplectic frame along {lean}`γ₀` carrying a subspace {lean}`L₀` of its
+model onto the vertical tangent spaces. For a continuous family {lean}`Φ` of linear maps along
+{lean}`γ` preserving the canonical symplectic form, such as the linearized flow along a one-periodic
+orbit, the Conley–Zehnder index of {lean}`Φ` through {lean}`u` from the reference frame {lean}`φ₀`
+is the canonical grading of {lean}`Φ` along {lean}`γ`. In particular it does not depend on the
+cylinder {lean}`u`. -/
 theorem _root_.TauCeti.IsSmoothCylinder.conleyZehnderIndex_eq_verticalConleyZehnderIndex
     (hu : IsSmoothCylinder (I.prod 𝓘(ℝ, E →L[ℝ] ℝ)) γ γ₀ u)
     (hφ₀ : SmoothTwoForm.IsSymplecticFrame (symplecticForm I M) ω₀
@@ -996,12 +1037,13 @@ theorem _root_.TauCeti.IsSmoothCylinder.conleyZehnderIndex_eq_verticalConleyZehn
   rw [hu.conleyZehnderIndex_eq _ hφ₀ hφ₀₁ hχ hΦ hΦσ,
     verticalConleyZehnderIndex_eq hγ hγ₀₁ hT (hχ.isSymplecticFrame_apply_zero hu) hχ₀₁ hχL hΦ hΦσ]
 
-/-- **The grading through cylinders from any reference frame.** Under the hypotheses of
-`TauCeti.IsSmoothCylinder.conleyZehnderIndex_eq_verticalConleyZehnderIndex`, the
-Conley–Zehnder index of `Φ` through the cylinder `u` from any other periodic reference frame `φ₀'`
-along `γ₀` is the canonical grading of `Φ` along `γ`, shifted by twice the Maslov index of the
-change of frame `t ↦ φ₀(t)⁻¹ φ₀'(t)` from the vertical reference frame. The shift depends on the
-reference loop and its frames only, not on `γ` or `u`. -/
+/-- *The grading through cylinders from any reference frame.* Under the hypotheses of
+{name}`TauCeti.IsSmoothCylinder.conleyZehnderIndex_eq_verticalConleyZehnderIndex`, the
+Conley–Zehnder index of {lean}`Φ` through the cylinder {lean}`u` from any other periodic reference
+frame {lean}`φ₀'` along {lean}`γ₀` is the canonical grading of {lean}`Φ` along {lean}`γ`, shifted by
+twice the Maslov index of the change of frame $`t \mapsto \varphi_0(t)^{-1} \varphi_0'(t)` from the
+vertical reference frame. The shift depends on the reference loop and its frames only, not on
+{lean}`γ` or {lean}`u`. -/
 theorem _root_.TauCeti.IsSmoothCylinder.conleyZehnderIndex_eq_verticalConleyZehnderIndex_add
     (hu : IsSmoothCylinder (I.prod 𝓘(ℝ, E →L[ℝ] ℝ)) γ γ₀ u)
     (hφ₀ : SmoothTwoForm.IsSymplecticFrame (symplecticForm I M) ω₀

@@ -22,83 +22,91 @@ import TauCeti.LinearAlgebra.Eigenspace.Det
 import TauCeti.LinearAlgebra.Eigenspace.Matrix
 import TauCeti.LinearAlgebra.Matrix.Signature
 import TauCeti.Topology.Algebra.Module.FiniteDimension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Conley–Zehnder index of a path of linear symplectic maps
 
-The Conley–Zehnder index `TauCeti.GLSymplectic.conleyZehnderIndex` is defined for paths of
-symplectic *matrices*. A Hamiltonian orbit, however, comes with a path of linear symplectic maps
-of an abstract symplectic vector space: the linearized flow `dφ_t(x(0))` on a symplectic vector
-space, or, on a manifold, the linearized flow read in a symplectic frame `Φ` of the tangent bundle
-along the orbit, `Φ(x(t))⁻¹ ∘ dφ_t(x(0)) ∘ Φ(x(0))`, a path of linear symplectic maps of the model
-fibre. This file attaches a Conley–Zehnder index to such paths without choosing coordinates.
+The Conley–Zehnder index {name}`TauCeti.GLSymplectic.conleyZehnderIndex` is defined for paths of
+symplectic _matrices_. A Hamiltonian orbit, however, comes with a path of linear symplectic maps of
+an abstract symplectic vector space: the linearized flow $`d\varphi_t(x(0))` on a symplectic vector
+space, or, on a manifold, the linearized flow read in a symplectic frame $`\Phi` of the tangent
+bundle along the orbit, $`\Phi(x(t))^{-1} \circ d\varphi_t(x(0)) \circ \Phi(x(0))`, a path of linear
+symplectic maps of the model fibre. This file attaches a Conley–Zehnder index to such paths without
+choosing coordinates.
 
-Let `(V, ω)` be a finite-dimensional symplectic vector space. A *symplectic basis* `b` of `V`,
-indexed by `ι ⊕ ι`, is one in which `ω` has the matrix `Matrix.J ι ℝ`. In such a basis the matrix
-of a linear map preserving `ω` is symplectic (`TauCeti.SymplecticForm.toMatrix_mem_symplecticGroup`,
-`TauCeti.SymplecticForm.toGLSymplectic`), and a path `Ψ` of linear maps preserving `ω` becomes a
-path of symplectic matrices (`TauCeti.SymplecticForm.matrixPath`), continuous by
-`TauCeti.SymplecticForm.continuous_toGLSymplectic`. Taking matrices is multiplicative: it sends the
-identity to `1`, compositions to products and inverses, or left inverses, to inverses
-(`TauCeti.SymplecticForm.toGLSymplectic_id`, `TauCeti.SymplecticForm.toGLSymplectic_comp`,
-`TauCeti.SymplecticForm.toGLSymplectic_of_leftInverse`,
-`TauCeti.SymplecticForm.toGLSymplectic_symm`).
+Let $`(V, \omega)` be a finite-dimensional symplectic vector space. A _symplectic basis_ $`b` of
+$`V`, indexed by $`\iota \oplus \iota`, is one in which $`\omega` has the matrix
+$`J(\iota, \mathbb{R})`. In such a basis the matrix of a linear map preserving $`\omega` is
+symplectic ({forward}`TauCeti.SymplecticForm.toMatrix_mem_symplecticGroup`,
+{forward}`TauCeti.SymplecticForm.toGLSymplectic`), and a path $`\Psi` of linear maps preserving
+$`\omega` becomes a path of symplectic matrices ({forward}`TauCeti.SymplecticForm.matrixPath`),
+continuous by {forward}`TauCeti.SymplecticForm.continuous_toGLSymplectic`. Taking matrices is
+multiplicative: it sends the identity to $`1`, compositions to products and inverses, or left
+inverses, to inverses ({forward}`TauCeti.SymplecticForm.toGLSymplectic_id`,
+{forward}`TauCeti.SymplecticForm.toGLSymplectic_comp`,
+{forward}`TauCeti.SymplecticForm.toGLSymplectic_of_leftInverse`,
+{forward}`TauCeti.SymplecticForm.toGLSymplectic_symm`).
 
-* **Independence of the basis.** Two symplectic bases `b` and `b'` indexed by the same type differ
-  by the change of basis matrix `b'.toMatrix b`, which is itself symplectic
-  (`LinearMap.BilinForm.basis_toMatrix_mem_symplecticGroup_of_toMatrix_eq_J`), and the matrices of
-  each `Ψ t` in the two bases are conjugate by it. By the naturality of the Conley–Zehnder index of
-  matrices (`TauCeti.GLSymplectic.conleyZehnderIndex_map_conj`), the two paths of matrices have the
-  same index (`TauCeti.SymplecticForm.conleyZehnderIndex_matrixPath_eq`).
-* **The index.** `TauCeti.SymplecticForm.conleyZehnderIndex ω Ψ hΨ` is the index of the matrices of
-  `Ψ` in a symplectic basis indexed by `Fin m ⊕ Fin m`, which exists by
-  `LinearMap.BilinForm.IsAlt.exists_basis_toMatrix_eq_J`. It equals the index of the matrices of
-  `Ψ` in *every* symplectic basis, indexed by `ι ⊕ ι` for any finite type `ι`
-  (`TauCeti.SymplecticForm.conleyZehnderIndex_eq`). Among the bases indexed by `Fin m ⊕ Fin m`
-  this holds since `2 m` is the dimension of `V`: a quantity that does not depend on the
-  symplectic basis for a fixed index type does not depend on it at all
-  (`TauCeti.SymplecticForm.eq_of_basis_invariant`). A basis indexed by `ι ⊕ ι` is reindexed by an
-  equivalence `ι ≃ Fin m` (`TauCeti.SymplecticForm.toMatrix_reindex_eq_J`), which reindexes its
-  matrices (`TauCeti.SymplecticForm.coe_toGLSymplectic_reindex`), and the index of matrices is
-  natural under reindexing (`TauCeti.GLSymplectic.conleyZehnderIndex_eq_of_coe_eq_submatrix`).
-* **Naturality.** A linear symplectomorphism `e : (V, ω) ≃ (W, ω')` carries a path `Ψ` to the path
-  `e ∘ Ψ ∘ e⁻¹` of the same index (`TauCeti.SymplecticForm.conleyZehnderIndex_map_conj`): it
-  carries symplectic bases to symplectic bases without changing matrices. This is the invariance
-  under a change of symplectic frame by a constant symplectomorphism. A frame change along a loop
-  multiplies the matrix path by a loop of symplectic matrices
-  (`TauCeti.SymplecticForm.toGLSymplectic_comp`), to which the loop axiom
-  `TauCeti.GLSymplectic.conleyZehnderIndex_mul` of the matrix index applies.
-* **The axioms of the matrix index carry over:** the index only depends on the path as a function
-  of time (`TauCeti.SymplecticForm.conleyZehnderIndex_congr`), the constant path has index zero
-  (`TauCeti.SymplecticForm.conleyZehnderIndex_refl`), the index is additive under concatenation
-  (`TauCeti.SymplecticForm.conleyZehnderIndex_trans`) and changes sign under reversal
-  (`TauCeti.SymplecticForm.conleyZehnderIndex_symm`), the reflected path `t ↦ Ψ(1 - t) Ψ(1)⁻¹` of
-  a path `Ψ` from the identity has the opposite index
-  (`TauCeti.SymplecticForm.conleyZehnderIndex_eq_neg_of_apply_apply_eq`), it is invariant under
-  homotopies relative
-  to the endpoints through linear symplectic maps
-  (`TauCeti.SymplecticForm.conleyZehnderIndex_eq_of_homotopy`), and a path along which the
-  eigenvalue `1` keeps its geometric multiplicity has index zero
-  (`TauCeti.SymplecticForm.conleyZehnderIndex_eq_zero_of_finrank_eigenspace_eq`), for instance a
-  path through linear maps none of which has the eigenvalue `1`.
-* **Normalization.** If `L` is related to a nondegenerate symmetric bilinear form `Q` by
-  `ω(L w, u) = Q(w, u)`, so that `L` is infinitesimally symplectic, and the matrix of `L` in some
-  symplectic basis has `ℓ²` operator norm less than `2π`, then the path `t ↦ exp (t L)` has index
-  `ind(Q) - n`, where `ind(Q)` is the negative index of inertia of `Q` and `2n` is the dimension
-  of `V` (`TauCeti.SymplecticForm.conleyZehnderIndex_eq_sigNeg_sub`); in particular
-  `t ↦ exp (t ε L)` has this index for every small `ε > 0`
-  (`TauCeti.SymplecticForm.eventually_conleyZehnderIndex_eq_sigNeg_sub`). This is the signature
-  axiom `TauCeti.GLSymplectic.conleyZehnderIndex_eq_neg_signature_div_two` without coordinates: in
-  a symplectic basis the matrix of `L` is `J S` for the matrix `S` of `Q`, and `‖J S‖ = ‖S‖`. It
-  computes the index of the linearized flow at a nondegenerate rest point of an autonomous
-  Hamiltonian whose linearized vector field is small, where `Q` is the Hessian.
+* *Independence of the basis.* Two symplectic bases $`b` and $`b'` indexed by the same type differ
+  by the change of basis matrix {name}`Module.Basis.toMatrix` of $`b'` and $`b`, which is itself
+  symplectic ({name}`LinearMap.BilinForm.basis_toMatrix_mem_symplecticGroup_of_toMatrix_eq_J`), and
+  the matrices of each $`\Psi t` in the two bases are conjugate by it. By the naturality of the
+  Conley–Zehnder index of matrices ({name}`TauCeti.GLSymplectic.conleyZehnderIndex_map_conj`), the
+  two paths of matrices have the same index
+  ({forward}`TauCeti.SymplecticForm.conleyZehnderIndex_matrixPath_eq`).
+* *The index.* {forward}`TauCeti.SymplecticForm.conleyZehnderIndex` applied to ω, Ψ and hΨ is the
+  index of the matrices of $`\Psi` in a symplectic basis indexed by {forward_lean}`Fin m ⊕ Fin m`,
+  which exists by {name}`LinearMap.BilinForm.IsAlt.exists_basis_toMatrix_eq_J`. It equals the index
+  of the matrices of $`\Psi` in _every_ symplectic basis, indexed by $`\iota \oplus \iota` for any
+  finite type $`\iota` ({forward}`TauCeti.SymplecticForm.conleyZehnderIndex_eq`). Among the bases
+  indexed by {forward_lean}`Fin m ⊕ Fin m` this holds since $`2m` is the dimension of $`V`: a
+  quantity that does not depend on the symplectic basis for a fixed index type does not depend on it
+  at all ({forward}`TauCeti.SymplecticForm.eq_of_basis_invariant`). A basis indexed by
+  $`\iota \oplus \iota` is reindexed by an equivalence {forward_lean}`ι ≃ Fin m`
+  ({forward}`TauCeti.SymplecticForm.toMatrix_reindex_eq_J`), which reindexes its matrices
+  ({forward}`TauCeti.SymplecticForm.coe_toGLSymplectic_reindex`), and the index of matrices is
+  natural under reindexing ({name}`TauCeti.GLSymplectic.conleyZehnderIndex_eq_of_coe_eq_submatrix`).
+* *Naturality.* A linear symplectomorphism $`e : (V, \omega) \simeq (W, \omega')` carries a path
+  $`\Psi` to the path $`e \circ \Psi \circ e^{-1}` of the same index
+  ({forward}`TauCeti.SymplecticForm.conleyZehnderIndex_map_conj`): it carries symplectic bases to
+  symplectic bases without changing matrices. This is the invariance under a change of symplectic
+  frame by a constant symplectomorphism. A frame change along a loop multiplies the matrix path by a
+  loop of symplectic matrices ({forward}`TauCeti.SymplecticForm.toGLSymplectic_comp`), to which the
+  loop axiom {name}`TauCeti.GLSymplectic.conleyZehnderIndex_mul` of the matrix index applies.
+* *The axioms of the matrix index carry over:* the index only depends on the path as a function of
+  time ({forward}`TauCeti.SymplecticForm.conleyZehnderIndex_congr`), the constant path has index
+  zero ({forward}`TauCeti.SymplecticForm.conleyZehnderIndex_refl`), the index is additive under
+  concatenation ({forward}`TauCeti.SymplecticForm.conleyZehnderIndex_trans`) and changes sign under
+  reversal ({forward}`TauCeti.SymplecticForm.conleyZehnderIndex_symm`), the reflected path
+  $`t \mapsto \Psi(1 - t) \Psi(1)^{-1}` of a path $`\Psi` from the identity has the opposite index
+  ({forward}`TauCeti.SymplecticForm.conleyZehnderIndex_eq_neg_of_apply_apply_eq`), it is invariant
+  under homotopies relative to the endpoints through linear symplectic maps
+  ({forward}`TauCeti.SymplecticForm.conleyZehnderIndex_eq_of_homotopy`), and a path along which the
+  eigenvalue $`1` keeps its geometric multiplicity has index zero
+  ({forward}`TauCeti.SymplecticForm.conleyZehnderIndex_eq_zero_of_finrank_eigenspace_eq`), for
+  instance a path through linear maps none of which has the eigenvalue $`1`.
+* *Normalization.* If $`L` is related to a nondegenerate symmetric bilinear form $`Q` by
+  $`\omega(L w, u) = Q(w, u)`, so that $`L` is infinitesimally symplectic, and the matrix of $`L` in
+  some symplectic basis has $`\mathcal{l}^2` operator norm less than $`2\pi`, then the path
+  $`t \mapsto \exp(t L)` has index $`\operatorname{ind}(Q) - n`, where $`\operatorname{ind}(Q)` is
+  the negative index of inertia of $`Q` and $`2n` is the dimension of $`V`
+  ({forward}`TauCeti.SymplecticForm.conleyZehnderIndex_eq_sigNeg_sub`); in particular
+  $`t \mapsto \exp(t \varepsilon L)` has this index for every small $`\varepsilon > 0`
+  ({forward}`TauCeti.SymplecticForm.eventually_conleyZehnderIndex_eq_sigNeg_sub`). This is the
+  signature axiom {name}`TauCeti.GLSymplectic.conleyZehnderIndex_eq_neg_signature_div_two` without
+  coordinates: in a symplectic basis the matrix of $`L` is $`J S` for the matrix $`S` of $`Q`, and
+  $`\|J S\| = \|S\|`. It computes the index of the linearized flow at a nondegenerate rest point of
+  an autonomous Hamiltonian whose linearized vector field is small, where $`Q` is the Hessian.
 
 ## References
 
-* J. Robbin and D. Salamon, *The Maslov index for paths*, Topology **32** (1993), 827–844,
+* J. Robbin and D. Salamon, _The Maslov index for paths_, Topology *32* (1993), 827–844,
   Section 4 (the Conley–Zehnder index and its naturality).
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
-  Math. Ser. **7**, AMS, 1999, Lecture 2 (the Conley–Zehnder index of a periodic orbit through a
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
+  Math. Ser. *7*, AMS, 1999, Lecture 2 (the Conley–Zehnder index of a periodic orbit through a
   symplectic trivialization).
 -/
 
@@ -118,16 +126,17 @@ section Matrix
 variable {V : Type*} [AddCommGroup V] [Module ℝ V] (ω : SymplecticForm V)
   {ι : Type*} [Fintype ι] [DecidableEq ι]
 
-/-- **Matrices of symplectic maps are symplectic.** In a symplectic basis `b` of `(V, ω)`, one in
-which `ω` has the matrix `J`, the matrix of a linear map preserving `ω` is a symplectic matrix. -/
+/-- *Matrices of symplectic maps are symplectic.* In a symplectic basis {lean}`b` of $`(V, \omega)`,
+one in which {lean}`ω` has the matrix {name}`J`, the matrix of a linear map preserving {lean}`ω` is
+a symplectic matrix. -/
 theorem toMatrix_mem_symplecticGroup {b : Basis (ι ⊕ ι) ℝ V}
     (hb : LinearMap.BilinForm.toMatrix b ω.toBilinForm = J ι ℝ) {A : V →ₗ[ℝ] V}
     (hA : ∀ u v, ω (A u) (A v) = ω u v) :
     LinearMap.toMatrix b b A ∈ symplecticGroup ι ℝ :=
   (TauCeti.BilinForm.isIsometry_iff.2 hA).toMatrix_mem_symplecticGroup b hb
 
-/-- **Symplectic matrices are matrices of symplectic maps.** In a symplectic basis `b` of
-`(V, ω)`, the linear map with a symplectic matrix preserves `ω`. -/
+/-- *Symplectic matrices are matrices of symplectic maps.* In a symplectic basis {lean}`b` of
+$`(V, \omega)`, the linear map with a symplectic matrix preserves {lean}`ω`. -/
 theorem apply_toLin_of_mem_symplecticGroup {b : Basis (ι ⊕ ι) ℝ V}
     (hb : LinearMap.BilinForm.toMatrix b ω.toBilinForm = J ι ℝ)
     {N : Matrix (ι ⊕ ι) (ι ⊕ ι) ℝ} (hN : N ∈ symplecticGroup ι ℝ) (u v : V) :
@@ -138,15 +147,16 @@ theorem apply_toLin_of_mem_symplecticGroup {b : Basis (ι ⊕ ι) ℝ V}
     simpa [SymplecticGroup.mem_iff] using SymplecticGroup.transpose_mem hN
   exact TauCeti.BilinForm.isIsometry_iff.1 h u v
 
-/-- The matrix of a linear map `A` preserving `ω` in a symplectic basis `b`, as an element of the
-symplectic group `TauCeti.GLSymplectic`. -/
+/-- The matrix of a linear map {lean}`A` preserving {lean}`ω` in a symplectic basis {lean}`b`, as an
+element of the symplectic group {name}`TauCeti.GLSymplectic`. -/
 def toGLSymplectic {b : Basis (ι ⊕ ι) ℝ V}
     (hb : LinearMap.BilinForm.toMatrix b ω.toBilinForm = J ι ℝ) (A : V →ₗ[ℝ] V)
     (hA : ∀ u v, ω (A u) (A v) = ω u v) : GLSymplectic ι ℝ :=
   GLSymplectic.symplecticGroupContinuousMulEquiv ι ℝ
     ⟨LinearMap.toMatrix b b A, ω.toMatrix_mem_symplecticGroup hb hA⟩
 
-/-- The underlying matrix of `TauCeti.SymplecticForm.toGLSymplectic` is the matrix of the map. -/
+/-- The underlying matrix of {name}`TauCeti.SymplecticForm.toGLSymplectic` is the matrix of the map.
+-/
 @[simp]
 theorem coe_toGLSymplectic {b : Basis (ι ⊕ ι) ℝ V}
     (hb : LinearMap.BilinForm.toMatrix b ω.toBilinForm = J ι ℝ) (A : V →ₗ[ℝ] V)
@@ -155,8 +165,8 @@ theorem coe_toGLSymplectic {b : Basis (ι ⊕ ι) ℝ V}
       LinearMap.toMatrix b b A := by
   simp [toGLSymplectic, GLSymplectic.coe_ofSymplecticGroup]
 
-/-- The matrix `1 - [A]_b` of `TauCeti.SymplecticForm.toGLSymplectic` has the determinant of
-`1 - A`. -/
+/-- The matrix $`1 - [A]_b` of {name}`TauCeti.SymplecticForm.toGLSymplectic` has the determinant of
+$`1 - A`. -/
 theorem det_one_sub_toGLSymplectic {b : Basis (ι ⊕ ι) ℝ V}
     (hb : LinearMap.BilinForm.toMatrix b ω.toBilinForm = J ι ℝ) (A : V →ₗ[ℝ] V)
     (hA : ∀ u v, ω (A u) (A v) = ω u v) :
@@ -164,8 +174,8 @@ theorem det_one_sub_toGLSymplectic {b : Basis (ι ⊕ ι) ℝ V}
       LinearMap.det (1 - A) := by
   rw [coe_toGLSymplectic, ← LinearMap.det_toMatrix b, map_sub, LinearMap.toMatrix_one]
 
-/-- The matrix `1 - [A]_b` of `TauCeti.SymplecticForm.toGLSymplectic` is invertible exactly when
-`A` does not have the eigenvalue `1`. -/
+/-- The matrix $`1 - [A]_b` of {name}`TauCeti.SymplecticForm.toGLSymplectic` is invertible exactly
+when {lean}`A` does not have the eigenvalue $`1`. -/
 theorem det_one_sub_toGLSymplectic_ne_zero_iff {b : Basis (ι ⊕ ι) ℝ V}
     (hb : LinearMap.BilinForm.toMatrix b ω.toBilinForm = J ι ℝ) (A : V →ₗ[ℝ] V)
     (hA : ∀ u v, ω (A u) (A v) = ω u v) :
@@ -191,8 +201,8 @@ theorem toGLSymplectic_id {b : Basis (ι ⊕ ι) ℝ V}
     ω.toGLSymplectic hb LinearMap.id h = 1 :=
   Subtype.ext (Units.ext (by simp))
 
-/-- **Matrices of compositions.** The symplectic matrix of a composition of linear maps preserving
-`ω` is the product of their symplectic matrices. -/
+/-- *Matrices of compositions.* The symplectic matrix of a composition of linear maps preserving
+{lean}`ω` is the product of their symplectic matrices. -/
 @[simp]
 theorem toGLSymplectic_comp {b : Basis (ι ⊕ ι) ℝ V}
     (hb : LinearMap.BilinForm.toMatrix b ω.toBilinForm = J ι ℝ) {A B : V →ₗ[ℝ] V}
@@ -201,8 +211,8 @@ theorem toGLSymplectic_comp {b : Basis (ι ⊕ ι) ℝ V}
     ω.toGLSymplectic hb (A ∘ₗ B) h = ω.toGLSymplectic hb A hA * ω.toGLSymplectic hb B hB :=
   Subtype.ext (Units.ext (by simp [LinearMap.toMatrix_comp b b b]))
 
-/-- The symplectic matrix of a left inverse `f'` of a linear map `f` preserving `ω` is the inverse
-of the symplectic matrix of `f`. -/
+/-- The symplectic matrix of a left inverse {lean}`f'` of a linear map {lean}`f` preserving
+{lean}`ω` is the inverse of the symplectic matrix of {lean}`f`. -/
 theorem toGLSymplectic_of_leftInverse {b : Basis (ι ⊕ ι) ℝ V}
     (hb : LinearMap.BilinForm.toMatrix b ω.toBilinForm = J ι ℝ) {f f' : V →ₗ[ℝ] V}
     (hf : ∀ u v, ω (f u) (f v) = ω u v) (hf' : ∀ u v, ω (f' u) (f' v) = ω u v)
@@ -213,25 +223,26 @@ theorem toGLSymplectic_of_leftInverse {b : Basis (ι ⊕ ι) ℝ V}
     ω.toGLSymplectic_congr hb (A' := LinearMap.id) (LinearMap.ext h) _ fun _ _ ↦ rfl,
     toGLSymplectic_id]
 
-/-- The symplectic matrix of the inverse of a linear equivalence preserving `ω` is the inverse of
-its symplectic matrix. -/
+/-- The symplectic matrix of the inverse of a linear equivalence preserving {lean}`ω` is the inverse
+of its symplectic matrix. -/
 theorem toGLSymplectic_symm {b : Basis (ι ⊕ ι) ℝ V}
     (hb : LinearMap.BilinForm.toMatrix b ω.toBilinForm = J ι ℝ) (e : V ≃ₗ[ℝ] V)
     (he : ∀ u v, ω (e u) (e v) = ω u v) (h : ∀ u v, ω (e.symm u) (e.symm v) = ω u v) :
     ω.toGLSymplectic hb e.symm h = (ω.toGLSymplectic hb e he)⁻¹ :=
   ω.toGLSymplectic_of_leftInverse hb he h e.symm_apply_apply
 
-/-- The change of basis matrix `b'.toMatrix b` between two symplectic bases of `(V, ω)` indexed by
-the same type, as a symplectic matrix. It conjugates the matrices of linear symplectic maps in `b`
-to their matrices in `b'` (`TauCeti.SymplecticForm.toGLSymplectic_eq_basisChange_mul`). -/
+/-- The change of basis matrix {lean}`b'.toMatrix b` between two symplectic bases of $`(V, \omega)`
+indexed by the same type, as a symplectic matrix. It conjugates the matrices of linear symplectic
+maps in {lean}`b` to their matrices in {lean}`b'`
+({forward}`TauCeti.SymplecticForm.toGLSymplectic_eq_basisChange_mul`). -/
 def basisChange {b b' : Basis (ι ⊕ ι) ℝ V}
     (hb : LinearMap.BilinForm.toMatrix b ω.toBilinForm = J ι ℝ)
     (hb' : LinearMap.BilinForm.toMatrix b' ω.toBilinForm = J ι ℝ) : GLSymplectic ι ℝ :=
   GLSymplectic.symplecticGroupContinuousMulEquiv ι ℝ
     ⟨_, LinearMap.BilinForm.basis_toMatrix_mem_symplecticGroup_of_toMatrix_eq_J hb' hb⟩
 
-/-- The underlying matrix of `TauCeti.SymplecticForm.basisChange` is the change of basis matrix
-`b'.toMatrix b`. -/
+/-- The underlying matrix of {name}`TauCeti.SymplecticForm.basisChange` is the change of basis
+matrix {lean}`b'.toMatrix b`. -/
 @[simp]
 theorem coe_basisChange {b b' : Basis (ι ⊕ ι) ℝ V}
     (hb : LinearMap.BilinForm.toMatrix b ω.toBilinForm = J ι ℝ)
@@ -239,8 +250,8 @@ theorem coe_basisChange {b b' : Basis (ι ⊕ ι) ℝ V}
     ((ω.basisChange hb hb' : GL (ι ⊕ ι) ℝ) : Matrix (ι ⊕ ι) (ι ⊕ ι) ℝ) = b'.toMatrix b := by
   simp [basisChange, GLSymplectic.coe_ofSymplecticGroup]
 
-/-- The underlying matrix of the inverse of `TauCeti.SymplecticForm.basisChange` is the reverse
-change of basis matrix `b.toMatrix b'`. -/
+/-- The underlying matrix of the inverse of {name}`TauCeti.SymplecticForm.basisChange` is the
+reverse change of basis matrix {lean}`b.toMatrix b'`. -/
 theorem coe_basisChange_inv {b b' : Basis (ι ⊕ ι) ℝ V}
     (hb : LinearMap.BilinForm.toMatrix b ω.toBilinForm = J ι ℝ)
     (hb' : LinearMap.BilinForm.toMatrix b' ω.toBilinForm = J ι ℝ) :
@@ -249,9 +260,9 @@ theorem coe_basisChange_inv {b b' : Basis (ι ⊕ ι) ℝ V}
   rw [Subgroup.coe_inv, Matrix.coe_units_inv, coe_basisChange]
   exact Matrix.inv_eq_right_inv (Basis.toMatrix_mul_toMatrix_flip b' b)
 
-/-- **Change of symplectic basis.** The matrix of a linear symplectic map in a symplectic basis `b'`
-is the conjugate `P M P⁻¹` of its matrix `M` in another symplectic basis `b`, by the change of
-basis matrix `P = b'.toMatrix b`. -/
+/-- *Change of symplectic basis.* The matrix of a linear symplectic map in a symplectic basis
+{lean}`b'` is the conjugate $`P M P^{-1}` of its matrix $`M` in another symplectic basis {lean}`b`,
+by the change of basis matrix $`P` = {lean}`b'.toMatrix b`. -/
 theorem toGLSymplectic_eq_basisChange_mul {b b' : Basis (ι ⊕ ι) ℝ V}
     (hb : LinearMap.BilinForm.toMatrix b ω.toBilinForm = J ι ℝ)
     (hb' : LinearMap.BilinForm.toMatrix b' ω.toBilinForm = J ι ℝ) (A : V →ₗ[ℝ] V)
@@ -263,9 +274,9 @@ theorem toGLSymplectic_eq_basisChange_mul {b b' : Basis (ι ⊕ ι) ℝ V}
     coe_toGLSymplectic]
   exact (basis_toMatrix_mul_linearMap_toMatrix_mul_basis_toMatrix b' b b' b _).symm
 
-/-- **Reindexing a symplectic basis.** Reindexing a symplectic basis `b` of `(V, ω)`, indexed by
-`ι ⊕ ι`, along an equivalence `e : κ ≃ ι` acting on both summands gives a symplectic basis indexed
-by `κ ⊕ κ`. -/
+/-- *Reindexing a symplectic basis.* Reindexing a symplectic basis {lean}`b` of $`(V, \omega)`,
+indexed by $`\iota \oplus \iota`, along an equivalence $`e : \kappa \simeq \iota` acting on both
+summands gives a symplectic basis indexed by $`\kappa \oplus \kappa`. -/
 theorem toMatrix_reindex_eq_J {κ : Type*} [Fintype κ] [DecidableEq κ] {b : Basis (ι ⊕ ι) ℝ V}
     (hb : LinearMap.BilinForm.toMatrix b ω.toBilinForm = J ι ℝ) (e : κ ≃ ι) :
     LinearMap.BilinForm.toMatrix (b.reindex (e.sumCongr e).symm) ω.toBilinForm = J κ ℝ := by
@@ -287,9 +298,9 @@ theorem coe_toGLSymplectic_reindex {κ : Type*} [Fintype κ] [DecidableEq κ]
   ext i j
   simp [LinearMap.toMatrix_apply]
 
-/-- **Matrices of infinitesimally symplectic maps.** In a symplectic basis `b` of `(V, ω)`, the
-matrix of a linear map `L` with `ω(L w, u) = Q(w, u)` for a symmetric bilinear form `Q` is `J S`,
-for the matrix `S` of `Q`. -/
+/-- *Matrices of infinitesimally symplectic maps.* In a symplectic basis {lean}`b` of
+$`(V, \omega)`, the matrix of a linear map {lean}`L` with $`\omega(L w, u) = Q(w, u)` for a
+symmetric bilinear form {lean}`Q` is {forward_lean}`J S`, for the matrix $`S` of {lean}`Q`. -/
 theorem toMatrix_eq_J_mul_toMatrix_of_apply_eq {L : V →ₗ[ℝ] V} {Q : LinearMap.BilinForm ℝ V}
     (hLQ : ∀ w u, ω (L w) u = Q w u) (hQ : Q.IsSymm) {b : Basis (ι ⊕ ι) ℝ V}
     (hb : LinearMap.BilinForm.toMatrix b ω.toBilinForm = J ι ℝ) :
@@ -315,8 +326,8 @@ end Matrix
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
   (ω : SymplecticForm V) {ι : Type*} [Fintype ι] [DecidableEq ι]
 
-/-- The symplectic matrices, in a symplectic basis `b`, of a continuous family of linear maps
-preserving `ω` depend continuously on the parameter. -/
+/-- The symplectic matrices, in a symplectic basis {lean}`b`, of a continuous family of linear maps
+preserving {lean}`ω` depend continuously on the parameter. -/
 theorem continuous_toGLSymplectic {X : Type*} [TopologicalSpace X] {b : Basis (ι ⊕ ι) ℝ V}
     (hb : LinearMap.BilinForm.toMatrix b ω.toBilinForm = J ι ℝ) {f : X → V →L[ℝ] V}
     (hf : Continuous f) (hf' : ∀ p u v, ω (f p u) (f p v) = ω u v) :
@@ -325,8 +336,8 @@ theorem continuous_toGLSymplectic {X : Type*} [TopologicalSpace X] {b : Basis (�
     (Continuous.subtype_mk (((ContinuousLinearMap.toMatrixCLM b).continuous.comp hf).congr
       fun p ↦ ContinuousLinearMap.toMatrixCLM_apply b (f p)) _)
 
-/-- The matrices, in a symplectic basis `b`, of a path `Ψ` of linear maps preserving `ω`, as a
-path of symplectic matrices. -/
+/-- The matrices, in a symplectic basis {lean}`b`, of a path {lean}`Ψ` of linear maps preserving
+{lean}`ω`, as a path of symplectic matrices. -/
 def matrixPath {b : Basis (ι ⊕ ι) ℝ V}
     (hb : LinearMap.BilinForm.toMatrix b ω.toBilinForm = J ι ℝ) {A B : V →L[ℝ] V}
     (Ψ : Path A B) (hΨ : ∀ t u v, ω (Ψ t u) (Ψ t v) = ω u v) :
@@ -337,7 +348,7 @@ def matrixPath {b : Basis (ι ⊕ ι) ℝ V}
   source' := ω.toGLSymplectic_congr hb (congrArg ContinuousLinearMap.toLinearMap Ψ.source) _ _
   target' := ω.toGLSymplectic_congr hb (congrArg ContinuousLinearMap.toLinearMap Ψ.target) _ _
 
-/-- At each time, `TauCeti.SymplecticForm.matrixPath` is the symplectic matrix of the map. -/
+/-- At each time, {name}`TauCeti.SymplecticForm.matrixPath` is the symplectic matrix of the map. -/
 @[simp]
 theorem matrixPath_apply {b : Basis (ι ⊕ ι) ℝ V}
     (hb : LinearMap.BilinForm.toMatrix b ω.toBilinForm = J ι ℝ) {A B : V →L[ℝ] V}
@@ -345,9 +356,10 @@ theorem matrixPath_apply {b : Basis (ι ⊕ ι) ℝ V}
     ω.matrixPath hb Ψ hΨ t = ω.toGLSymplectic hb (Ψ t) (hΨ t) :=
   (rfl)
 
-/-- **The Conley–Zehnder index does not depend on the symplectic basis.** The matrices of a path
-`Ψ` of linear maps preserving `ω` in two symplectic bases indexed by the same type have the same
-Conley–Zehnder index: they are conjugate by the change of basis matrix, which is symplectic. -/
+/-- *The Conley–Zehnder index does not depend on the symplectic basis.* The matrices of a path
+{lean}`Ψ` of linear maps preserving {lean}`ω` in two symplectic bases indexed by the same type have
+the same Conley–Zehnder index: they are conjugate by the change of basis matrix, which is
+symplectic. -/
 theorem conleyZehnderIndex_matrixPath_eq {b b' : Basis (ι ⊕ ι) ℝ V}
     (hb : LinearMap.BilinForm.toMatrix b ω.toBilinForm = J ι ℝ)
     (hb' : LinearMap.BilinForm.toMatrix b' ω.toBilinForm = J ι ℝ) {A B : V →L[ℝ] V}
@@ -362,8 +374,8 @@ theorem conleyZehnderIndex_matrixPath_eq {b b' : Basis (ι ⊕ ι) ℝ V}
 /-! ### Operations on paths of linear symplectic maps -/
 
 omit [FiniteDimensional ℝ V] in
-/-- The concatenation of two paths of linear maps preserving `ω` runs through maps preserving
-`ω`. -/
+/-- The concatenation of two paths of linear maps preserving {lean}`ω` runs through maps preserving
+{lean}`ω`. -/
 theorem apply_path_trans_apply {A B C : V →L[ℝ] V} {Ψ₁ : Path A B} {Ψ₂ : Path B C}
     (h₁ : ∀ t u v, ω (Ψ₁ t u) (Ψ₁ t v) = ω u v) (h₂ : ∀ t u v, ω (Ψ₂ t u) (Ψ₂ t v) = ω u v)
     (t : I) (u v : V) : ω ((Ψ₁.trans Ψ₂) t u) ((Ψ₁.trans Ψ₂) t v) = ω u v := by
@@ -372,7 +384,8 @@ theorem apply_path_trans_apply {A B C : V →L[ℝ] V} {Ψ₁ : Path A B} {Ψ₂
   exacts [h₁ _ u v, h₂ _ u v]
 
 omit [FiniteDimensional ℝ V] in
-/-- The reverse of a path of linear maps preserving `ω` runs through maps preserving `ω`. -/
+/-- The reverse of a path of linear maps preserving {lean}`ω` runs through maps preserving
+{lean}`ω`. -/
 theorem apply_path_symm_apply {A B : V →L[ℝ] V} {Ψ : Path A B}
     (hΨ : ∀ t u v, ω (Ψ t u) (Ψ t v) = ω u v) (t : I) (u v : V) :
     ω (Ψ.symm t u) (Ψ.symm t v) = ω u v := by
@@ -380,15 +393,15 @@ theorem apply_path_symm_apply {A B : V →L[ℝ] V} {Ψ : Path A B}
   exact hΨ _ u v
 
 omit [FiniteDimensional ℝ V] in
-/-- The pointwise composition of two paths of linear maps preserving `ω` runs through maps
-preserving `ω`. -/
+/-- The pointwise composition of two paths of linear maps preserving {lean}`ω` runs through maps
+preserving {lean}`ω`. -/
 theorem apply_path_mul_apply {A₁ B₁ A₂ B₂ : V →L[ℝ] V} {Ψ₁ : Path A₁ B₁} {Ψ₂ : Path A₂ B₂}
     (h₁ : ∀ t u v, ω (Ψ₁ t u) (Ψ₁ t v) = ω u v) (h₂ : ∀ t u v, ω (Ψ₂ t u) (Ψ₂ t v) = ω u v)
     (t : I) (u v : V) : ω ((Ψ₁.mul Ψ₂) t u) ((Ψ₁.mul Ψ₂) t v) = ω u v := by
   rw [Path.mul_apply, mul_apply_eq_comp, mul_apply_eq_comp, h₁, h₂]
 
-/-- The matrices of a concatenation of two paths of linear maps preserving `ω` are, at each time,
-the concatenation of their matrices. -/
+/-- The matrices of a concatenation of two paths of linear maps preserving {lean}`ω` are, at each
+time, the concatenation of their matrices. -/
 theorem matrixPath_trans_apply {b : Basis (ι ⊕ ι) ℝ V}
     (hb : LinearMap.BilinForm.toMatrix b ω.toBilinForm = J ι ℝ) {A B C : V →L[ℝ] V}
     (Ψ₁ : Path A B) (Ψ₂ : Path B C) (h₁ : ∀ t u v, ω (Ψ₁ t u) (Ψ₁ t v) = ω u v)
@@ -406,10 +419,11 @@ theorem matrixPath_trans_apply {b : Basis (ι ⊕ ι) ℝ V}
 /-! ### The Conley–Zehnder index -/
 
 omit [FiniteDimensional ℝ V] in
-/-- **Basis-invariant quantities agree on all symplectic bases.** A quantity `F` computed from a
-symplectic basis indexed by `Fin k ⊕ Fin k`, which takes the same value on any two such bases
-with the same `k`, takes the same value on symplectic bases indexed by `Fin k ⊕ Fin k` and by
-`Fin m ⊕ Fin m`: both bases have `2 k = 2 m` elements, the dimension of `V`. -/
+/-- *Basis-invariant quantities agree on all symplectic bases.* A quantity {lean}`F` computed from a
+symplectic basis indexed by {lean}`Fin k ⊕ Fin k`, which takes the same value on any two such bases
+with the same {lean}`k`, takes the same value on symplectic bases indexed by {lean}`Fin k ⊕ Fin k`
+and by {lean}`Fin m ⊕ Fin m`: both bases have {lean}`2 * k = 2 * m` elements, the dimension of
+{lean}`V`. -/
 theorem eq_of_basis_invariant {α : Sort*}
     (F : ∀ k : ℕ, (c : Basis (Fin k ⊕ Fin k) ℝ V) →
       LinearMap.BilinForm.toMatrix c ω.toBilinForm = J (Fin k) ℝ → α)
@@ -424,19 +438,20 @@ theorem eq_of_basis_invariant {α : Sort*}
   obtain rfl : k = m := by omega
   exact hF _ _ _ _ _
 
-/-- **The Conley–Zehnder index of a path of linear symplectic maps.** For a path `Ψ` of linear
-maps of a finite-dimensional symplectic vector space `(V, ω)` preserving `ω`, this is the
-Conley–Zehnder index of the path of its matrices in a symplectic basis indexed by `Fin m ⊕ Fin m`.
-By `TauCeti.SymplecticForm.conleyZehnderIndex_eq` it does not depend on the basis. -/
+/-- *The Conley–Zehnder index of a path of linear symplectic maps.* For a path {lean}`Ψ` of linear
+maps of a finite-dimensional symplectic vector space $`(V, \omega)` preserving {lean}`ω`, this is
+the Conley–Zehnder index of the path of its matrices in a symplectic basis indexed by
+{forward_lean}`Fin m ⊕ Fin m`. By {forward}`TauCeti.SymplecticForm.conleyZehnderIndex_eq` it does
+not depend on the basis. -/
 def conleyZehnderIndex {A B : V →L[ℝ] V} (Ψ : Path A B)
     (hΨ : ∀ t u v, ω (Ψ t u) (Ψ t v) = ω u v) : ℝ :=
   GLSymplectic.conleyZehnderIndex
     (ω.matrixPath (ω.isAlt.exists_basis_toMatrix_eq_J ω.nondegenerate).choose_spec.choose_spec
       Ψ hΨ)
 
-/-- **The index in any symplectic basis.** The Conley–Zehnder index of a path of linear symplectic
-maps is the Conley–Zehnder index of its matrices in any symplectic basis, indexed by `ι ⊕ ι` for
-any finite type `ι`. -/
+/-- *The index in any symplectic basis.* The Conley–Zehnder index of a path of linear symplectic
+maps is the Conley–Zehnder index of its matrices in any symplectic basis, indexed by
+$`\iota \oplus \iota` for any finite type {lean}`ι`. -/
 theorem conleyZehnderIndex_eq {b : Basis (ι ⊕ ι) ℝ V}
     (hb : LinearMap.BilinForm.toMatrix b ω.toBilinForm = J ι ℝ) {A B : V →L[ℝ] V}
     (Ψ : Path A B) (hΨ : ∀ t u v, ω (Ψ t u) (Ψ t v) = ω u v) :
@@ -472,7 +487,7 @@ theorem conleyZehnderIndex_refl (A : V →L[ℝ] V)
     (ω.toGLSymplectic hb A (by simpa using hA 0))]
   exact GLSymplectic.conleyZehnderIndex_congr _ _ fun t ↦ by simp
 
-/-- **Catenation.** The Conley–Zehnder index of linear symplectic maps is additive under
+/-- *Catenation.* The Conley–Zehnder index of linear symplectic maps is additive under
 concatenation of paths. -/
 theorem conleyZehnderIndex_trans {A B C : V →L[ℝ] V} (Ψ₁ : Path A B) (Ψ₂ : Path B C)
     (h₁ : ∀ t u v, ω (Ψ₁ t u) (Ψ₁ t v) = ω u v) (h₂ : ∀ t u v, ω (Ψ₂ t u) (Ψ₂ t v) = ω u v) :
@@ -492,12 +507,13 @@ theorem conleyZehnderIndex_symm {A B : V →L[ℝ] V} (Ψ : Path A B)
     ← GLSymplectic.conleyZehnderIndex_symm]
   exact GLSymplectic.conleyZehnderIndex_congr _ _ fun t ↦ by simp [Path.symm_apply]
 
-/-- **The reflection identity.** Let `Ψ` be a path of linear symplectic maps from the identity to
-`B`, and `δ` a path of linear symplectic maps with `δ(t) ∘ B = Ψ(1 - t)`, that is
-`δ(t) = Ψ(1 - t) B⁻¹`. Then `δ` has the opposite Conley–Zehnder index. For the linearized flow `Ψ`
-along a one-periodic orbit `x` of a Hamiltonian `H`, `δ` is the linearized flow of the reflected
-Hamiltonian `H∨_t = -H_{-t}` along the reflected orbit `x∨(t) = x(-t)`, so this is the identity
-`CZ(H∨, x∨) = -CZ(H, x)`. -/
+/-- *The reflection identity.* Let {lean}`Ψ` be a path of linear symplectic maps from the identity
+to {lean}`B`, and {lean}`δ` a path of linear symplectic maps with
+$`\delta(t) \circ B = \Psi(1 - t)`, that is $`\delta(t) = \Psi(1 - t) B^{-1}`. Then {lean}`δ` has
+the opposite Conley–Zehnder index. For the linearized flow {lean}`Ψ` along a one-periodic orbit $`x`
+of a Hamiltonian $`H`, {lean}`δ` is the linearized flow of the reflected Hamiltonian
+$`H^{\vee}_t = -H_{-t}` along the reflected orbit $`x\lor(t) = x(-t)`, so this is the identity
+$`\operatorname{CZ}(H^{\vee}, x^{\vee}) = -\operatorname{CZ}(H, x)`. -/
 theorem conleyZehnderIndex_eq_neg_of_apply_apply_eq {A B C D : V →L[ℝ] V} (Ψ : Path A B)
     (δ : Path C D) (hΨ : ∀ t u v, ω (Ψ t u) (Ψ t v) = ω u v)
     (hδ : ∀ t u v, ω (δ t u) (δ t v) = ω u v) (hA : A = 1) (hδΨ : ∀ t v, δ t (B v) = Ψ (σ t) v) :
@@ -526,9 +542,9 @@ theorem conleyZehnderIndex_eq_neg_of_apply_apply_eq {A B C D : V →L[ℝ] V} (�
   exact GLSymplectic.conleyZehnderIndex_eq_neg_of_apply_eq_symm_mul_inv _ _ fun t ↦
     eq_mul_inv_of_mul_eq (hmul t)
 
-/-- **The zero axiom.** A path of linear symplectic maps along which the eigenvalue `1` keeps the
+/-- *The zero axiom.* A path of linear symplectic maps along which the eigenvalue $`1` keeps the
 same geometric multiplicity has Conley–Zehnder index zero. In particular a path through linear
-maps none of which has the eigenvalue `1` has index zero. -/
+maps none of which has the eigenvalue $`1` has index zero. -/
 theorem conleyZehnderIndex_eq_zero_of_finrank_eigenspace_eq {A B : V →L[ℝ] V} (Ψ : Path A B)
     (hΨ : ∀ t u v, ω (Ψ t u) (Ψ t v) = ω u v) {k : ℕ}
     (h : ∀ t, finrank ℝ (End.eigenspace (Ψ t : V →ₗ[ℝ] V) 1) = k) :
@@ -538,7 +554,7 @@ theorem conleyZehnderIndex_eq_zero_of_finrank_eigenspace_eq {A B : V →L[ℝ] V
   refine GLSymplectic.conleyZehnderIndex_eq_zero_of_finrank_eigenspace_eq _ (k := k) fun t ↦ ?_
   rw [matrixPath_apply, coe_toGLSymplectic, LinearMap.finrank_eigenspace_toLin'_toMatrix, h t]
 
-/-- **Homotopy invariance.** Paths of linear symplectic maps which are homotopic relative to their
+/-- *Homotopy invariance.* Paths of linear symplectic maps which are homotopic relative to their
 endpoints through linear symplectic maps have the same Conley–Zehnder index. -/
 theorem conleyZehnderIndex_eq_of_homotopy {A B : V →L[ℝ] V} {Ψ₀ Ψ₁ : Path A B}
     (F : Path.Homotopy Ψ₀ Ψ₁) (hF : ∀ p u v, ω (F p u) (F p v) = ω u v) :
@@ -566,8 +582,9 @@ variable {W : Type*} [NormedAddCommGroup W] [NormedSpace ℝ W] [FiniteDimension
   {ω' : SymplecticForm W}
 
 omit [FiniteDimensional ℝ V] [FiniteDimensional ℝ W] in
-/-- A linear symplectomorphism `e : (V, ω) ≃ (W, ω')` carries a path `Ψ` of linear maps of `V`
-preserving `ω` to the path `e ∘ Ψ ∘ e⁻¹` of linear maps of `W` preserving `ω'`. -/
+/-- A linear symplectomorphism $`e : (V, \omega) \simeq (W, \omega')` carries a path {lean}`Ψ` of
+linear maps of {lean}`V` preserving {lean}`ω` to the path $`e \circ \Psi \circ e^{-1}` of linear
+maps of {lean}`W` preserving {lean}`ω'`. -/
 theorem apply_path_map_conj_apply (e : V ≃L[ℝ] W) (he : IsSymplectomorphism ω ω' e.toLinearEquiv)
     {A B : V →L[ℝ] V} {Ψ : Path A B} (hΨ : ∀ t u v, ω (Ψ t u) (Ψ t v) = ω u v) (t : I)
     (u v : W) :
@@ -581,8 +598,9 @@ theorem apply_path_map_conj_apply (e : V ≃L[ℝ] W) (he : IsSymplectomorphism 
   simpa using key
 
 omit [FiniteDimensional ℝ V] [FiniteDimensional ℝ W] in
-/-- A linear symplectomorphism `e : (V, ω) ≃ (W, ω')` carries a symplectic basis `b` of `(V, ω)`
-to a symplectic basis `b.map e` of `(W, ω')`. -/
+/-- A linear symplectomorphism $`e : (V, \omega) \simeq (W, \omega')` carries a symplectic basis
+{lean}`b` of $`(V, \omega)` to a symplectic basis {lean}`b.map e.toLinearEquiv` of $`(W, \omega')`.
+-/
 theorem toMatrix_map_eq_J (e : V ≃L[ℝ] W) (he : IsSymplectomorphism ω ω' e.toLinearEquiv)
     {b : Basis (ι ⊕ ι) ℝ V} (hb : LinearMap.BilinForm.toMatrix b ω.toBilinForm = J ι ℝ) :
     LinearMap.BilinForm.toMatrix (b.map e.toLinearEquiv) ω'.toBilinForm = J ι ℝ := by
@@ -592,8 +610,9 @@ theorem toMatrix_map_eq_J (e : V ≃L[ℝ] W) (he : IsSymplectomorphism ω ω' e
   exact he.apply (b i) (b j)
 
 omit [FiniteDimensional ℝ V] [FiniteDimensional ℝ W] in
-/-- For a linear symplectomorphism `e : (V, ω) ≃ (W, ω')`, the symplectic matrix of
-`e ∘ C ∘ e⁻¹` in the basis `b.map e` is the symplectic matrix of `C` in the basis `b`. -/
+/-- For a linear symplectomorphism $`e : (V, \omega) \simeq (W, \omega')`, the symplectic matrix of
+$`e \circ C \circ e^{-1}` in the basis {lean}`b.map e.toLinearEquiv` is the symplectic matrix of
+{lean}`C` in the basis {lean}`b`. -/
 theorem toGLSymplectic_conj (e : V ≃L[ℝ] W) (he : IsSymplectomorphism ω ω' e.toLinearEquiv)
     {b : Basis (ι ⊕ ι) ℝ V} (hb : LinearMap.BilinForm.toMatrix b ω.toBilinForm = J ι ℝ)
     (C : V →L[ℝ] V) (hC : ∀ u v, ω (C u) (C v) = ω u v)
@@ -607,11 +626,12 @@ theorem toGLSymplectic_conj (e : V ≃L[ℝ] W) (he : IsSymplectomorphism ω ω'
   ext i j
   simp [LinearMap.toMatrix_apply, Basis.map_apply, Basis.map_repr]
 
-/-- **Naturality of the Conley–Zehnder index.** A linear symplectomorphism `e : (V, ω) ≃ (W, ω')`
-carries a path `Ψ` of linear symplectic maps of `V` to the path `e ∘ Ψ ∘ e⁻¹` of linear symplectic
-maps of `W` with the same Conley–Zehnder index. In particular the index of the linearized flow
-along an orbit, read in a symplectic frame, does not change when the frame is composed with a
-constant linear symplectomorphism. -/
+/-- *Naturality of the Conley–Zehnder index.* A linear symplectomorphism
+$`e : (V, \omega) \simeq (W, \omega')` carries a path {lean}`Ψ` of linear symplectic maps of
+{lean}`V` to the path $`e \circ \Psi \circ e^{-1}` of linear symplectic maps of {lean}`W` with the
+same Conley–Zehnder index. In particular the index of the linearized flow along an orbit, read in a
+symplectic frame, does not change when the frame is composed with a constant linear
+symplectomorphism. -/
 theorem conleyZehnderIndex_map_conj (e : V ≃L[ℝ] W)
     (he : IsSymplectomorphism ω ω' e.toLinearEquiv) {A B : V →L[ℝ] V} (Ψ : Path A B)
     (hΨ : ∀ t u v, ω (Ψ t u) (Ψ t v) = ω u v) :
@@ -627,12 +647,13 @@ theorem conleyZehnderIndex_map_conj (e : V ≃L[ℝ] W)
 /-! ### Normalization -/
 
 open scoped Matrix.Norms.L2Operator in
-/-- **The normalization of the Conley–Zehnder index without coordinates.** Let `L` be an
-endomorphism of a symplectic vector space `(V, ω)` of dimension `2n` with `ω(L w, u) = Q(w, u)` for
-a nondegenerate symmetric bilinear form `Q`, and let `b` be a symplectic basis in which the matrix
-of `L` has `ℓ²` operator norm less than `2π`. Then a path of linear symplectic maps equal to
-`exp (t L)` at the times `t ∈ [0, 1]` has Conley–Zehnder index `ind(Q) - n`, where `ind(Q)` is the
-negative index of inertia of `Q`. -/
+/-- *The normalization of the Conley–Zehnder index without coordinates.* Let {lean}`L` be an
+endomorphism of a symplectic vector space $`(V, \omega)` of dimension $`2n` with
+$`\omega(L w, u) = Q(w, u)` for a nondegenerate symmetric bilinear form {lean}`Q`, and let {lean}`b`
+be a symplectic basis in which the matrix of {lean}`L` has $`\mathcal{l}^2` operator norm less than
+$`2\pi`. Then a path of linear symplectic maps equal to $`\exp(t(L))` at the times $`t \in [0, 1]`
+has Conley–Zehnder index $`\operatorname{ind}(Q) - n`, where $`\operatorname{ind}(Q)` is the
+negative index of inertia of {lean}`Q`. -/
 theorem conleyZehnderIndex_eq_sigNeg_sub {L : V →L[ℝ] V} {Q : LinearMap.BilinForm ℝ V}
     (hLQ : ∀ w u, ω (L w) u = Q w u) (hQ : Q.IsSymm) (hQnd : Q.Nondegenerate) {m : ℕ}
     {b : Basis (Fin m ⊕ Fin m) ℝ V}
@@ -668,12 +689,13 @@ theorem conleyZehnderIndex_eq_sigNeg_sub {L : V →L[ℝ] V} {Q : LinearMap.Bili
   ring
 
 open scoped Matrix.Norms.L2Operator in
-/-- **The normalization of the Conley–Zehnder index for small multiples.** Let `L` be an
-endomorphism of a symplectic vector space `(V, ω)` of dimension `2n` with `ω(L w, u) = Q(w, u)` for
-a nondegenerate symmetric bilinear form `Q`. For every small `ε > 0`, a path of linear symplectic
-maps equal to `exp (t ε L)` at the times `t ∈ [0, 1]` has Conley–Zehnder index `ind(Q) - n`, where
-`ind(Q)` is the negative index of inertia of `Q`. The explicit bound on `ε` is that of
-`TauCeti.SymplecticForm.conleyZehnderIndex_eq_sigNeg_sub`. -/
+/-- *The normalization of the Conley–Zehnder index for small multiples.* Let {lean}`L` be an
+endomorphism of a symplectic vector space $`(V, \omega)` of dimension $`2n` with
+$`\omega(L w, u) = Q(w, u)` for a nondegenerate symmetric bilinear form {lean}`Q`. For every small
+$`\varepsilon > 0`, a path of linear symplectic maps equal to $`\exp(t(\varepsilon, L))` at the
+times $`t \in [0, 1]` has Conley–Zehnder index $`\operatorname{ind}(Q) - n`, where
+$`\operatorname{ind}(Q)` is the negative index of inertia of {lean}`Q`. The explicit bound on
+$`\varepsilon` is that of {name}`TauCeti.SymplecticForm.conleyZehnderIndex_eq_sigNeg_sub`. -/
 theorem eventually_conleyZehnderIndex_eq_sigNeg_sub {L : V →L[ℝ] V}
     {Q : LinearMap.BilinForm ℝ V} (hLQ : ∀ w u, ω (L w) u = Q w u) (hQ : Q.IsSymm)
     (hQnd : Q.Nondegenerate) :

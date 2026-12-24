@@ -10,25 +10,32 @@ public import TauCeti.Geometry.Symplectic.Floer.AsymptoticOperator
 public import TauCeti.Geometry.Symplectic.FrameTrivialization
 import Mathlib.Analysis.Calculus.FDeriv.CompCLM
 
+set_option doc.verso true
+
 /-!
 # Frame trivialization of the Hamiltonian Floer asymptotic and cylinder operators
 
-The Sobolev operators `TauCeti.CircleSobolev.loopOperator` and
-`TauCeti.CircleSobolev.cylinderOperator` act on loops and cylinders valued in a fixed complex
-Hilbert model `(F, I, Im ⟪·, ·⟫)`, whereas linearized Hamiltonian Floer operators along an orbit in
-`(V, ω)` carry time-dependent `J_t` and `S_t = dX_{H_t}(x(t))`. Pulling back along a frame
-`Φ : ℝ → F →L[ℝ] V` via `S_Φ(t) = Φ(t)⁻¹ (S(t) Φ(t) - Φ'(t))` (`TauCeti.trivializedCoeff`) reduces
-them to `F`, feeding `TauCeti/Geometry/Symplectic/Floer/AsymptoticOperator/Cylinder.lean`
-alongside `SymplecticForm.isInvertible_loopOperator_iff_isNondegenerateFixedPt_of_trivializedCoeff`
-(`TauCeti/Geometry/Symplectic/Floer/AsymptoticOperator.lean`): intertwining
-`Floer.asymptoticOperator` and `Floer.stationaryCylinderOperator` and preserving infinitesimal
-symplecticity on `AddCircle 1`. Adapts `TauCeti.orbitTorusVerticalOperator_frame_apply`
-(`TauCeti/Geometry/Symplectic/JHolomorphic/OrbitTorus/Trivialization.lean`).
+The Sobolev operators {name}`TauCeti.CircleSobolev.loopOperator` and
+{name (scope := "TauCeti.Analysis.Sobolev.Circle.LinearODE.Cylinder")}`TauCeti.CircleSobolev.cylinderOperator`
+act on loops and cylinders valued in a fixed complex Hilbert model
+$`(F, I, \operatorname{Im} \langle \cdot, \cdot \rangle)`, whereas linearized Hamiltonian Floer
+operators along an orbit in $`(V, \omega)` carry time-dependent $`J_t` and $`S_t = dX_{H_t}(x(t))`.
+Pulling back along a frame $`\Phi`, a map from $`\mathbb{R}` to continuous $`\mathbb{R}`-linear maps
+from $`F` to $`V` via $`S_{\Phi}(t) = \Phi(t)^{-1} (S(t) \Phi(t) - \Phi'(t))`
+({name}`TauCeti.trivializedCoeff`) reduces them to $`F`, feeding
+{module -checked}`TauCeti.Geometry.Symplectic.Floer.AsymptoticOperator.Cylinder` alongside
+{name (full := TauCeti.SymplecticForm.isInvertible_loopOperator_iff_isNondegenerateFixedPt_of_trivializedCoeff)}`SymplecticForm.isInvertible_loopOperator_iff_isNondegenerateFixedPt_of_trivializedCoeff`
+({module}`TauCeti.Geometry.Symplectic.Floer.AsymptoticOperator`): intertwining
+{name (full := TauCeti.Floer.asymptoticOperator)}`Floer.asymptoticOperator` and
+{name (full := TauCeti.Floer.stationaryCylinderOperator)}`Floer.stationaryCylinderOperator` and
+preserving infinitesimal symplecticity on {lean}`AddCircle (1 : ℝ)`. Adapts
+{name (scope := "TauCeti.Geometry.Symplectic.JHolomorphic.OrbitTorus.Trivialization")}`TauCeti.orbitTorusVerticalOperator_frame_apply`
+({module -checked}`TauCeti.Geometry.Symplectic.JHolomorphic.OrbitTorus.Trivialization`).
 
 ## References
 
-* D. Salamon, *Lectures on Floer homology*, IAS/Park City Math. Ser. **7** (1999), Lecture 2, §2.2.
-* A. Floer, *Symplectic fixed points and holomorphic spheres*, Comm. Math. Phys. **120** (1989),
+* D. Salamon, _Lectures on Floer homology_, IAS/Park City Math. Ser. *7* (1999), Lecture 2, §2.2.
+* A. Floer, _Symplectic fixed points and holomorphic spheres_, Comm. Math. Phys. *120* (1989),
   575–611.
 -/
 
@@ -45,10 +52,11 @@ namespace Floer
 variable {F V : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [NormedAddCommGroup V]
   [NormedSpace ℝ V]
 
-/-- When `Φ` and `ζ` are differentiable at `t` and invertible `Φ t` intertwines `J₀ t` with `J t`,
-`Φ` pulls `asymptoticOperator J S` back to `asymptoticOperator J₀ (trivializedCoeff Φ S)`. This
-generalizes `TauCeti.Floer.asymptoticOperator_frame_apply`, whose model structure `J₀` is constant,
-to a time-dependent `J₀`. -/
+/-- When {lean}`Φ` and {lean}`ζ` are differentiable at {lean}`t` and invertible {lean}`Φ t`
+intertwines {lean}`J₀ t` with {lean}`J t`, {lean}`Φ` pulls {lean}`asymptoticOperator J S` back to
+{lean}`asymptoticOperator J₀ (trivializedCoeff Φ S)`. This generalizes
+{name (scope := "TauCeti.Geometry.Symplectic.Floer.AsymptoticOperator.Frame")}`TauCeti.Floer.asymptoticOperator_frame_apply`,
+whose model structure {lean}`J₀` is constant, to a time-dependent {lean}`J₀`. -/
 theorem asymptoticOperator_frame_apply_trivializedCoeff {Φ : ℝ → F →L[ℝ] V}
     {J : ℝ → AlmostComplexStructure V} {J₀ : ℝ → AlmostComplexStructure F} {S : ℝ → V →L[ℝ] V}
     {ζ : ℝ → F} {t : ℝ}
@@ -59,9 +67,10 @@ theorem asymptoticOperator_frame_apply_trivializedCoeff {Φ : ℝ → F →L[ℝ
   rw [asymptoticOperator_def, deriv_clm_apply_sub_eq_apply_deriv_sub_trivializedCoeff hΦd hΦ hζ,
     hJ, asymptoticOperator_def]
 
-/-- When `Φ` is differentiable at `z.2` with invertible `Φ z.2` intertwining `J₀ z.2` with `J z.2`
-and `η` is differentiable at `z`, `Φ` pulls `stationaryCylinderOperator J S` back to
-`stationaryCylinderOperator J₀ (trivializedCoeff Φ S)`. -/
+/-- When {lean}`Φ` is differentiable at {lean}`z.2` with invertible {lean}`Φ z.2` intertwining
+{lean}`J₀ z.2` with {lean}`J z.2` and {lean}`η` is differentiable at {lean}`z`, {lean}`Φ` pulls
+{lean}`stationaryCylinderOperator J S` back to
+{lean}`stationaryCylinderOperator J₀ (trivializedCoeff Φ S)`. -/
 theorem stationaryCylinderOperator_frame_apply {Φ : ℝ → F →L[ℝ] V}
     {J : ℝ → AlmostComplexStructure V} {J₀ : ℝ → AlmostComplexStructure F} {S : ℝ → V →L[ℝ] V}
     {η : ℝ × ℝ → F} {z : ℝ × ℝ} (hΦd : DifferentiableAt ℝ Φ z.2) (hΦ : (Φ z.2).IsInvertible)
@@ -86,8 +95,9 @@ section SymplecticOrbit
 variable {F V : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F]
   [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
 
-/-- Along `x` where each `H t` is `C²` at `x t`, a loop `S` trivializing `dX_{H_t}(x(t))` in a
-differentiable invertible symplectic frame `Φ` is infinitesimally symplectic on `AddCircle 1`. -/
+/-- Along {lean}`x` where each $`H_t` is $`C^2` at $`x(t)`, a loop {lean}`S` trivializing
+$`dX_{H_t}(x(t))` in a differentiable invertible symplectic frame {lean}`Φ` is infinitesimally
+symplectic on {lean}`AddCircle (1 : ℝ)`. -/
 theorem im_inner_apply_add_eq_zero_of_trivializedCoeff (ω : SymplecticForm V) {H : ℝ → V → ℝ}
     {x : ℝ → V} (hH : ∀ t, ContDiffAt ℝ 2 (H t) (x t)) {Φ : ℝ → F →L[ℝ] V}
     (hΦd : Differentiable ℝ Φ) (hΦ : ∀ t, (Φ t).IsInvertible)

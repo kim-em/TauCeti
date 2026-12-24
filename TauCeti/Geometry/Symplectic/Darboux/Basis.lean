@@ -15,61 +15,67 @@ import TauCeti.Data.Fin.Basic
 import TauCeti.LinearAlgebra.BilinearForm.Isometry
 import TauCeti.LinearAlgebra.BilinearForm.LinearIndependent
 import TauCeti.LinearAlgebra.BilinearForm.SymplecticBasis
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Darboux bases of a symplectic vector space
 
-Let `ω` be a symplectic form on a real vector space `V`. A **Darboux basis** of `(V, ω)`
-(`TauCeti.SymplecticForm.IsDarbouxBasis`) is a basis `(q₁, p₁, …, qₙ, pₙ)`, indexed by
-`Fin n × Fin 2` with `qᵢ = b (i, 0)` and `pᵢ = b (i, 1)`, in which
+Let $`\omega` be a symplectic form on a real vector space $`V`. A *Darboux basis* of $`(V, \omega)`
+({forward}`TauCeti.SymplecticForm.IsDarbouxBasis`) is a basis $`(q_1, p_1, \ldots, q_n, p_n)`,
+indexed by {forward_lean}`Fin n × Fin 2` with $`q_i = b (i, 0)` and $`p_i = b (i, 1)`, in which
 
-`ω(qᵢ, qⱼ) = 0`, `ω(pᵢ, pⱼ) = 0`, `ω(qᵢ, pⱼ) = δᵢⱼ`,
+$`\omega(q_i, q_j) = 0`, $`\omega(p_i, p_j) = 0`, $`\omega(q_i, p_j) = \delta_{ij}`,
 
-so that `ω = ∑ dqᵢ ∧ dpᵢ` in the dual coordinates.
+so that $`\omega = \sum dq_i \wedge dp_i` in the dual coordinates.
 
-The relabelling `TauCeti.SymplecticForm.darbouxIndexEquiv`, `(i, 0) ↦ inr i` and
-`(i, 1) ↦ inl i`, identifies Darboux bases with the bases in which the matrix of `ω` is Mathlib's
-standard symplectic matrix `Matrix.J`
-(`TauCeti.SymplecticForm.isDarbouxBasis_iff_toMatrix_reindex`, and conversely
-`TauCeti.SymplecticForm.isDarbouxBasis_reindex_symm_iff`). Hence Darboux bases exist on a
-finite-dimensional space (`TauCeti.SymplecticForm.exists_isDarbouxBasis`), and any two of them
-have relative determinant `1` (`TauCeti.SymplecticForm.IsDarbouxBasis.det_eq_one`), from the
-corresponding facts `LinearMap.BilinForm.IsAlt.exists_basis_toMatrix_eq_J` and
-`LinearMap.BilinForm.basis_det_eq_one_of_toMatrix_eq_J` about nondegenerate alternating forms.
-Every linear symplectomorphism of `(V, ω)` has determinant `1`
-(`TauCeti.SymplecticForm.IsSymplectomorphism.det_eq_one`), the specialization of
-`TauCeti.BilinForm.IsIsometry.det_eq_one_of_isAlt`.
+The relabelling {forward}`TauCeti.SymplecticForm.darbouxIndexEquiv`,
+$`(i, 0) \mapsto \operatorname{inr}(i)` and $`(i, 1) \mapsto \operatorname{inl}(i)`, identifies
+Darboux bases with the bases in which the matrix of $`\omega` is Mathlib's standard symplectic
+matrix {name}`Matrix.J` ({forward}`TauCeti.SymplecticForm.isDarbouxBasis_iff_toMatrix_reindex`, and
+conversely {forward}`TauCeti.SymplecticForm.isDarbouxBasis_reindex_symm_iff`). Hence Darboux bases
+exist on a finite-dimensional space ({forward}`TauCeti.SymplecticForm.exists_isDarbouxBasis`), and
+any two of them have relative determinant $`1`
+({forward}`TauCeti.SymplecticForm.IsDarbouxBasis.det_eq_one`), from the corresponding facts
+{name}`LinearMap.BilinForm.IsAlt.exists_basis_toMatrix_eq_J` and
+{name}`LinearMap.BilinForm.basis_det_eq_one_of_toMatrix_eq_J` about nondegenerate alternating forms.
+Every linear symplectomorphism of $`(V, \omega)` has determinant $`1`
+({forward}`TauCeti.SymplecticForm.IsSymplectomorphism.det_eq_one`), the specialization of
+{name}`TauCeti.BilinForm.IsIsometry.det_eq_one_of_isAlt`.
 
 In a Darboux basis, pairing with the basis vectors reads off the coordinates of a vector:
-`ω(qᵢ, v)` is its `pᵢ`-coordinate and `ω(pᵢ, v)` is minus its `qᵢ`-coordinate
-(`TauCeti.SymplecticForm.IsDarbouxBasis.apply_fst`,
-`TauCeti.SymplecticForm.IsDarbouxBasis.apply_snd`).
-Conversely, a family satisfying the Darboux relations has Gram matrix `Matrix.J` after
-relabelling (`TauCeti.SymplecticForm.apply_darbouxIndexEquiv_symm_eq_J_iff`), so it is linearly
-independent (`TauCeti.SymplecticForm.linearIndependent_of_apply_fst_snd`), and `finrank V` such
-vectors form a Darboux basis (`TauCeti.SymplecticForm.exists_isDarbouxBasis_coe_eq`). In
-particular, pairs `(xᵢ, yᵢ)` with `ω(xᵢ, yᵢ) = 1` taken from pairwise `ω`-orthogonal subspaces
-form a Darboux basis when there are `dim V / 2` of them
-(`TauCeti.SymplecticForm.exists_isDarbouxBasis_of_forall_mem`), and more generally families of
-pairs satisfying the Darboux relations, taken from pairwise `ω`-orthogonal subspaces, assemble to
-a Darboux basis (`TauCeti.SymplecticForm.exists_isDarbouxBasis_of_blocks`).
+$`\omega(q_i, v)` is its $`p_i`-coordinate and $`\omega(p_i, v)` is minus its $`q_i`-coordinate
+({forward}`TauCeti.SymplecticForm.IsDarbouxBasis.apply_fst`,
+{forward}`TauCeti.SymplecticForm.IsDarbouxBasis.apply_snd`). Conversely, a family satisfying the
+Darboux relations has Gram matrix {name}`Matrix.J` after relabelling
+({forward}`TauCeti.SymplecticForm.apply_darbouxIndexEquiv_symm_eq_J_iff`), so it is linearly
+independent ({forward}`TauCeti.SymplecticForm.linearIndependent_of_apply_fst_snd`), and
+$`\operatorname{finrank}(V)` such vectors form a Darboux basis
+({forward}`TauCeti.SymplecticForm.exists_isDarbouxBasis_coe_eq`). In particular, pairs $`(x_i, y_i)`
+with $`\omega(x_i, y_i) = 1` taken from pairwise $`\omega`-orthogonal subspaces form a Darboux basis
+when there are $`\dim V / 2` of them
+({forward}`TauCeti.SymplecticForm.exists_isDarbouxBasis_of_forall_mem`), and more generally families
+of pairs satisfying the Darboux relations, taken from pairwise $`\omega`-orthogonal subspaces,
+assemble to a Darboux basis ({forward}`TauCeti.SymplecticForm.exists_isDarbouxBasis_of_blocks`).
 
 Darboux bases are carried to Darboux bases by linear symplectomorphisms
-(`TauCeti.SymplecticForm.IsDarbouxBasis.map`), and the concatenation of Darboux bases of `ω₁` and
-`ω₂` is a Darboux basis of the direct sum `ω₁ ⊕ ω₂`
-(`TauCeti.SymplecticForm.IsDarbouxBasis.prod`).
+({forward}`TauCeti.SymplecticForm.IsDarbouxBasis.map`), and the concatenation of Darboux bases of
+$`\omega_1` and $`\omega_2` is a Darboux basis of the direct sum $`\omega_1 \oplus \omega_2`
+({forward}`TauCeti.SymplecticForm.IsDarbouxBasis.prod`).
 
 ## Main definitions
 
-* `TauCeti.SymplecticForm.IsDarbouxBasis ω b`: `b` is a Darboux basis of `(V, ω)`.
-* `TauCeti.SymplecticForm.darbouxIndexEquiv ι`: the relabelling `ι × Fin 2 ≃ ι ⊕ ι`
-  between the Darboux and the `Matrix.J` index conventions.
+* {forward_lean}`TauCeti.SymplecticForm.IsDarbouxBasis ω b`: $`b` is a Darboux basis of
+  $`(V, \omega)`.
+* {forward_lean}`TauCeti.SymplecticForm.darbouxIndexEquiv ι`: the relabelling
+  {forward_lean}`ι × Fin 2 ≃ ι ⊕ ι` between the Darboux and the {name}`Matrix.J` index conventions.
 
 ## References
 
-* D. McDuff and D. Salamon, *Introduction to Symplectic Topology*, 3rd ed., Oxford, 2017,
+* D. McDuff and D. Salamon, _Introduction to Symplectic Topology_, 3rd ed., Oxford, 2017,
   Section 2.1 (symplectic bases).
-* A. Cannas da Silva, *Lectures on Symplectic Geometry*, Lecture Notes in Mathematics 1764,
+* A. Cannas da Silva, _Lectures on Symplectic Geometry_, Lecture Notes in Mathematics 1764,
   Springer, 2001, Section 1.1.
 -/
 
@@ -83,21 +89,21 @@ namespace SymplecticForm
 
 variable {V W : Type*} [AddCommGroup V] [Module ℝ V] [AddCommGroup W] [Module ℝ W]
 
-/-- A **Darboux basis** of a symplectic vector space `(V, ω)`: a basis `(q₁, p₁, …, qₙ, pₙ)`,
-with `qᵢ = b (i, 0)` and `pᵢ = b (i, 1)`, satisfying `ω(qᵢ, qⱼ) = 0`, `ω(pᵢ, pⱼ) = 0` and
-`ω(qᵢ, pⱼ) = δᵢⱼ`. -/
+/-- A *Darboux basis* of a symplectic vector space $`(V, \omega)`: a basis
+$`(q_1, p_1, \ldots, q_n, p_n)`, with $`q_i = b (i, 0)` and $`p_i = b (i, 1)`, satisfying
+$`\omega(q_i, q_j) = 0`, $`\omega(p_i, p_j) = 0` and $`\omega(q_i, p_j) = \delta_{ij}`. -/
 structure IsDarbouxBasis (ω : SymplecticForm V) {n : ℕ} (b : Basis (Fin n × Fin 2) ℝ V) :
     Prop where
-  /-- The vectors `qᵢ` pair trivially with each other. -/
+  /-- The vectors $`q_i` pair trivially with each other. -/
   apply_fst_fst : ∀ i j, ω (b (i, 0)) (b (j, 0)) = 0
-  /-- The vectors `pᵢ` pair trivially with each other. -/
+  /-- The vectors $`p_i` pair trivially with each other. -/
   apply_snd_snd : ∀ i j, ω (b (i, 1)) (b (j, 1)) = 0
-  /-- `ω(qᵢ, pⱼ) = δᵢⱼ`. -/
+  /-- $`\omega(q_i, p_j) = \delta_{ij}`. -/
   apply_fst_snd : ∀ i j, ω (b (i, 0)) (b (j, 1)) = if i = j then 1 else 0
 
 variable {ω : SymplecticForm V} {n : ℕ} {b c : Basis (Fin n × Fin 2) ℝ V}
 
-/-- In a Darboux basis, `ω(pᵢ, qⱼ) = -δᵢⱼ`. -/
+/-- In a Darboux basis, $`\omega(p_i, q_j) = -\delta_{ij}`. -/
 theorem IsDarbouxBasis.apply_snd_fst (hb : ω.IsDarbouxBasis b) (i j : Fin n) :
     ω (b (i, 1)) (b (j, 0)) = if i = j then -1 else 0 := by
   rw [← ω.neg_eq, hb.apply_fst_snd j i]
@@ -107,8 +113,8 @@ theorem IsDarbouxBasis.apply_snd_fst (hb : ω.IsDarbouxBasis b) (i j : Fin n) :
   · exact absurd h₂.symm h₁
   · exact neg_zero
 
-/-- In a Darboux basis, pairing with `qᵢ` reads off the `pᵢ`-coordinate:
-`ω(qᵢ, v) = b.repr v (i, 1)`. -/
+/-- In a Darboux basis, pairing with $`q_i` reads off the $`p_i`-coordinate:
+$`\omega(q_i, v) = b.\operatorname{repr}(v)(i, 1)`. -/
 theorem IsDarbouxBasis.apply_fst (hb : ω.IsDarbouxBasis b) (i : Fin n) (v : V) :
     ω (b (i, 0)) v = b.repr v (i, 1) := by
   have h : ω.toBilinForm (b (i, 0)) = b.coord (i, 1) := b.ext fun ⟨j, a⟩ ↦ by
@@ -117,8 +123,8 @@ theorem IsDarbouxBasis.apply_fst (hb : ω.IsDarbouxBasis b) (i : Fin n) (v : V) 
     · simp [hb.apply_fst_snd, Finsupp.single_apply]
   exact LinearMap.congr_fun h v
 
-/-- In a Darboux basis, pairing with `pᵢ` reads off minus the `qᵢ`-coordinate:
-`ω(pᵢ, v) = -b.repr v (i, 0)`. -/
+/-- In a Darboux basis, pairing with $`p_i` reads off minus the $`q_i`-coordinate:
+$`\omega(p_i, v) = -\operatorname{repr}_b(v)(i, 0)`. -/
 theorem IsDarbouxBasis.apply_snd (hb : ω.IsDarbouxBasis b) (i : Fin n) (v : V) :
     ω (b (i, 1)) v = -b.repr v (i, 0) := by
   have h : ω.toBilinForm (b (i, 1)) = -b.coord (i, 0) := b.ext fun ⟨j, a⟩ ↦ by
@@ -127,9 +133,10 @@ theorem IsDarbouxBasis.apply_snd (hb : ω.IsDarbouxBasis b) (i : Fin n) (v : V) 
     · simp [hb.apply_snd_snd]
   exact LinearMap.congr_fun h v
 
-/-- The relabelling `(i, 0) ↦ inr i`, `(i, 1) ↦ inl i`, under which a Darboux basis becomes a
-basis in which `ω` has Mathlib's standard symplectic matrix `Matrix.J`
-(`TauCeti.SymplecticForm.isDarbouxBasis_iff_toMatrix_reindex`). -/
+/-- The relabelling $`(i, 0) \mapsto \operatorname{inr}(i)`,
+$`(i, 1) \mapsto \operatorname{inl}(i)`, under which a Darboux basis becomes a basis in which
+$`\omega` has Mathlib's standard symplectic matrix {name}`Matrix.J`
+({forward}`TauCeti.SymplecticForm.isDarbouxBasis_iff_toMatrix_reindex`). -/
 def darbouxIndexEquiv (ι : Type*) : ι × Fin 2 ≃ ι ⊕ ι where
   toFun p := if p.2 = 0 then Sum.inr p.1 else Sum.inl p.1
   invFun := Sum.elim (fun i ↦ (i, 1)) (fun i ↦ (i, 0))
@@ -159,9 +166,10 @@ theorem darbouxIndexEquiv_symm_inr {ι : Type*} (i : ι) :
     (darbouxIndexEquiv ι).symm (Sum.inr i) = (i, 0) :=
   (darbouxIndexEquiv ι).symm_apply_eq.2 (by simp [darbouxIndexEquiv])
 
-/-- **The Darboux relations as a Gram matrix.** A family with `qᵢ = v (i, 0)` and `pᵢ = v (i, 1)`
-satisfies `ω(qᵢ, qⱼ) = 0`, `ω(pᵢ, pⱼ) = 0` and `ω(qᵢ, pⱼ) = δᵢⱼ` exactly when, relabelled by
-`darbouxIndexEquiv`, its Gram matrix for `ω` is `Matrix.J`. -/
+/-- *The Darboux relations as a Gram matrix.* A family with $`q_i = v (i, 0)` and $`p_i = v (i, 1)`
+satisfies $`\omega(q_i, q_j) = 0`, $`\omega(p_i, p_j) = 0` and $`\omega(q_i, p_j) = \delta_{ij}`
+exactly when, relabelled by {name}`darbouxIndexEquiv`, its Gram matrix for {lean}`ω` is
+{name}`Matrix.J`. -/
 theorem apply_darbouxIndexEquiv_symm_eq_J_iff {v : Fin n × Fin 2 → V} :
     (∀ x y, ω.toBilinForm (v ((darbouxIndexEquiv (Fin n)).symm x))
         (v ((darbouxIndexEquiv (Fin n)).symm y)) = Matrix.J (Fin n) ℝ x y) ↔
@@ -183,8 +191,8 @@ theorem apply_darbouxIndexEquiv_symm_eq_J_iff {v : Fin n × Fin 2 → V} :
     · exact h₃ i j
     · exact h₁ i j
 
-/-- A basis is a Darboux basis exactly when, relabelled by `darbouxIndexEquiv`, it is a basis in
-which the matrix of `ω` is `Matrix.J`. -/
+/-- A basis is a Darboux basis exactly when, relabelled by {name}`darbouxIndexEquiv`, it is a basis
+in which the matrix of {lean}`ω` is {name}`Matrix.J`. -/
 theorem isDarbouxBasis_iff_toMatrix_reindex :
     ω.IsDarbouxBasis b ↔
       LinearMap.BilinForm.toMatrix (b.reindex (darbouxIndexEquiv (Fin n))) ω.toBilinForm =
@@ -193,8 +201,8 @@ theorem isDarbouxBasis_iff_toMatrix_reindex :
     apply_darbouxIndexEquiv_symm_eq_J_iff]
   exact ⟨fun ⟨h₁, h₂, h₃⟩ ↦ ⟨h₁, h₂, h₃⟩, fun ⟨h₁, h₂, h₃⟩ ↦ ⟨h₁, h₂, h₃⟩⟩
 
-/-- A basis `d` indexed by `Fin n ⊕ Fin n`, relabelled by `darbouxIndexEquiv`, is a Darboux basis
-exactly when the matrix of `ω` in `d` is `Matrix.J`. -/
+/-- A basis {lean}`d` indexed by {lean}`Fin n ⊕ Fin n`, relabelled by {name}`darbouxIndexEquiv`, is
+a Darboux basis exactly when the matrix of {lean}`ω` in {lean}`d` is {name}`Matrix.J`. -/
 theorem isDarbouxBasis_reindex_symm_iff {d : Basis (Fin n ⊕ Fin n) ℝ V} :
     ω.IsDarbouxBasis (d.reindex (darbouxIndexEquiv (Fin n)).symm) ↔
       LinearMap.BilinForm.toMatrix d ω.toBilinForm = Matrix.J (Fin n) ℝ := by
@@ -203,14 +211,15 @@ theorem isDarbouxBasis_reindex_symm_iff {d : Basis (Fin n ⊕ Fin n) ℝ V} :
       simp only [Basis.reindex_apply, Equiv.symm_symm, Equiv.apply_symm_apply]
   rw [isDarbouxBasis_iff_toMatrix_reindex, hd]
 
-/-- **Darboux bases exist**: every finite-dimensional symplectic vector space has a Darboux
+/-- *Darboux bases exist*: every finite-dimensional symplectic vector space has a Darboux
 basis. -/
 theorem exists_isDarbouxBasis [FiniteDimensional ℝ V] (ω : SymplecticForm V) :
     ∃ (n : ℕ) (b : Basis (Fin n × Fin 2) ℝ V), ω.IsDarbouxBasis b := by
   obtain ⟨n, b, hb⟩ := ω.isAlt.exists_basis_toMatrix_eq_J ω.nondegenerate
   exact ⟨n, b.reindex (darbouxIndexEquiv (Fin n)).symm, isDarbouxBasis_reindex_symm_iff.2 hb⟩
 
-/-- A Darboux basis exists for any prescribed number `n` of pairs with `finrank ℝ V = n * 2`. -/
+/-- A Darboux basis exists for any prescribed number {lean}`n` of pairs with
+{lean}`finrank ℝ V = n * 2`. -/
 theorem exists_isDarbouxBasis_of_finrank_eq [FiniteDimensional ℝ V] (ω : SymplecticForm V)
     (hn : finrank ℝ V = n * 2) : ∃ b : Basis (Fin n × Fin 2) ℝ V, ω.IsDarbouxBasis b := by
   obtain ⟨m, b, hb⟩ := ω.exists_isDarbouxBasis
@@ -220,11 +229,11 @@ theorem exists_isDarbouxBasis_of_finrank_eq [FiniteDimensional ℝ V] (ω : Symp
     omega
   exact ⟨b, hb⟩
 
-/-- **Families satisfying the Darboux relations are linearly independent.** If the vectors
-`qᵢ = v (i, 0)` and `pᵢ = v (i, 1)` satisfy `ω(qᵢ, qⱼ) = 0`, `ω(pᵢ, pⱼ) = 0` and
-`ω(qᵢ, pⱼ) = δᵢⱼ`, then, relabelled by `darbouxIndexEquiv`, their Gram matrix is `Matrix.J`
-(`TauCeti.SymplecticForm.apply_darbouxIndexEquiv_symm_eq_J_iff`), so the family is linearly
-independent. -/
+/-- *Families satisfying the Darboux relations are linearly independent.* If the vectors
+$`q_i = v (i, 0)` and $`p_i = v (i, 1)` satisfy $`\omega(q_i, q_j) = 0`, $`\omega(p_i, p_j) = 0` and
+$`\omega(q_i, p_j) = \delta_{ij}`, then, relabelled by {name}`darbouxIndexEquiv`, their Gram matrix
+is {name}`Matrix.J` ({name}`TauCeti.SymplecticForm.apply_darbouxIndexEquiv_symm_eq_J_iff`), so the
+family is linearly independent. -/
 theorem linearIndependent_of_apply_fst_snd {v : Fin n × Fin 2 → V}
     (h₁ : ∀ i j, ω (v (i, 0)) (v (j, 0)) = 0) (h₂ : ∀ i j, ω (v (i, 1)) (v (j, 1)) = 0)
     (h₃ : ∀ i j, ω (v (i, 0)) (v (j, 1)) = if i = j then 1 else 0) : LinearIndependent ℝ v :=
@@ -232,9 +241,9 @@ theorem linearIndependent_of_apply_fst_snd {v : Fin n × Fin 2 → V}
     ω.toBilinForm.linearIndependent_of_apply_eq_J <|
       apply_darbouxIndexEquiv_symm_eq_J_iff.2 ⟨h₁, h₂, h₃⟩
 
-/-- **Darboux bases from the Darboux relations.** A family of `finrank ℝ V = n * 2` vectors
-`qᵢ = v (i, 0)`, `pᵢ = v (i, 1)` with `ω(qᵢ, qⱼ) = 0`, `ω(pᵢ, pⱼ) = 0` and `ω(qᵢ, pⱼ) = δᵢⱼ` is a
-Darboux basis. -/
+/-- *Darboux bases from the Darboux relations.* A family of {lean}`finrank ℝ V = n * 2` vectors
+$`q_i = v (i, 0)`, $`p_i = v (i, 1)` with $`\omega(q_i, q_j) = 0`, $`\omega(p_i, p_j) = 0` and
+$`\omega(q_i, p_j) = \delta_{ij}` is a Darboux basis. -/
 theorem exists_isDarbouxBasis_coe_eq [FiniteDimensional ℝ V] (hn : finrank ℝ V = n * 2)
     {v : Fin n × Fin 2 → V}
     (h₁ : ∀ i j, ω (v (i, 0)) (v (j, 0)) = 0) (h₂ : ∀ i j, ω (v (i, 1)) (v (j, 1)) = 0)
@@ -246,10 +255,11 @@ theorem exists_isDarbouxBasis_coe_eq [FiniteDimensional ℝ V] (hn : finrank ℝ
     coe_basisOfLinearIndependentOfCardEqFinrank' v hv hcard⟩ <;>
     simpa only [coe_basisOfLinearIndependentOfCardEqFinrank']
 
-/-- **Darboux bases from orthogonal blocks.** Let `G j` be pairwise `ω`-orthogonal subspaces, and
-for each `j` let `v j` be `m j` pairs of vectors of `G j` satisfying the Darboux relations. If
-`finrank ℝ V = n * 2` and `e` enumerates the pairs of all the blocks, these pairs form a Darboux
-basis of `V`, the `i`-th pair of the `j`-th block in position `e ⟨j, i⟩`. -/
+/-- *Darboux bases from orthogonal blocks.* Let $`G(j)` be pairwise {lean}`ω`-orthogonal subspaces,
+and for each $`j` let $`v(j)` be $`m(j)` pairs of vectors of $`G(j)` satisfying the Darboux
+relations. If {lean}`finrank ℝ V = n * 2` and {lean}`e` enumerates the pairs of all the blocks,
+these pairs form a Darboux basis of {lean}`V`, the $`i`-th pair of the $`j`-th block in position
+$`e \langle j, i\rangle`. -/
 theorem exists_isDarbouxBasis_of_blocks [FiniteDimensional ℝ V] {κ : Type*} {m : κ → ℕ}
     (e : (Σ j, Fin (m j)) ≃ Fin n) (hn : finrank ℝ V = n * 2) {G : κ → Submodule ℝ V}
     (hG : Pairwise fun k l ↦ ∀ v ∈ G k, ∀ w ∈ G l, ω v w = 0) {v : ∀ j, Fin (m j) × Fin 2 → V}
@@ -281,10 +291,10 @@ theorem exists_isDarbouxBasis_of_blocks [FiniteDimensional ℝ V] {κ : Type*} {
     · simpa [hjj'] using hG hjj' _ (hv _ _) _ (hv _ _)
   exact ⟨b, hb, fun j i c ↦ by rw [hbw, hw]⟩
 
-/-- **Darboux bases from orthogonal pairs.** Pairs `(xₖ, yₖ)` with `ω(xₖ, yₖ) = 1`, taken from
-pairwise `ω`-orthogonal subspaces `Gₖ`, form a Darboux basis `(x₁, y₁, …, xₙ, yₙ)` when
-`finrank ℝ V = n * 2`. This is `TauCeti.SymplecticForm.exists_isDarbouxBasis_of_blocks` with one
-pair in each block. -/
+/-- *Darboux bases from orthogonal pairs.* Pairs $`(x_k, y_k)` with $`\omega(x_k, y_k) = 1`, taken
+from pairwise {lean}`ω`-orthogonal subspaces $`G_k`, form a Darboux basis
+$`(x_1, y_1, \ldots, x_n, y_n)` when {lean}`finrank ℝ V = n * 2`. This is
+{name}`TauCeti.SymplecticForm.exists_isDarbouxBasis_of_blocks` with one pair in each block. -/
 theorem exists_isDarbouxBasis_of_forall_mem [FiniteDimensional ℝ V] (hn : finrank ℝ V = n * 2)
     {G : Fin n → Submodule ℝ V} (hG : Pairwise fun k l ↦ ∀ v ∈ G k, ∀ w ∈ G l, ω v w = 0)
     {x y : Fin n → V} (hx : ∀ k, x k ∈ G k) (hy : ∀ k, y k ∈ G k)
@@ -298,8 +308,8 @@ theorem exists_isDarbouxBasis_of_forall_mem [FiniteDimensional ℝ V] (hn : finr
     (fun k i i' ↦ by simp [Subsingleton.elim i i', hxy])
   exact ⟨b, hb, fun k ↦ by simpa using hbv k 0 0, fun k ↦ by simpa using hbv k 0 1⟩
 
-/-- **Darboux bases have unit relative determinant**: the change of basis between two Darboux
-bases of `(V, ω)` is a symplectic matrix, of determinant `1`. -/
+/-- *Darboux bases have unit relative determinant*: the change of basis between two Darboux
+bases of $`(V, \omega)` is a symplectic matrix, of determinant $`1`. -/
 theorem IsDarbouxBasis.det_eq_one (hb : ω.IsDarbouxBasis b) (hc : ω.IsDarbouxBasis c) :
     b.det c = 1 := by
   have h := LinearMap.BilinForm.basis_det_eq_one_of_toMatrix_eq_J
@@ -313,16 +323,16 @@ theorem IsDarbouxBasis.map {ω' : SymplecticForm W} {e : V ≃ₗ[ℝ] W}
   refine ⟨fun i j ↦ ?_, fun i j ↦ ?_, fun i j ↦ ?_⟩ <;> simp only [Basis.map_apply, he.apply]
   exacts [hb.apply_fst_fst i j, hb.apply_snd_snd i j, hb.apply_fst_snd i j]
 
-/-- **Linear symplectomorphisms have determinant one.** On an infinite-dimensional space the
-determinant is `1` by convention. -/
+/-- *Linear symplectomorphisms have determinant one.* On an infinite-dimensional space the
+determinant is $`1` by convention. -/
 theorem IsSymplectomorphism.det_eq_one {e : V ≃ₗ[ℝ] V}
     (he : IsSymplectomorphism ω ω e) : LinearMap.det (e : V →ₗ[ℝ] V) = 1 :=
   BilinForm.IsIsometry.det_eq_one_of_isAlt ω.isAlt ω.nondegenerate
     (BilinForm.isIsometry_iff.2 he.apply)
 
-/-- **Darboux bases of a direct sum.** The concatenation of a Darboux basis `b` of `ω₁` and a
-Darboux basis `c` of `ω₂`, listing the pairs of `b` before those of `c`, is a Darboux basis of
-`ω₁ ⊕ ω₂`. -/
+/-- *Darboux bases of a direct sum.* The concatenation of a Darboux basis {lean}`b` of {lean}`ω₁`
+and a Darboux basis {lean}`c` of {lean}`ω₂`, listing the pairs of {lean}`b` before those of
+{lean}`c`, is a Darboux basis of $`\omega_1 \oplus \omega_2`. -/
 theorem IsDarbouxBasis.prod {ω₁ : SymplecticForm V} {ω₂ : SymplecticForm W} {m k : ℕ}
     {b : Basis (Fin m × Fin 2) ℝ V} {c : Basis (Fin k × Fin 2) ℝ W}
     (hb : ω₁.IsDarbouxBasis b) (hc : ω₂.IsDarbouxBasis c) :

@@ -14,6 +14,9 @@ public import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
 import Mathlib.Analysis.Normed.Operator.Banach
 import TauCeti.Analysis.Calculus.ContinuousLinearMapInverse
 import Mathlib.Geometry.Manifold.Algebra.LieGroup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth compatible Cayley interpolation
@@ -25,28 +28,30 @@ linear maps. This is needed when
 extending prescribed almost complex structures across collars: convex interpolation must be
 smooth as well as pointwise compatible.
 
-`SymplecticForm.Compatible.cayleyInterp` interpolates from a compatible structure towards a
-tame one with any weight in `[0, 1]`, by scaling the endpoint's Cayley coordinate; it stays tame,
-and stays compatible when the endpoint is compatible.
-`SymplecticForm.Compatible.cayleyPath` is this interpolation with weight `smoothTransition t`. It
-joins a compatible structure to any tame structure
-through tame structures, and to any compatible structure through compatible structures. It is
-constant for parameters at most zero and at least one, and is smooth on the whole real line.
-Thus its endpoint jets of every positive order vanish. Smoothness is also proved jointly with
-external parameters for families expressed in Cayley coordinates. In operator-norm coordinates
-the path is the rational expression `TauCeti.cayleyPathFormula` in its two endpoints, which
-commutes with algebra isomorphisms, and hence with conjugation by linear isomorphisms
-intertwining the endpoints, and is smooth jointly in the parameter and both endpoints wherever
-its denominators are invertible.
-Over a manifold of parameters, `SymplecticForm.Compatible.contMDiffAt_cayleyEquiv_symm` shows
-that the inverse chart preserves smoothness, and conversely
-`SymplecticForm.Tames.contMDiffAt_cayley` shows that the forward chart sends a smooth family of
-tame structures to a smooth family of Cayley coordinates. These are linear, fixed-form
-statements; no extension theorem for sections of a tangent bundle is asserted here.
+{forward (full := TauCeti.SymplecticForm.Compatible.cayleyInterp)}`SymplecticForm.Compatible.cayleyInterp`
+interpolates from a compatible structure towards a tame one with any weight in $`[0, 1]`, by scaling
+the endpoint's Cayley coordinate; it stays tame, and stays compatible when the endpoint is
+compatible.
+{forward (full := TauCeti.SymplecticForm.Compatible.cayleyPath)}`SymplecticForm.Compatible.cayleyPath`
+is this interpolation with weight $`\operatorname{smoothTransition}(t)`. It joins a compatible
+structure to any tame structure through tame structures, and to any compatible structure through
+compatible structures. It is constant for parameters at most zero and at least one, and is smooth on
+the whole real line. Thus its endpoint jets of every positive order vanish. Smoothness is also
+proved jointly with external parameters for families expressed in Cayley coordinates. In
+operator-norm coordinates the path is the rational expression {forward}`TauCeti.cayleyPathFormula`
+in its two endpoints, which commutes with algebra isomorphisms, and hence with conjugation by linear
+isomorphisms intertwining the endpoints, and is smooth jointly in the parameter and both endpoints
+wherever its denominators are invertible. Over a manifold of parameters,
+{forward (full := TauCeti.SymplecticForm.Compatible.contMDiffAt_cayleyEquiv_symm)}`SymplecticForm.Compatible.contMDiffAt_cayleyEquiv_symm`
+shows that the inverse chart preserves smoothness, and conversely
+{forward (full := TauCeti.SymplecticForm.Tames.contMDiffAt_cayley)}`SymplecticForm.Tames.contMDiffAt_cayley`
+shows that the forward chart sends a smooth family of tame structures to a smooth family of Cayley
+coordinates. These are linear, fixed-form statements; no extension theorem for sections of a tangent
+bundle is asserted here.
 
 ## References
 
-* D. McDuff and D. Salamon, *Introduction to Symplectic Topology*, third edition,
+* D. McDuff and D. Salamon, _Introduction to Symplectic Topology_, third edition,
   Section 2.5 (the Cayley chart on compatible complex structures).
 -/
 
@@ -62,8 +67,8 @@ section Formula
 
 variable {R : Type*} [Ring R] [Algebra ℝ R]
 
-/-- The point at parameter `b` of the Cayley segment from `A` to `B`, that is
-`A (1 + b C)(1 - b C)⁻¹` for the Cayley coordinate `C` of `B` relative to `A`. -/
+/-- The point at parameter {lean}`b` of the Cayley segment from {lean}`A` to {lean}`B`, that is
+$`A (1 + b C)(1 - b C)^{-1}` for the Cayley coordinate $`C` of {lean}`B` relative to {lean}`A`. -/
 def cayleyPathFormula (b : ℝ) (A B : R) : R :=
   A * (1 + b • cayleyFormula A B) * Ring.inverse (1 - b • cayleyFormula A B)
 
@@ -80,22 +85,22 @@ theorem map_cayleyPathFormula {S F : Type*} [Ring S] [Algebra ℝ S] [EquivLike 
     map_cayleyFormula]
 
 omit [Algebra ℝ R] in
-/-- The first denominator `1 - A B` of the Cayley path expression is invertible after applying a
-ring isomorphism exactly when it is invertible before. -/
+/-- The first denominator {lean}`1 - A * B` of the Cayley path expression is invertible after
+applying a ring isomorphism exactly when it is invertible before. -/
 theorem isUnit_one_sub_map_mul_map_iff {S F : Type*} [Ring S] [EquivLike F R S]
     [RingEquivClass F R S] (f : F) {A B : R} : IsUnit (1 - f A * f B) ↔ IsUnit (1 - A * B) := by
   rw [← map_mul, ← map_one f, ← map_sub, isUnit_map_iff]
 
-/-- The second denominator `1 - b C` of the Cayley path expression, for the Cayley coordinate `C`
-of `B` relative to `A`, is invertible after applying an algebra isomorphism exactly when it is
-invertible before. -/
+/-- The second denominator $`1 - b C` of the Cayley path expression, for the Cayley coordinate $`C`
+of {lean}`B` relative to {lean}`A`, is invertible after applying an algebra isomorphism exactly when
+it is invertible before. -/
 theorem isUnit_one_sub_smul_cayleyFormula_map_iff {S F : Type*} [Ring S] [Algebra ℝ S]
     [EquivLike F R S] [AlgEquivClass F ℝ R S] (f : F) {b : ℝ} {A B : R} :
     IsUnit (1 - b • cayleyFormula (f A) (f B)) ↔ IsUnit (1 - b • cayleyFormula A B) := by
   rw [← map_cayleyFormula, ← map_smul, ← map_one f, ← map_sub, isUnit_map_iff]
 
-/-- The Cayley coordinate expression `-(1 + A B)(1 - A B)⁻¹` is smooth in both arguments at any
-point where its denominator `1 - A B` is invertible. -/
+/-- The Cayley coordinate expression $`-(1 + A B)(1 - A B)^{-1}` is smooth in both arguments at any
+point where its denominator {lean}`1 - A * B` is invertible. -/
 theorem contDiffAt_cayleyFormula {R : Type*} [NormedRing R] [NormedAlgebra ℝ R]
     [CompleteSpace R] {n : WithTop ℕ∞} {A B : R} (h : IsUnit (1 - A * B)) :
     ContDiffAt ℝ n (fun q : R × R ↦ cayleyFormula q.1 q.2) (A, B) := by
@@ -120,8 +125,8 @@ end Formula
 
 end TauCeti
 
-/-- A continuous linear equivalence `e` which intertwines `A` with `A'` and `B` with `B'`
-intertwines their Cayley path expressions. -/
+/-- A continuous linear equivalence {lean}`e` which intertwines {lean}`A` with {lean}`A'` and
+{lean}`B` with {lean}`B'` intertwines their Cayley path expressions. -/
 theorem ContinuousLinearEquiv.apply_cayleyPathFormula_apply {V W : Type*} [NormedAddCommGroup V]
     [NormedSpace ℝ V] [NormedAddCommGroup W] [NormedSpace ℝ W] (e : V ≃L[ℝ] W) (b : ℝ)
     {A B : V →L[ℝ] V} {A' B' : W →L[ℝ] W} (hA : ∀ v, e (A v) = A' (e v))
@@ -222,8 +227,9 @@ variable {E G N : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topological
   {I : ModelWithCorners ℝ E G} [TopologicalSpace N] [ChartedSpace G N]
 
 omit [FiniteDimensional ℝ V] in
-/-- The Cayley formula `-(1 + A B)(1 - A B)⁻¹` of two families of endomorphisms on a manifold
-which are `C^n` at a point `p` is `C^n` at `p` when `1 - A p * B p` is a unit. -/
+/-- The Cayley formula $`-(1 + A B)(1 - A B)^{-1}` of two families of endomorphisms on a manifold
+which are $`C^n` at a point {lean}`p` is $`C^n` at {lean}`p` when {lean}`1 - A p * B p` is a unit.
+-/
 theorem contMDiffAt_cayleyFormula_of_isUnit [CompleteSpace V] {A B : N → V →L[ℝ] V}
     {n : WithTop ℕ∞} {p : N}
     (hA : ContMDiffAt I 𝓘(ℝ, V →L[ℝ] V) n A p) (hB : ContMDiffAt I 𝓘(ℝ, V →L[ℝ] V) n B p)
@@ -238,8 +244,9 @@ theorem contMDiffAt_cayleyFormula_of_isUnit [CompleteSpace V] {A B : N → V →
   exact (((contMDiffAt_const.add (hA.clm_comp hB)).clm_comp hi).neg)
 
 omit [FiniteDimensional ℝ V] in
-/-- The inverse Cayley expression `A (1 + C)(1 - C)⁻¹` of two families of endomorphisms on a
-manifold which are `C^n` at a point `p` is `C^n` at `p` when `1 - C p` is a unit. -/
+/-- The inverse Cayley expression $`A (1 + C)(1 - C)^{-1}` of two families of endomorphisms on a
+manifold which are $`C^n` at a point {lean}`p` is $`C^n` at {lean}`p` when {lean}`1 - C p` is a
+unit. -/
 theorem contMDiffAt_mul_one_add_ringInverse [CompleteSpace V] {A C : N → V →L[ℝ] V}
     {n : WithTop ℕ∞} {p : N}
     (hA : ContMDiffAt I 𝓘(ℝ, V →L[ℝ] V) n A p) (hC : ContMDiffAt I 𝓘(ℝ, V →L[ℝ] V) n C p)
@@ -252,9 +259,10 @@ theorem contMDiffAt_mul_one_add_ringInverse [CompleteSpace V] {A C : N → V →
     (contMDiffAt_const.sub hC)
   exact (hA.clm_comp ((contMDiffAt_const (c := (1 : V →L[ℝ] V))).add hC)).clm_comp hi
 
-/-- The forward Cayley chart `J ↦ -(1 + J₀ J)(1 - J₀ J)⁻¹` relative to an `ω`-tame `J₀` sends a
-family of structures on a manifold which is `C^n` at a point `p`, where it is `ω`-tame, to a
-family of Cayley coordinates which is `C^n` at `p`: the denominator `1 - J₀ J p` is invertible. -/
+/-- The forward Cayley chart $`J \mapsto -(1 + J_0 J)(1 - J_0 J)^{-1}` relative to an {lean}`ω`-tame
+{lean}`J₀` sends a family of structures on a manifold which is $`C^n` at a point {lean}`p`, where it
+is {lean}`ω`-tame, to a family of Cayley coordinates which is $`C^n` at {lean}`p`: the denominator
+$`1 - J_0 J p` is invertible. -/
 theorem Tames.contMDiffAt_cayley (h₀ : ω.Tames J₀) {J : N → AlmostComplexStructure V}
     {n : WithTop ℕ∞} {p : N} (hJp : ω.Tames (J p))
     (hJs : ContMDiffAt I 𝓘(ℝ, V →L[ℝ] V) n
@@ -280,10 +288,11 @@ theorem Tames.contMDiffAt_cayley (h₀ : ω.Tames J₀) {J : N → AlmostComplex
     (f := j) hJs
 
 open Topology in
-/-- A family of structures on a manifold which near a point `p` are `ω`-tame, with Cayley
-coordinates relative to an `ω`-tame `J₀` given by a family of continuous endomorphisms which is
-`C^n` at `p`, is `C^n` at `p`. Unlike `SymplecticForm.Compatible.contMDiffAt_cayleyEquiv_symm`,
-nothing is assumed away from a neighbourhood of `p`. -/
+/-- A family of structures on a manifold which near a point {lean}`p` are {lean}`ω`-tame, with
+Cayley coordinates relative to an {lean}`ω`-tame {lean}`J₀` given by a family of continuous
+endomorphisms which is $`C^n` at {lean}`p`, is $`C^n` at {lean}`p`. Unlike
+{forward}`SymplecticForm.Compatible.contMDiffAt_cayleyEquiv_symm`, nothing is assumed away from a
+neighbourhood of {lean}`p`. -/
 theorem Tames.contMDiffAt_of_eventually_cayley_eq (h₀ : ω.Tames J₀)
     {f : N → AlmostComplexStructure V} {C : N → V →L[ℝ] V} {n : WithTop ℕ∞} {p : N}
     (hf : ∀ᶠ y in 𝓝 p, ω.Tames (f y)) (hCs : ContMDiffAt I 𝓘(ℝ, V →L[ℝ] V) n C p)
@@ -309,9 +318,9 @@ theorem Tames.contMDiffAt_of_eventually_cayley_eq (h₀ : ω.Tames J₀)
   rw [← he]
   exact (key hy hyC).2
 
-/-- The inverse Cayley chart relative to an `ω`-compatible `J₀` sends a family in the tame Cayley
-ball, parameterized by a manifold and `C^n` at a point `p`, to a family of tame structures which is
-`C^n` at `p`. -/
+/-- The inverse Cayley chart relative to an {lean}`ω`-compatible {lean}`J₀` sends a family in the
+tame Cayley ball, parameterized by a manifold and $`C^n` at a point {lean}`p`, to a family of tame
+structures which is $`C^n` at {lean}`p`. -/
 theorem Compatible.contMDiffAt_cayleyEquiv_symm (h₀ : ω.Compatible J₀)
     {C : N → V →L[ℝ] V} (hC : ∀ y, (C y).toLinearMap ∈ ω.cayleyBall J₀)
     {n : WithTop ℕ∞} {p : N} (hCs : ContMDiffAt I 𝓘(ℝ, V →L[ℝ] V) n C p) :
@@ -321,10 +330,10 @@ theorem Compatible.contMDiffAt_cayleyEquiv_symm (h₀ : ω.Compatible J₀)
     (h₀.cayleyEquiv.symm _).property) hCs (Filter.Eventually.of_forall fun y => by
       rw [← h₀.cayleyEquiv_apply_coe, Equiv.apply_symm_apply])
 
-/-- A family of `ω`-tame structures on a manifold whose Cayley coordinates relative to an
-`ω`-compatible `J₀` are `C^n` at a point `p` is itself `C^n` at `p`: it is the inverse Cayley chart
-applied to its Cayley coordinates. This is the converse of
-`TauCeti.SymplecticForm.Tames.contMDiffAt_cayley`. -/
+/-- A family of {lean}`ω`-tame structures on a manifold whose Cayley coordinates relative to an
+{lean}`ω`-compatible {lean}`J₀` are $`C^n` at a point {lean}`p` is itself $`C^n` at {lean}`p`: it is
+the inverse Cayley chart applied to its Cayley coordinates. This is the converse of
+{name}`TauCeti.SymplecticForm.Tames.contMDiffAt_cayley`. -/
 theorem Compatible.contMDiffAt_of_contMDiffAt_cayley (h₀ : ω.Compatible J₀)
     {J : N → AlmostComplexStructure V} (hJ : ∀ y, ω.Tames (J y)) {n : WithTop ℕ∞} {p : N}
     (hCs : ContMDiffAt I 𝓘(ℝ, V →L[ℝ] V) n
@@ -346,8 +355,8 @@ theorem Compatible.contMDiffAt_of_contMDiffAt_cayley (h₀ : ω.Compatible J₀)
   rw [hfun]
   exact h₀.contMDiffAt_cayleyEquiv_symm hC hCs
 
-/-- The forward Cayley chart relative to an `ω`-tame `J₀` sends a `C^n` family of `ω`-tame
-structures on a manifold to a `C^n` family of Cayley coordinates. -/
+/-- The forward Cayley chart relative to an {lean}`ω`-tame {lean}`J₀` sends a $`C^n` family of
+{lean}`ω`-tame structures on a manifold to a $`C^n` family of Cayley coordinates. -/
 theorem Tames.contMDiff_cayley (h₀ : ω.Tames J₀) {J : N → AlmostComplexStructure V}
     {n : WithTop ℕ∞} (hJ : ∀ y, ω.Tames (J y))
     (hJs : ContMDiff I 𝓘(ℝ, V →L[ℝ] V) n
@@ -356,9 +365,9 @@ theorem Tames.contMDiff_cayley (h₀ : ω.Tames J₀) {J : N → AlmostComplexSt
       (fun y => LinearMap.toContinuousLinearMap (J₀.cayley (J y))) :=
   fun p => h₀.contMDiffAt_cayley (hJ p) (hJs p)
 
-/-- A family of `ω`-tame structures on a manifold whose Cayley coordinates relative to an
-`ω`-compatible `J₀` are `C^n` is itself `C^n`. This is the converse of
-`TauCeti.SymplecticForm.Tames.contMDiff_cayley`. -/
+/-- A family of {lean}`ω`-tame structures on a manifold whose Cayley coordinates relative to an
+{lean}`ω`-compatible {lean}`J₀` are $`C^n` is itself $`C^n`. This is the converse of
+{name}`TauCeti.SymplecticForm.Tames.contMDiff_cayley`. -/
 theorem Compatible.contMDiff_of_contMDiff_cayley (h₀ : ω.Compatible J₀)
     {J : N → AlmostComplexStructure V} (hJ : ∀ y, ω.Tames (J y)) {n : WithTop ℕ∞}
     (hCs : ContMDiff I 𝓘(ℝ, V →L[ℝ] V) n
@@ -369,8 +378,8 @@ theorem Compatible.contMDiff_of_contMDiff_cayley (h₀ : ω.Compatible J₀)
 
 end Manifold
 
-/-- Interpolate from `J₀` to a tame `J₁` by multiplying the Cayley coordinate of `J₁` by a
-weight `b ∈ [0, 1]`. -/
+/-- Interpolate from {lean}`J₀` to a tame {lean}`J₁` by multiplying the Cayley coordinate of
+{lean}`J₁` by a weight $`b \in [0, 1]`. -/
 def Compatible.cayleyInterp (h₀ : ω.Compatible J₀) (h₁ : ω.Tames J₁)
     {b : ℝ} (hb : b ∈ Icc 0 1) : AlmostComplexStructure V :=
   (h₀.cayleyEquiv.symm
@@ -419,13 +428,14 @@ theorem Compatible.cayleyInterp_self (h₀ : ω.Compatible J₀) (h₁ : ω.Tame
     {b : ℝ} (hb : b ∈ Icc 0 1) : h₀.cayleyInterp h₁ hb = J₀ := by
   exact h₀.eq_of_cayley_eq (h₀.tames_cayleyInterp h₁ _) h₀.tames (by simp)
 
-/-- A smooth, collar-constant path from a compatible `J₀` to a tame `J₁` through tame structures,
-obtained by multiplying the Cayley coordinate of `J₁` by `smoothTransition t`. -/
+/-- A smooth, collar-constant path from a compatible {lean}`J₀` to a tame {lean}`J₁` through tame
+structures, obtained by multiplying the Cayley coordinate of {lean}`J₁` by
+{lean}`smoothTransition t`. -/
 def Compatible.cayleyPath (h₀ : ω.Compatible J₀) (h₁ : ω.Tames J₁) (t : ℝ) :
     AlmostComplexStructure V :=
   h₀.cayleyInterp h₁ ⟨smoothTransition.nonneg t, smoothTransition.le_one t⟩
 
-/-- Every structure on the path is tamed by `ω`. -/
+/-- Every structure on the path is tamed by {lean}`ω`. -/
 theorem Compatible.tames_cayleyPath (h₀ : ω.Compatible J₀) (h₁ : ω.Tames J₁) (t : ℝ) :
     ω.Tames (h₀.cayleyPath h₁ t) :=
   h₀.tames_cayleyInterp h₁ _
@@ -450,7 +460,7 @@ theorem Compatible.cayleyPath_eq_compatibleCayleyEquiv_symm
       Compatible.cayleyEquiv_symm_apply_toLinearMap,
       Compatible.compatibleCayleyEquiv_symm_apply_toLinearMap]
 
-/-- The cutoff-scaled Cayley coordinate of `J₁`, as a continuous endomorphism, lies in the
+/-- The cutoff-scaled Cayley coordinate of {lean}`J₁`, as a continuous endomorphism, lies in the
 compatible Cayley ball. -/
 theorem Compatible.smoothTransition_smul_cayley_mem_compatibleCayleyBall
     (h₀ : ω.Compatible J₀) (h₁ : ω.Compatible J₁) (t : ℝ) :
@@ -507,16 +517,16 @@ section Coordinates
 
 variable {A B : V →L[ℝ] V}
 
-/-- For two tame structures, `1 - J₀ J₁` is invertible among continuous endomorphisms. -/
+/-- For two tame structures, $`1 - J_0 J_1` is invertible among continuous endomorphisms. -/
 theorem Tames.isUnit_one_sub_mul_of_toLinearMap (h₀ : ω.Tames J₀) (h₁ : ω.Tames J₁)
     (hA : A.toLinearMap = J₀.toLinearMap) (hB : B.toLinearMap = J₁.toLinearMap) :
     IsUnit (1 - A * B) := by
   rw [ContinuousLinearMap.isUnit_iff_isUnit_toLinearMap]
   simpa [hA, hB] using h₀.isUnit_one_sub_mul h₁
 
-/-- In operator-norm coordinates, the tame structure whose Cayley coordinate at `J₀` is `b` times
-that of a tame `J₁`, for `|b| ≤ 1`, is `J₀ (1 + b C)(1 - b C)⁻¹`, where `C` is the Cayley
-coordinate of `J₁`. -/
+/-- In operator-norm coordinates, the tame structure whose Cayley coordinate at {lean}`J₀` is
+{lean}`b` times that of a tame {lean}`J₁`, for $`|b| \le 1`, is $`J_0 (1 + b C)(1 - b C)^{-1}`,
+where $`C` is the Cayley coordinate of {lean}`J₁`. -/
 theorem Compatible.toContinuousLinearMap_cayleyEquiv_symm_smul_cayley (h₀ : ω.Compatible J₀)
     (h₁ : ω.Tames J₁) {b : ℝ} (hb : |b| ≤ 1) (hA : A.toLinearMap = J₀.toLinearMap)
     (hB : B.toLinearMap = J₁.toLinearMap) :
@@ -537,7 +547,7 @@ theorem Compatible.toContinuousLinearMap_cayleyEquiv_symm_smul_cayley (h₀ : ω
     J₀.toContinuousLinearMap_cayley J₁ hA hB, hA']
 
 /-- In operator-norm coordinates, Cayley interpolation is the rational expression
-`cayleyPathFormula` with the same weight and endpoints. -/
+{name}`cayleyPathFormula` with the same weight and endpoints. -/
 theorem Compatible.toContinuousLinearMap_cayleyInterp (h₀ : ω.Compatible J₀)
     (h₁ : ω.Tames J₁) {b : ℝ} (hb : b ∈ Icc 0 1)
     (hA : A.toLinearMap = J₀.toLinearMap) (hB : B.toLinearMap = J₁.toLinearMap) :
@@ -546,9 +556,9 @@ theorem Compatible.toContinuousLinearMap_cayleyInterp (h₀ : ω.Compatible J₀
   h₀.toContinuousLinearMap_cayleyEquiv_symm_smul_cayley h₁
     (by simpa only [abs_of_nonneg hb.1] using hb.2) hA hB
 
-/-- In operator-norm coordinates, the Cayley path from `J₀` to `J₁` at time `t` is
-`J₀ (1 + β C)(1 - β C)⁻¹`, where `C` is the Cayley coordinate of `J₁` and
-`β = smoothTransition t`. -/
+/-- In operator-norm coordinates, the Cayley path from {lean}`J₀` to {lean}`J₁` at time {lean}`t` is
+$`J_0 (1 + \beta C)(1 - \beta C)^{-1}`, where $`C` is the Cayley coordinate of {lean}`J₁` and
+{forward_lean}`β = smoothTransition t`. -/
 theorem Compatible.toContinuousLinearMap_cayleyPath (h₀ : ω.Compatible J₀)
     (h₁ : ω.Tames J₁) (t : ℝ) (hA : A.toLinearMap = J₀.toLinearMap)
     (hB : B.toLinearMap = J₁.toLinearMap) :
@@ -556,8 +566,8 @@ theorem Compatible.toContinuousLinearMap_cayleyPath (h₀ : ω.Compatible J₀)
       cayleyPathFormula (smoothTransition t) A B :=
   h₀.toContinuousLinearMap_cayleyInterp h₁ _ hA hB
 
-/-- For `|b| ≤ 1` and a tame `J₁`, the denominator `1 - b C` of the Cayley path expression is
-invertible, where `C` is the Cayley coordinate of `J₁`. -/
+/-- For $`|b| \le 1` and a tame {lean}`J₁`, the denominator $`1 - b C` of the Cayley path expression
+is invertible, where $`C` is the Cayley coordinate of {lean}`J₁`. -/
 theorem Compatible.isUnit_one_sub_smul_cayleyFormula (h₀ : ω.Compatible J₀)
     (h₁ : ω.Tames J₁) {b : ℝ} (hb : |b| ≤ 1) (hA : A.toLinearMap = J₀.toLinearMap)
     (hB : B.toLinearMap = J₁.toLinearMap) :
@@ -567,10 +577,10 @@ theorem Compatible.isUnit_one_sub_smul_cayleyFormula (h₀ : ω.Compatible J₀)
   simpa only [ContinuousLinearMap.toLinearMap_smul, LinearMap.coe_toContinuousLinearMap]
     using h₀.smul_cayley_mem_cayleyBall h₁ hb
 
-/-- For a compact set `𝒦` of tame structures, the Cayley path expressions
-`J₀ (1 + b C)(1 - b C)⁻¹`, where `|b| ≤ 1` and `C` is the Cayley coordinate of a member of `𝒦`,
-form a compact set of operators. The expression is continuous there, since its denominators are
-invertible. -/
+/-- For a compact set {lean}`𝒦` of tame structures, the Cayley path expressions
+$`J_0 (1 + b C)(1 - b C)^{-1}`, where $`|b| \le 1` and $`C` is the Cayley coordinate of a member of
+{lean}`𝒦`, form a compact set of operators. The expression is continuous there, since its
+denominators are invertible. -/
 theorem Compatible.isCompact_image_cayleyPathFormula (h₀ : ω.Compatible J₀)
     (hA : A.toLinearMap = J₀.toLinearMap) {𝒦 : Set (AlmostComplexStructure V)}
     (h𝒦 : IsCompact 𝒦) (h𝒦t : ∀ J ∈ 𝒦, ω.Tames J) :

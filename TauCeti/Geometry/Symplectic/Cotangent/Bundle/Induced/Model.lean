@@ -8,142 +8,177 @@ module
 public import TauCeti.Geometry.Symplectic.Cotangent.Bundle.Induced.Nondegenerate
 public import TauCeti.Geometry.Symplectic.Hamiltonian.EquivariantMomentMap.Linear
 import TauCeti.LinearAlgebra.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Marle–Guillemin–Sternberg local model
 
-Let a Hamiltonian action of a Lie group `G` have a point `p` with stabilizer `K` and moment value
-`ν`. Near the orbit of `p` the action is modelled by the balanced product
+Let a Hamiltonian action of a Lie group $`G` have a point $`p` with stabilizer $`K` and moment value
+$`\nu`. Near the orbit of $`p` the action is modelled by the balanced product
 
-`Y = G ×_K (𝔪* × V)`,  `k • (g, a, v) = (g k⁻¹, k • a, k • v)`,
+$`Y = G \times_K (\mathfrak{m}^* \times V)`,
+$`k \cdot (g, a, v) = (g k^{-1}, k \cdot a, k \cdot v)`,
 
-where `V` is the symplectic slice at `p`, a symplectic representation of `K`, and `𝔪` is a
-`K`-invariant complement of the Lie algebra `𝔨` of `K` in the Lie algebra `𝔤_ν` of the coadjoint
-stabilizer of `ν`. This file instantiates the symplectic induction of
-`TauCeti.Geometry.Symplectic.Cotangent.Bundle.Induced.BalancedProduct` on this model, for linear
-data:
+where $`V` is the symplectic slice at $`p`, a symplectic representation of $`K`, and $`\mathfrak{m}`
+is a $`K`-invariant complement of the Lie algebra $`\mathfrak{k}` of $`K` in the Lie algebra
+$`\mathfrak{g}_{\nu}` of the coadjoint stabilizer of $`\nu`. This file instantiates the symplectic
+induction of {module}`TauCeti.Geometry.Symplectic.Cotangent.Bundle.Induced.BalancedProduct` on this
+model, for linear data:
 
-* a symplectic vector space `(V, ω)` on which `K` acts smoothly by linear symplectomorphisms, with
-  its quadratic moment map `μ_V(v)(κ) = ½ ω(κ_V v, v)`
-  (`TauCeti.SymplecticForm.linearActionMomentMap`);
-* a smooth linear action of `K` on `𝔪*`, a continuous linear map `P : 𝔤 → 𝔪` vanishing on `𝔨`
-  with `(k • a) ∘ P = Ad*_k (a ∘ P)`, and a continuous linear map `R : 𝔤 → 𝔨` restricting to the
-  identity of `𝔨` and intertwining the adjoint actions; for invariant splittings
-  `𝔤 = 𝔨 ⊕ 𝔪 ⊕ 𝔮`, these are the projections onto `𝔪` and onto `𝔨`;
-* a covector `ν ∈ 𝔤*` fixed by the coadjoint action of `K`.
+* a symplectic vector space $`(V, \omega)` on which $`K` acts smoothly by linear symplectomorphisms,
+  with its quadratic moment map $`\mu_V(v)(\kappa) = \tfrac{1}{2} \omega(\kappa_V v, v)`
+  ({name}`TauCeti.SymplecticForm.linearActionMomentMap`);
+* a smooth linear action of $`K` on $`\mathfrak{m}^*`, a continuous linear map
+  $`P : \mathfrak{g} \to \mathfrak{m}` vanishing on $`\mathfrak{k}` with
+  $`(k \cdot a) \circ P = \operatorname{Ad}^*_k (a \circ P)`, and a continuous linear map
+  $`R : \mathfrak{g} \to \mathfrak{k}` restricting to the identity of $`\mathfrak{k}` and
+  intertwining the adjoint actions; for invariant splittings
+  $`\mathfrak{g} = \mathfrak{k} \oplus \mathfrak{m} \oplus \mathfrak{q}`, these are the projections
+  onto $`\mathfrak{m}` and onto $`\mathfrak{k}`;
+* a covector $`\nu \in \mathfrak{g}^*` fixed by the coadjoint action of $`K`.
 
-The fibre `𝔪* × V` carries the closed two-form `pr_V^* ω` (`TauCeti.CotangentBundle.localModelForm`)
-and the map
+The fibre $`\mathfrak{m}^* \times V` carries the closed two-form $`\operatorname{pr}_V^* \omega`
+({forward}`TauCeti.CotangentBundle.localModelForm`) and the map
 
-`f(a, v) = ν + a ∘ P + μ_V(v) ∘ R`
+$`f(a, v) = \nu + a \circ P + \mu_V(v) \circ R`
 
-(`TauCeti.CotangentBundle.localModelMap`). It is smooth
-(`TauCeti.CotangentBundle.contDiff_localModelMap`) and `K`-equivariant,
-`f(k • (a, v)) = Ad*_k f(a, v)` (`TauCeti.CotangentBundle.localModelMap_smul`); the form is
-`K`-invariant (`TauCeti.CotangentBundle.mpullback_smul_localModelForm`), exactly when `K` acts on
-`V` by linear symplectomorphisms
-(`TauCeti.CotangentBundle.mpullback_smul_localModelForm_eq_iff`); and the restriction of
-`f` to `𝔨` is the moment map `ν|_𝔨 + μ_V` of the action of `K`
-(`TauCeti.CotangentBundle.isMomentMap_localModelForm`). These are the hypotheses of the descent,
-so the induced form `Ω = -d⟨f, θ⟩ + pr^* ω` descends to a closed two-form on `Y`, with the
-coadjoint-equivariant moment map `[g, a, v] ↦ Ad*_g (ν + a ∘ P + μ_V(v) ∘ R)` for the left action
-of `G` (`TauCeti.CotangentBundle.balancedProductInducedForm`,
-`TauCeti.CotangentBundle.isEquivariantMomentMap_balancedProductInducedForm`), equal to `Ad*_g ν` on
-the zero orbit (`TauCeti.CotangentBundle.balancedProductInducedMomentMap_localModelMap_mk_zero`).
+({forward}`TauCeti.CotangentBundle.localModelMap`). It is smooth
+({forward}`TauCeti.CotangentBundle.contDiff_localModelMap`) and $`K`-equivariant,
+$`f(k \cdot (a, v)) = \operatorname{Ad}^*_k f(a, v)`
+({forward}`TauCeti.CotangentBundle.localModelMap_smul`); the form is $`K`-invariant
+({forward}`TauCeti.CotangentBundle.mpullback_smul_localModelForm`), exactly when $`K` acts on $`V`
+by linear symplectomorphisms
+({forward}`TauCeti.CotangentBundle.mpullback_smul_localModelForm_eq_iff`); and the restriction of
+$`f` to $`\mathfrak{k}` is the moment map $`\nu|_{\mathfrak{k}} + \mu_V` of the action of $`K`
+({forward}`TauCeti.CotangentBundle.isMomentMap_localModelForm`). These are the hypotheses of the
+descent, so the induced form $`\Omega = -d\langle f, \theta \rangle + \operatorname{pr}^* \omega`
+descends to a closed two-form on $`Y`, with the coadjoint-equivariant moment map
+$`[g, a, v] \mapsto \operatorname{Ad}^*_g (\nu + a \circ P + \mu_V(v) \circ R)` for the left action
+of $`G` ({name}`TauCeti.CotangentBundle.balancedProductInducedForm`,
+{name}`TauCeti.CotangentBundle.isEquivariantMomentMap_balancedProductInducedForm`), equal to
+$`\operatorname{Ad}^*_g \nu` on the zero orbit
+({forward}`TauCeti.CotangentBundle.balancedProductInducedMomentMap_localModelMap_mk_zero`).
 
-**The level of the fibre map.** Conversely, any `f` whose restriction to `𝔨` is a moment map of
-`(𝔪* × V, pr_V^* ω)` agrees with `ν|_𝔨 + μ_V` on `𝔨`, since moment maps on the connected space
-`𝔪* × V` are unique up to constants and both take the value `ν|_𝔨` at the origin
-(`TauCeti.CotangentBundle.localModelMap_comp_eq_add_linearActionMomentMap`). So when `P` is onto,
-`f(a, v) = ν` exactly when `a = 0` and `μ_V(v) = 0`
-(`TauCeti.CotangentBundle.localModelMap_eq_iff`): the level of `f` through the base point is the
-zero level `{0} × μ_V⁻¹(0)` of the slice representation.
-When moreover `𝔤 = 𝔨 ⊕ j(𝔪)` for a section `j` of `P`, as for a commutative group, the values of
-`f` are exactly the covectors whose restriction to `𝔨` lies in `ν|_𝔨 + μ_V(V)`
-(`TauCeti.CotangentBundle.range_localModelMap`): the coordinate `a` reaches every covector
-vanishing on `𝔨`.
+*The level of the fibre map.* Conversely, any $`f` whose restriction to $`\mathfrak{k}` is a moment
+map of $`(\mathfrak{m}^* \times V, \operatorname{pr}_V^* \omega)` agrees with
+$`\nu|_{\mathfrak{k}} + \mu_V` on $`\mathfrak{k}`, since moment maps on the connected space
+$`\mathfrak{m}^* \times V` are unique up to constants and both take the value $`\nu|_{\mathfrak{k}}`
+at the origin ({forward}`TauCeti.CotangentBundle.localModelMap_comp_eq_add_linearActionMomentMap`).
+So when $`P` is onto, $`f(a, v) = \nu` exactly when $`a = 0` and $`\mu_V(v) = 0`
+({forward}`TauCeti.CotangentBundle.localModelMap_eq_iff`): the level of $`f` through the base point
+is the zero level $`\{0\} \times \mu_V^{-1}(0)` of the slice representation. When moreover
+$`\mathfrak{g} = \mathfrak{k} \oplus j(\mathfrak{m})` for a section $`j` of $`P`, as for a
+commutative group, the values of $`f` are exactly the covectors whose restriction to $`\mathfrak{k}`
+lies in $`\nu|_{\mathfrak{k}} + \mu_V(V)` ({forward}`TauCeti.CotangentBundle.range_localModelMap`):
+the coordinate $`a` reaches every covector vanishing on $`\mathfrak{k}`.
 
-**The form at the base point.** The quadratic moment map `μ_V` has zero derivative at the origin,
-so `df` at `(0, 0)` is `(a, v) ↦ a ∘ P`
-(`TauCeti.CotangentBundle.fderiv_localModelMap_zero`), and at `[1, 0, 0]` the descended form is
+*The form at the base point.* The quadratic moment map $`\mu_V` has zero derivative at the origin,
+so $`df` at $`(0, 0)` is $`(a, v) \mapsto a \circ P`
+({forward}`TauCeti.CotangentBundle.fderiv_localModelMap_zero`), and at $`[1, 0, 0]` the descended
+form is
 
-`Ω((ξ, a, u), (ζ, b, w)) = b(P ξ) - a(P ζ) + ν ⁅ξ, ζ⁆ + ω(u, w)`
+$`\Omega((\xi, a, u), (\zeta, b, w)) = b(P \xi) - a(P \zeta) + \nu [\xi, \zeta] + \omega(u, w)`
 
-(`TauCeti.CotangentBundle.eval₂_balancedProductInducedForm_localModelForm_mfderiv_one_zero`): the
-pairing of `𝔪` with `𝔪*`, the Kirillov–Kostant–Souriau tensor of `ν`, which only sees the
-components in a complement of `𝔤_ν`, and the slice form.
+({forward}`TauCeti.CotangentBundle.eval₂_balancedProductInducedForm_localModelForm_mfderiv_one_zero`):
+the pairing of $`\mathfrak{m}` with $`\mathfrak{m}^*`, the Kirillov–Kostant–Souriau tensor of
+$`\nu`, which only sees the components in a complement of $`\mathfrak{g}_{\nu}`, and the slice form.
 
-**The tangent space at the base point.** Let `j : 𝔪 → 𝔤` be a section of `P` and `𝔮` a subspace of
-`𝔤` on which `P` vanishes, such that `j(𝔪) ⊕ 𝔮` is a complement of `𝔨`; for invariant splittings
-`𝔤 = 𝔨 ⊕ 𝔪 ⊕ 𝔮` these are the inclusions. Then `((m, a), (q, u)) ↦ dq(j m + q, a, u)` identifies
-the model `(𝔪 × 𝔪*) × (𝔮 × V)` of the linear normal form of a Hamiltonian action at a point
-(`SymplecticForm.exists_equivariant_isSymplectomorphism_cotangent_prod_kirillov_prod_reduction`)
-with the tangent space of `Y` at `[1, 0, 0]`
-(`TauCeti.CotangentBundle.localModelTangentEquiv`). When `j(𝔪)` lies in `𝔤_ν`, it carries the
-induced form to the form of that model,
+*The tangent space at the base point.* Let $`j : \mathfrak{m} \to \mathfrak{g}` be a section of $`P`
+and $`\mathfrak{q}` a subspace of $`\mathfrak{g}` on which $`P` vanishes, such that
+$`j(\mathfrak{m}) \oplus \mathfrak{q}` is a complement of $`\mathfrak{k}`; for invariant splittings
+$`\mathfrak{g} = \mathfrak{k} \oplus \mathfrak{m} \oplus \mathfrak{q}` these are the inclusions.
+Then $`((m, a), (q, u)) \mapsto dq(j m + q, a, u)` identifies the model
+$`(\mathfrak{m} \times \mathfrak{m}^*) \times (\mathfrak{q} \times V)` of the linear normal form of
+a Hamiltonian action at a point
+({name (scope := "TauCeti.Geometry.Symplectic.Hamiltonian.MomentMap.LinearNormalForm")}`TauCeti.SymplecticForm.exists_equivariant_isSymplectomorphism_cotangent_prod_kirillov_prod_reduction`)
+with the tangent space of $`Y` at $`[1, 0, 0]`
+({forward}`TauCeti.CotangentBundle.localModelTangentEquiv`). When $`j(\mathfrak{m})` lies in
+$`\mathfrak{g}_{\nu}`, it carries the induced form to the form of that model,
 
-`((m, a), (q, u)), ((m', b), (q', w)) ↦ b(m) - a(m') + ν ⁅q, q'⁆ + ω(u, w)`
+$`((m, a), (q, u)), ((m', b), (q', w)) \mapsto b(m) - a(m') + \nu [q, q'] + \omega(u, w)`
 
-(`TauCeti.CotangentBundle.eval₂_balancedProductInducedForm_localModelTangentEquiv`): the canonical
-form of `𝔪 × 𝔪*`, the Kirillov form of `ν` on `𝔮` and the slice form.
+({forward}`TauCeti.CotangentBundle.eval₂_balancedProductInducedForm_localModelTangentEquiv`): the
+canonical form of $`\mathfrak{m} \times \mathfrak{m}^*`, the Kirillov form of $`\nu` on
+$`\mathfrak{q}` and the slice form.
 
-**Nondegeneracy near the zero orbit.** If `P` maps `𝔤_ν` onto `𝔪` and `𝔤_ν ∩ ker P ⊆ 𝔨`, that is
-`𝔤_ν = 𝔨 ⊕ 𝔪`, the descended form is nondegenerate at every point `[g, 0, 0]` of the zero orbit
-(`TauCeti.CotangentBundle.nondegenerate_bilinFormAt_balancedProductInducedForm_localModelForm_mk`),
-hence on an open `G`-invariant neighbourhood of it
-(`exists_isOpen_nondegenerate_bilinFormAt_balancedProductInducedForm_localModelForm`, in the
-namespace `TauCeti.CotangentBundle`), on which `Y` is a Hamiltonian `G`-manifold. No properness or
-compactness is used here: they enter when the model is compared with a neighbourhood of an actual
-orbit.
+*Nondegeneracy near the zero orbit.* If $`P` maps $`\mathfrak{g}_{\nu}` onto $`\mathfrak{m}` and
+$`\mathfrak{g}_{\nu} \cap \ker P \subseteq \mathfrak{k}`, that is
+$`\mathfrak{g}_{\nu} = \mathfrak{k} \oplus \mathfrak{m}`, the descended form is nondegenerate at
+every point $`[g, 0, 0]` of the zero orbit
+({forward}`TauCeti.CotangentBundle.nondegenerate_bilinFormAt_balancedProductInducedForm_localModelForm_mk`),
+hence on an open $`G`-invariant neighbourhood of it
+({forward (full := TauCeti.CotangentBundle.exists_isOpen_nondegenerate_bilinFormAt_balancedProductInducedForm_localModelForm)}`exists_isOpen_nondegenerate_bilinFormAt_balancedProductInducedForm_localModelForm`,
+in the namespace {name}`TauCeti.CotangentBundle`), on which $`Y` is a Hamiltonian $`G`-manifold. No
+properness or compactness is used here: they enter when the model is compared with a neighbourhood
+of an actual orbit.
 
-**The model at a fixed point.** At a fixed point the stabilizer is all of `G` and `𝔪 = 0`: the
-model is `G ×_G V`, where `G` acts linearly on `(V, ω)`, with the fibre map `v ↦ ν + μ_V(v)` for the
-quadratic momentum map `μ_V` of `G` (`TauCeti.CotangentBundle.fixedPointModelMap`). It is smooth for
-any linear action (`TauCeti.CotangentBundle.contDiff_fixedPointModelMap`), equivariant when `ν` is
-fixed by the coadjoint action (`TauCeti.CotangentBundle.fixedPointModelMap_smul`), and its
-restriction to a Lie subgroup `K` is a momentum map of `K`
-(`TauCeti.CotangentBundle.isMomentMap_fixedPointModelMap`).
+*The model at a fixed point.* At a fixed point the stabilizer is all of $`G` and
+$`\mathfrak{m} = 0`: the model is $`G \times_G V`, where $`G` acts linearly on $`(V, \omega)`, with
+the fibre map $`v \mapsto \nu + \mu_V(v)` for the quadratic momentum map $`\mu_V` of $`G`
+({forward}`TauCeti.CotangentBundle.fixedPointModelMap`). It is smooth for any linear action
+({forward}`TauCeti.CotangentBundle.contDiff_fixedPointModelMap`), equivariant when $`\nu` is fixed
+by the coadjoint action ({forward}`TauCeti.CotangentBundle.fixedPointModelMap_smul`), and its
+restriction to a Lie subgroup $`K` is a momentum map of $`K`
+({forward}`TauCeti.CotangentBundle.isMomentMap_fixedPointModelMap`).
 
 ## Main definitions
 
-All declarations are in the namespace `TauCeti.CotangentBundle`.
+All declarations are in the namespace {name}`TauCeti.CotangentBundle`.
 
-* `localModelMap`: the map `f(a, v) = ν + a ∘ P + μ_V(v) ∘ R`.
-* `localModelForm`: the fibre form `pr_V^* ω` on `𝔪* × V`.
-* `localModelTangentEquiv`: the identification of `(𝔪 × 𝔪*) × (𝔮 × V)` with the tangent space of
-  `G ×_K (𝔪* × V)` at `[1, 0, 0]`.
-* `fixedPointModelMap`: the map `v ↦ ν + μ_V(v)` of the model at a fixed point.
+* {forward (full := TauCeti.CotangentBundle.localModelMap)}`localModelMap`: the map
+  $`f(a, v) = \nu + a \circ P + \mu_V(v) \circ R`.
+* {forward (full := TauCeti.CotangentBundle.localModelForm)}`localModelForm`: the fibre form
+  $`\operatorname{pr}_V^* \omega` on $`\mathfrak{m}^* \times V`.
+* {forward (full := TauCeti.CotangentBundle.localModelTangentEquiv)}`localModelTangentEquiv`: the
+  identification of $`(\mathfrak{m} \times \mathfrak{m}^*) \times (\mathfrak{q} \times V)` with the
+  tangent space of $`G \times_K (\mathfrak{m}^* \times V)` at $`[1, 0, 0]`.
+* {forward (full := TauCeti.CotangentBundle.fixedPointModelMap)}`fixedPointModelMap`: the map
+  $`v \mapsto \nu + \mu_V(v)` of the model at a fixed point.
 
 ## Main results
 
-* `localModelMap_smul`, `mpullback_smul_localModelForm`, `isMomentMap_localModelForm`: the
-  hypotheses of symplectic induction.
-* `mpullback_smul_localModelForm_eq_iff`: an element of `K` preserves the fibre form exactly when
-  it acts on `V` by a linear symplectomorphism.
-* `isMomentMap_localModelForm_linearActionMomentMap`: `μ_V ∘ pr_V` is a moment map of the fibre.
-* `localModelMap_comp_eq_add_linearActionMomentMap`, `localModelMap_eq_iff`: on `𝔨` the fibre map
-  is `ν|_𝔨 + μ_V`, and its level through the base point is `{0} × μ_V⁻¹(0)`.
-* `range_localModelMap`: when `𝔤 = 𝔨 ⊕ j(𝔪)`, the values of the fibre map are the covectors whose
-  restriction to `𝔨` is `ν|_𝔨 + μ_V(v)` for some `v ∈ V`.
-* `eval₂_balancedProductInducedForm_localModelForm_mfderiv_one_zero`: the model tensor at the base
-  point.
-* `eval₂_balancedProductInducedForm_localModelTangentEquiv`: read through
-  `localModelTangentEquiv`, the model tensor at the base point is the form of the linear normal
-  form.
-* `nondegenerate_bilinFormAt_balancedProductInducedForm_localModelForm_mk`,
-  `exists_isOpen_nondegenerate_bilinFormAt_balancedProductInducedForm_localModelForm`:
+* {forward (full := TauCeti.CotangentBundle.localModelMap_smul)}`localModelMap_smul`,
+  {forward (full := TauCeti.CotangentBundle.mpullback_smul_localModelForm)}`mpullback_smul_localModelForm`,
+  {forward (full := TauCeti.CotangentBundle.isMomentMap_localModelForm)}`isMomentMap_localModelForm`:
+  the hypotheses of symplectic induction.
+* {forward (full := TauCeti.CotangentBundle.mpullback_smul_localModelForm_eq_iff)}`mpullback_smul_localModelForm_eq_iff`:
+  an element of $`K` preserves the fibre form exactly when it acts on $`V` by a linear
+  symplectomorphism.
+* {forward (full := TauCeti.CotangentBundle.isMomentMap_localModelForm_linearActionMomentMap)}`isMomentMap_localModelForm_linearActionMomentMap`:
+  $`\mu_V \circ pr_V` is a moment map of the fibre.
+* {forward (full := TauCeti.CotangentBundle.localModelMap_comp_eq_add_linearActionMomentMap)}`localModelMap_comp_eq_add_linearActionMomentMap`,
+  {forward (full := TauCeti.CotangentBundle.localModelMap_eq_iff)}`localModelMap_eq_iff`: on
+  $`\mathfrak{k}` the fibre map is $`\nu|_{\mathfrak{k}} + \mu_V`, and its level through the base
+  point is $`\{0\} \times \mu_V^{-1}(0)`.
+* {forward (full := TauCeti.CotangentBundle.range_localModelMap)}`range_localModelMap`: when
+  $`\mathfrak{g} = \mathfrak{k} \oplus j(\mathfrak{m})`, the values of the fibre map are the
+  covectors whose restriction to $`\mathfrak{k}` is $`\nu|_{\mathfrak{k}} + \mu_V(v)` for some
+  $`v \in V`.
+* {forward (full := TauCeti.CotangentBundle.eval₂_balancedProductInducedForm_localModelForm_mfderiv_one_zero)}`eval₂_balancedProductInducedForm_localModelForm_mfderiv_one_zero`:
+  the model tensor at the base point.
+* {forward (full := TauCeti.CotangentBundle.eval₂_balancedProductInducedForm_localModelTangentEquiv)}`eval₂_balancedProductInducedForm_localModelTangentEquiv`:
+  read through
+  {forward (full := TauCeti.CotangentBundle.localModelTangentEquiv)}`localModelTangentEquiv`, the
+  model tensor at the base point is the form of the linear normal form.
+* {forward (full := TauCeti.CotangentBundle.nondegenerate_bilinFormAt_balancedProductInducedForm_localModelForm_mk)}`nondegenerate_bilinFormAt_balancedProductInducedForm_localModelForm_mk`,
+  {forward (full := TauCeti.CotangentBundle.exists_isOpen_nondegenerate_bilinFormAt_balancedProductInducedForm_localModelForm)}`exists_isOpen_nondegenerate_bilinFormAt_balancedProductInducedForm_localModelForm`:
   nondegeneracy along the zero orbit and on an invariant neighbourhood of it.
-* `contDiff_fixedPointModelMap`, `fixedPointModelMap_smul`, `isMomentMap_fixedPointModelMap`: the
-  hypotheses of symplectic induction for the model at a fixed point.
+* {forward (full := TauCeti.CotangentBundle.contDiff_fixedPointModelMap)}`contDiff_fixedPointModelMap`,
+  {forward (full := TauCeti.CotangentBundle.fixedPointModelMap_smul)}`fixedPointModelMap_smul`,
+  {forward (full := TauCeti.CotangentBundle.isMomentMap_fixedPointModelMap)}`isMomentMap_fixedPointModelMap`:
+  the hypotheses of symplectic induction for the model at a fixed point.
 
 ## References
 
-* C.-M. Marle, *Modèle d'action hamiltonienne d'un groupe de Lie sur une variété symplectique*,
+* C.-M. Marle, _Modèle d'action hamiltonienne d'un groupe de Lie sur une variété symplectique_,
   Rend. Sem. Mat. Univ. Politec. Torino 43 (1985), 227–251.
-* V. Guillemin, S. Sternberg, *A normal form for the moment map*, in *Differential Geometric
+* V. Guillemin, S. Sternberg, _A normal form for the moment map_, in *Differential Geometric
   Methods in Mathematical Physics*, Mathematical Physics Studies 6, Reidel, 1984, 161–175.
-* L. Bates, E. Lerman, *Proper group actions and symplectic stratified spaces*, Pacific J. Math.
-  181 (1997), 201–229, §2 (the local model `G ×_H (𝔪* × V)`, its form and its moment map).
+* L. Bates, E. Lerman, _Proper group actions and symplectic stratified spaces_, Pacific J. Math. 181
+  (1997), 201–229, §2 (the local model $`G \times_H (\mathfrak{m}^* \times V)`, its form and its
+  moment map).
 -/
 
 public section
@@ -166,19 +201,20 @@ variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSp
   [DistribMulAction K V] [SMulCommClass K ℝ V] [ContMDiffSMul 𝓘(ℝ, F) 𝓘(ℝ, V) ∞ K V]
   (ωV : SymplecticForm V)
 
-/-! ### The map `f (a, v) = ν + a ∘ P + μ_V(v) ∘ R` -/
+/-! ### The map $`f (a, v) = \nu + a \circ P + \mu_V(v) \circ R` -/
 
 variable (ν : E →L[ℝ] ℝ) (P : E →L[ℝ] 𝔪) (R : E →L[ℝ] GroupLieAlgebra 𝓘(ℝ, F) K)
 
-/-- The moment map of the fibre of the local model `G ×_K (𝔪* × V)`,
-`f (a, v) = ν + a ∘ P + μ_V(v) ∘ R`, where `μ_V(v)(κ) = ½ ω(κ_V v, v)` is the quadratic moment map
-of the linear action of `K` on `(V, ω)` (`TauCeti.SymplecticForm.linearActionMomentMap`). -/
+/-- The moment map of the fibre of the local model $`G \times_K (\mathfrak{m}^* \times V)`,
+$`f (a, v) = \nu + a \circ P + \mu_V(v) \circ R`, where
+$`\mu_V(v)(\kappa) = \tfrac{1}{2} \omega(\kappa_V v, v)` is the quadratic moment map of the linear
+action of {lean}`K` on $`(V, \omega)` ({name}`TauCeti.SymplecticForm.linearActionMomentMap`). -/
 def localModelMap (p : StrongDual ℝ 𝔪 × V) : E →L[ℝ] ℝ :=
   ν + p.1.comp P + LinearMap.toContinuousLinearMap
     ((SymplecticForm.linearActionMomentMap 𝓘(ℝ, F) K ωV p.2).comp R.toLinearMap)
 
 omit [FiniteDimensional ℝ V] in
-/-- The fibre moment map of the local model evaluated at `ξ ∈ 𝔤`. -/
+/-- The fibre moment map of the local model evaluated at $`\xi \in \mathfrak{g}`. -/
 @[simp]
 theorem localModelMap_apply (p : StrongDual ℝ 𝔪 × V) (ξ : E) :
     localModelMap ωV ν P R p ξ =
@@ -192,14 +228,14 @@ theorem contDiff_localModelMap : ContDiff ℝ ∞ (localModelMap ωV ν P R) :=
     ((ωV.contDiff_linearActionMomentMap_comp R).comp contDiff_snd)
 
 omit [FiniteDimensional ℝ V] in
-/-- At the base point `(0, 0)` the fibre moment map of the local model is `ν`. -/
+/-- At the base point $`(0, 0)` the fibre moment map of the local model is {lean}`ν`. -/
 @[simp]
 theorem localModelMap_zero : localModelMap ωV ν P R 0 = ν := by
   ext ξ
   simp [localModelMap_apply]
 
 omit [FiniteDimensional ℝ V] in
-/-- Along the line through `u = (a, v)`, `f (t u) = ν + t (a ∘ P) + t² μ_V(v) ∘ R`. -/
+/-- Along the line through $`u = (a, v)`, $`f(t u) = \nu + t (a \circ P) + t^2 \mu_V(v) \circ R`. -/
 private theorem localModelMap_real_smul (t : ℝ) (u : StrongDual ℝ 𝔪 × V) :
     localModelMap ωV ν P R (t • u) =
       ν + t • u.1.comp P + (t ^ 2) • (localModelMap ωV ν P R u - ν - u.1.comp P) := by
@@ -209,7 +245,7 @@ private theorem localModelMap_real_smul (t : ℝ) (u : StrongDual ℝ 𝔪 × V)
     SymplecticForm.linearActionMomentMap_apply, map_smul, LinearMap.smul_apply, smul_eq_mul]
   ring
 
-/-- **The derivative of the fibre moment map at the base point** is `(a, v) ↦ a ∘ P`: the
+/-- *The derivative of the fibre moment map at the base point* is $`(a, v) \mapsto a \circ P`: the
 quadratic slice moment map has zero derivative at the origin. -/
 theorem fderiv_localModelMap_zero (u : StrongDual ℝ 𝔪 × V) :
     fderiv ℝ (localModelMap ωV ν P R) 0 u = u.1.comp P := by
@@ -225,21 +261,22 @@ theorem fderiv_localModelMap_zero (u : StrongDual ℝ 𝔪 × V) :
   simpa using hchain.unique hpoly
 
 /-- The derivative of the fibre moment map at the base point, read as a manifold derivative:
-`df_0(a, v) = a ∘ P`. -/
+$`df_0(a, v) = a \circ P`. -/
 theorem mvfderiv_localModelMap_zero (u : TangentSpace 𝓘(ℝ, StrongDual ℝ 𝔪 × V) 0) :
     mvfderiv 𝓘(ℝ, StrongDual ℝ 𝔪 × V) (localModelMap ωV ν P R) 0 u = u.1.comp P := by
   rw [mvfderiv_eq_fderiv_apply]
   exact fderiv_localModelMap_zero ωV ν P R u
 
-/-! ### The fibre form `pr_V^* ω` -/
+/-! ### The fibre form $`\operatorname{pr}_V^* \omega` -/
 
 variable (𝔪) in
-/-- The two-form `pr_V^* ω` on the fibre `𝔪* × V` of the local model `G ×_K (𝔪* × V)`: it pairs
-`(a, u)` and `(b, w)` to `ω(u, w)` (`TauCeti.CotangentBundle.eval₂_localModelForm`). -/
+/-- The two-form $`\operatorname{pr}_V^* \omega` on the fibre $`\mathfrak{m}^* \times V` of the
+local model $`G \times_K (\mathfrak{m}^* \times V)`: it pairs $`(a, u)` and $`(b, w)` to
+$`\omega(u, w)` ({forward}`TauCeti.CotangentBundle.eval₂_localModelForm`). -/
 def localModelForm : SmoothTwoForm 𝓘(ℝ, StrongDual ℝ 𝔪 × V) (StrongDual ℝ 𝔪 × V) :=
   SmoothForm.mpullback Prod.snd contDiff_snd.contMDiff ωV.constSmooth
 
-/-- The fibre form of the local model pairs `(a, u)` and `(b, w)` to `ω(u, w)`. -/
+/-- The fibre form of the local model pairs $`(a, u)` and $`(b, w)` to $`\omega(u, w)`. -/
 theorem eval₂_localModelForm (p : StrongDual ℝ 𝔪 × V)
     (u w : TangentSpace 𝓘(ℝ, StrongDual ℝ 𝔪 × V) p) :
     (localModelForm 𝔪 ωV).eval₂ p u w = ωV u.2 w.2 := by
@@ -256,8 +293,8 @@ theorem isClosed_localModelForm : (localModelForm 𝔪 ωV).IsClosed :=
 variable [DistribMulAction K (StrongDual ℝ 𝔪)]
   [ContMDiffSMul 𝓘(ℝ, F) 𝓘(ℝ, StrongDual ℝ 𝔪 × V) ∞ K (StrongDual ℝ 𝔪 × V)]
 
-/-- **The fibre form of the local model is `K`-invariant**: an element of `K` preserves it when it
-acts on `V` by a linear symplectomorphism. -/
+/-- *The fibre form of the local model is {lean}`K`-invariant*: an element of {lean}`K` preserves it
+when it acts on {lean}`V` by a linear symplectomorphism. -/
 theorem mpullback_smul_localModelForm (k : K) (hω : ∀ u w : V, ωV (k • u) (k • w) = ωV u w) :
     SmoothForm.mpullback (fun p : StrongDual ℝ 𝔪 × V ↦ k • p)
       (ContMDiffSMul.contMDiff_const_smul (I := 𝓘(ℝ, F)) k) (localModelForm 𝔪 ωV) =
@@ -266,9 +303,9 @@ theorem mpullback_smul_localModelForm (k : K) (hω : ∀ u w : V, ωV (k • u) 
     (ContMDiffSMul.contMDiff_const_smul (I := 𝓘(ℝ, F)) (I' := 𝓘(ℝ, V)) k)
     (funext fun p ↦ Prod.smul_snd k p), ωV.mpullback_smul_constSmooth 𝓘(ℝ, F) hω]
 
-/-- **An element of `K` preserves the fibre form of the local model exactly when it acts on `V` by
-a linear symplectomorphism.** The pullback of `pr_V^* ω` by `k` evaluates on `(0, u)` and `(0, w)`
-at the origin to `ω(k • u, k • w)`. -/
+/-- *An element of {lean}`K` preserves the fibre form of the local model exactly when it acts on
+{lean}`V` by a linear symplectomorphism.* The pullback of $`\operatorname{pr}_V^* \omega` by
+{lean}`k` evaluates on $`(0, u)` and $`(0, w)` at the origin to $`\omega(k \cdot u, k \cdot w)`. -/
 theorem mpullback_smul_localModelForm_eq_iff (k : K) :
     SmoothForm.mpullback (fun p : StrongDual ℝ 𝔪 × V ↦ k • p)
       (ContMDiffSMul.contMDiff_const_smul (I := 𝓘(ℝ, F)) k) (localModelForm 𝔪 ωV) =
@@ -303,10 +340,10 @@ theorem mpullback_smul_localModelForm_eq_iff (k : K) :
 
 variable [FiniteDimensional ℝ F] [LieGroup 𝓘(ℝ, F) ∞ K]
 
-/-- **The quadratic moment map of the slice is a moment map of the fibre.** When `K` acts on `V` by
-linear symplectomorphisms, `(a, v) ↦ μ_V(v)` is a moment map of the action of `K` on
-`(𝔪* × V, pr_V^* ω)`: it is the pullback of the moment map `μ_V` of `(V, ω)` along the equivariant
-projection `pr_V`. -/
+/-- *The quadratic moment map of the slice is a moment map of the fibre.* When {lean}`K` acts on
+{lean}`V` by linear symplectomorphisms, $`(a, v) \mapsto \mu_V(v)` is a moment map of the action of
+{lean}`K` on $`(\mathfrak{m}^* \times V, \operatorname{pr}_V^* \omega)`: it is the pullback of the
+moment map $`\mu_V` of $`(V, \omega)` along the equivariant projection $`pr_V`. -/
 theorem isMomentMap_localModelForm_linearActionMomentMap
     (hω : ∀ (k : K) (u w : V), ωV (k • u) (k • w) = ωV u w) :
     (localModelForm 𝔪 ωV).IsMomentMap
@@ -327,10 +364,11 @@ theorem isMomentMap_localModelForm_linearActionMomentMap
   exact (ωV.isMomentMap_linearActionMomentMap (I := 𝓘(ℝ, F)) hω).mpullback
     contDiff_snd.contMDiff hrel
 
-/-- **The fibre moment map of the local model restricts to a moment map of `K`.** The restriction
-`p ↦ f p ∘ ι` of `f` to the Lie algebra `𝔨` of `K` is the moment map `ν ∘ ι + μ_V ∘ pr_V` of the
-action of `K` on `(𝔪* × V, pr_V^* ω)`, when `P` vanishes on `𝔨` and `R` restricts to the identity
-of `𝔨`. -/
+/-- *The fibre moment map of the local model restricts to a moment map of {lean}`K`.* The
+restriction $`p \mapsto f p \circ \iota` of $`f` to the Lie algebra $`\mathfrak{k}` of {lean}`K` is
+the moment map $`\nu \circ \iota + \mu_V \circ pr_V` of the action of {lean}`K` on
+$`(\mathfrak{m}^* \times V, \operatorname{pr}_V^* \omega)`, when {lean}`P` vanishes on
+$`\mathfrak{k}` and {lean}`R` restricts to the identity of $`\mathfrak{k}`. -/
 theorem isMomentMap_localModelForm (hω : ∀ (k : K) (u w : V), ωV (k • u) (k • w) = ωV u w)
     (hPι : ∀ κ : GroupLieAlgebra 𝓘(ℝ, F) K, P (K.subtype.groupLieAlgebraMap 𝓘(ℝ, F) I κ) = 0)
     (hRι : ∀ κ : GroupLieAlgebra 𝓘(ℝ, F) K, R (K.subtype.groupLieAlgebraMap 𝓘(ℝ, F) I κ) = κ) :
@@ -349,10 +387,12 @@ theorem isMomentMap_localModelForm (hω : ∀ (k : K) (u w : V), ωV (k • u) (
 
 variable {ωV ν P R}
 
-/-- **On `𝔨` the fibre map of the local model is `ν|_𝔨 + μ_V`.** If the restriction
-`p ↦ f p ∘ ι` of `f` to the Lie algebra `𝔨` of `K` is a moment map of `(𝔪* × V, pr_V^* ω)`, and `K`
-acts on `V` by linear symplectomorphisms, then `f(a, v) ∘ ι = ν ∘ ι + μ_V(v)`: two moment maps on
-the connected space `𝔪* × V` differ by a constant, and both take the value `ν ∘ ι` at the origin. -/
+/-- *On $`\mathfrak{k}` the fibre map of the local model is $`\nu|_{\mathfrak{k}} + \mu_V`.* If the
+restriction $`p \mapsto f p \circ \iota` of $`f` to the Lie algebra $`\mathfrak{k}` of {lean}`K` is
+a moment map of $`(\mathfrak{m}^* \times V, \operatorname{pr}_V^* \omega)`, and {lean}`K` acts on
+{lean}`V` by linear symplectomorphisms, then $`f(a, v) \circ \iota = \nu \circ \iota + \mu_V(v)`:
+two moment maps on the connected space $`\mathfrak{m}^* \times V` differ by a constant, and both
+take the value $`\nu \circ \iota` at the origin. -/
 theorem localModelMap_comp_eq_add_linearActionMomentMap
     (hω : ∀ (k : K) (u w : V), ωV (k • u) (k • w) = ωV u w)
     (hμ : (localModelForm 𝔪 ωV).IsMomentMap
@@ -372,10 +412,11 @@ theorem localModelMap_comp_eq_add_linearActionMomentMap
     zero_add] at h0
   rw [congrFun hc p, ← h0, add_comm]
 
-/-- **The level of the fibre map of the local model through the base point** is the zero level of
-the slice: if the restriction of `f` to `𝔨` is a moment map of `(𝔪* × V, pr_V^* ω)`, `K` acts on
-`V` by linear symplectomorphisms and `P` is onto, then `f(a, v) = ν` exactly when `a = 0` and
-`μ_V(v) = 0`. -/
+/-- *The level of the fibre map of the local model through the base point* is the zero level of the
+slice: if the restriction of $`f` to $`\mathfrak{k}` is a moment map of
+$`(\mathfrak{m}^* \times V, \operatorname{pr}_V^* \omega)`, {lean}`K` acts on {lean}`V` by linear
+symplectomorphisms and {lean}`P` is onto, then $`f(a, v) = \nu` exactly when $`a = 0` and
+$`\mu_V(v) = 0`. -/
 theorem localModelMap_eq_iff (hω : ∀ (k : K) (u w : V), ωV (k • u) (k • w) = ωV u w)
     (hμ : (localModelForm 𝔪 ωV).IsMomentMap
       (InfinitesimalAction.fundamental 𝓘(ℝ, F) K 𝓘(ℝ, StrongDual ℝ 𝔪 × V) (StrongDual ℝ 𝔪 × V))
@@ -397,12 +438,14 @@ theorem localModelMap_eq_iff (hω : ∀ (k : K) (u w : V), ωV (k • u) (k • 
 omit [FiniteDimensional ℝ V] [DistribMulAction K (StrongDual ℝ 𝔪)]
   [ContMDiffSMul 𝓘(ℝ, F) 𝓘(ℝ, StrongDual ℝ 𝔪 × V) ∞ K (StrongDual ℝ 𝔪 × V)]
   [FiniteDimensional ℝ F] [LieGroup 𝓘(ℝ, F) ∞ K] in
-/-- **The image of the fibre map of the local model.** Let `ι : 𝔨 → 𝔤` be the inclusion, let `R`
-restrict to the identity of `𝔨`, and let `P` vanish on `𝔨`, have a section `j` and kernel contained
-in `𝔨`, as for the projections of a splitting `𝔤 = 𝔨 ⊕ j(𝔪)`. This is the case `𝔮 = 0`, when the
-coadjoint stabilizer of `ν` is all of `𝔤`, for instance for a commutative group. Then a covector
-`c ∈ 𝔤*` is a value `ν + a ∘ P + μ_V(v) ∘ R` of the fibre map exactly when its restriction to `𝔨`
-is `ν|_𝔨 + μ_V(v)` for some `v ∈ V`. -/
+/-- *The image of the fibre map of the local model.* Let $`\iota : \mathfrak{k} \to \mathfrak{g}` be
+the inclusion, let {lean}`R` restrict to the identity of $`\mathfrak{k}`, and let {lean}`P` vanish
+on $`\mathfrak{k}`, have a section {lean}`j` and kernel contained in $`\mathfrak{k}`, as for the
+projections of a splitting $`\mathfrak{g} = \mathfrak{k} \oplus j(\mathfrak{m})`. This is the case
+$`\mathfrak{q} = 0`, when the coadjoint stabilizer of {lean}`ν` is all of $`\mathfrak{g}`, for
+instance for a commutative group. Then a covector $`c \in \mathfrak{g}^*` is a value
+$`\nu + a \circ P + \mu_V(v) \circ R` of the fibre map exactly when its restriction to
+$`\mathfrak{k}` is $`\nu|_{\mathfrak{k}} + \mu_V(v)` for some $`v \in V`. -/
 theorem range_localModelMap [FiniteDimensional ℝ 𝔪]
     (hPι : ∀ κ : GroupLieAlgebra 𝓘(ℝ, F) K, P (K.subtype.groupLieAlgebraMap 𝓘(ℝ, F) I κ) = 0)
     (hRι : ∀ κ : GroupLieAlgebra 𝓘(ℝ, F) K, R (K.subtype.groupLieAlgebraMap 𝓘(ℝ, F) I κ) = κ)
@@ -449,10 +492,11 @@ variable (ωV ν P R)
 variable [LieGroup I ∞ G]
 
 omit [ContMDiffSMul 𝓘(ℝ, F) 𝓘(ℝ, StrongDual ℝ 𝔪 × V) ∞ K (StrongDual ℝ 𝔪 × V)] in
-/-- **The fibre moment map of the local model is equivariant**, `f (k • p) = Ad*_k (f p)`, when
-`ν` is fixed by the coadjoint action of `K`, `a ↦ a ∘ P` intertwines the action of `K` on `𝔪*` with
-its coadjoint action, `R` intertwines the adjoint actions, and `K` acts on `V` by linear
-symplectomorphisms. -/
+/-- *The fibre moment map of the local model is equivariant*,
+$`f(k \cdot p) = \operatorname{Ad}^*_k (f(p))`, when {lean}`ν` is fixed by the coadjoint action of
+{lean}`K`, $`a \mapsto a \circ P` intertwines the action of {lean}`K` on $`\mathfrak{m}^*` with its
+coadjoint action, {lean}`R` intertwines the adjoint actions, and {lean}`K` acts on {lean}`V` by
+linear symplectomorphisms. -/
 theorem localModelMap_smul
     (hν : ∀ k : K, ν.comp (Lie.adjointContinuousLinearMap (I := I) (k : G)⁻¹) = ν)
     (hPK : ∀ (k : K) (a : StrongDual ℝ 𝔪),
@@ -476,9 +520,10 @@ theorem localModelMap_smul
 
 omit [FiniteDimensional ℝ V] [FiniteDimensional ℝ F] [LieGroup 𝓘(ℝ, F) ∞ K]
   [ContMDiffSMul 𝓘(ℝ, F) 𝓘(ℝ, StrongDual ℝ 𝔪 × V) ∞ K (StrongDual ℝ 𝔪 × V)] in
-/-- **The moment map of the local model on its zero orbit**: at `[g, 0, 0]` the moment map
-`[g, a, v] ↦ Ad*_g (ν + a ∘ P + μ_V(v) ∘ R)` of the local model is `Ad*_g ν`; in particular it
-takes the value `ν` at the base point `[1, 0, 0]`. -/
+/-- *The moment map of the local model on its zero orbit*: at $`[g, 0, 0]` the moment map
+$`[g, a, v] \mapsto \operatorname{Ad}^*_g (\nu + a \circ P + \mu_V(v) \circ R)` of the local model
+is $`\operatorname{Ad}^*_g \nu`; in particular it takes the value {lean}`ν` at the base point
+$`[1, 0, 0]`. -/
 theorem balancedProductInducedMomentMap_localModelMap_mk_zero
     (hfK : ∀ (k : K) (p : StrongDual ℝ 𝔪 × V), localModelMap ωV ν P R (k • p) =
       localModelMap ωV ν P R p ∘L Lie.adjointContinuousLinearMap (I := I) (k : G)⁻¹) (g : G) :
@@ -487,7 +532,7 @@ theorem balancedProductInducedMomentMap_localModelMap_mk_zero
       Lie.coadjointRepresentation ℝ I G g (ν : E →ₗ[ℝ] ℝ) := by
   rw [balancedProductInducedMomentMap_mk, localModelMap_zero]
 
-/-! ### The local model `G ×_K (𝔪* × V)` -/
+/-! ### The local model $`G \times_K (\mathfrak{m}^* \times V)` -/
 
 section BalancedProduct
 
@@ -504,13 +549,13 @@ variable [FiniteDimensional ℝ 𝔪] [ContMDiffSMul 𝓘(ℝ, F) I ∞ K G] [I.
     fun p ↦ (localModelMap ωV ν P R p : E →ₗ[ℝ] ℝ) ∘ₗ
       (K.subtype.groupLieAlgebraMap 𝓘(ℝ, F) I).toLinearMap}
 
-/-- **The form of the local model at its base point.** On images of tangent vectors
-`(ξ, a, u)` and `(ζ, b, w)` at `(1, 0, 0)`, the induced form of `G ×_K (𝔪* × V)` is
+/-- *The form of the local model at its base point.* On images of tangent vectors $`(\xi, a, u)` and
+$`(\zeta, b, w)` at $`(1, 0, 0)`, the induced form of $`G \times_K (\mathfrak{m}^* \times V)` is
 
-`b(P ξ) - a(P ζ) + ν ⁅ξ, ζ⁆ + ω(u, w)`:
+$`b(P \xi) - a(P \zeta) + \nu [\xi, \zeta] + \omega(u, w)`:
 
-the pairing of `𝔪` with `𝔪*`, the Kirillov–Kostant–Souriau tensor of `ν` and the symplectic form
-of the slice. -/
+the pairing of {lean}`𝔪` with $`\mathfrak{m}^*`, the Kirillov–Kostant–Souriau tensor of {lean}`ν`
+and the symplectic form of the slice. -/
 theorem eval₂_balancedProductInducedForm_localModelForm_mfderiv_one_zero
     (v w : TangentSpace (I.prod 𝓘(ℝ, StrongDual ℝ 𝔪 × V))
       (K.toRightTranslation 1, (0 : StrongDual ℝ 𝔪 × V))) :
@@ -550,12 +595,15 @@ variable (hj : ∀ m, P (j m) = m) (hP𝔮 : ∀ q ∈ 𝔮, P q = 0)
     (LinearMap.range (j.coprod 𝔮.subtype)))
 
 variable (F) in
-/-- **The tangent space of the local model at its base point.** Let `j : 𝔪 → 𝔤` be a section of
-`P` and `𝔮 ⊆ 𝔤` a subspace on which `P` vanishes, such that `j(𝔪) ⊕ 𝔮` is a complement of `𝔨`.
-Then `((m, a), (q, u)) ↦ dq(j m + q, a, u)`, for the differential `dq` of the projection
-`G × (𝔪* × V) → G ×_K (𝔪* × V)` at `(1, 0, 0)`, is a linear isomorphism
+/-- *The tangent space of the local model at its base point.* Let
+$`j : \mathfrak{m} \to \mathfrak{g}` be a section of {lean}`P` and
+$`\mathfrak{q} \subseteq \mathfrak{g}` a subspace on which {lean}`P` vanishes, such that
+$`j(\mathfrak{m}) \oplus \mathfrak{q}` is a complement of $`\mathfrak{k}`. Then
+$`((m, a), (q, u)) \mapsto dq(j m + q, a, u)`, for the differential $`dq` of the projection
+$`G \times (\mathfrak{m}^* \times V) \to G \times_K (\mathfrak{m}^* \times V)` at $`(1, 0, 0)`, is a
+linear isomorphism
 
-`(𝔪 × 𝔪*) × (𝔮 × V) ≃ T_{[1, 0, 0]} (G ×_K (𝔪* × V))`
+$`(\mathfrak{m} \times \mathfrak{m}^*) \times (\mathfrak{q} \times V) \simeq T_{[1, 0, 0]} (G \times_K (\mathfrak{m}^* \times V))`
 
 from the model of the linear normal form. -/
 def localModelTangentEquiv :
@@ -595,14 +643,15 @@ theorem localModelTangentEquiv_apply (x : (𝔪 × Module.Dual ℝ 𝔪) × (�
       (L := GroupLieAlgebra I G) (P := (P : E →ₗ[ℝ] 𝔪)) hj hP𝔮) hC
     ((x.1.1, x.2.1), (LinearMap.toContinuousLinearMap x.1.2, x.2.2))
 
-/-- **The form of the local model at its base point is the linear normal form.** Read through
-`TauCeti.CotangentBundle.localModelTangentEquiv`, the induced form of `G ×_K (𝔪* × V)` at
-`[1, 0, 0]` is
+/-- *The form of the local model at its base point is the linear normal form.* Read through
+{name}`TauCeti.CotangentBundle.localModelTangentEquiv`, the induced form of
+$`G \times_K (\mathfrak{m}^* \times V)` at $`[1, 0, 0]` is
 
-`((m, a), (q, u)), ((m', b), (q', w)) ↦ b(m) - a(m') + ν ⁅q, q'⁆ + ω(u, w)`,
+$`((m, a), (q, u)), ((m', b), (q', w)) \mapsto b(m) - a(m') + \nu [q, q'] + \omega(u, w)`,
 
-the sum of the canonical form of `𝔪 × 𝔪*`, the Kirillov form of `ν` on `𝔮` and the form of `V`,
-when `j(𝔪)` lies in the coadjoint stabilizer `𝔤_ν = {ξ | ν ⁅ξ, ·⁆ = 0}`. -/
+the sum of the canonical form of $`\mathfrak{m} \times \mathfrak{m}^*`, the Kirillov form of
+{lean}`ν` on {lean}`𝔮` and the form of {lean}`V`, when $`j(\mathfrak{m})` lies in the coadjoint
+stabilizer $`\mathfrak{g}_{\nu} = \{\xi \mid \nu [\xi, \cdot] = 0\}`. -/
 theorem eval₂_balancedProductInducedForm_localModelTangentEquiv
     (hjν : ∀ (m : 𝔪) (ζ : GroupLieAlgebra I G), ν (⁅j m, ζ⁆ : GroupLieAlgebra I G) = 0)
     (x y : (𝔪 × Module.Dual ℝ 𝔪) × (𝔮 × V)) :
@@ -658,10 +707,12 @@ variable (hPν : ∀ m : 𝔪, ∃ κ : GroupLieAlgebra I G,
       ∃ κ : GroupLieAlgebra 𝓘(ℝ, F) K, K.subtype.groupLieAlgebraMap 𝓘(ℝ, F) I κ = ξ)
 include hPν hKν
 
-/-- **The local model is nondegenerate along its zero orbit.** Suppose that `P` maps the coadjoint
-stabilizer `𝔤_ν = {ξ | ν ⁅ξ, ·⁆ = 0}` onto `𝔪`, and that every `ξ ∈ 𝔤_ν` with `P ξ = 0` lies in `𝔨`;
-for the model, where `P` is the projection onto `𝔪` along `𝔨 ⊕ 𝔮`, this says `𝔤_ν = 𝔨 ⊕ 𝔪`. Then
-the induced form of `G ×_K (𝔪* × V)` is nondegenerate at every point `[g, 0, 0]`. -/
+/-- *The local model is nondegenerate along its zero orbit.* Suppose that {lean}`P` maps the
+coadjoint stabilizer $`\mathfrak{g}_{\nu} = \{\xi \mid \nu [\xi, \cdot] = 0\}` onto {lean}`𝔪`, and
+that every $`\xi \in \mathfrak{g}_{\nu}` with $`P \xi = 0` lies in $`\mathfrak{k}`; for the model,
+where {lean}`P` is the projection onto {lean}`𝔪` along $`\mathfrak{k} \oplus \mathfrak{q}`, this
+says $`\mathfrak{g}_{\nu} = \mathfrak{k} \oplus \mathfrak{m}`. Then the induced form of
+$`G \times_K (\mathfrak{m}^* \times V)` is nondegenerate at every point $`[g, 0, 0]`. -/
 theorem nondegenerate_bilinFormAt_balancedProductInducedForm_localModelForm_mk (g : G) :
     letI := BalancedProduct.rightTranslationChartedSpace K (StrongDual ℝ 𝔪 × V) I
       𝓘(ℝ, StrongDual ℝ 𝔪 × V) F
@@ -682,10 +733,10 @@ theorem nondegenerate_bilinFormAt_balancedProductInducedForm_localModelForm_mk (
     (by rw [localModelMap_zero]; exact hKν)
   exact (nondegenerate_bilinFormAt_balancedProductInducedForm_mk_iff g 0).2 h1
 
-/-- **The local model is symplectic near its zero orbit.** Under the hypotheses of
-`TauCeti.CotangentBundle.nondegenerate_bilinFormAt_balancedProductInducedForm_localModelForm_mk`,
-the induced form of `G ×_K (𝔪* × V)` is nondegenerate on an open `G`-invariant set containing the
-zero orbit `{[g, 0, 0]}`. -/
+/-- *The local model is symplectic near its zero orbit.* Under the hypotheses of
+{name}`TauCeti.CotangentBundle.nondegenerate_bilinFormAt_balancedProductInducedForm_localModelForm_mk`,
+the induced form of $`G \times_K (\mathfrak{m}^* \times V)` is nondegenerate on an open
+{lean}`G`-invariant set containing the zero orbit $`\{[g, 0, 0]\}`. -/
 theorem exists_isOpen_nondegenerate_bilinFormAt_balancedProductInducedForm_localModelForm :
     letI := BalancedProduct.rightTranslationChartedSpace K (StrongDual ℝ 𝔪 × V) I
       𝓘(ℝ, StrongDual ℝ 𝔪 × V) F
@@ -720,10 +771,11 @@ variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensi
   (ωV : SymplecticForm V) (ν : E →L[ℝ] ℝ)
 
 variable (I G) in
-/-- **The fibre momentum map of the local model at a fixed point**, `v ↦ ν + μ_V(v)`, where
-`μ_V(v)(ξ) = ½ ω_V(ξ_V v, v)` is the quadratic momentum map of a linear action of `G` on `V`
-(`TauCeti.SymplecticForm.linearActionMomentMap`). At a fixed point the stabilizer is all of `G`,
-`𝔪 = 0`, and this is the fibre map of the model `G ×_G V`. -/
+/-- *The fibre momentum map of the local model at a fixed point*, $`v \mapsto \nu + \mu_V(v)`, where
+$`\mu_V(v)(\xi) = \tfrac{1}{2} \omega_V(\xi_V v, v)` is the quadratic momentum map of a linear
+action of {lean}`G` on {lean}`V` ({name}`TauCeti.SymplecticForm.linearActionMomentMap`). At a fixed
+point the stabilizer is all of {lean}`G`, $`\mathfrak{m} = 0`, and this is the fibre map of the
+model $`G \times_G V`. -/
 def fixedPointModelMap (v : V) : E →L[ℝ] ℝ :=
   -- The composite with the identity of `E` reads `μ_V(v)`, a functional on `𝔤 = T_1 G`, on the
   -- model space `E` of `G`.
@@ -731,7 +783,7 @@ def fixedPointModelMap (v : V) : E →L[ℝ] ℝ :=
     ((SymplecticForm.linearActionMomentMap I G ωV v).comp (LinearMap.id : E →ₗ[ℝ] E))
 
 omit [FiniteDimensional ℝ V] in
-/-- The fibre momentum map of the local model at a fixed point is `ν + μ_V(v)`. -/
+/-- The fibre momentum map of the local model at a fixed point is $`\nu + \mu_V(v)`. -/
 @[simp]
 theorem fixedPointModelMap_apply (v : V) (ξ : E) :
     fixedPointModelMap I G ωV ν v ξ = ν ξ + SymplecticForm.linearActionMomentMap I G ωV v ξ :=
@@ -745,8 +797,9 @@ theorem contDiff_fixedPointModelMap : ContDiff ℝ ∞ (fixedPointModelMap I G �
 variable [LieGroup I ∞ G] {ωV} (hω : ∀ (g : G) (u w : V), ωV (g • u) (g • w) = ωV u w)
 
 include hω in
-/-- **The fibre momentum map at a fixed point is equivariant**:
-`ν + μ_V(g • v) = Ad*_g (ν + μ_V(v))` for every `g` when `ν` is fixed by the coadjoint action. -/
+/-- *The fibre momentum map at a fixed point is equivariant*:
+$`\nu + \mu_V(g \cdot v) = \operatorname{Ad}^*_g (\nu + \mu_V(v))` for every {lean}`g` when
+{lean}`ν` is fixed by the coadjoint action. -/
 theorem fixedPointModelMap_smul
     (hν : ∀ g : G, ν.comp (Lie.adjointContinuousLinearMap (I := I) g⁻¹) = ν) (g : G) (v : V) :
     fixedPointModelMap I G ωV ν (g • v) =
@@ -762,9 +815,9 @@ variable {K : Subgroup G} {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
   [ContMDiffSMul 𝓘(ℝ, F) I ∞ K G] [ContMDiffSMul 𝓘(ℝ, F) 𝓘(ℝ, V) ∞ K V]
 
 include hω in
-/-- **The fibre momentum map at a fixed point restricts to the momentum map of `K`**:
-`v ↦ (ν + μ_V(v)) ∘ dι` is a momentum map of the action of a Lie subgroup `K` on `(V, ω_V)`, for
-the inclusion `ι : K → G`. -/
+/-- *The fibre momentum map at a fixed point restricts to the momentum map of {lean}`K`*:
+$`v \mapsto (\nu + \mu_V(v)) \circ d\iota` is a momentum map of the action of a Lie subgroup
+{lean}`K` on $`(V, \omega_V)`, for the inclusion $`\iota : K \to G`. -/
 theorem isMomentMap_fixedPointModelMap :
     ωV.constSmooth.IsMomentMap (InfinitesimalAction.fundamental 𝓘(ℝ, F) K 𝓘(ℝ, V) V)
       fun v ↦ (fixedPointModelMap I G ωV ν v : E →ₗ[ℝ] ℝ) ∘ₗ

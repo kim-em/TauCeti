@@ -63,19 +63,20 @@ position and the inputs when every $`X_k` is ({forward}`TauCeti.contDiffOn_strip
 None of the statements needs the factors to preserve area.
 
 The positions $`x_0, \ldots, x_{n-1}` of a broken orbit form a configuration indexed by
-$`\mathbb{Z}/n` (`TauCeti.stripBrokenOrbitConfig F n x y`). When the broken orbit closes up, they
-satisfy the chain equations $`X_k(x_k, y_k) = x_{k+1}` for every $`k \in \mathbb{Z}/n`, including
-the closing step ({forward}`TauCeti.fst_apply_stripBrokenOrbitConfig`). Conversely, a configuration
-$`q` with momenta $`y`, $`X_k(q_k, y_k) = q_{k+1}` for every $`k`, is the configuration of the
-broken orbit starting at $`q_0` with these momenta
-({forward}`TauCeti.stripBrokenOrbitConfig_eq_of_forall_fst_apply_eq`), which closes up
-({forward}`TauCeti.stripClosingDefect_eq_zero_of_forall_fst_apply_eq`).
+$`\mathbb{Z}/n` ({forward}`TauCeti.stripBrokenOrbitConfig` applied to $`F`, $`n`, $`x` and $`y`).
+When the broken orbit closes up, they satisfy the chain equations $`X_k(x_k, y_k) = x_{k+1}` for
+every $`k \in \mathbb{Z}/n`, including the closing step
+({forward}`TauCeti.fst_apply_stripBrokenOrbitConfig`). Conversely, a configuration $`q` with momenta
+$`y`, $`X_k(q_k, y_k) = q_{k+1}` for every $`k`, is the configuration of the broken orbit starting
+at $`q_0` with these momenta ({forward}`TauCeti.stripBrokenOrbitConfig_eq_of_forall_fst_apply_eq`),
+which closes up ({forward}`TauCeti.stripClosingDefect_eq_zero_of_forall_fst_apply_eq`).
 
 ## Main definitions
 
 * {forward_lean}`TauCeti.stripBrokenOrbitEnd F n x y`: the last position of the broken orbit.
 * {forward_lean}`TauCeti.stripClosingDefect F n x y`: the closing defect $`x_n - x_0`.
-* `TauCeti.stripBrokenOrbitConfig F n x y`: the positions of the broken orbit as a configuration.
+* {forward}`TauCeti.stripBrokenOrbitConfig` applied to $`F`, $`n`, $`x` and $`y`: the positions of
+  the broken orbit as a configuration.
 
 ## Main results
 
@@ -95,7 +96,7 @@ broken orbit starting at $`q_0` with these momenta
   {forward}`TauCeti.stripBrokenOrbitConfig_eq_of_forall_fst_apply_eq`: the positions of a closing
   broken orbit satisfy the chain equations, and every solution of the chain equations arises this
   way.
-* {forward}`TauCeti.stripClosingDefect_affineShear_shear`: the defect `u - (6 v + 1) / 8` of the
+* {forward}`TauCeti.stripClosingDefect_affineShear_shear`: the defect $`u - (6 v + 1) / 8` of the
   chain of the affine shear $`(x, y) \mapsto (x - (6 y + 1) / 8, y)` followed by the shear
   $`(x, y) \mapsto (x + y, y)`, whose composite is $`(x, y) \mapsto (x + (2 y - 1) / 8, y)`.
 
@@ -112,9 +113,9 @@ open Set
 namespace TauCeti
 
 /-- The last position of a *broken orbit* of the chain of maps $`F 0, F 1, \ldots, F (n - 1)` of the
-plane. Starting from the position $`x`, the incoming momentum `y k` at step $`k` is chosen freely,
-and the next position is the first component of `F k (x_k, y k)`; the result is the position $`x_n`
-after {lean}`n` steps. -/
+plane. Starting from the position $`x`, the incoming momentum $`y(k)` at step $`k` is chosen freely,
+and the next position is the first component of $`F(k)(x_k, y(k))`; the result is the position
+$`x_n` after {lean}`n` steps. -/
 def stripBrokenOrbitEnd (F : ℕ → ℝ × ℝ → ℝ × ℝ) : (n : ℕ) → ℝ → (Fin n → ℝ) → ℝ
   | 0, x, _ => x
   | n + 1, x, y => (F n (stripBrokenOrbitEnd F n x (Fin.init y), y (Fin.last n))).1
@@ -155,8 +156,8 @@ theorem stripClosingDefect_eq_zero_iff {y : Fin n → ℝ} :
 /-! ### Unbroken orbits -/
 
 /-- *An unbroken orbit ends where the orbit does.* If {lean}`z` is an orbit of the chain,
-`z (k + 1) = F k (z k)` for $`k < n`, then the broken orbit starting at the position of {lean}`z 0`
-with the momenta of {lean}`z` as inputs ends at the position of {lean}`z n`. -/
+{lean}`∀ k : ℕ, z (k + 1) = F k (z k)` for $`k < n`, then the broken orbit starting at the position
+of {lean}`z 0` with the momenta of {lean}`z` as inputs ends at the position of {lean}`z n`. -/
 theorem stripBrokenOrbitEnd_eq_of_orbit {z : ℕ → ℝ × ℝ}
     (hz : ∀ k < n, z (k + 1) = F k (z k)) :
     stripBrokenOrbitEnd F n (z 0).1 (fun i ↦ (z i).2) = (z n).1 := by
@@ -532,7 +533,7 @@ end Config
 /-- *The closing defect of a chain of two shears.* For the chain of the affine shear
 $`(x, y) \mapsto (x - (6 y + 1) / 8, y)`, with negative twist $`-3/4`, followed by the shear
 $`(x, y) \mapsto (x + y, y)`, with positive twist $`1`, the closing defect with incoming momenta
-{lean}`v` and {lean}`u` is `u - (6 v + 1) / 8`. The composite of the chain is
+{lean}`v` and {lean}`u` is $`u - (6 v + 1) / 8`. The composite of the chain is
 $`(x, y) \mapsto (x + (2 y - 1) / 8, y)`. -/
 theorem stripClosingDefect_affineShear_shear (x u v : ℝ) :
     stripClosingDefect

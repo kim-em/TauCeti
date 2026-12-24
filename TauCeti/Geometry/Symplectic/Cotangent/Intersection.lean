@@ -9,21 +9,23 @@ public import TauCeti.Geometry.Symplectic.Cotangent.Graph
 public import TauCeti.Analysis.Calculus.Morse.Basic
 import TauCeti.LinearAlgebra.Prod.Graph
 
+set_option doc.verso true
+
 /-!
 # Intersections of the zero section with differential graphs
 
-In a linear cotangent space, the zero section meets the graph of `df` precisely over the zeros of
-`fderiv ℝ f`; for differentiable `f` these are the critical points of `f`. For finite-dimensional
-`V`, at a point where `df` is differentiable, the two tangent spaces are complementary exactly
-when the Hessian is invertible. These identifications are used when comparing Morse theory with
-the exact Floer theory of a zero section and differential graph.
+In a linear cotangent space, the zero section meets the graph of $`df` precisely over the zeros of
+$`\operatorname{fderiv}(\mathbb{R}, f)`; for differentiable $`f` these are the critical points of
+$`f`. For finite-dimensional $`V`, at a point where $`df` is differentiable, the two tangent spaces
+are complementary exactly when the Hessian is invertible. These identifications are used when
+comparing Morse theory with the exact Floer theory of a zero section and differential graph.
 
 The statements use the continuous dual, as does the Liouville form on the normed cotangent model.
 Transversality is the complementarity of the tangent subspaces in the product vector space. In
 finite dimensions, injectivity of the Hessian suffices for this complementarity.
 
 This is the linear cotangent-space model of the Morse--Floer comparison. See M. Audin and
-M. Damian, *Morse Theory and Floer Homology*, Chapter 1, Exercise 2.
+M. Damian, _Morse Theory and Floer Homology_, Chapter 1, Exercise 2.
 -/
 
 public section
@@ -32,10 +34,10 @@ namespace TauCeti
 
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
 
-/-- Intersection points of the zero section and differential graph, expressed as a set of pairs,
-lie precisely over the zeros of `fderiv ℝ f`, with zero cotangent covectors. Since `fderiv` is
-zero where `f` is not differentiable, these zeros are the critical points of `f` only when `f` is
-differentiable. -/
+/-- Intersection points of the zero section and differential graph, expressed as a set of pairs, lie
+precisely over the zeros of {lean}`fderiv ℝ f`, with zero cotangent covectors. Since {name}`fderiv`
+is zero where {lean}`f` is not differentiable, these zeros are the critical points of {lean}`f` only
+when {lean}`f` is differentiable. -/
 theorem strongDualCotangentZeroSection_inter_differential_graph (f : V → ℝ) :
     strongDualCotangentZeroSection.carrier ∩
       Set.range (fun x : V ↦ (x, fderiv ℝ f x)) =
@@ -49,9 +51,9 @@ theorem strongDualCotangentZeroSection_inter_differential_graph (f : V → ℝ) 
     exact ⟨(mem_strongDualCotangentZeroSection_iff _).mpr rfl,
       ⟨x, by exact Prod.ext rfl hx⟩⟩
 
-/-- When `df` is differentiable at `x`, the zero section is transverse to the tangent of the graph
-of `df` exactly when the Hessian is invertible. The second derivative is viewed as a map into the
-continuous dual. -/
+/-- When $`df` is differentiable at {lean}`x`, the zero section is transverse to the tangent of the
+graph of $`df` exactly when the Hessian is invertible. The second derivative is viewed as a map into
+the continuous dual. -/
 theorem isCompl_strongDualCotangentZeroSection_range_fderiv_differential_graph_iff
     [FiniteDimensional ℝ V] {f : V → ℝ} {x : V}
     (hdf : DifferentiableAt ℝ (fderiv ℝ f) x) :
@@ -69,7 +71,7 @@ theorem isCompl_strongDualCotangentZeroSection_range_fderiv_differential_graph_i
     ⟨fun h ↦ ContinuousLinearMap.isInvertible_of_injective h.1,
       fun h ↦ ⟨h.injective, h.surjective⟩⟩
 
-/-- At a `C²` critical point, the zero section and differential graph are transverse precisely
+/-- At a $`C^2` critical point, the zero section and differential graph are transverse precisely
 when the point is nondegenerate in the Morse sense. -/
 theorem isNondegenerateCriticalPoint_iff_transverse_differential_graph
     [FiniteDimensional ℝ V] {f : V → ℝ} {x : V}

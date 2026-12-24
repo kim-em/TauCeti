@@ -11,52 +11,59 @@ public import TauCeti.Geometry.Symplectic.Cotangent.Bundle.Codisc
 public import TauCeti.Geometry.Symplectic.Cotangent.Bundle.EulerField
 public import TauCeti.Geometry.Symplectic.Liouville.ContactType
 import TauCeti.Geometry.Contact.Pullback
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The unit cosphere bundle is of restricted contact type
 
-Let `M` be a smooth Riemannian manifold without boundary, with cotangent bundle
-`T*M = TauCeti.CotangentBundle I M`, Liouville form `λ = p dq` and canonical symplectic form
-`ω = -dλ`. The radial field `Z = p ∂_p`, the Euler vector field of the bundle, is the Liouville
-field of the primitive `-λ` of `ω`
-(`TauCeti.CotangentBundle.symplecticForm_interior_vectorBundleEulerField`).
+Let $`M` be a smooth Riemannian manifold without boundary, with cotangent bundle $`T^*M`, which is
+{name}`TauCeti.CotangentBundle` of $`I` and $`M`, Liouville form $`\lambda = p\,dq` and canonical
+symplectic form $`\omega = -d\lambda`. The radial field $`Z = p\,\partial_p`, the Euler vector field
+of the bundle, is the Liouville field of the primitive $`-\lambda` of $`\omega`
+({name}`TauCeti.CotangentBundle.symplecticForm_interior_vectorBundleEulerField`).
 
-Along the fibre ray `t ↦ t • z` the norm of covectors is `t ↦ |t| ‖z.2‖`, so the differential of
-the norm sends `Z` to `‖z.2‖` (`TauCeti.CotangentBundle.mfderiv_norm_snd_vectorBundleEulerField`).
-On the unit cosphere bundle `S*M = {‖p‖ = 1}`, a regular level of the norm, this is `1 ≠ 0`, so `Z`
-is transverse to `S*M`
-(`TauCeti.CotangentBundle.isTransverseAlong_vectorBundleEulerField_cosphereBundle`).
-Hence `S*M` is a hypersurface of restricted contact type in `(T*M, ω)`, with primitive `-λ`
-(`TauCeti.CotangentBundle.isRestrictedContactType_cosphereBundle`). This is the model case of the
-hypersurfaces of contact type in cotangent bundles whose closed characteristics are produced from
-almost existence.
+Along the fibre ray $`t \mapsto t \cdot z` the norm of covectors is $`t \mapsto |t|\,\|z_2\|`, so
+the differential of the norm sends $`Z` to $`\|z_2\|`
+({name}`TauCeti.CotangentBundle.mfderiv_norm_snd_vectorBundleEulerField`). On the unit cosphere
+bundle $`S^*M = \{\|p\| = 1\}`, a regular level of the norm, this is $`1 \ne 0`, so $`Z` is
+transverse to $`S\cdot M`
+({forward}`TauCeti.CotangentBundle.isTransverseAlong_vectorBundleEulerField_cosphereBundle`). Hence
+$`S\cdot M` is a hypersurface of restricted contact type in $`(T\cdot M, \omega)`, with primitive
+$`-\lambda` ({forward}`TauCeti.CotangentBundle.isRestrictedContactType_cosphereBundle`). This is the
+model case of the hypersurfaces of contact type in cotangent bundles whose closed characteristics
+are produced from almost existence.
 
-Consequently the restriction `α_b = -λ|S*M` of the primitive to `S*M` is a contact form
-(`TauCeti.CotangentBundle.isContactForm_mpullback_neg_liouvilleForm_cosphereBundle`), and so is
-its negative `α_g = λ|S*M`, which defines the opposite coorientation of the same contact
-distribution (`TauCeti.CotangentBundle.isContactForm_mpullback_liouvilleForm_cosphereBundle`).
-Their common kernel `ξ` is the contact structure of `S*M`
-(`TauCeti.CotangentBundle.isContactDistribution_cosphereContactDistribution`).
+Consequently the restriction $`\alpha_b = -\lambda|_{S^*M}` of the primitive to $`S\cdot M` is a
+contact form
+({forward}`TauCeti.CotangentBundle.isContactForm_mpullback_neg_liouvilleForm_cosphereBundle`), and
+so is its negative $`\alpha_g = \lambda|_{S^*M}`, which defines the opposite coorientation of the
+same contact distribution
+({forward}`TauCeti.CotangentBundle.isContactForm_mpullback_liouvilleForm_cosphereBundle`). Their
+common kernel $`\xi` is the contact structure of $`S\cdot M`
+({forward}`TauCeti.CotangentBundle.isContactDistribution_cosphereContactDistribution`).
 
 ## Main definitions
 
-* `TauCeti.CotangentBundle.cosphereContactDistribution`: the contact structure `ker α_b` of `S*M`.
+* {forward}`TauCeti.CotangentBundle.cosphereContactDistribution`: the contact structure
+  $`\ker \alpha_b` of $`S\cdot M`.
 
 ## Main results
 
-* `TauCeti.CotangentBundle.isTransverseAlong_vectorBundleEulerField_cosphereBundle`: `p ∂_p` is
-  transverse to `S*M`.
-* `TauCeti.CotangentBundle.isRestrictedContactType_cosphereBundle`: `S*M` is of restricted contact
-  type, with primitive `-λ` and Liouville field `p ∂_p`.
-* `TauCeti.CotangentBundle.isContactForm_mpullback_neg_liouvilleForm_cosphereBundle`,
-  `TauCeti.CotangentBundle.isContactForm_mpullback_liouvilleForm_cosphereBundle`: `-λ|S*M` and
-  `λ|S*M` are contact forms.
-* `TauCeti.CotangentBundle.isContactDistribution_cosphereContactDistribution`: their common kernel
-  is a contact structure on `S*M`.
+* {forward}`TauCeti.CotangentBundle.isTransverseAlong_vectorBundleEulerField_cosphereBundle`:
+  $`p\,\partial_p` is transverse to $`S\cdot M`.
+* {forward}`TauCeti.CotangentBundle.isRestrictedContactType_cosphereBundle`: $`S\cdot M` is of
+  restricted contact type, with primitive $`-\lambda` and Liouville field $`p\,\partial_p`.
+* {forward}`TauCeti.CotangentBundle.isContactForm_mpullback_neg_liouvilleForm_cosphereBundle`,
+  {forward}`TauCeti.CotangentBundle.isContactForm_mpullback_liouvilleForm_cosphereBundle`:
+  $`-\lambda|_{S^*M}` and $`\lambda|_{S^*M}` are contact forms.
+* {forward}`TauCeti.CotangentBundle.isContactDistribution_cosphereContactDistribution`: their common
+  kernel is a contact structure on $`S\cdot M`.
 
 ## References
 
-* D. McDuff, D. Salamon, *Introduction to Symplectic Topology*, 3rd ed., Oxford, 2017,
+* D. McDuff, D. Salamon, _Introduction to Symplectic Topology_, 3rd ed., Oxford, 2017,
   Section 3.5 (the unit cotangent bundle as a hypersurface of contact type).
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Floer homology with DG coefficients.
   Applications to cotangent bundles*, arXiv:2404.07953, §1.2.
@@ -77,8 +84,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
   [IsContMDiffRiemannianBundle I ∞ E (fun x : M ↦ TangentSpace I x)]
 
-/-- **The radial field `p ∂_p` is transverse to the unit cosphere bundle** `S*M`: the differential
-of the norm of covectors sends it to `1` along `S*M`. -/
+/-- *The radial field $`p\,\partial_p` is transverse to the unit cosphere bundle* $`S\cdot M`: the
+differential of the norm of covectors sends it to $`1` along $`S\cdot M`. -/
 theorem isTransverseAlong_vectorBundleEulerField_cosphereBundle :
     IsTransverseAlong 𝓘(ℝ, Fin (finrank ℝ (E × (E →L[ℝ] ℝ)) - 1) → ℝ) (vectorBundleEulerField I)
       (Subtype.val : cosphereBundle I M → CotangentBundle I M) := by
@@ -89,10 +96,10 @@ theorem isTransverseAlong_vectorBundleEulerField_cosphereBundle :
   -- The tangent spaces of `ℝ` are `ℝ` itself.
   exact one_ne_zero (α := ℝ)
 
-/-- **The unit cosphere bundle is of restricted contact type.** For the canonical symplectic form
-`ω = -dλ` of the cotangent bundle of a Riemannian manifold, `S*M` is a hypersurface of restricted
-contact type with primitive `-λ`: its Liouville field is the radial field `p ∂_p`, which is
-transverse to `S*M`. -/
+/-- *The unit cosphere bundle is of restricted contact type.* For the canonical symplectic form
+$`\omega = -d\lambda` of the cotangent bundle of a Riemannian manifold, $`S\cdot M` is a
+hypersurface of restricted contact type with primitive $`-\lambda`: its Liouville field is the
+radial field $`p\,\partial_p`, which is transverse to $`S\cdot M`. -/
 theorem isRestrictedContactType_cosphereBundle :
     IsRestrictedContactType 𝓘(ℝ, Fin (finrank ℝ (E × (E →L[ℝ] ℝ)) - 1) → ℝ)
       (symplecticForm I M).val (-(liouvilleForm I M).val)
@@ -102,9 +109,9 @@ theorem isRestrictedContactType_cosphereBundle :
       contMDiff_vectorBundleEulerField, symplecticForm_interior_vectorBundleEulerField,
       isTransverseAlong_vectorBundleEulerField_cosphereBundle⟩
 
-/-- **The unit cosphere bundle is a contact manifold.** The restriction `α_b = -λ|S*M` of the
-primitive `-λ` of the canonical symplectic form `ω = -dλ` to the unit cosphere bundle `S*M` is a
-contact form. -/
+/-- *The unit cosphere bundle is a contact manifold.* The restriction $`\alpha_b = -\lambda|_{S^*M}`
+of the primitive $`-\lambda` of the canonical symplectic form $`\omega = -d\lambda` to the unit
+cosphere bundle $`S\cdot M` is a contact form. -/
 theorem isContactForm_mpullback_neg_liouvilleForm_cosphereBundle :
     (SmoothForm.mpullback (Subtype.val : cosphereBundle I M → CotangentBundle I M)
       (isSmoothEmbedding_coe_cosphereBundle (I := I) (M := M)).contMDiff
@@ -116,9 +123,9 @@ theorem isContactForm_mpullback_neg_liouvilleForm_cosphereBundle :
     (isSmoothEmbedding_coe_cosphereBundle.isImmersion.mfderiv_injective (by simp))
     (finrank_add_one_of_nonempty_cosphereBundle (I := I) (M := M))
 
-/-- The restriction `α_g = λ|S*M` of the Liouville form to the unit cosphere bundle, which
-defines the opposite coorientation of the contact distribution of `α_b = -λ|S*M`, is a contact
-form. -/
+/-- The restriction $`\alpha_g = \lambda|_{S^*M}` of the Liouville form to the unit cosphere bundle,
+which defines the opposite coorientation of the contact distribution of
+$`\alpha_b = -\lambda|_{S^*M}`, is a contact form. -/
 theorem isContactForm_mpullback_liouvilleForm_cosphereBundle :
     (SmoothForm.mpullback (Subtype.val : cosphereBundle I M → CotangentBundle I M)
       (isSmoothEmbedding_coe_cosphereBundle (I := I) (M := M)).contMDiff
@@ -127,9 +134,9 @@ theorem isContactForm_mpullback_liouvilleForm_cosphereBundle :
     isContactForm_mpullback_neg_liouvilleForm_cosphereBundle
 
 variable (I M) in
-/-- The **contact structure of the unit cosphere bundle** `S*M`: the kernel of the contact form
-`α_b = -λ|S*M`, equivalently of `α_g = λ|S*M`
-(`TauCeti.CotangentBundle.kerDistribution_mpullback_liouvilleForm_cosphereBundle`). -/
+/-- The *contact structure of the unit cosphere bundle* $`S\cdot M`: the kernel of the contact form
+$`\alpha_b = -\lambda|_{S^*M}`, equivalently of $`\alpha_g = \lambda|_{S^*M}`
+({forward}`TauCeti.CotangentBundle.kerDistribution_mpullback_liouvilleForm_cosphereBundle`). -/
 noncomputable def cosphereContactDistribution :
     Π z : cosphereBundle I M,
       Submodule ℝ (TangentSpace 𝓘(ℝ, Fin (finrank ℝ (E × (E →L[ℝ] ℝ)) - 1) → ℝ) z) :=
@@ -137,7 +144,8 @@ noncomputable def cosphereContactDistribution :
     isSmoothEmbedding_coe_cosphereBundle.contMDiff (-liouvilleForm I M)).kerDistribution
 
 variable (I M) in
-/-- The contact structure of the unit cosphere bundle is the kernel of `α_b = -λ|S*M`. -/
+/-- The contact structure of the unit cosphere bundle is the kernel of
+$`\alpha_b = -\lambda|_{S^*M}`. -/
 theorem kerDistribution_mpullback_neg_liouvilleForm_cosphereBundle :
     (SmoothForm.mpullback (Subtype.val : cosphereBundle I M → CotangentBundle I M)
         isSmoothEmbedding_coe_cosphereBundle.contMDiff (-liouvilleForm I M)).kerDistribution =
@@ -145,7 +153,8 @@ theorem kerDistribution_mpullback_neg_liouvilleForm_cosphereBundle :
   (rfl)
 
 variable (I M) in
-/-- The contact form `α_g = λ|S*M` has the same kernel as `α_b = -λ|S*M`. -/
+/-- The contact form $`\alpha_g = \lambda|_{S^*M}` has the same kernel as
+$`\alpha_b = -\lambda|_{S^*M}`. -/
 theorem kerDistribution_mpullback_liouvilleForm_cosphereBundle :
     (SmoothForm.mpullback (Subtype.val : cosphereBundle I M → CotangentBundle I M)
         isSmoothEmbedding_coe_cosphereBundle.contMDiff (liouvilleForm I M)).kerDistribution =
@@ -153,7 +162,8 @@ theorem kerDistribution_mpullback_liouvilleForm_cosphereBundle :
   rw [cosphereContactDistribution, map_neg, SmoothForm.kerDistribution_neg]
 
 variable (I M) in
-/-- The kernel of `α_b = -λ|S*M` is a contact structure on the unit cosphere bundle. -/
+/-- The kernel of $`\alpha_b = -\lambda|_{S^*M}` is a contact structure on the unit cosphere bundle.
+-/
 theorem isContactDistribution_cosphereContactDistribution :
     IsContactDistribution 𝓘(ℝ, Fin (finrank ℝ (E × (E →L[ℝ] ℝ)) - 1) → ℝ) ∞
       (cosphereContactDistribution I M) := by

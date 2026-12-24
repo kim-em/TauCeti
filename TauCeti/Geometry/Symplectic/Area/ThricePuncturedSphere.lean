@@ -9,53 +9,61 @@ public import TauCeti.Geometry.Symplectic.Area.HoledDisc
 public import TauCeti.Analysis.Complex.ThricePuncturedSphere.End.Coordinate
 import TauCeti.MeasureTheory.Measure.Haar.NormedSpace
 import TauCeti.MeasureTheory.Measure.Lebesgue.Complex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Symplectic area on truncated punctured spheres
 
-Let `(V, ω)` be a symplectic vector space and let `u` be a `C²` map from the thrice-punctured
-sphere `S = ℂ ∖ {0, 1}` to `V`. The truncation `S_R` (`TauCeti.ThricePuncturedSphere.truncation`)
-is bounded by the three circles `±s = R` of the cylindrical ends, and in the end coordinates
-`z = s + i t` of the end `q` the restriction of `u` to the circle `±s = R` is the loop
-`ℓ_q(t) = u(φ_q(±R + i t))`, where `φ_q` is the end lift `Puncture.cylindricalEndLift`. This file
-proves Stokes' formula for the symplectic area of `u` over `S_R`:
+Let $`(V, \omega)` be a symplectic vector space and let $`u` be a $`C^2` map from the
+thrice-punctured sphere $`S = \mathbb{C} \setminus \{0, 1\}` to $`V`. The truncation $`S_R`
+({name}`TauCeti.ThricePuncturedSphere.truncation`) is bounded by the three circles $`\pm s = R` of
+the cylindrical ends, and in the end coordinates $`z = s + i t` of the end $`q` the restriction of
+$`u` to the circle $`\pm s = R` is the loop $`\mathcal{l}_q(t) = u(\varphi_q(\pm R + i t))`, where
+$`\varphi_q` is the end lift
+{name (full := TauCeti.ThricePuncturedSphere.Puncture.cylindricalEndLift)}`Puncture.cylindricalEndLift`.
+This file proves Stokes' formula for the symplectic area of $`u` over $`S_R`:
 
-`∫_{S_R} u^*ω = a(ℓ_0) + a(ℓ_1) - a(ℓ_∞)`
+$`\int_{S_R} u^*\omega = a(\ell_0) + a(\ell_1) - a(\ell_\infty)`
 
-for `R ≥ 1`, where `a` is the loop area `TauCeti.SymplecticForm.loopArea`, the integral of the
-primitive `λₓ(v) = ½ ω(x, v)` of `ω` (`SymplecticForm.integral_fderiv_apply_truncation`). All
-three loops run clockwise in the plane. This is the boundary orientation of `S_R` on the two
-inner circles, about `0` and `1`, and the reverse of it on the outer circle, which gives the
-signs of the ends: `+` on the input ends `0` and `1`, `-` on the output end `∞`.
+for $`R \ge 1`, where $`a` is the loop area {name}`TauCeti.SymplecticForm.loopArea`, the integral of
+the primitive $`\lambda_x(v) = \frac{1}{2} \omega(x, v)` of $`\omega`
+({forward (full := TauCeti.SymplecticForm.integral_fderiv_apply_truncation)}`SymplecticForm.integral_fderiv_apply_truncation`).
+All three loops run clockwise in the plane. This is the boundary orientation of $`S_R` on the two
+inner circles, about $`0` and $`1`, and the reverse of it on the outer circle, which gives the signs
+of the ends: $`+` on the input ends $`0` and $`1`, $`-` on the output end $`\infty`.
 
 The same holds on spheres with finitely many moving input ends, the domains of the associativity
 family of the pair-of-pants product (see
-`TauCeti.Geometry.Symplectic.Floer.PairOfPants.MovingEnds`). An input end with center `c` and
-nonzero scale `a` has the end lift `z ↦ c + a φ₀(z)`, and the output end at `∞` keeps the end lift
-`φ_∞`. If the discs `‖w - cᵢ‖ < ‖aᵢ‖ / 2` are pairwise disjoint and lie in the disc
-`‖w‖ ≤ 2 exp (2π)`, then for `R ≥ 1` the end circles at `s = R` bound the disc
-`‖w‖ ≤ 2 exp (2πR)` with the holes `‖w - cᵢ‖ < ‖aᵢ‖ exp (-2πR) / 2`, and the symplectic area of
-`u` over it is `∑ i, a(ℓᵢ) - a(ℓ_∞)`
-(`SymplecticForm.integral_fderiv_apply_closedBall_sdiff_iUnion_ball_eq_sum_loopArea_sub`).
+{module -checked}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.MovingEnds`). An input end with
+center $`c` and nonzero scale $`a` has the end lift $`z \mapsto c + a \varphi_0(z)`, and the output
+end at $`\infty` keeps the end lift $`\varphi_{\infty}`. If the discs $`\|w - c_i\| < \|a_i\| / 2`
+are pairwise disjoint and lie in the disc $`\|w\| \le 2 \exp (2\pi)`, then for $`R \ge 1` the end
+circles at $`s = R` bound the disc $`\|w\| \le 2 \exp (2\pi R)` with the holes
+$`\|w - c_i\| < \|a_i\| \exp (-2\pi R) / 2`, and the symplectic area of $`u` over it is
+$`\sum_i a(\ell_i) - a(\ell_\infty)`
+({forward (full := TauCeti.SymplecticForm.integral_fderiv_apply_closedBall_sdiff_iUnion_ball_eq_sum_loopArea_sub)}`SymplecticForm.integral_fderiv_apply_closedBall_sdiff_iUnion_ball_eq_sum_loopArea_sub`).
 
 Both truncations are discs with holes, so both formulas are instances of Stokes' formula on a disc
-with holes, `TauCeti.SymplecticForm.integral_fderiv_apply_closedBall_sdiff_biUnion_ball`. No
-extension of `u` across the punctures is needed. In the energy identities of the pair-of-pants
+with holes, {name}`TauCeti.SymplecticForm.integral_fderiv_apply_closedBall_sdiff_biUnion_ball`. No
+extension of $`u` across the punctures is needed. In the energy identities of the pair-of-pants
 product and of its associativity family, adding the Hamiltonian terms turns these loop areas into
 the Hamiltonian actions of the end loops; see
-`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Action`.
+{module -checked}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Action`.
 
-For an end `q` and a map `u : ℝ × ℝ → V` which is `C²` on the preimage under `ℝ × ℝ ≃ ℂ` of the
-closed disc about the center of `q` bounded by the circle `s = x` of that end, the symplectic area
-of `u` over the preimage of the open disc is minus the loop area of the loop of `u` along that
-circle (`SymplecticForm.integral_fderiv_apply_preimage_ball_eq_neg_loopArea_cylindricalEndLift`);
+For an end $`q` and a map $`u : \mathbb{R} \times \mathbb{R} \to V` which is $`C^2` on the preimage
+under $`\mathbb{R} \times \mathbb{R} \simeq \mathbb{C}` of the closed disc about the center of $`q`
+bounded by the circle $`s = x` of that end, the symplectic area of $`u` over the preimage of the
+open disc is minus the loop area of the loop of $`u` along that circle
+({forward (full := TauCeti.SymplecticForm.integral_fderiv_apply_preimage_ball_eq_neg_loopArea_cylindricalEndLift)}`SymplecticForm.integral_fderiv_apply_preimage_ball_eq_neg_loopArea_cylindricalEndLift`);
 this is the Stokes formula on the disc
-`TauCeti.SymplecticForm.integral_fderiv_apply_preimage_closedBall` in the end coordinate.
+{name}`TauCeti.SymplecticForm.integral_fderiv_apply_preimage_closedBall` in the end coordinate.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., AMS
-  Colloquium Publications **52**, 2012, Section 4.5.
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., AMS
+  Colloquium Publications *52*, 2012, Section 4.5.
 -/
 
 public section
@@ -69,9 +77,9 @@ open ThricePuncturedSphere ThricePuncturedSphere.Puncture
 
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
 
-/-- The loop of the end `q` along the circle `s = x` runs clockwise around the circle of radius
-`‖b_q‖ exp (-2πx)` about the center `c_q` of the end, so its loop area is minus that of the
-counterclockwise circle. -/
+/-- The loop of the end {lean}`q` along the circle $`s = x` runs clockwise around the circle of
+radius $`\|b_q\| \exp (-2\pi x)` about the center $`c_q` of the end, so its loop area is minus that
+of the counterclockwise circle. -/
 private theorem loopArea_cylindricalEndLift (ω : SymplecticForm V) (u : ℂ → V) (q : Puncture)
     (x : ℝ) :
     ω.loopArea (fun t ↦ u (q.cylindricalEndLift (x + t * I))) =
@@ -82,14 +90,14 @@ private theorem loopArea_cylindricalEndLift (ω : SymplecticForm V) (u : ℂ →
 
 variable [FiniteDimensional ℝ V]
 
-/-- **Stokes' formula for symplectic area on the truncated thrice-punctured sphere.** Let `u` be
-`C²` on `S = ℂ ∖ {0, 1}`. For `R ≥ 1` the symplectic area of `u` over the truncation `S_R` is the
-signed sum of the loop areas of the restrictions of `u` to the three boundary circles `±s = R`,
-parametrized by the end coordinates:
+/-- *Stokes' formula for symplectic area on the truncated thrice-punctured sphere.* Let {lean}`u` be
+$`C^2` on $`S = \mathbb{C} \setminus \{0, 1\}`. For $`R \ge 1` the symplectic area of {lean}`u` over
+the truncation $`S_R` is the signed sum of the loop areas of the restrictions of {lean}`u` to the
+three boundary circles $`\pm s = R`, parametrized by the end coordinates:
 
-`∫_{S_R} u^*ω = ∑ q, ±a(t ↦ u(φ_q(±R + i t)))`,
+$`\int_{S_R} u^*\omega = \sum_q \pm a(t \mapsto u(\varphi_q(\pm R + i t)))`,
 
-with the sign `+` on the input ends `0` and `1` and `-` on the output end `∞`. -/
+with the sign $`+` on the input ends $`0` and $`1` and $`-` on the output end $`\infty`. -/
 theorem integral_fderiv_apply_truncation (ω : SymplecticForm V) {u : ℂ → V}
     (hu : ContDiffOn ℝ 2 u {w : ℂ | w ≠ 0 ∧ w ≠ 1}) {R : ℝ} (hR : 1 ≤ R) :
     ∫ w in truncation R, ω (fderiv ℝ u w 1) (fderiv ℝ u w I) =
@@ -157,16 +165,18 @@ theorem integral_fderiv_apply_truncation (ω : SymplecticForm V) {u : ℂ → V}
     · rintro rfl
       exact hw.2.2 (mem_ball_self hr₀)
 
-/-- **Stokes' formula for symplectic area on a sphere with moving input ends.** Let the input ends
-have centers `c i` and nonzero scales `a i`, so that the end lift of the input `i` is
-`z ↦ c i + a i φ₀(z)` for the end lift `φ₀(z) = exp (-2πz) / 2` of the input end at `0` of the
-pair of pants, with the discs `‖w - c i‖ < ‖a i‖ / 2` pairwise disjoint inside the disc
-`‖w‖ ≤ 2 exp (2π)`, and let the output end at `∞` have the end lift `φ_∞`. For `R ≥ 1`, the
-symplectic area of a map `u` which is `C²` at every point of the disc `‖w‖ ≤ 2 exp (2πR)` with the
-holes `‖w - c i‖ < ‖a i‖ exp (-2πR) / 2` removed is the sum of the loop areas of the input end
-loops at `s = R`, minus the loop area of the output end loop at `s = -R`:
+/-- *Stokes' formula for symplectic area on a sphere with moving input ends.* Let the input ends
+have centers $`c(i)` and nonzero scales $`a(i)`, so that the end lift of the input $`i` is
+$`z \mapsto c i + a i \varphi_0(z)` for the end lift $`\varphi_0(z) = \exp (-2\pi z) / 2` of the
+input end at $`0` of the pair of pants, with the discs $`\|w - c i\| < \|a i\| / 2` pairwise
+disjoint inside the disc $`\|w\| \le 2 \exp (2\pi)`, and let the output end at $`\infty` have the
+end lift $`\varphi_{\infty}`. For $`R \ge 1`, the symplectic area of a map {lean}`u` which is $`C^2`
+at every point of the disc $`\|w\| \le 2 \exp (2\pi R)` with the holes
+$`\|w - c i\| < \|a i\| \exp (-2\pi R) / 2` removed is the sum of the loop areas of the input end
+loops at $`s = R`, minus the loop area of the output end loop at $`s = -R`:
 
-`∫ u^*ω = ∑ i, a(t ↦ u(c i + a i φ₀(R + i t))) - a(t ↦ u(φ_∞(-R + i t)))`. -/
+$`\int u^*\omega = \sum_i a(t \mapsto u(c i + a i \varphi_0(R + i t))) - a(t \mapsto u(\varphi_\infty(-R + i t)))`.
+-/
 theorem integral_fderiv_apply_closedBall_sdiff_iUnion_ball_eq_sum_loopArea_sub
     (ω : SymplecticForm V) {ι : Type*} [Fintype ι] {c a : ι → ℂ} (ha : ∀ i, a i ≠ 0)
     (hsep : Pairwise fun i j ↦ ‖a i‖ / 2 + ‖a j‖ / 2 ≤ ‖c i - c j‖)
@@ -217,12 +227,13 @@ theorem integral_fderiv_apply_closedBall_sdiff_iUnion_ball_eq_sum_loopArea_sub
   rw [hD, hinf, Finset.sum_congr rfl fun i _ ↦ hin i, Finset.sum_neg_distrib]
   ring
 
-/-- **Stokes' formula on the disc cut out by a circle of an end.** Let `q` be an end with center
-`c_q` and scale `a_q`, and let `u : ℝ × ℝ → V` be `C²` at every point of the preimage under
-`ℝ × ℝ ≃ ℂ` of the closed disc `‖w - c_q‖ ≤ ‖a_q‖ exp (-2πx)`, bounded by the circle `s = x` of
-that end. Then the symplectic area of `u` over the preimage of the open disc
-`‖w - c_q‖ < ‖a_q‖ exp (-2πx)` is minus the loop area of the loop `t ↦ u(φ_q(x + i t))`: the end
-coordinate `t` runs clockwise around the circle. -/
+/-- *Stokes' formula on the disc cut out by a circle of an end.* Let {lean}`q` be an end with center
+$`c_q` and scale $`a_q`, and let $`u : \mathbb{R} \times \mathbb{R} \to V` be $`C^2` at every point
+of the preimage under $`\mathbb{R} \times \mathbb{R} \simeq \mathbb{C}` of the closed disc
+$`\|w - c_q\| \le \|a_q\| \exp (-2\pi x)`, bounded by the circle $`s = x` of that end. Then the
+symplectic area of {lean}`u` over the preimage of the open disc
+$`\|w - c_q\| < \|a_q\| \exp (-2\pi x)` is minus the loop area of the loop
+$`t \mapsto u(\varphi_q(x + i t))`: the end coordinate $`t` runs clockwise around the circle. -/
 theorem integral_fderiv_apply_preimage_ball_eq_neg_loopArea_cylindricalEndLift
     (ω : SymplecticForm V) {u : ℝ × ℝ → V} (q : Puncture) (x : ℝ)
     (hu : ∀ z ∈ Complex.equivRealProdCLM.symm ⁻¹'

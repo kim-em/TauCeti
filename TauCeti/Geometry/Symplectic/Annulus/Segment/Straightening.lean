@@ -25,80 +25,89 @@ import TauCeti.Analysis.Calculus.MeanValue
 import TauCeti.Analysis.Calculus.PeriodicDeriv
 import TauCeti.Topology.Algebra.Order.Round
 import TauCeti.Topology.Instances.Real.Strip
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Straightening a map of the strip near the segments `ℤ × [0, 1]`
+# Straightening a map of the strip near the segments $`\mathbb{Z} \times [0, 1]`
 
-Let `h` be a `C¹` map of the plane commuting with the deck translation `(x, y) ↦ (x + 1, y)`,
-mapping the strip `S = ℝ × [0, 1]` injectively into itself, which fixes the segment
-`{0} × [0, 1]` pointwise and is tangent to the identity along it: `h (0, y) = (0, y)` and
-`Dh (0, y) = id` for `y ∈ [0, 1]`. By the deck symmetry it then fixes every segment
-`{k} × [0, 1]`, `k ∈ ℤ`, together with its first-order jet. Such a map arises as the lift of a
-diffeomorphism of the closed annulus `(ℝ / ℤ) × [0, 1]` fixing both boundary circles and an arc
-joining them. This file deforms `h`, through the maps
+Let $`h` be a $`C^1` map of the plane commuting with the deck translation
+$`(x, y) \mapsto (x + 1, y)`, mapping the strip $`S = \mathbb{R} \times [0, 1]` injectively into
+itself, which fixes the segment $`\{0\} \times [0, 1]` pointwise and is tangent to the identity
+along it: $`h(0, y) = (0, y)` and $`Dh(0, y) = \operatorname{id}` for $`y \in [0, 1]`. By the deck
+symmetry it then fixes every segment $`\{k\} \times [0, 1]`, $`k \in \mathbb{Z}`, together with its
+first-order jet. Such a map arises as the lift of a diffeomorphism of the closed annulus
+$`(\mathbb{R} / \mathbb{Z}) \times [0, 1]` fixing both boundary circles and an arc joining them.
+This file deforms $`h`, through the maps
 
-`H_t (p) = p + (1 - t χ((x - round x) / ε)) (h p - p)`, `p = (x, y)`, `t ∈ [0, 1]`
+$`H_t(p) = p + (1 - t \chi((x - \operatorname{round}(x)) / \varepsilon)) (h(p) - p)`, $`p = (x, y)`,
+$`t \in [0, 1]`
 
-(`TauCeti.stripSegmentStraightening h χ ε t`), into a map that is the identity on a neighbourhood
-of the segments. Here `χ` is a `C¹` cut-off profile with compact support and values in `[0, 1]`,
-`ε > 0` is a width and `x - round x` is the signed distance from `x` to the nearest integer, so the
-weight `t χ((x - round x) / ε)` is `1`-periodic in `x` and, for `ε` small, smooth. The map `H_t` is
-the convex combination `(1 - λ) h + λ id` with this weight `λ`, so `H_0 = h`, `H_t = h` wherever
-the weight vanishes, `H_1 = id` wherever it is `1`, and `H_t` fixes every point that `h` fixes:
-the segments, and the boundary lines or a collar of them wherever `h` is the identity there.
+({forward_lean}`TauCeti.stripSegmentStraightening h χ ε t`), into a map that is the identity on a
+neighbourhood of the segments. Here $`\chi` is a $`C^1` cut-off profile with compact support and
+values in $`[0, 1]`, $`\varepsilon > 0` is a width and {forward_lean}`x - round x` is the signed
+distance from $`x` to the nearest integer, so the weight
+$`t \chi((x - \operatorname{round}(x)) / \varepsilon)` is $`1`-periodic in $`x` and, for
+$`\varepsilon` small, smooth. The map $`H_t` is the convex combination
+$`(1 - \lambda) h + \lambda \operatorname{id}` with this weight $`\lambda`, so $`H_0 = h`,
+$`H_t = h` wherever the weight vanishes, $`H_1 = id` wherever it is $`1`, and $`H_t` fixes every
+point that $`h` fixes: the segments, and the boundary lines or a collar of them wherever $`h` is the
+identity there.
 
-Unlike the boundary lines `y = 0` and `y = 1` of the strip, treated by
-`TauCeti.exists_pos_forall_injOn_stripCollarStraightening`, the segments lie inside the strip, so
-the deformation has to be controlled on both sides of each segment at once. The argument is the
-same. On a band `|x| < η` the derivative of `h` is close to the identity, by compactness of the
-segment, and the mean value theorem along horizontal segments bounds the displacement `h p - p` by
-`|x| sup ‖Dh - id‖`. This compensates the factor `1 / ε` in the derivative of the weight, so
-`H_t - id` has small derivative on the band and `H_t` is injective there. Off the bands around the
-segments `H_t = h`, and `h` keeps the points of the strip far from the segments a positive distance
-from them, by injectivity and compactness modulo the deck translations; this separates the values
-of `H_t` on the two regions.
+Unlike the boundary lines $`y = 0` and $`y = 1` of the strip, treated by
+{name (scope := "TauCeti.Geometry.Symplectic.Annulus.Collar.Straightening")}`TauCeti.exists_pos_forall_injOn_stripCollarStraightening`,
+the segments lie inside the strip, so the deformation has to be controlled on both sides of each
+segment at once. The argument is the same. On a band $`|x| < \eta` the derivative of $`h` is close
+to the identity, by compactness of the segment, and the mean value theorem along horizontal segments
+bounds the displacement $`h(p) - p` by $`|x| \sup \|Dh - \operatorname{id}\|`. This compensates the
+factor $`1 / \varepsilon` in the derivative of the weight, so $`H_t - id` has small derivative on
+the band and $`H_t` is injective there. Off the bands around the segments $`H_t = h`, and $`h` keeps
+the points of the strip far from the segments a positive distance from them, by injectivity and
+compactness modulo the deck translations; this separates the values of $`H_t` on the two regions.
 
-The main result (`TauCeti.exists_pos_forall_injOn_stripSegmentStraightening`) is that for every
-small width `ε` all the maps `H_t`, `t ∈ [0, 1]`, are injective on the strip, with invertible
-differential wherever `h` has one. With a bump profile equal to `1` near `0` this gives an isotopy
-of the strip, through diffeomorphisms commuting with the deck translations and fixing what `h`
-fixes, from `h` to a map equal to the identity near the segments
-(`TauCeti.exists_isotopy_eq_self_near_strip_segments`).
+The main result ({forward}`TauCeti.exists_pos_forall_injOn_stripSegmentStraightening`) is that for
+every small width $`\varepsilon` all the maps $`H_t`, $`t \in [0, 1]`, are injective on the strip,
+with invertible differential wherever $`h` has one. With a bump profile equal to $`1` near $`0` this
+gives an isotopy of the strip, through diffeomorphisms commuting with the deck translations and
+fixing what $`h` fixes, from $`h` to a map equal to the identity near the segments
+({forward}`TauCeti.exists_isotopy_eq_self_near_strip_segments`).
 
 In the proof that a diffeomorphism of the closed annulus preserving orientation and each boundary
 component is isotopic to the identity, this is the step after
-`TauCeti.exists_isotopy_eq_self_on_strip_collars` has made the map the identity near the boundary
-circles: once a lift also fixes an arc joining them, together with its first-order jet, it is
-deformed into a map whose restriction to the square `[0, 1] × [0, 1]` is the identity near the
-boundary of the square, to which Smale's theorem applies.
+{name (scope := "TauCeti.Geometry.Symplectic.Annulus.Collar.Normalization")}`TauCeti.exists_isotopy_eq_self_on_strip_collars`
+has made the map the identity near the boundary circles: once a lift also fixes an arc joining them,
+together with its first-order jet, it is deformed into a map whose restriction to the square
+$`[0, 1] \times [0, 1]` is the identity near the boundary of the square, to which Smale's theorem
+applies.
 
 ## Main definitions
 
-* `TauCeti.stripSegmentStraightening h χ ε t`: the map
-  `p ↦ p + (1 - t χ((x - round x) / ε)) (h p - p)`.
+* {forward_lean}`TauCeti.stripSegmentStraightening h χ ε t`: the map
+  $`p \mapsto p + (1 - t \chi((x - \operatorname{round}(x)) / \varepsilon)) (h(p) - p)`.
 
 ## Main results
 
-* `TauCeti.contDiff_stripSegmentStraightening`: the family is jointly `C^n` in the time and the
-  point, also when the map and the time depend `C^n` on a parameter, once the width is small
-  compared with the support of the profile; `TauCeti.contDiff_stripSegmentStraightening_apply` is
-  its fixed-time form.
-* `TauCeti.stripSegmentStraightening_add_int`: it commutes with the deck translations.
-* `TauCeti.mapsTo_stripSegmentStraightening`: it maps the strip into itself when `h` does.
-* `TauCeti.exists_pos_forall_injOn_stripSegmentStraightening`: for every small width the maps
-  `H_t`, `t ∈ [0, 1]`, are injective on the strip, with invertible differential wherever `h` has
-  one.
-* `TauCeti.exists_pos_forall_injOn_stripSegmentStraightening_spliceCutoff`: the same with the
-  profile `TauCeti.spliceCutoff`, for a width small enough to stay within a prescribed distance of
-  the segments.
-* `TauCeti.exists_isotopy_eq_self_near_strip_segments`: the isotopy from `h` to a map equal to the
-  identity near the segments.
+* {forward}`TauCeti.contDiff_stripSegmentStraightening`: the family is jointly $`C^n` in the time
+  and the point, also when the map and the time depend $`C^n` on a parameter, once the width is
+  small compared with the support of the profile;
+  {forward}`TauCeti.contDiff_stripSegmentStraightening_apply` is its fixed-time form.
+* {forward}`TauCeti.stripSegmentStraightening_add_int`: it commutes with the deck translations.
+* {forward}`TauCeti.mapsTo_stripSegmentStraightening`: it maps the strip into itself when $`h` does.
+* {forward}`TauCeti.exists_pos_forall_injOn_stripSegmentStraightening`: for every small width the
+  maps $`H_t`, $`t \in [0, 1]`, are injective on the strip, with invertible differential wherever
+  $`h` has one.
+* {forward}`TauCeti.exists_pos_forall_injOn_stripSegmentStraightening_spliceCutoff`: the same with
+  the profile {name}`TauCeti.spliceCutoff`, for a width small enough to stay within a prescribed
+  distance of the segments.
+* {forward}`TauCeti.exists_isotopy_eq_self_near_strip_segments`: the isotopy from $`h` to a map
+  equal to the identity near the segments.
 
 ## References
 
-* S. Smale, *Diffeomorphisms of the 2-sphere*, Proc. Amer. Math. Soc. 10 (1959), 621–626
+* S. Smale, _Diffeomorphisms of the 2-sphere_, Proc. Amer. Math. Soc. 10 (1959), 621–626
   (diffeomorphisms of the square that are the identity near the boundary).
-* D. B. A. Epstein, *Curves on 2-manifolds and isotopies*, Acta Math. 115 (1966), 83–107.
+* D. B. A. Epstein, _Curves on 2-manifolds and isotopies_, Acta Math. 115 (1966), 83–107.
 * C. Conley and E. Zehnder, *The Birkhoff–Lewis fixed point theorem and a conjecture of
   V. I. Arnold*, Invent. Math. 73 (1983), 33–49.
 -/
@@ -112,12 +121,15 @@ open scoped Topology
 
 namespace TauCeti
 
-/-- The **segment straightening** `H_t (p) = p + (1 - t χ((x - round x) / ε)) (h p - p)` of a map
-`h` of the plane near the segments `ℤ × [0, 1]`, with cut-off profile `χ`, width `ε` and time `t`;
-here `p = (x, y)` and `x - round x` is the signed distance from `x` to the nearest integer. It is
-the convex combination `(1 - λ) h + λ id` with the `1`-periodic weight
-`λ = t χ((x - round x) / ε)`: it is `h` at `t = 0` and wherever `χ((x - round x) / ε) = 0`, and the
-identity at `t = 1` wherever `χ((x - round x) / ε) = 1`. -/
+/-- The *segment straightening*
+$`H_t(p) = p + (1 - t \chi((x - \operatorname{round}(x)) / \varepsilon)) (h(p) - p)` of a map
+{lean}`h` of the plane near the segments $`\mathbb{Z} \times [0, 1]`, with cut-off profile
+{lean}`χ`, width {lean}`ε` and time {lean}`t`; here $`p = (x, y)` and {forward_lean}`x - round x` is
+the signed distance from $`x` to the nearest integer. It is the convex combination
+$`(1 - \lambda) h + \lambda \operatorname{id}` with the $`1`-periodic weight
+$`\lambda = t \chi((x - \operatorname{round}(x)) / \varepsilon)`: it is {lean}`h` at $`t = 0` and
+wherever $`\chi((x - \operatorname{round}(x)) / \varepsilon) = 0`, and the identity at $`t = 1`
+wherever $`\chi((x - \operatorname{round}(x)) / \varepsilon) = 1`. -/
 def stripSegmentStraightening (h : ℝ × ℝ → ℝ × ℝ) (χ : ℝ → ℝ) (ε t : ℝ) (p : ℝ × ℝ) :
     ℝ × ℝ :=
   p + (1 - t * χ ((p.1 - round p.1) / ε)) • (h p - p)
@@ -130,7 +142,7 @@ theorem stripSegmentStraightening_apply (h : ℝ × ℝ → ℝ × ℝ) (χ : �
     stripSegmentStraightening h χ ε t p = p + (1 - t * χ ((p.1 - round p.1) / ε)) • (h p - p) :=
   (rfl)
 
-/-- At time `0` the segment straightening is the map itself. -/
+/-- At time $`0` the segment straightening is the map itself. -/
 @[simp]
 theorem stripSegmentStraightening_zero (h : ℝ × ℝ → ℝ × ℝ) (χ : ℝ → ℝ) (ε : ℝ) :
     stripSegmentStraightening h χ ε 0 = h := by
@@ -142,7 +154,7 @@ theorem stripSegmentStraightening_of_eq_zero {p : ℝ × ℝ} (hp : χ ((p.1 - r
     stripSegmentStraightening h χ ε t p = h p := by
   simp [stripSegmentStraightening_apply, hp]
 
-/-- At time `1`, where the profile is `1`, the segment straightening is the identity. -/
+/-- At time $`1`, where the profile is $`1`, the segment straightening is the identity. -/
 theorem stripSegmentStraightening_one_of_eq_one {p : ℝ × ℝ}
     (hp : χ ((p.1 - round p.1) / ε) = 1) : stripSegmentStraightening h χ ε 1 p = p := by
   simp [stripSegmentStraightening_apply, hp]
@@ -163,10 +175,11 @@ theorem stripSegmentStraightening_add_int
     add_sub_add_right_eq_sub]
   abel
 
-/-- The segment straightening of a jointly `C^n` family of maps `F s`, at times given by a `C^n`
-function `σ`, is `C^n` jointly in the parameter and the point when the profile is, provided the
-profile vanishes outside `(-R, R)` and the width satisfies `0 < ε` and `R ε < 1 / 2`. For `F`
-constant and `σ = id`, it is `C^n` jointly in the time and the point. -/
+/-- The segment straightening of a jointly $`C^n` family of maps $`F(s)`, at times given by a $`C^n`
+function {lean}`σ`, is $`C^n` jointly in the parameter and the point when the profile is, provided
+the profile vanishes outside $`(-R, R)` and the width satisfies $`0 < \varepsilon` and
+$`R \varepsilon < 1 / 2`. For {lean}`F` constant and $`\sigma = id`, it is $`C^n` jointly in the
+time and the point. -/
 theorem contDiff_stripSegmentStraightening {n : WithTop ℕ∞} {F : ℝ → ℝ × ℝ → ℝ × ℝ}
     {σ : ℝ → ℝ} {R : ℝ} (hF : ContDiff ℝ n fun q : ℝ × ℝ × ℝ ↦ F q.1 q.2) (hχ : ContDiff ℝ n χ)
     (hσ : ContDiff ℝ n σ) (hχR : ∀ u, R ≤ |u| → χ u = 0) (hε : 0 < ε) (hRε : R * ε < 1 / 2) :
@@ -176,27 +189,27 @@ theorem contDiff_stripSegmentStraightening {n : WithTop ℕ∞} {F : ℝ → ℝ
     ((contDiff_comp_sub_round_div hχ hχR hε hRε).comp contDiff_snd.fst))).smul
     (hF.sub contDiff_snd))
 
-/-- At a fixed width and time, the segment straightening of a `C^n` map with a `C^n` profile
-vanishing outside `(-R, R)` is `C^n` when `0 < ε` and `R ε < 1 / 2`. -/
+/-- At a fixed width and time, the segment straightening of a $`C^n` map with a $`C^n` profile
+vanishing outside $`(-R, R)` is $`C^n` when $`0 < \varepsilon` and $`R \varepsilon < 1 / 2`. -/
 theorem contDiff_stripSegmentStraightening_apply {n : WithTop ℕ∞} {R : ℝ} (hh : ContDiff ℝ n h)
     (hχ : ContDiff ℝ n χ) (hχR : ∀ u, R ≤ |u| → χ u = 0) (hε : 0 < ε) (hRε : R * ε < 1 / 2)
     (t : ℝ) : ContDiff ℝ n (stripSegmentStraightening h χ ε t) :=
   (contDiff_stripSegmentStraightening (F := fun _ ↦ h) (σ := id) (hh.comp contDiff_snd) hχ
     contDiff_id hχR hε hRε).comp (contDiff_const.prodMk contDiff_id)
 
-/-- For `t ∈ [0, 1]` and a profile with values in `[0, 1]`, the segment straightening of a map of
-the strip `ℝ × [0, 1]` into itself maps the strip into itself: its values are convex combinations
-of a point and its image. -/
+/-- For $`t \in [0, 1]` and a profile with values in $`[0, 1]`, the segment straightening of a map
+of the strip $`\mathbb{R} \times [0, 1]` into itself maps the strip into itself: its values are
+convex combinations of a point and its image. -/
 theorem mapsTo_stripSegmentStraightening (hh : MapsTo h (univ ×ˢ Icc 0 1) (univ ×ˢ Icc 0 1))
     (hχ : ∀ u, χ u ∈ Icc (0 : ℝ) 1) (ht : t ∈ Icc (0 : ℝ) 1) :
     MapsTo (stripSegmentStraightening h χ ε t) (univ ×ˢ Icc 0 1) (univ ×ˢ Icc 0 1) :=
   fun _ hp ↦ (convex_univ.prod (convex_Icc 0 1)).add_smul_sub_mem hp (hh hp)
     (Icc.one_sub_mem (unitInterval.mul_mem ht (hχ _)))
 
-/-! ### Estimates near the segment `{0} × [0, 1]` -/
+/-! ### Estimates near the segment $`\{0\} \times [0, 1]` -/
 
-/-- If a `C¹` map has derivative the identity along the segment `{0} × [0, 1]`, its derivative is
-uniformly close to the identity on a band `(-η, η) × [0, 1]`. -/
+/-- If a $`C^1` map has derivative the identity along the segment $`\{0\} \times [0, 1]`, its
+derivative is uniformly close to the identity on a band $`(-\eta, \eta) \times [0, 1]`. -/
 private theorem exists_pos_forall_norm_fderiv_sub_id_lt (hh : ContDiff ℝ 1 h)
     (hedge : ∀ y ∈ Icc (0 : ℝ) 1, fderiv ℝ h (0, y) = ContinuousLinearMap.id ℝ (ℝ × ℝ))
     {κ : ℝ} (hκ : 0 < κ) :
@@ -213,8 +226,9 @@ private theorem exists_pos_forall_norm_fderiv_sub_id_lt (hh : ContDiff ℝ 1 h)
   refine ⟨η, hη, fun p hp hp₂ ↦ hsub (Metric.mem_thickening_iff.2 ⟨(0, p.2), ⟨rfl, hp₂⟩, ?_⟩)⟩
   rwa [Prod.dist_eq, dist_self, Real.dist_0_eq_abs, max_eq_left (abs_nonneg _)]
 
-/-- A map fixing the segment `{0} × [0, 1]` pointwise, whose derivative is within `κ` of the
-identity on a band `(-η, η) × [0, 1]`, moves each point `p` of the band by at most `κ |p.1|`. -/
+/-- A map fixing the segment $`\{0\} \times [0, 1]` pointwise, whose derivative is within {lean}`κ`
+of the identity on a band $`(-\eta, \eta) \times [0, 1]`, moves each point {lean}`p` of the band by
+at most {lean}`κ * |p.1|`. -/
 private theorem norm_sub_le_mul_abs_fst (hh : ContDiff ℝ 1 h)
     (hseg : ∀ y ∈ Icc (0 : ℝ) 1, h (0, y) = (0, y)) {η κ : ℝ}
     (hκ : ∀ p : ℝ × ℝ, |p.1| < η → p.2 ∈ Icc (0 : ℝ) 1 →
@@ -230,8 +244,8 @@ private theorem norm_sub_le_mul_abs_fst (hh : ContDiff ℝ 1 h)
   have hp' : p - (0, p.2) = (p.1, 0) := by ext <;> simp
   simpa [hp', Prod.norm_def] using this
 
-/-- Near a point with `|x| < 1 / 2`, the nearest integer is `0`, so the segment straightening is
-given by the weight `χ(x / ε)`. -/
+/-- Near a point with $`|x| < 1 / 2`, the nearest integer is $`0`, so the segment straightening is
+given by the weight $`\chi(x / \varepsilon)`. -/
 private theorem stripSegmentStraightening_eventuallyEq {p : ℝ × ℝ} (hp : |p.1| < 1 / 2) :
     stripSegmentStraightening h χ ε t =ᶠ[𝓝 p] fun q ↦ q + (1 - t * χ (q.1 / ε)) • (h q - q) := by
   have hr : round p.1 = 0 :=
@@ -251,8 +265,8 @@ private theorem stripSegmentStraightening_eq_add_round
   congr 1
   ext <;> simp
 
-/-- A point of the strip within `η` of its nearest integer `k` translates by `-k` into the band
-`(-η, η) × [0, 1]` around the segment `{0} × [0, 1]`. -/
+/-- A point of the strip within {lean}`η` of its nearest integer $`k` translates by $`-k` into the
+band $`(-\eta, \eta) \times [0, 1]` around the segment $`\{0\} \times [0, 1]`. -/
 private theorem add_neg_round_mem_band {η : ℝ} {p : ℝ × ℝ}
     (hp : p ∈ (univ ×ˢ Icc 0 1 : Set (ℝ × ℝ))) (hpη : |p.1 - round p.1| < η) :
     p + (((-round p.1 : ℤ) : ℝ), 0) ∈ Ioo (-η) η ×ˢ Icc (0 : ℝ) 1 :=
@@ -262,10 +276,11 @@ section Band
 
 variable {B η κ : ℝ}
 
-/-- On a band `(-η, η) × [0, 1]`, `η ≤ 1 / 2`, on which the derivative of `h` is within `κ` of the
-identity, `H_t` is differentiable with derivative within `κ (1 + B)` of the identity, where `B`
-bounds `|u| |χ'(u)|`. There the nearest integer is `0`, and the factor `1 / ε` of the derivative
-of `χ(x / ε)` is compensated by the bound `κ |x|` on the displacement `h p - p`. -/
+/-- On a band $`(-\eta, \eta) \times [0, 1]`, $`\eta \le 1 / 2`, on which the derivative of
+{lean}`h` is within {lean}`κ` of the identity, $`H_t` is differentiable with derivative within
+$`\kappa (1 + B)` of the identity, where {lean}`B` bounds $`|u| |\chi'(u)|`. There the nearest
+integer is $`0`, and the factor $`1 / \varepsilon` of the derivative of $`\chi(x / \varepsilon)` is
+compensated by the bound $`\kappa |x|` on the displacement {lean}`h p - p`. -/
 private theorem differentiableAt_and_norm_fderiv_stripSegmentStraightening_sub_id_le
     (hh : ContDiff ℝ 1 h) (hχ : ContDiff ℝ 1 χ) (hseg : ∀ y ∈ Icc (0 : ℝ) 1, h (0, y) = (0, y))
     (hχ01 : ∀ u, χ u ∈ Icc (0 : ℝ) 1) (hB : ∀ u, |u| * |deriv χ u| ≤ B) (hη : η ≤ 1 / 2)
@@ -287,10 +302,10 @@ private theorem differentiableAt_and_norm_fderiv_stripSegmentStraightening_sub_i
     (ContinuousLinearMap.norm_fst_le ℝ ℝ ℝ) (hχ01 _) (hB _) ht (hκ p hp hp₂)
     (norm_sub_le_mul_abs_fst hh hseg hκ hp hp₂)
 
-/-- Let the derivative of `h` be within `κ` of the identity on the band `(-η, η) × [0, 1]`,
-`η ≤ 1 / 2`, with `κ (1 + B) ≤ 1 / 2` where `B` bounds `|u| |χ'(u)|`. Then `H_t` is injective on
-the band, with invertible differential there, since its derivative is within `1 / 2` of the
-identity. -/
+/-- Let the derivative of {lean}`h` be within {lean}`κ` of the identity on the band
+$`(-\eta, \eta) \times [0, 1]`, $`\eta \le 1 / 2`, with $`\kappa (1 + B) \le 1 / 2` where {lean}`B`
+bounds $`|u| |\chi'(u)|`. Then $`H_t` is injective on the band, with invertible differential there,
+since its derivative is within $`1 / 2` of the identity. -/
 private theorem injOn_and_isInvertible_stripSegmentStraightening_band (hh : ContDiff ℝ 1 h)
     (hχ : ContDiff ℝ 1 χ) (hseg : ∀ y ∈ Icc (0 : ℝ) 1, h (0, y) = (0, y))
     (hχ01 : ∀ u, χ u ∈ Icc (0 : ℝ) 1) (hB : ∀ u, |u| * |deriv χ u| ≤ B) (hη : η ≤ 1 / 2)
@@ -307,8 +322,9 @@ private theorem injOn_and_isInvertible_stripSegmentStraightening_band (hh : Cont
     (convex_Icc (0 : ℝ) 1)).injOn_and_isInvertible_of_norm_fderiv_sub_id_le
     (by norm_num : (1 / 2 : ℝ) < 1) (fun p hp ↦ (hd p hp).1) fun p hp ↦ (hd p hp).2.trans hκB
 
-/-- Under the hypotheses of `injOn_and_isInvertible_stripSegmentStraightening_band`, `H_t` at most
-doubles the distance of a point of the band `(-η, η) × [0, 1]` to the line `x = 0`. -/
+/-- Under the hypotheses of {name}`injOn_and_isInvertible_stripSegmentStraightening_band`, $`H_t` at
+most doubles the distance of a point of the band $`(-\eta, \eta) \times [0, 1]` to the line
+$`x = 0`. -/
 private theorem abs_fst_stripSegmentStraightening_le (hh : ContDiff ℝ 1 h)
     (hseg : ∀ y ∈ Icc (0 : ℝ) 1, h (0, y) = (0, y)) (hχ01 : ∀ u, χ u ∈ Icc (0 : ℝ) 1)
     (hB0 : 0 ≤ B) (hκ : ∀ p : ℝ × ℝ, |p.1| < η → p.2 ∈ Icc (0 : ℝ) 1 →
@@ -322,9 +338,9 @@ private theorem abs_fst_stripSegmentStraightening_le (hh : ContDiff ℝ 1 h)
     ((norm_sub_le_mul_abs_fst hh hseg hκ hp hp₂).trans
       (mul_le_of_le_one_left (abs_nonneg _) hκ1))
 
-/-- Under the hypotheses of `abs_fst_stripSegmentStraightening_le`, with `η ≤ 1 / 2`, `H_t` at
-most doubles the distance of a point of the strip within `η` of its nearest integer `k` to the
-line `x = k`. -/
+/-- Under the hypotheses of {name}`abs_fst_stripSegmentStraightening_le`, with $`\eta \le 1 / 2`,
+$`H_t` at most doubles the distance of a point of the strip within {lean}`η` of its nearest integer
+$`k` to the line $`x = k`. -/
 private theorem abs_fst_stripSegmentStraightening_sub_round_le (hh : ContDiff ℝ 1 h)
     (hper : ∀ (p : ℝ × ℝ) (k : ℤ), h (p + ((k : ℝ), 0)) = h p + ((k : ℝ), 0))
     (hseg : ∀ y ∈ Icc (0 : ℝ) 1, h (0, y) = (0, y)) (hχ01 : ∀ u, χ u ∈ Icc (0 : ℝ) 1)
@@ -339,10 +355,10 @@ private theorem abs_fst_stripSegmentStraightening_sub_round_le (hh : ContDiff �
   rw [stripSegmentStraightening_eq_add_round hper p, Prod.fst_add]
   simpa [sub_eq_add_neg] using this
 
-/-- Under the hypotheses of `injOn_and_isInvertible_stripSegmentStraightening_band`, with
-`η ≤ 1 / 4`, two points of
-the strip within `η` of their nearest integers and with the same image under `H_t` are equal: they
-are near the same segment, and their translates into the band around `x = 0` have the same image.
+/-- Under the hypotheses of {name}`injOn_and_isInvertible_stripSegmentStraightening_band`, with
+$`\eta \le 1 / 4`, two points of the strip within {lean}`η` of their nearest integers and with the
+same image under $`H_t` are equal: they are near the same segment, and their translates into the
+band around $`x = 0` have the same image.
 -/
 private theorem eq_of_stripSegmentStraightening_eq_of_near (hh : ContDiff ℝ 1 h)
     (hχ : ContDiff ℝ 1 χ) (hper : ∀ (p : ℝ × ℝ) (k : ℤ), h (p + ((k : ℝ), 0)) = h p + ((k : ℝ), 0))
@@ -384,9 +400,9 @@ private theorem eq_of_stripSegmentStraightening_eq_of_near (hh : ContDiff ℝ 1 
   rw [hkj] at this
   exact add_right_cancel this
 
-/-- Under the hypotheses of `injOn_and_isInvertible_stripSegmentStraightening_band`, the
-differential of `H_t` is invertible at the points of the strip within `η` of their nearest integer:
-there it is the differential at the translate into the band around `x = 0`. -/
+/-- Under the hypotheses of {name}`injOn_and_isInvertible_stripSegmentStraightening_band`, the
+differential of $`H_t` is invertible at the points of the strip within {lean}`η` of their nearest
+integer: there it is the differential at the translate into the band around $`x = 0`. -/
 private theorem isInvertible_fderiv_stripSegmentStraightening_near (hh : ContDiff ℝ 1 h)
     (hχ : ContDiff ℝ 1 χ) (hper : ∀ (p : ℝ × ℝ) (k : ℤ), h (p + ((k : ℝ), 0)) = h p + ((k : ℝ), 0))
     (hseg : ∀ y ∈ Icc (0 : ℝ) 1, h (0, y) = (0, y)) (hχ01 : ∀ u, χ u ∈ Icc (0 : ℝ) 1)
@@ -410,16 +426,17 @@ end Band
 
 /-! ### Away from the segments -/
 
-/-- At the points at distance at least `η ≥ R ε` from the nearest integer, the segment
-straightening is the map itself, for a profile vanishing outside `(-R, R)`. -/
+/-- At the points at distance at least $`\eta \ge R \varepsilon` from the nearest integer, the
+segment straightening is the map itself, for a profile vanishing outside $`(-R, R)`. -/
 private theorem stripSegmentStraightening_of_le_abs_sub_round {R η : ℝ}
     (hχR : ∀ u, R ≤ |u| → χ u = 0) (hε : 0 < ε) (hRη : R * ε ≤ η) {p : ℝ × ℝ}
     (hp : η ≤ |p.1 - round p.1|) : stripSegmentStraightening h χ ε t p = h p :=
   stripSegmentStraightening_of_eq_zero (by_contra fun hne ↦ by
     linarith [abs_sub_round_lt_of_comp_sub_round_div_ne_zero hχR hε hne])
 
-/-- At a point at distance at least `η > R ε` from the nearest integer, the segment straightening
-agrees with the map near the point, so its differential is invertible where that of the map is. -/
+/-- At a point at distance at least $`\eta > R \varepsilon` from the nearest integer, the segment
+straightening agrees with the map near the point, so its differential is invertible where that of
+the map is. -/
 private theorem isInvertible_fderiv_stripSegmentStraightening_far {R η : ℝ}
     (hχR : ∀ u, R ≤ |u| → χ u = 0) (hε : 0 < ε) (hRη : R * ε < η) {p : ℝ × ℝ}
     (hpη : η ≤ |p.1 - round p.1|) (hinv : (fderiv ℝ h p).IsInvertible) :
@@ -433,9 +450,11 @@ private theorem isInvertible_fderiv_stripSegmentStraightening_far {R η : ℝ}
 
 /-! ### Separation from the segments -/
 
-/-- A continuous map commuting with the deck translations, mapping the strip injectively into
-itself and fixing the segment `{0} × [0, 1]`, keeps the points `q` of the strip with
-`|q.1 - round q.1| ≥ η` at distance at least `m > 0` from the lines `x = k`, `k ∈ ℤ`. -/
+/-- A continuous map commuting with the deck translations, mapping the strip injectively into itself
+and fixing the segment $`\{0\} \times [0, 1]`, keeps the points $`q` of the strip with
+$`|q_1 - \operatorname{round}(q_1)| \ge \eta` at distance at least $`m > 0` from the lines $`x = k`,
+$`k \in \mathbb{Z}`.
+-/
 private theorem exists_pos_le_abs_fst_sub (hh : Continuous h)
     (hper : ∀ (p : ℝ × ℝ) (k : ℤ), h (p + ((k : ℝ), 0)) = h p + ((k : ℝ), 0))
     (hseg : ∀ y ∈ Icc (0 : ℝ) 1, h (0, y) = (0, y))
@@ -485,12 +504,13 @@ private theorem exists_pos_le_abs_fst_sub (hh : Continuous h)
     congr 1
     ring
 
-/-- A point within `η` of its nearest integer and a point at distance at least `η ≥ R ε` have
-different images under `H_t`, for a profile vanishing outside `(-R, R)`, when `h` is injective on
-the strip, `H_t` at most doubles the distance of the first kind of points to their segment, and `h`
-keeps the second kind at distance at least `m ≥ 2 R ε` from the lines `x = k`. If the weight
-vanishes at the first point, both images are images under `h`; otherwise the first image lies
-within `2 R ε` of a line `x = k`, and the second does not. -/
+/-- A point within {lean}`η` of its nearest integer and a point at distance at least
+$`\eta \ge R \varepsilon` have different images under $`H_t`, for a profile vanishing outside
+$`(-R, R)`, when {lean}`h` is injective on the strip, $`H_t` at most doubles the distance of the
+first kind of points to their segment, and {lean}`h` keeps the second kind at distance at least
+$`m \ge 2 R \varepsilon` from the lines $`x = k`. If the weight vanishes at the first point, both
+images are images under {lean}`h`; otherwise the first image lies within $`2 R \varepsilon` of a
+line $`x = k`, and the second does not. -/
 private theorem eq_of_stripSegmentStraightening_eq_of_far {R η m : ℝ}
     (hinj : InjOn h (univ ×ˢ Icc 0 1)) (hχR : ∀ u, R ≤ |u| → χ u = 0) (hε : 0 < ε)
     (hRη : R * ε ≤ η) (hRεm : 2 * (R * ε) ≤ m)
@@ -514,13 +534,14 @@ private theorem eq_of_stripSegmentStraightening_eq_of_far {R η m : ℝ}
 
 /-! ### Injectivity -/
 
-/-- The segment straightening at a fixed width `ε` and time `t ∈ [0, 1]`, given the constants of
-the argument: `|u χ'(u)| ≤ B`, `χ` vanishes outside `(-R, R)`, the derivative of `h` is within
-`κ` of the identity on the band `(-η, η) × [0, 1]` with `κ (1 + B) ≤ 1 / 2` and `η ≤ 1 / 4`, and
-`h` keeps the points of the strip with `|x - round x| ≥ η` at distance at least `m` from the lines
-`x = k`. If `2 R ε ≤ η` and `2 R ε ≤ m`, then `H_t` is injective near each segment, equal to `h`
-away from them, and the two regions are separated; so it is injective on the strip, with
-invertible differential wherever `h` has one. -/
+/-- The segment straightening at a fixed width {lean}`ε` and time $`t \in [0, 1]`, given the
+constants of the argument: $`|u \chi'(u)| \le B`, {lean}`χ` vanishes outside $`(-R, R)`, the
+derivative of {lean}`h` is within {lean}`κ` of the identity on the band
+$`(-\eta, \eta) \times [0, 1]` with $`\kappa (1 + B) \le 1 / 2` and $`\eta \le 1 / 4`, and {lean}`h`
+keeps the points of the strip with {forward_lean}`|x - round x| ≥ η` at distance at least {lean}`m`
+from the lines $`x = k`. If $`2 R \varepsilon \le \eta` and $`2 R \varepsilon \le m`, then $`H_t` is
+injective near each segment, equal to {lean}`h` away from them, and the two regions are separated;
+so it is injective on the strip, with invertible differential wherever {lean}`h` has one. -/
 private theorem injOn_stripSegmentStraightening_of_le {B R η κ m : ℝ} (hh : ContDiff ℝ 1 h)
     (hχ : ContDiff ℝ 1 χ) (hper : ∀ (p : ℝ × ℝ) (k : ℤ), h (p + ((k : ℝ), 0)) = h p + ((k : ℝ), 0))
     (hseg : ∀ y ∈ Icc (0 : ℝ) 1, h (0, y) = (0, y)) (hinj : InjOn h (univ ×ˢ Icc 0 1))
@@ -557,13 +578,15 @@ private theorem injOn_stripSegmentStraightening_of_le {B R η κ m : ℝ} (hh : 
         (hη.trans (by norm_num)) hκ hκB ht hp hpη
     · exact isInvertible_fderiv_stripSegmentStraightening_far hχR hε (by linarith) hpη hinv
 
-/-- **Straightening a map of the strip near the segments `ℤ × [0, 1]`.** Let `h` be a `C¹` map of
-the plane commuting with the deck translations `(x, y) ↦ (x + k, y)`, mapping the strip
-`ℝ × [0, 1]` injectively into itself, which fixes the segment `{0} × [0, 1]` pointwise and has
-derivative the identity along it. Let `χ` be a `C¹` profile with compact support and values in
-`[0, 1]`. Then for every small width `ε > 0` and every `t ∈ [0, 1]`, the segment straightening
-`H_t (p) = p + (1 - t χ((x - round x) / ε)) (h p - p)` is injective on the strip, and its
-differential at a point of the strip is invertible wherever that of `h` is. -/
+/-- *Straightening a map of the strip near the segments $`\mathbb{Z} \times [0, 1]`.* Let {lean}`h`
+be a $`C^1` map of the plane commuting with the deck translations $`(x, y) \mapsto (x + k, y)`,
+mapping the strip $`\mathbb{R} \times [0, 1]` injectively into itself, which fixes the segment
+$`\{0\} \times [0, 1]` pointwise and has derivative the identity along it. Let {lean}`χ` be a $`C^1`
+profile with compact support and values in $`[0, 1]`. Then for every small width $`\varepsilon > 0`
+and every $`t \in [0, 1]`, the segment straightening
+$`H_t(p) = p + (1 - t \chi((x - \operatorname{round}(x)) / \varepsilon)) (h(p) - p)` is injective on
+the strip, and its differential at a point of the strip is invertible wherever that of {lean}`h` is.
+-/
 theorem exists_pos_forall_injOn_stripSegmentStraightening (hh : ContDiff ℝ 1 h)
     (hper : ∀ (p : ℝ × ℝ) (k : ℤ), h (p + ((k : ℝ), 0)) = h p + ((k : ℝ), 0))
     (hseg : ∀ y ∈ Icc (0 : ℝ) 1, h (0, y) = (0, y))
@@ -594,9 +617,10 @@ theorem exists_pos_forall_injOn_stripSegmentStraightening (hh : ContDiff ℝ 1 h
   · have := (le_div_iff₀' (by positivity : (0 : ℝ) < 2 * R)).1 (hε.2.trans (min_le_right _ _))
     linarith
 
-/-- A width for the straightening with the profile `spliceCutoff`: for every `η > 0` there is a
-width `ε > 0` with `2 ε ≤ η` and `2 ε < 1 / 2` such that the maps `H_t`, `t ∈ [0, 1]`, are
-injective on the strip, with invertible differential wherever `h` has one. -/
+/-- A width for the straightening with the profile {name}`spliceCutoff`: for every $`\eta > 0` there
+is a width $`\varepsilon > 0` with $`2 \varepsilon \le \eta` and $`2 \varepsilon < 1 / 2` such that
+the maps $`H_t`, $`t \in [0, 1]`, are injective on the strip, with invertible differential wherever
+{lean}`h` has one. -/
 theorem exists_pos_forall_injOn_stripSegmentStraightening_spliceCutoff (hh : ContDiff ℝ 1 h)
     (hper : ∀ (p : ℝ × ℝ) (k : ℤ), h (p + ((k : ℝ), 0)) = h p + ((k : ℝ), 0))
     (hseg : ∀ y ∈ Icc (0 : ℝ) 1, h (0, y) = (0, y))
@@ -615,16 +639,17 @@ theorem exists_pos_forall_injOn_stripSegmentStraightening_spliceCutoff (hh : Con
   exact ⟨_, hε, by linarith [hε₁.trans (min_le_right ε₀ (η / 2))], by linarith,
     H _ ⟨hε, hε₁.trans (min_le_left _ _)⟩⟩
 
-/-- **The isotopy straightening a map of the strip near the segments `ℤ × [0, 1]`.** Let `h` be a
-`C^n` map of the plane, `n ≥ 1`, commuting with the deck translations `(x, y) ↦ (x + k, y)`,
-mapping the strip `ℝ × [0, 1]` injectively into itself with invertible differential there, fixing
-both boundary lines pointwise, and fixing the segment `{0} × [0, 1]` pointwise with derivative the
-identity along it. Then for every `η > 0` there is a family `H_t` of
-maps of the plane, `C^n` jointly in the time and the point, with `H_0 = h`, such that for
-`t ∈ [0, 1]` each `H_t` commutes with the deck translations, fixes every point that `h` fixes,
-restricts to a bijection of the strip with invertible differential there, and agrees with `h` at
-the points `(x, y)` with `|x - round x| ≥ η`; and `H_1` is the identity on the strip near the
-segments `ℤ × [0, 1]`, at the points with `|x - round x| ≤ δ` for some `δ > 0`. -/
+/-- *The isotopy straightening a map of the strip near the segments $`\mathbb{Z} \times [0, 1]`.*
+Let {lean}`h` be a $`C^n` map of the plane, $`n \ge 1`, commuting with the deck translations
+$`(x, y) \mapsto (x + k, y)`, mapping the strip $`\mathbb{R} \times [0, 1]` injectively into itself
+with invertible differential there, fixing both boundary lines pointwise, and fixing the segment
+$`\{0\} \times [0, 1]` pointwise with derivative the identity along it. Then for every $`\eta > 0`
+there is a family $`H_t` of maps of the plane, $`C^n` jointly in the time and the point, with
+$`H_0 = h`, such that for $`t \in [0, 1]` each $`H_t` commutes with the deck translations, fixes
+every point that {lean}`h` fixes, restricts to a bijection of the strip with invertible differential
+there, and agrees with {lean}`h` at the points $`(x, y)` with {forward_lean}`|x - round x| ≥ η`; and
+$`H_1` is the identity on the strip near the segments $`\mathbb{Z} \times [0, 1]`, at the points
+with {forward_lean}`|x - round x| ≤ δ` for some $`\delta > 0`. -/
 theorem exists_isotopy_eq_self_near_strip_segments {n : ℕ∞} (hn : 1 ≤ n) (hh : ContDiff ℝ n h)
     (hper : ∀ (p : ℝ × ℝ) (k : ℤ), h (p + ((k : ℝ), 0)) = h p + ((k : ℝ), 0))
     (h₀ : ∀ x : ℝ, h (x, 0) = (x, 0)) (h₁ : ∀ x : ℝ, h (x, 1) = (x, 1))

@@ -14,39 +14,45 @@ import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 import TauCeti.Geometry.Symplectic.Complex.Module.Basic
 import TauCeti.LinearAlgebra.Complex.Module
 import TauCeti.LinearAlgebra.TotallyReal.Frame
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Real-linear complex structures are conjugate to multiplication by `i`
+# Real-linear complex structures are conjugate to multiplication by $`i`
 
-On a finite-dimensional complex normed space `V`, every real-linear `A` with `A² = -1` is
-conjugate to multiplication by `i` through a real-linear automorphism: it sends an adapted basis
-`(v₁, i v₁, …, vₙ, i vₙ)` of `i` (`TauCeti.AlmostComplexStructure.exists_basis_apply_one_eq`) to
-one `(w₁, A w₁, …, wₙ, A wₙ)` of `A`. This is the pointwise normal form behind the reduction of a
-variable complex structure to the standard one in the vector similarity principle.
+On a finite-dimensional complex normed space $`V`, every real-linear $`A` with $`A^2 = -1` is
+conjugate to multiplication by $`i` through a real-linear automorphism: it sends an adapted basis
+$`(v_1, i v_1, \ldots, v_n, i v_n)` of $`i`
+({name}`TauCeti.AlmostComplexStructure.exists_basis_apply_one_eq`) to one
+$`(w_1, A w_1, \ldots, w_n, A w_n)` of $`A`. This is the pointwise normal form behind the reduction
+of a variable complex structure to the standard one in the vector similarity principle.
 
-On a finite-dimensional real normed space `E` the same normal form holds with a complex
-coordinate space as the model: every real-linear `A` with `A² = -1` is multiplication by `i` in
-some real-linear frame `ℂⁿ → E`. Such frames turn an equation involving a variable complex
-structure near one point into an equation on a complex inner product space whose structure is
-close to `i`.
+On a finite-dimensional real normed space $`E` the same normal form holds with a complex coordinate
+space as the model: every real-linear $`A` with $`A^2 = -1` is multiplication by $`i` in some
+real-linear frame $`\mathbb{C}^n \to E`. Such frames turn an equation involving a variable complex
+structure near one point into an equation on a complex inner product space whose structure is close
+to $`i`.
 
 ## Main declarations
 
-* `ContinuousLinearMap.exists_continuousLinearEquiv_comp_eq_comp_I_smul`: `A Φ₁ = Φ₁ i` for some
-  real-linear automorphism `Φ₁`.
-* `ContinuousLinearMap.exists_continuousLinearEquiv_euclideanSpace_comp_eq_comp_I_smul`:
-  `A Φ = Φ i` for some real-linear isomorphism `Φ : ℂⁿ → E`, on a real normed space `E`.
-* `ContinuousLinearEquiv.symm_apply_eq_I_smul_symm_of_comp_eq`: in such a frame,
-  `Φ⁻¹ A = i Φ⁻¹`.
-* `TauCeti.exists_euclideanSpace_bijective_coprod`: complex frames of a complement of a complex
-  line `D (ℂ)`, for `D : ℂ → E` real-linear with `D 1 + A (D i) = 0`.
-* `TauCeti.IsMaximalTotallyReal.exists_continuousLinearEquiv_pi_comp_eq_comp_I_smul_and_mem_iff`:
-  for a maximal totally real subspace `L` of `A`, a frame `Φ : ℂⁿ → E` with `A Φ = Φ i` carrying
-  the real vectors `ℝⁿ` onto `L`.
+* {forward}`ContinuousLinearMap.exists_continuousLinearEquiv_comp_eq_comp_I_smul`:
+  $`A \Phi_1 = \Phi_1 i` for some real-linear automorphism $`\Phi_1`.
+* {forward}`ContinuousLinearMap.exists_continuousLinearEquiv_euclideanSpace_comp_eq_comp_I_smul`:
+  $`A \Phi = \Phi i` for some real-linear isomorphism $`\Phi : \mathbb{C}^n \to E`, on a real normed
+  space $`E`.
+* {forward}`ContinuousLinearEquiv.symm_apply_eq_I_smul_symm_of_comp_eq`: in such a frame,
+  $`\Phi^{-1} A = i \Phi^{-1}`.
+* {forward}`TauCeti.exists_euclideanSpace_bijective_coprod`: complex frames of a complement of a
+  complex line $`D (\mathbb{C})`, for $`D : \mathbb{C} \to E` real-linear with
+  $`D(1) + A(D(i)) = 0`.
+* {forward}`TauCeti.IsMaximalTotallyReal.exists_continuousLinearEquiv_pi_comp_eq_comp_I_smul_and_mem_iff`:
+  for a maximal totally real subspace $`L` of $`A`, a frame $`\Phi : \mathbb{C}^n \to E` with
+  $`A \Phi = \Phi i` carrying the real vectors $`\mathbb{R}^n` onto $`L`.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   Section 2.3 (proof of Theorem 2.3.5).
 -/
 
@@ -58,10 +64,10 @@ namespace ContinuousLinearMap
 
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℂ V] [FiniteDimensional ℂ V]
 
-/-- **Adapted frames at a point.** A real-linear `A` with `A² = -1` on a finite-dimensional complex
-vector space is conjugate to multiplication by `i`: some real-linear automorphism `Φ₁` satisfies
-`A Φ₁ = Φ₁ i`. It sends an adapted basis `(v₁, i v₁, …, vₙ, i vₙ)` to an adapted basis
-`(w₁, A w₁, …, wₙ, A wₙ)`. -/
+/-- *Adapted frames at a point.* A real-linear {lean}`A` with $`A^2 = -1` on a finite-dimensional
+complex vector space is conjugate to multiplication by $`i`: some real-linear automorphism $`\Phi_1`
+satisfies $`A \Phi_1 = \Phi_1 i`. It sends an adapted basis $`(v_1, i v_1, \ldots, v_n, i v_n)` to
+an adapted basis $`(w_1, A w_1, \ldots, w_n, A w_n)`. -/
 theorem exists_continuousLinearEquiv_comp_eq_comp_I_smul (A : V →L[ℝ] V)
     (hA : A ∘L A = -ContinuousLinearMap.id ℝ V) :
     ∃ Φ₁ : V ≃L[ℝ] V,
@@ -86,9 +92,9 @@ theorem exists_continuousLinearEquiv_comp_eq_comp_I_smul (A : V →L[ℝ] V)
   -- Both sides send `bI (i, 0)` to `bA (i, 1)` and `bI (i, 1)` to `-bA (i, 0)`.
   fin_cases k <;> simp [he, hbI₀, hbI₁, hbA', hA']
 
-/-- **Complex frames of a complex structure.** A real-linear `A` with `A² = -1` on a
-finite-dimensional real normed space `E` is multiplication by `i` in a complex coordinate frame:
-some real-linear isomorphism `Φ : ℂⁿ → E` satisfies `A Φ = Φ i`. -/
+/-- *Complex frames of a complex structure.* A real-linear {lean}`A` with $`A^2 = -1` on a
+finite-dimensional real normed space {lean}`E` is multiplication by $`i` in a complex coordinate
+frame: some real-linear isomorphism $`\Phi : \mathbb{C}^n \to E` satisfies $`A \Phi = \Phi i`. -/
 theorem exists_continuousLinearEquiv_euclideanSpace_comp_eq_comp_I_smul {E : Type*}
     [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] (A : E →L[ℝ] E)
     (hA : A ∘L A = -ContinuousLinearMap.id ℝ E) :
@@ -118,8 +124,8 @@ namespace ContinuousLinearEquiv
 variable {V E : Type*} [NormedAddCommGroup V] [NormedSpace ℂ V] [NormedAddCommGroup E]
   [NormedSpace ℝ E]
 
-/-- **Coordinates in a complex frame.** If a real-linear isomorphism `Φ : V → E` turns `A` into
-multiplication by `i`, that is `A Φ = Φ i`, then `Φ⁻¹ A = i Φ⁻¹`. -/
+/-- *Coordinates in a complex frame.* If a real-linear isomorphism $`\Phi : V \to E` turns {lean}`A`
+into multiplication by $`i`, that is $`A \Phi = \Phi i`, then $`\Phi^{-1} A = i \Phi^{-1}`. -/
 theorem symm_apply_eq_I_smul_symm_of_comp_eq (Φ : V ≃L[ℝ] E) {A : E →L[ℝ] E}
     (hA : A ∘L (Φ : V →L[ℝ] E) = (Φ : V →L[ℝ] E) ∘L (I • ContinuousLinearMap.id ℝ V)) (w : E) :
     Φ.symm (A w) = I • Φ.symm w := by
@@ -134,12 +140,14 @@ namespace TauCeti
 
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
 
-/-- **Complex normal frames.** Let `A` be a complex structure on a finite-dimensional real normed
-space `V`, `A² = -1`, and `D : ℂ → V` a nonzero real-linear map satisfying the Cauchy–Riemann
-equation `D 1 + A (D i) = 0`. Then some real-linear `W : ℂⁿ → V` intertwines `i` with `A` and
-spans a complement of the line `D (ℂ)`: the map `(α, w) ↦ D α + W w` is bijective. This is the
-frame consumed by `TauCeti.exists_holomorphicAdaptedChart`, for `D` the derivative of a
-pseudoholomorphic disc at an immersed point. -/
+/-- *Complex normal frames.* Let {lean}`A` be a complex structure on a finite-dimensional real
+normed space {lean}`V`, $`A^2 = -1`, and $`D : \mathbb{C} \to V` a nonzero real-linear map
+satisfying the Cauchy–Riemann equation $`D(1) + A(D(i)) = 0`. Then some real-linear
+$`W : \mathbb{C}^n \to V` intertwines $`i` with {lean}`A` and spans a complement of the line
+$`D (\mathbb{C})`: the map $`(\alpha, w) \mapsto D \alpha + W w` is bijective. This is the frame
+consumed by
+{name (scope := "TauCeti.Geometry.Symplectic.JHolomorphic.AdaptedChart")}`TauCeti.exists_holomorphicAdaptedChart`,
+for {lean}`D` the derivative of a pseudoholomorphic disc at an immersed point. -/
 theorem exists_euclideanSpace_bijective_coprod {A : V →L[ℝ] V}
     (hA : A ∘L A = -ContinuousLinearMap.id ℝ V) {D : ℂ →L[ℝ] V} (hD : D 1 + A (D I) = 0)
     (hD0 : D ≠ 0) :
@@ -178,14 +186,15 @@ namespace IsMaximalTotallyReal
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {A : E →L[ℝ] E} {L : Submodule ℝ E}
 
-/-- **Complex frames adapted to a totally real subspace.** Let `A` be a complex structure on a
-finite-dimensional real normed space `E`, `A² = -1`, and `L` a maximal totally real subspace for
-`A`, so that `E = L ⊕ A L`. Some real-linear isomorphism `Φ : ℂⁿ → E` turns `A` into
-multiplication by `i`, `A Φ = Φ i`, and carries the real vectors of `ℂⁿ`, those fixed by the
-coordinatewise conjugation `star`, exactly onto `L`. It sends the complex basis `(eᵢ, i eᵢ)` of
-`ℂⁿ` to the doubled basis `(bᵢ, A bᵢ)` of a basis `b` of `L`
-(`TauCeti.IsMaximalTotallyReal.doubledBasis`), so `v` goes to `x + A y`, where `x` and `y` are the
-vectors of `L` with coordinates the real and imaginary parts of `v` in `b`. -/
+/-- *Complex frames adapted to a totally real subspace.* Let {lean}`A` be a complex structure on a
+finite-dimensional real normed space {lean}`E`, $`A^2 = -1`, and {lean}`L` a maximal totally real
+subspace for {lean}`A`, so that $`E = L \oplus A L`. Some real-linear isomorphism
+$`\Phi : \mathbb{C}^n \to E` turns {lean}`A` into multiplication by $`i`, $`A \Phi = \Phi i`, and
+carries the real vectors of $`\mathbb{C}^n`, those fixed by the coordinatewise conjugation
+{name}`star`, exactly onto {lean}`L`. It sends the complex basis $`(e_i, i e_i)` of $`\mathbb{C}^n`
+to the doubled basis $`(b_i, A b_i)` of a basis $`b` of {lean}`L`
+({name}`TauCeti.IsMaximalTotallyReal.doubledBasis`), so $`v` goes to $`x + A y`, where $`x` and $`y`
+are the vectors of {lean}`L` with coordinates the real and imaginary parts of $`v` in $`b`. -/
 theorem exists_continuousLinearEquiv_pi_comp_eq_comp_I_smul_and_mem_iff
     (hL : IsMaximalTotallyReal (A : E →ₗ[ℝ] E) L) (hA : A ∘L A = -ContinuousLinearMap.id ℝ E) :
     ∃ (n : ℕ) (Φ : (Fin n → ℂ) ≃L[ℝ] E),

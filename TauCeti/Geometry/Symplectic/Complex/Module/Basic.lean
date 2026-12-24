@@ -12,48 +12,64 @@ public import Mathlib.Topology.Algebra.Monoid.Defs
 public import Mathlib.Topology.Algebra.ConstMulAction
 
 import TauCeti.LinearAlgebra.Complex.Orientation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Almost complex structures as complex module structures
 
-A pointwise almost complex structure `J` on a real module `V` (a real-linear endomorphism with
-`J ∘ J = -1`, from `TauCeti.AlmostComplexStructure`) is the same data as a complex vector space
-structure on `V` extending the real one: scalar multiplication by `a + b·i` is `a • v + b • J v`,
-and conversely multiplication by `i` recovers `J`. This file makes that classical correspondence
-(McDuff--Salamon, *J-holomorphic Curves and Symplectic Topology*, Section 2.1) precise.
+A pointwise almost complex structure $`J` on a real module $`V` (a real-linear endomorphism with
+$`J \circ J = -1`, from {name}`TauCeti.AlmostComplexStructure`) is the same data as a complex vector
+space structure on $`V` extending the real one: scalar multiplication by $`a + b\cdot i` is
+$`a \cdot v + b \cdot J v`, and conversely multiplication by $`i` recovers $`J`. This file makes
+that classical correspondence (McDuff--Salamon, _J-holomorphic Curves and Symplectic Topology_,
+Section 2.1) precise.
 
-The forward direction `AlmostComplexStructure.complexModule` turns `J` into a `Module ℂ V`; it is
-deliberately a `def`, not an instance, because the complex structure depends on the chosen `J` and
-is not canonical. The backward direction `AlmostComplexStructure.ofComplexModule` reads an almost
-complex structure off any complex module structure compatible with the real scalars. The round-trip
-lemmas say that `ofComplexModule` applied to `complexModule J` returns `J`, and that the module
-structure induced from `ofComplexModule` recovers the original complex module structure.
+The forward direction
+{forward (full := TauCeti.AlmostComplexStructure.complexModule)}`AlmostComplexStructure.complexModule`
+turns $`J` into a a complex module structure $`\operatorname{Module}(\mathbb{C}, V)`; it is
+deliberately a definition, not an instance, because the complex structure depends on the chosen
+$`J` and is not canonical. The backward direction
+{forward (full := TauCeti.AlmostComplexStructure.ofComplexModule)}`AlmostComplexStructure.ofComplexModule`
+reads an almost complex structure off any complex module structure compatible with the real scalars.
+The round-trip lemmas say that
+{forward (full := TauCeti.AlmostComplexStructure.ofComplexModule)}`ofComplexModule` applied to
+{forward}`TauCeti.AlmostComplexStructure.complexModule` of $`J` returns $`J`, and that the module
+structure induced from
+{forward (full := TauCeti.AlmostComplexStructure.ofComplexModule)}`ofComplexModule` recovers the
+original complex module structure.
 
 ## Main declarations
 
-* `TauCeti.AlmostComplexStructure.complexModule`: the `Module ℂ V` with
-  `(a + b·i) • v = a • v + b • J v`.
-* `TauCeti.AlmostComplexStructure.complexModule_smul_def`: the defining scalar action.
-* `TauCeti.AlmostComplexStructure.complexModule_I_smul`: `i • v = J v` in the induced module.
-* `TauCeti.AlmostComplexStructure.complexModule_ofReal_smul`: the induced action restricts to the
-  original real action.
-* `TauCeti.AlmostComplexStructure.complexModule_isScalarTower`: `ℝ`, `ℂ`, `V` form a scalar tower.
-* `TauCeti.AlmostComplexStructure.complexModule_continuousConstSMul`: for a continuous `J` on a
-  topological module, multiplication by each complex scalar is continuous.
-* `TauCeti.AlmostComplexStructure.ofRestrictScalars`: the canonical almost complex structure
-  on a complex module with scalars restricted to the reals, using `RestrictScalars.realModule`.
-* `TauCeti.AlmostComplexStructure.ofComplexModule`: the almost complex structure `v ↦ i • v` on a
-  complex module.
-* `TauCeti.AlmostComplexStructure.ofComplexModule_complexModule`: the round trip recovers `J`.
-* `TauCeti.AlmostComplexStructure.complexModule_ofComplexModule`: the opposite round trip
+* {forward}`TauCeti.AlmostComplexStructure.complexModule`: the a complex module structure
+  $`\operatorname{Module}(\mathbb{C}, V)` with $`(a + b\cdot i) \cdot v = a \cdot v + b \cdot J v`.
+* {forward}`TauCeti.AlmostComplexStructure.complexModule_smul_def`: the defining scalar action.
+* {forward}`TauCeti.AlmostComplexStructure.complexModule_I_smul`: $`i \cdot v = J v` in the induced
+  module.
+* {forward}`TauCeti.AlmostComplexStructure.complexModule_ofReal_smul`: the induced action restricts
+  to the original real action.
+* {forward}`TauCeti.AlmostComplexStructure.complexModule_isScalarTower`: $`\mathbb{R}`,
+  $`\mathbb{C}`, $`V` form a scalar tower.
+* {forward}`TauCeti.AlmostComplexStructure.complexModule_continuousConstSMul`: for a continuous $`J`
+  on a topological module, multiplication by each complex scalar is continuous.
+* {forward}`TauCeti.AlmostComplexStructure.ofRestrictScalars`: the canonical almost complex
+  structure on a complex module with scalars restricted to the reals, using
+  {name}`RestrictScalars.realModule`.
+* {forward}`TauCeti.AlmostComplexStructure.ofComplexModule`: the almost complex structure
+  $`v \mapsto i \cdot v` on a complex module.
+* {forward}`TauCeti.AlmostComplexStructure.ofComplexModule_complexModule`: the round trip recovers
+  $`J`.
+* {forward}`TauCeti.AlmostComplexStructure.complexModule_ofComplexModule`: the opposite round trip
   recovers the original complex module structure.
-* `TauCeti.AlmostComplexStructure.exists_basis_apply_one_eq`: in finite dimension, `J` has an
-  adapted real basis `(v₁, J v₁, …, vₙ, J vₙ)`, the real basis underlying a basis of the induced
-  complex vector space.
-* `TauCeti.AlmostComplexStructure.span_image_fst_lt_mem_invtSubmodule`: for an adapted basis, the
-  span of the first `i` adapted pairs is `J`-invariant.
-* `TauCeti.AlmostComplexStructure.complexRealFrame`: the real frame `(u₀, J u₀, u₁, J u₁, …)` of a
-  family `u`, the real family underlying `u` in the induced complex vector space.
+* {forward}`TauCeti.AlmostComplexStructure.exists_basis_apply_one_eq`: in finite dimension, $`J` has
+  an adapted real basis $`(v_1, J v_1, \ldots, v_n, J v_n)`, the real basis underlying a basis of
+  the induced complex vector space.
+* {forward}`TauCeti.AlmostComplexStructure.span_image_fst_lt_mem_invtSubmodule`: for an adapted
+  basis, the span of the first $`i` adapted pairs is $`J`-invariant.
+* {forward}`TauCeti.AlmostComplexStructure.complexRealFrame`: the real frame
+  $`(u_0, J u_0, u_1, J u_1, \ldots)` of a family $`u`, the real family underlying $`u` in the
+  induced complex vector space.
 -/
 
 public section
@@ -68,13 +84,13 @@ section ToComplex
 
 variable [AddCommGroup V] [Module ℝ V]
 
-/-- The complex vector space structure on a real module `V` induced by an almost complex
-structure `J`: the scalar `a + b·i` acts as `a • v + b • J v`.
+/-- The complex vector space structure on a real module {lean}`V` induced by an almost complex
+structure {lean}`J`: the scalar $`a + b\cdot i` acts as $`a \cdot v + b \cdot J v`.
 
-This is a `def` rather than an instance because the complex structure is not canonical: it depends
-on the chosen `J`. It uses `Complex.liftAux` to extend the real scalars through the endomorphism
-algebra. Restricted to the real scalars it is the original `Module ℝ V`
-(`complexModule_isScalarTower`, `complexModule_ofReal_smul`). -/
+This is a definition rather than an instance because the complex structure is not canonical: it
+depends on the chosen {lean}`J`. It uses {name}`Complex.liftAux` to extend the real scalars through
+the endomorphism algebra. Restricted to the real scalars it is the original {lean}`Module ℝ V`
+({forward}`complexModule_isScalarTower`, {forward}`complexModule_ofReal_smul`). -/
 @[implicit_reducible]
 def complexModule (J : AlmostComplexStructure V) : Module ℂ V :=
   Module.compHom V (Complex.liftAux J.toLinearMap (by
@@ -89,22 +105,23 @@ lemma complexModule_smul_def (J : AlmostComplexStructure V) (z : ℂ) (v : V) :
   rw [MulAction.compHom_smul_def, Module.End.smul_def]
   exact congrArg (fun f : Module.End ℝ V => f v) (Complex.liftAux_apply J.toLinearMap _ z)
 
-/-- In the induced complex structure, multiplication by `i` is `J`. -/
+/-- In the induced complex structure, multiplication by $`i` is {lean}`J`. -/
 lemma complexModule_I_smul (J : AlmostComplexStructure V) (v : V) :
     letI := J.complexModule
     Complex.I • v = J v := by
   let := J.complexModule
   simp
 
-/-- The induced complex action restricts along `ℝ → ℂ` to the original real action. -/
+/-- The induced complex action restricts along $`\mathbb{R} \to \mathbb{C}` to the original real
+action. -/
 lemma complexModule_ofReal_smul (J : AlmostComplexStructure V) (r : ℝ) (v : V) :
     letI := J.complexModule
     (r : ℂ) • v = r • v := by
   let := J.complexModule
   simp
 
-/-- `ℝ`, `ℂ`, and `V` form a scalar tower for the induced complex structure: the real scalars act
-the same whether through `ℝ` or through `ℂ`. -/
+/-- $`\mathbb{R}`, $`\mathbb{C}`, and {lean}`V` form a scalar tower for the induced complex
+structure: the real scalars act the same whether through $`\mathbb{R}` or through $`\mathbb{C}`. -/
 lemma complexModule_isScalarTower (J : AlmostComplexStructure V) :
     letI := J.complexModule
     IsScalarTower ℝ ℂ V := by
@@ -114,7 +131,7 @@ lemma complexModule_isScalarTower (J : AlmostComplexStructure V) :
 
 /-- For a continuous almost complex structure on a topological real module, multiplication by
 each complex scalar is continuous in the induced complex module structure: it is
-`v ↦ re z • v + im z • J v`. -/
+$`v \mapsto re z \cdot v + im z \cdot J v`. -/
 lemma complexModule_continuousConstSMul [TopologicalSpace V] [ContinuousAdd V]
     [ContinuousConstSMul ℝ V] (J : AlmostComplexStructure V) (hJ : Continuous J) :
     letI := J.complexModule
@@ -130,8 +147,9 @@ section OfComplex
 
 variable [AddCommGroup V] [Module ℝ V] [Module ℂ V] [IsScalarTower ℝ ℂ V]
 
-/-- The almost complex structure `v ↦ i • v` on a complex module whose real scalars are compatible
-with the ambient real structure. This is the inverse construction to `complexModule`. -/
+/-- The almost complex structure $`v \mapsto i \cdot v` on a complex module whose real scalars are
+compatible with the ambient real structure. This is the inverse construction to
+{name}`complexModule`. -/
 def ofComplexModule (V : Type*) [AddCommGroup V] [Module ℝ V] [Module ℂ V] [IsScalarTower ℝ ℂ V] :
     AlmostComplexStructure V where
   toLinearMap := (LinearMap.lsmul ℂ V Complex.I).restrictScalars ℝ
@@ -139,20 +157,20 @@ def ofComplexModule (V : Type*) [AddCommGroup V] [Module ℝ V] [Module ℂ V] [
     ext v
     simp [smul_smul, Complex.I_mul_I]
 
-/-- The almost complex structure read from a complex module acts by multiplication by `i`. -/
+/-- The almost complex structure read from a complex module acts by multiplication by $`i`. -/
 @[simp]
 lemma ofComplexModule_apply (v : V) : ofComplexModule V v = Complex.I • v :=
   (rfl)
 
 variable (V) in
-/-- The underlying real-linear map of `ofComplexModule V` is multiplication by `i`. -/
+/-- The underlying real-linear map of {lean}`ofComplexModule V` is multiplication by $`i`. -/
 lemma ofComplexModule_toLinearMap :
     (ofComplexModule V).toLinearMap = (LinearMap.lsmul ℂ V Complex.I).restrictScalars ℝ :=
   (rfl)
 
 end OfComplex
 
-/-- Reading the almost complex structure back off the induced complex module recovers `J`. -/
+/-- Reading the almost complex structure back off the induced complex module recovers {lean}`J`. -/
 @[simp]
 lemma ofComplexModule_complexModule {V : Type*} [AddCommGroup V] [Module ℝ V]
     (J : AlmostComplexStructure V) :
@@ -164,7 +182,7 @@ lemma ofComplexModule_complexModule {V : Type*} [AddCommGroup V] [Module ℝ V]
   refine AlmostComplexStructure.ext fun v => ?_
   rw [ofComplexModule_apply, complexModule_I_smul]
 
-/-- The complex module induced by `ofComplexModule` is the original module structure. -/
+/-- The complex module induced by {name}`ofComplexModule` is the original module structure. -/
 @[simp]
 lemma complexModule_ofComplexModule {V : Type*}
     [AddCommGroup V] [Module ℝ V] [m : Module ℂ V] [IsScalarTower ℝ ℂ V] :
@@ -179,9 +197,10 @@ section Basis
 
 variable [AddCommGroup V] [Module ℝ V] [FiniteDimensional ℝ V]
 
-/-- An almost complex structure `J` on a finite-dimensional real vector space has an *adapted*
-basis `(v₁, J v₁, …, vₙ, J vₙ)`, indexed by `Fin n × Fin 2` with `vᵢ` at `(i, 0)` and `J vᵢ` at
-`(i, 1)`: the real basis underlying any basis of the complex vector space `(V, J)`. -/
+/-- An almost complex structure {lean}`J` on a finite-dimensional real vector space has an _adapted_
+basis $`(v_1, J v_1, \ldots, v_n, J v_n)`, indexed by {forward_lean}`Fin n × Fin 2` with $`v_i` at
+$`(i, 0)` and $`J v_i` at $`(i, 1)`: the real basis underlying any basis of the complex vector space
+$`(V, J)`. -/
 theorem exists_basis_apply_one_eq (J : AlmostComplexStructure V) :
     ∃ (n : ℕ) (b : Module.Basis (Fin n × Fin 2) ℝ V), ∀ i, b (i, 1) = J (b (i, 0)) := by
   let := J.complexModule
@@ -191,8 +210,8 @@ theorem exists_basis_apply_one_eq (J : AlmostComplexStructure V) :
   simp [J.complexModule_I_smul]
 
 omit [FiniteDimensional ℝ V] in
-/-- For a `J`-adapted basis `b`, the span of the first `i` adapted pairs `(b (j, 0), J b (j, 0))`
-is `J`-invariant. -/
+/-- For a {lean}`J`-adapted basis {lean}`b`, the span of the first {lean}`i` adapted pairs
+$`(b(j, 0), J(b(j, 0)))` is {lean}`J`-invariant. -/
 theorem span_image_fst_lt_mem_invtSubmodule (J : AlmostComplexStructure V) {n : ℕ}
     {b : Module.Basis (Fin n × Fin 2) ℝ V} (hb : ∀ i, b (i, 1) = J (b (i, 0))) (i : Fin n) :
     Submodule.span ℝ (b '' {r | r.1 < i}) ∈ Module.End.invtSubmodule J.toLinearMap := by
@@ -216,32 +235,33 @@ section Frame
 
 variable [AddCommGroup V] [Module ℝ V] (J : AlmostComplexStructure V) {r : ℕ}
 
-/-- The **complex frame** `(u₀, J u₀, u₁, J u₁, …)` of `2r` vectors attached to a family `u` of
-`r` vectors, in the order of `TauCeti.complexRealIndexEquiv`
-(`TauCeti.AlmostComplexStructure.complexRealFrame_complexRealIndexEquiv`). It is the real family
-underlying `u` in the complex vector space induced by `J`
-(`TauCeti.AlmostComplexStructure.complexRealFrame_eq_complexToRealFamily`), so when `u` is a basis
-of that complex vector space it is an adapted real basis of `J`. -/
+/-- The *complex frame* $`(u_0, J u_0, u_1, J u_1, \ldots)` of $`2r` vectors attached to a family
+{lean}`u` of {lean}`r` vectors, in the order of {name}`TauCeti.complexRealIndexEquiv`
+({forward}`TauCeti.AlmostComplexStructure.complexRealFrame_complexRealIndexEquiv`). It is the real
+family underlying {lean}`u` in the complex vector space induced by {lean}`J`
+({forward}`TauCeti.AlmostComplexStructure.complexRealFrame_eq_complexToRealFamily`), so when
+{lean}`u` is a basis of that complex vector space it is an adapted real basis of {lean}`J`. -/
 def complexRealFrame (u : Fin r → V) : Fin (2 * r) → V :=
   fun k ↦ (fun p : Fin r × Fin 2 ↦ ![u p.1, J (u p.1)] p.2)
     (finProdFinEquiv.symm (Fin.cast (Nat.mul_comm 2 r) k))
 
-/-- The frame of `u` is the family `(i, 0) ↦ u i`, `(i, 1) ↦ J (u i)` on `Fin r × Fin 2`,
-evaluated at `finProdFinEquiv.symm` of the index cast to `Fin (r * 2)`. -/
+/-- The frame of {lean}`u` is the family $`(i, 0) \mapsto u i`, $`(i, 1) \mapsto J(u(i))` on
+{lean}`Fin r × Fin 2`, evaluated at {lean}`finProdFinEquiv.symm` of the index cast to
+{lean}`Fin (r * 2)`. -/
 theorem complexRealFrame_def (u : Fin r → V) :
     J.complexRealFrame u = fun k ↦ (fun p : Fin r × Fin 2 ↦ ![u p.1, J (u p.1)] p.2)
       (finProdFinEquiv.symm (Fin.cast (Nat.mul_comm 2 r) k)) :=
   (rfl)
 
-/-- The frame of `u` is the family `(i, 0) ↦ u i`, `(i, 1) ↦ J (u i)` on `Fin r × Fin 2`,
-reindexed by `Fin (2 * r)` through `finProdFinEquiv`. -/
+/-- The frame of {lean}`u` is the family $`(i, 0) \mapsto u i`, $`(i, 1) \mapsto J(u(i))` on
+{lean}`Fin r × Fin 2`, reindexed by {lean}`Fin (2 * r)` through {name}`finProdFinEquiv`. -/
 theorem complexRealFrame_eq_comp (u : Fin r → V) :
     J.complexRealFrame u = (fun p : Fin r × Fin 2 ↦ ![u p.1, J (u p.1)] p.2) ∘
       (finCongr (Nat.mul_comm 2 r)).trans finProdFinEquiv.symm := by
   funext k
   simp [complexRealFrame, finCongr_apply]
 
-/-- The even-indexed vectors of the frame of `u` are the vectors of `u`. -/
+/-- The even-indexed vectors of the frame of {lean}`u` are the vectors of {lean}`u`. -/
 @[simp]
 theorem complexRealFrame_apply_two_mul (u : Fin r → V) (i : Fin r) :
     J.complexRealFrame u ⟨2 * i, by omega⟩ = u i := by
@@ -251,7 +271,7 @@ theorem complexRealFrame_apply_two_mul (u : Fin r → V) (i : Fin r) :
     simp [mul_comm]
   simp only [complexRealFrame, h, Matrix.cons_val_zero]
 
-/-- The odd-indexed vectors of the frame of `u` are their images under `J`. -/
+/-- The odd-indexed vectors of the frame of {lean}`u` are their images under {lean}`J`. -/
 @[simp]
 theorem complexRealFrame_apply_two_mul_add_one (u : Fin r → V) (i : Fin r) :
     J.complexRealFrame u ⟨2 * i + 1, by omega⟩ = J (u i) := by
@@ -261,7 +281,7 @@ theorem complexRealFrame_apply_two_mul_add_one (u : Fin r → V) (i : Fin r) :
     simp [mul_comm, add_comm]
   simp only [complexRealFrame, h, Matrix.cons_val_one, Matrix.cons_val_zero]
 
-/-- The frame of `u` lies in a submodule containing every `u i` and every `J (u i)`. -/
+/-- The frame of {lean}`u` lies in a submodule containing every $`u(i)` and every $`J(u(i))`. -/
 theorem complexRealFrame_apply_mem {S : Submodule ℝ V} {u : Fin r → V}
     (h : ∀ i, u i ∈ S ∧ J (u i) ∈ S) (k : Fin (2 * r)) : J.complexRealFrame u k ∈ S := by
   simp only [complexRealFrame_def]
@@ -269,8 +289,8 @@ theorem complexRealFrame_apply_mem {S : Submodule ℝ V} {u : Fin r → V}
   fin_cases j
   exacts [(h i).1, (h i).2]
 
-/-- The entries of the frame of `u` in the order of `TauCeti.complexRealIndexEquiv`: position
-`2 * i` holds `u i` and position `2 * i + 1` holds `J (u i)`. -/
+/-- The entries of the frame of {lean}`u` in the order of {name}`TauCeti.complexRealIndexEquiv`:
+position $`2 \cdot i` holds {lean}`u i` and position $`2 \cdot i + 1` holds {lean}`J (u i)`. -/
 @[simp]
 theorem complexRealFrame_complexRealIndexEquiv (u : Fin r → V) (i : Fin r) (k : Fin 2) :
     J.complexRealFrame u (complexRealIndexEquiv r (i, k)) = ![u i, J (u i)] k := by
@@ -280,8 +300,8 @@ theorem complexRealFrame_complexRealIndexEquiv (u : Fin r → V) (i : Fin r) (k 
     exact Fin.ext (by simp [Nat.add_comm, Nat.mul_comm])
   simp only [complexRealFrame_def, h]
 
-/-- The frame of `u` is the real family underlying `u` in the complex vector space induced by
-`J`. -/
+/-- The frame of {lean}`u` is the real family underlying {lean}`u` in the complex vector space
+induced by {lean}`J`. -/
 theorem complexRealFrame_eq_complexToRealFamily (u : Fin r → V) :
     letI := J.complexModule
     J.complexRealFrame u = complexToRealFamily u := by
@@ -291,7 +311,8 @@ theorem complexRealFrame_eq_complexToRealFamily (u : Fin r → V) :
   rw [complexRealFrame_complexRealIndexEquiv, complexToRealFamily_complexRealIndexEquiv]
   fin_cases k <;> simp [Complex.coe_basisOneI, J.complexModule_I_smul]
 
-/-- The frame of `x, u₀, …, u_(r-1)` is `x, J x` followed by the frame of `u`. -/
+/-- The frame of $`x, u_0, \ldots, u_{r-1}` is {lean}`x`, {lean}`J x` followed by the frame of
+{lean}`u`. -/
 theorem complexRealFrame_cons (x : V) (u : Fin r → V) :
     J.complexRealFrame (Fin.cons x u : Fin (r + 1) → V) =
       (Fin.cons x (Fin.cons (J x) (J.complexRealFrame u)) : Fin (2 * r + 1 + 1) → V) ∘
@@ -315,8 +336,8 @@ theorem complexRealFrame_cons (x : V) (u : Fin r → V) :
         (complexRealIndexEquiv r (i, k)).succ.succ := Fin.ext (by simp; omega)
     simp only [h, Fin.cons_succ, complexRealFrame_complexRealIndexEquiv]
 
-/-- The frame of a family in a `J`-stable subspace `L`, for the restriction of `J` to `L`, is the
-frame of the family in `V`. -/
+/-- The frame of a family in a {lean}`J`-stable subspace {lean}`L`, for the restriction of {lean}`J`
+to {lean}`L`, is the frame of the family in {lean}`V`. -/
 @[simp]
 theorem coe_complexRealFrame_restrict (L : Submodule ℝ V) (hL : ∀ x ∈ L, J x ∈ L) (u : Fin r → L)
     (j : Fin (2 * r)) :
@@ -334,7 +355,7 @@ end TauCeti
 
 namespace TauCeti.AlmostComplexStructure
 
-/-- Multiplication by `I` is the canonical almost complex structure on a complex module
+/-- Multiplication by $`I` is the canonical almost complex structure on a complex module
 with scalars restricted to the reals. -/
 noncomputable def ofRestrictScalars (M : Type*) [AddCommGroup M] [Module ℂ M] :
     @AlmostComplexStructure (RestrictScalars ℝ ℂ M)
@@ -345,7 +366,7 @@ noncomputable def ofRestrictScalars (M : Type*) [AddCommGroup M] [Module ℂ M] 
     RestrictScalars.moduleOrig ℝ ℂ M
   exact ofComplexModule (RestrictScalars ℝ ℂ M)
 
-/-- The scalar-restricted complex structure multiplies the original vector by `I`. -/
+/-- The scalar-restricted complex structure multiplies the original vector by $`I`. -/
 @[simp]
 theorem ofRestrictScalars_apply (M : Type*) [AddCommGroup M] [Module ℂ M]
     (x : RestrictScalars ℝ ℂ M) :

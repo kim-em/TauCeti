@@ -12,37 +12,41 @@ public import TauCeti.Geometry.Symplectic.Darboux.Basis
 import TauCeti.LinearAlgebra.BilinearForm.SymplecticBasis
 import TauCeti.LinearAlgebra.Eigenspace.JointEigenvector.Basic
 import TauCeti.LinearAlgebra.SesquilinearForm.AdjointPair
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Simultaneous hyperbolic normal form in `sp(V, ω)`
+# Simultaneous hyperbolic normal form in $`sp(V, \omega)`
 
-Let `(V, ω)` be a finite-dimensional real symplectic vector space. This file proves that a
-pairwise commuting family `f` of semisimple elements of the symplectic Lie algebra `sp(V, ω)` with
-real spectra is diagonal in a Darboux basis `(q₁, p₁, …, qₙ, pₙ)`, with opposite eigenvalues on
-each pair:
+Let $`(V, \omega)` be a finite-dimensional real symplectic vector space. This file proves that a
+pairwise commuting family $`f` of semisimple elements of the symplectic Lie algebra $`sp(V, \omega)`
+with real spectra is diagonal in a Darboux basis $`(q_1, p_1, \ldots, q_n, p_n)`, with opposite
+eigenvalues on each pair:
 
-`f i qₖ = c i k • qₖ`,  `f i pₖ = -c i k • pₖ`
+$`f i q_k = c i k \cdot q_k`,  $`f i p_k = -c i k \cdot p_k`
 
-(`TauCeti.SymplecticForm.exists_isDarbouxBasis_forall_apply_eq_smul_of_skewAdjoint`).
+({forward}`TauCeti.SymplecticForm.exists_isDarbouxBasis_forall_apply_eq_smul_of_skewAdjoint`).
 
-Indeed the joint eigenspaces of the family span `V`. Since `ω (f i u) v = -ω u (f i v)`, the form
-`ω` pairs the joint eigenspaces for `χ` and `ψ` trivially unless `ψ = -χ`, so the graded
-symplectic-basis theorem `LinearMap.BilinForm.IsAlt.exists_basis_toMatrix_eq_J_of_iSup_eq_top`,
-for the involution `χ ↦ -χ`, gives a Darboux basis of joint eigenvectors; the pairing
-`ω(qₖ, pₖ) = 1` then forces the eigenvalues of `pₖ` to be opposite to those of `qₖ`. No hypothesis
-on the eigenvalues is needed: the zero eigenvalue is allowed, and then `f i` vanishes on the
-corresponding pair.
+Indeed the joint eigenspaces of the family span $`V`. Since
+$`\omega(f_i(u), v) = -\omega(u, f_i(v))`, the form $`\omega` pairs the joint eigenspaces for
+$`\chi` and $`\psi` trivially unless $`\psi = -\chi`, so the graded symplectic-basis theorem
+{name}`LinearMap.BilinForm.IsAlt.exists_basis_toMatrix_eq_J_of_iSup_eq_top`, for the involution
+$`\chi \mapsto -\chi`, gives a Darboux basis of joint eigenvectors; the pairing
+$`\omega(q_k, p_k) = 1` then forces the eigenvalues of $`p_k` to be opposite to those of $`q_k`. No
+hypothesis on the eigenvalues is needed: the zero eigenvalue is allowed, and then $`f_i` vanishes on
+the corresponding pair.
 
 This is the linear algebra behind Williamson's classification of split Cartan subalgebras of
-`sp(V, ω)`. Its analogue for commuting complex-linear elements of `sp(V, ω)`, which act on
-complex lines instead, is
-`TauCeti.SymplecticForm.exists_isDarbouxBasis_forall_apply_eq_of_skewAdjoint`.
+$`sp(V, \omega)`. Its analogue for commuting complex-linear elements of $`sp(V, \omega)`, which act
+on complex lines instead, is
+{name (scope := "TauCeti.Geometry.Symplectic.WeightDecomposition")}`TauCeti.SymplecticForm.exists_isDarbouxBasis_forall_apply_eq_of_skewAdjoint`.
 
 ## Main results
 
-* `TauCeti.SymplecticForm.exists_isDarbouxBasis_forall_apply_eq_smul_of_skewAdjoint`: commuting
-  semisimple elements of `sp(V, ω)` with real spectra are simultaneously diagonal in a Darboux
-  basis, with opposite eigenvalues on `qₖ` and `pₖ`.
+* {forward}`TauCeti.SymplecticForm.exists_isDarbouxBasis_forall_apply_eq_smul_of_skewAdjoint`:
+  commuting semisimple elements of $`sp(V, \omega)` with real spectra are simultaneously diagonal in
+  a Darboux basis, with opposite eigenvalues on $`q_k` and $`p_k`.
 
 ## References
 
@@ -58,10 +62,10 @@ namespace TauCeti.SymplecticForm
 
 variable {V : Type*} [AddCommGroup V] [Module ℝ V] {ω : SymplecticForm V}
 
-/-- **Simultaneous hyperbolic normal form.** A pairwise commuting family `f` of semisimple
-elements of `sp(V, ω)` whose spectra are real (their generalized eigenspaces span `V`) is
-simultaneously diagonal in a Darboux basis `(q₁, p₁, …, qₙ, pₙ)`, with opposite eigenvalues on
-each pair: `f i qₖ = c i k • qₖ` and `f i pₖ = -c i k • pₖ`. -/
+/-- *Simultaneous hyperbolic normal form.* A pairwise commuting family {lean}`f` of semisimple
+elements of $`sp(V, \omega)` whose spectra are real (their generalized eigenspaces span {lean}`V`)
+is simultaneously diagonal in a Darboux basis $`(q_1, p_1, \ldots, q_n, p_n)`, with opposite
+eigenvalues on each pair: $`f i q_k = c i k \cdot q_k` and $`f i p_k = -c i k \cdot p_k`. -/
 theorem exists_isDarbouxBasis_forall_apply_eq_smul_of_skewAdjoint [FiniteDimensional ℝ V]
     {ι : Type*} (f : ι → Module.End ℝ V) (hf : ∀ i, f i ∈ skewAdjointLieSubalgebra ω.toBilinForm)
     (hcomm : Pairwise fun i j ↦ Commute (f i) (f j)) (hss : ∀ i, (f i).IsSemisimple)

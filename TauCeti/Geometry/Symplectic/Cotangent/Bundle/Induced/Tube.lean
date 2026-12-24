@@ -8,66 +8,75 @@ module
 public import TauCeti.Geometry.Manifold.GroupAction.Slice.Prescribed
 public import TauCeti.Geometry.Symplectic.Cotangent.Bundle.Induced.Model
 import TauCeti.Geometry.Manifold.GroupAction.InvariantForm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The tubular comparison of the local model with a neighbourhood of an orbit
 
-Let a finite-dimensional real Lie group `G` act smoothly and properly on a manifold `M`, preserving
-a two-form `σ`, and let `p ∈ M` have stabilizer `K = G_p`. The Marle–Guillemin–Sternberg local
-model of the action near the orbit `G • p` is the balanced product
+Let a finite-dimensional real Lie group $`G` act smoothly and properly on a manifold $`M`,
+preserving a two-form $`\sigma`, and let $`p \in M` have stabilizer $`K = G_p`. The
+Marle–Guillemin–Sternberg local model of the action near the orbit $`G \cdot p` is the balanced
+product
 
-`Y = G ×_K (𝔪* × V)`
+$`Y = G \times_K (\mathfrak{m}^* \times V)`
 
-with its induced two-form `Ω` (`TauCeti.CotangentBundle.balancedProductInducedForm` for the fibre
-form `TauCeti.CotangentBundle.localModelForm`), where `V` is a symplectic representation of `K`
-and `𝔪` a `K`-invariant complement of `𝔨` in the coadjoint stabilizer of `ν = μ(p)`. Its tangent
-space at the base point `[1, 0, 0]` is the model `(𝔪 × 𝔪*) × (𝔮 × V)` of the linear normal form
-(`TauCeti.CotangentBundle.localModelTangentEquiv`), on which `Ω` is
+with its induced two-form $`\Omega` ({name}`TauCeti.CotangentBundle.balancedProductInducedForm` for
+the fibre form {name}`TauCeti.CotangentBundle.localModelForm`), where $`V` is a symplectic
+representation of $`K` and $`\mathfrak{m}` a $`K`-invariant complement of $`\mathfrak{k}` in the
+coadjoint stabilizer of $`\nu = \mu(p)`. Its tangent space at the base point $`[1, 0, 0]` is the
+model $`(\mathfrak{m} \times \mathfrak{m}^*) \times (\mathfrak{q} \times V)` of the linear normal
+form ({name}`TauCeti.CotangentBundle.localModelTangentEquiv`), on which $`\Omega` is
 
-`((m, a), (q, u)), ((m', b), (q', w)) ↦ b(m) - a(m') + ν ⁅q, q'⁆ + ω_V(u, w)`.
+$`((m, a), (q, u)), ((m', b), (q', w)) \mapsto b(m) - a(m') + \nu [q, q'] + \omega_V(u, w)`.
 
-Suppose that `e : (𝔪 × 𝔪*) × (𝔮 × V) ≃ T_p M` is a linear normal form of `σ` at `p` in these
-coordinates: it carries this form to `σ_p`, it sends `((m, 0), (0, 0))` to the orbit direction
-`(j m)_M(p)` and `((0, 0), (q, 0))` to `q_M(p)`, and it is `K`-equivariant on the fibre directions
-`((0, a), (0, v))`. Identifications of this shape, with `V` the symplectic slice at `p` as an
-algebraic representation of `K`, are constructed by the equivariant linear normal form
-(`exists_equivariant_isSymplectomorphism_cotangent_prod_kirillov_prod_symplecticSlice`, in the
-namespace `TauCeti.SmoothTwoForm.IsNondegenerate`).
+Suppose that $`e : (\mathfrak{m} \times \mathfrak{m}^*) \times (\mathfrak{q} \times V) \simeq T_p M`
+is a linear normal form of $`\sigma` at $`p` in these coordinates: it carries this form to
+$`\sigma_p`, it sends $`((m, 0), (0, 0))` to the orbit direction $`(j m)_M(p)` and
+$`((0, 0), (q, 0))` to $`q_M(p)`, and it is $`K`-equivariant on the fibre directions
+$`((0, a), (0, v))`. Identifications of this shape, with $`V` the symplectic slice at $`p` as an
+algebraic representation of $`K`, are constructed by the equivariant linear normal form
+({name (scope := "TauCeti.Geometry.Symplectic.Hamiltonian.MomentMap.LinearNormalForm")}`TauCeti.SmoothTwoForm.IsNondegenerate.exists_equivariant_isSymplectomorphism_cotangent_prod_kirillov_prod_symplecticSlice`,
+in the namespace {name}`TauCeti.SmoothTwoForm.IsNondegenerate`).
 
-This file proves the **tubular comparison**
-(`TauCeti.CotangentBundle.exists_partialDiffeomorph_eval₂_mfderiv_eq_balancedProductInducedForm`):
-there is a `G`-equivariant diffeomorphism `Φ` from a `G`-invariant open neighbourhood
-`{[g, z] | z ∈ U}` of the zero orbit of `Y` onto an open subset of `M`, with `Φ [g, 0] = g • p`,
-which matches the two forms as full tensors along the zero orbit:
+This file proves the *tubular comparison*
+({forward}`TauCeti.CotangentBundle.exists_partialDiffeomorph_eval₂_mfderiv_eq_balancedProductInducedForm`):
+there is a $`G`-equivariant diffeomorphism $`\Phi` from a $`G`-invariant open neighbourhood
+$`\{[g, z] \mid z \in U\}` of the zero orbit of $`Y` onto an open subset of $`M`, with
+$`\Phi [g, 0] = g \cdot p`, which matches the two forms as full tensors along the zero orbit:
 
-`σ_{g • p}(dΦ X, dΦ Y) = Ω_{[g, 0]}(X, Y)` for all tangent vectors `X, Y` at `[g, 0]`.
+$`\sigma_{g \cdot p}(d\Phi X, d\Phi Y) = \Omega_{[g, 0]}(X, Y)` for all tangent vectors $`X, Y` at
+$`[g, 0]`.
 
-The fibre directions `(a, v) ↦ e ((0, a), (0, v))` of `e` form a `K`-equivariant linear slice,
-injective with range a complement of the orbit tangent space `𝔤 · p`, since the Lie algebra of `K`
-acts trivially at `p` and `𝔤 = 𝔨 ⊕ j(𝔪) ⊕ 𝔮`. The tube with prescribed linear slice
-(`TauCeti.BalancedProduct.exists_partialDiffeomorph_liftRightTranslation_mfderiv_eq`) realizes
-it, and its differential at `[1, 0]`, read through the tangent identification of the model, is
-`e`. So the forms agree at the base point. Both are `G`-invariant and `Φ` is `G`-equivariant, so
-they agree along the whole orbit
-(`TauCeti.SmoothForm.eval₂_mfderiv_smul_eq_of_eval₂_mfderiv_eq`). No compactness of the orbit and
-no nondegeneracy of `σ` are used.
+The fibre directions $`(a, v) \mapsto e ((0, a), (0, v))` of $`e` form a $`K`-equivariant linear
+slice, injective with range a complement of the orbit tangent space $`\mathfrak{g} \cdot p`, since
+the Lie algebra of $`K` acts trivially at $`p` and
+$`\mathfrak{g} = \mathfrak{k} \oplus j(\mathfrak{m}) \oplus \mathfrak{q}`. The tube with prescribed
+linear slice
+({name}`TauCeti.BalancedProduct.exists_partialDiffeomorph_liftRightTranslation_mfderiv_eq`) realizes
+it, and its differential at $`[1, 0]`, read through the tangent identification of the model, is
+$`e`. So the forms agree at the base point. Both are $`G`-invariant and $`\Phi` is $`G`-equivariant,
+so they agree along the whole orbit
+({name}`TauCeti.SmoothForm.eval₂_mfderiv_smul_eq_of_eval₂_mfderiv_eq`). No compactness of the orbit
+and no nondegeneracy of $`\sigma` are used.
 
-The difference of `Φ^* σ` and `Ω` thus vanishes as a full tensor along the zero orbit, which is the
-starting point of the equivariant relative Moser argument for the local normal form of a
-Hamiltonian action near an orbit.
+The difference of $`\Phi^* \sigma` and $`\Omega` thus vanishes as a full tensor along the zero
+orbit, which is the starting point of the equivariant relative Moser argument for the local normal
+form of a Hamiltonian action near an orbit.
 
 ## Main results
 
-* `TauCeti.CotangentBundle.exists_partialDiffeomorph_eval₂_mfderiv_eq_balancedProductInducedForm`:
+* {forward}`TauCeti.CotangentBundle.exists_partialDiffeomorph_eval₂_mfderiv_eq_balancedProductInducedForm`:
   the tubular comparison of the local model with a neighbourhood of the orbit.
 
 ## References
 
-* C.-M. Marle, *Modèle d'action hamiltonienne d'un groupe de Lie sur une variété symplectique*,
+* C.-M. Marle, _Modèle d'action hamiltonienne d'un groupe de Lie sur une variété symplectique_,
   Rend. Sem. Mat. Univ. Politec. Torino 43 (1985), 227–251.
-* V. Guillemin, S. Sternberg, *A normal form for the moment map*, in *Differential Geometric
+* V. Guillemin, S. Sternberg, _A normal form for the moment map_, in *Differential Geometric
   Methods in Mathematical Physics*, Mathematical Physics Studies 6, Reidel, 1984, 161–175.
-* L. Bates, E. Lerman, *Proper group actions and symplectic stratified spaces*, Pacific J. Math.
+* L. Bates, E. Lerman, _Proper group actions and symplectic stratified spaces_, Pacific J. Math.
   181 (1997), 201–229, §2 (the local model and its comparison with a neighbourhood of an orbit).
 -/
 
@@ -93,8 +102,9 @@ variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSp
 /-! ### The linear slice of a linear normal form -/
 
 variable (V 𝔮) in
-/-- The fibre directions `(a, v) ↦ ((0, a), (0, v))` of the model `(𝔪 × 𝔪*) × (𝔮 × V)` of the
-linear normal form, read on the fibre `𝔪* × V` of the local model. -/
+/-- The fibre directions $`(a, v) \mapsto ((0, a), (0, v))` of the model
+$`(\mathfrak{m} \times \mathfrak{m}^*) \times (\mathfrak{q} \times V)` of the linear normal form,
+read on the fibre $`\mathfrak{m}^* \times V` of the local model. -/
 private def localModelFiberInclusion : (StrongDual ℝ 𝔪 × V) →ₗ[ℝ] (𝔪 × Dual ℝ 𝔪) × (𝔮 × V) :=
   (LinearMap.inr ℝ 𝔪 (Dual ℝ 𝔪) ∘ₗ ContinuousLinearMap.coeLM ℝ).prodMap (LinearMap.inr ℝ 𝔮 V)
 
@@ -104,9 +114,10 @@ private theorem localModelFiberInclusion_apply (z : StrongDual ℝ 𝔪 × V) :
 
 variable [FiniteDimensional ℝ 𝔪] [FiniteDimensional ℝ V]
 
-/-- The linear slice of a linear normal form `e : (𝔪 × 𝔪*) × (𝔮 × V) ≃ T_p M`: its restriction
-`(a, v) ↦ e ((0, a), (0, v))` to the fibre directions, as a continuous linear map from the fibre
-`𝔪* × V` of the local model. -/
+/-- The linear slice of a linear normal form
+$`e : (\mathfrak{m} \times \mathfrak{m}^*) \times (\mathfrak{q} \times V) \simeq T_p M`: its
+restriction $`(a, v) \mapsto e ((0, a), (0, v))` to the fibre directions, as a continuous linear map
+from the fibre $`\mathfrak{m}^* \times V` of the local model. -/
 private def localModelSlice (e : ((𝔪 × Dual ℝ 𝔪) × (𝔮 × V)) ≃ₗ[ℝ] TangentSpace IM p) :
     (StrongDual ℝ 𝔪 × V) →L[ℝ] TangentSpace IM p :=
   LinearMap.toContinuousLinearMap (e.toLinearMap ∘ₗ localModelFiberInclusion V 𝔮)
@@ -130,11 +141,13 @@ variable [FiniteDimensional ℝ E] [LieGroup I ∞ G] {K : Subgroup G}
   [ContMDiffSMul I IM ∞ G M] {j : 𝔪 →ₗ[ℝ] GroupLieAlgebra I G}
 
 omit [ContMDiffSMul 𝓘(ℝ, F) I ∞ K G] in
-/-- The fibre directions of a linear normal form are a slice. Let `K ⊆ G_p`, let `j(𝔪) ⊕ 𝔮` be
-a complement of the Lie algebra `𝔨` of `K` in `𝔤`, and let
-`e : (𝔪 × 𝔪*) × (𝔮 × V) ≃ T_p M` send `((m, 0), (0, 0))` to `(j m)_M(p)` and `((0, 0), (q, 0))` to
-`q_M(p)`. Then the orbit tangent space `𝔤 · p` and the range of the linear slice
-`(a, v) ↦ e ((0, a), (0, v))` are complementary. -/
+/-- The fibre directions of a linear normal form are a slice. Let $`K \subseteq G_p`, let
+$`j(\mathfrak{m}) \oplus \mathfrak{q}` be a complement of the Lie algebra $`\mathfrak{k}` of
+{lean}`K` in $`\mathfrak{g}`, and let
+$`e : (\mathfrak{m} \times \mathfrak{m}^*) \times (\mathfrak{q} \times V) \simeq T_p M` send
+$`((m, 0), (0, 0))` to $`(j m)_M(p)` and $`((0, 0), (q, 0))` to $`q_M(p)`. Then the orbit tangent
+space $`\mathfrak{g} \cdot p` and the range of the linear slice $`(a, v) \mapsto e ((0, a), (0, v))`
+are complementary. -/
 private theorem isCompl_orbitTangent_range_localModelSlice (hK : ∀ k : K, (k : G) • p = p)
     (hC : IsCompl (LinearMap.range (K.subtype.groupLieAlgebraMap 𝓘(ℝ, F) I).toLinearMap)
       (LinearMap.range (j.coprod 𝔮.subtype)))
@@ -201,9 +214,10 @@ variable [I.Boundaryless] [IsClosed (K : Set G)] [FiniteDimensional ℝ F] [LieG
       (K.subtype.groupLieAlgebraMap 𝓘(ℝ, F) I).toLinearMap}
 
 omit [SMulCommClass K ℝ V] [ContMDiffSMul 𝓘(ℝ, F) 𝓘(ℝ, V) ∞ K V] in
-/-- A map `f : G ×_K (𝔪* × V) → M` whose differential at `[1, 0]` sends `dq(ξ, z)` to
-`ξ_M(p) + e ((0, a), (0, v))`, for `z = (a, v)`, has differential `e` at `[1, 0]` when read through
-the tangent identification `TauCeti.CotangentBundle.localModelTangentEquiv` of the model. -/
+/-- A map $`f : G \times_K (\mathfrak{m}^* \times V) \to M` whose differential at $`[1, 0]` sends
+$`dq(\xi, z)` to $`\xi_M(p) + e ((0, a), (0, v))`, for $`z = (a, v)`, has differential {lean}`e` at
+$`[1, 0]` when read through the tangent identification
+{name}`TauCeti.CotangentBundle.localModelTangentEquiv` of the model. -/
 private theorem mfderiv_localModelTangentEquiv (hj : ∀ m, P (j m) = m) (hP𝔮 : ∀ q ∈ 𝔮, P q = 0)
     (hC : IsCompl (LinearMap.range (K.subtype.groupLieAlgebraMap 𝓘(ℝ, F) I).toLinearMap)
       (LinearMap.range (j.coprod 𝔮.subtype)))
@@ -234,24 +248,29 @@ private theorem mfderiv_localModelTangentEquiv (hj : ∀ m, P (j m) = m) (hP𝔮
   congr 1
   simp
 
-/-- **The tubular comparison of the local model with a neighbourhood of an orbit.** Let `G` act
-smoothly and properly on `M`, preserving a two-form `σ`, let `K = G_p`, with a Lie group
-structure, and let `Y = G ×_K (𝔪* × V)` be the local model with its induced form `Ω`, for a
-section `j` of
-`P : 𝔤 → 𝔪` with `j(𝔪)` in the coadjoint stabilizer of `ν` and a subspace `𝔮 ⊆ ker P` such that
-`𝔤 = 𝔨 ⊕ j(𝔪) ⊕ 𝔮`. Let `e : (𝔪 × 𝔪*) × (𝔮 × V) ≃ T_p M` be a linear normal form of `σ` at `p`:
+/-- *The tubular comparison of the local model with a neighbourhood of an orbit.* Let {lean}`G` act
+smoothly and properly on {lean}`M`, preserving a two-form {lean}`σ`, let $`K = G_p`, with a Lie
+group structure, and let $`Y = G \times_K (\mathfrak{m}^* \times V)` be the local model with its
+induced form $`\Omega`, for a section {lean}`j` of $`P : \mathfrak{g} \to \mathfrak{m}` with
+$`j(\mathfrak{m})` in the coadjoint stabilizer of {lean}`ν` and a subspace
+$`\mathfrak{q} \subseteq \ker P` such that
+$`\mathfrak{g} = \mathfrak{k} \oplus j(\mathfrak{m}) \oplus \mathfrak{q}`. Let
+$`e : (\mathfrak{m} \times \mathfrak{m}^*) \times (\mathfrak{q} \times V) \simeq T_p M` be a linear
+normal form of {lean}`σ` at {lean}`p`:
 
-* `σ_p(e x, e y) = b(m) - a(m') + ν ⁅q, q'⁆ + ω_V(u, w)` for `x = ((m, a), (q, u))` and
-  `y = ((m', b), (q', w))`;
-* `e ((m, 0), (0, 0)) = (j m)_M(p)` and `e ((0, 0), (q, 0)) = q_M(p)`;
-* `e ((0, k • a), (0, k • v)) = dk_p (e ((0, a), (0, v)))` for `k ∈ K`.
+* $`\sigma_p(e x, e y) = b(m) - a(m') + \nu [q, q'] + \omega_V(u, w)` for $`x = ((m, a), (q, u))`
+  and $`y = ((m', b), (q', w))`;
+* $`e ((m, 0), (0, 0)) = (j m)_M(p)` and $`e ((0, 0), (q, 0)) = q_M(p)`;
+* $`e ((0, k \cdot a), (0, k \cdot v)) = dk_p (e ((0, a), (0, v)))` for $`k \in K`.
 
-Then there are a `K`-invariant open neighbourhood `U` of `0` in `𝔪* × V` and a diffeomorphism `Φ`
-from the `G`-invariant open set `{[g, z] | z ∈ U}` onto an open subset of `M`, which is the
-restriction of a smooth map on all of `Y`, is `G`-equivariant, sends `[g, 0]` to `g • p`, has
-differential `e` at `[1, 0]` in the tangent identification
-`TauCeti.CotangentBundle.localModelTangentEquiv` of the model, and matches the forms along the zero
-orbit: `σ_{g • p}(dΦ X, dΦ Y) = Ω_{[g, 0]}(X, Y)` for all tangent vectors `X`, `Y` at `[g, 0]`. -/
+Then there are a {lean}`K`-invariant open neighbourhood $`U` of $`0` in $`\mathfrak{m}^* \times V`
+and a diffeomorphism $`\Phi` from the {lean}`G`-invariant open set $`\{[g, z] \mid z \in U\}` onto
+an open subset of {lean}`M`, which is the restriction of a smooth map on all of $`Y`, is
+{lean}`G`-equivariant, sends $`[g, 0]` to $`g \cdot p`, has differential {lean}`e` at $`[1, 0]` in
+the tangent identification {name}`TauCeti.CotangentBundle.localModelTangentEquiv` of the model, and
+matches the forms along the zero orbit:
+$`\sigma_{g \cdot p}(d\Phi X, d\Phi Y) = \Omega_{[g, 0]}(X, Y)` for all tangent vectors $`X`, $`Y`
+at $`[g, 0]`. -/
 theorem exists_partialDiffeomorph_eval₂_mfderiv_eq_balancedProductInducedForm
     [IM.Boundaryless] [ProperSMul G M] {σ : SmoothTwoForm IM M}
     (hσ : ∀ g : G, SmoothForm.mpullback (fun x : M ↦ g • x)

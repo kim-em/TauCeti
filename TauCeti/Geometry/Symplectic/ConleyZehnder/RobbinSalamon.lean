@@ -10,60 +10,72 @@ public import TauCeti.Geometry.Symplectic.Lagrangian.MaslovIndex
 import TauCeti.Geometry.Symplectic.Complex.ImInner.Basic
 import TauCeti.Geometry.Symplectic.Lagrangian.Constructions
 import TauCeti.LinearAlgebra.BilinearForm.SymplecticBasis
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Conley–Zehnder index as the Robbin–Salamon index of the graph
 
-Let `(V, ω)` be a finite-dimensional symplectic vector space. The graphs `{(u, Ψ t u)}` of a path
-`Ψ` of linear maps preserving `ω` form a path of Lagrangian subspaces of the twisted product
-`(V × V, ω ⊖ ω)` (`TauCeti.SymplecticForm.graphLagrangianPath`), the image of the diagonal
-`Δ = {(u, u)}` under `id × Ψ t`. Robbin and Salamon define the Conley–Zehnder index of `Ψ` as the
-Maslov index of this path relative to the diagonal; with the sign convention of
-`TauCeti.SymplecticForm.conleyZehnderIndex`, in which a small positive rotation of `ℝ²` has index
-`-1`, this is
+Let $`(V, \omega)` be a finite-dimensional symplectic vector space. The graphs
+$`\{(u, \Psi(t)(u))\}` of a path $`\Psi` of linear maps preserving $`\omega` form a path of
+Lagrangian subspaces of the twisted product $`(V \times V, \omega \ominus \omega)`
+({forward}`TauCeti.SymplecticForm.graphLagrangianPath`), the image of the diagonal
+$`\Delta = \{(u, u)\}` under $`id \times \Psi t`. Robbin and Salamon define the Conley–Zehnder index
+of $`\Psi` as the Maslov index of this path relative to the diagonal; with the sign convention of
+{name}`TauCeti.SymplecticForm.conleyZehnderIndex`, in which a small positive rotation of
+$`\mathbb{R}^2` has index $`-1`, this is
 
-`CZ(Ψ) = -μ(Gr Ψ, Δ)`
+$`\operatorname{CZ}(\Psi) = -\mu(\operatorname{Gr} \Psi, \Delta)`
 
-(`TauCeti.SymplecticForm.conleyZehnderIndex_eq_neg_pairMaslovIndex_graphLagrangianPath`), where
-`μ` is the Robbin–Salamon index of pairs of paths of Lagrangian subspaces of `(V × V, ω ⊖ ω)`
-(`TauCeti.SymplecticForm.LagrangianPath.pairMaslovIndex`), here relative to the constant path `Δ`.
+({forward}`TauCeti.SymplecticForm.conleyZehnderIndex_eq_neg_pairMaslovIndex_graphLagrangianPath`),
+where $`\mu` is the Robbin–Salamon index of pairs of paths of Lagrangian subspaces of
+$`(V \times V, \omega \ominus \omega)`
+({name}`TauCeti.SymplecticForm.LagrangianPath.pairMaslovIndex`), here relative to the constant path
+$`\Delta`.
 
-The twisted product `ω ⊖ ω` is the form `ω ⊕ (-ω)`, the negative of the form `(-ω) ⊕ ω` used by
-Robbin and Salamon. By their sign rule, which is not formalized here, negating the form negates the
-index, so in `(-ω) ⊕ ω` the identity would read `CZ(Ψ) = μ(Gr Ψ, Δ)`, with a plus sign; the
-theorem itself is only stated in `ω ⊖ ω`. This sign comes from the convention of
-`TauCeti.SymplecticForm.conleyZehnderIndex`, which reads `ω` in bases in which it has the matrix
-`Matrix.J`. In such a basis the constant orbit at a nondegenerate critical point `p` of a small
-Hamiltonian `εF` with `ι_{X_F} ω = dF` has index `ind_p(F) - n`
-(`TauCeti.SymplecticForm.eventually_conleyZehnderIndex_eq_morseIndex_sub_card`), while it has
-index `n - ind_p(F)` in bases in which `ω` has the matrix `-J`, the coordinates of `ℂⁿ`
-(`TauCeti.SymplecticForm.eventually_conleyZehnderIndex_eq_card_sub_morseIndex`). The index of
-`(V, ω)` normalized by `n - ind_p(F)` is therefore `TauCeti.SymplecticForm.conleyZehnderIndex` of
-`(V, -ω)`. Applied to `-ω`, the theorem says that this index is `-μ(Gr Ψ, Δ)` in
-`(-ω) ⊖ (-ω)`; this twisted product is the form `(-ω) ⊕ ω`, which is how Robbin and Salamon's
-identity with the opposite sign of the Conley–Zehnder index reads (identifying the two forms is
-not formalized here).
+The twisted product $`\omega \ominus \omega` is the form $`\omega \oplus (-\omega)`, the negative of
+the form $`(-\omega) \oplus \omega` used by Robbin and Salamon. By their sign rule, which is not
+formalized here, negating the form negates the index, so in $`(-\omega) \oplus \omega` the identity
+would read $`\operatorname{CZ}(\Psi) = \mu(\operatorname{Gr} \Psi, \Delta)`, with a plus sign; the
+theorem itself is only stated in $`\omega \ominus \omega`. This sign comes from the convention of
+{name}`TauCeti.SymplecticForm.conleyZehnderIndex`, which reads $`\omega` in bases in which it has
+the matrix {name}`Matrix.J`. In such a basis the constant orbit at a nondegenerate critical point
+$`p` of a small Hamiltonian $`\varepsilon F` with $`\iota_{X_F} \omega = dF` has index
+$`\operatorname{ind}_p(F) - n`
+({name (scope := "TauCeti.Geometry.Symplectic.Hamiltonian.ConstantOrbit.ConleyZehnder")}`TauCeti.SymplecticForm.eventually_conleyZehnderIndex_eq_morseIndex_sub_card`),
+while it has index $`n - \operatorname{ind}_p(F)` in bases in which $`\omega` has the matrix $`-J`,
+the coordinates of $`\mathbb{C}^n`
+({name (scope := "TauCeti.Geometry.Symplectic.Hamiltonian.ConstantOrbit.ConleyZehnder")}`TauCeti.SymplecticForm.eventually_conleyZehnderIndex_eq_card_sub_morseIndex`).
+The index of $`(V, \omega)` normalized by $`n - \operatorname{ind}_p(F)` is therefore
+{name}`TauCeti.SymplecticForm.conleyZehnderIndex` of $`(V, -\omega)`. Applied to $`-\omega`, the
+theorem says that this index is $`-\mu(\operatorname{Gr} \Psi, \Delta)` in
+$`(-\omega) \ominus (-\omega)`; this twisted product is the form $`(-\omega) \oplus \omega`, which
+is how Robbin and Salamon's identity with the opposite sign of the Conley–Zehnder index reads
+(identifying the two forms is not formalized here).
 
-The Conley–Zehnder index of `Ψ` is defined through its matrices `[Ψ t]` in a symplectic basis `b`,
-as minus the Maslov index of the straightened graphs `T Γ([Ψ t])` relative to `ℝ^{n ⊕ n}`
-(`TauCeti.GLSymplectic.conleyZehnderIndex`). The proof exhibits these as the images of the graphs of
-`Ψ t` under one linear symplectomorphism `(V × V, ω ⊖ ω) ≃ (ℂ^{n ⊕ n}, Im ⟪·, ·⟫)`: in the
-coordinates `x` of `b` and with `φ (x, y) = x + i y`, it sends `(u, v)` to
-`T (conj (φ x(u)), φ x(v))`, where `T` is the diagonal straightening
-`TauCeti.diagonalStraightening`. It carries the graph of `Ψ t` onto `T Γ([Ψ t])` and the diagonal
-onto `T Γ(1) = ℝ^{n ⊕ n}`, so the index of `Ψ` is computed by the same frames as the
-Robbin–Salamon index of the pair (`TauCeti.SymplecticForm.LagrangianPath.pairMaslovIndex_eq`).
+The Conley–Zehnder index of $`\Psi` is defined through its matrices $`[\Psi t]` in a symplectic
+basis $`b`, as minus the Maslov index of the straightened graphs $`T \Gamma([\Psi t])` relative to
+$`\mathbb{R}^{n \oplus n}` ({name}`TauCeti.GLSymplectic.conleyZehnderIndex`). The proof exhibits
+these as the images of the graphs of $`\Psi t` under one linear symplectomorphism
+$`(V \times V, \omega \ominus \omega) \simeq (\mathbb{C}^{n \oplus n}, \operatorname{Im} \langle \cdot, \cdot \rangle)`:
+in the coordinates $`x` of $`b` and with $`\varphi (x, y) = x + i y`, it sends $`(u, v)` to
+$`T(\operatorname{conj}(\varphi(x(u))), \varphi(x(v)))`, where $`T` is the diagonal straightening
+{name}`TauCeti.diagonalStraightening`. It carries the graph of $`\Psi t` onto $`T \Gamma([\Psi t])`
+and the diagonal onto $`T \Gamma(1) = \mathbb{R}^{n \oplus n}`, so the index of $`\Psi` is computed
+by the same frames as the Robbin–Salamon index of the pair
+({name}`TauCeti.SymplecticForm.LagrangianPath.pairMaslovIndex_eq`).
 
 ## Main declarations
 
-* `TauCeti.SymplecticForm.graphLagrangianPath`: the path of graphs of a path of linear maps
-  preserving `ω`.
-* `TauCeti.SymplecticForm.conleyZehnderIndex_eq_neg_pairMaslovIndex_graphLagrangianPath`:
-  `CZ(Ψ) = -μ(Gr Ψ, Δ)`.
+* {forward}`TauCeti.SymplecticForm.graphLagrangianPath`: the path of graphs of a path of linear maps
+  preserving $`\omega`.
+* {forward}`TauCeti.SymplecticForm.conleyZehnderIndex_eq_neg_pairMaslovIndex_graphLagrangianPath`:
+  $`\operatorname{CZ}(\Psi) = -\mu(\operatorname{Gr} \Psi, \Delta)`.
 
 ## References
 
-* J. Robbin and D. Salamon, *The Maslov index for paths*, Topology **32** (1993), 827--844,
+* J. Robbin and D. Salamon, _The Maslov index for paths_, Topology *32* (1993), 827--844,
   Section 4 (the Conley–Zehnder index as the Maslov index of the graph relative to the diagonal).
 -/
 
@@ -78,9 +90,9 @@ namespace TauCeti.SymplecticForm
 
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] (ω : SymplecticForm V)
 
-/-- The **path of graphs** `t ↦ {(u, Ψ t u)}` of a path `Ψ` of linear maps preserving `ω`: a path
-of Lagrangian subspaces of the twisted product `(V × V, ω ⊖ ω)`, the image of the diagonal under
-`id × Ψ t`. -/
+/-- The *path of graphs* $`t \mapsto \{(u, \Psi(t)(u))\}` of a path {lean}`Ψ` of linear maps
+preserving {lean}`ω`: a path of Lagrangian subspaces of the twisted product
+$`(V \times V, \omega \ominus \omega)`, the image of the diagonal under $`id \times \Psi t`. -/
 def graphLagrangianPath {A B : V →L[ℝ] V} (Ψ : Path A B)
     (hΨ : ∀ t u v, ω (Ψ t u) (Ψ t v) = ω u v) : (twistedProd ω ω).LagrangianPath where
   toFun t := (Ψ t : V →ₗ[ℝ] V).graph
@@ -103,8 +115,9 @@ section Coordinates
 
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 
-/-- The coordinates `(u, v) ↦ (conj (φ x(u)), φ x(v))` of the twisted product, where `x` are the
-coordinates of a basis `b` and `φ (x, y) = x + i y`. -/
+/-- The coordinates $`(u, v) \mapsto (\operatorname{conj}(\varphi(x(u))), \varphi(x(v)))` of the
+twisted product, where $`x` are the coordinates of a basis {lean}`b` and
+$`\varphi (x, y) = x + i y`. -/
 private def graphCoord (b : Basis (ι ⊕ ι) ℝ V) : V × V →ₗ[ℝ] EuclideanSpace ℂ (ι ⊕ ι) where
   toFun p := WithLp.toLp 2 (Sum.elim (fun i ↦ conj ((complexToRealPi ι).symm (b.repr p.1) i))
     fun i ↦ (complexToRealPi ι).symm (b.repr p.2) i)
@@ -113,7 +126,8 @@ private def graphCoord (b : Basis (ι ⊕ ι) ℝ V) : V × V →ₗ[ℝ] Euclid
   map_smul' c p := by
     ext (i | i) <;> simp [complexToRealPi_symm_apply] <;> ring
 
-/-- In a symplectic basis, `ω (u, v)` is `-Im ⟪φ x(u), φ x(v)⟫`. -/
+/-- In a symplectic basis, $`\omega (u, v)` is
+$`-\operatorname{Im} \langle \varphi(x(u)), \varphi(x(v)) \rangle`. -/
 private theorem apply_eq_neg_im_sum {b : Basis (ι ⊕ ι) ℝ V}
     (hb : LinearMap.BilinForm.toMatrix b ω.toBilinForm = J ι ℝ) (u v : V) :
     ω u v = -∑ i, (conj ((complexToRealPi ι).symm (b.repr u) i) *
@@ -127,7 +141,8 @@ private theorem apply_eq_neg_im_sum {b : Basis (ι ⊕ ι) ℝ V}
     mulVec, Matrix.one_apply, Complex.mul_im, Finset.sum_add_distrib]
   ring
 
-/-- The coordinates `TauCeti.SymplecticForm.graphCoord` carry `ω ⊖ ω` to `Im ⟪·, ·⟫`. -/
+/-- The coordinates {name}`TauCeti.SymplecticForm.graphCoord` carry $`\omega \ominus \omega` to
+$`\operatorname{Im} \langle \cdot, \cdot \rangle`. -/
 private theorem im_inner_graphCoord {b : Basis (ι ⊕ ι) ℝ V}
     (hb : LinearMap.BilinForm.toMatrix b ω.toBilinForm = J ι ℝ) (p q : V × V) :
     (⟪graphCoord b p, graphCoord b q⟫_ℂ).im = twistedProd ω ω p q := by
@@ -136,8 +151,8 @@ private theorem im_inner_graphCoord {b : Basis (ι ⊕ ι) ℝ V}
     Complex.im_sum, mul_comm]
   ring
 
-/-- The coordinates `TauCeti.SymplecticForm.graphCoord` carry the graph of `A` onto the graph
-`Γ([A]_b)` of its matrix, framed by `Matrix.graphFrame`. -/
+/-- The coordinates {name}`TauCeti.SymplecticForm.graphCoord` carry the graph of {lean}`A` onto the
+graph $`\Gamma([A]_b)` of its matrix, framed by {name}`Matrix.graphFrame`. -/
 private theorem map_graph_graphCoord (b : Basis (ι ⊕ ι) ℝ V) (A : V →ₗ[ℝ] V) :
     A.graph.map (graphCoord b) = (graphFrame (LinearMap.toMatrix b b A)).realImage := by
   ext w
@@ -157,8 +172,8 @@ private theorem map_graph_graphCoord (b : Basis (ι ⊕ ι) ℝ V) (A : V →ₗ
     ext (i | i) <;> simp only [graphCoord, LinearMap.coe_mk, AddHom.coe_mk, hx, hAx] <;>
       simp [complexToRealPi_symm_apply]
 
-/-- The coordinates `TauCeti.SymplecticForm.graphCoord` followed by the diagonal
-straightening `TauCeti.diagonalStraightening`. -/
+/-- The coordinates {name}`TauCeti.SymplecticForm.graphCoord` followed by the diagonal
+straightening {name}`TauCeti.diagonalStraightening`. -/
 private def graphCoordStraightened (b : Basis (ι ⊕ ι) ℝ V) :
     V × V →ₗ[ℝ] EuclideanSpace ℂ (ι ⊕ ι) :=
   (((toEuclideanCLM (𝕜 := ℂ) (diagonalStraightening ι) :
@@ -173,8 +188,10 @@ private theorem graphCoordStraightened_apply (b : Basis (ι ⊕ ι) ℝ V) (p : 
 
 variable [FiniteDimensional ℝ V]
 
-/-- The diagonal straightening of the coordinates `TauCeti.SymplecticForm.graphCoord`, a linear
-symplectomorphism `(V × V, ω ⊖ ω) ≃ (ℂ^{n ⊕ n}, Im ⟪·, ·⟫)`. -/
+/-- The diagonal straightening of the coordinates {name}`TauCeti.SymplecticForm.graphCoord`, a
+linear symplectomorphism
+$`(V \times V, \omega \ominus \omega) \simeq (\mathbb{C}^{n \oplus n}, \operatorname{Im} \langle \cdot, \cdot \rangle)`.
+-/
 private def graphCoordEquiv {b : Basis (ι ⊕ ι) ℝ V}
     (hb : LinearMap.BilinForm.toMatrix b ω.toBilinForm = J ι ℝ) :
     (V × V) ≃ₗ[ℝ] EuclideanSpace ℂ (ι ⊕ ι) :=
@@ -200,7 +217,7 @@ private theorem graphCoordEquiv_apply {b : Basis (ι ⊕ ι) ℝ V}
     graphCoordEquiv ω hb p = toEuclideanCLM (𝕜 := ℂ) (diagonalStraightening ι) (graphCoord b p) :=
   (LinearEquiv.ofBijective_apply _ p).trans (graphCoordStraightened_apply b p)
 
-/-- The linear map underlying `TauCeti.SymplecticForm.graphCoordEquiv`. -/
+/-- The linear map underlying {name}`TauCeti.SymplecticForm.graphCoordEquiv`. -/
 private theorem graphCoordEquiv_toLinearMap {b : Basis (ι ⊕ ι) ℝ V}
     (hb : LinearMap.BilinForm.toMatrix b ω.toBilinForm = J ι ℝ) :
     (graphCoordEquiv ω hb : V × V →ₗ[ℝ] EuclideanSpace ℂ (ι ⊕ ι)) = graphCoordStraightened b :=
@@ -214,9 +231,9 @@ private theorem isSymplectomorphism_graphCoordEquiv {b : Basis (ι ⊕ ι) ℝ V
       mem_unitaryGroup_iff_inner_toEuclideanCLM.1 diagonalStraightening_mem_unitaryGroup,
       im_inner_graphCoord ω hb]
 
-/-- The symplectomorphism `TauCeti.SymplecticForm.graphCoordEquiv` carries the graph of a linear
-map `A` preserving `ω` onto the straightened graph of its symplectic matrix, framed by its unitary
-graph frame. -/
+/-- The symplectomorphism {name}`TauCeti.SymplecticForm.graphCoordEquiv` carries the graph of a
+linear map {lean}`A` preserving {lean}`ω` onto the straightened graph of its symplectic matrix,
+framed by its unitary graph frame. -/
 private theorem realImage_graphUnitaryFrame_toGLSymplectic {b : Basis (ι ⊕ ι) ℝ V}
     (hb : LinearMap.BilinForm.toMatrix b ω.toBilinForm = J ι ℝ) (A : V →ₗ[ℝ] V)
     (hA : ∀ u v, ω (A u) (A v) = ω u v) :
@@ -233,12 +250,15 @@ end Coordinates
 
 variable [FiniteDimensional ℝ V]
 
-/-- **The Conley–Zehnder index is minus the Robbin–Salamon index of the graph relative to the
-diagonal.** For a path `Ψ` of linear maps of a finite-dimensional symplectic vector space `(V, ω)`
-preserving `ω`, the Conley–Zehnder index is `CZ(Ψ) = -μ(Gr Ψ, Δ)`, where `μ` is the Robbin–Salamon
-index of the path of graphs of `Ψ` relative to the constant diagonal in `(V × V, ω ⊖ ω)`. The
-form `ω ⊖ ω` is `ω ⊕ (-ω)`; by Robbin and Salamon's rule that negating the form negates the index,
-which is not formalized here, in `(-ω) ⊕ ω` this would read `CZ(Ψ) = μ(Gr Ψ, Δ)`. -/
+/-- *The Conley–Zehnder index is minus the Robbin–Salamon index of the graph relative to the
+diagonal.* For a path {lean}`Ψ` of linear maps of a finite-dimensional symplectic vector space
+$`(V, \omega)` preserving {lean}`ω`, the Conley–Zehnder index is
+$`\operatorname{CZ}(\Psi) = -\mu(\operatorname{Gr} \Psi, \Delta)`, where $`\mu` is the
+Robbin–Salamon index of the path of graphs of {lean}`Ψ` relative to the constant diagonal in
+$`(V \times V, \omega \ominus \omega)`. The form $`\omega \ominus \omega` is
+$`\omega \oplus (-\omega)`; by Robbin and Salamon's rule that negating the form negates the index,
+which is not formalized here, in $`(-\omega) \oplus \omega` this would read
+$`\operatorname{CZ}(\Psi) = \mu(\operatorname{Gr} \Psi, \Delta)`. -/
 theorem conleyZehnderIndex_eq_neg_pairMaslovIndex_graphLagrangianPath {A B : V →L[ℝ] V}
     (Ψ : Path A B) (hΨ : ∀ t u v, ω (Ψ t u) (Ψ t v) = ω u v) :
     ω.conleyZehnderIndex Ψ hΨ =

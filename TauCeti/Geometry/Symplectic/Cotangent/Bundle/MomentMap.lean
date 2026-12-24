@@ -13,75 +13,89 @@ public import TauCeti.Geometry.Symplectic.Hamiltonian.EquivariantMomentMap.Torus
 
 import TauCeti.Geometry.Manifold.VectorBundle.Bilinear.SmulRight
 import TauCeti.Topology.FiberBundle.Separation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The moment map of a cotangent-lifted Lie group action
 
-Let a Lie group `G`, with Lie algebra `𝔤 = GroupLieAlgebra IG G`, act smoothly on the left on a
-manifold `M`. Its cotangent lift `g • (x, p) = (g • x, p ∘ (dg_x)⁻¹)`
-(`TauCeti.CotangentBundle.instMulAction`) is a smooth action on `T*M`
-(`TauCeti.CotangentBundle.instContMDiffSMul`) preserving the Liouville form `λ` and the canonical
-symplectic form `ω = -dλ`. This file proves that it is Hamiltonian, with the moment map
+Let a Lie group $`G`, with Lie algebra $`\mathfrak{g}` = {name}`GroupLieAlgebra` $`IG` $`G`, act
+smoothly on the left on a manifold $`M`. Its cotangent lift
+$`g \cdot (x, p) = (g \cdot x, p \circ (dg_x)^{-1})` ({name}`TauCeti.CotangentBundle.instMulAction`)
+is a smooth action on $`T\cdot M` ({name}`TauCeti.CotangentBundle.instContMDiffSMul`) preserving the
+Liouville form $`\lambda` and the canonical symplectic form $`\omega = -d\lambda`. This file proves
+that it is Hamiltonian, with the moment map
 
-`⟨μ(x, p), ξ⟩ = p(ξ_M(x))` (`TauCeti.CotangentBundle.momentMap`),
+$`\langle\mu(x, p), \xi\rangle = p(\xi_M(x))` ({forward}`TauCeti.CotangentBundle.momentMap`),
 
-the pairing of the covector `p` with the fundamental vector field `ξ_M` of `ξ` at its base point.
+the pairing of the covector $`p` with the fundamental vector field $`\xi_M` of $`\xi` at its base
+point.
 
-* The fundamental vector field `ξ_{T*M}` of the lifted action covers `ξ_M`:
-  `dπ(ξ_{T*M}) = ξ_M ∘ π` (`TauCeti.CotangentBundle.mfderiv_proj_fundamentalVectorField`). Hence
-  the moment map is the contraction of the Liouville form with the generating vector fields,
-  `⟨μ, ξ⟩ = λ(ξ_{T*M})` (`TauCeti.CotangentBundle.liouvilleForm_apply_fundamentalVectorField`).
-* Since `G` preserves `λ`, its fundamental vector fields annihilate `λ`, `L_{ξ_{T*M}} λ = 0`
-  (`TauCeti.CotangentBundle.mlieDerivForm_fundamentalVectorField_liouvilleForm`), and Cartan's
-  formula turns this into the moment map identity `d⟨μ, ξ⟩ = ι_{ξ_{T*M}} ω`.
-* The moment map is equivariant for the coadjoint action, `μ(g • z) = Ad*_g μ(z)`
-  (`TauCeti.CotangentBundle.momentMap_smul`), because `dg⁻¹` carries `ξ_M` to `(Ad_{g⁻¹} ξ)_M`.
+* The fundamental vector field $`\xi_{T\cdot M}` of the lifted action covers $`\xi_M`:
+  $`d\pi(\xi_{T^*M}) = \xi_M \circ \pi`
+  ({forward}`TauCeti.CotangentBundle.mfderiv_proj_fundamentalVectorField`). Hence the moment map is
+  the contraction of the Liouville form with the generating vector fields,
+  $`\langle\mu, \xi\rangle = \lambda(\xi_{T^*M})`
+  ({forward}`TauCeti.CotangentBundle.liouvilleForm_apply_fundamentalVectorField`).
+* Since $`G` preserves $`\lambda`, its fundamental vector fields annihilate $`\lambda`,
+  $`L_{\xi_{T^*M}} \lambda = 0`
+  ({forward}`TauCeti.CotangentBundle.mlieDerivForm_fundamentalVectorField_liouvilleForm`), and
+  Cartan's formula turns this into the moment map identity
+  $`d\langle\mu, \xi\rangle = \iota_{\xi_{T^*M}} \omega`.
+* The moment map is equivariant for the coadjoint action,
+  $`\mu(g \cdot z) = \operatorname{Ad}^*_g \mu(z)`
+  ({forward}`TauCeti.CotangentBundle.momentMap_smul`), because $`dg^{-1}` carries $`\xi_M` to
+  $`(\operatorname{Ad}_{g^{-1}} \xi)_M`.
 
-Together these say that `μ` is a group-level moment map of the cotangent-lifted action
-(`TauCeti.CotangentBundle.isEquivariantMomentMap_momentMap`). The step from invariance to
+Together these say that $`\mu` is a group-level moment map of the cotangent-lifted action
+({forward}`TauCeti.CotangentBundle.isEquivariantMomentMap_momentMap`). The step from invariance to
 infinitesimal invariance integrates fundamental vector fields, so this theorem assumes a
 finite-dimensional Hausdorff base without boundary and a Hausdorff Lie group without boundary;
-the formula `⟨μ, ξ⟩ = λ(ξ_{T*M})` and the equivariance need neither.
+the formula $`\langle\mu, \xi\rangle = \lambda(\xi_{T^*M})` and the equivariance need neither.
 
-The moment map is local: for a `G`-invariant open subset `U ⊆ M`, the moment map of `T*U` is
-that of `T*M` along the cotangent inclusion `T*U → T*M`
-(`TauCeti.CotangentBundle.momentMap_openInclusion`), since the inclusion `U → M` does not change
-differentials of orbit maps.
+The moment map is local: for a $`G`-invariant open subset $`U \subseteq M`, the moment map of
+$`T\cdot U` is that of $`T\cdot M` along the cotangent inclusion $`T\cdot U \to T\cdot M`
+({forward}`TauCeti.CotangentBundle.momentMap_openInclusion`), since the inclusion $`U \to M` does
+not change differentials of orbit maps.
 
-This is the intrinsic version of the moment map `TauCeti.cotangentMomentMap` of a cotangent-lifted
-linear action on a vector space, and the moment map with respect to which cotangent bundles are
-reduced.
+This is the intrinsic version of the moment map {name}`TauCeti.cotangentMomentMap` of a
+cotangent-lifted linear action on a vector space, and the moment map with respect to which cotangent
+bundles are reduced.
 
 ## Main definitions
 
-* `TauCeti.CotangentBundle.momentMap IG G`: the moment map `⟨μ(x, p), ξ⟩ = p(ξ_M(x))`.
+* {name}`TauCeti.CotangentBundle.momentMap` $`IG` $`G`: the moment map
+  $`\langle\mu(x, p), \xi\rangle = p(\xi_M(x))`.
 
 ## Main results
 
-* `TauCeti.CotangentBundle.liouvilleForm_apply_fundamentalVectorField`: `⟨μ, ξ⟩ = λ(ξ_{T*M})`.
-* `TauCeti.CotangentBundle.momentMap_smul`: coadjoint equivariance.
-* `TauCeti.CotangentBundle.momentMap_apply_eq_cotangentMomentMap`: for a linear action on a normed
-  space `V`, the moment map on `T*V` is the linear cotangent moment map `A ↦ p(A q)` evaluated at
-  the infinitesimal generator of `ξ`.
-* `TauCeti.CotangentBundle.momentMap_openInclusion`: on an invariant open subset, the moment map
-  is the restriction of the ambient one.
-* `TauCeti.CotangentBundle.momentMap_eq_zero_iff`: a covector lies in the zero level `μ⁻¹(0)`
-  exactly when it vanishes on the orbit directions `𝔤 · x`.
-* `TauCeti.CotangentBundle.momentMap_comp_groupLieAlgebraMap`: for an action through a
+* {forward}`TauCeti.CotangentBundle.liouvilleForm_apply_fundamentalVectorField`:
+  $`\langle\mu, \xi\rangle = \lambda(\xi_{T^*M})`.
+* {forward}`TauCeti.CotangentBundle.momentMap_smul`: coadjoint equivariance.
+* {forward}`TauCeti.CotangentBundle.momentMap_apply_eq_cotangentMomentMap`: for a linear action on a
+  normed space $`V`, the moment map on $`T\cdot V` is the linear cotangent moment map
+  $`A \mapsto p(A q)` evaluated at the infinitesimal generator of $`\xi`.
+* {forward}`TauCeti.CotangentBundle.momentMap_openInclusion`: on an invariant open subset, the
+  moment map is the restriction of the ambient one.
+* {forward}`TauCeti.CotangentBundle.momentMap_eq_zero_iff`: a covector lies in the zero level
+  $`\mu^{-1}(0)` exactly when it vanishes on the orbit directions $`\mathfrak{g} \cdot x`.
+* {forward}`TauCeti.CotangentBundle.momentMap_comp_groupLieAlgebraMap`: for an action through a
   homomorphism, the cotangent moment map is the restriction of the cotangent moment map of the
   larger group.
-* `TauCeti.CotangentBundle.isEquivariantMomentMap_momentMap`: `μ` is a coadjoint-equivariant
-  moment map for the canonical symplectic form.
-* `TauCeti.CotangentBundle.differential_momentMap_surjective`: for a free action, every value of
-  the cotangent moment map is regular.
-* `TauCeti.CotangentBundle.hamiltonianTorusData_momentMap`: the cotangent lift of a smooth action
-  of a commutative Lie group, such as a torus, is a Hamiltonian torus action with moment map `μ`.
+* {forward}`TauCeti.CotangentBundle.isEquivariantMomentMap_momentMap`: $`\mu` is a
+  coadjoint-equivariant moment map for the canonical symplectic form.
+* {forward}`TauCeti.CotangentBundle.differential_momentMap_surjective`: for a free action, every
+  value of the cotangent moment map is regular.
+* {forward}`TauCeti.CotangentBundle.hamiltonianTorusData_momentMap`: the cotangent lift of a smooth
+  action of a commutative Lie group, such as a torus, is a Hamiltonian torus action with moment map
+  $`\mu`.
 
 ## References
 
-* Jerrold Marsden and Tudor Ratiu, *Introduction to Mechanics and Symmetry*, second edition,
+* Jerrold Marsden and Tudor Ratiu, _Introduction to Mechanics and Symmetry_, second edition,
   §12.1 (momentum maps of cotangent lifts).
-* Ana Cannas da Silva, *Lectures on Symplectic Geometry*, Lecture Notes in Mathematics 1764,
+* Ana Cannas da Silva, _Lectures on Symplectic Geometry_, Lecture Notes in Mathematics 1764,
   Springer, 2001, §22.
 -/
 
@@ -100,9 +114,9 @@ variable {EG HG : Type*} [NormedAddCommGroup EG] [NormedSpace ℝ EG] [Topologic
   {I : ModelWithCorners ℝ E H} {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [MulAction G M]
 
 variable (IG G) in
-/-- The **moment map of the cotangent-lifted action**: the covector `p` at `x` is sent to the
-linear form `ξ ↦ p(ξ_M(x))` on the Lie algebra of `G`, where `ξ_M` is the fundamental vector field
-of `ξ`. -/
+/-- The *moment map of the cotangent-lifted action*: the covector $`p` at $`x` is sent to the linear
+form $`\xi \mapsto p(\xi_M(x))` on the Lie algebra of {lean}`G`, where $`\xi_M` is the fundamental
+vector field of $`\xi`. -/
 def momentMap (z : CotangentBundle I M) : Module.Dual ℝ (GroupLieAlgebra IG G) where
   toFun ξ := z.snd (fundamentalVectorField I ξ z.proj)
   map_add' ξ η := by
@@ -111,15 +125,16 @@ def momentMap (z : CotangentBundle I M) : Module.Dual ℝ (GroupLieAlgebra IG G)
     rw [fundamentalVectorField_smul, Pi.smul_apply, map_smul, RingHom.id_apply]
 
 /-- The moment map pairs the covector with the fundamental vector field at its base point:
-`⟨μ(x, p), ξ⟩ = p(ξ_M(x))`. -/
+$`\langle\mu(x, p), \xi\rangle = p(\xi_M(x))`. -/
 @[simp]
 theorem momentMap_apply (z : CotangentBundle I M) (ξ : GroupLieAlgebra IG G) :
     momentMap IG G z ξ = z.snd (fundamentalVectorField I ξ z.proj) :=
   (rfl)
 
-/-- **Restriction along a homomorphism.** If a Lie group `K` acts on `M` through a homomorphism
-`φ : K →* G` that is differentiable at the identity, then the cotangent moment map of `K` is the
-restriction along `dφ : 𝔨 → 𝔤` of that of `G`: `⟨μ_K(z), ξ⟩ = ⟨μ_G(z), dφ ξ⟩`. -/
+/-- *Restriction along a homomorphism.* If a Lie group {lean}`K` acts on {lean}`M` through a
+homomorphism {lean}`φ : K →* G` that is differentiable at the identity, then the cotangent moment
+map of {lean}`K` is the restriction along $`d\varphi : \mathfrak{k} \to \mathfrak{g}` of that of
+{lean}`G`: $`\langle\mu_K(z), \xi\rangle = \langle\mu_G(z), d\varphi(\xi)\rangle`. -/
 theorem momentMap_comp_groupLieAlgebraMap {EK HK : Type*} [NormedAddCommGroup EK]
     [NormedSpace ℝ EK] [TopologicalSpace HK] {IK : ModelWithCorners ℝ EK HK} {K : Type*}
     [TopologicalSpace K] [ChartedSpace HK K] [Group K] [MulAction K M] [ContMDiffSMul IG I 1 G M]
@@ -130,10 +145,11 @@ theorem momentMap_comp_groupLieAlgebraMap {EK HK : Type*} [NormedAddCommGroup EK
   rw [LinearMap.comp_apply, ContinuousLinearMap.coe_coe, momentMap_apply, momentMap_apply,
     φ.fundamentalVectorField_groupLieAlgebraMap hφ hsmul]
 
-/-- **Linear actions.** If `G` acts on a normed space `V` through `ρ : G → (V →L[ℝ] V)`, and `ρ`
-is differentiable at the identity, then at a covector `p` at `q` the cotangent moment map is the
-moment map `A ↦ p(A q)` of the cotangent-lifted linear action (`TauCeti.cotangentMomentMap`),
-evaluated at the infinitesimal generator `dρ₁(ξ)`. -/
+/-- *Linear actions.* If {lean}`G` acts on a normed space {lean}`V` through
+{lean}`ρ : G → (V →L[ℝ] V)`, and {lean}`ρ` is differentiable at the identity, then at a covector
+$`p` at $`q` the cotangent moment map is the moment map $`A \mapsto p(A q)` of the cotangent-lifted
+linear action ({name}`TauCeti.cotangentMomentMap`), evaluated at the infinitesimal generator
+$`d\rho_1(\xi)`. -/
 theorem momentMap_apply_eq_cotangentMomentMap {V : Type*} [NormedAddCommGroup V]
     [NormedSpace ℝ V] [MulAction G V] {ρ : G → V →L[ℝ] V} (hρ : ∀ g v, g • v = ρ g v)
     (hd : MDifferentiableAt IG 𝓘(ℝ, V →L[ℝ] V) ρ 1) (z : CotangentBundle 𝓘(ℝ, V) V)
@@ -146,9 +162,10 @@ theorem momentMap_apply_eq_cotangentMomentMap {V : Type*} [NormedAddCommGroup V]
   -- The covector of `T*V` at `q` is a continuous linear form on `V` itself.
   rfl
 
-/-- **The moment map of an invariant open subset.** If `G` acts on an open subset `U ⊆ M` through
-its action on `M`, the moment map of the cotangent lift to `T*U` is that of `T*M`, along the
-cotangent inclusion `T*U → T*M` (`TauCeti.CotangentBundle.openInclusion`). -/
+/-- *The moment map of an invariant open subset.* If {lean}`G` acts on an open subset
+$`U \subseteq M` through its action on {lean}`M`, the moment map of the cotangent lift to
+$`T\cdot U` is that of $`T\cdot M`, along the cotangent inclusion $`T\cdot U \to T\cdot M`
+({name}`TauCeti.CotangentBundle.openInclusion`). -/
 theorem momentMap_openInclusion (U : Opens M) [MulAction G U]
     (hU : ∀ (g : G) (x : U), ((g • x : U) : M) = g • (x : M)) (z : CotangentBundle I U) :
     momentMap IG G (openInclusion U z) = momentMap IG G z := by
@@ -172,7 +189,7 @@ variable [LieGroup IG ∞ G] [IsManifold I ∞ M] [ContMDiffSMul IG I ∞ G M]
   [ContMDiffConstSMul I ∞ G M]
 
 /-- The fundamental vector field of the cotangent-lifted action covers the fundamental vector field
-of the action on the base: `dπ(ξ_{T*M}(z)) = ξ_M(π z)`. -/
+of the action on the base: $`d\pi(\xi_{T^*M}(z)) = \xi_M(\pi(z))`. -/
 theorem mfderiv_proj_fundamentalVectorField (ξ : GroupLieAlgebra IG G) (z : CotangentBundle I M) :
     mfderiv (I.prod 𝓘(ℝ, E →L[ℝ] ℝ)) I (π (E →L[ℝ] ℝ) (fun x : M ↦ TangentSpace I x →L[ℝ] ℝ)) z
         (fundamentalVectorField (I.prod 𝓘(ℝ, E →L[ℝ] ℝ)) ξ z) =
@@ -182,8 +199,8 @@ theorem mfderiv_proj_fundamentalVectorField (ξ : GroupLieAlgebra IG G) (z : Cot
     ((ContMDiffSMul.contMDiff_smul_const (n := ∞) z).mdifferentiableAt (by simp))
     (fun g ↦ proj_smul g z) ξ
 
-/-- **The moment map is the contraction of the Liouville form with the generating vector fields**:
-`⟨μ, ξ⟩ = λ(ξ_{T*M})`. -/
+/-- *The moment map is the contraction of the Liouville form with the generating vector fields*:
+$`\langle\mu, \xi\rangle = \lambda(\xi_{T^*M})`. -/
 theorem liouvilleForm_apply_fundamentalVectorField (ξ : GroupLieAlgebra IG G)
     (z : CotangentBundle I M) :
     (liouvilleForm I M).val z ![fundamentalVectorField (I.prod 𝓘(ℝ, E →L[ℝ] ℝ)) ξ z] =
@@ -202,7 +219,8 @@ theorem contMDiff_momentMap_apply (ξ : GroupLieAlgebra IG G) :
   simp only [SmoothForm.degreeOneEquiv_apply_apply, ← Matrix.vec_single_eq_const,
     liouvilleForm_apply_fundamentalVectorField]
 
-/-- **Coadjoint equivariance of the cotangent moment map**: `μ(g • z) = Ad*_g μ(z)`. -/
+/-- *Coadjoint equivariance of the cotangent moment map*:
+$`\mu(g \cdot z) = \operatorname{Ad}^*_g \mu(z)`. -/
 theorem momentMap_smul (g : G) (z : CotangentBundle I M) :
     momentMap IG G (g • z) = Lie.coadjointRepresentation ℝ IG G g (momentMap IG G z) := by
   ext ξ
@@ -223,8 +241,8 @@ attribute [local instance] LieGroup.minSmoothness_of_isRCLikeNormedField
 variable [CompleteSpace EG] [CompleteSpace E] [LieGroup IG ∞ G] [IsManifold I ∞ M]
   [ContMDiffSMul IG I ∞ G M]
 
-/-- **The zero level.** A covector at `x` lies in the zero level of the moment map exactly when it
-vanishes on the orbit directions `𝔤 · x`. -/
+/-- *The zero level.* A covector at $`x` lies in the zero level of the moment map exactly when it
+vanishes on the orbit directions $`\mathfrak{g} \cdot x`. -/
 theorem momentMap_eq_zero_iff {z : CotangentBundle I M} :
     momentMap IG G z = 0 ↔
       ∀ v ∈ (InfinitesimalAction.fundamental IG G I M).orbitTangent z.proj, z.snd v = 0 := by
@@ -244,20 +262,21 @@ variable [CompleteSpace EG] [LieGroup IG ∞ G] [T2Space G] [BoundarylessManifol
   [FiniteDimensional ℝ E] [I.Boundaryless] [T2Space M] [IsManifold I ∞ M]
   [ContMDiffSMul IG I ∞ G M] [ContMDiffConstSMul I ∞ G M]
 
-/-- The fundamental vector fields and the exponential flow only need a `C³` Lie group. -/
+/-- The fundamental vector fields and the exponential flow only need a $`C^3` Lie group. -/
 local instance lieGroupMinSmoothness : LieGroup IG (minSmoothness ℝ 3) G :=
   LieGroup.of_le (I := IG) (G := G) (m := minSmoothness ℝ 3) (n := ∞) (by simp)
 
-/-- **The Liouville form is infinitesimally invariant** under the cotangent-lifted action: its Lie
-derivative along every fundamental vector field vanishes, `L_{ξ_{T*M}} λ = 0`. -/
+/-- *The Liouville form is infinitesimally invariant* under the cotangent-lifted action: its Lie
+derivative along every fundamental vector field vanishes, $`L_{\xi_{T^*M}} \lambda = 0`. -/
 theorem mlieDerivForm_fundamentalVectorField_liouvilleForm (ξ : GroupLieAlgebra IG G) :
     mlieDerivForm (fundamentalVectorField (I.prod 𝓘(ℝ, E →L[ℝ] ℝ)) ξ) (liouvilleForm I M).val =
       0 :=
   mlieDerivForm_fundamentalVectorField_eq_zero mpullback_smul_liouvilleForm ξ
 
-/-- **The cotangent-lifted action is Hamiltonian.** The map `⟨μ(x, p), ξ⟩ = p(ξ_M(x))` is a
-coadjoint-equivariant moment map of the cotangent lift of a smooth action of a Lie group, for the
-canonical symplectic form `ω = -dλ` of the cotangent bundle: `d⟨μ, ξ⟩ = ι_{ξ_{T*M}} ω`. -/
+/-- *The cotangent-lifted action is Hamiltonian.* The map
+$`\langle\mu(x, p), \xi\rangle = p(\xi_M(x))` is a coadjoint-equivariant moment map of the cotangent
+lift of a smooth action of a Lie group, for the canonical symplectic form $`\omega = -d\lambda` of
+the cotangent bundle: $`d\langle\mu, \xi\rangle = \iota_{\xi_{T^*M}} \omega`. -/
 theorem isEquivariantMomentMap_momentMap :
     (symplecticForm I M).IsEquivariantMomentMap (momentMap IG G) where
   contMDiff := contMDiff_momentMap_apply
@@ -294,10 +313,10 @@ variable [LieGroup IG ∞ G] [FiniteDimensional ℝ EG] [FiniteDimensional ℝ E
   [T2Space M] [IsManifold I ∞ M] [ContMDiffSMul IG I ∞ G M] [ContMDiffConstSMul I ∞ G M]
   [IsCancelSMul G M]
 
-/-- **For a free action, every value of the cotangent moment map is regular.** An element of `G`
+/-- *For a free action, every value of the cotangent moment map is regular.* An element of {lean}`G`
 fixing a covector fixes its base point, so the cotangent-lifted action of a free action is free,
 and freeness makes the differential of a moment map of a symplectic form surjective. The moment
-map property `h` holds by `TauCeti.CotangentBundle.isEquivariantMomentMap_momentMap`. -/
+map property {lean}`h` holds by {name}`TauCeti.CotangentBundle.isEquivariantMomentMap_momentMap`. -/
 theorem differential_momentMap_surjective
     (h : (symplecticForm I M).IsEquivariantMomentMap (momentMap IG G)) (z : CotangentBundle I M) :
     Function.Surjective (h.differential z) :=
@@ -316,9 +335,10 @@ variable {T : Type*} [TopologicalSpace T] [ChartedSpace HG T] [CommGroup T] [Mul
 
 attribute [local instance] LieGroup.minSmoothness_of_isRCLikeNormedField
 
-/-- **Cotangent lifts of torus actions are Hamiltonian torus actions.** The cotangent lift of a
-smooth action of a commutative Lie group `T` on `M` preserves the canonical symplectic form of
-`T*M`, and `⟨μ(x, p), ξ⟩ = p(ξ_M(x))` is a `T`-invariant moment map of it. -/
+/-- *Cotangent lifts of torus actions are Hamiltonian torus actions.* The cotangent lift of a smooth
+action of a commutative Lie group {lean}`T` on {lean}`M` preserves the canonical symplectic form of
+$`T\cdot M`, and $`\langle\mu(x, p), \xi\rangle = p(\xi_M(x))` is a {lean}`T`-invariant moment map
+of it. -/
 theorem hamiltonianTorusData_momentMap :
     (symplecticForm I M).HamiltonianTorusData (momentMap IG T) where
   toIsEquivariantMomentMap := isEquivariantMomentMap_momentMap

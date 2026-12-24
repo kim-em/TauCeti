@@ -11,80 +11,94 @@ public import TauCeti.RepresentationTheory.Stabilizer
 import TauCeti.Algebra.Lie.Coadjoint
 import TauCeti.Geometry.Lie.Adjoint.Representation.Coadjoint.Stabilizer
 import TauCeti.Geometry.Symplectic.Coadjoint.Transversal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The momentum level of the local model
 
-Let a Lie group `G` act smoothly and properly on a manifold `M`, preserving a closed two-form `σ`
-with a coadjoint-equivariant moment map `μ : M → 𝔤*`, and let `p ∈ M` be a point at which `σ` is
-nondegenerate, with stabilizer `K` and moment value `ν = μ(p)`. By the Marle–Guillemin–Sternberg
-normal form (`TauCeti.CotangentBundle.exists_partialDiffeomorph_balancedProductInducedMomentMap_eq`)
-a `G`-invariant neighbourhood of `p` is equivariantly symplectomorphic to an open subset of the
-local model `Y = G ×_K (𝔪* × V)`, carrying `μ` to the moment map
-`μ_Y [g, a, v] = Ad*_g (ν + a ∘ P + μ_V(v) ∘ R)` of the model, where `V` is the symplectic slice
-at `p` and `μ_V` its quadratic moment map.
+Let a Lie group $`G` act smoothly and properly on a manifold $`M`, preserving a closed two-form
+$`\sigma` with a coadjoint-equivariant moment map $`\mu : M \to \mathfrak{g}^*`, and let $`p \in M`
+be a point at which $`\sigma` is nondegenerate, with stabilizer $`K` and moment value
+$`\nu = \mu(p)`. By the Marle–Guillemin–Sternberg normal form
+({name (scope := "TauCeti.Geometry.Symplectic.Cotangent.Bundle.Induced.NormalForm.Basic")}`TauCeti.CotangentBundle.exists_partialDiffeomorph_balancedProductInducedMomentMap_eq`)
+a $`G`-invariant neighbourhood of $`p` is equivariantly symplectomorphic to an open subset of the
+local model $`Y = G \times_K (\mathfrak{m}^* \times V)`, carrying $`\mu` to the moment map
+$`\mu_Y [g, a, v] = \operatorname{Ad}^*_g (\nu + a \circ P + \mu_V(v) \circ R)` of the model, where
+$`V` is the symplectic slice at $`p` and $`\mu_V` its quadratic moment map.
 
-This file computes the level of `μ_Y` at `ν`, and hence the level `μ⁻¹(ν)` near the orbit of `p`,
-when `ν` is fixed by the whole coadjoint action, `Ad*_g ν = ν` for every `g ∈ G`: for instance
-`ν = 0`, or any value of the moment map of a commutative group such as a torus, whose coadjoint
-action is trivial (`TauCeti.Lie.coadjointRepresentation_eq_one`). Then `μ_Y [g, a, v] = ν`
-exactly when the fibre map takes the value `ν` at `(a, v)`, which happens exactly when `a = 0` and
-`μ_V(v) = 0` (`TauCeti.CotangentBundle.localModelMap_eq_iff`). So the level of the model is
+This file computes the level of $`\mu_Y` at $`\nu`, and hence the level $`\mu^{-1}(\nu)` near the
+orbit of $`p`, when $`\nu` is fixed by the whole coadjoint action,
+$`\operatorname{Ad}^*_g \nu = \nu` for every $`g \in G`: for instance $`\nu = 0`, or any value of
+the moment map of a commutative group such as a torus, whose coadjoint action is trivial
+({name}`TauCeti.Lie.coadjointRepresentation_eq_one`). Then $`\mu_Y [g, a, v] = \nu` exactly when the
+fibre map takes the value $`\nu` at $`(a, v)`, which happens exactly when $`a = 0` and
+$`\mu_V(v) = 0` ({name}`TauCeti.CotangentBundle.localModelMap_eq_iff`). So the level of the model is
 
-`μ_Y⁻¹(ν) = G ×_K ({0} × μ_V⁻¹(0))`
+$`\mu_Y^{-1}(\nu) = G \times_K (\{0\} \times \mu_V^{-1}(0))`
 
-(`TauCeti.CotangentBundle.balancedProductInducedMomentMap_eq_iff`). Near the orbit of `p` the
-level `μ⁻¹(ν)` is carried onto it by the normal form, which intertwines `μ` with `μ_Y` on its
-source (the last conjunct of
-`TauCeti.CotangentBundle.exists_partialDiffeomorph_balancedProductInducedMomentMap_eq`, and of
-`TauCeti.CotangentBundle.exists_partialDiffeomorph_apply_eq_balancedProductInducedMomentMap` in
-the direction out of the model): rewriting it with
-`TauCeti.CotangentBundle.balancedProductInducedMomentMap_eq_iff`, a point `x` near `p` lies on
-`μ⁻¹(ν)` exactly when its image in the model is a class `[g, 0, v]` with `μ_V(v) = 0`. The
-hypotheses of that lemma hold there: `K` acts on `V` by linear symplectomorphisms because it
-preserves the fibre form (`TauCeti.CotangentBundle.mpullback_smul_localModelForm_eq_iff`), and
-`P` is onto because it has the section `j`. In particular the level is in general not a
-submanifold: its singularities near the orbit are those of the zero level of the quadratic moment
-map `μ_V` of the slice, the cone `|z₀| = |z₁|` for the circle acting on `ℂ²` with weights `1` and
-`-1` (`TauCeti.Geometry.Symplectic.Hamiltonian.Reduction.OppositeWeights`). This local description
-of the level is the input from which the orbit-type pieces of singular reduced spaces are built.
+({forward}`TauCeti.CotangentBundle.balancedProductInducedMomentMap_eq_iff`). Near the orbit of $`p`
+the level $`\mu^{-1}(\nu)` is carried onto it by the normal form, which intertwines $`\mu` with
+$`\mu_Y` on its source (the last conjunct of
+{name (scope := "TauCeti.Geometry.Symplectic.Cotangent.Bundle.Induced.NormalForm.Basic")}`TauCeti.CotangentBundle.exists_partialDiffeomorph_balancedProductInducedMomentMap_eq`,
+and of
+{name (scope := "TauCeti.Geometry.Symplectic.Cotangent.Bundle.Induced.NormalForm.Basic")}`TauCeti.CotangentBundle.exists_partialDiffeomorph_apply_eq_balancedProductInducedMomentMap`
+in the direction out of the model): rewriting it with
+{forward}`TauCeti.CotangentBundle.balancedProductInducedMomentMap_eq_iff`, a point $`x` near $`p`
+lies on $`\mu^{-1}(\nu)` exactly when its image in the model is a class $`[g, 0, v]` with
+$`\mu_V(v) = 0`. The hypotheses of that lemma hold there: $`K` acts on $`V` by linear
+symplectomorphisms because it preserves the fibre form
+({name}`TauCeti.CotangentBundle.mpullback_smul_localModelForm_eq_iff`), and $`P` is onto because it
+has the section $`j`. In particular the level is in general not a submanifold: its singularities
+near the orbit are those of the zero level of the quadratic moment map $`\mu_V` of the slice, the
+cone $`|z_0| = |z_1|` for the circle acting on $`\mathbb{C}^2` with weights $`1` and $`-1`
+({module -checked}`TauCeti.Geometry.Symplectic.Hamiltonian.Reduction.OppositeWeights`). This local
+description of the level is the input from which the orbit-type pieces of singular reduced spaces
+are built.
 
-For the level `μ⁻¹(ν)` itself the coadjoint-fixed hypothesis cannot be dropped: if `Ad*_g ν ≠ ν`,
-the point `g • p` of the orbit lies in every invariant neighbourhood of `p` and has image
-`[g, 0, 0]` in the model, but its momentum value `Ad*_g ν` is not `ν`. At an arbitrary value the
-invariant object is instead the preimage `μ⁻¹(O)` of the coadjoint orbit `O` of `ν`, and it has the
-same description near the zero section of the model when `O` is embedded, for instance when `O` is
-locally closed and `G` is σ-compact
-(`exists_isOpen_forall_balancedProductInducedMomentMap_mem_range_orbitMap_iff_of_isEmbedding`): for
-`(a, v)` near `0`, the value `μ_Y [g, a, v]` lies in `O` exactly when `a = 0` and `μ_V(v) = 0`.
-Since `μ_Y` is equivariant, `μ_Y [g, a, v] ∈ O` exactly when `f (a, v) ∈ O`. The values
-`f (a, v) = ν + a ∘ P + μ_V(v) ∘ R` lie in an affine subspace `ν + S` that meets the tangent space
-`𝔤 · ν` of `O` at `ν` only in `ν`, because `𝔨` and the image of `j` lie in `𝔤_ν`
-(`coe_mem_stabilizer_coadjointRepresentation`, `TauCeti.Lie.groupLieAlgebraMap_mem_lieAnnihilator`);
-an embedded orbit meets such a slice near `ν` only at `ν`
-(`Module.Dual.eventually_eq_of_mem_range_orbitMap_coadjointRepresentation_of_sub_mem`,
-`eventually_localModelMap_eq_of_mem_range_orbitMap`). Bates and Lerman likewise work with a locally
-closed orbit `O` (p. 8).
+For the level $`\mu^{-1}(\nu)` itself the coadjoint-fixed hypothesis cannot be dropped: if
+$`\operatorname{Ad}^*_g \nu \ne \nu`, the point $`g \cdot p` of the orbit lies in every invariant
+neighbourhood of $`p` and has image $`[g, 0, 0]` in the model, but its momentum value
+$`\operatorname{Ad}^*_g \nu` is not $`\nu`. At an arbitrary value the invariant object is instead
+the preimage $`\mu^{-1}(O)` of the coadjoint orbit $`O` of $`\nu`, and it has the same description
+near the zero section of the model when $`O` is embedded, for instance when $`O` is locally closed
+and $`G` is σ-compact
+({forward (full := TauCeti.CotangentBundle.exists_isOpen_forall_balancedProductInducedMomentMap_mem_range_orbitMap_iff_of_isEmbedding)}`exists_isOpen_forall_balancedProductInducedMomentMap_mem_range_orbitMap_iff_of_isEmbedding`):
+for $`(a, v)` near $`0`, the value $`\mu_Y [g, a, v]` lies in $`O` exactly when $`a = 0` and
+$`\mu_V(v) = 0`. Since $`\mu_Y` is equivariant, $`\mu_Y [g, a, v] \in O` exactly when
+$`f (a, v) \in O`. The values $`f (a, v) = \nu + a \circ P + \mu_V(v) \circ R` lie in an affine
+subspace $`\nu + S` that meets the tangent space $`\mathfrak{g} \cdot \nu` of $`O` at $`\nu` only in
+$`\nu`, because $`\mathfrak{k}` and the image of $`j` lie in $`\mathfrak{g}_{\nu}`
+({forward (full := TauCeti.CotangentBundle.coe_mem_stabilizer_coadjointRepresentation)}`coe_mem_stabilizer_coadjointRepresentation`,
+{name}`TauCeti.Lie.groupLieAlgebraMap_mem_lieAnnihilator`); an embedded orbit meets such a slice
+near $`\nu` only at $`\nu`
+({name}`Module.Dual.eventually_eq_of_mem_range_orbitMap_coadjointRepresentation_of_sub_mem`,
+{forward (full := TauCeti.CotangentBundle.eventually_localModelMap_eq_of_mem_range_orbitMap)}`eventually_localModelMap_eq_of_mem_range_orbitMap`).
+Bates and Lerman likewise work with a locally closed orbit $`O` (p. 8).
 
 ## Main results
 
-All declarations are in the namespace `TauCeti.CotangentBundle`.
+All declarations are in the namespace {name}`TauCeti.CotangentBundle`.
 
-* `balancedProductInducedMomentMap_mk_eq_iff`, `balancedProductInducedMomentMap_eq_iff`: the level
-  of the moment map of the local model at a coadjoint-fixed value `ν` is `G ×_K ({0} × μ_V⁻¹(0))`.
-* `coe_mem_stabilizer_coadjointRepresentation`: `K` fixes the base value `ν` of the fibre map.
-* `eventually_localModelMap_eq_of_mem_range_orbitMap`: near `0`, the fibre map meets an embedded
-  coadjoint orbit through `ν` only at `ν`.
-* `exists_isOpen_forall_balancedProductInducedMomentMap_mem_range_orbitMap_iff_of_isEmbedding`: near
-  the zero section, the preimage under the momentum map of the local model of an embedded coadjoint
-  orbit through `ν` is `G ×_K ({0} × μ_V⁻¹(0))`.
+* {forward (full := TauCeti.CotangentBundle.balancedProductInducedMomentMap_mk_eq_iff)}`balancedProductInducedMomentMap_mk_eq_iff`,
+  {forward (full := TauCeti.CotangentBundle.balancedProductInducedMomentMap_eq_iff)}`balancedProductInducedMomentMap_eq_iff`:
+  the level of the moment map of the local model at a coadjoint-fixed value $`\nu` is
+  $`G \times_K (\{0\} \times \mu_V^{-1}(0))`.
+* {forward (full := TauCeti.CotangentBundle.coe_mem_stabilizer_coadjointRepresentation)}`coe_mem_stabilizer_coadjointRepresentation`:
+  $`K` fixes the base value $`\nu` of the fibre map.
+* {forward (full := TauCeti.CotangentBundle.eventually_localModelMap_eq_of_mem_range_orbitMap)}`eventually_localModelMap_eq_of_mem_range_orbitMap`:
+  near $`0`, the fibre map meets an embedded coadjoint orbit through $`\nu` only at $`\nu`.
+* {forward (full := TauCeti.CotangentBundle.exists_isOpen_forall_balancedProductInducedMomentMap_mem_range_orbitMap_iff_of_isEmbedding)}`exists_isOpen_forall_balancedProductInducedMomentMap_mem_range_orbitMap_iff_of_isEmbedding`:
+  near the zero section, the preimage under the momentum map of the local model of an embedded
+  coadjoint orbit through $`\nu` is $`G \times_K (\{0\} \times \mu_V^{-1}(0))`.
 
 ## References
 
-* L. Bates, E. Lerman, *Proper group actions and symplectic stratified spaces*, Pacific J. Math.
+* L. Bates, E. Lerman, _Proper group actions and symplectic stratified spaces_, Pacific J. Math.
   181 (1997), 201–229, §2 (the zero level of the local model, and p. 8 for the preimage of a
   locally closed coadjoint orbit).
-* R. Sjamaar, E. Lerman, *Stratified symplectic spaces and reduction*, Ann. of Math. 134 (1991),
+* R. Sjamaar, E. Lerman, _Stratified symplectic spaces and reduction_, Ann. of Math. 134 (1991),
   375–422 (the local model of the zero level of a compact group action).
 -/
 
@@ -123,11 +137,13 @@ variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensi
 
 variable (hμ) in
 include hμ in
-/-- **The level of the moment map of the local model, one class at a time.** Let `K` act on `V`
-by linear symplectomorphisms, let the restriction of the fibre map `f` to `𝔨` be a moment map of
-`(𝔪* × V, pr_V^* ω)`, let `P` be onto and let `g ∈ G` fix `ν`, `Ad*_g ν = ν`. Then the moment map
-`[g, a, v] ↦ Ad*_g (ν + a ∘ P + μ_V(v) ∘ R)` of `G ×_K (𝔪* × V)` takes the value `ν` at
-`[g, a, v]` exactly when `a = 0` and `μ_V(v) = 0`. -/
+/-- *The level of the moment map of the local model, one class at a time.* Let {lean}`K` act on
+{lean}`V` by linear symplectomorphisms, let the restriction of the fibre map $`f` to $`\mathfrak{k}`
+be a moment map of $`(\mathfrak{m}^* \times V, \operatorname{pr}_V^* \omega)`, let {lean}`P` be onto
+and let $`g \in G` fix {lean}`ν`, $`\operatorname{Ad}^*_g \nu = \nu`. Then the moment map
+$`[g, a, v] \mapsto \operatorname{Ad}^*_g (\nu + a \circ P + \mu_V(v) \circ R)` of
+$`G \times_K (\mathfrak{m}^* \times V)` takes the value {lean}`ν` at $`[g, a, v]` exactly when
+$`a = 0` and $`\mu_V(v) = 0`. -/
 theorem balancedProductInducedMomentMap_mk_eq_iff
     (hω : ∀ (k : K) (u w : V), ωV (k • u) (k • w) = ωV u w) (hP : Surjective P) (g : G)
     (hν : Lie.coadjointRepresentation ℝ I G g (ν : E →ₗ[ℝ] ℝ) = (ν : E →ₗ[ℝ] ℝ))
@@ -139,11 +155,11 @@ theorem balancedProductInducedMomentMap_mk_eq_iff
 
 variable (hμ) in
 include hμ in
-/-- **The level of the moment map of the local model at a coadjoint-fixed value** is
-`G ×_K ({0} × μ_V⁻¹(0))`: under the hypotheses of
-`TauCeti.CotangentBundle.balancedProductInducedMomentMap_mk_eq_iff`, with `ν` fixed by the whole
-coadjoint action of `G`, a point of `G ×_K (𝔪* × V)` lies on the level `ν` of the moment map
-exactly when it is a class `[g, 0, v]` with `μ_V(v) = 0`.
+/-- *The level of the moment map of the local model at a coadjoint-fixed value* is
+$`G \times_K (\{0\} \times \mu_V^{-1}(0))`: under the hypotheses of
+{name}`TauCeti.CotangentBundle.balancedProductInducedMomentMap_mk_eq_iff`, with {lean}`ν` fixed by
+the whole coadjoint action of {lean}`G`, a point of $`G \times_K (\mathfrak{m}^* \times V)` lies on
+the level {lean}`ν` of the moment map exactly when it is a class $`[g, 0, v]` with $`\mu_V(v) = 0`.
 -/
 theorem balancedProductInducedMomentMap_eq_iff
     (hω : ∀ (k : K) (u w : V), ωV (k • u) (k • w) = ωV u w) (hP : Surjective P)
@@ -167,9 +183,9 @@ omit [FiniteDimensional ℝ F] [LieGroup 𝓘(ℝ, F) ∞ K] [FiniteDimensional 
   [ContMDiffSMul 𝓘(ℝ, F) 𝓘(ℝ, StrongDual ℝ 𝔪 × V) ∞ K (StrongDual ℝ 𝔪 × V)] in
 variable (hfK) in
 include hfK in
-/-- **The stabilizer fixes the base value of the fibre map.** If the fibre map of the local model is
-`K`-equivariant, `f (k • z) = f z ∘ Ad_{k⁻¹}`, then `K` fixes its value `f 0 = ν` under the
-coadjoint action. -/
+/-- *The stabilizer fixes the base value of the fibre map.* If the fibre map of the local model is
+{lean}`K`-equivariant, $`f(k \cdot z) = f(z) \circ \operatorname{Ad}_{k^{-1}}`, then {lean}`K` fixes
+its value $`f 0 = \nu` under the coadjoint action. -/
 theorem coe_mem_stabilizer_coadjointRepresentation (k : K) :
     (k : G) ∈ (Lie.coadjointRepresentation ℝ I G).stabilizer (ν : E →ₗ[ℝ] ℝ) := by
   refine Representation.mem_stabilizer.2 (LinearMap.ext fun ζ ↦ ?_)
@@ -179,16 +195,21 @@ theorem coe_mem_stabilizer_coadjointRepresentation (k : K) :
 
 variable (hfK hμ) in
 include hfK hμ in
-/-- **Near `0`, the fibre map of the local model meets an embedded coadjoint orbit only at `ν`.**
-Let `K` act on `V` by linear symplectomorphisms, let the restriction of the fibre map `f` to `𝔨` be
-a momentum map of `(𝔪* × V, pr_V^* ω)`, let `P` have a section `j` whose image lies in `𝔤_ν`, and
-let the orbit map `[g] ↦ Ad*_g ν`, read in a basis `b` of `𝔤`, be a topological embedding. Then for
-`z` near `0`, the value `f z` lies in the coadjoint orbit `O` of `ν` only when `f z = ν`.
+/-- *Near $`0`, the fibre map of the local model meets an embedded coadjoint orbit only at
+{lean}`ν`.* Let {lean}`K` act on {lean}`V` by linear symplectomorphisms, let the restriction of the
+fibre map $`f` to $`\mathfrak{k}` be a momentum map of
+$`(\mathfrak{m}^* \times V, \operatorname{pr}_V^* \omega)`, let {lean}`P` have a section {lean}`j`
+whose image lies in $`\mathfrak{g}_{\nu}`, and let the orbit map
+$`[g] \mapsto \operatorname{Ad}^*_g \nu`, read in a basis {lean}`b` of $`\mathfrak{g}`, be a
+topological embedding. Then for $`z` near $`0`, the value $`f(z)` lies in the coadjoint orbit $`O`
+of {lean}`ν` only when $`f z = \nu`.
 
-The values `f (a, v) - ν = a ∘ P + μ_V(v) ∘ R` lie in the subspace `S` of the `λ` with
-`λ ξ = λ (ι (R ξ))` whenever `P ξ = 0`, which meets the tangent space `𝔤 · ν` of `O` only in `0`,
-because `𝔨` and `j(𝔪)` lie in `𝔤_ν`. So near `ν` the slice `ν + S` meets `O` only at `ν`
-(`Module.Dual.eventually_eq_of_mem_range_orbitMap_coadjointRepresentation_of_sub_mem`). -/
+The values $`f (a, v) - \nu = a \circ P + \mu_V(v) \circ R` lie in the subspace $`S` of the
+$`\lambda` with $`\lambda(\xi) = \lambda(\iota(R(\xi)))` whenever $`P \xi = 0`, which meets the
+tangent space $`\mathfrak{g} \cdot \nu` of $`O` only in $`0`, because $`\mathfrak{k}` and
+$`j(\mathfrak{m})` lie in $`\mathfrak{g}_{\nu}`. So near {lean}`ν` the slice $`\nu + S` meets $`O`
+only at {lean}`ν`
+({name}`Module.Dual.eventually_eq_of_mem_range_orbitMap_coadjointRepresentation_of_sub_mem`). -/
 theorem eventually_localModelMap_eq_of_mem_range_orbitMap
     [I.Boundaryless] {κ : Type*} (b : Module.Basis κ ℝ (GroupLieAlgebra I G))
     (hO : IsEmbedding fun o : G ⧸ (Lie.coadjointRepresentation ℝ I G).stabilizer
@@ -251,14 +272,16 @@ theorem eventually_localModelMap_eq_of_mem_range_orbitMap
 
 variable (hμ) in
 include hμ in
-/-- **Near the zero section, the local model meets the preimage of an embedded coadjoint orbit
-along `G ×_K ({0} × μ_V⁻¹(0))`.** Under the hypotheses of
-`TauCeti.CotangentBundle.eventually_localModelMap_eq_of_mem_range_orbitMap`, the class `[1, 0, 0]`
-has a `G`-invariant open neighbourhood `T` in `G ×_K (𝔪* × V)` on which the momentum map
-`μ_Y [g, a, v] = Ad*_g (ν + a ∘ P + μ_V(v) ∘ R)` takes its values in the coadjoint orbit `O` of `ν`
-exactly at the classes `[g, 0, v]` with `μ_V(v) = 0`. Since `μ_Y` is equivariant, `μ_Y [g, a, v]`
-lies in `O` exactly when `f (a, v)` does, hence for `(a, v)` near `0` exactly when `f (a, v) = ν`,
-that is, when `a = 0` and `μ_V(v) = 0` (`TauCeti.CotangentBundle.localModelMap_eq_iff`). -/
+/-- *Near the zero section, the local model meets the preimage of an embedded coadjoint orbit along
+$`G \times_K (\{0\} \times \mu_V^{-1}(0))`.* Under the hypotheses of
+{name}`TauCeti.CotangentBundle.eventually_localModelMap_eq_of_mem_range_orbitMap`, the class
+$`[1, 0, 0]` has a {lean}`G`-invariant open neighbourhood $`T` in
+$`G \times_K (\mathfrak{m}^* \times V)` on which the momentum map
+$`\mu_Y [g, a, v] = \operatorname{Ad}^*_g (\nu + a \circ P + \mu_V(v) \circ R)` takes its values in
+the coadjoint orbit $`O` of {lean}`ν` exactly at the classes $`[g, 0, v]` with $`\mu_V(v) = 0`.
+Since $`\mu_Y` is equivariant, $`\mu_Y [g, a, v]` lies in $`O` exactly when $`f(a, v)` does, hence
+for $`(a, v)` near $`0` exactly when $`f (a, v) = \nu`, that is, when $`a = 0` and $`\mu_V(v) = 0`
+({name}`TauCeti.CotangentBundle.localModelMap_eq_iff`). -/
 theorem exists_isOpen_forall_balancedProductInducedMomentMap_mem_range_orbitMap_iff_of_isEmbedding
     [I.Boundaryless] {κ : Type*} (b : Module.Basis κ ℝ (GroupLieAlgebra I G))
     (hO : IsEmbedding fun o : G ⧸ (Lie.coadjointRepresentation ℝ I G).stabilizer

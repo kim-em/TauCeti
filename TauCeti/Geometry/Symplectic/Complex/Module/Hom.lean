@@ -14,65 +14,76 @@ public import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.RestrictScalar
 import TauCeti.Algebra.Module.LinearMap.Index
 import TauCeti.LinearAlgebra.Complex.Finrank
 import TauCeti.Topology.Algebra.Module.ContinuousLinearMap.Intertwining
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Complex-linear maps and transported complex structures
 
-`TauCeti.AlmostComplexStructure.complexModule` turns an almost complex structure `J` on a real
-module `V` (a real-linear `J` with `J ∘ J = -1`) into a genuine complex vector space structure,
-with multiplication by `i` acting as `J`. That is the *object*-level half of the classical
-dictionary (McDuff--Salamon, *J-holomorphic Curves and Symplectic Topology*, Section 2.1). This
-file supplies the *morphism*-level half: a real-linear map `F : V →ₗ[ℝ] W` intertwines two almost
-complex structures, `F ∘ J = J' ∘ F` (`TauCeti.IsComplexLinearMap`), exactly when it is
-`ℂ`-linear for the induced complex module structures `J.complexModule` and `J'.complexModule`.
+{name}`TauCeti.AlmostComplexStructure.complexModule` turns an almost complex structure $`J` on a
+real module $`V` (a real-linear $`J` with $`J \circ J = -1`) into a genuine complex vector space
+structure, with multiplication by $`i` acting as $`J`. That is the _object_-level half of the
+classical dictionary (McDuff--Salamon, _J-holomorphic Curves and Symplectic Topology_, Section 2.1).
+This file supplies the _morphism_-level half: a real-linear map $`F \colon V \to W` intertwines two
+almost complex structures, $`F \circ J = J' \circ F` ({name}`TauCeti.IsComplexLinearMap`), exactly
+when it is $`\mathbb{C}`-linear for the induced complex module structures
+{name (scope := "TauCeti.Geometry.Symplectic.Complex.Module.Basic")}`TauCeti.AlmostComplexStructure.complexModule`
+of $`J` and
+{name (scope := "TauCeti.Geometry.Symplectic.Complex.Module.Basic")}`TauCeti.AlmostComplexStructure.complexModule`
+of $`J'`.
 
-This is the linear-algebra core of the statement that a smooth map between almost complex
-manifolds is `J`-holomorphic precisely when its differential is `ℂ`-linear: the pointwise
-differential is a real-linear map, and `J`-holomorphicity is exactly `ℂ`-linearity of that
-differential for the fiberwise complex structures.
+This is the linear-algebra core of the statement that a smooth map between almost complex manifolds
+is $`J`-holomorphic precisely when its differential is $`\mathbb{C}`-linear: the pointwise
+differential is a real-linear map, and $`J`-holomorphicity is exactly $`\mathbb{C}`-linearity of
+that differential for the fiberwise complex structures.
 
-A commuting square with a `ℂ`-linear map intertwines the canonical structures transported along
-real-linear equivalences from scalar-restricted complex modules.
+A commuting square with a $`\mathbb{C}`-linear map intertwines the canonical structures transported
+along real-linear equivalences from scalar-restricted complex modules.
 
 ## Main declarations
 
-* `LinearMap.isComplexLinearMap_iff_apply_I_eq_toLinearMap_apply_one`: a real-linear map out of
-  `ℂ` intertwines the structures exactly when its value at `Complex.I` is the target structure
-  applied to its value at `1`. For `J = AlmostComplexStructure.ofComplexModule E`, the criterion
-  becomes `L Complex.I = Complex.I • L 1`.
+* {forward}`LinearMap.isComplexLinearMap_iff_apply_I_eq_toLinearMap_apply_one`: a real-linear map
+  out of $`\mathbb{C}` intertwines the structures exactly when its value at {name}`Complex.I` is the
+  target structure applied to its value at $`1`. For $`J = \operatorname{ofComplexModule}(E)` (see
+  {name}`TauCeti.AlmostComplexStructure.ofComplexModule`), the criterion becomes
+  $`L(i) = i \cdot L(1)`.
 
-* `TauCeti.AlmostComplexStructure.ofRestrictScalars_transport_naturality`: transport naturality
-  through a commuting square of arbitrary modules.
+* {forward}`TauCeti.AlmostComplexStructure.ofRestrictScalars_transport_naturality`: transport
+  naturality through a commuting square of arbitrary modules.
 
-* `TauCeti.IsComplexLinearMap.map_complexModule_smul`: a complex-linear real map respects the
-  induced complex scalar action, `F (z • v) = z • F v`.
-* `TauCeti.isComplexLinearMap_iff_complexModule_map_smul`: `F` intertwines `J` and `J'` iff it is
-  `ℂ`-linear for the induced complex structures.
-* `TauCeti.IsComplexLinearMap.toComplexLinearMap`: a complex-linear real map packaged as a genuine
-  `ℂ`-linear map `V →ₗ[ℂ] W`.
-* `TauCeti.IsComplexLinearMap.even_finrank_quotient_range`: the cokernel of a complex-linear real
-  map has even real dimension.
-* `TauCeti.IsComplexLinearMap.even_index`: a complex-linear real map has even index, twice the
-  index of its `ℂ`-linear packaging.
-* `TauCeti.IsComplexLinearMap.toComplexContinuousLinearMap`: a continuous complex-linear real map
-  packaged as a continuous `ℂ`-linear map `V →L[ℂ] W`.
-* `TauCeti.AlmostComplexStructure.aeval_apply_comm`: polynomials in a continuous endomorphism
-  commuting with `J` commute with `J`.
-* `TauCeti.isComplexLinearMap_restrictScalars`: restricting a `ℂ`-linear map to the real scalars
-  gives a complex-linear real map.
-* `TauCeti.complexLinearMapEquiv`: the bijection between complex-linear real maps and `ℂ`-linear
-  maps, the morphism-level statement of the `J ↔ Module ℂ` dictionary.
+* {forward}`TauCeti.IsComplexLinearMap.map_complexModule_smul`: a complex-linear real map respects
+  the induced complex scalar action, $`F (z \cdot v) = z \cdot F v`.
+* {forward}`TauCeti.isComplexLinearMap_iff_complexModule_map_smul`: $`F` intertwines $`J` and $`J'`
+  iff it is $`\mathbb{C}`-linear for the induced complex structures.
+* {forward}`TauCeti.IsComplexLinearMap.toComplexLinearMap`: a complex-linear real map packaged as a
+  genuine $`\mathbb{C}`-linear map $`V \to W`.
+* {forward}`TauCeti.IsComplexLinearMap.even_finrank_quotient_range`: the cokernel of a
+  complex-linear real map has even real dimension.
+* {forward}`TauCeti.IsComplexLinearMap.even_index`: a complex-linear real map has even index, twice
+  the index of its $`\mathbb{C}`-linear packaging.
+* {forward}`TauCeti.IsComplexLinearMap.toComplexContinuousLinearMap`: a continuous complex-linear
+  real map packaged as a continuous $`\mathbb{C}`-linear map $`V \to W`.
+* {forward}`TauCeti.AlmostComplexStructure.aeval_apply_comm`: polynomials in a continuous
+  endomorphism commuting with $`J` commute with $`J`.
+* {forward}`TauCeti.isComplexLinearMap_restrictScalars`: restricting a $`\mathbb{C}`-linear map to
+  the real scalars gives a complex-linear real map.
+* {forward}`TauCeti.complexLinearMapEquiv`: the bijection between complex-linear real maps and
+  $`\mathbb{C}`-linear maps, the morphism-level statement of the
+  $`J \leftrightarrow \operatorname{Module}\ \mathbb{C}` dictionary.
 
-The `Module ℂ V` and `Module ℂ W` instances are the non-canonical `complexModule` structures, so
-they are introduced with `letI` exactly as in `ComplexModule.lean`, `Finrank.lean`, and
-`Hermitian.lean`.
+The $`\mathbb{C}`-module instances on $`V` and $`W` are the non-canonical
+{name (full := TauCeti.AlmostComplexStructure.complexModule)}`complexModule` structures, so they are
+introduced with {tactic}`letI` exactly as in the complex module file,
+{module -checked}`TauCeti.Geometry.Symplectic.Finrank`, and
+{module -checked}`TauCeti.Geometry.Symplectic.Complex.Module.Hermitian`.
 -/
 
 public section
 
 open TauCeti in
-/-- A real-linear map `L` out of `ℂ` intertwines multiplication by `Complex.I` with `J` exactly
-when `L Complex.I = J.toLinearMap (L 1)`. -/
+/-- A real-linear map {lean}`L` out of $`\mathbb{C}` intertwines multiplication by {name}`Complex.I`
+with {lean}`J` exactly when {lean}`L Complex.I = J.toLinearMap (L 1)`. -/
 @[simp]
 theorem LinearMap.isComplexLinearMap_iff_apply_I_eq_toLinearMap_apply_one
     {E : Type*} [AddCommGroup E] [Module ℝ E] (L : ℂ →ₗ[ℝ] E)
@@ -90,7 +101,7 @@ variable {V W : Type*}
   [AddCommGroup W] [Module ℝ W]
 
 /-- A complex-linear real map respects the induced complex scalar action: under the complex module
-structures `J.complexModule` and `J'.complexModule`, `F (z • v) = z • F v`. -/
+structures {lean}`J.complexModule` and {lean}`J'.complexModule`, $`F (z \cdot v) = z \cdot F v`. -/
 theorem IsComplexLinearMap.map_complexModule_smul {J : AlmostComplexStructure V}
     {J' : AlmostComplexStructure W} {F : V →ₗ[ℝ] W} (hF : IsComplexLinearMap J J' F)
     (z : ℂ) (v : V) :
@@ -102,8 +113,9 @@ theorem IsComplexLinearMap.map_complexModule_smul {J : AlmostComplexStructure V}
   rw [J.complexModule_smul_def z v, J'.complexModule_smul_def z (F v), map_add, map_smul,
     map_smul, (isComplexLinearMap_iff_apply J J' F).mp hF v]
 
-/-- A real-linear map intertwines `J` and `J'` exactly when it is `ℂ`-linear for the induced
-complex module structures: `F (z • v) = z • F v` for all complex scalars `z`. -/
+/-- A real-linear map intertwines {lean}`J` and {lean}`J'` exactly when it is $`\mathbb{C}`-linear
+for the induced complex module structures: $`F (z \cdot v) = z \cdot F v` for all complex scalars
+$`z`. -/
 theorem isComplexLinearMap_iff_complexModule_map_smul (J : AlmostComplexStructure V)
     (J' : AlmostComplexStructure W) (F : V →ₗ[ℝ] W) :
     IsComplexLinearMap J J' F ↔
@@ -117,9 +129,12 @@ theorem isComplexLinearMap_iff_complexModule_map_smul (J : AlmostComplexStructur
   have hv := h Complex.I v
   rwa [J.complexModule_I_smul, J'.complexModule_I_smul] at hv
 
-/-- A complex-linear real map packaged as a genuine `ℂ`-linear map `V →ₗ[ℂ] W`, for the complex
-module structures `J.complexModule` and `J'.complexModule` induced by the almost complex
-structures. Its underlying function is the original map (`toComplexLinearMap_apply`). -/
+/-- A complex-linear real map packaged as a genuine $`\mathbb{C}`-linear map
+{lean}`letI := J.complexModule; letI := J'.complexModule; V →ₗ[ℂ] W`, for the
+complex module structures {lean}`J.complexModule` and {lean}`J'.complexModule` induced by the almost
+complex structures. Its underlying function is the original map
+({forward (full := TauCeti.IsComplexLinearMap.toComplexLinearMap_apply)}`toComplexLinearMap_apply`).
+-/
 @[expose] noncomputable def IsComplexLinearMap.toComplexLinearMap {J : AlmostComplexStructure V}
     {J' : AlmostComplexStructure W} {F : V →ₗ[ℝ] W} (hF : IsComplexLinearMap J J' F) :
     letI := J.complexModule
@@ -139,8 +154,8 @@ theorem IsComplexLinearMap.toComplexLinearMap_apply {J : AlmostComplexStructure 
     hF.toComplexLinearMap v = F v :=
   rfl
 
-/-- Restricting a `ℂ`-linear map (for the induced complex module structures) to the real scalars
-gives a real-linear map that intertwines `J` and `J'`. -/
+/-- Restricting a $`\mathbb{C}`-linear map (for the induced complex module structures) to the real
+scalars gives a real-linear map that intertwines {lean}`J` and {lean}`J'`. -/
 theorem isComplexLinearMap_restrictScalars (J : AlmostComplexStructure V)
     (J' : AlmostComplexStructure W)
     (G : letI := J.complexModule; letI := J'.complexModule; V →ₗ[ℂ] W) :
@@ -157,8 +172,8 @@ theorem isComplexLinearMap_restrictScalars (J : AlmostComplexStructure V)
   simp only [LinearMap.restrictScalars_apply]
   rw [← J.complexModule_I_smul v, ← J'.complexModule_I_smul (G v), map_smul]
 
-/-- Packaging a complex-linear real map as a `ℂ`-linear map and then forgetting back down to the
-real scalars recovers the original map. -/
+/-- Packaging a complex-linear real map as a $`\mathbb{C}`-linear map and then forgetting back down
+to the real scalars recovers the original map. -/
 @[simp]
 theorem IsComplexLinearMap.restrictScalars_toComplexLinearMap {J : AlmostComplexStructure V}
     {J' : AlmostComplexStructure W} {F : V →ₗ[ℝ] W} (hF : IsComplexLinearMap J J' F) :
@@ -174,7 +189,7 @@ theorem IsComplexLinearMap.restrictScalars_toComplexLinearMap {J : AlmostComplex
   exact LinearMap.ext fun _ => rfl
 
 /-- The cokernel of a real map intertwining almost complex structures has even real dimension:
-it is a complex vector space for the structure induced by `J'`. -/
+it is a complex vector space for the structure induced by {lean}`J'`. -/
 theorem IsComplexLinearMap.even_finrank_quotient_range {J : AlmostComplexStructure V}
     {J' : AlmostComplexStructure W} {F : V →ₗ[ℝ] W} (hF : IsComplexLinearMap J J' F) :
     Even (Module.finrank ℝ (W ⧸ LinearMap.range F)) := by
@@ -189,9 +204,10 @@ theorem IsComplexLinearMap.even_finrank_quotient_range {J : AlmostComplexStructu
   -- carries the restricted `Module ℝ W` instance.
   exact hF.toComplexLinearMap.even_finrank_quotient_range_restrictScalars
 
-/-- The index `dim ker - dim coker` of a real map intertwining almost complex structures is even:
-it is twice the index of the map as a `ℂ`-linear map for the structures induced by `J` and `J'`.
-No finiteness is assumed, since an infinite-dimensional kernel or cokernel has `finrank` zero. -/
+/-- The index $`\dim \ker - \dim \operatorname{coker}` of a real map intertwining almost complex
+structures is even: it is twice the index of the map as a $`\mathbb{C}`-linear map for the
+structures induced by {lean}`J` and {lean}`J'`. No finiteness is assumed, since an
+infinite-dimensional kernel or cokernel has {name}`Module.finrank` zero. -/
 theorem IsComplexLinearMap.even_index {J : AlmostComplexStructure V}
     {J' : AlmostComplexStructure W} {F : V →ₗ[ℝ] W} (hF : IsComplexLinearMap J J' F) :
     Even F.index := by
@@ -206,8 +222,8 @@ theorem IsComplexLinearMap.even_index {J : AlmostComplexStructure V}
   -- `J'.complexModule` equal by definition to the original ones.
   exact ⟨_, h⟩
 
-/-- Forgetting a `ℂ`-linear map down to the real scalars and repackaging recovers the original
-`ℂ`-linear map. -/
+/-- Forgetting a $`\mathbb{C}`-linear map down to the real scalars and repackaging recovers the
+original $`\mathbb{C}`-linear map. -/
 @[simp]
 theorem toComplexLinearMap_isComplexLinearMap_restrictScalars (J : AlmostComplexStructure V)
     (J' : AlmostComplexStructure W)
@@ -223,9 +239,11 @@ theorem toComplexLinearMap_isComplexLinearMap_restrictScalars (J : AlmostComplex
   let := J'.complexModule_isScalarTower
   exact LinearMap.ext fun _ => rfl
 
-/-- A continuous real-linear map intertwining `J` and `J'`, packaged as a continuous `ℂ`-linear map
-for the complex module structures `J.complexModule` and `J'.complexModule`. Its underlying real
-map is the original map (`restrictScalars_toComplexContinuousLinearMap`). -/
+/-- A continuous real-linear map intertwining {lean}`J` and {lean}`J'`, packaged as a continuous
+$`\mathbb{C}`-linear map for the complex module structures {lean}`J.complexModule` and
+{lean}`J'.complexModule`. Its underlying real map is the original map
+({forward (full := TauCeti.IsComplexLinearMap.restrictScalars_toComplexContinuousLinearMap)}`restrictScalars_toComplexContinuousLinearMap`).
+-/
 noncomputable def IsComplexLinearMap.toComplexContinuousLinearMap [TopologicalSpace V]
     [TopologicalSpace W] {J : AlmostComplexStructure V} {J' : AlmostComplexStructure W}
     {F : V →L[ℝ] W} (hF : IsComplexLinearMap J J' (F : V →ₗ[ℝ] W)) :
@@ -245,8 +263,9 @@ theorem IsComplexLinearMap.toComplexContinuousLinearMap_apply [TopologicalSpace 
     hF.toComplexContinuousLinearMap v = F v :=
   (rfl)
 
-/-- The underlying `ℂ`-linear map of `IsComplexLinearMap.toComplexContinuousLinearMap` is
-`IsComplexLinearMap.toComplexLinearMap`. -/
+/-- The underlying $`\mathbb{C}`-linear map of
+{name}`IsComplexLinearMap.toComplexContinuousLinearMap` is
+{name}`IsComplexLinearMap.toComplexLinearMap`. -/
 @[simp]
 theorem IsComplexLinearMap.coe_toComplexContinuousLinearMap [TopologicalSpace V]
     [TopologicalSpace W] {J : AlmostComplexStructure V} {J' : AlmostComplexStructure W}
@@ -256,7 +275,7 @@ theorem IsComplexLinearMap.coe_toComplexContinuousLinearMap [TopologicalSpace V]
     (hF.toComplexContinuousLinearMap : V →ₗ[ℂ] W) = hF.toComplexLinearMap :=
   (rfl)
 
-/-- Packaging a continuous complex-linear real map as a continuous `ℂ`-linear map and then
+/-- Packaging a continuous complex-linear real map as a continuous $`\mathbb{C}`-linear map and then
 forgetting back down to the real scalars recovers the original map. -/
 @[simp]
 theorem IsComplexLinearMap.restrictScalars_toComplexContinuousLinearMap [TopologicalSpace V]
@@ -274,8 +293,8 @@ theorem IsComplexLinearMap.restrictScalars_toComplexContinuousLinearMap [Topolog
   ext
   rfl
 
-/-- Forgetting a continuous `ℂ`-linear map down to the real scalars and repackaging recovers the
-original continuous `ℂ`-linear map. -/
+/-- Forgetting a continuous $`\mathbb{C}`-linear map down to the real scalars and repackaging
+recovers the original continuous $`\mathbb{C}`-linear map. -/
 @[simp]
 theorem toComplexContinuousLinearMap_isComplexLinearMap_restrictScalars [TopologicalSpace V]
     [TopologicalSpace W] (J : AlmostComplexStructure V) (J' : AlmostComplexStructure W)
@@ -293,9 +312,9 @@ theorem toComplexContinuousLinearMap_isComplexLinearMap_restrictScalars [Topolog
   ext
   rfl
 
-/-- **Polynomials in an endomorphism commuting with an almost complex structure** commute with it:
-if `σ (J x) = J (σ x)` for all `x`, then `P(σ) (J x) = J (P(σ) x)` for every real polynomial `P`
-(`Function.Semiconj.aeval`). -/
+/-- *Polynomials in an endomorphism commuting with an almost complex structure* commute with it: if
+{lean}`σ (J x) = J (σ x)` for all {lean}`x`, then $`P(\sigma) (J x) = J (P(\sigma) x)` for every
+real polynomial {lean}`P` ({name}`Function.Semiconj.aeval`). -/
 theorem AlmostComplexStructure.aeval_apply_comm [TopologicalSpace V] [IsTopologicalAddGroup V]
     [ContinuousConstSMul ℝ V] (J : AlmostComplexStructure V) {σ : V →L[ℝ] V}
     (hJ : ∀ x, σ (J x) = J (σ x)) (P : Polynomial ℝ) (x : V) :
@@ -303,8 +322,9 @@ theorem AlmostComplexStructure.aeval_apply_comm [TopologicalSpace V] [IsTopologi
   (Function.Semiconj.aeval (f := J.toLinearMap) (fun y ↦ (hJ y).symm) P x).symm
 
 /-- The morphism-level form of the dictionary between almost complex structures and complex module
-structures: real-linear maps intertwining `J` and `J'` are in bijection with `ℂ`-linear maps for
-the induced complex module structures `J.complexModule` and `J'.complexModule`. -/
+structures: real-linear maps intertwining {lean}`J` and {lean}`J'` are in bijection with
+$`\mathbb{C}`-linear maps for the induced complex module structures {lean}`J.complexModule` and
+{lean}`J'.complexModule`. -/
 @[expose] noncomputable def complexLinearMapEquiv (J : AlmostComplexStructure V)
     (J' : AlmostComplexStructure W) :
     letI := J.complexModule
@@ -344,9 +364,9 @@ end TauCeti
 
 namespace TauCeti.AlmostComplexStructure
 
-/-- A commuting square with a complex-linear map intertwines transported complex structures.
-The explicit instances select the inherited additive-group parent of scalar restriction,
-matching `RestrictScalars.realModule` rather than the separate direct additive-monoid instance. -/
+/-- A commuting square with a complex-linear map intertwines transported complex structures. The
+explicit instances select the inherited additive-group parent of scalar restriction, matching
+{name}`RestrictScalars.realModule` rather than the separate direct additive-monoid instance. -/
 theorem ofRestrictScalars_transport_naturality
     {M M' N N' : Type*} [AddCommGroup M] [Module ℂ M] [AddCommGroup M'] [Module ℝ M']
     [AddCommGroup N] [Module ℂ N] [AddCommGroup N'] [Module ℝ N'] :

@@ -17,62 +17,74 @@ public import TauCeti.Geometry.Symplectic.Cotangent.Bundle.MomentMap
 public import TauCeti.Geometry.Symplectic.Hamiltonian.EquivariantMomentMap.Pullback
 
 import TauCeti.Geometry.Lie.Functor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Kirillov form of a coadjoint vector on its Lie group
 
-Let `G` be a real Lie group with finite-dimensional model, Lie algebra `𝔤 = GroupLieAlgebra I G`,
-and fix `ν ∈ 𝔤*`. The coadjoint orbit through `ν` is the image of the orbit map
-`g ↦ Ad*_g ν`, and its Kirillov–Kostant–Souriau form `ω_ν(ξ_O, η_O) = ν ⁅ξ, η⁆` pulls back
-along this map to a two-form on `G` itself. This file constructs that two-form directly on `G`,
-together with the properties needed to descend it to `G ⧸ G_ν`, without a manifold structure on
+Let $`G` be a real Lie group with finite-dimensional model, Lie algebra
+$`\mathfrak{g} = \operatorname{GroupLieAlgebra}(I, G)`, and fix $`\nu \in \mathfrak{g}^*`. The
+coadjoint orbit through $`\nu` is the image of the orbit map $`g \mapsto \operatorname{Ad}^*_g \nu`,
+and its Kirillov–Kostant–Souriau form $`\omega_{\nu}(\xi_O, \eta_O) = \nu[\xi, \eta]` pulls back
+along this map to a two-form on $`G` itself. This file constructs that two-form directly on $`G`,
+together with the properties needed to descend it to $`G / G_{\nu}`, without a manifold structure on
 the orbit.
 
-* `Module.Dual.leftInvariantCovector ν : G → T*G` is the section `g ↦ g • ν` of the cotangent
-  bundle obtained by moving the covector `ν` at the identity with the cotangent lift of left
-  multiplication. Its value at `g` is `ν ∘ d(L_{g⁻¹})_g`.
-* `Module.Dual.leftInvariantForm ν` is the corresponding smooth one-form `α_ν`, the pullback of
-  the Liouville form along this section. It is the left-invariant one-form with value `ν` at the
-  identity: `α_ν(X^L_ξ) = ν ξ` for the left-invariant vector field `X^L_ξ` of `ξ`. It is the
-  smooth left-invariant extension `TauCeti.leftInvariantSmoothForm` of `ν`
-  (`Module.Dual.leftInvariantForm_eq_leftInvariantSmoothForm`).
-* `Module.Dual.leftInvariantKirillovForm ν` is the two-form `σ_ν = -dα_ν`, which is also the
-  pullback of the canonical symplectic form `ω = -dλ` of `T*G` along the section.
+* {forward}`Module.Dual.leftInvariantCovector` ν, a section $`G \to T^*G` is the section
+  $`g \mapsto g \cdot \nu` of the cotangent bundle obtained by moving the covector $`\nu` at the
+  identity with the cotangent lift of left multiplication. Its value at $`g` is
+  $`\nu \circ d(L_{g^{-1}})_g`.
+* {forward}`Module.Dual.leftInvariantForm` ν is the corresponding smooth one-form $`\alpha_{\nu}`,
+  the pullback of the Liouville form along this section. It is the left-invariant one-form with
+  value $`\nu` at the identity: $`\alpha_{\nu}(X^L_{\xi}) = \nu \xi` for the left-invariant vector
+  field $`X^L_{\xi}` of $`\xi`. It is the smooth left-invariant extension
+  {name}`TauCeti.leftInvariantSmoothForm` of $`\nu`
+  ({forward}`Module.Dual.leftInvariantForm_eq_leftInvariantSmoothForm`).
+* {forward}`Module.Dual.leftInvariantKirillovForm` ν is the two-form
+  $`\sigma_{\nu} = -d\alpha_{\nu}`, which is also the pullback of the canonical symplectic form
+  $`\omega = -d\lambda` of $`T\cdot G` along the section.
 
 By the invariant formula for the exterior derivative and the bracket of left-invariant vector
-fields, `σ_ν(X^L_ξ, X^L_η) = ν ⁅ξ, η⁆` everywhere. So `σ_ν` is the left-invariant extension of the
-Kirillov form `ν ⁅ξ, η⁆` of `ν` (`Module.Dual.kirillovForm`), and the properties of the form on
-the coadjoint orbit appear on `G` as follows.
+fields, $`\sigma_{\nu}(X^L_{\xi}, X^L_{\eta}) = \nu[\xi, \eta]` everywhere. So $`\sigma_{\nu}` is
+the left-invariant extension of the Kirillov form $`\nu[\xi, \eta]` of $`\nu`
+({name}`Module.Dual.kirillovForm`), and the properties of the form on the coadjoint orbit appear on
+$`G` as follows.
 
-* **Closedness.** `σ_ν` is exact, hence closed. On the orbit this is the closedness of the KKS
-  form, since pullback along a surjective submersion detects closedness; the Jacobi identity is
-  built into the exterior derivative of `α_ν`.
-* **Kernel.** The kernel of `σ_ν` at `g` is the left translate `d(L_g)(𝔤_ν)` of the coadjoint
-  stabilizer `𝔤_ν` (`Module.Dual.ker_bilinFormAt_leftInvariantKirillovForm`), which is the
-  tangent space at `g` of the coset `g G_ν`, the vertical space of `G → G ⧸ G_ν`.
-* **Invariance.** Left translations preserve `σ_ν`, and right translation by `h` carries
-  `σ_ν` to `σ_{Ad*_h ν}`; in particular right translations by elements of the stabilizer `G_ν`
-  preserve `σ_ν`.
-* **Moment map.** For the action of `G` on itself by left multiplication, the orbit map
-  `g ↦ Ad*_g ν` is a coadjoint-equivariant moment map of `σ_ν`
-  (`Module.Dual.isEquivariantMomentMap_leftInvariantKirillovForm`). It is the composite of the
-  section with the cotangent moment map of the lifted action; on the orbit it is the statement
-  that the inclusion of the orbit into `𝔤*` is a moment map for the KKS form.
-* **Naturality.** The forms depend additively on `ν` (`Module.Dual.leftInvariantForm_add`,
-  `Module.Dual.leftInvariantKirillovForm_add`) and vanish at `ν = 0`
-  (`Module.Dual.leftInvariantForm_zero`, `Module.Dual.leftInvariantKirillovForm_zero`), and a
-  smooth homomorphism `φ : K → G` pulls `α_ν` and `σ_ν` back to `α_{ν ∘ dφ}` and `σ_{ν ∘ dφ}`
-  (`Module.Dual.mpullback_leftInvariantForm`, `Module.Dual.mpullback_leftInvariantKirillovForm`).
-  Applied to the projections of a product `G × K`, this splits the Kirillov form of a product
-  group into the forms of its factors.
+* *Closedness.* $`\sigma_{\nu}` is exact, hence closed. On the orbit this is the closedness of the
+  KKS form, since pullback along a surjective submersion detects closedness; the Jacobi identity is
+  built into the exterior derivative of $`\alpha_{\nu}`.
+* *Kernel.* The kernel of $`\sigma_{\nu}` at $`g` is the left translate
+  $`d(L_g)(\mathfrak{g}_{\nu})` of the coadjoint stabilizer $`\mathfrak{g}_{\nu}`
+  ({forward}`Module.Dual.ker_bilinFormAt_leftInvariantKirillovForm`), which is the tangent space at
+  $`g` of the coset $`g G_{\nu}`, the vertical space of $`G \to G / G_{\nu}`.
+* *Invariance.* Left translations preserve $`\sigma_{\nu}`, and right translation by $`h` carries
+  $`\sigma_{\nu}` to $`\sigma_{\operatorname{Ad}^*_h \nu}`; in particular right translations by
+  elements of the stabilizer $`G_{\nu}` preserve $`\sigma_{\nu}`.
+* *Moment map.* For the action of $`G` on itself by left multiplication, the orbit map
+  $`g \mapsto \operatorname{Ad}^*_g \nu` is a coadjoint-equivariant moment map of $`\sigma_{\nu}`
+  ({forward}`Module.Dual.isEquivariantMomentMap_leftInvariantKirillovForm`). It is the composite of
+  the section with the cotangent moment map of the lifted action; on the orbit it is the statement
+  that the inclusion of the orbit into $`\mathfrak{g}^*` is a moment map for the KKS form.
+* *Naturality.* The forms depend additively on $`\nu` ({forward}`Module.Dual.leftInvariantForm_add`,
+  {forward}`Module.Dual.leftInvariantKirillovForm_add`) and vanish at $`\nu = 0`
+  ({forward}`Module.Dual.leftInvariantForm_zero`,
+  {forward}`Module.Dual.leftInvariantKirillovForm_zero`), and a smooth homomorphism
+  $`\varphi : K \to G` pulls $`\alpha_{\nu}` and $`\sigma_{\nu}` back to
+  $`\alpha_{\nu \circ d\varphi}` and $`\sigma_{\nu \circ d\varphi}`
+  ({forward}`Module.Dual.mpullback_leftInvariantForm`,
+  {forward}`Module.Dual.mpullback_leftInvariantKirillovForm`). Applied to the projections of a
+  product $`G \times K`, this splits the Kirillov form of a product group into the forms of its
+  factors.
 
 ## References
 
-* A. A. Kirillov, *Lectures on the Orbit Method*, Graduate Studies in Mathematics 64, AMS, 2004,
+* A. A. Kirillov, _Lectures on the Orbit Method_, Graduate Studies in Mathematics 64, AMS, 2004,
   Section 1.2.
-* J. E. Marsden, T. S. Ratiu, *Introduction to Mechanics and Symmetry*, 2nd ed., Texts in Applied
+* J. E. Marsden, T. S. Ratiu, _Introduction to Mechanics and Symmetry_, 2nd ed., Texts in Applied
   Mathematics 17, Springer, 1999, Chapter 14 (the KKS form and its pullback to the group).
-* A. Cannas da Silva, *Lectures on Symplectic Geometry*, Lecture Notes in Mathematics 1764,
+* A. Cannas da Silva, _Lectures on Symplectic Geometry_, Lecture Notes in Mathematics 1764,
   Springer, 2001, Section 22.
 -/
 
@@ -94,10 +106,11 @@ variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensi
 
 /-! ### The left-invariant covector field -/
 
-/-- The **left-invariant covector field** of `ν ∈ 𝔤*`: the section of the cotangent bundle of `G`
-whose value at `g` is the image `g • ν` of the covector `ν` at the identity under the cotangent
-lift of left multiplication, the covector `ν ∘ d(L_{g⁻¹})_g` at `g`. It is the slice `G × {ν}` of
-the left trivialization `G × 𝔤* ≃ T*G`. -/
+/-- The *left-invariant covector field* of $`\nu \in \mathfrak{g}^*`: the section of the cotangent
+bundle of {lean}`G` whose value at {lean}`g` is the image $`g \cdot \nu` of the covector {lean}`ν`
+at the identity under the cotangent lift of left multiplication, the covector
+$`\nu \circ d(L_{g^{-1}})_g` at {lean}`g`. It is the slice $`G \times \{\nu\}` of the left
+trivialization $`G \times \mathfrak{g}^* \simeq T\cdot G`. -/
 def leftInvariantCovector (g : G) : CotangentBundle I G :=
   CotangentBundle.leftTrivialization I G
     (g, LinearMap.toContinuousLinearMap (show E →ₗ[ℝ] ℝ from ν))
@@ -107,15 +120,16 @@ def leftInvariantCovector (g : G) : CotangentBundle I G :=
 theorem proj_leftInvariantCovector (g : G) : (ν.leftInvariantCovector g).proj = g :=
   CotangentBundle.proj_leftTrivialization _
 
-/-- The value at `g` of the left-invariant covector field of `ν` is `ν ∘ d(L_{g⁻¹})_g`. -/
+/-- The value at {lean}`g` of the left-invariant covector field of {lean}`ν` is
+$`\nu \circ d(L_{g^{-1}})_g`. -/
 theorem leftInvariantCovector_snd_apply (g : G) (v : TangentSpace I g) :
     (ν.leftInvariantCovector g).snd v = ν (mfderiv I I (g⁻¹ * ·) g v) :=
   -- `ν` read as a continuous functional on the model space has the values of `ν`, which is
   -- definitional because `GroupLieAlgebra I G` is an abbreviation for the tangent space at `1`.
   CotangentBundle.leftTrivialization_snd_apply _ v
 
-/-- The left-invariant covector field is equivariant for left multiplication on `G` and the
-cotangent-lifted action on `T*G`. -/
+/-- The left-invariant covector field is equivariant for left multiplication on {lean}`G` and the
+cotangent-lifted action on $`T\cdot G`. -/
 theorem leftInvariantCovector_mul (g h : G) :
     ν.leftInvariantCovector (g * h) = g • ν.leftInvariantCovector h :=
   CotangentBundle.leftTrivialization_mul g h _
@@ -125,8 +139,8 @@ theorem contMDiff_leftInvariantCovector :
     ContMDiff I (I.prod 𝓘(ℝ, E →L[ℝ] ℝ)) ∞ ν.leftInvariantCovector :=
   (CotangentBundle.leftTrivialization I G).contMDiff.comp (contMDiff_id.prodMk contMDiff_const)
 
-/-- The cotangent moment map of left multiplication sends the left-invariant covector field of `ν`
-to the coadjoint orbit map: `μ(g • ν) = Ad*_g ν`. -/
+/-- The cotangent moment map of left multiplication sends the left-invariant covector field of
+{lean}`ν` to the coadjoint orbit map: $`\mu(g \cdot \nu) = \operatorname{Ad}^*_g \nu`. -/
 @[simp]
 theorem momentMap_leftInvariantCovector (g : G) :
     CotangentBundle.momentMap I G (ν.leftInvariantCovector g) =
@@ -136,14 +150,15 @@ theorem momentMap_leftInvariantCovector (g : G) :
 
 /-! ### The left-invariant one-form -/
 
-/-- The **left-invariant one-form** `α_ν` of `ν ∈ 𝔤*`, with value `ν` at the identity: the pullback
-of the Liouville form of `T*G` along the left-invariant covector field of `ν`. -/
+/-- The *left-invariant one-form* $`\alpha_{\nu}` of $`\nu \in \mathfrak{g}^*`, with value {lean}`ν`
+at the identity: the pullback of the Liouville form of $`T\cdot G` along the left-invariant covector
+field of {lean}`ν`. -/
 def leftInvariantForm : SmoothForm I G ℝ 1 :=
   SmoothForm.mpullback ν.leftInvariantCovector ν.contMDiff_leftInvariantCovector
     (CotangentBundle.liouvilleForm I G)
 
-/-- The left-invariant one-form of `ν` evaluates a tangent vector `v` at `g` to
-`ν (d(L_{g⁻¹})_g v)`. -/
+/-- The left-invariant one-form of {lean}`ν` evaluates a tangent vector {lean}`v` at {lean}`g` to
+$`\nu (d(L_{g^{-1}})_g v)`. -/
 theorem leftInvariantForm_apply (g : G) (v : Fin 1 → TangentSpace I g) :
     ν.leftInvariantForm.val g v = ν (mfderiv I I (g⁻¹ * ·) g (v 0)) := by
   rw [leftInvariantForm, SmoothForm.coe_mpullback,
@@ -152,8 +167,8 @@ theorem leftInvariantForm_apply (g : G) (v : Fin 1 → TangentSpace I g) :
       (ν.contMDiff_leftInvariantCovector.mdifferentiableAt (by simp)),
     mfderiv_id, ContinuousLinearMap.id_apply, leftInvariantCovector_snd_apply]
 
-/-- The left-invariant one-form of `ν` is the smooth left-invariant extension
-`TauCeti.leftInvariantSmoothForm` of `ν`, viewed as a one-form on the Lie algebra. -/
+/-- The left-invariant one-form of {lean}`ν` is the smooth left-invariant extension
+{name}`TauCeti.leftInvariantSmoothForm` of {lean}`ν`, viewed as a one-form on the Lie algebra. -/
 theorem leftInvariantForm_eq_leftInvariantSmoothForm :
     ν.leftInvariantForm = TauCeti.leftInvariantSmoothForm I G ℝ 1
       (AlternatingMap.ofSubsingleton ℝ (GroupLieAlgebra I G) ℝ 0 ν).toContinuousAlternatingMap := by
@@ -167,15 +182,15 @@ theorem leftInvariantForm_eq_leftInvariantSmoothForm :
   -- rewrite syntactically.
   rfl
 
-/-- The underlying form of the left-invariant one-form of `ν` is the left-invariant extension
-`TauCeti.leftInvariantForm` of `ν`, viewed as a one-form on the Lie algebra. -/
+/-- The underlying form of the left-invariant one-form of {lean}`ν` is the left-invariant extension
+{name}`TauCeti.leftInvariantForm` of {lean}`ν`, viewed as a one-form on the Lie algebra. -/
 theorem leftInvariantForm_val :
     ν.leftInvariantForm.val = TauCeti.leftInvariantForm I G ℝ 1
       (AlternatingMap.ofSubsingleton ℝ (GroupLieAlgebra I G) ℝ 0 ν).toContinuousAlternatingMap := by
   rw [leftInvariantForm_eq_leftInvariantSmoothForm, TauCeti.leftInvariantSmoothForm_val]
 
-/-- The left-invariant one-form of `ν` is constant, equal to `ν ξ`, on the left-invariant vector
-field of `ξ`. -/
+/-- The left-invariant one-form of {lean}`ν` is constant, equal to {lean}`ν ξ`, on the
+left-invariant vector field of {lean}`ξ`. -/
 @[simp]
 theorem leftInvariantForm_apply_mulInvariantVectorField (ξ : GroupLieAlgebra I G) (g : G) :
     ν.leftInvariantForm.val g ![mulInvariantVectorField ξ g] = ν ξ := by
@@ -194,8 +209,8 @@ theorem mpullback_mul_left_leftInvariantForm (h : G) :
   rw [leftInvariantForm_eq_leftInvariantSmoothForm,
     TauCeti.mpullback_mul_left_leftInvariantSmoothForm]
 
-/-- Right translation by `h` pulls the left-invariant one-form of `ν` back to that of the
-coadjoint translate `Ad*_h ν`. -/
+/-- Right translation by {lean}`h` pulls the left-invariant one-form of {lean}`ν` back to that of
+the coadjoint translate $`\operatorname{Ad}^*_h \nu`. -/
 @[simp]
 theorem mpullback_mul_right_leftInvariantForm (h : G) :
     SmoothForm.mpullback (· * h) contMDiff_mul_right ν.leftInvariantForm =
@@ -209,7 +224,8 @@ theorem mpullback_mul_right_leftInvariantForm (h : G) :
     mfderiv_inv_mul_mulInvariantVectorField, mfderiv_inv_mul_mulInvariantVectorField,
     coadjointRepresentation_apply]
 
-/-- The left-invariant one-form depends additively on the covector: `α_{ν + ν'} = α_ν + α_ν'`. -/
+/-- The left-invariant one-form depends additively on the covector:
+$`\alpha_{\nu + \nu'} = \alpha_{\nu} + \alpha_{\nu}'`. -/
 theorem leftInvariantForm_add (ν' : Module.Dual ℝ (GroupLieAlgebra I G)) :
     (ν + ν').leftInvariantForm = ν.leftInvariantForm + ν'.leftInvariantForm := by
   apply Subtype.ext
@@ -235,10 +251,12 @@ theorem leftInvariantForm_zero :
 
 /-! ### The left-invariant Kirillov form -/
 
-/-- The **left-invariant Kirillov form** `σ_ν = -dα_ν` of `ν ∈ 𝔤*` on `G`, where `α_ν` is the
-left-invariant one-form of `ν`. It is the left-invariant two-form with value the Kirillov form
-`ν ⁅ξ, η⁆` at the identity (`Module.Dual.bilinFormAt_one_leftInvariantKirillovForm`), the pullback
-of the Kirillov–Kostant–Souriau form of the coadjoint orbit of `ν` along `g ↦ Ad*_g ν`. -/
+/-- The *left-invariant Kirillov form* $`\sigma_{\nu} = -d\alpha_{\nu}` of $`\nu \in \mathfrak{g}^*`
+on {lean}`G`, where $`\alpha_{\nu}` is the left-invariant one-form of {lean}`ν`. It is the
+left-invariant two-form with value the Kirillov form $`\nu[\xi, \eta]` at the identity
+({forward}`Module.Dual.bilinFormAt_one_leftInvariantKirillovForm`), the pullback of the
+Kirillov–Kostant–Souriau form of the coadjoint orbit of {lean}`ν` along
+$`g \mapsto \operatorname{Ad}^*_g \nu`. -/
 def leftInvariantKirillovForm : SmoothTwoForm I G :=
   -mextDerivₗ I 1 ν.leftInvariantForm
 
@@ -246,8 +264,8 @@ theorem leftInvariantKirillovForm_def :
     ν.leftInvariantKirillovForm = -mextDerivₗ I 1 ν.leftInvariantForm :=
   (rfl)
 
-/-- The left-invariant Kirillov form of `ν` is the pullback of the canonical symplectic form of
-`T*G` along the left-invariant covector field of `ν`. -/
+/-- The left-invariant Kirillov form of {lean}`ν` is the pullback of the canonical symplectic form
+of $`T\cdot G` along the left-invariant covector field of {lean}`ν`. -/
 theorem leftInvariantKirillovForm_eq_mpullback_symplecticForm :
     ν.leftInvariantKirillovForm = SmoothForm.mpullback ν.leftInvariantCovector
       ν.contMDiff_leftInvariantCovector (CotangentBundle.symplecticForm I G) := by
@@ -258,8 +276,9 @@ theorem leftInvariantKirillovForm_eq_mpullback_symplecticForm :
 theorem isClosed_leftInvariantKirillovForm : ν.leftInvariantKirillovForm.IsClosed :=
   (SmoothForm.isClosed_mextDerivₗ _).neg
 
-/-- The left-invariant Kirillov form of `ν` pairs tangent vectors `v` and `w` at `g` to
-`ν ⁅d(L_{g⁻¹})_g v, d(L_{g⁻¹})_g w⁆`, the Kirillov form of their translates to the identity. -/
+/-- The left-invariant Kirillov form of {lean}`ν` pairs tangent vectors {lean}`v` and {lean}`w` at
+{lean}`g` to $`\nu[d(L_{g^{-1}})_g v, d(L_{g^{-1}})_g w]`, the Kirillov form of their translates to
+the identity. -/
 theorem bilinFormAt_leftInvariantKirillovForm_apply (g : G) (v w : TangentSpace I g) :
     ν.leftInvariantKirillovForm.bilinFormAt g v w =
       ν.kirillovForm (mfderiv I I (g⁻¹ * ·) g v) (mfderiv I I (g⁻¹ * ·) g w) := by
@@ -294,8 +313,8 @@ theorem bilinFormAt_leftInvariantKirillovForm_apply (g : G) (v w : TangentSpace 
   change (0 : ℝ) - 0 + ν.kirillovForm (mfderiv I I (g⁻¹ * ·) g v) (mfderiv I I (g⁻¹ * ·) g w) = _
   rw [sub_self, zero_add]
 
-/-- The left-invariant Kirillov form of `ν` pairs the left-invariant vector fields of `ξ` and `η`
-to the constant `ν ⁅ξ, η⁆`. -/
+/-- The left-invariant Kirillov form of {lean}`ν` pairs the left-invariant vector fields of
+{lean}`ξ` and {lean}`η` to the constant {lean}`ν ⁅ξ, η⁆`. -/
 theorem eval₂_leftInvariantKirillovForm_mulInvariantVectorField (ξ η : GroupLieAlgebra I G)
     (g : G) :
     ν.leftInvariantKirillovForm.eval₂ g (mulInvariantVectorField ξ g)
@@ -304,8 +323,8 @@ theorem eval₂_leftInvariantKirillovForm_mulInvariantVectorField (ξ η : Group
     mfderiv_inv_mul_mulInvariantVectorField, mfderiv_inv_mul_mulInvariantVectorField,
     kirillovForm_apply]
 
-/-- At the identity the left-invariant Kirillov form of `ν` is the Kirillov form
-`ν ⁅ξ, η⁆`. -/
+/-- At the identity the left-invariant Kirillov form of {lean}`ν` is the Kirillov form
+$`\nu[\xi, \eta]`. -/
 @[simp]
 theorem bilinFormAt_one_leftInvariantKirillovForm :
     ν.leftInvariantKirillovForm.bilinFormAt 1 = ν.kirillovForm := by
@@ -314,8 +333,9 @@ theorem bilinFormAt_one_leftInvariantKirillovForm :
     ← ν.eval₂_leftInvariantKirillovForm_mulInvariantVectorField ξ η 1,
     mulInvariantVectorField_one, mulInvariantVectorField_one]
 
-/-- **The kernel of the left-invariant Kirillov form** of `ν` at `g` is the left translate
-`d(L_g)(𝔤_ν)` of the coadjoint stabilizer `𝔤_ν` of `ν`, the tangent space of the coset `g G_ν`. -/
+/-- *The kernel of the left-invariant Kirillov form* of {lean}`ν` at {lean}`g` is the left translate
+$`d(L_g)(\mathfrak{g}_{\nu})` of the coadjoint stabilizer $`\mathfrak{g}_{\nu}` of {lean}`ν`, the
+tangent space of the coset $`g G_{\nu}`. -/
 theorem ker_bilinFormAt_leftInvariantKirillovForm (g : G) :
     LinearMap.ker (ν.leftInvariantKirillovForm.bilinFormAt g) =
       mulInvariantDistribution (lieAnnihilator ℝ (GroupLieAlgebra I G) ν).toSubmodule g := by
@@ -332,7 +352,7 @@ theorem ker_bilinFormAt_leftInvariantKirillovForm (g : G) :
   simpa only [mfderiv_inv_mul_mulInvariantVectorField] using h (mulInvariantVectorField η g)
 
 /-- The left-invariant Kirillov form depends additively on the covector:
-`σ_{ν + ν'} = σ_ν + σ_ν'`. -/
+$`\sigma_{\nu + \nu'} = \sigma_{\nu} + \sigma_{\nu}'`. -/
 theorem leftInvariantKirillovForm_add (ν' : Module.Dual ℝ (GroupLieAlgebra I G)) :
     (ν + ν').leftInvariantKirillovForm =
       ν.leftInvariantKirillovForm + ν'.leftInvariantKirillovForm := by
@@ -353,8 +373,8 @@ theorem mpullback_mul_left_leftInvariantKirillovForm (h : G) :
   rw [leftInvariantKirillovForm, map_neg, ← SmoothForm.mextDerivₗ_mpullback,
     mpullback_mul_left_leftInvariantForm]
 
-/-- Right translation by `h` pulls the left-invariant Kirillov form of `ν` back to that of the
-coadjoint translate `Ad*_h ν`. -/
+/-- Right translation by {lean}`h` pulls the left-invariant Kirillov form of {lean}`ν` back to that
+of the coadjoint translate $`\operatorname{Ad}^*_h \nu`. -/
 @[simp]
 theorem mpullback_mul_right_leftInvariantKirillovForm (h : G) :
     SmoothForm.mpullback (· * h) contMDiff_mul_right ν.leftInvariantKirillovForm =
@@ -362,17 +382,17 @@ theorem mpullback_mul_right_leftInvariantKirillovForm (h : G) :
   rw [leftInvariantKirillovForm, leftInvariantKirillovForm, map_neg,
     ← SmoothForm.mextDerivₗ_mpullback, mpullback_mul_right_leftInvariantForm]
 
-/-- Right translations by elements of the coadjoint stabilizer `G_ν` preserve the left-invariant
-Kirillov form of `ν`. -/
+/-- Right translations by elements of the coadjoint stabilizer $`G_{\nu}` preserve the
+left-invariant Kirillov form of {lean}`ν`. -/
 theorem mpullback_mul_right_leftInvariantKirillovForm_of_mem_stabilizer {h : G}
     (hh : h ∈ Representation.stabilizer (coadjointRepresentation ℝ I G) ν) :
     SmoothForm.mpullback (· * h) contMDiff_mul_right ν.leftInvariantKirillovForm =
       ν.leftInvariantKirillovForm := by
   rw [mpullback_mul_right_leftInvariantKirillovForm, Representation.mem_stabilizer.mp hh]
 
-/-- **The coadjoint orbit map is a moment map for the left-invariant Kirillov form.** For the action
-of `G` on itself by left multiplication, `g ↦ Ad*_g ν` is a coadjoint-equivariant moment map of
-the left-invariant Kirillov form of `ν`. -/
+/-- *The coadjoint orbit map is a moment map for the left-invariant Kirillov form.* For the action
+of {lean}`G` on itself by left multiplication, $`g \mapsto \operatorname{Ad}^*_g \nu` is a
+coadjoint-equivariant moment map of the left-invariant Kirillov form of {lean}`ν`. -/
 theorem isEquivariantMomentMap_leftInvariantKirillovForm [T2Space G] [I.Boundaryless] :
     ν.leftInvariantKirillovForm.IsEquivariantMomentMap
       fun g : G ↦ coadjointRepresentation ℝ I G g ν := by
@@ -394,8 +414,9 @@ variable {E' H' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E'] [FiniteDim
   [TopologicalSpace H'] {I' : ModelWithCorners ℝ E' H'}
   {K : Type*} [TopologicalSpace K] [ChartedSpace H' K] [Group K] [LieGroup I' ∞ K]
 
-/-- **Naturality of the left-invariant one-form.** A smooth homomorphism `φ : K → G` pulls the
-left-invariant one-form of `ν` back to the left-invariant one-form of `ν ∘ dφ`. -/
+/-- *Naturality of the left-invariant one-form.* A smooth homomorphism $`\varphi : K \to G` pulls
+the left-invariant one-form of {lean}`ν` back to the left-invariant one-form of
+$`\nu \circ d\varphi`. -/
 @[simp]
 theorem mpullback_leftInvariantForm (φ : ContMDiffMonoidMorphism I' I ∞ K G) :
     SmoothForm.mpullback φ φ.contMDiff_toFun ν.leftInvariantForm =
@@ -406,8 +427,9 @@ theorem mpullback_leftInvariantForm (φ : ContMDiffMonoidMorphism I' I ∞ K G) 
   ext v
   simp
 
-/-- **Naturality of the left-invariant Kirillov form.** A smooth homomorphism `φ : K → G` pulls the
-left-invariant Kirillov form of `ν` back to the left-invariant Kirillov form of `ν ∘ dφ`. -/
+/-- *Naturality of the left-invariant Kirillov form.* A smooth homomorphism $`\varphi : K \to G`
+pulls the left-invariant Kirillov form of {lean}`ν` back to the left-invariant Kirillov form of
+$`\nu \circ d\varphi`. -/
 @[simp]
 theorem mpullback_leftInvariantKirillovForm (φ : ContMDiffMonoidMorphism I' I ∞ K G) :
     SmoothForm.mpullback φ φ.contMDiff_toFun ν.leftInvariantKirillovForm =

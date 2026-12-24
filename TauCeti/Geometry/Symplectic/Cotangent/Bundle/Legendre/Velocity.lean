@@ -11,50 +11,59 @@ import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import TauCeti.Analysis.Calculus.SecondDerivative
 import TauCeti.Geometry.Manifold.VectorBundle.Tangent.Basic
 import TauCeti.Geometry.Manifold.VectorField.Regularity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lagrangians depending only on the velocity
 
-On a normed space `E`, viewed as a manifold modelled on itself, a tangent vector is a pair
-`(q, v)` of a position and a velocity. A function `f : E → 𝕜` defines the Lagrangian
-`L(q, v) = f(v)`, which does not depend on the position. Its Legendre map is
-`(q, v) ↦ (q, Df(v))` (`TauCeti.legendreMap_comp_snd`), its fibre Hessian at `(q, v)` is the second
-derivative `D²f(v)` (`TauCeti.fiberHessian_comp_snd`) and its energy is `Df(v)(v) - f(v)`
-(`TauCeti.lagrangianEnergy_comp_snd`). So `L` is regular exactly when every second derivative of
-`f` is invertible (`TauCeti.isRegularLagrangian_comp_snd_iff`), and hyperregular exactly when, in
-addition, the derivative `Df : E → E'` is a bijection
-(`TauCeti.isHyperregularLagrangian_comp_snd_iff`). Both conditions are needed: the image of the
-Legendre map consists of the covectors in the range of `Df` (`TauCeti.range_legendreMap_comp_snd`).
+On a normed space $`E`, viewed as a manifold modelled on itself, a tangent vector is a pair
+$`(q, v)` of a position and a velocity. A function $`f : E \to \mathbb{k}` defines the Lagrangian
+$`L(q, v) = f(v)`, which does not depend on the position. Its Legendre map is
+$`(q, v) \mapsto (q, Df(v))` ({forward}`TauCeti.legendreMap_comp_snd`), its fibre Hessian at
+$`(q, v)` is the second derivative $`D^2f(v)` ({forward}`TauCeti.fiberHessian_comp_snd`) and its
+energy is $`Df(v)(v) - f(v)` ({forward}`TauCeti.lagrangianEnergy_comp_snd`). So $`L` is regular
+exactly when every second derivative of $`f` is invertible
+({forward}`TauCeti.isRegularLagrangian_comp_snd_iff`), and hyperregular exactly when, in addition,
+the derivative $`Df : E \to E'` is a bijection
+({forward}`TauCeti.isHyperregularLagrangian_comp_snd_iff`). Both conditions are needed: the image of
+the Legendre map consists of the covectors in the range of $`Df`
+({forward}`TauCeti.range_legendreMap_comp_snd`).
 
-The example `L(q, v) = e^v` on the real line separates the two notions. Its fibre Hessian is
-`e^v > 0`, so it is regular (`TauCeti.isRegularLagrangian_exp_snd`), but its Legendre map
-`(q, v) ↦ (q, e^v)` misses every covector `p ≤ 0` (`TauCeti.range_legendreMap_exp_snd`). Hence it
-is not hyperregular (`TauCeti.not_isHyperregularLagrangian_exp_snd`), and the Hamiltonian
-`H = E_L ∘ FL⁻¹` is not defined on all of `T*ℝ`.
+The example $`L(q, v) = e^v` on the real line separates the two notions. Its fibre Hessian is
+$`e^v > 0`, so it is regular ({forward}`TauCeti.isRegularLagrangian_exp_snd`), but its Legendre map
+$`(q, v) \mapsto (q, e^v)` misses every covector $`p \le 0`
+({forward}`TauCeti.range_legendreMap_exp_snd`). Hence it is not hyperregular
+({forward}`TauCeti.not_isHyperregularLagrangian_exp_snd`), and the Hamiltonian
+$`H = E_L \circ FL^{-1}` is not defined on all of $`T\cdot\mathbb{R}`.
 
-For a smooth real Lagrangian `f(v)`, the Cartan two-form pairs the tangent vectors `(a, b)` and
-`(c, d)` of `TE` at `(q, v)` by `D²f(v)(d, a) - D²f(v)(b, c)`
-(`TauCeti.eval₂_cartanTwoForm_comp_snd`), and the differential of the energy sends `(c, d)` to
-`D²f(v)(d, v)` (`TauCeti.mvfderiv_lagrangianEnergy_comp_snd`). So the uniform motion
-`(q, v) ↦ (v, 0)` is a Lagrangian vector field of `f(v)`, with no regularity assumption
-(`TauCeti.isHamiltonianVectorField_lagrangianEnergy_comp_snd`).
+For a smooth real Lagrangian $`f(v)`, the Cartan two-form pairs the tangent vectors $`(a, b)` and
+$`(c, d)` of $`TE` at $`(q, v)` by $`D^2f(v)(d, a) - D^2f(v)(b, c)`
+({forward}`TauCeti.eval₂_cartanTwoForm_comp_snd`), and the differential of the energy sends
+$`(c, d)` to $`D^2f(v)(d, v)` ({forward}`TauCeti.mvfderiv_lagrangianEnergy_comp_snd`). So the
+uniform motion $`(q, v) \mapsto (v, 0)` is a Lagrangian vector field of $`f(v)`, with no regularity
+assumption ({forward}`TauCeti.isHamiltonianVectorField_lagrangianEnergy_comp_snd`).
 
 ## Main declarations
 
-* `TauCeti.legendreMap_comp_snd`, `TauCeti.fiberHessian_comp_snd`,
-  `TauCeti.lagrangianEnergy_comp_snd`: the Legendre map, fibre Hessian and energy of `f(v)`.
-* `TauCeti.isRegularLagrangian_comp_snd_iff`, `TauCeti.isHyperregularLagrangian_comp_snd_iff`:
-  regularity and hyperregularity of `f(v)` in terms of `f`.
-* `TauCeti.eval₂_cartanTwoForm_comp_snd`, `TauCeti.mvfderiv_lagrangianEnergy_comp_snd`: the
-  Cartan two-form and the differential of the energy of a real Lagrangian `f(v)`.
-* `TauCeti.isHamiltonianVectorField_lagrangianEnergy_comp_snd`: uniform motion is a Lagrangian
-  vector field of `f(v)`.
-* `TauCeti.isRegularLagrangian_exp_snd`, `TauCeti.not_isHyperregularLagrangian_exp_snd`: `e^v` is
-  regular but not hyperregular.
+* {forward}`TauCeti.legendreMap_comp_snd`, {forward}`TauCeti.fiberHessian_comp_snd`,
+  {forward}`TauCeti.lagrangianEnergy_comp_snd`: the Legendre map, fibre Hessian and energy of
+  $`f(v)`.
+* {forward}`TauCeti.isRegularLagrangian_comp_snd_iff`,
+  {forward}`TauCeti.isHyperregularLagrangian_comp_snd_iff`: regularity and hyperregularity of
+  $`f(v)` in terms of $`f`.
+* {forward}`TauCeti.eval₂_cartanTwoForm_comp_snd`,
+  {forward}`TauCeti.mvfderiv_lagrangianEnergy_comp_snd`: the Cartan two-form and the differential of
+  the energy of a real Lagrangian $`f(v)`.
+* {forward}`TauCeti.isHamiltonianVectorField_lagrangianEnergy_comp_snd`: uniform motion is a
+  Lagrangian vector field of $`f(v)`.
+* {forward}`TauCeti.isRegularLagrangian_exp_snd`,
+  {forward}`TauCeti.not_isHyperregularLagrangian_exp_snd`: $`e^v` is regular but not hyperregular.
 
 ## References
 
-* J. E. Marsden, T. S. Ratiu, *Introduction to Mechanics and Symmetry*, 2nd ed., Texts in Applied
+* J. E. Marsden, T. S. Ratiu, _Introduction to Mechanics and Symmetry_, 2nd ed., Texts in Applied
   Mathematics 17, Springer, 1999, Section 7.4.
 -/
 
@@ -72,8 +81,8 @@ section VectorSpace
 variable {𝕜 E : Type*} [NontriviallyNormedField 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜 E]
   (f : E → 𝕜)
 
-/-- The Legendre map of a Lagrangian `f(v)` depending only on the velocity is
-`(q, v) ↦ (q, Df(v))`. -/
+/-- The Legendre map of a Lagrangian $`f(v)` depending only on the velocity is
+$`(q, v) \mapsto (q, Df(v))`. -/
 @[simp]
 theorem legendreMap_comp_snd (v : TangentBundle 𝓘(𝕜, E) E) :
     legendreMap (fun v : TangentBundle 𝓘(𝕜, E) E ↦ f v.snd) v =
@@ -81,14 +90,14 @@ theorem legendreMap_comp_snd (v : TangentBundle 𝓘(𝕜, E) E) :
   -- On the fibre over `v.proj` the Lagrangian is `w ↦ f w`, which is `f` itself.
   legendreMap_def _ v
 
-/-- The fibre Hessian of a Lagrangian `f(v)` depending only on the velocity is the second
-derivative of `f`. -/
+/-- The fibre Hessian of a Lagrangian $`f(v)` depending only on the velocity is the second
+derivative of {lean}`f`. -/
 @[simp]
 theorem fiberHessian_comp_snd (v : TangentBundle 𝓘(𝕜, E) E) :
     fiberHessian (fun v : TangentBundle 𝓘(𝕜, E) E ↦ f v.snd) v = fderiv 𝕜 (fderiv 𝕜 f) v.snd :=
   fiberHessian_def _ v
 
-/-- The energy of a Lagrangian `f(v)` depending only on the velocity is `Df(v)(v) - f(v)`. -/
+/-- The energy of a Lagrangian $`f(v)` depending only on the velocity is $`Df(v)(v) - f(v)`. -/
 @[simp]
 theorem lagrangianEnergy_comp_snd (v : TangentBundle 𝓘(𝕜, E) E) :
     lagrangianEnergy (fun v : TangentBundle 𝓘(𝕜, E) E ↦ f v.snd) v = fderiv 𝕜 f v.snd v.snd - f
@@ -98,16 +107,16 @@ theorem lagrangianEnergy_comp_snd (v : TangentBundle 𝓘(𝕜, E) E) :
   -- `TangentSpace 𝓘(𝕜, E) v.proj →L[𝕜] 𝕜`, which are `E` and `E →L[𝕜] 𝕜` by definition.
   rfl
 
-/-- A Lagrangian `f(v)` depending only on the velocity is regular exactly when every second
-derivative of `f` is invertible. -/
+/-- A Lagrangian $`f(v)` depending only on the velocity is regular exactly when every second
+derivative of {lean}`f` is invertible. -/
 theorem isRegularLagrangian_comp_snd_iff :
     IsRegularLagrangian (fun v : TangentBundle 𝓘(𝕜, E) E ↦ f v.snd) ↔
       ∀ w : E, (fderiv 𝕜 (fderiv 𝕜 f) w).IsInvertible := by
   simp only [isRegularLagrangian_iff, fiberHessian_comp_snd]
   exact ⟨fun h w ↦ h (TotalSpace.mk' E 0 w), fun h v ↦ h v.snd⟩
 
-/-- The Legendre map of a Lagrangian `f(v)` depending only on the velocity takes as values the
-covectors in the range of the derivative `Df : E → E'`, at every base point. -/
+/-- The Legendre map of a Lagrangian $`f(v)` depending only on the velocity takes as values the
+covectors in the range of the derivative $`Df : E \to E'`, at every base point. -/
 theorem range_legendreMap_comp_snd :
     range (legendreMap fun v : TangentBundle 𝓘(𝕜, E) E ↦ f v.snd) =
       {z | z.snd ∈ range (fderiv 𝕜 f)} := by
@@ -120,8 +129,8 @@ theorem range_legendreMap_comp_snd :
     -- `TangentSpace 𝓘(𝕜, E) z.proj` and its dual are `E` and `E →L[𝕜] 𝕜` by definition.
     exact CotangentBundle.ext rfl fun u ↦ DFunLike.congr_fun hw u
 
-/-- The Legendre map of a Lagrangian `f(v)` depending only on the velocity is injective exactly
-when the derivative `Df : E → E'` is. -/
+/-- The Legendre map of a Lagrangian $`f(v)` depending only on the velocity is injective exactly
+when the derivative $`Df : E \to E'` is. -/
 theorem injective_legendreMap_comp_snd_iff :
     Injective (legendreMap fun v : TangentBundle 𝓘(𝕜, E) E ↦ f v.snd) ↔
       Injective (fderiv 𝕜 f) := by
@@ -139,8 +148,8 @@ theorem injective_legendreMap_comp_snd_iff :
     obtain rfl : w = w' := h (TotalSpace.mk_inj.1 hvv' :)
     rfl
 
-/-- The Legendre map of a Lagrangian `f(v)` depending only on the velocity is surjective exactly
-when the derivative `Df : E → E'` is. -/
+/-- The Legendre map of a Lagrangian $`f(v)` depending only on the velocity is surjective exactly
+when the derivative $`Df : E \to E'` is. -/
 theorem surjective_legendreMap_comp_snd_iff :
     Surjective (legendreMap fun v : TangentBundle 𝓘(𝕜, E) E ↦ f v.snd) ↔
       Surjective (fderiv 𝕜 f) := by
@@ -148,8 +157,8 @@ theorem surjective_legendreMap_comp_snd_iff :
   simp only [← range_eq_univ, range_legendreMap_comp_snd, eq_univ_iff_forall]
   exact ⟨fun h p ↦ h (TotalSpace.mk' (E →L[𝕜] 𝕜) (0 : E) p), fun h z ↦ h z.snd⟩
 
-/-- A Lagrangian `f(v)` depending only on the velocity is hyperregular exactly when every second
-derivative of `f` is invertible and the derivative `Df : E → E'` is a bijection. -/
+/-- A Lagrangian $`f(v)` depending only on the velocity is hyperregular exactly when every second
+derivative of {lean}`f` is invertible and the derivative $`Df : E \to E'` is a bijection. -/
 theorem isHyperregularLagrangian_comp_snd_iff :
     IsHyperregularLagrangian (fun v : TangentBundle 𝓘(𝕜, E) E ↦ f v.snd) ↔
       (∀ w : E, (fderiv 𝕜 (fderiv 𝕜 f) w).IsInvertible) ∧ Bijective (fderiv 𝕜 f) := by
@@ -161,21 +170,21 @@ theorem isHyperregularLagrangian_comp_snd_iff :
 
 end VectorSpace
 
-/-! ### The Cartan two-form and the energy of a real Lagrangian `f(v)` -/
+/-! ### The Cartan two-form and the energy of a real Lagrangian $`f(v)` -/
 
 section Real
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {f : E → ℝ}
 
-/-- The charts of `TE` read a tangent vector `v ∈ T_q E` as the pair `(q, v)`, so a Lagrangian
-`f(v)` reads as `(q, v) ↦ f(v)` in every chart. -/
+/-- The charts of $`TE` read a tangent vector $`v \in T_q E` as the pair $`(q, v)`, so a Lagrangian
+$`f(v)` reads as $`(q, v) \mapsto f(v)` in every chart. -/
 private theorem comp_extChartAt_symm_comp_snd (f : E → ℝ) (v : TangentBundle 𝓘(ℝ, E) E) :
     ((fun v : TangentBundle 𝓘(ℝ, E) E ↦ f v.snd) ∘ (extChartAt 𝓘(ℝ, E).tangent v).symm) =
       fun y : E × E ↦ f y.2 :=
   funext fun y ↦ by rw [Function.comp_apply, TangentBundle.extChartAt_modelSpace_symm_apply]
 
-/-- The Legendre map `(q, v) ↦ (q, Df(v))` of `(q, v) ↦ f(v)` on `E × E` has derivative
-`(a, b) ↦ (a, D²f(v) b)` at `(q, v)`. -/
+/-- The Legendre map $`(q, v) \mapsto (q, Df(v))` of $`(q, v) \mapsto f(v)` on $`E \times E` has
+derivative $`(a, b) \mapsto (a, D^2f(v) b)` at $`(q, v)`. -/
 private theorem hasFDerivAt_linearLegendreMap_comp_snd (hf : ContDiff ℝ ∞ f) (y : E × E) :
     HasFDerivAt (linearLegendreMap fun y : E × E ↦ f y.2)
       ((ContinuousLinearMap.fst ℝ E E).prod
@@ -186,9 +195,9 @@ private theorem hasFDerivAt_linearLegendreMap_comp_snd (hf : ContDiff ℝ ∞ f)
   exact hasFDerivAt_fst.prodMk ((((hf.fderiv_right (m := 1) (by simp)).differentiable
     one_ne_zero) y.2).hasFDerivAt.comp y hasFDerivAt_snd)
 
-/-- **The Cartan two-form of a Lagrangian depending only on the velocity.** On a normed space,
-for a smooth Lagrangian `f(v)`, the Cartan two-form at `(q, v)` pairs the tangent vectors
-`X = (a, b)` and `W = (c, d)` of `TE` by `ω_L(X, W) = D²f(v)(d, a) - D²f(v)(b, c)`. -/
+/-- *The Cartan two-form of a Lagrangian depending only on the velocity.* On a normed space,
+for a smooth Lagrangian $`f(v)`, the Cartan two-form at $`(q, v)` pairs the tangent vectors
+$`X = (a, b)` and $`W = (c, d)` of $`TE` by $`\omega_L(X, W) = D^2f(v)(d, a) - D^2f(v)(b, c)`. -/
 theorem eval₂_cartanTwoForm_comp_snd
     (hL : ContMDiff 𝓘(ℝ, E).tangent 𝓘(ℝ, ℝ) ∞ fun v : TangentBundle 𝓘(ℝ, E) E ↦ f v.snd)
     (v : TangentBundle 𝓘(ℝ, E) E) (X W : TangentSpace 𝓘(ℝ, E).tangent v) :
@@ -203,10 +212,10 @@ theorem eval₂_cartanTwoForm_comp_snd
   -- `TangentSpace` synonym, which blocks rewriting with it.
   exact strongDualCotangentSymplecticForm_apply _ _
 
-/-- **The differential of the energy of a Lagrangian depending only on the velocity.** On a
-normed space, for a smooth Lagrangian `f(v)`, the differential of the energy
-`E_L(q, v) = Df(v)(v) - f(v)` at `(q, v)` sends the tangent vector `W = (c, d)` of `TE` to
-`D²f(v)(d, v)`. -/
+/-- *The differential of the energy of a Lagrangian depending only on the velocity.* On a
+normed space, for a smooth Lagrangian $`f(v)`, the differential of the energy
+$`E_L(q, v) = Df(v)(v) - f(v)` at $`(q, v)` sends the tangent vector $`W = (c, d)` of $`TE` to
+$`D^2f(v)(d, v)`. -/
 theorem mvfderiv_lagrangianEnergy_comp_snd
     (hL : ContMDiff 𝓘(ℝ, E).tangent 𝓘(ℝ, ℝ) ∞ fun v : TangentBundle 𝓘(ℝ, E) E ↦ f v.snd)
     (v : TangentBundle 𝓘(ℝ, E) E) (W : TangentSpace 𝓘(ℝ, E).tangent v) :
@@ -227,10 +236,10 @@ theorem mvfderiv_lagrangianEnergy_comp_snd
   exact ContinuousLinearMap.flip_apply
     (fderiv ℝ (fderiv ℝ f) v.snd ∘L ContinuousLinearMap.snd ℝ E E) (W : E × E) v.snd
 
-/-- **Uniform motion is Lagrangian for a Lagrangian depending only on the velocity.** On a normed
-space, for a smooth Lagrangian `f(v)` that does not depend on the position, the uniform motion
-`(q, v) ↦ (v, 0)` is a Hamiltonian vector field of the energy for the Cartan two-form. No
-regularity of `f` is needed. -/
+/-- *Uniform motion is Lagrangian for a Lagrangian depending only on the velocity.* On a normed
+space, for a smooth Lagrangian $`f(v)` that does not depend on the position, the uniform motion
+$`(q, v) \mapsto (v, 0)` is a Hamiltonian vector field of the energy for the Cartan two-form. No
+regularity of {lean}`f` is needed. -/
 theorem isHamiltonianVectorField_lagrangianEnergy_comp_snd
     (hL : ContMDiff 𝓘(ℝ, E).tangent 𝓘(ℝ, ℝ) ∞ fun v : TangentBundle 𝓘(ℝ, E) E ↦ f v.snd) :
     (cartanTwoForm _ hL).IsHamiltonianVectorField
@@ -245,7 +254,7 @@ end Real
 
 section Exp
 
-/-- **`L(q, v) = e^v` is regular**: its fibre Hessian is `e^v`, which is never zero. -/
+/-- *$`L(q, v) = e^v` is regular*: its fibre Hessian is $`e^v`, which is never zero. -/
 theorem isRegularLagrangian_exp_snd :
     IsRegularLagrangian (fun v : TangentBundle 𝓘(ℝ, ℝ) ℝ ↦ Real.exp v.snd) := by
   rw [isRegularLagrangian_comp_snd_iff]
@@ -254,8 +263,8 @@ theorem isRegularLagrangian_exp_snd :
     Real.iter_deriv_exp]
   exact Real.exp_ne_zero w
 
-/-- The Legendre map `(q, v) ↦ (q, e^v)` of `L(q, v) = e^v` takes as values exactly the positive
-covectors: those `p` with `p(1) > 0`. -/
+/-- The Legendre map $`(q, v) \mapsto (q, e^v)` of $`L(q, v) = e^v` takes as values exactly the
+positive covectors: those $`p` with $`p(1) > 0`. -/
 theorem range_legendreMap_exp_snd :
     range (legendreMap fun v : TangentBundle 𝓘(ℝ, ℝ) ℝ ↦ Real.exp v.snd) =
       {z | 0 < z.snd (1 : ℝ)} := by
@@ -272,8 +281,9 @@ theorem range_legendreMap_exp_snd :
     -- The sides differ only in the fibre type `TangentSpace 𝓘(ℝ, ℝ) z.proj`, which is `ℝ`.
     exact Real.exp_log hz
 
-/-- **`L(q, v) = e^v` is not hyperregular**: its Legendre map `(q, v) ↦ (q, e^v)` misses the
-covectors `p ≤ 0`, so it is not onto `T*ℝ`, and `H = E_L ∘ FL⁻¹` is not defined on `T*ℝ`. -/
+/-- *$`L(q, v) = e^v` is not hyperregular*: its Legendre map $`(q, v) \mapsto (q, e^v)` misses the
+covectors $`p \le 0`, so it is not onto $`T\cdot\mathbb{R}`, and $`H = E_L \circ FL^{-1}` is not
+defined on $`T\cdot\mathbb{R}`. -/
 theorem not_isHyperregularLagrangian_exp_snd :
     ¬IsHyperregularLagrangian (fun v : TangentBundle 𝓘(ℝ, ℝ) ℝ ↦ Real.exp v.snd) := by
   intro h

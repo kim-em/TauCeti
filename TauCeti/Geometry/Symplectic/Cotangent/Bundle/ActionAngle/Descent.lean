@@ -8,24 +8,27 @@ module
 public import TauCeti.Geometry.Manifold.Submersion.Basic
 public import TauCeti.Geometry.Symplectic.Cotangent.Bundle.ActionAngle.Basic
 import TauCeti.Geometry.Symplectic.Cotangent.Bundle.ActionAngle.RegularValue
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Regularity of actions that factor through a projection
 
-Let `Φ : M → T*Tⁿ` be a map into the cotangent bundle of the torus and `π : M → B` a projection.
-Suppose its actions `I = TauCeti.CotangentBundle.torusActions` satisfy `I ∘ Φ = a ∘ π`.
-We study the induced map `a : B → ℝⁿ`.
+Let $`\Phi : M \to T\cdot T^n` be a map into the cotangent bundle of the torus and $`\pi : M \to B`
+a projection. Suppose its actions {forward_lean}`I = TauCeti.CotangentBundle.torusActions` satisfy
+$`I \circ \Phi = a \circ \pi`. We study the induced map $`a : B \to \mathbb{R}^n`.
 
-* `TauCeti.CotangentBundle.isOpenMap_of_actionAngle` establishes openness of `a` when `Φ` is open
-  and `π` is a continuous surjection.
-* `Topology.IsQuotientMap.not_exists_actionAngle_of_compactSpace` rules out such a factorization
-  for a continuous open `Φ` with at least one action and a quotient map onto a nonempty compact
-  base. The image of `a` would be both open and compact.
-* `Manifold.IsSubmersion.contMDiffAt_of_actionAngle` and
-  `Manifold.IsSubmersion.contMDiff_of_actionAngle` give `C^n` regularity of `a` on the image of
-  a `C^n` submersion with boundaryless source model, hence on the whole base for a surjection,
-  provided `Φ` is `C^n`.
-* `Manifold.IsSubmersionAt.finiteDimensional_of_actionAngle` recovers finite-dimensional
+* {forward}`TauCeti.CotangentBundle.isOpenMap_of_actionAngle` establishes openness of $`a` when
+  $`\Phi` is open and $`\pi` is a continuous surjection.
+* {forward}`Topology.IsQuotientMap.not_exists_actionAngle_of_compactSpace` rules out such a
+  factorization for a continuous open $`\Phi` with at least one action and a quotient map onto a
+  nonempty compact base. The image of $`a` would be both open and compact.
+* {forward}`Manifold.IsSubmersion.contMDiffAt_of_actionAngle` and
+  {forward}`Manifold.IsSubmersion.contMDiff_of_actionAngle` give $`C^n` regularity of $`a` on the
+  image of a $`C^n` submersion with boundaryless source model, hence on the whole base for a
+  surjection, provided $`\Phi` is $`C^n`.
+* {forward}`Manifold.IsSubmersionAt.finiteDimensional_of_actionAngle` recovers finite-dimensional
   models for both manifolds from a local diffeomorphism and a submersion at a single point.
 -/
 
@@ -57,7 +60,7 @@ theorem isOpenMap_of_actionAngle (hπ : Continuous π)
   rw [← torusActions_comp_eq_of_actionAngle p hΦa]
   exact (isSubmersion_torusActions (ι := ι) p).isOpenMap.comp hopen
 
-/-- **No action–angle coordinates over a compact base.** For a quotient map onto a nonempty
+/-- *No action–angle coordinates over a compact base.* For a quotient map onto a nonempty
 compact base, the actions of a continuous open map cannot descend to the base if there is at
 least one action. Their range would be both open and compact in a positive-dimensional vector
 space. This applies in particular to every surjective submersion with boundaryless source. -/
@@ -81,9 +84,10 @@ variable {E H F H' : Type*}
   {J : ModelWithCorners ℝ F H'} [ChartedSpace H' B]
 
 omit [DecidableEq ι] in
-/-- A local diffeomorphism to the torus cotangent bundle at `x` gives a locally compact open
-neighbourhood of `x`, so the source model is finite-dimensional. The normal form of a submersion
-at `x` then exhibits the base model as a quotient. Both maps may have regularity zero. -/
+/-- A local diffeomorphism to the torus cotangent bundle at {lean}`x` gives a locally compact open
+neighbourhood of {lean}`x`, so the source model is finite-dimensional. The normal form of a
+submersion at {lean}`x` then exhibits the base model as a quotient. Both maps may have regularity
+zero. -/
 theorem _root_.Manifold.IsSubmersionAt.finiteDimensional_of_actionAngle {n k : ℕ∞ω} {x : M}
     (hπ : Manifold.IsSubmersionAt I J n π x)
     (hΦ : IsLocalDiffeomorphAt I
@@ -106,8 +110,9 @@ variable [I.Boundaryless] {n : ℕ∞} (hπ : Manifold.IsSubmersion I J n π) (h
 
 include hπ hΦa hΦm
 
-/-- If the actions of a `C^n` map `Φ` factor through a `C^n` submersion `π` with boundaryless
-source model, the induced actions are `C^n` at each point in the image of `π`. -/
+/-- If the actions of a $`C^n` map {lean}`Φ` factor through a $`C^n` submersion {lean}`π` with
+boundaryless source model, the induced actions are $`C^n` at each point in the image of {lean}`π`.
+-/
 theorem _root_.Manifold.IsSubmersion.contMDiffAt_of_actionAngle (b : B) (hb : b ∈ range π) :
     ContMDiffAt J 𝓘(ℝ, ι → ℝ) n a b := by
   obtain ⟨y, rfl⟩ := hb
@@ -116,8 +121,8 @@ theorem _root_.Manifold.IsSubmersion.contMDiffAt_of_actionAngle (b : B) (hb : b 
   exact ((contMDiff_torusActions (ι := ι) p).of_le (m := n) ENat.LEInfty.out).comp hΦm y
 
 include hsurj in
-/-- If the actions of a `C^n` map factor through a surjective `C^n` submersion with boundaryless
-source model, the induced map on the base is `C^n`. -/
+/-- If the actions of a $`C^n` map factor through a surjective $`C^n` submersion with boundaryless
+source model, the induced map on the base is $`C^n`. -/
 theorem _root_.Manifold.IsSubmersion.contMDiff_of_actionAngle : ContMDiff J 𝓘(ℝ, ι → ℝ) n a :=
   fun b ↦ hπ.contMDiffAt_of_actionAngle p hΦa hΦm b (hsurj b)
 

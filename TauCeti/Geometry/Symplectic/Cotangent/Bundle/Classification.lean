@@ -8,46 +8,51 @@ module
 public import TauCeti.Geometry.Symplectic.Cotangent.Bundle.EulerField
 public import TauCeti.Geometry.Symplectic.Cotangent.Bundle.Lift
 import TauCeti.Topology.FiberBundle.Separation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Liouville-preserving diffeomorphisms of cotangent bundles are cotangent lifts
 
-The cotangent lift `T*h : (x, p) ↦ (h x, p ∘ (dh_x)⁻¹)` of a smooth diffeomorphism `h : M → N`
-pulls the Liouville form `λ_N` back to `λ_M` (`Diffeomorph.mpullback_cotangent_liouvilleForm`).
-This file proves the converse: on Hausdorff manifolds without boundary, every smooth
-diffeomorphism `ψ : T*M → T*N` with `ψ^* λ_N = λ_M` is the cotangent lift of a unique smooth
-diffeomorphism `M → N` (`Diffeomorph.existsUnique_cotangent_eq_of_mpullback_liouvilleForm`).
-Together with the naturality of `λ`, this characterizes cotangent lifts among diffeomorphisms
-of cotangent bundles (`Diffeomorph.exists_cotangent_eq_iff_mpullback_liouvilleForm`).
+The cotangent lift $`T^*h : (x, p) \mapsto (h(x), p \circ (dh_x)^{-1})` of a smooth diffeomorphism
+$`h : M \to N` pulls the Liouville form $`\lambda_N` back to $`\lambda_M`
+({name}`Diffeomorph.mpullback_cotangent_liouvilleForm`). This file proves the converse: on Hausdorff
+manifolds without boundary, every smooth diffeomorphism $`\psi : T\cdot M \to T\cdot N` with
+$`\psi^* \lambda_N = \lambda_M` is the cotangent lift of a unique smooth diffeomorphism $`M \to N`
+({forward}`Diffeomorph.existsUnique_cotangent_eq_of_mpullback_liouvilleForm`). Together with the
+naturality of $`\lambda`, this characterizes cotangent lifts among diffeomorphisms of cotangent
+bundles ({forward}`Diffeomorph.exists_cotangent_eq_iff_mpullback_liouvilleForm`).
 
 The statement is about the full cotangent bundle, including the zero section. The argument has
 two steps.
 
-* **Fibres go to fibres.** A Liouville-preserving `ψ` commutes with the positive fibre
-  dilations (`Diffeomorph.apply_mk_smul_of_mpullback_liouvilleForm`). Letting the dilation factor
-  tend to `0` and using continuity of `ψ` at the zero section, `ψ` sends the zero covector over
-  `x` to the zero covector over the base point of `ψ (x, p)`, for every covector `p` at `x`
-  (`Diffeomorph.apply_mk_zero_of_mpullback_liouvilleForm`). So `ψ` covers the base map
-  `f x = π (ψ (x, 0))`, and it maps the zero section onto the zero section. The same holds for
-  `ψ⁻¹`, so `f` is a diffeomorphism.
-* **The covector is determined.** Since `π_N ∘ ψ = f ∘ π_M`, the identity `ψ^* λ_N = λ_M`
-  evaluated on a tangent vector of `T*M` over `v ∈ T_x M` reads `(ψ (x, p)) (df_x v) = p v`. Every
-  `v` lifts, since the projection has surjective derivative (`Bundle.mfderiv_proj_surjective`).
-  Hence `ψ (x, p) = (f x, p ∘ (df_x)⁻¹)`; in particular `ψ` is linear on fibres.
+* *Fibres go to fibres.* A Liouville-preserving $`\psi` commutes with the positive fibre dilations
+  ({name}`Diffeomorph.apply_mk_smul_of_mpullback_liouvilleForm`). Letting the dilation factor tend
+  to $`0` and using continuity of $`\psi` at the zero section, $`\psi` sends the zero covector over
+  $`x` to the zero covector over the base point of $`\psi (x, p)`, for every covector $`p` at $`x`
+  ({forward}`Diffeomorph.apply_mk_zero_of_mpullback_liouvilleForm`). So $`\psi` covers the base map
+  $`f x = \pi (\psi (x, 0))`, and it maps the zero section onto the zero section. The same holds for
+  $`\psi^{-1}`, so $`f` is a diffeomorphism.
+* *The covector is determined.* Since $`\pi_N \circ \psi = f \circ \pi_M`, the identity
+  $`\psi^* \lambda_N = \lambda_M` evaluated on a tangent vector of $`T\cdot M` over $`v \in T_x M`
+  reads $`(\psi (x, p)) (df_x v) = p v`. Every $`v` lifts, since the projection has surjective
+  derivative ({name}`Bundle.mfderiv_proj_surjective`). Hence
+  $`\psi (x, p) = (f x, p \circ (df_x)^{-1})`; in particular $`\psi` is linear on fibres.
 
 ## Main results
 
-* `Diffeomorph.apply_mk_zero_of_mpullback_liouvilleForm`: a Liouville-preserving diffeomorphism
-  sends the zero covector over the base point of `z` to the zero covector over the base point of
-  `ψ z`.
-* `Diffeomorph.existsUnique_cotangent_eq_of_mpullback_liouvilleForm`: a Liouville-preserving
-  diffeomorphism is the cotangent lift of a unique diffeomorphism of the bases.
-* `Diffeomorph.exists_cotangent_eq_iff_mpullback_liouvilleForm`: a diffeomorphism of cotangent
-  bundles is a cotangent lift exactly when it preserves the Liouville forms.
+* {forward}`Diffeomorph.apply_mk_zero_of_mpullback_liouvilleForm`: a Liouville-preserving
+  diffeomorphism sends the zero covector over the base point of $`z` to the zero covector over the
+  base point of $`\psi z`.
+* {forward}`Diffeomorph.existsUnique_cotangent_eq_of_mpullback_liouvilleForm`: a
+  Liouville-preserving diffeomorphism is the cotangent lift of a unique diffeomorphism of the bases.
+* {forward}`Diffeomorph.exists_cotangent_eq_iff_mpullback_liouvilleForm`: a diffeomorphism of
+  cotangent bundles is a cotangent lift exactly when it preserves the Liouville forms.
 
 ## References
 
-* A. Cannas da Silva, *Lectures on Symplectic Geometry*, Lecture Notes in Mathematics 1764,
+* A. Cannas da Silva, _Lectures on Symplectic Geometry_, Lecture Notes in Mathematics 1764,
   Springer, 2001, Lecture 2 (lifts of diffeomorphisms) and its exercises.
 -/
 
@@ -69,9 +74,9 @@ variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSp
   {J : ModelWithCorners ℝ F H'} {N : Type*} [TopologicalSpace N] [ChartedSpace H' N]
   [IsManifold J ∞ N]
 
-/-- A diffeomorphism `ψ` of cotangent bundles pulling `λ_N` back to `λ_M` and covering a map
-`f` of the bases (automatically smooth) sends a covector `p` at `x` to a covector `q` at `f x`
-with `q (df_x v) = p v` for every tangent vector `v` at `x`. -/
+/-- A diffeomorphism {lean}`ψ` of cotangent bundles pulling $`\lambda_N` back to $`\lambda_M` and
+covering a map {lean}`f` of the bases (automatically smooth) sends a covector $`p` at $`x` to a
+covector $`q` at $`f(x)` with $`q(df_x(v)) = p(v)` for every tangent vector {lean}`v` at $`x`. -/
 private theorem snd_apply_mfderiv_of_proj_apply_eq
     (ψ : CotangentBundle I M ≃ₘ⟮I.prod 𝓘(ℝ, E →L[ℝ] ℝ), J.prod 𝓘(ℝ, F →L[ℝ] ℝ)⟯
       CotangentBundle J N)
@@ -88,10 +93,11 @@ section Base
 
 variable [T2Space N] [J.Boundaryless]
 
-/-- **Liouville-preserving diffeomorphisms preserve the zero section and the fibres.** Let
-`ψ : T*M → T*N` be a diffeomorphism pulling `λ_N` back to `λ_M`. For every covector `z`, `ψ` sends
-the zero covector over the base point of `z` to the zero covector over the base point of `ψ z`.
-In particular the base point of `ψ z` depends only on that of `z`. -/
+/-- *Liouville-preserving diffeomorphisms preserve the zero section and the fibres.* Let
+$`\psi : T\cdot M \to T\cdot N` be a diffeomorphism pulling $`\lambda_N` back to $`\lambda_M`. For
+every covector {lean}`z`, {lean}`ψ` sends the zero covector over the base point of {lean}`z` to the
+zero covector over the base point of {lean}`ψ z`. In particular the base point of {lean}`ψ z`
+depends only on that of {lean}`z`. -/
 theorem apply_mk_zero_of_mpullback_liouvilleForm
     (ψ : CotangentBundle I M ≃ₘ⟮I.prod 𝓘(ℝ, E →L[ℝ] ℝ), J.prod 𝓘(ℝ, F →L[ℝ] ℝ)⟯
       CotangentBundle J N)
@@ -119,8 +125,8 @@ theorem apply_mk_zero_of_mpullback_liouvilleForm
 
 variable [T2Space M] [I.Boundaryless]
 
-/-- The base diffeomorphism `x ↦ π (ψ (x, 0))` of a Liouville-preserving diffeomorphism of
-cotangent bundles; its inverse is the base map of `ψ⁻¹`. -/
+/-- The base diffeomorphism $`x \mapsto \pi (\psi (x, 0))` of a Liouville-preserving diffeomorphism
+of cotangent bundles; its inverse is the base map of $`\psi^{-1}`. -/
 private def baseDiffeomorph
     (ψ : CotangentBundle I M ≃ₘ⟮I.prod 𝓘(ℝ, E →L[ℝ] ℝ), J.prod 𝓘(ℝ, F →L[ℝ] ℝ)⟯
       CotangentBundle J N)
@@ -158,10 +164,10 @@ private theorem cotangent_baseDiffeomorph
     ((snd_apply_mfderiv_of_proj_apply_eq ψ hψ hproj z _).symm.trans
       (congrArg (ψ z).snd (h.mfderiv_apply_mfderiv_symm_apply (by simp) z.proj v)))
 
-/-- **Liouville-preserving diffeomorphisms of cotangent bundles are cotangent lifts.** On
-Hausdorff manifolds without boundary, a smooth diffeomorphism `ψ : T*M → T*N` with
-`ψ^* λ_N = λ_M` is the cotangent lift of a unique smooth diffeomorphism `h : M → N`. Since the
-lift covers `h`, necessarily `h x = π (ψ (x, 0))`. -/
+/-- *Liouville-preserving diffeomorphisms of cotangent bundles are cotangent lifts.* On Hausdorff
+manifolds without boundary, a smooth diffeomorphism $`\psi : T\cdot M \to T\cdot N` with
+$`\psi^* \lambda_N = \lambda_M` is the cotangent lift of a unique smooth diffeomorphism
+$`h : M \to N`. Since the lift covers $`h`, necessarily $`h x = \pi (\psi (x, 0))`. -/
 theorem existsUnique_cotangent_eq_of_mpullback_liouvilleForm
     (ψ : CotangentBundle I M ≃ₘ⟮I.prod 𝓘(ℝ, E →L[ℝ] ℝ), J.prod 𝓘(ℝ, F →L[ℝ] ℝ)⟯
       CotangentBundle J N)
@@ -170,9 +176,9 @@ theorem existsUnique_cotangent_eq_of_mpullback_liouvilleForm
   ⟨baseDiffeomorph ψ hψ, cotangent_baseDiffeomorph ψ hψ, fun _ hh ↦
     cotangent_injective (hh.trans (cotangent_baseDiffeomorph ψ hψ).symm)⟩
 
-/-- **Characterization of cotangent lifts.** On Hausdorff manifolds without boundary, a smooth
-diffeomorphism `ψ : T*M → T*N` is the cotangent lift of a smooth diffeomorphism `M → N` exactly
-when it pulls the Liouville form `λ_N` back to `λ_M`. -/
+/-- *Characterization of cotangent lifts.* On Hausdorff manifolds without boundary, a smooth
+diffeomorphism $`\psi : T\cdot M \to T\cdot N` is the cotangent lift of a smooth diffeomorphism
+$`M \to N` exactly when it pulls the Liouville form $`\lambda_N` back to $`\lambda_M`. -/
 theorem exists_cotangent_eq_iff_mpullback_liouvilleForm
     (ψ : CotangentBundle I M ≃ₘ⟮I.prod 𝓘(ℝ, E →L[ℝ] ℝ), J.prod 𝓘(ℝ, F →L[ℝ] ℝ)⟯
       CotangentBundle J N) :

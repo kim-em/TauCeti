@@ -10,78 +10,87 @@ public import TauCeti.Geometry.Symplectic.Hamiltonian.MomentMap.Comoment
 import TauCeti.Geometry.Symplectic.Hamiltonian.Manifold.Naturality
 import TauCeti.Geometry.Symplectic.Manifold.Plane
 import TauCeti.Geometry.Symplectic.Manifold.Rescale
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The coadjoint orbits of Nil as Hamiltonian planes
 
-Write `X`, `Y`, `Z` for the coordinate generators of the Lie algebra `𝔫` of the real Heisenberg
-group `Nil`, `ξ = (s, t, u)` for the coordinates of `ξ = s X + t Y + u Z`, and
-`(p, q, r) = (μ X, μ Y, μ Z)` for the coordinates of a functional `μ ∈ 𝔫*`. For `r ≠ 0`, the
-coadjoint orbit through `ν` with `ν Z = r` is the plane `{μ | μ Z = r}`, and the coordinates
-`(p, q)` identify it with `ℝ × ℝ`, carrying its Kirillov–Kostant–Souriau form to `dp ∧ dq / r`
-(`TauCeti.Nil.coadjointOrbitPlaneDiffeomorph`,
-`TauCeti.Nil.mpullback_coadjointOrbitPlaneDiffeomorph_symm_coadjointOrbitForm`), the action of `Nil`
-to translations and the generators to constant vector fields. This file completes the plane model
-with the momentum map and the infinitesimal action.
+Write $`X`, $`Y`, $`Z` for the coordinate generators of the Lie algebra $`\mathfrak{n}` of the real
+Heisenberg group {forward_lean (ns := TauCeti.Nil)}`Nil`, $`\xi = (s, t, u)` for the coordinates of
+$`\xi = s X + t Y + u Z`, and $`(p, q, r) = (\mu X, \mu Y, \mu Z)` for the coordinates of a
+functional $`\mu \in \mathfrak{n}^*`. For $`r \ne 0`, the coadjoint orbit through $`\nu` with
+$`\nu Z = r` is the plane $`\{\mu \mid \mu Z = r\}`, and the coordinates $`(p, q)` identify it with
+$`\mathbb{R} \times \mathbb{R}`, carrying its Kirillov–Kostant–Souriau form to $`dp \land dq / r`
+({name}`TauCeti.Nil.coadjointOrbitPlaneDiffeomorph`,
+{name}`TauCeti.Nil.mpullback_coadjointOrbitPlaneDiffeomorph_symm_coadjointOrbitForm`), the action of
+{forward_lean (ns := TauCeti.Nil)}`Nil` to translations and the generators to constant vector
+fields. This file completes the plane model with the momentum map and the infinitesimal action.
 
-**The momentum map.** In the coordinates `(p, q)`, the orbit map `[g] ↦ Ad*_g ν`, which is the
-coadjoint-equivariant momentum map of the KKS form, becomes the inclusion `(p, q) ↦ (p, q, r)` of
-the plane into `𝔫*` (`TauCeti.Nil.coadjointOrbitPlaneMomentMap`,
-`TauCeti.Nil.coadjointOrbitPlaneMomentMap_coadjointOrbitPlaneDiffeomorph`): the functional with
-value `p s + q t + r u` on `ξ = (s, t, u)`.
+*The momentum map.* In the coordinates $`(p, q)`, the orbit map
+$`[g] \mapsto \operatorname{Ad}^*_g \nu`, which is the coadjoint-equivariant momentum map of the KKS
+form, becomes the inclusion $`(p, q) \mapsto (p, q, r)` of the plane into $`\mathfrak{n}^*`
+({forward}`TauCeti.Nil.coadjointOrbitPlaneMomentMap`,
+{forward}`TauCeti.Nil.coadjointOrbitPlaneMomentMap_coadjointOrbitPlaneDiffeomorph`): the functional
+with value $`p s + q t + r u` on $`\xi = (s, t, u)`.
 
-**The group action.** In the same coordinates, `g = (x, y, z) ∈ Nil` acts by the translation
-`(p, q) ↦ (p + r y, q - r x)` (`TauCeti.Nil.coadjointOrbitPlaneDiffeomorph_smul`), and the momentum
-map intertwines these translations with the coadjoint action:
-`Ad*_g (p, q, r) = (p + r y, q - r x, r)`
-(`TauCeti.Nil.coadjointRepresentation_apply_coadjointOrbitPlaneMomentMap`). The translation
-depends only on `(x, y)`, so the centre `{(0, 0, z)}` of `Nil` acts trivially.
+*The group action.* In the same coordinates, $`g = (x, y, z) \in \mathrm{Nil}` acts by the
+translation $`(p, q) \mapsto (p + r y, q - r x)`
+({name}`TauCeti.Nil.coadjointOrbitPlaneDiffeomorph_smul`), and the momentum map intertwines these
+translations with the coadjoint action: $`\operatorname{Ad}^*_g (p, q, r) = (p + r y, q - r x, r)`
+({forward}`TauCeti.Nil.coadjointRepresentation_apply_coadjointOrbitPlaneMomentMap`). The translation
+depends only on $`(x, y)`, so the centre $`\{(0, 0, z)\}` of {forward_lean (ns := TauCeti.Nil)}`Nil`
+acts trivially.
 
-**The infinitesimal action.** For `r ≠ 0`, the components of the momentum map
-`(p, q) ↦ p s + q t + r u` close under the Poisson bracket of `dp ∧ dq / r`:
-`{μ_ξ, μ_η} = μ_⁅ξ, η⁆ = r (s t' - t s')`. They therefore generate an infinitesimal action of `𝔫`
-on the plane (`TauCeti.Nil.coadjointOrbitPlaneAction`), in which `ξ = (s, t, u)` generates the
-constant vector field `(r t, -r s)`
-(`TauCeti.Nil.fromTangentSpace_coadjointOrbitPlaneAction_apply`), the infinitesimal translation of
-the group action. The map `(p, q) ↦ (p, q, r)` is a momentum map of this action for
-`dp ∧ dq / r` (`TauCeti.Nil.isMomentMap_coadjointOrbitPlaneMomentMap`), and it is infinitesimally
-equivariant: its cocycle vanishes (`TauCeti.Nil.momentCocycle_coadjointOrbitPlaneAction`). The
-plane coordinates carry the generators of the coadjoint orbit to this action
-(`TauCeti.Nil.mfderiv_coadjointOrbitPlaneDiffeomorph_fundamentalVectorField`, from
-`TauCeti.Nil.mvfderiv_coadjointOrbitPlaneDiffeomorph_fundamentalVectorField`), so the plane model
-`(ℝ × ℝ, dp ∧ dq / r, (p, q) ↦ (p, q, r))` is the coadjoint orbit with its KKS form and momentum
-map.
+*The infinitesimal action.* For $`r \ne 0`, the components of the momentum map
+$`(p, q) \mapsto p s + q t + r u` close under the Poisson bracket of $`dp \land dq / r`:
+$`\{\mu_\xi, \mu_\eta\} = \mu_{[\xi, \eta]} = r (s t' - t s')`. They therefore generate an
+infinitesimal action of $`\mathfrak{n}` on the plane
+({forward}`TauCeti.Nil.coadjointOrbitPlaneAction`), in which $`\xi = (s, t, u)` generates the
+constant vector field $`(r t, -r s)`
+({forward}`TauCeti.Nil.fromTangentSpace_coadjointOrbitPlaneAction_apply`), the infinitesimal
+translation of the group action. The map $`(p, q) \mapsto (p, q, r)` is a momentum map of this
+action for $`dp \land dq / r` ({forward}`TauCeti.Nil.isMomentMap_coadjointOrbitPlaneMomentMap`), and
+it is infinitesimally equivariant: its cocycle vanishes
+({forward}`TauCeti.Nil.momentCocycle_coadjointOrbitPlaneAction`). The plane coordinates carry the
+generators of the coadjoint orbit to this action
+({forward}`TauCeti.Nil.mfderiv_coadjointOrbitPlaneDiffeomorph_fundamentalVectorField`, from
+{name}`TauCeti.Nil.mvfderiv_coadjointOrbitPlaneDiffeomorph_fundamentalVectorField`), so the plane
+model $`(\mathbb{R} \times \mathbb{R}, dp \land dq / r, (p, q) \mapsto (p, q, r))` is the coadjoint
+orbit with its KKS form and momentum map.
 
 The translations of the plane alone, an abelian Lie algebra, have the Heisenberg cocycle
-`c(ξ, η) = ω(ξ, η)` for every candidate momentum map
-(`TauCeti.SymplecticForm.momentCocycle_translation`), so none is infinitesimally equivariant. The
-Heisenberg Lie algebra is the central extension of `ℝ²` by this cocycle, and its central coordinate
-`u`, paired with the constant `r`, absorbs the cocycle.
+$`c(\xi, \eta) = \omega(\xi, \eta)` for every candidate momentum map
+({name}`TauCeti.SymplecticForm.momentCocycle_translation`), so none is infinitesimally equivariant.
+The Heisenberg Lie algebra is the central extension of $`\mathbb{R}^2` by this cocycle, and its
+central coordinate $`u`, paired with the constant $`r`, absorbs the cocycle.
 
 ## Main definitions
 
-* `TauCeti.Nil.coadjointOrbitPlaneMomentMap r`: the map `(p, q) ↦ (p, q, r)` of the plane into
-  the dual of the Lie algebra of `Nil`.
-* `TauCeti.Nil.coadjointOrbitPlaneAction`: for `r ≠ 0`, the infinitesimal action of the Lie
-  algebra of `Nil` on the plane generated by the components of the momentum map.
+* {forward_lean}`TauCeti.Nil.coadjointOrbitPlaneMomentMap r`: the map $`(p, q) \mapsto (p, q, r)` of
+  the plane into the dual of the Lie algebra of {forward_lean (ns := TauCeti.Nil)}`Nil`.
+* {forward}`TauCeti.Nil.coadjointOrbitPlaneAction`: for $`r \ne 0`, the infinitesimal action of the
+  Lie algebra of {forward_lean (ns := TauCeti.Nil)}`Nil` on the plane generated by the components of
+  the momentum map.
 
 ## Main results
 
-* `TauCeti.Nil.coadjointOrbitPlaneMomentMap_coadjointOrbitPlaneDiffeomorph`: in the plane
-  coordinates, the orbit map is `(p, q) ↦ (p, q, r)`.
-* `TauCeti.Nil.coadjointRepresentation_apply_coadjointOrbitPlaneMomentMap`: the momentum map
-  intertwines the translations of the plane with the coadjoint action.
-* `TauCeti.Nil.isMomentMap_coadjointOrbitPlaneMomentMap`,
-  `TauCeti.Nil.momentCocycle_coadjointOrbitPlaneAction`: `(p, q) ↦ (p, q, r)` is an infinitesimally
-  equivariant momentum map of the plane action for `dp ∧ dq / r`.
-* `TauCeti.Nil.mfderiv_coadjointOrbitPlaneDiffeomorph_fundamentalVectorField`: the plane
+* {forward}`TauCeti.Nil.coadjointOrbitPlaneMomentMap_coadjointOrbitPlaneDiffeomorph`: in the plane
+  coordinates, the orbit map is $`(p, q) \mapsto (p, q, r)`.
+* {forward}`TauCeti.Nil.coadjointRepresentation_apply_coadjointOrbitPlaneMomentMap`: the momentum
+  map intertwines the translations of the plane with the coadjoint action.
+* {forward}`TauCeti.Nil.isMomentMap_coadjointOrbitPlaneMomentMap`,
+  {forward}`TauCeti.Nil.momentCocycle_coadjointOrbitPlaneAction`: $`(p, q) \mapsto (p, q, r)` is an
+  infinitesimally equivariant momentum map of the plane action for $`dp \land dq / r`.
+* {forward}`TauCeti.Nil.mfderiv_coadjointOrbitPlaneDiffeomorph_fundamentalVectorField`: the plane
   coordinates carry the generators of the coadjoint orbit to the plane action.
 
 ## References
 
-* A. A. Kirillov, *Lectures on the Orbit Method*, Graduate Studies in Mathematics 64, AMS, 2004,
+* A. A. Kirillov, _Lectures on the Orbit Method_, Graduate Studies in Mathematics 64, AMS, 2004,
   Chapter 2 (representations and orbits of the Heisenberg group).
-* A. Cannas da Silva, *Lectures on Symplectic Geometry*, Lecture Notes in Mathematics 1764,
+* A. Cannas da Silva, _Lectures on Symplectic Geometry_, Lecture Notes in Mathematics 1764,
   Springer, 2001, Homework 17 (coadjoint orbits and their momentum maps).
 -/
 
@@ -100,17 +109,18 @@ local notation "R3" => ℝ × ℝ × ℝ
 
 variable (r : ℝ)
 
-/-- **The momentum map of a coadjoint orbit of Nil in the plane coordinates**: the map
-`(p, q) ↦ (p, q, r)` of the plane into the dual of the Lie algebra of Nil, sending `(p, q)` to
-the functional with value `p s + q t + r u` on `ξ = (s, t, u)`. For `r ≠ 0` it is the orbit map of
-the coadjoint orbit through any `ν` with `ν Z = r`, read in the coordinates `(p, q) = (μ X, μ Y)`
-(`TauCeti.Nil.coadjointOrbitPlaneMomentMap_coadjointOrbitPlaneDiffeomorph`). -/
+/-- *The momentum map of a coadjoint orbit of Nil in the plane coordinates*: the map
+$`(p, q) \mapsto (p, q, r)` of the plane into the dual of the Lie algebra of Nil, sending $`(p, q)`
+to the functional with value $`p s + q t + r u` on $`\xi = (s, t, u)`. For $`r \ne 0` it is the
+orbit map of the coadjoint orbit through any $`\nu` with $`\nu Z = r`, read in the coordinates
+$`(p, q) = (\mu X, \mu Y)`
+({forward}`TauCeti.Nil.coadjointOrbitPlaneMomentMap_coadjointOrbitPlaneDiffeomorph`). -/
 def coadjointOrbitPlaneMomentMap (c : ℝ × ℝ) : Dual ℝ (GroupLieAlgebra 𝓘(ℝ, R3) Nil) :=
   (LinearMap.mulLeft ℝ c.1).coprod ((LinearMap.mulLeft ℝ c.2).coprod (LinearMap.mulLeft ℝ r)) ∘ₗ
     (tangentSpaceCastModel 𝓘(ℝ, R3) (1 : Nil) : GroupLieAlgebra 𝓘(ℝ, R3) Nil →ₗ[ℝ] R3)
 
-/-- The momentum map `(p, q) ↦ (p, q, r)` takes the value `p s + q t + r u` on
-`ξ = (s, t, u)`. -/
+/-- The momentum map $`(p, q) \mapsto (p, q, r)` takes the value $`p s + q t + r u` on
+$`\xi = (s, t, u)`. -/
 @[simp]
 theorem coadjointOrbitPlaneMomentMap_apply (c : ℝ × ℝ) (ξ : GroupLieAlgebra 𝓘(ℝ, R3) Nil) :
     coadjointOrbitPlaneMomentMap r c ξ =
@@ -119,8 +129,8 @@ theorem coadjointOrbitPlaneMomentMap_apply (c : ℝ × ℝ) (ξ : GroupLieAlgebr
         r * (tangentSpaceCastModel 𝓘(ℝ, R3) (1 : Nil) ξ).2.2 := by
   simp [coadjointOrbitPlaneMomentMap, LinearMap.coprod_apply, LinearMap.mulLeft_apply, add_assoc]
 
-/-- **The momentum map in the plane coordinates is equivariant.** The coadjoint action of
-`g = (x, y, z)` moves `(p, q, r)` to `(p + r y, q - r x, r)`. -/
+/-- *The momentum map in the plane coordinates is equivariant.* The coadjoint action of
+$`g = (x, y, z)` moves $`(p, q, r)` to $`(p + r y, q - r x, r)`. -/
 theorem coadjointRepresentation_apply_coadjointOrbitPlaneMomentMap (g : Nil) (c : ℝ × ℝ) :
     Lie.coadjointRepresentation ℝ 𝓘(ℝ, R3) Nil g (coadjointOrbitPlaneMomentMap r c) =
       coadjointOrbitPlaneMomentMap r (c.1 + g.y * r, c.2 - g.x * r) := by
@@ -130,7 +140,8 @@ theorem coadjointRepresentation_apply_coadjointOrbitPlaneMomentMap (g : Nil) (c 
       coadjointRepresentation_apply_lieAlgebraEquiv_symm_heisenbergZ] <;>
     simp
 
-/-- **Every functional is the momentum map at its own coordinates**: `ν = (ν X, ν Y, ν Z)`. -/
+/-- *Every functional is the momentum map at its own coordinates*: $`\nu = (\nu X, \nu Y, \nu Z)`.
+-/
 @[simp]
 theorem coadjointOrbitPlaneMomentMap_eq_self (ν : Dual ℝ (GroupLieAlgebra 𝓘(ℝ, R3) Nil)) :
     coadjointOrbitPlaneMomentMap (ν (lieAlgebraEquiv.symm (heisenbergZ ℝ)))
@@ -140,10 +151,12 @@ theorem coadjointOrbitPlaneMomentMap_eq_self (ν : Dual ℝ (GroupLieAlgebra �
 
 variable {ν : Dual ℝ (GroupLieAlgebra 𝓘(ℝ, R3) Nil)}
 
-/-- **In the plane coordinates, the orbit map is `(p, q) ↦ (p, q, r)`.** For a functional `ν` with
-`r = ν Z ≠ 0`, the orbit map `[g] ↦ Ad*_g ν` of the coadjoint orbit `Nil ⧸ Nil_ν`, the momentum map
-of its Kirillov–Kostant–Souriau form, is the momentum map `(p, q) ↦ (p, q, r)` of the plane composed
-with the coordinates `(p, q) = (μ X, μ Y)`. -/
+/-- *In the plane coordinates, the orbit map is $`(p, q) \mapsto (p, q, r)`.* For a functional
+{lean}`ν` with $`r = \nu Z \ne 0`, the orbit map $`[g] \mapsto \operatorname{Ad}^*_g \nu` of the
+coadjoint orbit $`\mathrm{Nil} / \mathrm{Nil}_\nu`, the momentum map of its Kirillov–Kostant–Souriau
+form, is the momentum map $`(p, q) \mapsto (p, q, r)` of the plane composed with the coordinates
+$`(p, q) = (\mu X, \mu Y)`.
+-/
 theorem coadjointOrbitPlaneMomentMap_coadjointOrbitPlaneDiffeomorph
     (hν : ν (lieAlgebraEquiv.symm (heisenbergZ ℝ)) ≠ 0)
     (x : Nil ⧸ (Lie.coadjointRepresentation ℝ 𝓘(ℝ, R3) Nil).stabilizer ν) :
@@ -159,7 +172,7 @@ theorem coadjointOrbitPlaneMomentMap_coadjointOrbitPlaneDiffeomorph
 
 variable {r}
 
-/-- For `r ≠ 0`, the constant form `dp ∧ dq / r` on the plane is symplectic. -/
+/-- For $`r \ne 0`, the constant form $`dp \land dq / r` on the plane is symplectic. -/
 private theorem isSymplectic_inv_smul_constSmooth (hr : r ≠ 0) :
     (r⁻¹ • (stdSymplecticForm (V := ℝ)).constSmooth).IsSymplectic :=
   (SymplecticForm.isSymplectic_constSmooth _).smul _ (inv_ne_zero hr)
@@ -172,8 +185,8 @@ private theorem contMDiff_coadjointOrbitPlaneMomentMap_apply
   simp only [coadjointOrbitPlaneMomentMap_apply]
   exact contMDiff_iff_contDiff.2 (by fun_prop)
 
-/-- The component `(p, q) ↦ p s + q t + r u` of the momentum map has the constant Hamiltonian
-vector field `(t, -s)` for the form `dp ∧ dq`. -/
+/-- The component $`(p, q) \mapsto p s + q t + r u` of the momentum map has the constant Hamiltonian
+vector field $`(t, -s)` for the form $`dp \land dq`. -/
 private theorem hamiltonianVectorField_coadjointOrbitPlaneMomentMap_apply
     (ξ : GroupLieAlgebra 𝓘(ℝ, R3) Nil) :
     (stdSymplecticForm (V := ℝ)).constSmooth.hamiltonianVectorField
@@ -194,8 +207,8 @@ private theorem hamiltonianVectorField_coadjointOrbitPlaneMomentMap_apply
     SymplecticForm.hamiltonianVectorField_constSmooth,
     SymplecticForm.hamiltonianVectorField_apply_left, NormedSpace.fromTangentSpace_symm_apply]
 
-/-- The component `(p, q) ↦ p s + q t + r u` of the momentum map has the constant Hamiltonian
-vector field `(r t, -r s)` for the form `dp ∧ dq / r`. -/
+/-- The component $`(p, q) \mapsto p s + q t + r u` of the momentum map has the constant Hamiltonian
+vector field $`(r t, -r s)` for the form $`dp \land dq / r`. -/
 private theorem hamiltonianVectorField_inv_smul_coadjointOrbitPlaneMomentMap_apply
     (ξ : GroupLieAlgebra 𝓘(ℝ, R3) Nil) :
     (r⁻¹ • (stdSymplecticForm (V := ℝ)).constSmooth).hamiltonianVectorField
@@ -216,8 +229,8 @@ private theorem hamiltonianVectorField_inv_smul_coadjointOrbitPlaneMomentMap_app
   apply (NormedSpace.fromTangentSpace (𝕜 := ℝ) c).injective
   simp
 
-/-- The components of the momentum map close under the Poisson bracket of `dp ∧ dq / r`:
-`{μ_ξ, μ_η} = μ_⁅ξ, η⁆`, both sides being the constant `r (s t' - t s')`. -/
+/-- The components of the momentum map close under the Poisson bracket of $`dp \land dq / r`:
+$`\{\mu_\xi, \mu_\eta\} = \mu_{[\xi, \eta]}`, both sides being the constant $`r (s t' - t s')`. -/
 private theorem poissonBracket_coadjointOrbitPlaneMomentMap_apply
     (ξ η : GroupLieAlgebra 𝓘(ℝ, R3) Nil) :
     (r⁻¹ • (stdSymplecticForm (V := ℝ)).constSmooth).poissonBracket
@@ -236,21 +249,21 @@ private theorem poissonBracket_coadjointOrbitPlaneMomentMap_apply
   field_simp
   ring
 
-/-- **The action of the Lie algebra of Nil on the plane `μ Z = r`.** For `r ≠ 0`, the
-infinitesimal action of the Lie algebra of Nil on `ℝ × ℝ` generated by the components of the
-momentum map `(p, q) ↦ (p, q, r)` for the form `dp ∧ dq / r`, so that this map is its momentum map
-(`TauCeti.Nil.isMomentMap_coadjointOrbitPlaneMomentMap`). The element `ξ = (s, t, u)` generates
-the constant vector field `(r t, -r s)`
-(`TauCeti.Nil.fromTangentSpace_coadjointOrbitPlaneAction_apply`). -/
+/-- *The action of the Lie algebra of Nil on the plane $`\mu Z = r`.* For $`r \ne 0`, the
+infinitesimal action of the Lie algebra of Nil on $`\mathbb{R} \times \mathbb{R}` generated by the
+components of the momentum map $`(p, q) \mapsto (p, q, r)` for the form $`dp \land dq / r`, so that
+this map is its momentum map ({forward}`TauCeti.Nil.isMomentMap_coadjointOrbitPlaneMomentMap`). The
+element $`\xi = (s, t, u)` generates the constant vector field $`(r t, -r s)`
+({forward}`TauCeti.Nil.fromTangentSpace_coadjointOrbitPlaneAction_apply`). -/
 def coadjointOrbitPlaneAction (hr : r ≠ 0) :
     InfinitesimalAction (GroupLieAlgebra 𝓘(ℝ, R3) Nil) 𝓘(ℝ, ℝ × ℝ) (ℝ × ℝ) :=
   (isSymplectic_inv_smul_constSmooth hr).comomentAction (coadjointOrbitPlaneMomentMap r)
     (contMDiff_coadjointOrbitPlaneMomentMap_apply r)
     poissonBracket_coadjointOrbitPlaneMomentMap_apply
 
-/-- **The plane action is by constant vector fields**: `ξ = (s, t, u)` generates the constant
-field `(r t, -r s)`, the infinitesimal translation of the action of Nil on the plane
-(`TauCeti.Nil.coadjointOrbitPlaneDiffeomorph_smul`). -/
+/-- *The plane action is by constant vector fields*: $`\xi = (s, t, u)` generates the constant
+field $`(r t, -r s)`, the infinitesimal translation of the action of Nil on the plane
+({name}`TauCeti.Nil.coadjointOrbitPlaneDiffeomorph_smul`). -/
 @[simp]
 theorem fromTangentSpace_coadjointOrbitPlaneAction_apply (hr : r ≠ 0)
     (ξ : GroupLieAlgebra 𝓘(ℝ, R3) Nil) (c : ℝ × ℝ) :
@@ -261,26 +274,28 @@ theorem fromTangentSpace_coadjointOrbitPlaneAction_apply (hr : r ≠ 0)
     hamiltonianVectorField_inv_smul_coadjointOrbitPlaneMomentMap_apply,
     ContinuousLinearEquiv.apply_symm_apply]
 
-/-- **`(p, q) ↦ (p, q, r)` is a momentum map of the plane action.** For `r ≠ 0`, the inclusion of
-the plane `μ Z = r` into the dual of the Lie algebra of Nil is a momentum map of the action
-`ξ ↦ (r t, -r s)` for the form `dp ∧ dq / r`. -/
+/-- *$`(p, q) \mapsto (p, q, r)` is a momentum map of the plane action.* For $`r \ne 0`, the
+inclusion of the plane $`\mu Z = r` into the dual of the Lie algebra of Nil is a momentum map of the
+action $`\xi \mapsto (r t, -r s)` for the form $`dp \land dq / r`. -/
 theorem isMomentMap_coadjointOrbitPlaneMomentMap (hr : r ≠ 0) :
     (r⁻¹ • (stdSymplecticForm (V := ℝ)).constSmooth).IsMomentMap (coadjointOrbitPlaneAction hr)
       (coadjointOrbitPlaneMomentMap r) :=
   (isSymplectic_inv_smul_constSmooth hr).isMomentMap_comomentAction _ _ _
 
-/-- **The momentum map of the plane action is infinitesimally equivariant**: its cocycle
-`σ(ξ_M, η_M) - μ_⁅ξ, η⁆` vanishes at every point, although the translations of the plane alone
-have the nonzero Heisenberg cocycle (`TauCeti.SymplecticForm.momentCocycle_translation`). -/
+/-- *The momentum map of the plane action is infinitesimally equivariant*: its cocycle
+$`\sigma(\xi_M, \eta_M) - \mu_{[\xi, \eta]}` vanishes at every point, although the translations of
+the plane alone have the nonzero Heisenberg cocycle
+({name}`TauCeti.SymplecticForm.momentCocycle_translation`). -/
 theorem momentCocycle_coadjointOrbitPlaneAction (hr : r ≠ 0) (c : ℝ × ℝ) :
     (r⁻¹ • (stdSymplecticForm (V := ℝ)).constSmooth).momentCocycle (coadjointOrbitPlaneAction hr)
       (coadjointOrbitPlaneMomentMap r) c = 0 :=
   (isSymplectic_inv_smul_constSmooth hr).momentCocycle_comomentAction _ _ _ c
 
-/-- **The plane coordinates carry the generators of a coadjoint orbit of Nil to the plane
-action.** For a functional `ν` with `r = ν Z ≠ 0`, the derivative of the coordinates
-`[g] ↦ (μ X, μ Y)` sends the generator of `ξ` on the coadjoint orbit `Nil ⧸ Nil_ν` to the constant
-field `(r t, -r s)` of `TauCeti.Nil.coadjointOrbitPlaneAction`. -/
+/-- *The plane coordinates carry the generators of a coadjoint orbit of Nil to the plane action.*
+For a functional {lean}`ν` with $`r = \nu Z \ne 0`, the derivative of the coordinates
+$`[g] \mapsto (\mu X, \mu Y)` sends the generator of {lean}`ξ` on the coadjoint orbit
+$`\mathrm{Nil} / \mathrm{Nil}_\nu` to the constant field $`(r t, -r s)` of
+{name}`TauCeti.Nil.coadjointOrbitPlaneAction`. -/
 theorem mfderiv_coadjointOrbitPlaneDiffeomorph_fundamentalVectorField
     (hν : ν (lieAlgebraEquiv.symm (heisenbergZ ℝ)) ≠ 0)
     (x : Nil ⧸ (Lie.coadjointRepresentation ℝ 𝓘(ℝ, R3) Nil).stabilizer ν)

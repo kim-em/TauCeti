@@ -11,70 +11,76 @@ public import TauCeti.MeasureTheory.Integral.DivergenceTheorem
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 import TauCeti.Geometry.Symplectic.JHolomorphic.Energy.Basic
 import TauCeti.MeasureTheory.Integral.Lebesgue.Strip
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The action functional of two exact graphs and the energy of holomorphic strips
 
-In the linear cotangent space `V × V'` (with `V'` the continuous dual), the graph of the
-differential of a function `h : V → ℝ` is an exact Lagrangian: the Liouville form
-`λ_(q,p)(δq, δp) = p(δq)` restricts on it to `d(h ∘ π)`. For two such graphs
-`L₀ = graph dh₀` and `L₁ = graph dh₁`, the **action** of a path `γ : [0, 1] → V × V'` from `L₀`
-to `L₁` is
+In the linear cotangent space $`V \times V'` (with $`V'` the continuous dual), the graph of the
+differential of a function $`h : V \to \mathbb{R}` is an exact Lagrangian: the Liouville form
+$`\lambda_{(q,p)}(\delta q, \delta p) = p(\delta q)` restricts on it to $`d(h \circ \pi)`. For two
+such graphs $`L_0 = \operatorname{graph}(dh_0)` and $`L_1 = \operatorname{graph}(dh_1)`, the
+*action* of a path $`\gamma : [0, 1] \to V \times V'` from $`L_0` to $`L_1` is
 
-`A(γ) = ∫₀¹ γ^*λ + h₀(π γ(0)) - h₁(π γ(1))`
+$`A(\gamma) = \int_0^1 \gamma^*\lambda + h_0(\pi(\gamma(0))) - h_1(\pi(\gamma(1)))`
 
-(`TauCeti.cotangentAction`). A point `x ∈ L₀ ∩ L₁` lies over a critical point of `h₁ - h₀`,
-and the constant path at `x` has action `h₀(π x) - h₁(π x)` (`TauCeti.cotangentAction_const`).
-The paths `t ↦ u(s, t)` of a strip `u : ℝ × [0, 1] → V × V'` with `u(s, 0) ∈ L₀` and
-`u(s, 1) ∈ L₁` are paths from `L₀` to `L₁`.
+({forward}`TauCeti.cotangentAction`). A point $`x \in L_0 \cap L_1` lies over a critical point of
+$`h_1 - h_0`, and the constant path at $`x` has action $`h_0(\pi x) - h_1(\pi x)`
+({forward}`TauCeti.cotangentAction_const`). The paths $`t \mapsto u(s, t)` of a strip
+$`u : \mathbb{R} \times [0, 1] \to V \times V'` with $`u(s, 0) \in L_0` and $`u(s, 1) \in L_1` are
+paths from $`L_0` to $`L_1`.
 
-The main result is that the symplectic area of such a strip over `[a, b] × [0, 1]` is the drop of
-the action between the two ends
-(`TauCeti.integral_strongDualCotangentSymplecticForm_eq_cotangentAction_sub`), with the
-convention `ω = -dλ` of `TauCeti.strongDualCotangentSymplecticForm`. This is Green's formula
-(`ContinuousLinearMap.integral_bilinear_fderiv_sub_prod_Icc`) for `u^*λ`: the boundary integrals
-along the two vertical sides are the action integrals, and those along the horizontal sides
-integrate the exact restrictions of `λ` to `L₀` and `L₁`
-(`TauCeti.integral_cotangentLiouvilleForm_differential_graph`).
+The main result is that the symplectic area of such a strip over $`[a, b] \times [0, 1]` is the drop
+of the action between the two ends
+({forward}`TauCeti.integral_strongDualCotangentSymplecticForm_eq_cotangentAction_sub`), with the
+convention $`\omega = -d\lambda` of {name}`TauCeti.strongDualCotangentSymplecticForm`. This is
+Green's formula ({name}`ContinuousLinearMap.integral_bilinear_fderiv_sub_prod_Icc`) for
+$`u^*\lambda`: the boundary integrals along the two vertical sides are the action integrals, and
+those along the horizontal sides integrate the exact restrictions of $`\lambda` to $`L_0` and $`L_1`
+({forward}`TauCeti.integral_cotangentLiouvilleForm_differential_graph`).
 
-For a strip that is holomorphic for an almost complex structure `J` tamed by `ω`, the normalized
-energy density is the area density, so the energy of the strip over `[a, b] × [0, 1]` equals the
-action drop (`TauCeti.stdComplexLineEnergy_eq_cotangentAction_sub`), the action decreases along
-the strip (`TauCeti.cotangentAction_le_cotangentAction`), and a strip whose actions converge at
+For a strip that is holomorphic for an almost complex structure $`J` tamed by $`\omega`, the
+normalized energy density is the area density, so the energy of the strip over
+$`[a, b] \times [0, 1]` equals the action drop
+({forward}`TauCeti.stdComplexLineEnergy_eq_cotangentAction_sub`), the action decreases along the
+strip ({forward}`TauCeti.cotangentAction_le_cotangentAction`), and a strip whose actions converge at
 both ends has energy equal to the difference of the limits
-(`TauCeti.stdComplexLineEnergy_eq_of_tendsto_cotangentAction`). The theorem is stated for the
-limits of the actions. When the paths `t ↦ u(s, t)` converge uniformly to constant paths at
-intersection points `x₋` and `x₊`, the base components of their `t`-derivatives converge
-uniformly to zero, and `h₀`, `h₁` are continuous at `π x₋` and `π x₊`,
-`TauCeti.tendsto_cotangentAction_of_tendstoUniformlyOn` computes those limits as the critical
-values `A(x₋)` and `A(x₊)`. Thus `TauCeti.stdComplexLineEnergy_eq_of_tendstoUniformlyOn` gives the
-energy identity of Lagrangian Floer theory for exact Lagrangians,
-`E(u) = A(x₋) - A(x₊)`, which bounds the energy of every such strip connecting two given
-intersection points.
+({forward}`TauCeti.stdComplexLineEnergy_eq_of_tendsto_cotangentAction`). The theorem is stated for
+the limits of the actions. When the paths $`t \mapsto u(s, t)` converge uniformly to constant paths
+at intersection points $`x_-` and $`x_+`, the base components of their $`t`-derivatives converge
+uniformly to zero, and $`h_0`, $`h_1` are continuous at $`\pi x_-` and $`\pi x_+`,
+{forward}`TauCeti.tendsto_cotangentAction_of_tendstoUniformlyOn` computes those limits as the
+critical values $`A(x_-)` and $`A(x_+)`. Thus
+{forward}`TauCeti.stdComplexLineEnergy_eq_of_tendstoUniformlyOn` gives the energy identity of
+Lagrangian Floer theory for exact Lagrangians, $`E(u) = A(x_-) - A(x_+)`, which bounds the energy of
+every such strip connecting two given intersection points.
 
 ## Main declarations
 
-* `TauCeti.cotangentAction`: the action of a path from `graph dh₀` to `graph dh₁`.
-* `TauCeti.integral_cotangentLiouvilleForm_differential_graph`: along a path in `graph dh`, the
-  Liouville form integrates to the change of `h`.
-* `TauCeti.integral_strongDualCotangentSymplecticForm_eq_cotangentAction_sub`: the symplectic
-  area of a strip with boundary on the two graphs is the drop of its action.
-* `TauCeti.stdComplexLineEnergy_eq_cotangentAction_sub`: the energy identity for holomorphic
-  strips over a rectangle.
-* `TauCeti.stdComplexLineEnergy_eq_of_tendsto_cotangentAction`: the energy identity for a whole
-  holomorphic strip.
-* `TauCeti.tendsto_cotangentAction_of_tendstoUniformlyOn`: uniform convergence to a constant
-  path, with the base components of the derivatives tending uniformly to zero, gives convergence
-  of the action to the value at that point.
-* `TauCeti.stdComplexLineEnergy_eq_of_tendstoUniformlyOn`: the whole-strip energy identity with
-  the asymptotic action values computed from the limiting points.
+* {forward}`TauCeti.cotangentAction`: the action of a path from $`\operatorname{graph}(dh_0)` to
+  $`\operatorname{graph}(dh_1)`.
+* {forward}`TauCeti.integral_cotangentLiouvilleForm_differential_graph`: along a path in
+  $`\operatorname{graph}(dh)`, the Liouville form integrates to the change of $`h`.
+* {forward}`TauCeti.integral_strongDualCotangentSymplecticForm_eq_cotangentAction_sub`: the
+  symplectic area of a strip with boundary on the two graphs is the drop of its action.
+* {forward}`TauCeti.stdComplexLineEnergy_eq_cotangentAction_sub`: the energy identity for
+  holomorphic strips over a rectangle.
+* {forward}`TauCeti.stdComplexLineEnergy_eq_of_tendsto_cotangentAction`: the energy identity for a
+  whole holomorphic strip.
+* {forward}`TauCeti.tendsto_cotangentAction_of_tendstoUniformlyOn`: uniform convergence to a
+  constant path, with the base components of the derivatives tending uniformly to zero, gives
+  convergence of the action to the value at that point.
+* {forward}`TauCeti.stdComplexLineEnergy_eq_of_tendstoUniformlyOn`: the whole-strip energy identity
+  with the asymptotic action values computed from the limiting points.
 
 ## References
 
-* A. Floer, *Morse theory for Lagrangian intersections*, J. Differential Geom. **28** (1988),
+* A. Floer, _Morse theory for Lagrangian intersections_, J. Differential Geom. *28* (1988),
   §2 (the action functional of a pair of exact Lagrangians and the energy of connecting strips).
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., AMS
-  Colloquium Publications **52**, 2012, Section 2.2 (the energy identity `E(u) = ∫ u^*ω` for
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., AMS
+  Colloquium Publications *52*, 2012, Section 2.2 (the energy identity $`E(u) = \int u^*\omega` for
   holomorphic curves).
 -/
 
@@ -89,9 +95,10 @@ open scoped Interval
 
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
 
-/-- The **action** of a path `γ` in the linear cotangent space `V × V'` from the graph of `dh₀`
-to the graph of `dh₁`: the integral over `[0, 1]` of the pullback of the Liouville form, plus
-`h₀` at the projection of the starting point, minus `h₁` at the projection of the endpoint. -/
+/-- The *action* of a path {lean}`γ` in the linear cotangent space $`V \times V'` from the graph of
+$`dh_0` to the graph of $`dh_1`: the integral over $`[0, 1]` of the pullback of the Liouville form,
+plus {lean}`h₀` at the projection of the starting point, minus {lean}`h₁` at the projection of the
+endpoint. -/
 def cotangentAction (h₀ h₁ : V → ℝ) (γ : ℝ → V × StrongDual ℝ V) : ℝ :=
   (∫ t in (0 : ℝ)..1, cotangentLiouvilleForm (γ t) (fun _ ↦ deriv γ t)) + h₀ (γ 0).1 - h₁ (γ 1).1
 
@@ -102,18 +109,18 @@ lemma cotangentAction_def (h₀ h₁ : V → ℝ) (γ : ℝ → V × StrongDual 
       (∫ t in (0 : ℝ)..1, (γ t).2 (deriv γ t).1) + h₀ (γ 0).1 - h₁ (γ 1).1 := by
   simp [cotangentAction]
 
-/-- The action of a constant path is `h₀ - h₁` at its base point. For a point of the intersection
+/-- The action of a constant path is $`h_0 - h_1` at its base point. For a point of the intersection
 of the two graphs, this is the action of the corresponding generator of the Floer complex. -/
 @[simp]
 lemma cotangentAction_const (h₀ h₁ : V → ℝ) (x : V × StrongDual ℝ V) :
     cotangentAction h₀ h₁ (fun _ ↦ x) = h₀ x.1 - h₁ x.1 := by
   simp [cotangentAction_def]
 
-/-- **The action converges to its value on a limiting constant path.** Suppose paths in the
-linear cotangent space converge uniformly on `[0, 1]` to the constant path at `x`, and the base
-components of their derivatives converge uniformly to zero on `(0, 1]`. If the endpoint
-potentials are continuous at the base point of `x`, then their actions converge to
-`h₀ x.1 - h₁ x.1`. -/
+/-- *The action converges to its value on a limiting constant path.* Suppose paths in the linear
+cotangent space converge uniformly on $`[0, 1]` to the constant path at {lean}`x`, and the base
+components of their derivatives converge uniformly to zero on $`(0, 1]`. If the endpoint potentials
+are continuous at the base point of {lean}`x`, then their actions converge to
+{lean}`h₀ x.1 - h₁ x.1`. -/
 theorem tendsto_cotangentAction_of_tendstoUniformlyOn {ι : Type*} {l : Filter ι}
     {γ : ι → ℝ → V × StrongDual ℝ V} {x : V × StrongDual ℝ V} {h₀ h₁ : V → ℝ}
     (hγ : TendstoUniformlyOn γ (fun _ ↦ x) l (uIcc 0 1))
@@ -161,9 +168,9 @@ theorem tendsto_cotangentAction_of_tendstoUniformlyOn {ι : Type*} {l : Filter �
     hh₁.tendsto.comp (continuousAt_fst.tendsto.comp (hγ.tendsto_at hone))
   simpa only [cotangentAction_def, zero_add] using hint.add hstart |>.sub hend
 
-/-- **The Liouville form is exact on the graph of a differential.** Along a `C¹` path `σ` lying
-over `[a, b]` in the graph of `dh`, the integral of the Liouville form is the change of `h` between
-the projections of the endpoints. -/
+/-- *The Liouville form is exact on the graph of a differential.* Along a $`C^1` path {lean}`σ`
+lying over $`[a, b]` in the graph of $`dh`, the integral of the Liouville form is the change of
+{lean}`h` between the projections of the endpoints. -/
 theorem integral_cotangentLiouvilleForm_differential_graph {σ σ' : ℝ → V × StrongDual ℝ V}
     {h : V → ℝ} {a b : ℝ} (hσ : ∀ s ∈ [[a, b]], HasDerivAt σ (σ' s) s)
     (hσ' : ContinuousOn σ' [[a, b]]) (hh : ∀ s ∈ [[a, b]], DifferentiableAt ℝ h (σ s).1)
@@ -180,10 +187,11 @@ theorem integral_cotangentLiouvilleForm_differential_graph {σ σ' : ℝ → V �
 
 variable {u : ℝ × ℝ → V × StrongDual ℝ V} {h₀ h₁ : V → ℝ} {a b : ℝ}
 
-/-- **The symplectic area of a strip is the drop of its action.** Let `u` be `C²` near the
-rectangle `[a, b] × [0, 1]`, with its bottom side `t = 0` in the graph of `dh₀` and its top side
-`t = 1` in the graph of `dh₁`. Then the integral of `ω(∂s u, ∂t u)` over the rectangle is the
-action of the path `t ↦ u(a, t)` minus that of `t ↦ u(b, t)`. -/
+/-- *The symplectic area of a strip is the drop of its action.* Let {lean}`u` be $`C^2` near the
+rectangle $`[a, b] \times [0, 1]`, with its bottom side $`t = 0` in the graph of $`dh_0` and its top
+side $`t = 1` in the graph of $`dh_1`. Then the integral of $`\omega(\partial s u, \partial t u)`
+over the rectangle is the action of the path $`t \mapsto u(a, t)` minus that of
+$`t \mapsto u(b, t)`. -/
 theorem integral_strongDualCotangentSymplecticForm_eq_cotangentAction_sub (hab : a ≤ b)
     (hu : ∀ z ∈ Icc a b ×ˢ Icc 0 1, ContDiffAt ℝ 2 u z)
     (hh₀ : ∀ s ∈ Icc a b, DifferentiableAt ℝ h₀ (u (s, 0)).1)
@@ -250,10 +258,11 @@ theorem integral_strongDualCotangentSymplecticForm_eq_cotangentAction_sub (hab :
 
 variable {J : AlmostComplexStructure (V × StrongDual ℝ V)}
 
-/-- **The energy identity for a holomorphic strip over a rectangle.** Let `u` be `C²` near
-`[a, b] × [0, 1]` and holomorphic there for an almost complex structure `J` tamed by `ω`, with its
-bottom side in the graph of `dh₀` and its top side in the graph of `dh₁`. Then the energy of `u`
-over the rectangle is the action of `t ↦ u(a, t)` minus that of `t ↦ u(b, t)`. -/
+/-- *The energy identity for a holomorphic strip over a rectangle.* Let {lean}`u` be $`C^2` near
+$`[a, b] \times [0, 1]` and holomorphic there for an almost complex structure {lean}`J` tamed by
+$`\omega`, with its bottom side in the graph of $`dh_0` and its top side in the graph of $`dh_1`.
+Then the energy of {lean}`u` over the rectangle is the action of $`t \mapsto u(a, t)` minus that of
+$`t \mapsto u(b, t)`. -/
 theorem stdComplexLineEnergy_eq_cotangentAction_sub
     (hω : strongDualCotangentSymplecticForm.Tames J) (hab : a ≤ b)
     (hu : ∀ z ∈ Icc a b ×ˢ Icc 0 1, ContDiffAt ℝ 2 u z)
@@ -288,9 +297,9 @@ theorem stdComplexLineEnergy_eq_cotangentAction_sub
       (hcont.integrableOn_compact (isCompact_Icc.prod isCompact_Icc))
       (ae_restrict_of_forall_mem hR hnn)]
 
-/-- **The action decreases along a holomorphic strip.** Under the hypotheses of
-`TauCeti.stdComplexLineEnergy_eq_cotangentAction_sub`, the action of `t ↦ u(b, t)` is at most
-that of `t ↦ u(a, t)`. -/
+/-- *The action decreases along a holomorphic strip.* Under the hypotheses of
+{name}`TauCeti.stdComplexLineEnergy_eq_cotangentAction_sub`, the action of $`t \mapsto u(b, t)` is
+at most that of $`t \mapsto u(a, t)`. -/
 theorem cotangentAction_le_cotangentAction
     (hω : strongDualCotangentSymplecticForm.Tames J) (hab : a ≤ b)
     (hu : ∀ z ∈ Icc a b ×ˢ Icc 0 1, ContDiffAt ℝ 2 u z)
@@ -309,15 +318,16 @@ theorem cotangentAction_le_cotangentAction
   have hnonneg := setIntegral_nonneg (μ := volume) (measurableSet_Icc.prod measurableSet_Icc) hnn
   linarith
 
-/-- **The energy identity for a holomorphic strip.** Let `u` be `C²` near the closed strip
-`ℝ × [0, 1]` and holomorphic there for an almost complex structure `J` tamed by `ω`, with
-`u(s, 0)` in the graph of `dh₀` and `u(s, 1)` in the graph of `dh₁`. If the actions of the paths
-`t ↦ u(s, t)` tend to `A₁` as `s → -∞` and to `A₂` as `s → ∞`, then the energy of `u` is
-`A₁ - A₂`. If the paths `t ↦ u(s, t)` converge as `s → ∓∞` to the constant paths at
-intersection points `x₋` and `x₊`, uniformly together with their `t`-derivatives, and `h₀` and
-`h₁` are continuous at `π x₋` and `π x₊`, then `A₁` and `A₂` are the critical values
-`h₀(π x₋) - h₁(π x₋)` and `h₀(π x₊) - h₁(π x₊)` of the action; this theorem assumes only the
-convergence of the actions. -/
+/-- *The energy identity for a holomorphic strip.* Let {lean}`u` be $`C^2` near the closed strip
+$`\mathbb{R} \times [0, 1]` and holomorphic there for an almost complex structure {lean}`J` tamed by
+$`\omega`, with $`u(s, 0)` in the graph of $`dh_0` and $`u(s, 1)` in the graph of $`dh_1`. If the
+actions of the paths $`t \mapsto u(s, t)` tend to {lean}`A₁` as $`s \to -\infty` and to {lean}`A₂`
+as $`s \to \infty`, then the energy of {lean}`u` is $`A_1 - A_2`. If the paths $`t \mapsto u(s, t)`
+converge as $`s \to \mp\infty` to the constant paths at intersection points $`x_-` and $`x_+`,
+uniformly together with their $`t`-derivatives, and {lean}`h₀` and {lean}`h₁` are continuous at
+$`\pi x_-` and $`\pi x_+`, then {lean}`A₁` and {lean}`A₂` are the critical values
+$`h_0(\pi x_-) - h_1(\pi x_-)` and $`h_0(\pi x_+) - h_1(\pi x_+)` of the action; this theorem
+assumes only the convergence of the actions. -/
 theorem stdComplexLineEnergy_eq_of_tendsto_cotangentAction
     (hω : strongDualCotangentSymplecticForm.Tames J)
     (hu : ∀ z ∈ (univ : Set ℝ) ×ˢ Icc 0 1, ContDiffAt ℝ 2 u z)
@@ -342,16 +352,16 @@ theorem stdComplexLineEnergy_eq_of_tendsto_cotangentAction
     (fun z hz ↦ hu z (hRsub n hz)) (fun z hz ↦ hJ z (hRsub n hz)) (fun s _ ↦ hh₀ s)
     (fun s _ ↦ hh₁ s) (fun s _ ↦ hu₀ s) (fun s _ ↦ hu₁ s)
 
-/-- **The energy of a holomorphic strip is the difference of its endpoint action values.**
-Suppose a holomorphic strip with boundary on the exact graphs of `dh₀` and `dh₁` converges in the
-path direction, uniformly to constant paths at `x₀` and `x₁` as the strip coordinate tends to
-`-∞` and `+∞`, with the base components of its path derivatives tending uniformly to zero on
-`(0, 1]`. Then its energy is the difference between `h₀ - h₁` at the base points of `x₀` and
-`x₁`.
+/-- *The energy of a holomorphic strip is the difference of its endpoint action values.* Suppose a
+holomorphic strip with boundary on the exact graphs of $`dh_0` and $`dh_1` converges in the path
+direction, uniformly to constant paths at {lean}`x₀` and {lean}`x₁` as the strip coordinate tends to
+$`-\infty` and $`+\infty`, with the base components of its path derivatives tending uniformly to
+zero on $`(0, 1]`. Then its energy is the difference between $`h_0 - h_1` at the base points of
+{lean}`x₀` and {lean}`x₁`.
 
-In Floer applications the boundary conditions and asymptotic convergence make `x₀` and `x₁`
-intersection points of the two exact graphs. The statement needs only continuity of the two
-potentials at their base points to identify the limiting actions. -/
+In Floer applications the boundary conditions and asymptotic convergence make {lean}`x₀` and
+{lean}`x₁` intersection points of the two exact graphs. The statement needs only continuity of the
+two potentials at their base points to identify the limiting actions. -/
 theorem stdComplexLineEnergy_eq_of_tendstoUniformlyOn
     (hω : strongDualCotangentSymplecticForm.Tames J)
     (hu : ∀ z ∈ (univ : Set ℝ) ×ˢ Icc 0 1, ContDiffAt ℝ 2 u z)

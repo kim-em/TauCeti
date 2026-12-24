@@ -11,38 +11,42 @@ import TauCeti.Geometry.Manifold.LocalDiffeomorph.Composition
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.MFDeriv
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.Prod.Basic
 import TauCeti.Geometry.Symplectic.Lagrangian.SymplecticTangent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Translating the angles of covectors of a torus
 
-Let `p > 0` and let `Tⁿ = ι → AddCircle p` be the torus. A covector of `T*Tⁿ` is determined by
-its base point and its actions `I_j = ξ(e_j)` (`TauCeti.CotangentBundle.torusActions`). For
-`s ∈ Tⁿ` the **angle translation** (`TauCeti.CotangentBundle.translateAngles p s`) moves the base
-point by `s` and keeps the actions; for `s = [t]` with `t ∈ ℝ^ι` it is
+Let $`p > 0` and let $`T^n = \iota \to \operatorname{AddCircle}(p)` be the torus. A covector of
+$`T\cdot T^n` is determined by its base point and its actions $`I_j = \xi(e_j)`
+({name}`TauCeti.CotangentBundle.torusActions`). For $`s \in T^n` the *angle translation*
+({forward}`TauCeti.CotangentBundle.translateAngles` applied to $`p` and $`s`) moves the base point
+by $`s` and keeps the actions; for $`s = [t]` with $`t \in \mathbb{R}^{\iota}` it is
 
-`κ(θ, I) ↦ κ(θ + t, I)`
+$`\kappa(\theta, I) \mapsto \kappa(\theta + t, I)`
 
-(`TauCeti.CotangentBundle.translateAngles_actionAngleCover`), where `κ` is the action–angle
-covering map `TauCeti.CotangentBundle.actionAngleCover`. It is jointly smooth in `s` and the
-covector (`TauCeti.CotangentBundle.contMDiff_translateAngles`).
+({forward}`TauCeti.CotangentBundle.translateAngles_actionAngleCover`), where $`\kappa` is the
+action–angle covering map {name}`TauCeti.CotangentBundle.actionAngleCover`. It is jointly smooth in
+$`s` and the covector ({forward}`TauCeti.CotangentBundle.contMDiff_translateAngles`).
 
-For a fixed `s` it is the cotangent lift of the translation of the torus by `s`, so it preserves
-the canonical symplectic form `ω = ∑ j, dθ_j ∧ dI_j`. When `s` varies, it does not: for tangent
-vectors `(u, ζ)` and `(u', ζ')` of `Tⁿ × T*Tⁿ`,
+For a fixed $`s` it is the cotangent lift of the translation of the torus by $`s`, so it preserves
+the canonical symplectic form $`\omega = \sum_j d\theta_j \wedge dI_j`. When $`s` varies, it does
+not: for tangent vectors $`(u, \zeta)` and $`(u', \zeta')` of $`T^n \times T\cdot T^n`,
 
-`ω(dT (u, ζ), dT (u', ζ')) = ω(ζ, ζ') + u ⬝ᵥ dI(ζ') - u' ⬝ᵥ dI(ζ)`
+$`\omega(dT(u, \zeta), dT(u', \zeta')) = \omega(\zeta, \zeta') + u \cdot dI(\zeta') - u' \cdot dI(\zeta)`
 
-(`TauCeti.CotangentBundle.eval₂_symplecticForm_mfderiv_translateAngles`). Hence, for smooth maps
-`Φ : N → T*Tⁿ` and `t : N → Tⁿ`, the map `y ↦ T(t(y), Φ(y))` pulls `ω` back to
-`Φ^* ω + ∑ j, dt_j ∧ d(I_j ∘ Φ)`
-(`TauCeti.CotangentBundle.eval₂_mpullback_translateAngles_symplecticForm`), so it pulls `ω` back
-to the same form as `Φ` exactly when the angle gauge `t` is closed relative to the actions of `Φ`,
-`dt(v) ⬝ᵥ d(I ∘ Φ)(w) = dt(w) ⬝ᵥ d(I ∘ Φ)(v)`
-(`TauCeti.CotangentBundle.mpullback_translateAngles_symplecticForm_eq_iff`). The class
-`t = [∇S ∘ (I ∘ Φ)]` of the gradient of a smooth function `S` of the actions is such a gauge, by
-the symmetry of the Hessian. Under this condition, a local diffeomorphism `Φ` stays a local
-diffeomorphism after translating its angles
-(`TauCeti.CotangentBundle.isLocalDiffeomorph_translateAngles`).
+({forward}`TauCeti.CotangentBundle.eval₂_symplecticForm_mfderiv_translateAngles`). Hence, for smooth
+maps $`\Phi : N \to T\cdot T^n` and $`t : N \to T^n`, the map $`y \mapsto T(t(y), \Phi(y))` pulls
+$`\omega` back to $`\Phi^* \omega + \sum_j dt_j \wedge d(I_j \circ \Phi)`
+({forward}`TauCeti.CotangentBundle.eval₂_mpullback_translateAngles_symplecticForm`), so it pulls
+$`\omega` back to the same form as $`\Phi` exactly when the angle gauge $`t` is closed relative to
+the actions of $`\Phi`, $`dt(v) \cdot d(I \circ \Phi)(w) = dt(w) \cdot d(I \circ \Phi)(v)`
+({forward}`TauCeti.CotangentBundle.mpullback_translateAngles_symplecticForm_eq_iff`). The class
+$`t = [\nabla S \circ (I \circ \Phi)]` of the gradient of a smooth function $`S` of the actions is
+such a gauge, by the symmetry of the Hessian. Under this condition, a local diffeomorphism $`\Phi`
+stays a local diffeomorphism after translating its angles
+({forward}`TauCeti.CotangentBundle.isLocalDiffeomorph_translateAngles`).
 
 These translations are the angle gauges of action–angle coordinates of a Lagrangian torus
 fibration, which change one chart into another together with an integral affine change of the
@@ -50,30 +54,31 @@ actions.
 
 ## Main definitions
 
-* `TauCeti.CotangentBundle.translateAngles p s`: the translation of the angles of covectors of the
-  torus by `s`.
+* {forward}`TauCeti.CotangentBundle.translateAngles` applied to $`p` and $`s`: the translation of
+  the angles of covectors of the torus by $`s`.
 
 ## Main results
 
-* `TauCeti.CotangentBundle.contMDiff_translateAngles`: the angle translation is jointly smooth.
-* `TauCeti.CotangentBundle.eval₂_symplecticForm_mfderiv_translateAngles`: the canonical
+* {forward}`TauCeti.CotangentBundle.contMDiff_translateAngles`: the angle translation is jointly
+  smooth.
+* {forward}`TauCeti.CotangentBundle.eval₂_symplecticForm_mfderiv_translateAngles`: the canonical
   symplectic form on its differential.
-* `TauCeti.CotangentBundle.mpullback_translateAngles_symplecticForm_eq_iff`: translating the
-  angles of a map into `T*Tⁿ` by a gauge `t` keeps the pulled-back form exactly when `t` is closed
-  relative to the actions.
-* `TauCeti.CotangentBundle.isLocalDiffeomorph_translateAngles`: translating the angles of a local
-  diffeomorphism by a closed gauge gives a local diffeomorphism.
-* `Manifold.IsSubmersion.isLocalDiffeomorph_translateAngles_of_actionAngle` and
-  `Manifold.IsSubmersion.mpullback_translateAngles_symplecticForm_of_actionAngle`: translating
-  the angles by a closed gauge preserves local invertibility and the pullback of the canonical
-  form. If `I ∘ Φ = a ∘ π` for a submersion `π` with boundaryless source model, the gauge
-  need only be smooth and closed in the actions `a` on the image of `π`.
+* {forward}`TauCeti.CotangentBundle.mpullback_translateAngles_symplecticForm_eq_iff`: translating
+  the angles of a map into $`T\cdot T^n` by a gauge $`t` keeps the pulled-back form exactly when
+  $`t` is closed relative to the actions.
+* {forward}`TauCeti.CotangentBundle.isLocalDiffeomorph_translateAngles`: translating the angles of a
+  local diffeomorphism by a closed gauge gives a local diffeomorphism.
+* {forward}`Manifold.IsSubmersion.isLocalDiffeomorph_translateAngles_of_actionAngle` and
+  {forward}`Manifold.IsSubmersion.mpullback_translateAngles_symplecticForm_of_actionAngle`:
+  translating the angles by a closed gauge preserves local invertibility and the pullback of the
+  canonical form. If $`I \circ \Phi = a \circ \pi` for a submersion $`\pi` with boundaryless source
+  model, the gauge need only be smooth and closed in the actions $`a` on the image of $`\pi`.
 
 ## References
 
-* J. J. Duistermaat, *On global action-angle coordinates*, Comm. Pure Appl. Math. 33 (1980),
+* J. J. Duistermaat, _On global action-angle coordinates_, Comm. Pure Appl. Math. 33 (1980),
   687–706, Section 2 (the ambiguity of action-angle coordinates).
-* V. I. Arnold, *Mathematical Methods of Classical Mechanics*, 2nd ed., Graduate Texts in
+* V. I. Arnold, _Mathematical Methods of Classical Mechanics_, 2nd ed., Graduate Texts in
   Mathematics 60, Springer, 1989, Section 50 (action-angle variables).
 -/
 
@@ -91,16 +96,17 @@ namespace CotangentBundle
 
 variable (p : ℝ) [Fact (0 < p)] {ι : Type*} [Fintype ι]
 
-/-- The **translation of the angles** of covectors of the torus `Tⁿ = ι → AddCircle p` by
-`s ∈ Tⁿ`: the covector `ξ` over `x` goes to the covector over `x + s` taking the same values on the
-coordinate vectors, so `κ(θ, I) ↦ κ(θ + t, I)` for `s = [t]`. For a fixed `s` it is the cotangent
-lift of the translation of the torus by `s`. -/
+/-- The *translation of the angles* of covectors of the torus
+$`T^n = \iota \to \operatorname{AddCircle}(p)` by $`s \in T^n`: the covector $`\xi` over $`x` goes
+to the covector over $`x + s` taking the same values on the coordinate vectors, so
+$`\kappa(\theta, I) \mapsto \kappa(\theta + t, I)` for $`s = [t]`. For a fixed {lean}`s` it is the
+cotangent lift of the translation of the torus by {lean}`s`. -/
 def translateAngles (s : ι → AddCircle p)
     (z : CotangentBundle (ModelWithCorners.pi fun _ : ι ↦ 𝓘(ℝ)) (ι → AddCircle p)) :
     CotangentBundle (ModelWithCorners.pi fun _ : ι ↦ 𝓘(ℝ)) (ι → AddCircle p) :=
   TotalSpace.mk' ((ι → ℝ) →L[ℝ] ℝ) (z.proj + s) z.snd
 
-/-- The angle translation by `s` moves the base point by `s`. -/
+/-- The angle translation by {lean}`s` moves the base point by {lean}`s`. -/
 @[simp]
 theorem proj_translateAngles (s : ι → AddCircle p)
     (z : CotangentBundle (ModelWithCorners.pi fun _ : ι ↦ 𝓘(ℝ)) (ι → AddCircle p)) :
@@ -108,7 +114,7 @@ theorem proj_translateAngles (s : ι → AddCircle p)
   (rfl)
 
 /-- The angle translation keeps the values of a covector on tangent vectors, all tangent spaces of
-the torus being `ι → ℝ`. -/
+the torus being $`\iota \to \mathbb{R}`. -/
 @[simp]
 theorem translateAngles_snd_apply (s : ι → AddCircle p)
     (z : CotangentBundle (ModelWithCorners.pi fun _ : ι ↦ 𝓘(ℝ)) (ι → AddCircle p))
@@ -116,15 +122,15 @@ theorem translateAngles_snd_apply (s : ι → AddCircle p)
     (translateAngles p s z).snd v = z.snd v :=
   (rfl)
 
-/-- **The angle translation keeps the actions.** -/
+/-- *The angle translation keeps the actions.* -/
 @[simp]
 theorem torusActions_translateAngles [DecidableEq ι] (s : ι → AddCircle p)
     (z : CotangentBundle (ModelWithCorners.pi fun _ : ι ↦ 𝓘(ℝ)) (ι → AddCircle p)) :
     torusActions p (translateAngles p s z) = torusActions p z :=
   funext fun j ↦ (torusActions_apply p _ j).trans (torusActions_apply p z j).symm
 
-/-- **The angle translation in action–angle coordinates**: translating by `[t]` sends `κ(θ, I)` to
-`κ(θ + t, I)`. -/
+/-- *The angle translation in action–angle coordinates*: translating by $`[t]` sends
+$`\kappa(\theta, I)` to $`\kappa(\theta + t, I)`. -/
 @[simp]
 theorem translateAngles_actionAngleCover (t : ι → ℝ) (x : (ι → ℝ) × (ι → ℝ)) :
     translateAngles p (fun i ↦ (t i : AddCircle p)) (actionAngleCover p x) =
@@ -139,20 +145,20 @@ theorem translateAngles_zero
     translateAngles p 0 z = z :=
   CotangentBundle.ext (add_zero _) fun _ ↦ rfl
 
-/-- Translating by `s` and then by `s'` is translating by `s + s'`. -/
+/-- Translating by {lean}`s` and then by {lean}`s'` is translating by $`s + s'`. -/
 @[simp]
 theorem translateAngles_translateAngles (s s' : ι → AddCircle p)
     (z : CotangentBundle (ModelWithCorners.pi fun _ : ι ↦ 𝓘(ℝ)) (ι → AddCircle p)) :
     translateAngles p s' (translateAngles p s z) = translateAngles p (s + s') z :=
   CotangentBundle.ext (add_assoc _ _ _) fun _ ↦ rfl
 
-/-- The angle translation by `s` is injective, with inverse the translation by `-s`. -/
+/-- The angle translation by {lean}`s` is injective, with inverse the translation by $`-s`. -/
 theorem translateAngles_injective (s : ι → AddCircle p) :
     Injective (translateAngles (ι := ι) p s) :=
   LeftInverse.injective (g := translateAngles p (-s)) fun z ↦ by simp
 
-/-- Translating the angles of a map `Φ` by `G ∘ f` keeps it injective on each fibre of `f`: on the
-fibre over `b` the translation is by the single element `G b`. -/
+/-- Translating the angles of a map {lean}`Φ` by $`G \circ f` keeps it injective on each fibre of
+{lean}`f`: on the fibre over {lean}`b` the translation is by the single element {lean}`G b`. -/
 theorem injOn_translateAngles_of_injOn {X B : Type*} {f : X → B}
     {Φ : X → CotangentBundle (ModelWithCorners.pi fun _ : ι ↦ 𝓘(ℝ)) (ι → AddCircle p)}
     (G : B → ι → AddCircle p) {b : B} (hΦ : Set.InjOn Φ (f ⁻¹' {b})) :
@@ -164,7 +170,8 @@ theorem injOn_translateAngles_of_injOn {X B : Type*} {f : X → B}
 
 /-! ### Smoothness -/
 
-/-- The shift `(t, (θ, I)) ↦ (θ + t, I)` of real angles, as a continuous linear map. -/
+/-- The shift $`(t, (\theta, I)) \mapsto (\theta + t, I)` of real angles, as a continuous linear
+map. -/
 private def angleShift : (ι → ℝ) × ((ι → ℝ) × (ι → ℝ)) →L[ℝ] (ι → ℝ) × (ι → ℝ) :=
   ((ContinuousLinearMap.fst ℝ (ι → ℝ) (ι → ℝ)).comp
       (ContinuousLinearMap.snd ℝ (ι → ℝ) ((ι → ℝ) × (ι → ℝ))) +
@@ -198,15 +205,15 @@ private theorem mfderiv_angleShift (x : (ι → ℝ) × ((ι → ℝ) × (ι →
   rw [(hasMFDerivAt_angleShift x).mfderiv]
   exact angleShift_apply V
 
-/-- Read through `[·] × κ`, translating the angles is the action–angle covering map after the
-shift `(t, (θ, I)) ↦ (θ + t, I)`. -/
+/-- Read through $`[\cdot] \times \kappa`, translating the angles is the action–angle covering map
+after the shift $`(t, (\theta, I)) \mapsto (\theta + t, I)`. -/
 private theorem translateAngles_comp_prodMap :
     (fun x ↦ translateAngles p x.1 x.2) ∘
         Prod.map (fun t : ι → ℝ ↦ fun i ↦ (t i : AddCircle p)) (actionAngleCover (ι := ι) p) =
       actionAngleCover p ∘ angleShift :=
   funext fun x ↦ translateAngles_actionAngleCover p x.1 x.2
 
-/-- `[·] × κ` is a surjective local diffeomorphism onto `Tⁿ × T*Tⁿ`. -/
+/-- $`[\cdot] \times \kappa` is a surjective local diffeomorphism onto $`T^n \times T\cdot T^n`. -/
 private theorem isLocalDiffeomorph_prodMap_coe_actionAngleCover :
     IsLocalDiffeomorph (𝓘(ℝ, ι → ℝ).prod 𝓘(ℝ, (ι → ℝ) × (ι → ℝ)))
       ((ModelWithCorners.pi fun _ : ι ↦ 𝓘(ℝ)).prod
@@ -221,7 +228,8 @@ private theorem surjective_prodMap_coe_actionAngleCover :
   Prod.map_surjective.2
     ⟨Surjective.piMap fun _ ↦ QuotientAddGroup.mk_surjective, surjective_actionAngleCover p⟩
 
-/-- The differential of `[·] × κ` at `(t, y)` sends `(u, w)` to `(u, dκ w)`. -/
+/-- The differential of $`[\cdot] \times \kappa` at $`(t, y)` sends $`(u, w)` to $`(u, d\kappa(w))`.
+-/
 private theorem mfderiv_prodMap_coe_actionAngleCover {t : ι → ℝ} {y : (ι → ℝ) × (ι → ℝ)}
     (V : TangentSpace ((ModelWithCorners.pi fun _ : ι ↦ 𝓘(ℝ)).prod
       ((ModelWithCorners.pi fun _ : ι ↦ 𝓘(ℝ)).prod 𝓘(ℝ, (ι → ℝ) →L[ℝ] ℝ)))
@@ -240,7 +248,7 @@ private theorem mfderiv_prodMap_coe_actionAngleCover {t : ι → ℝ} {y : (ι �
     (AddCircle.hasMFDerivAt_coe_pi (fun _ ↦ p) t).mfderiv]
   exact Prod.ext rfl hv
 
-/-- **The angle translation is jointly smooth** in the translation and the covector. -/
+/-- *The angle translation is jointly smooth* in the translation and the covector. -/
 theorem contMDiff_translateAngles :
     ContMDiff ((ModelWithCorners.pi fun _ : ι ↦ 𝓘(ℝ)).prod
         ((ModelWithCorners.pi fun _ : ι ↦ 𝓘(ℝ)).prod 𝓘(ℝ, (ι → ℝ) →L[ℝ] ℝ)))
@@ -253,13 +261,13 @@ theorem contMDiff_translateAngles :
 
 /-! ### The symplectic form -/
 
-/-- **The canonical form on the differential of the angle translation.** For tangent vectors
-`(u, ζ)` and `(u', ζ')` of `Tⁿ × T*Tⁿ` at `(s, z)`, the differential `dT` of
-`(s, z) ↦ translateAngles p s z` satisfies
+/-- *The canonical form on the differential of the angle translation.* For tangent vectors
+$`(u, \zeta)` and $`(u', \zeta')` of $`T^n \times T\cdot T^n` at $`(s, z)`, the differential $`dT`
+of $`(s, z) \mapsto \operatorname{translateAngles}(p, s, z)` satisfies
 
-`ω(dT (u, ζ), dT (u', ζ')) = ω(ζ, ζ') + u ⬝ᵥ dI(ζ') - u' ⬝ᵥ dI(ζ)`,
+$`\omega(dT(u, \zeta), dT(u', \zeta')) = \omega(\zeta, \zeta') + u \cdot dI(\zeta') - u' \cdot dI(\zeta)`,
 
-where `dI` is the differential of the actions at `z`. -/
+where $`dI` is the differential of the actions at $`z`. -/
 theorem eval₂_symplecticForm_mfderiv_translateAngles [DecidableEq ι]
     (x : (ι → AddCircle p) ×
       CotangentBundle (ModelWithCorners.pi fun _ : ι ↦ 𝓘(ℝ)) (ι → AddCircle p))
@@ -328,9 +336,9 @@ variable {F H' N : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [Topologica
   [DecidableEq ι] {t : N → ι → AddCircle p}
   {Φ : N → CotangentBundle (ModelWithCorners.pi fun _ : ι ↦ 𝓘(ℝ)) (ι → AddCircle p)}
 
-/-- **The pullback of the canonical form along a map with translated angles.** For smooth maps
-`Φ : N → T*Tⁿ` and `t : N → Tⁿ`, the map `y ↦ T(t(y), Φ(y))` pulls `ω` back to
-`Φ^* ω + ∑ j, dt_j ∧ d(I_j ∘ Φ)`. -/
+/-- *The pullback of the canonical form along a map with translated angles.* For smooth maps
+$`\Phi : N \to T\cdot T^n` and $`t : N \to T^n`, the map $`y \mapsto T(t(y), \Phi(y))` pulls
+$`\omega` back to $`\Phi^* \omega + \sum_j dt_j \wedge d(I_j \circ \Phi)`. -/
 theorem eval₂_mpullback_translateAngles_symplecticForm
     (ht : ContMDiff J (ModelWithCorners.pi fun _ : ι ↦ 𝓘(ℝ)) ∞ t)
     (hΦ : ContMDiff J ((ModelWithCorners.pi fun _ : ι ↦ 𝓘(ℝ)).prod 𝓘(ℝ, (ι → ℝ) →L[ℝ] ℝ)) ∞ Φ)
@@ -371,10 +379,11 @@ theorem eval₂_mpullback_translateAngles_symplecticForm
   refine (eval₂_symplecticForm_mfderiv_translateAngles p (t y, Φ y) _ _).trans ?_
   rw [hI, hI]
 
-/-- **Translating the angles by a closed gauge keeps the pulled-back form.** For smooth maps
-`Φ : N → T*Tⁿ` and `t : N → Tⁿ`, the map `y ↦ T(t(y), Φ(y))` pulls the canonical form back to
-the same form as `Φ` exactly when `t` is closed relative to the actions `I ∘ Φ`:
-`dt(v) ⬝ᵥ d(I ∘ Φ)(w) = dt(w) ⬝ᵥ d(I ∘ Φ)(v)`, that is `∑ j, dt_j ∧ d(I_j ∘ Φ) = 0`. -/
+/-- *Translating the angles by a closed gauge keeps the pulled-back form.* For smooth maps
+$`\Phi : N \to T\cdot T^n` and $`t : N \to T^n`, the map $`y \mapsto T(t(y), \Phi(y))` pulls the
+canonical form back to the same form as {lean}`Φ` exactly when {lean}`t` is closed relative to the
+actions $`I \circ \Phi`: $`dt(v) \cdot d(I \circ \Phi)(w) = dt(w) \cdot d(I \circ \Phi)(v)`, that is
+$`\sum_j dt_j \wedge d(I_j \circ \Phi) = 0`. -/
 theorem mpullback_translateAngles_symplecticForm_eq_iff
     (ht : ContMDiff J (ModelWithCorners.pi fun _ : ι ↦ 𝓘(ℝ)) ∞ t)
     (hΦ : ContMDiff J ((ModelWithCorners.pi fun _ : ι ↦ 𝓘(ℝ)).prod 𝓘(ℝ, (ι → ℝ) →L[ℝ] ℝ)) ∞ Φ) :
@@ -392,10 +401,11 @@ theorem mpullback_translateAngles_symplecticForm_eq_iff
   rw [eval₂_mpullback_translateAngles_symplecticForm p ht hΦ, add_sub_assoc, add_eq_left,
     sub_eq_zero]
 
-/-- **Translating the angles of a local diffeomorphism by a closed gauge.** If `Φ : N → T*Tⁿ` is a
-local diffeomorphism and `t : N → Tⁿ` is smooth and closed relative to the actions
-`I ∘ Φ`, then `y ↦ T(t(y), Φ(y))` is a local diffeomorphism: it pulls the canonical
-form back to the nondegenerate form `Φ^* ω`, so its differentials are injective. -/
+/-- *Translating the angles of a local diffeomorphism by a closed gauge.* If
+$`\Phi : N \to T\cdot T^n` is a local diffeomorphism and $`t : N \to T^n` is smooth and closed
+relative to the actions $`I \circ \Phi`, then $`y \mapsto T(t(y), \Phi(y))` is a local
+diffeomorphism: it pulls the canonical form back to the nondegenerate form $`\Phi^* \omega`, so its
+differentials are injective. -/
 theorem isLocalDiffeomorph_translateAngles
     (ht : ContMDiff J (ModelWithCorners.pi fun _ : ι ↦ 𝓘(ℝ)) ∞ t)
     (hΦ : IsLocalDiffeomorph J
@@ -463,8 +473,8 @@ include hπ hΦa hG hGs
 
 omit [IsManifold I ∞ M] in
 include hΦm in
-/-- A gauge `G` closed in the actions `a` on the image of `π` gives a gauge `G ∘ π` closed in
-the actions `I ∘ Φ = a ∘ π` on `M`. -/
+/-- A gauge {lean}`G` closed in the actions {lean}`a` on the image of {lean}`π` gives a gauge
+$`G \circ \pi` closed in the actions $`I \circ \Phi = a \circ \pi` on {lean}`M`. -/
 private theorem mfderiv_comp_dotProduct_comm_of_actionAngle
     (y : M) (v w : TangentSpace I y) :
     mfderiv I (ModelWithCorners.pi fun _ : ι ↦ 𝓘(ℝ)) (G ∘ π) y v ⬝ᵥ
@@ -481,10 +491,10 @@ private theorem mfderiv_comp_dotProduct_comm_of_actionAngle
   exact hGs (π y) (mem_range_self y) _ _
 
 include hΦ in
-/-- **Translating the angles by a closed gauge gives a local diffeomorphism.** Suppose the
-actions of a local diffeomorphism `Φ` factor as `a ∘ π` through a submersion `π` with boundaryless
-source model. If `G : B → Tⁿ` is smooth and closed in the actions `a` on the image of `π`, then
-`x ↦ T(G(π x), Φ x)` is a local diffeomorphism. -/
+/-- *Translating the angles by a closed gauge gives a local diffeomorphism.* Suppose the actions of
+a local diffeomorphism {lean}`Φ` factor as $`a \circ \pi` through a submersion {lean}`π` with
+boundaryless source model. If $`G : B \to T^n` is smooth and closed in the actions {lean}`a` on the
+image of {lean}`π`, then $`x \mapsto T(G(\pi x), \Phi x)` is a local diffeomorphism. -/
 theorem _root_.Manifold.IsSubmersion.isLocalDiffeomorph_translateAngles_of_actionAngle :
     IsLocalDiffeomorph I ((ModelWithCorners.pi fun _ : ι ↦ 𝓘(ℝ)).prod 𝓘(ℝ, (ι → ℝ) →L[ℝ] ℝ)) ∞
       (fun x ↦ translateAngles p (G (π x)) (Φ x)) :=
@@ -492,9 +502,9 @@ theorem _root_.Manifold.IsSubmersion.isLocalDiffeomorph_translateAngles_of_actio
     (mfderiv_comp_dotProduct_comm_of_actionAngle p hΦa hπ hΦ.contMDiff hG hGs)
 
 include hΦm in
-/-- **Translating the angles by a closed gauge preserves the pullback of the canonical form.**
-If the actions of a smooth map `Φ` descend along `π`, then translating by a gauge smooth and
-closed in those actions on the image of `π` leaves `Φ^* ω` unchanged. -/
+/-- *Translating the angles by a closed gauge preserves the pullback of the canonical form.* If the
+actions of a smooth map {lean}`Φ` descend along {lean}`π`, then translating by a gauge smooth and
+closed in those actions on the image of {lean}`π` leaves $`\Phi^* \omega` unchanged. -/
 theorem _root_.Manifold.IsSubmersion.mpullback_translateAngles_symplecticForm_of_actionAngle :
     SmoothForm.mpullback (fun x ↦ translateAngles p (G (π x)) (Φ x))
         ((contMDiff_translateAngles p).comp

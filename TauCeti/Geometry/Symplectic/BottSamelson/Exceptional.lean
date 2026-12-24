@@ -8,72 +8,81 @@ module
 public import TauCeti.Geometry.Symplectic.BottSamelson.FixedFlag
 
 import TauCeti.LinearAlgebra.Dimension.Submodule
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The exceptional locus of the word `121` Bott–Samelson variety over the flag manifold
+# The exceptional locus of the word $`121` Bott–Samelson variety over the flag manifold
 
-Let `X = {(L₁, P, L) | L₁ ⊆ P₀, L₁ ⊆ P, L ⊆ P}` be the Bott–Samelson variety of the word `121`,
-with `L₁, L` lines and `P` a plane of `ℂ³` and `P₀ = span(e₀, e₁)`
-(`TauCeti.BottSamelson.initialPlane`), and let `π(L₁, P, L) = (L, P)` be its projection to the
-flag manifold of `ℂ³`. This file describes the fibres of `π` and how the moment map
-`μ(L₁, P, L) = a diag(Π_{L₁}) + b diag(Π_P) + c diag(Π_L)` of the diagonal torus
-(`TauCeti.BottSamelson.moment`) behaves along them.
+Let $`X = \{(L_1, P, L) \mid L_1 \subseteq P_0,\ L_1 \subseteq P,\ L \subseteq P\}` be the
+Bott–Samelson variety of the word $`121`, with $`L_1, L` lines and $`P` a plane of $`\mathbb{C}^3`
+and $`P_0 = \operatorname{span}(e_0, e_1)` ({name}`TauCeti.BottSamelson.initialPlane`), and let
+$`\pi(L_1, P, L) = (L, P)` be its projection to the flag manifold of $`\mathbb{C}^3`. This file
+describes the fibres of $`\pi` and how the moment map
+$`\mu(L_1, P, L) = a \operatorname{diag}(\Pi_{L_1}) + b \operatorname{diag}(\Pi_P) + c \operatorname{diag}(\Pi_L)`
+of the diagonal torus ({name}`TauCeti.BottSamelson.moment`) behaves along them.
 
-* **The fibres of `π`.** The fibre of `π` over a flag `(L, P)` consists of the lines `L₁` of
-  `P ∩ P₀`. If `P ≠ P₀`, the planes `P` and `P₀` meet in a line
-  (`TauCeti.BottSamelson.finrank_inf_initialPlane`), so the fibre is the single point
-  `L₁ = P ∩ P₀` (`TauCeti.BottSamelson.existsUnique_finrank_eq_one_le_initialPlane_le`). If
-  `P = P₀`, every line of `P₀` lies in the fibre, a projective line. So the **exceptional locus**
-  of `π`, the set of points of `X` sharing their image with another point, is the surface
-  `E = {(L₁, P₀, L) | L₁, L ⊆ P₀}`
-  (`TauCeti.BottSamelson.exists_ne_finrank_eq_one_le_initialPlane_le_iff`), and `π` maps it onto
-  the projective line of flags `(L, P₀)`, each fibre being the projective line of lines of `P₀`.
-* **The moment map along the exceptional fibres.** The projector diagonals of the lines of `P₀`
-  are the points `(s, 1 - s, 0)`, `s ∈ [0, 1]`, of the segment from `e₀` to `e₁`
-  (`TauCeti.BottSamelson.setOf_projectorDiagonal_le_initialPlane_eq_segment`). Hence `μ` maps
-  the fibre of `π` over `(L, P₀)` onto the segment of length `√2 |a|` with endpoints
-  `μ(e₀, P₀, L)` and `μ(e₁, P₀, L)` (`TauCeti.BottSamelson.setOf_moment_initialPlane_eq_segment`),
-  and `μ` is constant on this fibre exactly when `a = 0`
-  (`TauCeti.BottSamelson.forall_moment_eq_moment_initialPlane_iff`). At `a = 0` the moment map
-  forgets `L₁` everywhere (`TauCeti.BottSamelson.moment_zero_left`): it is the moment map of the
-  flag manifold pulled back along `π`, and it collapses each exceptional fibre to a point.
-* **The exceptional locus and the segment `z = 0`.** For `b > 0` and `c ≥ 0` a point of `X` lies
-  in `E` exactly when its moment value lies in the coordinate plane `z = 0`
-  (`TauCeti.BottSamelson.moment_apply_two_eq_zero_iff`): the third diagonal entry of `Π_P`
-  vanishes only for `P = P₀`. For nonnegative `a` and `c` the moment image of `E` is the whole
-  segment `z = 0` from row `6`, `(b, a + b + c, 0)`, to row `1`, `(a + b + c, b, 0)`, of
-  `TauCeti.BottSamelson.fixedMoment`
-  (`TauCeti.BottSamelson.setOf_moment_initialPlane_eq_segment_five_zero`); when `b ≥ 0` as well,
-  this segment is an edge of the moment hexagon
-  (`TauCeti.BottSamelson.momentPolygon_inter_eq_segment_five_zero`). The four fixed flags
-  in `E` are rows `1`, `2`, `5` and `6`
-  (`TauCeti.BottSamelson.fixedFlag_snd_fst_eq_initialPlane_iff`). Rows `1` and `6` are the
-  endpoints of the segment, and for positive `a` and `c` rows `2` and `5` lie strictly inside it
-  (`TauCeti.BottSamelson.fixedMoment_one_mem_openSegment`,
-  `TauCeti.BottSamelson.fixedMoment_four_mem_openSegment`): the two fixed points whose moment
+* *The fibres of $`\pi`.* The fibre of $`\pi` over a flag $`(L, P)` consists of the lines $`L_1` of
+  $`P \cap P_0`. If $`P \ne P_0`, the planes $`P` and $`P_0` meet in a line
+  ({forward}`TauCeti.BottSamelson.finrank_inf_initialPlane`), so the fibre is the single point
+  $`L_1 = P \cap P_0`
+  ({forward}`TauCeti.BottSamelson.existsUnique_finrank_eq_one_le_initialPlane_le`). If $`P = P_0`,
+  every line of $`P_0` lies in the fibre, a projective line. So the *exceptional locus* of $`\pi`,
+  the set of points of $`X` sharing their image with another point, is the surface
+  $`E = \{(L_1, P_0, L) \mid L_1, L \subseteq P_0\}`
+  ({forward}`TauCeti.BottSamelson.exists_ne_finrank_eq_one_le_initialPlane_le_iff`), and $`\pi` maps
+  it onto the projective line of flags $`(L, P_0)`, each fibre being the projective line of lines of
+  $`P_0`.
+* *The moment map along the exceptional fibres.* The projector diagonals of the lines of $`P_0` are
+  the points $`(s, 1 - s, 0)`, $`s \in [0, 1]`, of the segment from $`e_0` to $`e_1`
+  ({forward}`TauCeti.BottSamelson.setOf_projectorDiagonal_le_initialPlane_eq_segment`). Hence $`\mu`
+  maps the fibre of $`\pi` over $`(L, P_0)` onto the segment of length $`\sqrt{2} |a|` with
+  endpoints $`\mu(e_0, P_0, L)` and $`\mu(e_1, P_0, L)`
+  ({forward}`TauCeti.BottSamelson.setOf_moment_initialPlane_eq_segment`), and $`\mu` is constant on
+  this fibre exactly when $`a = 0`
+  ({forward}`TauCeti.BottSamelson.forall_moment_eq_moment_initialPlane_iff`). At $`a = 0` the moment
+  map forgets $`L_1` everywhere ({name}`TauCeti.BottSamelson.moment_zero_left`): it is the moment
+  map of the flag manifold pulled back along $`\pi`, and it collapses each exceptional fibre to a
+  point.
+* *The exceptional locus and the segment $`z = 0`.* For $`b > 0` and $`c \ge 0` a point of $`X` lies
+  in $`E` exactly when its moment value lies in the coordinate plane $`z = 0`
+  ({forward}`TauCeti.BottSamelson.moment_apply_two_eq_zero_iff`): the third diagonal entry of
+  $`\Pi_P` vanishes only for $`P = P_0`. For nonnegative $`a` and $`c` the moment image of $`E` is
+  the whole segment $`z = 0` from row $`6`, $`(b, a + b + c, 0)`, to row $`1`, $`(a + b + c, b, 0)`,
+  of {name}`TauCeti.BottSamelson.fixedMoment`
+  ({forward}`TauCeti.BottSamelson.setOf_moment_initialPlane_eq_segment_five_zero`); when $`b \ge 0`
+  as well, this segment is an edge of the moment hexagon
+  ({name}`TauCeti.BottSamelson.momentPolygon_inter_eq_segment_five_zero`). The four fixed flags in
+  $`E` are rows $`1`, $`2`, $`5` and $`6`
+  ({forward}`TauCeti.BottSamelson.fixedFlag_snd_fst_eq_initialPlane_iff`). Rows $`1` and $`6` are
+  the endpoints of the segment, and for positive $`a` and $`c` rows $`2` and $`5` lie strictly
+  inside it ({name}`TauCeti.BottSamelson.fixedMoment_one_mem_openSegment`,
+  {name}`TauCeti.BottSamelson.fixedMoment_four_mem_openSegment`): the two fixed points whose moment
   values are not vertices of the hexagon both lie in the exceptional locus.
 
 ## Main results
 
-* `TauCeti.BottSamelson.existsUnique_finrank_eq_one_le_initialPlane_le`: over a flag `(L, P)`
-  with `P ≠ P₀` the fibre of `π` is one point.
-* `TauCeti.BottSamelson.exists_ne_finrank_eq_one_le_initialPlane_le_iff`: a point of `X` shares
-  its image under `π` with another point exactly when `P = P₀`.
-* `TauCeti.BottSamelson.setOf_projectorDiagonal_le_initialPlane_eq_segment`: the projector
-  diagonals of the lines of `P₀` form the segment from `e₀` to `e₁`.
-* `TauCeti.BottSamelson.setOf_moment_initialPlane_eq_segment`,
-  `TauCeti.BottSamelson.forall_moment_eq_moment_initialPlane_iff`: the moment image of an
-  exceptional fibre is a segment, a single point exactly when `a = 0`.
-* `TauCeti.BottSamelson.moment_apply_two_eq_zero_iff`,
-  `TauCeti.BottSamelson.setOf_moment_initialPlane_eq_segment_five_zero`: for `b > 0` and
-  `c ≥ 0` the exceptional locus is the preimage of the plane `z = 0`; for `a, c ≥ 0` it maps onto
-  the segment from row `6` to row `1` of `fixedMoment` (an edge of the hexagon when `b ≥ 0`).
+* {forward}`TauCeti.BottSamelson.existsUnique_finrank_eq_one_le_initialPlane_le`: over a flag
+  $`(L, P)` with $`P \ne P_0` the fibre of $`\pi` is one point.
+* {forward}`TauCeti.BottSamelson.exists_ne_finrank_eq_one_le_initialPlane_le_iff`: a point of $`X`
+  shares its image under $`\pi` with another point exactly when $`P = P_0`.
+* {forward}`TauCeti.BottSamelson.setOf_projectorDiagonal_le_initialPlane_eq_segment`: the projector
+  diagonals of the lines of $`P_0` form the segment from $`e_0` to $`e_1`.
+* {forward}`TauCeti.BottSamelson.setOf_moment_initialPlane_eq_segment`,
+  {forward}`TauCeti.BottSamelson.forall_moment_eq_moment_initialPlane_iff`: the moment image of an
+  exceptional fibre is a segment, a single point exactly when $`a = 0`.
+* {forward}`TauCeti.BottSamelson.moment_apply_two_eq_zero_iff`,
+  {forward}`TauCeti.BottSamelson.setOf_moment_initialPlane_eq_segment_five_zero`: for $`b > 0` and
+  $`c \ge 0` the exceptional locus is the preimage of the plane $`z = 0`; for $`a, c \ge 0` it maps
+  onto the segment from row $`6` to row $`1` of
+  {forward_lean (ns := TauCeti.BottSamelson)}`fixedMoment` (an edge of the hexagon when $`b \ge 0`).
 
 ## References
 
-* R. Bott and H. Samelson, *Applications of the theory of Morse to symmetric spaces*, Amer. J.
+* R. Bott and H. Samelson, _Applications of the theory of Morse to symmetric spaces_, Amer. J.
   Math. 80 (1958), 964–1029 (the manifolds of a word and their maps to the flag manifold).
-* L. Escobar, *Brick manifolds and toric varieties of brick polytopes*, Electron. J. Combin. 23
+* L. Escobar, _Brick manifolds and toric varieties of brick polytopes_, Electron. J. Combin. 23
   (2016), §3.2 (Bott–Samelson varieties inside products of Grassmannians).
 -/
 
@@ -87,15 +96,15 @@ open Module Set Submodule
 
 /-! ### The fibres of the projection to the flag manifold -/
 
-/-- A plane of `ℂ³` other than `P₀` meets `P₀` in a line. -/
+/-- A plane of $`\mathbb{C}^3` other than $`P_0` meets $`P_0` in a line. -/
 theorem finrank_inf_initialPlane {P : Submodule ℂ (EuclideanSpace ℂ (Fin 3))}
     (hP : finrank ℂ P = 2) (hP₀ : P ≠ initialPlane) : finrank ℂ ↥(P ⊓ initialPlane) = 1 := by
   have := finrank_inf_add_two_eq_of_ne (by simp [hP]) (by simp [finrank_initialPlane]) hP₀
   simp at this
   omega
 
-/-- Over a flag `(L, P)` with `P ≠ P₀`, a line `L₁` lies in the fibre of the projection
-`(L₁, P, L) ↦ (L, P)` exactly when it is the line `P ∩ P₀`. -/
+/-- Over a flag $`(L, P)` with $`P \ne P_0`, a line {lean}`L₁` lies in the fibre of the projection
+$`(L_1, P, L) \mapsto (L, P)` exactly when it is the line $`P \cap P_0`. -/
 theorem le_initialPlane_and_le_iff_eq_inf {L₁ P : Submodule ℂ (EuclideanSpace ℂ (Fin 3))}
     (hL₁ : finrank ℂ L₁ = 1) (hP : finrank ℂ P = 2) (hP₀ : P ≠ initialPlane) :
     L₁ ≤ initialPlane ∧ L₁ ≤ P ↔ L₁ = P ⊓ initialPlane := by
@@ -104,10 +113,10 @@ theorem le_initialPlane_and_le_iff_eq_inf {L₁ P : Submodule ℂ (EuclideanSpac
   · rintro rfl
     exact ⟨inf_le_right, inf_le_left⟩
 
-/-- **The fibres of the projection to the flag manifold off the exceptional locus.** For a plane
-`P ≠ P₀` of `ℂ³` there is exactly one line `L₁ ⊆ P₀` with `L₁ ⊆ P`, so the projection
-`(L₁, P, L) ↦ (L, P)` of the Bott–Samelson variety of the word `121` is injective over the flags
-`(L, P)` with `P ≠ P₀`. -/
+/-- *The fibres of the projection to the flag manifold off the exceptional locus.* For a plane
+$`P \ne P_0` of $`\mathbb{C}^3` there is exactly one line $`L_1 \subseteq P_0` with
+$`L_1 \subseteq P`, so the projection $`(L_1, P, L) \mapsto (L, P)` of the Bott–Samelson variety of
+the word $`121` is injective over the flags $`(L, P)` with $`P \ne P_0`. -/
 theorem existsUnique_finrank_eq_one_le_initialPlane_le
     {P : Submodule ℂ (EuclideanSpace ℂ (Fin 3))} (hP : finrank ℂ P = 2)
     (hP₀ : P ≠ initialPlane) :
@@ -116,10 +125,10 @@ theorem existsUnique_finrank_eq_one_le_initialPlane_le
   ⟨P ⊓ initialPlane, ⟨finrank_inf_initialPlane hP hP₀, inf_le_right, inf_le_left⟩,
     fun _ ⟨hL₁, h⟩ ↦ (le_initialPlane_and_le_iff_eq_inf hL₁ hP hP₀).1 h⟩
 
-/-- **The exceptional locus of the projection to the flag manifold.** A point `(L₁, P, L)` of the
-Bott–Samelson variety of the word `121` shares its image `(L, P)` under the projection to the
-flag manifold with another point exactly when `P = P₀`; then the fibre consists of all the lines
-of `P₀`. -/
+/-- *The exceptional locus of the projection to the flag manifold.* A point $`(L_1, P, L)` of the
+Bott–Samelson variety of the word $`121` shares its image $`(L, P)` under the projection to the
+flag manifold with another point exactly when $`P = P_0`; then the fibre consists of all the lines
+of $`P_0`. -/
 theorem exists_ne_finrank_eq_one_le_initialPlane_le_iff
     {L₁ P : Submodule ℂ (EuclideanSpace ℂ (Fin 3))} (hL₁ : finrank ℂ L₁ = 1)
     (hP : finrank ℂ P = 2) (h₁ : L₁ ≤ initialPlane) (h₂ : L₁ ≤ P) :
@@ -141,9 +150,9 @@ theorem exists_ne_finrank_eq_one_le_initialPlane_le_iff
     exact ⟨ℂ ∙ v, fun h ↦ hvL₁ (h ▸ mem_span_singleton_self v), finrank_span_singleton hv₀,
       (span_singleton_le_iff_mem _ _).2 hv, (span_singleton_le_iff_mem _ _).2 hv⟩
 
-/-! ### Projector diagonals of the lines of `P₀` -/
+/-! ### Projector diagonals of the lines of $`P_0` -/
 
-/-- The projector diagonal of a line of `P₀` is `(s, 1 - s, 0)` for its first entry `s`. -/
+/-- The projector diagonal of a line of $`P_0` is $`(s, 1 - s, 0)` for its first entry $`s`. -/
 theorem projectorDiagonal_eq_of_le_initialPlane {L₁ : Submodule ℂ (EuclideanSpace ℂ (Fin 3))}
     (hL₁ : finrank ℂ L₁ = 1) (h : L₁ ≤ initialPlane) :
     L₁.projectorDiagonal = ![L₁.projectorDiagonal 0, 1 - L₁.projectorDiagonal 0, 0] := by
@@ -158,8 +167,8 @@ theorem projectorDiagonal_eq_of_le_initialPlane {L₁ : Submodule ℂ (Euclidean
     linarith
   · simpa using h₂
 
-/-- **The projector diagonals of the lines of `P₀`** are the points `(s, 1 - s, 0)`,
-`s ∈ [0, 1]`: they form the segment from `e₀` to `e₁`. -/
+/-- *The projector diagonals of the lines of $`P_0`* are the points $`(s, 1 - s, 0)`,
+$`s \in [0, 1]`: they form the segment from $`e_0` to $`e_1`. -/
 theorem setOf_projectorDiagonal_le_initialPlane_eq_segment :
     {d | ∃ L₁ : Submodule ℂ (EuclideanSpace ℂ (Fin 3)), finrank ℂ L₁ = 1 ∧ L₁ ≤ initialPlane ∧
       L₁.projectorDiagonal = d} = segment ℝ ![1, 0, 0] ![0, 1, 0] := by
@@ -187,10 +196,10 @@ theorem setOf_projectorDiagonal_le_initialPlane_eq_segment :
 
 /-! ### The moment map along the exceptional fibres -/
 
-/-- **The moment image of an exceptional fibre.** Over a flag `(L, P₀)` the fibre of the
-projection to the flag manifold consists of the triples `(L₁, P₀, L)` for all the lines `L₁` of
-`P₀`, and the moment map sends it onto the segment from `a e₀ + w` to `a e₁ + w`, where
-`w = b diag(Π_{P₀}) + c diag(Π_L)`. -/
+/-- *The moment image of an exceptional fibre.* Over a flag $`(L, P_0)` the fibre of the
+projection to the flag manifold consists of the triples $`(L_1, P_0, L)` for all the lines $`L_1` of
+$`P_0`, and the moment map sends it onto the segment from $`a e_0 + w` to $`a e_1 + w`, where
+$`w = b \operatorname{diag}(\Pi_{P_0}) + c \operatorname{diag}(\Pi_L)`. -/
 theorem setOf_moment_initialPlane_eq_segment (a b c : ℝ)
     (L : Submodule ℂ (EuclideanSpace ℂ (Fin 3))) :
     {x | ∃ L₁ : Submodule ℂ (EuclideanSpace ℂ (Fin 3)), finrank ℂ L₁ = 1 ∧ L₁ ≤ initialPlane ∧
@@ -215,9 +224,9 @@ theorem setOf_moment_initialPlane_eq_segment (a b c : ℝ)
       exact ⟨L₁, hL₁, h, by rw [hf, moment_def, add_assoc]⟩
   rw [himage, setOf_projectorDiagonal_le_initialPlane_eq_segment, image_segment, hf, hf]
 
-/-- **The moment map is constant along an exceptional fibre exactly when `a = 0`.** Over a flag
-`(L, P₀)`, the moment values of all the triples `(L₁, P₀, L)` with `L₁` a line of `P₀` agree
-exactly when the weight `a` of the first line vanishes. -/
+/-- *The moment map is constant along an exceptional fibre exactly when $`a = 0`.* Over a flag
+$`(L, P_0)`, the moment values of all the triples $`(L_1, P_0, L)` with $`L_1` a line of $`P_0`
+agree exactly when the weight {lean}`a` of the first line vanishes. -/
 theorem forall_moment_eq_moment_initialPlane_iff {a b c : ℝ}
     {L : Submodule ℂ (EuclideanSpace ℂ (Fin 3))} :
     (∀ L₁ L₁' : Submodule ℂ (EuclideanSpace ℂ (Fin 3)), finrank ℂ L₁ = 1 → finrank ℂ L₁' = 1 →
@@ -236,11 +245,11 @@ theorem forall_moment_eq_moment_initialPlane_iff {a b c : ℝ}
   · rintro rfl _ _ _ _ _ _
     simp
 
-/-! ### The exceptional locus and the segment `z = 0` -/
+/-! ### The exceptional locus and the segment $`z = 0` -/
 
-/-- **The exceptional locus is the preimage of the coordinate plane `z = 0`.** For weights
-`b > 0` and `c ≥ 0`, a point `(L₁, P, L)` of the Bott–Samelson variety of the word `121` has
-moment value in the plane `z = 0` exactly when `P = P₀`, that is, when it lies in the exceptional
+/-- *The exceptional locus is the preimage of the coordinate plane $`z = 0`.* For weights
+$`b > 0` and $`c \ge 0`, a point $`(L_1, P, L)` of the Bott–Samelson variety of the word $`121` has
+moment value in the plane $`z = 0` exactly when $`P = P_0`, that is, when it lies in the exceptional
 locus of the projection to the flag manifold. -/
 theorem moment_apply_two_eq_zero_iff {a b c : ℝ} (hb : 0 < b) (hc : 0 ≤ c)
     {L₁ P L : Submodule ℂ (EuclideanSpace ℂ (Fin 3))} (hP : finrank ℂ P = 2)
@@ -269,10 +278,12 @@ theorem moment_apply_two_eq_zero_iff {a b c : ℝ} (hb : 0 < b) (hc : 0 ≤ c)
       projectorDiagonal_two_eq_zero_of_le_initialPlane hLP]
     ring
 
-/-- **The moment image of the exceptional locus.** For nonnegative `a` and `c`, the moment map
-sends the exceptional locus `{(L₁, P₀, L) | L₁, L ⊆ P₀}` onto the segment `z = 0` from row `6`,
-`(b, a + b + c, 0)`, to row `1`, `(a + b + c, b, 0)`, of `fixedMoment`. When `b` is also
-nonnegative, this segment is an edge of the hexagon `momentPolygon a b c`. -/
+/-- *The moment image of the exceptional locus.* For nonnegative {lean}`a` and {lean}`c`, the moment
+map sends the exceptional locus $`\{(L_1, P_0, L) \mid L_1, L \subseteq P_0\}` onto the segment
+$`z = 0` from row $`6`, $`(b, a + b + c, 0)`, to row $`1`, $`(a + b + c, b, 0)`, of
+{name}`fixedMoment`. When {lean}`b` is also nonnegative, this segment is an edge of the hexagon
+{lean}`momentPolygon a b c`.
+-/
 theorem setOf_moment_initialPlane_eq_segment_five_zero {a b c : ℝ} (ha : 0 ≤ a) (hc : 0 ≤ c) :
     {x | ∃ L₁ L : Submodule ℂ (EuclideanSpace ℂ (Fin 3)), finrank ℂ L₁ = 1 ∧ finrank ℂ L = 1 ∧
       L₁ ≤ initialPlane ∧ L ≤ initialPlane ∧ moment a b c L₁ initialPlane L = x} =
@@ -310,10 +321,10 @@ theorem setOf_moment_initialPlane_eq_segment_five_zero {a b c : ℝ} (ha : 0 ≤
     ext i
     fin_cases i <;> simp [moment_apply, hd, fixedMoment_def] <;> linear_combination (-b) * hst
 
-/-- The torus-fixed flags in the exceptional locus are those with `P = P₀`: rows `1`, `2`, `5`
-and `6` of `fixedMoment`, numbered from `1`. Their moment values lie on the segment `z = 0` from
-row `6` to row `1` (an edge of the hexagon when `b ≥ 0`): rows `1` and `6` are its endpoints, and
-for positive `a` and `c` rows `2` and `5` lie strictly inside it. -/
+/-- The torus-fixed flags in the exceptional locus are those with $`P = P_0`: rows $`1`, $`2`, $`5`
+and $`6` of {name}`fixedMoment`, numbered from $`1`. Their moment values lie on the segment $`z = 0`
+from row $`6` to row $`1` (an edge of the hexagon when $`b \ge 0`): rows $`1` and $`6` are its
+endpoints, and for positive $`a` and $`c` rows $`2` and $`5` lie strictly inside it. -/
 theorem fixedFlag_snd_fst_eq_initialPlane_iff (k : Fin 8) :
     (fixedFlag k).2.1 = initialPlane ↔ k ∈ ({0, 1, 4, 5} : Finset (Fin 8)) := by
   have hinj := (span_image_single_injective (𝕜 := ℂ) (ι := Fin 3)).comp Finset.coe_injective

@@ -9,24 +9,31 @@ public import TauCeti.Geometry.Manifold.RegularValue
 public import TauCeti.Geometry.Symplectic.Cotangent.Bundle.ActionAngle.Basic
 
 import TauCeti.Geometry.Manifold.Submersion.Split
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Regular values of functions of the actions on `T*Tⁿ`
+# Regular values of functions of the actions on $`T\cdot T^n`
 
-Let `p > 0`, let `Tⁿ = ι → AddCircle p` be the torus and `I = (I_j)` the actions of its cotangent
-bundle `T*Tⁿ` (`TauCeti.CotangentBundle.torusActions`). The action map is a submersion
-(`TauCeti.CotangentBundle.surjective_mfderiv_torusActions`) and every vector of actions is the
-actions of some covector, so for a profile `h : ℝⁿ → ℝ` the regular points and values of the
-function of the actions `h ∘ I` are read off from those of `h`.
+Let $`p > 0`, let $`T^n` $`=` {forward_lean}`(ι → AddCircle p : Type)` be the torus and $`I = (I_j)`
+the actions of its cotangent bundle $`T\cdot T^n` ({name}`TauCeti.CotangentBundle.torusActions`).
+The action map is a submersion ({name}`TauCeti.CotangentBundle.surjective_mfderiv_torusActions`) and
+every vector of actions is the actions of some covector, so for a profile
+$`h : \mathbb{R}^n \to \mathbb{R}` the regular points and values of the function of the actions
+$`h \circ I` are read off from those of $`h`.
 
 ## Main results
 
-In the namespace `TauCeti.CotangentBundle`:
+In the namespace {name}`TauCeti.CotangentBundle`:
 
-* `isSubmersion_torusActions`: the action map is a submersion.
-* `isRegularPoint_comp_torusActions_iff`: `h ∘ I` is regular at a covector exactly when the
-  derivative of `h` is surjective at its actions.
-* `isRegularValue_comp_torusActions_iff`: the regular values of `h ∘ I` are those of `h`.
+* {forward (full := TauCeti.CotangentBundle.isSubmersion_torusActions)}`isSubmersion_torusActions`:
+  the action map is a submersion.
+* {forward (full := TauCeti.CotangentBundle.isRegularPoint_comp_torusActions_iff)}`isRegularPoint_comp_torusActions_iff`:
+  $`h \circ I` is regular at a covector exactly when the derivative of $`h` is surjective at its
+  actions.
+* {forward (full := TauCeti.CotangentBundle.isRegularValue_comp_torusActions_iff)}`isRegularValue_comp_torusActions_iff`:
+  the regular values of $`h \circ I` are those of $`h`.
 -/
 
 public section
@@ -42,8 +49,8 @@ namespace CotangentBundle
 
 variable (p : ℝ) [Fact (0 < p)] {ι : Type*} [Fintype ι] [DecidableEq ι]
 
-/-- **The action map is a submersion.** It is smooth with surjective derivatives
-(`TauCeti.CotangentBundle.surjective_mfderiv_torusActions`). -/
+/-- *The action map is a submersion.* It is smooth with surjective derivatives
+({name}`TauCeti.CotangentBundle.surjective_mfderiv_torusActions`). -/
 theorem isSubmersion_torusActions :
     Manifold.IsSubmersion ((ModelWithCorners.pi fun _ : ι ↦ 𝓘(ℝ)).prod 𝓘(ℝ, (ι → ℝ) →L[ℝ] ℝ))
       𝓘(ℝ, ι → ℝ) ∞ (torusActions (ι := ι) p) :=
@@ -61,9 +68,10 @@ theorem isRegularPoint_comp_torusActions_iff {h : (ι → ℝ) → ℝ}
   rw [((isSubmersion_torusActions p).isSubmersionAt z).isRegularPoint_comp_iff (by simp),
     isRegularPoint_iff_surjective_fderiv]
 
-/-- **The regular values of a function of the actions are those of its profile.** The action map
-is a submersion and every vector of actions is the actions of some covector, so `c` is a regular
-value of `h ∘ I` exactly when the derivative of `h` is surjective at every point of `h⁻¹(c)`. -/
+/-- *The regular values of a function of the actions are those of its profile.* The action map is a
+submersion and every vector of actions is the actions of some covector, so {lean}`c` is a regular
+value of $`h \circ I` exactly when the derivative of {lean}`h` is surjective at every point of
+$`h^{-1}(c)`. -/
 theorem isRegularValue_comp_torusActions_iff {h : (ι → ℝ) → ℝ} {c : ℝ} :
     IsRegularValue ((ModelWithCorners.pi fun _ : ι ↦ 𝓘(ℝ)).prod 𝓘(ℝ, (ι → ℝ) →L[ℝ] ℝ)) 𝓘(ℝ)
         (h ∘ torusActions p) c ↔

@@ -8,79 +8,89 @@ module
 public import TauCeti.Geometry.Contact.Contactomorphism
 public import TauCeti.Geometry.Symplectic.Cotangent.Bundle.ContactType
 public import TauCeti.Geometry.Symplectic.Cotangent.Bundle.Lift
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Radial identification of unit cosphere bundles
 
-Let `h : M → N` be a smooth diffeomorphism between Riemannian manifolds without boundary. Its
-cotangent lift `T*h` sends a nonzero covector to a nonzero covector, but in general does not
-preserve the norms of covectors. Rescaling each lifted covector to norm one gives the **radial
-identification** of the unit cosphere bundles
+Let $`h : M \to N` be a smooth diffeomorphism between Riemannian manifolds without boundary. Its
+cotangent lift $`T\cdot h` sends a nonzero covector to a nonzero covector, but in general does not
+preserve the norms of covectors. Rescaling each lifted covector to norm one gives the *radial
+identification* of the unit cosphere bundles
 
-`ρ_h : S*M → S*N`, `ρ_h(z) = T*h(z) / ‖T*h(z)‖`
+$`\rho_h : S\cdot M \to S\cdot N`, $`\rho_h(z) = T\cdot h(z) / \|T\cdot h(z)\|`
 
-(`Diffeomorph.cosphereRadial h`). It is a smooth diffeomorphism, with inverse `ρ_(h⁻¹)`
-(`Diffeomorph.cosphereRadial_symm`), and it is functorial in `h`
-(`Diffeomorph.cosphereRadial_trans`), because `T*h` is linear on fibres and normalization only
-depends on the ray of a covector. The case of two metrics `g₀` and `g₁` on one manifold `M` is
-`h = TauCeti.WithMetric.diffeomorphWithMetric g₀ g₁ ∞`, the identity of `M` between the copies
-of `M` carrying the two metrics: then `ρ_h(p) = p / ‖p‖_(g₁)` on covectors of `g₀`-norm one.
+({forward}`Diffeomorph.cosphereRadial` applied to $`h`). It is a smooth diffeomorphism, with inverse
+$`\rho_{h^{-1}}` ({forward}`Diffeomorph.cosphereRadial_symm`), and it is functorial in $`h`
+({forward}`Diffeomorph.cosphereRadial_trans`), because $`T\cdot h` is linear on fibres and
+normalization only depends on the ray of a covector. The case of two metrics $`g_0` and $`g_1` on
+one manifold $`M` is $`h = \operatorname{diffeomorphWithMetric}(g_0, g_1, \infty)`, the identity of
+$`M` between the copies of $`M` carrying the two metrics: then $`\rho_h(p) = p / \|p\|_{g_1}` on
+covectors of $`g_0`-norm one.
 
-The cosphere bundles carry the two contact forms `α_g = λ|S*` and `α_b = -λ|S*` of opposite
-coorientations
-(`TauCeti.CotangentBundle.isContactForm_mpullback_liouvilleForm_cosphereBundle`). Since `T*h`
-preserves the Liouville form `λ` and dividing a covector by `r` divides `λ` by `r`, the radial
-identification pulls each of them back to a positive multiple of the corresponding form:
+The cosphere bundles carry the two contact forms $`\alpha_g = \lambda|_{S^*}` and
+$`\alpha_b = -\lambda|_{S^*}` of opposite coorientations
+({name}`TauCeti.CotangentBundle.isContactForm_mpullback_liouvilleForm_cosphereBundle`). Since
+$`T\cdot h` preserves the Liouville form $`\lambda` and dividing a covector by $`r` divides
+$`\lambda` by $`r`, the radial identification pulls each of them back to a positive multiple of the
+corresponding form:
 
-`ρ_h^* α_g = ‖T*h(z)‖⁻¹ • α_g`, `ρ_h^* α_b = ‖T*h(z)‖⁻¹ • α_b`
+$`\rho_h^* \alpha_g = \|T\cdot h(z)\|^{-1} \cdot \alpha_g`,
+$`\rho_h^* \alpha_b = \|T\cdot h(z)\|^{-1} \cdot \alpha_b`
 
-(`Diffeomorph.mpullback_cosphereRadial_liouvilleForm_apply`,
-`Diffeomorph.mpullback_cosphereRadial_neg_liouvilleForm_apply`). Consequently `ρ_h` carries the
-contact hyperplanes of `S*M` onto those of `S*N`
-(`Diffeomorph.kerDistribution_mpullback_cosphereRadial_liouvilleForm`) and preserves both
-coorientations: a tangent vector is on the positive side of `α_g` exactly when its image is
-(`Diffeomorph.pos_mpullback_cosphereRadial_liouvilleForm_iff`), and likewise for `α_b`.
+({forward}`Diffeomorph.mpullback_cosphereRadial_liouvilleForm_apply`,
+{forward}`Diffeomorph.mpullback_cosphereRadial_neg_liouvilleForm_apply`). Consequently $`\rho_h`
+carries the contact hyperplanes of $`S\cdot M` onto those of $`S\cdot N`
+({forward}`Diffeomorph.kerDistribution_mpullback_cosphereRadial_liouvilleForm`) and preserves both
+coorientations: a tangent vector is on the positive side of $`\alpha_g` exactly when its image is
+({forward}`Diffeomorph.pos_mpullback_cosphereRadial_liouvilleForm_iff`), and likewise for
+$`\alpha_b`.
 
-So `ρ_h` is a coorientation-preserving contactomorphism for both forms
-(`Diffeomorph.preservesCoorientation_cosphereRadial_liouvilleForm`,
-`Diffeomorph.preservesCoorientation_cosphereRadial_neg_liouvilleForm`). The contact structure `D`
-of `S*M` is the pullback of the contact structure `D'` of `S*N` along `ρ_h`
-(`Diffeomorph.comap_mfderiv_cosphereRadial_kerDistribution`), so the differential of `ρ_h`
-induces isomorphisms of contact lines `TS*M ⧸ D ≃ TS*N ⧸ D'`. A coorientation of a contact
-structure is an orientation of its contact line, and these isomorphisms carry the orientation of
-the contact line of `S*M` defined by `α_g` to that of `S*N` defined by `α_g`, and likewise for
-`α_b` (`Diffeomorph.pullbackQuotientOrientation_cosphereRadial_liouvilleForm`,
-`Diffeomorph.pullbackQuotientOrientation_cosphereRadial_neg_liouvilleForm`).
+So $`\rho_h` is a coorientation-preserving contactomorphism for both forms
+({forward}`Diffeomorph.preservesCoorientation_cosphereRadial_liouvilleForm`,
+{forward}`Diffeomorph.preservesCoorientation_cosphereRadial_neg_liouvilleForm`). The contact
+structure $`D` of $`S\cdot M` is the pullback of the contact structure $`D'` of $`S\cdot N` along
+$`\rho_h` ({forward}`Diffeomorph.comap_mfderiv_cosphereRadial_kerDistribution`), so the differential
+of $`\rho_h` induces isomorphisms of contact lines $`TS\cdot M / D \simeq TS\cdot N / D'`. A
+coorientation of a contact structure is an orientation of its contact line, and these isomorphisms
+carry the orientation of the contact line of $`S\cdot M` defined by $`\alpha_g` to that of
+$`S\cdot N` defined by $`\alpha_g`, and likewise for $`\alpha_b`
+({forward}`Diffeomorph.pullbackQuotientOrientation_cosphereRadial_liouvilleForm`,
+{forward}`Diffeomorph.pullbackQuotientOrientation_cosphereRadial_neg_liouvilleForm`).
 
 ## Main definitions
 
-* `Diffeomorph.cosphereRadial h`: the radial identification `S*M ≃ S*N` of a diffeomorphism.
+* {forward}`Diffeomorph.cosphereRadial` applied to $`h`: the radial identification
+  $`S\cdot M \simeq S\cdot N` of a diffeomorphism.
 
 ## Main results
 
-* `Diffeomorph.coe_cosphereRadial_apply`, `Diffeomorph.cosphereRadial_symm`,
-  `Diffeomorph.cosphereRadial_refl`, `Diffeomorph.cosphereRadial_trans`: the formula, the inverse
-  and functoriality.
-* `Diffeomorph.mpullback_cosphereRadial_liouvilleForm_apply` and
-  `Diffeomorph.mpullback_cosphereRadial_neg_liouvilleForm_apply`: the pullbacks of `α_g` and `α_b`.
-* `Diffeomorph.kerDistribution_mpullback_cosphereRadial_liouvilleForm`: preservation of the
+* {forward}`Diffeomorph.coe_cosphereRadial_apply`, {forward}`Diffeomorph.cosphereRadial_symm`,
+  {forward}`Diffeomorph.cosphereRadial_refl`, {forward}`Diffeomorph.cosphereRadial_trans`: the
+  formula, the inverse and functoriality.
+* {forward}`Diffeomorph.mpullback_cosphereRadial_liouvilleForm_apply` and
+  {forward}`Diffeomorph.mpullback_cosphereRadial_neg_liouvilleForm_apply`: the pullbacks of
+  $`\alpha_g` and $`\alpha_b`.
+* {forward}`Diffeomorph.kerDistribution_mpullback_cosphereRadial_liouvilleForm`: preservation of the
   contact hyperplanes.
-* `Diffeomorph.pos_mpullback_cosphereRadial_liouvilleForm_iff` and
-  `Diffeomorph.pos_mpullback_cosphereRadial_neg_liouvilleForm_iff`: preservation of the
+* {forward}`Diffeomorph.pos_mpullback_cosphereRadial_liouvilleForm_iff` and
+  {forward}`Diffeomorph.pos_mpullback_cosphereRadial_neg_liouvilleForm_iff`: preservation of the
   coorientations.
-* `Diffeomorph.preservesCoorientation_cosphereRadial_liouvilleForm` and
-  `Diffeomorph.preservesCoorientation_cosphereRadial_neg_liouvilleForm`: `ρ_h` is a
+* {forward}`Diffeomorph.preservesCoorientation_cosphereRadial_liouvilleForm` and
+  {forward}`Diffeomorph.preservesCoorientation_cosphereRadial_neg_liouvilleForm`: $`\rho_h` is a
   coorientation-preserving contactomorphism.
-* `Diffeomorph.pullbackQuotientOrientation_cosphereRadial_liouvilleForm` and
-  `Diffeomorph.pullbackQuotientOrientation_cosphereRadial_neg_liouvilleForm`: preservation of the
-  contact line and of its orientations defined by `α_g` and `α_b`.
+* {forward}`Diffeomorph.pullbackQuotientOrientation_cosphereRadial_liouvilleForm` and
+  {forward}`Diffeomorph.pullbackQuotientOrientation_cosphereRadial_neg_liouvilleForm`: preservation
+  of the contact line and of its orientations defined by $`\alpha_g` and $`\alpha_b`.
 
 ## References
 
-* H. Geiges, *An Introduction to Contact Topology*, Cambridge Studies in Advanced Mathematics 109
+* H. Geiges, _An Introduction to Contact Topology_, Cambridge Studies in Advanced Mathematics 109
   (2008), Section 1.2 (the space of cooriented contact elements, which does not depend on a
   metric).
-* D. McDuff, D. Salamon, *Introduction to Symplectic Topology*, 3rd ed., Oxford, 2017,
+* D. McDuff, D. Salamon, _Introduction to Symplectic Topology_, 3rd ed., Oxford, 2017,
   Section 3.5 (the unit cotangent bundle as a hypersurface of contact type).
 -/
 
@@ -132,7 +142,7 @@ private theorem cosphereRadialMap_symm_cosphereRadialMap (h : M ≃ₘ⟮I, J⟯
   rw [coe_cosphereRadialMap, coe_cosphereRadialMap, normalize_cotangent_normalize _ hz,
     ← cotangent_symm, symm_apply_apply, normalize_eq_self_of_norm_eq_one z.property]
 
-/-- The scale `‖T*h(z)‖⁻¹` of the radial identification is positive. -/
+/-- The scale $`\|T\cdot h(z)\|^{-1}` of the radial identification is positive. -/
 private theorem inv_norm_cotangent_snd_pos (h : M ≃ₘ⟮I, J⟯ N) (z : cosphereBundle I M) :
     0 < ‖(h.cotangent z.val).snd‖⁻¹ :=
   inv_pos.2 ((norm_pos_iff (a := (h.cotangent z.val).snd)).2
@@ -152,9 +162,9 @@ private theorem contMDiff_cosphereRadialMap (h : M ≃ₘ⟮I, J⟯ N) :
     (h.cotangent.contMDiff.comp isSmoothEmbedding_coe_cosphereBundle.contMDiff)
     fun z ↦ (h.cotangent_snd_eq_zero_iff).not.2 (snd_ne_zero_of_mem_cosphereBundle z.property)
 
-/-- The **radial identification** of the unit cosphere bundles of Riemannian manifolds along a
-smooth diffeomorphism `h : M → N`: it sends a unit covector `z` to `T*h(z) / ‖T*h(z)‖`, the unit
-covector on the ray of its cotangent lift. -/
+/-- The *radial identification* of the unit cosphere bundles of Riemannian manifolds along a smooth
+diffeomorphism $`h : M \to N`: it sends a unit covector $`z` to $`T\cdot h(z) / \|T\cdot h(z)\|`,
+the unit covector on the ray of its cotangent lift. -/
 def cosphereRadial (h : M ≃ₘ⟮I, J⟯ N) :
     cosphereBundle I M ≃ₘ⟮𝓘(ℝ, Fin (finrank ℝ (E × (E →L[ℝ] ℝ)) - 1) → ℝ),
       𝓘(ℝ, Fin (finrank ℝ (F × (F →L[ℝ] ℝ)) - 1) → ℝ)⟯ cosphereBundle J N where
@@ -184,8 +194,8 @@ theorem proj_cosphereRadial (h : M ≃ₘ⟮I, J⟯ N) (z : cosphereBundle I M) 
     (h.cosphereRadial z).val.proj = h z.val.proj := by
   rw [coe_cosphereRadial_eq_normalize, proj_normalize, proj_cotangent]
 
-/-- The inverse of the radial identification along `h` is the radial identification along the
-inverse of `h`. -/
+/-- The inverse of the radial identification along {lean}`h` is the radial identification along the
+inverse of {lean}`h`. -/
 @[simp]
 theorem cosphereRadial_symm (h : M ≃ₘ⟮I, J⟯ N) :
     h.cosphereRadial.symm = h.symm.cosphereRadial :=
@@ -226,8 +236,8 @@ private theorem contMDiff_cotangent_coe (h : M ≃ₘ⟮I, J⟯ N) :
       fun y : cosphereBundle I M ↦ h.cotangent y.val :=
   h.cotangent.contMDiff.comp isSmoothEmbedding_coe_cosphereBundle.contMDiff
 
-/-- The Liouville form of `T*N` pulled back to `S*M` along the cotangent lift is the Liouville
-form of `T*M` restricted to `S*M`. -/
+/-- The Liouville form of $`T\cdot N` pulled back to $`S\cdot M` along the cotangent lift is the
+Liouville form of $`T\cdot M` restricted to $`S\cdot M`. -/
 private theorem mpullback_cotangent_coe_liouvilleForm (h : M ≃ₘ⟮I, J⟯ N) :
     SmoothForm.mpullback _ (contMDiff_cotangent_coe h) (liouvilleForm J N) =
       SmoothForm.mpullback (Subtype.val : cosphereBundle I M → CotangentBundle I M)
@@ -239,8 +249,9 @@ private theorem mpullback_cotangent_coe_liouvilleForm (h : M ≃ₘ⟮I, J⟯ N)
 
 end CotangentCoe
 
-/-- The Liouville form of `T*N` pulled back to `S*M` along the radial identification, read in
-`T*N`, is the pullback along the cotangent lift rescaled by `‖T*h(z)‖⁻¹`. -/
+/-- The Liouville form of $`T\cdot N` pulled back to $`S\cdot M` along the radial identification,
+read in $`T\cdot N`, is the pullback along the cotangent lift rescaled by $`\|T\cdot h(z)\|^{-1}`.
+-/
 private theorem mpullback_coe_comp_cosphereRadial_liouvilleForm_apply (h : M ≃ₘ⟮I, J⟯ N)
     (z : cosphereBundle I M) :
     (SmoothForm.mpullback (Subtype.val ∘ h.cosphereRadial)
@@ -254,9 +265,10 @@ private theorem mpullback_coe_comp_cosphereRadial_liouvilleForm_apply (h : M ≃
     (fun y ↦ ‖(h.cotangent y.val).snd‖⁻¹)
     (fun y ↦ (coe_cosphereRadial_eq_normalize h y).trans (normalize_eq_mk_smul _)) z
 
-/-- **The radial identification rescales the contact form `λ|S*`.** It pulls the restriction of
-the Liouville form of `T*N` to `S*N` back to the restriction of the Liouville form of `T*M` to
-`S*M`, multiplied by the positive function `‖T*h(z)‖⁻¹`. -/
+/-- *The radial identification rescales the contact form $`\lambda|_{S^*}`.* It pulls the
+restriction of the Liouville form of $`T\cdot N` to $`S\cdot N` back to the restriction of the
+Liouville form of $`T\cdot M` to $`S\cdot M`, multiplied by the positive function
+$`\|T\cdot h(z)\|^{-1}`. -/
 theorem mpullback_cosphereRadial_liouvilleForm_apply (h : M ≃ₘ⟮I, J⟯ N)
     (z : cosphereBundle I M) :
     (SmoothForm.mpullback h.cosphereRadial h.cosphereRadial.contMDiff
@@ -268,8 +280,8 @@ theorem mpullback_cosphereRadial_liouvilleForm_apply (h : M ≃ₘ⟮I, J⟯ N)
   rw [← LinearMap.comp_apply, ← SmoothForm.mpullback_comp]
   exact mpullback_coe_comp_cosphereRadial_liouvilleForm_apply h z
 
-/-- **The radial identification rescales the contact form `-λ|S*`** by the same positive
-function `‖T*h(z)‖⁻¹`. -/
+/-- *The radial identification rescales the contact form $`-\lambda|_{S^*}`* by the same positive
+function $`\|T\cdot h(z)\|^{-1}`. -/
 theorem mpullback_cosphereRadial_neg_liouvilleForm_apply (h : M ≃ₘ⟮I, J⟯ N)
     (z : cosphereBundle I M) :
     (SmoothForm.mpullback h.cosphereRadial h.cosphereRadial.contMDiff
@@ -282,10 +294,11 @@ theorem mpullback_cosphereRadial_neg_liouvilleForm_apply (h : M ≃ₘ⟮I, J⟯
   exact (congrArg Neg.neg (mpullback_cosphereRadial_liouvilleForm_apply h z)).trans
     (smul_neg _ _).symm
 
-/-- **The radial identification preserves the contact hyperplanes.** The pullback of `λ|S*N`
-along `ρ_h` has the same kernel as `λ|S*M`, so the differential of `ρ_h` carries the contact
-hyperplanes of `S*M` onto those of `S*N` (`TauCeti.SmoothForm.kerDistribution_mpullback`). The
-hyperplanes of `-λ|S*` are the same. -/
+/-- *The radial identification preserves the contact hyperplanes.* The pullback of
+$`\lambda|_{S\cdot N}` along $`\rho_h` has the same kernel as $`\lambda|_{S\cdot M}`, so the
+differential of $`\rho_h` carries the contact hyperplanes of $`S\cdot M` onto those of $`S\cdot N`
+({name}`TauCeti.SmoothForm.kerDistribution_mpullback`). The hyperplanes of $`-\lambda|_{S^*}` are
+the same. -/
 theorem kerDistribution_mpullback_cosphereRadial_liouvilleForm (h : M ≃ₘ⟮I, J⟯ N) :
     (SmoothForm.mpullback h.cosphereRadial h.cosphereRadial.contMDiff
         (SmoothForm.mpullback (Subtype.val : cosphereBundle J N → CotangentBundle J N)
@@ -295,10 +308,11 @@ theorem kerDistribution_mpullback_cosphereRadial_liouvilleForm (h : M ≃ₘ⟮I
   SmoothForm.kerDistribution_of_eq_smul (fun z ↦ (inv_norm_cotangent_snd_pos h z).ne')
     (mpullback_cosphereRadial_liouvilleForm_apply h)
 
-/-- **The radial identification preserves the coorientation of `λ|S*`.** A tangent vector `v` of
-`S*M` is on the positive side of the contact hyperplane of `λ|S*M` exactly when it is on the
-positive side for the pullback of `λ|S*N` along `ρ_h`, that is, exactly when its image under the
-differential of `ρ_h` is on the positive side of the contact hyperplane of `λ|S*N`. -/
+/-- *The radial identification preserves the coorientation of $`\lambda|_{S^*}`.* A tangent vector
+{lean}`v` of $`S\cdot M` is on the positive side of the contact hyperplane of $`\lambda|_{S\cdot M}`
+exactly when it is on the positive side for the pullback of $`\lambda|_{S\cdot N}` along $`\rho_h`,
+that is, exactly when its image under the differential of $`\rho_h` is on the positive side of the
+contact hyperplane of $`\lambda|_{S\cdot N}`. -/
 theorem pos_mpullback_cosphereRadial_liouvilleForm_iff (h : M ≃ₘ⟮I, J⟯ N)
     (z : cosphereBundle I M)
     (v : TangentSpace 𝓘(ℝ, Fin (finrank ℝ (E × (E →L[ℝ] ℝ)) - 1) → ℝ) z) :
@@ -310,7 +324,7 @@ theorem pos_mpullback_cosphereRadial_liouvilleForm_iff (h : M ≃ₘ⟮I, J⟯ N
   rw [mpullback_cosphereRadial_liouvilleForm_apply, _root_.smul_apply,
     smul_eq_mul, mul_pos_iff_of_pos_left (inv_norm_cotangent_snd_pos h z)]
 
-/-- **The radial identification preserves the coorientation of `-λ|S*`.** -/
+/-- *The radial identification preserves the coorientation of $`-\lambda|_{S^*}`.* -/
 theorem pos_mpullback_cosphereRadial_neg_liouvilleForm_iff (h : M ≃ₘ⟮I, J⟯ N)
     (z : cosphereBundle I M)
     (v : TangentSpace 𝓘(ℝ, Fin (finrank ℝ (E × (E →L[ℝ] ℝ)) - 1) → ℝ) z) :
@@ -324,8 +338,9 @@ theorem pos_mpullback_cosphereRadial_neg_liouvilleForm_iff (h : M ≃ₘ⟮I, J�
 
 /-! ### The contact line and its coorientation -/
 
-/-- **The radial identification is a coorientation-preserving contactomorphism for `λ|S*`**: it
-pulls `λ|S*N` back to a positive multiple of `λ|S*M` at every point. -/
+/-- *The radial identification is a coorientation-preserving contactomorphism for
+$`\lambda|_{S^*}`*: it pulls $`\lambda|_{S\cdot N}` back to a positive multiple of
+$`\lambda|_{S\cdot M}` at every point. -/
 theorem preservesCoorientation_cosphereRadial_liouvilleForm (h : M ≃ₘ⟮I, J⟯ N) :
     h.cosphereRadial.PreservesCoorientation
       (SmoothForm.mpullback (Subtype.val : cosphereBundle I M → CotangentBundle I M)
@@ -335,8 +350,9 @@ theorem preservesCoorientation_cosphereRadial_liouvilleForm (h : M ≃ₘ⟮I, J
   preservesCoorientation_def.2 fun z ↦
     ⟨_, inv_norm_cotangent_snd_pos h z, mpullback_cosphereRadial_liouvilleForm_apply h z⟩
 
-/-- **The radial identification is a coorientation-preserving contactomorphism for `-λ|S*`**: it
-pulls `-λ|S*N` back to a positive multiple of `-λ|S*M` at every point. -/
+/-- *The radial identification is a coorientation-preserving contactomorphism for
+$`-\lambda|_{S^*}`*: it pulls $`-\lambda|_{S\cdot N}` back to a positive multiple of
+$`-\lambda|_{S\cdot M}` at every point. -/
 theorem preservesCoorientation_cosphereRadial_neg_liouvilleForm (h : M ≃ₘ⟮I, J⟯ N) :
     h.cosphereRadial.PreservesCoorientation
       (SmoothForm.mpullback (Subtype.val : cosphereBundle I M → CotangentBundle I M)
@@ -346,11 +362,12 @@ theorem preservesCoorientation_cosphereRadial_neg_liouvilleForm (h : M ≃ₘ⟮
   preservesCoorientation_def.2 fun z ↦
     ⟨_, inv_norm_cotangent_snd_pos h z, mpullback_cosphereRadial_neg_liouvilleForm_apply h z⟩
 
-/-- **The contact hyperplanes of `S*M` are the pullbacks of those of `S*N`**: the hyperplane of
-`λ|S*M` at `z` is the preimage of the hyperplane of `λ|S*N` at `ρ_h(z)` under the differential of
-`ρ_h`. This is the compatibility of `ρ_h` with the contact structures under which it induces the
-isomorphism of contact lines `[v] ↦ [dρ_h v]` (`IsLocalDiffeomorphAt.mfderivQuotientEquiv`,
-`TauCeti.IsContMDiffDistribution.quotientDiffeomorph`). -/
+/-- *The contact hyperplanes of $`S\cdot M` are the pullbacks of those of $`S\cdot N`*: the
+hyperplane of $`\lambda|_{S\cdot M}` at {lean}`z` is the preimage of the hyperplane of
+$`\lambda|_{S\cdot N}` at $`\rho_h(z)` under the differential of $`\rho_h`. This is the
+compatibility of $`\rho_h` with the contact structures under which it induces the isomorphism of
+contact lines $`[v] \mapsto [d\rho_h v]` ({name}`IsLocalDiffeomorphAt.mfderivQuotientEquiv`,
+{name}`TauCeti.IsContMDiffDistribution.quotientDiffeomorph`). -/
 theorem comap_mfderiv_cosphereRadial_kerDistribution (h : M ≃ₘ⟮I, J⟯ N)
     (z : cosphereBundle I M) :
     ((SmoothForm.mpullback (Subtype.val : cosphereBundle J N → CotangentBundle J N)
@@ -374,11 +391,13 @@ variable (h : M ≃ₘ⟮I, J⟯ N) {k k' : ℕ} {D : Π z : cosphereBundle I M,
   (hDs' : IsContMDiffDistribution 𝓘(ℝ, Fin (finrank ℝ (F × (F →L[ℝ] ℝ)) - 1) → ℝ) ∞ k' D')
   (hk' : k' + 1 = finrank ℝ (Fin (finrank ℝ (F × (F →L[ℝ] ℝ)) - 1) → ℝ))
 
-/-- **The radial identification preserves the coorientation of the contact line of `λ|S*`.**
-Let `D` and `D'` be the contact structures of `λ|S*M` and `λ|S*N`, so that `D = ρ_h^* D'`
-(`Diffeomorph.comap_mfderiv_cosphereRadial_kerDistribution`). The isomorphisms of contact lines
-`TS*M ⧸ D ≃ TS*N ⧸ D'` induced by the differential of `ρ_h` carry the orientation in which
-`λ|S*M` is positive to the orientation in which `λ|S*N` is positive. -/
+/-- *The radial identification preserves the coorientation of the contact line of
+$`\lambda|_{S^*}`.* Let {lean}`D` and {lean}`D'` be the contact structures of $`\lambda|_{S\cdot M}`
+and $`\lambda|_{S\cdot N}`, so that $`D = \rho_h^* D'`
+({name}`Diffeomorph.comap_mfderiv_cosphereRadial_kerDistribution`). The isomorphisms of contact
+lines $`TS\cdot M / D \simeq TS\cdot N / D'` induced by the differential of $`\rho_h` carry the
+orientation in which $`\lambda|_{S\cdot M}` is positive to the orientation in which
+$`\lambda|_{S\cdot N}` is positive. -/
 theorem pullbackQuotientOrientation_cosphereRadial_liouvilleForm
     (hα : ∀ z, (SmoothForm.mpullback (Subtype.val : cosphereBundle I M → CotangentBundle I M)
       isSmoothEmbedding_coe_cosphereBundle.contMDiff (liouvilleForm I M)).val z ≠ 0 ∧
@@ -402,9 +421,10 @@ theorem pullbackQuotientOrientation_cosphereRadial_liouvilleForm
   (preservesCoorientation_iff_pullbackQuotientOrientation_eq hDs hk hDs' hk' _ hα hβ).1
     (preservesCoorientation_cosphereRadial_liouvilleForm h)
 
-/-- **The radial identification preserves the coorientation of the contact line of `-λ|S*`**:
-the isomorphisms of contact lines induced by the differential of `ρ_h` carry the orientation in
-which `-λ|S*M` is positive to the orientation in which `-λ|S*N` is positive. -/
+/-- *The radial identification preserves the coorientation of the contact line of
+$`-\lambda|_{S^*}`*: the isomorphisms of contact lines induced by the differential of $`\rho_h`
+carry the orientation in which $`-\lambda|_{S\cdot M}` is positive to the orientation in which
+$`-\lambda|_{S\cdot N}` is positive. -/
 theorem pullbackQuotientOrientation_cosphereRadial_neg_liouvilleForm
     (hα : ∀ z, (SmoothForm.mpullback (Subtype.val : cosphereBundle I M → CotangentBundle I M)
       isSmoothEmbedding_coe_cosphereBundle.contMDiff (-liouvilleForm I M)).val z ≠ 0 ∧

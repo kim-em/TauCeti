@@ -8,43 +8,51 @@ module
 public import TauCeti.Geometry.Manifold.Riemannian.Sphere.Parallelizable
 public import TauCeti.Geometry.Symplectic.Cotangent.Bundle.Codisc
 public import TauCeti.Geometry.Symplectic.Cotangent.Bundle.Legendre.Metric
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # One-forms of length one, and their graphs in shells of covectors
 
-On a Riemannian manifold `M` a smooth vector field `v` that vanishes nowhere gives a smooth one-form
-of length one at every point (`TauCeti.CotangentBundle.exists_contMDiff_norm_eq_one`): lower the
-index of `v` by the metric, `x ↦ ⟪v x, ·⟫`, which is the Legendre map of the kinetic Lagrangian and
-has the length of `v` (`TauCeti.norm_legendreMap_mechanicalLagrangian_ofRiemannianBundle_snd`), and
-divide by that length (`TauCeti.CotangentBundle.contMDiff_normalize`). Its graph lies in the unit
-cosphere bundle `S*M`, so in every shell of covectors `{a < ‖p‖ < b}` with `a < 1 < b`, and the
-bundle projection restricted to the graph is the identity of `M`
-(`TauCeti.CotangentBundle.exists_graph_mem_shell`).
+On a Riemannian manifold $`M` a smooth vector field $`v` that vanishes nowhere gives a smooth
+one-form of length one at every point
+({forward}`TauCeti.CotangentBundle.exists_contMDiff_norm_eq_one`): lower the index of $`v` by the
+metric, $`x \mapsto \langle v(x), \cdot \rangle`, which is the Legendre map of the kinetic
+Lagrangian and has the length of $`v`
+({name}`TauCeti.norm_legendreMap_mechanicalLagrangian_ofRiemannianBundle_snd`), and divide by that
+length ({name}`TauCeti.CotangentBundle.contMDiff_normalize`). Its graph lies in the unit cosphere
+bundle $`S\cdot M`, so in every shell of covectors $`\{a < \|p\| < b\}` with $`a < 1 < b`, and the
+bundle projection restricted to the graph is the identity of $`M`
+({forward}`TauCeti.CotangentBundle.exists_graph_mem_shell`).
 
-An odd-dimensional sphere `S²ᵏ⁺¹` carries such a vector field: an orthogonal complex structure `J`
-of the ambient space `ℝ²ᵏ⁺²` turns every point `x` of the sphere by a right angle, so `x ↦ J x` is a
-tangent field of length one (`ContinuousLinearMap.sphereSkewField`,
-`TauCeti.exists_contMDiff_sphere_ne_zero`). So the round odd spheres have smooth
-one-forms of length one (`TauCeti.CotangentBundle.exists_contMDiff_sphere_norm_eq_one`).
+An odd-dimensional sphere $`S^{2k+1}` carries such a vector field: an orthogonal complex structure
+$`J` of the ambient space $`\mathbb{R}^{2k+2}` turns every point $`x` of the sphere by a right
+angle, so $`x \mapsto J x` is a tangent field of length one
+({name}`ContinuousLinearMap.sphereSkewField`, {name}`TauCeti.exists_contMDiff_sphere_ne_zero`). So
+the round odd spheres have smooth one-forms of length one
+({forward}`TauCeti.CotangentBundle.exists_contMDiff_sphere_norm_eq_one`).
 
-Theorem A of Barraud, Damian, Humilière and Oancea asks for a domain of `T*Q` containing the
-image of a map `φ : S → T*Q` whose projection `π ∘ φ` has nonzero degree. For the round `S³`, and
-more generally every odd sphere, the shell `U = {a < ‖p‖ < b}` with `a < 1 < b` contains the graph
-`φ` of a smooth one-form of length one, with `π ∘ φ = id`, a map of degree `1`
-(`TauCeti.CotangentBundle.exists_sphere_graph_mem_shell`). The Liouville geometry of these
-shells is treated in `TauCeti.Geometry.Symplectic.Cotangent.Bundle.Shell`.
+Theorem A of Barraud, Damian, Humilière and Oancea asks for a domain of $`T\cdot Q` containing the
+image of a map $`\varphi : S \to T\cdot Q` whose projection $`\pi \circ \varphi` has nonzero degree.
+For the round $`S^3`, and more generally every odd sphere, the shell $`U = \{a < \|p\| < b\}` with
+$`a < 1 < b` contains the graph $`\varphi` of a smooth one-form of length one, with
+$`\pi \circ \varphi = id`, a map of degree $`1`
+({forward}`TauCeti.CotangentBundle.exists_sphere_graph_mem_shell`). The Liouville geometry of these
+shells is treated in {module -checked}`TauCeti.Geometry.Symplectic.Cotangent.Bundle.Shell`.
 
 ## Main results
 
-* `TauCeti.CotangentBundle.exists_contMDiff_norm_eq_one`: a smooth vector field that vanishes
-  nowhere gives a smooth one-form of length one.
-* `TauCeti.CotangentBundle.exists_graph_mem_shell`: on such a manifold every shell
-  `{a < ‖p‖ < b}`, `a < 1 < b`, of the cotangent bundle contains the graph of a smooth one-form.
-* `TauCeti.CotangentBundle.exists_contMDiff_sphere_norm_eq_one`: the round odd-dimensional spheres
-  carry smooth one-forms of length one.
-* `TauCeti.CotangentBundle.exists_sphere_graph_mem_shell`: every shell `{a < ‖p‖ < b}`,
-  `a < 1 < b`, of the cotangent bundle of a round odd sphere contains the graph of a smooth
-  one-form, over the identity of the sphere.
+* {forward}`TauCeti.CotangentBundle.exists_contMDiff_norm_eq_one`: a smooth vector field that
+  vanishes nowhere gives a smooth one-form of length one.
+* {forward}`TauCeti.CotangentBundle.exists_graph_mem_shell`: on such a manifold every shell
+  $`\{a < \|p\| < b\}`, $`a < 1 < b`, of the cotangent bundle contains the graph of a smooth
+  one-form.
+* {forward}`TauCeti.CotangentBundle.exists_contMDiff_sphere_norm_eq_one`: the round odd-dimensional
+  spheres carry smooth one-forms of length one.
+* {forward}`TauCeti.CotangentBundle.exists_sphere_graph_mem_shell`: every shell
+  $`\{a < \|p\| < b\}`, $`a < 1 < b`, of the cotangent bundle of a round odd sphere contains the
+  graph of a smooth one-form, over the identity of the sphere.
 
 ## References
 
@@ -71,9 +79,10 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
   [IsContMDiffRiemannianBundle I ∞ E (fun x : M ↦ TangentSpace I x)]
 
-/-- **A vector field that vanishes nowhere gives a one-form of length one.** On a smooth
-Riemannian manifold, a smooth tangent vector field `v` with `v x ≠ 0` everywhere gives a smooth
-one-form `σ` with `‖σ x‖ = 1` at every point: the covector `⟪v x, ·⟫` divided by its length. -/
+/-- *A vector field that vanishes nowhere gives a one-form of length one.* On a smooth Riemannian
+manifold, a smooth tangent vector field {lean}`v` with $`v x \ne 0` everywhere gives a smooth
+one-form $`\sigma` with $`\|\sigma x\| = 1` at every point: the covector
+$`\langle v(x), \cdot \rangle` divided by its length. -/
 theorem exists_contMDiff_norm_eq_one {v : (x : M) → TangentSpace I x}
     (hv : ContMDiff I I.tangent ∞ fun x ↦ (⟨x, v x⟩ : TangentBundle I M)) (hv₀ : ∀ x, v x ≠ 0) :
     ∃ σ : (x : M) → TangentSpace I x →L[ℝ] ℝ,
@@ -98,9 +107,10 @@ theorem exists_contMDiff_norm_eq_one {v : (x : M) → TangentSpace I x}
   · rw [normalize_eq_mk_smul]
   · exact norm_smul_inv_norm (𝕜 := ℝ) (E := TangentSpace I x →L[ℝ] ℝ) (hw₀ x)
 
-/-- **Shells of covectors contain the graph of a one-form.** On a smooth Riemannian manifold `M`
-with a smooth tangent vector field `v` that vanishes nowhere, for `a < 1 < b` the graph `φ` of some
-smooth one-form lies in the shell `{a < ‖p‖ < b}` of `T*M`, and `π ∘ φ` is the identity of `M`. -/
+/-- *Shells of covectors contain the graph of a one-form.* On a smooth Riemannian manifold {lean}`M`
+with a smooth tangent vector field {lean}`v` that vanishes nowhere, for $`a < 1 < b` the graph
+$`\varphi` of some smooth one-form lies in the shell $`\{a < \|p\| < b\}` of $`T\cdot M`, and
+$`\pi \circ \varphi` is the identity of {lean}`M`. -/
 theorem exists_graph_mem_shell {v : (x : M) → TangentSpace I x}
     (hv : ContMDiff I I.tangent ∞ fun x ↦ (⟨x, v x⟩ : TangentBundle I M)) (hv₀ : ∀ x, v x ≠ 0)
     {a b : ℝ} (ha : a < 1) (hb : 1 < b) :
@@ -122,8 +132,8 @@ section Sphere
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {n : ℕ}
   [Fact (finrank ℝ E = n + 1)]
 
-/-- **The round odd-dimensional spheres carry one-forms of length one.** On the unit sphere
-`S²ᵏ⁺¹` of a real inner product space of even dimension, with its round metric, some smooth
+/-- *The round odd-dimensional spheres carry one-forms of length one.* On the unit sphere
+$`S^{2k+1}` of a real inner product space of even dimension, with its round metric, some smooth
 one-form has length one at every point. -/
 theorem exists_contMDiff_sphere_norm_eq_one (hn : Odd n) :
     ∃ σ : (x : sphere (0 : E) 1) → TangentSpace (𝓡 n) x →L[ℝ] ℝ,
@@ -134,12 +144,12 @@ theorem exists_contMDiff_sphere_norm_eq_one (hn : Odd n) :
   have ⟨_, hv, hv₀⟩ := exists_contMDiff_sphere_ne_zero (E := E) ∞ hn
   exists_contMDiff_norm_eq_one hv hv₀
 
-/-- **Shells of covectors over an odd sphere contain the graph of a one-form.** In the cotangent
-bundle of the round sphere `S²ᵏ⁺¹`, for `a < 1 < b` the graph `φ` of some smooth one-form lies in
-the shell `{a < ‖p‖ < b}`, and `π ∘ φ` is the identity of the sphere, a map of degree `1`. The
-theorem proves only `π ∘ φ = id`. Taking for `S` the sphere itself, with the same orientation as
-`Q`, the degree hypothesis of Theorem A of Barraud, Damian, Humilière and Oancea for the domain
-`{a < ‖p‖ < b}` follows from this by rewriting. -/
+/-- *Shells of covectors over an odd sphere contain the graph of a one-form.* In the cotangent
+bundle of the round sphere $`S^{2k+1}`, for $`a < 1 < b` the graph $`\varphi` of some smooth
+one-form lies in the shell $`\{a < \|p\| < b\}`, and $`\pi \circ \varphi` is the identity of the
+sphere, a map of degree $`1`. The theorem proves only $`\pi \circ \varphi = id`. Taking for $`S` the
+sphere itself, with the same orientation as $`Q`, the degree hypothesis of Theorem A of Barraud,
+Damian, Humilière and Oancea for the domain $`\{a < \|p\| < b\}` follows from this by rewriting. -/
 theorem exists_sphere_graph_mem_shell (hn : Odd n) {a b : ℝ} (ha : a < 1) (hb : 1 < b) :
     ∃ φ : C(sphere (0 : E) 1, CotangentBundle (𝓡 n) (sphere (0 : E) 1)),
       ContMDiff (𝓡 n) ((𝓡 n).prod 𝓘(ℝ, EuclideanSpace ℝ (Fin n) →L[ℝ] ℝ)) ∞ φ ∧

@@ -7,51 +7,55 @@ module
 
 public import TauCeti.Geometry.Symplectic.Annulus.TwistBand
 import TauCeti.Analysis.Calculus.FDeriv.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Faces of the twist band and the directions of the momenta
 
-Let `F = (X, Y)` be an area-preserving `C²` twist map of a strip `ℝ × J` over an open interval
-`J ∋ 0`, mapping the line `y = 0` into itself, and let `S'` be its band generating function
-(`TauCeti.stripBandGeneratingFunction`), with the convention `y = -∂₁ S'(x, X)`,
-`Y = ∂₂ S'(x, X)`. In the generating-function proof of the Poincaré–Birkhoff theorem a chain of
-such factors `F_k` is studied through the cyclic action `W = Σ_k S'_k(x_k, x_(k+1))`, whose
-negative gradient moves the positions with velocities `dx_k/dt = y_k - Y_(k-1)`, the momenta being
-`y_k = -∂₁ S'_k(x_k, x_(k+1))` and `Y_k = ∂₂ S'_k(x_k, x_(k+1))`. Along this flow the input
-momentum of the factor `k` moves with velocity
+Let $`F = (X, Y)` be an area-preserving $`C^2` twist map of a strip $`\mathbb{R} \times J` over an
+open interval $`J \ni 0`, mapping the line $`y = 0` into itself, and let $`S'` be its band
+generating function ({name}`TauCeti.stripBandGeneratingFunction`), with the convention
+$`y = -\partial_1 S'(x, X)`, $`Y = \partial_2 S'(x, X)`. In the generating-function proof of the
+Poincaré–Birkhoff theorem a chain of such factors $`F_k` is studied through the cyclic action
+$`W = \Sigma_k S'_k(x_k, x_{k+1})`, whose negative gradient moves the positions with velocities
+$`dx_k/dt = y_k - Y_{k-1}`, the momenta being $`y_k = -\partial_1 S'_k(x_k, x_{k+1})` and
+$`Y_k = \partial_2 S'_k(x_k, x_{k+1})`. Along this flow the input momentum of the factor $`k` moves
+with velocity
 
-`dy_k/dt = -d²S'_k((dx_k/dt, dx_(k+1)/dt), (1, 0))`.
+$`dy_k/dt = -d^2S'_k((dx_k/dt, dx_{k+1}/dt), (1, 0))`.
 
-The compact block of admissible configurations is cut out by `0 ≤ y_k ≤ 1`. This file computes
-the direction of `dy_k/dt` on its faces, the configurations with `y_k = c` for a height `c ∈ J`
-whose line `y = c` the factor maps into itself, `Y(x, c) = c`; for a lift of an annulus map these
-are the two boundary circles `c = 0` and `c = 1`. There `Y_k = c` too, so
-`dx_k/dt = c - Y_(k-1)` and `dx_(k+1)/dt = y_(k+1) - c`.
+The compact block of admissible configurations is cut out by $`0 \le y_k \le 1`. This file computes
+the direction of $`dy_k/dt` on its faces, the configurations with $`y_k = c` for a height $`c \in J`
+whose line $`y = c` the factor maps into itself, $`Y(x, c) = c`; for a lift of an annulus map these
+are the two boundary circles $`c = 0` and $`c = 1`. There $`Y_k = c` too, so
+$`dx_k/dt = c - Y_{k-1}` and $`dx_{k+1}/dt = y_{k+1} - c`.
 
-* On a preserved line `y = c`, `Y_x = 0`, so the Jacobian determinant `X_x Y_y - X_y Y_x` is
-  `X_x Y_y` (`TauCeti.fderiv_apply_one_zero_fst_mul_fderiv_apply_zero_one_snd_eq_det`). With the
-  area condition this gives `X_x Y_y = 1`, where `X_x = B'` is
-  the derivative of the boundary graph `B(x) = X(x, c)`. By the Hessian formula of
-  `TauCeti.fderiv_fderiv_stripBandGeneratingFunction_apply`, the differentials of the two momenta
-  at a point `(x, B(x))` of the face are proportional: `B' dY = dy`
-  (`TauCeti.deriv_mul_fderiv_fderiv_stripBandGeneratingFunction_apply_zero_one`). Applied to the
-  direction `(1, 0)` this is the identity `S'_11 = -S'_12 B'` of the second derivatives.
-* On the face the velocity of the momentum is
-  `dy_k/dt = (B'(Y_(k-1) - c) + (y_(k+1) - c)) / X_y`
-  (`TauCeti.neg_fderiv_fderiv_stripBandGeneratingFunction_apply_face`).
-  When the boundary graph is weakly increasing at `x`, `B' ≥ 0`, and the neighbouring momenta
-  `Y_(k-1)` and `y_(k+1)` lie on the same side of `c` as the block, as they do at the lower face
-  `c = 0` and at the upper face `c = 1` for momenta in `[0, 1]`, the numerator has a definite sign
-  (`TauCeti.mul_neg_fderiv_fderiv_stripBandGeneratingFunction_apply_face_nonneg`,
-  `TauCeti.mul_neg_fderiv_fderiv_stripBandGeneratingFunction_apply_face_nonpos`). So for a positive
-  twist, `X_y > 0`, the momentum moves weakly into the block on both faces, and for a negative
-  twist weakly out of it. If moreover `B' > 0`, it is stationary exactly when both neighbouring
-  momenta equal `c`
-  (`TauCeti.neg_fderiv_fderiv_stripBandGeneratingFunction_apply_face_eq_zero_iff`).
+* On a preserved line $`y = c`, $`Y_x = 0`, so the Jacobian determinant $`X_x Y_y - X_y Y_x` is
+  $`X_x Y_y` ({name}`TauCeti.fderiv_apply_one_zero_fst_mul_fderiv_apply_zero_one_snd_eq_det`). With
+  the area condition this gives $`X_x Y_y = 1`, where $`X_x = B'` is the derivative of the boundary
+  graph $`B(x) = X(x, c)`. By the Hessian formula of
+  {name}`TauCeti.fderiv_fderiv_stripBandGeneratingFunction_apply`, the differentials of the two
+  momenta at a point $`(x, B(x))` of the face are proportional: $`B' \, dY = dy`
+  ({forward}`TauCeti.deriv_mul_fderiv_fderiv_stripBandGeneratingFunction_apply_zero_one`). Applied
+  to the direction $`(1, 0)` this is the identity $`S'_{11} = -S'_{12} B'` of the second
+  derivatives.
+* On the face the velocity of the momentum is $`dy_k/dt = (B'(Y_{k-1} - c) + (y_{k+1} - c)) / X_y`
+  ({forward}`TauCeti.neg_fderiv_fderiv_stripBandGeneratingFunction_apply_face`). When the boundary
+  graph is weakly increasing at $`x`, $`B' \ge 0`, and the neighbouring momenta $`Y_{k-1}` and
+  $`y_{k+1}` lie on the same side of $`c` as the block, as they do at the lower face $`c = 0` and at
+  the upper face $`c = 1` for momenta in $`[0, 1]`, the numerator has a definite sign
+  ({forward}`TauCeti.mul_neg_fderiv_fderiv_stripBandGeneratingFunction_apply_face_nonneg`,
+  {forward}`TauCeti.mul_neg_fderiv_fderiv_stripBandGeneratingFunction_apply_face_nonpos`). So for a
+  positive twist, $`X_y > 0`, the momentum moves weakly into the block on both faces, and for a
+  negative twist weakly out of it. If moreover $`B' > 0`, it is stationary exactly when both
+  neighbouring momenta equal $`c`
+  ({forward}`TauCeti.neg_fderiv_fderiv_stripBandGeneratingFunction_apply_face_eq_zero_iff`).
 
 The worked example at the end checks these signs on the negative twist
-`(x, y) ↦ (x - (6y + 1) / 8, y)`: with neighbouring momenta `1 / 8` on the lower face and `7 / 8`
-on the upper face, the momentum velocities are `-1 / 3` and `1 / 3`, both outward.
+$`(x, y) \mapsto (x - (6y + 1) / 8, y)`: with neighbouring momenta $`1 / 8` on the lower face and
+$`7 / 8` on the upper face, the momentum velocities are $`-1 / 3` and $`1 / 3`, both outward.
 
 ## References
 
@@ -67,12 +71,13 @@ namespace TauCeti
 
 variable {F : ℝ × ℝ → ℝ × ℝ} {J : Set ℝ}
 
-/-- **The momenta on a face of the band.** On a strip `ℝ × J` over an open interval `J`
-containing `0`, let `F = (X, Y)` be `C²`, twist, preserve area and map the line `y = 0` into
-itself, and let it map the line `y = c`, `c ∈ J`, into itself as well. At the point
-`(x, B(x))` of the corresponding boundary graph `B(x) = X(x, c)`, the differentials of the input
-momentum `y = -∂₁ S'` and of the output momentum `Y = ∂₂ S'` of the band generating function `S'`
-are proportional, `B'(x) dY = dy`. In the direction `(1, 0)` this is `S'_11 = -S'_12 B'(x)`. -/
+/-- *The momenta on a face of the band.* On a strip $`\mathbb{R} \times J` over an open interval
+{lean}`J` containing $`0`, let $`F = (X, Y)` be $`C^2`, twist, preserve area and map the line
+$`y = 0` into itself, and let it map the line $`y = c`, $`c \in J`, into itself as well. At the
+point $`(x, B(x))` of the corresponding boundary graph $`B(x) = X(x, c)`, the differentials of the
+input momentum $`y = -\partial_1 S'` and of the output momentum $`Y = \partial_2 S'` of the band
+generating function $`S'` are proportional, $`B'(x) \, dY = dy`. In the direction $`(1, 0)` this is
+$`S'_{11} = -S'_{12} B'(x)`. -/
 theorem deriv_mul_fderiv_fderiv_stripBandGeneratingFunction_apply_zero_one (hJ : IsOpen J)
     (hJc : J.OrdConnected) (h0 : 0 ∈ J) (hF : ∀ q ∈ Prod.snd ⁻¹' J, ContDiffAt ℝ 2 F q)
     (hY : ∀ x, (F (x, 0)).2 = 0) (hdet : ∀ q ∈ Prod.snd ⁻¹' J, (fderiv ℝ F q).det = 1)
@@ -96,14 +101,15 @@ theorem deriv_mul_fderiv_fderiv_stripBandGeneratingFunction_apply_zero_one (hJ :
   field_simp
   linear_combination v.2 * hXY
 
-/-- **The velocity of the momentum on a face.** In the setting of
-`TauCeti.fderiv_fderiv_stripBandGeneratingFunction_apply`, at the point `(x, B(x))` of the
-boundary graph `B(x) = X(x, c)` of a height `c ∈ J`, the derivative of the input momentum
-`y = -∂₁ S'` along `(c - a, b - c)` is `(B'(x) (a - c) + (b - c)) / X_y(x, c)`.
+/-- *The velocity of the momentum on a face.* In the setting of
+{name}`TauCeti.fderiv_fderiv_stripBandGeneratingFunction_apply`, at the point $`(x, B(x))` of the
+boundary graph $`B(x) = X(x, c)` of a height $`c \in J`, the derivative of the input momentum
+$`y = -\partial_1 S'` along $`(c - a, b - c)` is $`(B'(x) (a - c) + (b - c)) / X_y(x, c)`.
 
-When the input momentum of a factor of a chain is `c` and its output momentum is `c` too, this is
-the velocity of that input momentum under the negative gradient flow of the cyclic action, with
-`a` the incoming momentum `Y_(k-1)` and `b` the next input momentum `y_(k+1)`. -/
+When the input momentum of a factor of a chain is {lean}`c` and its output momentum is {lean}`c`
+too, this is the velocity of that input momentum under the negative gradient flow of the cyclic
+action, with {lean}`a` the incoming momentum $`Y_{k-1}` and {lean}`b` the next input momentum
+$`y_{k+1}`. -/
 theorem neg_fderiv_fderiv_stripBandGeneratingFunction_apply_face (hJ : IsOpen J)
     (hJc : J.OrdConnected) (h0 : 0 ∈ J) (hF : ∀ q ∈ Prod.snd ⁻¹' J, ContDiffAt ℝ 2 F q)
     (hY : ∀ x, (F (x, 0)).2 = 0) (hdet : ∀ q ∈ Prod.snd ⁻¹' J, (fderiv ℝ F q).det = 1)
@@ -119,12 +125,12 @@ theorem neg_fderiv_fderiv_stripBandGeneratingFunction_apply_face (hJ : IsOpen J)
       (hJ.interior_eq.symm ▸ hq)]
   ring
 
-/-- **The momentum does not leave a lower face against the twist.** In the setting of
-`TauCeti.neg_fderiv_fderiv_stripBandGeneratingFunction_apply_face`, if the boundary graph is
-weakly increasing at `x`, `0 ≤ B'(x)`, and both neighbouring momenta `a` and `b` are at least
-`c`, then the velocity `dy/dt` of the momentum on the face satisfies `0 ≤ X_y dy/dt`. At the
-lower face `c = 0` of the block `0 ≤ y ≤ 1`, the momentum moves weakly into the block for a positive
-twist `X_y > 0` and weakly out of it for a negative twist. -/
+/-- *The momentum does not leave a lower face against the twist.* In the setting of
+{name}`TauCeti.neg_fderiv_fderiv_stripBandGeneratingFunction_apply_face`, if the boundary graph is
+weakly increasing at {lean}`x`, $`0 \le B'(x)`, and both neighbouring momenta {lean}`a` and
+{lean}`b` are at least {lean}`c`, then the velocity $`dy/dt` of the momentum on the face satisfies
+$`0 \le X_y dy/dt`. At the lower face $`c = 0` of the block $`0 \le y \le 1`, the momentum moves
+weakly into the block for a positive twist $`X_y > 0` and weakly out of it for a negative twist. -/
 theorem mul_neg_fderiv_fderiv_stripBandGeneratingFunction_apply_face_nonneg (hJ : IsOpen J)
     (hJc : J.OrdConnected) (h0 : 0 ∈ J) (hF : ∀ q ∈ Prod.snd ⁻¹' J, ContDiffAt ℝ 2 F q)
     (hY : ∀ x, (F (x, 0)).2 = 0) (hdet : ∀ q ∈ Prod.snd ⁻¹' J, (fderiv ℝ F q).det = 1)
@@ -139,12 +145,12 @@ theorem mul_neg_fderiv_fderiv_stripBandGeneratingFunction_apply_face_nonneg (hJ 
   have := mul_nonneg hB (sub_nonneg.2 ha)
   linarith
 
-/-- **The momentum does not leave an upper face against the twist.** In the setting of
-`TauCeti.neg_fderiv_fderiv_stripBandGeneratingFunction_apply_face`, if the boundary graph is
-weakly increasing at `x`, `0 ≤ B'(x)`, and both neighbouring momenta `a` and `b` are at most
-`c`, then the velocity `dy/dt` of the momentum on the face satisfies `X_y dy/dt ≤ 0`. At the
-upper face `c = 1` of the block `0 ≤ y ≤ 1`, the momentum moves weakly into the block for a positive
-twist `X_y > 0` and weakly out of it for a negative twist. -/
+/-- *The momentum does not leave an upper face against the twist.* In the setting of
+{name}`TauCeti.neg_fderiv_fderiv_stripBandGeneratingFunction_apply_face`, if the boundary graph is
+weakly increasing at {lean}`x`, $`0 \le B'(x)`, and both neighbouring momenta {lean}`a` and
+{lean}`b` are at most {lean}`c`, then the velocity $`dy/dt` of the momentum on the face satisfies
+$`X_y dy/dt \le 0`. At the upper face $`c = 1` of the block $`0 \le y \le 1`, the momentum moves
+weakly into the block for a positive twist $`X_y > 0` and weakly out of it for a negative twist. -/
 theorem mul_neg_fderiv_fderiv_stripBandGeneratingFunction_apply_face_nonpos (hJ : IsOpen J)
     (hJc : J.OrdConnected) (h0 : 0 ∈ J) (hF : ∀ q ∈ Prod.snd ⁻¹' J, ContDiffAt ℝ 2 F q)
     (hY : ∀ x, (F (x, 0)).2 = 0) (hdet : ∀ q ∈ Prod.snd ⁻¹' J, (fderiv ℝ F q).det = 1)
@@ -159,10 +165,11 @@ theorem mul_neg_fderiv_fderiv_stripBandGeneratingFunction_apply_face_nonpos (hJ 
   have := mul_nonpos_of_nonneg_of_nonpos hB (sub_nonpos.2 ha)
   linarith
 
-/-- **Stationary momenta on a face.** In the setting of
-`TauCeti.neg_fderiv_fderiv_stripBandGeneratingFunction_apply_face`, if the boundary graph is
-increasing, `B'(x) > 0`, and the neighbouring momenta `a` and `b` lie on the same side of `c`,
-then the velocity of the momentum on the face vanishes exactly when `a = c` and `b = c`. -/
+/-- *Stationary momenta on a face.* In the setting of
+{name}`TauCeti.neg_fderiv_fderiv_stripBandGeneratingFunction_apply_face`, if the boundary graph is
+increasing, $`B'(x) > 0`, and the neighbouring momenta {lean}`a` and {lean}`b` lie on the same side
+of {lean}`c`, then the velocity of the momentum on the face vanishes exactly when $`a = c` and
+$`b = c`. -/
 theorem neg_fderiv_fderiv_stripBandGeneratingFunction_apply_face_eq_zero_iff (hJ : IsOpen J)
     (hJc : J.OrdConnected) (h0 : 0 ∈ J) (hF : ∀ q ∈ Prod.snd ⁻¹' J, ContDiffAt ℝ 2 F q)
     (hY : ∀ x, (F (x, 0)).2 = 0) (hdet : ∀ q ∈ Prod.snd ⁻¹' J, (fderiv ℝ F q).det = 1)
@@ -187,11 +194,11 @@ theorem neg_fderiv_fderiv_stripBandGeneratingFunction_apply_face_eq_zero_iff (hJ
 
 /-! ### A worked example
 
-The negative twist `N(x, y) = (x - (6y + 1) / 8, y)`, the affine shear with `a = -1 / 8` and
-`c = -3 / 4`, has `X_x = 1` and `X_y = -3 / 4` and preserves both lines `y = 0` and `y = 1`. On
-the lower face, with both neighbouring momenta `1 / 8`, its momentum moves with velocity
-`-1 / 3`, and on the upper face, with both neighbouring momenta `7 / 8`, with velocity `1 / 3`:
-both point out of the block `0 ≤ y ≤ 1`, as they must for a negative twist. -/
+The negative twist $`N(x, y) = (x - (6y + 1) / 8, y)`, the affine shear with $`a = -1 / 8` and
+$`c = -3 / 4`, has $`X_x = 1` and $`X_y = -3 / 4` and preserves both lines $`y = 0` and $`y = 1`. On
+the lower face, with both neighbouring momenta $`1 / 8`, its momentum moves with velocity
+$`-1 / 3`, and on the upper face, with both neighbouring momenta $`7 / 8`, with velocity $`1 / 3`:
+both point out of the block $`0 \le y \le 1`, as they must for a negative twist. -/
 
 example (x : ℝ) :
     -fderiv ℝ (fderiv ℝ (stripBandGeneratingFunction

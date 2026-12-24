@@ -13,69 +13,77 @@ import TauCeti.Analysis.Distribution.DuBoisReymond
 import TauCeti.Analysis.ODE.Regularity
 import TauCeti.Analysis.Sobolev.Cylinder.Slice.Basic
 import TauCeti.Analysis.Sobolev.Strip.ProductSection
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The stationary cylinder operator at a nondegenerate orbit has dense range
 
-Let `F` be a finite-dimensional complex inner product space, such as `ℂⁿ`, with its standard
-complex structure `J₀ = i`, and let `S` be a loop of real-linear maps of `F` of period one, of
-class `C¹`, infinitesimally symplectic for `ω₀ = Im ⟪·, ·⟫` and nondegenerate: the linear equation
-`ζ' = S_t ζ` has no nonzero periodic solution. The stationary cylinder operator
+Let $`F` be a finite-dimensional complex inner product space, such as $`\mathbb{C}^n`, with its
+standard complex structure $`J_0 = i`, and let $`S` be a loop of real-linear maps of $`F` of period
+one, of class $`C^1`, infinitesimally symplectic for
+$`\omega_0 = \operatorname{Im} \langle \cdot, \cdot \rangle` and nondegenerate: the linear equation
+$`\zeta' = S_t \zeta` has no nonzero periodic solution. The stationary cylinder operator
 
-`D ξ = ∂s ξ + J₀ (∂t ξ - S_t ξ)`
+$`D \xi = \partial_s \xi + J_0 (\partial_t \xi - S_t \xi)`
 
-(`TauCeti.Floer.stationaryCylinderOperator` for the constant structure
-`AlmostComplexStructure.ofComplexModule F`) is the linearized Floer operator along the stationary
-cylinder over a nondegenerate orbit, written in a unitary trivialization. This file proves that
-the image of the test sections under `D` has trivial annihilator in `Lᵠ` of the cylinder for every
-`1 ≤ q ≤ ∞`: a section `η ∈ Lᵠ` with `∫ Re ⟪D ξ, η⟫ = 0` for every test section `ξ` vanishes
+({name}`TauCeti.Floer.stationaryCylinderOperator` for the constant structure
+{name}`TauCeti.AlmostComplexStructure.ofComplexModule` on $`F`) is the linearized Floer operator
+along the stationary cylinder over a nondegenerate orbit, written in a unitary trivialization. This
+file proves that the image of the test sections under $`D` has trivial annihilator in $`L^q` of
+the cylinder for every $`1 \le q \le \infty`: a section $`\eta \in L^q` with
+$`\int \operatorname{Re} \langle D \xi, \eta \rangle = 0` for every test section $`\xi` vanishes
 almost everywhere
-(`TauCeti.Floer.ae_eq_zero_of_forall_integral_re_inner_stationaryCylinderOperator_eq_zero`). For
-`q = 2` this says that the image is dense in `L²`; for the conjugate exponent `q` of `1 < p < ∞`,
-by duality, that it is dense in `Lᵖ`. Together with the a priori estimates of
-`TauCeti.Geometry.Symplectic.Floer.SpectralGap` and
-`TauCeti.Analysis.Sobolev.Cylinder.LpEstimate`, which make `D` injective with closed range on the
-Sobolev completions, this is the surjectivity half of the invertibility of `D` on `W^{1,2}` and on
-`W^{1,p}`, `p > 2`, the invertible block of a stationary cylinder.
+({forward}`TauCeti.Floer.ae_eq_zero_of_forall_integral_re_inner_stationaryCylinderOperator_eq_zero`).
+For $`q = 2` this says that the image is dense in $`L^2`; for the conjugate exponent $`q` of
+$`1 < p < \infty`, by duality, that it is dense in $`L^p`. Together with the a priori estimates of
+{module -checked}`TauCeti.Geometry.Symplectic.Floer.SpectralGap` and
+{module -checked}`TauCeti.Analysis.Sobolev.Cylinder.LpEstimate`, which make $`D` injective with
+closed range on the Sobolev completions, this is the surjectivity half of the invertibility of $`D`
+on $`W^{1,2}` and on $`W^{1,p}`, $`p > 2`, the invertible block of a stationary cylinder.
 
-The proof uses the eigenbasis of the asymptotic operator `A = J₀ (d/dt - S_t)`
-(`TauCeti.CircleSobolev.exists_hilbertBasis_I_smul_loopOperator_eq_smul`): eigenfunctions `e` of
-class `H¹`, with real eigenvalues `λ ≠ 0`, forming a Hilbert basis of `H⁰ = L²(S¹, F)`. It does not
-use any regularity theory for weak solutions of the adjoint equation.
+The proof uses the eigenbasis of the asymptotic operator $`A = J_0 (d/dt - S_t)`
+({name}`TauCeti.CircleSobolev.exists_hilbertBasis_I_smul_loopOperator_eq_smul`): eigenfunctions $`e`
+of class $`H^1`, with real eigenvalues $`\lambda \ne 0`, forming a Hilbert basis of
+$`H^0 = L^2(S^1, F)`. It does not use any regularity theory for weak solutions of the adjoint
+equation.
 
-* **Eigenmodes.** An eigenfunction solves `e' = S_t e - λ J₀ e`, so it is of class `C²` when `S`
-  is `C¹`. On the product section `φ(s) e(t)`, `D` acts as the scalar operator
-  `(φ' + λ φ) e`.
-* **The weak equation of a mode.** Testing against these sections shows that the slice pairing
-  `A(s) = ∫₀¹ Re ⟪e, η(s, ·)⟫` is a distributional solution of `A' = λ A`, so `A = c e^{λ s}` on
-  every bounded interval, by the du Bois-Reymond lemma
-  (`LocallyIntegrableOn.exists_ae_eq_exp_smul_Ioo_of_integral_deriv_add_mul_smul_eq_zero`, in the
-  namespace `MeasureTheory`).
-  The integrals of `|A|` over unit intervals are bounded by `‖e‖_∞ ‖η‖_{Lᵠ}`, since the windows
-  `[n, n + 1] × [0, 1]` have measure one, while those of `e^{λ s}` are not, so `c = 0`.
-* **All loops.** Since `A` is invertible from `H¹` onto `H⁰`, the eigenfunctions span a dense
-  subspace of `H¹` (`TauCeti.CircleSobolev.dense_span_of_I_smul_loopOperator_eq_smul`). For a
-  test function `φ`, the functional `ψ ↦ ∫ φ(s) ∫₀¹ Re ⟪ψ, η(s, ·)⟫` is continuous for the uniform
-  norm, hence on `H¹`, and it vanishes on the eigenfunctions; so the slice pairing of `η` with
-  every continuous loop vanishes almost everywhere
-  (`TauCeti.CylinderSobolev.slice_re_inner_ae_eq_zero_of_dense_span`).
-* **Slices.** By separability of the space of loops, for almost every `s` the slice pairing
-  vanishes for all loops at once; testing against loops `g(t) v` with `g` supported in `(0, 1)`
-  shows that the slice `η(s, ·)` vanishes, and Fubini's theorem gives `η = 0`
-  (`TauCeti.CylinderSobolev.ae_eq_zero_of_forall_slice_re_inner_ae_eq_zero`).
+* *Eigenmodes.* An eigenfunction solves $`e' = S_t e - \lambda J_0 e`, so it is of class $`C^2` when
+  $`S` is $`C^1`. On the product section $`\varphi(s) e(t)`, $`D` acts as the scalar operator
+  $`(\varphi' + \lambda \varphi) e`.
+* *The weak equation of a mode.* Testing against these sections shows that the slice pairing
+  $`A(s) = \int_0^1 \operatorname{Re} \langle e, \eta(s, \cdot) \rangle` is a distributional
+  solution of $`A' = \lambda A`, so $`A = c e^{\lambda s}` on every bounded interval, by the du
+  Bois-Reymond lemma
+  ({name (full := MeasureTheory.LocallyIntegrableOn.exists_ae_eq_exp_smul_Ioo_of_integral_deriv_add_mul_smul_eq_zero)}`LocallyIntegrableOn.exists_ae_eq_exp_smul_Ioo_of_integral_deriv_add_mul_smul_eq_zero`,
+  in the namespace {module -checked}`MeasureTheory`). The integrals of $`|A|` over unit intervals
+  are bounded by $`\|e\|_\infty \|\eta\|_{L^q}`, since the windows $`[n, n + 1] \times [0, 1]` have
+  measure one, while those of $`e^{\lambda s}` are not, so $`c = 0`.
+* *All loops.* Since $`A` is invertible from $`H^1` onto $`H^0`, the eigenfunctions span a dense
+  subspace of $`H^1` ({name}`TauCeti.CircleSobolev.dense_span_of_I_smul_loopOperator_eq_smul`). For
+  a test function $`\varphi`, the functional
+  $`\psi \mapsto \int \varphi(s) \int_0^1 \operatorname{Re} \langle \psi, \eta(s, \cdot) \rangle` is
+  continuous for the uniform norm, hence on $`H^1`, and it vanishes on the eigenfunctions; so the
+  slice pairing of $`\eta` with every continuous loop vanishes almost everywhere
+  ({name}`TauCeti.CylinderSobolev.slice_re_inner_ae_eq_zero_of_dense_span`).
+* *Slices.* By separability of the space of loops, for almost every $`s` the slice pairing
+  vanishes for all loops at once; testing against loops $`g(t) v` with $`g` supported in $`(0, 1)`
+  shows that the slice $`\eta(s, \cdot)` vanishes, and Fubini's theorem gives $`\eta = 0`
+  ({name}`TauCeti.CylinderSobolev.ae_eq_zero_of_forall_slice_re_inner_ae_eq_zero`).
 
 ## Main results
 
-* `TauCeti.Floer.ae_eq_zero_of_forall_integral_re_inner_stationaryCylinderOperator_eq_zero`: a
-  section in `Lᵠ`, `1 ≤ q ≤ ∞`, annihilating the image of the test sections under the stationary
-  cylinder operator at a nondegenerate orbit vanishes.
+* {forward}`TauCeti.Floer.ae_eq_zero_of_forall_integral_re_inner_stationaryCylinderOperator_eq_zero`:
+  a section in $`L^q`, $`1 \le q \le \infty`, annihilating the image of the test sections under the
+  stationary cylinder operator at a nondegenerate orbit vanishes.
 
 ## References
 
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
-  Math. Ser. 7 (1999), Lecture 2 (the invertibility of `∂s + A` at a nondegenerate orbit via the
-  spectral decomposition of `A`).
-* J. Robbin and D. Salamon, *The spectral flow and the Maslov index*, Bull. London Math. Soc. 27
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
+  Math. Ser. 7 (1999), Lecture 2 (the invertibility of $`\partial s + A` at a nondegenerate orbit
+  via the spectral decomposition of $`A`).
+* J. Robbin and D. Salamon, _The spectral flow and the Maslov index_, Bull. London Math. Soc. 27
   (1995), 1–33.
 -/
 
@@ -94,11 +102,13 @@ open CylinderSobolev
 open StripSobolev (stripMeasure)
 
 omit [FiniteDimensional ℂ F] in
-/-- **The slice pairing with an eigenmode vanishes.** If `e` solves `e' = S_t e - λ J₀ e` with
-`λ ≠ 0` and `η` annihilates the image of the test sections under `D`, then the slice pairing
-`A(s) = ∫₀¹ Re ⟪e, η(s, ·)⟫` vanishes almost everywhere: on product sections `φ(s) e(t)` the
-orthogonality says that `A` solves `A' = λ A` weakly, and `A` has uniformly bounded integrals
-over unit intervals, since `η` does on the windows `[n, n + 1] × [0, 1]`. -/
+/-- *The slice pairing with an eigenmode vanishes.* If {lean}`e` solves
+$`e' = S_t e - \lambda J_0 e` with $`\lambda \ne 0` and {lean}`η` annihilates the image of the test
+sections under $`D`, then the slice pairing
+$`A(s) = \int_0^1 \operatorname{Re} \langle e, \eta(s, \cdot) \rangle` vanishes almost everywhere:
+on product sections $`\varphi(s) e(t)` the orthogonality says that $`A` solves $`A' = \lambda A`
+weakly, and $`A` has uniformly bounded integrals over unit intervals, since {lean}`η` does on the
+windows $`[n, n + 1] \times [0, 1]`. -/
 private theorem slice_re_inner_ae_eq_zero_of_hasDerivAt {S : ℝ → F →L[ℝ] F}
     (hS₁ : ContDiff ℝ 1 S) {e : C(AddCircle (1 : ℝ), F)} {lam : ℝ} (hlam : lam ≠ 0)
     (he : ∀ y : ℝ, HasDerivAt (fun y : ℝ ↦ e y) (S y (e y) - lam • I • e y) y)
@@ -139,12 +149,13 @@ private theorem slice_re_inner_ae_eq_zero_of_hasDerivAt {S : ℝ → F →L[ℝ]
     ((hφ.continuous_deriv (by simp)).add (continuous_const.mul hφ.continuous))
     (hφc.deriv.add (hφc.smul_left (f := fun _ ↦ lam))) he').symm.trans h0
 
-/-- **The stationary cylinder operator at a nondegenerate orbit has dense range.** Let `S` be a
-loop of real-linear maps of `F`, of class `C¹` and infinitesimally symplectic for
-`ω₀ = Im ⟪·, ·⟫`, such that `ζ' = S_t ζ` has no nonzero periodic solution, and let `1 ≤ q ≤ ∞`.
-If a section `η ∈ Lᵠ` of the cylinder annihilates `D ξ = ∂s ξ + J₀ (∂t ξ - S_t ξ)` for every
-test section `ξ`, in the sense that `∫ Re ⟪D ξ, η⟫ = 0`, where `J₀ = i`, then `η = 0` almost
-everywhere. -/
+/-- *The stationary cylinder operator at a nondegenerate orbit has dense range.* Let {lean}`S` be a
+loop of real-linear maps of {lean}`F`, of class $`C^1` and infinitesimally symplectic for
+$`\omega_0 = \operatorname{Im} \langle \cdot, \cdot \rangle`, such that $`\zeta' = S_t \zeta` has no
+nonzero periodic solution, and let $`1 \le q \le \infty`. If a section $`\eta \in L^q` of the
+cylinder annihilates $`D \xi = \partial_s \xi + J_0 (\partial_t \xi - S_t \xi)` for every test
+section $`\xi`, in the sense that $`\int \operatorname{Re} \langle D \xi, \eta \rangle = 0`, where
+$`J_0 = i`, then $`\eta = 0` almost everywhere. -/
 theorem ae_eq_zero_of_forall_integral_re_inner_stationaryCylinderOperator_eq_zero
     {S : C(AddCircle (1 : ℝ), F →L[ℝ] F)} (hS₁ : ContDiff ℝ 1 fun t : ℝ ↦ S t)
     (hS : ∀ t v w, (inner ℂ (S t v) w).im + (inner ℂ v (S t w)).im = 0)

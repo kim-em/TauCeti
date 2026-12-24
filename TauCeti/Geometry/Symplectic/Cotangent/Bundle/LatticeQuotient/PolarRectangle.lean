@@ -9,54 +9,61 @@ public import TauCeti.Geometry.Symplectic.Cotangent.Bundle.LatticeQuotient.Devel
 public import TauCeti.Analysis.SpecialFunctions.Complex.PolarCoord
 import TauCeti.Geometry.Symplectic.Cotangent.Bundle.LatticeQuotient.GlobalActionAngle
 import TauCeti.Geometry.Manifold.VectorBundle.Tangent.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A torus bundle with exact period forms but no global action coordinates
 
-Let `B = (1, 2) × (0, 3π)` be the open rectangle of polar coordinates `(r, φ)`
-(`TauCeti.polarRectangle`), and let `a : B → ℝ²` be the polar map
+Let $`B = (1, 2) \times (0, 3\pi)` be the open rectangle of polar coordinates $`(r, \varphi)`
+({forward}`TauCeti.polarRectangle`), and let $`a : B \to \mathbb{R}^2` be the polar map
 
-`a(r, φ) = (r cos φ, r sin φ)`
+$`a(r, \varphi) = (r \cos \varphi, r \sin \varphi)`
 
-(`TauCeti.polarDevelopingMap`). Its differential at `(r, φ)` has determinant `r > 0`, so the
-one-forms `α_i = 2π d a_i` (`TauCeti.CotangentBundle.developingForm`) are a global frame of `T*B`
-(`TauCeti.isLocalFrameOn_developingForm_polarDevelopingMap`). They span the period lattice
-`Λ ⊆ T*B`, and the torus bundle `T*B/Λ` (`TauCeti.CotangentBundle.LatticeQuotient`) is a regular
-Lagrangian torus fibration whose period forms are exact, with developing map `a`.
+({forward}`TauCeti.polarDevelopingMap`). Its differential at $`(r, \varphi)` has determinant
+$`r > 0`, so the one-forms $`\alpha_i = 2\pi d a_i` ({name}`TauCeti.CotangentBundle.developingForm`)
+are a global frame of $`T\cdot B`
+({forward}`TauCeti.isLocalFrameOn_developingForm_polarDevelopingMap`). They span the period lattice
+$`\Lambda \subseteq T\cdot B`, and the torus bundle $`T\cdot B/\Lambda`
+({name}`TauCeti.CotangentBundle.LatticeQuotient`) is a regular Lagrangian torus fibration whose
+period forms are exact, with developing map $`a`.
 
-Since the angle `φ` ranges over an interval longer than `2π`, the map `a` wraps the rectangle more
-than once around the annulus `1 < ‖·‖ < 2`, and is not injective:
-`a(3/2, π/2) = a(3/2, 5π/2)` (`TauCeti.not_injective_polarDevelopingMap`). Consequently:
+Since the angle $`\varphi` ranges over an interval longer than $`2\pi`, the map $`a` wraps the
+rectangle more than once around the annulus $`1 < \|\cdot\| < 2`, and is not injective:
+$`a(3/2, \pi/2) = a(3/2, 5\pi/2)` ({forward}`TauCeti.not_injective_polarDevelopingMap`).
+Consequently:
 
-* the action–angle chart of `T*B/Λ` with actions `a` is not injective
-  (`TauCeti.not_injective_actionAngleChart_polarDevelopingMap`);
-* more generally, no `C¹` functions `J : B → ℝ²` whose differentials, scaled by `2π`, lie in `Λ`
-  at every point are injective (`TauCeti.not_injective_of_mem_span_polarDevelopingMap`). Such
-  functions are integral affine functions `N a + b` of the developing map
-  (`TauCeti.CotangentBundle.LatticeQuotient.exists_eq_mulVec_add_of_mem_span`), and none of these
-  is injective.
+* the action–angle chart of $`T\cdot B/\Lambda` with actions $`a` is not injective
+  ({forward}`TauCeti.not_injective_actionAngleChart_polarDevelopingMap`);
+* more generally, no $`C^1` functions $`J : B \to \mathbb{R}^2` whose differentials, scaled by
+  $`2\pi`, lie in $`\Lambda` at every point are injective
+  ({forward}`TauCeti.not_injective_of_mem_span_polarDevelopingMap`). Such functions are integral
+  affine functions $`N a + b` of the developing map
+  ({name}`TauCeti.CotangentBundle.LatticeQuotient.exists_eq_mulVec_add_of_mem_span`), and none of
+  these is injective.
 
-So the fibration `T*B/Λ` admits no global action coordinates onto an open subset of `ℝ²`,
-although its period forms are exact and its base is a convex rectangle. Injectivity of the
-developing map is a separate condition for global action–angle coordinates.
+So the fibration $`T\cdot B/\Lambda` admits no global action coordinates onto an open subset of
+$`\mathbb{R}^2`, although its period forms are exact and its base is a convex rectangle. Injectivity
+of the developing map is a separate condition for global action–angle coordinates.
 
-In particular `T*B/Λ` has no global action–angle coordinates, for any period `p > 0` of the
-angles (`TauCeti.not_exists_injective_actionAngle_polarRectangle`), as for every torus bundle
-whose developing map is not injective
-(`TauCeti.CotangentBundle.LatticeQuotient.not_exists_injective_actionAngle_of_not_injective`). All
-the other conditions of Duistermaat's criterion hold: the period forms `2π d a_i` are exact, so
-the linear monodromy is trivial, and the zero section is a Lagrangian section. Indeed the
-action–angle chart with actions `a` is a symplectic local diffeomorphism which is injective on
-every fibre (`TauCeti.CotangentBundle.LatticeQuotient.isLocalDiffeomorph_actionAngleChart`,
-`TauCeti.CotangentBundle.LatticeQuotient.mpullback_actionAngleChart_symplecticForm`,
-`TauCeti.CotangentBundle.LatticeQuotient.injOn_actionAngleChart`): action–angle coordinates on
-`B × T²` exist, and only injectivity fails.
+In particular $`T\cdot B/\Lambda` has no global action–angle coordinates, for any period $`p > 0` of
+the angles ({forward}`TauCeti.not_exists_injective_actionAngle_polarRectangle`), as for every torus
+bundle whose developing map is not injective
+({name}`TauCeti.CotangentBundle.LatticeQuotient.not_exists_injective_actionAngle_of_not_injective`).
+All the other conditions of Duistermaat's criterion hold: the period forms $`2\pi d a_i` are exact,
+so the linear monodromy is trivial, and the zero section is a Lagrangian section. Indeed the
+action–angle chart with actions $`a` is a symplectic local diffeomorphism which is injective on
+every fibre ({name}`TauCeti.CotangentBundle.LatticeQuotient.isLocalDiffeomorph_actionAngleChart`,
+{name}`TauCeti.CotangentBundle.LatticeQuotient.mpullback_actionAngleChart_symplecticForm`,
+{name}`TauCeti.CotangentBundle.LatticeQuotient.injOn_actionAngleChart`): action–angle coordinates on
+$`B \times T^2` exist, and only injectivity fails.
 
 ## References
 
-* J. J. Duistermaat, *On global action-angle coordinates*, Comm. Pure Appl. Math. 33 (1980),
+* J. J. Duistermaat, _On global action-angle coordinates_, Comm. Pure Appl. Math. 33 (1980),
   687–706.
-* R. Sjamaar, *Hans Duistermaat's contributions to Poisson geometry*, Bull. Braz. Math. Soc.
+* R. Sjamaar, _Hans Duistermaat's contributions to Poisson geometry_, Bull. Braz. Math. Soc.
   (N.S.) 42 (2011), 783–803, arXiv:1110.5627, pp. 6–10 (Duistermaat's criterion).
 -/
 
@@ -69,14 +76,14 @@ open scoped Manifold ContDiff
 
 namespace TauCeti
 
-/-- The period `2π` of the angle coordinates of the action–angle chart is positive. -/
+/-- The period $`2\pi` of the angle coordinates of the action–angle chart is positive. -/
 local instance polarRectangleTwoPiPos : Fact (0 < 2 * π) := ⟨two_pi_pos⟩
 
-/-- The open rectangle `(1, 2) × (0, 3π)` of polar coordinates `(r, φ)`. -/
+/-- The open rectangle $`(1, 2) \times (0, 3\pi)` of polar coordinates $`(r, \varphi)`. -/
 def polarRectangle : Opens (ℝ × ℝ) :=
   ⟨Ioo 1 2 ×ˢ Ioo 0 (3 * π), isOpen_Ioo.prod isOpen_Ioo⟩
 
-/-- A point lies in the polar rectangle when `1 < r < 2` and `0 < φ < 3π`. -/
+/-- A point lies in the polar rectangle when $`1 < r < 2` and $`0 < \varphi < 3\pi`. -/
 @[simp]
 theorem mem_polarRectangle {z : ℝ × ℝ} :
     z ∈ polarRectangle ↔ z.1 ∈ Ioo 1 2 ∧ z.2 ∈ Ioo 0 (3 * π) :=
@@ -86,7 +93,8 @@ theorem mem_polarRectangle {z : ℝ × ℝ} :
 instance : PreconnectedSpace polarRectangle :=
   Subtype.preconnectedSpace ((convex_Ioo 1 2).prod (convex_Ioo 0 (3 * π))).isPreconnected
 
-/-- The polar map `(r, φ) ↦ (r cos φ, r sin φ)` on `ℝ²`, with values in `Fin 2 → ℝ`. -/
+/-- The polar map $`(r, \varphi) \mapsto (r \cos \varphi, r \sin \varphi)` on $`\mathbb{R}^2`, with
+values in {lean}`Fin 2 → ℝ`. -/
 private def polarMap (z : ℝ × ℝ) : Fin 2 → ℝ :=
   (ContinuousLinearEquiv.finTwoArrow ℝ ℝ).symm (polarCoord.symm z)
 
@@ -102,8 +110,8 @@ private theorem hasFDerivAt_polarMap (z : ℝ × ℝ) :
       (fderivPolarCoordSymm z)) z :=
   (ContinuousLinearEquiv.finTwoArrow ℝ ℝ).symm.hasFDerivAt.comp z (hasFDerivAt_polarCoord_symm z)
 
-/-- The **polar developing map** `(r, φ) ↦ (r cos φ, r sin φ)` on the rectangle
-`(1, 2) × (0, 3π)`. -/
+/-- The *polar developing map* $`(r, \varphi) \mapsto (r \cos \varphi, r \sin \varphi)` on the
+rectangle $`(1, 2) \times (0, 3\pi)`. -/
 def polarDevelopingMap : C^∞⟮𝓘(ℝ, ℝ × ℝ), polarRectangle; 𝓘(ℝ, Fin 2 → ℝ), Fin 2 → ℝ⟯ :=
   ⟨polarMap ∘ Subtype.val, contDiff_polarMap.contMDiff.comp contMDiff_subtypeVal⟩
 
@@ -112,7 +120,7 @@ point. -/
 private theorem coe_polarDevelopingMap : ⇑polarDevelopingMap = polarMap ∘ Subtype.val :=
   rfl
 
-/-- The polar developing map sends `(r, φ)` to `(r cos φ, r sin φ)`. -/
+/-- The polar developing map sends $`(r, \varphi)` to $`(r \cos \varphi, r \sin \varphi)`. -/
 @[simp]
 theorem polarDevelopingMap_apply (z : polarRectangle) :
     polarDevelopingMap z = ![z.val.1 * cos z.val.2, z.val.1 * sin z.val.2] := by
@@ -120,7 +128,7 @@ theorem polarDevelopingMap_apply (z : polarRectangle) :
     ContinuousLinearEquiv.finTwoArrow_symm_apply]
 
 /-- The differentials of the polar developing map are bijective: the polar map has Jacobian
-determinant `r ≠ 0`. -/
+determinant $`r \ne 0`. -/
 theorem bijective_mfderiv_polarDevelopingMap (z : polarRectangle) :
     Bijective (mfderiv 𝓘(ℝ, ℝ × ℝ) 𝓘(ℝ, Fin 2 → ℝ) polarDevelopingMap z) := by
   have hz : (z : ℝ × ℝ).1 ≠ 0 := (zero_lt_one.trans z.property.1.1).ne'
@@ -137,7 +145,7 @@ theorem bijective_mfderiv_polarDevelopingMap (z : polarRectangle) :
   rw [hd]
   exact (ContinuousLinearEquiv.finTwoArrow ℝ ℝ).symm.bijective.comp hP
 
-/-- **The polar developing map is not injective**: `a(3/2, π/2) = a(3/2, 5π/2)`. -/
+/-- *The polar developing map is not injective*: $`a(3/2, \pi/2) = a(3/2, 5\pi/2)`. -/
 theorem not_injective_polarDevelopingMap : ¬ Injective polarDevelopingMap := by
   have hπ := pi_pos
   let z₁ : polarRectangle := ⟨(3 / 2, π / 2), by
@@ -152,7 +160,7 @@ theorem not_injective_polarDevelopingMap : ¬ Injective polarDevelopingMap := by
   simp only [z₁, z₂] at this
   linarith
 
-/-- The period forms `2π d a_i` of the polar developing map are a global frame of the cotangent
+/-- The period forms $`2\pi d a_i` of the polar developing map are a global frame of the cotangent
 bundle of the rectangle. -/
 theorem isLocalFrameOn_developingForm_polarDevelopingMap :
     IsLocalFrameOn 𝓘(ℝ, ℝ × ℝ) ((ℝ × ℝ) →L[ℝ] ℝ) ∞
@@ -161,9 +169,9 @@ theorem isLocalFrameOn_developingForm_polarDevelopingMap :
   CotangentBundle.isLocalFrameOn_developingForm two_pi_pos.ne'
     bijective_mfderiv_polarDevelopingMap
 
-/-- **No injective action coordinates over the polar rectangle.** No `C¹` map `J` on
-`(1, 2) × (0, 3π)` whose differentials, scaled by `2π`, lie at every point in the lattice spanned
-by the period forms `2π d a_i` of the polar developing map is injective. -/
+/-- *No injective action coordinates over the polar rectangle.* No $`C^1` map {lean}`J` on
+$`(1, 2) \times (0, 3\pi)` whose differentials, scaled by $`2\pi`, lie at every point in the lattice
+spanned by the period forms $`2\pi d a_i` of the polar developing map is injective. -/
 theorem not_injective_of_mem_span_polarDevelopingMap {J : polarRectangle → Fin 2 → ℝ}
     (hJ : ContMDiff 𝓘(ℝ, ℝ × ℝ) 𝓘(ℝ, Fin 2 → ℝ) 1 J)
     (hJα : ∀ x i, (2 * π) • (ContinuousLinearMap.proj i).comp
@@ -177,19 +185,20 @@ theorem not_injective_of_mem_span_polarDevelopingMap {J : polarRectangle → Fin
     (CotangentBundle.degreeOneEquiv_developingForm_apply _ _) hJ hJα
     not_injective_polarDevelopingMap
 
-/-- **The action–angle chart over the polar rectangle is not injective.** -/
+/-- *The action–angle chart over the polar rectangle is not injective.* -/
 theorem not_injective_actionAngleChart_polarDevelopingMap :
     ¬ Injective (CotangentBundle.LatticeQuotient.actionAngleChart
       isLocalFrameOn_developingForm_polarDevelopingMap (2 * π) polarDevelopingMap) := by
   rw [CotangentBundle.LatticeQuotient.actionAngleChart_injective_iff]
   exact not_injective_polarDevelopingMap
 
-/-- **The polar rectangle has no global action–angle coordinates.** For every period `p > 0`,
-no injective local diffeomorphism `Φ` from the torus bundle `T*B/Λ` over `(1, 2) × (0, 3π)`,
-whose lattice `Λ` is spanned by the period forms `2π d a_i` of `polarDevelopingMap`, into
-`T*(ℝ/pℤ)²` pulls the canonical symplectic form back to the symplectic form of `T*B/Λ` and has
-actions `J ∘ π` for some `J : B → ℝ²`. Action–angle coordinates on `B × T²`, injective only on the
-fibres, do exist: the action–angle chart with actions `polarDevelopingMap`. -/
+/-- *The polar rectangle has no global action–angle coordinates.* For every period $`p > 0`, no
+injective local diffeomorphism $`\Phi` from the torus bundle $`T\cdot B/\Lambda` over
+$`(1, 2) \times (0, 3\pi)`, whose lattice $`\Lambda` is spanned by the period forms $`2\pi d a_i` of
+{name}`polarDevelopingMap`, into $`T^*(\mathbb{R}/p\mathbb{Z})^2` pulls the canonical symplectic
+form back to the symplectic form of $`T\cdot B/\Lambda` and has actions $`J \circ \pi` for some
+$`J : B \to \mathbb{R}^2`. Action–angle coordinates on $`B \times T^2`, injective only on the
+fibres, do exist: the action–angle chart with actions {name}`polarDevelopingMap`. -/
 theorem not_exists_injective_actionAngle_polarRectangle (p : ℝ) [Fact (0 < p)] :
     ¬ ∃ (J : polarRectangle → Fin 2 → ℝ)
       (Φ : CotangentBundle.LatticeQuotient

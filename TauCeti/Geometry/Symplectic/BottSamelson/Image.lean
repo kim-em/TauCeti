@@ -8,65 +8,72 @@ module
 public import TauCeti.Geometry.Symplectic.BottSamelson.Moment
 
 import TauCeti.LinearAlgebra.Dimension.Submodule
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The moment image of the word `121` Bott–Samelson variety
+# The moment image of the word $`121` Bott–Samelson variety
 
-Let `X = {(L₁, P, L) | L₁ ⊆ P₀, L₁ ⊆ P, L ⊆ P}` be the Bott–Samelson variety of the word `121`,
-with `L₁, L` lines and `P` a plane of `ℂ³` and `P₀ = span(e₀, e₁)`, and let
-`μ(L₁, P, L) = a diag(Π_{L₁}) + b diag(Π_P) + c diag(Π_L)` be the moment map of the diagonal torus
-(`TauCeti.BottSamelson.moment`). This file computes the image of `μ` exactly: for nonnegative
-weights it is the hexagon
+Let $`X = \{(L_1, P, L) \mid L_1 \subseteq P_0, L_1 \subseteq P, L \subseteq P\}` be the
+Bott–Samelson variety of the word $`121`, with $`L_1, L` lines and $`P` a plane of $`\mathbb{C}^3`
+and $`P_0 = \operatorname{span}(e_0, e_1)`, and let
+$`\mu(L_1, P, L) = a \operatorname{diag}(\Pi_{L_1}) + b \operatorname{diag}(\Pi_P) + c \operatorname{diag}(\Pi_L)`
+be the moment map of the diagonal torus ({name}`TauCeti.BottSamelson.moment`). This file computes
+the image of $`\mu` exactly: for nonnegative weights it is the hexagon
 
-`x + y + z = a + 2b + c`, `0 ≤ x, y, z`, `x ≤ a + b + c`, `y ≤ a + b + c`, `z ≤ b + c`
+$`x + y + z = a + 2b + c`, $`0 \le x, y, z`, $`x \le a + b + c`, $`y \le a + b + c`, $`z \le b + c`
 
-(`TauCeti.BottSamelson.incidence_moment_range`), which is the convex hull of the moment values of
-the eight torus-fixed triples (`TauCeti.BottSamelson.incidence_moment_range_eq_convexHull`).
-This is the description of the image that the convexity theorem of Atiyah and
-Guillemin–Sternberg predicts for this torus action.
+({forward}`TauCeti.BottSamelson.incidence_moment_range`), which is the convex hull of the moment
+values of the eight torus-fixed triples
+({forward}`TauCeti.BottSamelson.incidence_moment_range_eq_convexHull`). This is the description of
+the image that the convexity theorem of Atiyah and Guillemin–Sternberg predicts for this torus
+action.
 
-The inclusion of the image in the hexagon is `TauCeti.BottSamelson.moment_mem_momentPolygon`. The
-other inclusion is proved here by explicit points of `X`, with no convexity theorem. The line
-`z = b` cuts the hexagon into two trapezoids, and each is the image of a two-parameter family of
-triples. Write `u_s = (√s, √(1 - s), 0)`, a unit vector of `P₀`, for `s ∈ [0, 1]`.
+The inclusion of the image in the hexagon is {name}`TauCeti.BottSamelson.moment_mem_momentPolygon`.
+The other inclusion is proved here by explicit points of $`X`, with no convexity theorem. The line
+$`z = b` cuts the hexagon into two trapezoids, and each is the image of a two-parameter family of
+triples. Write $`u_s = (\sqrt{s}, \sqrt{1 - s}, 0)`, a unit vector of $`P_0`, for $`s \in [0, 1]`.
 
-* For `z ≤ b`, take `L₁ = L = span(u_s)` and `P = w^⊥` for the unit vector
-  `w = (√t √(1 - s), -√t √s, √(1 - t))` orthogonal to `u_s`. Then
-  `μ = ((a + c) s + b (1 - t (1 - s)), (a + c) (1 - s) + b (1 - t s), b t)`, and for each `t` the
-  parameter `s` runs along the segment of the hexagon on which `z = b t`.
-* For `z ≥ b`, take `L₁ = span(u_s)`, `P = span(u_s, e₂)` and `L` the line spanned by
-  `√(1 - p) u_s + √p e₂`. Then `μ = (r s, r (1 - s), b + c p)` with `r = a + b + c (1 - p)`, and
-  for each `p` the parameter `s` runs along the segment of the hexagon on which `z = b + c p`.
+* For $`z \le b`, take $`L_1 = L = \operatorname{span}(u_s)` and $`P = w^\perp` for the unit vector
+  $`w = (\sqrt{t} \sqrt{1 - s}, -\sqrt{t} \sqrt{s}, \sqrt{1 - t})` orthogonal to $`u_s`. Then
+  $`\mu = ((a + c) s + b (1 - t (1 - s)), (a + c) (1 - s) + b (1 - t s), b t)`, and for each $`t`
+  the parameter $`s` runs along the segment of the hexagon on which $`z = b t`.
+* For $`z \ge b`, take $`L_1 = \operatorname{span}(u_s)`, $`P = \operatorname{span}(u_s, e_2)` and
+  $`L` the line spanned by $`\sqrt{1 - p} u_s + \sqrt{p} e_2`. Then
+  $`\mu = (r s, r (1 - s), b + c p)` with $`r = a + b + c(1 - p)`, and for each $`p` the parameter
+  $`s` runs along the segment of the hexagon on which $`z = b + c p`.
 
 These families need no sign condition on the weights: every point of the hexagon is a moment value
-for all real `a, b, c` (`TauCeti.BottSamelson.exists_moment_eq_of_mem_momentPolygon`).
+for all real $`a, b, c` ({forward}`TauCeti.BottSamelson.exists_moment_eq_of_mem_momentPolygon`).
 
-At the boundary `a = 0` the moment map no longer depends on `L₁`, and it is the moment map
-`b diag(Π_P) + c diag(Π_L)` of the flag manifold of pairs `L ⊆ P`, pulled back along the
-projection `π(L₁, P, L) = (L, P)`. This projection is onto, because every plane `P` meets `P₀` in
-a line (`TauCeti.BottSamelson.exists_finrank_eq_one_le_initialPlane_le`). Hence the moment image
-of the flag manifold is the image of `μ` at `a = 0`, the permutohedron of the eigenvalues
-`(b + c, b, 0)`, the convex hull of their six rearrangements
-(`TauCeti.BottSamelson.flag_moment_range`).
+At the boundary $`a = 0` the moment map no longer depends on $`L_1`, and it is the moment map
+$`b \operatorname{diag}(\Pi_P) + c \operatorname{diag}(\Pi_L)` of the flag manifold of pairs
+$`L \subseteq P`, pulled back along the projection $`\pi(L_1, P, L) = (L, P)`. This projection is
+onto, because every plane $`P` meets $`P_0` in a line
+({forward}`TauCeti.BottSamelson.exists_finrank_eq_one_le_initialPlane_le`). Hence the moment image
+of the flag manifold is the image of $`\mu` at $`a = 0`, the permutohedron of the eigenvalues
+$`(b + c, b, 0)`, the convex hull of their six rearrangements
+({forward}`TauCeti.BottSamelson.flag_moment_range`).
 
 ## Main results
 
-* `TauCeti.BottSamelson.exists_moment_eq_of_mem_momentPolygon`: every point of the hexagon is a
-  moment value.
-* `TauCeti.BottSamelson.incidence_moment_range`,
-  `TauCeti.BottSamelson.incidence_moment_range_eq_convexHull`: the moment image is the hexagon,
-  the convex hull of the eight fixed values.
-* `TauCeti.BottSamelson.exists_finrank_eq_one_le_initialPlane_le`: the projection to the flag
-  manifold is onto.
-* `TauCeti.BottSamelson.flag_moment_range`: the moment image of the flag manifold of `ℂ³` for the
-  eigenvalues `(b + c, b, 0)` is their permutohedron.
+* {forward}`TauCeti.BottSamelson.exists_moment_eq_of_mem_momentPolygon`: every point of the hexagon
+  is a moment value.
+* {forward}`TauCeti.BottSamelson.incidence_moment_range`,
+  {forward}`TauCeti.BottSamelson.incidence_moment_range_eq_convexHull`: the moment image is the
+  hexagon, the convex hull of the eight fixed values.
+* {forward}`TauCeti.BottSamelson.exists_finrank_eq_one_le_initialPlane_le`: the projection to the
+  flag manifold is onto.
+* {forward}`TauCeti.BottSamelson.flag_moment_range`: the moment image of the flag manifold of
+  $`\mathbb{C}^3` for the eigenvalues $`(b + c, b, 0)` is their permutohedron.
 
 ## References
 
-* M. F. Atiyah, *Convexity and commuting Hamiltonians*, Bull. London Math. Soc. 14 (1982), 1–15;
-  V. Guillemin and S. Sternberg, *Convexity properties of the moment mapping*, Invent. Math. 67
+* M. F. Atiyah, _Convexity and commuting Hamiltonians_, Bull. London Math. Soc. 14 (1982), 1–15;
+  V. Guillemin and S. Sternberg, _Convexity properties of the moment mapping_, Invent. Math. 67
   (1982), 491–513 (the convexity theorem).
-* L. Escobar, *Brick manifolds and toric varieties of brick polytopes*, Electron. J. Combin. 23
+* L. Escobar, _Brick manifolds and toric varieties of brick polytopes_, Electron. J. Combin. 23
   (2016), §3.2 and §4.1 (Bott–Samelson varieties inside products of Grassmannians).
 -/
 
@@ -80,9 +87,10 @@ open Module Set Submodule
 
 /-! ### Points of the incidence variety from vectors -/
 
-/-- A triple of lines spanned by vectors `u`, `l` and the plane orthogonal to a vector `w` lies in
-the Bott–Samelson variety when `u ∈ P₀` and `w` is orthogonal to `u` and `l`, and its moment value
-is computed from the coordinates of the three vectors. -/
+/-- A triple of lines spanned by vectors {lean}`u`, {lean}`l` and the plane orthogonal to a vector
+{lean}`w` lies in the Bott–Samelson variety when $`u \in P_0` and {lean}`w` is orthogonal to
+{lean}`u` and {lean}`l`, and its moment value is computed from the coordinates of the three vectors.
+-/
 private theorem exists_moment_eq_of_inner_eq_zero (a b c : ℝ)
     {u w l : EuclideanSpace ℂ (Fin 3)} (hu : u ≠ 0) (hw : w ≠ 0) (hl : l ≠ 0) (hu₂ : u 2 = 0)
     (hwu : inner ℂ w u = 0) (hwl : inner ℂ w l = 0) :
@@ -99,7 +107,7 @@ private theorem exists_moment_eq_of_inner_eq_zero (a b c : ℝ)
   · ext i
     simp [projectorDiagonal_orthogonal, projectorDiagonal_span_singleton]
 
-/-- The vector of `ℂ³` with real coordinates `x, y, z`. -/
+/-- The vector of $`\mathbb{C}^3` with real coordinates $`x, y, z`. -/
 private abbrev realVec (x y z : ℝ) : EuclideanSpace ℂ (Fin 3) := !₂[(x : ℂ), y, z]
 
 private theorem norm_realVec_sq (x y z : ℝ) : ‖realVec x y z‖ ^ 2 = x ^ 2 + y ^ 2 + z ^ 2 := by
@@ -110,7 +118,7 @@ private theorem inner_realVec (x y z x' y' z' : ℝ) :
   simp [EuclideanSpace.inner_eq_star_dotProduct, dotProduct, Fin.sum_univ_three]
   ring
 
-/-- A number between `0` and `A` is a multiple `t A` of `A` with `t ∈ [0, 1]`. -/
+/-- A number between $`0` and {lean}`A` is a multiple $`t A` of {lean}`A` with $`t \in [0, 1]`. -/
 private theorem exists_mul_eq {y A : ℝ} (h₀ : 0 ≤ y) (h₁ : y ≤ A) :
     ∃ t, 0 ≤ t ∧ t ≤ 1 ∧ t * A = y := by
   have hy : y ∈ (· * A) '' Icc 0 1 := by
@@ -126,9 +134,10 @@ private theorem ne_zero_of_norm_sq_eq_one {v : EuclideanSpace ℂ (Fin 3)} (hv :
 
 /-! ### Every point of the hexagon is a moment value -/
 
-/-- The trapezoid `z ≤ b` of the hexagon consists of the moment values of the triples
-`(span u_s, w^⊥, span u_s)` with `u_s = (√s, √(1 - s), 0)` and
-`w = (√t √(1 - s), -√t √s, √(1 - t))`. -/
+/-- The trapezoid $`z \le b` of the hexagon consists of the moment values of the triples
+$`(\operatorname{span}(u_s), w^\perp, \operatorname{span}(u_s))` with
+$`u_s = (\sqrt{s}, \sqrt{1 - s}, 0)` and
+$`w = (\sqrt{t} \sqrt{1 - s}, -\sqrt{t} \sqrt{s}, \sqrt{1 - t})`. -/
 private theorem exists_moment_eq_of_le {a b c : ℝ} {x : Fin 3 → ℝ}
     (hx : x ∈ momentPolygon a b c) (h : x 2 ≤ b) :
     ∃ L₁ P L : Submodule ℂ (EuclideanSpace ℂ (Fin 3)), finrank ℂ L₁ = 1 ∧ finrank ℂ P = 2 ∧
@@ -161,9 +170,10 @@ private theorem exists_moment_eq_of_le {a b c : ℝ} {x : Fin 3 → ℝ}
   · linear_combination -hs - s * ht - hsum
   · linear_combination ht
 
-/-- The trapezoid `z ≥ b` of the hexagon consists of the moment values of the triples
-`(span u_s, span(u_s, e₂), span(√(1 - p) u_s + √p e₂))` with `u_s = (√s, √(1 - s), 0)`; the plane
-`span(u_s, e₂)` is the orthogonal complement of `(√(1 - s), -√s, 0)`. -/
+/-- The trapezoid $`z \ge b` of the hexagon consists of the moment values of the triples
+$`(\operatorname{span}(u_s), \operatorname{span}(u_s, e_2), \operatorname{span}(\sqrt{1 - p}(u_s) + \sqrt{p}(e_2)))`
+with $`u_s = (\sqrt{s}, \sqrt{1 - s}, 0)`; the plane $`\operatorname{span}(u_s, e_2)` is the
+orthogonal complement of $`(\sqrt{1 - s}, -\sqrt{s}, 0)`. -/
 private theorem exists_moment_eq_of_ge {a b c : ℝ} {x : Fin 3 → ℝ}
     (hx : x ∈ momentPolygon a b c) (h : b ≤ x 2) :
     ∃ L₁ P L : Submodule ℂ (EuclideanSpace ℂ (Fin 3)), finrank ℂ L₁ = 1 ∧ finrank ℂ P = 2 ∧
@@ -195,8 +205,8 @@ private theorem exists_moment_eq_of_ge {a b c : ℝ} {x : Fin 3 → ℝ}
   · linear_combination (s - 1) * hsum + (s - 1) * hp - hs
   · linear_combination hp
 
-/-- **Every point of the moment hexagon is a moment value** of the Bott–Samelson variety of the
-word `121`. No sign condition on the weights is needed. -/
+/-- *Every point of the moment hexagon is a moment value* of the Bott–Samelson variety of the
+word $`121`. No sign condition on the weights is needed. -/
 theorem exists_moment_eq_of_mem_momentPolygon {a b c : ℝ} {x : Fin 3 → ℝ}
     (hx : x ∈ momentPolygon a b c) :
     ∃ L₁ P L : Submodule ℂ (EuclideanSpace ℂ (Fin 3)), finrank ℂ L₁ = 1 ∧ finrank ℂ P = 2 ∧
@@ -206,10 +216,12 @@ theorem exists_moment_eq_of_mem_momentPolygon {a b c : ℝ} {x : Fin 3 → ℝ}
 
 /-! ### The moment image -/
 
-/-- **The moment image of the word `121` Bott–Samelson variety.** For nonnegative weights, the
-image of the moment map `μ(L₁, P, L) = a diag(Π_{L₁}) + b diag(Π_P) + c diag(Π_L)` on the triples
-of lines `L₁, L` and planes `P` of `ℂ³` with `L₁ ⊆ P₀`, `L₁ ⊆ P` and `L ⊆ P` is the hexagon
-`x + y + z = a + 2b + c`, `0 ≤ x, y, z`, `x ≤ a + b + c`, `y ≤ a + b + c`, `z ≤ b + c`. -/
+/-- *The moment image of the word $`121` Bott–Samelson variety.* For nonnegative weights, the image
+of the moment map
+$`\mu(L_1, P, L) = a \operatorname{diag}(\Pi_{L_1}) + b \operatorname{diag}(\Pi_P) + c \operatorname{diag}(\Pi_L)`
+on the triples of lines $`L_1, L` and planes $`P` of $`\mathbb{C}^3` with $`L_1 \subseteq P_0`,
+$`L_1 \subseteq P` and $`L \subseteq P` is the hexagon $`x + y + z = a + 2b + c`, $`0 \le x, y, z`,
+$`x \le a + b + c`, $`y \le a + b + c`, $`z \le b + c`. -/
 theorem incidence_moment_range {a b c : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b) (hc : 0 ≤ c) :
     {x | ∃ L₁ P L : Submodule ℂ (EuclideanSpace ℂ (Fin 3)), finrank ℂ L₁ = 1 ∧
       finrank ℂ P = 2 ∧ finrank ℂ L = 1 ∧ L₁ ≤ initialPlane ∧ L₁ ≤ P ∧ L ≤ P ∧
@@ -218,7 +230,7 @@ theorem incidence_moment_range {a b c : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b) (hc :
   rintro _ ⟨L₁, P, L, hL₁, hP, hL, h, -, -, rfl⟩
   exact moment_mem_momentPolygon ha hb hc hL₁ hP hL h
 
-/-- For nonnegative weights, the moment image of the Bott–Samelson variety of the word `121` is the
+/-- For nonnegative weights, the moment image of the Bott–Samelson variety of the word $`121` is the
 convex hull of the moment values of its eight torus-fixed triples. -/
 theorem incidence_moment_range_eq_convexHull {a b c : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b)
     (hc : 0 ≤ c) :
@@ -227,10 +239,11 @@ theorem incidence_moment_range_eq_convexHull {a b c : ℝ} (ha : 0 ≤ a) (hb : 
         moment a b c L₁ P L = x} = convexHull ℝ (range (fixedMoment a b c)) := by
   rw [incidence_moment_range ha hb hc, convexHull_range_fixedMoment ha hb hc]
 
-/-! ### The boundary `a = 0`: the flag manifold -/
+/-! ### The boundary $`a = 0`: the flag manifold -/
 
-/-- Every plane `P` of `ℂ³` contains a line `L₁ ⊆ P₀`: the projection `(L₁, P, L) ↦ (L, P)` from the
-Bott–Samelson variety of the word `121` to the flag manifold of `ℂ³` is onto. -/
+/-- Every plane {lean}`P` of $`\mathbb{C}^3` contains a line $`L_1 \subseteq P_0`: the projection
+$`(L_1, P, L) \mapsto (L, P)` from the Bott–Samelson variety of the word $`121` to the flag manifold
+of $`\mathbb{C}^3` is onto. -/
 theorem exists_finrank_eq_one_le_initialPlane_le {P : Submodule ℂ (EuclideanSpace ℂ (Fin 3))}
     (hP : finrank ℂ P = 2) : ∃ L₁ : Submodule ℂ (EuclideanSpace ℂ (Fin 3)),
       finrank ℂ L₁ = 1 ∧ L₁ ≤ initialPlane ∧ L₁ ≤ P := by
@@ -239,10 +252,11 @@ theorem exists_finrank_eq_one_le_initialPlane_le {P : Submodule ℂ (EuclideanSp
   exact ⟨ℂ ∙ v, finrank_span_singleton hv0, (span_singleton_le_iff_mem _ _).2 (mem_inf.1 hv).2,
     (span_singleton_le_iff_mem _ _).2 (mem_inf.1 hv).1⟩
 
-/-- **The moment image of the flag manifold of `ℂ³`.** For nonnegative `b, c`, the image of the map
-`(L, P) ↦ b diag(Π_P) + c diag(Π_L)` on the flags `L ⊆ P` of a line and a plane of `ℂ³` is the
-permutohedron of the eigenvalues `(b + c, b, 0)` of `b Π_P + c Π_L`, the convex hull of their six
-rearrangements. -/
+/-- *The moment image of the flag manifold of $`\mathbb{C}^3`.* For nonnegative $`b, c`, the image
+of the map $`(L, P) \mapsto b \operatorname{diag}(\Pi_P) + c \operatorname{diag}(\Pi_L)` on the
+flags $`L \subseteq P` of a line and a plane of $`\mathbb{C}^3` is the permutohedron of the
+eigenvalues $`(b + c, b, 0)` of $`b \Pi_P + c \Pi_L`, the convex hull of their six rearrangements.
+-/
 theorem flag_moment_range {b c : ℝ} (hb : 0 ≤ b) (hc : 0 ≤ c) :
     {x | ∃ P L : Submodule ℂ (EuclideanSpace ℂ (Fin 3)), finrank ℂ P = 2 ∧ finrank ℂ L = 1 ∧
       L ≤ P ∧ b • P.projectorDiagonal + c • L.projectorDiagonal = x} =

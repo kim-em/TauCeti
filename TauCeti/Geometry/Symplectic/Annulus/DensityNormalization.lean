@@ -26,78 +26,86 @@ import TauCeti.LinearAlgebra.Determinant.Prod
 import TauCeti.MeasureTheory.Integral.IntervalIntegral.Basic
 import TauCeti.Topology.Algebra.Module.Determinant
 import TauCeti.Topology.Order.ProjIcc
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Normalizing a periodic area form on the annulus strip
 
-Let `ρ` be a function on the plane `ℝ × ℝ`, `1`-periodic in the first coordinate and positive on
-the strip `ℝ × [0, 1]`, so that `ρ dx ∧ dy` is a positive area form on the strip covering the
-closed annulus `(ℝ / ℤ) × [0, 1]`. This file writes down explicit coordinates in which this form
-is a constant multiple of `dx ∧ dy`. With the column means and the area of the annulus
+Let $`\rho` be a function on the plane $`\mathbb{R} \times \mathbb{R}`, $`1`-periodic in the first
+coordinate and positive on the strip $`\mathbb{R} \times [0, 1]`, so that $`\rho dx \land dy` is a
+positive area form on the strip covering the closed annulus
+$`(\mathbb{R} / \mathbb{Z}) \times [0, 1]`. This file writes down explicit coordinates in which this
+form is a constant multiple of $`dx \land dy`. With the column means and the area of the annulus
 
-`s(x) = ∫₀¹ ρ(x, r) dr`  (`TauCeti.stripColumnMean`),
-`a = ∫₀¹ s(x) dx`  (`TauCeti.annulusArea`),
+$`s(x) = \int_0^1 \rho(x, r)\, dr`  ({forward}`TauCeti.stripColumnMean`),
+$`a = \int_0^1 s(x)\, dx`  ({forward}`TauCeti.annulusArea`),
 
 put
 
-`u(x) = a⁻¹ ∫₀ˣ s(t) dt`  (`TauCeti.stripAreaFraction`),
-`v(x, y) = s(x)⁻¹ ∫₀ʸ ρ(x, r) dr`,
+$`u(x) = a^{-1} \int_0^x s(t)\, dt`  ({forward}`TauCeti.stripAreaFraction`),
+$`v(x, y) = s(x)^{-1} \int_0^y \rho(x, r)\, dr`,
 
-and `Φ(x, y) = (u(x), v(x, y))` (`TauCeti.stripDensityNormalization`). Then:
+and $`\Phi(x, y) = (u(x), v(x, y))` ({forward}`TauCeti.stripDensityNormalization`). Then:
 
-* `Φ` is triangular: when `ρ` is positive on the strip, `u` is strictly increasing
-  (`TauCeti.stripAreaFraction_strictMono`), and for each `x` the map `y ↦ v(x, y)` is strictly
-  increasing where `ρ(x, ·)` is positive (`TauCeti.strictMonoOn_stripDensityNormalization_snd`).
-  So `Φ` preserves the order of first coordinates, and with it the sign of the horizontal
-  displacement `X(x, y) - x` of a map along either boundary line.
-* `Φ` fixes the boundary lines: `v(x, 0) = 0` and `v(x, 1) = 1`
-  (`TauCeti.stripDensityNormalization_snd_mk_zero`, `TauCeti.stripDensityNormalization_snd_mk_one`).
-  On the strip it commutes with the deck translation, `Φ(x + 1, y) = Φ(x, y) + (1, 0)`
-  (`TauCeti.stripDensityNormalization_add_fst`), and it maps the strip bijectively onto itself
-  (`TauCeti.bijOn_stripDensityNormalization`).
-* Its Jacobian determinant is `ρ / a` (`TauCeti.det_fderiv_stripDensityNormalization`), that is,
-  `Φ^*(a dx ∧ dy) = ρ dx ∧ dy`: in the coordinates `(u, v)` the form `ρ dx ∧ dy` is `a du ∧ dv`.
-  The factor `a` cannot be dropped: `Φ` carries the annulus of `ρ`-area `a` to the annulus of
-  standard area `1`.
-* On the open set of points `(x, y)` such that `ρ(x, ·)` is positive on the segment between `0`
-  and `y`, which contains the strip, `Φ` is injective, with positive Jacobian determinant
-  (`TauCeti.det_fderiv_stripDensityNormalization_pos`). It is therefore an orientation-preserving
-  open partial homeomorphism of the plane
-  (`TauCeti.stripDensityNormalizationOpenPartialHomeomorph`), smooth with smooth inverse when `ρ`
-  is smooth (`TauCeti.contDiffOn_stripDensityNormalizationOpenPartialHomeomorph_symm`).
-* On the whole plane: when `ρ` is bounded below by a positive constant everywhere, `v(x, y)` grows
-  at least linearly in `y` in both directions, so `Φ` is onto
-  (`TauCeti.stripDensityNormalization_surjective`) and is a homeomorphism of the plane
-  (`TauCeti.stripDensityNormalizationHomeomorph`), smooth with smooth inverse when `ρ` is smooth
-  (`TauCeti.contDiff_stripDensityNormalizationHomeomorph_symm`). When `ρ` is moreover `1`-periodic
-  in `x` on the whole plane, `Φ` and its inverse commute with the deck translation everywhere
-  (`TauCeti.stripDensityNormalization_add_fst_of_forall`,
-  `TauCeti.stripDensityNormalizationHomeomorph_symm_add_fst`). Conjugating by this global
+* $`\Phi` is triangular: when $`\rho` is positive on the strip, $`u` is strictly increasing
+  ({forward}`TauCeti.stripAreaFraction_strictMono`), and for each $`x` the map $`y \mapsto v(x, y)`
+  is strictly increasing where $`\rho(x, \cdot)` is positive
+  ({forward}`TauCeti.strictMonoOn_stripDensityNormalization_snd`). So $`\Phi` preserves the order of
+  first coordinates, and with it the sign of the horizontal displacement $`X(x, y) - x` of a map
+  along either boundary line.
+* $`\Phi` fixes the boundary lines: $`v(x, 0) = 0` and $`v(x, 1) = 1`
+  ({forward}`TauCeti.stripDensityNormalization_snd_mk_zero`,
+  {forward}`TauCeti.stripDensityNormalization_snd_mk_one`). On the strip it commutes with the deck
+  translation, $`\Phi(x + 1, y) = \Phi(x, y) + (1, 0)`
+  ({forward}`TauCeti.stripDensityNormalization_add_fst`), and it maps the strip bijectively onto
+  itself ({forward}`TauCeti.bijOn_stripDensityNormalization`).
+* Its Jacobian determinant is $`\rho / a` ({forward}`TauCeti.det_fderiv_stripDensityNormalization`),
+  that is, $`\Phi^*(a\, dx \land dy) = \rho\, dx \land dy`: in the coordinates $`(u, v)` the form
+  $`\rho dx \land dy` is $`a du \land dv`. The factor $`a` cannot be dropped: $`\Phi` carries the
+  annulus of $`\rho`-area $`a` to the annulus of standard area $`1`.
+* On the open set of points $`(x, y)` such that $`\rho(x, \cdot)` is positive on the segment between
+  $`0` and $`y`, which contains the strip, $`\Phi` is injective, with positive Jacobian determinant
+  ({forward}`TauCeti.det_fderiv_stripDensityNormalization_pos`). It is therefore an
+  orientation-preserving open partial homeomorphism of the plane
+  ({forward}`TauCeti.stripDensityNormalizationOpenPartialHomeomorph`), smooth with smooth inverse
+  when $`\rho` is smooth
+  ({forward}`TauCeti.contDiffOn_stripDensityNormalizationOpenPartialHomeomorph_symm`).
+* On the whole plane: when $`\rho` is bounded below by a positive constant everywhere, $`v(x, y)`
+  grows at least linearly in $`y` in both directions, so $`\Phi` is onto
+  ({forward}`TauCeti.stripDensityNormalization_surjective`) and is a homeomorphism of the plane
+  ({forward}`TauCeti.stripDensityNormalizationHomeomorph`), smooth with smooth inverse when $`\rho`
+  is smooth ({forward}`TauCeti.contDiff_stripDensityNormalizationHomeomorph_symm`). When $`\rho` is
+  moreover $`1`-periodic in $`x` on the whole plane, $`\Phi` and its inverse commute with the deck
+  translation everywhere ({forward}`TauCeti.stripDensityNormalization_add_fst_of_forall`,
+  {forward}`TauCeti.stripDensityNormalizationHomeomorph_symm_add_fst`). Conjugating by this global
   diffeomorphism transports isotopies of the plane, not only single maps defined near the strip.
-* Conjugating by `Φ` turns a map preserving `ρ dx ∧ dy` into a map preserving `dx ∧ dy`: the
-  Jacobian determinant of `Φ ∘ F ∘ Φ⁻¹` at `Φ(p)` is `ρ(F p) det DF_p / ρ(p)`
-  (`TauCeti.det_fderiv_stripDensityNormalization_comp_comp_symm`).
-* Up to the boundary: for a density `ρ` only `C^n` on the closed strip, `Φ` is `C^n` on the strip
-  (`TauCeti.contDiffOn_stripDensityNormalization`), with Jacobian determinant within the strip
-  `ρ / a` (`TauCeti.det_fderivWithin_stripDensityNormalization`). If `Φ ∘ F = G ∘ Φ` on the strip,
-  then `G` preserves `dx ∧ dy` within the strip at `Φ(p)` exactly when `F` preserves
-  `ρ dx ∧ dy` within the strip at `p`
-  (`TauCeti.det_fderivWithin_eq_one_iff_of_stripDensityNormalization_conj`). The vertical
-  primitive is smooth up to the boundary by `Convex.contDiffOn_parametric_primitive`.
+* Conjugating by $`\Phi` turns a map preserving $`\rho dx \land dy` into a map preserving
+  $`dx \land dy`: the Jacobian determinant of $`\Phi \circ F \circ \Phi^{-1}` at $`\Phi(p)` is
+  $`\rho(F(p)) \det DF_p / \rho(p)`
+  ({forward}`TauCeti.det_fderiv_stripDensityNormalization_comp_comp_symm`).
+* Up to the boundary: for a density $`\rho` only $`C^n` on the closed strip, $`\Phi` is $`C^n` on
+  the strip ({forward}`TauCeti.contDiffOn_stripDensityNormalization`), with Jacobian determinant
+  within the strip $`\rho / a` ({forward}`TauCeti.det_fderivWithin_stripDensityNormalization`). If
+  $`\Phi \circ F = G \circ \Phi` on the strip, then $`G` preserves $`dx \land dy` within the strip
+  at $`\Phi(p)` exactly when $`F` preserves $`\rho dx \land dy` within the strip at $`p`
+  ({forward}`TauCeti.det_fderivWithin_eq_one_iff_of_stripDensityNormalization_conj`). The vertical
+  primitive is smooth up to the boundary by {name}`Convex.contDiffOn_parametric_primitive`.
 
 These are the ingredients for conjugating a lift of an area-preserving diffeomorphism of the
 annulus, for an arbitrary positive periodic area form, by a boundary-preserving
 orientation-preserving diffeomorphism commuting with the deck translation, to one preserving the
-standard form `dx ∧ dy`, which is the setting of the generating-function proof of the
-Poincaré–Birkhoff theorem. For the constant density `ρ = 1` the
-normalization is the identity (`TauCeti.stripDensityNormalization_one`), and for `ρ = 1 + y` it is
-`(x, y) ↦ (x, (2y + y²) / 3)` (`TauCeti.stripDensityNormalization_one_add_snd`).
+standard form $`dx \land dy`, which is the setting of the generating-function proof of the
+Poincaré–Birkhoff theorem. For the constant density $`\rho = 1` the normalization is the identity
+({forward}`TauCeti.stripDensityNormalization_one`), and for $`\rho = 1 + y` it is
+$`(x, y) \mapsto (x, (2y + y^2) / 3)` ({forward}`TauCeti.stripDensityNormalization_one_add_snd`).
 
 ## References
 
 * C. Conley and E. Zehnder, *The Birkhoff–Lewis fixed point theorem and a conjecture of
   V. I. Arnold*, Invent. Math. 73 (1983), 33–49.
-* J. Moser, *On the volume elements on a manifold*, Trans. Amer. Math. Soc. 120 (1965),
+* J. Moser, _On the volume elements on a manifold_, Trans. Amer. Math. Soc. 120 (1965),
   286–294.
 -/
 
@@ -112,26 +120,30 @@ namespace TauCeti
 
 /-! ### The normalized coordinates -/
 
-/-- The mean `s(x) = ∫₀¹ ρ(x, r) dr` of a function `ρ` on the plane along the vertical segment
-over `x` in the strip `ℝ × [0, 1]`. -/
+/-- The mean $`s(x) = \int_0^1 \rho(x, r)\, dr` of a function {lean}`ρ` on the plane along the
+vertical segment over {lean}`x` in the strip $`\mathbb{R} \times [0, 1]`. -/
 def stripColumnMean (ρ : ℝ × ℝ → ℝ) (x : ℝ) : ℝ :=
   ∫ r in (0 : ℝ)..1, ρ (x, r)
 
-/-- The area `a = ∫₀¹ s(x) dx = ∫₀¹ ∫₀¹ ρ(x, y) dy dx` of the annulus `(ℝ / ℤ) × [0, 1]` for the
-form `ρ dx ∧ dy`, where `s` is `TauCeti.stripColumnMean ρ`. -/
+/-- The area $`a = \int_0^1 s(x)\, dx = \int_0^1 \int_0^1 \rho(x, y)\, dy\, dx` of the annulus
+$`(\mathbb{R} / \mathbb{Z}) \times [0, 1]` for the form $`\rho dx \land dy`, where $`s` is
+{lean}`TauCeti.stripColumnMean ρ`. -/
 def annulusArea (ρ : ℝ × ℝ → ℝ) : ℝ :=
   ∫ x in (0 : ℝ)..1, stripColumnMean ρ x
 
-/-- The fraction `u(x) = a⁻¹ ∫₀ˣ s(t) dt` of the area of the annulus lying over `[0, x]`, where `s`
-is `TauCeti.stripColumnMean ρ` and `a` is `TauCeti.annulusArea ρ`. It is the first coordinate of
-`TauCeti.stripDensityNormalization ρ`, and its restriction to either boundary line. -/
+/-- The fraction $`u(x) = a^{-1} \int_0^x s(t)\, dt` of the area of the annulus lying over
+$`[0, x]`, where $`s` is {lean}`TauCeti.stripColumnMean ρ` and $`a` is
+{lean}`TauCeti.annulusArea ρ`. It is the first coordinate of
+{lean}`TauCeti.stripDensityNormalization ρ`, and its restriction to either boundary line. -/
 def stripAreaFraction (ρ : ℝ × ℝ → ℝ) (x : ℝ) : ℝ :=
   (annulusArea ρ)⁻¹ * ∫ t in (0 : ℝ)..x, stripColumnMean ρ t
 
-/-- The **density normalization** `Φ(x, y) = (u(x), v(x, y))` of `ρ dx ∧ dy`, where
-`u = TauCeti.stripAreaFraction ρ` and `v(x, y) = s(x)⁻¹ ∫₀ʸ ρ(x, r) dr` with
-`s = TauCeti.stripColumnMean ρ`. When `ρ` is positive on the strip, it pulls `a dx ∧ dy` back to
-`ρ dx ∧ dy` (`TauCeti.det_fderiv_stripDensityNormalization`), where `a = TauCeti.annulusArea ρ`. -/
+/-- The *density normalization* $`\Phi(x, y) = (u(x), v(x, y))` of $`\rho dx \land dy`, where
+{forward_lean}`u = TauCeti.stripAreaFraction ρ` and $`v(x, y) = s(x)^{-1} \int_0^y \rho(x, r)\, dr`
+with {forward_lean}`s = TauCeti.stripColumnMean ρ`. When {lean}`ρ` is positive on the strip, it
+pulls $`a dx \land dy` back to $`\rho dx \land dy`
+({forward}`TauCeti.det_fderiv_stripDensityNormalization`), where
+{forward_lean}`a = TauCeti.annulusArea ρ`. -/
 def stripDensityNormalization (ρ : ℝ × ℝ → ℝ) (p : ℝ × ℝ) : ℝ × ℝ :=
   (stripAreaFraction ρ p.1, (stripColumnMean ρ p.1)⁻¹ * ∫ r in (0 : ℝ)..p.2, ρ (p.1, r))
 
@@ -163,43 +175,43 @@ theorem stripDensityNormalization_snd (p : ℝ × ℝ) :
 theorem stripAreaFraction_zero : stripAreaFraction ρ 0 = 0 := by
   simp [stripAreaFraction_def]
 
-/-- The area fraction over `[0, 1]` is `1`. -/
+/-- The area fraction over $`[0, 1]` is $`1`. -/
 theorem stripAreaFraction_one (ha : annulusArea ρ ≠ 0) : stripAreaFraction ρ 1 = 1 := by
   rw [stripAreaFraction_def, ← annulusArea_def, inv_mul_cancel₀ ha]
 
-/-- The normalization maps the lower boundary line `y = 0` into itself. -/
+/-- The normalization maps the lower boundary line $`y = 0` into itself. -/
 @[simp]
 theorem stripDensityNormalization_snd_mk_zero (x : ℝ) :
     (stripDensityNormalization ρ (x, 0)).2 = 0 := by
   simp [stripDensityNormalization_snd]
 
-/-- The normalization maps the upper boundary line `y = 1` into itself. -/
+/-- The normalization maps the upper boundary line $`y = 1` into itself. -/
 theorem stripDensityNormalization_snd_mk_one {x : ℝ} (hs : stripColumnMean ρ x ≠ 0) :
     (stripDensityNormalization ρ (x, 1)).2 = 1 := by
   rw [stripDensityNormalization_snd, ← stripColumnMean_def, inv_mul_cancel₀ hs]
 
-/-- The column mean of a function `1`-periodic on the strip is `1`-periodic. -/
+/-- The column mean of a function $`1`-periodic on the strip is $`1`-periodic. -/
 theorem stripColumnMean_periodic (hper : ∀ x, ∀ y ∈ Icc (0 : ℝ) 1, ρ (x + 1, y) = ρ (x, y)) :
     Periodic (stripColumnMean ρ) 1 := fun x ↦
   integral_congr fun y hy ↦ hper x y (by rwa [uIcc_of_le zero_le_one] at hy)
 
-/-- The column means only read `ρ` on the strip. -/
+/-- The column means only read {lean}`ρ` on the strip. -/
 theorem stripColumnMean_congr {ρ' : ℝ × ℝ → ℝ} (h : EqOn ρ' ρ (univ ×ˢ Icc 0 1)) :
     stripColumnMean ρ' = stripColumnMean ρ :=
   funext fun x ↦ integral_congr fun y hy ↦
     h ⟨mem_univ _, by rwa [uIcc_of_le zero_le_one] at hy⟩
 
-/-- The annulus area only reads `ρ` on the strip. -/
+/-- The annulus area only reads {lean}`ρ` on the strip. -/
 theorem annulusArea_congr {ρ' : ℝ × ℝ → ℝ} (h : EqOn ρ' ρ (univ ×ˢ Icc 0 1)) :
     annulusArea ρ' = annulusArea ρ := by
   simp only [annulusArea_def, stripColumnMean_congr h]
 
-/-- The area fractions only read `ρ` on the strip. -/
+/-- The area fractions only read {lean}`ρ` on the strip. -/
 theorem stripAreaFraction_congr {ρ' : ℝ × ℝ → ℝ} (h : EqOn ρ' ρ (univ ×ˢ Icc 0 1)) :
     stripAreaFraction ρ' = stripAreaFraction ρ :=
   funext fun x ↦ by simp only [stripAreaFraction_def, annulusArea_congr h, stripColumnMean_congr h]
 
-/-- On the strip, the density normalization only reads `ρ` there. -/
+/-- On the strip, the density normalization only reads {lean}`ρ` there. -/
 theorem stripDensityNormalization_congr {ρ' : ℝ × ℝ → ℝ}
     (h : EqOn ρ' ρ (univ ×ˢ Icc 0 1)) :
     EqOn (stripDensityNormalization ρ') (stripDensityNormalization ρ) (univ ×ˢ Icc 0 1) := by
@@ -221,7 +233,7 @@ theorem continuous_stripAreaFraction (hρ : ContinuousOn ρ (univ ×ˢ Icc 0 1))
   continuous_const.mul (continuous_primitive
     (fun _ _ ↦ (continuous_stripColumnMean hρ).intervalIntegrable _ _) 0)
 
-/-- Along each vertical line `{x} × ℝ` the normalization is continuous. -/
+/-- Along each vertical line $`\{x\} \times \mathbb{R}` the normalization is continuous. -/
 theorem continuous_stripDensityNormalization_curry_right {x : ℝ}
     (hρ : Continuous fun r ↦ ρ (x, r)) :
     Continuous fun y ↦ stripDensityNormalization ρ (x, y) := by
@@ -232,7 +244,7 @@ theorem continuous_stripDensityNormalization_curry_right {x : ℝ}
   exact continuous_const.mul (continuous_primitive
     (fun _ _ ↦ hρ.intervalIntegrable _ _) 0)
 
-/-- For a density `1`-periodic on the strip, `u(x + 1) = u(x) + 1`: the area fraction is the
+/-- For a density $`1`-periodic on the strip, $`u(x + 1) = u(x) + 1`: the area fraction is the
 lift of a degree-one map of the circle. -/
 theorem stripAreaFraction_add_one (hρ : ContinuousOn ρ (univ ×ˢ Icc 0 1))
     (hper : ∀ x, ∀ y ∈ Icc (0 : ℝ) 1, ρ (x + 1, y) = ρ (x, y)) (ha : annulusArea ρ ≠ 0) (x : ℝ) :
@@ -245,7 +257,8 @@ theorem stripAreaFraction_add_one (hρ : ContinuousOn ρ (univ ×ˢ Icc 0 1))
       (stripColumnMean_periodic hper).intervalIntegral_add_eq x 0, zero_add, annulusArea_def]
   rw [stripAreaFraction_def, stripAreaFraction_def, h, mul_add, inv_mul_cancel₀ ha]
 
-/-- On the strip, the normalization commutes with the deck translation `(x, y) ↦ (x + 1, y)`. -/
+/-- On the strip, the normalization commutes with the deck translation $`(x, y) \mapsto (x + 1, y)`.
+-/
 theorem stripDensityNormalization_add_fst (hρ : ContinuousOn ρ (univ ×ˢ Icc 0 1))
     (hper : ∀ x, ∀ y ∈ Icc (0 : ℝ) 1, ρ (x + 1, y) = ρ (x, y)) (ha : annulusArea ρ ≠ 0)
     {p : ℝ × ℝ} (hp : p.2 ∈ Icc (0 : ℝ) 1) :
@@ -267,7 +280,7 @@ theorem stripAreaFraction_intCast (hρ : ContinuousOn ρ (univ ×ˢ Icc 0 1))
     ring
   simpa [sub_eq_zero] using (hg.int_mul m).eq
 
-/-- For a density `1`-periodic on the strip with nonzero area, the area fraction is onto. -/
+/-- For a density $`1`-periodic on the strip with nonzero area, the area fraction is onto. -/
 theorem stripAreaFraction_surjective (hρ : ContinuousOn ρ (univ ×ˢ Icc 0 1))
     (hper : ∀ x, ∀ y ∈ Icc (0 : ℝ) 1, ρ (x + 1, y) = ρ (x, y)) (ha : annulusArea ρ ≠ 0) :
     Surjective (stripAreaFraction ρ) := by
@@ -284,7 +297,8 @@ theorem stripAreaFraction_surjective (hρ : ContinuousOn ρ (univ ×ˢ Icc 0 1))
 
 /-! ### Positivity and monotonicity -/
 
-/-- The column mean is positive over `x` when `ρ` is positive on the segment `{x} × [0, 1]`. -/
+/-- The column mean is positive over {lean}`x` when {lean}`ρ` is positive on the segment
+$`\{x\} \times [0, 1]`. -/
 theorem stripColumnMean_pos (hρ : ContinuousOn ρ (univ ×ˢ Icc 0 1)) {x : ℝ}
     (hpos : ∀ y ∈ Icc (0 : ℝ) 1, 0 < ρ (x, y)) : 0 < stripColumnMean ρ x :=
   have hc : ContinuousOn (fun r ↦ ρ (x, r)) (Icc 0 1) :=
@@ -292,7 +306,7 @@ theorem stripColumnMean_pos (hρ : ContinuousOn ρ (univ ×ˢ Icc 0 1)) {x : ℝ
   intervalIntegral_pos_of_pos_on (hc.intervalIntegrable_of_Icc zero_le_one)
     (fun y hy ↦ hpos y (Ioo_subset_Icc_self hy)) zero_lt_one
 
-/-- Every column mean is positive when `ρ` is positive on the strip. -/
+/-- Every column mean is positive when {lean}`ρ` is positive on the strip. -/
 theorem stripColumnMean_pos_of_forall (hρ : ContinuousOn ρ (univ ×ˢ Icc 0 1))
     (hpos : ∀ x, ∀ y ∈ Icc (0 : ℝ) 1, 0 < ρ (x, y)) (x : ℝ) : 0 < stripColumnMean ρ x :=
   stripColumnMean_pos hρ (hpos x)
@@ -304,12 +318,12 @@ theorem annulusArea_pos (hρ : ContinuousOn ρ (univ ×ˢ Icc 0 1))
   intervalIntegral_pos_of_pos_on ((continuous_stripColumnMean hρ).intervalIntegrable 0 1)
     (fun x hx ↦ hs x (Ioo_subset_Icc_self hx)) zero_lt_one
 
-/-- The area of the annulus is positive when `ρ` is positive on the strip. -/
+/-- The area of the annulus is positive when {lean}`ρ` is positive on the strip. -/
 theorem annulusArea_pos_of_forall (hρ : ContinuousOn ρ (univ ×ˢ Icc 0 1))
     (hpos : ∀ x, ∀ y ∈ Icc (0 : ℝ) 1, 0 < ρ (x, y)) : 0 < annulusArea ρ :=
   annulusArea_pos hρ fun x _ ↦ stripColumnMean_pos_of_forall hρ hpos x
 
-/-- The area fraction has derivative `u'(x) = s(x) / a`. -/
+/-- The area fraction has derivative $`u'(x) = s(x) / a`. -/
 theorem hasDerivAt_stripAreaFraction (hρ : ContinuousOn ρ (univ ×ˢ Icc 0 1)) (x : ℝ) :
     HasDerivAt (stripAreaFraction ρ) ((annulusArea ρ)⁻¹ * stripColumnMean ρ x) x :=
   ((continuous_stripColumnMean hρ).integral_hasStrictDerivAt 0 x).hasDerivAt.const_mul _
@@ -324,29 +338,29 @@ theorem stripAreaFraction_strictMono (hρ : ContinuousOn ρ (univ ×ˢ Icc 0 1))
 
 /-! ### Smoothness and the Jacobian -/
 
-/-- The column mean of a density `C^n` on the strip is `C^n`. -/
+/-- The column mean of a density $`C^n` on the strip is $`C^n`. -/
 theorem contDiff_stripColumnMean (hρ : ContDiffOn ℝ n ρ (univ ×ˢ Icc 0 1)) :
     ContDiff ℝ n (stripColumnMean ρ) :=
   contDiffOn_univ.1 <| ContDiffOn.parametric_intervalIntegral (f := Function.curry ρ)
     (μ := MeasureTheory.volume) (a := 0) (b := 1) isOpen_univ
     (by rw [uIcc_of_le zero_le_one, Function.uncurry_curry]; exact hρ)
 
-/-- The area fraction of a density `C^n` on the strip is `C^n`. -/
+/-- The area fraction of a density $`C^n` on the strip is $`C^n`. -/
 theorem contDiff_stripAreaFraction (hρ : ContDiffOn ℝ n ρ (univ ×ˢ Icc 0 1)) :
     ContDiff ℝ n (stripAreaFraction ρ) :=
   contDiff_const.mul ((contDiff_parametric_primitive_of_contDiff
     (f := fun (_ : ℝ) t ↦ stripColumnMean ρ t) ((contDiff_stripColumnMean hρ).comp contDiff_snd)
     0).comp (contDiff_id.prodMk contDiff_id))
 
-/-- The normalization is `C^n` at every point over which the column mean does not vanish. -/
+/-- The normalization is $`C^n` at every point over which the column mean does not vanish. -/
 theorem contDiffAt_stripDensityNormalization (hρ : ContDiff ℝ n ρ) {p : ℝ × ℝ}
     (hs : stripColumnMean ρ p.1 ≠ 0) : ContDiffAt ℝ n (stripDensityNormalization ρ) p :=
   ((contDiff_stripAreaFraction hρ.contDiffOn).contDiffAt.comp p contDiffAt_fst).prodMk
     ((((contDiff_stripColumnMean hρ.contDiffOn).contDiffAt.inv hs).comp p contDiffAt_fst).mul
       (contDiff_parametric_primitive_of_contDiff (f := fun x r ↦ ρ (x, r)) hρ 0).contDiffAt)
 
-/-- The normalization has strict derivative `fderiv ℝ Φ p` at every point over which the column
-mean does not vanish. -/
+/-- The normalization has strict derivative $`\operatorname{fderiv}(\mathbb{R}, \Phi, p)` at every
+point over which the column mean does not vanish. -/
 theorem hasStrictFDerivAt_stripDensityNormalization (hρ : ContDiff ℝ 1 ρ) {p : ℝ × ℝ}
     (hs : stripColumnMean ρ p.1 ≠ 0) :
     HasStrictFDerivAt (stripDensityNormalization ρ) (fderiv ℝ (stripDensityNormalization ρ) p) p :=
@@ -357,20 +371,21 @@ theorem differentiableAt_stripDensityNormalization (hρ : ContDiff ℝ 1 ρ) {p 
     (hs : stripColumnMean ρ p.1 ≠ 0) : DifferentiableAt ℝ (stripDensityNormalization ρ) p :=
   (hasStrictFDerivAt_stripDensityNormalization hρ hs).differentiableAt
 
-/-- The normalization is `C^n` when no column mean vanishes. -/
+/-- The normalization is $`C^n` when no column mean vanishes. -/
 theorem contDiff_stripDensityNormalization (hρ : ContDiff ℝ n ρ)
     (hs : ∀ x, stripColumnMean ρ x ≠ 0) : ContDiff ℝ n (stripDensityNormalization ρ) :=
   contDiff_iff_contDiffAt.2 fun p ↦ contDiffAt_stripDensityNormalization hρ (hs p.1)
 
-/-- The normalization is `C^n` when `ρ` is `C^n` and positive on the strip. -/
+/-- The normalization is $`C^n` when {lean}`ρ` is $`C^n` and positive on the strip. -/
 theorem contDiff_stripDensityNormalization_of_forall (hρ : ContDiff ℝ n ρ)
     (hpos : ∀ x, ∀ y ∈ Icc (0 : ℝ) 1, 0 < ρ (x, y)) :
     ContDiff ℝ n (stripDensityNormalization ρ) :=
   contDiff_stripDensityNormalization hρ fun x ↦
     (stripColumnMean_pos_of_forall hρ.continuous.continuousOn hpos x).ne'
 
-/-- **The Jacobian of the density normalization.** Over a column of nonzero mean, the Jacobian
-determinant of `Φ` is `ρ / a`, that is, `Φ` pulls `a dx ∧ dy` back to `ρ dx ∧ dy`. -/
+/-- *The Jacobian of the density normalization.* Over a column of nonzero mean, the Jacobian
+determinant of $`\Phi` is $`\rho / a`, that is, $`\Phi` pulls $`a dx \land dy` back to
+$`\rho dx \land dy`. -/
 theorem det_fderiv_stripDensityNormalization (hρ : ContDiff ℝ 1 ρ) {p : ℝ × ℝ}
     (hs : stripColumnMean ρ p.1 ≠ 0) :
     (fderiv ℝ (stripDensityNormalization ρ) p).det = (annulusArea ρ)⁻¹ * ρ p := by
@@ -404,7 +419,7 @@ theorem det_fderiv_stripDensityNormalization (hρ : ContDiff ℝ 1 ρ) {p : ℝ 
 
 /-! ### Smoothness and the Jacobian up to the boundary of the strip -/
 
-/-- For a density only `C^n` on the strip, the normalization is `C^n` within the strip at every
+/-- For a density only $`C^n` on the strip, the normalization is $`C^n` within the strip at every
 point of the strip over which the column mean does not vanish. -/
 theorem contDiffWithinAt_stripDensityNormalization (hρ : ContDiffOn ℝ n ρ (univ ×ˢ Icc 0 1))
     {p : ℝ × ℝ} (hp : p ∈ univ ×ˢ Icc (0 : ℝ) 1) (hs : stripColumnMean ρ p.1 ≠ 0) :
@@ -414,16 +429,16 @@ theorem contDiffWithinAt_stripDensityNormalization (hρ : ContDiffOn ℝ n ρ (u
       (convex_univ.contDiffOn_parametric_primitive (convex_Icc 0 1) uniqueDiffOn_univ
         ⟨le_rfl, zero_le_one⟩ hρ p hp))
 
-/-- For a density only `C^n` on the strip, the normalization is `C^n` on the strip when no column
+/-- For a density only $`C^n` on the strip, the normalization is $`C^n` on the strip when no column
 mean vanishes. -/
 theorem contDiffOn_stripDensityNormalization (hρ : ContDiffOn ℝ n ρ (univ ×ˢ Icc 0 1))
     (hs : ∀ x, stripColumnMean ρ x ≠ 0) :
     ContDiffOn ℝ n (stripDensityNormalization ρ) (univ ×ˢ Icc 0 1) :=
   fun p hp ↦ contDiffWithinAt_stripDensityNormalization hρ hp (hs p.1)
 
-/-- **The Jacobian up to the boundary.** For a density only `C^1` on the strip, at every point `p`
-of the strip over a column of nonzero mean, the Jacobian determinant of `Φ` within the strip is
-`ρ(p) / a`. -/
+/-- *The Jacobian up to the boundary.* For a density only $`C^1` on the strip, at every point
+{lean}`p` of the strip over a column of nonzero mean, the Jacobian determinant of $`\Phi` within the
+strip is $`\rho(p) / a`. -/
 theorem det_fderivWithin_stripDensityNormalization (hρ : ContDiffOn ℝ 1 ρ (univ ×ˢ Icc 0 1))
     {p : ℝ × ℝ} (hp : p ∈ univ ×ˢ Icc (0 : ℝ) 1) (hs : stripColumnMean ρ p.1 ≠ 0) :
     (fderivWithin ℝ (stripDensityNormalization ρ) (univ ×ˢ Icc 0 1) p).det =
@@ -466,11 +481,12 @@ theorem det_fderivWithin_stripDensityNormalization (hρ : ContDiffOn ℝ 1 ρ (u
 
 /-! ### The normalization as a partial homeomorphism -/
 
-/-- The open set of points `(x, y)` of the plane such that `ρ(x, ·)` is positive on the segment
-between `0` and `y`. When `ρ` is continuous and positive on the strip `ℝ × [0, 1]`, it is an open
-neighbourhood of the strip (`TauCeti.isOpen_stripDensityNormalizationSource`,
-`TauCeti.univ_prod_Icc_subset_stripDensityNormalizationSource`) on which the density normalization
-is injective (`TauCeti.injOn_stripDensityNormalization`). -/
+/-- The open set of points $`(x, y)` of the plane such that $`\rho(x, \cdot)` is positive on the
+segment between $`0` and $`y`. When {lean}`ρ` is continuous and positive on the strip
+$`\mathbb{R} \times [0, 1]`, it is an open neighbourhood of the strip
+({forward}`TauCeti.isOpen_stripDensityNormalizationSource`,
+{forward}`TauCeti.univ_prod_Icc_subset_stripDensityNormalizationSource`) on which the density
+normalization is injective ({forward}`TauCeti.injOn_stripDensityNormalization`). -/
 def stripDensityNormalizationSource (ρ : ℝ × ℝ → ℝ) : Set (ℝ × ℝ) :=
   {p | ∀ r ∈ [[0, p.2]], 0 < ρ (p.1, r)}
 
@@ -494,16 +510,16 @@ theorem isOpen_stripDensityNormalizationSource (hρ : Continuous ρ) :
       (hc.tendsto (p, t)).eventually (lt_mem_nhds ((hseg p).1 hp t ht))
   filter_upwards [h] with q hq using (hseg q).2 hq
 
-/-- The strip `ℝ × [0, 1]` lies in the domain of injectivity of the normalization. -/
+/-- The strip $`\mathbb{R} \times [0, 1]` lies in the domain of injectivity of the normalization. -/
 theorem univ_prod_Icc_subset_stripDensityNormalizationSource
     (hpos : ∀ x, ∀ y ∈ Icc (0 : ℝ) 1, 0 < ρ (x, y)) :
     univ ×ˢ Icc (0 : ℝ) 1 ⊆ stripDensityNormalizationSource ρ := fun p hp r hr ↦ by
   rw [uIcc_of_le hp.2.1] at hr
   exact hpos p.1 r ⟨hr.1, hr.2.trans hp.2.2⟩
 
-/-- On each vertical line, the second coordinate `y ↦ v(x, y)` of the density normalization is
-strictly increasing on the heights `y` such that `ρ(x, ·)` is positive on the segment between `0`
-and `y`, when the column mean over `x` is positive. -/
+/-- On each vertical line, the second coordinate $`y \mapsto v(x, y)` of the density normalization
+is strictly increasing on the heights $`y` such that $`\rho(x, \cdot)` is positive on the segment
+between $`0` and $`y`, when the column mean over {lean}`x` is positive. -/
 theorem strictMonoOn_stripDensityNormalization_snd {x : ℝ}
     (hρ : Continuous fun r ↦ ρ (x, r)) (hs : 0 < stripColumnMean ρ x) :
     StrictMonoOn (fun y ↦ (stripDensityNormalization ρ (x, y)).2)
@@ -520,8 +536,8 @@ theorem strictMonoOn_stripDensityNormalization_snd {x : ℝ}
     · exact hb t (mem_uIcc.2 (Or.inr ⟨ht.1.le, h0.le⟩))) hbc
   linarith
 
-/-- The density normalization is injective on the points `(x, y)` such that `ρ(x, ·)` is positive
-on the segment between `0` and `y`, when `ρ` is positive on the strip. -/
+/-- The density normalization is injective on the points $`(x, y)` such that $`\rho(x, \cdot)` is
+positive on the segment between $`0` and $`y`, when {lean}`ρ` is positive on the strip. -/
 theorem injOn_stripDensityNormalization (hρ : Continuous ρ)
     (hpos : ∀ x, ∀ y ∈ Icc (0 : ℝ) 1, 0 < ρ (x, y)) :
     InjOn (stripDensityNormalization ρ) (stripDensityNormalizationSource ρ) := by
@@ -554,12 +570,12 @@ private theorem isOpenMap_domRestrict_stripDensityNormalization (hρ : ContDiff 
     fun _ hp ↦ ⟨_, ContinuousLinearMap.coe_toContinuousLinearEquivOfDetNeZero _
       (det_fderiv_stripDensityNormalization_pos hρ hpos hp).ne'⟩
 
-/-- The density normalization of a `C¹` density positive on the strip, as an open partial
-homeomorphism of the plane with source `TauCeti.stripDensityNormalizationSource ρ`, an open
-neighbourhood of the strip. It is smooth with smooth inverse when `ρ` is
-(`TauCeti.contDiffOn_stripDensityNormalizationOpenPartialHomeomorph_symm`) and, when `ρ` is moreover
-`1`-periodic in `x` on the strip, maps the strip onto itself
-(`TauCeti.bijOn_stripDensityNormalization`). -/
+/-- The density normalization of a $`C^1` density positive on the strip, as an open partial
+homeomorphism of the plane with source {lean}`TauCeti.stripDensityNormalizationSource ρ`, an open
+neighbourhood of the strip. It is smooth with smooth inverse when {lean}`ρ` is
+({forward}`TauCeti.contDiffOn_stripDensityNormalizationOpenPartialHomeomorph_symm`) and, when
+{lean}`ρ` is moreover $`1`-periodic in $`x` on the strip, maps the strip onto itself
+({forward}`TauCeti.bijOn_stripDensityNormalization`). -/
 def stripDensityNormalizationOpenPartialHomeomorph (hρ : ContDiff ℝ 1 ρ)
     (hpos : ∀ x, ∀ y ∈ Icc (0 : ℝ) 1, 0 < ρ (x, y)) : OpenPartialHomeomorph (ℝ × ℝ) (ℝ × ℝ) :=
   OpenPartialHomeomorph.ofContinuousOpenRestrict
@@ -591,8 +607,8 @@ theorem stripDensityNormalizationOpenPartialHomeomorph_target :
 
 end
 
-/-- **Smoothness of the inverse.** For a `C^n` density positive on the strip, the inverse of the
-density normalization is `C^n` on its open domain. -/
+/-- *Smoothness of the inverse.* For a $`C^n` density positive on the strip, the inverse of the
+density normalization is $`C^n` on its open domain. -/
 theorem contDiffOn_stripDensityNormalizationOpenPartialHomeomorph_symm (hρ₁ : ContDiff ℝ 1 ρ)
     (hpos : ∀ x, ∀ y ∈ Icc (0 : ℝ) 1, 0 < ρ (x, y)) (hρ : ContDiff ℝ n ρ) :
     ContDiffOn ℝ n (stripDensityNormalizationOpenPartialHomeomorph hρ₁ hpos).symm
@@ -604,8 +620,8 @@ theorem contDiffOn_stripDensityNormalizationOpenPartialHomeomorph_symm (hρ₁ :
 
 /-! ### The strip -/
 
-/-- For a density continuous and positive on the strip `ℝ × [0, 1]`, the density normalization maps
-the strip into itself. -/
+/-- For a density continuous and positive on the strip $`\mathbb{R} \times [0, 1]`, the density
+normalization maps the strip into itself. -/
 theorem mapsTo_stripDensityNormalization (hρ : ContinuousOn ρ (univ ×ˢ Icc 0 1))
     (hpos : ∀ x, ∀ y ∈ Icc (0 : ℝ) 1, 0 < ρ (x, y)) :
     MapsTo (stripDensityNormalization ρ) (univ ×ˢ Icc 0 1) (univ ×ˢ Icc 0 1) := by
@@ -627,8 +643,8 @@ theorem mapsTo_stripDensityNormalization (hρ : ContinuousOn ρ (univ ×ˢ Icc 0
     stripDensityNormalization_snd_mk_one hs.ne'] at h0 h1
   exact ⟨mem_univ _, h0, h1⟩
 
-/-- For a density continuous, positive and `1`-periodic on the strip `ℝ × [0, 1]`, the density
-normalization maps the strip bijectively onto itself. -/
+/-- For a density continuous, positive and $`1`-periodic on the strip $`\mathbb{R} \times [0, 1]`,
+the density normalization maps the strip bijectively onto itself. -/
 theorem bijOn_stripDensityNormalization (hρ : ContinuousOn ρ (univ ×ˢ Icc 0 1))
     (hper : ∀ x, ∀ y ∈ Icc (0 : ℝ) 1, ρ (x + 1, y) = ρ (x, y))
     (hpos : ∀ x, ∀ y ∈ Icc (0 : ℝ) 1, 0 < ρ (x, y)) :
@@ -654,8 +670,8 @@ theorem bijOn_stripDensityNormalization (hρ : ContinuousOn ρ (univ ×ˢ Icc 0 
       (by simpa [stripDensityNormalization_snd_mk_one (hs x).ne'] using hq.2)
     exact ⟨(x, y), ⟨mem_univ _, hy⟩, Prod.ext (by simpa using hx) hxy⟩
 
-/-- For a density positive on the strip, the area fraction of `x` lies in `[0, 1)` exactly when `x`
-does. -/
+/-- For a density positive on the strip, the area fraction of {lean}`x` lies in $`[0, 1)` exactly
+when {lean}`x` does. -/
 theorem stripAreaFraction_mem_Ico_iff (hρ : ContinuousOn ρ (univ ×ˢ Icc 0 1))
     (hpos : ∀ x, ∀ y ∈ Icc (0 : ℝ) 1, 0 < ρ (x, y)) {x : ℝ} :
     stripAreaFraction ρ x ∈ Ico (0 : ℝ) 1 ↔ x ∈ Ico (0 : ℝ) 1 := by
@@ -664,8 +680,8 @@ theorem stripAreaFraction_mem_Ico_iff (hρ : ContinuousOn ρ (univ ×ˢ Icc 0 1)
   rw [mem_Ico, mem_Ico]
   conv_rhs => rw [← hu.le_iff_le, ← hu.lt_iff_lt, stripAreaFraction_zero, h1]
 
-/-- For a density positive on the strip, the normalization maps a point `(x, y)` of the strip to an
-interior height, `0 < v(x, y) < 1`, exactly when `0 < y < 1`. -/
+/-- For a density positive on the strip, the normalization maps a point $`(x, y)` of the strip to an
+interior height, $`0 < v(x, y) < 1`, exactly when $`0 < y < 1`. -/
 theorem stripDensityNormalization_snd_mem_Ioo_iff (hρ : ContinuousOn ρ (univ ×ˢ Icc 0 1))
     (hpos : ∀ x, ∀ y ∈ Icc (0 : ℝ) 1, 0 < ρ (x, y)) {p : ℝ × ℝ} (hp : p.2 ∈ Icc (0 : ℝ) 1) :
     (stripDensityNormalization ρ p).2 ∈ Ioo (0 : ℝ) 1 ↔ p.2 ∈ Ioo (0 : ℝ) 1 := by
@@ -686,7 +702,7 @@ theorem stripDensityNormalization_snd_mem_Ioo_iff (hρ : ContinuousOn ρ (univ �
   simp only [stripDensityNormalization_snd_mk_zero, stripDensityNormalization_snd_mk_one hs.ne']
 
 /-- For a density positive on the strip, the normalization maps a point of the strip into the
-half-open fundamental domain `[0, 1) × (0, 1)` of the interior of the annulus exactly when the
+half-open fundamental domain $`[0, 1) \times (0, 1)` of the interior of the annulus exactly when the
 point lies there. -/
 theorem stripDensityNormalization_mem_Ico_prod_Ioo_iff (hρ : ContinuousOn ρ (univ ×ˢ Icc 0 1))
     (hpos : ∀ x, ∀ y ∈ Icc (0 : ℝ) 1, 0 < ρ (x, y)) {p : ℝ × ℝ} (hp : p.2 ∈ Icc (0 : ℝ) 1) :
@@ -708,7 +724,7 @@ theorem stripDensityNormalizationOpenPartialHomeomorph_symm_apply_apply {p : ℝ
   simpa only [coe_stripDensityNormalizationOpenPartialHomeomorph] using
     (stripDensityNormalizationOpenPartialHomeomorph hρ₁ hpos).left_inv hp
 
-/-- For a density positive and `1`-periodic on the strip, the strip lies in the target of the
+/-- For a density positive and $`1`-periodic on the strip, the strip lies in the target of the
 normalization. -/
 theorem univ_prod_Icc_subset_stripDensityNormalizationOpenPartialHomeomorph_target
     (hper : ∀ x, ∀ y ∈ Icc (0 : ℝ) 1, ρ (x + 1, y) = ρ (x, y)) :
@@ -717,7 +733,7 @@ theorem univ_prod_Icc_subset_stripDensityNormalizationOpenPartialHomeomorph_targ
   exact (bijOn_stripDensityNormalization hρ₁.continuous.continuousOn hper hpos).surjOn.mono
     (univ_prod_Icc_subset_stripDensityNormalizationSource hpos) subset_rfl
 
-/-- For a density positive and `1`-periodic on the strip, the inverse of the normalization maps the
+/-- For a density positive and $`1`-periodic on the strip, the inverse of the normalization maps the
 strip into itself. -/
 theorem mapsTo_stripDensityNormalizationOpenPartialHomeomorph_symm
     (hper : ∀ x, ∀ y ∈ Icc (0 : ℝ) 1, ρ (x + 1, y) = ρ (x, y)) :
@@ -749,8 +765,8 @@ end
 
 /-! ### The normalization of a density bounded below on the plane -/
 
-/-- For a density `1`-periodic in `x` on the whole plane, the normalization commutes with the deck
-translation `(x, y) ↦ (x + 1, y)` everywhere, not only on the strip. -/
+/-- For a density $`1`-periodic in $`x` on the whole plane, the normalization commutes with the deck
+translation $`(x, y) \mapsto (x + 1, y)` everywhere, not only on the strip. -/
 theorem stripDensityNormalization_add_fst_of_forall (hρ : ContinuousOn ρ (univ ×ˢ Icc 0 1))
     (hper : ∀ x y, ρ (x + 1, y) = ρ (x, y)) (ha : annulusArea ρ ≠ 0) (p : ℝ × ℝ) :
     stripDensityNormalization ρ (p + (1, 0)) = stripDensityNormalization ρ p + (1, 0) := by
@@ -774,9 +790,9 @@ theorem annulusArea_ne_zero_of_forall_le (hρ : ContinuousOn ρ (univ ×ˢ Icc 0
     (hc : 0 < c) (hle : ∀ p, c ≤ ρ p) : annulusArea ρ ≠ 0 :=
   (annulusArea_pos_of_forall hρ (density_pos_of_forall_le hc hle)).ne'
 
-/-- **The normalization is onto.** For a continuous density `1`-periodic on the strip and bounded
+/-- *The normalization is onto.* For a continuous density $`1`-periodic on the strip and bounded
 below by a positive constant on the whole plane, every point of the plane is a value of the
-normalization: `u` is onto, and on each column `v(x, y)` grows at least linearly in `y` in both
+normalization: $`u` is onto, and on each column $`v(x, y)` grows at least linearly in $`y` in both
 directions. -/
 theorem stripDensityNormalization_surjective (hρ : Continuous ρ)
     (hper : ∀ x, ∀ y ∈ Icc (0 : ℝ) 1, ρ (x + 1, y) = ρ (x, y)) {c : ℝ} (hc : 0 < c)
@@ -798,7 +814,7 @@ section
 
 variable {c : ℝ}
 
-/-- For a `C¹` density, `1`-periodic on the strip and bounded below by a positive constant on the
+/-- For a $`C^1` density, $`1`-periodic on the strip and bounded below by a positive constant on the
 whole plane, the open partial homeomorphism of the normalization has the whole plane as target. -/
 theorem stripDensityNormalizationOpenPartialHomeomorph_target_eq_univ {hρ₁ : ContDiff ℝ 1 ρ}
     {hpos : ∀ x, ∀ y ∈ Icc (0 : ℝ) 1, 0 < ρ (x, y)}
@@ -809,10 +825,10 @@ theorem stripDensityNormalizationOpenPartialHomeomorph_target_eq_univ {hρ₁ : 
     stripDensityNormalizationSource_eq_univ fun _ ↦ hc.trans_le (hle _), image_univ,
     (stripDensityNormalization_surjective hρ₁.continuous hper hc hle).range_eq]
 
-/-- The density normalization of a `C¹` density, `1`-periodic on the strip and bounded below by a
-positive constant `c` on the whole plane, as a homeomorphism of the plane. It is smooth with smooth
-inverse when `ρ` is (`TauCeti.contDiff_stripDensityNormalization_of_forall`,
-`TauCeti.contDiff_stripDensityNormalizationHomeomorph_symm`). -/
+/-- The density normalization of a $`C^1` density, $`1`-periodic on the strip and bounded below by a
+positive constant {lean}`c` on the whole plane, as a homeomorphism of the plane. It is smooth with
+smooth inverse when {lean}`ρ` is ({name}`TauCeti.contDiff_stripDensityNormalization_of_forall`,
+{forward}`TauCeti.contDiff_stripDensityNormalizationHomeomorph_symm`). -/
 def stripDensityNormalizationHomeomorph (hρ₁ : ContDiff ℝ 1 ρ)
     (hper : ∀ x, ∀ y ∈ Icc (0 : ℝ) 1, ρ (x + 1, y) = ρ (x, y)) (hc : 0 < c)
     (hle : ∀ p, c ≤ ρ p) : ℝ × ℝ ≃ₜ ℝ × ℝ :=
@@ -830,14 +846,14 @@ theorem coe_stripDensityNormalizationHomeomorph :
   (rfl)
 
 /-- The inverse of the homeomorphism is the inverse of the open partial homeomorphism
-`TauCeti.stripDensityNormalizationOpenPartialHomeomorph`. -/
+{name}`TauCeti.stripDensityNormalizationOpenPartialHomeomorph`. -/
 theorem coe_stripDensityNormalizationHomeomorph_symm
     (hpos : ∀ x, ∀ y ∈ Icc (0 : ℝ) 1, 0 < ρ (x, y)) :
     ⇑(stripDensityNormalizationHomeomorph hρ₁ hper hc hle).symm =
       (stripDensityNormalizationOpenPartialHomeomorph hρ₁ hpos).symm :=
   (rfl)
 
-/-- The inverse sends `(u(x), 0)` to `(x, 0)`: it preserves the lower boundary line. -/
+/-- The inverse sends $`(u(x), 0)` to $`(x, 0)`: it preserves the lower boundary line. -/
 @[simp]
 theorem stripDensityNormalizationHomeomorph_symm_mk_zero (x : ℝ) :
     (stripDensityNormalizationHomeomorph hρ₁ hper hc hle).symm (stripAreaFraction ρ x, 0) =
@@ -845,7 +861,7 @@ theorem stripDensityNormalizationHomeomorph_symm_mk_zero (x : ℝ) :
   rw [Homeomorph.symm_apply_eq, coe_stripDensityNormalizationHomeomorph]
   exact Prod.ext rfl (stripDensityNormalization_snd_mk_zero x).symm
 
-/-- The inverse sends `(u(x), 1)` to `(x, 1)`: it preserves the upper boundary line. -/
+/-- The inverse sends $`(u(x), 1)` to $`(x, 1)`: it preserves the upper boundary line. -/
 @[simp]
 theorem stripDensityNormalizationHomeomorph_symm_mk_one (x : ℝ) :
     (stripDensityNormalizationHomeomorph hρ₁ hper hc hle).symm (stripAreaFraction ρ x, 1) =
@@ -855,7 +871,7 @@ theorem stripDensityNormalizationHomeomorph_symm_mk_one (x : ℝ) :
   exact (stripColumnMean_pos_of_forall hρ₁.continuous.continuousOn
     (density_pos_of_forall_le hc hle) x).ne'
 
-/-- **Smoothness of the inverse.** For a `C^n` density, the inverse of the normalization is `C^n`
+/-- *Smoothness of the inverse.* For a $`C^n` density, the inverse of the normalization is $`C^n`
 on the whole plane. -/
 theorem contDiff_stripDensityNormalizationHomeomorph_symm {n : ℕ∞} (hρ : ContDiff ℝ n ρ) :
     ContDiff ℝ n (stripDensityNormalizationHomeomorph hρ₁ hper hc hle).symm := by
@@ -866,8 +882,8 @@ theorem contDiff_stripDensityNormalizationHomeomorph_symm {n : ℕ∞} (hρ : Co
   rw [coe_stripDensityNormalizationHomeomorph_symm (density_pos_of_forall_le hc hle)]
   exact h
 
-/-- For a density `1`-periodic in `x` on the whole plane, the inverse of the normalization commutes
-with the deck translation. -/
+/-- For a density $`1`-periodic in $`x` on the whole plane, the inverse of the normalization
+commutes with the deck translation. -/
 theorem stripDensityNormalizationHomeomorph_symm_add_fst (hper' : ∀ x y, ρ (x + 1, y) = ρ (x, y))
     (q : ℝ × ℝ) :
     (stripDensityNormalizationHomeomorph hρ₁ hper hc hle).symm (q + (1, 0)) =
@@ -900,10 +916,11 @@ end
 
 /-! ### Conjugating area-preserving maps -/
 
-/-- **Conjugation by the density normalization.** Let `F` be differentiable at a point `p` of the
-domain of the normalization `Φ`. Then the Jacobian determinant of `Φ ∘ F ∘ Φ⁻¹` at `Φ(p)` is
-`ρ(F p) det DF_p / ρ(p)`. In particular, if `F` preserves `ρ dx ∧ dy` at `p`, that is
-`ρ(F p) det DF_p = ρ(p)`, then `Φ ∘ F ∘ Φ⁻¹` preserves `dx ∧ dy` at `Φ(p)`. -/
+/-- *Conjugation by the density normalization.* Let {lean}`F` be differentiable at a point {lean}`p`
+of the domain of the normalization $`\Phi`. Then the Jacobian determinant of
+$`\Phi \circ F \circ \Phi^{-1}` at $`\Phi(p)` is $`\rho(F(p)) \det DF_p / \rho(p)`. In particular,
+if {lean}`F` preserves $`\rho dx \land dy` at {lean}`p`, that is $`\rho(F(p)) \det DF_p = \rho(p)`,
+then $`\Phi \circ F \circ \Phi^{-1}` preserves $`dx \land dy` at $`\Phi(p)`. -/
 theorem det_fderiv_stripDensityNormalization_comp_comp_symm (hρ₁ : ContDiff ℝ 1 ρ)
     (hpos : ∀ x, ∀ y ∈ Icc (0 : ℝ) 1, 0 < ρ (x, y)) {F : ℝ × ℝ → ℝ × ℝ} {p : ℝ × ℝ}
     (hp : p ∈ stripDensityNormalizationSource ρ) (hF : DifferentiableAt ℝ F p) :
@@ -943,13 +960,13 @@ theorem det_fderiv_stripDensityNormalization_comp_comp_symm (hρ₁ : ContDiff �
   have hρp : ρ p ≠ 0 := (hp p.2 right_mem_uIcc).ne'
   field_simp
 
-/-- **Conjugation by the density normalization up to the boundary.** Let `ρ` be `C^1` and positive
-on the strip. If `Φ ∘ F = G ∘ Φ` on the strip, where `F` maps the strip into itself, then
-`ρ(F p) det DF_p = ρ(p) det DG_(Φ p)` at every point `p` of the strip such that `F` is
-differentiable within the strip at `p` and `G` is differentiable within the strip at `Φ(p)`, all
-derivatives being taken within the strip. Unlike
-`TauCeti.det_fderiv_stripDensityNormalization_comp_comp_symm`, this only reads `ρ` on the strip
-and does not use the inverse of `Φ`. -/
+/-- *Conjugation by the density normalization up to the boundary.* Let {lean}`ρ` be $`C^1` and
+positive on the strip. If $`\Phi \circ F = G \circ \Phi` on the strip, where {lean}`F` maps the
+strip into itself, then $`\rho(F(p)) \det DF_p = \rho(p) \det DG_{\Phi(p)}` at every point {lean}`p`
+of the strip such that {lean}`F` is differentiable within the strip at {lean}`p` and {lean}`G` is
+differentiable within the strip at $`\Phi(p)`, all derivatives being taken within the strip. Unlike
+{name}`TauCeti.det_fderiv_stripDensityNormalization_comp_comp_symm`, this only reads {lean}`ρ` on
+the strip and does not use the inverse of $`\Phi`. -/
 theorem mul_det_fderivWithin_eq_of_stripDensityNormalization_conj
     (hρ : ContDiffOn ℝ 1 ρ (univ ×ˢ Icc 0 1)) (hpos : ∀ x, ∀ y ∈ Icc (0 : ℝ) 1, 0 < ρ (x, y))
     {F G : ℝ × ℝ → ℝ × ℝ} (hF : MapsTo F (univ ×ˢ Icc 0 1) (univ ×ˢ Icc 0 1))
@@ -977,10 +994,11 @@ theorem mul_det_fderivWithin_eq_of_stripDensityNormalization_conj
   field_simp at hdet
   linear_combination hdet
 
-/-- **Conjugation by the density normalization turns `ρ dx ∧ dy` into `dx ∧ dy`, up to the
-boundary.** Under the hypotheses of
-`TauCeti.mul_det_fderivWithin_eq_of_stripDensityNormalization_conj`, `G` preserves `dx ∧ dy` at
-`Φ(p)` exactly when `F` preserves `ρ dx ∧ dy` at `p`, that is `ρ(F p) det DF_p = ρ(p)`. -/
+/-- *Conjugation by the density normalization turns $`\rho dx \land dy` into $`dx \land dy`, up to
+the boundary.* Under the hypotheses of
+{name}`TauCeti.mul_det_fderivWithin_eq_of_stripDensityNormalization_conj`, {lean}`G` preserves
+$`dx \land dy` at $`\Phi(p)` exactly when {lean}`F` preserves $`\rho dx \land dy` at {lean}`p`, that
+is $`\rho(F(p)) \det DF_p = \rho(p)`. -/
 theorem det_fderivWithin_eq_one_iff_of_stripDensityNormalization_conj
     (hρ : ContDiffOn ℝ 1 ρ (univ ×ˢ Icc 0 1)) (hpos : ∀ x, ∀ y ∈ Icc (0 : ℝ) 1, 0 < ρ (x, y))
     {F G : ℝ × ℝ → ℝ × ℝ} (hF : MapsTo F (univ ×ˢ Icc 0 1) (univ ×ˢ Icc 0 1))
@@ -996,15 +1014,15 @@ theorem det_fderivWithin_eq_one_iff_of_stripDensityNormalization_conj
 
 /-! ### Examples -/
 
-/-- For the constant density `ρ = 1` the normalization is the identity. -/
+/-- For the constant density $`\rho = 1` the normalization is the identity. -/
 theorem stripDensityNormalization_one : stripDensityNormalization (fun _ ↦ (1 : ℝ)) = id := by
   have hs (x : ℝ) : stripColumnMean (fun _ ↦ (1 : ℝ)) x = 1 := by simp [stripColumnMean_def]
   have ha : annulusArea (fun _ ↦ (1 : ℝ)) = 1 := by simp [annulusArea_def, hs]
   funext p
   ext <;> simp [stripAreaFraction_def, stripDensityNormalization_snd, hs, ha]
 
-/-- For the density `ρ = 1 + y`, with column means `s = 3 / 2` and annulus area `a = 3 / 2`, the
-normalization is `(x, y) ↦ (x, (2y + y²) / 3)`. -/
+/-- For the density $`\rho = 1 + y`, with column means $`s = 3 / 2` and annulus area $`a = 3 / 2`,
+the normalization is $`(x, y) \mapsto (x, (2y + y^2) / 3)`. -/
 theorem stripDensityNormalization_one_add_snd (x y : ℝ) :
     stripDensityNormalization (fun p ↦ 1 + p.2) (x, y) = (x, (2 * y + y ^ 2) / 3) := by
   have hs (x : ℝ) : stripColumnMean (fun p ↦ 1 + p.2) x = 3 / 2 := by

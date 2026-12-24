@@ -11,71 +11,82 @@ public import TauCeti.Geometry.Manifold.VectorBundle.Scalar
 public import TauCeti.Geometry.Manifold.VectorBundle.Translate
 public import TauCeti.Geometry.Symplectic.Cotangent.Bundle.Lift
 public import TauCeti.Geometry.Symplectic.Cotangent.Bundle.Liouville
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fibrewise translation and dilation of a cotangent bundle
 
 This file records how two families of fibre-preserving diffeomorphisms of the cotangent bundle
-`T*M = TauCeti.CotangentBundle I M` act on its Liouville form `λ` and on its canonical symplectic
-form `ω = -dλ`. Both cover the identity of `M`, and both are instances of general vector-bundle
-constructions.
+$`T^*M` = {name}`TauCeti.CotangentBundle` $`I` $`M` act on its Liouville form $`\lambda` and on its
+canonical symplectic form $`\omega = -d\lambda`. Both cover the identity of $`M`, and both are
+instances of general vector-bundle constructions.
 
-* The **fibre translation** by a smooth one-form `α` on `M`, `τ_α(p) = p + α_x` for a covector `p`
-  over `x`: this is `TauCeti.vectorBundleTranslateDiffeomorph` for the section of `T*M` defined by
-  `α`. It satisfies `τ_α^*λ = λ + π^*α` and `τ_α^*ω = ω - π^*dα`, where `π : T*M → M` is the
-  bundle projection. Hence `τ_α` preserves `ω` exactly when `α` is closed
-  (`TauCeti.CotangentBundle.mpullback_vectorBundleTranslateDiffeomorph_symplecticForm_eq_self_iff`),
-  and preserves `λ` exactly when `α = 0`
-  (`TauCeti.CotangentBundle.mpullback_vectorBundleTranslateDiffeomorph_liouvilleForm_eq_self_iff`).
-  Pointwise, `τ_α` preserves `ω` at every covector over a point where `dα` vanishes:
-  `TauCeti.CotangentBundle.mpullback_vectorBundleTranslateDiffeomorph_symplecticForm_apply_eq_self`
-* The **fibre dilation** by a nonzero real number `c`, `p ↦ c • p`
-  (`TauCeti.CotangentBundle.fiberDilation`): this is `TauCeti.vectorBundleScalarDiffeomorph` for
-  the constant function `c`. It satisfies
-  `(c •)^*λ = c • λ` and `(c •)^*ω = c • ω`. For `c = -1` this is the fibre negation
-  `TauCeti.CotangentBundle.fiberNeg`, which reverses both `λ` and `ω`; for `c = e^t` it is the
-  time-`t` map of the radial Liouville flow.
+* The *fibre translation* by a smooth one-form $`\alpha` on $`M`, $`\tau_{\alpha}(p) = p + \alpha_x`
+  for a covector $`p` over $`x`: this is {name}`TauCeti.vectorBundleTranslateDiffeomorph` for the
+  section of $`T\cdot M` defined by $`\alpha`. It satisfies
+  $`\tau_{\alpha}^*\lambda = \lambda + \pi^*\alpha` and
+  $`\tau_{\alpha}^*\omega = \omega - \pi^*d\alpha`, where $`\pi : T\cdot M \to M` is the bundle
+  projection. Hence $`\tau_{\alpha}` preserves $`\omega` exactly when $`\alpha` is closed
+  ({forward}`TauCeti.CotangentBundle.mpullback_vectorBundleTranslateDiffeomorph_symplecticForm_eq_self_iff`),
+  and preserves $`\lambda` exactly when $`\alpha = 0`
+  ({forward}`TauCeti.CotangentBundle.mpullback_vectorBundleTranslateDiffeomorph_liouvilleForm_eq_self_iff`).
+  Pointwise, $`\tau_{\alpha}` preserves $`\omega` at every covector over a point where $`d\alpha`
+  vanishes:
+  {forward}`TauCeti.CotangentBundle.mpullback_vectorBundleTranslateDiffeomorph_symplecticForm_apply_eq_self`
+* The *fibre dilation* by a nonzero real number $`c`, $`p \mapsto c \cdot p`
+  ({forward}`TauCeti.CotangentBundle.fiberDilation`): this is
+  {name}`TauCeti.vectorBundleScalarDiffeomorph` for the constant function $`c`. It satisfies
+  $`(c \cdot)^*\lambda = c \cdot \lambda` and $`(c \cdot)^*\omega = c \cdot \omega`. For $`c = -1`
+  this is the fibre negation {forward}`TauCeti.CotangentBundle.fiberNeg`, which reverses both
+  $`\lambda` and $`\omega`; for $`c = e^t` it is the time-$`t` map of the radial Liouville flow.
 
-Composing a fibre translation with a cotangent lift gives the affine symplectomorphisms of
-cotangent bundles. For a diffeomorphism `h : M → N` and a one-form `α` on `N`, the cotangent lift of
-`h` followed by `τ_α` pulls `λ_N` back to `λ_M + π^*(h^*α)`
-(`Diffeomorph.mpullback_cotangent_trans_vectorBundleTranslateDiffeomorph_liouvilleForm`),
-hence pulls `ω_N` back to `ω_M` when `α` is closed
-(`Diffeomorph.mpullback_cotangent_trans_vectorBundleTranslateDiffeomorph_symplecticForm`).
+Composing a fibre translation with a cotangent lift gives the affine symplectomorphisms of cotangent
+bundles. For a diffeomorphism $`h : M \to N` and a one-form $`\alpha` on $`N`, the cotangent lift of
+$`h` followed by $`\tau_{\alpha}` pulls $`\lambda_N` back to $`\lambda_M + \pi^*(h^*\alpha)`
+({forward}`Diffeomorph.mpullback_cotangent_trans_vectorBundleTranslateDiffeomorph_liouvilleForm`),
+hence pulls $`\omega_N` back to $`\omega_M` when $`\alpha` is closed
+({forward}`Diffeomorph.mpullback_cotangent_trans_vectorBundleTranslateDiffeomorph_symplecticForm`).
 A fibre translation alone is never a cotangent lift unless it is the identity: cotangent lifts of
-diffeomorphisms, and cotangent maps of local diffeomorphisms, preserve `λ`, while `τ_α` does not
-for `α ≠ 0` (`Diffeomorph.cotangent_ne_vectorBundleTranslateDiffeomorph`,
-`IsLocalDiffeomorph.cotangent_ne_vectorBundleTranslateDiffeomorph`). So a fibre translation by a
-closed nonzero one-form is a symplectomorphism that is not a cotangent lift.
+diffeomorphisms, and cotangent maps of local diffeomorphisms, preserve $`\lambda`, while
+$`\tau_{\alpha}` does not for $`\alpha \ne 0`
+({forward}`Diffeomorph.cotangent_ne_vectorBundleTranslateDiffeomorph`,
+{forward}`IsLocalDiffeomorph.cotangent_ne_vectorBundleTranslateDiffeomorph`). So a fibre translation
+by a closed nonzero one-form is a symplectomorphism that is not a cotangent lift.
 
-The cotangent projection pulls forms back injectively, because it has the zero section as a
-smooth right inverse (`TauCeti.SmoothForm.mpullback_proj_injective`); this turns the identity
-`τ_α^*ω = ω - π^*dα` into the closedness criterion.
-These maps are the global versions of the linear-model maps `TauCeti.cotangentFiberNeg` and
-`TauCeti.cotangentFiberTranslate`; the latter translates by `-σ`, following the magnetic
-convention, whereas `τ_α` translates by `+α`.
+The cotangent projection pulls forms back injectively, because it has the zero section as a smooth
+right inverse ({name}`TauCeti.SmoothForm.mpullback_proj_injective`); this turns the identity
+$`\tau_{\alpha}^*\omega = \omega - \pi^*d\alpha` into the closedness criterion. These maps are the
+global versions of the linear-model maps
+{name (scope := "TauCeti.Geometry.Symplectic.Cotangent.Fiberwise")}`TauCeti.cotangentFiberNeg` and
+{name (scope := "TauCeti.Geometry.Symplectic.Cotangent.Fiberwise")}`TauCeti.cotangentFiberTranslate`;
+the latter translates by $`-\sigma`, following the magnetic convention, whereas $`\tau_{\alpha}`
+translates by $`+\alpha`.
 
 ## Main declarations
 
-* `TauCeti.CotangentBundle.mpullback_vectorBundleTranslateDiffeomorph_liouvilleForm` and
-  `TauCeti.CotangentBundle.mpullback_vectorBundleTranslateDiffeomorph_symplecticForm`.
-* `TauCeti.CotangentBundle.mpullback_vectorBundleScalarDiffeomorph_liouvilleForm` and
-  `TauCeti.CotangentBundle.mpullback_vectorBundleScalarDiffeomorph_symplecticForm`.
-* `TauCeti.CotangentBundle.fiberDilation`: the fibre dilation `p ↦ c • p` by a constant `c ≠ 0`.
-* `TauCeti.CotangentBundle.fiberNeg`: the fibre negation `ν(q, p) = (q, -p)`, and
-  `TauCeti.CotangentBundle.mpullback_fiberNeg_symplecticForm`: it is anti-symplectic.
-* `Diffeomorph.mpullback_cotangent_trans_vectorBundleTranslateDiffeomorph_liouvilleForm` and
-  `Diffeomorph.mpullback_cotangent_trans_vectorBundleTranslateDiffeomorph_symplecticForm`: a
-  cotangent lift followed by a fibre translation.
-* `Diffeomorph.cotangent_ne_vectorBundleTranslateDiffeomorph` and
-  `IsLocalDiffeomorph.cotangent_ne_vectorBundleTranslateDiffeomorph`: a fibre translation by a
-  nonzero one-form is not a cotangent lift.
+* {forward}`TauCeti.CotangentBundle.mpullback_vectorBundleTranslateDiffeomorph_liouvilleForm` and
+  {forward}`TauCeti.CotangentBundle.mpullback_vectorBundleTranslateDiffeomorph_symplecticForm`.
+* {forward}`TauCeti.CotangentBundle.mpullback_vectorBundleScalarDiffeomorph_liouvilleForm` and
+  {forward}`TauCeti.CotangentBundle.mpullback_vectorBundleScalarDiffeomorph_symplecticForm`.
+* {forward}`TauCeti.CotangentBundle.fiberDilation`: the fibre dilation $`p \mapsto c \cdot p` by a
+  constant $`c \ne 0`.
+* {forward}`TauCeti.CotangentBundle.fiberNeg`: the fibre negation $`\nu(q, p) = (q, -p)`, and
+  {forward}`TauCeti.CotangentBundle.mpullback_fiberNeg_symplecticForm`: it is anti-symplectic.
+* {forward}`Diffeomorph.mpullback_cotangent_trans_vectorBundleTranslateDiffeomorph_liouvilleForm`
+  and
+  {forward}`Diffeomorph.mpullback_cotangent_trans_vectorBundleTranslateDiffeomorph_symplecticForm`:
+  a cotangent lift followed by a fibre translation.
+* {forward}`Diffeomorph.cotangent_ne_vectorBundleTranslateDiffeomorph` and
+  {forward}`IsLocalDiffeomorph.cotangent_ne_vectorBundleTranslateDiffeomorph`: a fibre translation
+  by a nonzero one-form is not a cotangent lift.
 
 ## References
 
-* A. Cannas da Silva, *Lectures on Symplectic Geometry*, Lecture Notes in Mathematics 1764,
+* A. Cannas da Silva, _Lectures on Symplectic Geometry_, Lecture Notes in Mathematics 1764,
   Springer, 2001, Section 2.
-* D. McDuff, D. Salamon, *Introduction to Symplectic Topology*, 3rd ed., Oxford, 2017,
+* D. McDuff, D. Salamon, _Introduction to Symplectic Topology_, 3rd ed., Oxford, 2017,
   Section 3.2.
 -/
 
@@ -99,8 +110,8 @@ section Liouville
 
 variable [IsManifold I 2 M]
 
-/-- **Fibre translation shifts the Liouville form.** Translating the fibres of the cotangent bundle
-by a one-form `α` pulls the Liouville form back to `λ + π^*α`. -/
+/-- *Fibre translation shifts the Liouville form.* Translating the fibres of the cotangent bundle
+by a one-form {lean}`α` pulls the Liouville form back to $`\lambda + \pi^*\alpha`. -/
 theorem mpullback_vectorBundleTranslateDiffeomorph_liouvilleForm (α : SmoothForm I M ℝ 1) :
     SmoothForm.mpullback _
         (vectorBundleTranslateDiffeomorph (SmoothForm.degreeOneEquiv α)
@@ -114,8 +125,8 @@ theorem mpullback_vectorBundleTranslateDiffeomorph_liouvilleForm (α : SmoothFor
       (fun _ ↦ by simp), vectorBundleTranslateDiffeomorph_apply]
   simp [Fin.fin_one_eq_zero, Matrix.vec_single_eq_const]
 
-/-- **Fibre dilation rescales the Liouville form.** Multiplying the fibres of the cotangent bundle
-by a nonzero real number `c` pulls the Liouville form back to `c • λ`. -/
+/-- *Fibre dilation rescales the Liouville form.* Multiplying the fibres of the cotangent bundle
+by a nonzero real number {lean}`c` pulls the Liouville form back to $`c \cdot \lambda`. -/
 theorem mpullback_vectorBundleScalarDiffeomorph_liouvilleForm {c : ℝ} (hc : c ≠ 0) :
     SmoothForm.mpullback _
         (vectorBundleScalarDiffeomorph (I := I) (F := E →L[ℝ] ℝ)
@@ -129,8 +140,9 @@ theorem mpullback_vectorBundleScalarDiffeomorph_liouvilleForm {c : ℝ} (hc : c 
       (fun _ ↦ by simp), vectorBundleScalarDiffeomorph_apply]
   simp
 
-/-- **Fibre translation preserves the Liouville form only when trivial.** Translating the fibres of
-the cotangent bundle by a one-form `α` preserves the Liouville form exactly when `α = 0`. -/
+/-- *Fibre translation preserves the Liouville form only when trivial.* Translating the fibres of
+the cotangent bundle by a one-form {lean}`α` preserves the Liouville form exactly when
+$`\alpha = 0`. -/
 theorem mpullback_vectorBundleTranslateDiffeomorph_liouvilleForm_eq_self_iff
     (α : SmoothForm I M ℝ 1) :
     SmoothForm.mpullback _
@@ -148,8 +160,9 @@ section Symplectic
 
 variable [IsManifold I ∞ M]
 
-/-- **Fibre translation shifts the canonical symplectic form.** Translating the fibres of the
-cotangent bundle by a one-form `α` pulls the canonical symplectic form back to `ω - π^*dα`. -/
+/-- *Fibre translation shifts the canonical symplectic form.* Translating the fibres of the
+cotangent bundle by a one-form {lean}`α` pulls the canonical symplectic form back to
+$`\omega - \pi^*d\alpha`. -/
 theorem mpullback_vectorBundleTranslateDiffeomorph_symplecticForm (α : SmoothForm I M ℝ 1) :
     SmoothForm.mpullback _
         (vectorBundleTranslateDiffeomorph (SmoothForm.degreeOneEquiv α)
@@ -161,9 +174,9 @@ theorem mpullback_vectorBundleTranslateDiffeomorph_symplecticForm (α : SmoothFo
     mpullback_vectorBundleTranslateDiffeomorph_liouvilleForm, map_add,
     SmoothForm.mextDerivₗ_mpullback, neg_add, sub_eq_add_neg]
 
-/-- **Fibre dilation rescales the canonical symplectic form.** Multiplying the fibres of the
-cotangent bundle by a nonzero real number `c` pulls the canonical symplectic form back to `c • ω`.
-In particular the fibre negation reverses `ω`. -/
+/-- *Fibre dilation rescales the canonical symplectic form.* Multiplying the fibres of the cotangent
+bundle by a nonzero real number {lean}`c` pulls the canonical symplectic form back to
+$`c \cdot \omega`. In particular the fibre negation reverses $`\omega`. -/
 theorem mpullback_vectorBundleScalarDiffeomorph_symplecticForm {c : ℝ} (hc : c ≠ 0) :
     SmoothForm.mpullback _
         (vectorBundleScalarDiffeomorph (I := I) (F := E →L[ℝ] ℝ)
@@ -174,8 +187,9 @@ theorem mpullback_vectorBundleScalarDiffeomorph_symplecticForm {c : ℝ} (hc : c
     mpullback_vectorBundleScalarDiffeomorph_liouvilleForm hc, map_smul, smul_neg]
 
 variable (I M) in
-/-- The fibre dilation `(q, p) ↦ (q, c • p)` of the cotangent bundle by a nonzero real number `c`:
-the fibre rescaling `TauCeti.vectorBundleScalarDiffeomorph` by the constant `c`. -/
+/-- The fibre dilation $`(q, p) \mapsto (q, c \cdot p)` of the cotangent bundle by a nonzero real
+number {lean}`c`: the fibre rescaling {name}`TauCeti.vectorBundleScalarDiffeomorph` by the constant
+{lean}`c`. -/
 def fiberDilation {c : ℝ} (hc : c ≠ 0) :
     CotangentBundle I M ≃ₘ⟮I.prod 𝓘(ℝ, E →L[ℝ] ℝ), I.prod 𝓘(ℝ, E →L[ℝ] ℝ)⟯ CotangentBundle I M :=
   vectorBundleScalarDiffeomorph (I := I) (F := E →L[ℝ] ℝ)
@@ -183,7 +197,7 @@ def fiberDilation {c : ℝ} (hc : c ≠ 0) :
     fun _ ↦ hc
 
 variable (I M) in
-/-- The fibre dilation by `c` is the fibre rescaling by the constant `c`. -/
+/-- The fibre dilation by {lean}`c` is the fibre rescaling by the constant {lean}`c`. -/
 theorem fiberDilation_def {c : ℝ} (hc : c ≠ 0) :
     fiberDilation I M hc = vectorBundleScalarDiffeomorph (I := I) (F := E →L[ℝ] ℝ)
       (V := fun x : M ↦ TangentSpace I x →L[ℝ] ℝ) (fun _ ↦ c) (contMDiff_const (n := ∞))
@@ -195,20 +209,21 @@ theorem fiberDilation_apply {c : ℝ} (hc : c ≠ 0) (p : CotangentBundle I M) :
     fiberDilation I M hc p = ⟨p.proj, c • p.snd⟩ := by
   simp [fiberDilation]
 
-/-- The inverse of the fibre dilation by `c` is the fibre dilation by `c⁻¹`. -/
+/-- The inverse of the fibre dilation by {lean}`c` is the fibre dilation by $`c^{-1}`. -/
 @[simp]
 theorem fiberDilation_symm {c : ℝ} (hc : c ≠ 0) :
     (fiberDilation I M hc).symm = fiberDilation I M (inv_ne_zero hc) :=
   Diffeomorph.ext fun _ ↦ by simp [fiberDilation, vectorBundleScalarDiffeomorph_symm]
 
 variable (I M) in
-/-- The fibre negation `(q, p) ↦ (q, -p)` of the cotangent bundle, the fibre dilation by `-1`. -/
+/-- The fibre negation $`(q, p) \mapsto (q, -p)` of the cotangent bundle, the fibre dilation by
+$`-1`. -/
 def fiberNeg : CotangentBundle I M ≃ₘ⟮I.prod 𝓘(ℝ, E →L[ℝ] ℝ), I.prod 𝓘(ℝ, E →L[ℝ] ℝ)⟯
     CotangentBundle I M :=
   fiberDilation I M (neg_ne_zero.2 one_ne_zero)
 
 variable (I M) in
-/-- The fibre negation is the fibre dilation by `-1`. -/
+/-- The fibre negation is the fibre dilation by $`-1`. -/
 theorem fiberNeg_def : fiberNeg I M = fiberDilation I M (neg_ne_zero.2 one_ne_zero) :=
   (rfl)
 
@@ -221,16 +236,16 @@ theorem fiberNeg_apply (p : CotangentBundle I M) : fiberNeg I M p = ⟨p.proj, -
 theorem fiberNeg_symm : (fiberNeg I M).symm = fiberNeg I M :=
   Diffeomorph.ext fun p ↦ by simp [fiberNeg]
 
-/-- **The fibre negation is anti-symplectic**: it pulls the canonical symplectic form back to its
-negative, `ν^* ω = -ω`. -/
+/-- *The fibre negation is anti-symplectic*: it pulls the canonical symplectic form back to its
+negative, $`\nu^* \omega = -\omega`. -/
 theorem mpullback_fiberNeg_symplecticForm :
     SmoothForm.mpullback _ (fiberNeg I M).contMDiff (symplecticForm I M) = -symplecticForm I M := by
   rw [fiberNeg_def, fiberDilation_def, mpullback_vectorBundleScalarDiffeomorph_symplecticForm]
   ext x v
   simp
 
-/-- **Fibre translation by a closed one-form is symplectic.** Translating the fibres of the
-cotangent bundle by a one-form `α` preserves the canonical symplectic form exactly when `α` is
+/-- *Fibre translation by a closed one-form is symplectic.* Translating the fibres of the cotangent
+bundle by a one-form {lean}`α` preserves the canonical symplectic form exactly when {lean}`α` is
 closed. -/
 theorem mpullback_vectorBundleTranslateDiffeomorph_symplecticForm_eq_self_iff
     (α : SmoothForm I M ℝ 1) :
@@ -242,9 +257,9 @@ theorem mpullback_vectorBundleTranslateDiffeomorph_symplecticForm_eq_self_iff
     map_eq_zero_iff _ SmoothForm.mpullback_proj_injective, SmoothForm.isClosed_def,
     ← mextDerivₗ_apply I 1 α, ZeroMemClass.coe_eq_zero]
 
-/-- **Fibre translation preserves the canonical symplectic form where the one-form is closed.** At
-a covector over a point where the exterior derivative of `α` vanishes, translating the fibres of
-the cotangent bundle by `α` pulls the canonical symplectic form back to itself. -/
+/-- *Fibre translation preserves the canonical symplectic form where the one-form is closed.* At a
+covector over a point where the exterior derivative of {lean}`α` vanishes, translating the fibres of
+the cotangent bundle by {lean}`α` pulls the canonical symplectic form back to itself. -/
 theorem mpullback_vectorBundleTranslateDiffeomorph_symplecticForm_apply_eq_self
     (α : SmoothForm I M ℝ 1) {z : CotangentBundle I M} (hz : (mextDerivₗ I 1 α).val z.proj = 0) :
     (SmoothForm.mpullback _
@@ -273,10 +288,10 @@ variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSp
   {F H' : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [TopologicalSpace H']
   {J : ModelWithCorners ℝ F H'} {N : Type*} [TopologicalSpace N] [ChartedSpace H' N]
 
-/-- **A cotangent lift followed by a fibre translation shifts the Liouville form.** For a smooth
-diffeomorphism `h : M → N` and a one-form `α` on `N`, the cotangent lift of `h` followed by the
-translation of the fibres of `T*N` by `α` pulls the Liouville form of `T*N` back to
-`λ_M + π^*(h^*α)`. -/
+/-- *A cotangent lift followed by a fibre translation shifts the Liouville form.* For a smooth
+diffeomorphism $`h : M \to N` and a one-form {lean}`α` on {lean}`N`, the cotangent lift of {lean}`h`
+followed by the translation of the fibres of $`T\cdot N` by {lean}`α` pulls the Liouville form of
+$`T\cdot N` back to $`\lambda_M + \pi^*(h^*\alpha)`. -/
 theorem mpullback_cotangent_trans_vectorBundleTranslateDiffeomorph_liouvilleForm
     [IsManifold I 2 M] [IsManifold J 2 N] (h : M ≃ₘ⟮I, J⟯ N) (α : SmoothForm J N ℝ 1) :
     SmoothForm.mpullback _ (h.cotangent.trans (vectorBundleTranslateDiffeomorph
@@ -297,10 +312,10 @@ theorem mpullback_cotangent_trans_vectorBundleTranslateDiffeomorph_liouvilleForm
     funext (proj_cotangent h)
   simp only [hcomm]
 
-/-- **A cotangent lift followed by a closed fibre translation is symplectic.** For a smooth
-diffeomorphism `h : M → N` and a closed one-form `α` on `N`, the cotangent lift of `h` followed by
-the translation of the fibres of `T*N` by `α` pulls the canonical symplectic form of `T*N` back to
-that of `T*M`. -/
+/-- *A cotangent lift followed by a closed fibre translation is symplectic.* For a smooth
+diffeomorphism $`h : M \to N` and a closed one-form {lean}`α` on {lean}`N`, the cotangent lift of
+{lean}`h` followed by the translation of the fibres of $`T\cdot N` by {lean}`α` pulls the canonical
+symplectic form of $`T\cdot N` back to that of $`T\cdot M`. -/
 theorem mpullback_cotangent_trans_vectorBundleTranslateDiffeomorph_symplecticForm
     [IsManifold I ∞ M] [IsManifold J ∞ N] (h : M ≃ₘ⟮I, J⟯ N) {α : SmoothForm J N ℝ 1}
     (hα : α.IsClosed) :
@@ -326,9 +341,10 @@ variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSp
   {I : ModelWithCorners ℝ E H} {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I 2 M]
 
-/-- **A nonzero fibre translation is not a cotangent map.** Translating the fibres of the cotangent
-bundle by a nonzero one-form `α` is not the cotangent map of any smooth local diffeomorphism of `M`:
-cotangent maps preserve the Liouville form, and the translation by `α` does not. -/
+/-- *A nonzero fibre translation is not a cotangent map.* Translating the fibres of the cotangent
+bundle by a nonzero one-form {lean}`α` is not the cotangent map of any smooth local diffeomorphism
+of {lean}`M`: cotangent maps preserve the Liouville form, and the translation by {lean}`α` does not.
+-/
 theorem cotangent_ne_vectorBundleTranslateDiffeomorph {f : M → M}
     (hf : IsLocalDiffeomorph I I ∞ f) {α : SmoothForm I M ℝ 1} (hα : α ≠ 0) :
     hf.cotangent ≠ vectorBundleTranslateDiffeomorph (SmoothForm.degreeOneEquiv α)
@@ -349,9 +365,10 @@ variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSp
   {I : ModelWithCorners ℝ E H} {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I 2 M]
 
-/-- **A nonzero fibre translation is not a cotangent lift.** Translating the fibres of the
-cotangent bundle by a nonzero one-form `α` is not the cotangent lift of any smooth diffeomorphism
-of `M`: cotangent lifts preserve the Liouville form, and the translation by `α` does not. -/
+/-- *A nonzero fibre translation is not a cotangent lift.* Translating the fibres of the cotangent
+bundle by a nonzero one-form {lean}`α` is not the cotangent lift of any smooth diffeomorphism of
+{lean}`M`: cotangent lifts preserve the Liouville form, and the translation by {lean}`α` does not.
+-/
 theorem cotangent_ne_vectorBundleTranslateDiffeomorph (h : M ≃ₘ⟮I, I⟯ M)
     {α : SmoothForm I M ℝ 1} (hα : α ≠ 0) :
     h.cotangent ≠ vectorBundleTranslateDiffeomorph (SmoothForm.degreeOneEquiv α)

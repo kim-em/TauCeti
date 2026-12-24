@@ -13,44 +13,51 @@ import Mathlib.Analysis.Normed.Module.Alternating.Curry
 import TauCeti.Analysis.Calculus.DifferentialForm.Basic
 import TauCeti.Analysis.Calculus.DifferentialForm.Poincare
 import TauCeti.Analysis.Normed.Module.Alternating.Bilinear
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Closed two-forms with prescribed contractions along coordinate directions
 
-On `(ι → ℝ) × (ι → ℝ)`, with coordinates `(t, c)`, let `μ` be a smooth closed two-form near a point
-`p₀ = (t₀, c₀)` whose contraction with each coordinate vector `∂_{tᵢ}` is `dcᵢ`:
+On $`(\iota \to \mathbb{R}) \times (\iota \to \mathbb{R})`, with coordinates $`(t, c)`, let $`\mu`
+be a smooth closed two-form near a point $`p_0 = (t_0, c_0)` whose contraction with each coordinate
+vector $`\partial_{t_i}` is $`dc_i`:
 
-`μ_p(∂_{tᵢ}, v) = (v.2)ᵢ`.
+$`\mu_p(\partial_{t_i}, v) = (v_2)_i`.
 
 This file shows that such a form is a standard symplectic form after a shear of the
-`t`-coordinates: there is a smooth `a : (ι → ℝ) → (ι → ℝ)` with `a c₀ = 0` and
+$`t`-coordinates: there is a smooth $`a : (\iota \to \mathbb{R}) \to (\iota \to \mathbb{R})` with
+$`a c_0 = 0` and
 
-`μ = ∑ᵢ d(tᵢ + aᵢ(c)) ∧ dcᵢ`
+$`\mu = \sum_i d(t_i + a_i(c)) \wedge dc_i`
 
-near `p₀` (`TauCeti.exists_apply_eq_sum_of_apply_inl_single_eq_snd`). In the coordinates
-`(t + a(c), c)` the form is `∑ᵢ dqᵢ ∧ dpᵢ` with momenta `p = c`. This standard form is
-nondegenerate (`TauCeti.eq_of_forall_sum_mul_sub_mul_eq`).
+near $`p_0` ({forward}`TauCeti.exists_apply_eq_sum_of_apply_inl_single_eq_snd`). In the coordinates
+$`(t + a(c), c)` the form is $`\sum_i dq_i \wedge dp_i` with momenta $`p = c`. This standard form is
+nondegenerate ({forward}`TauCeti.eq_of_forall_sum_mul_sub_mul_eq`).
 
-This is the local model behind the Carathéodory–Jacobi–Lie theorem: for Poisson-commuting
-functions `F₁, …, Fₙ` with independent differentials on a `2n`-dimensional symplectic manifold,
-the Hamiltonian vector fields `X_{Fᵢ}` can be straightened to the coordinate fields `∂_{tᵢ}`, and
-then `ι_{X_{Fᵢ}} σ = dFᵢ` is the hypothesis above with `c = F`.
+This is the local model behind the Carathéodory–Jacobi–Lie theorem: for Poisson-commuting functions
+$`F_1, \ldots, F_n` with independent differentials on a $`2n`-dimensional symplectic manifold, the
+Hamiltonian vector fields $`X_{F_i}` can be straightened to the coordinate fields $`\partial_{t_i}`,
+and then $`\iota_{X_{F_i}} \sigma = dF_i` is the hypothesis above with $`c = F`.
 
 The proof has three steps.
 
-* The contraction `ι_{∂_{tᵢ}} μ = dcᵢ` is constant, so Cartan's formula `L_{∂_{tᵢ}} μ =
-  d ι_{∂_{tᵢ}} μ + ι_{∂_{tᵢ}} dμ = 0` shows that `μ` does not depend on `t`
-  (`TauCeti.fderiv_apply_inl_eq_zero_of_apply_inl_single_eq_snd`).
-* Hence `μ(t, c)` is determined by the contractions and by the closed two-form
-  `β(c) = μ(t₀, c)|_{0 × (ι → ℝ)}` on the `c`-space, which by the Poincaré lemma is `dα` for a
-  one-form `α` vanishing at `c₀`.
-* Writing `α_c = ∑ᵢ aᵢ(c) dcᵢ`, the form `dα = ∑ᵢ daᵢ ∧ dcᵢ` is exactly the correction.
+* The contraction $`\iota_{\partial_{t_i}} \mu = dc_i` is constant, so Cartan's formula
+  $`L_{\partial_{t_i}} \mu = d \iota_{\partial_{t_i}} \mu + \iota_{\partial_{t_i}} d\mu = 0` shows
+  that $`\mu` does not depend on $`t`
+  ({forward}`TauCeti.fderiv_apply_inl_eq_zero_of_apply_inl_single_eq_snd`).
+* Hence $`\mu(t, c)` is determined by the contractions and by the closed two-form
+  $`\beta(c) = \mu(t_0, c)|_{0 \times (\iota \to \mathbb{R})}` on the $`c`-space, which by the
+  Poincaré lemma is $`d\alpha` for a one-form $`\alpha` vanishing at $`c_0`.
+* Writing $`\alpha_c = \sum_i a_i(c) \, dc_i`, the form $`d\alpha = \sum_i da_i \wedge dc_i` is
+  exactly the correction.
 
 ## References
 
-* P. Libermann and C.-M. Marle, *Symplectic Geometry and Analytical Mechanics*, Reidel, 1987,
+* P. Libermann and C.-M. Marle, _Symplectic Geometry and Analytical Mechanics_, Reidel, 1987,
   Chapter III (the Carathéodory–Jacobi–Lie theorem).
-* V. I. Arnold, *Mathematical Methods of Classical Mechanics*, 2nd ed., Graduate Texts in
+* V. I. Arnold, _Mathematical Methods of Classical Mechanics_, 2nd ed., Graduate Texts in
   Mathematics 60, Springer, 1989, Section 49 (Liouville's theorem on integrable systems).
 -/
 
@@ -63,8 +70,8 @@ namespace TauCeti
 
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 
-/-- A vector `(τ, 0)` is the combination `∑ᵢ τᵢ ∂_{tᵢ}` of the coordinate vectors
-`∂_{tᵢ} = (eᵢ, 0)` of `(ι → ℝ) × (ι → ℝ)`. -/
+/-- A vector $`(\tau, 0)` is the combination $`\sum_i \tau_i \partial_{t_i}` of the coordinate
+vectors $`\partial_{t_i} = (e_i, 0)` of $`(\iota \to \mathbb{R}) \times (\iota \to \mathbb{R})`. -/
 private theorem prod_mk_zero_eq_sum (τ : ι → ℝ) :
     ((τ, 0) : (ι → ℝ) × (ι → ℝ)) = ∑ i, τ i • ((Pi.single i 1, 0) : (ι → ℝ) × (ι → ℝ)) := by
   ext j
@@ -72,8 +79,9 @@ private theorem prod_mk_zero_eq_sum (τ : ι → ℝ) :
   · simp [Prod.snd_sum]
 
 omit [DecidableEq ι] in
-/-- The standard form `∑ᵢ dqᵢ ∧ dpᵢ` on `(ι → ℝ) × (ι → ℝ)` is nondegenerate: two vectors with
-the same pairing against every vector are equal. -/
+/-- The standard form $`\sum_i dq_i \wedge dp_i` on
+$`(\iota \to \mathbb{R}) \times (\iota \to \mathbb{R})` is nondegenerate: two vectors with the same
+pairing against every vector are equal. -/
 theorem eq_of_forall_sum_mul_sub_mul_eq {a c : (ι → ℝ) × (ι → ℝ)}
     (h : ∀ b : (ι → ℝ) × (ι → ℝ), ∑ i, (a.1 i * b.2 i - b.1 i * a.2 i) =
       ∑ i, (c.1 i * b.2 i - b.1 i * c.2 i)) : a = c := by
@@ -85,7 +93,7 @@ theorem eq_of_forall_sum_mul_sub_mul_eq {a c : (ι → ℝ) × (ι → ℝ)}
 variable {μ : (ι → ℝ) × (ι → ℝ) → ((ι → ℝ) × (ι → ℝ)) [⋀^Fin 2]→L[ℝ] ℝ}
   {O : Set ((ι → ℝ) × (ι → ℝ))}
 
-/-- Contracting with `∂_{tᵢ}` is evaluation of the `c`-component of a vector. -/
+/-- Contracting with $`\partial_{t_i}` is evaluation of the $`c`-component of a vector. -/
 private theorem apply_inl_eq (hham : ∀ p ∈ O, ∀ i v, μ p ![(Pi.single i 1, 0), v] = v.2 i)
     {p : (ι → ℝ) × (ι → ℝ)} (hp : p ∈ O) (τ : ι → ℝ) (v : (ι → ℝ) × (ι → ℝ)) :
     μ p ![(τ, 0), v] = ∑ i, τ i * v.2 i := by
@@ -95,9 +103,10 @@ private theorem apply_inl_eq (hham : ∀ p ∈ O, ∀ i v, μ p ![(Pi.single i 1
   rw [map_smul, smul_apply, (μ p).curryLeft_apply_apply, hham p hp,
     smul_eq_mul]
 
-/-- **A two-form with constant contractions along the `t`-directions is independent of `t`.** If
-`μ` is closed and differentiable on an open set `O` and `μ_p(∂_{tᵢ}, v) = (v.2)ᵢ` there, then the
-derivative of `μ` along every vector `(τ, 0)` vanishes on `O`, i.e. `μ` is independent of `t`. -/
+/-- *A two-form with constant contractions along the $`t`-directions is independent of $`t`.* If
+{lean}`μ` is closed and differentiable on an open set {lean}`O` and
+$`\mu_p(\partial_{t_i}, v) = (v_2)_i` there, then the derivative of {lean}`μ` along every vector
+$`(\tau, 0)` vanishes on {lean}`O`, i.e. {lean}`μ` is independent of $`t`. -/
 theorem fderiv_apply_inl_eq_zero_of_apply_inl_single_eq_snd (hO : IsOpen O)
     (hμ : DifferentiableOn ℝ μ O) (hcl : ∀ p ∈ O, extDeriv μ p = 0)
     (hham : ∀ p ∈ O, ∀ i v, μ p ![(Pi.single i 1, 0), v] = v.2 i)
@@ -119,8 +128,8 @@ theorem fderiv_apply_inl_eq_zero_of_apply_inl_single_eq_snd (hO : IsOpen O)
   have hv : ![v 0, v 1] = v := by simp [funext_iff, Fin.forall_fin_two]
   simpa [hv] using h3
 
-/-- Under the hypotheses of `fderiv_apply_inl_eq_zero_of_apply_inl_single_eq_snd`, the form `μ` is
-constant along the `t`-directions on a ball inside `O`. -/
+/-- Under the hypotheses of {name}`fderiv_apply_inl_eq_zero_of_apply_inl_single_eq_snd`, the form
+{lean}`μ` is constant along the $`t`-directions on a ball inside {lean}`O`. -/
 private theorem apply_eq_apply_fst_of_mem_ball (hO : IsOpen O) (hμ : DifferentiableOn ℝ μ O)
     (hcl : ∀ p ∈ O, extDeriv μ p = 0)
     (hham : ∀ p ∈ O, ∀ i v, μ p ![(Pi.single i 1, 0), v] = v.2 i)
@@ -141,8 +150,9 @@ private theorem apply_eq_apply_fst_of_mem_ball (hO : IsOpen O) (hμ : Differenti
   ext τ : 1
   exact fderiv_apply_inl_eq_zero_of_apply_inl_single_eq_snd hO hμ hcl hham (hmem ht) τ
 
-/-- Splitting a vector of `(ι → ℝ) × (ι → ℝ)` into its `t`- and `c`-parts, a two-form with
-`μ_p(∂_{tᵢ}, v) = (v.2)ᵢ` is `∑ᵢ dtᵢ ∧ dcᵢ` plus its restriction to the `c`-directions. -/
+/-- Splitting a vector of $`(\iota \to \mathbb{R}) \times (\iota \to \mathbb{R})` into its $`t`- and
+$`c`-parts, a two-form with $`\mu_p(\partial_{t_i}, v) = (v_2)_i` is $`\sum_i dt_i \wedge dc_i` plus
+its restriction to the $`c`-directions. -/
 private theorem apply_eq_sum_add_apply_inr
     (hham : ∀ p ∈ O, ∀ i v, μ p ![(Pi.single i 1, 0), v] = v.2 i)
     {p : (ι → ℝ) × (ι → ℝ)} (hp : p ∈ O) (v w : (ι → ℝ) × (ι → ℝ)) :
@@ -159,13 +169,15 @@ private theorem apply_eq_sum_add_apply_inr
   rw [h1, h2, apply_inl_eq hham hp, apply_inl_eq hham hp, Finset.sum_sub_distrib]
   ring
 
-/-- **Closed two-forms with `ι_{∂_{tᵢ}} μ = dcᵢ` are standard after a shear.** Let `μ` be a smooth
-closed two-form on an open set `O` of `(ι → ℝ) × (ι → ℝ)`, with coordinates `(t, c)`, such that
-`μ_p(∂_{tᵢ}, v) = (v.2)ᵢ` on `O`. Then near any `p₀ ∈ O` there is a smooth
-`a : (ι → ℝ) → (ι → ℝ)` with `a p₀.2 = 0` such that `μ = ∑ᵢ d(tᵢ + aᵢ(c)) ∧ dcᵢ`: on a ball
-around `p₀`,
+/-- *Closed two-forms with $`\iota_{\partial_{t_i}} \mu = dc_i` are standard after a shear.* Let
+{lean}`μ` be a smooth closed two-form on an open set {lean}`O` of
+$`(\iota \to \mathbb{R}) \times (\iota \to \mathbb{R})`, with coordinates $`(t, c)`, such that
+$`\mu_p(\partial_{t_i}, v) = (v_2)_i` on {lean}`O`. Then near any $`p_0 \in O` there is a smooth
+$`a : (\iota \to \mathbb{R}) \to (\iota \to \mathbb{R})` with $`a` vanishing at {lean}`p₀.2` such
+that $`\mu = \sum_i d(t_i + a_i(c)) \wedge dc_i`: on a ball around {lean}`p₀`,
 
-`μ_p(v, w) = ∑ᵢ ((v.1 + da_{p.2}(v.2))ᵢ (w.2)ᵢ - (w.1 + da_{p.2}(w.2))ᵢ (v.2)ᵢ)`. -/
+$`\mu_p(v, w) = \sum_i \left((v_1 + da_{p_2}(v_2))_i (w_2)_i - (w_1 + da_{p_2}(w_2))_i (v_2)_i\right)`.
+-/
 theorem exists_apply_eq_sum_of_apply_inl_single_eq_snd (hO : IsOpen O)
     {p₀ : (ι → ℝ) × (ι → ℝ)} (hp₀ : p₀ ∈ O) (hμ : ContDiffOn ℝ ∞ μ O)
     (hcl : ∀ p ∈ O, extDeriv μ p = 0)

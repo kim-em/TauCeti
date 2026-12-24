@@ -18,72 +18,80 @@ import TauCeti.Analysis.Calculus.ContDiff.Cutoff
 import TauCeti.Analysis.Calculus.MeanValue
 import TauCeti.Analysis.Calculus.PeriodicDeriv
 import TauCeti.Topology.MetricSpace.Thickening
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Straightening a map of the strip near a boundary line
 
-Let `h` be a `C¹` map of the plane commuting with the deck translation `(x, y) ↦ (x + 1, y)`,
-injective on the strip `S = ℝ × [0, 1]`, which fixes the boundary line `y = 0` pointwise and is
-tangent to the identity along it: `h (x, 0) = (x, 0)` and `Dh (x, 0) = id` for every `x`. Such a
-map arises as the lift of a diffeomorphism of the closed annulus `(ℝ / ℤ) × [0, 1]` which fixes a
-boundary circle together with its first-order jet there. This file deforms `h`, through the maps
+Let $`h` be a $`C^1` map of the plane commuting with the deck translation
+$`(x, y) \mapsto (x + 1, y)`, injective on the strip $`S = \mathbb{R} \times [0, 1]`, which fixes
+the boundary line $`y = 0` pointwise and is tangent to the identity along it: $`h(x, 0) = (x, 0)`
+and $`Dh(x, 0) = \operatorname{id}` for every $`x`. Such a map arises as the lift of a
+diffeomorphism of the closed annulus $`(\mathbb{R} / \mathbb{Z}) \times [0, 1]` which fixes a
+boundary circle together with its first-order jet there. This file deforms $`h`, through the maps
 
-`H_t (p) = p + (1 - t χ(y / ε)) (h p - p)`, `p = (x, y)`, `t ∈ [0, 1]`
+$`H_t (p) = p + (1 - t \chi(y / \varepsilon)) (h p - p)`, $`p = (x, y)`, $`t \in [0, 1]`
 
-(`TauCeti.stripCollarStraightening h χ ε t`), into a map that is the identity on a collar of the
-line. Here `χ` is a `C¹` cut-off profile with compact support and values in `[0, 1]`, and `ε > 0`
-is a width. The map `H_t` is the convex combination `(1 - λ) h + λ id` with the weight
-`λ = t χ(y / ε)`, which depends on the height only. So `H_0 = h`, `H_t = h` wherever
-`χ(y / ε) = 0`, and `H_1 = id` wherever `χ(y / ε) = 1`, for instance on the collar `ℝ × [0, ε]`
-when `χ = 1` on `[0, 1]`. Every `H_t` fixes the line `y = 0` pointwise, commutes with the deck
-translations, depends smoothly on `(t, p)` when `h` and `χ` are smooth, and maps the strip into
-itself when `h` does.
+({forward_lean}`TauCeti.stripCollarStraightening h χ ε t`), into a map that is the identity on a
+collar of the line. Here $`\chi` is a $`C^1` cut-off profile with compact support and values in
+$`[0, 1]`, and $`\varepsilon > 0` is a width. The map $`H_t` is the convex combination
+$`(1 - \lambda) h + \lambda \operatorname{id}` with the weight $`\lambda = t \chi(y / \varepsilon)`,
+which depends on the height only. So $`H_0 = h`, $`H_t = h` wherever $`\chi(y / \varepsilon) = 0`,
+and $`H_1 = id` wherever $`\chi(y / \varepsilon) = 1`, for instance on the collar
+$`\mathbb{R} \times [0, \varepsilon]` when $`\chi = 1` on $`[0, 1]`. Every $`H_t` fixes the line
+$`y = 0` pointwise, commutes with the deck translations, depends smoothly on $`(t, p)` when $`h` and
+$`\chi` are smooth, and maps the strip into itself when $`h` does.
 
-The main result (`TauCeti.exists_pos_forall_injOn_stripCollarStraightening`) is that for every
-small width `ε` all the maps `H_t`, `t ∈ [0, 1]`, are injective on the strip, with invertible
-differential wherever `h` has one. So when `h` is a local diffeomorphism, the deformation runs
-through injective local diffeomorphisms of the strip, and when moreover `χ = 1` near `0` it ends at
-a map equal to the identity near the line `y = 0`.
+The main result ({forward}`TauCeti.exists_pos_forall_injOn_stripCollarStraightening`) is that for
+every small width $`\varepsilon` all the maps $`H_t`, $`t \in [0, 1]`, are injective on the strip,
+with invertible differential wherever $`h` has one. So when $`h` is a local diffeomorphism, the
+deformation runs through injective local diffeomorphisms of the strip, and when moreover $`\chi = 1`
+near $`0` it ends at a map equal to the identity near the line $`y = 0`.
 
-The point is that a thin collar is harmless here because `h` is tangent to the identity along the
-line. The derivative of `H_t - id = (1 - t χ(y / ε)) (h - id)` is
+The point is that a thin collar is harmless here because $`h` is tangent to the identity along the
+line. The derivative of $`H_t - id = (1 - t \chi(y / \varepsilon)) (h - id)` is
 
-`(1 - t χ(y / ε)) D(h - id) - (t / ε) χ'(y / ε) (h - id) ⊗ dy`.
+$`(1 - t \chi(y / \varepsilon)) D(h - id) - (t / \varepsilon) \chi'(y / \varepsilon) (h - id) \otimes dy`.
 
-On a band `|y| < η` the first term is at most `sup ‖Dh - id‖`, which tends to zero with `η`, by
-compactness modulo the deck translations, since `Dh = id` on the line. The second term is the
-dangerous one, since `χ'(y / ε) / ε` is of order `1 / ε`. But `h - id` vanishes on the line, so the
-mean value theorem along vertical segments bounds `‖h p - p‖` by `|y| sup ‖Dh - id‖`, and the
-second term is at most `|u χ'(u)| sup ‖Dh - id‖` with `u = y / ε`, bounded independently of `ε`.
-Hence `H_t - id` has small derivative on a band about the line, so `H_t` is injective there, and it
-moves the points of the support of `χ(y / ε)` only by `O(ε)` in height. Away from the band
-`H_t = h`, and `h` keeps the points of the strip at height at least `η` a positive distance from
-the line, by injectivity and compactness modulo the deck translations. These two facts separate
-the values of `H_t` on the two regions.
+On a band $`|y| < \eta` the first term is at most $`\sup \|Dh - \operatorname{id}\|`, which tends to
+zero with $`\eta`, by compactness modulo the deck translations, since $`Dh = \operatorname{id}` on
+the line. The second term is the dangerous one, since $`\chi'(y / \varepsilon) / \varepsilon` is of
+order $`1 / \varepsilon`. But $`h - \operatorname{id}` vanishes on the line, so the mean value
+theorem along vertical segments bounds $`\|h p - p\|` by $`|y| \sup \|Dh - \operatorname{id}\|`, and
+the second term is at most $`|u \chi'(u)| \sup \|Dh - \operatorname{id}\|` with
+$`u = y / \varepsilon`, bounded independently of $`\varepsilon`. Hence $`H_t - id` has small
+derivative on a band about the line, so $`H_t` is injective there, and it moves the points of the
+support of $`\chi(y / \varepsilon)` only by $`O(\varepsilon)` in height. Away from the band
+$`H_t = h`, and $`h` keeps the points of the strip at height at least $`\eta` a positive distance
+from the line, by injectivity and compactness modulo the deck translations. These two facts separate
+the values of $`H_t` on the two regions.
 
-Without tangency to the identity the convex combination may fold: if `Dh (x, 0)` scales the
-normal direction by `b < 1`, the normal derivative of the second coordinate of `H_t` is, up to
-`O(ε)`, `b + t (1 - b) (u χ(u))'`, which at `t = 1` is negative where `(u χ(u))'` is below
-`-b / (1 - b)`. The first order jet of `h` along the line has to be removed before this
-deformation applies.
+Without tangency to the identity the convex combination may fold: if $`Dh(x, 0)` scales the normal
+direction by $`b < 1`, the normal derivative of the second coordinate of $`H_t` is, up to
+$`O(\varepsilon)`, $`b + t (1 - b) (u \chi(u))'`, which at $`t = 1` is negative where
+$`(u \chi(u))'` is below $`-b / (1 - b)`. The first order jet of $`h` along the line has to be
+removed before this deformation applies.
 
 ## Main definitions
 
-* `TauCeti.stripCollarStraightening h χ ε t`: the map `p ↦ p + (1 - t χ(y / ε)) (h p - p)`.
+* {forward_lean}`TauCeti.stripCollarStraightening h χ ε t`: the map
+  $`p \mapsto p + (1 - t \chi(y / \varepsilon)) (h p - p)`.
 
 ## Main results
 
-* `TauCeti.contDiff_stripCollarStraightening`: the family is jointly `C^n` in the time and the
-  point, also when the map and the time depend `C^n` on a parameter;
-  `TauCeti.contDiff_stripCollarStraightening_apply` is its fixed-time form.
-* `TauCeti.mapsTo_stripCollarStraightening`: it maps the strip into itself when `h` does.
-* `TauCeti.exists_pos_forall_injOn_stripCollarStraightening`: for every small width the maps
-  `H_t`, `t ∈ [0, 1]`, are injective on the strip, with invertible differential wherever `h` has
-  one.
+* {forward}`TauCeti.contDiff_stripCollarStraightening`: the family is jointly $`C^n` in the time and
+  the point, also when the map and the time depend $`C^n` on a parameter;
+  {forward}`TauCeti.contDiff_stripCollarStraightening_apply` is its fixed-time form.
+* {forward}`TauCeti.mapsTo_stripCollarStraightening`: it maps the strip into itself when $`h` does.
+* {forward}`TauCeti.exists_pos_forall_injOn_stripCollarStraightening`: for every small width the
+  maps $`H_t`, $`t \in [0, 1]`, are injective on the strip, with invertible differential wherever
+  $`h` has one.
 
 ## References
 
-* S. Smale, *Diffeomorphisms of the 2-sphere*, Proc. Amer. Math. Soc. 10 (1959), 621–626
+* S. Smale, _Diffeomorphisms of the 2-sphere_, Proc. Amer. Math. Soc. 10 (1959), 621–626
   (diffeomorphisms of the square that are the identity near the boundary).
 * C. Conley and E. Zehnder, *The Birkhoff–Lewis fixed point theorem and a conjecture of
   V. I. Arnold*, Invent. Math. 73 (1983), 33–49.
@@ -98,10 +106,11 @@ open scoped Topology
 
 namespace TauCeti
 
-/-- The **collar straightening** `H_t (p) = p + (1 - t χ(y / ε)) (h p - p)` of a map `h` of the
-plane near the line `y = 0`, with cut-off profile `χ`, width `ε` and time `t`. It is the convex
-combination `(1 - λ) h + λ id` with the weight `λ = t χ(y / ε)`: it is `h` at `t = 0` and wherever
-`χ(y / ε) = 0`, and the identity at `t = 1` wherever `χ(y / ε) = 1`. -/
+/-- The *collar straightening* $`H_t (p) = p + (1 - t \chi(y / \varepsilon)) (h p - p)` of a map
+{lean}`h` of the plane near the line $`y = 0`, with cut-off profile {lean}`χ`, width {lean}`ε` and
+time {lean}`t`. It is the convex combination $`(1 - \lambda) h + \lambda \operatorname{id}` with the
+weight $`\lambda = t \chi(y / \varepsilon)`: it is {lean}`h` at $`t = 0` and wherever
+$`\chi(y / \varepsilon) = 0`, and the identity at $`t = 1` wherever $`\chi(y / \varepsilon) = 1`. -/
 def stripCollarStraightening (h : ℝ × ℝ → ℝ × ℝ) (χ : ℝ → ℝ) (ε t : ℝ) (p : ℝ × ℝ) : ℝ × ℝ :=
   p + (1 - t * χ (p.2 / ε)) • (h p - p)
 
@@ -113,7 +122,7 @@ theorem stripCollarStraightening_apply (h : ℝ × ℝ → ℝ × ℝ) (χ : ℝ
     stripCollarStraightening h χ ε t p = p + (1 - t * χ (p.2 / ε)) • (h p - p) :=
   (rfl)
 
-/-- At time `0` the collar straightening is the map itself. -/
+/-- At time $`0` the collar straightening is the map itself. -/
 @[simp]
 theorem stripCollarStraightening_zero (h : ℝ × ℝ → ℝ × ℝ) (χ : ℝ → ℝ) (ε : ℝ) :
     stripCollarStraightening h χ ε 0 = h := by
@@ -125,13 +134,13 @@ theorem stripCollarStraightening_of_eq_zero {p : ℝ × ℝ} (hp : χ (p.2 / ε)
     stripCollarStraightening h χ ε t p = h p := by
   simp [stripCollarStraightening_apply, hp]
 
-/-- At time `1`, where the profile is `1`, the collar straightening is the identity. -/
+/-- At time $`1`, where the profile is $`1`, the collar straightening is the identity. -/
 theorem stripCollarStraightening_one_of_eq_one {p : ℝ × ℝ} (hp : χ (p.2 / ε) = 1) :
     stripCollarStraightening h χ ε 1 p = p := by
   simp [stripCollarStraightening_apply, hp]
 
 /-- The collar straightening fixes every point that the map fixes, for instance the points of the
-line `y = 0`, or of a segment joining the boundary lines of the strip when the map fixes it. -/
+line $`y = 0`, or of a segment joining the boundary lines of the strip when the map fixes it. -/
 theorem stripCollarStraightening_of_apply_eq {p : ℝ × ℝ} (hp : h p = p) :
     stripCollarStraightening h χ ε t p = p := by
   simp [stripCollarStraightening_apply, hp]
@@ -146,9 +155,9 @@ theorem stripCollarStraightening_add_int
     add_sub_add_right_eq_sub]
   abel
 
-/-- The collar straightening of a jointly `C^n` family of maps `F s`, at times given by a `C^n`
-function `σ`, is `C^n` jointly in the parameter and the point when the profile is. For `F`
-constant and `σ = id`, it is `C^n` jointly in the time and the point. -/
+/-- The collar straightening of a jointly $`C^n` family of maps $`F(s)`, at times given by a $`C^n`
+function {lean}`σ`, is $`C^n` jointly in the parameter and the point when the profile is. For
+{lean}`F` constant and $`\sigma = id`, it is $`C^n` jointly in the time and the point. -/
 theorem contDiff_stripCollarStraightening {n : WithTop ℕ∞} {F : ℝ → ℝ × ℝ → ℝ × ℝ}
     {σ : ℝ → ℝ} (hF : ContDiff ℝ n fun q : ℝ × ℝ × ℝ ↦ F q.1 q.2) (hχ : ContDiff ℝ n χ)
     (hσ : ContDiff ℝ n σ) (ε : ℝ) :
@@ -157,16 +166,16 @@ theorem contDiff_stripCollarStraightening {n : WithTop ℕ∞} {F : ℝ → ℝ 
   exact contDiff_snd.add ((contDiff_const.sub ((hσ.comp contDiff_fst).mul
     (hχ.comp (contDiff_snd.snd.div_const ε)))).smul (hF.sub contDiff_snd))
 
-/-- At a fixed width and time, the collar straightening of a `C^n` map with a `C^n` profile is
-`C^n`. -/
+/-- At a fixed width and time, the collar straightening of a $`C^n` map with a $`C^n` profile is
+$`C^n`. -/
 theorem contDiff_stripCollarStraightening_apply {n : WithTop ℕ∞} (hh : ContDiff ℝ n h)
     (hχ : ContDiff ℝ n χ) (ε t : ℝ) : ContDiff ℝ n (stripCollarStraightening h χ ε t) :=
   (contDiff_stripCollarStraightening (F := fun _ ↦ h) (σ := id) (hh.comp contDiff_snd) hχ
     contDiff_id ε).comp (contDiff_const.prodMk contDiff_id)
 
-/-- For `t ∈ [0, 1]` and a profile with values in `[0, 1]`, the collar straightening of a map of
-the strip `ℝ × [0, 1]` into itself maps the strip into itself: its values are convex combinations
-of a point and its image. -/
+/-- For $`t \in [0, 1]` and a profile with values in $`[0, 1]`, the collar straightening of a map of
+the strip $`\mathbb{R} \times [0, 1]` into itself maps the strip into itself: its values are convex
+combinations of a point and its image. -/
 theorem mapsTo_stripCollarStraightening (hh : MapsTo h (univ ×ˢ Icc 0 1) (univ ×ˢ Icc 0 1))
     (hχ : ∀ u, χ u ∈ Icc (0 : ℝ) 1) (ht : t ∈ Icc (0 : ℝ) 1) :
     MapsTo (stripCollarStraightening h χ ε t) (univ ×ˢ Icc 0 1) (univ ×ˢ Icc 0 1) :=
@@ -175,8 +184,8 @@ theorem mapsTo_stripCollarStraightening (hh : MapsTo h (univ ×ˢ Icc 0 1) (univ
 
 /-! ### Estimates near the line -/
 
-/-- If a `C¹` map commuting with the deck translations has derivative the identity along the line
-`y = 0`, its derivative is uniformly close to the identity on a band `|y| < η`. -/
+/-- If a $`C^1` map commuting with the deck translations has derivative the identity along the line
+$`y = 0`, its derivative is uniformly close to the identity on a band $`|y| < \eta`. -/
 private theorem exists_pos_forall_norm_fderiv_sub_id_lt (hh : ContDiff ℝ 1 h)
     (hper : ∀ (p : ℝ × ℝ) (k : ℤ), h (p + ((k : ℝ), 0)) = h p + ((k : ℝ), 0))
     (hedge : ∀ x : ℝ, fderiv ℝ h (x, 0) = ContinuousLinearMap.id ℝ (ℝ × ℝ)) {κ : ℝ}
@@ -196,8 +205,8 @@ private theorem exists_pos_forall_norm_fderiv_sub_id_lt (hh : ContDiff ℝ 1 h)
   refine ⟨η, hη, fun p hp ↦ hsub ⟨mem_univ _, ?_⟩⟩
   rwa [Metric.thickening_singleton, Metric.mem_ball, Real.dist_0_eq_abs]
 
-/-- A map fixing the line `y = 0` pointwise, whose derivative is within `κ` of the identity on a
-band `|y| < η`, moves each point `p` of the band by at most `κ |p.2|`. -/
+/-- A map fixing the line $`y = 0` pointwise, whose derivative is within {lean}`κ` of the identity
+on a band $`|y| < \eta`, moves each point {lean}`p` of the band by at most {lean}`κ * |p.2|`. -/
 private theorem norm_sub_le_mul_abs_snd (hh : ContDiff ℝ 1 h) (hfix : ∀ x : ℝ, h (x, 0) = (x, 0))
     {η κ : ℝ}
     (hκ : ∀ p : ℝ × ℝ, |p.2| < η → ‖fderiv ℝ h p - ContinuousLinearMap.id ℝ (ℝ × ℝ)‖ ≤ κ)
@@ -216,10 +225,11 @@ section Band
 
 variable {B η κ : ℝ}
 
-/-- On a band `|y| < η` on which the derivative of `h` is within `κ` of the identity, the
-derivative of `H_t` is within `κ (1 + B)` of the identity, where `B` bounds `|u| |χ'(u)|`. The
-factor `1 / ε` of the derivative of `χ(y / ε)` is compensated by the bound `κ |y|` on the
-displacement `h p - p`. -/
+/-- On a band $`|y| < \eta` on which the derivative of {lean}`h` is within {lean}`κ` of the
+identity, the derivative of $`H_t` is within $`\kappa (1 + B)` of the identity, where {lean}`B`
+bounds $`|u| |\chi'(u)|`. The factor $`1 / \varepsilon` of the derivative of
+$`\chi(y / \varepsilon)` is compensated by the bound $`\kappa |y|` on the displacement
+{lean}`h p - p`. -/
 private theorem norm_fderiv_stripCollarStraightening_sub_id_le (hh : ContDiff ℝ 1 h)
     (hχ : ContDiff ℝ 1 χ) (hfix : ∀ x : ℝ, h (x, 0) = (x, 0)) (hχ01 : ∀ u, χ u ∈ Icc (0 : ℝ) 1)
     (hB : ∀ u, |u| * |deriv χ u| ≤ B)
@@ -232,9 +242,10 @@ private theorem norm_fderiv_stripCollarStraightening_sub_id_le (hh : ContDiff �
     (ContinuousLinearMap.norm_snd_le ℝ ℝ ℝ) (hχ01 _) (hB _) ht (hκ p hp)
     (norm_sub_le_mul_abs_snd hh hfix hκ hp)
 
-/-- Let the derivative of `h` be within `κ` of the identity on the band `|y| < η`, with
-`κ (1 + B) ≤ 1 / 2` where `B` bounds `|u| |χ'(u)|`. Then `H_t` is injective on the band, with
-invertible differential there, since its derivative is within `1 / 2` of the identity. -/
+/-- Let the derivative of {lean}`h` be within {lean}`κ` of the identity on the band $`|y| < \eta`,
+with $`\kappa (1 + B) \le 1 / 2` where {lean}`B` bounds $`|u| |\chi'(u)|`. Then $`H_t` is injective
+on the band, with invertible differential there, since its derivative is within $`1 / 2` of the
+identity. -/
 private theorem injOn_and_isInvertible_stripCollarStraightening_band (hh : ContDiff ℝ 1 h)
     (hχ : ContDiff ℝ 1 χ) (hfix : ∀ x : ℝ, h (x, 0) = (x, 0)) (hχ01 : ∀ u, χ u ∈ Icc (0 : ℝ) 1)
     (hB : ∀ u, |u| * |deriv χ u| ≤ B)
@@ -249,8 +260,8 @@ private theorem injOn_and_isInvertible_stripCollarStraightening_band (hh : ContD
     fun p hp ↦ (norm_fderiv_stripCollarStraightening_sub_id_le hh hχ hfix hχ01 hB hκ ht
       (abs_lt.2 (mem_Ioo.1 hp.2))).trans hκB
 
-/-- Under the hypotheses of `injOn_and_isInvertible_stripCollarStraightening_band`, `H_t` at most
-doubles the distance of a point of the band `|y| < η` to the line `y = 0`. -/
+/-- Under the hypotheses of {name}`injOn_and_isInvertible_stripCollarStraightening_band`, $`H_t` at
+most doubles the distance of a point of the band $`|y| < \eta` to the line $`y = 0`. -/
 private theorem abs_snd_stripCollarStraightening_le (hh : ContDiff ℝ 1 h)
     (hfix : ∀ x : ℝ, h (x, 0) = (x, 0)) (hχ01 : ∀ u, χ u ∈ Icc (0 : ℝ) 1) (hB0 : 0 ≤ B)
     (hκ : ∀ p : ℝ × ℝ, |p.2| < η → ‖fderiv ℝ h p - ContinuousLinearMap.id ℝ (ℝ × ℝ)‖ ≤ κ)
@@ -264,8 +275,8 @@ private theorem abs_snd_stripCollarStraightening_le (hh : ContDiff ℝ 1 h)
 end Band
 
 /-- A continuous map commuting with the deck translations, injective on the strip and fixing the
-line `y = 0`, keeps the points of the strip at height at least `η` a positive distance `m` from
-the line. -/
+line $`y = 0`, keeps the points of the strip at height at least {lean}`η` a positive distance $`m`
+from the line. -/
 private theorem exists_pos_le_abs_snd (hh : Continuous h)
     (hper : ∀ (p : ℝ × ℝ) (k : ℤ), h (p + ((k : ℝ), 0)) = h p + ((k : ℝ), 0))
     (hfix : ∀ x : ℝ, h (x, 0) = (x, 0)) (hinj : InjOn h (univ ×ˢ Icc 0 1)) {η : ℝ}
@@ -291,12 +302,13 @@ private theorem exists_pos_le_abs_snd (hh : Continuous h)
 
 /-! ### Injectivity -/
 
-/-- `H_t` is injective on the strip `ℝ × [0, 1]` once it is injective on a band `|y| < η₀`, equal
-to `h` above height `a`, and keeps the points below height `a` below height `m`, while `h` keeps
-the points at height at least `η ∈ [a, η₀)` at height at least `m`. Two points at height at least
-`η` have the same images under `H_t` and `h`. Two points below `η` lie in the band. In the mixed
-case the lower point either lies above `a` too, or has image below height `m`, unlike the upper
-one. -/
+/-- $`H_t` is injective on the strip $`\mathbb{R} \times [0, 1]` once it is injective on a band
+$`|y| < \eta_0`, equal to {lean}`h` above height {lean}`a`, and keeps the points below height
+{lean}`a` below height {lean}`m`, while {lean}`h` keeps the points at height at least
+$`\eta \in [a, \eta_0)` at height at least {lean}`m`. Two points at height at least {lean}`η` have
+the same images under $`H_t` and {lean}`h`. Two points below {lean}`η` lie in the band. In the mixed
+case the lower point either lies above {lean}`a` too, or has image below height {lean}`m`, unlike
+the upper one. -/
 private theorem injOn_stripCollarStraightening_of_separated {a η η₀ m : ℝ}
     (hinj : InjOn h (univ ×ˢ Icc 0 1))
     (hband : InjOn (stripCollarStraightening h χ ε t) (univ ×ˢ Ioo (-η₀) η₀)) (haη : a ≤ η)
@@ -326,13 +338,13 @@ private theorem injOn_stripCollarStraightening_of_separated {a η η₀ m : ℝ}
   exact hband (hmem p hp hpη) (hmem q hq hqη) hpq
 
 
-/-- **Straightening a map of the strip near a boundary line.** Let `h` be a `C¹` map of the plane
-commuting with the deck translations `(x, y) ↦ (x + k, y)`, injective on the strip
-`ℝ × [0, 1]`, which fixes the line `y = 0` pointwise and has derivative the identity along it.
-Let `χ` be a `C¹` profile with compact support and values in `[0, 1]`. Then for every small width
-`ε > 0` and every `t ∈ [0, 1]`, the collar straightening
-`H_t (p) = p + (1 - t χ(y / ε)) (h p - p)` is injective on the strip, and its differential at a
-point of the strip is invertible wherever that of `h` is. -/
+/-- *Straightening a map of the strip near a boundary line.* Let {lean}`h` be a $`C^1` map of the
+plane commuting with the deck translations $`(x, y) \mapsto (x + k, y)`, injective on the strip
+$`\mathbb{R} \times [0, 1]`, which fixes the line $`y = 0` pointwise and has derivative the identity
+along it. Let {lean}`χ` be a $`C^1` profile with compact support and values in $`[0, 1]`. Then for
+every small width $`\varepsilon > 0` and every $`t \in [0, 1]`, the collar straightening
+$`H_t (p) = p + (1 - t \chi(y / \varepsilon)) (h p - p)` is injective on the strip, and its
+differential at a point of the strip is invertible wherever that of {lean}`h` is. -/
 theorem exists_pos_forall_injOn_stripCollarStraightening (hh : ContDiff ℝ 1 h)
     (hper : ∀ (p : ℝ × ℝ) (k : ℤ), h (p + ((k : ℝ), 0)) = h p + ((k : ℝ), 0))
     (hfix : ∀ x : ℝ, h (x, 0) = (x, 0))

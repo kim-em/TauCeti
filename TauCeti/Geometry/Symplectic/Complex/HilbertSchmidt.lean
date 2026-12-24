@@ -12,33 +12,36 @@ public import TauCeti.Analysis.InnerProductSpace.HilbertSchmidt.Inner
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hilbert–Schmidt pairing of complex-antilinear parts
 
-For orthogonal almost complex structures `J` and `K`, the projection
-`A ↦ ½ (A + K ∘ A ∘ J)` is self-adjoint for the real Hilbert–Schmidt pairing.
-A complex-antilinear map therefore pairs identically against a map and its antilinear part.
-In real source dimension two the pairing of two complex-antilinear maps is twice their
-pairing on any unit vector. This factor two cancels the projection's factor one half.
+For orthogonal almost complex structures $`J` and $`K`, the projection
+$`A \mapsto \frac{1}{2} (A + K \circ A \circ J)` is self-adjoint for the real Hilbert–Schmidt
+pairing. A complex-antilinear map therefore pairs identically against a map and its antilinear part.
+In real source dimension two the pairing of two complex-antilinear maps is twice their pairing on
+any unit vector. This factor two cancels the projection's factor one half.
 
 The source is finite-dimensional; the target may have arbitrary dimension and need not be
 complete. The self-adjoint identity includes source dimension zero.
 
 ## Main results
 
-* `TauCeti.AlmostComplexStructure.hilbertSchmidtInner_complexAntilinearPart_left_eq_right`:
+* {forward}`TauCeti.AlmostComplexStructure.hilbertSchmidtInner_complexAntilinearPart_left_eq_right`:
   self-adjointness of the complex-antilinear projection.
-* `TauCeti.IsComplexAntilinear.hilbertSchmidtInner_complexAntilinearPart_right`:
+* {forward}`TauCeti.IsComplexAntilinear.hilbertSchmidtInner_complexAntilinearPart_right`:
   pairing against an antilinear map.
-* `TauCeti.IsComplexAntilinear.hilbertSchmidtInner_eq_two_mul_inner_apply`:
+* {forward}`TauCeti.IsComplexAntilinear.hilbertSchmidtInner_eq_two_mul_inner_apply`:
   the factor-two formula in real dimension two.
-* `TauCeti.IsComplexAntilinear.hilbertSchmidtInner_complexAntilinearPart_eq_inner_apply`:
+* {forward}`TauCeti.IsComplexAntilinear.hilbertSchmidtInner_complexAntilinearPart_eq_inner_apply`:
   cancellation with the half-normalized projection.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   Appendix C.1, in particular the metric convention preceding Lemma C.1.9.
 -/
 
@@ -53,8 +56,8 @@ variable {W V : Type*} [NormedAddCommGroup W] [InnerProductSpace ℝ W]
   [FiniteDimensional ℝ W] [NormedAddCommGroup V] [InnerProductSpace ℝ V]
   (J : AlmostComplexStructure W) (K : AlmostComplexStructure V)
 
-/-- The complex-antilinear projection for orthogonal `J` and `K` is self-adjoint for the real
-Hilbert–Schmidt pairing. -/
+/-- The complex-antilinear projection for orthogonal {lean}`J` and {lean}`K` is self-adjoint for the
+real Hilbert–Schmidt pairing. -/
 theorem AlmostComplexStructure.hilbertSchmidtInner_complexAntilinearPart_left_eq_right
     (hJ : ∀ u v, ⟪J u, J v⟫_ℝ = ⟪u, v⟫_ℝ)
     (hK : ∀ u v, ⟪K u, K v⟫_ℝ = ⟪u, v⟫_ℝ) (A B : W →L[ℝ] V) :
@@ -106,8 +109,9 @@ theorem IsComplexAntilinear.hilbertSchmidtInner_complexAntilinearPart_right
     simp only [LinearMap.coe_toContinuousLinearMap', coe_coe]
   rw [← J.hilbertSchmidtInner_complexAntilinearPart_left_eq_right K hJ hK η A, hfix]
 
-/-- In real source dimension two, the Hilbert–Schmidt pairing of two complex-antilinear maps
-is twice their real target pairing on any unit source vector, for orthogonal `J` and `K`. -/
+/-- In real source dimension two, the Hilbert–Schmidt pairing of two complex-antilinear maps is
+twice their real target pairing on any unit source vector, for orthogonal {lean}`J` and {lean}`K`.
+-/
 theorem IsComplexAntilinear.hilbertSchmidtInner_eq_two_mul_inner_apply
     {η θ : W →L[ℝ] V} (hη : IsComplexAntilinear J.toLinearMap K.toLinearMap η.toLinearMap)
     (hθ : IsComplexAntilinear J.toLinearMap K.toLinearMap θ.toLinearMap)
@@ -138,7 +142,7 @@ theorem IsComplexAntilinear.hilbertSchmidtInner_eq_two_mul_inner_apply
   ring
 
 /-- In real source dimension two, the Hilbert–Schmidt factor two cancels the antilinear
-projection's factor one half, giving the full expression `A v + K (A (J v))`. -/
+projection's factor one half, giving the full expression {lean}`A v + K (A (J v))`. -/
 theorem IsComplexAntilinear.hilbertSchmidtInner_complexAntilinearPart_eq_inner_apply
     {η : W →L[ℝ] V} (hη : IsComplexAntilinear J.toLinearMap K.toLinearMap η.toLinearMap)
     (hJ : ∀ u v, ⟪J u, J v⟫_ℝ = ⟪u, v⟫_ℝ)

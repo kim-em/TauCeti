@@ -12,86 +12,94 @@ public import TauCeti.Geometry.Symplectic.Floer.StripAction.FirstVariation
 import TauCeti.Geometry.Manifold.IntegralCurve.Interval
 import TauCeti.Topology.FiberBundle.Separation
 import TauCeti.Geometry.Symplectic.Floer.StripAction.Asymptotic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hamiltonian chords of a function on the base from the zero section to itself
 
-Let `M` be a manifold without boundary modelled on a finite-dimensional space, with cotangent
-bundle `π : T*M → M`, Liouville form `λ` and canonical symplectic form `ω = -dλ`, and let `g` be a
-`C²` function on `M`. The zero section `0_M`, taken twice, with the Hamiltonian `H = g ∘ π` is the
-Hamiltonian model of the Floer complex of `0_M` and the graph of `-dg`. With the convention
-`ι_{X_H} ω = dH` the Hamiltonian flow of `g ∘ π` translates each fibre,
-`φ_t(x, p) = (x, p - t dg_x)` (`TauCeti.CotangentBundle.flowOf_hamiltonianVectorField_comp_proj`),
-so the time-one map carries the zero section onto the graph of `d(-g)`
-(`TauCeti.CotangentBundle.flowOf_one_hamiltonianVectorField_comp_proj_comp_zeroSection`). For
-`g = ε f` with `f` a Morse function this is the exact-graph model in which the Floer complex of the
-zero section is compared with the Morse complex of `f`. This file determines the generators of
-that complex, their actions, and the energy of the strips between them.
+Let $`M` be a manifold without boundary modelled on a finite-dimensional space, with cotangent
+bundle $`\pi : T\cdot M \to M`, Liouville form $`\lambda` and canonical symplectic form
+$`\omega = -d\lambda`, and let $`g` be a $`C^2` function on $`M`. The zero section $`0_M`, taken
+twice, with the Hamiltonian $`H = g \circ \pi` is the Hamiltonian model of the Floer complex of
+$`0_M` and the graph of $`-dg`. With the convention $`\iota_{X_H} \omega = dH` the Hamiltonian flow
+of $`g \circ \pi` translates each fibre, $`\varphi_t(x, p) = (x, p - t dg_x)`
+({name}`TauCeti.CotangentBundle.flowOf_hamiltonianVectorField_comp_proj`), so the time-one map
+carries the zero section onto the graph of $`d(-g)`
+({name}`TauCeti.CotangentBundle.flowOf_one_hamiltonianVectorField_comp_proj_comp_zeroSection`). For
+$`g = \varepsilon f` with $`f` a Morse function this is the exact-graph model in which the Floer
+complex of the zero section is compared with the Morse complex of $`f`. This file determines the
+generators of that complex, their actions, and the energy of the strips between them.
 
-* **Chords.** Let `γ` be a Hamiltonian chord of `g ∘ π` from `0_x` to `0_y`, that is
-  `γ'(t) = X_{g ∘ π}(γ(t))` for `t ∈ [0, 1]`. By uniqueness of integral curves it agrees on
-  `[0, 1]` with the integral curve `t ↦ (x, -t dg_x)`, whose end `(x, -dg_x)` lies on the zero
-  section exactly when `dg_x = 0`. So `x` is a critical point of `g`, `y = x`, and `γ` is constant
-  at `0_x` on `[0, 1]`
-  (`TauCeti.CotangentBundle.mem_criticalPoints_and_eqOn_of_forall_hasMFDerivAt`).
+* *Chords.* Let $`\gamma` be a Hamiltonian chord of $`g \circ \pi` from $`0_x` to $`0_y`, that is
+  $`\gamma'(t) = X_{g \circ \pi}(\gamma(t))` for $`t \in [0, 1]`. By uniqueness of integral curves
+  it agrees on $`[0, 1]` with the integral curve $`t \mapsto (x, -t dg_x)`, whose end $`(x, -dg_x)`
+  lies on the zero section exactly when $`dg_x = 0`. So $`x` is a critical point of $`g`, $`y = x`,
+  and $`\gamma` is constant at $`0_x` on $`[0, 1]`
+  ({forward}`TauCeti.CotangentBundle.mem_criticalPoints_and_eqOn_of_forall_hasMFDerivAt`).
   Conversely, the constant path at the zero covector over a critical point is a chord
-  (`TauCeti.CotangentBundle.hasMFDerivAt_const_zeroSection_of_mem_criticalPoints`).
-* **Actions.** Take the primitive `-λ` of `ω` and the primitive `0` of `-λ` along the zero section,
-  as in the convention of `TauCeti.lagrangianPathAction`. Then the chord over the critical point `x`
-  has action `-g(x)`
-  (`TauCeti.CotangentBundle.lagrangianPathAction_eq_neg_of_forall_hasMFDerivAt`): `λ` integrates to
-  `0` along a constant path, and `H` takes the value `g(x)` along it. So the action filtration of
-  the chords is the filtration of the critical points by the values of `-g`.
-* **Critical points of the action.** The critical points of the action are the Hamiltonian chords
-  (`TauCeti.SmoothTwoForm.IsNondegenerate.isLagrangianPathActionCritical_iff`). Hence a `C²` path
-  from the zero section to itself is critical exactly when it is constant on `[0, 1]` at the zero
-  covector over a critical point of `g`
-  (`TauCeti.CotangentBundle.isLagrangianPathActionCritical_zeroSection_iff`).
-* **Energy.** A Floer strip of `g ∘ π` with boundary on the zero section, converging in `C¹` at its
-  ends to chords over `p` and `q`, has energy `g(q) - g(p)`
-  (`TauCeti.CotangentBundle.lintegral_floerEnergyDensity_eq_sub_of_forall_hasMFDerivAt`), and
-  `g(p) < g(q)` when `p ≠ q`
-  (`TauCeti.CotangentBundle.apply_lt_apply_of_ne_of_forall_hasMFDerivAt`).
-* **Nondegeneracy.** A chord is nondegenerate when the time-one map carries the tangent space of the
+  ({forward}`TauCeti.CotangentBundle.hasMFDerivAt_const_zeroSection_of_mem_criticalPoints`).
+* *Actions.* Take the primitive $`-\lambda` of $`\omega` and the primitive $`0` of $`-\lambda` along
+  the zero section, as in the convention of {name}`TauCeti.lagrangianPathAction`. Then the chord
+  over the critical point $`x` has action $`-g(x)`
+  ({forward}`TauCeti.CotangentBundle.lagrangianPathAction_eq_neg_of_forall_hasMFDerivAt`):
+  $`\lambda` integrates to $`0` along a constant path, and $`H` takes the value $`g(x)` along it. So
+  the action filtration of the chords is the filtration of the critical points by the values of
+  $`-g`.
+* *Critical points of the action.* The critical points of the action are the Hamiltonian chords
+  ({name}`TauCeti.SmoothTwoForm.IsNondegenerate.isLagrangianPathActionCritical_iff`). Hence a $`C^2`
+  path from the zero section to itself is critical exactly when it is constant on $`[0, 1]` at the
+  zero covector over a critical point of $`g`
+  ({forward}`TauCeti.CotangentBundle.isLagrangianPathActionCritical_zeroSection_iff`).
+* *Energy.* A Floer strip of $`g \circ \pi` with boundary on the zero section, converging in $`C^1`
+  at its ends to chords over $`p` and $`q`, has energy $`g(q) - g(p)`
+  ({forward}`TauCeti.CotangentBundle.lintegral_floerEnergyDensity_eq_sub_of_forall_hasMFDerivAt`),
+  and $`g(p) < g(q)` when $`p \ne q`
+  ({forward}`TauCeti.CotangentBundle.apply_lt_apply_of_ne_of_forall_hasMFDerivAt`).
+* *Nondegeneracy.* A chord is nondegenerate when the time-one map carries the tangent space of the
   zero section at its start to a complement of the tangent space of the zero section at its end.
-  Since the time-one image of `0_M` is the graph of `d(-g)`, the chord over `x` is nondegenerate
-  exactly when `x` is a nondegenerate critical point of `g`
-  (`TauCeti.CotangentBundle.isCompl_range_mfderiv_flowOf_one_comp_zeroSection_iff`), and all chords
-  are nondegenerate exactly when `g` is a Morse function
-  (`TauCeti.CotangentBundle.isMorse_iff_forall_mem_criticalPoints_isCompl_range_mfderiv_flowOf`).
+  Since the time-one image of $`0_M` is the graph of $`d(-g)`, the chord over $`x` is nondegenerate
+  exactly when $`x` is a nondegenerate critical point of $`g`
+  ({forward}`TauCeti.CotangentBundle.isCompl_range_mfderiv_flowOf_one_comp_zeroSection_iff`), and
+  all chords are nondegenerate exactly when $`g` is a Morse function
+  ({forward}`TauCeti.CotangentBundle.isMorse_iff_forall_mem_criticalPoints_isCompl_range_mfderiv_flowOf`).
 
 These are the chord counterparts of the intersection statements of
-`TauCeti.Geometry.Symplectic.Cotangent.Bundle.Intersection` for the zero section and the graph of
-`dg`.
+{module}`TauCeti.Geometry.Symplectic.Cotangent.Bundle.Intersection` for the zero section and the
+graph of $`dg`.
 
 ## Main results
 
-In the namespace `TauCeti.CotangentBundle`:
+In the namespace {name}`TauCeti.CotangentBundle`:
 
-* `mem_criticalPoints_and_eqOn_of_forall_hasMFDerivAt`: a chord of `g ∘ π` from the zero section
-  to itself is constant on `[0, 1]` at the zero covector over a critical point of `g`.
-* `hasMFDerivAt_const_zeroSection_of_mem_criticalPoints`: the constant path at the zero covector
-  over a critical point is a chord.
-* `lagrangianPathAction_eq_neg_of_forall_hasMFDerivAt`: the chord over `x` has action `-g(x)`.
-* `lintegral_floerEnergyDensity_eq_sub_of_forall_hasMFDerivAt`: a Floer strip from the chord over
-  `p` to the chord over `q` has energy `g(q) - g(p)`.
-* `apply_lt_apply_of_ne_of_forall_hasMFDerivAt`: such a strip with `p ≠ q` has `g(p) < g(q)`.
-* `isLagrangianPathActionCritical_zeroSection_iff`: the critical points of the action of paths
-  from the zero section to itself are the constant paths at the zero covectors over critical
-  points.
-* `isCompl_range_mfderiv_flowOf_one_comp_zeroSection_iff`: the chord over `x` is nondegenerate
-  exactly when `x` is a nondegenerate critical point.
-* `isMorse_iff_forall_mem_criticalPoints_isCompl_range_mfderiv_flowOf`: all chords are
-  nondegenerate exactly when `g` is Morse.
+* {forward (full := TauCeti.CotangentBundle.mem_criticalPoints_and_eqOn_of_forall_hasMFDerivAt)}`mem_criticalPoints_and_eqOn_of_forall_hasMFDerivAt`:
+  a chord of $`g \circ \pi` from the zero section to itself is constant on $`[0, 1]` at the zero
+  covector over a critical point of $`g`.
+* {forward (full := TauCeti.CotangentBundle.hasMFDerivAt_const_zeroSection_of_mem_criticalPoints)}`hasMFDerivAt_const_zeroSection_of_mem_criticalPoints`:
+  the constant path at the zero covector over a critical point is a chord.
+* {forward (full := TauCeti.CotangentBundle.lagrangianPathAction_eq_neg_of_forall_hasMFDerivAt)}`lagrangianPathAction_eq_neg_of_forall_hasMFDerivAt`:
+  the chord over $`x` has action $`-g(x)`.
+* {forward (full := TauCeti.CotangentBundle.lintegral_floerEnergyDensity_eq_sub_of_forall_hasMFDerivAt)}`lintegral_floerEnergyDensity_eq_sub_of_forall_hasMFDerivAt`:
+  a Floer strip from the chord over $`p` to the chord over $`q` has energy $`g(q) - g(p)`.
+* {forward (full := TauCeti.CotangentBundle.apply_lt_apply_of_ne_of_forall_hasMFDerivAt)}`apply_lt_apply_of_ne_of_forall_hasMFDerivAt`:
+  such a strip with $`p \ne q` has $`g(p) < g(q)`.
+* {forward (full := TauCeti.CotangentBundle.isLagrangianPathActionCritical_zeroSection_iff)}`isLagrangianPathActionCritical_zeroSection_iff`:
+  the critical points of the action of paths from the zero section to itself are the constant paths
+  at the zero covectors over critical points.
+* {forward (full := TauCeti.CotangentBundle.isCompl_range_mfderiv_flowOf_one_comp_zeroSection_iff)}`isCompl_range_mfderiv_flowOf_one_comp_zeroSection_iff`:
+  the chord over $`x` is nondegenerate exactly when $`x` is a nondegenerate critical point.
+* {forward (full := TauCeti.CotangentBundle.isMorse_iff_forall_mem_criticalPoints_isCompl_range_mfderiv_flowOf)}`isMorse_iff_forall_mem_criticalPoints_isCompl_range_mfderiv_flowOf`:
+  all chords are nondegenerate exactly when $`g` is Morse.
 
 ## References
 
-* D. Auroux, *A beginner's introduction to Fukaya categories*, arXiv:1301.7056, §1.2 and
+* D. Auroux, _A beginner's introduction to Fukaya categories_, arXiv:1301.7056, §1.2 and
   Proposition 1.13 (the Floer complex of a Lagrangian and its image under the time-one map of a
   small Morse function, generated by the critical points).
-* A. Floer, *Witten's complex and infinite-dimensional Morse theory*, J. Differential Geom. **30**
-  (1989), 207–221 (the Floer complex of the zero section and the graph of `df` in a cotangent
-  bundle is the Morse complex of `f`).
+* A. Floer, _Witten's complex and infinite-dimensional Morse theory_, J. Differential Geom. *30*
+  (1989), 207–221 (the Floer complex of the zero section and the graph of $`df` in a cotangent
+  bundle is the Morse complex of $`f`).
 -/
 
 public section
@@ -109,9 +117,10 @@ variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensi
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H} {M : Type*} [TopologicalSpace M]
   [ChartedSpace H M] [IsManifold I ∞ M] {g : M → ℝ} {x y : M}
 
-/-- **The Hamiltonian vector field of `g ∘ π` vanishes over critical points of `g`.** At every
-covector over a critical point `x` of a function `g` differentiable at `x`, the Hamiltonian vector
-field of `g ∘ π` for the canonical symplectic form of `T*M` is zero. -/
+/-- *The Hamiltonian vector field of $`g \circ \pi` vanishes over critical points of {lean}`g`.* At
+every covector over a critical point $`x` of a function {lean}`g` differentiable at $`x`, the
+Hamiltonian vector field of $`g \circ \pi` for the canonical symplectic form of $`T\cdot M` is zero.
+-/
 theorem hamiltonianVectorField_comp_proj_eq_zero_of_mem_criticalPoints
     (z : CotangentBundle I M) (hg : MDifferentiableAt I 𝓘(ℝ) g z.proj)
     (hz : z.proj ∈ criticalPoints I g) :
@@ -119,10 +128,10 @@ theorem hamiltonianVectorField_comp_proj_eq_zero_of_mem_criticalPoints
   rw [hamiltonianVectorField_comp_proj z hg, mem_criticalPoints.1 hz, neg_zero]
   exact Prod.mk_zero_zero
 
-/-- **The constant path at a zero covector over a critical point is a chord.** For a critical
-point `x` of a function `g` differentiable at `x`, the constant path at the zero covector `0_x` is
-an integral curve of the Hamiltonian vector field of `g ∘ π`; in particular it is a Hamiltonian
-chord of `g ∘ π` from the zero section to itself. -/
+/-- *The constant path at a zero covector over a critical point is a chord.* For a critical point
+{lean}`x` of a function {lean}`g` differentiable at {lean}`x`, the constant path at the zero
+covector $`0_x` is an integral curve of the Hamiltonian vector field of $`g \circ \pi`; in
+particular it is a Hamiltonian chord of $`g \circ \pi` from the zero section to itself. -/
 theorem hasMFDerivAt_const_zeroSection_of_mem_criticalPoints
     (hg : MDifferentiableAt I 𝓘(ℝ) g x) (hx : x ∈ criticalPoints I g) (t : ℝ) :
     HasMFDerivAt 𝓘(ℝ, ℝ) (I.prod 𝓘(ℝ, E →L[ℝ] ℝ))
@@ -133,7 +142,7 @@ theorem hasMFDerivAt_const_zeroSection_of_mem_criticalPoints
     ContinuousLinearMap.smulRight_zero]
   exact hasMFDerivAt_const _ _
 
-/-- `-λ` pulls back to `0 = d0` along the zero section. -/
+/-- $`-\lambda` pulls back to $`0 = d_0` along the zero section. -/
 private theorem mpullback_zeroSection_neg_liouvilleForm :
     mpullback I (I.prod 𝓘(ℝ, E →L[ℝ] ℝ))
       (zeroSection (E →L[ℝ] ℝ) (fun x : M ↦ TangentSpace I x →L[ℝ] ℝ))
@@ -142,8 +151,8 @@ private theorem mpullback_zeroSection_neg_liouvilleForm :
     mextDeriv_ofFunction_zero, neg_zero]
 
 omit [FiniteDimensional ℝ E] in
-/-- The time-independent Hamiltonian `g ∘ π` of a `C²` function `g` on `M` is `C¹` in time and
-space. -/
+/-- The time-independent Hamiltonian $`g \circ \pi` of a $`C^2` function {lean}`g` on {lean}`M` is
+$`C^1` in time and space. -/
 private theorem contMDiff_uncurry_const_comp_proj (hg : ContMDiff I 𝓘(ℝ) 2 g) :
     ContMDiff (𝓘(ℝ, ℝ).prod (I.prod 𝓘(ℝ, E →L[ℝ] ℝ))) 𝓘(ℝ) 1
       (uncurry fun (_ : ℝ) ↦ g ∘ (TotalSpace.proj : CotangentBundle I M → M)) :=
@@ -152,10 +161,11 @@ private theorem contMDiff_uncurry_const_comp_proj (hg : ContMDiff I 𝓘(ℝ) 2 
 
 variable [T2Space M]
 
-/-- **Chords from the zero section to itself sit over critical points.** Let `g` be a `C²`
-function on `M`. If a path `γ` in `T*M` from the zero covector `0_x` to the zero covector `0_y`
-is a Hamiltonian chord of `g ∘ π`, that is `γ'(t) = X_{g ∘ π}(γ(t))` for `t ∈ [0, 1]`, then `x` is
-a critical point of `g`, `y = x`, and `γ` is constant at `0_x` on `[0, 1]`. -/
+/-- *Chords from the zero section to itself sit over critical points.* Let {lean}`g` be a $`C^2`
+function on {lean}`M`. If a path {lean}`γ` in $`T\cdot M` from the zero covector $`0_x` to the zero
+covector $`0_y` is a Hamiltonian chord of $`g \circ \pi`, that is
+$`\gamma'(t) = X_{g \circ \pi}(\gamma(t))` for $`t \in [0, 1]`, then {lean}`x` is a critical point
+of {lean}`g`, $`y = x`, and {lean}`γ` is constant at $`0_x` on $`[0, 1]`. -/
 theorem mem_criticalPoints_and_eqOn_of_forall_hasMFDerivAt (hg : ContMDiff I 𝓘(ℝ) 2 g)
     {γ : ℝ → CotangentBundle I M}
     (h₀ : γ 0 = zeroSection (E →L[ℝ] ℝ) (fun x : M ↦ TangentSpace I x →L[ℝ] ℝ) x)
@@ -191,10 +201,10 @@ theorem mem_criticalPoints_and_eqOn_of_forall_hasMFDerivAt (hg : ContMDiff I �
   refine ⟨mem_criticalPoints.2 hdg, rfl, fun t ht ↦ (hγc ht).trans ?_⟩
   simp [c, zeroSection, hdg]
 
-/-- **The action of a chord from the zero section to itself.** Let `g` be a `C²` function on `M`.
-A Hamiltonian chord `γ` of `g ∘ π` from the zero covector `0_x` to the zero covector `0_y` has
-action `-g(x)`, for the primitive `-λ` of the canonical symplectic form and the primitive `0` of
-`-λ` along the zero section. -/
+/-- *The action of a chord from the zero section to itself.* Let {lean}`g` be a $`C^2` function on
+{lean}`M`. A Hamiltonian chord {lean}`γ` of $`g \circ \pi` from the zero covector $`0_x` to the zero
+covector $`0_y` has action $`-g(x)`, for the primitive $`-\lambda` of the canonical symplectic form
+and the primitive $`0` of $`-\lambda` along the zero section. -/
 theorem lagrangianPathAction_eq_neg_of_forall_hasMFDerivAt (hg : ContMDiff I 𝓘(ℝ) 2 g)
     {γ : ℝ → CotangentBundle I M}
     (h₀ : γ 0 = zeroSection (E →L[ℝ] ℝ) (fun x : M ↦ TangentSpace I x →L[ℝ] ℝ) x)
@@ -218,13 +228,15 @@ theorem lagrangianPathAction_eq_neg_of_forall_hasMFDerivAt (hg : ContMDiff I �
   rw [lagrangianPathAction_def, hpath, hH]
   simp
 
-/-- **The energy of a Floer strip between chords over critical points.** Let `g` be a `C²`
-function on `M`, and `u` a `C²` Floer strip of `g ∘ π` in `T*M` with boundary on the zero section,
-`u(s, 0) = 0_(c₀ s)` and `u(s, 1) = 0_(c₁ s)`, solving `∂_s u + J_z (∂_t u - X_(g ∘ π)(u)) = 0` on
-`ℝ × [0, 1]` for almost complex structures `J_z` tamed by the canonical symplectic form. If the
-paths `u(s, ·)` converge in `C¹` to Hamiltonian chords `x₀` from `0_p₀` to `0_p₁` as `s → -∞` and
-`x₁` from `0_q₀` to `0_q₁` as `s → ∞`, where `p₀`, `p₁`, `q₀` and `q₁` are the limits of the lifts
-`c₀` and `c₁`, then the energy of `u` is `g(q₀) - g(p₀)`. -/
+/-- *The energy of a Floer strip between chords over critical points.* Let {lean}`g` be a $`C^2`
+function on {lean}`M`, and {lean}`u` a $`C^2` Floer strip of $`g \circ \pi` in $`T\cdot M` with
+boundary on the zero section, $`u(s, 0) = 0_{c_0 s}` and $`u(s, 1) = 0_{c_1 s}`, solving
+$`\partial_s u + J_z (\partial_t u - X_{g \circ \pi}(u)) = 0` on $`\mathbb{R} \times [0, 1]` for
+almost complex structures $`J_z` tamed by the canonical symplectic form. If the paths $`u(s, \cdot)`
+converge in $`C^1` to Hamiltonian chords {lean}`x₀` from $`0_{p_0}` to $`0_{p_1}` as
+$`s \to -\infty` and {lean}`x₁` from $`0_{q_0}` to $`0_{q_1}` as $`s \to \infty`, where {lean}`p₀`,
+{lean}`p₁`, {lean}`q₀` and {lean}`q₁` are the limits of the lifts {lean}`c₀` and {lean}`c₁`, then
+the energy of {lean}`u` is $`g(q_0) - g(p_0)`. -/
 theorem lintegral_floerEnergyDensity_eq_sub_of_forall_hasMFDerivAt (hg : ContMDiff I 𝓘(ℝ) 2 g)
     {u : ℝ × ℝ → CotangentBundle I M} (hu : ContMDiff 𝓘(ℝ, ℝ × ℝ) (I.prod 𝓘(ℝ, E →L[ℝ] ℝ)) 2 u)
     {c₀ c₁ : ℝ → M} (hc₀ : ContMDiff 𝓘(ℝ, ℝ) I 1 c₀) (hc₁ : ContMDiff 𝓘(ℝ, ℝ) I 1 c₁)
@@ -277,10 +289,10 @@ theorem lintegral_floerEnergyDensity_eq_sub_of_forall_hasMFDerivAt (hg : ContMDi
     lagrangianPathAction_eq_neg_of_forall_hasMFDerivAt hg hx₀₀ hx₀₁ hx₀,
     lagrangianPathAction_eq_neg_of_forall_hasMFDerivAt hg hx₁₀ hx₁₁ hx₁, neg_sub_neg]
 
-/-- **Floer strips between distinct chords increase `g`.** Under the hypotheses of
-`TauCeti.CotangentBundle.lintegral_floerEnergyDensity_eq_sub_of_forall_hasMFDerivAt`, if the
-chords at the two ends of the strip start over different points `p₀ ≠ q₀`, then
-`g(p₀) < g(q₀)`: the action `-g` strictly decreases along the strip. -/
+/-- *Floer strips between distinct chords increase {lean}`g`.* Under the hypotheses of
+{name}`TauCeti.CotangentBundle.lintegral_floerEnergyDensity_eq_sub_of_forall_hasMFDerivAt`, if the
+chords at the two ends of the strip start over different points $`p_0 \ne q_0`, then
+$`g(p_0) < g(q_0)`: the action $`-g` strictly decreases along the strip. -/
 theorem apply_lt_apply_of_ne_of_forall_hasMFDerivAt (hg : ContMDiff I 𝓘(ℝ) 2 g)
     {u : ℝ × ℝ → CotangentBundle I M} (hu : ContMDiff 𝓘(ℝ, ℝ × ℝ) (I.prod 𝓘(ℝ, E →L[ℝ] ℝ)) 2 u)
     {c₀ c₁ : ℝ → M} (hc₀ : ContMDiff 𝓘(ℝ, ℝ) I 1 c₀) (hc₁ : ContMDiff 𝓘(ℝ, ℝ) I 1 c₁)
@@ -335,12 +347,13 @@ theorem apply_lt_apply_of_ne_of_forall_hasMFDerivAt (hg : ContMDiff I 𝓘(ℝ) 
 
 variable [I.Boundaryless]
 
-/-- **The critical points of the action of paths from the zero section to itself.** Let `g` be a
-`C²` function on a manifold without boundary modelled on a finite-dimensional space, and `γ` a
-`C²` path in `T*M` from the zero covector `0_x` to the zero covector `0_y`. Then `γ` is a critical
-point of the action of `g ∘ π` for paths from the zero section to itself, with the primitive `-λ`
-of the canonical symplectic form and the primitive `0` along the zero section, exactly when `x` is
-a critical point of `g`, `y = x`, and `γ` is constant at `0_x` on `[0, 1]`. -/
+/-- *The critical points of the action of paths from the zero section to itself.* Let {lean}`g` be a
+$`C^2` function on a manifold without boundary modelled on a finite-dimensional space, and {lean}`γ`
+a $`C^2` path in $`T\cdot M` from the zero covector $`0_x` to the zero covector $`0_y`. Then
+{lean}`γ` is a critical point of the action of $`g \circ \pi` for paths from the zero section to
+itself, with the primitive $`-\lambda` of the canonical symplectic form and the primitive $`0` along
+the zero section, exactly when {lean}`x` is a critical point of {lean}`g`, $`y = x`, and {lean}`γ`
+is constant at $`0_x` on $`[0, 1]`. -/
 theorem isLagrangianPathActionCritical_zeroSection_iff (hg : ContMDiff I 𝓘(ℝ) 2 g)
     {γ : ℝ → CotangentBundle I M} (hγ : ContMDiff 𝓘(ℝ, ℝ) (I.prod 𝓘(ℝ, E →L[ℝ] ℝ)) 2 γ)
     (h₀ : γ 0 = zeroSection (E →L[ℝ] ℝ) (fun x : M ↦ TangentSpace I x →L[ℝ] ℝ) x)
@@ -374,11 +387,12 @@ theorem isLagrangianPathActionCritical_zeroSection_iff (hg : ContMDiff I 𝓘(�
   rwa [(uniqueMDiffWithinAt_iff_uniqueDiffWithinAt.2 (uniqueDiffOn_Icc zero_lt_one t ht)).eq
     hd.hasMFDerivWithinAt hconst] at hd
 
-/-- **The chord over a critical point is nondegenerate exactly at nondegenerate critical points.**
-Let `g` be a `C²` function on a manifold without boundary modelled on a finite-dimensional space,
-and `x` a critical point of `g`. The time-one map `φ₁` of the Hamiltonian flow of `g ∘ π` carries
-the tangent space of the zero section at `0_x` to a complement of the tangent space of the zero
-section at `0_x` exactly when `x` is a nondegenerate critical point of `g`. -/
+/-- *The chord over a critical point is nondegenerate exactly at nondegenerate critical points.* Let
+{lean}`g` be a $`C^2` function on a manifold without boundary modelled on a finite-dimensional
+space, and {lean}`x` a critical point of {lean}`g`. The time-one map $`\varphi_1` of the Hamiltonian
+flow of $`g \circ \pi` carries the tangent space of the zero section at $`0_x` to a complement of
+the tangent space of the zero section at $`0_x` exactly when {lean}`x` is a nondegenerate critical
+point of {lean}`g`. -/
 theorem isCompl_range_mfderiv_flowOf_one_comp_zeroSection_iff (hg : ContMDiff I 𝓘(ℝ) 2 g)
     (hx : x ∈ criticalPoints I g) :
     IsCompl
@@ -393,11 +407,11 @@ theorem isCompl_range_mfderiv_flowOf_one_comp_zeroSection_iff (hg : ContMDiff I 
       (by rwa [criticalPoints_neg]),
     isManifoldNondegenerateCriticalPoint_neg_iff]
 
-/-- **All chords are nondegenerate exactly for Morse functions.** A smooth function `g` on a
+/-- *All chords are nondegenerate exactly for Morse functions.* A smooth function {lean}`g` on a
 manifold without boundary modelled on a finite-dimensional space is Morse exactly when, over every
-critical point `x` of `g`, the time-one map of the Hamiltonian flow of `g ∘ π` carries the tangent
-space of the zero section at `0_x` to a complement of the tangent space of the zero section at
-`0_x`. -/
+critical point $`x` of {lean}`g`, the time-one map of the Hamiltonian flow of $`g \circ \pi` carries
+the tangent space of the zero section at $`0_x` to a complement of the tangent space of the zero
+section at $`0_x`. -/
 theorem isMorse_iff_forall_mem_criticalPoints_isCompl_range_mfderiv_flowOf
     (hg : ContMDiff I 𝓘(ℝ) ∞ g) :
     IsMorse I g ↔ ∀ x ∈ criticalPoints I g,

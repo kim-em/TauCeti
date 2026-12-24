@@ -7,23 +7,27 @@ module
 
 public import TauCeti.Geometry.Symplectic.Cotangent.GeneratingFunction.Basic
 public import TauCeti.Geometry.Symplectic.Hamiltonian.Oscillator.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The harmonic oscillator as a generated canonical transformation
 
-The harmonic oscillator with Hamiltonian `(q² + p²) / 2` has the globally smooth evolution
-`TauCeti.oscillatorEvolution t (q, p) = (q cos t + p sin t, -q sin t + p cos t)`.
-Its position projection `(q, p) ↦ (q, Q)` is invertible exactly when `sin t ≠ 0`.
-At those times `TauCeti.oscillatorGeneratingFunction` generates this evolution through the
-existing first-kind cotangent relation and its inverse-function branch. At multiples of π the
-position projection fails, although the evolution itself remains smooth and symplectic.
+The harmonic oscillator with Hamiltonian $`(q^2 + p^2) / 2` has the globally smooth evolution
+{forward}`TauCeti.oscillatorEvolution` with
+$`\operatorname{oscillatorEvolution}(t, (q, p)) = (q \cos t + p \sin t, -q \sin t + p \cos t)`. Its
+position projection $`(q, p) \mapsto (q, Q)` is invertible exactly when $`\sin t \ne 0`. At those
+times {forward}`TauCeti.oscillatorGeneratingFunction` generates this evolution through the existing
+first-kind cotangent relation and its inverse-function branch. At multiples of π the position
+projection fails, although the evolution itself remains smooth and symplectic.
 
-Cotangent covectors on the real line are identified with scalar momenta by evaluation at `1`,
-using Mathlib's `ContinuousLinearMap.toSpanSingletonCLE` in the reverse direction.
+Cotangent covectors on the real line are identified with scalar momenta by evaluation at $`1`,
+using Mathlib's {name}`ContinuousLinearMap.toSpanSingletonCLE` in the reverse direction.
 
 ## References
 
-* V. I. Arnold, *Mathematical Methods of Classical Mechanics*, second edition, §48
+* V. I. Arnold, _Mathematical Methods of Classical Mechanics_, second edition, §48
   (generating functions and their coordinate singularities).
 -/
 
@@ -36,7 +40,7 @@ namespace TauCeti
 open ContinuousLinearMap Filter
 open scoped Topology
 
-/-- The type-one position projection `(q, p) ↦ (q, Q)` of oscillator evolution. -/
+/-- The type-one position projection $`(q, p) \mapsto (q, Q)` of oscillator evolution. -/
 def oscillatorPositionProjection (t : ℝ) : (ℝ × ℝ) →L[ℝ] ℝ × ℝ :=
   (fst ℝ ℝ ℝ).prod (Real.cos t • fst ℝ ℝ ℝ + Real.sin t • snd ℝ ℝ ℝ)
 
@@ -72,7 +76,7 @@ theorem not_isInvertible_oscillatorPositionProjection_iff (t : ℝ) :
     ¬(oscillatorPositionProjection t).IsInvertible ↔ ∃ k : ℤ, (k : ℝ) * Real.pi = t := by
   simp [isInvertible_oscillatorPositionProjection_iff, Real.sin_eq_zero_iff]
 
-/-- The first-kind oscillator generating function, meaningful as a generator when `sin t ≠ 0`.
+/-- The first-kind oscillator generating function, meaningful as a generator when $`\sin t \ne 0`.
 Lean's total division assigns a value also at the singular times. -/
 def oscillatorGeneratingFunction (t : ℝ) (x : ℝ × ℝ) : ℝ :=
   (2 * x.1 * x.2 - (x.1 ^ 2 + x.2 ^ 2) * Real.cos t) / (2 * Real.sin t)
@@ -83,7 +87,7 @@ theorem oscillatorGeneratingFunction_apply (t : ℝ) (x : ℝ × ℝ) :
       (2 * x.1 * x.2 - (x.1 ^ 2 + x.2 ^ 2) * Real.cos t) / (2 * Real.sin t) :=
   (rfl)
 
-/-- At a quarter period the oscillator generating function is `S(q, Q) = q Q`. -/
+/-- At a quarter period the oscillator generating function is $`S(q, Q) = q Q`. -/
 theorem oscillatorGeneratingFunction_pi_div_two :
     oscillatorGeneratingFunction (Real.pi / 2) = fun x ↦ x.1 * x.2 := by
   funext x
@@ -116,7 +120,7 @@ theorem fderiv_oscillatorGeneratingFunction (t : ℝ) (x u : ℝ × ℝ) :
   simp
   ring
 
-/-- The source momentum is `(Q - q cos t) / sin t`. -/
+/-- The source momentum is $`(Q - q \cos t) / \sin t`. -/
 @[simp]
 theorem cotangentGeneratingSource_oscillatorGeneratingFunction (t q Q : ℝ) :
     cotangentGeneratingSource (oscillatorGeneratingFunction t) (q, Q) =
@@ -127,7 +131,7 @@ theorem cotangentGeneratingSource_oscillatorGeneratingFunction (t q Q : ℝ) :
   simp [fderiv_oscillatorGeneratingFunction, toSpanSingleton_apply]
   ring
 
-/-- The target momentum is `(Q cos t - q) / sin t`. -/
+/-- The target momentum is $`(Q \cos t - q) / \sin t`. -/
 @[simp]
 theorem cotangentGeneratingTarget_oscillatorGeneratingFunction (t q Q : ℝ) :
     cotangentGeneratingTarget (oscillatorGeneratingFunction t) (q, Q) =
@@ -161,7 +165,8 @@ theorem oscillatorGeneratingFunction_relation_iff {t q p Q P : ℝ} (ht : Real.s
     · linarith
     · linear_combination -Real.cos t * hq + Real.sin t * hP + q * hc
 
-/-- The mixed Hessian is multiplication by `1 / sin t`, with scalar momenta viewed as covectors. -/
+/-- The mixed Hessian is multiplication by $`1 / \sin t`, with scalar momenta viewed as covectors.
+-/
 theorem cotangentMixedHessian_oscillatorGeneratingFunction_apply_apply (t : ℝ)
     (x : ℝ × ℝ) (b a : ℝ) :
     cotangentMixedHessian (oscillatorGeneratingFunction t) x b a = b * a / Real.sin t := by

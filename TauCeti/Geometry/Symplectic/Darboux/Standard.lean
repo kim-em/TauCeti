@@ -12,6 +12,8 @@ import TauCeti.Geometry.Symplectic.WittExtension
 import TauCeti.Geometry.Manifold.Diffeomorph.NormedSpace
 import TauCeti.Geometry.Symplectic.ContinuousAlternatingMap
 
+set_option doc.verso true
+
 /-!
 # Standard Euclidean Darboux coordinates
 
@@ -20,15 +22,16 @@ admits centered coordinates in a doubled Euclidean space in which it is the stan
 symplectic form. The coordinate parametrization extends to a global diffeomorphism,
 but its symplectic property is asserted only near the origin.
 
-`exists_diffeomorph_eventually_compContinuousLinearMap_fderiv_eq` supplies the nonlinear
-change making the form constant. The linear Darboux theorem
-`SymplecticForm.exists_isSymplectomorphism` then identifies this constant form with
-`stdSymplecticForm`. In particular the sign is the convention
-`ω₀((q,p),(q',p')) = ⟪q,p'⟫ - ⟪p,q'⟫`.
+{name (full := TauCeti.exists_diffeomorph_eventually_compContinuousLinearMap_fderiv_eq)}`exists_diffeomorph_eventually_compContinuousLinearMap_fderiv_eq`
+supplies the nonlinear change making the form constant. The linear Darboux theorem
+{name (full := TauCeti.SymplecticForm.exists_isSymplectomorphism)}`SymplecticForm.exists_isSymplectomorphism`
+then identifies this constant form with
+{name (full := TauCeti.stdSymplecticForm)}`stdSymplecticForm`. In particular the sign is the
+convention $`\omega_0((q,p),(q',p')) = \langle q,p'\rangle - \langle p,q'\rangle`.
 
 ## References
 
-* D. McDuff and D. Salamon, *Introduction to Symplectic Topology*, third edition,
+* D. McDuff and D. Salamon, _Introduction to Symplectic Topology_, third edition,
   Section 3.2 (Darboux's theorem).
 -/
 
@@ -41,11 +44,11 @@ namespace TauCeti
 
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
 
-/-- **Standard Euclidean Darboux coordinates.** A closed `C^r` two-form, `r ≥ 1`,
-nondegenerate at `x₀`, is the standard symplectic form in centered coordinates on a
+/-- *Standard Euclidean Darboux coordinates.* A closed $`C^r` two-form, $`r \ge 1`,
+nondegenerate at {lean}`x₀`, is the standard symplectic form in centered coordinates on a
 doubled Euclidean space of the same dimension. The diffeomorphism parametrizes the
-original space, sends zero to `x₀`, and is symplectic on a neighbourhood of zero.
-Only nondegeneracy at `x₀` is assumed; the original open set may be disconnected. -/
+original space, sends zero to {lean}`x₀`, and is symplectic on a neighbourhood of zero.
+Only nondegeneracy at {lean}`x₀` is assumed; the original open set may be disconnected. -/
 theorem exists_diffeomorph_eventually_fderiv_eq_stdSymplecticForm
     {ω : V → V [⋀^Fin 2]→L[ℝ] ℝ} {W : Set V} {x₀ : V} {r : ℕ∞} {n : ℕ}
     (hdim : Module.finrank ℝ V = 2 * n) (hr : 1 ≤ r) (hW : IsOpen W)
@@ -110,11 +113,11 @@ theorem exists_diffeomorph_eventually_fderiv_eq_stdSymplecticForm
         ContinuousLinearEquiv.coe_coe] using hpull'
     _ = stdSymplecticForm u v := he₀.apply u v
 
-/-- **A centered standard Darboux chart.** A closed `C^r` two-form nondegenerate at `x₀`
-is the pullback of the standard symplectic form by a chart sending `x₀` to zero.
+/-- *A centered standard Darboux chart.* A closed $`C^r` two-form nondegenerate at {lean}`x₀`
+is the pullback of the standard symplectic form by a chart sending {lean}`x₀` to zero.
 The chart extends to a diffeomorphism of the model spaces; the pullback identity
-is local near `x₀`. This is the chart-direction counterpart of
-`exists_diffeomorph_eventually_fderiv_eq_stdSymplecticForm`. -/
+is local near {lean}`x₀`. This is the chart-direction counterpart of
+{name}`exists_diffeomorph_eventually_fderiv_eq_stdSymplecticForm`. -/
 theorem exists_diffeomorph_eventually_stdSymplecticForm_fderiv_eq
     {ω : V → V [⋀^Fin 2]→L[ℝ] ℝ} {W : Set V} {x₀ : V} {r : ℕ∞} {n : ℕ}
     (hdim : Module.finrank ℝ V = 2 * n) (hr : 1 ≤ r) (hW : IsOpen W)

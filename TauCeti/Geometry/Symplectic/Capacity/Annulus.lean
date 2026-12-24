@@ -12,47 +12,53 @@ public import TauCeti.Topology.Homotopy.AddCircle
 import Mathlib.Analysis.Calculus.BumpFunction.InnerProduct
 import TauCeti.Analysis.SpecialFunctions.Complex.Arg
 import TauCeti.Geometry.Symplectic.Hamiltonian.Manifold.Naturality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The `π₁`-sensitive capacity of a planar annulus is infinite
+# The $`\pi_1`-sensitive capacity of a planar annulus is infinite
 
-On the complex line with its standard area form (`TauCeti.stdComplexSymplecticForm`), let `A` be
-the annulus `a < ‖w - p‖² < b`, `0 ≤ a`, about a point `p`. Its `π₁`-sensitive Hofer–Zehnder
-capacity `c°_HZ(A)`, in which only the fast periodic orbits contractible *in `A`* are excluded
-(`TauCeti.SmoothTwoForm.contractibleHZCapacity`), is infinite
-(`TauCeti.contractibleHZCapacity_annulus_eq_top`). More generally `c°_HZ(U; W) = ∞` whenever `U`
-contains an annulus `a < ‖w - p‖² < b`, `0 < b`, and `W` avoids `p`
-(`TauCeti.contractibleHZCapacity_eq_top_of_annulus_subset`).
+On the complex line with its standard area form ({name}`TauCeti.stdComplexSymplecticForm`), let $`A`
+be the annulus $`a < \|w - p\|^2 < b`, $`0 \le a`, about a point $`p`. Its $`\pi_1`-sensitive
+Hofer–Zehnder capacity $`c^{\circ}_{\mathrm{HZ}}(A)`, in which only the fast periodic orbits
+contractible _in $`A`_ are excluded ({name}`TauCeti.SmoothTwoForm.contractibleHZCapacity`), is
+infinite ({forward}`TauCeti.contractibleHZCapacity_annulus_eq_top`). More generally
+$`c^{\circ}_{\mathrm{HZ}}(U; W) = \infty` whenever $`U` contains an annulus $`a < \|w - p\|^2 < b`,
+$`0 < b`, and $`W` avoids $`p` ({forward}`TauCeti.contractibleHZCapacity_eq_top_of_annulus_subset`).
 
-The admissible Hamiltonians are radial bumps `N φ(‖w - p‖²)` (`TauCeti.radialHamiltonian`), with
-`φ` a smooth bump function supported in `(a, b)` and equal to `1` near the middle of the interval.
-Every orbit of a radial Hamiltonian turns rigidly around the circle about `p` on which it starts
-(`TauCeti.hamiltonianFlow_radialHamiltonian`). So a nonconstant periodic orbit turns a nonzero
-number of times around `p`, and its loop is not null-homotopic in any set avoiding `p`
-(`TauCeti.eq_of_periodic_of_nullhomotopic_radialHamiltonian`): the loop of directions of the orbit,
-seen from `p`, has an explicit angle function, and a null-homotopy away from `p` would give it the
-degree of a constant loop (`Circle.degree_eq_of_homotopy_div_norm`). The admissibility condition
-is therefore met whatever the height `N` of the bump, and the capacity is the supremum of the
-heights `N`.
+The admissible Hamiltonians are radial bumps $`N \varphi(\|w - p\|^2)`
+({name}`TauCeti.radialHamiltonian`), with $`\varphi` a smooth bump function supported in $`(a, b)`
+and equal to $`1` near the middle of the interval. Every orbit of a radial Hamiltonian turns rigidly
+around the circle about $`p` on which it starts ({name}`TauCeti.hamiltonianFlow_radialHamiltonian`).
+So a nonconstant periodic orbit turns a nonzero number of times around $`p`, and its loop is not
+null-homotopic in any set avoiding $`p`
+({forward}`TauCeti.eq_of_periodic_of_nullhomotopic_radialHamiltonian`): the loop of directions of
+the orbit, seen from $`p`, has an explicit angle function, and a null-homotopy away from $`p` would
+give it the degree of a constant loop ({name}`Circle.degree_eq_of_homotopy_div_norm`). The
+admissibility condition is therefore met whatever the height $`N` of the bump, and the capacity is
+the supremum of the heights $`N`.
 
-This is what makes the capacity `c°_HZ(W)` of a set, in which contractibility is tested in the set
-itself, fail to be monotone under inclusions: the annulus `A` lies in a disc, whose capacity is
-finite by the computation of Hofer and Zehnder (Chapter 3, not formalized here), while
-`c°_HZ(A) = ∞`. The capacity of a subset relative to a fixed ambient set, `c°_HZ(U; W)`, is
-monotone in `U` (`TauCeti.SmoothTwoForm.contractibleHZCapacity_mono`).
+This is what makes the capacity $`c^{\circ}_{\mathrm{HZ}}(W)` of a set, in which contractibility is
+tested in the set itself, fail to be monotone under inclusions: the annulus $`A` lies in a disc,
+whose capacity is finite by the computation of Hofer and Zehnder (Chapter 3, not formalized here),
+while $`c^{\circ}_{\mathrm{HZ}}(A) = \infty`. The capacity of a subset relative to a fixed ambient
+set, $`c^{\circ}_{\mathrm{HZ}}(U; W)`, is monotone in $`U`
+({name}`TauCeti.SmoothTwoForm.contractibleHZCapacity_mono`).
 
 ## Main results
 
-* `TauCeti.eq_of_periodic_of_nullhomotopic_radialHamiltonian`: a periodic orbit of a radial
+* {forward}`TauCeti.eq_of_periodic_of_nullhomotopic_radialHamiltonian`: a periodic orbit of a radial
   Hamiltonian whose loop is null-homotopic in a set avoiding the centre is constant.
-* `TauCeti.contractibleHZCapacity_eq_top_of_annulus_subset`: `c°_HZ(U; W) = ∞` when `U` contains an
-  annulus about `p` and `W` avoids `p`.
-* `TauCeti.contractibleHZCapacity_annulus_eq_top`: the `π₁`-sensitive capacity of an annulus is
-  infinite.
+* {forward}`TauCeti.contractibleHZCapacity_eq_top_of_annulus_subset`:
+  $`c^{\circ}_{\mathrm{HZ}}(U; W) = \infty` when $`U` contains an annulus about $`p` and $`W` avoids
+  $`p`.
+* {forward}`TauCeti.contractibleHZCapacity_annulus_eq_top`: the $`\pi_1`-sensitive capacity of an
+  annulus is infinite.
 
 ## References
 
-* H. Hofer, E. Zehnder, *Symplectic Invariants and Hamiltonian Dynamics*, Birkhäuser, 1994,
+* H. Hofer, E. Zehnder, _Symplectic Invariants and Hamiltonian Dynamics_, Birkhäuser, 1994,
   Chapter 3 (radial Hamiltonians and the capacity of the ball) and Section 4.1.
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Floer homology with DG coefficients.
   Applications to cotangent bundles*, arXiv:2404.07953, Definition 6.1 and the remarks after it.
@@ -69,11 +75,11 @@ namespace TauCeti
 
 /-! ### Periodic orbits of radial Hamiltonians wind around the centre -/
 
-/-- **Nonconstant periodic orbits of a radial Hamiltonian wind around the centre.** Let `γ` be a
-`T`-periodic solution, `T > 0`, of Hamilton's equations of the radial Hamiltonian
-`-G(‖w - p‖²) / 2` (`TauCeti.radialHamiltonian`) on the complex line, whose vector field is
-globally Lipschitz. If the loop `ℝ / Tℤ → W` that `γ` traces is null-homotopic in a set `W` not
-containing `p`, then `γ` is constant. -/
+/-- *Nonconstant periodic orbits of a radial Hamiltonian wind around the centre.* Let {lean}`γ` be a
+{lean}`T`-periodic solution, $`T > 0`, of Hamilton's equations of the radial Hamiltonian
+$`-G(\|w - p\|^2) / 2` ({name}`TauCeti.radialHamiltonian`) on the complex line, whose vector field
+is globally Lipschitz. If the loop $`\mathbb{R} / T\mathbb{Z} \to W` that {lean}`γ` traces is
+null-homotopic in a set {lean}`W` not containing {lean}`p`, then {lean}`γ` is constant. -/
 theorem eq_of_periodic_of_nullhomotopic_radialHamiltonian {G : ℝ → ℝ} {p : ℂ} {K : NNReal}
     (hX : LipschitzWith K
       (stdComplexSymplecticForm.hamiltonianVectorField (radialHamiltonian G p)))
@@ -131,23 +137,25 @@ theorem eq_of_periodic_of_nullhomotopic_radialHamiltonian {G : ℝ → ℝ} {p :
 
 /-! ### Radial bumps and the capacity of the annulus -/
 
-/-- The point `p + √s` lies at squared distance `s` from `p`. -/
+/-- The point $`p + \sqrt{s}` lies at squared distance {lean}`s` from {lean}`p`. -/
 private theorem norm_add_sqrt_sub_sq (p : ℂ) {s : ℝ} (hs : 0 ≤ s) :
     ‖p + (√s : ℂ) - p‖ ^ 2 = s := by
   simp [Real.sq_sqrt hs]
 
 variable {a b c : ℝ} (φ : ContDiffBump c)
 
-/-- The radial bump of height `N`, `w ↦ N φ(‖w - p‖²)`, as a radial Hamiltonian. -/
+/-- The radial bump of height {lean}`N`, $`w \mapsto N \varphi(\|w - p\|^2)`, as a radial
+Hamiltonian. -/
 private theorem radialHamiltonian_bump (p : ℂ) (N : ℝ) :
     radialHamiltonian (fun s ↦ -(2 * N * φ s)) p = fun w ↦ N * φ (‖w - p‖ ^ 2) := by
   funext w
   rw [radialHamiltonian_apply]
   ring
 
-/-- **Radial bumps are admissible.** For a bump function `φ` supported in `(a, b)`, `0 ≤ a`, and
-`N ≥ 0`, the radial Hamiltonian `N φ(‖w - p‖²)` is `HZ°`-admissible for the annulus
-`a < ‖w - p‖² < b` in every set `W` not containing `p`. -/
+/-- *Radial bumps are admissible.* For a bump function {lean}`φ` supported in $`(a, b)`, $`0 \le a`,
+and $`N \ge 0`, the radial Hamiltonian $`N \varphi(\|w - p\|^2)` is
+$`\mathrm{HZ}^{\circ}`-admissible for the annulus $`a < \|w - p\|^2 < b` in every set {lean}`W` not
+containing {lean}`p`. -/
 private theorem isContractibleHZAdmissible_radialBump (hφ : Metric.closedBall c φ.rOut ⊆ Ioo a b)
     (ha : 0 ≤ a) {N : ℝ} (hN : 0 ≤ N) {p : ℂ} {W : Set ℂ} (hW : p ∉ W) :
     stdComplexSymplecticForm.constSmooth.IsContractibleHZAdmissible W
@@ -201,8 +209,8 @@ private theorem isContractibleHZAdmissible_radialBump (hφ : Metric.closedBall c
     rw [SymplecticForm.hamiltonianVectorField_constSmooth] at h
     exact hasDerivAt_iff_hasFDerivAt.2 (hasMFDerivAt_iff_hasFDerivAt.1 h)
 
-/-- The maximum of the radial bump of height `N ≥ 0` is `N`, when the centre of `φ` is
-nonnegative. -/
+/-- The maximum of the radial bump of height $`N \ge 0` is {lean}`N`, when the centre of {lean}`φ`
+is nonnegative. -/
 private theorem iSup_radialHamiltonian_bump (hc : 0 ≤ c) (p : ℂ) {N : ℝ} (hN : 0 ≤ N) :
     ⨆ w, radialHamiltonian (fun s ↦ -(2 * N * φ s)) p w = N := by
   simp only [radialHamiltonian_bump]
@@ -212,10 +220,10 @@ private theorem iSup_radialHamiltonian_bump (hc : 0 ≤ c) (p : ℂ) {N : ℝ} (
     φ.one_of_mem_closedBall (Metric.mem_closedBall_self φ.rIn_pos.le), mul_one]
   exact hw
 
-/-- **A set containing an annulus has infinite `π₁`-sensitive capacity away from its centre.**
-On the complex line with its standard area form, if `U` contains the annulus
-`a < ‖w - p‖² < b`, with `0 < b`, and contractibility is tested in a set `W` not containing `p`,
-then `c°_HZ(U; W) = ∞`. -/
+/-- *A set containing an annulus has infinite $`\pi_1`-sensitive capacity away from its centre.* On
+the complex line with its standard area form, if {lean}`U` contains the annulus
+$`a < \|w - p\|^2 < b`, with $`0 < b`, and contractibility is tested in a set {lean}`W` not
+containing {lean}`p`, then $`c^{\circ}_{\mathrm{HZ}}(U; W) = \infty`. -/
 theorem contractibleHZCapacity_eq_top_of_annulus_subset {p : ℂ} (hab : a < b) (hb : 0 < b)
     {W U : Set ℂ} (hW : p ∉ W) (hU : (fun w ↦ ‖w - p‖ ^ 2) ⁻¹' Ioo a b ⊆ U) :
     stdComplexSymplecticForm.constSmooth.contractibleHZCapacity W U = ⊤ := by
@@ -235,8 +243,9 @@ theorem contractibleHZCapacity_eq_top_of_annulus_subset {p : ℂ} (hab : a < b) 
     ← iSup_radialHamiltonian_bump φ (by positivity) p N.coe_nonneg]
   exact hF.ofReal_iSup_le_contractibleHZCapacity
 
-/-- **The `π₁`-sensitive capacity of an annulus is infinite.** On the complex line with its
-standard area form, the annulus `A = {a < ‖w - p‖² < b}`, `0 ≤ a < b`, has `c°_HZ(A) = ∞`. -/
+/-- *The $`\pi_1`-sensitive capacity of an annulus is infinite.* On the complex line with its
+standard area form, the annulus $`A = \{a < \|w - p\|^2 < b\}`, $`0 \le a < b`, has
+$`c^{\circ}_{\mathrm{HZ}}(A) = \infty`. -/
 theorem contractibleHZCapacity_annulus_eq_top {p : ℂ} (ha : 0 ≤ a) (hab : a < b) :
     stdComplexSymplecticForm.constSmooth.contractibleHZCapacity
       ((fun w ↦ ‖w - p‖ ^ 2) ⁻¹' Ioo a b) ((fun w ↦ ‖w - p‖ ^ 2) ⁻¹' Ioo a b) = ⊤ :=

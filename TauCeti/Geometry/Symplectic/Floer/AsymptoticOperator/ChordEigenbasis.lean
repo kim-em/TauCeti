@@ -9,32 +9,38 @@ public import TauCeti.Analysis.ODE.BoundaryValue.Eigenbasis
 public import TauCeti.Geometry.Symplectic.Lagrangian.Basic
 import TauCeti.Geometry.Symplectic.AlmostComplex.Topology
 import TauCeti.Geometry.Symplectic.Lagrangian.CompatibleMetric
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The eigenbasis of `J d/dt` at transverse Lagrangian boundary conditions
+# The eigenbasis of $`J \frac{d}{dt}` at transverse Lagrangian boundary conditions
 
-Let `J` be an almost complex structure on a finite-dimensional real inner product space `V`,
-compatible with a symplectic form `ω` in the sense that `ω(v, J w) = ⟪v, w⟫`, and let `L₀`, `L₁` be
-transverse Lagrangian subspaces. The operator `J d/dt` on paths `[0, 1] → V` with `e 0 ∈ L₀` and
-`e 1 ∈ L₁` is the asymptotic operator of the constant Floer strip at a transverse intersection
-point of two Lagrangian submanifolds, in a unitary trivialization. This file shows that
-`L²((0, 1], V)` has a Hilbert basis of classical eigenfunctions of it with nonzero eigenvalues
-(`TauCeti.Floer.exists_hilbertBasis_hasDerivAt_eq_neg_smul`). It is the chord counterpart of
-`TauCeti.Floer.exists_hilbertBasis_asymptoticOperator_eq_smul` for loops.
+Let $`J` be an almost complex structure on a finite-dimensional real inner product space $`V`,
+compatible with a symplectic form $`\omega` in the sense that
+$`\omega(v, J w) = \langle v, w \rangle`, and let $`L_0`, $`L_1` be transverse Lagrangian subspaces.
+The operator $`J \frac{d}{dt}` on paths $`[0, 1] \to V` with $`e 0 \in L_0` and $`e 1 \in L_1` is
+the asymptotic operator of the constant Floer strip at a transverse intersection point of two
+Lagrangian submanifolds, in a unitary trivialization. This file shows that $`L^2((0, 1], V)` has a
+Hilbert basis of classical eigenfunctions of it with nonzero eigenvalues
+({forward}`TauCeti.Floer.exists_hilbertBasis_hasDerivAt_eq_neg_smul`). It is the chord counterpart
+of
+{name (scope := "TauCeti.Geometry.Symplectic.Floer.AsymptoticOperator.Eigenbasis")}`TauCeti.Floer.exists_hilbertBasis_asymptoticOperator_eq_smul`
+for loops.
 
-The eigenbasis is the case `A = 0` of the eigenbasis of `J (d/dt - A)` at a nondegenerate chord
-(`TauCeti.PathSobolev.exists_hilbertBasis_compLpL_comp_boundaryValueOperator_eq_smul`):
-transversality makes `d/dt` invertible
-(`TauCeti.PathSobolev.isInvertible_boundaryValueOperator_zero`), and an eigenvector `J e' = λ e`
-solves `e' = -λ J e`, so it is a classical solution
-(`TauCeti.PathSobolev.exists_hasDerivAt_and_valueL_ae_eq_of_derivL_eq`).
+The eigenbasis is the case $`A = 0` of the eigenbasis of $`J (\frac{d}{dt} - A)` at a nondegenerate
+chord ({name}`TauCeti.PathSobolev.exists_hilbertBasis_compLpL_comp_boundaryValueOperator_eq_smul`):
+transversality makes $`\frac{d}{dt}` invertible
+({name}`TauCeti.PathSobolev.isInvertible_boundaryValueOperator_zero`), and an eigenvector
+$`J e' = \lambda e` solves $`e' = -\lambda J e`, so it is a classical solution
+({name}`TauCeti.PathSobolev.exists_hasDerivAt_and_valueL_ae_eq_of_derivL_eq`).
 
 ## References
 
-* A. Floer, *Morse theory for Lagrangian intersections*, J. Differential Geom. **28** (1988),
-  513–547 (the operator `J d/dt` with Lagrangian boundary conditions and its spectrum).
-* J. Robbin and D. Salamon, *The spectral flow and the Maslov index*, Bull. London Math. Soc.
-  **27** (1995), 1–33 (the operators `J d/dt` with Lagrangian boundary conditions).
+* A. Floer, _Morse theory for Lagrangian intersections_, J. Differential Geom. *28* (1988),
+  513–547 (the operator $`J \frac{d}{dt}` with Lagrangian boundary conditions and its spectrum).
+* J. Robbin and D. Salamon, _The spectral flow and the Maslov index_, Bull. London Math. Soc.
+  *27* (1995), 1–33 (the operators $`J \frac{d}{dt}` with Lagrangian boundary conditions).
 -/
 
 public section
@@ -53,10 +59,11 @@ variable {ω : SymplecticForm V} {J : AlmostComplexStructure V} {L₀ L₁ : Sub
 
 local notation "μ₁" => (volume.restrict (Ioc (0 : ℝ) 1))
 
-/-- **Eigenfunctions of `J d/dt` at transverse Lagrangian boundary conditions.** With `J`
-compatible with `ω` and `L₀`, `L₁` transverse Lagrangian subspaces, `L²((0, 1], V)` has a Hilbert
-basis `b` of functions agreeing on `(0, 1]` with solutions of `e' = -λ J e` on the line, that is
-`J e' = λ e`, with `λ ≠ 0`, `e 0 ∈ L₀` and `e 1 ∈ L₁`. -/
+/-- *Eigenfunctions of $`J \frac{d}{dt}` at transverse Lagrangian boundary conditions.* With
+{lean}`J` compatible with {lean}`ω` and {lean}`L₀`, {lean}`L₁` transverse Lagrangian subspaces,
+$`L^2((0, 1], V)` has a Hilbert basis $`b` of functions agreeing on $`(0, 1]` with solutions of
+$`e' = -\lambda J e` on the line, that is $`J e' = \lambda e`, with $`\lambda \ne 0`, $`e 0 \in L_0`
+and $`e 1 \in L_1`. -/
 theorem exists_hilbertBasis_hasDerivAt_eq_neg_smul (hg : ∀ v w, ω v (J w) = ⟪v, w⟫)
     (hL₀ : ω.IsLagrangian L₀) (hL₁ : ω.IsLagrangian L₁) (hL : Disjoint L₀ L₁) :
     ∃ (ι : Type u) (b : HilbertBasis ι ℝ (Lp V 2 μ₁)) (e : ι → ℝ → V) (lam : ι → ℝ), ∀ i,

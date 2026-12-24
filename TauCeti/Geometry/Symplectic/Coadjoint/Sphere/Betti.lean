@@ -12,51 +12,61 @@ public import TauCeti.Geometry.Symplectic.Coadjoint.Sphere.DoubleCover
 
 import TauCeti.Geometry.Manifold.Morse.LocalDiffeomorph
 import TauCeti.Geometry.Manifold.Morse.ScalarComposition
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Heights and Betti numbers of the coadjoint spheres of `SU(2)`
+# Heights and Betti numbers of the coadjoint spheres of $`\operatorname{SU}(2)`
 
-Let `φ = TauCeti.SU2.toSO3 : SU(2) → SO(3)` be the double cover, with bijective differential `dφ`
-at the identity, and let `ν_m` be the functional on the Lie algebra of `SO(3)` given by `m ∈ ℝ³`
-(`TauCeti.specialOrthogonalThreeDualEquiv`). For `r ≠ 0` and a point `x₀` of the unit sphere
-`S² ⊂ ℝ³`, the coadjoint orbit `O = SU(2) ⧸ SU(2)_ν` of `ν = ν_(r x₀) ∘ dφ` is identified with `S²`
-by the diffeomorphism `Φ : [g] ↦ φ(g) x₀` (`TauCeti.SU2.coadjointOrbitSphereDiffeomorph`), and
-these orbits are all the nonzero coadjoint orbits of `SU(2)`. This file computes the Morse theory of
-the heights `f_X = ⟨μ, X⟩` of the orbit map `μ : O → 𝔰𝔲(2)*`, as the general theory of heights on
-coadjoint orbits of compact Lie groups predicts (`TauCeti.Geometry.Symplectic.Coadjoint.Height`).
+Let $`\varphi : \operatorname{SU}(2) \to \operatorname{SO}(3)` ({name}`TauCeti.SU2.toSO3`) be the
+double cover, with bijective differential $`d\varphi` at the identity, and let $`\nu_m` be the
+functional on the Lie algebra of $`\operatorname{SO}(3)` given by $`m \in \mathbb{R}^3`
+({name}`TauCeti.specialOrthogonalThreeDualEquiv`). For $`r \ne 0` and a point $`x_0` of the unit
+sphere $`S^2 \subset \mathbb{R}^3`, the coadjoint orbit
+$`O = \operatorname{SU}(2) / \operatorname{SU}(2)_{\nu}` of $`\nu = \nu_{r x_0} \circ d\varphi` is
+identified with $`S^2` by the diffeomorphism $`\Phi : [g] \mapsto \varphi(g) x_0`
+({name}`TauCeti.SU2.coadjointOrbitSphereDiffeomorph`), and these orbits are all the nonzero
+coadjoint orbits of $`\operatorname{SU}(2)`. This file computes the Morse theory of the heights
+$`f_X = \langle\mu, X\rangle` of the orbit map $`\mu : O \to \mathfrak{su}(2)^*`, as the general
+theory of heights on coadjoint orbits of compact Lie groups predicts
+({module}`TauCeti.Geometry.Symplectic.Coadjoint.Height`).
 
-* **The height is a linear height of the sphere.** Write `a ∈ ℝ³` for the rotation axis of
-  `dφ X`, so that `dφ X` is the infinitesimal rotation `a ⨯₃ ·`. Then
-  `f_X = ⟪Φ ·, r a⟫` (`TauCeti.SU2.orbitMap_coadjointRepresentation_apply_eq_inner`). For
-  `X ≠ 0` the vector `w = r a` is nonzero, and `f_X` is the positive multiple `‖w‖` of the height
-  `x ↦ ⟪x, w / ‖w‖⟫` of the sphere composed with `Φ`
-  (`exists_pos_orbitMap_coadjointRepresentation_apply_eq_smul_sphereHeight_comp`, in the
-  namespace `TauCeti.SU2`).
-* **Two critical points, of indices `0` and `2`.** Hence for `X ≠ 0` the height `f_X` is a Morse
-  function on `O` (`TauCeti.SU2.isMorse_orbitMap_coadjointRepresentation_apply`), with exactly one
-  critical point of index `0`, its minimum, one of index `2`, its maximum, and none of any other
-  index (`TauCeti.SU2.criticalCount_orbitMap_coadjointRepresentation_apply`).
-* **The Betti numbers are `(1, 0, 1)`.** Heights on coadjoint orbits of compact Lie groups are
+* *The height is a linear height of the sphere.* Write $`a \in \mathbb{R}^3` for the rotation axis
+  of $`d\varphi(X)`, so that $`d\varphi(X)` is the infinitesimal rotation $`a \times_3 \cdot`. Then
+  $`f_X = \langle \Phi(\cdot), r a \rangle`
+  ({forward}`TauCeti.SU2.orbitMap_coadjointRepresentation_apply_eq_inner`). For $`X \ne 0` the
+  vector $`w = r a` is nonzero, and $`f_X` is the positive multiple $`\|w\|` of the height
+  $`x \mapsto \langle x, w / \|w\| \rangle` of the sphere composed with $`\Phi`
+  ({forward (full := TauCeti.SU2.exists_pos_orbitMap_coadjointRepresentation_apply_eq_smul_sphereHeight_comp)}`exists_pos_orbitMap_coadjointRepresentation_apply_eq_smul_sphereHeight_comp`,
+  in the namespace {name}`TauCeti.SU2`).
+* *Two critical points, of indices $`0` and $`2`.* Hence for $`X \ne 0` the height $`f_X` is a Morse
+  function on $`O` ({forward}`TauCeti.SU2.isMorse_orbitMap_coadjointRepresentation_apply`), with
+  exactly one critical point of index $`0`, its minimum, one of index $`2`, its maximum, and none of
+  any other index ({forward}`TauCeti.SU2.criticalCount_orbitMap_coadjointRepresentation_apply`).
+* *The Betti numbers are $`(1, 0, 1)`.* Heights on coadjoint orbits of compact Lie groups are
   perfect Morse functions
-  (`Module.Dual.bettiNumber_quotient_stabilizer_coadjointRepresentation_eq_ncard`), so the Betti
-  numbers of `O` over every division ring `k` are `b₀ = b₂ = 1` and `bⱼ = 0` otherwise
-  (`TauCeti.SU2.bettiNumber_quotient_stabilizer_coadjointRepresentation`), the Betti numbers of
-  the sphere `S²` (`TauCeti.bettiNumber_sphere`).
+  ({name}`Module.Dual.bettiNumber_quotient_stabilizer_coadjointRepresentation_eq_ncard`), so the
+  Betti numbers of $`O` over every division ring $`k` are $`b_0 = b_2 = 1` and $`b_j = 0` otherwise
+  ({forward}`TauCeti.SU2.bettiNumber_quotient_stabilizer_coadjointRepresentation`), the Betti
+  numbers of the sphere $`S^2` ({name}`TauCeti.bettiNumber_sphere`).
 
 ## Main results
 
-* `TauCeti.SU2.orbitMap_coadjointRepresentation_apply_eq_inner`: the height `f_X` is `⟪Φ ·, r a⟫`.
-* `TauCeti.SU2.isMorse_orbitMap_coadjointRepresentation_apply`: for `X ≠ 0`, `f_X` is Morse.
-* `TauCeti.SU2.criticalCount_orbitMap_coadjointRepresentation_apply`: for `X ≠ 0`, `f_X` has one
-  critical point of index `0`, one of index `2` and no other.
-* `TauCeti.SU2.bettiNumber_quotient_stabilizer_coadjointRepresentation`: the Betti numbers of the
-  coadjoint orbit are `(1, 0, 1)`.
+* {forward}`TauCeti.SU2.orbitMap_coadjointRepresentation_apply_eq_inner`: the height $`f_X` is
+  $`\langle \Phi(\cdot), r a \rangle`.
+* {forward}`TauCeti.SU2.isMorse_orbitMap_coadjointRepresentation_apply`: for $`X \ne 0`, $`f_X` is
+  Morse.
+* {forward}`TauCeti.SU2.criticalCount_orbitMap_coadjointRepresentation_apply`: for $`X \ne 0`,
+  $`f_X` has one critical point of index $`0`, one of index $`2` and no other.
+* {forward}`TauCeti.SU2.bettiNumber_quotient_stabilizer_coadjointRepresentation`: the Betti numbers
+  of the coadjoint orbit are $`(1, 0, 1)`.
 
 ## References
 
-* R. Bott, *An application of the Morse theory to the topology of Lie-groups*, Bull. Soc. Math.
+* R. Bott, _An application of the Morse theory to the topology of Lie-groups_, Bull. Soc. Math.
   France 84 (1956), 251–281.
-* A. A. Kirillov, *Lectures on the Orbit Method*, Graduate Studies in Mathematics 64, AMS, 2004,
+* A. A. Kirillov, _Lectures on the Orbit Method_, Graduate Studies in Mathematics 64, AMS, 2004,
   Section 1.2.
 -/
 
@@ -93,9 +103,10 @@ local notation "Stab" => Representation.stabilizer (Lie.coadjointRepresentation 
 variable {r : ℝ} (hr : r ≠ 0) (x₀ : S²)
 
 include hr in
-/-- **The heights of a coadjoint sphere of `SU(2)` are linear heights of the sphere.** On the
-coadjoint orbit of `ν_(r x₀) ∘ dφ`, the height of `X` at `y` is `⟪Φ y, r a⟫`, where `Φ` is the
-diffeomorphism onto `S²` and `a` is the rotation axis of `dφ X`. -/
+/-- *The heights of a coadjoint sphere of $`\operatorname{SU}(2)` are linear heights of the sphere.*
+On the coadjoint orbit of $`\nu_{r x_0} \circ d\varphi`, the height of {lean}`X` at {lean}`y` is
+$`\langle \Phi(y), r a \rangle`, where $`\Phi` is the diffeomorphism onto $`S^2` and $`a` is the
+rotation axis of {lean}`dφ X`. -/
 theorem orbitMap_coadjointRepresentation_apply_eq_inner (X : GroupLieAlgebra I₂ SU2)
     (y : SU2 ⧸ Stab ((specialOrthogonalThreeDualEquiv (r • ofLp (x₀ : ℝ³))).comp dφ)) :
     (Lie.coadjointRepresentation ℝ I₂ SU2).orbitMap
@@ -107,10 +118,10 @@ theorem orbitMap_coadjointRepresentation_apply_eq_inner (X : GroupLieAlgebra I�
   simp [specialOrthogonalThreeDualEquiv_apply, EuclideanSpace.inner_eq_star_dotProduct]
 
 include hr in
-/-- **A nonzero height is a positive multiple of a sphere height.** For `X ≠ 0`, the height of `X`
-on the coadjoint orbit of `ν_(r x₀) ∘ dφ` is `c • (h_v ∘ Φ)` for some `c > 0` and a unit vector
-`v`, where `h_v x = ⟪x, v⟫` is the height of the sphere (`TauCeti.sphereHeight`) and `Φ` the
-diffeomorphism onto `S²`. -/
+/-- *A nonzero height is a positive multiple of a sphere height.* For $`X \ne 0`, the height of
+{lean}`X` on the coadjoint orbit of $`\nu_{r x_0} \circ d\varphi` is $`c \cdot (h_v \circ \Phi)` for
+some $`c > 0` and a unit vector $`v`, where $`h_v(x) = \langle x, v \rangle` is the height of the
+sphere ({name}`TauCeti.sphereHeight`) and $`\Phi` the diffeomorphism onto $`S^2`. -/
 theorem exists_pos_orbitMap_coadjointRepresentation_apply_eq_smul_sphereHeight_comp
     {X : GroupLieAlgebra I₂ SU2} (hX : X ≠ 0) :
     ∃ c : ℝ, 0 < c ∧ ∃ v : S²,
@@ -135,7 +146,7 @@ theorem exists_pos_orbitMap_coadjointRepresentation_apply_eq_smul_sphereHeight_c
   simp [sphereHeight_apply, inner_smul_right, hn.ne']
 
 include hr in
-/-- **Nonzero heights on a coadjoint sphere of `SU(2)` are Morse functions.** -/
+/-- *Nonzero heights on a coadjoint sphere of $`\operatorname{SU}(2)` are Morse functions.* -/
 theorem isMorse_orbitMap_coadjointRepresentation_apply {X : GroupLieAlgebra I₂ SU2} (hX : X ≠ 0) :
     IsMorse 𝓘(ℝ, Subgroup.QuotientModelSpace I₂
         (Stab ((specialOrthogonalThreeDualEquiv (r • ofLp (x₀ : ℝ³))).comp dφ)))
@@ -148,9 +159,10 @@ theorem isMorse_orbitMap_coadjointRepresentation_apply {X : GroupLieAlgebra I₂
     (coadjointOrbitSphereDiffeomorph hr x₀).isLocalDiffeomorph).const_smul hc.ne'
 
 include hr in
-/-- **A nonzero height on a coadjoint sphere of `SU(2)` has two critical points, of indices `0`
-and `2`.** For `X ≠ 0`, the height of `X` on the coadjoint orbit of `ν_(r x₀) ∘ dφ` has exactly one
-critical point of index `0`, one of index `2` and none of any other index. -/
+/-- *A nonzero height on a coadjoint sphere of $`\operatorname{SU}(2)` has two critical points, of
+indices $`0` and $`2`.* For $`X \ne 0`, the height of {lean}`X` on the coadjoint orbit of
+$`\nu_{r x_0} \circ d\varphi` has exactly one critical point of index $`0`, one of index $`2` and
+none of any other index. -/
 theorem criticalCount_orbitMap_coadjointRepresentation_apply {X : GroupLieAlgebra I₂ SU2}
     (hX : X ≠ 0) (j : ℕ) :
     criticalCount 𝓘(ℝ, Subgroup.QuotientModelSpace I₂
@@ -166,10 +178,10 @@ theorem criticalCount_orbitMap_coadjointRepresentation_apply {X : GroupLieAlgebr
     criticalCount_sphereHeight]
 
 include hr in
-/-- **The Betti numbers of a coadjoint sphere of `SU(2)` are `(1, 0, 1)`.** Over every division
-ring `k`, the coadjoint orbit of `ν_(r x₀) ∘ dφ`, for `r ≠ 0`, has `b₀ = b₂ = 1` and `bⱼ = 0` for
-every other `j`. These are the numbers of critical points of each index of a nonzero height, a
-perfect Morse function. -/
+/-- *The Betti numbers of a coadjoint sphere of $`\operatorname{SU}(2)` are $`(1, 0, 1)`.* Over
+every division ring {lean}`k`, the coadjoint orbit of $`\nu_{r x_0} \circ d\varphi`, for $`r \ne 0`,
+has $`b_0 = b_2 = 1` and $`b_j = 0` for every other {lean}`j`. These are the numbers of critical
+points of each index of a nonzero height, a perfect Morse function. -/
 theorem bettiNumber_quotient_stabilizer_coadjointRepresentation (k : Type) [DivisionRing k]
     (j : ℕ) :
     bettiNumber k (SU2 ⧸ Stab ((specialOrthogonalThreeDualEquiv (r • ofLp (x₀ : ℝ³))).comp dφ)) j =

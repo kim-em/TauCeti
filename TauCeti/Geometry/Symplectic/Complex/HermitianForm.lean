@@ -10,49 +10,52 @@ public import TauCeti.Geometry.Symplectic.Hermitian
 public import TauCeti.LinearAlgebra.BilinearForm.Complexification
 
 import Mathlib.Tactic.LinearCombination
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The induced Hermitian form on the `(1,0)`- and `(0,1)`-parts
+# The induced Hermitian form on the $`(1,0)`- and $`(0,1)`-parts
 
-Let `g` be a real bilinear form on `V` preserved by an almost complex structure `J`, and let
-`h (x, y) = g_ℂ (conj x, y)` be its sesquilinear complexification
-(`LinearMap.BilinForm.sesqComplexification`), the positive Hermitian form on `ℂ ⊗[ℝ] V` when `g`
-is a Euclidean metric. This file computes `h` on the decomposition `1 ⊗ v = v^(1,0) + v^(0,1)` of
-a real vector into its parts in the `i`- and `-i`-eigenspaces `W` and `W'` of the complexified
-complex structure:
+Let $`g` be a real bilinear form on $`V` preserved by an almost complex structure $`J`, and let
+$`h(x, y) = g_{\mathbb{C}}(\operatorname{conj}(x), y)` be its sesquilinear complexification
+({name}`LinearMap.BilinForm.sesqComplexification`), the positive Hermitian form on
+$`\mathbb{C} \otimes_{\mathbb{R}} V` when $`g` is a Euclidean metric. This file computes $`h` on the
+decomposition $`1 \otimes v = v^{1,0} + v^{0,1}` of a real vector into its parts in the $`i`- and
+$`-i`-eigenspaces $`W` and $`W'` of the complexified complex structure:
 
-* `W` and `W'` are `h`-orthogonal, a case of the `h`-orthogonality of eigenspaces of any
-  complexified `g`-preserving map
-  (`LinearMap.BilinForm.sesqComplexification_eq_zero_of_mem_eigenspace`);
-* `h (v^(1,0), w^(1,0)) = (g (v, w) - i g (v, J w)) / 2`, so for symmetric `g`,
-  `|v^(1,0)|² = h (v^(1,0), v^(1,0)) = g (v, v) / 2`.
+* $`W` and $`W'` are $`h`-orthogonal, a case of the $`h`-orthogonality of eigenspaces of any
+  complexified $`g`-preserving map
+  ({name}`LinearMap.BilinForm.sesqComplexification_eq_zero_of_mem_eigenspace`);
+* $`h (v^{1,0}, w^{1,0}) = (g (v, w) - i g (v, J w)) / 2`, so for symmetric $`g`,
+  $`|v^{1,0}|^2 = h (v^{1,0}, v^{1,0}) = g (v, v) / 2`.
 
-On the complex vector space `(V, J)` the Hermitian form `g (v, w) - i g (v, J w)`, conjugate-linear
-in its first argument, is therefore twice the pullback of `h|_W` along `v ↦ v^(1,0)`. For `g` the
-metric `ω (·, J ·)` of a `J`-invariant symplectic form `ω`, this form is
-`TauCeti.SymplecticForm.complexAssociatedForm`.
+On the complex vector space $`(V, J)` the Hermitian form $`g (v, w) - i g (v, J w)`,
+conjugate-linear in its first argument, is therefore twice the pullback of $`h|_W` along
+$`v \mapsto v^{1,0}`. For $`g` the metric $`\omega (\cdot, J \cdot)` of a $`J`-invariant symplectic
+form $`\omega`, this form is {name}`TauCeti.SymplecticForm.complexAssociatedForm`.
 
-In the geometric convention for spinors, `Q (v) = -g (v, v)`, the isotropic subspace `W` carries
-the exterior model `⋀ W` of the spinor module of `(V, g, J)`, and the restriction of `h` to `W`
-is the Hermitian metric on `W` that induces a Hermitian metric on that model.
+In the geometric convention for spinors, $`Q(v) = -g(v, v)`, the isotropic subspace $`W` carries the
+exterior model $`\bigwedge W` of the spinor module of $`(V, g, J)`, and the restriction of $`h` to
+$`W` is the Hermitian metric on $`W` that induces a Hermitian metric on that model.
 
 ## Main results
 
-* `TauCeti.AlmostComplexStructure.sesqComplexification_eq_zero_of_mem_eigenspace_I_of_mem_neg_I`:
-  `W` and `W'` are `h`-orthogonal.
-* `TauCeti.AlmostComplexStructure.sesqComplexification_holomorphicPart_holomorphicPart`:
-  `h (v^(1,0), w^(1,0)) = (g (v, w) - i g (v, J w)) / 2`.
-* `TauCeti.AlmostComplexStructure.sesqComplexification_holomorphicPart_self`:
-  `h (v^(1,0), v^(1,0)) = g (v, v) / 2`.
-* `TauCeti.SymplecticForm.Invariant.complexAssociatedForm_eq_two_mul_sesqComplexification`: the
-  Hermitian form of a `J`-invariant symplectic form is twice the pullback of `h` along
-  `v ↦ v^(1,0)`.
+* {forward}`TauCeti.AlmostComplexStructure.sesqComplexification_eq_zero_of_mem_eigenspace_I_of_mem_neg_I`:
+  $`W` and $`W'` are $`h`-orthogonal.
+* {forward}`TauCeti.AlmostComplexStructure.sesqComplexification_holomorphicPart_holomorphicPart`:
+  $`h (v^{1,0}, w^{1,0}) = (g (v, w) - i g (v, J w)) / 2`.
+* {forward}`TauCeti.AlmostComplexStructure.sesqComplexification_holomorphicPart_self`:
+  $`h (v^{1,0}, v^{1,0}) = g (v, v) / 2`.
+* {forward}`TauCeti.SymplecticForm.Invariant.complexAssociatedForm_eq_two_mul_sesqComplexification`:
+  the Hermitian form of a $`J`-invariant symplectic form is twice the pullback of $`h` along
+  $`v \mapsto v^{1,0}`.
 
 ## References
 
-* H. B. Lawson and M.-L. Michelsohn, *Spin Geometry* (1989), Chapter I §5, for the Hermitian
+* H. B. Lawson and M.-L. Michelsohn, _Spin Geometry_ (1989), Chapter I §5, for the Hermitian
   metric on the isotropic subspace of a complex structure.
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, Section 2.1, for the
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, Section 2.1, for the
   Hermitian form of a compatible pair.
 -/
 
@@ -67,10 +70,10 @@ namespace TauCeti.AlmostComplexStructure
 variable {V : Type*} [AddCommGroup V] [Module ℝ V] (J : AlmostComplexStructure V)
   {g : BilinForm ℝ V}
 
-/-! ### Orthogonality of the `(1,0)`- and `(0,1)`-parts -/
+/-! ### Orthogonality of the $`(1,0)`- and $`(0,1)`-parts -/
 
-/-- **The `i`- and `-i`-eigenspaces of the complexified complex structure are orthogonal for the
-induced Hermitian form.** -/
+/-- *The $`i`- and $`-i`-eigenspaces of the complexified complex structure are orthogonal for the
+induced Hermitian form.* -/
 theorem sesqComplexification_eq_zero_of_mem_eigenspace_I_of_mem_neg_I
     (hgJ : ∀ v w, g (J v) (J w) = g v w) {x y : ℂ ⊗[ℝ] V}
     (hx : x ∈ eigenspace (J.toLinearMap.baseChange ℂ) Complex.I)
@@ -79,7 +82,7 @@ theorem sesqComplexification_eq_zero_of_mem_eigenspace_I_of_mem_neg_I
   g.sesqComplexification_eq_zero_of_mem_eigenspace hgJ
     (by rw [Complex.conj_I, neg_mul_neg, Complex.I_mul_I]; norm_num) hx hy
 
-/-- The `(1,0)`-part of one real vector is orthogonal to the `(0,1)`-part of another for the
+/-- The $`(1,0)`-part of one real vector is orthogonal to the $`(0,1)`-part of another for the
 induced Hermitian form. -/
 @[simp]
 theorem sesqComplexification_holomorphicPart_antiholomorphicPart
@@ -89,7 +92,7 @@ theorem sesqComplexification_holomorphicPart_antiholomorphicPart
     (J.holomorphicPart_mem_eigenspace_baseChange_I v)
     (J.antiholomorphicPart_mem_eigenspace_baseChange_neg_I w)
 
-/-- The `(0,1)`-part of one real vector is orthogonal to the `(1,0)`-part of another for the
+/-- The $`(0,1)`-part of one real vector is orthogonal to the $`(1,0)`-part of another for the
 induced Hermitian form. -/
 @[simp]
 theorem sesqComplexification_antiholomorphicPart_holomorphicPart
@@ -102,8 +105,8 @@ theorem sesqComplexification_antiholomorphicPart_holomorphicPart
 
 /-! ### The induced Hermitian form on the parts -/
 
-/-- **The induced Hermitian form on `(1,0)`-parts**:
-`h (v^(1,0), w^(1,0)) = (g (v, w) - i g (v, J w)) / 2`. -/
+/-- *The induced Hermitian form on $`(1,0)`-parts*:
+$`h (v^{1,0}, w^{1,0}) = (g (v, w) - i g (v, J w)) / 2`. -/
 theorem sesqComplexification_holomorphicPart_holomorphicPart
     (hgJ : ∀ v w, g (J v) (J w) = g v w) (v w : V) :
     g.sesqComplexification (J.holomorphicPart v) (J.holomorphicPart w) =
@@ -115,9 +118,9 @@ theorem sesqComplexification_holomorphicPart_holomorphicPart
     Complex.ofReal_neg]
   linear_combination (-(2⁻¹ : ℂ) * 2⁻¹ * (g v w : ℂ)) * Complex.I_mul_I
 
-/-- **The induced Hermitian form on `(0,1)`-parts**:
-`h (v^(0,1), w^(0,1)) = (g (v, w) + i g (v, J w)) / 2`, the conjugate of its value on the
-`(1,0)`-parts. -/
+/-- *The induced Hermitian form on $`(0,1)`-parts*:
+$`h (v^{0,1}, w^{0,1}) = (g (v, w) + i g (v, J w)) / 2`, the conjugate of its value on the
+$`(1,0)`-parts. -/
 theorem sesqComplexification_antiholomorphicPart_antiholomorphicPart
     (hgJ : ∀ v w, g (J v) (J w) = g v w) (v w : V) :
     g.sesqComplexification (J.antiholomorphicPart v) (J.antiholomorphicPart w) =
@@ -127,17 +130,17 @@ theorem sesqComplexification_antiholomorphicPart_antiholomorphicPart
     J.sesqComplexification_holomorphicPart_holomorphicPart hgJ]
   simp [Complex.conj_I, Complex.conj_ofReal, sub_eq_add_neg, map_ofNat]
 
-/-- **The squared norm of the `(1,0)`-part** of a real vector is half the square of the vector:
-`h (v^(1,0), v^(1,0)) = g (v, v) / 2`, that is `|v^(1,0)|² = |v|² / 2` for a Euclidean
-metric `g`. -/
+/-- *The squared norm of the $`(1,0)`-part* of a real vector is half the square of the vector:
+$`h (v^{1,0}, v^{1,0}) = g (v, v) / 2`, that is $`|v^{1,0}|^2 = |v|^2 / 2` for a Euclidean
+metric {lean}`g`. -/
 theorem sesqComplexification_holomorphicPart_self (hg : g.IsSymm)
     (hgJ : ∀ v w, g (J v) (J w) = g v w) (v : V) :
     g.sesqComplexification (J.holomorphicPart v) (J.holomorphicPart v) = 2⁻¹ * (g v v : ℂ) := by
   rw [J.sesqComplexification_holomorphicPart_holomorphicPart hgJ,
     J.bilinForm_apply_apply_self_eq_zero hg hgJ, Complex.ofReal_zero, mul_zero, sub_zero]
 
-/-- **The squared norm of the `(0,1)`-part** of a real vector is half the square of the vector:
-`h (v^(0,1), v^(0,1)) = g (v, v) / 2`. -/
+/-- *The squared norm of the $`(0,1)`-part* of a real vector is half the square of the vector:
+$`h (v^{0,1}, v^{0,1}) = g (v, v) / 2`. -/
 theorem sesqComplexification_antiholomorphicPart_self (hg : g.IsSymm)
     (hgJ : ∀ v w, g (J v) (J w) = g v w) (v : V) :
     g.sesqComplexification (J.antiholomorphicPart v) (J.antiholomorphicPart v) =
@@ -152,9 +155,9 @@ namespace TauCeti.SymplecticForm
 variable {V : Type*} [AddCommGroup V] [Module ℝ V] {ω : SymplecticForm V}
   {J : AlmostComplexStructure V}
 
-/-- **The Hermitian form of a `J`-invariant symplectic form is twice the pullback of the induced
-Hermitian form along `v ↦ v^(1,0)`**: with `g = ω (·, J ·)` and `h` its sesquilinear
-complexification, `ω (v, J w) + i ω (v, w) = 2 h (v^(1,0), w^(1,0))`. -/
+/-- *The Hermitian form of a {lean}`J`-invariant symplectic form is twice the pullback of the
+induced Hermitian form along $`v \mapsto v^{1,0}`*: with $`g = \omega (\cdot, J \cdot)` and $`h` its
+sesquilinear complexification, $`\omega (v, J w) + i \omega (v, w) = 2 h (v^{1,0}, w^{1,0})`. -/
 theorem Invariant.complexAssociatedForm_eq_two_mul_sesqComplexification (hinv : ω.Invariant J)
     (v w : V) :
     ω.complexAssociatedForm J v w =

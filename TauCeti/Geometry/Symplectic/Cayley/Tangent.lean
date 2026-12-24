@@ -11,67 +11,71 @@ public import TauCeti.Analysis.Calculus.Deriv.BoundedReparametrization
 public import TauCeti.Topology.Algebra.Module.BilinearForm
 import TauCeti.Analysis.Calculus.ContinuousLinearMapInverse
 import TauCeti.Geometry.Symplectic.Transport
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tangent conditions for variations of tame and compatible complex structures
 
-Transversality arguments for pseudoholomorphic curves and Floer trajectories vary the almost
-complex structure, possibly depending on a point of the domain. A variation of a complex
-structure `J` on a finite-dimensional real vector space `V` is the velocity `Y = J'(0)` of a
-family of complex structures through `J`. Differentiating `J² = -1` gives the linear condition
-`Y J + J Y = 0`. For a family of `ω`-compatible structures, differentiating the invariance
-`ω(J v, J w) = ω(v, w)` shows that `Y` is moreover skew-adjoint for `ω`:
-`ω(Y v, w) + ω(v, Y w) = 0`. Tameness is an open condition and imposes nothing further, so the
-two conditions differ: tame variations only anticommute with `J`, while compatible variations
-are also skew-adjoint.
+Transversality arguments for pseudoholomorphic curves and Floer trajectories vary the almost complex
+structure, possibly depending on a point of the domain. A variation of a complex structure $`J` on a
+finite-dimensional real vector space $`V` is the velocity $`Y = J'(0)` of a family of complex
+structures through $`J`. Differentiating $`J^2 = -1` gives the linear condition $`Y J + J Y = 0`.
+For a family of $`\omega`-compatible structures, differentiating the invariance
+$`\omega(J v, J w) = \omega(v, w)` shows that $`Y` is moreover skew-adjoint for $`\omega`:
+$`\omega(Y v, w) + \omega(v, Y w) = 0`. Tameness is an open condition and imposes nothing further,
+so the two conditions differ: tame variations only anticommute with $`J`, while compatible
+variations are also skew-adjoint.
 
 The two linear spaces of endomorphisms are defined algebraically in
-`TauCeti.Geometry.Symplectic.AlmostComplex`:
+{module}`TauCeti.Geometry.Symplectic.AlmostComplex`:
 
-* `TauCeti.AlmostComplexStructure.tangentSpace J`: the `Y` with `Y J + J Y = 0`;
-* `TauCeti.SymplecticForm.compatibleTangentSpace ω J`: the `Y` in it that are also
-  skew-adjoint for `ω`.
+* {forward}`TauCeti.AlmostComplexStructure.tangentSpace` of $`J`: the $`Y` with $`Y J + J Y = 0`;
+* {name}`TauCeti.SymplecticForm.compatibleTangentSpace` of $`\omega` and $`J`: the $`Y` in it
+  that are also skew-adjoint for $`\omega`.
 
 This file proves that they are exactly the velocities of curves of tame, respectively compatible,
 structures:
 
-* `TauCeti.AlmostComplexStructure.mem_tangentSpace_of_hasFDerivAt`,
-  `TauCeti.AlmostComplexStructure.fderiv_mem_tangentSpace`: every directional derivative
+* {forward}`TauCeti.AlmostComplexStructure.mem_tangentSpace_of_hasFDerivAt`,
+  {forward}`TauCeti.AlmostComplexStructure.fderiv_mem_tangentSpace`: every directional derivative
   of a family of complex structures, over any normed parameter space, satisfies
-  `Y J + J Y = 0` (where the family is not differentiable its derivative is zero).
-* `TauCeti.SymplecticForm.mem_compatibleTangentSpace_of_hasFDerivAt`: if the family preserves
-  `ω` near the base point, its directional derivatives lie in the compatible tangent space.
-* `TauCeti.SymplecticForm.Compatible.exists_contDiff_hasDerivAt`: conversely, every `Y` in the
-  compatible tangent space of a compatible `J` is the velocity at `0` of a curve of compatible
-  structures through `J` that is defined and analytic on the whole real line. The curve is the
-  inverse Cayley chart of `TauCeti.SymplecticForm.Compatible.compatibleCayleyEquiv` along a
-  bounded reparametrization of the line through `-(1/2) J Y`.
-* `TauCeti.SymplecticForm.Tames.exists_contDiff_hasDerivAt`: every `Y` anticommuting with a
-  tame `J` is the velocity at `0` of an analytic curve of tame structures through `J`, obtained by
-  conjugating `J` by `1 + φ(t) Z` with `Z = -(1/2) Y J`.
-* `TauCeti.SymplecticForm.Compatible.mem_compatibleTangentSpace_iff_exists_hasDerivAt` and
-  `TauCeti.SymplecticForm.Tames.mem_tangentSpace_iff_exists_hasDerivAt`: the resulting
+  $`Y J + J Y = 0` (where the family is not differentiable its derivative is zero).
+* {forward}`TauCeti.SymplecticForm.mem_compatibleTangentSpace_of_hasFDerivAt`: if the family
+  preserves $`\omega` near the base point, its directional derivatives lie in the compatible tangent
+  space.
+* {forward}`TauCeti.SymplecticForm.Compatible.exists_contDiff_hasDerivAt`: conversely, every $`Y` in
+  the compatible tangent space of a compatible $`J` is the velocity at $`0` of a curve of compatible
+  structures through $`J` that is defined and analytic on the whole real line. The curve is the
+  inverse Cayley chart of {name}`TauCeti.SymplecticForm.Compatible.compatibleCayleyEquiv` along a
+  bounded reparametrization of the line through $`-\frac{1}{2} J Y`.
+* {forward}`TauCeti.SymplecticForm.Tames.exists_contDiff_hasDerivAt`: every $`Y` anticommuting with
+  a tame $`J` is the velocity at $`0` of an analytic curve of tame structures through $`J`, obtained
+  by conjugating $`J` by $`1 + \varphi(t) Z` with $`Z = -\frac{1}{2} Y J`.
+* {forward}`TauCeti.SymplecticForm.Compatible.mem_compatibleTangentSpace_iff_exists_hasDerivAt` and
+  {forward}`TauCeti.SymplecticForm.Tames.mem_tangentSpace_iff_exists_hasDerivAt`: the resulting
   characterizations of the two tangent spaces.
 
 The curves are defined on the whole real line by composing a line with the bounded
-reparametrization `TauCeti.exists_contDiff_hasDerivAt_abs_le`.
+reparametrization {name}`TauCeti.exists_contDiff_hasDerivAt_abs_le`.
 
-The companion algebraic statement, in `TauCeti.Geometry.Symplectic.AlmostComplex`, is that
-compatible variations reach every vector at every nonzero vector: for `ξ ≠ 0` and any
-`η` there is `Y` in the compatible tangent space with `Y ξ = η`
-(`TauCeti.SymplecticForm.Compatible.exists_mem_compatibleTangentSpace_apply_eq`). In the
-linearization of the Floer operator `∂_s u - X_{K_s} + J (∂_t u - X_{K_t})`, a variation `Y` of
-`J` contributes the term `Y (∂_t u - X_{K_t})`. So this is the pointwise range statement for
-variations of the almost complex structure at points where the perturbed derivative is nonzero.
-Unlike Hamiltonian variations, these variations multiply the perturbed derivative and reach
-nothing at its zeros.
+The companion algebraic statement, in {module}`TauCeti.Geometry.Symplectic.AlmostComplex`, is that
+compatible variations reach every vector at every nonzero vector: for $`\xi \ne 0` and any $`\eta`
+there is $`Y` in the compatible tangent space with $`Y \xi = \eta`
+({name}`TauCeti.SymplecticForm.Compatible.exists_mem_compatibleTangentSpace_apply_eq`). In the
+linearization of the Floer operator $`\partial_s u - X_{K_s} + J (\partial_t u - X_{K_t})`, a
+variation $`Y` of $`J` contributes the term $`Y (\partial_t u - X_{K_t})`. So this is the pointwise
+range statement for variations of the almost complex structure at points where the perturbed
+derivative is nonzero. Unlike Hamiltonian variations, these variations multiply the perturbed
+derivative and reach nothing at its zeros.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, 2nd ed., AMS
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, 2nd ed., AMS
   Colloquium Publications 52, 2012, Section 3.2 (the tangent space of the space of compatible
   almost complex structures and the values of its elements at a nonzero vector).
-* D. McDuff and D. Salamon, *Introduction to Symplectic Topology*, 3rd ed., Oxford University
+* D. McDuff and D. Salamon, _Introduction to Symplectic Topology_, 3rd ed., Oxford University
   Press, 2017, Section 2.5 (the Cayley chart on compatible complex structures).
 -/
 
@@ -89,9 +93,9 @@ variable {V P : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensi
   [NormedAddCommGroup P] [NormedSpace ℝ P]
   {J : P → AlmostComplexStructure V} {x : P} {F' : P →L[ℝ] V →L[ℝ] V}
 
-/-- **Velocities of complex structures anticommute with them.** If a family of complex
-structures is differentiable at `x`, as a family of continuous endomorphisms, then each of its
-directional derivatives `Y` satisfies `Y J + J Y = 0` at `J = J x`. -/
+/-- *Velocities of complex structures anticommute with them.* If a family of complex
+structures is differentiable at {lean}`x`, as a family of continuous endomorphisms, then each of its
+directional derivatives $`Y` satisfies $`Y J + J Y = 0` at $`J = J(x)`. -/
 theorem mem_tangentSpace_of_hasFDerivAt
     (hF : HasFDerivAt (fun p => LinearMap.toContinuousLinearMap (J p).toLinearMap) F' x)
     (h : P) : (F' h : Module.End ℝ V) ∈ (J x).tangentSpace := by
@@ -112,9 +116,9 @@ theorem mem_tangentSpace_of_hasFDerivAt
   rw [eq_neg_iff_add_eq_zero, add_comm]
   exact hv
 
-/-- **Derivatives of complex structures anticommute with them.** Every directional derivative at
-`x` of a family of complex structures, as a family of continuous endomorphisms, satisfies
-`Y J + J Y = 0` at `J = J x`. No differentiability is assumed: where the family is not
+/-- *Derivatives of complex structures anticommute with them.* Every directional derivative at
+{lean}`x` of a family of complex structures, as a family of continuous endomorphisms, satisfies
+$`Y J + J Y = 0` at $`J = J(x)`. No differentiability is assumed: where the family is not
 differentiable its derivative is zero. -/
 theorem fderiv_mem_tangentSpace (x h : P) :
     (fderiv ℝ (fun p => LinearMap.toContinuousLinearMap (J p).toLinearMap) x h :
@@ -131,9 +135,9 @@ variable {V P : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensi
   [NormedAddCommGroup P] [NormedSpace ℝ P]
   {ω : SymplecticForm V} {J : P → AlmostComplexStructure V} {x : P} {F' : P →L[ℝ] V →L[ℝ] V}
 
-/-- **Velocities of compatible structures.** If a family of complex structures preserving `ω`
-near `x` is differentiable at `x`, as a family of continuous endomorphisms, then each of its
-directional derivatives lies in the compatible tangent space at `J x`. -/
+/-- *Velocities of compatible structures.* If a family of complex structures preserving {lean}`ω`
+near {lean}`x` is differentiable at {lean}`x`, as a family of continuous endomorphisms, then each of
+its directional derivatives lies in the compatible tangent space at {lean}`J x`. -/
 theorem mem_compatibleTangentSpace_of_hasFDerivAt (hJ : ∀ᶠ p in 𝓝 x, ω.Invariant (J p))
     (hF : HasFDerivAt (fun p => LinearMap.toContinuousLinearMap (J p).toLinearMap) F' x)
     (h : P) : (F' h : Module.End ℝ V) ∈ ω.compatibleTangentSpace (J x) := by
@@ -160,7 +164,7 @@ theorem mem_compatibleTangentSpace_of_hasFDerivAt (hJ : ∀ᶠ p in 𝓝 x, ω.I
 
 /-! ### Curves of compatible and tame structures with prescribed velocity -/
 
-/-- Small multiples of a coordinate of the compatible Cayley ball of a compatible `J` lie in
+/-- Small multiples of a coordinate of the compatible Cayley ball of a compatible {lean}`J` lie in
 that ball. -/
 private theorem Compatible.exists_pos_smul_mem_compatibleCayleyBall
     {J : AlmostComplexStructure V} (h : ω.Compatible J) {C : Module.End ℝ V}
@@ -194,9 +198,9 @@ private theorem Compatible.exists_pos_smul_mem_compatibleCayleyBall
     simp only [LinearMap.smul_apply, map_smul, LinearMap.smul_apply, smul_eq_mul]
     rw [this]
 
-/-- **Every compatible variation is a velocity.** For an `ω`-compatible `J` and `Y` in the
-compatible tangent space at `J`, there is a curve of `ω`-compatible structures through `J`,
-defined and analytic on the whole real line, with velocity `Y` at `0`. -/
+/-- *Every compatible variation is a velocity.* For an {lean}`ω`-compatible {lean}`J` and {lean}`Y`
+in the compatible tangent space at {lean}`J`, there is a curve of {lean}`ω`-compatible structures
+through {lean}`J`, defined and analytic on the whole real line, with velocity {lean}`Y` at $`0`. -/
 theorem Compatible.exists_contDiff_hasDerivAt {J : AlmostComplexStructure V}
     (h : ω.Compatible J) {Y : V →L[ℝ] V}
     (hY : (Y : Module.End ℝ V) ∈ ω.compatibleTangentSpace J) :
@@ -253,9 +257,9 @@ theorem Compatible.exists_contDiff_hasDerivAt {J : AlmostComplexStructure V}
     linear_combination (norm := module) heq
   rwa [hY'] at hG
 
-/-- **The compatible tangent space consists of velocities.** For an `ω`-compatible `J`, a
-continuous endomorphism `Y` lies in the compatible tangent space at `J` exactly when it is the
-velocity at `0` of a curve of `ω`-compatible structures through `J`. -/
+/-- *The compatible tangent space consists of velocities.* For an {lean}`ω`-compatible {lean}`J`, a
+continuous endomorphism {lean}`Y` lies in the compatible tangent space at {lean}`J` exactly when it
+is the velocity at $`0` of a curve of {lean}`ω`-compatible structures through {lean}`J`. -/
 theorem Compatible.mem_compatibleTangentSpace_iff_exists_hasDerivAt
     {J : AlmostComplexStructure V} (h : ω.Compatible J) {Y : V →L[ℝ] V} :
     (Y : Module.End ℝ V) ∈ ω.compatibleTangentSpace J ↔
@@ -269,9 +273,9 @@ theorem Compatible.mem_compatibleTangentSpace_iff_exists_hasDerivAt
       (Eventually.of_forall fun t => (hc t).invariant) hd.hasFDerivAt 1
 
 
-/-- Conjugating a tame structure by an endomorphism close to the identity keeps it tame: for
-small multiples `s Z` of a fixed `Z`, the endomorphism `1 + s Z` is invertible (`‖s Z‖ < 1`) and
-`ω((1 + s Z) w, (1 + s Z) J w)` is positive for `w ≠ 0`. -/
+/-- Conjugating a tame structure by an endomorphism close to the identity keeps it tame: for small
+multiples $`s Z` of a fixed {lean}`Z`, the endomorphism $`1 + s Z` is invertible ($`\|s Z\| < 1`)
+and $`\omega((1 + s Z) w, (1 + s Z) J w)` is positive for $`w \ne 0`. -/
 private theorem Tames.exists_pos_norm_smul_lt_one_and_pos {J : AlmostComplexStructure V}
     (h : ω.Tames J) (Z : V →L[ℝ] V) :
     ∃ ε > 0, ∀ s : ℝ, |s| ≤ ε → ‖s • Z‖ < 1 ∧
@@ -309,8 +313,10 @@ private theorem Tames.exists_pos_norm_smul_lt_one_and_pos {J : AlmostComplexStru
 
 
 omit [FiniteDimensional ℝ V] in
-/-- If `P` is invertible and `ω(P w, P (Jc w)) > 0` for every nonzero `w`, then
-`ω(v, (P Jc P⁻¹) v) > 0` for every nonzero `v`, i.e. `ω` tames the conjugate `P Jc P⁻¹`. -/
+/-- If {lean}`P` is invertible and $`\omega(P w, P(Jc(w))) > 0` for every nonzero $`w`, then
+$`\omega(v, (P\, Jc\, P^{-1}) v) > 0` for every nonzero {lean}`v`, i.e. {lean}`ω` tames the
+conjugate $`P\, Jc\, P^{-1}`.
+-/
 private theorem pos_apply_mul_mul_ringInverse {Jc P : V →L[ℝ] V} (hP : IsUnit P)
     (hpos : ∀ w, w ≠ 0 → 0 < ω (P w) (P (Jc w))) {v : V} (hv : v ≠ 0) :
     0 < ω v ((P * Jc * Ring.inverse P) v) := by
@@ -328,10 +334,11 @@ private theorem pos_apply_mul_mul_ringInverse {Jc P : V →L[ℝ] V} (hP : IsUni
   rw [hKv, hvw]
   exact hpos w hw
 
-/-- **Every tame variation is a velocity.** For an `ω`-tame `J` and a continuous endomorphism
-`Y` anticommuting with `J`, there is a curve of `ω`-tame structures through `J`, defined and
-analytic on the whole real line, with velocity `Y` at `0`. The curve conjugates `J` by
-`1 + φ(t) Z` with `Z = -(1/2) Y J` and a bounded reparametrization `φ`. -/
+/-- *Every tame variation is a velocity.* For an {lean}`ω`-tame {lean}`J` and a continuous
+endomorphism {lean}`Y` anticommuting with {lean}`J`, there is a curve of {lean}`ω`-tame structures
+through {lean}`J`, defined and analytic on the whole real line, with velocity {lean}`Y` at $`0`. The
+curve conjugates {lean}`J` by $`1 + \varphi(t) Z` with $`Z = -\frac{1}{2} Y J` and a bounded
+reparametrization $`\varphi`. -/
 theorem Tames.exists_contDiff_hasDerivAt {J : AlmostComplexStructure V} (h : ω.Tames J)
     {Y : V →L[ℝ] V} (hY : (Y : Module.End ℝ V) ∈ J.tangentSpace) :
     ∃ c : ℝ → AlmostComplexStructure V, (∀ t, ω.Tames (c t)) ∧ c 0 = J ∧
@@ -389,9 +396,9 @@ theorem Tames.exists_contDiff_hasDerivAt {J : AlmostComplexStructure V} (h : ω.
     exact neg_half_smul_mul_mul_sub_mul_eq hJJ hYJ
   rwa [hK'] at hK
 
-/-- **The tangent space at a tame structure consists of velocities.** For an `ω`-tame `J`, a
-continuous endomorphism `Y` anticommutes with `J` exactly when it is the velocity at `0` of a
-curve of `ω`-tame structures through `J`. -/
+/-- *The tangent space at a tame structure consists of velocities.* For an {lean}`ω`-tame {lean}`J`,
+a continuous endomorphism {lean}`Y` anticommutes with {lean}`J` exactly when it is the velocity at
+$`0` of a curve of {lean}`ω`-tame structures through {lean}`J`. -/
 theorem Tames.mem_tangentSpace_iff_exists_hasDerivAt {J : AlmostComplexStructure V}
     (h : ω.Tames J) {Y : V →L[ℝ] V} :
     (Y : Module.End ℝ V) ∈ J.tangentSpace ↔

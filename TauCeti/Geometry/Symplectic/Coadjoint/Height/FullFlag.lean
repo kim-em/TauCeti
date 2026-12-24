@@ -7,47 +7,55 @@ module
 
 public import TauCeti.Geometry.Symplectic.Coadjoint.Height.Poincare
 public import TauCeti.Geometry.Symplectic.Coadjoint.Height.SelfCentralizing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Euler characteristic and simple connectivity of the full flag manifold
 
-Let `T` be a maximal torus of a compact connected Lie group `G`, with Weyl group `W = N(T) / T`.
-This file computes the Euler characteristic of the full flag manifold `G ⧸ T`,
+Let $`T` be a maximal torus of a compact connected Lie group $`G`, with Weyl group $`W = N(T) / T`.
+This file computes the Euler characteristic of the full flag manifold $`G / T`,
 
-`χ(G ⧸ T) = |W|`
+$`\chi(G / T) = |W|`
 
-(`TauCeti.Lie.IsMaximalTorus.eulerChar_quotient_eq_card_normalizerQuotient`), and shows that
-`G ⧸ T` is simply connected (`TauCeti.Lie.IsMaximalTorus.simplyConnectedSpace_quotient`).
+({forward}`TauCeti.Lie.IsMaximalTorus.eulerChar_quotient_eq_card_normalizerQuotient`), and shows
+that $`G / T` is simply connected
+({forward}`TauCeti.Lie.IsMaximalTorus.simplyConnectedSpace_quotient`).
 
-Both come from Bott's Morse theory of heights on coadjoint orbits. Choose an `Ad`-invariant inner
-product `B` on `𝔤` and an element `μ` of the Lie algebra `𝔱` of `T` generating `T`, in the sense
-that the closure of `{exp (s μ) | s ∈ ℝ}` is `T`. The coadjoint stabilizer of `B μ` is then `T`
-(`IsMaximalTorus.stabilizer_coadjointRepresentation_eq_of_closedOneParameterSubgroup_eq`, in the
-namespace `TauCeti.Lie`), so `G ⧸ T` is the coadjoint orbit of `B μ`. Coadjoint orbits of
+Both come from Bott's Morse theory of heights on coadjoint orbits. Choose an
+{name}`TauCeti.Lie.Ad`-invariant inner product $`B` on $`\mathfrak{g}` and an element $`\mu` of the
+Lie algebra $`\mathfrak{t}` of $`T` generating $`T`, in the sense that the closure of
+$`\{\exp(s \mu) \mid s \in \mathbb{R}\}` is $`T`. The coadjoint stabilizer of $`B \mu` is then $`T`
+({name (full := TauCeti.Lie.IsMaximalTorus.stabilizer_coadjointRepresentation_eq_of_closedOneParameterSubgroup_eq)}`IsMaximalTorus.stabilizer_coadjointRepresentation_eq_of_closedOneParameterSubgroup_eq`,
+in the namespace TauCeti.Lie), so $`G / T` is the coadjoint orbit of $`B \mu`. Coadjoint orbits of
 compact connected groups are simply connected
-(`Module.Dual.simplyConnectedSpace_quotient_stabilizer_coadjointRepresentation`), and
-the Euler characteristic of the orbit of `B μ` is the index `[W : W_μ]` of the stabilizer of `μ` in
-the Weyl group (`TauCeti.Lie.eulerChar_quotient_stabilizer_coadjointRepresentation_eq_index`). The
-Weyl group acts freely on the generators of `T`: an element `n` of `N(T)` with `Ad_n μ = μ`
-commutes with every `exp (s μ)`, hence with `T`, and so fixes `B μ`, which puts it in `T`
-(`TauCeti.Lie.IsMaximalTorus.stabilizer_weylAdjointRepresentation_eq_bot`). Hence `W_μ` is
-trivial and `χ(G ⧸ T) = |W|`.
+({name}`Module.Dual.simplyConnectedSpace_quotient_stabilizer_coadjointRepresentation`), and the
+Euler characteristic of the orbit of $`B \mu` is the index $`[W : W_{\mu}]` of the stabilizer of
+$`\mu` in the Weyl group
+({name}`TauCeti.Lie.eulerChar_quotient_stabilizer_coadjointRepresentation_eq_index`). The Weyl group
+acts freely on the generators of $`T`: an element $`n` of $`N(T)` with
+$`\operatorname{Ad}_n \mu = \mu` commutes with every $`\exp(s(\mu))`, hence with $`T`, and so fixes
+$`B \mu`, which puts it in $`T`
+({forward}`TauCeti.Lie.IsMaximalTorus.stabilizer_weylAdjointRepresentation_eq_bot`). Hence
+$`W_{\mu}` is trivial and $`\chi(G / T) = |W|`.
 
 ## Main results
 
-In the namespace `TauCeti.Lie`:
+In the namespace TauCeti.Lie:
 
-* `IsMaximalTorus.stabilizer_weylAdjointRepresentation_eq_bot`: a generator of a maximal torus is
-  fixed by no nontrivial element of the Weyl group.
-* `IsMaximalTorus.simplyConnectedSpace_quotient`: the full flag manifold `G ⧸ T` is simply
-  connected.
-* `IsMaximalTorus.eulerChar_quotient_eq_card_normalizerQuotient`: `χ(G ⧸ T) = |W|`.
+* {forward (full := TauCeti.Lie.IsMaximalTorus.stabilizer_weylAdjointRepresentation_eq_bot)}`IsMaximalTorus.stabilizer_weylAdjointRepresentation_eq_bot`:
+  a generator of a maximal torus is fixed by no nontrivial element of the Weyl group.
+* {forward (full := TauCeti.Lie.IsMaximalTorus.simplyConnectedSpace_quotient)}`IsMaximalTorus.simplyConnectedSpace_quotient`:
+  the full flag manifold $`G / T` is simply connected.
+* {forward (full := TauCeti.Lie.IsMaximalTorus.eulerChar_quotient_eq_card_normalizerQuotient)}`IsMaximalTorus.eulerChar_quotient_eq_card_normalizerQuotient`:
+  $`\chi(G / T) = |W|`.
 
 ## References
 
-* R. Bott, *An application of the Morse theory to the topology of Lie-groups*, Bull. Soc. Math.
+* R. Bott, _An application of the Morse theory to the topology of Lie-groups_, Bull. Soc. Math.
   France 84 (1956), 251–281.
-* T. Bröcker and T. tom Dieck, *Representations of Compact Lie Groups*, Graduate Texts in
+* T. Bröcker and T. tom Dieck, _Representations of Compact Lie Groups_, Graduate Texts in
   Mathematics 98, Springer, 1985, Chapter IV, § 1 and § 2.
 -/
 
@@ -66,10 +74,10 @@ variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensi
   {G : Type u} [TopologicalSpace G] [ChartedSpace H G] [Group G] [LieGroup I ∞ G]
   [CompactSpace G] [ConnectedSpace G] {T : Subgroup G}
 
-/-- **The Weyl group acts freely on the generators of a maximal torus.** Let `T` be a maximal torus
-of a compact connected Lie group, and let `μ` in the Lie algebra of `T` generate `T`: the closure
-of `{exp (s μ) | s ∈ ℝ}` is `T`. Then no nontrivial element of the Weyl group `N(T) / T` fixes
-`μ`. -/
+/-- *The Weyl group acts freely on the generators of a maximal torus.* Let {lean}`T` be a maximal
+torus of a compact connected Lie group, and let {lean}`μ` in the Lie algebra of {lean}`T` generate
+{lean}`T`: the closure of $`\{\exp(s \mu) \mid s \in \mathbb{R}\}` is {lean}`T`. Then no nontrivial
+element of the Weyl group $`N(T) / T` fixes {lean}`μ`. -/
 theorem IsMaximalTorus.stabilizer_weylAdjointRepresentation_eq_bot [T2Space G]
     [IsTopologicalGroup G] [IsMulCommutative T] (hT : IsMaximalTorus T)
     {μ : (lieSubalgebraOfSubgroup (I := I) T).toSubmodule}
@@ -94,8 +102,9 @@ theorem IsMaximalTorus.stabilizer_weylAdjointRepresentation_eq_bot [T2Space G]
 
 variable (I) in
 include I in
-/-- **The full flag manifold is simply connected.** For a maximal torus `T` of a compact connected
-Lie group `G`, the flag manifold `G ⧸ T` is a coadjoint orbit, and so it is simply connected. -/
+/-- *The full flag manifold is simply connected.* For a maximal torus {lean}`T` of a compact
+connected Lie group {lean}`G`, the flag manifold $`G / T` is a coadjoint orbit, and so it is simply
+connected. -/
 theorem IsMaximalTorus.simplyConnectedSpace_quotient (hT : IsMaximalTorus T) :
     SimplyConnectedSpace (G ⧸ T) := by
   obtain ⟨ν, rfl⟩ := hT.exists_stabilizer_coadjointRepresentation_eq (I := I)
@@ -103,9 +112,9 @@ theorem IsMaximalTorus.simplyConnectedSpace_quotient (hT : IsMaximalTorus T) :
 
 variable (I) in
 include I in
-/-- **The Euler characteristic of the full flag manifold is the order of the Weyl group**
-(Bott). For a maximal torus `T` of a compact connected Lie group `G`, with Weyl group
-`W = N(T) / T`, `χ(G ⧸ T) = |W|`. -/
+/-- *The Euler characteristic of the full flag manifold is the order of the Weyl group*
+(Bott). For a maximal torus {lean}`T` of a compact connected Lie group {lean}`G`, with Weyl group
+$`W = N(T) / T`, $`\chi(G / T) = |W|`. -/
 theorem IsMaximalTorus.eulerChar_quotient_eq_card_normalizerQuotient (hT : IsMaximalTorus T)
     [FiniteCWType (G ⧸ T)] : eulerChar (G ⧸ T) = Nat.card T.normalizerQuotient := by
   let _ : T2Space G := I.t2Space_of_lieGroup ∞

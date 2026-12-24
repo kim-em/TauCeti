@@ -18,104 +18,115 @@ import TauCeti.MeasureTheory.Integral.Lebesgue.Strip
 import TauCeti.MeasureTheory.Integral.Rectangle
 import TauCeti.MeasureTheory.Measure.Haar.Prod.Basic
 import TauCeti.Topology.Compactness.Compact
+import scripts.DocRoles
+
+set_option doc.verso true
 /-!
 # Limits of translated Floer cylinders in a manifold
 
-Let `ω` be a nondegenerate two-form on a manifold `M`, such as a closed symplectic manifold, and
-`H : ℝ → M → ℝ` a `C¹` Hamiltonian. Let `u_k : ℝ × ℝ → M` be `C¹` solutions of the Floer equation
+Let $`\omega` be a nondegenerate two-form on a manifold $`M`, such as a closed symplectic manifold,
+and $`H : \mathbb{R} \to M \to \mathbb{R}` a $`C^1` Hamiltonian. Let
+$`u_k : \mathbb{R} \times \mathbb{R} \to M` be $`C^1` solutions of the Floer equation
 
-`∂_s u + J_k (∂_t u - X_{H_t}(u)) = 0`
+$`\partial_s u + J_k (\partial_t u - X_{H_t}(u)) = 0`
 
-for the cylindrical perturbation `K = H_t dt`, with almost complex structures `J_k z` on the tangent
-spaces `T_{u_k z} M`. Along a long neck of a sequence of Floer cylinders or pairs of pants that
-breaks, the energy over translated windows `[a + s_k, b + s_k] × [0, 1]` tends to zero. This file
-proves, for a manifold target, that every limit of the translates `(s, t) ↦ u_k(s + s_k, t)` along
-such windows is a stationary strip `(s, t) ↦ x(t)` over a Hamiltonian orbit segment
-`x` on `[0, 1]`
-(`IsNondegenerate.exists_hasMFDerivWithinAt_of_tendstoLocallyUniformlyOn_comp_add`, in the
-namespace `TauCeti.SmoothTwoForm`).
-For a single solution of finite energy and `s_k → ∞` this is the breaking off of an orbit at an
-end; for a sequence of solutions it identifies the necks between the levels of a broken limit.
-`TauCeti.Geometry.Symplectic.Floer.Breaking.Basic` proves the same for a symplectic vector space.
+for the cylindrical perturbation $`K = H_t dt`, with almost complex structures $`J_k z` on the
+tangent spaces $`T_{u_k z} M`. Along a long neck of a sequence of Floer cylinders or pairs of pants
+that breaks, the energy over translated windows $`[a + s_k, b + s_k] \times [0, 1]` tends to zero.
+This file proves, for a manifold target, that every limit of the translates
+$`(s, t) \mapsto u_k(s + s_k, t)` along such windows is a stationary strip $`(s, t) \mapsto x(t)`
+over a Hamiltonian orbit segment $`x` on $`[0, 1]`
+({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_hasMFDerivWithinAt_of_tendstoLocallyUniformlyOn_comp_add)}`IsNondegenerate.exists_hasMFDerivWithinAt_of_tendstoLocallyUniformlyOn_comp_add`,
+in the namespace {name}`TauCeti.SmoothTwoForm`). For a single solution of finite energy and
+$`s_k \to \infty` this is the breaking off of an orbit at an end; for a sequence of solutions it
+identifies the necks between the levels of a broken limit.
+{module -checked}`TauCeti.Geometry.Symplectic.Floer.Breaking.Basic` proves the same for a symplectic
+vector space.
 
-As in `TauCeti.Geometry.Symplectic.Floer.HalfCylinder.Manifold`, convergence is measured through a
-`C¹` map `e : M → F` into a finite-dimensional normed space, injective on a compact set `K`
-containing the values of the `u_k` on the windows and with injective differential at the points of
-`K`; on a compact manifold such a map exists by Mathlib's `exists_embedding_euclidean_of_compact`.
-The hypothesis is that the maps `e ∘ u_k` translated by `s_k` converge locally uniformly on the
-strip `ℝ × [0, 1]` to some `v`. The almost complex structures are uniformly tame with respect to
-`e`: `c ‖d e w‖² ≤ ω(w, J_k z w)` with `c > 0`.
+As in {module}`TauCeti.Geometry.Symplectic.Floer.HalfCylinder.Manifold`, convergence is measured
+through a $`C^1` map $`e : M \to F` into a finite-dimensional normed space, injective on a compact
+set $`K` containing the values of the $`u_k` on the windows and with injective differential at the
+points of $`K`; on a compact manifold such a map exists by Mathlib's
+{name (scope := "Mathlib.Geometry.Manifold.WhitneyEmbedding")}`exists_embedding_euclidean_of_compact`.
+The hypothesis is that the maps $`e \circ u_k` translated by $`s_k` converge locally uniformly on
+the strip $`\mathbb{R} \times [0, 1]` to some $`v`. The almost complex structures are uniformly tame
+with respect to $`e`: $`c \|d e(w)\|^2 \le \omega(w, J_k(z)(w))` with $`c > 0`.
 
-The proof transports the problem to `F`:
+The proof transports the problem to $`F`:
 
-* by the Floer equation, `∂_s u = -J η` for `η = ∂_t u - X_{H_t}(u)`, and the energy density is
-  `ω(∂_s u, J ∂_s u)`, so `‖d e (∂_s u)‖²` is at most the energy density divided by `c`
-  (`TauCeti.SmoothTwoForm.IsNondegenerate.lintegral_norm_sq_fderiv_comp_le`); the defect
-  `d e (η)` is bounded in the same way
-  (`TauCeti.SmoothTwoForm.IsNondegenerate.lintegral_norm_sq_sliceDefect_comp_le`);
-* hence `∂_s (e ∘ u_k)` and the defect `∂_t (e ∘ u_k) - Y(t, e ∘ u_k)` tend to zero in `L²`, and
-  so in `L¹`, over the windows, where `Y` is a continuous extension of the pushforward
-  `d e (X_{H_t})` from `e(K)` to `F` given by the Tietze extension theorem;
-* by `TauCeti.eq_of_tendstoLocallyUniformlyOn_comp_add` and
-  `TauCeti.hasDerivWithinAt_of_tendstoLocallyUniformlyOn_comp_add`, the limit `v` does not depend
-  on `s`, and `y(t) = v(0, t)` solves `y' = Y(t, y)` on `[0, 1]`;
-* the limit lies in the closed set `e(K)`, so `y = e ∘ x` for a path `x` in `K`, continuous on
-  `[0, 1]` because `e` restricts to a closed embedding of `K`; since `d e` is injective, `x` has
-  velocity `X_{H_t}(x)` (`ContinuousWithinAt.hasMFDerivWithinAt_of_hasDerivWithinAt_comp`).
+* by the Floer equation, $`\partial_s u = -J \eta` for $`\eta = \partial_t u - X_{H_t}(u)`, and the
+  energy density is $`\omega(\partial_s u, J \partial_s u)`, so $`\|d e(\partial_s u)\|^2` is at
+  most the energy density divided by $`c`
+  ({forward}`TauCeti.SmoothTwoForm.IsNondegenerate.lintegral_norm_sq_fderiv_comp_le`); the defect
+  $`d e (\eta)` is bounded in the same way
+  ({name}`TauCeti.SmoothTwoForm.IsNondegenerate.lintegral_norm_sq_sliceDefect_comp_le`);
+* hence $`\partial_s (e \circ u_k)` and the defect $`\partial_t (e \circ u_k) - Y(t, e \circ u_k)`
+  tend to zero in $`L^2`, and so in $`L^1`, over the windows, where $`Y` is a continuous extension
+  of the pushforward $`d e (X_{H_t})` from $`e(K)` to $`F` given by the Tietze extension theorem;
+* by {name}`TauCeti.eq_of_tendstoLocallyUniformlyOn_comp_add` and
+  {name}`TauCeti.hasDerivWithinAt_of_tendstoLocallyUniformlyOn_comp_add`, the limit $`v` does not
+  depend on $`s`, and $`y(t) = v(0, t)` solves $`y' = Y(t, y)` on $`[0, 1]`;
+* the limit lies in the closed set $`e(K)`, so $`y = e \circ x` for a path $`x` in $`K`, continuous
+  on $`[0, 1]` because $`e` restricts to a closed embedding of $`K`; since $`d e` is injective, $`x`
+  has velocity $`X_{H_t}(x)`
+  ({name}`ContinuousWithinAt.hasMFDerivWithinAt_of_hasDerivWithinAt_comp`).
 
-The convergence of the translates is an assumption here, as in the vector space case. If the
-loops satisfy `u_k(s, 0) = u_k(s, 1)`, the relation passes to `v`
-(`TauCeti.apply_eq_apply_of_tendstoLocallyUniformlyOn_comp_add`), and injectivity of `e` on `K`
-then gives `x(0) = x(1)`.
+The convergence of the translates is an assumption here, as in the vector space case. If the loops
+satisfy $`u_k(s, 0) = u_k(s, 1)`, the relation passes to $`v`
+({name (scope := "TauCeti.Topology.UniformSpace.UniformConvergence.Translate")}`TauCeti.apply_eq_apply_of_tendstoLocallyUniformlyOn_comp_add`),
+and injectivity of $`e` on $`K` then gives $`x(0) = x(1)`.
 
 ## Limits of the translates of a single solution, with derivatives converging in the tangent bundle
 
-The second part of the file works without the map `e`, for the translates of a single solution.
-Let `H` be jointly `C¹`, and let `u` be `C¹` on an open set `U` containing a part `D` of the strip
-`ℝ × [0, 1]`. Let `u` solve the Floer equation `∂_s u + J_t(u) (∂_t u - X_{H_t}(u)) = 0` for
-`K = H_t dt` on `D`, with almost complex structures `J_t(x)` on `T_x M` independent of `s`, as on a
-cylindrical end, and let `u` have finite energy over `D`. Let `s_k` be translation parameters with
-`|s_k| → ∞` such that every window `[a + s_k, b + s_k] × [0, 1]` eventually lies in `D`. Suppose
-that at every point of the strip the derivatives of the translates `z ↦ u(z + (s_k, 0))` converge
-in the tangent bundle to the derivative of a map `v`. This is pointwise convergence of tangent
-vectors, not `C¹` convergence in a norm. Then:
+The second part of the file works without the map $`e`, for the translates of a single solution. Let
+$`H` be jointly $`C^1`, and let $`u` be $`C^1` on an open set $`U` containing a part $`D` of the
+strip $`\mathbb{R} \times [0, 1]`. Let $`u` solve the Floer equation
+$`\partial_s u + J_t(u) (\partial_t u - X_{H_t}(u)) = 0` for $`K = H_t dt` on $`D`, with almost
+complex structures $`J_t(x)` on $`T_x M` independent of $`s`, as on a cylindrical end, and let $`u`
+have finite energy over $`D`. Let $`s_k` be translation parameters with $`|s_k| \to \infty` such
+that every window $`[a + s_k, b + s_k] \times [0, 1]` eventually lies in $`D`. Suppose that at every
+point of the strip the derivatives of the translates $`z \mapsto u(z + (s_k, 0))` converge in the
+tangent bundle to the derivative of a map $`v`. This is pointwise convergence of tangent vectors,
+not $`C^1` convergence in a norm. Then:
 
-* the integral over the strip of the positive part of the energy density of `v`, taken through
-  `ENNReal.ofReal`, vanishes
-  (`SmoothTwoForm.lintegral_floerEnergyDensity_eq_zero_of_tendsto_mfderiv_comp_add`); this uses
-  neither the Floer equation nor taming, so it does not by itself say that the signed density
-  vanishes;
-* for `J` continuous in tangent coordinates, the perturbed derivative `dv - X_K(v)` is complex
-  linear for `J_t` at every point of the strip, so `v` solves the Floer equation at the points
+* the integral over the strip of the positive part of the energy density of $`v`, taken through
+  {name}`ENNReal.ofReal`, vanishes
+  ({forward (full := TauCeti.SmoothTwoForm.lintegral_floerEnergyDensity_eq_zero_of_tendsto_mfderiv_comp_add)}`SmoothTwoForm.lintegral_floerEnergyDensity_eq_zero_of_tendsto_mfderiv_comp_add`);
+  this uses neither the Floer equation nor taming, so it does not by itself say that the signed
+  density vanishes;
+* for $`J` continuous in tangent coordinates, the perturbed derivative $`dv - X_K(v)` is complex
+  linear for $`J_t` at every point of the strip, so $`v` solves the Floer equation at the points
   where it is differentiable
-  (`SmoothTwoForm.isComplexLinearMap_perturbedMFDeriv_of_tendsto_mfderiv_comp_add`);
-* if moreover `v` is `C¹` and the structures `J_t` are tamed by `ω` along `v`, then `v` does not
-  depend on `s` (`SmoothTwoForm.IsNondegenerate.eq_of_tendsto_mfderiv_comp_add`), by the
-  characterization of stationary Floer cylinders by their zero energy
-  (`SmoothTwoForm.IsNondegenerate.lintegral_floerEnergyDensity_eq_zero_iff`);
-* in that case `x(t) = v(0, t)` is an orbit segment of the Hamiltonian vector field,
-  `x'(t) = X_{H_t}(x(t))` for `t ∈ [0, 1]`
-  (`SmoothTwoForm.IsNondegenerate.hasMFDerivAt_of_tendsto_mfderiv_comp_add`), and the perturbed
-  derivative `dv - X_K(v)` vanishes on the strip, so `v` is the stationary strip `(s, t) ↦ x(t)`
-  over this orbit segment
-  (`SmoothTwoForm.IsNondegenerate.perturbedMFDeriv_eq_zero_of_tendsto_mfderiv_comp_add`). No
-  periodicity `x(0) = x(1)` is asserted.
+  ({forward (full := TauCeti.SmoothTwoForm.isComplexLinearMap_perturbedMFDeriv_of_tendsto_mfderiv_comp_add)}`SmoothTwoForm.isComplexLinearMap_perturbedMFDeriv_of_tendsto_mfderiv_comp_add`);
+* if moreover $`v` is $`C^1` and the structures $`J_t` are tamed by $`\omega` along $`v`, then $`v`
+  does not depend on $`s`
+  ({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.eq_of_tendsto_mfderiv_comp_add)}`SmoothTwoForm.IsNondegenerate.eq_of_tendsto_mfderiv_comp_add`),
+  by the characterization of stationary Floer cylinders by their zero energy
+  ({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.lintegral_floerEnergyDensity_eq_zero_iff)}`SmoothTwoForm.IsNondegenerate.lintegral_floerEnergyDensity_eq_zero_iff`);
+* in that case $`x(t) = v(0, t)` is an orbit segment of the Hamiltonian vector field,
+  $`x'(t) = X_{H_t}(x(t))` for $`t \in [0, 1]`
+  ({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.hasMFDerivAt_of_tendsto_mfderiv_comp_add)}`SmoothTwoForm.IsNondegenerate.hasMFDerivAt_of_tendsto_mfderiv_comp_add`),
+  and the perturbed derivative $`dv - X_K(v)` vanishes on the strip, so $`v` is the stationary strip
+  $`(s, t) \mapsto x(t)` over this orbit segment
+  ({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.perturbedMFDeriv_eq_zero_of_tendsto_mfderiv_comp_add)}`SmoothTwoForm.IsNondegenerate.perturbedMFDeriv_eq_zero_of_tendsto_mfderiv_comp_add`).
+  No periodicity $`x(0) = x(1)` is asserted.
 
-On a manifold the energy density `ω(∂_s u - X_{K_s}, ∂_t u - X_{K_t})` is intrinsic, but there is
-no norm of the derivative without a choice of metric; the derivatives are therefore compared in the
-tangent bundle, and the structures `J_t` enter through their continuity in tangent coordinates
-(`ContinuousLinearMap.inCoordinates`). Unlike the first part, this needs no compact set of values
-and no map `e`, and it describes the limit `v` itself rather than its image under `e`.
+On a manifold the energy density $`\omega(\partial_s u - X_{K_s}, \partial_t u - X_{K_t})` is
+intrinsic, but there is no norm of the derivative without a choice of metric; the derivatives are
+therefore compared in the tangent bundle, and the structures $`J_t` enter through their continuity
+in tangent coordinates ({name}`ContinuousLinearMap.inCoordinates`). Unlike the first part, this
+needs no compact set of values and no map $`e`, and it describes the limit $`v` itself rather than
+its image under $`e`.
 
 ## References
 
-* A. Floer, *The unregularized gradient flow of the symplectic action*, Comm. Pure Appl. Math. 41
+* A. Floer, _The unregularized gradient flow of the symplectic action_, Comm. Pure Appl. Math. 41
   (1988), 775–813.
-* A. Floer, *Symplectic fixed points and holomorphic spheres*, Comm. Math. Phys. **120** (1989),
+* A. Floer, _Symplectic fixed points and holomorphic spheres_, Comm. Math. Phys. *120* (1989),
   575–611.
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
   Math. Ser. 7 (1999), Lecture 1, on finite-energy Floer cylinders and their limits at the ends.
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, Section 4.5 and the
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, Section 4.5 and the
   chapter on Floer homology, on the removal of the ends of finite-energy solutions.
 -/
 
@@ -131,10 +142,11 @@ variable {E HM M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topologica
   [IsManifold I (⊤ : ℕ∞) M] {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] {e : M → F}
   {ω : SmoothTwoForm I M} {H : ℝ → M → ℝ}
 
-/-- **The energy controls `∂_s`, measured through `e`.** Let `u` solve the Floer equation
-`∂_s u + J (∂_t u - X_{H_t}(u)) = 0` on a measurable set `U`, where `e : M → F` and `u` are
-differentiable, with almost complex structures satisfying `c ‖d e w‖² ≤ ω(w, J z w)`. Then the
-integral over `U` of `‖∂_s (e ∘ u)‖²` is at most `1 / c` times the energy over `U`. -/
+/-- *The energy controls $`\partial_s`, measured through {lean}`e`.* Let {lean}`u` solve the Floer
+equation $`\partial_s u + J (\partial_t u - X_{H_t}(u)) = 0` on a measurable set {lean}`U`, where
+$`e : M \to F` and {lean}`u` are differentiable, with almost complex structures satisfying
+$`c \|d e(w)\|^2 \le \omega(w, J(z)(w))`. Then the integral over {lean}`U` of
+$`\|\partial_s (e \circ u)\|^2` is at most $`1 / c` times the energy over {lean}`U`. -/
 theorem IsNondegenerate.lintegral_norm_sq_fderiv_comp_le (hω : ω.IsNondegenerate)
     {U : Set (ℝ × ℝ)} (hU : MeasurableSet U) {u : ℝ × ℝ → M}
     (he : ∀ z ∈ U, MDifferentiableAt I 𝓘(ℝ, F) e (u z))
@@ -174,7 +186,7 @@ section Helpers
 variable {u : ℕ → ℝ × ℝ → M} {s : ℕ → ℝ}
 
 omit [NormedSpace ℝ F] in
-/-- On windows of width `b - a`, an `L²` bound by the energy, which tends to zero, gives `L¹`
+/-- On windows of width $`b - a`, an $`L^2` bound by the energy, which tends to zero, gives $`L^1`
 convergence to zero. -/
 private theorem tendsto_setLIntegral_enorm_of_le_mul_energy {U : Set (ℝ × ℝ)} {c : ℝ}
     (hWU : ∀ a b : ℝ, ∀ᶠ k in atTop, Icc (a + s k) (b + s k) ×ˢ Icc 0 1 ⊆ U)
@@ -195,9 +207,10 @@ private theorem tendsto_setLIntegral_enorm_of_le_mul_energy {U : Set (ℝ × ℝ
       (Eventually.of_forall fun _ ↦ zero_le) hle)
 
 omit [NormedSpace ℝ F] in
-/-- A stationary limit `v` of the translates of `e ∘ u_k`, where the translates eventually take
-values in a compact set `K` on which `e` is injective, is read back in `M`: there is a path `x` in
-`K` with `v(s, t) = e (x t)`, continuous on `[0, 1]`, to which the translates converge in `M`. -/
+/-- A stationary limit {lean}`v` of the translates of $`e \circ u_k`, where the translates
+eventually take values in a compact set {lean}`K` on which {lean}`e` is injective, is read back in
+{lean}`M`: there is a path $`x` in {lean}`K` with $`v(s, t) = e(x(t))`, continuous on $`[0, 1]`, to
+which the translates converge in {lean}`M`. -/
 private theorem exists_eq_comp_tendsto_of_tendstoLocallyUniformlyOn {K : Set M}
     (he : Continuous e) (hK : IsCompact K) (he_inj : InjOn e K) {v : ℝ × ℝ → F}
     (hzK : ∀ z ∈ (univ : Set ℝ) ×ˢ Icc (0 : ℝ) 1, ∀ᶠ k in atTop, u k (z + (s k, 0)) ∈ K)
@@ -232,8 +245,9 @@ private theorem exists_eq_comp_tendsto_of_tendstoLocallyUniformlyOn {K : Set M}
 
 variable [FiniteDimensional ℝ E] [FiniteDimensional ℝ F]
 
-/-- The pushforward `(t, p) ↦ d e_p (X_{H_t}(p))` of the Hamiltonian vector field, on `ℝ × K` for
-a compact set `K` on which `e` is injective, extends to a continuous field on `ℝ × F`. -/
+/-- The pushforward $`(t, p) \mapsto d e_p (X_{H_t}(p))` of the Hamiltonian vector field, on
+$`\mathbb{R} \times K` for a compact set {lean}`K` on which {lean}`e` is injective, extends to a
+continuous field on $`\mathbb{R} \times F`. -/
 private theorem exists_continuous_apply_eq_mvfderiv_hamiltonianVectorField
     (hω : ω.IsNondegenerate) (hH : ContMDiff (𝓘(ℝ).prod I) 𝓘(ℝ) 1 (uncurry H))
     (he : ContMDiff I 𝓘(ℝ, F) 1 e) {K : Set M} (hK : IsCompact K) (he_inj : InjOn e K) :
@@ -252,21 +266,23 @@ end Helpers
 
 variable [FiniteDimensional ℝ E] [FiniteDimensional ℝ F]
 
-/-- **Limits of translated Floer cylinders in a manifold along windows of vanishing energy are
-stationary cylinders over Hamiltonian orbits.** Let `ω` be a nondegenerate two-form on a manifold
-`M` and `H` a `C¹` Hamiltonian. Let each `u_k` be `C¹` on an open set `U` and solve the Floer
-equation `∂_s u + J_k (∂_t u - X_{H_t}(u)) = 0` on `E ⊆ U`, with values in a compact set `K` on
-`E`. Let `e : M → F` be a `C¹` map into a finite-dimensional normed space, injective on `K` and
-with injective differential at the points of `K`, and let the almost complex structures be
-uniformly tame with respect to `e`: `c ‖d e w‖² ≤ ω(w, J_k z w)` on `E`, with `c > 0`
-independent of `k`. Let `s_k` be translation parameters such that each window
-`[a + s_k, b + s_k] × [0, 1]` eventually lies in `E` and the energy of `u_k` over it tends to
-zero. If the translates `(s, t) ↦ e (u_k(s + s_k, t))` converge locally uniformly on the strip
-`ℝ × [0, 1]` to `v`, then there is a path `x` in `K` such that `v(s, t) = e (x t)` on the strip,
-the translates `u_k(s + s_k, t)` converge to `x t` in `M`, and `x' = X_{H_t}(x)` on `[0, 1]`.
+/-- *Limits of translated Floer cylinders in a manifold along windows of vanishing energy are
+stationary cylinders over Hamiltonian orbits.* Let {lean}`ω` be a nondegenerate two-form on a
+manifold {lean}`M` and {lean}`H` a $`C^1` Hamiltonian. Let each $`u_k` be $`C^1` on an open set
+{lean}`U` and solve the Floer equation $`\partial_s u + J_k (\partial_t u - X_{H_t}(u)) = 0` on
+$`E \subseteq U`, with values in a compact set {lean}`K` on {lean}`E`. Let $`e : M \to F` be a
+$`C^1` map into a finite-dimensional normed space, injective on {lean}`K` and with injective
+differential at the points of {lean}`K`, and let the almost complex structures be uniformly tame
+with respect to {lean}`e`: $`c \|d e(w)\|^2 \le \omega(w, J_k(z)(w))` on {lean}`E`, with $`c > 0`
+independent of $`k`. Let $`s_k` be translation parameters such that each window
+$`[a + s_k, b + s_k] \times [0, 1]` eventually lies in {lean}`E` and the energy of $`u_k` over it
+tends to zero. If the translates $`(s, t) \mapsto e (u_k(s + s_k, t))` converge locally uniformly on
+the strip $`\mathbb{R} \times [0, 1]` to {lean}`v`, then there is a path $`x` in {lean}`K` such that
+$`v(s, t) = e(x(t))` on the strip, the translates $`u_k(s + s_k, t)` converge to $`x(t)` in
+{lean}`M`, and $`x' = X_{H_t}(x)` on $`[0, 1]`.
 
-For a single solution `u_k = u` of finite energy over `E` and `s_k → ∞`, the energy hypothesis
-follows from `TauCeti.tendsto_setLIntegral_of_eventually_subset`. -/
+For a single solution $`u_k = u` of finite energy over {lean}`E` and $`s_k \to \infty`, the energy
+hypothesis follows from {name}`TauCeti.tendsto_setLIntegral_of_eventually_subset`. -/
 theorem IsNondegenerate.exists_hasMFDerivWithinAt_of_tendstoLocallyUniformlyOn_comp_add
     (hω : ω.IsNondegenerate) (hH : ContMDiff (𝓘(ℝ).prod I) 𝓘(ℝ) 1 (uncurry H))
     (he : ContMDiff I 𝓘(ℝ, F) 1 e) {K : Set M} (hK : IsCompact K) (he_inj : InjOn e K)
@@ -341,8 +357,8 @@ section TangentBundleLimit
 variable {J : ℝ → (x : M) → AlmostComplexStructure (TangentSpace I x)}
   {u v : ℝ × ℝ → M} {s : ℕ → ℝ} {U D : Set (ℝ × ℝ)}
 
-/-- For `K = H_t dt` with `H` jointly `C¹`, the Hamiltonian vector field of the `dt` component of
-`K` is continuous on the domain times `M`, as a map into the tangent bundle. -/
+/-- For $`K = H_t dt` with {lean}`H` jointly $`C^1`, the Hamiltonian vector field of the $`dt`
+component of $`K` is continuous on the domain times {lean}`M`, as a map into the tangent bundle. -/
 private theorem IsNondegenerate.continuous_hamiltonianVectorField_cylindrical
     (hω : ω.IsNondegenerate) (hH : ContMDiff (𝓘(ℝ).prod I) 𝓘(ℝ) 1 (uncurry H)) :
     Continuous fun p : (ℝ × ℝ) × M ↦
@@ -352,8 +368,8 @@ private theorem IsNondegenerate.continuous_hamiltonianVectorField_cylindrical
     exact hH.comp ((contDiff_snd.contMDiff.comp contMDiff_fst).prodMk contMDiff_snd)
   exact (hω.contMDiff_hamiltonianVectorField_uncurry (n := 0) (by simp) hK).continuous
 
-/-- The Hamiltonian vector field of the zero `ds` component of `K = H_t dt` is continuous on the
-domain times `M`, as a map into the tangent bundle. -/
+/-- The Hamiltonian vector field of the zero $`ds` component of $`K = H_t dt` is continuous on the
+domain times {lean}`M`, as a map into the tangent bundle. -/
 private theorem IsNondegenerate.continuous_hamiltonianVectorField_zero (hω : ω.IsNondegenerate) :
     Continuous fun p : (ℝ × ℝ) × M ↦
       (⟨p.2, ω.hamiltonianVectorField ((fun (_ : ℝ × ℝ) (_ : M) ↦ (0 : ℝ)) p.1) p.2⟩ :
@@ -362,8 +378,8 @@ private theorem IsNondegenerate.continuous_hamiltonianVectorField_zero (hω : ω
       (uncurry fun (_ : ℝ × ℝ) (_ : M) ↦ (0 : ℝ)) := contMDiff_const
   exact (hω.contMDiff_hamiltonianVectorField_uncurry (n := 0) (by simp) hK).continuous
 
-/-- The integral of the positive part of the energy density of the limit `v` of the translates
-over a rectangle `[a, b] × [0, 1]` vanishes. -/
+/-- The integral of the positive part of the energy density of the limit {lean}`v` of the translates
+over a rectangle $`[a, b] \times [0, 1]` vanishes. -/
 private theorem setLIntegral_Icc_prod_floerEnergyDensity_eq_zero (hω : ω.IsNondegenerate)
     (hH : ContMDiff (𝓘(ℝ).prod I) 𝓘(ℝ) 1 (uncurry H)) (hU : IsOpen U)
     (hu : ContMDiffOn 𝓘(ℝ, ℝ × ℝ) I 1 u U) (hDU : D ⊆ U)
@@ -424,14 +440,15 @@ private theorem setLIntegral_Icc_prod_floerEnergyDensity_eq_zero (hω : ω.IsNon
         lintegral_liminf_le' hmeas
     _ = 0 := hE.liminf_eq
 
-/-- **The limit of translated Floer cylinders has zero energy.** Let `u` be `C¹` on an open set `U`
-containing `D`, with finite energy over `D` for the cylindrical perturbation `K = H_t dt`, where `H`
-is jointly `C¹`. Let `|s_k| → ∞`, with every window `[a + s_k, b + s_k] × [0, 1]` eventually in
-`D`, and suppose that at every point of the strip `ℝ × [0, 1]` the derivatives of the translates
-`w ↦ u (w + (s_k, 0))` converge in the tangent bundle to the derivative of a map `v`. Then the
-integral over the strip of the positive part of the energy density of `v`, taken through
-`ENNReal.ofReal`, vanishes. Neither the Floer equation nor taming is assumed, so this does not by
-itself say that the signed density vanishes. -/
+/-- *The limit of translated Floer cylinders has zero energy.* Let {lean}`u` be $`C^1` on an open
+set {lean}`U` containing {lean}`D`, with finite energy over {lean}`D` for the cylindrical
+perturbation $`K = H_t dt`, where {lean}`H` is jointly $`C^1`. Let $`|s_k| \to \infty`, with every
+window $`[a + s_k, b + s_k] \times [0, 1]` eventually in {lean}`D`, and suppose that at every point
+of the strip $`\mathbb{R} \times [0, 1]` the derivatives of the translates
+$`w \mapsto u (w + (s_k, 0))` converge in the tangent bundle to the derivative of a map {lean}`v`.
+Then the integral over the strip of the positive part of the energy density of {lean}`v`, taken
+through {name}`ENNReal.ofReal`, vanishes. Neither the Floer equation nor taming is assumed, so this
+does not by itself say that the signed density vanishes. -/
 theorem lintegral_floerEnergyDensity_eq_zero_of_tendsto_mfderiv_comp_add (hω : ω.IsNondegenerate)
     (hH : ContMDiff (𝓘(ℝ).prod I) 𝓘(ℝ) 1 (uncurry H)) (hU : IsOpen U)
     (hu : ContMDiffOn 𝓘(ℝ, ℝ × ℝ) I 1 u U) (hDU : D ⊆ U)
@@ -450,15 +467,17 @@ theorem lintegral_floerEnergyDensity_eq_zero_of_tendsto_mfderiv_comp_add (hω : 
     setLIntegral_Icc_prod_floerEnergyDensity_eq_zero hω hH hU hu hDU hfin hs hW hdu _ _).le)
     zero_le
 
-/-- **The limit of translated Floer cylinders satisfies the Floer equation.** Let `u` solve the
-Floer equation `∂_s u + J_t(u) (∂_t u - X_{H_t}(u)) = 0` on `D`, for the cylindrical perturbation
-`K = H_t dt` with `H` jointly `C¹` and structures `J_t` independent of `s`. Suppose that at every
-point `z` of the strip `ℝ × [0, 1]` the translates `z + (s_k, 0)` eventually lie in `D`, the
-derivatives of the translates `w ↦ u (w + (s_k, 0))` converge in the tangent bundle to the
-derivative of a map `v`, and that `J` is continuous at `(z.2, v z)` in the tangent coordinates at
-`v z`. Then the perturbed derivative `dv - X_K(v)` is complex linear for `J_t` at every point of
-the strip, so `v` solves the Floer equation at the points of the strip where it is
-differentiable. -/
+/-- *The limit of translated Floer cylinders satisfies the Floer equation.* Let {lean}`u` solve the
+Floer equation $`\partial_s u + J_t(u) (\partial_t u - X_{H_t}(u)) = 0` on {lean}`D`, for the
+cylindrical perturbation $`K = H_t dt` with {lean}`H` jointly $`C^1` and structures $`J_t`
+independent of {lean}`s`. Suppose that at every point {lean}`z` of the strip
+$`\mathbb{R} \times [0, 1]` the translates $`z + (s_k, 0)` eventually lie in {lean}`D`, the
+derivatives of the translates $`w \mapsto u (w + (s_k, 0))` converge in the tangent bundle to the
+derivative of a map {lean}`v`, and that {lean}`J` is continuous at {lean}`(z.2, v z)` in the tangent
+coordinates at {lean}`v z`. Then the perturbed derivative $`dv - X_K(v)` is complex linear for
+$`J_t` at every point of the strip, so {lean}`v` solves the Floer equation at the points of the
+strip where it is differentiable.
+-/
 theorem isComplexLinearMap_perturbedMFDeriv_of_tendsto_mfderiv_comp_add (hω : ω.IsNondegenerate)
     (hH : ContMDiff (𝓘(ℝ).prod I) 𝓘(ℝ) 1 (uncurry H))
     (hfloer : ∀ z ∈ D, IsComplexLinearMap (AlmostComplexStructure.product ℝ) (J z.2 (u z))
@@ -489,11 +508,12 @@ theorem isComplexLinearMap_perturbedMFDeriv_of_tendsto_mfderiv_comp_add (hω : �
     tendsto_const_nhds (hdu z hz) hJ' hω.continuous_hamiltonianVectorField_zero.continuousAt
     (hω.continuous_hamiltonianVectorField_cylindrical hH).continuousAt hsol
 
-/-- **The limit of translated Floer cylinders is independent of `s`.** Under the hypotheses of
-`TauCeti.SmoothTwoForm.lintegral_floerEnergyDensity_eq_zero_of_tendsto_mfderiv_comp_add` and
-`TauCeti.SmoothTwoForm.isComplexLinearMap_perturbedMFDeriv_of_tendsto_mfderiv_comp_add`, if the
-limit `v` is `C¹` and the structures `J_t` are tamed by `ω` at the points of `v` on the strip
-`ℝ × [0, 1]`, then `v (r, t) = v (0, t)` on the strip. -/
+/-- *The limit of translated Floer cylinders is independent of {lean}`s`.* Under the hypotheses of
+{name}`TauCeti.SmoothTwoForm.lintegral_floerEnergyDensity_eq_zero_of_tendsto_mfderiv_comp_add` and
+{name}`TauCeti.SmoothTwoForm.isComplexLinearMap_perturbedMFDeriv_of_tendsto_mfderiv_comp_add`, if
+the limit {lean}`v` is $`C^1` and the structures $`J_t` are tamed by {lean}`ω` at the points of
+{lean}`v` on the strip $`\mathbb{R} \times [0, 1]`, then {lean}`v (r, t) = v (0, t)` on the strip.
+-/
 theorem IsNondegenerate.eq_of_tendsto_mfderiv_comp_add (hω : ω.IsNondegenerate)
     (hH : ContMDiff (𝓘(ℝ).prod I) 𝓘(ℝ) 1 (uncurry H)) (hU : IsOpen U)
     (hu : ContMDiffOn 𝓘(ℝ, ℝ × ℝ) I 1 u U) (hDU : D ⊆ U)
@@ -521,8 +541,8 @@ theorem IsNondegenerate.eq_of_tendsto_mfderiv_comp_add (hω : ω.IsNondegenerate
   -- The `ds` component of `K` vanishes, and so does its Hamiltonian vector field.
   rwa [hamiltonianVectorField_const, Pi.zero_apply, sub_zero] at h
 
-/-- Both components of the perturbed derivative of the limit vanish on the strip: `∂_s v = 0` and
-`∂_t v = X_{H_t}(v)`. -/
+/-- Both components of the perturbed derivative of the limit vanish on the strip:
+$`\partial_s v = 0` and $`\partial_t v = X_{H_t}(v)`. -/
 private theorem IsNondegenerate.mfderiv_eq_of_tendsto_mfderiv_comp_add (hω : ω.IsNondegenerate)
     (hH : ContMDiff (𝓘(ℝ).prod I) 𝓘(ℝ) 1 (uncurry H)) (hU : IsOpen U)
     (hu : ContMDiffOn 𝓘(ℝ, ℝ × ℝ) I 1 u U) (hDU : D ⊆ U)
@@ -551,9 +571,9 @@ private theorem IsNondegenerate.mfderiv_eq_of_tendsto_mfderiv_comp_add (hω : ω
       (eventually_add_mem_of_eventually_Icc_prod_subset hW) hdu hJ _ hz)
     fun r ↦ (hstat r t hz.2).trans (hstat a t hz.2).symm
 
-/-- **The limit of translated Floer cylinders is a Hamiltonian orbit segment.** Under the
-hypotheses of `TauCeti.SmoothTwoForm.IsNondegenerate.eq_of_tendsto_mfderiv_comp_add`, the curve
-`x(t) = v (0, t)` solves `x'(t) = X_{H_t}(x(t))` for every `t ∈ [0, 1]`. -/
+/-- *The limit of translated Floer cylinders is a Hamiltonian orbit segment.* Under the hypotheses
+of {name}`TauCeti.SmoothTwoForm.IsNondegenerate.eq_of_tendsto_mfderiv_comp_add`, the curve
+$`x(t) = v(0, t)` solves $`x'(t) = X_{H_t}(x(t))` for every $`t \in [0, 1]`. -/
 theorem IsNondegenerate.hasMFDerivAt_of_tendsto_mfderiv_comp_add (hω : ω.IsNondegenerate)
     (hH : ContMDiff (𝓘(ℝ).prod I) 𝓘(ℝ) 1 (uncurry H)) (hU : IsOpen U)
     (hu : ContMDiffOn 𝓘(ℝ, ℝ × ℝ) I 1 u U) (hDU : D ⊆ U)
@@ -582,10 +602,11 @@ theorem IsNondegenerate.hasMFDerivAt_of_tendsto_mfderiv_comp_add (hω : ω.IsNon
     (hω.mfderiv_eq_of_tendsto_mfderiv_comp_add hH hU hu hDU hfloer hfin hs hW hv hdu hJ hJt
       (z := (0, t)) ⟨mem_univ _, ht⟩).2] at h
 
-/-- **The limit of translated Floer cylinders is a stationary strip.** Under the hypotheses of
-`TauCeti.SmoothTwoForm.IsNondegenerate.eq_of_tendsto_mfderiv_comp_add`, the perturbed derivative
-`dv - X_K(v)` of the limit vanishes on the strip `ℝ × [0, 1]`, so `v` is the stationary strip over
-the Hamiltonian orbit segment `t ↦ v (0, t)`. No periodicity `v (0, 0) = v (0, 1)` is asserted. -/
+/-- *The limit of translated Floer cylinders is a stationary strip.* Under the hypotheses of
+{name}`TauCeti.SmoothTwoForm.IsNondegenerate.eq_of_tendsto_mfderiv_comp_add`, the perturbed
+derivative $`dv - X_K(v)` of the limit vanishes on the strip $`\mathbb{R} \times [0, 1]`, so
+{lean}`v` is the stationary strip over the Hamiltonian orbit segment $`t \mapsto v (0, t)`. No
+periodicity {lean}`v (0, 0) = v (0, 1)` is asserted. -/
 theorem IsNondegenerate.perturbedMFDeriv_eq_zero_of_tendsto_mfderiv_comp_add
     (hω : ω.IsNondegenerate) (hH : ContMDiff (𝓘(ℝ).prod I) 𝓘(ℝ) 1 (uncurry H)) (hU : IsOpen U)
     (hu : ContMDiffOn 𝓘(ℝ, ℝ × ℝ) I 1 u U) (hDU : D ⊆ U)

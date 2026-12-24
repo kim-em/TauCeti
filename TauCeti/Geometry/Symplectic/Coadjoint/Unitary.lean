@@ -12,69 +12,78 @@ public import TauCeti.Geometry.Symplectic.Orientation
 import TauCeti.Geometry.Symplectic.Complex.Module.Basic
 import TauCeti.Geometry.Symplectic.Transport
 import TauCeti.LinearAlgebra.Complex.Orientation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Root planes, dimension and orientation of the coadjoint orbits of `U(n)`
+# Root planes, dimension and orientation of the coadjoint orbits of $`U(n)`
 
-Identify `𝔲(n)*` with the Hermitian matrices by the trace pairing `⟨H, X⟩ = -i tr(H X)`
-(`TauCeti.unitaryTracePairing`). Every coadjoint orbit of `U(n)` meets the diagonal, so it passes
-through a covector `ν_s = ⟨diag(s), ·⟩` for a real tuple `s` (`TauCeti.unitaryTorusDualInclusion`).
-This file computes the Kirillov–Kostant–Souriau form `ω_s([X], [Y]) = ν_s ⁅X, Y⁆` on the algebraic
-tangent model `𝔲(n) ⧸ 𝔲(n)_s` of that orbit (`Module.Dual.kksSymplecticForm`) explicitly, and with
-it the dimension and the symplectic orientation of the orbit.
+Identify $`\mathfrak{u}(n)^*` with the Hermitian matrices by the trace pairing
+$`\langle H, X\rangle = -i tr(H X)` ({name}`TauCeti.unitaryTracePairing`). Every coadjoint orbit of
+$`U(n)` meets the diagonal, so it passes through a covector
+$`\nu_s = \langle\operatorname{diag}(s), \cdot\rangle` for a real tuple $`s`
+({name}`TauCeti.unitaryTorusDualInclusion`). This file computes the Kirillov–Kostant–Souriau form
+$`\omega_s([X], [Y]) = \nu_s([X, Y])` on the algebraic tangent model
+$`\mathfrak{u}(n) / \mathfrak{u}(n)_s` of that orbit ({name}`Module.Dual.kksSymplecticForm`)
+explicitly, and with it the dimension and the symplectic orientation of the orbit.
 
 In matrix entries the form is
-`ω_s([X], [Y]) = ∑ₐ ∑_b (sₐ - s_b) Im (X_(a b) Y_(b a))`
-(`TauCeti.kksForm_unitaryTorusDualInclusion_mk`). The stabilizer `𝔲(n)_s` consists of the
-`X ∈ 𝔲(n)` with `X_(j k) = 0` whenever `s_j ≠ s_k`
-(`TauCeti.mem_lieAnnihilator_unitaryTorusDualInclusion_iff`); the root plane of a pair `(j, k)`
-lies in it exactly when `s_j = s_k`
-(`TauCeti.unitaryRootVector_mem_lieAnnihilator_unitaryTorusDualInclusion_iff`). So the tangent
-model is described by the entries `X_(j k)` over the pairs `(j, k)` with `s_k < s_j`. These
-entries are complex coordinates on it (`TauCeti.unitaryRootCoordinates s`), and in them
+$`\omega_s([X], [Y]) = \sum_a \sum_b (s_a - s_b) \operatorname{Im}(X_{a b} Y_{b a})`
+({forward}`TauCeti.kksForm_unitaryTorusDualInclusion_mk`). The stabilizer $`\mathfrak{u}(n)_s`
+consists of the $`X \in \mathfrak{u}(n)` with $`X_{j k} = 0` whenever $`s_j \ne s_k`
+({forward}`TauCeti.mem_lieAnnihilator_unitaryTorusDualInclusion_iff`); the root plane of a pair
+$`(j, k)` lies in it exactly when $`s_j = s_k`
+({forward}`TauCeti.unitaryRootVector_mem_lieAnnihilator_unitaryTorusDualInclusion_iff`). So the
+tangent model is described by the entries $`X_{j k}` over the pairs $`(j, k)` with $`s_k < s_j`.
+These entries are complex coordinates on it ({forward}`TauCeti.unitaryRootCoordinates` of $`s`), and
+in them
 
-`ω_s(u, v) = ∑_(s_k < s_j) 2 (s_j - s_k) Im (conj (u_(j k)) v_(j k))`
+$`\omega_s(u, v) = \sum_{s_k < s_j} 2 (s_j - s_k) \operatorname{Im}(\operatorname{conj}(u_{j k}) v_{j k})`
 
-(`TauCeti.kksForm_unitaryTorusDualInclusion_eq_sum`). The coordinate `(j, k)` is the root plane
-spanned by the classes of the root vectors `z E_(j k) - conj z E_(k j)`
-(`TauCeti.unitaryRootVector`): distinct root planes are `ω_s`-orthogonal, and on one plane
-`ω_s([z E_(j k) - …], [w E_(j k) - …]) = 2 (s_j - s_k) Im (conj z w)`
-(`TauCeti.kksForm_unitaryTorusDualInclusion_mk_unitaryRootVector`).
+({forward}`TauCeti.kksForm_unitaryTorusDualInclusion_eq_sum`). The coordinate $`(j, k)` is the root
+plane spanned by the classes of the root vectors $`z E_{j k} - \operatorname{conj}(z) E_{k j}`
+({forward}`TauCeti.unitaryRootVector`): distinct root planes are $`\omega_s`-orthogonal, and on one
+plane
+$`\omega_s([z E_{j k} - \ldots], [w E_{j k} - \ldots]) = 2 (s_j - s_k) \operatorname{Im}(\operatorname{conj}(z) w)`
+({forward}`TauCeti.kksForm_unitaryTorusDualInclusion_mk_unitaryRootVector`).
 
 Consequently:
 
-* **Dimension.** The tangent model has real dimension the number of ordered pairs `(j, k)` with
-  `s_j ≠ s_k` (`TauCeti.finrank_quotient_lieAnnihilator_unitaryTorusDualInclusion`), and the
-  stabilizer the number of pairs with `s_j = s_k`
-  (`TauCeti.finrank_lieAnnihilator_unitaryTorusDualInclusion`). If the distinct values of `s`
-  have multiplicities `m₁, …, m_r`, these are `n² - ∑ mᵢ²` and `∑ mᵢ²`. For pairwise distinct
-  values the orbit has dimension `n (n - 1)`
-  (`TauCeti.finrank_quotient_lieAnnihilator_unitaryTorusDualInclusion_of_injective`). For
-  `s = a 1_S`, with `a ≠ 0` and `S` a set of `r` indices, the tangent model has dimension
-  `2 r (n - r)`, the real dimension of the Grassmannian of `r`-planes in `ℂⁿ`
-  (`TauCeti.finrank_quotient_lieAnnihilator_unitaryTorusDualInclusion_indicator`). Its one-index
-  case is a single nonzero value, `s = (0, …, a, …, 0)`, with dimension `2 (n - 1)`
-  (`TauCeti.finrank_quotient_lieAnnihilator_unitaryTorusDualInclusion_single`); for `U(n + 1)` and
-  `s = (1, 0, …, 0)`, the orbit of a rank-one projector, this is `2 n`.
-* **Compatible complex structure.** Since every coefficient `2 (s_j - s_k)` is positive,
-  multiplication of the coordinates by `i` (`TauCeti.unitaryRootComplexStructure s`) is a complex
-  structure compatible with `ω_s` (`TauCeti.compatible_unitaryRootComplexStructure`).
-* **Orientation.** Hence the root-plane basis `([E_(j k) - E_(k j)], [i E_(j k) + i E_(k j)])`
-  over the pairs with `s_k < s_j`, in any order of the pairs
-  (`TauCeti.unitaryRootBasis s`), is positive for the symplectic orientation of `ω_s`
-  (`TauCeti.orientation_unitaryRootBasis`).
+* *Dimension.* The tangent model has real dimension the number of ordered pairs $`(j, k)` with
+  $`s_j \ne s_k` ({forward}`TauCeti.finrank_quotient_lieAnnihilator_unitaryTorusDualInclusion`), and
+  the stabilizer the number of pairs with $`s_j = s_k`
+  ({forward}`TauCeti.finrank_lieAnnihilator_unitaryTorusDualInclusion`). If the distinct values of
+  $`s` have multiplicities $`m_1, \ldots, m_r`, these are $`n^2 - \sum m_i^2` and $`\sum m_i^2`. For
+  pairwise distinct values the orbit has dimension $`n(n - 1)`
+  ({forward}`TauCeti.finrank_quotient_lieAnnihilator_unitaryTorusDualInclusion_of_injective`). For
+  $`s = a 1_S`, with $`a \ne 0` and $`S` a set of $`r` indices, the tangent model has dimension
+  $`2 r (n - r)`, the real dimension of the Grassmannian of $`r`-planes in $`\mathbb{C}^n`
+  ({forward}`TauCeti.finrank_quotient_lieAnnihilator_unitaryTorusDualInclusion_indicator`). Its
+  one-index case is a single nonzero value, $`s = (0, \ldots, a, \ldots, 0)`, with dimension
+  $`2 (n - 1)`
+  ({forward}`TauCeti.finrank_quotient_lieAnnihilator_unitaryTorusDualInclusion_single`); for
+  $`U(n + 1)` and $`s = (1, 0, \ldots, 0)`, the orbit of a rank-one projector, this is $`2 n`.
+* *Compatible complex structure.* Since every coefficient $`2 (s_j - s_k)` is positive,
+  multiplication of the coordinates by $`i` ({forward}`TauCeti.unitaryRootComplexStructure` of $`s`)
+  is a complex structure compatible with $`\omega_s`
+  ({forward}`TauCeti.compatible_unitaryRootComplexStructure`).
+* *Orientation.* Hence the root-plane basis $`([E_{j k} - E_{k j}], [i E_{j k} + i E_{k j}])` over
+  the pairs with $`s_k < s_j`, in any order of the pairs ({forward}`TauCeti.unitaryRootBasis` of
+  $`s`), is positive for the symplectic orientation of $`\omega_s`
+  ({forward}`TauCeti.orientation_unitaryRootBasis`).
 
-The positive coordinates are the entries `X_(j k)` with `s_j > s_k`, so they depend on `s` and
-not on an ordering of the index type: for `s` strictly decreasing along an ordering of `ι` they
-are the entries above the diagonal, and for other orderings of the values of `s` they are not.
-The orientation is thus computed from `ω_s` itself, not taken from a fixed complex structure on
-the matrix entries.
+The positive coordinates are the entries $`X_{j k}` with $`s_j > s_k`, so they depend on $`s` and
+not on an ordering of the index type: for $`s` strictly decreasing along an ordering of $`\iota`
+they are the entries above the diagonal, and for other orderings of the values of $`s` they are not.
+The orientation is thus computed from $`\omega_s` itself, not taken from a fixed complex structure
+on the matrix entries.
 
 ## References
 
-* A. A. Kirillov, *Lectures on the Orbit Method*, Graduate Studies in Mathematics 64, AMS, 2004,
+* A. A. Kirillov, _Lectures on the Orbit Method_, Graduate Studies in Mathematics 64, AMS, 2004,
   Section 1.2.
-* M. F. Atiyah, *Convexity and commuting Hamiltonians*, Bull. London Math. Soc. **14** (1982),
+* M. F. Atiyah, _Convexity and commuting Hamiltonians_, Bull. London Math. Soc. *14* (1982),
   1–15, §1.
 -/
 
@@ -92,8 +101,9 @@ variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 
 /-! ### Root vectors -/
 
-/-- The **root vectors** `z E_(j k) - conj z E_(k j)` of `𝔲(n)`, as a real linear map of `z ∈ ℂ`.
-For `j ≠ k` its range is the real root plane of the pair `{j, k}`. -/
+/-- The *root vectors* $`z E_{j k} - \operatorname{conj}(z) E_{k j}` of $`\mathfrak{u}(n)`, as a
+real linear map of $`z \in \mathbb{C}`. For $`j \ne k` its range is the real root plane of the pair
+$`\{j, k\}`. -/
 def unitaryRootVector (j k : ι) : ℂ →ₗ[ℝ] unitaryLieAlgebra ι where
   toFun z := ⟨single j k z - single k j (conj z), by
     rw [mem_unitaryLieAlgebra_iff, conjTranspose_sub, conjTranspose_single, conjTranspose_single]
@@ -108,20 +118,21 @@ theorem coe_unitaryRootVector_apply (j k : ι) (z : ℂ) :
     (unitaryRootVector j k z : Matrix ι ι ℂ) = single j k z - single k j (conj z) :=
   (rfl)
 
-/-- The entries of the root vector `z E_(j k) - conj z E_(k j)`. -/
+/-- The entries of the root vector $`z E_{j k} - \operatorname{conj}(z) E_{k j}`. -/
 theorem coe_unitaryRootVector_apply_apply (j k a b : ι) (z : ℂ) :
     (unitaryRootVector j k z : Matrix ι ι ℂ) a b =
       (if j = a ∧ k = b then z else 0) - if k = a ∧ j = b then conj z else 0 := by
   simp [single]
 
-/-- The root vectors of a pair `j ≠ k` are injective in `z`: the entry `(j, k)` recovers `z`. -/
+/-- The root vectors of a pair $`j \ne k` are injective in $`z`: the entry $`(j, k)` recovers $`z`.
+-/
 theorem unitaryRootVector_injective {j k : ι} (hjk : j ≠ k) :
     Function.Injective (unitaryRootVector j k) := fun z w h ↦ by
   have := congrArg (fun X : unitaryLieAlgebra ι ↦ (X : Matrix ι ι ℂ) j k) h
   simpa [coe_unitaryRootVector_apply_apply, hjk] using this
 
-/-- For pairs `(j, k)` and `(a, b)` on which `s` decreases, the root vector of `(j, k)` has entry
-`z` at `(j, k)` and vanishes at every other such pair. -/
+/-- For pairs $`(j, k)` and $`(a, b)` on which {lean}`s` decreases, the root vector of $`(j, k)` has
+entry {lean}`z` at $`(j, k)` and vanishes at every other such pair. -/
 theorem unitaryRootVector_apply_of_lt (s : ι → ℝ) {j k a b : ι} (hjk : s k < s j)
     (hab : s b < s a) (z : ℂ) :
     (unitaryRootVector j k z : Matrix ι ι ℂ) a b = if j = a ∧ k = b then z else 0 := by
@@ -133,9 +144,10 @@ theorem unitaryRootVector_apply_of_lt (s : ι → ℝ) {j k a b : ι} (hjk : s k
 
 /-! ### The stabilizer of a diagonal covector -/
 
-/-- **The coadjoint stabilizer of `⟨diag(s), ·⟩` in `𝔲(n)`**: `X` stabilizes it exactly when its
-entries `X_(j k)` vanish whenever `s_j ≠ s_k`, that is when `X` is block diagonal for the
-eigenspaces of `diag(s)`. -/
+/-- *The coadjoint stabilizer of $`\langle\operatorname{diag}(s), \cdot\rangle` in
+$`\mathfrak{u}(n)`*: {lean}`X` stabilizes it exactly when its entries $`X_{j k}` vanish whenever
+$`s_j \ne s_k`, that is when {lean}`X` is block diagonal for the eigenspaces of
+$`\operatorname{diag}(s)`. -/
 theorem mem_lieAnnihilator_unitaryTorusDualInclusion_iff {s : ι → ℝ}
     {X : unitaryLieAlgebra ι} :
     X ∈ lieAnnihilator ℝ (unitaryLieAlgebra ι) (unitaryTorusDualInclusion ι s) ↔
@@ -155,8 +167,9 @@ theorem mem_lieAnnihilator_unitaryTorusDualInclusion_iff {s : ι → ℝ}
     · rw [hjk, mul_comm]
     · rw [h j k hjk, zero_mul, mul_zero]
 
-/-- **A root plane lies in the stabilizer exactly when its root vanishes.** A nonzero root vector
-`z E_(j k) - conj z E_(k j)` stabilizes `⟨diag(s), ·⟩` exactly when `s_j = s_k`. -/
+/-- *A root plane lies in the stabilizer exactly when its root vanishes.* A nonzero root vector
+$`z E_{j k} - \operatorname{conj}(z) E_{k j}` stabilizes
+$`\langle\operatorname{diag}(s), \cdot\rangle` exactly when $`s_j = s_k`. -/
 theorem unitaryRootVector_mem_lieAnnihilator_unitaryTorusDualInclusion_iff {s : ι → ℝ} {j k : ι}
     {z : ℂ} (hz : z ≠ 0) :
     unitaryRootVector j k z ∈
@@ -173,9 +186,9 @@ theorem unitaryRootVector_mem_lieAnnihilator_unitaryTorusDualInclusion_iff {s : 
 
 /-! ### The Kirillov–Kostant–Souriau form in matrix entries -/
 
-/-- **The KKS form of a diagonal covector in matrix entries**: on the tangent model of the
-coadjoint orbit through `⟨diag(s), ·⟩`,
-`ω([X], [Y]) = ∑ₐ ∑_b (sₐ - s_b) Im (X_(a b) Y_(b a))`. -/
+/-- *The KKS form of a diagonal covector in matrix entries*: on the tangent model of the
+coadjoint orbit through $`\langle\operatorname{diag}(s), \cdot\rangle`,
+$`\omega([X], [Y]) = \sum_a \sum_b (s_a - s_b) \operatorname{Im}(X_{a b} Y_{b a})`. -/
 theorem kksForm_unitaryTorusDualInclusion_mk (s : ι → ℝ) (X Y : unitaryLieAlgebra ι) :
     (unitaryTorusDualInclusion ι s).kksForm (Submodule.Quotient.mk X) (Submodule.Quotient.mk Y) =
       ∑ a, ∑ b, (s a - s b) * ((X : Matrix ι ι ℂ) a b * (Y : Matrix ι ι ℂ) b a).im := by
@@ -188,9 +201,9 @@ theorem kksForm_unitaryTorusDualInclusion_mk (s : ι → ℝ) (X Y : unitaryLieA
     (f := fun a b => s a * ((Y : Matrix ι ι ℂ) a b * (X : Matrix ι ι ℂ) b a).im)]
   simp only [mul_comm ((Y : Matrix ι ι ℂ) _ _)]
 
-/-- Symmetrization of the entry formula: the summand of `kksForm_unitaryTorusDualInclusion_mk` is
-symmetric in `(a, b)` for skew-Hermitian `X, Y`, and vanishes when `sₐ = s_b`, so the double sum
-is twice the sum over the pairs with `s_b < sₐ`. -/
+/-- Symmetrization of the entry formula: the summand of {name}`kksForm_unitaryTorusDualInclusion_mk`
+is symmetric in $`(a, b)` for skew-Hermitian $`X, Y`, and vanishes when $`s_a = s_b`, so the double
+sum is twice the sum over the pairs with $`s_b < s_a`. -/
 private theorem sum_sum_sub_mul_im_eq (s : ι → ℝ) (X Y : unitaryLieAlgebra ι) :
     ∑ a, ∑ b, (s a - s b) * ((X : Matrix ι ι ℂ) a b * (Y : Matrix ι ι ℂ) b a).im =
       ∑ p : {p : ι × ι // s p.2 < s p.1}, 2 * (s p.val.1 - s p.val.2) *
@@ -226,7 +239,8 @@ private theorem sum_sum_sub_mul_im_eq (s : ι → ℝ) (X Y : unitaryLieAlgebra 
 
 /-! ### Complex coordinates on the tangent model -/
 
-/-- The entries `X_(j k)` of `X ∈ 𝔲(n)` over the pairs `(j, k)` with `s_k < s_j`. -/
+/-- The entries $`X_{j k}` of $`X \in \mathfrak{u}(n)` over the pairs $`(j, k)` with $`s_k < s_j`.
+-/
 private def rootEntries (s : ι → ℝ) :
     unitaryLieAlgebra ι →ₗ[ℝ] ({p : ι × ι // s p.2 < s p.1} → ℂ) :=
   LinearMap.pi fun p => entryLinearMap ℝ ℂ p.val.1 p.val.2 ∘ₗ (unitaryLieAlgebra ι).incl.toLinearMap
@@ -263,10 +277,10 @@ private theorem rootEntries_surjective (s : ι → ℝ) : Function.Surjective (r
 
 variable (s : ι → ℝ)
 
-/-- **Complex coordinates on the tangent model of a coadjoint orbit of `U(n)`.** At the covector
-`⟨diag(s), ·⟩`, the class of `X ∈ 𝔲(n)` modulo the stabilizer is determined by the entries
-`X_(j k)` over the pairs `(j, k)` with `s_k < s_j`, and these entries are arbitrary: the map
-`[X] ↦ (X_(j k))` is a real linear equivalence. -/
+/-- *Complex coordinates on the tangent model of a coadjoint orbit of $`U(n)`.* At the covector
+$`\langle\operatorname{diag}(s), \cdot\rangle`, the class of $`X \in \mathfrak{u}(n)` modulo the
+stabilizer is determined by the entries $`X_{j k}` over the pairs $`(j, k)` with $`s_k < s_j`, and
+these entries are arbitrary: the map $`[X] \mapsto (X_{j k})` is a real linear equivalence. -/
 def unitaryRootCoordinates (s : ι → ℝ) :
     (unitaryLieAlgebra ι ⧸
         (lieAnnihilator ℝ (unitaryLieAlgebra ι) (unitaryTorusDualInclusion ι s)).toSubmodule) ≃ₗ[ℝ]
@@ -280,16 +294,16 @@ theorem unitaryRootCoordinates_mk (X : unitaryLieAlgebra ι) (p : {p : ι × ι 
   rw [unitaryRootCoordinates, LinearEquiv.trans_apply, Submodule.quotEquivOfEq_mk,
     LinearMap.quotKerEquivOfSurjective_apply_mk, rootEntries_apply]
 
-/-- The root vectors of the pairs with `s_k < s_j` are the coordinate vectors of
-`TauCeti.unitaryRootCoordinates s`. -/
+/-- The root vectors of the pairs with $`s_k < s_j` are the coordinate vectors of
+{lean}`TauCeti.unitaryRootCoordinates s`. -/
 @[simp]
 theorem unitaryRootCoordinates_mk_unitaryRootVector (p : {p : ι × ι // s p.2 < s p.1}) (z : ℂ) :
     unitaryRootCoordinates s (Submodule.Quotient.mk (unitaryRootVector p.val.1 p.val.2 z)) =
       Pi.single p z :=
   rootEntries_unitaryRootVector s p z
 
-/-- The inverse of `TauCeti.unitaryRootCoordinates s` sends coordinates `f` to the class of the sum
-of the root vectors with parameters `f p`. -/
+/-- The inverse of {lean}`TauCeti.unitaryRootCoordinates s` sends coordinates {lean}`f` to the class
+of the sum of the root vectors with parameters $`f(p)`. -/
 @[simp]
 theorem unitaryRootCoordinates_symm_apply (f : {p : ι × ι // s p.2 < s p.1} → ℂ) :
     (unitaryRootCoordinates s).symm f =
@@ -298,9 +312,10 @@ theorem unitaryRootCoordinates_symm_apply (f : {p : ι × ι // s p.2 < s p.1} �
   simp only [Submodule.mkQ_apply, unitaryRootCoordinates_mk_unitaryRootVector,
     Finset.univ_sum_single]
 
-/-- **The KKS form of a coadjoint orbit of `U(n)` in root coordinates**: at `⟨diag(s), ·⟩`,
-`ω(u, v) = ∑_(s_k < s_j) 2 (s_j - s_k) Im (conj (u_(j k)) v_(j k))`, a sum of positive multiples of
-the standard area forms of the coordinate planes. -/
+/-- *The KKS form of a coadjoint orbit of $`U(n)` in root coordinates*: at
+$`\langle\operatorname{diag}(s), \cdot\rangle`,
+$`\omega(u, v) = \sum_{s_k < s_j} 2 (s_j - s_k) \operatorname{Im}(\operatorname{conj}(u_{j k}) v_{j k})`,
+a sum of positive multiples of the standard area forms of the coordinate planes. -/
 theorem kksForm_unitaryTorusDualInclusion_eq_sum (x y : unitaryLieAlgebra ι ⧸
     (lieAnnihilator ℝ (unitaryLieAlgebra ι) (unitaryTorusDualInclusion ι s)).toSubmodule) :
     (unitaryTorusDualInclusion ι s).kksForm x y =
@@ -311,10 +326,10 @@ theorem kksForm_unitaryTorusDualInclusion_eq_sum (x y : unitaryLieAlgebra ι ⧸
   rw [kksForm_unitaryTorusDualInclusion_mk, sum_sum_sub_mul_im_eq]
   simp only [unitaryRootCoordinates_mk]
 
-/-- **The root planes are `ω`-orthogonal, with explicit areas**: for pairs `p = (j, k)` and
-`q = (l, m)` on which `s` decreases, the classes of the root vectors satisfy
-`ω([z E_(j k) - …], [w E_(l m) - …]) = 2 (s_j - s_k) Im (conj z w)` if `p = q`, and `0`
-otherwise. -/
+/-- *The root planes are $`\omega`-orthogonal, with explicit areas*: for pairs $`p = (j, k)` and
+$`q = (l, m)` on which {lean}`s` decreases, the classes of the root vectors satisfy
+$`\omega([z E_{j k} - \ldots], [w E_{l m} - \ldots]) = 2 (s_j - s_k) \operatorname{Im}(\operatorname{conj}(z) w)`
+if $`p = q`, and $`0` otherwise. -/
 theorem kksForm_unitaryTorusDualInclusion_mk_unitaryRootVector
     (p q : {p : ι × ι // s p.2 < s p.1}) (z w : ℂ) :
     (unitaryTorusDualInclusion ι s).kksForm
@@ -333,7 +348,7 @@ theorem kksForm_unitaryTorusDualInclusion_mk_unitaryRootVector
 
 /-! ### Dimension -/
 
-/-- The tangent model has twice as many real dimensions as there are pairs with `s_k < s_j`. -/
+/-- The tangent model has twice as many real dimensions as there are pairs with $`s_k < s_j`. -/
 theorem finrank_quotient_lieAnnihilator_unitaryTorusDualInclusion_eq_two_mul :
     finrank ℝ (unitaryLieAlgebra ι ⧸
         (lieAnnihilator ℝ (unitaryLieAlgebra ι) (unitaryTorusDualInclusion ι s)).toSubmodule) =
@@ -341,9 +356,10 @@ theorem finrank_quotient_lieAnnihilator_unitaryTorusDualInclusion_eq_two_mul :
   rw [(unitaryRootCoordinates s).finrank_eq, finrank_pi_fintype, Finset.sum_const,
     finrank_real_complex, smul_eq_mul, Finset.card_univ, mul_comm]
 
-/-- **The dimension of a coadjoint orbit of `U(n)`**: at `⟨diag(s), ·⟩` the tangent model has real
-dimension the number of ordered pairs `(j, k)` with `s_j ≠ s_k`. If the distinct values of `s`
-have multiplicities `m₁, …, m_r`, this is `n² - ∑ mᵢ²`. -/
+/-- *The dimension of a coadjoint orbit of $`U(n)`*: at
+$`\langle\operatorname{diag}(s), \cdot\rangle` the tangent model has real dimension the number of
+ordered pairs $`(j, k)` with $`s_j \ne s_k`. If the distinct values of {lean}`s` have multiplicities
+$`m_1, \ldots, m_r`, this is $`n^2 - \sum m_i^2`. -/
 theorem finrank_quotient_lieAnnihilator_unitaryTorusDualInclusion :
     finrank ℝ (unitaryLieAlgebra ι ⧸
         (lieAnnihilator ℝ (unitaryLieAlgebra ι) (unitaryTorusDualInclusion ι s)).toSubmodule) =
@@ -355,9 +371,9 @@ theorem finrank_quotient_lieAnnihilator_unitaryTorusDualInclusion :
     Fintype.card_congr ((Equiv.prodComm ι ι).subtypeEquiv fun _ => Iff.rfl :
       {p : ι × ι // s p.1 < s p.2} ≃ {p : ι × ι // s p.2 < s p.1})]
 
-/-- **The dimension of the coadjoint stabilizer** of `⟨diag(s), ·⟩` in `𝔲(n)` is the number of
-ordered pairs `(j, k)` with `s_j = s_k`: the sum `∑ mᵢ²` of the squares of the multiplicities of
-the values of `s`. -/
+/-- *The dimension of the coadjoint stabilizer* of $`\langle\operatorname{diag}(s), \cdot\rangle` in
+$`\mathfrak{u}(n)` is the number of ordered pairs $`(j, k)` with $`s_j = s_k`: the sum $`\sum m_i^2`
+of the squares of the multiplicities of the values of {lean}`s`. -/
 theorem finrank_lieAnnihilator_unitaryTorusDualInclusion :
     finrank ℝ (lieAnnihilator ℝ (unitaryLieAlgebra ι) (unitaryTorusDualInclusion ι s)).toSubmodule =
       Fintype.card {p : ι × ι // s p.1 = s p.2} := by
@@ -371,11 +387,12 @@ theorem finrank_lieAnnihilator_unitaryTorusDualInclusion :
     exact Fintype.card_congr (Equiv.sumCompl fun p : ι × ι => s p.1 = s p.2)
   omega
 
-/-- **The orbit through a projector covector has dimension `2 r (n - r)`**: for a set `s` of `r`
-indices and `a ≠ 0`, the tangent model of the orbit of `U(n)` through `⟨a diag(1_s), ·⟩` has real
-dimension `2 r (n - r)`. For `a = 1` this is the covector of the orthogonal projector onto the
-coordinate plane spanned by the `eᵢ` with `i ∈ s`, and `2 r (n - r)` is the real dimension of the
-Grassmannian of `r`-planes in `ℂⁿ`. -/
+/-- *The orbit through a projector covector has dimension $`2 r (n - r)`*: for a set {lean}`s` of
+$`r` indices and $`a \ne 0`, the tangent model of the orbit of $`U(n)` through
+$`\langle a \operatorname{diag}(1_s), \cdot\rangle` has real dimension $`2 r (n - r)`. For $`a = 1`
+this is the covector of the orthogonal projector onto the coordinate plane spanned by the $`e_i`
+with $`i \in s`, and $`2 r (n - r)` is the real dimension of the Grassmannian of $`r`-planes in
+$`\mathbb{C}^n`. -/
 theorem finrank_quotient_lieAnnihilator_unitaryTorusDualInclusion_indicator (s : Finset ι)
     {a : ℝ} (ha : a ≠ 0) :
     finrank ℝ (unitaryLieAlgebra ι ⧸
@@ -393,10 +410,11 @@ theorem finrank_quotient_lieAnnihilator_unitaryTorusDualInclusion_indicator (s :
     refine Fintype.card_congr (Equiv.subtypeEquivRight fun p ↦ ?_)
     by_cases h₁ : p.1 ∈ s <;> by_cases h₂ : p.2 ∈ s <;> simp [h₁, h₂, ha, ha.le]
 
-/-- **The orbit through a rank-one diagonal covector has dimension `2 (n - 1)`**: for `a ≠ 0`, the
-tangent model of the orbit of `U(n)` through `⟨diag(0, …, a, …, 0), ·⟩` has real dimension
-`2 (n - 1)`. For `U(n + 1)` and `s = (1, 0, …, 0)`, the orbit of a rank-one projector, this is
-`2 n`, the dimension of `CPⁿ`. -/
+/-- *The orbit through a rank-one diagonal covector has dimension $`2 (n - 1)`*: for $`a \ne 0`, the
+tangent model of the orbit of $`U(n)` through
+$`\langle\operatorname{diag}(0, \ldots, a, \ldots, 0), \cdot\rangle` has real dimension
+$`2 (n - 1)`. For $`U(n + 1)` and $`s = (1, 0, \ldots, 0)`, the orbit of a rank-one projector, this
+is $`2 n`, the dimension of $`CP^n`. -/
 theorem finrank_quotient_lieAnnihilator_unitaryTorusDualInclusion_single (i : ι) {a : ℝ}
     (ha : a ≠ 0) :
     finrank ℝ (unitaryLieAlgebra ι ⧸
@@ -406,9 +424,10 @@ theorem finrank_quotient_lieAnnihilator_unitaryTorusDualInclusion_single (i : ι
   have h := finrank_quotient_lieAnnihilator_unitaryTorusDualInclusion_indicator {i} ha
   rwa [Finset.coe_singleton, Set.indicator_singleton, Finset.card_singleton, one_mul] at h
 
-/-- **The regular coadjoint orbits of `U(n)` have dimension `n (n - 1)`**: for pairwise distinct
-`s₁, …, sₙ`, the tangent model of the orbit through `⟨diag(s), ·⟩` has real dimension `n (n - 1)`,
-twice the number of positive roots. For `U(3)` and `s = (1, 0, -1)` this is `6`. -/
+/-- *The regular coadjoint orbits of $`U(n)` have dimension $`n(n - 1)`*: for pairwise distinct
+$`s_1, \ldots, s_n`, the tangent model of the orbit through
+$`\langle\operatorname{diag}(s), \cdot\rangle` has real dimension $`n(n - 1)`, twice the number of
+positive roots. For $`U(3)` and $`s = (1, 0, -1)` this is $`6`. -/
 theorem finrank_quotient_lieAnnihilator_unitaryTorusDualInclusion_of_injective
     (hs : Function.Injective s) :
     finrank ℝ (unitaryLieAlgebra ι ⧸
@@ -422,9 +441,9 @@ theorem finrank_quotient_lieAnnihilator_unitaryTorusDualInclusion_of_injective
 
 /-! ### The compatible complex structure and the orientation -/
 
-/-- **The complex structure of a coadjoint orbit of `U(n)` at a diagonal covector**: multiplication
-of the root coordinates `TauCeti.unitaryRootCoordinates s` by `i`. It is compatible with the KKS
-form (`TauCeti.compatible_unitaryRootComplexStructure`). -/
+/-- *The complex structure of a coadjoint orbit of $`U(n)` at a diagonal covector*: multiplication
+of the root coordinates {lean}`TauCeti.unitaryRootCoordinates s` by $`i`. It is compatible with the
+KKS form ({forward}`TauCeti.compatible_unitaryRootComplexStructure`). -/
 def unitaryRootComplexStructure : AlmostComplexStructure (unitaryLieAlgebra ι ⧸
     (lieAnnihilator ℝ (unitaryLieAlgebra ι) (unitaryTorusDualInclusion ι s)).toSubmodule) :=
   (AlmostComplexStructure.ofComplexModule ({p : ι × ι // s p.2 < s p.1} → ℂ)).transport
@@ -438,7 +457,7 @@ theorem unitaryRootCoordinates_unitaryRootComplexStructure (x : unitaryLieAlgebr
   rw [unitaryRootComplexStructure, AlmostComplexStructure.transport_apply, LinearEquiv.symm_symm,
     LinearEquiv.apply_symm_apply, AlmostComplexStructure.ofComplexModule_apply]
 
-/-- The complex structure multiplies the parameter of a root vector by `i`. -/
+/-- The complex structure multiplies the parameter of a root vector by $`i`. -/
 @[simp]
 theorem unitaryRootComplexStructure_mk_unitaryRootVector (p : {p : ι × ι // s p.2 < s p.1})
     (z : ℂ) :
@@ -449,8 +468,10 @@ theorem unitaryRootComplexStructure_mk_unitaryRootVector (p : {p : ι × ι // s
     unitaryRootCoordinates_mk_unitaryRootVector, unitaryRootCoordinates_mk_unitaryRootVector,
     ← Pi.single_smul, smul_eq_mul]
 
-/-- **The KKS form of a coadjoint orbit of `U(n)` is compatible with its root complex structure**:
-`ω(J u, J v) = ω(u, v)` and `ω(u, J u) = ∑ 2 (s_j - s_k) |u_(j k)|² > 0` for `u ≠ 0`. -/
+/-- *The KKS form of a coadjoint orbit of $`U(n)` is compatible with its root complex structure*:
+$`\omega(J u, J v) = \omega(u, v)` and $`\omega(u, J u) = \sum 2 (s_j - s_k) |u_{j k}|^2 > 0` for
+$`u \ne 0`.
+-/
 theorem compatible_unitaryRootComplexStructure :
     (unitaryTorusDualInclusion ι s).kksSymplecticForm.Compatible
       (unitaryRootComplexStructure s) := by
@@ -483,9 +504,10 @@ theorem compatible_unitaryRootComplexStructure :
     · exact mul_nonneg (mul_nonneg zero_le_two (sub_nonneg.mpr q.property.le)) (normSq_nonneg _)
     · exact mul_pos (mul_pos two_pos (sub_pos.mpr p.property)) (normSq_pos.mpr hp)
 
-/-- **The root-plane basis of the tangent model** of the coadjoint orbit through `⟨diag(s), ·⟩`:
-for each pair `p = (j, k)` with `s_k < s_j`, the classes of `E_(j k) - E_(k j)` (index `(p, 0)`)
-and of `i E_(j k) + i E_(k j)` (index `(p, 1)`). -/
+/-- *The root-plane basis of the tangent model* of the coadjoint orbit through
+$`\langle\operatorname{diag}(s), \cdot\rangle`: for each pair $`p = (j, k)` with $`s_k < s_j`, the
+classes of $`E_{j k} - E_{k j}` (index $`(p, 0)`) and of $`i E_{j k} + i E_{k j}` (index $`(p, 1)`).
+-/
 def unitaryRootBasis : Basis ({p : ι × ι // s p.2 < s p.1} × Fin 2) ℝ (unitaryLieAlgebra ι ⧸
     (lieAnnihilator ℝ (unitaryLieAlgebra ι) (unitaryTorusDualInclusion ι s)).toSubmodule) :=
   (Pi.basisFun ℂ {p : ι × ι // s p.2 < s p.1}).complexToReal.map (unitaryRootCoordinates s).symm
@@ -504,10 +526,10 @@ theorem unitaryRootBasis_apply_one (p : {p : ι × ι // s p.2 < s p.1}) :
     unitaryRootCoordinates_mk_unitaryRootVector, Basis.complexToReal_apply, Pi.basisFun_apply]
   simp [← Pi.single_smul]
 
-/-- **The symplectic orientation of a coadjoint orbit of `U(n)`.** At `⟨diag(s), ·⟩`, the
-root-plane basis `([E_(j k) - E_(k j)], [i E_(j k) + i E_(k j)])` over the pairs with
-`s_k < s_j`, listed in any order `e` of these pairs, is positive for the symplectic orientation of
-the KKS form. -/
+/-- *The symplectic orientation of a coadjoint orbit of $`U(n)`.* At
+$`\langle\operatorname{diag}(s), \cdot\rangle`, the root-plane basis
+$`([E_{j k} - E_{k j}], [i E_{j k} + i E_{k j}])` over the pairs with $`s_k < s_j`, listed in any
+order {lean}`e` of these pairs, is positive for the symplectic orientation of the KKS form. -/
 theorem orientation_unitaryRootBasis {n k : ℕ} (e : {p : ι × ι // s p.2 < s p.1} ≃ Fin n)
     (hk : finrank ℝ (unitaryLieAlgebra ι ⧸
       (lieAnnihilator ℝ (unitaryLieAlgebra ι) (unitaryTorusDualInclusion ι s)).toSubmodule) = k)

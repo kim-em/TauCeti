@@ -10,77 +10,88 @@ public import TauCeti.AlgebraicTopology.AlexanderSpanier.Circle
 public import TauCeti.AlgebraicTopology.AlexanderSpanier.Cup.Commutativity
 public import TauCeti.AlgebraicTopology.AlexanderSpanier.Cube
 public import TauCeti.Geometry.Symplectic.Annulus.PairDeformation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The shifted cup module of the closing block of a chain of twist maps
 
-Let `F_0, …, F_(n-1)` be maps of the strip `ℝ × [0, 1]` commuting with the deck translation, with
-first components strictly increasing in the position, strictly increasing in the momentum for the
-positive factors `k ∈ P` and strictly decreasing for the negative ones, such that the composite
-chain displaces the lower boundary line to the left and the upper one to the right. Their
-*closing block* is the zero level set `B ⊆ ((ℝ / ℤ) × [0, 1]^(n ∖ P)) × [0, 1]^P` of the closing
-defect (`TauCeti.cubeLevelSet (TauCeti.annulusClosingDefect F n P)`), the configurations
-`(x, v, u)` whose broken orbit closes up, and its *exit set* is the subset
-`L = π⁻¹((ℝ / ℤ) × ∂[0, 1]^(n ∖ P))` where some negative momentum lies on a boundary line, for the
-projection `π (x, v, u) = (x, v)`. Write `K` for the number of negative factors and
-`α : B → ℝ / ℤ`, `(x, v, u) ↦ x`, for the circle coordinate.
+Let $`F_0, \ldots, F_{n-1}` be maps of the strip $`\mathbb{R} \times [0, 1]` commuting with the deck
+translation, with first components strictly increasing in the position, strictly increasing in the
+momentum for the positive factors $`k \in P` and strictly decreasing for the negative ones, such
+that the composite chain displaces the lower boundary line to the left and the upper one to the
+right. Their _closing block_ is the zero level set
+$`B \subseteq ((\mathbb{R} / \mathbb{Z}) \times [0, 1]^{n \setminus P}) \times [0, 1]^P` of the
+closing defect ({name}`TauCeti.cubeLevelSet` of {name}`TauCeti.annulusClosingDefect` at $`F`, $`n`,
+$`P`), the configurations $`(x, v, u)` whose broken orbit closes up, and its _exit set_ is the
+subset $`L = \pi^{-1}((\mathbb{R} / \mathbb{Z}) \times \partial[0, 1]^{n \setminus P})` where some
+negative momentum lies on a boundary line, for the projection $`\pi (x, v, u) = (x, v)`. Write $`K`
+for the number of negative factors and $`\alpha : B \to \mathbb{R} / \mathbb{Z}`,
+$`(x, v, u) \mapsto x`, for the circle coordinate.
 
-The closing block is fibre homotopy equivalent to `(ℝ / ℤ) × [0, 1]^(n ∖ P)` over it
-(`TauCeti.annulusClosingBlockFiberHomotopyEquiv`), so the pair `(B, L)` is homotopy equivalent to
-the cube pair `(S¹ × [0, 1]^K, S¹ × ∂[0, 1]^K)`. Transporting the class of the cube pair along
-this equivalence
-(`TauCeti.AlexanderSpanier.exists_bijective_relativeCohomologyCup_preimage_cubeBoundary`) gives
-the **shifted cup module** of the closing block: a class `u ∈ H^K(B, L; Λ)` of Alexander–Spanier
-cohomology such that in every degree `j` both
+The closing block is fibre homotopy equivalent to
+$`(\mathbb{R} / \mathbb{Z}) \times [0, 1]^{n \setminus P}` over it
+({name}`TauCeti.annulusClosingBlockFiberHomotopyEquiv`), so the pair $`(B, L)` is homotopy
+equivalent to the cube pair $`(S^1 \times [0, 1]^K, S^1 \times \partial[0, 1]^K)`. Transporting the
+class of the cube pair along this equivalence
+({name}`TauCeti.AlexanderSpanier.exists_bijective_relativeCohomologyCup_preimage_cubeBoundary`)
+gives the *shifted cup module* of the closing block: a class $`u \in H^K(B, L; \Lambda)` of
+Alexander–Spanier cohomology such that in every degree $`j` both
 
-`Hʲ(ℝ / ℤ; Λ) → H^{j+K}(B, L; Λ)`, `v ↦ α^* v ⌣ u`, and
-`Hʲ(B; Λ) → H^{j+K}(B, L; Λ)`, `w ↦ w ⌣ u`
+$`H^j(\mathbb{R} / \mathbb{Z}; \Lambda) \to H^{j+K}(B, L; \Lambda)`,
+$`v \mapsto \alpha^* v \smile u`, and $`H^j(B; \Lambda) \to H^{j+K}(B, L; \Lambda)`,
+$`w \mapsto w \smile u`
 
-are bijective (`TauCeti.exists_bijective_relativeCohomologyCup_annulusClosingBlock`). Moreover
-`α` has a continuous section, through the diagonal roots at any fixed negative momenta, so its
-angle class in `H¹(B; ℝ)` is nonzero
-(`TauCeti.angleClass_fst_comp_cubeLevelSetProj_annulusClosingDefect_ne_zero`).
+are bijective ({forward}`TauCeti.exists_bijective_relativeCohomologyCup_annulusClosingBlock`).
+Moreover $`\alpha` has a continuous section, through the diagonal roots at any fixed negative
+momenta, so its angle class in $`H^1(B; \mathbb{R})` is nonzero
+({forward}`TauCeti.angleClass_fst_comp_cubeLevelSetProj_annulusClosingDefect_ne_zero`).
 
 The exit set is essential. Without it the closing block simply has the cohomology of the circle
-(`TauCeti.bijective_cohomologyMap_fst_comp_cubeLevelSetProj_annulusClosingDefect`), so
-`Hᵐ(B; Λ) = 0` for `m ≥ 2`
-(`TauCeti.subsingleton_cohomology_cubeLevelSet_annulusClosingDefect`). Hence, when `K ≥ 1`, no
-class `u ∈ H^K(B, ∅; Λ)` makes `v ↦ α^* v ⌣ u` injective on `H¹(ℝ / ℤ; Λ) ≅ Λ`
-(`TauCeti.not_injective_relativeCohomologyCup_empty_annulusClosingBlock`): the pair `(B, ∅)` of a
-block that a flow enters through every face has no shifted cup module.
+({forward}`TauCeti.bijective_cohomologyMap_fst_comp_cubeLevelSetProj_annulusClosingDefect`), so
+$`H^m(B; \Lambda) = 0` for $`m \ge 2`
+({forward}`TauCeti.subsingleton_cohomology_cubeLevelSet_annulusClosingDefect`). Hence, when
+$`K \ge 1`, no class $`u \in H^K(B, \emptyset; \Lambda)` makes $`v \mapsto \alpha^* v \smile u`
+injective on $`H^1(\mathbb{R} / \mathbb{Z}; \Lambda) \cong \Lambda`
+({forward}`TauCeti.not_injective_relativeCohomologyCup_empty_annulusClosingBlock`): the pair
+$`(B, \emptyset)` of a block that a flow enters through every face has no shifted cup module.
 
-These are the cohomological inputs of the cup-length count of rest points of a gradient-like flow
-in an isolating block (`Flow.two_le_encard_setOf_mem_and_forall_apply_eq_of_angleClass_ne_zero`):
-injectivity of cup product with `u` on the cohomology of the block, and a map of the block to a
-circle with nonzero angle class. In the generating-function proof of the Poincaré–Birkhoff
-theorem the flow is the cut-off negative gradient flow of the discrete action, and the two rest
-points are two fixed points of the composite twist map.
+These are the cohomological inputs of the cup-length count of rest points of a gradient-like flow in
+an isolating block
+({name (scope := "TauCeti.Dynamics.Flow.ExitTime.CupLength")}`TauCeti.Flow.two_le_encard_setOf_mem_and_forall_apply_eq_of_angleClass_ne_zero`):
+injectivity of cup product with $`u` on the cohomology of the block, and a map of the block to a
+circle with nonzero angle class. In the generating-function proof of the Poincaré–Birkhoff theorem
+the flow is the cut-off negative gradient flow of the discrete action, and the two rest points are
+two fixed points of the composite twist map.
 
-The cup products above take the pullback class on the left, `α^* v ⌣ u`; this is the order of the
-cube-pair class and of the cup-length count. For commutative coefficients the other order differs
-by the Koszul sign, `u ⌣ α^* v = (-1)^(jK) α^* v ⌣ u`
-(`TauCeti.AlexanderSpanier.relativeCohomologyCupRight_comm`), so `v ↦ u ⌣ α^* v` is bijective too
-(`TauCeti.exists_bijective_relativeCohomologyCupRight_annulusClosingBlock`).
+The cup products above take the pullback class on the left, $`\alpha^* v \smile u`; this is the
+order of the cube-pair class and of the cup-length count. For commutative coefficients the other
+order differs by the Koszul sign, $`u \smile \alpha^* v = (-1)^{jK} \alpha^* v \smile u`
+({name}`TauCeti.AlexanderSpanier.relativeCohomologyCupRight_comm`), so
+$`v \mapsto u \smile \alpha^* v` is bijective too
+({forward}`TauCeti.exists_bijective_relativeCohomologyCupRight_annulusClosingBlock`).
 
 ## Main results
 
-* `TauCeti.exists_bijective_relativeCohomologyCup_annulusClosingBlock`: the shifted cup module of
-  the closing block.
-* `TauCeti.exists_bijective_relativeCohomologyCupRight_annulusClosingBlock`: the same, with the
-  relative class on the left, for commutative coefficients.
-* `TauCeti.bijective_cohomologyMap_fst_comp_cubeLevelSetProj_annulusClosingDefect`,
-  `TauCeti.subsingleton_cohomology_cubeLevelSet_annulusClosingDefect`: the closing block has the
-  cohomology of the circle.
-* `TauCeti.not_injective_relativeCohomologyCup_empty_annulusClosingBlock`: relative to the empty
-  set instead of the exit set, cup product with no class is injective on `H¹(ℝ / ℤ; Λ)`.
-* `TauCeti.angleClass_fst_comp_cubeLevelSetProj_annulusClosingDefect_ne_zero`: the circle
+* {forward}`TauCeti.exists_bijective_relativeCohomologyCup_annulusClosingBlock`: the shifted cup
+  module of the closing block.
+* {forward}`TauCeti.exists_bijective_relativeCohomologyCupRight_annulusClosingBlock`: the same, with
+  the relative class on the left, for commutative coefficients.
+* {forward}`TauCeti.bijective_cohomologyMap_fst_comp_cubeLevelSetProj_annulusClosingDefect`,
+  {forward}`TauCeti.subsingleton_cohomology_cubeLevelSet_annulusClosingDefect`: the closing block
+  has the cohomology of the circle.
+* {forward}`TauCeti.not_injective_relativeCohomologyCup_empty_annulusClosingBlock`: relative to the
+  empty set instead of the exit set, cup product with no class is injective on
+  $`H^1(\mathbb{R} / \mathbb{Z}; \Lambda)`.
+* {forward}`TauCeti.angleClass_fst_comp_cubeLevelSetProj_annulusClosingDefect_ne_zero`: the circle
   coordinate of the closing block has nonzero angle class.
 
 ## References
 
 * C. Conley and E. Zehnder, *The Birkhoff–Lewis fixed point theorem and a conjecture of
   V. I. Arnold*, Invent. Math. 73 (1983), 33–49.
-* E. H. Spanier, *Algebraic Topology*, McGraw–Hill, 1966, Chapter 6.
+* E. H. Spanier, _Algebraic Topology_, McGraw–Hill, 1966, Chapter 6.
 -/
 
 public noncomputable section
@@ -93,15 +104,17 @@ open AlexanderSpanier
 
 variable {F : ℕ → ℝ × ℝ → ℝ × ℝ} {n : ℕ} {P : Set ℕ} [DecidablePred (· ∈ P)]
 
-/-- **The shifted cup module of the closing block.** Under the hypotheses of the deformation of the
-closing block `B` onto its circle of diagonal roots, with `K` negative factors, there is a class
-`u ∈ H^K(B, L; Λ)` relative to the exit set `L = π⁻¹((ℝ / ℤ) × ∂[0, 1]^(n ∖ P))` such that, in
-every degree `j`, cup product with `u` is bijective both from the pullbacks along the circle
-coordinate `α (x, v, u) = x`,
+/-- *The shifted cup module of the closing block.* Under the hypotheses of the deformation of the
+closing block $`B` onto its circle of diagonal roots, with $`K` negative factors, there is a class
+$`u \in H^K(B, L; \Lambda)` relative to the exit set
+$`L = \pi^{-1}((\mathbb{R} / \mathbb{Z}) \times \partial[0, 1]^{n \setminus P})` such that, in every
+degree $`j`, cup product with $`u` is bijective both from the pullbacks along the circle coordinate
+$`\alpha (x, v, u) = x`,
 
-`Hʲ(ℝ / ℤ; Λ) → H^{j+K}(B, L; Λ)`, `v ↦ α^* v ⌣ u`,
+$`H^j(\mathbb{R} / \mathbb{Z}; \Lambda) \to H^{j+K}(B, L; \Lambda)`,
+$`v \mapsto \alpha^* v \smile u`,
 
-and from all of `Hʲ(B; Λ)`. -/
+and from all of $`H^j(B; \Lambda)`. -/
 theorem exists_bijective_relativeCohomologyCup_annulusClosingBlock {R : Type*} [CommRing R]
     {Λ : Type*} [Ring Λ] [Algebra R Λ]
     (hc : ∀ k < n, ContinuousOn (fun q ↦ (F k q).1) (univ ×ˢ Icc 0 1))
@@ -131,16 +144,18 @@ theorem exists_bijective_relativeCohomologyCup_annulusClosingBlock {R : Type*} [
   exact exists_bijective_relativeCohomologyCup_preimage_cubeBoundary
     (annulusClosingBlockFiberHomotopyEquiv hc hF hx hP hN h₀ h₁)
 
-/-- **The shifted cup module of the closing block, with the relative class on the left.** Under
-the hypotheses of `exists_bijective_relativeCohomologyCup_annulusClosingBlock` and for commutative
-coefficients, there is a class `u ∈ H^K(B, L; Λ)` such that, in every degree `j`, cup product with
-`u` on the left of the pullbacks along the circle coordinate `α (x, v, u) = x`,
+/-- *The shifted cup module of the closing block, with the relative class on the left.* Under the
+hypotheses of {name}`exists_bijective_relativeCohomologyCup_annulusClosingBlock` and for commutative
+coefficients, there is a class $`u \in H^K(B, L; \Lambda)` such that, in every degree $`j`, cup
+product with $`u` on the left of the pullbacks along the circle coordinate $`\alpha (x, v, u) = x`,
 
-`Hʲ(ℝ / ℤ; Λ) → H^{j+K}(B, L; Λ)`, `v ↦ u ⌣ α^* v`,
+$`H^j(\mathbb{R} / \mathbb{Z}; \Lambda) \to H^{j+K}(B, L; \Lambda)`,
+$`v \mapsto u \smile \alpha^* v`,
 
-is bijective. This is deduced from `exists_bijective_relativeCohomologyCup_annulusClosingBlock`
-by graded commutativity, `u ⌣ α^* v = (-1)^(jK) α^* v ⌣ u`; the statement itself does not
-identify the two existential classes. -/
+is bijective. This is deduced from
+{name}`exists_bijective_relativeCohomologyCup_annulusClosingBlock` by graded commutativity,
+$`u \smile \alpha^* v = (-1)^{jK} \alpha^* v \smile u`; the statement itself does not identify the
+two existential classes. -/
 theorem exists_bijective_relativeCohomologyCupRight_annulusClosingBlock {R : Type*} [CommRing R]
     {Λ : Type*} [CommRing Λ] [Algebra R Λ]
     (hc : ∀ k < n, ContinuousOn (fun q ↦ (F k q).1) (univ ×ˢ Icc 0 1))
@@ -171,11 +186,11 @@ theorem exists_bijective_relativeCohomologyCupRight_annulusClosingBlock {R : Typ
   funext v
   exact relativeCohomologyCupRight_comm _ rfl _ _ u
 
-/-- **The closing block has the cohomology of the circle.** Under the hypotheses of the
-deformation of the closing block `B` onto its circle of diagonal roots, pullback along the circle
-coordinate `α (x, v, u) = x` is bijective in every degree `j`:
+/-- *The closing block has the cohomology of the circle.* Under the hypotheses of the
+deformation of the closing block $`B` onto its circle of diagonal roots, pullback along the circle
+coordinate $`\alpha (x, v, u) = x` is bijective in every degree {lean}`j`:
 
-`Hʲ(ℝ / ℤ; M) ≅ Hʲ(B; M)`, `v ↦ α^* v`. -/
+$`H^j(\mathbb{R} / \mathbb{Z}; M) \cong H^j(B; M)`, $`v \mapsto \alpha^* v`. -/
 theorem bijective_cohomologyMap_fst_comp_cubeLevelSetProj_annulusClosingDefect (R : Type*)
     [Ring R] (M : Type*) [AddCommGroup M] [Module R M]
     (hc : ∀ k < n, ContinuousOn (fun q ↦ (F k q).1) (univ ×ˢ Icc 0 1))
@@ -192,9 +207,9 @@ theorem bijective_cohomologyMap_fst_comp_cubeLevelSetProj_annulusClosingDefect (
   exact bijective_cohomologyMap_fst_comp_of_fiberHomotopyEquiv R M
     (annulusClosingBlockFiberHomotopyEquiv hc hF hx hP hN h₀ h₁) j
 
-/-- **The cohomology of the closing block vanishes above degree one.** Under the hypotheses of
-the deformation of the closing block `B` onto its circle of diagonal roots, `Hᵐ(B; Λ) = 0` for
-`m ≥ 2`, as for the circle. -/
+/-- *The cohomology of the closing block vanishes above degree one.* Under the hypotheses of the
+deformation of the closing block $`B` onto its circle of diagonal roots, $`H^m(B; \Lambda) = 0` for
+$`m \ge 2`, as for the circle. -/
 theorem subsingleton_cohomology_cubeLevelSet_annulusClosingDefect (R : Type*) [CommRing R]
     (Λ : Type*) [Ring Λ] [Algebra R Λ]
     (hc : ∀ k < n, ContinuousOn (fun q ↦ (F k q).1) (univ ×ˢ Icc 0 1))
@@ -210,18 +225,20 @@ theorem subsingleton_cohomology_cubeLevelSet_annulusClosingDefect (R : Type*) [C
     (bijective_cohomologyMap_fst_comp_cubeLevelSetProj_annulusClosingDefect R Λ hc hF hx hP hN
       h₀ h₁ m)).symm.subsingleton
 
-/-- **Without its exit set the closing block has no shifted cup module.** Under the hypotheses
-of `TauCeti.exists_bijective_relativeCohomologyCup_annulusClosingBlock`, let the chain have
-`K ≥ 1` negative factors and let `Λ` be nontrivial. Relative to the empty set instead of the exit
-set `L`, cup product with any class `u ∈ H^K(B, ∅; Λ)` of the pullbacks along the circle
-coordinate `α (x, v, u) = x` is not injective in degree one:
+/-- *Without its exit set the closing block has no shifted cup module.* Under the hypotheses of
+{name}`TauCeti.exists_bijective_relativeCohomologyCup_annulusClosingBlock`, let the chain have
+$`K \ge 1` negative factors and let {lean}`Λ` be nontrivial. Relative to the empty set instead of
+the exit set $`L`, cup product with any class $`u \in H^K(B, \emptyset; \Lambda)` of the pullbacks
+along the circle coordinate $`\alpha (x, v, u) = x` is not injective in degree one:
 
-`H¹(ℝ / ℤ; Λ) → H^{1+K}(B, ∅; Λ)`, `v ↦ α^* v ⌣ u`.
+$`H^1(\mathbb{R} / \mathbb{Z}; \Lambda) \to H^{1+K}(B, \emptyset; \Lambda)`,
+$`v \mapsto \alpha^* v \smile u`.
 
-Indeed `H¹(ℝ / ℤ; Λ) ≅ Λ` is nontrivial, while `H^{1+K}(B, ∅; Λ) ≅ H^{1+K}(B; Λ)` vanishes, as
-the closing block has the cohomology of the circle. So the shifted cup module of the closing block
-is a property of the pair `(B, L)`: it fails for an isolating block with empty exit set, such as
-the block of a flow entering it through every face. -/
+Indeed $`H^1(\mathbb{R} / \mathbb{Z}; \Lambda) \cong \Lambda` is nontrivial, while
+$`H^{1+K}(B, \emptyset; \Lambda) \cong H^{1+K}(B; \Lambda)` vanishes, as the closing block has the
+cohomology of the circle. So the shifted cup module of the closing block is a property of the pair
+$`(B, L)`: it fails for an isolating block with empty exit set, such as the block of a flow entering
+it through every face. -/
 theorem not_injective_relativeCohomologyCup_empty_annulusClosingBlock (R : Type*) [CommRing R]
     {Λ : Type*} [Ring Λ] [Algebra R Λ] [Nontrivial Λ]
     (hc : ∀ k < n, ContinuousOn (fun q ↦ (F k q).1) (univ ×ˢ Icc 0 1))
@@ -249,10 +266,11 @@ theorem not_injective_relativeCohomologyCup_empty_annulusClosingBlock (R : Type*
     (nonempty_linearEquiv_cohomology_one_addCircle R Λ).some.symm.toEquiv.nontrivial
   exact not_subsingleton _ hinj.subsingleton
 
-/-- **The circle coordinate of the closing block has nonzero angle class.** Under the hypotheses
-of the deformation of the closing block onto its circle of diagonal roots, the map
-`(x, v, u) ↦ x` from the closing block to `ℝ / ℤ` has a continuous section, through the diagonal
-roots at the negative momenta `v = 0`, so its class in `H¹(B; ℝ)` is nonzero. -/
+/-- *The circle coordinate of the closing block has nonzero angle class.* Under the hypotheses of
+the deformation of the closing block onto its circle of diagonal roots, the map
+$`(x, v, u) \mapsto x` from the closing block to $`\mathbb{R} / \mathbb{Z}` has a continuous
+section, through the diagonal roots at the negative momenta $`v = 0`, so its class in
+$`H^1(B; \mathbb{R})` is nonzero. -/
 theorem angleClass_fst_comp_cubeLevelSetProj_annulusClosingDefect_ne_zero (R : Type*) [Ring R]
     [Module R ℝ]
     (hc : ∀ k < n, ContinuousOn (fun q ↦ (F k q).1) (univ ×ˢ Icc 0 1))

@@ -10,61 +10,70 @@ public import TauCeti.Geometry.Symplectic.Cotangent.Bundle.ActionAngle.Fibration
 public import TauCeti.Geometry.Symplectic.Cotangent.Bundle.ActionAngle.Translate
 public import TauCeti.Geometry.Symplectic.Cotangent.Bundle.IntegralAffine
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.InverseTranspose
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Changes of action–angle coordinates
 
-Let `σ` be a symplectic form on a boundaryless manifold `M`, let `π : M → B` be a regular
-Lagrangian torus fibration (`TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianTorusFibration`)
-and let `p > 0`. Action–angle coordinates on `B × Tⁿ` are a local diffeomorphism
-`Φ : M → T*(ι → ℝ/pℤ)` pulling the canonical form `ω = ∑ j, dθ_j ∧ dI_j` back to `σ`, with actions
-`I ∘ Φ = a ∘ π`, injective on each fibre of `π`. Global action–angle coordinates are injective on
-all of `M`. Over a preconnected base, two such charts differ by an integral affine change of
-the actions and an angle gauge `g`, smooth modulo `p ℤ^ι` and closed in the new actions,
-`(θ, I) ↦ (θ P⁻¹ + g, P I + b₀)` with `P ∈ GL(ι, ℤ)`
-by the uniqueness theorem in
-`TauCeti.Geometry.Symplectic.Hamiltonian.Liouville.Period.GlobalActionAngle`.
-This file proves the converse: every such change of a chart is again a chart, so these changes
-preserve both fibrewise and global injectivity. This direction only needs a Lagrangian
-fibration with compact fibres, and it uses the gauge only on the image of the fibration.
+Let $`\sigma` be a symplectic form on a boundaryless manifold $`M`, let $`\pi : M \to B` be a
+regular Lagrangian torus fibration
+({name}`TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianTorusFibration`) and let $`p > 0`.
+Action–angle coordinates on $`B \times T^n` are a local diffeomorphism
+$`\Phi : M \to T^*(\iota \to \mathbb{R}/p\mathbb{Z})` pulling the canonical form
+$`\omega = \sum_j d\theta_j \wedge dI_j` back to $`\sigma`, with actions
+$`I \circ \Phi = a \circ \pi`, injective on each fibre of $`\pi`. Global action–angle coordinates
+are injective on all of $`M`. Over a preconnected base, two such charts differ by an integral affine
+change of the actions and an angle gauge $`g`, smooth modulo $`p \mathbb{Z}^{\iota}` and closed in
+the new actions, $`(\theta, I) \mapsto (\theta P^{-1} + g, P I + b_0)` with
+$`P \in \operatorname{GL}(\iota, \mathbb{Z})` by the uniqueness theorem in
+{module -checked}`TauCeti.Geometry.Symplectic.Hamiltonian.Liouville.Period.GlobalActionAngle`. This
+file proves the converse: every such change of a chart is again a chart, so these changes preserve
+both fibrewise and global injectivity. This direction only needs a Lagrangian fibration with compact
+fibres, and it uses the gauge only on the image of the fibration.
 
-* **Angle gauges.** If `G : B → Tⁿ` is smooth and closed in the actions,
-  `dG(v) ⬝ᵥ da(w) = dG(w) ⬝ᵥ da(v)`, then translating the angles of `Φ` by `G ∘ π`,
-  `x ↦ T(G(π x), Φ x)` (`TauCeti.CotangentBundle.translateAngles`), is a local diffeomorphism
-  (`Manifold.IsSubmersion.isLocalDiffeomorph_translateAngles_of_actionAngle`) pulling `ω`
-  back to `σ`
-  (`Manifold.IsSubmersion.mpullback_translateAngles_symplecticForm_of_actionAngle`),
-  with the same actions, and it is injective when `Φ` is
-  (`IsLagrangianFibration.injective_translateAngles_of_actionAngle`). The closedness
-  condition is necessary: the translated chart pulls `ω` back to `σ + ∑ j, d(G_j ∘ π) ∧ d(a_j ∘ π)`
-  (`TauCeti.CotangentBundle.eval₂_mpullback_translateAngles_symplecticForm`). The class
-  `G = [∇S ∘ a]` of the gradient of a smooth function `S` of the actions is closed, by the symmetry
-  of the Hessian.
-* **Integral affine changes.** The integral affine change
-  `TauCeti.CotangentBundle.integralAffineDiffeomorph` is a symplectomorphism of `T*Tⁿ`, so composing
-  with it gives a chart with actions changed by the corresponding integral affine map.
+* *Angle gauges.* If $`G : B \to T^n` is smooth and closed in the actions,
+  $`dG(v) \cdot da(w) = dG(w) \cdot da(v)`, then translating the angles of $`\Phi` by
+  $`G \circ \pi`, $`x \mapsto T(G(\pi x), \Phi x)`
+  ({name}`TauCeti.CotangentBundle.translateAngles`), is a local diffeomorphism
+  ({name}`Manifold.IsSubmersion.isLocalDiffeomorph_translateAngles_of_actionAngle`) pulling
+  $`\omega` back to $`\sigma`
+  ({name}`Manifold.IsSubmersion.mpullback_translateAngles_symplecticForm_of_actionAngle`), with the
+  same actions, and it is injective when $`\Phi` is
+  ({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianFibration.injective_translateAngles_of_actionAngle)}`IsLagrangianFibration.injective_translateAngles_of_actionAngle`).
+  The closedness condition is necessary: the translated chart pulls $`\omega` back to
+  $`\sigma + \sum_j d(G_j \circ \pi) \wedge d(a_j \circ \pi)`
+  ({name}`TauCeti.CotangentBundle.eval₂_mpullback_translateAngles_symplecticForm`). The class
+  $`G = [\nabla S \circ a]` of the gradient of a smooth function $`S` of the actions is closed, by
+  the symmetry of the Hessian.
+* *Integral affine changes.* The integral affine change
+  {name}`TauCeti.CotangentBundle.integralAffineDiffeomorph` is a symplectomorphism of $`T\cdot T^n`,
+  so composing with it gives a chart with actions changed by the corresponding integral affine map.
 
 Together
-(`IsLagrangianFibration.exists_actionAngle_and_apply_eq_actionAngleCover_of_actionAngle`): for
-`P ∈ GL(ι, ℤ)`, `b₀ : ι → ℝ` and a gauge `g : B → ℝ^ι`, smooth modulo `p ℤ^ι` and closed in the
-actions `a' = P a + b₀`, there are action–angle coordinates `Φ'` with actions `a' ∘ π`
-which, at every point with `Φ x = κ(θ, a(π x))`, are `Φ' x = κ(θ P⁻¹ + g(π x), a'(π x))`. With
-the uniqueness theorem, the action–angle coordinates of a fibration over a preconnected
-base, once one exists, are exactly the charts obtained from one of them in this way.
+({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianFibration.exists_actionAngle_and_apply_eq_actionAngleCover_of_actionAngle)}`IsLagrangianFibration.exists_actionAngle_and_apply_eq_actionAngleCover_of_actionAngle`):
+for $`P \in \operatorname{GL}(\iota, \mathbb{Z})`, $`b_0 : \iota \to \mathbb{R}` and a gauge
+$`g : B \to \mathbb{R}^{\iota}`, smooth modulo $`p \mathbb{Z}^{\iota}` and closed in the actions
+$`a' = P a + b_0`, there are action–angle coordinates $`\Phi'` with actions $`a' \circ \pi` which,
+at every point with $`\Phi x = \kappa(\theta, a(\pi x))`, are
+$`\Phi' x = \kappa(\theta P^{-1} + g(\pi x), a'(\pi x))`. With the uniqueness theorem, the
+action–angle coordinates of a fibration over a preconnected base, once one exists, are exactly the
+charts obtained from one of them in this way.
 
 ## Main results
 
-* `IsLagrangianFibration.injective_translateAngles_of_actionAngle`: translating the angles
-  of a global chart preserves injectivity.
-* `IsLagrangianFibration.exists_actionAngle_and_apply_eq_actionAngleCover_of_actionAngle`:
-  an integral affine change with a closed gauge sends charts on `B × Tⁿ` to charts on `B × Tⁿ`
-  and global charts to global charts.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianFibration.injective_translateAngles_of_actionAngle)}`IsLagrangianFibration.injective_translateAngles_of_actionAngle`:
+  translating the angles of a global chart preserves injectivity.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianFibration.exists_actionAngle_and_apply_eq_actionAngleCover_of_actionAngle)}`IsLagrangianFibration.exists_actionAngle_and_apply_eq_actionAngleCover_of_actionAngle`:
+  an integral affine change with a closed gauge sends charts on $`B \times T^n` to charts on
+  $`B \times T^n` and global charts to global charts.
 
 ## References
 
-* J. J. Duistermaat, *On global action-angle coordinates*, Comm. Pure Appl. Math. 33 (1980),
+* J. J. Duistermaat, _On global action-angle coordinates_, Comm. Pure Appl. Math. 33 (1980),
   687–706, Section 2 (the ambiguity of action-angle coordinates).
-* V. I. Arnold, *Mathematical Methods of Classical Mechanics*, 2nd ed., Graduate Texts in
+* V. I. Arnold, _Mathematical Methods of Classical Mechanics_, 2nd ed., Graduate Texts in
   Mathematics 60, Springer, 1989, Section 50 (action-angle variables).
 -/
 
@@ -100,10 +109,10 @@ variable (h : hσ.IsLagrangianFibration J π) (hc : ∀ b, IsCompact (π ⁻¹' 
   (hΦa : ∀ y, torusActions p (Φ y) = a (π y))
 
 include h hc hΦ hΦa in
-/-- **Translating angles preserves injectivity.** For a Lagrangian fibration with compact fibres,
-the actions of an injective local diffeomorphism determine the base point in the image of `π`.
-Thus we can undo the translation `G(π x)`. This needs neither smoothness of `G` nor preservation
-of the symplectic form by `Φ`. -/
+/-- *Translating angles preserves injectivity.* For a Lagrangian fibration with compact fibres, the
+actions of an injective local diffeomorphism determine the base point in the image of {lean}`π`.
+Thus we can undo the translation $`G(\pi x)`. This needs neither smoothness of {lean}`G` nor
+preservation of the symplectic form by {lean}`Φ`. -/
 theorem injective_translateAngles_of_actionAngle (hΦi : Injective Φ) :
     Injective fun x ↦ translateAngles p (G (π x)) (Φ x) := by
   intro x x' hxx'
@@ -114,8 +123,8 @@ theorem injective_translateAngles_of_actionAngle (hΦi : Injective Φ) :
 
 /-! ### Integral affine changes and angle gauges together -/
 
-/-- With `A = (P⁻¹)ᵀ`, the integral affine change `Φ_(A, b₀)` of action–angle coordinates sends
-`κ(θ, I)` to `κ(θ P⁻¹, P I + b₀)`. -/
+/-- With $`A = (P^{-1})^T`, the integral affine change $`\Phi_{A, b_0}` of action–angle coordinates
+sends $`\kappa(\theta, I)` to $`\kappa(\theta P^{-1}, P I + b_0)`. -/
 private theorem integralAffineDiffeomorph_inverseTranspose_actionAngleCover (P : GL ι ℤ)
     (b₀ : ι → ℝ) (x : (ι → ℝ) × (ι → ℝ)) :
     integralAffineDiffeomorph p (inverseTranspose P) b₀ (actionAngleCover p x) =
@@ -125,8 +134,8 @@ private theorem integralAffineDiffeomorph_inverseTranspose_actionAngleCover (P :
     GeneralLinearGroup.coe_inverseTranspose, GeneralLinearGroup.coe_inverseTranspose, inv_inv]
   simp only [transpose_map, transpose_transpose, mulVec_transpose]
 
-/-- The integral affine change `Φ_((P⁻¹)ᵀ, b₀)` multiplies the actions by `P` and shifts them
-by `b₀`. -/
+/-- The integral affine change $`\Phi_{(P^{-1})^T, b_0}` multiplies the actions by {lean}`P` and
+shifts them by {lean}`b₀`. -/
 private theorem torusActions_integralAffineDiffeomorph_inverseTranspose (P : GL ι ℤ)
     (b₀ : ι → ℝ)
     (z : CotangentBundle (ModelWithCorners.pi fun _ : ι ↦ 𝓘(ℝ)) (ι → AddCircle p)) :
@@ -137,20 +146,21 @@ private theorem torusActions_integralAffineDiffeomorph_inverseTranspose (P : GL 
     torusActions_actionAngleCover]
 
 include h hc hΦσ hΦa in
-/-- **Every integral affine change with a closed angle gauge is a change of action–angle
-coordinates.** Let `π` be a Lagrangian fibration with compact fibres and `Φ` a fibrewise injective
-chart with period `p` and actions `a ∘ π`. Let
-`P ∈ GL(ι, ℤ)` and `b₀ : ι → ℝ`, and let `g : B → ℝ^ι` be a gauge, smooth modulo `p ℤ^ι` and
-closed in the actions `a' = P a + b₀` on the image of `π`. One example is the gradient
-`g = ∇S ∘ a'` of a smooth function `S` of the actions. Then there is a fibrewise injective chart
-`Φ'` with period `p` and actions `a' ∘ π`. It is globally injective whenever `Φ` is. At every
-point with coordinates
-`Φ x = κ(θ, a(π x))`,
+/-- *Every integral affine change with a closed angle gauge is a change of action–angle
+coordinates.* Let {lean}`π` be a Lagrangian fibration with compact fibres and {lean}`Φ` a fibrewise
+injective chart with period {lean}`p` and actions $`a \circ \pi`. Let
+$`P \in \operatorname{GL}(\iota, \mathbb{Z})` and $`b_0 : \iota \to \mathbb{R}`, and let
+$`g : B \to \mathbb{R}^{\iota}` be a gauge, smooth modulo $`p \mathbb{Z}^{\iota}` and closed in the
+actions $`a' = P a + b_0` on the image of {lean}`π`. One example is the gradient
+$`g = \nabla S \circ a'` of a smooth function $`S` of the actions. Then there is a fibrewise
+injective chart $`\Phi'` with period {lean}`p` and actions $`a' \circ \pi`. It is globally injective
+whenever {lean}`Φ` is. At every point with coordinates $`\Phi x = \kappa(\theta, a(\pi x))`,
 
-`Φ' x = κ(θ P⁻¹ + g(π x), a'(π x))`,
+$`\Phi' x = \kappa(\theta P^{-1} + g(\pi x), a'(\pi x))`,
 
-that is, `(θ, I) ↦ (P⁻ᵀ θ + g, P I + b₀)` in action–angle coordinates. This is the converse of the
-uniqueness theorem for a regular Lagrangian torus fibration over a preconnected base. -/
+that is, $`(\theta, I) \mapsto (P^{-T} \theta + g, P I + b_0)` in action–angle coordinates. This is
+the converse of the uniqueness theorem for a regular Lagrangian torus fibration over a preconnected
+base. -/
 theorem exists_actionAngle_and_apply_eq_actionAngleCover_of_actionAngle
     (hΦi : ∀ b, InjOn Φ (π ⁻¹' {b}))
     (P : GL ι ℤ) (b₀ : ι → ℝ) {g : B → ι → ℝ}

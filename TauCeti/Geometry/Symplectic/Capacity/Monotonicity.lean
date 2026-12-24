@@ -10,50 +10,56 @@ public import TauCeti.Geometry.Symplectic.Hamiltonian.AlmostExistence
 import Mathlib.Analysis.Calculus.Monotone
 import TauCeti.Analysis.SpecialFunctions.SmoothTransition
 import TauCeti.Geometry.Manifold.IntegralCurve.Monotone
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Hofer–Zehnder monotonicity argument
 
-Let `σ` be a nondegenerate two-form on a finite-dimensional manifold `M`, let `F : M → ℝ` be smooth
-with compact sublevel sets `{F ≤ s}`, let `Z ⊆ {F ≤ a}`, and let `W ⊆ M` be the set in which
-contractibility is tested. The relative `π₁`-sensitive Hofer–Zehnder capacities
-`c(s) = c°_HZ({F < s}, Z)` in `W` of the open sublevel sets increase with `s`
-(`TauCeti.SmoothTwoForm.relContractibleHZCapacity_mono`). This file proves the two steps of the
-argument of Hofer, Zehnder and Struwe which turn finiteness of `c(b)` into closed characteristics on
-the levels of `F` in `(a, b)`.
+Let $`\sigma` be a nondegenerate two-form on a finite-dimensional manifold $`M`, let
+$`F : M \to \mathbb{R}` be smooth with compact sublevel sets $`\{F \le s\}`, let
+$`Z \subseteq \{F \le a\}`, and let $`W \subseteq M` be the set in which contractibility is tested.
+The relative $`\pi_1`-sensitive Hofer–Zehnder capacities $`c(s) = c^\circ_{HZ}(\{F < s\}, Z)` in
+$`W` of the open sublevel sets increase with $`s`
+({name}`TauCeti.SmoothTwoForm.relContractibleHZCapacity_mono`). This file proves the two steps of
+the argument of Hofer, Zehnder and Struwe which turn finiteness of $`c(b)` into closed
+characteristics on the levels of $`F` in $`(a, b)`.
 
-**The monotonicity step.** Let `G` be `({F < s₁}, Z)`-admissible in `W`, and let `f : ℝ → ℝ` be a
-smooth function with `0 ≤ f ≤ A`, equal to `A` on `(-∞, s₁]` and to `0` on `[s₂, ∞)`. Then
-`H = G + f ∘ F` is a candidate for `c(s₃)`, `s₃ > s₂`, with maximum `max G + A`. The integral
-curves of `X_H` either stay in `{F < s₁}`, where `X_H = X_G`, or lie in a level `F⁻¹(c)`, `c ≥ s₁`,
-where `X_H = f'(c) X_F`
-(`TauCeti.SmoothTwoForm.IsNondegenerate.isMIntegralCurve_or_exists_of_isMIntegralCurve_add_comp`).
-The first kind are constant when they are fast and contractible, because `G` is admissible. So if
-`max G + A > c(s₃)`, then `H` is not admissible, and some level `F⁻¹(c)` with `s₁ ≤ c ≤ s₂` carries
-a closed characteristic, contractible in `W`, of period at most `sup |f'|`
-(`TauCeti.SmoothTwoForm.IsNondegenerate.exists_hasContractibleClosedCharacteristicOfPeriodLE`).
+*The monotonicity step.* Let $`G` be $`(\{F < s_1\}, Z)`-admissible in $`W`, and let
+$`f : \mathbb{R} \to \mathbb{R}` be a smooth function with $`0 \le f \le A`, equal to $`A` on
+$`(-\infty, s_1]` and to $`0` on $`[s_2, \infty)`. Then $`H = G + f \circ F` is a candidate for
+$`c(s_3)`, $`s_3 > s_2`, with maximum $`\max G + A`. The integral curves of $`X_H` either stay in
+$`\{F < s_1\}`, where $`X_H = X_G`, or lie in a level $`F^{-1}(c)`, $`c \ge s_1`, where
+$`X_H = f'(c) X_F`
+({name}`TauCeti.SmoothTwoForm.IsNondegenerate.isMIntegralCurve_or_exists_of_isMIntegralCurve_add_comp`).
+The first kind are constant when they are fast and contractible, because $`G` is admissible. So if
+$`\max G + A > c(s_3)`, then $`H` is not admissible, and some level $`F^{-1}(c)` with
+$`s_1 \le c \le s_2` carries a closed characteristic, contractible in $`W`, of period at most
+$`\sup |f'|`
+({forward}`TauCeti.SmoothTwoForm.IsNondegenerate.exists_hasContractibleClosedCharacteristicOfPeriodLE`).
 
-**Almost every level.** A monotone function is differentiable almost everywhere. At a point `s`
-where `c` is differentiable with derivative `L`, `c(s + η) < c(s) + (|L| + 1) η` for small `η > 0`,
-so the monotonicity step applies with `A = (|L| + 2) η` and a cutoff `f` across `[s, s + η / 2]`
-of slope at most `4 (|L| + 2)`. Hence for almost every `s ∈ (a, b)` there is a bound `K` such
-that every interval `[s, s + δ]`, `δ > 0`, contains a level carrying a closed characteristic
-contractible in `W` of period at most `K`
-(`IsNondegenerate.ae_forall_exists_hasContractibleClosedCharacteristicOfPeriodLE`).
-The bound `K` does not depend on `δ`, which is what allows passing to the limit `δ → 0` to obtain a
-closed characteristic on the level `F⁻¹(s)` itself; that limit is taken in
-`TauCeti.Geometry.Symplectic.Capacity.AlmostExistence`.
+*Almost every level.* A monotone function is differentiable almost everywhere. At a point $`s` where
+$`c` is differentiable with derivative $`L`, $`c(s + \eta) < c(s) + (|L| + 1) \eta` for small
+$`\eta > 0`, so the monotonicity step applies with $`A = (|L| + 2) \eta` and a cutoff $`f` across
+$`[s, s + \eta / 2]` of slope at most $`4 (|L| + 2)`. Hence for almost every $`s \in (a, b)` there
+is a bound $`K` such that every interval $`[s, s + \delta]`, $`\delta > 0`, contains a level
+carrying a closed characteristic contractible in $`W` of period at most $`K`
+({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.ae_forall_exists_hasContractibleClosedCharacteristicOfPeriodLE)}`IsNondegenerate.ae_forall_exists_hasContractibleClosedCharacteristicOfPeriodLE`).
+The bound $`K` does not depend on $`\delta`, which is what allows passing to the limit
+$`\delta \to 0` to obtain a closed characteristic on the level $`F^{-1}(s)` itself; that limit is
+taken in {module -checked}`TauCeti.Geometry.Symplectic.Capacity.AlmostExistence`.
 
 ## Main results
 
-* `TauCeti.SmoothTwoForm.IsNondegenerate.exists_hasContractibleClosedCharacteristicOfPeriodLE`:
+* {forward}`TauCeti.SmoothTwoForm.IsNondegenerate.exists_hasContractibleClosedCharacteristicOfPeriodLE`:
   the monotonicity step.
-* `IsNondegenerate.ae_forall_exists_hasContractibleClosedCharacteristicOfPeriodLE`: closed
-  characteristics of bounded period on levels arbitrarily close above almost every level.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.ae_forall_exists_hasContractibleClosedCharacteristicOfPeriodLE)}`IsNondegenerate.ae_forall_exists_hasContractibleClosedCharacteristicOfPeriodLE`:
+  closed characteristics of bounded period on levels arbitrarily close above almost every level.
 
 ## References
 
-* H. Hofer, E. Zehnder, *Symplectic Invariants and Hamiltonian Dynamics*, Birkhäuser, 1994,
+* H. Hofer, E. Zehnder, _Symplectic Invariants and Hamiltonian Dynamics_, Birkhäuser, 1994,
   Section 4.2.
 * M. Struwe, *Existence of periodic solutions of Hamiltonian systems on almost every energy
   surface*, Bol. Soc. Brasil. Mat. 20 (1990), 49–58.
@@ -78,9 +84,9 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topological
 
 namespace IsNondegenerate
 
-/-- If no level `F⁻¹(c)`, `s₁ ≤ c ≤ s₂`, carries a closed characteristic contractible in `W` of
-period at most `K`, then `G + f ∘ F` is `({F < s₃}, Z)`-admissible in `W`, under the hypotheses of
-the monotonicity step. -/
+/-- If no level $`F^{-1}(c)`, $`s_1 \le c \le s_2`, carries a closed characteristic contractible in
+{lean}`W` of period at most {lean}`K`, then $`G + f \circ F` is $`(\{F < s_3\}, Z)`-admissible in
+{lean}`W`, under the hypotheses of the monotonicity step. -/
 private theorem isRelContractibleHZAdmissible_add_comp (hσ : σ.IsNondegenerate)
     (hF : ContMDiff I 𝓘(ℝ) ∞ F) {s₁ s₂ s₃ A K : ℝ} (hs₁₂ : s₁ ≤ s₂) (hs₂₃ : s₂ < s₃)
     (hcpt : IsCompact {x | F x ≤ s₂}) (hint : {x | F x ≤ s₂} ⊆ I.interior M)
@@ -142,8 +148,9 @@ private theorem isRelContractibleHZAdmissible_add_comp (hσ : σ.IsNondegenerate
         _ = K := one_mul K }
 
 omit [FiniteDimensional ℝ E] in
-/-- The maximum of `G + f ∘ F` is `max G + A`, when `G` is `({F < s₁}, Z)`-admissible and `f ≤ A`
-with equality on `(-∞, s₁]`: the maximum of `G` is attained in `{F < s₁}`. -/
+/-- The maximum of $`G + f \circ F` is $`\max G + A`, when {lean}`G` is
+$`(\{F < s_1\}, Z)`-admissible and $`f \le A` with equality on $`(-\infty, s_1]`: the maximum of
+{lean}`G` is attained in $`\{F < s_1\}`. -/
 private theorem iSup_add_comp {s₁ A : ℝ}
     (hG : σ.IsRelContractibleHZAdmissible W {x | F x < s₁} Z G)
     (hf_le : ∀ r, f r ≤ A) (hfA : ∀ r ≤ s₁, f r = A) :
@@ -170,12 +177,14 @@ private theorem iSup_add_comp {s₁ A : ℝ}
   exact hHsup
 
 
-/-- **The Hofer–Zehnder monotonicity step.** Let `G` be `({F < s₁}, Z)`-admissible in `W`, with
-`Z ⊆ {F ≤ s₁}`, and let `f` be a smooth function with `0 ≤ f ≤ A`, equal to `A` on `(-∞, s₁]` and
-to `0` on `[s₂, ∞)`, with `|f'| ≤ K`. Suppose that `{F ≤ s₂}` is compact and lies in the interior
-of `M`, that some value of `F` lies in `(s₂, s₃)`, and that `c°_HZ({F < s₃}, Z) < max G + A`, the
-capacity being taken in `W`. Then some level `F⁻¹(c)` with `s₁ ≤ c ≤ s₂` carries a closed
-characteristic, contractible in `W`, of period at most `K`. -/
+/-- *The Hofer–Zehnder monotonicity step.* Let {lean}`G` be $`(\{F < s_1\}, Z)`-admissible in
+{lean}`W`, with $`Z \subseteq \{F \le s_1\}`, and let {lean}`f` be a smooth function with
+$`0 \le f \le A`, equal to {lean}`A` on $`(-\infty, s_1]` and to $`0` on $`[s_2, \infty)`, with
+$`|f'| \le K`. Suppose that $`\{F \le s_2\}` is compact and lies in the interior of {lean}`M`, that
+some value of {lean}`F` lies in $`(s_2, s_3)`, and that
+$`c^\circ_{HZ}(\{F < s_3\}, Z) < \max G + A`, the capacity being taken in {lean}`W`. Then some level
+$`F^{-1}(c)` with $`s_1 \le c \le s_2` carries a closed characteristic, contractible in {lean}`W`,
+of period at most {lean}`K`. -/
 theorem exists_hasContractibleClosedCharacteristicOfPeriodLE (hσ : σ.IsNondegenerate)
     (hF : ContMDiff I 𝓘(ℝ) ∞ F) {s₁ s₂ s₃ A K : ℝ} (hs₁₂ : s₁ ≤ s₂) (hs₂₃ : s₂ < s₃)
     (hcpt : IsCompact {x | F x ≤ s₂}) (hint : {x | F x ≤ s₂} ⊆ I.interior M)
@@ -192,8 +201,9 @@ theorem exists_hasContractibleClosedCharacteristicOfPeriodLE (hσ : σ.IsNondege
     ).not_gt hcap
 
 omit [FiniteDimensional ℝ E] in
-/-- The relative capacities in `W` of the sublevel sets `{F < u}`, `u ≤ b`, are given by a monotone
-nonnegative real function `φ u` of the level, when the capacity of `{F < b}` is finite. -/
+/-- The relative capacities in {lean}`W` of the sublevel sets $`\{F < u\}`, $`u \le b`, are given by
+a monotone nonnegative real function $`\varphi u` of the level, when the capacity of $`\{F < b\}` is
+finite. -/
 private theorem exists_monotone_ofReal_eq_relContractibleHZCapacity {b : ℝ}
     (hcap : σ.relContractibleHZCapacity W {x | F x < b} Z ≠ (∞ : ℝ≥0∞)) :
     ∃ φ : ℝ → ℝ, Monotone φ ∧ (∀ u, 0 ≤ φ u) ∧
@@ -212,12 +222,12 @@ private theorem exists_monotone_ofReal_eq_relContractibleHZCapacity {b : ℝ}
   simp only [min_eq_left hu]
   exact h.symm
 
-/-- **Closed characteristics near almost every level.** Let `F` be smooth, with `{F < b}` in the
-interior of `M` and compact sublevel sets `{F ≤ s}` for `s < b`, let every value in `(a, b)` be
-attained by `F`, and let `Z ⊆ {F ≤ a}`. If the relative capacity
-`c°_HZ({F < b}, Z)` in `W` is finite, then for almost every `s ∈ (a, b)` there is a bound `K` such
-that every interval `[s, s + δ]`, `δ > 0`, contains a level of `F` carrying a closed
-characteristic, contractible in `W`, of period at most `K`. -/
+/-- *Closed characteristics near almost every level.* Let {lean}`F` be smooth, with $`\{F < b\}` in
+the interior of {lean}`M` and compact sublevel sets $`\{F \le s\}` for $`s < b`, let every value in
+$`(a, b)` be attained by {lean}`F`, and let $`Z \subseteq \{F \le a\}`. If the relative capacity
+$`c^\circ_{HZ}(\{F < b\}, Z)` in {lean}`W` is finite, then for almost every $`s \in (a, b)` there is
+a bound $`K` such that every interval $`[s, s + \delta]`, $`\delta > 0`, contains a level of
+{lean}`F` carrying a closed characteristic, contractible in {lean}`W`, of period at most $`K`. -/
 theorem ae_forall_exists_hasContractibleClosedCharacteristicOfPeriodLE (hσ : σ.IsNondegenerate)
     (hF : ContMDiff I 𝓘(ℝ) ∞ F) {a b : ℝ} (hcpt : ∀ s < b, IsCompact {x | F x ≤ s})
     (hint : {x | F x < b} ⊆ I.interior M) (hrange : Ioo a b ⊆ range F)

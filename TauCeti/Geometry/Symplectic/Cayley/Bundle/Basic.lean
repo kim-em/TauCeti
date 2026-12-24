@@ -8,34 +8,38 @@ module
 public import Mathlib.Topology.VectorBundle.Hom
 public import TauCeti.Geometry.Symplectic.Cayley.Smooth
 import TauCeti.Topology.VectorBundle.Coordinates
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Cayley path expression on endomorphism bundles
 
-For two endomorphisms `A` and `C` of a fibre of a real vector bundle `V → B` and a scalar `c`,
-`TauCeti.cayleyPathFormula c A C = A (1 + c C') (1 - c C')⁻¹` with `C' = TauCeti.cayleyFormula A C`
-is the rational expression giving the linear Cayley path. Reading an endomorphism of a fibre in
-the coordinates of a trivialization is conjugation by the fibre equivalence of the trivialization,
-an algebra isomorphism, so it commutes with this expression
-(`ContinuousLinearMap.inCoordinates_cayleyPathFormula`) and preserves the invertibility of its two
-denominators. Since the expression is a smooth map of operators wherever its denominators are
-invertible, it is continuous as a section of the endomorphism bundle along any continuous base map
-wherever its two denominators are invertible (`ContinuousAt.cayleyPathFormula_hom_bundle`).
-The `C^n` version over manifolds is in `TauCeti.Geometry.Symplectic.Cayley.Bundle.Smooth`.
+For two endomorphisms $`A` and $`C` of a fibre of a real vector bundle $`V \to B` and a scalar $`c`,
+$`\operatorname{cayleyPathFormula}(c, A, C) = A(1 + cC')(1 - cC')^{-1}` with $`C'` the value of
+{name}`TauCeti.cayleyFormula` at $`A` and $`C`, is the rational expression giving the linear Cayley
+path. Reading an endomorphism of a fibre in the coordinates of a trivialization is conjugation by
+the fibre equivalence of the trivialization, an algebra isomorphism, so it commutes with this
+expression ({forward}`ContinuousLinearMap.inCoordinates_cayleyPathFormula`) and preserves the
+invertibility of its two denominators. Since the expression is a smooth map of operators wherever
+its denominators are invertible, it is continuous as a section of the endomorphism bundle along any
+continuous base map wherever its two denominators are invertible
+({forward}`ContinuousAt.cayleyPathFormula_hom_bundle`). The $`C^n` version over manifolds is in
+{module -checked}`TauCeti.Geometry.Symplectic.Cayley.Bundle.Smooth`.
 
 Nothing here involves complex structures or symplectic forms; these lemmas are used for the Cayley
 paths of complex structures on symplectic vector bundles in
-`TauCeti.Topology.VectorBundle.Complex.Cayley`.
+{module -checked}`TauCeti.Topology.VectorBundle.Complex.Cayley`.
 
 ## Main results
 
-* `ContinuousLinearMap.inCoordinates_cayleyPathFormula`: reading in coordinates commutes with the
-  Cayley path expression.
-* `ContinuousLinearMap.isUnit_one_sub_inCoordinates_mul_iff`,
-  `ContinuousLinearMap.isUnit_one_sub_smul_cayleyFormula_inCoordinates_iff`: the two denominators
-  are invertible in coordinates exactly when they are invertible on the fibre.
-* `ContinuousAt.cayleyPathFormula_hom_bundle`: the Cayley path expression of two sections of an
-  endomorphism bundle is continuous wherever its denominators are invertible.
+* {forward}`ContinuousLinearMap.inCoordinates_cayleyPathFormula`: reading in coordinates commutes
+  with the Cayley path expression.
+* {forward}`ContinuousLinearMap.isUnit_one_sub_inCoordinates_mul_iff`,
+  {forward}`ContinuousLinearMap.isUnit_one_sub_smul_cayleyFormula_inCoordinates_iff`: the two
+  denominators are invertible in coordinates exactly when they are invertible on the fibre.
+* {forward}`ContinuousAt.cayleyPathFormula_hom_bundle`: the Cayley path expression of two sections
+  of an endomorphism bundle is continuous wherever its denominators are invertible.
 -/
 
 public section
@@ -62,17 +66,17 @@ theorem ContinuousLinearMap.inCoordinates_cayleyPathFormula {b₀ b : B}
         (inCoordinates F V F V b₀ b b₀ b C) := by
   simp only [inCoordinates_eq_conjContinuousAlgEquiv hb, TauCeti.map_cayleyPathFormula]
 
-/-- Read in the coordinates of a trivialization, the first denominator `1 - A C` of the Cayley path
-expression is invertible exactly when it is invertible on the fibre. -/
+/-- Read in the coordinates of a trivialization, the first denominator {lean}`1 - A * C` of the
+Cayley path expression is invertible exactly when it is invertible on the fibre. -/
 theorem ContinuousLinearMap.isUnit_one_sub_inCoordinates_mul_iff {b₀ b : B}
     (hb : b ∈ (trivializationAt F V b₀).baseSet) {A C : V b →L[ℝ] V b} :
     IsUnit (1 - inCoordinates F V F V b₀ b b₀ b A * inCoordinates F V F V b₀ b b₀ b C) ↔
       IsUnit (1 - A * C) := by
   simp only [inCoordinates_eq_conjContinuousAlgEquiv hb, TauCeti.isUnit_one_sub_map_mul_map_iff]
 
-/-- Read in the coordinates of a trivialization, the second denominator `1 - c C'` of the Cayley
-path expression, for the Cayley coordinate `C'` of `C` relative to `A`, is invertible exactly when
-it is invertible on the fibre. -/
+/-- Read in the coordinates of a trivialization, the second denominator $`1 - cC'` of the Cayley
+path expression, for the Cayley coordinate $`C'` of {lean}`C` relative to {lean}`A`, is invertible
+exactly when it is invertible on the fibre. -/
 theorem ContinuousLinearMap.isUnit_one_sub_smul_cayleyFormula_inCoordinates_iff {b₀ b : B}
     (hb : b ∈ (trivializationAt F V b₀).baseSet) {c : ℝ} {A C : V b →L[ℝ] V b} :
     IsUnit (1 - c • TauCeti.cayleyFormula (inCoordinates F V F V b₀ b b₀ b A)
@@ -83,11 +87,11 @@ theorem ContinuousLinearMap.isUnit_one_sub_smul_cayleyFormula_inCoordinates_iff 
 
 variable [CompleteSpace F]
 
-/-- **Continuity of the Cayley path expression in an endomorphism bundle.** For families `A q`
-and `C q` of endomorphisms of the fibres over a base map `f`, continuous at `q₀` as sections of
-the endomorphism bundle, and a time `c` continuous at `q₀`, the Cayley path expression
-`cayleyPathFormula (c q) (A q) (C q)` is continuous at `q₀` as soon as both its denominators are
-invertible at `q₀`. -/
+/-- *Continuity of the Cayley path expression in an endomorphism bundle.* For families $`A(q)` and
+$`C(q)` of endomorphisms of the fibres over a base map {lean}`f`, continuous at {lean}`q₀` as
+sections of the endomorphism bundle, and a time {lean}`c` continuous at {lean}`q₀`, the Cayley path
+expression $`\operatorname{cayleyPathFormula}(c(q), A(q), C(q))` is continuous at {lean}`q₀` as soon
+as both its denominators are invertible at {lean}`q₀`. -/
 theorem ContinuousAt.cayleyPathFormula_hom_bundle {P : Type*} [TopologicalSpace P] {f : P → B}
     {c : P → ℝ} {A C : (q : P) → V (f q) →L[ℝ] V (f q)} {q₀ : P}
     (hf : ContinuousAt f q₀) (hc : ContinuousAt c q₀)

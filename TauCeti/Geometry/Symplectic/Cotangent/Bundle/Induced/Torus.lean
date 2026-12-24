@@ -17,173 +17,205 @@ import TauCeti.GroupTheory.GroupAction.Hom
 import TauCeti.Topology.Algebra.Module.ContinuousLinearMap.Precomp
 import TauCeti.Topology.Algebra.Module.FiniteDimension
 import TauCeti.Topology.OpenPartialHomeomorph.Germ
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The local model of a proper Hamiltonian action of a torus
 
-Let a commutative Lie group `G`, such as a torus, act smoothly and properly on a manifold `M`,
-preserving a closed two-form `σ` with moment map `μ : M → 𝔤*`, and let `p ∈ M` be a point at which
-`σ` is nondegenerate, with stabilizer `K = G_p` and moment value `ν = μ(p)`. This file specializes
-the Marle–Guillemin–Sternberg local model
+Let a commutative Lie group $`G`, such as a torus, act smoothly and properly on a manifold $`M`,
+preserving a closed two-form $`\sigma` with moment map $`\mu : M \to \mathfrak{g}^*`, and let
+$`p \in M` be a point at which $`\sigma` is nondegenerate, with stabilizer $`K = G_p` and moment
+value $`\nu = \mu(p)`. This file specializes the Marle–Guillemin–Sternberg local model
 
-`Y = G ×_K (𝔪* × V)`,  `μ_Y [g, a, v] = Ad*_g (ν + a ∘ P + μ_V(v) ∘ R)`
+$`Y = G \times_K (\mathfrak{m}^* \times V)`,
+$`\mu_Y [g, a, v] = \operatorname{Ad}^*_g (\nu + a \circ P + \mu_V(v) \circ R)`
 
-(`TauCeti.CotangentBundle.balancedProductInducedMomentMap` for the fibre map
-`TauCeti.CotangentBundle.localModelMap`) and its local normal form
-(`TauCeti.CotangentBundle.exists_partialDiffeomorph_balancedProductInducedMomentMap_eq`) to such
-actions, in coordinates adapted to a splitting `𝔤 = 𝔨 ⊕ j(𝔪)` of the Lie algebra. Here `V` is the
-symplectic slice at `p`, `μ_V` the quadratic moment map of its linear `K`-action
-(`TauCeti.SymplecticForm.linearActionMomentMap`), `P : 𝔤 → 𝔪` the projection along `𝔨` with
-section `j`, and `R : 𝔤 → 𝔨` a projection onto `𝔨`.
+({name}`TauCeti.CotangentBundle.balancedProductInducedMomentMap` for the fibre map
+{name}`TauCeti.CotangentBundle.localModelMap`) and its local normal form
+({name}`TauCeti.CotangentBundle.exists_partialDiffeomorph_balancedProductInducedMomentMap_eq`) to
+such actions, in coordinates adapted to a splitting
+$`\mathfrak{g} = \mathfrak{k} \oplus j(\mathfrak{m})` of the Lie algebra. Here $`V` is the
+symplectic slice at $`p`, $`\mu_V` the quadratic moment map of its linear $`K`-action
+({name}`TauCeti.SymplecticForm.linearActionMomentMap`), $`P : \mathfrak{g} \to \mathfrak{m}` the
+projection along $`\mathfrak{k}` with section $`j`, and $`R : \mathfrak{g} \to \mathfrak{k}` a
+projection onto $`\mathfrak{k}`.
 
 The adjoint and coadjoint actions of a commutative group are trivial
-(`TauCeti.Lie.adjointContinuousLinearMap_eq_id`, `TauCeti.Lie.coadjointRepresentation_eq_one`), and
-so is its Lie bracket. This removes the coadjoint orbit directions from the model:
+({name}`TauCeti.Lie.adjointContinuousLinearMap_eq_id`,
+{name}`TauCeti.Lie.coadjointRepresentation_eq_one`), and so is its Lie bracket. This removes the
+coadjoint orbit directions from the model:
 
-* **The fibre map is invariant.** When `K` acts trivially on `𝔪*`, as its coadjoint action does,
-  `f(k • (a, v)) = f(a, v)` (`TauCeti.CotangentBundle.localModelMap_smul_of_isMulCommutative`),
-  since `μ_V` is coadjoint-equivariant.
-* **The moment map of the model is read off the fibre.** At every class,
-  `μ_Y [g, a, v] = ν + a ∘ P + μ_V(v) ∘ R`, without the factor `Ad*_g`
-  (`TauCeti.CotangentBundle.balancedProductInducedMomentMap_mk_of_isMulCommutative`, which holds
-  for every induced space `G ×_K N` of a commutative group), so `μ_Y` is `G`-invariant
-  (`TauCeti.CotangentBundle.balancedProductInducedMomentMap_smul_of_isMulCommutative`).
-* **Its image.** The image of `μ_Y` is that of the fibre map
-  (`TauCeti.CotangentBundle.range_balancedProductInducedMomentMap_of_isMulCommutative`), the set
-  of covectors `c` whose restriction to `𝔨` lies in `ν|_𝔨 + μ_V(V)`
-  (`TauCeti.CotangentBundle.range_localModelMap`): the directions annihilating `𝔨` are free,
-  through the coordinate `a ∈ 𝔪* ≅ 𝔨°`, and the directions of `𝔨*` are those of the slice moment
-  map, a cone for a torus.
-* **Its stabilizers.** The stabilizer of `[g, a, v]` is the stabilizer `K_v` of `v` in the slice
-  representation (`TauCeti.CotangentBundle.stabilizer_mk_of_isMulCommutative`): conjugation is
-  trivial (`TauCeti.BalancedProduct.stabilizer_mk_toRightTranslation_of_isMulCommutative`), and `K`
-  fixes the coordinate `a`.
+* *The fibre map is invariant.* When $`K` acts trivially on $`\mathfrak{m}^*`, as its coadjoint
+  action does, $`f(k \cdot (a, v)) = f(a, v)`
+  ({forward}`TauCeti.CotangentBundle.localModelMap_smul_of_isMulCommutative`), since $`\mu_V` is
+  coadjoint-equivariant.
+* *The moment map of the model is read off the fibre.* At every class,
+  $`\mu_Y [g, a, v] = \nu + a \circ P + \mu_V(v) \circ R`, without the factor
+  $`\operatorname{Ad}^*_g`
+  ({name}`TauCeti.CotangentBundle.balancedProductInducedMomentMap_mk_of_isMulCommutative`, which
+  holds for every induced space $`G \times_K N` of a commutative group), so $`\mu_Y` is
+  $`G`-invariant
+  ({name}`TauCeti.CotangentBundle.balancedProductInducedMomentMap_smul_of_isMulCommutative`).
+* *Its image.* The image of $`\mu_Y` is that of the fibre map
+  ({name}`TauCeti.CotangentBundle.range_balancedProductInducedMomentMap_of_isMulCommutative`), the
+  set of covectors $`c` whose restriction to $`\mathfrak{k}` lies in
+  $`\nu|_{\mathfrak{k}} + \mu_V(V)` ({name}`TauCeti.CotangentBundle.range_localModelMap`): the
+  directions annihilating $`\mathfrak{k}` are free, through the coordinate
+  $`a \in \mathfrak{m}^* \cong \mathfrak{k}^\circ`, and the directions of $`\mathfrak{k}^*` are
+  those of the slice moment map, a cone for a torus.
+* *Its stabilizers.* The stabilizer of $`[g, a, v]` is the stabilizer $`K_v` of $`v` in the slice
+  representation ({forward}`TauCeti.CotangentBundle.stabilizer_mk_of_isMulCommutative`): conjugation
+  is trivial ({name}`TauCeti.BalancedProduct.stabilizer_mk_toRightTranslation_of_isMulCommutative`),
+  and $`K` fixes the coordinate $`a`.
 
 The local normal form then reads as follows
-(`TauCeti.CotangentBundle.exists_partialDiffeomorph_localModelMap_eq_of_isMulCommutative`). Given a
-linear normal form `e : (𝔪 × 𝔪*) × V ≃ T_p M` of `σ_p`, carrying the canonical form of `𝔪 × 𝔪*`
-plus the slice form to `σ_p`, sending `(m, 0, 0)` to the orbit direction `(j m)_M(p)` and
-`K`-equivariant on `V`,
-there is a `G`-equivariant symplectomorphism `Φ` from a `G`-invariant open neighbourhood of `p` onto
-an open subset of `Y`, with `Φ p = [1, 0, 0]`, such that a point `x` with `Φ x = [g, a, v]` has
+({forward}`TauCeti.CotangentBundle.exists_partialDiffeomorph_localModelMap_eq_of_isMulCommutative`).
+Given a linear normal form $`e : (\mathfrak{m} \times \mathfrak{m}^*) \times V \simeq T_p M` of
+$`\sigma_p`, carrying the canonical form of $`\mathfrak{m} \times \mathfrak{m}^*` plus the slice
+form to $`\sigma_p`, sending $`(m, 0, 0)` to the orbit direction $`(j m)_M(p)` and $`K`-equivariant
+on $`V`, there is a $`G`-equivariant symplectomorphism $`\Phi` from a $`G`-invariant open
+neighbourhood of $`p` onto an open subset of $`Y`, with $`\Phi p = [1, 0, 0]`, such that a point
+$`x` with $`\Phi x = [g, a, v]` has
 
-`μ(x) = ν + a ∘ P + μ_V(v) ∘ R`  and  `G_x = K_v`.
+$`\mu(x) = \nu + a \circ P + \mu_V(v) \circ R`  and  $`G_x = K_v`.
 
-The general normal form is stated for a splitting `𝔤 = 𝔨 ⊕ j(𝔪) ⊕ 𝔮`, where `𝔮` carries the
-Kirillov form of `ν` and the linear normal form must be compatible with `ν ⁅j m, ζ⁆ = 0`; for a
-commutative group the coadjoint orbit of `ν` is a point, so `𝔮 = 0` and the bracket condition holds
-automatically. The linear normal form `e` is a hypothesis here. With the actual symplectic slice
-at `p` as `V`, no such hypothesis remains:
-`exists_partialDiffeomorph_localModelMap_eq_symplecticSlice_of_isMulCommutative` and
-`exists_weightRotation_localModelMap_symplecticSlice_eq_add_weightMomentMap`, in the namespace
-`TauCeti.CotangentBundle` and the module
-`TauCeti.Geometry.Symplectic.Cotangent.Bundle.Induced.NormalForm.Torus`, give this normal form and
-its reading in weight coordinates.
-A compact torus acts properly on every Hausdorff manifold (`TauCeti.properSMul_of_compactSpace`), so
-this includes the local model of a compact torus action, the local model for the convexity and
-classification of torus actions.
+The general normal form is stated for a splitting
+$`\mathfrak{g} = \mathfrak{k} \oplus j(\mathfrak{m}) \oplus \mathfrak{q}`, where $`\mathfrak{q}`
+carries the Kirillov form of $`\nu` and the linear normal form must be compatible with
+$`\nu [j(m), \zeta] = 0`; for a commutative group the coadjoint orbit of $`\nu` is a point, so
+$`\mathfrak{q} = 0` and the bracket condition holds automatically. The linear normal form $`e` is a
+hypothesis here. With the actual symplectic slice at $`p` as $`V`, no such hypothesis remains:
+{name (scope := "TauCeti.Geometry.Symplectic.Cotangent.Bundle.Induced.NormalForm.Torus")}`TauCeti.CotangentBundle.exists_partialDiffeomorph_localModelMap_eq_symplecticSlice_of_isMulCommutative`
+and
+{name (scope := "TauCeti.Geometry.Symplectic.Cotangent.Bundle.Induced.NormalForm.Torus")}`TauCeti.CotangentBundle.exists_weightRotation_localModelMap_symplecticSlice_eq_add_weightMomentMap`,
+in the namespace {name}`TauCeti.CotangentBundle` and the module
+{module -checked}`TauCeti.Geometry.Symplectic.Cotangent.Bundle.Induced.NormalForm.Torus`, give this
+normal form and its reading in weight coordinates. A compact torus acts properly on every Hausdorff
+manifold ({name}`TauCeti.properSMul_of_compactSpace`), so this includes the local model of a compact
+torus action, the local model for the convexity and classification of torus actions.
 
 ## Weight coordinates
 
-Read in the coordinates of the weight model (`TauCeti.weightMomentMap`), the model of a
+Read in the coordinates of the weight model ({name}`TauCeti.weightMomentMap`), the model of a
 commutative group becomes a slice model of the weight model:
 
-* **The fibre map.** The stabilizer `K` of a point of a Hamiltonian space of a compact
-  commutative group acts on the symplectic slice by rotations of complex lines
-  (`TauCeti.SymplecticForm.exists_continuousLinearEquiv_weightRotation`), so take `V = ℂ^ι` with
-  `K` acting through continuous characters `χⱼ : K → S¹` with weights `βⱼ ∈ 𝔨*`,
-  `χⱼ (exp ξ) = e^{i βⱼ(ξ)}`. Then the fibre map is the slice model of the weight model,
+* *The fibre map.* The stabilizer $`K` of a point of a Hamiltonian space of a compact commutative
+  group acts on the symplectic slice by rotations of complex lines
+  ({name}`TauCeti.SymplecticForm.exists_continuousLinearEquiv_weightRotation`), so take
+  $`V = \mathbb{C}^{\iota}` with $`K` acting through continuous characters $`\chi_j : K \to S^1`
+  with weights $`\beta_j \in \mathfrak{k}^*`, $`\chi_j (\exp \xi) = e^{i \beta_j(\xi)}`. Then the
+  fibre map is the slice model of the weight model,
 
-  `f (a, z) = ν + a ∘ P - ½ Σⱼ |zⱼ|² (βⱼ ∘ R)`
+  $`f (a, z) = \nu + a \circ P - \tfrac{1}{2} \sum_j |z_j|^2 (\beta_j \circ R)`
 
-  (`TauCeti.CotangentBundle.localModelMap_eq_add_weightMomentMap`), so that
-  `μ_Y [g, a, z] = ν + a ∘ P + μ_{β ∘ R}(z)`, and the stabilizer of `[g, a, z]`, when `K` acts
-  trivially on `𝔪*`, is the set of `k ∈ K` with `χⱼ(k) = 1` for every coordinate `zⱼ ≠ 0`
-  (`TauCeti.CotangentBundle.mem_stabilizer_mk_iff_of_isMulCommutative`). On any slice `V`, read
-  through linear symplectic coordinates `L : V → ℂ^ι` intertwining the actions, the fibre map is
-  `f (a, v) = ν + a ∘ P - ½ Σⱼ |(L v)ⱼ|² (βⱼ ∘ R)`
-  (`TauCeti.CotangentBundle.localModelMap_eq_add_weightMomentMap_of_continuousLinearMap`).
-* **Convexity charts and local cones.** Let `j : 𝔪 → 𝔤` satisfy `P ∘ j = id` and `R ∘ j = 0`, as
-  for complements `𝔤 = 𝔨 ⊕ j(𝔪)`. Then the annihilator-type subspace `A = {a ∘ P}` of `𝔤*` meets
-  the span of the weights `βⱼ ∘ R` trivially, and the model is the slice model of
-  `TauCeti.Geometry.Symplectic.Hamiltonian.WeightModel.Slice` on the space of representatives
-  `G × (𝔪* × ℂ^ι)`. Pushed forward along the open quotient map onto `Y`, every point `[g, a, 0]`
-  of the zero section lies in arbitrarily small convexity charts of `μ_Y`
-  (`TauCeti.CotangentBundle.exists_isConvexChart_balancedProductInducedMomentMap`), and at every
-  point `[g, a, z]` of `Y`, `μ_Y` maps its neighbourhood filter onto that of its value within the
-  local cone `ν + A + cone{-βⱼ ∘ R}`
-  (`TauCeti.CotangentBundle.map_nhds_eq_nhdsWithin_vadd_balancedProductInducedMomentMap`).
-* **Transport to a Hamiltonian space.** Through an equivariant chart `Φ` from a `G`-space `M` onto
-  an open subset of `Y` carrying the moment map `μ` of `M` to `μ_Y`, as provided by the local
-  normal form
-  `TauCeti.CotangentBundle.exists_partialDiffeomorph_balancedProductInducedMomentMap_eq`, these
-  descriptions hold on `M`: on the whole invariant source of `Φ`, `μ` and the stabilizers read in
-  weight coordinates
-  (`TauCeti.CotangentBundle.apply_eq_add_weightMomentMap_of_balancedProductInducedMomentMap_eq`,
-  `TauCeti.CotangentBundle.mem_stabilizer_iff_of_eq_balancedProduct_mk`), and the germ of the
-  image of `μ` is that of the local cone
-  (`TauCeti.CotangentBundle.map_nhds_eq_nhdsWithin_vadd_of_balancedProductInducedMomentMap_eq`).
-  The points sent to the zero section, among them the orbit of `p`, lie in convexity charts of `μ`
-  (`TauCeti.CotangentBundle.exists_isConvexChart_of_balancedProductInducedMomentMap_eq`), and
-  there the local cone has vertex `μ x`:
-  `TauCeti.CotangentBundle.map_nhds_eq_nhdsWithin_apply_vadd_of_balancedProductInducedMomentMap_eq`.
-  These need neither compactness of `G` nor of `M`, only the chart.
+  ({forward}`TauCeti.CotangentBundle.localModelMap_eq_add_weightMomentMap`), so that
+  $`\mu_Y [g, a, z] = \nu + a \circ P + \mu_{\beta \circ R}(z)`, and the stabilizer of $`[g, a, z]`,
+  when $`K` acts trivially on $`\mathfrak{m}^*`, is the set of $`k \in K` with $`\chi_j(k) = 1` for
+  every coordinate $`z_j \ne 0`
+  ({forward}`TauCeti.CotangentBundle.mem_stabilizer_mk_iff_of_isMulCommutative`). On any slice $`V`,
+  read through linear symplectic coordinates $`L : V \to \mathbb{C}^{\iota}` intertwining the
+  actions, the fibre map is
+  $`f (a, v) = \nu + a \circ P - \tfrac{1}{2} \sum_j |(L(v))_j|^2 (\beta_j \circ R)`
+  ({forward}`TauCeti.CotangentBundle.localModelMap_eq_add_weightMomentMap_of_continuousLinearMap`).
+* *Convexity charts and local cones.* Let $`j : \mathfrak{m} \to \mathfrak{g}` satisfy
+  $`P \circ j = id` and $`R \circ j = 0`, as for complements
+  $`\mathfrak{g} = \mathfrak{k} \oplus j(\mathfrak{m})`. Then the annihilator-type subspace
+  $`A = \{a \circ P\}` of $`\mathfrak{g}^*` meets the span of the weights $`\beta_j \circ R`
+  trivially, and the model is the slice model of
+  {module}`TauCeti.Geometry.Symplectic.Hamiltonian.WeightModel.Slice` on the space of
+  representatives $`G \times (\mathfrak{m}^* \times \mathbb{C}^{\iota})`. Pushed forward along the
+  open quotient map onto $`Y`, every point $`[g, a, 0]` of the zero section lies in arbitrarily
+  small convexity charts of $`\mu_Y`
+  ({forward}`TauCeti.CotangentBundle.exists_isConvexChart_balancedProductInducedMomentMap`), and at
+  every point $`[g, a, z]` of $`Y`, $`\mu_Y` maps its neighbourhood filter onto that of its value
+  within the local cone $`\nu + A + \operatorname{cone}\{-\beta_j \circ R\}`
+  ({forward}`TauCeti.CotangentBundle.map_nhds_eq_nhdsWithin_vadd_balancedProductInducedMomentMap`).
+* *Transport to a Hamiltonian space.* Through an equivariant chart $`\Phi` from a $`G`-space $`M`
+  onto an open subset of $`Y` carrying the moment map $`\mu` of $`M` to $`\mu_Y`, as provided by the
+  local normal form
+  {name}`TauCeti.CotangentBundle.exists_partialDiffeomorph_balancedProductInducedMomentMap_eq`,
+  these descriptions hold on $`M`: on the whole invariant source of $`\Phi`, $`\mu` and the
+  stabilizers read in weight coordinates
+  ({forward}`TauCeti.CotangentBundle.apply_eq_add_weightMomentMap_of_balancedProductInducedMomentMap_eq`,
+  {forward}`TauCeti.CotangentBundle.mem_stabilizer_iff_of_eq_balancedProduct_mk`), and the germ of
+  the image of $`\mu` is that of the local cone
+  ({forward}`TauCeti.CotangentBundle.map_nhds_eq_nhdsWithin_vadd_of_balancedProductInducedMomentMap_eq`).
+  The points sent to the zero section, among them the orbit of $`p`, lie in convexity charts of
+  $`\mu`
+  ({forward}`TauCeti.CotangentBundle.exists_isConvexChart_of_balancedProductInducedMomentMap_eq`),
+  and there the local cone has vertex $`\mu x`:
+  {forward}`TauCeti.CotangentBundle.map_nhds_eq_nhdsWithin_apply_vadd_of_balancedProductInducedMomentMap_eq`.
+  These need neither compactness of $`G` nor of $`M`, only the chart.
 
 ## Local cones of the fibre map, and fixed points
 
-The local cones can also be read on the fibre map itself, under hypotheses on `P` and `R` stated
-on the Lie algebra `𝔨` of `K` rather than on a section `j`. Let `P` vanish on `𝔨` and `R`
-restrict to the identity of `𝔨`. Then the fibre map maps the neighbourhoods of every point onto
-the neighbourhoods of its value within the local cone `ν + {a ∘ P} + cone{-βⱼ ∘ R}`
-(`TauCeti.CotangentBundle.map_localModelMap_nhds`), and so does the moment map of `Y` at every
-class `[g, a, z]` (`TauCeti.CotangentBundle.map_balancedProductInducedMomentMap_nhds`). When `P`
-vanishes exactly on `𝔨`, the covectors `a ∘ P` form the annihilator `𝔨^⊥`, and the local cone
-`ν + 𝔨^⊥ + cone{-βⱼ ∘ R}` consists of the covectors `η` with `(η - ν)|_𝔨` in the cone spanned by
-the negative weights `-βⱼ`
-(`TauCeti.CotangentBundle.vadd_range_comp_add_range_weightMomentMap`): the local cone of Hilgert,
-Neeb and Plank. At a fixed point, where `K = G` and `𝔨^⊥ = 0`, the model is the weight model
-`ν - ½ Σⱼ |zⱼ|² αⱼ` itself (`TauCeti.CotangentBundle.fixedPointModelMap_eq_add_weightMomentMap`,
-`TauCeti.CotangentBundle.map_fixedPointModelMap_nhds`).
+The local cones can also be read on the fibre map itself, under hypotheses on $`P` and $`R` stated
+on the Lie algebra $`\mathfrak{k}` of $`K` rather than on a section $`j`. Let $`P` vanish on
+$`\mathfrak{k}` and $`R` restrict to the identity of $`\mathfrak{k}`. Then the fibre map maps the
+neighbourhoods of every point onto the neighbourhoods of its value within the local cone
+$`\nu + \{a \circ P\} + \operatorname{cone}\{-\beta_j \circ R\}`
+({forward}`TauCeti.CotangentBundle.map_localModelMap_nhds`), and so does the moment map of $`Y` at
+every class $`[g, a, z]`
+({forward}`TauCeti.CotangentBundle.map_balancedProductInducedMomentMap_nhds`). When $`P` vanishes
+exactly on $`\mathfrak{k}`, the covectors $`a \circ P` form the annihilator $`\mathfrak{k}^\perp`,
+and the local cone $`\nu + \mathfrak{k}^\perp + \operatorname{cone}\{-\beta_j \circ R\}` consists of
+the covectors $`\eta` with $`(\eta - \nu)|_{\mathfrak{k}}` in the cone spanned by the negative
+weights $`-\beta_j` ({forward}`TauCeti.CotangentBundle.vadd_range_comp_add_range_weightMomentMap`):
+the local cone of Hilgert, Neeb and Plank. At a fixed point, where $`K = G` and
+{forward_lean}`𝔨^⊥ = 0`, the model is the weight model $`\nu - \tfrac{1}{2} \sum_j |z_j|^2 \alpha_j`
+itself ({forward}`TauCeti.CotangentBundle.fixedPointModelMap_eq_add_weightMomentMap`,
+{forward}`TauCeti.CotangentBundle.map_fixedPointModelMap_nhds`).
 
 ## Main results
 
-All declarations are in the namespace `TauCeti.CotangentBundle`.
+All declarations are in the namespace {name}`TauCeti.CotangentBundle`.
 
-* `localModelMap_smul_of_isMulCommutative`: the fibre map of the model is invariant under a
-  commutative stabilizer.
-* `stabilizer_mk_of_isMulCommutative`: the stabilizers of the model are those of the slice.
-* `exists_partialDiffeomorph_localModelMap_eq_of_isMulCommutative`: the local normal form of a
-  proper Hamiltonian action of a commutative Lie group in adapted coordinates.
-* `localModelMap_eq_add_weightMomentMap`: the fibre map in weight coordinates;
-  `localModelMap_eq_add_weightMomentMap_of_continuousLinearMap` reads it through weight coordinates
-  `L : V → ℂ^ι` on any slice.
-* `mem_stabilizer_mk_iff_of_isMulCommutative`: stabilizers of the model.
-* `exists_isConvexChart_balancedProductInducedMomentMap`,
-  `map_nhds_eq_nhdsWithin_vadd_balancedProductInducedMomentMap`: convexity charts of the model
-  along its zero section, and its local cones.
-* `apply_eq_add_weightMomentMap_of_balancedProductInducedMomentMap_eq`,
-  `mem_stabilizer_iff_of_eq_balancedProduct_mk`,
-  `exists_isConvexChart_of_balancedProductInducedMomentMap_eq`,
-  `map_nhds_eq_nhdsWithin_vadd_of_balancedProductInducedMomentMap_eq`,
-  `map_nhds_eq_nhdsWithin_apply_vadd_of_balancedProductInducedMomentMap_eq`:
+* {forward (full := TauCeti.CotangentBundle.localModelMap_smul_of_isMulCommutative)}`localModelMap_smul_of_isMulCommutative`:
+  the fibre map of the model is invariant under a commutative stabilizer.
+* {forward (full := TauCeti.CotangentBundle.stabilizer_mk_of_isMulCommutative)}`stabilizer_mk_of_isMulCommutative`:
+  the stabilizers of the model are those of the slice.
+* {forward (full := TauCeti.CotangentBundle.exists_partialDiffeomorph_localModelMap_eq_of_isMulCommutative)}`exists_partialDiffeomorph_localModelMap_eq_of_isMulCommutative`:
+  the local normal form of a proper Hamiltonian action of a commutative Lie group in adapted
+  coordinates.
+* {forward (full := TauCeti.CotangentBundle.localModelMap_eq_add_weightMomentMap)}`localModelMap_eq_add_weightMomentMap`:
+  the fibre map in weight coordinates;
+  {forward (full := TauCeti.CotangentBundle.localModelMap_eq_add_weightMomentMap_of_continuousLinearMap)}`localModelMap_eq_add_weightMomentMap_of_continuousLinearMap`
+  reads it through weight coordinates $`L : V \to \mathbb{C}^{\iota}` on any slice.
+* {forward (full := TauCeti.CotangentBundle.mem_stabilizer_mk_iff_of_isMulCommutative)}`mem_stabilizer_mk_iff_of_isMulCommutative`:
+  stabilizers of the model.
+* {forward (full := TauCeti.CotangentBundle.exists_isConvexChart_balancedProductInducedMomentMap)}`exists_isConvexChart_balancedProductInducedMomentMap`,
+  {forward (full := TauCeti.CotangentBundle.map_nhds_eq_nhdsWithin_vadd_balancedProductInducedMomentMap)}`map_nhds_eq_nhdsWithin_vadd_balancedProductInducedMomentMap`:
+  convexity charts of the model along its zero section, and its local cones.
+* {forward (full := TauCeti.CotangentBundle.apply_eq_add_weightMomentMap_of_balancedProductInducedMomentMap_eq)}`apply_eq_add_weightMomentMap_of_balancedProductInducedMomentMap_eq`,
+  {forward (full := TauCeti.CotangentBundle.mem_stabilizer_iff_of_eq_balancedProduct_mk)}`mem_stabilizer_iff_of_eq_balancedProduct_mk`,
+  {forward (full := TauCeti.CotangentBundle.exists_isConvexChart_of_balancedProductInducedMomentMap_eq)}`exists_isConvexChart_of_balancedProductInducedMomentMap_eq`,
+  {forward (full := TauCeti.CotangentBundle.map_nhds_eq_nhdsWithin_vadd_of_balancedProductInducedMomentMap_eq)}`map_nhds_eq_nhdsWithin_vadd_of_balancedProductInducedMomentMap_eq`,
+  {forward (full := TauCeti.CotangentBundle.map_nhds_eq_nhdsWithin_apply_vadd_of_balancedProductInducedMomentMap_eq)}`map_nhds_eq_nhdsWithin_apply_vadd_of_balancedProductInducedMomentMap_eq`:
   the same on a Hamiltonian space, through an equivariant chart onto the model.
-* `localModelMap_smul_eq_comp_adjoint_of_isMulCommutative`: for commutative `G`, the fibre map is
-  `K`-equivariant when `K` acts on `𝔪*` compatibly with `P`.
-* `balancedProductInducedMomentMap_mk_eq_add_weightMomentMap`: the moment map of the model in
-  weight coordinates.
-* `map_localModelMap_nhds`, `map_balancedProductInducedMomentMap_nhds`: the local cones of the
-  fibre map and of the model, for `P` vanishing on `𝔨` and `R` restricting to the identity of `𝔨`.
-* `vadd_range_comp_add_range_weightMomentMap`: the local cone of Hilgert, Neeb and Plank.
-* `fixedPointModelMap_eq_add_weightMomentMap`, `map_fixedPointModelMap_nhds`: the model at a fixed
-  point.
+* {forward (full := TauCeti.CotangentBundle.localModelMap_smul_eq_comp_adjoint_of_isMulCommutative)}`localModelMap_smul_eq_comp_adjoint_of_isMulCommutative`:
+  for commutative $`G`, the fibre map is $`K`-equivariant when $`K` acts on $`\mathfrak{m}^*`
+  compatibly with $`P`.
+* {forward (full := TauCeti.CotangentBundle.balancedProductInducedMomentMap_mk_eq_add_weightMomentMap)}`balancedProductInducedMomentMap_mk_eq_add_weightMomentMap`:
+  the moment map of the model in weight coordinates.
+* {forward (full := TauCeti.CotangentBundle.map_localModelMap_nhds)}`map_localModelMap_nhds`,
+  {forward (full := TauCeti.CotangentBundle.map_balancedProductInducedMomentMap_nhds)}`map_balancedProductInducedMomentMap_nhds`:
+  the local cones of the fibre map and of the model, for $`P` vanishing on $`\mathfrak{k}` and $`R`
+  restricting to the identity of $`\mathfrak{k}`.
+* {forward (full := TauCeti.CotangentBundle.vadd_range_comp_add_range_weightMomentMap)}`vadd_range_comp_add_range_weightMomentMap`:
+  the local cone of Hilgert, Neeb and Plank.
+* {forward (full := TauCeti.CotangentBundle.fixedPointModelMap_eq_add_weightMomentMap)}`fixedPointModelMap_eq_add_weightMomentMap`,
+  {forward (full := TauCeti.CotangentBundle.map_fixedPointModelMap_nhds)}`map_fixedPointModelMap_nhds`:
+  the model at a fixed point.
 
 ## References
 
-* V. Guillemin, S. Sternberg, *A normal form for the moment map*, in *Differential Geometric
+* V. Guillemin, S. Sternberg, _A normal form for the moment map_, in *Differential Geometric
   Methods in Mathematical Physics*, Mathematical Physics Studies 6, Reidel, 1984, 161–175.
-* C.-M. Marle, *Modèle d'action hamiltonienne d'un groupe de Lie sur une variété symplectique*,
+* C.-M. Marle, _Modèle d'action hamiltonienne d'un groupe de Lie sur une variété symplectique_,
   Rend. Sem. Mat. Univ. Politec. Torino 43 (1985), 227–251.
-* J. Hilgert, K.-H. Neeb and W. Plank, *Symplectic convexity theorems and coadjoint orbits*,
+* J. Hilgert, K.-H. Neeb and W. Plank, _Symplectic convexity theorems and coadjoint orbits_,
   Compositio Math. 94 (1994), 129–180, Lemmas 2.1–2.2 and Theorem 4.1 (the local cones of a torus
   moment map, read on the local normal form near an orbit).
 -/
@@ -217,12 +249,13 @@ variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensi
   {R : E →L[ℝ] GroupLieAlgebra 𝓘(ℝ, F) K}
 
 omit [IsMulCommutative G] in
-/-- **The fibre map of the local model is invariant under a commutative stabilizer.** If `K` is
-commutative and acts on `V` by linear symplectomorphisms and trivially on `𝔪*`, then
-`f(k • (a, v)) = f(a, v)` for the fibre map `f(a, v) = ν + a ∘ P + μ_V(v) ∘ R`: the quadratic moment
-map `μ_V` is coadjoint-equivariant, and the coadjoint action of `K` is trivial. When `G` is
+/-- *The fibre map of the local model is invariant under a commutative stabilizer.* If {lean}`K` is
+commutative and acts on {lean}`V` by linear symplectomorphisms and trivially on $`\mathfrak{m}^*`,
+then $`f(k \cdot (a, v)) = f(a, v)` for the fibre map
+$`f(a, v) = \nu + a \circ P + \mu_V(v) \circ R`: the quadratic moment map $`\mu_V` is
+coadjoint-equivariant, and the coadjoint action of {lean}`K` is trivial. When {lean}`G` is
 commutative its adjoint action is trivial too, so this is the equivariance
-`f(k • z) = f(z) ∘ Ad_{k⁻¹}` required by symplectic induction. -/
+$`f(k \cdot z) = f(z) \circ \operatorname{Ad}_{k^{-1}}` required by symplectic induction. -/
 theorem localModelMap_smul_of_isMulCommutative [IsMulCommutative K]
     (h𝔪K : ∀ (k : K) (a : StrongDual ℝ 𝔪), k • a = a)
     (hω : ∀ (k : K) (u w : V), ωV (k • u) (k • w) = ωV u w) (k : K) (z : StrongDual ℝ 𝔪 × V) :
@@ -232,11 +265,13 @@ theorem localModelMap_smul_of_isMulCommutative [IsMulCommutative K]
   ext ξ
   simp [h𝔪K, hμ]
 
-/-- **The fibre map of the local model of a commutative group is equivariant.** For commutative
-`G` the adjoint actions of `G` and `K` are trivial, so `f(k • p) = Ad*_k (f p)` holds as soon as
-`K` acts on `𝔪*` compatibly with `P`, `(k • a) ∘ P = a ∘ P`, and on `V` by linear
-symplectomorphisms. This is the equivariance making `[g, p] ↦ Ad*_g (f p)` well defined on
-`G ×_K (𝔪* × V)` (`TauCeti.CotangentBundle.balancedProductInducedMomentMap`). -/
+/-- *The fibre map of the local model of a commutative group is equivariant.* For commutative
+{lean}`G` the adjoint actions of {lean}`G` and {lean}`K` are trivial, so
+$`f(k \cdot p) = \operatorname{Ad}^*_k (f(p))` holds as soon as {lean}`K` acts on $`\mathfrak{m}^*`
+compatibly with {lean}`P`, $`(k \cdot a) \circ P = a \circ P`, and on {lean}`V` by linear
+symplectomorphisms. This is the equivariance making $`[g, p] \mapsto \operatorname{Ad}^*_g (f(p))`
+well defined on $`G \times_K (\mathfrak{m}^* \times V)`
+({name}`TauCeti.CotangentBundle.balancedProductInducedMomentMap`). -/
 theorem localModelMap_smul_eq_comp_adjoint_of_isMulCommutative
     (hPK : ∀ (k : K) (a : StrongDual ℝ 𝔪), (k • a).comp P = a.comp P)
     (hω : ∀ (k : K) (u w : V), ωV (k • u) (k • w) = ωV u w) (k : K) (p : StrongDual ℝ 𝔪 × V) :
@@ -252,9 +287,10 @@ theorem localModelMap_smul_eq_comp_adjoint_of_isMulCommutative
 omit [FiniteDimensional ℝ E] [LieGroup I ∞ G] [FiniteDimensional ℝ F] [LieGroup 𝓘(ℝ, F) ∞ K]
   [FiniteDimensional ℝ V] [SMulCommClass K ℝ V] [ContMDiffSMul 𝓘(ℝ, F) 𝓘(ℝ, V) ∞ K V]
   [TopologicalSpace G] [NormedSpace ℝ V] in
-/-- **The stabilizers of the local model of a commutative group.** If `K` acts trivially on `𝔪*`,
-the stabilizer in `G` of the class `[g, a, v]` of `G ×_K (𝔪* × V)` is the stabilizer `K_v` of `v`
-in the slice representation. -/
+/-- *The stabilizers of the local model of a commutative group.* If {lean}`K` acts trivially on
+$`\mathfrak{m}^*`, the stabilizer in {lean}`G` of the class $`[g, a, v]` of
+$`G \times_K (\mathfrak{m}^* \times V)` is the stabilizer $`K_v` of $`v` in the slice
+representation. -/
 theorem stabilizer_mk_of_isMulCommutative (h𝔪K : ∀ (k : K) (a : StrongDual ℝ 𝔪), k • a = a)
     (g : G) (z : StrongDual ℝ 𝔪 × V) :
     stabilizer G (BalancedProduct.mk K (K.toRightTranslation g) z) =
@@ -299,18 +335,21 @@ variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensi
     fun z ↦ (localModelMap ωV ν P R z : E →ₗ[ℝ] ℝ) ∘ₗ
       (K.subtype.groupLieAlgebraMap 𝓘(ℝ, F) I).toLinearMap}
 
-/-- **The local normal form of a proper Hamiltonian action of a commutative Lie group.** Let a
-commutative Lie group `G`, such as a torus, act smoothly and properly on `M`, with Hamiltonian
-torus data `(σ, μ)` for a closed two-form `σ` nondegenerate at `p`, and let `K = G_p` and
-`ν = μ(p)`. Let `𝔤 = 𝔨 ⊕ j(𝔪)`, where `P` is the projection onto `𝔪` with section `j`, let `K` act
-trivially on `𝔪*`, and let `e : (𝔪 × 𝔪*) × V ≃ T_p M` carry the canonical form of `𝔪 × 𝔪*` plus
-the slice form `ω_V` to `σ_p`, send `(m, 0, 0)` to the orbit direction `(j m)_M(p)` and intertwine
-the action of `K` on `V` with its tangent representation at `p`.
+/-- *The local normal form of a proper Hamiltonian action of a commutative Lie group.* Let a
+commutative Lie group {lean}`G`, such as a torus, act smoothly and properly on {lean}`M`, with
+Hamiltonian torus data $`(\sigma, \mu)` for a closed two-form {lean}`σ` nondegenerate at {lean}`p`,
+and let $`K = G_p` and $`\nu = \mu(p)`. Let $`\mathfrak{g} = \mathfrak{k} \oplus j(\mathfrak{m})`,
+where {lean}`P` is the projection onto {lean}`𝔪` with section {lean}`j`, let {lean}`K` act trivially
+on $`\mathfrak{m}^*`, and let $`e : (\mathfrak{m} \times \mathfrak{m}^*) \times V \simeq T_p M`
+carry the canonical form of $`\mathfrak{m} \times \mathfrak{m}^*` plus the slice form $`\omega_V` to
+$`\sigma_p`, send $`(m, 0, 0)` to the orbit direction $`(j m)_M(p)` and intertwine the action of
+{lean}`K` on {lean}`V` with its tangent representation at {lean}`p`.
 
-Then there is a `G`-equivariant symplectomorphism `Φ` from a `G`-invariant open neighbourhood of
-`p` onto an open subset of the local model `G ×_K (𝔪* × V)` with `Φ p = [1, 0, 0]`, such that a
-point `x` with `Φ x = [g, a, v]` has moment value `μ(x) = ν + a ∘ P + μ_V(v) ∘ R` and stabilizer
-`G_x = K_v`, the stabilizer of `v` in the slice representation. -/
+Then there is a {lean}`G`-equivariant symplectomorphism $`\Phi` from a {lean}`G`-invariant open
+neighbourhood of {lean}`p` onto an open subset of the local model
+$`G \times_K (\mathfrak{m}^* \times V)` with $`\Phi p = [1, 0, 0]`, such that a point $`x` with
+$`\Phi x = [g, a, v]` has moment value $`\mu(x) = \nu + a \circ P + \mu_V(v) \circ R` and stabilizer
+$`G_x = K_v`, the stabilizer of $`v` in the slice representation. -/
 theorem exists_partialDiffeomorph_localModelMap_eq_of_isMulCommutative
     {σ : SmoothTwoForm IM M} {μ : M → Dual ℝ (GroupLieAlgebra I G)} (hσc : σ.IsClosed)
     (hμM : σ.HamiltonianTorusData μ) (hnd : (σ.bilinFormAt p).Nondegenerate)
@@ -395,8 +434,9 @@ section Coordinates
 variable {E 𝔪 : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup 𝔪]
   [NormedSpace ℝ 𝔪] [FiniteDimensional ℝ 𝔪] {ι : Type*} {P : E →L[ℝ] 𝔪} {j : 𝔪 → E}
 
-/-- The coordinates `(g, a, z) ↦ (g, a ∘ P, z)` of the space of representatives `G × (𝔪* × ℂ^ι)`
-of the local model, in which its moment map is the slice model. -/
+/-- The coordinates $`(g, a, z) \mapsto (g, a \circ P, z)` of the space of representatives
+$`G \times (\mathfrak{m}^* \times \mathbb{C}^{\iota})` of the local model, in which its moment map
+is the slice model. -/
 private noncomputable def representativeChart (G : Type*) [TopologicalSpace G]
     (hj : ∀ m, P (j m) = m) :
     G × (StrongDual ℝ 𝔪 × (EuclideanSpace ℝ ι × EuclideanSpace ℝ ι)) ≃ₜ
@@ -445,11 +485,13 @@ omit [T2Space G] [LieGroup I ∞ G] [IsMulCommutative G] [FiniteDimensional ℝ 
   [ContMDiffSMul 𝓘(ℝ, F) 𝓘(ℝ, EuclideanSpace ℝ ι × EuclideanSpace ℝ ι) ∞ K
     (EuclideanSpace ℝ ι × EuclideanSpace ℝ ι)] in
 variable [CompleteSpace F] [T2Space K] (ν P R) in
-/-- **The fibre map of the local model in weight coordinates on the slice.** Let
-`L : V → ℂ^ι` be a continuous linear map carrying the slice form `ω_V` to the standard symplectic
-form and the action of `K` on `V` to the action through characters `χⱼ` with real weights `βⱼ`,
-`χⱼ (exp ξ) = e^{i βⱼ(ξ)}`. Then the fibre map `f (a, v) = ν + a ∘ P + μ_V(v) ∘ R` of the local
-model `G ×_K (𝔪* × V)` is the slice model `ν + a ∘ P - ½ Σⱼ |(L v)ⱼ|² (βⱼ ∘ R)`. -/
+/-- *The fibre map of the local model in weight coordinates on the slice.* Let
+$`L : V \to \mathbb{C}^{\iota}` be a continuous linear map carrying the slice form $`\omega_V` to
+the standard symplectic form and the action of {lean}`K` on {lean}`V` to the action through
+characters $`\chi_j` with real weights $`\beta_j`, $`\chi_j (\exp \xi) = e^{i \beta_j(\xi)}`. Then
+the fibre map $`f (a, v) = \nu + a \circ P + \mu_V(v) \circ R` of the local model
+$`G \times_K (\mathfrak{m}^* \times V)` is the slice model
+$`\nu + a \circ P - \tfrac{1}{2} \sum_j |(L(v))_j|^2 (\beta_j \circ R)`. -/
 theorem localModelMap_eq_add_weightMomentMap_of_continuousLinearMap
     {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [DistribMulAction K V]
     [SMulCommClass K ℝ V] [ContMDiffSMul 𝓘(ℝ, F) 𝓘(ℝ, V) ∞ K V] {ωV : SymplecticForm V}
@@ -469,10 +511,13 @@ theorem localModelMap_eq_add_weightMomentMap_of_continuousLinearMap
 
 omit [T2Space G] [LieGroup I ∞ G] [IsMulCommutative G] [FiniteDimensional ℝ F] in
 variable [CompleteSpace F] [T2Space K] (ν P R) in
-/-- **The fibre map of the local model in weight coordinates.** Let `K` act on `ℂ^ι` through
-characters `χⱼ` with real weights `βⱼ`, `χⱼ (exp ξ) = e^{i βⱼ(ξ)}`. Then the fibre map
-`f (a, z) = ν + a ∘ P + μ_V(z) ∘ R` of the local model `G ×_K (𝔪* × ℂ^ι)`, for the standard
-symplectic form of `ℂ^ι`, is the slice model `ν + a ∘ P - ½ Σⱼ |zⱼ|² (βⱼ ∘ R)`. -/
+/-- *The fibre map of the local model in weight coordinates.* Let {lean}`K` act on
+$`\mathbb{C}^{\iota}` through characters $`\chi_j` with real weights $`\beta_j`,
+$`\chi_j (\exp \xi) = e^{i \beta_j(\xi)}`. Then the fibre map
+$`f (a, z) = \nu + a \circ P + \mu_V(z) \circ R` of the local model
+$`G \times_K (\mathfrak{m}^* \times \mathbb{C}^{\iota})`, for the standard symplectic form of
+$`\mathbb{C}^{\iota}`, is the slice model
+$`\nu + a \circ P - \tfrac{1}{2} \sum_j |z_j|^2 (\beta_j \circ R)`. -/
 theorem localModelMap_eq_add_weightMomentMap
     (hχ : ∀ (k : K) z, k • z = weightRotation (fun i ↦ Complex.arg (χ i k : ℂ)) z)
     (hβ : ∀ i (ξ : GroupLieAlgebra 𝓘(ℝ, F) K),
@@ -487,9 +532,10 @@ variable [DistribMulAction K (StrongDual ℝ 𝔪)]
 
 omit [TopologicalSpace G] [T2Space G]
   [SMulCommClass K ℝ (EuclideanSpace ℝ ι × EuclideanSpace ℝ ι)] in
-/-- **Stabilizers in the local model of a commutative group.** Let `G` be commutative, let `K` act
-trivially on `𝔪*` and on `ℂ^ι` through characters `χⱼ`. Then `h ∈ G` fixes `[g, a, z]` exactly
-when `h` lies in `K` and `χⱼ(h) = 1` for every coordinate `zⱼ ≠ 0`. -/
+/-- *Stabilizers in the local model of a commutative group.* Let {lean}`G` be commutative, let
+{lean}`K` act trivially on $`\mathfrak{m}^*` and on $`\mathbb{C}^{\iota}` through characters
+$`\chi_j`. Then $`h \in G` fixes $`[g, a, z]` exactly when {lean}`h` lies in {lean}`K` and
+$`\chi_j(h) = 1` for every coordinate $`z_j \ne 0`. -/
 theorem mem_stabilizer_mk_iff_of_isMulCommutative (hKa : ∀ (k : K) (a : StrongDual ℝ 𝔪), k • a = a)
     (hχ : ∀ (k : K) z, k • z = weightRotation (fun i ↦ Complex.arg (χ i k : ℂ)) z) (g : G)
     (a : StrongDual ℝ 𝔪) (z : EuclideanSpace ℝ ι × EuclideanSpace ℝ ι) (h : G) :
@@ -513,10 +559,12 @@ variable {M : Type*} [TopologicalSpace M] {μ : M → Module.Dual ℝ (GroupLieA
   {Φ : OpenPartialHomeomorph M (BalancedProduct K K.RightTranslation
     (StrongDual ℝ 𝔪 × (EuclideanSpace ℝ ι × EuclideanSpace ℝ ι)))}
 
-/-- **The moment map in weight coordinates near an orbit.** Let `Φ` carry the moment map `μ` of a
-`G`-space to the moment map of the local model `G ×_K (𝔪* × ℂ^ι)` of a commutative group, with `K`
-acting on `ℂ^ι` through characters with real weights `βⱼ`. At a point `x` of the source of `Φ`
-with `Φ x = [g, a, z]`, the moment map is `μ x = ν + a ∘ P - ½ Σⱼ |zⱼ|² (βⱼ ∘ R)`. -/
+/-- *The moment map in weight coordinates near an orbit.* Let {lean}`Φ` carry the moment map
+{lean}`μ` of a {lean}`G`-space to the moment map of the local model
+$`G \times_K (\mathfrak{m}^* \times \mathbb{C}^{\iota})` of a commutative group, with {lean}`K`
+acting on $`\mathbb{C}^{\iota}` through characters with real weights $`\beta_j`. At a point
+{lean}`x` of the source of {lean}`Φ` with $`\Phi x = [g, a, z]`, the moment map is
+$`\mu(x) = \nu + a \circ P - \tfrac{1}{2} \sum_j |z_j|^2 (\beta_j \circ R)`. -/
 theorem apply_eq_add_weightMomentMap_of_balancedProductInducedMomentMap_eq
     (hχ : ∀ (k : K) z, k • z = weightRotation (fun i ↦ Complex.arg (χ i k : ℂ)) z)
     (hβ : ∀ i (ξ : GroupLieAlgebra 𝓘(ℝ, F) K),
@@ -531,11 +579,12 @@ theorem apply_eq_add_weightMomentMap_of_balancedProductInducedMomentMap_eq
 
 omit [T2Space G]
   [SMulCommClass K ℝ (EuclideanSpace ℝ ι × EuclideanSpace ℝ ι)] in
-/-- **Stabilizers near an orbit in weight coordinates.** Let `Φ` be a `G`-equivariant chart, with
-invariant source, from a `G`-space onto an open subset of the local model `G ×_K (𝔪* × ℂ^ι)` of a
-commutative group, with `K` acting trivially on `𝔪*` and on `ℂ^ι` through characters `χⱼ`. At a
-point `x` of the source with `Φ x = [g, a, z]`, the stabilizer of `x` consists of the `k ∈ K` with
-`χⱼ(k) = 1` for every coordinate `zⱼ ≠ 0`. -/
+/-- *Stabilizers near an orbit in weight coordinates.* Let {lean}`Φ` be a {lean}`G`-equivariant
+chart, with invariant source, from a {lean}`G`-space onto an open subset of the local model
+$`G \times_K (\mathfrak{m}^* \times \mathbb{C}^{\iota})` of a commutative group, with {lean}`K`
+acting trivially on $`\mathfrak{m}^*` and on $`\mathbb{C}^{\iota}` through characters $`\chi_j`. At
+a point {lean}`x` of the source with $`\Phi x = [g, a, z]`, the stabilizer of {lean}`x` consists of
+the $`k \in K` with $`\chi_j(k) = 1` for every coordinate $`z_j \ne 0`. -/
 theorem mem_stabilizer_iff_of_eq_balancedProduct_mk [MulAction G M]
     (hKa : ∀ (k : K) (a : StrongDual ℝ 𝔪), k • a = a)
     (hχ : ∀ (k : K) z, k • z = weightRotation (fun i ↦ Complex.arg (χ i k : ℂ)) z)
@@ -550,8 +599,8 @@ end Chart
 
 variable [FiniteDimensional ℝ 𝔪]
 
-/-- On the space of representatives, read in `representativeChart`, the moment map of the local
-model is the slice model `ν + a ∘ P + μ_{β ∘ R}(z)`. -/
+/-- On the space of representatives, read in {name}`representativeChart`, the moment map of the
+local model is the slice model $`\nu + a \circ P + \mu_{\beta \circ R}(z)`. -/
 private theorem toContinuousLinearMap_balancedProductInducedMomentMap_mk
     (hχ : ∀ (k : K) z, k • z = weightRotation (fun i ↦ Complex.arg (χ i k : ℂ)) z)
     (hβ : ∀ i (ξ : GroupLieAlgebra 𝓘(ℝ, F) K),
@@ -571,11 +620,13 @@ variable [ContMDiffSMul 𝓘(ℝ, F)
     𝓘(ℝ, StrongDual ℝ 𝔪 × (EuclideanSpace ℝ ι × EuclideanSpace ℝ ι)) ∞
     K (StrongDual ℝ 𝔪 × (EuclideanSpace ℝ ι × EuclideanSpace ℝ ι))]
 
-/-- **The local cone of the local model of a commutative group.** Let `K` act on `ℂ^ι` through
-characters with real weights `βⱼ`, and let `j : 𝔪 → 𝔤` satisfy `P ∘ j = id` and `R ∘ j = 0`.
-Then the moment map of `G ×_K (𝔪* × ℂ^ι)`, read in `𝔤*`, maps the neighbourhood filter of every
-point `[g, a, z]` onto the neighbourhood filter of its value `ν + a ∘ P - ½ Σⱼ |zⱼ|² (βⱼ ∘ R)`
-within the local cone `ν + {b ∘ P} + cone{-βⱼ ∘ R}`. -/
+/-- *The local cone of the local model of a commutative group.* Let {lean}`K` act on
+$`\mathbb{C}^{\iota}` through characters with real weights $`\beta_j`, and let
+$`j : \mathfrak{m} \to \mathfrak{g}` satisfy $`P \circ j = id` and $`R \circ j = 0`. Then the moment
+map of $`G \times_K (\mathfrak{m}^* \times \mathbb{C}^{\iota})`, read in $`\mathfrak{g}^*`, maps the
+neighbourhood filter of every point $`[g, a, z]` onto the neighbourhood filter of its value
+$`\nu + a \circ P - \tfrac{1}{2} \sum_j |z_j|^2 (\beta_j \circ R)` within the local cone
+$`\nu + \{b \circ P\} + \operatorname{cone}\{-\beta_j \circ R\}`. -/
 theorem map_nhds_eq_nhdsWithin_vadd_balancedProductInducedMomentMap
     (hχ : ∀ (k : K) z, k • z = weightRotation (fun i ↦ Complex.arg (χ i k : ℂ)) z)
     (hβ : ∀ i (ξ : GroupLieAlgebra 𝓘(ℝ, F) K),
@@ -606,10 +657,12 @@ theorem map_nhds_eq_nhdsWithin_vadd_balancedProductInducedMomentMap
 
 variable [I.Boundaryless]
 
-/-- **Convexity charts of the local model of a commutative group.** Let `K` act on `ℂ^ι` through
-characters with real weights `βⱼ`, and let `j : 𝔪 → 𝔤` satisfy `P ∘ j = id` and `R ∘ j = 0`.
-Then every point `[g, a, 0]` of the zero section of `G ×_K (𝔪* × ℂ^ι)` lies in a convexity chart of
-the moment map of the model, read in `𝔤*`, inside any given neighbourhood. -/
+/-- *Convexity charts of the local model of a commutative group.* Let {lean}`K` act on
+$`\mathbb{C}^{\iota}` through characters with real weights $`\beta_j`, and let
+$`j : \mathfrak{m} \to \mathfrak{g}` satisfy $`P \circ j = id` and $`R \circ j = 0`. Then every
+point $`[g, a, 0]` of the zero section of $`G \times_K (\mathfrak{m}^* \times \mathbb{C}^{\iota})`
+lies in a convexity chart of the moment map of the model, read in $`\mathfrak{g}^*`, inside any
+given neighbourhood. -/
 theorem exists_isConvexChart_balancedProductInducedMomentMap
     (hχ : ∀ (k : K) z, k • z = weightRotation (fun i ↦ Complex.arg (χ i k : ℂ)) z)
     (hβ : ∀ i (ξ : GroupLieAlgebra 𝓘(ℝ, F) K),
@@ -653,11 +706,13 @@ variable {M : Type*} [TopologicalSpace M] {μ : M → Module.Dual ℝ (GroupLieA
   {Φ : OpenPartialHomeomorph M (BalancedProduct K K.RightTranslation
     (StrongDual ℝ 𝔪 × (EuclideanSpace ℝ ι × EuclideanSpace ℝ ι)))}
 
-/-- **Convexity charts near an orbit.** Let `Φ` carry the moment map `μ` of a `G`-space to the
-moment map of the local model `G ×_K (𝔪* × ℂ^ι)` of a commutative group, with `K` acting on `ℂ^ι`
-through characters with real weights `βⱼ`, and let `j : 𝔪 → 𝔤` satisfy `P ∘ j = id` and
-`R ∘ j = 0`. Then every point `x` of the source of `Φ` sent to the zero section, such as a point of
-the orbit modelled by `Φ`, lies in a convexity chart of `μ`, read in `𝔤*`. -/
+/-- *Convexity charts near an orbit.* Let {lean}`Φ` carry the moment map {lean}`μ` of a
+{lean}`G`-space to the moment map of the local model
+$`G \times_K (\mathfrak{m}^* \times \mathbb{C}^{\iota})` of a commutative group, with {lean}`K`
+acting on $`\mathbb{C}^{\iota}` through characters with real weights $`\beta_j`, and let
+$`j : \mathfrak{m} \to \mathfrak{g}` satisfy $`P \circ j = id` and $`R \circ j = 0`. Then every
+point {lean}`x` of the source of {lean}`Φ` sent to the zero section, such as a point of the orbit
+modelled by {lean}`Φ`, lies in a convexity chart of {lean}`μ`, read in $`\mathfrak{g}^*`. -/
 theorem exists_isConvexChart_of_balancedProductInducedMomentMap_eq
     (hχ : ∀ (k : K) z, k • z = weightRotation (fun i ↦ Complex.arg (χ i k : ℂ)) z)
     (hβ : ∀ i (ξ : GroupLieAlgebra 𝓘(ℝ, F) K),
@@ -674,11 +729,14 @@ theorem exists_isConvexChart_of_balancedProductInducedMomentMap_eq
     hB.source_inter_preimage hBt fun y hy ↦ by rw [comp_apply, hΦμ y hy]⟩
 
 omit [I.Boundaryless] in
-/-- **The local cone near an orbit.** Let `Φ` carry the moment map `μ` of a `G`-space to the moment
-map of the local model `G ×_K (𝔪* × ℂ^ι)` of a commutative group, with `K` acting on `ℂ^ι` through
-characters with real weights `βⱼ`, and let `j : 𝔪 → 𝔤` satisfy `P ∘ j = id` and `R ∘ j = 0`. Then
-at every point `x` of the source of `Φ`, `μ`, read in `𝔤*`, maps the neighbourhood filter of `x`
-onto the neighbourhood filter of `μ x` within the local cone `ν + {b ∘ P} + cone{-βⱼ ∘ R}`. -/
+/-- *The local cone near an orbit.* Let {lean}`Φ` carry the moment map {lean}`μ` of a
+{lean}`G`-space to the moment map of the local model
+$`G \times_K (\mathfrak{m}^* \times \mathbb{C}^{\iota})` of a commutative group, with {lean}`K`
+acting on $`\mathbb{C}^{\iota}` through characters with real weights $`\beta_j`, and let
+$`j : \mathfrak{m} \to \mathfrak{g}` satisfy $`P \circ j = id` and $`R \circ j = 0`. Then at every
+point {lean}`x` of the source of {lean}`Φ`, {lean}`μ`, read in $`\mathfrak{g}^*`, maps the
+neighbourhood filter of {lean}`x` onto the neighbourhood filter of {lean}`μ x` within the local cone
+$`\nu + \{b \circ P\} + \operatorname{cone}\{-\beta_j \circ R\}`. -/
 theorem map_nhds_eq_nhdsWithin_vadd_of_balancedProductInducedMomentMap_eq
     (hχ : ∀ (k : K) z, k • z = weightRotation (fun i ↦ Complex.arg (χ i k : ℂ)) z)
     (hβ : ∀ i (ξ : GroupLieAlgebra 𝓘(ℝ, F) K),
@@ -707,12 +765,15 @@ theorem map_nhds_eq_nhdsWithin_vadd_of_balancedProductInducedMomentMap_eq
     map_nhds_eq_nhdsWithin_vadd_balancedProductInducedMomentMap hχ hβ hj hRj]
 
 omit [I.Boundaryless] in
-/-- **The local cone at a point of the orbit.** Let `Φ` carry the moment map `μ` of a `G`-space to
-the moment map of the local model `G ×_K (𝔪* × ℂ^ι)` of a commutative group, with `K` acting on
-`ℂ^ι` through characters with real weights `βⱼ`, and let `j : 𝔪 → 𝔤` satisfy `P ∘ j = id` and
-`R ∘ j = 0`. Then at every point `x` of the source of `Φ` sent to the zero section, `μ`, read in
-`𝔤*`, maps the neighbourhood filter of `x` onto the neighbourhood filter of `μ x` within the local
-cone `μ x + {b ∘ P} + cone{-βⱼ ∘ R}` with vertex `μ x`. -/
+/-- *The local cone at a point of the orbit.* Let {lean}`Φ` carry the moment map {lean}`μ` of a
+{lean}`G`-space to the moment map of the local model
+$`G \times_K (\mathfrak{m}^* \times \mathbb{C}^{\iota})` of a commutative group, with {lean}`K`
+acting on $`\mathbb{C}^{\iota}` through characters with real weights $`\beta_j`, and let
+$`j : \mathfrak{m} \to \mathfrak{g}` satisfy $`P \circ j = id` and $`R \circ j = 0`. Then at every
+point {lean}`x` of the source of {lean}`Φ` sent to the zero section, {lean}`μ`, read in
+$`\mathfrak{g}^*`, maps the neighbourhood filter of {lean}`x` onto the neighbourhood filter of
+{lean}`μ x` within the local cone
+$`\mu(x) + \{b \circ P\} + \operatorname{cone}\{-\beta_j \circ R\}` with vertex {lean}`μ x`. -/
 theorem map_nhds_eq_nhdsWithin_apply_vadd_of_balancedProductInducedMomentMap_eq
     (hχ : ∀ (k : K) z, k • z = weightRotation (fun i ↦ Complex.arg (χ i k : ℂ)) z)
     (hβ : ∀ i (ξ : GroupLieAlgebra 𝓘(ℝ, F) K),
@@ -756,11 +817,13 @@ section LocalCone
 variable {ι : Type*}
 
 variable [FiniteDimensional ℝ E] [Fintype ι] in
-/-- **The local cone of a torus slice.** If `P` vanishes exactly on the Lie algebra `𝔨` of `K`, and
-`R` restricts to the identity of `𝔨`, then the covectors `a ∘ P` form the annihilator `𝔨^⊥`, and
-the local cone `ν + 𝔨^⊥ + cone{-βⱼ ∘ R}` consists of the covectors `η` whose restriction
-`(η - ν)|_𝔨` lies in the cone `cone{-βⱼ}` spanned by the negative weights. This is the local cone
-of Hilgert, Neeb and Plank. -/
+/-- *The local cone of a torus slice.* If {lean}`P` vanishes exactly on the Lie algebra
+$`\mathfrak{k}` of {lean}`K`, and {lean}`R` restricts to the identity of $`\mathfrak{k}`, then the
+covectors $`a \circ P` form the annihilator $`\mathfrak{k}^\perp`, and the local cone
+$`\nu + \mathfrak{k}^\perp + \operatorname{cone}\{-\beta_j \circ R\}` consists of the covectors
+$`\eta` whose restriction $`(\eta - \nu)|_{\mathfrak{k}}` lies in the cone
+$`\operatorname{cone}\{-\beta_j\}` spanned by the negative weights. This is the local cone of
+Hilgert, Neeb and Plank. -/
 theorem vadd_range_comp_add_range_weightMomentMap
     (hker : ∀ ξ, P ξ = 0 → ∃ κ, K.subtype.groupLieAlgebraMap 𝓘(ℝ, F) I κ = ξ)
     (hPι : ∀ κ : GroupLieAlgebra 𝓘(ℝ, F) K, P (K.subtype.groupLieAlgebraMap 𝓘(ℝ, F) I κ) = 0)
@@ -799,8 +862,8 @@ variable [FiniteDimensional ℝ E] [CompleteSpace F] [LieGroup 𝓘(ℝ, F) ∞ 
     (EuclideanSpace ℝ ι × EuclideanSpace ℝ ι)]
   [T2Space K] {C : Type*} [FunLike C K Circle] {χ : ι → C} {β : ι → StrongDual ℝ F}
 
-/-- **The fibre map of a torus slice takes values in the local cone**
-`ν + {a ∘ P} + cone{-βⱼ ∘ R}`. -/
+/-- *The fibre map of a torus slice takes values in the local cone*
+$`\nu + \{a \circ P\} + \operatorname{cone}\{-\beta_j \circ R\}`. -/
 theorem localModelMap_mem_vadd_add_range_weightMomentMap
     (hχ : ∀ (k : K) z, k • z = weightRotation (fun j ↦ Complex.arg (χ j k : ℂ)) z)
     (hβ : ∀ j (κ : GroupLieAlgebra 𝓘(ℝ, F) K),
@@ -812,11 +875,13 @@ theorem localModelMap_mem_vadd_add_range_weightMomentMap
   rw [localModelMap_eq_add_weightMomentMap ν P R hχ hβ, add_assoc]
   exact vadd_mem_vadd_set (add_mem_add (mem_range_self y.1) (mem_range_self y.2))
 
-/-- **The fibre map of a torus slice is open onto its local cone.** Let `K` act on `ℂ^ι` through
-characters `χⱼ` with real weights `βⱼ`, let `P` vanish on the Lie algebra `𝔨` of `K` and let `R`
-restrict to the identity of `𝔨`. Then the fibre map `f(a, z) = ν + a ∘ P - ½ Σⱼ |zⱼ|² βⱼ ∘ R`
-sends every neighbourhood of a point `y` onto a neighbourhood of `f(y)` within the local cone
-`ν + {a ∘ P} + cone{-βⱼ ∘ R}`. -/
+/-- *The fibre map of a torus slice is open onto its local cone.* Let {lean}`K` act on
+$`\mathbb{C}^{\iota}` through characters $`\chi_j` with real weights $`\beta_j`, let {lean}`P`
+vanish on the Lie algebra $`\mathfrak{k}` of {lean}`K` and let {lean}`R` restrict to the identity of
+$`\mathfrak{k}`. Then the fibre map
+$`f(a, z) = \nu + a \circ P - \tfrac{1}{2} \sum_j |z_j|^2 \beta_j \circ R` sends every neighbourhood
+of a point {lean}`y` onto a neighbourhood of $`f(y)` within the local cone
+$`\nu + \{a \circ P\} + \operatorname{cone}\{-\beta_j \circ R\}`. -/
 theorem image_localModelMap_mem_nhdsWithin
     (hχ : ∀ (k : K) z, k • z = weightRotation (fun j ↦ Complex.arg (χ j k : ℂ)) z)
     (hβ : ∀ j (κ : GroupLieAlgebra 𝓘(ℝ, F) K),
@@ -865,10 +930,10 @@ theorem image_localModelMap_mem_nhdsWithin
   rintro _ ⟨w, ⟨x, hx, hxw⟩, rfl⟩
   exact ⟨x, hx, by rw [hf, hxw]⟩
 
-/-- **The image germ of the fibre map of a torus slice.** Under the hypotheses of
-`TauCeti.CotangentBundle.image_localModelMap_mem_nhdsWithin`, the fibre map maps the
-neighbourhood filter of `y` onto the neighbourhood filter of `f(y)` within the local cone
-`ν + {a ∘ P} + cone{-βⱼ ∘ R}`. -/
+/-- *The image germ of the fibre map of a torus slice.* Under the hypotheses of
+{name}`TauCeti.CotangentBundle.image_localModelMap_mem_nhdsWithin`, the fibre map maps the
+neighbourhood filter of {lean}`y` onto the neighbourhood filter of $`f(y)` within the local cone
+$`\nu + \{a \circ P\} + \operatorname{cone}\{-\beta_j \circ R\}`. -/
 theorem map_localModelMap_nhds
     (hχ : ∀ (k : K) z, k • z = weightRotation (fun j ↦ Complex.arg (χ j k : ℂ)) z)
     (hβ : ∀ j (κ : GroupLieAlgebra 𝓘(ℝ, F) K),
@@ -894,10 +959,11 @@ variable [LieGroup I ∞ G] [IsMulCommutative G] [DistribMulAction K (StrongDual
     localModelMap stdSymplecticForm ν P R (k • y) =
       localModelMap stdSymplecticForm ν P R y ∘L Lie.adjointContinuousLinearMap (I := I) (k : G)⁻¹}
 
-/-- **The momentum map of the local model of a torus.** For commutative `G` and `K` acting on the
-slice `ℂ^ι` through characters `χⱼ` with real weights `βⱼ`, the momentum map of
-`Y = G ×_K (𝔪* × ℂ^ι)` is `[g, a, z] ↦ ν + a ∘ P - ½ Σⱼ |zⱼ|² βⱼ ∘ R`, constant along the
-orbits. -/
+/-- *The momentum map of the local model of a torus.* For commutative {lean}`G` and {lean}`K` acting
+on the slice $`\mathbb{C}^{\iota}` through characters $`\chi_j` with real weights $`\beta_j`, the
+momentum map of $`Y = G \times_K (\mathfrak{m}^* \times \mathbb{C}^{\iota})` is
+$`[g, a, z] \mapsto \nu + a \circ P - \tfrac{1}{2} \sum_j |z_j|^2 \beta_j \circ R`, constant along
+the orbits. -/
 theorem balancedProductInducedMomentMap_mk_eq_add_weightMomentMap
     (hχ : ∀ (k : K) z, k • z = weightRotation (fun j ↦ Complex.arg (χ j k : ℂ)) z)
     (hβ : ∀ j (κ : GroupLieAlgebra 𝓘(ℝ, F) K),
@@ -910,13 +976,16 @@ theorem balancedProductInducedMomentMap_mk_eq_add_weightMomentMap
   -- The weights `βⱼ ∘ R` agree only up to unfolding `GroupLieAlgebra 𝓘(ℝ, F) K` to `F`.
   exact congrArg _ (localModelMap_eq_add_weightMomentMap ν P R hχ hβ y)
 
-/-- **The image germ of the momentum map of the local model of a torus.** Let `G` be commutative,
-let `K` act on the slice `ℂ^ι` through characters `χⱼ` with real weights `βⱼ`, let `P` vanish on
-the Lie algebra `𝔨` of `K` and let `R` restrict to the identity of `𝔨`. Then the momentum map of
-`Y = G ×_K (𝔪* × ℂ^ι)`, read in the continuous dual `𝔤*`, maps the neighbourhood filter of
-`[g, y]` onto the neighbourhood filter of its value `f(y)` within the local cone
-`ν + {a ∘ P} + cone{-βⱼ ∘ R}`. When `P` vanishes exactly on `𝔨`, this cone is
-`ν + 𝔨^⊥ + cone{-βⱼ ∘ R}` (`TauCeti.CotangentBundle.vadd_range_comp_add_range_weightMomentMap`). -/
+/-- *The image germ of the momentum map of the local model of a torus.* Let {lean}`G` be
+commutative, let {lean}`K` act on the slice $`\mathbb{C}^{\iota}` through characters $`\chi_j` with
+real weights $`\beta_j`, let {lean}`P` vanish on the Lie algebra $`\mathfrak{k}` of {lean}`K` and
+let {lean}`R` restrict to the identity of $`\mathfrak{k}`. Then the momentum map of
+$`Y = G \times_K (\mathfrak{m}^* \times \mathbb{C}^{\iota})`, read in the continuous dual
+$`\mathfrak{g}^*`, maps the neighbourhood filter of $`[g, y]` onto the neighbourhood filter of its
+value $`f(y)` within the local cone
+$`\nu + \{a \circ P\} + \operatorname{cone}\{-\beta_j \circ R\}`. When {lean}`P` vanishes exactly on
+$`\mathfrak{k}`, this cone is $`\nu + \mathfrak{k}^\perp + \operatorname{cone}\{-\beta_j \circ R\}`
+({name}`TauCeti.CotangentBundle.vadd_range_comp_add_range_weightMomentMap`). -/
 theorem map_balancedProductInducedMomentMap_nhds
     (hχ : ∀ (k : K) z, k • z = weightRotation (fun j ↦ Complex.arg (χ j k : ℂ)) z)
     (hβ : ∀ j (κ : GroupLieAlgebra 𝓘(ℝ, F) K),
@@ -979,9 +1048,10 @@ variable [FiniteDimensional ℝ E] [LieGroup I ∞ G] [T2Space G] [I.Boundaryles
     (EuclideanSpace ℝ ι × EuclideanSpace ℝ ι)]
   {C : Type*} [FunLike C G Circle] {χ : ι → C} {α : ι → StrongDual ℝ E}
 
-/-- **The model at a fixed point is the weight model.** If `G` acts on `ℂ^ι` through characters
-`χⱼ` with real weights `αⱼ`, then the fibre map `z ↦ ν + μ_V(z)` of the model `G ×_G ℂ^ι` at a
-fixed point is `ν - ½ Σⱼ |zⱼ|² αⱼ`. -/
+/-- *The model at a fixed point is the weight model.* If {lean}`G` acts on $`\mathbb{C}^{\iota}`
+through characters $`\chi_j` with real weights $`\alpha_j`, then the fibre map
+$`z \mapsto \nu + \mu_V(z)` of the model $`G \times_G \mathbb{C}^{\iota}` at a fixed point is
+$`\nu - \tfrac{1}{2} \sum_j |z_j|^2 \alpha_j`. -/
 theorem fixedPointModelMap_eq_add_weightMomentMap
     (hχ : ∀ (g : G) z, g • z = weightRotation (fun j ↦ Complex.arg (χ j g : ℂ)) z)
     (hα : ∀ j (ξ : GroupLieAlgebra I G), χ j (mulInvariantExp (I := I) ξ) = Circle.exp (α j ξ))
@@ -991,9 +1061,10 @@ theorem fixedPointModelMap_eq_add_weightMomentMap
   rw [fixedPointModelMap_apply, add_apply]
   exact congrArg (ν ξ + ·) (linearActionMomentMap_apply_eq_weightMomentMap_apply hχ hα z ξ)
 
-/-- **The image germ at a fixed point.** If `G` acts on `ℂ^ι` through characters `χⱼ` with real
-weights `αⱼ`, then the fibre map of the model at a fixed point maps the neighbourhood filter of `z`
-onto the neighbourhood filter of its value within `ν + cone{-αⱼ}`: here `K = G` and `𝔨^⊥ = 0`. -/
+/-- *The image germ at a fixed point.* If {lean}`G` acts on $`\mathbb{C}^{\iota}` through characters
+$`\chi_j` with real weights $`\alpha_j`, then the fibre map of the model at a fixed point maps the
+neighbourhood filter of {lean}`z` onto the neighbourhood filter of its value within
+$`\nu + \operatorname{cone}\{-\alpha_j\}`: here $`K = G` and {forward_lean}`𝔨^⊥ = 0`. -/
 theorem map_fixedPointModelMap_nhds
     (hχ : ∀ (g : G) z, g • z = weightRotation (fun j ↦ Complex.arg (χ j g : ℂ)) z)
     (hα : ∀ j (ξ : GroupLieAlgebra I G), χ j (mulInvariantExp (I := I) ξ) = Circle.exp (α j ξ))

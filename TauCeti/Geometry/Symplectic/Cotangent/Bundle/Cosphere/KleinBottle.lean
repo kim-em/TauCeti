@@ -7,34 +7,37 @@ module
 
 public import TauCeti.Geometry.Manifold.Riemannian.KleinBottle
 public import TauCeti.Geometry.Symplectic.Cotangent.Bundle.Cosphere.AlmostExistence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # No contractible closed characteristics on the flat Klein bottle
 
-Let `K` be the flat Klein bottle (`TauCeti.FlatKleinBottle`), with cotangent bundle `T*K`, its
-canonical symplectic form and the kinetic energy `H` of the flat metric. The projection `ℂ → K` is
-a surjective covering map and a local Riemannian isometry, so every contractible closed geodesic
-of `K` is constant, and no level of `H`, the unit cosphere bundle `S*K = {H = 1/2}` among them,
-carries a closed characteristic contractible in `T*K`
-(`TauCeti.FlatKleinBottle.not_hasContractibleClosedCharacteristic_kineticEnergy`). Nor does any
-level have the contractible almost existence property
-(`TauCeti.FlatKleinBottle.not_hasContractibleAlmostExistence_kineticEnergy`).
+Let $`K` be the flat Klein bottle ({name}`TauCeti.FlatKleinBottle`), with cotangent bundle
+$`T\cdot K`, its canonical symplectic form and the kinetic energy $`H` of the flat metric. The
+projection $`\mathbb{C} \to K` is a surjective covering map and a local Riemannian isometry, so
+every contractible closed geodesic of $`K` is constant, and no level of $`H`, the unit cosphere
+bundle $`S^*K = \{H = 1/2\}` among them, carries a closed characteristic contractible in $`T\cdot K`
+({forward}`TauCeti.FlatKleinBottle.not_hasContractibleClosedCharacteristic_kineticEnergy`). Nor does
+any level have the contractible almost existence property
+({forward}`TauCeti.FlatKleinBottle.not_hasContractibleAlmostExistence_kineticEnergy`).
 
-This is the example showing that a hypothesis of Barraud, Damian, Humilière and Oancea's theorem
-on closed characteristics near the zero section of cotangent bundles of non-orientable closed
-manifolds `Q` cannot be dropped: that squaring is not surjective on some higher homotopy group of
-`Q`. The Klein bottle is aspherical (`TauCeti.FlatKleinBottle.isAspherical`), so squaring is
-surjective on all its higher homotopy groups (`TauCeti.IsAspherical.surjective_pow_homotopyGroup`),
-and the conclusion fails as well: `S*K` is a regular level of `H` bounding the relatively compact
-domain `{H < 1/2}`, which contains the zero section, yet it carries no contractible closed
+This is the example showing that a hypothesis of Barraud, Damian, Humilière and Oancea's theorem on
+closed characteristics near the zero section of cotangent bundles of non-orientable closed manifolds
+$`Q` cannot be dropped: that squaring is not surjective on some higher homotopy group of $`Q`. The
+Klein bottle is aspherical ({name}`TauCeti.FlatKleinBottle.isAspherical`), so squaring is surjective
+on all its higher homotopy groups ({name}`TauCeti.IsAspherical.surjective_pow_homotopyGroup`), and
+the conclusion fails as well: $`S\cdot K` is a regular level of $`H` bounding the relatively compact
+domain $`\{H < 1/2\}`, which contains the zero section, yet it carries no contractible closed
 characteristic.
 
 ## Main results
 
-* `TauCeti.FlatKleinBottle.not_hasContractibleClosedCharacteristic_kineticEnergy`: no level of the
-  kinetic energy of the flat Klein bottle carries a contractible closed characteristic.
-* `TauCeti.FlatKleinBottle.not_hasContractibleAlmostExistence_kineticEnergy`: no level of it has the
-  contractible almost existence property.
+* {forward}`TauCeti.FlatKleinBottle.not_hasContractibleClosedCharacteristic_kineticEnergy`: no level
+  of the kinetic energy of the flat Klein bottle carries a contractible closed characteristic.
+* {forward}`TauCeti.FlatKleinBottle.not_hasContractibleAlmostExistence_kineticEnergy`: no level of
+  it has the contractible almost existence property.
 
 ## References
 
@@ -51,10 +54,10 @@ namespace TauCeti.FlatKleinBottle
 
 open CotangentBundle
 
-/-- **The cosphere bundles of the flat Klein bottle carry no contractible closed
-characteristics.** Write `K` for the flat Klein bottle and `H` for the kinetic energy of its flat
-metric. No level of `H`, the unit cosphere bundle `S*K = {H = 1/2}` among them, carries a closed
-characteristic contractible in a subset `W` of `T*K`. -/
+/-- *The cosphere bundles of the flat Klein bottle carry no contractible closed characteristics.*
+Write $`K` for the flat Klein bottle and $`H` for the kinetic energy of its flat metric. No level of
+$`H`, the unit cosphere bundle $`S^*K = \{H = 1/2\}` among them, carries a closed characteristic
+contractible in a subset {lean}`W` of $`T\cdot K`. -/
 theorem not_hasContractibleClosedCharacteristic_kineticEnergy
     (W : Set (CotangentBundle 𝓘(ℝ, ℂ) FlatKleinBottle)) (c : ℝ) :
     ¬(symplecticForm 𝓘(ℝ, ℂ) FlatKleinBottle).HasContractibleClosedCharacteristic W
@@ -62,10 +65,10 @@ theorem not_hasContractibleClosedCharacteristic_kineticEnergy
   not_hasContractibleClosedCharacteristic_kineticEnergy_of_isCoveringMap
     (fun x ↦ ⟨mk, isLocalRiemannianIsometry_mk, isCoveringMap_mk, mk_surjective x⟩) W c
 
-/-- **No contractible almost existence on the flat Klein bottle.** Write `K` for the flat Klein
-bottle and `H` for the kinetic energy of its flat metric. No level of `H`, the unit cosphere bundle
-`S*K = {H = 1/2}` among them, has the contractible almost existence property in a subset `W` of
-`T*K`. -/
+/-- *No contractible almost existence on the flat Klein bottle.* Write $`K` for the flat Klein
+bottle and $`H` for the kinetic energy of its flat metric. No level of $`H`, the unit cosphere
+bundle $`S^*K = \{H = 1/2\}` among them, has the contractible almost existence property in a subset
+{lean}`W` of $`T\cdot K`. -/
 theorem not_hasContractibleAlmostExistence_kineticEnergy
     (W : Set (CotangentBundle 𝓘(ℝ, ℂ) FlatKleinBottle)) (c : ℝ) :
     ¬(symplecticForm 𝓘(ℝ, ℂ) FlatKleinBottle).HasContractibleAlmostExistence W

@@ -13,86 +13,94 @@ import TauCeti.Analysis.Calculus.Deriv.Slope
 import TauCeti.Analysis.Calculus.DerivativeTest
 import TauCeti.Analysis.Normed.Operator.Prod
 import TauCeti.Data.ZMod.Induction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The exit set of the block of the cyclic action
 
-Let `S_k`, `k ∈ ℤ/N`, be generating functions of a chain of twist maps `F_k` of the strip
-`ℝ × [0, 1]`, in the convention `y = -∂₁ S_k(x, X)`, `Y = ∂₂ S_k(x, X)`. Along a configuration
-`q : ℤ/N → ℝ` the `k`-th map has the *input momentum* `y_k = -∂₁ S_k(q_k, q_(k+1))` and the
-*output momentum* `Y_k = ∂₂ S_k(q_k, q_(k+1))`. The negative gradient flow of the cyclic action
-`W(q) = Σ_k S_k(q_k, q_(k+1))` moves the positions with velocities `dq_k/dt = y_k - Y_(k-1)`
-(`TauCeti.isMIntegralCurve_mk_comp_neg_mgradient_quotientCyclicAction`), and the compact block of
-the generating-function proof of the Poincaré–Birkhoff theorem is cut out by `0 ≤ y_k ≤ 1`. This
-file determines how the trajectories of that flow cross the boundary of the block.
+Let $`S_k`, $`k \in \mathbb{Z}/N`, be generating functions of a chain of twist maps $`F_k` of the
+strip $`\mathbb{R} \times [0, 1]`, in the convention $`y = -\partial_1 S_k(x, X)`,
+$`Y = \partial_2 S_k(x, X)`. Along a configuration $`q : \mathbb{Z}/N \to \mathbb{R}` the $`k`-th
+map has the _input momentum_ $`y_k = -\partial_1 S_k(q_k, q_{k+1})` and the _output momentum_
+$`Y_k = \partial_2 S_k(q_k, q_{k+1})`. The negative gradient flow of the cyclic action
+$`W(q) = \Sigma_k S_k(q_k, q_{k+1})` moves the positions with velocities $`dq_k/dt = y_k - Y_{k-1}`
+({name (scope := "TauCeti.Geometry.Symplectic.Annulus.Gradient")}`TauCeti.isMIntegralCurve_mk_comp_neg_mgradient_quotientCyclicAction`),
+and the compact block of the generating-function proof of the Poincaré–Birkhoff theorem is cut out
+by $`0 \le y_k \le 1`. This file determines how the trajectories of that flow cross the boundary of
+the block.
 
-Call a factor *positive* when it twists positively, `∂_y X_k > 0`, so that its mixed second
-derivative `∂₁∂₂ S_k = -1 / ∂_y X_k` is negative, and *negative* otherwise; the set of positive
-indices is `P`, and no two cyclically consecutive factors are positive, as for a chain alternating
-between negative twists and a positive shear. A momentum `y_k` is on a *face* at height
-`c ∈ {0, 1}` when `y_k = c`. The hypotheses at a face are the pointwise identities of
-`TauCeti.deriv_mul_fderiv_fderiv_stripBandGeneratingFunction_apply_zero_one`: the factor maps
-the line `y = c` into itself, so `Y_k = c` too, and the second derivatives of `S_k` satisfy
-`B_k d²S_k(v, (0, 1)) = -d²S_k(v, (1, 0))` for the derivative `B_k > 0` of the boundary graph.
-Along the flow the momentum on the face then moves with velocity
+Call a factor _positive_ when it twists positively, $`\partial_y X_k > 0`, so that its mixed second
+derivative $`\partial_1\partial_2 S_k = -1 / \partial_y X_k` is negative, and _negative_ otherwise;
+the set of positive indices is $`P`, and no two cyclically consecutive factors are positive, as for
+a chain alternating between negative twists and a positive shear. A momentum $`y_k` is on a _face_
+at height $`c \in \{0, 1\}` when $`y_k = c`. The hypotheses at a face are the pointwise identities
+of
+{name (scope := "TauCeti.Geometry.Symplectic.Annulus.TwistBand.Face")}`TauCeti.deriv_mul_fderiv_fderiv_stripBandGeneratingFunction_apply_zero_one`:
+the factor maps the line $`y = c` into itself, so $`Y_k = c` too, and the second derivatives of
+$`S_k` satisfy $`B_k d^2S_k(v, (0, 1)) = -d^2S_k(v, (1, 0))` for the derivative $`B_k > 0` of the
+boundary graph. Along the flow the momentum on the face then moves with velocity
 
-`dy_k/dt = b_k (B_k (Y_(k-1) - c) + (y_(k+1) - c))`,  `b_k = -∂₁∂₂ S_k`,
+$`dy_k/dt = b_k (B_k (Y_{k-1} - c) + (y_{k+1} - c))`,  $`b_k = -\partial_1\partial_2 S_k`,
 
 which points weakly into the block for a positive factor and weakly out of it for a negative one,
 strictly unless both neighbouring momenta are on the same face too
-(`TauCeti.neg_fderiv_fderiv_stripBandGeneratingFunction_apply_face`). When they are, the velocity
-vanishes and the second derivative decides:
+({name (scope := "TauCeti.Geometry.Symplectic.Annulus.TwistBand.Face")}`TauCeti.neg_fderiv_fderiv_stripBandGeneratingFunction_apply_face`).
+When they are, the velocity vanishes and the second derivative decides:
 
-`d²y_k/dt² = b_k (B_k / B_(k-1) · dy_(k-1)/dt + dy_(k+1)/dt)`.
+$`d^2y_k/dt^2 = b_k (B_k / B_{k-1} \cdot dy_{k-1}/dt + dy_{k+1}/dt)`.
 
 For a negative factor whose neighbours move into the block, one of them strictly, the momentum
 leaves the block at second order, both forwards and backwards in time.
 
-Let `L` be the set of configurations of the block with the momentum of some *negative* factor on
+Let $`L` be the set of configurations of the block with the momentum of some _negative_ factor on
 a face. Combining the two orders along a maximal cyclic run of momenta on one face gives:
 
-* At a point of `L`, every trajectory leaves the block immediately
-  (`TauCeti.eventually_nhdsGT_exists_stripGeneratingSource_snd_notMem_Icc`). A run of momenta on
-  a face with a negative end leaves at first order. Otherwise, the run ends with a positive factor
-  `j`, and the negative factor `j - 1` before it leaves at second order. This needs the run not to
-  be the full cycle, which would make the configuration a periodic chain on a boundary line of
-  the strip, excluded by the boundary twist of a Poincaré–Birkhoff lift.
-* At a boundary point of the block outside `L`, all momenta on faces belong to positive factors
-  and move strictly into the block: the trajectory is in the interior of the block just after
-  (`TauCeti.eventually_nhdsGT_forall_stripGeneratingSource_snd_mem_Ioo`), and outside it just
-  before (`TauCeti.eventually_nhdsLT_stripGeneratingSource_snd_notMem_Icc`). The velocity of each
-  momentum on a face points strictly into the block there
-  (`TauCeti.exists_hasDerivAt_stripGeneratingSource_snd_and_mul_pos`).
-* Hence, if no face carries all the momenta, a point of the block leaves it immediately exactly
-  when it lies in `L` (`TauCeti.eventually_nhdsGT_exists_stripGeneratingSource_snd_notMem_Icc_iff`):
-  `L` is the immediate exit set of the block. For a flow with these trajectories, the exit time
-  from the block vanishes exactly on `L` and, for closed `K`, is continuous on `K`, so the flow
-  stopped at the exit deforms `K` relative to `L`; this is proved in
-  `TauCeti.Geometry.Symplectic.Annulus.Block.ExitTime`.
-* A critical configuration, at which `Y_(k-1) = y_k` for every `k`, has no momentum on a face
-  `c` unless all momenta are on it, provided `Y_k = c` forces `y_k = c`
-  (`TauCeti.stripGeneratingSource_snd_ne_of_forall_stripGeneratingTarget_eq`). So a rest point of
-  the flow in the block lies in its interior unless all its momenta are on one face, the full-cycle
-  case excluded above.
+* At a point of $`L`, every trajectory leaves the block immediately
+  ({forward}`TauCeti.eventually_nhdsGT_exists_stripGeneratingSource_snd_notMem_Icc`). A run of
+  momenta on a face with a negative end leaves at first order. Otherwise, the run ends with a
+  positive factor $`j`, and the negative factor $`j - 1` before it leaves at second order. This
+  needs the run not to be the full cycle, which would make the configuration a periodic chain on a
+  boundary line of the strip, excluded by the boundary twist of a Poincaré–Birkhoff lift.
+* At a boundary point of the block outside $`L`, all momenta on faces belong to positive factors and
+  move strictly into the block: the trajectory is in the interior of the block just after
+  ({forward}`TauCeti.eventually_nhdsGT_forall_stripGeneratingSource_snd_mem_Ioo`), and outside it
+  just before ({forward}`TauCeti.eventually_nhdsLT_stripGeneratingSource_snd_notMem_Icc`). The
+  velocity of each momentum on a face points strictly into the block there
+  ({forward}`TauCeti.exists_hasDerivAt_stripGeneratingSource_snd_and_mul_pos`).
+* Hence, if no face carries all the momenta, a point of the block leaves it immediately exactly when
+  it lies in $`L`
+  ({forward}`TauCeti.eventually_nhdsGT_exists_stripGeneratingSource_snd_notMem_Icc_iff`): $`L` is
+  the immediate exit set of the block. For a flow with these trajectories, the exit time from the
+  block vanishes exactly on $`L` and, for closed $`K`, is continuous on $`K`, so the flow stopped at
+  the exit deforms $`K` relative to $`L`; this is proved in
+  {module -checked}`TauCeti.Geometry.Symplectic.Annulus.Block.ExitTime`.
+* A critical configuration, at which $`Y_{k-1} = y_k` for every $`k`, has no momentum on a face $`c`
+  unless all momenta are on it, provided $`Y_k = c` forces $`y_k = c`
+  ({forward}`TauCeti.stripGeneratingSource_snd_ne_of_forall_stripGeneratingTarget_eq`). So a rest
+  point of the flow in the block lies in its interior unless all its momenta are on one face, the
+  full-cycle case excluded above.
 
-The statements concern solutions of `dq_k/dt = y_k - Y_(k-1)` on the configuration space, near
-the time `t₀` of the boundary point; they project to the diagonal quotient, where the cut-off
-gradient flow of
-`TauCeti.exists_isCompleteVectorField_eventuallyEq_neg_mgradient_quotientCyclicAction` agrees
-with the negative gradient flow near the block.
+The statements concern solutions of $`dq_k/dt = y_k - Y_{k-1}` on the configuration space, near the
+time $`t_0` of the boundary point; they project to the diagonal quotient, where the cut-off gradient
+flow of
+{name (scope := "TauCeti.Geometry.Symplectic.Annulus.Block")}`TauCeti.exists_isCompleteVectorField_eventuallyEq_neg_mgradient_quotientCyclicAction`
+agrees with the negative gradient flow near the block.
 
 ## Main results
 
-* `TauCeti.eventually_nhdsGT_exists_stripGeneratingSource_snd_notMem_Icc`: trajectories through
-  `L` leave the block immediately.
-* `TauCeti.eventually_nhdsGT_forall_stripGeneratingSource_snd_mem_Ioo`,
-  `TauCeti.eventually_nhdsLT_stripGeneratingSource_snd_notMem_Icc`: trajectories through the rest
-  of the boundary enter the interior of the block.
-* `TauCeti.exists_hasDerivAt_stripGeneratingSource_snd_and_mul_pos`: there the momenta on faces
-  move strictly into the block.
-* `TauCeti.eventually_nhdsGT_exists_stripGeneratingSource_snd_notMem_Icc_iff`: if no face carries
-  all the momenta, `L` is exactly the set of points of the block which leave it immediately.
-* `TauCeti.stripGeneratingSource_snd_ne_of_forall_stripGeneratingTarget_eq`: critical
+* {forward}`TauCeti.eventually_nhdsGT_exists_stripGeneratingSource_snd_notMem_Icc`: trajectories
+  through $`L` leave the block immediately.
+* {forward}`TauCeti.eventually_nhdsGT_forall_stripGeneratingSource_snd_mem_Ioo`,
+  {forward}`TauCeti.eventually_nhdsLT_stripGeneratingSource_snd_notMem_Icc`: trajectories through
+  the rest of the boundary enter the interior of the block.
+* {forward}`TauCeti.exists_hasDerivAt_stripGeneratingSource_snd_and_mul_pos`: there the momenta on
+  faces move strictly into the block.
+* {forward}`TauCeti.eventually_nhdsGT_exists_stripGeneratingSource_snd_notMem_Icc_iff`: if no face
+  carries all the momenta, $`L` is exactly the set of points of the block which leave it
+  immediately.
+* {forward}`TauCeti.stripGeneratingSource_snd_ne_of_forall_stripGeneratingTarget_eq`: critical
   configurations have no momentum on a face unless all of them are.
 
 ## References
@@ -112,15 +120,17 @@ section Face
 variable {N : ℕ} {P : Set (ZMod N)} {y Y a b : ZMod N → ℝ → ℝ} {Y' B : ZMod N → ℝ}
   {t₀ c ε : ℝ}
 
-/-- The velocity `a_k (y_k - Y_(k-1)) + b_k (y_(k+1) - Y_k)` of the `k`-th input momentum along
-the negative gradient flow, where `a_k = -∂₁∂₁ S_k` and `b_k = -∂₁∂₂ S_k`. -/
+/-- The velocity $`a_k (y_k - Y_{k-1}) + b_k (y_{k+1} - Y_k)` of the {lean}`k`-th input momentum
+along the negative gradient flow, where $`a_k = -\partial_1\partial_1 S_k` and
+$`b_k = -\partial_1\partial_2 S_k`. -/
 private def momentumVelocity (y Y a b : ZMod N → ℝ → ℝ) (k : ZMod N) (t : ℝ) : ℝ :=
   a k t * (y k t - Y (k - 1) t) + b k t * (y (k + 1) t - Y k t)
 
-/-- The data at time `t₀` of the input momenta `y` and output momenta `Y` of a trajectory of the
-negative gradient flow, near the face at height `c` of the block, which lies on the side
-`0 ≤ ε (y - c)` of it. Here `Y'` is the derivative of `Y` at `t₀`, and `B_k` the derivative of
-the boundary graph of the `k`-th factor at a momentum on the face. -/
+/-- The data at time {lean}`t₀` of the input momenta {lean}`y` and output momenta {lean}`Y` of a
+trajectory of the negative gradient flow, near the face at height {lean}`c` of the block, which lies
+on the side $`0 \le \varepsilon (y - c)` of it. Here {lean}`Y'` is the derivative of {lean}`Y` at
+{lean}`t₀`, and $`B_k` the derivative of the boundary graph of the $`k`-th factor at a momentum on
+the face. -/
 private structure FaceData (y Y a b : ZMod N → ℝ → ℝ) (Y' B : ZMod N → ℝ) (t₀ c ε : ℝ) :
     Prop where
   hasDerivAt : ∀ᶠ t in 𝓝 t₀, ∀ k, HasDerivAt (y k) (momentumVelocity y Y a b k t) t
@@ -140,7 +150,7 @@ namespace FaceData
 variable (h : FaceData y Y a b Y' B t₀ c ε)
 include h
 
-/-- The velocity of a momentum on the face is `b_k (B_k (Y_(k-1) - c) + (y_(k+1) - c))`. -/
+/-- The velocity of a momentum on the face is $`b_k (B_k (Y_{k-1} - c) + (y_{k+1} - c))`. -/
 private theorem mul_momentumVelocity {k : ZMod N} (hk : y k t₀ = c) :
     ε * momentumVelocity y Y a b k t₀ =
       b k t₀ * (B k * (ε * (Y (k - 1) t₀ - c)) + ε * (y (k + 1) t₀ - c)) := by
@@ -192,27 +202,27 @@ private theorem hasDerivAt_mul_sub (k : ZMod N) :
     HasDerivAt (fun t ↦ ε * (y k t - c)) (ε * momentumVelocity y Y a b k t₀) t₀ :=
   ((h.hasDerivAt.self_of_nhds k).sub_const c).const_mul ε
 
-/-- A momentum on the face moving out of the block leaves it just after `t₀`. -/
+/-- A momentum on the face moving out of the block leaves it just after {lean}`t₀`. -/
 private theorem eventually_nhdsGT_mul_sub_neg {k : ZMod N} (hk : y k t₀ = c)
     (hv : ε * momentumVelocity y Y a b k t₀ < 0) :
     ∀ᶠ t in 𝓝[>] t₀, ε * (y k t - c) < 0 := by
   simpa [hk] using (h.hasDerivAt_mul_sub k).hasDerivWithinAt.eventually_lt_of_neg hv
 
-/-- A momentum on the face moving into the block is inside it just after `t₀`. -/
+/-- A momentum on the face moving into the block is inside it just after {lean}`t₀`. -/
 private theorem eventually_nhdsGT_mul_sub_pos {k : ZMod N} (hk : y k t₀ = c)
     (hv : 0 < ε * momentumVelocity y Y a b k t₀) :
     ∀ᶠ t in 𝓝[>] t₀, 0 < ε * (y k t - c) := by
   simpa [hk] using (h.hasDerivAt_mul_sub k).hasDerivWithinAt.eventually_nhdsGT_lt_of_pos hv
 
-/-- A momentum on the face moving into the block is outside it just before `t₀`. -/
+/-- A momentum on the face moving into the block is outside it just before {lean}`t₀`. -/
 private theorem eventually_nhdsLT_mul_sub_neg {k : ZMod N} (hk : y k t₀ = c)
     (hv : 0 < ε * momentumVelocity y Y a b k t₀) :
     ∀ᶠ t in 𝓝[<] t₀, ε * (y k t - c) < 0 := by
   simpa [hk] using (h.hasDerivAt_mul_sub k).hasDerivWithinAt.eventually_nhdsLT_lt_of_pos hv
 
-/-- **The second derivative of a stationary momentum.** If the momenta `y_(k-1)`, `y_k`,
-`y_(k+1)` are all on the face, the velocity of `y_k` vanishes at `t₀` and has derivative
-`b_k (B_k Y'_(k-1) + dy_(k+1)/dt)` there, where `B_(k-1) Y'_(k-1) = dy_(k-1)/dt`. -/
+/-- *The second derivative of a stationary momentum.* If the momenta $`y_{k-1}`, $`y_k`,
+$`y_{k+1}` are all on the face, the velocity of $`y_k` vanishes at {lean}`t₀` and has derivative
+$`b_k (B_k Y'_{k-1} + dy_{k+1}/dt)` there, where $`B_{k-1} Y'_{k-1} = dy_{k-1}/dt`. -/
 private theorem hasDerivAt_mul_momentumVelocity {k : ZMod N} (hl : y (k - 1) t₀ = c)
     (hk : y k t₀ = c) (hr : y (k + 1) t₀ = c) :
     HasDerivAt (fun t ↦ ε * momentumVelocity y Y a b k t)
@@ -240,9 +250,9 @@ private theorem hasDerivAt_mul_momentumVelocity {k : ZMod N} (hl : y (k - 1) t�
   simp only [hv, hY'k, h.left_eq k hk, smul_eq_mul]
   ring
 
-/-- **Exit at second order.** A momentum of a factor with `b_k < 0` which is on the face together
+/-- *Exit at second order.* A momentum of a factor with $`b_k < 0` which is on the face together
 with both of its neighbours, whose velocities point weakly into the block and one of them strictly,
-is outside the block at all times close to `t₀` but `t₀`. -/
+is outside the block at all times close to {lean}`t₀` but {lean}`t₀`. -/
 private theorem eventually_nhdsNE_mul_sub_neg {k : ZMod N} (hl : y (k - 1) t₀ = c)
     (hk : y k t₀ = c) (hr : y (k + 1) t₀ = c) (hb : b k t₀ < 0)
     (hvl : 0 ≤ ε * momentumVelocity y Y a b (k - 1) t₀)
@@ -273,10 +283,10 @@ private theorem eventually_nhdsNE_mul_sub_neg {k : ZMod N} (hl : y (k - 1) t₀ 
   simpa [hk] using eventually_gt_of_deriv_deriv_neg hdd hd
     (h.hasDerivAt_mul_sub k).continuousAt
 
-/-- **Trajectories through a negative face leave the block.** If the momentum of a factor
-`k₀ ∉ P` with `b_(k₀) < 0` is on the face, the momenta on the face are not all of them, every
-negative factor on the face has `b_k < 0` and every positive one `b_k > 0`, and no two
-consecutive factors are positive, then just after `t₀` some momentum is outside the block. -/
+/-- *Trajectories through a negative face leave the block.* If the momentum of a factor
+$`k_0 \notin P` with $`b_{k_0} < 0` is on the face, the momenta on the face are not all of them,
+every negative factor on the face has $`b_k < 0` and every positive one $`b_k > 0`, and no two
+consecutive factors are positive, then just after {lean}`t₀` some momentum is outside the block. -/
 private theorem eventually_nhdsGT_exists_mul_sub_neg [NeZero N] (hP : ∀ k ∈ P, k + 1 ∉ P)
     (hpos : ∀ k ∈ P, y k t₀ = c → 0 < b k t₀) (hneg : ∀ k ∉ P, y k t₀ = c → b k t₀ < 0)
     (hfull : ∃ j, y j t₀ ≠ c) {k₀ : ZMod N} (hk₀P : k₀ ∉ P) (hk₀ : y k₀ t₀ = c) :
@@ -336,13 +346,14 @@ section Trajectory
 variable {N : ℕ} [NeZero N] {S : ZMod N → ℝ × ℝ → ℝ} {γ : ℝ → ZMod N → ℝ} {t₀ : ℝ}
   {P : Set (ZMod N)}
 
-/-- A point of `[0, 1]` lies on the side `0 ≤ (1 - 2c)(x - c)` of each face `c ∈ {0, 1}`. -/
+/-- A point of $`[0, 1]` lies on the side $`0 \le (1 - 2c)(x - c)` of each face $`c \in \{0, 1\}`.
+-/
 private theorem mul_sub_nonneg_of_mem_Icc {c x : ℝ} (hc : c ∈ ({0, 1} : Set ℝ))
     (hx : x ∈ Icc (0 : ℝ) 1) : 0 ≤ (1 - 2 * c) * (x - c) := by
   rcases hc with rfl | rfl <;> simp only [mem_Icc] at hx <;> nlinarith
 
-/-- The velocity `(dγ_k/dt, dγ_(k+1)/dt) = (y_k - Y_(k-1), y_(k+1) - Y_k)` of the `k`-th edge
-`(γ_k, γ_(k+1))` of a trajectory of the negative gradient flow. -/
+/-- The velocity $`(d\gamma_k/dt, d\gamma_{k+1}/dt) = (y_k - Y_{k-1}, y_{k+1} - Y_k)` of the
+{lean}`k`-th edge $`(\gamma_k, \gamma_{k+1})` of a trajectory of the negative gradient flow. -/
 private noncomputable def edgeVelocity (S : ZMod N → ℝ × ℝ → ℝ) (γ : ℝ → ZMod N → ℝ) (t : ℝ)
     (k : ZMod N) : ℝ × ℝ :=
   ((stripGeneratingSource (S k) (γ t k, γ t (k + 1))).2 -
@@ -360,8 +371,8 @@ private theorem hasDerivAt_edge {t : ℝ} (ht : HasDerivAt γ (fun i ↦
   exact (hasDerivAt_pi.1 ht k).prodMk h2
 
 omit [NeZero N] in
-/-- The second derivative `d²S_k(edge velocity, w)` splits along the two components
-`y_k - Y_(k-1)` and `y_(k+1) - Y_k` of the edge velocity. -/
+/-- The second derivative $`d^2S_k(\text{edge velocity}, w)` splits along the two components
+$`y_k - Y_{k-1}` and $`y_{k+1} - Y_k` of the edge velocity. -/
 private theorem fderiv_fderiv_edgeVelocity_apply (t : ℝ) (k : ZMod N) (w : ℝ × ℝ) :
     fderiv ℝ (fderiv ℝ (S k)) (γ t k, γ t (k + 1)) (edgeVelocity S γ t k) w =
       ((stripGeneratingSource (S k) (γ t k, γ t (k + 1))).2 -
@@ -374,8 +385,8 @@ private theorem fderiv_fderiv_edgeVelocity_apply (t : ℝ) (k : ZMod N) (w : ℝ
   simp only [add_apply, smul_apply, smul_eq_mul]
 
 omit [NeZero N] in
-/-- Along a trajectory, the second partial derivative `∂_w S_k` at the edge `(γ_k, γ_(k+1))`
-moves with velocity `d²S_k(edge velocity, w)`. -/
+/-- Along a trajectory, the second partial derivative $`\partial_w S_k` at the edge
+$`(\gamma_k, \gamma_{k+1})` moves with velocity $`d^2S_k(\text{edge velocity}, w)`. -/
 private theorem hasDerivAt_fderiv_apply {t : ℝ} {k : ZMod N} (ht : HasDerivAt γ (fun i ↦
       (stripGeneratingSource (S i) (γ t i, γ t (i + 1))).2 -
         (stripGeneratingTarget (S (i - 1)) (γ t (i - 1), γ t i)).2) t)
@@ -386,8 +397,9 @@ private theorem hasDerivAt_fderiv_apply {t : ℝ} {k : ZMod N} (ht : HasDerivAt 
   simpa only [Function.comp_apply, map_zero, add_zero] using h.clm_apply (hasDerivAt_const t w)
 
 omit [NeZero N] in
-/-- Along a trajectory, the input momentum `y_k` moves with velocity
-`a_k (y_k - Y_(k-1)) + b_k (y_(k+1) - Y_k)`, where `a_k = -∂₁∂₁ S_k` and `b_k = -∂₁∂₂ S_k`. -/
+/-- Along a trajectory, the input momentum $`y_k` moves with velocity
+$`a_k (y_k - Y_{k-1}) + b_k (y_{k+1} - Y_k)`, where $`a_k = -\partial_1\partial_1 S_k` and
+$`b_k = -\partial_1\partial_2 S_k`. -/
 private theorem hasDerivAt_stripGeneratingSource_snd {t : ℝ} {k : ZMod N}
     (ht : HasDerivAt γ (fun i ↦
       (stripGeneratingSource (S i) (γ t i, γ t (i + 1))).2 -
@@ -405,7 +417,7 @@ private theorem hasDerivAt_stripGeneratingSource_snd {t : ℝ} {k : ZMod N}
   ring
 
 /-- The momenta along a trajectory of the negative gradient flow of the cyclic action satisfy the
-face data at each face `c ∈ {0, 1}` of the block, with the side `ε = 1 - 2c`. -/
+face data at each face $`c \in \{0, 1\}` of the block, with the side $`\varepsilon = 1 - 2c`. -/
 private theorem exists_faceData
     (hS : ∀ k, ContDiffAt ℝ 2 (S k) (γ t₀ k, γ t₀ (k + 1)))
     (hγ : ∀ᶠ t in 𝓝 t₀, HasDerivAt γ (fun i ↦ (stripGeneratingSource (S i) (γ t i, γ t (i + 1))).2 -
@@ -465,9 +477,9 @@ private theorem exists_faceData
       sub_add_cancel]
     ring
 
-/-- In the setting of `TauCeti.eventually_nhdsGT_forall_stripGeneratingSource_snd_mem_Ioo`, a
-momentum on a face `c ∈ {0, 1}` at `t₀` lies strictly on the block side `0 < (1 - 2c)(y_k - c)` of
-the face just after `t₀`. -/
+/-- In the setting of {forward}`TauCeti.eventually_nhdsGT_forall_stripGeneratingSource_snd_mem_Ioo`,
+a momentum on a face $`c \in \{0, 1\}` at {lean}`t₀` lies strictly on the block side
+$`0 < (1 - 2c)(y_k - c)` of the face just after {lean}`t₀`. -/
 private theorem eventually_nhdsGT_mul_stripGeneratingSource_snd_sub_pos
     (hS : ∀ k, ContDiffAt ℝ 2 (S k) (γ t₀ k, γ t₀ (k + 1)))
     (hγ : ∀ᶠ t in 𝓝 t₀, HasDerivAt γ (fun i ↦ (stripGeneratingSource (S i) (γ t i, γ t (i + 1))).2 -
@@ -506,15 +518,16 @@ namespace TauCeti
 variable {N : ℕ} [NeZero N] {S : ZMod N → ℝ × ℝ → ℝ} {γ : ℝ → ZMod N → ℝ} {t₀ : ℝ}
   {P : Set (ZMod N)}
 
-/-- **Trajectories through the exit set leave the block immediately.** Let `γ` solve
-`dγ_i/dt = y_i - Y_(i-1)` near `t₀`, for `C²` generating functions `S_k`, where
-`y_k = -∂₁ S_k(γ_k, γ_(k+1))` and `Y_k = ∂₂ S_k(γ_k, γ_(k+1))`. Suppose that at `t₀` all these
-momenta lie in `[0, 1]`, that `Y_k` is on a face `c ∈ {0, 1}` exactly when `y_k` is, and that at
-each momentum `y_k` on a face the second derivatives of `S_k` satisfy
-`B d²S_k(v, (0, 1)) = -d²S_k(v, (1, 0))` for some `B > 0`, with `∂₁∂₂ S_k < 0` for the positive
-factors `k ∈ P` and `∂₁∂₂ S_k > 0` for the others. If no two consecutive factors are positive, no
-face carries all the momenta, and the momentum of some negative factor is on a face, then just
-after `t₀` some momentum `y_k` lies outside `[0, 1]`. -/
+/-- *Trajectories through the exit set leave the block immediately.* Let {lean}`γ` solve
+$`d\gamma_i/dt = y_i - Y_{i-1}` near {lean}`t₀`, for $`C^2` generating functions $`S_k`, where
+$`y_k = -\partial_1 S_k(\gamma_k, \gamma_{k+1})` and
+$`Y_k = \partial_2 S_k(\gamma_k, \gamma_{k+1})`. Suppose that at {lean}`t₀` all these momenta lie in
+$`[0, 1]`, that $`Y_k` is on a face $`c \in \{0, 1\}` exactly when $`y_k` is, and that at each
+momentum $`y_k` on a face the second derivatives of $`S_k` satisfy
+$`B d^2S_k(v, (0, 1)) = -d^2S_k(v, (1, 0))` for some $`B > 0`, with $`\partial_1\partial_2 S_k < 0`
+for the positive factors $`k \in P` and $`\partial_1\partial_2 S_k > 0` for the others. If no two
+consecutive factors are positive, no face carries all the momenta, and the momentum of some negative
+factor is on a face, then just after {lean}`t₀` some momentum $`y_k` lies outside $`[0, 1]`. -/
 theorem eventually_nhdsGT_exists_stripGeneratingSource_snd_notMem_Icc
     (hS : ∀ k, ContDiffAt ℝ 2 (S k) (γ t₀ k, γ t₀ (k + 1)))
     (hγ : ∀ᶠ t in 𝓝 t₀, HasDerivAt γ (fun i ↦ (stripGeneratingSource (S i) (γ t i, γ t (i + 1))).2 -
@@ -544,10 +557,10 @@ theorem eventually_nhdsGT_exists_stripGeneratingSource_snd_notMem_Icc
     with t ⟨k, hk⟩
   exact ⟨k, fun hmem ↦ (mul_sub_nonneg_of_mem_Icc hk₀ hmem).not_gt hk⟩
 
-/-- **Trajectories through the rest of the boundary enter the block.** In the setting of
-`TauCeti.eventually_nhdsGT_exists_stripGeneratingSource_snd_notMem_Icc`, if every momentum on a
-face at `t₀` belongs to a positive factor, then just after `t₀` all momenta `y_k` lie in the open
-interval `(0, 1)`. -/
+/-- *Trajectories through the rest of the boundary enter the block.* In the setting of
+{name}`TauCeti.eventually_nhdsGT_exists_stripGeneratingSource_snd_notMem_Icc`, if every momentum on
+a face at {lean}`t₀` belongs to a positive factor, then just after {lean}`t₀` all momenta $`y_k` lie
+in the open interval $`(0, 1)`. -/
 theorem eventually_nhdsGT_forall_stripGeneratingSource_snd_mem_Ioo
     (hS : ∀ k, ContDiffAt ℝ 2 (S k) (γ t₀ k, γ t₀ (k + 1)))
     (hγ : ∀ᶠ t in 𝓝 t₀, HasDerivAt γ (fun i ↦ (stripGeneratingSource (S i) (γ t i, γ t (i + 1))).2 -
@@ -580,9 +593,9 @@ theorem eventually_nhdsGT_forall_stripGeneratingSource_snd_mem_Ioo
       ⟨(hsrc k).1.lt_of_ne fun h0 ↦ hk (Or.inl h0.symm),
         (hsrc k).2.lt_of_ne fun h1 ↦ hk (Or.inr h1)⟩))
 
-/-- **Trajectories through the rest of the boundary come from outside the block.** In the
-setting of `TauCeti.eventually_nhdsGT_forall_stripGeneratingSource_snd_mem_Ioo`, a momentum on a
-face at `t₀` lies outside `[0, 1]` just before `t₀`. -/
+/-- *Trajectories through the rest of the boundary come from outside the block.* In the setting of
+{name}`TauCeti.eventually_nhdsGT_forall_stripGeneratingSource_snd_mem_Ioo`, a momentum on a face at
+{lean}`t₀` lies outside $`[0, 1]` just before {lean}`t₀`. -/
 theorem eventually_nhdsLT_stripGeneratingSource_snd_notMem_Icc
     (hS : ∀ k, ContDiffAt ℝ 2 (S k) (γ t₀ k, γ t₀ (k + 1)))
     (hγ : ∀ᶠ t in 𝓝 t₀, HasDerivAt γ (fun i ↦ (stripGeneratingSource (S i) (γ t i, γ t (i + 1))).2 -
@@ -608,10 +621,10 @@ theorem eventually_nhdsLT_stripGeneratingSource_snd_notMem_Icc
   filter_upwards [h.eventually_nhdsLT_mul_sub_neg rfl hv] with t ht hmem
   exact (mul_sub_nonneg_of_mem_Icc hk hmem).not_gt ht
 
-/-- **Momenta on the faces of positive factors move strictly into the block.** In the setting of
-`TauCeti.eventually_nhdsGT_forall_stripGeneratingSource_snd_mem_Ioo`, a momentum `y_k` on a face
-`c ∈ {0, 1}` at `t₀` has a derivative `y'` at `t₀` along the trajectory which points strictly into
-the block: `0 < (1 - 2c) y'`. -/
+/-- *Momenta on the faces of positive factors move strictly into the block.* In the setting of
+{name}`TauCeti.eventually_nhdsGT_forall_stripGeneratingSource_snd_mem_Ioo`, a momentum $`y_k` on a
+face $`c \in \{0, 1\}` at {lean}`t₀` has a derivative $`y'` at {lean}`t₀` along the trajectory which
+points strictly into the block: $`0 < (1 - 2c) y'`. -/
 theorem exists_hasDerivAt_stripGeneratingSource_snd_and_mul_pos
     (hS : ∀ k, ContDiffAt ℝ 2 (S k) (γ t₀ k, γ t₀ (k + 1)))
     (hγ : ∀ᶠ t in 𝓝 t₀, HasDerivAt γ (fun i ↦ (stripGeneratingSource (S i) (γ t i, γ t (i + 1))).2 -
@@ -636,10 +649,10 @@ theorem exists_hasDerivAt_stripGeneratingSource_snd_and_mul_pos
   exact ⟨_, h.hasDerivAt.self_of_nhds k, h.mul_momentumVelocity_pos_of_forall_mem hP
     (fun j hjP hj ↦ neg_pos.2 (hpos j hjP (hj ▸ hk))) (fun j hj ↦ hall j (hj ▸ hk)) rfl⟩
 
-/-- **The exit set of the block.** In the setting of
-`TauCeti.eventually_nhdsGT_exists_stripGeneratingSource_snd_notMem_Icc`, a trajectory leaves the
-block immediately after `t₀` exactly when at `t₀` the momentum of some negative factor is on a
-face. -/
+/-- *The exit set of the block.* In the setting of
+{name}`TauCeti.eventually_nhdsGT_exists_stripGeneratingSource_snd_notMem_Icc`, a trajectory leaves
+the block immediately after {lean}`t₀` exactly when at {lean}`t₀` the momentum of some negative
+factor is on a face. -/
 theorem eventually_nhdsGT_exists_stripGeneratingSource_snd_notMem_Icc_iff
     (hS : ∀ k, ContDiffAt ℝ 2 (S k) (γ t₀ k, γ t₀ (k + 1)))
     (hγ : ∀ᶠ t in 𝓝 t₀, HasDerivAt γ (fun i ↦ (stripGeneratingSource (S i) (γ t i, γ t (i + 1))).2 -
@@ -670,11 +683,11 @@ theorem eventually_nhdsGT_exists_stripGeneratingSource_snd_notMem_Icc_iff
     hS hγ hsrc htgt hiff hface hpos hP hall)).exists
   exact hk (Ioo_subset_Icc_self (ht k))
 
-/-- **Critical configurations are off the faces.** If at every vertex of a configuration `q` the
-target point of the `(i-1)`-th map is the source point of the `i`-th map, as at a critical point
-of the cyclic action (`TauCeti.fderiv_cyclicAction_eq_zero_iff`), and each output momentum `Y_k`
-equal to `c` forces the input momentum `y_k` to equal `c`, then no input momentum equals `c` unless
-all of them do. -/
+/-- *Critical configurations are off the faces.* If at every vertex of a configuration {lean}`q` the
+target point of the $`(i-1)`-th map is the source point of the $`i`-th map, as at a critical point
+of the cyclic action ({name}`TauCeti.fderiv_cyclicAction_eq_zero_iff`), and each output momentum
+$`Y_k` equal to {lean}`c` forces the input momentum $`y_k` to equal {lean}`c`, then no input
+momentum equals {lean}`c` unless all of them do. -/
 theorem stripGeneratingSource_snd_ne_of_forall_stripGeneratingTarget_eq {q : ZMod N → ℝ} {c : ℝ}
     (hcrit : ∀ i, stripGeneratingTarget (S (i - 1)) (q (i - 1), q i) =
       stripGeneratingSource (S i) (q i, q (i + 1)))

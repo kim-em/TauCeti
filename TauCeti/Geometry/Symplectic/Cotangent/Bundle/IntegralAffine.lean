@@ -9,83 +9,94 @@ public import Mathlib.LinearAlgebra.Matrix.Integer
 public import TauCeti.Geometry.Manifold.DifferentialForm.Torus
 public import TauCeti.Geometry.Symplectic.Cotangent.Bundle.ActionAngle.Basic
 public import TauCeti.Geometry.Symplectic.Cotangent.Bundle.Fiberwise
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integral affine changes of action–angle coordinates
 
-Let `p > 0` and let `Tⁿ = ι → AddCircle p` be the torus with angle coordinates `θ` and coordinate
-time forms `dθ_i` (`TauCeti.torusTimeForm`). Its cotangent bundle `T*Tⁿ` is the model of
-action–angle coordinates: a covector `ξ` over `θ` has actions `I_i = ξ(e_i)`, the values of `ξ` on
-the coordinate vectors, the Liouville form is `λ = ∑ I_i dθ_i`, and the canonical symplectic form is
-`ω = -dλ = ∑ dθ_i ∧ dI_i`.
+Let $`p > 0` and let $`T^n = \iota \to \operatorname{AddCircle}(p)` be the torus with angle
+coordinates $`\theta` and coordinate time forms $`d\theta_i` ({name}`TauCeti.torusTimeForm`). Its
+cotangent bundle $`T\cdot T^n` is the model of action–angle coordinates: a covector $`\xi` over
+$`\theta` has actions $`I_i = \xi(e_i)`, the values of $`\xi` on the coordinate vectors, the
+Liouville form is $`\lambda = \sum I_i \, d\theta_i`, and the canonical symplectic form is
+$`\omega = -d\lambda = \sum d\theta_i \wedge dI_i`.
 
 The angle coordinates of an action–angle chart depend on a choice of basis of the period lattice,
 and the actions on that basis and on an additive constant. This file shows that the corresponding
-changes of coordinates are symplectomorphisms of `T*Tⁿ`. Let `A ∈ GL(ι, ℤ)` and `b : ι → ℝ`.
+changes of coordinates are symplectomorphisms of $`T\cdot T^n`. Let
+$`A \in \operatorname{GL}(\iota, \mathbb{Z})` and $`b : \iota \to \mathbb{R}`.
 
-* The integer matrix `A` acts on the torus by `θ ↦ A θ`
-  (`AddCircle.instDistribMulActionGeneralLinearGroup`), hence on `T*Tⁿ` by cotangent lifts, which
-  preserve `λ` and `ω` (`TauCeti.CotangentBundle.mpullback_smul_liouvilleForm`,
-  `TauCeti.CotangentBundle.mpullback_smul_symplecticForm`). The lifted action sends a covector
-  `ξ` to `ξ ∘ A⁻¹` (`TauCeti.CotangentBundle.generalLinearGroup_smul_snd_apply`), so it changes
-  the actions by the inverse transpose, `I' = A⁻ᵀ I`
-  (`TauCeti.CotangentBundle.torusActions_generalLinearGroup_smul`). As `A` ranges over
-  `GL(ι, ℤ)`, so does `A⁻ᵀ`.
-* The **integral affine change** `Φ_(A, b)` (`TauCeti.CotangentBundle.integralAffineDiffeomorph`)
-  is this cotangent lift followed by the fibre translation by the closed one-form
-  `∑ j, b j • dθ_j`. In action–angle coordinates
+* The integer matrix $`A` acts on the torus by $`\theta \mapsto A \theta`
+  ({name}`AddCircle.instDistribMulActionGeneralLinearGroup`), hence on $`T\cdot T^n` by cotangent
+  lifts, which preserve $`\lambda` and $`\omega`
+  ({name}`TauCeti.CotangentBundle.mpullback_smul_liouvilleForm`,
+  {name}`TauCeti.CotangentBundle.mpullback_smul_symplecticForm`). The lifted action sends a covector
+  $`\xi` to $`\xi \circ A^{-1}`
+  ({forward}`TauCeti.CotangentBundle.generalLinearGroup_smul_snd_apply`), so it changes the actions
+  by the inverse transpose, $`I' = A^{-T} I`
+  ({forward}`TauCeti.CotangentBundle.torusActions_generalLinearGroup_smul`). As $`A` ranges over
+  $`\operatorname{GL}(\iota, \mathbb{Z})`, so does $`A^{-T}`.
+* The *integral affine change* $`\Phi_{A, b}`
+  ({forward}`TauCeti.CotangentBundle.integralAffineDiffeomorph`) is this cotangent lift followed by
+  the fibre translation by the closed one-form $`\sum_j b_j \, d\theta_j`. In action–angle
+  coordinates
 
-  `Φ_(A, b)(θ, I) = (A θ, A⁻ᵀ I + b)`
+  $`\Phi_{A, b}(\theta, I) = (A \theta, A^{-T} I + b)`
 
-  (`TauCeti.CotangentBundle.proj_integralAffineDiffeomorph`,
-  `TauCeti.CotangentBundle.torusActions_integralAffineDiffeomorph`).
+  ({forward}`TauCeti.CotangentBundle.proj_integralAffineDiffeomorph`,
+  {forward}`TauCeti.CotangentBundle.torusActions_integralAffineDiffeomorph`).
 
-The integral affine changes preserve `ω`
-(`TauCeti.CotangentBundle.mpullback_integralAffineDiffeomorph_symplecticForm`) and change `λ` by
-the pullback of a closed one-form with constant coefficients,
-`Φ_(A, b)^* λ = λ + π^* (∑ k, (Aᵀ b)_k dθ_k)`
-(`TauCeti.CotangentBundle.mpullback_integralAffineDiffeomorph_liouvilleForm`). The shift `b` is
-visible on the zero section, which `Φ_(A, b)` carries onto the graph of `∑ j, b j • dθ_j`
-(`TauCeti.CotangentBundle.integralAffineDiffeomorph_zeroSection`); that graph is an exact
-Lagrangian section only for `b = 0`
-(`TauCeti.CotangentBundle.exists_isExactLagrangianMap_section_sum_smul_torusTimeForm_iff`). The
-changes compose as integral affine maps of the actions:
-`Φ_(A, b) ∘ Φ_(A', b') = Φ_(A A', A⁻ᵀ b' + b)`
-(`TauCeti.CotangentBundle.integralAffineDiffeomorph_trans`), `Φ_(1, 0)` is the identity, and
-the inverse of `Φ_(A, b)` is `Φ_(A⁻¹, -Aᵀ b)`
-(`TauCeti.CotangentBundle.integralAffineDiffeomorph_symm`).
+The integral affine changes preserve $`\omega`
+({forward}`TauCeti.CotangentBundle.mpullback_integralAffineDiffeomorph_symplecticForm`) and change
+$`\lambda` by the pullback of a closed one-form with constant coefficients,
+$`\Phi_{A, b}^* \lambda = \lambda + \pi^* \left(\sum_k (A^T b)_k \, d\theta_k\right)`
+({forward}`TauCeti.CotangentBundle.mpullback_integralAffineDiffeomorph_liouvilleForm`). The shift
+$`b` is visible on the zero section, which $`\Phi_{A, b}` carries onto the graph of
+$`\sum_j b_j \, d\theta_j`
+({forward}`TauCeti.CotangentBundle.integralAffineDiffeomorph_zeroSection`); that graph is an exact
+Lagrangian section only for $`b = 0`
+({name (scope := "TauCeti.Geometry.Symplectic.Cotangent.Bundle.Torus")}`TauCeti.CotangentBundle.exists_isExactLagrangianMap_section_sum_smul_torusTimeForm_iff`).
+The changes compose as integral affine maps of the actions:
+$`\Phi_{A, b} \circ \Phi_{A', b'} = \Phi_{A A', A^{-T} b' + b}`
+({forward}`TauCeti.CotangentBundle.integralAffineDiffeomorph_trans`), $`\Phi_{1, 0}` is the
+identity, and the inverse of $`\Phi_{A, b}` is $`\Phi_{A^{-1}, -A^T b}`
+({forward}`TauCeti.CotangentBundle.integralAffineDiffeomorph_symm`).
 
 These pullback identities are instances of the general ones for a cotangent lift followed by a
 fibre translation
-(`Diffeomorph.mpullback_cotangent_trans_vectorBundleTranslateDiffeomorph_liouvilleForm`,
-`Diffeomorph.mpullback_cotangent_trans_vectorBundleTranslateDiffeomorph_symplecticForm`).
+({name}`Diffeomorph.mpullback_cotangent_trans_vectorBundleTranslateDiffeomorph_liouvilleForm`,
+{name}`Diffeomorph.mpullback_cotangent_trans_vectorBundleTranslateDiffeomorph_symplecticForm`).
 
 ## Main definitions
 
-* `TauCeti.CotangentBundle.integralAffineDiffeomorph p A b`: the integral affine change of
-  action–angle coordinates `(θ, I) ↦ (A θ, A⁻ᵀ I + b)` of `T*Tⁿ`.
+* {forward}`TauCeti.CotangentBundle.integralAffineDiffeomorph` $`p`, $`A`, $`b`: the integral affine
+  change of action–angle coordinates $`(\theta, I) \mapsto (A \theta, A^{-T} I + b)` of
+  $`T\cdot T^n`.
 
 ## Main results
 
-* `TauCeti.CotangentBundle.torusActions_generalLinearGroup_smul`: the cotangent lift of
-  `θ ↦ A θ` changes the actions by `A⁻ᵀ`.
-* `TauCeti.CotangentBundle.torusActions_integralAffineDiffeomorph`: the actions transform as
-  `I' = A⁻ᵀ I + b`.
-* `TauCeti.CotangentBundle.integralAffineDiffeomorph_actionAngleCover`: the change sends
-  `κ(θ, I)` to `κ(A θ, A⁻ᵀ I + b)`.
-* `TauCeti.CotangentBundle.mpullback_integralAffineDiffeomorph_symplecticForm`: the change is a
-  symplectomorphism of `(T*Tⁿ, ω)`.
-* `TauCeti.CotangentBundle.mpullback_integralAffineDiffeomorph_liouvilleForm`: its effect on the
-  Liouville form.
-* `TauCeti.CotangentBundle.integralAffineDiffeomorph_trans`,
-  `TauCeti.CotangentBundle.integralAffineDiffeomorph_symm`: the composition law and the inverse.
+* {forward}`TauCeti.CotangentBundle.torusActions_generalLinearGroup_smul`: the cotangent lift of
+  $`\theta \mapsto A \theta` changes the actions by $`A^{-T}`.
+* {forward}`TauCeti.CotangentBundle.torusActions_integralAffineDiffeomorph`: the actions transform
+  as $`I' = A^{-T} I + b`.
+* {forward}`TauCeti.CotangentBundle.integralAffineDiffeomorph_actionAngleCover`: the change sends
+  $`\kappa(\theta, I)` to $`\kappa(A \theta, A^{-T} I + b)`.
+* {forward}`TauCeti.CotangentBundle.mpullback_integralAffineDiffeomorph_symplecticForm`: the change
+  is a symplectomorphism of $`(T\cdot T^n, \omega)`.
+* {forward}`TauCeti.CotangentBundle.mpullback_integralAffineDiffeomorph_liouvilleForm`: its effect
+  on the Liouville form.
+* {forward}`TauCeti.CotangentBundle.integralAffineDiffeomorph_trans`,
+  {forward}`TauCeti.CotangentBundle.integralAffineDiffeomorph_symm`: the composition law and the
+  inverse.
 
 ## References
 
-* V. I. Arnold, *Mathematical Methods of Classical Mechanics*, 2nd ed., Graduate Texts in
+* V. I. Arnold, _Mathematical Methods of Classical Mechanics_, 2nd ed., Graduate Texts in
   Mathematics 60, Springer, 1989, Sections 49–50 (action–angle variables and the choice of basis
   of the period lattice).
-* J. J. Duistermaat, *On global action-angle coordinates*, Comm. Pure Appl. Math. 33 (1980),
+* J. J. Duistermaat, _On global action-angle coordinates_, Comm. Pure Appl. Math. 33 (1980),
   687–706, Section 1 (integral affine changes of action coordinates).
 -/
 
@@ -104,8 +115,9 @@ variable (p : ℝ) [Fact (0 < p)] {ι : Type*} [Fintype ι] [DecidableEq ι]
 
 /-! ### The cotangent lift of an integral linear automorphism -/
 
-/-- The cotangent lift of the action of an integer matrix `A` on the torus sends a covector `ξ` to
-`ξ ∘ A⁻¹`: it evaluates a tangent vector `v` as `ξ` evaluates `A⁻¹ *ᵥ v`. -/
+/-- The cotangent lift of the action of an integer matrix {lean}`A` on the torus sends a covector
+$`\xi` to $`\xi \circ A^{-1}`: it evaluates a tangent vector {lean}`v` as $`\xi` evaluates
+$`A^{-1} v`. -/
 @[simp]
 theorem generalLinearGroup_smul_snd_apply (A : GL ι ℤ)
     (z : CotangentBundle (ModelWithCorners.pi fun _ : ι ↦ 𝓘(ℝ)) (ι → AddCircle p))
@@ -114,8 +126,8 @@ theorem generalLinearGroup_smul_snd_apply (A : GL ι ℤ)
   (smul_snd_apply A z v).trans
     (congrArg z.snd (AddCircle.mfderiv_generalLinearGroup_smul_apply p A⁻¹ _ v))
 
-/-- **The cotangent lift of an integral linear automorphism changes the actions by the inverse
-transpose.** The action `I_i = ξ(e_i)` of `A • ξ` is `∑ j, A⁻¹ j i * I_j`. -/
+/-- *The cotangent lift of an integral linear automorphism changes the actions by the inverse
+transpose.* The action $`I_i = \xi(e_i)` of $`A \cdot \xi` is $`\sum_j (A^{-1})_{j i} \, I_j`. -/
 theorem torusActions_generalLinearGroup_smul (A : GL ι ℤ)
     (z : CotangentBundle (ModelWithCorners.pi fun _ : ι ↦ 𝓘(ℝ)) (ι → AddCircle p)) (i : ι) :
     torusActions p (A • z) i =
@@ -133,10 +145,11 @@ theorem torusActions_generalLinearGroup_smul (A : GL ι ℤ)
 
 /-! ### Integral affine changes of action–angle coordinates -/
 
-/-- The **integral affine change of action–angle coordinates** of `T*Tⁿ` given by an integer matrix
-`A ∈ GL(ι, ℤ)` and a shift `b : ι → ℝ`: the cotangent lift of `θ ↦ A θ` followed by the fibre
-translation by the closed one-form `∑ j, b j • dθ_j`. In action–angle coordinates it is
-`(θ, I) ↦ (A θ, A⁻ᵀ I + b)`. -/
+/-- The *integral affine change of action–angle coordinates* of $`T\cdot T^n` given by an integer
+matrix $`A \in \operatorname{GL}(\iota, \mathbb{Z})` and a shift $`b : \iota \to \mathbb{R}`: the
+cotangent lift of $`\theta \mapsto A \theta` followed by the fibre translation by the closed
+one-form $`\sum_j b_j \, d\theta_j`. In action–angle coordinates it is
+$`(\theta, I) \mapsto (A \theta, A^{-T} I + b)`. -/
 def integralAffineDiffeomorph (A : GL ι ℤ) (b : ι → ℝ) :
     CotangentBundle (ModelWithCorners.pi fun _ : ι ↦ 𝓘(ℝ)) (ι → AddCircle p) ≃ₘ⟮
       (ModelWithCorners.pi fun _ : ι ↦ 𝓘(ℝ)).prod 𝓘(ℝ, (ι → ℝ) →L[ℝ] ℝ),
@@ -147,8 +160,8 @@ def integralAffineDiffeomorph (A : GL ι ℤ) (b : ι → ℝ) :
       (SmoothForm.degreeOneEquiv (∑ j, b j • torusTimeForm (fun _ ↦ p) j))
       (SmoothForm.degreeOneEquiv (∑ j, b j • torusTimeForm (fun _ ↦ p) j)).contMDiff)
 
-/-- The integral affine change is the cotangent-lifted action of `A` followed by the translation
-of the fibres by the closed one-form `∑ j, b j • dθ_j`. -/
+/-- The integral affine change is the cotangent-lifted action of {lean}`A` followed by the
+translation of the fibres by the closed one-form $`\sum_j b_j \, d\theta_j`. -/
 theorem integralAffineDiffeomorph_apply (A : GL ι ℤ) (b : ι → ℝ)
     (z : CotangentBundle (ModelWithCorners.pi fun _ : ι ↦ 𝓘(ℝ)) (ι → AddCircle p)) :
     integralAffineDiffeomorph p A b z =
@@ -157,8 +170,8 @@ theorem integralAffineDiffeomorph_apply (A : GL ι ℤ) (b : ι → ℝ)
         (SmoothForm.degreeOneEquiv (∑ j, b j • torusTimeForm (fun _ ↦ p) j)).contMDiff (A • z) := by
   rw [integralAffineDiffeomorph, Diffeomorph.coe_trans, Function.comp_apply, ← smul_def]
 
-/-- The integral affine change covers the action of `A` on the torus: it changes the angles by
-`θ ↦ A θ`. -/
+/-- The integral affine change covers the action of {lean}`A` on the torus: it changes the angles by
+$`\theta \mapsto A \theta`. -/
 @[simp]
 theorem proj_integralAffineDiffeomorph (A : GL ι ℤ) (b : ι → ℝ)
     (z : CotangentBundle (ModelWithCorners.pi fun _ : ι ↦ 𝓘(ℝ)) (ι → AddCircle p)) :
@@ -166,7 +179,8 @@ theorem proj_integralAffineDiffeomorph (A : GL ι ℤ) (b : ι → ℝ)
   rw [integralAffineDiffeomorph_apply, vectorBundleTranslateDiffeomorph_apply]
   exact proj_smul A z
 
-/-- The integral affine change sends a covector `ξ` to `ξ ∘ A⁻¹ + ∑ j, b j • dθ_j`. -/
+/-- The integral affine change sends a covector $`\xi` to
+$`\xi \circ A^{-1} + \sum_j b_j \, d\theta_j`. -/
 @[simp]
 theorem integralAffineDiffeomorph_snd_apply (A : GL ι ℤ) (b : ι → ℝ)
     (z : CotangentBundle (ModelWithCorners.pi fun _ : ι ↦ 𝓘(ℝ)) (ι → AddCircle p))
@@ -179,9 +193,9 @@ theorem integralAffineDiffeomorph_snd_apply (A : GL ι ℤ) (b : ι → ℝ)
     ((SmoothForm.degreeOneEquiv_apply_apply _ _ v).trans
       (sum_smul_torusTimeForm_apply (fun _ ↦ p) b (A • z).proj fun _ ↦ v))
 
-/-- **The actions transform by an integral affine map.** The action `I_i = ξ(e_i)` of the image of
-`ξ` under the integral affine change is `∑ j, A⁻¹ j i * I_j + b i`: in action–angle coordinates the
-change is `(θ, I) ↦ (A θ, A⁻ᵀ I + b)`. -/
+/-- *The actions transform by an integral affine map.* The action $`I_i = \xi(e_i)` of the image of
+$`\xi` under the integral affine change is $`\sum_j (A^{-1})_{j i} \, I_j + b_i`: in action–angle
+coordinates the change is $`(\theta, I) \mapsto (A \theta, A^{-T} I + b)`. -/
 theorem torusActions_integralAffineDiffeomorph (A : GL ι ℤ) (b : ι → ℝ)
     (z : CotangentBundle (ModelWithCorners.pi fun _ : ι ↦ 𝓘(ℝ)) (ι → AddCircle p)) (i : ι) :
     torusActions p (integralAffineDiffeomorph p A b z) i =
@@ -194,8 +208,8 @@ theorem torusActions_integralAffineDiffeomorph (A : GL ι ℤ) (b : ι → ℝ)
       ((sum_smul_torusTimeForm_apply (fun _ ↦ p) b (A • z).proj _).trans
         (by simp [Pi.single_apply])))
 
-/-- **The integral affine change in action–angle coordinates**: it sends `κ(θ, I)` to
-`κ(A θ, A⁻ᵀ I + b)`. -/
+/-- *The integral affine change in action–angle coordinates*: it sends $`\kappa(\theta, I)` to
+$`\kappa(A \theta, A^{-T} I + b)`. -/
 @[simp]
 theorem integralAffineDiffeomorph_actionAngleCover (A : GL ι ℤ) (b : ι → ℝ)
     (x : (ι → ℝ) × (ι → ℝ)) :
@@ -209,8 +223,9 @@ theorem integralAffineDiffeomorph_actionAngleCover (A : GL ι ℤ) (b : ι → �
       torusActions_actionAngleCover]
     simp [Matrix.mulVec, dotProduct]
 
-/-- The integral affine change carries the zero covector over `θ` to the value at `A θ` of the
-closed one-form `∑ j, b j • dθ_j`: it maps the zero section onto the graph of this form. -/
+/-- The integral affine change carries the zero covector over $`\theta` to the value at $`A \theta`
+of the closed one-form $`\sum_j b_j \, d\theta_j`: it maps the zero section onto the graph of this
+form. -/
 theorem integralAffineDiffeomorph_zeroSection (A : GL ι ℤ) (b : ι → ℝ) (x : ι → AddCircle p) :
     integralAffineDiffeomorph p A b
         (zeroSection ((ι → ℝ) →L[ℝ] ℝ)
@@ -221,9 +236,10 @@ theorem integralAffineDiffeomorph_zeroSection (A : GL ι ℤ) (b : ι → ℝ) (
   rw [integralAffineDiffeomorph_apply, vectorBundleTranslateDiffeomorph_apply, smul_zeroSection]
   exact congrArg (TotalSpace.mk' ((ι → ℝ) →L[ℝ] ℝ) (A • x)) (zero_add _)
 
-/-- **The Liouville form under an integral affine change.** The integral affine change of
-action–angle coordinates pulls the Liouville form `λ` back to `λ + π^* (∑ k, (Aᵀ b)_k • dθ_k)`,
-the sum of `λ` and the pullback of a closed one-form with constant coefficients. -/
+/-- *The Liouville form under an integral affine change.* The integral affine change of action–angle
+coordinates pulls the Liouville form $`\lambda` back to
+$`\lambda + \pi^* \left(\sum_k (A^T b)_k \, d\theta_k\right)`, the sum of $`\lambda` and the
+pullback of a closed one-form with constant coefficients. -/
 theorem mpullback_integralAffineDiffeomorph_liouvilleForm (A : GL ι ℤ) (b : ι → ℝ) :
     SmoothForm.mpullback _ (integralAffineDiffeomorph p A b).contMDiff
         (liouvilleForm (ModelWithCorners.pi fun _ : ι ↦ 𝓘(ℝ)) (ι → AddCircle p)) =
@@ -241,8 +257,10 @@ theorem mpullback_integralAffineDiffeomorph_liouvilleForm (A : GL ι ℤ) (b : �
   rw [mpullback_generalLinearGroup_smul_sum_smul_torusTimeForm] at h
   exact h
 
-/-- **Integral affine changes are symplectomorphisms.** The integral affine change of action–angle
-coordinates pulls the canonical symplectic form `ω = ∑ dθ_i ∧ dI_i` of `T*Tⁿ` back to itself. -/
+/-- *Integral affine changes are symplectomorphisms.* The integral affine change of action–angle
+coordinates pulls the canonical symplectic form $`\omega = \sum d\theta_i \wedge dI_i` of
+$`T\cdot T^n` back to itself.
+-/
 @[simp]
 theorem mpullback_integralAffineDiffeomorph_symplecticForm (A : GL ι ℤ) (b : ι → ℝ) :
     SmoothForm.mpullback _ (integralAffineDiffeomorph p A b).contMDiff
@@ -253,7 +271,7 @@ theorem mpullback_integralAffineDiffeomorph_symplecticForm (A : GL ι ℤ) (b : 
     (Diffeomorph.constSmul (ModelWithCorners.pi fun _ : ι ↦ 𝓘(ℝ)) ∞ A)
     (isClosed_sum_smul_torusTimeForm (fun _ ↦ p) b)
 
-/-- The integral affine change with `A = 1` and `b = 0` is the identity. -/
+/-- The integral affine change with $`A = 1` and $`b = 0` is the identity. -/
 @[simp]
 theorem integralAffineDiffeomorph_one_zero :
     integralAffineDiffeomorph p (1 : GL ι ℤ) 0 = Diffeomorph.refl _ _ _ :=
@@ -263,9 +281,9 @@ theorem integralAffineDiffeomorph_one_zero :
         Pi.zero_apply, zero_mul, Finset.sum_const_zero, add_zero]
       exact congrArg z.snd (Matrix.one_mulVec v)
 
-/-- **Composition of integral affine changes.** Applying `Φ_(A', b')` and then `Φ_(A, b)` is the
-integral affine change `Φ_(A A', A⁻ᵀ b' + b)`, matching the composite
-`I ↦ A⁻ᵀ (A'⁻ᵀ I + b') + b` of the action transformations. -/
+/-- *Composition of integral affine changes.* Applying $`\Phi_{A', b'}` and then $`\Phi_{A, b}` is
+the integral affine change $`\Phi_{A A', A^{-T} b' + b}`, matching the composite
+$`I \mapsto A^{-T} (A'^{-T} I + b') + b` of the action transformations. -/
 theorem integralAffineDiffeomorph_trans (A A' : GL ι ℤ) (b b' : ι → ℝ) :
     (integralAffineDiffeomorph p A' b').trans (integralAffineDiffeomorph p A b) =
       integralAffineDiffeomorph p (A * A')
@@ -290,9 +308,9 @@ theorem integralAffineDiffeomorph_trans (A A' : GL ι ℤ) (b b' : ι → ℝ) :
     rw [congrArg z.snd (hz v), hb v, add_assoc, ← Finset.sum_add_distrib]
     simp only [Pi.add_apply, add_mul]
 
-/-- **Inverse of an integral affine change.** The inverse of `Φ_(A, b)` is the integral affine
-change `Φ_(A⁻¹, -Aᵀ b)`, matching the inverse `I ↦ Aᵀ (I - b)` of the action transformation
-`I ↦ A⁻ᵀ I + b`. -/
+/-- *Inverse of an integral affine change.* The inverse of $`\Phi_{A, b}` is the integral affine
+change $`\Phi_{A^{-1}, -A^T b}`, matching the inverse $`I \mapsto A^T (I - b)` of the action
+transformation $`I \mapsto A^{-T} I + b`. -/
 @[simp]
 theorem integralAffineDiffeomorph_symm (A : GL ι ℤ) (b : ι → ℝ) :
     (integralAffineDiffeomorph p A b).symm =

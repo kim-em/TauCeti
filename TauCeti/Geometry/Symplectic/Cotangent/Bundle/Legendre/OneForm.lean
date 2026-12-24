@@ -9,58 +9,68 @@ public import TauCeti.Geometry.Manifold.DifferentialForm.Closed.Basic
 public import TauCeti.Geometry.Manifold.DifferentialForm.Naturality
 public import TauCeti.Geometry.Symplectic.Cotangent.Bundle.Legendre.Basic
 public import TauCeti.Geometry.Symplectic.Hamiltonian.Manifold
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Lagrangian of a one-form
 
-A smooth one-form `α` on a manifold `M` is a function on the tangent bundle, linear on each fibre:
-the Lagrangian `L_α(v) = α(v)` (`TauCeti.oneFormLagrangian`). Such a Lagrangian is as degenerate
-as possible. Its Legendre map is `α ∘ π`, the section of `T*M` defined by `α` composed with the
-projection `π : TM → M` (`TauCeti.legendreMap_oneFormLagrangian`), so its fibre Hessian vanishes
-(`TauCeti.fiberHessian_oneFormLagrangian`) and its energy `E_L(v) = FL(v)(v) - L(v)` is zero
-(`TauCeti.lagrangianEnergy_oneFormLagrangian`). The Cartan forms are pulled back from `M`:
-`θ_L = π^*α` and `ω_L = -π^*dα` (`TauCeti.cartanForm_oneFormLagrangian`,
-`TauCeti.cartanTwoForm_oneFormLagrangian`), and `ω_L = 0` exactly when `α` is closed
-(`TauCeti.cartanTwoForm_oneFormLagrangian_eq_zero_iff`).
+A smooth one-form $`\alpha` on a manifold $`M` is a function on the tangent bundle, linear on each
+fibre: the Lagrangian $`L_{\alpha}(v) = \alpha(v)` ({forward}`TauCeti.oneFormLagrangian`). Such a
+Lagrangian is as degenerate as possible. Its Legendre map is $`\alpha \circ \pi`, the section of
+$`T\cdot M` defined by $`\alpha` composed with the projection $`\pi : TM \to M`
+({forward}`TauCeti.legendreMap_oneFormLagrangian`), so its fibre Hessian vanishes
+({forward}`TauCeti.fiberHessian_oneFormLagrangian`) and its energy $`E_L(v) = FL(v)(v) - L(v)` is
+zero ({forward}`TauCeti.lagrangianEnergy_oneFormLagrangian`). The Cartan forms are pulled back from
+$`M`: $`\theta_L = \pi^*\alpha` and $`\omega_L = -\pi^*d\alpha`
+({forward}`TauCeti.cartanForm_oneFormLagrangian`,
+{forward}`TauCeti.cartanTwoForm_oneFormLagrangian`), and $`\omega_L = 0` exactly when $`\alpha` is
+closed ({forward}`TauCeti.cartanTwoForm_oneFormLagrangian_eq_zero_iff`).
 
 These Lagrangians show that the regularity hypothesis of the Lagrangian vector field cannot be
-dropped. For a regular Lagrangian, the Hamiltonian vector field `X_E` of the energy for `ω_L` is
-second order, `dπ (X_E v) = v`
-(`TauCeti.IsRegularLagrangian.mfderiv_proj_hamiltonianVectorField_lagrangianEnergy`). As soon as
-`M` is nonempty and of positive dimension, `L_α` is not regular
-(`TauCeti.not_isRegularLagrangian_oneFormLagrangian`). Its energy is zero, so the Hamiltonian
-vector field of the energy vanishes for every two-form on `TM`, and its base component is `0`
-rather than `v`
-(`TauCeti.not_forall_mfderiv_proj_hamiltonianVectorField_lagrangianEnergy_oneFormLagrangian_eq`).
-When `α` is closed the equation `ι_X ω_L = dE_L` reads `0 = 0`, so every vector field on `TM`
-solves it (`TauCeti.isHamiltonianVectorField_lagrangianEnergy_oneFormLagrangian`), including
-fields that are not second order.
+dropped. For a regular Lagrangian, the Hamiltonian vector field $`X_E` of the energy for $`\omega_L`
+is second order, $`d\pi(X_E(v)) = v`
+({name (scope := "TauCeti.Geometry.Symplectic.Cotangent.Bundle.LagrangianVectorField")}`TauCeti.IsRegularLagrangian.mfderiv_proj_hamiltonianVectorField_lagrangianEnergy`).
+As soon as $`M` is nonempty and of positive dimension, $`L_{\alpha}` is not regular
+({forward}`TauCeti.not_isRegularLagrangian_oneFormLagrangian`). Its energy is zero, so the
+Hamiltonian vector field of the energy vanishes for every two-form on $`TM`, and its base component
+is $`0` rather than $`v`
+({forward}`TauCeti.not_forall_mfderiv_proj_hamiltonianVectorField_lagrangianEnergy_oneFormLagrangian_eq`).
+When $`\alpha` is closed the equation $`\iota_X \omega_L = dE_L` reads $`0 = 0`, so every vector
+field on $`TM` solves it
+({forward}`TauCeti.isHamiltonianVectorField_lagrangianEnergy_oneFormLagrangian`), including fields
+that are not second order.
 
-The basic example is `L(q, v) = v` on `Q = ℝ`, the Lagrangian of the exact form `dq`
-(`TauCeti.snd_eq_oneFormLagrangian_mextDerivₗ_id`): its Cartan one-form is `dq`, its Cartan
-two-form and energy vanish (`TauCeti.cartanTwoForm_snd_eq_zero`), and the base component of the
-Hamiltonian vector field of its energy is `0`, which differs from `v` for `v ≠ 0`
-(`TauCeti.mfderiv_proj_hamiltonianVectorField_lagrangianEnergy_snd_eq_zero`). More generally the
-Lagrangian of an exact form `df` is `v ↦ df(v)`, the total time derivative of `f` along a curve
-(`TauCeti.oneFormLagrangian_mextDerivₗ_apply`).
+The basic example is $`L(q, v) = v` on $`Q = \mathbb{R}`, the Lagrangian of the exact form $`dq`
+({forward}`TauCeti.snd_eq_oneFormLagrangian_mextDerivₗ_id`): its Cartan one-form is $`dq`, its
+Cartan two-form and energy vanish ({forward}`TauCeti.cartanTwoForm_snd_eq_zero`), and the base
+component of the Hamiltonian vector field of its energy is $`0`, which differs from $`v` for
+$`v \ne 0` ({forward}`TauCeti.mfderiv_proj_hamiltonianVectorField_lagrangianEnergy_snd_eq_zero`).
+More generally the Lagrangian of an exact form $`df` is $`v \mapsto df(v)`, the total time
+derivative of $`f` along a curve ({forward}`TauCeti.oneFormLagrangian_mextDerivₗ_apply`).
 
 ## Main declarations
 
-* `TauCeti.oneFormLagrangian`: the Lagrangian `v ↦ α(v)` of a one-form `α`.
-* `TauCeti.legendreMap_oneFormLagrangian`, `TauCeti.fiberHessian_oneFormLagrangian`,
-  `TauCeti.lagrangianEnergy_oneFormLagrangian`: its Legendre map `α ∘ π`, zero fibre Hessian and
-  zero energy.
-* `TauCeti.cartanForm_oneFormLagrangian`, `TauCeti.cartanTwoForm_oneFormLagrangian`: its Cartan
-  forms `π^*α` and `-π^*dα`.
-* `TauCeti.not_isRegularLagrangian_oneFormLagrangian`: it is not regular in positive dimension.
-* `TauCeti.not_forall_mfderiv_proj_hamiltonianVectorField_lagrangianEnergy_oneFormLagrangian_eq`:
+* {forward}`TauCeti.oneFormLagrangian`: the Lagrangian $`v \mapsto \alpha(v)` of a one-form
+  $`\alpha`.
+* {forward}`TauCeti.legendreMap_oneFormLagrangian`,
+  {forward}`TauCeti.fiberHessian_oneFormLagrangian`,
+  {forward}`TauCeti.lagrangianEnergy_oneFormLagrangian`: its Legendre map $`\alpha \circ \pi`, zero
+  fibre Hessian and zero energy.
+* {forward}`TauCeti.cartanForm_oneFormLagrangian`,
+  {forward}`TauCeti.cartanTwoForm_oneFormLagrangian`: its Cartan forms $`\pi^*\alpha` and
+  $`-\pi^*d\alpha`.
+* {forward}`TauCeti.not_isRegularLagrangian_oneFormLagrangian`: it is not regular in positive
+  dimension.
+* {forward}`TauCeti.not_forall_mfderiv_proj_hamiltonianVectorField_lagrangianEnergy_oneFormLagrangian_eq`:
   the Hamiltonian vector field of its energy is not second order.
 
 ## References
 
-* R. Abraham, J. E. Marsden, *Foundations of Mechanics*, 2nd ed., Benjamin/Cummings, 1978,
+* R. Abraham, J. E. Marsden, _Foundations of Mechanics_, 2nd ed., Benjamin/Cummings, 1978,
   Section 3.5.
-* J. E. Marsden, T. S. Ratiu, *Introduction to Mechanics and Symmetry*, 2nd ed., Texts in Applied
+* J. E. Marsden, T. S. Ratiu, _Introduction to Mechanics and Symmetry_, 2nd ed., Texts in Applied
   Mathematics 17, Springer, 1999, Section 7.2.
 -/
 
@@ -80,8 +90,8 @@ section Basic
 
 variable [IsManifold I 1 M]
 
-/-- The **Lagrangian of a one-form** `α`: the function `v ↦ α(v)` on the tangent bundle, linear on
-each fibre. -/
+/-- The *Lagrangian of a one-form* {lean}`α`: the function $`v \mapsto \alpha(v)` on the tangent
+bundle, linear on each fibre. -/
 def oneFormLagrangian (α : SmoothForm I M ℝ 1) (v : TangentBundle I M) : ℝ :=
   SmoothForm.degreeOneEquiv α v.proj v.snd
 
@@ -99,8 +109,8 @@ theorem contMDiff_oneFormLagrangian (α : SmoothForm I M ℝ 1) :
     contMDiff_id
   exact fun v ↦ (contMDiffAt_totalSpace_iff.1 (h v)).2
 
-/-- **The Legendre map of a one-form is the form.** The Lagrangian `v ↦ α(v)` has Legendre map
-`α ∘ π`: it sends a tangent vector at `x` to the covector `α_x`. -/
+/-- *The Legendre map of a one-form is the form.* The Lagrangian $`v \mapsto \alpha(v)` has Legendre
+map $`\alpha \circ \pi`: it sends a tangent vector at $`x` to the covector $`\alpha_x`. -/
 @[simp]
 theorem legendreMap_oneFormLagrangian (α : SmoothForm I M ℝ 1) (v : TangentBundle I M) :
     legendreMap (oneFormLagrangian α) v =
@@ -123,7 +133,7 @@ theorem fiberHessian_oneFormLagrangian (α : SmoothForm I M ℝ 1) (v : TangentB
   rw [fiberHessian_def, h, h']
   exact fderiv_const_apply ℓ
 
-/-- The energy of the Lagrangian of a one-form vanishes: `FL(v)(v) = α(v) = L(v)`. -/
+/-- The energy of the Lagrangian of a one-form vanishes: $`FL(v)(v) = \alpha(v) = L(v)`. -/
 @[simp]
 theorem lagrangianEnergy_oneFormLagrangian (α : SmoothForm I M ℝ 1) :
     lagrangianEnergy (oneFormLagrangian α) = 0 := by
@@ -131,7 +141,7 @@ theorem lagrangianEnergy_oneFormLagrangian (α : SmoothForm I M ℝ 1) :
   rw [lagrangianEnergy_apply, legendreMap_oneFormLagrangian, oneFormLagrangian_apply, sub_self,
     Pi.zero_apply]
 
-/-- **The Lagrangian of a one-form is not regular** on a nonempty manifold of positive dimension:
+/-- *The Lagrangian of a one-form is not regular* on a nonempty manifold of positive dimension:
 its fibre Hessian vanishes. -/
 theorem not_isRegularLagrangian_oneFormLagrangian [Nontrivial E] [Nonempty M]
     (α : SmoothForm I M ℝ 1) : ¬IsRegularLagrangian (oneFormLagrangian α) := by
@@ -141,8 +151,8 @@ theorem not_isRegularLagrangian_oneFormLagrangian [Nontrivial E] [Nonempty M]
   exact not_subsingleton E hv.1
 
 omit [IsManifold I 1 M] in
-/-- The Lagrangian of the differential of a function `f` evaluates `df` on the tangent vector: for
-a curve it is the time derivative of `f` along the curve. -/
+/-- The Lagrangian of the differential of a function {lean}`f` evaluates $`df` on the tangent
+vector: for a curve it is the time derivative of {lean}`f` along the curve. -/
 theorem oneFormLagrangian_mextDerivₗ_apply [IsManifold I 2 M] (f : C^∞⟮I, M; 𝓘(ℝ, ℝ), ℝ⟯)
     (v : TangentBundle I M) :
     oneFormLagrangian (mextDerivₗ I 0 (SmoothForm.ofFunction f)) v = mvfderiv I f v.proj v.snd := by
@@ -163,11 +173,13 @@ theorem hamiltonianVectorField_lagrangianEnergy_oneFormLagrangian (α : SmoothFo
   rw [lagrangianEnergy_oneFormLagrangian]
   exact SmoothTwoForm.hamiltonianVectorField_const σ 0
 
-/-- **The regularity hypothesis is not removable.** For the Lagrangian of a one-form on a nonempty
-manifold of positive dimension, and any two-form `σ` on the tangent bundle, the Hamiltonian vector
-field `X_E` of the energy is not second order: `dπ (X_E v) = 0`, which differs from `v` at every
-nonzero tangent vector. For regular Lagrangians and `σ = ω_L`, instead `dπ (X_E v) = v`
-(`TauCeti.IsRegularLagrangian.mfderiv_proj_hamiltonianVectorField_lagrangianEnergy`). -/
+/-- *The regularity hypothesis is not removable.* For the Lagrangian of a one-form on a nonempty
+manifold of positive dimension, and any two-form {lean}`σ` on the tangent bundle, the Hamiltonian
+vector field $`X_E` of the energy is not second order: $`d\pi(X_E(v)) = 0`, which differs from $`v`
+at every nonzero tangent vector. For regular Lagrangians and $`\sigma = \omega_L`, instead
+$`d\pi(X_E(v)) = v`
+({name (scope := "TauCeti.Geometry.Symplectic.Cotangent.Bundle.LagrangianVectorField")}`TauCeti.IsRegularLagrangian.mfderiv_proj_hamiltonianVectorField_lagrangianEnergy`).
+-/
 theorem not_forall_mfderiv_proj_hamiltonianVectorField_lagrangianEnergy_oneFormLagrangian_eq
     [Nontrivial E] [Nonempty M] (α : SmoothForm I M ℝ 1)
     (σ : SmoothTwoForm I.tangent (TangentBundle I M)) :
@@ -179,8 +191,8 @@ theorem not_forall_mfderiv_proj_hamiltonianVectorField_lagrangianEnergy_oneFormL
   rw [hamiltonianVectorField_lagrangianEnergy_oneFormLagrangian, Pi.zero_apply, map_zero] at hv
   exact hu hv.symm
 
-/-- **The Cartan one-form of a one-form is its pullback to the tangent bundle**: `θ_L = π^*α` for
-the Lagrangian `L(v) = α(v)`. -/
+/-- *The Cartan one-form of a one-form is its pullback to the tangent bundle*:
+$`\theta_L = \pi^*\alpha` for the Lagrangian $`L(v) = \alpha(v)`. -/
 theorem cartanForm_oneFormLagrangian (α : SmoothForm I M ℝ 1)
     (hL : ContMDiff I.tangent 𝓘(ℝ, ℝ) ∞ (oneFormLagrangian α)) :
     cartanForm (oneFormLagrangian α) hL =
@@ -193,7 +205,8 @@ theorem cartanForm_oneFormLagrangian (α : SmoothForm I M ℝ 1)
   exact (SmoothForm.degreeOneEquiv_apply_apply α v.proj _).trans
     (congrArg (α.val v.proj) (funext fun i ↦ by rw [Fin.fin_one_eq_zero i]))
 
-/-- **The Cartan two-form of a one-form**: `ω_L = -π^*dα` for the Lagrangian `L(v) = α(v)`. -/
+/-- *The Cartan two-form of a one-form*: $`\omega_L = -\pi^*d\alpha` for the Lagrangian
+$`L(v) = \alpha(v)`. -/
 theorem cartanTwoForm_oneFormLagrangian (α : SmoothForm I M ℝ 1)
     (hL : ContMDiff I.tangent 𝓘(ℝ, ℝ) ∞ (oneFormLagrangian α)) :
     cartanTwoForm (oneFormLagrangian α) hL =
@@ -211,7 +224,7 @@ theorem cartanTwoForm_oneFormLagrangian_eq_zero_iff (α : SmoothForm I M ℝ 1)
     ← map_zero (SmoothForm.mpullback (π E (TangentSpace I)) (contMDiff_proj (TangentSpace I)))]
   exact SmoothForm.mpullback_proj_injective.eq_iff
 
-/-- **Every vector field solves the Lagrangian equation of a closed one-form.** For the Lagrangian
+/-- *Every vector field solves the Lagrangian equation of a closed one-form.* For the Lagrangian
 of a closed one-form, the Cartan two-form and the energy both vanish, so every vector field on
 the tangent bundle is a Hamiltonian vector field of the energy for the Cartan two-form. -/
 theorem isHamiltonianVectorField_lagrangianEnergy_oneFormLagrangian {α : SmoothForm I M ℝ 1}
@@ -228,7 +241,7 @@ end HamiltonianVectorField
 
 section Line
 
-/-- The Lagrangian `L(q, v) = v` on the real line is the Lagrangian of the exact one-form `dq`. -/
+/-- The Lagrangian $`L(q, v) = v` on the real line is the Lagrangian of the exact one-form $`dq`. -/
 theorem snd_eq_oneFormLagrangian_mextDerivₗ_id :
     (fun v : TangentBundle 𝓘(ℝ, ℝ) ℝ ↦ v.snd) =
       oneFormLagrangian (mextDerivₗ 𝓘(ℝ, ℝ) 0
@@ -239,7 +252,7 @@ theorem snd_eq_oneFormLagrangian_mextDerivₗ_id :
   rw [oneFormLagrangian_mextDerivₗ_apply, hid, mvfderiv_apply_eq_fromTangentSpace_mfderiv_apply,
     mfderiv_id, ContinuousLinearMap.id_apply, NormedSpace.fromTangentSpace_apply]
 
-/-- **The Cartan two-form of `L(q, v) = v` vanishes.** Its Cartan one-form is `dq`, which is
+/-- *The Cartan two-form of $`L(q, v) = v` vanishes.* Its Cartan one-form is $`dq`, which is
 closed. -/
 theorem cartanTwoForm_snd_eq_zero :
     cartanTwoForm (fun v : TangentBundle 𝓘(ℝ, ℝ) ℝ ↦ v.snd)
@@ -253,10 +266,11 @@ theorem cartanTwoForm_snd_eq_zero :
     exact (cartanTwoForm_oneFormLagrangian_eq_zero_iff _ hL).2 (SmoothForm.isClosed_mextDerivₗ f)
   exact key _ _ _ snd_eq_oneFormLagrangian_mextDerivₗ_id
 
-/-- **The Hamiltonian vector field of the energy of `L(q, v) = v` is not second order.** Its energy
+/-- *The Hamiltonian vector field of the energy of $`L(q, v) = v` is not second order.* Its energy
 is zero, so for every two-form on the tangent bundle the Hamiltonian vector field of the energy
-vanishes and its base component is `0`, not `v`. Since the Cartan two-form also vanishes, the
-equation `ι_X ω_L = dE_L` does not force a second-order field: every vector field solves it. -/
+vanishes and its base component is $`0`, not {lean}`v`. Since the Cartan two-form also vanishes, the
+equation $`\iota_X \omega_L = dE_L` does not force a second-order field: every vector field solves
+it. -/
 theorem mfderiv_proj_hamiltonianVectorField_lagrangianEnergy_snd_eq_zero
     (σ : SmoothTwoForm 𝓘(ℝ, ℝ).tangent (TangentBundle 𝓘(ℝ, ℝ) ℝ)) (v : TangentBundle 𝓘(ℝ, ℝ) ℝ) :
     mfderiv 𝓘(ℝ, ℝ).tangent 𝓘(ℝ, ℝ) (π ℝ (TangentSpace 𝓘(ℝ, ℝ))) v

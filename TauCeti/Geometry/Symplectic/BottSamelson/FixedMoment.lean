@@ -14,82 +14,93 @@ public import Mathlib.Topology.Algebra.Ring.Real
 import TauCeti.Analysis.Convex.Segment
 import Mathlib.Data.Fintype.Perm
 import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.PiProd
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The moment hexagon of the word `121` Bott–Samelson manifold
+# The moment hexagon of the word $`121` Bott–Samelson manifold
 
-Let `X = {(L₁, P, L) : L₁ ⊂ span(e₁, e₂), L₁ ⊂ P, L ⊂ P}` be the Bott–Samelson manifold of the
-word `121` in the flag manifold of `ℂ³`, with `L₁, L` lines and `P` a plane. For weights
-`a, b, c > 0`, the diagonal torus `T = (S¹)³` acts on `X` with moment map
-`(L₁, P, L) ↦ diag(a Π_L₁ + b Π_P + c Π_L)`, where `Π_V` is the orthogonal projector onto `V`.
-It has eight fixed points, the triples of coordinate subspaces satisfying the incidences. Writing
-`ij` for `span(e_i, e_j)`, their moment values are the eight rows
+Let $`X = \{(L_1, P, L) : L_1 \subset \operatorname{span}(e_1, e_2),\ L_1 \subset P,\ L \subset P\}`
+be the Bott–Samelson manifold of the word $`121` in the flag manifold of $`\mathbb{C}^3`, with
+$`L_1, L` lines and $`P` a plane. For weights $`a, b, c > 0`, the diagonal torus $`T = (S^1)^3` acts
+on $`X` with moment map $`(L_1, P, L) \mapsto \operatorname{diag}(a \Pi_{L_1} + b \Pi_P + c \Pi_L)`,
+where $`\Pi_V` is the orthogonal projector onto $`V`. It has eight fixed points, the triples of
+coordinate subspaces satisfying the incidences. Writing $`ij` for $`\operatorname{span}(e_i, e_j)`,
+their moment values are the eight rows
 
-| row | `(L₁, P, L)` | value |
+```table
+| row | $`(L_1, P, L)` | value |
 | --- | --- | --- |
-| 1 | `(e₁, 12, e₁)` | `(a + b + c, b, 0)` |
-| 2 | `(e₁, 12, e₂)` | `(a + b, b + c, 0)` |
-| 3 | `(e₁, 13, e₁)` | `(a + b + c, 0, b)` |
-| 4 | `(e₁, 13, e₃)` | `(a + b, 0, b + c)` |
-| 5 | `(e₂, 12, e₁)` | `(b + c, a + b, 0)` |
-| 6 | `(e₂, 12, e₂)` | `(b, a + b + c, 0)` |
-| 7 | `(e₂, 23, e₂)` | `(0, a + b + c, b)` |
-| 8 | `(e₂, 23, e₃)` | `(0, a + b, b + c)` |
+| 1 | $`(e_1, 12, e_1)` | $`(a + b + c, b, 0)` |
+| 2 | $`(e_1, 12, e_2)` | $`(a + b, b + c, 0)` |
+| 3 | $`(e_1, 13, e_1)` | $`(a + b + c, 0, b)` |
+| 4 | $`(e_1, 13, e_3)` | $`(a + b, 0, b + c)` |
+| 5 | $`(e_2, 12, e_1)` | $`(b + c, a + b, 0)` |
+| 6 | $`(e_2, 12, e_2)` | $`(b, a + b + c, 0)` |
+| 7 | $`(e_2, 23, e_2)` | $`(0, a + b + c, b)` |
+| 8 | $`(e_2, 23, e_3)` | $`(0, a + b, b + c)` |
+```
 
-(`TauCeti.BottSamelson.fixedMoment a b c`, indexed by `Fin 8`, so that row `k + 1` is
-`fixedMoment a b c k`). By the convexity theorem for torus actions, the moment image of `X` is
-the convex hull of these values. This file computes that convex hull: it is the hexagon
+({forward_lean}`TauCeti.BottSamelson.fixedMoment a b c`, indexed by {lean}`Fin 8`, so that row
+$`k + 1` is {forward_lean (ns := TauCeti.BottSamelson)}`fixedMoment a b c k`). By the convexity
+theorem for torus actions, the moment image of $`X` is the convex hull of these values. This file
+computes that convex hull: it is the hexagon
 
-`x + y + z = a + 2b + c`, `0 ≤ x, y, z`, `x ≤ a + b + c`, `y ≤ a + b + c`, `z ≤ b + c`
+$`x + y + z = a + 2b + c`, $`0 \le x, y, z`, $`x \le a + b + c`, $`y \le a + b + c`, $`z \le b + c`
 
-(`TauCeti.BottSamelson.momentPolygon a b c`,
-`TauCeti.BottSamelson.convexHull_range_fixedMoment`), lying in the affine plane of trace
-`a + 2b + c` in which the moment map of the effective two-torus takes values. Its six vertices,
-in cyclic order, are the rows `1, 3, 4, 8, 7, 6`
-(`TauCeti.BottSamelson.extremePoints_momentPolygon`), and each of the six inequalities cuts out
-the edge between two cyclically consecutive vertices. The remaining rows `2` and `5` lie strictly
-inside the edge `z = 0` from row `1` to row `6`, as the points with parameters `c / (a + c)` and
-`a / (a + c)` on it (`TauCeti.BottSamelson.fixedMoment_one_eq_lineMap`,
-`TauCeti.BottSamelson.fixedMoment_four_eq_lineMap`). They coincide exactly when `a = c`, and these
-are the only coincidences: there are eight distinct fixed values when `a ≠ c` and seven when
-`a = c` (`TauCeti.BottSamelson.ncard_range_fixedMoment`), but always six vertices. So the
-fixed points of this complexity-one action are not the vertices of its moment polygon, unlike for
-a symplectic toric manifold.
+({forward_lean}`TauCeti.BottSamelson.momentPolygon a b c`,
+{forward}`TauCeti.BottSamelson.convexHull_range_fixedMoment`), lying in the affine plane of trace
+$`a + 2b + c` in which the moment map of the effective two-torus takes values. Its six vertices, in
+cyclic order, are the rows $`1, 3, 4, 8, 7, 6`
+({forward}`TauCeti.BottSamelson.extremePoints_momentPolygon`), and each of the six inequalities cuts
+out the edge between two cyclically consecutive vertices. The remaining rows $`2` and $`5` lie
+strictly inside the edge $`z = 0` from row $`1` to row $`6`, as the points with parameters
+$`c / (a + c)` and $`a / (a + c)` on it ({forward}`TauCeti.BottSamelson.fixedMoment_one_eq_lineMap`,
+{forward}`TauCeti.BottSamelson.fixedMoment_four_eq_lineMap`). They coincide exactly when $`a = c`,
+and these are the only coincidences: there are eight distinct fixed values when $`a \ne c` and seven
+when $`a = c` ({forward}`TauCeti.BottSamelson.ncard_range_fixedMoment`), but always six vertices. So
+the fixed points of this complexity-one action are not the vertices of its moment polygon, unlike
+for a symplectic toric manifold.
 
-The table is symmetric under exchanging `e₁` and `e₂`, which swaps the first two coordinates of
-the values and relabels the fixed points by the involution `TauCeti.BottSamelson.fixedSwap`.
-When `a = 0` the rows are the six rearrangements of `(b + c, b, 0)`
-(`TauCeti.BottSamelson.range_fixedMoment_zero_left`), the vertices of the permutohedron that is the
-moment image of the flag manifold for the eigenvalues `(b + c, b, 0)`.
+The table is symmetric under exchanging $`e_1` and $`e_2`, which swaps the first two coordinates of
+the values and relabels the fixed points by the involution
+{forward}`TauCeti.BottSamelson.fixedSwap`. When $`a = 0` the rows are the six rearrangements of
+$`(b + c, b, 0)` ({forward}`TauCeti.BottSamelson.range_fixedMoment_zero_left`), the vertices of the
+permutohedron that is the moment image of the flag manifold for the eigenvalues $`(b + c, b, 0)`.
 
 The hexagon and its vertices are statements about the eight values alone, and they hold for all
 nonnegative weights, where the hexagon may degenerate.
 
 ## Main definitions
 
-* `TauCeti.BottSamelson.fixedMoment a b c`: the eight fixed values.
-* `TauCeti.BottSamelson.momentPolygon a b c`: the hexagon cut out by the six inequalities.
-* `TauCeti.BottSamelson.fixedSwap`: the relabeling of the fixed points by `e₁ ↔ e₂`.
+* {forward_lean}`TauCeti.BottSamelson.fixedMoment a b c`: the eight fixed values.
+* {forward_lean}`TauCeti.BottSamelson.momentPolygon a b c`: the hexagon cut out by the six
+  inequalities.
+* {forward}`TauCeti.BottSamelson.fixedSwap`: the relabeling of the fixed points by
+  $`e_1 \leftrightarrow e_2`.
 
 ## Main results
 
-* `TauCeti.BottSamelson.convexHull_range_fixedMoment`: the convex hull of the fixed values is the
-  hexagon.
-* `TauCeti.BottSamelson.extremePoints_momentPolygon`,
-  `TauCeti.BottSamelson.exposedPoints_momentPolygon`: its vertices are the rows `1, 3, 4, 8, 7, 6`.
-* `TauCeti.BottSamelson.momentPolygon_inter_eq_segment_zero_two` and its five companions: each
-  inequality cuts out an edge.
-* `TauCeti.BottSamelson.fixedMoment_one_mem_openSegment`,
-  `TauCeti.BottSamelson.fixedMoment_four_mem_openSegment`: rows `2` and `5` lie inside an edge.
-* `TauCeti.BottSamelson.fixedMoment_eq_fixedMoment_iff`,
-  `TauCeti.BottSamelson.ncard_range_fixedMoment`: rows `2` and `5` are the only rows that can
-  coincide, exactly when `a = c`.
+* {forward}`TauCeti.BottSamelson.convexHull_range_fixedMoment`: the convex hull of the fixed values
+  is the hexagon.
+* {forward}`TauCeti.BottSamelson.extremePoints_momentPolygon`,
+  {forward}`TauCeti.BottSamelson.exposedPoints_momentPolygon`: its vertices are the rows
+  $`1, 3, 4, 8, 7, 6`.
+* {forward}`TauCeti.BottSamelson.momentPolygon_inter_eq_segment_zero_two` and its five companions:
+  each inequality cuts out an edge.
+* {forward}`TauCeti.BottSamelson.fixedMoment_one_mem_openSegment`,
+  {forward}`TauCeti.BottSamelson.fixedMoment_four_mem_openSegment`: rows $`2` and $`5` lie inside an
+  edge.
+* {forward}`TauCeti.BottSamelson.fixedMoment_eq_fixedMoment_iff`,
+  {forward}`TauCeti.BottSamelson.ncard_range_fixedMoment`: rows $`2` and $`5` are the only rows that
+  can coincide, exactly when $`a = c`.
 
 ## References
 
-* A. Cannas da Silva, *Lectures on Symplectic Geometry*, Lecture Notes in Mathematics 1764,
+* A. Cannas da Silva, _Lectures on Symplectic Geometry_, Lecture Notes in Mathematics 1764,
   Springer, 2001, Theorem 27.1 (convexity of the moment image of a torus action).
-* L. Escobar, *Brick manifolds and toric varieties of brick polytopes*, Electronic Journal of
+* L. Escobar, _Brick manifolds and toric varieties of brick polytopes_, Electronic Journal of
   Combinatorics 23(2) (2016), #P2.25, Sections 3.2 and 4.1 (Bott–Samelson manifolds as incidence
   varieties in products of Grassmannians, and their moment images).
 -/
@@ -104,10 +115,10 @@ namespace TauCeti.BottSamelson
 
 variable {a b c : ℝ}
 
-/-- The moment values of the eight torus-fixed points of the word `121` Bott–Samelson manifold,
-for the weights `a`, `b`, `c` of its three factors. Row `k + 1` of the table in the module
-docstring is `fixedMoment a b c k`; the fixed points remain labeled by `Fin 8` even when two of
-their values coincide. -/
+/-- The moment values of the eight torus-fixed points of the word $`121` Bott–Samelson manifold, for
+the weights {lean}`a`, {lean}`b`, {lean}`c` of its three factors. Row $`k + 1` of the table in the
+module docstring is {forward_lean}`fixedMoment a b c k`; the fixed points remain labeled by
+{lean}`Fin 8` even when two of their values coincide. -/
 def fixedMoment (a b c : ℝ) : Fin 8 → Fin 3 → ℝ :=
   ![![a + b + c, b, 0], ![a + b, b + c, 0], ![a + b + c, 0, b], ![a + b, 0, b + c],
     ![b + c, a + b, 0], ![b, a + b + c, 0], ![0, a + b + c, b], ![0, a + b, b + c]]
@@ -119,7 +130,7 @@ theorem fixedMoment_def (a b c : ℝ) :
         ![b + c, a + b, 0], ![b, a + b + c, 0], ![0, a + b + c, b], ![0, a + b, b + c]] :=
   (rfl)
 
-/-- Every fixed value lies in the affine plane of trace `a + 2b + c`. -/
+/-- Every fixed value lies in the affine plane of trace $`a + 2b + c`. -/
 @[simp]
 theorem sum_fixedMoment (k : Fin 8) : ∑ i, fixedMoment a b c k i = a + 2 * b + c := by
   fin_cases k <;> simp [fixedMoment, Fin.sum_univ_three] <;> ring
@@ -136,11 +147,12 @@ theorem fixedMoment_mul (t a b c : ℝ) :
   ext k i
   fin_cases k <;> fin_cases i <;> simp [fixedMoment] <;> ring
 
-/-! ### The symmetry exchanging `e₁` and `e₂` -/
+/-! ### The symmetry exchanging $`e_1` and $`e_2` -/
 
-/-- The involution of the fixed points induced by exchanging `e₁` and `e₂`: it exchanges the rows
-`1 ↔ 6`, `2 ↔ 5`, `3 ↔ 7` and `4 ↔ 8` of the table, that is the indices `0 ↔ 5`, `1 ↔ 4`,
-`2 ↔ 6` and `3 ↔ 7`. -/
+/-- The involution of the fixed points induced by exchanging $`e_1` and $`e_2`: it exchanges the
+rows $`1 \leftrightarrow 6`, $`2 \leftrightarrow 5`, $`3 \leftrightarrow 7` and
+$`4 \leftrightarrow 8` of the table, that is the indices $`0 \leftrightarrow 5`,
+$`1 \leftrightarrow 4`, $`2 \leftrightarrow 6` and $`3 \leftrightarrow 7`. -/
 def fixedSwap : Equiv.Perm (Fin 8) :=
   Function.Involutive.toPerm ![5, 4, 6, 7, 1, 0, 2, 3] fun k ↦ by fin_cases k <;> rfl
 
@@ -155,7 +167,8 @@ theorem fixedSwap_fixedSwap (k : Fin 8) : fixedSwap (fixedSwap k) = k := by
 theorem fixedSwap_symm : fixedSwap.symm = fixedSwap :=
   (rfl)
 
-/-- Relabeling the fixed points by `fixedSwap` swaps the first two coordinates of their values. -/
+/-- Relabeling the fixed points by {name}`fixedSwap` swaps the first two coordinates of their
+values. -/
 @[simp]
 theorem fixedMoment_fixedSwap (k : Fin 8) :
     fixedMoment a b c (fixedSwap k) = fixedMoment a b c k ∘ Equiv.swap 0 1 := by
@@ -164,7 +177,7 @@ theorem fixedMoment_fixedSwap (k : Fin 8) :
 
 /-! ### Coincidences among the fixed values -/
 
-/-- Rows `2` and `5` have the same value exactly when `a = c`. -/
+/-- Rows $`2` and $`5` have the same value exactly when $`a = c`. -/
 theorem fixedMoment_one_eq_fixedMoment_four_iff :
     fixedMoment a b c 1 = fixedMoment a b c 4 ↔ a = c := by
   constructor
@@ -176,8 +189,8 @@ theorem fixedMoment_one_eq_fixedMoment_four_iff :
     ext i
     fin_cases i <;> simp [fixedMoment_def] <;> ring
 
-/-- For positive weights, the only coincidence among the fixed values is that of rows `2` and `5`
-when `a = c`. -/
+/-- For positive weights, the only coincidence among the fixed values is that of rows $`2` and $`5`
+when $`a = c`. -/
 theorem fixedMoment_eq_fixedMoment_iff (ha : 0 < a) (hb : 0 < b) (hc : 0 < c) {i j : Fin 8} :
     fixedMoment a b c i = fixedMoment a b c j ↔
       i = j ∨ a = c ∧ (i = 1 ∧ j = 4 ∨ i = 4 ∧ j = 1) := by
@@ -192,13 +205,13 @@ theorem fixedMoment_eq_fixedMoment_iff (ha : 0 < a) (hb : 0 < b) (hc : 0 < c) {i
     · exact fixedMoment_one_eq_fixedMoment_four_iff.2 rfl
     · exact (fixedMoment_one_eq_fixedMoment_four_iff.2 rfl).symm
 
-/-- For positive weights with `a ≠ c`, the eight fixed values are distinct. -/
+/-- For positive weights with $`a \ne c`, the eight fixed values are distinct. -/
 theorem fixedMoment_injective (ha : 0 < a) (hb : 0 < b) (hc : 0 < c) (hac : a ≠ c) :
     Function.Injective (fixedMoment a b c) := fun i j h ↦ by
   simpa [hac] using (fixedMoment_eq_fixedMoment_iff ha hb hc).1 h
 
-/-- For positive weights there are eight distinct fixed values when `a ≠ c`, and seven when
-`a = c`. -/
+/-- For positive weights there are eight distinct fixed values when $`a \ne c`, and seven when
+$`a = c`. -/
 theorem ncard_range_fixedMoment (ha : 0 < a) (hb : 0 < b) (hc : 0 < c) :
     (range (fixedMoment a b c)).ncard = if a = c then 7 else 8 := by
   split_ifs with hac
@@ -222,7 +235,7 @@ theorem ncard_range_fixedMoment (ha : 0 < a) (hb : 0 < b) (hc : 0 < c) :
   · rw [ncard_range_of_injective (fixedMoment_injective ha hb hc hac), Nat.card_eq_fintype_card,
       Fintype.card_fin]
 
-/-- When `a = 0`, the fixed values are the six rearrangements of `(b + c, b, 0)`. -/
+/-- When $`a = 0`, the fixed values are the six rearrangements of $`(b + c, b, 0)`. -/
 theorem range_fixedMoment_zero_left (b c : ℝ) :
     range (fixedMoment 0 b c) = range fun σ : Equiv.Perm (Fin 3) ↦ ![b + c, b, 0] ∘ σ := by
   refine Subset.antisymm ?_ ?_
@@ -253,9 +266,9 @@ theorem range_fixedMoment_zero_left (b c : ℝ) :
 
 /-! ### The moment hexagon -/
 
-/-- The hexagon `x + y + z = a + 2b + c`, `0 ≤ x, y, z`, `x ≤ a + b + c`, `y ≤ a + b + c`,
-`z ≤ b + c` in the affine plane of trace `a + 2b + c`. For nonnegative weights it is the convex
-hull of the fixed values (`TauCeti.BottSamelson.convexHull_range_fixedMoment`). -/
+/-- The hexagon $`x + y + z = a + 2b + c`, $`0 \le x, y, z`, $`x \le a + b + c`, $`y \le a + b + c`,
+$`z \le b + c` in the affine plane of trace $`a + 2b + c`. For nonnegative weights it is the convex
+hull of the fixed values ({forward}`TauCeti.BottSamelson.convexHull_range_fixedMoment`). -/
 def momentPolygon (a b c : ℝ) : Set (Fin 3 → ℝ) :=
   {x | x 0 + x 1 + x 2 = a + 2 * b + c ∧ 0 ≤ x 0 ∧ 0 ≤ x 1 ∧ 0 ≤ x 2 ∧ x 0 ≤ a + b + c ∧
     x 1 ≤ a + b + c ∧ x 2 ≤ b + c}
@@ -298,7 +311,7 @@ private theorem segment_subset_momentPolygon_inter (ha : 0 ≤ a) (hb : 0 ≤ b)
   exact hconv.segment_subset ⟨fixedMoment_mem_momentPolygon ha hb hc i, hi⟩
     ⟨fixedMoment_mem_momentPolygon ha hb hc j, hj⟩
 
-/-- The inequality `x ≤ a + b + c` cuts out the edge from row `1` to row `3`. -/
+/-- The inequality $`x \le a + b + c` cuts out the edge from row $`1` to row $`3`. -/
 theorem momentPolygon_inter_eq_segment_zero_two (ha : 0 ≤ a) (hb : 0 ≤ b) (hc : 0 ≤ c) :
     momentPolygon a b c ∩ {x | x 0 = a + b + c} =
       segment ℝ (fixedMoment a b c 0) (fixedMoment a b c 2) := by
@@ -308,7 +321,7 @@ theorem momentPolygon_inter_eq_segment_zero_two (ha : 0 ≤ a) (hb : 0 ≤ b) (h
     (t₀ := 0) (t₁ := b) (Icc_subset_uIcc ⟨hx₂, by linarith⟩) using 2 <;>
     ext k <;> fin_cases k <;> simp [fixedMoment_def] <;> linarith
 
-/-- The inequality `0 ≤ y` cuts out the edge from row `3` to row `4`. -/
+/-- The inequality $`0 \le y` cuts out the edge from row $`3` to row $`4`. -/
 theorem momentPolygon_inter_eq_segment_two_three (ha : 0 ≤ a) (hb : 0 ≤ b) (hc : 0 ≤ c) :
     momentPolygon a b c ∩ {x | x 1 = 0} =
       segment ℝ (fixedMoment a b c 2) (fixedMoment a b c 3) := by
@@ -318,7 +331,7 @@ theorem momentPolygon_inter_eq_segment_two_three (ha : 0 ≤ a) (hb : 0 ≤ b) (
     (t₀ := b) (t₁ := b + c) (Icc_subset_uIcc ⟨by linarith, hx₅⟩) using 2 <;>
     ext k <;> fin_cases k <;> simp [fixedMoment_def] <;> linarith
 
-/-- The inequality `z ≤ b + c` cuts out the edge from row `4` to row `8`. -/
+/-- The inequality $`z \le b + c` cuts out the edge from row $`4` to row $`8`. -/
 theorem momentPolygon_inter_eq_segment_three_seven (ha : 0 ≤ a) (hb : 0 ≤ b) (hc : 0 ≤ c) :
     momentPolygon a b c ∩ {x | x 2 = b + c} =
       segment ℝ (fixedMoment a b c 3) (fixedMoment a b c 7) := by
@@ -328,7 +341,7 @@ theorem momentPolygon_inter_eq_segment_three_seven (ha : 0 ≤ a) (hb : 0 ≤ b)
     (t₀ := a + b) (t₁ := 0) (Icc_subset_uIcc' ⟨hx₀, by linarith⟩) using 2 <;>
     ext k <;> fin_cases k <;> simp [fixedMoment_def] <;> linarith
 
-/-- The inequality `0 ≤ x` cuts out the edge from row `8` to row `7`. -/
+/-- The inequality $`0 \le x` cuts out the edge from row $`8` to row $`7`. -/
 theorem momentPolygon_inter_eq_segment_seven_six (ha : 0 ≤ a) (hb : 0 ≤ b) (hc : 0 ≤ c) :
     momentPolygon a b c ∩ {x | x 0 = 0} =
       segment ℝ (fixedMoment a b c 7) (fixedMoment a b c 6) := by
@@ -338,7 +351,7 @@ theorem momentPolygon_inter_eq_segment_seven_six (ha : 0 ≤ a) (hb : 0 ≤ b) (
     (t₀ := b + c) (t₁ := b) (Icc_subset_uIcc' ⟨by linarith, hx₅⟩) using 2 <;>
     ext k <;> fin_cases k <;> simp [fixedMoment_def] <;> linarith
 
-/-- The inequality `y ≤ a + b + c` cuts out the edge from row `7` to row `6`. -/
+/-- The inequality $`y \le a + b + c` cuts out the edge from row $`7` to row $`6`. -/
 theorem momentPolygon_inter_eq_segment_six_five (ha : 0 ≤ a) (hb : 0 ≤ b) (hc : 0 ≤ c) :
     momentPolygon a b c ∩ {x | x 1 = a + b + c} =
       segment ℝ (fixedMoment a b c 6) (fixedMoment a b c 5) := by
@@ -348,7 +361,7 @@ theorem momentPolygon_inter_eq_segment_six_five (ha : 0 ≤ a) (hb : 0 ≤ b) (h
     (t₀ := 0) (t₁ := b) (Icc_subset_uIcc ⟨hx₀, by linarith⟩) using 2 <;>
     ext k <;> fin_cases k <;> simp [fixedMoment_def] <;> linarith
 
-/-- The inequality `0 ≤ z` cuts out the edge from row `6` to row `1`. -/
+/-- The inequality $`0 \le z` cuts out the edge from row $`6` to row $`1`. -/
 theorem momentPolygon_inter_eq_segment_five_zero (ha : 0 ≤ a) (hb : 0 ≤ b) (hc : 0 ≤ c) :
     momentPolygon a b c ∩ {x | x 2 = 0} =
       segment ℝ (fixedMoment a b c 5) (fixedMoment a b c 0) := by
@@ -360,9 +373,9 @@ theorem momentPolygon_inter_eq_segment_five_zero (ha : 0 ≤ a) (hb : 0 ≤ b) (
 
 /-! ### The convex hull of the fixed values -/
 
-/-- **The moment hexagon of the word `121` Bott–Samelson manifold.** For nonnegative weights, the
-convex hull of the eight fixed values is the hexagon
-`x + y + z = a + 2b + c`, `0 ≤ x, y, z`, `x ≤ a + b + c`, `y ≤ a + b + c`, `z ≤ b + c`. -/
+/-- *The moment hexagon of the word $`121` Bott–Samelson manifold.* For nonnegative weights, the
+convex hull of the eight fixed values is the hexagon $`x + y + z = a + 2b + c`, $`0 \le x, y, z`,
+$`x \le a + b + c`, $`y \le a + b + c`, $`z \le b + c`. -/
 theorem convexHull_range_fixedMoment (ha : 0 ≤ a) (hb : 0 ≤ b) (hc : 0 ≤ c) :
     convexHull ℝ (range (fixedMoment a b c)) = momentPolygon a b c := by
   refine (convexHull_min ?_ convex_momentPolygon).antisymm fun x hx ↦ ?_
@@ -426,7 +439,7 @@ private theorem mem_exposedPoints_momentPolygon_of {v : Fin 3 → ℝ} (i j : Fi
   simp only [sub_apply, ContinuousLinearMap.proj_apply]
   exact ⟨hle y hy, fun h ↦ heq y hy (le_antisymm (hle y hy) h)⟩
 
-/-- For nonnegative weights, rows `1, 3, 4, 8, 7, 6` are exposed points of the hexagon: each
+/-- For nonnegative weights, rows $`1, 3, 4, 8, 7, 6` are exposed points of the hexagon: each
 maximizes a difference of two coordinates exactly there. -/
 private theorem vertices_subset_exposedPoints_momentPolygon (ha : 0 ≤ a) (hb : 0 ≤ b)
     (hc : 0 ≤ c) :
@@ -446,8 +459,8 @@ private theorem vertices_subset_exposedPoints_momentPolygon (ha : 0 ≤ a) (hb :
   | linarith
   | intro h; ext k; fin_cases k <;> simp <;> linarith
 
-/-- **The vertices of the moment hexagon.** For nonnegative weights, the extreme points of the
-hexagon are the rows `1, 3, 4, 8, 7, 6`, in cyclic order. -/
+/-- *The vertices of the moment hexagon.* For nonnegative weights, the extreme points of the
+hexagon are the rows $`1, 3, 4, 8, 7, 6`, in cyclic order. -/
 theorem extremePoints_momentPolygon (ha : 0 ≤ a) (hb : 0 ≤ b) (hc : 0 ≤ c) :
     (momentPolygon a b c).extremePoints ℝ =
       {fixedMoment a b c 0, fixedMoment a b c 2, fixedMoment a b c 3, fixedMoment a b c 7,
@@ -475,7 +488,7 @@ theorem extremePoints_momentPolygon (ha : 0 ≤ a) (hb : 0 ≤ b) (hc : 0 ≤ c)
   all_goals simp
 
 /-- For nonnegative weights, the exposed points of the hexagon are its vertices, the rows
-`1, 3, 4, 8, 7, 6`. -/
+$`1, 3, 4, 8, 7, 6`. -/
 theorem exposedPoints_momentPolygon (ha : 0 ≤ a) (hb : 0 ≤ b) (hc : 0 ≤ c) :
     (momentPolygon a b c).exposedPoints ℝ =
       {fixedMoment a b c 0, fixedMoment a b c 2, fixedMoment a b c 3, fixedMoment a b c 7,
@@ -483,35 +496,37 @@ theorem exposedPoints_momentPolygon (ha : 0 ≤ a) (hb : 0 ≤ b) (hc : 0 ≤ c)
   (exposedPoints_subset_extremePoints.trans (extremePoints_momentPolygon ha hb hc).le).antisymm
     (vertices_subset_exposedPoints_momentPolygon ha hb hc)
 
-/-! ### Rows `2` and `5` -/
+/-! ### Rows $`2` and $`5` -/
 
-/-- Row `2` is the point with parameter `c / (a + c)` on the affine line through rows `1`
-and `6`. For nonnegative weights `a`, `b`, `c` this parameter lies in `[0, 1]`, so the point
-lies on that edge of the hexagon `momentPolygon a b c`. -/
+/-- Row $`2` is the point with parameter $`c / (a + c)` on the affine line through rows $`1` and
+$`6`. For nonnegative weights {lean}`a`, {lean}`b`, {lean}`c` this parameter lies in $`[0, 1]`, so
+the point lies on that edge of the hexagon {lean}`momentPolygon a b c`. -/
 theorem fixedMoment_one_eq_lineMap (h : a + c ≠ 0) :
     fixedMoment a b c 1 =
       AffineMap.lineMap (fixedMoment a b c 0) (fixedMoment a b c 5) (c / (a + c)) := by
   ext k
   fin_cases k <;> simp [fixedMoment_def, AffineMap.lineMap_apply_module] <;> field_simp <;> ring
 
-/-- Row `5` is the point with parameter `a / (a + c)` on the affine line through rows `1`
-and `6`. For nonnegative weights `a`, `b`, `c` this parameter lies in `[0, 1]`, so the point
-lies on that edge of the hexagon `momentPolygon a b c`. -/
+/-- Row $`5` is the point with parameter $`a / (a + c)` on the affine line through rows $`1` and
+$`6`. For nonnegative weights {lean}`a`, {lean}`b`, {lean}`c` this parameter lies in $`[0, 1]`, so
+the point lies on that edge of the hexagon {lean}`momentPolygon a b c`. -/
 theorem fixedMoment_four_eq_lineMap (h : a + c ≠ 0) :
     fixedMoment a b c 4 =
       AffineMap.lineMap (fixedMoment a b c 0) (fixedMoment a b c 5) (a / (a + c)) := by
   ext k
   fin_cases k <;> simp [fixedMoment_def, AffineMap.lineMap_apply_module] <;> field_simp <;> ring
 
-/-- For positive `a` and `c`, row `2` lies in the open segment from row `1` to row `6`. When
-`b` is also nonnegative, this segment is an edge of the hexagon `momentPolygon a b c`. -/
+/-- For positive {lean}`a` and {lean}`c`, row $`2` lies in the open segment from row $`1` to row
+$`6`. When {lean}`b` is also nonnegative, this segment is an edge of the hexagon
+{lean}`momentPolygon a b c`. -/
 theorem fixedMoment_one_mem_openSegment (ha : 0 < a) (hc : 0 < c) :
     fixedMoment a b c 1 ∈ openSegment ℝ (fixedMoment a b c 0) (fixedMoment a b c 5) := by
   rw [fixedMoment_one_eq_lineMap (by positivity)]
   exact lineMap_mem_openSegment ℝ _ _ ⟨by positivity, (div_lt_one (by positivity)).2 (by linarith)⟩
 
-/-- For positive `a` and `c`, row `5` lies in the open segment from row `1` to row `6`. When
-`b` is also nonnegative, this segment is an edge of the hexagon `momentPolygon a b c`. -/
+/-- For positive {lean}`a` and {lean}`c`, row $`5` lies in the open segment from row $`1` to row
+$`6`. When {lean}`b` is also nonnegative, this segment is an edge of the hexagon
+{lean}`momentPolygon a b c`. -/
 theorem fixedMoment_four_mem_openSegment (ha : 0 < a) (hc : 0 < c) :
     fixedMoment a b c 4 ∈ openSegment ℝ (fixedMoment a b c 0) (fixedMoment a b c 5) := by
   rw [fixedMoment_four_eq_lineMap (by positivity)]

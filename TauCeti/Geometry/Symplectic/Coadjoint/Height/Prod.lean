@@ -9,47 +9,52 @@ public import TauCeti.Geometry.Manifold.Morse.LocalDiffeomorph
 public import TauCeti.Geometry.Manifold.Morse.Prod
 public import TauCeti.Geometry.Symplectic.Coadjoint.Prod
 import TauCeti.Geometry.Manifold.MFDeriv.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Heights on the coadjoint orbit of a product of Lie groups
 
-Let `G` and `K` be real Lie groups with finite-dimensional boundaryless models, with Lie algebras
-`𝔤` and `𝔨`, and fix `ν ∈ 𝔤*` and `ν' ∈ 𝔨*`. The coadjoint orbit of the covector `(ν, ν')` of
-`G × K` is the product of the coadjoint orbits `O_ν` and `O_ν'`, through the symplectomorphism
-`Ψ : (G × K) ⧸ (G × K)_{(ν, ν')} ≃ O_ν × O_ν'`, `[(g, k)] ↦ ([g], [k])`
-(`Module.Dual.coadjointOrbitProdDiffeomorph`). This file shows that the Morse theory of heights is
-additive along this decomposition.
+Let $`G` and $`K` be real Lie groups with finite-dimensional boundaryless models, with Lie algebras
+$`\mathfrak{g}` and $`\mathfrak{k}`, and fix $`\nu \in \mathfrak{g}^*` and
+$`\nu' \in \mathfrak{k}^*`. The coadjoint orbit of the covector $`(\nu, \nu')` of $`G \times K` is
+the product of the coadjoint orbits $`O_{\nu}` and $`O_{\nu}'`, through the symplectomorphism
+$`\Psi : (G \times K) / (G \times K)_{(\nu, \nu')} \simeq O_{\nu} \times O_{\nu}'`,
+$`[(g, k)] \mapsto ([g], [k])` ({name}`Module.Dual.coadjointOrbitProdDiffeomorph`). This file shows
+that the Morse theory of heights is additive along this decomposition.
 
-For `ξ` in the Lie algebra of `G × K`, with components `X = d(pr_G) ξ ∈ 𝔤` and
-`X' = d(pr_K) ξ ∈ 𝔨`, the height `f_ξ = ⟨μ, ξ⟩` on the orbit of `(ν, ν')` is the separated sum
+For $`\xi` in the Lie algebra of $`G \times K`, with components $`X = d(pr_G) \xi \in \mathfrak{g}`
+and $`X' = d(pr_K) \xi \in \mathfrak{k}`, the height $`f_{\xi} = \langle\mu, \xi\rangle` on the
+orbit of $`(\nu, \nu')` is the separated sum
 
-`f_ξ = (f_X ∘ pr₁ + f_X' ∘ pr₂) ∘ Ψ`
+$`f_{\xi} = (f_X \circ pr_1 + f_X' \circ pr_2) \circ \Psi`
 
-of the heights of `X` on `O_ν` and of `X'` on `O_ν'`
-(`Module.Dual.orbitMap_groupLieAlgebraDualProdDualEquivDual_apply_eq_comp`). Hence:
+of the heights of $`X` on $`O_{\nu}` and of $`X'` on $`O_{\nu}'`
+({forward}`Module.Dual.orbitMap_groupLieAlgebraDualProdDualEquivDual_apply_eq_comp`). Hence:
 
-* a point `x` is a critical point of `f_ξ` exactly when both components of `Ψ x` are critical
-  points of `f_X` and `f_X'`
-  (`Module.Dual.mem_criticalPoints_orbitMap_groupLieAlgebraDualProdDualEquivDual_apply_iff`), and
-  a nondegenerate one exactly when both components are nondegenerate
-  (`isManifoldNondegenerateCriticalPoint_orbitMap_groupLieAlgebraDualProdDualEquivDual_apply_iff`
-  in the namespace `Module.Dual`);
-* at a critical point **the Morse indices add**,
-  `index_x(f_ξ) = index_(Ψ x).1(f_X) + index_(Ψ x).2(f_X')`
-  (`Module.Dual.manifoldMorseIndex_orbitMap_groupLieAlgebraDualProdDualEquivDual_apply`);
-* if `f_X` and `f_X'` are Morse functions, so is `f_ξ`
-  (`Module.Dual.isMorse_orbitMap_groupLieAlgebraDualProdDualEquivDual_apply`).
+* a point $`x` is a critical point of $`f_{\xi}` exactly when both components of $`\Psi x` are
+  critical points of $`f_X` and $`f_X'`
+  ({forward}`Module.Dual.mem_criticalPoints_orbitMap_groupLieAlgebraDualProdDualEquivDual_apply_iff`),
+  and a nondegenerate one exactly when both components are nondegenerate
+  ({forward (full := Module.Dual.isManifoldNondegenerateCriticalPoint_orbitMap_groupLieAlgebraDualProdDualEquivDual_apply_iff)}`isManifoldNondegenerateCriticalPoint_orbitMap_groupLieAlgebraDualProdDualEquivDual_apply_iff`
+  in the namespace {name}`Module.Dual`);
+* at a critical point *the Morse indices add*,
+  $`\operatorname{index}_x(f_{\xi}) = \operatorname{index}_{(\Psi x)_1}(f_X) + \operatorname{index}_{(\Psi x)_2}(f_X')`
+  ({forward}`Module.Dual.manifoldMorseIndex_orbitMap_groupLieAlgebraDualProdDualEquivDual_apply`);
+* if $`f_X` and $`f_X'` are Morse functions, so is $`f_{\xi}`
+  ({forward}`Module.Dual.isMorse_orbitMap_groupLieAlgebraDualProdDualEquivDual_apply`).
 
-The converse of the last statement fails without critical points on both factors: when `f_X'` has
-no critical point, `f_ξ` has none either, whatever `f_X` is. On compact orbits every height has a
-critical point, and the Morse property of `f_ξ` then forces it on both factors by the
+The converse of the last statement fails without critical points on both factors: when $`f_X'` has
+no critical point, $`f_{\xi}` has none either, whatever $`f_X` is. On compact orbits every height
+has a critical point, and the Morse property of $`f_{\xi}` then forces it on both factors by the
 nondegeneracy statement above.
 
 ## References
 
-* R. Bott, *An application of the Morse theory to the topology of Lie groups*, Bull. Soc. Math.
+* R. Bott, _An application of the Morse theory to the topology of Lie groups_, Bull. Soc. Math.
   France 84 (1956), 251–281.
-* M. Audin and M. Damian, *Morse Theory and Floer Homology*, Springer Universitext, 2014,
+* M. Audin and M. Damian, _Morse Theory and Floer Homology_, Springer Universitext, 2014,
   Chapter 1 (Morse functions on products).
 -/
 
@@ -76,9 +81,10 @@ variable (ν : Module.Dual ℝ (GroupLieAlgebra I G)) (ν' : Module.Dual ℝ (Gr
 
 /-! ### The height of a product is a separated sum -/
 
-/-- **The height on a product orbit, pointwise.** At a point `x` of the coadjoint orbit of
-`(ν, ν')`, the height of `ξ ∈ Lie(G × K)` is the sum of the heights of its components
-`d(pr_G) ξ` and `d(pr_K) ξ` at the two components of the corresponding point of `O_ν × O_ν'`. -/
+/-- *The height on a product orbit, pointwise.* At a point {lean}`x` of the coadjoint orbit of
+$`(\nu, \nu')`, the height of $`\xi \in \operatorname{Lie}(G \times K)` is the sum of the heights of
+its components $`d(pr_G) \xi` and $`d(pr_K) \xi` at the two components of the corresponding point of
+$`O_{\nu} \times O_{\nu}'`. -/
 theorem orbitMap_groupLieAlgebraDualProdDualEquivDual_apply
     (x : (G × K) ⧸ (coadjointRepresentation ℝ (I.prod J) (G × K)).stabilizer
       (groupLieAlgebraDualProdDualEquivDual ℝ I G J K (ν, ν'))) :
@@ -90,10 +96,10 @@ theorem orbitMap_groupLieAlgebraDualProdDualEquivDual_apply
           ((MonoidHom.snd G K).groupLieAlgebraMap (I.prod J) J ξ) := by
   rw [orbitMap_groupLieAlgebraDualProdDualEquivDual, groupLieAlgebraDualProdDualEquivDual_apply]
 
-/-- **The height on a product orbit is a separated sum.** Read through the product diffeomorphism
-`Ψ : (G × K) ⧸ (G × K)_{(ν, ν')} ≃ O_ν × O_ν'`, the height `f_ξ` of `ξ ∈ Lie(G × K)` is
-`f_X ∘ pr₁ + f_X' ∘ pr₂` for the heights of `X = d(pr_G) ξ` on `O_ν` and `X' = d(pr_K) ξ` on
-`O_ν'`. -/
+/-- *The height on a product orbit is a separated sum.* Read through the product diffeomorphism
+$`\Psi : (G \times K) / (G \times K)_{(\nu, \nu')} \simeq O_{\nu} \times O_{\nu}'`, the height
+$`f_{\xi}` of $`\xi \in \operatorname{Lie}(G \times K)` is $`f_X \circ pr_1 + f_X' \circ pr_2` for
+the heights of $`X = d(pr_G) \xi` on $`O_{\nu}` and $`X' = d(pr_K) \xi` on $`O_{\nu}'`. -/
 theorem orbitMap_groupLieAlgebraDualProdDualEquivDual_apply_eq_comp :
     (fun x ↦ (coadjointRepresentation ℝ (I.prod J) (G × K)).orbitMap
         (groupLieAlgebraDualProdDualEquivDual ℝ I G J K (ν, ν')) x ξ) =
@@ -110,9 +116,10 @@ variable {ν ν' ξ}
   {x : (G × K) ⧸ (coadjointRepresentation ℝ (I.prod J) (G × K)).stabilizer
     (groupLieAlgebraDualProdDualEquivDual ℝ I G J K (ν, ν'))}
 
-/-- **Critical points of a height on a product orbit.** A point `x` of the coadjoint orbit of
-`(ν, ν')` is a critical point of the height of `ξ` exactly when the components of the corresponding
-point of `O_ν × O_ν'` are critical points of the heights of `d(pr_G) ξ` and `d(pr_K) ξ`. -/
+/-- *Critical points of a height on a product orbit.* A point {lean}`x` of the coadjoint orbit of
+$`(\nu, \nu')` is a critical point of the height of {lean}`ξ` exactly when the components of the
+corresponding point of $`O_{\nu} \times O_{\nu}'` are critical points of the heights of
+$`d(pr_G) \xi` and $`d(pr_K) \xi`. -/
 theorem mem_criticalPoints_orbitMap_groupLieAlgebraDualProdDualEquivDual_apply_iff :
     x ∈ criticalPoints
         𝓘(ℝ, Subgroup.QuotientModelSpace (I.prod J)
@@ -135,10 +142,10 @@ theorem mem_criticalPoints_orbitMap_groupLieAlgebraDualProdDualEquivDual_apply_i
     ((ν.contMDiff_orbitMap_coadjointRepresentation_apply _).mdifferentiableAt (by simp))
     ((ν'.contMDiff_orbitMap_coadjointRepresentation_apply _).mdifferentiableAt (by simp))
 
-/-- **Nondegenerate critical points of a height on a product orbit.** A point `x` of the coadjoint
-orbit of `(ν, ν')` is a nondegenerate critical point of the height of `ξ` exactly when the
-components of the corresponding point of `O_ν × O_ν'` are nondegenerate critical points of the
-heights of `d(pr_G) ξ` and `d(pr_K) ξ`. -/
+/-- *Nondegenerate critical points of a height on a product orbit.* A point {lean}`x` of the
+coadjoint orbit of $`(\nu, \nu')` is a nondegenerate critical point of the height of {lean}`ξ`
+exactly when the components of the corresponding point of $`O_{\nu} \times O_{\nu}'` are
+nondegenerate critical points of the heights of $`d(pr_G) \xi` and $`d(pr_K) \xi`. -/
 theorem
     isManifoldNondegenerateCriticalPoint_orbitMap_groupLieAlgebraDualProdDualEquivDual_apply_iff :
     IsManifoldNondegenerateCriticalPoint
@@ -162,10 +169,10 @@ theorem
       ).isManifoldNondegenerateCriticalPoint_comp_iff (by simp)]
   exact isManifoldNondegenerateCriticalPoint_comp_fst_add_comp_snd_iff
 
-/-- **The Morse indices of heights add over products.** At a critical point `x` of the height of
-`ξ` on the coadjoint orbit of `(ν, ν')`, its Morse index is the sum of the Morse indices of the
-heights of `d(pr_G) ξ` on `O_ν` and of `d(pr_K) ξ` on `O_ν'` at the components of the
-corresponding point of `O_ν × O_ν'`. -/
+/-- *The Morse indices of heights add over products.* At a critical point {lean}`x` of the height of
+{lean}`ξ` on the coadjoint orbit of $`(\nu, \nu')`, its Morse index is the sum of the Morse indices
+of the heights of $`d(pr_G) \xi` on $`O_{\nu}` and of $`d(pr_K) \xi` on $`O_{\nu}'` at the
+components of the corresponding point of $`O_{\nu} \times O_{\nu}'`. -/
 theorem manifoldMorseIndex_orbitMap_groupLieAlgebraDualProdDualEquivDual_apply
     (hx : x ∈ criticalPoints
       𝓘(ℝ, Subgroup.QuotientModelSpace (I.prod J)
@@ -203,9 +210,9 @@ theorem manifoldMorseIndex_orbitMap_groupLieAlgebraDualProdDualEquivDual_apply
     ((hf.contMDiffAt.of_le (by simp)).contDiffAt_comp_extChartAt_symm)
     ((hg.contMDiffAt.of_le (by simp)).contDiffAt_comp_extChartAt_symm)
 
-/-- **Products of Morse heights are Morse.** If the heights of `d(pr_G) ξ` on `O_ν` and of
-`d(pr_K) ξ` on `O_ν'` are Morse functions, then the height of `ξ` on the coadjoint orbit of
-`(ν, ν')` is a Morse function. -/
+/-- *Products of Morse heights are Morse.* If the heights of $`d(pr_G) \xi` on $`O_{\nu}` and of
+$`d(pr_K) \xi` on $`O_{\nu}'` are Morse functions, then the height of {lean}`ξ` on the coadjoint
+orbit of $`(\nu, \nu')` is a Morse function. -/
 theorem isMorse_orbitMap_groupLieAlgebraDualProdDualEquivDual_apply
     (hX : IsMorse 𝓘(ℝ, Subgroup.QuotientModelSpace I ((coadjointRepresentation ℝ I G).stabilizer ν))
       (fun y ↦ (coadjointRepresentation ℝ I G).orbitMap ν y

@@ -9,22 +9,25 @@ public import Mathlib.Analysis.Calculus.FDeriv.Defs
 public import Mathlib.Analysis.Normed.Module.ContinuousInverse
 import Mathlib.Analysis.Calculus.FDeriv.Comp
 import TauCeti.Topology.Instances.Real.Strip
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Common ingredients of the normalizations of a diffeomorphism of the strip
 
-A diffeomorphism of the closed strip `ℝ × [0, 1]` commuting with the deck translation
-`(x, y) ↦ (x + 1, y)` is deformed into one equal to the identity near both boundary lines
-(`TauCeti.exists_isotopy_eq_self_on_strip_collars`), and then into one equal to the identity near
-the segments `ℤ × [0, 1]` too
-(`TauCeti.exists_isotopy_eq_self_near_strip_segments_of_eq_self_on_collars`). This file contains
-what the two deformations share.
+A diffeomorphism of the closed strip $`\mathbb{R} \times [0, 1]` commuting with the deck translation
+$`(x, y) \mapsto (x + 1, y)` is deformed into one equal to the identity near both boundary lines
+({name (scope := "TauCeti.Geometry.Symplectic.Annulus.Collar.Normalization")}`TauCeti.exists_isotopy_eq_self_on_strip_collars`),
+and then into one equal to the identity near the segments $`\mathbb{Z} \times [0, 1]` too
+({name (scope := "TauCeti.Geometry.Symplectic.Annulus.Segment.Normalization")}`TauCeti.exists_isotopy_eq_self_near_strip_segments_of_eq_self_on_collars`).
+This file contains what the two deformations share.
 
-* `TauCeti.IsStripImmersion`: the maps through which both deformations run, maps of the plane
-  commuting with the deck translations, mapping the strip injectively into itself, with invertible
-  differential at every point of the strip. They are closed under composition
-  (`TauCeti.IsStripImmersion.comp`), and a continuous one fixing both boundary lines maps the
-  strip onto itself (`TauCeti.IsStripImmersion.bijOn`).
+* {forward}`TauCeti.IsStripImmersion`: the maps through which both deformations run, maps of the
+  plane commuting with the deck translations, mapping the strip injectively into itself, with
+  invertible differential at every point of the strip. They are closed under composition
+  ({forward}`TauCeti.IsStripImmersion.comp`), and a continuous one fixing both boundary lines maps
+  the strip onto itself ({forward}`TauCeti.IsStripImmersion.bijOn`).
 -/
 
 public section
@@ -35,11 +38,11 @@ open Set Function
 
 namespace TauCeti
 
-/-! ### Maps of the strip -/
+/-! ## Maps of the strip -/
 
-/-- A map of the plane commuting with the deck translations `(x, y) ↦ (x + k, y)`, `k ∈ ℤ`,
-mapping the strip `ℝ × [0, 1]` injectively into itself, with invertible differential at every
-point of the strip. -/
+/-- A map of the plane commuting with the deck translations $`(x, y) \mapsto (x + k, y)`,
+$`k \in \mathbb{Z}`, mapping the strip $`\mathbb{R} \times [0, 1]` injectively into itself, with
+invertible differential at every point of the strip. -/
 structure IsStripImmersion (f : ℝ × ℝ → ℝ × ℝ) : Prop where
   add_int : ∀ (p : ℝ × ℝ) (k : ℤ), f (p + ((k : ℝ), 0)) = f p + ((k : ℝ), 0)
   mapsTo : MapsTo f (univ ×ˢ Icc 0 1) (univ ×ˢ Icc 0 1)
@@ -56,7 +59,7 @@ theorem IsStripImmersion.comp {f g : ℝ × ℝ → ℝ × ℝ} (hf : IsStripImm
     rw [fderiv_comp p (hfd _) (hgd p)]
     exact (hf.isInvertible _ (hg.mapsTo hp)).comp (hg.isInvertible p hp)
 
-/-- A continuous map of the kind `IsStripImmersion` fixing both boundary lines of the strip
+/-- A continuous map of the kind {name}`IsStripImmersion` fixing both boundary lines of the strip
 pointwise maps the strip onto itself. -/
 theorem IsStripImmersion.bijOn {f : ℝ × ℝ → ℝ × ℝ} (hf : IsStripImmersion f)
     (hfc : Continuous f) (h₀ : ∀ x : ℝ, f (x, 0) = (x, 0)) (h₁ : ∀ x : ℝ, f (x, 1) = (x, 1)) :

@@ -15,79 +15,89 @@ import TauCeti.Analysis.SpecialFunctions.SmoothSegmentPath
 import TauCeti.Topology.Instances.AddCircle.Coe
 import TauCeti.Topology.Algebra.Module.ContinuousLinearMap.Invertible
 import TauCeti.Topology.LocallyConstant.Preconnected
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The spectral flow and the index of a continuous path of asymptotic operators
 
-Let `F` be a finite-dimensional complex inner product space, such as `ℂⁿ`, with its symplectic
-form `ω₀ = Im ⟪·, ·⟫` (`TauCeti.imInnerSymplecticForm`) and its complex structure `J₀ = i`, and
-let `S μ` be a family of loops of period one of infinitesimally symplectic real-linear maps of `F`,
-continuous in the parameter `μ ∈ [a, b]`. The asymptotic operators
+Let $`F` be a finite-dimensional complex inner product space, such as $`\mathbb{C}^n`, with its
+symplectic form $`\omega_0 = \operatorname{Im} \langle \cdot, \cdot \rangle`
+({name}`TauCeti.imInnerSymplecticForm`) and its complex structure $`J_0 = i`, and let $`S \mu` be a
+family of loops of period one of infinitesimally symplectic real-linear maps of $`F`, continuous in
+the parameter $`\mu \in [a, b]`. The asymptotic operators
 
-`A_μ = J₀ (d/dt - S μ t) : H¹(S¹, F) → H⁰(S¹, F)`,
+$`A_\mu = J_0 (d/dt - S(\mu, t)) : H^1(S^1, F) \to H^0(S^1, F)`,
 
-the operators `I • CircleSobolev.loopOperator 1 (S μ)`, are symmetric through the compact
-inclusion `ι : H¹ → H⁰`. If the return maps `Ψ_a(1)` and `Ψ_b(1)` of the propagators
-`Ψ_μ = TauCeti.dysonSeriesLeft (S μ)` have no fixed vector, the spectral flow of `A` from `a` to
-`b` is the Conley–Zehnder difference `CZ(Ψ_b) - CZ(Ψ_a)`
-(`TauCeti.Floer.domainSpectralFlow_I_smul_loopOperator_eq_conleyZehnderIndex_sub`).
+the operators $`i \cdot \operatorname{loopOperator}_1(S \mu)`
+({name}`TauCeti.CircleSobolev.loopOperator`), are symmetric through the compact inclusion
+$`\iota : H^1 \to H^0`. If the return maps $`\Psi_a(1)` and $`\Psi_b(1)` of the propagators
+$`\Psi_\mu = \operatorname{dysonSeriesLeft}(S(\mu))` ({name}`TauCeti.dysonSeriesLeft`) have no fixed
+vector, the spectral flow of $`A` from $`a` to $`b` is the Conley–Zehnder difference
+$`\operatorname{CZ}(\Psi_b) - \operatorname{CZ}(\Psi_a)`
+({forward}`TauCeti.Floer.domainSpectralFlow_I_smul_loopOperator_eq_conleyZehnderIndex_sub`).
 
-This is the identification of the spectral flow with the Conley–Zehnder index of Robbin and
-Salamon, for every continuous path of asymptotic operators. The linearized Floer operator along a
-cylinder, read in a unitary trivialization, has asymptotic operators of this kind that depend only
-continuously on the parameter and have no reason to cross the eigenvalue `0` regularly, so the
-regular-crossing formula (`TauCeti.Floer.domainSpectralFlow_I_smul_loopOperator_eq_finsum`) does not
-apply to them directly; the statement here does.
+This is the identification of the spectral flow with the Conley–Zehnder index of Robbin and Salamon,
+for every continuous path of asymptotic operators. The linearized Floer operator along a cylinder,
+read in a unitary trivialization, has asymptotic operators of this kind that depend only
+continuously on the parameter and have no reason to cross the eigenvalue $`0` regularly, so the
+regular-crossing formula
+({name (scope := "TauCeti.Geometry.Symplectic.Floer.AsymptoticOperator.RegularCrossing")}`TauCeti.Floer.domainSpectralFlow_I_smul_loopOperator_eq_finsum`)
+does not apply to them directly; the statement here does.
 
-The proof reduces the path to the weight shifts `A_μ - c ι`, whose spectral flow is already a
-Conley–Zehnder difference
-(`TauCeti.Floer.domainSpectralFlow_I_smul_loopOperator_sub_smul_eq_conleyZehnderIndex_sub`).
+The proof reduces the path to the weight shifts $`A_{\mu} - c \iota`, whose spectral flow is already
+a Conley–Zehnder difference
+({name}`TauCeti.Floer.domainSpectralFlow_I_smul_loopOperator_sub_smul_eq_conleyZehnderIndex_sub`).
 
-* **Locally admissible shifts.** By compactness there is `δ > 0` such that near every parameter
-  `p` some shift `c ∈ (0, 1)` keeps `A_μ - c ι` invertible for all `μ` within `δ` of `p`
-  (`ContinuousLinearMap.exists_pos_exists_forall_mem_Ioo_isInvertible_sub_smul`).
-* **Short intervals.** Over `[p, q]` of length less than `δ`, the spectral flow around the
-  rectangle `(ε, μ) ↦ A_μ - ε ι`, `ε ∈ [0, c]`, vanishes, and its top side `A_μ - c ι` is
-  invertible. So the spectral flow of `A` over `[p, q]` is the difference of the spectral flows
-  of the weight shifts at `p` and at `q`
-  (`TauCeti.domainSpectralFlow_eq_sub_of_forall_isInvertible_sub_smul`). On the symplectic side,
-  the propagators of `S μ - c J₀` along `[p, q]` have return maps without fixed vectors, so their
-  Conley–Zehnder index does not change
-  (`TauCeti.SymplecticForm.conleyZehnderIndex_eq_zero_of_finrank_eigenspace_eq`).
-* **Telescoping.** Both statements combine into a quantity of the parameter that is unchanged over
-  short intervals, hence over `[a, b]` (`TauCeti.apply_eq_of_forall_sub_lt`); its values at the
-  ends are the two sides of the formula.
+* *Locally admissible shifts.* By compactness there is $`\delta > 0` such that near every parameter
+  $`p` some shift $`c \in (0, 1)` keeps $`A_{\mu} - c \iota` invertible for all $`\mu` within
+  $`\delta` of $`p`
+  ({name}`ContinuousLinearMap.exists_pos_exists_forall_mem_Ioo_isInvertible_sub_smul`).
+* *Short intervals.* Over $`[p, q]` of length less than $`\delta`, the spectral flow around the
+  rectangle $`(\varepsilon, \mu) \mapsto A_{\mu} - \varepsilon \iota`, $`\varepsilon \in [0, c]`,
+  vanishes, and its top side $`A_{\mu} - c \iota` is invertible. So the spectral flow of $`A` over
+  $`[p, q]` is the difference of the spectral flows of the weight shifts at $`p` and at $`q`
+  ({name}`TauCeti.domainSpectralFlow_eq_sub_of_forall_isInvertible_sub_smul`). On the symplectic
+  side, the propagators of $`S \mu - c J_0` along $`[p, q]` have return maps without fixed vectors,
+  so their Conley–Zehnder index does not change
+  ({name}`TauCeti.SymplecticForm.conleyZehnderIndex_eq_zero_of_finrank_eigenspace_eq`).
+* *Telescoping.* Both statements combine into a quantity of the parameter that is unchanged over
+  short intervals, hence over $`[a, b]` ({name}`TauCeti.apply_eq_of_forall_sub_lt`); its values at
+  the ends are the two sides of the formula.
 
-**The index.** The same holds for the Fredholm index of the trajectory operator
-`u ↦ (ι ∘ u)' + A(s) u` from `L²(ℝ, H¹(S¹, F)) ∩ W^{1,2}(ℝ, H⁰(S¹, F))` to `L²(ℝ, H⁰(S¹, F))`
-(`TauCeti.WeakDerivStep.familyDomainTrajectoryOperator`), the operator `∂s + J₀ (∂t - S(s, t))` on
-the cylinder read on paths of loops. For a continuous path `S` from `S₋` at `-∞` to `S₊` at `∞`,
-whose limits are infinitesimally symplectic with return maps without fixed vectors, its index is
-`CZ(Ψ₊) - CZ(Ψ₋)`
-(`TauCeti.Floer.index_familyDomainTrajectoryOperator_eq_conleyZehnderIndex_sub`).
-Since the index depends only on the limits
-(`TauCeti.WeakDerivStep.index_familyDomainTrajectoryOperator_eq`), it is read along the smooth
-segment from `S₋` to `S₊`, whose loops are infinitesimally symplectic. There the index is the
+*The index.* The same holds for the Fredholm index of the trajectory operator
+$`u \mapsto (\iota \circ u)' + A(s) u` from
+$`L^2(\mathbb{R}, H^1(S^1, F)) \cap W^{1,2}(\mathbb{R}, H^0(S^1, F))` to
+$`L^2(\mathbb{R}, H^0(S^1, F))` ({name}`TauCeti.WeakDerivStep.familyDomainTrajectoryOperator`), the
+operator $`\partial s + J_0 (\partial t - S(s, t))` on the cylinder read on paths of loops. For a
+continuous path $`S` from $`S_-` at $`-\infty` to $`S_+` at $`\infty`, whose limits are
+infinitesimally symplectic with return maps without fixed vectors, its index is
+$`\operatorname{CZ}(\Psi_+) - \operatorname{CZ}(\Psi_-)`
+({forward}`TauCeti.Floer.index_familyDomainTrajectoryOperator_eq_conleyZehnderIndex_sub`). Since the
+index depends only on the limits
+({name}`TauCeti.WeakDerivStep.index_familyDomainTrajectoryOperator_eq`), it is read along the smooth
+segment from $`S_-` to $`S_+`, whose loops are infinitesimally symplectic. There the index is the
 spectral flow of the asymptotic operators
-(`TauCeti.WeakDerivStep.index_familyDomainTrajectoryOperator_eq_domainSpectralFlow`), which is the
-Conley–Zehnder difference by the first statement.
+({name}`TauCeti.WeakDerivStep.index_familyDomainTrajectoryOperator_eq_domainSpectralFlow`), which is
+the Conley–Zehnder difference by the first statement.
 
 ## Main results
 
-* `TauCeti.Floer.domainSpectralFlow_I_smul_loopOperator_eq_conleyZehnderIndex_sub`: the spectral
-  flow of a continuous path of asymptotic operators is the difference of the Conley–Zehnder
+* {forward}`TauCeti.Floer.domainSpectralFlow_I_smul_loopOperator_eq_conleyZehnderIndex_sub`: the
+  spectral flow of a continuous path of asymptotic operators is the difference of the Conley–Zehnder
   indices of the propagators at its ends.
-* `TauCeti.Floer.index_familyDomainTrajectoryOperator_eq_conleyZehnderIndex_sub`:
+* {forward}`TauCeti.Floer.index_familyDomainTrajectoryOperator_eq_conleyZehnderIndex_sub`:
   the index of the trajectory operator of a path of asymptotic operators is the difference of the
   Conley–Zehnder indices of the propagators at its limits.
 
 ## References
 
-* J. Robbin and D. Salamon, *The spectral flow and the Maslov index*, Bull. London Math. Soc.
-  **27** (1995), 1–33, Section 4 (the spectral flow of the operators `J₀ ∂_t + S` as the Maslov
+* J. Robbin and D. Salamon, _The spectral flow and the Maslov index_, Bull. London Math. Soc. *27*
+  (1995), 1–33, Section 4 (the spectral flow of the operators $`J_0 \partial_t + S` as the Maslov
   index of their fundamental solutions).
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
-  Math. Ser. **7** (1999), 143–229, Lecture 2 (the index of the linearized operator as a
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
+  Math. Ser. *7* (1999), 143–229, Lecture 2 (the index of the linearized operator as a
   Conley–Zehnder difference).
 -/
 
@@ -121,12 +131,12 @@ section Loop
 
 variable {S : C(AddCircle (1 : ℝ), F →L[ℝ] F)}
 
-/-- The field `S_t - c J₀` is continuous on the real line. -/
+/-- The field $`S_t - c J_0` is continuous on the real line. -/
 private theorem continuous_shift (S : C(AddCircle (1 : ℝ), F →L[ℝ] F)) (c : ℝ) :
     Continuous fun r : ℝ ↦ S r - c • J₀ :=
   (AddCircle.continuous_comp_coe S).sub continuous_const
 
-/-- The propagator of `ζ' = (S_t - c J₀) ζ` on `[0, 1]`, a path from the identity. -/
+/-- The propagator of $`\zeta' = (S_t - c J_0) \zeta` on $`[0, 1]`, a path from the identity. -/
 private def shiftPropagator (S : C(AddCircle (1 : ℝ), F →L[ℝ] F)) (c : ℝ) :
     Path (1 : F →L[ℝ] F) (dysonSeriesLeft (fun r : ℝ ↦ S r - c • J₀) 1) where
   toFun t := dysonSeriesLeft (fun r : ℝ ↦ S r - c • J₀) t
@@ -134,13 +144,14 @@ private def shiftPropagator (S : C(AddCircle (1 : ℝ), F →L[ℝ] F)) (c : ℝ
   source' := by simp [dysonSeriesLeft_zero]
   target' := by simp
 
-/-- The shifted propagator at time `t` is the Dyson series of the field `S_t - c J₀`. -/
+/-- The shifted propagator at time {lean}`t` is the Dyson series of the field $`S_t - c J_0`. -/
 private theorem shiftPropagator_apply (S : C(AddCircle (1 : ℝ), F →L[ℝ] F)) (c : ℝ)
     (t : unitInterval) :
     shiftPropagator S c t = dysonSeriesLeft (fun r : ℝ ↦ S r - c • J₀) t :=
   (rfl)
 
-/-- The field `S_t - c J₀` is infinitesimally symplectic for `ω₀ = Im ⟪·, ·⟫`. -/
+/-- The field $`S_t - c J_0` is infinitesimally symplectic for
+$`\omega_0 = \operatorname{Im} \langle \cdot, \cdot \rangle`. -/
 private theorem shift_skew (hS : ∀ t v w, (⟪S t v, w⟫_ℂ).im + (⟪v, S t w⟫_ℂ).im = 0) (c r : ℝ)
     (u w : F) :
     imInnerSymplecticForm F ((S r - c • J₀) u) w +
@@ -148,7 +159,7 @@ private theorem shift_skew (hS : ∀ t v w, (⟪S t v, w⟫_ℂ).im + (⟪v, S t
   sub_smul_apply_add_apply_eq_zero imInnerSymplecticForm_compatible.invariant
     (fun v w ↦ by simpa [imInnerSymplecticForm_apply] using hS r v w) c u w
 
-/-- The shifted propagator preserves `ω₀`. -/
+/-- The shifted propagator preserves $`\omega_0`. -/
 private theorem shiftPropagator_apply_apply
     (hS : ∀ t v w, (⟪S t v, w⟫_ℂ).im + (⟪v, S t w⟫_ℂ).im = 0) (c : ℝ) (t : unitInterval) (u v : F) :
     imInnerSymplecticForm F (shiftPropagator S c t u) (shiftPropagator S c t v) =
@@ -158,14 +169,14 @@ private theorem shiftPropagator_apply_apply
     continuous_const (fun _ ↦ imInnerSymplecticForm_compatible.invariant)
     (fun r u w ↦ by simpa using hS r u w) c t u v
 
-/-- The Conley–Zehnder index of the propagator of `ζ' = (S_t - c J₀) ζ` on `[0, 1]`. -/
+/-- The Conley–Zehnder index of the propagator of $`\zeta' = (S_t - c J_0) \zeta` on $`[0, 1]`. -/
 private def shiftConleyZehnderIndex (S : C(AddCircle (1 : ℝ), F →L[ℝ] F))
     (hS : ∀ t v w, (⟪S t v, w⟫_ℂ).im + (⟪v, S t w⟫_ℂ).im = 0) (c : ℝ) : ℝ :=
   (imInnerSymplecticForm F).conleyZehnderIndex (shiftPropagator S c)
     (shiftPropagator_apply_apply hS c)
 
-/-- At shift `0`, the Conley–Zehnder index of the shifted propagator is that of any path of
-symplectic maps that agrees with the propagator of `ζ' = S_t ζ` on `[0, 1]`. -/
+/-- At shift $`0`, the Conley–Zehnder index of the shifted propagator is that of any path of
+symplectic maps that agrees with the propagator of $`\zeta' = S_t \zeta` on $`[0, 1]`. -/
 private theorem shiftConleyZehnderIndex_zero_eq
     (hS : ∀ t v w, (⟪S t v, w⟫_ℂ).im + (⟪v, S t w⟫_ℂ).im = 0) {B : F →L[ℝ] F} (Ψ : Path 1 B)
     (hΨ : ∀ t u v, imInnerSymplecticForm F (Ψ t u) (Ψ t v) = imInnerSymplecticForm F u v)
@@ -175,23 +186,26 @@ private theorem shiftConleyZehnderIndex_zero_eq
     rw [hΨf]
     simp [shiftPropagator]
 
-/-- Every shift `A - t ι` of the asymptotic operator `A` of `S` has an invertible shift. -/
+/-- Every shift $`A - t \iota` of the asymptotic operator $`A` of {lean}`S` has an invertible shift.
+-/
 private theorem exists_isInvertible_smul_sub_I_smul_loopOperator_sub_smul
     (hS : ∀ t v w, (⟪S t v, w⟫_ℂ).im + (⟪v, S t w⟫_ℂ).im = 0) (t : ℝ) :
     ∃ c : ℝ, (c • ι - (I • CircleSobolev.loopOperator 1 S - t • ι)).IsInvertible := by
   obtain ⟨c₀, h⟩ := CircleSobolev.exists_isInvertible_smul_inclusion_sub_I_smul_loopOperator 1 hS
   exact exists_isInvertible_smul_sub_sub_smul (ContinuousLinearMap.isInvertible_sub_comm.1 h) t
 
-/-- Every shift `A - ε ι` of the asymptotic operator `A` of `S` is symmetric through `ι`. -/
+/-- Every shift $`A - \varepsilon \iota` of the asymptotic operator $`A` of {lean}`S` is symmetric
+through $`\iota`. -/
 private theorem inner_I_smul_loopOperator_sub_smul_comm
     (hS : ∀ t v w, (⟪S t v, w⟫_ℂ).im + (⟪v, S t w⟫_ℂ).im = 0) (ε : ℝ) (x y : CircleSobolev 1 F) :
     ⟪(I • CircleSobolev.loopOperator 1 S - ε • ι) x, ι y⟫_ℝ =
       ⟪ι x, (I • CircleSobolev.loopOperator 1 S - ε • ι) y⟫_ℝ :=
   inner_sub_smul_apply_comm (CircleSobolev.real_inner_I_smul_loopOperator_comm 1 S hS) ε x y
 
-/-- **Weight shifts of one asymptotic operator.** For invertible shifts `A - c₁ ι` and `A - c₂ ι`
-with `c₁, c₂ ≥ 0`, the spectral flows of the weight shifts from `0` to `c₂` and to `c₁` differ by
-the difference of the Conley–Zehnder indices of the shifted propagators. -/
+/-- *Weight shifts of one asymptotic operator.* For invertible shifts $`A - c_1 \iota` and
+$`A - c_2 \iota` with $`c_1, c_2 \ge 0`, the spectral flows of the weight shifts from $`0` to
+{lean}`c₂` and to {lean}`c₁` differ by the difference of the Conley–Zehnder indices of the shifted
+propagators. -/
 private theorem domainSpectralFlow_sub_domainSpectralFlow_eq_shiftConleyZehnderIndex_sub
     (hS : ∀ t v w, (⟪S t v, w⟫_ℂ).im + (⟪v, S t w⟫_ℂ).im = 0) {c₁ c₂ : ℝ} (h₁ : 0 ≤ c₁)
     (h₂ : 0 ≤ c₂) (hc₁ : (I • CircleSobolev.loopOperator 1 S - c₁ • ι).IsInvertible)
@@ -230,8 +244,9 @@ section Path
 
 variable {S : ℝ → C(AddCircle (1 : ℝ), F →L[ℝ] F)}
 
-/-- **The index along invertible shifts.** If `A_μ - c ι` is invertible for every `μ ∈ [p, q]`,
-the propagators of `S μ - c J₀` at `p` and at `q` have the same Conley–Zehnder index. -/
+/-- *The index along invertible shifts.* If $`A_{\mu} - c \iota` is invertible for every
+$`\mu \in [p, q]`, the propagators of $`S \mu - c J_0` at {lean}`p` and at {lean}`q` have the same
+Conley–Zehnder index. -/
 private theorem shiftConleyZehnderIndex_eq_of_forall_isInvertible (hSc : Continuous S)
     (hS : ∀ μ t v w, (⟪S μ t v, w⟫_ℂ).im + (⟪v, S μ t w⟫_ℂ).im = 0) {p q c : ℝ} (hpq : p ≤ q)
     (hinv : ∀ μ ∈ Icc p q, (I • CircleSobolev.loopOperator 1 (S μ) - c • ι).IsInvertible) :
@@ -309,12 +324,14 @@ private theorem domainSpectralFlow_eq_shiftConleyZehnderIndex_sub (hSc : Continu
 
 end Path
 
-/-- **The spectral flow of the asymptotic operators is a Conley–Zehnder difference.** Let `S` be a
-family of loops of period one of infinitesimally symplectic maps for `ω₀ = Im ⟪·, ·⟫`, continuous
-on `[a, b]`, with asymptotic operators `A_μ = J₀ (d/dt - S μ)`, and such that the return maps of
-the propagators of `ζ' = S a t ζ` and `ζ' = S b t ζ` have no fixed vector. Let `Ψ₀` and `Ψ₁` be
-these propagators on `[0, 1]`, paths of linear symplectic maps from the identity. Then the spectral
-flow of `A` from `a` to `b` is `CZ(Ψ₁) - CZ(Ψ₀)`. -/
+/-- *The spectral flow of the asymptotic operators is a Conley–Zehnder difference.* Let {lean}`S` be
+a family of loops of period one of infinitesimally symplectic maps for
+$`\omega_0 = \operatorname{Im} \langle \cdot, \cdot \rangle`, continuous on $`[a, b]`, with
+asymptotic operators $`A_\mu = J_0 (d/dt - S(\mu))`, and such that the return maps of the
+propagators of $`\zeta' = S a t \zeta` and $`\zeta' = S b t \zeta` have no fixed vector. Let
+{lean}`Ψ₀` and {lean}`Ψ₁` be these propagators on $`[0, 1]`, paths of linear symplectic maps from
+the identity. Then the spectral flow of $`A` from {lean}`a` to {lean}`b` is
+$`\operatorname{CZ}(\Psi_1) - \operatorname{CZ}(\Psi_0)`. -/
 theorem domainSpectralFlow_I_smul_loopOperator_eq_conleyZehnderIndex_sub
     {S : ℝ → C(AddCircle (1 : ℝ), F →L[ℝ] F)} {a b : ℝ}
     (hS : ∀ μ ∈ Icc a b, ∀ t v w, (⟪S μ t v, w⟫_ℂ).im + (⟪v, S μ t w⟫_ℂ).im = 0)
@@ -348,15 +365,17 @@ theorem domainSpectralFlow_I_smul_loopOperator_eq_conleyZehnderIndex_sub
       simp [hS', projIcc_of_mem hab hμ]] at key
   exact key
 
-/-- **The index of a path of asymptotic operators is a Conley–Zehnder difference.** Let `S` be a
-continuous path of loops of period one of real-linear maps of `F`, converging to `S₋` at `-∞` and
-to `S₊` at `∞`, where `S₋` and `S₊` are loops of infinitesimally symplectic maps for
-`ω₀ = Im ⟪·, ·⟫` such that the return maps of the propagators of `ζ' = S±_t ζ` have no fixed
-vector. Let `Ψ₋` and `Ψ₊` be these propagators on
-`[0, 1]`, paths of linear symplectic maps from the identity. Then the trajectory operator
-`u ↦ (ι ∘ u)' + A(s) u` of the asymptotic operators `A(s) = J₀ (d/dt - S(s))`, from
-`L²(ℝ, H¹(S¹, F)) ∩ W^{1,2}(ℝ, H⁰(S¹, F))` to `L²(ℝ, H⁰(S¹, F))`, has index
-`CZ(Ψ₊) - CZ(Ψ₋)`. -/
+/-- *The index of a path of asymptotic operators is a Conley–Zehnder difference.* Let {lean}`S` be a
+continuous path of loops of period one of real-linear maps of {lean}`F`, converging to $`S_-` at
+$`-\infty` and to $`S_+` at $`\infty`, where $`S_-` and $`S_+` are loops of infinitesimally
+symplectic maps for $`\omega_0 = \operatorname{Im} \langle \cdot, \cdot \rangle` such that the
+return maps of the propagators of $`\zeta' = S^\pm_t \zeta` have no fixed vector. Let $`\Psi_-` and
+$`\Psi_+` be these propagators on $`[0, 1]`, paths of linear symplectic maps from the identity. Then
+the trajectory operator $`u \mapsto (\iota \circ u)' + A(s) u` of the asymptotic operators
+$`A(s) = J_0 (d/dt - S(s))`, from
+$`L^2(\mathbb{R}, H^1(S^1, F)) \cap W^{1,2}(\mathbb{R}, H^0(S^1, F))` to
+$`L^2(\mathbb{R}, H^0(S^1, F))`, has index $`\operatorname{CZ}(\Psi_+) - \operatorname{CZ}(\Psi_-)`.
+-/
 theorem index_familyDomainTrajectoryOperator_eq_conleyZehnderIndex_sub
     {S : ℝ → C(AddCircle (1 : ℝ), F →L[ℝ] F)} (hSc : Continuous S)
     {Sm Sp : C(AddCircle (1 : ℝ), F →L[ℝ] F)} (hbot : Tendsto S atBot (𝓝 Sm))

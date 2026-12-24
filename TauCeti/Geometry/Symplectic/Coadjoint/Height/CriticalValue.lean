@@ -9,55 +9,60 @@ public import TauCeti.Geometry.Symplectic.Coadjoint.Height.RootPlane
 import Mathlib.Algebra.Module.Submodule.Union
 import TauCeti.Geometry.Lie.Adjoint.Compact
 import TauCeti.Topology.Algebra.Module.Baire
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Regular heights with distinct critical values
 
-Let `G` be a Lie group with a root-plane decomposition `𝔤 = t + Σ F_i`. For `ν ∈ 𝔤*`
-suppose the coadjoint orbit `O = G ⧸ G_ν` with orbit map `μ : O → 𝔤*` is compact. When `X ∈ t`
-avoids the roots of all nonzero planes, `f_X = ⟨μ, X⟩` is Morse and its critical set `C` consists
-of the points whose covectors vanish on all root planes
-(`TauCeti.IsRootPlaneDecomposition.criticalPoints_eq_preimage_dualAnnihilator`).
-This finite set does not depend on the choice of `X`. Distinct points `x, y ∈ C` have
-distinct covectors, so their difference is nonzero on `t` because it vanishes on the planes.
-Their heights coincide exactly on the hyperplane `(μ x - μ y)(X) = 0`.
+Let $`G` be a Lie group with a root-plane decomposition $`\mathfrak{g} = t + \Sigma F_i`. For
+$`\nu \in \mathfrak{g}^*` suppose the coadjoint orbit $`O = G / G_{\nu}` with orbit map
+$`\mu : O \to \mathfrak{g}^*` is compact. When $`X \in t` avoids the roots of all nonzero planes,
+$`f_X = \langle\mu, X\rangle` is Morse and its critical set $`C` consists of the points whose
+covectors vanish on all root planes
+({name}`TauCeti.IsRootPlaneDecomposition.criticalPoints_eq_preimage_dualAnnihilator`). This finite
+set does not depend on the choice of $`X`. Distinct points $`x, y \in C` have distinct covectors, so
+their difference is nonzero on $`t` because it vanishes on the planes. Their heights coincide
+exactly on the hyperplane $`(\mu x - \mu y)(X) = 0`.
 
 The openness and density statements call an element regular if it avoids every listed root
-hyperplane. For a finite family of nonzero roots, avoiding those hyperplanes and the
-hyperplanes of these differences gives a dense open subset of `t`
-(`IsRootPlaneDecomposition.isOpen_setOf_injOn_orbitMap_coadjointRepresentation_apply`,
-`IsRootPlaneDecomposition.dense_setOf_injOn_orbitMap_coadjointRepresentation_apply`), so
-every nonempty open subset of `t`, such as an open Weyl chamber, contains an element whose height
-is a Morse function with pairwise distinct critical values
-(`IsRootPlaneDecomposition.exists_mem_isMorse_and_injOn_orbitMap_coadjointRepresentation_apply`).
+hyperplane. For a finite family of nonzero roots, avoiding those hyperplanes and the hyperplanes of
+these differences gives a dense open subset of $`t`
+({forward (full := TauCeti.IsRootPlaneDecomposition.isOpen_setOf_injOn_orbitMap_coadjointRepresentation_apply)}`IsRootPlaneDecomposition.isOpen_setOf_injOn_orbitMap_coadjointRepresentation_apply`,
+{forward (full := TauCeti.IsRootPlaneDecomposition.dense_setOf_injOn_orbitMap_coadjointRepresentation_apply)}`IsRootPlaneDecomposition.dense_setOf_injOn_orbitMap_coadjointRepresentation_apply`),
+so every nonempty open subset of $`t`, such as an open Weyl chamber, contains an element whose
+height is a Morse function with pairwise distinct critical values
+({forward (full := TauCeti.IsRootPlaneDecomposition.exists_mem_isMorse_and_injOn_orbitMap_coadjointRepresentation_apply)}`IsRootPlaneDecomposition.exists_mem_isMorse_and_injOn_orbitMap_coadjointRepresentation_apply`).
 In particular every coadjoint orbit of a compact Lie group carries such a height
-(`Module.Dual.exists_isMorse_and_injOn_orbitMap_coadjointRepresentation_apply`), from the
-root-plane decomposition of `TauCeti.exists_isRootPlaneDecomposition_groupLieAlgebra`. Each critical
-level of such a height contains exactly one critical point, which is what building the orbit from
-the sublevel sets of `f_X` one handle at a time needs.
+({forward}`Module.Dual.exists_isMorse_and_injOn_orbitMap_coadjointRepresentation_apply`), from the
+root-plane decomposition of {name}`TauCeti.exists_isRootPlaneDecomposition_groupLieAlgebra`. Each
+critical level of such a height contains exactly one critical point, which is what building the
+orbit from the sublevel sets of $`f_X` one handle at a time needs.
 
 ## Main results
 
-In the namespace `TauCeti.IsRootPlaneDecomposition`:
+In the namespace {name}`TauCeti.IsRootPlaneDecomposition`:
 
-* `isOpen_setOf_injOn_orbitMap_coadjointRepresentation_apply`,
-  `dense_setOf_injOn_orbitMap_coadjointRepresentation_apply`: the regular elements of `t` whose
-  height has pairwise distinct critical values form an open subset of `t` for a finite
-  root family, dense if all the listed roots are nonzero.
-* `exists_mem_isMorse_and_injOn_orbitMap_coadjointRepresentation_apply`: every nonempty open
-  subset of `t` contains a Morse height with distinct critical values if the roots of nonzero
-  planes are nonzero, even for an infinite index type.
+* {forward (full := TauCeti.IsRootPlaneDecomposition.isOpen_setOf_injOn_orbitMap_coadjointRepresentation_apply)}`isOpen_setOf_injOn_orbitMap_coadjointRepresentation_apply`,
+  {forward (full := TauCeti.IsRootPlaneDecomposition.dense_setOf_injOn_orbitMap_coadjointRepresentation_apply)}`dense_setOf_injOn_orbitMap_coadjointRepresentation_apply`:
+  the regular elements of $`t` whose height has pairwise distinct critical values form an open
+  subset of $`t` for a finite root family, dense if all the listed roots are nonzero.
+* {forward (full := TauCeti.IsRootPlaneDecomposition.exists_mem_isMorse_and_injOn_orbitMap_coadjointRepresentation_apply)}`exists_mem_isMorse_and_injOn_orbitMap_coadjointRepresentation_apply`:
+  every nonempty open subset of $`t` contains a Morse height with distinct critical values if the
+  roots of nonzero planes are nonzero, even for an infinite index type.
 
-In the namespace `Module.Dual`:
+In the namespace {name}`Module.Dual`:
 
-* `exists_isMorse_and_injOn_orbitMap_coadjointRepresentation_apply`: every coadjoint orbit of a
-  compact Lie group carries a Morse height with pairwise distinct critical values.
+* {forward (full := Module.Dual.exists_isMorse_and_injOn_orbitMap_coadjointRepresentation_apply)}`exists_isMorse_and_injOn_orbitMap_coadjointRepresentation_apply`:
+  every coadjoint orbit of a compact Lie group carries a Morse height with pairwise distinct
+  critical values.
 
 ## References
 
-* R. Bott, *An application of the Morse theory to the topology of Lie-groups*, Bull. Soc. Math.
+* R. Bott, _An application of the Morse theory to the topology of Lie-groups_, Bull. Soc. Math.
   France 84 (1956), 251–281.
-* M. Audin, *Torus Actions on Symplectic Manifolds*, 2nd ed., Progress in Mathematics 93,
+* M. Audin, _Torus Actions on Symplectic Manifolds_, 2nd ed., Progress in Mathematics 93,
   Birkhäuser, 2004, Chapter II.
 -/
 
@@ -81,9 +86,9 @@ variable {ν : Module.Dual ℝ (GroupLieAlgebra I G)}
   {ι : Type*} {t : Submodule ℝ (GroupLieAlgebra I G)} {α : ι → Dual ℝ t}
   {F : ι → Submodule ℝ (GroupLieAlgebra I G)} {J : (i : ι) → Module.End ℝ (F i)}
 
-/-- The regular elements of `t` whose height has pairwise distinct critical values are the points
-at which finitely many nonzero continuous functionals on `t` do not vanish: the roots, and the
-differences `X ↦ (μ x - μ y)(X)` for distinct critical points `x` and `y`. -/
+/-- The regular elements of {lean}`t` whose height has pairwise distinct critical values are the
+points at which finitely many nonzero continuous functionals on {lean}`t` do not vanish: the roots,
+and the differences $`X \mapsto (\mu x - \mu y)(X)` for distinct critical points $`x` and $`y`. -/
 private theorem exists_finite_setOf_injOn_eq [Finite ι]
     (hD : IsRootPlaneDecomposition B t α F J) (hα : ∀ i, α i ≠ 0) :
     ∃ s : Set (t →L[ℝ] ℝ), s.Finite ∧ (∀ φ ∈ s, φ ≠ 0) ∧
@@ -135,10 +140,10 @@ private theorem exists_finite_setOf_injOn_eq [Finite ι]
       rw [hD.criticalPoints_eq_preimage_dualAnnihilator (fun i _ ↦ hX i)]
       exact (hinjOn X).2 hX'
 
-/-- **Regular heights with distinct critical values form an open set.** In a root-plane
-decomposition with finitely many roots and for a compact coadjoint orbit, the
-regular elements `X ∈ t` whose height `f_X` takes pairwise distinct values at its critical points
-on the coadjoint orbit of `ν` form an open subset of `t`. -/
+/-- *Regular heights with distinct critical values form an open set.* In a root-plane decomposition
+with finitely many roots and for a compact coadjoint orbit, the regular elements $`X \in t` whose
+height $`f_X` takes pairwise distinct values at its critical points on the coadjoint orbit of
+{lean}`ν` form an open subset of {lean}`t`. -/
 theorem isOpen_setOf_injOn_orbitMap_coadjointRepresentation_apply [Finite ι]
     (hD : IsRootPlaneDecomposition B t α F J) :
     IsOpen {X : t | (∀ i, α i X ≠ 0) ∧
@@ -155,11 +160,12 @@ theorem isOpen_setOf_injOn_orbitMap_coadjointRepresentation_apply [Finite ι]
     convert isOpen_empty using 1
     exact eq_empty_of_forall_notMem fun X ⟨hX, _⟩ ↦ hX i (by simp [hi])
 
-/-- **Regular heights with distinct critical values are dense.** In a root-plane decomposition of
-a Lie algebra with finitely many nonzero roots and for a compact coadjoint orbit, the
-regular elements `X ∈ t` whose height `f_X` takes pairwise distinct values at its critical points
-on the coadjoint orbit of `ν` are dense in `t`. They avoid finitely many hyperplanes of `t`: the
-kernels of the roots and of the differences of distinct critical covectors restricted to `t`. -/
+/-- *Regular heights with distinct critical values are dense.* In a root-plane decomposition of a
+Lie algebra with finitely many nonzero roots and for a compact coadjoint orbit, the regular elements
+$`X \in t` whose height $`f_X` takes pairwise distinct values at its critical points on the
+coadjoint orbit of {lean}`ν` are dense in {lean}`t`. They avoid finitely many hyperplanes of
+{lean}`t`: the kernels of the roots and of the differences of distinct critical covectors restricted
+to {lean}`t`. -/
 theorem dense_setOf_injOn_orbitMap_coadjointRepresentation_apply [Finite ι]
     (hD : IsRootPlaneDecomposition B t α F J) (hα : ∀ i, α i ≠ 0) :
     Dense {X : t | (∀ i, α i X ≠ 0) ∧
@@ -173,11 +179,11 @@ theorem dense_setOf_injOn_orbitMap_coadjointRepresentation_apply [Finite ι]
   simpa using ContinuousLinearMap.dense_setOf_forall_apply_ne_zero
     (f := fun φ : s ↦ (φ : t →L[ℝ] ℝ)) fun φ ↦ hs0 φ φ.property
 
-/-- **Morse heights with distinct critical values in every open set.** In a root-plane
-decomposition and for a compact coadjoint orbit, suppose the root of each nonzero
-plane is nonzero. Every nonempty open subset `U` of `t`, such as an open Weyl chamber, contains an
-element `X` whose height `f_X` is a Morse function on the coadjoint orbit of `ν` taking pairwise
-distinct values at its critical points. -/
+/-- *Morse heights with distinct critical values in every open set.* In a root-plane decomposition
+and for a compact coadjoint orbit, suppose the root of each nonzero plane is nonzero. Every nonempty
+open subset {lean}`U` of {lean}`t`, such as an open Weyl chamber, contains an element $`X` whose
+height $`f_X` is a Morse function on the coadjoint orbit of {lean}`ν` taking pairwise distinct
+values at its critical points. -/
 theorem exists_mem_isMorse_and_injOn_orbitMap_coadjointRepresentation_apply
     (hD : IsRootPlaneDecomposition B t α F J) (hα : ∀ i, F i ≠ ⊥ → α i ≠ 0)
     {U : Set t} (hU : IsOpen U) (hne : U.Nonempty) :
@@ -200,9 +206,10 @@ end TauCeti.IsRootPlaneDecomposition
 
 namespace Module.Dual
 
-/-- **Coadjoint orbits carry Morse heights with distinct critical values.** For a compact Lie
-group `G` and `ν ∈ 𝔤*`, some height `f_X = ⟨μ, X⟩` is a Morse function on the coadjoint orbit
-`G ⧸ G_ν` taking pairwise distinct values at its critical points. -/
+/-- *Coadjoint orbits carry Morse heights with distinct critical values.* For a compact Lie group
+{lean}`G` and $`\nu \in \mathfrak{g}^*`, some height $`f_X = \langle\mu, X\rangle` is a Morse
+function on the coadjoint orbit $`G / G_{\nu}` taking pairwise distinct values at its critical
+points. -/
 theorem exists_isMorse_and_injOn_orbitMap_coadjointRepresentation_apply [CompactSpace G]
     (ν : Module.Dual ℝ (GroupLieAlgebra I G)) :
     ∃ X : GroupLieAlgebra I G,

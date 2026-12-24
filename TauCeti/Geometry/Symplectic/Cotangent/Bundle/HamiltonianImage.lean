@@ -7,36 +7,39 @@ module
 
 public import TauCeti.Geometry.Symplectic.Cotangent.Bundle.Graph
 public import TauCeti.Geometry.Symplectic.Lagrangian.Hamiltonian
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hamiltonian images of the zero section and of exact graphs
 
-On a finite-dimensional manifold `M`, the zero section of the cotangent bundle `T*M` is an exact
-Lagrangian map for the Liouville form `λ`, with primitive `0`, and so is the graph of the
-differential `dk` of a smooth function `k`, with primitive `k`
-(`TauCeti.Geometry.Symplectic.Cotangent.Bundle.Graph`). A Hamiltonian diffeomorphism `φ` of the
-canonical symplectic form `ω = -dλ` pulls `λ` back to `λ + dg` for a smooth function `g` on `T*M`,
-so it carries these to exact Lagrangian maps: the image `φ ∘ 0_M` of the zero section has
-primitive `g ∘ 0_M`
-(`TauCeti.CotangentBundle.exists_isExactLagrangianMap_comp_zeroSection_of_mem_hamiltonianGroup`),
-and the image of the graph of `dk` has primitive `k + g ∘ s_{dk}`
-(`TauCeti.CotangentBundle.exists_isExactLagrangianMap_comp_section_of_mem_hamiltonianGroup`).
+On a finite-dimensional manifold $`M`, the zero section of the cotangent bundle $`T\cdot M` is an
+exact Lagrangian map for the Liouville form $`\lambda`, with primitive $`0`, and so is the graph of
+the differential $`dk` of a smooth function $`k`, with primitive $`k`
+({module}`TauCeti.Geometry.Symplectic.Cotangent.Bundle.Graph`). A Hamiltonian diffeomorphism
+$`\varphi` of the canonical symplectic form $`\omega = -d\lambda` pulls $`\lambda` back to
+$`\lambda + dg` for a smooth function $`g` on $`T\cdot M`, so it carries these to exact Lagrangian
+maps: the image $`\varphi \circ 0_M` of the zero section has primitive $`g \circ 0_M`
+({forward}`TauCeti.CotangentBundle.exists_isExactLagrangianMap_comp_zeroSection_of_mem_hamiltonianGroup`),
+and the image of the graph of $`dk` has primitive $`k + g \circ s_{dk}`
+({forward}`TauCeti.CotangentBundle.exists_isExactLagrangianMap_comp_section_of_mem_hamiltonianGroup`).
 
 The zero section of a closed manifold and its Hamiltonian images are the basic pairs of exact
-Lagrangian Floer theory: the Floer homology of `(0_M, φ(0_M))` computes the homology of `M`.
+Lagrangian Floer theory: the Floer homology of $`(0_M, \varphi(0_M))` computes the homology of $`M`.
 
 ## Main results
 
-* `TauCeti.CotangentBundle.exists_isExactLagrangianMap_comp_zeroSection_of_mem_hamiltonianGroup`:
+* {forward}`TauCeti.CotangentBundle.exists_isExactLagrangianMap_comp_zeroSection_of_mem_hamiltonianGroup`:
   Hamiltonian images of the zero section are exact Lagrangian.
-* `TauCeti.CotangentBundle.exists_isExactLagrangianMap_comp_section_of_mem_hamiltonianGroup`:
+* {forward}`TauCeti.CotangentBundle.exists_isExactLagrangianMap_comp_section_of_mem_hamiltonianGroup`:
   Hamiltonian images of graphs of exact one-forms are exact Lagrangian.
 
 ## References
 
-* Denis Auroux, *A beginner's introduction to Fukaya categories*, arXiv:1301.7056, Section 1.2
+* Denis Auroux, _A beginner's introduction to Fukaya categories_, arXiv:1301.7056, Section 1.2
   and Proposition 1.13.
-* D. McDuff, D. Salamon, *Introduction to Symplectic Topology*, 3rd ed., Oxford, 2017,
+* D. McDuff, D. Salamon, _Introduction to Symplectic Topology_, 3rd ed., Oxford, 2017,
   Section 3.2.
 -/
 
@@ -57,10 +60,11 @@ variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSp
   {φ : CotangentBundle I M ≃ₘ⟮I.prod 𝓘(ℝ, E →L[ℝ] ℝ), I.prod 𝓘(ℝ, E →L[ℝ] ℝ)⟯
     CotangentBundle I M}
 
-/-- **Hamiltonian images of the zero section are exact Lagrangian.** On a finite-dimensional
-manifold `M`, for a Hamiltonian diffeomorphism `φ` of the canonical symplectic form of `T*M`, the
-image `φ ∘ 0_M` of the zero section is an exact Lagrangian map for the Liouville form, with
-primitive `g ∘ 0_M` for a smooth function `g` on `T*M` depending only on `φ`. -/
+/-- *Hamiltonian images of the zero section are exact Lagrangian.* On a finite-dimensional manifold
+{lean}`M`, for a Hamiltonian diffeomorphism {lean}`φ` of the canonical symplectic form of
+$`T\cdot M`, the image $`\varphi \circ 0_M` of the zero section is an exact Lagrangian map for the
+Liouville form, with primitive $`g \circ 0_M` for a smooth function $`g` on $`T\cdot M` depending
+only on {lean}`φ`. -/
 theorem exists_isExactLagrangianMap_comp_zeroSection_of_mem_hamiltonianGroup
     (hφ : φ ∈ SmoothForm.hamiltonianGroup (symplecticForm I M)) :
     ∃ g : CotangentBundle I M → ℝ, ContMDiff (I.prod 𝓘(ℝ, E →L[ℝ] ℝ)) 𝓘(ℝ) ∞ g ∧
@@ -72,11 +76,11 @@ theorem exists_isExactLagrangianMap_comp_zeroSection_of_mem_hamiltonianGroup
     (contMDiff_zeroSection _ _) symplecticForm_eq_neg_mextDerivₗ hφ
   exact ⟨g, hg, by rwa [zero_add] at hL⟩
 
-/-- **Hamiltonian images of graphs of exact one-forms are exact Lagrangian.** On a
-finite-dimensional manifold `M`, for a smooth function `k` on `M` and a Hamiltonian
-diffeomorphism `φ` of the canonical symplectic form of `T*M`, the image under `φ` of the graph of
-`dk` is an exact Lagrangian map for the Liouville form, with primitive `k + g ∘ s_{dk}` for a
-smooth function `g` on `T*M`. -/
+/-- *Hamiltonian images of graphs of exact one-forms are exact Lagrangian.* On a finite-dimensional
+manifold {lean}`M`, for a smooth function {lean}`k` on {lean}`M` and a Hamiltonian diffeomorphism
+{lean}`φ` of the canonical symplectic form of $`T\cdot M`, the image under {lean}`φ` of the graph of
+$`dk` is an exact Lagrangian map for the Liouville form, with primitive $`k + g \circ s_{dk}` for a
+smooth function $`g` on $`T\cdot M`. -/
 theorem exists_isExactLagrangianMap_comp_section_of_mem_hamiltonianGroup
     (k : SmoothForm I M ℝ 0) (hφ : φ ∈ SmoothForm.hamiltonianGroup (symplecticForm I M)) :
     ∃ g : CotangentBundle I M → ℝ, ContMDiff (I.prod 𝓘(ℝ, E →L[ℝ] ℝ)) 𝓘(ℝ) ∞ g ∧

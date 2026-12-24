@@ -9,86 +9,98 @@ public import TauCeti.Geometry.Symplectic.BottSamelson.Image
 public import TauCeti.Geometry.Symplectic.Coadjoint.ComplexProjectiveSpace.Hyperplane
 public import TauCeti.Geometry.Symplectic.Hamiltonian.EquivariantMomentMap.Prod
 public import TauCeti.Geometry.Symplectic.Manifold.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The ambient Hamiltonian `U(3)`-space of the word `121` Bott–Samelson variety
+# The ambient Hamiltonian $`U(3)`-space of the word $`121` Bott–Samelson variety
 
-The Bott–Samelson variety of the word `121`,
+The Bott–Samelson variety of the word $`121`,
 
-`X = {(L₁, P, L) | L₁ ⊆ P₀, L₁ ⊆ P, L ⊆ P}`,
+$`X = \{(L_1, P, L) \mid L_1 \subseteq P_0, L_1 \subseteq P, L \subseteq P\}`,
 
-with `L₁, L` lines and `P` a plane of `ℂ³` and `P₀ = span(e₀, e₁)`, lies in the product of three
-coadjoint orbits of `U(3)`: two copies of the orbit of rank-one projectors, the lines, and between
-them the orbit of rank-two projectors, the planes. This file builds that ambient product as a
-Hamiltonian `U(3)`-space and computes the moment map of the diagonal torus on it.
+with $`L_1, L` lines and $`P` a plane of $`\mathbb{C}^3` and $`P_0 = \operatorname{span}(e_0, e_1)`,
+lies in the product of three coadjoint orbits of $`U(3)`: two copies of the orbit of rank-one
+projectors, the lines, and between them the orbit of rank-two projectors, the planes. This file
+builds that ambient product as a Hamiltonian $`U(3)`-space and computes the moment map of the
+diagonal torus on it.
 
-Model the lines by `CP²` (`TauCeti.ComplexProjectiveSpace 2`) and the planes by `CP²` too, through
-the passage from a line `L'` to the plane `P = L'^⊥`. Identify `𝔲(3)*` with the Hermitian matrices
-by `⟨H, X⟩ = -i tr(H X)`. The Kirillov–Kostant–Souriau forms of the two orbits are then
-`σ₁ = -2π ω_FS` on the lines, with moment map `L ↦ ⟨Π_L, ·⟩`
-(`TauCeti.ComplexProjectiveSpace.isEquivariantMomentMap_unitaryGroupMomentMap`), and
-`σ₂ = +2π ω_FS` on the planes, with moment map `L' ↦ ⟨Π_(L'^⊥), ·⟩`
-(`TauCeti.ComplexProjectiveSpace.isEquivariantMomentMap_unitaryGroupOrthogonalMomentMap`). For
-weights `a, b, c` the **ambient form** on `CP² × CP² × CP²` is
+Model the lines by $`CP^2` ({lean}`TauCeti.ComplexProjectiveSpace 2`) and the planes by $`CP^2` too,
+through the passage from a line $`L'` to the plane $`P = L'^{\perp}`. Identify $`\mathfrak{u}(3)^*`
+with the Hermitian matrices by $`\langle H, X\rangle = -i tr(H X)`. The Kirillov–Kostant–Souriau
+forms of the two orbits are then $`\sigma_1 = -2\pi \omega_{FS}` on the lines, with moment map
+$`L \mapsto \langle\Pi_L, \cdot\rangle`
+({name}`TauCeti.ComplexProjectiveSpace.isEquivariantMomentMap_unitaryGroupMomentMap`), and
+$`\sigma_2 = +2\pi \omega_{FS}` on the planes, with moment map
+$`L' \mapsto \langle\Pi_{L'^{\perp}}, \cdot\rangle`
+({name}`TauCeti.ComplexProjectiveSpace.isEquivariantMomentMap_unitaryGroupOrthogonalMomentMap`). For
+weights $`a, b, c` the *ambient form* on $`CP^2 \times CP^2 \times CP^2` is
 
-`a σ₁ + b σ₂ + c σ₁` (`TauCeti.BottSamelson.ambientForm`),
+$`a \sigma_1 + b \sigma_2 + c \sigma_1` ({forward}`TauCeti.BottSamelson.ambientForm`),
 
 the product of the weighted forms of the three factors. It is symplectic when no weight vanishes
-(`TauCeti.BottSamelson.isSymplectic_ambientForm`). The diagonal action of `U(3)` preserves it, and
-its moment map is the covector of the Hermitian matrix `a Π_{L₁} + b Π_P + c Π_L`,
+({forward}`TauCeti.BottSamelson.isSymplectic_ambientForm`). The diagonal action of $`U(3)` preserves
+it, and its moment map is the covector of the Hermitian matrix $`a \Pi_{L_1} + b \Pi_P + c \Pi_L`,
 
-`H(L₁, L', L) = a ⟨Π_{L₁}, ·⟩ + b ⟨Π_(L'^⊥), ·⟩ + c ⟨Π_L, ·⟩`
+$`H(L_1, L', L) = a \langle\Pi_{L_1}, \cdot\rangle + b \langle\Pi_{L'^{\perp}}, \cdot\rangle + c \langle\Pi_L, \cdot\rangle`
 
-(`TauCeti.BottSamelson.ambientMomentMap`), a coadjoint-equivariant moment map
-(`TauCeti.BottSamelson.isEquivariantMomentMap_ambientMomentMap`). Weighted moment maps are moment
-maps of weighted forms (`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.smul`), and the moment map
-of a product with the diagonal action is the sum
-(`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.prod`).
+({forward}`TauCeti.BottSamelson.ambientMomentMap`), a coadjoint-equivariant moment map
+({forward}`TauCeti.BottSamelson.isEquivariantMomentMap_ambientMomentMap`). Weighted moment maps are
+moment maps of weighted forms ({name}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.smul`), and the
+moment map of a product with the diagonal action is the sum
+({name}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.prod`).
 
-**The diagonal torus.** Restricted to the Lie algebra of the diagonal torus of `U(3)`, in the
-coordinates `θ` of `i diag(θ)`, the moment covector of a line is the projector diagonal of the line
-(`TauCeti.ComplexProjectiveSpace.unitaryTorusRestriction_unitaryMomentMap`), and that of `L'` is the
-projector diagonal of the plane `L'^⊥`. So the torus moment map of the ambient space is the
-diagonal of `H`, the weighted moment map `TauCeti.BottSamelson.moment` of the triple of subspaces
-`(L₁, L'^⊥, L)` (`TauCeti.BottSamelson.unitaryTorusRestriction_ambientMomentMap`):
+*The diagonal torus.* Restricted to the Lie algebra of the diagonal torus of $`U(3)`, in the
+coordinates $`\theta` of $`i \operatorname{diag}(\theta)`, the moment covector of a line is the
+projector diagonal of the line
+({name}`TauCeti.ComplexProjectiveSpace.unitaryTorusRestriction_unitaryMomentMap`), and that of $`L'`
+is the projector diagonal of the plane $`L'^{\perp}`. So the torus moment map of the ambient space
+is the diagonal of $`H`, the weighted moment map {name}`TauCeti.BottSamelson.moment` of the triple
+of subspaces $`(L_1, L'^{\perp}, L)`
+({forward}`TauCeti.BottSamelson.unitaryTorusRestriction_ambientMomentMap`):
 
-`μ(L₁, L', L) = a diag(Π_{L₁}) + b diag(Π_(L'^⊥)) + c diag(Π_L) ∈ ℝ³`.
+$`\mu(L_1, L', L) = a \operatorname{diag}(\Pi_{L_1}) + b \operatorname{diag}(\Pi_{L'^{\perp}}) + c \operatorname{diag}(\Pi_L) \in \mathbb{R}^3`.
 
-With the convention `ι_(ξ_M) ω = d⟨μ, ξ⟩`, for every `θ ∈ ℝ³` the function
-`x ↦ ∑ₖ θₖ μ(x)ₖ` is a Hamiltonian of the fundamental vector field of `i diag(θ)` for the ambient
-form (`TauCeti.BottSamelson.isHamiltonianVectorField_ambientForm_unitaryTorusLieMap`). On the
-incidence locus
-`L₁ ⊆ P₀, L₁ ⊆ L'^⊥, L ⊆ L'^⊥`, the triples of `X`, the values of `μ` for nonnegative weights form
-exactly the hexagon `TauCeti.BottSamelson.momentPolygon`
-(`TauCeti.BottSamelson.ambient_moment_range`), by the computation of the moment image of `X` in
-`TauCeti.Geometry.Symplectic.BottSamelson.Image`.
+With the convention $`\iota_{\xi_M} \omega = d\langle\mu, \xi\rangle`, for every
+$`\theta \in \mathbb{R}^3` the function $`x \mapsto \sum_k \theta_k \mu(x)_k` is a Hamiltonian of
+the fundamental vector field of $`i \operatorname{diag}(\theta)` for the ambient form
+({forward}`TauCeti.BottSamelson.isHamiltonianVectorField_ambientForm_unitaryTorusLieMap`). On the
+incidence locus $`L_1 \subseteq P_0, L_1 \subseteq L'^{\perp}, L \subseteq L'^{\perp}`, the triples
+of $`X`, the values of $`\mu` for nonnegative weights form exactly the hexagon
+{name}`TauCeti.BottSamelson.momentPolygon` ({forward}`TauCeti.BottSamelson.ambient_moment_range`),
+by the computation of the moment image of $`X` in
+{module}`TauCeti.Geometry.Symplectic.BottSamelson.Image`.
 
-The restriction of the ambient form to `X` itself and its nondegeneracy there are in
-`TauCeti.Geometry.Symplectic.BottSamelson.Restriction`.
+The restriction of the ambient form to $`X` itself and its nondegeneracy there are in
+{module -checked}`TauCeti.Geometry.Symplectic.BottSamelson.Restriction`.
 
 ## Main definitions
 
-* `TauCeti.BottSamelson.ambientForm`: the form `a σ₁ + b σ₂ + c σ₁` on `CP² × CP² × CP²`.
-* `TauCeti.BottSamelson.ambientMomentMap`: its moment map `⟨a Π_{L₁} + b Π_(L'^⊥) + c Π_L, ·⟩` for
-  the diagonal action of `U(3)`.
+* {forward}`TauCeti.BottSamelson.ambientForm`: the form $`a \sigma_1 + b \sigma_2 + c \sigma_1` on
+  $`CP^2 \times CP^2 \times CP^2`.
+* {forward}`TauCeti.BottSamelson.ambientMomentMap`: its moment map
+  $`\langle a \Pi_{L_1} + b \Pi_{L'^{\perp}} + c \Pi_L, \cdot\rangle` for the diagonal action of
+  $`U(3)`.
 
 ## Main results
 
-* `TauCeti.BottSamelson.isEquivariantMomentMap_ambientMomentMap`: the diagonal action of `U(3)` is
-  Hamiltonian with this coadjoint-equivariant moment map.
-* `TauCeti.BottSamelson.mpullback_smul_ambientForm`: it preserves the ambient form.
-* `TauCeti.BottSamelson.isSymplectic_ambientForm`: for nonzero weights the ambient form is
+* {forward}`TauCeti.BottSamelson.isEquivariantMomentMap_ambientMomentMap`: the diagonal action of
+  $`U(3)` is Hamiltonian with this coadjoint-equivariant moment map.
+* {forward}`TauCeti.BottSamelson.mpullback_smul_ambientForm`: it preserves the ambient form.
+* {forward}`TauCeti.BottSamelson.isSymplectic_ambientForm`: for nonzero weights the ambient form is
   symplectic.
-* `TauCeti.BottSamelson.unitaryTorusRestriction_ambientMomentMap`,
-  `TauCeti.BottSamelson.isHamiltonianVectorField_ambientForm_unitaryTorusLieMap`: the moment map of
-  the diagonal torus is the weighted moment map `TauCeti.BottSamelson.moment`.
-* `TauCeti.BottSamelson.ambient_moment_range`: on the incidence locus its image is the hexagon.
+* {forward}`TauCeti.BottSamelson.unitaryTorusRestriction_ambientMomentMap`,
+  {forward}`TauCeti.BottSamelson.isHamiltonianVectorField_ambientForm_unitaryTorusLieMap`: the
+  moment map of the diagonal torus is the weighted moment map {name}`TauCeti.BottSamelson.moment`.
+* {forward}`TauCeti.BottSamelson.ambient_moment_range`: on the incidence locus its image is the
+  hexagon.
 
 ## References
 
-* L. Escobar, *Brick manifolds and toric varieties of brick polytopes*, Electron. J. Combin. 23
+* L. Escobar, _Brick manifolds and toric varieties of brick polytopes_, Electron. J. Combin. 23
   (2016), §3.2 and §4.1 (Bott–Samelson varieties inside products of Grassmannians).
-* A. Cannas da Silva, *Lectures on Symplectic Geometry*, Lecture Notes in Mathematics 1764,
+* A. Cannas da Silva, _Lectures on Symplectic Geometry_, Lecture Notes in Mathematics 1764,
   Springer, 2001, Lectures 22 and 23 (moment maps of products and of coadjoint orbits).
 -/
 
@@ -111,11 +123,12 @@ variable (a b c : ℝ)
 
 /-! ### The ambient form and its moment map -/
 
-/-- The **ambient form** `a σ₁ + b σ₂ + c σ₁` on `CP² × CP² × CP²`: the product of `a (-2π ω_FS)`,
-`b (2π ω_FS)` and `c (-2π ω_FS)`. The first and last factors model the lines `L₁` and `L` of `ℂ³`
-with the Kirillov–Kostant–Souriau form `σ₁ = -2π ω_FS` of the orbit of rank-one projectors, and the
-middle factor models the planes `P = L'^⊥` with the Kirillov–Kostant–Souriau form `σ₂ = 2π ω_FS` of
-the orbit of rank-two projectors. -/
+/-- The *ambient form* $`a \sigma_1 + b \sigma_2 + c \sigma_1` on $`CP^2 \times CP^2 \times CP^2`:
+the product of $`a (-2\pi \omega_{FS})`, $`b (2\pi \omega_{FS})` and $`c (-2\pi \omega_{FS})`. The
+first and last factors model the lines $`L_1` and $`L` of $`\mathbb{C}^3` with the
+Kirillov–Kostant–Souriau form $`\sigma_1 = -2\pi \omega_{FS}` of the orbit of rank-one projectors,
+and the middle factor models the planes $`P = L'^{\perp}` with the Kirillov–Kostant–Souriau form
+$`\sigma_2 = 2\pi \omega_{FS}` of the orbit of rank-two projectors. -/
 def ambientForm :
     SmoothTwoForm (𝓘(ℝ, Fin 2 → ℂ).prod (𝓘(ℝ, Fin 2 → ℂ).prod 𝓘(ℝ, Fin 2 → ℂ)))
       (ComplexProjectiveSpace 2 × ComplexProjectiveSpace 2 × ComplexProjectiveSpace 2) :=
@@ -130,10 +143,11 @@ theorem ambientForm_def :
           (c • (-(2 * Real.pi)) • fubiniStudyForm 2)) :=
   (rfl)
 
-/-- The **ambient moment map** of the diagonal action of `U(3)` on `CP² × CP² × CP²`: the point
-`(L₁, L', L)` goes to the covector `⟨a Π_{L₁} + b Π_(L'^⊥) + c Π_L, ·⟩`, read on the Lie algebra
-of the Lie group `U(3)`. It is a coadjoint-equivariant moment map for the ambient form
-(`TauCeti.BottSamelson.isEquivariantMomentMap_ambientMomentMap`). -/
+/-- The *ambient moment map* of the diagonal action of $`U(3)` on $`CP^2 \times CP^2 \times CP^2`:
+the point $`(L_1, L', L)` goes to the covector
+$`\langle a \Pi_{L_1} + b \Pi_{L'^{\perp}} + c \Pi_L, \cdot\rangle`, read on the Lie algebra of the
+Lie group $`U(3)`. It is a coadjoint-equivariant moment map for the ambient form
+({forward}`TauCeti.BottSamelson.isEquivariantMomentMap_ambientMomentMap`). -/
 def ambientMomentMap
     (x : ComplexProjectiveSpace 2 × ComplexProjectiveSpace 2 × ComplexProjectiveSpace 2) :
     Dual ℝ (GroupLieAlgebra (Unitary.model (Matrix (Fin 3) (Fin 3) ℂ)) (unitaryGroup (Fin 3) ℂ)) :=
@@ -148,8 +162,8 @@ theorem ambientMomentMap_def
         (b • unitaryGroupOrthogonalMomentMap 2 x.2.1 + c • unitaryGroupMomentMap 2 x.2.2) :=
   (rfl)
 
-/-- The ambient moment map pairs `ξ` with `(L₁, L', L)` as the weighted moment covectors of the
-three factors pair with the skew-Hermitian matrix of `ξ`. -/
+/-- The ambient moment map pairs {lean}`ξ` with $`(L_1, L', L)` as the weighted moment covectors of
+the three factors pair with the skew-Hermitian matrix of {lean}`ξ`. -/
 @[simp]
 theorem ambientMomentMap_apply
     (x : ComplexProjectiveSpace 2 × ComplexProjectiveSpace 2 × ComplexProjectiveSpace 2)
@@ -160,18 +174,20 @@ theorem ambientMomentMap_apply
           c * unitaryMomentMap 2 x.2.2 (unitaryLieAlgebraEquiv (Fin 3) ξ)) := by
   simp [ambientMomentMap_def]
 
-/-- **The ambient space is a Hamiltonian `U(3)`-space.** For the diagonal action of `U(3)` on
-`CP² × CP² × CP²`, the map `(L₁, L', L) ↦ ⟨a Π_{L₁} + b Π_(L'^⊥) + c Π_L, ·⟩` is a
-coadjoint-equivariant moment map for the form `a σ₁ + b σ₂ + c σ₁`. -/
+/-- *The ambient space is a Hamiltonian $`U(3)`-space.* For the diagonal action of $`U(3)` on
+$`CP^2 \times CP^2 \times CP^2`, the map
+$`(L_1, L', L) \mapsto \langle a \Pi_{L_1} + b \Pi_{L'^{\perp}} + c \Pi_L, \cdot\rangle` is a
+coadjoint-equivariant moment map for the form $`a \sigma_1 + b \sigma_2 + c \sigma_1`. -/
 theorem isEquivariantMomentMap_ambientMomentMap :
     (ambientForm a b c).IsEquivariantMomentMap (ambientMomentMap a b c) :=
   (isEquivariantMomentMap_unitaryGroupMomentMap.smul a).prod
     ((isEquivariantMomentMap_unitaryGroupOrthogonalMomentMap.smul b).prod
       (isEquivariantMomentMap_unitaryGroupMomentMap.smul c))
 
-/-- **`U(3)` acts by symplectomorphisms of the ambient form**: for every unitary matrix `A`, the
-diagonal action `x ↦ A • x` on `CP² × CP² × CP²` pulls `a σ₁ + b σ₂ + c σ₁` back to itself, since
-`A` preserves the Fubini–Study form of each factor. -/
+/-- *$`U(3)` acts by symplectomorphisms of the ambient form*: for every unitary matrix {lean}`A`,
+the diagonal action $`x \mapsto A \cdot x` on $`CP^2 \times CP^2 \times CP^2` pulls
+$`a \sigma_1 + b \sigma_2 + c \sigma_1` back to itself, since {lean}`A` preserves the Fubini–Study
+form of each factor. -/
 @[simp]
 theorem mpullback_smul_ambientForm (A : unitaryGroup (Fin 3) ℂ) :
     SmoothForm.mpullback (A • ·) (contMDiff_const_smul A) (ambientForm a b c) =
@@ -184,8 +200,8 @@ theorem mpullback_smul_ambientForm (A : unitaryGroup (Fin 3) ℂ) :
   simp only [map_smul, mpullback_smul_fubiniStudyForm, ambientForm_def]
 
 variable {a b c} in
-/-- **The ambient form is symplectic for nonzero weights**, as the product of nonzero multiples of
-the symplectic form `ω_FS` of `CP²`. -/
+/-- *The ambient form is symplectic for nonzero weights*, as the product of nonzero multiples of
+the symplectic form $`\omega_{FS}` of $`CP^2`. -/
 theorem isSymplectic_ambientForm (ha : a ≠ 0) (hb : b ≠ 0) (hc : c ≠ 0) :
     (ambientForm a b c).IsSymplectic := by
   have h₂ : 2 * Real.pi ≠ 0 := by positivity
@@ -195,10 +211,11 @@ theorem isSymplectic_ambientForm (ha : a ≠ 0) (hb : b ≠ 0) (hc : c ≠ 0) :
 
 /-! ### The moment map of the diagonal torus -/
 
-/-- **The torus moment map of the ambient space is the weighted moment map of the three
-subspaces.** Restricted to the Lie algebra of the diagonal torus of `U(3)`, in the coordinates `θ`
-of `i diag(θ)`, the ambient moment map at `(L₁, L', L)` is the diagonal
-`a diag(Π_{L₁}) + b diag(Π_(L'^⊥)) + c diag(Π_L)` of the Hermitian matrix of the moment covector. -/
+/-- *The torus moment map of the ambient space is the weighted moment map of the three subspaces.*
+Restricted to the Lie algebra of the diagonal torus of $`U(3)`, in the coordinates $`\theta` of
+$`i \operatorname{diag}(\theta)`, the ambient moment map at $`(L_1, L', L)` is the diagonal
+$`a \operatorname{diag}(\Pi_{L_1}) + b \operatorname{diag}(\Pi_{L'^{\perp}}) + c \operatorname{diag}(\Pi_L)`
+of the Hermitian matrix of the moment covector. -/
 theorem unitaryTorusRestriction_ambientMomentMap
     (x : ComplexProjectiveSpace 2 × ComplexProjectiveSpace 2 × ComplexProjectiveSpace 2) :
     unitaryTorusRestriction (Fin 3)
@@ -213,10 +230,11 @@ theorem unitaryTorusRestriction_ambientMomentMap
     simp
   simp [h, moment_def, add_assoc]
 
-/-- **The moment map of the diagonal torus on the ambient space.** For `θ ∈ ℝ³`, the function
-`(L₁, L', L) ↦ ∑ₖ θₖ μ(L₁, L'^⊥, L)ₖ`, for the weighted moment map `μ` of the three subspaces, is
-a Hamiltonian of the fundamental vector field of `i diag(θ)` for the form `a σ₁ + b σ₂ + c σ₁`,
-with the convention `ι_(ξ_M) ω = d⟨μ, ξ⟩`. -/
+/-- *The moment map of the diagonal torus on the ambient space.* For $`\theta \in \mathbb{R}^3`, the
+function $`(L_1, L', L) \mapsto \sum_k \theta_k \mu(L_1, L'^{\perp}, L)_k`, for the weighted moment
+map $`\mu` of the three subspaces, is a Hamiltonian of the fundamental vector field of
+$`i \operatorname{diag}(\theta)` for the form $`a \sigma_1 + b \sigma_2 + c \sigma_1`, with the
+convention $`\iota_{\xi_M} \omega = d\langle\mu, \xi\rangle`. -/
 theorem isHamiltonianVectorField_ambientForm_unitaryTorusLieMap (θ : Fin 3 → ℝ) :
     (ambientForm a b c).IsHamiltonianVectorField
       (fun x ↦ ∑ k, θ k * moment a b c (homeomorphFiniteGrassmannian 2 x.1).toEuclidean
@@ -232,10 +250,11 @@ theorem isHamiltonianVectorField_ambientForm_unitaryTorusLieMap (θ : Fin 3 → 
   rw [← unitaryTorusRestriction_ambientMomentMap, ← apply_unitaryTorusLieMap]
   simp
 
-/-- **The torus moment image of the incidence locus is the hexagon.** For nonnegative weights, the
-values of the weighted moment map of `(L₁, L'^⊥, L)` at the points `(L₁, L', L)` of the ambient
-space with `L₁ ⊆ P₀`, `L₁ ⊆ L'^⊥` and `L ⊆ L'^⊥`, the triples of the Bott–Samelson variety of the
-word `121`, form exactly the hexagon `TauCeti.BottSamelson.momentPolygon`. -/
+/-- *The torus moment image of the incidence locus is the hexagon.* For nonnegative weights, the
+values of the weighted moment map of $`(L_1, L'^{\perp}, L)` at the points $`(L_1, L', L)` of the
+ambient space with $`L_1 \subseteq P_0`, $`L_1 \subseteq L'^{\perp}` and $`L \subseteq L'^{\perp}`,
+the triples of the Bott–Samelson variety of the word $`121`, form exactly the hexagon
+{name}`TauCeti.BottSamelson.momentPolygon`. -/
 theorem ambient_moment_range {a b c : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b) (hc : 0 ≤ c) :
     {m | ∃ x : ComplexProjectiveSpace 2 × ComplexProjectiveSpace 2 × ComplexProjectiveSpace 2,
       (homeomorphFiniteGrassmannian 2 x.1).toEuclidean ≤ initialPlane ∧

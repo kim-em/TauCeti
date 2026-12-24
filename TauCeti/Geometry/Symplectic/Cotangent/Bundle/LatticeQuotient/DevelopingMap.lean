@@ -7,53 +7,59 @@ module
 
 public import TauCeti.Geometry.Symplectic.Cotangent.Bundle.LatticeQuotient.ActionAngle
 public import TauCeti.Geometry.Manifold.MFDeriv.Matrix
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Developing maps and action coordinates of the torus bundle of an exact coframe
 
-Let `B` be a boundaryless manifold modelled on a finite-dimensional real space, let `p ≠ 0`, and
-let `a : B → ℝ^ι` be a smooth map all of whose differentials are bijective. The one-forms
-`α_i = p • d a_i` (`TauCeti.CotangentBundle.developingForm`) are closed and form a global frame of
-the cotangent bundle (`TauCeti.CotangentBundle.isLocalFrameOn_developingForm`). They are the
-period one-forms of the lattice `Λ ⊆ T*B` that they span over `ℤ`, and `T*B/Λ` is the regular
-Lagrangian torus fibration `TauCeti.CotangentBundle.LatticeQuotient`. The map `a` is its
-*developing map*: it gives the actions of the action–angle chart
-`TauCeti.CotangentBundle.LatticeQuotient.actionAngleChart`, which is injective exactly when `a`
-is.
+Let $`B` be a boundaryless manifold modelled on a finite-dimensional real space, let $`p \ne 0`, and
+let $`a : B \to \mathbb{R}^{\iota}` be a smooth map all of whose differentials are bijective. The
+one-forms $`\alpha_i = p \cdot d a_i` ({forward}`TauCeti.CotangentBundle.developingForm`) are closed
+and form a global frame of the cotangent bundle
+({forward}`TauCeti.CotangentBundle.isLocalFrameOn_developingForm`). They are the period one-forms of
+the lattice $`\Lambda \subseteq T\cdot B` that they span over $`\mathbb{Z}`, and $`T\cdot B/\Lambda`
+is the regular Lagrangian torus fibration {name}`TauCeti.CotangentBundle.LatticeQuotient`. The map
+$`a` is its _developing map_: it gives the actions of the action–angle chart
+{name}`TauCeti.CotangentBundle.LatticeQuotient.actionAngleChart`, which is injective exactly when
+$`a` is.
 
-Conversely, take any frame `α` of `T*B` with `α_i = p • d a_i` for a map `a`; then the
-differentials of `a` are bijective (`TauCeti.CotangentBundle.LatticeQuotient.bijective_mfderiv`).
-Functions `J : B → ℝ^ι` whose differentials, scaled by `p`, lie in the lattice `Λ` at every point
-are the candidates for global action coordinates of `T*B/Λ`. On a preconnected base they are
-integral affine functions of the developing map:
+Conversely, take any frame $`\alpha` of $`T\cdot B` with $`\alpha_i = p \cdot d a_i` for a map $`a`;
+then the differentials of $`a` are bijective
+({forward}`TauCeti.CotangentBundle.LatticeQuotient.bijective_mfderiv`). Functions
+$`J : B \to \mathbb{R}^{\iota}` whose differentials, scaled by $`p`, lie in the lattice $`\Lambda`
+at every point are the candidates for global action coordinates of $`T\cdot B/\Lambda`. On a
+preconnected base they are integral affine functions of the developing map:
 
-`J = N a + b`, with `N` an integer matrix and `b` a constant vector
+$`J = N a + b`, with $`N` an integer matrix and $`b` a constant vector
 
-(`TauCeti.CotangentBundle.LatticeQuotient.exists_eq_mulVec_add_of_mem_span`). This is the
-basis-change indeterminacy of global action coordinates. In particular `J` is constant on the
-fibres of `a` (`TauCeti.CotangentBundle.LatticeQuotient.apply_eq_apply_of_mem_span`), so when `a`
-is not injective no such `J` is injective
-(`TauCeti.CotangentBundle.LatticeQuotient.not_injective_of_mem_span`). So exactness of the period
-forms does not suffice for global action coordinates onto an open subset of `ℝ^ι`: the developing
-map must also be injective. An explicit example is in
-`TauCeti.Geometry.Symplectic.Cotangent.Bundle.LatticeQuotient.PolarRectangle`.
+({forward}`TauCeti.CotangentBundle.LatticeQuotient.exists_eq_mulVec_add_of_mem_span`). This is the
+basis-change indeterminacy of global action coordinates. In particular $`J` is constant on the
+fibres of $`a` ({forward}`TauCeti.CotangentBundle.LatticeQuotient.apply_eq_apply_of_mem_span`), so
+when $`a` is not injective no such $`J` is injective
+({forward}`TauCeti.CotangentBundle.LatticeQuotient.not_injective_of_mem_span`). So exactness of the
+period forms does not suffice for global action coordinates onto an open subset of
+$`\mathbb{R}^{\iota}`: the developing map must also be injective. An explicit example is in
+{module -checked}`TauCeti.Geometry.Symplectic.Cotangent.Bundle.LatticeQuotient.PolarRectangle`.
 
 ## Main definitions
 
-* `TauCeti.CotangentBundle.developingForm p a i`: the one-form `p • d a_i`.
+* {forward}`TauCeti.CotangentBundle.developingForm` applied to $`p`, $`a` and $`i`: the one-form
+  $`p \cdot d a_i`.
 
 ## Main results
 
-* `TauCeti.CotangentBundle.isLocalFrameOn_developingForm`: the forms `p • d a_i` are a global
-  frame of `T*B` when the differentials of `a` are bijective.
-* `TauCeti.CotangentBundle.LatticeQuotient.exists_eq_mulVec_add_of_mem_span`: functions whose
-  differentials lie in the lattice are integral affine functions of the developing map.
-* `TauCeti.CotangentBundle.LatticeQuotient.not_injective_of_mem_span`: when the developing map is
-  not injective, neither is any such function.
+* {forward}`TauCeti.CotangentBundle.isLocalFrameOn_developingForm`: the forms $`p \cdot d a_i` are a
+  global frame of $`T\cdot B` when the differentials of $`a` are bijective.
+* {forward}`TauCeti.CotangentBundle.LatticeQuotient.exists_eq_mulVec_add_of_mem_span`: functions
+  whose differentials lie in the lattice are integral affine functions of the developing map.
+* {forward}`TauCeti.CotangentBundle.LatticeQuotient.not_injective_of_mem_span`: when the developing
+  map is not injective, neither is any such function.
 
 ## References
 
-* J. J. Duistermaat, *On global action-angle coordinates*, Comm. Pure Appl. Math. 33 (1980),
+* J. J. Duistermaat, _On global action-angle coordinates_, Comm. Pure Appl. Math. 33 (1980),
   687–706 (the period lattice, its developing map and the obstructions to global action–angle
   coordinates).
 -/
@@ -75,16 +81,17 @@ variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSp
 
 /-! ### The developing coframe -/
 
-/-- The **developing coframe** of a smooth map `a : B → ℝ^ι`: the one-forms `p • d a_i`. When the
-differentials of `a` are bijective, these forms are a global frame of `T*B`
-(`TauCeti.CotangentBundle.isLocalFrameOn_developingForm`), the exact period one-forms of a lattice
-whose torus bundle has developing map `a`. -/
+/-- The *developing coframe* of a smooth map $`a : B \to \mathbb{R}^{\iota}`: the one-forms
+$`p \cdot d a_i`. When the differentials of {lean}`a` are bijective, these forms are a global frame
+of $`T\cdot B` ({forward}`TauCeti.CotangentBundle.isLocalFrameOn_developingForm`), the exact period
+one-forms of a lattice whose torus bundle has developing map {lean}`a`. -/
 def developingForm (p : ℝ) (a : C^∞⟮I, B; 𝓘(ℝ, ι → ℝ), ι → ℝ⟯) (i : ι) : SmoothForm I B ℝ 1 :=
   p • mextDerivₗ I 0 (SmoothForm.ofFunction
     (⟨ContinuousLinearMap.proj (R := ℝ) (φ := fun _ : ι ↦ ℝ) i ∘ a,
       (ContinuousLinearMap.proj i).contMDiff.comp a.contMDiff⟩ : C^∞⟮I, B; 𝓘(ℝ, ℝ), ℝ⟯))
 
-/-- The developing form `p • d a_i` takes the value `p * (da_x v)_i` on a tangent vector `v`. -/
+/-- The developing form $`p \cdot d a_i` takes the value $`p \cdot (da_x(v))_i` on a tangent vector
+{lean}`v`. -/
 theorem degreeOneEquiv_developingForm_apply (p : ℝ) (a : C^∞⟮I, B; 𝓘(ℝ, ι → ℝ), ι → ℝ⟯) (i : ι)
     (x : B) (v : TangentSpace I x) :
     SmoothForm.degreeOneEquiv (developingForm p a i) x v =
@@ -102,8 +109,9 @@ theorem degreeOneEquiv_developingForm_apply (p : ℝ) (a : C^∞⟮I, B; 𝓘(�
       -- `rfl`: the tangent space of `ℝ^ι` at `a x` is `ℝ^ι` itself, and `proj i` evaluates at `i`.
       rfl)
 
-/-- The developing form `p • d a_i` evaluates the one-element family `![v]` to `p * (da_x v)_i`;
-this is the simp normal form of `degreeOneEquiv_developingForm_apply`. -/
+/-- The developing form $`p \cdot d a_i` evaluates the one-element family {lean}`![v]` to
+$`p \cdot (da_x(v))_i`; this is the simp normal form of {name}`degreeOneEquiv_developingForm_apply`.
+-/
 @[simp]
 theorem developingForm_apply_vec (p : ℝ) (a : C^∞⟮I, B; 𝓘(ℝ, ι → ℝ), ι → ℝ⟯) (i : ι) (x : B)
     (v : TangentSpace I x) :
@@ -117,8 +125,8 @@ theorem isClosed_developingForm (p : ℝ) (a : C^∞⟮I, B; 𝓘(ℝ, ι → �
     (SmoothForm.isClosed_iff_mextDerivₗ_eq_zero _).1 (SmoothForm.isClosed_mextDerivₗ _),
     smul_zero]
 
-/-- **The developing coframe is a frame.** If the differentials of `a` are bijective and `p ≠ 0`,
-the forms `p • d a_i` are a global frame of the cotangent bundle. -/
+/-- *The developing coframe is a frame.* If the differentials of {lean}`a` are bijective and
+$`p \ne 0`, the forms $`p \cdot d a_i` are a global frame of the cotangent bundle. -/
 theorem isLocalFrameOn_developingForm {p : ℝ} (hp : p ≠ 0) {a : C^∞⟮I, B; 𝓘(ℝ, ι → ℝ), ι → ℝ⟯}
     (hda : ∀ x, Bijective (mfderiv I 𝓘(ℝ, ι → ℝ) a x)) :
     IsLocalFrameOn I (E →L[ℝ] ℝ) ∞
@@ -158,7 +166,7 @@ variable {α : ι → SmoothForm I B ℝ 1}
 /-! ### Action coordinates -/
 
 include hα in
-/-- The developing map of a frame `α_i = p • d a_i` has bijective differentials. -/
+/-- The developing map of a frame $`\alpha_i = p \cdot d a_i` has bijective differentials. -/
 theorem bijective_mfderiv [FiniteDimensional ℝ E]
     (hαa : ∀ i x v, SmoothForm.degreeOneEquiv (α i) x v = p * mfderiv I 𝓘(ℝ, ι → ℝ) a x v i)
     (x : B) : Bijective (mfderiv I 𝓘(ℝ, ι → ℝ) a x) := by
@@ -169,11 +177,12 @@ theorem bijective_mfderiv [FiniteDimensional ℝ E]
   exact ⟨hinj, (LinearMap.injective_iff_surjective_of_finrank_eq_finrank hdim).1 hinj⟩
 
 include hα in
-/-- **Action coordinates are integral affine functions of the developing map.** Let `α` be a frame
-of `T*B` with `α_i = p • d a_i`, for `p ≠ 0` and a `C¹` map `a`, on a preconnected boundaryless
-base. If the differentials of a `C¹` map `J : B → ℝ^ι`, scaled by `p`, lie at every point in the
-lattice spanned over `ℤ` by the `α_j`, then `J = N a + b` for an integer matrix `N` and a constant
-vector `b`. -/
+/-- *Action coordinates are integral affine functions of the developing map.* Let {lean}`α` be a
+frame of $`T\cdot B` with $`\alpha_i = p \cdot d a_i`, for $`p \ne 0` and a $`C^1` map {lean}`a`, on
+a preconnected boundaryless base. If the differentials of a $`C^1` map
+$`J : B \to \mathbb{R}^{\iota}`, scaled by {lean}`p`, lie at every point in the lattice spanned over
+$`\mathbb{Z}` by the $`\alpha_j`, then $`J = N a + b` for an integer matrix $`N` and a constant
+vector $`b`. -/
 theorem exists_eq_mulVec_add_of_mem_span [FiniteDimensional ℝ E] [BoundarylessManifold I B]
     [PreconnectedSpace B] (hp : p ≠ 0) (ha : ContMDiff I 𝓘(ℝ, ι → ℝ) 1 a)
     (hαa : ∀ i x v, SmoothForm.degreeOneEquiv (α i) x v = p * mfderiv I 𝓘(ℝ, ι → ℝ) a x v i)
@@ -195,8 +204,8 @@ theorem exists_eq_mulVec_add_of_mem_span [FiniteDimensional ℝ E] [Boundaryless
   exact h.symm.trans (Finset.sum_congr rfl fun j _ ↦ by ring)
 
 include hα in
-/-- **Action coordinates are constant on the fibres of the developing map.** Under the hypotheses
-of `exists_eq_mulVec_add_of_mem_span`, `J x = J y` whenever `a x = a y`. -/
+/-- *Action coordinates are constant on the fibres of the developing map.* Under the hypotheses
+of {name}`exists_eq_mulVec_add_of_mem_span`, {lean}`J x = J y` whenever {lean}`a x = a y`. -/
 theorem apply_eq_apply_of_mem_span [FiniteDimensional ℝ E] [BoundarylessManifold I B]
     [PreconnectedSpace B] (hp : p ≠ 0) (ha : ContMDiff I 𝓘(ℝ, ι → ℝ) 1 a)
     (hαa : ∀ i x v, SmoothForm.degreeOneEquiv (α i) x v = p * mfderiv I 𝓘(ℝ, ι → ℝ) a x v i)
@@ -208,8 +217,9 @@ theorem apply_eq_apply_of_mem_span [FiniteDimensional ℝ E] [BoundarylessManifo
   rw [hNb, hNb, hxy]
 
 include hα in
-/-- **A non-injective developing map admits no injective action coordinates.** Under the
-hypotheses of `exists_eq_mulVec_add_of_mem_span`, if `a` is not injective then neither is `J`. -/
+/-- *A non-injective developing map admits no injective action coordinates.* Under the hypotheses of
+{name}`exists_eq_mulVec_add_of_mem_span`, if {lean}`a` is not injective then neither is {name}`J`.
+-/
 theorem not_injective_of_mem_span [FiniteDimensional ℝ E] [BoundarylessManifold I B]
     [PreconnectedSpace B] (hp : p ≠ 0) (ha : ContMDiff I 𝓘(ℝ, ι → ℝ) 1 a)
     (hαa : ∀ i x v, SmoothForm.degreeOneEquiv (α i) x v = p * mfderiv I 𝓘(ℝ, ι → ℝ) a x v i)

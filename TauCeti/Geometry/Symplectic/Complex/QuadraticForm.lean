@@ -9,38 +9,41 @@ public import TauCeti.Geometry.Symplectic.Complex.Complexification
 public import TauCeti.LinearAlgebra.QuadraticForm.BaseChange
 public import TauCeti.LinearAlgebra.QuadraticForm.Isometry
 public import TauCeti.LinearAlgebra.QuadraticForm.TotallyIsotropic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Almost complex structures preserving a quadratic form
 
-Let `Q` be a quadratic form on a real vector space `V` and `J` an almost complex structure on `V`
-preserving `Q`. Then `J` preserves the polar form of `Q` and is antisymmetric for it. The
-complex-linear extension of `J` to `ℂ ⊗[ℝ] V` preserves `Q.baseChange ℂ`, so its eigenspaces
-`ker (J - i)` and `ker (J + i)` are totally isotropic: if `J w = ± i w` then
-`Q w = Q (J w) = (± i)² Q w = -Q w`.
+Let $`Q` be a quadratic form on a real vector space $`V` and $`J` an almost complex structure on
+$`V` preserving $`Q`. Then $`J` preserves the polar form of $`Q` and is antisymmetric for it. The
+complex-linear extension of $`J` to $`\mathbb{C} \otimes_{\mathbb{R}} V` preserves
+{name}`QuadraticForm.baseChange` of $`Q` to ℂ, so its eigenspaces $`\ker (J - i)` and
+$`\ker (J + i)` are totally isotropic: if $`J w = \pm i w` then
+$`Q w = Q (J w) = (\pm i)^2 Q w = -Q w`.
 
-The pairing of the `(1,0)`- and `(0,1)`-parts `v^(1,0) = (v - i J v) / 2` and
-`v^(0,1) = (v + i J v) / 2` is computed from the real polar form:
+The pairing of the $`(1,0)`- and $`(0,1)`-parts $`v^{1,0} = (v - i J v) / 2` and
+$`v^{0,1} = (v + i J v) / 2` is computed from the real polar form:
 
-```text
-polar (v^(1,0)) (w^(0,1)) = (polar Q v w + i · polar Q v (J w)) / 2.
-```
+$$`\operatorname{polar}(v^{1,0}, w^{0,1})
+  = (\operatorname{polar}_Q(v, w) + i \cdot \operatorname{polar}_Q(v, J w)) / 2.`
 
 ## Main definitions
 
-* `TauCeti.AlmostComplexStructure.toIsometry`: a `Q`-preserving almost complex structure as an
-  isometry of `Q`.
+* {forward}`TauCeti.AlmostComplexStructure.toIsometry`: a $`Q`-preserving almost complex structure
+  as an isometry of $`Q`.
 
 ## Main results
 
-* `TauCeti.AlmostComplexStructure.polar_apply_apply` and
-  `TauCeti.AlmostComplexStructure.polar_apply_left_eq_neg_polar_apply_right`: `J` preserves the
-  polar form and is antisymmetric for it.
-* `TauCeti.AlmostComplexStructure.isTotallyIsotropic_eigenspace_baseChange_I` and
-  `TauCeti.AlmostComplexStructure.isTotallyIsotropic_eigenspace_baseChange_neg_I`: both
+* {forward}`TauCeti.AlmostComplexStructure.polar_apply_apply` and
+  {forward}`TauCeti.AlmostComplexStructure.polar_apply_left_eq_neg_polar_apply_right`: $`J`
+  preserves the polar form and is antisymmetric for it.
+* {forward}`TauCeti.AlmostComplexStructure.isTotallyIsotropic_eigenspace_baseChange_I` and
+  {forward}`TauCeti.AlmostComplexStructure.isTotallyIsotropic_eigenspace_baseChange_neg_I`: both
   eigenspaces of the complexified structure are totally isotropic.
-* `TauCeti.AlmostComplexStructure.polar_holomorphicPart_antiholomorphicPart`: the pairing of the
-  two parts in terms of the real polar form.
+* {forward}`TauCeti.AlmostComplexStructure.polar_holomorphicPart_antiholomorphicPart`: the pairing
+  of the two parts in terms of the real polar form.
 -/
 
 public section
@@ -55,9 +58,9 @@ universe u
 variable {V : Type u} [AddCommGroup V] [Module ℝ V] (J : AlmostComplexStructure V)
   {Q : QuadraticForm ℝ V}
 
-/-! ## `J` as an isometry of `Q` -/
+/-! ## $`J` as an isometry of $`Q` -/
 
-/-- A `Q`-preserving almost complex structure, as an isometry of `Q`. -/
+/-- A {lean}`Q`-preserving almost complex structure, as an isometry of {lean}`Q`. -/
 def toIsometry (hQJ : ∀ v, Q (J v) = Q v) : Q →qᵢ Q :=
   ⟨J.toLinearMap, hQJ⟩
 
@@ -66,22 +69,22 @@ theorem toIsometry_apply (hQJ : ∀ v, Q (J v) = Q v) (v : V) : J.toIsometry hQJ
   -- `(rfl)`, not `rfl`: the body of `toIsometry` is not `@[expose]`d.
   (rfl)
 
-/-- The polar form of a quadratic form is preserved by a `Q`-preserving almost complex
+/-- The polar form of a quadratic form is preserved by a {lean}`Q`-preserving almost complex
 structure. -/
 @[simp]
 theorem polar_apply_apply (hQJ : ∀ v, Q (J v) = Q v) (v w : V) :
     polar Q (J v) (J w) = polar Q v w := by
   simpa using (J.toIsometry hQJ).polar_apply v w
 
-/-- The polar form of a `J`-preserved quadratic form is antisymmetric under moving `J` across:
-`polar Q (J v) w = -polar Q v (J w)`. -/
+/-- The polar form of a {lean}`J`-preserved quadratic form is antisymmetric under moving {lean}`J`
+across: {lean}`polar Q (J v) w = -polar Q v (J w)`. -/
 theorem polar_apply_left_eq_neg_polar_apply_right (hQJ : ∀ v, Q (J v) = Q v) (v w : V) :
     polar Q (J v) w = -polar Q v (J w) := by
   have h := J.polar_apply_apply hQJ v (J w)
   rw [apply_apply, polar_neg_right] at h
   linear_combination -h
 
-/-- The complexification of a `Q`-preserving almost complex structure preserves the
+/-- The complexification of a {lean}`Q`-preserving almost complex structure preserves the
 base-changed form. -/
 @[simp]
 theorem baseChange_apply_baseChange (hQJ : ∀ v, Q (J v) = Q v) (w : ℂ ⊗[ℝ] V) :
@@ -92,8 +95,8 @@ theorem baseChange_apply_baseChange (hQJ : ∀ v, Q (J v) = Q v) (w : ℂ ⊗[�
 
 /-! ## Isotropy of the eigenspaces -/
 
-/-- The `i`-eigenspace of the complexification of a `Q`-preserving almost complex structure is
-totally isotropic for the base-changed form. -/
+/-- The $`i`-eigenspace of the complexification of a {lean}`Q`-preserving almost complex structure
+is totally isotropic for the base-changed form. -/
 theorem isTotallyIsotropic_eigenspace_baseChange_I (hQJ : ∀ v, Q (J v) = Q v) :
     (Q.baseChange ℂ).IsTotallyIsotropic
       (eigenspace (J.toLinearMap.baseChange ℂ) Complex.I) :=
@@ -101,8 +104,8 @@ theorem isTotallyIsotropic_eigenspace_baseChange_I (hQJ : ∀ v, Q (J v) = Q v) 
     (J.baseChange_apply_baseChange hQJ) ((isUnit_iff_ne_zero.mpr (by norm_num)).isSMulRegular _)
     (mem_eigenspace_iff.mp hw)
 
-/-- The `-i`-eigenspace of the complexification of a `Q`-preserving almost complex structure is
-totally isotropic for the base-changed form. -/
+/-- The $`-i`-eigenspace of the complexification of a {lean}`Q`-preserving almost complex structure
+is totally isotropic for the base-changed form. -/
 theorem isTotallyIsotropic_eigenspace_baseChange_neg_I (hQJ : ∀ v, Q (J v) = Q v) :
     (Q.baseChange ℂ).IsTotallyIsotropic
       (eigenspace (J.toLinearMap.baseChange ℂ) (-Complex.I)) :=
@@ -112,9 +115,9 @@ theorem isTotallyIsotropic_eigenspace_baseChange_neg_I (hQJ : ∀ v, Q (J v) = Q
 
 /-! ## The pairing of the two parts -/
 
-/-- **The pairing of the `(1,0)`- and `(0,1)`-parts.** For a quadratic form `Q` preserved by `J`,
-the base-changed polar form pairs `v^(1,0)` with `w^(0,1)` to
-`(polar Q v w + i · polar Q v (J w)) / 2`. -/
+/-- *The pairing of the $`(1,0)`- and $`(0,1)`-parts.* For a quadratic form {lean}`Q` preserved by
+{lean}`J`, the base-changed polar form pairs $`v^{1,0}` with $`w^{0,1}` to
+$`(\operatorname{polar}(Q, v, w) + i \cdot \operatorname{polar}(Q, v, J(w))) / 2`. -/
 theorem polar_holomorphicPart_antiholomorphicPart (hQJ : ∀ v, Q (J v) = Q v) (v w : V) :
     polar (Q.baseChange ℂ) (J.holomorphicPart v) (J.antiholomorphicPart w) =
       (2 : ℂ)⁻¹ * (((polar Q v w : ℝ) : ℂ) + Complex.I * ((polar Q v (J w) : ℝ) : ℂ)) := by

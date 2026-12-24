@@ -7,50 +7,59 @@ module
 
 public import TauCeti.Geometry.Symplectic.Cotangent.Liouville
 import TauCeti.Analysis.Calculus.DifferentialForm.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fibrewise negation and magnetic translation of a linear cotangent space
 
-On the normed linear cotangent space `V × V'` (with `V'` the continuous dual), with Liouville form
-`λ_(q,p)(δq, δp) = p(δq)` and canonical symplectic form `ω = -dλ`
-(`TauCeti.strongDualCotangentSymplecticForm`), this file records how two fibrewise maps act on
-these forms. They are the linear models of the maps that compare sign conventions for cotangent
-bundles and that remove an exact magnetic term.
+On the normed linear cotangent space $`V \times V'` (with $`V'` the continuous dual), with Liouville
+form $`\lambda_{(q,p)}(\delta q, \delta p) = p(\delta q)` and canonical symplectic form
+$`\omega = -d\lambda` ({name}`TauCeti.strongDualCotangentSymplecticForm`), this file records how two
+fibrewise maps act on these forms. They are the linear models of the maps that compare sign
+conventions for cotangent bundles and that remove an exact magnetic term.
 
-* The **fibrewise negation** `ν(q, p) = (q, -p)` (`TauCeti.cotangentFiberNeg`) covers the
-  identity of `V`, satisfies `ν^*λ = -λ` and reverses `ω`. It therefore identifies the cotangent
-  space with the symplectic form `dλ = -ω` of the opposite sign convention with the cotangent
-  space with `ω`, and it carries the Liouville primitive `λ` of `dλ` to the primitive `-λ` of `ω`.
-  Its Liouville vector field is the radial field `Z(q, p) = (0, p)`, that is `p ∂_p`
-  (`TauCeti.cotangentLiouvilleField`): `ι_Z ω = -λ`.
-* The **magnetic translation** `Ψ_σ(q, p) = (q, p - σ_q)` by a one-form `σ` on `V`
-  (`TauCeti.cotangentFiberTranslate`) also covers the identity of `V`, and it is a bijection with
-  inverse `Ψ_{-σ}`. At every point where `σ` is differentiable, it satisfies the pointwise
-  identities `Ψ_σ^*λ = λ - π^*σ` and `Ψ_σ^*ω = ω + π^*dσ`, where `π` is the projection to `V`.
-  These need `σ` to be differentiable only at the base point, and the second is proved by direct
-  computation, without the second derivative of `σ`. So for a smooth `σ` (for which `Ψ_σ` and
-  `Ψ_{-σ}` are smooth), `Ψ_σ` is a symplectomorphism from the magnetic form `ω + π^*dσ` to `ω`,
-  and for a smooth closed `σ` it preserves `ω`. This file records the pointwise identities; it
-  does not bundle `Ψ_σ` as a symplectomorphism.
+* The *fibrewise negation* $`\nu(q, p) = (q, -p)` ({forward}`TauCeti.cotangentFiberNeg`) covers the
+  identity of $`V`, satisfies $`\nu^*\lambda = -\lambda` and reverses $`\omega`. It therefore
+  identifies the cotangent space with the symplectic form $`d\lambda = -\omega` of the opposite sign
+  convention with the cotangent space with $`\omega`, and it carries the Liouville primitive
+  $`\lambda` of $`d\lambda` to the primitive $`-\lambda` of $`\omega`. Its Liouville vector field is
+  the radial field $`Z(q, p) = (0, p)`, that is $`p \partial_p`
+  ({forward}`TauCeti.cotangentLiouvilleField`): $`\iota_Z \omega = -\lambda`.
+* The *magnetic translation* $`\Psi_{\sigma}(q, p) = (q, p - \sigma_q)` by a one-form $`\sigma` on
+  $`V` ({forward}`TauCeti.cotangentFiberTranslate`) also covers the identity of $`V`, and it is a
+  bijection with inverse $`\Psi_{-\sigma}`. At every point where $`\sigma` is differentiable, it
+  satisfies the pointwise identities $`\Psi_{\sigma}^*\lambda = \lambda - \pi^*\sigma` and
+  $`\Psi_{\sigma}^*\omega = \omega + \pi^*d\sigma`, where $`\pi` is the projection to $`V`. These
+  need $`\sigma` to be differentiable only at the base point, and the second is proved by direct
+  computation, without the second derivative of $`\sigma`. So for a smooth $`\sigma` (for which
+  $`\Psi_{\sigma}` and $`\Psi_{-\sigma}` are smooth), $`\Psi_{\sigma}` is a symplectomorphism from
+  the magnetic form $`\omega + \pi^*d\sigma` to $`\omega`, and for a smooth closed $`\sigma` it
+  preserves $`\omega`. This file records the pointwise identities; it does not bundle
+  $`\Psi_{\sigma}` as a symplectomorphism.
 
-Conjugating a magnetic translation by `ν` changes the sign of the one-form
-(`TauCeti.cotangentFiberNeg_cotangentFiberTranslate_cotangentFiberNeg`).
+Conjugating a magnetic translation by $`\nu` changes the sign of the one-form
+({forward}`TauCeti.cotangentFiberNeg_cotangentFiberTranslate_cotangentFiberNeg`).
 
 ## Main declarations
 
-* `TauCeti.cotangentFiberNeg`, with `TauCeti.cotangentLiouvilleForm_cotangentFiberNeg` and
-  `TauCeti.strongDualCotangentSymplecticForm_cotangentFiberNeg`.
-* `TauCeti.cotangentLiouvilleField`, with
-  `TauCeti.strongDualCotangentSymplecticForm_cotangentLiouvilleField` and
-  `TauCeti.curryLeft_extDeriv_neg_cotangentLiouvilleForm`.
-* `TauCeti.cotangentFiberTranslate`, with its derivative `TauCeti.fderiv_cotangentFiberTranslate`,
-  `TauCeti.cotangentLiouvilleForm_cotangentFiberTranslate` (`Ψ_σ^*λ = λ - π^*σ`) and
-  `TauCeti.strongDualCotangentSymplecticForm_fderiv_cotangentFiberTranslate`
-  (`Ψ_σ^*ω = ω + π^*dσ`).
+* {forward}`TauCeti.cotangentFiberNeg`, with
+  {forward}`TauCeti.cotangentLiouvilleForm_cotangentFiberNeg` and
+  {forward}`TauCeti.strongDualCotangentSymplecticForm_cotangentFiberNeg`.
+* {forward}`TauCeti.cotangentLiouvilleField`, with
+  {forward}`TauCeti.strongDualCotangentSymplecticForm_cotangentLiouvilleField` and
+  {forward}`TauCeti.curryLeft_extDeriv_neg_cotangentLiouvilleForm`.
+* {forward}`TauCeti.cotangentFiberTranslate`, with its derivative
+  {forward}`TauCeti.fderiv_cotangentFiberTranslate`,
+  {forward}`TauCeti.cotangentLiouvilleForm_cotangentFiberTranslate`
+  ($`\Psi_{\sigma}^*\lambda = \lambda - \pi^*\sigma`) and
+  {forward}`TauCeti.strongDualCotangentSymplecticForm_fderiv_cotangentFiberTranslate`
+  ($`\Psi_{\sigma}^*\omega = \omega + \pi^*d\sigma`).
 
 ## References
 
-* D. McDuff, D. Salamon, *Introduction to Symplectic Topology*, 3rd ed., Oxford, 2017,
+* D. McDuff, D. Salamon, _Introduction to Symplectic Topology_, 3rd ed., Oxford, 2017,
   Section 3.2 (cotangent bundles and the Liouville form).
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Floer homology with DG coefficients.
   Applications to cotangent bundles*, arXiv:2404.07953: the sign conventions for cotangent
@@ -69,7 +78,7 @@ variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
 
 /-! ### Fibrewise negation -/
 
-/-- The **fibrewise negation** `(q, p) ↦ (q, -p)` of the linear cotangent space. -/
+/-- The *fibrewise negation* $`(q, p) \mapsto (q, -p)` of the linear cotangent space. -/
 def cotangentFiberNeg : (V × StrongDual ℝ V) ≃L[ℝ] (V × StrongDual ℝ V) :=
   (ContinuousLinearEquiv.refl ℝ V).prodCongr (ContinuousLinearEquiv.neg ℝ)
 
@@ -84,8 +93,9 @@ lemma cotangentFiberNeg_apply (x : V × StrongDual ℝ V) :
 lemma cotangentFiberNeg_symm : (cotangentFiberNeg (V := V)).symm = cotangentFiberNeg := by
   ext x <;> simp [cotangentFiberNeg]
 
-/-- The fibrewise negation pulls the Liouville form back to its negative: `ν^*λ = -λ`. The
-derivative of `ν` at every point is `ν` itself (`ContinuousLinearEquiv.fderiv`). -/
+/-- The fibrewise negation pulls the Liouville form back to its negative:
+$`\nu^*\lambda = -\lambda`. The derivative of $`\nu` at every point is $`\nu` itself
+({name}`ContinuousLinearEquiv.fderiv`). -/
 lemma cotangentLiouvilleForm_cotangentFiberNeg (x : V × StrongDual ℝ V) :
     (cotangentLiouvilleForm (cotangentFiberNeg x)).compContinuousLinearMap
         ((cotangentFiberNeg (V := V)) : (V × StrongDual ℝ V) →L[ℝ] (V × StrongDual ℝ V)) =
@@ -93,7 +103,7 @@ lemma cotangentLiouvilleForm_cotangentFiberNeg (x : V × StrongDual ℝ V) :
   ext v
   simp
 
-/-- The fibrewise negation reverses the canonical symplectic form: `ν^*ω = -ω`. -/
+/-- The fibrewise negation reverses the canonical symplectic form: $`\nu^*\omega = -\omega`. -/
 lemma strongDualCotangentSymplecticForm_cotangentFiberNeg (v w : V × StrongDual ℝ V) :
     strongDualCotangentSymplecticForm (cotangentFiberNeg v) (cotangentFiberNeg w) =
       -strongDualCotangentSymplecticForm v w := by
@@ -102,20 +112,21 @@ lemma strongDualCotangentSymplecticForm_cotangentFiberNeg (v w : V × StrongDual
 
 /-! ### The radial Liouville field -/
 
-/-- The radial vector field `p ∂_p` of the linear cotangent space, `(q, p) ↦ (0, p)`, as a
-continuous linear map. It is the Liouville vector field of the primitive `-λ` of `ω`
-(`strongDualCotangentSymplecticForm_cotangentLiouvilleField`). -/
+/-- The radial vector field $`p \partial_p` of the linear cotangent space, $`(q, p) \mapsto (0, p)`,
+as a continuous linear map. It is the Liouville vector field of the primitive $`-\lambda` of
+$`\omega` ({forward}`strongDualCotangentSymplecticForm_cotangentLiouvilleField`). -/
 def cotangentLiouvilleField : (V × StrongDual ℝ V) →L[ℝ] (V × StrongDual ℝ V) :=
   (ContinuousLinearMap.inr ℝ V (StrongDual ℝ V)).comp
     (ContinuousLinearMap.snd ℝ V (StrongDual ℝ V))
 
-/-- The radial field at `(q, p)` is the vertical vector `(0, p)`. -/
+/-- The radial field at $`(q, p)` is the vertical vector $`(0, p)`. -/
 @[simp]
 lemma cotangentLiouvilleField_apply (x : V × StrongDual ℝ V) :
     cotangentLiouvilleField x = (0, x.2) :=
   (rfl)
 
-/-- The radial field is the Liouville field of `-λ` for `ω`: `ι_Z ω = -λ`. -/
+/-- The radial field is the Liouville field of $`-\lambda` for $`\omega`:
+$`\iota_Z \omega = -\lambda`. -/
 lemma strongDualCotangentSymplecticForm_cotangentLiouvilleField (x v : V × StrongDual ℝ V) :
     strongDualCotangentSymplecticForm (cotangentLiouvilleField x) v =
       -cotangentLiouvilleForm x (fun _ ↦ v) := by
@@ -127,8 +138,8 @@ lemma cotangentLiouvilleField_cotangentFiberNeg (x : V × StrongDual ℝ V) :
       cotangentFiberNeg (cotangentLiouvilleField x) := by
   simp
 
-/-- The radial field `p ∂_p` satisfies `ι_{p ∂_p} d(-λ) = -λ` for the tautological form
-`λ = p dq`. -/
+/-- The radial field $`p \partial_p` satisfies $`\iota_{p \partial_p} d(-\lambda) = -\lambda` for
+the tautological form $`\lambda = p\, dq`. -/
 lemma curryLeft_extDeriv_neg_cotangentLiouvilleForm (x : V × StrongDual ℝ V) :
     (extDeriv (-cotangentLiouvilleForm) x).curryLeft (cotangentLiouvilleField x) =
       -cotangentLiouvilleForm x := by
@@ -137,19 +148,20 @@ lemma curryLeft_extDeriv_neg_cotangentLiouvilleForm (x : V × StrongDual ℝ V) 
 
 /-! ### Magnetic translation -/
 
-/-- The **magnetic translation** `(q, p) ↦ (q, p - σ_q)` of the linear cotangent space by a
-one-form `σ` on `V`. The covector `σ_q` is the one-form `σ q` read as a continuous linear map. -/
+/-- The *magnetic translation* $`(q, p) \mapsto (q, p - \sigma_q)` of the linear cotangent space by
+a one-form {lean}`σ` on {lean}`V`. The covector $`\sigma_q` is the one-form $`\sigma q` read as a
+continuous linear map. -/
 def cotangentFiberTranslate (σ : V → V [⋀^Fin 1]→L[ℝ] ℝ) (x : V × StrongDual ℝ V) :
     V × StrongDual ℝ V :=
   (x.1, x.2 - (ofSubsingletonLIE (0 : Fin 1)).symm (σ x.1))
 
-/-- A magnetic translation covers the identity of `V`. -/
+/-- A magnetic translation covers the identity of {lean}`V`. -/
 @[simp]
 lemma cotangentFiberTranslate_fst (σ : V → V [⋀^Fin 1]→L[ℝ] ℝ) (x : V × StrongDual ℝ V) :
     (cotangentFiberTranslate σ x).1 = x.1 :=
   (rfl)
 
-/-- A magnetic translation subtracts `σ_q` from the covector at `q`. -/
+/-- A magnetic translation subtracts $`\sigma_q` from the covector at $`q`. -/
 @[simp]
 lemma cotangentFiberTranslate_snd_apply (σ : V → V [⋀^Fin 1]→L[ℝ] ℝ) (x : V × StrongDual ℝ V)
     (v : V) :
@@ -173,18 +185,19 @@ lemma cotangentFiberTranslate_add (σ τ : V → V [⋀^Fin 1]→L[ℝ] ℝ) (x 
       add_apply]
     ring
 
-/-- Translating by `-σ` undoes the translation by `σ`. -/
+/-- Translating by $`-\sigma` undoes the translation by {lean}`σ`. -/
 lemma leftInverse_cotangentFiberTranslate_neg (σ : V → V [⋀^Fin 1]→L[ℝ] ℝ) :
     Function.LeftInverse (cotangentFiberTranslate (-σ)) (cotangentFiberTranslate σ) := fun x ↦ by
   rw [← cotangentFiberTranslate_add, neg_add_cancel, cotangentFiberTranslate_zero, id_eq]
 
-/-- Translating by `σ` undoes the translation by `-σ`. -/
+/-- Translating by {lean}`σ` undoes the translation by $`-\sigma`. -/
 lemma rightInverse_cotangentFiberTranslate_neg (σ : V → V [⋀^Fin 1]→L[ℝ] ℝ) :
     Function.RightInverse (cotangentFiberTranslate (-σ)) (cotangentFiberTranslate σ) :=
   fun x ↦ by simpa only [neg_neg] using leftInverse_cotangentFiberTranslate_neg (-σ) x
 
-/-- Conjugation by the fibrewise negation changes the sign of the one-form: `ν ∘ Ψ_σ ∘ ν` is the
-fibre translation `(q, p) ↦ (q, p + σ_q)`. -/
+/-- Conjugation by the fibrewise negation changes the sign of the one-form:
+$`\nu \circ \Psi_{\sigma} \circ \nu` is the fibre translation $`(q, p) \mapsto (q, p + \sigma_q)`.
+-/
 lemma cotangentFiberNeg_cotangentFiberTranslate_cotangentFiberNeg
     (σ : V → V [⋀^Fin 1]→L[ℝ] ℝ) (x : V × StrongDual ℝ V) :
     cotangentFiberNeg (cotangentFiberTranslate σ (cotangentFiberNeg x)) =
@@ -195,13 +208,14 @@ lemma cotangentFiberNeg_cotangentFiberTranslate_cotangentFiberNeg
       Pi.neg_apply, neg_apply]
     ring
 
-/-- The magnetic translation by a `C^n` one-form is `C^n`. -/
+/-- The magnetic translation by a $`C^n` one-form is $`C^n`. -/
 lemma contDiff_cotangentFiberTranslate {n : WithTop ℕ∞} {σ : V → V [⋀^Fin 1]→L[ℝ] ℝ}
     (hσ : ContDiff ℝ n σ) : ContDiff ℝ n (cotangentFiberTranslate σ) :=
   contDiff_fst.prodMk <| contDiff_snd.sub <|
     (ofSubsingletonLIE (0 : Fin 1)).symm.contDiff.comp (hσ.comp contDiff_fst)
 
-/-- The derivative of a magnetic translation: `DΨ_σ (δq, δp) = (δq, δp - (Dσ δq)_q)`. -/
+/-- The derivative of a magnetic translation:
+$`D\Psi_{\sigma}(\delta q, \delta p) = (\delta q, \delta p - (D\sigma(\delta q))_q)`. -/
 lemma hasFDerivAt_cotangentFiberTranslate {σ : V → V [⋀^Fin 1]→L[ℝ] ℝ}
     {x : V × StrongDual ℝ V} (hσ : DifferentiableAt ℝ σ x.1) :
     HasFDerivAt (cotangentFiberTranslate σ)
@@ -221,7 +235,7 @@ lemma fderiv_cotangentFiberTranslate {σ : V → V [⋀^Fin 1]→L[ℝ] ℝ} {x 
       (v.1, v.2 - (ofSubsingletonLIE (0 : Fin 1)).symm (fderiv ℝ σ x.1 v.1)) := by
   simp [(hasFDerivAt_cotangentFiberTranslate hσ).fderiv]
 
-/-- **The magnetic translation pulls the Liouville form back to `λ - π^*σ`.** -/
+/-- *The magnetic translation pulls the Liouville form back to $`\lambda - \pi^*\sigma`.* -/
 lemma cotangentLiouvilleForm_cotangentFiberTranslate {σ : V → V [⋀^Fin 1]→L[ℝ] ℝ}
     {x : V × StrongDual ℝ V} (hσ : DifferentiableAt ℝ σ x.1) :
     (cotangentLiouvilleForm (cotangentFiberTranslate σ x)).compContinuousLinearMap
@@ -234,10 +248,10 @@ lemma cotangentLiouvilleForm_cotangentFiberTranslate {σ : V → V [⋀^Fin 1]�
     simp [Subsingleton.elim i 0]
   simp [fderiv_cotangentFiberTranslate hσ, hv]
 
-/-- **The magnetic translation pulls `ω` back to the magnetic form `ω + π^*dσ`.** On tangent
-vectors `v` and `w` at `x`,
-`ω(DΨ_σ v, DΨ_σ w) = ω(v, w) + dσ_q(δq_v, δq_w)`, where `q = π x`. Only the differentiability of
-`σ` at `q` is used. -/
+/-- *The magnetic translation pulls $`\omega` back to the magnetic form $`\omega + \pi^*d\sigma`.*
+On tangent vectors {lean}`v` and {lean}`w` at {lean}`x`,
+$`\omega(D\Psi_{\sigma}(v), D\Psi_{\sigma}(w)) = \omega(v, w) + d\sigma_q(\delta q_v, \delta q_w)`,
+where $`q = \pi x`. Only the differentiability of {lean}`σ` at $`q` is used. -/
 lemma strongDualCotangentSymplecticForm_fderiv_cotangentFiberTranslate
     {σ : V → V [⋀^Fin 1]→L[ℝ] ℝ} {x : V × StrongDual ℝ V} (hσ : DifferentiableAt ℝ σ x.1)
     (v w : V × StrongDual ℝ V) :
@@ -249,8 +263,8 @@ lemma strongDualCotangentSymplecticForm_fderiv_cotangentFiberTranslate
     strongDualCotangentSymplecticForm_apply, _root_.sub_apply, ofSubsingleton_symm_apply_apply]
   ring
 
-/-- For a one-form `σ` that is closed at `q = π x`, the derivative of the magnetic translation at
-`x` preserves the canonical symplectic form. -/
+/-- For a one-form {lean}`σ` that is closed at $`q = \pi x`, the derivative of the magnetic
+translation at {lean}`x` preserves the canonical symplectic form. -/
 lemma strongDualCotangentSymplecticForm_fderiv_cotangentFiberTranslate_of_extDeriv_eq_zero
     {σ : V → V [⋀^Fin 1]→L[ℝ] ℝ} {x : V × StrongDual ℝ V} (hσ : DifferentiableAt ℝ σ x.1)
     (hdσ : extDeriv σ x.1 = 0) (v w : V × StrongDual ℝ V) :

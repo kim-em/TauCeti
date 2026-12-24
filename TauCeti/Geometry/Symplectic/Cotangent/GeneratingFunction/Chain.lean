@@ -8,64 +8,74 @@ module
 public import TauCeti.Dynamics.PeriodicPts.Chain
 public import TauCeti.Geometry.Symplectic.Cotangent.GeneratingFunction.Correspondence
 import TauCeti.Geometry.Manifold.MFDeriv.Pi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Chains of generating functions and the cyclic discrete action
 
-Let `S_0, …, S_(N-1)`, `N ≥ 1`, be real functions on `Q × Q` for a manifold `Q`, indexed by
-`i ∈ ℤ/N`. Each generates the cotangent relation `p = d₁S_i(q, Q)`, `P = -d₂S_i(q, Q)`, whose
-source and target points are `TauCeti.CotangentBundle.generatingSource` and
-`TauCeti.CotangentBundle.generatingTarget`. The **cyclic discrete action**
+Let $`S_0, \ldots, S_{N-1}`, $`N \ge 1`, be real functions on $`Q \times Q` for a manifold $`Q`,
+indexed by $`i \in \mathbb{Z}/N`. Each generates the cotangent relation $`p = d_1S_i(q, Q)`,
+$`P = -d_2S_i(q, Q)`, whose source and target points are
+{name}`TauCeti.CotangentBundle.generatingSource` and
+{name}`TauCeti.CotangentBundle.generatingTarget`. The *cyclic discrete action*
 
-`A(q_0, …, q_(N-1)) = Σ_i S_i(q_i, q_(i+1))`, indices mod `N`
+$`A(q_0, \ldots, q_{N-1}) = \Sigma_i S_i(q_i, q_{i+1})`, indices mod $`N`
 
-(`TauCeti.cyclicAction`) is a function on the finite product `ℤ/N → Q`, a manifold for
-`ModelWithCorners.pi`. Where each `S_i` is differentiable at `(q_i, q_(i+1))`, its differential is
+({forward}`TauCeti.cyclicAction`) is a function on the finite product $`\mathbb{Z}/N \to Q`, a
+manifold for {name}`ModelWithCorners.pi`. Where each $`S_i` is differentiable at $`(q_i, q_{i+1})`,
+its differential is
 
-`dA_q(v) = Σ_i (d₁S_i(q_i, q_(i+1)) + d₂S_(i-1)(q_(i-1), q_i)) (v_i)`
+$`dA_q(v) = \Sigma_i (d_1S_i(q_i, q_{i+1}) + d_2S_{i-1}(q_{i-1}, q_i))(v_i)`
 
-(`TauCeti.mvfderiv_cyclicAction_apply`). So `q` is a critical point of `A` exactly when at every
-vertex the outgoing covector of edge `i - 1` equals the incoming covector of edge `i`,
-`-d₂S_(i-1)(q_(i-1), q_i) = d₁S_i(q_i, q_(i+1))`; equivalently, the target point of the relation
-of `S_(i-1)` over `(q_(i-1), q_i)` is the source point of the relation of `S_i` over
-`(q_i, q_(i+1))` (`TauCeti.CotangentBundle.mvfderiv_cyclicAction_eq_zero_iff`). On
-configurations in a normed space, `A` has the Fréchet derivative
-`v ↦ Σ_i dS_i(q_i, q_(i+1)) (v_i, v_(i+1))` (`TauCeti.hasFDerivAt_cyclicAction`). If each `S_i`
-is invariant under a diagonal translation `(x, X) ↦ (x + c, X + c)`, then `A` is invariant under
-`q ↦ q + c` (`TauCeti.periodic_cyclicAction`). Negating every `S_i` negates `A`
-(`TauCeti.cyclicAction_neg`).
+({forward}`TauCeti.mvfderiv_cyclicAction_apply`). So $`q` is a critical point of $`A` exactly when
+at every vertex the outgoing covector of edge $`i - 1` equals the incoming covector of edge $`i`,
+$`-d_2S_{i-1}(q_{i-1}, q_i) = d_1S_i(q_i, q_{i+1})`; equivalently, the target point of the relation
+of $`S_{i-1}` over $`(q_{i-1}, q_i)` is the source point of the relation of $`S_i` over
+$`(q_i, q_{i+1})` ({forward}`TauCeti.CotangentBundle.mvfderiv_cyclicAction_eq_zero_iff`). On
+configurations in a normed space, $`A` has the Fréchet derivative
+$`v \mapsto \Sigma_i dS_i(q_i, q_{i+1})(v_i, v_{i+1})`
+({forward}`TauCeti.hasFDerivAt_cyclicAction`). If each $`S_i` is invariant under a diagonal
+translation $`(x, X) \mapsto (x + c, X + c)`, then $`A` is invariant under $`q \mapsto q + c`
+({forward}`TauCeti.periodic_cyclicAction`). Negating every $`S_i` negates $`A`
+({forward}`TauCeti.cyclicAction_neg`).
 
-Suppose now that, over a set `W_i ⊆ Q × Q`, the relation of `S_i` is the graph of a map `φ_i`
-defined on a set `D_i` of covectors: every `z ∈ D_i` has its base pair `(π z, π (φ_i z))` in `W_i`
-and `(z, φ_i z)` is the point of the relation over it, and every point of `W_i` is such a base
-pair. Then the **chain dictionary** (`TauCeti.CotangentBundle.exists_equiv_periodic_of_generating`)
-identifies the cyclic sequences `z_i`, `i ∈ ℤ/N`, with `z_i ∈ D_i` and `φ_i(z_i) = z_(i+1)`, that
-is, the phase points fixed by `φ_(N-1) ∘ ⋯ ∘ φ_0` together with their intermediate states, with
-the critical points of `A` on the configuration domain `{q | ∀ i, (q_i, q_(i+1)) ∈ W_i}`. The
-bijection sends a sequence to its base points, and a critical configuration to the source points
-`(q_i, d₁S_i(q_i, q_(i+1)))`. It uses neither finite dimension, nor a boundaryless model, nor the
-symplecticity or smoothness of the maps `φ_i`.
+Suppose now that, over a set $`W_i \subseteq Q \times Q`, the relation of $`S_i` is the graph of a
+map $`\varphi_i` defined on a set $`D_i` of covectors: every $`z \in D_i` has its base pair
+$`(\pi(z), \pi(\varphi_i(z)))` in $`W_i` and $`(z, \varphi_i z)` is the point of the relation over
+it, and every point of $`W_i` is such a base pair. Then the *chain dictionary*
+({forward}`TauCeti.CotangentBundle.exists_equiv_periodic_of_generating`) identifies the cyclic
+sequences $`z_i`, $`i \in \mathbb{Z}/N`, with $`z_i \in D_i` and $`\varphi_i(z_i) = z_{i+1}`, that
+is, the phase points fixed by $`\varphi_{N-1} \circ \cdots \circ \varphi_0` together with their
+intermediate states, with the critical points of $`A` on the configuration domain
+$`\{q \mid \forall i,\ (q_i, q_{i+1}) \in W_i\}`. The bijection sends a sequence to its base points,
+and a critical configuration to the source points $`(q_i, d_1S_i(q_i, q_{i+1}))`. It uses neither
+finite dimension, nor a boundaryless model, nor the symplecticity or smoothness of the maps
+$`\varphi_i`.
 
-Shifting a configuration and the functions together, `q ↦ (i ↦ q (i + k))` and
-`S ↦ (i ↦ S (i + k))`, preserves the action (`TauCeti.cyclicAction_comp_add_right`) and its
-critical points (`TauCeti.mvfderiv_cyclicAction_comp_add_right_eq_zero_iff`). Iterates are the
-case of equal summands `S_i = S`. A periodic chain of a single map `φ` is the orbit of its first
-state, so the chain dictionary identifies the points `z` with `φ^[N] z = z` whose iterates
-`z, φ z, …, φ^[N-1] z` all lie in `D` with the critical points of `A_N(q) = Σ_i S(q_i, q_(i+1))`,
-by `z ↦ (i ↦ π (φ^[i] z))` (`TauCeti.CotangentBundle.exists_equiv_iterate_of_generating`). The
-least period of `z` need only divide `N`. Under this bijection the cyclic shift `i ↦ q (i + 1)` of a
-critical configuration is the same periodic orbit marked at `φ z`, so the critical configurations
-up to cyclic shifts correspond to the periodic orbits without a marked point
-(`TauCeti.CotangentBundle.exists_equiv_quot_iterate_of_generating`).
+Shifting a configuration and the functions together, $`q \mapsto (i \mapsto q (i + k))` and
+$`S \mapsto (i \mapsto S (i + k))`, preserves the action
+({forward}`TauCeti.cyclicAction_comp_add_right`) and its critical points
+({forward}`TauCeti.mvfderiv_cyclicAction_comp_add_right_eq_zero_iff`). Iterates are the case of
+equal summands $`S_i = S`. A periodic chain of a single map $`\varphi` is the orbit of its first
+state, so the chain dictionary identifies the points $`z` with $`\varphi^N z = z` whose iterates
+$`z, \varphi(z), \ldots, \varphi^{N-1}(z)` all lie in $`D` with the critical points of
+$`A_N(q) = \Sigma_i S(q_i, q_{i+1})`, by $`z \mapsto (i \mapsto \pi (\varphi^i z))`
+({forward}`TauCeti.CotangentBundle.exists_equiv_iterate_of_generating`). The least period of $`z`
+need only divide $`N`. Under this bijection the cyclic shift $`i \mapsto q (i + 1)` of a critical
+configuration is the same periodic orbit marked at $`\varphi z`, so the critical configurations up
+to cyclic shifts correspond to the periodic orbits without a marked point
+({forward}`TauCeti.CotangentBundle.exists_equiv_quot_iterate_of_generating`).
 
-With a single vertex, the differential of `ψ(q) = S(q, q)` is `d₁S(q, q) + d₂S(q, q)`
-(`TauCeti.mvfderiv_diag_eq_add`), and the dictionary identifies the fixed points of a map
-generated by `S` with the critical points of `ψ`
-(`TauCeti.CotangentBundle.exists_equiv_fixedPoints_of_generating`).
+With a single vertex, the differential of $`\psi(q) = S(q, q)` is $`d_1S(q, q) + d_2S(q, q)`
+({name}`TauCeti.mvfderiv_diag_eq_add`), and the dictionary identifies the fixed points of a map
+generated by $`S` with the critical points of $`\psi`
+({forward}`TauCeti.CotangentBundle.exists_equiv_fixedPoints_of_generating`).
 
 ## References
 
-* A. Cannas da Silva, *Lectures on Symplectic Geometry*, Lecture Notes in Mathematics 1764,
+* A. Cannas da Silva, _Lectures on Symplectic Geometry_, Lecture Notes in Mathematics 1764,
   Springer, 2001, Section 5.1 (periodic points), Propositions 5.1 and 5.2.
 -/
 
@@ -82,8 +92,9 @@ variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSp
   {I : ModelWithCorners ℝ E H} {Q : Type*} [TopologicalSpace Q] [ChartedSpace H Q]
   {N : ℕ} [NeZero N]
 
-/-- The **cyclic discrete action** `A(q) = Σ_i S_i(q_i, q_(i+1))` of a family of functions
-`S_i : Q × Q → ℝ` indexed by `ℤ/N`, on configurations `q : ℤ/N → Q`. -/
+/-- The *cyclic discrete action* $`A(q) = \Sigma_i S_i(q_i, q_{i+1})` of a family of functions
+$`S_i : Q \times Q \to \mathbb{R}` indexed by $`\mathbb{Z}/N`, on configurations
+$`q : \mathbb{Z}/N \to Q`. -/
 def cyclicAction (S : ZMod N → Q × Q → ℝ) (q : ZMod N → Q) : ℝ :=
   ∑ i, S i (q i, q (i + 1))
 
@@ -94,15 +105,15 @@ theorem cyclicAction_apply (S : ZMod N → Q × Q → ℝ) (q : ZMod N → Q) :
   (rfl)
 
 omit [TopologicalSpace Q] in
-/-- Negating every generating function `S_i` negates the cyclic discrete action. -/
+/-- Negating every generating function $`S_i` negates the cyclic discrete action. -/
 @[simp]
 theorem cyclicAction_neg (S : ZMod N → Q × Q → ℝ) :
     cyclicAction (fun i z ↦ -S i z) = -cyclicAction S := by
   funext q
   simp [cyclicAction_apply]
 
-/-- If each `S_i` is invariant under the diagonal translation `(x, X) ↦ (x + c, X + c)`, then the
-cyclic discrete action is invariant under the diagonal translation `q ↦ q + c` of
+/-- If each $`S_i` is invariant under the diagonal translation $`(x, X) \mapsto (x + c, X + c)`,
+then the cyclic discrete action is invariant under the diagonal translation $`q \mapsto q + c` of
 configurations. -/
 theorem periodic_cyclicAction {G : Type*} [Add G] {c : G} {S : ZMod N → G × G → ℝ}
     (hS : ∀ i, Function.Periodic (S i) (c, c)) :
@@ -110,9 +121,9 @@ theorem periodic_cyclicAction {G : Type*} [Add G] {c : G} {S : ZMod N → G × G
   simp only [cyclicAction_apply, Pi.add_apply]
   exact Finset.sum_congr rfl fun i _ ↦ by simpa using hS i (q i, q (i + 1))
 
-/-- **The derivative of the cyclic discrete action** on configurations in a normed space. If each
-`S_i` is differentiable at the edge `(q_i, q_(i+1))`, then `A(q) = Σ_i S_i(q_i, q_(i+1))` has
-derivative `v ↦ Σ_i dS_i(q_i, q_(i+1)) (v_i, v_(i+1))` at `q`. -/
+/-- *The derivative of the cyclic discrete action* on configurations in a normed space. If each
+$`S_i` is differentiable at the edge $`(q_i, q_{i+1})`, then $`A(q) = \Sigma_i S_i(q_i, q_{i+1})`
+has derivative $`v \mapsto \Sigma_i dS_i(q_i, q_{i+1})(v_i, v_{i+1})` at {lean}`q`. -/
 theorem hasFDerivAt_cyclicAction {S : ZMod N → E × E → ℝ} {q : ZMod N → E}
     (hS : ∀ i, DifferentiableAt ℝ (S i) (q i, q (i + 1))) :
     HasFDerivAt (cyclicAction S)
@@ -125,15 +136,16 @@ theorem hasFDerivAt_cyclicAction {S : ZMod N → E × E → ℝ} {q : ZMod N →
   exact HasFDerivAt.fun_sum fun i _ ↦ (hS i).hasFDerivAt.comp q
     ((hasFDerivAt_apply i q).prodMk (hasFDerivAt_apply (i + 1) q))
 
-/-- If each `S_i` is differentiable at the edge `(q_i, q_(i+1))`, then the cyclic discrete action
-`A(q) = Σ_i S_i(q_i, q_(i+1))` on configurations in a normed space is differentiable at `q`. -/
+/-- If each $`S_i` is differentiable at the edge $`(q_i, q_{i+1})`, then the cyclic discrete action
+$`A(q) = \Sigma_i S_i(q_i, q_{i+1})` on configurations in a normed space is differentiable at
+{lean}`q`. -/
 theorem differentiableAt_cyclicAction {S : ZMod N → E × E → ℝ} {q : ZMod N → E}
     (hS : ∀ i, DifferentiableAt ℝ (S i) (q i, q (i + 1))) :
     DifferentiableAt ℝ (cyclicAction S) q :=
   (hasFDerivAt_cyclicAction hS).differentiableAt
 
-/-- If each `S_i` is `C^n` at the edge `(q_i, q_(i+1))`, then the cyclic discrete action
-`A(q) = Σ_i S_i(q_i, q_(i+1))` on configurations in a normed space is `C^n` at `q`. -/
+/-- If each $`S_i` is $`C^n` at the edge $`(q_i, q_{i+1})`, then the cyclic discrete action
+$`A(q) = \Sigma_i S_i(q_i, q_{i+1})` on configurations in a normed space is $`C^n` at {lean}`q`. -/
 theorem contDiffAt_cyclicAction {n : ℕ∞ω} {S : ZMod N → E × E → ℝ} {q : ZMod N → E}
     (hS : ∀ i, ContDiffAt ℝ n (S i) (q i, q (i + 1))) :
     ContDiffAt ℝ n (cyclicAction S) q := by
@@ -144,7 +156,7 @@ theorem contDiffAt_cyclicAction {n : ℕ∞ω} {S : ZMod N → E × E → ℝ} {
   exact ContDiffAt.sum fun i _ ↦ (hS i).comp q
     ((contDiffAt_apply ℝ (fun _ ↦ E) i q).prodMk (contDiffAt_apply ℝ (fun _ ↦ E) (i + 1) q))
 
-/-- The edge `(q_i, q_(i+1))` of a configuration has derivative `v ↦ (v_i, v_(i+1))`. -/
+/-- The edge $`(q_i, q_{i+1})` of a configuration has derivative $`v \mapsto (v_i, v_{i+1})`. -/
 private theorem hasMFDerivAt_edge (i : ZMod N) (q : ZMod N → Q) :
     HasMFDerivAt (ModelWithCorners.pi fun _ : ZMod N ↦ I) (I.prod I)
       (fun q : ZMod N → Q ↦ (q i, q (i + 1))) q
@@ -152,9 +164,9 @@ private theorem hasMFDerivAt_edge (i : ZMod N) (q : ZMod N → Q) :
   (hasMFDerivAt_apply (M := fun _ : ZMod N ↦ Q) i q).prodMk
     (hasMFDerivAt_apply (M := fun _ : ZMod N ↦ Q) (i + 1) q)
 
-/-- **The differential of the cyclic discrete action.** If each `S_i` is differentiable at the
-edge `(q_i, q_(i+1))`, the differential of `A` at `q` pairs a tangent vector `v` with
-`Σ_i (d₁S_i(q_i, q_(i+1)) + d₂S_(i-1)(q_(i-1), q_i)) (v_i)`. -/
+/-- *The differential of the cyclic discrete action.* If each $`S_i` is differentiable at the
+edge $`(q_i, q_{i+1})`, the differential of $`A` at {lean}`q` pairs a tangent vector {lean}`v` with
+$`\Sigma_i (d_1S_i(q_i, q_{i+1}) + d_2S_{i-1}(q_{i-1}, q_i)) (v_i)`. -/
 theorem mvfderiv_cyclicAction_apply {S : ZMod N → Q × Q → ℝ} {q : ZMod N → Q}
     (hS : ∀ i, MDifferentiableAt (I.prod I) 𝓘(ℝ) (S i) (q i, q (i + 1)))
     (v : ZMod N → E) :
@@ -194,18 +206,19 @@ theorem mvfderiv_cyclicAction_apply {S : ZMod N → Q × Q → ℝ} {q : ZMod N 
         simp only [add_sub_cancel_right]
 
 omit [TopologicalSpace Q] in
-/-- **The cyclic discrete action is invariant under cyclic shifts.** Shifting the configuration
-and the functions by the same `k` does not change the action:
-`Σ_i S_(i+k)(q_(i+k), q_(i+k+1)) = Σ_i S_i(q_i, q_(i+1))`. -/
+/-- *The cyclic discrete action is invariant under cyclic shifts.* Shifting the configuration
+and the functions by the same {lean}`k` does not change the action:
+$`\Sigma_i S_{i+k}(q_{i+k}, q_{i+k+1}) = \Sigma_i S_i(q_i, q_{i+1})`. -/
 theorem cyclicAction_comp_add_right (S : ZMod N → Q × Q → ℝ) (q : ZMod N → Q) (k : ZMod N) :
     cyclicAction (fun i ↦ S (i + k)) (fun i ↦ q (i + k)) = cyclicAction S q := by
   simp only [cyclicAction_apply]
   exact Fintype.sum_equiv (Equiv.addRight k) _ _ fun i ↦ by simp [add_right_comm]
 
-/-- **Cyclic shifts preserve critical configurations.** A configuration `q` is a critical point of
-the cyclic action `Σ_i S_i(q_i, q_(i+1))` exactly when its shift `i ↦ q (i + k)` is a critical
-point of the cyclic action of the shifted functions `i ↦ S (i + k)`. With equal summands
-`S_i = S`, the cyclic shifts act on the critical configurations of `Σ_i S(q_i, q_(i+1))`. -/
+/-- *Cyclic shifts preserve critical configurations.* A configuration {lean}`q` is a critical point
+of the cyclic action $`\Sigma_i S_i(q_i, q_{i+1})` exactly when its shift $`i \mapsto q (i + k)` is
+a critical point of the cyclic action of the shifted functions $`i \mapsto S (i + k)`. With equal
+summands $`S_i = S`, the cyclic shifts act on the critical configurations of
+$`\Sigma_i S(q_i, q_{i+1})`. -/
 theorem mvfderiv_cyclicAction_comp_add_right_eq_zero_iff (S : ZMod N → Q × Q → ℝ)
     (q : ZMod N → Q) (k : ZMod N) :
     mvfderiv (ModelWithCorners.pi fun _ : ZMod N ↦ I) (cyclicAction fun i ↦ S (i + k))
@@ -256,11 +269,12 @@ theorem mvfderiv_cyclicAction_comp_add_right_eq_zero_iff (S : ZMod N → Q × Q 
 
 namespace CotangentBundle
 
-/-- **Critical points of the cyclic discrete action.** If each `S_i` is differentiable at the
-edge `(q_i, q_(i+1))`, then `q` is a critical point of `A(q) = Σ_i S_i(q_i, q_(i+1))` exactly
-when at every vertex the outgoing covector of edge `i - 1` equals the incoming covector of edge
-`i`: the target point `(q_i, -d₂S_(i-1)(q_(i-1), q_i))` of the relation generated by `S_(i-1)`
-is the source point `(q_i, d₁S_i(q_i, q_(i+1)))` of the relation generated by `S_i`. -/
+/-- *Critical points of the cyclic discrete action.* If each $`S_i` is differentiable at the edge
+$`(q_i, q_{i+1})`, then {lean}`q` is a critical point of $`A(q) = \Sigma_i S_i(q_i, q_{i+1})`
+exactly when at every vertex the outgoing covector of edge $`i - 1` equals the incoming covector of
+edge $`i`: the target point $`(q_i, -d_2S_{i-1}(q_{i-1}, q_i))` of the relation generated by
+$`S_{i-1}` is the source point $`(q_i, d_1S_i(q_i, q_{i+1}))` of the relation generated by $`S_i`.
+-/
 theorem mvfderiv_cyclicAction_eq_zero_iff {S : ZMod N → Q × Q → ℝ} {q : ZMod N → Q}
     (hS : ∀ i, MDifferentiableAt (I.prod I) 𝓘(ℝ) (S i) (q i, q (i + 1))) :
     mvfderiv (ModelWithCorners.pi fun _ : ZMod N ↦ I) (cyclicAction S) q = 0 ↔
@@ -296,15 +310,15 @@ theorem mvfderiv_cyclicAction_eq_zero_iff {S : ZMod N → Q × Q → ℝ} {q : Z
         ((congrArg (fun L ↦ L (v i)) (h i)).trans
           (zero_apply (F := TangentSpace I (q i) →L[ℝ] ℝ) (v i)))
 
-/-- **The chain dictionary.** Let `S_i`, `i ∈ ℤ/N`, be real functions on `Q × Q`, differentiable on
-sets `W_i`, and suppose that over `W_i` the cotangent relation generated by `S_i` is the graph of
-a map `φ_i` defined on a set `D_i` of covectors: every `z ∈ D_i` has its base pair
-`(π z, π (φ_i z))` in `W_i`, with `(z, φ_i z)` the point of the relation over it, and every point
-of `W_i` is such a base pair. Then taking base points is a bijection from the cyclic sequences
-`z_i ∈ D_i` with `φ_i(z_i) = z_(i+1)`, the periodic chains of the `φ_i`, onto the critical points
-of the cyclic action `Σ_i S_i(q_i, q_(i+1))` on the configurations with every edge
-`(q_i, q_(i+1))` in `W_i`. Its inverse sends a critical configuration to the source points
-`(q_i, d₁S_i(q_i, q_(i+1)))`. -/
+/-- *The chain dictionary.* Let $`S_i`, $`i \in \mathbb{Z}/N`, be real functions on $`Q \times Q`,
+differentiable on sets $`W_i`, and suppose that over $`W_i` the cotangent relation generated by
+$`S_i` is the graph of a map $`\varphi_i` defined on a set $`D_i` of covectors: every $`z \in D_i`
+has its base pair $`(\pi(z), \pi(\varphi_i(z)))` in $`W_i`, with $`(z, \varphi_i z)` the point of
+the relation over it, and every point of $`W_i` is such a base pair. Then taking base points is a
+bijection from the cyclic sequences $`z_i \in D_i` with $`\varphi_i(z_i) = z_{i+1}`, the periodic
+chains of the $`\varphi_i`, onto the critical points of the cyclic action
+$`\Sigma_i S_i(q_i, q_{i+1})` on the configurations with every edge $`(q_i, q_{i+1})` in $`W_i`. Its
+inverse sends a critical configuration to the source points $`(q_i, d_1S_i(q_i, q_{i+1}))`. -/
 theorem exists_equiv_periodic_of_generating {S : ZMod N → Q × Q → ℝ} {W : ZMod N → Set (Q × Q)}
     {D : ZMod N → Set (CotangentBundle I Q)}
     {φ : ZMod N → CotangentBundle I Q → CotangentBundle I Q}
@@ -353,12 +367,13 @@ theorem exists_equiv_periodic_of_generating {S : ZMod N → Q × Q → ℝ} {W :
       right_inv := fun q ↦ Subtype.ext <| funext fun i ↦ proj_generatingSource _ },
     fun _ _ ↦ rfl, fun _ _ ↦ rfl⟩
 
-/-- **Fixed points and critical points.** Suppose that over a set `W ⊆ Q × Q`, on which `S` is
-differentiable, the cotangent relation generated by `S` is the graph of a map `φ` defined on a set
-`D` of covectors, as in `exists_equiv_periodic_of_generating`. Then taking base points is a
-bijection from the fixed points of `φ` in `D` onto the critical points of `ψ(q) = S(q, q)` on
-`{q | (q, q) ∈ W}`, with inverse `q ↦ (q, d₁S(q, q))`. This is the chain dictionary with a single
-vertex. -/
+/-- *Fixed points and critical points.* Suppose that over a set $`W \subseteq Q \times Q`, on which
+{lean}`S` is differentiable, the cotangent relation generated by {lean}`S` is the graph of a map
+{lean}`φ` defined on a set {lean}`D` of covectors, as in
+{name}`exists_equiv_periodic_of_generating`. Then taking base points is a bijection from the fixed
+points of {lean}`φ` in {lean}`D` onto the critical points of $`\psi(q) = S(q, q)` on
+{lean}`{q | (q, q) ∈ W}`, with inverse $`q \mapsto (q, d_1S(q, q))`. This is the chain dictionary
+with a single vertex. -/
 theorem exists_equiv_fixedPoints_of_generating {S : Q × Q → ℝ} {W : Set (Q × Q)}
     {D : Set (CotangentBundle I Q)} {φ : CotangentBundle I Q → CotangentBundle I Q}
     (hS : ∀ x ∈ W, MDifferentiableAt (I.prod I) 𝓘(ℝ) S x)
@@ -397,17 +412,18 @@ theorem exists_equiv_fixedPoints_of_generating {S : Q × Q → ℝ} {W : Set (Q 
       exact and_congr_right (hcrit x)
   exact ⟨e₁.symm.trans (e.trans e₂), fun z ↦ he _ 0, fun q ↦ he' _ 0⟩
 
-/-- **Iterates and critical points.** Suppose that over a set `W ⊆ Q × Q`, on which `S` is
-differentiable, the cotangent relation generated by `S` is the graph of a map `φ` defined on a set
-`D` of covectors, as in `exists_equiv_periodic_of_generating`. Then taking base points along the
-orbit is a bijection `e` from the points `z` of period `N` of `φ` whose iterates
-`z, φ z, …, φ^[N-1] z` lie in `D` onto the critical points of
-`A_N(q) = Σ_i S(q_i, q_(i+1))` on the configurations with every edge `(q_i, q_(i+1))` in `W`: it
-sends `z` to `i ↦ π (φ^[i] z)`, and its inverse sends `q` to the source point
-`(q_0, d₁S(q_0, q_1))`. The least period of `z` need only divide `N`.
+/-- *Iterates and critical points.* Suppose that over a set $`W \subseteq Q \times Q`, on which
+{lean}`S` is differentiable, the cotangent relation generated by {lean}`S` is the graph of a map
+{lean}`φ` defined on a set {lean}`D` of covectors, as in
+{name}`exists_equiv_periodic_of_generating`. Then taking base points along the orbit is a bijection
+$`e` from the points $`z` of period {lean}`N` of {lean}`φ` whose iterates
+$`z, \varphi(z), \ldots, \varphi^{N-1}(z)` lie in {lean}`D` onto the critical points of
+$`A_N(q) = \Sigma_i S(q_i, q_{i+1})` on the configurations with every edge $`(q_i, q_{i+1})` in
+{lean}`W`: it sends $`z` to $`i \mapsto \pi (\varphi^i z)`, and its inverse sends $`q` to the source
+point $`(q_0, d_1S(q_0, q_1))`. The least period of $`z` need only divide {lean}`N`.
 
 A cyclic shift of a critical configuration is the same periodic orbit with another marked point:
-`e z'` is the shift `i ↦ e z (i + 1)` of `e z` exactly when `z' = φ z`. -/
+$`e(z')` is the shift $`i \mapsto e z (i + 1)` of $`e(z)` exactly when $`z' = \varphi z`. -/
 theorem exists_equiv_iterate_of_generating {S : Q × Q → ℝ} {W : Set (Q × Q)}
     {D : Set (CotangentBundle I Q)} {φ : CotangentBundle I Q → CotangentBundle I Q}
     (hS : ∀ x ∈ W, MDifferentiableAt (I.prod I) 𝓘(ℝ) S x)
@@ -443,12 +459,13 @@ theorem exists_equiv_iterate_of_generating {S : Q × Q → ℝ} {W : Set (Q × Q
     funext i
     simp [he, h]
 
-/-- **Unmarked periodic orbits and critical configurations up to cyclic shifts.** Under the
-hypotheses of `exists_equiv_iterate_of_generating`, the periodic orbits of `φ` through points of
-period `N` whose iterates lie in `D`, without a marked point, correspond to the critical points of
-`A_N(q) = Σ_i S(q_i, q_(i+1))` on its configuration domain up to cyclic shifts: the quotients by
-`z ↦ φ z` and by `q ↦ (i ↦ q (i + 1))` are in bijection, sending the class of `z` to the class of
-its configuration of base points `i ↦ π (φ^[i] z)`. -/
+/-- *Unmarked periodic orbits and critical configurations up to cyclic shifts.* Under the hypotheses
+of {name}`exists_equiv_iterate_of_generating`, the periodic orbits of {lean}`φ` through points of
+period {lean}`N` whose iterates lie in {lean}`D`, without a marked point, correspond to the critical
+points of $`A_N(q) = \Sigma_i S(q_i, q_{i+1})` on its configuration domain up to cyclic shifts: the
+quotients by $`z \mapsto \varphi z` and by $`q \mapsto (i \mapsto q (i + 1))` are in bijection,
+sending the class of $`z` to the class of its configuration of base points
+$`i \mapsto \pi (\varphi^i z)`. -/
 theorem exists_equiv_quot_iterate_of_generating {S : Q × Q → ℝ} {W : Set (Q × Q)}
     {D : Set (CotangentBundle I Q)} {φ : CotangentBundle I Q → CotangentBundle I Q}
     (hS : ∀ x ∈ W, MDifferentiableAt (I.prod I) 𝓘(ℝ) S x)

@@ -11,96 +11,115 @@ public import TauCeti.Geometry.Symplectic.BottSamelson.Ambient
 public import TauCeti.Geometry.Symplectic.BottSamelson.Submanifold
 public import TauCeti.Geometry.Symplectic.Manifold.AlmostComplex.Prod
 public import TauCeti.Geometry.Symplectic.Manifold.Rescale
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The symplectic form of the word `121` Bott–Samelson variety
+# The symplectic form of the word $`121` Bott–Samelson variety
 
-The Bott–Samelson variety of the word `121`,
+The Bott–Samelson variety of the word $`121`,
 
-`X = {(L₁, P, L) | L₁ ⊆ P₀, L₁ ⊆ P, L ⊆ P}`,
+$`X = \{(L_1, P, L) \mid L_1 \subseteq P_0,\ L_1 \subseteq P,\ L \subseteq P\}`,
 
-is a compact complex threefold in `ℂP² × ℂP² × ℂP²`, where a line `L` is a point `[v]` of the
-projectivization `ℙ ℂ (Fin 3 → ℂ)` and a plane `P = ker m` is the point `[m]`
-(`TauCeti.BottSamelson.variety`, with the complex manifold structure of
-`TauCeti.Geometry.Symplectic.BottSamelson.Submanifold`). The ambient Hamiltonian `U(3)`-space of
-`TauCeti.Geometry.Symplectic.BottSamelson.Ambient` models the same triples differently: as points
-`(L₁, L', L)` of three copies of the sphere-quotient model `CP²`, with the plane `P = L'^⊥` given by
-its orthogonal line. It carries the form `a σ₁ + b σ₂ + c σ₁` (`TauCeti.BottSamelson.ambientForm`),
-with `σ₁ = -2π ω_FS` on the lines and `σ₂ = 2π ω_FS` on the planes. This file restricts that form
-to `X` and proves that the restriction is symplectic for positive weights.
+is a compact complex threefold in $`\mathbb{C}P^2 \times \mathbb{C}P^2 \times \mathbb{C}P^2`, where
+a line $`L` is a point $`[v]` of the projectivization
+$`\mathbb{P}\,\mathbb{C}(\operatorname{Fin} 3 \to \mathbb{C})` and a plane $`P = \ker m` is the
+point $`[m]` ({name}`TauCeti.BottSamelson.variety`, with the complex manifold structure of
+{module}`TauCeti.Geometry.Symplectic.BottSamelson.Submanifold`). The ambient Hamiltonian
+$`U(3)`-space of {module}`TauCeti.Geometry.Symplectic.BottSamelson.Ambient` models the same triples
+differently: as points $`(L_1, L', L)` of three copies of the sphere-quotient model
+$`\mathrm{CP}^2`, with the plane $`P = L'^{\perp}` given by its orthogonal line. It carries the form
+$`a \sigma_1 + b \sigma_2 + c \sigma_1` ({name}`TauCeti.BottSamelson.ambientForm`), with
+$`\sigma_1 = -2\pi\, \omega_{FS}` on the lines and $`\sigma_2 = 2\pi\, \omega_{FS}` on the planes.
+This file restricts that form to $`X` and proves that the restriction is symplectic for positive
+weights.
 
-**The ambient point.** The two models are related by the map
-(`TauCeti.BottSamelson.ambientPoint`)
+*The ambient point.* The two models are related by the map
+({forward}`TauCeti.BottSamelson.ambientPoint`)
 
-`([v₁], [m], [v]) ↦ ([v₁], [conj m], [v])`,
+$`([v_1], [m], [v]) \mapsto ([v_1], [\operatorname{conj}(m)], [v])`,
 
-read through the identification `CP² ≃ ℙ ℂ (Fin 3 → ℂ)` of
-`TauCeti.ComplexProjectiveSpace.homeomorphProjectivization` and complex conjugation of `CP²`
-(`TauCeti.ComplexProjectiveSpace.conjugation`): the orthogonal line of `ker m` is spanned by
-`conj m`, since `⟪conj m, v⟫ = m ⬝ v`. In Euclidean terms it sends `([v₁], [m], [v])` to the lines
-`ℂ ∙ v₁`, `ℂ ∙ conj m` and `ℂ ∙ v`, by
-`ComplexProjectiveSpace.toEuclidean_homeomorphFiniteGrassmannian_homeomorphProjectivization_symm_mk`
-and `TauCeti.ComplexProjectiveSpace.conjugation_homeomorphProjectivization_symm_mk`. It is
-surjective (`TauCeti.BottSamelson.ambientPoint_surjective`), and a triple lies in `X` exactly when
-its ambient point satisfies the incidence conditions `L₁ ⊆ P₀`, `L₁ ⊆ L'^⊥`, `L ⊆ L'^⊥` of the
-ambient model (`TauCeti.BottSamelson.mem_variety_iff_ambientPoint`). Hence the values of the
-ambient torus moment map `a diag(Π_{L₁}) + b diag(Π_P) + c diag(Π_L)` at the points of `X` form
-exactly the hexagon `TauCeti.BottSamelson.momentPolygon`, for nonnegative weights
-(`TauCeti.BottSamelson.moment_ambientPoint_range`).
+read through the identification
+$`\mathrm{CP}^2 \simeq \mathbb{P}\,\mathbb{C}(\operatorname{Fin} 3 \to \mathbb{C})` of
+{name}`TauCeti.ComplexProjectiveSpace.homeomorphProjectivization` and complex conjugation of
+$`\mathrm{CP}^2` ({name}`TauCeti.ComplexProjectiveSpace.conjugation`): the orthogonal line of
+$`\ker m` is spanned by $`\operatorname{conj}(m)`, since
+$`\langle \operatorname{conj}(m), v \rangle = m \cdot v`. In Euclidean terms it sends
+$`([v_1], [m], [v])` to the lines $`\mathbb{C} \cdot v_1`,
+$`\mathbb{C} \cdot \operatorname{conj}(m)` and $`\mathbb{C} \cdot v`, by
+{name (full := TauCeti.ComplexProjectiveSpace.toEuclidean_homeomorphFiniteGrassmannian_homeomorphProjectivization_symm_mk)}`ComplexProjectiveSpace.toEuclidean_homeomorphFiniteGrassmannian_homeomorphProjectivization_symm_mk`
+and {name}`TauCeti.ComplexProjectiveSpace.conjugation_homeomorphProjectivization_symm_mk`. It is
+surjective ({forward}`TauCeti.BottSamelson.ambientPoint_surjective`), and a triple lies in $`X`
+exactly when its ambient point satisfies the incidence conditions $`L_1 \subseteq P_0`,
+$`L_1 \subseteq L'^{\perp}`, $`L \subseteq L'^{\perp}` of the ambient model
+({forward}`TauCeti.BottSamelson.mem_variety_iff_ambientPoint`). Hence the values of the ambient
+torus moment map
+$`a \operatorname{diag}(\Pi_{L_1}) + b \operatorname{diag}(\Pi_P) + c \operatorname{diag}(\Pi_L)` at
+the points of $`X` form exactly the hexagon {name}`TauCeti.BottSamelson.momentPolygon`, for
+nonnegative weights ({forward}`TauCeti.BottSamelson.moment_ambientPoint_range`).
 
-The restricted form is the pullback of `a σ₁ + b σ₂ + c σ₁` along the composite of the inclusion
-of `X` with the ambient point (`TauCeti.BottSamelson.varietyForm`).
+The restricted form is the pullback of $`a \sigma_1 + b \sigma_2 + c \sigma_1` along the composite
+of the inclusion of $`X` with the ambient point ({forward}`TauCeti.BottSamelson.varietyForm`).
 
-**Positivity.** Conjugation is antiholomorphic and reverses the Fubini–Study form, so the ambient
-point pulls `a σ₁ + b σ₂ + c σ₁` back to the negative of the form
+*Positivity.* Conjugation is antiholomorphic and reverses the Fubini–Study form, so the ambient
+point pulls $`a \sigma_1 + b \sigma_2 + c \sigma_1` back to the negative of the form
 
-`2π (a ω_FS ⊕ b ω_FS ⊕ c ω_FS)` (`TauCeti.BottSamelson.kahlerAmbientForm`)
+$`2\pi (a\, \omega_{FS} \oplus b\, \omega_{FS} \oplus c\, \omega_{FS})`
+({forward}`TauCeti.BottSamelson.kahlerAmbientForm`)
 
-on `ℂP² × ℂP² × ℂP²`, built from the Fubini–Study forms of the three projectivizations
-(`TauCeti.BottSamelson.mpullback_ambientPoint_ambientForm`). For `a, b, c > 0` that form is a
-positive combination of Kähler forms on the factors, so it is closed and compatible with the
-product complex structure. The inclusion of `X` is holomorphic with injective real derivative, so
-its restriction is a Kähler form on `X` (`TauCeti.BottSamelson.isKahler_neg_varietyForm`). Hence
-the restriction of `a σ₁ + b σ₂ + c σ₁` to `X` is closed and nondegenerate, a symplectic form
-(`TauCeti.BottSamelson.isSymplectic_varietyForm`), whose negative is Kähler.
+on $`\mathbb{C}P^2 \times \mathbb{C}P^2 \times \mathbb{C}P^2`, built from the Fubini–Study forms of
+the three projectivizations ({forward}`TauCeti.BottSamelson.mpullback_ambientPoint_ambientForm`).
+For $`a, b, c > 0` that form is a positive combination of Kähler forms on the factors, so it is
+closed and compatible with the product complex structure. The inclusion of $`X` is holomorphic with
+injective real derivative, so its restriction is a Kähler form on $`X`
+({forward}`TauCeti.BottSamelson.isKahler_neg_varietyForm`). Hence the restriction of
+$`a \sigma_1 + b \sigma_2 + c \sigma_1` to $`X` is closed and nondegenerate, a symplectic form
+({forward}`TauCeti.BottSamelson.isSymplectic_varietyForm`), whose negative is Kähler.
 
 This positivity argument adapts the Kähler form of the blown-up plane
-(`TauCeti.Geometry.Manifold.Morse.Examples.BlownUpPlane.Kahler`): there too a positive combination
-of Fubini–Study forms is compatible with the product complex structure, and its restriction along
-the pseudoholomorphic inclusion of a complex submanifold is Kähler
-(`TauCeti.SmoothTwoForm.IsKahler.mpullback_ofComplexManifold`,
-`TauCeti.SmoothTwoForm.Compatible.mpullback`).
+({module -checked}`TauCeti.Geometry.Manifold.Morse.Examples.BlownUpPlane.Kahler`): there too a
+positive combination of Fubini–Study forms is compatible with the product complex structure, and its
+restriction along the pseudoholomorphic inclusion of a complex submanifold is Kähler
+({name}`TauCeti.SmoothTwoForm.IsKahler.mpullback_ofComplexManifold`,
+{name}`TauCeti.SmoothTwoForm.Compatible.mpullback`).
 
 ## Main definitions
 
-* `TauCeti.BottSamelson.ambientPoint`: the map `([v₁], [m], [v]) ↦ ([v₁], [conj m], [v])` from
-  `ℙ ℂ (Fin 3 → ℂ)³` to the ambient model `CP² × CP² × CP²`.
-* `TauCeti.BottSamelson.ambientPointInv`: its smooth inverse
-  (`TauCeti.BottSamelson.contMDiff_ambientPointInv`).
-* `TauCeti.BottSamelson.kahlerAmbientForm`: the form `2π (a ω_FS ⊕ b ω_FS ⊕ c ω_FS)` on
-  `ℙ ℂ (Fin 3 → ℂ)³`.
-* `TauCeti.BottSamelson.varietyForm`: the restriction of `a σ₁ + b σ₂ + c σ₁` to `X`.
+* {forward}`TauCeti.BottSamelson.ambientPoint`: the map
+  $`([v_1], [m], [v]) \mapsto ([v_1], [\operatorname{conj}(m)], [v])` from
+  $`\mathbb{P}\,\mathbb{C}(\operatorname{Fin} 3 \to \mathbb{C})^3` to the ambient model
+  $`\mathrm{CP}^2 \times \mathrm{CP}^2 \times \mathrm{CP}^2`.
+* {forward}`TauCeti.BottSamelson.ambientPointInv`: its smooth inverse
+  ({forward}`TauCeti.BottSamelson.contMDiff_ambientPointInv`).
+* {forward}`TauCeti.BottSamelson.kahlerAmbientForm`: the form
+  $`2\pi (a\, \omega_{FS} \oplus b\, \omega_{FS} \oplus c\, \omega_{FS})` on
+  $`\mathbb{P}\,\mathbb{C}(\operatorname{Fin} 3 \to \mathbb{C})^3`.
+* {forward}`TauCeti.BottSamelson.varietyForm`: the restriction of
+  $`a \sigma_1 + b \sigma_2 + c \sigma_1` to $`X`.
 
 ## Main results
 
-* `TauCeti.BottSamelson.mem_variety_iff_ambientPoint`: the ambient point identifies `X` with the
-  incidence locus of the ambient model.
-* `TauCeti.BottSamelson.moment_ambientPoint_range`: the ambient torus moment map takes exactly the
-  values of the hexagon on `X`.
-* `TauCeti.BottSamelson.mpullback_ambientPoint_ambientForm`: the ambient point pulls
-  `a σ₁ + b σ₂ + c σ₁` back to `-2π (a ω_FS ⊕ b ω_FS ⊕ c ω_FS)`.
-* `TauCeti.BottSamelson.varietyForm_eq_neg_mpullback_kahlerAmbientForm`: the restricted form is the
-  negative of the restriction of `2π (a ω_FS ⊕ b ω_FS ⊕ c ω_FS)`.
-* `TauCeti.BottSamelson.isKahler_neg_varietyForm`: for positive weights, its negative is a Kähler
-  form for the complex structure of `X`.
-* `TauCeti.BottSamelson.isSymplectic_varietyForm`: for positive weights, the restricted form is
-  symplectic.
+* {forward}`TauCeti.BottSamelson.mem_variety_iff_ambientPoint`: the ambient point identifies $`X`
+  with the incidence locus of the ambient model.
+* {forward}`TauCeti.BottSamelson.moment_ambientPoint_range`: the ambient torus moment map takes
+  exactly the values of the hexagon on $`X`.
+* {forward}`TauCeti.BottSamelson.mpullback_ambientPoint_ambientForm`: the ambient point pulls
+  $`a \sigma_1 + b \sigma_2 + c \sigma_1` back to
+  $`-2\pi (a\, \omega_{FS} \oplus b\, \omega_{FS} \oplus c\, \omega_{FS})`.
+* {forward}`TauCeti.BottSamelson.varietyForm_eq_neg_mpullback_kahlerAmbientForm`: the restricted
+  form is the negative of the restriction of
+  $`2\pi (a\, \omega_{FS} \oplus b\, \omega_{FS} \oplus c\, \omega_{FS})`.
+* {forward}`TauCeti.BottSamelson.isKahler_neg_varietyForm`: for positive weights, its negative is a
+  Kähler form for the complex structure of $`X`.
+* {forward}`TauCeti.BottSamelson.isSymplectic_varietyForm`: for positive weights, the restricted
+  form is symplectic.
 
 ## References
 
-* L. Escobar, *Brick manifolds and toric varieties of brick polytopes*, Electron. J. Combin. 23
+* L. Escobar, _Brick manifolds and toric varieties of brick polytopes_, Electron. J. Combin. 23
   (2016), §3.2 (Bott–Samelson varieties inside products of Grassmannians).
-* Daniel Huybrechts, *Complex Geometry: An Introduction*, Universitext, Springer, 2005,
+* Daniel Huybrechts, _Complex Geometry: An Introduction_, Universitext, Springer, 2005,
   Section 3.1 (complex submanifolds of Kähler manifolds are Kähler).
 -/
 
@@ -119,19 +138,22 @@ variable {a b c : ℝ}
 
 /-! ### The ambient point -/
 
-/-- The **ambient point** of a triple `([v₁], [m], [v])` of points of `ℙ ℂ (Fin 3 → ℂ)`: the point
-`([v₁], [conj m], [v])` of the ambient model `CP² × CP² × CP²`, read through the identification
-`CP² ≃ ℙ ℂ (Fin 3 → ℂ)` of `TauCeti.ComplexProjectiveSpace.homeomorphProjectivization`. It sends a
-triple `(L₁, P, L)` of lines `L₁, L` and a plane `P = ker m` to `(L₁, P^⊥, L)`, since the orthogonal
-line of `ker m` is spanned by `conj m`. -/
+/-- The *ambient point* of a triple $`([v_1], [m], [v])` of points of {lean}`ℙ ℂ (Fin 3 → ℂ)`: the
+point $`([v_1], [\operatorname{conj}(m)], [v])` of the ambient model
+$`\mathrm{CP}^2 \times \mathrm{CP}^2 \times \mathrm{CP}^2`, read through the identification
+$`\mathrm{CP}^2 \simeq \mathbb{P}\,\mathbb{C}(\operatorname{Fin} 3 \to \mathbb{C})` of
+{name}`TauCeti.ComplexProjectiveSpace.homeomorphProjectivization`. It sends a triple $`(L_1, P, L)`
+of lines $`L_1, L` and a plane $`P = \ker m` to $`(L_1, P^{\perp}, L)`, since the orthogonal line of
+$`\ker m` is spanned by $`\operatorname{conj}(m)`. -/
 def ambientPoint (x : ℙ ℂ (Fin 3 → ℂ) × ℙ ℂ (Fin 3 → ℂ) × ℙ ℂ (Fin 3 → ℂ)) :
     ComplexProjectiveSpace 2 × ComplexProjectiveSpace 2 × ComplexProjectiveSpace 2 :=
   Prod.map (homeomorphProjectivization 2).symm
     (Prod.map (conjugation 2 ∘ (homeomorphProjectivization 2).symm)
       (homeomorphProjectivization 2).symm) x
 
-/-- The ambient point is the product of the inverse identification `ℙ ℂ (Fin 3 → ℂ) ≃ CP²` on the
-two line factors and of conjugation after it on the plane factor. -/
+/-- The ambient point is the product of the inverse identification
+$`\mathbb{P}\,\mathbb{C}(\operatorname{Fin} 3 \to \mathbb{C}) \simeq \mathrm{CP}^2` on the two line
+factors and of conjugation after it on the plane factor. -/
 theorem ambientPoint_def :
     ambientPoint = Prod.map (homeomorphProjectivization 2).symm
       (Prod.map (conjugation 2 ∘ (homeomorphProjectivization 2).symm)
@@ -154,9 +176,11 @@ theorem contMDiff_ambientPoint :
     ((contMDiff_conjugation.comp (contMDiff_homeomorphProjectivization_symm_real 2 ∞)).prodMap
       (contMDiff_homeomorphProjectivization_symm_real 2 ∞))
 
-/-- The **inverse of the ambient point**: the map `(L₁, P^⊥, L) ↦ (L₁, P, L)` from the ambient model
-`CP² × CP² × CP²` back to triples of points of `ℙ ℂ (Fin 3 → ℂ)`. It reads each factor through the
-identification `CP² ≃ ℙ ℂ (Fin 3 → ℂ)`, after conjugation on the plane factor. -/
+/-- The *inverse of the ambient point*: the map $`(L_1, P^{\perp}, L) \mapsto (L_1, P, L)` from the
+ambient model $`\mathrm{CP}^2 \times \mathrm{CP}^2 \times \mathrm{CP}^2` back to triples of points
+of {lean}`ℙ ℂ (Fin 3 → ℂ)`. It reads each factor through the identification
+$`\mathrm{CP}^2 \simeq \mathbb{P}\,\mathbb{C}(\operatorname{Fin} 3 \to \mathbb{C})`, after
+conjugation on the plane factor. -/
 def ambientPointInv
     (y : ComplexProjectiveSpace 2 × ComplexProjectiveSpace 2 × ComplexProjectiveSpace 2) :
     ℙ ℂ (Fin 3 → ℂ) × ℙ ℂ (Fin 3 → ℂ) × ℙ ℂ (Fin 3 → ℂ) :=
@@ -192,16 +216,18 @@ theorem contMDiff_ambientPointInv :
     (((contMDiff_homeomorphProjectivization_real 2 ∞).comp contMDiff_conjugation).prodMap
       (contMDiff_homeomorphProjectivization_real 2 ∞))
 
-/-- The ambient point is surjective, since the identification `ℙ ℂ (Fin 3 → ℂ) ≃ CP²` is a
+/-- The ambient point is surjective, since the identification
+$`\mathbb{P}\,\mathbb{C}(\operatorname{Fin} 3 \to \mathbb{C}) \simeq \mathrm{CP}^2` is a
 homeomorphism and conjugation is an involution. -/
 theorem ambientPoint_surjective : Function.Surjective ambientPoint := fun y ↦
   ⟨(homeomorphProjectivization 2 y.1, homeomorphProjectivization 2 (conjugation 2 y.2.1),
     homeomorphProjectivization 2 y.2.2), by simp⟩
 
-/-- **The ambient point identifies the variety with the incidence locus.** A triple of points of
-`ℙ ℂ (Fin 3 → ℂ)` lies in the variety `X` exactly when its ambient point `(L₁, L', L)` satisfies
-`L₁ ⊆ P₀`, `L₁ ⊆ L'^⊥` and `L ⊆ L'^⊥`: these are the incidence conditions `L₁ ⊆ P₀`, `L₁ ⊆ P` and
-`L ⊆ P` for the plane `P = L'^⊥`. -/
+/-- *The ambient point identifies the variety with the incidence locus.* A triple of points of
+{lean}`ℙ ℂ (Fin 3 → ℂ)` lies in the variety $`X` exactly when its ambient point $`(L_1, L', L)`
+satisfies $`L_1 \subseteq P_0`, $`L_1 \subseteq L'^{\perp}` and $`L \subseteq L'^{\perp}`: these are
+the incidence conditions $`L_1 \subseteq P_0`, $`L_1 \subseteq P` and $`L \subseteq P` for the plane
+$`P = L'^{\perp}`. -/
 theorem mem_variety_iff_ambientPoint
     (x : ℙ ℂ (Fin 3 → ℂ) × ℙ ℂ (Fin 3 → ℂ) × ℙ ℂ (Fin 3 → ℂ)) :
     x ∈ variety ↔
@@ -225,10 +251,11 @@ theorem mem_variety_iff_ambientPoint
     Submodule.span_singleton_le_iff_mem, Submodule.span_singleton_le_iff_mem,
     mem_initialPlane_iff, hP, hP, WithLp.ofLp_toLp, WithLp.ofLp_toLp]
 
-/-- **The torus moment image of the variety is the hexagon.** For nonnegative weights, the values
-of the torus moment map `a diag(Π_{L₁}) + b diag(Π_P) + c diag(Π_L)` of the ambient space at the
-ambient points `(L₁, P^⊥, L)` of the points of `X` form exactly the hexagon
-`TauCeti.BottSamelson.momentPolygon`. -/
+/-- *The torus moment image of the variety is the hexagon.* For nonnegative weights, the values of
+the torus moment map
+$`a \operatorname{diag}(\Pi_{L_1}) + b \operatorname{diag}(\Pi_P) + c \operatorname{diag}(\Pi_L)` of
+the ambient space at the ambient points $`(L_1, P^{\perp}, L)` of the points of $`X` form exactly
+the hexagon {name}`TauCeti.BottSamelson.momentPolygon`. -/
 theorem moment_ambientPoint_range (ha : 0 ≤ a) (hb : 0 ≤ b) (hc : 0 ≤ c) :
     {μ | ∃ x ∈ variety,
       moment a b c (homeomorphFiniteGrassmannian 2 (ambientPoint x).1).toEuclidean
@@ -248,9 +275,10 @@ theorem moment_ambientPoint_range (ha : 0 ≤ a) (hb : 0 ≤ b) (hc : 0 ≤ c) :
 /-! ### The positive product form -/
 
 variable (a b c) in
-/-- The form `2π (a ω_FS ⊕ b ω_FS ⊕ c ω_FS)` on `ℂP² × ℂP² × ℂP²`, the product of `2π a`, `2π b`
-and `2π c` times the Fubini–Study forms of the three projectivizations
-(`TauCeti.ComplexProjectiveSpace.projectivizationFubiniStudyForm`). -/
+/-- The form $`2\pi (a\, \omega_{FS} \oplus b\, \omega_{FS} \oplus c\, \omega_{FS})` on
+$`\mathbb{C}P^2 \times \mathbb{C}P^2 \times \mathbb{C}P^2`, the product of $`2\pi a`, $`2\pi b` and
+$`2\pi c` times the Fubini–Study forms of the three projectivizations
+({name}`TauCeti.ComplexProjectiveSpace.projectivizationFubiniStudyForm`). -/
 def kahlerAmbientForm :
     SmoothTwoForm (𝓘(ℝ, Fin 2 → ℂ).prod (𝓘(ℝ, Fin 2 → ℂ).prod 𝓘(ℝ, Fin 2 → ℂ)))
       (ℙ ℂ (Fin 3 → ℂ) × ℙ ℂ (Fin 3 → ℂ) × ℙ ℂ (Fin 3 → ℂ)) :=
@@ -265,15 +293,15 @@ theorem kahlerAmbientForm_def :
   (rfl)
 
 variable (a b c) in
-/-- The form `2π (a ω_FS ⊕ b ω_FS ⊕ c ω_FS)` is closed. -/
+/-- The form $`2\pi (a\, \omega_{FS} \oplus b\, \omega_{FS} \oplus c\, \omega_{FS})` is closed. -/
 theorem isClosed_kahlerAmbientForm : (kahlerAmbientForm a b c).IsClosed :=
   (SmoothTwoForm.isClosed_prod ((isKahler_projectivizationFubiniStudyForm 2).isClosed.smul a)
     (SmoothTwoForm.isClosed_prod ((isKahler_projectivizationFubiniStudyForm 2).isClosed.smul b)
       ((isKahler_projectivizationFubiniStudyForm 2).isClosed.smul c))).smul _
 
-/-- **The form `2π (a ω_FS ⊕ b ω_FS ⊕ c ω_FS)` is compatible with the complex structure of
-`ℂP² × ℂP² × ℂP²`** for positive weights: it is a positive combination of the Kähler forms of the
-three factors. -/
+/-- *The form $`2\pi (a\, \omega_{FS} \oplus b\, \omega_{FS} \oplus c\, \omega_{FS})` is compatible
+with the complex structure of $`\mathbb{C}P^2 \times \mathbb{C}P^2 \times \mathbb{C}P^2`* for
+positive weights: it is a positive combination of the Kähler forms of the three factors. -/
 theorem compatible_kahlerAmbientForm (ha : 0 < a) (hb : 0 < b) (hc : 0 < c) :
     (kahlerAmbientForm a b c).Compatible
       ((ofComplexManifold (Fin 2 → ℂ) (ℙ ℂ (Fin 3 → ℂ))).prod
@@ -285,11 +313,13 @@ theorem compatible_kahlerAmbientForm (ha : 0 < a) (hb : 0 < b) (hc : 0 < c) :
         (mul_pos two_pos Real.pi_pos)
 
 variable (a b c) in
-/-- **The ambient point reverses the sign of the positive product form.** Pulled back along
-`([v₁], [m], [v]) ↦ ([v₁], [conj m], [v])`, the ambient form `a σ₁ + b σ₂ + c σ₁` of
-`CP² × CP² × CP²`, with `σ₁ = -2π ω_FS` and `σ₂ = 2π ω_FS`, is `-2π (a ω_FS ⊕ b ω_FS ⊕ c ω_FS)`:
-on the line factors `σ₁` is already negative, and on the plane factor conjugation reverses
-`ω_FS`. -/
+/-- *The ambient point reverses the sign of the positive product form.* Pulled back along
+$`([v_1], [m], [v]) \mapsto ([v_1], [\operatorname{conj}(m)], [v])`, the ambient form
+$`a \sigma_1 + b \sigma_2 + c \sigma_1` of
+$`\mathrm{CP}^2 \times \mathrm{CP}^2 \times \mathrm{CP}^2`, with $`\sigma_1 = -2\pi\, \omega_{FS}`
+and $`\sigma_2 = 2\pi\, \omega_{FS}`, is
+$`-2\pi (a\, \omega_{FS} \oplus b\, \omega_{FS} \oplus c\, \omega_{FS})`: on the line factors
+$`\sigma_1` is already negative, and on the plane factor conjugation reverses $`\omega_{FS}`. -/
 theorem mpullback_ambientPoint_ambientForm :
     SmoothForm.mpullback ambientPoint contMDiff_ambientPoint (ambientForm a b c) =
       -kahlerAmbientForm a b c := by
@@ -322,10 +352,10 @@ theorem mpullback_ambientPoint_ambientForm :
 /-! ### The restricted form -/
 
 variable (a b c) in
-/-- **The symplectic form of the word `121` Bott–Samelson variety**: the restriction to `X` of the
-ambient form `a σ₁ + b σ₂ + c σ₁`, its pullback along the inclusion of `X` followed by the ambient
-point `(L₁, P, L) ↦ (L₁, P^⊥, L)`. It is symplectic for positive weights
-(`TauCeti.BottSamelson.isSymplectic_varietyForm`). -/
+/-- *The symplectic form of the word $`121` Bott–Samelson variety*: the restriction to $`X` of the
+ambient form $`a \sigma_1 + b \sigma_2 + c \sigma_1`, its pullback along the inclusion of $`X`
+followed by the ambient point $`(L_1, P, L) \mapsto (L_1, P^{\perp}, L)`. It is symplectic for
+positive weights ({forward}`TauCeti.BottSamelson.isSymplectic_varietyForm`). -/
 def varietyForm : SmoothTwoForm 𝓘(ℝ, Fin 3 → ℂ) variety :=
   SmoothForm.mpullback (ambientPoint ∘ Subtype.val)
     (contMDiff_ambientPoint.comp (isSmoothEmbedding_subtypeVal_variety_real ∞).contMDiff)
@@ -340,8 +370,9 @@ theorem varietyForm_def :
   (rfl)
 
 variable (a b c) in
-/-- The restricted form evaluates as the ambient form `a σ₁ + b σ₂ + c σ₁` on the images of tangent
-vectors under the derivative of the composite of the inclusion with the ambient point. -/
+/-- The restricted form evaluates as the ambient form $`a \sigma_1 + b \sigma_2 + c \sigma_1` on the
+images of tangent vectors under the derivative of the composite of the inclusion with the ambient
+point. -/
 theorem eval₂_varietyForm (x : variety) (v w : TangentSpace 𝓘(ℝ, Fin 3 → ℂ) x) :
     (varietyForm a b c).eval₂ x v w =
       (ambientForm a b c).eval₂ (ambientPoint x)
@@ -352,9 +383,10 @@ theorem eval₂_varietyForm (x : variety) (v w : TangentSpace 𝓘(ℝ, Fin 3 �
   SmoothForm.eval₂_mpullback _ _ _ x v w
 
 variable (a b c) in
-/-- **The restricted form is the negative of a restricted product form**: the restriction of
-`a σ₁ + b σ₂ + c σ₁` to `X` is minus the restriction of `2π (a ω_FS ⊕ b ω_FS ⊕ c ω_FS)` along the
-inclusion `X ⊆ ℂP² × ℂP² × ℂP²`. -/
+/-- *The restricted form is the negative of a restricted product form*: the restriction of
+$`a \sigma_1 + b \sigma_2 + c \sigma_1` to $`X` is minus the restriction of
+$`2\pi (a\, \omega_{FS} \oplus b\, \omega_{FS} \oplus c\, \omega_{FS})` along the inclusion
+$`X \subseteq \mathbb{C}P^2 \times \mathbb{C}P^2 \times \mathbb{C}P^2`. -/
 theorem varietyForm_eq_neg_mpullback_kahlerAmbientForm :
     varietyForm a b c =
       -SmoothForm.mpullback Subtype.val (isSmoothEmbedding_subtypeVal_variety_real ∞).contMDiff
@@ -369,8 +401,9 @@ theorem isClosed_varietyForm : (varietyForm a b c).IsClosed := by
   rw [varietyForm_eq_neg_mpullback_kahlerAmbientForm]
   exact ((isClosed_kahlerAmbientForm a b c).mpullback _ _).neg
 
-/-- The inclusion of `X` into `ℂP² × ℂP² × ℂP²` is pseudoholomorphic for the complex structure of
-`X` and the product complex structure: its three components are holomorphic. -/
+/-- The inclusion of $`X` into $`\mathbb{C}P^2 \times \mathbb{C}P^2 \times \mathbb{C}P^2` is
+pseudoholomorphic for the complex structure of $`X` and the product complex structure: its three
+components are holomorphic. -/
 theorem isPseudoholomorphic_subtypeVal_variety :
     IsPseudoholomorphic (ofComplexManifold (Fin 3 → ℂ) variety)
       ((ofComplexManifold (Fin 2 → ℂ) (ℙ ℂ (Fin 3 → ℂ))).prod
@@ -388,10 +421,12 @@ theorem isPseudoholomorphic_subtypeVal_variety :
           isPseudoholomorphic_ofComplexManifold_iff.2
             ((contMDiff_snd.comp hsnd).mdifferentiable (by simp))⟩⟩
 
-/-- **The negative of the restricted form is Kähler.** For positive weights, minus the restriction
-of `a σ₁ + b σ₂ + c σ₁` to `X` is a Kähler form for the complex structure of `X`: it is the
-restriction of the form `2π (a ω_FS ⊕ b ω_FS ⊕ c ω_FS)`, which is closed and positive on the complex
-lines of `ℂP² × ℂP² × ℂP²`, along a holomorphic embedding. -/
+/-- *The negative of the restricted form is Kähler.* For positive weights, minus the restriction of
+$`a \sigma_1 + b \sigma_2 + c \sigma_1` to $`X` is a Kähler form for the complex structure of $`X`:
+it is the restriction of the form
+$`2\pi (a\, \omega_{FS} \oplus b\, \omega_{FS} \oplus c\, \omega_{FS})`, which is closed and
+positive on the complex lines of $`\mathbb{C}P^2 \times \mathbb{C}P^2 \times \mathbb{C}P^2`, along a
+holomorphic embedding. -/
 theorem isKahler_neg_varietyForm (ha : 0 < a) (hb : 0 < b) (hc : 0 < c) :
     (-varietyForm a b c).IsKahler (ofComplexManifold (Fin 3 → ℂ) variety) := by
   rw [varietyForm_eq_neg_mpullback_kahlerAmbientForm, _root_.neg_neg]
@@ -400,8 +435,8 @@ theorem isKahler_neg_varietyForm (ha : 0 < a) (hb : 0 < b) (hc : 0 < c) :
       (compatible_kahlerAmbientForm ha hb hc).mpullback _ isPseudoholomorphic_subtypeVal_variety
         ((isSmoothEmbedding_subtypeVal_variety_real ∞).isImmersion.mfderiv_injective (by simp))⟩
 
-/-- **The word `121` Bott–Samelson variety is symplectic.** For positive weights, the restriction to
-`X` of the ambient form `a σ₁ + b σ₂ + c σ₁` is closed and nondegenerate. -/
+/-- *The word $`121` Bott–Samelson variety is symplectic.* For positive weights, the restriction to
+$`X` of the ambient form $`a \sigma_1 + b \sigma_2 + c \sigma_1` is closed and nondegenerate. -/
 theorem isSymplectic_varietyForm (ha : 0 < a) (hb : 0 < b) (hc : 0 < c) :
     (varietyForm a b c).IsSymplectic := by
   exact SmoothTwoForm.isSymplectic_neg_iff.1 (isKahler_neg_varietyForm ha hb hc).isSymplectic

@@ -10,58 +10,65 @@ import TauCeti.Analysis.Calculus.ContDiff.Differentiable
 import TauCeti.Geometry.Symplectic.Cotangent.GeneratingFunction.Composition.OpenChain
 import TauCeti.Geometry.Manifold.ContMDiff.Defs
 import TauCeti.Geometry.Manifold.MFDeriv.NormedSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Elimination of the internal vertices of an open chain of three generating functions on manifolds
 
-Let `S₀(q, a)` on `M₁ × M₂`, `S₁(a, c)` on `M₂ × M₃` and `S₂(c, Q)` on `M₃ × M₄` be real
-functions. They generate cotangent relations `T*M₁ ⇝ T*M₂ ⇝ T*M₃ ⇝ T*M₄`, with the convention
-`p = d_q S`, `P = -d_Q S` (`TauCeti.CotangentBundle.generatingSource`,
-`TauCeti.CotangentBundle.generatingTarget`). The **open chain** with endpoints `q`, `Q` and
-internal vertices `a`, `c` has the action
+Let $`S_0(q, a)` on $`M_1 \times M_2`, $`S_1(a, c)` on $`M_2 \times M_3` and $`S_2(c, Q)` on
+$`M_3 \times M_4` be real functions. They generate cotangent relations
+$`T^*M_1 \rightsquigarrow T^*M_2 \rightsquigarrow T^*M_3 \rightsquigarrow T^*M_4`, with the
+convention $`p = d_q S`, $`P = -d_Q S` ({name}`TauCeti.CotangentBundle.generatingSource`,
+{name}`TauCeti.CotangentBundle.generatingTarget`). The *open chain* with endpoints $`q`, $`Q` and
+internal vertices $`a`, $`c` has the action
 
-`F(q, Q, (a, c)) = S₀(q, a) + S₁(a, c) + S₂(c, Q)`.
+$`F(q, Q, (a, c)) = S_0(q, a) + S_1(a, c) + S_2(c, Q)`.
 
 Composing the three relations means matching the cotangent points at both internal vertices:
 
-`-d_a S₀(q, a) = d_a S₁(a, c)` and `-d_c S₁(a, c) = d_c S₂(c, Q)`,
+$`-d_a S_0(q, a) = d_a S_1(a, c)` and $`-d_c S_1(a, c) = d_c S_2(c, Q)`,
 
-that is, `(a, c)` is a critical point of `(a', c') ↦ F(q, Q, (a', c'))` on `M₂ × M₃`.
+that is, $`(a, c)` is a critical point of $`(a', c') \mapsto F(q, Q, (a', c'))` on
+$`M_2 \times M_3`.
 
-When this critical point is nondegenerate at `(q₀, (a₀, c₀), Q₀)`, the internal vertices can be
-eliminated near `(q₀, Q₀)` (`TauCeti.CotangentBundle.exists_generatingComposition_three`): there is
-a stationary branch `b(q, Q) = (a, c) ∈ M₂ × M₃` through `(a₀, c₀)`, along which both matching
-equations hold near `(q₀, Q₀)`, and the function `R(q, Q) = F(q, Q, b(q, Q))` generates the
-composite relation. Near `(q₀, Q₀)`,
+When this critical point is nondegenerate at $`(q_0, (a_0, c_0), Q_0)`, the internal vertices can be
+eliminated near $`(q_0, Q_0)`
+({forward}`TauCeti.CotangentBundle.exists_generatingComposition_three`): there is a stationary
+branch $`b(q, Q) = (a, c) \in M_2 \times M_3` through $`(a_0, c_0)`, along which both matching
+equations hold near $`(q_0, Q_0)`, and the function $`R(q, Q) = F(q, Q, b(q, Q))` generates the
+composite relation. Near $`(q_0, Q_0)`,
 
-`d_q R(q, Q) = d_q S₀(q, a)`,  `d_Q R(q, Q) = d_Q S₂(c, Q)`,  where `(a, c) = b(q, Q)`,
+$`d_q R(q, Q) = d_q S_0(q, a)`,  $`d_Q R(q, Q) = d_Q S_2(c, Q)`,  where $`(a, c) = b(q, Q)`,
 
-and near `((q₀, Q₀), (a₀, c₀))` the two matching equations hold exactly on the graph of `b`. The
-nondegeneracy hypothesis is on the full Hessian in both internal vertices jointly; neither vertex
-needs to be nondegenerate on its own, so the chain is not eliminated one vertex at a time.
+and near $`((q_0, Q_0), (a_0, c_0))` the two matching equations hold exactly on the graph of $`b`.
+The nondegeneracy hypothesis is on the full Hessian in both internal vertices jointly; neither
+vertex needs to be nondegenerate on its own, so the chain is not eliminated one vertex at a time.
 
-The proof groups the chain as a composition of two generating functions with one internal vertex
-in the product `M₂ × M₃`: the head `(q, (a, c)) ↦ S₀(q, a) + S₁(a, c)` and the tail
-`((a, c), Q) ↦ S₂(c, Q)`. Their intermediate critical point equation is the critical point
-equation of `F` in `(a, c)`, so the composition theorem
-`TauCeti.CotangentBundle.exists_generatingComposition` eliminates `(a, c)`. A covector on
-`M₂ × M₃` vanishes exactly when both of its partial covectors do
-(`MDifferentiableAt.mvfderiv_prod_eq_zero_iff`), which splits the matching of the head and tail
-into the two matching equations of the chain. This is the manifold version, with two internal
+The proof groups the chain as a composition of two generating functions with one internal vertex in
+the product $`M_2 \times M_3`: the head $`(q, (a, c)) \mapsto S_0(q, a) + S_1(a, c)` and the tail
+$`((a, c), Q) \mapsto S_2(c, Q)`. Their intermediate critical point equation is the critical point
+equation of $`F` in $`(a, c)`, so the composition theorem
+{name}`TauCeti.CotangentBundle.exists_generatingComposition` eliminates $`(a, c)`. A covector on
+$`M_2 \times M_3` vanishes exactly when both of its partial covectors do
+({name}`MDifferentiableAt.mvfderiv_prod_eq_zero_iff`), which splits the matching of the head and
+tail into the two matching equations of the chain. This is the manifold version, with two internal
 vertices in arbitrary manifolds, of the normed-space elimination
-`TauCeti.exists_openChainElimination`, whose proof also groups the chain into two generating
+{name}`TauCeti.exists_openChainElimination`, whose proof also groups the chain into two generating
 functions, the first edge and the rest of the chain.
 
-When `S₀`, `S₁` and `S₂` are generating functions of the first kind, with invertible mixed
-Hessians, so is `R` (`TauCeti.CotangentBundle.isInvertible_mixedHessian_of_comp_three`,
-`TauCeti.CotangentBundle.exists_generatingComposition_three_isInvertible_mixedHessian`). In the
-preferred charts, differentiating the source equation `d_q R = d_q S₀` and the two matching
-equations along the branch shows that a variation `δQ` with `M_R δQ = 0` forces the variation of
-`a` to vanish, then that of `c`, and then `δQ` itself
-(`TauCeti.isInvertible_cotangentMixedHessian_of_comp_three`). Since the joint Hessian in `(a, c)`
-need not be split, this does not follow from the case of one internal vertex. The map generated by
-`R` is then near the source point the composite `φ₂ ∘ φ₁ ∘ φ₀` of the maps generated by `S₀`, `S₁`
-and `S₂` (`TauCeti.CotangentBundle.generatedMap_eventuallyEq_comp_three`). With `S₀ = S₁ = S₂`
+When $`S_0`, $`S_1` and $`S_2` are generating functions of the first kind, with invertible mixed
+Hessians, so is $`R` ({forward}`TauCeti.CotangentBundle.isInvertible_mixedHessian_of_comp_three`,
+{forward}`TauCeti.CotangentBundle.exists_generatingComposition_three_isInvertible_mixedHessian`). In
+the preferred charts, differentiating the source equation $`d_q R = d_q S_0` and the two matching
+equations along the branch shows that a variation $`\delta Q` with $`M_R \, \delta Q = 0` forces the
+variation of $`a` to vanish, then that of $`c`, and then $`\delta Q` itself
+({name}`TauCeti.isInvertible_cotangentMixedHessian_of_comp_three`). Since the joint Hessian in
+$`(a, c)` need not be split, this does not follow from the case of one internal vertex. The map
+generated by $`R` is then near the source point the composite
+$`\varphi_2 \circ \varphi_1 \circ \varphi_0` of the maps generated by $`S_0`, $`S_1` and $`S_2`
+({forward}`TauCeti.CotangentBundle.generatedMap_eventuallyEq_comp_three`). With $`S_0 = S_1 = S_2`
 this is the generating function of the third iterate of a canonical transformation.
 
 All conclusions are local. No assertion is made about critical points of the action outside the
@@ -69,22 +76,22 @@ chosen neighbourhood, nor about a globally defined composite relation.
 
 ## Main results
 
-* `TauCeti.CotangentBundle.exists_generatingComposition_three`: elimination of the two internal
-  vertices along a stationary branch, with the endpoint covectors of the eliminated generating
-  function.
-* `TauCeti.CotangentBundle.isInvertible_mixedHessian_of_comp_three`,
-  `TauCeti.CotangentBundle.exists_generatingComposition_three_isInvertible_mixedHessian`: the
-  eliminated generating function of three generating functions of the first kind is of the first
+* {forward}`TauCeti.CotangentBundle.exists_generatingComposition_three`: elimination of the two
+  internal vertices along a stationary branch, with the endpoint covectors of the eliminated
+  generating function.
+* {forward}`TauCeti.CotangentBundle.isInvertible_mixedHessian_of_comp_three`,
+  {forward}`TauCeti.CotangentBundle.exists_generatingComposition_three_isInvertible_mixedHessian`:
+  the eliminated generating function of three generating functions of the first kind is of the first
   kind.
-* `TauCeti.CotangentBundle.generatedMap_eventuallyEq_comp_three`: the eliminated generating
+* {forward}`TauCeti.CotangentBundle.generatedMap_eventuallyEq_comp_three`: the eliminated generating
   function generates the composite of the three canonical transformations.
 
 ## References
 
-* A. Cannas da Silva, *Lectures on Symplectic Geometry*, Lecture Notes in Mathematics 1764,
+* A. Cannas da Silva, _Lectures on Symplectic Geometry_, Lecture Notes in Mathematics 1764,
   Springer, 2001, Section 5.1 (Proposition 5.2 and the exercise following it, the generating
   functions of the second and third iterates).
-* V. I. Arnold, *Mathematical Methods of Classical Mechanics*, second edition,
+* V. I. Arnold, _Mathematical Methods of Classical Mechanics_, second edition,
   Springer, 1989, §48 (composition of canonical transformations).
 -/
 
@@ -110,18 +117,19 @@ variable {E₁ E₂ E₃ E₄ H₁ H₂ H₃ H₄ M₁ M₂ M₃ M₄ : Type*}
 
 /-! ### Grouping the chain as a composition of two generating functions -/
 
-/-- The head `(q, (a, c)) ↦ S₀(q, a) + S₁(a, c)` of the chain: its first two edges, as a
-generating function on `M₁ × (M₂ × M₃)`. -/
+/-- The head $`(q, (a, c)) \mapsto S_0(q, a) + S_1(a, c)` of the chain: its first two edges, as a
+generating function on $`M_1 \times (M_2 \times M_3)`. -/
 private def chainHead (S₀ : M₁ × M₂ → ℝ) (S₁ : M₂ × M₃ → ℝ) (x : M₁ × (M₂ × M₃)) : ℝ :=
   S₀ (x.1, x.2.1) + S₁ x.2
 
-/-- The tail `((a, c), Q) ↦ S₂(c, Q)` of the chain: its last edge, as a generating function on
-`(M₂ × M₃) × M₄`. -/
+/-- The tail $`((a, c), Q) \mapsto S_2(c, Q)` of the chain: its last edge, as a generating function
+on $`(M_2 \times M_3) \times M_4`. -/
 private def chainTail (S₂ : M₃ × M₄ → ℝ) (x : (M₂ × M₃) × M₄) : ℝ :=
   S₂ (x.1.2, x.2)
 
 omit [TopologicalSpace M₂] [TopologicalSpace M₃] in
-/-- The source covector of the head is that of the first edge: `S₁` does not depend on `q`. -/
+/-- The source covector of the head is that of the first edge: {lean}`S₁` does not depend on $`q`.
+-/
 private theorem generatingSource_chainHead (x : M₁ × (M₂ × M₃)) :
     generatingSource I₁ (chainHead S₀ S₁) x = generatingSource I₁ S₀ (x.1, x.2.1) := by
   simp only [generatingSource_eq_mk, chainHead, mvfderiv_add_const]
@@ -132,9 +140,9 @@ private theorem generatingTarget_chainTail (x : (M₂ × M₃) × M₄) :
     generatingTarget I₄ (chainTail S₂) x = generatingTarget I₄ S₂ (x.1.2, x.2) := by
   simp only [generatingTarget_eq_mk, chainTail]
 
-/-- **Matching of the head and the tail.** The target point of the head over `(q, (a, c))` is the
-source point of the tail over `((a, c), Q)` exactly when the chain is matched at both internal
-vertices `a` and `c`. -/
+/-- *Matching of the head and the tail.* The target point of the head over $`(q, (a, c))` is the
+source point of the tail over $`((a, c), Q)` exactly when the chain is matched at both internal
+vertices $`a` and $`c`. -/
 private theorem generatingTarget_chainHead_eq_generatingSource_chainTail_iff {q : M₁}
     {p : M₂ × M₃} {Q : M₄} (hS₀ : MDifferentiableAt (I₁.prod I₂) 𝓘(ℝ) S₀ (q, p.1))
     (hS₁ : MDifferentiableAt (I₂.prod I₃) 𝓘(ℝ) S₁ p)
@@ -167,8 +175,9 @@ private theorem generatingTarget_chainHead_eq_generatingSource_chainTail_iff {q 
   -- In each internal vertex, the action differs from the matching sum by a constant.
   simp only [chainHead, chainTail, add_assoc (S₀ (q, a)), mvfderiv_add_const, mvfderiv_const_add]
 
-/-- Along a branch `b` through `(a, c)`, continuous at `(q, Q)`, the three edges
-`(y.1, (b y).1)`, `b y` and `((b y).2, y.2)` of the chain tend to their base points. -/
+/-- Along a branch {lean}`b` through $`(a, c)`, continuous at $`(q, Q)`, the three edges
+{lean}`fun y : M₁ × M₄ ↦ (y.1, (b y).1)`, {lean}`fun y : M₁ × M₄ ↦ b y` and
+{lean}`fun y : M₁ × M₄ ↦ ((b y).2, y.2)` of the chain tend to their base points. -/
 private theorem tendsto_chainEdges {b : M₁ × M₄ → M₂ × M₃} {q : M₁} {a : M₂} {c : M₃} {Q : M₄}
     (hb : ContinuousAt b (q, Q)) (hb₀ : b (q, Q) = (a, c)) :
     Tendsto (fun y : M₁ × M₄ ↦ (y.1, (b y).1)) (𝓝 (q, Q)) (𝓝 (q, a)) ∧
@@ -185,19 +194,20 @@ section Elimination
 variable [I₁.Boundaryless] [I₂.Boundaryless] [I₃.Boundaryless] [I₄.Boundaryless]
   [IsManifold I₁ 1 M₁] [IsManifold I₂ 1 M₂] [IsManifold I₃ 1 M₃] [IsManifold I₄ 1 M₄]
 
-/-- **Elimination of the two internal vertices of an open chain on manifolds.**
+/-- *Elimination of the two internal vertices of an open chain on manifolds.*
 
-Let `S₀` on `M₁ × M₂`, `S₁` on `M₂ × M₃` and `S₂` on `M₃ × M₄` be `C^(n+2)` at `(q₀, a₀)`,
-`(a₀, c₀)` and `(c₀, Q₀)`, and let `(a₀, c₀)` be a nondegenerate critical point of the open-chain
-action `(a, c) ↦ S₀(q₀, a) + S₁(a, c) + S₂(c, Q₀)` on `M₂ × M₃`, so that the relations they
-generate match at both internal vertices. Then there are a stationary branch
-`b : M₁ × M₄ → M₂ × M₃` through `(a₀, c₀)`, `C^(n+1)` at `(q₀, Q₀)`, and the generating function
-`R(q, Q) = S₀(q, a) + S₁(a, c) + S₂(c, Q)` with `(a, c) = b(q, Q)`, `C^(n+2)` at `(q₀, Q₀)`. Near
-`(q₀, Q₀)` the chain is matched at both internal vertices along `b`, and `R` has source covector
-`d_q S₀(q, a)` and target covector `-d_Q S₂(c, Q)`. Near `((q₀, Q₀), (a₀, c₀))`, the chain is
-matched exactly on the graph of `b`.
+Let {lean}`S₀` on $`M_1 \times M_2`, {lean}`S₁` on $`M_2 \times M_3` and {lean}`S₂` on
+$`M_3 \times M_4` be $`C^{n+2}` at $`(q_0, a_0)`, $`(a_0, c_0)` and $`(c_0, Q_0)`, and let
+$`(a_0, c_0)` be a nondegenerate critical point of the open-chain action
+$`(a, c) \mapsto S_0(q_0, a) + S_1(a, c) + S_2(c, Q_0)` on $`M_2 \times M_3`, so that the relations
+they generate match at both internal vertices. Then there are a stationary branch
+$`b : M_1 \times M_4 \to M_2 \times M_3` through $`(a_0, c_0)`, $`C^{n+1}` at $`(q_0, Q_0)`, and the
+generating function $`R(q, Q) = S_0(q, a) + S_1(a, c) + S_2(c, Q)` with $`(a, c) = b(q, Q)`,
+$`C^{n+2}` at $`(q_0, Q_0)`. Near $`(q_0, Q_0)` the chain is matched at both internal vertices along
+$`b`, and $`R` has source covector $`d_q S_0(q, a)` and target covector $`-d_Q S_2(c, Q)`. Near
+$`((q_0, Q_0), (a_0, c_0))`, the chain is matched exactly on the graph of $`b`.
 
-All assertions except the value at `(q₀, Q₀)` are local. -/
+All assertions except the value at $`(q_0, Q_0)` are local. -/
 theorem exists_generatingComposition_three [CompleteSpace E₁] [CompleteSpace E₂]
     [CompleteSpace E₃] [CompleteSpace E₄] {n : WithTop ℕ∞} {q₀ : M₁} {a₀ : M₂} {c₀ : M₃}
     {Q₀ : M₄} (hS₀ : ContMDiffAt (I₁.prod I₂) 𝓘(ℝ) (n + 2) S₀ (q₀, a₀))
@@ -263,10 +273,11 @@ variable [I₁.Boundaryless] [I₂.Boundaryless] [I₃.Boundaryless] [I₄.Bound
 
 omit [IsManifold I₄ 2 M₄] [FiniteDimensional ℝ E₁] [FiniteDimensional ℝ E₂]
   [FiniteDimensional ℝ E₃] [FiniteDimensional ℝ E₄] in
-/-- The relations of the chain along a branch `b` through `(a, c)`, read in the preferred charts at
-`q`, `a`, `c` and `Q`: near the chart image of `(q, Q)`, the coordinate expressions of `S₀`, `S₁`
-and `S₂` are matched at both internal vertices along the coordinate expression of `b`, and the
-coordinate expression of `R` has the source covector of that of `S₀`. -/
+/-- The relations of the chain along a branch {lean}`b` through $`(a, c)`, read in the preferred
+charts at {lean}`q`, {lean}`a`, {lean}`c` and {lean}`Q`: near the chart image of $`(q, Q)`, the
+coordinate expressions of {lean}`S₀`, {lean}`S₁` and {lean}`S₂` are matched at both internal
+vertices along the coordinate expression of {lean}`b`, and the coordinate expression of {lean}`R`
+has the source covector of that of {lean}`S₀`. -/
 private theorem eventually_cotangentGenerating_three_extChartAt {R : M₁ × M₄ → ℝ}
     {b : M₁ × M₄ → M₂ × M₃} {q : M₁} {a : M₂} {c : M₃} {Q : M₄}
     (hS₀ : ContMDiffAt (I₁.prod I₂) 𝓘(ℝ) 2 S₀ (q, a))
@@ -343,16 +354,17 @@ private theorem eventually_cotangentGenerating_three_extChartAt {R : M₁ × M�
     rwa [hz₁] at key
 
 omit [FiniteDimensional ℝ E₄] in
-/-- **The eliminated chain of generating functions of the first kind is of the first kind.** Let
-`S₀` on `M₁ × M₂`, `S₁` on `M₂ × M₃` and `S₂` on `M₃ × M₄` be `C²` with invertible mixed Hessians
-at `(q, a)`, `(a, c)` and `(c, Q)`. Let `b` be a branch through `(a, c)`, differentiable at
-`(q, Q)`, along which, near `(q, Q)`, the chain is matched at both internal vertices, and let `R`
-be `C²` at `(q, Q)` with the source covector of `S₀` along the branch there. Then the mixed
-Hessian of `R` at `(q, Q)` is invertible.
+/-- *The eliminated chain of generating functions of the first kind is of the first kind.* Let
+{lean}`S₀` on $`M_1 \times M_2`, {lean}`S₁` on $`M_2 \times M_3` and {lean}`S₂` on $`M_3 \times M_4`
+be $`C^2` with invertible mixed Hessians at $`(q, a)`, $`(a, c)` and $`(c, Q)`. Let {lean}`b` be a
+branch through $`(a, c)`, differentiable at $`(q, Q)`, along which, near $`(q, Q)`, the chain is
+matched at both internal vertices, and let {lean}`R` be $`C^2` at $`(q, Q)` with the source covector
+of {lean}`S₀` along the branch there. Then the mixed Hessian of {lean}`R` at $`(q, Q)` is
+invertible.
 
-In the preferred charts at `q`, `a`, `c` and `Q`, this is
-`TauCeti.isInvertible_cotangentMixedHessian_of_comp_three` applied to the coordinate expressions of
-`S₀`, `S₁`, `S₂`, `R` and `b`. -/
+In the preferred charts at {lean}`q`, {lean}`a`, {lean}`c` and {lean}`Q`, this is
+{name}`TauCeti.isInvertible_cotangentMixedHessian_of_comp_three` applied to the coordinate
+expressions of {lean}`S₀`, {lean}`S₁`, {lean}`S₂`, {lean}`R` and {lean}`b`. -/
 theorem isInvertible_mixedHessian_of_comp_three {R : M₁ × M₄ → ℝ} {b : M₁ × M₄ → M₂ × M₃}
     {q : M₁} {a : M₂} {c : M₃} {Q : M₄} (hS₀ : ContMDiffAt (I₁.prod I₂) 𝓘(ℝ) 2 S₀ (q, a))
     (hS₁ : ContMDiffAt (I₂.prod I₃) 𝓘(ℝ) 2 S₁ (a, c))
@@ -390,15 +402,15 @@ theorem isInvertible_mixedHessian_of_comp_three {R : M₁ × M₄ → ℝ} {b : 
   -- are by definition the model spaces `E₁` and `E₄` of `hMR'`.
   exact hMR'
 
-/-- **Elimination of an open chain of three generating functions of the first kind on
-manifolds.** If `S₀`, `S₁` and `S₂` are `C²` with invertible mixed Hessians at `(q₀, a₀)`,
-`(a₀, c₀)` and `(c₀, Q₀)`, and `(a₀, c₀)` is a nondegenerate critical point of the open-chain
-action `(a, c) ↦ S₀(q₀, a) + S₁(a, c) + S₂(c, Q₀)`, then the eliminated generating function
-`R(q, Q) = S₀(q, a) + S₁(a, c) + S₂(c, Q)`, `(a, c) = b(q, Q)`, of
-`TauCeti.CotangentBundle.exists_generatingComposition_three` is `C²` at `(q₀, Q₀)` with
+/-- *Elimination of an open chain of three generating functions of the first kind on manifolds.* If
+{lean}`S₀`, {lean}`S₁` and {lean}`S₂` are $`C^2` with invertible mixed Hessians at $`(q_0, a_0)`,
+$`(a_0, c_0)` and $`(c_0, Q_0)`, and $`(a_0, c_0)` is a nondegenerate critical point of the
+open-chain action $`(a, c) \mapsto S_0(q_0, a) + S_1(a, c) + S_2(c, Q_0)`, then the eliminated
+generating function $`R(q, Q) = S_0(q, a) + S_1(a, c) + S_2(c, Q)`, $`(a, c) = b(q, Q)`, of
+{name}`TauCeti.CotangentBundle.exists_generatingComposition_three` is $`C^2` at $`(q_0, Q_0)` with
 invertible mixed Hessian there: it is again a generating function of the first kind. Near
-`(q₀, Q₀)` the chain is matched at both internal vertices along `b`, and `R` has the source
-covector of `S₀` and the target covector of `S₂` along the branch. -/
+$`(q_0, Q_0)` the chain is matched at both internal vertices along $`b`, and $`R` has the source
+covector of {lean}`S₀` and the target covector of {lean}`S₂` along the branch. -/
 theorem exists_generatingComposition_three_isInvertible_mixedHessian {q₀ : M₁} {a₀ : M₂}
     {c₀ : M₃} {Q₀ : M₄} (hS₀ : ContMDiffAt (I₁.prod I₂) 𝓘(ℝ) 2 S₀ (q₀, a₀))
     (hM₀ : (mixedHessian I₁ I₂ S₀ (q₀, a₀)).IsInvertible)
@@ -442,18 +454,19 @@ variable [IsManifold I₁ ∞ M₁] [IsManifold I₂ ∞ M₂] [IsManifold I₃ 
   [FiniteDimensional ℝ E₄] [BoundarylessManifold I₁ M₁] [BoundarylessManifold I₂ M₂]
   [BoundarylessManifold I₃ M₃] [BoundarylessManifold I₄ M₄]
 
-/-- **The eliminated chain generates the composite of three canonical transformations.** Let `S₀`
-on `M₁ × M₂`, `S₁` on `M₂ × M₃`, `S₂` on `M₃ × M₄` and `R` on `M₁ × M₄` be smooth, with invertible
-mixed Hessians at `(q, a)`, `(a, c)`, `(c, Q)` and `(q, Q)`, and let `b` be a branch through
-`(a, c)`, continuous at `(q, Q)`, along which, near `(q, Q)`, the chain is matched at both internal
-vertices and `R` has the source covector of `S₀` and the target covector of `S₂`. Then near the
-source point `(q, d_q R(q, Q))` the map generated by `R` is `φ₂ ∘ φ₁ ∘ φ₀`, where `φᵢ` is the map
-generated by `Sᵢ`.
+/-- *The eliminated chain generates the composite of three canonical transformations.* Let
+{lean}`S₀` on $`M_1 \times M_2`, {lean}`S₁` on $`M_2 \times M_3`, {lean}`S₂` on $`M_3 \times M_4`
+and {lean}`R` on $`M_1 \times M_4` be smooth, with invertible mixed Hessians at $`(q, a)`,
+$`(a, c)`, $`(c, Q)` and $`(q, Q)`, and let {lean}`b` be a branch through $`(a, c)`, continuous at
+$`(q, Q)`, along which, near $`(q, Q)`, the chain is matched at both internal vertices and {lean}`R`
+has the source covector of {lean}`S₀` and the target covector of {lean}`S₂`. Then near the source
+point $`(q, d_q R(q, Q))` the map generated by {lean}`R` is
+$`\varphi_2 \circ \varphi_1 \circ \varphi_0`, where $`\varphi_i` is the map generated by $`S_i`.
 
 These are the relations of the eliminated generating function of
-`TauCeti.CotangentBundle.exists_generatingComposition_three`. Generated maps are defined for
-globally smooth generating functions, so here `R` is any smooth function on `M₁ × M₄` with these
-relations near `(q, Q)`. -/
+{name}`TauCeti.CotangentBundle.exists_generatingComposition_three`. Generated maps are defined for
+globally smooth generating functions, so here {lean}`R` is any smooth function on $`M_1 \times M_4`
+with these relations near $`(q, Q)`. -/
 theorem generatedMap_eventuallyEq_comp_three {R : M₁ × M₄ → ℝ} {b : M₁ × M₄ → M₂ × M₃}
     {q : M₁} {a : M₂} {c : M₃} {Q : M₄} (hS₀ : ContMDiff (I₁.prod I₂) 𝓘(ℝ) ∞ S₀)
     (hM₀ : (mixedHessian I₁ I₂ S₀ (q, a)).IsInvertible)

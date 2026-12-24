@@ -13,69 +13,77 @@ import TauCeti.Analysis.Matrix.SymplecticGroup.ConleyZehnder.Crossing
 import TauCeti.LinearAlgebra.BilinearForm.SymplecticBasis
 import TauCeti.LinearAlgebra.Eigenspace.Matrix
 import TauCeti.LinearAlgebra.QuadraticForm.Isometry
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The crossing form formula for the Conley–Zehnder index of linear symplectic maps
 
-Let `(V, ω)` be a finite-dimensional symplectic vector space and `Ψ : [0, 1] → Sp(V, ω)` a path of
-linear maps preserving `ω`. Its *crossings* are the times `t` at which `Ψ t` has the eigenvalue
-`1`. At a crossing where `Ψ` has derivative `Ψ' t`, the *crossing form* of Robbin and Salamon is
-the quadratic form
+Let $`(V, \omega)` be a finite-dimensional symplectic vector space and
+$`\Psi : [0, 1] \to \operatorname{Sp}(V, \omega)` a path of linear maps preserving $`\omega`. Its
+_crossings_ are the times $`t` at which $`\Psi t` has the eigenvalue $`1`. At a crossing where
+$`\Psi` has derivative $`\Psi' t`, the _crossing form_ of Robbin and Salamon is the quadratic form
 
-`Γ(Ψ, t) (v) = ω (Ψ' t v) v`, `v ∈ ker (Ψ t - 1)`
+$`\Gamma(\Psi, t)(v) = \omega(\Psi'(t)(v), v)`, $`v \in \ker(\Psi(t) - 1)`
 
-(`TauCeti.SymplecticForm.crossingForm ω (Ψ t) (Ψ' t)`), and the crossing is *regular* when this
-form is nondegenerate. If `Ψ' = L ∘ Ψ`, as for the linearized flow of a Hamiltonian with
-`ω (L w, u) = Q (w, u)`, then `Γ(Ψ, t)` is the form `v ↦ ω (L v) v`, that is `Q`, on the fixed
-vectors of `Ψ t` (`TauCeti.SymplecticForm.crossingForm_comp`).
+({forward}`TauCeti.SymplecticForm.crossingForm` applied to $`\omega`, $`\Psi t` and $`\Psi' t`),
+and the crossing is _regular_ when this form is nondegenerate. If $`\Psi' = L \circ \Psi`, as for
+the linearized flow of a Hamiltonian with $`\omega(L(w), u) = Q(w, u)`, then $`\Gamma(\Psi, t)` is
+the form $`v \mapsto \omega(L(v), v)`, that is $`Q`, on the fixed vectors of $`\Psi t`
+({forward}`TauCeti.SymplecticForm.crossingForm_comp`).
 
 This file proves the crossing form formula for the coordinate-free Conley–Zehnder index
-`TauCeti.SymplecticForm.conleyZehnderIndex` of a path whose crossings are regular
-(`TauCeti.SymplecticForm.conleyZehnderIndex_eq_neg_crossingForm_add_finsum`):
+{name}`TauCeti.SymplecticForm.conleyZehnderIndex` of a path whose crossings are regular
+({forward}`TauCeti.SymplecticForm.conleyZehnderIndex_eq_neg_crossingForm_add_finsum`):
 
-`CZ(Ψ) = -((sign Γ(Ψ, 0) + sign Γ(Ψ, 1)) / 2 + ∑ᶠ t ∈ (0, 1), sign Γ(Ψ, t))`,
+$`\operatorname{CZ}(\Psi) = -\left(\frac{\operatorname{sign}\Gamma(\Psi, 0) + \operatorname{sign}\Gamma(\Psi, 1)}{2} + \sum_{t \in (0, 1)} \operatorname{sign}\Gamma(\Psi, t)\right)`,
 
-with the sign convention `CZ = -μ_RS` of the index. The crossings at the endpoints count one half
-and times that are not crossings contribute zero. In particular a path whose only crossing is a
-regular crossing at an interior time `t₀` has index `-sign Γ(Ψ, t₀)`
-(`TauCeti.SymplecticForm.conleyZehnderIndex_eq_neg_crossingForm_of_unique_crossing`); for
-instance a path of return maps `δ ↦ Ψ_δ(1)` whose only crossing is at an interior time `δ₀`, with a
-positive definite crossing form there, has index minus the dimension of the space of fixed vectors
-of `Ψ_{δ₀}(1)` (the geometric multiplicity of the eigenvalue `1`).
+with the sign convention $`\operatorname{CZ} = -\mu_{RS}` of the index. The crossings at the
+endpoints count one half and times that are not crossings contribute zero. In particular a path
+whose only crossing is a regular crossing at an interior time $`t_0` has index
+$`-\operatorname{sign}\Gamma(\Psi, t_0)`
+({forward}`TauCeti.SymplecticForm.conleyZehnderIndex_eq_neg_crossingForm_of_unique_crossing`); for
+instance a path of return maps $`\delta \mapsto \Psi_{\delta}(1)` whose only crossing is at an
+interior time $`\delta_0`, with a positive definite crossing form there, has index minus the
+dimension of the space of fixed vectors of $`\Psi_{\delta_0}(1)` (the geometric multiplicity of the
+eigenvalue $`1`).
 
-The proof reads the path in a symplectic basis `b`, in which the index is that of the path of
-matrices `[Ψ t]_b` (`TauCeti.SymplecticForm.conleyZehnderIndex_eq`), and applies the crossing
-form formula for paths of symplectic matrices
-(`TauCeti.GLSymplectic.conleyZehnderIndex_eq_neg_crossingForm_add_finsum`). The coordinates of `b`
-carry the fixed vectors of `Ψ t` onto those of `[Ψ t]_b`, and since `ω` has the matrix `J` in `b`,
-`ω (Ψ' t v) v = -[v]_b ⬝ᵥ J [Ψ' t]_b [v]_b`: they are an isometry from `Γ(Ψ, t)` to the crossing
-form of the matrices (`TauCeti.SymplecticForm.crossingFormIsometryEquivMatrix`).
+The proof reads the path in a symplectic basis $`b`, in which the index is that of the path of
+matrices $`[\Psi t]_b` ({name}`TauCeti.SymplecticForm.conleyZehnderIndex_eq`), and applies the
+crossing form formula for paths of symplectic matrices
+({name}`TauCeti.GLSymplectic.conleyZehnderIndex_eq_neg_crossingForm_add_finsum`). The coordinates of
+$`b` carry the fixed vectors of $`\Psi t` onto those of $`[\Psi t]_b`, and since $`\omega` has the
+matrix $`J` in $`b`, $`\omega(\Psi'(t)(v), v) = -[v]_b \cdot J [\Psi'(t)]_b [v]_b`: they are an
+isometry from $`\Gamma(\Psi, t)` to the crossing form of the matrices
+({forward}`TauCeti.SymplecticForm.crossingFormIsometryEquivMatrix`).
 
 ## Main definitions
 
-* `TauCeti.SymplecticForm.crossingForm`: the quadratic form `v ↦ ω (A' v) v` on the fixed vectors
-  of a linear map `A`.
-* `TauCeti.SymplecticForm.crossingFormIsometryEquivMatrix`: in a symplectic basis, the crossing
-  form of `A` and `A'` is isometric to the crossing form of their matrices.
+* {forward}`TauCeti.SymplecticForm.crossingForm`: the quadratic form $`v \mapsto \omega (A' v) v` on
+  the fixed vectors of a linear map $`A`.
+* {forward}`TauCeti.SymplecticForm.crossingFormIsometryEquivMatrix`: in a symplectic basis, the
+  crossing form of $`A` and $`A'` is isometric to the crossing form of their matrices.
 
 ## Main results
 
-* `TauCeti.SymplecticForm.sigPos_sub_sigNeg_crossingForm_eq_zero`: away from the crossings the
-  crossing form has signature `0`; scaling the velocity by `c` scales the crossing form
-  (`TauCeti.SymplecticForm.crossingForm_smul`).
+* {forward}`TauCeti.SymplecticForm.sigPos_sub_sigNeg_crossingForm_eq_zero`: away from the crossings
+  the crossing form has signature $`0`; scaling the velocity by $`c` scales the crossing form
+  ({forward}`TauCeti.SymplecticForm.crossingForm_smul`).
 
-* `TauCeti.SymplecticForm.conleyZehnderIndex_eq_neg_crossingForm_add_finsum`: the crossing form
-  formula for the Conley–Zehnder index of a path of linear symplectic maps with regular crossings.
-* `TauCeti.SymplecticForm.conleyZehnderIndex_eq_neg_crossingForm_of_unique_crossing`: a path
-  with a single crossing, at an interior time, has index minus the signature of its crossing form
-  there.
+* {forward}`TauCeti.SymplecticForm.conleyZehnderIndex_eq_neg_crossingForm_add_finsum`: the crossing
+  form formula for the Conley–Zehnder index of a path of linear symplectic maps with regular
+  crossings.
+* {forward}`TauCeti.SymplecticForm.conleyZehnderIndex_eq_neg_crossingForm_of_unique_crossing`: a
+  path with a single crossing, at an interior time, has index minus the signature of its crossing
+  form there.
 
 ## References
 
-* J. Robbin and D. Salamon, *The Maslov index for paths*, Topology **32** (1993), 827–844,
+* J. Robbin and D. Salamon, _The Maslov index for paths_, Topology *32* (1993), 827–844,
   Sections 2 and 4 (crossing forms and the Conley–Zehnder index).
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
-  Math. Ser. **7**, AMS, 1999, Lecture 2 (the crossing form of a Hamiltonian path).
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
+  Math. Ser. *7*, AMS, 1999, Lecture 2 (the crossing form of a Hamiltonian path).
 -/
 
 public section
@@ -91,23 +99,24 @@ section Algebra
 
 variable {V : Type*} [AddCommGroup V] [Module ℝ V] (ω : SymplecticForm V)
 
-/-- The **crossing form** of a linear map `A` with velocity `A'`: the quadratic form
-`v ↦ ω (A' v) v` on the fixed vectors of `A`. For a path `Ψ` of linear symplectic maps with
-derivative `Ψ' t` at a time `t` where `Ψ t` has the eigenvalue `1`, `ω.crossingForm (Ψ t) (Ψ' t)`
-is the crossing form of Robbin and Salamon governing the Conley–Zehnder index. -/
+/-- The *crossing form* of a linear map {lean}`A` with velocity {lean}`A'`: the quadratic form
+$`v \mapsto \omega (A' v) v` on the fixed vectors of {lean}`A`. For a path $`\Psi` of linear
+symplectic maps with derivative $`\Psi' t` at a time $`t` where $`\Psi t` has the eigenvalue $`1`,
+{forward}`TauCeti.SymplecticForm.crossingForm` of $`\omega` applied to $`\Psi t` and $`\Psi' t` is
+the crossing form of Robbin and Salamon governing the Conley–Zehnder index. -/
 def crossingForm (A A' : V →ₗ[ℝ] V) : QuadraticForm ℝ (End.eigenspace A 1) :=
   LinearMap.BilinMap.toQuadraticMap (ω.toBilinForm.compl₁₂ A' LinearMap.id) |>.restrict
     (End.eigenspace A 1)
 
-/-- The crossing form evaluates `ω (A' v) v` at a fixed vector `v` of `A`. -/
+/-- The crossing form evaluates {lean}`ω (A' v) v` at a fixed vector {lean}`v` of {lean}`A`. -/
 @[simp]
 theorem crossingForm_apply (A A' : V →ₗ[ℝ] V) (v : End.eigenspace A 1) :
     ω.crossingForm A A' v = ω (A' v) v :=
   (rfl)
 
-/-- **The crossing form of a Hamiltonian path.** If the velocity of `A` is `L ∘ A`, as for the
-linearized flow `Ψ' = L Ψ` of a Hamiltonian, the crossing form is the form `v ↦ ω (L v) v` on the
-fixed vectors of `A`. -/
+/-- *The crossing form of a Hamiltonian path.* If the velocity of {lean}`A` is $`L \circ A`, as for
+the linearized flow $`\Psi' = L \Psi` of a Hamiltonian, the crossing form is the form
+$`v \mapsto \omega(L(v), v)` on the fixed vectors of {lean}`A`. -/
 @[simp]
 theorem crossingForm_comp (A L : V →ₗ[ℝ] V) : ω.crossingForm A (L ∘ₗ A) = ω.crossingForm A L := by
   ext v
@@ -133,8 +142,8 @@ theorem sigNeg_crossingForm_smul_of_pos (A A' : V →ₗ[ℝ] V) {c : ℝ} (hc :
     sigNeg (ω.crossingForm A (c • A')) = sigNeg (ω.crossingForm A A') := by
   rw [crossingForm_smul, QuadraticForm.sigNeg_smul_of_pos _ hc]
 
-/-- **No crossing, no signature.** If `A` does not have the eigenvalue `1`, the crossing form of
-`A` with any velocity lives on the zero space and has signature `0`. -/
+/-- *No crossing, no signature.* If {lean}`A` does not have the eigenvalue $`1`, the crossing form
+of {lean}`A` with any velocity lives on the zero space and has signature $`0`. -/
 theorem sigPos_sub_sigNeg_crossingForm_eq_zero {A : V →ₗ[ℝ] V} (hA : ¬ End.HasEigenvalue A 1)
     (A' : V →ₗ[ℝ] V) :
     (sigPos (ω.crossingForm A A') : ℤ) - sigNeg (ω.crossingForm A A') = 0 := by
@@ -151,10 +160,11 @@ section Basis
 variable {V : Type*} [AddCommGroup V] [Module ℝ V] (ω : SymplecticForm V)
   {ι : Type*} [Fintype ι] [DecidableEq ι]
 
-/-- **The crossing form in a symplectic basis.** In a basis `b` in which `ω` has the matrix `J`,
-the coordinates of `b` are an isometry from the crossing form `v ↦ ω (A' v) v` of `A` and `A'` to
-the crossing form `x ↦ -x ⬝ᵥ J [A']_b x` of the matrices of `A` and `A'`, on the fixed vectors of
-`[A]_b`. -/
+/-- *The crossing form in a symplectic basis.* In a basis {lean}`b` in which {lean}`ω` has the
+matrix {name}`J`, the coordinates of {lean}`b` are an isometry from the crossing form
+$`v \mapsto \omega (A' v) v` of {lean}`A` and {lean}`A'` to the crossing form
+$`x \mapsto -x \cdot J [A']_b x` of the matrices of {lean}`A` and {lean}`A'`, on the fixed vectors
+of $`[A]_b`. -/
 def crossingFormIsometryEquivMatrix {b : Basis (ι ⊕ ι) ℝ V}
     (hb : LinearMap.BilinForm.toMatrix b ω.toBilinForm = J ι ℝ) (A A' : V →ₗ[ℝ] V) :
     (ω.crossingForm A A').IsometryEquiv
@@ -167,7 +177,8 @@ def crossingFormIsometryEquivMatrix {b : Basis (ι ⊕ ι) ℝ V}
     simp [neg_mulVec, ← mulVec_mulVec, LinearMap.toMatrix_mulVec_repr, ← hω,
       ω.isAlt.neg_eq v (A' v)]⟩
 
-/-- The coordinates of `b` on the fixed vectors of `A`, as an isometry of crossing forms. -/
+/-- The coordinates of {lean}`b` on the fixed vectors of {lean}`A`, as an isometry of crossing
+forms. -/
 @[simp]
 theorem crossingFormIsometryEquivMatrix_apply {b : Basis (ι ⊕ ι) ℝ V}
     (hb : LinearMap.BilinForm.toMatrix b ω.toBilinForm = J ι ℝ) (A A' : V →ₗ[ℝ] V)
@@ -195,13 +206,15 @@ section Path
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
   (ω : SymplecticForm V)
 
-/-- **The crossing form formula for the Conley–Zehnder index.** Let `Ψ` be a path of linear maps
-of `(V, ω)` preserving `ω`, read on `[0, 1]` as a function `f`. Suppose that at every crossing
-`t ∈ [0, 1]`, where `f t` has the eigenvalue `1`, `f` has derivative `f' t` within `[0, 1]` and the
-crossing form `v ↦ ω (f' t v) v` on the fixed vectors of `f t` is nondegenerate. Then the
-Conley–Zehnder index of `Ψ` is minus the sum of the signatures of the crossing forms, the
-crossings at the endpoints counting one half. Times that are not crossings contribute zero, and
-`f` may have the eigenvalue `-1` anywhere, including at its crossings. -/
+/-- *The crossing form formula for the Conley–Zehnder index.* Let {lean}`Ψ` be a path of linear maps
+of $`(V, \omega)` preserving {lean}`ω`, read on $`[0, 1]` as a function {lean}`f`. Suppose that at
+every crossing $`t \in [0, 1]`, where $`f(t)` has the eigenvalue $`1`, {lean}`f` has derivative
+$`f'(t)` within $`[0, 1]` and the crossing form $`v \mapsto \omega(f'(t)(v), v)` on the fixed
+vectors of $`f(t)` is nondegenerate. Then the Conley–Zehnder index of {lean}`Ψ` is minus the sum of
+the signatures of the crossing forms, the crossings at the endpoints counting one half. Times that
+are not crossings contribute zero, and {lean}`f` may have the eigenvalue $`-1` anywhere, including
+at its crossings.
+-/
 theorem conleyZehnderIndex_eq_neg_crossingForm_add_finsum {A B : V →L[ℝ] V} (Ψ : Path A B)
     (hΨ : ∀ t u v, ω (Ψ t u) (Ψ t v) = ω u v) {f f' : ℝ → V →L[ℝ] V} (hf : ∀ t : I, Ψ t = f t)
     (hd : ∀ t ∈ Icc (0 : ℝ) 1, End.HasEigenvalue (f t : V →ₗ[ℝ] V) 1 →
@@ -245,11 +258,12 @@ theorem conleyZehnderIndex_eq_neg_crossingForm_add_finsum {A B : V →L[ℝ] V} 
           (hreg t ht (hcross t ht hdet))]
   simp only [sigPos_sub_sigNeg_crossingForm_toMatrix ω hb]
 
-/-- **A single regular crossing.** Let `Ψ` be a path of linear maps of `(V, ω)` preserving `ω`,
-read on `[0, 1]` as a function `f`, whose only crossing is at an interior time `t₀`: no other `f t`
-with `t ∈ [0, 1]` has the eigenvalue `1`. If `f` has derivative `f' t₀` within `[0, 1]` at `t₀` and
-the crossing form `v ↦ ω (f' t₀ v) v` on the fixed vectors of `f t₀` is nondegenerate, then the
-Conley–Zehnder index of `Ψ` is minus the signature of this crossing form. -/
+/-- *A single regular crossing.* Let {lean}`Ψ` be a path of linear maps of $`(V, \omega)` preserving
+{lean}`ω`, read on $`[0, 1]` as a function {lean}`f`, whose only crossing is at an interior time
+{lean}`t₀`: no other $`f(t)` with $`t \in [0, 1]` has the eigenvalue $`1`. If {lean}`f` has
+derivative $`f' t_0` within $`[0, 1]` at {lean}`t₀` and the crossing form
+$`v \mapsto \omega(f'(t_0)(v), v)` on the fixed vectors of {lean}`f t₀` is nondegenerate, then the
+Conley–Zehnder index of {lean}`Ψ` is minus the signature of this crossing form. -/
 theorem conleyZehnderIndex_eq_neg_crossingForm_of_unique_crossing {A B : V →L[ℝ] V}
     (Ψ : Path A B)
     (hΨ : ∀ t u v, ω (Ψ t u) (Ψ t v) = ω u v) {f : ℝ → V →L[ℝ] V} (hf : ∀ t : I, Ψ t = f t)

@@ -14,51 +14,59 @@ import TauCeti.Geometry.Manifold.MFDeriv.NormedSpace
 import TauCeti.Geometry.Symplectic.Hamiltonian.Manifold.Naturality
 import TauCeti.Topology.FiberBundle.Separation
 import TauCeti.Topology.Homotopy.AddCircle
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hamiltonian vector fields in action–angle coordinates
 
-Let `p > 0` and let `Tⁿ = ι → AddCircle p`. A covector `ξ` of the torus over `[θ]` has
-**actions** `I_j = ξ(e_j)` (`TauCeti.CotangentBundle.torusActions`), and in the action–angle
-coordinates `κ(θ, I) = ∑ j, I_j dθ_j` (`TauCeti.CotangentBundle.actionAngleCover`) the canonical
-symplectic form of `T*Tⁿ` is `ω = ∑ j, dθ_j ∧ dI_j`. The action map is smooth, since its composite
-with the surjective local diffeomorphism `κ` is the projection `(θ, I) ↦ I`.
+Let $`p > 0` and let $`T^n = \iota \to \operatorname{AddCircle}(p)`. A covector $`\xi` of the torus
+over $`[\theta]` has *actions* $`I_j = \xi(e_j)` ({name}`TauCeti.CotangentBundle.torusActions`), and
+in the action–angle coordinates $`\kappa(\theta, I) = \sum_j I_j \, d\theta_j`
+({name}`TauCeti.CotangentBundle.actionAngleCover`) the canonical symplectic form of $`T\cdot T^n` is
+$`\omega = \sum_j d\theta_j \wedge dI_j`. The action map is smooth, since its composite with the
+surjective local diffeomorphism $`\kappa` is the projection $`(\theta, I) \mapsto I`.
 
-A Hamiltonian that depends on the actions alone, `H = h(I)`, therefore has the Hamiltonian vector
-field (for the convention `ι_{X_H} ω = dH`)
+A Hamiltonian that depends on the actions alone, $`H = h(I)`, therefore has the Hamiltonian vector
+field (for the convention $`\iota_{X_H} \omega = dH`)
 
-`X_H = ∑ j, (∂h / ∂I_j) ∂θ_j`
+$`X_H = \sum_j \frac{\partial h}{\partial I_j} \, \partial_{\theta_j}`
 
-(`TauCeti.CotangentBundle.hamiltonianVectorField_comp_torusActions_actionAngleCover`): it moves the
-angles with the constant frequencies `∂h / ∂I_j` and fixes the actions. Its integral curves are the
-linear motions `t ↦ κ(θ + t ∇h(I), I)` on the invariant tori of constant action
-(`TauCeti.CotangentBundle.isMIntegralCurve_actionAngleCover_add_smul`); in particular the flow of
-`X_H` is complete. Only differentiability of `h` at the actions in question is needed. For `h` of
-class `C²` these are all the integral curves, by uniqueness of integral curves of the `C¹` field
-`X_H` (`TauCeti.CotangentBundle.eq_actionAngleCover_add_smul_of_isMIntegralCurve`,
-`TauCeti.CotangentBundle.exists_eq_actionAngleCover_add_smul_of_isMIntegralCurve`). A linear
-motion with frequencies `a` has period `T` exactly when `T a ∈ p ℤ^ι`
-(`TauCeti.CotangentBundle.periodic_actionAngleCover_add_smul_iff`, in
-`TauCeti.Geometry.Symplectic.Cotangent.Bundle.ActionAngle.Basic`). Over a
-period `T` of such a motion each angle `θ_j` turns `T ∂h/∂I_j / p` times around its circle, so for
-`h` of class `C²` a periodic orbit that is contractible in `T*Tⁿ` has zero frequencies and is
-constant
-(`TauCeti.CotangentBundle.eq_of_isMIntegralCurve_hamiltonianVectorField_comp_torusActions`).
+({forward}`TauCeti.CotangentBundle.hamiltonianVectorField_comp_torusActions_actionAngleCover`): it
+moves the angles with the constant frequencies $`\partial h / \partial I_j` and fixes the actions.
+Its integral curves are the linear motions $`t \mapsto \kappa(\theta + t \nabla h(I), I)` on the
+invariant tori of constant action
+({forward}`TauCeti.CotangentBundle.isMIntegralCurve_actionAngleCover_add_smul`); in particular the
+flow of $`X_H` is complete. Only differentiability of $`h` at the actions in question is needed. For
+$`h` of class $`C^2` these are all the integral curves, by uniqueness of integral curves of the
+$`C^1` field $`X_H`
+({forward}`TauCeti.CotangentBundle.eq_actionAngleCover_add_smul_of_isMIntegralCurve`,
+{forward}`TauCeti.CotangentBundle.exists_eq_actionAngleCover_add_smul_of_isMIntegralCurve`). A
+linear motion with frequencies $`a` has period $`T` exactly when $`T a \in p \mathbb{Z}^{\iota}`
+({name}`TauCeti.CotangentBundle.periodic_actionAngleCover_add_smul_iff`, in
+{module}`TauCeti.Geometry.Symplectic.Cotangent.Bundle.ActionAngle.Basic`). Over a period $`T` of
+such a motion each angle $`\theta_j` turns $`T \partial h/\partial I_j / p` times around its circle,
+so for $`h` of class $`C^2` a periodic orbit that is contractible in $`T\cdot T^n` has zero
+frequencies and is constant
+({forward}`TauCeti.CotangentBundle.eq_of_isMIntegralCurve_hamiltonianVectorField_comp_torusActions`).
 
-The same formula holds in every action–angle chart. If a map `Φ` from a manifold with a
-nondegenerate two-form `σ` to `T*Tⁿ` is a local diffeomorphism at `y`, preserves the symplectic
-forms there, and a function `f` agrees near `y` with `h ∘ torusActions ∘ Φ`, then the differential
-of `Φ` carries the Hamiltonian vector field of `f` at `y` to `∑ j, (∂h / ∂I_j) ∂θ_j`
-(`TauCeti.CotangentBundle.mfderiv_hamiltonianVectorField_eq_mfderiv_actionAngleCover`). This is the
-form in which the Liouville–Arnold theorem describes the motion of an integrable system near a
-compact regular level.
+The same formula holds in every action–angle chart. If a map $`\Phi` from a manifold with a
+nondegenerate two-form $`\sigma` to $`T\cdot T^n` is a local diffeomorphism at $`y`, preserves the
+symplectic forms there, and a function $`f` agrees near $`y` with $`h \circ`
+{name}`TauCeti.CotangentBundle.torusActions` $`\circ \Phi`, then the differential of $`\Phi` carries
+the Hamiltonian vector field of $`f` at $`y` to
+$`\sum_j \frac{\partial h}{\partial I_j} \, \partial_{\theta_j}`
+({forward}`TauCeti.CotangentBundle.mfderiv_hamiltonianVectorField_eq_mfderiv_actionAngleCover`).
+This is the form in which the Liouville–Arnold theorem describes the motion of an integrable system
+near a compact regular level.
 
 ## References
 
-* V. I. Arnold, *Mathematical Methods of Classical Mechanics*, 2nd ed., Graduate Texts in
+* V. I. Arnold, _Mathematical Methods of Classical Mechanics_, 2nd ed., Graduate Texts in
   Mathematics 60, Springer, 1989, Sections 49–50 (the equations of motion in action–angle
   variables).
-* A. Cannas da Silva, *Lectures on Symplectic Geometry*, Lecture Notes in Mathematics 1764,
+* A. Cannas da Silva, _Lectures on Symplectic Geometry_, Lecture Notes in Mathematics 1764,
   Springer, 2001, Section 18.4.
 -/
 
@@ -77,8 +85,9 @@ variable (p : ℝ) [Fact (0 < p)] {ι : Type*} [Fintype ι] [DecidableEq ι]
 
 /-! ### Hamiltonian vector fields of functions of the actions -/
 
-/-- The value of `d(h ∘ I)` on the image of a tangent vector `u` under the differential of the
-action–angle covering map: the derivative of `h` in the action component of `u`. -/
+/-- The value of $`d(h \circ I)` on the image of a tangent vector {lean}`u` under the differential
+of the action–angle covering map: the derivative of {lean}`h` in the action component of {lean}`u`.
+-/
 private theorem mvfderiv_comp_torusActions_mfderiv_actionAngleCover {h : (ι → ℝ) → ℝ}
     {x : (ι → ℝ) × (ι → ℝ)} (hh : DifferentiableAt ℝ h x.2)
     (u : TangentSpace 𝓘(ℝ, (ι → ℝ) × (ι → ℝ)) x) :
@@ -97,10 +106,10 @@ private theorem mvfderiv_comp_torusActions_mfderiv_actionAngleCover {h : (ι →
   -- coordinates and `(dh ∘ snd) u` is `dh (u.2)`; the generic rewrites cannot see through it.
   exact ContinuousLinearMap.comp_apply _ _ _
 
-/-- **Hamilton's equations in action–angle coordinates.** For a Hamiltonian `H = h(I)` that depends
-on the actions alone, the Hamiltonian vector field at `κ(θ, I)` is
-`∑ j, (∂h / ∂I_j) ∂θ_j`: it moves the angles with the frequencies `∂h / ∂I_j` and fixes the
-actions. -/
+/-- *Hamilton's equations in action–angle coordinates.* For a Hamiltonian $`H = h(I)` that depends
+on the actions alone, the Hamiltonian vector field at $`\kappa(\theta, I)` is
+$`\sum_j \frac{\partial h}{\partial I_j} \, \partial_{\theta_j}`: it moves the angles with the
+frequencies $`\partial h / \partial I_j` and fixes the actions. -/
 theorem hamiltonianVectorField_comp_torusActions_actionAngleCover {h : (ι → ℝ) → ℝ}
     {x : (ι → ℝ) × (ι → ℝ)} (hh : DifferentiableAt ℝ h x.2) :
     (symplecticForm (ModelWithCorners.pi fun _ : ι ↦ 𝓘(ℝ)) (ι → AddCircle p)).hamiltonianVectorField
@@ -125,10 +134,10 @@ theorem hamiltonianVectorField_comp_torusActions_actionAngleCover {h : (ι → �
     funext fun k ↦ by simp [Pi.single_apply, eq_comm]
   simp [hj, mul_comm]
 
-/-- **The motions of a Hamiltonian of the actions are linear on the invariant tori.** For
-`H = h(I)`, the curve `t ↦ κ(θ + t ∇h(I), I)`, which keeps the actions `I` and turns the angles
-with the constant frequencies `∂h / ∂I_j`, is an integral curve of the Hamiltonian vector field
-of `H`. -/
+/-- *The motions of a Hamiltonian of the actions are linear on the invariant tori.* For $`H = h(I)`,
+the curve $`t \mapsto \kappa(\theta + t \nabla h(I), I)`, which keeps the actions {lean}`I` and
+turns the angles with the constant frequencies $`\partial h / \partial I_j`, is an integral curve of
+the Hamiltonian vector field of $`H`. -/
 theorem isMIntegralCurve_actionAngleCover_add_smul {h : (ι → ℝ) → ℝ} (θ I : ι → ℝ)
     (hh : DifferentiableAt ℝ h I) :
     IsMIntegralCurve
@@ -147,8 +156,8 @@ theorem isMIntegralCurve_actionAngleCover_add_smul {h : (ι → ℝ) → ℝ} (�
   exact (hκ.curveVelocity_comp_mfderiv hline).trans
     (hamiltonianVectorField_comp_torusActions_actionAngleCover (x := (θ + t • a, I)) p hh).symm
 
-/-- **The Hamiltonian vector field of a function of the actions is complete.** Through a
-covector `z` of the torus, at whose actions `h` is differentiable, passes an integral curve
+/-- *The Hamiltonian vector field of a function of the actions is complete.* Through a covector
+{lean}`z` of the torus, at whose actions {lean}`h` is differentiable, passes an integral curve
 defined for all times. -/
 theorem exists_isMIntegralCurve_hamiltonianVectorField_comp_torusActions {h : (ι → ℝ) → ℝ}
     {z : CotangentBundle (ModelWithCorners.pi fun _ : ι ↦ 𝓘(ℝ)) (ι → AddCircle p)}
@@ -161,9 +170,9 @@ theorem exists_isMIntegralCurve_hamiltonianVectorField_comp_torusActions {h : (�
   rw [torusActions_actionAngleCover] at hh
   exact ⟨_, by simp, isMIntegralCurve_actionAngleCover_add_smul p θ I hh⟩
 
-/-- **The orbits of a function of the actions are linear motions.** For `H = h(I)` with `h` of
-class `C²`, an integral curve of `X_H` starting at `κ(θ, I)` is the linear motion
-`t ↦ κ(θ + t ∇h(I), I)`. -/
+/-- *The orbits of a function of the actions are linear motions.* For $`H = h(I)` with {lean}`h` of
+class $`C^2`, an integral curve of $`X_H` starting at $`\kappa(\theta, I)` is the linear motion
+$`t \mapsto \kappa(\theta + t \nabla h(I), I)`. -/
 theorem eq_actionAngleCover_add_smul_of_isMIntegralCurve {h : (ι → ℝ) → ℝ}
     (hh : ContDiff ℝ 2 h)
     {γ : ℝ → CotangentBundle (ModelWithCorners.pi fun _ : ι ↦ 𝓘(ℝ)) (ι → AddCircle p)}
@@ -182,9 +191,10 @@ theorem eq_actionAngleCover_add_smul_of_isMIntegralCurve {h : (ι → ℝ) → �
     (isMIntegralCurve_actionAngleCover_add_smul p θ I ((hh.differentiable (by norm_num)) I))
     (by simpa using h0)
 
-/-- **The orbits of a function of the actions are linear motions**, in terms of the curve alone.
-For `H = h(I)` with `h` of class `C²`, an integral curve `γ` of `X_H` is the linear motion
-`t ↦ κ(θ + t ∇h(I), I)` for some angles `θ`, where `I` are the actions of `γ 0`. -/
+/-- *The orbits of a function of the actions are linear motions*, in terms of the curve alone. For
+$`H = h(I)` with {lean}`h` of class $`C^2`, an integral curve {lean}`γ` of $`X_H` is the linear
+motion $`t \mapsto \kappa(\theta + t \nabla h(I), I)` for some angles $`\theta`, where $`I` are the
+actions of {lean}`γ 0`. -/
 theorem exists_eq_actionAngleCover_add_smul_of_isMIntegralCurve {h : (ι → ℝ) → ℝ}
     (hh : ContDiff ℝ 2 h)
     {γ : ℝ → CotangentBundle (ModelWithCorners.pi fun _ : ι ↦ 𝓘(ℝ)) (ι → AddCircle p)}
@@ -198,12 +208,13 @@ theorem exists_eq_actionAngleCover_add_smul_of_isMIntegralCurve {h : (ι → ℝ
   rw [← hz, torusActions_actionAngleCover]
   exact eq_actionAngleCover_add_smul_of_isMIntegralCurve p hh hγ hz.symm
 
-/-- **Contractible periodic orbits of a function of the actions are constant.** For `H = h(I)` with
-`h` of class `C²`, a `T`-periodic orbit of the Hamiltonian vector field, `T > 0`, whose loop
-`ℝ / Tℤ → T*Tⁿ` is null-homotopic is constant. Indeed the orbit through `κ(θ, I)` is the linear
-motion `t ↦ κ(θ + t ∇h(I), I)`, and over one period each angle `θ_j` turns `T ∂h/∂I_j / p` times
-around its circle, which is the winding number of a loop on that circle and so vanishes for a
-null-homotopic loop. -/
+/-- *Contractible periodic orbits of a function of the actions are constant.* For $`H = h(I)` with
+{lean}`h` of class $`C^2`, a {lean}`T`-periodic orbit of the Hamiltonian vector field, $`T > 0`,
+whose loop $`\mathbb{R} / T\mathbb{Z} \to T^*T^n` is null-homotopic is constant. Indeed the orbit
+through $`\kappa(\theta, I)` is the linear motion $`t \mapsto \kappa(\theta + t \nabla h(I), I)`,
+and over one period each angle $`\theta_j` turns $`T \partial h/\partial I_j / p` times around its
+circle, which is the winding number of a loop on that circle and so vanishes for a null-homotopic
+loop. -/
 theorem eq_of_isMIntegralCurve_hamiltonianVectorField_comp_torusActions {h : (ι → ℝ) → ℝ}
     (hh : ContDiff ℝ 2 h)
     {γ : ℝ → CotangentBundle (ModelWithCorners.pi fun _ : ι ↦ 𝓘(ℝ)) (ι → AddCircle p)}
@@ -249,11 +260,13 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] {σ : SmoothTwoForm I M}
 
-/-- **Hamilton's equations in an action–angle chart.** Let `Φ` map a manifold with a
-nondegenerate two-form `σ` into the cotangent bundle of the torus, be a local diffeomorphism at
-`y` and carry `σ` at `y` to the canonical form `ω`. If `f` agrees near `y` with a function `h` of
-the actions of `Φ`, then the differential of `Φ` carries the Hamiltonian vector field of `f` at `y`
-to `∑ j, (∂h / ∂I_j) ∂θ_j` at `Φ y = κ(θ, I)`. -/
+/-- *Hamilton's equations in an action–angle chart.* Let {lean}`Φ` map a manifold with a
+nondegenerate two-form {lean}`σ` into the cotangent bundle of the torus, be a local diffeomorphism
+at {lean}`y` and carry {lean}`σ` at {lean}`y` to the canonical form $`\omega`. If {lean}`f` agrees
+near {lean}`y` with a function {lean}`h` of the actions of {lean}`Φ`, then the differential of
+{lean}`Φ` carries the Hamiltonian vector field of {lean}`f` at {lean}`y` to
+$`\sum_j \frac{\partial h}{\partial I_j} \, \partial_{\theta_j}` at $`\Phi y = \kappa(\theta, I)`.
+-/
 theorem mfderiv_hamiltonianVectorField_eq_mfderiv_actionAngleCover (hσ : σ.IsNondegenerate)
     {Φ : M → CotangentBundle (ModelWithCorners.pi fun _ : ι ↦ 𝓘(ℝ)) (ι → AddCircle p)} {y : M}
     (hΦ : IsLocalDiffeomorphAt I

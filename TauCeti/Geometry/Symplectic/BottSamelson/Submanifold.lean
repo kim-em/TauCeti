@@ -10,78 +10,85 @@ public import TauCeti.Geometry.Manifold.AnalyticSubmanifold.DefiningEquations
 public import TauCeti.Geometry.Manifold.Instances.Projectivization
 import TauCeti.Geometry.Manifold.Complex.Immersion
 import TauCeti.Geometry.Manifold.ModelWithCorners.RestrictScalars.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The word `121` Bott–Samelson variety is a compact complex threefold
+# The word $`121` Bott–Samelson variety is a compact complex threefold
 
-The Bott–Samelson variety of the word `121` is
+The Bott–Samelson variety of the word $`121` is
 
-`X = {(L₁, P, L) | L₁ ⊆ P₀, L₁ ⊆ P, L ⊆ P}`,
+$`X = \{(L_1, P, L) \mid L_1 \subseteq P_0,\ L_1 \subseteq P,\ L \subseteq P\}`,
 
-with `L₁, L` lines and `P` a plane in `ℂ³`, and `P₀ = span(e₀, e₁)`. Writing each line as a point
-of `ℂP² = ℙ ℂ (Fin 3 → ℂ)` and each plane `P` as the kernel of a nonzero linear form `m`, that is as
-the point `[m]` of the dual projective plane, `X` is the subset
-(`TauCeti.BottSamelson.variety`)
+with $`L_1, L` lines and $`P` a plane in $`\mathbb{C}^3`, and
+$`P_0 = \operatorname{span}(e_0, e_1)`. Writing each line as a point of $`\mathbb{C}P^2` =
+{lean}`Projectivization ℂ (Fin 3 → ℂ)` and each plane $`P` as the kernel of a nonzero linear form
+$`m`, that is as the point $`[m]` of the dual projective plane, $`X` is the subset
+({forward}`TauCeti.BottSamelson.variety`)
 
-`{([v₁], [m], [v]) | v₁ 2 = 0, m ⬝ v₁ = 0, m ⬝ v = 0} ⊆ ℂP² × ℂP² × ℂP²`
+$`\{([v_1], [m], [v]) \mid v_1(2) = 0,\ m \cdot v_1 = 0,\ m \cdot v = 0\} \subseteq \mathbb{C}P^2 \times \mathbb{C}P^2 \times \mathbb{C}P^2`
 
-(`TauCeti.BottSamelson.mk_mem_variety_iff`), cut out by three bihomogeneous equations which are
-linear in each factor. With this description of the planes the incidence conditions are
-holomorphic; describing `P` instead by its orthogonal line `P^⊥ = [conj m]` would make the
-condition `L ⊆ P` antiholomorphic in the plane coordinate.
+({forward}`TauCeti.BottSamelson.mk_mem_variety_iff`), cut out by three bihomogeneous equations which
+are linear in each factor. With this description of the planes the incidence conditions are
+holomorphic; describing $`P` instead by its orthogonal line $`P^{\perp} = [\operatorname{conj}(m)]`
+would make the condition $`L \subseteq P` antiholomorphic in the plane coordinate.
 
-This file shows that `X` is a compact complex analytic submanifold of `ℂP² × ℂP² × ℂP²` of complex
-dimension three (`TauCeti.BottSamelson.isMAnalyticSubmanifold_variety`,
-`TauCeti.BottSamelson.isCompact_variety`), so that it carries a complex manifold structure for which
-its inclusion is a holomorphic embedding
-(`TauCeti.IsMAnalyticSubmanifold.exists_isSmoothEmbedding`). This file fixes such a structure
-(`TauCeti.BottSamelson.varietyChartedSpace`), making `X` a complex analytic threefold and a real
-manifold modelled on `ℂ³` whose inclusion is an analytic embedding
-(`TauCeti.BottSamelson.isSmoothEmbedding_subtypeVal_variety`). This is the manifold on which forms
-and moment maps of the ambient product restrict to `X`, in
-`TauCeti.Geometry.Symplectic.BottSamelson.Restriction`.
+This file shows that $`X` is a compact complex analytic submanifold of
+$`\mathbb{C}P^2 \times \mathbb{C}P^2 \times \mathbb{C}P^2` of complex dimension three
+({forward}`TauCeti.BottSamelson.isMAnalyticSubmanifold_variety`,
+{forward}`TauCeti.BottSamelson.isCompact_variety`), so that it carries a complex manifold structure
+for which its inclusion is a holomorphic embedding
+({name}`TauCeti.IsMAnalyticSubmanifold.exists_isSmoothEmbedding`). This file fixes such a structure
+({forward}`TauCeti.BottSamelson.varietyChartedSpace`), making $`X` a complex analytic threefold and
+a real manifold modelled on $`\mathbb{C}^3` whose inclusion is an analytic embedding
+({forward}`TauCeti.BottSamelson.isSmoothEmbedding_subtypeVal_variety`). This is the manifold on
+which forms and moment maps of the ambient product restrict to $`X`, in
+{module -checked}`TauCeti.Geometry.Symplectic.BottSamelson.Restriction`.
 
-**Local equations.** On the product `U_i × U_j × U_k` of standard affine opens, where the `i`-th,
-`j`-th and `k`-th homogeneous coordinates of the three points are nonzero, normalize these
-coordinates to `1`. With normalized coordinates `a`, `b`, `c`, the variety is cut out by the
-three equations `a 2 = 0`, `b ⬝ a = 0`, `b ⬝ c = 0`
-(`TauCeti.BottSamelson.mem_variety_iff_of_mem_affineOpen`), analytic functions of the affine
-coordinates. Their differential is surjective along `X`: at a point of `X`, the three equations
-can be prescribed arbitrarily along an affine family of normalized coordinates through the point,
-moving `a` in the direction `e₂` and in the direction of its other coordinate in `{0, 1}`, or moving
-`b` instead when `b` is a multiple of `e₂`, and moving `c` in a direction `e_r` with `b r ≠ 0`. A
-map admitting such a right inverse is regular at the point
-(`TauCeti.isRegularPoint_of_comp_eventuallyEq_id`), so `X` is a regular zero set in every such
-chart (`TauCeti.isMAnalyticSubmanifold_iff_locally_eq_zero`).
+*Local equations.* On the product $`U_i \times U_j \times U_k` of standard affine opens, where the
+$`i`-th, $`j`-th and $`k`-th homogeneous coordinates of the three points are nonzero, normalize
+these coordinates to $`1`. With normalized coordinates $`a`, $`b`, $`c`, the variety is cut out by
+the three equations $`a(2) = 0`, $`b \cdot a = 0`, $`b \cdot c = 0`
+({forward}`TauCeti.BottSamelson.mem_variety_iff_of_mem_affineOpen`), analytic functions of the
+affine coordinates. Their differential is surjective along $`X`: at a point of $`X`, the three
+equations can be prescribed arbitrarily along an affine family of normalized coordinates through the
+point, moving $`a` in the direction $`e_2` and in the direction of its other coordinate in
+$`\{0, 1\}`, or moving $`b` instead when $`b` is a multiple of $`e_2`, and moving $`c` in a
+direction $`e_r` with $`b r \ne 0`. A map admitting such a right inverse is regular at the point
+({name}`TauCeti.isRegularPoint_of_comp_eventuallyEq_id`), so $`X` is a regular zero set in every
+such chart ({name}`TauCeti.isMAnalyticSubmanifold_iff_locally_eq_zero`).
 
 ## Main definitions
 
-* `TauCeti.BottSamelson.variety`: the word `121` Bott–Samelson variety in `ℂP² × ℂP² × ℂP²`.
-* `TauCeti.BottSamelson.varietyChartedSpace` (the instance
-  `TauCeti.BottSamelson.instChartedSpaceVariety`) and `TauCeti.BottSamelson.instIsManifoldVariety`:
-  its complex analytic structure, with underlying real manifold
-  `TauCeti.BottSamelson.instIsManifoldRealVariety`.
+* {forward}`TauCeti.BottSamelson.variety`: the word $`121` Bott–Samelson variety in
+  $`\mathbb{C}P^2 \times \mathbb{C}P^2 \times \mathbb{C}P^2`.
+* {forward}`TauCeti.BottSamelson.varietyChartedSpace` (the instance
+  {forward}`TauCeti.BottSamelson.instChartedSpaceVariety`) and
+  {forward}`TauCeti.BottSamelson.instIsManifoldVariety`: its complex analytic structure, with
+  underlying real manifold {forward}`TauCeti.BottSamelson.instIsManifoldRealVariety`.
 
 ## Main results
 
-* `TauCeti.BottSamelson.mk_mem_variety_iff`: membership in homogeneous coordinates, and
-  `TauCeti.BottSamelson.variety.ind`: induction on the points of the variety in these coordinates.
-* `TauCeti.BottSamelson.mem_variety_iff_of_mem_affineOpen`: the equations of the variety in the
-  products of standard affine charts.
-* `TauCeti.BottSamelson.isMAnalyticSubmanifold_variety`: it is a three-dimensional complex
+* {forward}`TauCeti.BottSamelson.mk_mem_variety_iff`: membership in homogeneous coordinates, and
+  {forward}`TauCeti.BottSamelson.variety.ind`: induction on the points of the variety in these
+  coordinates.
+* {forward}`TauCeti.BottSamelson.mem_variety_iff_of_mem_affineOpen`: the equations of the variety in
+  the products of standard affine charts.
+* {forward}`TauCeti.BottSamelson.isMAnalyticSubmanifold_variety`: it is a three-dimensional complex
   analytic submanifold.
-* `TauCeti.BottSamelson.isClosed_variety`, `TauCeti.BottSamelson.isCompact_variety`: it is closed,
-  hence compact.
-* `TauCeti.BottSamelson.isSmoothEmbedding_subtypeVal_variety`,
-  `TauCeti.BottSamelson.isSmoothEmbedding_subtypeVal_variety_real`: its inclusion is an analytic
-  embedding, and a smooth embedding of the underlying real manifolds.
+* {forward}`TauCeti.BottSamelson.isClosed_variety`,
+  {forward}`TauCeti.BottSamelson.isCompact_variety`: it is closed, hence compact.
+* {forward}`TauCeti.BottSamelson.isSmoothEmbedding_subtypeVal_variety`,
+  {forward}`TauCeti.BottSamelson.isSmoothEmbedding_subtypeVal_variety_real`: its inclusion is an
+  analytic embedding, and a smooth embedding of the underlying real manifolds.
 
 ## References
 
-* M. Demazure, *Désingularisation des variétés de Schubert généralisées*, Annales scientifiques de
+* M. Demazure, _Désingularisation des variétés de Schubert généralisées_, Annales scientifiques de
   l'École Normale Supérieure 7 (1974), 53–88 (Bott–Samelson varieties as iterated incidence
   varieties).
-* L. Escobar, *Brick manifolds and toric varieties of brick polytopes*, Electron. J. Combin. 23
+* L. Escobar, _Brick manifolds and toric varieties of brick polytopes_, Electron. J. Combin. 23
   (2016), §3.2 (Bott–Samelson varieties inside products of Grassmannians).
 -/
 
@@ -92,30 +99,31 @@ open scoped ContDiff Manifold LinearAlgebra.Projectivization Topology
 
 namespace TauCeti.BottSamelson
 
-/-- The **Bott–Samelson variety of the word `121`**, as the set of triples `([v₁], [m], [v])` of
-points of `ℂP²` with `v₁ 2 = 0`, `m ⬝ v₁ = 0` and `m ⬝ v = 0`. Read `[v₁]` and `[v]` as the lines
-`L₁` and `L` of `ℂ³`, and `[m]` as the plane `P = ker m`: the conditions say `L₁ ⊆ P₀`, `L₁ ⊆ P`
-and `L ⊆ P`, for `P₀ = span(e₀, e₁) = ker e₂`. -/
+/-- The *Bott–Samelson variety of the word $`121`*, as the set of triples $`([v_1], [m], [v])` of
+points of $`\mathbb{C}P^2` with $`v_1 2 = 0`, $`m \cdot v_1 = 0` and $`m \cdot v = 0`. Read $`[v_1]`
+and $`[v]` as the lines $`L_1` and $`L` of $`\mathbb{C}^3`, and $`[m]` as the plane $`P = \ker m`:
+the conditions say $`L_1 \subseteq P_0`, $`L_1 \subseteq P` and $`L \subseteq P`, for
+$`P_0 = \operatorname{span}(e_0, e_1) = \ker e_2`. -/
 def variety : Set (ℙ ℂ (Fin 3 → ℂ) × ℙ ℂ (Fin 3 → ℂ) × ℙ ℂ (Fin 3 → ℂ)) :=
   {p | p.1.orthogonal (mk ℂ (Pi.single 2 1) (by simp)) ∧ p.2.1.orthogonal p.1 ∧
     p.2.1.orthogonal p.2.2}
 
-/-- Membership in the word `121` Bott–Samelson variety: the three orthogonality conditions. -/
+/-- Membership in the word $`121` Bott–Samelson variety: the three orthogonality conditions. -/
 theorem mem_variety_iff (p : ℙ ℂ (Fin 3 → ℂ) × ℙ ℂ (Fin 3 → ℂ) × ℙ ℂ (Fin 3 → ℂ)) :
     p ∈ variety ↔ p.1.orthogonal (mk ℂ (Pi.single 2 1) (by simp)) ∧ p.2.1.orthogonal p.1 ∧
       p.2.1.orthogonal p.2.2 :=
   Iff.rfl
 
-/-- **The word `121` Bott–Samelson variety in homogeneous coordinates.** The triple of the lines
-spanned by `v₁`, `m` and `v` lies in the variety exactly when `v₁ 2 = 0`, `m ⬝ v₁ = 0` and
-`m ⬝ v = 0`. -/
+/-- *The word $`121` Bott–Samelson variety in homogeneous coordinates.* The triple of the lines
+spanned by {lean}`v₁`, {lean}`m` and {lean}`v` lies in the variety exactly when {lean}`v₁ 2 = 0`,
+$`m \cdot v_1 = 0` and $`m \cdot v = 0`. -/
 @[simp]
 theorem mk_mem_variety_iff {v₁ m v : Fin 3 → ℂ} (hv₁ : v₁ ≠ 0) (hm : m ≠ 0) (hv : v ≠ 0) :
     (mk ℂ v₁ hv₁, mk ℂ m hm, mk ℂ v hv) ∈ variety ↔ v₁ 2 = 0 ∧ m ⬝ᵥ v₁ = 0 ∧ m ⬝ᵥ v = 0 := by
   simp [mem_variety_iff, orthogonal_mk, dotProduct_single]
 
-/-- **Induction on the points of the variety in homogeneous coordinates**: a property of the points
-of `X` holds once it holds at every point `([v₁], [m], [v])` of `X`. -/
+/-- *Induction on the points of the variety in homogeneous coordinates*: a property of the points
+of $`X` holds once it holds at every point $`([v_1], [m], [v])` of $`X`. -/
 @[elab_as_elim]
 theorem variety.ind {motive : variety → Prop}
     (h : ∀ (v₁ m v : Fin 3 → ℂ) (hv₁ : v₁ ≠ 0) (hm : m ≠ 0) (hv : v ≠ 0)
@@ -127,8 +135,8 @@ theorem variety.ind {motive : variety → Prop}
   induction x₃ with | h v hv => ?_
   exact h v₁ m v hv₁ hm hv hx
 
-/-- The variety contains the torus-fixed triple `([e₀], [e₂], [e₀])`, the flag `(L₁, P, L)` with
-`L₁ = L = span(e₀)` and `P = ker e₂ = P₀`. -/
+/-- The variety contains the torus-fixed triple $`([e_0], [e_2], [e_0])`, the flag $`(L_1, P, L)`
+with $`L_1 = L = \operatorname{span}(e_0)` and $`P = \ker e_2 = P_0`. -/
 theorem mk_single_mem_variety :
     (mk ℂ (Pi.single 0 1 : Fin 3 → ℂ) (by simp), mk ℂ (Pi.single 2 1 : Fin 3 → ℂ) (by simp),
       mk ℂ (Pi.single 0 1 : Fin 3 → ℂ) (by simp)) ∈ variety := by
@@ -139,8 +147,8 @@ theorem variety_nonempty : variety.Nonempty :=
 
 /-! ### Local equations -/
 
-/-- The three incidence equations `a 2`, `b ⬝ a`, `b ⬝ c` of the variety in homogeneous
-coordinates `(a, b, c)`. -/
+/-- The three incidence equations $`a(2)`, $`b \cdot a`, $`b \cdot c` of the variety in homogeneous
+coordinates $`(a, b, c)`. -/
 private def incidenceMap (q : (Fin 3 → ℂ) × (Fin 3 → ℂ) × (Fin 3 → ℂ)) : Fin 3 → ℂ :=
   ![q.1 2, q.2.1 ⬝ᵥ q.1, q.2.1 ⬝ᵥ q.2.2]
 
@@ -158,8 +166,8 @@ private theorem incidenceMap_eq_zero_iff (q : (Fin 3 → ℂ) × (Fin 3 → ℂ)
     incidenceMap q = 0 ↔ q.1 2 = 0 ∧ q.2.1 ⬝ᵥ q.1 = 0 ∧ q.2.1 ⬝ᵥ q.2.2 = 0 := by
   simp [incidenceMap]
 
-/-- The homogeneous coordinates of a point of `ℂP²` normalized to have `i`-th entry `1`; they
-represent the point on the standard affine open of `i`. -/
+/-- The homogeneous coordinates of a point of $`\mathbb{C}P^2` normalized to have {lean}`i`-th entry
+$`1`; they represent the point on the standard affine open of {lean}`i`. -/
 private noncomputable def normalizedRep (i : Fin 3) (x : ℙ ℂ (Fin 3 → ℂ)) : Fin 3 → ℂ :=
   Fin.insertNth (α := fun _ ↦ ℂ) i 1 (affineChart i x)
 
@@ -169,15 +177,17 @@ private theorem normalizedRep_self (i : Fin 3) (x : ℙ ℂ (Fin 3 → ℂ)) : n
 private theorem normalizedRep_ne_zero (i : Fin 3) (x : ℙ ℂ (Fin 3 → ℂ)) : normalizedRep i x ≠ 0 :=
   Fin.insertNth_one_ne_zero i _
 
-/-- The local equations of the variety on the product of the standard affine opens of `i`, `j`
-and `k`: the incidence equations evaluated on the normalized homogeneous coordinates. -/
+/-- The local equations of the variety on the product of the standard affine opens of {lean}`i`,
+{lean}`j` and {lean}`k`: the incidence equations evaluated on the normalized homogeneous
+coordinates. -/
 private noncomputable def localEquations (i j k : Fin 3)
     (p : ℙ ℂ (Fin 3 → ℂ) × ℙ ℂ (Fin 3 → ℂ) × ℙ ℂ (Fin 3 → ℂ)) : Fin 3 → ℂ :=
   incidenceMap (normalizedRep i p.1, normalizedRep j p.2.1, normalizedRep k p.2.2)
 
-/-- **The local equations of the variety.** On the product of the standard affine opens of `i`,
-`j` and `k`, where the points have homogeneous coordinates `a`, `b`, `c` normalized by
-`a i = b j = c k = 1`, the variety is cut out by `a 2 = 0`, `b ⬝ a = 0` and `b ⬝ c = 0`. -/
+/-- *The local equations of the variety.* On the product of the standard affine opens of {lean}`i`,
+{lean}`j` and {lean}`k`, where the points have homogeneous coordinates $`a`, $`b`, $`c` normalized
+by $`a(i) = b(j) = c(k) = 1`, the variety is cut out by $`a(2) = 0`, $`b \cdot a = 0` and
+$`b \cdot c = 0`. -/
 theorem mem_variety_iff_of_mem_affineOpen {i j k : Fin 3}
     {p : ℙ ℂ (Fin 3 → ℂ) × ℙ ℂ (Fin 3 → ℂ) × ℙ ℂ (Fin 3 → ℂ)}
     (hp : p ∈ affineOpen i ×ˢ affineOpen j ×ˢ affineOpen k) :
@@ -215,8 +225,9 @@ private theorem contMDiffOn_localEquations (i j k : Fin 3) :
 
 /-! ### Regularity of the local equations -/
 
-/-- The right inverse of `exists_incidenceMap_comp_eq_id` when `b` vanishes outside `e₂`, so that
-`j = 2`: move `a` along `e₂`, `b` along `e_i` and `c` along `e₂`. -/
+/-- The right inverse of {forward}`TauCeti.BottSamelson.exists_incidenceMap_comp_eq_id` when
+{lean}`b` vanishes outside $`e_2`, so that $`j = 2`: move {lean}`a` along $`e_2`, {lean}`b` along
+$`e_i` and {lean}`c` along $`e_2`. -/
 private theorem exists_incidenceMap_comp_eq_id_of_two {a b c : Fin 3 → ℂ} {i k : Fin 3}
     (hi2 : i ≠ 2) (hk2 : k ≠ 2) (hai : a i = 1) (hb2 : b 2 = 1) (hck : c k = 1) (ha : a 2 = 0)
     (hba : b ⬝ᵥ a = 0) (hbc : b ⬝ᵥ c = 0) :
@@ -232,9 +243,9 @@ private theorem exists_incidenceMap_comp_eq_id_of_two {a b c : Fin 3 → ℂ} {i
     simp [incidenceMap, add_dotProduct, dotProduct_add, smul_dotProduct, dotProduct_smul,
       dotProduct_single, single_dotProduct, Pi.single_eq_of_ne hi2.symm, hba, hbc, hai, hb2, ha]
 
-/-- The right inverse of `exists_incidenceMap_comp_eq_id` when `b o ≠ 0` for the coordinate `o` of
-`{0, 1}` other than `i`: move `a` along `e₂` and `e_o`, and `c` along some `e_r` with `r ≠ k` and
-`b r ≠ 0`. -/
+/-- The right inverse of {forward}`TauCeti.BottSamelson.exists_incidenceMap_comp_eq_id` when
+{lean}`b o ≠ 0` for the coordinate {lean}`o` of $`\{0, 1\}` other than {lean}`i`: move {lean}`a`
+along $`e_2` and $`e_o`, and {lean}`c` along some $`e_r` with $`r \ne k` and $`b r \ne 0`. -/
 private theorem exists_incidenceMap_comp_eq_id_of_ne_zero {a b c : Fin 3 → ℂ} {i j k o : Fin 3}
     (hi2 : i ≠ 2) (hoi : o ≠ i) (ho2 : o ≠ 2) (hbo : b o ≠ 0) (hai : a i = 1) (hbj : b j = 1)
     (hck : c k = 1) (ha : a 2 = 0) (hba : b ⬝ᵥ a = 0) (hbc : b ⬝ᵥ c = 0) :
@@ -259,8 +270,8 @@ private theorem exists_incidenceMap_comp_eq_id_of_ne_zero {a b c : Fin 3 → ℂ
       Pi.single_eq_of_ne ho2.symm, hba, hbc, ha, div_mul_cancel₀ _ hbo, div_mul_cancel₀ _ hbr]
 
 /-- At a point of the variety, the incidence equations admit an affine right inverse through the
-normalized coordinates `(a, b, c)` which keeps the normalized entries `a i`, `b j`, `c k` equal to
-`1`. -/
+normalized coordinates $`(a, b, c)` which keeps the normalized entries {lean}`a i`, {lean}`b j`,
+{lean}`c k` equal to $`1`. -/
 private theorem exists_incidenceMap_comp_eq_id {a b c : Fin 3 → ℂ} {i j k : Fin 3}
     (hai : a i = 1) (hbj : b j = 1) (hck : c k = 1) (ha : a 2 = 0) (hba : b ⬝ᵥ a = 0)
     (hbc : b ⬝ᵥ c = 0) :
@@ -296,8 +307,9 @@ private theorem exists_incidenceMap_comp_eq_id {a b c : Fin 3 → ℂ} {i j k : 
   · exact exists_incidenceMap_comp_eq_id_of_ne_zero hi2 hoi ho2 hbo hai hbj hck ha hba hbc
 
 /-- The normalized coordinates read in the three standard affine charts: the map
-`(a, b, c) ↦ ([a], [b], [c])` written through the charts of `i`, `j` and `k`, which only sees the
-entries of `a`, `b`, `c` other than the `i`-th, `j`-th and `k`-th. -/
+$`(a, b, c) \mapsto ([a], [b], [c])` written through the charts of {lean}`i`, {lean}`j` and
+{lean}`k`, which only sees the entries of $`a`, $`b`, $`c` other than the {lean}`i`-th, {lean}`j`-th
+and {lean}`k`-th. -/
 private noncomputable def chartsSymm (i j k : Fin 3)
     (q : (Fin 3 → ℂ) × (Fin 3 → ℂ) × (Fin 3 → ℂ)) :
     ℙ ℂ (Fin 3 → ℂ) × ℙ ℂ (Fin 3 → ℂ) × ℙ ℂ (Fin 3 → ℂ) :=
@@ -317,8 +329,8 @@ private theorem contMDiff_chartsSymm (i j k : Fin 3) :
   · exact (contMDiff_affineChart_symm k ω).comp
       ((hremove k).comp (contDiff_snd.comp contDiff_snd)).contMDiff
 
-/-- At every point of the variety in the product of the standard affine opens of `i`, `j` and `k`,
-the local equations are regular. -/
+/-- At every point of the variety in the product of the standard affine opens of {lean}`i`,
+{lean}`j` and {lean}`k`, the local equations are regular. -/
 private theorem isRegularPoint_localEquations {i j k : Fin 3}
     {p : ℙ ℂ (Fin 3 → ℂ) × ℙ ℂ (Fin 3 → ℂ) × ℙ ℂ (Fin 3 → ℂ)}
     (hU : p ∈ affineOpen i ×ˢ affineOpen j ×ˢ affineOpen k) (hp : p ∈ variety) :
@@ -353,9 +365,9 @@ private theorem isRegularPoint_localEquations {i j k : Fin 3}
 
 /-! ### The variety as a complex submanifold -/
 
-/-- **The word `121` Bott–Samelson variety is a complex submanifold.** It is a three-dimensional
-complex analytic submanifold of `ℂP² × ℂP² × ℂP²`, for any linear coordinates `e` of the model
-space `ℂ⁶` of the product. -/
+/-- *The word $`121` Bott–Samelson variety is a complex submanifold.* It is a three-dimensional
+complex analytic submanifold of $`\mathbb{C}P^2 \times \mathbb{C}P^2 \times \mathbb{C}P^2`, for any
+linear coordinates {lean}`e` of the model space $`\mathbb{C}^6` of the product. -/
 theorem isMAnalyticSubmanifold_variety
     (e : ((Fin 2 → ℂ) × (Fin 2 → ℂ) × (Fin 2 → ℂ)) ≃L[ℂ] Fin 6 → ℂ) :
     IsMAnalyticSubmanifold (𝓘(ℂ, Fin 2 → ℂ).prod (𝓘(ℂ, Fin 2 → ℂ).prod 𝓘(ℂ, Fin 2 → ℂ))) e 3
@@ -371,7 +383,8 @@ theorem isMAnalyticSubmanifold_variety
     fun q hq hq0 ↦ isRegularPoint_localEquations hq
       ((mem_variety_iff_localEquations_eq_zero hq).2 hq0)⟩
 
-/-- The word `121` Bott–Samelson variety is closed in `ℂP² × ℂP² × ℂP²`. -/
+/-- The word $`121` Bott–Samelson variety is closed in
+$`\mathbb{C}P^2 \times \mathbb{C}P^2 \times \mathbb{C}P^2`. -/
 theorem isClosed_variety : IsClosed variety := by
   refine isOpen_compl_iff.1 (isOpen_iff_forall_mem_open.2 fun p hp ↦ ?_)
   obtain ⟨i, hi⟩ := exists_mem_affineOpen p.1
@@ -386,14 +399,15 @@ theorem isClosed_variety : IsClosed variety := by
   · exact fun hq' ↦ hq.2 ((mem_variety_iff_localEquations_eq_zero hq.1).1 hq')
   · exact fun h ↦ hp ((mem_variety_iff_localEquations_eq_zero ⟨hi, hj, hk⟩).2 h)
 
-/-- The word `121` Bott–Samelson variety is compact. -/
+/-- The word $`121` Bott–Samelson variety is compact. -/
 theorem isCompact_variety : IsCompact variety :=
   isClosed_variety.isCompact
 
 /-! ### The complex manifold structure of the variety -/
 
-/-- The variety carries a complex analytic manifold structure, modelled on `ℂ³`, for which its
-inclusion into `ℂP² × ℂP² × ℂP²` is an analytic embedding. -/
+/-- The variety carries a complex analytic manifold structure, modelled on $`\mathbb{C}^3`, for
+which its inclusion into $`\mathbb{C}P^2 \times \mathbb{C}P^2 \times \mathbb{C}P^2` is an analytic
+embedding. -/
 theorem exists_isSmoothEmbedding_subtypeVal_variety :
     ∃ C : ChartedSpace (Fin 3 → ℂ) variety, letI := C
       IsManifold 𝓘(ℂ, Fin 3 → ℂ) ω variety ∧
@@ -403,9 +417,10 @@ theorem exists_isSmoothEmbedding_subtypeVal_variety :
   (isMAnalyticSubmanifold_variety
     (ContinuousLinearEquiv.ofFinrankEq (by simp))).exists_isSmoothEmbedding
 
-/-- **The atlas of the variety**, modelled on `ℂ³`: an atlas for which the inclusion into
-`ℂP² × ℂP² × ℂP²` is an analytic embedding. Any two such atlases have the same analytic maximal
-atlas, since a chart of one is analytic for the other through the embedding. -/
+/-- *The atlas of the variety*, modelled on $`\mathbb{C}^3`: an atlas for which the inclusion into
+$`\mathbb{C}P^2 \times \mathbb{C}P^2 \times \mathbb{C}P^2` is an analytic embedding. Any two such
+atlases have the same analytic maximal atlas, since a chart of one is analytic for the other through
+the embedding. -/
 @[instance_reducible]
 noncomputable def varietyChartedSpace : ChartedSpace (Fin 3 → ℂ) variety :=
   exists_isSmoothEmbedding_subtypeVal_variety.choose
@@ -413,29 +428,31 @@ noncomputable def varietyChartedSpace : ChartedSpace (Fin 3 → ℂ) variety :=
 noncomputable instance instChartedSpaceVariety : ChartedSpace (Fin 3 → ℂ) variety :=
   varietyChartedSpace
 
-/-- **The variety is a complex analytic threefold**: a `C^r` manifold over `ℂ` for every `r`,
-including `ω`. -/
+/-- *The variety is a complex analytic threefold*: a $`C^r` manifold over $`\mathbb{C}` for every
+{lean}`r`, including $`\omega`. -/
 instance instIsManifoldVariety (r : ℕ∞ω) : IsManifold 𝓘(ℂ, Fin 3 → ℂ) r variety :=
   exists_isSmoothEmbedding_subtypeVal_variety.choose_spec.1.of_le le_top
 
-/-- **The underlying real manifold of the variety**: with the same charts, a real `C^r` manifold
-modelled on `ℂ³` for every `r`. -/
+/-- *The underlying real manifold of the variety*: with the same charts, a real $`C^r` manifold
+modelled on $`\mathbb{C}^3` for every {lean}`r`. -/
 instance instIsManifoldRealVariety (r : ℕ∞ω) : IsManifold 𝓘(ℝ, Fin 3 → ℂ) r variety :=
   (instIsManifoldVariety r).restrictScalars ℝ
 
 instance instCompactSpaceVariety : CompactSpace variety :=
   isCompact_iff_compactSpace.1 isCompact_variety
 
-/-- **The variety is an embedded complex submanifold of `ℂP² × ℂP² × ℂP²`**: its inclusion is a
-`C^r` embedding for every `r`, analytic for `r = ω`. -/
+/-- *The variety is an embedded complex submanifold of
+$`\mathbb{C}P^2 \times \mathbb{C}P^2 \times \mathbb{C}P^2`*: its inclusion is a $`C^r` embedding for
+every {lean}`r`, analytic for $`r = \omega`. -/
 theorem isSmoothEmbedding_subtypeVal_variety (r : ℕ∞ω) :
     Manifold.IsSmoothEmbedding 𝓘(ℂ, Fin 3 → ℂ)
       (𝓘(ℂ, Fin 2 → ℂ).prod (𝓘(ℂ, Fin 2 → ℂ).prod 𝓘(ℂ, Fin 2 → ℂ))) r
       (Subtype.val : variety → ℙ ℂ (Fin 3 → ℂ) × ℙ ℂ (Fin 3 → ℂ) × ℙ ℂ (Fin 3 → ℂ)) :=
   exists_isSmoothEmbedding_subtypeVal_variety.choose_spec.2.of_le le_top
 
-/-- **The underlying real embedding of the variety.** Its inclusion into `ℂP² × ℂP² × ℂP²` is a
-`C^r` embedding of the underlying real manifolds, for every `r`. -/
+/-- *The underlying real embedding of the variety.* Its inclusion into
+$`\mathbb{C}P^2 \times \mathbb{C}P^2 \times \mathbb{C}P^2` is a $`C^r` embedding of the underlying
+real manifolds, for every {lean}`r`. -/
 theorem isSmoothEmbedding_subtypeVal_variety_real (r : ℕ∞ω) :
     Manifold.IsSmoothEmbedding 𝓘(ℝ, Fin 3 → ℂ)
       (𝓘(ℝ, Fin 2 → ℂ).prod (𝓘(ℝ, Fin 2 → ℂ).prod 𝓘(ℝ, Fin 2 → ℂ))) r

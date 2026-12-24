@@ -10,47 +10,57 @@ public import TauCeti.Geometry.Symplectic.ConleyZehnder.FrameChange
 public import TauCeti.Geometry.Symplectic.Prod.Basic
 
 import TauCeti.LinearAlgebra.BilinearForm.SymplecticBasis
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The direct-sum axiom for paths of linear symplectic maps
 
-Let `(V, ω)` and `(W, ω')` be finite-dimensional symplectic vector spaces, and `ω ⊕ ω'` the
-direct-sum symplectic form on `V × W` (`TauCeti.SymplecticForm.prod`). Paths `Ψ` of linear maps of
-`V` preserving `ω` and `Φ` of linear maps of `W` preserving `ω'` have the product path
-`t ↦ Ψ t × Φ t` of linear maps of `V × W` preserving `ω ⊕ ω'`. This file proves the **direct-sum
-axiom** of the coordinate-free Conley–Zehnder index (`TauCeti.SymplecticForm.conleyZehnderIndex`):
-the index of the product path is the sum of the indices of `Ψ` and `Φ`
-(`TauCeti.SymplecticForm.conleyZehnderIndex_prod`). Likewise the Maslov index of the product of two
-loops of linear symplectic maps (`TauCeti.SymplecticForm.maslovIndex`) is the sum of their Maslov
-indices (`TauCeti.SymplecticForm.maslovIndex_prod`). For instance, the linearized flow of a
-Hamiltonian splitting as a sum `H(x, y) = H₁(x) + H₂(y)` along a periodic orbit is such a product.
+Let $`(V, \omega)` and $`(W, \omega')` be finite-dimensional symplectic vector spaces, and
+$`\omega \oplus \omega'` the direct-sum symplectic form on $`V \times W`
+({name}`TauCeti.SymplecticForm.prod`). Paths $`\Psi` of linear maps of $`V` preserving $`\omega` and
+$`\Phi` of linear maps of $`W` preserving $`\omega'` have the product path
+$`t \mapsto \Psi t \times \Phi t` of linear maps of $`V \times W` preserving
+$`\omega \oplus \omega'`. This file proves the *direct-sum axiom* of the coordinate-free
+Conley–Zehnder index ({name}`TauCeti.SymplecticForm.conleyZehnderIndex`): the index of the product
+path is the sum of the indices of $`\Psi` and $`\Phi`
+({forward}`TauCeti.SymplecticForm.conleyZehnderIndex_prod`). Likewise the Maslov index of the
+product of two loops of linear symplectic maps ({name}`TauCeti.SymplecticForm.maslovIndex`) is the
+sum of their Maslov indices ({forward}`TauCeti.SymplecticForm.maslovIndex_prod`). For instance, the
+linearized flow of a Hamiltonian splitting as a sum $`H(x, y) = H_1(x) + H_2(y)` along a periodic
+orbit is such a product.
 
 Both are the direct-sum axioms of the matrix indices
-(`TauCeti.GLSymplectic.conleyZehnderIndex_sum`, `TauCeti.GLSymplectic.maslovIndex_sum`) read in a
-product basis. If `b` is a symplectic basis of `(V, ω)` indexed by `ι ⊕ ι` and `b'` a symplectic
-basis of `(W, ω')` indexed by `κ ⊕ κ`, then the product basis of `V × W`, regrouped by
-`Equiv.sumSumSumComm` to be indexed by `(ι ⊕ κ) ⊕ (ι ⊕ κ)`, is a symplectic basis of `ω ⊕ ω'`
-(`TauCeti.SymplecticForm.toMatrix_prod_reindex_eq_J`), and in it the matrix of a product map
-`A × B` is the symplectic direct sum `Matrix.symplecticSum` of the matrices of `A` and `B`
-(`TauCeti.SymplecticForm.toGLSymplectic_prodMap`). The indices may be read in this basis, since
-they may be read in any symplectic basis, whatever its index type
-(`TauCeti.SymplecticForm.conleyZehnderIndex_eq`, `TauCeti.SymplecticForm.maslovIndex_eq`).
+({name}`TauCeti.GLSymplectic.conleyZehnderIndex_sum`, {name}`TauCeti.GLSymplectic.maslovIndex_sum`)
+read in a product basis. If $`b` is a symplectic basis of $`(V, \omega)` indexed by
+$`\iota \oplus \iota` and $`b'` a symplectic basis of $`(W, \omega')` indexed by
+$`\kappa \oplus \kappa`, then the product basis of $`V \times W`, regrouped by
+{name}`Equiv.sumSumSumComm` to be indexed by $`(\iota \oplus \kappa) \oplus (\iota \oplus \kappa)`,
+is a symplectic basis of $`\omega \oplus \omega'`
+({forward}`TauCeti.SymplecticForm.toMatrix_prod_reindex_eq_J`), and in it the matrix of a product
+map $`A \times B` is the symplectic direct sum {name}`Matrix.symplecticSum` of the matrices of $`A`
+and $`B` ({forward}`TauCeti.SymplecticForm.toGLSymplectic_prodMap`). The indices may be read in this
+basis, since they may be read in any symplectic basis, whatever its index type
+({name}`TauCeti.SymplecticForm.conleyZehnderIndex_eq`,
+{name}`TauCeti.SymplecticForm.maslovIndex_eq`).
 
 ## Main results
 
-* `TauCeti.SymplecticForm.toMatrix_prod_reindex_eq_J`: the regrouped product of symplectic bases
-  is a symplectic basis of the direct sum.
-* `TauCeti.SymplecticForm.toGLSymplectic_prodMap`: in it, product maps have block-diagonal
+* {forward}`TauCeti.SymplecticForm.toMatrix_prod_reindex_eq_J`: the regrouped product of symplectic
+  bases is a symplectic basis of the direct sum.
+* {forward}`TauCeti.SymplecticForm.toGLSymplectic_prodMap`: in it, product maps have block-diagonal
   symplectic matrices.
-* `TauCeti.SymplecticForm.conleyZehnderIndex_prod`: the direct-sum axiom of the Conley–Zehnder
-  index.
-* `TauCeti.SymplecticForm.maslovIndex_prod`: the direct-sum axiom of the Maslov index of loops.
+* {forward}`TauCeti.SymplecticForm.conleyZehnderIndex_prod`: the direct-sum axiom of the
+  Conley–Zehnder index.
+* {forward}`TauCeti.SymplecticForm.maslovIndex_prod`: the direct-sum axiom of the Maslov index of
+  loops.
 
 ## References
 
-* J. Robbin and D. Salamon, *The Maslov index for paths*, Topology **32** (1993), 827–844,
+* J. Robbin and D. Salamon, _The Maslov index for paths_, Topology *32* (1993), 827–844,
   Section 4 (the product property of the Conley–Zehnder index).
-* D. McDuff and D. Salamon, *Introduction to Symplectic Topology*, third edition, Oxford Graduate
+* D. McDuff and D. Salamon, _Introduction to Symplectic Topology_, third edition, Oxford Graduate
   Texts in Mathematics 27, Oxford University Press, 2017, Theorem 2.2.12 (the direct-sum axiom of
   the Maslov index of loops).
 -/
@@ -72,10 +82,11 @@ variable {V W : Type*} [AddCommGroup V] [Module ℝ V] [AddCommGroup W] [Module 
   (ω : SymplecticForm V) (ω' : SymplecticForm W)
   {ι κ : Type*} [Fintype ι] [DecidableEq ι] [Fintype κ] [DecidableEq κ]
 
-/-- **The product of symplectic bases.** For symplectic bases `b` of `(V, ω)`, indexed by `ι ⊕ ι`,
-and `b'` of `(W, ω')`, indexed by `κ ⊕ κ`, the product basis of `V × W`, regrouped by
-`Equiv.sumSumSumComm` to be indexed by `(ι ⊕ κ) ⊕ (ι ⊕ κ)`, is a symplectic basis of the direct sum
-`ω ⊕ ω'`. -/
+/-- *The product of symplectic bases.* For symplectic bases {lean}`b` of $`(V, \omega)`, indexed by
+$`\iota \oplus \iota`, and {lean}`b'` of $`(W, \omega')`, indexed by $`\kappa \oplus \kappa`, the
+product basis of $`V \times W`, regrouped by {name}`Equiv.sumSumSumComm` to be indexed by
+$`(\iota \oplus \kappa) \oplus (\iota \oplus \kappa)`, is a symplectic basis of the direct sum
+$`\omega \oplus \omega'`. -/
 theorem toMatrix_prod_reindex_eq_J {b : Basis (ι ⊕ ι) ℝ V} {b' : Basis (κ ⊕ κ) ℝ W}
     (hb : LinearMap.BilinForm.toMatrix b ω.toBilinForm = J ι ℝ)
     (hb' : LinearMap.BilinForm.toMatrix b' ω'.toBilinForm = J κ ℝ) :
@@ -85,9 +96,9 @@ theorem toMatrix_prod_reindex_eq_J {b : Basis (ι ⊕ ι) ℝ V} {b' : Basis (κ
   ext ((i | i) | (i | i)) ((j | j) | (j | j)) <;>
     simp [LinearMap.BilinForm.toMatrix_apply, symplecticSum_def, Equiv.sumSumSumComm]
 
-/-- **Matrices of product maps.** In the regrouped product of symplectic bases, the symplectic
-matrix of the product `A × B` of linear maps preserving `ω` and `ω'` is the direct sum of their
-symplectic matrices. -/
+/-- *Matrices of product maps.* In the regrouped product of symplectic bases, the symplectic matrix
+of the product $`A \times B` of linear maps preserving {lean}`ω` and {lean}`ω'` is the direct sum of
+their symplectic matrices. -/
 @[simp]
 theorem toGLSymplectic_prodMap {b : Basis (ι ⊕ ι) ℝ V} {b' : Basis (κ ⊕ κ) ℝ W}
     (hb : LinearMap.BilinForm.toMatrix b ω.toBilinForm = J ι ℝ)
@@ -114,8 +125,8 @@ variable {V W : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensi
   (ω : SymplecticForm V) (ω' : SymplecticForm W)
 
 omit [FiniteDimensional ℝ V] [FiniteDimensional ℝ W] in
-/-- The pointwise product of a path of linear maps preserving `ω` and a path of linear maps
-preserving `ω'` runs through maps preserving the direct sum `ω ⊕ ω'`. -/
+/-- The pointwise product of a path of linear maps preserving {lean}`ω` and a path of linear maps
+preserving {lean}`ω'` runs through maps preserving the direct sum $`\omega \oplus \omega'`. -/
 theorem prod_apply_path_prodMap_apply {A B : V →L[ℝ] V} {C D : W →L[ℝ] W} {Ψ : Path A B}
     {Φ : Path C D} (hΨ : ∀ t u v, ω (Ψ t u) (Ψ t v) = ω u v)
     (hΦ : ∀ t u v, ω' (Φ t u) (Φ t v) = ω' u v) (t : I) (u v : V × W) :
@@ -140,10 +151,10 @@ theorem matrixPath_prod_apply {ι κ : Type*} [Fintype ι] [DecidableEq ι] [Fin
   rw [matrixPath_apply, matrixPath_apply, matrixPath_apply]
   exact ω.toGLSymplectic_prodMap ω' hb hb' (hΨ t) (hΦ t) _
 
-/-- **The direct-sum axiom.** The Conley–Zehnder index of the product `t ↦ Ψ t × Φ t` of a path
-`Ψ` of linear maps preserving `ω` and a path `Φ` of linear maps preserving `ω'`, a path of linear
-maps preserving the direct sum `ω ⊕ ω'`, is the sum of the Conley–Zehnder indices of `Ψ` and
-`Φ`. -/
+/-- *The direct-sum axiom.* The Conley–Zehnder index of the product
+$`t \mapsto \Psi t \times \Phi t` of a path {lean}`Ψ` of linear maps preserving {lean}`ω` and a path
+{lean}`Φ` of linear maps preserving {lean}`ω'`, a path of linear maps preserving the direct sum
+$`\omega \oplus \omega'`, is the sum of the Conley–Zehnder indices of {lean}`Ψ` and {lean}`Φ`. -/
 theorem conleyZehnderIndex_prod {A B : V →L[ℝ] V} {C D : W →L[ℝ] W} (Ψ : Path A B)
     (Φ : Path C D) (hΨ : ∀ t u v, ω (Ψ t u) (Ψ t v) = ω u v)
     (hΦ : ∀ t u v, ω' (Φ t u) (Φ t v) = ω' u v) :
@@ -158,9 +169,10 @@ theorem conleyZehnderIndex_prod {A B : V →L[ℝ] V} {C D : W →L[ℝ] W} (Ψ 
     ← GLSymplectic.conleyZehnderIndex_sum]
   exact GLSymplectic.conleyZehnderIndex_congr _ _ (ω.matrixPath_prod_apply ω' hb hb' Ψ Φ hΨ hΦ)
 
-/-- **The direct-sum axiom for loops.** The Maslov index of the product `t ↦ g t × h t` of a loop
-`g` of linear maps preserving `ω` and a loop `h` of linear maps preserving `ω'`, a loop of linear
-maps preserving the direct sum `ω ⊕ ω'`, is the sum of the Maslov indices of `g` and `h`. -/
+/-- *The direct-sum axiom for loops.* The Maslov index of the product $`t \mapsto g t \times h t` of
+a loop {lean}`g` of linear maps preserving {lean}`ω` and a loop {lean}`h` of linear maps preserving
+{lean}`ω'`, a loop of linear maps preserving the direct sum $`\omega \oplus \omega'`, is the sum of
+the Maslov indices of {lean}`g` and {lean}`h`. -/
 theorem maslovIndex_prod {A : V →L[ℝ] V} {C : W →L[ℝ] W} (g : Path A A) (h : Path C C)
     (hg : ∀ t u v, ω (g t u) (g t v) = ω u v) (hh : ∀ t u v, ω' (h t u) (h t v) = ω' u v) :
     (ω.prod ω').maslovIndex ((g.prod h).map (ContinuousLinearMap.prodMapL ℝ V V W W).continuous)

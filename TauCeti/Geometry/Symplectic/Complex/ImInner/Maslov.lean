@@ -8,31 +8,36 @@ module
 public import TauCeti.Analysis.Complex.NormalizedDeterminant
 public import TauCeti.Geometry.Symplectic.Complex.ImInner.Basis
 public import TauCeti.Geometry.Symplectic.ConleyZehnder.FrameChange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Maslov index of a loop of unitary maps
 
-Let `G` be a finite-dimensional complex inner product space, regarded as a real symplectic vector
-space with the form `ω₀ = Im ⟪·, ·⟫_ℂ` (`TauCeti.imInnerSymplecticForm`). A real-linear map of `G`
-which is complex linear and preserves `ω₀` is unitary, so a loop `g` of such maps is a loop in the
-unitary group of `G`. This file computes its Maslov index
-(`TauCeti.SymplecticForm.maslovIndex`) from the complex determinants of the maps: for every
-continuous lift `θ` of the normalized complex determinant `t ↦ det_ℂ (g t) / |det_ℂ (g t)|`
-through `Circle.exp`,
+Let $`G` be a finite-dimensional complex inner product space, regarded as a real symplectic vector
+space with the form $`\omega_0 = \operatorname{Im} \langle \cdot, \cdot \rangle_{\mathbb{C}}`
+({name}`TauCeti.imInnerSymplecticForm`). A real-linear map of $`G` which is complex linear and
+preserves $`\omega_0` is unitary, so a loop $`g` of such maps is a loop in the unitary group of
+$`G`. This file computes its Maslov index ({name}`TauCeti.SymplecticForm.maslovIndex`) from the
+complex determinants of the maps: for every continuous lift $`\theta` of the normalized complex
+determinant $`t \mapsto \det_{\mathbb{C}}(g(t)) / |\det_{\mathbb{C}}(g(t))|` through
+{name}`Circle.exp`,
 
-`2π μ(g) = θ 0 - θ 1`
+$`2\pi \mu(g) = \theta 0 - \theta 1`
 
-(`TauCeti.SymplecticForm.maslovIndex_imInnerSymplecticForm_mul_two_pi_eq`). So the Maslov index
-is minus the winding number of the complex determinant around the circle.
+({forward}`TauCeti.SymplecticForm.maslovIndex_imInnerSymplecticForm_mul_two_pi_eq`). So the Maslov
+index is minus the winding number of the complex determinant around the circle.
 
-The sign comes from the orientation conventions. The Maslov index is read in a symplectic basis,
-one in which `ω₀` has the matrix `Matrix.J = !![0, -1; 1, 0]`, and for an orthonormal basis `e`
-of `G` the real basis `(i e, e)` (`OrthonormalBasis.imInnerSymplecticBasis`) is one; but
-multiplication by `i` sends `i e_j` to `-e_j`, so in this basis the matrix of a complex-linear map
-with complex matrix `U` is the realification of the conjugate matrix `Ū`, not of `U`. On realified
-unitary matrices the Maslov index is the winding number of the complex determinant
-(`TauCeti.GLSymplectic.maslovIndex_map_ofUnitary`), and the determinant of `Ū` is the complex
-conjugate of that of `U`, which winds the other way around the circle.
+The sign comes from the orientation conventions. The Maslov index is read in a symplectic basis, one
+in which $`\omega_0` has the matrix {name}`Matrix.J`
+$`= \begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix}`, and for an orthonormal basis $`e` of $`G` the
+real basis $`(i e, e)` ({name}`OrthonormalBasis.imInnerSymplecticBasis`) is one; but multiplication
+by $`i` sends $`i e_j` to $`-e_j`, so in this basis the matrix of a complex-linear map with complex
+matrix $`U` is the realification of the conjugate matrix {forward_lean}`Ū`, not of $`U`. On
+realified unitary matrices the Maslov index is the winding number of the complex determinant
+({name}`TauCeti.GLSymplectic.maslovIndex_map_ofUnitary`), and the determinant of {forward_lean}`Ū`
+is the complex conjugate of that of $`U`, which winds the other way around the circle.
 
 This is the form in which the Maslov index enters the change of trivialization along a capped
 periodic orbit: trivializations over two caps that are unitary for a compatible almost complex
@@ -41,13 +46,14 @@ determinant is a clutching number, the first Chern number of the sphere glued fr
 
 ## Main results
 
-* `TauCeti.SymplecticForm.maslovIndex_imInnerSymplecticForm_mul_two_pi_eq`: the Maslov index of a
-  loop of complex-linear maps preserving `Im ⟪·, ·⟫_ℂ` is minus the winding number of their
-  complex determinants.
+* {forward}`TauCeti.SymplecticForm.maslovIndex_imInnerSymplecticForm_mul_two_pi_eq`: the Maslov
+  index of a loop of complex-linear maps preserving
+  $`\operatorname{Im} \langle \cdot, \cdot \rangle_{\mathbb{C}}` is minus the winding number of
+  their complex determinants.
 
 ## References
 
-* D. McDuff and D. Salamon, *Introduction to Symplectic Topology*, 3rd ed., Oxford, 2017,
+* D. McDuff and D. Salamon, _Introduction to Symplectic Topology_, 3rd ed., Oxford, 2017,
   Theorem 2.2.12 (the normalization of the Maslov index of loops of symplectic matrices on the
   unitary group).
 -/
@@ -65,8 +71,10 @@ variable {G : Type*} [NormedAddCommGroup G] [InnerProductSpace ℂ G]
 
 /-! ### The Maslov index of a loop of unitary maps -/
 
-/-- On a complex-linear map preserving `Im ⟪·, ·⟫_ℂ`, read in the symplectic basis `(i e, e)`, the
-map `ρ` of the Maslov index is the inverse of the normalized complex determinant. -/
+/-- On a complex-linear map preserving
+$`\operatorname{Im} \langle \cdot, \cdot \rangle_{\mathbb{C}}`, read in the symplectic basis
+$`(i e, e)`, the map $`\rho` of the Maslov index is the inverse of the normalized complex
+determinant. -/
 private theorem maslovPhase_toGLSymplectic_imInnerSymplecticBasis {m : ℕ}
     (e : OrthonormalBasis (Fin m) ℂ G) (k : G ≃L[ℂ] G)
     (hk : ∀ u v, imInnerSymplecticForm G
@@ -99,12 +107,14 @@ private theorem maslovPhase_toGLSymplectic_imInnerSymplecticBasis {m : ℕ}
     ContinuousLinearEquiv.coe_normalizedDet, hnorm, Complex.ofReal_one, div_one]
   exact hdet
 
-/-- **The Maslov index of a loop of unitary maps.** Let `G` be a finite-dimensional complex inner
-product space with the symplectic form `Im ⟪·, ·⟫_ℂ`, and `g` a loop of real-linear maps of `G`
-preserving it which are complex linear, `g t = k t` for complex-linear automorphisms `k t`. Then
-for every continuous lift `θ` of the normalized complex determinant
-`t ↦ det_ℂ (k t) / |det_ℂ (k t)|` through `Circle.exp`, `2π` times the Maslov index of `g` is
-`θ 0 - θ 1`: the Maslov index is minus the winding number of the complex determinant. -/
+/-- *The Maslov index of a loop of unitary maps.* Let {lean}`G` be a finite-dimensional complex
+inner product space with the symplectic form
+$`\operatorname{Im} \langle \cdot, \cdot \rangle_{\mathbb{C}}`, and {lean}`g` a loop of real-linear
+maps of {lean}`G` preserving it which are complex linear, {lean}`∀ t v, g t v = k t v` for
+complex-linear automorphisms $`k(t)`. Then for every continuous lift {lean}`θ` of the normalized
+complex determinant $`t \mapsto \det_{\mathbb{C}}(k(t)) / |\det_{\mathbb{C}}(k(t))|` through
+{name}`Circle.exp`, $`2\pi` times the Maslov index of {lean}`g` is {lean}`θ 0 - θ 1`: the Maslov
+index is minus the winding number of the complex determinant. -/
 theorem maslovIndex_imInnerSymplecticForm_mul_two_pi_eq [FiniteDimensional ℂ G] {A : G →L[ℝ] G}
     (g : Path A A)
     (hg : ∀ t u v, imInnerSymplecticForm G (g t u) (g t v) = imInnerSymplecticForm G u v)

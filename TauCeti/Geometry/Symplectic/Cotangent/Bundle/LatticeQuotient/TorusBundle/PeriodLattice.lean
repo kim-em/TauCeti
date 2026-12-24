@@ -10,56 +10,63 @@ public import TauCeti.Geometry.Symplectic.Cotangent.Bundle.LatticeQuotient.Torus
 public import TauCeti.Geometry.Symplectic.Cotangent.Bundle.VerticalFlow
 public import TauCeti.Geometry.Symplectic.Hamiltonian.Liouville.Period.Naturality
 import TauCeti.Geometry.Symplectic.Hamiltonian.Manifold.Naturality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The period lattice of the torus bundle `T*B/Λ` of a lattice family
+# The period lattice of the torus bundle $`T\cdot B/\Lambda` of a lattice family
 
-Let `Λ x ≤ T*_x B` be a closed lattice family on a manifold `B`
-(`TauCeti.CotangentBundle.IsClosedLatticeFamily`): near every point, `Λ` is the integer span of a
-frame of one-forms which are closed there. No global frame is assumed, so `Λ` may have nontrivial
-monodromy. With the symplectic form descended from the canonical form of `T*B`, the projection of
-the torus bundle `T*B/Λ = TauCeti.CotangentBundle.TorusBundle Λ hΛ` to `B` is a regular Lagrangian
-torus fibration (`TauCeti.CotangentBundle.TorusBundle.isLagrangianTorusFibration_proj`), so it has
-a period lattice `Λ'_b ⊆ T*_b B` at every point
-(`TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianTorusFibration.periodLattice`). This file
+Let $`\Lambda_x \le T^*_x B` be a closed lattice family on a manifold $`B`
+({name}`TauCeti.CotangentBundle.IsClosedLatticeFamily`): near every point, $`\Lambda` is the integer
+span of a frame of one-forms which are closed there. No global frame is assumed, so $`\Lambda` may
+have nontrivial monodromy. With the symplectic form descended from the canonical form of
+$`T\cdot B`, the projection of the torus bundle $`T^*B/\Lambda`
+({name}`TauCeti.CotangentBundle.TorusBundle`) to $`B` is a regular Lagrangian torus fibration
+({name}`TauCeti.CotangentBundle.TorusBundle.isLagrangianTorusFibration_proj`), so it has a period
+lattice $`\Lambda'_b \subseteq T^*_b B` at every point
+({name}`TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianTorusFibration.periodLattice`). This file
 proves that it is the lattice family the bundle was built from:
 
-`Λ'_b = Λ_b`
+$`\Lambda'_b = \Lambda_b`
 
-(`TauCeti.CotangentBundle.TorusBundle.periodLattice_eq`). So `T*B/Λ` is the torus bundle of its
-own period lattice. This is the general form, without a global frame, of
-`TauCeti.CotangentBundle.LatticeQuotient.periodLattice_eq_closure`. Since a fibrewise
-symplectomorphism preserves period lattices
-(`TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianTorusFibration.periodLattice_eq_of_comp_eq`),
-distinct closed lattice families have torus bundles which are not symplectomorphic over `B`
-(`TauCeti.CotangentBundle.TorusBundle.exists_diffeomorph_iff_eq`).
+({forward}`TauCeti.CotangentBundle.TorusBundle.periodLattice_eq`). So $`T\cdot B/\Lambda` is the
+torus bundle of its own period lattice. This is the general form, without a global frame, of
+{name (scope := "TauCeti.Geometry.Symplectic.Cotangent.Bundle.LatticeQuotient.PeriodLattice")}`TauCeti.CotangentBundle.LatticeQuotient.periodLattice_eq_closure`.
+Since a fibrewise symplectomorphism preserves period lattices
+({name}`TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianTorusFibration.periodLattice_eq_of_comp_eq`),
+distinct closed lattice families have torus bundles which are not symplectomorphic over $`B`
+({forward}`TauCeti.CotangentBundle.TorusBundle.exists_diffeomorph_iff_eq`).
 
-The proof computes the action of `T*_b B` on the fibre over `b`. On `T*B` the Hamiltonian flow of
-`g ∘ π` translates each covector `p` over `x` to `p - t dg_x`
-(`TauCeti.CotangentBundle.flowOf_hamiltonianVectorField_comp_proj`). The quotient map
-`T*B → T*B/Λ` is a local diffeomorphism pulling the descended form back to the canonical one, so it
-carries these trajectories to trajectories of the Hamiltonian flow of `g ∘ proj` on `T*B/Λ`
-(`TauCeti.CotangentBundle.TorusBundle.flowOf_hamiltonianVectorField_comp_proj_mk`). Hence a
-covector `β` at `b` acts on the fibre by `[b, p] ↦ [b, p - β]`
-(`TauCeti.CotangentBundle.TorusBundle.coe_fiberAction_mk`), which fixes a point exactly when
-`β ∈ Λ_b` (`TauCeti.CotangentBundle.TorusBundle.mk_mk_eq_mk_mk_iff`).
+The proof computes the action of $`T^*_b B` on the fibre over $`b`. On $`T\cdot B` the Hamiltonian
+flow of $`g \circ \pi` translates each covector $`p` over $`x` to $`p - t dg_x`
+({name}`TauCeti.CotangentBundle.flowOf_hamiltonianVectorField_comp_proj`). The quotient map
+$`T\cdot B \to T\cdot B/\Lambda` is a local diffeomorphism pulling the descended form back to the
+canonical one, so it carries these trajectories to trajectories of the Hamiltonian flow of
+$`g \circ \operatorname{proj}` on $`T\cdot B/\Lambda`
+({forward}`TauCeti.CotangentBundle.TorusBundle.flowOf_hamiltonianVectorField_comp_proj_mk`). Hence a
+covector $`\beta` at $`b` acts on the fibre by $`[b, p] \mapsto [b, p - \beta]`
+({forward}`TauCeti.CotangentBundle.TorusBundle.coe_fiberAction_mk`), which fixes a point exactly
+when $`\beta \in \Lambda_b` ({name}`TauCeti.CotangentBundle.TorusBundle.mk_mk_eq_mk_mk_iff`).
 
 ## Main results
 
-* `TauCeti.CotangentBundle.TorusBundle.flowOf_hamiltonianVectorField_comp_proj_mk`: the
-  Hamiltonian flow of `g ∘ proj` on `T*B/Λ` is `[x, p] ↦ [x, p - t dg_x]`.
-* `TauCeti.CotangentBundle.TorusBundle.coe_fiberAction_mk`: a covector `β` at `b` acts on the
-  fibre over `b` by `[b, p] ↦ [b, p - β]`.
-* `TauCeti.CotangentBundle.TorusBundle.mem_periodLattice_iff`,
-  `TauCeti.CotangentBundle.TorusBundle.periodLattice_eq`: the period lattice of `T*B/Λ → B` at `b`
-  is `Λ_b`.
-* `TauCeti.CotangentBundle.TorusBundle.exists_diffeomorph_iff_eq`: the torus bundles of two closed
-  lattice families are symplectomorphic over `B` exactly when the families are equal.
+* {forward}`TauCeti.CotangentBundle.TorusBundle.flowOf_hamiltonianVectorField_comp_proj_mk`: the
+  Hamiltonian flow of $`g \circ \operatorname{proj}` on $`T\cdot B/\Lambda` is
+  $`[x, p] \mapsto [x, p - t dg_x]`.
+* {forward}`TauCeti.CotangentBundle.TorusBundle.coe_fiberAction_mk`: a covector $`\beta` at $`b`
+  acts on the fibre over $`b` by $`[b, p] \mapsto [b, p - \beta]`.
+* {forward}`TauCeti.CotangentBundle.TorusBundle.mem_periodLattice_iff`,
+  {forward}`TauCeti.CotangentBundle.TorusBundle.periodLattice_eq`: the period lattice of
+  $`T\cdot B/\Lambda \to B` at $`b` is $`\Lambda_b`.
+* {forward}`TauCeti.CotangentBundle.TorusBundle.exists_diffeomorph_iff_eq`: the torus bundles of two
+  closed lattice families are symplectomorphic over $`B` exactly when the families are equal.
 
 ## References
 
-* J. J. Duistermaat, *On global action-angle coordinates*, Comm. Pure Appl. Math. 33 (1980),
-  687–706, Section 2 (the period lattice `Λ ⊂ T*B` and the torus bundle `T*B/Λ`).
+* J. J. Duistermaat, _On global action-angle coordinates_, Comm. Pure Appl. Math. 33 (1980),
+  687–706, Section 2 (the period lattice $`\Lambda \subset T\cdot B` and the torus bundle
+  $`T\cdot B/\Lambda`).
 -/
 
 public section
@@ -81,9 +88,10 @@ variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensi
   {Λ : ∀ x : B, AddSubgroup (TangentSpace I x →L[ℝ] ℝ)}
   (hΛ : IsSmoothLatticeFamily ι Λ) (hc : IsClosedLatticeFamily ι Λ)
 
-/-- **Hamiltonian flows of functions on the base of `T*B/Λ`.** For a `C²` function `g` on `B`, the
-Hamiltonian flow of `g ∘ proj` for the descended symplectic form moves the class of a covector `p`
-over `x` to the class of `p - t dg_x` at time `t`. -/
+/-- *Hamiltonian flows of functions on the base of $`T\cdot B/\Lambda`.* For a $`C^2` function
+{lean}`g` on {lean}`B`, the Hamiltonian flow of $`g \circ \operatorname{proj}` for the descended
+symplectic form moves the class of a covector $`p` over $`x` to the class of $`p - t dg_x` at time
+{lean}`t`. -/
 theorem flowOf_hamiltonianVectorField_comp_proj_mk {g : B → ℝ} (hg : ContMDiff I 𝓘(ℝ) 2 g)
     (t : ℝ) (z : CotangentBundle I B) :
     flowOf ((symplecticForm hΛ hc).hamiltonianVectorField (g ∘ proj hΛ)) t (mk hΛ z) =
@@ -109,9 +117,10 @@ theorem flowOf_hamiltonianVectorField_comp_proj_mk {g : B → ℝ} (hg : ContMDi
     ((isLagrangianTorusFibration_proj hΛ hc).contMDiff_hamiltonianVectorField_comp hg) hγ' t
   simpa using h
 
-/-- **The action of `T*_b B` on a fibre of `T*B/Λ`.** A covector `β` at `b` acts on the fibre of
-`T*B/Λ → B` over `b` by `[b, p] ↦ [b, p - β]`: this is the time-one map of the Hamiltonian flow of
-`g ∘ proj` for any `C²` function `g` with `dg_b = β`. -/
+/-- *The action of $`T^*_b B` on a fibre of $`T\cdot B/\Lambda`.* A covector {lean}`β` at {lean}`b`
+acts on the fibre of $`T\cdot B/\Lambda \to B` over {lean}`b` by $`[b, p] \mapsto [b, p - \beta]`:
+this is the time-one map of the Hamiltonian flow of $`g \circ \operatorname{proj}` for any $`C^2`
+function $`g` with $`dg_b = \beta`. -/
 @[simp]
 theorem coe_fiberAction_mk {b : B} (β p : E →L[ℝ] ℝ) (hp : mk hΛ ⟨b, p⟩ ∈ proj hΛ ⁻¹' {b}) :
     ((isLagrangianTorusFibration_proj hΛ hc).fiberAction
@@ -124,8 +133,8 @@ theorem coe_fiberAction_mk {b : B} (β p : E →L[ℝ] ℝ) (hp : mk hΛ ⟨b, p
     flowOf_hamiltonianVectorField_comp_proj_mk hΛ hc (g.contMDiff.of_le (by simp)), one_smul]
   exact congrArg (fun q : E →L[ℝ] ℝ ↦ mk hΛ ⟨b, p - q⟩) hgβ
 
-/-- **The period lattice of `T*B/Λ` is `Λ`.** A covector at `b` lies in the period lattice of the
-fibration `T*B/Λ → B` exactly when it lies in `Λ_b`. -/
+/-- *The period lattice of $`T\cdot B/\Lambda` is {lean}`Λ`.* A covector at {lean}`b` lies in the
+period lattice of the fibration $`T\cdot B/\Lambda \to B` exactly when it lies in $`\Lambda_b`. -/
 theorem mem_periodLattice_iff (b : B) {β : E →L[ℝ] ℝ} :
     β ∈ (isLagrangianTorusFibration_proj hΛ hc).periodLattice
         (isSymplectic_symplecticForm hΛ hc).isClosed b ↔ β ∈ Λ b := by
@@ -139,8 +148,8 @@ theorem mem_periodLattice_iff (b : B) {β : E →L[ℝ] ℝ} :
     rw [sub_zero, zero_sub, neg_mem_iff]
   exact h β
 
-/-- **The period lattice of `T*B/Λ` is `Λ`**: the torus bundle of a closed lattice family is the
-torus bundle of its own period lattice. -/
+/-- *The period lattice of $`T\cdot B/\Lambda` is {lean}`Λ`*: the torus bundle of a closed lattice
+family is the torus bundle of its own period lattice. -/
 @[simp]
 theorem periodLattice_eq (b : B) :
     (isLagrangianTorusFibration_proj hΛ hc).periodLattice
@@ -150,10 +159,10 @@ theorem periodLattice_eq (b : B) :
 variable {Λ' : ∀ x : B, AddSubgroup (TangentSpace I x →L[ℝ] ℝ)}
   (hΛ' : IsSmoothLatticeFamily ι Λ') (hc' : IsClosedLatticeFamily ι Λ')
 
-/-- **Torus bundles classify closed lattice families.** The torus bundles `T*B/Λ` and `T*B/Λ'` of
-two closed lattice families are symplectomorphic over `B` exactly when `Λ = Λ'`: a fibrewise
-symplectomorphism preserves period lattices, and the period lattice of a torus bundle recovers its
-lattice family. -/
+/-- *Torus bundles classify closed lattice families.* The torus bundles $`T\cdot B/\Lambda` and
+$`T\cdot B/\Lambda'` of two closed lattice families are symplectomorphic over {lean}`B` exactly when
+$`\Lambda = \Lambda'`: a fibrewise symplectomorphism preserves period lattices, and the period
+lattice of a torus bundle recovers its lattice family. -/
 theorem exists_diffeomorph_iff_eq :
     (∃ Ψ : TorusBundle Λ hΛ ≃ₘ⟮I.prod 𝓘(ℝ, E →L[ℝ] ℝ), I.prod 𝓘(ℝ, E →L[ℝ] ℝ)⟯
           TorusBundle Λ' hΛ',

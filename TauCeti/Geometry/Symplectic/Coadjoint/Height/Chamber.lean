@@ -13,98 +13,114 @@ import Mathlib.Topology.Algebra.Module.FiniteDimension
 import Mathlib.Algebra.Field.ULift
 import TauCeti.Topology.Algebra.Group.Quotient.Basic
 import TauCeti.Topology.Algebra.Module.BilinearForm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Closed Weyl chambers parametrize coadjoint orbits
 
-Let `T` be a maximal torus of a compact connected Lie group `G`, with Lie algebra `𝔱` and Weyl
-group `W = N(T) / T`, let `B` be an `Ad`-invariant form with trivial left radical on `𝔤`, and let
-`𝔤 = t + Σ F_i` be a root-plane decomposition over the image `t` of `𝔱`, with planes of dimension
-two and roots `α_i : t → ℝ`. For an element `X ∈ t` at which no root vanishes, the **closed Weyl
-chamber** of `X` is the closed convex cone
+Let $`T` be a maximal torus of a compact connected Lie group $`G`, with Lie algebra $`\mathfrak{t}`
+and Weyl group $`W = N(T) / T`, let $`B` be an {name}`TauCeti.Lie.Ad`-invariant form with trivial
+left radical on $`\mathfrak{g}`, and let $`\mathfrak{g} = t + \Sigma F_i` be a root-plane
+decomposition over the image $`t` of $`\mathfrak{t}`, with planes of dimension two and roots
+$`\alpha_i : t \to \mathbb{R}`. For an element $`X \in t` at which no root vanishes, the *closed
+Weyl chamber* of $`X` is the closed convex cone
 
-`C_X = {p ∈ t | α_i(p) α_i(X) ≥ 0 for every i}`
+$`C_X = \{p \in t \mid \alpha_i(p) \alpha_i(X) \ge 0 \text{ for every } i\}`
 
-(`TauCeti.closedChamber α X`) of the points at which no root has the sign opposite to its sign at
-`X`. Taking as positive the roots that are positive at `X`, it is the dominant chamber
-`{p | α(p) ≥ 0 for every positive root α}`; it contains every point at which all roots vanish, such
-as the centre of `𝔤` read in `t`.
+({name}`TauCeti.closedChamber` α X) of the points at which no root has the sign opposite to its sign
+at $`X`. Taking as positive the roots that are positive at $`X`, it is the dominant chamber
+$`\{p \mid \alpha(p) \ge 0 \text{ for every positive root } \alpha\}`; it contains every point at
+which all roots vanish, such as the centre of $`\mathfrak{g}` read in $`t`.
 
-This file proves that `C_X` is a strict fundamental domain for the Weyl group. Unqualified names
-below are in the namespace `TauCeti.IsRootPlaneDecomposition`.
+This file proves that $`C_X` is a strict fundamental domain for the Weyl group. Unqualified names
+below are in the namespace {name}`TauCeti.IsRootPlaneDecomposition`.
 
-* **Every Weyl orbit meets the closed chamber exactly once.** For `μ ∈ 𝔱`, exactly one point of
-  the Weyl orbit `W μ`, read in `t`, lies in `C_X`
-  (`existsUnique_mem_range_weylOrbitPoint_and_mem_closedChamber`).
+* *Every Weyl orbit meets the closed chamber exactly once.* For $`\mu \in \mathfrak{t}`, exactly one
+  point of the Weyl orbit $`W \mu`, read in $`t`, lies in $`C_X`
+  ({forward (full := TauCeti.IsRootPlaneDecomposition.existsUnique_mem_range_weylOrbitPoint_and_mem_closedChamber)}`existsUnique_mem_range_weylOrbitPoint_and_mem_closedChamber`).
 
-The proof is Bott's: the height `f_{-X}` is a perfect Morse function on the coadjoint orbit
-`O_μ` of `B (e μ)`, and its critical points of index zero are the points `p ∈ W μ` at which no
-root has the sign it has at `-X`
-(`bettiNumber_quotient_stabilizer_coadjointRepresentation_two_mul_eq_ncard`). Their number is
-the Betti number `b_0(O_μ)`, which is `1` because `O_μ` is a quotient of the connected group `G`.
-Connectedness of `G` is needed: for the disconnected group `O(2)`, with maximal torus `SO(2)`,
-there are no roots, so the closed chamber is all of `𝔱 = ℝ`, while the Weyl group
-`O(2) / SO(2)` acts on `𝔱` by `-1`. So the Weyl orbit `{μ, -μ}` of `μ ≠ 0` meets the chamber
-twice, and the coadjoint orbit `O(2) / SO(2)` of a nonzero covector has two points.
+The proof is Bott's: the height $`f_{-X}` is a perfect Morse function on the coadjoint orbit
+$`O_{\mu}` of $`B(e(\mu))`, and its critical points of index zero are the points $`p \in W \mu` at
+which no root has the sign it has at $`-X`
+({name (full := TauCeti.IsRootPlaneDecomposition.bettiNumber_quotient_stabilizer_coadjointRepresentation_two_mul_eq_ncard)}`bettiNumber_quotient_stabilizer_coadjointRepresentation_two_mul_eq_ncard`).
+Their number is the Betti number $`b_0(O_{\mu})`, which is $`1` because $`O_{\mu}` is a quotient of
+the connected group $`G`. Connectedness of $`G` is needed: for the disconnected group $`O(2)`, with
+maximal torus $`\operatorname{SO}(2)`, there are no roots, so the closed chamber is all of
+$`\mathfrak{t} = \mathbb{R}`, while the Weyl group $`O(2) / \operatorname{SO}(2)` acts on
+$`\mathfrak{t}` by $`-1`. So the Weyl orbit $`\{\mu, -\mu\}` of $`\mu \ne 0` meets the chamber
+twice, and the coadjoint orbit $`O(2) / \operatorname{SO}(2)` of a nonzero covector has two points.
 
-Since two elements of `t` lie in one coadjoint orbit exactly when they are related by the Weyl
-group (`TauCeti.Lie.orbitRel_coadjointRepresentation_iff_mem_range_weylOrbitPoint`), and every
-coadjoint orbit meets `t` (`TauCeti.Lie.IsMaximalTorus.exists_coadjointRepresentation_apply_eq`),
-this gives:
+Since two elements of $`t` lie in one coadjoint orbit exactly when they are related by the Weyl
+group ({name}`TauCeti.Lie.orbitRel_coadjointRepresentation_iff_mem_range_weylOrbitPoint`), and every
+coadjoint orbit meets $`t`
+({name}`TauCeti.Lie.IsMaximalTorus.exists_coadjointRepresentation_apply_eq`), this gives:
 
-* **Every coadjoint orbit meets the closed chamber exactly once.** For every `ν ∈ 𝔤*` there is
-  exactly one `p ∈ C_X` with `B p` in the coadjoint orbit of `ν`
-  (`existsUnique_mem_closedChamber_and_orbitRel_coadjointRepresentation`).
-* **The chamber quotient homeomorphism.** `p ↦ G · B p` is a homeomorphism from `C_X` onto the
-  coadjoint orbit space `𝔤* / Ad* G` (`chamberCoadjointOrbitHomeomorph`). It is a continuous
-  bijection, and it is proper: `p ↦ B p` is an injective linear map out of the finite-dimensional
-  space `t`, hence a closed embedding (`LinearMap.SeparatingLeft.isClosedEmbedding`), and the orbit
-  map of the compact group `G` is proper
-  (`Representation.isProperMap_orbitRel_mk`).
+* *Every coadjoint orbit meets the closed chamber exactly once.* For every $`\nu \in \mathfrak{g}^*`
+  there is exactly one $`p \in C_X` with $`B(p)` in the coadjoint orbit of $`\nu`
+  ({forward (full := TauCeti.IsRootPlaneDecomposition.existsUnique_mem_closedChamber_and_orbitRel_coadjointRepresentation)}`existsUnique_mem_closedChamber_and_orbitRel_coadjointRepresentation`).
+* *The chamber quotient homeomorphism.* $`p \mapsto G \cdot B p` is a homeomorphism from $`C_X` onto
+  the coadjoint orbit space $`\mathfrak{g}^* / \operatorname{Ad}^* G`
+  ({forward (full := TauCeti.IsRootPlaneDecomposition.chamberCoadjointOrbitHomeomorph)}`chamberCoadjointOrbitHomeomorph`).
+  It is a continuous bijection, and it is proper: $`p \mapsto B p` is an injective linear map out of
+  the finite-dimensional space $`t`, hence a closed embedding
+  ({name}`LinearMap.SeparatingLeft.isClosedEmbedding`), and the orbit map of the compact group $`G`
+  is proper ({name}`Representation.isProperMap_orbitRel_mk`).
 
-**The centre splits off.** The roots vanish on the centre `𝔷` of `𝔤`, which lies in `t`, and
-`t = 𝔷 ⊕ t_ss` for the semisimple part `t_ss = t ∩ [𝔤, 𝔤]`
-(`isCompl_comap_center_comap_derivedSeries_of_compactSpace`, in `Geometry/Lie/Adjoint/Compact`).
-So the closed chamber is `𝔷` times the closed chamber `t_ss,+` of the roots restricted to `t_ss`,
-and this product is homeomorphic to the coadjoint orbit space:
+*The centre splits off.* The roots vanish on the centre $`\mathfrak{z}` of $`\mathfrak{g}`, which
+lies in $`t`, and $`t = \mathfrak{z} \oplus t_{ss}` for the semisimple part
+$`t_{ss} = t \cap [\mathfrak{g}, \mathfrak{g}]`
+({name (full := TauCeti.IsRootPlaneDecomposition.isCompl_comap_center_comap_derivedSeries_of_compactSpace)}`isCompl_comap_center_comap_derivedSeries_of_compactSpace`,
+in {module}`TauCeti.Geometry.Lie.Adjoint.Compact`). So the closed chamber is $`\mathfrak{z}` times
+the closed chamber $`t_{ss,+}` of the roots restricted to $`t_{ss}`, and this product is
+homeomorphic to the coadjoint orbit space:
 
-`𝔷 × t_ss,+ ≃ₜ 𝔤* / Ad* G`
+$`\mathfrak{z} \times t_{ss,+} \simeq_t \mathfrak{g}^* / \operatorname{Ad}^* G`
 
-(`centerProdChamberCoadjointOrbitHomeomorph`), sending `(z, s)` to the coadjoint orbit of
-`B (z + s)`. For the unitary group `U(n)`, with `t` the diagonal matrices, `𝔷 = iℝ · 1` and `t_ss`
-consists of the traceless diagonal matrices: the orbit of `i A`, for `A` Hermitian, is recorded by
-the trace of `A` and the ordered eigenvalues of `A - (tr A / n) · 1`.
+({forward (full := TauCeti.IsRootPlaneDecomposition.centerProdChamberCoadjointOrbitHomeomorph)}`centerProdChamberCoadjointOrbitHomeomorph`),
+sending $`(z, s)` to the coadjoint orbit of $`B(z + s)`. For the unitary group $`U(n)`, with $`t`
+the diagonal matrices, $`\mathfrak{z} = i\mathbb{R} \cdot 1` and $`t_{ss}` consists of the traceless
+diagonal matrices: the orbit of $`i A`, for $`A` Hermitian, is recorded by the trace of $`A` and the
+ordered eigenvalues of $`A - (tr A / n) \cdot 1`.
 
-The chamber depends on `X` only through the signs of the roots at `X`, that is, through the open
-chamber containing `X`. Every invariant inner product on `𝔤` admits a root-plane decomposition over
-the Lie algebra of a maximal torus together with a regular element
-(`TauCeti.Lie.IsMaximalTorus.exists_isRootPlaneDecomposition`), so these statements apply to every
-compact connected Lie group.
+The chamber depends on $`X` only through the signs of the roots at $`X`, that is, through the open
+chamber containing $`X`. Every invariant inner product on $`\mathfrak{g}` admits a root-plane
+decomposition over the Lie algebra of a maximal torus together with a regular element
+({name (scope := "TauCeti.Geometry.Lie.Subgroup.Torus.Root.Plane")}`TauCeti.Lie.IsMaximalTorus.exists_isRootPlaneDecomposition`),
+so these statements apply to every compact connected Lie group.
 
 ## Main results
 
-All in the namespace `TauCeti.IsRootPlaneDecomposition`:
+All in the namespace {name}`TauCeti.IsRootPlaneDecomposition`:
 
-* `existsUnique_mem_range_weylOrbitPoint_and_mem_closedChamber`: every Weyl orbit in `t` meets the
-  closed chamber of a regular element in exactly one point.
-* `existsUnique_mem_closedChamber_and_orbitRel_coadjointRepresentation`: every coadjoint orbit
-  contains the covector `B p` of exactly one point `p` of the closed chamber.
-* `eq_of_mem_closedChamber_of_orbitRel_coadjointRepresentation`: two points of the closed chamber in
-  one coadjoint orbit are equal.
-* `chamberCoadjointOrbitHomeomorph`: the homeomorphism `C_X ≃ₜ 𝔤* / Ad* G`, with inverse
-  described by `chamberCoadjointOrbitHomeomorph_symm_mk` and
-  `orbitRel_chamberCoadjointOrbitHomeomorph_symm_mk`.
-* `centerProdChamberCoadjointOrbitHomeomorph`: the homeomorphism `𝔷 × t_ss,+ ≃ₜ 𝔤* / Ad* G`, with
-  inverse described by `centerProdChamberCoadjointOrbitHomeomorph_symm_mk` and
-  `orbitRel_centerProdChamberCoadjointOrbitHomeomorph_symm_mk`.
+* {forward (full := TauCeti.IsRootPlaneDecomposition.existsUnique_mem_range_weylOrbitPoint_and_mem_closedChamber)}`existsUnique_mem_range_weylOrbitPoint_and_mem_closedChamber`:
+  every Weyl orbit in $`t` meets the closed chamber of a regular element in exactly one point.
+* {forward (full := TauCeti.IsRootPlaneDecomposition.existsUnique_mem_closedChamber_and_orbitRel_coadjointRepresentation)}`existsUnique_mem_closedChamber_and_orbitRel_coadjointRepresentation`:
+  every coadjoint orbit contains the covector $`B(p)` of exactly one point $`p` of the closed
+  chamber.
+* {forward (full := TauCeti.IsRootPlaneDecomposition.eq_of_mem_closedChamber_of_orbitRel_coadjointRepresentation)}`eq_of_mem_closedChamber_of_orbitRel_coadjointRepresentation`:
+  two points of the closed chamber in one coadjoint orbit are equal.
+* {forward (full := TauCeti.IsRootPlaneDecomposition.chamberCoadjointOrbitHomeomorph)}`chamberCoadjointOrbitHomeomorph`:
+  the homeomorphism $`C_X \simeq_t \mathfrak{g}^* / \operatorname{Ad}^* G`, with inverse described
+  by
+  {forward (full := TauCeti.IsRootPlaneDecomposition.chamberCoadjointOrbitHomeomorph_symm_mk)}`chamberCoadjointOrbitHomeomorph_symm_mk`
+  and
+  {forward (full := TauCeti.IsRootPlaneDecomposition.orbitRel_chamberCoadjointOrbitHomeomorph_symm_mk)}`orbitRel_chamberCoadjointOrbitHomeomorph_symm_mk`.
+* {forward (full := TauCeti.IsRootPlaneDecomposition.centerProdChamberCoadjointOrbitHomeomorph)}`centerProdChamberCoadjointOrbitHomeomorph`:
+  the homeomorphism $`\mathfrak{z} \times t_{ss,+} \simeq_t \mathfrak{g}^* / \operatorname{Ad}^* G`,
+  with inverse described by
+  {forward (full := TauCeti.IsRootPlaneDecomposition.centerProdChamberCoadjointOrbitHomeomorph_symm_mk)}`centerProdChamberCoadjointOrbitHomeomorph_symm_mk`
+  and
+  {forward (full := TauCeti.IsRootPlaneDecomposition.orbitRel_centerProdChamberCoadjointOrbitHomeomorph_symm_mk)}`orbitRel_centerProdChamberCoadjointOrbitHomeomorph_symm_mk`.
 
 ## References
 
-* R. Bott, *An application of the Morse theory to the topology of Lie-groups*, Bull. Soc. Math.
+* R. Bott, _An application of the Morse theory to the topology of Lie-groups_, Bull. Soc. Math.
   France 84 (1956), 251–281.
-* T. Bröcker and T. tom Dieck, *Representations of Compact Lie Groups*, Springer GTM 98 (1985),
+* T. Bröcker and T. tom Dieck, _Representations of Compact Lie Groups_, Springer GTM 98 (1985),
   Chapter V, §2 (Weyl chambers as fundamental domains).
-* M. M. Alexandrino and R. G. Bettiol, *Lie Groups and Geometric Aspects of Isometric Actions*,
+* M. M. Alexandrino and R. G. Bettiol, _Lie Groups and Geometric Aspects of Isometric Actions_,
   Springer, 2015, Theorem 4.31.
 -/
 
@@ -135,11 +151,12 @@ tangent Lie algebra `𝔤` on which the coadjoint representation is defined. -/
 local notation "evalOne" => leftInvariantDerivationLieEquivGroupLieAlgebra (I := I) (G := G)
   (BoundarylessManifold.isInteriorPoint (x := (1 : G)))
 
-/-- **Every Weyl orbit meets a closed Weyl chamber exactly once.** In a root-plane decomposition
-`𝔤 = t + Σ F_i` with planes of dimension two over the image `t` of the Lie algebra of a maximal
-torus `T` of a compact connected Lie group, for an invariant form `B` with trivial left radical and
-`X ∈ t` at which no root vanishes, the Weyl orbit of every `μ ∈ 𝔱`, read in `t`, contains exactly
-one point `p` of the closed chamber of `X`: `α_i(p) α_i(X) ≥ 0` for every root `α_i`. -/
+/-- *Every Weyl orbit meets a closed Weyl chamber exactly once.* In a root-plane decomposition
+$`\mathfrak{g} = t + \Sigma F_i` with planes of dimension two over the image {lean}`t` of the Lie
+algebra of a maximal torus {lean}`T` of a compact connected Lie group, for an invariant form
+{lean}`B` with trivial left radical and $`X \in t` at which no root vanishes, the Weyl orbit of
+every $`\mu \in \mathfrak{t}`, read in {lean}`t`, contains exactly one point $`p` of the closed
+chamber of {lean}`X`: $`\alpha_i(p) \alpha_i(X) \ge 0` for every root $`\alpha_i`. -/
 theorem existsUnique_mem_range_weylOrbitPoint_and_mem_closedChamber
     (hD : IsRootPlaneDecomposition B t α F J) (hT : IsMaximalTorus T)
     (hB : Representation.IsInvariantForm (adjointRepresentation ℝ I G) B)
@@ -173,11 +190,12 @@ theorem existsUnique_mem_range_weylOrbitPoint_and_mem_closedChamber
         #{i | 0 < α i q * α i (-X)} = 0}) := ⟨hq.1, (hiff q).mpr hq.2⟩
     rwa [hp] at hqmem
 
-/-- **Every coadjoint orbit meets a closed Weyl chamber exactly once.** In a root-plane
-decomposition `𝔤 = t + Σ F_i` with planes of dimension two over the image `t` of the Lie algebra of
-a maximal torus of a compact connected Lie group, for an invariant form `B` with trivial left
-radical and `X ∈ t` at which no root vanishes, every covector `ν ∈ 𝔤*` lies in the coadjoint orbit
-of `B p` for exactly one point `p` of the closed chamber of `X`. -/
+/-- *Every coadjoint orbit meets a closed Weyl chamber exactly once.* In a root-plane decomposition
+$`\mathfrak{g} = t + \Sigma F_i` with planes of dimension two over the image {lean}`t` of the Lie
+algebra of a maximal torus of a compact connected Lie group, for an invariant form {lean}`B` with
+trivial left radical and $`X \in t` at which no root vanishes, every covector
+$`\nu \in \mathfrak{g}^*` lies in the coadjoint orbit of $`B(p)` for exactly one point $`p` of the
+closed chamber of {lean}`X`. -/
 theorem existsUnique_mem_closedChamber_and_orbitRel_coadjointRepresentation
     (hD : IsRootPlaneDecomposition B t α F J) (hT : IsMaximalTorus T)
     (hB : Representation.IsInvariantForm (adjointRepresentation ℝ I G) B)
@@ -202,11 +220,12 @@ theorem existsUnique_mem_closedChamber_and_orbitRel_coadjointRepresentation
     hD.existsUnique_mem_range_weylOrbitPoint_and_mem_closedChamber hT hB hsep hF ht ⟨Y, hY⟩ hX
   exact ⟨p, ⟨hpX, (hiff p).mpr hpW⟩, fun q ⟨hqX, hq⟩ ↦ huniq q ⟨(hiff q).mp hq, hqX⟩⟩
 
-/-- **Two points of a closed Weyl chamber in one coadjoint orbit are equal.** In a root-plane
-decomposition `𝔤 = t + Σ F_i` with planes of dimension two over the image `t` of the Lie algebra of
-a maximal torus of a compact connected Lie group, for an invariant form `B` with trivial left
-radical and `X ∈ t` at which no root vanishes, two points `p` and `q` of the closed chamber of `X`
-whose covectors `B p` and `B q` lie in one coadjoint orbit are equal. -/
+/-- *Two points of a closed Weyl chamber in one coadjoint orbit are equal.* In a root-plane
+decomposition $`\mathfrak{g} = t + \Sigma F_i` with planes of dimension two over the image {lean}`t`
+of the Lie algebra of a maximal torus of a compact connected Lie group, for an invariant form
+{lean}`B` with trivial left radical and $`X \in t` at which no root vanishes, two points {lean}`p`
+and {lean}`q` of the closed chamber of {lean}`X` whose covectors {lean}`B p` and {lean}`B q` lie in
+one coadjoint orbit are equal. -/
 theorem eq_of_mem_closedChamber_of_orbitRel_coadjointRepresentation
     (hD : IsRootPlaneDecomposition B t α F J) (hT : IsMaximalTorus T)
     (hB : Representation.IsInvariantForm (adjointRepresentation ℝ I G) B)
@@ -224,11 +243,12 @@ theorem eq_of_mem_closedChamber_of_orbitRel_coadjointRepresentation
 variable [TopologicalSpace (Dual ℝ (GroupLieAlgebra I G))]
   [IsModuleTopology ℝ (Dual ℝ (GroupLieAlgebra I G))]
 
-/-- **The chamber quotient homeomorphism.** In a root-plane decomposition `𝔤 = t + Σ F_i` with
-planes of dimension two over the image `t` of the Lie algebra of a maximal torus of a compact
-connected Lie group, for an invariant form `B` with trivial left radical and `X ∈ t` at which no
-root vanishes, `p ↦ G · B p` is a homeomorphism from the closed chamber of `X` onto the coadjoint
-orbit space `𝔤* / Ad* G`, for the module topology on `𝔤*`. -/
+/-- *The chamber quotient homeomorphism.* In a root-plane decomposition
+$`\mathfrak{g} = t + \Sigma F_i` with planes of dimension two over the image {lean}`t` of the Lie
+algebra of a maximal torus of a compact connected Lie group, for an invariant form {lean}`B` with
+trivial left radical and $`X \in t` at which no root vanishes, $`p \mapsto G \cdot B p` is a
+homeomorphism from the closed chamber of {lean}`X` onto the coadjoint orbit space
+$`\mathfrak{g}^* / \operatorname{Ad}^* G`, for the module topology on $`\mathfrak{g}^*`. -/
 def chamberCoadjointOrbitHomeomorph
     (hD : IsRootPlaneDecomposition B t α F J) (hT : IsMaximalTorus T)
     (hB : Representation.IsInvariantForm (adjointRepresentation ℝ I G) B)
@@ -254,8 +274,8 @@ def chamberCoadjointOrbitHomeomorph
       exact ⟨⟨p, hpX⟩, (Quotient.sound' hpν).symm⟩
   (Equiv.ofBijective _ hbij).toHomeomorphOfContinuousClosed hp.continuous hp.isClosedMap
 
-/-- The homeomorphism `chamberCoadjointOrbitHomeomorph` sends a point `p` of the closed chamber
-to the coadjoint orbit of `B p`. -/
+/-- The homeomorphism {name}`chamberCoadjointOrbitHomeomorph` sends a point {lean}`p` of the closed
+chamber to the coadjoint orbit of {lean}`B p`. -/
 @[simp]
 theorem chamberCoadjointOrbitHomeomorph_apply
     (hD : IsRootPlaneDecomposition B t α F J) (hT : IsMaximalTorus T)
@@ -268,8 +288,8 @@ theorem chamberCoadjointOrbitHomeomorph_apply
       Quotient.mk (coadjointRepresentation ℝ I G).orbitRel (B p) :=
   (rfl)
 
-/-- The inverse of `chamberCoadjointOrbitHomeomorph` sends the coadjoint orbit of `B p`, for a
-point `p` of the closed chamber, back to `p`. -/
+/-- The inverse of {name}`chamberCoadjointOrbitHomeomorph` sends the coadjoint orbit of {lean}`B p`,
+for a point {lean}`p` of the closed chamber, back to {lean}`p`. -/
 @[simp]
 theorem chamberCoadjointOrbitHomeomorph_symm_mk
     (hD : IsRootPlaneDecomposition B t α F J) (hT : IsMaximalTorus T)
@@ -282,8 +302,9 @@ theorem chamberCoadjointOrbitHomeomorph_symm_mk
         (Quotient.mk (coadjointRepresentation ℝ I G).orbitRel (B p)) = ⟨p, hp⟩ := by
   rw [Homeomorph.symm_apply_eq, chamberCoadjointOrbitHomeomorph_apply]
 
-/-- The inverse of `chamberCoadjointOrbitHomeomorph` sends the coadjoint orbit of a covector `ν`
-to the point `p` of the closed chamber with `B p` in the coadjoint orbit of `ν`. -/
+/-- The inverse of {name}`chamberCoadjointOrbitHomeomorph` sends the coadjoint orbit of a covector
+{lean}`ν` to the point $`p` of the closed chamber with $`B(p)` in the coadjoint orbit of {lean}`ν`.
+-/
 theorem orbitRel_chamberCoadjointOrbitHomeomorph_symm_mk
     (hD : IsRootPlaneDecomposition B t α F J) (hT : IsMaximalTorus T)
     (hB : Representation.IsInvariantForm (adjointRepresentation ℝ I G) B)
@@ -300,15 +321,17 @@ theorem orbitRel_chamberCoadjointOrbitHomeomorph_symm_mk
 
 /-! ### The centre and the semisimple part of the chamber -/
 
-/-- **The chamber quotient splits off the centre.** In a root-plane decomposition `𝔤 = t + Σ F_i`
-with planes of dimension two over the image `t` of the Lie algebra of a maximal torus of a compact
-connected Lie group, for an invariant form `B` with trivial left radical, let `𝔷` be the centre of
-`𝔤`, which lies in `t`, and `t_ss = t ∩ [𝔤, 𝔤]` the semisimple part of `t`. For `X ∈ t_ss` at which
-no root vanishes, `𝔷` times the closed chamber of `X` for the roots restricted to `t_ss` is
-homeomorphic to the coadjoint orbit space, by the map sending `(z, s)` to the coadjoint orbit of
-`B (z + s)` (`centerProdChamberCoadjointOrbitHomeomorph_apply`). Requiring `X ∈ t_ss` loses
-nothing: the roots vanish on `𝔷`, so the projection of a regular element of `t` to `t_ss` along `𝔷`
-is regular, with the same root values. -/
+/-- *The chamber quotient splits off the centre.* In a root-plane decomposition
+$`\mathfrak{g} = t + \Sigma F_i` with planes of dimension two over the image {lean}`t` of the Lie
+algebra of a maximal torus of a compact connected Lie group, for an invariant form {lean}`B` with
+trivial left radical, let $`\mathfrak{z}` be the centre of $`\mathfrak{g}`, which lies in {lean}`t`,
+and $`t_{ss} = t \cap [\mathfrak{g}, \mathfrak{g}]` the semisimple part of {lean}`t`. For
+$`X \in t_{ss}` at which no root vanishes, $`\mathfrak{z}` times the closed chamber of {lean}`X` for
+the roots restricted to $`t_{ss}` is homeomorphic to the coadjoint orbit space, by the map sending
+$`(z, s)` to the coadjoint orbit of $`B(z + s)`
+({forward}`centerProdChamberCoadjointOrbitHomeomorph_apply`). Requiring $`X \in t_{ss}` loses
+nothing: the roots vanish on $`\mathfrak{z}`, so the projection of a regular element of {lean}`t` to
+$`t_{ss}` along $`\mathfrak{z}` is regular, with the same root values. -/
 noncomputable def centerProdChamberCoadjointOrbitHomeomorph
     (hD : IsRootPlaneDecomposition B t α F J) (hT : IsMaximalTorus T)
     (hB : Representation.IsInvariantForm (adjointRepresentation ℝ I G) B)
@@ -336,8 +359,8 @@ noncomputable def centerProdChamberCoadjointOrbitHomeomorph
     (Homeomorph.refl _).prodCongr <| (Homeomorph.refl _).subtype fun _ ↦ by
       rw [Submodule.projectionOnto_apply_left, Homeomorph.refl_apply, id]
 
-/-- The homeomorphism `centerProdChamberCoadjointOrbitHomeomorph` sends a central `z` and a point
-`s` of the closed chamber of the semisimple part to the coadjoint orbit of `B (z + s)`. -/
+/-- The homeomorphism {name}`centerProdChamberCoadjointOrbitHomeomorph` sends a central $`z` and a
+point $`s` of the closed chamber of the semisimple part to the coadjoint orbit of $`B(z + s)`. -/
 @[simp]
 theorem centerProdChamberCoadjointOrbitHomeomorph_apply
     (hD : IsRootPlaneDecomposition B t α F J) (hT : IsMaximalTorus T)
@@ -354,9 +377,9 @@ theorem centerProdChamberCoadjointOrbitHomeomorph_apply
       Quotient.mk (coadjointRepresentation ℝ I G).orbitRel (B ((q.1 : t) + (q.2.val : t))) := by
   simp [centerProdChamberCoadjointOrbitHomeomorph]
 
-/-- The inverse of `centerProdChamberCoadjointOrbitHomeomorph` sends the coadjoint orbit of
-`B z + B s = B (z + s)`, for a central `z` and a point `s` of the closed chamber of the semisimple
-part, back to `(z, s)`. -/
+/-- The inverse of {name}`centerProdChamberCoadjointOrbitHomeomorph` sends the coadjoint orbit of
+{lean}`B z + B s = B (z + s)`, for a central {lean}`z` and a point {lean}`s` of the closed chamber
+of the semisimple part, back to $`(z, s)`. -/
 @[simp]
 theorem centerProdChamberCoadjointOrbitHomeomorph_symm_mk
     (hD : IsRootPlaneDecomposition B t α F J) (hT : IsMaximalTorus T)
@@ -375,10 +398,10 @@ theorem centerProdChamberCoadjointOrbitHomeomorph_symm_mk
       (z, ⟨s, hs⟩) := by
   rw [Homeomorph.symm_apply_eq, centerProdChamberCoadjointOrbitHomeomorph_apply, map_add]
 
-/-- **The centre and chamber components of a coadjoint orbit.** For every covector `ν`, with
-`(z, s)` the image of its coadjoint orbit under the inverse of
-`centerProdChamberCoadjointOrbitHomeomorph`, the covector `B (z + s)` lies in the coadjoint orbit
-of `ν`. -/
+/-- *The centre and chamber components of a coadjoint orbit.* For every covector {lean}`ν`, with
+$`(z, s)` the image of its coadjoint orbit under the inverse of
+{name}`centerProdChamberCoadjointOrbitHomeomorph`, the covector $`B(z + s)` lies in the coadjoint
+orbit of {lean}`ν`. -/
 theorem orbitRel_centerProdChamberCoadjointOrbitHomeomorph_symm_mk
     (hD : IsRootPlaneDecomposition B t α F J) (hT : IsMaximalTorus T)
     (hB : Representation.IsInvariantForm (adjointRepresentation ℝ I G) B)

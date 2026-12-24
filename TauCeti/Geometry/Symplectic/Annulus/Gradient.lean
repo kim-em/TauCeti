@@ -7,57 +7,63 @@ module
 
 public import TauCeti.Geometry.Manifold.Riemannian.DotProduct
 public import TauCeti.Geometry.Symplectic.Annulus.DiagonalQuotient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The negative gradient of the cyclic action on the diagonal quotient
 
-Let `S_i`, `i ∈ ℤ/N`, be generating functions of a chain of strip maps, in the convention
-`y = -∂₁ S_i(x, X)`, `Y = ∂₂ S_i(x, X)`, invariant under the diagonal translation
-`(x, X) ↦ (x + 1, X + 1)`. Their cyclic action `W(q) = Σ_i S_i(q_i, q_(i+1))` descends to the
-quotient `(ℤ/N → ℝ) ⧸ ℤ 1` of the configuration space by the diagonal integers
-(`TauCeti.quotientCyclicAction`), a circle times a vector space. This file equips that quotient with
-the Euclidean metric inherited from the configuration space and computes the gradient of the
-descended action, whose negative is the vector field of the gradient flow on the configurations.
+Let $`S_i`, $`i \in \mathbb{Z}/N`, be generating functions of a chain of strip maps, in the
+convention $`y = -\partial_1 S_i(x, X)`, $`Y = \partial_2 S_i(x, X)`, invariant under the diagonal
+translation $`(x, X) \mapsto (x + 1, X + 1)`. Their cyclic action
+$`W(q) = \Sigma_i S_i(q_i, q_{i+1})` descends to the quotient
+$`(\mathbb{Z}/N \to \mathbb{R}) / \mathbb{Z} 1` of the configuration space by the diagonal integers
+({name}`TauCeti.quotientCyclicAction`), a circle times a vector space. This file equips that
+quotient with the Euclidean metric inherited from the configuration space and computes the gradient
+of the descended action, whose negative is the vector field of the gradient flow on the
+configurations.
 
-The Euclidean metric `⟪v, w⟫ = Σ_i v_i w_i` of the configuration space is invariant under the
-diagonal translations, and descends to the quotient
-(`AddSubgroup.quotientDotProductMetric (AddSubgroup.zmultiples 1)`, installed as
-`TauCeti.diagonalQuotientRiemannianBundle`), for which the projection is
-a local Riemannian isometry (`AddSubgroup.isLocalRiemannianIsometry_quotientMk`). Read in the
-charts of the quotient, the descended metric is again the dot product, so the gradient of the
-descended action at the class of `q` is the vector of partial derivatives of `W` at `q`:
+The Euclidean metric $`\langle v, w \rangle = \Sigma_i v_i w_i` of the configuration space is
+invariant under the diagonal translations, and descends to the quotient
+({lean}`AddSubgroup.quotientDotProductMetric (AddSubgroup.zmultiples (1 : ZMod 2 → ℝ))`, installed
+as {forward}`TauCeti.diagonalQuotientRiemannianBundle`), for which the projection is a local
+Riemannian isometry ({name}`AddSubgroup.isLocalRiemannianIsometry_quotientMk`). Read in the charts
+of the quotient, the descended metric is again the dot product, so the gradient of the descended
+action at the class of $`q` is the vector of partial derivatives of $`W` at $`q`:
 
-`(grad W)_i = ∂_(q_i) W = Y_(i-1) - y_i`,
+$`(\operatorname{grad} W)_i = \partial_{q_i} W = Y_{i-1} - y_i`,
 
-where `y_i = -∂₁ S_i(q_i, q_(i+1))` is the momentum of the source point of the `i`-th map and
-`Y_(i-1) = ∂₂ S_(i-1)(q_(i-1), q_i)` the momentum of the target point of the `(i-1)`-th map
-(`TauCeti.mgradient_quotientCyclicAction`). So the negative gradient flow moves the positions with
-velocity `dx_i / dt = y_i - Y_(i-1)`. Its zeros are the classes of the critical configurations, the
-configurations along which every outgoing momentum is the next incoming momentum
-(`TauCeti.mgradient_quotientCyclicAction_eq_zero_iff`). For `C^(n+1)` generating functions the
-negative gradient is a `C^n` vector field on the quotient
-(`TauCeti.contMDiffAt_neg_mgradient_quotientCyclicAction`,
-`TauCeti.contMDiff_neg_mgradient_quotientCyclicAction`), and the projection of a solution of
-`dx_i / dt = y_i - Y_(i-1)` on the configuration space is an integral curve of it
-(`TauCeti.isMIntegralCurve_mk_comp_neg_mgradient_quotientCyclicAction`).
+where $`y_i = -\partial_1 S_i(q_i, q_{i+1})` is the momentum of the source point of the $`i`-th map
+and $`Y_{i-1} = \partial_2 S_{i-1}(q_{i-1}, q_i)` the momentum of the target point of the
+$`(i-1)`-th map ({forward}`TauCeti.mgradient_quotientCyclicAction`). So the negative gradient flow
+moves the positions with velocity $`dx_i / dt = y_i - Y_{i-1}`. Its zeros are the classes of the
+critical configurations, the configurations along which every outgoing momentum is the next incoming
+momentum ({forward}`TauCeti.mgradient_quotientCyclicAction_eq_zero_iff`). For $`C^{n+1}` generating
+functions the negative gradient is a $`C^n` vector field on the quotient
+({forward}`TauCeti.contMDiffAt_neg_mgradient_quotientCyclicAction`,
+{forward}`TauCeti.contMDiff_neg_mgradient_quotientCyclicAction`), and the projection of a solution
+of $`dx_i / dt = y_i - Y_{i-1}` on the configuration space is an integral curve of it
+({forward}`TauCeti.isMIntegralCurve_mk_comp_neg_mgradient_quotientCyclicAction`).
 
 ## Main definitions
 
-* `TauCeti.diagonalQuotientRiemannianBundle`: the dot-product metric of the diagonal quotient.
+* {forward}`TauCeti.diagonalQuotientRiemannianBundle`: the dot-product metric of the diagonal
+  quotient.
 
 ## Main results
 
-* `TauCeti.diagonalQuotientRiemannianBundle_inner`: this metric is the dot product in the charts of
-  the quotient.
-* `TauCeti.mgradient_quotientCyclicAction`: the gradient of the descended cyclic action is
-  `(Y_(i-1) - y_i)_i`.
-* `TauCeti.mgradient_quotientCyclicAction_eq_zero_iff`: its zeros are the classes of the critical
-  configurations.
-* `TauCeti.contMDiffAt_neg_mgradient_quotientCyclicAction`,
-  `TauCeti.contMDiff_neg_mgradient_quotientCyclicAction`: the negative gradient is as smooth as the
-  derivatives of the generating functions.
-* `TauCeti.isMIntegralCurve_mk_comp_neg_mgradient_quotientCyclicAction`: solutions of
-  `dx_i / dt = y_i - Y_(i-1)` project to negative gradient trajectories on the quotient.
+* {forward}`TauCeti.diagonalQuotientRiemannianBundle_inner`: this metric is the dot product in the
+  charts of the quotient.
+* {forward}`TauCeti.mgradient_quotientCyclicAction`: the gradient of the descended cyclic action is
+  $`(Y_{i-1} - y_i)_i`.
+* {forward}`TauCeti.mgradient_quotientCyclicAction_eq_zero_iff`: its zeros are the classes of the
+  critical configurations.
+* {forward}`TauCeti.contMDiffAt_neg_mgradient_quotientCyclicAction`,
+  {forward}`TauCeti.contMDiff_neg_mgradient_quotientCyclicAction`: the negative gradient is as
+  smooth as the derivatives of the generating functions.
+* {forward}`TauCeti.isMIntegralCurve_mk_comp_neg_mgradient_quotientCyclicAction`: solutions of
+  $`dx_i / dt = y_i - Y_{i-1}` project to negative gradient trajectories on the quotient.
 
 ## References
 
@@ -75,8 +81,9 @@ noncomputable section
 
 namespace TauCeti
 
-/-- The Riemannian metric of the diagonal quotient `(ι → ℝ) ⧸ ℤ 1`: the dot-product metric
-`⟪v, w⟫ = Σ_i v_i w_i`, descended from `ι → ℝ`. -/
+/-- The Riemannian metric of the diagonal quotient $`(\iota \to \mathbb{R}) / \mathbb{Z} 1`: the
+dot-product metric $`\langle v, w \rangle = \Sigma_i v_i w_i`, descended from
+$`\iota \to \mathbb{R}`. -/
 abbrev diagonalQuotientRiemannianBundle (ι : Type*) [Fintype ι] :
     RiemannianBundle (fun y : (ι → ℝ) ⧸ AddSubgroup.zmultiples (1 : ι → ℝ) ↦
       TangentSpace 𝓘(ℝ, ι → ℝ) y) :=
@@ -93,12 +100,12 @@ theorem diagonalQuotientRiemannianBundle_inner {ι : Type*} [Fintype ι]
 
 variable {N : ℕ} [NeZero N] {S : ZMod N → ℝ × ℝ → ℝ} (hS : ∀ i, Function.Periodic (S i) (1, 1))
 
-/-- **The gradient of the cyclic action on the diagonal quotient.** For the Euclidean metric
-descended from the configuration space, the gradient of the descended cyclic action at the class of
-a configuration `q` is the vector of partial derivatives of `W` at `q`,
-`(grad W)_i = Y_(i-1) - y_i`: the momentum `Y_(i-1) = ∂₂ S_(i-1)(q_(i-1), q_i)` of the target point
-of the `(i-1)`-th map minus the momentum `y_i = -∂₁ S_i(q_i, q_(i+1))` of the source point of the
-`i`-th map. -/
+/-- *The gradient of the cyclic action on the diagonal quotient.* For the Euclidean metric descended
+from the configuration space, the gradient of the descended cyclic action at the class of a
+configuration {lean}`q` is the vector of partial derivatives of $`W` at {lean}`q`,
+$`(\operatorname{grad} W)_i = Y_{i-1} - y_i`: the momentum
+$`Y_{i-1} = \partial_2 S_{i-1}(q_{i-1}, q_i)` of the target point of the $`(i-1)`-th map minus the
+momentum $`y_i = -\partial_1 S_i(q_i, q_{i+1})` of the source point of the $`i`-th map. -/
 theorem mgradient_quotientCyclicAction {q : ZMod N → ℝ}
     (h : ∀ i, DifferentiableAt ℝ (S i) (q i, q (i + 1))) :
     letI := diagonalQuotientRiemannianBundle (ZMod N)
@@ -123,10 +130,10 @@ theorem mgradient_quotientCyclicAction {q : ZMod N → ℝ}
   rw [hd, fderiv_cyclicAction_apply h]
   simp [Pi.single_apply, sub_eq_add_neg, add_comm]
 
-/-- **The zeros of the gradient of the cyclic action on the diagonal quotient.** The gradient of
-the descended cyclic action vanishes at the class of a configuration `q` exactly when at every
-vertex the target point `(q_i, Y_(i-1))` of the `(i-1)`-th map is the source point `(q_i, y_i)` of
-the `i`-th map, that is when `q` is a critical configuration. -/
+/-- *The zeros of the gradient of the cyclic action on the diagonal quotient.* The gradient of the
+descended cyclic action vanishes at the class of a configuration {lean}`q` exactly when at every
+vertex the target point $`(q_i, Y_{i-1})` of the $`(i-1)`-th map is the source point $`(q_i, y_i)`
+of the $`i`-th map, that is when {lean}`q` is a critical configuration. -/
 theorem mgradient_quotientCyclicAction_eq_zero_iff {q : ZMod N → ℝ}
     (h : ∀ i, DifferentiableAt ℝ (S i) (q i, q (i + 1))) :
     letI := diagonalQuotientRiemannianBundle (ZMod N)
@@ -138,8 +145,9 @@ theorem mgradient_quotientCyclicAction_eq_zero_iff {q : ZMod N → ℝ}
   rw [mgradient_eq_zero_iff, mvfderiv_quotientCyclicAction_eq_zero_iff,
     fderiv_cyclicAction_eq_zero_iff h]
 
-/-- **The negative gradient of the cyclic action on the diagonal quotient is `C^n`** at the class of
-a configuration `q` if every generating function `S_i` is `C^(n+1)` at the edge `(q_i, q_(i+1))`. -/
+/-- *The negative gradient of the cyclic action on the diagonal quotient is $`C^n`* at the class of
+a configuration {lean}`q` if every generating function $`S_i` is $`C^{n+1}` at the edge
+$`(q_i, q_{i+1})`. -/
 theorem contMDiffAt_neg_mgradient_quotientCyclicAction {n : ℕ∞} {q : ZMod N → ℝ}
     (h : ∀ i, ContDiffAt ℝ (n + 1) (S i) (q i, q (i + 1))) :
     letI := diagonalQuotientRiemannianBundle (ZMod N)
@@ -154,8 +162,8 @@ theorem contMDiffAt_neg_mgradient_quotientCyclicAction {n : ℕ∞} {q : ZMod N 
     contMDiffAt_mgradient (f := -quotientCyclicAction hS)
       (contMDiffAt_quotientCyclicAction hS (n := n + 1) (by exact_mod_cast h)).neg
 
-/-- **The negative gradient of the cyclic action on the diagonal quotient is a `C^n` vector field**
-if the generating functions are `C^(n+1)`. -/
+/-- *The negative gradient of the cyclic action on the diagonal quotient is a $`C^n` vector field*
+if the generating functions are $`C^{n+1}`. -/
 theorem contMDiff_neg_mgradient_quotientCyclicAction {n : ℕ∞}
     (h : ∀ i, ContDiff ℝ (n + 1) (S i)) :
     letI := diagonalQuotientRiemannianBundle (ZMod N)
@@ -167,10 +175,10 @@ theorem contMDiff_neg_mgradient_quotientCyclicAction {n : ℕ∞}
   obtain ⟨q, rfl⟩ := QuotientAddGroup.mk_surjective y
   exact contMDiffAt_neg_mgradient_quotientCyclicAction hS fun i ↦ (h i).contDiffAt
 
-/-- **Negative gradient trajectories of the cyclic action.** If a curve `γ` of configurations solves
-`dγ_i / dt = y_i - Y_(i-1)`, with `y_i = -∂₁ S_i(γ_i, γ_(i+1))` and
-`Y_(i-1) = ∂₂ S_(i-1)(γ_(i-1), γ_i)`, then its projection to the diagonal quotient is an integral
-curve of the negative gradient of the descended cyclic action. -/
+/-- *Negative gradient trajectories of the cyclic action.* If a curve {lean}`γ` of configurations
+solves $`d\gamma_i / dt = y_i - Y_{i-1}`, with $`y_i = -\partial_1 S_i(\gamma_i, \gamma_{i+1})` and
+$`Y_{i-1} = \partial_2 S_{i-1}(\gamma_{i-1}, \gamma_i)`, then its projection to the diagonal
+quotient is an integral curve of the negative gradient of the descended cyclic action. -/
 theorem isMIntegralCurve_mk_comp_neg_mgradient_quotientCyclicAction {γ : ℝ → ZMod N → ℝ}
     (h : ∀ t i, DifferentiableAt ℝ (S i) (γ t i, γ t (i + 1)))
     (hγ : ∀ t, HasDerivAt γ (fun i ↦ (stripGeneratingSource (S i) (γ t i, γ t (i + 1))).2 -

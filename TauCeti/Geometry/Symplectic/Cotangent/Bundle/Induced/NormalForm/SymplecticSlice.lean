@@ -13,76 +13,87 @@ public import TauCeti.Geometry.Manifold.Algebra.SMul.Basic
 public import TauCeti.Topology.Algebra.ConstMulAction
 import TauCeti.LinearAlgebra.Projection
 import TauCeti.Topology.Algebra.ProperAction.Orbit
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The local normal form of a Hamiltonian action with the symplectic slice
 
-Let a Lie group `G` act smoothly and properly on a finite-dimensional Hausdorff symplectic
-manifold `(M, σ)`, preserving `σ`, with coadjoint-equivariant moment map `μ : M → 𝔤*`, and let
-`p ∈ M` have stabilizer `H = G_p`, compact by properness (`ProperSMul.isCompact_stabilizer`), and
-moment value `ν = μ(p)`. A compact Lie group acts properly on every Hausdorff manifold
-(`TauCeti.properSMul_of_compactSpace`), so compact groups are included. The
-Marle–Guillemin–Sternberg normal form
-(`TauCeti.CotangentBundle.exists_partialDiffeomorph_balancedProductInducedMomentMap_eq`) identifies
-an invariant neighbourhood of the orbit `G • p` with an invariant open subset of the local model
+Let a Lie group $`G` act smoothly and properly on a finite-dimensional Hausdorff symplectic manifold
+$`(M, \sigma)`, preserving $`\sigma`, with coadjoint-equivariant moment map
+$`\mu : M \to \mathfrak{g}^*`, and let $`p \in M` have stabilizer $`H = G_p`, compact by properness
+({name}`ProperSMul.isCompact_stabilizer`), and moment value $`\nu = \mu(p)`. A compact Lie group
+acts properly on every Hausdorff manifold ({name}`TauCeti.properSMul_of_compactSpace`), so compact
+groups are included. The Marle–Guillemin–Sternberg normal form
+({name}`TauCeti.CotangentBundle.exists_partialDiffeomorph_balancedProductInducedMomentMap_eq`)
+identifies an invariant neighbourhood of the orbit $`G \cdot p` with an invariant open subset of the
+local model
 
-`Y = G ×_H (𝔪* × V)`,
+$`Y = G \times_H (\mathfrak{m}^* \times V)`,
 
 intertwining the forms and the moment maps, but it takes the model data as hypotheses: a symplectic
-representation `V` of `H`, projections `P : 𝔤 → 𝔪` and `R : 𝔤 → Lie(H)`, and a linear normal form
-`(𝔪 × 𝔪*) × (𝔮 × V) ≃ T_p M` of `σ_p`. This file constructs these data from the action itself, so
-that the normal form holds with the actual stabilizer, the actual symplectic slice and any invariant
-splitting of `𝔤` (`exists_partialDiffeomorph_balancedProductInducedMomentMap_eq_symplecticSlice`,
-in the namespace `TauCeti.CotangentBundle`):
+representation $`V` of $`H`, projections $`P : \mathfrak{g} \to \mathfrak{m}` and
+$`R : \mathfrak{g} \to \operatorname{Lie}(H)`, and a linear normal form
+$`(\mathfrak{m} \times \mathfrak{m}^*) \times (\mathfrak{q} \times V) \simeq T_p M` of $`\sigma_p`.
+This file constructs these data from the action itself, so that the normal form holds with the
+actual stabilizer, the actual symplectic slice and any invariant splitting of $`\mathfrak{g}`
+({forward (full := TauCeti.CotangentBundle.exists_partialDiffeomorph_balancedProductInducedMomentMap_eq_symplecticSlice)}`exists_partialDiffeomorph_balancedProductInducedMomentMap_eq_symplecticSlice`,
+in the namespace {name}`TauCeti.CotangentBundle`):
 
-* `V` is the symplectic slice `W^σ ⧸ (W ∩ W^σ)` at `p`, `W = 𝔤 • p`, as a smooth symplectic
-  representation of `H` (`TauCeti.SmoothTwoForm.IsNondegenerate.SymplecticSliceModule`);
-* `𝔪` and `𝔮` are any `Ad(H)`-invariant complements with `𝔤_p ⊕ 𝔪 = 𝔤_ν` and `𝔤_ν ⊕ 𝔮 = 𝔤`, which
-  exist since `H` is compact
-  (`TauCeti.SmoothTwoForm.IsNondegenerate.exists_subrepresentation_complements`). The complement
-  `𝔪` is read in the model space `E = 𝔤`, where it is a normed space
-  (`TauCeti.Lie.modelSubmodule`, identified with `𝔪` by `TauCeti.Lie.modelSubmoduleEquiv`), and
-  `H` acts smoothly on its continuous dual by `k • a = a ∘ Ad_{k⁻¹}`
-  (`TauCeti.Lie.strongDualCoadjointAction`, `TauCeti.Lie.contMDiffSMul_strongDualCoadjointAction`);
-* `P` is the projection onto `𝔪` along `𝔤_p ⊕ 𝔮`
-  (`TauCeti.CotangentBundle.sliceComplementProjection`), and `R` is the projection onto `𝔤_p`
-  along `𝔪 ⊕ 𝔮` read in the Lie algebra of `H` through the injective differential
-  `ι : Lie(H) → 𝔤` of the inclusion, whose image is `𝔤_p`
-  (`TauCeti.CotangentBundle.sliceIsotropyProjection`). Both are `H`-equivariant, since the
-  summands are invariant (`Submodule.projection_map_apply_of_mem`);
-* the linear normal form is the `H`-equivariant one of
-  `exists_equivariant_isSymplectomorphism_cotangent_prod_kirillov_prod_symplecticSlice`, in the
-  namespace `TauCeti.SmoothTwoForm.IsNondegenerate`.
+* $`V` is the symplectic slice $`W^{\sigma} / (W \cap W^{\sigma})` at $`p`,
+  $`W = \mathfrak{g} \cdot p`, as a smooth symplectic representation of $`H`
+  ({name}`TauCeti.SmoothTwoForm.IsNondegenerate.SymplecticSliceModule`);
+* $`\mathfrak{m}` and $`\mathfrak{q}` are any $`\operatorname{Ad}(H)`-invariant complements with
+  $`\mathfrak{g}_p \oplus \mathfrak{m} = \mathfrak{g}_{\nu}` and
+  $`\mathfrak{g}_{\nu} \oplus \mathfrak{q} = \mathfrak{g}`, which exist since $`H` is compact
+  ({name}`TauCeti.SmoothTwoForm.IsNondegenerate.exists_subrepresentation_complements`). The
+  complement $`\mathfrak{m}` is read in the model space $`E = \mathfrak{g}`, where it is a normed
+  space ({name}`TauCeti.Lie.modelSubmodule`, identified with $`\mathfrak{m}` by
+  {name}`TauCeti.Lie.modelSubmoduleEquiv`), and $`H` acts smoothly on its continuous dual by
+  $`k \cdot a = a \circ \operatorname{Ad}_{k^{-1}}` ({name}`TauCeti.Lie.strongDualCoadjointAction`,
+  {name}`TauCeti.Lie.contMDiffSMul_strongDualCoadjointAction`);
+* $`P` is the projection onto $`\mathfrak{m}` along $`\mathfrak{g}_p \oplus \mathfrak{q}`
+  ({forward}`TauCeti.CotangentBundle.sliceComplementProjection`), and $`R` is the projection onto
+  $`\mathfrak{g}_p` along $`\mathfrak{m} \oplus \mathfrak{q}` read in the Lie algebra of $`H`
+  through the injective differential $`\iota : \operatorname{Lie}(H) \to \mathfrak{g}` of the
+  inclusion, whose image is $`\mathfrak{g}_p`
+  ({forward}`TauCeti.CotangentBundle.sliceIsotropyProjection`). Both are $`H`-equivariant, since the
+  summands are invariant ({name}`Submodule.projection_map_apply_of_mem`);
+* the linear normal form is the $`H`-equivariant one of
+  {name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_equivariant_isSymplectomorphism_cotangent_prod_kirillov_prod_symplecticSlice)}`exists_equivariant_isSymplectomorphism_cotangent_prod_kirillov_prod_symplecticSlice`,
+  in the namespace {name}`TauCeti.SmoothTwoForm.IsNondegenerate`.
 
-The smooth structure on `H` is any one for which `H` acts smoothly on `G` and the inclusion has
-injective differential with image `𝔤_p`. The closed-subgroup theorem provides one
-(`TauCeti.Lie.EmbeddedLieSubgroupData.ofIsClosed`), with those two properties
-(`TauCeti.Lie.EmbeddedLieSubgroupData.injective_groupLieAlgebraMap_subtype`,
-`TauCeti.Lie.range_groupLieAlgebraMap_subtype_stabilizer`).
+The smooth structure on $`H` is any one for which $`H` acts smoothly on $`G` and the inclusion has
+injective differential with image $`\mathfrak{g}_p`. The closed-subgroup theorem provides one
+({name}`TauCeti.Lie.EmbeddedLieSubgroupData.ofIsClosed`), with those two properties
+({name}`TauCeti.Lie.EmbeddedLieSubgroupData.injective_groupLieAlgebraMap_subtype`,
+{name (scope := "TauCeti.Geometry.Lie.Subgroup.Stabilizer")}`TauCeti.Lie.range_groupLieAlgebraMap_subtype_stabilizer`).
 
 ## Main definitions
 
-* `TauCeti.CotangentBundle.sliceComplementProjection`,
-  `TauCeti.CotangentBundle.sliceIsotropyProjection`: the projections `P` and `R`.
-* `TauCeti.CotangentBundle.SymplecticSliceFiber`: the fibre `𝔪* × V` of the local model.
+* {forward}`TauCeti.CotangentBundle.sliceComplementProjection`,
+  {forward}`TauCeti.CotangentBundle.sliceIsotropyProjection`: the projections $`P` and $`R`.
+* {forward}`TauCeti.CotangentBundle.SymplecticSliceFiber`: the fibre $`\mathfrak{m}^* \times V` of
+  the local model.
 
 ## Main results
 
-* `exists_partialDiffeomorph_balancedProductInducedMomentMap_eq_symplecticSlice`, in the namespace
-  `TauCeti.CotangentBundle`: **the local normal form of a proper Hamiltonian action** with the
-  symplectic slice: a `G`-equivariant diffeomorphism `Φ` from an invariant
-  neighbourhood of `p` onto an open subset of `G ×_H (𝔪* × V)`, with `Φ p = [1, 0, 0]`,
-  `Φ^* Ω = σ` and `μ_Y ∘ Φ = μ`.
-* `TauCeti.CotangentBundle.localModelMap_smul_symplecticSlice`: the fibre moment map
-  `μ(p) + a ∘ P + μ_V(v) ∘ R` of the model is equivariant.
+* {forward (full := TauCeti.CotangentBundle.exists_partialDiffeomorph_balancedProductInducedMomentMap_eq_symplecticSlice)}`exists_partialDiffeomorph_balancedProductInducedMomentMap_eq_symplecticSlice`,
+  in the namespace {name}`TauCeti.CotangentBundle`: *the local normal form of a proper Hamiltonian
+  action* with the symplectic slice: a $`G`-equivariant diffeomorphism $`\Phi` from an invariant
+  neighbourhood of $`p` onto an open subset of $`G \times_H (\mathfrak{m}^* \times V)`, with
+  $`\Phi p = [1, 0, 0]`, $`\Phi^* \Omega = \sigma` and $`\mu_Y \circ \Phi = \mu`.
+* {forward}`TauCeti.CotangentBundle.localModelMap_smul_symplecticSlice`: the fibre moment map
+  $`\mu(p) + a \circ P + \mu_V(v) \circ R` of the model is equivariant.
 
 ## References
 
-* C.-M. Marle, *Modèle d'action hamiltonienne d'un groupe de Lie sur une variété symplectique*,
+* C.-M. Marle, _Modèle d'action hamiltonienne d'un groupe de Lie sur une variété symplectique_,
   Rend. Sem. Mat. Univ. Politec. Torino 43 (1985), 227–251.
-* V. Guillemin, S. Sternberg, *A normal form for the moment map*, in *Differential Geometric
+* V. Guillemin, S. Sternberg, _A normal form for the moment map_, in *Differential Geometric
   Methods in Mathematical Physics*, Mathematical Physics Studies 6, Reidel, 1984, 161–175.
-* L. Bates, E. Lerman, *Proper group actions and symplectic stratified spaces*, Pacific J. Math.
+* L. Bates, E. Lerman, _Proper group actions and symplectic stratified spaces_, Pacific J. Math.
   181 (1997), 201–229, §2 (the local model, its splitting and its moment map).
 -/
 
@@ -116,8 +127,8 @@ variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensi
   [hGM : ContMDiffSMul I IM ∞ G M] {μ : M → Dual ℝ (GroupLieAlgebra I G)} {p : M}
   {𝔪 𝔮 : Subrepresentation ((Lie.adjointRepresentation ℝ I G).comp (stabilizer G p).subtype)}
 
-/-- The moment value `μ(p)` of a coadjoint-equivariant moment map, read as a continuous linear
-form on the model space, is fixed by the coadjoint action of the stabilizer of `p`. -/
+/-- The moment value $`\mu(p)` of a coadjoint-equivariant moment map, read as a continuous linear
+form on the model space, is fixed by the coadjoint action of the stabilizer of {lean}`p`. -/
 private theorem toContinuousLinearMap_comp_adjointContinuousLinearMap
     {σ : SmoothTwoForm IM M} (hμ : σ.IsEquivariantMomentMap μ) (k : stabilizer G p) :
     (LinearMap.toContinuousLinearMap (μ p) : E →L[ℝ] ℝ).comp
@@ -136,22 +147,24 @@ variable (h𝔪 : Disjoint ((InfinitesimalAction.fundamental I G IM M).isotropy 
   (h𝔮 : IsCompl (lieAnnihilator ℝ (GroupLieAlgebra I G) (μ p)).toSubmodule 𝔮.toSubmodule)
 include h𝔪 h𝔪' h𝔮
 
-/-- The splitting `𝔤 = (𝔤_p ⊕ 𝔪) ⊕ 𝔮` gives `𝔤 = 𝔪 ⊕ (𝔤_p ⊕ 𝔮)`. -/
+/-- The splitting $`\mathfrak{g} = (\mathfrak{g}_p \oplus \mathfrak{m}) \oplus \mathfrak{q}` gives
+$`\mathfrak{g} = \mathfrak{m} \oplus (\mathfrak{g}_p \oplus \mathfrak{q})`. -/
 theorem isCompl_complement_isotropy_sup :
     IsCompl 𝔪.toSubmodule
       (((InfinitesimalAction.fundamental I G IM M).isotropy p).toSubmodule ⊔ 𝔮.toSubmodule) := by
   rw [← h𝔪', sup_comm] at h𝔮
   exact h𝔪.symm.isCompl_sup_right_of_isCompl_sup_left h𝔮
 
-/-- The splitting `𝔤 = (𝔤_p ⊕ 𝔪) ⊕ 𝔮` gives `𝔤 = 𝔤_p ⊕ (𝔪 ⊕ 𝔮)`. -/
+/-- The splitting $`\mathfrak{g} = (\mathfrak{g}_p \oplus \mathfrak{m}) \oplus \mathfrak{q}` gives
+$`\mathfrak{g} = \mathfrak{g}_p \oplus (\mathfrak{m} \oplus \mathfrak{q})`. -/
 theorem isCompl_isotropy_sup :
     IsCompl ((InfinitesimalAction.fundamental I G IM M).isotropy p).toSubmodule
       (𝔪.toSubmodule ⊔ 𝔮.toSubmodule) := by
   rw [← h𝔪'] at h𝔮
   exact h𝔪.isCompl_sup_right_of_isCompl_sup_left h𝔮
 
-/-- The **projection `P : 𝔤 → 𝔪`** of the Lie algebra onto `𝔪` along `𝔤_p ⊕ 𝔮`, with values in
-the normed space `𝔪`. -/
+/-- The *projection $`P : \mathfrak{g} \to \mathfrak{m}`* of the Lie algebra onto {lean}`𝔪` along
+$`\mathfrak{g}_p \oplus \mathfrak{q}`, with values in the normed space {lean}`𝔪`. -/
 def sliceComplementProjection : E →L[ℝ] modelSubmodule (I := I) 𝔪.toSubmodule :=
   LinearMap.toContinuousLinearMap ((modelSubmoduleEquiv 𝔪.toSubmodule).symm.toLinearMap ∘ₗ
     -- `show` reads the Lie algebra `GroupLieAlgebra I G` as its model space `E`.
@@ -159,7 +172,7 @@ def sliceComplementProjection : E →L[ℝ] modelSubmodule (I := I) 𝔪.toSubmo
       (𝔪.toSubmodule.projectionOnto _ (isCompl_complement_isotropy_sup h𝔪 h𝔪' h𝔮) :
         GroupLieAlgebra I G →ₗ[ℝ] 𝔪.toSubmodule)))
 
-/-- `P` is the projection onto `𝔪` along `𝔤_p ⊕ 𝔮`. -/
+/-- $`P` is the projection onto {lean}`𝔪` along $`\mathfrak{g}_p \oplus \mathfrak{q}`. -/
 theorem coe_sliceComplementProjection_apply (ξ : GroupLieAlgebra I G) :
     (sliceComplementProjection h𝔪 h𝔪' h𝔮 ξ : E) =
       𝔪.toSubmodule.projection _ (isCompl_complement_isotropy_sup h𝔪 h𝔪' h𝔮) ξ := by
@@ -167,13 +180,13 @@ theorem coe_sliceComplementProjection_apply (ξ : GroupLieAlgebra I G) :
   -- `(e.symm ∘ₗ π) ξ` is `e.symm (π ξ)`, read on the Lie algebra, the model space `E`.
   exact coe_modelSubmoduleEquiv_symm_apply _ _
 
-/-- `P` is the identity on `𝔪`. -/
+/-- $`P` is the identity on {lean}`𝔪`. -/
 theorem sliceComplementProjection_apply_of_mem {ξ : GroupLieAlgebra I G}
     (hξ : ξ ∈ 𝔪.toSubmodule) :
     (sliceComplementProjection h𝔪 h𝔪' h𝔮 ξ : E) = ξ := by
   rw [coe_sliceComplementProjection_apply, Submodule.projection_apply_of_mem_left _ hξ]
 
-/-- `P` vanishes on `𝔤_p ⊕ 𝔮`. -/
+/-- $`P` vanishes on $`\mathfrak{g}_p \oplus \mathfrak{q}`. -/
 theorem sliceComplementProjection_apply_eq_zero {ξ : GroupLieAlgebra I G}
     (hξ : ξ ∈ ((InfinitesimalAction.fundamental I G IM M).isotropy p).toSubmodule ⊔
       𝔮.toSubmodule) :
@@ -185,8 +198,8 @@ theorem sliceComplementProjection_apply_eq_zero {ξ : GroupLieAlgebra I G}
     ← map_zero (modelSubmoduleEquiv 𝔪.toSubmodule).symm, coe_modelSubmoduleEquiv_symm_apply,
     ZeroMemClass.coe_zero]
 
-/-- **`P` is equivariant** for the adjoint action of the stabilizer of `p`: the summands `𝔪` and
-`𝔤_p ⊕ 𝔮` are invariant. -/
+/-- *$`P` is equivariant* for the adjoint action of the stabilizer of {lean}`p`: the summands
+{lean}`𝔪` and $`\mathfrak{g}_p \oplus \mathfrak{q}` are invariant. -/
 theorem sliceComplementProjection_adjointContinuousLinearMap (k : stabilizer G p)
     (ξ : GroupLieAlgebra I G) :
     sliceComplementProjection h𝔪 h𝔪' h𝔮 (Lie.adjointContinuousLinearMap (I := I) (k : G) ξ) =
@@ -208,29 +221,32 @@ variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [ChartedSpace F 
   (hrange : LinearMap.range ((stabilizer G p).subtype.groupLieAlgebraMap 𝓘(ℝ, F) I).toLinearMap =
     ((InfinitesimalAction.fundamental I G IM M).isotropy p).toSubmodule)
 
-/-- The **projection `R : 𝔤 → Lie(G_p)`** of the Lie algebra onto the Lie algebra of the stabilizer
-`G_p` along `𝔪 ⊕ 𝔮`, for a smooth structure on `G_p` whose inclusion has injective differential
-`ι : Lie(G_p) → 𝔤` with image the isotropy algebra `𝔤_p`. -/
+/-- The *projection $`R : \mathfrak{g} \to \operatorname{Lie}(G_p)`* of the Lie algebra onto the Lie
+algebra of the stabilizer $`G_p` along $`\mathfrak{m} \oplus \mathfrak{q}`, for a smooth structure
+on $`G_p` whose inclusion has injective differential
+$`\iota : \operatorname{Lie}(G_p) \to \mathfrak{g}` with image the isotropy algebra
+$`\mathfrak{g}_p`. -/
 def sliceIsotropyProjection : E →L[ℝ] GroupLieAlgebra 𝓘(ℝ, F) (stabilizer G p) :=
   -- `show` reads the Lie algebra `GroupLieAlgebra I G` as its model space `E`.
   LinearMap.toContinuousLinearMap (show E →ₗ[ℝ] GroupLieAlgebra 𝓘(ℝ, F) (stabilizer G p) from
     (LinearMap.linearProjOfIsCompl _ _ hι (hrange ▸ isCompl_isotropy_sup h𝔪 h𝔪' h𝔮) :
       GroupLieAlgebra I G →ₗ[ℝ] GroupLieAlgebra 𝓘(ℝ, F) (stabilizer G p)))
 
-/-- `R` is a left inverse of `ι`. -/
+/-- $`R` is a left inverse of $`\iota`. -/
 @[simp]
 theorem sliceIsotropyProjection_groupLieAlgebraMap (κ : GroupLieAlgebra 𝓘(ℝ, F) (stabilizer G p)) :
     sliceIsotropyProjection h𝔪 h𝔪' h𝔮 hι hrange
       ((stabilizer G p).subtype.groupLieAlgebraMap 𝓘(ℝ, F) I κ) = κ :=
   LinearMap.linearProjOfIsCompl_apply_left _ _ _ _ κ
 
-/-- `R` vanishes on `𝔪 ⊕ 𝔮`. -/
+/-- $`R` vanishes on $`\mathfrak{m} \oplus \mathfrak{q}`. -/
 theorem sliceIsotropyProjection_apply_eq_zero {ξ : GroupLieAlgebra I G}
     (hξ : ξ ∈ 𝔪.toSubmodule ⊔ 𝔮.toSubmodule) :
     sliceIsotropyProjection h𝔪 h𝔪' h𝔮 hι hrange ξ = 0 :=
   LinearMap.linearProjOfIsCompl_apply_right' _ _ _ _ _ hξ
 
-/-- `ι ∘ R` is the projection of the Lie algebra onto `𝔤_p`, the image of `ι`, along `𝔪 ⊕ 𝔮`. -/
+/-- $`\iota \circ R` is the projection of the Lie algebra onto $`\mathfrak{g}_p`, the image of
+$`\iota`, along $`\mathfrak{m} \oplus \mathfrak{q}`. -/
 theorem groupLieAlgebraMap_sliceIsotropyProjection (ξ : GroupLieAlgebra I G) :
     (stabilizer G p).subtype.groupLieAlgebraMap 𝓘(ℝ, F) I
         (sliceIsotropyProjection h𝔪 h𝔪' h𝔮 hι hrange ξ) =
@@ -241,7 +257,8 @@ theorem groupLieAlgebraMap_sliceIsotropyProjection (ξ : GroupLieAlgebra I G) :
   exact LinearMap.apply_linearProjOfIsCompl _ hι _ ξ
 
 include hrange in
-/-- `P` vanishes on the Lie algebra of the stabilizer, whose image under `ι` is `𝔤_p`. -/
+/-- $`P` vanishes on the Lie algebra of the stabilizer, whose image under $`\iota` is
+$`\mathfrak{g}_p`. -/
 @[simp]
 theorem sliceComplementProjection_groupLieAlgebraMap
     (κ : GroupLieAlgebra 𝓘(ℝ, F) (stabilizer G p)) :
@@ -250,8 +267,8 @@ theorem sliceComplementProjection_groupLieAlgebraMap
   sliceComplementProjection_apply_eq_zero h𝔪 h𝔪' h𝔮
     (Submodule.mem_sup_left (hrange ▸ LinearMap.mem_range_self _ κ))
 
-/-- **`a ↦ a ∘ P` is equivariant** from the coadjoint action of the stabilizer on `𝔪*` to its
-coadjoint action on `𝔤*`. -/
+/-- *$`a \mapsto a \circ P` is equivariant* from the coadjoint action of the stabilizer on
+$`\mathfrak{m}^*` to its coadjoint action on $`\mathfrak{g}^*`. -/
 theorem smul_comp_sliceComplementProjection :
     letI := Lie.strongDualCoadjointAction 𝔪
     ∀ (k : stabilizer G p) (a : StrongDual ℝ (modelSubmodule (I := I) 𝔪.toSubmodule)),
@@ -264,7 +281,8 @@ theorem smul_comp_sliceComplementProjection :
   exact congrArg a (sliceComplementProjection_adjointContinuousLinearMap h𝔪 h𝔪' h𝔮 k⁻¹ ξ).symm
 
 omit h𝔪 h𝔮 in
-/-- `𝔪` lies in the coadjoint stabilizer of `μ(p)`, so `μ(p) ⁅m, ζ⁆ = 0` for `m ∈ 𝔪`. -/
+/-- {lean}`𝔪` lies in the coadjoint stabilizer of $`\mu(p)`, so $`\mu(p) [m, \zeta] = 0` for
+$`m \in \mathfrak{m}`. -/
 private theorem apply_lie_eq_zero_of_mem {m : GroupLieAlgebra I G} (hm : m ∈ 𝔪.toSubmodule)
     (ζ : GroupLieAlgebra I G) : μ p ⁅m, ζ⁆ = 0 := by
   have h0 : ⁅m, μ p⁆ = 0 := (mem_lieAnnihilator ℝ (GroupLieAlgebra I G)).1
@@ -274,8 +292,8 @@ private theorem apply_lie_eq_zero_of_mem {m : GroupLieAlgebra I G} (hm : m ∈ �
 
 variable [LieGroup 𝓘(ℝ, F) ∞ (stabilizer G p)]
 
-/-- **`R` is equivariant** for the adjoint actions of the stabilizer of `p` on `𝔤` and on its own
-Lie algebra. -/
+/-- *$`R` is equivariant* for the adjoint actions of the stabilizer of {lean}`p` on $`\mathfrak{g}`
+and on its own Lie algebra. -/
 theorem sliceIsotropyProjection_adjointContinuousLinearMap (k : stabilizer G p)
     (ξ : GroupLieAlgebra I G) :
     sliceIsotropyProjection h𝔪 h𝔪' h𝔮 hι hrange
@@ -339,10 +357,11 @@ variable [I.Boundaryless] [ProperSMul G M] [IM.Boundaryless] [T2Space M]
 
 omit [I.Boundaryless] [IM.Boundaryless] [T2Space M] in
 include hμ in
-/-- **The equivariant linear normal form in the coordinates of the local model.** Some linear
-isomorphism `e : (𝔪 × 𝔪*) × (𝔮 × V) ≃ T_p M` carries the model form
-`b(m) - a(m') + μ(p) ⁅q, q'⁆ + ω_V(u, w)` to `σ_p`, sends `(m, 0, 0, 0)` to `m_M(p)` and
-`(0, 0, q, 0)` to `q_M(p)`, and intertwines the actions of `G_p` on the fibre directions. -/
+/-- *The equivariant linear normal form in the coordinates of the local model.* Some linear
+isomorphism $`e : (\mathfrak{m} \times \mathfrak{m}^*) \times (\mathfrak{q} \times V) \simeq T_p M`
+carries the model form $`b(m) - a(m') + \mu(p) [q, q'] + \omega_V(u, w)` to $`\sigma_p`, sends
+$`(m, 0, 0, 0)` to $`m_M(p)` and $`(0, 0, q, 0)` to $`q_M(p)`, and intertwines the actions of $`G_p`
+on the fibre directions. -/
 private theorem exists_linearEquiv_symplecticSlice :
     haveI := SymplecticSliceModule.fact_mpullback_smul_stabilizer (I := I) (x := p) hσG
     letI := Lie.strongDualCoadjointAction 𝔪
@@ -409,16 +428,18 @@ private theorem exists_linearEquiv_symplecticSlice :
   exact h
 
 variable (𝔪) in
-/-- The fibre `𝔪* × V` of the Marle–Guillemin–Sternberg local model at `p`: the continuous dual of
-the complement `𝔪`, read as a normed space, times the symplectic slice module `V`. -/
+/-- The fibre $`\mathfrak{m}^* \times V` of the Marle–Guillemin–Sternberg local model at {lean}`p`:
+the continuous dual of the complement {lean}`𝔪`, read as a normed space, times the symplectic slice
+module $`V`. -/
 abbrev SymplecticSliceFiber : Type _ :=
   StrongDual ℝ (modelSubmodule (I := I) 𝔪.toSubmodule) × SymplecticSliceModule I G hσ p
 
 omit [I.Boundaryless] [ProperSMul G M] [IM.Boundaryless] [T2Space M] in
 include hμ in
-/-- **The fibre moment map of the local model is equivariant**: for the fibre `𝔪* × V` built from
-the symplectic slice and the projections `P` and `R`, the map
-`f (a, v) = μ(p) + a ∘ P + μ_V(v) ∘ R` satisfies `f (k • z) = Ad*_k (f z)` for `k ∈ G_p`. -/
+/-- *The fibre moment map of the local model is equivariant*: for the fibre
+$`\mathfrak{m}^* \times V` built from the symplectic slice and the projections $`P` and $`R`, the
+map $`f (a, v) = \mu(p) + a \circ P + \mu_V(v) \circ R` satisfies
+$`f(k \cdot z) = \operatorname{Ad}^*_k(f(z))` for $`k \in G_p`. -/
 theorem localModelMap_smul_symplecticSlice :
     haveI := SymplecticSliceModule.fact_mpullback_smul_stabilizer (I := I) (x := p) hσG
     letI := Lie.strongDualCoadjointAction 𝔪
@@ -439,19 +460,22 @@ theorem localModelMap_smul_symplecticSlice :
     (fun k ξ ↦ sliceIsotropyProjection_adjointContinuousLinearMap h𝔪 h𝔪' h𝔮 hι hrange k⁻¹ ξ)
     (SymplecticSliceModule.symplecticForm_smul_smul hσ)
 
-/-- **The Marle–Guillemin–Sternberg local normal form with the symplectic slice.** Let a Lie
-group `G` act smoothly and properly on a finite-dimensional Hausdorff manifold `M`, preserving a
-closed nondegenerate two-form `σ` with coadjoint-equivariant moment map `μ`, and let `p ∈ M` have
-stabilizer `H = G_p`.
-Give `H` a smooth structure on which it acts smoothly on `G` and whose inclusion has injective
-differential `ι` with image the isotropy algebra `𝔤_p`, for instance by the closed-subgroup
-theorem. Let `𝔪` and `𝔮` be `Ad(H)`-invariant subspaces with `𝔤_p ⊕ 𝔪 = 𝔤_{μ(p)}` and
-`𝔤_{μ(p)} ⊕ 𝔮 = 𝔤`. Form the local model `Y = G ×_H (𝔪* × V)` with `V` the symplectic slice at
-`p`, its induced form `Ω` and its moment map `[g, a, v] ↦ Ad*_g (μ(p) + a ∘ P + μ_V(v) ∘ R)`.
+/-- *The Marle–Guillemin–Sternberg local normal form with the symplectic slice.* Let a Lie group
+{lean}`G` act smoothly and properly on a finite-dimensional Hausdorff manifold {lean}`M`, preserving
+a closed nondegenerate two-form {lean}`σ` with coadjoint-equivariant moment map {lean}`μ`, and let
+$`p \in M` have stabilizer $`H = G_p`. Give {lean}`H` a smooth structure on which it acts smoothly
+on {lean}`G` and whose inclusion has injective differential $`\iota` with image the isotropy algebra
+$`\mathfrak{g}_p`, for instance by the closed-subgroup theorem. Let {lean}`𝔪` and {lean}`𝔮` be
+$`\operatorname{Ad}(H)`-invariant subspaces with
+$`\mathfrak{g}_p \oplus \mathfrak{m} = \mathfrak{g}_{\mu(p)}` and
+$`\mathfrak{g}_{\mu(p)} \oplus \mathfrak{q} = \mathfrak{g}`. Form the local model
+$`Y = G \times_H (\mathfrak{m}^* \times V)` with $`V` the symplectic slice at {lean}`p`, its induced
+form $`\Omega` and its moment map
+$`[g, a, v] \mapsto \operatorname{Ad}^*_g(\mu(p) + a \circ P + \mu_V(v) \circ R)`.
 
-Then there is a `G`-equivariant diffeomorphism `Φ` from a `G`-invariant open neighbourhood of `p`
-onto an open subset of `Y`, with `Φ p = [1, 0, 0]`, which pulls `Ω` back to `σ` and carries `μ` to
-the moment map of the model. -/
+Then there is a {lean}`G`-equivariant diffeomorphism $`\Phi` from a {lean}`G`-invariant open
+neighbourhood of {lean}`p` onto an open subset of $`Y`, with $`\Phi p = [1, 0, 0]`, which pulls
+$`\Omega` back to {lean}`σ` and carries {lean}`μ` to the moment map of the model. -/
 theorem exists_partialDiffeomorph_balancedProductInducedMomentMap_eq_symplecticSlice
     (hσc : σ.IsClosed) :
     haveI := SymplecticSliceModule.fact_mpullback_smul_stabilizer (I := I) (x := p) hσG

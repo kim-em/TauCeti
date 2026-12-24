@@ -10,84 +10,90 @@ public import TauCeti.Geometry.Symplectic.Cotangent.Bundle.Domain
 public import TauCeti.Geometry.Symplectic.Liouville.Graph.ContactForm
 public import TauCeti.Geometry.Symplectic.Liouville.Graph.Level
 public import TauCeti.Geometry.Symplectic.Liouville.Graph.Region
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Liouville graphs over the unit cosphere bundle
 
-Let `M` be a Riemannian manifold without boundary, with cotangent bundle `T*M`, canonical symplectic
-form `ω = -dλ` and unit codisc and cosphere bundles `D*M = {‖p‖ ≤ 1}` and `S*M = {‖p‖ = 1}`. The
-radial field `Z = p ∂_p` is the Liouville field of the primitive `-λ`, its flow is the fibre
-dilation `ψ_t(p) = eᵗ p`, and for compact `M` the cotangent bundle is the completion of the
-Liouville domain `D*M` (`TauCeti.CotangentBundle.isLiouvilleCompletion_codiscBundle`), with radial
-coordinate `r = ‖p‖` on its cylindrical end
-(`TauCeti.CotangentBundle.liouvilleRadialCoordinate_codiscBundle`). This file makes the graph
-construction behind Corollary E of Barraud–Damian–Humilière–Oancea explicit on `S*M`.
+Let $`M` be a Riemannian manifold without boundary, with cotangent bundle $`T\cdot M`, canonical
+symplectic form $`\omega = -d\lambda` and unit codisc and cosphere bundles $`D^*M = \{\|p\| \le 1\}`
+and $`S^*M = \{\|p\| = 1\}`. The radial field $`Z = p \partial_p` is the Liouville field of the
+primitive $`-\lambda`, its flow is the fibre dilation $`\psi_t(p) = e^t p`, and for compact $`M` the
+cotangent bundle is the completion of the Liouville domain $`D\cdot M`
+({name}`TauCeti.CotangentBundle.isLiouvilleCompletion_codiscBundle`), with radial coordinate
+$`r = \|p\|` on its cylindrical end
+({name}`TauCeti.CotangentBundle.liouvilleRadialCoordinate_codiscBundle`). This file makes the graph
+construction behind Corollary E of Barraud–Damian–Humilière–Oancea explicit on $`S\cdot M`.
 
-For a function `f > 0` on `S*M`, the Liouville graph `j_f(s) = ψ_{log f(s)}(s)`
-(`TauCeti.liouvilleGraph`) moves a unit covector `s` along its ray to the covector `f(s) s`
-(`TauCeti.CotangentBundle.liouvilleGraph_vectorBundleEulerField_cosphereBundle`). Its image is the
-hypersurface `{p ≠ 0 | ‖p‖ = f(p / ‖p‖)}`, the level `1`
-(`TauCeti.CotangentBundle.setOf_cosphereGraphFunction_eq_one`) of the function
+For a function $`f > 0` on $`S\cdot M`, the Liouville graph $`j_f(s) = \psi_{\log f(s)}(s)`
+({name}`TauCeti.liouvilleGraph`) moves a unit covector $`s` along its ray to the covector $`f(s) s`
+({forward}`TauCeti.CotangentBundle.liouvilleGraph_vectorBundleEulerField_cosphereBundle`). Its image
+is the hypersurface $`\{p \ne 0 \mid \|p\| = f(p / \|p\|)\}`, the level $`1`
+({forward}`TauCeti.CotangentBundle.setOf_cosphereGraphFunction_eq_one`) of the function
 
-`K(p) = ‖p‖ / f(p / ‖p‖)`
+$`K(p) = \|p\| / f(p / \|p\|)`
 
-(`TauCeti.CotangentBundle.cosphereGraphFunction`, set to `0` on the zero section), which is
-positively homogeneous of degree one in the fibres
-(`TauCeti.CotangentBundle.cosphereGraphFunction_mk_smul`). For smooth `f` without zeros `K` is
-smooth off the zero section, its differential sends `Z` to `K`, and every nonzero value of `K` is
-regular (`TauCeti.CotangentBundle.isRegularValue_cosphereGraphFunction`). For `f > 1` the region
-bounded by the graph is the sublevel set `{K < 1}`, which contains `D*M`
-(`TauCeti.CotangentBundle.cosphereGraphFunction_lt_one_iff`), and outside `D*M` the function `K` is
-the general defining function `r / f` of the graph
-(`TauCeti.CotangentBundle.liouvilleGraphFunction_codiscBundle`).
+({forward}`TauCeti.CotangentBundle.cosphereGraphFunction`, set to $`0` on the zero section), which
+is positively homogeneous of degree one in the fibres
+({forward}`TauCeti.CotangentBundle.cosphereGraphFunction_mk_smul`). For smooth $`f` without zeros
+$`K` is smooth off the zero section, its differential sends $`Z` to $`K`, and every nonzero value of
+$`K` is regular ({forward}`TauCeti.CotangentBundle.isRegularValue_cosphereGraphFunction`). For
+$`f > 1` the region bounded by the graph is the sublevel set $`\{K < 1\}`, which contains
+$`D\cdot M` ({forward}`TauCeti.CotangentBundle.cosphereGraphFunction_lt_one_iff`), and outside
+$`D\cdot M` the function $`K` is the general defining function $`r / f` of the graph
+({forward}`TauCeti.CotangentBundle.liouvilleGraphFunction_codiscBundle`).
 
-The graph pulls `-λ` back to the contact form `f · (-λ|S*M)`
-(`TauCeti.mpullback_liouvilleGraph_apply`), and the Hamiltonian vector field of `K` has a
-`T`-periodic orbit on its level `1` exactly when this contact form has a `T`-periodic Reeb orbit
-(`TauCeti.CotangentBundle.exists_periodic_hamiltonianVectorField_cosphereGraphFunction_iff`). These
-hypersurfaces are in general not cosphere bundles: the graph of `f` is the cosphere bundle of some
-radius `c` exactly when `f` is the constant `c`
-(`TauCeti.CotangentBundle.range_liouvilleGraph_vectorBundleEulerField_cosphereBundle_eq_iff`). So
-the contact-type step from almost existence to existence, applied to the cosphere bundles, the
-levels of the kinetic energy, only reaches the constant multiples of `-λ|S*M`. The graphs of all
-smooth `f > 1` reach every contact form `β` on `S*M` defining the contact structure of `-λ|S*M`,
-with either coorientation: a contractible closed characteristic on a suitable graph `{K = 1}` gives
-a closed Reeb orbit of `β` contractible in `T*M`
-(`exists_one_lt_forall_exists_isMIntegralCurve_reebVectorField_cosphereBundle` in
-`TauCeti.CotangentBundle`). For instance `λ|S*M = -(-λ|S*M)` defines the same contact structure, and
-after rescaling by `-2` it is reached through `f = 2`, whose graph is the cosphere bundle of radius
-`2`.
+The graph pulls $`-\lambda` back to the contact form $`f \cdot (-\lambda|_{S^*M})`
+({name}`TauCeti.mpullback_liouvilleGraph_apply`), and the Hamiltonian vector field of $`K` has a
+$`T`-periodic orbit on its level $`1` exactly when this contact form has a $`T`-periodic Reeb orbit
+({forward}`TauCeti.CotangentBundle.exists_periodic_hamiltonianVectorField_cosphereGraphFunction_iff`).
+These hypersurfaces are in general not cosphere bundles: the graph of $`f` is the cosphere bundle of
+some radius $`c` exactly when $`f` is the constant $`c`
+({forward}`TauCeti.CotangentBundle.range_liouvilleGraph_vectorBundleEulerField_cosphereBundle_eq_iff`).
+So the contact-type step from almost existence to existence, applied to the cosphere bundles, the
+levels of the kinetic energy, only reaches the constant multiples of $`-\lambda|_{S^*M}`. The graphs
+of all smooth $`f > 1` reach every contact form $`\beta` on $`S\cdot M` defining the contact
+structure of $`-\lambda|_{S^*M}`, with either coorientation: a contractible closed characteristic on
+a suitable graph $`\{K = 1\}` gives a closed Reeb orbit of $`\beta` contractible in $`T\cdot M`
+({forward (full := TauCeti.CotangentBundle.exists_one_lt_forall_exists_isMIntegralCurve_reebVectorField_cosphereBundle)}`exists_one_lt_forall_exists_isMIntegralCurve_reebVectorField_cosphereBundle`
+in {name}`TauCeti.CotangentBundle`). For instance $`\lambda|_{S^*M} = -(-\lambda|_{S^*M})` defines
+the same contact structure, and after rescaling by $`-2` it is reached through $`f = 2`, whose graph
+is the cosphere bundle of radius $`2`.
 
 ## Main definitions
 
-* `TauCeti.CotangentBundle.cosphereGraphFunction f`: the function `p ↦ ‖p‖ / f(p / ‖p‖)`.
+* {forward}`TauCeti.CotangentBundle.cosphereGraphFunction` $`f`: the function
+  $`p \mapsto \|p\| / f(p / \|p\|)`.
 
 ## Main results
 
-* `TauCeti.CotangentBundle.liouvilleGraph_vectorBundleEulerField_cosphereBundle`: the Liouville
-  graph over `S*M` is `s ↦ f(s) s`.
-* `TauCeti.CotangentBundle.cosphereGraphFunction_eq_one_iff`: the graph is the level `K = 1`.
-* `TauCeti.CotangentBundle.range_liouvilleGraph_vectorBundleEulerField_cosphereBundle_eq_iff`: the
-  graph is a cosphere bundle only for constant `f`.
-* `TauCeti.CotangentBundle.cosphereGraphFunction_lt_one_iff`: the region bounded by the graph is
-  `{K < 1}`, which contains `D*M`.
-* `TauCeti.CotangentBundle.contMDiffAt_cosphereGraphFunction`,
-  `TauCeti.CotangentBundle.isRegularValue_cosphereGraphFunction`: `K` is smooth off the zero
-  section and its nonzero values are regular.
-* `TauCeti.CotangentBundle.liouvilleGraphFunction_codiscBundle`: outside `D*M`, `K` is the
-  defining function `r / f` of the graph.
-* `TauCeti.CotangentBundle.exists_periodic_hamiltonianVectorField_cosphereGraphFunction_iff`: the
-  level `{K = 1}` carries a `T`-periodic Hamiltonian orbit exactly when `f · (-λ|S*M)` has a
-  `T`-periodic Reeb orbit.
-* `exists_one_lt_forall_exists_isMIntegralCurve_reebVectorField_cosphereBundle` in
-  `TauCeti.CotangentBundle`: every contact form defining the contact structure of `S*M` is reached
-  through a graph.
+* {forward}`TauCeti.CotangentBundle.liouvilleGraph_vectorBundleEulerField_cosphereBundle`: the
+  Liouville graph over $`S\cdot M` is $`s \mapsto f(s) s`.
+* {forward}`TauCeti.CotangentBundle.cosphereGraphFunction_eq_one_iff`: the graph is the level
+  $`K = 1`.
+* {forward}`TauCeti.CotangentBundle.range_liouvilleGraph_vectorBundleEulerField_cosphereBundle_eq_iff`:
+  the graph is a cosphere bundle only for constant $`f`.
+* {forward}`TauCeti.CotangentBundle.cosphereGraphFunction_lt_one_iff`: the region bounded by the
+  graph is $`\{K < 1\}`, which contains $`D\cdot M`.
+* {forward}`TauCeti.CotangentBundle.contMDiffAt_cosphereGraphFunction`,
+  {forward}`TauCeti.CotangentBundle.isRegularValue_cosphereGraphFunction`: $`K` is smooth off the
+  zero section and its nonzero values are regular.
+* {forward}`TauCeti.CotangentBundle.liouvilleGraphFunction_codiscBundle`: outside $`D\cdot M`, $`K`
+  is the defining function $`r / f` of the graph.
+* {forward}`TauCeti.CotangentBundle.exists_periodic_hamiltonianVectorField_cosphereGraphFunction_iff`:
+  the level $`\{K = 1\}` carries a $`T`-periodic Hamiltonian orbit exactly when
+  $`f \cdot (-\lambda|_{S^*M})` has a $`T`-periodic Reeb orbit.
+* {forward (full := TauCeti.CotangentBundle.exists_one_lt_forall_exists_isMIntegralCurve_reebVectorField_cosphereBundle)}`exists_one_lt_forall_exists_isMIntegralCurve_reebVectorField_cosphereBundle`
+  in {name}`TauCeti.CotangentBundle`: every contact form defining the contact structure of
+  $`S\cdot M` is reached through a graph.
 
 ## References
 
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Floer homology with DG coefficients.
   Applications to cotangent bundles*, arXiv:2404.07953, Corollary E and its proof.
-* H. Hofer, E. Zehnder, *Symplectic Invariants and Hamiltonian Dynamics*, Birkhäuser, 1994,
+* H. Hofer, E. Zehnder, _Symplectic Invariants and Hamiltonian Dynamics_, Birkhäuser, 1994,
   Section 4.2 (closed characteristics on hypersurfaces of contact type from almost existence).
 -/
 
@@ -110,28 +116,30 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 open scoped Classical in
 variable (f) in
-/-- The **defining function of the graph of `f` over the unit cosphere bundle**,
-`K(z) = ‖z‖ / f(z / ‖z‖)` for a covector `z ≠ 0`, and `0` on the zero section. It is positively
-homogeneous of degree one in the fibres (`TauCeti.CotangentBundle.cosphereGraphFunction_mk_smul`),
-and for `f > 0` its level `1` is the hypersurface `{z ≠ 0 | ‖z‖ = f(z / ‖z‖)}` obtained by moving
-each unit covector `s` to the radius `f(s)` of its ray
-(`TauCeti.CotangentBundle.cosphereGraphFunction_eq_one_iff`). Unlike the general defining function
-`r / f` of a Liouville graph (`TauCeti.liouvilleGraphFunction`), which it equals outside the unit
-codisc bundle (`TauCeti.CotangentBundle.liouvilleGraphFunction_codiscBundle`), it is given by one
-formula on all of `T*M`. -/
+/-- The *defining function of the graph of {lean}`f` over the unit cosphere bundle*,
+$`K(z) = \|z\| / f(z / \|z\|)` for a covector $`z \ne 0`, and $`0` on the zero section. It is
+positively homogeneous of degree one in the fibres
+({forward}`TauCeti.CotangentBundle.cosphereGraphFunction_mk_smul`), and for $`f > 0` its level $`1`
+is the hypersurface $`\{z \ne 0 \mid \|z\| = f(z / \|z\|)\}` obtained by moving each unit covector
+$`s` to the radius $`f(s)` of its ray
+({forward}`TauCeti.CotangentBundle.cosphereGraphFunction_eq_one_iff`). Unlike the general defining
+function $`r / f` of a Liouville graph ({name}`TauCeti.liouvilleGraphFunction`), which it equals
+outside the unit codisc bundle
+({forward}`TauCeti.CotangentBundle.liouvilleGraphFunction_codiscBundle`), it is given by one formula
+on all of $`T\cdot M`. -/
 noncomputable def cosphereGraphFunction (z : CotangentBundle I M) : ℝ :=
   if hz : z.snd = 0 then 0 else ‖z.snd‖ / f ⟨normalize z, normalize_mem_cosphereBundle hz⟩
 
-/-- On the zero section the defining function is `0`. -/
+/-- On the zero section the defining function is $`0`. -/
 theorem cosphereGraphFunction_of_snd_eq_zero (hz : z.snd = 0) : cosphereGraphFunction f z = 0 :=
   dite_eq_left hz
 
-/-- At a covector `z ≠ 0` the defining function is `‖z‖ / f(z / ‖z‖)`. -/
+/-- At a covector $`z \ne 0` the defining function is $`\|z\| / f(z / \|z\|)`. -/
 theorem cosphereGraphFunction_of_snd_ne_zero (hz : z.snd ≠ 0) :
     cosphereGraphFunction f z = ‖z.snd‖ / f ⟨normalize z, normalize_mem_cosphereBundle hz⟩ :=
   dite_eq_right hz
 
-/-- On a unit covector `s` the defining function is `1 / f(s)`. -/
+/-- On a unit covector {lean}`s` the defining function is $`1 / f(s)`. -/
 @[simp]
 theorem cosphereGraphFunction_coe (s : cosphereBundle I M) :
     cosphereGraphFunction f s = (f s)⁻¹ := by
@@ -141,8 +149,8 @@ theorem cosphereGraphFunction_coe (s : cosphereBundle I M) :
   rw [cosphereGraphFunction_of_snd_ne_zero (snd_ne_zero_of_mem_cosphereBundle s.property), hs,
     mem_cosphereBundle.1 s.property, one_div]
 
-/-- **The defining function is homogeneous of degree one in the fibres**: `K(c z) = c K(z)` for
-`c ≥ 0`. -/
+/-- *The defining function is homogeneous of degree one in the fibres*: $`K(c z) = c K(z)` for
+$`c \ge 0`. -/
 theorem cosphereGraphFunction_mk_smul {c : ℝ} (hc : 0 ≤ c) (z : CotangentBundle I M) :
     cosphereGraphFunction f (⟨z.proj, c • z.snd⟩ : CotangentBundle I M) =
       c * cosphereGraphFunction f z := by
@@ -165,17 +173,17 @@ section Graph
 
 variable [I.Boundaryless] [IsManifold I ∞ M] [T2Space M]
 
-/-- **The Liouville graph over the unit cosphere bundle moves each unit covector along its ray.**
-For the radial field `p ∂_p`, whose flow is `ψ_t(z) = eᵗ z`, the Liouville graph of `f` sends a
-unit covector `s` with `f(s) > 0` to the covector `f(s) s`. -/
+/-- *The Liouville graph over the unit cosphere bundle moves each unit covector along its ray.* For
+the radial field $`p \partial_p`, whose flow is $`\psi_t(z) = e^t z`, the Liouville graph of
+{lean}`f` sends a unit covector {lean}`s` with $`f(s) > 0` to the covector $`f(s) s`. -/
 theorem liouvilleGraph_vectorBundleEulerField_cosphereBundle {s : cosphereBundle I M}
     (hs : 0 < f s) :
     liouvilleGraph (vectorBundleEulerField I) (Subtype.val : cosphereBundle I M → _) f s =
       ⟨s.val.proj, f s • s.val.snd⟩ := by
   rw [liouvilleGraph_apply, flowOf_vectorBundleEulerField, Real.exp_log hs]
 
-/-- The Liouville graph of `f` over the unit cosphere bundle sends a unit covector `s` with
-`f(s) > 0` to a covector of norm `f(s)`. -/
+/-- The Liouville graph of {lean}`f` over the unit cosphere bundle sends a unit covector {lean}`s`
+with $`f(s) > 0` to a covector of norm $`f(s)`. -/
 theorem norm_snd_liouvilleGraph_vectorBundleEulerField_cosphereBundle {s : cosphereBundle I M}
     (hs : 0 < f s) :
     ‖(liouvilleGraph (vectorBundleEulerField I) (Subtype.val : cosphereBundle I M → _) f s).snd‖ =
@@ -184,8 +192,8 @@ theorem norm_snd_liouvilleGraph_vectorBundleEulerField_cosphereBundle {s : cosph
   exact (norm_smul_snd (f s) s.val).trans
     (by rw [mem_cosphereBundle.1 s.property, mul_one, Real.norm_of_nonneg hs.le])
 
-/-- On the Liouville graph of `f` over the unit cosphere bundle, at a point where `f > 0`, the
-defining function takes the value `1`. -/
+/-- On the Liouville graph of {lean}`f` over the unit cosphere bundle, at a point where $`f > 0`,
+the defining function takes the value $`1`. -/
 theorem cosphereGraphFunction_liouvilleGraph {s : cosphereBundle I M} (hs : 0 < f s) :
     cosphereGraphFunction f
       (liouvilleGraph (vectorBundleEulerField I) (Subtype.val : cosphereBundle I M → _) f s) =
@@ -193,9 +201,9 @@ theorem cosphereGraphFunction_liouvilleGraph {s : cosphereBundle I M} (hs : 0 < 
   rw [liouvilleGraph_vectorBundleEulerField_cosphereBundle hs, cosphereGraphFunction_mk_smul hs.le,
     cosphereGraphFunction_coe, mul_inv_cancel₀ hs.ne']
 
-/-- **The Liouville graph over the unit cosphere bundle is the level `1` of its defining
-function.** For `f > 0`, a covector `z` lies on the Liouville graph of `f` exactly when
-`K(z) = ‖z‖ / f(z / ‖z‖) = 1`, that is when `z ≠ 0` and `‖z‖ = f(z / ‖z‖)`. -/
+/-- *The Liouville graph over the unit cosphere bundle is the level $`1` of its defining
+function.* For $`f > 0`, a covector {lean}`z` lies on the Liouville graph of {lean}`f` exactly when
+$`K(z) = \|z\| / f(z / \|z\|) = 1`, that is when $`z \ne 0` and $`\|z\| = f(z / \|z\|)`. -/
 theorem cosphereGraphFunction_eq_one_iff (hf : ∀ s, 0 < f s) :
     cosphereGraphFunction f z = 1 ↔
       z ∈ range (liouvilleGraph (vectorBundleEulerField I)
@@ -212,7 +220,7 @@ theorem cosphereGraphFunction_eq_one_iff (hf : ∀ s, 0 < f s) :
   · rintro ⟨s, rfl⟩
     exact cosphereGraphFunction_liouvilleGraph (hf s)
 
-/-- The level `1` of the defining function is the Liouville graph over the unit cosphere bundle,
+/-- The level $`1` of the defining function is the Liouville graph over the unit cosphere bundle,
 as a set. -/
 theorem setOf_cosphereGraphFunction_eq_one (hf : ∀ s, 0 < f s) :
     {z | cosphereGraphFunction f z = 1} =
@@ -220,11 +228,12 @@ theorem setOf_cosphereGraphFunction_eq_one (hf : ∀ s, 0 < f s) :
         (Subtype.val : cosphereBundle I M → _) f) :=
   Set.ext fun _ ↦ cosphereGraphFunction_eq_one_iff hf
 
-/-- **Only constant functions have a cosphere bundle as their Liouville graph.** For `f > 0` and
-`c > 0`, the Liouville graph of `f` over the unit cosphere bundle is the cosphere bundle
-`{‖z‖ = c}` of radius `c` exactly when `f` is the constant `c`. The cosphere bundles of all radii
-are the images of the unit one under the Liouville flow, so a graph of a function that is not
-constant is a hypersurface of contact type which is not obtained from `S*M` by that flow. -/
+/-- *Only constant functions have a cosphere bundle as their Liouville graph.* For $`f > 0` and
+$`c > 0`, the Liouville graph of {lean}`f` over the unit cosphere bundle is the cosphere bundle
+$`\{\|z\| = c\}` of radius {lean}`c` exactly when {lean}`f` is the constant {lean}`c`. The cosphere
+bundles of all radii are the images of the unit one under the Liouville flow, so a graph of a
+function that is not constant is a hypersurface of contact type which is not obtained from
+$`S\cdot M` by that flow. -/
 theorem range_liouvilleGraph_vectorBundleEulerField_cosphereBundle_eq_iff (hf : ∀ s, 0 < f s)
     {c : ℝ} (hc : 0 < c) :
     range (liouvilleGraph (vectorBundleEulerField I) (Subtype.val : cosphereBundle I M → _) f) =
@@ -241,10 +250,11 @@ theorem range_liouvilleGraph_vectorBundleEulerField_cosphereBundle_eq_iff (hf : 
     rw [liouvilleGraph_vectorBundleEulerField_cosphereBundle (hf _), h, ← hz]
     exact mk_norm_smul_normalize z
 
-/-- **The region bounded by the Liouville graph is the sublevel set `K < 1`.** For `f > 1`, the
-region bounded by the Liouville graph of `f` over the unit codisc bundle `D*M`, that is `D*M`
-together with the covectors `eᵗ s` with `s ∈ S*M` and `t < log f(s)`, is the set of covectors with
-`K(z) < 1`: the zero section together with the covectors with `‖z‖ < f(z / ‖z‖)`. -/
+/-- *The region bounded by the Liouville graph is the sublevel set $`K < 1`.* For $`f > 1`, the
+region bounded by the Liouville graph of {lean}`f` over the unit codisc bundle $`D\cdot M`, that is
+$`D\cdot M` together with the covectors $`e^t s` with $`s \in S\cdot M` and $`t < \log f(s)`, is the
+set of covectors with $`K(z) < 1`: the zero section together with the covectors with
+$`\|z\| < f(z / \|z\|)`. -/
 theorem cosphereGraphFunction_lt_one_iff (hf : ∀ s, 1 < f s) :
     cosphereGraphFunction f z < 1 ↔
       z ∈ liouvilleGraphRegion (vectorBundleEulerField I) (codiscBundle I M)
@@ -272,7 +282,7 @@ theorem cosphereGraphFunction_lt_one_iff (hf : ∀ s, 1 < f s) :
         cosphereGraphFunction_coe, ← div_eq_mul_inv, div_lt_one hfs]
       exact (Real.lt_log_iff_exp_lt hfs).1 ht
 
-/-- For `f > 1`, the sublevel set `K < 1` contains the unit codisc bundle. -/
+/-- For $`f > 1`, the sublevel set $`K < 1` contains the unit codisc bundle. -/
 theorem codiscBundle_subset_setOf_cosphereGraphFunction_lt_one (hf : ∀ s, 1 < f s) :
     codiscBundle I M ⊆ {z | cosphereGraphFunction f z < 1} :=
   fun _ hz ↦ (cosphereGraphFunction_lt_one_iff hf).2 (subset_liouvilleGraphRegion hz)
@@ -286,7 +296,7 @@ section Smooth
 variable [FiniteDimensional ℝ E] [I.Boundaryless] [IsManifold I ∞ M]
   [IsContMDiffRiemannianBundle I ∞ E (fun x : M ↦ TangentSpace I x)]
 
-/-- **The defining function is smooth off the zero section**, for a smooth `f` without zeros. -/
+/-- *The defining function is smooth off the zero section*, for a smooth {lean}`f` without zeros. -/
 theorem contMDiffAt_cosphereGraphFunction
     (hf : ContMDiff 𝓘(ℝ, Fin (finrank ℝ (E × (E →L[ℝ] ℝ)) - 1) → ℝ) 𝓘(ℝ) ∞ f)
     (hf₀ : ∀ s, f s ≠ 0) (hz : z.snd ≠ 0) :
@@ -307,9 +317,9 @@ theorem contMDiffAt_cosphereGraphFunction
       (((hf.comp (contMDiff_normalize_cosphereBundle hval hq)) q).inv₀ (hf₀ _))
   exact contMDiffAt_subtype_iff.1 (hK ⟨z, mem_punctured.2 hz⟩)
 
-/-- **The defining function along the radial field.** At a covector `z ≠ 0` the differential of
-`K` sends the radial field `p ∂_p` to `K(z)`, since `K` is homogeneous of degree one in the
-fibres. -/
+/-- *The defining function along the radial field.* At a covector $`z \ne 0` the differential of
+$`K` sends the radial field $`p \partial_p` to $`K(z)`, since $`K` is homogeneous of degree one in
+the fibres. -/
 theorem mfderiv_cosphereGraphFunction_vectorBundleEulerField
     (hf : ContMDiff 𝓘(ℝ, Fin (finrank ℝ (E × (E →L[ℝ] ℝ)) - 1) → ℝ) 𝓘(ℝ) ∞ f)
     (hf₀ : ∀ s, f s ≠ 0) (hz : z.snd ≠ 0) :
@@ -327,8 +337,8 @@ theorem mfderiv_cosphereGraphFunction_vectorBundleEulerField
   -- `toSpanSingleton ℝ v` sends `1` to `1 • v`, read in the tangent spaces of `ℝ`.
   exact one_smul ℝ _
 
-/-- **Covectors other than zero are regular points of the defining function**, for a smooth `f`
-without zeros: its differential sends the radial field to `K(z) = ‖z‖ / f(z / ‖z‖) ≠ 0`. -/
+/-- *Covectors other than zero are regular points of the defining function*, for a smooth {lean}`f`
+without zeros: its differential sends the radial field to $`K(z) = \|z\| / f(z / \|z\|) \ne 0`. -/
 theorem isRegularPoint_cosphereGraphFunction
     (hf : ContMDiff 𝓘(ℝ, Fin (finrank ℝ (E × (E →L[ℝ] ℝ)) - 1) → ℝ) 𝓘(ℝ) ∞ f)
     (hf₀ : ∀ s, f s ≠ 0) (hz : z.snd ≠ 0) :
@@ -343,8 +353,8 @@ theorem isRegularPoint_cosphereGraphFunction
   rw [map_smul, mfderiv_cosphereGraphFunction_vectorBundleEulerField hf hf₀ hz]
   exact div_mul_cancel₀ _ hK
 
-/-- **Every nonzero value is a regular value of the defining function**, for a smooth `f` without
-zeros; in particular its level `1`, the Liouville graph of `f > 0`, is a regular level. -/
+/-- *Every nonzero value is a regular value of the defining function*, for a smooth {lean}`f`
+without zeros; in particular its level $`1`, the Liouville graph of $`f > 0`, is a regular level. -/
 theorem isRegularValue_cosphereGraphFunction
     (hf : ContMDiff 𝓘(ℝ, Fin (finrank ℝ (E × (E →L[ℝ] ℝ)) - 1) → ℝ) 𝓘(ℝ) ∞ f)
     (hf₀ : ∀ s, f s ≠ 0) {c : ℝ} (hc : c ≠ 0) :
@@ -376,9 +386,10 @@ variable [FiniteDimensional ℝ E] [I.Boundaryless] [IsManifold I ∞ M]
 
 variable [CompactSpace M] [T2Space M]
 
-/-- **The defining function of a Liouville graph over `S*M` is `K`.** Outside the unit codisc
-bundle, the defining function `r / f` of the Liouville graph of `f` over the unit cosphere bundle,
-with `r` the radial coordinate of the completion `T*M`, is `K(z) = ‖z‖ / f(z / ‖z‖)`. -/
+/-- *The defining function of a Liouville graph over $`S\cdot M` is $`K`.* Outside the unit codisc
+bundle, the defining function $`r / f` of the Liouville graph of {lean}`f` over the unit cosphere
+bundle, with $`r` the radial coordinate of the completion $`T\cdot M`, is
+$`K(z) = \|z\| / f(z / \|z\|)`. -/
 theorem liouvilleGraphFunction_codiscBundle [Nonempty (cosphereBundle I M)]
     (hz : z ∉ codiscBundle I M) :
     liouvilleGraphFunction (vectorBundleEulerField I) (codiscBundle I M)
@@ -394,11 +405,12 @@ theorem liouvilleGraphFunction_codiscBundle [Nonempty (cosphereBundle I M)]
   rw [flowOf_vectorBundleEulerField, Real.exp_log hzpos, mk_norm_smul_normalize] at hF
   rw [hF, cosphereGraphFunction_of_snd_ne_zero hz0]
 
-/-- **Closed Reeb orbits of `f · (-λ|S*M)` and closed characteristics of `K = 1`.** Let `f > 1` be
-smooth on the unit cosphere bundle. The Hamiltonian vector field of `K(z) = ‖z‖ / f(z / ‖z‖)` has
-a `T`-periodic orbit on the level `K = 1` exactly when the Reeb vector field of the contact form
-`j^*(-λ) = f · (-λ|S*M)` has a `T`-periodic orbit, where `j` is the Liouville graph of `f`
-(`TauCeti.mpullback_liouvilleGraph_apply`). -/
+/-- *Closed Reeb orbits of $`f \cdot (-\lambda|_{S^*M})` and closed characteristics of $`K = 1`.*
+Let $`f > 1` be smooth on the unit cosphere bundle. The Hamiltonian vector field of
+$`K(z) = \|z\| / f(z / \|z\|)` has a {lean}`T`-periodic orbit on the level $`K = 1` exactly when the
+Reeb vector field of the contact form $`j^*(-\lambda) = f \cdot (-\lambda|_{S^*M})` has a
+{lean}`T`-periodic orbit, where $`j` is the Liouville graph of {lean}`f`
+({name}`TauCeti.mpullback_liouvilleGraph_apply`). -/
 theorem exists_periodic_hamiltonianVectorField_cosphereGraphFunction_iff
     [Nonempty (cosphereBundle I M)]
     (hf : ContMDiff 𝓘(ℝ, Fin (finrank ℝ (E × (E →L[ℝ] ℝ)) - 1) → ℝ) 𝓘(ℝ) ∞ f)
@@ -442,18 +454,18 @@ theorem exists_periodic_hamiltonianVectorField_cosphereGraphFunction_iff
       (hloc _ (hF _ (hlev τ))).hamiltonianVectorField_eq _).1 hδ
   · rw [← liouvilleGraphFunction_codiscBundle (hF _ (hlev τ)), hlev τ]
 
-/-- **Corollary E of Barraud–Damian–Humilière–Oancea on the unit cosphere bundle, from the
-closed characteristics of the graphs.** Let `M` be a compact Riemannian manifold without boundary
-and `β` a smooth one-form on its unit cosphere bundle with the same kernel as `-λ|S*M`. Thus `β`
-is contact, with either coorientation. There is a smooth `f > 1` on `S*M` such that if the
-hypersurface `{z | ‖z‖ = f(z / ‖z‖)}`, the level `1` of `K(z) = ‖z‖ / f(z / ‖z‖)`, is the regular
-level `K'⁻¹(c)` of a `C²` function `K'` and carries a closed characteristic contractible in some
-set, then `β` has a closed Reeb orbit `γ` whose loop in `S*M`, run at another speed, is
-contractible in `T*M`.
+/-- *Corollary E of Barraud–Damian–Humilière–Oancea on the unit cosphere bundle, from the closed
+characteristics of the graphs.* Let {lean}`M` be a compact Riemannian manifold without boundary and
+{lean}`β` a smooth one-form on its unit cosphere bundle with the same kernel as $`-\lambda|_{S^*M}`.
+Thus {lean}`β` is contact, with either coorientation. There is a smooth $`f > 1` on $`S\cdot M` such
+that if the hypersurface $`\{z \mid \|z\| = f(z / \|z\|)\}`, the level $`1` of
+$`K(z) = \|z\| / f(z / \|z\|)`, is the regular level $`K'^{-1}(c)` of a $`C^2` function $`K'` and
+carries a closed characteristic contractible in some set, then {lean}`β` has a closed Reeb orbit
+$`\gamma` whose loop in $`S\cdot M`, run at another speed, is contractible in $`T\cdot M`.
 
-The contact-type step reaches only the constant multiples of `-λ|S*M`, whose graphs are the
-cosphere bundles of other radii
-(`TauCeti.CotangentBundle.range_liouvilleGraph_vectorBundleEulerField_cosphereBundle_eq_iff`);
+The contact-type step reaches only the constant multiples of $`-\lambda|_{S^*M}`, whose graphs are
+the cosphere bundles of other radii
+({name}`TauCeti.CotangentBundle.range_liouvilleGraph_vectorBundleEulerField_cosphereBundle_eq_iff`);
 the graphs of functions that are not constant reach every other contact form defining the same
 contact structure. -/
 theorem exists_one_lt_forall_exists_isMIntegralCurve_reebVectorField_cosphereBundle

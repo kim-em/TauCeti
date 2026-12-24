@@ -16,55 +16,65 @@ import TauCeti.Analysis.Normed.Module.FiniteDimension
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.Composition
 import TauCeti.Geometry.Manifold.VectorBundle.SectionAlongMap.Regularity
 import TauCeti.Geometry.Symplectic.Darboux.Momenta
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Action–angle coordinates on the cotangent bundle of a torus
 
-Let `p > 0` and let `Tⁿ = ι → AddCircle p` be the torus, with coordinate time forms `dθ_j`
-(`TauCeti.torusTimeForm`). Its cotangent bundle `T*Tⁿ` is the model of the Liouville–Arnold
-theorem: a covector `ξ` over `[θ]` is determined by its **actions** `I_j = ξ(e_j)`, its values on
-the coordinate vectors, and then `ξ = ∑ j, I_j dθ_j`. This file studies the corresponding map
+Let $`p > 0` and let $`T^n = \iota \to \operatorname{AddCircle}(p)` be the torus, with coordinate
+time forms $`d\theta_j` ({name}`TauCeti.torusTimeForm`). Its cotangent bundle $`T\cdot T^n` is the
+model of the Liouville–Arnold theorem: a covector $`\xi` over $`[\theta]` is determined by its
+*actions* $`I_j = \xi(e_j)`, its values on the coordinate vectors, and then
+$`\xi = \sum_j I_j \, d\theta_j`. This file studies the corresponding map
 
-`κ : ℝ^ι × ℝ^ι → T*Tⁿ`, `κ(θ, I) = ∑ j, I_j dθ_j` at `[θ]`
+$`\kappa : \mathbb{R}^{\iota} \times \mathbb{R}^{\iota} \to T\cdot T^n`,
+$`\kappa(\theta, I) = \sum_j I_j \, d\theta_j` at $`[\theta]`
 
-(`TauCeti.CotangentBundle.actionAngleCover`), which reads a covector in angle coordinates
-`θ ∈ ℝ^ι`, defined modulo `p ℤ^ι`, and action coordinates `I ∈ ℝ^ι`.
+({forward}`TauCeti.CotangentBundle.actionAngleCover`), which reads a covector in angle coordinates
+$`\theta \in \mathbb{R}^{\iota}`, defined modulo $`p \mathbb{Z}^{\iota}`, and action coordinates
+$`I \in \mathbb{R}^{\iota}`.
 
-* The actions `I_j = ξ(e_j)` of a covector (`TauCeti.CotangentBundle.torusActions`) of `κ(θ, I)`
-  are `I` (`TauCeti.CotangentBundle.torusActions_actionAngleCover`), and a covector is determined
-  by its base point and its actions (`TauCeti.CotangentBundle.ext_torusActions`).
-* `κ` is surjective, and `κ(θ, I) = κ(θ', I')` exactly when `I' = I` and `θ' - θ ∈ p ℤ^ι`
-  (`TauCeti.CotangentBundle.surjective_actionAngleCover`,
-  `TauCeti.CotangentBundle.actionAngleCover_eq_actionAngleCover_iff`). Hence the linear motion
-  `t ↦ κ(θ + t a, I)` has period `T` exactly when `T a ∈ p ℤ^ι`
-  (`TauCeti.CotangentBundle.periodic_actionAngleCover_add_smul_iff`).
-* `κ` is smooth, and it pulls the Liouville form `λ` back to `∑ j, I_j dθ_j`
-  (`TauCeti.CotangentBundle.mpullback_liouvilleForm_actionAngleCover_apply`) and the canonical
-  symplectic form `ω = -dλ` back to `∑ j, dθ_j ∧ dI_j`
-  (`TauCeti.CotangentBundle.eval₂_symplecticForm_mfderiv_actionAngleCover`). In particular the
-  covectors with zero angles over any smooth family of actions pull `ω` back to zero
-  (`TauCeti.CotangentBundle.mpullback_actionAngleCover_zero_comp_symplecticForm`).
-* Since `∑ j, dθ_j ∧ dI_j` is nondegenerate, `κ` is a local diffeomorphism
-  (`TauCeti.CotangentBundle.isLocalDiffeomorph_actionAngleCover`). Hence the action map is smooth
-  (`TauCeti.CotangentBundle.contMDiff_torusActions`), since its composite with `κ` is the
-  projection `(θ, I) ↦ I`, and a submersion
-  (`TauCeti.CotangentBundle.surjective_mfderiv_torusActions`).
-* Hence, without lifting the angles, `ω(ξ, η) = dθ(ξ) ⬝ᵥ dI(η) - dθ(η) ⬝ᵥ dI(ξ)` for the
-  differentials `dθ` of the projection to the torus and `dI` of the actions
-  (`TauCeti.CotangentBundle.eval₂_symplecticForm_eq_dotProduct_sub`).
-* Every covector is `κ(θ, I)` with angles in the fundamental domain `[0, p)^ι`
-  (`TauCeti.CotangentBundle.exists_mem_pi_Ico_actionAngleCover_eq`), so the action map is proper
-  (`TauCeti.CotangentBundle.isProperMap_torusActions`).
+* The actions $`I_j = \xi(e_j)` of a covector ({forward}`TauCeti.CotangentBundle.torusActions`) of
+  $`\kappa(\theta, I)` are $`I` ({forward}`TauCeti.CotangentBundle.torusActions_actionAngleCover`),
+  and a covector is determined by its base point and its actions
+  ({forward}`TauCeti.CotangentBundle.ext_torusActions`).
+* $`\kappa` is surjective, and $`\kappa(\theta, I) = \kappa(\theta', I')` exactly when $`I' = I` and
+  $`\theta' - \theta \in p \mathbb{Z}^{\iota}`
+  ({forward}`TauCeti.CotangentBundle.surjective_actionAngleCover`,
+  {forward}`TauCeti.CotangentBundle.actionAngleCover_eq_actionAngleCover_iff`). Hence the linear
+  motion $`t \mapsto \kappa(\theta + t a, I)` has period $`T` exactly when
+  $`T a \in p \mathbb{Z}^{\iota}`
+  ({forward}`TauCeti.CotangentBundle.periodic_actionAngleCover_add_smul_iff`).
+* $`\kappa` is smooth, and it pulls the Liouville form $`\lambda` back to $`\sum_j I_j \, d\theta_j`
+  ({forward}`TauCeti.CotangentBundle.mpullback_liouvilleForm_actionAngleCover_apply`) and the
+  canonical symplectic form $`\omega = -d\lambda` back to $`\sum_j d\theta_j \wedge dI_j`
+  ({forward}`TauCeti.CotangentBundle.eval₂_symplecticForm_mfderiv_actionAngleCover`). In particular
+  the covectors with zero angles over any smooth family of actions pull $`\omega` back to zero
+  ({forward}`TauCeti.CotangentBundle.mpullback_actionAngleCover_zero_comp_symplecticForm`).
+* Since $`\sum_j d\theta_j \wedge dI_j` is nondegenerate, $`\kappa` is a local diffeomorphism
+  ({forward}`TauCeti.CotangentBundle.isLocalDiffeomorph_actionAngleCover`). Hence the action map is
+  smooth ({forward}`TauCeti.CotangentBundle.contMDiff_torusActions`), since its composite with
+  $`\kappa` is the projection $`(\theta, I) \mapsto I`, and a submersion
+  ({forward}`TauCeti.CotangentBundle.surjective_mfderiv_torusActions`).
+* Hence, without lifting the angles,
+  $`\omega(\xi, \eta) = d\theta(\xi) \cdot dI(\eta) - d\theta(\eta) \cdot dI(\xi)` for the
+  differentials $`d\theta` of the projection to the torus and $`dI` of the actions
+  ({forward}`TauCeti.CotangentBundle.eval₂_symplecticForm_eq_dotProduct_sub`).
+* Every covector is $`\kappa(\theta, I)` with angles in the fundamental domain $`[0, p)^{\iota}`
+  ({forward}`TauCeti.CotangentBundle.exists_mem_pi_Ico_actionAngleCover_eq`), so the action map is
+  proper ({forward}`TauCeti.CotangentBundle.isProperMap_torusActions`).
 
-So `(θ mod p, I)` are global coordinates on `T*Tⁿ` in which `ω = ∑ j, dθ_j ∧ dI_j`. These are the
-coordinates in which the Liouville–Arnold theorem states its normal form near a compact regular
-level of an integrable system.
+So $`(\theta \bmod p, I)` are global coordinates on $`T\cdot T^n` in which
+$`\omega = \sum_j d\theta_j \wedge dI_j`. These are the coordinates in which the Liouville–Arnold
+theorem states its normal form near a compact regular level of an integrable system.
 
 ## References
 
-* V. I. Arnold, *Mathematical Methods of Classical Mechanics*, 2nd ed., Graduate Texts in
+* V. I. Arnold, _Mathematical Methods of Classical Mechanics_, 2nd ed., Graduate Texts in
   Mathematics 60, Springer, 1989, Section 50 (action–angle variables).
-* A. Cannas da Silva, *Lectures on Symplectic Geometry*, Lecture Notes in Mathematics 1764,
+* A. Cannas da Silva, _Lectures on Symplectic Geometry_, Lecture Notes in Mathematics 1764,
   Springer, 2001, Section 18.4.
 -/
 
@@ -81,23 +91,24 @@ namespace CotangentBundle
 
 variable (p : ℝ) [Fact (0 < p)] {ι : Type*} [Fintype ι]
 
-/-- The **action–angle covering map** of the cotangent bundle of the torus `ι → AddCircle p`: it
-sends angles `θ` and actions `I` to the covector `∑ j, I_j dθ_j` at the point `[θ]` of the
-torus. -/
+/-- The *action–angle covering map* of the cotangent bundle of the torus {lean}`ι → AddCircle p`: it
+sends angles $`\theta` and actions $`I` to the covector $`\sum_j I_j \, d\theta_j` at the point
+$`[\theta]` of the torus. -/
 def actionAngleCover (x : (ι → ℝ) × (ι → ℝ)) :
     CotangentBundle (ModelWithCorners.pi fun _ : ι ↦ 𝓘(ℝ)) (ι → AddCircle p) :=
   TotalSpace.mk' ((ι → ℝ) →L[ℝ] ℝ) (fun i ↦ (x.1 i : AddCircle p))
     (∑ j, x.2 j • SmoothForm.degreeOneEquiv (torusTimeForm (fun _ ↦ p) j)
       (fun i ↦ (x.1 i : AddCircle p)))
 
-/-- The action–angle covering map lies over the covering map `θ ↦ [θ]` of the torus. -/
+/-- The action–angle covering map lies over the covering map $`\theta \mapsto [\theta]` of the
+torus. -/
 @[simp]
 theorem proj_actionAngleCover (x : (ι → ℝ) × (ι → ℝ)) :
     (actionAngleCover p x).proj = fun i ↦ (x.1 i : AddCircle p) :=
   (rfl)
 
-/-- The covector `κ(θ, I)` evaluates a tangent vector `v : ι → ℝ` of the torus as
-`∑ j, I_j * v_j`. -/
+/-- The covector $`\kappa(\theta, I)` evaluates a tangent vector $`v : \iota \to \mathbb{R}` of the
+torus as $`\sum_j I_j \cdot v_j`. -/
 @[simp]
 theorem actionAngleCover_snd_apply (x : (ι → ℝ) × (ι → ℝ)) (v : ι → ℝ) :
     (actionAngleCover p x).snd v = ∑ j, x.2 j * v j := by
@@ -110,34 +121,34 @@ theorem actionAngleCover_snd_apply (x : (ι → ℝ) × (ι → ℝ)) (v : ι �
   -- Definitionally `w = v`, and `•` on `ℝ` is `*`.
   rfl
 
-/-- The **actions** of a covector `ξ` of the torus `ι → AddCircle p`: its values `ξ(e_j)` on the
-coordinate vectors. -/
+/-- The *actions* of a covector $`\xi` of the torus {lean}`ι → AddCircle p`: its values $`\xi(e_j)`
+on the coordinate vectors. -/
 def torusActions [DecidableEq ι]
     (z : CotangentBundle (ModelWithCorners.pi fun _ : ι ↦ 𝓘(ℝ)) (ι → AddCircle p)) : ι → ℝ :=
   fun j ↦ z.snd (Pi.single j 1)
 
-/-- The `j`-th action of a covector is its value on the `j`-th coordinate vector. -/
+/-- The {lean}`j`-th action of a covector is its value on the {lean}`j`-th coordinate vector. -/
 theorem torusActions_apply [DecidableEq ι]
     (z : CotangentBundle (ModelWithCorners.pi fun _ : ι ↦ 𝓘(ℝ)) (ι → AddCircle p)) (j : ι) :
     torusActions p z j = z.snd (Pi.single j 1) :=
   (rfl)
 
-/-- **The actions of `κ(θ, I)` are `I`.** The covector `κ(θ, I)` takes the value `I_j` on the
-`j`-th coordinate vector of the torus. -/
+/-- *The actions of $`\kappa(\theta, I)` are $`I`.* The covector $`\kappa(\theta, I)` takes the
+value $`I_j` on the $`j`-th coordinate vector of the torus. -/
 @[simp]
 theorem torusActions_actionAngleCover [DecidableEq ι] (x : (ι → ℝ) × (ι → ℝ)) :
     torusActions p (actionAngleCover p x) = x.2 :=
   funext fun j ↦ by simp [torusActions_apply, Pi.single_apply]
 
-/-- In action–angle coordinates the action map is the projection `(θ, I) ↦ I`. -/
+/-- In action–angle coordinates the action map is the projection $`(\theta, I) \mapsto I`. -/
 @[simp]
 theorem torusActions_comp_actionAngleCover [DecidableEq ι] :
     torusActions p ∘ actionAngleCover (ι := ι) p = Prod.snd :=
   funext (torusActions_actionAngleCover p)
 
-/-- **The fibres of the action–angle covering map.** Two pairs of angles and actions give the same
+/-- *The fibres of the action–angle covering map.* Two pairs of angles and actions give the same
 covector exactly when they have the same actions and their angles differ by an element of
-`p ℤ^ι`. -/
+$`p \mathbb{Z}^{\iota}`. -/
 theorem actionAngleCover_eq_actionAngleCover_iff {x y : (ι → ℝ) × (ι → ℝ)} :
     actionAngleCover p x = actionAngleCover p y ↔
       y.2 = x.2 ∧ ∃ m : ι → ℤ, y.1 = x.1 + fun i ↦ m i * p := by
@@ -160,7 +171,7 @@ theorem actionAngleCover_eq_actionAngleCover_iff {x y : (ι → ℝ) × (ι → 
       ((congrArg (fun I : ι → ℝ ↦ ∑ j, I j * v j) h2.symm).trans
         (actionAngleCover_snd_apply p y v).symm)
 
-/-- The action–angle covering map is periodic in the angles, with period `p` in each angle. -/
+/-- The action–angle covering map is periodic in the angles, with period {lean}`p` in each angle. -/
 theorem actionAngleCover_add_intCast_mul (θ I : ι → ℝ) (m : ι → ℤ) :
     actionAngleCover p ((θ + fun i ↦ m i * p), I) = actionAngleCover p (θ, I) :=
   ((actionAngleCover_eq_actionAngleCover_iff p).2 ⟨rfl, -m, by
@@ -168,9 +179,10 @@ theorem actionAngleCover_add_intCast_mul (θ I : ι → ℝ) (m : ι → ℤ) :
     simp only [Pi.add_apply, Pi.neg_apply, Int.cast_neg]
     ring⟩)
 
-/-- **Periods of a linear motion on an invariant torus.** The motion `t ↦ κ(θ + t a, I)` with
-frequencies `a` has period `T` exactly when `T a ∈ p ℤ^ι`, that is, when over the time `T` every
-angle turns a whole number of times around its circle. -/
+/-- *Periods of a linear motion on an invariant torus.* The motion
+$`t \mapsto \kappa(\theta + t a, I)` with frequencies {lean}`a` has period {lean}`T` exactly when
+$`T a \in p \mathbb{Z}^{\iota}`, that is, when over the time {lean}`T` every angle turns a whole
+number of times around its circle. -/
 theorem periodic_actionAngleCover_add_smul_iff (θ I a : ι → ℝ) (T : ℝ) :
     Periodic (fun t ↦ actionAngleCover p (θ + t • a, I)) T ↔
       ∃ m : ι → ℤ, ∀ j, T * a j = m j * p := by
@@ -187,7 +199,7 @@ theorem periodic_actionAngleCover_add_smul_iff (θ I a : ι → ℝ) (T : ℝ) :
     simp only
     rw [this, actionAngleCover_add_intCast_mul]
 
-/-- The action–angle covering map only depends on the angles modulo `p`: angles with the same
+/-- The action–angle covering map only depends on the angles modulo {lean}`p`: angles with the same
 classes in the torus give the same covector. -/
 theorem actionAngleCover_congr_coe {θ θ' : ι → ℝ}
     (h : (fun i ↦ (θ i : AddCircle p)) = fun i ↦ (θ' i : AddCircle p)) (I : ι → ℝ) :
@@ -195,8 +207,8 @@ theorem actionAngleCover_congr_coe {θ θ' : ι → ℝ}
   CotangentBundle.ext h fun v ↦
     (actionAngleCover_snd_apply p (θ, I) v).trans (actionAngleCover_snd_apply p (θ', I) v).symm
 
-/-- **The action–angle covering map is surjective.** Every covector of the torus is `∑ j, I_j dθ_j`
-at some `[θ]`, its actions being `I`. -/
+/-- *The action–angle covering map is surjective.* Every covector of the torus is
+$`\sum_j I_j \, d\theta_j` at some $`[\theta]`, its actions being $`I`. -/
 theorem surjective_actionAngleCover :
     Surjective (actionAngleCover (ι := ι) p) := by
   classical
@@ -213,7 +225,7 @@ theorem surjective_actionAngleCover :
   -- `z.2` is a covector on the tangent space, a type synonym of `ι → ℝ`.
   rfl
 
-/-- **A covector of the torus is determined by its base point and its actions.** -/
+/-- *A covector of the torus is determined by its base point and its actions.* -/
 theorem ext_torusActions [DecidableEq ι]
     {z w : CotangentBundle (ModelWithCorners.pi fun _ : ι ↦ 𝓘(ℝ)) (ι → AddCircle p)}
     (hproj : z.proj = w.proj) (h : torusActions p z = torusActions p w) : z = w := by
@@ -223,7 +235,7 @@ theorem ext_torusActions [DecidableEq ι]
   exact CotangentBundle.ext hproj fun v ↦ (actionAngleCover_snd_apply p x v).trans
     ((congrArg (fun I : ι → ℝ ↦ ∑ j, I j * v j) h).trans (actionAngleCover_snd_apply p y v).symm)
 
-/-- **The action–angle covering map is smooth.** -/
+/-- *The action–angle covering map is smooth.* -/
 theorem contMDiff_actionAngleCover :
     ContMDiff 𝓘(ℝ, (ι → ℝ) × (ι → ℝ))
       ((ModelWithCorners.pi fun _ : ι ↦ 𝓘(ℝ)).prod 𝓘(ℝ, (ι → ℝ) →L[ℝ] ℝ)) ∞
@@ -237,9 +249,9 @@ theorem contMDiff_actionAngleCover :
     (ContinuousLinearMap.snd ℝ (ι → ℝ) (ι → ℝ))).contMDiff.smul_totalSpace
     ((SmoothForm.degreeOneEquiv (torusTimeForm (fun _ ↦ p) j)).contMDiff.comp hb)
 
-/-- **The tautological form in action–angle coordinates.** The action–angle covering map pulls the
-Liouville form `λ` back to `∑ j, I_j dθ_j`: at `(θ, I)` it evaluates a tangent vector `(a, b)` as
-`∑ j, I_j * a_j`. -/
+/-- *The tautological form in action–angle coordinates.* The action–angle covering map pulls the
+Liouville form $`\lambda` back to $`\sum_j I_j \, d\theta_j`: at $`(\theta, I)` it evaluates a
+tangent vector $`(a, b)` as $`\sum_j I_j \cdot a_j`. -/
 theorem mpullback_liouvilleForm_actionAngleCover_apply (x : (ι → ℝ) × (ι → ℝ))
     (v : Fin 1 → TangentSpace 𝓘(ℝ, (ι → ℝ) × (ι → ℝ)) x) :
     mpullback 𝓘(ℝ, (ι → ℝ) × (ι → ℝ))
@@ -259,8 +271,8 @@ theorem mpullback_liouvilleForm_actionAngleCover_apply (x : (ι → ℝ) × (ι 
       (((contMDiff_actionAngleCover p) x).mdifferentiableAt (by simp)),
     hb, actionAngleCover_snd_apply]
 
-/-- The one-form `(θ, I) ↦ ∑ j, I_j dθ_j` on `ℝ^ι × ℝ^ι`, as a continuous linear function of the
-point. -/
+/-- The one-form $`(\theta, I) \mapsto \sum_j I_j \, d\theta_j` on
+$`\mathbb{R}^{\iota} \times \mathbb{R}^{\iota}`, as a continuous linear function of the point. -/
 private def actionAngleLiouvilleCLM :
     ((ι → ℝ) × (ι → ℝ)) →L[ℝ] (((ι → ℝ) × (ι → ℝ)) [⋀^Fin 1]→L[ℝ] ℝ) :=
   (ContinuousAlternatingMap.ofSubsingletonLIE (𝕜 := ℝ) (E := (ι → ℝ) × (ι → ℝ)) (F := ℝ)
@@ -276,12 +288,13 @@ private theorem actionAngleLiouvilleCLM_apply (x : (ι → ℝ) × (ι → ℝ))
     actionAngleLiouvilleCLM x v = ∑ j, x.2 j * (v 0).1 j := by
   simp [actionAngleLiouvilleCLM, mul_comm]
 
-/-- The one-form `(θ, I) ↦ ∑ j, I_j dθ_j` on `ℝ^ι × ℝ^ι`, as a form on the model space. -/
+/-- The one-form $`(\theta, I) \mapsto \sum_j I_j \, d\theta_j` on
+$`\mathbb{R}^{\iota} \times \mathbb{R}^{\iota}`, as a form on the model space. -/
 private def actionAngleLiouville : RoughForm 𝓘(ℝ, (ι → ℝ) × (ι → ℝ)) ((ι → ℝ) × (ι → ℝ)) ℝ 1 :=
   fun x ↦ actionAngleLiouvilleCLM x
 
-/-- Evaluated on a fixed vector, the one-form `∑ j, I_j dθ_j` is the linear function
-`(θ, I) ↦ ∑ j, I_j * u_j` of the point. -/
+/-- Evaluated on a fixed vector, the one-form $`\sum_j I_j \, d\theta_j` is the linear function
+$`(\theta, I) \mapsto \sum_j I_j \cdot u_j` of the point. -/
 private theorem hasFDerivAt_actionAngleLiouvilleCLM_apply (u : Fin 1 → (ι → ℝ) × (ι → ℝ))
     (x : (ι → ℝ) × (ι → ℝ)) :
     HasFDerivAt (fun y ↦ actionAngleLiouvilleCLM y u)
@@ -295,7 +308,7 @@ private theorem hasFDerivAt_actionAngleLiouvilleCLM_apply (u : Fin 1 → (ι →
   rw [h]
   exact ContinuousLinearMap.hasFDerivAt _
 
-/-- The exterior derivative of `∑ j, I_j dθ_j` is `∑ j, dI_j ∧ dθ_j`. -/
+/-- The exterior derivative of $`\sum_j I_j \, d\theta_j` is $`\sum_j dI_j \wedge d\theta_j`. -/
 private theorem extDeriv_actionAngleLiouville_apply (x v w : (ι → ℝ) × (ι → ℝ)) :
     extDeriv (E := (ι → ℝ) × (ι → ℝ)) (F := ℝ) actionAngleLiouville x ![v, w] =
       ∑ j, (v.2 j * w.1 j - w.2 j * v.1 j) := by
@@ -304,10 +317,10 @@ private theorem extDeriv_actionAngleLiouville_apply (x v w : (ι → ℝ) × (ι
     (hasFDerivAt_actionAngleLiouvilleCLM_apply _ x).fderiv]
   simp [Fin.removeNth, sub_eq_add_neg, Finset.sum_add_distrib, mul_comm]
 
-/-- **The symplectic form in action–angle coordinates.** The action–angle covering map pulls the
-canonical symplectic form `ω = -dλ` of the cotangent bundle of the torus back to
-`∑ j, dθ_j ∧ dI_j`: on tangent vectors `(a, b)` and `(a', b')` it takes the value
-`∑ j, (a_j * b'_j - a'_j * b_j)`. -/
+/-- *The symplectic form in action–angle coordinates.* The action–angle covering map pulls the
+canonical symplectic form $`\omega = -d\lambda` of the cotangent bundle of the torus back to
+$`\sum_j d\theta_j \wedge dI_j`: on tangent vectors $`(a, b)` and $`(a', b')` it takes the value
+$`\sum_j (a_j \cdot b'_j - a'_j \cdot b_j)`. -/
 theorem eval₂_symplecticForm_mfderiv_actionAngleCover (x : (ι → ℝ) × (ι → ℝ))
     (v w : TangentSpace 𝓘(ℝ, (ι → ℝ) × (ι → ℝ)) x) :
     SmoothBundleForm.eval₂
@@ -339,9 +352,9 @@ theorem eval₂_symplecticForm_mfderiv_actionAngleCover (x : (ι → ℝ) × (ι
   rw [← Finset.sum_neg_distrib]
   exact Finset.sum_congr rfl fun j _ ↦ by ring
 
-/-- **The action–angle covering map is a local diffeomorphism.** Its pullback
-`∑ j, dθ_j ∧ dI_j` of the canonical symplectic form is nondegenerate, so its differential is
-injective, between spaces of the same dimension. -/
+/-- *The action–angle covering map is a local diffeomorphism.* Its pullback
+$`\sum_j d\theta_j \wedge dI_j` of the canonical symplectic form is nondegenerate, so its
+differential is injective, between spaces of the same dimension. -/
 theorem isLocalDiffeomorph_actionAngleCover :
     IsLocalDiffeomorph 𝓘(ℝ, (ι → ℝ) × (ι → ℝ))
       ((ModelWithCorners.pi fun _ : ι ↦ 𝓘(ℝ)).prod 𝓘(ℝ, (ι → ℝ) →L[ℝ] ℝ)) ∞
@@ -367,9 +380,10 @@ variable {F H' B : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [Topologica
   {J : ModelWithCorners ℝ F H'} [TopologicalSpace B] [ChartedSpace H' B] [IsManifold J ∞ B]
   {a : B → ι → ℝ}
 
-/-- **The zero angles are Lagrangian.** For a smooth family of actions `a : B → ℝ^ι`, the map
-`b ↦ κ(0, a(b))` to the covectors with zero angles pulls the canonical symplectic form back to
-zero: along `θ = 0` the form `∑ j, dθ_j ∧ dI_j` vanishes. -/
+/-- *The zero angles are Lagrangian.* For a smooth family of actions
+$`a : B \to \mathbb{R}^{\iota}`, the map $`b \mapsto \kappa(0, a(b))` to the covectors with zero
+angles pulls the canonical symplectic form back to zero: along $`\theta = 0` the form
+$`\sum_j d\theta_j \wedge dI_j` vanishes. -/
 theorem mpullback_actionAngleCover_zero_comp_symplecticForm (ha : ContMDiff J 𝓘(ℝ, ι → ℝ) ∞ a) :
     SmoothForm.mpullback (actionAngleCover p ∘ fun b ↦ ((0 : ι → ℝ), a b))
       ((contMDiff_actionAngleCover p).comp (contMDiff_const.prodMk_space ha))
@@ -402,7 +416,7 @@ theorem contMDiff_torusActions [DecidableEq ι] :
   exact contMDiff_iff_contDiff.2 contDiff_snd
 
 /-- The action map of the cotangent bundle of the torus is a submersion: its composite with the
-action–angle covering map is the projection `(θ, I) ↦ I`. -/
+action–angle covering map is the projection $`(\theta, I) \mapsto I`. -/
 theorem surjective_mfderiv_torusActions [DecidableEq ι]
     (z : CotangentBundle (ModelWithCorners.pi fun _ : ι ↦ 𝓘(ℝ)) (ι → AddCircle p)) :
     Surjective (mfderiv ((ModelWithCorners.pi fun _ : ι ↦ 𝓘(ℝ)).prod 𝓘(ℝ, (ι → ℝ) →L[ℝ] ℝ))
@@ -417,7 +431,8 @@ theorem surjective_mfderiv_torusActions [DecidableEq ι]
   exact fun w ↦ ⟨(0, w), rfl⟩
 
 /-- Along the action–angle covering map the differential of the projection to the torus reads the
-angle component: `dθ(dκ (a, b)) = a`, since `proj ∘ κ` is `θ ↦ [θ]` after `(θ, I) ↦ θ`. -/
+angle component: $`d\theta(d\kappa(a, b)) = a`, since $`\operatorname{proj} \circ \kappa` is
+$`\theta \mapsto [\theta]` after $`(\theta, I) \mapsto \theta`. -/
 theorem mfderiv_proj_mfderiv_actionAngleCover (x : (ι → ℝ) × (ι → ℝ))
     (w : TangentSpace 𝓘(ℝ, (ι → ℝ) × (ι → ℝ)) x) :
     mfderiv ((ModelWithCorners.pi fun _ : ι ↦ 𝓘(ℝ)).prod 𝓘(ℝ, (ι → ℝ) →L[ℝ] ℝ))
@@ -432,7 +447,7 @@ theorem mfderiv_proj_mfderiv_actionAngleCover (x : (ι → ℝ) × (ι → ℝ))
     (ContinuousLinearMap.fst ℝ (ι → ℝ) (ι → ℝ)).hasMFDerivAt).mfderiv w
 
 /-- Along the action–angle covering map the differential of the actions reads the action
-component: `dI(dκ (a, b)) = b`, since `I ∘ κ` is `(θ, I) ↦ I`. -/
+component: $`dI(d\kappa(a, b)) = b`, since $`I \circ \kappa` is $`(\theta, I) \mapsto I`. -/
 theorem mfderiv_torusActions_mfderiv_actionAngleCover [DecidableEq ι] (x : (ι → ℝ) × (ι → ℝ))
     (w : TangentSpace 𝓘(ℝ, (ι → ℝ) × (ι → ℝ)) x) :
     mfderiv ((ModelWithCorners.pi fun _ : ι ↦ 𝓘(ℝ)).prod 𝓘(ℝ, (ι → ℝ) →L[ℝ] ℝ))
@@ -447,10 +462,11 @@ theorem mfderiv_torusActions_mfderiv_actionAngleCover [DecidableEq ι] (x : (ι 
   exact (DFunLike.congr_fun (ContinuousLinearMap.snd ℝ (ι → ℝ) (ι → ℝ)).hasMFDerivAt.mfderiv
     w).trans (congrFun ContinuousLinearMap.coe_snd' w)
 
-/-- **The canonical symplectic form in angle and action differentials.** On the cotangent bundle
-of the torus, `ω(ξ, η) = dθ(ξ) ⬝ᵥ dI(η) - dθ(η) ⬝ᵥ dI(ξ)`, where `dθ` is the differential of the
-projection to the torus and `dI` that of the actions (`TauCeti.CotangentBundle.torusActions`).
-This is `ω = ∑ j, dθ_j ∧ dI_j` read without choosing real lifts of the angles. -/
+/-- *The canonical symplectic form in angle and action differentials.* On the cotangent bundle of
+the torus, $`\omega(\xi, \eta) = d\theta(\xi) \cdot dI(\eta) - d\theta(\eta) \cdot dI(\xi)`, where
+$`d\theta` is the differential of the projection to the torus and $`dI` that of the actions
+({name}`TauCeti.CotangentBundle.torusActions`). This is $`\omega = \sum_j d\theta_j \wedge dI_j`
+read without choosing real lifts of the angles. -/
 theorem eval₂_symplecticForm_eq_dotProduct_sub [DecidableEq ι]
     (z : CotangentBundle (ModelWithCorners.pi fun _ : ι ↦ 𝓘(ℝ)) (ι → AddCircle p))
     (ξ η : TangentSpace ((ModelWithCorners.pi fun _ : ι ↦ 𝓘(ℝ)).prod 𝓘(ℝ, (ι → ℝ) →L[ℝ] ℝ)) z) :
@@ -489,8 +505,9 @@ section Proper
 
 variable [DecidableEq ι]
 
-/-- **Angles in a fundamental domain.** Every covector `z` of the torus is `κ(θ, I)` for its
-actions `I` and angles `θ` in the fundamental domain `[0, p)^ι` of the lattice `p ℤ^ι`. -/
+/-- *Angles in a fundamental domain.* Every covector {lean}`z` of the torus is $`\kappa(\theta, I)`
+for its actions $`I` and angles $`\theta` in the fundamental domain $`[0, p)^{\iota}` of the lattice
+$`p \mathbb{Z}^{\iota}`. -/
 theorem exists_mem_pi_Ico_actionAngleCover_eq
     (z : CotangentBundle (ModelWithCorners.pi fun _ : ι ↦ 𝓘(ℝ)) (ι → AddCircle p)) :
     ∃ θ ∈ Set.pi Set.univ fun _ : ι ↦ Set.Ico 0 p,
@@ -505,8 +522,8 @@ theorem exists_mem_pi_Ico_actionAngleCover_eq
   conv_rhs => rw [hθ]
   exact (actionAngleCover_add_intCast_mul p _ I _).symm
 
-/-- **The action map is proper.** The covectors of the torus whose actions lie in a compact set
-`K` form a compact set: they are the image of `[0, p]^ι × K` under the action–angle covering
+/-- *The action map is proper.* The covectors of the torus whose actions lie in a compact set $`K`
+form a compact set: they are the image of $`[0, p]^{\iota} \times K` under the action–angle covering
 map. -/
 theorem isProperMap_torusActions : IsProperMap (torusActions (ι := ι) p) := by
   refine isProperMap_iff_isCompact_preimage.2

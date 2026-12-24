@@ -11,36 +11,46 @@ public import TauCeti.LinearAlgebra.Complex.LinearPart
 import Mathlib.Analysis.InnerProductSpace.Dual
 import TauCeti.Analysis.InnerProductSpace.HodgeStar.Kahler.Basic
 import TauCeti.Geometry.Symplectic.Complex.InnerProductSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The antilinear part of a complex-valued functional on an orthogonal complex structure
 
-Let `J` be an orthogonal complex structure on a finite-dimensional real inner product space `E`,
-`e` an orthonormal basis and `L : E → ℂ` a real-linear map. Its complex-antilinear part
-`∂bar L v = (L v + i L (J v)) / 2` (`TauCeti.complexAntilinearPart`, for `J` on `E` and
-multiplication by `i` on `ℂ`) has Hilbert–Schmidt norm `|∂bar L|² = ∑ᵢ |∂bar L eᵢ|²`. Writing the
-real and imaginary parts of `L` as `⟪g₁, ·⟫` and `⟪p, ·⟫`, the vector `d = g₁ + J p` represents
-the real part of `2 ∂bar L`, and `|∂bar L|² = ‖d‖² / 2`
-(`TauCeti.AlmostComplexStructure.sum_norm_sq_complexAntilinearPart`), while its operator norm is
-`‖g₁ + J p‖ / 2` (`TauCeti.AlmostComplexStructure.norm_eq_norm_add_apply_div_two`).
+Let $`J` be an orthogonal complex structure on a finite-dimensional real inner product space $`E`,
+$`e` an orthonormal basis and $`L : E \to \mathbb{C}` a real-linear map. Its complex-antilinear part
+$`\partial\operatorname{bar}(L, v) = (L(v) + i(L, J(v))) / 2`
+({name}`TauCeti.complexAntilinearPart`, for $`J` on $`E` and multiplication by $`i` on
+$`\mathbb{C}`) has Hilbert–Schmidt norm
+$`|\partial\operatorname{bar}(L)|^2 = \sum_i |\partial\operatorname{bar}(L, e_i)|^2`. Writing the
+real and imaginary parts of $`L` as $`\langle g_1, \cdot\rangle` and $`\langle p, \cdot\rangle`, the
+vector $`d = g_1 + J p` represents the real part of $`2 \partial\operatorname{bar}(L)`, and
+$`|\partial\operatorname{bar}(L)|^2 = \|d\|^2 / 2`
+({forward}`TauCeti.AlmostComplexStructure.sum_norm_sq_complexAntilinearPart`), while its operator
+norm is $`\|g_1 + J p\| / 2`
+({forward}`TauCeti.AlmostComplexStructure.norm_eq_norm_add_apply_div_two`).
 
-For `a ∈ ℂ`, the real functional `v ↦ 2 Re (conj a · L v)` is the differential of `|α|²` when
-`L = ∇α` and `a = α`. When `L` is complex-linear, its squared norm is `2 |a|² |L|²`. In general,
-for every `ε > 0`,
+For $`a \in \mathbb{C}`, the real functional
+$`v \mapsto 2 \operatorname{Re}(\operatorname{conj}(a) \cdot L(v))` is the differential of
+$`|\alpha|^2` when $`L = \nabla\alpha` and $`a = \alpha`. When $`L` is complex-linear, its squared
+norm is $`2 |a|^2 |L|^2`. In general, for every $`\varepsilon > 0`,
 
-`2 |a|² ((1 - ε) |L|² - (2 + 18 / ε) |∂bar L|²) ≤ ∑ᵢ (2 Re (conj a · L eᵢ))²`
+$`2 |a|^2 ((1 - \varepsilon) |L|^2 - (2 + 18 / \varepsilon) |\partial\operatorname{bar}(L)|^2) \le \sum_i (2 \operatorname{Re}(\operatorname{conj}(a) \cdot L(e_i)))^2`
 
-(`TauCeti.AlmostComplexStructure.two_mul_norm_sq_mul_sub_le_sum_sq_re`). The defect is bounded by
-`‖d‖` through Cauchy–Schwarz for the Hermitian metric of `J`, applied to the orthogonal pair
-`p`, `J p` (`TauCeti.AlmostComplexStructure.inner_sq_add_inner_sq_le`).
+({forward}`TauCeti.AlmostComplexStructure.two_mul_norm_sq_mul_sub_le_sum_sq_re`). The defect is
+bounded by $`\|d\|` through Cauchy–Schwarz for the Hermitian metric of $`J`, applied to the
+orthogonal pair $`p`, $`J p` ({name}`TauCeti.AlmostComplexStructure.inner_sq_add_inner_sq_le`).
 
 ## Main results
 
-* `TauCeti.AlmostComplexStructure.sum_norm_sq_complexAntilinearPart`: `|∂bar L|² = ‖g₁ + J p‖² / 2`.
-* `TauCeti.AlmostComplexStructure.norm_eq_norm_add_apply_div_two`: the operator norm of `∂bar L` is
-  `‖g₁ + J p‖ / 2`.
-* `TauCeti.AlmostComplexStructure.two_mul_norm_sq_mul_sub_le_sum_sq_re`: the lower bound on
-  `∑ᵢ (2 Re (conj a · L eᵢ))²` in terms of `|L|²` and `|∂bar L|²`.
+* {forward}`TauCeti.AlmostComplexStructure.sum_norm_sq_complexAntilinearPart`:
+  $`|\partial\operatorname{bar}(L)|^2 = \|g_1 + J p\|^2 / 2`.
+* {forward}`TauCeti.AlmostComplexStructure.norm_eq_norm_add_apply_div_two`: the operator norm of
+  $`\partial\operatorname{bar}(L)` is $`\|g_1 + J p\| / 2`.
+* {forward}`TauCeti.AlmostComplexStructure.two_mul_norm_sq_mul_sub_le_sum_sq_re`: the lower bound on
+  $`\sum_i (2 \operatorname{Re}(\operatorname{conj}(a) \cdot L(e_i)))^2` in terms of $`|L|^2` and
+  $`|\partial\operatorname{bar}(L)|^2`.
 -/
 
 public section
@@ -52,8 +62,9 @@ namespace TauCeti.AlmostComplexStructure
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
-/-- The real inequality behind `two_mul_norm_sq_mul_sub_le_sum_sq_re`, in the coordinates
-`D = ‖d‖²`, `P = ‖p‖²`, `m = ⟪d, J p⟫`, `n = ⟪d, p⟫` and `a = x + i y`. -/
+/-- The real inequality behind {forward}`two_mul_norm_sq_mul_sub_le_sum_sq_re`, in the coordinates
+$`D = \|d\|^2`, $`P = \|p\|^2`, $`m = \langle d, J p\rangle`, $`n = \langle d, p\rangle` and
+$`a = x + i y`. -/
 private theorem two_mul_mul_sub_le {x y D P m n ε : ℝ} (hε : 0 < ε) (hD : 0 ≤ D) (hP : 0 ≤ P)
     (hmn : m ^ 2 + n ^ 2 ≤ D * P) :
     2 * (x ^ 2 + y ^ 2) * ((1 - ε) * (D - 2 * m + P + P) - (2 + 18 / ε) * (D / 2)) ≤
@@ -104,8 +115,8 @@ private theorem two_mul_mul_sub_le {x y D P m n ε : ℝ} (hε : 0 < ε) (hD : 0
     ring
   linarith
 
-/-- The complex-antilinear part of `L : E → ℂ`, for `J` on `E` and multiplication by `I` on `ℂ`,
-is `v ↦ (L v + I L (J v)) / 2`. -/
+/-- The complex-antilinear part of $`L : E \to \mathbb{C}`, for {lean}`J` on {lean}`E` and
+multiplication by {name}`I` on $`\mathbb{C}`, is {lean}`fun v => (L v + I * L (J v)) / 2`. -/
 private theorem complexAntilinearPart_apply_eq (J : AlmostComplexStructure E) (L : E →L[ℝ] ℂ)
     (v : E) :
     complexAntilinearPart J.toLinearMap (DistribSMul.toLinearMap ℝ ℂ I) (L : E →ₗ[ℝ] ℂ) v =
@@ -114,10 +125,12 @@ private theorem complexAntilinearPart_apply_eq (J : AlmostComplexStructure E) (L
     DistribSMul.toLinearMap_apply, smul_eq_mul, real_smul, ofReal_inv, ofReal_ofNat]
   ring
 
-/-- **The Hilbert–Schmidt norm of the antilinear part.** If `g₁` and `p` represent the real and
-imaginary parts of `L : E → ℂ`, then the complex-antilinear part `∂bar L v = (L v + i L (J v)) / 2`
-satisfies `∑ᵢ |∂bar L eᵢ|² = ‖g₁ + J p‖² / 2`: the vector `g₁ + J p` represents the real part of
-`2 ∂bar L`, and `p - J g₁ = -J (g₁ + J p)` its imaginary part. -/
+/-- *The Hilbert–Schmidt norm of the antilinear part.* If {lean}`g₁` and {lean}`p` represent the
+real and imaginary parts of $`L : E \to \mathbb{C}`, then the complex-antilinear part
+$`\partial\operatorname{bar}(L, v) = (L(v) + i(L, J(v))) / 2` satisfies
+$`\sum_i |\partial\operatorname{bar}(L, e_i)|^2 = \|g_1 + J p\|^2 / 2`: the vector {lean}`g₁ + J p`
+represents the real part of $`2 \partial\operatorname{bar}(L)`, and {lean}`p - J g₁ = -J (g₁ + J p)`
+its imaginary part. -/
 theorem sum_norm_sq_complexAntilinearPart {ι : Type*} [Fintype ι] {J : AlmostComplexStructure E}
     (hJ : ∀ v w, ⟪J v, J w⟫ = ⟪v, w⟫) (e : OrthonormalBasis ι ℝ E) (L : E →L[ℝ] ℂ) {g₁ p : E}
     (h₁ : ∀ v, ⟪g₁, v⟫ = (L v).re) (h₂ : ∀ v, ⟪p, v⟫ = (L v).im) :
@@ -140,11 +153,12 @@ theorem sum_norm_sq_complexAntilinearPart {ι : Type*} [Fintype ι] {J : AlmostC
   rw [hsum, e.sum_sq_inner_left, e.sum_sq_inner_left, hd', norm_neg, norm_apply hJ]
   ring
 
-/-- **The operator norm of the antilinear part.** If `g₁` and `p` represent the real and imaginary
-parts of `L : E → ℂ`, then a continuous real-linear map `D` with
-`D v = (L v + i L (J v)) / 2`, the complex-antilinear part of `L`, has operator norm
-`‖D‖ = ‖g₁ + J p‖ / 2`. By `TauCeti.AlmostComplexStructure.sum_norm_sq_complexAntilinearPart`, its
-Hilbert–Schmidt norm is therefore `√2` times its operator norm. -/
+/-- *The operator norm of the antilinear part.* If {lean}`g₁` and {lean}`p` represent the real and
+imaginary parts of $`L : E \to \mathbb{C}`, then a continuous real-linear map {lean}`D` with
+$`D(v) = (L(v) + i L(J(v))) / 2`, the complex-antilinear part of {lean}`L`, has operator norm
+{lean}`‖D‖ = ‖g₁ + J p‖ / 2`. By
+{name}`TauCeti.AlmostComplexStructure.sum_norm_sq_complexAntilinearPart`, its Hilbert–Schmidt norm
+is therefore $`\sqrt{2}` times its operator norm. -/
 theorem norm_eq_norm_add_apply_div_two {J : AlmostComplexStructure E}
     (hJ : ∀ v w, ⟪J v, J w⟫ = ⟪v, w⟫) {L : E → ℂ} {g₁ p : E} (h₁ : ∀ v, ⟪g₁, v⟫ = (L v).re)
     (h₂ : ∀ v, ⟪p, v⟫ = (L v).im) {D : E →L[ℝ] ℂ} (hD : ∀ v, D v = (L v + I * L (J v)) / 2) :
@@ -181,14 +195,18 @@ theorem norm_eq_norm_add_apply_div_two {J : AlmostComplexStructure E}
 
 variable [FiniteDimensional ℝ E]
 
-/-- **`2 Re (conj a · L)` against the antilinear part of `L`.** Let `J` be an orthogonal complex
-structure on `E`, `e` an orthonormal basis, `L : E → ℂ` real-linear and `a ∈ ℂ`. Write
-`|L|² = ∑ᵢ |L eᵢ|²` and `|∂bar L|² = ∑ᵢ |∂bar L eᵢ|²`, where `∂bar L v = (L v + i L (J v)) / 2` is
-the complex-antilinear part `TauCeti.complexAntilinearPart`. Then for every `ε > 0`,
+/-- *$`2 \operatorname{Re} (\operatorname{conj}(a) \cdot L)` against the antilinear part of
+{lean}`L`.* Let {lean}`J` be an orthogonal complex structure on {lean}`E`, {lean}`e` an orthonormal
+basis, $`L : E \to \mathbb{C}` real-linear and $`a \in \mathbb{C}`. Write
+$`|L|^2 = \sum_i |L(e_i)|^2` and
+$`|\partial\operatorname{bar}(L)|^2 = \sum_i |\partial\operatorname{bar}(L, e_i)|^2`, where
+$`\partial\operatorname{bar}(L, v) = (L(v) + i(L, J(v))) / 2` is the complex-antilinear part
+{name}`TauCeti.complexAntilinearPart`. Then for every $`\varepsilon > 0`,
 
-`2 |a|² ((1 - ε) |L|² - (2 + 18 / ε) |∂bar L|²) ≤ ∑ᵢ (2 Re (conj a · L eᵢ))²`.
+$`2 |a|^2 ((1 - \varepsilon) |L|^2 - (2 + 18 / \varepsilon) |\partial\operatorname{bar}(L)|^2) \le \sum_i (2 \operatorname{Re}(\operatorname{conj}(a) \cdot L(e_i)))^2`.
 
-For `L = ∇_a α` and `a = α` at a point, the right side is `|∇ |α|²|²`. -/
+For $`L = \nabla_a \alpha` and $`a = \alpha` at a point, the right side is $`|\nabla |\alpha|^2|^2`.
+-/
 theorem two_mul_norm_sq_mul_sub_le_sum_sq_re {ι : Type*} [Fintype ι]
     (J : AlmostComplexStructure E) (hJ : ∀ v w, ⟪J v, J w⟫ = ⟪v, w⟫)
     (e : OrthonormalBasis ι ℝ E) (L : E →L[ℝ] ℂ) (a : ℂ) {ε : ℝ} (hε : 0 < ε) :

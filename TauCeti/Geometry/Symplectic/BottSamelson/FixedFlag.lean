@@ -6,63 +6,72 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Geometry.Symplectic.BottSamelson.Moment
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The torus-fixed flags of the word `121` Bott–Samelson variety
+# The torus-fixed flags of the word $`121` Bott–Samelson variety
 
-Let `X = {(L₁, P, L) | L₁ ⊆ P₀, L₁ ⊆ P, L ⊆ P}` be the Bott–Samelson variety of the word `121`,
-with `L₁, L` lines and `P` a plane in `ℂ³` and `P₀ = span(e₀, e₁)`
-(`TauCeti.BottSamelson.initialPlane`). The torus `T = U(1)³` of diagonal unitaries acts on `ℂ³`;
-its elements are the linear isometries `LinearIsometryEquiv.piLpCongrRight 2 e` for
-`e : Fin 3 → ℂ ≃ₗᵢ[ℂ] ℂ`, which multiply each coordinate by a complex number of norm one. It
-preserves `P₀`, so it acts on `X` by moving each of the three subspaces.
+Let $`X = \{(L_1, P, L) \mid L_1 \subseteq P_0,\ L_1 \subseteq P,\ L \subseteq P\}` be the
+Bott–Samelson variety of the word $`121`, with $`L_1, L` lines and $`P` a plane in $`\mathbb{C}^3`
+and $`P_0 = \operatorname{span}(e_0, e_1)` ({name}`TauCeti.BottSamelson.initialPlane`). The torus
+$`T = U(1)^3` of diagonal unitaries acts on $`\mathbb{C}^3`; its elements are the linear isometries
+{name}`LinearIsometryEquiv.piLpCongrRight` applied to $`2` and $`e` for $`e` of type
+{lean}`Fin 3 → ℂ ≃ₗᵢ[ℂ] ℂ`, which multiply each coordinate by a complex number of norm one. It
+preserves $`P_0`, so it acts on $`X` by moving each of the three subspaces.
 
-This file determines the fixed points and the kernel of this action. A subspace of `ℂ³` is fixed
-by `T` exactly when it is a coordinate subspace (`Submodule.forall_map_piLpCongrRight_eq_iff`), and
-coordinate subspaces are ordered by inclusion of their coordinate sets. So a fixed point of `X` is a
-triple of coordinate sets `(s₁, t, u)` of sizes `1, 2, 1` with `s₁ ⊆ {0, 1}`, `s₁ ⊆ t` and `u ⊆ t`.
-Writing `ij` for the plane `span(eᵢ, eⱼ)` and `eᵢ` for the line spanned by `eᵢ`, there are exactly
-eight of them (`TauCeti.BottSamelson.fixedFlag`):
+This file determines the fixed points and the kernel of this action. A subspace of $`\mathbb{C}^3`
+is fixed by $`T` exactly when it is a coordinate subspace
+({name}`Submodule.forall_map_piLpCongrRight_eq_iff`), and coordinate subspaces are ordered by
+inclusion of their coordinate sets. So a fixed point of $`X` is a triple of coordinate sets
+$`(s_1, t, u)` of sizes $`1, 2, 1` with $`s_1 \subseteq \{0, 1\}`, $`s_1 \subseteq t` and
+$`u \subseteq t`. Writing $`ij` for the plane $`\operatorname{span}(e_i, e_j)` and $`e_i` for the
+line spanned by $`e_i`, there are exactly eight of them ({forward}`TauCeti.BottSamelson.fixedFlag`):
 
-`(e₀, 01, e₀)`, `(e₀, 01, e₁)`, `(e₀, 02, e₀)`, `(e₀, 02, e₂)`,
-`(e₁, 01, e₀)`, `(e₁, 01, e₁)`, `(e₁, 12, e₁)`, `(e₁, 12, e₂)`
+$`(e_0, 01, e_0)`, $`(e_0, 01, e_1)`, $`(e_0, 02, e_0)`, $`(e_0, 02, e_2)`,
+$`(e_1, 01, e_0)`, $`(e_1, 01, e_1)`, $`(e_1, 12, e_1)`, $`(e_1, 12, e_2)`
 
-(`TauCeti.BottSamelson.forall_map_eq_iff_exists_fixedFlag`). They are pairwise distinct, and their
-moment values are, in this order, the eight rows of `TauCeti.BottSamelson.fixedMoment`
-(`TauCeti.BottSamelson.moment_fixedFlag`). So the fixed points keep their labels even for the
-weights `a = c`, where the moment values of `fixedFlag 1` and `fixedFlag 4` coincide (rows `2`
-and `5` of the table in `TauCeti.Geometry.Symplectic.BottSamelson.FixedMoment`, which numbers its
-rows from `1`, so that row `k + 1` is `fixedMoment a b c k`).
+({forward}`TauCeti.BottSamelson.forall_map_eq_iff_exists_fixedFlag`). They are pairwise distinct,
+and their moment values are, in this order, the eight rows of
+{name}`TauCeti.BottSamelson.fixedMoment` ({forward}`TauCeti.BottSamelson.moment_fixedFlag`). So the
+fixed points keep their labels even for the weights $`a = c`, where the moment values of
+{forward_lean (ns := TauCeti.BottSamelson)}`fixedFlag 1` and
+{forward_lean (ns := TauCeti.BottSamelson)}`fixedFlag 4` coincide (rows $`2` and $`5` of the table
+in {module}`TauCeti.Geometry.Symplectic.BottSamelson.FixedMoment`, which numbers its rows from $`1`,
+so that row $`k + 1` is {forward_lean (ns := TauCeti.BottSamelson)}`fixedMoment a b c k`).
 
-The kernel of the action is the diagonal circle: a diagonal unitary fixes every point of `X` exactly
-when its three entries agree (`TauCeti.BottSamelson.forall_map_eq_iff_forall_eq`). Scalars fix every
-subspace. Conversely, `X` contains the points `(e₀, 0j, span(e₀ + eⱼ))` for `j = 1, 2`, and a
-diagonal unitary fixing the line `span(e₀ + eⱼ)` has equal `0`-th and `j`-th entries. Thus the
-effective torus `T / U(1)` has dimension two, matching the affine trace plane
-`x + y + z = a + 2b + c` in which the moment map takes its values
-(`TauCeti.BottSamelson.sum_moment`).
+The kernel of the action is the diagonal circle: a diagonal unitary fixes every point of $`X`
+exactly when its three entries agree ({forward}`TauCeti.BottSamelson.forall_map_eq_iff_forall_eq`).
+Scalars fix every subspace. Conversely, $`X` contains the points
+$`(e_0, 0j, \operatorname{span}(e_0 + e_j))` for $`j = 1, 2`, and a diagonal unitary fixing the line
+$`\operatorname{span}(e_0 + e_j)` has equal $`0`-th and $`j`-th entries. Thus the effective torus
+$`T / U(1)` has dimension two, matching the affine trace plane $`x + y + z = a + 2b + c` in which
+the moment map takes its values ({name}`TauCeti.BottSamelson.sum_moment`).
 
 ## Main definitions
 
-* `TauCeti.BottSamelson.fixedFlagCoords`: the coordinate sets of the eight fixed flags.
-* `TauCeti.BottSamelson.fixedFlag`: the eight fixed flags, as triples of coordinate subspaces.
+* {forward}`TauCeti.BottSamelson.fixedFlagCoords`: the coordinate sets of the eight fixed flags.
+* {forward}`TauCeti.BottSamelson.fixedFlag`: the eight fixed flags, as triples of coordinate
+  subspaces.
 
 ## Main results
 
-* `TauCeti.BottSamelson.fixedFlag_mem`: each fixed flag satisfies the rank and incidence conditions
-  of `X`.
-* `TauCeti.BottSamelson.map_fixedFlag`: each fixed flag is fixed by the torus.
-* `TauCeti.BottSamelson.forall_map_eq_iff_exists_fixedFlag`: a point of `X` is fixed by the torus
-  exactly when it is one of the eight fixed flags.
-* `TauCeti.BottSamelson.fixedFlag_injective`: the eight fixed flags are distinct.
-* `TauCeti.BottSamelson.moment_fixedFlag`: the moment value of `fixedFlag k` is
-  `fixedMoment a b c k`.
-* `TauCeti.BottSamelson.forall_map_eq_iff_forall_eq`: the kernel of the torus action on `X` is the
-  diagonal circle.
+* {forward}`TauCeti.BottSamelson.fixedFlag_mem`: each fixed flag satisfies the rank and incidence
+  conditions of $`X`.
+* {forward}`TauCeti.BottSamelson.map_fixedFlag`: each fixed flag is fixed by the torus.
+* {forward}`TauCeti.BottSamelson.forall_map_eq_iff_exists_fixedFlag`: a point of $`X` is fixed by
+  the torus exactly when it is one of the eight fixed flags.
+* {forward}`TauCeti.BottSamelson.fixedFlag_injective`: the eight fixed flags are distinct.
+* {forward}`TauCeti.BottSamelson.moment_fixedFlag`: the moment value of
+  {forward_lean (ns := TauCeti.BottSamelson)}`fixedFlag k` is
+  {forward_lean (ns := TauCeti.BottSamelson)}`fixedMoment a b c k`.
+* {forward}`TauCeti.BottSamelson.forall_map_eq_iff_forall_eq`: the kernel of the torus action on
+  $`X` is the diagonal circle.
 
 ## References
 
-* L. Escobar, *Brick manifolds and toric varieties of brick polytopes*, Electron. J. Combin. 23
+* L. Escobar, _Brick manifolds and toric varieties of brick polytopes_, Electron. J. Combin. 23
   (2016), §3.2 and §4.1 (Bott–Samelson varieties inside products of Grassmannians, and their torus
   fixed points).
 -/
@@ -75,22 +84,23 @@ namespace TauCeti.BottSamelson
 
 open Module Set Submodule
 
-/-- The coordinate sets `(s₁, t, u)` of the eight torus-fixed flags of the Bott–Samelson variety of
-the word `121`: `fixedFlag k` is the triple of coordinate subspaces spanned by the `eᵢ` with
-`i` in `s₁`, `t` and `u` respectively. They are ordered as the rows of `fixedMoment`. -/
+/-- The coordinate sets $`(s_1, t, u)` of the eight torus-fixed flags of the Bott–Samelson variety
+of the word $`121`: {forward_lean}`fixedFlag k` is the triple of coordinate subspaces spanned by the
+$`e_i` with $`i` in $`s_1`, $`t` and $`u` respectively. They are ordered as the rows of
+{name}`fixedMoment`. -/
 def fixedFlagCoords : Fin 8 → Finset (Fin 3) × Finset (Fin 3) × Finset (Fin 3) :=
   ![({0}, {0, 1}, {0}), ({0}, {0, 1}, {1}), ({0}, {0, 2}, {0}), ({0}, {0, 2}, {2}),
     ({1}, {0, 1}, {0}), ({1}, {0, 1}, {1}), ({1}, {1, 2}, {1}), ({1}, {1, 2}, {2})]
 
-/-- The coordinate sets of the eight fixed flags, listed in the order of `fixedMoment`. -/
+/-- The coordinate sets of the eight fixed flags, listed in the order of {name}`fixedMoment`. -/
 theorem fixedFlagCoords_def :
     fixedFlagCoords =
       ![({0}, {0, 1}, {0}), ({0}, {0, 1}, {1}), ({0}, {0, 2}, {0}), ({0}, {0, 2}, {2}),
         ({1}, {0, 1}, {0}), ({1}, {0, 1}, {1}), ({1}, {1, 2}, {1}), ({1}, {1, 2}, {2})] :=
   (rfl)
 
-/-- The eight torus-fixed flags `(L₁, P, L)` of the Bott–Samelson variety of the word `121`: the
-triples of coordinate subspaces with coordinate sets `fixedFlagCoords k`. -/
+/-- The eight torus-fixed flags $`(L_1, P, L)` of the Bott–Samelson variety of the word $`121`: the
+triples of coordinate subspaces with coordinate sets {lean}`fixedFlagCoords k`. -/
 def fixedFlag (k : Fin 8) :
     Submodule ℂ (EuclideanSpace ℂ (Fin 3)) × Submodule ℂ (EuclideanSpace ℂ (Fin 3)) ×
       Submodule ℂ (EuclideanSpace ℂ (Fin 3)) :=
@@ -98,7 +108,8 @@ def fixedFlag (k : Fin 8) :
     span ℂ ((fun i ↦ EuclideanSpace.single i (1 : ℂ)) '' ((fixedFlagCoords k).2.1 : Set (Fin 3))),
     span ℂ ((fun i ↦ EuclideanSpace.single i (1 : ℂ)) '' ((fixedFlagCoords k).2.2 : Set (Fin 3))))
 
-/-- The fixed flag `fixedFlag k` is the triple of coordinate subspaces of `fixedFlagCoords k`. -/
+/-- The fixed flag {lean}`fixedFlag k` is the triple of coordinate subspaces of
+{lean}`fixedFlagCoords k`. -/
 theorem fixedFlag_def (k : Fin 8) :
     fixedFlag k =
       (span ℂ ((fun i ↦ EuclideanSpace.single i (1 : ℂ)) '' ((fixedFlagCoords k).1 : Set (Fin 3))),
@@ -108,8 +119,9 @@ theorem fixedFlag_def (k : Fin 8) :
           ((fixedFlagCoords k).2.2 : Set (Fin 3)))) :=
   (rfl)
 
-/-- The triples of coordinate sets of sizes `1, 2, 1` satisfying the incidences `s₁ ⊆ {0, 1}`,
-`s₁ ⊆ t` and `u ⊆ t` are exactly the coordinate sets of the fixed flags. -/
+/-- The triples of coordinate sets of sizes $`1, 2, 1` satisfying the incidences
+{lean}`s₁ ⊆ {0, 1}`, $`s_1 \subseteq t` and $`u \subseteq t` are exactly the coordinate sets of the
+fixed flags. -/
 theorem exists_fixedFlagCoords_eq_iff (s₁ t u : Finset (Fin 3)) :
     (∃ k, fixedFlagCoords k = (s₁, t, u)) ↔
       s₁.card = 1 ∧ t.card = 2 ∧ u.card = 1 ∧ s₁ ⊆ {0, 1} ∧ s₁ ⊆ t ∧ u ⊆ t := by
@@ -127,7 +139,7 @@ theorem fixedFlag_injective : Function.Injective fixedFlag := by
   have hinj := (span_image_single_injective (𝕜 := ℂ) (ι := Fin 3)).comp Finset.coe_injective
   exact fixedFlagCoords_injective (Prod.ext (hinj h.1) (Prod.ext (hinj h.2.1) (hinj h.2.2)))
 
-/-- The rank and incidence conditions of the coordinate subspaces with coordinate sets `s₁, t, u`
+/-- The rank and incidence conditions of the coordinate subspaces with coordinate sets $`s_1, t, u`
 are those of the sets. -/
 private theorem span_image_single_mem_iff (s₁ t u : Finset (Fin 3)) :
     (finrank ℂ (span ℂ ((fun i ↦ EuclideanSpace.single i (1 : ℂ)) '' (s₁ : Set (Fin 3)))) = 1 ∧
@@ -143,8 +155,8 @@ private theorem span_image_single_mem_iff (s₁ t u : Finset (Fin 3)) :
   simp only [finrank_span_image_single, span_image_single_le_span_image_single_iff,
     Finset.coe_subset]
 
-/-- Each fixed flag `(L₁, P, L)` is a point of the Bott–Samelson variety of the word `121`: a line
-`L₁ ⊆ P₀`, a plane `P ⊇ L₁` and a line `L ⊆ P`. -/
+/-- Each fixed flag $`(L_1, P, L)` is a point of the Bott–Samelson variety of the word $`121`: a
+line $`L_1 \subseteq P_0`, a plane $`P \supseteq L_1` and a line $`L \subseteq P`. -/
 theorem fixedFlag_mem (k : Fin 8) :
     finrank ℂ (fixedFlag k).1 = 1 ∧ finrank ℂ (fixedFlag k).2.1 = 2 ∧
       finrank ℂ (fixedFlag k).2.2 = 1 ∧ (fixedFlag k).1 ≤ initialPlane ∧
@@ -165,9 +177,10 @@ theorem map_fixedFlag (k : Fin 8) (e : Fin 3 → ℂ ≃ₗᵢ[ℂ] ℂ) :
   ⟨map_piLpCongrRight_span_image_single e _, map_piLpCongrRight_span_image_single e _,
     map_piLpCongrRight_span_image_single e _⟩
 
-/-- **The torus-fixed points of the word `121` Bott–Samelson variety.** A point `(L₁, P, L)` of the
-variety, a line `L₁ ⊆ P₀`, a plane `P ⊇ L₁` and a line `L ⊆ P`, is fixed by the diagonal unitary
-group exactly when it is one of the eight flags `fixedFlag k`. -/
+/-- *The torus-fixed points of the word $`121` Bott–Samelson variety.* A point $`(L_1, P, L)` of the
+variety, a line $`L_1 \subseteq P_0`, a plane $`P \supseteq L_1` and a line $`L \subseteq P`, is
+fixed by the diagonal unitary group exactly when it is one of the eight flags
+{forward_lean}`fixedFlag k`. -/
 theorem forall_map_eq_iff_exists_fixedFlag {L₁ P L : Submodule ℂ (EuclideanSpace ℂ (Fin 3))}
     (hL₁ : finrank ℂ L₁ = 1) (hP : finrank ℂ P = 2) (hL : finrank ℂ L = 1)
     (h₁ : L₁ ≤ initialPlane) (hL₁P : L₁ ≤ P) (hLP : L ≤ P) :
@@ -211,7 +224,7 @@ theorem forall_map_eq_iff_exists_fixedFlag {L₁ P L : Submodule ℂ (EuclideanS
     have hmap := map_fixedFlag k e
     rwa [hk] at hmap
 
-/-- The moment value of `fixedFlag k` is `fixedMoment a b c k`. -/
+/-- The moment value of {lean}`fixedFlag k` is {lean}`fixedMoment a b c k`. -/
 @[simp]
 theorem moment_fixedFlag (a b c : ℝ) (k : Fin 8) :
     moment a b c (fixedFlag k).1 (fixedFlag k).2.1 (fixedFlag k).2.2 = fixedMoment a b c k := by
@@ -219,8 +232,8 @@ theorem moment_fixedFlag (a b c : ℝ) (k : Fin 8) :
   simp only [fixedFlag, moment_apply, projectorDiagonal_span_single]
   fin_cases k <;> fin_cases i <;> simp [fixedFlagCoords_def, fixedMoment_def]
 
-/-- **The kernel of the torus action on the word `121` Bott–Samelson variety is the diagonal
-circle.** A diagonal unitary fixes every point `(L₁, P, L)` of the variety exactly when its three
+/-- *The kernel of the torus action on the word $`121` Bott–Samelson variety is the diagonal
+circle.* A diagonal unitary fixes every point $`(L_1, P, L)` of the variety exactly when its three
 entries agree. -/
 theorem forall_map_eq_iff_forall_eq (e : Fin 3 → ℂ ≃ₗᵢ[ℂ] ℂ) :
     (∀ L₁ P L : Submodule ℂ (EuclideanSpace ℂ (Fin 3)), finrank ℂ L₁ = 1 → finrank ℂ P = 2 →

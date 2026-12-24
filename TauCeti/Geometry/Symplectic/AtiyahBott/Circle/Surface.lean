@@ -7,51 +7,59 @@ module
 
 public import TauCeti.Geometry.Manifold.SmoothSingular.DeRham.Betti
 public import TauCeti.Geometry.Symplectic.AtiyahBott.Circle.Moduli
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Flat circle connections over a closed oriented surface of genus `g`
+# Flat circle connections over a closed oriented surface of genus $`g`
 
-Let `M` be a closed connected oriented surface, that is a compact connected Hausdorff smooth
-surface without boundary with an orientation, of topological genus
-`g = TauCeti.RiemannSurface.genus M`. The flat connections `d + i a` on the trivial circle bundle
-over `M` are the closed real `1`-forms `a`, and their gauge orbits form the group
-`H¹_dR(M) / 2π H¹(M; ℤ)` (`TauCeti.flatCircleModuliEquiv`), a torus `(ℝ / 2πℤ)^b` of dimension
-`b = dim H¹_dR(M)` (`TauCeti.flatCircleModuliTorusEquiv`). On a closed oriented surface
-`b = 2g` (`TauCeti.Manifold.Orientation.finrank_deRhamCohomology_one_eq_two_mul_genus`), so the
-moduli space of flat `U(1)`-connections over `M` is the torus
+Let $`M` be a closed connected oriented surface, that is a compact connected Hausdorff smooth
+surface without boundary with an orientation, of topological genus $`g`, given by
+{name}`TauCeti.RiemannSurface.genus` of $`M`. The flat connections $`d + i a` on the trivial circle
+bundle over $`M` are the closed real $`1`-forms $`a`, and their gauge orbits form the group
+$`H^1_{dR}(M) / 2\pi H^1(M; \mathbb{Z})` ({name}`TauCeti.flatCircleModuliEquiv`), a torus
+$`(\mathbb{R} / 2\pi\mathbb{Z})^b` of dimension $`b = \dim H^1_{dR}(M)`
+({name}`TauCeti.flatCircleModuliTorusEquiv`). On a closed oriented surface $`b = 2g`
+({name}`TauCeti.Manifold.Orientation.finrank_deRhamCohomology_one_eq_two_mul_genus`), so the moduli
+space of flat $`U(1)`-connections over $`M` is the torus
 
-`(ℝ / 2πℤ)^(2g)`
+$`(\mathbb{R} / 2\pi\mathbb{Z})^{2g}`
 
-(`TauCeti.surfaceFlatCircleHolonomyEquiv`), whose coordinates are the holonomies, the periods `∮ a`
-modulo `2π`, around `2g` integral homology classes
-(`TauCeti.surfaceFlatCircleHolonomyEquiv_mk_apply`). For the torus `g = 1`
-(`TauCeti.RiemannSurface.genus_torus`), and the moduli space is the two-torus of
-`TauCeti.Geometry.Symplectic.AtiyahBott.Circle.Torus`. The factor `2π` matters: the lattice
-`2π H¹(M; ℤ)` is the set of classes with holonomy one, and a lattice `H¹(M; ℤ)` would identify
-connections with different holonomies.
+({forward}`TauCeti.surfaceFlatCircleHolonomyEquiv`), whose coordinates are the holonomies, the
+periods $`\oint a` modulo $`2\pi`, around $`2g` integral homology classes
+({forward}`TauCeti.surfaceFlatCircleHolonomyEquiv_mk_apply`). For the torus $`g = 1`
+({name}`TauCeti.RiemannSurface.genus_torus`), and the moduli space is the two-torus of
+{module -checked}`TauCeti.Geometry.Symplectic.AtiyahBott.Circle.Torus`. The factor $`2\pi` matters:
+the lattice $`2\pi H^1(M; \mathbb{Z})` is the set of classes with holonomy one, and a lattice
+$`H^1(M; \mathbb{Z})` would identify connections with different holonomies.
 
-The other two cohomology groups of the deformation complex `Ω⁰ → Ω¹ → Ω²` of a flat connection,
-which for the abelian group `U(1)` is the de Rham complex, are lines: `H⁰_dR(M) = ℝ`
-(`TauCeti.finrank_deRhamCohomology_zero`) is the Lie algebra of the constant gauge
-transformations, which form the stabilizer of every connection
-(`TauCeti.circleGaugeAction_apply_eq_self_iff`), so the gauge action is not effective; and
-`H²_dR(M) = ℝ` (`TauCeti.finrank_deRhamCohomology_top`), so the full second cohomology does not
-vanish. The tangent space `H¹_dR(M)` of the moduli torus carries the reduced Atiyah–Bott form
-(`TauCeti.deRhamCohomology.atiyahBottForm`), a symplectic form on this space of dimension `2g`.
+The other two cohomology groups of the deformation complex $`\Omega^0 \to \Omega^1 \to \Omega^2` of
+a flat connection, which for the abelian group $`U(1)` is the de Rham complex, are lines:
+$`H^0_{dR}(M) = \mathbb{R}` ({name}`TauCeti.finrank_deRhamCohomology_zero`) is the Lie algebra of
+the constant gauge transformations, which form the stabilizer of every connection
+({name}`TauCeti.circleGaugeAction_apply_eq_self_iff`), so the gauge action is not effective; and
+$`H^2_{dR}(M) = \mathbb{R}`
+({name (scope := "TauCeti.Geometry.Manifold.DeRham.Integration.Bijective")}`TauCeti.finrank_deRhamCohomology_top`),
+so the full second cohomology does not vanish. The tangent space $`H^1_{dR}(M)` of the moduli torus
+carries the reduced Atiyah–Bott form
+({name (scope := "TauCeti.Geometry.Symplectic.AtiyahBott.Circle.Reduced")}`TauCeti.deRhamCohomology.atiyahBottForm`),
+a symplectic form on this space of dimension $`2g`.
 
 The equivalence is one of additive groups; no topology or smooth structure on the moduli space is
 constructed here.
 
 ## Main definitions
 
-* `TauCeti.surfaceFlatCircleHolonomyEquiv`: the flat circle connections over a closed connected
-  oriented surface of genus `g`, modulo gauge, are the torus `(ℝ / 2πℤ)^(2g)`.
+* {forward}`TauCeti.surfaceFlatCircleHolonomyEquiv`: the flat circle connections over a closed
+  connected oriented surface of genus $`g`, modulo gauge, are the torus
+  $`(\mathbb{R} / 2\pi\mathbb{Z})^{2g}`.
 
 ## References
 
-* M. F. Atiyah and R. Bott, *The Yang–Mills equations over Riemann surfaces*, Philos. Trans.
-  Roy. Soc. London Ser. A 308 (1983), 523–615, §6 (the torus of flat `U(1)`-connections over a
-  surface of genus `g`).
+* M. F. Atiyah and R. Bott, _The Yang–Mills equations over Riemann surfaces_, Philos. Trans.
+  Roy. Soc. London Ser. A 308 (1983), 523–615, §6 (the torus of flat $`U(1)`-connections over a
+  surface of genus $`g`).
 -/
 
 public section
@@ -67,11 +75,12 @@ variable {M E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensio
   [TopologicalSpace M] [T2Space M] [CompactSpace M] [PathConnectedSpace M] [ChartedSpace E M]
   [IsManifold 𝓘(ℝ, E) ∞ M]
 
-/-- **Flat circle connections over a closed oriented surface of genus `g` form the torus
-`(ℝ / 2πℤ)^(2g)`.** On a compact connected Hausdorff smooth surface `M` without boundary with an
-orientation, the holonomies around `2g` integral homology classes identify the gauge orbits of flat
-connections on the trivial circle bundle with `(ℝ / 2πℤ)^(2g)`, for the topological genus `g` of
-`M`. The equivalence is one of additive groups. -/
+/-- *Flat circle connections over a closed oriented surface of genus $`g` form the torus
+$`(\mathbb{R} / 2\pi\mathbb{Z})^{2g}`.* On a compact connected Hausdorff smooth surface {lean}`M`
+without boundary with an orientation, the holonomies around $`2g` integral homology classes identify
+the gauge orbits of flat connections on the trivial circle bundle with
+$`(\mathbb{R} / 2\pi\mathbb{Z})^{2g}`, for the topological genus $`g` of {lean}`M`. The equivalence
+is one of additive groups. -/
 def surfaceFlatCircleHolonomyEquiv (o : TauCeti.Manifold.Orientation 𝓘(ℝ, E) M (Fin 2))
     (hn : finrank ℝ E = 2) :
     haveI := FiniteCWType.of_isManifold M 𝓘(ℝ, E)
@@ -82,10 +91,10 @@ def surfaceFlatCircleHolonomyEquiv (o : TauCeti.Manifold.Orientation 𝓘(ℝ, E
   (flatCircleModuliTorusEquiv 𝓘(ℝ, E) M).trans (LinearEquiv.funCongrLeft ℤ (AddCircle (2 * π))
     (finCongr (o.finrank_deRhamCohomology_one_eq_two_mul_genus hn).symm)).toAddEquiv
 
-/-- The torus coordinates of the gauge orbit of `d + i a` over a closed oriented surface are the
-periods of `a` modulo `2π` on `2g` integral homology classes: the integral homology classes
-`TauCeti.deRhamCohomology.integralHomologyClass` of the moduli torus
-`TauCeti.flatCircleModuliTorusEquiv`, indexed through `dim H¹_dR(M) = 2g`. -/
+/-- The torus coordinates of the gauge orbit of $`d + i a` over a closed oriented surface are the
+periods of {lean}`a` modulo $`2\pi` on $`2g` integral homology classes: the integral homology
+classes {name}`TauCeti.deRhamCohomology.integralHomologyClass` of the moduli torus
+{name}`TauCeti.flatCircleModuliTorusEquiv`, indexed through $`\dim H^1_{dR}(M) = 2g`. -/
 @[simp]
 theorem surfaceFlatCircleHolonomyEquiv_mk_apply
     (o : TauCeti.Manifold.Orientation 𝓘(ℝ, E) M (Fin 2)) (hn : finrank ℝ E = 2)

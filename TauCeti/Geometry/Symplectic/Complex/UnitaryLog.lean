@@ -9,29 +9,35 @@ public import Mathlib.Analysis.Normed.Algebra.Exponential
 public import TauCeti.Geometry.Symplectic.Complex.InnerProductSpace
 import TauCeti.Analysis.InnerProductSpace.BorelCalculus.Unitary
 import TauCeti.Analysis.Normed.Operator.Exponential
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Logarithms of unitary maps of an orthogonal complex structure
 
-Let `J` be an orthogonal complex structure on a finite-dimensional real inner product space `V`.
-A real-linear isometry `C` of `V` commuting with `J` is a unitary map of the Hermitian space
-`(V, J)`, so it has a logarithm in the unitary Lie algebra: `C = exp L` for a skew-adjoint `L`
-commuting with `J` (`TauCeti.AlmostComplexStructure.exists_exp_eq_of_commute`). It is the
-real-linear map underlying `i H` for the self-adjoint logarithm `H` of `C`
-(`Unitary.exp_I_smul_borelArg`), on the complex inner product space `J.complexInnerProductSpace`.
+Let $`J` be an orthogonal complex structure on a finite-dimensional real inner product space $`V`. A
+real-linear isometry $`C` of $`V` commuting with $`J` is a unitary map of the Hermitian space
+$`(V, J)`, so it has a logarithm in the unitary Lie algebra: $`C = \exp L` for a skew-adjoint $`L`
+commuting with $`J` ({forward}`TauCeti.AlmostComplexStructure.exists_exp_eq_of_commute`). It is the
+real-linear map underlying $`i H` for the self-adjoint logarithm $`H` of $`C`
+({name}`Unitary.exp_I_smul_borelArg`), on the complex inner product space
+{name (scope := "TauCeti.Geometry.Symplectic.Complex.InnerProductSpace")}`TauCeti.AlmostComplexStructure.complexInnerProductSpace`
+of $`J`.
 
-A map `C` commuting with `J` and preserving the form `⟪J ·, ·⟫` is such an isometry
-(`TauCeti.AlmostComplexStructure.norm_map_of_commute`, in
-`TauCeti/Geometry/Symplectic/Complex/InnerProductSpace.lean`). The maps `exp (t L)` of a
-skew-adjoint `L` are isometries (`LinearMap.IsSkewAdjoint.apply_exp_apply_exp`, for the
-inner product as a bilinear form), commuting with `J` when `L` does, and joining `1` to `C`.
-Correcting a path of complex frames by them removes a unitary monodromy `C`, which is how unitary
-frames along a periodic orbit are made compatible with the return map
-(`TauCeti.exists_unitary_frame`).
+A map $`C` commuting with $`J` and preserving the form $`\langle J \cdot, \cdot \rangle` is such an
+isometry ({name}`TauCeti.AlmostComplexStructure.norm_map_of_commute`, in
+{module}`TauCeti.Geometry.Symplectic.Complex.InnerProductSpace`). The maps $`\exp(t(L))` of a
+skew-adjoint $`L` are isometries
+({name (scope := "TauCeti.Analysis.SpecialFunctions.Exponential.BilinForm")}`LinearMap.IsSkewAdjoint.apply_exp_apply_exp`,
+for the inner product as a bilinear form), commuting with $`J` when $`L` does, and joining $`1` to
+$`C`. Correcting a path of complex frames by them removes a unitary monodromy $`C`, which is how
+unitary frames along a periodic orbit are made compatible with the return map
+({name (scope := "TauCeti.Geometry.Symplectic.JHolomorphic.OrbitTorus.Trivialization")}`TauCeti.exists_unitary_frame`).
 
 ## References
 
-* B. C. Hall, *Lie Groups, Lie Algebras, and Representations*, second edition, Springer GTM 222,
+* B. C. Hall, _Lie Groups, Lie Algebras, and Representations_, second edition, Springer GTM 222,
   2015, Chapter 2 (the matrix exponential and the unitary group).
 -/
 
@@ -47,9 +53,9 @@ variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDim
 
 namespace AlmostComplexStructure
 
-/-- **Unitary logarithm.** For an orthogonal complex structure `J` on a finite-dimensional real
-inner product space, every isometry `C` commuting with `J` is `exp L` for a skew-adjoint real
-map `L` commuting with `J`. -/
+/-- *Unitary logarithm.* For an orthogonal complex structure {lean}`J` on a finite-dimensional real
+inner product space, every isometry {lean}`C` commuting with {lean}`J` is $`\exp L` for a
+skew-adjoint real map $`L` commuting with {lean}`J`. -/
 theorem exists_exp_eq_of_commute (J : AlmostComplexStructure V) (hJ : ∀ v, ‖J v‖ = ‖v‖)
     {C : V →L[ℝ] V} (hC : ∀ v, ‖C v‖ = ‖v‖) (hCJ : ∀ v, C (J v) = J (C v)) :
     ∃ L : V →L[ℝ] V, (∀ v, L (J v) = J (L v)) ∧ (∀ v w, ⟪L v, w⟫ = -⟪v, L w⟫) ∧

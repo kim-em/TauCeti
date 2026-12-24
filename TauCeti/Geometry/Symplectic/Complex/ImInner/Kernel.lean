@@ -9,46 +9,55 @@ public import Mathlib.Analysis.InnerProductSpace.Adjoint
 public import TauCeti.Analysis.InnerProductSpace.Positive.MetricChange.Basic
 public import TauCeti.Geometry.Symplectic.Complex.ImInner.Basic
 public import TauCeti.Geometry.Symplectic.Standard.Compatible
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lagrangian kernels as images of a coordinate Lagrangian
 
-Let `G` be a finite-dimensional complex inner product space with its symplectic form
-`Im ⟪·, ·⟫_ℂ` (`TauCeti.imInnerSymplecticForm`), and `F` a finite-dimensional real inner product
-space. For a continuous family `B y : G → F` of surjective real-linear maps whose kernels
-`Λ y = ker B y` are Lagrangian, this file moves the coordinate Lagrangian `0 × F` of the standard
-symplectic space `(F × F, ω₀)`, with `ω₀((a, b), (c, d)) = ⟪a, d⟫ - ⟪b, c⟫`
-(`TauCeti.stdSymplecticForm`), onto the kernels by a continuous family of linear symplectic
-isomorphisms `A y : F × F ≃ G` (`TauCeti.exists_continuous_map_range_inr_eq_ker_of_isLagrangian`).
+Let $`G` be a finite-dimensional complex inner product space with its symplectic form
+$`\operatorname{Im} \langle \cdot, \cdot \rangle_{\mathbb{C}}`
+({name}`TauCeti.imInnerSymplecticForm`), and $`F` a finite-dimensional real inner product space. For
+a continuous family $`B y : G \to F` of surjective real-linear maps whose kernels
+$`\Lambda y = \ker B y` are Lagrangian, this file moves the coordinate Lagrangian $`0 \times F` of
+the standard symplectic space $`(F \times F, \omega_0)`, with
+$`\omega_0((a, b), (c, d)) = \langle a, d \rangle - \langle b, c \rangle`
+({name}`TauCeti.stdSymplecticForm`), onto the kernels by a continuous family of linear symplectic
+isomorphisms $`A y : F \times F \simeq G`
+({forward}`TauCeti.exists_continuous_map_range_inr_eq_ker_of_isLagrangian`).
 
-The construction is explicit. The adjoint `B y†` for the real inner product `Re ⟪·, ·⟫_ℂ` is
-injective, with range orthogonal to `Λ y`; since `Λ y` is Lagrangian, its real orthogonal complement
-is `i Λ y` (`TauCeti.isLagrangian_imInnerSymplecticForm_iff_orthogonal_eq`). Normalizing `B y†` by
-the metric change transport of the inner product it pulls back to `F`
-(`ContinuousLinearMap.metricChangeTransport`, here `(B y B y†)^(-1/2)`) gives a real isometry
-`R y : F → G` onto `i Λ y`, on whose range the imaginary part of `⟪·, ·⟫_ℂ` vanishes. Then
+The construction is explicit. The adjoint $`B y^{\dagger}` for the real inner product
+$`\operatorname{Re} \langle \cdot, \cdot \rangle_{\mathbb{C}}` is injective, with range orthogonal
+to $`\Lambda y`; since $`\Lambda y` is Lagrangian, its real orthogonal complement is $`i \Lambda y`
+({name}`TauCeti.isLagrangian_imInnerSymplecticForm_iff_orthogonal_eq`). Normalizing $`B y^{\dagger}`
+by the metric change transport of the inner product it pulls back to $`F`
+({name}`ContinuousLinearMap.metricChangeTransport`, here $`(B y B y^{\dagger})^{-1/2}`) gives a real
+isometry $`R y : F \to G` onto $`i \Lambda y`, on whose range the imaginary part of
+$`\langle \cdot, \cdot \rangle_{\mathbb{C}}` vanishes. Then
 
-`A y (a, b) = R y a + i R y b`
+$`A y(a, b) = R y(a) + i R y(b)`
 
-is symplectic, and carries `0 × F` onto `i i Λ y = Λ y`. Both the adjoint and the metric change
-transport depend continuously on their input, so `A` is continuous whenever `B` is. No topology on
-the parameter space is needed.
+is symplectic, and carries $`0 \times F` onto $`i i \Lambda y = \Lambda y`. Both the adjoint and the
+metric change transport depend continuously on their input, so $`A` is continuous whenever $`B` is.
+No topology on the parameter space is needed.
 
 This is the linear step in which a symplectic frame along a family of Lagrangian subspaces, given as
 kernels, is adapted to them. For the vertical tangent spaces of a cotangent bundle, the kernels of
 the differential of the projection, see
-`TauCeti.CotangentBundle.exists_isSymplecticFrame_map_eq_ker_mfderiv_proj`.
+{name (scope := "TauCeti.Geometry.Symplectic.Cotangent.Bundle.ConleyZehnder")}`TauCeti.CotangentBundle.exists_isSymplecticFrame_map_eq_ker_mfderiv_proj`.
 
 ## Main results
 
-* `TauCeti.exists_continuous_map_range_inr_eq_ker_of_isLagrangian`: a continuous family of
+* {forward}`TauCeti.exists_continuous_map_range_inr_eq_ker_of_isLagrangian`: a continuous family of
   surjections with Lagrangian kernels has a continuous family of linear symplectic isomorphisms
-  from `(F × F, ω₀)` carrying `0 × F` onto the kernels.
+  from $`(F \times F, \omega_0)` carrying $`0 \times F` onto the kernels.
 
 ## References
 
-* D. McDuff and D. Salamon, *Introduction to Symplectic Topology*, 3rd ed., Oxford, 2017,
-  Section 2.3 (Lagrangian subspaces of `ℂⁿ` are the images of `ℝⁿ` under unitary maps).
+* D. McDuff and D. Salamon, _Introduction to Symplectic Topology_, 3rd ed., Oxford, 2017, Section
+  2.3 (Lagrangian subspaces of $`\mathbb{C}^n` are the images of $`\mathbb{R}^n` under unitary
+  maps).
 -/
 
 public section
@@ -66,8 +75,10 @@ namespace TauCeti
 
 variable {G : Type*} [NormedAddCommGroup G] [InnerProductSpace ℂ G]
 
-/-- In a complex inner product space, the real inner product `Re ⟪·, ·⟫_ℂ` of two vectors of `i Λ`,
-for a subspace `Λ` on which `Im ⟪·, ·⟫_ℂ` vanishes, is their complex inner product. -/
+/-- In a complex inner product space, the real inner product
+$`\operatorname{Re} \langle \cdot, \cdot \rangle_{\mathbb{C}}` of two vectors of $`i \Lambda`, for a
+subspace {lean}`Λ` on which $`\operatorname{Im} \langle \cdot, \cdot \rangle_{\mathbb{C}}` vanishes,
+is their complex inner product. -/
 private theorem inner_eq_ofReal_of_mem_smul {Λ : Submodule ℝ G}
     (hΛ : ∀ v ∈ Λ, ∀ w ∈ Λ, (⟪v, w⟫_ℂ).im = 0) {u u' : G}
     (hu : ∃ w ∈ Λ, u = Complex.I • w) (hu' : ∃ w ∈ Λ, u' = Complex.I • w) :
@@ -82,8 +93,8 @@ variable [FiniteDimensional ℂ G] {F : Type*} [NormedAddCommGroup F] [InnerProd
   [FiniteDimensional ℝ F]
 
 omit [FiniteDimensional ℝ F] in
-/-- A surjection `G → F` with Lagrangian kernel has a kernel of the dimension of `F`, half that of
-`G`. -/
+/-- A surjection $`G \to F` with Lagrangian kernel has a kernel of the dimension of {lean}`F`, half
+that of {lean}`G`. -/
 private theorem finrank_ker_eq_of_isLagrangian {B : G →L[ℝ] F} (hsurj : Function.Surjective B)
     (hker : (imInnerSymplecticForm G).IsLagrangian B.ker) : finrank ℝ B.ker = finrank ℝ F := by
   have h₁ := LinearMap.finrank_range_add_finrank_ker (B : G →ₗ[ℝ] F)
@@ -93,9 +104,10 @@ private theorem finrank_ker_eq_of_isLagrangian {B : G →L[ℝ] F} (hsurj : Func
 
 variable {Y : Type*} [TopologicalSpace Y] {B : Y → G →L[ℝ] F}
 
-/-- The normalized adjoints of a continuous family `B y : G → F` of surjections with Lagrangian
-kernels `Λ y`: a continuous family of maps `R y : F → G` that preserve inner products, with
-`⟪R y u, R y v⟫_ℂ = ⟪u, v⟫_ℝ`, and take values in `i Λ y`. They are `B y† (B y B y†)^(-1/2)`. -/
+/-- The normalized adjoints of a continuous family $`B y : G \to F` of surjections with Lagrangian
+kernels $`\Lambda y`: a continuous family of maps $`R y : F \to G` that preserve inner products,
+with $`\langle R y(u), R y(v) \rangle_{\mathbb{C}} = \langle u, v \rangle_{\mathbb{R}}`, and take
+values in $`i \Lambda y`. They are $`B y^{\dagger} (B y B y^{\dagger})^{-1/2}`. -/
 private theorem exists_continuous_inner_eq_of_isLagrangian (hB : Continuous B)
     (hsurj : ∀ y, Function.Surjective (B y))
     (hker : ∀ y, (imInnerSymplecticForm G).IsLagrangian (B y).ker) :
@@ -140,12 +152,14 @@ private theorem exists_continuous_inner_eq_of_isLagrangian (hB : Continuous B)
   congr 1
   rw [← hm, ContinuousLinearMap.apply_metricChangeTransport_metricChangeTransport (hpos y)]
 
-/-- **Lagrangian kernels are images of the coordinate Lagrangian `0 × F`.** Let `B y : G → F` be a
-continuous family of surjective real-linear maps from a finite-dimensional complex inner product
-space to a finite-dimensional real inner product space, whose kernels are Lagrangian for
-`Im ⟪·, ·⟫_ℂ`. Then there is a continuous family of linear isomorphisms `A y : F × F ≃ G`, each
-carrying the standard symplectic form `ω₀((a, b), (c, d)) = ⟪a, d⟫ - ⟪b, c⟫` to `Im ⟪·, ·⟫_ℂ`, that
-carries `0 × F` onto the kernel of `B y`. -/
+/-- *Lagrangian kernels are images of the coordinate Lagrangian $`0 \times F`.* Let $`B y : G \to F`
+be a continuous family of surjective real-linear maps from a finite-dimensional complex inner
+product space to a finite-dimensional real inner product space, whose kernels are Lagrangian for
+$`\operatorname{Im} \langle \cdot, \cdot \rangle_{\mathbb{C}}`. Then there is a continuous family of
+linear isomorphisms $`A y : F \times F \simeq G`, each carrying the standard symplectic form
+$`\omega_0((a, b), (c, d)) = \langle a, d \rangle - \langle b, c \rangle` to
+$`\operatorname{Im} \langle \cdot, \cdot \rangle_{\mathbb{C}}`, that carries $`0 \times F` onto the
+kernel of $`B y`. -/
 theorem exists_continuous_map_range_inr_eq_ker_of_isLagrangian (hB : Continuous B)
     (hsurj : ∀ y, Function.Surjective (B y))
     (hker : ∀ y, (imInnerSymplecticForm G).IsLagrangian (B y).ker) :

@@ -11,71 +11,85 @@ public import TauCeti.Geometry.Symplectic.Complex.InnerProductSpace
 public import TauCeti.Geometry.Symplectic.Lagrangian.CompatibleMetric
 public import TauCeti.Geometry.Symplectic.Lagrangian.Constructions
 import Mathlib.Analysis.InnerProductSpace.TwoDim
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The symplectic form `Im ⟪·, ·⟫` of a complex inner product space
+# The symplectic form $`\operatorname{Im} \langle \cdot, \cdot \rangle` of a complex inner product
+space
 
-A complex inner product space `E` is a real symplectic vector space for the form
+A complex inner product space $`E` is a real symplectic vector space for the form
 
-`ω(v, w) = Im ⟪v, w⟫_ℂ` (`TauCeti.imInnerSymplecticForm`),
+$`\omega(v, w) = \operatorname{Im} \langle v, w \rangle_{\mathbb{C}}`
+({forward}`TauCeti.imInnerSymplecticForm`),
 
-the form `⟪i v, w⟫_ℝ` of the orthogonal complex structure given by multiplication by `i`. It is
-compatible with multiplication by `i`, and its compatible metric `ω(·, i ·)` is the real inner
-product `Re ⟪·, ·⟫_ℂ`. A real subspace is Lagrangian exactly when `Im ⟪·, ·⟫_ℂ` vanishes on it and
-its real dimension is half that of `E`, and exactly when its real orthogonal complement is its image
-under multiplication by `i`.
+the form $`\langle i v, w \rangle_{\mathbb{R}}` of the orthogonal complex structure given by
+multiplication by $`i`. It is compatible with multiplication by $`i`, and its compatible metric
+$`\omega(\cdot, i \cdot)` is the real inner product
+$`\operatorname{Re} \langle \cdot, \cdot \rangle_{\mathbb{C}}`. A real subspace is Lagrangian
+exactly when $`\operatorname{Im} \langle \cdot, \cdot \rangle_{\mathbb{C}}` vanishes on it and its
+real dimension is half that of $`E`, and exactly when its real orthogonal complement is its image
+under multiplication by $`i`.
 
-On standard complex coordinate space `ℂⁿ = EuclideanSpace ℂ ι` this is the standard symplectic form
-`ω₀ = Σ_j dx_j ∧ dy_j` in the coordinates `z_j = x_j + i y_j`. The real-linear identification
+On standard complex coordinate space $`\mathbb{C}^n` =
+{forward_lean (ns := TauCeti)}`EuclideanSpace ℂ ι` this is the standard symplectic form
+$`\omega_0 = \Sigma_j dx_j \land dy_j` in the coordinates $`z_j = x_j + i y_j`. The real-linear
+identification
 
-`(x, y) ↦ x + i y`,
+$`(x, y) \mapsto x + i y`,
 
-the inverse of the real and imaginary parts `TauCeti.complexEuclideanEquivRealProd`, of the doubled
-real space `ℝⁿ × ℝⁿ` with `ℂⁿ` carries the standard symplectic form `TauCeti.stdSymplecticForm` to
-`Im ⟪·, ·⟫_ℂ`, the product complex structure `J₀(x, y) = (-y, x)` to multiplication by `i`, and the
-sum of the real inner products of the two factors to `Re ⟪·, ·⟫_ℂ`. Being a continuous linear
-equivalence, it is its own differential at every point (`ContinuousLinearEquiv.fderiv`). So a real
-subspace of `ℂⁿ` is Lagrangian exactly when its image in `ℝⁿ × ℝⁿ` is Lagrangian for the standard
-form. On `ℂⁿ` the form `Im ⟪·, ·⟫_ℂ` also agrees with the coordinate form
-`TauCeti.stdComplexPiSymplecticForm` of `ι → ℂ`, and on `ℂ` with the area form
-`TauCeti.stdComplexSymplecticForm`.
+the inverse of the real and imaginary parts {name}`TauCeti.complexEuclideanEquivRealProd`, of the
+doubled real space $`\mathbb{R}^n \times \mathbb{R}^n` with $`\mathbb{C}^n` carries the standard
+symplectic form {name}`TauCeti.stdSymplecticForm` to
+$`\operatorname{Im} \langle \cdot, \cdot \rangle_{\mathbb{C}}`, the product complex structure
+$`J_0(x, y) = (-y, x)` to multiplication by $`i`, and the sum of the real inner products of the two
+factors to $`\operatorname{Re} \langle \cdot, \cdot \rangle_{\mathbb{C}}`. Being a continuous linear
+equivalence, it is its own differential at every point
+({name (scope := "Mathlib.Analysis.Calculus.FDeriv.Equiv")}`ContinuousLinearEquiv.fderiv`). So a
+real subspace of $`\mathbb{C}^n` is Lagrangian exactly when its image in
+$`\mathbb{R}^n \times \mathbb{R}^n` is Lagrangian for the standard form. On $`\mathbb{C}^n` the form
+$`\operatorname{Im} \langle \cdot, \cdot \rangle_{\mathbb{C}}` also agrees with the coordinate form
+{name}`TauCeti.stdComplexPiSymplecticForm` of $`\iota \to \mathbb{C}`, and on $`\mathbb{C}` with the
+area form {name}`TauCeti.stdComplexSymplecticForm`.
 
-These are the conventions in which holomorphic discs in `ℂⁿ` with boundary on a Lagrangian
-submanifold are studied; the corresponding statements for maps are in
-`TauCeti.Geometry.Symplectic.Complex.ImInner.Manifold`.
+These are the conventions in which holomorphic discs in $`\mathbb{C}^n` with boundary on a
+Lagrangian submanifold are studied; the corresponding statements for maps are in
+{module -checked}`TauCeti.Geometry.Symplectic.Complex.ImInner.Manifold`.
 
 The statements about compatibility and Lagrangian subspaces specialise, through
-`TauCeti.imInnerSymplecticForm_def`, those for an orthogonal almost complex structure `J` on a real
-inner product space (`TauCeti.AlmostComplexStructure.symplecticForm_compatible`,
-`TauCeti.AlmostComplexStructure.symplecticForm_associatedBilinForm_apply`,
-`TauCeti.AlmostComplexStructure.orthogonal_symplecticForm` and
-`TauCeti.AlmostComplexStructure.isLagrangian_symplecticForm_iff_orthogonal_eq`).
+{forward}`TauCeti.imInnerSymplecticForm_def`, those for an orthogonal almost complex structure $`J`
+on a real inner product space ({name}`TauCeti.AlmostComplexStructure.symplecticForm_compatible`,
+{name}`TauCeti.AlmostComplexStructure.symplecticForm_associatedBilinForm_apply`,
+{name}`TauCeti.AlmostComplexStructure.orthogonal_symplecticForm` and
+{name}`TauCeti.AlmostComplexStructure.isLagrangian_symplecticForm_iff_orthogonal_eq`).
 
 ## Main declarations
 
-* `TauCeti.imInnerSymplecticForm`: the symplectic form `Im ⟪·, ·⟫_ℂ`, with
-  `TauCeti.imInnerSymplecticForm_def`,
-  `TauCeti.imInnerSymplecticForm_compatible`,
-  `TauCeti.imInnerSymplecticForm_associatedBilinForm_apply` and
-  `TauCeti.imInnerSymplecticForm_apply_ofComplexModule_eq_inner`; unit scalars preserve it
-  (`TauCeti.imInnerSymplecticForm_circle_smul`). On `ℂ` it is the determinant in the basis
-  `(1, i)` (`TauCeti.det_orthonormalBasisOneI_eq_imInnerSymplecticForm`).
-* `TauCeti.isLagrangian_imInnerSymplecticForm_iff` and
-  `TauCeti.isLagrangian_imInnerSymplecticForm_iff_orthogonal_eq`: its Lagrangian subspaces;
-  `TauCeti.isLagrangian_imInnerSymplecticForm_span_iff` tests the span of a frame of as many
-  vectors as the complex dimension.
-* `TauCeti.isSymplectomorphism_complexEuclideanEquivRealProd_symm` and
-  `TauCeti.isComplexLinearMap_complexEuclideanEquivRealProd_symm`: `(x, y) ↦ x + i y` carries the
-  standard symplectic form and complex structure of `ℝⁿ × ℝⁿ` to those of `ℂⁿ`; with
-  `TauCeti.real_inner_complexEuclideanEquivRealProd_symm`, it carries the standard compatible
+* {forward}`TauCeti.imInnerSymplecticForm`: the symplectic form
+  $`\operatorname{Im} \langle \cdot, \cdot \rangle_{\mathbb{C}}`, with
+  {forward}`TauCeti.imInnerSymplecticForm_def`, {forward}`TauCeti.imInnerSymplecticForm_compatible`,
+  {forward}`TauCeti.imInnerSymplecticForm_associatedBilinForm_apply` and
+  {forward}`TauCeti.imInnerSymplecticForm_apply_ofComplexModule_eq_inner`; unit scalars preserve it
+  ({forward}`TauCeti.imInnerSymplecticForm_circle_smul`). On $`\mathbb{C}` it is the determinant in
+  the basis $`(1, i)` ({forward}`TauCeti.det_orthonormalBasisOneI_eq_imInnerSymplecticForm`).
+* {forward}`TauCeti.isLagrangian_imInnerSymplecticForm_iff` and
+  {forward}`TauCeti.isLagrangian_imInnerSymplecticForm_iff_orthogonal_eq`: its Lagrangian subspaces;
+  {forward}`TauCeti.isLagrangian_imInnerSymplecticForm_span_iff` tests the span of a frame of as
+  many vectors as the complex dimension.
+* {forward}`TauCeti.isSymplectomorphism_complexEuclideanEquivRealProd_symm` and
+  {forward}`TauCeti.isComplexLinearMap_complexEuclideanEquivRealProd_symm`:
+  $`(x, y) \mapsto x + i y` carries the standard symplectic form and complex structure of
+  $`\mathbb{R}^n \times \mathbb{R}^n` to those of $`\mathbb{C}^n`; with
+  {name}`TauCeti.real_inner_complexEuclideanEquivRealProd_symm`, it carries the standard compatible
   triple.
-* `TauCeti.isLagrangian_imInnerSymplecticForm_iff_map`: Lagrangian subspaces of `ℂⁿ` in real
-  coordinates.
+* {forward}`TauCeti.isLagrangian_imInnerSymplecticForm_iff_map`: Lagrangian subspaces of
+  $`\mathbb{C}^n` in real coordinates.
 
 ## References
 
-* D. McDuff and D. Salamon, *Introduction to Symplectic Topology*, 3rd ed., Oxford, 2017,
-  Sections 2.1–2.3 (the standard structure of `ℂⁿ` and its Lagrangian subspaces).
+* D. McDuff and D. Salamon, _Introduction to Symplectic Topology_, 3rd ed., Oxford, 2017,
+  Sections 2.1–2.3 (the standard structure of $`\mathbb{C}^n` and its Lagrangian subspaces).
 -/
 
 public section
@@ -96,15 +110,16 @@ attribute [local instance] InnerProductSpace.complexToReal
 
 variable (E : Type*) [NormedAddCommGroup E] [InnerProductSpace ℂ E]
 
-/-- The **symplectic form `Im ⟪·, ·⟫_ℂ`** of a complex inner product space, regarded as a real
-vector space. It is the form `⟪i v, w⟫_ℝ` of multiplication by `i`
-(`TauCeti.AlmostComplexStructure.symplecticForm`). -/
+/-- The *symplectic form $`\operatorname{Im} \langle \cdot, \cdot \rangle_{\mathbb{C}}`* of a
+complex inner product space, regarded as a real vector space. It is the form
+$`\langle i v, w \rangle_{\mathbb{R}}` of multiplication by $`i`
+({name}`TauCeti.AlmostComplexStructure.symplecticForm`). -/
 noncomputable def imInnerSymplecticForm : SymplecticForm E :=
   (AlmostComplexStructure.ofComplexModule E).symplecticForm
     AlmostComplexStructure.real_inner_ofComplexModule_ofComplexModule
 
-/-- The symplectic form `Im ⟪·, ·⟫_ℂ` is the symplectic form of the orthogonal complex structure
-given by multiplication by `i`. -/
+/-- The symplectic form $`\operatorname{Im} \langle \cdot, \cdot \rangle_{\mathbb{C}}` is the
+symplectic form of the orthogonal complex structure given by multiplication by $`i`. -/
 theorem imInnerSymplecticForm_def :
     imInnerSymplecticForm E = (AlmostComplexStructure.ofComplexModule E).symplecticForm
       AlmostComplexStructure.real_inner_ofComplexModule_ofComplexModule :=
@@ -119,51 +134,58 @@ theorem imInnerSymplecticForm_apply (v w : E) :
     imInnerSymplecticForm E v w = (⟪v, w⟫_ℂ).im := by
   simp [imInnerSymplecticForm, real_inner_eq_re_inner, inner_smul_left]
 
-/-- The symplectic form `Im ⟪·, ·⟫_ℂ` is the form `⟪i ·, ·⟫_ℝ` of multiplication by `i`. -/
+/-- The symplectic form $`\operatorname{Im} \langle \cdot, \cdot \rangle_{\mathbb{C}}` is the form
+$`\langle i \cdot, \cdot \rangle_{\mathbb{R}}` of multiplication by $`i`. -/
 theorem imInnerSymplecticForm_apply_eq_real_inner (v w : E) :
     imInnerSymplecticForm E v w = ⟪Complex.I • v, w⟫_ℝ := by
   simp [imInnerSymplecticForm]
 
-/-- The metric `ω(·, i ·)` associated with `Im ⟪·, ·⟫_ℂ` and multiplication by `i` is the real
-inner product `Re ⟪·, ·⟫_ℂ`. -/
+/-- The metric $`\omega(\cdot, i \cdot)` associated with
+$`\operatorname{Im} \langle \cdot, \cdot \rangle_{\mathbb{C}}` and multiplication by $`i` is the
+real inner product $`\operatorname{Re} \langle \cdot, \cdot \rangle_{\mathbb{C}}`. -/
 theorem imInnerSymplecticForm_associatedBilinForm_apply (v w : E) :
     (imInnerSymplecticForm E).associatedBilinForm (AlmostComplexStructure.ofComplexModule E) v w =
       ⟪v, w⟫_ℝ :=
   AlmostComplexStructure.symplecticForm_associatedBilinForm_apply _ v w
 
-/-- The metric `Im ⟪·, i ·⟫_ℂ` of the symplectic form `Im ⟪·, ·⟫_ℂ` and multiplication by `i` is the
-real inner product `Re ⟪·, ·⟫_ℂ`. -/
+/-- The metric $`\operatorname{Im} \langle \cdot, i \cdot \rangle_{\mathbb{C}}` of the symplectic
+form $`\operatorname{Im} \langle \cdot, \cdot \rangle_{\mathbb{C}}` and multiplication by $`i` is
+the real inner product $`\operatorname{Re} \langle \cdot, \cdot \rangle_{\mathbb{C}}`. -/
 theorem imInnerSymplecticForm_apply_ofComplexModule_eq_inner (v w : E) :
     imInnerSymplecticForm E v (AlmostComplexStructure.ofComplexModule E w) = ⟪v, w⟫_ℝ :=
   (imInnerSymplecticForm E).apply_ofComplexModule_eq_inner imInnerSymplecticForm_apply v w
 
-/-- The symplectic form `Im ⟪·, ·⟫_ℂ` is compatible with multiplication by `i`. -/
+/-- The symplectic form $`\operatorname{Im} \langle \cdot, \cdot \rangle_{\mathbb{C}}` is compatible
+with multiplication by $`i`. -/
 theorem imInnerSymplecticForm_compatible :
     (imInnerSymplecticForm E).Compatible (AlmostComplexStructure.ofComplexModule E) :=
   AlmostComplexStructure.symplecticForm_compatible _
 
-/-- Unit scalars preserve the symplectic form `Im ⟪·, ·⟫_ℂ` of a complex inner product space. -/
+/-- Unit scalars preserve the symplectic form
+$`\operatorname{Im} \langle \cdot, \cdot \rangle_{\mathbb{C}}` of a complex inner product space. -/
 theorem imInnerSymplecticForm_circle_smul (g : Circle) (u w : E) :
     imInnerSymplecticForm E (g • u) (g • w) = imInnerSymplecticForm E u w := by
   -- `⟪g u, g w⟫ = conj g g ⟪u, w⟫ = |g|² ⟪u, w⟫`.
   simp [Circle.smul_def, inner_smul_left, inner_smul_right, ← mul_assoc, Complex.mul_conj]
 
-/-- The symplectic complement of a real subspace `W` for `Im ⟪·, ·⟫_ℂ` is the real orthogonal
-complement of `i W`. -/
+/-- The symplectic complement of a real subspace {lean}`W` for
+$`\operatorname{Im} \langle \cdot, \cdot \rangle_{\mathbb{C}}` is the real orthogonal complement of
+$`i W`. -/
 theorem orthogonal_imInnerSymplecticForm (W : Submodule ℝ E) :
     (imInnerSymplecticForm E).orthogonal W =
       (W.map (AlmostComplexStructure.ofComplexModule E).toLinearMap)ᗮ :=
   AlmostComplexStructure.orthogonal_symplecticForm _ W
 
-/-- A real subspace is isotropic for `Im ⟪·, ·⟫_ℂ` exactly when the imaginary part of the inner
-product vanishes on it. -/
+/-- A real subspace is isotropic for $`\operatorname{Im} \langle \cdot, \cdot \rangle_{\mathbb{C}}`
+exactly when the imaginary part of the inner product vanishes on it. -/
 theorem isIsotropic_imInnerSymplecticForm_iff {W : Submodule ℝ E} :
     (imInnerSymplecticForm E).IsIsotropic W ↔ ∀ v ∈ W, ∀ w ∈ W, (⟪v, w⟫_ℂ).im = 0 := by
   simp [SymplecticForm.isIsotropic_iff]
 
-/-- **Lagrangian subspaces of a complex inner product space.** In finite dimension, a real subspace
-is Lagrangian for `Im ⟪·, ·⟫_ℂ` exactly when the imaginary part of the inner product vanishes on it
-and its real dimension is half that of the space. -/
+/-- *Lagrangian subspaces of a complex inner product space.* In finite dimension, a real subspace is
+Lagrangian for $`\operatorname{Im} \langle \cdot, \cdot \rangle_{\mathbb{C}}` exactly when the
+imaginary part of the inner product vanishes on it and its real dimension is half that of the space.
+-/
 theorem isLagrangian_imInnerSymplecticForm_iff [FiniteDimensional ℂ E] {W : Submodule ℝ E} :
     (imInnerSymplecticForm E).IsLagrangian W ↔
       (∀ v ∈ W, ∀ w ∈ W, (⟪v, w⟫_ℂ).im = 0) ∧ 2 * finrank ℝ W = finrank ℝ E := by
@@ -171,9 +193,10 @@ theorem isLagrangian_imInnerSymplecticForm_iff [FiniteDimensional ℂ E] {W : Su
   exact ⟨fun h ↦ ⟨h.isIsotropic, h.two_mul_finrank⟩,
     fun h ↦ h.1.isLagrangian_of_finrank h.2⟩
 
-/-- **Lagrangian spans.** In finite dimension, the real span of a real-linearly independent family
-of as many vectors as the complex dimension is Lagrangian for `Im ⟪·, ·⟫_ℂ` exactly when
-`Im ⟪v i, v j⟫_ℂ` vanishes for all `i` and `j`. -/
+/-- *Lagrangian spans.* In finite dimension, the real span of a real-linearly independent family of
+as many vectors as the complex dimension is Lagrangian for
+$`\operatorname{Im} \langle \cdot, \cdot \rangle_{\mathbb{C}}` exactly when
+$`\operatorname{Im} \langle v(i), v(j) \rangle_{\mathbb{C}}` vanishes for all $`i` and $`j`. -/
 theorem isLagrangian_imInnerSymplecticForm_span_iff [FiniteDimensional ℂ E] {ι : Type*}
     [Fintype ι] {v : ι → E} (hv : LinearIndependent ℝ v) (hcard : Fintype.card ι = finrank ℂ E) :
     (imInnerSymplecticForm E).IsLagrangian (Submodule.span ℝ (Set.range v)) ↔
@@ -182,23 +205,25 @@ theorem isLagrangian_imInnerSymplecticForm_span_iff [FiniteDimensional ℂ E] {�
     SymplecticForm.isIsotropic_span_iff, finrank_span_eq_card hv, finrank_real_of_complex, hcard]
   simp
 
-/-- In finite dimension, a real subspace `W` is Lagrangian for `Im ⟪·, ·⟫_ℂ` exactly when its real
-orthogonal complement is `i W`. -/
+/-- In finite dimension, a real subspace {lean}`W` is Lagrangian for
+$`\operatorname{Im} \langle \cdot, \cdot \rangle_{\mathbb{C}}` exactly when its real orthogonal
+complement is $`i W`. -/
 theorem isLagrangian_imInnerSymplecticForm_iff_orthogonal_eq [FiniteDimensional ℂ E]
     {W : Submodule ℝ E} :
     (imInnerSymplecticForm E).IsLagrangian W ↔
       Wᗮ = W.map (AlmostComplexStructure.ofComplexModule E).toLinearMap :=
   AlmostComplexStructure.isLagrangian_symplecticForm_iff_orthogonal_eq _
 
-/-- On the complex line, `Im ⟪·, ·⟫_ℂ` is the standard area form. -/
+/-- On the complex line, $`\operatorname{Im} \langle \cdot, \cdot \rangle_{\mathbb{C}}` is the
+standard area form. -/
 theorem imInnerSymplecticForm_complex : imInnerSymplecticForm ℂ = stdComplexSymplecticForm := by
   apply SymplecticForm.toBilinForm_injective
   ext z w
   simp [Complex.mul_im]
   ring
 
-/-- In the orthonormal basis `(1, i)` of `ℂ`, the determinant is the area form
-`Im ⟪·, ·⟫_ℂ`. -/
+/-- In the orthonormal basis $`(1, i)` of $`\mathbb{C}`, the determinant is the area form
+$`\operatorname{Im} \langle \cdot, \cdot \rangle_{\mathbb{C}}`. -/
 theorem det_orthonormalBasisOneI_eq_imInnerSymplecticForm (u v : ℂ) :
     Complex.orthonormalBasisOneI.toBasis.det ![u, v] = imInnerSymplecticForm ℂ u v := by
   -- The determinant of `(1, i)` is the volume form of `ℂ`, whose area form is `Im (conj u * v)`.
@@ -215,9 +240,11 @@ section EuclideanSpace
 
 variable {ι : Type*} [Fintype ι]
 
-/-- **The standard symplectic form of `ℂⁿ`.** The identification `(x, y) ↦ x + i y` carries the
-standard symplectic form `⟪x₁, y₂⟫ - ⟪y₁, x₂⟫` of the doubled real space to `Im ⟪·, ·⟫_ℂ`:
-`Im ⟪x₁ + i y₁, x₂ + i y₂⟫_ℂ = Σ_j (x₁ⱼ y₂ⱼ - y₁ⱼ x₂ⱼ)`, the form `ω₀ = Σ_j dx_j ∧ dy_j`. -/
+/-- *The standard symplectic form of $`\mathbb{C}^n`.* The identification $`(x, y) \mapsto x + i y`
+carries the standard symplectic form $`\langle x_1, y_2 \rangle - \langle y_1, x_2 \rangle` of the
+doubled real space to $`\operatorname{Im} \langle \cdot, \cdot \rangle_{\mathbb{C}}`:
+$`\operatorname{Im} \langle x_1 + i y_1, x_2 + i y_2 \rangle_{\mathbb{C}} = \Sigma_j (x_{1j} y_{2j} - y_{1j} x_{2j})`,
+the form $`\omega_0 = \Sigma_j dx_j \land dy_j`. -/
 theorem isSymplectomorphism_complexEuclideanEquivRealProd_symm :
     SymplecticForm.IsSymplectomorphism stdSymplecticForm
       (imInnerSymplecticForm (EuclideanSpace ℂ ι))
@@ -231,8 +258,8 @@ theorem isSymplectomorphism_complexEuclideanEquivRealProd_symm :
   ring
 
 omit [Fintype ι] in
-/-- The identification `(x, y) ↦ x + i y` carries the product complex structure
-`J₀(x, y) = (-y, x)` of the doubled real space to multiplication by `i`. -/
+/-- The identification $`(x, y) \mapsto x + i y` carries the product complex structure
+$`J_0(x, y) = (-y, x)` of the doubled real space to multiplication by $`i`. -/
 theorem isComplexLinearMap_complexEuclideanEquivRealProd_symm :
     IsComplexLinearMap (AlmostComplexStructure.product (EuclideanSpace ℝ ι))
       (AlmostComplexStructure.ofComplexModule (EuclideanSpace ℂ ι))
@@ -241,8 +268,9 @@ theorem isComplexLinearMap_complexEuclideanEquivRealProd_symm :
   ext i
   apply Complex.ext <;> simp
 
-/-- On `ℂⁿ`, the symplectic form `Im ⟪·, ·⟫_ℂ` agrees with the coordinate form
-`TauCeti.stdComplexPiSymplecticForm` of `ι → ℂ`. -/
+/-- On $`\mathbb{C}^n`, the symplectic form
+$`\operatorname{Im} \langle \cdot, \cdot \rangle_{\mathbb{C}}` agrees with the coordinate form
+{name}`TauCeti.stdComplexPiSymplecticForm` of $`\iota \to \mathbb{C}`. -/
 theorem imInnerSymplecticForm_euclideanSpace_apply (v w : EuclideanSpace ℂ ι) :
     imInnerSymplecticForm (EuclideanSpace ℂ ι) v w =
       stdComplexPiSymplecticForm ι (WithLp.ofLp v) (WithLp.ofLp w) := by
@@ -252,9 +280,10 @@ theorem imInnerSymplecticForm_euclideanSpace_apply (v w : EuclideanSpace ℂ ι)
   simp [Complex.mul_im]
   ring
 
-/-- **Lagrangian subspaces of `ℂⁿ` in real coordinates.** A real subspace of `ℂⁿ` is Lagrangian for
-`Im ⟪·, ·⟫_ℂ` exactly when the subspace of `ℝⁿ × ℝⁿ` formed by the real and imaginary parts of its
-vectors is Lagrangian for the standard symplectic form. -/
+/-- *Lagrangian subspaces of $`\mathbb{C}^n` in real coordinates.* A real subspace of
+$`\mathbb{C}^n` is Lagrangian for $`\operatorname{Im} \langle \cdot, \cdot \rangle_{\mathbb{C}}`
+exactly when the subspace of $`\mathbb{R}^n \times \mathbb{R}^n` formed by the real and imaginary
+parts of its vectors is Lagrangian for the standard symplectic form. -/
 theorem isLagrangian_imInnerSymplecticForm_iff_map {W : Submodule ℝ (EuclideanSpace ℂ ι)} :
     (imInnerSymplecticForm (EuclideanSpace ℂ ι)).IsLagrangian W ↔
       stdSymplecticForm.IsLagrangian

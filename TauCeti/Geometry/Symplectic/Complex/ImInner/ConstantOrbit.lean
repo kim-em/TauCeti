@@ -11,44 +11,52 @@ import TauCeti.Analysis.Matrix.L2OpNorm
 import TauCeti.Analysis.ODE.DysonSeries
 import TauCeti.Geometry.Symplectic.Complex.ImInner.Basis
 import TauCeti.Geometry.Symplectic.ConleyZehnder
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Conley–Zehnder index of a constant orbit in a Hermitian space
 
-Let `F` be a finite-dimensional complex inner product space of complex dimension `n`, with the
-symplectic form `ω = Im ⟪·, ·⟫_ℂ`, and let `H : F → ℝ` be a `C²` autonomous Hamiltonian. At a
-point `p` where the Hessian of `H` is nondegenerate, for instance a nondegenerate critical point,
-whose constant loop is then a one-periodic orbit of `H`, this file computes the Conley–Zehnder
-index of the constant path at `p` (`TauCeti.SymplecticForm.orbitConleyZehnderIndex`) whenever the
-linearized Hamiltonian vector field is small, `‖dX_H(p)‖ < 2π`:
+Let $`F` be a finite-dimensional complex inner product space of complex dimension $`n`, with the
+symplectic form $`\omega = \operatorname{Im} \langle \cdot, \cdot \rangle_{\mathbb{C}}`, and let
+$`H : F \to \mathbb{R}` be a $`C^2` autonomous Hamiltonian. At a point $`p` where the Hessian of
+$`H` is nondegenerate, for instance a nondegenerate critical point, whose constant loop is then a
+one-periodic orbit of $`H`, this file computes the Conley–Zehnder index of the constant path at $`p`
+({name}`TauCeti.SymplecticForm.orbitConleyZehnderIndex`) whenever the linearized Hamiltonian vector
+field is small, $`\| dX_H(p) \| < 2\pi`:
 
-`CZ(p) = ind_p(H) - n`
+$`\operatorname{CZ}(p) = \operatorname{ind}_p(H) - n`
 
-(`TauCeti.SymplecticForm.orbitConleyZehnderIndex_const_eq_morseIndex_sub_finrank`), where
-`ind_p(H)` is the Morse index (`TauCeti.morseIndex`). The bound is on the operator norm of
-`F`, and no small multiple of `H` is taken: for instance `a ‖z‖²` with `0 < a < π` has
-`‖dX_H(0)‖ = 2a < 2π`, its minimum at the origin has Morse index `0`, and the index is `-n`, as
-`TauCeti.orbitConleyZehnderIndex_mul_norm_sq_of_mem_Ioo` finds by a direct computation. The bound
-cannot be dropped: for `a = π` the time-one map is the identity.
+({forward}`TauCeti.SymplecticForm.orbitConleyZehnderIndex_const_eq_morseIndex_sub_finrank`), where
+$`\operatorname{ind}_p(H)` is the Morse index ({name}`TauCeti.morseIndex`). The bound is on the
+operator norm of $`F`, and no small multiple of $`H` is taken: for instance $`a \| z \|^2` with
+$`0 < a < \pi` has $`\| dX_H(0) \| = 2a < 2\pi`, its minimum at the origin has Morse index $`0`, and
+the index is $`-n`, as
+{name (scope := "TauCeti.Geometry.Symplectic.Complex.ImInner.QuadraticHamiltonian")}`TauCeti.orbitConleyZehnderIndex_mul_norm_sq_of_mem_Ioo`
+finds by a direct computation. The bound cannot be dropped: for $`a = \pi` the time-one map is the
+identity.
 
-The proof reads the linearized flow `t ↦ exp (t dX_H(p))` in the real basis `(i e, e)` attached to
-an orthonormal basis `e` of `F` (`OrthonormalBasis.imInnerSymplecticBasis`), which is both a
-symplectic basis of `ω` and orthonormal for the real inner product `Re ⟪·, ·⟫_ℂ`. In it the matrix
-of `dX_H(p)` has the operator norm of `dX_H(p)` (`ContinuousLinearMap.l2_opNorm_toMatrix`), and
-`ω(dX_H(p) w, u)` is the Hessian of `H` at `p`, so the coordinate-free signature axiom
-`TauCeti.SymplecticForm.conleyZehnderIndex_eq_sigNeg_sub` gives the negative index of inertia of
-the Hessian, which is the Morse index, minus `n`.
+The proof reads the linearized flow $`t \mapsto \exp(t \, dX_H(p))` in the real basis $`(i e, e)`
+attached to an orthonormal basis $`e` of $`F` ({name}`OrthonormalBasis.imInnerSymplecticBasis`),
+which is both a symplectic basis of $`\omega` and orthonormal for the real inner product
+$`\operatorname{Re} \langle \cdot, \cdot \rangle_{\mathbb{C}}`. In it the matrix of $`dX_H(p)` has
+the operator norm of $`dX_H(p)` ({name}`ContinuousLinearMap.l2_opNorm_toMatrix`), and
+$`\omega(dX_H(p) w, u)` is the Hessian of $`H` at $`p`, so the coordinate-free signature axiom
+{name}`TauCeti.SymplecticForm.conleyZehnderIndex_eq_sigNeg_sub` gives the negative index of inertia
+of the Hessian, which is the Morse index, minus $`n`.
 
-In the grading `μ = CZ` of the coordinate-free index, read in symplectic bases in which `ω` has the
-matrix `J`, this is the normalization `μ(p) = ind_p(H) - n` of the generators of the Floer complex
-of a Hamiltonian with small linearized vector fields at its critical points.
+In the grading $`\mu = \operatorname{CZ}` of the coordinate-free index, read in symplectic bases in
+which $`\omega` has the matrix $`J`, this is the normalization
+$`\mu(p) = \operatorname{ind}_p(H) - n` of the generators of the Floer complex of a Hamiltonian with
+small linearized vector fields at its critical points.
 
 ## References
 
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
-  Math. Ser. **7**, AMS, 1999, Lecture 2 (the normalization of the Conley–Zehnder index and the
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
+  Math. Ser. *7*, AMS, 1999, Lecture 2 (the normalization of the Conley–Zehnder index and the
   grading of the Floer complex of a small Morse function).
-* J. Robbin and D. Salamon, *The Maslov index for paths*, Topology **32** (1993), 827–844.
+* J. Robbin and D. Salamon, _The Maslov index for paths_, Topology *32* (1993), 827–844.
 -/
 
 public section
@@ -61,11 +69,12 @@ namespace TauCeti.SymplecticForm
 variable {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F] [FiniteDimensional ℂ F]
   {ω : SymplecticForm F}
 
-/-- **The Conley–Zehnder index of a constant orbit of a Hamiltonian with small linearization.**
-Let `F` be a finite-dimensional complex inner product space of complex dimension `n` whose
-symplectic form `ω` is `Im ⟪·, ·⟫`, and let `H : F → ℝ` be `C²`. At a point `p` where the Hessian
-of `H` is nondegenerate and `‖dX_H(p)‖ < 2π`, the constant path at `p` has Conley–Zehnder index
-`ind_p(H) - n`, where `ind_p(H)` is the Morse index. -/
+/-- *The Conley–Zehnder index of a constant orbit of a Hamiltonian with small linearization.* Let
+{lean}`F` be a finite-dimensional complex inner product space of complex dimension $`n` whose
+symplectic form {lean}`ω` is $`\operatorname{Im} \langle \cdot, \cdot \rangle`, and let
+$`H : F \to \mathbb{R}` be $`C^2`. At a point {lean}`p` where the Hessian of {lean}`H` is
+nondegenerate and $`\| dX_H(p) \| < 2\pi`, the constant path at {lean}`p` has Conley–Zehnder index
+$`\operatorname{ind}_p(H) - n`, where $`\operatorname{ind}_p(H)` is the Morse index. -/
 theorem orbitConleyZehnderIndex_const_eq_morseIndex_sub_finrank
     (hω : ∀ v w, ω v w = (inner ℂ v w).im) {H : F → ℝ}
     (hH : ContDiff ℝ 2 (uncurry fun (_ : ℝ) ↦ H)) {p : F}

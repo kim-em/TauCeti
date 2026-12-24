@@ -290,10 +290,10 @@ theorem exists_openPartialHomeomorph_eqOn_univ_prod_Icc {n : ℕ∞} (hn : 1 ≤
 inverse maps of the closed strip $`\mathbb{R} \times [0, 1]` into itself, with {lean}`f` smooth and
 {lean}`g` differentiable on the strip, such that {lean}`f` commutes with the deck translation on the
 strip, preserves the area form $`\rho dx \land dy` of a smooth positive density {lean}`ρ` of period
-one in $`x`, in the sense `ρ(f p) det Df_p = ρ(p)` for the derivative `Df_p` within the strip, and
-preserves both boundary lines, moving the lower one strictly to the left and the upper one strictly
-to the right. Then the collar extension of {lean}`f` is a Poincaré–Birkhoff lift for {lean}`ρ` which
-agrees with {lean}`f` on the strip and whose inverse agrees with {lean}`g` there. -/
+one in $`x`, in the sense $`\rho(f(p)) \det Df_p = \rho(p)` for the derivative $`Df_p` within the
+strip, and preserves both boundary lines, moving the lower one strictly to the left and the upper
+one strictly to the right. Then the collar extension of {lean}`f` is a Poincaré–Birkhoff lift for
+{lean}`ρ` which agrees with {lean}`f` on the strip and whose inverse agrees with {lean}`g` there. -/
 theorem exists_isPoincareBirkhoffLift_eqOn_univ_prod_Icc {ρ : ℝ × ℝ → ℝ}
     (hρ : ContDiffOn ℝ ∞ ρ (univ ×ˢ Icc 0 1)) (hρpos : ∀ x, ∀ y ∈ Icc (0 : ℝ) 1, 0 < ρ (x, y))
     (hρper : ∀ x, ∀ y ∈ Icc (0 : ℝ) 1, ρ (x + 1, y) = ρ (x, y))

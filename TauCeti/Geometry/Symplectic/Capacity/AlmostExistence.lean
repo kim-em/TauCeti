@@ -15,62 +15,70 @@ import TauCeti.Geometry.Manifold.IntegralCurve.Monotone
 import TauCeti.Geometry.Manifold.LocallyContractible
 import TauCeti.Geometry.Manifold.RegularValue.Factorization
 import TauCeti.Geometry.Symplectic.Hamiltonian.Characteristic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Contractible almost existence from a finite capacity
 
-Let `σ` be a nondegenerate two-form on a finite-dimensional boundaryless Hausdorff manifold `M`,
-`W ⊆ M` the set in which contractibility is tested, and `F : M → ℝ` a smooth function whose
-sublevel sets `{F ≤ s}` are compact for `s < b`, with `{F < b} ⊆ W`, and which attains every value
-in `(a, b)`. This file completes the Hofer–Zehnder–Struwe argument: under these hypotheses,
-finiteness of the relative `π₁`-sensitive Hofer–Zehnder capacity `c°_HZ({F < b}, Z)` in `W`, for
-`Z ⊆ {F ≤ a}`, gives a closed characteristic, contractible in `W`, on almost every regular level
-of `F` in `(a, b)`
-(`TauCeti.SmoothTwoForm.IsNondegenerate.ae_hasContractibleClosedCharacteristic`). Hence every
-level in `(a, b)` has the contractible almost existence property in `W`
-(`TauCeti.SmoothTwoForm.IsNondegenerate.hasContractibleAlmostExistence`). Since the relative
-capacity in `W` of a subset of `U` is bounded by the capacity `c°_HZ(U; W)` of `U` in `W`,
-finiteness of `c°_HZ(U; W)` gives the contractible almost existence property in `W` on every
-nonempty regular level of `F` whose sublevel sets just above it are compact and lie in `U` and in
-`W` (`IsNondegenerate.hasContractibleAlmostExistence_of_contractibleHZCapacity_ne_top`). For
-`U = W` this is Proposition 6.3 of Barraud–Damian–Humilière–Oancea for a domain `W`, for instance
-a Liouville domain inside its completion, and `W = M` gives the statement for the manifold
-itself. Since `c°_HZ(U; W) ≤ c°_HZ(W)` for `U ⊆ W`, the hypothesis on `U` is the weaker one.
+Let $`\sigma` be a nondegenerate two-form on a finite-dimensional boundaryless Hausdorff manifold
+$`M`, $`W \subseteq M` the set in which contractibility is tested, and $`F : M \to \mathbb{R}` a
+smooth function whose sublevel sets $`\{F \le s\}` are compact for $`s < b`, with
+$`\{F < b\} \subseteq W`, and which attains every value in $`(a, b)`. This file completes the
+Hofer–Zehnder–Struwe argument: under these hypotheses, finiteness of the relative $`\pi_1`-sensitive
+Hofer–Zehnder capacity $`c^{\circ}_{\mathrm{HZ}}(\{F < b\}, Z)` in $`W`, for
+$`Z \subseteq \{F \le a\}`, gives a closed characteristic, contractible in $`W`, on almost every
+regular level of $`F` in $`(a, b)`
+({forward}`TauCeti.SmoothTwoForm.IsNondegenerate.ae_hasContractibleClosedCharacteristic`). Hence
+every level in $`(a, b)` has the contractible almost existence property in $`W`
+({forward}`TauCeti.SmoothTwoForm.IsNondegenerate.hasContractibleAlmostExistence`). Since the
+relative capacity in $`W` of a subset of $`U` is bounded by the capacity
+$`c^{\circ}_{\mathrm{HZ}}(U; W)` of $`U` in $`W`, finiteness of $`c^{\circ}_{\mathrm{HZ}}(U; W)`
+gives the contractible almost existence property in $`W` on every nonempty regular level of $`F`
+whose sublevel sets just above it are compact and lie in $`U` and in $`W`
+({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.hasContractibleAlmostExistence_of_contractibleHZCapacity_ne_top)}`IsNondegenerate.hasContractibleAlmostExistence_of_contractibleHZCapacity_ne_top`).
+For $`U = W` this is Proposition 6.3 of Barraud–Damian–Humilière–Oancea for a domain $`W`, for
+instance a Liouville domain inside its completion, and $`W = M` gives the statement for the manifold
+itself. Since $`c^{\circ}_{\mathrm{HZ}}(U; W) \le c^{\circ}_{\mathrm{HZ}}(W)` for $`U \subseteq W`,
+the hypothesis on $`U` is the weaker one.
 
 The monotonicity argument
-(`IsNondegenerate.ae_forall_exists_hasContractibleClosedCharacteristicOfPeriodLE`) provides, for
-almost every `s ∈ (a, b)`, a bound `K` and closed characteristics, contractible in `W`, of period at
-most `K` on levels arbitrarily close to `s`. The remaining step is a compactness argument
-(`IsNondegenerate.hasContractibleClosedCharacteristicOfPeriodLE_of_frequently`): if levels
-arbitrarily close to a regular level `s` carry such orbits, and the sublevel set `{F ≤ b}` is
-compact for some `b > s`, with `{F < b} ⊆ W`, then the level `s` itself carries one. The
-Hamiltonian vector field `X_F`, cut off outside `{F < b}`, generates a global flow which preserves
-the levels of `F`, and the closed characteristics on the nearby levels are periodic orbits of this
-flow. By compactness, their base points and periods converge along an ultrafilter, and the general
-facts about limits of periodic orbits of a flow (`TauCeti.Dynamics.Flow.Periodic.Limit`), applied
-to the flow restricted to the invariant open set `{F < b}` and to its inclusion into `W`, show that
-the limit is a periodic orbit on the level `s` with loop contractible in `W`. Its period is positive
-because `X_F` does not vanish on a regular level, while periodic orbits whose periods tend to `0`
-accumulate only at rest points.
+({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.ae_forall_exists_hasContractibleClosedCharacteristicOfPeriodLE)}`IsNondegenerate.ae_forall_exists_hasContractibleClosedCharacteristicOfPeriodLE`)
+provides, for almost every $`s \in (a, b)`, a bound $`K` and closed characteristics, contractible in
+$`W`, of period at most $`K` on levels arbitrarily close to $`s`. The remaining step is a
+compactness argument
+({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.hasContractibleClosedCharacteristicOfPeriodLE_of_frequently)}`IsNondegenerate.hasContractibleClosedCharacteristicOfPeriodLE_of_frequently`):
+if levels arbitrarily close to a regular level $`s` carry such orbits, and the sublevel set
+$`\{F \le b\}` is compact for some $`b > s`, with $`\{F < b\} \subseteq W`, then the level $`s`
+itself carries one. The Hamiltonian vector field $`X_F`, cut off outside $`\{F < b\}`, generates a
+global flow which preserves the levels of $`F`, and the closed characteristics on the nearby levels
+are periodic orbits of this flow. By compactness, their base points and periods converge along an
+ultrafilter, and the general facts about limits of periodic orbits of a flow
+({module}`TauCeti.Dynamics.Flow.Periodic.Limit`), applied to the flow restricted to the invariant
+open set $`\{F < b\}` and to its inclusion into $`W`, show that the limit is a periodic orbit on the
+level $`s` with loop contractible in $`W`. Its period is positive because $`X_F` does not vanish on
+a regular level, while periodic orbits whose periods tend to $`0` accumulate only at rest points.
 
 ## Main results
 
-* `IsNondegenerate.hasContractibleClosedCharacteristicOfPeriodLE_of_frequently`: closed
-  characteristics of bounded period on levels accumulating at a regular level `s` give one
-  on the level `s`.
-* `TauCeti.SmoothTwoForm.IsNondegenerate.ae_hasContractibleClosedCharacteristic`: if the
-  sublevel sets `{F ≤ s}`, `s < b`, are compact and `F` attains every value in `(a, b)`, finite
-  relative capacity gives closed characteristics on almost every regular level in `(a, b)`.
-* `TauCeti.SmoothTwoForm.IsNondegenerate.hasContractibleAlmostExistence`: under the same
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.hasContractibleClosedCharacteristicOfPeriodLE_of_frequently)}`IsNondegenerate.hasContractibleClosedCharacteristicOfPeriodLE_of_frequently`:
+  closed characteristics of bounded period on levels accumulating at a regular level $`s` give one
+  on the level $`s`.
+* {forward}`TauCeti.SmoothTwoForm.IsNondegenerate.ae_hasContractibleClosedCharacteristic`: if the
+  sublevel sets $`\{F \le s\}`, $`s < b`, are compact and $`F` attains every value in $`(a, b)`,
+  finite relative capacity gives closed characteristics on almost every regular level in $`(a, b)`.
+* {forward}`TauCeti.SmoothTwoForm.IsNondegenerate.hasContractibleAlmostExistence`: under the same
   hypotheses, finite relative capacity gives the contractible almost existence property on every
-  level in `(a, b)`.
-* `IsNondegenerate.hasContractibleAlmostExistence_of_contractibleHZCapacity_ne_top`: finiteness of
-  `c°_HZ(U; W)` implies the contractible almost existence property in `W` of every nonempty
-  regular level with compact sublevel sets inside `U` and `W` just above it, Proposition 6.3.
+  level in $`(a, b)`.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.hasContractibleAlmostExistence_of_contractibleHZCapacity_ne_top)}`IsNondegenerate.hasContractibleAlmostExistence_of_contractibleHZCapacity_ne_top`:
+  finiteness of $`c^{\circ}_{\mathrm{HZ}}(U; W)` implies the contractible almost existence property
+  in $`W` of every nonempty regular level with compact sublevel sets inside $`U` and $`W` just above
+  it, Proposition 6.3.
 
 ## References
 
-* H. Hofer, E. Zehnder, *Symplectic Invariants and Hamiltonian Dynamics*, Birkhäuser, 1994,
+* H. Hofer, E. Zehnder, _Symplectic Invariants and Hamiltonian Dynamics_, Birkhäuser, 1994,
   Section 4.2.
 * M. Struwe, *Existence of periodic solutions of Hamiltonian systems on almost every energy
   surface*, Bol. Soc. Brasil. Mat. 20 (1990), 49–58.
@@ -96,10 +104,10 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   [IsManifold I ∞ M] [T2Space M] [BoundarylessManifold I M] {σ : SmoothTwoForm I M}
   {W U Z : Set M} {F : M → ℝ}
 
-/-- **The Hamiltonian vector field cut off outside a compact sublevel set.** For `m < b` with
-`{F ≤ b}` compact, the field `ψ(F) X_F`, with `ψ` a smooth step from `1` on `(-∞, m]` to `0` on
-`[b, ∞)`, is a complete `C¹` vector field equal to `X_F` on `{F ≤ m}` and a multiple of `X_F` at
-every point. -/
+/-- *The Hamiltonian vector field cut off outside a compact sublevel set.* For $`m < b` with
+$`\{F \le b\}` compact, the field $`\psi(F) X_F`, with $`\psi` a smooth step from $`1` on
+$`(-\infty, m]` to $`0` on $`[b, \infty)`, is a complete $`C^1` vector field equal to $`X_F` on
+$`\{F \le m\}` and a multiple of $`X_F` at every point. -/
 private theorem exists_isCompleteVectorField_eq_hamiltonianVectorField (hσ : σ.IsNondegenerate)
     (hF : ContMDiff I 𝓘(ℝ) 2 F) {m b : ℝ} (hmb : m < b) (hcpt : IsCompact {x | F x ≤ b}) :
     ∃ v : (x : M) → TangentSpace I x,
@@ -124,9 +132,10 @@ private theorem exists_isCompleteVectorField_eq_hamiltonianVectorField (hσ : σ
   · simp only [Pi.smul_apply', ψ, Real.smoothTransition.one_of_one_le
       ((one_le_div (show 0 < b - m by linarith)).2 (show b - m ≤ b - F x by linarith)), one_smul]
 
-/-- **A regular level carries no rest points of the cut-off flow.** If `v` agrees with the
-Hamiltonian vector field `X_F` on `{F ≤ m}`, `s ≤ m` is a regular value of `F`, and `x₀` lies on
-the level `s`, then the orbit of `x₀` under the flow of `v` is not constant. -/
+/-- *A regular level carries no rest points of the cut-off flow.* If {lean}`v` agrees with the
+Hamiltonian vector field $`X_F` on $`\{F \le m\}`, $`s \le m` is a regular value of {lean}`F`, and
+{lean}`x₀` lies on the level {lean}`s`, then the orbit of {lean}`x₀` under the flow of {lean}`v` is
+not constant. -/
 private theorem not_forall_globalFlow_eq_self (hσ : σ.IsNondegenerate) {s m : ℝ}
     (hs : IsRegularValue I 𝓘(ℝ) F s) {v : (x : M) → TangentSpace I x}
     (hv : ContMDiff I I.tangent 1 (fun x ↦ (⟨x, v x⟩ : TangentBundle I M)))
@@ -140,8 +149,8 @@ private theorem not_forall_globalFlow_eq_self (hσ : σ.IsNondegenerate) {s m : 
   rw [← hvX x₀ (hx₀.trans_le hsm)]
   exact isMIntegralCurve_const_iff.1 h₀
 
-/-- **The levels of `F` are invariant.** `F` is constant along the flow of a complete field that is
-at every point a multiple of the Hamiltonian vector field `X_F`. -/
+/-- *The levels of {lean}`F` are invariant.* {lean}`F` is constant along the flow of a complete
+field that is at every point a multiple of the Hamiltonian vector field $`X_F`. -/
 private theorem apply_globalFlow_eq (hσ : σ.IsNondegenerate) (hF : MDifferentiable I 𝓘(ℝ) F)
     {v : (x : M) → TangentSpace I x}
     (hv : ContMDiff I I.tangent 1 (fun x ↦ (⟨x, v x⟩ : TangentBundle I M)))
@@ -157,10 +166,10 @@ private theorem apply_globalFlow_eq (hσ : σ.IsNondegenerate) (hF : MDifferenti
       (mem_univ 0) (mem_univ t)
   rwa [(globalFlow v hv hcomplete).map_zero_apply] at h
 
-/-- **A closed characteristic on a limiting level.** Let `F` be `C²`, `s` a regular value of `F`
-and `{F ≤ b}` compact for some `b > s`, with `{F < b} ⊆ W`. If levels of `F` arbitrarily close to
-`s` carry closed characteristics, contractible in `W`, of period at most `K`, then so does the
-level `s`. -/
+/-- *A closed characteristic on a limiting level.* Let {lean}`F` be $`C^2`, {lean}`s` a regular
+value of {lean}`F` and $`\{F \le b\}` compact for some $`b > s`, with $`\{F < b\} \subseteq W`. If
+levels of {lean}`F` arbitrarily close to {lean}`s` carry closed characteristics, contractible in
+{lean}`W`, of period at most {lean}`K`, then so does the level {lean}`s`. -/
 theorem hasContractibleClosedCharacteristicOfPeriodLE_of_frequently (hσ : σ.IsNondegenerate)
     (hF : ContMDiff I 𝓘(ℝ) 2 F) {s b K : ℝ} (hsb : s < b) (hcpt : IsCompact {x | F x ≤ b})
     (hW : {x | F x < b} ⊆ W) (hs : IsRegularValue I 𝓘(ℝ) F s)
@@ -229,11 +238,12 @@ theorem hasContractibleClosedCharacteristicOfPeriodLE_of_frequently (hσ : σ.Is
   · by_contra! hcon
     exact hrest fun t ↦ (hcon t).trans (ϕ.map_zero_apply x₀)
 
-/-- **Contractible closed characteristics on almost every level** (Hofer–Zehnder, Struwe). Let
-`F` be smooth, with compact sublevel sets `{F ≤ s}` for `s < b` and `{F < b} ⊆ W`, let every value
-in `(a, b)` be attained by `F`, and let `Z ⊆ {F ≤ a}`. If the relative capacity `c°_HZ({F < b}, Z)`
-in `W` is finite, then almost every regular level of `F` in `(a, b)` carries a closed characteristic
-contractible in `W`. -/
+/-- *Contractible closed characteristics on almost every level* (Hofer–Zehnder, Struwe). Let
+{lean}`F` be smooth, with compact sublevel sets $`\{F \le s\}` for $`s < b` and
+$`\{F < b\} \subseteq W`, let every value in $`(a, b)` be attained by {lean}`F`, and let
+$`Z \subseteq \{F \le a\}`. If the relative capacity $`c^{\circ}_{\mathrm{HZ}}(\{F < b\}, Z)` in
+{lean}`W` is finite, then almost every regular level of {lean}`F` in $`(a, b)` carries a closed
+characteristic contractible in {lean}`W`. -/
 theorem ae_hasContractibleClosedCharacteristic (hσ : σ.IsNondegenerate)
     (hF : ContMDiff I 𝓘(ℝ) ∞ F) {a b : ℝ} (hcpt : ∀ s < b, IsCompact {x | F x ≤ s})
     (hW : {x | F x < b} ⊆ W) (hrange : Ioo a b ⊆ range F) (hZ : Z ⊆ {x | F x ≤ a})
@@ -254,9 +264,10 @@ theorem ae_hasContractibleClosedCharacteristic (hσ : σ.IsNondegenerate)
   rw [Metric.mem_ball, Real.dist_eq, abs_lt]
   constructor <;> linarith [hc.1, hc.2]
 
-/-- **Contractible almost existence from a finite relative capacity.** Under the hypotheses of
-`ae_hasContractibleClosedCharacteristic`, every level of `F` in `(a, b)` has the contractible
-almost existence property in `W`. This is the relative form of the Hofer–Zehnder–Struwe theorem. -/
+/-- *Contractible almost existence from a finite relative capacity.* Under the hypotheses of
+{name}`ae_hasContractibleClosedCharacteristic`, every level of {lean}`F` in $`(a, b)` has the
+contractible almost existence property in {lean}`W`. This is the relative form of the
+Hofer–Zehnder–Struwe theorem. -/
 theorem hasContractibleAlmostExistence (hσ : σ.IsNondegenerate) (hF : ContMDiff I 𝓘(ℝ) ∞ F)
     {a b : ℝ} (hcpt : ∀ s < b, IsCompact {x | F x ≤ s}) (hW : {x | F x < b} ⊆ W)
     (hrange : Ioo a b ⊆ range F) (hZ : Z ⊆ {x | F x ≤ a})
@@ -270,12 +281,13 @@ theorem hasContractibleAlmostExistence (hσ : σ.IsNondegenerate) (hF : ContMDif
   · linarith [hsc.1, min_le_left (c - a) (b - c)]
   · linarith [hsc.2, min_le_right (c - a) (b - c)]
 
-/-- **Finite capacity implies contractible almost existence** (Barraud–Damian–Humilière–Oancea,
-Proposition 6.3, after Hofer–Zehnder and Struwe). Let the model `I` be boundaryless and `σ`
-nondegenerate, let `U, W ⊆ M` with finite `π₁`-sensitive Hofer–Zehnder capacity `c°_HZ(U; W)`,
-and let `F` be smooth. Every nonempty regular level `F⁻¹(c)` such that, for some `b > c`,
-`{F ≤ b}` is compact and `{F < b}` lies in `U` and in `W`, has the contractible almost existence
-property in `W`. For `U = W` this is the statement for the capacity `c°_HZ(W)`, and `W = M` gives
+/-- *Finite capacity implies contractible almost existence* (Barraud–Damian–Humilière–Oancea,
+Proposition 6.3, after Hofer–Zehnder and Struwe). Let the model {lean}`I` be boundaryless and
+{lean}`σ` nondegenerate, let $`U, W \subseteq M` with finite $`\pi_1`-sensitive Hofer–Zehnder
+capacity $`c^{\circ}_{\mathrm{HZ}}(U; W)`, and let {lean}`F` be smooth. Every nonempty regular level
+$`F^{-1}(c)` such that, for some $`b > c`, $`\{F \le b\}` is compact and $`\{F < b\}` lies in
+{lean}`U` and in {lean}`W`, has the contractible almost existence property in {lean}`W`. For
+$`U = W` this is the statement for the capacity $`c^{\circ}_{\mathrm{HZ}}(W)`, and $`W = M` gives
 almost existence in the whole manifold. -/
 theorem hasContractibleAlmostExistence_of_contractibleHZCapacity_ne_top [I.Boundaryless]
     (hσ : σ.IsNondegenerate) (hF : ContMDiff I 𝓘(ℝ) ∞ F)

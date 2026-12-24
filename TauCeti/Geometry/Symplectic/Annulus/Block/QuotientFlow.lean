@@ -17,20 +17,20 @@ set_option doc.verso true
 # The cut-off gradient flow on the compact block of the diagonal quotient
 
 Let $`S_k`, $`k \in \mathbb{Z}/N`, be generating functions of a chain of twist maps of the strip
-$`\mathbb{R} \times [0, 1]`, in the convention `y = -∂₁ S_k(x, X)`, `Y = ∂₂ S_k(x, X)`, invariant
-under the diagonal translation $`(x, X) \mapsto (x + 1, X + 1)`, and let
-$`W(q) = \Sigma_k S_k(q_k, q_{k+1})` be their cyclic action, descended to the diagonal quotient
-$`Q = (\mathbb{Z}/N \to \mathbb{R}) / \mathbb{Z} 1` of the configuration space
-({name}`TauCeti.quotientCyclicAction`). In the generating-function proof of the Poincaré–Birkhoff
-theorem, the rest points of a complete flow on $`Q` which is the negative gradient flow of $`W` near
-the compact block $`K` of configurations with momenta in $`[0, 1]`
+$`\mathbb{R} \times [0, 1]`, in the convention $`y = -\partial_1 S_k(x, X)`,
+$`Y = \partial_2 S_k(x, X)`, invariant under the diagonal translation
+$`(x, X) \mapsto (x + 1, X + 1)`, and let $`W(q) = \Sigma_k S_k(q_k, q_{k+1})` be their cyclic
+action, descended to the diagonal quotient $`Q = (\mathbb{Z}/N \to \mathbb{R}) / \mathbb{Z} 1` of
+the configuration space ({name}`TauCeti.quotientCyclicAction`). In the generating-function proof of
+the Poincaré–Birkhoff theorem, the rest points of a complete flow on $`Q` which is the negative
+gradient flow of $`W` near the compact block $`K` of configurations with momenta in $`[0, 1]`
 ({name}`TauCeti.exists_isCompleteVectorField_eventuallyEq_neg_mgradient_quotientCyclicAction`) are
 counted inside $`K` by the cup-length count of Conley and Zehnder
-(`Flow.two_le_encard_setOf_mem_and_forall_apply_eq_of_angleClass_ne_zero`). That count asks the flow
-for three properties on the block: its exit time from $`K` is continuous on $`K`, its exit set is
-the set of points of exit time zero, and a Lyapunov function strictly decreases along its
-nonconstant orbits. This file proves them for the global flow $`\varphi` of such a vector field
-$`V`.
+({name (scope := "TauCeti.Dynamics.Flow.ExitTime.CupLength")}`TauCeti.Flow.two_le_encard_setOf_mem_and_forall_apply_eq_of_angleClass_ne_zero`).
+That count asks the flow for three properties on the block: its exit time from $`K` is continuous on
+$`K`, its exit set is the set of points of exit time zero, and a Lyapunov function strictly
+decreases along its nonconstant orbits. This file proves them for the global flow $`\varphi` of such
+a vector field $`V`.
 
 The exit time was computed on the configuration space $`\mathbb{Z}/N \to \mathbb{R}`
 ({name}`TauCeti.exitTime_eq_zero_iff_exists_stripGeneratingSource_snd_mem`,
@@ -43,7 +43,7 @@ $`y_k - Y_{k-1}` wherever $`V` is the negative gradient
 at $`q` is the exit time of $`\varphi` from $`K` at $`[q]` ({name}`Flow.exitTime_preimage`), so:
 
 * a point $`[q]` of $`K` has exit time zero exactly when the momentum of some negative factor is on
-  a face `y_k ∈ {0, 1}` ({forward}`TauCeti.exitTime_globalFlow_coe_eq_zero_iff`);
+  a face $`y_k \in \{0, 1\}` ({forward}`TauCeti.exitTime_globalFlow_coe_eq_zero_iff`);
 * for closed $`K` the exit time is continuous on $`K`
   ({forward}`TauCeti.continuousOn_exitTime_globalFlow`), since the projection is an open quotient
   map.

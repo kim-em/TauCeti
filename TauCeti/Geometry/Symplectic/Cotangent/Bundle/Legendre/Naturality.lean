@@ -14,64 +14,71 @@ import TauCeti.Analysis.Normed.Operator.Bilinear
 import TauCeti.Geometry.Manifold.Flow.Diffeomorph
 import TauCeti.Geometry.Manifold.IntegralCurve.Basic
 import TauCeti.Geometry.Symplectic.Hamiltonian.Manifold.Naturality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lagrangian mechanics under changes of configuration coordinates
 
-Let `h : M → N` be a diffeomorphism of configuration manifolds and `L : TN → 𝕜` a Lagrangian on
-`N`. Reading `L` in the coordinates of `M` gives the Lagrangian `L ∘ Th` on `M`, where
-`Th : TM → TN` is the tangent map of `h`. This file proves that every structure of Lagrangian
-mechanics attached to `L ∘ Th` is the corresponding structure of `L` transported along the tangent
-lift `Th` and the cotangent lift `T*h : T*M → T*N`, `(x, p) ↦ (h x, p ∘ (dh_x)⁻¹)`
-(`Diffeomorph.cotangent`). So the Lagrangian and Hamiltonian descriptions of a mechanical system,
-and in particular its equations of motion, do not depend on the configuration coordinates.
+Let $`h : M \to N` be a diffeomorphism of configuration manifolds and $`L : TN \to \Bbbk` a
+Lagrangian on $`N`. Reading $`L` in the coordinates of $`M` gives the Lagrangian $`L \circ Th` on
+$`M`, where $`Th : TM \to TN` is the tangent map of $`h`. This file proves that every structure of
+Lagrangian mechanics attached to $`L \circ Th` is the corresponding structure of $`L` transported
+along the tangent lift $`Th` and the cotangent lift $`T\cdot h : T\cdot M \to T\cdot N`,
+$`(x, p) \mapsto (h x, p \circ (dh_x)^{-1})` ({name}`Diffeomorph.cotangent`). So the Lagrangian and
+Hamiltonian descriptions of a mechanical system, and in particular its equations of motion, do not
+depend on the configuration coordinates.
 
-* **Legendre map.** `T*h ∘ F(L ∘ Th) = FL ∘ Th`
-  (`TauCeti.cotangent_legendreMap_comp_tangentMap`). More generally, for any map `f : M → N` the
-  covector `F(L ∘ Tf)(v)` is the pullback of `FL(Tf v)` along `df`
-  (`TauCeti.legendreMap_comp_tangentMap_snd`), that is, the two Legendre transforms are related by
-  the cotangent relation of `f` (`TauCeti.cotangentRel_legendreMap_comp_tangentMap`), provided `L`
-  is differentiable along the fibre at `Tf v`. Both also hold with no differentiability of `L`
-  when `df` is invertible at the base point of `v`
-  (`TauCeti.legendreMap_comp_tangentMap_snd_of_isInvertible`,
-  `TauCeti.cotangentRel_legendreMap_comp_tangentMap_of_isInvertible`).
-* **Energy.** `E_(L ∘ Th) = E_L ∘ Th` (`TauCeti.lagrangianEnergy_comp_tangentMap`). For any map
-  `f : M → N`, the energy of `L ∘ Tf` at `v` is that of `L` at `Tf v` when `L` is differentiable
-  along the fibre at `Tf v` or `df` is invertible at the base point of `v`
-  (`TauCeti.lagrangianEnergy_comp_tangentMap_apply`,
-  `TauCeti.lagrangianEnergy_comp_tangentMap_apply_of_isInvertible`).
-* **Fibre Hessian and regularity.** When `df` is invertible at the base point of `v`, the fibre
-  Hessian of `L ∘ Tf` at `v` is that of `L` at `Tf v` composed with `df` in both arguments, and
-  one is invertible exactly when the other is
-  (`TauCeti.fiberHessian_comp_tangentMap_apply_of_isInvertible`,
-  `TauCeti.isInvertible_fiberHessian_comp_tangentMap_iff_of_isInvertible`). So for a
-  diffeomorphism `h`, `L ∘ Th` is regular exactly when `L` is
-  (`TauCeti.isRegularLagrangian_comp_tangentMap_iff`), and hyperregular exactly when `L` is
-  (`TauCeti.isHyperregularLagrangian_comp_tangentMap_iff`). The Hamiltonians then satisfy
-  `H_(L ∘ Th) = H_L ∘ T*h` (`TauCeti.IsHyperregularLagrangian.hamiltonian_comp_tangentMap`).
-* **Cartan forms.** For real smooth `L`, `θ_(L ∘ Th) = Th^* θ_L` and `ω_(L ∘ Th) = Th^* ω_L`
-  (`TauCeti.cartanForm_comp_tangentMap`, `TauCeti.cartanTwoForm_comp_tangentMap`), because `T*h`
-  preserves the Liouville form.
-* **Equations of motion.** For a smooth regular real Lagrangian `L` on a finite-dimensional
-  manifold `N` with boundaryless tangent bundle, the differential of `Th` carries the Lagrangian
-  vector field `X_E` of `L ∘ Th`, the Hamiltonian vector field of the energy for the Cartan
-  two-form, to that of `L` (`TauCeti.mfderiv_tangentMap_hamiltonianVectorField_cartanTwoForm`).
-  Hence a curve `γ` in `TM` is an integral curve of `X_E` for `L ∘ Th` on a set of times exactly
-  when `Th ∘ γ` is one for `L`
-  (`TauCeti.isMIntegralCurveOn_tangentMap_comp_hamiltonianVectorField_cartanTwoForm_iff`,
-  `TauCeti.isMIntegralCurve_tangentMap_comp_hamiltonianVectorField_cartanTwoForm_iff`).
+* *Legendre map.* $`T^*h \circ F(L \circ Th) = FL \circ Th`
+  ({forward}`TauCeti.cotangent_legendreMap_comp_tangentMap`). More generally, for any map
+  $`f : M \to N` the covector $`F(L \circ Tf)(v)` is the pullback of $`FL(Tf(v))` along $`df`
+  ({forward}`TauCeti.legendreMap_comp_tangentMap_snd`), that is, the two Legendre transforms are
+  related by the cotangent relation of $`f`
+  ({forward}`TauCeti.cotangentRel_legendreMap_comp_tangentMap`), provided $`L` is differentiable
+  along the fibre at $`Tf(v)`. Both also hold with no differentiability of $`L` when $`df` is
+  invertible at the base point of $`v`
+  ({forward}`TauCeti.legendreMap_comp_tangentMap_snd_of_isInvertible`,
+  {forward}`TauCeti.cotangentRel_legendreMap_comp_tangentMap_of_isInvertible`).
+* *Energy.* $`E_{L \circ Th} = E_L \circ Th` ({forward}`TauCeti.lagrangianEnergy_comp_tangentMap`).
+  For any map $`f : M \to N`, the energy of $`L \circ Tf` at $`v` is that of $`L` at $`Tf(v)` when
+  $`L` is differentiable along the fibre at $`Tf(v)` or $`df` is invertible at the base point of
+  $`v` ({forward}`TauCeti.lagrangianEnergy_comp_tangentMap_apply`,
+  {forward}`TauCeti.lagrangianEnergy_comp_tangentMap_apply_of_isInvertible`).
+* *Fibre Hessian and regularity.* When $`df` is invertible at the base point of $`v`, the fibre
+  Hessian of $`L \circ Tf` at $`v` is that of $`L` at $`Tf(v)` composed with $`df` in both
+  arguments, and one is invertible exactly when the other is
+  ({forward}`TauCeti.fiberHessian_comp_tangentMap_apply_of_isInvertible`,
+  {forward}`TauCeti.isInvertible_fiberHessian_comp_tangentMap_iff_of_isInvertible`). So for a
+  diffeomorphism $`h`, $`L \circ Th` is regular exactly when $`L` is
+  ({forward}`TauCeti.isRegularLagrangian_comp_tangentMap_iff`), and hyperregular exactly when $`L`
+  is ({forward}`TauCeti.isHyperregularLagrangian_comp_tangentMap_iff`). The Hamiltonians then
+  satisfy $`H_{L \circ Th} = H_L \circ T^*h`
+  ({forward}`TauCeti.IsHyperregularLagrangian.hamiltonian_comp_tangentMap`).
+* *Cartan forms.* For real smooth $`L`, $`\theta_{L \circ Th} = Th^* \theta_L` and
+  $`\omega_{L \circ Th} = Th^* \omega_L` ({forward}`TauCeti.cartanForm_comp_tangentMap`,
+  {forward}`TauCeti.cartanTwoForm_comp_tangentMap`), because $`T\cdot h` preserves the Liouville
+  form.
+* *Equations of motion.* For a smooth regular real Lagrangian $`L` on a finite-dimensional manifold
+  $`N` with boundaryless tangent bundle, the differential of $`Th` carries the Lagrangian vector
+  field $`X_E` of $`L \circ Th`, the Hamiltonian vector field of the energy for the Cartan two-form,
+  to that of $`L` ({forward}`TauCeti.mfderiv_tangentMap_hamiltonianVectorField_cartanTwoForm`).
+  Hence a curve $`\gamma` in $`TM` is an integral curve of $`X_E` for $`L \circ Th` on a set of
+  times exactly when $`Th \circ \gamma` is one for $`L`
+  ({forward}`TauCeti.isMIntegralCurveOn_tangentMap_comp_hamiltonianVectorField_cartanTwoForm_iff`,
+  {forward}`TauCeti.isMIntegralCurve_tangentMap_comp_hamiltonianVectorField_cartanTwoForm_iff`).
 
 The Legendre transform, energy and fibre Hessian statements are pointwise and allow any map
-`f : M → N`; when `f` is not a diffeomorphism the Legendre transform of `L ∘ Tf` is a pullback of
-that of `L`, not an image under a map of cotangent bundles. The global statements, about
-regularity, the Hamiltonian, the Cartan forms and the equations of motion, are for
+$`f : M \to N`; when $`f` is not a diffeomorphism the Legendre transform of $`L \circ Tf` is a
+pullback of that of $`L`, not an image under a map of cotangent bundles. The global statements,
+about regularity, the Hamiltonian, the Cartan forms and the equations of motion, are for
 diffeomorphisms.
 
 ## References
 
-* R. Abraham, J. E. Marsden, *Foundations of Mechanics*, 2nd ed., Benjamin/Cummings, 1978,
+* R. Abraham, J. E. Marsden, _Foundations of Mechanics_, 2nd ed., Benjamin/Cummings, 1978,
   Sections 3.5 and 3.6.
-* J. E. Marsden, T. S. Ratiu, *Introduction to Mechanics and Symmetry*, 2nd ed., Texts in Applied
+* J. E. Marsden, T. S. Ratiu, _Introduction to Mechanics and Symmetry_, 2nd ed., Texts in Applied
   Mathematics 17, Springer, 1999, Chapter 7.
 -/
 
@@ -92,17 +99,20 @@ variable {𝕜 E H F H' : Type*} [NontriviallyNormedField 𝕜] [NormedAddCommGr
   [TopologicalSpace H'] {J : ModelWithCorners 𝕜 F H'} {N : Type*} [TopologicalSpace N]
   [ChartedSpace H' N] {n : WithTop ℕ∞}
 
-/-- On the fibre through `x`, the Lagrangian `L ∘ Tf` is the restriction of `L` to the fibre
-through `f x` precomposed with the differential of `f` at `x`. This holds by definition of
-`tangentMap`, which sends the vector `w` at `x` to the vector `df_x w` at `f x`. -/
+/-- On the fibre through {lean}`x`, the Lagrangian $`L \circ Tf` is the restriction of {lean}`L` to
+the fibre through {lean}`f x` precomposed with the differential of {lean}`f` at {lean}`x`. This
+holds by definition of {name}`tangentMap`, which sends the vector $`w` at {lean}`x` to the vector
+$`df_x w` at {lean}`f x`. -/
 private theorem comp_tangentMap_mk' (f : M → N) (L : TangentBundle J N → 𝕜) (x : M) :
     (fun w : E ↦ (L ∘ tangentMap I J f) (TotalSpace.mk' E x w)) =
       (fun w : F ↦ L (TotalSpace.mk' F (f x) w)) ∘ mfderiv I J f x :=
   rfl
 
-/-- **The Legendre map under a change of configuration.** If the Lagrangian `L` on `N` is
-differentiable along the fibre at `Tf v`, then the Legendre transform of `L ∘ Tf` at `v` is the
-pullback of the Legendre transform of `L` at `Tf v` along the differential of `f`. -/
+/-- *The Legendre map under a change of configuration.* If the Lagrangian {lean}`L` on {lean}`N` is
+differentiable along the fibre at $`Tf(v)`, then the Legendre transform of $`L \circ Tf` at
+{lean}`v` is the pullback of the Legendre transform of {lean}`L` at $`Tf(v)` along the differential
+of {lean}`f`.
+-/
 theorem legendreMap_comp_tangentMap_snd (f : M → N) (L : TangentBundle J N → 𝕜)
     (v : TangentBundle I M)
     (hL : DifferentiableAt 𝕜 (fun w : F ↦ L (TotalSpace.mk' F (f v.proj) w))
@@ -120,10 +130,10 @@ theorem legendreMap_comp_tangentMap_snd (f : M → N) (L : TangentBundle J N →
   -- `Tf v` is the vector `df v` at `f v.proj` (`tangentMap_proj`, `tangentMap_snd`).
   exact hD
 
-/-- **The Legendre map under a change of configuration with invertible differential.** If the
-differential of `f` at the base point of `v` is invertible, then the Legendre transform of
-`L ∘ Tf` at `v` is the pullback of the Legendre transform of `L` at `Tf v` along `df`, with no
-differentiability assumption on `L`. -/
+/-- *The Legendre map under a change of configuration with invertible differential.* If the
+differential of {lean}`f` at the base point of {lean}`v` is invertible, then the Legendre transform
+of $`L \circ Tf` at {lean}`v` is the pullback of the Legendre transform of {lean}`L` at $`Tf(v)`
+along $`df`, with no differentiability assumption on {lean}`L`. -/
 theorem legendreMap_comp_tangentMap_snd_of_isInvertible (f : M → N) (L : TangentBundle J N → 𝕜)
     (v : TangentBundle I M) (hf : (mfderiv I J f v.proj).IsInvertible) :
     (legendreMap (L ∘ tangentMap I J f) v).snd =
@@ -139,8 +149,8 @@ theorem legendreMap_comp_tangentMap_snd_of_isInvertible (f : M → N) (L : Tange
   -- `Tf v` is the vector `df v` at `f v.proj` (`tangentMap_proj`, `tangentMap_snd`).
   exact hD
 
-/-- Legendre transforms whose covectors are related by the differential of `f` are related by
-the cotangent relation of `f`. -/
+/-- Legendre transforms whose covectors are related by the differential of {lean}`f` are related by
+the cotangent relation of {lean}`f`. -/
 private theorem cotangentRel_legendreMap_comp_tangentMap_of_snd (f : M → N)
     (L : TangentBundle J N → 𝕜) (v : TangentBundle I M)
     (hs : (legendreMap (L ∘ tangentMap I J f) v).snd =
@@ -150,9 +160,9 @@ private theorem cotangentRel_legendreMap_comp_tangentMap_of_snd (f : M → N)
   rw [legendreMap_def, legendreMap_def] at hs ⊢
   exact (CotangentBundle.cotangentRel_iff _ _ f _ _).2 ⟨rfl, hs⟩
 
-/-- **The cotangent relation of Legendre transforms.** If `L` is differentiable along the fibre
-at `Tf v`, the Legendre transforms of `L ∘ Tf` at `v` and of `L` at `Tf v` are related by the
-cotangent relation of `f`. -/
+/-- *The cotangent relation of Legendre transforms.* If {lean}`L` is differentiable along the fibre
+at $`Tf(v)`, the Legendre transforms of $`L \circ Tf` at {lean}`v` and of {lean}`L` at $`Tf(v)` are
+related by the cotangent relation of {lean}`f`. -/
 theorem cotangentRel_legendreMap_comp_tangentMap (f : M → N) (L : TangentBundle J N → 𝕜)
     (v : TangentBundle I M)
     (hL : DifferentiableAt 𝕜 (fun w : F ↦ L (TotalSpace.mk' F (f v.proj) w))
@@ -162,10 +172,10 @@ theorem cotangentRel_legendreMap_comp_tangentMap (f : M → N) (L : TangentBundl
   cotangentRel_legendreMap_comp_tangentMap_of_snd f L v
     (legendreMap_comp_tangentMap_snd f L v hL)
 
-/-- **The cotangent relation of Legendre transforms, invertible differential.** If the
-differential of `f` at the base point of `v` is invertible, the Legendre transforms of `L ∘ Tf`
-at `v` and of `L` at `Tf v` are related by the cotangent relation of `f`, with no
-differentiability assumption on `L`. -/
+/-- *The cotangent relation of Legendre transforms, invertible differential.* If the differential of
+{lean}`f` at the base point of {lean}`v` is invertible, the Legendre transforms of $`L \circ Tf` at
+{lean}`v` and of {lean}`L` at $`Tf(v)` are related by the cotangent relation of {lean}`f`, with no
+differentiability assumption on {lean}`L`. -/
 theorem cotangentRel_legendreMap_comp_tangentMap_of_isInvertible (f : M → N)
     (L : TangentBundle J N → 𝕜) (v : TangentBundle I M)
     (hf : (mfderiv I J f v.proj).IsInvertible) :
@@ -174,8 +184,8 @@ theorem cotangentRel_legendreMap_comp_tangentMap_of_isInvertible (f : M → N)
   cotangentRel_legendreMap_comp_tangentMap_of_snd f L v
     (legendreMap_comp_tangentMap_snd_of_isInvertible f L v hf)
 
-/-- The energy of `L ∘ Tf` at `v` is the energy of `L` at `Tf v` whenever the Legendre transforms
-are related by the differential of `f`. -/
+/-- The energy of $`L \circ Tf` at {lean}`v` is the energy of {lean}`L` at $`Tf(v)` whenever the
+Legendre transforms are related by the differential of {lean}`f`. -/
 private theorem lagrangianEnergy_comp_tangentMap_apply_of_snd (f : M → N)
     (L : TangentBundle J N → 𝕜) (v : TangentBundle I M)
     (hs : (legendreMap (L ∘ tangentMap I J f) v).snd =
@@ -184,8 +194,8 @@ private theorem lagrangianEnergy_comp_tangentMap_apply_of_snd (f : M → N)
   rw [lagrangianEnergy_apply, lagrangianEnergy_apply]
   exact congrArg (· - L (tangentMap I J f v)) (DFunLike.congr_fun hs v.snd)
 
-/-- **The energy under a change of configuration.** If `L` is differentiable along the fibre at
-`Tf v`, the energy of `L ∘ Tf` at `v` is the energy of `L` at `Tf v`. -/
+/-- *The energy under a change of configuration.* If {lean}`L` is differentiable along the fibre at
+$`Tf(v)`, the energy of $`L \circ Tf` at {lean}`v` is the energy of {lean}`L` at $`Tf(v)`. -/
 theorem lagrangianEnergy_comp_tangentMap_apply (f : M → N) (L : TangentBundle J N → 𝕜)
     (v : TangentBundle I M)
     (hL : DifferentiableAt 𝕜 (fun w : F ↦ L (TotalSpace.mk' F (f v.proj) w))
@@ -193,9 +203,9 @@ theorem lagrangianEnergy_comp_tangentMap_apply (f : M → N) (L : TangentBundle 
     lagrangianEnergy (L ∘ tangentMap I J f) v = lagrangianEnergy L (tangentMap I J f v) :=
   lagrangianEnergy_comp_tangentMap_apply_of_snd f L v (legendreMap_comp_tangentMap_snd f L v hL)
 
-/-- **The energy under a change of configuration with invertible differential.** If the
-differential of `f` at the base point of `v` is invertible, the energy of `L ∘ Tf` at `v` is the
-energy of `L` at `Tf v`, with no differentiability assumption on `L`. -/
+/-- *The energy under a change of configuration with invertible differential.* If the differential
+of {lean}`f` at the base point of {lean}`v` is invertible, the energy of $`L \circ Tf` at {lean}`v`
+is the energy of {lean}`L` at $`Tf(v)`, with no differentiability assumption on {lean}`L`. -/
 theorem lagrangianEnergy_comp_tangentMap_apply_of_isInvertible (f : M → N)
     (L : TangentBundle J N → 𝕜) (v : TangentBundle I M)
     (hf : (mfderiv I J f v.proj).IsInvertible) :
@@ -203,8 +213,8 @@ theorem lagrangianEnergy_comp_tangentMap_apply_of_isInvertible (f : M → N)
   lagrangianEnergy_comp_tangentMap_apply_of_snd f L v
     (legendreMap_comp_tangentMap_snd_of_isInvertible f L v hf)
 
-/-- **The energy is natural under diffeomorphisms.** For a `C^n` diffeomorphism `h` with
-`n ≠ 0`, the energy of `L ∘ Th` is the energy of `L` composed with `Th`. -/
+/-- *The energy is natural under diffeomorphisms.* For a $`C^n` diffeomorphism {lean}`h` with
+$`n \ne 0`, the energy of $`L \circ Th` is the energy of {lean}`L` composed with $`Th`. -/
 @[simp]
 theorem lagrangianEnergy_comp_tangentMap (L : TangentBundle J N → 𝕜) (h : M ≃ₘ^n⟮I, J⟯ N)
     (hn : n ≠ 0) :
@@ -212,9 +222,9 @@ theorem lagrangianEnergy_comp_tangentMap (L : TangentBundle J N → 𝕜) (h : M
   funext fun v ↦ lagrangianEnergy_comp_tangentMap_apply_of_isInvertible h L v
     (h.isInvertible_mfderiv hn)
 
-/-- **The fibre Hessian under a change of configuration.** If the differential of `f` at the base
-point of `v` is invertible, the fibre Hessian of `L ∘ Tf` at `v` evaluates `w₁, w₂` as the fibre
-Hessian of `L` at `Tf v` evaluates `df w₁, df w₂`. -/
+/-- *The fibre Hessian under a change of configuration.* If the differential of {lean}`f` at the
+base point of {lean}`v` is invertible, the fibre Hessian of $`L \circ Tf` at {lean}`v` evaluates
+$`w_1, w_2` as the fibre Hessian of {lean}`L` at $`Tf(v)` evaluates $`df w_1, df w_2`. -/
 theorem fiberHessian_comp_tangentMap_apply_of_isInvertible (f : M → N)
     (L : TangentBundle J N → 𝕜) (v : TangentBundle I M)
     (hf : (mfderiv I J f v.proj).IsInvertible) (w₁ w₂ : TangentSpace I v.proj) :
@@ -232,9 +242,9 @@ theorem fiberHessian_comp_tangentMap_apply_of_isInvertible (f : M → N)
   -- `Tf v` is the vector `df v` at `f v.proj` (`tangentMap_proj`, `tangentMap_snd`).
   exact hH
 
-/-- **The fibre Hessian is natural under diffeomorphisms.** For a `C^n` diffeomorphism `h` with
-`n ≠ 0`, the fibre Hessian of `L ∘ Th` at `v` evaluates `w₁, w₂` as the fibre Hessian of `L` at
-`Th v` evaluates `dh w₁, dh w₂`. -/
+/-- *The fibre Hessian is natural under diffeomorphisms.* For a $`C^n` diffeomorphism {lean}`h` with
+$`n \ne 0`, the fibre Hessian of $`L \circ Th` at {lean}`v` evaluates $`w_1, w_2` as the fibre
+Hessian of {lean}`L` at $`Th(v)` evaluates $`dh w_1, dh w_2`. -/
 @[simp]
 theorem fiberHessian_comp_tangentMap_apply (L : TangentBundle J N → 𝕜) (h : M ≃ₘ^n⟮I, J⟯ N)
     (hn : n ≠ 0) (v : TangentBundle I M) (w₁ w₂ : TangentSpace I v.proj) :
@@ -243,8 +253,8 @@ theorem fiberHessian_comp_tangentMap_apply (L : TangentBundle J N → 𝕜) (h :
         (mfderiv I J h v.proj w₂) :=
   fiberHessian_comp_tangentMap_apply_of_isInvertible h L v (h.isInvertible_mfderiv hn) w₁ w₂
 
-/-- If the differential of `f` at the base point of `v` is invertible, the fibre Hessian of
-`L ∘ Tf` at `v` is invertible exactly when that of `L` at `Tf v` is. -/
+/-- If the differential of {lean}`f` at the base point of {lean}`v` is invertible, the fibre Hessian
+of $`L \circ Tf` at {lean}`v` is invertible exactly when that of {lean}`L` at $`Tf(v)` is. -/
 theorem isInvertible_fiberHessian_comp_tangentMap_iff_of_isInvertible (f : M → N)
     (L : TangentBundle J N → 𝕜) (v : TangentBundle I M)
     (hf : (mfderiv I J f v.proj).IsInvertible) :
@@ -270,9 +280,9 @@ theorem isInvertible_fiberHessian_comp_tangentMap_iff_of_isInvertible (f : M →
   · rw [hPQ]
     exact hQ.bilinearComp A A
 
-/-- **Invertibility of the fibre Hessian is natural under diffeomorphisms.** For a `C^n`
-diffeomorphism `h` with `n ≠ 0`, the fibre Hessian of `L ∘ Th` at `v` is invertible exactly when
-that of `L` at `Th v` is. -/
+/-- *Invertibility of the fibre Hessian is natural under diffeomorphisms.* For a $`C^n`
+diffeomorphism {lean}`h` with $`n \ne 0`, the fibre Hessian of $`L \circ Th` at {lean}`v` is
+invertible exactly when that of {lean}`L` at $`Th(v)` is. -/
 @[simp]
 theorem isInvertible_fiberHessian_comp_tangentMap_iff (L : TangentBundle J N → 𝕜)
     (h : M ≃ₘ^n⟮I, J⟯ N) (hn : n ≠ 0) (v : TangentBundle I M) :
@@ -280,8 +290,8 @@ theorem isInvertible_fiberHessian_comp_tangentMap_iff (L : TangentBundle J N →
       (fiberHessian L (tangentMap I J h v)).IsInvertible :=
   isInvertible_fiberHessian_comp_tangentMap_iff_of_isInvertible h L v (h.isInvertible_mfderiv hn)
 
-/-- **Regularity does not depend on the configuration coordinates.** For a `C^n` diffeomorphism
-`h` with `n ≠ 0`, the Lagrangian `L ∘ Th` is regular exactly when `L` is. -/
+/-- *Regularity does not depend on the configuration coordinates.* For a $`C^n` diffeomorphism
+{lean}`h` with $`n \ne 0`, the Lagrangian $`L \circ Th` is regular exactly when {lean}`L` is. -/
 @[simp]
 theorem isRegularLagrangian_comp_tangentMap_iff (L : TangentBundle J N → 𝕜)
     (h : M ≃ₘ^n⟮I, J⟯ N) (hn : n ≠ 0) :
@@ -292,9 +302,9 @@ theorem isRegularLagrangian_comp_tangentMap_iff (L : TangentBundle J N → 𝕜)
 
 variable [IsManifold I 2 M] [IsManifold J 2 N]
 
-/-- **The Legendre map is natural under diffeomorphisms.** For a diffeomorphism `h : M → N` and a
-Lagrangian `L` on `N`, the cotangent lift of `h` carries the Legendre transform of `L ∘ Th` at `v`
-to the Legendre transform of `L` at `Th v`. -/
+/-- *The Legendre map is natural under diffeomorphisms.* For a diffeomorphism $`h : M \to N` and a
+Lagrangian {lean}`L` on {lean}`N`, the cotangent lift of {lean}`h` carries the Legendre transform of
+$`L \circ Th` at {lean}`v` to the Legendre transform of {lean}`L` at $`Th(v)`. -/
 @[simp]
 theorem cotangent_legendreMap_comp_tangentMap (L : TangentBundle J N → 𝕜) (h : M ≃ₘ⟮I, J⟯ N)
     (v : TangentBundle I M) :
@@ -303,13 +313,14 @@ theorem cotangent_legendreMap_comp_tangentMap (L : TangentBundle J N → 𝕜) (
     (cotangentRel_legendreMap_comp_tangentMap_of_isInvertible h L v
       (h.isInvertible_mfderiv (by simp)))
 
-/-- For a diffeomorphism `h`, the Legendre map of `L ∘ Th` is `(T*h)⁻¹ ∘ FL ∘ Th`. -/
+/-- For a diffeomorphism {lean}`h`, the Legendre map of $`L \circ Th` is
+$`(T^*h)^{-1} \circ FL \circ Th`. -/
 theorem legendreMap_comp_tangentMap (L : TangentBundle J N → 𝕜) (h : M ≃ₘ⟮I, J⟯ N) :
     legendreMap (L ∘ tangentMap I J h) = h.cotangent.symm ∘ legendreMap L ∘ tangentMap I J h :=
   funext fun v ↦ h.cotangent.eq_symm_apply.2 (cotangent_legendreMap_comp_tangentMap L h v)
 
-/-- **Hyperregularity does not depend on the configuration coordinates.** For a diffeomorphism
-`h`, the Lagrangian `L ∘ Th` is hyperregular exactly when `L` is. -/
+/-- *Hyperregularity does not depend on the configuration coordinates.* For a diffeomorphism
+{lean}`h`, the Lagrangian $`L \circ Th` is hyperregular exactly when {lean}`L` is. -/
 @[simp]
 theorem isHyperregularLagrangian_comp_tangentMap_iff (L : TangentBundle J N → 𝕜)
     (h : M ≃ₘ⟮I, J⟯ N) :
@@ -324,8 +335,9 @@ theorem isHyperregularLagrangian_comp_tangentMap_iff (L : TangentBundle J N → 
   exact ⟨fun hL ↦ ⟨hr.1 hL.isRegularLagrangian, hb.1 hL.bijective_legendreMap⟩, fun hL ↦
       ⟨hr.2 hL.isRegularLagrangian, hb.2 hL.bijective_legendreMap⟩⟩
 
-/-- **The Hamiltonian is natural under diffeomorphisms.** If `L` and `L ∘ Th` are hyperregular,
-the Hamiltonian of `L ∘ Th` is the Hamiltonian of `L` composed with the cotangent lift of `h`. -/
+/-- *The Hamiltonian is natural under diffeomorphisms.* If {lean}`L` and $`L \circ Th` are
+hyperregular, the Hamiltonian of $`L \circ Th` is the Hamiltonian of {lean}`L` composed with the
+cotangent lift of {lean}`h`. -/
 theorem IsHyperregularLagrangian.hamiltonian_comp_tangentMap {L : TangentBundle J N → 𝕜}
     (hL : IsHyperregularLagrangian L) {h : M ≃ₘ⟮I, J⟯ N}
     (hLh : IsHyperregularLagrangian (L ∘ tangentMap I J h)) :
@@ -345,9 +357,9 @@ variable {E H F H' : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topologi
   {J : ModelWithCorners ℝ F H'} {N : Type*} [TopologicalSpace N] [ChartedSpace H' N]
   [IsManifold J ∞ N] {L : TangentBundle J N → ℝ}
 
-/-- **The Cartan one-form is natural under diffeomorphisms.** For a smooth real Lagrangian `L` on
-`N` and a diffeomorphism `h : M → N`, the Cartan one-form of `L ∘ Th` is the pullback of the
-Cartan one-form of `L` along `Th`: `θ_(L ∘ Th) = Th^* θ_L`. -/
+/-- *The Cartan one-form is natural under diffeomorphisms.* For a smooth real Lagrangian {lean}`L`
+on {lean}`N` and a diffeomorphism $`h : M \to N`, the Cartan one-form of $`L \circ Th` is the
+pullback of the Cartan one-form of {lean}`L` along $`Th`: $`\theta_{L \circ Th} = Th^* \theta_L`. -/
 theorem cartanForm_comp_tangentMap (hL : ContMDiff J.tangent 𝓘(ℝ, ℝ) ∞ L) (h : M ≃ₘ⟮I, J⟯ N)
     (hLh : ContMDiff I.tangent 𝓘(ℝ, ℝ) ∞ (L ∘ tangentMap I J h)) :
     cartanForm (L ∘ tangentMap I J h) hLh =
@@ -370,9 +382,9 @@ theorem cartanForm_comp_tangentMap (hL : ContMDiff J.tangent 𝓘(ℝ, ℝ) ∞ 
       (contMDiff_legendreMap hLh le_rfl) h.cotangent.contMDiff,
     Diffeomorph.mpullback_cotangent_liouvilleForm]
 
-/-- **The Cartan two-form is natural under diffeomorphisms.** For a smooth real Lagrangian `L` on
-`N` and a diffeomorphism `h : M → N`, the Cartan two-form of `L ∘ Th` is the pullback of the
-Cartan two-form of `L` along `Th`: `ω_(L ∘ Th) = Th^* ω_L`. -/
+/-- *The Cartan two-form is natural under diffeomorphisms.* For a smooth real Lagrangian {lean}`L`
+on {lean}`N` and a diffeomorphism $`h : M \to N`, the Cartan two-form of $`L \circ Th` is the
+pullback of the Cartan two-form of {lean}`L` along $`Th`: $`\omega_{L \circ Th} = Th^* \omega_L`. -/
 theorem cartanTwoForm_comp_tangentMap (hL : ContMDiff J.tangent 𝓘(ℝ, ℝ) ∞ L) (h : M ≃ₘ⟮I, J⟯ N)
     (hLh : ContMDiff I.tangent 𝓘(ℝ, ℝ) ∞ (L ∘ tangentMap I J h)) :
     cartanTwoForm (L ∘ tangentMap I J h) hLh =
@@ -384,11 +396,11 @@ theorem cartanTwoForm_comp_tangentMap (hL : ContMDiff J.tangent 𝓘(ℝ, ℝ) �
 variable [FiniteDimensional ℝ E] [FiniteDimensional ℝ F]
   [BoundarylessManifold J.tangent (TangentBundle J N)]
 
-/-- **The Lagrangian vector field is natural under diffeomorphisms.** For a smooth regular real
-Lagrangian `L` on a finite-dimensional manifold `N` with boundaryless tangent bundle and a
-diffeomorphism `h : M → N`, the tangent map `Th` carries the Hamiltonian vector field of the
-energy of `L ∘ Th` for its Cartan two-form to the Hamiltonian vector field of the energy of `L`
-for the Cartan two-form of `L`. -/
+/-- *The Lagrangian vector field is natural under diffeomorphisms.* For a smooth regular real
+Lagrangian {lean}`L` on a finite-dimensional manifold {lean}`N` with boundaryless tangent bundle and
+a diffeomorphism $`h : M \to N`, the tangent map $`Th` carries the Hamiltonian vector field of the
+energy of $`L \circ Th` for its Cartan two-form to the Hamiltonian vector field of the energy of
+{lean}`L` for the Cartan two-form of {lean}`L`. -/
 theorem mfderiv_tangentMap_hamiltonianVectorField_cartanTwoForm
     (hL : ContMDiff J.tangent 𝓘(ℝ, ℝ) ∞ L) (hreg : IsRegularLagrangian L) (h : M ≃ₘ⟮I, J⟯ N)
     (hLh : ContMDiff I.tangent 𝓘(ℝ, ℝ) ∞ (L ∘ tangentMap I J h)) (v : TangentBundle I M) :
@@ -408,12 +420,12 @@ theorem mfderiv_tangentMap_hamiltonianVectorField_cartanTwoForm
     ((contMDiff_lagrangianEnergy (m := ∞) hL le_rfl _).mdifferentiableAt (by simp))
   rwa [← lagrangianEnergy_comp_tangentMap L h (by simp)] at this
 
-/-- **The equations of motion do not depend on the configuration coordinates, on a set of
-times.** For a smooth regular real Lagrangian `L` on a finite-dimensional manifold `N` with
-boundaryless tangent bundle and a diffeomorphism `h : M → N`, a curve `γ` in `TM` is an integral
-curve on `s` of the Lagrangian vector field of `L ∘ Th`, the Hamiltonian vector field of its
-energy for its Cartan two-form, exactly when `Th ∘ γ` is an integral curve on `s` of the
-Lagrangian vector field of `L`. -/
+/-- *The equations of motion do not depend on the configuration coordinates, on a set of times.* For
+a smooth regular real Lagrangian {lean}`L` on a finite-dimensional manifold {lean}`N` with
+boundaryless tangent bundle and a diffeomorphism $`h : M \to N`, a curve {lean}`γ` in $`TM` is an
+integral curve on {lean}`s` of the Lagrangian vector field of $`L \circ Th`, the Hamiltonian vector
+field of its energy for its Cartan two-form, exactly when $`Th \circ \gamma` is an integral curve on
+{lean}`s` of the Lagrangian vector field of {lean}`L`. -/
 theorem isMIntegralCurveOn_tangentMap_comp_hamiltonianVectorField_cartanTwoForm_iff
     (hL : ContMDiff J.tangent 𝓘(ℝ, ℝ) ∞ L) (hreg : IsRegularLagrangian L) (h : M ≃ₘ⟮I, J⟯ N)
     (hLh : ContMDiff I.tangent 𝓘(ℝ, ℝ) ∞ (L ∘ tangentMap I J h)) {γ : ℝ → TangentBundle I M}
@@ -437,11 +449,12 @@ theorem isMIntegralCurveOn_tangentMap_comp_hamiltonianVectorField_cartanTwoForm_
   exact (hγ.map_of_mfderiv_eq (fun t _ ↦ h.tangent.symm.mdifferentiable (by simp) _)
     fun t _ ↦ hY _).congr fun t _ ↦ by simp
 
-/-- **The equations of motion do not depend on the configuration coordinates.** For a smooth
-regular real Lagrangian `L` on a finite-dimensional manifold `N` with boundaryless tangent bundle
-and a diffeomorphism `h : M → N`, a curve `γ` in `TM` is an integral curve of the Lagrangian
-vector field of `L ∘ Th`, the Hamiltonian vector field of its energy for its Cartan two-form,
-exactly when `Th ∘ γ` is an integral curve of the Lagrangian vector field of `L`. -/
+/-- *The equations of motion do not depend on the configuration coordinates.* For a smooth regular
+real Lagrangian {lean}`L` on a finite-dimensional manifold {lean}`N` with boundaryless tangent
+bundle and a diffeomorphism $`h : M \to N`, a curve {lean}`γ` in $`TM` is an integral curve of the
+Lagrangian vector field of $`L \circ Th`, the Hamiltonian vector field of its energy for its Cartan
+two-form, exactly when $`Th \circ \gamma` is an integral curve of the Lagrangian vector field of
+{lean}`L`. -/
 theorem isMIntegralCurve_tangentMap_comp_hamiltonianVectorField_cartanTwoForm_iff
     (hL : ContMDiff J.tangent 𝓘(ℝ, ℝ) ∞ L) (hreg : IsRegularLagrangian L) (h : M ≃ₘ⟮I, J⟯ N)
     (hLh : ContMDiff I.tangent 𝓘(ℝ, ℝ) ∞ (L ∘ tangentMap I J h)) {γ : ℝ → TangentBundle I M} :

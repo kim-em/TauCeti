@@ -26,76 +26,85 @@ import TauCeti.Data.ZMod.Two
 import TauCeti.Logic.Equiv.Set
 import TauCeti.Topology.Instances.AddCircle.Annulus
 import TauCeti.Topology.MetricSpace.Thickening
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Two fixed points of the endpoint of an area-preserving isotopy of the annulus
 
-Let `t ↦ φ_t`, `t ∈ [0, 1]`, be a path of `C³` diffeomorphisms of the plane, lifting an isotopy of
-the closed annulus `(ℝ / ℤ) × [0, 1]` through area-preserving maps: every `φ_t` commutes with the
-deck translation `(x, y) ↦ (x + 1, y)`, maps the strip `ℝ × [0, 1]` and each of its boundary lines
-onto itself, and has Jacobian determinant `1` on the strip, and its derivative `Dφ_t(p)` depends
-continuously on `(t, p)`. Suppose the increment `F = φ_1 ∘ φ_0⁻¹` displaces the lower boundary line
-strictly to the left and the upper one strictly to the right:
+Let $`t \mapsto \varphi_t`, $`t \in [0, 1]`, be a path of $`C^3` diffeomorphisms of the plane,
+lifting an isotopy of the closed annulus $`(\mathbb{R} / \mathbb{Z}) \times [0, 1]` through
+area-preserving maps: every $`\varphi_t` commutes with the deck translation
+$`(x, y) \mapsto (x + 1, y)`, maps the strip $`\mathbb{R} \times [0, 1]` and each of its boundary
+lines onto itself, and has Jacobian determinant $`1` on the strip, and its derivative
+$`D\varphi_t(p)` depends continuously on $`(t, p)`. Suppose the increment
+$`F = \varphi_1 \circ \varphi_0^{-1}` displaces the lower boundary line strictly to the left and the
+upper one strictly to the right:
 
-`F(x, 0) = (X₀, 0)` with `X₀ < x`, and `F(x, 1) = (X₁, 1)` with `x < X₁`.
+$`F(x, 0) = (X_0, 0)` with $`X_0 < x`, and $`F(x, 1) = (X_1, 1)` with $`x < X_1`.
 
-Then `F` has two fixed points in the fundamental domain `[0, 1) × (0, 1)` of the interior of the
-annulus (`TauCeti.exists_ne_fixedPoints_apply_symm_of_det_eq_one`). They are distinct points of the
-open annulus, since no two points of the fundamental domain are deck translates of each other.
-This is the Poincaré–Birkhoff theorem for the endpoint of an area-preserving isotopy; no
-nondegeneracy of the fixed points and no monotone twist of `F` in the interior is assumed.
+Then $`F` has two fixed points in the fundamental domain $`[0, 1) \times (0, 1)` of the interior of
+the annulus ({forward}`TauCeti.exists_ne_fixedPoints_apply_symm_of_det_eq_one`). They are distinct
+points of the open annulus, since no two points of the fundamental domain are deck translates of
+each other. This is the Poincaré–Birkhoff theorem for the endpoint of an area-preserving isotopy; no
+nondegeneracy of the fixed points and no monotone twist of $`F` in the interior is assumed.
 
-The proof is the generating-function route of Conley and Zehnder. For a twist `c = 1` and a fine
-uniform partition `t_j = j / K` of `[0, 1]`, the twist chain of the path
-(`TauCeti.stripTwistChain`) writes `F` as the composite of `2 K` factors alternating between the
-negative twist maps `N_j = R_1⁻¹ ∘ φ_(t_(j+1)) ∘ φ_(t_j)⁻¹` and the shear `R_1(x, y) = (x + y, y)`
-(`TauCeti.stripTwistChain_orbit_two_mul_self`). Every factor commutes with the deck translation,
-preserves the strip, its boundary lines and the area form on the strip. The theorem for chains of
-area-preserving twist maps (`TauCeti.exists_periodic_prodMap_coe_ne_and_snd_mem_Ioo_of_det_eq_one`)
-then gives two periodic chains starting at distinct interior points of the annulus, and these
-starting points are fixed points of `F`.
+The proof is the generating-function route of Conley and Zehnder. For a twist $`c = 1` and a fine
+uniform partition $`t_j = j / K` of $`[0, 1]`, the twist chain of the path
+({name}`TauCeti.stripTwistChain`) writes $`F` as the composite of $`2 K` factors alternating between
+the negative twist maps $`N_j = R_1^{-1} \circ \varphi_{t_{j+1}} \circ \varphi_{t_j}^{-1}` and the
+shear $`R_1(x, y) = (x + y, y)` ({name}`TauCeti.stripTwistChain_orbit_two_mul_self`). Every factor
+commutes with the deck translation, preserves the strip, its boundary lines and the area form on the
+strip. The theorem for chains of area-preserving twist maps
+({name}`TauCeti.exists_periodic_prodMap_coe_ne_and_snd_mem_Ioo_of_det_eq_one`) then gives two
+periodic chains starting at distinct interior points of the annulus, and these starting points are
+fixed points of $`F`.
 
-That theorem asks for the twist signs `∂_y X < 0` of the factors `N_j` not only on the closed strip
-but on an open collar `ℝ × (-δ, 1 + δ)` around it. The derivative of an increment
-`φ_t ∘ φ_s⁻¹` at `φ_s(p)` is `Dφ_t(p) Dφ_s(p)⁻¹`, uniformly close to the identity for `|t - s|`
-small and `p` in the wider strip `ℝ × [-1, 2]`
-(`TauCeti.exists_pos_forall_fderiv_stripShear_symm_comp_apply_fst_pos_and_neg`, applied to the
-three translates of the path covering `y ∈ [-1, 0]`, `[0, 1]` and `[1, 2]`). The finitely many maps
-`φ_(t_j)` send `ℝ × (-1, 2)` onto open neighbourhoods of the strip, and by compactness of the unit
-square and deck invariance these contain a common collar `ℝ × (-δ, 1 + δ)`, on which every `N_j`
-therefore twists negatively.
+That theorem asks for the twist signs $`\partial_y X < 0` of the factors $`N_j` not only on the
+closed strip but on an open collar $`\mathbb{R} \times (-\delta, 1 + \delta)` around it. The
+derivative of an increment $`\varphi_t \circ \varphi_s^{-1}` at $`\varphi_s(p)` is
+$`D\varphi_t(p) \, D\varphi_s(p)^{-1}`, uniformly close to the identity for $`|t - s|` small and
+$`p` in the wider strip $`\mathbb{R} \times [-1, 2]`
+({name}`TauCeti.exists_pos_forall_fderiv_stripShear_symm_comp_apply_fst_pos_and_neg`, applied to the
+three translates of the path covering $`y \in [-1, 0]`, $`[0, 1]` and $`[1, 2]`). The finitely many
+maps $`\varphi_{t_j}` send $`\mathbb{R} \times (-1, 2)` onto open neighbourhoods of the strip, and
+by compactness of the unit square and deck invariance these contain a common collar
+$`\mathbb{R} \times (-\delta, 1 + \delta)`, on which every $`N_j` therefore twists negatively.
 
-A second version, `TauCeti.exists_ne_fixedPoints_of_isotopy`, treats a family from the identity
-(`φ_0` is the identity on the strip) whose maps are only homeomorphisms of the plane which are `C³`
-with `C³` inverses and commute with the deck translation on a collar `ℝ × J` of the strip, with
-derivatives jointly continuous over the closed strip. The lifts, starting at the identity on the
-strip, of an area-preserving isotopy of the annulus from the identity with this regularity are such
-a family; continuity of the maps themselves in the time variable is not assumed. If the time-one
-map `φ_1` moves the lower boundary line `ℝ × {0}` strictly to the left and the upper boundary line
-`ℝ × {1}` strictly to the right, it has two fixed points in `[0, 1) × (0, 1)`. Here the twist signs
-of the factors `N_j` are first obtained on the closed strip
-(`TauCeti.exists_pos_forall_fderiv_stripTwistChain_two_mul_apply_fst_pos_and_neg`). Being `C³` and
-twisting negatively are open conditions invariant under the deck translation, so they hold on an
-open set containing the strip and invariant under the integer translations, and such a set contains
-a band `ℝ × J'` (`IsCompact.exists_univ_prod_thickening_subset_open`).
+A second version, {forward}`TauCeti.exists_ne_fixedPoints_of_isotopy`, treats a family from the
+identity ($`\varphi_0` is the identity on the strip) whose maps are only homeomorphisms of the plane
+which are $`C^3` with $`C^3` inverses and commute with the deck translation on a collar
+$`\mathbb{R} \times J` of the strip, with derivatives jointly continuous over the closed strip. The
+lifts, starting at the identity on the strip, of an area-preserving isotopy of the annulus from the
+identity with this regularity are such a family; continuity of the maps themselves in the time
+variable is not assumed. If the time-one map $`\varphi_1` moves the lower boundary line
+$`\mathbb{R} \times \{0\}` strictly to the left and the upper boundary line
+$`\mathbb{R} \times \{1\}` strictly to the right, it has two fixed points in
+$`[0, 1) \times (0, 1)`. Here the twist signs of the factors $`N_j` are first obtained on the closed
+strip ({name}`TauCeti.exists_pos_forall_fderiv_stripTwistChain_two_mul_apply_fst_pos_and_neg`).
+Being $`C^3` and twisting negatively are open conditions invariant under the deck translation, so
+they hold on an open set containing the strip and invariant under the integer translations, and such
+a set contains a band $`\mathbb{R} \times J'`
+({name}`IsCompact.exists_univ_prod_thickening_subset_open`).
 
 ## Main results
 
-* `TauCeti.exists_ne_fixedPoints_apply_symm_of_det_eq_one`: the endpoint of an area-preserving
-  isotopy of the closed annulus which displaces the two boundary circles strictly in opposite
-  directions has two fixed points in the interior of the annulus which are not deck translates of
-  each other.
-* `TauCeti.exists_ne_fixedPoints_of_isotopy`: the time-one map of an area-preserving family of the
-  annulus from the identity, regular only near the strip, displacing the boundary circles strictly
-  in opposite directions, has two fixed points in `[0, 1) × (0, 1)`. The hypotheses ask for joint
-  continuity of the derivatives only, not of the maps, in the time variable; regular isotopies
-  (their lifts, starting at the identity on the strip) are a special case.
+* {forward}`TauCeti.exists_ne_fixedPoints_apply_symm_of_det_eq_one`: the endpoint of an
+  area-preserving isotopy of the closed annulus which displaces the two boundary circles strictly in
+  opposite directions has two fixed points in the interior of the annulus which are not deck
+  translates of each other.
+* {forward}`TauCeti.exists_ne_fixedPoints_of_isotopy`: the time-one map of an area-preserving family
+  of the annulus from the identity, regular only near the strip, displacing the boundary circles
+  strictly in opposite directions, has two fixed points in $`[0, 1) \times (0, 1)`. The hypotheses
+  ask for joint continuity of the derivatives only, not of the maps, in the time variable; regular
+  isotopies (their lifts, starting at the identity on the strip) are a special case.
 
 ## References
 
 * C. Conley and E. Zehnder, *The Birkhoff–Lewis fixed point theorem and a conjecture of
   V. I. Arnold*, Invent. Math. 73 (1983), 33–49.
-* P. Le Calvez and J. Wang, *Some remarks on the Poincaré–Birkhoff theorem*, Proc. Amer. Math.
+* P. Le Calvez and J. Wang, _Some remarks on the Poincaré–Birkhoff theorem_, Proc. Amer. Math.
   Soc. 138 (2010), 703–715, Theorem 1.
 -/
 
@@ -110,8 +119,8 @@ variable {φ : ℝ → ℝ × ℝ ≃ₜ ℝ × ℝ} {c : ℝ} {K : ℕ}
 
 /-! ### The twist chain of a path of diffeomorphisms of the plane -/
 
-/-- The broken orbit of the twist chain with all momenta equal to `0`, or all equal to `1`, is the
-orbit of the boundary point `(x, y)` under `φ_1 ∘ φ_0⁻¹`. -/
+/-- The broken orbit of the twist chain with all momenta equal to $`0`, or all equal to $`1`, is the
+orbit of the boundary point $`(x, y)` under $`\varphi_1 \circ \varphi_0^{-1}`. -/
 private theorem stripClosingDefect_stripTwistChain_const (hK : 0 < K)
     (hline : ∀ t ∈ Icc (0 : ℝ) 1, ∀ y ∈ ({0, 1} : Set ℝ), φ t '' {p | p.2 = y} = {p | p.2 = y})
     {y : ℝ} (hy : y ∈ ({0, 1} : Set ℝ)) (x : ℝ) :
@@ -125,8 +134,8 @@ private theorem stripClosingDefect_stripTwistChain_const (hK : 0 < K)
   -- `z 0` is `(x, y)` by the defining recursion.
   rfl
 
-/-- The starting point of a periodic chain of the `2 K` factors of the twist chain is a fixed
-point of `φ_1 ∘ φ_0⁻¹`. -/
+/-- The starting point of a periodic chain of the $`2 K` factors of the twist chain is a fixed
+point of $`\varphi_1 \circ \varphi_0^{-1}`. -/
 private theorem apply_symm_apply_eq_of_periodic (hK : 0 < K) {z : ZMod (2 * K) → ℝ × ℝ}
     (hz : ∀ k : ZMod (2 * K), stripTwistChain φ c K k.val (z k) = z (k + 1)) :
     φ 1 ((φ 0).symm (z 0)) = z 0 := by
@@ -149,8 +158,9 @@ variable (hφ : ∀ t ∈ Icc (0 : ℝ) 1, ContDiff ℝ 3 (φ t))
   (hadd : ∀ t ∈ Icc (0 : ℝ) 1, ∀ p : ℝ × ℝ, φ t (p + (1, 0)) = φ t p + (1, 0))
 include hφ hφs hD hadd
 
-/-- For `p` in the strip `ℝ × [a, a + 1]`, the increments `φ_t ∘ φ_s⁻¹` with `|t - s|` small are
-`R_1 ∘ N` with `∂ₓ X > 0` and `∂_y X < 0` for the first component `X` of `N`, at `φ_s(p)`. -/
+/-- For $`p` in the strip $`\mathbb{R} \times [a, a + 1]`, the increments
+$`\varphi_t \circ \varphi_s^{-1}` with $`|t - s|` small are $`R_1 \circ N` with $`\partial_x X > 0`
+and $`\partial_y X < 0` for the first component $`X` of $`N`, at $`\varphi_s(p)`. -/
 private theorem exists_pos_twist_of_mem_Icc (a : ℝ) :
     ∃ η > 0, ∀ s ∈ Icc (0 : ℝ) 1, ∀ t ∈ Icc (0 : ℝ) 1, |t - s| < η →
       ∀ p : ℝ × ℝ, p.2 ∈ Icc a (a + 1) →
@@ -184,8 +194,9 @@ private theorem exists_pos_twist_of_mem_Icc (a : ℝ) :
     (Eventually.of_forall fun x ↦ by simp)
   simpa only [sub_add_cancel] using this
 
-/-- For `p` in the wider strip `ℝ × [-1, 2]`, the increments `φ_t ∘ φ_s⁻¹` with `|t - s|` small
-are `R_1 ∘ N` with `∂ₓ X > 0` and `∂_y X < 0` for the first component `X` of `N`, at `φ_s(p)`. -/
+/-- For $`p` in the wider strip $`\mathbb{R} \times [-1, 2]`, the increments
+$`\varphi_t \circ \varphi_s^{-1}` with $`|t - s|` small are $`R_1 \circ N` with $`\partial_x X > 0`
+and $`\partial_y X < 0` for the first component $`X` of $`N`, at $`\varphi_s(p)`. -/
 private theorem exists_pos_twist :
     ∃ η > 0, ∀ s ∈ Icc (0 : ℝ) 1, ∀ t ∈ Icc (0 : ℝ) 1, |t - s| < η →
       ∀ p : ℝ × ℝ, p.2 ∈ Icc (-1 : ℝ) 2 →
@@ -205,10 +216,10 @@ private theorem exists_pos_twist :
   · exact H₃ s hs t ht hst₃ p ⟨hp₁, by linarith [hp.2]⟩
 
 omit hφ hφs hD in
-/-- **A common collar.** If every `φ_t`, `t ∈ [0, 1]`, commutes with the deck translation and maps
-the strip onto itself, then for finitely many times `j / K`, `j < K`, there is a collar
-`(-δ, 1 + δ)` such that every point with height in the collar is the image under `φ (j / K)` of a
-point of height in `[-1, 2]`. -/
+/-- *A common collar.* If every $`\varphi_t`, $`t \in [0, 1]`, commutes with the deck translation
+and maps the strip onto itself, then for finitely many times $`j / K`, $`j < K`, there is a collar
+$`(-\delta, 1 + \delta)` such that every point with height in the collar is the image under
+$`\varphi (j / K)` of a point of height in $`[-1, 2]`. -/
 private theorem exists_pos_collar
     (hS : ∀ t ∈ Icc (0 : ℝ) 1, φ t '' (univ ×ˢ Icc 0 1) = univ ×ˢ Icc 0 1) (K : ℕ) :
     ∃ δ > 0, ∀ j < K, ∀ q : ℝ × ℝ, q.2 ∈ Ioo (-δ) (1 + δ) →
@@ -242,11 +253,12 @@ private theorem exists_pos_collar
   obtain ⟨p, hp, hpq⟩ := hq j hj
   exact ⟨p, Ioo_subset_Icc_self hp.2, hpq⟩
 
-/-- **The negative factors of a fine twist chain twist on a collar of the strip.** Let `t ↦ φ_t`
-be a path of `C³` diffeomorphisms of the plane commuting with the deck translation, each mapping
-the strip onto itself, with derivatives `Dφ_t(p)` jointly continuous. Then for the twist `c = 1`
-there are `K > 0` and a collar `(-δ, 1 + δ)` such that on `ℝ × (-δ, 1 + δ)` every factor `N_j`,
-`j < K`, of the twist chain has `∂ₓ X > 0` and `∂_y X < 0`. -/
+/-- *The negative factors of a fine twist chain twist on a collar of the strip.* Let
+$`t \mapsto \varphi_t` be a path of $`C^3` diffeomorphisms of the plane commuting with the deck
+translation, each mapping the strip onto itself, with derivatives $`D\varphi_t(p)` jointly
+continuous. Then for the twist $`c = 1` there are $`K > 0` and a collar $`(-\delta, 1 + \delta)`
+such that on $`\mathbb{R} \times (-\delta, 1 + \delta)` every factor $`N_j`, $`j < K`, of the twist
+chain has $`\partial_x X > 0` and $`\partial_y X < 0`. -/
 private theorem exists_pos_forall_stripTwistChain_two_mul
     (hS : ∀ t ∈ Icc (0 : ℝ) 1, φ t '' (univ ×ˢ Icc 0 1) = univ ×ˢ Icc 0 1) :
     ∃ K : ℕ, 0 < K ∧ ∃ δ > 0, ∀ j < K, ∀ q : ℝ × ℝ, q.2 ∈ Ioo (-δ) (1 + δ) →
@@ -271,8 +283,9 @@ end Collar
 
 /-! ### The theorem -/
 
-/-- Translating a fixed point of `φ_1 ∘ φ_0⁻¹` by an integer in `x` gives a fixed point, when every
-`φ_t` commutes with the deck translation: its translate over `[0, 1)` is fixed. -/
+/-- Translating a fixed point of $`\varphi_1 \circ \varphi_0^{-1}` by an integer in $`x` gives a
+fixed point, when every $`\varphi_t` commutes with the deck translation: its translate over
+$`[0, 1)` is fixed. -/
 private theorem apply_symm_apply_fract
     (hadd : ∀ t ∈ Icc (0 : ℝ) 1, ∀ p : ℝ × ℝ, φ t (p + (1, 0)) = φ t p + (1, 0)) {p : ℝ × ℝ}
     (hp : φ 1 ((φ 0).symm p) = p) :
@@ -291,12 +304,12 @@ private theorem apply_symm_apply_fract
   rw [AddConstMap.coe_mk, comp_apply, comp_apply] at this
   rw [hfract, this, hp]
 
-/-- **Two periodic chains of a fine twist chain.** Under the hypotheses of
-`TauCeti.exists_ne_fixedPoints_apply_symm_of_det_eq_one`, for the twist `c = 1` and a fine enough
-partition the `2 K` factors of the twist chain satisfy the hypotheses of the theorem for chains of
-area-preserving twist maps on a collar `ℝ × (-δ, 1 + δ)`, the odd factors `R_1` being the positive
-twists, so the chain has two periodic chains starting at distinct interior points of the
-annulus. -/
+/-- *Two periodic chains of a fine twist chain.* Under the hypotheses of
+{forward}`TauCeti.exists_ne_fixedPoints_apply_symm_of_det_eq_one`, for the twist $`c = 1` and a fine
+enough partition the $`2 K` factors of the twist chain satisfy the hypotheses of the theorem for
+chains of area-preserving twist maps on a collar $`\mathbb{R} \times (-\delta, 1 + \delta)`, the odd
+factors $`R_1` being the positive twists, so the chain has two periodic chains starting at distinct
+interior points of the annulus. -/
 private theorem exists_periodic_stripTwistChain
     (hφ : ∀ t ∈ Icc (0 : ℝ) 1, ContDiff ℝ 3 (φ t))
     (hφs : ∀ t ∈ Icc (0 : ℝ) 1, ContDiff ℝ 3 (φ t).symm)
@@ -355,14 +368,15 @@ private theorem exists_periodic_stripTwistChain
         linarith [h₁ x])
   exact ⟨K, hK, z, z', fun k ↦ (hz k).2, fun k ↦ (hz' k).2, hz0, hz'0, hne⟩
 
-/-- **Two fixed points of the endpoint of an area-preserving isotopy of the annulus.** Let
-`t ↦ φ_t`, `t ∈ [0, 1]`, be a path of `C³` diffeomorphisms of the plane whose derivatives `Dφ_t(p)`
-depend continuously on `(t, p)`, such that every `φ_t` commutes with the deck translation
-`(x, y) ↦ (x + 1, y)`, maps the strip `ℝ × [0, 1]` and each of its boundary lines onto itself, and
-has Jacobian determinant `1` on the strip. If `F = φ_1 ∘ φ_0⁻¹` moves the lower boundary line
-strictly to the left and the upper one strictly to the right, then `F` has two distinct fixed points
-in `[0, 1) × (0, 1)`, which are therefore distinct points of the open annulus
-`(ℝ / ℤ) × (0, 1)`. -/
+/-- *Two fixed points of the endpoint of an area-preserving isotopy of the annulus.* Let
+$`t \mapsto \varphi_t`, $`t \in [0, 1]`, be a path of $`C^3` diffeomorphisms of the plane whose
+derivatives $`D\varphi_t(p)` depend continuously on $`(t, p)`, such that every $`\varphi_t` commutes
+with the deck translation $`(x, y) \mapsto (x + 1, y)`, maps the strip $`\mathbb{R} \times [0, 1]`
+and each of its boundary lines onto itself, and has Jacobian determinant $`1` on the strip. If
+$`F = \varphi_1 \circ \varphi_0^{-1}` moves the lower boundary line strictly to the left and the
+upper one strictly to the right, then $`F` has two distinct fixed points in $`[0, 1) \times (0, 1)`,
+which are therefore distinct points of the open annulus $`(\mathbb{R} / \mathbb{Z}) \times (0, 1)`.
+-/
 theorem exists_ne_fixedPoints_apply_symm_of_det_eq_one
     (hφ : ∀ t ∈ Icc (0 : ℝ) 1, ContDiff ℝ 3 (φ t))
     (hφs : ∀ t ∈ Icc (0 : ℝ) 1, ContDiff ℝ 3 (φ t).symm)
@@ -398,9 +412,9 @@ variable (hJ : IsOpen J)
   (hdeck : ∀ t ∈ Icc (0 : ℝ) 1, ∀ q ∈ Prod.snd ⁻¹' J, φ t (q + (1, 0)) = φ t q + (1, 0))
 include hJ hφ hφs hdeck
 
-/-- On the open set of the points `q` of `ℝ × J` with `φ_(t_j)⁻¹ q` in `ℝ × J`, which is invariant
-under the integer translations, the factor `N_j` of the twist chain is `C³` and commutes with the
-integer translations. -/
+/-- On the open set of the points $`q` of $`\mathbb{R} \times J` with $`\varphi_{t_j}^{-1} q` in
+$`\mathbb{R} \times J`, which is invariant under the integer translations, the factor $`N_j` of the
+twist chain is $`C^3` and commutes with the integer translations. -/
 private theorem factor_collar {j : ℕ} (hj : j < K) :
     IsOpen (Prod.snd ⁻¹' J ∩ (φ (j / K)).symm ⁻¹' (Prod.snd ⁻¹' J)) ∧
     (∀ q ∈ Prod.snd ⁻¹' J ∩ (φ (j / K)).symm ⁻¹' (Prod.snd ⁻¹' J), ∀ k : ℤ,
@@ -429,9 +443,9 @@ variable (hS : ∀ t ∈ Icc (0 : ℝ) 1, φ t '' (univ ×ˢ Icc 0 1) = univ ×�
   (h01 : Icc (0 : ℝ) 1 ⊆ J)
 include hS h01
 
-/-- **The negative twists on a collar.** If the factors `N_j` of the twist chain twist negatively
-on the closed strip, then on a band `ℝ × J'` over an open interval `J' ⊇ [0, 1]` they are `C³`,
-commute with the deck translation and twist negatively. -/
+/-- *The negative twists on a collar.* If the factors $`N_j` of the twist chain twist negatively on
+the closed strip, then on a band $`\mathbb{R} \times J'` over an open interval
+$`J' \supseteq [0, 1]` they are $`C^3`, commute with the deck translation and twist negatively. -/
 private theorem exists_band_stripTwistChain
     (hneg : ∀ j < K, ∀ q ∈ univ ×ˢ Icc (0 : ℝ) 1,
       (fderiv ℝ (stripTwistChain φ 1 K (2 * j)) q (0, 1)).1 < 0) :
@@ -491,10 +505,10 @@ private theorem symm_apply_zero_eq {p : ℝ × ℝ} (hp : p ∈ univ ×ˢ Icc (0
     (φ 0).symm p = p := by
   rw [Homeomorph.symm_apply_eq, h0 p hp]
 
-/-- **The closing defect along a boundary line.** When every `φ_t`, `t ∈ [0, 1]`, maps each
-boundary line of the strip onto itself and `φ_0` is the identity on the strip, the broken orbit of
-the twist chain with all momenta `y ∈ {0, 1}` is the orbit of `(x, y)`, and its closing defect is
-the displacement `X(x, y) - x` of the time-one map. -/
+/-- *The closing defect along a boundary line.* When every $`\varphi_t`, $`t \in [0, 1]`, maps each
+boundary line of the strip onto itself and $`\varphi_0` is the identity on the strip, the broken
+orbit of the twist chain with all momenta $`y \in \{0, 1\}` is the orbit of $`(x, y)`, and its
+closing defect is the displacement $`X(x, y) - x` of the time-one map. -/
 private theorem stripClosingDefect_stripTwistChain (hK : 0 < K)
     (hline : ∀ t ∈ Icc (0 : ℝ) 1, ∀ y ∈ ({0, 1} : Set ℝ), φ t '' {p | p.2 = y} = {p | p.2 = y})
     {y : ℝ} (hy : y ∈ ({0, 1} : Set ℝ)) (x : ℝ) :
@@ -503,9 +517,9 @@ private theorem stripClosingDefect_stripTwistChain (hK : 0 < K)
     rcases hy with rfl | rfl <;> simp
   rw [stripClosingDefect_stripTwistChain_const hK hline hy, symm_apply_zero_eq h0 hy01]
 
-/-- **A periodic chain of the twist chain starts at a fixed point.** If `z_(k+1) = F_k(z_k)` for
-the `2 K` factors of the twist chain, indices taken modulo `2 K`, and `z_0` lies in the strip, then
-`z_0` is a fixed point of the time-one map. -/
+/-- *A periodic chain of the twist chain starts at a fixed point.* If $`z_{k+1} = F_k(z_k)` for the
+$`2 K` factors of the twist chain, indices taken modulo $`2 K`, and $`z_0` lies in the strip, then
+$`z_0` is a fixed point of the time-one map. -/
 private theorem apply_one_eq_of_periodic (hK : 0 < K) {z : ZMod (2 * K) → ℝ × ℝ}
     (hz : ∀ k : ZMod (2 * K), stripTwistChain φ c K k.val (z k) = z (k + 1))
     (hz0 : z 0 ∈ univ ×ˢ Icc (0 : ℝ) 1) : φ 1 (z 0) = z 0 := by
@@ -514,11 +528,11 @@ private theorem apply_one_eq_of_periodic (hK : 0 < K) {z : ZMod (2 * K) → ℝ 
 
 end Chain
 
-/-- **Two periodic chains of the twist chain.** Suppose the factors `N_j` of the twist chain of an
-area-preserving isotopy from the identity are `C³`, commute with the deck translation and twist
-negatively on a band `ℝ × J'`, and are increasing in the position on the strip. If the time-one map
-displaces the boundary lines strictly in opposite directions, the twist chain has two periodic
-chains whose initial points are distinct points of the open annulus. -/
+/-- *Two periodic chains of the twist chain.* Suppose the factors $`N_j` of the twist chain of an
+area-preserving isotopy from the identity are $`C^3`, commute with the deck translation and twist
+negatively on a band $`\mathbb{R} \times J'`, and are increasing in the position on the strip. If
+the time-one map displaces the boundary lines strictly in opposite directions, the twist chain has
+two periodic chains whose initial points are distinct points of the open annulus. -/
 private theorem exists_periodic_stripTwistChain_of_band
     (hS : ∀ t ∈ Icc (0 : ℝ) 1, φ t '' (univ ×ˢ Icc 0 1) = univ ×ˢ Icc 0 1)
     (hline : ∀ t ∈ Icc (0 : ℝ) 1, ∀ y ∈ ({0, 1} : Set ℝ), φ t '' {p | p.2 = y} = {p | p.2 = y})
@@ -575,17 +589,18 @@ private theorem exists_periodic_stripTwistChain_of_band
 
 /-! ### The theorem for a family from the identity, regular near the strip -/
 
-/-- **Two fixed points of the time-one map of an area-preserving family of the annulus.** Let
-`t ↦ φ_t`, `t ∈ [0, 1]`, be homeomorphisms of the plane, `C³` with `C³` inverses on a band `ℝ × J`
-over an open set `J ⊇ [0, 1]` and commuting with the deck translation `(x, y) ↦ (x + 1, y)` there,
-with derivatives jointly continuous in `(t, p)` over the closed strip, mapping the strip
-`ℝ × [0, 1]` and each of its boundary lines onto itself, preserving the area form `dx ∧ dy` on
-the strip, and with `φ_0` the identity on the strip. The lifts, starting at the identity on the
-strip, of an area-preserving isotopy of the closed annulus from the identity with this regularity
-satisfy these hypotheses. They are weaker than an isotopy: only the derivatives are assumed
-continuous in `t`, not the maps themselves, so the family need not be continuous in time. If `φ_1`
-moves the lower boundary line strictly to the left and the upper one strictly to the right, then
-`φ_1` has two fixed points in `[0, 1) × (0, 1)`, distinct points of the annulus. -/
+/-- *Two fixed points of the time-one map of an area-preserving family of the annulus.* Let
+$`t \mapsto \varphi_t`, $`t \in [0, 1]`, be homeomorphisms of the plane, $`C^3` with $`C^3` inverses
+on a band $`\mathbb{R} \times J` over an open set $`J \supseteq [0, 1]` and commuting with the deck
+translation $`(x, y) \mapsto (x + 1, y)` there, with derivatives jointly continuous in $`(t, p)`
+over the closed strip, mapping the strip $`\mathbb{R} \times [0, 1]` and each of its boundary lines
+onto itself, preserving the area form $`dx \land dy` on the strip, and with $`\varphi_0` the
+identity on the strip. The lifts, starting at the identity on the strip, of an area-preserving
+isotopy of the closed annulus from the identity with this regularity satisfy these hypotheses. They
+are weaker than an isotopy: only the derivatives are assumed continuous in $`t`, not the maps
+themselves, so the family need not be continuous in time. If $`\varphi_1` moves the lower boundary
+line strictly to the left and the upper one strictly to the right, then $`\varphi_1` has two fixed
+points in $`[0, 1) \times (0, 1)`, distinct points of the annulus. -/
 theorem exists_ne_fixedPoints_of_isotopy (hJ : IsOpen J) (h01 : Icc (0 : ℝ) 1 ⊆ J)
     (hφ : ∀ t ∈ Icc (0 : ℝ) 1, ∀ q ∈ Prod.snd ⁻¹' J, ContDiffAt ℝ 3 (φ t) q)
     (hφs : ∀ t ∈ Icc (0 : ℝ) 1, ∀ q ∈ Prod.snd ⁻¹' J, ContDiffAt ℝ 3 (φ t).symm q)

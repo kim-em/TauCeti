@@ -13,30 +13,32 @@ import Mathlib.Analysis.Analytic.IsolatedZeros
 import Mathlib.Analysis.SpecialFunctions.NonIntegrable
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.Periodic
 
+set_option doc.verso true
+
 /-!
 # Holomorphic discs with boundary on an exact cotangent graph
 
-In a linear cotangent space, the symplectic area of a disc is minus the boundary integral
-of the Liouville form, with the convention `ω = -dλ`. On the graph of `dh`, the boundary
-integral is the integral of `d(h ∘ π ∘ u)`, and therefore vanishes. Positivity of area for
-a tame holomorphic curve then forces the disc to be constant, including its boundary.
-The target almost complex structure may vary; neither compatibility nor regularity of that
-structure is needed for this argument.
+In a linear cotangent space, the symplectic area of a disc is minus the boundary integral of the
+Liouville form, with the convention $`\omega = -d\lambda`. On the graph of $`dh`, the boundary
+integral is the integral of $`d(h \circ \pi \circ u)`, and therefore vanishes. Positivity of area
+for a tame holomorphic curve then forces the disc to be constant, including its boundary. The target
+almost complex structure may vary; neither compatibility nor regularity of that structure is needed
+for this argument.
 
 This rules out disc bubbles on differential graphs, including nonlinear graphs. The map is
-assumed `C²` near the closed disc, so this statement concerns already regular discs rather
+assumed $`C^2` near the closed disc, so this statement concerns already regular discs rather
 than removal of boundary singularities.
 
-The Stokes calculation uses `ContinuousLinearMap.integral_bilinear_fderiv_sub_annulus` at
+The Stokes calculation uses {name}`ContinuousLinearMap.integral_bilinear_fderiv_sub_annulus` at
 zero inner radius. Exactness on the graph uses
-`TauCeti.integral_cotangentLiouvilleForm_differential_graph`.
+{name}`TauCeti.integral_cotangentLiouvilleForm_differential_graph`.
 
 ## References
 
-* A. Floer, *Morse theory for Lagrangian intersections*, J. Differential Geom. **28** (1988),
+* A. Floer, _Morse theory for Lagrangian intersections_, J. Differential Geom. *28* (1988),
   §2 (exactness and exclusion of disc bubbles).
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., AMS
-  Colloquium Publications **52**, 2012, §4.1 (area and bubbling).
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., AMS
+  Colloquium Publications *52*, 2012, §4.1 (area and bubbling).
 -/
 
 public section
@@ -49,7 +51,7 @@ open scoped Real
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
 variable {u : ℂ → V × StrongDual ℝ V} {z₀ : ℂ} {r : ℝ}
 
-/-- The symplectic area of a `C²` cotangent-valued disc equals minus the Liouville integral
+/-- The symplectic area of a $`C^2` cotangent-valued disc equals minus the Liouville integral
 around its counterclockwise boundary. -/
 theorem integral_strongDualCotangentSymplecticForm_disc (hr : 0 ≤ r)
     (hu : ∀ z ∈ closedBall z₀ r, ContDiffAt ℝ 2 u z) :
@@ -80,8 +82,8 @@ theorem integral_strongDualCotangentSymplecticForm_disc (hr : 0 ≤ r)
   intro z _
   ring
 
-/-- A `C²` disc whose boundary lies on the graph of `dh` has zero symplectic area. Only
-boundary differentiability of `h` is required. -/
+/-- A $`C^2` disc whose boundary lies on the graph of $`dh` has zero symplectic area. Only
+boundary differentiability of {lean}`h` is required. -/
 theorem integral_strongDualCotangentSymplecticForm_disc_eq_zero (hr : 0 ≤ r)
     (hu : ∀ z ∈ closedBall z₀ r, ContDiffAt ℝ 2 u z) {h : V → ℝ}
     (hh : ∀ z ∈ sphere z₀ r, DifferentiableAt ℝ h (u z).1)

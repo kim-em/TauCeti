@@ -10,45 +10,50 @@ public import TauCeti.Geometry.Manifold.LocalDiffeomorph.Cotangent
 public import TauCeti.Geometry.Manifold.DifferentialForm.Naturality
 public import TauCeti.Geometry.Symplectic.Cotangent.Bundle.Liouville
 public import TauCeti.Geometry.Symplectic.Lagrangian.Exact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cotangent lifts preserve the Liouville and canonical symplectic forms
 
-Let `h : M → N` be a smooth diffeomorphism and `T*h : T*M → T*N` its cotangent lift
-`(x, p) ↦ (h x, p ∘ (dh_x)⁻¹)` (`Diffeomorph.cotangent`). The Liouville forms are natural:
+Let $`h : M \to N` be a smooth diffeomorphism and $`T\cdot h : T\cdot M \to T\cdot N` its cotangent
+lift $`(x, p) \mapsto (h x, p \circ (dh_x)^{-1})` ({name}`Diffeomorph.cotangent`). The Liouville
+forms are natural:
 
-`(T*h)^* λ_N = λ_M` (`Diffeomorph.mpullback_cotangent_liouvilleForm`).
+$`(T^*h)^* \lambda_N = \lambda_M` ({forward}`Diffeomorph.mpullback_cotangent_liouvilleForm`).
 
-Indeed `T*h` covers `h`, so `dπ_N ∘ d(T*h) = dh ∘ dπ_M`, and the lifted covector pairs with
-`dh (dπ_M v)` as the original covector pairs with `dπ_M v`. Since exterior differentiation commutes
-with pullback, the canonical symplectic forms `ω = -dλ` are preserved as well:
+Indeed $`T\cdot h` covers $`h`, so $`d\pi_N \circ d(T^*h) = dh \circ d\pi_M`, and the lifted
+covector pairs with $`dh(d\pi_M(v))` as the original covector pairs with $`d\pi_M(v)`. Since
+exterior differentiation commutes with pullback, the canonical symplectic forms
+$`\omega = -d\lambda` are preserved as well:
 
-`(T*h)^* ω_N = ω_M` (`Diffeomorph.mpullback_cotangent_symplecticForm`).
+$`(T^*h)^* \omega_N = \omega_M` ({forward}`Diffeomorph.mpullback_cotangent_symplecticForm`).
 
 So every diffeomorphism of the base gives an exact symplectomorphism of cotangent bundles. The base
 may have boundary or corners and need not be finite-dimensional. In particular, cotangent lifts
-carry exact Lagrangian maps for `λ_M` to exact Lagrangian maps for `λ_N` with the same primitive
-(`Diffeomorph.isExactLagrangianMap_cotangent_comp_iff`).
+carry exact Lagrangian maps for $`\lambda_M` to exact Lagrangian maps for $`\lambda_N` with the same
+primitive ({forward}`Diffeomorph.isExactLagrangianMap_cotangent_comp_iff`).
 
-The same holds for the cotangent map `(x, p) ↦ (f x, p ∘ (df_x)⁻¹)` of a local diffeomorphism
-`f` (`IsLocalDiffeomorph.cotangent`), which need not be injective or surjective:
-`IsLocalDiffeomorph.mpullback_cotangent_liouvilleForm` and
-`IsLocalDiffeomorph.mpullback_cotangent_symplecticForm`. So the cotangent map of a covering map,
-such as `ℝ → ℝ / 2πℤ`, is a local symplectomorphism.
+The same holds for the cotangent map $`(x, p) \mapsto (f x, p \circ (df_x)^{-1})` of a local
+diffeomorphism $`f` ({name}`IsLocalDiffeomorph.cotangent`), which need not be injective or
+surjective: {forward}`IsLocalDiffeomorph.mpullback_cotangent_liouvilleForm` and
+{forward}`IsLocalDiffeomorph.mpullback_cotangent_symplecticForm`. So the cotangent map of a covering
+map, such as $`\mathbb{R} \to \mathbb{R} / 2\pi\mathbb{Z}`, is a local symplectomorphism.
 
-In particular, if a group `G` acts on `M` by smooth maps, its cotangent-lifted action on `T*M`
-(`TauCeti.CotangentBundle.instMulAction`) preserves `λ` and `ω`
-(`TauCeti.CotangentBundle.mpullback_smul_liouvilleForm`,
-`TauCeti.CotangentBundle.mpullback_smul_symplecticForm`): it is an action by exact
-symplectomorphisms. For a subgroup `K` of `G`, the cotangent lift of the restricted action of `K`
-on `M` is the restriction of the cotangent-lifted action of `G`
-(`TauCeti.CotangentBundle.subgroup_smul_eq_coe_smul`).
+In particular, if a group $`G` acts on $`M` by smooth maps, its cotangent-lifted action on
+$`T\cdot M` ({name}`TauCeti.CotangentBundle.instMulAction`) preserves $`\lambda` and $`\omega`
+({forward}`TauCeti.CotangentBundle.mpullback_smul_liouvilleForm`,
+{forward}`TauCeti.CotangentBundle.mpullback_smul_symplecticForm`): it is an action by exact
+symplectomorphisms. For a subgroup $`K` of $`G`, the cotangent lift of the restricted action of $`K`
+on $`M` is the restriction of the cotangent-lifted action of $`G`
+({forward}`TauCeti.CotangentBundle.subgroup_smul_eq_coe_smul`).
 
 ## References
 
-* A. Cannas da Silva, *Lectures on Symplectic Geometry*, Lecture Notes in Mathematics 1764,
+* A. Cannas da Silva, _Lectures on Symplectic Geometry_, Lecture Notes in Mathematics 1764,
   Springer, 2001, Section 2.
-* D. McDuff, D. Salamon, *Introduction to Symplectic Topology*, 3rd ed., Oxford, 2017,
+* D. McDuff, D. Salamon, _Introduction to Symplectic Topology_, 3rd ed., Oxford, 2017,
   Section 3.2.
 -/
 
@@ -69,9 +74,9 @@ variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSp
   {J : ModelWithCorners ℝ F H'} {N : Type*} [TopologicalSpace N] [ChartedSpace H' N]
   {f : M → N} (hf : IsLocalDiffeomorph I J ∞ f)
 
-/-- **Naturality of the Liouville form under local diffeomorphisms.** The cotangent map of a
-smooth local diffeomorphism pulls the Liouville form of `T*N` back to the Liouville form of
-`T*M`. -/
+/-- *Naturality of the Liouville form under local diffeomorphisms.* The cotangent map of a
+smooth local diffeomorphism pulls the Liouville form of $`T\cdot N` back to the Liouville form of
+$`T\cdot M`. -/
 @[simp]
 theorem mpullback_cotangent_liouvilleForm [IsManifold I 2 M] [IsManifold J 2 N] :
     SmoothForm.mpullback hf.cotangent hf.contMDiff_cotangent (liouvilleForm J N) =
@@ -83,9 +88,9 @@ theorem mpullback_cotangent_liouvilleForm [IsManifold I 2 M] [IsManifold J 2 N] 
     hf.proj_cotangent z, liouvilleForm_apply]
   exact hf.cotangent_snd_apply_mfderiv z _
 
-/-- **Cotangent maps of local diffeomorphisms are symplectic.** The cotangent map of a smooth
-local diffeomorphism pulls the canonical symplectic form of `T*N` back to the canonical symplectic
-form of `T*M`. -/
+/-- *Cotangent maps of local diffeomorphisms are symplectic.* The cotangent map of a smooth local
+diffeomorphism pulls the canonical symplectic form of $`T\cdot N` back to the canonical symplectic
+form of $`T\cdot M`. -/
 @[simp]
 theorem mpullback_cotangent_symplecticForm [IsManifold I ∞ M] [IsManifold J ∞ N] :
     SmoothForm.mpullback hf.cotangent hf.contMDiff_cotangent (symplecticForm J N) =
@@ -108,8 +113,8 @@ section Liouville
 
 variable [IsManifold I 2 M] [IsManifold J 2 N]
 
-/-- **Naturality of the Liouville form.** The cotangent lift of a smooth diffeomorphism
-pulls the Liouville form of `T*N` back to the Liouville form of `T*M`. -/
+/-- *Naturality of the Liouville form.* The cotangent lift of a smooth diffeomorphism
+pulls the Liouville form of $`T\cdot N` back to the Liouville form of $`T\cdot M`. -/
 @[simp]
 theorem mpullback_cotangent_liouvilleForm (h : M ≃ₘ⟮I, J⟯ N) :
     SmoothForm.mpullback h.cotangent h.cotangent.contMDiff (liouvilleForm J N) =
@@ -124,8 +129,8 @@ section Symplectic
 
 variable [IsManifold I ∞ M] [IsManifold J ∞ N]
 
-/-- **Cotangent lifts are symplectic.** The cotangent lift of a smooth diffeomorphism pulls the
-canonical symplectic form of `T*N` back to the canonical symplectic form of `T*M`. -/
+/-- *Cotangent lifts are symplectic.* The cotangent lift of a smooth diffeomorphism pulls the
+canonical symplectic form of $`T\cdot N` back to the canonical symplectic form of $`T\cdot M`. -/
 @[simp]
 theorem mpullback_cotangent_symplecticForm (h : M ≃ₘ⟮I, J⟯ N) :
     SmoothForm.mpullback h.cotangent h.cotangent.contMDiff (symplecticForm J N) =
@@ -134,10 +139,10 @@ theorem mpullback_cotangent_symplecticForm (h : M ≃ₘ⟮I, J⟯ N) :
   convert h.isLocalDiffeomorph.mpullback_cotangent_symplecticForm using 3
   exact h.coe_cotangent
 
-/-- **Cotangent lifts preserve exact Lagrangian maps.** For a smooth diffeomorphism `h : M → N`
-and a map `f` into `T*M`, the composite `T*h ∘ f` is an exact Lagrangian map for
-the Liouville form of `T*N`, with primitive `u`, exactly when `f` is one for the Liouville form of
-`T*M`, with the same primitive. -/
+/-- *Cotangent lifts preserve exact Lagrangian maps.* For a smooth diffeomorphism $`h : M \to N` and
+a map {lean}`f` into $`T\cdot M`, the composite $`T\cdot h \circ f` is an exact Lagrangian map for
+the Liouville form of $`T\cdot N`, with primitive {lean}`u`, exactly when {lean}`f` is one for the
+Liouville form of $`T\cdot M`, with the same primitive. -/
 theorem isExactLagrangianMap_cotangent_comp_iff {E'' H'' : Type*} [NormedAddCommGroup E'']
     [NormedSpace ℝ E''] [TopologicalSpace H''] {K : ModelWithCorners ℝ E'' H''} {P : Type*}
     [TopologicalSpace P] [ChartedSpace H'' P] (h : M ≃ₘ⟮I, J⟯ N)
@@ -159,9 +164,9 @@ variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSp
   {I : ModelWithCorners ℝ E H} {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   {G : Type*} [Group G] [MulAction G M] [ContMDiffConstSMul I ∞ G M]
 
-/-- **The cotangent-lifted action preserves the Liouville form.** For a group acting on `M` by
-smooth maps, each element acting on `T*M` by the cotangent-lifted action pulls the Liouville form
-back to itself. -/
+/-- *The cotangent-lifted action preserves the Liouville form.* For a group acting on {lean}`M` by
+smooth maps, each element acting on $`T\cdot M` by the cotangent-lifted action pulls the Liouville
+form back to itself. -/
 @[simp]
 theorem mpullback_smul_liouvilleForm [IsManifold I 2 M] (g : G) :
     SmoothForm.mpullback (fun z : CotangentBundle I M ↦ g • z) (contMDiff_const_smul g)
@@ -169,9 +174,9 @@ theorem mpullback_smul_liouvilleForm [IsManifold I 2 M] (g : G) :
   simp only [smul_def]
   exact (Diffeomorph.constSmul I ∞ g).mpullback_cotangent_liouvilleForm
 
-/-- **The cotangent-lifted action is symplectic.** For a group acting on `M` by smooth maps, each
-element acting on `T*M` by the cotangent-lifted action pulls the canonical symplectic form back to
-itself. -/
+/-- *The cotangent-lifted action is symplectic.* For a group acting on {lean}`M` by smooth maps,
+each element acting on $`T\cdot M` by the cotangent-lifted action pulls the canonical symplectic
+form back to itself. -/
 @[simp]
 theorem mpullback_smul_symplecticForm [IsManifold I ∞ M] (g : G) :
     SmoothForm.mpullback (fun z : CotangentBundle I M ↦ g • z) (contMDiff_const_smul g)
@@ -179,11 +184,12 @@ theorem mpullback_smul_symplecticForm [IsManifold I ∞ M] (g : G) :
   simp only [smul_def]
   exact (Diffeomorph.constSmul I ∞ g).mpullback_cotangent_symplecticForm
 
-/-- **The cotangent lift of a subgroup action is the restricted cotangent-lifted action.** For a
-subgroup `K` of `G` acting on `M` by restriction, the cotangent lift of the action of `k : K` on
-`M` is the cotangent-lifted action of `k` as an element of `G`. The left side names the
-cotangent-lift instance `TauCeti.CotangentBundle.instSMul` for `K`: `K` also acts on `T*M` by
-restricting the action of `G`, and instance search does not identify the two actions. -/
+/-- *The cotangent lift of a subgroup action is the restricted cotangent-lifted action.* For a
+subgroup {lean}`K` of {lean}`G` acting on {lean}`M` by restriction, the cotangent lift of the action
+of $`k : K` on {lean}`M` is the cotangent-lifted action of {lean}`k` as an element of {lean}`G`. The
+left side names the cotangent-lift instance {name}`TauCeti.CotangentBundle.instSMul` for {lean}`K`:
+{lean}`K` also acts on $`T\cdot M` by restricting the action of {lean}`G`, and instance search does
+not identify the two actions. -/
 theorem subgroup_smul_eq_coe_smul [IsManifold I 2 M] (K : Subgroup G)
     [ContMDiffConstSMul I ∞ K M] (k : K) (z : CotangentBundle I M) :
     @HSMul.hSMul K (CotangentBundle I M) (CotangentBundle I M) (@instHSMul _ _ instSMul) k z =

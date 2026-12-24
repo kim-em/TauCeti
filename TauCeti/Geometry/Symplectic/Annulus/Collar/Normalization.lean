@@ -18,61 +18,67 @@ import TauCeti.Analysis.Calculus.Splice
 import TauCeti.Geometry.Symplectic.Annulus.Collar.JetRemoval
 import TauCeti.Geometry.Symplectic.Annulus.Collar.Straightening
 import TauCeti.Geometry.Symplectic.Annulus.Strip.Normalization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Normalizing a diffeomorphism of the strip near both boundary lines
 
-Let `h` be a diffeomorphism of the closed strip `S = ℝ × [0, 1]` commuting with the deck
-translation `(x, y) ↦ (x + 1, y)` and fixing both boundary lines `y = 0` and `y = 1` pointwise,
-such as the lift of a diffeomorphism of the closed annulus `(ℝ / ℤ) × [0, 1]` fixing both boundary
-circles pointwise. This file deforms `h`, through diffeomorphisms of the strip of the same kind,
-into a map equal to the identity on collars `ℝ × [0, δ]` and `ℝ × [1 - δ, 1]` of the two lines
-(`TauCeti.exists_isotopy_eq_self_on_strip_collars`). The deformation does not move `h` away from
-the boundary: for a prescribed `η > 0` every map of the family agrees with `h` on the band
-`η ≤ y ≤ 1 - η`. Every map of the family also fixes each vertical segment `{x₀} × [0, 1]` that `h`
-fixes pointwise: there `h` is tangent to the identity at the ends `(x₀, 0)` and `(x₀, 1)`, so the
-jet corrections below fix the vertical line `x = x₀`, and the straightenings fix every point that
-the map they straighten fixes.
+Let $`h` be a diffeomorphism of the closed strip $`S = \mathbb{R} \times [0, 1]` commuting with the
+deck translation $`(x, y) \mapsto (x + 1, y)` and fixing both boundary lines $`y = 0` and $`y = 1`
+pointwise, such as the lift of a diffeomorphism of the closed annulus
+$`(\mathbb{R} / \mathbb{Z}) \times [0, 1]` fixing both boundary circles pointwise. This file deforms
+$`h`, through diffeomorphisms of the strip of the same kind, into a map equal to the identity on
+collars $`\mathbb{R} \times [0, \delta]` and $`\mathbb{R} \times [1 - \delta, 1]` of the two lines
+({forward}`TauCeti.exists_isotopy_eq_self_on_strip_collars`). The deformation does not move $`h`
+away from the boundary: for a prescribed $`\eta > 0` every map of the family agrees with $`h` on the
+band $`\eta \le y \le 1 - \eta`. Every map of the family also fixes each vertical segment
+$`\{x_0\} \times [0, 1]` that $`h` fixes pointwise: there $`h` is tangent to the identity at the
+ends $`(x_0, 0)` and $`(x_0, 1)`, so the jet corrections below fix the vertical line $`x = x_0`, and
+the straightenings fix every point that the map they straighten fixes.
 
-The deformation runs in three stages, joined by the smooth changes of time `TauCeti.stageTime`,
-so the whole family is `C^n` jointly in the time and the point.
+The deformation runs in three stages, joined by the smooth changes of time
+{name}`TauCeti.stageTime`, so the whole family is $`C^n` jointly in the time and the point.
 
-* **Jet removal.** Precomposing with the jet corrections of
-  `TauCeti.exists_stripJetCorrection_hasFDerivAt_comp_one`, first along the line `y = 0` and then,
-  after conjugating by the reflection `(x, y) ↦ (x, 1 - y)`, along the line `y = 1`, deforms `h`
-  into a map tangent to the identity along both lines. Each correction is the identity outside a
-  thin collar of its line, so the two do not interfere.
-* **Straightening near `y = 0`.** The collar straightening `TauCeti.stripCollarStraightening`
+* *Jet removal.* Precomposing with the jet corrections of
+  {name}`TauCeti.exists_stripJetCorrection_hasFDerivAt_comp_one`, first along the line $`y = 0` and
+  then, after conjugating by the reflection $`(x, y) \mapsto (x, 1 - y)`, along the line $`y = 1`,
+  deforms $`h` into a map tangent to the identity along both lines. Each correction is the identity
+  outside a thin collar of its line, so the two do not interfere.
+* *Straightening near $`y = 0`.* The collar straightening {name}`TauCeti.stripCollarStraightening`
   with a smooth bump as profile, injective on the strip by
-  `TauCeti.exists_pos_forall_injOn_stripCollarStraightening`, deforms that map into one equal to
-  the identity near `y = 0`, without changing it near `y = 1`.
-* **Straightening near `y = 1`.** The same deformation, conjugated by the reflection, makes the
-  map equal to the identity near `y = 1` too.
+  {name}`TauCeti.exists_pos_forall_injOn_stripCollarStraightening`, deforms that map into one equal
+  to the identity near $`y = 0`, without changing it near $`y = 1`.
+* *Straightening near $`y = 1`.* The same deformation, conjugated by the reflection, makes the
+  map equal to the identity near $`y = 1` too.
 
 Every stage consists of maps commuting with the deck translations, fixing both lines pointwise,
 injective on the strip, with invertible differential there. Such a continuous map maps the strip
-onto itself (`TauCeti.bijOn_univ_prod_Icc_of_add_int_of_injOn`): it maps the open strip
-`ℝ × (0, 1)` onto a subset of itself which is open, by invariance of domain, and closed in it,
-since modulo the deck translations the strip is compact
-(`TauCeti.isClosed_image_univ_prod_Icc_of_add_int`). So the family runs through diffeomorphisms of
-the strip.
+onto itself
+({name (scope := "TauCeti.Topology.Instances.Real.Strip")}`TauCeti.bijOn_univ_prod_Icc_of_add_int_of_injOn`):
+it maps the open strip $`\mathbb{R} \times (0, 1)` onto a subset of itself which is open, by
+invariance of domain, and closed in it, since modulo the deck translations the strip is compact
+({name (scope := "TauCeti.Topology.Instances.Real.Strip")}`TauCeti.isClosed_image_univ_prod_Icc_of_add_int`).
+So the family runs through diffeomorphisms of the strip.
 
 In the proof that a diffeomorphism of the closed annulus preserving orientation and each boundary
 component is isotopic to the identity, this makes the map the identity near both boundary circles.
-Once it is also the identity near a segment `{0} × [0, 1]` joining them
-(`TauCeti.exists_isotopy_eq_self_near_strip_collars_and_segments`), it is a diffeomorphism of the
-square equal to the identity near the boundary, to which Smale's theorem applies.
+Once it is also the identity near a segment $`\{0\} \times [0, 1]` joining them
+({name (scope := "TauCeti.Geometry.Symplectic.Annulus.Segment.Normalization")}`TauCeti.exists_isotopy_eq_self_near_strip_collars_and_segments`),
+it is a diffeomorphism of the square equal to the identity near the boundary, to which Smale's
+theorem applies.
 
 ## Main results
 
-* `TauCeti.exists_isotopy_eq_self_on_strip_collars`: the deformation of a diffeomorphism of the
-  strip fixing both boundary lines into one equal to the identity near them.
+* {forward}`TauCeti.exists_isotopy_eq_self_on_strip_collars`: the deformation of a diffeomorphism of
+  the strip fixing both boundary lines into one equal to the identity near them.
 
 ## References
 
-* S. Smale, *Diffeomorphisms of the 2-sphere*, Proc. Amer. Math. Soc. 10 (1959), 621–626
+* S. Smale, _Diffeomorphisms of the 2-sphere_, Proc. Amer. Math. Soc. 10 (1959), 621–626
   (diffeomorphisms of the square that are the identity near the boundary).
-* D. B. A. Epstein, *Curves on 2-manifolds and isotopies*, Acta Math. 115 (1966), 83–107.
+* D. B. A. Epstein, _Curves on 2-manifolds and isotopies_, Acta Math. 115 (1966), 83–107.
 * C. Conley and E. Zehnder, *The Birkhoff–Lewis fixed point theorem and a conjecture of
   V. I. Arnold*, Invent. Math. 73 (1983), 33–49.
 -/
@@ -88,12 +94,12 @@ namespace TauCeti
 
 /-! ### The reflection of the strip -/
 
-/-- The reflection `(x, y) ↦ (x, 1 - y)` of the plane, which exchanges the two boundary lines of
-the strip. -/
+/-- The reflection $`(x, y) \mapsto (x, 1 - y)` of the plane, which exchanges the two boundary lines
+of the strip. -/
 private def stripFlip (p : ℝ × ℝ) : ℝ × ℝ :=
   (p.1, 1 - p.2)
 
-/-- The differential of `stripFlip`, the reflection `(a, b) ↦ (a, -b)`. -/
+/-- The differential of {name}`stripFlip`, the reflection $`(a, b) \mapsto (a, -b)`. -/
 private def stripFlipL : ℝ × ℝ →L[ℝ] ℝ × ℝ :=
   (ContinuousLinearMap.fst ℝ ℝ ℝ).prod (-ContinuousLinearMap.snd ℝ ℝ ℝ)
 
@@ -135,15 +141,15 @@ private theorem hasFDerivAt_stripFlip_comp_comp {f : ℝ × ℝ → ℝ × ℝ} 
     HasFDerivAt (stripFlip ∘ f ∘ stripFlip) (stripFlipL ∘L f' ∘L stripFlipL) p :=
   (hasFDerivAt_stripFlip _).comp p (hf.comp p (hasFDerivAt_stripFlip p))
 
-/-- The conjugate of a map tangent to the identity at `stripFlip p` is tangent to the identity
-at `p`. -/
+/-- The conjugate of a map tangent to the identity at {lean}`stripFlip p` is tangent to the identity
+at {lean}`p`. -/
 private theorem hasFDerivAt_stripFlip_comp_comp_id {f : ℝ × ℝ → ℝ × ℝ} {p : ℝ × ℝ}
     (hf : HasFDerivAt f (ContinuousLinearMap.id ℝ (ℝ × ℝ)) (stripFlip p)) :
     HasFDerivAt (stripFlip ∘ f ∘ stripFlip) (ContinuousLinearMap.id ℝ (ℝ × ℝ)) p := by
   have := hasFDerivAt_stripFlip_comp_comp hf
   rwa [ContinuousLinearMap.id_comp, stripFlipL_comp_stripFlipL] at this
 
-/-- Conjugating a jointly `C^n` family of maps by the reflection gives a jointly `C^n` family. -/
+/-- Conjugating a jointly $`C^n` family of maps by the reflection gives a jointly $`C^n` family. -/
 private theorem contDiff_stripFlip_comp_comp {n : WithTop ℕ∞} {F : ℝ → ℝ × ℝ → ℝ × ℝ}
     (hF : ContDiff ℝ n fun q : ℝ × ℝ × ℝ ↦ F q.1 q.2) :
     ContDiff ℝ n fun q : ℝ × ℝ × ℝ ↦ (stripFlip ∘ F q.1 ∘ stripFlip) q.2 :=
@@ -151,10 +157,9 @@ private theorem contDiff_stripFlip_comp_comp {n : WithTop ℕ∞} {F : ℝ → �
 
 /-! ### Maps of the strip fixing both boundary lines -/
 
-/-- The maps through which the deformation runs: maps of the kind `IsStripImmersion`, commuting
-with the deck translations, mapping the strip injectively into itself, with invertible
-differential at every point of the strip, which fix both boundary lines of the strip
-pointwise. -/
+/-- The maps through which the deformation runs: maps of the kind {name}`IsStripImmersion`,
+commuting with the deck translations, mapping the strip injectively into itself, with invertible
+differential at every point of the strip, which fix both boundary lines of the strip pointwise. -/
 private structure IsStripMap (f : ℝ × ℝ → ℝ × ℝ) : Prop extends IsStripImmersion f where
   mk_zero : ∀ x : ℝ, f (x, 0) = (x, 0)
   mk_one : ∀ x : ℝ, f (x, 1) = (x, 1)
@@ -182,9 +187,9 @@ private theorem IsStripMap.stripFlip_comp_comp {f : ℝ × ℝ → ℝ × ℝ} (
 
 /-! ### Jet removal along both lines -/
 
-/-- Jet removal along the line `y = 0` for a map fixing both boundary lines: a jointly `C^n` family
-of maps `K_s` fixing both lines, equal to the identity off the collar `|y| < η`, such that
-`h ∘ K_1` is tangent to the identity along the line `y = 0`. -/
+/-- Jet removal along the line $`y = 0` for a map fixing both boundary lines: a jointly $`C^n`
+family of maps $`K_s` fixing both lines, equal to the identity off the collar $`|y| < \eta`, such
+that $`h \circ K_1` is tangent to the identity along the line $`y = 0`. -/
 private theorem exists_isStripMap_jetCorrection {n : ℕ∞} (hn : 1 ≤ n)
     {h : ℝ × ℝ → ℝ × ℝ} (hh : ContDiff ℝ (n + 1) h) (hhs : IsStripMap h) {η : ℝ} (hη : 0 < η)
     (hη1 : η ≤ 1) :
@@ -214,10 +219,11 @@ private theorem exists_isStripMap_jetCorrection {n : ℕ∞} (hn : 1 ≤ n)
            injOn := hbij.injective.injOn
            isInvertible p _ := hinv p }, hid⟩
 
-/-- Removing the first-order jets of `h` along both boundary lines: a jointly `C^n` family
-`G_s = h ∘ K_s ∘ ρ ∘ K'_s ∘ ρ`, for the reflection `ρ (x, y) = (x, 1 - y)` and jet corrections
-`K_s` of `h` along `y = 0` and `K'_s` of `ρ ∘ h ∘ ρ` along `y = 0`. Each `G_s` agrees with `h` on
-the band `η ≤ y ≤ 1 - η`, and `G_1` is tangent to the identity along both lines. -/
+/-- Removing the first-order jets of {lean}`h` along both boundary lines: a jointly $`C^n` family
+$`G_s = h \circ K_s \circ \rho \circ K'_s \circ \rho`, for the reflection
+$`\rho (x, y) = (x, 1 - y)` and jet corrections $`K_s` of {lean}`h` along $`y = 0` and $`K'_s` of
+$`\rho \circ h \circ \rho` along $`y = 0`. Each $`G_s` agrees with {lean}`h` on the band
+$`\eta \le y \le 1 - \eta`, and $`G_1` is tangent to the identity along both lines. -/
 private theorem exists_isStripMap_jetCorrections {n : ℕ∞} (hn : 1 ≤ n) {h : ℝ × ℝ → ℝ × ℝ}
     (hh : ContDiff ℝ (n + 1) h) (hhs : IsStripMap h) {η : ℝ} (hη : 0 < η) (hη1 : η ≤ 1 / 2) :
     ∃ G : ℝ → ℝ × ℝ → ℝ × ℝ, (ContDiff ℝ n fun q : ℝ × ℝ × ℝ ↦ G q.1 q.2) ∧ G 0 = h ∧
@@ -292,8 +298,8 @@ private theorem exists_isStripMap_jetCorrections {n : ℕ∞} (hn : 1 ≤ n) {h 
 
 /-! ### Straightening near both lines -/
 
-/-- Straightening near the line `y = 0` a map tangent to the identity along it, through maps of
-the kind `IsStripMap`, within the collar `y < η`. -/
+/-- Straightening near the line $`y = 0` a map tangent to the identity along it, through maps of
+the kind {name}`IsStripMap`, within the collar $`y < \eta`. -/
 private theorem exists_pos_forall_isStripMap_stripCollarStraightening {g : ℝ × ℝ → ℝ × ℝ}
     (hg : ContDiff ℝ 1 g) (hgs : IsStripMap g)
     (hedge : ∀ x : ℝ, HasFDerivAt g (ContinuousLinearMap.id ℝ (ℝ × ℝ)) (x, 0)) {η : ℝ}
@@ -317,9 +323,9 @@ private theorem exists_pos_forall_isStripMap_stripCollarStraightening {g : ℝ �
       injOn := hinj
       isInvertible p hp := hinv p hp (hgs.isInvertible p hp) }
 
-/-- The two collar straightenings: the straightening of `X` near `y = 0` with width `ε₁` at time
-`s₁`, followed by the straightening near `y = 1`, conjugated by the reflection, with width `ε₂`
-at time `s₂`. -/
+/-- The two collar straightenings: the straightening of {lean}`X` near $`y = 0` with width
+{lean}`ε₁` at time {lean}`s₁`, followed by the straightening near $`y = 1`, conjugated by the
+reflection, with width {lean}`ε₂` at time {lean}`s₂`. -/
 private def stripCollarsStraightening (ε₁ ε₂ : ℝ) (X : ℝ × ℝ → ℝ × ℝ) (s₁ s₂ : ℝ) :
     ℝ × ℝ → ℝ × ℝ :=
   stripFlip ∘ stripCollarStraightening
@@ -355,7 +361,7 @@ private theorem stripCollarsStraightening_of_apply_eq {ε₁ ε₂ : ℝ} {X : �
   simp only [stripCollarsStraightening, comp_apply]
   rw [stripCollarStraightening_of_apply_eq hq, stripFlip_stripFlip]
 
-/-- Near the line `y = 0`, the two straightenings at time `1` are the identity. -/
+/-- Near the line $`y = 0`, the two straightenings at time $`1` are the identity. -/
 private theorem stripCollarsStraightening_one_one_of_le {ε₁ ε₂ : ℝ} (hε₁ : 0 < ε₁)
     (hε₂ : 0 < ε₂) (X : ℝ × ℝ → ℝ × ℝ) {p : ℝ × ℝ} (hp₀ : 0 ≤ p.2) (hp₁ : p.2 ≤ ε₁)
     (hp₂ : 2 * ε₂ ≤ 1 - p.2) : stripCollarsStraightening ε₁ ε₂ X 1 1 p = p := by
@@ -366,7 +372,7 @@ private theorem stripCollarsStraightening_one_one_of_le {ε₁ ε₂ : ℝ} (hε
   exact stripCollarStraightening_one_of_eq_one (spliceCutoff_div_eq_one hε₁
     (by rwa [abs_of_nonneg hp₀]))
 
-/-- Near the line `y = 1`, the two straightenings at time `1` are the identity. -/
+/-- Near the line $`y = 1`, the two straightenings at time $`1` are the identity. -/
 private theorem stripCollarsStraightening_one_one_of_ge {ε₁ ε₂ : ℝ} (hε₂ : 0 < ε₂)
     (X : ℝ × ℝ → ℝ × ℝ) {p : ℝ × ℝ} (hp₁ : p.2 ≤ 1) (hp₂ : 1 - ε₂ ≤ p.2) :
     stripCollarsStraightening ε₁ ε₂ X 1 1 p = p := by
@@ -374,8 +380,8 @@ private theorem stripCollarsStraightening_one_one_of_ge {ε₁ ε₂ : ℝ} (hε
   rw [stripCollarStraightening_one_of_eq_one (p := stripFlip p) (spliceCutoff_div_eq_one hε₂
     (by rw [stripFlip_snd, abs_of_nonneg (by linarith)]; linarith)), stripFlip_stripFlip]
 
-/-- The two straightenings of a jointly `C^n` family, at times given by `C^n` functions, form a
-jointly `C^n` family. -/
+/-- The two straightenings of a jointly $`C^n` family, at times given by $`C^n` functions, form a
+jointly $`C^n` family. -/
 private theorem contDiff_stripCollarsStraightening {n : ℕ∞} {ε₁ ε₂ : ℝ}
     {F : ℝ → ℝ × ℝ → ℝ × ℝ} {σ₁ σ₂ : ℝ → ℝ} (hF : ContDiff ℝ n fun q : ℝ × ℝ × ℝ ↦ F q.1 q.2)
     (hσ₁ : ContDiff ℝ n σ₁) (hσ₂ : ContDiff ℝ n σ₂) :
@@ -392,8 +398,8 @@ private theorem contDiff_stripCollarsStraightening {n : ℕ∞} {ε₁ ε₂ : �
       contDiff_spliceCutoff hσ₂ ε₂)
 
 /-- Straightening near both lines a map tangent to the identity along both: for suitable widths,
-the straightenings near `y = 0` at times `s ∈ [0, 1]`, and then near `y = 1` at times
-`s ∈ [0, 1]`, run through maps of the kind `IsStripMap`. -/
+the straightenings near $`y = 0` at times $`s \in [0, 1]`, and then near $`y = 1` at times
+$`s \in [0, 1]`, run through maps of the kind {name}`IsStripMap`. -/
 private theorem exists_isStripMap_stripCollarsStraightening {n : ℕ∞} (hn : 1 ≤ n)
     {g : ℝ × ℝ → ℝ × ℝ} (hg : ContDiff ℝ n g) (hgs : IsStripMap g)
     (h₀ : ∀ x : ℝ, HasFDerivAt g (ContinuousLinearMap.id ℝ (ℝ × ℝ)) (x, 0))
@@ -435,7 +441,7 @@ private theorem exists_isStripMap_stripCollarsStraightening {n : ℕ∞} (hn : 1
 /-! ### The deformation -/
 
 /-- At every time the deformation is in one of its three stages, each running through maps of
-the kind `IsStripMap`. -/
+the kind {name}`IsStripMap`. -/
 private theorem isStripMap_stripCollarsStraightening_stageTime {ε₁ ε₂ : ℝ}
     {G : ℝ → ℝ × ℝ → ℝ × ℝ} (hG : ∀ s ∈ Icc (0 : ℝ) 1, IsStripMap (G s))
     (hT : ∀ s ∈ Icc (0 : ℝ) 1, IsStripMap (stripCollarsStraightening ε₁ ε₂ (G 1) s 0) ∧
@@ -453,17 +459,18 @@ private theorem isStripMap_stripCollarsStraightening_stageTime {ε₁ ε₂ : �
     rw [h0, h1]
     exact (hT _ (stageTime_mem_Icc 3 2 t)).2
 
-/-- **Normalizing a diffeomorphism of the strip near both boundary lines.** Let `h` be a
-`C^(n + 1)` map of the plane, `n ≥ 1`, commuting with the deck translations
-`(x, y) ↦ (x + k, y)`, fixing both boundary lines `y = 0` and `y = 1` of the strip `ℝ × [0, 1]`
-pointwise, mapping the strip injectively into itself, with invertible differential at every
-point of the strip. For every `η > 0` there is a family `H_t` of maps, jointly `C^n` in the time
-and the point, from `H_0 = h` to a map `H_1` equal to the identity on the collars `ℝ × [0, δ]`
-and `ℝ × [1 - δ, 1]` of the two lines, for some `δ > 0`, such that every `H_t`, `t ∈ [0, 1]`,
-commutes with the deck translations, fixes both lines pointwise, maps the strip bijectively onto
-itself with invertible differential at every point of the strip, agrees with `h` on the band
-`η ≤ y ≤ 1 - η`, and fixes pointwise every vertical segment `{x₀} × [0, 1]` that `h` fixes
-pointwise. -/
+/-- *Normalizing a diffeomorphism of the strip near both boundary lines.* Let {lean}`h` be a
+$`C^{n + 1}` map of the plane, $`n \ge 1`, commuting with the deck translations
+$`(x, y) \mapsto (x + k, y)`, fixing both boundary lines $`y = 0` and $`y = 1` of the strip
+$`\mathbb{R} \times [0, 1]` pointwise, mapping the strip injectively into itself, with invertible
+differential at every point of the strip. For every $`\eta > 0` there is a family $`H_t` of maps,
+jointly $`C^n` in the time and the point, from $`H_0 = h` to a map $`H_1` equal to the identity on
+the collars $`\mathbb{R} \times [0, \delta]` and $`\mathbb{R} \times [1 - \delta, 1]` of the two
+lines, for some $`\delta > 0`, such that every $`H_t`, $`t \in [0, 1]`, commutes with the deck
+translations, fixes both lines pointwise, maps the strip bijectively onto itself with invertible
+differential at every point of the strip, agrees with {lean}`h` on the band
+$`\eta \le y \le 1 - \eta`, and fixes pointwise every vertical segment $`\{x_0\} \times [0, 1]` that
+{lean}`h` fixes pointwise. -/
 theorem exists_isotopy_eq_self_on_strip_collars {n : ℕ∞} (hn : 1 ≤ n) {h : ℝ × ℝ → ℝ × ℝ}
     (hh : ContDiff ℝ (n + 1) h)
     (hper : ∀ (p : ℝ × ℝ) (k : ℤ), h (p + ((k : ℝ), 0)) = h p + ((k : ℝ), 0))

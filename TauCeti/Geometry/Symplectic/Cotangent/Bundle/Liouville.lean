@@ -14,57 +14,65 @@ public import TauCeti.Geometry.Symplectic.Manifold.TwoForm
 public import TauCeti.Geometry.Symplectic.Cotangent.Liouville
 
 import TauCeti.Geometry.Symplectic.Lagrangian.Constructions
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Liouville form and the canonical symplectic form of a cotangent bundle
 
-The cotangent bundle `T*M = TauCeti.CotangentBundle I M` of a manifold carries a tautological, or
-Liouville, one-form `λ`: at a covector `p` over `x`, it evaluates a tangent vector `v` of `T*M` by
+The cotangent bundle $`T^*M`, that is {name}`TauCeti.CotangentBundle` applied to $`I` and $`M` of a
+manifold carries a tautological, or Liouville, one-form $`\lambda`: at a covector $`p` over $`x`, it
+evaluates a tangent vector $`v` of $`T\cdot M` by
 
-`λ_p(v) = p(dπ v)`,
+$`\lambda_p(v) = p(d\pi(v))`,
 
-where `π : T*M → M` is the bundle projection (`TauCeti.CotangentBundle.liouvilleForm`). Its
-negative exterior derivative is the canonical symplectic form `ω = -dλ`
-(`TauCeti.CotangentBundle.symplecticForm`).
+where $`\pi : T\cdot M \to M` is the bundle projection
+({forward}`TauCeti.CotangentBundle.liouvilleForm`). Its negative exterior derivative is the
+canonical symplectic form $`\omega = -d\lambda` ({forward}`TauCeti.CotangentBundle.symplecticForm`).
 
-Both forms are computed in the preferred charts of `T*M`, with coordinates `(q, p)`: there `λ` is
-the linear Liouville form `λ_(q,p)(δq, δp) = p(δq)`, that is `Σ pᵢ dqᵢ`
-(`TauCeti.CotangentBundle.inChartAt_liouvilleForm`), and `ω` is the linear form
-`TauCeti.strongDualCotangentSymplecticForm`, that is `Σ dqᵢ ∧ dpᵢ`
-(`TauCeti.CotangentBundle.inChartAt_symplecticForm_apply`). The chart formula for `λ` reduces to
-the derivative of the projection in a bundle chart,
-`Bundle.mfderiv_proj_comp_mfderivWithin_extChartAt_symm`; it gives smoothness of `λ`, and that
-of `ω` follows from the linear identity `TauCeti.neg_extDeriv_cotangentLiouvilleForm`. The sign
-conventions are therefore those of the linear model. Consequently `ω` is closed and nondegenerate
-(`TauCeti.CotangentBundle.isSymplectic_symplecticForm`).
+Both forms are computed in the preferred charts of $`T\cdot M`, with coordinates $`(q, p)`: there
+$`\lambda` is the linear Liouville form $`\lambda_{(q,p)}(\delta q, \delta p) = p(\delta q)`, that
+is $`\Sigma p_i dq_i` ({forward}`TauCeti.CotangentBundle.inChartAt_liouvilleForm`), and $`\omega` is
+the linear form {name}`TauCeti.strongDualCotangentSymplecticForm`, that is $`\Sigma dq_i \land dp_i`
+({forward}`TauCeti.CotangentBundle.inChartAt_symplecticForm_apply`). The chart formula for
+$`\lambda` reduces to the derivative of the projection in a bundle chart,
+{name}`Bundle.mfderiv_proj_comp_mfderivWithin_extChartAt_symm`; it gives smoothness of $`\lambda`,
+and that of $`\omega` follows from the linear identity
+{name}`TauCeti.neg_extDeriv_cotangentLiouvilleForm`. The sign conventions are therefore those of the
+linear model. Consequently $`\omega` is closed and nondegenerate
+({forward}`TauCeti.CotangentBundle.isSymplectic_symplecticForm`).
 
-The form `λ` is tautological: its pullback along the section of `T*M` defined by a one-form `α`
-is `α` itself (`TauCeti.CotangentBundle.mpullback_liouvilleForm`, and its pointwise version
-`TauCeti.CotangentBundle.mpullback_liouvilleForm_section`). The base may have boundary or corners,
-and nothing here assumes finite dimension.
+The form $`\lambda` is tautological: its pullback along the section of $`T\cdot M` defined by a
+one-form $`\alpha` is $`\alpha` itself ({forward}`TauCeti.CotangentBundle.mpullback_liouvilleForm`,
+and its pointwise version {forward}`TauCeti.CotangentBundle.mpullback_liouvilleForm_section`). The
+base may have boundary or corners, and nothing here assumes finite dimension.
 
 ## Main declarations
 
-* `TauCeti.CotangentBundle.liouvilleForm`: the Liouville one-form on `T*M`.
-* `TauCeti.CotangentBundle.inChartAt_liouvilleForm`: its chart formula `Σ pᵢ dqᵢ`.
-* `TauCeti.CotangentBundle.liouvilleForm_apply_eq_zero_of_mem_ker`: it vanishes on vertical
+* {forward}`TauCeti.CotangentBundle.liouvilleForm`: the Liouville one-form on $`T\cdot M`.
+* {forward}`TauCeti.CotangentBundle.inChartAt_liouvilleForm`: its chart formula $`\Sigma p_i dq_i`.
+* {forward}`TauCeti.CotangentBundle.liouvilleForm_apply_eq_zero_of_mem_ker`: it vanishes on vertical
   vectors.
-* `TauCeti.CotangentBundle.mpullback_liouvilleForm`: its pullback by the section of a one-form.
-* `TauCeti.CotangentBundle.symplecticForm`: the canonical symplectic form `ω = -dλ`.
-* `TauCeti.CotangentBundle.mextDeriv_neg_liouvilleForm`: `-λ` is a primitive of `ω`.
-* `TauCeti.CotangentBundle.inChartAt_symplecticForm_apply`: its chart formula.
-* `TauCeti.CotangentBundle.isSymplectic_symplecticForm`: `ω` is symplectic.
-* `TauCeti.CotangentBundle.isLagrangian_ker_mfderiv_proj`: the fibres of `T*M → M` are
-  Lagrangian.
-* `TauCeti.CotangentBundle.isLagrangian_ker_mfderiv_of_isLocalDiffeomorph`: a smooth map lifting
-  the bundle projection through a symplectic local diffeomorphism out of `T*M` has Lagrangian
-  fibres.
+* {forward}`TauCeti.CotangentBundle.mpullback_liouvilleForm`: its pullback by the section of a
+  one-form.
+* {forward}`TauCeti.CotangentBundle.symplecticForm`: the canonical symplectic form
+  $`\omega = -d\lambda`.
+* {forward}`TauCeti.CotangentBundle.mextDeriv_neg_liouvilleForm`: $`-\lambda` is a primitive of
+  $`\omega`.
+* {forward}`TauCeti.CotangentBundle.inChartAt_symplecticForm_apply`: its chart formula.
+* {forward}`TauCeti.CotangentBundle.isSymplectic_symplecticForm`: $`\omega` is symplectic.
+* {forward}`TauCeti.CotangentBundle.isLagrangian_ker_mfderiv_proj`: the fibres of $`T\cdot M \to M`
+  are Lagrangian.
+* {forward}`TauCeti.CotangentBundle.isLagrangian_ker_mfderiv_of_isLocalDiffeomorph`: a smooth map
+  lifting the bundle projection through a symplectic local diffeomorphism out of $`T\cdot M` has
+  Lagrangian fibres.
 
 ## References
 
-* A. Cannas da Silva, *Lectures on Symplectic Geometry*, Lecture Notes in Mathematics 1764,
+* A. Cannas da Silva, _Lectures on Symplectic Geometry_, Lecture Notes in Mathematics 1764,
   Springer, 2001, Section 2.
-* D. McDuff, D. Salamon, *Introduction to Symplectic Topology*, 3rd ed., Oxford, 2017,
+* D. McDuff, D. Salamon, _Introduction to Symplectic Topology_, 3rd ed., Oxford, 2017,
   Section 3.2.
 -/
 
@@ -87,8 +95,8 @@ section Liouville
 variable [IsManifold I 2 M]
 
 variable (I M) in
-/-- The tautological one-form `z ↦ z ∘ dπ` as a rough form; `liouvilleForm` bundles its
-smoothness. -/
+/-- The tautological one-form $`z \mapsto z \circ d\pi` as a rough form; {forward}`liouvilleForm`
+bundles its smoothness. -/
 private def liouvilleRough :
     RoughForm (I.prod 𝓘(ℝ, E →L[ℝ] ℝ)) (CotangentBundle I M) ℝ 1 :=
   fun z ↦ ContinuousAlternatingMap.ofSubsingleton ℝ _ ℝ 0
@@ -138,7 +146,7 @@ private theorem inChartAt_liouvilleRough_eventuallyEq (z₀ : CotangentBundle I 
   filter_upwards [extChartAt_target_mem_nhdsWithin_of_mem hw] with w' hw'
   exact inChartAt_liouvilleRough z₀ hw'
 
-/-- The rough Liouville form is `C^r` for every `r`, its chart expressions being linear. -/
+/-- The rough Liouville form is $`C^r` for every {lean}`r`, its chart expressions being linear. -/
 private theorem isSmoothForm_liouvilleRough {r : WithTop ℕ∞} :
     IsSmoothForm (I.prod 𝓘(ℝ, E →L[ℝ] ℝ)) r (liouvilleRough I M) :=
   IsSmoothForm.of_contDiffWithinAt_inChartAt_self fun z ↦
@@ -147,19 +155,20 @@ private theorem isSmoothForm_liouvilleRough {r : WithTop ℕ∞} :
       (inChartAt_liouvilleRough z (mem_extChartAt_target z))
 
 variable (I M) in
-/-- The **Liouville form** (tautological one-form) of the cotangent bundle `T*M`: at a covector
-`p` over `x`, it evaluates a tangent vector `v` of `T*M` by `p (dπ v)`, where `π : T*M → M` is the
-bundle projection. It is a smooth one-form on `T*M`, and in every bundle chart it is the linear
-Liouville form `TauCeti.cotangentLiouvilleForm`, that is `Σ pᵢ dqᵢ`. -/
+/-- The *Liouville form* (tautological one-form) of the cotangent bundle $`T\cdot M`: at a covector
+$`p` over $`x`, it evaluates a tangent vector $`v` of $`T\cdot M` by $`p(d\pi(v))`, where
+$`\pi : T\cdot M \to M` is the bundle projection. It is a smooth one-form on $`T\cdot M`, and in
+every bundle chart it is the linear Liouville form {name}`TauCeti.cotangentLiouvilleForm`, that is
+$`\Sigma p_i dq_i`. -/
 def liouvilleForm : SmoothForm (I.prod 𝓘(ℝ, E →L[ℝ] ℝ)) (CotangentBundle I M) ℝ 1 :=
   ⟨liouvilleRough I M, isSmoothForm_liouvilleRough.mem_smoothBundleForms⟩
 
-/-- The underlying rough form of `liouvilleForm`. -/
+/-- The underlying rough form of {name}`liouvilleForm`. -/
 private theorem coe_liouvilleForm : (liouvilleForm I M).val = liouvilleRough I M :=
   rfl
 
-/-- The Liouville form evaluates a tangent vector of `T*M` at the covector `z` by applying `z` to
-the image of the vector under the derivative of the bundle projection. -/
+/-- The Liouville form evaluates a tangent vector of $`T\cdot M` at the covector {lean}`z` by
+applying {lean}`z` to the image of the vector under the derivative of the bundle projection. -/
 @[simp]
 theorem liouvilleForm_apply (z : CotangentBundle I M)
     (v : Fin 1 → TangentSpace (I.prod 𝓘(ℝ, E →L[ℝ] ℝ)) z) :
@@ -168,8 +177,8 @@ theorem liouvilleForm_apply (z : CotangentBundle I M)
         (fun x : M ↦ TangentSpace I x →L[ℝ] ℝ)) z (v 0)) :=
   (rfl)
 
-/-- **The Liouville form vanishes on vertical vectors.** At a covector `z`, `λ_z(v) = z(dπ v)`
-is zero when `v` is tangent to the fibre. -/
+/-- *The Liouville form vanishes on vertical vectors.* At a covector {lean}`z`,
+$`\lambda_z(v) = z(d\pi(v))` is zero when {lean}`v` is tangent to the fibre. -/
 theorem liouvilleForm_apply_eq_zero_of_mem_ker {z : CotangentBundle I M}
     {v : TangentSpace (I.prod 𝓘(ℝ, E →L[ℝ] ℝ)) z}
     (hv : v ∈ (mfderiv (I.prod 𝓘(ℝ, E →L[ℝ] ℝ)) I
@@ -178,9 +187,9 @@ theorem liouvilleForm_apply_eq_zero_of_mem_ker {z : CotangentBundle I M}
   rw [LinearMap.mem_ker, ContinuousLinearMap.coe_coe] at hv
   rw [liouvilleForm_apply, Matrix.cons_val_zero, hv, map_zero]
 
-/-- **Chart formula for the Liouville form.** In every preferred chart of the cotangent bundle,
-with coordinates `(q, p)`, the Liouville form is the linear Liouville form
-`λ_(q,p)(δq, δp) = p(δq)`, that is `Σ pᵢ dqᵢ`. -/
+/-- *Chart formula for the Liouville form.* In every preferred chart of the cotangent bundle,
+with coordinates $`(q, p)`, the Liouville form is the linear Liouville form
+$`\lambda_{(q,p)}(\delta q, \delta p) = p(\delta q)`, that is $`\Sigma p_i dq_i`. -/
 theorem inChartAt_liouvilleForm (z₀ : CotangentBundle I M) {w : E × (E →L[ℝ] ℝ)}
     (hw : w ∈ (extChartAt (I.prod 𝓘(ℝ, E →L[ℝ] ℝ)) z₀).target) :
     RoughForm.inChartAt (liouvilleForm I M).val z₀ w = cotangentLiouvilleForm w :=
@@ -188,9 +197,9 @@ theorem inChartAt_liouvilleForm (z₀ : CotangentBundle I M) {w : E × (E →L[�
 
 variable {G H'' : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G] [TopologicalSpace H'']
   {K : ModelWithCorners ℝ G H''} {X : Type*} [TopologicalSpace X] [ChartedSpace H'' X] in
-/-- The Liouville form pulled back along a map `ψ : X → T*M` lying over a map `g : X → M`
-evaluates a tangent vector `v` at `x` by applying the covector `ψ x` to `dg v`, provided `ψ` is
-differentiable at `x`. -/
+/-- The Liouville form pulled back along a map $`\psi : X \to T\cdot M` lying over a map
+$`g : X \to M` evaluates a tangent vector {lean}`v` at {lean}`x` by applying the covector
+{lean}`ψ x` to $`\operatorname{dg}(v)`, provided {lean}`ψ` is differentiable at {lean}`x`. -/
 theorem mpullback_liouvilleForm_apply_of_proj_comp_eq {ψ : X → CotangentBundle I M} {g : X → M}
     (hproj : ∀ y, (ψ y).proj = g y) {x : X}
     (hψ : MDifferentiableAt K (I.prod 𝓘(ℝ, E →L[ℝ] ℝ)) ψ x) (v : Fin 1 → TangentSpace K x) :
@@ -204,9 +213,9 @@ theorem mpullback_liouvilleForm_apply_of_proj_comp_eq {ψ : X → CotangentBundl
       one_ne_zero) hψ (v 0)
   rw [← hπψ, hπ]
 
-/-- **The Liouville form is tautological.** Pulling it back along the section `x ↦ σ x` of the
-cotangent bundle defined by a family of covectors `σ` gives back `σ`, at every point where that
-section is differentiable. -/
+/-- *The Liouville form is tautological.* Pulling it back along the section $`x \mapsto \sigma x` of
+the cotangent bundle defined by a family of covectors {lean}`σ` gives back {lean}`σ`, at every point
+where that section is differentiable. -/
 theorem mpullback_liouvilleForm_section {σ : (x : M) → TangentSpace I x →L[ℝ] ℝ} {x : M}
     (hσ : MDifferentiableAt I (I.prod 𝓘(ℝ, E →L[ℝ] ℝ))
       (fun y ↦ TotalSpace.mk' (E →L[ℝ] ℝ) y (σ y)) x) :
@@ -218,8 +227,8 @@ theorem mpullback_liouvilleForm_section {σ : (x : M) → TangentSpace I x →L[
   rw [mpullback_liouvilleForm_apply_of_proj_comp_eq (g := id) (fun _ ↦ rfl) hσ, mfderiv_id,
     ContinuousAlternatingMap.ofSubsingleton_apply_apply, ContinuousLinearMap.id_apply]
 
-/-- **The Liouville form is tautological.** Pulling it back along the smooth section of the
-cotangent bundle defined by a smooth one-form `α` gives back `α`. -/
+/-- *The Liouville form is tautological.* Pulling it back along the smooth section of the
+cotangent bundle defined by a smooth one-form {lean}`α` gives back {lean}`α`. -/
 theorem mpullback_liouvilleForm (α : SmoothForm I M ℝ 1) :
     SmoothForm.mpullback (fun x ↦ TotalSpace.mk' (E →L[ℝ] ℝ) x (SmoothForm.degreeOneEquiv α x))
       (SmoothForm.degreeOneEquiv α).contMDiff (liouvilleForm I M) = α := by
@@ -234,9 +243,11 @@ theorem mpullback_liouvilleForm (α : SmoothForm I M ℝ 1) :
 variable {F H' : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [TopologicalSpace H']
   {J : ModelWithCorners ℝ F H'} {N : Type*} [TopologicalSpace N] [ChartedSpace H' N]
   [IsManifold J 2 N] in
-/-- The Liouville form pulled back by a smooth map `ψ : T*M → T*N` covering a map `f : M → N`
-evaluates a tangent vector at `z` by applying the covector `ψ z` to `df (dπ v)`. The base map `f`
-is automatically smooth, as it is `x ↦ π (ψ (0_x))`. -/
+/-- The Liouville form pulled back by a smooth map $`\psi : T\cdot M \to T\cdot N` covering a map
+$`f : M \to N` evaluates a tangent vector at {lean}`z` by applying the covector {lean}`ψ z` to
+$`df(d\pi(v))`. The base map {lean}`f` is automatically smooth, as it is
+$`x \mapsto \pi (\psi (0_x))`.
+-/
 theorem mpullback_liouvilleForm_apply_of_proj_apply_eq
     {ψ : CotangentBundle I M → CotangentBundle J N}
     (hψ : ContMDiff (I.prod 𝓘(ℝ, E →L[ℝ] ℝ)) (J.prod 𝓘(ℝ, F →L[ℝ] ℝ)) ∞ ψ)
@@ -258,10 +269,10 @@ theorem mpullback_liouvilleForm_apply_of_proj_apply_eq
   exact mpullback_liouvilleForm_apply_of_proj_comp_eq (g := f ∘ TotalSpace.proj) hproj
     ((hψ z).mdifferentiableAt (by simp)) v
 
-/-- The Liouville form pulled back by a smooth self-map `g` of the cotangent bundle covering the
-identity evaluates a tangent vector at `z` by applying the covector `g z` to its image under the
-derivative of the projection. This is the `f = id` case of
-`mpullback_liouvilleForm_apply_of_proj_apply_eq`. -/
+/-- The Liouville form pulled back by a smooth self-map {lean}`g` of the cotangent bundle covering
+the identity evaluates a tangent vector at {lean}`z` by applying the covector {lean}`g z` to its
+image under the derivative of the projection. This is the $`f = \operatorname{id}` case of
+{name}`mpullback_liouvilleForm_apply_of_proj_apply_eq`. -/
 theorem mpullback_liouvilleForm_apply_of_proj_eq {g : CotangentBundle I M → CotangentBundle I M}
     (hg : ContMDiff (I.prod 𝓘(ℝ, E →L[ℝ] ℝ)) (I.prod 𝓘(ℝ, E →L[ℝ] ℝ)) ∞ g)
     (hproj : ∀ z, (g z).proj = z.proj) (z : CotangentBundle I M)
@@ -275,9 +286,10 @@ theorem mpullback_liouvilleForm_apply_of_proj_eq {g : CotangentBundle I M → Co
 variable {G H'' : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G] [TopologicalSpace H'']
   {K : ModelWithCorners ℝ G H''} {P : Type*} [TopologicalSpace P] [ChartedSpace H'' P]
   [IsManifold K 1 P] in
-/-- **Rescaling covectors rescales the pulled-back Liouville form.** If a map `φ` into the
-cotangent bundle multiplies each covector `ψ y` of a map `ψ` by a scalar `c y`, keeping its base
-point, then `φ^*λ = c • ψ^*λ`. The scalar function `c` need not be smooth or nonzero. -/
+/-- *Rescaling covectors rescales the pulled-back Liouville form.* If a map {lean}`φ` into the
+cotangent bundle multiplies each covector {lean}`ψ y` of a map {lean}`ψ` by a scalar {lean}`c y`,
+keeping its base point, then $`\varphi^*\lambda = c \cdot \psi^*\lambda`. The scalar function
+{lean}`c` need not be smooth or nonzero. -/
 theorem mpullback_liouvilleForm_apply_of_eq_smul {φ ψ : P → CotangentBundle I M}
     (hφ : ContMDiff K (I.prod 𝓘(ℝ, E →L[ℝ] ℝ)) ∞ φ)
     (hψ : ContMDiff K (I.prod 𝓘(ℝ, E →L[ℝ] ℝ)) ∞ ψ) (c : P → ℝ)
@@ -304,9 +316,10 @@ section Symplectic
 variable [IsManifold I ∞ M]
 
 variable (I M) in
-/-- The **canonical symplectic form** `ω = -dλ` of the cotangent bundle `T*M`, where `λ` is the
-Liouville form `TauCeti.CotangentBundle.liouvilleForm`. In every bundle chart it is the linear
-form `TauCeti.strongDualCotangentSymplecticForm`, that is `Σ dqᵢ ∧ dpᵢ`. -/
+/-- The *canonical symplectic form* $`\omega = -d\lambda` of the cotangent bundle $`T\cdot M`, where
+$`\lambda` is the Liouville form {name}`TauCeti.CotangentBundle.liouvilleForm`. In every bundle
+chart it is the linear form {name}`TauCeti.strongDualCotangentSymplecticForm`, that is
+$`\Sigma dq_i \land dp_i`. -/
 def symplecticForm : SmoothTwoForm (I.prod 𝓘(ℝ, E →L[ℝ] ℝ)) (CotangentBundle I M) :=
   -mextDerivₗ (I.prod 𝓘(ℝ, E →L[ℝ] ℝ)) 1 (liouvilleForm I M)
 
@@ -321,14 +334,16 @@ theorem symplecticForm_eq_neg_mextDeriv :
     (symplecticForm I M).val = -mextDeriv (liouvilleForm I M).val := by
   rw [symplecticForm, NegMemClass.coe_neg, mextDerivₗ_apply]
 
-/-- `-λ` is a primitive of the canonical symplectic form `ω = -dλ`. -/
+/-- $`-\lambda` is a primitive of the canonical symplectic form $`\omega = -d\lambda`. -/
 theorem mextDeriv_neg_liouvilleForm :
     mextDeriv (-liouvilleForm I M).val = (symplecticForm I M).val := by
   rw [NegMemClass.coe_neg, mextDeriv_neg, symplecticForm_eq_neg_mextDeriv]
 
-/-- **Chart formula for the canonical symplectic form.** In every preferred chart of the cotangent
+/-- *Chart formula for the canonical symplectic form.* In every preferred chart of the cotangent
 bundle, the canonical symplectic form is the linear form
-`TauCeti.strongDualCotangentSymplecticForm`, `ω((δq, δp), (δq', δp')) = δp'(δq) - δp(δq')`. -/
+{name}`TauCeti.strongDualCotangentSymplecticForm`,
+$`\omega((\delta q, \delta p), (\delta q', \delta p')) = \delta p'(\delta q) - \delta p(\delta q')`.
+-/
 theorem inChartAt_symplecticForm_apply (z₀ : CotangentBundle I M) {w : E × (E →L[ℝ] ℝ)}
     (hw : w ∈ (extChartAt (I.prod 𝓘(ℝ, E →L[ℝ] ℝ)) z₀).target)
     (v : Fin 2 → E × (E →L[ℝ] ℝ)) :
@@ -347,8 +362,8 @@ theorem inChartAt_symplecticForm_apply (z₀ : CotangentBundle I M) {w : E × (E
     ← extDeriv]
   exact neg_extDeriv_cotangentLiouvilleForm_apply w v
 
-/-- At a covector `z`, read in the preferred chart at `z` itself, where tangent vectors are their
-own coordinates, the canonical symplectic form is the linear form. -/
+/-- At a covector {lean}`z`, read in the preferred chart at {lean}`z` itself, where tangent vectors
+are their own coordinates, the canonical symplectic form is the linear form. -/
 @[simp]
 theorem symplecticForm_apply (z : CotangentBundle I M)
     (v : Fin 2 → TangentSpace (I.prod 𝓘(ℝ, E →L[ℝ] ℝ)) z) :
@@ -359,7 +374,7 @@ theorem symplecticForm_apply (z : CotangentBundle I M)
   exact h
 
 /-- The canonical symplectic form, evaluated on an ordered pair of tangent vectors at a covector
-`z`, is the linear form `TauCeti.strongDualCotangentSymplecticForm`. -/
+{lean}`z`, is the linear form {name}`TauCeti.strongDualCotangentSymplecticForm`. -/
 theorem eval₂_symplecticForm (z : CotangentBundle I M)
     (v w : TangentSpace (I.prod 𝓘(ℝ, E →L[ℝ] ℝ)) z) :
     SmoothBundleForm.eval₂ (symplecticForm I M) z v w =
@@ -377,8 +392,9 @@ theorem isSymplectic_symplecticForm : (symplecticForm I M).IsSymplectic where
     exact (strongDualCotangentSymplecticForm (V := E)).nondegenerate.1 v fun w ↦
       (eval₂_symplecticForm z v w).symm.trans (hv w)
 
-/-- At a covector `z`, read in the preferred chart at `z` itself, the tangent-space symplectic form
-of `ω` is the linear form `TauCeti.strongDualCotangentSymplecticForm`. -/
+/-- At a covector {lean}`z`, read in the preferred chart at {lean}`z` itself, the tangent-space
+symplectic form of $`\omega` is the linear form {name}`TauCeti.strongDualCotangentSymplecticForm`.
+-/
 theorem symplecticFormAt_symplecticForm (z : CotangentBundle I M) :
     (isSymplectic_symplecticForm (I := I) (M := M)).isNondegenerate.symplecticFormAt z =
       strongDualCotangentSymplecticForm (V := E) :=
@@ -386,9 +402,9 @@ theorem symplecticFormAt_symplecticForm (z : CotangentBundle I M) :
     (SmoothTwoForm.IsNondegenerate.symplecticFormAt_apply _ z v w).trans
       (eval₂_symplecticForm z v w))
 
-/-- **The fibres of a cotangent bundle are Lagrangian.** At every covector, the vertical tangent
-space, the kernel of the differential of the projection `T*M → M`, is a Lagrangian subspace for the
-canonical symplectic form. -/
+/-- *The fibres of a cotangent bundle are Lagrangian.* At every covector, the vertical tangent
+space, the kernel of the differential of the projection $`T\cdot M \to M`, is a Lagrangian subspace
+for the canonical symplectic form. -/
 theorem isLagrangian_ker_mfderiv_proj (z : CotangentBundle I M) :
     ((isSymplectic_symplecticForm (I := I) (M := M)).isNondegenerate.symplecticFormAt
         z).IsLagrangian
@@ -404,12 +420,14 @@ section LocalDiffeomorph
 variable {E' H' N : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E'] [TopologicalSpace H']
   {I' : ModelWithCorners ℝ E' H'} [TopologicalSpace N] [ChartedSpace H' N] [IsManifold I' ∞ N]
 
-/-- **Lagrangian fibres through a symplectic local diffeomorphism.** Let `q : T*M → N` be a local
-diffeomorphism which pulls a nondegenerate two-form `σ` on `N` back to the canonical symplectic form
-`ω = -dλ`, and let `p : N → M` be a smooth map with `p ∘ q` the bundle projection. Then at every
-point `q z`, the kernel of the differential of `p` is a Lagrangian subspace for `σ`: the
-differential of `q` at `z` is a linear symplectomorphism carrying the vertical tangent space of
-`T*M`, which is Lagrangian, onto it. -/
+/-- *Lagrangian fibres through a symplectic local diffeomorphism.* Let $`q : T\cdot M \to N` be a
+local diffeomorphism which pulls a nondegenerate two-form {lean}`σ` on {lean}`N` back to the
+canonical symplectic form $`\omega = -d\lambda`, and let $`p : N \to M` be a smooth map with
+$`p \circ q` the bundle projection. Then at every point {lean}`q z`, the kernel of the differential
+of {lean}`p` is a Lagrangian subspace for {lean}`σ`: the differential of {lean}`q` at {lean}`z` is a
+linear symplectomorphism carrying the vertical tangent space of $`T\cdot M`, which is Lagrangian,
+onto it.
+-/
 theorem isLagrangian_ker_mfderiv_of_isLocalDiffeomorph {q : CotangentBundle I M → N}
     (hq : IsLocalDiffeomorph (I.prod 𝓘(ℝ, E →L[ℝ] ℝ)) I' ∞ q) {σ : SmoothTwoForm I' N}
     (hσ : σ.IsNondegenerate) (hqσ : SmoothForm.mpullback q hq.contMDiff σ = symplecticForm I M)

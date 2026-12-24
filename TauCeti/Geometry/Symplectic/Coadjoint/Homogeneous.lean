@@ -12,90 +12,100 @@ import TauCeti.Geometry.Lie.RightInvariantVectorField
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.Basic
 import TauCeti.Geometry.Symplectic.Hamiltonian.EquivariantMomentMap.LevelAction
 import TauCeti.Geometry.Symplectic.Lagrangian.SymplecticTangent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coadjoint orbits as homogeneous manifolds; homogeneous Hamiltonian spaces
 
-Let `G` be a real Lie group with Lie algebra `𝔤`, fix `ν ∈ 𝔤*`, and let `G` act on a manifold `M`
-with a two-form `σ`.
+Let $`G` be a real Lie group with Lie algebra $`\mathfrak{g}`, fix $`\nu \in \mathfrak{g}^*`, and
+let $`G` act on a manifold $`M` with a two-form $`\sigma`.
 
-**The general construction.** Suppose a point `x₀ ∈ M` satisfies the following:
+*The general construction.* Suppose a point $`x_0 \in M` satisfies the following:
 
-* the orbit map `g ↦ g • x₀` is smooth and onto `M`;
-* the coadjoint stabilizer `G_ν` is the stabilizer of `x₀`;
-* the orbit map pulls `σ` back to the left-invariant Kirillov form `κ_ν` of `ν`
-  (`Module.Dual.leftInvariantKirillovForm`);
-* the coadjoint orbit `G ⧸ G_ν` and `M` have the same dimension.
+* the orbit map $`g \mapsto g \cdot x_0` is smooth and onto $`M`;
+* the coadjoint stabilizer $`G_{\nu}` is the stabilizer of $`x_0`;
+* the orbit map pulls $`\sigma` back to the left-invariant Kirillov form $`\kappa_{\nu}` of $`\nu`
+  ({name}`Module.Dual.leftInvariantKirillovForm`);
+* the coadjoint orbit $`G / G_{\nu}` and $`M` have the same dimension.
 
-Then `[g] ↦ g • x₀` is a diffeomorphism `G ⧸ G_ν ≃ M` (`Module.Dual.coadjointOrbitDiffeomorph`).
-It pulls `σ` back to the Kirillov–Kostant–Souriau form `ω_ν` (`Module.Dual.coadjointOrbitForm`),
-and it is equivariant. So `M` with `σ` is the coadjoint orbit of `ν` with its KKS form.
+Then $`[g] \mapsto g \cdot x_0` is a diffeomorphism $`G / G_{\nu} \simeq M`
+({forward}`Module.Dual.coadjointOrbitDiffeomorph`). It pulls $`\sigma` back to the
+Kirillov–Kostant–Souriau form $`\omega_{\nu}` ({name}`Module.Dual.coadjointOrbitForm`), and it is
+equivariant. So $`M` with $`\sigma` is the coadjoint orbit of $`\nu` with its KKS form.
 
-The map is well defined and injective because `G_ν` is the stabilizer of `x₀`, and onto by
-transitivity. It pulls `σ` back to `ω_ν` because `ω_ν` is the unique form pulling back to `κ_ν`
-along `G → G ⧸ G_ν` (`Module.Dual.eq_coadjointOrbitForm_iff`). Its differentials are injective
-because it pulls `σ` back to the nondegenerate form `ω_ν`; no nondegeneracy of `σ` is assumed. So
-in equal dimensions it is a local diffeomorphism by the inverse function theorem. Instead of
-computing the dimension of `G ⧸ G_ν`, it suffices that the differential of the orbit map is onto
-at a single point (`Module.Dual.finrank_quotientModelSpace_eq_of_surjective_mfderiv`), for instance
-when the generators of the action span a tangent space of `M`.
+The map is well defined and injective because $`G_{\nu}` is the stabilizer of $`x_0`, and onto by
+transitivity. It pulls $`\sigma` back to $`\omega_{\nu}` because $`\omega_{\nu}` is the unique form
+pulling back to $`\kappa_{\nu}` along $`G \to G / G_{\nu}`
+({name}`Module.Dual.eq_coadjointOrbitForm_iff`). Its differentials are injective because it pulls
+$`\sigma` back to the nondegenerate form $`\omega_{\nu}`; no nondegeneracy of $`\sigma` is assumed.
+So in equal dimensions it is a local diffeomorphism by the inverse function theorem. Instead of
+computing the dimension of $`G / G_{\nu}`, it suffices that the differential of the orbit map is
+onto at a single point ({forward}`Module.Dual.finrank_quotientModelSpace_eq_of_surjective_mfderiv`),
+for instance when the generators of the action span a tangent space of $`M`.
 
-**Homogeneous Hamiltonian spaces.** Let now `G` act smoothly on `M` with a coadjoint-equivariant
-moment map `μ : M → 𝔤*` (`TauCeti.SmoothTwoForm.IsEquivariantMomentMap`), fix `x ∈ M` and put
-`ν = μ x`. The orbit map `g ↦ g • x` pulls `σ` back to the left-invariant Kirillov form of `ν`
-(`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.mpullback_smul_const_eq_leftInvariantKirillovForm`).
-On the right-invariant vector fields `ξ^R, η^R` at `g`, which the orbit map carries to the
-fundamental vector fields `ξ_M, η_M` at `g • x`, both forms take the value
-`μ(g • x) ⁅ξ, η⁆ = (Ad*_g ν) ⁅ξ, η⁆`: the pullback of `σ` because the moment cocycle of an
-equivariant moment map vanishes, and the Kirillov form because `g ↦ Ad*_g ν` is an equivariant
-moment map of it. If `μ` is injective, the coadjoint stabilizer `G_ν` is the stabilizer of `x`
-(`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.stabilizer_coadjointRepresentation_eq`). If
-moreover the fundamental vector fields span the tangent space at `x` and `G` acts transitively,
+*Homogeneous Hamiltonian spaces.* Let now $`G` act smoothly on $`M` with a coadjoint-equivariant
+moment map $`\mu : M \to \mathfrak{g}^*` ({name}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap`), fix
+$`x \in M` and put $`\nu = \mu x`. The orbit map $`g \mapsto g \cdot x` pulls $`\sigma` back to the
+left-invariant Kirillov form of $`\nu`
+({forward}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.mpullback_smul_const_eq_leftInvariantKirillovForm`).
+On the right-invariant vector fields $`\xi^R, \eta^R` at $`g`, which the orbit map carries to the
+fundamental vector fields $`\xi_M, \eta_M` at $`g \cdot x`, both forms take the value
+$`\mu(g \cdot x)[\xi, \eta] = (\operatorname{Ad}^*_g \nu)[\xi, \eta]`: the pullback of $`\sigma`
+because the moment cocycle of an equivariant moment map vanishes, and the Kirillov form because
+$`g \mapsto \operatorname{Ad}^*_g \nu` is an equivariant moment map of it. If $`\mu` is injective,
+the coadjoint stabilizer $`G_{\nu}` is the stabilizer of $`x`
+({forward}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.stabilizer_coadjointRepresentation_eq`). If
+moreover the fundamental vector fields span the tangent space at $`x` and $`G` acts transitively,
 the general construction gives a diffeomorphism
 
-`G ⧸ G_ν ≃ M`,  `[g] ↦ g • x`
+$`G / G_{\nu} \simeq M`,  $`[g] \mapsto g \cdot x`
 
-(`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.coadjointOrbitDiffeomorph`), which is a
-symplectomorphism from `(G ⧸ G_ν, ω_ν)` to `(M, σ)`
-(`SmoothTwoForm.IsEquivariantMomentMap.mpullback_coadjointOrbitDiffeomorph_coadjointOrbitForm`),
-is equivariant, and carries the orbit map `[g] ↦ Ad*_g ν` of the coadjoint orbit to `μ`. This is
-the sense in which a homogeneous Hamiltonian `G`-space whose moment map is injective is a coadjoint
-orbit with its KKS form.
+({forward}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.coadjointOrbitDiffeomorph`), which is a
+symplectomorphism from $`(G / G_{\nu}, \omega_{\nu})` to $`(M, \sigma)`
+({forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.mpullback_coadjointOrbitDiffeomorph_coadjointOrbitForm)}`SmoothTwoForm.IsEquivariantMomentMap.mpullback_coadjointOrbitDiffeomorph_coadjointOrbitForm`),
+is equivariant, and carries the orbit map $`[g] \mapsto \operatorname{Ad}^*_g \nu` of the coadjoint
+orbit to $`\mu`. This is the sense in which a homogeneous Hamiltonian $`G`-space whose moment map is
+injective is a coadjoint orbit with its KKS form.
 
-The coadjoint orbits of `SO(3)` as spheres (`TauCeti.coadjointOrbitSphereDiffeomorph`, through the
-general construction) and those of `U(n + 1)` as complex projective spaces
-(`TauCeti.ComplexProjectiveSpace.exists_diffeomorph_mpullback_eq_coadjointOrbitForm`, through the
-moment map) are instances.
+The coadjoint orbits of $`\operatorname{SO}(3)` as spheres
+({name (scope := "TauCeti.Geometry.Symplectic.Coadjoint.Sphere.Quotient")}`TauCeti.coadjointOrbitSphereDiffeomorph`,
+through the general construction) and those of $`U(n + 1)` as complex projective spaces
+({name (scope := "TauCeti.Geometry.Symplectic.Coadjoint.ComplexProjectiveSpace")}`TauCeti.ComplexProjectiveSpace.exists_diffeomorph_mpullback_eq_coadjointOrbitForm`,
+through the moment map) are instances.
 
 ## Main definitions
 
-* `Module.Dual.coadjointOrbitDiffeomorph`: the diffeomorphism `[g] ↦ g • x₀` from the coadjoint
-  orbit `G ⧸ G_ν` onto `M`.
-* `TauCeti.SmoothTwoForm.IsEquivariantMomentMap.coadjointOrbitDiffeomorph`: the diffeomorphism
-  `[g] ↦ g • x` from the coadjoint orbit of `μ x` onto `M`.
+* {forward}`Module.Dual.coadjointOrbitDiffeomorph`: the diffeomorphism $`[g] \mapsto g \cdot x_0`
+  from the coadjoint orbit $`G / G_{\nu}` onto $`M`.
+* {forward}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.coadjointOrbitDiffeomorph`: the
+  diffeomorphism $`[g] \mapsto g \cdot x` from the coadjoint orbit of $`\mu x` onto $`M`.
 
 ## Main results
 
-* `Module.Dual.finrank_quotientModelSpace_eq_of_surjective_mfderiv`: a surjective differential of
-  the orbit map at one point gives the dimension count.
-* `Module.Dual.coadjointOrbitDiffeomorph_mk`, `Module.Dual.coadjointOrbitDiffeomorph_symm_smul`,
-  `Module.Dual.coadjointOrbitDiffeomorph_smul`: its values `[g] ↦ g • x₀`, its inverse and its
-  equivariance.
-* `Module.Dual.mpullback_coadjointOrbitDiffeomorph`: it pulls `σ` back to the KKS form.
-* `TauCeti.SmoothTwoForm.IsEquivariantMomentMap.mpullback_smul_const_eq_leftInvariantKirillovForm`:
-  the orbit map of `x` pulls `σ` back to the left-invariant Kirillov form of `μ x`.
-* `TauCeti.SmoothTwoForm.IsEquivariantMomentMap.stabilizer_coadjointRepresentation_eq`: for an
-  injective moment map, the coadjoint stabilizer of `μ x` is the stabilizer of `x`.
-* `SmoothTwoForm.IsEquivariantMomentMap.mpullback_coadjointOrbitDiffeomorph_coadjointOrbitForm`:
-  the diffeomorphism pulls `σ` back to the Kirillov–Kostant–Souriau form.
-* `TauCeti.SmoothTwoForm.IsEquivariantMomentMap.apply_coadjointOrbitDiffeomorph`: it intertwines
-  the orbit map of the coadjoint orbit with `μ`.
+* {forward}`Module.Dual.finrank_quotientModelSpace_eq_of_surjective_mfderiv`: a surjective
+  differential of the orbit map at one point gives the dimension count.
+* {forward}`Module.Dual.coadjointOrbitDiffeomorph_mk`,
+  {forward}`Module.Dual.coadjointOrbitDiffeomorph_symm_smul`,
+  {forward}`Module.Dual.coadjointOrbitDiffeomorph_smul`: its values $`[g] \mapsto g \cdot x_0`, its
+  inverse and its equivariance.
+* {forward}`Module.Dual.mpullback_coadjointOrbitDiffeomorph`: it pulls $`\sigma` back to the KKS
+  form.
+* {forward}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.mpullback_smul_const_eq_leftInvariantKirillovForm`:
+  the orbit map of $`x` pulls $`\sigma` back to the left-invariant Kirillov form of $`\mu x`.
+* {forward}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.stabilizer_coadjointRepresentation_eq`: for
+  an injective moment map, the coadjoint stabilizer of $`\mu x` is the stabilizer of $`x`.
+* {forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.mpullback_coadjointOrbitDiffeomorph_coadjointOrbitForm)}`SmoothTwoForm.IsEquivariantMomentMap.mpullback_coadjointOrbitDiffeomorph_coadjointOrbitForm`:
+  the diffeomorphism pulls $`\sigma` back to the Kirillov–Kostant–Souriau form.
+* {forward}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.apply_coadjointOrbitDiffeomorph`: it
+  intertwines the orbit map of the coadjoint orbit with $`\mu`.
 
 ## References
 
-* B. Kostant, *Quantization and unitary representations*, Lecture Notes in Mathematics 170,
+* B. Kostant, _Quantization and unitary representations_, Lecture Notes in Mathematics 170,
   Springer, 1970 (homogeneous Hamiltonian spaces cover coadjoint orbits).
-* A. A. Kirillov, *Lectures on the Orbit Method*, Graduate Studies in Mathematics 64, AMS, 2004,
+* A. A. Kirillov, _Lectures on the Orbit Method_, Graduate Studies in Mathematics 64, AMS, 2004,
   Chapter 1, Section 1.2 (coadjoint orbits and the Kirillov–Kostant–Souriau form).
 -/
 
@@ -131,14 +141,15 @@ variable (hsmul : ContMDiff I I' ∞ fun g : G ↦ g • x₀)
   (hstab : (coadjointRepresentation ℝ I G).stabilizer ν = MulAction.stabilizer G x₀)
   (hform : SmoothForm.mpullback (fun g : G ↦ g • x₀) hsmul σ = ν.leftInvariantKirillovForm)
 
-/-- The map `[g] ↦ g • x₀` from the coadjoint orbit `G ⧸ G_ν` to `M`: the orbit map
-`MulAction.ofQuotientStabilizer` of `x₀`, read on `G ⧸ G_ν` through `G_ν = G_x₀`. -/
+/-- The map $`[g] \mapsto g \cdot x_0` from the coadjoint orbit $`G / G_{\nu}` to {lean}`M`: the
+orbit map {name}`MulAction.ofQuotientStabilizer` of {lean}`x₀`, read on $`G / G_{\nu}` through
+$`G_{\nu} = G_{x_0}`. -/
 private def orbitQuotientMap : G ⧸ Gν → M :=
   MulAction.ofQuotientStabilizer G x₀ ∘ Subgroup.quotientEquivOfEq hstab
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [TopologicalSpace M] in
-/-- The map `[g] ↦ g • x₀` composed with the projection `G → G ⧸ G_ν` is the orbit map
-`g ↦ g • x₀`. -/
+/-- The map $`[g] \mapsto g \cdot x_0` composed with the projection $`G \to G / G_{\nu}` is the
+orbit map $`g \mapsto g \cdot x_0`. -/
 private theorem orbitQuotientMap_comp_mk :
     orbitQuotientMap ν hstab ∘ (QuotientGroup.mk : G → G ⧸ Gν) = fun g : G ↦ g • x₀ := by
   funext g
@@ -160,8 +171,8 @@ private theorem mpullback_orbitQuotientMap :
     SmoothForm.mpullback_congr _ hsmul (orbitQuotientMap_comp_mk ν hstab), hform]
 
 include hform in
-/-- The differentials of `[g] ↦ g • x₀` are injective: it pulls `σ` back to the nondegenerate KKS
-form. -/
+/-- The differentials of $`[g] \mapsto g \cdot x_0` are injective: it pulls {lean}`σ` back to the
+nondegenerate KKS form. -/
 private theorem injective_mfderiv_orbitQuotientMap (y : G ⧸ Gν) :
     Function.Injective (mfderiv 𝓘O I' (orbitQuotientMap ν hstab) y) :=
   SmoothTwoForm.injective_mfderiv_of_isNondegenerate_mpullback
@@ -170,10 +181,11 @@ private theorem injective_mfderiv_orbitQuotientMap (y : G ⧸ Gν) :
       ν.isSymplectic_coadjointOrbitForm.isNondegenerate) y
 
 include hsmul hstab hform in
-/-- **The dimension count from a surjective differential.** If the orbit map `h ↦ h • x₀` has a
-surjective differential at some `g`, then the coadjoint orbit `G ⧸ G_ν` has the dimension of `M`:
-the differential of `[h] ↦ h • x₀` at `[g]` is injective because it pulls `σ` back to the
-nondegenerate KKS form, and onto because the orbit map factors through it. -/
+/-- *The dimension count from a surjective differential.* If the orbit map $`h \mapsto h \cdot x_0`
+has a surjective differential at some {lean}`g`, then the coadjoint orbit $`G / G_{\nu}` has the
+dimension of {lean}`M`: the differential of $`[h] \mapsto h \cdot x_0` at $`[g]` is injective
+because it pulls {lean}`σ` back to the nondegenerate KKS form, and onto because the orbit map
+factors through it. -/
 theorem finrank_quotientModelSpace_eq_of_surjective_mfderiv {g : G}
     (hsurj : Function.Surjective (mfderiv I I' (fun h : G ↦ h • x₀) g)) :
     finrank ℝ (Subgroup.QuotientModelSpace I Gν) = finrank ℝ E' := by
@@ -198,12 +210,13 @@ private theorem isLocalDiffeomorph_orbitQuotientMap :
     BoundarylessManifold.isInteriorPoint (by simp)
     (injective_mfderiv_orbitQuotientMap ν hsmul hstab hform y) hdim
 
-/-- **The coadjoint orbit of `ν` as a homogeneous manifold of a group action.** Let `G` act on `M`
-with a two-form `σ`, and let `x₀ ∈ M` have smooth surjective orbit map `g ↦ g • x₀`, stabilizer
-the coadjoint stabilizer `G_ν`, and orbit map pulling `σ` back to the left-invariant Kirillov form
-of `ν`. If `G ⧸ G_ν` and `M` have the same dimension, then `[g] ↦ g • x₀` is a
-diffeomorphism `G ⧸ G_ν ≃ M`. It pulls `σ` back to the Kirillov–Kostant–Souriau form of `ν`
-(`Module.Dual.mpullback_coadjointOrbitDiffeomorph`). -/
+/-- *The coadjoint orbit of {lean}`ν` as a homogeneous manifold of a group action.* Let {lean}`G`
+act on {lean}`M` with a two-form {lean}`σ`, and let $`x_0 \in M` have smooth surjective orbit map
+$`g \mapsto g \cdot x_0`, stabilizer the coadjoint stabilizer $`G_{\nu}`, and orbit map pulling
+{lean}`σ` back to the left-invariant Kirillov form of {lean}`ν`. If $`G / G_{\nu}` and {lean}`M`
+have the same dimension, then $`[g] \mapsto g \cdot x_0` is a diffeomorphism
+$`G / G_{\nu} \simeq M`. It pulls {lean}`σ` back to the Kirillov–Kostant–Souriau form of {lean}`ν`
+({forward}`Module.Dual.mpullback_coadjointOrbitDiffeomorph`). -/
 def coadjointOrbitDiffeomorph : Diffeomorph 𝓘O I' (G ⧸ Gν) M ∞ :=
   (isLocalDiffeomorph_orbitQuotientMap ν hsmul hstab hform hdim).diffeomorphOfBijective
     -- It is injective because `G_ν` is the stabilizer of `x₀`, and onto by transitivity.
@@ -216,22 +229,22 @@ private theorem coe_coadjointOrbitDiffeomorph :
     ⇑(ν.coadjointOrbitDiffeomorph hsmul hstab hform htrans hdim) = orbitQuotientMap ν hstab :=
   IsLocalDiffeomorph.coe_diffeomorphOfBijective _ _
 
-/-- The diffeomorphism sends the coset of `g` to `g • x₀`. -/
+/-- The diffeomorphism sends the coset of {lean}`g` to $`g \cdot x_0`. -/
 @[simp]
 theorem coadjointOrbitDiffeomorph_mk (g : G) :
     ν.coadjointOrbitDiffeomorph hsmul hstab hform htrans hdim g = g • x₀ := by
   rw [coe_coadjointOrbitDiffeomorph]
   exact congr_fun (orbitQuotientMap_comp_mk ν hstab) g
 
-/-- The inverse of the diffeomorphism sends `g • x₀` to the coset of `g`. -/
+/-- The inverse of the diffeomorphism sends $`g \cdot x_0` to the coset of {lean}`g`. -/
 @[simp]
 theorem coadjointOrbitDiffeomorph_symm_smul (g : G) :
     (ν.coadjointOrbitDiffeomorph hsmul hstab hform htrans hdim).symm (g • x₀) = g := by
   rw [← ν.coadjointOrbitDiffeomorph_mk hsmul hstab hform htrans hdim g,
     Diffeomorph.symm_apply_apply]
 
-/-- The diffeomorphism is equivariant: it sends `h • y` to
-`h • ν.coadjointOrbitDiffeomorph hsmul hstab hform htrans hdim y`. -/
+/-- The diffeomorphism is equivariant: it sends $`h \cdot y` to
+{lean}`h • ν.coadjointOrbitDiffeomorph hsmul hstab hform htrans hdim y`. -/
 @[simp]
 theorem coadjointOrbitDiffeomorph_smul (h : G) (y : G ⧸ Gν) :
     ν.coadjointOrbitDiffeomorph hsmul hstab hform htrans hdim (h • y) =
@@ -240,8 +253,8 @@ theorem coadjointOrbitDiffeomorph_smul (h : G) (y : G ⧸ Gν) :
   rw [MulAction.Quotient.smul_coe, smul_eq_mul, coadjointOrbitDiffeomorph_mk,
     coadjointOrbitDiffeomorph_mk, mul_smul]
 
-/-- **The diffeomorphism is a symplectomorphism**: it pulls `σ` back to the
-Kirillov–Kostant–Souriau form of `ν`. -/
+/-- *The diffeomorphism is a symplectomorphism*: it pulls {lean}`σ` back to the
+Kirillov–Kostant–Souriau form of {lean}`ν`. -/
 @[simp]
 theorem mpullback_coadjointOrbitDiffeomorph :
     SmoothForm.mpullback (ν.coadjointOrbitDiffeomorph hsmul hstab hform htrans hdim)
@@ -266,10 +279,10 @@ variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensi
 
 /-! ### The orbit map and the Kirillov form -/
 
-/-- **The orbit map pulls `σ` back to the Kirillov form.** For a coadjoint-equivariant moment map
-`μ`, the orbit map `g ↦ g • x` pulls `σ` back to the left-invariant Kirillov form of `μ x`. On the
-right-invariant vector fields generated by `ξ, η` at `g`, both forms take the value
-`μ(g • x) ⁅ξ, η⁆`. -/
+/-- *The orbit map pulls {lean}`σ` back to the Kirillov form.* For a coadjoint-equivariant moment
+map {lean}`μ`, the orbit map $`g \mapsto g \cdot x` pulls {lean}`σ` back to the left-invariant
+Kirillov form of {lean}`μ x`. On the right-invariant vector fields generated by $`\xi, \eta` at
+$`g`, both forms take the value $`\mu(g \cdot x)[\xi, \eta]`. -/
 theorem mpullback_smul_const_eq_leftInvariantKirillovForm [I.Boundaryless]
     (h : σ.IsEquivariantMomentMap μ) (x : M) :
     SmoothForm.mpullback (fun g : G ↦ g • x) (ContMDiffSMul.contMDiff_smul_const x) σ =
@@ -294,9 +307,9 @@ theorem mpullback_smul_const_eq_leftInvariantKirillovForm [I.Boundaryless]
 
 /-! ### Stabilizers -/
 
-/-- **For an injective moment map, the coadjoint stabilizer of `μ x` is the stabilizer of `x`.**
-An element fixing `x` fixes `μ x` by equivariance, and conversely an element fixing `μ x` sends
-`x` to a point with the same value of `μ`. -/
+/-- *For an injective moment map, the coadjoint stabilizer of {lean}`μ x` is the stabilizer of
+{lean}`x`.* An element fixing {lean}`x` fixes {lean}`μ x` by equivariance, and conversely an element
+fixing {lean}`μ x` sends {lean}`x` to a point with the same value of {lean}`μ`. -/
 theorem stabilizer_coadjointRepresentation_eq (h : σ.IsEquivariantMomentMap μ)
     (hμ : Injective μ) (x : M) :
     (coadjointRepresentation ℝ I G).stabilizer (μ x) = MulAction.stabilizer G x := by
@@ -312,9 +325,9 @@ variable (h : σ.IsEquivariantMomentMap μ) (hμ : Injective μ) (x : M)
 variable [I.Boundaryless]
 
 include h hμ hx in
-/-- The coadjoint orbit has the dimension of `M` when the fundamental vector fields span the
-tangent space at `x`: they are the values at `1` of the differential of the orbit map, which is
-then onto at `1`. -/
+/-- The coadjoint orbit has the dimension of {lean}`M` when the fundamental vector fields span the
+tangent space at {lean}`x`: they are the values at $`1` of the differential of the orbit map, which
+is then onto at $`1`. -/
 private theorem finrank_quotientModelSpace_eq :
     finrank ℝ (Subgroup.QuotientModelSpace I ((coadjointRepresentation ℝ I G).stabilizer (μ x))) =
       finrank ℝ E' := by
@@ -328,15 +341,15 @@ private theorem finrank_quotientModelSpace_eq :
 
 variable [FiniteDimensional ℝ E'] [MulAction.IsPretransitive G M]
 
-/-- **A homogeneous Hamiltonian space with injective moment map is a coadjoint orbit.** Let `G` act
-transitively on `M` with a coadjoint-equivariant moment map `μ` of `σ` which is injective, and let
-the fundamental vector fields span the tangent space at `x`. Then `[g] ↦ g • x` is a
-diffeomorphism from the homogeneous coadjoint orbit `G ⧸ G_ν` of `ν = μ x` onto `M`. It pulls `σ`
-back to the Kirillov–Kostant–Souriau form
-(`SmoothTwoForm.IsEquivariantMomentMap.mpullback_coadjointOrbitDiffeomorph_coadjointOrbitForm`),
-and the orbit map `[g] ↦ Ad*_g ν` becomes `μ`
-(`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.apply_coadjointOrbitDiffeomorph`). It is the case
-of a moment map of the general construction `Module.Dual.coadjointOrbitDiffeomorph`. -/
+/-- *A homogeneous Hamiltonian space with injective moment map is a coadjoint orbit.* Let {lean}`G`
+act transitively on {lean}`M` with a coadjoint-equivariant moment map {lean}`μ` of {lean}`σ` which
+is injective, and let the fundamental vector fields span the tangent space at {lean}`x`. Then
+$`[g] \mapsto g \cdot x` is a diffeomorphism from the homogeneous coadjoint orbit $`G / G_{\nu}` of
+$`\nu = \mu x` onto {lean}`M`. It pulls {lean}`σ` back to the Kirillov–Kostant–Souriau form
+({forward}`SmoothTwoForm.IsEquivariantMomentMap.mpullback_coadjointOrbitDiffeomorph_coadjointOrbitForm`),
+and the orbit map $`[g] \mapsto \operatorname{Ad}^*_g \nu` becomes {lean}`μ`
+({forward}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.apply_coadjointOrbitDiffeomorph`). It is the
+case of a moment map of the general construction {name}`Module.Dual.coadjointOrbitDiffeomorph`. -/
 def coadjointOrbitDiffeomorph :
     Diffeomorph
       𝓘(ℝ, Subgroup.QuotientModelSpace I ((coadjointRepresentation ℝ I G).stabilizer (μ x))) I'
@@ -346,28 +359,28 @@ def coadjointOrbitDiffeomorph :
     (h.mpullback_smul_const_eq_leftInvariantKirillovForm x) (MulAction.surjective_smul G x)
     (finrank_quotientModelSpace_eq h hμ x hx)
 
-/-- The diffeomorphism sends the coset of `g` to `g • x`. -/
+/-- The diffeomorphism sends the coset of {lean}`g` to $`g \cdot x`. -/
 @[simp]
 theorem coadjointOrbitDiffeomorph_mk (g : G) : h.coadjointOrbitDiffeomorph hμ x hx g = g • x :=
   Dual.coadjointOrbitDiffeomorph_mk _ _ _ _ _ _ g
 
-/-- The inverse of the diffeomorphism sends `g • x` to the coset of `g`. -/
+/-- The inverse of the diffeomorphism sends $`g \cdot x` to the coset of {lean}`g`. -/
 @[simp]
 theorem coadjointOrbitDiffeomorph_symm_smul (g : G) :
     (h.coadjointOrbitDiffeomorph hμ x hx).symm (g • x) = g :=
   Dual.coadjointOrbitDiffeomorph_symm_smul _ _ _ _ _ _ g
 
-/-- The diffeomorphism is equivariant: it sends `k • y` to
-`k • h.coadjointOrbitDiffeomorph hμ x hx y`. -/
+/-- The diffeomorphism is equivariant: it sends $`k \cdot y` to
+{lean}`k • h.coadjointOrbitDiffeomorph hμ x hx y`. -/
 @[simp]
 theorem coadjointOrbitDiffeomorph_smul (k : G)
     (y : G ⧸ (coadjointRepresentation ℝ I G).stabilizer (μ x)) :
     h.coadjointOrbitDiffeomorph hμ x hx (k • y) = k • h.coadjointOrbitDiffeomorph hμ x hx y :=
   Dual.coadjointOrbitDiffeomorph_smul _ _ _ _ _ _ k y
 
-/-- **The diffeomorphism intertwines the orbit map with the moment map.** The point `y` of the
-coadjoint orbit of `ν = μ x`, which is the covector `Ad*_g ν` for `y = [g]`, is the value of `μ`
-at its image in `M`. -/
+/-- *The diffeomorphism intertwines the orbit map with the moment map.* The point {lean}`y` of the
+coadjoint orbit of $`\nu = \mu x`, which is the covector $`\operatorname{Ad}^*_g \nu` for
+$`y = [g]`, is the value of {lean}`μ` at its image in {lean}`M`. -/
 theorem apply_coadjointOrbitDiffeomorph
     (y : G ⧸ (coadjointRepresentation ℝ I G).stabilizer (μ x)) :
     μ (h.coadjointOrbitDiffeomorph hμ x hx y) =
@@ -375,8 +388,8 @@ theorem apply_coadjointOrbitDiffeomorph
   induction y using QuotientGroup.induction_on with | H g =>
   rw [coadjointOrbitDiffeomorph_mk, Representation.orbitMap_mk, h.apply_smul]
 
-/-- **The diffeomorphism is a symplectomorphism.** It pulls `σ` back to the
-Kirillov–Kostant–Souriau form of `μ x`. -/
+/-- *The diffeomorphism is a symplectomorphism.* It pulls {lean}`σ` back to the
+Kirillov–Kostant–Souriau form of {lean}`μ x`. -/
 theorem mpullback_coadjointOrbitDiffeomorph_coadjointOrbitForm :
     SmoothForm.mpullback (h.coadjointOrbitDiffeomorph hμ x hx)
         (h.coadjointOrbitDiffeomorph hμ x hx).contMDiff σ =

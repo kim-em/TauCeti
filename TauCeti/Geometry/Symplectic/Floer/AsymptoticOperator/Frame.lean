@@ -9,43 +9,50 @@ public import TauCeti.Geometry.Symplectic.AlmostComplex.Frame
 public import TauCeti.Geometry.Symplectic.Floer.AsymptoticOperator
 import TauCeti.Analysis.Calculus.Bilinear
 import TauCeti.Analysis.Calculus.PeriodicDeriv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The asymptotic operator in a unitary trivialization
 
-Along a Hamiltonian orbit the asymptotic operator `A ζ = J_t (ζ' - S_t ζ)` involves the loop of
-complex structures `J_t` (`TauCeti.Floer.asymptoticOperator`). Its spectral theory is done for a
-fixed complex structure `J₀` on a model space `W`. This file reads `A` in a path of frames
-`Φ(t) : W → V` with `J_t Φ(t) = Φ(t) J₀`. If `ζ = Φ η`, then `ζ' = Φ' η + Φ η'`, so
+Along a Hamiltonian orbit the asymptotic operator $`A \zeta = J_t (\zeta' - S_t \zeta)` involves the
+loop of complex structures $`J_t` ({name}`TauCeti.Floer.asymptoticOperator`). Its spectral theory is
+done for a fixed complex structure $`J_0` on a model space $`W`. This file reads $`A` in a path of
+frames $`\Phi(t) : W \to V` with $`J_t \Phi(t) = \Phi(t) J_0`. If $`\zeta = \Phi \eta`, then
+$`\zeta' = \Phi' \eta + \Phi \eta'`, so
 
-`A (Φ η) = Φ (J₀ (η' - S'_t η))`,  `S'_t = Φ(t)⁻¹ (S_t Φ(t) - Φ'(t))`
+$`A(\Phi \eta) = \Phi(J_0(\eta' - S'_t \eta))`,  $`S'_t = \Phi(t)^{-1} (S_t \Phi(t) - \Phi'(t))`
 
-(`TauCeti.Floer.asymptoticOperator_frame_apply`), where `S'` is `TauCeti.Floer.frameLoop Φ S`. So in
-the frame, `A` is the asymptotic operator of the constant structure `J₀` and the loop `S'`. If
-every `Φ(t)` carries a symplectic form `ω₀` of `W` to `ω` and every `S_t` is infinitesimally
-`ω`-symplectic, then every `S'_t` is infinitesimally `ω₀`-symplectic
-(`TauCeti.Floer.frameLoop_apply_add_apply_eq_zero`); `S'` is continuous when `Φ` is a `C¹` path
-of invertible frames and `S` is continuous (`TauCeti.Floer.continuous_frameLoop`), and periodic
-when `Φ` and `S` are (`TauCeti.Floer.frameLoop_periodic`). These are the hypotheses on the loop
-under which the asymptotic operator of `J₀` is symmetric
-(`TauCeti.CircleSobolev.real_inner_I_smul_loopOperator_comm`, when `J₀` is the multiplication by
-`i` of a complex inner product space). Its eigenbasis
-(`TauCeti.CircleSobolev.exists_hilbertBasis_I_smul_loopOperator_eq_smul`) also needs the loop
-operator of `S'` to be invertible, which follows from nondegeneracy of the orbit.
+({forward}`TauCeti.Floer.asymptoticOperator_frame_apply`), where $`S'` is the loop
+{forward}`TauCeti.Floer.frameLoop` of $`\Phi` and $`S`. So in the frame, $`A` is the asymptotic operator of the constant
+structure $`J_0` and the loop $`S'`. If every $`\Phi(t)` carries a symplectic form $`\omega_0` of
+$`W` to $`\omega` and every $`S_t` is infinitesimally $`\omega`-symplectic, then every $`S'_t` is
+infinitesimally $`\omega_0`-symplectic ({forward}`TauCeti.Floer.frameLoop_apply_add_apply_eq_zero`);
+$`S'` is continuous when $`\Phi` is a $`C^1` path of invertible frames and $`S` is continuous
+({forward}`TauCeti.Floer.continuous_frameLoop`), and periodic when $`\Phi` and $`S` are
+({forward}`TauCeti.Floer.frameLoop_periodic`). These are the hypotheses on the loop under which the
+asymptotic operator of $`J_0` is symmetric
+({name (scope := "TauCeti.Analysis.Sobolev.Circle.LinearODE.Eigenbasis")}`TauCeti.CircleSobolev.real_inner_I_smul_loopOperator_comm`,
+when $`J_0` is the multiplication by $`i` of a complex inner product space). Its eigenbasis
+({name (scope := "TauCeti.Analysis.Sobolev.Circle.LinearODE.Eigenbasis")}`TauCeti.CircleSobolev.exists_hilbertBasis_I_smul_loopOperator_eq_smul`)
+also needs the loop operator of $`S'` to be invertible, which follows from nondegeneracy of the
+orbit.
 
-The unitary frames `Ψ_{J_t}` of `TauCeti.SymplecticForm.unitaryFrame` supply such a path for every
-`C¹` loop of compatible structures `J_t`, when the inner product is the metric of `J₀`
-(`TauCeti.Floer.asymptoticOperator_unitaryFrame_apply`,
-`TauCeti.Floer.frameLoop_unitaryFrame_apply_add_apply_eq_zero`). Since the frames involve no
-choices, they are periodic when `J_t` is. Composed with a frame `Φ` of `J₀` from a complex inner
-product space, they give loops that are infinitesimally symplectic for `Im ⟪·, ·⟫`
-(`TauCeti.Floer.im_inner_frameLoop_add_im_inner_frameLoop_eq_zero`).
+The unitary frames $`\Psi_{J_t}` of {name}`TauCeti.SymplecticForm.unitaryFrame` supply such a path
+for every $`C^1` loop of compatible structures $`J_t`, when the inner product is the metric of
+$`J_0` ({forward}`TauCeti.Floer.asymptoticOperator_unitaryFrame_apply`,
+{forward}`TauCeti.Floer.frameLoop_unitaryFrame_apply_add_apply_eq_zero`). Since the frames involve
+no choices, they are periodic when $`J_t` is. Composed with a frame $`\Phi` of $`J_0` from a complex
+inner product space, they give loops that are infinitesimally symplectic for
+$`\operatorname{Im} \langle \cdot, \cdot \rangle`
+({forward}`TauCeti.Floer.im_inner_frameLoop_add_im_inner_frameLoop_eq_zero`).
 
 ## References
 
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
   Math. Ser. 7 (1999), Lecture 2 (the asymptotic operator in a unitary trivialization).
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, second edition,
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, second edition,
   Section 3.1 (unitary trivializations of real Cauchy–Riemann operators).
 -/
 
@@ -62,10 +69,11 @@ variable {V W : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [NormedAddComm
   [NormedSpace ℝ W] {Φ : ℝ → W →L[ℝ] V} {S : ℝ → V →L[ℝ] V} {t : ℝ}
 
 variable (Φ S) in
-/-- The loop `S` read in a path of frames `Φ(t) : W → V`: `S'_t = Φ(t)⁻¹ (S_t Φ(t) - Φ'(t))`,
-a loop of operators on the model space `W`. When every `Φ(t)` intertwines the complex structures,
-the asymptotic operator of `J_t` and `S` is carried by `Φ` from the asymptotic operator of the
-constant structure and `S'` (`TauCeti.Floer.asymptoticOperator_frame_apply`). -/
+/-- The loop {lean}`S` read in a path of frames $`\Phi(t) : W \to V`:
+$`S'_t = \Phi(t)^{-1} (S_t \Phi(t) - \Phi'(t))`, a loop of operators on the model space {lean}`W`.
+When every $`\Phi(t)` intertwines the complex structures, the asymptotic operator of $`J_t` and
+{lean}`S` is carried by {lean}`Φ` from the asymptotic operator of the constant structure and $`S'`
+({forward}`TauCeti.Floer.asymptoticOperator_frame_apply`). -/
 def frameLoop (t : ℝ) : W →L[ℝ] W :=
   (Φ t).inverse ∘L (S t ∘L Φ t - deriv Φ t)
 
@@ -73,21 +81,21 @@ theorem frameLoop_apply (v : W) :
     frameLoop Φ S t v = (Φ t).inverse (S t (Φ t v) - deriv Φ t v) :=
   (rfl)
 
-/-- The frame carries the loop `S'` to `S` up to the derivative of the frame:
-`Φ S' = S Φ - Φ'`. -/
+/-- The frame carries the loop $`S'` to {lean}`S` up to the derivative of the frame:
+$`\Phi S' = S \Phi - \Phi'`. -/
 theorem apply_frameLoop (hΦ : (Φ t).IsInvertible) (v : W) :
     Φ t (frameLoop Φ S t v) = S t (Φ t v) - deriv Φ t v :=
   hΦ.self_apply_inverse _
 
-/-- `S'_t` is the unique operator `T` with `Φ T = S Φ - Φ'`. -/
+/-- $`S'_t` is the unique operator {lean}`T` with $`\Phi T = S \Phi - \Phi'`. -/
 theorem frameLoop_eq_iff (hΦ : (Φ t).IsInvertible) {T : W →L[ℝ] W} :
     frameLoop Φ S t = T ↔ ∀ v, Φ t (T v) = S t (Φ t v) - deriv Φ t v := by
   refine ⟨fun h v ↦ h ▸ apply_frameLoop hΦ v, fun h ↦ ext fun v ↦ hΦ.injective ?_⟩
   rw [apply_frameLoop hΦ, h]
 
-/-- **The asymptotic operator in a frame.** If `Φ(t)` is invertible, differentiable in `t` and
-intertwines `J₀` with `J_t`, then `A_{J, S} (Φ η) = Φ (A_{J₀, S'} η)` at `t`, for the loop
-`S' = TauCeti.Floer.frameLoop Φ S`. -/
+/-- *The asymptotic operator in a frame.* If $`\Phi(t)` is invertible, differentiable in {lean}`t`
+and intertwines {lean}`J₀` with $`J_t`, then $`A_{J, S} (\Phi \eta) = \Phi (A_{J_0, S'} \eta)` at
+{lean}`t`, for the loop $`S'` = {lean}`TauCeti.Floer.frameLoop Φ S`. -/
 theorem asymptoticOperator_frame_apply {J : ℝ → AlmostComplexStructure V}
     {J₀ : AlmostComplexStructure W} {η : ℝ → W} (hΦd : DifferentiableAt ℝ Φ t)
     (hη : DifferentiableAt ℝ η t) (hΦ : (Φ t).IsInvertible)
@@ -99,9 +107,9 @@ theorem asymptoticOperator_frame_apply {J : ℝ → AlmostComplexStructure V}
   congr 1
   abel
 
-/-- **The loop in a symplectic frame is infinitesimally symplectic.** If every `Φ(s)` carries
-`ω₀` to `ω`, `Φ` is differentiable at `t` and `S_t` is infinitesimally `ω`-symplectic, then
-`S'_t` is infinitesimally `ω₀`-symplectic. -/
+/-- *The loop in a symplectic frame is infinitesimally symplectic.* If every $`\Phi(s)` carries
+{lean}`ω₀` to {lean}`ω`, {lean}`Φ` is differentiable at {lean}`t` and $`S_t` is infinitesimally
+{lean}`ω`-symplectic, then $`S'_t` is infinitesimally {lean}`ω₀`-symplectic. -/
 theorem frameLoop_apply_add_apply_eq_zero [FiniteDimensional ℝ V]
     {ω : SymplecticForm V} {ω₀ : SymplecticForm W}
     (hΦd : DifferentiableAt ℝ Φ t) (hΦ : (Φ t).IsInvertible)
@@ -119,7 +127,7 @@ theorem frameLoop_apply_add_apply_eq_zero [FiniteDimensional ℝ V]
   simp only [map_sub, LinearMap.sub_apply]
   linarith
 
-/-- The loop in a `C¹` path of invertible frames is continuous when `S` is. -/
+/-- The loop in a $`C^1` path of invertible frames is continuous when {lean}`S` is. -/
 theorem continuous_frameLoop [CompleteSpace W] (hΦ : ContDiff ℝ 1 Φ)
     (hinv : ∀ t, (Φ t).IsInvertible) (hS : Continuous S) : Continuous (frameLoop Φ S) := by
   refine continuous_iff_continuousAt.2 fun t ↦ ?_
@@ -127,16 +135,17 @@ theorem continuous_frameLoop [CompleteSpace W] (hΦ : ContDiff ℝ 1 Φ)
     ((hinv t).contDiffAt_map_inverse (n := 0)).continuousAt.comp hΦ.continuous.continuousAt
   exact hi.clm_comp ((hS.clm_comp hΦ.continuous).sub (hΦ.continuous_deriv le_rfl)).continuousAt
 
-/-- The loop in a periodic path of frames is periodic when `S` is. -/
+/-- The loop in a periodic path of frames is periodic when {lean}`S` is. -/
 theorem frameLoop_periodic {c : ℝ} (hΦ : Periodic Φ c) (hS : Periodic S c) :
     Periodic (frameLoop Φ S) c := fun t ↦ by
   simp only [frameLoop, hΦ t, hS t, hΦ.deriv t]
 
-/-- **Nondegeneracy in a path of frames.** Let `Θ(t) : E → V` be a differentiable one-periodic
-path of invertible frames from a finite-dimensional complex space, and let `S` be such that the only
-one-periodic solution of `ζ' = S ζ` is zero. Then the loop operator `η ↦ η' - S' η` of the loop
-`S'` of `S` in the frames `Θ` is invertible from `H¹` to `H⁰`: `η' = S' η` exactly when `ζ = Θ η`
-solves `ζ' = S ζ`. -/
+/-- *Nondegeneracy in a path of frames.* Let $`\Theta(t) : E \to V` be a differentiable one-periodic
+path of invertible frames from a finite-dimensional complex space, and let {lean}`S` be such that
+the only one-periodic solution of $`\zeta' = S \zeta` is zero. Then the loop operator
+$`\eta \mapsto \eta' - S' \eta` of the loop {lean}`S'` of {lean}`S` in the frames {lean}`Θ` is
+invertible from $`H^1` to $`H^0`: $`\eta' = S' \eta` exactly when $`\zeta = \Theta \eta` solves
+$`\zeta' = S \zeta`. -/
 theorem isInvertible_loopOperator_frameLoop {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
     [FiniteDimensional ℂ E] {Θ : ℝ → E →L[ℝ] V}
     (hΘd : Differentiable ℝ Θ) (hΘp : Periodic Θ 1) (hΘinv : ∀ s, (Θ s).IsInvertible)
@@ -162,11 +171,11 @@ variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDim
   {ω : SymplecticForm V} {J₀ : AlmostComplexStructure V} {J : ℝ → AlmostComplexStructure V}
   {S : ℝ → V →L[ℝ] V} {t : ℝ}
 
-/-- **The asymptotic operator in the unitary frames.** For a family `J_t` of structures that are
-compatible near `t` and differentiable at `t`, when the inner product is the metric of `J₀`, the
-unitary frames `Ψ_t` of `J_t` carry the asymptotic operator of `J₀` and the loop
-`S' = TauCeti.Floer.frameLoop Ψ S` to the asymptotic operator of `J` and `S` at `t`:
-`A_{J, S} (Ψ η) = Ψ (A_{J₀, S'} η)`. -/
+/-- *The asymptotic operator in the unitary frames.* For a family $`J_t` of structures that are
+compatible near {lean}`t` and differentiable at {lean}`t`, when the inner product is the metric of
+{lean}`J₀`, the unitary frames $`\Psi_t` of $`J_t` carry the asymptotic operator of {lean}`J₀` and
+the loop $`S'` = {lean}`frameLoop (fun s ↦ ω.unitaryFrame (J s)) S` to the asymptotic operator
+of {lean}`J` and {lean}`S` at {lean}`t`: $`A_{J, S} (\Psi \eta) = \Psi (A_{J_0, S'} \eta)`. -/
 theorem asymptoticOperator_unitaryFrame_apply (hg : ∀ v w, ω v (J₀ w) = ⟪v, w⟫)
     (hJc : ∀ᶠ s in 𝓝 t, ω.Compatible (J s))
     (hJ : DifferentiableAt ℝ (fun s ↦ LinearMap.toContinuousLinearMap (J s).toLinearMap) t)
@@ -177,8 +186,9 @@ theorem asymptoticOperator_unitaryFrame_apply (hg : ∀ v w, ω v (J₀ w) = ⟪
   asymptoticOperator_frame_apply (hJ.unitaryFrame hJc) hη
     hJc.self_of_nhds.isInvertible_unitaryFrame fun v ↦ hJc.self_of_nhds.apply_unitaryFrame hg v
 
-/-- The loop of an infinitesimally symplectic `S` in the unitary frames of a family of compatible
-structures is infinitesimally symplectic at every `t` where the family is differentiable. -/
+/-- The loop of an infinitesimally symplectic {lean}`S` in the unitary frames of a family of
+compatible structures is infinitesimally symplectic at every {lean}`t` where the family is
+differentiable. -/
 theorem frameLoop_unitaryFrame_apply_add_apply_eq_zero (hg : ∀ v w, ω v (J₀ w) = ⟪v, w⟫)
     (hJc : ∀ s, ω.Compatible (J s))
     (hJ : DifferentiableAt ℝ (fun s ↦ LinearMap.toContinuousLinearMap (J s).toLinearMap) t)
@@ -188,11 +198,14 @@ theorem frameLoop_unitaryFrame_apply_add_apply_eq_zero (hg : ∀ v w, ω v (J₀
   frameLoop_apply_add_apply_eq_zero (hJ.unitaryFrame (.of_forall hJc))
     (hJc t).isInvertible_unitaryFrame (fun s ↦ (hJc s).apply_unitaryFrame_unitaryFrame hg) hS u v
 
-/-- **The loop in the frames `Ψ_t Φ` is infinitesimally symplectic for `Im ⟪·, ·⟫`.** Let the
-inner product of `V` be the metric `ω(·, J₀ ·)`, let `Φ : F ≃ V` satisfy
-`ω (Φ x) (Φ y) = Im ⟪x, y⟫`, and let `Ψ_s` be the unitary frames of a family `J_s` of compatible
-structures, differentiable at `t`. If `S_t` is infinitesimally `ω`-symplectic, then the loop `S'_t`
-of `S` in the frames `Ψ_s Φ` is infinitesimally symplectic for `Im ⟪·, ·⟫`. -/
+/-- *The loop in the frames $`\Psi_t \Phi` is infinitesimally symplectic for
+$`\operatorname{Im} \langle \cdot, \cdot \rangle`.* Let the inner product of {lean}`V` be the metric
+$`\omega(\cdot, J_0 \cdot)`, let $`\Phi : F \simeq V` satisfy
+$`\omega(\Phi(x), \Phi(y)) = \operatorname{Im} \langle x, y \rangle`, and let $`\Psi_s` be the
+unitary frames of a family $`J_s` of compatible structures, differentiable at {lean}`t`. If $`S_t`
+is infinitesimally {lean}`ω`-symplectic, then the loop $`S'_t` of {lean}`S` in the frames
+$`\Psi_s \Phi` is infinitesimally symplectic for $`\operatorname{Im} \langle \cdot, \cdot \rangle`.
+-/
 theorem im_inner_frameLoop_add_im_inner_frameLoop_eq_zero {F : Type*} [NormedAddCommGroup F]
     [InnerProductSpace ℂ F] {Φ : F ≃L[ℝ] V} (hg : ∀ v w, ω v (J₀ w) = ⟪v, w⟫)
     (hΦω : ∀ x y, ω (Φ x) (Φ y) = (inner ℂ x y).im) (hJc : ∀ s, ω.Compatible (J s))
@@ -212,8 +225,8 @@ theorem im_inner_frameLoop_add_im_inner_frameLoop_eq_zero {F : Type*} [NormedAdd
     (fun s x y ↦ by simp [(hJc s).apply_unitaryFrame_unitaryFrame hg, hΦω, hω₀]) hS u v
   rwa [hω₀, hω₀] at h
 
-/-- The loop of a continuous `S` in the unitary frames of a `C¹` family of compatible structures
-is continuous. -/
+/-- The loop of a continuous {lean}`S` in the unitary frames of a $`C^1` family of compatible
+structures is continuous. -/
 theorem continuous_frameLoop_unitaryFrame (hJc : ∀ s, ω.Compatible (J s))
     (hJ : ContDiff ℝ 1 fun s ↦ LinearMap.toContinuousLinearMap (J s).toLinearMap)
     (hS : Continuous S) : Continuous (frameLoop (fun s ↦ ω.unitaryFrame (J s)) S) :=

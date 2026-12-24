@@ -9,46 +9,51 @@ public import TauCeti.Analysis.Sobolev.Circle.NonlinearODE
 public import TauCeti.Geometry.Symplectic.Floer.AsymptoticOperator
 import TauCeti.Geometry.Symplectic.Hamiltonian.Variation
 import TauCeti.Topology.Instances.AddCircle.Coe
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The loop operator of an orbit as a linearization
 
-Let `(E, ω)` be a finite-dimensional complex vector space with a real symplectic form, and `H` a
-one-periodic, jointly `C²` time-dependent Hamiltonian, with Hamiltonian vector fields
-`X_{H_t}`, `ω(X_{H_t}, ·) = dH_t`. Read on the circle `ℝ / ℤ`, the field `X_{H_t}` and its spatial
-derivative `dX_{H_t}` are continuous maps on `(ℝ / ℤ) × E`
-(`TauCeti.SymplecticForm.exists_continuousMap_eq_hamiltonianVectorField`). So the operator
+Let $`(E, \omega)` be a finite-dimensional complex vector space with a real symplectic form, and
+$`H` a one-periodic, jointly $`C^2` time-dependent Hamiltonian, with Hamiltonian vector fields
+$`X_{H_t}`, $`\omega(X_{H_t}, \cdot) = dH_t`. Read on the circle $`\mathbb{R} / \mathbb{Z}`, the
+field $`X_{H_t}` and its spatial derivative $`dX_{H_t}` are continuous maps on
+$`(\mathbb{R} / \mathbb{Z}) \times E`
+({forward}`TauCeti.SymplecticForm.exists_continuousMap_eq_hamiltonianVectorField`). So the operator
 
-`γ ↦ γ' - X_{H_t}(γ)`,  `H¹(E) → H⁰(E)`
+$`\gamma \mapsto \gamma' - X_{H_t}(\gamma)`,  $`H^1(E) \to H^0(E)`
 
-on one-periodic Sobolev loops, `TauCeti.CircleSobolev.vectorFieldOperator`, is defined, and it is
-`C¹`. Up to the pointwise complex structure, this is the `L²` gradient of the action functional,
-and its zeros are the one-periodic orbits of `H`.
+on one-periodic Sobolev loops, {name}`TauCeti.CircleSobolev.vectorFieldOperator`, is defined, and it
+is $`C^1`. Up to the pointwise complex structure, this is the $`L^2` gradient of the action
+functional, and its zeros are the one-periodic orbits of $`H`.
 
-At a zero, an orbit `x`, its derivative is the loop operator `ζ ↦ ζ' - dX_{H_t}(x(t)) ζ` of the
-linearized Hamiltonian equation. So, when the suspended vector field
-`ω.timeDependentHamiltonianSuspension H` is globally Lipschitz, which the time-one map requires,
-the derivative is invertible exactly when the orbit is nondegenerate, that is, when `x(0)` is a
-nondegenerate fixed point of the time-one map
-(`TauCeti.SymplecticForm.isInvertible_fderiv_vectorFieldOperator_iff_isNondegenerateFixedPt`).
-So the nondegenerate one-periodic orbits are exactly the zeros at which the operator is
-transverse to zero.
+At a zero, an orbit $`x`, its derivative is the loop operator
+$`\zeta \mapsto \zeta' - dX_{H_t}(x(t)) \zeta` of the linearized Hamiltonian equation. So, when the
+suspended vector field $`\omega.\operatorname{timeDependentHamiltonianSuspension}(H)` is globally
+Lipschitz, which the time-one map requires, the derivative is invertible exactly when the orbit is
+nondegenerate, that is, when $`x(0)` is a nondegenerate fixed point of the time-one map
+({forward}`TauCeti.SymplecticForm.isInvertible_fderiv_vectorFieldOperator_iff_isNondegenerateFixedPt`).
+So the nondegenerate one-periodic orbits are exactly the zeros at which the operator is transverse
+to zero.
 
 ## Main results
 
-* `TauCeti.SymplecticForm.exists_continuousMap_eq_hamiltonianVectorField`: the Hamiltonian vector
-  fields of a one-periodic `C²` Hamiltonian and their spatial derivatives descend to continuous
-  maps on `(ℝ / ℤ) × E`.
-* `TauCeti.SymplecticForm.hasFDerivAt_hamiltonianVectorField_of_continuousMap`: the descended
-  derivatives are the derivatives of the descended fields, so that
-  `TauCeti.CircleSobolev.contDiff_vectorFieldOperator` applies.
-* `TauCeti.SymplecticForm.isInvertible_fderiv_vectorFieldOperator_iff_isNondegenerateFixedPt`:
-  when the suspended vector field is globally Lipschitz, the derivative of `γ ↦ γ' - X_{H_t}(γ)`
-  at a one-periodic orbit is invertible exactly when the orbit is nondegenerate.
+* {forward}`TauCeti.SymplecticForm.exists_continuousMap_eq_hamiltonianVectorField`: the Hamiltonian
+  vector fields of a one-periodic $`C^2` Hamiltonian and their spatial derivatives descend to
+  continuous maps on $`(\mathbb{R} / \mathbb{Z}) \times E`.
+* {forward}`TauCeti.SymplecticForm.hasFDerivAt_hamiltonianVectorField_of_continuousMap`: the
+  descended derivatives are the derivatives of the descended fields, so that
+  {name}`TauCeti.CircleSobolev.contDiff_vectorFieldOperator` applies.
+* {forward}`TauCeti.SymplecticForm.isInvertible_fderiv_vectorFieldOperator_iff_isNondegenerateFixedPt`:
+  when the suspended vector field is globally Lipschitz, the derivative of
+  $`\gamma \mapsto \gamma' - X_{H_t}(\gamma)` at a one-periodic orbit is invertible exactly when the
+  orbit is nondegenerate.
 
 ## References
 
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
   Math. Ser. 7 (1999), Lecture 1 (the gradient of the action functional) and Lecture 2 (the
   linearized operator at a nondegenerate orbit).
 -/
@@ -65,9 +70,9 @@ namespace SymplecticForm
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
   (ω : SymplecticForm E) {H : ℝ → E → ℝ}
 
-/-- **The Hamiltonian vector fields on the circle.** For a one-periodic, jointly `C²`
-time-dependent Hamiltonian `H`, the Hamiltonian vector fields `X_{H_t}` and their spatial
-derivatives `dX_{H_t}` descend to continuous maps on `(ℝ / ℤ) × E`. -/
+/-- *The Hamiltonian vector fields on the circle.* For a one-periodic, jointly $`C^2`
+time-dependent Hamiltonian {lean}`H`, the Hamiltonian vector fields $`X_{H_t}` and their spatial
+derivatives $`dX_{H_t}` descend to continuous maps on $`(\mathbb{R} / \mathbb{Z}) \times E`. -/
 theorem exists_continuousMap_eq_hamiltonianVectorField (hH : ContDiff ℝ 2 (uncurry H))
     (hHp : Periodic H 1) :
     ∃ (v : C(AddCircle (1 : ℝ) × E, E)) (D : C(AddCircle (1 : ℝ) × E, E →L[ℝ] E)),
@@ -86,9 +91,10 @@ theorem exists_continuousMap_eq_hamiltonianVectorField (hH : ContDiff ℝ 2 (unc
     AddCircle.liftProd (fun t ↦ fderiv ℝ (ω.hamiltonianVectorField (H t))) hD hDp,
     AddCircle.liftProd_coe _ _ _, AddCircle.liftProd_coe _ _ _⟩
 
-/-- **The descended derivatives are the derivatives of the descended fields.** If `v` and `D` are
-the Hamiltonian vector fields `X_{H_t}` and their spatial derivatives, read on the circle, for a
-jointly `C²` Hamiltonian, then `D(t, x)` is the derivative of `v(t, ·)` at `x`. -/
+/-- *The descended derivatives are the derivatives of the descended fields.* If {lean}`v` and
+{lean}`D` are the Hamiltonian vector fields $`X_{H_t}` and their spatial derivatives, read on the
+circle, for a jointly $`C^2` Hamiltonian, then $`D(t, x)` is the derivative of $`v(t, \cdot)` at
+{lean}`x`. -/
 theorem hasFDerivAt_hamiltonianVectorField_of_continuousMap (hH : ContDiff ℝ 2 (uncurry H))
     {v : C(AddCircle (1 : ℝ) × E, E)} {D : C(AddCircle (1 : ℝ) × E, E →L[ℝ] E)}
     (hv : ∀ (t : ℝ) x, v (t, x) = ω.hamiltonianVectorField (H t) x)
@@ -100,12 +106,12 @@ theorem hasFDerivAt_hamiltonianVectorField_of_continuousMap (hH : ContDiff ℝ 2
   exact ((ω.contDiff_hamiltonianVectorField_uncurry (n := 1) hH).comp
     (contDiff_const.prodMk contDiff_id)).differentiable one_ne_zero x |>.hasFDerivAt
 
-/-- **The linearization of the Hamiltonian loop operator at an orbit.** Let `H` be a one-periodic,
-jointly `C²` Hamiltonian whose suspended vector field is globally Lipschitz, and let `v` and `D`
-be its Hamiltonian vector fields `X_{H_t}` and their spatial derivatives, read on the circle. At a
-zero `a ∈ H¹` of `γ ↦ γ' - X_{H_t}(γ)`, whose continuous representative `x` is a one-periodic
-orbit, the derivative of this operator is invertible exactly when `x(0)` is a nondegenerate fixed
-point of the time-one map. -/
+/-- *The linearization of the Hamiltonian loop operator at an orbit.* Let {lean}`H` be a
+one-periodic, jointly $`C^2` Hamiltonian whose suspended vector field is globally Lipschitz, and let
+{lean}`v` and {lean}`D` be its Hamiltonian vector fields $`X_{H_t}` and their spatial derivatives,
+read on the circle. At a zero $`a \in H^1` of $`\gamma \mapsto \gamma' - X_{H_t}(\gamma)`, whose
+continuous representative $`x` is a one-periodic orbit, the derivative of this operator is
+invertible exactly when $`x(0)` is a nondegenerate fixed point of the time-one map. -/
 theorem isInvertible_fderiv_vectorFieldOperator_iff_isNondegenerateFixedPt {K : ℝ≥0}
     (hX : LipschitzWith K (ω.timeDependentHamiltonianSuspension H))
     (hH : ContDiff ℝ 2 (uncurry H)) (hHp : Periodic H 1)

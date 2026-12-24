@@ -10,48 +10,57 @@ public import TauCeti.Geometry.Symplectic.Cotangent.Bundle.Liouville
 public import TauCeti.Geometry.Symplectic.Liouville.Flow.Basic
 public import TauCeti.Geometry.Symplectic.Liouville.VectorField.Basic
 import TauCeti.Topology.FiberBundle.Separation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Liouville vector field of a cotangent bundle
 
-The cotangent bundle `T*M = TauCeti.CotangentBundle I M` carries the Liouville form `λ = p dq` and
-the canonical symplectic form `ω = -dλ`. Its fibres are vector spaces, and the Euler vector field
-of the bundle (`TauCeti.vectorBundleEulerField`) is the radial field `Z = p ∂_p`: in the bundle
-chart at a covector with coordinates `(q, p)` it is `(0, p)`.
+The cotangent bundle $`T^*M` ({name}`TauCeti.CotangentBundle` of $`I` and $`M`) carries the
+Liouville form $`\lambda = p\, dq` and the canonical symplectic form $`\omega = -d\lambda`. Its
+fibres are vector spaces, and the Euler vector field of the bundle
+({name}`TauCeti.vectorBundleEulerField`) is the radial field $`Z = p\, \partial_p`: in the bundle
+chart at a covector with coordinates $`(q, p)` it is $`(0, p)`.
 
-This file proves that `Z` is the Liouville vector field of the primitive `-λ` of `ω`:
-contracting `ω` with `Z` gives `ι_Z ω = -λ`
-(`TauCeti.CotangentBundle.symplecticForm_interior_vectorBundleEulerField`), and therefore
-`L_Z ω = ω` by Cartan's formula
-(`TauCeti.CotangentBundle.isLiouvilleVectorField_vectorBundleEulerField`). This is the global form
-of `TauCeti.isLiouvilleVectorField_cotangentLiouvilleField` on the linear cotangent space, and the
-sign convention is the same: with `ω = -dλ`, the Liouville primitive is `-λ` and its Liouville field
-is `p ∂_p`. Since `Z` is vertical, `λ` vanishes on it
-(`TauCeti.CotangentBundle.liouvilleForm_interior_vectorBundleEulerField`). The flow of `Z` is the
-fibre dilation by `e^t` (`TauCeti.isMIntegralCurve_vectorBundleEulerField`), under which `ω` scales
-by `e^t` (`TauCeti.CotangentBundle.mpullback_vectorBundleScalarDiffeomorph_symplecticForm`).
+This file proves that $`Z` is the Liouville vector field of the primitive $`-\lambda` of $`\omega`:
+contracting $`\omega` with $`Z` gives $`\iota_Z \omega = -\lambda`
+({forward}`TauCeti.CotangentBundle.symplecticForm_interior_vectorBundleEulerField`), and therefore
+$`L_Z \omega = \omega` by Cartan's formula
+({forward}`TauCeti.CotangentBundle.isLiouvilleVectorField_vectorBundleEulerField`). This is the
+global form of {name}`TauCeti.isLiouvilleVectorField_cotangentLiouvilleField` on the linear
+cotangent space, and the sign convention is the same: with $`\omega = -d\lambda`, the Liouville
+primitive is $`-\lambda` and its Liouville field is $`p\, \partial_p`. Since $`Z` is vertical,
+$`\lambda` vanishes on it
+({forward}`TauCeti.CotangentBundle.liouvilleForm_interior_vectorBundleEulerField`). The flow of $`Z`
+is the fibre dilation by $`e^t` ({name}`TauCeti.isMIntegralCurve_vectorBundleEulerField`), under
+which $`\omega` scales by $`e^t`
+({name (scope := "TauCeti.Geometry.Symplectic.Cotangent.Bundle.Fiberwise")}`TauCeti.CotangentBundle.mpullback_vectorBundleScalarDiffeomorph_symplecticForm`).
 
-A diffeomorphism `ψ : T*M → T*N` with `ψ^*λ_N = λ_M` also preserves `ω`, so it carries the radial
-field of `T*M` to that of `T*N`
-(`Diffeomorph.mfderiv_apply_vectorBundleEulerField_of_mpullback_liouvilleForm`). Hence it commutes
-with their flows: `ψ` sends `c p` to `c ψ(p)` for every `c > 0`
-(`Diffeomorph.apply_mk_smul_of_mpullback_liouvilleForm`). This positive homogeneity is the first
-step in identifying such a `ψ` with the cotangent lift of a diffeomorphism of the bases, which is
-done in `TauCeti.Geometry.Symplectic.Cotangent.Bundle.Classification`.
+A diffeomorphism $`\psi : T\cdot M \to T\cdot N` with $`\psi^*\lambda_N = \lambda_M` also preserves
+$`\omega`, so it carries the radial field of $`T\cdot M` to that of $`T\cdot N`
+({forward}`Diffeomorph.mfderiv_apply_vectorBundleEulerField_of_mpullback_liouvilleForm`). Hence it
+commutes with their flows: $`\psi` sends $`c p` to $`c \psi(p)` for every $`c > 0`
+({forward}`Diffeomorph.apply_mk_smul_of_mpullback_liouvilleForm`). This positive homogeneity is the
+first step in identifying such a $`\psi` with the cotangent lift of a diffeomorphism of the bases,
+which is done in {module -checked}`TauCeti.Geometry.Symplectic.Cotangent.Bundle.Classification`.
 
 ## Main results
 
-* `TauCeti.CotangentBundle.liouvilleForm_interior_vectorBundleEulerField`: `ι_Z λ = 0`.
-* `TauCeti.CotangentBundle.symplecticForm_interior_vectorBundleEulerField`: `ι_Z ω = -λ`.
-* `TauCeti.CotangentBundle.isLiouvilleVectorField_vectorBundleEulerField`: `L_Z ω = ω`.
-* `Diffeomorph.mfderiv_apply_vectorBundleEulerField_of_mpullback_liouvilleForm`: a
+* {forward}`TauCeti.CotangentBundle.liouvilleForm_interior_vectorBundleEulerField`:
+  $`\iota_Z \lambda = 0`.
+* {forward}`TauCeti.CotangentBundle.symplecticForm_interior_vectorBundleEulerField`:
+  $`\iota_Z \omega = -\lambda`.
+* {forward}`TauCeti.CotangentBundle.isLiouvilleVectorField_vectorBundleEulerField`:
+  $`L_Z \omega = \omega`.
+* {forward}`Diffeomorph.mfderiv_apply_vectorBundleEulerField_of_mpullback_liouvilleForm`: a
   diffeomorphism of cotangent bundles preserving the Liouville forms preserves the radial fields.
-* `Diffeomorph.apply_mk_smul_of_mpullback_liouvilleForm`: such a diffeomorphism commutes with the
-  positive fibre dilations.
+* {forward}`Diffeomorph.apply_mk_smul_of_mpullback_liouvilleForm`: such a diffeomorphism commutes
+  with the positive fibre dilations.
 
 ## References
 
-* D. McDuff, D. Salamon, *Introduction to Symplectic Topology*, 3rd ed., Oxford, 2017,
+* D. McDuff, D. Salamon, _Introduction to Symplectic Topology_, 3rd ed., Oxford, 2017,
   Chapter 3 (cotangent bundles, Liouville vector fields and hypersurfaces of contact type).
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Floer homology with DG coefficients.
   Applications to cotangent bundles*, arXiv:2404.07953, §1.2.
@@ -71,7 +80,8 @@ namespace CotangentBundle
 variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace H]
   {I : ModelWithCorners ℝ E H} {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 
-/-- The radial field `p ∂_p` is vertical, so the Liouville form vanishes on it: `ι_Z λ = 0`. -/
+/-- The radial field $`p\, \partial_p` is vertical, so the Liouville form vanishes on it:
+$`\iota_Z \lambda = 0`. -/
 @[simp]
 theorem liouvilleForm_interior_vectorBundleEulerField [IsManifold I 2 M] :
     RoughForm.interior (vectorBundleEulerField I) (liouvilleForm I M).val = 0 := by
@@ -81,9 +91,9 @@ theorem liouvilleForm_interior_vectorBundleEulerField [IsManifold I 2 M] :
 
 variable [IsManifold I ∞ M]
 
-/-- **The radial field `p ∂_p` is the Liouville field of `-λ`.** Contracting the canonical
-symplectic form `ω = -dλ` of the cotangent bundle with its Euler vector field gives minus the
-Liouville form: `ι_Z ω = -λ`. -/
+/-- *The radial field $`p\, \partial_p` is the Liouville field of $`-\lambda`.* Contracting the
+canonical symplectic form $`\omega = -d\lambda` of the cotangent bundle with its Euler vector field
+gives minus the Liouville form: $`\iota_Z \omega = -\lambda`. -/
 theorem symplecticForm_interior_vectorBundleEulerField :
     RoughForm.interior (vectorBundleEulerField I) (symplecticForm I M).val =
       -(liouvilleForm I M).val := by
@@ -104,16 +114,17 @@ theorem symplecticForm_interior_vectorBundleEulerField :
   -- The two sides now agree up to definitional unfolding: `Bundle.Trivial _ ℝ z` is `ℝ`.
   exact h
 
-/-- `ι_Z ω = -λ` for the radial field `Z = p ∂_p`, with the right side read as the underlying form
-of the smooth form `-λ`: the form in which Liouville domains and their completions take their
-primitive. -/
+/-- $`\iota_Z \omega = -\lambda` for the radial field $`Z = p\, \partial_p`, with the right side
+read as the underlying form of the smooth form $`-\lambda`: the form in which Liouville domains and
+their completions take their primitive. -/
 theorem symplecticForm_interior_vectorBundleEulerField_eq_coe_neg :
     RoughForm.interior (vectorBundleEulerField I) (symplecticForm I M).val =
       (-liouvilleForm I M).val := by
   rw [NegMemClass.coe_neg, symplecticForm_interior_vectorBundleEulerField]
 
-/-- **The radial field `p ∂_p` is a Liouville vector field** of the canonical symplectic form of
-the cotangent bundle: `L_Z ω = ω`, for the Euler vector field `Z` of `T*M`. -/
+/-- *The radial field $`p\, \partial_p` is a Liouville vector field* of the canonical symplectic
+form of the cotangent bundle: $`L_Z \omega = \omega`, for the Euler vector field $`Z` of
+$`T\cdot M`. -/
 theorem isLiouvilleVectorField_vectorBundleEulerField :
     IsLiouvilleVectorField (symplecticForm I M).val (vectorBundleEulerField I) := by
   have h := isLiouvilleVectorField_mextDeriv_of_interior_eq
@@ -130,10 +141,11 @@ variable {F H' : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [TopologicalS
   {J : ModelWithCorners ℝ F H'} {N : Type*} [TopologicalSpace N] [ChartedSpace H' N]
   [IsManifold J ∞ N]
 
-/-- **Liouville-preserving diffeomorphisms preserve the radial field.** A diffeomorphism
-`ψ : T*M → T*N` pulling the Liouville form `λ_N` back to `λ_M` carries the radial field `p ∂_p` of
-`T*M` to that of `T*N`. It preserves `ω = -dλ` as well, and the radial fields are the vector fields
-`Z` with `ι_Z ω = -λ`. -/
+/-- *Liouville-preserving diffeomorphisms preserve the radial field.* A diffeomorphism
+$`\psi : T\cdot M \to T\cdot N` pulling the Liouville form $`\lambda_N` back to $`\lambda_M` carries
+the radial field $`p\, \partial_p` of $`T\cdot M` to that of $`T\cdot N`. It preserves
+$`\omega = -d\lambda` as well, and the radial fields are the vector fields $`Z` with
+$`\iota_Z \omega = -\lambda`. -/
 theorem _root_.Diffeomorph.mfderiv_apply_vectorBundleEulerField_of_mpullback_liouvilleForm
     (ψ : CotangentBundle I M ≃ₘ⟮I.prod 𝓘(ℝ, E →L[ℝ] ℝ), J.prod 𝓘(ℝ, F →L[ℝ] ℝ)⟯
       CotangentBundle J N)
@@ -153,10 +165,11 @@ theorem _root_.Diffeomorph.mfderiv_apply_vectorBundleEulerField_of_mpullback_lio
 
 variable [T2Space N] [J.Boundaryless]
 
-/-- **Liouville-preserving diffeomorphisms commute with positive fibre dilations.** Let
-`ψ : T*M → T*N` be a diffeomorphism pulling the Liouville form `λ_N` back to `λ_M`. If `ψ` sends
-the covector `p` at `x` to the covector `q` at `y`, then it sends `c p` to `c q` for every `c > 0`.
-The dilations by `e^t` are the flow of the radial fields, which `ψ` preserves. -/
+/-- *Liouville-preserving diffeomorphisms commute with positive fibre dilations.* Let
+$`\psi : T\cdot M \to T\cdot N` be a diffeomorphism pulling the Liouville form $`\lambda_N` back to
+$`\lambda_M`. If {lean}`ψ` sends the covector $`p` at $`x` to the covector $`q` at $`y`, then it
+sends $`c p` to $`c q` for every $`c > 0`. The dilations by $`e^t` are the flow of the radial
+fields, which {lean}`ψ` preserves. -/
 theorem _root_.Diffeomorph.apply_mk_smul_of_mpullback_liouvilleForm
     (ψ : CotangentBundle I M ≃ₘ⟮I.prod 𝓘(ℝ, E →L[ℝ] ℝ), J.prod 𝓘(ℝ, F →L[ℝ] ℝ)⟯
       CotangentBundle J N)

@@ -10,56 +10,60 @@ public import Mathlib.Topology.OpenPartialHomeomorph.Composition
 public import TauCeti.Geometry.Symplectic.Annulus.DensityNormalization
 public import TauCeti.Geometry.Symplectic.Shear
 import TauCeti.Geometry.Symplectic.Annulus.Strip.Extension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lifts of area-preserving annulus maps with a boundary twist
 
 The strict annulus fixed-point theorem (the Poincaré–Birkhoff theorem) concerns a smooth
-diffeomorphism `f` of the closed annulus `(ℝ / ℤ) × [0, 1]` which preserves a smooth positive area
-form `ρ dx ∧ dy` and each boundary circle, and which displaces the two boundary circles strictly
-in opposite directions. In the coordinates of the strip `ℝ × [0, 1]` covering the annulus, the
-predicate `TauCeti.IsPoincareBirkhoffLift ρ F` records these hypotheses for a lift `F` of `f`,
+diffeomorphism $`f` of the closed annulus $`(\mathbb{R} / \mathbb{Z}) \times [0, 1]` which preserves
+a smooth positive area form $`\rho dx \land dy` and each boundary circle, and which displaces the
+two boundary circles strictly in opposite directions. In the coordinates of the strip
+$`\mathbb{R} \times [0, 1]` covering the annulus, the predicate
+{forward_lean}`TauCeti.IsPoincareBirkhoffLift ρ F` records these hypotheses for a lift $`F` of $`f`,
 given as an open partial homeomorphism of the plane:
 
-* the density `ρ` is smooth, positive and `1`-periodic in `x` on the strip;
-* `F` is smooth with smooth inverse, its source and target contain the strip, and `F` and its
+* the density $`\rho` is smooth, positive and $`1`-periodic in $`x` on the strip;
+* $`F` is smooth with smooth inverse, its source and target contain the strip, and $`F` and its
   inverse map the strip into itself;
-* `F` commutes with the deck translation `(x, y) ↦ (x + 1, y)` on the strip;
-* `F` preserves `ρ dx ∧ dy`: `ρ(F p) det DF_p = ρ(p)` on the strip;
-* `F` preserves both boundary lines, and moves the lower one strictly to the left and the upper
-  one strictly to the right: `F(x, 0) = (X₀, 0)` with `X₀ < x`, and `F(x, 1) = (X₁, 1)` with
-  `x < X₁`.
+* $`F` commutes with the deck translation $`(x, y) \mapsto (x + 1, y)` on the strip;
+* $`F` preserves $`\rho dx \land dy`: $`\rho(F(p)) \det DF_p = \rho(p)` on the strip;
+* $`F` preserves both boundary lines, and moves the lower one strictly to the left and the upper
+  one strictly to the right: $`F(x, 0) = (X_0, 0)` with $`X_0 < x`, and $`F(x, 1) = (X_1, 1)` with
+  $`x < X_1`.
 
-The theorem asserts two fixed points of `F` in the half-open fundamental domain
-`[0, 1) × (0, 1)` of the interior of the annulus, which are then distinct points of the annulus.
-This file reduces it to the standard area form `dx ∧ dy`. Let `Φ` be the density normalization
-`TauCeti.stripDensityNormalization ρ`, an orientation-preserving diffeomorphism of a neighbourhood
-of the strip which maps the strip onto itself, commutes with the deck translation, fixes both
-boundary lines, preserves the order of first coordinates and pulls `a dx ∧ dy` back to
-`ρ dx ∧ dy` for a constant `a > 0`. Then:
+The theorem asserts two fixed points of $`F` in the half-open fundamental domain
+$`[0, 1) \times (0, 1)` of the interior of the annulus, which are then distinct points of the
+annulus. This file reduces it to the standard area form $`dx \land dy`. Let $`\Phi` be the density
+normalization {forward_lean}`TauCeti.stripDensityNormalization ρ`, an orientation-preserving
+diffeomorphism of a neighbourhood of the strip which maps the strip onto itself, commutes with the
+deck translation, fixes both boundary lines, preserves the order of first coordinates and pulls
+$`a dx \land dy` back to $`\rho dx \land dy` for a constant $`a > 0`. Then:
 
-* the conjugate `Φ ∘ F ∘ Φ⁻¹` (`TauCeti.IsPoincareBirkhoffLift.conj`) is a Poincaré–Birkhoff
-  lift for the constant density `1`
-  (`TauCeti.IsPoincareBirkhoffLift.isPoincareBirkhoffLift_one_conj`);
-* `Φ` maps the fixed points of `F` in `[0, 1) × (0, 1)` bijectively onto those of the conjugate
-  (`TauCeti.IsPoincareBirkhoffLift.bijOn_stripDensityNormalization_fixedPoints`).
+* the conjugate $`\Phi \circ F \circ \Phi^{-1}` ({forward}`TauCeti.IsPoincareBirkhoffLift.conj`) is
+  a Poincaré–Birkhoff lift for the constant density $`1`
+  ({forward}`TauCeti.IsPoincareBirkhoffLift.isPoincareBirkhoffLift_one_conj`);
+* $`\Phi` maps the fixed points of $`F` in $`[0, 1) \times (0, 1)` bijectively onto those of the
+  conjugate ({forward}`TauCeti.IsPoincareBirkhoffLift.bijOn_stripDensityNormalization_fixedPoints`).
 
-The normalization is built from integrals of `ρ`, and its smoothness along the boundary lines of
-the strip uses smoothness of `ρ` on a neighbourhood of them, while the predicate only asks for `ρ`
-to be smooth on the closed strip. The predicate only reads `ρ` on the strip
-(`TauCeti.IsPoincareBirkhoffLift.congr_density`), and a periodic extension of `ρ` from the strip
-(`TauCeti.exists_contDiff_periodic_le_eqOn_univ_prod_Icc`) gives a density smooth on the whole
-plane, `1`-periodic in `x` and bounded below by a positive constant
-(`TauCeti.IsPoincareBirkhoffLift.exists_contDiff_density`). So
-the theorem for the standard area form implies it for every density smooth on the closed strip
-(`TauCeti.IsPoincareBirkhoffLift.exists_ne_fixedPoints_of_forall_one`).
+The normalization is built from integrals of $`\rho`, and its smoothness along the boundary lines of
+the strip uses smoothness of $`\rho` on a neighbourhood of them, while the predicate only asks for
+$`\rho` to be smooth on the closed strip. The predicate only reads $`\rho` on the strip
+({forward}`TauCeti.IsPoincareBirkhoffLift.congr_density`), and a periodic extension of $`\rho` from
+the strip ({name}`TauCeti.exists_contDiff_periodic_le_eqOn_univ_prod_Icc`) gives a density smooth on
+the whole plane, $`1`-periodic in $`x` and bounded below by a positive constant
+({forward}`TauCeti.IsPoincareBirkhoffLift.exists_contDiff_density`). So the theorem for the standard
+area form implies it for every density smooth on the closed strip
+({forward}`TauCeti.IsPoincareBirkhoffLift.exists_ne_fixedPoints_of_forall_one`).
 
-The affine twist `(x, y) ↦ (x + y - 1 / 2, y)` is a Poincaré–Birkhoff lift for the constant
-density (`TauCeti.isPoincareBirkhoffLift_linearPlaneShear_trans_addRight`).
+The affine twist $`(x, y) \mapsto (x + y - 1 / 2, y)` is a Poincaré–Birkhoff lift for the constant
+density ({forward}`TauCeti.isPoincareBirkhoffLift_linearPlaneShear_trans_addRight`).
 
 ## References
 
-* P. Le Calvez and J. Wang, *Some remarks on the Poincaré–Birkhoff theorem*, Proc. Amer. Math.
+* P. Le Calvez and J. Wang, _Some remarks on the Poincaré–Birkhoff theorem_, Proc. Amer. Math.
   Soc. 138 (2010), 703–715, Theorem 1.
 * C. Conley and E. Zehnder, *The Birkhoff–Lewis fixed point theorem and a conjecture of
   V. I. Arnold*, Invent. Math. 73 (1983), 33–49.
@@ -74,9 +78,10 @@ open scoped ContDiff
 
 namespace TauCeti
 
-/-- `F` is a **Poincaré–Birkhoff lift** for the density `ρ`: the lift to the strip `ℝ × [0, 1]` of a
-smooth diffeomorphism of the closed annulus `(ℝ / ℤ) × [0, 1]` which preserves the smooth positive
-area form `ρ dx ∧ dy` and each boundary circle, and which displaces the lower boundary line strictly
+/-- {lean}`F` is a *Poincaré–Birkhoff lift* for the density {lean}`ρ`: the lift to the strip
+$`\mathbb{R} \times [0, 1]` of a smooth diffeomorphism of the closed annulus
+$`(\mathbb{R} / \mathbb{Z}) \times [0, 1]` which preserves the smooth positive area form
+$`\rho dx \land dy` and each boundary circle, and which displaces the lower boundary line strictly
 to the left and the upper one strictly to the right. These are the hypotheses of the strict annulus
 fixed-point theorem. -/
 structure IsPoincareBirkhoffLift (ρ : ℝ × ℝ → ℝ) (F : OpenPartialHomeomorph (ℝ × ℝ) (ℝ × ℝ)) :
@@ -114,8 +119,8 @@ theorem congr_density (hF : IsPoincareBirkhoffLift ρ F) (h : EqOn ρ' ρ (univ 
     rw [h (hF.mapsTo hp), h hp, hF.density_mul_det p hp]
 
 /-- The density of a Poincaré–Birkhoff lift agrees on the strip with a density smooth on the whole
-plane, `1`-periodic in `x` everywhere and bounded below by a positive constant, for which `F` is
-again a Poincaré–Birkhoff lift. -/
+plane, $`1`-periodic in $`x` everywhere and bounded below by a positive constant, for which
+{lean}`F` is again a Poincaré–Birkhoff lift. -/
 theorem exists_contDiff_density (hF : IsPoincareBirkhoffLift ρ F) :
     ∃ ρ' : ℝ × ℝ → ℝ, ContDiff ℝ ∞ ρ' ∧ EqOn ρ' ρ (univ ×ˢ Icc 0 1) ∧
       (∀ x y, ρ' (x + 1, y) = ρ' (x, y)) ∧ (∃ c > 0, ∀ p, c ≤ ρ' p) ∧
@@ -124,14 +129,14 @@ theorem exists_contDiff_density (hF : IsPoincareBirkhoffLift ρ F) :
     hF.contDiffOn_density hF.density_add_one hF.density_pos
   exact ⟨ρ', hρ', hρ'ρ, hper, hle, hF.congr_density hρ'ρ⟩
 
-/-- The conjugate `Φ ∘ F ∘ Φ⁻¹` of a Poincaré–Birkhoff lift `F` by the density normalization `Φ` of
-its density, an open partial homeomorphism of the plane. -/
+/-- The conjugate $`\Phi \circ F \circ \Phi^{-1}` of a Poincaré–Birkhoff lift {lean}`F` by the
+density normalization $`\Phi` of its density, an open partial homeomorphism of the plane. -/
 def conj (hF : IsPoincareBirkhoffLift ρ F) (hρ₁ : ContDiff ℝ 1 ρ) :
     OpenPartialHomeomorph (ℝ × ℝ) (ℝ × ℝ) :=
   (stripDensityNormalizationOpenPartialHomeomorph hρ₁ hF.density_pos).symm.trans
     (F.trans (stripDensityNormalizationOpenPartialHomeomorph hρ₁ hF.density_pos))
 
-/-- The conjugate `Φ ∘ F ∘ Φ⁻¹` as a composite. -/
+/-- The conjugate $`\Phi \circ F \circ \Phi^{-1}` as a composite. -/
 @[simp]
 theorem coe_conj (hF : IsPoincareBirkhoffLift ρ F) (hρ₁ : ContDiff ℝ 1 ρ) :
     ⇑(hF.conj hρ₁) = stripDensityNormalization ρ ∘ F ∘
@@ -139,7 +144,8 @@ theorem coe_conj (hF : IsPoincareBirkhoffLift ρ F) (hρ₁ : ContDiff ℝ 1 ρ)
   rw [conj, OpenPartialHomeomorph.coe_trans, OpenPartialHomeomorph.coe_trans,
     coe_stripDensityNormalizationOpenPartialHomeomorph, comp_assoc]
 
-/-- The inverse of the conjugate `Φ ∘ F ∘ Φ⁻¹` is `Φ ∘ F⁻¹ ∘ Φ⁻¹`. -/
+/-- The inverse of the conjugate $`\Phi \circ F \circ \Phi^{-1}` is
+$`\Phi \circ F^{-1} \circ \Phi^{-1}`. -/
 @[simp]
 theorem coe_conj_symm (hF : IsPoincareBirkhoffLift ρ F) (hρ₁ : ContDiff ℝ 1 ρ) :
     ⇑(hF.conj hρ₁).symm = stripDensityNormalization ρ ∘ F.symm ∘
@@ -147,8 +153,9 @@ theorem coe_conj_symm (hF : IsPoincareBirkhoffLift ρ F) (hρ₁ : ContDiff ℝ 
   rw [conj, OpenPartialHomeomorph.coe_trans_symm, OpenPartialHomeomorph.coe_trans_symm,
     OpenPartialHomeomorph.symm_symm, coe_stripDensityNormalizationOpenPartialHomeomorph]
 
-/-- The source of the conjugate `Φ ∘ F ∘ Φ⁻¹`: the points of the target of `Φ` which `Φ⁻¹` sends
-into the source of `F`, and then `F` into the source of `Φ`. -/
+/-- The source of the conjugate $`\Phi \circ F \circ \Phi^{-1}`: the points of the target of $`\Phi`
+which $`\Phi^{-1}` sends into the source of {lean}`F`, and then {lean}`F` into the source of
+$`\Phi`. -/
 theorem conj_source (hF : IsPoincareBirkhoffLift ρ F) (hρ₁ : ContDiff ℝ 1 ρ) :
     (hF.conj hρ₁).source =
       (stripDensityNormalizationOpenPartialHomeomorph hρ₁ hF.density_pos).target ∩
@@ -157,8 +164,9 @@ theorem conj_source (hF : IsPoincareBirkhoffLift ρ F) (hρ₁ : ContDiff ℝ 1 
   rw [conj, OpenPartialHomeomorph.trans_source, OpenPartialHomeomorph.trans_source,
     OpenPartialHomeomorph.symm_source, stripDensityNormalizationOpenPartialHomeomorph_source]
 
-/-- The target of the conjugate `Φ ∘ F ∘ Φ⁻¹`: the points of the target of `Φ` which `Φ⁻¹` sends
-into the target of `F`, and then `F⁻¹` into the source of `Φ`. -/
+/-- The target of the conjugate $`\Phi \circ F \circ \Phi^{-1}`: the points of the target of $`\Phi`
+which $`\Phi^{-1}` sends into the target of {lean}`F`, and then $`F^{-1}` into the source of
+$`\Phi`. -/
 theorem conj_target (hF : IsPoincareBirkhoffLift ρ F) (hρ₁ : ContDiff ℝ 1 ρ) :
     (hF.conj hρ₁).target =
       (stripDensityNormalizationOpenPartialHomeomorph hρ₁ hF.density_pos).target ∩
@@ -168,8 +176,9 @@ theorem conj_target (hF : IsPoincareBirkhoffLift ρ F) (hρ₁ : ContDiff ℝ 1 
     OpenPartialHomeomorph.symm_target, stripDensityNormalizationOpenPartialHomeomorph_source,
     OpenPartialHomeomorph.coe_trans_symm, preimage_comp, preimage_inter, inter_assoc]
 
-/-- On a boundary line `y = c` preserved by `F` and by `Φ`, where `Φ(x, c) = (u(x), c)`, the
-conjugate `Φ ∘ F ∘ Φ⁻¹` sends `(u(x), c)` to `(u(X), c)`, where `F(x, c) = (X, c)`. -/
+/-- On a boundary line $`y = c` preserved by {lean}`F` and by $`\Phi`, where
+$`\Phi(x, c) = (u(x), c)`, the conjugate $`\Phi \circ F \circ \Phi^{-1}` sends $`(u(x), c)` to
+$`(u(X), c)`, where $`F(x, c) = (X, c)`. -/
 private theorem conj_apply_mk (hF : IsPoincareBirkhoffLift ρ F) (hρ₁ : ContDiff ℝ 1 ρ) {c : ℝ}
     (hc : c ∈ Icc (0 : ℝ) 1) (hΦc : ∀ x, (stripDensityNormalization ρ (x, c)).2 = c)
     (hFc : ∀ x, (F (x, c)).2 = c) (x : ℝ) :
@@ -183,7 +192,8 @@ private theorem conj_apply_mk (hF : IsPoincareBirkhoffLift ρ F) (hρ₁ : ContD
         (mk_mem_prod (mem_univ x) hc)), hX]
   exact Prod.ext (stripDensityNormalization_fst (X, c)) (hΦc X)
 
-/-- The conjugate `Φ ∘ F ∘ Φ⁻¹` commutes with the deck translation on the strip. -/
+/-- The conjugate $`\Phi \circ F \circ \Phi^{-1}` commutes with the deck translation on the strip.
+-/
 private theorem conj_add_fst (hF : IsPoincareBirkhoffLift ρ F) (hρ₁ : ContDiff ℝ 1 ρ) {q : ℝ × ℝ}
     (hq : q ∈ univ ×ˢ Icc (0 : ℝ) 1) :
     hF.conj hρ₁ (q + (1, 0)) = hF.conj hρ₁ q + (1, 0) := by
@@ -196,7 +206,7 @@ private theorem conj_add_fst (hF : IsPoincareBirkhoffLift ρ F) (hρ₁ : ContDi
       (hF.mapsTo (mapsTo_stripDensityNormalizationOpenPartialHomeomorph_symm hF.density_add_one
         hq)).2]
 
-/-- The conjugate `Φ ∘ F ∘ Φ⁻¹` preserves `dx ∧ dy` on the strip. -/
+/-- The conjugate $`\Phi \circ F \circ \Phi^{-1}` preserves $`dx \land dy` on the strip. -/
 private theorem det_fderiv_conj (hF : IsPoincareBirkhoffLift ρ F) (hρ₁ : ContDiff ℝ 1 ρ)
     {q : ℝ × ℝ} (hq : q ∈ univ ×ˢ Icc (0 : ℝ) 1) :
     (fderiv ℝ (hF.conj hρ₁) q).det = 1 := by
@@ -209,8 +219,8 @@ private theorem det_fderiv_conj (hF : IsPoincareBirkhoffLift ρ F) (hρ₁ : Con
     (univ_prod_Icc_subset_stripDensityNormalizationSource hF.density_pos hp) hFp,
     hF.density_mul_det p hp, div_self (hF.density_pos p.1 p.2 hp.2).ne']
 
-/-- The conjugate `Φ ∘ F ∘ Φ⁻¹` and its inverse are smooth on their domains, for a density smooth
-on the plane. -/
+/-- The conjugate $`\Phi \circ F \circ \Phi^{-1}` and its inverse are smooth on their domains, for a
+density smooth on the plane. -/
 private theorem contDiffOn_conj (hF : IsPoincareBirkhoffLift ρ F) (hρ₁ : ContDiff ℝ 1 ρ)
     (hρ : ContDiff ℝ ∞ ρ) :
     ContDiffOn ℝ ∞ (hF.conj hρ₁) (hF.conj hρ₁).source ∧
@@ -228,9 +238,9 @@ private theorem contDiffOn_conj (hF : IsPoincareBirkhoffLift ρ F) (hρ₁ : Con
     exact hΦ.comp_contDiffOn (hF.contDiffOn_symm.comp (hΦsymm.mono inter_subset_left)
       fun q hq ↦ hq.2.1)
 
-/-- **Reduction to the standard area form.** Conjugating a Poincaré–Birkhoff lift for a density
-`ρ`, smooth on the plane, by the density normalization `Φ` of `ρ` gives a Poincaré–Birkhoff lift
-`Φ ∘ F ∘ Φ⁻¹` for the constant density `1`. -/
+/-- *Reduction to the standard area form.* Conjugating a Poincaré–Birkhoff lift for a density
+{lean}`ρ`, smooth on the plane, by the density normalization $`\Phi` of {lean}`ρ` gives a
+Poincaré–Birkhoff lift $`\Phi \circ F \circ \Phi^{-1}` for the constant density $`1`. -/
 theorem isPoincareBirkhoffLift_one_conj (hF : IsPoincareBirkhoffLift ρ F) (hρ₁ : ContDiff ℝ 1 ρ)
     (hρ : ContDiff ℝ ∞ ρ) :
     IsPoincareBirkhoffLift (fun _ ↦ 1) (hF.conj hρ₁) := by
@@ -274,9 +284,9 @@ theorem isPoincareBirkhoffLift_one_conj (hF : IsPoincareBirkhoffLift ρ F) (hρ�
   · rw [conj_target]
     exact ⟨hT hq, hF.subset_target (hsymm hq), hS (hF.mapsTo_symm (hsymm hq))⟩
 
-/-- **Fixed points under the reduction.** The density normalization `Φ` maps the fixed points of a
-Poincaré–Birkhoff lift `F` in the fundamental domain `[0, 1) × (0, 1)` bijectively onto the fixed
-points of the conjugate `Φ ∘ F ∘ Φ⁻¹` there. -/
+/-- *Fixed points under the reduction.* The density normalization $`\Phi` maps the fixed points of a
+Poincaré–Birkhoff lift {lean}`F` in the fundamental domain $`[0, 1) \times (0, 1)` bijectively onto
+the fixed points of the conjugate $`\Phi \circ F \circ \Phi^{-1}` there. -/
 theorem bijOn_stripDensityNormalization_fixedPoints (hF : IsPoincareBirkhoffLift ρ F)
     (hρ₁ : ContDiff ℝ 1 ρ) :
     BijOn (stripDensityNormalization ρ) (fixedPoints F ∩ Ico (0 : ℝ) 1 ×ˢ Ioo (0 : ℝ) 1)
@@ -303,9 +313,9 @@ theorem bijOn_stripDensityNormalization_fixedPoints (hF : IsPoincareBirkhoffLift
       stripDensityNormalizationOpenPartialHomeomorph_symm_apply_apply (hS hp)] at h
     exact hbij.injOn (hF.mapsTo hp) hp h
 
-/-- **The strict annulus fixed-point theorem reduces to the standard area form.** If every
-Poincaré–Birkhoff lift for the constant density `1` has two fixed points in the fundamental domain
-`[0, 1) × (0, 1)`, then so does every Poincaré–Birkhoff lift. -/
+/-- *The strict annulus fixed-point theorem reduces to the standard area form.* If every
+Poincaré–Birkhoff lift for the constant density $`1` has two fixed points in the fundamental domain
+$`[0, 1) \times (0, 1)`, then so does every Poincaré–Birkhoff lift. -/
 theorem exists_ne_fixedPoints_of_forall_one (hF : IsPoincareBirkhoffLift ρ F)
     (h : ∀ G : OpenPartialHomeomorph (ℝ × ℝ) (ℝ × ℝ), IsPoincareBirkhoffLift (fun _ ↦ 1) G →
       ∃ p ∈ Ico (0 : ℝ) 1 ×ˢ Ioo (0 : ℝ) 1, ∃ q ∈ Ico (0 : ℝ) 1 ×ˢ Ioo (0 : ℝ) 1,
@@ -325,9 +335,9 @@ end IsPoincareBirkhoffLift
 
 /-! ### An example -/
 
-/-- The affine twist `(x, y) ↦ (x + y - 1 / 2, y)`, the shear `(x, y) ↦ (x + y, y)` followed by a
-translation, is a Poincaré–Birkhoff lift for the constant density `1`: it preserves `dx ∧ dy`, and
-moves the line `y = 0` by `-1 / 2` and the line `y = 1` by `1 / 2`. -/
+/-- The affine twist $`(x, y) \mapsto (x + y - 1 / 2, y)`, the shear $`(x, y) \mapsto (x + y, y)`
+followed by a translation, is a Poincaré–Birkhoff lift for the constant density $`1`: it preserves
+$`dx \land dy`, and moves the line $`y = 0` by $`-1 / 2` and the line $`y = 1` by $`1 / 2`. -/
 theorem isPoincareBirkhoffLift_linearPlaneShear_trans_addRight :
     IsPoincareBirkhoffLift (fun _ ↦ 1)
       (linearPlaneShear.toHomeomorph.trans

@@ -12,74 +12,85 @@ import TauCeti.Geometry.Lie.AutomaticSmoothness
 import TauCeti.Geometry.Lie.Functor
 import TauCeti.Geometry.Manifold.VectorBundle.Tangent.Dual
 import TauCeti.Geometry.Symplectic.Lagrangian.SymplecticTangent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coadjoint orbits along homomorphisms of Lie groups
 
-Let `φ : K →* G` be a homomorphism of real Lie groups with finite-dimensional boundaryless
-models, with differential `dφ : 𝔨 → 𝔤` at the identity (`MonoidHom.groupLieAlgebraMap`), and let
-`ν ∈ 𝔤*`. When `dφ` is surjective, `φ` induces the injective map of coadjoint orbits
+Let $`\varphi`, from $`K` to $`G`, be a homomorphism of real Lie groups with finite-dimensional
+boundaryless models, with differential $`d\varphi : \mathfrak{k} \to \mathfrak{g}` at the identity
+({name}`MonoidHom.groupLieAlgebraMap`), and let $`\nu \in \mathfrak{g}^*`. When $`d\varphi` is
+surjective, $`\varphi` induces the injective map of coadjoint orbits
 
-`Φ : K ⧸ K_{ν ∘ dφ} → G ⧸ G_ν`, `[k] ↦ [φ k]`
+$`\Phi : K / K_{\nu \circ d\varphi} \to G / G_{\nu}`, $`[k] \mapsto [\varphi k]`
 
-(`MonoidHom.coadjointOrbitQuotientMap`, in
-`TauCeti.Geometry.Lie.Adjoint.Representation.Coadjoint.Map`), well defined because
-`K_{ν ∘ dφ} = φ⁻¹(G_ν)`. This file upgrades it to a map of the homogeneous symplectic manifolds of
-`TauCeti.Geometry.Symplectic.Coadjoint.Orbit`.
+({name}`MonoidHom.coadjointOrbitQuotientMap`, in
+{module}`TauCeti.Geometry.Lie.Adjoint.Representation.Coadjoint.Map`), well defined because
+$`K_{\nu \circ d\varphi} = \varphi^{-1}(G_{\nu})`. This file upgrades it to a map of the homogeneous
+symplectic manifolds of {module}`TauCeti.Geometry.Symplectic.Coadjoint.Orbit`.
 
-**Along a homomorphism.** The map `Φ` is smooth, it pulls the Kirillov–Kostant–Souriau form `ω_ν`
-back to `ω_{ν ∘ dφ}`, and it is a local diffeomorphism. No smoothness of `φ` is assumed. The
-differential `dφ` is by definition zero when `φ` is not differentiable at the identity. So when
-`𝔤 ≠ 0`, the surjectivity of `dφ` makes `φ` differentiable at the identity, hence continuous,
-hence smooth (`TauCeti.Lie.contMDiff_of_surjective_groupLieAlgebraMap`). The form identity is then
-checked on `K`: the KKS form is characterized by its pullback to the group
-(`Module.Dual.eq_coadjointOrbitForm_iff`), and the smooth homomorphism `φ` pulls the left-invariant
-Kirillov form of `ν` back to that of `ν ∘ dφ` (`Module.Dual.mpullback_leftInvariantKirillovForm`).
-When `𝔤 = 0`, `φ` need not be smooth, but then `ν = 0` and `ν ∘ dφ = 0`, both orbits are points,
-and both KKS forms vanish (`Module.Dual.coadjointOrbitForm_zero`).
+*Along a homomorphism.* The map $`\Phi` is smooth, it pulls the Kirillov–Kostant–Souriau form
+$`\omega_{\nu}` back to $`\omega_{\nu \circ d\varphi}`, and it is a local diffeomorphism. No
+smoothness of $`\varphi` is assumed. The differential $`d\varphi` is by definition zero when
+$`\varphi` is not differentiable at the identity. So when $`\mathfrak{g} \ne 0`, the surjectivity of
+$`d\varphi` makes $`\varphi` differentiable at the identity, hence continuous, hence smooth
+({name}`TauCeti.Lie.contMDiff_of_surjective_groupLieAlgebraMap`). The form identity is then checked
+on $`K`: the KKS form is characterized by its pullback to the group
+({name}`Module.Dual.eq_coadjointOrbitForm_iff`), and the smooth homomorphism $`\varphi` pulls the
+left-invariant Kirillov form of $`\nu` back to that of $`\nu \circ d\varphi`
+({name}`Module.Dual.mpullback_leftInvariantKirillovForm`). When $`\mathfrak{g} = 0`, $`\varphi` need
+not be smooth, but then $`\nu = 0` and $`\nu \circ d\varphi = 0`, both orbits are points, and both
+KKS forms vanish ({name}`Module.Dual.coadjointOrbitForm_zero`).
 
-The two orbits have the same dimension, since `[ξ] ↦ [dφ ξ]` identifies their tangent models
-`𝔨 ⧸ 𝔨_{ν ∘ dφ}` and `𝔤 ⧸ 𝔤_ν`, and the differentials of `Φ` are injective, since `Φ` pulls the
-nondegenerate form `ω_ν` back to the nondegenerate form `ω_{ν ∘ dφ}`. So `Φ` is a local
-diffeomorphism.
+The two orbits have the same dimension, since $`[\xi] \mapsto [d\varphi(\xi)]` identifies their
+tangent models $`\mathfrak{k} / \mathfrak{k}_{\nu \circ d\varphi}` and
+$`\mathfrak{g} / \mathfrak{g}_{\nu}`, and the differentials of $`\Phi` are injective, since $`\Phi`
+pulls the nondegenerate form $`\omega_{\nu}` back to the nondegenerate form
+$`\omega_{\nu \circ d\varphi}`. So $`\Phi` is a local diffeomorphism.
 
-**Homomorphisms meeting every coset.** If moreover `φ` meets every coset of `G_ν`, for instance if
-`φ` is surjective, then `Φ` is bijective, hence a diffeomorphism
+*Homomorphisms meeting every coset.* If moreover $`\varphi` meets every coset of $`G_{\nu}`, for
+instance if $`\varphi` is surjective, then $`\Phi` is bijective, hence a diffeomorphism
 
-`K ⧸ K_{ν ∘ dφ} ≃ G ⧸ G_ν`
+$`K / K_{\nu \circ d\varphi} \simeq G / G_{\nu}`
 
-(`MonoidHom.coadjointOrbitDiffeomorph`), and a symplectomorphism of the Kirillov–Kostant–Souriau
-forms (`MonoidHom.mpullback_coadjointOrbitDiffeomorph_coadjointOrbitForm`). Besides surjective
-homomorphisms, this covers the inclusion of an open subgroup `H` with `H · G_ν = G`, that is, one
-meeting every coset of `G_ν`.
+({forward}`MonoidHom.coadjointOrbitDiffeomorph`), and a symplectomorphism of the
+Kirillov–Kostant–Souriau forms
+({forward}`MonoidHom.mpullback_coadjointOrbitDiffeomorph_coadjointOrbitForm`). Besides surjective
+homomorphisms, this covers the inclusion of an open subgroup $`H` with $`H \cdot G_{\nu} = G`, that
+is, one meeting every coset of $`G_{\nu}`.
 
 The main example of a surjective homomorphism with surjective differential is a covering
-homomorphism `K → G = K ⧸ Γ` by a discrete central subgroup `Γ`, such as `SU(2) → SO(3)`. Then
-`dφ` is bijective, the isotropy groups `K_{ν ∘ dφ} ⊇ Γ` and `G_ν` differ, but the coadjoint orbits
-are the same symplectic manifolds. Injectivity of `dφ` is not needed: the projection `G × L → G`
-of a product identifies the orbit of `(ν, 0)` with that of `ν`.
+homomorphism $`K \to G = K / \Gamma` by a discrete central subgroup $`\Gamma`, such as
+$`\operatorname{SU}(2) \to \operatorname{SO}(3)`. Then $`d\varphi` is bijective, the isotropy groups
+$`K_{\nu \circ d\varphi} \supseteq \Gamma` and $`G_{\nu}` differ, but the coadjoint orbits are the
+same symplectic manifolds. Injectivity of $`d\varphi` is not needed: the projection
+$`G \times L \to G` of a product identifies the orbit of $`(\nu, 0)` with that of $`\nu`.
 
 ## Main definitions
 
-* `MonoidHom.coadjointOrbitDiffeomorph`: the map `[k] ↦ [φ k]` as a diffeomorphism
-  `K ⧸ K_{ν ∘ dφ} ≃ G ⧸ G_ν`, for `φ` meeting every coset of `G_ν`.
+* {forward}`MonoidHom.coadjointOrbitDiffeomorph`: the map $`[k] \mapsto [\varphi k]` as a
+  diffeomorphism $`K / K_{\nu \circ d\varphi} \simeq G / G_{\nu}`, for $`\varphi` meeting every
+  coset of $`G_{\nu}`.
 
 ## Main results
 
-* `MonoidHom.contMDiff_coadjointOrbitQuotientMap`: the induced map of coadjoint orbits is smooth.
-* `MonoidHom.mpullback_coadjointOrbitQuotientMap_coadjointOrbitForm`: it pulls the KKS form of `ν`
-  back to the KKS form of `ν ∘ dφ`.
-* `MonoidHom.isLocalDiffeomorph_coadjointOrbitQuotientMap`: it is a local diffeomorphism.
-* `MonoidHom.mpullback_coadjointOrbitDiffeomorph_coadjointOrbitForm`: the diffeomorphism is a
-  symplectomorphism of the Kirillov–Kostant–Souriau forms.
-* `MonoidHom.orbitMap_coadjointOrbitDiffeomorph_comp_groupLieAlgebraMap`: it intertwines the orbit
-  maps into `𝔨*` and `𝔤*`.
+* {forward}`MonoidHom.contMDiff_coadjointOrbitQuotientMap`: the induced map of coadjoint orbits is
+  smooth.
+* {forward}`MonoidHom.mpullback_coadjointOrbitQuotientMap_coadjointOrbitForm`: it pulls the KKS form
+  of $`\nu` back to the KKS form of $`\nu \circ d\varphi`.
+* {forward}`MonoidHom.isLocalDiffeomorph_coadjointOrbitQuotientMap`: it is a local diffeomorphism.
+* {forward}`MonoidHom.mpullback_coadjointOrbitDiffeomorph_coadjointOrbitForm`: the diffeomorphism is
+  a symplectomorphism of the Kirillov–Kostant–Souriau forms.
+* {forward}`MonoidHom.orbitMap_coadjointOrbitDiffeomorph_comp_groupLieAlgebraMap`: it intertwines
+  the orbit maps into $`\mathfrak{k}^*` and $`\mathfrak{g}^*`.
 
 ## References
 
-* A. A. Kirillov, *Lectures on the Orbit Method*, Graduate Studies in Mathematics 64, AMS, 2004,
+* A. A. Kirillov, _Lectures on the Orbit Method_, Graduate Studies in Mathematics 64, AMS, 2004,
   Sections 1.1–1.2.
-* J. E. Marsden, T. S. Ratiu, *Introduction to Mechanics and Symmetry*, 2nd ed., Texts in Applied
+* J. E. Marsden, T. S. Ratiu, _Introduction to Mechanics and Symmetry_, 2nd ed., Texts in Applied
   Mathematics 17, Springer, 1999, Chapter 14.
 -/
 
@@ -107,13 +118,14 @@ variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensi
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [FiniteDimensional ℝ F] [J.Boundaryless]
   [LieGroup I ∞ G] [LieGroup J ∞ K] in
-/-- If the model space `E` of `G` is trivial, then `ν = 0`, so `ν ∘ dφ = 0`. -/
+/-- If the model space {lean}`E` of {lean}`G` is trivial, then $`\nu = 0`, so
+$`\nu \circ d\varphi = 0`. -/
 private theorem comp_groupLieAlgebraMap_eq_zero (hE : Subsingleton E) :
     ν.comp (φ.groupLieAlgebraMap J I).toLinearMap = 0 := by
   rw [Subsingleton.elim ν 0, LinearMap.zero_comp]
 
-/-- **The induced map of coadjoint orbits is smooth.** A surjective differential at the identity
-suffices: `φ` need not be smooth or surjective. -/
+/-- *The induced map of coadjoint orbits is smooth.* A surjective differential at the identity
+suffices: {lean}`φ` need not be smooth or surjective. -/
 theorem contMDiff_coadjointOrbitQuotientMap :
     ContMDiff
       𝓘(ℝ, Subgroup.QuotientModelSpace J ((coadjointRepresentation ℝ J K).stabilizer
@@ -133,8 +145,8 @@ theorem contMDiff_coadjointOrbitQuotientMap :
       · exact ν.isSubmersion_quotientMk_stabilizer_coadjointRepresentation.contMDiff.comp
           (contMDiff_of_surjective_groupLieAlgebraMap hdφ))
 
-/-- **The induced map of coadjoint orbits is symplectic**: it pulls the Kirillov–Kostant–Souriau
-form of `ν` back to the Kirillov–Kostant–Souriau form of `ν ∘ dφ`. -/
+/-- *The induced map of coadjoint orbits is symplectic*: it pulls the Kirillov–Kostant–Souriau
+form of {lean}`ν` back to the Kirillov–Kostant–Souriau form of $`\nu \circ d\varphi`. -/
 @[simp]
 theorem mpullback_coadjointOrbitQuotientMap_coadjointOrbitForm :
     SmoothForm.mpullback (φ.coadjointOrbitQuotientMap hdφ ν)
@@ -158,8 +170,9 @@ theorem mpullback_coadjointOrbitQuotientMap_coadjointOrbitForm :
 /-! ### The local diffeomorphism -/
 
 include hdφ in
-/-- The coadjoint orbits `K ⧸ K_{ν ∘ dφ}` and `G ⧸ G_ν` have the same dimension: `[ξ] ↦ [dφ ξ]`
-identifies their tangent models `𝔨 ⧸ 𝔨_{ν ∘ dφ}` and `𝔤 ⧸ 𝔤_ν`. -/
+/-- The coadjoint orbits $`K / K_{\nu \circ d\varphi}` and $`G / G_{\nu}` have the same dimension:
+$`[\xi] \mapsto [d\varphi(\xi)]` identifies their tangent models
+$`\mathfrak{k} / \mathfrak{k}_{\nu \circ d\varphi}` and $`\mathfrak{g} / \mathfrak{g}_{\nu}`. -/
 private theorem finrank_quotientModelSpace_eq :
     finrank ℝ (Subgroup.QuotientModelSpace J ((coadjointRepresentation ℝ J K).stabilizer
         (ν.comp (φ.groupLieAlgebraMap J I).toLinearMap))) =
@@ -178,8 +191,9 @@ private theorem finrank_quotientModelSpace_eq :
       (by rwa [ContMDiffMonoidMorphism.coe_groupLieAlgebraLieHom])
       (by rw [ContMDiffMonoidMorphism.toLinearMap_groupLieAlgebraLieHom])).finrank_eq
 
-/-- The differentials of the map `[k] ↦ [φ k]` of coadjoint orbits are injective: it pulls the
-nondegenerate KKS form `ω_ν` back to the nondegenerate KKS form `ω_{ν ∘ dφ}`. -/
+/-- The differentials of the map $`[k] \mapsto [\varphi k]` of coadjoint orbits are injective: it
+pulls the nondegenerate KKS form $`\omega_{\nu}` back to the nondegenerate KKS form
+$`\omega_{\nu \circ d\varphi}`. -/
 private theorem injective_mfderiv_coadjointOrbitQuotientMap
     (x : K ⧸ (coadjointRepresentation ℝ J K).stabilizer
       (ν.comp (φ.groupLieAlgebraMap J I).toLinearMap)) :
@@ -193,8 +207,8 @@ private theorem injective_mfderiv_coadjointOrbitQuotientMap
     (φ.mpullback_coadjointOrbitQuotientMap_coadjointOrbitForm hdφ ν ▸
       (Dual.isSymplectic_coadjointOrbitForm _).isNondegenerate)).2 x
 
-/-- **The induced map of coadjoint orbits is a local diffeomorphism.** A surjective differential at
-the identity suffices: `φ` need not be smooth or surjective. -/
+/-- *The induced map of coadjoint orbits is a local diffeomorphism.* A surjective differential at
+the identity suffices: {lean}`φ` need not be smooth or surjective. -/
 theorem isLocalDiffeomorph_coadjointOrbitQuotientMap :
     IsLocalDiffeomorph
       𝓘(ℝ, Subgroup.QuotientModelSpace J ((coadjointRepresentation ℝ J K).stabilizer
@@ -211,12 +225,14 @@ theorem isLocalDiffeomorph_coadjointOrbitQuotientMap :
 variable (hφ : Surjective
   ((QuotientGroup.mk : G → G ⧸ (coadjointRepresentation ℝ I G).stabilizer ν) ∘ φ))
 
-/-- **Coadjoint orbits along a homomorphism meeting every coset.** If the differential
-`dφ : 𝔨 → 𝔤` of `φ : K →* G` at the identity is surjective and `φ` meets every coset of `G_ν`, for
-instance if `φ` is surjective, then `[k] ↦ [φ k]` is a diffeomorphism from the coadjoint orbit
-`K ⧸ K_{ν ∘ dφ}` of `ν ∘ dφ ∈ 𝔨*` onto the coadjoint orbit `G ⧸ G_ν` of `ν ∈ 𝔤*`. It pulls the
-Kirillov–Kostant–Souriau form back to the Kirillov–Kostant–Souriau form
-(`MonoidHom.mpullback_coadjointOrbitDiffeomorph_coadjointOrbitForm`). -/
+/-- *Coadjoint orbits along a homomorphism meeting every coset.* If the differential
+$`d\varphi : \mathfrak{k} \to \mathfrak{g}` of {lean}`φ : K →* G` at the identity is surjective and
+{lean}`φ` meets every coset of $`G_{\nu}`, for instance if {lean}`φ` is surjective, then
+$`[k] \mapsto [\varphi k]` is a diffeomorphism from the coadjoint orbit
+$`K / K_{\nu \circ d\varphi}` of $`\nu \circ d\varphi \in \mathfrak{k}^*` onto the coadjoint orbit
+$`G / G_{\nu}` of $`\nu \in \mathfrak{g}^*`. It pulls the Kirillov–Kostant–Souriau form back to the
+Kirillov–Kostant–Souriau form
+({forward}`MonoidHom.mpullback_coadjointOrbitDiffeomorph_coadjointOrbitForm`). -/
 def coadjointOrbitDiffeomorph :
     Diffeomorph
       𝓘(ℝ, Subgroup.QuotientModelSpace J ((coadjointRepresentation ℝ J K).stabilizer
@@ -228,28 +244,29 @@ def coadjointOrbitDiffeomorph :
   (φ.isLocalDiffeomorph_coadjointOrbitQuotientMap hdφ ν).diffeomorphOfBijective
     (φ.bijective_coadjointOrbitQuotientMap hdφ ν hφ)
 
-/-- The diffeomorphism of coadjoint orbits is the map `[k] ↦ [φ k]` induced by `φ`. -/
+/-- The diffeomorphism of coadjoint orbits is the map $`[k] \mapsto [\varphi k]` induced by
+{lean}`φ`. -/
 theorem coe_coadjointOrbitDiffeomorph :
     ⇑(φ.coadjointOrbitDiffeomorph hdφ ν hφ) = φ.coadjointOrbitQuotientMap hdφ ν :=
   IsLocalDiffeomorph.coe_diffeomorphOfBijective _ _
 
-/-- The diffeomorphism of coadjoint orbits sends the coset `[k]` to the coset `[φ k]`. -/
+/-- The diffeomorphism of coadjoint orbits sends the coset $`[k]` to the coset {lean}`[φ k]`. -/
 @[simp]
 theorem coadjointOrbitDiffeomorph_mk (k : K) :
     φ.coadjointOrbitDiffeomorph hdφ ν hφ k =
       (φ k : G ⧸ (coadjointRepresentation ℝ I G).stabilizer ν) := by
   rw [coe_coadjointOrbitDiffeomorph, coadjointOrbitQuotientMap_mk]
 
-/-- The inverse of the diffeomorphism of coadjoint orbits sends the coset `[φ k]` to the coset
-`[k]`. -/
+/-- The inverse of the diffeomorphism of coadjoint orbits sends the coset {lean}`[φ k]` to the coset
+$`[k]`. -/
 @[simp]
 theorem coadjointOrbitDiffeomorph_symm_mk (k : K) :
     (φ.coadjointOrbitDiffeomorph hdφ ν hφ).symm
         (φ k : G ⧸ (coadjointRepresentation ℝ I G).stabilizer ν) = k := by
   rw [← φ.coadjointOrbitDiffeomorph_mk hdφ ν hφ k, Diffeomorph.symm_apply_apply]
 
-/-- The diffeomorphism of coadjoint orbits is equivariant along `φ`:
-`[φ (k k')] = φ k • [φ k']`. -/
+/-- The diffeomorphism of coadjoint orbits is equivariant along {lean}`φ`:
+$`[\varphi(k k')] = \varphi(k) \cdot [\varphi(k')]`. -/
 @[simp]
 theorem coadjointOrbitDiffeomorph_smul (k : K)
     (x : K ⧸ (coadjointRepresentation ℝ J K).stabilizer
@@ -258,9 +275,12 @@ theorem coadjointOrbitDiffeomorph_smul (k : K)
       φ k • φ.coadjointOrbitDiffeomorph hdφ ν hφ x := by
   rw [coe_coadjointOrbitDiffeomorph, coadjointOrbitQuotientMap_smul]
 
-/-- **The diffeomorphism of coadjoint orbits intertwines the orbit maps.** The image in `𝔨*` of a
-point `x` of the coadjoint orbit of `ν ∘ dφ` is the pullback along `dφ` of the image in `𝔤*` of the
-corresponding point of the coadjoint orbit of `ν`: `Ad*_k (ν ∘ dφ) = (Ad*_{φ k} ν) ∘ dφ`. -/
+/-- *The diffeomorphism of coadjoint orbits intertwines the orbit maps.* The image in
+$`\mathfrak{k}^*` of a point {lean}`x` of the coadjoint orbit of $`\nu \circ d\varphi` is the
+pullback along $`d\varphi` of the image in $`\mathfrak{g}^*` of the corresponding point of the
+coadjoint orbit of {lean}`ν`:
+$`\operatorname{Ad}^*_k (\nu \circ d\varphi) = (\operatorname{Ad}^*_{\varphi(k)} \nu) \circ d\varphi`.
+-/
 @[simp]
 theorem orbitMap_coadjointOrbitDiffeomorph_comp_groupLieAlgebraMap
     (x : K ⧸ (coadjointRepresentation ℝ J K).stabilizer
@@ -271,8 +291,8 @@ theorem orbitMap_coadjointOrbitDiffeomorph_comp_groupLieAlgebraMap
         (ν.comp (φ.groupLieAlgebraMap J I).toLinearMap) x := by
   rw [coe_coadjointOrbitDiffeomorph, orbitMap_coadjointOrbitQuotientMap_comp_groupLieAlgebraMap]
 
-/-- **The diffeomorphism of coadjoint orbits is a symplectomorphism.** It pulls the
-Kirillov–Kostant–Souriau form of `G ⧸ G_ν` back to that of `K ⧸ K_{ν ∘ dφ}`. -/
+/-- *The diffeomorphism of coadjoint orbits is a symplectomorphism.* It pulls the
+Kirillov–Kostant–Souriau form of $`G / G_{\nu}` back to that of $`K / K_{\nu \circ d\varphi}`. -/
 @[simp]
 theorem mpullback_coadjointOrbitDiffeomorph_coadjointOrbitForm :
     SmoothForm.mpullback (φ.coadjointOrbitDiffeomorph hdφ ν hφ)

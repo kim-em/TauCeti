@@ -8,112 +8,126 @@ module
 public import TauCeti.Geometry.Symplectic.Cotangent.Bundle.LatticeQuotient.Basic
 
 import Mathlib.Algebra.Group.Subgroup.Finsupp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The torus bundle of a lattice family in the cotangent bundle
 
-Let `B` be a manifold modelled on a finite-dimensional space and let `Λ x ≤ T*_x B` be a family of
-subgroups of its cotangent spaces. A **lattice frame** of `Λ` on a set `U`
-(`TauCeti.CotangentBundle.IsLatticeFrameOn`) is a family of one-forms `α i` whose covectors form a
-basis of `T*_x B` and span `Λ x` over `ℤ` at every point `x` of `U`. The family `Λ` is a **smooth
-lattice family** (`TauCeti.CotangentBundle.IsSmoothLatticeFamily`) when every point has an open
-neighbourhood carrying a lattice frame, and a **closed lattice family**
-(`TauCeti.CotangentBundle.IsClosedLatticeFamily`) when these local frames can be chosen closed on
-their domains. No global frame is assumed, so `Λ` may have nontrivial monodromy. The period lattice
-of a regular Lagrangian torus fibration, spanned near every point by the differentials of action
-coordinates, is the motivating example.
+Let $`B` be a manifold modelled on a finite-dimensional space and let $`\Lambda x \le T^*_x B` be a
+family of subgroups of its cotangent spaces. A *lattice frame* of $`\Lambda` on a set $`U`
+({forward}`TauCeti.CotangentBundle.IsLatticeFrameOn`) is a family of one-forms $`\alpha i` whose
+covectors form a basis of $`T^*_x B` and span $`\Lambda x` over $`\mathbb{Z}` at every point $`x` of
+$`U`. The family $`\Lambda` is a *smooth lattice family*
+({forward}`TauCeti.CotangentBundle.IsSmoothLatticeFamily`) when every point has an open
+neighbourhood carrying a lattice frame, and a *closed lattice family*
+({forward}`TauCeti.CotangentBundle.IsClosedLatticeFamily`) when these local frames can be chosen
+closed on their domains. No global frame is assumed, so $`\Lambda` may have nontrivial monodromy.
+The period lattice of a regular Lagrangian torus fibration, spanned near every point by the
+differentials of action coordinates, is the motivating example.
 
-This file constructs the **torus bundle** `T*B/Λ` (`TauCeti.CotangentBundle.TorusBundle Λ hΛ`), the
-quotient of `T*B` identifying two covectors over the same point that differ by an element of `Λ`.
-When `Λ` has a global frame of one-forms, this situation is also modelled by
-`TauCeti.CotangentBundle.LatticeQuotient`, an orbit space of a translation action of `ℤⁿ`, and the
-two models are identified by a diffeomorphism
-(`TauCeti.CotangentBundle.LatticeQuotient.diffeomorphTorusBundle`) respecting the symplectic forms.
-In general there is no such group action, and the quotient is built here from local data.
+This file constructs the *torus bundle* $`T\cdot B/\Lambda`
+({forward}`TauCeti.CotangentBundle.TorusBundle` applied to Λ and hΛ), the quotient of $`T\cdot B`
+identifying two covectors over the same point that differ by an element of $`\Lambda`. When
+$`\Lambda` has a global frame of one-forms, this situation is also modelled by
+{name}`TauCeti.CotangentBundle.LatticeQuotient`, an orbit space of a translation action of
+$`\mathbb{Z}^n`, and the two models are identified by a diffeomorphism
+({forward}`TauCeti.CotangentBundle.LatticeQuotient.diffeomorphTorusBundle`) respecting the
+symplectic forms. In general there is no such group action, and the quotient is built here from
+local data.
 
-* **Topology.** Near a point of the domain of a lattice frame `α`, two covectors have the same class
-  exactly when they are related by the fibre translation by an integer combination of the `α i`.
-  These translations are homeomorphisms of `T*B`, so the quotient map `T*B → T*B/Λ` is open
-  (`TauCeti.CotangentBundle.TorusBundle.isOpenMap_mk`). Reading covectors in the coordinates of a
-  frame, two covectors whose coordinates differ by less than `1 / 2` have distinct classes, so the
-  quotient map is a local homeomorphism
-  (`TauCeti.CotangentBundle.TorusBundle.isLocalHomeomorph_mk`). The integer vectors form a closed
-  subset of `ℝⁿ`, which makes `T*B/Λ` Hausdorff when `B` is, and it is second countable when `B`
-  is.
-* **Smooth structure.** The charts of `T*B/Λ` are local inverses of the quotient map followed by
-  charts of `T*B` (`IsLocalHomeomorph.chartedSpaceOfRightInverse`). The local translations by
-  lattice vectors are smooth local deck transformations of the quotient map, so these charts form
-  a smooth manifold and the quotient map is a local diffeomorphism
-  (`TauCeti.CotangentBundle.TorusBundle.isLocalDiffeomorph_mk`). The bundle projection descends to
-  a submersion `TauCeti.CotangentBundle.TorusBundle.proj : T*B/Λ → B`.
-* **Symplectic structure.** Translating the fibres of `T*B` by a one-form `β` pulls the canonical
-  symplectic form `ω = -dλ` back to `ω - π^* dβ`. So for a closed lattice family the local
-  translations by lattice vectors preserve `ω`, which is therefore basic for the quotient map and
-  descends to a symplectic form `TauCeti.CotangentBundle.TorusBundle.symplecticForm` on `T*B/Λ`,
-  the unique two-form pulling back to `ω`.
-* **The torus fibration.** Over the domain of a lattice frame, every class has a representative
-  whose coordinates lie in the unit cube. So the fibres of `T*B/Λ → B` are images of cubes, hence
-  connected, and the preimage of a compact set is covered by finitely many images of compact sets,
-  so the projection is proper. Its fibres are Lagrangian because the quotient map is a symplectic
-  local diffeomorphism and the fibres of `T*B → B` are Lagrangian. Hence `T*B/Λ → B` is a regular
-  Lagrangian torus fibration
-  (`TauCeti.CotangentBundle.TorusBundle.isLagrangianTorusFibration_proj`): the model torus bundle
-  of the lattice family `Λ`.
+* *Topology.* Near a point of the domain of a lattice frame $`\alpha`, two covectors have the same
+  class exactly when they are related by the fibre translation by an integer combination of the
+  $`\alpha i`. These translations are homeomorphisms of $`T\cdot B`, so the quotient map
+  $`T\cdot B \to T\cdot B/\Lambda` is open
+  ({forward}`TauCeti.CotangentBundle.TorusBundle.isOpenMap_mk`). Reading covectors in the
+  coordinates of a frame, two covectors whose coordinates differ by less than $`1 / 2` have distinct
+  classes, so the quotient map is a local homeomorphism
+  ({forward}`TauCeti.CotangentBundle.TorusBundle.isLocalHomeomorph_mk`). The integer vectors form a
+  closed subset of $`\mathbb{R}^n`, which makes $`T\cdot B/\Lambda` Hausdorff when $`B` is, and it
+  is second countable when $`B` is.
+* *Smooth structure.* The charts of $`T\cdot B/\Lambda` are local inverses of the quotient map
+  followed by charts of $`T\cdot B` ({name}`IsLocalHomeomorph.chartedSpaceOfRightInverse`). The
+  local translations by lattice vectors are smooth local deck transformations of the quotient map,
+  so these charts form a smooth manifold and the quotient map is a local diffeomorphism
+  ({forward}`TauCeti.CotangentBundle.TorusBundle.isLocalDiffeomorph_mk`). The bundle projection
+  descends to a submersion
+  {forward}`TauCeti.CotangentBundle.TorusBundle.proj` from $`T\cdot B/\Lambda` to $`B`.
+* *Symplectic structure.* Translating the fibres of $`T\cdot B` by a one-form $`\beta` pulls the
+  canonical symplectic form $`\omega = -d\lambda` back to $`\omega - \pi^* d\beta`. So for a closed
+  lattice family the local translations by lattice vectors preserve $`\omega`, which is therefore
+  basic for the quotient map and descends to a symplectic form
+  {forward}`TauCeti.CotangentBundle.TorusBundle.symplecticForm` on $`T\cdot B/\Lambda`, the unique
+  two-form pulling back to $`\omega`.
+* *The torus fibration.* Over the domain of a lattice frame, every class has a representative whose
+  coordinates lie in the unit cube. So the fibres of $`T\cdot B/\Lambda \to B` are images of cubes,
+  hence connected, and the preimage of a compact set is covered by finitely many images of compact
+  sets, so the projection is proper. Its fibres are Lagrangian because the quotient map is a
+  symplectic local diffeomorphism and the fibres of $`T\cdot B \to B` are Lagrangian. Hence
+  $`T\cdot B/\Lambda \to B` is a regular Lagrangian torus fibration
+  ({forward}`TauCeti.CotangentBundle.TorusBundle.isLagrangianTorusFibration_proj`): the model torus
+  bundle of the lattice family $`\Lambda`.
 
 ## Main definitions
 
-* `TauCeti.CotangentBundle.IsLatticeFrameOn Λ α U`: the one-forms `α i` are a lattice frame of `Λ`
-  on `U`.
-* `TauCeti.CotangentBundle.IsSmoothLatticeFamily ι Λ`,
-  `TauCeti.CotangentBundle.IsClosedLatticeFamily ι Λ`: `Λ` has local lattice frames, respectively
-  local lattice frames of closed one-forms.
-* `TauCeti.CotangentBundle.TorusBundle Λ hΛ`: the torus bundle `T*B/Λ`.
-* `TauCeti.CotangentBundle.TorusBundle.mk`, `TauCeti.CotangentBundle.TorusBundle.proj`: the
-  quotient map `T*B → T*B/Λ` and the projection `T*B/Λ → B`.
-* `TauCeti.CotangentBundle.TorusBundle.symplecticForm`: the descended symplectic form of a closed
-  lattice family.
-* `TauCeti.CotangentBundle.LatticeQuotient.diffeomorphTorusBundle`: the diffeomorphism between the
-  orbit space of a global frame and the torus bundle of the lattices it spans.
+* {forward}`TauCeti.CotangentBundle.IsLatticeFrameOn` applied to Λ, α and U: the one-forms
+  $`\alpha i` are a lattice frame of $`\Lambda` on $`U`.
+* {forward}`TauCeti.CotangentBundle.IsSmoothLatticeFamily` applied to ι and Λ,
+  {forward}`TauCeti.CotangentBundle.IsClosedLatticeFamily` applied to ι and Λ: $`\Lambda` has local
+  lattice frames, respectively local lattice frames of closed one-forms.
+* {forward}`TauCeti.CotangentBundle.TorusBundle` applied to Λ and hΛ: the torus bundle
+  $`T\cdot B/\Lambda`.
+* {forward}`TauCeti.CotangentBundle.TorusBundle.mk`,
+  {forward}`TauCeti.CotangentBundle.TorusBundle.proj`: the quotient map
+  $`T\cdot B \to T\cdot B/\Lambda` and the projection $`T\cdot B/\Lambda \to B`.
+* {forward}`TauCeti.CotangentBundle.TorusBundle.symplecticForm`: the descended symplectic form of a
+  closed lattice family.
+* {forward}`TauCeti.CotangentBundle.LatticeQuotient.diffeomorphTorusBundle`: the diffeomorphism
+  between the orbit space of a global frame and the torus bundle of the lattices it spans.
 
 ## Main results
 
-* `TauCeti.CotangentBundle.TorusBundle.mk_eq_mk_iff`: two covectors have the same class exactly
-  when they lie over the same point and differ by an element of `Λ`; over the domain of a lattice
-  frame, exactly when they differ by a lattice translation
-  (`TauCeti.CotangentBundle.TorusBundle.mk_eq_mk_iff_exists_latticeTranslate`), or when their
-  coordinate difference is an integer vector
-  (`TauCeti.CotangentBundle.TorusBundle.mk_eq_mk_iff_coord_sub_mem_range`).
-* `TauCeti.CotangentBundle.TorusBundle.isLocalHomeomorph_mk`: the quotient map is a local
-  homeomorphism; `T*B/Λ` is Hausdorff and second countable when `B` is.
-* `TauCeti.CotangentBundle.TorusBundle.isLocalDiffeomorph_mk`: `T*B/Λ` is a smooth manifold and the
-  quotient map is a local diffeomorphism. Hence a map descended to `T*B/Λ` is continuous or smooth
-  exactly when the map on `T*B` is (`TauCeti.CotangentBundle.TorusBundle.continuous_lift_iff`,
-  `TauCeti.CotangentBundle.TorusBundle.contMDiff_lift_iff`).
-* `TauCeti.CotangentBundle.IsClosedLatticeFamily.eventually_mextDerivₗ_eq_zero`: a one-form with
-  values in a closed lattice family is closed, being locally an integer combination of a lattice
-  frame of closed one-forms.
-* `TauCeti.CotangentBundle.TorusBundle.isSubmersionOfComplement_proj`,
-  `TauCeti.CotangentBundle.TorusBundle.isProperMap_proj`,
-  `TauCeti.CotangentBundle.TorusBundle.isCompact_proj_preimage_singleton`,
-  `TauCeti.CotangentBundle.TorusBundle.isConnected_proj_preimage_singleton`: the projection is a
-  proper submersion with compact connected fibres; over the domain of a lattice frame, each fibre is
-  the image of the unit cube (`TauCeti.CotangentBundle.TorusBundle.proj_preimage_singleton`).
-* `TauCeti.CotangentBundle.TorusBundle.mpullback_mk_symplecticForm`,
-  `TauCeti.CotangentBundle.TorusBundle.eq_symplecticForm_iff`,
-  `TauCeti.CotangentBundle.TorusBundle.isSymplectic_symplecticForm`: the descended form is the
-  unique two-form pulling back to `ω`, and it is symplectic.
-* `TauCeti.CotangentBundle.TorusBundle.isLagrangian_ker_mfderiv_proj`,
-  `TauCeti.CotangentBundle.TorusBundle.isLagrangianTorusFibration_proj`: the fibres are Lagrangian,
-  and `T*B/Λ → B` is a regular Lagrangian torus fibration.
-* `TauCeti.CotangentBundle.TorusBundle.isLagrangianMap_mk_comp_section_iff`: the section defined by
-  a one-form is Lagrangian exactly when the form is closed.
-* `TauCeti.CotangentBundle.LatticeQuotient.mpullback_diffeomorphTorusBundle_symplecticForm`: the
-  comparison diffeomorphism with the orbit space of a closed global frame is symplectic.
+* {forward}`TauCeti.CotangentBundle.TorusBundle.mk_eq_mk_iff`: two covectors have the same class
+  exactly when they lie over the same point and differ by an element of $`\Lambda`; over the domain
+  of a lattice frame, exactly when they differ by a lattice translation
+  ({forward}`TauCeti.CotangentBundle.TorusBundle.mk_eq_mk_iff_exists_latticeTranslate`), or when
+  their coordinate difference is an integer vector
+  ({forward}`TauCeti.CotangentBundle.TorusBundle.mk_eq_mk_iff_coord_sub_mem_range`).
+* {forward}`TauCeti.CotangentBundle.TorusBundle.isLocalHomeomorph_mk`: the quotient map is a local
+  homeomorphism; $`T\cdot B/\Lambda` is Hausdorff and second countable when $`B` is.
+* {forward}`TauCeti.CotangentBundle.TorusBundle.isLocalDiffeomorph_mk`: $`T\cdot B/\Lambda` is a
+  smooth manifold and the quotient map is a local diffeomorphism. Hence a map descended to
+  $`T\cdot B/\Lambda` is continuous or smooth exactly when the map on $`T\cdot B` is
+  ({forward}`TauCeti.CotangentBundle.TorusBundle.continuous_lift_iff`,
+  {forward}`TauCeti.CotangentBundle.TorusBundle.contMDiff_lift_iff`).
+* {forward}`TauCeti.CotangentBundle.IsClosedLatticeFamily.eventually_mextDerivₗ_eq_zero`: a one-form
+  with values in a closed lattice family is closed, being locally an integer combination of a
+  lattice frame of closed one-forms.
+* {forward}`TauCeti.CotangentBundle.TorusBundle.isSubmersionOfComplement_proj`,
+  {forward}`TauCeti.CotangentBundle.TorusBundle.isProperMap_proj`,
+  {forward}`TauCeti.CotangentBundle.TorusBundle.isCompact_proj_preimage_singleton`,
+  {forward}`TauCeti.CotangentBundle.TorusBundle.isConnected_proj_preimage_singleton`: the projection
+  is a proper submersion with compact connected fibres; over the domain of a lattice frame, each
+  fibre is the image of the unit cube
+  ({forward}`TauCeti.CotangentBundle.TorusBundle.proj_preimage_singleton`).
+* {forward}`TauCeti.CotangentBundle.TorusBundle.mpullback_mk_symplecticForm`,
+  {forward}`TauCeti.CotangentBundle.TorusBundle.eq_symplecticForm_iff`,
+  {forward}`TauCeti.CotangentBundle.TorusBundle.isSymplectic_symplecticForm`: the descended form is
+  the unique two-form pulling back to $`\omega`, and it is symplectic.
+* {forward}`TauCeti.CotangentBundle.TorusBundle.isLagrangian_ker_mfderiv_proj`,
+  {forward}`TauCeti.CotangentBundle.TorusBundle.isLagrangianTorusFibration_proj`: the fibres are
+  Lagrangian, and $`T\cdot B/\Lambda \to B` is a regular Lagrangian torus fibration.
+* {forward}`TauCeti.CotangentBundle.TorusBundle.isLagrangianMap_mk_comp_section_iff`: the section
+  defined by a one-form is Lagrangian exactly when the form is closed.
+* {forward}`TauCeti.CotangentBundle.LatticeQuotient.mpullback_diffeomorphTorusBundle_symplecticForm`:
+  the comparison diffeomorphism with the orbit space of a closed global frame is symplectic.
 
 ## References
 
-* J. J. Duistermaat, *On global action-angle coordinates*, Comm. Pure Appl. Math. 33 (1980),
-  687–706, Section 2 (the period lattice `Λ ⊂ T*B` and the torus bundle `T*B/Λ`).
+* J. J. Duistermaat, _On global action-angle coordinates_, Comm. Pure Appl. Math. 33 (1980),
+  687–706, Section 2 (the period lattice $`\Lambda \subset T\cdot B` and the torus bundle
+  $`T\cdot B/\Lambda`).
 -/
 
 public section
@@ -133,48 +147,48 @@ variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSp
 
 /-! ### Lattice families -/
 
-/-- The one-forms `α i` are a **lattice frame** of the family of subgroups `Λ x ≤ T*_x B` on the
-set `U`: their covectors form a basis of `T*_x B` at every point `x` of `U`, and they span `Λ x`
-over `ℤ`. -/
+/-- The one-forms $`\alpha i` are a *lattice frame* of the family of subgroups
+$`\Lambda x \le T^*_x B` on the set {lean}`U`: their covectors form a basis of $`T^*_x B` at every
+point $`x` of {lean}`U`, and they span $`\Lambda x` over $`\mathbb{Z}`. -/
 structure IsLatticeFrameOn (Λ : ∀ x : B, AddSubgroup (TangentSpace I x →L[ℝ] ℝ))
     (α : ι → SmoothForm I B ℝ 1) (U : Set B) : Prop where
-  /-- The covectors of the `α i` form a smooth frame of `T*B` over `U`. -/
+  /-- The covectors of the $`\alpha i` form a smooth frame of $`T\cdot B` over {lean}`U`. -/
   isLocalFrameOn :
     IsLocalFrameOn I (E →L[ℝ] ℝ) ∞ (fun i x ↦ SmoothForm.degreeOneEquiv (α i) x) U
-  /-- At every point of `U`, the subgroup `Λ x` is spanned over `ℤ` by the covectors of the
-  `α i`. -/
+  /-- At every point of {lean}`U`, the subgroup {lean}`Λ x` is spanned over $`\mathbb{Z}` by the
+  covectors of the $`\alpha i`. -/
   eq_closure {x : B} (hx : x ∈ U) :
     Λ x = AddSubgroup.closure (range fun i ↦ SmoothForm.degreeOneEquiv (α i) x)
 
 variable (ι) in
-/-- **Smooth lattice families.** A family of subgroups `Λ x ≤ T*_x B` is a smooth lattice family,
-with frames indexed by `ι`, when every point of `B` has an open neighbourhood on which `Λ` has a
-lattice frame: there `Λ` is the integer span of a smooth coframe. -/
+/-- *Smooth lattice families.* A family of subgroups $`\Lambda x \le T^*_x B` is a smooth lattice
+family, with frames indexed by {lean}`ι`, when every point of {lean}`B` has an open neighbourhood on
+which {lean}`Λ` has a lattice frame: there {lean}`Λ` is the integer span of a smooth coframe. -/
 def IsSmoothLatticeFamily (Λ : ∀ x : B, AddSubgroup (TangentSpace I x →L[ℝ] ℝ)) : Prop :=
   ∀ x : B, ∃ U : Set B, IsOpen U ∧ x ∈ U ∧ ∃ α : ι → SmoothForm I B ℝ 1, IsLatticeFrameOn Λ α U
 
 variable (ι) in
-/-- **Closed lattice families.** A family of subgroups `Λ x ≤ T*_x B` is a closed lattice family,
-with frames indexed by `ι`, when every point of `B` has an open neighbourhood on which `Λ` has a
-lattice frame of one-forms that are closed there. The period lattice of a regular Lagrangian torus
-fibration, spanned near every point by the differentials of action coordinates, is the motivating
-example. -/
+/-- *Closed lattice families.* A family of subgroups $`\Lambda x \le T^*_x B` is a closed lattice
+family, with frames indexed by {lean}`ι`, when every point of {lean}`B` has an open neighbourhood on
+which {lean}`Λ` has a lattice frame of one-forms that are closed there. The period lattice of a
+regular Lagrangian torus fibration, spanned near every point by the differentials of action
+coordinates, is the motivating example. -/
 def IsClosedLatticeFamily (Λ : ∀ x : B, AddSubgroup (TangentSpace I x →L[ℝ] ℝ)) : Prop :=
   ∀ x : B, ∃ U : Set B, IsOpen U ∧ x ∈ U ∧ ∃ α : ι → SmoothForm I B ℝ 1,
     IsLatticeFrameOn Λ α U ∧ ∀ i, ∀ y ∈ U, (mextDerivₗ I 1 (α i)).val y = 0
 
 variable {Λ : ∀ x : B, AddSubgroup (TangentSpace I x →L[ℝ] ℝ)}
 
-/-- A family of subgroups `Λ x ≤ T*_x B` is a smooth lattice family exactly when every point of
-`B` has an open neighbourhood on which `Λ` has a lattice frame. -/
+/-- A family of subgroups $`\Lambda x \le T^*_x B` is a smooth lattice family exactly when every
+point of {lean}`B` has an open neighbourhood on which {lean}`Λ` has a lattice frame. -/
 theorem isSmoothLatticeFamily_iff :
     IsSmoothLatticeFamily ι Λ ↔ ∀ x : B, ∃ U : Set B, IsOpen U ∧ x ∈ U ∧
       ∃ α : ι → SmoothForm I B ℝ 1, IsLatticeFrameOn Λ α U :=
   Iff.rfl
 
-/-- A family of subgroups `Λ x ≤ T*_x B` is a closed lattice family exactly when every point of
-`B` has an open neighbourhood on which `Λ` has a lattice frame of one-forms that are closed
-there. -/
+/-- A family of subgroups $`\Lambda x \le T^*_x B` is a closed lattice family exactly when every
+point of {lean}`B` has an open neighbourhood on which {lean}`Λ` has a lattice frame of one-forms
+that are closed there. -/
 theorem isClosedLatticeFamily_iff :
     IsClosedLatticeFamily ι Λ ↔ ∀ x : B, ∃ U : Set B, IsOpen U ∧ x ∈ U ∧
       ∃ α : ι → SmoothForm I B ℝ 1,
@@ -193,23 +207,24 @@ variable {α : ι → SmoothForm I B ℝ 1}
   (hα : IsLocalFrameOn I (E →L[ℝ] ℝ) ∞ (fun i x ↦ SmoothForm.degreeOneEquiv (α i) x) univ)
 include hα
 
-/-- One-forms `α i` which form a frame of `T*B` at every point are a lattice frame, on all of `B`,
-of the lattices they span over `ℤ`. -/
+/-- One-forms $`\alpha i` which form a frame of $`T\cdot B` at every point are a lattice frame, on
+all of {lean}`B`, of the lattices they span over $`\mathbb{Z}`. -/
 theorem isLatticeFrameOn_closure_range :
     IsLatticeFrameOn (fun x ↦ AddSubgroup.closure (range fun i ↦ SmoothForm.degreeOneEquiv (α i) x))
       α univ :=
   ⟨hα, fun _ ↦ rfl⟩
 
-/-- **Lattices spanned by a global coframe.** One-forms `α i` which form a frame of `T*B` at every
-point span a smooth lattice family over `ℤ`. This is the situation modelled by
-`TauCeti.CotangentBundle.LatticeQuotient`, an orbit space of a translation action of `ℤ^ι`. -/
+/-- *Lattices spanned by a global coframe.* One-forms $`\alpha i` which form a frame of $`T\cdot B`
+at every point span a smooth lattice family over $`\mathbb{Z}`. This is the situation modelled by
+{name}`TauCeti.CotangentBundle.LatticeQuotient`, an orbit space of a translation action of
+$`\mathbb{Z}^{\iota}`. -/
 theorem isSmoothLatticeFamily_closure_range :
     IsSmoothLatticeFamily ι fun x ↦
       AddSubgroup.closure (range fun i ↦ SmoothForm.degreeOneEquiv (α i) x) := fun _ ↦
   ⟨univ, isOpen_univ, mem_univ _, α, isLatticeFrameOn_closure_range hα⟩
 
-/-- **Lattices spanned by a global closed coframe.** One-forms `α i` which are closed and form a
-frame of `T*B` at every point span a closed lattice family over `ℤ`. -/
+/-- *Lattices spanned by a global closed coframe.* One-forms $`\alpha i` which are closed and form a
+frame of $`T\cdot B` at every point span a closed lattice family over $`\mathbb{Z}`. -/
 theorem isClosedLatticeFamily_closure_range (hclosed : ∀ i, (α i).IsClosed) :
     IsClosedLatticeFamily ι fun x ↦
       AddSubgroup.closure (range fun i ↦ SmoothForm.degreeOneEquiv (α i) x) := fun _ ↦
@@ -221,8 +236,8 @@ end GlobalFrame
 /-! ### The quotient -/
 
 variable (Λ) in
-/-- The relation on `T*B` identifying two covectors over the same point which differ by an element
-of `Λ` there. -/
+/-- The relation on $`T\cdot B` identifying two covectors over the same point which differ by an
+element of {lean}`Λ` there. -/
 def latticeSetoid : Setoid (CotangentBundle I B) where
   r z w := ∃ p ∈ Λ w.proj, z = ⟨w.proj, w.snd + p⟩
   iseqv := by
@@ -233,8 +248,9 @@ def latticeSetoid : Setoid (CotangentBundle I B) where
       exact ⟨q + p, add_mem hq hp, by simp [add_assoc]⟩
 
 variable (Λ) in
-/-- **The torus bundle `T*B/Λ`** of a smooth lattice family `Λ`: the quotient of the cotangent
-bundle identifying two covectors over the same point which differ by an element of `Λ`. -/
+/-- *The torus bundle $`T\cdot B/\Lambda`* of a smooth lattice family {lean}`Λ`: the quotient of the
+cotangent bundle identifying two covectors over the same point which differ by an element of
+{lean}`Λ`. -/
 def TorusBundle (_hΛ : IsSmoothLatticeFamily ι Λ) : Type _ :=
   Quotient (latticeSetoid Λ)
 
@@ -245,33 +261,33 @@ variable (hΛ : IsSmoothLatticeFamily ι Λ)
 instance : TopologicalSpace (TorusBundle Λ hΛ) :=
   inferInstanceAs (TopologicalSpace (Quotient (latticeSetoid Λ)))
 
-/-- The class in `T*B/Λ` of a covector. -/
+/-- The class in $`T\cdot B/\Lambda` of a covector. -/
 def mk (z : CotangentBundle I B) : TorusBundle Λ hΛ := Quotient.mk _ z
 
-/-- Every point of `T*B/Λ` is the class of a covector. -/
+/-- Every point of $`T\cdot B/\Lambda` is the class of a covector. -/
 theorem mk_surjective : Surjective (mk hΛ) := Quotient.mk_surjective
 
-/-- A chosen covector in each class of `T*B/Λ`. -/
+/-- A chosen covector in each class of $`T\cdot B/\Lambda`. -/
 def out (y : TorusBundle Λ hΛ) : CotangentBundle I B := Quotient.out y
 
-/-- The chosen covector of a point of `T*B/Λ` lies in that class. -/
+/-- The chosen covector of a point of $`T\cdot B/\Lambda` lies in that class. -/
 @[simp]
 theorem mk_out (y : TorusBundle Λ hΛ) : mk hΛ (out hΛ y) = y := Quotient.out_eq y
 
-/-- The quotient map `T*B → T*B/Λ` is a quotient map. -/
+/-- The quotient map $`T\cdot B \to T\cdot B/\Lambda` is a quotient map. -/
 theorem isQuotientMap_mk : IsQuotientMap (mk hΛ) := isQuotientMap_quotient_mk'
 
-/-- The quotient map `T*B → T*B/Λ` is continuous. -/
+/-- The quotient map $`T\cdot B \to T\cdot B/\Lambda` is continuous. -/
 theorem continuous_mk : Continuous (mk hΛ) := continuous_quot_mk
 
-/-- Two covectors have the same class in `T*B/Λ` exactly when they lie over the same point and
-differ by an element of `Λ` there. -/
+/-- Two covectors have the same class in $`T\cdot B/\Lambda` exactly when they lie over the same
+point and differ by an element of {lean}`Λ` there. -/
 theorem mk_eq_mk_iff {z w : CotangentBundle I B} :
     mk hΛ z = mk hΛ w ↔ ∃ p ∈ Λ w.proj, z = ⟨w.proj, w.snd + p⟩ :=
   Quotient.eq
 
-/-- Two covectors over the same point have the same class in `T*B/Λ` exactly when their
-difference lies in `Λ`. -/
+/-- Two covectors over the same point have the same class in $`T\cdot B/\Lambda` exactly when their
+difference lies in {lean}`Λ`. -/
 theorem mk_mk_eq_mk_mk_iff {x : B} {p q : TangentSpace I x →L[ℝ] ℝ} :
     mk hΛ ⟨x, p⟩ = mk hΛ ⟨x, q⟩ ↔ p - q ∈ Λ x := by
   rw [mk_eq_mk_iff]
@@ -288,8 +304,8 @@ theorem proj_eq_of_mk_eq_mk {z w : CotangentBundle I B} (h : mk hΛ z = mk hΛ w
   obtain ⟨p, -, rfl⟩ := (mk_eq_mk_iff hΛ).mp h
   rfl
 
-/-- **Induction principle for `T*B/Λ`**: a property of the points of `T*B/Λ` holds as soon as
-it holds for the class of every covector. -/
+/-- *Induction principle for $`T\cdot B/\Lambda`*: a property of the points of $`T\cdot B/\Lambda`
+holds as soon as it holds for the class of every covector. -/
 @[elab_as_elim]
 theorem ind {motive : TorusBundle Λ hΛ → Prop} (h : ∀ z, motive (mk hΛ z))
     (y : TorusBundle Λ hΛ) : motive y :=
@@ -301,32 +317,33 @@ section Lift
 
 variable {X : Sort*} (f : CotangentBundle I B → X) (hf : ∀ z w, mk hΛ z = mk hΛ w → f z = f w)
 
-/-- The map `T*B/Λ → X` descended from a map `f : T*B → X` taking equal values on covectors with
-the same class. -/
+/-- The map $`T\cdot B/\Lambda \to X` descended from a map $`f : T\cdot B \to X` taking equal values
+on covectors with the same class. -/
 def lift : TorusBundle Λ hΛ → X :=
   Quotient.lift f fun z w h ↦ hf z w (Quotient.sound h)
 
-/-- The descended map sends the class of a covector to the value of `f` at that covector. -/
+/-- The descended map sends the class of a covector to the value of {lean}`f` at that covector. -/
 @[simp]
 theorem lift_mk (z : CotangentBundle I B) : lift hΛ f hf (mk hΛ z) = f z := (rfl)
 
-/-- The descended map lifts `f` through the quotient map. -/
+/-- The descended map lifts {lean}`f` through the quotient map. -/
 theorem lift_comp_mk : lift hΛ f hf ∘ mk hΛ = f := (rfl)
 
-/-- The descended map is the only map whose composite with the quotient map is `f`. -/
+/-- The descended map is the only map whose composite with the quotient map is {lean}`f`. -/
 theorem lift_unique {g : TorusBundle Λ hΛ → X} (hg : g ∘ mk hΛ = f) : g = lift hΛ f hf :=
   funext fun y ↦ ind hΛ (motive := fun y ↦ g y = lift hΛ f hf y) (fun z ↦ congrFun hg z) y
 
 end Lift
 
-/-- A map descended to `T*B/Λ` is continuous exactly when the map on `T*B` is. -/
+/-- A map descended to $`T\cdot B/\Lambda` is continuous exactly when the map on $`T\cdot B` is. -/
 theorem continuous_lift_iff {X : Type*} [TopologicalSpace X] {f : CotangentBundle I B → X}
     {hf : ∀ z w, mk hΛ z = mk hΛ w → f z = f w} : Continuous (lift hΛ f hf) ↔ Continuous f :=
   (isQuotientMap_mk hΛ).continuous_iff
 
 /-! ### The projection to the base -/
 
-/-- The projection `T*B/Λ → B`, descended from the bundle projection `T*B → B`. -/
+/-- The projection $`T\cdot B/\Lambda \to B`, descended from the bundle projection
+$`T\cdot B \to B`. -/
 def proj : TorusBundle Λ hΛ → B :=
   lift hΛ TotalSpace.proj fun _ _ ↦ proj_eq_of_mk_eq_mk hΛ
 
@@ -334,7 +351,7 @@ def proj : TorusBundle Λ hΛ → B :=
 @[simp]
 theorem proj_mk (z : CotangentBundle I B) : proj hΛ (mk hΛ z) = z.proj := (rfl)
 
-/-- The projection `T*B/Λ → B` lifts the bundle projection of `T*B`. -/
+/-- The projection $`T\cdot B/\Lambda \to B` lifts the bundle projection of $`T\cdot B`. -/
 theorem proj_comp_mk : proj hΛ ∘ mk hΛ = TotalSpace.proj := (rfl)
 
 end TorusBundle
@@ -349,8 +366,8 @@ namespace IsLatticeFrameOn
 
 variable {α : ι → SmoothForm I B ℝ 1} {U : Set B}
 
-/-- At a point of the domain of a lattice frame, the elements of `Λ` are the integer combinations
-of the frame. -/
+/-- At a point of the domain of a lattice frame, the elements of {lean}`Λ` are the integer
+combinations of the frame. -/
 theorem mem_iff (hα : IsLatticeFrameOn Λ α U) {x : B} (hx : x ∈ U)
     {p : TangentSpace I x →L[ℝ] ℝ} :
     p ∈ Λ x ↔ ∃ k : ι → ℤ, p = ∑ i, (k i : ℝ) • SmoothForm.degreeOneEquiv (α i) x := by
@@ -365,16 +382,16 @@ variable (hΛ : IsSmoothLatticeFamily ι Λ)
 
 variable {α : ι → SmoothForm I B ℝ 1} {U : Set B}
 
-/-- Over the domain of a lattice frame `α`, translating a covector by an integer combination of the
-`α i` does not change its class in `T*B/Λ`. -/
+/-- Over the domain of a lattice frame {lean}`α`, translating a covector by an integer combination
+of the $`\alpha i` does not change its class in $`T\cdot B/\Lambda`. -/
 theorem mk_latticeTranslate (hα : IsLatticeFrameOn Λ α U) {z : CotangentBundle I B}
     (hz : z.proj ∈ U) (k : ι → ℤ) : mk hΛ (latticeTranslate α k z) = mk hΛ z := by
   rw [latticeTranslate_apply, mk_eq_mk_iff]
   exact ⟨_, (hα.mem_iff hz).mpr ⟨k, rfl⟩, rfl⟩
 
-/-- **The quotient relation in a lattice frame.** Over the domain of a lattice frame `α`, two
-covectors have the same class in `T*B/Λ` exactly when one is the translate of the other by an
-integer combination of the `α i`. -/
+/-- *The quotient relation in a lattice frame.* Over the domain of a lattice frame {lean}`α`, two
+covectors have the same class in $`T\cdot B/\Lambda` exactly when one is the translate of the other
+by an integer combination of the $`\alpha i`. -/
 theorem mk_eq_mk_iff_exists_latticeTranslate (hα : IsLatticeFrameOn Λ α U)
     {z w : CotangentBundle I B} (hw : w.proj ∈ U) :
     mk hΛ z = mk hΛ w ↔ ∃ k : ι → ℤ, z = latticeTranslate α k w := by
@@ -383,9 +400,9 @@ theorem mk_eq_mk_iff_exists_latticeTranslate (hα : IsLatticeFrameOn Λ α U)
   obtain ⟨k, rfl⟩ := (hα.mem_iff hw).mp hp
   exact ⟨k, (latticeTranslate_apply α k w).symm⟩
 
-/-- Near a covector over the open domain of a lattice frame `α`, the quotient map `T*B → T*B/Λ`
-factors through the translation by an integer combination of the `α i`: these translations are
-local deck transformations of the quotient map. -/
+/-- Near a covector over the open domain of a lattice frame {lean}`α`, the quotient map
+$`T\cdot B \to T\cdot B/\Lambda` factors through the translation by an integer combination of the
+$`\alpha i`: these translations are local deck transformations of the quotient map. -/
 theorem mk_comp_latticeTranslate_eventuallyEq (hα : IsLatticeFrameOn Λ α U) (hU : IsOpen U)
     {z : CotangentBundle I B} (hz : z.proj ∈ U) (k : ι → ℤ) :
     mk hΛ ∘ latticeTranslate α k =ᶠ[𝓝 z] mk hΛ := by
@@ -404,9 +421,9 @@ namespace TorusBundle
 
 variable (hΛ : IsSmoothLatticeFamily ι Λ)
 
-/-- **The quotient relation in coordinates.** Over the domain of a lattice frame, two covectors over
-the same point have the same class in `T*B/Λ` exactly when their coordinate difference in the frame
-is an integer vector. -/
+/-- *The quotient relation in coordinates.* Over the domain of a lattice frame, two covectors over
+the same point have the same class in $`T\cdot B/\Lambda` exactly when their coordinate difference
+in the frame is an integer vector. -/
 theorem mk_eq_mk_iff_coord_sub_mem_range {α : ι → SmoothForm I B ℝ 1} {U : Set B}
     (hα : IsLatticeFrameOn Λ α U) {z w : CotangentBundle I B} (hz : z.proj = w.proj)
     (hw : w.proj ∈ U) :
@@ -432,11 +449,11 @@ theorem mk_eq_mk_iff_coord_sub_mem_range {α : ι → SmoothForm I B ℝ 1} {U :
     rw [mk_eq_mk_iff]
     exact ⟨_, (hα.mem_iff hw).mpr ⟨k, rfl⟩, by rw [hu]⟩
 
-/-! ### The topology of `T*B/Λ` -/
+/-! ### The topology of $`T\cdot B/\Lambda` -/
 
-/-- The quotient map `T*B → T*B/Λ` is open: the set of translates of an open set by lattice vectors
-is open, since near every point the translations by the integer combinations of a lattice frame
-are homeomorphisms. -/
+/-- The quotient map $`T\cdot B \to T\cdot B/\Lambda` is open: the set of translates of an open set
+by lattice vectors is open, since near every point the translations by the integer combinations of a
+lattice frame are homeomorphisms. -/
 theorem isOpenMap_mk : IsOpenMap (mk hΛ) := by
   have := Fintype.ofFinite ι
   intro V hV
@@ -450,7 +467,7 @@ theorem isOpenMap_mk : IsOpenMap (mk hΛ) := by
   rintro _ ⟨v, ⟨hvV, hvU⟩, rfl⟩
   exact ⟨v, hvV, (mk_latticeTranslate hΛ hα hvU k).symm⟩
 
-/-- The quotient map `T*B → T*B/Λ` is an open quotient map. -/
+/-- The quotient map $`T\cdot B \to T\cdot B/\Lambda` is an open quotient map. -/
 theorem isOpenQuotientMap_mk : IsOpenQuotientMap (mk hΛ) :=
   ⟨mk_surjective hΛ, continuous_mk hΛ, isOpenMap_mk hΛ⟩
 
@@ -458,9 +475,9 @@ section Topology
 
 variable [FiniteDimensional ℝ E]
 
-/-- **The quotient map `T*B → T*B/Λ` is a local homeomorphism.** Near a covector over the domain of
-a lattice frame, the covectors whose coordinates differ from its coordinates by less than `1 / 2`
-have pairwise distinct classes. -/
+/-- *The quotient map $`T\cdot B \to T\cdot B/\Lambda` is a local homeomorphism.* Near a covector
+over the domain of a lattice frame, the covectors whose coordinates differ from its coordinates by
+less than $`1 / 2` have pairwise distinct classes. -/
 theorem isLocalHomeomorph_mk : IsLocalHomeomorph (mk hΛ) := by
   have := Fintype.ofFinite ι
   refine isLocalHomeomorph_iff_isOpenEmbedding_restrict.mpr fun z ↦ ?_
@@ -485,9 +502,9 @@ theorem isLocalHomeomorph_mk : IsLocalHomeomorph (mk hΛ) := by
   obtain rfl : k = 0 := funext hk
   simp [latticeTranslate_apply]
 
-/-- **`T*B/Λ` is Hausdorff.** Two covectors over distinct points are separated by the projection;
-over a common point of the domain of a lattice frame, their classes are distinct exactly when their
-coordinate difference avoids the closed set of integer vectors. -/
+/-- *$`T\cdot B/\Lambda` is Hausdorff.* Two covectors over distinct points are separated by the
+projection; over a common point of the domain of a lattice frame, their classes are distinct exactly
+when their coordinate difference avoids the closed set of integer vectors. -/
 instance [T2Space B] : T2Space (TorusBundle Λ hΛ) := by
   have := Fintype.ofFinite ι
   rw [t2Space_iff_of_isOpenQuotientMap (isOpenQuotientMap_mk hΛ), ← isOpen_compl_iff,
@@ -519,7 +536,7 @@ instance [T2Space B] : T2Space (TorusBundle Λ hΛ) := by
     simp only [mem_ofPred_eq] at heq
     exact hdisj.notMem_of_mem_left ha' (proj_eq_of_mk_eq_mk hΛ heq ▸ hb')
 
-/-- `T*B/Λ` is second countable when `B` is. -/
+/-- $`T\cdot B/\Lambda` is second countable when {lean}`B` is. -/
 instance [SecondCountableTopology B] : SecondCountableTopology (TorusBundle Λ hΛ) :=
   have : SecondCountableTopology (CotangentBundle I B) :=
     inferInstanceAs (SecondCountableTopology (TotalSpace (E →L[ℝ] ℝ) _))
@@ -533,15 +550,15 @@ section Manifold
 
 variable [FiniteDimensional ℝ E]
 
-/-- The charts of `T*B/Λ`: a local inverse of the quotient map `T*B → T*B/Λ`, followed by a chart
-of `T*B`. -/
+/-- The charts of $`T\cdot B/\Lambda`: a local inverse of the quotient map
+$`T\cdot B \to T\cdot B/\Lambda`, followed by a chart of $`T\cdot B`. -/
 instance : ChartedSpace (ModelProd H (E →L[ℝ] ℝ)) (TorusBundle Λ hΛ) :=
   (isLocalHomeomorph_mk hΛ).chartedSpaceOfRightInverse (mk_out hΛ)
 
 omit [FiniteDimensional ℝ E] in
-/-- The quotient map `T*B → T*B/Λ` has smooth local deck transformations: two covectors with the
-same class differ by an integer combination of a lattice frame near the first, and the translation
-by that combination is smooth and commutes with the quotient map nearby. -/
+/-- The quotient map $`T\cdot B \to T\cdot B/\Lambda` has smooth local deck transformations: two
+covectors with the same class differ by an integer combination of a lattice frame near the first,
+and the translation by that combination is smooth and commutes with the quotient map nearby. -/
 private theorem contMDiffTransitions_mk :
     ContMDiffTransitions (I.prod 𝓘(ℝ, E →L[ℝ] ℝ)) ∞ (mk hΛ) := by
   intro z w h
@@ -551,28 +568,28 @@ private theorem contMDiffTransitions_mk :
   exact ⟨latticeTranslate α k, hk.symm, (latticeTranslate α k).contMDiff.contMDiffAt,
     mk_comp_latticeTranslate_eventuallyEq hΛ hα hU hzU k⟩
 
-/-- **`T*B/Λ` is a smooth manifold**, modelled on the model of `T*B`. -/
+/-- *$`T\cdot B/\Lambda` is a smooth manifold*, modelled on the model of $`T\cdot B`. -/
 instance : IsManifold (I.prod 𝓘(ℝ, E →L[ℝ] ℝ)) ∞ (TorusBundle Λ hΛ) :=
   (isLocalHomeomorph_mk hΛ).isManifold_of_rightInverse (mk_out hΛ) (contMDiffTransitions_mk hΛ)
 
-/-- The quotient map `T*B → T*B/Λ` is a local diffeomorphism. -/
+/-- The quotient map $`T\cdot B \to T\cdot B/\Lambda` is a local diffeomorphism. -/
 theorem isLocalDiffeomorph_mk :
     IsLocalDiffeomorph (I.prod 𝓘(ℝ, E →L[ℝ] ℝ)) (I.prod 𝓘(ℝ, E →L[ℝ] ℝ)) ∞ (mk hΛ) :=
   (isLocalHomeomorph_mk hΛ).isLocalDiffeomorph_chartedSpaceOfRightInverse (mk_out hΛ)
     (contMDiffTransitions_mk hΛ)
 
-/-- The quotient map `T*B → T*B/Λ` is smooth. -/
+/-- The quotient map $`T\cdot B \to T\cdot B/\Lambda` is smooth. -/
 theorem contMDiff_mk :
     ContMDiff (I.prod 𝓘(ℝ, E →L[ℝ] ℝ)) (I.prod 𝓘(ℝ, E →L[ℝ] ℝ)) ∞ (mk hΛ) :=
   (isLocalDiffeomorph_mk hΛ).contMDiff
 
-/-- The projection `T*B/Λ → B` is smooth. -/
+/-- The projection $`T\cdot B/\Lambda \to B` is smooth. -/
 theorem contMDiff_proj : ContMDiff (I.prod 𝓘(ℝ, E →L[ℝ] ℝ)) I ∞ (proj hΛ) :=
   ((isLocalDiffeomorph_mk hΛ).contMDiff_comp_iff (mk_surjective hΛ) le_rfl).mp
     (Bundle.contMDiff_proj (IB := I) (F := E →L[ℝ] ℝ) (fun x : B ↦ TangentSpace I x →L[ℝ] ℝ))
 
-/-- A map descended to `T*B/Λ` is `C^n` exactly when the map on `T*B` is, since the quotient map is
-a surjective local diffeomorphism. -/
+/-- A map descended to $`T\cdot B/\Lambda` is $`C^n` exactly when the map on $`T\cdot B` is, since
+the quotient map is a surjective local diffeomorphism. -/
 theorem contMDiff_lift_iff {E' H' M' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E']
     [TopologicalSpace H'] {I' : ModelWithCorners ℝ E' H'} [TopologicalSpace M']
     [ChartedSpace H' M'] {n : WithTop ℕ∞} (hn : n ≤ ∞) {f : CotangentBundle I B → M'}
@@ -581,7 +598,8 @@ theorem contMDiff_lift_iff {E' H' M' : Type*} [NormedAddCommGroup E'] [NormedSpa
       ContMDiff (I.prod 𝓘(ℝ, E →L[ℝ] ℝ)) I' n f :=
   ((isLocalDiffeomorph_mk hΛ).contMDiff_comp_iff (mk_surjective hΛ) hn).symm
 
-/-- The projection `T*B/Λ → B` is a submersion, with the cotangent fibre as complement. -/
+/-- The projection $`T\cdot B/\Lambda \to B` is a submersion, with the cotangent fibre as
+complement. -/
 theorem isSubmersionOfComplement_proj :
     Manifold.IsSubmersionOfComplement (E →L[ℝ] ℝ) (I.prod 𝓘(ℝ, E →L[ℝ] ℝ)) I ∞ (proj hΛ) := by
   rw [← (isLocalDiffeomorph_mk hΛ).isSubmersionOfComplement_comp_iff (mk_surjective hΛ),
@@ -591,9 +609,9 @@ theorem isSubmersionOfComplement_proj :
 
 /-! ### The symplectic form -/
 
-/-- The canonical symplectic form of `T*B` is basic for the quotient map `T*B → T*B/Λ` when the
-lattice family is closed: two covectors with the same class differ by a translation by closed
-one-forms near the first, which preserves the form there. -/
+/-- The canonical symplectic form of $`T\cdot B` is basic for the quotient map
+$`T\cdot B \to T\cdot B/\Lambda` when the lattice family is closed: two covectors with the same
+class differ by a translation by closed one-forms near the first, which preserves the form there. -/
 private theorem isBasic_symplecticForm (hc : IsClosedLatticeFamily ι Λ) :
     RoughForm.IsBasic (V := ℝ) (I.prod 𝓘(ℝ, E →L[ℝ] ℝ)) (mk hΛ)
       (CotangentBundle.symplecticForm I B).val := by
@@ -616,10 +634,10 @@ private theorem isBasic_symplecticForm (hc : IsClosedLatticeFamily ι Λ) :
   rw [hu, ← mpullback_apply, ← SmoothForm.coe_mpullback _ (latticeTranslate α k).contMDiff,
     mpullback_latticeTranslate_symplecticForm_apply (fun i ↦ hcl i _ hzU) k]
 
-/-- **The symplectic form of `T*B/Λ`.** For a closed lattice family, the canonical symplectic form
-`ω = -dλ` of `T*B` is invariant under the local translations by lattice vectors, so it descends to
-the torus bundle `T*B/Λ`: this is the unique two-form pulling back to `ω`
-(`TauCeti.CotangentBundle.TorusBundle.eq_symplecticForm_iff`). -/
+/-- *The symplectic form of $`T\cdot B/\Lambda`.* For a closed lattice family, the canonical
+symplectic form $`\omega = -d\lambda` of $`T\cdot B` is invariant under the local translations by
+lattice vectors, so it descends to the torus bundle $`T\cdot B/\Lambda`: this is the unique two-form
+pulling back to $`\omega` ({forward}`TauCeti.CotangentBundle.TorusBundle.eq_symplecticForm_iff`). -/
 def symplecticForm (hc : IsClosedLatticeFamily ι Λ) :
     SmoothTwoForm (I.prod 𝓘(ℝ, E →L[ℝ] ℝ)) (TorusBundle Λ hΛ) :=
   ⟨RoughForm.descendedForm (V := ℝ) (I.prod 𝓘(ℝ, E →L[ℝ] ℝ)) (I.prod 𝓘(ℝ, E →L[ℝ] ℝ)) (mk hΛ)
@@ -630,8 +648,8 @@ def symplecticForm (hc : IsClosedLatticeFamily ι Λ) :
           .of_isInvertible ((isLocalDiffeomorph_mk hΛ).isInvertible_mfderiv (by simp) z)]
         exact (CotangentBundle.symplecticForm I B).isSmoothForm⟩
 
-/-- The symplectic form of `T*B/Λ` pulls back along the quotient map to the canonical symplectic
-form of `T*B`. -/
+/-- The symplectic form of $`T\cdot B/\Lambda` pulls back along the quotient map to the canonical
+symplectic form of $`T\cdot B`. -/
 theorem mpullback_mk_symplecticForm (hc : IsClosedLatticeFamily ι Λ) :
     SmoothForm.mpullback (mk hΛ) (contMDiff_mk hΛ) (symplecticForm hΛ hc) =
       CotangentBundle.symplecticForm I B :=
@@ -639,8 +657,8 @@ theorem mpullback_mk_symplecticForm (hc : IsClosedLatticeFamily ι Λ) :
     (isBasic_symplecticForm hΛ hc).mpullback_descendedForm fun z ↦
       .of_isInvertible ((isLocalDiffeomorph_mk hΛ).isInvertible_mfderiv (by simp) z)
 
-/-- The symplectic form of `T*B/Λ` is the unique two-form pulling back along the quotient map to
-the canonical symplectic form of `T*B`. -/
+/-- The symplectic form of $`T\cdot B/\Lambda` is the unique two-form pulling back along the
+quotient map to the canonical symplectic form of $`T\cdot B`. -/
 theorem eq_symplecticForm_iff (hc : IsClosedLatticeFamily ι Λ)
     {β : SmoothTwoForm (I.prod 𝓘(ℝ, E →L[ℝ] ℝ)) (TorusBundle Λ hΛ)} :
     β = symplecticForm hΛ hc ↔
@@ -651,7 +669,7 @@ theorem eq_symplecticForm_iff (hc : IsClosedLatticeFamily ι Λ)
   rw [← SmoothForm.coe_mpullback _ (contMDiff_mk hΛ),
     ← SmoothForm.coe_mpullback _ (contMDiff_mk hΛ), h, mpullback_mk_symplecticForm]
 
-/-- **`T*B/Λ` is a symplectic manifold.** The descended form of a closed lattice family is
+/-- *$`T\cdot B/\Lambda` is a symplectic manifold.* The descended form of a closed lattice family is
 symplectic. -/
 theorem isSymplectic_symplecticForm (hc : IsClosedLatticeFamily ι Λ) :
     (symplecticForm hΛ hc).IsSymplectic := by
@@ -677,8 +695,8 @@ theorem exists_mem_Icc_mk_eq [Fintype ι] {α : ι → SmoothForm I B ℝ 1} {U 
       (z := ⟨z.proj, ∑ i, c i • SmoothForm.degreeOneEquiv (α i) z.proj⟩) hz k)).symm⟩
 
 omit [Finite ι] in
-/-- The fibre of `T*B/Λ → B` over `x` is the image of the unit cube under
-`c ↦ [x, ∑ i, c i • α i x]`, for a lattice frame `α` near `x`. -/
+/-- The fibre of $`T\cdot B/\Lambda \to B` over {lean}`x` is the image of the unit cube under
+$`c \mapsto [x, \sum_i c(i) \cdot \alpha(i)(x)]`, for a lattice frame {lean}`α` near {lean}`x`. -/
 theorem proj_preimage_singleton [Fintype ι] {α : ι → SmoothForm I B ℝ 1} {U : Set B}
     (hα : IsLatticeFrameOn Λ α U) {x : B} (hx : x ∈ U) :
     proj hΛ ⁻¹' {x} =
@@ -699,14 +717,14 @@ private theorem continuous_mk_sum_smul [Fintype ι] (α : ι → SmoothForm I B 
   (continuous_mk hΛ).comp ((CotangentBundle.contMDiff_sum_smul (α := α)).continuous.comp
     (Continuous.prodMk_right x))
 
-/-- The fibres of `T*B/Λ → B` are compact: each is the image of a cube. -/
+/-- The fibres of $`T\cdot B/\Lambda \to B` are compact: each is the image of a cube. -/
 theorem isCompact_proj_preimage_singleton (x : B) : IsCompact (proj hΛ ⁻¹' {x}) := by
   have := Fintype.ofFinite ι
   obtain ⟨U, -, hxU, α, hα⟩ := hΛ x
   rw [proj_preimage_singleton hΛ hα hxU]
   exact (isCompact_univ_pi fun _ ↦ isCompact_Icc).image (continuous_mk_sum_smul hΛ α x)
 
-/-- The fibres of `T*B/Λ → B` are connected: each is the image of a cube. -/
+/-- The fibres of $`T\cdot B/\Lambda \to B` are connected: each is the image of a cube. -/
 theorem isConnected_proj_preimage_singleton (x : B) : IsConnected (proj hΛ ⁻¹' {x}) := by
   have := Fintype.ofFinite ι
   obtain ⟨U, -, hxU, α, hα⟩ := hΛ x
@@ -714,9 +732,9 @@ theorem isConnected_proj_preimage_singleton (x : B) : IsConnected (proj hΛ ⁻�
   exact (isConnected_univ_pi.mpr fun _ ↦ isConnected_Icc zero_le_one).image _
     (continuous_mk_sum_smul hΛ α x).continuousOn
 
-/-- **The projection `T*B/Λ → B` is proper.** A compact subset of `B` is covered by finitely many
-compact sets inside domains of lattice frames, and over each of them the classes are represented by
-covectors with coordinates in the unit cube. -/
+/-- *The projection $`T\cdot B/\Lambda \to B` is proper.* A compact subset of {lean}`B` is covered
+by finitely many compact sets inside domains of lattice frames, and over each of them the classes
+are represented by covectors with coordinates in the unit cube. -/
 theorem isProperMap_proj [FiniteDimensional ℝ E] [T2Space B] : IsProperMap (proj hΛ) := by
   have := Fintype.ofFinite ι
   have : LocallyCompactSpace B := Manifold.locallyCompact_of_finiteDimensional I
@@ -743,9 +761,9 @@ section Manifold
 
 variable [FiniteDimensional ℝ E]
 
-/-- **The fibres of `T*B/Λ → B` are Lagrangian.** At every point the vertical tangent space, the
-kernel of the differential of the projection, is a Lagrangian subspace for the descended symplectic
-form. -/
+/-- *The fibres of $`T\cdot B/\Lambda \to B` are Lagrangian.* At every point the vertical tangent
+space, the kernel of the differential of the projection, is a Lagrangian subspace for the descended
+symplectic form. -/
 theorem isLagrangian_ker_mfderiv_proj (hc : IsClosedLatticeFamily ι Λ) (y : TorusBundle Λ hΛ) :
     ((isSymplectic_symplecticForm hΛ hc).isNondegenerate.symplecticFormAt y).IsLagrangian
       (mfderiv (I.prod 𝓘(ℝ, E →L[ℝ] ℝ)) I (proj hΛ) y).ker := by
@@ -754,8 +772,8 @@ theorem isLagrangian_ker_mfderiv_proj (hc : IsClosedLatticeFamily ι Λ) (y : To
     (isSymplectic_symplecticForm hΛ hc).isNondegenerate (mpullback_mk_symplecticForm hΛ hc)
     (contMDiff_proj hΛ) (proj_comp_mk hΛ) z
 
-/-- **`T*B/Λ → B` is a regular Lagrangian torus fibration** for the descended symplectic form of a
-closed lattice family: a proper submersion with connected Lagrangian fibres. -/
+/-- *$`T\cdot B/\Lambda \to B` is a regular Lagrangian torus fibration* for the descended symplectic
+form of a closed lattice family: a proper submersion with connected Lagrangian fibres. -/
 theorem isLagrangianTorusFibration_proj [T2Space B] (hc : IsClosedLatticeFamily ι Λ) :
     (isSymplectic_symplecticForm hΛ hc).isNondegenerate.IsLagrangianTorusFibration I
       (proj hΛ) where
@@ -766,9 +784,9 @@ theorem isLagrangianTorusFibration_proj [T2Space B] (hc : IsClosedLatticeFamily 
 
 /-! ### Lagrangian sections -/
 
-/-- **Lagrangian sections.** The section `x ↦ [β x]` of `T*B/Λ` defined by a one-form `β` is a
-Lagrangian map exactly when `β` is closed. In particular the zero section of `T*B` descends to a
-Lagrangian section of `T*B/Λ`. -/
+/-- *Lagrangian sections.* The section $`x \mapsto [\beta x]` of $`T\cdot B/\Lambda` defined by a
+one-form {lean}`β` is a Lagrangian map exactly when {lean}`β` is closed. In particular the zero
+section of $`T\cdot B` descends to a Lagrangian section of $`T\cdot B/\Lambda`. -/
 theorem isLagrangianMap_mk_comp_section_iff (hc : IsClosedLatticeFamily ι Λ)
     (β : SmoothForm I B ℝ 1) :
     (isSymplectic_symplecticForm hΛ hc).isNondegenerate.IsLagrangianMap I
@@ -787,10 +805,11 @@ section Closed
 
 variable [FiniteDimensional ℝ E]
 
-/-- **One-forms with values in a closed lattice family are closed.** If the covectors of a smooth
-one-form `γ` lie in a closed lattice family `Λ` near `b`, then `γ` is closed near `b`: its
-coordinates in a lattice frame of closed one-forms are continuous and integral, hence constant near
-`b`, so that near `b` the form `γ` is an integer combination of closed one-forms. -/
+/-- *One-forms with values in a closed lattice family are closed.* If the covectors of a smooth
+one-form {lean}`γ` lie in a closed lattice family {lean}`Λ` near {lean}`b`, then {lean}`γ` is closed
+near {lean}`b`: its coordinates in a lattice frame of closed one-forms are continuous and integral,
+hence constant near {lean}`b`, so that near {lean}`b` the form {lean}`γ` is an integer combination
+of closed one-forms. -/
 theorem IsClosedLatticeFamily.eventually_mextDerivₗ_eq_zero (hΛ : IsClosedLatticeFamily ι Λ)
     {γ : SmoothForm I B ℝ 1} {b : B}
     (hγ : ∀ᶠ y in 𝓝 b, SmoothForm.degreeOneEquiv γ y ∈ Λ y) :
@@ -846,8 +865,9 @@ namespace LatticeQuotient
 variable [Fintype ι] {α : ι → SmoothForm I B ℝ 1}
   (hα : IsLocalFrameOn I (E →L[ℝ] ℝ) ∞ (fun i x ↦ SmoothForm.degreeOneEquiv (α i) x) univ)
 
-/-- Two covectors have the same class in the orbit space `T*B/Λ` of a global frame `α` exactly
-when they have the same class in the torus bundle of the lattices spanned by `α`. -/
+/-- Two covectors have the same class in the orbit space $`T\cdot B/\Lambda` of a global frame
+{lean}`α` exactly when they have the same class in the torus bundle of the lattices spanned by
+{lean}`α`. -/
 theorem mk_eq_mk_iff_torusBundle_mk_eq_mk {z w : CotangentBundle I B} :
     mk hα z = mk hα w ↔
       TorusBundle.mk (isSmoothLatticeFamily_closure_range hα) z =
@@ -856,8 +876,9 @@ theorem mk_eq_mk_iff_torusBundle_mk_eq_mk {z w : CotangentBundle I B} :
     (isLatticeFrameOn_closure_range hα) (mem_univ _)]
   simp only [latticeTranslate_apply]
 
-/-- The orbit space `T*B/Λ` of the translation action of a global frame `α` is the torus bundle of
-the lattices spanned by `α`: the bijection sending the class of a covector to its class. -/
+/-- The orbit space $`T\cdot B/\Lambda` of the translation action of a global frame {lean}`α` is the
+torus bundle of the lattices spanned by {lean}`α`: the bijection sending the class of a covector to
+its class. -/
 def equivTorusBundle :
     LatticeQuotient α hα ≃ TorusBundle _ (isSmoothLatticeFamily_closure_range hα) where
   toFun := MulAction.orbitRelQuotientLift (G := Multiplicative (ι → ℤ))
@@ -882,7 +903,7 @@ theorem equivTorusBundle_mk (z : CotangentBundle I B) :
   simp only [mk_def, equivTorusBundle, Equiv.coe_fn_mk, MulAction.orbitRelQuotientLift_mk,
     Equiv.symm_apply_apply]
 
-/-- The comparison bijection lifts the identity of `T*B` through the two quotient maps. -/
+/-- The comparison bijection lifts the identity of $`T\cdot B` through the two quotient maps. -/
 theorem equivTorusBundle_comp_mk : equivTorusBundle hα ∘ mk hα = TorusBundle.mk _ :=
   funext (equivTorusBundle_mk hα)
 
@@ -893,14 +914,14 @@ theorem equivTorusBundle_symm_mk (z : CotangentBundle I B) :
     (equivTorusBundle hα).symm (TorusBundle.mk _ z) = mk hα z :=
   (equivTorusBundle hα).symm_apply_eq.mpr (equivTorusBundle_mk hα z).symm
 
-/-- The comparison bijection commutes with the projections to `B`. -/
+/-- The comparison bijection commutes with the projections to {lean}`B`. -/
 @[simp]
 theorem proj_equivTorusBundle (y : LatticeQuotient α hα) :
     TorusBundle.proj _ (equivTorusBundle hα y) = proj hα y := by
   obtain ⟨z, rfl⟩ := mk_surjective hα y
   simp
 
-/-- The inverse comparison bijection commutes with the projections to `B`. -/
+/-- The inverse comparison bijection commutes with the projections to {lean}`B`. -/
 @[simp]
 theorem proj_equivTorusBundle_symm (y : TorusBundle _ (isSmoothLatticeFamily_closure_range hα)) :
     proj hα ((equivTorusBundle hα).symm y) = TorusBundle.proj _ y := by
@@ -908,9 +929,10 @@ theorem proj_equivTorusBundle_symm (y : TorusBundle _ (isSmoothLatticeFamily_clo
 
 variable [FiniteDimensional ℝ E] [T2Space B]
 
-/-- **The orbit space of a global frame is the torus bundle of its lattices.** The comparison
-bijection between `T*B/Λ` for a global frame `α` and the torus bundle of the lattices spanned by `α`
-is a diffeomorphism, since both quotient maps are surjective local diffeomorphisms. -/
+/-- *The orbit space of a global frame is the torus bundle of its lattices.* The comparison
+bijection between $`T\cdot B/\Lambda` for a global frame {lean}`α` and the torus bundle of the
+lattices spanned by {lean}`α` is a diffeomorphism, since both quotient maps are surjective local
+diffeomorphisms. -/
 def diffeomorphTorusBundle :
     LatticeQuotient α hα ≃ₘ⟮I.prod 𝓘(ℝ, E →L[ℝ] ℝ), I.prod 𝓘(ℝ, E →L[ℝ] ℝ)⟯
       TorusBundle _ (isSmoothLatticeFamily_closure_range hα) where
@@ -938,7 +960,7 @@ theorem coe_diffeomorphTorusBundle_symm :
   (rfl)
 
 /-- The comparison diffeomorphism pulls the symplectic form of the torus bundle back to the
-symplectic form of the orbit space `T*B/Λ` of a closed global frame. -/
+symplectic form of the orbit space $`T\cdot B/\Lambda` of a closed global frame. -/
 theorem mpullback_diffeomorphTorusBundle_symplecticForm (hclosed : ∀ i, (α i).IsClosed) :
     SmoothForm.mpullback (diffeomorphTorusBundle hα) (diffeomorphTorusBundle hα).contMDiff
         (TorusBundle.symplecticForm _ (isClosedLatticeFamily_closure_range hα hclosed)) =

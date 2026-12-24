@@ -10,60 +10,68 @@ public import TauCeti.Geometry.Manifold.DifferentialForm.Integration.Path
 public import TauCeti.Geometry.Symplectic.Cotangent.Bundle.ActionAngle.Hamiltonian
 public import TauCeti.Topology.Homotopy.AddCircle
 import TauCeti.Topology.FiberBundle.Separation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Periodic orbits of functions of the actions on `T*Tⁿ`
+# Periodic orbits of functions of the actions on $`T\cdot T^n`
 
-Let `p > 0`, let `Tⁿ = ι → AddCircle p` be the torus and `I = (I_j)` the actions of its cotangent
-bundle (`TauCeti.CotangentBundle.torusActions`), with the canonical symplectic form `ω = -dλ`. A
-Hamiltonian `H = h(I)` that depends on the actions alone moves the covector `κ(θ, I)` linearly on
-its invariant torus, with the frequencies `a = ∇h(I)`, `a_j = ∂h/∂I_j`
-(`TauCeti.CotangentBundle.isMIntegralCurve_actionAngleCover_add_smul`). This file describes the
-periodic orbits of `X_H` completely, for `h` of class `C²`: which orbits close up, in which free
-homotopy class, and with which action. These orbits come in whole tori, so they are not yet the
+Let $`p > 0`, let $`T^n = \iota \to \operatorname{AddCircle}(p)` be the torus and $`I = (I_j)` the
+actions of its cotangent bundle ({name}`TauCeti.CotangentBundle.torusActions`), with the canonical
+symplectic form $`\omega = -d\lambda`. A Hamiltonian $`H = h(I)` that depends on the actions alone
+moves the covector $`\kappa(\theta, I)` linearly on its invariant torus, with the frequencies
+$`a = \nabla h(I)`, $`a_j = \partial h/\partial I_j`
+({name}`TauCeti.CotangentBundle.isMIntegralCurve_actionAngleCover_add_smul`). This file describes
+the periodic orbits of $`X_H` completely, for $`h` of class $`C^2`: which orbits close up, in which
+free homotopy class, and with which action. These orbits come in whole tori, so they are not yet the
 generators of a Floer complex: a Morse–Bott perturbation of the Hamiltonian near each torus of
 orbits turns it into finitely many nondegenerate orbits, in the same free homotopy class and with
-nearly the same action, which become the generators. The orbits described here therefore sort
-those generators by free homotopy class and fix the action filtration; the perturbation, the
-gradings and the differential are not treated here. The radial Hamiltonians of a flat metric, from
-which the symplectic homology of `T*Tⁿ` is computed, are of this kind.
+nearly the same action, which become the generators. The orbits described here therefore sort those
+generators by free homotopy class and fix the action filtration; the perturbation, the gradings and
+the differential are not treated here. The radial Hamiltonians of a flat metric, from which the
+symplectic homology of $`T\cdot T^n` is computed, are of this kind.
 
-* Every orbit of `X_H` is a linear motion: the orbit through `κ(θ, I)` is
-  `t ↦ κ(θ + t a, I)` (`TauCeti.CotangentBundle.eq_actionAngleCover_add_smul_of_isMIntegralCurve`,
-  in `TauCeti.Geometry.Symplectic.Cotangent.Bundle.ActionAngle.Hamiltonian`).
-* The linear motion with frequencies `a` is `T`-periodic exactly when `T a ∈ p ℤ^ι`
-  (`TauCeti.CotangentBundle.periodic_actionAngleCover_add_smul_iff`, in
-  `TauCeti.Geometry.Symplectic.Cotangent.Bundle.ActionAngle.Basic`). So an orbit of `X_H` is
-  `T`-periodic exactly when `T ∇h(I) ∈ p ℤ^ι` at its actions `I`
-  (`TauCeti.CotangentBundle.periodic_iff_of_isMIntegralCurve`). This only depends on the actions,
-  so the `T`-periodic orbits fill out the invariant tori `I⁻¹(I₀)` over the actions with
-  `T ∇h(I₀) ∈ p ℤ^ι`: they come in `n`-dimensional families, never isolated when `n ≥ 1`.
-* The free homotopy class of a `T`-periodic orbit is its vector of winding numbers in the factors
-  of the torus. Over a period, the `j`-th angle turns `T a_j / p` times around its circle: the loop
-  it traces has winding number `m_j` with `m_j p = T a_j`
-  (`TauCeti.CotangentBundle.windingNumber_loop_proj_mul_eq_of_isMIntegralCurve`). In particular
-  the `1`-periodic orbits in the class `m ∈ ℤ^ι` are those on the invariant tori over the actions
-  with `∇h(I) = p m`.
-* The integral of the Liouville form `λ = ∑ j, I_j dθ_j` along an orbit, minus the integral of `H`,
-  is the time elapsed times `⟨I, ∇h(I)⟩ - h(I)`
-  (`TauCeti.CotangentBundle.pathIntegral_sub_integral_of_isMIntegralCurve`). For a `1`-periodic
-  orbit this is its Hamiltonian action `∫_γ λ - ∫₀¹ H(γ t) dt`, the action for which the
-  differential of a Floer complex decreases the action; for convex `h` it is the Legendre transform
-  of `h` at the frequencies `∇h(I)`. For a function `h(I) = φ(|I|)` of the Euclidean norm of the
-  actions it reads `c φ'(c) - φ(c)` on the level `|I| = c`, which is the action of the orbits of a
-  radial Hamiltonian on any Liouville completion
-  (`TauCeti.IsLiouvilleCompletion.neg_pathIntegral_sub_integral_of_isMIntegralCurve`).
+* Every orbit of $`X_H` is a linear motion: the orbit through $`\kappa(\theta, I)` is
+  $`t \mapsto \kappa(\theta + t a, I)`
+  ({name}`TauCeti.CotangentBundle.eq_actionAngleCover_add_smul_of_isMIntegralCurve`, in
+  {module}`TauCeti.Geometry.Symplectic.Cotangent.Bundle.ActionAngle.Hamiltonian`).
+* The linear motion with frequencies $`a` is $`T`-periodic exactly when
+  $`T a \in p \mathbb{Z}^{\iota}`
+  ({name}`TauCeti.CotangentBundle.periodic_actionAngleCover_add_smul_iff`, in
+  {module}`TauCeti.Geometry.Symplectic.Cotangent.Bundle.ActionAngle.Basic`). So an orbit of $`X_H`
+  is $`T`-periodic exactly when $`T \nabla h(I) \in p \mathbb{Z}^{\iota}` at its actions $`I`
+  ({forward}`TauCeti.CotangentBundle.periodic_iff_of_isMIntegralCurve`). This only depends on the
+  actions, so the $`T`-periodic orbits fill out the invariant tori $`I^{-1}(I_0)` over the actions
+  with $`T \nabla h(I_0) \in p \mathbb{Z}^{\iota}`: they come in $`n`-dimensional families, never
+  isolated when $`n \ge 1`.
+* The free homotopy class of a $`T`-periodic orbit is its vector of winding numbers in the factors
+  of the torus. Over a period, the $`j`-th angle turns $`T a_j / p` times around its circle: the
+  loop it traces has winding number $`m_j` with $`m_j p = T a_j`
+  ({forward}`TauCeti.CotangentBundle.windingNumber_loop_proj_mul_eq_of_isMIntegralCurve`). In
+  particular the $`1`-periodic orbits in the class $`m \in \mathbb{Z}^{\iota}` are those on the
+  invariant tori over the actions with $`\nabla h(I) = p m`.
+* The integral of the Liouville form $`\lambda = \sum_j I_j \, d\theta_j` along an orbit, minus the
+  integral of $`H`, is the time elapsed times $`\langle I, \nabla h(I)\rangle - h(I)`
+  ({forward}`TauCeti.CotangentBundle.pathIntegral_sub_integral_of_isMIntegralCurve`). For a
+  $`1`-periodic orbit this is its Hamiltonian action
+  $`\int_\gamma \lambda - \int_0^1 H(\gamma(t)) \, dt`, the action for which the differential of a
+  Floer complex decreases the action; for convex $`h` it is the Legendre transform of $`h` at the
+  frequencies $`\nabla h(I)`. For a function $`h(I) = \varphi(|I|)` of the Euclidean norm of the
+  actions it reads $`c \varphi'(c) - \varphi(c)` on the level $`|I| = c`, which is the action of the
+  orbits of a radial Hamiltonian on any Liouville completion
+  ({name (scope := "TauCeti.Geometry.Symplectic.Liouville.OrbitAction")}`TauCeti.IsLiouvilleCompletion.neg_pathIntegral_sub_integral_of_isMIntegralCurve`).
 
-For the cotangent bundle `T*S¹` of the circle (`ι` a singleton) and a strictly convex `h`, the
-`1`-periodic orbits winding `m` times around the circle are the points of the single circle
-`I⁻¹(I₀)` over the action `I₀` with `h'(I₀) = p m`, when there is one; for `m = 0` they are the
-constant orbits over the minimum of `h`.
+For the cotangent bundle $`T\cdot S^1` of the circle ($`\iota` a singleton) and a strictly convex
+$`h`, the $`1`-periodic orbits winding $`m` times around the circle are the points of the single
+circle $`I^{-1}(I_0)` over the action $`I_0` with $`h'(I_0) = p m`, when there is one; for $`m = 0`
+they are the constant orbits over the minimum of $`h`.
 
 ## References
 
-* V. I. Arnold, *Mathematical Methods of Classical Mechanics*, 2nd ed., Graduate Texts in
+* V. I. Arnold, _Mathematical Methods of Classical Mechanics_, 2nd ed., Graduate Texts in
   Mathematics 60, Springer, 1989, Sections 49–51 (action–angle variables, resonant tori).
-* M. Abouzaid, *Symplectic cohomology and Viterbo's theorem*, in *Free loop spaces in geometry and
+* M. Abouzaid, _Symplectic cohomology and Viterbo's theorem_, in *Free loop spaces in geometry and
   topology*, IRMA Lect. Math. Theor. Phys. 24, EMS (2015), §§1.5–1.6 (the orbits of quadratic
   Hamiltonians on cotangent bundles, indexed by the free homotopy classes of loops).
 -/
@@ -83,9 +91,10 @@ variable (p : ℝ) [Fact (0 < p)] {ι : Type*} [Fintype ι] [DecidableEq ι]
 
 /-! ### Periodic orbits of a function of the actions -/
 
-/-- **Periodic orbits of a function of the actions.** For `H = h(I)` with `h` of class `C²`, an
-integral curve of `X_H` has period `T` exactly when `T ∇h(I) ∈ p ℤ^ι` at its actions `I`. Since the
-actions are constant along the curve, this only depends on the invariant torus the curve lies on. -/
+/-- *Periodic orbits of a function of the actions.* For $`H = h(I)` with {lean}`h` of class $`C^2`,
+an integral curve of $`X_H` has period {lean}`T` exactly when
+$`T \nabla h(I) \in p \mathbb{Z}^{\iota}` at its actions $`I`. Since the actions are constant along
+the curve, this only depends on the invariant torus the curve lies on. -/
 theorem periodic_iff_of_isMIntegralCurve {h : (ι → ℝ) → ℝ} (hh : ContDiff ℝ 2 h)
     {γ : ℝ → CotangentBundle (ModelWithCorners.pi fun _ : ι ↦ 𝓘(ℝ)) (ι → AddCircle p)}
     (hγ : IsMIntegralCurve γ ((symplecticForm (ModelWithCorners.pi fun _ : ι ↦ 𝓘(ℝ))
@@ -97,11 +106,12 @@ theorem periodic_iff_of_isMIntegralCurve {h : (ι → ℝ) → ℝ} (hh : ContDi
   rw [hγeq]
   exact periodic_actionAngleCover_add_smul_iff p θ I _ T
 
-/-- **The free homotopy class of a periodic orbit.** For `H = h(I)` with `h` of class `C²`, let `γ`
-be a `T`-periodic integral curve of `X_H` with actions `I`. Over any period, the `j`-th angle of `γ`
-traces a loop in its circle `AddCircle p` whose winding number `m_j` satisfies `m_j p = T ∂h/∂I_j`.
-These winding numbers determine the free homotopy class of `γ`: `T*Tⁿ` deformation retracts onto
-the torus, whose free homotopy classes of loops are their vectors of winding numbers. -/
+/-- *The free homotopy class of a periodic orbit.* For $`H = h(I)` with {lean}`h` of class $`C^2`,
+let {lean}`γ` be a {lean}`T`-periodic integral curve of $`X_H` with actions $`I`. Over any period,
+the {lean}`j`-th angle of {lean}`γ` traces a loop in its circle {lean}`AddCircle p` whose winding
+number $`m_j` satisfies $`m_j p = T \partial h/\partial I_j`. These winding numbers determine the
+free homotopy class of {lean}`γ`: $`T\cdot T^n` deformation retracts onto the torus, whose free
+homotopy classes of loops are their vectors of winding numbers. -/
 theorem windingNumber_loop_proj_mul_eq_of_isMIntegralCurve {h : (ι → ℝ) → ℝ}
     (hh : ContDiff ℝ 2 h)
     {γ : ℝ → CotangentBundle (ModelWithCorners.pi fun _ : ι ↦ 𝓘(ℝ)) (ι → AddCircle p)}
@@ -125,11 +135,13 @@ theorem windingNumber_loop_proj_mul_eq_of_isMIntegralCurve {h : (ι → ℝ) →
 
 /-! ### The action of the orbits -/
 
-/-- **The action of the orbits of a function of the actions.** For `H = h(I)` with `h` of class
-`C²` and an integral curve `γ` of `X_H` with actions `I`, the integral of the Liouville form
-`λ = ∑ j, I_j dθ_j` along `γ` from `a` to `b`, minus the integral of `H` along `γ`, is
-`(b - a) (⟨I, ∇h(I)⟩ - h(I))`. For a `1`-periodic orbit, over one period, this is its Hamiltonian
-action `∫_γ λ - ∫₀¹ H(γ t) dt`; for convex `h` it is the Legendre transform of `h` at `∇h(I)`. -/
+/-- *The action of the orbits of a function of the actions.* For $`H = h(I)` with {lean}`h` of class
+$`C^2` and an integral curve {lean}`γ` of $`X_H` with actions $`I`, the integral of the Liouville
+form $`\lambda = \sum_j I_j \, d\theta_j` along {lean}`γ` from {lean}`a` to {lean}`b`, minus the
+integral of $`H` along {lean}`γ`, is $`(b - a) (\langle I, \nabla h(I)\rangle - h(I))`. For a
+$`1`-periodic orbit, over one period, this is its Hamiltonian action
+$`\int_\gamma \lambda - \int_0^1 H(\gamma(t)) \, dt`; for convex {lean}`h` it is the Legendre
+transform of {lean}`h` at $`\nabla h(I)`. -/
 theorem pathIntegral_sub_integral_of_isMIntegralCurve {h : (ι → ℝ) → ℝ} (hh : ContDiff ℝ 2 h)
     {γ : ℝ → CotangentBundle (ModelWithCorners.pi fun _ : ι ↦ 𝓘(ℝ)) (ι → AddCircle p)}
     (hγ : IsMIntegralCurve γ ((symplecticForm (ModelWithCorners.pi fun _ : ι ↦ 𝓘(ℝ))

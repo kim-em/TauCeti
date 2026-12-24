@@ -9,65 +9,72 @@ public import TauCeti.Geometry.Manifold.FiberBundle.Principal.DeformationComplex
 public import TauCeti.Geometry.Symplectic.AtiyahBott.PrincipalBundle
 import Mathlib.LinearAlgebra.Quotient.Bilinear
 import TauCeti.Geometry.Manifold.DifferentialForm.Integration.BoundarylessStokes
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Atiyah–Bott form on the first cohomology of a connection
 
-Let `P → Σ` be a smooth principal `G`-bundle over a closed oriented surface, `κ` a symmetric
-bilinear form on the Lie algebra `𝔤` invariant under the adjoint action, and `A` a connection
-form. The Atiyah–Bott form `Ω(a, b) = ∫_Σ κ(a ∧ b)` on the tensorial one-forms
-(`TauCeti.PrincipalBundle.atiyahBottForm`) is the symplectic form of the space of connections.
-This file shows that it descends to the first cohomology
-`H¹_A(Σ; ad P) = ker d_A / im d_A` of the deformation complex
-(`TauCeti.PrincipalBundle.adCohomologyOne`), which at a flat connection is the space of
-first-order deformations of `A` among flat connections modulo the infinitesimal gauge action. The
-descended form is the wedge-and-integration pairing `([a], [b]) ↦ ∫_Σ κ(a ∧ b)`.
+Let $`P \to \Sigma` be a smooth principal $`G`-bundle over a closed oriented surface, $`\kappa` a
+symmetric bilinear form on the Lie algebra $`\mathfrak{g}` invariant under the adjoint action, and
+$`A` a connection form. The Atiyah–Bott form $`\Omega(a, b) = \int_{\Sigma} \kappa(a \land b)` on
+the tensorial one-forms ({name}`TauCeti.PrincipalBundle.atiyahBottForm`) is the symplectic form of
+the space of connections. This file shows that it descends to the first cohomology
+$`H^1_A(\Sigma; \operatorname{ad} P) = \ker d_A / \operatorname{im} d_A` of the deformation complex
+({name}`TauCeti.PrincipalBundle.adCohomologyOne`), which at a flat connection is the space of
+first-order deformations of $`A` among flat connections modulo the infinitesimal gauge action. The
+descended form is the wedge-and-integration pairing
+$`([a], [b]) \mapsto \int_{\Sigma} \kappa(a \land b)`.
 
-* **Integration by parts.** For a tensorial one-form `b` and a section `ξ` of the adjoint bundle,
-  `∫_Σ κ(d_A b, ξ) = -Ω(d_A ξ, b)`
-  (`TauCeti.PrincipalBundle.integralTopFormₗ_adPairing_adCovariantExtDeriv`): the covariant
-  Leibniz rule `κ(d_A b, ξ) = d κ(b, ξ) - κ(d_A ξ ∧ b)`
-  (`TauCeti.PrincipalBundle.adPairing_adCovariantExtDeriv`) and Stokes' theorem on the closed
+* *Integration by parts.* For a tensorial one-form $`b` and a section $`\xi` of the adjoint bundle,
+  $`\int_{\Sigma} \kappa(d_A b, \xi) = -\Omega(d_A \xi, b)`
+  ({forward}`TauCeti.PrincipalBundle.integralTopFormₗ_adPairing_adCovariantExtDeriv`): the covariant
+  Leibniz rule $`\kappa(d_A b, \xi) = d \kappa(b, \xi) - \kappa(d_A \xi \land b)`
+  ({name}`TauCeti.PrincipalBundle.adPairing_adCovariantExtDeriv`) and Stokes' theorem on the closed
   surface.
-* **The infinitesimal gauge directions are Ω-orthogonal to the closed forms.** If `d_A b = 0`,
-  then `Ω(d_A ξ, b) = 0`
-  (`TauCeti.PrincipalBundle.atiyahBottForm_adCovariantDeriv_eq_zero_of_mem_ker`). Dually, if
-  `d_A ξ = 0`, then `∫_Σ κ(d_A b, ξ) = 0` for every `b`
-  (`TauCeti.PrincipalBundle.integralTopFormₗ_adPairing_adCovariantExtDeriv_eq_zero_of_mem_ker`),
-  so the pairing of two-forms with parallel sections, the moment map pairing, kills the image
-  of `d_A`. No flatness is needed for either statement.
-* **The descended form.** Hence `Ω` restricted to the closed tensorial one-forms descends to a
-  bilinear form on `H¹_A(Σ; ad P)`
-  (`TauCeti.PrincipalBundle.adCohomologyOne.atiyahBottForm`) with
-  `Ω([a], [b]) = Ω(a, b)`. It is alternating
-  (`TauCeti.PrincipalBundle.adCohomologyOne.atiyahBottForm_isAlt`) and invariant under the
-  isomorphisms `H¹_A ≃ H¹_(Φ_u^* A)` induced by gauge transformations
-  (`TauCeti.PrincipalBundle.adCohomologyOne.atiyahBottForm_gaugeEquiv`).
+* *The infinitesimal gauge directions are Ω-orthogonal to the closed forms.* If $`d_A b = 0`, then
+  $`\Omega(d_A \xi, b) = 0`
+  ({forward}`TauCeti.PrincipalBundle.atiyahBottForm_adCovariantDeriv_eq_zero_of_mem_ker`). Dually,
+  if $`d_A \xi = 0`, then $`\int_{\Sigma} \kappa(d_A b, \xi) = 0` for every $`b`
+  ({forward}`TauCeti.PrincipalBundle.integralTopFormₗ_adPairing_adCovariantExtDeriv_eq_zero_of_mem_ker`),
+  so the pairing of two-forms with parallel sections, the moment map pairing, kills the image of
+  $`d_A`. No flatness is needed for either statement.
+* *The descended form.* Hence $`\Omega` restricted to the closed tensorial one-forms descends to a
+  bilinear form on $`H^1_A(\Sigma; \operatorname{ad} P)`
+  ({forward}`TauCeti.PrincipalBundle.adCohomologyOne.atiyahBottForm`) with
+  $`\Omega([a], [b]) = \Omega(a, b)`. It is alternating
+  ({forward}`TauCeti.PrincipalBundle.adCohomologyOne.atiyahBottForm_isAlt`) and invariant under the
+  isomorphisms $`H^1_A \simeq H^1_{\Phi_u^* A}` induced by gauge transformations
+  ({forward}`TauCeti.PrincipalBundle.adCohomologyOne.atiyahBottForm_gaugeEquiv`).
 
-Neither its identification with the cup product of the flat local system `ad P` nor its
-nondegeneracy, which is twisted Poincaré duality for that local system, is proved here.
+Neither its identification with the cup product of the flat local system $`\operatorname{ad}(P)` nor
+its nondegeneracy, which is twisted Poincaré duality for that local system, is proved here.
 
 ## Main definitions
 
-* `TauCeti.PrincipalBundle.adCohomologyOne.atiyahBottForm`: the Atiyah–Bott form on
-  `H¹_A(Σ; ad P)`.
+* {forward}`TauCeti.PrincipalBundle.adCohomologyOne.atiyahBottForm`: the Atiyah–Bott form on
+  $`H^1_A(\Sigma; \operatorname{ad} P)`.
 
 ## Main results
 
-* `TauCeti.PrincipalBundle.integralTopFormₗ_adPairing_adCovariantExtDeriv`:
-  `∫_Σ κ(d_A b, ξ) = -Ω(d_A ξ, b)`.
-* `TauCeti.PrincipalBundle.adCohomologyOne.atiyahBottForm_mk_mk`: `Ω([a], [b]) = Ω(a, b)`.
-* `TauCeti.PrincipalBundle.adCohomologyOne.atiyahBottForm_isAlt`: the descended form is
+* {forward}`TauCeti.PrincipalBundle.integralTopFormₗ_adPairing_adCovariantExtDeriv`:
+  $`\int_{\Sigma} \kappa(d_A b, \xi) = -\Omega(d_A \xi, b)`.
+* {forward}`TauCeti.PrincipalBundle.adCohomologyOne.atiyahBottForm_mk_mk`:
+  $`\Omega([a], [b]) = \Omega(a, b)`.
+* {forward}`TauCeti.PrincipalBundle.adCohomologyOne.atiyahBottForm_isAlt`: the descended form is
   alternating.
-* `TauCeti.PrincipalBundle.adCohomologyOne.atiyahBottForm_gaugeEquiv`: it is gauge invariant.
+* {forward}`TauCeti.PrincipalBundle.adCohomologyOne.atiyahBottForm_gaugeEquiv`: it is gauge
+  invariant.
 
 ## References
 
-* M. F. Atiyah and R. Bott, *The Yang–Mills equations over Riemann surfaces*, Philos. Trans.
-  Roy. Soc. London Ser. A 308 (1983), 523–615 (the symplectic form on the tangent spaces `H¹` of
+* M. F. Atiyah and R. Bott, _The Yang–Mills equations over Riemann surfaces_, Philos. Trans.
+  Roy. Soc. London Ser. A 308 (1983), 523–615 (the symplectic form on the tangent spaces $`H^1` of
   the moduli space of flat connections).
-* J. Huebschmann, *Symplectic and Poisson structures of certain moduli spaces*, Duke Math. J. 80
-  (1995), §1.2 (the alternating pairing on `H¹_A(Σ; ad P)` given by `κ`, wedge and integration).
+* J. Huebschmann, _Symplectic and Poisson structures of certain moduli spaces_, Duke Math. J. 80
+  (1995), §1.2 (the alternating pairing on $`H^1_A(\Sigma; \operatorname{ad} P)` given by $`\kappa`,
+  wedge and integration).
 -/
 
 public section
@@ -102,9 +109,9 @@ variable {B G : Type*}
 
 /-! ### Integration by parts -/
 
-/-- **Integration by parts for the covariant derivative** on a closed oriented surface: for a
-tensorial one-form `b` and a section `ξ` of the adjoint bundle,
-`∫_Σ κ(d_A b, ξ) = -Ω(d_A ξ, b)`. -/
+/-- *Integration by parts for the covariant derivative* on a closed oriented surface: for a
+tensorial one-form {lean}`b` and a section {lean}`ξ` of the adjoint bundle,
+$`\int_{\Sigma} \kappa(d_A b, \xi) = -\Omega(d_A \xi, b)`. -/
 theorem integralTopFormₗ_adPairing_adCovariantExtDeriv (hκs : ∀ u v, κ u v = κ v u)
     (hA : IsConnectionForm A)
     (b : adTensorialForms G P IB IG 1) (ξ : adTensorialForms G P IB IG 0) :
@@ -114,8 +121,8 @@ theorem integralTopFormₗ_adPairing_adCovariantExtDeriv (hκs : ∀ u v, κ u v
     SmoothForm.integralTopFormₗ_mextDerivₗ_eq_zero, zero_add, map_neg, LinearMap.neg_apply,
     map_neg, atiyahBottForm_apply, SmoothForm.integralTopFormₗ_apply]
 
-/-- **The infinitesimal gauge directions are Ω-orthogonal to the closed one-forms**: if
-`d_A b = 0`, then `Ω(d_A ξ, b) = 0` for every section `ξ` of the adjoint bundle. -/
+/-- *The infinitesimal gauge directions are Ω-orthogonal to the closed one-forms*: if
+$`d_A b = 0`, then $`\Omega(d_A \xi, b) = 0` for every section {lean}`ξ` of the adjoint bundle. -/
 theorem atiyahBottForm_adCovariantDeriv_eq_zero_of_mem_ker (hκs : ∀ u v, κ u v = κ v u)
     (hA : IsConnectionForm A)
     {b : adTensorialForms G P IB IG 1} (hb : b ∈ LinearMap.ker (adCovariantExtDeriv hβ hA))
@@ -125,10 +132,10 @@ theorem atiyahBottForm_adCovariantDeriv_eq_zero_of_mem_ker (hκs : ∀ u v, κ u
   rw [LinearMap.mem_ker.1 hb, map_zero, LinearMap.zero_apply, map_zero] at h
   exact neg_eq_zero.1 h.symm
 
-/-- **Parallel sections annihilate the exact two-forms**: if `d_A ξ = 0`, then
-`∫_Σ κ(d_A b, ξ) = 0` for every tensorial one-form `b`. So the moment map pairing
-`c ↦ ∫_Σ κ(c, ξ)` of a parallel section factors through the two-forms modulo the image of
-`d_A`. -/
+/-- *Parallel sections annihilate the exact two-forms*: if $`d_A \xi = 0`, then
+$`\int_{\Sigma} \kappa(d_A b, \xi) = 0` for every tensorial one-form {lean}`b`. So the moment map
+pairing $`c \mapsto \int_{\Sigma} \kappa(c, \xi)` of a parallel section factors through the
+two-forms modulo the image of $`d_A`. -/
 theorem integralTopFormₗ_adPairing_adCovariantExtDeriv_eq_zero_of_mem_ker
     (hκs : ∀ u v, κ u v = κ v u) (hA : IsConnectionForm A) {ξ : adTensorialForms G P IB IG 0}
     (hξ : ξ ∈ LinearMap.ker (adCovariantDeriv hβ hA)) (b : adTensorialForms G P IB IG 1) :
@@ -140,11 +147,11 @@ theorem integralTopFormₗ_adPairing_adCovariantExtDeriv_eq_zero_of_mem_ker
 
 namespace adCohomologyOne
 
-/-- The **Atiyah–Bott form on the first cohomology** `H¹_A(Σ; ad P)`: the bilinear form
-`([a], [b]) ↦ Ω(a, b) = ∫_Σ κ(a ∧ b)` on the classes of closed tensorial one-forms. It is well
-defined since `Ω(d_A ξ, b) = 0` when `d_A b = 0`
-(`TauCeti.PrincipalBundle.atiyahBottForm_adCovariantDeriv_eq_zero_of_mem_ker`) and `Ω` is
-antisymmetric. -/
+/-- The *Atiyah–Bott form on the first cohomology* $`H^1_A(\Sigma; \operatorname{ad} P)`: the
+bilinear form $`([a], [b]) \mapsto \Omega(a, b) = \int_{\Sigma} \kappa(a \land b)` on the classes of
+closed tensorial one-forms. It is well defined since $`\Omega(d_A \xi, b) = 0` when $`d_A b = 0`
+({name}`TauCeti.PrincipalBundle.atiyahBottForm_adCovariantDeriv_eq_zero_of_mem_ker`) and $`\Omega`
+is antisymmetric. -/
 def atiyahBottForm (hκs : ∀ u v, κ u v = κ v u) (hA : IsConnectionForm A) :
     LinearMap.BilinForm ℝ (adCohomologyOne hβ hA) :=
   ((PrincipalBundle.atiyahBottForm hκ o).compl₁₂
@@ -164,7 +171,7 @@ def atiyahBottForm (hκs : ∀ u v, κ u v = κ v u) (hA : IsConnectionForm A) :
         neg_zero])
 
 /-- The Atiyah–Bott form of two classes is the Atiyah–Bott form of representatives:
-`Ω([a], [b]) = Ω(a, b)`. -/
+$`\Omega([a], [b]) = \Omega(a, b)`. -/
 @[simp]
 theorem atiyahBottForm_mk_mk (hκs : ∀ u v, κ u v = κ v u) (hA : IsConnectionForm A)
     (a b : LinearMap.ker (adCovariantExtDeriv hβ hA)) :
@@ -173,7 +180,7 @@ theorem atiyahBottForm_mk_mk (hκs : ∀ u v, κ u v = κ v u) (hA : IsConnectio
   rw [mk_apply, mk_apply, atiyahBottForm, LinearMap.liftQ₂_mk, LinearMap.compl₁₂_apply,
     Submodule.coe_subtype]
 
-/-- The Atiyah–Bott form on `H¹_A(Σ; ad P)` is alternating. -/
+/-- The Atiyah–Bott form on $`H^1_A(\Sigma; \operatorname{ad} P)` is alternating. -/
 theorem atiyahBottForm_isAlt (hκs : ∀ u v, κ u v = κ v u) (hA : IsConnectionForm A) :
     (atiyahBottForm hκ o hβ hκs hA).IsAlt := by
   intro x
@@ -181,8 +188,8 @@ theorem atiyahBottForm_isAlt (hκs : ∀ u v, κ u v = κ v u) (hA : IsConnectio
   rw [atiyahBottForm_mk_mk]
   exact PrincipalBundle.atiyahBottForm_isAlt hκ o hκs (a : adTensorialForms G P IB IG 1)
 
-/-- **The Atiyah–Bott form on the first cohomology is gauge invariant**: the isomorphism
-`H¹_A ≃ H¹_(Φ_u^* A)` induced by a gauge transformation `u` preserves it. -/
+/-- *The Atiyah–Bott form on the first cohomology is gauge invariant*: the isomorphism
+$`H^1_A \simeq H^1_{\Phi_u^* A}` induced by a gauge transformation {lean}`u` preserves it. -/
 @[simp]
 theorem atiyahBottForm_gaugeEquiv (hκs : ∀ u v, κ u v = κ v u) (hA : IsConnectionForm A)
     (u : gaugeGroup G P IB IG)

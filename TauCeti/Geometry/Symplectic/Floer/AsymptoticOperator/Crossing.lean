@@ -7,66 +7,77 @@ module
 
 public import TauCeti.Analysis.ODE.DysonSeries.Parameter
 public import TauCeti.Geometry.Symplectic.Floer.AsymptoticOperator
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Crossing forms of families of asymptotic operators and of their return maps
 
-Let `(V, ω)` be a finite-dimensional symplectic vector space and `S μ r` a family of linearized
-Hamiltonian fields depending on a real parameter `μ`, with `S μ r` infinitesimally symplectic,
-`ω(S v, w) + ω(v, S w) = 0`. For each `μ` let `Ψ_μ = TauCeti.dysonSeriesLeft (S μ)` be the
-propagator of `ζ' = S μ r ζ`, a path of symplectic maps, and `A_μ ζ = J_r (ζ' - S μ r ζ)` the
-asymptotic operator (`TauCeti.Floer.asymptoticOperator`). A differentiable path `ζ` lies in the
-kernel of `A_μ` exactly when it solves `ζ' = S μ r ζ`
-(`TauCeti.Floer.asymptoticOperator_eq_zero_iff`), that is, when `ζ r = Ψ_μ(r) v` with `v = ζ 0`.
-For a one-periodic family `S μ`, a nonzero one-periodic loop lies in the kernel exactly when
-`Ψ_μ(1)` has a nonzero fixed vector, by
-`Floer.exists_ne_zero_asymptoticOperator_eq_zero_iff_exists_ne_zero_dysonSeriesLeft_apply_eq_self`.
+Let $`(V, \omega)` be a finite-dimensional symplectic vector space and $`S \mu r` a family of
+linearized Hamiltonian fields depending on a real parameter $`\mu`, with $`S \mu r` infinitesimally
+symplectic, $`\omega(S v, w) + \omega(v, S w) = 0`. For each $`\mu` let $`\Psi_{\mu}`, given by
+{name}`TauCeti.dysonSeriesLeft` of $`S \mu`, be the propagator of $`\zeta' = S \mu r \zeta`, a path
+of symplectic maps, and $`A_{\mu} \zeta = J_r (\zeta' - S \mu r \zeta)` the asymptotic operator
+({name}`TauCeti.Floer.asymptoticOperator`). A differentiable path $`\zeta` lies in the kernel of
+$`A_{\mu}` exactly when it solves $`\zeta' = S \mu r \zeta`
+({name}`TauCeti.Floer.asymptoticOperator_eq_zero_iff`), that is, when $`\zeta r = \Psi_{\mu}(r) v`
+with $`v = \zeta 0`. For a one-periodic family $`S \mu`, a nonzero one-periodic loop lies in the
+kernel exactly when $`\Psi_{\mu}(1)` has a nonzero fixed vector, by
+{name (full := TauCeti.Floer.exists_ne_zero_asymptoticOperator_eq_zero_iff_exists_ne_zero_dysonSeriesLeft_apply_eq_self)}`Floer.exists_ne_zero_asymptoticOperator_eq_zero_iff_exists_ne_zero_dysonSeriesLeft_apply_eq_self`.
 
-As `μ` varies, two families can cross the degenerate locus: for compatible `J` and one-periodic
-`S μ`, the self-adjoint operators `A_μ`, whose crossings are governed by the crossing form
-`ζ ↦ ∫₀¹ g_r(ζ, ∂_μ A_μ ζ) dr` on their kernel, with `g_r = ω(·, J_r ·)`, and the path of
-symplectic return maps `μ ↦ Ψ_μ(t)`, whose crossings are governed by the crossing form
-`v ↦ ω(v, ∂_μ Ψ_μ(t) v)` on the fixed vectors of `Ψ_μ(t)`. The first enters the spectral flow of
-`A_μ`, the second the Conley–Zehnder index of the return maps. This file proves an integral
-identity relating the two under `ζ = Ψ_μ(·) v`, which for `t = 1` says that the two forms agree:
+As $`\mu` varies, two families can cross the degenerate locus: for compatible $`J` and one-periodic
+$`S \mu`, the self-adjoint operators $`A_{\mu}`, whose crossings are governed by the crossing form
+$`\zeta \mapsto \int_0^1 g_r(\zeta, \partial_{\mu} A_{\mu} \zeta) \, dr` on their kernel, with
+$`g_r = \omega(\cdot, J_r \cdot)`, and the path of symplectic return maps
+$`\mu \mapsto \Psi_{\mu}(t)`, whose crossings are governed by the crossing form
+$`v \mapsto \omega(v, \partial_{\mu} \Psi_{\mu}(t) v)` on the fixed vectors of $`\Psi_{\mu}(t)`. The
+first enters the spectral flow of $`A_{\mu}`, the second the Conley–Zehnder index of the return
+maps. This file proves an integral identity relating the two under $`\zeta = \Psi_{\mu}(\cdot) v`,
+which for $`t = 1` says that the two forms agree:
 
-* **The return map.** For `Ψ_μ(t) v = v`,
-  `ω(v, ∂_μ Ψ_μ(t) v) = ∫₀ᵗ ω(Ψ_μ(r) v, ∂_μ S μ r (Ψ_μ(r) v)) dr`
-  (`TauCeti.Floer.apply_deriv_dysonSeriesLeft_apply_eq_integral_symplecticForm`). This is the
-  case `B = ω` of the identity for any continuous bilinear map preserved by the propagators
-  (`TauCeti.apply_deriv_dysonSeriesLeft_apply_eq_integral`): by
-  `TauCeti.hasDerivAt_dysonSeriesLeft_parameter`, `∂_μ Ψ_μ(t) = Ψ_μ(t) ∫₀ᵗ Ψ_μ(r)⁻¹ ∂_μ S Ψ_μ(r)`,
-  and since `Ψ_μ(t)` and `Ψ_μ(r)` preserve `ω` and `Ψ_μ(t) v = v`, the outer `Ψ_μ(t)` and the
-  inverse `Ψ_μ(r)⁻¹` move to the first slot of `ω`
-  (`TauCeti.apply_dysonSeries_neg_apply`).
-* **The operators.** The parameter derivative of the asymptotic operator is
-  `∂_μ A_μ ζ = -J_r ∂_μ S ζ` (`TauCeti.Floer.hasDerivAt_asymptoticOperator_parameter`), and
-  `g_r(ζ, -J_r w) = ω(ζ, w)` since `J_r² = -1`. Hence the integral `∫₀ᵗ g_r(ζ, ∂_μ A_μ ζ) dr`
-  along `ζ = Ψ_μ(·) v` is the crossing form of the return maps at `v`
-  (`TauCeti.Floer.apply_deriv_dysonSeriesLeft_apply_eq_integral_associatedBilinForm`). This
-  integral identity needs no compatibility, continuity or periodicity of `J`. Only for compatible
-  `J`, one-periodic `S μ` and `t = 1` is `ζ` a kernel loop of the self-adjoint operators `A_μ`
-  and the integral their crossing form.
-* **Weights.** For the weighted fields `S r - δ J_r`, whose asymptotic operators are `A - δ`
-  (`TauCeti.Floer.asymptoticOperator_sub_smul`), the crossing form of the return maps is
-  `ω(v, ∂_δ Ψ_δ(t) v) = -∫₀ᵗ ω(ζ r, J_r ζ r) dr`
-  (`TauCeti.Floer.apply_deriv_dysonSeriesLeft_sub_smul_apply_eq_neg_integral`). For compatible
-  `J` and `t > 0` it is negative definite
-  (`TauCeti.Floer.apply_deriv_dysonSeriesLeft_sub_smul_apply_neg`): every weight at which a
-  fixed vector appears is a regular crossing of the return maps, just as `δ ↦ A - δ` crosses each
-  eigenvalue of `A` regularly, with crossing form `-∫ g(ζ, ζ)`.
+* *The return map.* For $`\Psi_{\mu}(t) v = v`,
+  $`\omega(v, \partial_{\mu} \Psi_{\mu}(t) v) = \int_0^t \omega(\Psi_{\mu}(r) v, \partial_{\mu} S \mu r (\Psi_{\mu}(r) v)) \, dr`
+  ({forward}`TauCeti.Floer.apply_deriv_dysonSeriesLeft_apply_eq_integral_symplecticForm`). This is
+  the case $`B = \omega` of the identity for any continuous bilinear map preserved by the
+  propagators ({name}`TauCeti.apply_deriv_dysonSeriesLeft_apply_eq_integral`): by
+  {name}`TauCeti.hasDerivAt_dysonSeriesLeft_parameter`,
+  $`\partial_{\mu} \Psi_{\mu}(t) = \Psi_{\mu}(t) \int_0^t \Psi_{\mu}(r)^{-1} \partial_{\mu} S \Psi_{\mu}(r)`,
+  and since $`\Psi_{\mu}(t)` and $`\Psi_{\mu}(r)` preserve $`\omega` and $`\Psi_{\mu}(t) v = v`, the
+  outer $`\Psi_{\mu}(t)` and the inverse $`\Psi_{\mu}(r)^{-1}` move to the first slot of $`\omega`
+  ({name}`TauCeti.apply_dysonSeries_neg_apply`).
+* *The operators.* The parameter derivative of the asymptotic operator is
+  $`\partial_{\mu} A_{\mu} \zeta = -J_r \partial_{\mu} S \zeta`
+  ({forward}`TauCeti.Floer.hasDerivAt_asymptoticOperator_parameter`), and
+  $`g_r(\zeta, -J_r w) = \omega(\zeta, w)` since $`J_r^2 = -1`. Hence the integral
+  $`\int_0^t g_r(\zeta, \partial_{\mu} A_{\mu} \zeta) \, dr` along $`\zeta = \Psi_{\mu}(\cdot) v` is
+  the crossing form of the return maps at $`v`
+  ({forward}`TauCeti.Floer.apply_deriv_dysonSeriesLeft_apply_eq_integral_associatedBilinForm`). This
+  integral identity needs no compatibility, continuity or periodicity of $`J`. Only for compatible
+  $`J`, one-periodic $`S \mu` and $`t = 1` is $`\zeta` a kernel loop of the self-adjoint operators
+  $`A_{\mu}` and the integral their crossing form.
+* *Weights.* For the weighted fields $`S r - \delta J_r`, whose asymptotic operators are
+  $`A - \delta` ({name}`TauCeti.Floer.asymptoticOperator_sub_smul`), the crossing form of the return
+  maps is
+  $`\omega(v, \partial_{\delta} \Psi_{\delta}(t) v) = -\int_0^t \omega(\zeta r, J_r \zeta r) \, dr`
+  ({forward}`TauCeti.Floer.apply_deriv_dysonSeriesLeft_sub_smul_apply_eq_neg_integral`). For
+  compatible $`J` and $`t > 0` it is negative definite
+  ({forward}`TauCeti.Floer.apply_deriv_dysonSeriesLeft_sub_smul_apply_neg`): every weight at which a
+  fixed vector appears is a regular crossing of the return maps, just as
+  $`\delta \mapsto A - \delta` crosses each eigenvalue of $`A` regularly, with crossing form
+  $`-\int g(\zeta, \zeta)`.
 
 The sign conventions are those of the forms: the Conley–Zehnder crossing form of
-`TauCeti.Analysis.Matrix.SymplecticGroup.ConleyZehnder.Crossing` and the spectral crossing form of
-`TauCeti.Analysis.Fredholm.Spectral.RegularCrossings` are read off from them after fixing the
-standard symplectic form in coordinates.
+{module -checked}`TauCeti.Analysis.Matrix.SymplecticGroup.ConleyZehnder.Crossing` and the spectral
+crossing form of {module -checked}`TauCeti.Analysis.Fredholm.Spectral.RegularCrossings` are read off
+from them after fixing the standard symplectic form in coordinates.
 
 ## References
 
-* J. Robbin and D. Salamon, *The spectral flow and the Maslov index*, Bull. London Math. Soc.
-  27 (1995), 1–33, Section 4 (the crossing forms of the operators `∂_t - S` and of their
+* J. Robbin and D. Salamon, _The spectral flow and the Maslov index_, Bull. London Math. Soc.
+  27 (1995), 1–33, Section 4 (the crossing forms of the operators $`\partial_t - S` and of their
   fundamental solutions).
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
   Math. Ser. 7 (1999), Lecture 2.
 -/
 
@@ -81,11 +92,12 @@ namespace Floer
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
   {ω : SymplecticForm V}
 
-/-- **The crossing form of a family of return maps.** Let `S μ r` be jointly continuous with a
-jointly continuous parameter derivative `S' μ r`, and let `S μ r` be infinitesimally symplectic
-at the parameter `μ`. If `v` is a fixed vector of the propagator `Ψ_μ(t)` of `ζ' = S μ r ζ`, then
-`ω(v, ∂_μ Ψ_μ(t) v) = ∫₀ᵗ ω(Ψ_μ(r) v, S' μ r (Ψ_μ(r) v)) dr`. This is the case `B = ω` of
-`TauCeti.apply_deriv_dysonSeriesLeft_apply_eq_integral`. -/
+/-- *The crossing form of a family of return maps.* Let $`S \mu r` be jointly continuous with a
+jointly continuous parameter derivative $`S' \mu r`, and let $`S \mu r` be infinitesimally
+symplectic at the parameter {lean}`μ`. If {lean}`v` is a fixed vector of the propagator
+$`\Psi_{\mu}(t)` of $`\zeta' = S \mu r \zeta`, then
+$`\omega(v, \partial_{\mu} \Psi_{\mu}(t) v) = \int_0^t \omega(\Psi_{\mu}(r) v, S' \mu r (\Psi_{\mu}(r) v)) \, dr`.
+This is the case $`B = \omega` of {name}`TauCeti.apply_deriv_dysonSeriesLeft_apply_eq_integral`. -/
 theorem apply_deriv_dysonSeriesLeft_apply_eq_integral_symplecticForm {S S' : ℝ → ℝ → V →L[ℝ] V}
     (hS : Continuous (uncurry S)) (hS' : Continuous (uncurry S'))
     (hd : ∀ μ r, HasDerivAt (fun μ ↦ S μ r) (S' μ r) μ) {μ t : ℝ}
@@ -98,9 +110,9 @@ theorem apply_deriv_dysonSeriesLeft_apply_eq_integral_symplecticForm {S S' : ℝ
   simpa only [hB] using TauCeti.apply_deriv_dysonSeriesLeft_apply_eq_integral hS hS' hd
     ω.toBilinForm.toContinuousBilinearMap (by simpa only [hB] using hskew) hv
 
-/-- **The parameter derivative of the asymptotic operator.** If `ν ↦ S ν t` has the derivative
-`S'` at `μ`, then at a fixed loop `ζ` the asymptotic operators `A_ν ζ (t)` of `S ν` have the
-derivative `-J_t (S' (ζ t))` at `μ`. -/
+/-- *The parameter derivative of the asymptotic operator.* If $`\nu \mapsto S \nu t` has the
+derivative {lean}`S'` at {lean}`μ`, then at a fixed loop {lean}`ζ` the asymptotic operators
+$`A_{\nu} \zeta (t)` of $`S \nu` have the derivative $`-J_t (S'(\zeta t))` at {lean}`μ`. -/
 theorem hasDerivAt_asymptoticOperator_parameter {J : ℝ → AlmostComplexStructure V}
     {S : ℝ → ℝ → V →L[ℝ] V} {S' : V →L[ℝ] V} {ζ : ℝ → V} {μ t : ℝ}
     (hd : HasDerivAt (fun ν ↦ S ν t) S' μ) :
@@ -111,13 +123,15 @@ theorem hasDerivAt_asymptoticOperator_parameter {J : ℝ → AlmostComplexStruct
   rw [funext fun ν ↦ asymptoticOperator_def J (S ν) ζ t]
   simpa only [comp_def, LinearMap.coe_toContinuousLinearMap', map_neg] using hJ
 
-/-- **The crossing forms of the asymptotic operators and of their return maps agree.** Under the
-hypotheses of `TauCeti.Floer.apply_deriv_dysonSeriesLeft_apply_eq_integral_symplecticForm`, for
-every family `J` of almost complex structures, the crossing form `ω(v, ∂_μ Ψ_μ(t) v)` of the return
-maps at a fixed vector `v` of `Ψ_μ(t)` equals the integral `∫₀ᵗ g_r(ζ, ∂_μ A_μ ζ) dr` along
-`ζ = Ψ_μ(·) v`, where `A_μ` are the asymptotic operators and `g_r = ω(·, J_r ·)`. For compatible
-`J`, one-periodic `S μ` and `t = 1`, this integral is the crossing form of the self-adjoint
-operators `A_μ` at the kernel loop `ζ`. -/
+/-- *The crossing forms of the asymptotic operators and of their return maps agree.* Under the
+hypotheses of {name}`TauCeti.Floer.apply_deriv_dysonSeriesLeft_apply_eq_integral_symplecticForm`,
+for every family {lean}`J` of almost complex structures, the crossing form
+$`\omega(v, \partial_{\mu} \Psi_{\mu}(t) v)` of the return maps at a fixed vector {lean}`v` of
+$`\Psi_{\mu}(t)` equals the integral $`\int_0^t g_r(\zeta, \partial_{\mu} A_{\mu} \zeta) \, dr`
+along $`\zeta = \Psi_{\mu}(\cdot) v`, where $`A_{\mu}` are the asymptotic operators and
+$`g_r = \omega(\cdot, J_r \cdot)`. For compatible {lean}`J`, one-periodic {lean}`S μ` and $`t = 1`,
+this integral is the crossing form of the self-adjoint operators $`A_{\mu}` at the kernel loop
+$`\zeta`. -/
 theorem apply_deriv_dysonSeriesLeft_apply_eq_integral_associatedBilinForm
     (J : ℝ → AlmostComplexStructure V) {S S' : ℝ → ℝ → V →L[ℝ] V}
     (hS : Continuous (uncurry S)) (hS' : Continuous (uncurry S'))
@@ -136,10 +150,13 @@ section Weight
 
 variable {J : ℝ → AlmostComplexStructure V} {S : ℝ → V →L[ℝ] V}
 
-/-- **The crossing form of the weighted return maps.** For continuous families `S` and `J`, with
-`S r` infinitesimally symplectic and `J r` preserving `ω`, let `Ψ_δ` be the propagator of
-`ζ' = (S r - δ J_r) ζ`, the field of the weighted asymptotic operator `A - δ`. If `v` is a fixed
-vector of `Ψ_δ(t)`, then `ω(v, ∂_δ Ψ_δ(t) v) = -∫₀ᵗ ω(ζ r, J_r ζ r) dr` with `ζ r = Ψ_δ(r) v`. -/
+/-- *The crossing form of the weighted return maps.* For continuous families {lean}`S` and
+{lean}`J`, with $`S(r)` infinitesimally symplectic and $`J(r)` preserving {lean}`ω`, let
+$`\Psi_{\delta}` be the propagator of $`\zeta' = (S r - \delta J_r) \zeta`, the field of the
+weighted asymptotic operator $`A - \delta`. If {lean}`v` is a fixed vector of $`\Psi_{\delta}(t)`,
+then
+$`\omega(v, \partial_{\delta} \Psi_{\delta}(t) v) = -\int_0^t \omega(\zeta r, J_r \zeta r) \, dr`
+with $`\zeta r = \Psi_{\delta}(r) v`. -/
 theorem apply_deriv_dysonSeriesLeft_sub_smul_apply_eq_neg_integral (hSc : Continuous S)
     (hJc : Continuous J) (hJ : ∀ r, ω.Invariant (J r))
     (hskew : ∀ r u w, ω (S r u) w + ω u (S r w) = 0) {δ t : ℝ} {v : V}
@@ -161,10 +178,12 @@ theorem apply_deriv_dysonSeriesLeft_sub_smul_apply_eq_neg_integral (hSc : Contin
     (fun r ↦ sub_smul_apply_add_apply_eq_zero (hJ r) (hskew r) δ) hv, ← integral_neg]
   simp [Jc]
 
-/-- **Weight crossings of the return maps are negative definite.** For continuous families `S`
-and `J`, with `S r` infinitesimally symplectic and `J r` compatible with `ω`, and for `t > 0`,
-the crossing form of the weighted return maps `δ ↦ Ψ_δ(t)` is negative at every nonzero fixed
-vector `v` of `Ψ_δ(t)`: `ω(v, ∂_δ Ψ_δ(t) v) < 0`. -/
+/-- *Weight crossings of the return maps are negative definite.* For continuous families {lean}`S`
+and {lean}`J`, with $`S(r)` infinitesimally symplectic and $`J(r)` compatible with {lean}`ω`, and
+for $`t > 0`, the crossing form of the weighted return maps $`\delta \mapsto \Psi_{\delta}(t)` is
+negative at every nonzero fixed vector {lean}`v` of $`\Psi_{\delta}(t)`:
+$`\omega(v, \partial_{\delta} \Psi_{\delta}(t) v) < 0`.
+-/
 theorem apply_deriv_dysonSeriesLeft_sub_smul_apply_neg (hSc : Continuous S)
     (hJc : Continuous J) (hJ : ∀ r, ω.Compatible (J r))
     (hskew : ∀ r u w, ω (S r u) w + ω u (S r w) = 0) {δ t : ℝ} (ht : 0 < t) {v : V}

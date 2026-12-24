@@ -9,58 +9,64 @@ public import TauCeti.Geometry.Symplectic.Capacity.HoferZehnder
 public import TauCeti.Geometry.Symplectic.Hamiltonian.AlmostExistence
 import TauCeti.Analysis.Calculus.Deriv.Const
 import TauCeti.Analysis.SpecialFunctions.SmoothTransition
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Short closed characteristics on the levels of an energy function
 
-Let `σ` be a nondegenerate two-form on a finite-dimensional manifold `M`, `U, W ⊆ M`, and
-`F : M → ℝ` a smooth function whose sublevel set `{F ≤ b}` is compact and lies in the interiors of
-`U` and of `M`. Let `a < b`, and assume that `F` takes a value below `a` somewhere and a value above
-`b` somewhere in the interior of `U`; all results below rely on these assumptions. Loops are tested
-for contractibility in `W`. Consider the Hamiltonians `μ ∘ F`, where `μ` is a smooth nonincreasing
-step from its maximum `v` on `(-∞, a]` down to `0` on `[b, ∞)`. Since `X_{μ ∘ F} = μ'(F) X_F`, the
-function `F` is constant along the orbits of `μ ∘ F`, and on the level `F⁻¹(s)` these orbits are
-those of `X_F` run at the constant speed `μ'(s)`. A `T`-periodic orbit of `μ ∘ F` is therefore
-either constant or a closed orbit of `X_F` on a level `s ∈ (a, b)`, of period `|μ'(s)| T`. If no
-level of `F` in `(a, b)` carries a nonconstant periodic orbit of `X_F` of period at most `τ` whose
-loop is contractible in `W`, then every `μ ∘ F` with `|μ'| ≤ τ` is `HZ°`-admissible for `U` in `W`
-(`TauCeti.SmoothTwoForm.IsNondegenerate.isContractibleHZAdmissible_comp`). Such steps exist for
-every `v < τ (b - a)` (`TauCeti.exists_contDiff_antitone_cutoff_abs_deriv_le`), so the
-`π₁`-sensitive Hofer–Zehnder capacity `c°_HZ(U; W)` is at least `τ (b - a)`
-(`TauCeti.SmoothTwoForm.IsNondegenerate.ofReal_mul_sub_le_contractibleHZCapacity`). For `U = W` this
-bounds the capacity `c°_HZ(W)` of `W`.
+Let $`\sigma` be a nondegenerate two-form on a finite-dimensional manifold $`M`,
+$`U, W \subseteq M`, and $`F : M \to \mathbb{R}` a smooth function whose sublevel set $`\{F \le b\}`
+is compact and lies in the interiors of $`U` and of $`M`. Let $`a < b`, and assume that $`F` takes a
+value below $`a` somewhere and a value above $`b` somewhere in the interior of $`U`; all results
+below rely on these assumptions. Loops are tested for contractibility in $`W`. Consider the
+Hamiltonians $`\mu \circ F`, where $`\mu` is a smooth nonincreasing step from its maximum $`v` on
+$`(-\infty, a]` down to $`0` on $`[b, \infty)`. Since $`X_{\mu \circ F} = \mu'(F) X_F`, the function
+$`F` is constant along the orbits of $`\mu \circ F`, and on the level $`F^{-1}(s)` these orbits are
+those of $`X_F` run at the constant speed $`\mu'(s)`. A $`T`-periodic orbit of $`\mu \circ F` is
+therefore either constant or a closed orbit of $`X_F` on a level $`s \in (a, b)`, of period
+$`|\mu'(s)| T`. If no level of $`F` in $`(a, b)` carries a nonconstant periodic orbit of $`X_F` of
+period at most $`\tau` whose loop is contractible in $`W`, then every $`\mu \circ F` with
+$`|\mu'| \le \tau` is $`\mathrm{HZ}^\circ`-admissible for $`U` in $`W`
+({forward}`TauCeti.SmoothTwoForm.IsNondegenerate.isContractibleHZAdmissible_comp`). Such steps exist
+for every $`v < \tau (b - a)` ({name}`TauCeti.exists_contDiff_antitone_cutoff_abs_deriv_le`), so the
+$`\pi_1`-sensitive Hofer–Zehnder capacity $`c^\circ_{\mathrm{HZ}}(U; W)` is at least $`\tau (b - a)`
+({forward}`TauCeti.SmoothTwoForm.IsNondegenerate.ofReal_mul_sub_le_contractibleHZCapacity`). For
+$`U = W` this bounds the capacity $`c^\circ_{\mathrm{HZ}}(W)` of $`W`.
 
-Read the other way, this is the step of the Hofer–Zehnder and Struwe argument that turns
-finiteness of the capacity into periodic orbits: if `c°_HZ(U; W) < τ (b - a)`, some level of `F`
-in `(a, b)` carries a closed characteristic of period at most `τ`, contractible in `W`
-(`IsNondegenerate.exists_mem_Ioo_hasContractibleClosedCharacteristicOfPeriodLE`).
-In particular, if `c°_HZ(U; W)` is finite, every interval of levels `(a, b)` satisfying the
-assumptions above contains a level carrying a closed characteristic contractible in `W`
-(`TauCeti.SmoothTwoForm.IsNondegenerate.exists_mem_Ioo_hasContractibleClosedCharacteristic`):
-since subintervals of such an interval again satisfy these assumptions, closed characteristics
-exist on a dense subset of the union of such intervals. Passing from a dense set of levels to
-almost every level, as in the Hofer–Zehnder–Struwe theorem, additionally needs the monotonicity of
-a capacity in the level, to bound the periods `τ` on shrinking intervals of levels, and a
-compactness argument for the resulting orbits; neither is treated here.
+Read the other way, this is the step of the Hofer–Zehnder and Struwe argument that turns finiteness
+of the capacity into periodic orbits: if $`c^\circ_{\mathrm{HZ}}(U; W) < \tau (b - a)`, some level
+of $`F` in $`(a, b)` carries a closed characteristic of period at most $`\tau`, contractible in $`W`
+({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_mem_Ioo_hasContractibleClosedCharacteristicOfPeriodLE)}`IsNondegenerate.exists_mem_Ioo_hasContractibleClosedCharacteristicOfPeriodLE`).
+In particular, if $`c^\circ_{\mathrm{HZ}}(U; W)` is finite, every interval of levels $`(a, b)`
+satisfying the assumptions above contains a level carrying a closed characteristic contractible in
+$`W`
+({forward}`TauCeti.SmoothTwoForm.IsNondegenerate.exists_mem_Ioo_hasContractibleClosedCharacteristic`):
+since subintervals of such an interval again satisfy these assumptions, closed characteristics exist
+on a dense subset of the union of such intervals. Passing from a dense set of levels to almost every
+level, as in the Hofer–Zehnder–Struwe theorem, additionally needs the monotonicity of a capacity in
+the level, to bound the periods $`\tau` on shrinking intervals of levels, and a compactness argument
+for the resulting orbits; neither is treated here.
 
 ## Main results
 
-* `TauCeti.SmoothTwoForm.IsNondegenerate.isContractibleHZAdmissible_comp`: in the absence of
-  short contractible closed orbits on the levels in `(a, b)`, `μ ∘ F` is `HZ°`-admissible for `U`
-  in `W`.
-* `TauCeti.SmoothTwoForm.IsNondegenerate.ofReal_mul_sub_le_contractibleHZCapacity`: in the
-  absence of short contractible closed orbits on the levels in `(a, b)`, the capacity is at least
-  `τ (b - a)`.
-* `IsNondegenerate.exists_mem_Ioo_hasContractibleClosedCharacteristicOfPeriodLE`:
-  if the capacity is less than `τ (b - a)`, a level in `(a, b)` carries a contractible closed
-  characteristic of period at most `τ`.
-* `TauCeti.SmoothTwoForm.IsNondegenerate.exists_mem_Ioo_hasContractibleClosedCharacteristic`:
-  finite capacity gives a closed characteristic on some level in every interval `(a, b)`
-  satisfying the assumptions above.
+* {forward}`TauCeti.SmoothTwoForm.IsNondegenerate.isContractibleHZAdmissible_comp`: in the absence
+  of short contractible closed orbits on the levels in $`(a, b)`, $`\mu \circ F` is
+  $`\mathrm{HZ}^\circ`-admissible for $`U` in $`W`.
+* {forward}`TauCeti.SmoothTwoForm.IsNondegenerate.ofReal_mul_sub_le_contractibleHZCapacity`: in the
+  absence of short contractible closed orbits on the levels in $`(a, b)`, the capacity is at least
+  $`\tau (b - a)`.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_mem_Ioo_hasContractibleClosedCharacteristicOfPeriodLE)}`IsNondegenerate.exists_mem_Ioo_hasContractibleClosedCharacteristicOfPeriodLE`:
+  if the capacity is less than $`\tau (b - a)`, a level in $`(a, b)` carries a contractible closed
+  characteristic of period at most $`\tau`.
+* {forward}`TauCeti.SmoothTwoForm.IsNondegenerate.exists_mem_Ioo_hasContractibleClosedCharacteristic`:
+  finite capacity gives a closed characteristic on some level in every interval $`(a, b)` satisfying
+  the assumptions above.
 
 ## References
 
-* H. Hofer, E. Zehnder, *Symplectic Invariants and Hamiltonian Dynamics*, Birkhäuser, 1994,
+* H. Hofer, E. Zehnder, _Symplectic Invariants and Hamiltonian Dynamics_, Birkhäuser, 1994,
   Sections 4.1 and 4.2.
 * M. Struwe, *Existence of periodic solutions of Hamiltonian systems on almost every energy
   surface*, Bol. Soc. Brasil. Mat. (N.S.) 20 (1990), 49–58.
@@ -83,12 +89,13 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topological
   {I : ModelWithCorners ℝ E H} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [FiniteDimensional ℝ E] {σ : SmoothTwoForm I M} {W U : Set M} {F : M → ℝ} {a b τ : ℝ}
 
-/-- **Admissibility of `μ ∘ F`.** Let `F` be smooth with `{F ≤ b}` compact and contained in the
-interiors of `U` and of `M`, taking values below `a < b` somewhere and above `b` somewhere in the
-interior of `U`. Let `μ` be smooth and nonincreasing, constant on `(-∞, a]` and zero on
-`[b, ∞)` (so `μ ≥ 0` and `μ' = 0` outside `(a, b)`), with `|μ'| ≤ τ` everywhere. If no
-level `F⁻¹(s)`, `s ∈ (a, b)`, carries a nonconstant `T`-periodic orbit of `X_F` with `T ≤ τ`
-whose loop is contractible in `W`, then `μ ∘ F` is `HZ°`-admissible for `U` in `W`. -/
+/-- *Admissibility of $`\mu \circ F`.* Let {lean}`F` be smooth with $`\{F \le b\}` compact and
+contained in the interiors of {lean}`U` and of {lean}`M`, taking values below $`a < b` somewhere and
+above {lean}`b` somewhere in the interior of {lean}`U`. Let {lean}`μ` be smooth and nonincreasing,
+constant on $`(-\infty, a]` and zero on $`[b, \infty)` (so $`\mu \ge 0` and $`\mu' = 0` outside
+$`(a, b)`), with $`|\mu'| \le \tau` everywhere. If no level $`F^{-1}(s)`, $`s \in (a, b)`, carries a
+nonconstant $`T`-periodic orbit of $`X_F` with $`T \le \tau` whose loop is contractible in
+{lean}`W`, then $`\mu \circ F` is $`\mathrm{HZ}^\circ`-admissible for {lean}`U` in {lean}`W`. -/
 theorem IsNondegenerate.isContractibleHZAdmissible_comp (hσ : σ.IsNondegenerate)
     (hF : ContMDiff I 𝓘(ℝ) ∞ F) (hcpt : IsCompact {x | F x ≤ b})
     (hU : {x | F x ≤ b} ⊆ interior U) (hM : {x | F x ≤ b} ⊆ I.interior M)
@@ -136,11 +143,12 @@ theorem IsNondegenerate.isContractibleHZAdmissible_comp (hσ : σ.IsNondegenerat
           exact hc (hzero _ hs)
         · simpa using mul_le_mul hT1 (habs _) (abs_nonneg _) zero_le_one }
 
-/-- **A lower bound for the `π₁`-sensitive Hofer–Zehnder capacity from the levels of an energy
-function.** Let `F` be smooth with `{F ≤ b}` compact and contained in the interiors of `U` and of
-`M`, taking values below `a < b` somewhere and above `b` somewhere in the interior of `U`. If no
-level `F⁻¹(s)`, `s ∈ (a, b)`, carries a nonconstant `T`-periodic orbit of `X_F` with `T ≤ τ`
-whose loop is contractible in `W`, then `c°_HZ(U; W) ≥ τ (b - a)`. -/
+/-- *A lower bound for the $`\pi_1`-sensitive Hofer–Zehnder capacity from the levels of an energy
+function.* Let {lean}`F` be smooth with $`\{F \le b\}` compact and contained in the interiors of
+{lean}`U` and of {lean}`M`, taking values below $`a < b` somewhere and above {lean}`b` somewhere in
+the interior of {lean}`U`. If no level $`F^{-1}(s)`, $`s \in (a, b)`, carries a nonconstant
+$`T`-periodic orbit of $`X_F` with $`T \le \tau` whose loop is contractible in {lean}`W`, then
+$`c^\circ_{\mathrm{HZ}}(U; W) \ge \tau (b - a)`. -/
 theorem IsNondegenerate.ofReal_mul_sub_le_contractibleHZCapacity (hσ : σ.IsNondegenerate)
     (hF : ContMDiff I 𝓘(ℝ) ∞ F) (hab : a < b) (hcpt : IsCompact {x | F x ≤ b})
     (hU : {x | F x ≤ b} ⊆ interior U) (hM : {x | F x ≤ b} ⊆ I.interior M)
@@ -167,11 +175,11 @@ theorem IsNondegenerate.ofReal_mul_sub_le_contractibleHZCapacity (hσ : σ.IsNon
   calc ENNReal.ofReal v = ENNReal.ofReal (⨆ x, (μ ∘ F) x) := by rw [hsup]
     _ ≤ _ := hadm.ofReal_iSup_le_contractibleHZCapacity
 
-/-- **Short contractible closed orbits from a capacity bound.** Let `F` be smooth with
-`{F ≤ b}` compact and contained in the interiors of `U` and of `M`, taking values below `a < b`
-somewhere and above `b` somewhere in the interior of `U`. If `c°_HZ(U; W) < τ (b - a)`, then some
-level `F⁻¹(s)`, `s ∈ (a, b)`, carries a closed characteristic contractible in `W` of period at
-most `τ`. -/
+/-- *Short contractible closed orbits from a capacity bound.* Let {lean}`F` be smooth with
+$`\{F \le b\}` compact and contained in the interiors of {lean}`U` and of {lean}`M`, taking values
+below $`a < b` somewhere and above {lean}`b` somewhere in the interior of {lean}`U`. If
+$`c^\circ_{\mathrm{HZ}}(U; W) < \tau (b - a)`, then some level $`F^{-1}(s)`, $`s \in (a, b)`,
+carries a closed characteristic contractible in {lean}`W` of period at most {lean}`τ`. -/
 theorem IsNondegenerate.exists_mem_Ioo_hasContractibleClosedCharacteristicOfPeriodLE
     (hσ : σ.IsNondegenerate) (hF : ContMDiff I 𝓘(ℝ) ∞ F) (hab : a < b)
     (hcpt : IsCompact {x | F x ≤ b}) (hU : {x | F x ≤ b} ⊆ interior U)
@@ -182,11 +190,12 @@ theorem IsNondegenerate.exists_mem_Ioo_hasContractibleClosedCharacteristicOfPeri
   exact hcap.not_ge (hσ.ofReal_mul_sub_le_contractibleHZCapacity hF hab hcpt hU hM ha hb
     fun s hs h' ↦ h ⟨s, hs, h'⟩)
 
-/-- **Dense existence of contractible closed characteristics.** If the `π₁`-sensitive
-Hofer–Zehnder capacity `c°_HZ(U; W)` is finite, then for every `a < b` such that `{F ≤ b}` is
-compact and contained in the interiors of `U` and of `M`, with `F` taking values below `a`
-somewhere and above `b` somewhere in the interior of `U`, some level `F⁻¹(s)` with `s ∈ (a, b)`
-carries a closed characteristic contractible in `W`. -/
+/-- *Dense existence of contractible closed characteristics.* If the $`\pi_1`-sensitive
+Hofer–Zehnder capacity $`c^\circ_{\mathrm{HZ}}(U; W)` is finite, then for every $`a < b` such that
+$`\{F \le b\}` is compact and contained in the interiors of {lean}`U` and of {lean}`M`, with
+{lean}`F` taking values below {lean}`a` somewhere and above {lean}`b` somewhere in the interior of
+{lean}`U`, some level $`F^{-1}(s)` with $`s \in (a, b)` carries a closed characteristic contractible
+in {lean}`W`. -/
 theorem IsNondegenerate.exists_mem_Ioo_hasContractibleClosedCharacteristic
     (hσ : σ.IsNondegenerate) (hF : ContMDiff I 𝓘(ℝ) ∞ F) (hab : a < b)
     (hcpt : IsCompact {x | F x ≤ b}) (hU : {x | F x ≤ b} ⊆ interior U)

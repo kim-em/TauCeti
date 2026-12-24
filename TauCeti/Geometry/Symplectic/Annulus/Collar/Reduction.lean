@@ -17,54 +17,60 @@ import TauCeti.Analysis.Calculus.FDeriv.Equiv
 import TauCeti.Dynamics.Circle.RotationNumber.Displacement
 import TauCeti.Geometry.Symplectic.Annulus.Collar
 import TauCeti.Geometry.Symplectic.Annulus.Collar.Normalization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Reducing a diffeomorphism of the strip to one equal to the identity near the boundary
 
-Let `f` be a smooth map of the closed strip `S = ℝ × [0, 1]` into itself, injective with
-invertible differential, commuting with the deck translation `(x, y) ↦ (x + 1, y)` and preserving
-each boundary line: a lift of a diffeomorphism of the closed annulus `(ℝ / ℤ) × [0, 1]` which
-preserves each boundary circle. This file writes `f = B_1 ∘ H_0` for the boundary interpolation
-`B_1` and a map `H_0` isotopic to one equal to the identity near both boundary lines.
+Let $`f` be a smooth map of the closed strip $`S = \mathbb{R} \times [0, 1]` into itself, injective
+with invertible differential, commuting with the deck translation $`(x, y) \mapsto (x + 1, y)` and
+preserving each boundary line: a lift of a diffeomorphism of the closed annulus
+$`(\mathbb{R} / \mathbb{Z}) \times [0, 1]` which preserves each boundary circle. This file writes
+$`f = B_1 \circ H_0` for the boundary interpolation $`B_1` and a map $`H_0` isotopic to one equal to
+the identity near both boundary lines.
 
-* **Boundary lifts.** The restriction of `f` to the boundary line at height `c ∈ {0, 1}` is
-  `x ↦ (b x, c)` for a lift `b` of a degree one circle map (`CircleDeg1Lift`)
-  (`TauCeti.exists_circleDeg1Lift_forall_apply_mk_eq`). No orientation hypothesis is needed: a
-  continuous injective map commuting with `x ↦ x + 1` is increasing. The lift `b` is as smooth as
-  `f` (`TauCeti.contDiff_of_forall_apply_mk_eq`), and its derivative is positive
-  (`TauCeti.deriv_pos_of_forall_apply_mk_eq`, for any monotone `b`): it is nonnegative since `b`
-  is increasing, and nonzero since the differential of `f` maps the horizontal vector `(1, 0)` to
-  `(b' x, 0)` and is injective.
-* **Interpolation and collar normalization.** Let `B_t` be the boundary interpolation
-  (`TauCeti.stripBoundaryInterpolation`) between the identity and the maps `b₀`, `b₁` of the two
-  boundary lines. Since `b₀' > 0` and `b₁' > 0`, the inverse of `B_1` is smooth near the strip, so
-  `g = B_1⁻¹ ∘ f` is a smooth map of the strip which fixes both boundary lines pointwise, commutes
-  with the deck translation and is injective; its differential is invertible because that of
-  `B_1 ∘ g = f` is. The normalization of maps fixing both lines
-  (`TauCeti.exists_isotopy_eq_self_on_strip_collars`) then deforms `g`, through maps of the same
-  kind, into a map equal to the identity on collars `ℝ × [0, δ]` and `ℝ × [1 - δ, 1]`
-  (`TauCeti.exists_isotopy_stripBoundaryInterpolation_comp_eq_self_on_strip_collars`).
+* *Boundary lifts.* The restriction of $`f` to the boundary line at height $`c \in \{0, 1\}` is
+  $`x \mapsto (b x, c)` for a lift $`b` of a degree one circle map ({name}`CircleDeg1Lift`)
+  ({forward}`TauCeti.exists_circleDeg1Lift_forall_apply_mk_eq`). No orientation hypothesis is
+  needed: a continuous injective map commuting with $`x \mapsto x + 1` is increasing. The lift $`b`
+  is as smooth as $`f` ({forward}`TauCeti.contDiff_of_forall_apply_mk_eq`), and its derivative is
+  positive ({forward}`TauCeti.deriv_pos_of_forall_apply_mk_eq`, for any monotone $`b`): it is
+  nonnegative since $`b` is increasing, and nonzero since the differential of $`f` maps the
+  horizontal vector $`(1, 0)` to $`(b'(x), 0)` and is injective.
+* *Interpolation and collar normalization.* Let $`B_t` be the boundary interpolation
+  ({name}`TauCeti.stripBoundaryInterpolation`) between the identity and the maps $`b_0`, $`b_1` of
+  the two boundary lines. Since $`b_0' > 0` and $`b_1' > 0`, the inverse of $`B_1` is smooth near
+  the strip, so $`g = B_1^{-1} \circ f` is a smooth map of the strip which fixes both boundary lines
+  pointwise, commutes with the deck translation and is injective; its differential is invertible
+  because that of $`B_1 \circ g = f` is. The normalization of maps fixing both lines
+  ({name}`TauCeti.exists_isotopy_eq_self_on_strip_collars`) then deforms $`g`, through maps of the
+  same kind, into a map equal to the identity on collars $`\mathbb{R} \times [0, \delta]` and
+  $`\mathbb{R} \times [1 - \delta, 1]`
+  ({forward}`TauCeti.exists_isotopy_stripBoundaryInterpolation_comp_eq_self_on_strip_collars`).
 
-So `f = B_1 ∘ H_0` on the strip for an isotopy `H_t`, `t ∈ [0, 1]`, of deck-equivariant
-diffeomorphisms of the strip fixing both boundary lines, with `H_1` equal to the identity near
-both lines, while `B_t` joins the identity to `B_1`. This is the reduction of the isotopy problem
+So $`f = B_1 \circ H_0` on the strip for an isotopy $`H_t`, $`t \in [0, 1]`, of deck-equivariant
+diffeomorphisms of the strip fixing both boundary lines, with $`H_1` equal to the identity near
+both lines, while $`B_t` joins the identity to $`B_1`. This is the reduction of the isotopy problem
 for diffeomorphisms of the closed annulus preserving each boundary circle to maps equal to the
 identity near the boundary.
 
 ## Main results
 
-* `TauCeti.exists_circleDeg1Lift_forall_apply_mk_eq`: the boundary maps of `f` lift to
-  `CircleDeg1Lift`s.
-* `TauCeti.contDiff_of_forall_apply_mk_eq`, `TauCeti.deriv_pos_of_forall_apply_mk_eq`: these lifts
-  are as smooth as `f`, with positive derivative.
-* `TauCeti.exists_isotopy_stripBoundaryInterpolation_comp_eq_self_on_strip_collars`: `f` is the
-  boundary interpolation `B_1` composed with a map isotopic, through deck-equivariant
-  diffeomorphisms of the strip fixing both boundary lines, to a map equal to the identity near
-  both lines.
+* {forward}`TauCeti.exists_circleDeg1Lift_forall_apply_mk_eq`: the boundary maps of $`f` lift to
+  {name}`CircleDeg1Lift`s.
+* {forward}`TauCeti.contDiff_of_forall_apply_mk_eq`,
+  {forward}`TauCeti.deriv_pos_of_forall_apply_mk_eq`: these lifts are as smooth as $`f`, with
+  positive derivative.
+* {forward}`TauCeti.exists_isotopy_stripBoundaryInterpolation_comp_eq_self_on_strip_collars`: $`f`
+  is the boundary interpolation $`B_1` composed with a map isotopic, through deck-equivariant
+  diffeomorphisms of the strip fixing both boundary lines, to a map equal to the identity near both
+  lines.
 
 ## References
 
-* D. B. A. Epstein, *Curves on 2-manifolds and isotopies*, Acta Math. 115 (1966), 83–107
+* D. B. A. Epstein, _Curves on 2-manifolds and isotopies_, Acta Math. 115 (1966), 83–107
   (isotopies of surface diffeomorphisms to the identity).
 * C. Conley and E. Zehnder, *The Birkhoff–Lewis fixed point theorem and a conjecture of
   V. I. Arnold*, Invent. Math. 73 (1983), 33–49.
@@ -83,10 +89,10 @@ variable {f : ℝ × ℝ → ℝ × ℝ} {c : ℝ}
 
 /-! ### The boundary lifts -/
 
-/-- **The boundary maps of a lift are circle lifts.** Let `f` be continuous and injective on the
-strip `ℝ × [0, 1]` and commute with the deck translation there, and let it preserve the horizontal
-line at a height `c ∈ [0, 1]`. Then its restriction to that line is `x ↦ (b x, c)` for a lift `b`
-of a degree one circle map. -/
+/-- *The boundary maps of a lift are circle lifts.* Let {lean}`f` be continuous and injective on the
+strip $`\mathbb{R} \times [0, 1]` and commute with the deck translation there, and let it preserve
+the horizontal line at a height $`c \in [0, 1]`. Then its restriction to that line is
+$`x \mapsto (b x, c)` for a lift $`b` of a degree one circle map. -/
 theorem exists_circleDeg1Lift_forall_apply_mk_eq (hc : c ∈ Icc (0 : ℝ) 1)
     (hf : ContinuousOn f (univ ×ˢ Icc 0 1)) (hinj : InjOn f (univ ×ˢ Icc 0 1))
     (hdeck : ∀ p ∈ univ ×ˢ Icc (0 : ℝ) 1, f (p + (1, 0)) = f p + (1, 0))
@@ -102,7 +108,7 @@ theorem exists_circleDeg1Lift_forall_apply_mk_eq (hc : c ∈ Icc (0 : ℝ) 1)
     simpa using congr_arg Prod.fst (hdeck _ (hmem x))
   exact ⟨CircleDeg1Lift.ofInjective _ hcont hinj' hadd, fun x ↦ Prod.ext (by simp) (hfc x)⟩
 
-/-- A map of the line read off a map of the strip along a horizontal line at a height in `[0, 1]`
+/-- A map of the line read off a map of the strip along a horizontal line at a height in $`[0, 1]`
 is as smooth as the map of the strip. -/
 theorem contDiff_of_forall_apply_mk_eq {n : WithTop ℕ∞} {b : ℝ → ℝ} (hc : c ∈ Icc (0 : ℝ) 1)
     (hf : ContDiffOn ℝ n f (univ ×ˢ Icc 0 1)) (hb : ∀ x, f (x, c) = (b x, c)) :
@@ -113,11 +119,12 @@ theorem contDiff_of_forall_apply_mk_eq {n : WithTop ℕ∞} {b : ℝ → ℝ} (h
   ext x
   simp [hb]
 
-/-- **Boundary lifts have positive derivative.** If a map `f` of the strip `ℝ × [0, 1]` has
-invertible differential within the strip at `(x, c)` and restricts to the horizontal line at
-height `c` as `x ↦ (b x, c)` for a monotone `b`, such as a circle lift, then `b' x > 0`. Neither
-differentiability of `f` at `(x, c)` nor `c ∈ [0, 1]` is assumed: both follow from the
-invertibility, since `fderivWithin` is `0` at a point where either fails. -/
+/-- *Boundary lifts have positive derivative.* If a map {lean}`f` of the strip
+$`\mathbb{R} \times [0, 1]` has invertible differential within the strip at $`(x, c)` and restricts
+to the horizontal line at height {lean}`c` as $`x \mapsto (b x, c)` for a monotone {lean}`b`, such
+as a circle lift, then $`b'(x) > 0`. Neither differentiability of {lean}`f` at $`(x, c)` nor
+$`c \in [0, 1]` is assumed: both follow from the invertibility, since {name}`fderivWithin` is $`0`
+at a point where either fails. -/
 theorem deriv_pos_of_forall_apply_mk_eq {b : ℝ → ℝ} (hbm : Monotone b) {x : ℝ}
     (hinv : (fderivWithin ℝ f (univ ×ˢ Icc 0 1) (x, c)).IsInvertible)
     (hb : ∀ x, f (x, c) = (b x, c)) : 0 < deriv b x := by
@@ -155,11 +162,12 @@ theorem deriv_pos_of_forall_apply_mk_eq {b : ℝ → ℝ} (hbm : Monotone b) {x 
 
 /-! ### The reduction -/
 
-/-- **Undoing the boundary interpolation.** For a map `f` of the strip as in
-`TauCeti.exists_isotopy_stripBoundaryInterpolation_comp_eq_self_on_strip_collars`, with boundary
-lifts `b₀`, `b₁` of class `C^m` with positive derivatives, the map `g = B_1⁻¹ ∘ f` is `C^m` on the
-strip, satisfies `B_1 ∘ g = f` there, maps the strip injectively into itself, commutes with the
-deck translation and fixes both boundary lines pointwise. -/
+/-- *Undoing the boundary interpolation.* For a map {lean}`f` of the strip as in
+{forward}`TauCeti.exists_isotopy_stripBoundaryInterpolation_comp_eq_self_on_strip_collars`, with
+boundary lifts {lean}`b₀`, {lean}`b₁` of class $`C^m` with positive derivatives, the map
+$`g = B_1^{-1} \circ f` is $`C^m` on the strip, satisfies $`B_1 \circ g = f` there, maps the strip
+injectively into itself, commutes with the deck translation and fixes both boundary lines pointwise.
+-/
 private theorem exists_contDiffOn_stripBoundaryInterpolation_comp_eq {m : WithTop ℕ∞}
     (hm : 1 ≤ m) (hf : ContDiffOn ℝ m f (univ ×ˢ Icc 0 1))
     (hdeck : ∀ p ∈ univ ×ˢ Icc (0 : ℝ) 1, f (p + (1, 0)) = f p + (1, 0))
@@ -213,17 +221,18 @@ private theorem exists_contDiffOn_stripBoundaryInterpolation_comp_eq {m : WithTo
       stripBoundaryInterpolationPartialDiffeomorph_symm_apply_one_mk_one hb₀c hb₁c hm hb₁' x
     simp only [hb₁, h]
 
-/-- **Reduction to a map equal to the identity near the boundary.** Let `f` be a `C^(n + 1)` map
-of the strip `S = ℝ × [0, 1]` into itself, `1 ≤ n`, injective with invertible differential on `S`
-and commuting with the deck translation there, which restricts to the boundary lines as
-`(x, 0) ↦ (b₀ x, 0)` and `(x, 1) ↦ (b₁ x, 1)`. Let `B_t` be the boundary interpolation of `b₀` and
-`b₁`. Then there are a jointly `C^n` family `H_t` of maps of the plane and `δ > 0` such that
+/-- *Reduction to a map equal to the identity near the boundary.* Let {lean}`f` be a $`C^{n + 1}`
+map of the strip $`S = \mathbb{R} \times [0, 1]` into itself, $`1 \le n`, injective with invertible
+differential on $`S` and commuting with the deck translation there, which restricts to the boundary
+lines as $`(x, 0) \mapsto (b_0 x, 0)` and $`(x, 1) \mapsto (b_1 x, 1)`. Let $`B_t` be the boundary
+interpolation of {lean}`b₀` and {lean}`b₁`. Then there are a jointly $`C^n` family $`H_t` of maps of
+the plane and $`\delta > 0` such that
 
-* `f = B_1 ∘ H_0` on `S`;
-* for `t ∈ [0, 1]`, `H_t` commutes with the deck translations, fixes both boundary lines
-  pointwise, maps `S` bijectively onto itself with invertible differential there, and agrees with
-  `H_0` on the band `η ≤ y ≤ 1 - η` of a prescribed `η > 0`;
-* `H_1` is the identity on the collars `y ≤ δ` and `y ≥ 1 - δ` of the strip. -/
+* $`f = B_1 \circ H_0` on $`S`;
+* for $`t \in [0, 1]`, $`H_t` commutes with the deck translations, fixes both boundary lines
+  pointwise, maps $`S` bijectively onto itself with invertible differential there, and agrees with
+  $`H_0` on the band $`\eta \le y \le 1 - \eta` of a prescribed $`\eta > 0`;
+* $`H_1` is the identity on the collars $`y \le \delta` and $`y \ge 1 - \delta` of the strip. -/
 theorem exists_isotopy_stripBoundaryInterpolation_comp_eq_self_on_strip_collars {n : ℕ∞}
     (hn : 1 ≤ n) (hf : ContDiffOn ℝ (n + 1) f (univ ×ˢ Icc 0 1))
     (hdeck : ∀ p ∈ univ ×ˢ Icc (0 : ℝ) 1, f (p + (1, 0)) = f p + (1, 0))

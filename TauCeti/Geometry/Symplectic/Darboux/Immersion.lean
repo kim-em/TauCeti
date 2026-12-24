@@ -12,47 +12,55 @@ import TauCeti.Analysis.Calculus.InverseFunctionTheorem
 import TauCeti.Analysis.Normed.Module.Alternating.Bilinear
 import TauCeti.Geometry.Manifold.Diffeomorph.Basic
 import TauCeti.Geometry.Manifold.DifferentialForm.Pullback.LocalDiffeomorph
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The relative Darboux theorem along an immersion
 
-Let `E` and `E'` be finite-dimensional real normed spaces, and let `g : E' → E` be a map of class
-`C^(r + 1)` near `y₀` whose derivative at `y₀` is injective. Let `ω₀`, `ω₁` be closed two-forms of
-class `C^r` (`r ≥ 1`) near `g y₀`, nondegenerate at `g y₀`, whose pullbacks along `g` agree near
-`y₀`. The pullbacks may have any rank. The **relative Darboux theorem along an immersion**
-(`TauCeti.exists_partialDiffeomorph_fix_immersion_compContinuousLinearMap_fderiv_eq`) gives a
-`C^r` partial diffeomorphism `Φ` of `E`, defined near `g y₀`, which fixes `g y` for every `y` near
-`y₀` and pulls `ω₁` back to `ω₀` on its source.
+Let $`E` and $`E'` be finite-dimensional real normed spaces, and let $`g : E' \to E` be a map of
+class $`C^{r + 1}` near $`y_0` whose derivative at $`y_0` is injective. Let $`\omega_0`, $`\omega_1`
+be closed two-forms of class $`C^r` ($`r \ge 1`) near $`g y_0`, nondegenerate at $`g y_0`, whose
+pullbacks along $`g` agree near $`y_0`. The pullbacks may have any rank. The *relative Darboux
+theorem along an immersion*
+({forward}`TauCeti.exists_partialDiffeomorph_fix_immersion_compContinuousLinearMap_fderiv_eq`) gives
+a $`C^r` partial diffeomorphism $`\Phi` of $`E`, defined near $`g y_0`, which fixes $`g(y)` for
+every $`y` near $`y_0` and pulls $`\omega_1` back to $`\omega_0` on its source.
 
 This removes the adapted coordinates from the relative Darboux theorem
-`TauCeti.exists_diffeomorph_fix_zeroSection_eventually_compContinuousLinearMap_fderiv_eq`, in
-which the submanifold is the zero section of a product. To straighten `g`, choose a complement `N`
-of the range of `dg_{y₀}` and put
+{name}`TauCeti.exists_diffeomorph_fix_zeroSection_eventually_compContinuousLinearMap_fderiv_eq`, in
+which the submanifold is the zero section of a product. To straighten $`g`, choose a complement $`N`
+of the range of $`dg_{y_0}` and put
 
-`θ : E' × N → E`, `θ (y, n) = g y + n`.
+$`\theta : E' \times N \to E`, $`\theta (y, n) = g y + n`.
 
-Its derivative at `(y₀, 0)` is the isomorphism `(u, n) ↦ dg_{y₀} u + n`, so by the inverse function
-theorem `θ` restricts to a `C^(r + 1)` partial diffeomorphism near `(y₀, 0)`, and it sends the zero
-section `(y, 0)` to `g y`. The forms `θ^* ω₀` and `θ^* ω₁` are closed, of class `C^r`,
-nondegenerate at `(y₀, 0)`, and have the same pullback to the zero section, because
-`dθ_{(y, 0)} ∘ inl = dg_y`. The adapted theorem gives a diffeomorphism `Ψ` of `E' × N` fixing the
-zero section near `(y₀, 0)` with `Ψ^* θ^* ω₁ = θ^* ω₀` there, and `Φ = θ ∘ Ψ ∘ θ⁻¹` is the
-required partial diffeomorphism. Pulling back along `θ` costs one derivative, which is why `g` is
-assumed one degree more regular than the forms.
+Its derivative at $`(y_0, 0)` is the isomorphism $`(u, n) \mapsto dg_{y_0} u + n`, so by the inverse
+function theorem $`\theta` restricts to a $`C^{r + 1}` partial diffeomorphism near $`(y_0, 0)`, and
+it sends the zero section $`(y, 0)` to $`g(y)`. The forms $`\theta^* \omega_0` and
+$`\theta^* \omega_1` are closed, of class $`C^r`, nondegenerate at $`(y_0, 0)`, and have the same
+pullback to the zero section, because $`d\theta_{(y, 0)} \circ \operatorname{inl} = dg_y`. The
+adapted theorem gives a diffeomorphism $`\Psi` of $`E' \times N` fixing the zero section near
+$`(y_0, 0)` with $`\Psi^* \theta^* \omega_1 = \theta^* \omega_0` there, and
+$`\Phi = \theta \circ \Psi \circ \theta^{-1}` is the required partial diffeomorphism. Pulling back
+along $`\theta` costs one derivative, which is why $`g` is assumed one degree more regular than the
+forms.
 
 This is the local, coordinate form of the point-germ relative Darboux theorem for an arbitrary
 immersed submanifold, consumed by its version on manifolds.
 
-As in `TauCeti.exists_diffeomorph_eventually_compContinuousLinearMap_fderiv_eq`, forms are Mathlib's
-continuous alternating maps with its exterior derivative `extDeriv`, the pullback of `ω` along `ψ`
-at `x` is `(ω (ψ x)).compContinuousLinearMap (fderiv ℝ ψ x)`, and nondegeneracy of `ω(x)` says that
-no nonzero `v` has `ω(x)(v, w) = 0` for every `w`.
+As in
+{name (scope := "TauCeti.Geometry.Symplectic.Darboux.Basic")}`TauCeti.exists_diffeomorph_eventually_compContinuousLinearMap_fderiv_eq`,
+forms are Mathlib's continuous alternating maps with its exterior derivative {name}`extDeriv`, the
+pullback of $`\omega` along $`\psi` at $`x` is
+$`\omega(\psi(x)) \circ \operatorname{fderiv}(\mathbb{R}, \psi, x)`, and nondegeneracy of
+$`\omega(x)` says that no nonzero $`v` has $`\omega(x)(v, w) = 0` for every $`w`.
 
 ## References
 
-* A. Weinstein, *Symplectic manifolds and their Lagrangian submanifolds*, Advances in Mathematics
+* A. Weinstein, _Symplectic manifolds and their Lagrangian submanifolds_, Advances in Mathematics
   6 (1971), 329–346 (the relative Darboux theorem).
-* A. Cannas da Silva, *Lectures on Symplectic Geometry*, Lecture Notes in Mathematics 1764,
+* A. Cannas da Silva, _Lectures on Symplectic Geometry_, Lecture Notes in Mathematics 1764,
   Springer, 2001, Section 7 (Moser's relative theorem).
 -/
 
@@ -67,12 +75,13 @@ variable {E E' : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimens
   [NormedAddCommGroup E'] [NormedSpace ℝ E'] [FiniteDimensional ℝ E']
 
 omit [FiniteDimensional ℝ E] in
-/-- **The relative Darboux theorem through a straightening chart.** Let `Θ` be a partial
-diffeomorphism of class `C^(r + 1)` from `E' × N` to `E`, defined at `(y₀, 0)`, with derivative
-`e` there, and mapping into an open set `W`. Let `ω₀`, `ω₁` be closed `C^r` two-forms on `W`,
-nondegenerate at `Θ (y₀, 0)`, with the same pullback along `y ↦ Θ (y, 0)` wherever this is defined.
-Then some `C^r` partial diffeomorphism of `E` with `Θ (y₀, 0)` in its source fixes `Θ (y, 0)` for
-`y` near `y₀` and pulls `ω₁` back to `ω₀` on its source. -/
+/-- *The relative Darboux theorem through a straightening chart.* Let {lean}`Θ` be a partial
+diffeomorphism of class $`C^{r + 1}` from $`E' \times N` to {lean}`E`, defined at $`(y_0, 0)`, with
+derivative {lean}`e` there, and mapping into an open set {lean}`W`. Let {lean}`ω₀`, {lean}`ω₁` be
+closed $`C^r` two-forms on {lean}`W`, nondegenerate at {lean}`Θ (y₀, 0)`, with the same pullback
+along $`y \mapsto \Theta (y, 0)` wherever this is defined. Then some $`C^r` partial diffeomorphism
+of {lean}`E` with {lean}`Θ (y₀, 0)` in its source fixes $`\Theta (y, 0)` for $`y` near {lean}`y₀`
+and pulls {lean}`ω₁` back to {lean}`ω₀` on its source. -/
 private theorem exists_partialDiffeomorph_fix_image_zeroSection {N : Type*}
     [NormedAddCommGroup N] [NormedSpace ℝ N] [FiniteDimensional ℝ N]
     {ω₀ ω₁ : E → E [⋀^Fin 2]→L[ℝ] ℝ} {W : Set E} {r : ℕ∞} (hr : 1 ≤ r) (hW : IsOpen W)
@@ -139,12 +148,13 @@ private theorem exists_partialDiffeomorph_fix_image_zeroSection {N : Type*}
   filter_upwards [hc.eventually (hOo.mem_nhds hy₀O), hfix] with y hyO hy
   rw [(hΦO _ hyO).2, hΨc, hy]
 
-/-- **The relative Darboux theorem along an immersion.** Let `g : E' → E` be of class `C^(r + 1)`
-near `y₀` with injective derivative at `y₀`, and let `ω₀`, `ω₁` be closed `C^r` two-forms (`r ≥ 1`)
-on an open set `W ∋ g y₀`, both nondegenerate at `g y₀`, whose pullbacks along `g` agree near `y₀`.
-Then some `C^r` partial diffeomorphism `Φ` of `E` with `g y₀` in its source fixes `g y` for every
-`y` near `y₀` and pulls `ω₁` back to `ω₀` on its source. The pullbacks along `g` may be degenerate,
-of any rank. -/
+/-- *The relative Darboux theorem along an immersion.* Let $`g : E' \to E` be of class $`C^{r + 1}`
+near {lean}`y₀` with injective derivative at {lean}`y₀`, and let {lean}`ω₀`, {lean}`ω₁` be closed
+$`C^r` two-forms ($`r \ge 1`) on an open set $`W \ni g y_0`, both nondegenerate at {lean}`g y₀`,
+whose pullbacks along {lean}`g` agree near {lean}`y₀`. Then some $`C^r` partial diffeomorphism
+$`\Phi` of {lean}`E` with {lean}`g y₀` in its source fixes $`g(y)` for every $`y` near {lean}`y₀`
+and pulls {lean}`ω₁` back to {lean}`ω₀` on its source. The pullbacks along {lean}`g` may be
+degenerate, of any rank. -/
 theorem exists_partialDiffeomorph_fix_immersion_compContinuousLinearMap_fderiv_eq
     {ω₀ ω₁ : E → E [⋀^Fin 2]→L[ℝ] ℝ} {W : Set E} {g : E' → E} {y₀ : E'} {r : ℕ∞}
     (hr : 1 ≤ r) (hW : IsOpen W) (hy₀ : g y₀ ∈ W) (hω₀ : ContDiffOn ℝ r ω₀ W)

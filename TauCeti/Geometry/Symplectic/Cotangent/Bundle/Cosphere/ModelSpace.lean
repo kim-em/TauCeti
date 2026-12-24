@@ -8,23 +8,29 @@ module
 public import TauCeti.Geometry.Symplectic.Cotangent.Bundle.Codisc
 public import TauCeti.Geometry.Manifold.VectorBundle.Cotangent.ModelSpace
 public import Mathlib.Geometry.Manifold.Riemannian.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The unit cosphere bundle of a Euclidean space
 
-Let `E` be a real inner product space with its Euclidean metric. In the global coordinates
-`T*E ≃ E × (E →L[ℝ] ℝ)` of the cotangent bundle of `E`
-(`TauCeti.CotangentBundle.modelSpaceDiffeomorph`), the covector norm of the metric is the operator
-norm on `E →L[ℝ] ℝ` (`TauCeti.CotangentBundle.norm_snd_eq_norm_modelSpaceDiffeomorph_snd`), so the
-unit cosphere bundle `S*E` is the product of `E` with the unit sphere of `E →L[ℝ] ℝ`
-(`TauCeti.CotangentBundle.image_modelSpaceDiffeomorph_cosphereBundle`).
+Let $`E` be a real inner product space with its Euclidean metric. In the global coordinates
+$`T^*E \simeq E \times (E \to \mathbb{R})`, with $`E \to \mathbb{R}` the continuous
+$`\mathbb{R}`-linear functionals on $`E` of the cotangent bundle of $`E`
+({name}`TauCeti.CotangentBundle.modelSpaceDiffeomorph`), the covector norm of the metric is the
+operator norm on the space of continuous $`\mathbb{R}`-linear maps from $`E` to $`\mathbb{R}`
+({forward}`TauCeti.CotangentBundle.norm_snd_eq_norm_modelSpaceDiffeomorph_snd`), so the unit
+cosphere bundle $`S\cdot E` is the product of $`E` with
+the unit sphere of $`E \to_L[\mathbb{R}] \mathbb{R}`
+({forward}`TauCeti.CotangentBundle.image_modelSpaceDiffeomorph_cosphereBundle`).
 
 ## Main results
 
-* `TauCeti.CotangentBundle.norm_snd_eq_norm_modelSpaceDiffeomorph_snd`: the covector norm of the
-  Euclidean metric is the operator norm.
-* `TauCeti.CotangentBundle.image_modelSpaceDiffeomorph_cosphereBundle`: `S*E` is
-  `univ ×ˢ sphere 0 1`.
+* {forward}`TauCeti.CotangentBundle.norm_snd_eq_norm_modelSpaceDiffeomorph_snd`: the covector norm
+  of the Euclidean metric is the operator norm.
+* {forward}`TauCeti.CotangentBundle.image_modelSpaceDiffeomorph_cosphereBundle`: $`S\cdot E` is
+  $`\operatorname{univ} \times \operatorname{sphere}(0, 1)`.
 -/
 
 public section
@@ -36,9 +42,10 @@ namespace TauCeti.CotangentBundle
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
-/-- **Covector norms of the Euclidean metric.** For the Euclidean metric of an inner product
-space `E`, the norm of a covector `p` at `q` is the operator norm of `p` in `E →L[ℝ] ℝ`, its
-second coordinate in the global coordinates `T*E ≃ E × (E →L[ℝ] ℝ)`. -/
+/-- *Covector norms of the Euclidean metric.* For the Euclidean metric of an inner product space
+{lean}`E`, the norm of a covector $`p` at $`q` is the operator norm of $`p` in {lean}`E →L[ℝ] ℝ`,
+its second coordinate in the global coordinates $`T^*E \simeq E \times (E \to \mathbb{R})`, with
+$`E \to \mathbb{R}` the continuous $`\mathbb{R}`-linear functionals on $`E`. -/
 theorem norm_snd_eq_norm_modelSpaceDiffeomorph_snd (z : CotangentBundle 𝓘(ℝ, E) E) :
     ‖z.snd‖ = ‖(modelSpaceDiffeomorph E z).2‖ := by
   -- The two sides are operator norms of the same functional, for the norm of the tangent space
@@ -56,9 +63,9 @@ theorem norm_snd_eq_norm_modelSpaceDiffeomorph_snd (z : CotangentBundle 𝓘(ℝ
     rwa [norm_tangentSpace_vectorSpace, ContinuousLinearEquiv.apply_symm_apply,
       NormedSpace.fromTangentSpace_symm_apply, ← hξ] at h
 
-/-- **The unit cosphere bundle of a Euclidean space.** In the global coordinates
-`T*E ≃ E × (E →L[ℝ] ℝ)`, the unit cosphere bundle of the Euclidean metric of `E` is the product of
-`E` with the unit sphere of `E →L[ℝ] ℝ` for the operator norm. -/
+/-- *The unit cosphere bundle of a Euclidean space.* In the global coordinates $`T^*E` ≃
+{lean}`E × (E →L[ℝ] ℝ)`, the unit cosphere bundle of the Euclidean metric of {lean}`E` is the
+product of {lean}`E` with the unit sphere of {lean}`E →L[ℝ] ℝ` for the operator norm. -/
 @[simp]
 theorem image_modelSpaceDiffeomorph_cosphereBundle :
     modelSpaceDiffeomorph E '' cosphereBundle 𝓘(ℝ, E) E = univ ×ˢ sphere 0 1 := by

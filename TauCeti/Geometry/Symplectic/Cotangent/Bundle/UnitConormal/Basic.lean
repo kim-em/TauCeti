@@ -13,86 +13,96 @@ import Mathlib.Analysis.Normed.Module.Normalize
 import TauCeti.Geometry.Contact.Pullback
 import TauCeti.Geometry.Manifold.Immersion.Differential
 import TauCeti.Geometry.Manifold.SmoothEmbedding.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The unit conormal bundle is Legendrian
 
-Let `i : Q → M` be a smooth embedding of a boundaryless manifold into a Riemannian manifold
-without boundary, of codimension `k`, so that `dim Q + k = dim M`. Its conormal bundle `N*Q`, the
-covectors along `i` annihilating the tangent images of `i`, is a vector bundle of rank `k` over `Q`
-whose canonical inclusion into `T*M` is a Lagrangian embedding
-(`TauCeti.CotangentBundle.isLagrangianEmbedding_conormalInclusion`). Its **unit conormal bundle**
-(`TauCeti.CotangentBundle.unitConormal`) is the set of conormal covectors of norm one, the
-preimage of the unit cosphere bundle `S*M` under the inclusion of `N*Q`.
+Let $`i : Q \to M` be a smooth embedding of a boundaryless manifold into a Riemannian manifold
+without boundary, of codimension $`k`, so that $`\dim Q + k = \dim M`. Its conormal bundle
+$`N\cdot Q`, the covectors along $`i` annihilating the tangent images of $`i`, is a vector bundle of
+rank $`k` over $`Q` whose canonical inclusion into $`T\cdot M` is a Lagrangian embedding
+({name}`TauCeti.CotangentBundle.isLagrangianEmbedding_conormalInclusion`). Its *unit conormal
+bundle* ({forward}`TauCeti.CotangentBundle.unitConormal`) is the set of conormal covectors of norm
+one, the preimage of the unit cosphere bundle $`S\cdot M` under the inclusion of $`N\cdot Q`.
 
-The norm of covectors is homogeneous of degree one along the fibres, and the inclusion of `N*Q`
-into `T*M` is linear on fibres, so it carries the Euler vector field of `N*Q` to that of `T*M`
-(`TauCeti.mfderiv_vectorBundleEulerField_of_linear`). The differential of
-the norm therefore sends the Euler field to `1` along the unit conormal bundle, so that it is a
-regular level of the norm on `N*Q`. It carries the atlas of regular levels
-(`TauCeti.CotangentBundle.unitConormalChartedSpace`), for which it is a smooth manifold of
-dimension `dim M - 1` (`TauCeti.CotangentBundle.isManifold_unitConormal`), smoothly embedded in
-`N*Q`. Its inclusion `TauCeti.CotangentBundle.unitConormalInclusion` into `S*M` is a smooth
-embedding (`TauCeti.CotangentBundle.isSmoothEmbedding_unitConormalInclusion`) with image
-`N*Q ∩ S*M` (`TauCeti.CotangentBundle.range_unitConormalInclusion`).
+The norm of covectors is homogeneous of degree one along the fibres, and the inclusion of
+$`N\cdot Q` into $`T\cdot M` is linear on fibres, so it carries the Euler vector field of
+$`N\cdot Q` to that of $`T\cdot M` ({name}`TauCeti.mfderiv_vectorBundleEulerField_of_linear`). The
+differential of the norm therefore sends the Euler field to $`1` along the unit conormal bundle, so
+that it is a regular level of the norm on $`N\cdot Q`. It carries the atlas of regular levels
+({forward}`TauCeti.CotangentBundle.unitConormalChartedSpace`), for which it is a smooth manifold of
+dimension $`\dim M - 1` ({forward}`TauCeti.CotangentBundle.isManifold_unitConormal`), smoothly
+embedded in $`N\cdot Q`. Its inclusion {forward}`TauCeti.CotangentBundle.unitConormalInclusion` into
+$`S\cdot M` is a smooth embedding
+({forward}`TauCeti.CotangentBundle.isSmoothEmbedding_unitConormalInclusion`) with image
+$`N\cdot Q \cap S\cdot M` ({forward}`TauCeti.CotangentBundle.range_unitConormalInclusion`).
 
-The Liouville form `λ` vanishes on `N*Q`, hence on the unit conormal bundle. So, for an ambient
-manifold of positive dimension `n + 1`, the unit conormal bundle is a Legendrian embedding of a
-manifold of dimension `n` into the contact manifold `S*M` of dimension `2 n + 1`, for its contact
-structure `ker(λ|S*M)` (`TauCeti.CotangentBundle.isLegendrianEmbedding_unitConormalInclusion`).
-This is also the kernel of the contact form `α_b = -λ|S*M` of the opposite coorientation, the
-boundary form of the primitive `-λ` of `ω = -dλ`.
+The Liouville form $`\lambda` vanishes on $`N\cdot Q`, hence on the unit conormal bundle. So, for an
+ambient manifold of positive dimension $`n + 1`, the unit conormal bundle is a Legendrian embedding
+of a manifold of dimension $`n` into the contact manifold $`S\cdot M` of dimension $`2n + 1`, for
+its contact structure $`\ker(\lambda|_{S^*M})`
+({forward}`TauCeti.CotangentBundle.isLegendrianEmbedding_unitConormalInclusion`). This is also the
+kernel of the contact form $`\alpha_b = -\lambda|_{S^*M}` of the opposite coorientation, the
+boundary form of the primitive $`-\lambda` of $`\omega = -d\lambda`.
 
-For a `C¹` closed embedding, the image `N*Q ∩ S*M` of the unit conormal bundle is closed in `S*M`
-(`TauCeti.CotangentBundle.isClosed_range_unitConormalInclusion`), since `N*Q` is closed in `T*M`.
-Closedness of the submanifold cannot be dropped: in positive codimension every point of the image
-of `i` carries a unit conormal covector, and the unit covectors over a compact set form a compact
-set, so a closed image of the unit conormal bundle forces a closed image of `i`
-(`TauCeti.CotangentBundle.isClosed_range_of_isClosed_range_unitConormalInclusion`). Thus for a
-`C¹` embedding of smaller dimension, the unit conormal bundle is closed in `S*M` exactly when the
-submanifold is closed in `M` (`TauCeti.CotangentBundle.isClosed_range_unitConormalInclusion_iff`).
+For a $`C^1` closed embedding, the image $`N\cdot Q \cap S\cdot M` of the unit conormal bundle is
+closed in $`S\cdot M` ({forward}`TauCeti.CotangentBundle.isClosed_range_unitConormalInclusion`),
+since $`N\cdot Q` is closed in $`T\cdot M`. Closedness of the submanifold cannot be dropped: in
+positive codimension every point of the image of $`i` carries a unit conormal covector, and the unit
+covectors over a compact set form a compact set, so a closed image of the unit conormal bundle
+forces a closed image of $`i`
+({forward}`TauCeti.CotangentBundle.isClosed_range_of_isClosed_range_unitConormalInclusion`). Thus
+for a $`C^1` embedding of smaller dimension, the unit conormal bundle is closed in $`S\cdot M`
+exactly when the submanifold is closed in $`M`
+({forward}`TauCeti.CotangentBundle.isClosed_range_unitConormalInclusion_iff`).
 
-For a point `y`, read as the constant map from a trivial model space, every covector at `y` is
-conormal, so the unit conormal bundle is the fibre `S*_y M` of `S*M` over `y`, the unit sphere of
-`T*_y M` (`TauCeti.CotangentBundle.range_unitConormalInclusion_const`). It is compact
-(`TauCeti.CotangentBundle.compactSpace_unitConormal_const`), and so the fibres of `S*M → M` are
-compact Legendrian submanifolds of dimension `dim M - 1`
-(`TauCeti.CotangentBundle.isLegendrianEmbedding_unitConormalInclusion_const`). At the other
+For a point $`y`, read as the constant map from a trivial model space, every covector at $`y` is
+conormal, so the unit conormal bundle is the fibre $`S^*_y M` of $`S\cdot M` over $`y`, the unit
+sphere of $`T^*_y M` ({forward}`TauCeti.CotangentBundle.range_unitConormalInclusion_const`). It is
+compact ({forward}`TauCeti.CotangentBundle.compactSpace_unitConormal_const`), and so the fibres of
+$`S\cdot M \to M` are compact Legendrian submanifolds of dimension $`\dim M - 1`
+({forward}`TauCeti.CotangentBundle.isLegendrianEmbedding_unitConormalInclusion_const`). At the other
 extreme, a map of codimension zero, such as the identity, has no unit conormal covectors: its
-conormal covectors are zero (`TauCeti.CotangentBundle.unitConormal_eq_empty_of_surjective_mfderiv`).
+conormal covectors are zero
+({forward}`TauCeti.CotangentBundle.unitConormal_eq_empty_of_surjective_mfderiv`).
 
-The atlas and the manifold structure only use that `i` is smooth with injective differentials;
-the embedding into `S*M` uses that `i` is a smooth embedding. The vector bundle structure of `N*Q`
-depends on `i`, so it is installed locally by `letI`, as is the atlas of the unit conormal bundle,
-in the statements about it.
+The atlas and the manifold structure only use that $`i` is smooth with injective differentials; the
+embedding into $`S\cdot M` uses that $`i` is a smooth embedding. The vector bundle structure of
+$`N\cdot Q` depends on $`i`, so it is installed locally by {tactic}`letI`, as is the atlas of the
+unit conormal bundle, in the statements about it.
 
 ## Main definitions
 
-* `TauCeti.CotangentBundle.unitConormal`: the unit conormal bundle, a subset of `N*Q`.
-* `TauCeti.CotangentBundle.unitConormalInclusion`: its inclusion into `S*M`.
-* `TauCeti.CotangentBundle.unitConormalChartedSpace`: its atlas as a regular level of the norm.
+* {forward}`TauCeti.CotangentBundle.unitConormal`: the unit conormal bundle, a subset of
+  $`N\cdot Q`.
+* {forward}`TauCeti.CotangentBundle.unitConormalInclusion`: its inclusion into $`S\cdot M`.
+* {forward}`TauCeti.CotangentBundle.unitConormalChartedSpace`: its atlas as a regular level of the
+  norm.
 
 ## Main results
 
-* `TauCeti.CotangentBundle.isManifold_unitConormal`: the unit conormal bundle is a smooth manifold
-  of dimension `dim M - 1`.
-* `TauCeti.CotangentBundle.isSmoothEmbedding_unitConormalInclusion`: it is smoothly embedded in
-  `S*M`.
-* `TauCeti.CotangentBundle.isLegendrianEmbedding_unitConormalInclusion`: it is a Legendrian
-  embedding for the contact structure `ker(λ|S*M)`.
-* `TauCeti.CotangentBundle.isClosed_range_unitConormalInclusion_iff`: in positive codimension, it
-  is closed in `S*M` exactly when the submanifold is closed in `M`.
-* `TauCeti.CotangentBundle.range_unitConormalInclusion_const`,
-  `TauCeti.CotangentBundle.isLegendrianEmbedding_unitConormalInclusion_const`: the unit conormal
-  bundle of a point is the cosphere fibre over it, which is therefore Legendrian.
-* `TauCeti.CotangentBundle.unitConormal_eq_empty_of_surjective_mfderiv`: in codimension zero the
-  unit conormal bundle is empty.
+* {forward}`TauCeti.CotangentBundle.isManifold_unitConormal`: the unit conormal bundle is a smooth
+  manifold of dimension $`\dim M - 1`.
+* {forward}`TauCeti.CotangentBundle.isSmoothEmbedding_unitConormalInclusion`: it is smoothly
+  embedded in $`S\cdot M`.
+* {forward}`TauCeti.CotangentBundle.isLegendrianEmbedding_unitConormalInclusion`: it is a Legendrian
+  embedding for the contact structure $`\ker(\lambda|_{S^*M})`.
+* {forward}`TauCeti.CotangentBundle.isClosed_range_unitConormalInclusion_iff`: in positive
+  codimension, it is closed in $`S\cdot M` exactly when the submanifold is closed in $`M`.
+* {forward}`TauCeti.CotangentBundle.range_unitConormalInclusion_const`,
+  {forward}`TauCeti.CotangentBundle.isLegendrianEmbedding_unitConormalInclusion_const`: the unit
+  conormal bundle of a point is the cosphere fibre over it, which is therefore Legendrian.
+* {forward}`TauCeti.CotangentBundle.unitConormal_eq_empty_of_surjective_mfderiv`: in codimension
+  zero the unit conormal bundle is empty.
 
 ## References
 
-* H. Geiges, *An Introduction to Contact Topology*, Cambridge University Press, 2008,
+* H. Geiges, _An Introduction to Contact Topology_, Cambridge University Press, 2008,
   Chapter 1 (spaces of contact elements and their Legendrian submanifolds).
-* V. I. Arnold, A. B. Givental, *Symplectic geometry*, in Dynamical Systems IV, Encyclopaedia of
+* V. I. Arnold, A. B. Givental, _Symplectic geometry_, in Dynamical Systems IV, Encyclopaedia of
   Mathematical Sciences 4, Springer, 2001, Chapter 4.
 -/
 
@@ -116,9 +126,10 @@ section Definitions
 variable [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
 
 variable (J I k i) in
-/-- The **unit conormal bundle** of a map `i : Q → M` into a Riemannian manifold: the conormal
-covectors of norm one, as a subset of the total space of the conormal spaces of `i`. It is the
-preimage of the unit cosphere bundle `S*M` under the inclusion of the conormal spaces into `T*M`.
+/-- The *unit conormal bundle* of a map $`i : Q \to M` into a Riemannian manifold: the conormal
+covectors of norm one, as a subset of the total space of the conormal spaces of {lean}`i`. It is the
+preimage of the unit cosphere bundle $`S\cdot M` under the inclusion of the conormal spaces into
+$`T\cdot M`.
 -/
 def unitConormal : Set (TotalSpace (Fin k → ℝ) fun q ↦ conormalSpace J I i q) :=
   conormalInclusion (Fin k → ℝ) J I i ⁻¹' cosphereBundle I M
@@ -129,8 +140,9 @@ theorem mem_unitConormal {z : TotalSpace (Fin k → ℝ) fun q ↦ conormalSpace
   Iff.rfl
 
 variable (J I k i) in
-/-- The inclusion of the unit conormal bundle of `i` into the unit cosphere bundle `S*M`: the
-restriction of the inclusion of the conormal spaces to the preimage of `S*M`. -/
+/-- The inclusion of the unit conormal bundle of {lean}`i` into the unit cosphere bundle
+$`S\cdot M`: the restriction of the inclusion of the conormal spaces to the preimage of $`S\cdot M`.
+-/
 def unitConormalInclusion : unitConormal J I k i → cosphereBundle I M :=
   (cosphereBundle I M).restrictPreimage (conormalInclusion (Fin k → ℝ) J I i)
 
@@ -140,8 +152,8 @@ theorem coe_unitConormalInclusion (z : unitConormal J I k i) :
       conormalInclusion (Fin k → ℝ) J I i z :=
   (rfl)
 
-/-- The image of the unit conormal bundle in `S*M` is the set of unit covectors which are
-conormal to `i`, that is, `N*Q ∩ S*M`. -/
+/-- The image of the unit conormal bundle in $`S\cdot M` is the set of unit covectors which are
+conormal to {lean}`i`, that is, $`N\cdot Q \cap S\cdot M`. -/
 @[simp]
 theorem range_unitConormalInclusion :
     range (unitConormalInclusion J I k i) =
@@ -149,31 +161,33 @@ theorem range_unitConormalInclusion :
   -- The preimage `Subtype.val ⁻¹' N*Q` is `{z | ↑z ∈ N*Q}` by definition.
   (range_restrictPreimage _ _).trans (by rw [range_conormalInclusion]; rfl)
 
-/-- The image of the unit conormal bundle in `T*M` is `S*M ∩ N*Q`. -/
+/-- The image of the unit conormal bundle in $`T\cdot M` is $`S\cdot M \cap N\cdot Q`. -/
 theorem range_coe_unitConormalInclusion :
     range (fun z ↦ (unitConormalInclusion J I k i z : CotangentBundle I M)) =
       cosphereBundle I M ∩ conormal J I i := by
   rw [range_comp' Subtype.val, range_unitConormalInclusion]
   exact Subtype.image_preimage_coe _ _
 
-/-- For an injective map `i`, the inclusion of the unit conormal bundle into `S*M` is injective. -/
+/-- For an injective map {lean}`i`, the inclusion of the unit conormal bundle into $`S\cdot M` is
+injective. -/
 theorem unitConormalInclusion_injective (hi : Injective i) :
     Injective (unitConormalInclusion J I k i) :=
   restrictPreimage_injective _ (conormalInclusion_injective (Fin k → ℝ) hi)
 
-/-- **The unit conormal covectors of a point form its cosphere fibre.** For the constant map with
-value `y` from a nonempty space, the image of the unit conormal bundle in `S*M` is the fibre of
-`S*M` over `y`, the unit sphere of `T*_y M`: a constant map has zero differential, so every
-covector at `y` is conormal (`TauCeti.CotangentBundle.conormal_const`). -/
+/-- *The unit conormal covectors of a point form its cosphere fibre.* For the constant map with
+value {lean}`y` from a nonempty space, the image of the unit conormal bundle in $`S\cdot M` is the
+fibre of $`S\cdot M` over {lean}`y`, the unit sphere of $`T^*_y M`: a constant map has zero
+differential, so every covector at {lean}`y` is conormal
+({name}`TauCeti.CotangentBundle.conormal_const`). -/
 theorem range_unitConormalInclusion_const [Nonempty Q] (y : M) :
     range (unitConormalInclusion J I k fun _ : Q ↦ y) =
       {z : cosphereBundle I M | (z : CotangentBundle I M).proj = y} := by
   ext z
   simp
 
-/-- **A map of codimension zero has no unit conormal covectors.** If every differential of `i` is
-surjective, as for the identity or the inclusion of an open subset, then the only conormal
-covector at each point is zero, so the unit conormal bundle of `i` is empty. -/
+/-- *A map of codimension zero has no unit conormal covectors.* If every differential of {lean}`i`
+is surjective, as for the identity or the inclusion of an open subset, then the only conormal
+covector at each point is zero, so the unit conormal bundle of {lean}`i` is empty. -/
 theorem unitConormal_eq_empty_of_surjective_mfderiv (hi : ∀ q, Surjective (mfderiv J I i q)) :
     unitConormal J I k i = ∅ := by
   refine eq_empty_of_forall_notMem fun z hz ↦ snd_ne_zero_of_mem_cosphereBundle hz ?_
@@ -187,18 +201,20 @@ section Closed
 
 variable [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
 
-/-- **The unit conormal bundle of a closed submanifold is closed.** For a `C¹` closed embedding
-`i : Q → M`, the image `N*Q ∩ S*M` of the unit conormal bundle of `i` is closed in `S*M`. -/
+/-- *The unit conormal bundle of a closed submanifold is closed.* For a $`C^1` closed embedding
+$`i : Q \to M`, the image $`N\cdot Q \cap S\cdot M` of the unit conormal bundle of {lean}`i` is
+closed in $`S\cdot M`. -/
 theorem isClosed_range_unitConormalInclusion [IsManifold I 1 M] [IsManifold J 1 Q]
     (hi : Topology.IsClosedEmbedding i) (hic : ContMDiff J I 1 i) :
     IsClosed (range (unitConormalInclusion J I k i)) := by
   rw [range_unitConormalInclusion]
   exact (isClosed_conormal hi hic).preimage continuous_subtypeVal
 
-/-- **A closed unit conormal bundle lies over a closed image.** If `Q` has smaller dimension than
-`M` and the image `N*Q ∩ S*M` of the unit conormal bundle of `i` is closed in `S*M`, then the image
-of `i` is closed in `M`. Indeed, every point of the image of `i` carries a unit conormal covector,
-and the unit conormal covectors over a compact subset of `M` form a compact set. -/
+/-- *A closed unit conormal bundle lies over a closed image.* If {lean}`Q` has smaller dimension
+than {lean}`M` and the image $`N\cdot Q \cap S\cdot M` of the unit conormal bundle of {lean}`i` is
+closed in $`S\cdot M`, then the image of {lean}`i` is closed in {lean}`M`. Indeed, every point of
+the image of {lean}`i` carries a unit conormal covector, and the unit conormal covectors over a
+compact subset of {lean}`M` form a compact set. -/
 theorem isClosed_range_of_isClosed_range_unitConormalInclusion [T2Space M] [FiniteDimensional ℝ E]
     [FiniteDimensional ℝ F] [IsManifold I 1 M]
     [IsContMDiffRiemannianBundle I 0 E (fun x : M ↦ TangentSpace I x)]
@@ -236,9 +252,10 @@ theorem isClosed_range_of_isClosed_range_unitConormalInclusion [T2Space M] [Fini
   obtain ⟨q, hq, -⟩ := mem_conormal_iff.1 hz.2.2
   exact mem_range.2 ⟨q, hq⟩
 
-/-- **The unit conormal bundle is closed exactly over a closed submanifold.** For a `C¹`
-embedding `i : Q → M` into a Riemannian manifold of larger dimension, the image `N*Q ∩ S*M` of the
-unit conormal bundle of `i` is closed in `S*M` exactly when the image of `i` is closed in `M`. -/
+/-- *The unit conormal bundle is closed exactly over a closed submanifold.* For a $`C^1` embedding
+$`i : Q \to M` into a Riemannian manifold of larger dimension, the image $`N\cdot Q \cap S\cdot M`
+of the unit conormal bundle of {lean}`i` is closed in $`S\cdot M` exactly when the image of
+{lean}`i` is closed in {lean}`M`. -/
 theorem isClosed_range_unitConormalInclusion_iff [T2Space M] [FiniteDimensional ℝ E]
     [FiniteDimensional ℝ F] [IsManifold I 1 M] [IsManifold J 1 Q]
     [IsContMDiffRiemannianBundle I 0 E (fun x : M ↦ TangentSpace I x)] (hi : Topology.IsEmbedding i)
@@ -247,8 +264,8 @@ theorem isClosed_range_unitConormalInclusion_iff [T2Space M] [FiniteDimensional 
   ⟨isClosed_range_of_isClosed_range_unitConormalInclusion hdim,
     fun h ↦ isClosed_range_unitConormalInclusion ⟨hi, h⟩ hic⟩
 
-/-- **The cosphere fibres are compact.** The image in `S*M` of the unit conormal bundle of a point
-`y`, the fibre of `S*M` over `y`, is compact. -/
+/-- *The cosphere fibres are compact.* The image in $`S\cdot M` of the unit conormal bundle of a
+point {lean}`y`, the fibre of $`S\cdot M` over {lean}`y`, is compact. -/
 theorem isCompact_range_unitConormalInclusion_const [FiniteDimensional ℝ E] [IsManifold I 1 M]
     [IsContMDiffRiemannianBundle I 0 E (fun x : M ↦ TangentSpace I x)] [Nonempty Q] (y : M) :
     IsCompact (range (unitConormalInclusion J I k fun _ : Q ↦ y)) := by
@@ -277,7 +294,7 @@ theorem contMDiffAt_norm_snd_conormalInclusion (hi : ContMDiff J I ∞ i)
   exact (contMDiffAt_norm_snd_of_mem_cosphereBundle _ hz).comp z
     (contMDiff_conormalInclusion (n := ∞) hi (by simp) hinj hk z)
 
-/-- **The unit conormal bundle is a regular level.** The value `1` is a regular value of the norm
+/-- *The unit conormal bundle is a regular level.* The value $`1` is a regular value of the norm
 of conormal covectors: its differential sends the Euler vector field of the conormal bundle to the
 norm. -/
 theorem isRegularValue_norm_snd_conormalInclusion (hi : ContMDiff J I ∞ i)
@@ -319,10 +336,11 @@ theorem isRegularValue_norm_snd_conormalInclusion (hi : ContMDiff J I ∞ i)
 variable [FiniteDimensional ℝ F] [J.Boundaryless]
 
 variable (k) in
-/-- The atlas of the unit conormal bundle of a smooth map `i` with injective differentials: the
-atlas `TauCeti.regularLevelChartedSpace` of the regular level `‖p‖ = 1` of the norm on the
-conormal bundle, modelled on `Fin (dim M - 1) → ℝ`. Install this definition locally with `letI`,
-after the conormal bundle structure `TauCeti.CotangentBundle.conormalFiberBundle`. -/
+/-- The atlas of the unit conormal bundle of a smooth map {lean}`i` with injective differentials:
+the atlas {name}`TauCeti.regularLevelChartedSpace` of the regular level $`\|p\| = 1` of the norm on
+the conormal bundle, modelled on $`\operatorname{Fin}(\dim M - 1) \to \mathbb{R}`. Install this
+definition locally with {tactic}`letI`, after the conormal bundle structure
+{name}`TauCeti.CotangentBundle.conormalFiberBundle`. -/
 @[instance_reducible]
 def unitConormalChartedSpace (hi : ContMDiff J I ∞ i) (hinj : ∀ q, Injective (mfderiv J I i q))
     (hk : finrank ℝ F + k = finrank ℝ E) :
@@ -334,7 +352,7 @@ def unitConormalChartedSpace (hi : ContMDiff J I ∞ i) (hinj : ∀ q, Injective
     (isRegularValue_norm_snd_conormalInclusion hi hinj hk)
     (by rw [finrank_self, finrank_conormalBundleModel hk])
 
-/-- **The unit conormal bundle is a smooth manifold**, of dimension `dim M - 1`. -/
+/-- *The unit conormal bundle is a smooth manifold*, of dimension $`\dim M - 1`. -/
 theorem isManifold_unitConormal (hi : ContMDiff J I ∞ i)
     (hinj : ∀ q, Injective (mfderiv J I i q)) (hk : finrank ℝ F + k = finrank ℝ E) :
     letI := conormalFiberBundle (n := ∞) hi (by simp) hinj hk
@@ -348,7 +366,7 @@ theorem isManifold_unitConormal (hi : ContMDiff J I ∞ i)
     (isRegularValue_norm_snd_conormalInclusion hi hinj hk)
     (by rw [finrank_self, finrank_conormalBundleModel hk])
 
-/-- **The unit conormal bundle is a smoothly embedded hypersurface** of the conormal bundle. -/
+/-- *The unit conormal bundle is a smoothly embedded hypersurface* of the conormal bundle. -/
 theorem isSmoothEmbedding_coe_unitConormal (hi : ContMDiff J I ∞ i)
     (hinj : ∀ q, Injective (mfderiv J I i q)) (hk : finrank ℝ F + k = finrank ℝ E) :
     letI := conormalFiberBundle (n := ∞) hi (by simp) hinj hk
@@ -372,8 +390,8 @@ variable [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
   [IsContMDiffRiemannianBundle I ∞ E (fun x : M ↦ TangentSpace I x)]
   [FiniteDimensional ℝ F] [I.Boundaryless] [J.Boundaryless]
 
-/-- For a smooth map `i : Q → M` with injective differentials, the inclusion of its unit conormal
-bundle into `S*M` is smooth. -/
+/-- For a smooth map $`i : Q \to M` with injective differentials, the inclusion of its unit conormal
+bundle into $`S\cdot M` is smooth. -/
 theorem contMDiff_unitConormalInclusion (hi : ContMDiff J I ∞ i)
     (hinj : ∀ q, Injective (mfderiv J I i q)) (hk : finrank ℝ F + k = finrank ℝ E) :
     letI := conormalFiberBundle (n := ∞) hi (by simp) hinj hk
@@ -386,8 +404,8 @@ theorem contMDiff_unitConormalInclusion (hi : ContMDiff J I ∞ i)
     ((contMDiff_conormalInclusion (n := ∞) hi (by simp) hinj hk).comp
       (isSmoothEmbedding_coe_unitConormal hi hinj hk).contMDiff)
 
-/-- **The unit conormal bundle is smoothly embedded in the unit cosphere bundle.** For a smooth
-embedding `i : Q → M`, the inclusion of its unit conormal bundle into `S*M` is a smooth
+/-- *The unit conormal bundle is smoothly embedded in the unit cosphere bundle.* For a smooth
+embedding $`i : Q \to M`, the inclusion of its unit conormal bundle into $`S\cdot M` is a smooth
 embedding. -/
 theorem isSmoothEmbedding_unitConormalInclusion (hi : IsSmoothEmbedding J I ∞ i)
     (hk : finrank ℝ F + k = finrank ℝ E) :
@@ -424,11 +442,12 @@ theorem isSmoothEmbedding_unitConormalInclusion (hi : IsSmoothEmbedding J I ∞ 
     ((hf z).mdifferentiableAt (by simp)), ContinuousLinearMap.coe_comp] at h
   exact h.of_comp
 
-/-- **The unit conormal bundle is Legendrian.** For a smooth embedding `i : Q → M` into a
-Riemannian manifold of positive dimension `n + 1`, the inclusion of the unit conormal bundle, a
-manifold of dimension `n`, into the unit cosphere bundle is a Legendrian embedding for the contact
-structure `ker(λ|S*M)`. This is also the kernel of the contact form `α_b = -λ|S*M`, the
-restriction of the primitive `-λ` of `ω = -dλ` (`TauCeti.SmoothForm.kerDistribution_neg`). -/
+/-- *The unit conormal bundle is Legendrian.* For a smooth embedding $`i : Q \to M` into a
+Riemannian manifold of positive dimension $`n + 1`, the inclusion of the unit conormal bundle, a
+manifold of dimension $`n`, into the unit cosphere bundle is a Legendrian embedding for the contact
+structure $`\ker(\lambda|_{S^*M})`. This is also the kernel of the contact form
+$`\alpha_b = -\lambda|_{S^*M}`, the restriction of the primitive $`-\lambda` of
+$`\omega = -d\lambda` ({name}`TauCeti.SmoothForm.kerDistribution_neg`). -/
 theorem isLegendrianEmbedding_unitConormalInclusion [Nontrivial E]
     (hi : IsSmoothEmbedding J I ∞ i) (hk : finrank ℝ F + k = finrank ℝ E) :
     letI := conormalFiberBundle (n := ∞) hi.contMDiff (by simp)
@@ -482,10 +501,11 @@ variable [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
   [IsContMDiffRiemannianBundle I ∞ E (fun x : M ↦ TangentSpace I x)]
   [I.Boundaryless] [Subsingleton F]
 
-/-- **The unit conormal bundle of a point is compact.** A point `y` is the image of the constant
+/-- *The unit conormal bundle of a point is compact.* A point {lean}`y` is the image of the constant
 map from a trivial model space, a smooth embedding
-(`TauCeti.isSmoothEmbedding_const_of_subsingleton`). Its unit conormal bundle is embedded in `S*M`
-with image the compact fibre over `y`, so it is a compact manifold of dimension `dim M - 1`. -/
+({name}`TauCeti.isSmoothEmbedding_const_of_subsingleton`). Its unit conormal bundle is embedded in
+$`S\cdot M` with image the compact fibre over {lean}`y`, so it is a compact manifold of dimension
+$`\dim M - 1`. -/
 theorem compactSpace_unitConormal_const (hk : finrank ℝ F + k = finrank ℝ E) (y : M) :
     haveI hi :=
       isSmoothEmbedding_const_of_subsingleton (𝕜 := ℝ) (E := F) (J := I) (n := ∞) (by simp) y
@@ -502,12 +522,13 @@ theorem compactSpace_unitConormal_const (hk : finrank ℝ F + k = finrank ℝ E)
     image_univ]
   exact isCompact_range_unitConormalInclusion_const (J := 𝓘(ℝ, F)) y
 
-/-- **The cosphere fibres are Legendrian.** The fibre of `S*M` over a point `y` is the image of the
-unit conormal bundle of the constant map with value `y`
-(`TauCeti.CotangentBundle.range_unitConormalInclusion_const`), a compact manifold of dimension
-`n` when `M` has dimension `n + 1` (`TauCeti.CotangentBundle.compactSpace_unitConormal_const`),
-and its inclusion into `S*M` is a Legendrian embedding for the contact structure `ker(λ|S*M)`, the
-kernel of the contact form `α_b = -λ|S*M`. -/
+/-- *The cosphere fibres are Legendrian.* The fibre of $`S\cdot M` over a point {lean}`y` is the
+image of the unit conormal bundle of the constant map with value {lean}`y`
+({name}`TauCeti.CotangentBundle.range_unitConormalInclusion_const`), a compact manifold of dimension
+$`n` when {lean}`M` has dimension $`n + 1`
+({name}`TauCeti.CotangentBundle.compactSpace_unitConormal_const`), and its inclusion into
+$`S\cdot M` is a Legendrian embedding for the contact structure $`\ker(\lambda|_{S^*M})`, the kernel
+of the contact form $`\alpha_b = -\lambda|_{S^*M}`. -/
 theorem isLegendrianEmbedding_unitConormalInclusion_const [Nontrivial E]
     (hk : finrank ℝ F + k = finrank ℝ E) (y : M) :
     haveI hi :=

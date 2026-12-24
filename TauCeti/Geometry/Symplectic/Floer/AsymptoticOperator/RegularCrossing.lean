@@ -21,82 +21,94 @@ import TauCeti.LinearAlgebra.QuadraticForm.Isometry
 import TauCeti.LinearAlgebra.QuadraticForm.Radical
 import TauCeti.MeasureTheory.Measure.Haar.UnitAddTorus
 import TauCeti.Topology.Algebra.Module.ComplexSmulI
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The regular-crossing formula for the asymptotic operators of periodic orbits
 
-Let `F` be a finite-dimensional complex inner product space, such as `ℂⁿ`, with its symplectic
-form `ω₀ = Im ⟪·, ·⟫` (`TauCeti.imInnerSymplecticForm`) and complex structure `J₀ = i`, and let
-`S μ` be a `C¹` family of loops of period one of infinitesimally symplectic real-linear maps of
-`F`, depending on a real parameter `μ`. The asymptotic operators
+Let $`F` be a finite-dimensional complex inner product space, such as $`\mathbb{C}^n`, with its
+symplectic form $`\omega_0 = \operatorname{Im} \langle \cdot, \cdot \rangle`
+({name}`TauCeti.imInnerSymplecticForm`) and complex structure $`J_0 = i`, and let $`S \mu` be a
+$`C^1` family of loops of period one of infinitesimally symplectic real-linear maps of $`F`,
+depending on a real parameter $`\mu`. The asymptotic operators
 
-`A_μ = J₀ (d/dt - S μ t) : H¹(S¹, F) → H⁰(S¹, F)`,
+$`A_{\mu} = J_0 (d/dt - S \mu t) : H^1(S^1, F) \to H^0(S^1, F)`,
 
-the operators `I • CircleSobolev.loopOperator 1 (S μ)`, are symmetric through the compact
-inclusion `ι : H¹ → H⁰` (`TauCeti.CircleSobolev.real_inner_I_smul_loopOperator_comm`). They are
+the operators $`I \cdot \operatorname{loopOperator}(1, S \mu)`
+({name}`TauCeti.CircleSobolev.loopOperator`), are symmetric through the compact inclusion
+$`\iota : H^1 \to H^0` ({name}`TauCeti.CircleSobolev.real_inner_I_smul_loopOperator_comm`). They are
 the asymptotic operators of the linearized Floer equation at the ends of a cylinder, read in a
-unitary trivialization, and their spectral flow `TauCeti.domainSpectralFlow ι A a b` is what the
-index of a Floer cylinder between nondegenerate orbits is computed from. Let
-`Ψ_μ = TauCeti.dysonSeriesLeft (S μ)` be the propagator of `ζ' = S μ t ζ`, a path of linear
-symplectic maps from the identity, with return map `Ψ_μ(1)`.
+unitary trivialization, and their spectral flow $`\operatorname{domainSpectralFlow}(\iota, A, a, b)`
+({name}`TauCeti.domainSpectralFlow`) is what the index of a Floer cylinder between nondegenerate
+orbits is computed from. Let $`\Psi_{\mu} = \operatorname{dysonSeriesLeft}(S \mu)`
+({name}`TauCeti.dysonSeriesLeft`) be the propagator of $`\zeta' = S \mu t \zeta`, a path of linear
+symplectic maps from the identity, with return map $`\Psi_{\mu}(1)`.
 
 This file proves Robbin and Salamon's regular-crossing formula for these operators, and identifies
-their spectral flow with the Conley–Zehnder index of the path of return maps, for `C¹` families
-whose crossings are regular. The difference `CZ(Ψ_b) - CZ(Ψ_a)` of the propagators, for every
-continuous family, is in `TauCeti.Geometry.Symplectic.Floer.AsymptoticOperator.ContinuousPath`.
+their spectral flow with the Conley–Zehnder index of the path of return maps, for $`C^1` families
+whose crossings are regular. The difference $`\operatorname{CZ}(\Psi_b) - \operatorname{CZ}(\Psi_a)`
+of the propagators, for every continuous family, is in
+{module -checked}`TauCeti.Geometry.Symplectic.Floer.AsymptoticOperator.ContinuousPath`.
 
-* **Crossings are fixed vectors of the return maps.** The kernel of `A_μ` is the space of periodic
-  solutions of `ζ' = S μ t ζ`, identified with the fixed vectors of `Ψ_μ(1)` by evaluation at `0`
-  (`TauCeti.CircleSobolev.kerLoopOperatorEquiv`, and
-  `TauCeti.CircleSobolev.ker_I_smul_loopOperator_eq_bot_iff`), and every `A_μ` has an invertible
-  real shift
-  `c ι - A_μ` (`TauCeti.CircleSobolev.exists_isInvertible_smul_inclusion_sub_I_smul_loopOperator`).
-* **The two crossing forms agree up to sign.** The parameter derivative of `A_μ` is
-  `-J₀ ∂_μ S μ` (`TauCeti.CircleSobolev.hasDerivAt_loopOperator`), so the spectral crossing form
-  `x ↦ ⟪∂_μ A_μ x, ι x⟫` at a kernel loop `ζ = Ψ_μ(·) v` is
-  `∫₀¹ ω₀(ζ, ∂_μ S μ t ζ) dt = ω₀(v, ∂_μ Ψ_μ(1) v)`
-  (`TauCeti.Floer.apply_deriv_dysonSeriesLeft_apply_eq_integral_symplecticForm`). This is minus the
-  Conley–Zehnder crossing form `v ↦ ω₀(∂_μ Ψ_μ(1) v, v)` of the return maps
-  (`TauCeti.SymplecticForm.crossingForm`), so the two forms are equivalent after a sign
-  (`TauCeti.Floer.equivalent_domainCrossingForm_I_smul_loopOperator_neg_crossingForm`).
-* **The regular-crossing formula.** If `Ψ_a(1)` and `Ψ_b(1)` have no fixed vector and every
-  crossing in `(a, b)` is regular, the spectral flow of `A` from `a` to `b` is the sum over the
-  crossings of `sigNeg Γ_μ - sigPos Γ_μ`, for the Conley–Zehnder crossing forms `Γ_μ` of the return
-  maps (`TauCeti.Floer.domainSpectralFlow_I_smul_loopOperator_eq_finsum`). This is the
+* *Crossings are fixed vectors of the return maps.* The kernel of $`A_{\mu}` is the space of
+  periodic solutions of $`\zeta' = S \mu t \zeta`, identified with the fixed vectors of
+  $`\Psi_{\mu}(1)` by evaluation at $`0` ({name}`TauCeti.CircleSobolev.kerLoopOperatorEquiv`, and
+  {name}`TauCeti.CircleSobolev.ker_I_smul_loopOperator_eq_bot_iff`), and every $`A_{\mu}` has an
+  invertible real shift $`c \iota - A_{\mu}`
+  ({name}`TauCeti.CircleSobolev.exists_isInvertible_smul_inclusion_sub_I_smul_loopOperator`).
+* *The two crossing forms agree up to sign.* The parameter derivative of $`A_{\mu}` is
+  $`-J_0 \partial_{\mu} S \mu` ({name}`TauCeti.CircleSobolev.hasDerivAt_loopOperator`), so the
+  spectral crossing form $`x \mapsto \langle \partial_{\mu} A_{\mu} x, \iota x \rangle` at a kernel
+  loop $`\zeta = \Psi_{\mu}(\cdot) v` is
+  $`\int_0^1 \omega_0(\zeta, \partial_{\mu} S \mu t \zeta) \, dt = \omega_0(v, \partial_{\mu} \Psi_{\mu}(1) v)`
+  ({name}`TauCeti.Floer.apply_deriv_dysonSeriesLeft_apply_eq_integral_symplecticForm`). This is
+  minus the Conley–Zehnder crossing form $`v \mapsto \omega_0(\partial_{\mu} \Psi_{\mu}(1) v, v)` of
+  the return maps ({name}`TauCeti.SymplecticForm.crossingForm`), so the two forms are equivalent
+  after a sign
+  ({forward}`TauCeti.Floer.equivalent_domainCrossingForm_I_smul_loopOperator_neg_crossingForm`).
+* *The regular-crossing formula.* If $`\Psi_a(1)` and $`\Psi_b(1)` have no fixed vector and every
+  crossing in $`(a, b)` is regular, the spectral flow of $`A` from $`a` to $`b` is the sum over the
+  crossings of $`\operatorname{sigNeg}(\Gamma_{\mu}) - \operatorname{sigPos}(\Gamma_{\mu})`, for the
+  Conley–Zehnder crossing forms $`\Gamma_{\mu}` of the return maps
+  ({forward}`TauCeti.Floer.domainSpectralFlow_I_smul_loopOperator_eq_finsum`). This is the
   regular-crossing formula on a common domain
-  (`TauCeti.domainSpectralFlow_eq_finsum_sigPos_sub_sigNeg_domainCrossingForm`) together with the
-  comparison of crossing forms.
-* **Spectral flow is the index of the return maps.** By the crossing form formula for the
-  Conley–Zehnder index (`TauCeti.SymplecticForm.conleyZehnderIndex_eq_neg_crossingForm_add_finsum`)
-  the same sum is the Conley–Zehnder index of the path of return maps `s ↦ Ψ_{a + s (b - a)}(1)`
-  (`TauCeti.Floer.domainSpectralFlow_I_smul_loopOperator_eq_conleyZehnderIndex`). For every
+  ({name}`TauCeti.domainSpectralFlow_eq_finsum_sigPos_sub_sigNeg_domainCrossingForm`) together with
+  the comparison of crossing forms.
+* *Spectral flow is the index of the return maps.* By the crossing form formula for the
+  Conley–Zehnder index
+  ({name}`TauCeti.SymplecticForm.conleyZehnderIndex_eq_neg_crossingForm_add_finsum`) the same sum is
+  the Conley–Zehnder index of the path of return maps $`s \mapsto \Psi_{a + s (b - a)}(1)`
+  ({forward}`TauCeti.Floer.domainSpectralFlow_I_smul_loopOperator_eq_conleyZehnderIndex`). For every
   continuous family of loops, without any regularity of the crossings, the spectral flow is the
-  difference `CZ(Ψ_b) - CZ(Ψ_a)`
-  (`TauCeti.Floer.domainSpectralFlow_I_smul_loopOperator_eq_conleyZehnderIndex_sub`, in
-  `TauCeti.Geometry.Symplectic.Floer.AsymptoticOperator.ContinuousPath`).
+  difference $`\operatorname{CZ}(\Psi_b) - \operatorname{CZ}(\Psi_a)`
+  ({name (scope := "TauCeti.Geometry.Symplectic.Floer.AsymptoticOperator.ContinuousPath")}`TauCeti.Floer.domainSpectralFlow_I_smul_loopOperator_eq_conleyZehnderIndex_sub`,
+  in {module -checked}`TauCeti.Geometry.Symplectic.Floer.AsymptoticOperator.ContinuousPath`).
 
-For the weight shifts `S μ = S - μ J₀`, whose asymptotic operators are `A - μ ι`, the crossing
-forms of the return maps are positive definite
-(`TauCeti.Floer.posDef_crossingForm_dysonSeriesLeft_sub_smul`), so every crossing is regular and
-both sides count the eigenvalues of `A` crossed. The formula here applies to every `C¹` path of
-loops with regular crossings.
+For the weight shifts $`S \mu = S - \mu J_0`, whose asymptotic operators are $`A - \mu \iota`, the
+crossing forms of the return maps are positive definite
+({name (scope := "TauCeti.Geometry.Symplectic.Floer.AsymptoticOperator.ConleyZehnder")}`TauCeti.Floer.posDef_crossingForm_dysonSeriesLeft_sub_smul`),
+so every crossing is regular and both sides count the eigenvalues of $`A` crossed. The formula here
+applies to every $`C^1` path of loops with regular crossings.
 
 ## Main results
 
-* `TauCeti.Floer.equivalent_domainCrossingForm_I_smul_loopOperator_neg_crossingForm`: the spectral
-  crossing form of the asymptotic operators is minus the Conley–Zehnder crossing form of the return
-  maps.
-* `TauCeti.Floer.domainSpectralFlow_I_smul_loopOperator_eq_finsum`: the regular-crossing formula.
-* `TauCeti.Floer.domainSpectralFlow_I_smul_loopOperator_eq_conleyZehnderIndex`: the spectral flow is
-  the Conley–Zehnder index of the path of return maps.
+* {forward}`TauCeti.Floer.equivalent_domainCrossingForm_I_smul_loopOperator_neg_crossingForm`: the
+  spectral crossing form of the asymptotic operators is minus the Conley–Zehnder crossing form of
+  the return maps.
+* {forward}`TauCeti.Floer.domainSpectralFlow_I_smul_loopOperator_eq_finsum`: the regular-crossing
+  formula.
+* {forward}`TauCeti.Floer.domainSpectralFlow_I_smul_loopOperator_eq_conleyZehnderIndex`: the
+  spectral flow is the Conley–Zehnder index of the path of return maps.
 
 ## References
 
-* J. Robbin and D. Salamon, *The spectral flow and the Maslov index*, Bull. London Math. Soc.
-  **27** (1995), 1–33, Section 4 (the regular-crossing formula, and the spectral flow of the
-  operators `J₀ ∂_t + S` as the Maslov index of their fundamental solutions).
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
-  Math. Ser. **7** (1999), 143–229, Lecture 2 (the index of the linearized operator as a
+* J. Robbin and D. Salamon, _The spectral flow and the Maslov index_, Bull. London Math. Soc.
+  *27* (1995), 1–33, Section 4 (the regular-crossing formula, and the spectral flow of the
+  operators $`J_0 \partial_t + S` as the Maslov index of their fundamental solutions).
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
+  Math. Ser. *7* (1999), 143–229, Lecture 2 (the index of the linearized operator as a
   Conley–Zehnder difference).
 -/
 
@@ -113,9 +125,10 @@ variable {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F] [FiniteDim
 
 private local instance : CompleteSpace F := FiniteDimensional.completeSpace ℂ F
 
-/-- **The crossing form of the asymptotic operators as an integral.** For a loop `S'` and
-`a ∈ H¹`, with continuous representative `ζ`, the real `H⁰` inner product of `-J₀ S' a` with `a` is
-`∫₀¹ ω₀(ζ, S' t ζ) dt`, for `ω₀ = Im ⟪·, ·⟫`. -/
+/-- *The crossing form of the asymptotic operators as an integral.* For a loop {lean}`S'` and
+$`a \in H^1`, with continuous representative $`\zeta`, the real $`H^0` inner product of $`-J_0 S' a`
+with {lean}`a` is $`\int_0^1 \omega_0(\zeta, S' t \zeta) \, dt`, for
+$`\omega_0 = \operatorname{Im} \langle \cdot, \cdot \rangle`. -/
 private theorem real_inner_neg_I_smul_mulLoop_inclusion
     (S' : ℝ → C(AddCircle (1 : ℝ), F →L[ℝ] F)) (μ : ℝ) (a : CircleSobolev 1 F) :
     ⟪(-(I • CircleSobolev.mulLoop 1 (by norm_num) (S' μ))) a,
@@ -139,14 +152,17 @@ private theorem real_inner_neg_I_smul_mulLoop_inclusion
   rw [← RCLike.re_to_complex, ← real_inner_eq_re_inner, ← imInnerSymplecticForm_apply_eq_real_inner]
   exact (imInnerSymplecticForm F).isAlt.neg_eq _ _
 
-/-- **The crossing forms of the asymptotic operators and of their return maps.** Let `S` be a
-family of loops of period one with continuous derivative `S'` in the uniform norm, with `S μ`
-infinitesimally symplectic for `ω₀ = Im ⟪·, ·⟫`, and let `Ψ_ν(1)` be the return map of the
-propagator of `ζ' = S ν t ζ`. Then the crossing form `x ↦ ⟪∂_μ A_μ x, ι x⟫` of the asymptotic
-operators `A_ν = J₀ (d/dt - S ν)` on the kernel of `A_μ` is equivalent to minus the
-Conley–Zehnder crossing form `v ↦ ω₀(∂_μ Ψ_μ(1) v, v)` of the return maps on the fixed vectors of
-`Ψ_μ(1)`, through evaluation of kernel loops at `0`: at a kernel loop `ζ = Ψ_μ(·) v` both are
-`∫₀¹ ω₀(ζ, S' μ t ζ) dt = ω₀(v, ∂_μ Ψ_μ(1) v)`. -/
+/-- *The crossing forms of the asymptotic operators and of their return maps.* Let {lean}`S` be a
+family of loops of period one with continuous derivative {lean}`S'` in the uniform norm, with
+{lean}`S μ` infinitesimally symplectic for
+$`\omega_0 = \operatorname{Im} \langle \cdot, \cdot \rangle`, and let $`\Psi_{\nu}(1)` be the return
+map of the propagator of $`\zeta' = S \nu t \zeta`. Then the crossing form
+$`x \mapsto \langle \partial_{\mu} A_{\mu} x, \iota x \rangle` of the asymptotic operators
+$`A_{\nu} = J_0 (d/dt - S \nu)` on the kernel of $`A_{\mu}` is equivalent to minus the
+Conley–Zehnder crossing form $`v \mapsto \omega_0(\partial_{\mu} \Psi_{\mu}(1) v, v)` of the return
+maps on the fixed vectors of $`\Psi_{\mu}(1)`, through evaluation of kernel loops at $`0`: at a
+kernel loop $`\zeta = \Psi_{\mu}(\cdot) v` both are
+$`\int_0^1 \omega_0(\zeta, S' \mu t \zeta) \, dt = \omega_0(v, \partial_{\mu} \Psi_{\mu}(1) v)`. -/
 theorem equivalent_domainCrossingForm_I_smul_loopOperator_neg_crossingForm
     {S S' : ℝ → C(AddCircle (1 : ℝ), F →L[ℝ] F)} (hd : ∀ μ, HasDerivAt S (S' μ) μ)
     (hS' : Continuous S') {μ : ℝ}
@@ -201,15 +217,17 @@ theorem equivalent_domainCrossingForm_I_smul_loopOperator_neg_crossingForm
         refine key.trans (intervalIntegral.integral_congr fun r _ ↦ ?_)
         rw [hζ]
 
-/-- **The regular-crossing formula for the asymptotic operators of periodic orbits**
-(Robbin–Salamon). Let `S` be a family of loops of period one of infinitesimally symplectic maps for
-`ω₀ = Im ⟪·, ·⟫`, with continuous derivative `S'` in the uniform norm, and let `Ψ_μ(1)` be the
-return map of the propagator of `ζ' = S μ t ζ`. Suppose that `Ψ_a(1)` and `Ψ_b(1)` have no fixed
-vector, so that the asymptotic operators `A_a`, `A_b` are invertible, and that every crossing
-`μ ∈ (a, b)`, a parameter at which `Ψ_μ(1)` has a fixed vector, is regular: the Conley–Zehnder
-crossing form `Γ_μ : v ↦ ω₀(∂_μ Ψ_μ(1) v, v)` on the fixed vectors of `Ψ_μ(1)` is nondegenerate.
-Then the spectral flow of the asymptotic operators `A_μ = J₀ (d/dt - S μ)` from `a` to `b` is the
-sum over the crossings of `sigNeg Γ_μ - sigPos Γ_μ`. -/
+/-- *The regular-crossing formula for the asymptotic operators of periodic orbits* (Robbin–Salamon).
+Let {lean}`S` be a family of loops of period one of infinitesimally symplectic maps for
+$`\omega_0 = \operatorname{Im} \langle \cdot, \cdot \rangle`, with continuous derivative {lean}`S'`
+in the uniform norm, and let $`\Psi_{\mu}(1)` be the return map of the propagator of
+$`\zeta' = S \mu t \zeta`. Suppose that $`\Psi_a(1)` and $`\Psi_b(1)` have no fixed vector, so that
+the asymptotic operators $`A_a`, $`A_b` are invertible, and that every crossing $`\mu \in (a, b)`, a
+parameter at which $`\Psi_{\mu}(1)` has a fixed vector, is regular: the Conley–Zehnder crossing form
+$`\Gamma_{\mu} : v \mapsto \omega_0(\partial_{\mu} \Psi_{\mu}(1) v, v)` on the fixed vectors of
+$`\Psi_{\mu}(1)` is nondegenerate. Then the spectral flow of the asymptotic operators
+$`A_{\mu} = J_0 (d/dt - S \mu)` from {lean}`a` to {lean}`b` is the sum over the crossings of
+$`\operatorname{sigNeg}(\Gamma_{\mu}) - \operatorname{sigPos}(\Gamma_{\mu})`. -/
 theorem domainSpectralFlow_I_smul_loopOperator_eq_finsum
     {S S' : ℝ → C(AddCircle (1 : ℝ), F →L[ℝ] F)} {a b : ℝ}
     (hS : ∀ μ ∈ Icc a b, ∀ t v w, (⟪S μ t v, w⟫_ℂ).im + (⟪v, S μ t w⟫_ℂ).im = 0)
@@ -260,7 +278,7 @@ theorem domainSpectralFlow_I_smul_loopOperator_eq_finsum
     by_contra h
     exact hk ((CircleSobolev.ker_I_smul_loopOperator_eq_bot_iff 1 _).2 h)
 
-/-- The return maps of a `C¹` family of loops are differentiable in the parameter. -/
+/-- The return maps of a $`C^1` family of loops are differentiable in the parameter. -/
 private theorem hasDerivAt_dysonSeriesLeft_one {S S' : ℝ → C(AddCircle (1 : ℝ), F →L[ℝ] F)}
     (hd : ∀ μ, HasDerivAt S (S' μ) μ) (hS' : Continuous S') (μ : ℝ) :
     HasDerivAt (fun ν ↦ dysonSeriesLeft (fun r : ℝ ↦ S ν r) 1)
@@ -272,11 +290,12 @@ private theorem hasDerivAt_dysonSeriesLeft_one {S S' : ℝ → C(AddCircle (1 : 
     (fun ν r ↦ ContinuousMap.hasDerivAt_apply (hd ν) (r : AddCircle (1 : ℝ))) μ
     1).differentiableAt.hasDerivAt
 
-/-- **The spectral flow of the asymptotic operators is the Conley–Zehnder index of the return
-maps.** Under the hypotheses of `TauCeti.Floer.domainSpectralFlow_I_smul_loopOperator_eq_finsum`,
-with `a < b`, let `R` be a path of linear symplectic maps following the return maps
-`Ψ_{a + s (b - a)}(1)`, `s ∈ [0, 1]`. Then the spectral flow of the asymptotic operators
-`A_μ = J₀ (d/dt - S μ)` from `a` to `b` is the Conley–Zehnder index of `R`. -/
+/-- *The spectral flow of the asymptotic operators is the Conley–Zehnder index of the return maps.*
+Under the hypotheses of {name}`TauCeti.Floer.domainSpectralFlow_I_smul_loopOperator_eq_finsum`, with
+$`a < b`, let {lean}`R` be a path of linear symplectic maps following the return maps
+$`\Psi_{a + s (b - a)}(1)`, $`s \in [0, 1]`. Then the spectral flow of the asymptotic operators
+$`A_{\mu} = J_0 (d/dt - S \mu)` from {lean}`a` to {lean}`b` is the Conley–Zehnder index of
+{lean}`R`. -/
 theorem domainSpectralFlow_I_smul_loopOperator_eq_conleyZehnderIndex
     {S S' : ℝ → C(AddCircle (1 : ℝ), F →L[ℝ] F)} {a b : ℝ}
     (hS : ∀ μ ∈ Icc a b, ∀ t v w, (⟪S μ t v, w⟫_ℂ).im + (⟪v, S μ t w⟫_ℂ).im = 0)

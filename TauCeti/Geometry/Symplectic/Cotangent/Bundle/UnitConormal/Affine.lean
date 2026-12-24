@@ -12,41 +12,46 @@ import TauCeti.Analysis.InnerProductSpace.Dual
 import TauCeti.Analysis.InnerProductSpace.OrthogonalSpanSingleton
 import TauCeti.Geometry.Symplectic.Cotangent.Bundle.Cosphere.ModelSpace
 import TauCeti.Geometry.Manifold.VectorBundle.Cotangent.Conormal.Affine
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Unit conormal bundles of affine subspaces
 
-Let `E` be a real inner product space with its Euclidean metric, and let `x + L(F)` be an affine
-subspace of `E`, parametrized by `q ↦ x + L q` for a continuous linear map `L : F →L[ℝ] E`. In the
-global coordinates `T*E ≃ E × (E →L[ℝ] ℝ)` of the cotangent bundle of `E`
-(`TauCeti.CotangentBundle.modelSpaceDiffeomorph`), the covectors conormal to this affine subspace
-are the pairs `(y, ξ)` with `y` in the subspace and `ξ` vanishing on the image of `L`
-(`TauCeti.CotangentBundle.mem_conormal_const_add_iff`). The covector norm of the Euclidean metric
-is the operator norm on `E →L[ℝ] ℝ`
-(`TauCeti.CotangentBundle.norm_snd_eq_norm_modelSpaceDiffeomorph_snd`), so by the Riesz
-representation the unit conormal covectors at each point of the subspace are the covectors
-`⟪u, ·⟫` with `u` a unit vector orthogonal to the image of `L`. For a complete space `E`, the unit
-conormal bundle is thus the product of the affine subspace with the unit sphere of its normal
-space (`TauCeti.CotangentBundle.range_modelSpaceDiffeomorph_unitConormalInclusion_const_add`).
+Let $`E` be a real inner product space with its Euclidean metric, and let $`x + L(F)` be an affine
+subspace of $`E`, parametrized by $`q \mapsto x + L q` for a continuous linear map $`L` from $`F` to
+$`E`. In the global coordinates $`T^*E \simeq E \times (E \to_{L[\mathbb{R}]} \mathbb{R})`
+of the cotangent bundle of $`E`
+({name}`TauCeti.CotangentBundle.modelSpaceDiffeomorph`), the covectors conormal to this affine
+subspace are the pairs $`(y, \xi)` with $`y` in the subspace and $`\xi` vanishing on the image of
+$`L` ({name}`TauCeti.CotangentBundle.mem_conormal_const_add_iff`). The covector norm of the
+Euclidean metric is the operator norm on the space of continuous $`\mathbb{R}`-linear maps from $`E`
+to $`\mathbb{R}` ({name}`TauCeti.CotangentBundle.norm_snd_eq_norm_modelSpaceDiffeomorph_snd`), so by
+the Riesz representation the unit conormal covectors at each point of the subspace are the covectors
+$`\langle u, \cdot \rangle` with $`u` a unit vector orthogonal to the image of $`L`. For a complete
+space $`E`, the unit conormal bundle is thus the product of the affine subspace with the unit sphere
+of its normal space
+({forward}`TauCeti.CotangentBundle.range_modelSpaceDiffeomorph_unitConormalInclusion_const_add`).
 
-In a plane, the normal space of a line `t ↦ x + t v` is the line spanned by a unit vector `w`
-orthogonal to `v`, whose unit sphere is `{w, -w}`. So the unit conormal bundle of a line in a
-plane is two copies of the line, one for each unit normal covector `±⟪w, ·⟫`
-(`TauCeti.CotangentBundle.range_modelSpaceDiffeomorph_unitConormalInclusion_const_add_smul`). By
-contrast, the unit conormal bundle of a point is a whole circle, the cosphere fibre over it
-(`TauCeti.CotangentBundle.range_unitConormalInclusion_const`).
+In a plane, the normal space of a line $`t \mapsto x + t v` is the line spanned by a unit vector
+$`w` orthogonal to $`v`, whose unit sphere is $`\{w, -w\}`. So the unit conormal bundle of a line in
+a plane is two copies of the line, one for each unit normal covector $`\pm\langle w, \cdot \rangle`
+({forward}`TauCeti.CotangentBundle.range_modelSpaceDiffeomorph_unitConormalInclusion_const_add_smul`).
+By contrast, the unit conormal bundle of a point is a whole circle, the cosphere fibre over it
+({name}`TauCeti.CotangentBundle.range_unitConormalInclusion_const`).
 
 ## Main results
 
-* `TauCeti.CotangentBundle.range_modelSpaceDiffeomorph_unitConormalInclusion_const_add`: the unit
-  conormal bundle of an affine subspace `x + L(F)` is the product of the subspace with the unit
-  covectors `⟪u, ·⟫`, `u ∈ (range L)ᗮ`.
-* `TauCeti.CotangentBundle.range_modelSpaceDiffeomorph_unitConormalInclusion_const_add_smul`: the
-  unit conormal bundle of a line in a plane is two copies of the line.
+* {forward}`TauCeti.CotangentBundle.range_modelSpaceDiffeomorph_unitConormalInclusion_const_add`:
+  the unit conormal bundle of an affine subspace $`x + L(F)` is the product of the subspace with the
+  unit covectors $`\langle u, \cdot \rangle`, $`u \in (\operatorname{range} L)^\perp`.
+* {forward}`TauCeti.CotangentBundle.range_modelSpaceDiffeomorph_unitConormalInclusion_const_add_smul`:
+  the unit conormal bundle of a line in a plane is two copies of the line.
 
 ## References
 
-* H. Geiges, *An Introduction to Contact Topology*, Cambridge University Press, 2008,
+* H. Geiges, _An Introduction to Contact Topology_, Cambridge University Press, 2008,
   Chapter 1 (spaces of contact elements and their Legendrian submanifolds).
 -/
 
@@ -60,10 +65,12 @@ namespace TauCeti.CotangentBundle
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] {k : ℕ}
 
-/-- **The unit conormal bundle of an affine subspace.** Let `E` be a real Hilbert space with its
-Euclidean metric. In the global coordinates `T*E ≃ E × (E →L[ℝ] ℝ)`, the unit conormal bundle of
-the affine subspace `q ↦ x + L q` is the product of the subspace with the covectors `⟪u, ·⟫`, `u`
-running over the unit vectors orthogonal to the image of `L`. -/
+/-- *The unit conormal bundle of an affine subspace.* Let {lean}`E` be a real Hilbert space with its
+Euclidean metric. In the global coordinates
+$`T^*E \simeq E \times (E \to_{L[\mathbb{R}]} \mathbb{R})`, the unit conormal bundle of the affine
+subspace $`q \mapsto x + L q` is the product of the subspace with the covectors
+$`\langle u, \cdot \rangle`, $`u` running over the unit vectors orthogonal to the image of
+{lean}`L`. -/
 theorem range_modelSpaceDiffeomorph_unitConormalInclusion_const_add [CompleteSpace E] (x : E)
     (L : F →L[ℝ] E) :
     range (fun z ↦ modelSpaceDiffeomorph E
@@ -92,11 +99,12 @@ theorem range_modelSpaceDiffeomorph_unitConormalInclusion_const_add [CompleteSpa
     rw [ContinuousLinearMap.comp_apply, innerSL_apply_apply, zero_apply, real_inner_comm]
     exact hu _ ⟨q, rfl⟩
 
-/-- **The unit conormal bundle of a line in a plane is two copies of the line.** Let `E` be a
-real inner product space of dimension two with its Euclidean metric, `t ↦ x + t v` a line in `E`,
-and `w` a unit vector orthogonal to `v`. In the global coordinates `T*E ≃ E × (E →L[ℝ] ℝ)`, the
-unit conormal bundle of the line is the product of the line with the two unit normal covectors
-`⟪w, ·⟫` and `-⟪w, ·⟫`. -/
+/-- *The unit conormal bundle of a line in a plane is two copies of the line.* Let {lean}`E` be a
+real inner product space of dimension two with its Euclidean metric, $`t \mapsto x + t v` a line in
+{lean}`E`, and {lean}`w` a unit vector orthogonal to {lean}`v`. In the global coordinates
+$`T^*E \simeq E \times (E \to_{L[\mathbb{R}]} \mathbb{R})`, the unit conormal bundle of the line
+is the product of the line with the two unit normal covectors $`\langle w, \cdot \rangle` and
+$`-\langle w, \cdot \rangle`. -/
 theorem range_modelSpaceDiffeomorph_unitConormalInclusion_const_add_smul
     [Fact (finrank ℝ E = 2)] (x : E) {v w : E} (hv : v ≠ 0) (hw : ‖w‖ = 1)
     (hvw : ⟪v, w⟫_ℝ = 0) :

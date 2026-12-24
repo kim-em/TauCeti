@@ -8,41 +8,48 @@ module
 public import TauCeti.Geometry.Symplectic.Cotangent.Bundle.ActionAngle.Basic
 
 import TauCeti.Geometry.Manifold.VectorBundle.SectionAlongMap.Regularity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The cotangent bundle in the coordinates of a map to `ℝ^ι`
+# The cotangent bundle in the coordinates of a map to $`\mathbb{R}^{\iota}`
 
-Let `B` be a manifold and let `κ : B → ℝ^ι` be smooth. Each `c ∈ ℝ^ι` and `x ∈ B` give the
-covector `∑ j, c_j dκ_j` at `x`. This file studies the corresponding map
+Let $`B` be a manifold and let $`\kappa : B \to \mathbb{R}^{\iota}` be smooth. Each
+$`c \in \mathbb{R}^{\iota}` and $`x \in B` give the covector $`\sum_j c_j \, d\kappa_j` at $`x`.
+This file studies the corresponding map
 
-`Ψ : ℝ^ι × B → T*B`, `Ψ(c, x) = ∑ j, c_j dκ_j` at `x`
+$`\Psi : \mathbb{R}^{\iota} \times B \to T\cdot B`, $`\Psi(c, x) = \sum_j c_j \, d\kappa_j` at $`x`
 
-(`TauCeti.CotangentBundle.coordinateCover`), which reads covectors in the coordinates `c` dual to
-the functions `κ_j`.
+({forward}`TauCeti.CotangentBundle.coordinateCover`), which reads covectors in the coordinates $`c`
+dual to the functions $`\kappa_j`.
 
-* The covector `Ψ(c, x)` evaluates a tangent vector `u` at `x` as `c ⬝ᵥ dκ u`
-  (`TauCeti.CotangentBundle.coordinateCover_snd_apply`), and where `dκ_x` is bijective every
-  covector at `x` is `Ψ(c, x)` for some `c` (`TauCeti.CotangentBundle.exists_coordinateCover_eq`).
-* `Ψ` is smooth, and it pulls the canonical symplectic form `ω = -dλ` back to `∑ j, dκ_j ∧ dc_j`
-  (`TauCeti.CotangentBundle.eval₂_symplecticForm_mfderiv_coordinateCover`).
-* Where `dκ_x` is bijective, `Ψ` is a local diffeomorphism at `(c, x)`
-  (`TauCeti.CotangentBundle.isLocalDiffeomorphAt_coordinateCover`).
+* The covector $`\Psi(c, x)` evaluates a tangent vector $`u` at $`x` as $`c \cdot d\kappa(u)`
+  ({forward}`TauCeti.CotangentBundle.coordinateCover_snd_apply`), and where $`d\kappa_x` is
+  bijective every covector at $`x` is $`\Psi(c, x)` for some $`c`
+  ({forward}`TauCeti.CotangentBundle.exists_coordinateCover_eq`).
+* $`\Psi` is smooth, and it pulls the canonical symplectic form $`\omega = -d\lambda` back to
+  $`\sum_j d\kappa_j \wedge dc_j`
+  ({forward}`TauCeti.CotangentBundle.eval₂_symplecticForm_mfderiv_coordinateCover`).
+* Where $`d\kappa_x` is bijective, $`\Psi` is a local diffeomorphism at $`(c, x)`
+  ({forward}`TauCeti.CotangentBundle.isLocalDiffeomorphAt_coordinateCover`).
 
-So local coordinates `κ` on `B` give the coordinates `(c, κ)` on `T*B` in which
-`ω = ∑ j, dκ_j ∧ dc_j`, the canonical coordinates of the cotangent bundle.
+So local coordinates $`\kappa` on $`B` give the coordinates $`(c, \kappa)` on $`T\cdot B` in which
+$`\omega = \sum_j d\kappa_j \wedge dc_j`, the canonical coordinates of the cotangent bundle.
 
 ## Implementation notes
 
-The pullback of `ω` is computed by comparing Liouville forms with the action–angle covering map
-`TauCeti.CotangentBundle.actionAngleCover` of the cotangent bundle of a torus: `Ψ` pulls the
-Liouville form back to `∑ j, c_j dκ_j`
-(`TauCeti.CotangentBundle.mpullback_liouvilleForm_coordinateCover_apply`), as does
-`(c, x) ↦ ∑ j, c_j dθ_j` at the angles `θ = κ x`, whose canonical form is known in these coordinates
-(`TauCeti.CotangentBundle.eval₂_symplecticForm_mfderiv_actionAngleCover`).
+The pullback of $`\omega` is computed by comparing Liouville forms with the action–angle covering
+map {name}`TauCeti.CotangentBundle.actionAngleCover` of the cotangent bundle of a torus: $`\Psi`
+pulls the Liouville form back to $`\sum_j c_j \, d\kappa_j`
+({forward}`TauCeti.CotangentBundle.mpullback_liouvilleForm_coordinateCover_apply`), as does
+$`(c, x) \mapsto \sum_j c_j \, d\theta_j` at the angles $`\theta = \kappa x`, whose canonical form
+is known in these coordinates
+({name}`TauCeti.CotangentBundle.eval₂_symplecticForm_mfderiv_actionAngleCover`).
 
 ## References
 
-* A. Cannas da Silva, *Lectures on Symplectic Geometry*, Lecture Notes in Mathematics 1764,
+* A. Cannas da Silva, _Lectures on Symplectic Geometry_, Lecture Notes in Mathematics 1764,
   Springer, 2001, Section 2.2 (coordinates on the cotangent bundle).
 -/
 
@@ -62,12 +69,12 @@ variable {F H' B : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [Topologica
   (J : ModelWithCorners ℝ F H') [TopologicalSpace B] [ChartedSpace H' B]
   {ι : Type*} [Fintype ι]
 
-/-- The covector `∑ j, c_j dκ_j` at `x`, as a function of `(c, x)`: the cover of `T*B` by the
-coordinates dual to the functions `κ_j`. -/
+/-- The covector $`\sum_j c_j \, d\kappa_j` at $`x`, as a function of $`(c, x)`: the cover of
+$`T\cdot B` by the coordinates dual to the functions $`\kappa_j`. -/
 def coordinateCover (κ : B → ι → ℝ) (q : (ι → ℝ) × B) : CotangentBundle J B :=
   TotalSpace.mk' (F →L[ℝ] ℝ) q.2 (∑ j, q.1 j • mvfderiv J (κ · j) q.2)
 
-/-- The covector `∑ j, c_j dκ_j` at `x` lies over `x`. -/
+/-- The covector $`\sum_j c_j \, d\kappa_j` at $`x` lies over $`x`. -/
 @[simp]
 theorem proj_coordinateCover (κ : B → ι → ℝ) (q : (ι → ℝ) × B) :
     (coordinateCover J κ q).proj = q.2 :=
@@ -75,12 +82,13 @@ theorem proj_coordinateCover (κ : B → ι → ℝ) (q : (ι → ℝ) × B) :
 
 variable {J} {κ : B → ι → ℝ}
 
-/-- The covector of the cover at `(c, x)` is `∑ j, c_j dκ_j` at `x`. -/
+/-- The covector of the cover at $`(c, x)` is $`\sum_j c_j \, d\kappa_j` at $`x`. -/
 theorem coordinateCover_snd (q : (ι → ℝ) × B) :
     (coordinateCover J κ q).snd = ∑ j, q.1 j • mvfderiv J (κ · j) q.2 :=
   (rfl)
 
-/-- The covector `∑ j, c_j dκ_j` evaluates a tangent vector `u` as `c ⬝ᵥ dκ u`. -/
+/-- The covector $`\sum_j c_j \, d\kappa_j` evaluates a tangent vector {lean}`u` as
+$`c \cdot d\kappa(u)`. -/
 theorem coordinateCover_snd_apply {q : (ι → ℝ) × B}
     (hκ : MDifferentiableAt J 𝓘(ℝ, ι → ℝ) κ q.2) (u : TangentSpace J q.2) :
     (coordinateCover J κ q).snd u = q.1 ⬝ᵥ mfderiv J 𝓘(ℝ, ι → ℝ) κ q.2 u := by
@@ -94,7 +102,8 @@ theorem coordinateCover_snd_apply {q : (ι → ℝ) × B}
   refine (sum_apply Finset.univ (fun j ↦ q.1 j • mvfderiv J (κ · j) q.2) u).trans ?_
   exact Finset.sum_congr rfl fun j _ ↦ congrArg (q.1 j * ·) (hd j)
 
-/-- Where `dκ_x` is bijective, every covector at `x` is `∑ j, c_j dκ_j` for some `c`. -/
+/-- Where $`d\kappa_x` is bijective, every covector at {lean}`x` is $`\sum_j c_j \, d\kappa_j` for
+some $`c`. -/
 theorem exists_coordinateCover_eq {x : B} (hκ : MDifferentiableAt J 𝓘(ℝ, ι → ℝ) κ x)
     (hx : Bijective (mfderiv J 𝓘(ℝ, ι → ℝ) κ x)) (α : TangentSpace J x →L[ℝ] ℝ) :
     ∃ c, coordinateCover J κ (c, x) = TotalSpace.mk' (F →L[ℝ] ℝ) x α := by
@@ -116,7 +125,7 @@ theorem exists_coordinateCover_eq {x : B} (hκ : MDifferentiableAt J 𝓘(ℝ, �
 
 variable [IsManifold J ∞ B]
 
-/-- The cover `(c, x) ↦ ∑ j, c_j dκ_j` is smooth. -/
+/-- The cover $`(c, x) \mapsto \sum_j c_j \, d\kappa_j` is smooth. -/
 theorem contMDiff_coordinateCover (hκ : ContMDiff J 𝓘(ℝ, ι → ℝ) ∞ κ) :
     ContMDiff (𝓘(ℝ, ι → ℝ).prod J) (J.prod 𝓘(ℝ, F →L[ℝ] ℝ)) ∞ (coordinateCover J κ) :=
   ContMDiff.sum_sectionAlong Finset.univ _ contMDiff_snd fun j _ ↦
@@ -124,8 +133,8 @@ theorem contMDiff_coordinateCover (hκ : ContMDiff J 𝓘(ℝ, ι → ℝ) ∞ �
       ((ContMDiff.contMDiff_totalSpaceMk_mvfderiv (n := ∞)
         ((contMDiff_pi_module_iff.1 hκ j).of_le (by simp))).comp contMDiff_snd)
 
-/-- **The cover pulls the Liouville form back to `∑ j, c_j dκ_j`**: on a tangent vector `v` at
-`(c, x)` the pullback takes the value `c ⬝ᵥ dκ v.2`. -/
+/-- *The cover pulls the Liouville form back to $`\sum_j c_j \, d\kappa_j`*: on a tangent vector
+{lean}`v` at $`(c, x)` the pullback takes the value $`c \cdot d\kappa(v_2)`. -/
 theorem mpullback_liouvilleForm_coordinateCover_apply (hκ : ContMDiff J 𝓘(ℝ, ι → ℝ) ∞ κ)
     (q : (ι → ℝ) × B) (v : Fin 1 → TangentSpace (𝓘(ℝ, ι → ℝ).prod J) q) :
     mpullback (𝓘(ℝ, ι → ℝ).prod J) (J.prod 𝓘(ℝ, F →L[ℝ] ℝ)) (coordinateCover J κ)
@@ -138,17 +147,17 @@ theorem mpullback_liouvilleForm_coordinateCover_apply (hκ : ContMDiff J 𝓘(�
   exact coordinateCover_snd_apply ((hκ q.2).mdifferentiableAt (by simp)) (v 0).2
 
 variable (κ) in
-/-- The angles and actions `(κ x, c)` of `(c, x)`. -/
+/-- The angles and actions $`(\kappa x, c)` of $`(c, x)`. -/
 private def anglesActions (q : (ι → ℝ) × B) : (ι → ℝ) × (ι → ℝ) := (κ q.2, q.1)
 
 omit [IsManifold J ∞ B] in
-/-- The map `(c, x) ↦ (κ x, c)` is smooth. -/
+/-- The map $`(c, x) \mapsto (\kappa x, c)` is smooth. -/
 private theorem contMDiff_anglesActions (hκ : ContMDiff J 𝓘(ℝ, ι → ℝ) ∞ κ) :
     ContMDiff (𝓘(ℝ, ι → ℝ).prod J) 𝓘(ℝ, (ι → ℝ) × (ι → ℝ)) ∞ (anglesActions κ) :=
   (hκ.comp contMDiff_snd).prodMk_space contMDiff_fst
 
 omit [IsManifold J ∞ B] in
-/-- The map `(c, x) ↦ (κ x, c)` has derivative `(w, u) ↦ (dκ u, w)`. -/
+/-- The map $`(c, x) \mapsto (\kappa x, c)` has derivative $`(w, u) \mapsto (d\kappa(u), w)`. -/
 private theorem hasMFDerivAt_anglesActions (hκ : ContMDiff J 𝓘(ℝ, ι → ℝ) ∞ κ)
     (q : (ι → ℝ) × B) :
     HasMFDerivAt (𝓘(ℝ, ι → ℝ).prod J) 𝓘(ℝ, (ι → ℝ) × (ι → ℝ)) (anglesActions κ) q
@@ -160,9 +169,10 @@ private theorem hasMFDerivAt_anglesActions (hκ : ContMDiff J 𝓘(ℝ, ι → �
   -- The model of `(ι → ℝ) × (ι → ℝ)` is that of a normed space, so the derivatives pair up.
   exact ⟨h₁.1.prodMk h₂.1, h₁.2.prodMk h₂.2⟩
 
-/-- **The canonical form in the coordinates of `κ`.** The cover `(c, x) ↦ ∑ j, c_j dκ_j` pulls the
-canonical symplectic form `ω = -dλ` of `T*B` back to `∑ j, dκ_j ∧ dc_j`, which takes the value
-`w' ⬝ᵥ dκ u - w ⬝ᵥ dκ u'` on `(w, u), (w', u')`. -/
+/-- *The canonical form in the coordinates of {lean}`κ`.* The cover
+$`(c, x) \mapsto \sum_j c_j \, d\kappa_j` pulls the canonical symplectic form $`\omega = -d\lambda`
+of $`T\cdot B` back to $`\sum_j d\kappa_j \wedge dc_j`, which takes the value
+$`w' \cdot d\kappa(u) - w \cdot d\kappa(u')` on $`(w, u), (w', u')`. -/
 theorem eval₂_symplecticForm_mfderiv_coordinateCover (hκ : ContMDiff J 𝓘(ℝ, ι → ℝ) ∞ κ)
     (q : (ι → ℝ) × B) (v v' : TangentSpace (𝓘(ℝ, ι → ℝ).prod J) q) :
     SmoothBundleForm.eval₂ (symplecticForm J B) (coordinateCover J κ q)
@@ -217,8 +227,8 @@ theorem eval₂_symplecticForm_mfderiv_coordinateCover (hκ : ContMDiff J 𝓘(�
   -- The derivative `(w, u) ↦ (dκ u, w)` has these coordinates by definition.
   exact Finset.sum_congr rfl fun j _ ↦ congrArg₂ (· - ·) (mul_comm _ _) (mul_comm _ _)
 
-/-- If `w' ⬝ᵥ D u - w ⬝ᵥ D u'` vanishes for all `(w', u')`, for a bijective map `D` with `D 0 = 0`,
-then `w = 0` and `u = 0`. -/
+/-- If $`w' \cdot D(u) - w \cdot D(u')` vanishes for all $`(w', u')`, for a bijective map {lean}`D`
+with {lean}`D 0 = 0`, then $`w = 0` and $`u = 0`. -/
 private theorem eq_zero_of_forall_dotProduct_sub_eq_zero {V : Type*} [Zero V]
     {D : V → ι → ℝ} (hD : Bijective D) (hD₀ : D 0 = 0) {w : ι → ℝ} {u : V}
     (H : ∀ w' u', w' ⬝ᵥ D u - w ⬝ᵥ D u' = 0) : w = 0 ∧ u = 0 := by
@@ -231,8 +241,8 @@ private theorem eq_zero_of_forall_dotProduct_sub_eq_zero {V : Type*} [Zero V]
   obtain ⟨u', hu'⟩ := hD.2 (Pi.single i 1)
   simpa [hu, hu', hD₀] using H 0 u'
 
-/-- **The cover is a local diffeomorphism** at every point `(c, x)` where `dκ_x` is bijective, when
-`ι` has `dim B` elements: its pullback of the canonical form is nondegenerate there. -/
+/-- *The cover is a local diffeomorphism* at every point $`(c, x)` where $`d\kappa_x` is bijective,
+when {lean}`ι` has $`\dim B` elements: its pullback of the canonical form is nondegenerate there. -/
 theorem isLocalDiffeomorphAt_coordinateCover [FiniteDimensional ℝ F] [BoundarylessManifold J B]
     (hκ : ContMDiff J 𝓘(ℝ, ι → ℝ) ∞ κ) {q : (ι → ℝ) × B}
     (hq : Bijective (mfderiv J 𝓘(ℝ, ι → ℝ) κ q.2)) (hι : Fintype.card ι = finrank ℝ F) :

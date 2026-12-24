@@ -12,58 +12,63 @@ public import TauCeti.Geometry.Symplectic.AtiyahBott.Circle.Surface
 import TauCeti.Geometry.Manifold.FiberBundle.Principal.Connection.Affine
 import TauCeti.Geometry.Lie.MaurerCartan.Circle
 import TauCeti.Geometry.Lie.Subgroup.Commutative
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The moduli torus of flat connections on a principal circle bundle
 
-Let `P → B` be a smooth principal circle bundle, with structure group `U(1) = Circle`, over a
-finite-dimensional boundaryless manifold `B`, and suppose that `P` carries a flat connection form
-`A₀`. This holds for the trivial bundle, and over a closed oriented surface it holds exactly for
-the bundles of degree zero, by Chern–Weil theory (which is not used here). This file identifies
-the moduli space `TauCeti.PrincipalBundle.flatModuli` of flat connections on `P` modulo the gauge
-group of `P` with the moduli space of flat connections on the trivial bundle, and hence with the
-torus `H¹_dR(B) / 2π H¹(B; ℤ)`.
+Let $`P \to B` be a smooth principal circle bundle, with structure group $`U(1)` = {name}`Circle`,
+over a finite-dimensional boundaryless manifold $`B`, and suppose that $`P` carries a flat
+connection form $`A_0`. This holds for the trivial bundle, and over a closed oriented surface it
+holds exactly for the bundles of degree zero, by Chern–Weil theory (which is not used here). This
+file identifies the moduli space {name}`TauCeti.PrincipalBundle.flatModuli` of flat connections on
+$`P` modulo the gauge group of $`P` with the moduli space of flat connections on the trivial bundle,
+and hence with the torus $`H^1_{dR}(B) / 2\pi H^1(B; \mathbb{Z})`.
 
-Write `ξ` for the generator of `t ↦ exp (i t)` in the Lie algebra of the circle.
+Write $`\xi` for the generator of $`t \mapsto \exp(i t)` in the Lie algebra of the circle.
 
-* **Flat connections.** The structure group is commutative, so the connection forms on `P` are the
-  translates `A₀ + π^* (a ξ)` of `A₀` by the real one-forms `a` on the base
-  (`TauCeti.PrincipalBundle.IsConnectionForm.existsUnique_eq_add_mpullback_proj`), and the
-  curvature of `A₀ + π^* (a ξ)` is `π^* (da ξ)`. So the flat connections are exactly the translates
-  by the closed one-forms (`TauCeti.closedFormsEquivFlatCircleConnectionForms`).
-* **Gauge transformations.** The gauge group of `P` is the group of smooth maps `ū : B → U(1)`
-  (`TauCeti.PrincipalBundle.gaugeGroupEquivContMDiffMap`), acting by
-  `u • A = A + π^* ((ū⁻¹)^* θ)`, and the Maurer–Cartan form `θ` of the circle pulls back to the
-  real logarithmic derivative, `w^* θ = λ_w ξ` with `w⁻¹ dw = i λ_w`
-  (`ContMDiffMap.mpullback_leftMaurerCartanForm_circle`). So `u` acts on the closed form `a` by
-  `a ↦ a - λ_ū`, which is the gauge action `TauCeti.circleGaugeAction` on the trivial bundle.
+* *Flat connections.* The structure group is commutative, so the connection forms on $`P` are the
+  translates $`A_0 + \pi^*(a \xi)` of $`A_0` by the real one-forms $`a` on the base
+  ({name}`TauCeti.PrincipalBundle.IsConnectionForm.existsUnique_eq_add_mpullback_proj`), and the
+  curvature of $`A_0 + \pi^*(a \xi)` is $`\pi^*(da\, \xi)`. So the flat connections are exactly the
+  translates by the closed one-forms ({forward}`TauCeti.closedFormsEquivFlatCircleConnectionForms`).
+* *Gauge transformations.* The gauge group of $`P` is the group of smooth maps
+  $`\bar{u} : B \to U(1)` ({name}`TauCeti.PrincipalBundle.gaugeGroupEquivContMDiffMap`), acting by
+  $`u \bullet A = A + \pi^*((\bar{u}^{-1})^* \theta)`, and the Maurer–Cartan form $`\theta` of the
+  circle pulls back to the real logarithmic derivative, $`w^* \theta = \lambda_w \xi` with
+  $`w^{-1}\, dw = i \lambda_w` ({name}`ContMDiffMap.mpullback_leftMaurerCartanForm_circle`). So $`u`
+  acts on the closed form $`a` by $`a \mapsto a - \lambda_{\bar{u}}`, which is the gauge action
+  {name}`TauCeti.circleGaugeAction` on the trivial bundle.
 
-Hence the gauge orbits of flat connections on `P` are the classes of closed forms modulo the real
-logarithmic derivatives (`TauCeti.flatModuliCircleEquivClosedFormsQuotient`), that is
-`H¹_dR(B) / 2π H¹(B; ℤ)` (`TauCeti.flatModuliCircleEquivDeRhamQuotient`). On a compact connected
-base this is a torus `(ℝ / 2πℤ)^b` with `b = dim H¹_dR(B)`
-(`TauCeti.nonempty_flatModuli_circle_equiv_of_compactSpace`), and over a closed connected oriented
-surface of genus `g` it is `(ℝ / 2πℤ)^(2g)` (`TauCeti.surfaceFlatModuliCircleEquiv`), the
-Atiyah–Bott torus of flat `U(1)`-connections. The identifications depend on the choice of `A₀`:
-changing it translates the closed forms. They are equivalences of sets; no topology on
-`flatModuli` is constructed here.
+Hence the gauge orbits of flat connections on $`P` are the classes of closed forms modulo the real
+logarithmic derivatives ({forward}`TauCeti.flatModuliCircleEquivClosedFormsQuotient`), that is
+$`H^1_{dR}(B) / 2\pi H^1(B; \mathbb{Z})` ({forward}`TauCeti.flatModuliCircleEquivDeRhamQuotient`).
+On a compact connected base this is a torus $`(\mathbb{R} / 2\pi\mathbb{Z})^b` with
+$`b = \dim H^1_{dR}(B)` ({forward}`TauCeti.nonempty_flatModuli_circle_equiv_of_compactSpace`), and
+over a closed connected oriented surface of genus $`g` it is $`(\mathbb{R} / 2\pi\mathbb{Z})^{2g}`
+({forward}`TauCeti.surfaceFlatModuliCircleEquiv`), the Atiyah–Bott torus of flat
+$`U(1)`-connections. The identifications depend on the choice of $`A_0`: changing it translates the
+closed forms. They are equivalences of sets; no topology on
+{name (full := TauCeti.PrincipalBundle.flatModuli)}`flatModuli` is constructed here.
 
 ## Main definitions
 
-* `TauCeti.closedFormsEquivFlatCircleConnectionForms`: the flat connections on `P` are the
-  translates `A₀ + π^* (a ξ)` by the closed real one-forms `a`.
-* `TauCeti.flatModuliCircleEquivClosedFormsQuotient`: flat connections on `P` modulo gauge are the
-  closed one-forms modulo the real logarithmic derivatives of circle-valued maps.
-* `TauCeti.flatModuliCircleEquivDeRhamQuotient`: flat connections on `P` modulo gauge are
-  `H¹_dR(B) / 2π H¹(B; ℤ)`.
-* `TauCeti.surfaceFlatModuliCircleEquiv`: over a closed oriented surface of genus `g`, flat
-  connections on `P` modulo gauge are the torus `(ℝ / 2πℤ)^(2g)`.
+* {forward}`TauCeti.closedFormsEquivFlatCircleConnectionForms`: the flat connections on $`P` are the
+  translates $`A_0 + \pi^*(a \xi)` by the closed real one-forms $`a`.
+* {forward}`TauCeti.flatModuliCircleEquivClosedFormsQuotient`: flat connections on $`P` modulo gauge
+  are the closed one-forms modulo the real logarithmic derivatives of circle-valued maps.
+* {forward}`TauCeti.flatModuliCircleEquivDeRhamQuotient`: flat connections on $`P` modulo gauge are
+  $`H^1_{dR}(B) / 2\pi H^1(B; \mathbb{Z})`.
+* {forward}`TauCeti.surfaceFlatModuliCircleEquiv`: over a closed oriented surface of genus $`g`,
+  flat connections on $`P` modulo gauge are the torus $`(\mathbb{R} / 2\pi\mathbb{Z})^{2g}`.
 
 ## References
 
-* M. F. Atiyah and R. Bott, *The Yang–Mills equations over Riemann surfaces*, Philos. Trans.
-  Roy. Soc. London Ser. A 308 (1983), 523–615, §6 (the torus of flat `U(1)`-connections over a
-  surface of genus `g`).
+* M. F. Atiyah and R. Bott, _The Yang–Mills equations over Riemann surfaces_, Philos. Trans.
+  Roy. Soc. London Ser. A 308 (1983), 523–615, §6 (the torus of flat $`U(1)`-connections over a
+  surface of genus $`g`).
 -/
 
 public section
@@ -104,7 +109,8 @@ local notation "liftξ " a:max =>
 
 omit [IB.Boundaryless] [∀ b, MulAction Circleᵐᵒᵖ (P b)]
   [PrincipalBundle Circle P] in
-/-- The real forms on the base embed into the forms on the total space by `a ↦ π^* (a ξ)`. -/
+/-- The real forms on the base embed into the forms on the total space by $`a \mapsto \pi^*(a \xi)`.
+-/
 private theorem lift_injective {k : ℕ} : Injective fun a : SmoothForm IB B ℝ k ↦ liftξ a := by
   have hsub := ManifoldTotalSpace.isSubmersion_proj ∞ Circle P IB (𝓡 1)
   refine (SmoothForm.mpullback_injective_of_surjective hsub.contMDiff
@@ -116,8 +122,8 @@ private theorem lift_injective {k : ℕ} : Injective fun a : SmoothForm IB B ℝ
 include hβ in
 omit [IB.Boundaryless] [∀ b, MulAction Circleᵐᵒᵖ (P b)]
   [PrincipalBundle Circle P] in
-/-- The curvature of `A₀ + π^* (a ξ)` is `π^* (da ξ)` when `A₀` is flat: the Lie algebra of the
-circle is commutative, so the curvature is the exterior derivative. -/
+/-- The curvature of $`A_0 + \pi^*(a \xi)` is $`\pi^*(da\, \xi)` when {lean}`A₀` is flat: the Lie
+algebra of the circle is commutative, so the curvature is the exterior derivative. -/
 private theorem gaugeCurvature_add_lift (hA₀ : gaugeCurvature β A₀ = 0)
     (a : SmoothForm IB B ℝ 1) :
     gaugeCurvature β (A₀ + liftξ a) =
@@ -130,7 +136,7 @@ private theorem gaugeCurvature_add_lift (hA₀ : gaugeCurvature β A₀ = 0)
 include hβ in
 omit [IB.Boundaryless] [∀ b, MulAction Circleᵐᵒᵖ (P b)]
   [PrincipalBundle Circle P] in
-/-- When `A₀` is flat, `A₀ + π^* (a ξ)` is flat exactly when `a` is closed. -/
+/-- When {lean}`A₀` is flat, $`A_0 + \pi^*(a \xi)` is flat exactly when {lean}`a` is closed. -/
 private theorem gaugeCurvature_add_lift_eq_zero_iff (hA₀ : gaugeCurvature β A₀ = 0)
     (a : SmoothForm IB B ℝ 1) :
     gaugeCurvature β (A₀ + liftξ a) = 0 ↔ a ∈ closedForms IB B 1 := by
@@ -141,8 +147,8 @@ private theorem gaugeCurvature_add_lift_eq_zero_iff (hA₀ : gaugeCurvature β A
 
 /-! ### Flat connections as closed forms -/
 
-/-- The translate `A₀ + π^* (a ξ)` of a flat connection form by a closed one-form `a` is a flat
-connection form. -/
+/-- The translate $`A_0 + \pi^*(a \xi)` of a flat connection form by a closed one-form {lean}`a` is
+a flat connection form. -/
 private theorem add_lift_mem_flatConnectionForms
     (hA₀ : A₀ ∈ flatConnectionForms Circle P IB (𝓡 1) hβ) (a : closedForms IB B 1) :
     A₀ + liftξ a.val ∈ flatConnectionForms Circle P IB (𝓡 1) hβ :=
@@ -150,8 +156,8 @@ private theorem add_lift_mem_flatConnectionForms
   (mem_flatConnectionForms_iff hβ).2 ⟨hA₀'.1.add_mpullback_proj _,
     (gaugeCurvature_add_lift_eq_zero_iff hβ hA₀'.2 a.val).2 a.property⟩
 
-/-- Every flat connection form `A` is a translate `A₀ + π^* (a ξ)` of the flat connection form
-`A₀` by a closed one-form `a`. -/
+/-- Every flat connection form {lean}`A` is a translate $`A_0 + \pi^*(a \xi)` of the flat connection
+form {lean}`A₀` by a closed one-form $`a`. -/
 private theorem exists_closedForm_eq_add_lift
     (hA₀ : A₀ ∈ flatConnectionForms Circle P IB (𝓡 1) hβ)
     {A : SmoothForm (IB.prod (𝓡 1)) (ManifoldTotalSpace Circle P) 𝔲₁ 1}
@@ -169,10 +175,10 @@ private theorem exists_closedForm_eq_add_lift
     exact hA'.2
   exact ⟨⟨_, hmem⟩, by rw [hη]⟩
 
-/-- **The flat connections on a principal circle bundle are the translates of one of them by the
-closed one-forms on the base.** If `A₀` is a flat connection form on `P`, then `a ↦ A₀ + π^* (a ξ)`
-is a bijection from the closed real one-forms `a` on `B` onto the flat connection forms on `P`,
-where `ξ` is the generator of `t ↦ exp (i t)`. -/
+/-- *The flat connections on a principal circle bundle are the translates of one of them by the
+closed one-forms on the base.* If {lean}`A₀` is a flat connection form on {lean}`P`, then
+$`a \mapsto A_0 + \pi^*(a \xi)` is a bijection from the closed real one-forms $`a` on {lean}`B` onto
+the flat connection forms on {lean}`P`, where $`\xi` is the generator of $`t \mapsto \exp(i t)`. -/
 def closedFormsEquivFlatCircleConnectionForms
     (hA₀ : A₀ ∈ flatConnectionForms Circle P IB (𝓡 1) hβ) :
     closedForms IB B 1 ≃ flatConnectionForms Circle P IB (𝓡 1) hβ :=
@@ -181,7 +187,7 @@ def closedFormsEquivFlatCircleConnectionForms
       add_left_cancel (congrArg Subtype.val h),
     fun A ↦ (exists_closedForm_eq_add_lift hβ hA₀ A.property).imp fun _ h ↦ Subtype.ext h.symm⟩
 
-/-- The flat connection of a closed one-form `a` is `A₀ + π^* (a ξ)`. -/
+/-- The flat connection of a closed one-form {lean}`a` is $`A_0 + \pi^*(a \xi)`. -/
 @[simp]
 theorem coe_closedFormsEquivFlatCircleConnectionForms_apply
     (hA₀ : A₀ ∈ flatConnectionForms Circle P IB (𝓡 1) hβ) (a : closedForms IB B 1) :
@@ -191,7 +197,8 @@ theorem coe_closedFormsEquivFlatCircleConnectionForms_apply
         (ManifoldTotalSpace.contMDiff_proj ∞ Circle P IB (𝓡 1)) (SmoothForm.mapCoeff ι₁ a.val) :=
   (rfl)
 
-/-- The flat connection form `A` is the translate `A₀ + π^* (a ξ)` by its closed one-form `a`. -/
+/-- The flat connection form {lean}`A` is the translate $`A_0 + \pi^*(a \xi)` by its closed one-form
+$`a`. -/
 theorem add_mpullback_proj_closedFormsEquivFlatCircleConnectionForms_symm
     (hA₀ : A₀ ∈ flatConnectionForms Circle P IB (𝓡 1) hβ)
     (A : flatConnectionForms Circle P IB (𝓡 1) hβ) :
@@ -201,10 +208,12 @@ theorem add_mpullback_proj_closedFormsEquivFlatCircleConnectionForms_symm
       A :=
   congrArg Subtype.val ((closedFormsEquivFlatCircleConnectionForms hβ hA₀).apply_symm_apply A)
 
-/-- **The gauge action on the translates of `A₀`.** A gauge function `u` of the circle bundle,
-with smooth map `ū : B → U(1)` on the base, sends `A₀ + π^* (a ξ)` to `A₀ + π^* ((a - λ_ū) ξ)`,
-where `λ_ū` is the real logarithmic derivative of `ū`, `ū⁻¹ dū = i λ_ū`. This is the gauge
-action `TauCeti.circleGaugeAction` of `ū` on the connection `d + i a` of the trivial bundle. -/
+/-- *The gauge action on the translates of {lean}`A₀`.* A gauge function {lean}`u` of the circle
+bundle, with smooth map $`\bar{u} : B \to U(1)` on the base, sends $`A_0 + \pi^*(a \xi)` to
+$`A_0 + \pi^*((a - \lambda_{\bar{u}}) \xi)`, where $`\lambda_{\bar{u}}` is the real logarithmic
+derivative of {forward_lean}`ū`, $`\bar{u}^{-1}\, d\bar{u} = i \lambda_{\bar{u}}`. This is the gauge
+action {name}`TauCeti.circleGaugeAction` of {forward_lean}`ū` on the connection $`d + i a` of the
+trivial bundle. -/
 theorem gaugeGroup_smul_add_mpullback_proj_eq_circleGaugeAction
     (hA₀ : PrincipalBundle.IsConnectionForm A₀) (u : gaugeGroup Circle P IB (𝓡 1))
     (a : SmoothForm IB B ℝ 1) :
@@ -216,7 +225,7 @@ theorem gaugeGroup_smul_add_mpullback_proj_eq_circleGaugeAction
   simp only [map_sub, map_neg]
   abel
 
-/-- Two translates of a connection form `A₀` by closed one-forms are related by a gauge
+/-- Two translates of a connection form {lean}`A₀` by closed one-forms are related by a gauge
 transformation exactly when the one-forms differ by the real logarithmic derivative of a
 circle-valued map. -/
 private theorem exists_smul_add_lift_eq_iff (hA₀ : PrincipalBundle.IsConnectionForm A₀)
@@ -235,12 +244,12 @@ private theorem exists_smul_add_lift_eq_iff (hA₀ : PrincipalBundle.IsConnectio
 
 /-! ### The moduli space -/
 
-/-- **Flat connections on a principal circle bundle modulo gauge are closed one-forms modulo the
-logarithmic derivatives.** If `P` carries a flat connection form `A₀`, then `A₀ + π^* (a ξ) ↦ a`
-identifies the moduli space of flat connections on `P`, the flat connection forms modulo the gauge
-group of `P`, with the closed real one-forms on `B` modulo the real logarithmic derivatives of the
-smooth circle-valued maps, which is the moduli space of flat connections on the trivial circle
-bundle. -/
+/-- *Flat connections on a principal circle bundle modulo gauge are closed one-forms modulo the
+logarithmic derivatives.* If {lean}`P` carries a flat connection form {lean}`A₀`, then
+$`A_0 + \pi^*(a \xi) \mapsto a` identifies the moduli space of flat connections on {lean}`P`, the
+flat connection forms modulo the gauge group of {lean}`P`, with the closed real one-forms on
+{lean}`B` modulo the real logarithmic derivatives of the smooth circle-valued maps, which is the
+moduli space of flat connections on the trivial circle bundle. -/
 def flatModuliCircleEquivClosedFormsQuotient (hA₀ : A₀ ∈ flatConnectionForms Circle P IB (𝓡 1) hβ) :
     flatModuli Circle P IB (𝓡 1) hβ ≃ closedForms IB B 1 ⧸ circleLogDerivSubgroup IB B :=
   (Quotient.congr (closedFormsEquivFlatCircleConnectionForms hβ hA₀) fun a b ↦ by
@@ -249,7 +258,7 @@ def flatModuliCircleEquivClosedFormsQuotient (hA₀ : A₀ ∈ flatConnectionFor
     simp only [Subtype.ext_iff, SubMulAction.val_smul,
       coe_closedFormsEquivFlatCircleConnectionForms_apply]).symm
 
-/-- The moduli class of the flat connection `A₀ + π^* (a ξ)` is the class of `a`. -/
+/-- The moduli class of the flat connection $`A_0 + \pi^*(a \xi)` is the class of {lean}`a`. -/
 @[simp]
 theorem flatModuliCircleEquivClosedFormsQuotient_mk
     (hA₀ : A₀ ∈ flatConnectionForms Circle P IB (𝓡 1) hβ) (a : closedForms IB B 1) :
@@ -259,8 +268,8 @@ theorem flatModuliCircleEquivClosedFormsQuotient_mk
   rw [flatModuliCircleEquivClosedFormsQuotient, Equiv.symm_apply_eq]
   exact (Quotient.congr_mk _ _ a).symm
 
-/-- The flat connections whose moduli class is the class of `a` are those gauge equivalent to
-`A₀ + π^* (a ξ)`. -/
+/-- The flat connections whose moduli class is the class of {lean}`a` are those gauge equivalent to
+$`A_0 + \pi^*(a \xi)`. -/
 @[simp]
 theorem flatModuliCircleEquivClosedFormsQuotient_symm_mk
     (hA₀ : A₀ ∈ flatConnectionForms Circle P IB (𝓡 1) hβ) (a : closedForms IB B 1) :
@@ -270,17 +279,18 @@ theorem flatModuliCircleEquivClosedFormsQuotient_symm_mk
 
 variable [FiniteDimensional ℝ EB] [T2Space B]
 
-/-- **Flat connections on a principal circle bundle modulo gauge are `H¹_dR(B) / 2π H¹(B; ℤ)`.**
-If `P` carries a flat connection form `A₀`, then `A₀ + π^* (a ξ) ↦ [a]` identifies the moduli
-space of flat connections on `P` with the quotient of the first de Rham cohomology of the base by
-the classes with periods in `2πℤ`. -/
+/-- *Flat connections on a principal circle bundle modulo gauge are
+$`H^1_{dR}(B) / 2\pi H^1(B; \mathbb{Z})`.* If {lean}`P` carries a flat connection form {lean}`A₀`,
+then $`A_0 + \pi^*(a \xi) \mapsto [a]` identifies the moduli space of flat connections on {lean}`P`
+with the quotient of the first de Rham cohomology of the base by the classes with periods in
+$`2\pi\mathbb{Z}`. -/
 def flatModuliCircleEquivDeRhamQuotient (hA₀ : A₀ ∈ flatConnectionForms Circle P IB (𝓡 1) hβ) :
     flatModuli Circle P IB (𝓡 1) hβ ≃
       deRhamCohomology IB B 1 ⧸ deRhamCohomology.circlePeriodLattice IB B :=
   (flatModuliCircleEquivClosedFormsQuotient hβ hA₀).trans (flatCircleModuliEquiv IB B).toEquiv
 
-/-- The moduli class of the flat connection `A₀ + π^* (a ξ)` is the class of `[a]` in
-`H¹_dR(B) / 2π H¹(B; ℤ)`. -/
+/-- The moduli class of the flat connection $`A_0 + \pi^*(a \xi)` is the class of $`[a]` in
+$`H^1_{dR}(B) / 2\pi H^1(B; \mathbb{Z})`. -/
 @[simp]
 theorem flatModuliCircleEquivDeRhamQuotient_mk
     (hA₀ : A₀ ∈ flatConnectionForms Circle P IB (𝓡 1) hβ) (a : closedForms IB B 1) :
@@ -293,8 +303,8 @@ theorem flatModuliCircleEquivDeRhamQuotient_mk
     (flatCircleModuliEquiv IB B).coe_toEquiv]
   exact flatCircleModuliEquiv_mk a
 
-/-- The flat connections whose moduli class is the class of `[a]` in `H¹_dR(B) / 2π H¹(B; ℤ)` are
-those gauge equivalent to `A₀ + π^* (a ξ)`. -/
+/-- The flat connections whose moduli class is the class of $`[a]` in
+$`H^1_{dR}(B) / 2\pi H^1(B; \mathbb{Z})` are those gauge equivalent to $`A_0 + \pi^*(a \xi)`. -/
 @[simp]
 theorem flatModuliCircleEquivDeRhamQuotient_symm_mk
     (hA₀ : A₀ ∈ flatConnectionForms Circle P IB (𝓡 1) hβ) (a : closedForms IB B 1) :
@@ -304,8 +314,9 @@ theorem flatModuliCircleEquivDeRhamQuotient_symm_mk
       Quotient.mk'' (closedFormsEquivFlatCircleConnectionForms hβ hA₀ a) :=
   (Equiv.symm_apply_eq _).2 (flatModuliCircleEquivDeRhamQuotient_mk hβ hA₀ a).symm
 
-/-- **On a compact connected base, flat connections on a principal circle bundle modulo gauge form
-the torus `(ℝ / 2πℤ)^b`**, `b = dim H¹_dR(B)`, as soon as the bundle carries a flat connection. -/
+/-- *On a compact connected base, flat connections on a principal circle bundle modulo gauge form
+the torus $`(\mathbb{R} / 2\pi\mathbb{Z})^b`*, $`b = \dim H^1_{dR}(B)`, as soon as the bundle
+carries a flat connection. -/
 theorem nonempty_flatModuli_circle_equiv_of_compactSpace [CompactSpace B] [PathConnectedSpace B]
     (hA₀ : A₀ ∈ flatConnectionForms Circle P IB (𝓡 1) hβ) :
     Nonempty (flatModuli Circle P IB (𝓡 1) hβ ≃
@@ -324,12 +335,12 @@ variable {B E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensio
   {β : 𝔲₁ →L[ℝ] 𝔲₁ →L[ℝ] 𝔲₁} (hβ : ∀ a b : GroupLieAlgebra (𝓡 1) Circle, β a b = ⁅a, b⁆)
   {A₀ : SmoothForm (𝓘(ℝ, E).prod (𝓡 1)) (ManifoldTotalSpace Circle P) 𝔲₁ 1}
 
-/-- **Flat connections on a principal circle bundle over a closed oriented surface of genus `g`,
-modulo gauge, form the torus `(ℝ / 2πℤ)^(2g)`**, as soon as the bundle carries a flat connection
-`A₀`, for instance when it has degree zero. The class of `A₀ + π^* (a ξ)` goes to the point of the
-flat connection `d + i a` on the trivial bundle
-(`TauCeti.surfaceFlatModuliCircleEquiv_mk_apply`), whose coordinates are the periods of `a` modulo
-`2π` on `2g` integral homology classes. -/
+/-- *Flat connections on a principal circle bundle over a closed oriented surface of genus $`g`,
+modulo gauge, form the torus $`(\mathbb{R} / 2\pi\mathbb{Z})^{2g}`*, as soon as the bundle carries a
+flat connection {lean}`A₀`, for instance when it has degree zero. The class of $`A_0 + \pi^*(a \xi)`
+goes to the point of the flat connection $`d + i a` on the trivial bundle
+({forward}`TauCeti.surfaceFlatModuliCircleEquiv_mk_apply`), whose coordinates are the periods of
+$`a` modulo $`2\pi` on $`2g` integral homology classes. -/
 def surfaceFlatModuliCircleEquiv (hA₀ : A₀ ∈ flatConnectionForms Circle P 𝓘(ℝ, E) (𝓡 1) hβ)
     (o : TauCeti.Manifold.Orientation 𝓘(ℝ, E) B (Fin 2)) (hn : finrank ℝ E = 2) :
     haveI := FiniteCWType.of_isManifold B 𝓘(ℝ, E)
@@ -338,10 +349,10 @@ def surfaceFlatModuliCircleEquiv (hA₀ : A₀ ∈ flatConnectionForms Circle P 
   (flatModuliCircleEquivClosedFormsQuotient hβ hA₀).trans
     (surfaceFlatCircleHolonomyEquiv o hn).toEquiv
 
-/-- The torus point of the class of the flat connection `A₀ + π^* (a ξ)` over a closed oriented
-surface is that of the flat connection `d + i a` on the trivial bundle, whose coordinates are the
-periods of `a` modulo `2π` on `2g` integral homology classes
-(`TauCeti.surfaceFlatCircleHolonomyEquiv_mk_apply`). -/
+/-- The torus point of the class of the flat connection $`A_0 + \pi^*(a \xi)` over a closed oriented
+surface is that of the flat connection $`d + i a` on the trivial bundle, whose coordinates are the
+periods of {lean}`a` modulo $`2\pi` on $`2g` integral homology classes
+({name}`TauCeti.surfaceFlatCircleHolonomyEquiv_mk_apply`). -/
 @[simp]
 theorem surfaceFlatModuliCircleEquiv_mk_apply
     (hA₀ : A₀ ∈ flatConnectionForms Circle P 𝓘(ℝ, E) (𝓡 1) hβ)
@@ -358,7 +369,7 @@ theorem surfaceFlatModuliCircleEquiv_mk_apply
   exact (rfl)
 
 /-- Over a closed oriented surface, the flat connections whose torus point is that of the flat
-connection `d + i a` on the trivial bundle are those gauge equivalent to `A₀ + π^* (a ξ)`. -/
+connection $`d + i a` on the trivial bundle are those gauge equivalent to $`A_0 + \pi^*(a \xi)`. -/
 @[simp]
 theorem surfaceFlatModuliCircleEquiv_symm_apply_mk
     (hA₀ : A₀ ∈ flatConnectionForms Circle P 𝓘(ℝ, E) (𝓡 1) hβ)

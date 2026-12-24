@@ -11,59 +11,68 @@ import TauCeti.Geometry.Manifold.IsManifold.Basic
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.Injective
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.MFDeriv
 import TauCeti.Geometry.Manifold.Submersion.Split
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Action–angle coordinates on a Lagrangian fibration
 
-Suppose the actions of a local diffeomorphism `Φ : M → T*Tⁿ` are `a ∘ π` for a Lagrangian
-fibration `π : M → B`. At each point of its image, `da` is invertible. Indeed, the action map
-is a submersion, and the base has half the dimension of `M`. The dimensions of both model
-spaces are finite as soon as `M` is nonempty
-(`Manifold.IsSubmersionAt.finiteDimensional_of_actionAngle`).
+Suppose the actions of a local diffeomorphism $`\Phi : M \to T\cdot T^n` are $`a \circ \pi` for a
+Lagrangian fibration $`\pi : M \to B`. At each point of its image, $`da` is invertible. Indeed, the
+action map is a submersion, and the base has half the dimension of $`M`. The dimensions of both
+model spaces are finite as soon as $`M` is nonempty
+({name}`Manifold.IsSubmersionAt.finiteDimensional_of_actionAngle`).
 
-Write `θ` for the torus projection and `κ` for the covering map
-`TauCeti.CotangentBundle.actionAngleCover`. Fibre coverage is independent of symplecticity
-of `Φ`. The map `y ↦ (π y, θ(Φ y))` is a local
+Write $`\theta` for the torus projection and $`\kappa` for the covering map
+{name}`TauCeti.CotangentBundle.actionAngleCover`. Fibre coverage is independent of symplecticity
+of $`\Phi`. The map $`y \mapsto (\pi y, \theta(\Phi y))` is a local
 diffeomorphism, so the angles on each fibre form an open subset of the torus. For a nonempty
 compact fibre this subset is also closed and nonempty, hence the whole torus. Thus two nonempty
-compact fibres with the same actions have images meeting in a point and coincide if `Φ` is
-injective. If `π` is surjective with compact fibres, fibrewise injectivity suffices for the
+compact fibres with the same actions have images meeting in a point and coincide if $`\Phi` is
+injective. If $`\pi` is surjective with compact fibres, fibrewise injectivity suffices for the
 product map to be a diffeomorphism, because angles and actions determine a covector
-(`TauCeti.CotangentBundle.ext_torusActions`). For a symplectic chart the zero angles `(b, 0)`
-then give a Lagrangian section, since `κ(0, ·)` pulls the canonical form back to zero
-(`TauCeti.CotangentBundle.mpullback_actionAngleCover_zero_comp_symplecticForm`).
+({name}`TauCeti.CotangentBundle.ext_torusActions`). For a symplectic chart the zero angles $`(b, 0)`
+then give a Lagrangian section, since $`\kappa(0, \cdot)` pulls the canonical form back to zero
+({name}`TauCeti.CotangentBundle.mpullback_actionAngleCover_zero_comp_symplecticForm`).
 
 ## Main results
 
 In the namespace
-`TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianFibration`:
+{name}`TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianFibration`:
 
-* `bijective_mfderiv_of_actionAngle` gives invertibility of the differential at each point
-  of the image of `π`.
-* `isLocalDiffeomorph_prodMk_proj_of_actionAngle` gives local product coordinates without
-  assuming compactness of the fibres, injectivity of `Φ` or preservation of the symplectic form.
-* `exists_apply_eq_actionAngleCover_of_actionAngle` gives coverage of every nonempty compact
-  fibre, and `injOn_of_actionAngle` separates points in the image when `Φ` is injective and
-  all fibres are compact.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianFibration.bijective_mfderiv_of_actionAngle)}`bijective_mfderiv_of_actionAngle`
+  gives invertibility of the differential at each point of the image of $`\pi`.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianFibration.isLocalDiffeomorph_prodMk_proj_of_actionAngle)}`isLocalDiffeomorph_prodMk_proj_of_actionAngle`
+  gives local product coordinates without assuming compactness of the fibres, injectivity of $`\Phi`
+  or preservation of the symplectic form.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianFibration.exists_apply_eq_actionAngleCover_of_actionAngle)}`exists_apply_eq_actionAngleCover_of_actionAngle`
+  gives coverage of every nonempty compact fibre, and
+  {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianFibration.injOn_of_actionAngle)}`injOn_of_actionAngle`
+  separates points in the image when $`\Phi` is injective and all fibres are compact.
 
 For surjective Lagrangian fibrations with compact fibres we also prove the following.
 
-* `exists_diffeomorph_prod_of_actionAngle`: a chart injective on fibres gives a diffeomorphism
-  `M ≃ B × Tⁿ` over `B`.
-* `injective_of_actionAngle` and `isOpenEmbedding_of_actionAngle`: the actions of an injective
-  chart embed the base as an open set.
-* `isOpen_range_and_exists_contMDiffOn_apply_eq_of_actionAngle`: the actions identify the base
-  with the open set `a(B)`, with smooth inverse `c ↦ π(Φ⁻¹(κ(0, c)))`.
-* `exists_lagrangian_section_of_actionAngle`: the zero angles give a smooth Lagrangian section.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianFibration.exists_diffeomorph_prod_of_actionAngle)}`exists_diffeomorph_prod_of_actionAngle`:
+  a chart injective on fibres gives a diffeomorphism $`M \simeq B \times T^n` over $`B`.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianFibration.injective_of_actionAngle)}`injective_of_actionAngle`
+  and
+  {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianFibration.isOpenEmbedding_of_actionAngle)}`isOpenEmbedding_of_actionAngle`:
+  the actions of an injective chart embed the base as an open set.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianFibration.isOpen_range_and_exists_contMDiffOn_apply_eq_of_actionAngle)}`isOpen_range_and_exists_contMDiffOn_apply_eq_of_actionAngle`:
+  the actions identify the base with the open set $`a(B)`, with smooth inverse
+  $`c \mapsto \pi(\Phi^{-1}(\kappa(0, c)))`.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianFibration.exists_lagrangian_section_of_actionAngle)}`exists_lagrangian_section_of_actionAngle`:
+  the zero angles give a smooth Lagrangian section.
 
 ## References
 
-* J. J. Duistermaat, *On global action-angle coordinates*, Comm. Pure Appl. Math. 33 (1980),
+* J. J. Duistermaat, _On global action-angle coordinates_, Comm. Pure Appl. Math. 33 (1980),
   687–706, Sections 1–2 (the integral affine structure of the actions, and the obstructions to
   global action–angle coordinates).
-* R. Sjamaar, *Hans Duistermaat's contributions to Poisson geometry*, Bull. Braz. Math. Soc.
+* R. Sjamaar, _Hans Duistermaat's contributions to Poisson geometry_, Bull. Braz. Math. Soc.
   (N.S.) 42 (2011), 783–803, arXiv:1110.5627, pp. 6–10 (Duistermaat's criterion for action–angle
-  coordinates on `B × Tⁿ` with a locally diffeomorphic action map).
+  coordinates on $`B \times T^n` with a locally diffeomorphic action map).
 -/
 
 public section
@@ -98,9 +107,9 @@ variable (hΦ : IsLocalDiffeomorph I
 /-! ### The differential of the actions -/
 
 include hΦ hΦa in
-/-- **The differential of the actions is invertible.** If the actions of a local diffeomorphism
-factor through a Lagrangian fibration, then `da_b` is bijective at every point in its image.
-The action map is a submersion and `B` has half the dimension of `M`. -/
+/-- *The differential of the actions is invertible.* If the actions of a local diffeomorphism
+factor through a Lagrangian fibration, then $`da_b` is bijective at every point in its image.
+The action map is a submersion and {lean}`B` has half the dimension of {lean}`M`. -/
 theorem IsLagrangianFibration.bijective_mfderiv_of_actionAngle (h : hσ.IsLagrangianFibration J π)
     (b : B) (hb : b ∈ range π) : Bijective (mfderiv J 𝓘(ℝ, ι → ℝ) a b) := by
   obtain ⟨y, rfl⟩ := hb
@@ -123,8 +132,9 @@ namespace IsLagrangianFibration
 include hΦ hΦa
 
 omit [I.Boundaryless] [IsManifold I ∞ M] in
-/-- A tangent vector killed by `dπ` and by the differential of the angles `y ↦ θ(Φ y)` is zero:
-its image under `dΦ` pairs to zero with every vector under the canonical form. -/
+/-- A tangent vector killed by $`d\pi` and by the differential of the angles
+$`y \mapsto \theta(\Phi y)` is zero: its image under $`d\Phi` pairs to zero with every vector under
+the canonical form. -/
 private theorem eq_zero_of_mfderiv_eq_zero_of_actionAngle {y : M} {v : TangentSpace I y}
     (hπ : MDifferentiableAt I J π y) (ha : MDifferentiableAt J 𝓘(ℝ, ι → ℝ) a (π y))
     (hv₁ : mfderiv I J π y v = 0)
@@ -156,8 +166,8 @@ private theorem eq_zero_of_mfderiv_eq_zero_of_actionAngle {y : M} {v : TangentSp
 
 variable [IsManifold J ∞ B]
 
-/-- The base point and the angles, `y ↦ (π y, θ(Φ y))`, form a local diffeomorphism
-`M → B × Tⁿ`. -/
+/-- The base point and the angles, $`y \mapsto (\pi y, \theta(\Phi y))`, form a local diffeomorphism
+$`M \to B \times T^n`. -/
 theorem isLocalDiffeomorph_prodMk_proj_of_actionAngle
     (h : hσ.IsLagrangianFibration J π) :
     IsLocalDiffeomorph I (J.prod (ModelWithCorners.pi fun _ : ι ↦ 𝓘(ℝ))) ∞
@@ -200,9 +210,9 @@ private theorem image_proj_eq_univ_of_actionAngle (b : B) (hb : b ∈ range π)
   · obtain ⟨x, hx⟩ := hb
     exact ⟨_, x, hx, rfl⟩
 
-/-- **The fibre fills the torus of its actions.** If the actions of a local diffeomorphism are
-`a ∘ π`, then every point `κ(θ, a(b))` is attained over `b` whenever its fibre is nonempty and
-compact. No preservation of the symplectic form is required. -/
+/-- *The fibre fills the torus of its actions.* If the actions of a local diffeomorphism are
+$`a \circ \pi`, then every point $`\kappa(\theta, a(b))` is attained over {lean}`b` whenever its
+fibre is nonempty and compact. No preservation of the symplectic form is required. -/
 theorem exists_apply_eq_actionAngleCover_of_actionAngle (b : B) (hb : b ∈ range π)
     (hc : IsCompact (π ⁻¹' {b})) (θ : ι → ℝ) :
     ∃ y, π y = b ∧ Φ y = actionAngleCover p (θ, a b) := by
@@ -217,9 +227,10 @@ variable (hsurj : Surjective π) (hc : ∀ b, IsCompact (π ⁻¹' {b}))
 include hc
 
 include hsurj in
-/-- **Fibrewise injective coordinates trivialise the fibration.** Suppose that `π` is surjective
-with compact fibres. If the local diffeomorphism `Φ` has actions `a ∘ π` and is injective on each
-fibre, then the base point and the angles give a diffeomorphism `M ≃ B × Tⁿ` over `B`. -/
+/-- *Fibrewise injective coordinates trivialise the fibration.* Suppose that {lean}`π` is surjective
+with compact fibres. If the local diffeomorphism {lean}`Φ` has actions $`a \circ \pi` and is
+injective on each fibre, then the base point and the angles give a diffeomorphism
+$`M \simeq B \times T^n` over {lean}`B`. -/
 theorem exists_diffeomorph_prod_of_actionAngle (hΦi : ∀ b, InjOn Φ (π ⁻¹' {b})) :
     ∃ Ψ : M ≃ₘ⟮I, J.prod (ModelWithCorners.pi fun _ : ι ↦ 𝓘(ℝ))⟯ B × (ι → AddCircle p),
       ∀ y, Ψ y = (π y, (Φ y).proj) := by
@@ -237,8 +248,9 @@ theorem exists_diffeomorph_prod_of_actionAngle (hΦi : ∀ b, InjOn Φ (π ⁻¹
 
 /-! ### Injective actions -/
 
-/-- If the local diffeomorphism `Φ` is injective, its actions separate points in the image of `π`.
-Two nonempty compact fibres with the same actions both attain the same point with zero angles. -/
+/-- If the local diffeomorphism {lean}`Φ` is injective, its actions separate points in the image of
+{lean}`π`. Two nonempty compact fibres with the same actions both attain the same point with zero
+angles. -/
 theorem injOn_of_actionAngle (hΦi : Injective Φ) : InjOn a (range π) := by
   intro b hb b' hb' hbb'
   obtain ⟨y, hy, hθ⟩ :=
@@ -251,7 +263,7 @@ theorem injOn_of_actionAngle (hΦi : Injective Φ) : InjOn a (range π) := by
 include hsurj
 
 /-- On a surjective Lagrangian fibration with compact fibres, an injective local diffeomorphism
-with actions `a ∘ π` has injective actions on the entire base. -/
+with actions $`a \circ \pi` has injective actions on the entire base. -/
 theorem injective_of_actionAngle (hΦi : Injective Φ) : Injective a :=
   fun _ _ ↦ hL.injOn_of_actionAngle p hΦ hΦa hc hΦi (hsurj _) (hsurj _)
 
@@ -263,9 +275,9 @@ theorem isOpenEmbedding_of_actionAngle (hΦi : Injective Φ) : Topology.IsOpenEm
     (hL.injective_of_actionAngle p hΦ hΦa hsurj hc hΦi)
     (isOpenMap_of_actionAngle p hΦa hL.contMDiff.continuous hsurj hΦ.isOpenMap)
 
-/-- **The actions identify the base with an open set of actions.** For an injective local
-diffeomorphism `Φ` with actions `a ∘ π`, the set `a(B)` is open and the map `c ↦ π(Φ⁻¹(κ(0, c)))` is
-smooth on `a(B)` and inverts `a`. -/
+/-- *The actions identify the base with an open set of actions.* For an injective local
+diffeomorphism {lean}`Φ` with actions $`a \circ \pi`, the set $`a(B)` is open and the map
+$`c \mapsto \pi(\Phi^{-1}(\kappa(0, c)))` is smooth on $`a(B)` and inverts {lean}`a`. -/
 theorem isOpen_range_and_exists_contMDiffOn_apply_eq_of_actionAngle [Nonempty M]
     (hΦi : Injective Φ) :
     IsOpen (range a) ∧
@@ -295,10 +307,10 @@ theorem isOpen_range_and_exists_contMDiffOn_apply_eq_of_actionAngle [Nonempty M]
 /-! ### A Lagrangian section -/
 
 include hΦσ in
-/-- **Action–angle coordinates give a Lagrangian section.** For action–angle coordinates `Φ` with
-actions `a ∘ π`, injective on every fibre of `π`, the zero angles `θ = 0` define a smooth section
-`s` of `π`, `Φ(s(b)) = κ(0, a(b))`, and `s^* σ = 0` because `κ(0, ·)` pulls the canonical form back
-to zero. -/
+/-- *Action–angle coordinates give a Lagrangian section.* For action–angle coordinates {lean}`Φ`
+with actions $`a \circ \pi`, injective on every fibre of {lean}`π`, the zero angles $`\theta = 0`
+define a smooth section $`s` of {lean}`π`, $`\Phi(s(b)) = \kappa(0, a(b))`, and $`s^* \sigma = 0`
+because $`\kappa(0, \cdot)` pulls the canonical form back to zero. -/
 theorem exists_lagrangian_section_of_actionAngle (hΦi : ∀ b, InjOn Φ (π ⁻¹' {b})) :
     ∃ (s : B → M) (hsm : ContMDiff J I ∞ s),
       (∀ b, π (s b) = b ∧ Φ (s b) = actionAngleCover p ((0 : ι → ℝ), a b)) ∧

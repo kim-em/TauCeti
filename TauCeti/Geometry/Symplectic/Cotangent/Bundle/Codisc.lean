@@ -12,92 +12,101 @@ import Mathlib.Analysis.Normed.Module.HahnBanach
 import TauCeti.Geometry.Manifold.Riemannian.Basic
 import TauCeti.Geometry.Manifold.VectorBundle.Scalar
 import TauCeti.Topology.VectorBundle.Affine
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The unit codisc and cosphere bundles of a Riemannian manifold
 
-A Riemannian metric `g` on a manifold `M` measures covectors, and so singles out two subsets of the
-cotangent bundle `T*M = TauCeti.CotangentBundle I M`:
+A Riemannian metric $`g` on a manifold $`M` measures covectors, and so singles out two subsets of
+the cotangent bundle $`T^*M`, which is {name}`TauCeti.CotangentBundle` applied to $`I` and $`M`:
 
-* the **unit codisc bundle** `D*M = {z | ‖z.2‖ ≤ 1}` (`TauCeti.CotangentBundle.codiscBundle`);
-* the **unit cosphere bundle** `S*M = {z | ‖z.2‖ = 1}` (`TauCeti.CotangentBundle.cosphereBundle`).
+* the *unit codisc bundle* $`D^*M = \{z \mid \|z_2\| \le 1\}`
+  ({forward}`TauCeti.CotangentBundle.codiscBundle`);
+* the *unit cosphere bundle* $`S^*M = \{z \mid \|z_2\| = 1\}`
+  ({forward}`TauCeti.CotangentBundle.cosphereBundle`).
 
-Here `‖p‖` is the norm of a covector for `g`, the operator norm for the metric norm on the tangent
-space. With the canonical symplectic form of `T*M` and the Liouville form `-λ`, the codisc bundle
-of a compact manifold is the standard example of a Liouville domain, and these are the sets on
-which the symplectic capacities of cotangent bundles are computed. This file establishes their
-point-set and smooth structure.
+Here $`\|p\|` is the norm of a covector for $`g`, the operator norm for the metric norm on the
+tangent space. With the canonical symplectic form of $`T\cdot M` and the Liouville form $`-\lambda`,
+the codisc bundle of a compact manifold is the standard example of a Liouville domain, and these are
+the sets on which the symplectic capacities of cotangent bundles are computed. This file establishes
+their point-set and smooth structure.
 
-Both sets are closed, and their parts over a compact subset of `M` are compact
-(`TauCeti.CotangentBundle.isCompact_codiscBundle_inter_preimage_proj`), by
-`IsCompact.norm_le_bundle_of_continuous`: near each point the bundle coordinates of a covector are
-bounded by a multiple of its norm, since the inverse tangent trivialization is locally bounded. In
-particular both are compact when `M` is compact (`TauCeti.CotangentBundle.isCompact_codiscBundle`).
-Conversely `D*M` contains the zero section, which projects onto `M`, so `D*M` is compact exactly
-when `M` is (`TauCeti.CotangentBundle.isCompact_codiscBundle_iff`).
+Both sets are closed, and their parts over a compact subset of $`M` are compact
+({forward}`TauCeti.CotangentBundle.isCompact_codiscBundle_inter_preimage_proj`), by
+{name}`IsCompact.norm_le_bundle_of_continuous`: near each point the bundle coordinates of a covector
+are bounded by a multiple of its norm, since the inverse tangent trivialization is locally bounded.
+In particular both are compact when $`M` is compact
+({forward}`TauCeti.CotangentBundle.isCompact_codiscBundle`). Conversely $`D\cdot M` contains the
+zero section, which projects onto $`M`, so $`D\cdot M` is compact exactly when $`M` is
+({forward}`TauCeti.CotangentBundle.isCompact_codiscBundle_iff`).
 
 Since every nonzero value is a regular value of the norm of covectors
-(`TauCeti.CotangentBundle.isRegularValue_norm_snd`), `S*M` is a regular level. For a smooth metric
-on a boundaryless manifold, it carries the atlas `TauCeti.regularLevelChartedSpace` of
-regular levels, for which it is a smooth manifold of dimension `dim T*M - 1`
-(`TauCeti.CotangentBundle.instIsManifoldCosphereBundle`) and a smoothly embedded hypersurface of
-`T*M` (`TauCeti.CotangentBundle.isSmoothEmbedding_coe_cosphereBundle`) whose tangent spaces are
+({name}`TauCeti.CotangentBundle.isRegularValue_norm_snd`), $`S\cdot M` is a regular level. For a
+smooth metric on a boundaryless manifold, it carries the atlas
+{name}`TauCeti.regularLevelChartedSpace` of regular levels, for which it is a smooth manifold of
+dimension $`\dim T\cdot M - 1` ({forward}`TauCeti.CotangentBundle.instIsManifoldCosphereBundle`) and
+a smoothly embedded hypersurface of $`T\cdot M`
+({forward}`TauCeti.CotangentBundle.isSmoothEmbedding_coe_cosphereBundle`) whose tangent spaces are
 the kernels of the differential of the norm
-(`TauCeti.CotangentBundle.range_mfderiv_coe_cosphereBundle`).
+({forward}`TauCeti.CotangentBundle.range_mfderiv_coe_cosphereBundle`).
 
-Dividing a nonzero covector by its norm (`TauCeti.CotangentBundle.normalize`) lands in `S*M`, and
-normalizing a smooth family of nonzero covectors gives a smooth map into `T*M`
-(`TauCeti.CotangentBundle.contMDiff_normalize`), and into `S*M`
-(`TauCeti.CotangentBundle.contMDiff_normalize_cosphereBundle`).
+Dividing a nonzero covector by its norm ({forward}`TauCeti.CotangentBundle.normalize`) lands in
+$`S\cdot M`, and normalizing a smooth family of nonzero covectors gives a smooth map into
+$`T\cdot M` ({forward}`TauCeti.CotangentBundle.contMDiff_normalize`), and into $`S\cdot M`
+({forward}`TauCeti.CotangentBundle.contMDiff_normalize_cosphereBundle`).
 
-For a continuous one-form `σ` and `0 < c` with `‖σ‖ + c ≤ 1`, the fibrewise affine map
-`z ↦ c • z + σ` carries `D*M` homeomorphically onto the codisc bundle `{‖p - σ‖ ≤ c}` of radius
-`c` centred at `σ`, a subset of `D*M` (`TauCeti.CotangentBundle.centeredCodiscMap`,
-`TauCeti.CotangentBundle.image_range_centeredCodiscMap`), and the interior of `D*M` by an open
-embedding into itself onto `{‖p - σ‖ < c}`
-(`TauCeti.CotangentBundle.isOpenEmbedding_centeredOpenCodiscMap`,
-`TauCeti.CotangentBundle.image_range_centeredOpenCodiscMap`). It sends
-the zero section to the graph of `σ`. When `c < ‖σ‖` everywhere, the centred codisc bundle misses
-the zero section (`TauCeti.CotangentBundle.snd_centeredCodiscMap_ne_zero`). Such domains around
-the graph of a one-form are among those to which the cotangent criterion of Barraud, Damian,
-Humilière and Oancea (their Proposition 5.9) applies, including domains missing the zero section
-(their Proposition 5.13).
+For a continuous one-form $`\sigma` and $`0 < c` with $`\|\sigma\| + c \le 1`, the fibrewise affine
+map $`z \mapsto c \cdot z + \sigma` carries $`D\cdot M` homeomorphically onto the codisc bundle
+$`\{\|p - \sigma\| \le c\}` of radius $`c` centred at $`\sigma`, a subset of $`D\cdot M`
+({forward}`TauCeti.CotangentBundle.centeredCodiscMap`,
+{forward}`TauCeti.CotangentBundle.image_range_centeredCodiscMap`), and the interior of $`D\cdot M`
+by an open embedding into itself onto $`\{\|p - \sigma\| < c\}`
+({forward}`TauCeti.CotangentBundle.isOpenEmbedding_centeredOpenCodiscMap`,
+{forward}`TauCeti.CotangentBundle.image_range_centeredOpenCodiscMap`). It sends the zero section to
+the graph of $`\sigma`. When $`c < \|\sigma\|` everywhere, the centred codisc bundle misses the zero
+section ({forward}`TauCeti.CotangentBundle.snd_centeredCodiscMap_ne_zero`). Such domains around the
+graph of a one-form are among those to which the cotangent criterion of Barraud, Damian, Humilière
+and Oancea (their Proposition 5.9) applies, including domains missing the zero section (their
+Proposition 5.13).
 
 ## Main definitions
 
-* `TauCeti.CotangentBundle.codiscBundle`: the unit codisc bundle `D*M`.
-* `TauCeti.CotangentBundle.cosphereBundle`: the unit cosphere bundle `S*M`.
-* `TauCeti.CotangentBundle.normalize`: the covector of norm one on the ray of a covector.
-* `TauCeti.CotangentBundle.openCodiscBundle`: the open unit codisc bundle `{‖p‖ < 1}`.
-* `TauCeti.CotangentBundle.centeredCodiscMap`: the map `z ↦ c • z + σ` from `D*M` onto the codisc
-  bundle of radius `c` centred at a one-form `σ`, and
-  `TauCeti.CotangentBundle.centeredOpenCodiscMap`, its restriction to the interior.
+* {forward}`TauCeti.CotangentBundle.codiscBundle`: the unit codisc bundle $`D\cdot M`.
+* {forward}`TauCeti.CotangentBundle.cosphereBundle`: the unit cosphere bundle $`S\cdot M`.
+* {forward}`TauCeti.CotangentBundle.normalize`: the covector of norm one on the ray of a covector.
+* {forward}`TauCeti.CotangentBundle.openCodiscBundle`: the open unit codisc bundle $`\{\|p\| < 1\}`.
+* {forward}`TauCeti.CotangentBundle.centeredCodiscMap`: the map $`z \mapsto c \cdot z + \sigma` from
+  $`D\cdot M` onto the codisc bundle of radius $`c` centred at a one-form $`\sigma`, and
+  {forward}`TauCeti.CotangentBundle.centeredOpenCodiscMap`, its restriction to the interior.
 
 ## Main results
 
-* `TauCeti.CotangentBundle.isClosed_codiscBundle`,
-  `TauCeti.CotangentBundle.isCompact_codiscBundle_inter_preimage_proj` and
-  `TauCeti.CotangentBundle.isCompact_codiscBundle`: `D*M` is closed, compact over every compact
-  subset of `M`, and compact over a compact manifold; similarly for `S*M`.
-* `TauCeti.CotangentBundle.isCompact_codiscBundle_iff`: `D*M` is compact exactly when `M` is.
-* `TauCeti.CotangentBundle.range_inclusion_openCodiscBundle`: the open unit codisc bundle is the
-  complement of `S*M` in `D*M`.
-* `TauCeti.CotangentBundle.image_range_centeredCodiscMap`: the image of the centred codisc map is
-  `{‖p - σ‖ ≤ c}`.
-* `TauCeti.CotangentBundle.image_range_centeredOpenCodiscMap`: the image of its restriction to the
-  interior is `{‖p - σ‖ < c}`.
-* `TauCeti.CotangentBundle.snd_centeredCodiscMap_ne_zero`: it misses the zero section when
-  `c < ‖σ‖`.
-* `TauCeti.CotangentBundle.instIsManifoldCosphereBundle`: `S*M` is a smooth manifold.
-* `TauCeti.CotangentBundle.isSmoothEmbedding_coe_cosphereBundle`: its inclusion into `T*M` is a
-  smooth embedding.
-* `TauCeti.CotangentBundle.contMDiff_normalize`,
-  `TauCeti.CotangentBundle.contMDiff_normalize_cosphereBundle`: normalizing a smooth family of
-  nonzero covectors is smooth, into `T*M` and into `S*M`.
+* {forward}`TauCeti.CotangentBundle.isClosed_codiscBundle`,
+  {forward}`TauCeti.CotangentBundle.isCompact_codiscBundle_inter_preimage_proj` and
+  {forward}`TauCeti.CotangentBundle.isCompact_codiscBundle`: $`D\cdot M` is closed, compact over
+  every compact subset of $`M`, and compact over a compact manifold; similarly for $`S\cdot M`.
+* {forward}`TauCeti.CotangentBundle.isCompact_codiscBundle_iff`: $`D\cdot M` is compact exactly when
+  $`M` is.
+* {forward}`TauCeti.CotangentBundle.range_inclusion_openCodiscBundle`: the open unit codisc bundle
+  is the complement of $`S\cdot M` in $`D\cdot M`.
+* {forward}`TauCeti.CotangentBundle.image_range_centeredCodiscMap`: the image of the centred codisc
+  map is $`\{\|p - \sigma\| \le c\}`.
+* {forward}`TauCeti.CotangentBundle.image_range_centeredOpenCodiscMap`: the image of its restriction
+  to the interior is $`\{\|p - \sigma\| < c\}`.
+* {forward}`TauCeti.CotangentBundle.snd_centeredCodiscMap_ne_zero`: it misses the zero section when
+  $`c < \|\sigma\|`.
+* {forward}`TauCeti.CotangentBundle.instIsManifoldCosphereBundle`: $`S\cdot M` is a smooth manifold.
+* {forward}`TauCeti.CotangentBundle.isSmoothEmbedding_coe_cosphereBundle`: its inclusion into
+  $`T\cdot M` is a smooth embedding.
+* {forward}`TauCeti.CotangentBundle.contMDiff_normalize`,
+  {forward}`TauCeti.CotangentBundle.contMDiff_normalize_cosphereBundle`: normalizing a smooth family
+  of nonzero covectors is smooth, into $`T\cdot M` and into $`S\cdot M`.
 
 ## References
 
-* D. McDuff, D. Salamon, *Introduction to Symplectic Topology*, 3rd ed., Oxford, 2017,
+* D. McDuff, D. Salamon, _Introduction to Symplectic Topology_, 3rd ed., Oxford, 2017,
   Section 3.2 and Chapter 12.
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Floer homology with DG coefficients.
   Applications to cotangent bundles*, arXiv:2404.07953, §1.2, Proposition 5.9 and
@@ -122,14 +131,15 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
 
 variable (I M) in
-/-- The **unit codisc bundle** `D*M` of a Riemannian manifold: the covectors of norm at most one. -/
+/-- The *unit codisc bundle* $`D\cdot M` of a Riemannian manifold: the covectors of norm at most
+one. -/
 def codiscBundle : Set (CotangentBundle I M) :=
   {z | ‖z.snd‖ ≤ 1}
 
 variable (I M) in
-/-- The **unit cosphere bundle** `S*M` of a Riemannian manifold: the covectors of norm one. Its
-body is exposed because the manifold structure on `S*M` is that of the regular level
-`{z // ‖z.2‖ = 1}`, read through this definition. -/
+/-- The *unit cosphere bundle* $`S\cdot M` of a Riemannian manifold: the covectors of norm one. Its
+body is exposed because the manifold structure on $`S\cdot M` is that of the regular level
+{lean}`{z : CotangentBundle I M // ‖z.2‖ = 1}`, read through this definition. -/
 @[expose] def cosphereBundle : Set (CotangentBundle I M) :=
   {z | ‖z.snd‖ = 1}
 
@@ -152,8 +162,8 @@ theorem snd_ne_zero_of_mem_cosphereBundle {z : CotangentBundle I M}
 
 /-! ### Normalization of covectors -/
 
-/-- The covector of norm one on the ray of a covector `q`, over the same base point
-(`NormedSpace.normalize` on fibres). -/
+/-- The covector of norm one on the ray of a covector {lean}`q`, over the same base point
+({name}`NormedSpace.normalize` on fibres). -/
 def normalize (q : CotangentBundle I M) : CotangentBundle I M :=
   TotalSpace.mk' (E →L[ℝ] ℝ) q.proj (NormedSpace.normalize q.snd)
 
@@ -165,7 +175,8 @@ theorem proj_normalize (q : CotangentBundle I M) : (normalize q).proj = q.proj :
 theorem snd_normalize (q : CotangentBundle I M) : (normalize q).snd = NormedSpace.normalize q.snd :=
   (rfl)
 
-/-- Normalization divides a covector by its norm (the definition of `NormedSpace.normalize`). -/
+/-- Normalization divides a covector by its norm (the definition of {name}`NormedSpace.normalize`).
+-/
 theorem normalize_eq_mk_smul (q : CotangentBundle I M) :
     normalize q = TotalSpace.mk' (E →L[ℝ] ℝ) q.proj (‖q.snd‖⁻¹ • q.snd) := by
   rw [normalize, NormedSpace.normalize]
@@ -190,8 +201,8 @@ theorem normalize_eq_self_of_norm_eq_one {q : CotangentBundle I M} (hq : ‖q.sn
   rw [normalize, NormedSpace.normalize_eq_self_of_norm_eq_one hq]
 
 /-- A covector is its norm times its normalization. The covector is written as the anonymous
-constructor, the form in which the flow `p ↦ e^t p` of the radial field returns it
-(`TauCeti.flowOf_vectorBundleEulerField`). -/
+constructor, the form in which the flow $`p \mapsto e^t p` of the radial field returns it
+({name}`TauCeti.flowOf_vectorBundleEulerField`). -/
 theorem mk_norm_smul_normalize (q : CotangentBundle I M) :
     (⟨(normalize q).proj, ‖q.snd‖ • (normalize q).snd⟩ : CotangentBundle I M) = q :=
   CotangentBundle.ext (proj_normalize q) fun v ↦ by
@@ -199,8 +210,8 @@ theorem mk_norm_smul_normalize (q : CotangentBundle I M) :
     exact congrArg (· v) (NormedSpace.norm_smul_normalize (V := TangentSpace I q.proj →L[ℝ] ℝ)
       q.snd)
 
-/-- **Covectors of every norm.** On a nonempty manifold of positive dimension there is a covector
-of every norm `c ≥ 0`: a nonzero covector, normalized and scaled by `c`. -/
+/-- *Covectors of every norm.* On a nonempty manifold of positive dimension there is a covector
+of every norm $`c \ge 0`: a nonzero covector, normalized and scaled by {lean}`c`. -/
 theorem exists_norm_snd_eq [Nonempty M] [Nontrivial E] {c : ℝ} (hc : 0 ≤ c) :
     ∃ z : CotangentBundle I M, ‖z.snd‖ = c := by
   obtain ⟨v, hv⟩ := exists_ne (0 : E)
@@ -221,7 +232,7 @@ variable [IsManifold I 1 M] {σ : ∀ x : M, TangentSpace I x →L[ℝ] ℝ}
   (hσ : Continuous fun x ↦ (TotalSpace.mk' (E →L[ℝ] ℝ) x (σ x) : CotangentBundle I M))
   {c : ℝ} (hc : 0 < c) (hσc : ∀ x, ‖σ x‖ + c ≤ 1)
 
-/-- The covector `c • z + σ` has norm at most `c * ‖z‖ + ‖σ‖`. -/
+/-- The covector $`c \cdot z + \sigma` has norm at most $`c \cdot \|z\| + \|\sigma\|`. -/
 private theorem norm_snd_affineHomeomorph_le (z : CotangentBundle I M) :
     ‖(VectorBundle.affineHomeomorph c hc.ne' σ hσ z).snd‖ ≤ c * ‖z.snd‖ + ‖σ z.proj‖ := by
   rw [VectorBundle.affineHomeomorph_apply]
@@ -229,7 +240,7 @@ private theorem norm_snd_affineHomeomorph_le (z : CotangentBundle I M) :
         norm_add_le (E := TangentSpace I z.proj →L[ℝ] ℝ) _ _
     _ = c * ‖z.snd‖ + ‖σ z.proj‖ := by rw [norm_smul_snd c z, Real.norm_of_nonneg hc.le]
 
-/-- The covector `c • z + σ` lies at distance `c * ‖z‖` from `σ`. -/
+/-- The covector $`c \cdot z + \sigma` lies at distance $`c \cdot \|z\|` from {lean}`σ`. -/
 private theorem norm_snd_affineHomeomorph_sub (z : CotangentBundle I M) :
     ‖(VectorBundle.affineHomeomorph c hc.ne' σ hσ z).snd -
         σ (VectorBundle.affineHomeomorph c hc.ne' σ hσ z).proj‖ = c * ‖z.snd‖ := by
@@ -237,7 +248,8 @@ private theorem norm_snd_affineHomeomorph_sub (z : CotangentBundle I M) :
   dsimp only
   rw [add_sub_cancel_right, norm_smul_snd c z, Real.norm_of_nonneg hc.le]
 
-/-- The preimage `c⁻¹ • (z - σ)` of a covector `z` has norm `c⁻¹ * ‖z - σ‖`. -/
+/-- The preimage $`c^{-1} \cdot (z - \sigma)` of a covector {lean}`z` has norm
+$`c^{-1} \cdot \|z - \sigma\|`. -/
 private theorem norm_snd_affineHomeomorph_symm (z : CotangentBundle I M) :
     ‖((VectorBundle.affineHomeomorph c hc.ne' σ hσ).symm z).snd‖ = c⁻¹ * ‖z.snd - σ z.proj‖ := by
   rw [VectorBundle.affineHomeomorph_symm_apply]
@@ -252,30 +264,31 @@ private theorem mapsTo_codiscBundle :
   rw [mem_codiscBundle] at hz ⊢
   nlinarith [norm_snd_affineHomeomorph_le hσ hc z, hσc z.proj]
 
-/-- **The codisc bundle of radius `c` centred at a one-form `σ`**, as the image of the unit codisc
-bundle `D*M` under `z ↦ c • z + σ`. For `0 < c` and `‖σ‖ + c ≤ 1` it maps `D*M` homeomorphically
-onto `{‖p - σ‖ ≤ c}` (`TauCeti.CotangentBundle.image_range_centeredCodiscMap`) inside `D*M`, and
-the zero section onto the graph of `σ`
-(`TauCeti.CotangentBundle.coe_centeredCodiscMap_of_snd_eq_zero`). -/
+/-- *The codisc bundle of radius {lean}`c` centred at a one-form {lean}`σ`*, as the image of the
+unit codisc bundle $`D\cdot M` under $`z \mapsto c \cdot z + \sigma`. For $`0 < c` and
+$`\|\sigma\| + c \le 1` it maps $`D\cdot M` homeomorphically onto $`\{\|p - \sigma\| \le c\}`
+({forward}`TauCeti.CotangentBundle.image_range_centeredCodiscMap`) inside $`D\cdot M`, and the zero
+section onto the graph of {lean}`σ`
+({forward}`TauCeti.CotangentBundle.coe_centeredCodiscMap_of_snd_eq_zero`). -/
 def centeredCodiscMap : C(codiscBundle I M, codiscBundle I M) :=
   ⟨(mapsTo_codiscBundle hσ hc hσc).restrict _ _ _,
     (VectorBundle.affineHomeomorph c hc.ne' σ hσ).continuous.restrict _⟩
 
-/-- The centred codisc map is the restriction of the affine homeomorphism `z ↦ c • z + σ` of
-`T*M`. -/
+/-- The centred codisc map is the restriction of the affine homeomorphism
+$`z \mapsto c \cdot z + \sigma` of $`T\cdot M`. -/
 private theorem coe_centeredCodiscMap (z : codiscBundle I M) :
     (centeredCodiscMap hσ hc hσc z : CotangentBundle I M) =
       VectorBundle.affineHomeomorph c hc.ne' σ hσ z.val :=
   (rfl)
 
-/-- The centred codisc map is `z ↦ c • z + σ`. -/
+/-- The centred codisc map is $`z \mapsto c \cdot z + \sigma`. -/
 @[simp]
 theorem coe_centeredCodiscMap_apply (z : codiscBundle I M) :
     (centeredCodiscMap hσ hc hσc z : CotangentBundle I M) =
       TotalSpace.mk' (E →L[ℝ] ℝ) z.val.proj (c • z.val.snd + σ z.val.proj) := by
   rw [coe_centeredCodiscMap, VectorBundle.affineHomeomorph_apply]
 
-/-- The centred codisc map covers the identity of `M`. -/
+/-- The centred codisc map covers the identity of {lean}`M`. -/
 theorem proj_centeredCodiscMap (z : codiscBundle I M) :
     (centeredCodiscMap hσ hc hσc z : CotangentBundle I M).proj = z.val.proj := by
   rw [coe_centeredCodiscMap_apply]
@@ -287,14 +300,14 @@ theorem injective_centeredCodiscMap : Function.Injective (centeredCodiscMap hσ 
   rw [coe_centeredCodiscMap, coe_centeredCodiscMap] at h'
   exact Subtype.ext ((VectorBundle.affineHomeomorph c hc.ne' σ hσ).injective h')
 
-/-- The centred codisc map sends the zero section to the graph of `σ`. -/
+/-- The centred codisc map sends the zero section to the graph of {lean}`σ`. -/
 theorem coe_centeredCodiscMap_of_snd_eq_zero {z : codiscBundle I M} (hz : z.val.snd = 0) :
     (centeredCodiscMap hσ hc hσc z : CotangentBundle I M) =
       TotalSpace.mk' (E →L[ℝ] ℝ) z.val.proj (σ z.val.proj) := by
   rw [coe_centeredCodiscMap_apply, hz, smul_zero, zero_add]
 
-/-- **The image of the centred codisc map** is the codisc bundle `{‖p - σ‖ ≤ c}` of radius `c`
-centred at `σ`. -/
+/-- *The image of the centred codisc map* is the codisc bundle $`\{\|p - \sigma\| \le c\}` of radius
+{lean}`c` centred at {lean}`σ`. -/
 theorem image_range_centeredCodiscMap :
     Subtype.val '' range (centeredCodiscMap hσ hc hσc) =
       {z : CotangentBundle I M | ‖z.snd - σ z.proj‖ ≤ c} := by
@@ -313,8 +326,9 @@ theorem image_range_centeredCodiscMap :
     · rw [coe_centeredCodiscMap]
       exact (VectorBundle.affineHomeomorph c hc.ne' σ hσ).apply_symm_apply z
 
-/-- **The centred codisc bundle misses the zero section** when `σ` is longer than the radius
-everywhere: if `c < ‖σ x‖` for every `x`, no covector `c • z + σ` with `z ∈ D*M` vanishes. -/
+/-- *The centred codisc bundle misses the zero section* when {lean}`σ` is longer than the radius
+everywhere: if $`c < \|\sigma x\|` for every $`x`, no covector $`c \cdot z + \sigma` with
+$`z \in D\cdot M` vanishes. -/
 theorem snd_centeredCodiscMap_ne_zero (hσc' : ∀ x, c < ‖σ x‖) (z : codiscBundle I M) :
     (centeredCodiscMap hσ hc hσc z : CotangentBundle I M).snd ≠ 0 := by
   intro h
@@ -336,8 +350,8 @@ section Topology
 variable [IsManifold I 1 M] [IsContMDiffRiemannianBundle I 0 E (fun x : M ↦ TangentSpace I x)]
 
 variable (I M) in
-/-- The **open unit codisc bundle** `{‖p‖ < 1}` of a Riemannian manifold, the interior of the unit
-codisc bundle `D*M`. -/
+/-- The *open unit codisc bundle* $`\{\|p\| < 1\}` of a Riemannian manifold, the interior of the
+unit codisc bundle $`D\cdot M`. -/
 def openCodiscBundle : TopologicalSpace.Opens (CotangentBundle I M) :=
   ⟨{z | ‖z.snd‖ < 1}, isOpen_lt continuous_norm_snd continuous_const⟩
 
@@ -356,8 +370,8 @@ theorem isOpenEmbedding_inclusion_openCodiscBundle :
     Topology.IsOpenEmbedding (inclusion (openCodiscBundle_subset_codiscBundle (I := I) (M := M))) :=
   .inclusion _ ((openCodiscBundle I M).isOpen.preimage continuous_subtypeVal)
 
-/-- **The open unit codisc bundle is the complement of the cosphere bundle in the codisc
-bundle.** -/
+/-- *The open unit codisc bundle is the complement of the cosphere bundle in the codisc
+bundle.* -/
 theorem range_inclusion_openCodiscBundle :
     range (inclusion (openCodiscBundle_subset_codiscBundle (I := I) (M := M))) =
       (range (inclusion (cosphereBundle_subset_codiscBundle (I := I) (M := M))))ᶜ := by
@@ -372,8 +386,8 @@ theorem isClosed_codiscBundle : IsClosed (codiscBundle I M) :=
 theorem isClosed_cosphereBundle : IsClosed (cosphereBundle I M) :=
   isClosed_eq continuous_norm_snd continuous_const
 
-/-- **The unit codisc bundle over a compact set is compact.** The covectors of norm at most one
-lying over a compact subset of a Riemannian manifold form a compact subset of `T*M`. -/
+/-- *The unit codisc bundle over a compact set is compact.* The covectors of norm at most one
+lying over a compact subset of a Riemannian manifold form a compact subset of $`T\cdot M`. -/
 theorem isCompact_codiscBundle_inter_preimage_proj {K : Set M} (hK : IsCompact K) :
     IsCompact (codiscBundle I M ∩ π (E →L[ℝ] ℝ) (fun x : M ↦ TangentSpace I x →L[ℝ] ℝ) ⁻¹' K) := by
   have := IsContMDiffRiemannianBundle.toIsContinuousRiemannianBundle (IB := I) (n := 0) (F := E)
@@ -404,12 +418,12 @@ theorem isCompact_cosphereBundle_inter_preimage_proj {K : Set M} (hK : IsCompact
     (isClosed_cosphereBundle (I := I))
   rwa [inter_right_comm, inter_eq_right.2 cosphereBundle_subset_codiscBundle] at this
 
-/-- **The unit codisc bundle of a compact Riemannian manifold is compact.** -/
+/-- *The unit codisc bundle of a compact Riemannian manifold is compact.* -/
 theorem isCompact_codiscBundle [CompactSpace M] : IsCompact (codiscBundle I M) := by
   simpa using isCompact_codiscBundle_inter_preimage_proj (I := I) (isCompact_univ (X := M))
 
-/-- **The unit codisc bundle is compact exactly when the manifold is.** It contains the zero
-section, which projects onto `M`, so `M` is compact when `D*M` is. -/
+/-- *The unit codisc bundle is compact exactly when the manifold is.* It contains the zero
+section, which projects onto {lean}`M`, so {lean}`M` is compact when $`D\cdot M` is. -/
 theorem isCompact_codiscBundle_iff : IsCompact (codiscBundle I M) ↔ CompactSpace M := by
   refine ⟨fun h ↦ ⟨?_⟩, fun _ ↦ isCompact_codiscBundle⟩
   -- Every point of `M` is the projection of its zero covector, which lies in `D*M`.
@@ -429,11 +443,12 @@ instance [CompactSpace M] : CompactSpace (codiscBundle I M) :=
 instance [CompactSpace M] : CompactSpace (cosphereBundle I M) :=
   isCompact_iff_compactSpace.1 isCompact_cosphereBundle
 
-/-- **Room for a codisc bundle around a one-form without zeros.** On a compact manifold, a
-continuous one-form `σ` without zeros has a positive multiple `r • σ` and a radius `c > 0` with
-`‖r • σ‖ + c ≤ 1` and `c < ‖r • σ‖` everywhere. So the codisc bundle of radius `c` centred at
-`r • σ` (`TauCeti.CotangentBundle.centeredCodiscMap`) lies in `D*M` and misses the zero section
-(`TauCeti.CotangentBundle.snd_centeredCodiscMap_ne_zero`). -/
+/-- *Room for a codisc bundle around a one-form without zeros.* On a compact manifold, a continuous
+one-form {lean}`σ` without zeros has a positive multiple $`r \cdot \sigma` and a radius $`c > 0`
+with $`\|r \cdot \sigma\| + c \le 1` and $`c < \|r \cdot \sigma\|` everywhere. So the codisc bundle
+of radius $`c` centred at $`r \cdot \sigma` ({name}`TauCeti.CotangentBundle.centeredCodiscMap`) lies
+in $`D\cdot M` and misses the zero section
+({name}`TauCeti.CotangentBundle.snd_centeredCodiscMap_ne_zero`). -/
 theorem exists_pos_forall_norm_smul_add_le_one_and_lt [CompactSpace M]
     {σ : ∀ x : M, TangentSpace I x →L[ℝ] ℝ}
     (hσ : Continuous fun x ↦ (TotalSpace.mk' (E →L[ℝ] ℝ) x (σ x) : CotangentBundle I M))
@@ -477,34 +492,34 @@ private theorem mapsTo_openCodiscBundle :
   rw [SetLike.mem_coe, mem_openCodiscBundle] at hz ⊢
   nlinarith [norm_snd_affineHomeomorph_le hσ hc z, hσc z.proj]
 
-/-- The restriction of the centred codisc map to the open unit codisc bundle `{‖p‖ < 1}`, the
-interior of `D*M`, which it maps into itself. -/
+/-- The restriction of the centred codisc map to the open unit codisc bundle $`\{\|p\| < 1\}`, the
+interior of $`D\cdot M`, which it maps into itself. -/
 def centeredOpenCodiscMap :
     openCodiscBundle I M → openCodiscBundle I M :=
   (mapsTo_openCodiscBundle hσ hc hσc).restrict _ _ _
 
 /-- The restriction of the centred codisc map to the interior is the restriction of the affine
-homeomorphism `z ↦ c • z + σ` of `T*M`. -/
+homeomorphism $`z \mapsto c \cdot z + \sigma` of $`T\cdot M`. -/
 private theorem coe_centeredOpenCodiscMap (z : openCodiscBundle I M) :
     (centeredOpenCodiscMap hσ hc hσc z : CotangentBundle I M) =
       VectorBundle.affineHomeomorph c hc.ne' σ hσ z.val :=
   (rfl)
 
-/-- The restriction of the centred codisc map to the interior is `z ↦ c • z + σ`. -/
+/-- The restriction of the centred codisc map to the interior is $`z \mapsto c \cdot z + \sigma`. -/
 @[simp]
 theorem coe_centeredOpenCodiscMap_apply (z : openCodiscBundle I M) :
     (centeredOpenCodiscMap hσ hc hσc z : CotangentBundle I M) =
       TotalSpace.mk' (E →L[ℝ] ℝ) z.val.proj (c • z.val.snd + σ z.val.proj) := by
   rw [coe_centeredOpenCodiscMap, VectorBundle.affineHomeomorph_apply]
 
-/-- The restriction of the centred codisc map to the interior covers the identity of `M`. -/
+/-- The restriction of the centred codisc map to the interior covers the identity of {lean}`M`. -/
 theorem proj_centeredOpenCodiscMap (z : openCodiscBundle I M) :
     (centeredOpenCodiscMap hσ hc hσc z : CotangentBundle I M).proj = z.val.proj := by
   rw [coe_centeredOpenCodiscMap_apply]
 
-/-- A covector of the interior of `D*M` lies in the range of the restriction of the centred codisc
-map exactly when it lies within distance `c` of `σ`. Not a simp lemma: `Set.mem_range` rewrites its
-left-hand side first. -/
+/-- A covector of the interior of $`D\cdot M` lies in the range of the restriction of the centred
+codisc map exactly when it lies within distance {lean}`c` of {lean}`σ`. Not a simp lemma:
+{name}`Set.mem_range` rewrites its left-hand side first. -/
 theorem mem_range_centeredOpenCodiscMap {z : openCodiscBundle I M} :
     z ∈ range (centeredOpenCodiscMap hσ hc hσc) ↔ ‖z.val.snd - σ z.val.proj‖ < c := by
   constructor
@@ -520,8 +535,8 @@ theorem mem_range_centeredOpenCodiscMap {z : openCodiscBundle I M} :
     · rw [coe_centeredOpenCodiscMap]
       exact (VectorBundle.affineHomeomorph c hc.ne' σ hσ).apply_symm_apply z.val
 
-/-- **The image of the restriction of the centred codisc map to the interior** is the open codisc
-bundle `{‖p - σ‖ < c}` of radius `c` centred at `σ`. -/
+/-- *The image of the restriction of the centred codisc map to the interior* is the open codisc
+bundle $`\{\|p - \sigma\| < c\}` of radius {lean}`c` centred at {lean}`σ`. -/
 theorem image_range_centeredOpenCodiscMap :
     Subtype.val '' range (centeredOpenCodiscMap hσ hc hσc) =
       {z : CotangentBundle I M | ‖z.snd - σ z.proj‖ < c} := by
@@ -535,7 +550,8 @@ theorem image_range_centeredOpenCodiscMap :
     _ ≤ 1 := hσc z.proj
   exact ⟨⟨z, hz1⟩, (mem_range_centeredOpenCodiscMap hσ hc hσc).2 hz, rfl⟩
 
-/-- The restriction of the centred codisc map to the interior of `D*M` is an open embedding. -/
+/-- The restriction of the centred codisc map to the interior of $`D\cdot M` is an open embedding.
+-/
 theorem isOpenEmbedding_centeredOpenCodiscMap :
     Topology.IsOpenEmbedding (centeredOpenCodiscMap hσ hc hσc) := by
   have hcomp : Subtype.val ∘ centeredOpenCodiscMap hσ hc hσc =
@@ -545,8 +561,8 @@ theorem isOpenEmbedding_centeredOpenCodiscMap :
   exact (VectorBundle.affineHomeomorph c hc.ne' σ hσ).isOpenEmbedding.comp
     (openCodiscBundle I M).isOpenEmbedding'
 
-/-- Followed by the inclusion of the interior into `D*M`, the restriction of the centred codisc map
-to the interior is the centred codisc map on the interior. -/
+/-- Followed by the inclusion of the interior into $`D\cdot M`, the restriction of the centred
+codisc map to the interior is the centred codisc map on the interior. -/
 theorem inclusion_comp_centeredOpenCodiscMap :
     inclusion (openCodiscBundle_subset_codiscBundle (I := I) (M := M)) ∘
         centeredOpenCodiscMap hσ hc hσc =
@@ -554,7 +570,7 @@ theorem inclusion_comp_centeredOpenCodiscMap :
         inclusion (openCodiscBundle_subset_codiscBundle (I := I) (M := M)) :=
   (rfl)
 
-/-- The centred codisc map is an open embedding on the interior of `D*M`. -/
+/-- The centred codisc map is an open embedding on the interior of $`D\cdot M`. -/
 theorem isOpenEmbedding_centeredCodiscMap_comp_inclusion :
     Topology.IsOpenEmbedding (centeredCodiscMap hσ hc hσc ∘
       inclusion (openCodiscBundle_subset_codiscBundle (I := I) (M := M))) :=
@@ -562,7 +578,7 @@ theorem isOpenEmbedding_centeredCodiscMap_comp_inclusion :
     isOpenEmbedding_inclusion_openCodiscBundle.comp
       (isOpenEmbedding_centeredOpenCodiscMap hσ hc hσc)
 
-/-- The centred codisc map maps the interior of `D*M` into itself. -/
+/-- The centred codisc map maps the interior of $`D\cdot M` into itself. -/
 theorem range_centeredCodiscMap_comp_inclusion_subset :
     range (centeredCodiscMap hσ hc hσc ∘
         inclusion (openCodiscBundle_subset_codiscBundle (I := I) (M := M))) ⊆
@@ -572,7 +588,7 @@ theorem range_centeredCodiscMap_comp_inclusion_subset :
 end CenteredInterior
 
 /-- When the unit cosphere bundle is not empty, its model space has one dimension less than the
-cotangent bundle: a unit covector exists, so `dim T*M` is positive. -/
+cotangent bundle: a unit covector exists, so $`\dim T\cdot M` is positive. -/
 theorem finrank_add_one_of_nonempty_cosphereBundle [Nonempty (cosphereBundle I M)] :
     Module.finrank ℝ (Fin (Module.finrank ℝ (E × (E →L[ℝ] ℝ)) - 1) → ℝ) + 1 =
       Module.finrank ℝ (E × (E →L[ℝ] ℝ)) := by
@@ -592,7 +608,7 @@ theorem contMDiffAt_norm_snd_of_mem_cosphereBundle (z : CotangentBundle I M)
   have : IsManifold I (∞ + 1) M := IsManifold.of_le (n := ∞) (by simp)
   exact contMDiffAt_norm_snd (snd_ne_zero_of_mem_cosphereBundle hz)
 
-/-- **Normalizing a smooth family of nonzero covectors is smooth**: dividing each covector by its
+/-- *Normalizing a smooth family of nonzero covectors is smooth*: dividing each covector by its
 norm, which is smooth away from the zero section. -/
 theorem contMDiff_normalize {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     {G : Type*} [TopologicalSpace G] {J : ModelWithCorners ℝ F G}
@@ -611,20 +627,20 @@ theorem contMDiff_normalize {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ 
 variable [I.Boundaryless]
 
 /-- The unit cosphere bundle of a smooth Riemannian manifold without boundary, with the atlas of
-the regular level `‖z.2‖ = 1` of the norm of covectors. -/
+the regular level $`\|z_2\| = 1` of the norm of covectors. -/
 instance : ChartedSpace (Fin (Module.finrank ℝ (E × (E →L[ℝ] ℝ)) - 1) → ℝ)
     (cosphereBundle I M) :=
   regularLevelChartedSpace
     (fun z hz ↦ (contMDiffAt_norm_snd_of_mem_cosphereBundle z hz).of_le ENat.LEInfty.out)
     (isRegularValue_norm_snd one_ne_zero) (by rw [Module.finrank_self])
 
-/-- **The unit cosphere bundle is a smooth manifold**, of dimension `dim T*M - 1`. -/
+/-- *The unit cosphere bundle is a smooth manifold*, of dimension $`\dim T\cdot M - 1`. -/
 instance instIsManifoldCosphereBundle :
     IsManifold 𝓘(ℝ, Fin (Module.finrank ℝ (E × (E →L[ℝ] ℝ)) - 1) → ℝ) ∞ (cosphereBundle I M) :=
   isManifold_regularLevel ENat.LEInfty.out contMDiffAt_norm_snd_of_mem_cosphereBundle
     (isRegularValue_norm_snd one_ne_zero) (by rw [Module.finrank_self])
 
-/-- **The unit cosphere bundle is a smoothly embedded hypersurface** of the cotangent bundle. -/
+/-- *The unit cosphere bundle is a smoothly embedded hypersurface* of the cotangent bundle. -/
 theorem isSmoothEmbedding_coe_cosphereBundle :
     IsSmoothEmbedding 𝓘(ℝ, Fin (Module.finrank ℝ (E × (E →L[ℝ] ℝ)) - 1) → ℝ)
       (I.prod 𝓘(ℝ, E →L[ℝ] ℝ)) ∞ (Subtype.val : cosphereBundle I M → CotangentBundle I M) :=
@@ -640,8 +656,8 @@ theorem range_mfderiv_coe_cosphereBundle (z : cosphereBundle I M) :
       (mfderiv (I.prod 𝓘(ℝ, E →L[ℝ] ℝ)) 𝓘(ℝ) (fun z : CotangentBundle I M ↦ ‖z.snd‖) z).ker :=
   range_mfderiv_coe_regularLevel _ _ (by rw [Module.finrank_self]) z
 
-/-- **Normalizing a smooth family of nonzero covectors is smooth into the unit cosphere
-bundle.** -/
+/-- *Normalizing a smooth family of nonzero covectors is smooth into the unit cosphere
+bundle.* -/
 theorem contMDiff_normalize_cosphereBundle {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     {G : Type*} [TopologicalSpace G] {J : ModelWithCorners ℝ F G}
     {N : Type*} [TopologicalSpace N] [ChartedSpace G N] {f : N → CotangentBundle I M}

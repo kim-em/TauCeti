@@ -7,49 +7,57 @@ module
 
 public import TauCeti.Geometry.Symplectic.Capacity.Relative
 public import TauCeti.Geometry.Symplectic.Hamiltonian.ContractibleAction.Spectrum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Upper bounds on Hofer–Zehnder capacities from spectral selections
 
-Let `σ` be a nondegenerate weakly exact two-form on a boundaryless Lindelöf manifold `M` modelled
-on a finite-dimensional space. Floer theory attaches to a class `α` and to each Hamiltonian `s F` a
-spectral invariant `ρ(s) = ρ(α; s F)`, a value of the contractible action spectrum of `s F`
-depending continuously on `s`. If `F : M → ℝ` is bounded above and has no nonconstant contractible
-periodic orbit of period at most `τ`, and the selection is at most `-s₀ max F` at a single time
-`s₀ ∈ (0, τ]`, then `ρ(s) = -s max F` for every `s ∈ (0, τ]`
-(`TauCeti.SmoothTwoForm.IsNondegenerate.eq_neg_mul_iSup_of_mem_contractibleActionSpectrum`, in
-`TauCeti.Geometry.Symplectic.Hamiltonian.ContractibleAction.Spectrum`). Read the other way, this is
-the fast-orbit lemma in the proofs of the criteria of Barraud, Damian, Humilière and Oancea for
-contractible almost existence and for finiteness of the `π₁`-sensitive Hofer–Zehnder capacity,
-following Irie
-(`IsNondegenerate.exists_hasContractibleClosedCharacteristicOfPeriodLE_of_neg_mul_iSup_lt`): there
-`ρ(1) ≥ -c` because the class dies in symplectic homology below the action `c`.
+Let $`\sigma` be a nondegenerate weakly exact two-form on a boundaryless Lindelöf manifold $`M`
+modelled on a finite-dimensional space. Floer theory attaches to a class $`\alpha` and to each
+Hamiltonian $`s F` a spectral invariant $`\rho(s) = \rho(\alpha; s F)`, a value of the contractible
+action spectrum of $`s F` depending continuously on $`s`. If $`F : M \to \mathbb{R}` is bounded
+above and has no nonconstant contractible periodic orbit of period at most $`\tau`, and the
+selection is at most $`-s_0 \max F` at a single time $`s_0 \in (0, \tau]`, then
+$`\rho(s) = -s \max F` for every $`s \in (0, \tau]`
+({name}`TauCeti.SmoothTwoForm.IsNondegenerate.eq_neg_mul_iSup_of_mem_contractibleActionSpectrum`, in
+{module}`TauCeti.Geometry.Symplectic.Hamiltonian.ContractibleAction.Spectrum`). Read the other way,
+this is the fast-orbit lemma in the proofs of the criteria of Barraud, Damian, Humilière and Oancea
+for contractible almost existence and for finiteness of the $`\pi_1`-sensitive Hofer–Zehnder
+capacity, following Irie
+({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_hasContractibleClosedCharacteristicOfPeriodLE_of_neg_mul_iSup_lt)}`IsNondegenerate.exists_hasContractibleClosedCharacteristicOfPeriodLE_of_neg_mul_iSup_lt`):
+there $`\rho(1) \ge -c` because the class dies in symplectic homology below the action $`c`.
 
-The Hamiltonians admissible for the `π₁`-sensitive Hofer–Zehnder capacities, with contractibility
-tested in `M`, have no such fast orbits of period at most `1`. So if every admissible `F` carries a
-spectral selection on `(0, 1]` that is at most `-s₀ max F` at some time `s₀` and at least `-c` at
-time `1`, then the capacity is at most `c`: for the capacity `c°_HZ(U; M)` of a set `U`
-(`TauCeti.SmoothTwoForm.IsNondegenerate.contractibleHZCapacity_univ_le_ofReal`), and for the
-relative capacity `c°_HZ(V, Z)` in `M`
-(`TauCeti.SmoothTwoForm.IsNondegenerate.relContractibleHZCapacity_univ_le_ofReal`).
+The Hamiltonians admissible for the $`\pi_1`-sensitive Hofer–Zehnder capacities, with
+contractibility tested in $`M`, have no such fast orbits of period at most $`1`. So if every
+admissible $`F` carries a spectral selection on $`(0, 1]` that is at most $`-s_0 \max F` at some
+time $`s_0` and at least $`-c` at time $`1`, then the capacity is at most $`c`: for the capacity
+$`c^\circ_{HZ}(U; M)` of a set $`U`
+({forward}`TauCeti.SmoothTwoForm.IsNondegenerate.contractibleHZCapacity_univ_le_ofReal`), and for
+the relative capacity $`c^\circ_{HZ}(V, Z)` in $`M`
+({forward}`TauCeti.SmoothTwoForm.IsNondegenerate.relContractibleHZCapacity_univ_le_ofReal`).
 
-These bounds test contractibility in `M`. Testing it in a retract `W` of `M` containing the support
-region gives the same capacities (`TauCeti.Geometry.Symplectic.Capacity.Retract`). A Liouville
-domain is a retract of its completion (`TauCeti.liouvilleRetraction`), so the capacity `c°_HZ(W)` of
-a Liouville domain is that of `W` in its completion, to which the bounds apply.
+These bounds test contractibility in $`M`. Testing it in a retract $`W` of $`M` containing the
+support region gives the same capacities
+({module -checked}`TauCeti.Geometry.Symplectic.Capacity.Retract`). A Liouville domain is a retract
+of its completion
+({name (scope := "TauCeti.Geometry.Symplectic.Liouville.Retraction")}`TauCeti.liouvilleRetraction`),
+so the capacity $`c^\circ_{HZ}(W)` of a Liouville domain is that of $`W` in its completion, to which
+the bounds apply.
 
 ## Main results
 
-* `TauCeti.SmoothTwoForm.IsNondegenerate.contractibleHZCapacity_univ_le_ofReal`,
-  `TauCeti.SmoothTwoForm.IsNondegenerate.relContractibleHZCapacity_univ_le_ofReal`: spectral
-  selections bound the capacities.
+* {forward}`TauCeti.SmoothTwoForm.IsNondegenerate.contractibleHZCapacity_univ_le_ofReal`,
+  {forward}`TauCeti.SmoothTwoForm.IsNondegenerate.relContractibleHZCapacity_univ_le_ofReal`:
+  spectral selections bound the capacities.
 
 ## References
 
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Floer homology with DG coefficients.
   Applications to cotangent bundles*, arXiv:2404.07953, §5.1 (Proposition 5.5 and Lemma 5.7) and
   §6.1 (Proposition 6.6).
-* K. Irie, *Hofer–Zehnder capacity of unit disk cotangent bundles and the loop product*, J. Eur.
+* K. Irie, _Hofer–Zehnder capacity of unit disk cotangent bundles and the loop product_, J. Eur.
   Math. Soc. 16 (2014), 2477–2497.
 -/
 
@@ -73,8 +81,9 @@ section Spectral
 variable [LindelofSpace M] {ρ : ℝ → ℝ}
 
 /-- A Hofer–Zehnder normalised function whose Hamiltonian vector field has no nonconstant periodic
-orbit of period at most `1` contractible in `M`, and which carries a spectral selection on `(0, 1]`
-at most `-s₀ sup F` at some time `s₀` and at least `-c` at time `1`, has `sup F ≤ c`. -/
+orbit of period at most $`1` contractible in {lean}`M`, and which carries a spectral selection on
+$`(0, 1]` at most $`-s_0 \sup F` at some time $`s_0` and at least $`-c` at time $`1`, has
+$`\sup F \le c`. -/
 private theorem iSup_le_of_isHZNormalized (h : σ.IsNondegenerate) (hω : IsWeaklyExact σ.val)
     {U : Set M} (hF : IsHZNormalized I U F)
     (hfast : ∀ (T : ℝ) (γ : ℝ → M), 0 < T → T ≤ 1 →
@@ -99,11 +108,12 @@ private theorem iSup_le_of_isHZNormalized (h : σ.IsNondegenerate) (hω : IsWeak
   rw [one_mul] at h1
   linarith
 
-/-- **Spectral selections bound the capacity of a set.** Let `σ` be a nondegenerate weakly exact
-two-form on a boundaryless Lindelöf manifold `M` modelled on a finite-dimensional space, `U ⊆ M`
-and `c : ℝ`. Suppose that every Hamiltonian `F` admissible for `U` in `M` carries a continuous
-selection `ρ` of the contractible action spectra of the `s F`, `s ∈ (0, 1]`, with
-`ρ(s₀) ≤ -s₀ max F` for some `s₀ ∈ (0, 1]` and `ρ(1) ≥ -c`. Then `c°_HZ(U; M) ≤ c`. -/
+/-- *Spectral selections bound the capacity of a set.* Let {lean}`σ` be a nondegenerate weakly exact
+two-form on a boundaryless Lindelöf manifold {lean}`M` modelled on a finite-dimensional space,
+$`U \subseteq M` and $`c : \mathbb{R}`. Suppose that every Hamiltonian $`F` admissible for {lean}`U`
+in {lean}`M` carries a continuous selection $`\rho` of the contractible action spectra of the
+$`s F`, $`s \in (0, 1]`, with $`\rho(s_0) \le -s_0 \max F` for some $`s_0 \in (0, 1]` and
+$`\rho(1) \ge -c`. Then $`c^\circ_{HZ}(U; M) \le c`. -/
 theorem contractibleHZCapacity_univ_le_ofReal (h : σ.IsNondegenerate) (hω : IsWeaklyExact σ.val)
     {U : Set M} {c : ℝ}
     (hρ : ∀ F, σ.IsContractibleHZAdmissible univ U F → ∃ ρ : ℝ → ℝ, ContinuousOn ρ (Ioc 0 1) ∧
@@ -115,11 +125,12 @@ theorem contractibleHZCapacity_univ_le_ofReal (h : σ.IsNondegenerate) (hω : Is
   exact iSup_le_of_isHZNormalized h hω hF.toIsHZNormalized hF.eq_of_isMIntegralCurve hcont hS hs₀
     hc
 
-/-- **Spectral selections bound the relative capacity.** Let `σ` be a nondegenerate weakly exact
-two-form on a boundaryless Lindelöf manifold `M` modelled on a finite-dimensional space,
-`V, Z ⊆ M` and `c : ℝ`. Suppose that every `(V, Z)`-admissible Hamiltonian `F` in `M` carries a
-continuous selection `ρ` of the contractible action spectra of the `s F`, `s ∈ (0, 1]`, with
-`ρ(s₀) ≤ -s₀ max F` for some `s₀ ∈ (0, 1]` and `ρ(1) ≥ -c`. Then `c°_HZ(V, Z) ≤ c` in `M`. -/
+/-- *Spectral selections bound the relative capacity.* Let {lean}`σ` be a nondegenerate weakly exact
+two-form on a boundaryless Lindelöf manifold {lean}`M` modelled on a finite-dimensional space,
+$`V, Z \subseteq M` and $`c : \mathbb{R}`. Suppose that every $`(V, Z)`-admissible Hamiltonian $`F`
+in {lean}`M` carries a continuous selection $`\rho` of the contractible action spectra of the
+$`s F`, $`s \in (0, 1]`, with $`\rho(s_0) \le -s_0 \max F` for some $`s_0 \in (0, 1]` and
+$`\rho(1) \ge -c`. Then $`c^\circ_{HZ}(V, Z) \le c` in {lean}`M`. -/
 theorem relContractibleHZCapacity_univ_le_ofReal (h : σ.IsNondegenerate)
     (hω : IsWeaklyExact σ.val) {V Z : Set M} {c : ℝ}
     (hρ : ∀ F, σ.IsRelContractibleHZAdmissible univ V Z F → ∃ ρ : ℝ → ℝ,

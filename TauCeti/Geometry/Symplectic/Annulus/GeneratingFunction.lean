@@ -18,49 +18,54 @@ import TauCeti.Analysis.Calculus.FDeriv.Prod
 import TauCeti.Analysis.Calculus.ParametricIntegral.Basic
 import TauCeti.Analysis.Calculus.SecondDerivative
 import TauCeti.LinearAlgebra.Determinant.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Generating functions of area-preserving maps of the strip
 
-Let `F = (X, Y)` be a map of the plane `ℝ × ℝ`, with coordinates `(x, y)`, which is `C²` near
-the region of interest, for instance a lift of an area-preserving diffeomorphism of the annulus
-`(ℝ / ℤ) × [0, 1]` to a neighbourhood of the strip `ℝ × [0, 1]`. This file constructs its
-generating function in the mixed coordinates `(x, y)`,
+Let $`F = (X, Y)` be a map of the plane $`\mathbb{R} \times \mathbb{R}`, with coordinates $`(x, y)`,
+which is $`C^2` near the region of interest, for instance a lift of an area-preserving
+diffeomorphism of the annulus $`(\mathbb{R} / \mathbb{Z}) \times [0, 1]` to a neighbourhood of the
+strip $`\mathbb{R} \times [0, 1]`. This file constructs its generating function in the mixed
+coordinates $`(x, y)`,
 
-`S(x, y) = ∫₀ʸ Y(x, t) ∂_y X(x, t) dt`
+$`S(x, y) = \int_0^y Y(x, t) \, \partial_y X(x, t) \, dt`
 
-(`TauCeti.stripGeneratingFunction`), with the convention `y = -∂₁ S`, `Y = ∂₂ S` in the
-coordinates `(x, X)`.
+({forward}`TauCeti.stripGeneratingFunction`), with the convention $`y = -\partial_1 S`,
+$`Y = \partial_2 S` in the coordinates $`(x, X)`.
 
-* `S` vanishes on the lower boundary line `y = 0`
-  (`TauCeti.stripGeneratingFunction_mk_zero`). It is invariant under a translation
-  `(x, y) ↦ (x + a, y)`, such as the deck translation `a = 1`, when `F` commutes with it
-  (`TauCeti.stripGeneratingFunction_add_fst`); it suffices that `F` commutes with the translation
-  near every interior point of the segment from `(x, 0)` to `(x, y)`
-  (`TauCeti.stripGeneratingFunction_add_fst_of_eventuallyEq`).
-* `S` is `C^n` at `(x, y)` when `F` is `C^(n + 1)` at every point of the segment from `(x, 0)` to
-  `(x, y)` (`TauCeti.contDiffAt_stripGeneratingFunction`), so `S` is `C^n` when `F` is `C^(n + 1)`
-  (`TauCeti.contDiff_stripGeneratingFunction`).
-* If `F` is `C²` at every point of that segment, maps `(x, 0)` into the lower boundary line,
-  `Y(x, 0) = 0`, and preserves the area form `dx ∧ dy` at the interior points of the segment, then
-  `dS = Y dX - y dx` at `(x, y)`, that is `∂ₓ S = Y ∂ₓ X - y` and `∂_y S = Y ∂_y X`
-  (`TauCeti.hasFDerivAt_stripGeneratingFunction`). The proof differentiates under the integral:
-  the `x`-derivative of the integrand differs from the `t`-derivative of `Y ∂ₓ X` by minus the
-  Jacobian determinant, which is `1`.
-* Consequently, near a point where the twist `∂_y X` does not vanish, the twist coordinates
-  `(x, y) ↦ (x, X(x, y))` (`TauCeti.stripTwistCoord`) are locally invertible
-  (`TauCeti.exists_hasStrictFDerivAt_stripTwistCoord`). A function `S'` of `(x, X)` which agrees
-  through them with a function `S` of `(x, y)` with `dS = a dX - b dx` has `dS' = a dX - b dx`
-  (`TauCeti.hasFDerivAt_of_eventuallyEq_comp_stripTwistCoord`). So any function `S'` of `(x, X)`
-  which agrees with the generating function through them satisfies the generating equations
-  `∂₁ S'(x, X) = -y`, `∂₂ S'(x, X) = Y(x, y)` at `X = X(x, y)`
-  (`TauCeti.hasFDerivAt_of_eventuallyEq_stripGeneratingFunction`).
+* $`S` vanishes on the lower boundary line $`y = 0`
+  ({forward}`TauCeti.stripGeneratingFunction_mk_zero`). It is invariant under a translation
+  $`(x, y) \mapsto (x + a, y)`, such as the deck translation $`a = 1`, when $`F` commutes with it
+  ({forward}`TauCeti.stripGeneratingFunction_add_fst`); it suffices that $`F` commutes with the
+  translation near every interior point of the segment from $`(x, 0)` to $`(x, y)`
+  ({forward}`TauCeti.stripGeneratingFunction_add_fst_of_eventuallyEq`).
+* $`S` is $`C^n` at $`(x, y)` when $`F` is $`C^{n + 1}` at every point of the segment from $`(x, 0)`
+  to $`(x, y)` ({forward}`TauCeti.contDiffAt_stripGeneratingFunction`), so $`S` is $`C^n` when $`F`
+  is $`C^{n + 1}` ({forward}`TauCeti.contDiff_stripGeneratingFunction`).
+* If $`F` is $`C^2` at every point of that segment, maps $`(x, 0)` into the lower boundary line,
+  $`Y(x, 0) = 0`, and preserves the area form $`dx \land dy` at the interior points of the segment,
+  then $`dS = Y \, dX - y \, dx` at $`(x, y)`, that is $`\partial_x S = Y \, \partial_x X - y` and
+  $`\partial_y S = Y \, \partial_y X` ({forward}`TauCeti.hasFDerivAt_stripGeneratingFunction`). The
+  proof differentiates under the integral: the $`x`-derivative of the integrand differs from the
+  $`t`-derivative of $`Y \, \partial_x X` by minus the Jacobian determinant, which is $`1`.
+* Consequently, near a point where the twist $`\partial_y X` does not vanish, the twist coordinates
+  $`(x, y) \mapsto (x, X(x, y))` ({forward}`TauCeti.stripTwistCoord`) are locally invertible
+  ({forward}`TauCeti.exists_hasStrictFDerivAt_stripTwistCoord`). A function $`S'` of $`(x, X)` which
+  agrees through them with a function $`S` of $`(x, y)` with $`dS = a \, dX - b \, dx` has
+  $`dS' = a \, dX - b \, dx` ({forward}`TauCeti.hasFDerivAt_of_eventuallyEq_comp_stripTwistCoord`).
+  So any function $`S'` of $`(x, X)` which agrees with the generating function through them
+  satisfies the generating equations $`\partial_1 S'(x, X) = -y`, $`\partial_2 S'(x, X) = Y(x, y)`
+  at $`X = X(x, y)` ({forward}`TauCeti.hasFDerivAt_of_eventuallyEq_stripGeneratingFunction`).
 
-The normalization `S = 0` on the lower boundary fixes the additive constant of the generating
-function. For the affine shear `(x, y) ↦ (x + a + c y, y)` the generating function is `c y² / 2`
-(`TauCeti.stripGeneratingFunction_affineShear`). When the twist `c` is nonzero, this is
-`(X - x - a)² / (2c)` in the coordinates `(x, X)`, and its generating equations read
-`-∂₁ S' = y = ∂₂ S'` (`TauCeti.hasFDerivAt_affineShear_generatingFunction`).
+The normalization $`S = 0` on the lower boundary fixes the additive constant of the generating
+function. For the affine shear $`(x, y) \mapsto (x + a + c y, y)` the generating function is
+$`c y^2 / 2` ({forward}`TauCeti.stripGeneratingFunction_affineShear`). When the twist $`c` is
+nonzero, this is $`(X - x - a)^2 / (2c)` in the coordinates $`(x, X)`, and its generating equations
+read $`-\partial_1 S' = y = \partial_2 S'`
+({forward}`TauCeti.hasFDerivAt_affineShear_generatingFunction`).
 
 These are the generating functions of the area-preserving twist factors in the
 generating-function proof of the Poincaré–Birkhoff theorem.
@@ -69,7 +74,7 @@ generating-function proof of the Poincaré–Birkhoff theorem.
 
 * C. Conley and E. Zehnder, *The Birkhoff–Lewis fixed point theorem and a conjecture of
   V. I. Arnold*, Invent. Math. 73 (1983), 33–49.
-* A. Cannas da Silva, *Lectures on Symplectic Geometry*, Lecture Notes in Mathematics 1764,
+* A. Cannas da Silva, _Lectures on Symplectic Geometry_, Lecture Notes in Mathematics 1764,
   Springer, 2001, Section 4 (generating functions).
 -/
 
@@ -82,9 +87,10 @@ open scoped ContDiff Topology Interval
 
 namespace TauCeti
 
-/-- The **generating function** of a map `F = (X, Y)` of the plane, in the mixed coordinates
-`(x, y)`: `S(x, y) = ∫₀ʸ Y(x, t) ∂_y X(x, t) dt`. When `F` is `C²`, preserves area and maps the
-line `y = 0` into itself, `dS = Y dX - y dx` (`TauCeti.hasFDerivAt_stripGeneratingFunction`). -/
+/-- The *generating function* of a map $`F = (X, Y)` of the plane, in the mixed coordinates
+$`(x, y)`: $`S(x, y) = \int_0^y Y(x, t) \, \partial_y X(x, t) \, dt`. When {lean}`F` is $`C^2`,
+preserves area and maps the line $`y = 0` into itself, $`dS = Y \, dX - y \, dx`
+({forward}`TauCeti.hasFDerivAt_stripGeneratingFunction`). -/
 def stripGeneratingFunction (F : ℝ × ℝ → ℝ × ℝ) (p : ℝ × ℝ) : ℝ :=
   ∫ t in (0 : ℝ)..p.2, (F (p.1, t)).2 * (fderiv ℝ F (p.1, t) (0, 1)).1
 
@@ -95,14 +101,14 @@ theorem stripGeneratingFunction_def (p : ℝ × ℝ) :
       ∫ t in (0 : ℝ)..p.2, (F (p.1, t)).2 * (fderiv ℝ F (p.1, t) (0, 1)).1 :=
   (rfl)
 
-/-- The generating function vanishes on the lower boundary line `y = 0`. -/
+/-- The generating function vanishes on the lower boundary line $`y = 0`. -/
 @[simp]
 theorem stripGeneratingFunction_mk_zero (x : ℝ) : stripGeneratingFunction F (x, 0) = 0 := by
   simp [stripGeneratingFunction_def]
 
-/-- If `F` commutes with the translation `(x, y) ↦ (x + a, y)` near every interior point of the
-segment from `(p.1, 0)` to `p`, its generating function takes the same value at `p` and at
-`p + (a, 0)`. -/
+/-- If {lean}`F` commutes with the translation $`(x, y) \mapsto (x + a, y)` near every interior
+point of the segment from {lean}`(p.1, 0)` to {lean}`p`, its generating function takes the same
+value at {lean}`p` and at $`p + (a, 0)`. -/
 theorem stripGeneratingFunction_add_fst_of_eventuallyEq {a : ℝ} {p : ℝ × ℝ}
     (hF : ∀ t ∈ uIoo 0 p.2, (fun q ↦ F (q + (a, 0))) =ᶠ[𝓝 (p.1, t)] fun q ↦ F q + (a, 0)) :
     stripGeneratingFunction F (p + (a, 0)) = stripGeneratingFunction F p := by
@@ -115,8 +121,8 @@ theorem stripGeneratingFunction_add_fst_of_eventuallyEq {a : ℝ} {p : ℝ × �
   have hv : F ((p.1, t) + (a, 0)) = F (p.1, t) + (a, 0) := (hF t ht).self_of_nhds
   simp only [hq, hv, hD, Prod.snd_add, add_zero]
 
-/-- If `F` commutes with the translation `(x, y) ↦ (x + a, y)`, its generating function is
-invariant under that translation. -/
+/-- If {lean}`F` commutes with the translation $`(x, y) \mapsto (x + a, y)`, its generating function
+is invariant under that translation. -/
 theorem stripGeneratingFunction_add_fst {a : ℝ} (hF : ∀ q, F (q + (a, 0)) = F q + (a, 0))
     (p : ℝ × ℝ) : stripGeneratingFunction F (p + (a, 0)) = stripGeneratingFunction F p :=
   stripGeneratingFunction_add_fst_of_eventuallyEq fun _ _ ↦ .of_forall hF
@@ -125,8 +131,8 @@ theorem stripGeneratingFunction_add_fst {a : ℝ} (hF : ∀ q, F (q + (a, 0)) = 
 
 variable {U : Set (ℝ × ℝ)}
 
-/-- If `F` is `C^k`, for `k ≠ ∞`, at every point of the segment from `(x, 0)` to `(x, y)`,
-then it is `C^k` on an open set containing that segment. -/
+/-- If {lean}`F` is $`C^k`, for $`k \ne \infty`, at every point of the segment from $`(x, 0)` to
+$`(x, y)`, then it is $`C^k` on an open set containing that segment. -/
 private theorem exists_isOpen_contDiffOn_segment {k : WithTop ℕ∞} (hk : k ≠ ∞) {x y : ℝ}
     (hF : ∀ t ∈ [[0, y]], ContDiffAt ℝ k F (x, t)) :
     ∃ U : Set (ℝ × ℝ), IsOpen U ∧ ContDiffOn ℝ k F U ∧ {x} ×ˢ [[0, y]] ⊆ U := by
@@ -134,16 +140,16 @@ private theorem exists_isOpen_contDiffOn_segment {k : WithTop ℕ∞} (hk : k �
     (s := {x} ×ˢ [[0, y]]) fun q ⟨hx, ht⟩ ↦ (mem_singleton_iff.1 hx) ▸ hF q.2 ht
   exact ⟨U, hU, hFU, hsU⟩
 
-/-- The integrand `Y ∂_u X` along a direction `u` of a map which is `C^(n + 1)` on an open set
-is `C^n` there. -/
+/-- The integrand $`Y \, \partial_u X` along a direction {lean}`u` of a map which is $`C^{n + 1}` on
+an open set is $`C^n` there. -/
 private theorem contDiffOn_snd_mul_fst_fderiv {n : ℕ∞} (hU : IsOpen U)
     (hF : ContDiffOn ℝ (n + 1) F U) (u : ℝ × ℝ) :
     ContDiffOn ℝ n (fun q ↦ (F q).2 * (fderiv ℝ F q u).1) U :=
   (contDiff_snd.comp_contDiffOn (hF.of_le le_self_add)).mul
     (contDiff_fst.comp_contDiffOn ((hF.fderiv_of_isOpen hU le_rfl).clm_apply contDiffOn_const))
 
-/-- The generating function is `C^n` at `p` when `F` is `C^(n + 1)` at every point of the
-segment from `(p.1, 0)` to `p`. -/
+/-- The generating function is $`C^n` at {lean}`p` when {lean}`F` is $`C^{n + 1}` at every point of
+the segment from {lean}`(p.1, 0)` to {lean}`p`. -/
 theorem contDiffAt_stripGeneratingFunction {n : ℕ∞} {p : ℝ × ℝ}
     (hF : ∀ t ∈ [[0, p.2]], ContDiffAt ℝ (n + 1) F (p.1, t)) :
     ContDiffAt ℝ n (stripGeneratingFunction F) p := by
@@ -180,15 +186,15 @@ theorem contDiffAt_stripGeneratingFunction {n : ℕ∞} {p : ℝ × ℝ}
     (f := fun q s ↦ g (q.1, q.2 * s)) hu (hg.mono ((prod_mono le_rfl hv).trans huv))
   exact contDiffAt_snd.mul (hint.contDiffAt (hu.mem_nhds (hpu rfl)))
 
-/-- The generating function of a `C^(n + 1)` map is `C^n`. -/
+/-- The generating function of a $`C^{n + 1}` map is $`C^n`. -/
 theorem contDiff_stripGeneratingFunction {n : ℕ∞} (hF : ContDiff ℝ (n + 1) F) :
     ContDiff ℝ n (stripGeneratingFunction F) :=
   contDiff_iff_contDiffAt.2 fun _ ↦ contDiffAt_stripGeneratingFunction fun _ _ ↦ hF.contDiffAt
 
 /-! ### The derivative of the generating function -/
 
-/-- The derivative of `q ↦ Y(q) ∂_u X(q)` at `q` in the direction `v` is
-`∂_v Y ∂_u X + Y ∂_v ∂_u X`. -/
+/-- The derivative of $`q \mapsto Y(q) \, \partial_u X(q)` at {lean}`q` in the direction $`v` is
+$`\partial_v Y \, \partial_u X + Y \, \partial_v \partial_u X`. -/
 private theorem hasFDerivAt_snd_mul_fst_fderiv {q : ℝ × ℝ} (hF : ContDiffAt ℝ 2 F q)
     (u : ℝ × ℝ) :
     HasFDerivAt (fun q ↦ (F q).2 * (fderiv ℝ F q u).1)
@@ -198,8 +204,8 @@ private theorem hasFDerivAt_snd_mul_fst_fderiv {q : ℝ × ℝ} (hF : ContDiffAt
   exact (hasFDerivAt_snd.comp q hF1).mul
     (hasFDerivAt_fst.comp q (hF.hasFDerivAt_fderiv_apply le_rfl u))
 
-/-- The `x`-derivative of the integrand `Y ∂_y X` of the generating function is the `y`-derivative
-of `Y ∂ₓ X` minus the Jacobian determinant of `F`. -/
+/-- The $`x`-derivative of the integrand $`Y \, \partial_y X` of the generating function is the
+$`y`-derivative of $`Y \, \partial_x X` minus the Jacobian determinant of {lean}`F`. -/
 private theorem fderiv_snd_mul_fst_fderiv_eq {q : ℝ × ℝ} (hF : ContDiffAt ℝ 2 F q) :
     fderiv ℝ (fun q ↦ (F q).2 * (fderiv ℝ F q (0, 1)).1) q (1, 0) =
       fderiv ℝ (fun q ↦ (F q).2 * (fderiv ℝ F q (1, 0)).1) q (0, 1) -
@@ -214,9 +220,10 @@ private theorem fderiv_snd_mul_fst_fderiv_eq {q : ℝ × ℝ} (hF : ContDiffAt �
     ContinuousLinearMap.coe_snd', ContinuousLinearMap.coe_coe, smul_eq_mul, hsymm]
   ring
 
-/-- The partial derivative of the generating function in `x`: if `F` is `C²` on an open set
-containing the segment from `(x, 0)` to `(x, y)`, maps `(x, 0)` to the line `y = 0` and preserves
-area at the interior points of the segment, then `∂ₓ S(x, y) = Y(x, y) ∂ₓ X(x, y) - y`. -/
+/-- The partial derivative of the generating function in {lean}`x`: if {lean}`F` is $`C^2` on an
+open set containing the segment from $`(x, 0)` to $`(x, y)`, maps $`(x, 0)` to the line $`y = 0` and
+preserves area at the interior points of the segment, then
+$`\partial_x S(x, y) = Y(x, y) \, \partial_x X(x, y) - y`. -/
 private theorem hasDerivAt_stripGeneratingFunction_fst (hU : IsOpen U) (hF : ContDiffOn ℝ 2 F U)
     {x y : ℝ} (hp : {x} ×ˢ [[0, y]] ⊆ U) (hY : (F (x, 0)).2 = 0)
     (hdet : ∀ t ∈ uIoo 0 y, (fderiv ℝ F (x, t)).det = 1) :
@@ -257,10 +264,11 @@ private theorem hasDerivAt_stripGeneratingFunction_fst (hU : IsOpen U) (hF : Con
   rw [← hval]
   exact hd
 
-/-- **The generating function of an area-preserving map.** If `F = (X, Y)` is `C²` at every point
-of the segment from `(x, 0)` to `p = (x, y)`, maps `(x, 0)` to the line `y = 0` and preserves the
-area form `dx ∧ dy` at the interior points of that segment, then its generating function `S`
-satisfies `dS = Y dX - y dx` at `p`: `∂ₓ S = Y ∂ₓ X - y` and `∂_y S = Y ∂_y X`. -/
+/-- *The generating function of an area-preserving map.* If $`F = (X, Y)` is $`C^2` at every point
+of the segment from $`(x, 0)` to $`p = (x, y)`, maps $`(x, 0)` to the line $`y = 0` and preserves
+the area form $`dx \land dy` at the interior points of that segment, then its generating function
+$`S` satisfies $`dS = Y \, dX - y \, dx` at {lean}`p`: $`\partial_x S = Y \, \partial_x X - y` and
+$`\partial_y S = Y \, \partial_y X`. -/
 theorem hasFDerivAt_stripGeneratingFunction {p : ℝ × ℝ}
     (hF : ∀ t ∈ [[0, p.2]], ContDiffAt ℝ 2 F (p.1, t)) (hY : (F (p.1, 0)).2 = 0)
     (hdet : ∀ t ∈ uIoo 0 p.2, (fderiv ℝ F (p.1, t)).det = 1) :
@@ -301,9 +309,9 @@ theorem hasFDerivAt_stripGeneratingFunction {p : ℝ × ℝ}
 
 /-! ### Twist coordinates -/
 
-/-- The **twist coordinates** `(x, y) ↦ (x, X(x, y))` of a map `F = (X, Y)` of the plane. Where
-the twist `∂_y X` does not vanish they are a local diffeomorphism, and the generating function of
-an area-preserving `F` becomes a function of `(x, X)`. -/
+/-- The *twist coordinates* $`(x, y) \mapsto (x, X(x, y))` of a map $`F = (X, Y)` of the plane.
+Where the twist $`\partial_y X` does not vanish they are a local diffeomorphism, and the generating
+function of an area-preserving {lean}`F` becomes a function of $`(x, X)`. -/
 def stripTwistCoord (F : ℝ × ℝ → ℝ × ℝ) (q : ℝ × ℝ) : ℝ × ℝ :=
   (q.1, (F q).1)
 
@@ -311,13 +319,14 @@ def stripTwistCoord (F : ℝ × ℝ → ℝ × ℝ) (q : ℝ × ℝ) : ℝ × �
 theorem stripTwistCoord_apply (q : ℝ × ℝ) : stripTwistCoord F q = (q.1, (F q).1) :=
   (rfl)
 
-/-- The twist coordinates are as regular as `F`. -/
+/-- The twist coordinates are as regular as {lean}`F`. -/
 theorem contDiffAt_stripTwistCoord {n : WithTop ℕ∞} {p : ℝ × ℝ} (hF : ContDiffAt ℝ n F p) :
     ContDiffAt ℝ n (stripTwistCoord F) p :=
   contDiffAt_fst.prodMk (contDiffAt_fst.comp p hF)
 
-/-- Where `F` is `C^n`, `n ≠ 0`, and twists, `∂_y X(p) ≠ 0`, the twist coordinates have the
-invertible strict derivative `(u, v) ↦ (u, dX_p (u, v))`, whose determinant is the twist. -/
+/-- Where {lean}`F` is $`C^n`, $`n \ne 0`, and twists, $`\partial_y X(p) \ne 0`, the twist
+coordinates have the invertible strict derivative $`(u, v) \mapsto (u, dX_p(u, v))`, whose
+determinant is the twist. -/
 theorem exists_hasStrictFDerivAt_stripTwistCoord {n : WithTop ℕ∞} {p : ℝ × ℝ}
     (hF : ContDiffAt ℝ n F p) (hn : n ≠ 0) (htwist : (fderiv ℝ F p (0, 1)).1 ≠ 0) :
     ∃ e : (ℝ × ℝ) ≃L[ℝ] ℝ × ℝ, (e : (ℝ × ℝ) →L[ℝ] ℝ × ℝ) =
@@ -334,11 +343,12 @@ theorem exists_hasStrictFDerivAt_stripTwistCoord {n : WithTop ℕ∞} {p : ℝ �
   exact hasStrictFDerivAt_fst.prodMk (hasStrictFDerivAt_fst.comp p
     (hF.hasStrictFDerivAt (hF.differentiableAt hn).hasFDerivAt hn))
 
-/-- **Generating functions through the twist coordinates.** Let `F = (X, Y)` be `C^n`, `n ≠ 0`,
-at `p` and twist there: `∂_y X(p) ≠ 0`. If a function `S` of `(x, y)` has derivative
-`dS_p = a dX_p - b dx`, then any function `S'` of `(x, X)` which agrees with `S` near `p` through
-the twist coordinates `(x, y) ↦ (x, X(x, y))` has derivative `a dX - b dx` at `(x, X(p))`: that is,
-`∂₁ S'(x, X) = -b` and `∂₂ S'(x, X) = a`. -/
+/-- *Generating functions through the twist coordinates.* Let $`F = (X, Y)` be $`C^n`, $`n \ne 0`,
+at {lean}`p` and twist there: $`\partial_y X(p) \ne 0`. If a function {lean}`S` of $`(x, y)` has
+derivative $`dS_p = a \, dX_p - b \, dx`, then any function {lean}`S'` of $`(x, X)` which agrees
+with {lean}`S` near {lean}`p` through the twist coordinates $`(x, y) \mapsto (x, X(x, y))` has
+derivative $`a \, dX - b \, dx` at $`(x, X(p))`: that is, $`\partial_1 S'(x, X) = -b` and
+$`\partial_2 S'(x, X) = a`. -/
 theorem hasFDerivAt_of_eventuallyEq_comp_stripTwistCoord {n : WithTop ℕ∞} {p : ℝ × ℝ}
     (hF : ContDiffAt ℝ n F p) (hn : n ≠ 0) (htwist : (fderiv ℝ F p (0, 1)).1 ≠ 0) {a b : ℝ}
     {S S' : ℝ × ℝ → ℝ}
@@ -375,11 +385,12 @@ theorem hasFDerivAt_of_eventuallyEq_comp_stripTwistCoord {n : WithTop ℕ∞} {p
     ContinuousLinearMap.comp_id] at hSk
   exact hSk.congr_of_eventuallyEq heq
 
-/-- **The generating equations.** Let `F = (X, Y)` be `C²` at every point of the segment from
-`(x, 0)` to `p = (x, y)`, map `(x, 0)` to the line `y = 0`, preserve area at the interior points of
-that segment, and twist at `p`: `∂_y X(p) ≠ 0`. If a function `S'` of `(x, X)` agrees near `p`
-with the generating function of `F` through the twist coordinates `(x, y) ↦ (x, X(x, y))`, then at
-`(x, X(p))` it has derivative `Y(p) dX - y dx`. That is, `∂₁ S'(x, X) = -y` and `∂₂ S'(x, X) = Y`.
+/-- *The generating equations.* Let $`F = (X, Y)` be $`C^2` at every point of the segment from
+$`(x, 0)` to $`p = (x, y)`, map $`(x, 0)` to the line $`y = 0`, preserve area at the interior points
+of that segment, and twist at {lean}`p`: $`\partial_y X(p) \ne 0`. If a function {lean}`S'` of
+$`(x, X)` agrees near {lean}`p` with the generating function of {lean}`F` through the twist
+coordinates $`(x, y) \mapsto (x, X(x, y))`, then at $`(x, X(p))` it has derivative
+$`Y(p) \, dX - y \, dx`. That is, $`\partial_1 S'(x, X) = -y` and $`\partial_2 S'(x, X) = Y`.
 -/
 theorem hasFDerivAt_of_eventuallyEq_stripGeneratingFunction {p : ℝ × ℝ}
     (hF : ∀ t ∈ [[0, p.2]], ContDiffAt ℝ 2 F (p.1, t))
@@ -393,20 +404,22 @@ theorem hasFDerivAt_of_eventuallyEq_stripGeneratingFunction {p : ℝ × ℝ}
 
 /-! ### Affine shears -/
 
-/-- The affine shear `(x, y) ↦ (x + a + c y, y)` has derivative `(u, v) ↦ (u + c v, v)`. -/
+/-- The affine shear $`(x, y) \mapsto (x + a + c y, y)` has derivative
+$`(u, v) \mapsto (u + c v, v)`. -/
 theorem hasFDerivAt_affineShear (a c : ℝ) (q : ℝ × ℝ) :
     HasFDerivAt (fun q : ℝ × ℝ ↦ (q.1 + a + c * q.2, q.2))
       ((ContinuousLinearMap.fst ℝ ℝ ℝ + c • ContinuousLinearMap.snd ℝ ℝ ℝ).prod
         (ContinuousLinearMap.snd ℝ ℝ ℝ)) q :=
   ((hasFDerivAt_fst.add_const a).add (hasFDerivAt_snd.const_mul c)).prodMk hasFDerivAt_snd
 
-/-- The affine shear `(x, y) ↦ (x + a + c y, y)` preserves area. -/
+/-- The affine shear $`(x, y) \mapsto (x + a + c y, y)` preserves area. -/
 theorem det_fderiv_affineShear (a c : ℝ) (q : ℝ × ℝ) :
     (fderiv ℝ (fun q : ℝ × ℝ ↦ (q.1 + a + c * q.2, q.2)) q).det = 1 := by
   rw [(hasFDerivAt_affineShear a c q).fderiv, ContinuousLinearMap.det, LinearMap.det_finTwoProd]
   simp
 
-/-- The generating function of the affine shear `(x, y) ↦ (x + a + c y, y)` is `c y² / 2`. -/
+/-- The generating function of the affine shear $`(x, y) \mapsto (x + a + c y, y)` is $`c y^2 / 2`.
+-/
 theorem stripGeneratingFunction_affineShear (a c : ℝ) (p : ℝ × ℝ) :
     stripGeneratingFunction (fun q : ℝ × ℝ ↦ (q.1 + a + c * q.2, q.2)) p = c * p.2 ^ 2 / 2 := by
   simp only [stripGeneratingFunction_def, (hasFDerivAt_affineShear a c _).fderiv]
@@ -415,10 +428,10 @@ theorem stripGeneratingFunction_affineShear (a c : ℝ) (p : ℝ × ℝ) :
     intervalIntegral.integral_mul_const, integral_id]
   ring
 
-/-- **The generating equations of an affine shear.** For `c ≠ 0`, the function
-`S'(x, X) = (X - x - a)² / (2c)` generates the affine shear `(x, y) ↦ (x + a + c y, y)`: at the
-point `(x, X) = (x, x + a + c y)` its partial derivatives are `∂₁ S' = -y` and `∂₂ S' = y`, the
-second coordinate of the image. -/
+/-- *The generating equations of an affine shear.* For $`c \ne 0`, the function
+$`S'(x, X) = (X - x - a)^2 / (2c)` generates the affine shear $`(x, y) \mapsto (x + a + c y, y)`: at
+the point $`(x, X) = (x, x + a + c y)` its partial derivatives are $`\partial_1 S' = -y` and
+$`\partial_2 S' = y`, the second coordinate of the image. -/
 theorem hasFDerivAt_affineShear_generatingFunction {a c : ℝ} (hc : c ≠ 0) (x y : ℝ) :
     HasFDerivAt (fun z : ℝ × ℝ ↦ (z.2 - z.1 - a) ^ 2 / (2 * c))
       (y • ContinuousLinearMap.snd ℝ ℝ ℝ - y • ContinuousLinearMap.fst ℝ ℝ ℝ)

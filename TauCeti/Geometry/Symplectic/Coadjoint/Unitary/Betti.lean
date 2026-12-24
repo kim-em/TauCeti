@@ -14,88 +14,103 @@ import TauCeti.Data.Finset.Inversions
 import TauCeti.Geometry.Manifold.Morse.BettiNumber
 import TauCeti.GroupTheory.Perm.Poincare
 import TauCeti.GroupTheory.Perm.Rearrangement
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Betti numbers of the coadjoint orbits of `U(n)`
+# Betti numbers of the coadjoint orbits of $`U(n)`
 
-Every coadjoint orbit of the unitary group `U(n) = unitary (Matrix (Fin n) (Fin n) ℂ)` passes
-through a diagonal covector `ν_s = ⟨diag(s), ·⟩`, `s ∈ ℝⁿ` (`TauCeti.unitaryTorusDualInclusion`),
-read on the Lie algebra of `U(n)` through `TauCeti.unitaryLieAlgebraEquiv`. This file computes the
-Betti numbers of the orbit manifold `O_s = U(n) ⧸ U(n)_s` over every division ring `k`, by
-specializing Bott's computation for compact Lie groups
-(`bettiNumber_quotient_stabilizer_coadjointRepresentation_two_mul_eq_ncard` and its companions, in
-the namespace `TauCeti.IsRootPlaneDecomposition`) to `U(n)`. For `θ : Fin n → ℝ` write `N(θ)` for
-the number of pairs `a < b` inverted by `θ`, that is, with `θ b < θ a`.
+Every coadjoint orbit of the unitary group $`U(n)` =
+{forward_lean (ns := TauCeti)}`unitary (Matrix (Fin n) (Fin n) ℂ)` passes through a diagonal
+covector $`\nu_s = \langle\operatorname{diag}(s), \cdot\rangle`, $`s \in \mathbb{R}^n`
+({name}`TauCeti.unitaryTorusDualInclusion`), read on the Lie algebra of $`U(n)` through
+{name}`TauCeti.unitaryLieAlgebraEquiv`. This file computes the Betti numbers of the orbit manifold
+$`O_s = U(n) / U(n)_s` over every division ring $`k`, by specializing Bott's computation for compact
+Lie groups
+({name (full := TauCeti.IsRootPlaneDecomposition.bettiNumber_quotient_stabilizer_coadjointRepresentation_two_mul_eq_ncard)}`bettiNumber_quotient_stabilizer_coadjointRepresentation_two_mul_eq_ncard`
+and its companions, in the namespace {name}`TauCeti.IsRootPlaneDecomposition`) to $`U(n)`. For
+$`\theta` of type {forward_lean (ns := TauCeti)}`Fin n → ℝ` write $`N(\theta)` for the number of
+pairs $`a < b` inverted by $`\theta`, that is, with $`\theta b < \theta a`.
 
-* The Betti number `b_{2j}(O_s; k)` is the number of distinct rearrangements `θ` of `s` with
-  `N(θ) = j`
-  (`TauCeti.bettiNumber_quotient_stabilizer_unitaryTorusDualInclusion_comp_two_mul_eq_ncard`).
-* If the entries of `s` take the distinct values `a` with multiplicities `m_a`, then
-  `(∏_a m_a!) b_j(O_s; k)` is the number of permutations `σ` with `2 N(s ∘ σ) = j`, and the
-  Poincaré polynomial satisfies `(∏_a m_a!) Σ_j b_j(O_s; k) tʲ = Σ_{σ ∈ Sₙ} t^{2 N(s ∘ σ)}`.
-* For `s` with distinct entries the orbit is the full flag manifold `U(n) / T`. If `τ` sorts `s`
-  increasingly, `N(s ∘ σ)` is the number of inversions of `τ⁻¹ σ`, its Coxeter length, so
-  `b_j(U(n) / T; k)` is the number of permutations `σ` with `2 ℓ(σ) = j`, and the Poincaré
-  polynomial is `Σ_{σ ∈ Sₙ} t^{2 ℓ(σ)}`. For `U(3)` it is `1 + 2 t² + 2 t⁴ + t⁶`.
-* The orbit of `s = E_i`, a rank-one diagonal projector, is `ℂPⁿ⁻¹`, with `b_j = 1` for even
-  `j < 2 n` and `b_j = 0` otherwise.
-* In general the orbit `O_s` is a partial flag manifold, and its Poincaré polynomial is the
-  Gaussian multinomial coefficient in `t²`. Listing the distinct entries `a₁ < ⋯ < a_r` of `s`
-  with multiplicities `m_a` and cumulative counts `M_a = #{i | s i ≤ a}`,
-  `Σ_j b_j(O_s; k) tʲ = ∏_a [M_a m_a]_{t²}`, a product of Gaussian binomials.
-* If `s` takes only two values, with `m` entries equal to the smaller one, the orbit is the
-  Grassmannian of `m`-planes in `ℂⁿ`, and its Poincaré polynomial is the Gaussian binomial
-  `[n m]_{t²}`.
+* The Betti number $`b_{2j}(O_s; k)` is the number of distinct rearrangements $`\theta` of $`s` with
+  $`N(\theta) = j`
+  ({forward}`TauCeti.bettiNumber_quotient_stabilizer_unitaryTorusDualInclusion_comp_two_mul_eq_ncard`).
+* If the entries of $`s` take the distinct values $`a` with multiplicities $`m_a`, then
+  $`(\prod_a m_a!)\, b_j(O_s; k)` is the number of permutations $`\sigma` with
+  $`2 N(s \circ \sigma) = j`, and the Poincaré polynomial satisfies
+  $`(\prod_a m_a!) \sum_j b_j(O_s; k) t^j = \sum_{\sigma \in S_n} t^{2 N(s \circ \sigma)}`.
+* For $`s` with distinct entries the orbit is the full flag manifold $`U(n) / T`. If $`\tau` sorts
+  $`s` increasingly, $`N(s \circ \sigma)` is the number of inversions of $`\tau^{-1} \sigma`, its
+  Coxeter length, so $`b_j(U(n) / T; k)` is the number of permutations $`\sigma` with
+  $`2 \mathcal{l}(\sigma) = j`, and the Poincaré polynomial is
+  $`\Sigma_{\sigma \in S_n} t^{2 \mathcal{l}(\sigma)}`. For $`U(3)` it is
+  $`1 + 2 t^2 + 2 t^4 + t^6`.
+* The orbit of $`s = E_i`, a rank-one diagonal projector, is $`\mathbb{C}P^{n-1}`, with $`b_j = 1`
+  for even $`j < 2 n` and $`b_j = 0` otherwise.
+* In general the orbit $`O_s` is a partial flag manifold, and its Poincaré polynomial is the
+  Gaussian multinomial coefficient in $`t^2`. Listing the distinct entries $`a_1 < \cdots < a_r` of
+  $`s` with multiplicities $`m_a` and cumulative counts $`M_a = \#\{i \mid s(i) \le a\}`,
+  $`\sum_j b_j(O_s; k) t^j = \prod_a [M_a m_a]_{t^2}`, a product of Gaussian binomials.
+* If $`s` takes only two values, with $`m` entries equal to the smaller one, the orbit is the
+  Grassmannian of $`m`-planes in $`\mathbb{C}^n`, and its Poincaré polynomial is the Gaussian
+  binomial $`[n m]_{t^2}`.
 
 The odd Betti numbers of every coadjoint orbit vanish
-(`Module.Dual.bettiNumber_quotient_stabilizer_coadjointRepresentation_eq_zero_of_odd`), and the
-answers do not depend on `k`.
+({name}`Module.Dual.bettiNumber_quotient_stabilizer_coadjointRepresentation_eq_zero_of_odd`), and
+the answers do not depend on $`k`.
 
-To apply Bott's theorem we use the root-plane decomposition of the Lie algebra of `U(n)` for the
-trace form `B(X, Y) = Re tr(X Yᴴ)` (`TauCeti.isRootPlaneDecomposition_unitaryGroupTraceForm`). It is
-one over the Lie algebra of the diagonal torus
-(`TauCeti.unitaryGroupTorusLieSubspace_eq_map_lieSubalgebraOfSubgroup`),
-with roots `α_(a b)(i diag(θ)) = θ_a - θ_b`, `a < b`. The form `B` identifies `i diag(s)` with
-`ν_s` (`TauCeti.unitaryGroupTraceForm_symm_unitaryTorusLieMap`). The Weyl group element with
-coordinate permutation `σ` sends `i diag(s)` to `i diag(s ∘ σ⁻¹)`
-(`TauCeti.weylOrbitPoint_eq_unitaryGroupTorusPoint`,
-`TauCeti.unitaryAdjointRepresentation_permutationUnitary_unitaryTorusLieMap`). Finally, for the
-regular element `X = i diag(0, -1, …, -(n - 1))`, the roots with `α(p) α(X) > 0` at
-`p = i diag(θ)` are those of the pairs inverted by `θ`, so the Morse index of the height of `X` at
-`p` is `2 N(θ)`. For injective `s`, `N(s ∘ σ)` is a Coxeter length
-(`TauCeti.card_filter_lt_and_comp_lt_eq_permCoxeterSystem_length`), and the rearrangements of
-`E_i` are the `E_l`, inverting `n - 1 - l` pairs (`Finset.card_univ_inversions_single`). For
-general `s`, MacMahon's theorem `Σ_σ t^{N(s ∘ σ)} = (∏_a m_a!) ∏_a [M_a m_a]_t`
-(`TauCeti.sum_pow_card_inversions_comp`) evaluates the Poincaré polynomial.
+To apply Bott's theorem we use the root-plane decomposition of the Lie algebra of $`U(n)` for the
+trace form $`B(X, Y) = \operatorname{Re} \operatorname{tr}(X Y^{H})`
+({name}`TauCeti.isRootPlaneDecomposition_unitaryGroupTraceForm`). It is one over the Lie algebra of
+the diagonal torus ({name}`TauCeti.unitaryGroupTorusLieSubspace_eq_map_lieSubalgebraOfSubgroup`),
+with roots $`\alpha_{(a b)}(i \operatorname{diag}(\theta)) = \theta_a - \theta_b`, $`a < b`. The
+form $`B` identifies $`i \operatorname{diag}(s)` with $`\nu_s`
+({name}`TauCeti.unitaryGroupTraceForm_symm_unitaryTorusLieMap`). The Weyl group element with
+coordinate permutation $`\sigma` sends $`i \operatorname{diag}(s)` to
+$`i \operatorname{diag}(s \circ \sigma^{-1})`
+({name}`TauCeti.weylOrbitPoint_eq_unitaryGroupTorusPoint`,
+{name}`TauCeti.unitaryAdjointRepresentation_permutationUnitary_unitaryTorusLieMap`). Finally, for
+the regular element $`X = i \operatorname{diag}(0, -1, \ldots, -(n - 1))`, the roots with
+$`\alpha(p) \alpha(X) > 0` at $`p = i \operatorname{diag}(\theta)` are those of the pairs inverted
+by $`\theta`, so the Morse index of the height of $`X` at $`p` is $`2 N(\theta)`. For injective
+$`s`, $`N(s \circ \sigma)` is a Coxeter length
+({name}`TauCeti.card_filter_lt_and_comp_lt_eq_permCoxeterSystem_length`), and the rearrangements of
+$`E_i` are the $`E_l`, inverting $`n - 1 - l` pairs ({name}`Finset.card_univ_inversions_single`).
+For general $`s`, MacMahon's theorem
+$`\Sigma_{\sigma} t^{N(s \circ \sigma)} = (\prod_a m_a!) \prod_a [M_a m_a]_t`
+({name}`TauCeti.sum_pow_card_inversions_comp`) evaluates the Poincaré polynomial.
 
 ## Main results
 
-All declarations are in the namespace `TauCeti`.
+All declarations are in the namespace TauCeti.
 
-* `bettiNumber_quotient_stabilizer_unitaryTorusDualInclusion_comp_two_mul_eq_ncard`:
-  `b_{2j}(O_s)` counts the rearrangements of `s` inverting `j` pairs.
-* `prod_smul_sum_monomial_bettiNumber_unitaryTorusDualInclusion_comp_eq_sum_X_pow`:
-  the Poincaré polynomial of `O_s`.
-* `prod_mul_bettiNumber_quotient_stabilizer_unitaryTorusDualInclusion_comp_eq_ncard`:
-  `(∏_a m_a!) b_j(O_s) = #{σ | 2 N(s ∘ σ) = j}`.
-* `bettiNumber_quotient_stabilizer_unitaryTorusDualInclusion_comp_eq_ncard_of_injective`,
-  `bettiNumber_quotient_stabilizer_unitaryTorusDualInclusion_comp_eq_coeff_of_injective`:
-  the Betti numbers and Poincaré polynomial `Σ_σ t^{2 ℓ(σ)}` of the full flag manifold.
-* `bettiNumber_quotient_stabilizer_unitaryTorusDualInclusion_comp_fin_three`: the full flag
-  manifold of `U(3)` has Poincaré polynomial `1 + 2 t² + 2 t⁴ + t⁶`.
-* `bettiNumber_quotient_stabilizer_unitaryTorusDualInclusion_single_comp`: the Betti
-  numbers of `ℂPⁿ⁻¹`.
-* `bettiNumber_quotient_stabilizer_unitaryTorusDualInclusion_comp_eq_coeff_prod`:
-  the Poincaré polynomial of every orbit is the product `∏_a [M_a m_a]_{t²}` of Gaussian binomials.
-* `bettiNumber_quotient_stabilizer_unitaryTorusDualInclusion_comp_eq_coeff_gaussianBinomial`:
-  the Poincaré polynomial of a Grassmannian orbit is the Gaussian binomial `[n m]_{t²}`.
+* {forward (full := TauCeti.bettiNumber_quotient_stabilizer_unitaryTorusDualInclusion_comp_two_mul_eq_ncard)}`bettiNumber_quotient_stabilizer_unitaryTorusDualInclusion_comp_two_mul_eq_ncard`:
+  $`b_{2j}(O_s)` counts the rearrangements of $`s` inverting $`j` pairs.
+* {forward (full := TauCeti.prod_smul_sum_monomial_bettiNumber_unitaryTorusDualInclusion_comp_eq_sum_X_pow)}`prod_smul_sum_monomial_bettiNumber_unitaryTorusDualInclusion_comp_eq_sum_X_pow`:
+  the Poincaré polynomial of $`O_s`.
+* {forward (full := TauCeti.prod_mul_bettiNumber_quotient_stabilizer_unitaryTorusDualInclusion_comp_eq_ncard)}`prod_mul_bettiNumber_quotient_stabilizer_unitaryTorusDualInclusion_comp_eq_ncard`:
+  $`(\prod_a m_a!)\, b_j(O_s) = \#\{\sigma \mid 2 N(s \circ \sigma) = j\}`.
+* {forward (full := TauCeti.bettiNumber_quotient_stabilizer_unitaryTorusDualInclusion_comp_eq_ncard_of_injective)}`bettiNumber_quotient_stabilizer_unitaryTorusDualInclusion_comp_eq_ncard_of_injective`,
+  {forward (full := TauCeti.bettiNumber_quotient_stabilizer_unitaryTorusDualInclusion_comp_eq_coeff_of_injective)}`bettiNumber_quotient_stabilizer_unitaryTorusDualInclusion_comp_eq_coeff_of_injective`:
+  the Betti numbers and Poincaré polynomial $`\Sigma_{\sigma} t^{2 \mathcal{l}(\sigma)}` of the full
+  flag manifold.
+* {forward (full := TauCeti.bettiNumber_quotient_stabilizer_unitaryTorusDualInclusion_comp_fin_three)}`bettiNumber_quotient_stabilizer_unitaryTorusDualInclusion_comp_fin_three`:
+  the full flag manifold of $`U(3)` has Poincaré polynomial $`1 + 2 t^2 + 2 t^4 + t^6`.
+* {forward (full := TauCeti.bettiNumber_quotient_stabilizer_unitaryTorusDualInclusion_single_comp)}`bettiNumber_quotient_stabilizer_unitaryTorusDualInclusion_single_comp`:
+  the Betti numbers of $`\mathbb{C}P^{n-1}`.
+* {forward (full := TauCeti.bettiNumber_quotient_stabilizer_unitaryTorusDualInclusion_comp_eq_coeff_prod)}`bettiNumber_quotient_stabilizer_unitaryTorusDualInclusion_comp_eq_coeff_prod`:
+  the Poincaré polynomial of every orbit is the product $`\prod_a [M_a m_a]_{t^2}` of Gaussian
+  binomials.
+* {forward (full := TauCeti.bettiNumber_quotient_stabilizer_unitaryTorusDualInclusion_comp_eq_coeff_gaussianBinomial)}`bettiNumber_quotient_stabilizer_unitaryTorusDualInclusion_comp_eq_coeff_gaussianBinomial`:
+  the Poincaré polynomial of a Grassmannian orbit is the Gaussian binomial $`[n m]_{t^2}`.
 
 ## References
 
-* R. Bott, *An application of the Morse theory to the topology of Lie-groups*, Bull. Soc. Math.
+* R. Bott, _An application of the Morse theory to the topology of Lie-groups_, Bull. Soc. Math.
   France 84 (1956), 251–281, Theorem III and Proposition 11.4.
-* M. Audin, *Torus Actions on Symplectic Manifolds*, 2nd ed., Progress in Mathematics 93,
-  Birkhäuser, 2004, Chapter II (coadjoint orbits of `U(n)` and their height functions).
+* M. Audin, _Torus Actions on Symplectic Manifolds_, 2nd ed., Progress in Mathematics 93,
+  Birkhäuser, 2004, Chapter II (coadjoint orbits of $`U(n)` and their height functions).
 -/
 
 public section
@@ -115,7 +130,8 @@ section Fin
 
 variable {n : ℕ}
 
-/-- The regular element `X = i diag(0, -1, …, -(n - 1))` of the Lie algebra of the torus. -/
+/-- The regular element $`X = i \operatorname{diag}(0, -1, \ldots, -(n - 1))` of the Lie algebra of
+the torus. -/
 private abbrev regularPoint (n : ℕ) : unitaryGroupTorusLieSubspace (Fin n) :=
   unitaryGroupTorusPoint fun j : Fin n ↦ -(j : ℝ)
 
@@ -124,8 +140,8 @@ private theorem unitaryGroupRoot_regularPoint_pos (p : {p : Fin n × Fin n // p.
   rw [unitaryGroupRoot_unitaryGroupTorusPoint, neg_sub_neg, sub_pos]
   exact_mod_cast p.property
 
-/-- At `i diag(θ)`, the roots `e_j - e_k`, `j < k`, with the sign they have at the regular
-element are the pairs inverted by `θ`. -/
+/-- At $`i \operatorname{diag}(\theta)`, the roots $`e_j - e_k`, $`j < k`, with the sign they have
+at the regular element are the pairs inverted by {lean}`θ`. -/
 private theorem card_filter_unitaryGroupRoot_mul_regularPoint_pos (θ : Fin n → ℝ) :
     #{p : {p : Fin n × Fin n // p.1 < p.2} |
         0 < unitaryGroupRoot p.val.1 p.val.2 (unitaryGroupTorusPoint θ) *
@@ -135,10 +151,11 @@ private theorem card_filter_unitaryGroupRoot_mul_regularPoint_pos (θ : Fin n �
   refine congrArg Finset.card (Finset.filter_congr fun p _ ↦ and_congr_right fun hp ↦ ?_)
   rw [mul_pos_iff_of_pos_right (by rw [neg_sub_neg, sub_pos]; exact_mod_cast hp), sub_pos]
 
-/-- **Betti numbers of a coadjoint orbit of `U(n)` count rearrangements.** The Betti number
-`b_{2j}(O_s; k)` of the coadjoint orbit of `U(n)` through `⟨diag(s), ·⟩`, over any division ring
-`k`, is the number of distinct rearrangements `θ = s ∘ σ` of `s` that invert exactly `j` pairs
-`a < b`, that is, with `θ b < θ a`. -/
+/-- *Betti numbers of a coadjoint orbit of $`U(n)` count rearrangements.* The Betti number
+$`b_{2j}(O_s; k)` of the coadjoint orbit of $`U(n)` through
+$`\langle\operatorname{diag}(s), \cdot\rangle`, over any division ring {lean}`k`, is the number of
+distinct rearrangements $`\theta = s \circ \sigma` of {lean}`s` that invert exactly {lean}`j` pairs
+$`a < b`, that is, with $`\theta b < \theta a`. -/
 theorem bettiNumber_quotient_stabilizer_unitaryTorusDualInclusion_comp_two_mul_eq_ncard
     (k : Type) [DivisionRing k] (s : Fin n → ℝ) (j : ℕ) :
     bettiNumber k (unitary (Matrix (Fin n) (Fin n) ℂ) ⧸
@@ -167,11 +184,13 @@ theorem bettiNumber_quotient_stabilizer_unitaryTorusDualInclusion_comp_two_mul_e
   · rintro ⟨θ, ⟨⟨σ, rfl⟩, hθ⟩, rfl⟩
     exact ⟨⟨σ, rfl⟩, by rwa [card_filter_unitaryGroupRoot_mul_regularPoint_pos]⟩
 
-/-- **The Poincaré polynomial of a coadjoint orbit of `U(n)`.** If the entries of `s ∈ ℝⁿ` take
-the distinct values `a` with multiplicities `m_a`, the Poincaré polynomial `Σ_j b_j(O_s; k) tʲ` of
-the coadjoint orbit of `U(n)` through `⟨diag(s), ·⟩`, multiplied by `∏_a m_a!`, is
-`Σ_σ t^{2 N(s ∘ σ)}`, where `N(θ)` is the number of pairs `a < b` with `θ b < θ a`. The sum over
-`j` runs up to the dimension of the orbit, above which the Betti numbers vanish. -/
+/-- *The Poincaré polynomial of a coadjoint orbit of $`U(n)`.* If the entries of
+$`s \in \mathbb{R}^n` take the distinct values $`a` with multiplicities $`m_a`, the Poincaré
+polynomial $`\sum_j b_j(O_s; k) t^j` of the coadjoint orbit of $`U(n)` through
+$`\langle\operatorname{diag}(s), \cdot\rangle`, multiplied by $`\prod_a m_a!`, is
+$`\Sigma_{\sigma} t^{2 N(s \circ \sigma)}`, where $`N(\theta)` is the number of pairs $`a < b` with
+$`\theta b < \theta a`. The sum over $`j` runs up to the dimension of the orbit, above which the
+Betti numbers vanish. -/
 theorem prod_smul_sum_monomial_bettiNumber_unitaryTorusDualInclusion_comp_eq_sum_X_pow
     (k : Type) [DivisionRing k] (s : Fin n → ℝ) :
     (∏ a ∈ Finset.univ.image s, (Fintype.card {i // s i = a}).factorial) •
@@ -205,11 +224,12 @@ theorem prod_smul_sum_monomial_bettiNumber_unitaryTorusDualInclusion_comp_eq_sum
       card_filter_unitaryGroupRoot_mul_regularPoint_pos]
     simp [E]
 
-/-- **Betti numbers of a coadjoint orbit of `U(n)` from the symmetric group.** If the entries of
-`s ∈ ℝⁿ` take the distinct values `a` with multiplicities `m_a`, then the Betti number
-`b_j(O_s; k)` of the coadjoint orbit of `U(n)` through `⟨diag(s), ·⟩`, multiplied by `∏_a m_a!`, is
-the number of permutations `σ` such that `s ∘ σ` inverts exactly `j / 2` pairs `a < b`, and there
-are none for odd `j`. -/
+/-- *Betti numbers of a coadjoint orbit of $`U(n)` from the symmetric group.* If the entries of
+$`s \in \mathbb{R}^n` take the distinct values $`a` with multiplicities $`m_a`, then the Betti
+number $`b_j(O_s; k)` of the coadjoint orbit of $`U(n)` through
+$`\langle\operatorname{diag}(s), \cdot\rangle`, multiplied by $`\prod_a m_a!`, is the number of
+permutations $`\sigma` such that $`s \circ \sigma` inverts exactly $`j / 2` pairs $`a < b`, and
+there are none for odd {lean}`j`. -/
 theorem prod_mul_bettiNumber_quotient_stabilizer_unitaryTorusDualInclusion_comp_eq_ncard
     (k : Type) [DivisionRing k] (s : Fin n → ℝ) (j : ℕ) :
     (∏ a ∈ Finset.univ.image s, (Fintype.card {i // s i = a}).factorial) *
@@ -233,10 +253,11 @@ theorem prod_mul_bettiNumber_quotient_stabilizer_unitaryTorusDualInclusion_comp_
     rw [Finset.mem_range, not_lt, Nat.succ_le_iff] at hj
     rw [bettiNumber_eq_zero_of_finrank_lt _ 𝓘(ℝ, _) k hj, mul_zero]
 
-/-- **Betti numbers of the full flag manifold of `U(n)`.** For `s ∈ ℝⁿ` with distinct entries,
-the coadjoint orbit of `U(n)` through `⟨diag(s), ·⟩` is the full flag manifold `U(n) / T`, and its
-Betti number `b_j(U(n) / T; k)` is the number of permutations whose Coxeter length, the number of
-inversions, is `j / 2`; there are none for odd `j`. -/
+/-- *Betti numbers of the full flag manifold of $`U(n)`.* For $`s \in \mathbb{R}^n` with distinct
+entries, the coadjoint orbit of $`U(n)` through $`\langle\operatorname{diag}(s), \cdot\rangle` is
+the full flag manifold $`U(n) / T`, and its Betti number $`b_j(U(n) / T; k)` is the number of
+permutations whose Coxeter length, the number of inversions, is $`j / 2`; there are none for odd
+{lean}`j`. -/
 theorem bettiNumber_quotient_stabilizer_unitaryTorusDualInclusion_comp_eq_ncard_of_injective
     (k : Type) [DivisionRing k] {s : Fin n → ℝ} (hs : Function.Injective s) (j : ℕ) :
     bettiNumber k (unitary (Matrix (Fin n) (Fin n) ℂ) ⧸
@@ -259,10 +280,10 @@ theorem bettiNumber_quotient_stabilizer_unitaryTorusDualInclusion_comp_eq_ncard_
   exact ⟨fun ⟨_, hσ, hρ⟩ ↦ hρ ▸ hσ, fun hρ ↦ ⟨Tuple.sort s * ρ, by rwa [inv_mul_cancel_left],
     inv_mul_cancel_left _ _⟩⟩
 
-/-- **The Poincaré polynomial of the full flag manifold of `U(n)`.** For `s ∈ ℝⁿ` with distinct
-entries, the Betti numbers of the full flag manifold `U(n) / T`, the coadjoint orbit of `U(n)`
-through `⟨diag(s), ·⟩`, are the coefficients of `Σ_{σ ∈ Sₙ} t^{2 ℓ(σ)}`, with `ℓ` the Coxeter
-length. -/
+/-- *The Poincaré polynomial of the full flag manifold of $`U(n)`.* For $`s \in \mathbb{R}^n` with
+distinct entries, the Betti numbers of the full flag manifold $`U(n) / T`, the coadjoint orbit of
+$`U(n)` through $`\langle\operatorname{diag}(s), \cdot\rangle`, are the coefficients of
+$`\Sigma_{\sigma \in S_n} t^{2 \mathcal{l}(\sigma)}`, with $`\mathcal{l}` the Coxeter length. -/
 theorem bettiNumber_quotient_stabilizer_unitaryTorusDualInclusion_comp_eq_coeff_of_injective
     (k : Type) [DivisionRing k] {s : Fin n → ℝ} (hs : Function.Injective s) (j : ℕ) :
     bettiNumber k (unitary (Matrix (Fin n) (Fin n) ℂ) ⧸
@@ -275,9 +296,10 @@ theorem bettiNumber_quotient_stabilizer_unitaryTorusDualInclusion_comp_eq_coeff_
     finsetSum_coeff, Set.ncard_eq_toFinset_card', Set.toFinset_ofPred, Finset.card_filter]
   exact Finset.sum_congr rfl fun σ _ ↦ by simp only [coeff_X_pow, eq_comm]
 
-/-- **The Poincaré polynomial of the full flag manifold of `U(3)` is `1 + 2 t² + 2 t⁴ + t⁶`.** For
-`s ∈ ℝ³` with distinct entries, the Betti numbers of the coadjoint orbit of `U(3)` through
-`⟨diag(s), ·⟩` are the coefficients of `1 + 2 t² + 2 t⁴ + t⁶`, over any division ring. -/
+/-- *The Poincaré polynomial of the full flag manifold of $`U(3)` is $`1 + 2 t^2 + 2 t^4 + t^6`.*
+For $`s \in \mathbb{R}^3` with distinct entries, the Betti numbers of the coadjoint orbit of $`U(3)`
+through $`\langle\operatorname{diag}(s), \cdot\rangle` are the coefficients of
+$`1 + 2 t^2 + 2 t^4 + t^6`, over any division ring. -/
 theorem bettiNumber_quotient_stabilizer_unitaryTorusDualInclusion_comp_fin_three
     (k : Type) [DivisionRing k] {s : Fin 3 → ℝ} (hs : Function.Injective s) (j : ℕ) :
     bettiNumber k (unitary (Matrix (Fin 3) (Fin 3) ℂ) ⧸
@@ -293,9 +315,10 @@ theorem bettiNumber_quotient_stabilizer_unitaryTorusDualInclusion_comp_fin_three
   simp [Finset.prod_Icc_succ_top, Finset.sum_range_succ]
   ring
 
-/-- **The Betti numbers of `ℂPⁿ⁻¹`.** The coadjoint orbit of `U(n)` through the covector
-`⟨E_(i i), ·⟩` of a rank-one diagonal projector, the complex projective space `ℂPⁿ⁻¹`, has Betti
-number `b_j = 1` for even `j < 2 n` and `b_j = 0` otherwise, over any division ring. -/
+/-- *The Betti numbers of $`\mathbb{C}P^{n-1}`.* The coadjoint orbit of $`U(n)` through the covector
+$`\langle E_{i i}, \cdot\rangle` of a rank-one diagonal projector, the complex projective space
+$`\mathbb{C}P^{n-1}`, has Betti number $`b_j = 1` for even $`j < 2 n` and $`b_j = 0` otherwise, over
+any division ring. -/
 theorem bettiNumber_quotient_stabilizer_unitaryTorusDualInclusion_single_comp
     (k : Type) [DivisionRing k] (i : Fin n) (j : ℕ) :
     bettiNumber k (unitary (Matrix (Fin n) (Fin n) ℂ) ⧸
@@ -331,11 +354,12 @@ theorem bettiNumber_quotient_stabilizer_unitaryTorusDualInclusion_single_comp
   · rw [ite_eq_right fun h ↦ (Nat.not_even_iff_odd.mpr hj) h.1]
     exact Module.Dual.bettiNumber_quotient_stabilizer_coadjointRepresentation_eq_zero_of_odd _ k hj
 
-/-- **The Poincaré polynomial of a coadjoint orbit of `U(n)` is a Gaussian multinomial
-coefficient.** If the entries of `s ∈ ℝⁿ` take the distinct values `a` with multiplicities
-`m_a = #{i | s i = a}`, and `M_a = #{i | s i ≤ a}` entries are at most `a`, then the Betti
-numbers of the coadjoint orbit of `U(n)` through `⟨diag(s), ·⟩`, a partial flag manifold, are the
-coefficients of the product of Gaussian binomials `∏_a [M_a m_a]_{t²}`, over any division ring. -/
+/-- *The Poincaré polynomial of a coadjoint orbit of $`U(n)` is a Gaussian multinomial coefficient.*
+If the entries of $`s \in \mathbb{R}^n` take the distinct values $`a` with multiplicities
+$`m_a = \#\{i \mid s(i) = a\}`, and $`M_a = \#\{i \mid s(i) \le a\}` entries are at most $`a`, then
+the Betti numbers of the coadjoint orbit of $`U(n)` through
+$`\langle\operatorname{diag}(s), \cdot\rangle`, a partial flag manifold, are the coefficients of the
+product of Gaussian binomials $`\prod_a [M_a m_a]_{t^2}`, over any division ring. -/
 theorem bettiNumber_quotient_stabilizer_unitaryTorusDualInclusion_comp_eq_coeff_prod
     (k : Type) [DivisionRing k] (s : Fin n → ℝ) (j : ℕ) :
     bettiNumber k (unitary (Matrix (Fin n) (Fin n) ℂ) ⧸
@@ -363,10 +387,11 @@ theorem bettiNumber_quotient_stabilizer_unitaryTorusDualInclusion_comp_eq_coeff_
     rw [not_lt, Nat.succ_le_iff] at hj
     exact bettiNumber_eq_zero_of_finrank_lt _ 𝓘(ℝ, _) k hj
 
-/-- **The Poincaré polynomial of a Grassmannian is a Gaussian binomial.** If every entry of
-`s ∈ ℝⁿ` is `a` or `b`, the coadjoint orbit of `U(n)` through `⟨diag(s), ·⟩` is the Grassmannian
-of `m`-planes in `ℂⁿ`, for `m = #{i | s i = a}`, and its Betti numbers are the coefficients of the
-Gaussian binomial `[n m]_{t²}`, over any division ring. -/
+/-- *The Poincaré polynomial of a Grassmannian is a Gaussian binomial.* If every entry of
+$`s \in \mathbb{R}^n` is {lean}`a` or {lean}`b`, the coadjoint orbit of $`U(n)` through
+$`\langle\operatorname{diag}(s), \cdot\rangle` is the Grassmannian of $`m`-planes in
+$`\mathbb{C}^n`, for $`m` = {lean}`#{i | s i = a}`, and its Betti numbers are the coefficients of
+the Gaussian binomial $`[n m]_{t^2}`, over any division ring. -/
 theorem bettiNumber_quotient_stabilizer_unitaryTorusDualInclusion_comp_eq_coeff_gaussianBinomial
     (k : Type) [DivisionRing k] {s : Fin n → ℝ} {a b : ℝ} (hs : ∀ i, s i = a ∨ s i = b)
     (j : ℕ) :

@@ -9,46 +9,56 @@ public import TauCeti.Geometry.Manifold.Morse.Sphere.Hessian
 public import TauCeti.Geometry.Symplectic.Coadjoint.Sphere
 
 import TauCeti.Geometry.Manifold.Morse.ScalarComposition
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Height functions on the coadjoint spheres of `SO(3)`
+# Height functions on the coadjoint spheres of $`\operatorname{SO}(3)`
 
-Identify `so(3)` with `ℝ³` by the hat map `ξ ↦ ξ̂` (`TauCeti.soThreeEquiv`), with bracket the cross
-product, and `so(3)*` with `ℝ³` by the dot product, `ν_n(ξ̂) = n ⬝ ξ` (`TauCeti.soThreeDualEquiv`).
-Normalize the invariant inner product `B` of `so(3)` to the dot product under the hat map,
-`B(ξ̂, η̂) = ξ ⬝ η`; it identifies `so(3)` with `so(3)*`, and `ν_n(X) = B(n̂, X)`. The coadjoint
-orbit of radius `r` is parametrized by the unit sphere `S² ⊂ ℝ³` through `x ↦ r x`, with moment map
-`x ↦ ν_{r x}` and KKS form `r σ` (`TauCeti.isMomentMap_sphereRotationAction`,
-`TauCeti.mul_eval₂_sphereAreaForm_sphereRotationAction`). The height function of `X ∈ so(3)` on
-this orbit is
+Identify $`\operatorname{so}(3)` with $`\mathbb{R}^3` by the hat map $`\xi \mapsto \hat{\xi}`
+({name}`TauCeti.soThreeEquiv`), with bracket the cross product, and $`\operatorname{so}(3)^*` with
+$`\mathbb{R}^3` by the dot product, $`\nu_n(\hat{\xi}) = n \cdot \xi`
+({name}`TauCeti.soThreeDualEquiv`). Normalize the invariant inner product $`B` of
+$`\operatorname{so}(3)` to the dot product under the hat map,
+$`B(\hat{\xi}, \hat{\eta}) = \xi \cdot \eta`; it identifies $`\operatorname{so}(3)` with
+$`\operatorname{so}(3)^*`, and $`\nu_n(X) = B(\hat{n}, X)`. The coadjoint orbit of radius $`r` is
+parametrized by the unit sphere $`S^2 \subset \mathbb{R}^3` through $`x \mapsto r x`, with moment
+map $`x \mapsto \nu_{r x}` and KKS form $`r \sigma`
+({name}`TauCeti.isMomentMap_sphereRotationAction`,
+{name}`TauCeti.mul_eval₂_sphereAreaForm_sphereRotationAction`). The height function of
+$`X \in so(3)` on this orbit is
 
-`f_X(x) = ν_{r x}(X) = B(r x̂, X)`.
+$`f_X(x) = \nu_{r x}(X) = B(r \hat{x}, X)`.
 
-Let `Z` be a unit vector, so that `Ẑ` generates the rotations about `Z`, of period `2π`, and let
-`X = a Ẑ`. Then `f_X(x) = r a ⟪x, Z⟫` is `r a` times the height function `x ↦ ⟪x, Z⟫` of the
-sphere (`TauCeti.soThreeDualEquiv_smul_apply_soThreeEquiv_smul`). Hence, for `r a ≠ 0`:
+Let $`Z` be a unit vector, so that $`\hat{Z}` generates the rotations about $`Z`, of period $`2\pi`,
+and let $`X = a \hat{Z}`. Then $`f_X(x) = r a \langle x, Z \rangle` is $`r a` times the height
+function $`x \mapsto \langle x, Z \rangle` of the sphere
+({forward}`TauCeti.soThreeDualEquiv_smul_apply_soThreeEquiv_smul`). Hence, for $`r a \ne 0`:
 
-* the critical points of `f_X` are the poles `±Z`, which parametrize the points `p = ± r Z` of the
-  orbit (`TauCeti.criticalPoints_soThreeDualEquiv_smul_apply_soThreeEquiv_smul`);
-* at the critical point `x`, the critical Hessian of `f_X` is `-r a ⟪x, Z⟫` times the inner
-  product of tangent vectors read in `ℝ³`
-  (`TauCeti.criticalHessian_soThreeDualEquiv_smul_apply_soThreeEquiv_smul`);
-* in particular, at `p = r Z`, `Hess = -(a / r) B` on the tangent plane of the orbit,
-  whose tangent vectors are the images `r v` of the tangent vectors `v` of `S²` read in `ℝ³`
-  (`TauCeti.criticalHessian_soThreeDualEquiv_smul_apply_soThreeEquiv_smul_self`);
-* `f_X` is a Morse function, and its Morse index is `2` at the maximum and `0` at the minimum:
-  at `Z` it is `2` when `r a > 0` and `0` otherwise, and at `-Z` it is `2` when `r a < 0` and `0`
-  otherwise, which also covers the constant case `r a = 0`
-  (`TauCeti.manifoldMorseIndex_soThreeDualEquiv_smul_apply_soThreeEquiv_smul_self`,
-  `TauCeti.manifoldMorseIndex_soThreeDualEquiv_smul_apply_soThreeEquiv_smul_neg`).
+* the critical points of $`f_X` are the poles $`\pm Z`, which parametrize the points $`p = \pm r Z`
+  of the orbit ({forward}`TauCeti.criticalPoints_soThreeDualEquiv_smul_apply_soThreeEquiv_smul`);
+* at the critical point $`x`, the critical Hessian of $`f_X` is $`-r a \langle x, Z \rangle` times
+  the inner product of tangent vectors read in $`\mathbb{R}^3`
+  ({forward}`TauCeti.criticalHessian_soThreeDualEquiv_smul_apply_soThreeEquiv_smul`);
+* in particular, at $`p = r Z`, $`\operatorname{Hess} = -(a / r) B` on the tangent plane of the
+  orbit, whose tangent vectors are the images $`r v` of the tangent vectors $`v` of $`S^2` read in
+  $`\mathbb{R}^3`
+  ({forward}`TauCeti.criticalHessian_soThreeDualEquiv_smul_apply_soThreeEquiv_smul_self`);
+* $`f_X` is a Morse function, and its Morse index is $`2` at the maximum and $`0` at the minimum: at
+  $`Z` it is $`2` when $`r a > 0` and $`0` otherwise, and at $`-Z` it is $`2` when $`r a < 0` and
+  $`0` otherwise, which also covers the constant case $`r a = 0`
+  ({forward}`TauCeti.manifoldMorseIndex_soThreeDualEquiv_smul_apply_soThreeEquiv_smul_self`,
+  {forward}`TauCeti.manifoldMorseIndex_soThreeDualEquiv_smul_apply_soThreeEquiv_smul_neg`).
 
-This is the rank-one case of the root-plane Hessian formula `Hess_p(f_X) = -α(X) B / α(p)` on the
-real root plane of a coadjoint orbit: for `p = r Z` and the positive root of the torus generated by
-`Ẑ`, `α(X) / α(p) = a / r`.
+This is the rank-one case of the root-plane Hessian formula
+$`\operatorname{Hess}_p(f_X) = -\alpha(X) B / \alpha(p)` on the real root plane of a coadjoint
+orbit: for $`p = r Z` and the positive root of the torus generated by $`\hat{Z}`,
+$`\alpha(X) / \alpha(p) = a / r`.
 
 ## References
 
-* A. A. Kirillov, *Lectures on the Orbit Method*, Graduate Studies in Mathematics 64, AMS, 2004,
+* A. A. Kirillov, _Lectures on the Orbit Method_, Graduate Studies in Mathematics 64, AMS, 2004,
   Section 1.2.
 -/
 
@@ -70,8 +80,8 @@ local notation "S²" => sphere (0 : ℝ³) 1
 /-- The inclusion of the unit sphere into `ℝ³`. -/
 local notation "ι" => ((↑) : S² → ℝ³)
 
-/-- The height of `X = a Ẑ` on the coadjoint sphere of radius `r`, at the point `r x`, is `r a`
-times the height `⟪x, Z⟫` of the unit sphere. -/
+/-- The height of $`X = a \hat{Z}` on the coadjoint sphere of radius {lean}`r`, at the point $`r x`,
+is $`r a` times the height $`\langle x, Z \rangle` of the unit sphere. -/
 theorem soThreeDualEquiv_smul_apply_soThreeEquiv_smul (r a : ℝ) (Z x : S²) :
     soThreeDualEquiv ℝ (r • ofLp (x : ℝ³)) (soThreeEquiv ℝ (a • ofLp (Z : ℝ³))) =
       r * a * sphereHeight Z x := by
@@ -80,16 +90,16 @@ theorem soThreeDualEquiv_smul_apply_soThreeEquiv_smul (r a : ℝ) (Z x : S²) :
     smul_eq_mul]
   ring
 
-/-- The height of `X = a Ẑ` on the coadjoint sphere of radius `r`, as a function on `S²`, is the
-height function of the unit sphere in the direction `Z`, rescaled by `r a`. -/
+/-- The height of $`X = a \hat{Z}` on the coadjoint sphere of radius {lean}`r`, as a function on
+$`S^2`, is the height function of the unit sphere in the direction {lean}`Z`, rescaled by $`r a`. -/
 private theorem soThreeDualEquiv_smul_apply_soThreeEquiv_smul_eq_comp (r a : ℝ) (Z : S²) :
     (fun x : S² ↦ soThreeDualEquiv ℝ (r • ofLp (x : ℝ³)) (soThreeEquiv ℝ (a • ofLp (Z : ℝ³)))) =
       (fun t ↦ r * a * t) ∘ sphereHeight Z :=
   funext fun x ↦ soThreeDualEquiv_smul_apply_soThreeEquiv_smul r a Z x
 
-/-- **The critical points of a height on a coadjoint sphere of `SO(3)`.** For `r a ≠ 0`, the
-height of `X = a Ẑ` on the coadjoint sphere of radius `r` has exactly the two critical points
-`±Z`, which parametrize the points `± r Z` of the orbit. -/
+/-- *The critical points of a height on a coadjoint sphere of $`\operatorname{SO}(3)`.* For
+$`r a \ne 0`, the height of $`X = a \hat{Z}` on the coadjoint sphere of radius {lean}`r` has exactly
+the two critical points $`\pm Z`, which parametrize the points $`\pm r Z` of the orbit. -/
 theorem criticalPoints_soThreeDualEquiv_smul_apply_soThreeEquiv_smul {r a : ℝ} (hra : r * a ≠ 0)
     (Z : S²) :
     criticalPoints (𝓡 2)
@@ -98,9 +108,10 @@ theorem criticalPoints_soThreeDualEquiv_smul_apply_soThreeEquiv_smul {r a : ℝ}
   rw [soThreeDualEquiv_smul_apply_soThreeEquiv_smul_eq_comp]
   exact criticalPoints_mul_sphereHeight hra Z
 
-/-- **The Hessian of a height on a coadjoint sphere of `SO(3)`.** At a critical point `x = ±Z` of
-the height of `X = a Ẑ` on the coadjoint sphere of radius `r`, the critical Hessian is
-`-r a ⟪x, Z⟫` times the inner product of tangent vectors read in `ℝ³`. -/
+/-- *The Hessian of a height on a coadjoint sphere of $`\operatorname{SO}(3)`.* At a critical point
+$`x = \pm Z` of the height of $`X = a \hat{Z}` on the coadjoint sphere of radius {lean}`r`, the
+critical Hessian is $`-r a \langle x, Z \rangle` times the inner product of tangent vectors read in
+$`\mathbb{R}^3`. -/
 theorem criticalHessian_soThreeDualEquiv_smul_apply_soThreeEquiv_smul (r a : ℝ) {Z x : S²}
     (hx : x ∈ criticalPoints (𝓡 2) (sphereHeight Z)) (v w : TangentSpace (𝓡 2) x) :
     criticalHessian (𝓡 2)
@@ -110,10 +121,11 @@ theorem criticalHessian_soThreeDualEquiv_smul_apply_soThreeEquiv_smul (r a : ℝ
   rw [soThreeDualEquiv_smul_apply_soThreeEquiv_smul_eq_comp]
   exact criticalHessian_mul_sphereHeight (r * a) hx v w
 
-/-- **The Hessian `-aB/r` at the top of a coadjoint sphere of `SO(3)`.** On the coadjoint sphere of
-radius `r`, at `p = r Z`, the critical Hessian of the height of `X = a Ẑ` is `-(a / r) B` on
-the tangent plane of the orbit: a tangent vector `v` of `S²` at `Z` is the tangent vector `r v` of
-the orbit, read in `ℝ³ ≅ so(3)`, and `B` is the dot product. For `r = 0` both sides vanish. -/
+/-- *The Hessian $`-aB/r` at the top of a coadjoint sphere of $`\operatorname{SO}(3)`.* On the
+coadjoint sphere of radius {lean}`r`, at $`p = r Z`, the critical Hessian of the height of
+$`X = a \hat{Z}` is $`-(a / r) B` on the tangent plane of the orbit: a tangent vector {lean}`v` of
+$`S^2` at {lean}`Z` is the tangent vector $`r v` of the orbit, read in $`\mathbb{R}^3 \cong so(3)`,
+and $`B` is the dot product. For $`r = 0` both sides vanish. -/
 theorem criticalHessian_soThreeDualEquiv_smul_apply_soThreeEquiv_smul_self (r a : ℝ) (Z : S²)
     (v w : TangentSpace (𝓡 2) Z) :
     criticalHessian (𝓡 2)
@@ -127,8 +139,8 @@ theorem criticalHessian_soThreeDualEquiv_smul_apply_soThreeEquiv_smul_self (r a 
   · simp
   · field_simp
 
-/-- For `r a ≠ 0`, the height of `X = a Ẑ` on the coadjoint sphere of radius `r` is a Morse
-function. -/
+/-- For $`r a \ne 0`, the height of $`X = a \hat{Z}` on the coadjoint sphere of radius {lean}`r` is
+a Morse function. -/
 theorem isMorse_soThreeDualEquiv_smul_apply_soThreeEquiv_smul {r a : ℝ} (hra : r * a ≠ 0)
     (Z : S²) :
     IsMorse (𝓡 2)
@@ -136,8 +148,8 @@ theorem isMorse_soThreeDualEquiv_smul_apply_soThreeEquiv_smul {r a : ℝ} (hra :
   rw [soThreeDualEquiv_smul_apply_soThreeEquiv_smul_eq_comp]
   exact (isMorse_sphereHeight Z).const_smul hra
 
-/-- The Morse index of the height of `X = a Ẑ` on the coadjoint sphere of radius `r` at `Z` is
-`2` when `r a > 0`, where `Z` is the maximum, and `0` otherwise. -/
+/-- The Morse index of the height of $`X = a \hat{Z}` on the coadjoint sphere of radius {lean}`r` at
+{lean}`Z` is $`2` when $`r a > 0`, where {lean}`Z` is the maximum, and $`0` otherwise. -/
 theorem manifoldMorseIndex_soThreeDualEquiv_smul_apply_soThreeEquiv_smul_self (r a : ℝ)
     (Z : S²) :
     manifoldMorseIndex (𝓡 2)
@@ -148,8 +160,8 @@ theorem manifoldMorseIndex_soThreeDualEquiv_smul_apply_soThreeEquiv_smul_self (r
   exact (manifoldMorseIndex_mul_sphereHeight (r * a) (by simp)).trans
     (by rw [sphereHeight_self, mul_one])
 
-/-- The Morse index of the height of `X = a Ẑ` on the coadjoint sphere of radius `r` at `-Z` is
-`2` when `r a < 0`, where `-Z` is the maximum, and `0` otherwise. -/
+/-- The Morse index of the height of $`X = a \hat{Z}` on the coadjoint sphere of radius {lean}`r` at
+$`-Z` is $`2` when $`r a < 0`, where $`-Z` is the maximum, and $`0` otherwise. -/
 theorem manifoldMorseIndex_soThreeDualEquiv_smul_apply_soThreeEquiv_smul_neg (r a : ℝ)
     (Z : S²) :
     manifoldMorseIndex (𝓡 2)

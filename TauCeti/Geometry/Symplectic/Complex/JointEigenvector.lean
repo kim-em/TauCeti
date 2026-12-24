@@ -10,19 +10,23 @@ public import TauCeti.Geometry.Symplectic.AlmostComplex
 import Mathlib.Analysis.Complex.Polynomial.Basic
 import TauCeti.Geometry.Symplectic.Complex.Module.Hom
 import TauCeti.LinearAlgebra.Eigenspace.JointEigenvector.Exists
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Joint eigenvectors of commuting complex-linear maps
 
-An almost complex structure `J` on a finite-dimensional real space `V` makes `V` a complex vector
-space (`TauCeti.AlmostComplexStructure.complexModule`), and real-linear maps commuting with `J`
-are then `ℂ`-linear. Since `ℂ` is algebraically closed, a pairwise commuting family of such maps
-on a nonzero `V` has a joint eigenvector. This file states the result in real terms, without the
-induced complex module: the eigenvalue `c` acts as `c.re + c.im J`.
+An almost complex structure $`J` on a finite-dimensional real space $`V` makes $`V` a complex vector
+space ({name}`TauCeti.AlmostComplexStructure.complexModule`), and real-linear maps commuting with
+$`J` are then $`\mathbb{C}`-linear. Since $`\mathbb{C}` is algebraically closed, a pairwise
+commuting family of such maps on a nonzero $`V` has a joint eigenvector. This file states the result
+in real terms, without the induced complex module: the eigenvalue $`c` acts as
+$`\operatorname{Re}(c) + \operatorname{Im}(c) J`.
 
 ## Main results
 
-* `TauCeti.AlmostComplexStructure.exists_jointEigenvector_of_pairwise_commute`: commuting
+* {forward}`TauCeti.AlmostComplexStructure.exists_jointEigenvector_of_pairwise_commute`: commuting
   complex-linear maps have a joint eigenvector in the induced complex structure.
 -/
 
@@ -34,10 +38,11 @@ namespace AlmostComplexStructure
 
 variable {V : Type*} [AddCommGroup V] [Module ℝ V]
 
-/-- **Joint eigenvectors of commuting complex-linear maps.** A pairwise commuting family of
-real-linear maps, complex linear for an almost complex structure `J` on a nonzero
-finite-dimensional space, has a joint eigenvector for the induced complex scalars: a nonzero `v`
-with `f i v = (c i) v = (c i).re v + (c i).im J v` for every `i`. -/
+/-- *Joint eigenvectors of commuting complex-linear maps.* A pairwise commuting family of
+real-linear maps, complex linear for an almost complex structure {lean}`J` on a nonzero
+finite-dimensional space, has a joint eigenvector for the induced complex scalars: a nonzero $`v`
+with $`f(i)(v) = c(i) v = \operatorname{Re}(c(i)) v + \operatorname{Im}(c(i)) J(v)` for every $`i`.
+-/
 theorem exists_jointEigenvector_of_pairwise_commute [FiniteDimensional ℝ V] [Nontrivial V]
     (J : AlmostComplexStructure V) {ι : Type*} (f : ι → V →ₗ[ℝ] V)
     (hcomm : Pairwise fun i j ↦ Commute (f i) (f j)) (hJ : ∀ i, IsComplexLinearMap J J (f i)) :

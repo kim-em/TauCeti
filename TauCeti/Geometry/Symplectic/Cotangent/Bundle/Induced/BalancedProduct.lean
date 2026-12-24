@@ -13,95 +13,109 @@ import TauCeti.Geometry.Lie.Adjoint.Representation.Coadjoint.Basic
 import TauCeti.Geometry.Lie.FundamentalVectorField.Coadjoint
 import TauCeti.Geometry.Manifold.GroupAction.BalancedProduct
 import TauCeti.Geometry.Manifold.MFDeriv.ContinuousLinearMap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Symplectic induction: the induced form on `G ×_K N`
+# Symplectic induction: the induced form on $`G \times_K N`
 
-Let `G` be a finite-dimensional real Lie group with Lie algebra `𝔤`, let `K` be a closed subgroup
-with Lie algebra `𝔨` and inclusion `ι : 𝔨 → 𝔤`, and let `K` act smoothly on a manifold `N` carrying
-a two-form `σ`. Let `f : N → 𝔤*` be a smooth map which is `K`-equivariant,
-`f (k • n) = Ad*_k (f n)`, and whose restriction `n ↦ f n ∘ ι` to `𝔨` is a moment map of the action
-of `K` on `(N, σ)`, and let `σ` be `K`-invariant. On `G × N`,
-`TauCeti.CotangentBundle.inducedForm` is the two-form `Ω = -d⟨f, θ⟩ + pr₂^* σ`, where `θ` is the
-left Maurer–Cartan form. This file shows that `Ω` descends to the balanced product
+Let $`G` be a finite-dimensional real Lie group with Lie algebra $`\mathfrak{g}`, let $`K` be a
+closed subgroup with Lie algebra $`\mathfrak{k}` and inclusion
+$`\iota : \mathfrak{k} \to \mathfrak{g}`, and let $`K` act smoothly on a manifold $`N` carrying a
+two-form $`\sigma`. Let $`f : N \to \mathfrak{g}^*` be a smooth map which is $`K`-equivariant,
+$`f(k \cdot n) = \operatorname{Ad}^*_k(f(n))`, and whose restriction $`n \mapsto f n \circ \iota` to
+$`\mathfrak{k}` is a moment map of the action of $`K` on $`(N, \sigma)`, and let $`\sigma` be
+$`K`-invariant. On $`G \times N`, {name}`TauCeti.CotangentBundle.inducedForm` is the two-form
+$`\Omega = -d\langle f, \theta\rangle + \operatorname{pr}_2^* \sigma`, where $`\theta` is the left
+Maurer–Cartan form. This file shows that $`\Omega` descends to the balanced product
 
-`G ×_K N = (G × N) / K`, `k • (g, n) = (g k⁻¹, k • n)`,
+$`G \times_K N = (G \times N) / K`, $`k \cdot (g, n) = (g k^{-1}, k \cdot n)`,
 
-(`TauCeti.BalancedProduct.rightTranslationChartedSpace`), and that the left action of `G` on it
-has the group-level moment map `[g, n] ↦ Ad*_g (f n)`.
+({name}`TauCeti.BalancedProduct.rightTranslationChartedSpace`), and that the left action of $`G` on
+it has the group-level moment map $`[g, n] \mapsto \operatorname{Ad}^*_g(f(n))`.
 
-The form `Ω` is basic for the projection `(g, n) ↦ [g, n]`
-(`TauCeti.CotangentBundle.isBasic_inducedForm`). It is invariant under each `k ∈ K`, by
-`TauCeti.CotangentBundle.mpullback_prodMap_mul_right_inducedForm`, since `f` is equivariant and `σ`
-is invariant. It vanishes on the orbit directions of `K`, which make up the kernel of the
-differential of the projection
-(`TauCeti.BalancedProduct.ker_mfderiv_quotientMk_rightTranslation`). The orbit direction of
-`ξ ∈ 𝔨` at `(g, n)` is `(-(ι ξ)^L(g), ξ_N(n))`, where `ξ^L` is the left-invariant vector field and
-`ξ_N` the fundamental vector field. The contraction of `-d⟨f, θ⟩` with it is `-d⟨f, ι ξ⟩`, because
-the derivative of the equivariance of `f` is `df (ξ_N) = -f ∘ ad_(ι ξ)`
-(`TauCeti.mvfderiv_apply_fundamentalVectorField`), and the contraction of `pr₂^* σ` is
-`+d⟨f, ι ξ⟩` by the moment map equation, so they cancel
-(`TauCeti.CotangentBundle.eval₂_inducedForm_eq_zero`).
+The form $`\Omega` is basic for the projection $`(g, n) \mapsto [g, n]`
+({forward}`TauCeti.CotangentBundle.isBasic_inducedForm`). It is invariant under each $`k \in K`, by
+{name}`TauCeti.CotangentBundle.mpullback_prodMap_mul_right_inducedForm`, since $`f` is equivariant
+and $`\sigma` is invariant. It vanishes on the orbit directions of $`K`, which make up the kernel of
+the differential of the projection
+({name}`TauCeti.BalancedProduct.ker_mfderiv_quotientMk_rightTranslation`). The orbit direction of
+$`\xi \in \mathfrak{k}` at $`(g, n)` is $`(-(\iota \xi)^L(g), \xi_N(n))`, where $`\xi^L` is the
+left-invariant vector field and $`\xi_N` the fundamental vector field. The contraction of
+$`-d\langle f, \theta\rangle` with it is $`-d\langle f, \iota \xi\rangle`, because the derivative of
+the equivariance of $`f` is $`df (\xi_N) = -f \circ ad_{\iota \xi}`
+({name}`TauCeti.mvfderiv_apply_fundamentalVectorField`), and the contraction of
+$`\operatorname{pr}_2^* \sigma` is $`+d\langle f, \iota \xi\rangle` by the moment map equation, so
+they cancel ({name}`TauCeti.CotangentBundle.eval₂_inducedForm_eq_zero`).
 
-The descended form `TauCeti.CotangentBundle.balancedProductInducedForm` is the unique smooth
-two-form on `G ×_K N` pulling back to `Ω`
-(`TauCeti.CotangentBundle.eq_balancedProductInducedForm_iff`). It is closed when `σ` is
-(`TauCeti.CotangentBundle.isClosed_balancedProductInducedForm`) and invariant under the action
-`k • [g, n] = [k g, n]` of `G`
-(`TauCeti.CotangentBundle.mpullback_smul_balancedProductInducedForm`). The map
-`TauCeti.CotangentBundle.balancedProductInducedMomentMap`, `[g, n] ↦ Ad*_g (f n)`, is well defined
-by the equivariance of `f`, and it is a group-level moment map of the action
-`k • [g, n] = [k g, n]` of `G` on `(G ×_K N, Ω)`
-(`TauCeti.CotangentBundle.isEquivariantMomentMap_balancedProductInducedForm`): it descends from
-the moment map `(g, n) ↦ Ad*_g (f n)` of `Ω` on `G × N`
-(`TauCeti.CotangentBundle.isMomentMap_inducedForm`).
+The descended form {forward}`TauCeti.CotangentBundle.balancedProductInducedForm` is the unique
+smooth two-form on $`G \times_K N` pulling back to $`\Omega`
+({forward}`TauCeti.CotangentBundle.eq_balancedProductInducedForm_iff`). It is closed when $`\sigma`
+is ({forward}`TauCeti.CotangentBundle.isClosed_balancedProductInducedForm`) and invariant under the
+action $`k \cdot [g, n] = [k g, n]` of $`G`
+({forward}`TauCeti.CotangentBundle.mpullback_smul_balancedProductInducedForm`). The map
+{forward}`TauCeti.CotangentBundle.balancedProductInducedMomentMap`,
+$`[g, n] \mapsto \operatorname{Ad}^*_g(f(n))`, is well defined by the equivariance of $`f`, and it
+is a group-level moment map of the action $`k \cdot [g, n] = [k g, n]` of $`G` on
+$`(G \times_K N, \Omega)`
+({forward}`TauCeti.CotangentBundle.isEquivariantMomentMap_balancedProductInducedForm`): it descends
+from the moment map $`(g, n) \mapsto \operatorname{Ad}^*_g(f(n))` of $`\Omega` on $`G \times N`
+({name}`TauCeti.CotangentBundle.isMomentMap_inducedForm`).
 
-No nondegeneracy or closedness of `σ` is needed for the descent and the moment map, and `K` need
-not be compact or act freely on `N`. Let `K` be the stabilizer of a point `p` of a Hamiltonian
-`G`-manifold with moment value `ν`, let `𝔪` be a `K`-invariant complement of `𝔨` in the Lie
-algebra of the coadjoint stabilizer of `ν`, and let `V` be the symplectic slice at `p`, a
-symplectic representation of `K` with quadratic moment map `μ_V`. With `N = 𝔪* × V` and
-`f (η, v) = ν + η + μ_V v`, this is the Marle–Guillemin–Sternberg local model `G ×_K (𝔪* × V)` of
-the action near the orbit of `p`, with moment map `[g, η, v] ↦ Ad*_g (ν + η + μ_V v)`.
+No nondegeneracy or closedness of $`\sigma` is needed for the descent and the moment map, and $`K`
+need not be compact or act freely on $`N`. Let $`K` be the stabilizer of a point $`p` of a
+Hamiltonian $`G`-manifold with moment value $`\nu`, let $`\mathfrak{m}` be a $`K`-invariant
+complement of $`\mathfrak{k}` in the Lie algebra of the coadjoint stabilizer of $`\nu`, and let $`V`
+be the symplectic slice at $`p`, a symplectic representation of $`K` with quadratic moment map
+$`\mu_V`. With $`N = \mathfrak{m}^* \times V` and $`f (\eta, v) = \nu + \eta + \mu_V v`, this is the
+Marle–Guillemin–Sternberg local model $`G \times_K (\mathfrak{m}^* \times V)` of the action near the
+orbit of $`p`, with moment map $`[g, \eta, v] \mapsto \operatorname{Ad}^*_g(\nu + \eta + \mu_V(v))`.
 
 ## Main definitions
 
-* `TauCeti.CotangentBundle.balancedProductInducedForm`: the descent of `-d⟨f, θ⟩ + pr₂^* σ` to
-  `G ×_K N`.
-* `TauCeti.CotangentBundle.balancedProductInducedMomentMap`: the map `[g, n] ↦ Ad*_g (f n)`.
+* {forward}`TauCeti.CotangentBundle.balancedProductInducedForm`: the descent of
+  $`-d\langle f, \theta\rangle + \operatorname{pr}_2^* \sigma` to $`G \times_K N`.
+* {forward}`TauCeti.CotangentBundle.balancedProductInducedMomentMap`: the map
+  $`[g, n] \mapsto \operatorname{Ad}^*_g(f(n))`.
 
 ## Main results
 
-* `TauCeti.CotangentBundle.isBasic_inducedForm`: the induced form is basic for `G × N → G ×_K N`.
-* `TauCeti.CotangentBundle.mpullback_quotientMk_balancedProductInducedForm`,
-  `TauCeti.CotangentBundle.eq_balancedProductInducedForm_iff`: the descended form is the unique
-  smooth form pulling back to the induced form.
-* `TauCeti.CotangentBundle.eval₂_balancedProductInducedForm_mfderiv_one`: its value at `[1, n]`.
-* `TauCeti.CotangentBundle.eval₂_balancedProductInducedForm_mfderiv_quotientMk`: its value on
-  images of tangent vectors of `G × N` is that of the induced form.
-* `TauCeti.CotangentBundle.mpullback_mk_one_balancedProductInducedForm`: it pulls back to `σ`
-  along the inclusion `n ↦ [1, n]` of the fibre.
-* `TauCeti.CotangentBundle.isClosed_balancedProductInducedForm`: it is closed when `σ` is.
-* `TauCeti.CotangentBundle.mpullback_smul_balancedProductInducedForm`: it is `G`-invariant.
-* `TauCeti.CotangentBundle.isEquivariantMomentMap_balancedProductInducedForm`: the momentum map
-  `[g, n] ↦ Ad*_g (f n)` of the action of `G`, which is `f` on the fibre
-  (`TauCeti.CotangentBundle.balancedProductInducedMomentMap_mk_one`); at a class `[g, n]` with
-  `Ad*_g ν = ν` it takes the value `ν` exactly when `f n = ν`
-  (`TauCeti.CotangentBundle.balancedProductInducedMomentMap_mk_eq_iff_apply_eq`).
-* `TauCeti.CotangentBundle.balancedProductInducedMomentMap_mk_of_isMulCommutative`,
-  `TauCeti.CotangentBundle.balancedProductInducedMomentMap_smul_of_isMulCommutative`,
-  `TauCeti.CotangentBundle.range_balancedProductInducedMomentMap_of_isMulCommutative`: for a
-  commutative group `G` the momentum map is `[g, n] ↦ f n`, it is `G`-invariant, and its image is
-  that of `f`.
+* {forward}`TauCeti.CotangentBundle.isBasic_inducedForm`: the induced form is basic for
+  $`G \times N \to G \times_K N`.
+* {forward}`TauCeti.CotangentBundle.mpullback_quotientMk_balancedProductInducedForm`,
+  {forward}`TauCeti.CotangentBundle.eq_balancedProductInducedForm_iff`: the descended form is the
+  unique smooth form pulling back to the induced form.
+* {forward}`TauCeti.CotangentBundle.eval₂_balancedProductInducedForm_mfderiv_one`: its value at
+  $`[1, n]`.
+* {forward}`TauCeti.CotangentBundle.eval₂_balancedProductInducedForm_mfderiv_quotientMk`: its value
+  on images of tangent vectors of $`G \times N` is that of the induced form.
+* {forward}`TauCeti.CotangentBundle.mpullback_mk_one_balancedProductInducedForm`: it pulls back to
+  $`\sigma` along the inclusion $`n \mapsto [1, n]` of the fibre.
+* {forward}`TauCeti.CotangentBundle.isClosed_balancedProductInducedForm`: it is closed when
+  $`\sigma` is.
+* {forward}`TauCeti.CotangentBundle.mpullback_smul_balancedProductInducedForm`: it is
+  $`G`-invariant.
+* {forward}`TauCeti.CotangentBundle.isEquivariantMomentMap_balancedProductInducedForm`: the momentum
+  map $`[g, n] \mapsto \operatorname{Ad}^*_g(f(n))` of the action of $`G`, which is $`f` on the
+  fibre ({forward}`TauCeti.CotangentBundle.balancedProductInducedMomentMap_mk_one`); at a class
+  $`[g, n]` with $`\operatorname{Ad}^*_g \nu = \nu` it takes the value $`\nu` exactly when
+  $`f n = \nu`
+  ({forward}`TauCeti.CotangentBundle.balancedProductInducedMomentMap_mk_eq_iff_apply_eq`).
+* {forward}`TauCeti.CotangentBundle.balancedProductInducedMomentMap_mk_of_isMulCommutative`,
+  {forward}`TauCeti.CotangentBundle.balancedProductInducedMomentMap_smul_of_isMulCommutative`,
+  {forward}`TauCeti.CotangentBundle.range_balancedProductInducedMomentMap_of_isMulCommutative`: for
+  a commutative group $`G` the momentum map is $`[g, n] \mapsto f n`, it is $`G`-invariant, and its
+  image is that of $`f`.
 
 ## References
 
-* C.-M. Marle, *Modèle d'action hamiltonienne d'un groupe de Lie sur une variété symplectique*,
+* C.-M. Marle, _Modèle d'action hamiltonienne d'un groupe de Lie sur une variété symplectique_,
   Rend. Sem. Mat. Univ. Politec. Torino 43 (1985), 227–251.
-* V. Guillemin, S. Sternberg, *A normal form for the moment map*, in *Differential Geometric
+* V. Guillemin, S. Sternberg, _A normal form for the moment map_, in *Differential Geometric
   Methods in Mathematical Physics*, Mathematical Physics Studies 6, Reidel, 1984, 161–175.
-* L. Bates, E. Lerman, *Proper group actions and symplectic stratified spaces*, Pacific J. Math.
-  181 (1997), 201–229, §2 (the local model `G ×_H (𝔪* × V)` and its moment map).
+* L. Bates, E. Lerman, _Proper group actions and symplectic stratified spaces_, Pacific J. Math. 181
+  (1997), 201–229, §2 (the local model $`G \times_H (\mathfrak{m}^* \times V)` and its moment map).
 * D. Kazhdan, B. Kostant, S. Sternberg, *Hamiltonian group actions and dynamical systems of
   Calogero type*, Comm. Pure Appl. Math. 31 (1978), 481–507 (symplectic induction).
 -/
@@ -125,8 +139,9 @@ variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSp
 
 variable [LieGroup I ∞ G] [IsManifold IN ∞ N] {σ : SmoothTwoForm IN N} {f : N → E →L[ℝ] ℝ}
 
-/-- The induced form `-d⟨f, θ⟩ + pr₂^* σ`, read on `K.RightTranslation × N`, the space on which `K`
-acts by `k • (g, n) = (g k⁻¹, k • n)`. -/
+/-- The induced form $`-d\langle f, \theta\rangle + \operatorname{pr}_2^* \sigma`, read on
+{lean}`K.RightTranslation × N`, the space on which {lean}`K` acts by
+$`k \cdot (g, n) = (g k^{-1}, k \cdot n)`. -/
 private abbrev inducedFormRT (σ : SmoothTwoForm IN N)
     (hf : ContMDiff IN 𝓘(ℝ, E →L[ℝ] ℝ) ∞ f) :
     SmoothTwoForm (I.prod IN) (K.RightTranslation × N) :=
@@ -138,10 +153,12 @@ variable [FiniteDimensional ℝ E] [FiniteDimensional ℝ EN]
   [ChartedSpace F K] [LieGroup 𝓘(ℝ, F) ∞ K] [ContMDiffSMul 𝓘(ℝ, F) I ∞ K G]
   [MulAction K N] [ContMDiffSMul 𝓘(ℝ, F) IN ∞ K N]
 
-/-- **The orbit directions of `K` are null for the induced form.** The fundamental vector field of
-`ξ ∈ 𝔨` for the action `k • (g, n) = (g k⁻¹, k • n)` is `((-ι ξ)^L(g), ξ_N(n))`, and the induced
-form vanishes on it: the contraction of `-d⟨f, θ⟩` is `-d⟨f, ι ξ⟩`, by the derivative of the
-equivariance of `f`, and that of `pr₂^* σ` is `d⟨f, ι ξ⟩`, by the moment map equation. -/
+/-- *The orbit directions of {lean}`K` are null for the induced form.* The fundamental vector field
+of $`\xi \in \mathfrak{k}` for the action $`k \cdot (g, n) = (g k^{-1}, k \cdot n)` is
+$`((-\iota \xi)^L(g), \xi_N(n))`, and the induced form vanishes on it: the contraction of
+$`-d\langle f, \theta\rangle` is $`-d\langle f, \iota \xi\rangle`, by the derivative of the
+equivariance of {lean}`f`, and that of $`\operatorname{pr}_2^* \sigma` is
+$`d\langle f, \iota \xi\rangle`, by the moment map equation. -/
 private theorem eval₂_inducedFormRT_fundamental (hf : ContMDiff IN 𝓘(ℝ, E →L[ℝ] ℝ) ∞ f)
     (hfK : ∀ (k : K) (n : N), f (k • n) = f n ∘L Lie.adjointContinuousLinearMap (I := I) (k : G)⁻¹)
     (hμ : σ.IsMomentMap (InfinitesimalAction.fundamental 𝓘(ℝ, F) K IN N)
@@ -178,8 +195,8 @@ private theorem eval₂_inducedFormRT_fundamental (hf : ContMDiff IN 𝓘(ℝ, E
       fundamentalVectorField IN ξ x.2)) (ξ := -ι ξ) rfl hfv hσv w
 
 omit [TopologicalSpace N] [FiniteDimensional ℝ E] in
-/-- The pairing of `f (k • n)` is the coadjoint translate `Ad*_k (f n)`, when `f` is
-`K`-equivariant. -/
+/-- The pairing of {lean}`f (k • n)` is the coadjoint translate $`\operatorname{Ad}^*_k(f(n))`, when
+{lean}`f` is {lean}`K`-equivariant. -/
 private theorem coe_apply_smul
     (hfK : ∀ (k : K) (n : N), f (k • n) = f n ∘L Lie.adjointContinuousLinearMap (I := I) (k : G)⁻¹)
     (k : K) (n : N) :
@@ -191,11 +208,12 @@ private theorem coe_apply_smul
 
 variable [I.Boundaryless] [IsClosed (K : Set G)] [IN.Boundaryless] [T2Space N]
 
-/-- **The induced form is basic** for the projection `(g, n) ↦ [g, n]` onto `G ×_K N`, read on
-`K.RightTranslation × N`. Let `f : N → 𝔤*` be `K`-equivariant, let the restriction
-`n ↦ f n ∘ ι` of `f` to `𝔨` be a moment map of the action of `K` on `(N, σ)`, and let `σ` be
-`K`-invariant. Then `-d⟨f, θ⟩ + pr₂^* σ` is invariant under `k • (g, n) = (g k⁻¹, k • n)` and
-vanishes on the orbit directions of `K`. -/
+/-- *The induced form is basic* for the projection $`(g, n) \mapsto [g, n]` onto $`G \times_K N`,
+read on {lean}`K.RightTranslation × N`. Let $`f : N \to \mathfrak{g}^*` be {lean}`K`-equivariant,
+let the restriction $`n \mapsto f n \circ \iota` of {lean}`f` to $`\mathfrak{k}` be a moment map of
+the action of {lean}`K` on $`(N, \sigma)`, and let {lean}`σ` be {lean}`K`-invariant. Then
+$`-d\langle f, \theta\rangle + \operatorname{pr}_2^* \sigma` is invariant under
+$`k \cdot (g, n) = (g k^{-1}, k \cdot n)` and vanishes on the orbit directions of {lean}`K`. -/
 theorem isBasic_inducedForm (hf : ContMDiff IN 𝓘(ℝ, E →L[ℝ] ℝ) ∞ f)
     (hfK : ∀ (k : K) (n : N), f (k • n) = f n ∘L Lie.adjointContinuousLinearMap (I := I) (k : G)⁻¹)
     (hσK : ∀ k : K, SmoothForm.mpullback (fun n : N ↦ k • n)
@@ -241,10 +259,12 @@ theorem isBasic_inducedForm (hf : ContMDiff IN 𝓘(ℝ, E →L[ℝ] ℝ) ∞ f)
       (hσK k), SmoothForm.coe_mpullback] at h
 
 variable (I G) in
-/-- **The induced form on `G ×_K N`**: the descent of `-d⟨f, θ⟩ + pr₂^* σ` along the projection
-`(g, n) ↦ [g, n]`, for `f : N → 𝔤*` `K`-equivariant with restriction to `𝔨` a moment map of the
-action of `K` on `(N, σ)`, and `σ` `K`-invariant. It is the unique smooth two-form pulling back
-to the induced form (`TauCeti.CotangentBundle.eq_balancedProductInducedForm_iff`). -/
+/-- *The induced form on $`G \times_K N`*: the descent of
+$`-d\langle f, \theta\rangle + \operatorname{pr}_2^* \sigma` along the projection
+$`(g, n) \mapsto [g, n]`, for $`f : N \to \mathfrak{g}^*` {lean}`K`-equivariant with restriction to
+$`\mathfrak{k}` a moment map of the action of {lean}`K` on $`(N, \sigma)`, and {lean}`σ`
+{lean}`K`-invariant. It is the unique smooth two-form pulling back to the induced form
+({forward}`TauCeti.CotangentBundle.eq_balancedProductInducedForm_iff`). -/
 def balancedProductInducedForm (σ : SmoothTwoForm IN N) (hf : ContMDiff IN 𝓘(ℝ, E →L[ℝ] ℝ) ∞ f)
     (hfK : ∀ (k : K) (n : N), f (k • n) = f n ∘L Lie.adjointContinuousLinearMap (I := I) (k : G)⁻¹)
     (hσK : ∀ k : K, SmoothForm.mpullback (fun n : N ↦ k • n)
@@ -270,8 +290,8 @@ variable {hf : ContMDiff IN 𝓘(ℝ, E →L[ℝ] ℝ) ∞ f}
   {hμ : σ.IsMomentMap (InfinitesimalAction.fundamental 𝓘(ℝ, F) K IN N)
     fun n ↦ (f n : E →ₗ[ℝ] ℝ) ∘ₗ (K.subtype.groupLieAlgebraMap 𝓘(ℝ, F) I).toLinearMap}
 
-/-- **The induced form on `G ×_K N` pulls back to the induced form** along the projection
-`(g, n) ↦ [g, n]`, read on `K.RightTranslation × N`. -/
+/-- *The induced form on $`G \times_K N` pulls back to the induced form* along the projection
+$`(g, n) \mapsto [g, n]`, read on {lean}`K.RightTranslation × N`. -/
 theorem mpullback_quotientMk_balancedProductInducedForm :
     letI := BalancedProduct.rightTranslationChartedSpace K N I IN F
     haveI := BalancedProduct.isManifold_rightTranslation (K := K) (Z := N) (I := I) (IZ := IN)
@@ -287,8 +307,8 @@ theorem mpullback_quotientMk_balancedProductInducedForm :
     (F := F)
   exact SmoothForm.mpullback_descendedForm
 
-/-- **Uniqueness of the induced form on `G ×_K N`**: it is the only smooth two-form whose pullback
-along `(g, n) ↦ [g, n]` is the induced form. -/
+/-- *Uniqueness of the induced form on $`G \times_K N`*: it is the only smooth two-form whose
+pullback along $`(g, n) \mapsto [g, n]` is the induced form. -/
 theorem eq_balancedProductInducedForm_iff :
     letI := BalancedProduct.rightTranslationChartedSpace K N I IN F
     haveI := BalancedProduct.isManifold_rightTranslation (K := K) (Z := N) (I := I) (IZ := IN)
@@ -306,8 +326,8 @@ theorem eq_balancedProductInducedForm_iff :
     (F := F)
   exact fun β ↦ SmoothForm.eq_descendedForm_iff
 
-/-- **The induced form on `G ×_K N` at `[1, n]`.** On images of tangent vectors `(v, u)` and
-`(w, u')` at `(1, n)`, it is `df_n u' v - df_n u w + f n ⁅v, w⁆ + σ(u, u')`. -/
+/-- *The induced form on $`G \times_K N` at $`[1, n]`.* On images of tangent vectors $`(v, u)` and
+$`(w, u')` at $`(1, n)`, it is $`df_n(u')(v) - df_n(u)(w) + f(n)([v, w]) + \sigma(u, u')`. -/
 theorem eval₂_balancedProductInducedForm_mfderiv_one (n : N)
     (v w : TangentSpace (I.prod IN) (K.toRightTranslation 1, n)) :
     letI := BalancedProduct.rightTranslationChartedSpace K N I IN F
@@ -335,8 +355,8 @@ theorem eval₂_balancedProductInducedForm_mfderiv_one (n : N)
   have h := eval₂_inducedForm_one (I := I) (G := G) (σ := σ) hf n
   exact h v w
 
-/-- **The fibre of `G ×_K N` carries `σ`.** Along the inclusion `n ↦ [1, n]` of the fibre, the
-induced form on `G ×_K N` pulls back to `σ`. -/
+/-- *The fibre of $`G \times_K N` carries {lean}`σ`.* Along the inclusion $`n \mapsto [1, n]` of the
+fibre, the induced form on $`G \times_K N` pulls back to {lean}`σ`. -/
 theorem mpullback_mk_one_balancedProductInducedForm :
     letI := BalancedProduct.rightTranslationChartedSpace K N I IN F
     haveI := BalancedProduct.isManifold_rightTranslation (K := K) (Z := N) (I := I) (IZ := IN)
@@ -373,7 +393,7 @@ theorem mpullback_mk_one_balancedProductInducedForm :
   convert zero_add (σ.eval₂ n u w) using 2
   exact LinearMap.map_zero₂ _ _
 
-/-- **The induced form on `G ×_K N` is closed** when `σ` is. -/
+/-- *The induced form on $`G \times_K N` is closed* when {lean}`σ` is. -/
 theorem isClosed_balancedProductInducedForm (hσ : σ.IsClosed) :
     letI := BalancedProduct.rightTranslationChartedSpace K N I IN F
     haveI := BalancedProduct.isManifold_rightTranslation (K := K) (Z := N) (I := I) (IZ := IN)
@@ -384,9 +404,9 @@ theorem isClosed_balancedProductInducedForm (hσ : σ.IsClosed) :
     (F := F)
   exact SmoothForm.isClosed_descendedForm_iff.2 ((isClosed_inducedForm hf hσ).mpullback _ _)
 
-/-- **The induced form on `G ×_K N` in terms of representatives.** On the images of tangent
-vectors `v` and `w` of `G × N` under the differential of the projection, the induced form on
-`G ×_K N` takes the value of the induced form on `G × N`. -/
+/-- *The induced form on $`G \times_K N` in terms of representatives.* On the images of tangent
+vectors {lean}`v` and {lean}`w` of $`G \times N` under the differential of the projection, the
+induced form on $`G \times_K N` takes the value of the induced form on $`G \times N`. -/
 theorem eval₂_balancedProductInducedForm_mfderiv_quotientMk (x : K.RightTranslation × N)
     (v w : TangentSpace (I.prod IN) x) :
     letI := BalancedProduct.rightTranslationChartedSpace K N I IN F
@@ -410,8 +430,9 @@ theorem eval₂_balancedProductInducedForm_mfderiv_quotientMk (x : K.RightTransl
   -- `Prod.map K.toRightTranslation.symm id x` is `(K.toRightTranslation.symm x.1, x.2)`.
   rfl
 
-/-- **The induced form on `G ×_K N` is `G`-invariant**: the action `[g, n] ↦ [k g, n]` of `k ∈ G`
-preserves it, as left translation of the `G`-factor preserves the induced form on `G × N`. -/
+/-- *The induced form on $`G \times_K N` is {lean}`G`-invariant*: the action
+$`[g, n] \mapsto [k g, n]` of $`k \in G` preserves it, as left translation of the {lean}`G`-factor
+preserves the induced form on $`G \times N`. -/
 theorem mpullback_smul_balancedProductInducedForm (k : G) :
     letI := BalancedProduct.rightTranslationChartedSpace K N I IN F
     haveI := BalancedProduct.isManifold_rightTranslation (K := K) (Z := N) (I := I) (IZ := IN)
@@ -449,8 +470,9 @@ theorem mpullback_smul_balancedProductInducedForm (k : G) :
 /-! ### The moment map -/
 
 variable (G) in
-/-- **The moment map of the induced space** `[g, n] ↦ Ad*_g (f n)` on `G ×_K N`, well defined since
-`f` is `K`-equivariant: `Ad*_(g k⁻¹) (f (k • n)) = Ad*_g (f n)`. -/
+/-- *The moment map of the induced space* $`[g, n] \mapsto \operatorname{Ad}^*_g(f(n))` on
+$`G \times_K N`, well defined since {lean}`f` is {lean}`K`-equivariant:
+$`\operatorname{Ad}^*_{g k^{-1}}(f(k \cdot n)) = \operatorname{Ad}^*_g(f(n))`. -/
 def balancedProductInducedMomentMap
     (hfK : ∀ (k : K) (n : N),
       f (k • n) = f n ∘L Lie.adjointContinuousLinearMap (I := I) (k : G)⁻¹) :
@@ -466,7 +488,7 @@ def balancedProductInducedMomentMap
 
 omit [TopologicalSpace N] [FiniteDimensional ℝ E] [I.Boundaryless] [IsClosed (K : Set G)]
   [T2Space N] in
-/-- The moment map of the induced space at `[g, n]` is `Ad*_g (f n)`. -/
+/-- The moment map of the induced space at $`[g, n]` is $`\operatorname{Ad}^*_g(f(n))`. -/
 @[simp]
 theorem balancedProductInducedMomentMap_mk (g : G) (n : N) :
     balancedProductInducedMomentMap G hfK (BalancedProduct.mk K (K.toRightTranslation g) n) =
@@ -475,8 +497,8 @@ theorem balancedProductInducedMomentMap_mk (g : G) (n : N) :
 
 omit [TopologicalSpace N] [FiniteDimensional ℝ E] [I.Boundaryless] [IsClosed (K : Set G)]
   [T2Space N] in
-/-- **The momentum map on the fibre.** On the fibre `n ↦ [1, n]`, the momentum map
-`[g, n] ↦ Ad*_g (f n)` of `G ×_K N` is `f`. -/
+/-- *The momentum map on the fibre.* On the fibre $`n \mapsto [1, n]`, the momentum map
+$`[g, n] \mapsto \operatorname{Ad}^*_g(f(n))` of $`G \times_K N` is {lean}`f`. -/
 theorem balancedProductInducedMomentMap_mk_one (n : N) :
     balancedProductInducedMomentMap G hfK (BalancedProduct.mk K (K.toRightTranslation 1) n) =
       (f n : E →ₗ[ℝ] ℝ) := by
@@ -485,9 +507,9 @@ theorem balancedProductInducedMomentMap_mk_one (n : N) :
 
 omit [TopologicalSpace N] [FiniteDimensional ℝ E] [I.Boundaryless] [IsClosed (K : Set G)]
   [T2Space N] in
-/-- **The level of the momentum map through a class `[g, n]`.** If `g` fixes `ν` under the
-coadjoint action, the momentum map `[g, n] ↦ Ad*_g (f n)` of `G ×_K N` takes the value `ν` at
-`[g, n]` exactly when `f n = ν`. -/
+/-- *The level of the momentum map through a class $`[g, n]`.* If {lean}`g` fixes {lean}`ν` under
+the coadjoint action, the momentum map $`[g, n] \mapsto \operatorname{Ad}^*_g(f(n))` of
+$`G \times_K N` takes the value {lean}`ν` at $`[g, n]` exactly when {lean}`f n = ν`. -/
 theorem balancedProductInducedMomentMap_mk_eq_iff_apply_eq {ν : E →L[ℝ] ℝ} (g : G)
     (hν : Lie.coadjointRepresentation ℝ I G g (ν : E →ₗ[ℝ] ℝ) = (ν : E →ₗ[ℝ] ℝ)) (n : N) :
     balancedProductInducedMomentMap G hfK (BalancedProduct.mk K (K.toRightTranslation g) n) =
@@ -500,8 +522,8 @@ theorem balancedProductInducedMomentMap_mk_eq_iff_apply_eq {ν : E →L[ℝ] ℝ
 
 omit [TopologicalSpace N] [FiniteDimensional ℝ E] [I.Boundaryless] [IsClosed (K : Set G)]
   [T2Space N] in
-/-- **The momentum map of a commutative group** is read off the fibre: if `G` is commutative, its
-coadjoint action is trivial, so the momentum map of `G ×_K N` is `[g, n] ↦ f n`. -/
+/-- *The momentum map of a commutative group* is read off the fibre: if {lean}`G` is commutative,
+its coadjoint action is trivial, so the momentum map of $`G \times_K N` is $`[g, n] \mapsto f n`. -/
 theorem balancedProductInducedMomentMap_mk_of_isMulCommutative [IsMulCommutative G] (g : G)
     (n : N) :
     balancedProductInducedMomentMap G hfK (BalancedProduct.mk K (K.toRightTranslation g) n) =
@@ -511,8 +533,8 @@ theorem balancedProductInducedMomentMap_mk_of_isMulCommutative [IsMulCommutative
 
 omit [TopologicalSpace N] [FiniteDimensional ℝ E] [I.Boundaryless] [IsClosed (K : Set G)]
   [T2Space N] in
-/-- **The momentum map of a commutative group is invariant**: if `G` is commutative, the momentum
-map of `G ×_K N` satisfies `μ_Y (g • y) = μ_Y y`. -/
+/-- *The momentum map of a commutative group is invariant*: if {lean}`G` is commutative, the
+momentum map of $`G \times_K N` satisfies $`\mu_Y (g \cdot y) = \mu_Y y`. -/
 @[simp]
 theorem balancedProductInducedMomentMap_smul_of_isMulCommutative [IsMulCommutative G] (g : G)
     (y : BalancedProduct K K.RightTranslation N) :
@@ -525,8 +547,9 @@ theorem balancedProductInducedMomentMap_smul_of_isMulCommutative [IsMulCommutati
 
 omit [TopologicalSpace N] [FiniteDimensional ℝ E] [I.Boundaryless] [IsClosed (K : Set G)]
   [T2Space N] in
-/-- **The image of the momentum map of a commutative group** is that of `f`: if `G` is
-commutative, the momentum map of `G ×_K N` takes exactly the values of `f`, read in `𝔤*`. -/
+/-- *The image of the momentum map of a commutative group* is that of {lean}`f`: if {lean}`G` is
+commutative, the momentum map of $`G \times_K N` takes exactly the values of {lean}`f`, read in
+$`\mathfrak{g}^*`. -/
 theorem range_balancedProductInducedMomentMap_of_isMulCommutative [IsMulCommutative G] :
     Set.range (balancedProductInducedMomentMap G hfK) = Set.range fun n ↦ (f n : E →ₗ[ℝ] ℝ) := by
   ext c
@@ -537,10 +560,13 @@ theorem range_balancedProductInducedMomentMap_of_isMulCommutative [IsMulCommutat
   · rintro ⟨n, rfl⟩
     exact ⟨_, balancedProductInducedMomentMap_mk_of_isMulCommutative 1 n⟩
 
-/-- **The moment map of the induced space** `G ×_K N`. For the left action `k • [g, n] = [k g, n]`
-of `G`, the map `[g, n] ↦ Ad*_g (f n)` is a coadjoint-equivariant moment map of the induced form
-on `G ×_K N`. It descends from the moment map `(g, n) ↦ Ad*_g (f n)` of `-d⟨f, θ⟩ + pr₂^* σ`
-on `G × N` (`TauCeti.CotangentBundle.isMomentMap_inducedForm`). -/
+/-- *The moment map of the induced space* $`G \times_K N`. For the left action
+$`k \cdot [g, n] = [k g, n]` of {lean}`G`, the map $`[g, n] \mapsto \operatorname{Ad}^*_g(f(n))` is
+a coadjoint-equivariant moment map of the induced form on $`G \times_K N`. It descends from the
+moment map $`(g, n) \mapsto \operatorname{Ad}^*_g(f(n))` of
+$`-d\langle f, \theta\rangle + \operatorname{pr}_2^* \sigma` on $`G \times N`
+({name}`TauCeti.CotangentBundle.isMomentMap_inducedForm`).
+-/
 theorem isEquivariantMomentMap_balancedProductInducedForm :
     letI := BalancedProduct.rightTranslationChartedSpace K N I IN F
     haveI := BalancedProduct.isManifold_rightTranslation (K := K) (Z := N) (I := I) (IZ := IN)

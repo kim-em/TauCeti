@@ -11,76 +11,84 @@ import TauCeti.Analysis.Calculus.FDeriv.Prod
 import TauCeti.MeasureTheory.Integral.DominatedConvergence
 import TauCeti.MeasureTheory.Integral.Lebesgue.Strip
 import TauCeti.Topology.UniformSpace.UniformConvergence.Comp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Hamiltonian action of two exact graphs and the energy of Floer strips
 
-In the linear cotangent space `V × V'` let `L₀ = graph dh₀` and `L₁ = graph dh₁` be two exact
-graphs, and let `H : ℝ → V × V' → ℝ` be a time-dependent Hamiltonian. The **Hamiltonian action**
-of a path `γ : [0, 1] → V × V'` from `L₀` to `L₁` is
+In the linear cotangent space $`V \times V'` let $`L_0 = \operatorname{graph}(dh_0)` and
+$`L_1 = \operatorname{graph}(dh_1)` be two exact graphs, and let
+$`H : \mathbb{R} \to V \times V' \to \mathbb{R}` be a time-dependent Hamiltonian. The *Hamiltonian
+action* of a path $`\gamma : [0, 1] \to V \times V'` from $`L_0` to $`L_1` is
 
-`A_H(γ) = ∫₀¹ γ^*λ + h₀(π γ(0)) - h₁(π γ(1)) - ∫₀¹ H(t, γ(t)) dt`
+$`A_H(\gamma) = \int_0^1 \gamma^*\lambda + h_0(\pi \gamma(0)) - h_1(\pi \gamma(1)) - \int_0^1 H(t, \gamma(t)) \, dt`
 
-(`TauCeti.cotangentHamiltonianAction`): the action `TauCeti.cotangentAction` of the pair of graphs
-minus the time integral of `H` along the path. The symplectic form is `ω = -dλ`
-(`TauCeti.strongDualCotangentSymplecticForm`), and the Hamiltonian vector field is fixed by
-`ω(X_H, ·) = dH` (`TauCeti.SymplecticForm.hamiltonianVectorField`). The paths `t ↦ u(s, t)` of a
-strip `u : ℝ × [0, 1] → V × V'` with `u(s, 0) ∈ L₀` and `u(s, 1) ∈ L₁` are paths from `L₀` to
-`L₁`, and the Floer equation for strips is
+({forward}`TauCeti.cotangentHamiltonianAction`): the action {name}`TauCeti.cotangentAction` of the
+pair of graphs minus the time integral of $`H` along the path. The symplectic form is
+$`\omega = -d\lambda` ({name}`TauCeti.strongDualCotangentSymplecticForm`), and the Hamiltonian
+vector field is fixed by $`\omega(X_H, \cdot) = dH`
+({name}`TauCeti.SymplecticForm.hamiltonianVectorField`). The paths $`t \mapsto u(s, t)` of a strip
+$`u : \mathbb{R} \times [0, 1] \to V \times V'` with $`u(s, 0) \in L_0` and $`u(s, 1) \in L_1` are
+paths from $`L_0` to $`L_1`, and the Floer equation for strips is
 
-`∂_s u + J (∂_t u - X_{H_t}(u)) = 0`.
+$`\partial_s u + J (\partial_t u - X_{H_t}(u)) = 0`.
 
-The Floer energy density `ω(∂_s u, ∂_t u - X_{H_t}(u))` of the perturbation `K = H_t dt`
-(`TauCeti.SymplecticForm.floerEnergyDensity`) is nonnegative along a solution when `J` is tamed by
-`ω`. The energy identity `TauCeti.SymplecticForm.integral_floerEnergyDensity` writes its integral
-over a rectangle as the symplectic area, plus the boundary integral of `K(u)`, minus the integral
-of the curvature `∂_s H`. Along the two horizontal sides `dt = 0`, so only the two vertical sides
+The Floer energy density $`\omega(\partial_s u, \partial_t u - X_{H_t}(u))` of the perturbation
+$`K = H_t dt` ({name}`TauCeti.SymplecticForm.floerEnergyDensity`) is nonnegative along a solution
+when $`J` is tamed by $`\omega`. The energy identity
+{name}`TauCeti.SymplecticForm.integral_floerEnergyDensity` writes its integral over a rectangle as
+the symplectic area, plus the boundary integral of $`K(u)`, minus the integral of the curvature
+$`\partial_s H`. Along the two horizontal sides $`dt = 0`, so only the two vertical sides
 contribute, and the symplectic area is the drop of the unperturbed action
-(`TauCeti.integral_strongDualCotangentSymplecticForm_eq_cotangentAction_sub`). Together:
+({name}`TauCeti.integral_strongDualCotangentSymplecticForm_eq_cotangentAction_sub`). Together:
 
-* for an `s`-dependent Hamiltonian `H(s, t, x)`, the energy over `[a, b] × [0, 1]` is
-  `A_{H(a, ·)}(u(a, ·)) - A_{H(b, ·)}(u(b, ·)) - ∫ (∂_s H)(s, t, u(s, t))`
-  (`TauCeti.integral_floerEnergyDensity_eq_cotangentHamiltonianAction_sub_sub_integral`), the
-  energy identity of a continuation strip;
-* for an `s`-independent Hamiltonian the energy is the drop of the action
-  (`TauCeti.integral_floerEnergyDensity_eq_cotangentHamiltonianAction_sub`), so the action
-  decreases along Floer strips (`TauCeti.cotangentHamiltonianAction_le_cotangentHamiltonianAction`),
-  and the energy of a Floer strip on all of `ℝ × [0, 1]` is the difference of the limits of the
-  actions at its two ends
-  (`TauCeti.lintegral_floerEnergyDensity_eq_of_tendsto_cotangentHamiltonianAction`).
+* for an $`s`-dependent Hamiltonian $`H(s, t, x)`, the energy over $`[a, b] \times [0, 1]` is
+  $`A_{H(a, \cdot)}(u(a, \cdot)) - A_{H(b, \cdot)}(u(b, \cdot)) - \int (\partial_s H)(s, t, u(s, t))`
+  ({forward}`TauCeti.integral_floerEnergyDensity_eq_cotangentHamiltonianAction_sub_sub_integral`),
+  the energy identity of a continuation strip;
+* for an $`s`-independent Hamiltonian the energy is the drop of the action
+  ({forward}`TauCeti.integral_floerEnergyDensity_eq_cotangentHamiltonianAction_sub`), so the action
+  decreases along Floer strips
+  ({forward}`TauCeti.cotangentHamiltonianAction_le_cotangentHamiltonianAction`), and the energy of a
+  Floer strip on all of $`\mathbb{R} \times [0, 1]` is the difference of the limits of the actions
+  at its two ends
+  ({forward}`TauCeti.lintegral_floerEnergyDensity_eq_of_tendsto_cotangentHamiltonianAction`).
 
-The generators of the Floer complex of the pair are the Hamiltonian chords from `L₀` to `L₁`. When
-the paths `t ↦ u(s, t)` converge uniformly, together with the base components of their
-derivatives, to chords `x₀` and `x₁` as `s → -∞` and `s → ∞`, the limiting actions are `A_H(x₀)`
-and `A_H(x₁)` (`TauCeti.tendsto_cotangentHamiltonianAction_of_tendstoUniformlyOn`), so the energy
-of the strip is `A_H(x₀) - A_H(x₁)`
-(`TauCeti.lintegral_floerEnergyDensity_eq_of_tendstoUniformlyOn`). For `H = 0`
-these are the statements of `TauCeti.Geometry.Symplectic.Cotangent.Action` for holomorphic strips.
+The generators of the Floer complex of the pair are the Hamiltonian chords from $`L_0` to $`L_1`.
+When the paths $`t \mapsto u(s, t)` converge uniformly, together with the base components of their
+derivatives, to chords $`x_0` and $`x_1` as $`s \to -\infty` and $`s \to \infty`, the limiting
+actions are $`A_H(x_0)` and $`A_H(x_1)`
+({forward}`TauCeti.tendsto_cotangentHamiltonianAction_of_tendstoUniformlyOn`), so the energy of the
+strip is $`A_H(x_0) - A_H(x_1)`
+({forward}`TauCeti.lintegral_floerEnergyDensity_eq_of_tendstoUniformlyOn`). For $`H = 0` these are
+the statements of {module}`TauCeti.Geometry.Symplectic.Cotangent.Action` for holomorphic strips.
 
 ## Main declarations
 
-* `TauCeti.cotangentHamiltonianAction`: the Hamiltonian action of a path from `graph dh₀` to
-  `graph dh₁`.
-* `TauCeti.integral_floerEnergyDensity_eq_cotangentHamiltonianAction_sub_sub_integral`: the energy
-  identity for an `s`-dependent Hamiltonian over a rectangle.
-* `TauCeti.integral_floerEnergyDensity_eq_cotangentHamiltonianAction_sub`: the energy identity for
-  an `s`-independent Hamiltonian over a rectangle.
-* `TauCeti.cotangentHamiltonianAction_le_cotangentHamiltonianAction_sub_integral` and
-  `TauCeti.cotangentHamiltonianAction_le_cotangentHamiltonianAction`: the action estimates along
-  continuation strips and Floer strips.
-* `TauCeti.lintegral_floerEnergyDensity_eq_of_tendsto_cotangentHamiltonianAction`: the energy of a
-  whole Floer strip is the difference of its limiting actions.
-* `TauCeti.tendsto_cotangentHamiltonianAction_of_tendstoUniformlyOn` and
-  `TauCeti.lintegral_floerEnergyDensity_eq_of_tendstoUniformlyOn`: the limiting actions are the
-  actions of the limiting paths, and the energy of the strip is their difference.
+* {forward}`TauCeti.cotangentHamiltonianAction`: the Hamiltonian action of a path from
+  $`\operatorname{graph}(dh_0)` to $`\operatorname{graph}(dh_1)`.
+* {forward}`TauCeti.integral_floerEnergyDensity_eq_cotangentHamiltonianAction_sub_sub_integral`: the
+  energy identity for an $`s`-dependent Hamiltonian over a rectangle.
+* {forward}`TauCeti.integral_floerEnergyDensity_eq_cotangentHamiltonianAction_sub`: the energy
+  identity for an $`s`-independent Hamiltonian over a rectangle.
+* {forward}`TauCeti.cotangentHamiltonianAction_le_cotangentHamiltonianAction_sub_integral` and
+  {forward}`TauCeti.cotangentHamiltonianAction_le_cotangentHamiltonianAction`: the action estimates
+  along continuation strips and Floer strips.
+* {forward}`TauCeti.lintegral_floerEnergyDensity_eq_of_tendsto_cotangentHamiltonianAction`: the
+  energy of a whole Floer strip is the difference of its limiting actions.
+* {forward}`TauCeti.tendsto_cotangentHamiltonianAction_of_tendstoUniformlyOn` and
+  {forward}`TauCeti.lintegral_floerEnergyDensity_eq_of_tendstoUniformlyOn`: the limiting actions are
+  the actions of the limiting paths, and the energy of the strip is their difference.
 
 ## References
 
-* A. Floer, *Morse theory for Lagrangian intersections*, J. Differential Geom. **28** (1988),
+* A. Floer, _Morse theory for Lagrangian intersections_, J. Differential Geom. *28* (1988),
   §2 (the action functional of a pair of exact Lagrangians and the energy of connecting strips).
-* D. Auroux, *A beginner's introduction to Fukaya categories*, arXiv:1301.7056, §1.2 (Hamiltonian
+* D. Auroux, _A beginner's introduction to Fukaya categories_, arXiv:1301.7056, §1.2 (Hamiltonian
   perturbations of the Floer equation for exact Lagrangians, and the energy of strips).
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., Section 8.1
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., Section 8.1
   (Hamiltonian perturbations, their curvature and the energy identity).
 -/
 
@@ -97,10 +105,11 @@ variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
 
 section Action
 
-/-- The **Hamiltonian action** of a path `γ` in the linear cotangent space `V × V'` from the graph
-of `dh₀` to the graph of `dh₁`, for a time-dependent Hamiltonian `H`: the action
-`TauCeti.cotangentAction h₀ h₁ γ` of the pair of graphs minus `∫₀¹ H(t, γ(t)) dt`. With this sign
-the action decreases along solutions of the Floer equation `∂_s u + J (∂_t u - X_{H_t}(u)) = 0`.
+/-- The *Hamiltonian action* of a path {lean}`γ` in the linear cotangent space $`V \times V'` from
+the graph of $`dh_0` to the graph of $`dh_1`, for a time-dependent Hamiltonian {lean}`H`: the action
+{lean}`TauCeti.cotangentAction h₀ h₁ γ` of the pair of graphs minus
+$`\int_0^1 H(t, \gamma(t)) \, dt`. With this sign the action decreases along solutions of the Floer
+equation $`\partial_s u + J (\partial_t u - X_{H_t}(u)) = 0`.
 -/
 def cotangentHamiltonianAction (h₀ h₁ : V → ℝ) (H : ℝ → V × StrongDual ℝ V → ℝ)
     (γ : ℝ → V × StrongDual ℝ V) : ℝ :=
@@ -117,7 +126,7 @@ lemma cotangentHamiltonianAction_zero (h₀ h₁ : V → ℝ) (γ : ℝ → V ×
     cotangentHamiltonianAction h₀ h₁ (fun _ _ ↦ 0) γ = cotangentAction h₀ h₁ γ := by
   simp [cotangentHamiltonianAction_def]
 
-/-- The Hamiltonian action of a constant path is `h₀ - h₁` at its base point minus the time
+/-- The Hamiltonian action of a constant path is $`h_0 - h_1` at its base point minus the time
 average of the Hamiltonian at the point. -/
 @[simp]
 lemma cotangentHamiltonianAction_const (h₀ h₁ : V → ℝ) (H : ℝ → V × StrongDual ℝ V → ℝ)
@@ -126,12 +135,12 @@ lemma cotangentHamiltonianAction_const (h₀ h₁ : V → ℝ) (H : ℝ → V ×
       h₀ x.1 - h₁ x.1 - ∫ t in (0 : ℝ)..1, H t x := by
   simp [cotangentHamiltonianAction_def]
 
-/-- **The action converges to the action of a limiting path.** Suppose paths in the linear
-cotangent space, continuous on `[0, 1]` and with continuous base components of their derivatives
-there, converge uniformly on `[0, 1]` to a path `x`, and that the base components of their
-derivatives converge uniformly on `[0, 1]` to that of `x`. If `H` is jointly continuous and the
-endpoint potentials are continuous at the base points of `x 0` and `x 1`, then the Hamiltonian
-actions of the paths converge to that of `x`. -/
+/-- *The action converges to the action of a limiting path.* Suppose paths in the linear cotangent
+space, continuous on $`[0, 1]` and with continuous base components of their derivatives there,
+converge uniformly on $`[0, 1]` to a path {lean}`x`, and that the base components of their
+derivatives converge uniformly on $`[0, 1]` to that of {lean}`x`. If {lean}`H` is jointly continuous
+and the endpoint potentials are continuous at the base points of {lean}`x 0` and {lean}`x 1`, then
+the Hamiltonian actions of the paths converge to that of {lean}`x`. -/
 theorem tendsto_cotangentHamiltonianAction_of_tendstoUniformlyOn
     {ι : Type*} {l : Filter ι} [l.IsCountablyGenerated] {γ : ι → ℝ → V × StrongDual ℝ V}
     {x : ℝ → V × StrongDual ℝ V} {h₀ h₁ : V → ℝ} {H : ℝ → V × StrongDual ℝ V → ℝ}
@@ -170,12 +179,13 @@ section Energy
 variable [FiniteDimensional ℝ V] {u : ℝ × ℝ → V × StrongDual ℝ V} {h₀ h₁ : V → ℝ}
   {U : Set (ℝ × ℝ)} {a b : ℝ}
 
-/-- **The energy identity for a continuation strip.** Let `H(s, t, x)` be a `C¹` Hamiltonian
-depending on both strip coordinates, and let `u` be `C²` on an open neighbourhood `U` of
-`[a, b] × [0, 1]`, with its bottom side `t = 0` in the graph of `dh₀` and its top side `t = 1` in
-the graph of `dh₁`. For the perturbation `K = H_{s,t} dt`, the Floer energy of `u` over the
-rectangle is the Hamiltonian action of `t ↦ u(a, t)` for `H(a, ·)`, minus that of `t ↦ u(b, t)`
-for `H(b, ·)`, minus the integral of `∂_s H` along `u`. -/
+/-- *The energy identity for a continuation strip.* Let $`H(s, t, x)` be a $`C^1` Hamiltonian
+depending on both strip coordinates, and let {lean}`u` be $`C^2` on an open neighbourhood {lean}`U`
+of $`[a, b] \times [0, 1]`, with its bottom side $`t = 0` in the graph of $`dh_0` and its top side
+$`t = 1` in the graph of $`dh_1`. For the perturbation $`K = H_{s,t} dt`, the Floer energy of
+{lean}`u` over the rectangle is the Hamiltonian action of $`t \mapsto u(a, t)` for $`H(a, \cdot)`,
+minus that of $`t \mapsto u(b, t)` for $`H(b, \cdot)`, minus the integral of $`\partial_s H` along
+{lean}`u`. -/
 theorem integral_floerEnergyDensity_eq_cotangentHamiltonianAction_sub_sub_integral
     {H : ℝ × ℝ → V × StrongDual ℝ V → ℝ} (hH : ContDiff ℝ 1 (uncurry H)) (hU : IsOpen U)
     (hu : ContDiffOn ℝ 2 u U) (hab : a ≤ b) (hRU : Icc a b ×ˢ Icc 0 1 ⊆ U)
@@ -199,11 +209,11 @@ theorem integral_floerEnergyDensity_eq_cotangentHamiltonianAction_sub_sub_integr
     cotangentHamiltonianAction_def, cotangentHamiltonianAction_def]
   ring
 
-/-- **The energy identity for a Floer strip over a rectangle.** Let `H` be a `C¹` time-dependent
-Hamiltonian and let `u` be `C²` on an open neighbourhood `U` of `[a, b] × [0, 1]`, with its bottom
-side in the graph of `dh₀` and its top side in the graph of `dh₁`. For the perturbation
-`K = H_t dt`, the Floer energy of `u` over the rectangle is the Hamiltonian action of
-`t ↦ u(a, t)` minus that of `t ↦ u(b, t)`. -/
+/-- *The energy identity for a Floer strip over a rectangle.* Let {lean}`H` be a $`C^1`
+time-dependent Hamiltonian and let {lean}`u` be $`C^2` on an open neighbourhood {lean}`U` of
+$`[a, b] \times [0, 1]`, with its bottom side in the graph of $`dh_0` and its top side in the graph
+of $`dh_1`. For the perturbation $`K = H_t dt`, the Floer energy of {lean}`u` over the rectangle is
+the Hamiltonian action of $`t \mapsto u(a, t)` minus that of $`t \mapsto u(b, t)`. -/
 theorem integral_floerEnergyDensity_eq_cotangentHamiltonianAction_sub
     {H : ℝ → V × StrongDual ℝ V → ℝ} (hH : ContDiff ℝ 1 (uncurry H)) (hU : IsOpen U)
     (hu : ContDiffOn ℝ 2 u U) (hab : a ≤ b) (hRU : Icc a b ×ˢ Icc 0 1 ⊆ U)
@@ -226,12 +236,13 @@ theorem integral_floerEnergyDensity_eq_cotangentHamiltonianAction_sub
 
 variable {J : AlmostComplexStructure (V × StrongDual ℝ V)}
 
-/-- **The action estimate along a continuation strip.** Under the hypotheses of
-`TauCeti.integral_floerEnergyDensity_eq_cotangentHamiltonianAction_sub_sub_integral`, if `u` solves
-the Floer equation `∂_s u + J (∂_t u - X_{H_{s,t}}(u)) = 0` on the rectangle for an almost
-complex structure `J` tamed by `ω`, then the Hamiltonian action of `t ↦ u(b, t)` for `H(b, ·)` is
-at most that of `t ↦ u(a, t)` for `H(a, ·)` minus the integral of `∂_s H` along `u`. In particular
-the action decreases along a continuation strip for a Hamiltonian that increases in `s`. -/
+/-- *The action estimate along a continuation strip.* Under the hypotheses of
+{name}`TauCeti.integral_floerEnergyDensity_eq_cotangentHamiltonianAction_sub_sub_integral`, if
+{lean}`u` solves the Floer equation $`\partial_s u + J (\partial_t u - X_{H_{s,t}}(u)) = 0` on the
+rectangle for an almost complex structure {lean}`J` tamed by $`\omega`, then the Hamiltonian action
+of $`t \mapsto u(b, t)` for $`H(b, \cdot)` is at most that of $`t \mapsto u(a, t)` for
+$`H(a, \cdot)` minus the integral of $`\partial_s H` along {lean}`u`. In particular the action
+decreases along a continuation strip for a Hamiltonian that increases in $`s`. -/
 theorem cotangentHamiltonianAction_le_cotangentHamiltonianAction_sub_integral
     (hJ : strongDualCotangentSymplecticForm.Tames J) {H : ℝ × ℝ → V × StrongDual ℝ V → ℝ}
     (hH : ContDiff ℝ 1 (uncurry H)) (hU : IsOpen U) (hu : ContDiffOn ℝ 2 u U) (hab : a ≤ b)
@@ -256,10 +267,11 @@ theorem cotangentHamiltonianAction_le_cotangentHamiltonianAction_sub_integral
           (by simpa using hfloer z hz)
   linarith
 
-/-- **The action decreases along Floer strips.** Under the hypotheses of
-`TauCeti.integral_floerEnergyDensity_eq_cotangentHamiltonianAction_sub`, if `u` solves the Floer
-equation `∂_s u + J (∂_t u - X_{H_t}(u)) = 0` on the rectangle for an almost complex structure `J`
-tamed by `ω`, then the Hamiltonian action of `t ↦ u(b, t)` is at most that of `t ↦ u(a, t)`. -/
+/-- *The action decreases along Floer strips.* Under the hypotheses of
+{name}`TauCeti.integral_floerEnergyDensity_eq_cotangentHamiltonianAction_sub`, if {lean}`u` solves
+the Floer equation $`\partial_s u + J (\partial_t u - X_{H_t}(u)) = 0` on the rectangle for an
+almost complex structure {lean}`J` tamed by $`\omega`, then the Hamiltonian action of
+$`t \mapsto u(b, t)` is at most that of $`t \mapsto u(a, t)`. -/
 theorem cotangentHamiltonianAction_le_cotangentHamiltonianAction
     (hJ : strongDualCotangentSymplecticForm.Tames J) {H : ℝ → V × StrongDual ℝ V → ℝ}
     (hH : ContDiff ℝ 1 (uncurry H)) (hU : IsOpen U) (hu : ContDiffOn ℝ 2 u U) (hab : a ≤ b)
@@ -281,12 +293,14 @@ theorem cotangentHamiltonianAction_le_cotangentHamiltonianAction
       SymplecticForm.floerEnergyDensity_cylindrical_nonneg _ hJ (hfloer z hz)
   linarith
 
-/-- **The energy of a Floer strip.** Let `H` be a `C¹` time-dependent Hamiltonian and let `u` be
-`C²` on an open neighbourhood `U` of `ℝ × [0, 1]`, with `u(s, 0)` in the graph of `dh₀` and
-`u(s, 1)` in the graph of `dh₁`, solving the Floer equation `∂_s u + J (∂_t u - X_{H_t}(u)) = 0`
-there for an almost complex structure `J` tamed by `ω`. If the Hamiltonian actions of the paths
-`t ↦ u(s, t)` tend to `A₁` as `s → -∞` and to `A₂` as `s → ∞`, then the energy of `u` is
-`A₁ - A₂`. -/
+/-- *The energy of a Floer strip.* Let {lean}`H` be a $`C^1` time-dependent Hamiltonian and let
+{lean}`u` be $`C^2` on an open neighbourhood {lean}`U` of $`\mathbb{R} \times [0, 1]`, with
+$`u(s, 0)` in the graph of $`dh_0` and $`u(s, 1)` in the graph of $`dh_1`, solving the Floer
+equation $`\partial_s u + J (\partial_t u - X_{H_t}(u)) = 0` there for an almost complex structure
+{lean}`J` tamed by $`\omega`. If the Hamiltonian actions of the paths $`t \mapsto u(s, t)` tend to
+{lean}`A₁` as $`s \to -\infty` and to {lean}`A₂` as $`s \to \infty`, then the energy of {lean}`u` is
+$`A_1 - A_2`.
+-/
 theorem lintegral_floerEnergyDensity_eq_of_tendsto_cotangentHamiltonianAction
     (hJ : strongDualCotangentSymplecticForm.Tames J) {H : ℝ → V × StrongDual ℝ V → ℝ}
     (hH : ContDiff ℝ 1 (uncurry H)) (hU : IsOpen U) (hu : ContDiffOn ℝ 2 u U)
@@ -325,15 +339,16 @@ theorem lintegral_floerEnergyDensity_eq_of_tendsto_cotangentHamiltonianAction
       (ae_restrict_of_forall_mem (measurableSet_Icc.prod measurableSet_Icc)
         fun z hz ↦ hdens z (hRsub n hz))]
 
-/-- **The energy of a Floer strip is the difference of the actions of its ends.** Suppose a Floer
-strip as in `TauCeti.lintegral_floerEnergyDensity_eq_of_tendsto_cotangentHamiltonianAction`
-converges, as the strip coordinate tends to `-∞` and `+∞`, uniformly on `[0, 1]` to paths `x₀`
-and `x₁`, with the base components of its path derivatives converging uniformly on `[0, 1]` to
-those of `x₀` and `x₁`. If the endpoint potentials are continuous at the endpoints of `x₀` and
-`x₁`, then the energy of the strip is `A_H(x₀) - A_H(x₁)`.
+/-- *The energy of a Floer strip is the difference of the actions of its ends.* Suppose a Floer
+strip as in {name}`TauCeti.lintegral_floerEnergyDensity_eq_of_tendsto_cotangentHamiltonianAction`
+converges, as the strip coordinate tends to $`-\infty` and $`+\infty`, uniformly on $`[0, 1]` to
+paths {lean}`x₀` and {lean}`x₁`, with the base components of its path derivatives converging
+uniformly on $`[0, 1]` to those of {lean}`x₀` and {lean}`x₁`. If the endpoint potentials are
+continuous at the endpoints of {lean}`x₀` and {lean}`x₁`, then the energy of the strip is
+$`A_H(x_0) - A_H(x_1)`.
 
-In Floer applications `x₀` and `x₁` are Hamiltonian chords from the graph of `dh₀` to the graph
-of `dh₁`; the statement does not need this. -/
+In Floer applications {lean}`x₀` and {lean}`x₁` are Hamiltonian chords from the graph of $`dh_0` to
+the graph of $`dh_1`; the statement does not need this. -/
 theorem lintegral_floerEnergyDensity_eq_of_tendstoUniformlyOn
     (hJ : strongDualCotangentSymplecticForm.Tames J) {H : ℝ → V × StrongDual ℝ V → ℝ}
     (hH : ContDiff ℝ 1 (uncurry H)) (hU : IsOpen U) (hu : ContDiffOn ℝ 2 u U)

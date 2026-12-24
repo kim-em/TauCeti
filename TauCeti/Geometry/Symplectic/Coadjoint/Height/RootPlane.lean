@@ -7,66 +7,73 @@ module
 
 public import TauCeti.Algebra.Lie.Coadjoint.Height.TangentModel
 public import TauCeti.Geometry.Symplectic.Coadjoint.Height.InvariantForm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Morse indices of heights on coadjoint orbits at torus points
 
-Let `G` be a real Lie group with Lie algebra `𝔤 = GroupLieAlgebra I G`, let `O = G ⧸ G_ν` be the
-coadjoint orbit of `ν ∈ 𝔤*` with orbit map `μ : O → 𝔤*`, and let `f_X = ⟨μ, X⟩` be the height of
-`X ∈ 𝔤`. For an invariant bilinear form `B` on `𝔤` and `μ x = B q`, the Morse index of `f_X` at a
-critical point `x` is the negative index of the height Hessian
-`h_(q,X)(A, C) = -B(⁅A, q⁆, ⁅C, X⁆)` (`LinearMap.BilinForm.heightHessian`) and, for a
-possibly degenerate `B`, `x` is nondegenerate exactly when the kernel of `h_(q,X)` is the
-infinitesimal stabilizer of `B q`
-(`TauCeti.Geometry.Symplectic.Coadjoint.Height.InvariantForm`). This file evaluates these
+Let $`G` be a real Lie group with Lie algebra
+$`\mathfrak{g} = \operatorname{GroupLieAlgebra}(I, G)`, let $`O = G / G_{\nu}` be the coadjoint
+orbit of $`\nu \in \mathfrak{g}^*` with orbit map $`\mu : O \to \mathfrak{g}^*`, and let
+$`f_X = \langle\mu, X\rangle` be the height of $`X \in \mathfrak{g}`. For an invariant bilinear form
+$`B` on $`\mathfrak{g}` and $`\mu x = B q`, the Morse index of $`f_X` at a critical point $`x` is
+the negative index of the height Hessian $`h_{q,X}(A, C) = -B([A, q], [C, X])`
+({name}`LinearMap.BilinForm.heightHessian`) and, for a possibly degenerate $`B`, $`x` is
+nondegenerate exactly when the kernel of $`h_{q,X}` is the infinitesimal stabilizer of $`B q`
+({module}`TauCeti.Geometry.Symplectic.Coadjoint.Height.InvariantForm`). This file evaluates these
 statements in a root-plane decomposition.
 
-Now let `𝔤` carry a root-plane decomposition `𝔤 = t + Σ E_i` (`TauCeti.IsRootPlaneDecomposition`),
-as the Lie algebra of a compact group does for the Lie algebra `t` of a maximal torus, and let
-`q, X ∈ t`. The height Hessian is diagonal in the planes, so on the orbit manifold, in the
-namespace `TauCeti.IsRootPlaneDecomposition`:
+Now let $`\mathfrak{g}` carry a root-plane decomposition $`\mathfrak{g} = t + \Sigma E_i`
+({name}`TauCeti.IsRootPlaneDecomposition`), as the Lie algebra of a compact group does for the Lie
+algebra $`t` of a maximal torus, and let $`q, X \in t`. The height Hessian is diagonal in the
+planes, so on the orbit manifold, in the namespace {name}`TauCeti.IsRootPlaneDecomposition`:
 
-* the Morse index of `f_X` at `x` is `Σ dim E_i` over the planes with `α_i(q) α_i(X) > 0`
-  (`manifoldMorseIndex_orbitMap_coadjointRepresentation_apply_eq_sum`), that is
-  **`index_x(f_X) = 2 #{i | α_i(q) α_i(X) > 0}`** for planes of dimension two
-  (`manifoldMorseIndex_orbitMap_coadjointRepresentation_apply_eq_two_mul_card`);
-* `x` is a nondegenerate critical point exactly when `α_i(X) ≠ 0` for every nonzero plane
-  with `α_i(q) ≠ 0`
-  (`isManifoldNondegenerateCriticalPoint_orbitMap_coadjointRepresentation_apply_iff`);
-* for planes of dimension two and a separating `B`, the orbit through `B q` has dimension
-  `2 #{i | α_i(q) ≠ 0}`
-  (`finrank_quotientModelSpace_stabilizer_coadjointRepresentation_eq_two_mul_card`).
+* the Morse index of $`f_X` at $`x` is $`\Sigma \dim E_i` over the planes with
+  $`\alpha_i(q) \alpha_i(X) > 0`
+  ({forward (full := TauCeti.IsRootPlaneDecomposition.manifoldMorseIndex_orbitMap_coadjointRepresentation_apply_eq_sum)}`manifoldMorseIndex_orbitMap_coadjointRepresentation_apply_eq_sum`),
+  that is *$`\operatorname{index}_x(f_X) = 2 \# \{i \mid \alpha_i(q) \alpha_i(X) > 0\}`* for planes
+  of dimension two
+  ({forward (full := TauCeti.IsRootPlaneDecomposition.manifoldMorseIndex_orbitMap_coadjointRepresentation_apply_eq_two_mul_card)}`manifoldMorseIndex_orbitMap_coadjointRepresentation_apply_eq_two_mul_card`);
+* $`x` is a nondegenerate critical point exactly when $`\alpha_i(X) \ne 0` for every nonzero plane
+  with $`\alpha_i(q) \ne 0`
+  ({forward (full := TauCeti.IsRootPlaneDecomposition.isManifoldNondegenerateCriticalPoint_orbitMap_coadjointRepresentation_apply_iff)}`isManifoldNondegenerateCriticalPoint_orbitMap_coadjointRepresentation_apply_iff`);
+* for planes of dimension two and a separating $`B`, the orbit through $`B q` has dimension
+  $`2 \# \{i \mid \alpha_i(q) \ne 0\}`
+  ({forward (full := TauCeti.IsRootPlaneDecomposition.finrank_quotientModelSpace_stabilizer_coadjointRepresentation_eq_two_mul_card)}`finrank_quotientModelSpace_stabilizer_coadjointRepresentation_eq_two_mul_card`).
 
-For a **regular** `X ∈ t`, meaning `α_i(X) ≠ 0` whenever `E_i ≠ ⊥`, the critical points of
-`f_X` are exactly the points whose covectors vanish on the sum of the planes
-(`criticalPoints_eq_preimage_dualAnnihilator`). Such a covector has no nonzero infinitesimal
-orbit direction fixed by `X`, so `f_X` is Morse on every coadjoint orbit, with no invariance or
-separation assumption on `B` (`isMorse_orbitMap_coadjointRepresentation_apply`).
+For a *regular* $`X \in t`, meaning $`\alpha_i(X) \ne 0` whenever $`E_i \ne \bot`, the critical
+points of $`f_X` are exactly the points whose covectors vanish on the sum of the planes
+({forward (full := TauCeti.IsRootPlaneDecomposition.criticalPoints_eq_preimage_dualAnnihilator)}`criticalPoints_eq_preimage_dualAnnihilator`).
+Such a covector has no nonzero infinitesimal orbit direction fixed by $`X`, so $`f_X` is Morse on
+every coadjoint orbit, with no invariance or separation assumption on $`B`
+({forward (full := TauCeti.IsRootPlaneDecomposition.isMorse_orbitMap_coadjointRepresentation_apply)}`isMorse_orbitMap_coadjointRepresentation_apply`).
 
-For invariant `B`, a point with covector `B q` is critical exactly when `q ∈ t`
-(`mem_criticalPoints_orbitMap_coadjointRepresentation_apply_iff_mem`). When `B` is also
-separating, every covector has this form
-(`criticalPoints_eq_preimage_orbitMap_coadjointRepresentation`). This gives the index
-formula behind Bott's computation of the homology of flag manifolds and, more generally, of the
-coadjoint orbits of compact Lie groups.
+For invariant $`B`, a point with covector $`B q` is critical exactly when $`q \in t`
+({forward (full := TauCeti.IsRootPlaneDecomposition.mem_criticalPoints_orbitMap_coadjointRepresentation_apply_iff_mem)}`mem_criticalPoints_orbitMap_coadjointRepresentation_apply_iff_mem`).
+When $`B` is also separating, every covector has this form
+({forward (full := TauCeti.IsRootPlaneDecomposition.criticalPoints_eq_preimage_orbitMap_coadjointRepresentation)}`criticalPoints_eq_preimage_orbitMap_coadjointRepresentation`).
+This gives the index formula behind Bott's computation of the homology of flag manifolds and, more
+generally, of the coadjoint orbits of compact Lie groups.
 
 ## Main results
 
-* `manifoldMorseIndex_orbitMap_coadjointRepresentation_apply_eq_two_mul_card`, in the namespace
-  `TauCeti.IsRootPlaneDecomposition`: the Morse index at a torus point counts the root planes
-  with `α_i(q) α_i(X) > 0`.
-* `criticalPoints_eq_preimage_dualAnnihilator`, in the namespace
-  `TauCeti.IsRootPlaneDecomposition`: the critical covectors of a regular height vanish on
-  the root planes.
-* `isMorse_orbitMap_coadjointRepresentation_apply`, in the namespace
-  `TauCeti.IsRootPlaneDecomposition`: the height of a regular element of `t` is a Morse function
-  on every coadjoint orbit.
+* {forward (full := TauCeti.IsRootPlaneDecomposition.manifoldMorseIndex_orbitMap_coadjointRepresentation_apply_eq_two_mul_card)}`manifoldMorseIndex_orbitMap_coadjointRepresentation_apply_eq_two_mul_card`,
+  in the namespace {name}`TauCeti.IsRootPlaneDecomposition`: the Morse index at a torus point counts
+  the root planes with $`\alpha_i(q) \alpha_i(X) > 0`.
+* {forward (full := TauCeti.IsRootPlaneDecomposition.criticalPoints_eq_preimage_dualAnnihilator)}`criticalPoints_eq_preimage_dualAnnihilator`,
+  in the namespace {name}`TauCeti.IsRootPlaneDecomposition`: the critical covectors of a regular
+  height vanish on the root planes.
+* {forward (full := TauCeti.IsRootPlaneDecomposition.isMorse_orbitMap_coadjointRepresentation_apply)}`isMorse_orbitMap_coadjointRepresentation_apply`,
+  in the namespace {name}`TauCeti.IsRootPlaneDecomposition`: the height of a regular element of $`t`
+  is a Morse function on every coadjoint orbit.
 
 ## References
 
-* R. Bott, *An application of the Morse theory to the topology of Lie-groups*, Bull. Soc. Math.
+* R. Bott, _An application of the Morse theory to the topology of Lie-groups_, Bull. Soc. Math.
   France 84 (1956), 251–281.
-* M. Audin, *Torus Actions on Symplectic Manifolds*, 2nd ed., Progress in Mathematics 93,
+* M. Audin, _Torus Actions on Symplectic Manifolds_, 2nd ed., Progress in Mathematics 93,
   Birkhäuser, 2004, Chapter II (coadjoint orbits and their height functions).
 * J. J. Duistermaat, J. A. C. Kolk and V. S. Varadarajan, *Functions, flows and oscillatory
   integrals on flag manifolds and conjugacy classes in real semisimple Lie groups*, Compositio
@@ -94,9 +101,10 @@ variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensi
   {ι : Type*} {t : Submodule ℝ (GroupLieAlgebra I G)} {α : ι → Dual ℝ t}
   {F : ι → Submodule ℝ (GroupLieAlgebra I G)} {J : (i : ι) → Module.End ℝ (F i)} {X : t}
 
-/-- **The Morse index of a height at a torus point.** In a root-plane decomposition of `𝔤` for an
-invariant form `B`, if `μ x = B q` with `q ∈ t`, then for `X ∈ t` the Morse index of the height
-`f_X` at `x` is the sum of the dimensions of the root planes with `α_i(q) α_i(X) > 0`. -/
+/-- *The Morse index of a height at a torus point.* In a root-plane decomposition of $`\mathfrak{g}`
+for an invariant form {lean}`B`, if $`\mu x = B q` with $`q \in t`, then for $`X \in t` the Morse
+index of the height $`f_X` at {lean}`x` is the sum of the dimensions of the root planes with
+$`\alpha_i(q) \alpha_i(X) > 0`. -/
 theorem manifoldMorseIndex_orbitMap_coadjointRepresentation_apply_eq_sum [Fintype ι]
     (hD : IsRootPlaneDecomposition B t α F J) (hB : B.lieInvariant (GroupLieAlgebra I G))
     {q : t} (hq : (coadjointRepresentation ℝ I G).orbitMap ν x = B q) :
@@ -109,10 +117,10 @@ theorem manifoldMorseIndex_orbitMap_coadjointRepresentation_apply_eq_sum [Fintyp
       (hD.lie_eq_zero X.property q.property),
     hD.sigNeg_toQuadraticMap_heightHessian]
 
-/-- **The Morse index of a height at a torus point, for planes of dimension two.** In a root-plane
-decomposition of `𝔤` for an invariant form `B` whose planes have dimension two, as for the Lie
-algebra of a compact group, if `μ x = B q` with `q ∈ t`, then for `X ∈ t` the Morse index of the
-height `f_X` at `x` is `2 #{i | α_i(q) α_i(X) > 0}`. -/
+/-- *The Morse index of a height at a torus point, for planes of dimension two.* In a root-plane
+decomposition of $`\mathfrak{g}` for an invariant form {lean}`B` whose planes have dimension two, as
+for the Lie algebra of a compact group, if $`\mu x = B q` with $`q \in t`, then for $`X \in t` the
+Morse index of the height $`f_X` at {lean}`x` is $`2 \# \{i \mid \alpha_i(q) \alpha_i(X) > 0\}`. -/
 theorem manifoldMorseIndex_orbitMap_coadjointRepresentation_apply_eq_two_mul_card [Fintype ι]
     (hD : IsRootPlaneDecomposition B t α F J) (hB : B.lieInvariant (GroupLieAlgebra I G))
     (hF : ∀ i, finrank ℝ (F i) = 2) {q : t}
@@ -126,10 +134,10 @@ theorem manifoldMorseIndex_orbitMap_coadjointRepresentation_apply_eq_two_mul_car
       (hD.lie_eq_zero X.property q.property),
     hD.sigNeg_toQuadraticMap_heightHessian_eq_two_mul_card hF]
 
-/-- **The dimension of a coadjoint orbit through a torus point.** In a root-plane decomposition of
-`𝔤` with planes of dimension two, for a separating invariant form `B` and `q ∈ t`, the coadjoint
-orbit of `B q` has dimension `2 #{i | α_i(q) ≠ 0}`: the planes with `α_i(q) = 0` lie in the
-infinitesimal stabilizer. -/
+/-- *The dimension of a coadjoint orbit through a torus point.* In a root-plane decomposition of
+$`\mathfrak{g}` with planes of dimension two, for a separating invariant form {lean}`B` and
+$`q \in t`, the coadjoint orbit of {lean}`B q` has dimension $`2 \# \{i \mid \alpha_i(q) \ne 0\}`:
+the planes with $`\alpha_i(q) = 0` lie in the infinitesimal stabilizer. -/
 theorem finrank_quotientModelSpace_stabilizer_coadjointRepresentation_eq_two_mul_card [Fintype ι]
     (hD : IsRootPlaneDecomposition B t α F J) (hB : B.lieInvariant (GroupLieAlgebra I G))
     (hsep : B.SeparatingLeft) (hF : ∀ i, finrank ℝ (F i) = 2) (q : t) :
@@ -140,10 +148,10 @@ theorem finrank_quotientModelSpace_stabilizer_coadjointRepresentation_eq_two_mul
     hD.finrank_quotient_lieAnnihilator hB hsep q, Finset.sum_congr rfl fun i _ ↦ hF i,
     Finset.sum_const, smul_eq_mul, mul_comm]
 
-/-- **Nondegenerate critical points of a height at a torus point.** In a root-plane decomposition
-of `𝔤` for an invariant form `B`, if `μ x = B q` with `q ∈ t`, then for `X ∈ t` the point
-`x` is a nondegenerate critical point of the height `f_X` exactly when `α_i(X) ≠ 0` for every
-nonzero plane with `α_i(q) ≠ 0`. -/
+/-- *Nondegenerate critical points of a height at a torus point.* In a root-plane decomposition of
+$`\mathfrak{g}` for an invariant form {lean}`B`, if $`\mu x = B q` with $`q \in t`, then for
+$`X \in t` the point {lean}`x` is a nondegenerate critical point of the height $`f_X` exactly when
+$`\alpha_i(X) \ne 0` for every nonzero plane with $`\alpha_i(q) \ne 0`. -/
 theorem isManifoldNondegenerateCriticalPoint_orbitMap_coadjointRepresentation_apply_iff
     (hD : IsRootPlaneDecomposition B t α F J) (hB : B.lieInvariant (GroupLieAlgebra I G))
     {q : t} (hq : (coadjointRepresentation ℝ I G).orbitMap ν x = B q) :
@@ -160,7 +168,7 @@ theorem isManifoldNondegenerateCriticalPoint_orbitMap_coadjointRepresentation_ap
       hB hq (by rw [hB.lie_apply_eq, hD.lie_eq_zero X.property q.property, map_zero]),
     hker, hD.ker_heightHessian_eq_ker_ad_iff]
 
-/-- **The common critical set of regular heights.** A point of the orbit is critical precisely
+/-- *The common critical set of regular heights.* A point of the orbit is critical precisely
 when its covector vanishes on all root planes. -/
 theorem criticalPoints_eq_preimage_dualAnnihilator
     (hD : IsRootPlaneDecomposition B t α F J) (hX : ∀ i, F i ≠ ⊥ → α i X ≠ 0) :
@@ -173,9 +181,9 @@ theorem criticalPoints_eq_preimage_dualAnnihilator
     ν.mem_criticalPoints_orbitMap_coadjointRepresentation_apply_iff,
     hD.lie_eq_zero_iff_mem_dualAnnihilator_iSup hX]
 
-/-- **The critical points of a regular height.** Let `B` be invariant, possibly degenerate, and
-let `α_i(X) ≠ 0` for every nonzero plane. If `μ x = B q`, then `x` is a critical point of the
-height `f_X` exactly when `q ∈ t`. -/
+/-- *The critical points of a regular height.* Let {lean}`B` be invariant, possibly degenerate, and
+let $`\alpha_i(X) \ne 0` for every nonzero plane. If $`\mu x = B q`, then {lean}`x` is a critical
+point of the height $`f_X` exactly when $`q \in t`. -/
 theorem mem_criticalPoints_orbitMap_coadjointRepresentation_apply_iff_mem
     (hD : IsRootPlaneDecomposition B t α F J) (hB : B.lieInvariant (GroupLieAlgebra I G))
     (hX : ∀ i, F i ≠ ⊥ → α i X ≠ 0) {q : GroupLieAlgebra I G}
@@ -188,10 +196,10 @@ theorem mem_criticalPoints_orbitMap_coadjointRepresentation_apply_iff_mem
     hD.apply_lie_eq_zero_iff]
   exact ⟨hD.mem_of_lie_eq_zero hX, hD.lie_eq_zero X.property⟩
 
-/-- **The critical set of a regular height.** In a root-plane decomposition of `𝔤` for a
-separating invariant form `B`, let `α_i(X) ≠ 0` for every nonzero plane. Then the
-critical points of the height `f_X` on the coadjoint orbit of `ν` are the points `x` with
-`μ x ∈ B t`. In particular the critical set is the same for every regular `X`. -/
+/-- *The critical set of a regular height.* In a root-plane decomposition of $`\mathfrak{g}` for a
+separating invariant form {lean}`B`, let $`\alpha_i(X) \ne 0` for every nonzero plane. Then the
+critical points of the height $`f_X` on the coadjoint orbit of {lean}`ν` are the points $`x` with
+$`\mu x \in B t`. In particular the critical set is the same for every regular {lean}`X`. -/
 theorem criticalPoints_eq_preimage_orbitMap_coadjointRepresentation
     (hD : IsRootPlaneDecomposition B t α F J) (hB : B.lieInvariant (GroupLieAlgebra I G))
     (hsep : B.SeparatingLeft) (hX : ∀ i, F i ≠ ⊥ → α i X ≠ 0) :
@@ -209,9 +217,9 @@ theorem criticalPoints_eq_preimage_orbitMap_coadjointRepresentation
   rw [hD.mem_criticalPoints_orbitMap_coadjointRepresentation_apply_iff_mem hB hX hq,
     Set.mem_preimage, hq, hsep.injective.mem_set_image, SetLike.mem_coe]
 
-/-- **Nondegeneracy at a critical point of a regular height.** In a root-plane decomposition of
-`𝔤`, let `α_i(X) ≠ 0` for every nonzero plane. Then every critical point of the height `f_X`
-on every coadjoint orbit is nondegenerate. -/
+/-- *Nondegeneracy at a critical point of a regular height.* In a root-plane decomposition of
+$`\mathfrak{g}`, let $`\alpha_i(X) \ne 0` for every nonzero plane. Then every critical point of the
+height $`f_X` on every coadjoint orbit is nondegenerate. -/
 theorem isManifoldNondegenerateCriticalPoint_orbitMap_coadjointRepresentation_apply
     (hD : IsRootPlaneDecomposition B t α F J) (hX : ∀ i, F i ≠ ⊥ → α i X ≠ 0)
     (hx : x ∈ criticalPoints
@@ -227,9 +235,9 @@ theorem isManifoldNondegenerateCriticalPoint_orbitMap_coadjointRepresentation_ap
   rw [Dual.lie_apply, Dual.lie_apply, ← lie_skew ξ, map_neg, hξ]
   simp
 
-/-- **The height of a regular element of `t` is a Morse function.** In a root-plane decomposition of
-`𝔤`, if no root of a nonzero plane vanishes at `X ∈ t`, the height `f_X` is a Morse function
-on every coadjoint orbit. -/
+/-- *The height of a regular element of {lean}`t` is a Morse function.* In a root-plane
+decomposition of $`\mathfrak{g}`, if no root of a nonzero plane vanishes at $`X \in t`, the height
+$`f_X` is a Morse function on every coadjoint orbit. -/
 theorem isMorse_orbitMap_coadjointRepresentation_apply
     (hD : IsRootPlaneDecomposition B t α F J) (hX : ∀ i, F i ≠ ⊥ → α i X ≠ 0) :
     IsMorse 𝓘(ℝ, Subgroup.QuotientModelSpace I ((coadjointRepresentation ℝ I G).stabilizer ν))

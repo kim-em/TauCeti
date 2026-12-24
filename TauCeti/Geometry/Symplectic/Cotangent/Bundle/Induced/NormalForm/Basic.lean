@@ -10,99 +10,112 @@ public import TauCeti.Geometry.Symplectic.Manifold.RelativeMoser.ProperOrbit
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.MFDeriv
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.OpenSubset
 import TauCeti.Geometry.Symplectic.Hamiltonian.EquivariantMomentMap.Pullback
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The local normal form of a proper Hamiltonian action
 
-Let a Lie group `G`, not necessarily compact, act smoothly and properly on a manifold `M`,
-preserving a closed two-form `σ` with a coadjoint-equivariant momentum map `μ : M → 𝔤*`, and let
-`p ∈ M` be a point at which `σ` is nondegenerate, with stabilizer `K = G_p`, compact by properness,
-and momentum value `ν = μ(p)`. The Marle–Guillemin–Sternberg
-local model of the action near the orbit `G • p` is the balanced product
+Let a Lie group $`G`, not necessarily compact, act smoothly and properly on a manifold $`M`,
+preserving a closed two-form $`\sigma` with a coadjoint-equivariant momentum map
+$`\mu : M \to \mathfrak{g}^*`, and let $`p \in M` be a point at which $`\sigma` is nondegenerate,
+with stabilizer $`K = G_p`, compact by properness, and momentum value $`\nu = \mu(p)`. The
+Marle–Guillemin–Sternberg local model of the action near the orbit $`G \cdot p` is the balanced
+product
 
-`Y = G ×_K (𝔪* × V)`
+$`Y = G \times_K (\mathfrak{m}^* \times V)`
 
-with its induced closed two-form `Ω` (`TauCeti.CotangentBundle.balancedProductInducedForm` for the
-fibre form `TauCeti.CotangentBundle.localModelForm`) and its momentum map
-`μ_Y [g, a, v] = Ad*_g (ν + a ∘ P + μ_V(v) ∘ R)`
-(`TauCeti.CotangentBundle.balancedProductInducedMomentMap`), where `V` is a symplectic
-representation of `K` and `𝔪` a `K`-invariant complement of `𝔨` in the coadjoint stabilizer of `ν`.
+with its induced closed two-form $`\Omega`
+({name}`TauCeti.CotangentBundle.balancedProductInducedForm` for the fibre form
+{name}`TauCeti.CotangentBundle.localModelForm`) and its momentum map
+$`\mu_Y [g, a, v] = \operatorname{Ad}^*_g (\nu + a \circ P + \mu_V(v) \circ R)`
+({name}`TauCeti.CotangentBundle.balancedProductInducedMomentMap`), where $`V` is a symplectic
+representation of $`K` and $`\mathfrak{m}` a $`K`-invariant complement of $`\mathfrak{k}` in the
+coadjoint stabilizer of $`\nu`.
 
-This file proves the **local normal form** of the action
-(`TauCeti.CotangentBundle.exists_partialDiffeomorph_balancedProductInducedMomentMap_eq`): given a
-linear normal form `e : (𝔪 × 𝔪*) × (𝔮 × V) ≃ T_p M` of `σ` at `p`, as in the tubular comparison
-`TauCeti.CotangentBundle.exists_partialDiffeomorph_eval₂_mfderiv_eq_balancedProductInducedForm`,
-there is a `G`-equivariant diffeomorphism `Φ` from a `G`-invariant open neighbourhood of `p` in `M`
-onto an open subset of `Y`, with `Φ p = [1, 0, 0]`, which pulls `Ω` back to `σ` and carries `μ` to
-the momentum map of the model:
+This file proves the *local normal form* of the action
+({forward}`TauCeti.CotangentBundle.exists_partialDiffeomorph_balancedProductInducedMomentMap_eq`):
+given a linear normal form
+$`e : (\mathfrak{m} \times \mathfrak{m}^*) \times (\mathfrak{q} \times V) \simeq T_p M` of $`\sigma`
+at $`p`, as in the tubular comparison
+{name}`TauCeti.CotangentBundle.exists_partialDiffeomorph_eval₂_mfderiv_eq_balancedProductInducedForm`,
+there is a $`G`-equivariant diffeomorphism $`\Phi` from a $`G`-invariant open neighbourhood of $`p`
+in $`M` onto an open subset of $`Y`, with $`\Phi p = [1, 0, 0]`, which pulls $`\Omega` back to
+$`\sigma` and carries $`\mu` to the momentum map of the model:
 
-`Φ^* Ω = σ`  and  `μ_Y ∘ Φ = μ`.
+$`\Phi^* \Omega = \sigma`  and  $`\mu_Y \circ \Phi = \mu`.
 
-Moreover `Φ` linearizes to the given normal form: its differential at `p` is the inverse of `e`,
-read on `T_{[1, 0, 0]} Y` through the tangent identification
-`TauCeti.CotangentBundle.localModelTangentEquiv` of the model.
+Moreover $`\Phi` linearizes to the given normal form: its differential at $`p` is the inverse of
+$`e`, read on $`T_{[1, 0, 0]} Y` through the tangent identification
+{name}`TauCeti.CotangentBundle.localModelTangentEquiv` of the model.
 
-The first identity does not involve `μ`: for any closed invariant two-form `σ`, nondegenerate at
-`p`, with a linear normal form at `p` for some covector `ν`, an equivariant `Φ` with `Φ^* Ω = σ`
-exists (`TauCeti.CotangentBundle.exists_partialDiffeomorph_eval₂_balancedProductInducedForm_eq`).
+The first identity does not involve $`\mu`: for any closed invariant two-form $`\sigma`,
+nondegenerate at $`p`, with a linear normal form at $`p` for some covector $`\nu`, an equivariant
+$`\Phi` with $`\Phi^* \Omega = \sigma` exists
+({forward}`TauCeti.CotangentBundle.exists_partialDiffeomorph_eval₂_balancedProductInducedForm_eq`).
 
 The normal form also holds in the inverse direction, as a map out of the model
-(`TauCeti.CotangentBundle.exists_partialDiffeomorph_apply_eq_balancedProductInducedMomentMap`):
-there is a `G`-equivariant partial diffeomorphism `Φ` from a `G`-invariant open neighbourhood of
-the zero orbit `{[g, 0, 0]}` of `Y` into `M`, with `Φ [g, 0, 0] = g • p` and differential `e` at
-`[1, 0, 0]`, such that `Φ^* σ = Ω` and `μ ∘ Φ = μ_Y` on its whole source.
+({forward}`TauCeti.CotangentBundle.exists_partialDiffeomorph_apply_eq_balancedProductInducedMomentMap`):
+there is a $`G`-equivariant partial diffeomorphism $`\Phi` from a $`G`-invariant open neighbourhood
+of the zero orbit $`\{[g, 0, 0]\}` of $`Y` into $`M`, with $`\Phi [g, 0, 0] = g \cdot p` and
+differential $`e` at $`[1, 0, 0]`, such that $`\Phi^* \sigma = \Omega` and $`\mu \circ \Phi = \mu_Y`
+on its whole source.
 
 So near an orbit, a proper Hamiltonian action is determined, up to equivariant
 symplectomorphism intertwining the momentum maps, by the linear data at a single point: the
-stabilizer `K`, the momentum value `ν` and the symplectic slice representation `V`.
+stabilizer $`K`, the momentum value $`\nu` and the symplectic slice representation $`V`.
 
 The proof has two steps.
 
-* **Moser's argument along the orbit.** The tubular comparison gives a smooth `G`-equivariant map
-  `Ψ` from the model to `M`, a partial diffeomorphism near the zero orbit, with
-  `Ψ [g, 0, 0] = g • p` and `Ψ^* σ = Ω` along the zero orbit. Moser's argument along the zero
-  orbit (`TauCeti.SmoothTwoForm.exists_equivariant_partialDiffeomorph_eqOn_orbit_of_eval₂_eq`)
-  corrects it to an equivariant partial diffeomorphism pulling `σ` back to `Ω` on a whole invariant
-  neighbourhood of the zero orbit. Its homotopy onto the zero orbit is the fibre scaling
-  `[g, z] ↦ [g, t • z]` of the model (`TauCeti.BalancedProduct.fiberScaling`), which is
-  `G`-equivariant, so the primitive it produces is invariant without averaging over `G`. The
-  primitive also has zero first jet along the zero orbit, so the correction keeps the differential
-  of `Ψ` at `[1, 0, 0]`, which the tube prescribes to be `e`. The map `Φ` out of `M` is its inverse
-  (`TauCeti.SmoothTwoForm.exists_equivariant_partialDiffeomorph_eval₂_eq_of_eval₂_eq_on`).
-* **Matching the momentum maps.** The maps `μ_Y ∘ Φ` and `μ` are both momentum maps of the action
-  for `σ` on the source of `Φ`, since `Φ` is equivariant and symplectic, so their components differ
-  by functions with zero differential. Both take the value `ν` at `p`, so they agree on the
-  connected component of `p` in the source, and by coadjoint equivariance on its `G`-saturation, to
-  which `Φ` is restricted
-  (`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.exists_isOpen_forall_apply_eq_of_apply_eq`,
-  `TauCeti.SmoothTwoForm.IsEquivariantMomentMap.exists_restrOpen_apply_eq`).
+* *Moser's argument along the orbit.* The tubular comparison gives a smooth $`G`-equivariant map
+  $`\Psi` from the model to $`M`, a partial diffeomorphism near the zero orbit, with
+  $`\Psi [g, 0, 0] = g \cdot p` and $`\Psi^* \sigma = \Omega` along the zero orbit. Moser's argument
+  along the zero orbit
+  ({name}`TauCeti.SmoothTwoForm.exists_equivariant_partialDiffeomorph_eqOn_orbit_of_eval₂_eq`)
+  corrects it to an equivariant partial diffeomorphism pulling $`\sigma` back to $`\Omega` on a
+  whole invariant neighbourhood of the zero orbit. Its homotopy onto the zero orbit is the fibre
+  scaling $`[g, z] \mapsto [g, t \cdot z]` of the model
+  ({name}`TauCeti.BalancedProduct.fiberScaling`), which is $`G`-equivariant, so the primitive it
+  produces is invariant without averaging over $`G`. The primitive also has zero first jet along the
+  zero orbit, so the correction keeps the differential of $`\Psi` at $`[1, 0, 0]`, which the tube
+  prescribes to be $`e`. The map $`\Phi` out of $`M` is its inverse
+  ({name}`TauCeti.SmoothTwoForm.exists_equivariant_partialDiffeomorph_eval₂_eq_of_eval₂_eq_on`).
+* *Matching the momentum maps.* The maps $`\mu_Y \circ \Phi` and $`\mu` are both momentum maps of
+  the action for $`\sigma` on the source of $`\Phi`, since $`\Phi` is equivariant and symplectic, so
+  their components differ by functions with zero differential. Both take the value $`\nu` at $`p`,
+  so they agree on the connected component of $`p` in the source, and by coadjoint equivariance on
+  its $`G`-saturation, to which $`\Phi` is restricted
+  ({name}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.exists_isOpen_forall_apply_eq_of_apply_eq`,
+  {name}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.exists_restrOpen_apply_eq`).
 
-Neither `G` nor the orbit `G • p ≅ G ⧸ K` need be compact, and `G` and `K` may be disconnected.
-Properness supplies the tube around the orbit and the compactness of `K`, and the invariant
-neighbourhoods of the orbit are saturations of small neighbourhoods of a single point, so no
-uniform radius around the orbit is needed. A compact Lie group acts properly on every Hausdorff
-manifold (`TauCeti.properSMul_of_compactSpace`), so this includes the normal form of Marle and of
-Guillemin–Sternberg for compact groups.
+Neither $`G` nor the orbit $`G \cdot p \cong G / K` need be compact, and $`G` and $`K` may be
+disconnected. Properness supplies the tube around the orbit and the compactness of $`K`, and the
+invariant neighbourhoods of the orbit are saturations of small neighbourhoods of a single point, so
+no uniform radius around the orbit is needed. A compact Lie group acts properly on every Hausdorff
+manifold ({name}`TauCeti.properSMul_of_compactSpace`), so this includes the normal form of Marle and
+of Guillemin–Sternberg for compact groups.
 
 ## Main results
 
-* `TauCeti.CotangentBundle.exists_partialDiffeomorph_eval₂_balancedProductInducedForm_eq`: a
-  neighbourhood of the orbit is equivariantly symplectomorphic to a neighbourhood of the zero orbit
-  of the local model.
-* `TauCeti.CotangentBundle.exists_partialDiffeomorph_balancedProductInducedMomentMap_eq`: the local
-  normal form of a proper Hamiltonian action near an orbit, intertwining the momentum maps.
-* `TauCeti.CotangentBundle.exists_partialDiffeomorph_apply_eq_balancedProductInducedMomentMap`:
-  the same normal form, as a map from a neighbourhood of the zero orbit of the model into `M`.
+* {forward}`TauCeti.CotangentBundle.exists_partialDiffeomorph_eval₂_balancedProductInducedForm_eq`:
+  a neighbourhood of the orbit is equivariantly symplectomorphic to a neighbourhood of the zero
+  orbit of the local model.
+* {forward}`TauCeti.CotangentBundle.exists_partialDiffeomorph_balancedProductInducedMomentMap_eq`:
+  the local normal form of a proper Hamiltonian action near an orbit, intertwining the momentum
+  maps.
+* {forward}`TauCeti.CotangentBundle.exists_partialDiffeomorph_apply_eq_balancedProductInducedMomentMap`:
+  the same normal form, as a map from a neighbourhood of the zero orbit of the model into $`M`.
 
 ## References
 
-* C.-M. Marle, *Modèle d'action hamiltonienne d'un groupe de Lie sur une variété symplectique*,
+* C.-M. Marle, _Modèle d'action hamiltonienne d'un groupe de Lie sur une variété symplectique_,
   Rend. Sem. Mat. Univ. Politec. Torino 43 (1985), 227–251.
-* V. Guillemin, S. Sternberg, *A normal form for the moment map*, in *Differential Geometric
+* V. Guillemin, S. Sternberg, _A normal form for the moment map_, in *Differential Geometric
   Methods in Mathematical Physics*, Mathematical Physics Studies 6, Reidel, 1984, 161–175.
-* L. Bates, E. Lerman, *Proper group actions and symplectic stratified spaces*, Pacific J. Math.
+* L. Bates, E. Lerman, _Proper group actions and symplectic stratified spaces_, Pacific J. Math.
   181 (1997), 201–229, §2 (the local model and its momentum map).
-* J.-P. Ortega and T. S. Ratiu, *Momentum Maps and Hamiltonian Reduction*, Progress in
+* J.-P. Ortega and T. S. Ratiu, _Momentum Maps and Hamiltonian Reduction_, Progress in
   Mathematics 222, Birkhäuser, 2004, Section 7.2 (the Marle–Guillemin–Sternberg normal form).
 -/
 
@@ -148,12 +161,12 @@ variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensi
 
 /-! ### Moser's argument along the zero orbit -/
 
-/-- The symplectic part of the local normal form: Moser's argument along the zero orbit
-corrects the tube of the linear normal form `e` to an equivariant partial diffeomorphism from the
-local model into `M`, with invariant source containing the zero orbit, sending `[g, 0, 0]` to
-`g • p`, with differential `e` at `[1, 0, 0]` in the tangent identification
-`TauCeti.CotangentBundle.localModelTangentEquiv` of the model, and pulling `σ` back to the induced
-form `Ω` on its whole source. -/
+/-- The symplectic part of the local normal form: Moser's argument along the zero orbit corrects the
+tube of the linear normal form {lean}`e` to an equivariant partial diffeomorphism from the local
+model into {lean}`M`, with invariant source containing the zero orbit, sending $`[g, 0, 0]` to
+$`g \cdot p`, with differential {lean}`e` at $`[1, 0, 0]` in the tangent identification
+{name}`TauCeti.CotangentBundle.localModelTangentEquiv` of the model, and pulling {lean}`σ` back to
+the induced form $`\Omega` on its whole source. -/
 private theorem exists_partialDiffeomorph_eval₂_mfderiv_eq_of_properSMul
     {σ : SmoothTwoForm IM M} (hσc : σ.IsClosed)
     (hσ : ∀ g : G, SmoothForm.mpullback (fun x : M ↦ g • x)
@@ -246,23 +259,27 @@ private theorem exists_partialDiffeomorph_eval₂_mfderiv_eq_of_properSMul
   exact ⟨Ψ', fun g ↦ hmk g ▸ ⟨(hΨ'0 g).1, by rw [(hΨ'0 g).2, ← hmk, hΨp]⟩,
     fun x ↦ by rw [hd]; exact hΨd x, hΨ'G, SmoothTwoForm.isSymplecticMapOn_iff.1 hΨ'σ⟩
 
-/-- **The symplectic local normal form of a proper action near an orbit** (Marle,
-Guillemin–Sternberg, Bates–Lerman). Let a Lie group `G` act smoothly and properly on `M`, preserving
-a closed two-form `σ` which is nondegenerate at `p`, let `K = G_p`, with a Lie group structure,
-and let `Y = G ×_K (𝔪* × V)` be the local model with its induced form `Ω`, for a covector `ν`, a
-section `j` of `P : 𝔤 → 𝔪` with `j(𝔪)` in the coadjoint stabilizer of `ν` and a subspace
-`𝔮 ⊆ ker P` such that `𝔤 = 𝔨 ⊕ j(𝔪) ⊕ 𝔮`. Let
-`e : (𝔪 × 𝔪*) × (𝔮 × V) ≃ T_p M` be a linear normal form of `σ` at `p`:
+/-- *The symplectic local normal form of a proper action near an orbit* (Marle, Guillemin–Sternberg,
+Bates–Lerman). Let a Lie group {lean}`G` act smoothly and properly on {lean}`M`, preserving a closed
+two-form {lean}`σ` which is nondegenerate at {lean}`p`, let $`K = G_p`, with a Lie group structure,
+and let $`Y = G \times_K (\mathfrak{m}^* \times V)` be the local model with its induced form
+$`\Omega`, for a covector {lean}`ν`, a section {lean}`j` of $`P : \mathfrak{g} \to \mathfrak{m}`
+with $`j(\mathfrak{m})` in the coadjoint stabilizer of {lean}`ν` and a subspace
+$`\mathfrak{q} \subseteq \ker P` such that
+$`\mathfrak{g} = \mathfrak{k} \oplus j(\mathfrak{m}) \oplus \mathfrak{q}`. Let
+$`e : (\mathfrak{m} \times \mathfrak{m}^*) \times (\mathfrak{q} \times V) \simeq T_p M` be a linear
+normal form of {lean}`σ` at {lean}`p`:
 
-* `σ_p(e x, e y) = b(m) - a(m') + ν ⁅q, q'⁆ + ω_V(u, w)` for `x = ((m, a), (q, u))` and
-  `y = ((m', b), (q', w))`;
-* `e ((m, 0), (0, 0)) = (j m)_M(p)` and `e ((0, 0), (q, 0)) = q_M(p)`;
-* `e ((0, k • a), (0, k • v)) = dk_p (e ((0, a), (0, v)))` for `k ∈ K`.
+* $`\sigma_p(e(x), e(y)) = b(m) - a(m') + \nu [q, q'] + \omega_V(u, w)` for $`x = ((m, a), (q, u))`
+  and $`y = ((m', b), (q', w))`;
+* $`e ((m, 0), (0, 0)) = (j m)_M(p)` and $`e ((0, 0), (q, 0)) = q_M(p)`;
+* $`e ((0, k \cdot a), (0, k \cdot v)) = dk_p (e ((0, a), (0, v)))` for $`k \in K`.
 
-Then there is a diffeomorphism `Φ` from a `G`-invariant open neighbourhood of `p` onto an open
-subset of `Y`, which is `G`-equivariant, sends `p` to `[1, 0, 0]` with differential `e⁻¹` there, in
-the tangent identification `TauCeti.CotangentBundle.localModelTangentEquiv` of the model, and pulls
-`Ω` back to `σ`. -/
+Then there is a diffeomorphism $`\Phi` from a {lean}`G`-invariant open neighbourhood of {lean}`p`
+onto an open subset of $`Y`, which is {lean}`G`-equivariant, sends {lean}`p` to $`[1, 0, 0]` with
+differential $`e^{-1}` there, in the tangent identification
+{name}`TauCeti.CotangentBundle.localModelTangentEquiv` of the model, and pulls $`\Omega` back to
+{lean}`σ`. -/
 theorem exists_partialDiffeomorph_eval₂_balancedProductInducedForm_eq
     {σ : SmoothTwoForm IM M} (hσc : σ.IsClosed)
     (hσ : ∀ g : G, SmoothForm.mpullback (fun x : M ↦ g • x)
@@ -329,18 +346,21 @@ theorem exists_partialDiffeomorph_eval₂_balancedProductInducedForm_eq
   rw [hid, mfderiv_id] at h
   exact (congrArg (mfderiv IM J Φ p) (hΨd x)).symm.trans h
 
-/-- **The local normal form of a proper Hamiltonian action** (Marle, Guillemin–Sternberg,
-Bates–Lerman). Let a Lie group `G` act smoothly and properly on `M`, preserving a closed two-form
-`σ` with a coadjoint-equivariant momentum map `μ`, let `σ` be nondegenerate at `p`, with stabilizer
-`K = G_p`, with a Lie group structure, and momentum value
-`μ(p) = ν`. Let `Y = G ×_K (𝔪* × V)` be the local model with its induced form `Ω` and momentum map
-`μ_Y`, and let `e : (𝔪 × 𝔪*) × (𝔮 × V) ≃ T_p M` be a linear normal form of `σ` at `p`, as in
-`TauCeti.CotangentBundle.exists_partialDiffeomorph_eval₂_balancedProductInducedForm_eq`.
+/-- *The local normal form of a proper Hamiltonian action* (Marle, Guillemin–Sternberg,
+Bates–Lerman). Let a Lie group {lean}`G` act smoothly and properly on {lean}`M`, preserving a closed
+two-form {lean}`σ` with a coadjoint-equivariant momentum map {lean}`μ`, let {lean}`σ` be
+nondegenerate at {lean}`p`, with stabilizer $`K = G_p`, with a Lie group structure, and momentum
+value $`\mu(p) = \nu`. Let $`Y = G \times_K (\mathfrak{m}^* \times V)` be the local model with its
+induced form $`\Omega` and momentum map $`\mu_Y`, and let
+$`e : (\mathfrak{m} \times \mathfrak{m}^*) \times (\mathfrak{q} \times V) \simeq T_p M` be a linear
+normal form of {lean}`σ` at {lean}`p`, as in
+{name}`TauCeti.CotangentBundle.exists_partialDiffeomorph_eval₂_balancedProductInducedForm_eq`.
 
-Then there is a diffeomorphism `Φ` from a `G`-invariant open neighbourhood of `p` onto an open
-subset of `Y`, which is `G`-equivariant, sends `p` to `[1, 0, 0]` with differential `e⁻¹` there, in
-the tangent identification `TauCeti.CotangentBundle.localModelTangentEquiv` of the model, pulls `Ω`
-back to `σ`, and carries `μ` to the momentum map of the model: `μ_Y (Φ x) = μ x`. -/
+Then there is a diffeomorphism $`\Phi` from a {lean}`G`-invariant open neighbourhood of {lean}`p`
+onto an open subset of $`Y`, which is {lean}`G`-equivariant, sends {lean}`p` to $`[1, 0, 0]` with
+differential $`e^{-1}` there, in the tangent identification
+{name}`TauCeti.CotangentBundle.localModelTangentEquiv` of the model, pulls $`\Omega` back to
+{lean}`σ`, and carries {lean}`μ` to the momentum map of the model: $`\mu_Y(\Phi(x)) = \mu(x)`. -/
 theorem exists_partialDiffeomorph_balancedProductInducedMomentMap_eq
     {σ : SmoothTwoForm IM M} {μ : M → Module.Dual ℝ (GroupLieAlgebra I G)} (hσc : σ.IsClosed)
     (hσ : ∀ g : G, SmoothForm.mpullback (fun x : M ↦ g • x)
@@ -407,18 +427,22 @@ theorem exists_partialDiffeomorph_balancedProductInducedMomentMap_eq
 
 /-! ### The normal form as a map out of the local model -/
 
-/-- **The local normal form of a proper Hamiltonian action** (Marle, Guillemin–Sternberg,
-Bates–Lerman). Let a Lie group `G` act smoothly and properly on a boundaryless manifold `M`,
-preserving a closed two-form `σ` with coadjoint-equivariant momentum map `μ`, and let `p ∈ M` have
-stabilizer `K` and momentum value `μ p = ν`, with `σ` nondegenerate at `p`. Let
-`e : (𝔪 × 𝔪*) × (𝔮 × V) ≃ T_p M` be a linear normal form of `σ` at `p`: it carries the form
-`b(m) - a(m') + ν ⁅q, q'⁆ + ω_V(u, w)` to `σ_p`, sends `((m, 0), (0, 0))` to `(j m)_M(p)` and
-`((0, 0), (q, 0))` to `q_M(p)`, and is `K`-equivariant on the fibre directions. Then there is a
-`G`-equivariant partial diffeomorphism `Φ` from the local model `Y = G ×_K (𝔪* × V)` into `M`,
-with `G`-invariant source containing the zero orbit and `Φ [g, 0, 0] = g • p`, with differential
-`e` at `[1, 0, 0]` in the tangent identification `TauCeti.CotangentBundle.localModelTangentEquiv`
-of the model, which pulls `σ` back to the induced form `Ω` of `Y` and intertwines `μ` with the
-momentum map `[g, a, v] ↦ Ad*_g (ν + a ∘ P + μ_V(v) ∘ R)` of `Y`. -/
+/-- *The local normal form of a proper Hamiltonian action* (Marle, Guillemin–Sternberg,
+Bates–Lerman). Let a Lie group {lean}`G` act smoothly and properly on a boundaryless manifold
+{lean}`M`, preserving a closed two-form {lean}`σ` with coadjoint-equivariant momentum map $`\mu`,
+and let $`p \in M` have stabilizer {lean}`K` and momentum value $`\mu p = \nu`, with {lean}`σ`
+nondegenerate at {lean}`p`. Let
+$`e : (\mathfrak{m} \times \mathfrak{m}^*) \times (\mathfrak{q} \times V) \simeq T_p M` be a linear
+normal form of {lean}`σ` at {lean}`p`: it carries the form
+$`b(m) - a(m') + \nu [q, q'] + \omega_V(u, w)` to $`\sigma_p`, sends $`((m, 0), (0, 0))` to
+$`(j m)_M(p)` and $`((0, 0), (q, 0))` to $`q_M(p)`, and is {lean}`K`-equivariant on the fibre
+directions. Then there is a {lean}`G`-equivariant partial diffeomorphism $`\Phi` from the local
+model $`Y = G \times_K (\mathfrak{m}^* \times V)` into {lean}`M`, with {lean}`G`-invariant source
+containing the zero orbit and $`\Phi [g, 0, 0] = g \cdot p`, with differential {lean}`e` at
+$`[1, 0, 0]` in the tangent identification {name}`TauCeti.CotangentBundle.localModelTangentEquiv` of
+the model, which pulls {lean}`σ` back to the induced form $`\Omega` of $`Y` and intertwines $`\mu`
+with the momentum map
+$`[g, a, v] \mapsto \operatorname{Ad}^*_g (\nu + a \circ P + \mu_V(v) \circ R)` of $`Y`. -/
 theorem exists_partialDiffeomorph_apply_eq_balancedProductInducedMomentMap {σ : SmoothTwoForm IM M}
     (hσc : σ.IsClosed)
     (hσ : ∀ g : G, SmoothForm.mpullback (fun x : M ↦ g • x)

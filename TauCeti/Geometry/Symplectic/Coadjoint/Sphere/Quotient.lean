@@ -14,69 +14,83 @@ import TauCeti.Geometry.Manifold.Instances.Unitary.Sphere.Action
 import TauCeti.Geometry.Symplectic.Coadjoint.Homogeneous
 import TauCeti.Geometry.Sphere.Connected
 import TauCeti.Geometry.Manifold.Degree.Integral
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The coadjoint orbits of `SO(3)` as spheres with their area forms
+# The coadjoint orbits of $`\operatorname{SO}(3)` as spheres with their area forms
 
-Identify the dual of the Lie algebra of `SO(3)` with `ℝ³`, the vector `m` giving the functional
-`ν_m` (`TauCeti.specialOrthogonalThreeDualEquiv`), so that the coadjoint action of `SO(3)` is the
-rotation of `ℝ³` (`TauCeti.coadjointRepresentation_specialOrthogonalThreeDualEquiv`). Fix `r ≠ 0`
-and a point `x₀` of the unit sphere `S² ⊂ ℝ³`, and let `ν = ν_(r x₀)`. Its coadjoint orbit carries
-two symplectic structures:
+Identify the dual of the Lie algebra of $`\operatorname{SO}(3)` with $`\mathbb{R}^3`, the vector
+$`m` giving the functional $`\nu_m` ({name}`TauCeti.specialOrthogonalThreeDualEquiv`), so that the
+coadjoint action of $`\operatorname{SO}(3)` is the rotation of $`\mathbb{R}^3`
+({name}`TauCeti.coadjointRepresentation_specialOrthogonalThreeDualEquiv`). Fix $`r \ne 0` and a
+point $`x_0` of the unit sphere $`S^2 \subset \mathbb{R}^3`, and let $`\nu = \nu_{r x_0}`. Its
+coadjoint orbit carries two symplectic structures:
 
-* the intrinsic one, the homogeneous manifold `SO(3) ⧸ SO(3)_ν` with the Kirillov–Kostant–Souriau
-  form `ω_ν` (`Module.Dual.coadjointOrbitForm`, in
-  `TauCeti.Geometry.Symplectic.Coadjoint.Orbit`);
-* the unit sphere `S²` with the multiple `r σ` of its area form `σ_x(v, w) = x ⬝ (v × w)`
-  (`TauCeti.sphereAreaForm`), which takes the KKS values on the rotation fields
-  (`TauCeti.mul_eval₂_sphereAreaForm_sphereRotationAction`), the sphere parametrizing the orbit by
-  `x ↦ ν_(r x)` (`TauCeti.range_soThreeDualEquiv_smul_sphere`).
+* the intrinsic one, the homogeneous manifold $`\operatorname{SO}(3) / \operatorname{SO}(3)_{\nu}`
+  with the Kirillov–Kostant–Souriau form $`\omega_{\nu}` ({name}`Module.Dual.coadjointOrbitForm`, in
+  {module}`TauCeti.Geometry.Symplectic.Coadjoint.Orbit`);
+* the unit sphere $`S^2` with the multiple $`r \sigma` of its area form
+  $`\sigma_x(v, w) = x \cdot (v \times w)` ({name}`TauCeti.sphereAreaForm`), which takes the KKS
+  values on the rotation fields ({name}`TauCeti.mul_eval₂_sphereAreaForm_sphereRotationAction`), the
+  sphere parametrizing the orbit by $`x \mapsto \nu_{r x}`
+  ({name}`TauCeti.range_soThreeDualEquiv_smul_sphere`).
 
-This file identifies them. The map `[g] ↦ g x₀` is a diffeomorphism
-`SO(3) ⧸ SO(3)_ν ≃ S²` (`TauCeti.coadjointOrbitSphereDiffeomorph`): the stabilizer of `ν` is the
-group of rotations fixing `x₀`, and `SO(3)` acts transitively on `S²`. It pulls `r σ` back to `ω_ν`
-(`TauCeti.mpullback_coadjointOrbitSphereDiffeomorph_smul_sphereAreaForm`), so it is a
-symplectomorphism `(SO(3) ⧸ SO(3)_ν, ω_ν) ≃ (S², r σ)`; it is equivariant, and it carries the
-orbit map `[g] ↦ Ad*_g ν` to `x ↦ ν_(r x)`. Pulled back to `SO(3)`, both forms evaluate on the
-generators `ξ_G, η_G` of left multiplication at `g` to `ν_(r g x₀)(⁅ξ, η⁆)`, which determines them.
-The diffeomorphism is the case of `SO(3)` acting on `S²` of the general construction
-`Module.Dual.coadjointOrbitDiffeomorph` (`TauCeti.Geometry.Symplectic.Coadjoint.Homogeneous`).
+This file identifies them. The map $`[g] \mapsto g x_0` is a diffeomorphism
+$`\operatorname{SO}(3) / \operatorname{SO}(3)_{\nu} \simeq S^2`
+({forward}`TauCeti.coadjointOrbitSphereDiffeomorph`): the stabilizer of $`\nu` is the group of
+rotations fixing $`x_0`, and $`\operatorname{SO}(3)` acts transitively on $`S^2`. It pulls
+$`r \sigma` back to $`\omega_{\nu}`
+({forward}`TauCeti.mpullback_coadjointOrbitSphereDiffeomorph_smul_sphereAreaForm`), so it is a
+symplectomorphism
+$`(\operatorname{SO}(3) / \operatorname{SO}(3)_{\nu}, \omega_{\nu}) \simeq (S^2, r \sigma)`; it is
+equivariant, and it carries the orbit map $`[g] \mapsto \operatorname{Ad}^*_g \nu` to
+$`x \mapsto \nu_{r x}`. Pulled back to $`\operatorname{SO}(3)`, both forms evaluate on the
+generators $`\xi_G, \eta_G` of left multiplication at $`g` to $`\nu_{r g x_0}([\xi, \eta])`, which
+determines them. The diffeomorphism is the case of $`\operatorname{SO}(3)` acting on $`S^2` of the
+general construction {name}`Module.Dual.coadjointOrbitDiffeomorph`
+({module}`TauCeti.Geometry.Symplectic.Coadjoint.Homogeneous`).
 
 Consequently the KKS area of the coadjoint orbit, oriented so that the diffeomorphism preserves the
-outward-normal orientation of `S²`, is `4π r`
-(`TauCeti.integralTopForm_coadjointOrbitForm_specialOrthogonalThreeDualEquiv_smul`): for `r > 0`
-the coadjoint sphere of radius `r` has KKS area `4π r`, not its Euclidean area `4π r²`.
+outward-normal orientation of $`S^2`, is $`4\pi r`
+({forward}`TauCeti.integralTopForm_coadjointOrbitForm_specialOrthogonalThreeDualEquiv_smul`): for
+$`r > 0` the coadjoint sphere of radius $`r` has KKS area $`4\pi r`, not its Euclidean area
+$`4\pi r^2`.
 
 ## Main definitions
 
-* `TauCeti.coadjointOrbitSphereDiffeomorph`: the diffeomorphism `[g] ↦ g x₀` from the coadjoint
-  orbit of `ν_(r x₀)` onto `S²`.
+* {forward}`TauCeti.coadjointOrbitSphereDiffeomorph`: the diffeomorphism $`[g] \mapsto g x_0` from
+  the coadjoint orbit of $`\nu_{r x_0}` onto $`S^2`.
 
 ## Main results
 
-* `TauCeti.surjective_specialOrthogonalGroup_smul_sphere`: `SO(3)` acts transitively on `S²`.
-* `TauCeti.coadjointOrbitSphereDiffeomorph_mk`,
-  `TauCeti.coadjointOrbitSphereDiffeomorph_symm_smul`,
-  `TauCeti.coadjointOrbitSphereDiffeomorph_smul`: its values `[g] ↦ g • x₀` for the action of
-  `SO(3)` on `S²`, its inverse and its equivariance.
-* `TauCeti.specialOrthogonalThreeDualEquiv_smul_coadjointOrbitSphereDiffeomorph`: it intertwines
-  the orbit map `[g] ↦ Ad*_g ν` with `x ↦ ν_(r x)`.
-* `TauCeti.mpullback_coadjointOrbitSphereDiffeomorph_smul_sphereAreaForm`: it pulls `r σ` back to
-  the KKS form.
-* `TauCeti.integralTopForm_coadjointOrbitForm_specialOrthogonalThreeDualEquiv_smul`: the KKS area
-  of the coadjoint orbit of `ν_(r x₀)` is `4π r`.
+* {forward}`TauCeti.surjective_specialOrthogonalGroup_smul_sphere`: $`\operatorname{SO}(3)` acts
+  transitively on $`S^2`.
+* {forward}`TauCeti.coadjointOrbitSphereDiffeomorph_mk`,
+  {forward}`TauCeti.coadjointOrbitSphereDiffeomorph_symm_smul`,
+  {forward}`TauCeti.coadjointOrbitSphereDiffeomorph_smul`: its values $`[g] \mapsto g \cdot x_0` for
+  the action of $`\operatorname{SO}(3)` on $`S^2`, its inverse and its equivariance.
+* {forward}`TauCeti.specialOrthogonalThreeDualEquiv_smul_coadjointOrbitSphereDiffeomorph`: it
+  intertwines the orbit map $`[g] \mapsto \operatorname{Ad}^*_g \nu` with $`x \mapsto \nu_{r x}`.
+* {forward}`TauCeti.mpullback_coadjointOrbitSphereDiffeomorph_smul_sphereAreaForm`: it pulls
+  $`r \sigma` back to the KKS form.
+* {forward}`TauCeti.integralTopForm_coadjointOrbitForm_specialOrthogonalThreeDualEquiv_smul`: the
+  KKS area of the coadjoint orbit of $`\nu_{r x_0}` is $`4\pi r`.
 
 ## Implementation notes
 
-`coadjointOrbitSphereDiffeomorph_mk`, `coadjointOrbitSphereDiffeomorph_symm_smul` and
-`coadjointOrbitSphereDiffeomorph_smul` are deliberately not `@[simp]`. The type arguments of the
-coercion in their statements contain the coadjoint covector several times, so they have tens of
-thousands of discrimination-tree keys. As simp lemmas they turned the per-module simp summary in the
-olean into a chain of 15,868 cells, which made the olean more than four times larger and every
-importing module's simp set larger with it. The `leantar` bundled with Lean v4.37.0-rc1 recurses
-along such a chain and overflows its stack when the build cache is packed or unpacked; the one
-bundled with v4.37.0-rc2 runs on a thread with a 1 GiB stack, but the size cost remains. Pass them
-to `simp` by name.
+{forward (full := TauCeti.coadjointOrbitSphereDiffeomorph_mk)}`coadjointOrbitSphereDiffeomorph_mk`,
+{forward (full := TauCeti.coadjointOrbitSphereDiffeomorph_symm_smul)}`coadjointOrbitSphereDiffeomorph_symm_smul`
+and
+{forward (full := TauCeti.coadjointOrbitSphereDiffeomorph_smul)}`coadjointOrbitSphereDiffeomorph_smul`
+are deliberately not {attr}`@[simp]`. The type arguments of the coercion in their statements contain
+the coadjoint covector several times, so they have tens of thousands of discrimination-tree keys. As
+simp lemmas they turned the per-module simp summary in the olean into a chain of 15,868 cells, which
+made the olean more than four times larger and every importing module's simp set larger with it. The
+leantar bundled with Lean v4.37.0-rc1 recurses along such a chain and overflows its stack when the
+build cache is packed or unpacked; the one bundled with v4.37.0-rc2 runs on a thread with a 1 GiB
+stack, but the size cost remains. Pass them to {tactic}`simp` by name.
 
 The same problem was fixed for F₄ in
 [Tau Ceti PR #46031](https://github.com/TauCetiProject/TauCeti/pull/46031) and
@@ -85,10 +99,10 @@ The same problem was fixed for F₄ in
 
 ## References
 
-* A. A. Kirillov, *Lectures on the Orbit Method*, Graduate Studies in Mathematics 64, AMS, 2004,
+* A. A. Kirillov, _Lectures on the Orbit Method_, Graduate Studies in Mathematics 64, AMS, 2004,
   Section 1.2.
-* J. E. Marsden, T. S. Ratiu, *Introduction to Mechanics and Symmetry*, second edition, Springer,
-  1999, Sections 14.2 and 14.6 (the coadjoint orbits of `SO(3)` and their KKS form).
+* J. E. Marsden, T. S. Ratiu, _Introduction to Mechanics and Symmetry_, second edition, Springer,
+  1999, Sections 14.2 and 14.6 (the coadjoint orbits of $`\operatorname{SO}(3)` and their KKS form).
 -/
 
 public section
@@ -118,16 +132,17 @@ local notation "I₃" => Matrix.specialUnitaryGroup.model (Fin 3) ℝ
 /-- The coadjoint stabilizers in `SO(3)`. -/
 local notation "Stab" => Representation.stabilizer (coadjointRepresentation ℝ I₃ SO₃)
 
-/-! ### The orbit map `g ↦ g • x` of a point of the sphere -/
+/-! ### The orbit map $`g \mapsto g \cdot x` of a point of the sphere -/
 
 /-- A rotation acts on the coordinates of a point of the sphere by matrix-vector multiplication. -/
 private theorem ofLp_coe_smul_sphere (g : SO₃) (x : S²) :
     ofLp ((g • x : S²) : ℝ³) = (g : Matrix (Fin 3) (Fin 3) ℝ) *ᵥ ofLp (x : ℝ³) := by
   rw [coe_specialUnitaryGroup_smul_unitSphere, ofLp_toLp]
 
-/-- The rotation generated by `ξ ∈ 𝔰𝔬(3)` moves `g • x` with the velocity `A (g • x)`, where `A` is
-the skew-symmetric matrix of `ξ`: the orbit map `g ↦ g • x` carries the right-invariant vector
-field of `ξ` to the rotation field of `A` on `S²`. -/
+/-- The rotation generated by $`\xi \in \mathfrak{so}(3)` moves $`g \cdot x` with the velocity
+$`A (g \cdot x)`, where $`A` is the skew-symmetric matrix of {lean}`ξ`: the orbit map
+$`g \mapsto g \cdot x` carries the right-invariant vector field of {lean}`ξ` to the rotation field
+of $`A` on $`S^2`. -/
 private theorem mfderiv_smul_sphere_fundamentalVectorField (x : S²) (g : SO₃)
     (ξ : GroupLieAlgebra I₃ SO₃) :
     mfderiv I₃ (𝓡 2) (fun g : SO₃ ↦ g • x) g (fundamentalVectorField I₃ ξ g) =
@@ -155,10 +170,11 @@ private theorem mfderiv_smul_sphere_fundamentalVectorField (x : S²) (g : SO₃)
     ((Matrix.specialUnitaryGroup.contMDiff_val).mdifferentiableAt (by simp)),
     applyEuclideanCLM_apply]
 
-/-- **The orbit map of `x₀` pulls `r σ` back to the left-invariant Kirillov form of `ν_(r x₀)`.**
-On the generators `ξ_G, η_G` of left multiplication at `g`, both forms take the value
-`ν_(r g x₀)(⁅ξ, η⁆)`: the left-hand side because `r σ` is the KKS form on rotations, the right-hand
-side because `g ↦ Ad*_g ν` is an equivariant moment map of the Kirillov form. -/
+/-- *The orbit map of {lean}`x₀` pulls $`r \sigma` back to the left-invariant Kirillov form of
+$`\nu_{r x_0}`.* On the generators $`\xi_G, \eta_G` of left multiplication at $`g`, both forms take
+the value $`\nu_{r g x_0}([\xi, \eta])`: the left-hand side because $`r \sigma` is the KKS form on
+rotations, the right-hand side because $`g \mapsto \operatorname{Ad}^*_g \nu` is an equivariant
+moment map of the Kirillov form. -/
 private theorem mpullback_smul_sphere_smul_sphereAreaForm (r : ℝ) (x₀ : S²) :
     SmoothForm.mpullback (fun g : SO₃ ↦ g • x₀) (ContMDiffSMul.contMDiff_smul_const x₀)
         (r • sphereAreaForm) =
@@ -196,7 +212,7 @@ private theorem mpullback_smul_sphere_smul_sphereAreaForm (r : ℝ) (x₀ : S²)
 variable {r : ℝ} (hr : r ≠ 0) (x₀ : S²)
 
 include hr in
-/-- The coadjoint stabilizer of `ν_(r x₀)` is the group of rotations fixing `x₀`. -/
+/-- The coadjoint stabilizer of $`\nu_{r x_0}` is the group of rotations fixing {lean}`x₀`. -/
 private theorem stabilizer_specialOrthogonalThreeDualEquiv_smul :
     Stab (specialOrthogonalThreeDualEquiv (r • ofLp (x₀ : ℝ³))) = MulAction.stabilizer SO₃ x₀ := by
   ext k
@@ -204,8 +220,8 @@ private theorem stabilizer_specialOrthogonalThreeDualEquiv_smul :
     ← ofLp_coe_smul_sphere, smul_right_inj hr, (ofLp_injective 2).eq_iff, Subtype.coe_inj,
     MulAction.mem_stabilizer_iff]
 
-/-- `SO(3)` acts transitively on `S²`: `ν_y` lies in the coadjoint orbit of `ν_(x₀)`, the unit
-sphere. -/
+/-- $`\operatorname{SO}(3)` acts transitively on $`S^2`: $`\nu_y` lies in the coadjoint orbit of
+$`\nu_{x_0}`, the unit sphere. -/
 theorem surjective_specialOrthogonalGroup_smul_sphere :
     Surjective fun g : SO₃ ↦ g • x₀ := fun y ↦ by
   have hy : ofLp (y : ℝ³) ⬝ᵥ ofLp (y : ℝ³) = ofLp (x₀ : ℝ³) ⬝ᵥ ofLp (x₀ : ℝ³) := by
@@ -220,7 +236,7 @@ theorem surjective_specialOrthogonalGroup_smul_sphere :
   rw [coe_specialUnitaryGroup_smul_unitSphere, hg, toLp_ofLp]
 
 include hr in
-/-- The coadjoint orbit of `ν_(r x₀)` has dimension `2`. -/
+/-- The coadjoint orbit of $`\nu_{r x_0}` has dimension $`2`. -/
 private theorem finrank_quotientModelSpace_stabilizer_specialOrthogonalThreeDualEquiv_smul :
     finrank ℝ (Subgroup.QuotientModelSpace I₃
       (Stab (specialOrthogonalThreeDualEquiv (r • ofLp (x₀ : ℝ³))))) =
@@ -233,16 +249,16 @@ private theorem finrank_quotientModelSpace_stabilizer_specialOrthogonalThreeDual
 
 /-! ### The diffeomorphism -/
 
-/-- **The coadjoint orbit of `SO(3)` through `ν_(r x₀)` is the sphere.** For `r ≠ 0` and
-`x₀ ∈ S²`, the map `[g] ↦ g x₀` is a diffeomorphism from the homogeneous coadjoint orbit
-`SO(3) ⧸ SO(3)_ν` of `ν = ν_(r x₀)` onto the unit sphere `S²`. It pulls `r σ` back to the
-Kirillov–Kostant–Souriau form of `ν`
-(`TauCeti.mpullback_coadjointOrbitSphereDiffeomorph_smul_sphereAreaForm`), and the orbit map
-`[g] ↦ Ad*_g ν` becomes `x ↦ ν_(r x)`
-(`TauCeti.specialOrthogonalThreeDualEquiv_smul_coadjointOrbitSphereDiffeomorph`). It is the
-instance `Module.Dual.coadjointOrbitDiffeomorph` of the general construction: the stabilizer of
-`ν_(r x₀)` is that of `x₀`, `SO(3)` acts transitively on `S²`, and both manifolds have
-dimension `2`. -/
+/-- *The coadjoint orbit of $`\operatorname{SO}(3)` through $`\nu_{r x_0}` is the sphere.* For
+$`r \ne 0` and $`x_0 \in S^2`, the map $`[g] \mapsto g x_0` is a diffeomorphism from the homogeneous
+coadjoint orbit $`\operatorname{SO}(3) / \operatorname{SO}(3)_{\nu}` of $`\nu = \nu_{r x_0}` onto
+the unit sphere $`S^2`. It pulls $`r \sigma` back to the Kirillov–Kostant–Souriau form of $`\nu`
+({forward}`TauCeti.mpullback_coadjointOrbitSphereDiffeomorph_smul_sphereAreaForm`), and the orbit
+map $`[g] \mapsto \operatorname{Ad}^*_g \nu` becomes $`x \mapsto \nu_{r x}`
+({forward}`TauCeti.specialOrthogonalThreeDualEquiv_smul_coadjointOrbitSphereDiffeomorph`). It is the
+instance {name}`Module.Dual.coadjointOrbitDiffeomorph` of the general construction: the stabilizer
+of $`\nu_{r x_0}` is that of {lean}`x₀`, $`\operatorname{SO}(3)` acts transitively on $`S^2`, and
+both manifolds have dimension $`2`. -/
 def coadjointOrbitSphereDiffeomorph :
     Diffeomorph 𝓘(ℝ, Subgroup.QuotientModelSpace I₃
         (Stab (specialOrthogonalThreeDualEquiv (r • ofLp (x₀ : ℝ³))))) (𝓡 2)
@@ -254,27 +270,29 @@ def coadjointOrbitSphereDiffeomorph :
     (surjective_specialOrthogonalGroup_smul_sphere x₀)
     (finrank_quotientModelSpace_stabilizer_specialOrthogonalThreeDualEquiv_smul hr x₀)
 
-/-- The diffeomorphism sends the coset of `g` to the rotated point `g • x₀`. -/
+/-- The diffeomorphism sends the coset of {lean}`g` to the rotated point $`g \cdot x_0`. -/
 theorem coadjointOrbitSphereDiffeomorph_mk (g : SO₃) :
     coadjointOrbitSphereDiffeomorph hr x₀ g = g • x₀ :=
   Dual.coadjointOrbitDiffeomorph_mk _ _ _ _ _ _ g
 
-/-- The inverse of the diffeomorphism sends the rotated point `g • x₀` to the coset of `g`. -/
+/-- The inverse of the diffeomorphism sends the rotated point $`g \cdot x_0` to the coset of
+{lean}`g`. -/
 theorem coadjointOrbitSphereDiffeomorph_symm_smul (g : SO₃) :
     (coadjointOrbitSphereDiffeomorph hr x₀).symm (g • x₀) = g :=
   Dual.coadjointOrbitDiffeomorph_symm_smul _ _ _ _ _ _ g
 
-/-- The diffeomorphism is equivariant: it sends `h • y` to
-`h • coadjointOrbitSphereDiffeomorph hr x₀ y`. -/
+/-- The diffeomorphism is equivariant: it sends $`h \cdot y` to
+{lean}`h • coadjointOrbitSphereDiffeomorph hr x₀ y`. -/
 theorem coadjointOrbitSphereDiffeomorph_smul (h : SO₃)
     (y : SO₃ ⧸ Stab (specialOrthogonalThreeDualEquiv (r • ofLp (x₀ : ℝ³)))) :
     coadjointOrbitSphereDiffeomorph hr x₀ (h • y) =
       h • coadjointOrbitSphereDiffeomorph hr x₀ y :=
   Dual.coadjointOrbitDiffeomorph_smul _ _ _ _ _ _ h y
 
-/-- **The diffeomorphism intertwines the orbit maps into `𝔰𝔬(3)*`.** The point `y` of the coadjoint
-orbit is the functional `ν_(r x)` of its image `x` in `S²`: the orbit map `[g] ↦ Ad*_g ν` becomes
-the parametrization `x ↦ ν_(r x)` of the coadjoint sphere of radius `|r|`. -/
+/-- *The diffeomorphism intertwines the orbit maps into $`\mathfrak{so}(3)^*`.* The point {lean}`y`
+of the coadjoint orbit is the functional $`\nu_{r x}` of its image $`x` in $`S^2`: the orbit map
+$`[g] \mapsto \operatorname{Ad}^*_g \nu` becomes the parametrization $`x \mapsto \nu_{r x}` of the
+coadjoint sphere of radius $`|r|`. -/
 theorem specialOrthogonalThreeDualEquiv_smul_coadjointOrbitSphereDiffeomorph
     (y : SO₃ ⧸ Stab (specialOrthogonalThreeDualEquiv (r • ofLp (x₀ : ℝ³)))) :
     specialOrthogonalThreeDualEquiv (r • ofLp (coadjointOrbitSphereDiffeomorph hr x₀ y : ℝ³)) =
@@ -284,22 +302,24 @@ theorem specialOrthogonalThreeDualEquiv_smul_coadjointOrbitSphereDiffeomorph
   rw [Representation.orbitMap_mk, coadjointRepresentation_specialOrthogonalThreeDualEquiv,
     coadjointOrbitSphereDiffeomorph_mk, ofLp_coe_smul_sphere, mulVec_smul]
 
-/-- **The coadjoint orbit of `SO(3)` through `ν_(r x₀)` is the sphere with `r σ`.** The
-diffeomorphism `[g] ↦ g x₀` pulls the multiple `r σ` of the area form of `S²` back to the
-Kirillov–Kostant–Souriau form of `ν_(r x₀)`: it is a symplectomorphism
-`(SO(3) ⧸ SO(3)_ν, ω_ν) ≃ (S², r σ)`. -/
+/-- *The coadjoint orbit of $`\operatorname{SO}(3)` through $`\nu_{r x_0}` is the sphere with
+$`r \sigma`.* The diffeomorphism $`[g] \mapsto g x_0` pulls the multiple $`r \sigma` of the area
+form of $`S^2` back to the Kirillov–Kostant–Souriau form of $`\nu_{r x_0}`: it is a
+symplectomorphism
+$`(\operatorname{SO}(3) / \operatorname{SO}(3)_{\nu}, \omega_{\nu}) \simeq (S^2, r \sigma)`. -/
 theorem mpullback_coadjointOrbitSphereDiffeomorph_smul_sphereAreaForm :
     SmoothForm.mpullback (coadjointOrbitSphereDiffeomorph hr x₀)
         (coadjointOrbitSphereDiffeomorph hr x₀).contMDiff (r • sphereAreaForm) =
       (specialOrthogonalThreeDualEquiv (r • ofLp (x₀ : ℝ³))).coadjointOrbitForm :=
   Dual.mpullback_coadjointOrbitDiffeomorph _ _ _ _ _ _
 
-/-- **The Kirillov–Kostant–Souriau area of the coadjoint sphere is `4π r`.** Orient the coadjoint
-orbit `SO(3) ⧸ SO(3)_ν` of `ν = ν_(r x₀)` by an orientation `o` for which the diffeomorphism
-`[g] ↦ g x₀` onto `S²`, with its outward-normal orientation, preserves orientation, for instance
-the pulled-back orientation `TauCeti.Manifold.Orientation.pullback`. Then the KKS form of `ν`
-integrates to `4π r` over the orbit. For `r > 0` this is the KKS area of the coadjoint sphere of
-radius `r`, not its Euclidean area `4π r²`. -/
+/-- *The Kirillov–Kostant–Souriau area of the coadjoint sphere is $`4\pi r`.* Orient the coadjoint
+orbit $`\operatorname{SO}(3) / \operatorname{SO}(3)_{\nu}` of $`\nu = \nu_{r x_0}` by an orientation
+{lean}`o` for which the diffeomorphism $`[g] \mapsto g x_0` onto $`S^2`, with its outward-normal
+orientation, preserves orientation, for instance the pulled-back orientation
+{name}`TauCeti.Manifold.Orientation.pullback`. Then the KKS form of $`\nu` integrates to $`4\pi r`
+over the orbit. For $`r > 0` this is the KKS area of the coadjoint sphere of radius {lean}`r`, not
+its Euclidean area $`4\pi r^2`. -/
 theorem integralTopForm_coadjointOrbitForm_specialOrthogonalThreeDualEquiv_smul
     (o : Manifold.Orientation 𝓘(ℝ, Subgroup.QuotientModelSpace I₃
       (Stab (specialOrthogonalThreeDualEquiv (r • ofLp (x₀ : ℝ³))))) _ (Fin 2))

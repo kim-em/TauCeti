@@ -8,50 +8,62 @@ module
 public import Mathlib.Analysis.InnerProductSpace.Adjoint
 public import Mathlib.Analysis.InnerProductSpace.LinearMap
 public import TauCeti.Geometry.Symplectic.Complex.Module.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The complex inner product of an orthogonal complex structure
 
-An orthogonal almost complex structure `J` on a real inner product space gives a complex
-inner product `⟨v,w⟩ = ⟪v,w⟫_ℝ + i ⟪J v,w⟫_ℝ` on `J.complexModule`.
-The construction preserves the original norm and real scalar action. It is a named choice of
-structure rather than a global instance, since it depends on `J`.
+An orthogonal almost complex structure $`J` on a real inner product space gives a complex inner
+product
+$`\langle v, w\rangle = \langle v, w\rangle_{\mathbb{R}} + i \langle J v, w\rangle_{\mathbb{R}}` on
+{name}`TauCeti.AlmostComplexStructure.complexModule` of $`J`. The construction preserves the
+original norm and real scalar action. It is a named choice of structure rather than a global
+instance, since it depends on $`J`.
 
-When the map in `TauCeti.AlmostComplexStructure.ofLinearMap` is a linear isometry, the resulting
-almost complex structure is orthogonal even on a seminormed space
-(`TauCeti.AlmostComplexStructure.real_inner_ofLinearMap_ofLinearMap`).
+When the map in {name}`TauCeti.AlmostComplexStructure.ofLinearMap` is a linear isometry, the
+resulting almost complex structure is orthogonal even on a seminormed space
+({forward}`TauCeti.AlmostComplexStructure.real_inner_ofLinearMap_ofLinearMap`).
 
-`TauCeti.AlmostComplexStructure.norm_apply` supplies norm preservation from preservation of the
-real inner product, and `TauCeti.AlmostComplexStructure.inner_apply_apply_of_norm_apply` the
-converse; `TauCeti.AlmostComplexStructure.inner_apply_left_eq_neg_swap` the antisymmetry
-`⟪J v, w⟫ = -⟪J w, v⟫`, and `TauCeti.AlmostComplexStructure.inner_apply_self` and
-`TauCeti.AlmostComplexStructure.inner_self_apply` the orthogonality `⟪J v, v⟫ = ⟪v, J v⟫ = 0`.
-Hence `p` and `J p` are orthogonal of equal norm, and Cauchy–Schwarz for the complex inner product
-bounds the components of any vector along them
-(`TauCeti.AlmostComplexStructure.inner_sq_add_inner_sq_le`). Consequently, by
-`TauCeti.AlmostComplexStructure.norm_re_smul_add_im_smul`, the parametrization
-`z ↦ Re z • n + Im z • J n` of the complex line of a unit vector `n` is isometric.
-A map commuting with `J` and preserving the form `⟪J ·, ·⟫` is likewise an isometry
-(`TauCeti.AlmostComplexStructure.norm_map_of_commute`).
+{forward}`TauCeti.AlmostComplexStructure.norm_apply` supplies norm preservation from preservation of
+the real inner product, and
+{forward}`TauCeti.AlmostComplexStructure.inner_apply_apply_of_norm_apply` the converse;
+{forward}`TauCeti.AlmostComplexStructure.inner_apply_left_eq_neg_swap` the antisymmetry
+$`\langle J v, w\rangle = -\langle J w, v\rangle`, and
+{forward}`TauCeti.AlmostComplexStructure.inner_apply_self` and
+{forward}`TauCeti.AlmostComplexStructure.inner_self_apply` the orthogonality
+$`\langle J v, v\rangle = \langle v, J v\rangle = 0`. Hence $`p` and $`J p` are orthogonal of equal
+norm, and Cauchy–Schwarz for the complex inner product bounds the components of any vector along
+them ({forward}`TauCeti.AlmostComplexStructure.inner_sq_add_inner_sq_le`). Consequently, by
+{forward}`TauCeti.AlmostComplexStructure.norm_re_smul_add_im_smul`, the parametrization
+$`z \mapsto \operatorname{Re} z \cdot n + \operatorname{Im} z \cdot J n` of the complex line of a
+unit vector $`n` is isometric. A map commuting with $`J` and preserving the form
+$`\langle J \cdot, \cdot\rangle` is likewise an isometry
+({forward}`TauCeti.AlmostComplexStructure.norm_map_of_commute`).
 
-Moving `J` across the trace of a bilinear form `β` over an orthonormal basis `f` changes its sign,
-`∑ᵢ β(J fᵢ, fᵢ) = -∑ᵢ β(fᵢ, J fᵢ)` (`TauCeti.AlmostComplexStructure.sum_apply_apply_left_eq_neg`).
+Moving $`J` across the trace of a bilinear form $`\beta` over an orthonormal basis $`f` changes its
+sign, $`\sum_i \beta(J f_i, f_i) = -\sum_i \beta(f_i, J f_i)`
+({forward}`TauCeti.AlmostComplexStructure.sum_apply_apply_left_eq_neg`).
 
-In finite dimension, a linear map `S` preserving the form `⟪J u, v⟫` satisfies `S J S† = J`
-(`TauCeti.AlmostComplexStructure.apply_apply_adjoint_apply`).
+In finite dimension, a linear map $`S` preserving the form $`\langle J u, v\rangle` satisfies
+$`S J S^\dagger = J` ({forward}`TauCeti.AlmostComplexStructure.apply_apply_adjoint_apply`).
 
 Conversely, on a complex normed space whose norm comes from a real inner product, such as
-`Re ⟪·, ·⟫_ℂ` on a complex inner product space, multiplication by `i` preserves that inner product
-(`TauCeti.AlmostComplexStructure.real_inner_ofComplexModule_ofComplexModule`).
+$`\operatorname{Re} \langle \cdot, \cdot\rangle_{\mathbb{C}}` on a complex inner product space,
+multiplication by $`i` preserves that inner product
+({forward}`TauCeti.AlmostComplexStructure.real_inner_ofComplexModule_ofComplexModule`).
 
-Conversely, on a complex inner product space the imaginary part `Im ⟪·, ·⟫` of the inner product,
-when it is given as a symplectic form, is compatible with multiplication by `i`
-(`TauCeti.SymplecticForm.compatible_ofComplexModule_of_forall_eq_im_inner`): its associated metric
-`Im ⟪v, i w⟫` is the real inner product `Re ⟪v, w⟫`
-(`TauCeti.SymplecticForm.apply_ofComplexModule_eq_inner`).
+Conversely, on a complex inner product space the imaginary part
+$`\operatorname{Im} \langle \cdot, \cdot\rangle` of the inner product, when it is given as a
+symplectic form, is compatible with multiplication by $`i`
+({forward}`TauCeti.SymplecticForm.compatible_ofComplexModule_of_forall_eq_im_inner`): its associated
+metric $`\operatorname{Im} \langle v, i w\rangle` is the real inner product
+$`\operatorname{Re} \langle v, w\rangle`
+({forward}`TauCeti.SymplecticForm.apply_ofComplexModule_eq_inner`).
 
 This is the usual Hermitian metric associated with an orthogonal complex structure; see
-H. B. Lawson and M.-L. Michelsohn, *Spin Geometry* (1989), Chapter I §5.
+H. B. Lawson and M.-L. Michelsohn, _Spin Geometry_ (1989), Chapter I §5.
 -/
 
 public section
@@ -71,7 +83,7 @@ theorem norm_apply {J : AlmostComplexStructure V} (hJ : ∀ v w, ⟪J v, J w⟫ 
   (J.toLinearMap.isometryOfInner hJ).norm_map v
 
 /-- An almost complex structure preserving norms preserves the real inner product. This is the
-converse of `TauCeti.AlmostComplexStructure.norm_apply`. -/
+converse of {name}`TauCeti.AlmostComplexStructure.norm_apply`. -/
 theorem inner_apply_apply_of_norm_apply {J : AlmostComplexStructure V}
     (hJ : ∀ v, ‖J v‖ = ‖v‖) (v w : V) : ⟪J v, J w⟫ = ⟪v, w⟫ :=
   (LinearMap.norm_map_iff_inner_map_map J.toLinearMap).mp hJ v w
@@ -87,8 +99,8 @@ end Orthogonality
 
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
 
-/-- A map `C` commuting with an almost complex structure `J` and preserving the form `⟪J ·, ·⟫`
-is an isometry. -/
+/-- A map {lean}`C` commuting with an almost complex structure {lean}`J` and preserving the form
+$`\langle J \cdot, \cdot\rangle` is an isometry. -/
 theorem norm_map_of_commute (J : AlmostComplexStructure V) {C : V → V}
     (hCJ : ∀ v, C (J v) = J (C v)) (hCω : ∀ v w, ⟪J (C v), C w⟫ = ⟪J v, w⟫) (v : V) :
     ‖C v‖ = ‖v‖ := by
@@ -96,27 +108,29 @@ theorem norm_map_of_commute (J : AlmostComplexStructure V) {C : V → V}
   simp only [hCJ, apply_apply, inner_neg_left, neg_inj] at h
   simpa [real_inner_self_eq_norm_sq] using h
 
-/-- For an orthogonal almost complex structure, `(v, w) ↦ ⟪J v, w⟫` is antisymmetric:
-`⟪J v, w⟫ = -⟪J w, v⟫`. -/
+/-- For an orthogonal almost complex structure, {lean}`fun v w => ⟪J v, w⟫` is antisymmetric:
+{lean}`⟪J v, w⟫ = -⟪J w, v⟫`. -/
 theorem inner_apply_left_eq_neg_swap {J : AlmostComplexStructure V}
     (hJ : ∀ v w, ⟪J v, J w⟫ = ⟪v, w⟫) (v w : V) : ⟪J v, w⟫ = -⟪J w, v⟫ := by
   simpa only [innerₗ_apply_apply, real_inner_comm v (J w)] using
     J.bilinForm_apply_left_eq_neg_apply_right (g := innerₗ V) hJ v w
 
-/-- An orthogonal almost complex structure turns every vector by a right angle, `⟪J v, v⟫ = 0`. -/
+/-- An orthogonal almost complex structure turns every vector by a right angle,
+{lean}`⟪J v, v⟫ = 0`. -/
 theorem inner_apply_self {J : AlmostComplexStructure V} (hJ : ∀ v w, ⟪J v, J w⟫ = ⟪v, w⟫)
     (v : V) : ⟪J v, v⟫ = 0 := by
   rw [real_inner_comm]
   exact J.bilinForm_apply_apply_self_eq_zero (g := innerₗ V) ⟨fun x y ↦ real_inner_comm y x⟩ hJ v
 
-/-- An orthogonal almost complex structure turns every vector by a right angle, `⟪v, J v⟫ = 0`. -/
+/-- An orthogonal almost complex structure turns every vector by a right angle,
+{lean}`⟪v, J v⟫ = 0`. -/
 theorem inner_self_apply {J : AlmostComplexStructure V} (hJ : ∀ v w, ⟪J v, J w⟫ = ⟪v, w⟫)
     (v : V) : ⟪v, J v⟫ = 0 := by
   rw [real_inner_comm, inner_apply_self hJ]
 
-/-- **Moving an orthogonal `J` across a trace.** For an almost complex structure `J` preserving
-the inner product, a bilinear form `β` and an orthonormal basis `f`,
-`∑ᵢ β(J fᵢ, fᵢ) = -∑ᵢ β(fᵢ, J fᵢ)`, since `J` is skew-adjoint. -/
+/-- *Moving an orthogonal {lean}`J` across a trace.* For an almost complex structure {lean}`J`
+preserving the inner product, a bilinear form {lean}`β` and an orthonormal basis {lean}`f`,
+$`\sum_i \beta(J f_i, f_i) = -\sum_i \beta(f_i, J f_i)`, since {lean}`J` is skew-adjoint. -/
 theorem sum_apply_apply_left_eq_neg (J : AlmostComplexStructure V)
     (hJ : ∀ v w, ⟪J v, J w⟫ = ⟪v, w⟫) (β : LinearMap.BilinForm ℝ V) {ι : Type*} [Fintype ι]
     (f : OrthonormalBasis ι ℝ V) :
@@ -136,8 +150,9 @@ theorem sum_apply_apply_left_eq_neg (J : AlmostComplexStructure V)
         rw [Finset.sum_comm]
         simp [h₂, Finset.sum_neg_distrib]
 
-/-- **The complex line of a unit vector is isometric to `ℂ`.** For an orthogonal `J` and a unit
-vector `n`, the vectors `n` and `J n` are orthonormal, so `‖Re z • n + Im z • J n‖ = ‖z‖`. -/
+/-- *The complex line of a unit vector is isometric to $`\mathbb{C}`.* For an orthogonal {lean}`J`
+and a unit vector {lean}`n`, the vectors {lean}`n` and {lean}`J n` are orthonormal, so
+$`\|\operatorname{Re} z \cdot n + \operatorname{Im} z \cdot J n\| = \|z\|`. -/
 theorem norm_re_smul_add_im_smul (J : AlmostComplexStructure V)
     (hJ : ∀ v w, ⟪J v, J w⟫ = ⟪v, w⟫) {n : V} (hn : ‖n‖ = 1) (z : ℂ) :
     ‖z.re • n + z.im • J n‖ = ‖z‖ := by
@@ -146,8 +161,9 @@ theorem norm_re_smul_add_im_smul (J : AlmostComplexStructure V)
   simp [norm_add_sq_real, norm_smul, real_inner_smul_left, real_inner_smul_right,
     J.inner_self_apply hJ, hn, hJn, ← sq]
 
-/-- The complex inner product induced by an orthogonal complex structure, using the original
-norm on `V` and the scalar action `J.complexModule`. Its real part is the original inner product.
+/-- The complex inner product induced by an orthogonal complex structure, using the original norm on
+{lean}`V` and the scalar action {lean}`J.complexModule`. Its real part is the original inner
+product.
 -/
 @[implicit_reducible]
 noncomputable def complexInnerProductSpace (J : AlmostComplexStructure V)
@@ -195,8 +211,9 @@ noncomputable def complexInnerProductSpace (J : AlmostComplexStructure V)
       smul_left := c.smul_left
       norm_sq_eq_re_inner := fun v ↦ norm_sq_eq_re_inner (𝕜 := ℝ) v }
 
-/-- The induced complex inner product uses exactly the complex scalar action determined by `J`.
-This equation identifies the inherited module even when the construction is opaque downstream.
+/-- The induced complex inner product uses exactly the complex scalar action determined by
+{lean}`J`. This equation identifies the inherited module even when the construction is opaque
+downstream.
 -/
 @[simp]
 lemma complexInnerProductSpace_toModule (J : AlmostComplexStructure V)
@@ -212,7 +229,7 @@ lemma complexInnerProductSpace_isScalarTower (J : AlmostComplexStructure V)
   let := J.complexInnerProductSpace hJ
   exact J.complexModule_isScalarTower
 
-/-- The scalar action inherited from the Hermitian structure is the action defined by `J`. -/
+/-- The scalar action inherited from the Hermitian structure is the action defined by {lean}`J`. -/
 lemma complexInnerProductSpace_smul_def (J : AlmostComplexStructure V)
     (hJ : ∀ v, ‖J v‖ = ‖v‖) (z : ℂ) (v : V) :
     letI := J.complexInnerProductSpace hJ
@@ -220,7 +237,8 @@ lemma complexInnerProductSpace_smul_def (J : AlmostComplexStructure V)
   let := J.complexInnerProductSpace hJ
   exact J.complexModule_smul_def z v
 
-/-- The Hermitian metric has real part the original metric and imaginary part `⟪J v,w⟫_ℝ`.
+/-- The Hermitian metric has real part the original metric and imaginary part
+$`\langle J v, w\rangle_{\mathbb{R}}`.
 -/
 @[simp]
 lemma complexInnerProductSpace_inner (J : AlmostComplexStructure V)
@@ -231,8 +249,8 @@ lemma complexInnerProductSpace_inner (J : AlmostComplexStructure V)
   apply Complex.ext <;> simp <;> rfl
 
 /-- Cauchy–Schwarz for the Hermitian metric of an orthogonal complex structure, in real terms: the
-components of `d` along the orthogonal pair `p`, `J p` of equal norms satisfy
-`⟪d, J p⟫² + ⟪d, p⟫² ≤ ‖d‖² ‖p‖²`. -/
+components of {lean}`d` along the orthogonal pair {lean}`p`, {lean}`J p` of equal norms satisfy
+$`\langle d, J p\rangle^2 + \langle d, p\rangle^2 \le \|d\|^2 \|p\|^2`. -/
 theorem inner_sq_add_inner_sq_le {J : AlmostComplexStructure V}
     (hJ : ∀ v w, ⟪J v, J w⟫ = ⟪v, w⟫) (d p : V) :
     ⟪d, J p⟫ ^ 2 + ⟪d, p⟫ ^ 2 ≤ ‖d‖ ^ 2 * ‖p‖ ^ 2 := by
@@ -243,9 +261,9 @@ theorem inner_sq_add_inner_sq_le {J : AlmostComplexStructure V}
   rw [real_inner_comm p d, real_inner_comm (J p) d]
   linarith
 
-/-- **A map preserving the Kähler form satisfies `S J S† = J`.** If `S` preserves the form
-`⟪J u, v⟫` of an almost complex structure `J`, then `S† J S = J`, so `-J S† J` is a left and hence,
-in finite dimension, a right inverse of `S`. -/
+/-- *A map preserving the Kähler form satisfies $`S J S^\dagger = J`.* If {lean}`S` preserves the
+form $`\langle J u, v\rangle` of an almost complex structure {lean}`J`, then $`S^\dagger J S = J`,
+so $`-J S^\dagger J` is a left and hence, in finite dimension, a right inverse of {lean}`S`. -/
 theorem apply_apply_adjoint_apply [FiniteDimensional ℝ V] {J : AlmostComplexStructure V}
     {S : V →L[ℝ] V} (hS : ∀ u v, ⟪J (S u), S v⟫ = ⟪J u, v⟫) (w : V) :
     S (J (S.adjoint w)) = J w := by
@@ -257,9 +275,9 @@ theorem apply_apply_adjoint_apply [FiniteDimensional ℝ V] {J : AlmostComplexSt
     (LinearMap.injective_iff_surjective (f := (S : V →ₗ[ℝ] V))).1 hleft.injective
   simpa [J.apply_apply] using hleft.rightInverse_of_surjective hsurj (J w)
 
-/-- Multiplication by `i` is an orthogonal complex structure on a complex normed space whose norm
+/-- Multiplication by $`i` is an orthogonal complex structure on a complex normed space whose norm
 comes from a real inner product; for a complex inner product space this real inner product is
-`Re ⟪·, ·⟫_ℂ`. -/
+$`\operatorname{Re} \langle \cdot, \cdot\rangle_{\mathbb{C}}`. -/
 theorem real_inner_ofComplexModule_ofComplexModule {E : Type*} [NormedAddCommGroup E]
     [InnerProductSpace ℝ E] [NormedSpace ℂ E] [IsScalarTower ℝ ℂ E] (v w : E) :
     ⟪ofComplexModule E v, ofComplexModule E w⟫ = ⟪v, w⟫ :=
@@ -272,10 +290,11 @@ namespace TauCeti.SymplecticForm
 
 variable {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F]
 
-/-- **A unitary frame makes a complex structure compatible.** Let `Φ : F → V` be an invertible
-real-linear map from a complex inner product space carrying `Im ⟪·, ·⟫` to `ω` and multiplication
-by `i` to `J`. Then `J` is `ω`-compatible: `ω` is invariant under `J`, and
-`ω(Φ v, J (Φ v)) = ‖v‖²`. -/
+/-- *A unitary frame makes a complex structure compatible.* Let $`\Phi : F \to V` be an invertible
+real-linear map from a complex inner product space carrying
+$`\operatorname{Im} \langle \cdot, \cdot\rangle` to {lean}`ω` and multiplication by $`i` to
+{lean}`J`. Then {lean}`J` is {lean}`ω`-compatible: {lean}`ω` is invariant under {lean}`J`, and
+$`\omega(\Phi v, J(\Phi v)) = \|v\|^2`. -/
 theorem compatible_of_isInvertible_of_forall_eq_im_inner {V : Type*} [NormedAddCommGroup V]
     [NormedSpace ℝ V] (ω : SymplecticForm V) {J : AlmostComplexStructure V}
     {Φ : F →L[ℝ] V} (hΦ : Φ.IsInvertible) (hω : ∀ v w, ω (Φ v) (Φ w) = (inner ℂ v w).im)
@@ -291,16 +310,18 @@ theorem compatible_of_isInvertible_of_forall_eq_im_inner {V : Type*} [NormedAddC
     simp only [Complex.mul_im, Complex.I_re, Complex.I_im, zero_mul, one_mul, zero_add]
     exact_mod_cast pow_pos (norm_pos_iff.2 ((map_ne_zero_iff _ e.symm.injective).2 hv)) 2
 
-/-- The imaginary part `Im ⟪·, ·⟫` of a complex inner product, as a symplectic form, is compatible
-with multiplication by `i`: it is invariant under `i`, and `ω(v, i v) = ‖v‖²`. -/
+/-- The imaginary part $`\operatorname{Im} \langle \cdot, \cdot\rangle` of a complex inner product,
+as a symplectic form, is compatible with multiplication by $`i`: it is invariant under $`i`, and
+$`\omega(v, i v) = \|v\|^2`. -/
 theorem compatible_ofComplexModule_of_forall_eq_im_inner (ω : SymplecticForm F)
     (hω : ∀ v w, ω v w = (inner ℂ v w).im) :
     ω.Compatible (AlmostComplexStructure.ofComplexModule F) :=
   ω.compatible_of_isInvertible_of_forall_eq_im_inner (Φ := .id ℝ F)
     ⟨.refl ℝ F, rfl⟩ hω fun v ↦ by simp [AlmostComplexStructure.ofComplexModule_apply]
 
-/-- When the symplectic form `ω` is `Im ⟪·, ·⟫`, the metric `ω(·, i ·)` is the real inner product
-`Re ⟪·, ·⟫`. -/
+/-- When the symplectic form {lean}`ω` is $`\operatorname{Im} \langle \cdot, \cdot\rangle`, the
+metric $`\omega(\cdot, i \cdot)` is the real inner product
+$`\operatorname{Re} \langle \cdot, \cdot\rangle`. -/
 theorem apply_ofComplexModule_eq_inner (ω : SymplecticForm F)
     (hω : ∀ v w, ω v w = (inner ℂ v w).im) (v w : F) :
     ω v (AlmostComplexStructure.ofComplexModule F w) =

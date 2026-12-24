@@ -9,40 +9,45 @@ public import TauCeti.Geometry.Manifold.VectorBundle.Cotangent.Prod
 public import TauCeti.Geometry.Manifold.DifferentialForm.Naturality
 public import TauCeti.Geometry.Symplectic.Cotangent.Bundle.Liouville
 public import TauCeti.Geometry.Symplectic.Manifold.TwistedProd
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Canonical cotangent forms of a product
 
-Under the identification `Φ : T*(M × N) ≃ T*M × T*N` of
-`TauCeti.CotangentBundle.prodDiffeomorph`, the Liouville form of a product is the sum of the
+Under the identification $`\Phi : T\cdot(M \times N) \simeq T\cdot M \times T\cdot N` of
+{name}`TauCeti.CotangentBundle.prodDiffeomorph`, the Liouville form of a product is the sum of the
 Liouville forms of the factors, pulled back along the two projections:
 
-`Φ^* (pr₁^* λ_M + pr₂^* λ_N) = λ_(M × N)`
-(`TauCeti.CotangentBundle.mpullback_prodDiffeomorph_liouvilleForm`).
+$`\Phi^* (pr_1^* \lambda_M + pr_2^* \lambda_N) = \lambda_{M \times N}`
+({forward}`TauCeti.CotangentBundle.mpullback_prodDiffeomorph_liouvilleForm`).
 
-Indeed `Φ` covers the identity of `M × N`, so the projections of `T*M` and `T*N` composed with
-`pr₁ ∘ Φ` and `pr₂ ∘ Φ` are the components of the projection of `T*(M × N)`; and a covector on the
-product evaluates a tangent vector as the sum of its two restrictions evaluated on the components.
-Since exterior differentiation commutes with pullback, the canonical symplectic form `ω = -dλ` of
-the product is the product form (`TauCeti.SmoothTwoForm.prod`) of the canonical symplectic forms
-of the factors:
+Indeed $`\Phi` covers the identity of $`M \times N`, so the projections of $`T\cdot M` and
+$`T\cdot N` composed with $`pr_1 \circ \Phi` and $`pr_2 \circ \Phi` are the components of the
+projection of $`T\cdot(M \times N)`; and a covector on the product evaluates a tangent vector as the
+sum of its two restrictions evaluated on the components. Since exterior differentiation commutes
+with pullback, the canonical symplectic form $`\omega = -d\lambda` of the product is the product
+form ({name}`TauCeti.SmoothTwoForm.prod`) of the canonical symplectic forms of the factors:
 
-`Φ^* (pr₁^* ω_M + pr₂^* ω_N) = ω_(M × N)`
-(`TauCeti.CotangentBundle.mpullback_prodDiffeomorph_symplecticForm`).
+$`\Phi^* (pr_1^* \omega_M + pr_2^* \omega_N) = \omega_{M \times N}`
+({forward}`TauCeti.CotangentBundle.mpullback_prodDiffeomorph_symplecticForm`).
 
-So `Φ` is a symplectomorphism from `T*(M × N)` to the product of the symplectic manifolds `T*M`
-and `T*N`.
+So $`\Phi` is a symplectomorphism from $`T\cdot(M \times N)` to the product of the symplectic
+manifolds $`T\cdot M` and $`T\cdot N`.
 
 Both identities equivalently hold along the inverse diffeomorphism, where they read
-`(Φ⁻¹)^* λ_(M × N) = pr₁^* λ_M + pr₂^* λ_N` and `(Φ⁻¹)^* ω_(M × N) = pr₁^* ω_M + pr₂^* ω_N`.
+$`(\Phi^{-1})^* \lambda_{M \times N} = pr_1^* \lambda_M + pr_2^* \lambda_N` and
+$`(\Phi^{-1})^* \omega_{M \times N} = pr_1^* \omega_M + pr_2^* \omega_N`.
 
 Differences of the pulled-back forms play the same role for correspondences: the twisted product
-`pr₁^* ω_M - pr₂^* ω_N` on `T*M × T*N` is `-d(pr₁^* λ_M - pr₂^* λ_N)`
-(`TauCeti.CotangentBundle.twistedProd_symplecticForm`).
+$`pr_1^* \omega_M - pr_2^* \omega_N` on $`T\cdot M \times T\cdot N` is
+$`-d(pr_1^* \lambda_M - pr_2^* \lambda_N)`
+({forward}`TauCeti.CotangentBundle.twistedProd_symplecticForm`).
 
 ## References
 
-* A. Cannas da Silva, *Lectures on Symplectic Geometry*, Lecture Notes in Mathematics 1764,
+* A. Cannas da Silva, _Lectures on Symplectic Geometry_, Lecture Notes in Mathematics 1764,
   Springer, 2001, Section 2.
 -/
 
@@ -64,8 +69,9 @@ section Liouville
 
 variable [IsManifold I 2 M] [IsManifold J 2 N]
 
-/-- `Φ` covers the identity of `M × N`, so differentiating `π_M ∘ pr₁ ∘ Φ = pr₁ ∘ π` gives
-`dπ_M ∘ d pr₁ ∘ dΦ = d pr₁ ∘ dπ`. -/
+/-- $`\Phi` covers the identity of $`M \times N`, so differentiating
+$`\pi_M \circ pr_1 \circ \Phi = pr_1 \circ \pi` gives
+$`d\pi_M \circ d\, pr_1 \circ d\Phi = d\, pr_1 \circ d\pi`. -/
 private theorem mfderiv_proj_fst_prodDiffeomorph (z : CotangentBundle (I.prod J) (M × N))
     (v : TangentSpace ((I.prod J).prod 𝓘(ℝ, E × F →L[ℝ] ℝ)) z) :
     mfderiv (I.prod 𝓘(ℝ, E →L[ℝ] ℝ)) I (π (E →L[ℝ] ℝ) (fun x : M ↦ TangentSpace I x →L[ℝ] ℝ))
@@ -95,8 +101,9 @@ private theorem mfderiv_proj_fst_prodDiffeomorph (z : CotangentBundle (I.prod J)
   rw [← mfderiv_comp_apply _ hπM hfst, ← mfderiv_comp_apply z (hπM.comp _ hfst) hΦ, hcov,
     mfderiv_comp_apply z hfst' hπ]
 
-/-- `Φ` covers the identity of `M × N`, so differentiating `π_N ∘ pr₂ ∘ Φ = pr₂ ∘ π` gives
-`dπ_N ∘ d pr₂ ∘ dΦ = d pr₂ ∘ dπ`. -/
+/-- $`\Phi` covers the identity of $`M \times N`, so differentiating
+$`\pi_N \circ pr_2 \circ \Phi = pr_2 \circ \pi` gives
+$`d\pi_N \circ d\, pr_2 \circ d\Phi = d\, pr_2 \circ d\pi`. -/
 private theorem mfderiv_proj_snd_prodDiffeomorph (z : CotangentBundle (I.prod J) (M × N))
     (v : TangentSpace ((I.prod J).prod 𝓘(ℝ, E × F →L[ℝ] ℝ)) z) :
     mfderiv (J.prod 𝓘(ℝ, F →L[ℝ] ℝ)) J (π (F →L[ℝ] ℝ) (fun y : N ↦ TangentSpace J y →L[ℝ] ℝ))
@@ -126,8 +133,9 @@ private theorem mfderiv_proj_snd_prodDiffeomorph (z : CotangentBundle (I.prod J)
   rw [← mfderiv_comp_apply _ hπN hsnd, ← mfderiv_comp_apply z (hπN.comp _ hsnd) hΦ, hcov,
     mfderiv_comp_apply z hsnd' hπ]
 
-/-- **The Liouville form of a product is the sum of the Liouville forms of the factors.** The
-identification `T*(M × N) ≃ T*M × T*N` pulls `pr₁^* λ_M + pr₂^* λ_N` back to `λ_(M × N)`. -/
+/-- *The Liouville form of a product is the sum of the Liouville forms of the factors.* The
+identification $`T\cdot(M \times N) \simeq T\cdot M \times T\cdot N` pulls
+$`pr_1^* \lambda_M + pr_2^* \lambda_N` back to $`\lambda_{M \times N}`. -/
 @[simp]
 theorem mpullback_prodDiffeomorph_liouvilleForm :
     SmoothForm.mpullback (prodDiffeomorph I J M N) (prodDiffeomorph I J M N).contMDiff
@@ -159,8 +167,8 @@ private theorem mpullback_symplecticForm_eq_neg {X EX HX : Type*} [NormedAddComm
       -mextDerivₗ IX 1 (SmoothForm.mpullback f hf (liouvilleForm I M)) := by
   rw [symplecticForm_eq_neg_mextDerivₗ, map_neg, SmoothForm.mextDerivₗ_mpullback]
 
-/-- On `T*M × T*N`, the sum of the pulled-back canonical symplectic forms is minus the exterior
-derivative of the sum of the pulled-back Liouville forms. -/
+/-- On $`T\cdot M \times T\cdot N`, the sum of the pulled-back canonical symplectic forms is minus
+the exterior derivative of the sum of the pulled-back Liouville forms. -/
 private theorem add_mpullback_symplecticForm :
     SmoothForm.mpullback Prod.fst contMDiff_fst (symplecticForm I M) +
         SmoothForm.mpullback Prod.snd contMDiff_snd (symplecticForm J N) =
@@ -178,9 +186,9 @@ private theorem add_mpullback_symplecticForm :
     (mpullback_symplecticForm_eq_neg (I := J) (M := N) _ hsnd)).trans
     ((neg_add _ _).symm.trans (congrArg Neg.neg (map_add _ _ _).symm))
 
-/-- **The canonical symplectic form of a product is the product of the canonical symplectic forms
-of the factors.** The identification `T*(M × N) ≃ T*M × T*N` pulls the product form
-`pr₁^* ω_M + pr₂^* ω_N` back to `ω_(M × N)`. -/
+/-- *The canonical symplectic form of a product is the product of the canonical symplectic forms of
+the factors.* The identification $`T\cdot(M \times N) \simeq T\cdot M \times T\cdot N` pulls the
+product form $`pr_1^* \omega_M + pr_2^* \omega_N` back to $`\omega_{M \times N}`. -/
 @[simp]
 theorem mpullback_prodDiffeomorph_symplecticForm :
     SmoothForm.mpullback (prodDiffeomorph I J M N) (prodDiffeomorph I J M N).contMDiff
@@ -194,9 +202,9 @@ theorem mpullback_prodDiffeomorph_symplecticForm :
         (N := N)))))) |>.trans symplecticForm_eq_neg_mextDerivₗ.symm
 
 variable (I M J N) in
-/-- **A primitive of the twisted product of cotangent bundles.** On `T*M × T*N`, the twisted
-product `pr₁^* ω_M - pr₂^* ω_N` of the canonical symplectic forms is `-dθ` for the one-form
-`θ = pr₁^* λ_M - pr₂^* λ_N`. -/
+/-- *A primitive of the twisted product of cotangent bundles.* On $`T\cdot M \times T\cdot N`, the
+twisted product $`pr_1^* \omega_M - pr_2^* \omega_N` of the canonical symplectic forms is
+$`-d\theta` for the one-form $`\theta = pr_1^* \lambda_M - pr_2^* \lambda_N`. -/
 theorem twistedProd_symplecticForm :
     SmoothTwoForm.twistedProd (symplecticForm I M) (symplecticForm J N) =
       -mextDerivₗ ((I.prod 𝓘(ℝ, E →L[ℝ] ℝ)).prod (J.prod 𝓘(ℝ, F →L[ℝ] ℝ))) 1

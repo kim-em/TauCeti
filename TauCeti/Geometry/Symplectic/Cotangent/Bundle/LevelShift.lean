@@ -7,63 +7,73 @@ module
 
 public import TauCeti.Geometry.Symplectic.Cotangent.Bundle.Fiberwise
 public import TauCeti.Geometry.Symplectic.Cotangent.Bundle.MomentMap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Magnetic shifts between levels of the cotangent moment map
 
-Let a Lie group `G`, with Lie algebra `𝔤`, act smoothly on a manifold `Q`, and let
-`⟨μ(q, p), ξ⟩ = p(ξ_Q(q))` be the moment map of the cotangent-lifted action on `T*Q`
-(`TauCeti.CotangentBundle.momentMap`). Translating the fibres of `T*Q` by a one-form `α`,
-`τ_α (q, p) = (q, p + α_q)`, changes the canonical form `ω = -dλ` to `ω - π^* dα`
-(`TauCeti.CotangentBundle.mpullback_vectorBundleTranslateDiffeomorph_symplecticForm`). This file
-records how it moves the moment map:
+Let a Lie group $`G`, with Lie algebra $`\mathfrak{g}`, act smoothly on a manifold $`Q`, and let
+$`\langle\mu(q, p), \xi\rangle = p(\xi_Q(q))` be the moment map of the cotangent-lifted action on
+$`T\cdot Q` ({name}`TauCeti.CotangentBundle.momentMap`). Translating the fibres of $`T\cdot Q` by a
+one-form $`\alpha`, $`\tau_{\alpha} (q, p) = (q, p + \alpha_q)`, changes the canonical form
+$`\omega = -d\lambda` to $`\omega - \pi^* d\alpha`
+({name}`TauCeti.CotangentBundle.mpullback_vectorBundleTranslateDiffeomorph_symplecticForm`). This
+file records how it moves the moment map:
 
-`μ(τ_α (q, p)) (ξ) = μ(q, p) (ξ) + α(ξ_Q(q))`
+$`\mu(\tau_{\alpha} (q, p)) (\xi) = \mu(q, p) (\xi) + \alpha(\xi_Q(q))`
 
-(`TauCeti.CotangentBundle.momentMap_vectorBundleTranslateDiffeomorph_apply`).
+({forward}`TauCeti.CotangentBundle.momentMap_vectorBundleTranslateDiffeomorph_apply`).
 
-In cotangent bundle reduction at a nonzero value `ν₀ ∈ 𝔤*`, the one-form is `α = ⟨ν₀, A⟩` for a
-principal connection `A` of the free action, which pairs every fundamental vector field with a
-constant: `α(ξ_Q) = ⟨ν₀, A(ξ_Q)⟩ = -ν₀(ξ)` for the convention `A(ξ_Q) = -ξ` of a left action.
-This file works with the real one-form `α` alone, under the hypothesis that `α(ξ_Q(q)) = c(ξ)` for
-every point `q` and every `ξ`, for some `c ∈ 𝔤*`. Then:
+In cotangent bundle reduction at a nonzero value $`\nu_0 \in \mathfrak{g}^*`, the one-form is
+$`\alpha = \langle\nu_0, A\rangle` for a principal connection $`A` of the free action, which pairs
+every fundamental vector field with a constant:
+$`\alpha(\xi_Q) = \langle\nu_0, A(\xi_Q)\rangle = -\nu_0(\xi)` for the convention $`A(\xi_Q) = -\xi`
+of a left action. This file works with the real one-form $`\alpha` alone, under the hypothesis that
+$`\alpha(\xi_Q(q)) = c(\xi)` for every point $`q` and every $`\xi`, for some
+$`c \in \mathfrak{g}^*`. Then:
 
-* `τ_α` adds `c` to the moment map, `μ ∘ τ_α = μ + c`
-  (`TauCeti.CotangentBundle.momentMap_vectorBundleTranslateDiffeomorph`), so it carries each level
-  `μ⁻¹(ν)` onto the level `μ⁻¹(ν + c)`
-  (`TauCeti.CotangentBundle.image_vectorBundleTranslateDiffeomorph_preimage_momentMap`). For the
-  connection form, `c = -ν₀`, and with `ν = ν₀` this is the shift of `μ⁻¹(ν₀)` onto the horizontal
-  covectors `μ⁻¹(0)`
-  (`TauCeti.CotangentBundle.momentMap_vectorBundleTranslateDiffeomorph_eq_zero_iff`).
-* If `α` is moreover `G`-invariant, `τ_α` commutes with the cotangent-lifted action
-  (`TauCeti.CotangentBundle.vectorBundleTranslateDiffeomorph_smul`). Comparing the equivariance of
-  `μ` on both sides then shows that the value `c` is necessarily fixed by the coadjoint action,
-  `Ad*_g c = c`, as soon as `Q` is nonempty
-  (`TauCeti.CotangentBundle.coadjointRepresentation_apply_eq_self_of_forall_eval_eq`).
-* The **magnetic term** `dα` of the shifted symplectic form is `G`-invariant, by naturality of
-  the exterior derivative (`TauCeti.SmoothForm.mextDerivₗ_mpullback`), and horizontal:
-  `dα(ξ_Q, v) = 0` for every fundamental vector field `ξ_Q` and every tangent vector `v`
-  (`TauCeti.mextDerivₗ_apply_fundamentalVectorField_eq_zero`). This is Cartan's
-  formula `0 = L_{ξ_Q} α = ι_{ξ_Q} dα + d(α(ξ_Q))`, in which `α(ξ_Q) = c(ξ)` is constant. An
-  invariant horizontal form is basic: it is the form that descends to the quotient `Q / G` as the
-  magnetic term of the reduced form. For `α = ⟨ν₀, A⟩` with `ν₀` coadjoint-invariant it is
-  `⟨ν₀, F_A⟩`, the `ν₀`-component of the curvature, since `ν₀` vanishes on brackets.
-* **Change of connection.** If two one-forms `α` and `α'` pair the fundamental vector fields with
-  the same `c`, their difference `β = α' - α` annihilates them, and `τ_α'` is `τ_α` followed by
-  `τ_β` (`TauCeti.CotangentBundle.vectorBundleTranslateDiffeomorph_trans_sub`),
-  a fibre translation by a horizontal one-form which preserves every level of `μ`
-  (`TauCeti.CotangentBundle.momentMap_vectorBundleTranslateDiffeomorph_sub`).
+* $`\tau_{\alpha}` adds $`c` to the moment map, $`\mu \circ \tau_{\alpha} = \mu + c`
+  ({forward}`TauCeti.CotangentBundle.momentMap_vectorBundleTranslateDiffeomorph`), so it carries
+  each level $`\mu^{-1}(\nu)` onto the level $`\mu^{-1}(\nu + c)`
+  ({forward}`TauCeti.CotangentBundle.image_vectorBundleTranslateDiffeomorph_preimage_momentMap`).
+  For the connection form, $`c = -\nu_0`, and with $`\nu = \nu_0` this is the shift of
+  $`\mu^{-1}(\nu_0)` onto the horizontal covectors $`\mu^{-1}(0)`
+  ({forward}`TauCeti.CotangentBundle.momentMap_vectorBundleTranslateDiffeomorph_eq_zero_iff`).
+* If $`\alpha` is moreover $`G`-invariant, $`\tau_{\alpha}` commutes with the cotangent-lifted
+  action ({forward}`TauCeti.CotangentBundle.vectorBundleTranslateDiffeomorph_smul`). Comparing the
+  equivariance of $`\mu` on both sides then shows that the value $`c` is necessarily fixed by the
+  coadjoint action, $`\operatorname{Ad}^*_g c = c`, as soon as $`Q` is nonempty
+  ({forward}`TauCeti.CotangentBundle.coadjointRepresentation_apply_eq_self_of_forall_eval_eq`).
+* The *magnetic term* $`d\alpha` of the shifted symplectic form is $`G`-invariant, by naturality of
+  the exterior derivative ({name}`TauCeti.SmoothForm.mextDerivₗ_mpullback`), and horizontal:
+  $`d\alpha(\xi_Q, v) = 0` for every fundamental vector field $`\xi_Q` and every tangent vector $`v`
+  ({name}`TauCeti.mextDerivₗ_apply_fundamentalVectorField_eq_zero`). This is Cartan's formula
+  $`0 = L_{\xi_Q} \alpha = \iota_{\xi_Q} d\alpha + d(\alpha(\xi_Q))`, in which
+  $`\alpha(\xi_Q) = c(\xi)` is constant. An invariant horizontal form is basic: it is the form that
+  descends to the quotient $`Q / G` as the magnetic term of the reduced form. For
+  $`\alpha = \langle\nu_0, A\rangle` with $`\nu_0` coadjoint-invariant it is
+  $`\langle\nu_0, F_A\rangle`, the $`\nu_0`-component of the curvature, since $`\nu_0` vanishes on
+  brackets.
+* *Change of connection.* If two one-forms $`\alpha` and $`\alpha'` pair the fundamental vector
+  fields with the same $`c`, their difference $`\beta = \alpha' - \alpha` annihilates them, and
+  $`\tau_{\alpha}'` is $`\tau_{\alpha}` followed by $`\tau_{\beta}`
+  ({forward}`TauCeti.CotangentBundle.vectorBundleTranslateDiffeomorph_trans_sub`), a fibre
+  translation by a horizontal one-form which preserves every level of $`\mu`
+  ({forward}`TauCeti.CotangentBundle.momentMap_vectorBundleTranslateDiffeomorph_sub`).
 
-The construction of principal connections, the descent of `dα` to `Q / G` and the identification
-of the reduced space at `ν₀` with `T*(Q / G)` carrying `ω_can + pr^* β_{ν₀}` belong to the
-quotient theory and are not part of this file.
+The construction of principal connections, the descent of $`d\alpha` to $`Q / G` and the
+identification of the reduced space at $`\nu_0` with $`T\cdot(Q / G)` carrying
+$`\omega_{\mathrm{can}} + \operatorname{pr}^* \beta_{\nu_0}` belong to the quotient theory and are
+not part of this file.
 
 ## References
 
-* Jerrold Marsden and Tudor Ratiu, *Introduction to Mechanics and Symmetry*, second edition,
+* Jerrold Marsden and Tudor Ratiu, _Introduction to Mechanics and Symmetry_, second edition,
   §12.1 (momentum maps of cotangent lifts and their shifts by one-forms).
 * Jerrold E. Marsden, Gerard Misiołek, Juan-Pablo Ortega, Matthew Perlmutter and Tudor S. Ratiu,
-  *Hamiltonian Reduction by Stages*, Lecture Notes in Mathematics 1913, Springer, 2007, §2.2
+  _Hamiltonian Reduction by Stages_, Lecture Notes in Mathematics 1913, Springer, 2007, §2.2
   (cotangent bundle reduction: the magnetic term).
 -/
 
@@ -87,9 +97,9 @@ section Translate
 
 variable [IsManifold I 1 M] (α : SmoothForm I M ℝ 1)
 
-/-- **Fibre translation shifts the cotangent moment map.** Translating a covector `p` at `x` by
-the value of a one-form `α` adds `α(ξ_M(x))` to its moment map: `μ(x, p + α_x)(ξ) = μ(x, p)(ξ) +
-α(ξ_M(x))`. -/
+/-- *Fibre translation shifts the cotangent moment map.* Translating a covector $`p` at $`x` by the
+value of a one-form {lean}`α` adds $`\alpha(\xi_M(x))` to its moment map:
+$`\mu(x, p + \alpha_x)(\xi) = \mu(x, p)(\xi) + \alpha(\xi_M(x))`. -/
 theorem momentMap_vectorBundleTranslateDiffeomorph_apply (z : CotangentBundle I M)
     (ξ : GroupLieAlgebra IG G) :
     momentMap IG G (vectorBundleTranslateDiffeomorph (SmoothForm.degreeOneEquiv α)
@@ -99,8 +109,9 @@ theorem momentMap_vectorBundleTranslateDiffeomorph_apply (z : CotangentBundle I 
 
 variable {α} {c : Module.Dual ℝ (GroupLieAlgebra IG G)}
 
-/-- If a one-form `α` pairs every fundamental vector field with the constant `c(ξ)`, translating
-the fibres by `α` adds `c` to the cotangent moment map: `μ ∘ τ_α = μ + c`. -/
+/-- If a one-form {lean}`α` pairs every fundamental vector field with the constant $`c(\xi)`,
+translating the fibres by {lean}`α` adds {lean}`c` to the cotangent moment map:
+$`\mu \circ \tau_{\alpha} = \mu + c`. -/
 theorem momentMap_vectorBundleTranslateDiffeomorph
     (hα : ∀ x ξ, α.val x ![fundamentalVectorField I ξ x] = c ξ) (z : CotangentBundle I M) :
     momentMap IG G (vectorBundleTranslateDiffeomorph (SmoothForm.degreeOneEquiv α)
@@ -108,9 +119,9 @@ theorem momentMap_vectorBundleTranslateDiffeomorph
   ext ξ
   rw [momentMap_vectorBundleTranslateDiffeomorph_apply, hα, LinearMap.add_apply]
 
-/-- If a one-form `α` pairs every fundamental vector field with the constant `c(ξ)`, the
-covectors translated by `α` into the level `μ⁻¹(ν + c)` are exactly those of the level
-`μ⁻¹(ν)`. -/
+/-- If a one-form {lean}`α` pairs every fundamental vector field with the constant $`c(\xi)`, the
+covectors translated by {lean}`α` into the level $`\mu^{-1}(\nu + c)` are exactly those of the level
+$`\mu^{-1}(\nu)`. -/
 theorem preimage_vectorBundleTranslateDiffeomorph_preimage_momentMap
     (hα : ∀ x ξ, α.val x ![fundamentalVectorField I ξ x] = c ξ)
     (ν : Module.Dual ℝ (GroupLieAlgebra IG G)) :
@@ -121,8 +132,9 @@ theorem preimage_vectorBundleTranslateDiffeomorph_preimage_momentMap
   simp only [mem_preimage, mem_singleton_iff, momentMap_vectorBundleTranslateDiffeomorph hα,
     add_left_inj]
 
-/-- If a one-form `α` pairs every fundamental vector field with `-ν(ξ)`, translation by `α`
-carries the level `μ⁻¹(ν)` of the cotangent moment map exactly onto the zero level. -/
+/-- If a one-form {lean}`α` pairs every fundamental vector field with $`-\nu(\xi)`, translation by
+{lean}`α` carries the level $`\mu^{-1}(\nu)` of the cotangent moment map exactly onto the zero
+level. -/
 theorem momentMap_vectorBundleTranslateDiffeomorph_eq_zero_iff
     {ν : Module.Dual ℝ (GroupLieAlgebra IG G)}
     (hα : ∀ x ξ, α.val x ![fundamentalVectorField I ξ x] = -ν ξ) (z : CotangentBundle I M) :
@@ -131,9 +143,9 @@ theorem momentMap_vectorBundleTranslateDiffeomorph_eq_zero_iff
   rw [momentMap_vectorBundleTranslateDiffeomorph (c := -ν)
     fun x ξ ↦ (hα x ξ).trans (LinearMap.neg_apply ν ξ).symm, add_neg_eq_zero]
 
-/-- **The magnetic shift between moment levels.** If a one-form `α` pairs every fundamental vector
-field with the constant `c(ξ)`, translating the fibres by `α` carries the level `μ⁻¹(ν)` of the
-cotangent moment map onto the level `μ⁻¹(ν + c)`. -/
+/-- *The magnetic shift between moment levels.* If a one-form {lean}`α` pairs every fundamental
+vector field with the constant $`c(\xi)`, translating the fibres by {lean}`α` carries the level
+$`\mu^{-1}(\nu)` of the cotangent moment map onto the level $`\mu^{-1}(\nu + c)`. -/
 theorem image_vectorBundleTranslateDiffeomorph_preimage_momentMap
     (hα : ∀ x ξ, α.val x ![fundamentalVectorField I ξ x] = c ξ)
     (ν : Module.Dual ℝ (GroupLieAlgebra IG G)) :
@@ -144,7 +156,7 @@ theorem image_vectorBundleTranslateDiffeomorph_preimage_momentMap
     image_preimage_eq _ fun y ↦ ⟨_, Diffeomorph.apply_symm_apply _ y⟩]
 
 /-- A one-form annihilating every fundamental vector field translates the fibres without moving
-the cotangent moment map: `μ ∘ τ_β = μ`. -/
+the cotangent moment map: $`\mu \circ \tau_{\beta} = \mu`. -/
 theorem momentMap_vectorBundleTranslateDiffeomorph_of_forall_eq_zero {β : SmoothForm I M ℝ 1}
     (hβ : ∀ x (ξ : GroupLieAlgebra IG G), β.val x ![fundamentalVectorField I ξ x] = 0)
     (z : CotangentBundle I M) :
@@ -153,9 +165,9 @@ theorem momentMap_vectorBundleTranslateDiffeomorph_of_forall_eq_zero {β : Smoot
   rw [momentMap_vectorBundleTranslateDiffeomorph (c := 0)
     (fun x ξ ↦ by rw [hβ, LinearMap.zero_apply]), add_zero]
 
-/-- **Change of connection.** If two one-forms `α` and `α'` pair every fundamental vector field
-with the same constant `c(ξ)`, their difference annihilates the fundamental vector fields, so
-translation by `α' - α` preserves the cotangent moment map. -/
+/-- *Change of connection.* If two one-forms {lean}`α` and {lean}`α'` pair every fundamental vector
+field with the same constant $`c(\xi)`, their difference annihilates the fundamental vector fields,
+so translation by $`\alpha' - \alpha` preserves the cotangent moment map. -/
 theorem momentMap_vectorBundleTranslateDiffeomorph_sub {α' : SmoothForm I M ℝ 1}
     (hα : ∀ x ξ, α.val x ![fundamentalVectorField I ξ x] = c ξ)
     (hα' : ∀ x ξ, α'.val x ![fundamentalVectorField I ξ x] = c ξ) (z : CotangentBundle I M) :
@@ -164,10 +176,10 @@ theorem momentMap_vectorBundleTranslateDiffeomorph_sub {α' : SmoothForm I M ℝ
   momentMap_vectorBundleTranslateDiffeomorph_of_forall_eq_zero
     (fun x ξ ↦ by simp [hα, hα']) z
 
-/-- **Change of connection.** Translation by `α'` is translation by `α` followed by translation by
-the difference `α' - α`. When `α` and `α'` pair the fundamental vector fields with the same
-constant, this difference annihilates them
-(`TauCeti.CotangentBundle.momentMap_vectorBundleTranslateDiffeomorph_sub`). -/
+/-- *Change of connection.* Translation by {lean}`α'` is translation by {lean}`α` followed by
+translation by the difference $`\alpha' - \alpha`. When {lean}`α` and {lean}`α'` pair the
+fundamental vector fields with the same constant, this difference annihilates them
+({name}`TauCeti.CotangentBundle.momentMap_vectorBundleTranslateDiffeomorph_sub`). -/
 theorem vectorBundleTranslateDiffeomorph_trans_sub (α' : SmoothForm I M ℝ 1) :
     (vectorBundleTranslateDiffeomorph (SmoothForm.degreeOneEquiv α)
         (SmoothForm.degreeOneEquiv α).contMDiff).trans
@@ -189,8 +201,9 @@ section Invariant
 variable [IsManifold I 2 M] [ContMDiffConstSMul I ∞ G M] {α : SmoothForm I M ℝ 1}
 
 omit [TopologicalSpace G] in
-/-- **Translation by a one-form invariant under one element.** If a one-form `α` is invariant
-under `g⁻¹`, translating the fibres by `α` commutes with the cotangent lift of `g`. -/
+/-- *Translation by a one-form invariant under one element.* If a one-form {lean}`α` is invariant
+under $`g^{-1}`, translating the fibres by {lean}`α` commutes with the cotangent lift of {lean}`g`.
+-/
 theorem vectorBundleTranslateDiffeomorph_smul_of_mpullback_inv_smul_eq {g : G}
     (hg : SmoothForm.mpullback (fun x : M ↦ g⁻¹ • x) (contMDiff_const_smul g⁻¹) α = α)
     (z : CotangentBundle I M) :
@@ -207,8 +220,9 @@ theorem vectorBundleTranslateDiffeomorph_smul_of_mpullback_inv_smul_eq {g : G}
       (SmoothForm.degreeOneEquiv_apply_apply_vec α _ _).symm)
 
 omit [TopologicalSpace G] in
-/-- **Translation by an invariant one-form is equivariant.** If a one-form `α` is invariant under
-the action of `G`, translating the fibres by `α` commutes with the cotangent-lifted action. -/
+/-- *Translation by an invariant one-form is equivariant.* If a one-form {lean}`α` is invariant
+under the action of {lean}`G`, translating the fibres by {lean}`α` commutes with the
+cotangent-lifted action. -/
 theorem vectorBundleTranslateDiffeomorph_smul
     (hinv : ∀ g : G, SmoothForm.mpullback (fun x : M ↦ g • x) (contMDiff_const_smul g) α = α)
     (g : G) (z : CotangentBundle I M) :
@@ -225,10 +239,10 @@ section Coadjoint
 variable [LieGroup IG ∞ G] [IsManifold I ∞ M] [ContMDiffSMul IG I ∞ G M]
   [ContMDiffConstSMul I ∞ G M] {α : SmoothForm I M ℝ 1}
 
-/-- **The shift value is coadjoint-invariant.** If an invariant one-form `α` on a nonempty manifold
-pairs every fundamental vector field with the constant `c(ξ)`, then `c` is fixed by the coadjoint
-action, `Ad*_g c = c`. Equivalently, magnetic shifts by invariant one-forms only connect levels
-whose difference is a coadjoint-invariant value. -/
+/-- *The shift value is coadjoint-invariant.* If an invariant one-form {lean}`α` on a nonempty
+manifold pairs every fundamental vector field with the constant $`c(\xi)`, then {lean}`c` is fixed
+by the coadjoint action, $`\operatorname{Ad}^*_g c = c`. Equivalently, magnetic shifts by invariant
+one-forms only connect levels whose difference is a coadjoint-invariant value. -/
 theorem coadjointRepresentation_apply_eq_self_of_forall_eval_eq [Nonempty M]
     {c : Module.Dual ℝ (GroupLieAlgebra IG G)}
     (hinv : ∀ g : G, SmoothForm.mpullback (fun x : M ↦ g • x) (contMDiff_const_smul g) α = α)

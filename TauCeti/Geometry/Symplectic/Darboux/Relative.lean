@@ -12,53 +12,61 @@ import TauCeti.Analysis.Calculus.DifferentialForm.Relative.Basic
 import TauCeti.Geometry.Symplectic.ContinuousAlternatingMap
 import TauCeti.Geometry.Symplectic.Darboux.Basic
 import TauCeti.Topology.Algebra.Module.Alternating.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The relative Darboux theorem in adapted coordinates
 
-Let `E` and `N` be finite-dimensional real normed spaces. In adapted coordinates an embedded
-submanifold is the zero section `E × {0}` of `E × N`, included by `q ↦ (q, 0)`, whose differential
-is `ContinuousLinearMap.inl ℝ E N`. Let `ω₀`, `ω₁` be closed two-forms of class `C^r` (`r ≥ 1`)
-near a point `(q₀, 0)`, nondegenerate at that point, with the same pullback to the zero section:
-`ω₀(q, 0)` and `ω₁(q, 0)` agree on pairs of vectors of `E × {0}`, for every `q`. The pullbacks may
-have any rank, and away from the zero section the forms are unrelated.
+Let $`E` and $`N` be finite-dimensional real normed spaces. In adapted coordinates an embedded
+submanifold is the zero section $`E \times \{0\}` of $`E \times N`, included by $`q \mapsto (q, 0)`,
+whose differential is {name}`ContinuousLinearMap.inl` for ℝ, $`E` and $`N`. Let $`\omega_0`,
+$`\omega_1` be closed two-forms of class $`C^r` ($`r \ge 1`) near a point $`(q_0, 0)`, nondegenerate
+at that point, with the same pullback to the zero section: $`\omega_0(q, 0)` and $`\omega_1(q, 0)`
+agree on pairs of vectors of $`E \times \{0\}`, for every $`q`. The pullbacks may have any rank, and
+away from the zero section the forms are unrelated.
 
-The **relative Darboux theorem**
-(`TauCeti.exists_diffeomorph_fix_zeroSection_eventually_compContinuousLinearMap_fderiv_eq`) says
-that `ω₀` and `ω₁` have symplectomorphic germs at `(q₀, 0)` by a germ fixing the zero section: some
-`C^r` diffeomorphism `ψ` of `E × N` fixes every point `(q, 0)` with `q` near `q₀`, and pulls `ω₁`
-back to `ω₀` near `(q₀, 0)`.
+The *relative Darboux theorem*
+({forward}`TauCeti.exists_diffeomorph_fix_zeroSection_eventually_compContinuousLinearMap_fderiv_eq`)
+says that $`\omega_0` and $`\omega_1` have symplectomorphic germs at $`(q_0, 0)` by a germ fixing
+the zero section: some $`C^r` diffeomorphism $`\psi` of $`E \times N` fixes every point $`(q, 0)`
+with $`q` near $`q_0`, and pulls $`\omega_1` back to $`\omega_0` near $`(q_0, 0)`.
 
 It is proved in two steps.
 
-* **The relative Moser step** treats the case where `ω₀` and `ω₁` agree as full forms at
-  `(q₀, 0)`. On a ball around `(q₀, 0)`, which is stable under the fibre scaling
-  `(q, n) ↦ (q, t • n)` for `t ∈ [0, 1]`, the relative Poincaré lemma
-  (`IsOpen.exists_contDiffOn_relative_primitive`) gives a one-form `β` with `dβ = ω₁ - ω₀`,
-  vanishing as a full covector at every point of the zero section since `ω₁ - ω₀` pulls back to
-  zero there. Moser's lemma
-  (`TauCeti.exists_diffeomorph_eventually_compContinuousLinearMap_fderiv_eq_of_extDeriv_eq`)
-  applied to this primitive gives a diffeomorphism fixing the zeros of `β`, hence the zero section.
-* **The linear step**
-  (`TauCeti.exists_continuousLinearEquiv_fix_inl_of_compContinuousLinearMap_inl_eq`). The identity
-  of `E × {0}` preserves the restrictions of the forms at `(q₀, 0)`, so Witt's extension theorem
-  (`TauCeti.SymplecticForm.exists_isSymplectomorphism_extend`) extends it to a linear
-  symplectomorphism `A` from `(E × N, ω₀(q₀, 0))` to `(E × N, ω₁(q₀, 0))`. It fixes the zero
-  section pointwise, so `A^* ω₁` agrees with `ω₀` as a full form at `(q₀, 0)` and has the same
-  pullback to the zero section as `ω₀`; hence the relative Moser step applies to `ω₀` and `A^* ω₁`.
+* *The relative Moser step* treats the case where $`\omega_0` and $`\omega_1` agree as full forms at
+  $`(q_0, 0)`. On a ball around $`(q_0, 0)`, which is stable under the fibre scaling
+  $`(q, n) \mapsto (q, t \cdot n)` for $`t \in [0, 1]`, the relative Poincaré lemma
+  ({name}`IsOpen.exists_contDiffOn_relative_primitive`) gives a one-form $`\beta` with
+  $`d\beta = \omega_1 - \omega_0`, vanishing as a full covector at every point of the zero section
+  since $`\omega_1 - \omega_0` pulls back to zero there. Moser's lemma
+  ({name}`TauCeti.exists_diffeomorph_eventually_compContinuousLinearMap_fderiv_eq_of_extDeriv_eq`)
+  applied to this primitive gives a diffeomorphism fixing the zeros of $`\beta`, hence the zero
+  section.
+* *The linear step*
+  ({name}`TauCeti.exists_continuousLinearEquiv_fix_inl_of_compContinuousLinearMap_inl_eq`). The
+  identity of $`E \times \{0\}` preserves the restrictions of the forms at $`(q_0, 0)`, so Witt's
+  extension theorem
+  ({name (scope := "TauCeti.Geometry.Symplectic.WittExtension")}`TauCeti.SymplecticForm.exists_isSymplectomorphism_extend`)
+  extends it to a linear symplectomorphism $`A` from $`(E \times N, \omega_0(q_0, 0))` to
+  $`(E \times N, \omega_1(q_0, 0))`. It fixes the zero section pointwise, so $`A^* \omega_1` agrees
+  with $`\omega_0` as a full form at $`(q_0, 0)` and has the same pullback to the zero section as
+  $`\omega_0`; hence the relative Moser step applies to $`\omega_0` and $`A^* \omega_1`.
 
-As in `TauCeti.exists_diffeomorph_eventually_compContinuousLinearMap_fderiv_eq`, forms are Mathlib's
-continuous alternating maps with its exterior derivative `extDeriv`, the pullback of `ω` along `ψ`
-at `x` is `(ω (ψ x)).compContinuousLinearMap (fderiv ℝ ψ x)`, and nondegeneracy of `ω(x)` says that
-no nonzero `v` has `ω(x)(v, w) = 0` for every `w`.
+As in {name}`TauCeti.exists_diffeomorph_eventually_compContinuousLinearMap_fderiv_eq`, forms are
+Mathlib's continuous alternating maps with its exterior derivative {name}`extDeriv`, the pullback of
+$`\omega` along $`\psi` at $`x` is
+$`\omega(\psi(x)) \circ \operatorname{fderiv}(\mathbb{R}, \psi, x)`, and nondegeneracy of
+$`\omega(x)` says that no nonzero $`v` has $`\omega(x)(v, w) = 0` for every $`w`.
 
 ## References
 
-* A. Weinstein, *Symplectic manifolds and their Lagrangian submanifolds*, Advances in Mathematics
+* A. Weinstein, _Symplectic manifolds and their Lagrangian submanifolds_, Advances in Mathematics
   6 (1971), 329–346 (the relative Darboux theorem).
-* A. Cannas da Silva, *Lectures on Symplectic Geometry*, Lecture Notes in Mathematics 1764,
+* A. Cannas da Silva, _Lectures on Symplectic Geometry_, Lecture Notes in Mathematics 1764,
   Springer, 2001, Sections 6–7 (the relative Poincaré lemma and Moser's relative theorem).
-* D. McDuff and D. Salamon, *Introduction to Symplectic Topology*, 3rd ed., Oxford, 2017,
+* D. McDuff and D. Salamon, _Introduction to Symplectic Topology_, 3rd ed., Oxford, 2017,
   Section 3.2 (Moser's argument).
 -/
 
@@ -72,11 +80,12 @@ namespace TauCeti
 variable {E N : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [NormedAddCommGroup N] [NormedSpace ℝ N] [FiniteDimensional ℝ N]
 
-/-- **The relative Moser step.** Let `ω₀`, `ω₁` be closed `C^r` two-forms (`r ≥ 1`) on an open
-subset `W` of `E × N` containing `(q₀, 0)`, which agree and are nondegenerate at `(q₀, 0)` and have
-the same pullback to the zero section `E × {0}`. Then some `C^r` diffeomorphism `ψ` of `E × N` fixes
-every point `(q, 0)` with `q` near `q₀` and pulls `ω₁` back to `ω₀` near `(q₀, 0)`. The relative
-Darboux theorem below removes the hypothesis that the forms agree at `(q₀, 0)`. -/
+/-- *The relative Moser step.* Let {lean}`ω₀`, {lean}`ω₁` be closed $`C^r` two-forms ($`r \ge 1`) on
+an open subset {lean}`W` of $`E \times N` containing $`(q_0, 0)`, which agree and are nondegenerate
+at $`(q_0, 0)` and have the same pullback to the zero section $`E \times \{0\}`. Then some $`C^r`
+diffeomorphism $`\psi` of $`E \times N` fixes every point $`(q, 0)` with $`q` near {lean}`q₀` and
+pulls {lean}`ω₁` back to {lean}`ω₀` near $`(q_0, 0)`. The relative Darboux theorem below removes the
+hypothesis that the forms agree at $`(q_0, 0)`. -/
 private theorem exists_diffeomorph_fix_zeroSection_of_eq
     {ω₀ ω₁ : E × N → (E × N) [⋀^Fin 2]→L[ℝ] ℝ} {W : Set (E × N)} {q₀ : E} {r : ℕ∞}
     (hr : 1 ≤ r) (hW : IsOpen W) (hq₀ : (q₀, (0 : N)) ∈ W) (hω₀ : ContDiffOn ℝ r ω₀ W)
@@ -128,11 +137,12 @@ private theorem exists_diffeomorph_fix_zeroSection_of_eq
     (continuous_id.prodMk continuous_const).tendsto q₀
   filter_upwards [hi.eventually hfix] with q hq using hq (hβ0 q)
 
-/-- **The relative Darboux theorem** in adapted coordinates. Let `ω₀`, `ω₁` be closed `C^r`
-two-forms (`r ≥ 1`) on an open subset `W` of `E × N` containing `(q₀, 0)`, both nondegenerate at
-`(q₀, 0)`, with the same pullback to the zero section `E × {0}`. Then some `C^r` diffeomorphism `ψ`
-of `E × N` fixes every point `(q, 0)` with `q` near `q₀` and pulls `ω₁` back to `ω₀` near `(q₀, 0)`.
-The pullback to the zero section may be degenerate, of any rank. -/
+/-- *The relative Darboux theorem* in adapted coordinates. Let {lean}`ω₀`, {lean}`ω₁` be closed
+$`C^r` two-forms ($`r \ge 1`) on an open subset {lean}`W` of $`E \times N` containing $`(q_0, 0)`,
+both nondegenerate at $`(q_0, 0)`, with the same pullback to the zero section $`E \times \{0\}`.
+Then some $`C^r` diffeomorphism $`\psi` of $`E \times N` fixes every point $`(q, 0)` with $`q` near
+{lean}`q₀` and pulls {lean}`ω₁` back to {lean}`ω₀` near $`(q_0, 0)`. The pullback to the zero
+section may be degenerate, of any rank. -/
 theorem exists_diffeomorph_fix_zeroSection_eventually_compContinuousLinearMap_fderiv_eq
     {ω₀ ω₁ : E × N → (E × N) [⋀^Fin 2]→L[ℝ] ℝ} {W : Set (E × N)} {q₀ : E} {r : ℕ∞}
     (hr : 1 ≤ r) (hW : IsOpen W) (hq₀ : (q₀, (0 : N)) ∈ W) (hω₀ : ContDiffOn ℝ r ω₀ W)

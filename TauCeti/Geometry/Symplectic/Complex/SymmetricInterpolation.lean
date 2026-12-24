@@ -10,16 +10,18 @@ import Mathlib.Tactic.Module
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring
 
+set_option doc.verso true
+
 /-!
 # Symmetric complex-linear interpolation
 
-For a symmetric bilinear form preserved by a complex structure `J`, a self-adjoint
-endomorphism commuting with `J` can send a nonisotropic vector `z` to `ξ` precisely when
-`ξ` is orthogonal to `J z`. The construction uses rank-one maps and does not require
+For a symmetric bilinear form preserved by a complex structure $`J`, a self-adjoint
+endomorphism commuting with $`J` can send a nonisotropic vector $`z` to $`\xi` precisely when
+$`\xi` is orthogonal to $`J z`. The construction uses rank-one maps and does not require
 finite dimension or positive definiteness.
 
 This is the pointwise linear algebra used in the localized transversality argument of
-Floer--Hofer--Salamon, *Transversality in elliptic Morse theory for the symplectic action*,
+Floer--Hofer--Salamon, _Transversality in elliptic Morse theory for the symplectic action_,
 Duke Math. J. 80 (1995), 251--292. The orthogonality condition is essential.
 -/
 

@@ -13,42 +13,46 @@ public import TauCeti.Geometry.Symplectic.Cotangent.Basic
 public import TauCeti.Geometry.Symplectic.SymplecticTransport
 
 import Mathlib.Analysis.LocallyConvex.SeparatingDual
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The canonical symplectic form on a continuous-dual cotangent space
 
-For a real normed space `V`, the continuous-dual cotangent model `V × StrongDual ℝ V` carries
-the canonical symplectic form
+For a real normed space $`V`, the continuous-dual cotangent model
+$`V \times \operatorname{StrongDual}(\mathbb{R}, V)` carries the canonical symplectic form
 
-`ω((v, α), (w, β)) = β(v) - α(w)`.
+$`\omega((v, \alpha), (w, \beta)) = \beta(v) - \alpha(w)`.
 
-The form is obtained by restricting `TauCeti.cotangentSymplecticForm` along the coercion of the
-continuous dual into the algebraic dual, which is why the two models agree by construction; only
-nondegeneracy is new, and it comes from Hahn--Banach rather than from a basis. In finite
-dimension the two models are moreover identified as symplectic vector spaces.
+The form is obtained by restricting {name}`TauCeti.cotangentSymplecticForm` along the coercion of
+the continuous dual into the algebraic dual, which is why the two models agree by construction; only
+nondegeneracy is new, and it comes from Hahn--Banach rather than from a basis. In finite dimension
+the two models are moreover identified as symplectic vector spaces.
 
-A continuous linear equivalence `g : V ≃L[ℝ] W` lifts to the symplectomorphism
-`(q, p) ↦ (g q, p ∘ g⁻¹)` of the continuous-dual cotangent models, compatibly with identities,
-composition and inverses.
+A continuous linear equivalence $`g` from $`V` to $`W` lifts to the symplectomorphism
+$`(q, p) \mapsto (g q, p \circ g^{-1})` of the continuous-dual cotangent models, compatibly with
+identities, composition and inverses.
 
 ## Main declarations
 
-* `TauCeti.strongDualCotangentSymplecticForm`: the canonical symplectic form on
-  `V × StrongDual ℝ V`.
-* `TauCeti.strongDualCotangentSymplecticFormL`: the same form as a continuous bilinear map, that
-  is its flat map `x ↦ ω(x, ·)` into the continuous dual.
-* `TauCeti.surjective_strongDualCotangentSymplecticFormL_iff`: the flat map is onto the continuous
-  dual exactly when `V` is reflexive.
-* `TauCeti.strongDualCotangentZeroSection`: the zero section of `V × StrongDual ℝ V`.
-* `TauCeti.strongDualCotangentFiber`: the vertical subspace `{0} × V*`, which is Lagrangian
-  (`TauCeti.isLagrangian_strongDualCotangentFiber`).
-* `TauCeti.strongDualCotangentEquiv`: the finite-dimensional identification with
-  `V × Module.Dual ℝ V`.
-* `TauCeti.isSymplectomorphism_strongDualCotangentEquiv`: that identification is a
+* {forward}`TauCeti.strongDualCotangentSymplecticForm`: the canonical symplectic form on
+  $`V \times \operatorname{StrongDual}(\mathbb{R}, V)`.
+* {forward}`TauCeti.strongDualCotangentSymplecticFormL`: the same form as a continuous bilinear map,
+  that is its flat map $`x \mapsto \omega(x, \cdot)` into the continuous dual.
+* {forward}`TauCeti.surjective_strongDualCotangentSymplecticFormL_iff`: the flat map is onto the
+  continuous dual exactly when $`V` is reflexive.
+* {forward}`TauCeti.strongDualCotangentZeroSection`: the zero section of
+  $`V \times \operatorname{StrongDual}(\mathbb{R}, V)`.
+* {forward}`TauCeti.strongDualCotangentFiber`: the vertical subspace $`\{0\} \times V^*`, which is
+  Lagrangian ({forward}`TauCeti.isLagrangian_strongDualCotangentFiber`).
+* {forward}`TauCeti.strongDualCotangentEquiv`: the finite-dimensional identification with
+  $`V \times \operatorname{Module.Dual}(\mathbb{R}, V)`.
+* {forward}`TauCeti.isSymplectomorphism_strongDualCotangentEquiv`: that identification is a
   symplectomorphism.
-* `ContinuousLinearEquiv.cotangent`: the cotangent lift `(q, p) ↦ (g q, p ∘ g⁻¹)` of a continuous
-  linear equivalence `g : V ≃L[ℝ] W`.
-* `ContinuousLinearEquiv.isSymplectomorphism_cotangent`: the cotangent lift is a
+* {forward}`ContinuousLinearEquiv.cotangent`: the cotangent lift
+  $`(q, p) \mapsto (g q, p \circ g^{-1})` of a continuous linear equivalence $`g` from $`V` to $`W`.
+* {forward}`ContinuousLinearEquiv.isSymplectomorphism_cotangent`: the cotangent lift is a
   symplectomorphism.
 -/
 
@@ -61,7 +65,7 @@ namespace TauCeti
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
 
 /-- The bilinear form underlying the canonical symplectic form on
-`V × StrongDual ℝ V`. -/
+{lean}`V × StrongDual ℝ V`. -/
 private def strongDualCotangentBilinForm :
     LinearMap.BilinForm ℝ (V × StrongDual ℝ V) :=
   (cotangentSymplecticForm (V := V)).toBilinForm.compl₁₂
@@ -95,7 +99,7 @@ private lemma strongDualCotangentBilinForm_nondegenerate :
   exact Prod.ext hv hα
 
 /-- The canonical symplectic form on the normed linear cotangent space
-`V × StrongDual ℝ V`. -/
+{lean}`V × StrongDual ℝ V`. -/
 noncomputable def strongDualCotangentSymplecticForm :
     SymplecticForm (V × StrongDual ℝ V) where
   toBilinForm := strongDualCotangentBilinForm
@@ -109,8 +113,9 @@ lemma strongDualCotangentSymplecticForm_apply (x y : V × StrongDual ℝ V) :
   exact strongDualCotangentBilinForm_apply x y
 
 variable (V) in
-/-- The canonical symplectic form `((q, α), (q', β)) ↦ β(q) - α(q')` on `V × V*` as a continuous
-bilinear map. Its underlying bilinear form is `TauCeti.strongDualCotangentSymplecticForm`. -/
+/-- The canonical symplectic form $`((q, \alpha), (q', \beta)) \mapsto \beta(q) - \alpha(q')` on
+$`V \times V^*` as a continuous bilinear map. Its underlying bilinear form is
+{name}`TauCeti.strongDualCotangentSymplecticForm`. -/
 def strongDualCotangentSymplecticFormL :
     (V × StrongDual ℝ V) →L[ℝ] (V × StrongDual ℝ V) →L[ℝ] ℝ :=
   LinearMap.mkContinuous₂ strongDualCotangentBilinForm 2 fun x y ↦ by
@@ -133,10 +138,11 @@ theorem strongDualCotangentSymplecticFormL_apply_self (x : V × StrongDual ℝ V
     strongDualCotangentSymplecticFormL V x x = 0 := by
   rw [strongDualCotangentSymplecticFormL_apply, strongDualCotangentSymplecticForm_apply, sub_self]
 
-/-- **The canonical form on `V × V*` is strongly nondegenerate exactly when `V` is reflexive**:
-its flat map is onto the continuous dual exactly when the inclusion of `V` into its double dual
-is. A form `ℓ` is `ω(x, ·)` for `x = (q, -ℓ ∘ inl)` as soon as `ℓ ∘ inr` is evaluation at `q`,
-and conversely `ω((q, α), (0, ·))` is evaluation at `q`. -/
+/-- *The canonical form on $`V \times V^*` is strongly nondegenerate exactly when {lean}`V` is
+reflexive*: its flat map is onto the continuous dual exactly when the inclusion of {lean}`V` into
+its double dual is. A form $`\mathcal{l}` is $`\omega(x, \cdot)` for
+$`x = (q, -\ell \circ \operatorname{inl})` as soon as $`\ell \circ \operatorname{inr}` is evaluation
+at $`q`, and conversely $`\omega((q, \alpha), (0, \cdot))` is evaluation at $`q`. -/
 theorem surjective_strongDualCotangentSymplecticFormL_iff :
     Function.Surjective (strongDualCotangentSymplecticFormL V) ↔
       Function.Surjective (NormedSpace.inclusionInDoubleDual ℝ V) := by
@@ -155,7 +161,7 @@ theorem surjective_strongDualCotangentSymplecticFormL_iff :
     rw [strongDualCotangentSymplecticFormL_apply, strongDualCotangentSymplecticForm_apply, hβ]
     simp [← map_add]
 
-/-- The zero section in the normed linear cotangent space `V × StrongDual ℝ V`. -/
+/-- The zero section in the normed linear cotangent space {lean}`V × StrongDual ℝ V`. -/
 def strongDualCotangentZeroSection : Submodule ℝ (V × StrongDual ℝ V) :=
   LinearMap.range (LinearMap.inl ℝ V (StrongDual ℝ V))
 
@@ -165,13 +171,13 @@ coordinate vanishes. -/
     z ∈ strongDualCotangentZeroSection ↔ z.2 = 0 := by
   simp [strongDualCotangentZeroSection, LinearMap.range_inl]
 
-/-- The zero section of the normed cotangent space is the range of the inclusion of `V`. -/
+/-- The zero section of the normed cotangent space is the range of the inclusion of {lean}`V`. -/
 theorem strongDualCotangentZeroSection_eq_range_inl :
     strongDualCotangentZeroSection = LinearMap.range (LinearMap.inl ℝ V (StrongDual ℝ V)) :=
   (rfl)
 
-/-- The vertical subspace `{0} × V*` of the normed linear cotangent space `V × StrongDual ℝ V`:
-the kernel of the projection to `V`. -/
+/-- The vertical subspace $`\{0\} \times V^*` of the normed linear cotangent space
+{lean}`V × StrongDual ℝ V`: the kernel of the projection to {lean}`V`. -/
 def strongDualCotangentFiber : Submodule ℝ (V × StrongDual ℝ V) :=
   LinearMap.range (LinearMap.inr ℝ V (StrongDual ℝ V))
 
@@ -181,14 +187,15 @@ vanishes. -/
     z ∈ strongDualCotangentFiber ↔ z.1 = 0 := by
   simp [strongDualCotangentFiber, LinearMap.range_inr]
 
-/-- The vertical subspace is the kernel of the projection to `V`. -/
+/-- The vertical subspace is the kernel of the projection to {lean}`V`. -/
 theorem ker_fst_eq_strongDualCotangentFiber :
     LinearMap.ker (LinearMap.fst ℝ V (StrongDual ℝ V)) = strongDualCotangentFiber := by
   rw [LinearMap.ker_fst, strongDualCotangentFiber, LinearMap.range_inr]
 
-/-- The vertical subspace `{0} × V*` is Lagrangian for the canonical symplectic form on the
-continuous-dual model. A vector `ω`-orthogonal to every vertical vector has base coordinate killed
-by every continuous functional, so it vanishes by Hahn--Banach; no finite dimension is needed. -/
+/-- The vertical subspace $`\{0\} \times V^*` is Lagrangian for the canonical symplectic form on the
+continuous-dual model. A vector $`\omega`-orthogonal to every vertical vector has base coordinate
+killed by every continuous functional, so it vanishes by Hahn--Banach; no finite dimension is
+needed. -/
 theorem isLagrangian_strongDualCotangentFiber :
     strongDualCotangentSymplecticForm.IsLagrangian (strongDualCotangentFiber (V := V)) := by
   rw [SymplecticForm.isLagrangian_iff, SymplecticForm.isIsotropic_iff,
@@ -242,9 +249,9 @@ open TauCeti
 variable {V W X : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [NormedAddCommGroup W]
   [NormedSpace ℝ W] [NormedAddCommGroup X] [NormedSpace ℝ X]
 
-/-- The **cotangent lift** `(q, p) ↦ (g q, p ∘ g⁻¹)` of a continuous linear equivalence
-`g : V ≃L[ℝ] W`, as a continuous linear equivalence of the linear cotangent spaces
-`V × StrongDual ℝ V` and `W × StrongDual ℝ W`. -/
+/-- The *cotangent lift* $`(q, p) \mapsto (g q, p \circ g^{-1})` of a continuous linear equivalence
+{lean}`g : V ≃L[ℝ] W`, as a continuous linear equivalence of the linear cotangent spaces
+{lean}`V × StrongDual ℝ V` and {lean}`W × StrongDual ℝ W`. -/
 def cotangent (g : V ≃L[ℝ] W) : (V × StrongDual ℝ V) ≃L[ℝ] (W × StrongDual ℝ W) :=
   g.prodCongr (g.arrowCongr (ContinuousLinearEquiv.refl ℝ ℝ))
 
@@ -275,9 +282,10 @@ theorem cotangent_trans (g : V ≃L[ℝ] W) (h : W ≃L[ℝ] X) :
 theorem cotangent_symm (g : V ≃L[ℝ] W) : g.cotangent.symm = g.symm.cotangent :=
   (rfl)
 
-/-- **The linear cotangent lift of a dilation.** The linear cotangent lift of the dilation
-`x ↦ u x` by a unit `u` of `ℝ` is `(q, p) ↦ (u q, u⁻¹ p)`: covectors are rescaled by the inverse
-factor, so that the pairing `p(v)` of a covector with a vector is preserved. -/
+/-- *The linear cotangent lift of a dilation.* The linear cotangent lift of the dilation
+$`x \mapsto u x` by a unit {lean}`u` of $`\mathbb{R}` is $`(q, p) \mapsto (u q, u^{-1} p)`:
+covectors are rescaled by the inverse factor, so that the pairing $`p(v)` of a covector with a
+vector is preserved. -/
 @[simp]
 theorem cotangent_smulLeft (u : ℝˣ) (x : V × StrongDual ℝ V) :
     (smulLeft u : V ≃L[ℝ] V).cotangent x = (u • x.1, u⁻¹ • x.2) := by

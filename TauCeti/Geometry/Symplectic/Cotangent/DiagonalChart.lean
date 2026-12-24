@@ -12,76 +12,89 @@ public import TauCeti.Geometry.Symplectic.Duality
 public import TauCeti.Geometry.Symplectic.Prod.Basic
 public import TauCeti.Geometry.Symplectic.Rescale
 public import TauCeti.Geometry.Symplectic.SymplecticTransport
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The linear diagonal chart and the Cayley transform of linear symplectic maps
 
-Let `(V, ω)` be a finite-dimensional real symplectic vector space. On `V × V` take the form
-`pr₂^* ω - pr₁^* ω`, `((u, v), (u', v')) ↦ ω(v, v') - ω(u, u')`, the negative of the twisted
-product form `TauCeti.SymplecticForm.twistedProd ω ω`. Both forms have the same isotropic and
-Lagrangian subspaces, and the graph of an endomorphism `h` is isotropic for them exactly when `h`
-preserves `ω` (`TauCeti.SymplecticForm.isIsotropic_graph_iff`). The **diagonal chart**
+Let $`(V, \omega)` be a finite-dimensional real symplectic vector space. On $`V \times V` take the
+form $`\operatorname{pr}_2^* \omega - \operatorname{pr}_1^* \omega`,
+$`((u, v), (u', v')) \mapsto \omega(v, v') - \omega(u, u')`, the negative of the twisted product
+form {name}`TauCeti.SymplecticForm.twistedProd` applied to ω and ω. Both forms have the same
+isotropic and Lagrangian subspaces, and the graph of an endomorphism $`h` is isotropic for them
+exactly when $`h` preserves $`\omega`
+({name (scope := "TauCeti.Geometry.Symplectic.Lagrangian.Constructions")}`TauCeti.SymplecticForm.isIsotropic_graph_iff`).
+The *diagonal chart*
 
-`(u, v) ↦ ((u + v) / 2, ω(·, v - u))`
+$`(u, v) \mapsto ((u + v) / 2, \omega(\cdot, v - u))`
 
-(`TauCeti.SymplecticForm.diagonalChart`) is a linear symplectomorphism from `V × V` with this form
-onto the linear cotangent space `V × V*` with its canonical form `β(a) - α(b)`
-(`TauCeti.SymplecticForm.cotangentSymplecticForm_diagonalChart_diagonalChart`). It carries the
-diagonal onto the zero section and the antidiagonal onto the cotangent fibre. Its second component
-`ω(·, v - u)` only depends on `(u, v)` modulo the diagonal: it identifies the normal space of the
-diagonal with `V*` by `[(u, v)] ↦ ω(·, v - u)`. This is the linear model, at a point `(x, x)`, of
-the Weinstein chart of the diagonal of `(M × M, pr₂^* ω - pr₁^* ω)` for a symplectic manifold
-`(M, ω)`, in which symplectomorphisms near the identity become closed one-forms; the order
-`v - u` fixes the sign of the flux of a path of such maps.
+({forward}`TauCeti.SymplecticForm.diagonalChart`) is a linear symplectomorphism from $`V \times V`
+with this form onto the linear cotangent space $`V \times V^*` with its canonical form
+$`\beta(a) - \alpha(b)`
+({forward}`TauCeti.SymplecticForm.cotangentSymplecticForm_diagonalChart_diagonalChart`). It carries
+the diagonal onto the zero section and the antidiagonal onto the cotangent fibre. Its second
+component $`\omega(\cdot, v - u)` only depends on $`(u, v)` modulo the diagonal: it identifies the
+normal space of the diagonal with $`V^*` by $`[(u, v)] \mapsto \omega(\cdot, v - u)`. This is the
+linear model, at a point $`(x, x)`, of the Weinstein chart of the diagonal of
+$`(M \times M, \operatorname{pr}_2^* \omega - \operatorname{pr}_1^* \omega)` for a symplectic
+manifold $`(M, \omega)`, in which symplectomorphisms near the identity become closed one-forms; the
+order $`v - u` fixes the sign of the flux of a path of such maps.
 
-The chart turns graphs of endomorphisms into graphs of maps `V → V*`, through the Cayley
-transform. For an endomorphism `h` with `1 + h` invertible, let
+The chart turns graphs of endomorphisms into graphs of maps $`V \to V^*`, through the Cayley
+transform. For an endomorphism $`h` with $`1 + h` invertible, let
 
-`C = (1 - h)(1 + h)⁻¹` (`TauCeti.cayleyCoord 1 h`).
+$`C = (1 - h)(1 + h)^{-1}` ({name}`TauCeti.cayleyCoord` applied to $`1` and $`h`).
 
-The chart carries the graph of `h` onto the graph of `a ↦ ω(2 C a, ·)`
-(`TauCeti.SymplecticForm.map_diagonalChart_graph`). Since the chart is symplectic and the graph of
-a map `A : V → V*` is isotropic exactly when `A` is symmetric
-(`TauCeti.isIsotropic_cotangent_graph_iff`), `h` preserves `ω` exactly when `a ↦ ω(C a, ·)` is
-symmetric, that is when `C` is skew-adjoint for `ω`, an element of the symplectic Lie algebra
-`sp(V, ω)`. The Cayley transform is an involution on the elements `x` with `1 + x` invertible
-(`TauCeti.cayleyCoord_one_cayleyCoord_one`), so it exchanges the linear symplectic maps `h` with
-`1 + h` invertible and the elements `X` of `sp(V, ω)` with `1 + X` invertible. Both statements hold
-for any bilinear form over a commutative ring, the first when `2` is invertible, and are proved
-directly in that generality
-(`LinearMap.BilinForm.cayleyCoord_one_mem_skewAdjointLieSubalgebra_iff_isOrthogonal`,
-`LinearMap.BilinForm.isOrthogonal_cayleyCoord_one`). This is the linear form of the
-statement that the graph of a map near the identity is Lagrangian exactly when the one-form it
-corresponds to in the Weinstein chart is closed.
+The chart carries the graph of $`h` onto the graph of $`a \mapsto \omega(2 C a, \cdot)`
+({forward}`TauCeti.SymplecticForm.map_diagonalChart_graph`). Since the chart is symplectic and the
+graph of a map $`A : V \to V^*` is isotropic exactly when $`A` is symmetric
+({name (scope := "TauCeti.Geometry.Symplectic.Cotangent.Graph")}`TauCeti.isIsotropic_cotangent_graph_iff`),
+$`h` preserves $`\omega` exactly when $`a \mapsto \omega(C a, \cdot)` is symmetric, that is when
+$`C` is skew-adjoint for $`\omega`, an element of the symplectic Lie algebra $`sp(V, \omega)`. The
+Cayley transform is an involution on the elements $`x` with $`1 + x` invertible
+({name}`TauCeti.cayleyCoord_one_cayleyCoord_one`), so it exchanges the linear symplectic maps $`h`
+with $`1 + h` invertible and the elements $`X` of $`sp(V, \omega)` with $`1 + X` invertible. Both
+statements hold for any bilinear form over a commutative ring, the first when $`2` is invertible,
+and are proved directly in that generality
+({name (scope := "TauCeti.LinearAlgebra.BilinearForm.Cayley")}`LinearMap.BilinForm.cayleyCoord_one_mem_skewAdjointLieSubalgebra_iff_isOrthogonal`,
+{name (scope := "TauCeti.LinearAlgebra.BilinearForm.Cayley")}`LinearMap.BilinForm.isOrthogonal_cayleyCoord_one`).
+This is the linear form of the statement that the graph of a map near the identity is Lagrangian
+exactly when the one-form it corresponds to in the Weinstein chart is closed.
 
-To first order, for `h = 1 + ε Y`, the Cayley transform is `C = -ε Y / 2 + O(ε²)`, and the chart
-sends the graph of `h` to the graph of `a ↦ -ω(ε Y a, ·) = ω(·, ε Y a)`.
+To first order, for $`h = 1 + \varepsilon Y`, the Cayley transform is
+$`C = -\varepsilon Y / 2 + O(\varepsilon^2)`, and the chart sends the graph of $`h` to the graph of
+$`a \mapsto -\omega(\varepsilon Y a, \cdot) = \omega(\cdot, \varepsilon Y a)`.
 
 ## Main definitions
 
-* `TauCeti.SymplecticForm.diagonalChart`: the linear isomorphism
-  `(u, v) ↦ ((u + v) / 2, ω(·, v - u))` from `V × V` onto `V × V*`.
+* {forward}`TauCeti.SymplecticForm.diagonalChart`: the linear isomorphism
+  $`(u, v) \mapsto ((u + v) / 2, \omega(\cdot, v - u))` from $`V \times V` onto $`V \times V^*`.
 
 ## Main results
 
-* `TauCeti.SymplecticForm.isSymplectomorphism_diagonalChart`: the chart is a symplectomorphism
-  from `pr₂^* ω - pr₁^* ω` to the canonical form of `V × V*`.
-* `TauCeti.SymplecticForm.map_diagonalChart_graph_id`,
-  `TauCeti.SymplecticForm.map_diagonalChart_graph_neg_id`: the diagonal goes to the zero section
-  and the antidiagonal to the cotangent fibre.
-* `TauCeti.SymplecticForm.map_diagonalChart_graph`: the graph of `h` goes to the graph of
-  `a ↦ ω(2 C a, ·)` for the Cayley transform `C` of `h`.
-* `TauCeti.SymplecticForm.diagonalChart_symm_apply`,
-  `TauCeti.SymplecticForm.diagonalChart_symm_apply_flip`: the inverse chart sends `(a, α)` to
-  `(a - w / 2, a + w / 2)` for the vector `w = ω.rightDualEquiv.symm α` with `ω(·, w) = α`.
+* {forward}`TauCeti.SymplecticForm.isSymplectomorphism_diagonalChart`: the chart is a
+  symplectomorphism from $`\operatorname{pr}_2^* \omega - \operatorname{pr}_1^* \omega` to the
+  canonical form of $`V \times V^*`.
+* {forward}`TauCeti.SymplecticForm.map_diagonalChart_graph_id`,
+  {forward}`TauCeti.SymplecticForm.map_diagonalChart_graph_neg_id`: the diagonal goes to the zero
+  section and the antidiagonal to the cotangent fibre.
+* {forward}`TauCeti.SymplecticForm.map_diagonalChart_graph`: the graph of $`h` goes to the graph of
+  $`a \mapsto \omega(2 C a, \cdot)` for the Cayley transform $`C` of $`h`.
+* {forward}`TauCeti.SymplecticForm.diagonalChart_symm_apply`,
+  {forward}`TauCeti.SymplecticForm.diagonalChart_symm_apply_flip`: the inverse chart sends
+  $`(a, \alpha)` to $`(a - w / 2, a + w / 2)` for the vector $`w`, the image of $`\alpha` under the
+  inverse ({name}`LinearEquiv.symm`) of {name}`TauCeti.SymplecticForm.rightDualEquiv` for ω, with
+  $`\omega(\cdot, w) = \alpha`.
 
 ## References
 
-* A. Weinstein, *Symplectic manifolds and their Lagrangian submanifolds*, Advances in
+* A. Weinstein, _Symplectic manifolds and their Lagrangian submanifolds_, Advances in
   Mathematics 6 (1971), 329–346.
 * A. Banyaga, *Sur la structure du groupe des difféomorphismes qui préservent une forme
   symplectique*, Commentarii Mathematici Helvetici 53 (1978), 174–227, Section II.
-* D. McDuff, D. Salamon, *Introduction to Symplectic Topology*, 3rd ed., Oxford, 2017,
+* D. McDuff, D. Salamon, _Introduction to Symplectic Topology_, 3rd ed., Oxford, 2017,
   Chapter 10 (the flux homomorphism and the Weinstein chart of the diagonal).
 -/
 
@@ -96,18 +109,20 @@ namespace SymplecticForm
 variable {V : Type*} [AddCommGroup V] [Module ℝ V] [FiniteDimensional ℝ V]
   (ω : SymplecticForm V)
 
-/-- **The linear diagonal chart** `(u, v) ↦ ((u + v) / 2, ω(·, v - u))`, a linear isomorphism of
-`V × V` with the linear cotangent space `V × V*`. It is a symplectomorphism from the form
-`pr₂^* ω - pr₁^* ω` to the canonical form of `V × V*`
-(`TauCeti.SymplecticForm.isSymplectomorphism_diagonalChart`). It is built from the polarization
-coordinates `(u, v) ↦ ((u - v) / 2, (u + v) / 2)` of `TauCeti.antidiagDiagEquiv`, followed by
-`x ↦ ω(·, -2 x)` on the antidiagonal coordinate. -/
+/-- *The linear diagonal chart* $`(u, v) \mapsto ((u + v) / 2, \omega(\cdot, v - u))`, a linear
+isomorphism of $`V \times V` with the linear cotangent space $`V \times V^*`. It is a
+symplectomorphism from the form $`\operatorname{pr}_2^* \omega - \operatorname{pr}_1^* \omega` to
+the canonical form of $`V \times V^*`
+({forward}`TauCeti.SymplecticForm.isSymplectomorphism_diagonalChart`). It is built from the
+polarization coordinates $`(u, v) \mapsto ((u - v) / 2, (u + v) / 2)` of
+{name}`TauCeti.antidiagDiagEquiv`, followed by $`x \mapsto \omega(\cdot, -2 x)` on the antidiagonal
+coordinate. -/
 noncomputable def diagonalChart : (V × V) ≃ₗ[ℝ] V × Module.Dual ℝ V :=
   ((antidiagDiagEquiv ℝ V).symm.trans (LinearEquiv.prodComm ℝ V V)).trans
     ((LinearEquiv.refl ℝ V).prodCongr
       ((LinearEquiv.smulOfNeZero ℝ V (-2) (by norm_num)).trans ω.rightDualEquiv))
 
-/-- The diagonal chart sends `(u, v)` to `((u + v) / 2, ω(·, v - u))`. -/
+/-- The diagonal chart sends $`(u, v)` to $`((u + v) / 2, \omega(\cdot, v - u))`. -/
 theorem diagonalChart_apply (p : V × V) :
     ω.diagonalChart p = ((2 : ℝ)⁻¹ • (p.1 + p.2), ω.toBilinForm.flip (p.2 - p.1)) := by
   simp only [diagonalChart, LinearEquiv.trans_apply, antidiagDiagEquiv_symm_apply,
@@ -117,21 +132,23 @@ theorem diagonalChart_apply (p : V × V) :
   congr 2
   module
 
-/-- The base point of the image of `(u, v)` is the midpoint `(u + v) / 2`. -/
+/-- The base point of the image of $`(u, v)` is the midpoint $`(u + v) / 2`. -/
 @[simp]
 theorem diagonalChart_apply_fst (p : V × V) :
     (ω.diagonalChart p).1 = (2 : ℝ)⁻¹ • (p.1 + p.2) := by
   rw [diagonalChart_apply]
 
-/-- The covector of the image of `(u, v)` is `ω(·, v - u)`. -/
+/-- The covector of the image of $`(u, v)` is $`\omega(\cdot, v - u)`. -/
 @[simp]
 theorem diagonalChart_apply_snd_apply (p : V × V) (w : V) :
     (ω.diagonalChart p).2 w = ω w (p.2 - p.1) := by
   rw [diagonalChart_apply, LinearMap.BilinForm.flip_apply]
 
-/-- The inverse of the diagonal chart sends `(a, α)` to `(a - w / 2, a + w / 2)`, where
-`w = ω.rightDualEquiv.symm α` is the vector with `ω(·, w) = α`, which exists and is unique since
-`ω` is nondegenerate and `V` finite-dimensional. -/
+/-- The inverse of the diagonal chart sends $`(a, \alpha)` to $`(a - w / 2, a + w / 2)`, where $`w`,
+the image of $`\alpha` under the inverse ({name}`LinearEquiv.symm`) of
+{name}`TauCeti.SymplecticForm.rightDualEquiv` for ω, is the vector with
+$`\omega(\cdot, w) = \alpha`, which exists and is unique since {lean}`ω` is nondegenerate and
+{lean}`V` finite-dimensional. -/
 theorem diagonalChart_symm_apply (a : V) (α : Module.Dual ℝ V) :
     ω.diagonalChart.symm (a, α) =
       (a - (2 : ℝ)⁻¹ • ω.rightDualEquiv.symm α, a + (2 : ℝ)⁻¹ • ω.rightDualEquiv.symm α) := by
@@ -141,14 +158,15 @@ theorem diagonalChart_symm_apply (a : V) (α : Module.Dual ℝ V) :
   · set w := ω.rightDualEquiv.symm α
     rw [show a + (2 : ℝ)⁻¹ • w - (a - (2 : ℝ)⁻¹ • w) = w by module, LinearEquiv.apply_symm_apply]
 
-/-- The inverse of the diagonal chart sends `(a, ω(·, w))` to `(a - w / 2, a + w / 2)`. -/
+/-- The inverse of the diagonal chart sends $`(a, \omega(\cdot, w))` to $`(a - w / 2, a + w / 2)`.
+-/
 @[simp]
 theorem diagonalChart_symm_apply_flip (a w : V) :
     ω.diagonalChart.symm (a, ω.toBilinForm.flip w) = (a - (2 : ℝ)⁻¹ • w, a + (2 : ℝ)⁻¹ • w) := by
   rw [diagonalChart_symm_apply, ← rightDualEquiv_apply, LinearEquiv.symm_apply_apply]
 
-/-- **The diagonal chart is symplectic**: it pulls the canonical form `β(a) - α(b)` of `V × V*`
-back to `pr₂^* ω - pr₁^* ω`. -/
+/-- *The diagonal chart is symplectic*: it pulls the canonical form $`\beta(a) - \alpha(b)` of
+$`V \times V^*` back to $`\operatorname{pr}_2^* \omega - \operatorname{pr}_1^* \omega`. -/
 theorem cotangentSymplecticForm_diagonalChart_diagonalChart (p q : V × V) :
     cotangentSymplecticForm (ω.diagonalChart p) (ω.diagonalChart q) = ω p.2 q.2 - ω p.1 q.1 := by
   rw [cotangentSymplecticForm_apply, diagonalChart_apply_snd_apply, diagonalChart_apply_snd_apply,
@@ -161,8 +179,9 @@ theorem cotangentSymplecticForm_diagonalChart_diagonalChart (p q : V × V) :
   have h₄ := ω.isAlt.neg_eq p.2 q.2
   linear_combination (2 : ℝ)⁻¹ * (-h₁ - h₃ + h₄ + h₂)
 
-/-- **The diagonal chart is a symplectomorphism** from `pr₂^* ω - pr₁^* ω`, the negative of the
-twisted product form, to the canonical form of the linear cotangent space `V × V*`. -/
+/-- *The diagonal chart is a symplectomorphism* from
+$`\operatorname{pr}_2^* \omega - \operatorname{pr}_1^* \omega`, the negative of the twisted product
+form, to the canonical form of the linear cotangent space $`V \times V^*`. -/
 theorem isSymplectomorphism_diagonalChart :
     IsSymplectomorphism ((twistedProd ω ω).rescale (-1) (by norm_num)) cotangentSymplecticForm
       ω.diagonalChart :=
@@ -173,7 +192,7 @@ theorem isSymplectomorphism_diagonalChart :
 private lemma exists_flip_eq (α : Module.Dual ℝ V) : ∃ w, ω.toBilinForm.flip w = α :=
   ⟨ω.rightDualEquiv.symm α, by rw [← rightDualEquiv_apply, LinearEquiv.apply_symm_apply]⟩
 
-/-- **The diagonal goes to the zero section.** -/
+/-- *The diagonal goes to the zero section.* -/
 theorem map_diagonalChart_graph_id :
     (LinearMap.id : V →ₗ[ℝ] V).graph.map ω.diagonalChart.toLinearMap = cotangentZeroSection := by
   ext ⟨a, α⟩
@@ -188,7 +207,7 @@ theorem map_diagonalChart_graph_id :
   · rintro rfl
     simp
 
-/-- **The antidiagonal goes to the cotangent fibre.** -/
+/-- *The antidiagonal goes to the cotangent fibre.* -/
 theorem map_diagonalChart_graph_neg_id :
     (-LinearMap.id : V →ₗ[ℝ] V).graph.map ω.diagonalChart.toLinearMap = cotangentFiber := by
   ext ⟨a, α⟩
@@ -202,9 +221,10 @@ theorem map_diagonalChart_graph_neg_id :
   · rintro rfl
     simp
 
-/-- **The diagonal chart on graphs is the Cayley transform.** If `1 + h` is invertible, the chart
-carries the graph of `h` onto the graph of the map `a ↦ ω(2 C a, ·)` from `V` to `V*`, where
-`C = (1 - h)(1 + h)⁻¹` is the Cayley transform `TauCeti.cayleyCoord 1 h`. -/
+/-- *The diagonal chart on graphs is the Cayley transform.* If $`1 + h` is invertible, the chart
+carries the graph of {lean}`h` onto the graph of the map $`a \mapsto \omega(2 C a, \cdot)` from
+{lean}`V` to $`V^*`, where $`C = (1 - h)(1 + h)^{-1}` is the Cayley transform
+{lean}`TauCeti.cayleyCoord 1 h`. -/
 theorem map_diagonalChart_graph {h : Module.End ℝ V} (hh : IsUnit (1 + h)) :
     h.graph.map ω.diagonalChart.toLinearMap =
       (ω.toBilinForm ∘ₗ ((2 : ℝ) • cayleyCoord 1 h)).graph := by

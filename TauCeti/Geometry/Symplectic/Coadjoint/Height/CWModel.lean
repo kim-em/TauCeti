@@ -10,75 +10,83 @@ public import TauCeti.Geometry.Symplectic.Coadjoint.Height.Weyl
 public import TauCeti.Geometry.Manifold.Morse.CWModel.Cohomology
 
 import TauCeti.Geometry.Lie.Subgroup.Torus.Root.Plane
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The CW model of a coadjoint orbit
 
-Let `T` be a torus of a compact Lie group `G`, with Lie algebra `𝔱` and Weyl group
-`W = N(T) / T`, let `B` be an `Ad`-invariant bilinear form on `𝔤` with trivial left radical, and
-let `𝔤 = t + Σ F_i` be a root-plane decomposition over the image `t` of `𝔱`, with planes `F_i` of
-dimension two and roots `α_i : t → ℝ`. For `μ ∈ 𝔱` let `O_μ = G ⧸ G_ν` be the coadjoint orbit of
-`ν = B (e μ)`, let `W_μ` be the stabilizer of `μ` in `W`, and let `X ∈ t` be regular: no root
-vanishes at `X`. For `w ∈ W` write
+Let $`T` be a torus of a compact Lie group $`G`, with Lie algebra $`\mathfrak{t}` and Weyl group
+$`W = N(T) / T`, let $`B` be an {name (full := TauCeti.Lie.Ad)}`Ad`-invariant bilinear form on
+$`\mathfrak{g}` with trivial left radical, and let $`\mathfrak{g} = t + \Sigma F_i` be a root-plane
+decomposition over the image $`t` of $`\mathfrak{t}`, with planes $`F_i` of dimension two and roots
+$`\alpha_i : t \to \mathbb{R}`. For $`\mu \in \mathfrak{t}` let $`O_{\mu} = G / G_{\nu}` be the
+coadjoint orbit of $`\nu = B(e(\mu))`, let $`W_{\mu}` be the stabilizer of $`\mu` in $`W`, and let
+$`X \in t` be regular: no root vanishes at $`X`. For $`w \in W` write
 
-`n(w) = #{i | α_i(w μ) α_i(X) > 0}`,
+$`n(w) = \#\{i \mid \alpha_i(w \mu) \alpha_i(X) > 0\}`,
 
-with `w μ` read in `t` (`TauCeti.Lie.weylOrbitPoint`).
+with $`w \mu` read in $`t` ({name}`TauCeti.Lie.weylOrbitPoint`).
 
-The height `f_X` is a Morse function on `O_μ`, its critical points are the Weyl group points
-`[n_w]`, one for each coset `w W_μ` (`weylQuotientEquivCriticalPoints`), and its Morse index at
-`[n_w]` is `2 n(w)` (`manifoldMorseIndex_normalizerQuotientToCoadjointOrbit_eq_two_mul_card`).
+The height $`f_X` is a Morse function on $`O_{\mu}`, its critical points are the Weyl group points
+$`[n_w]`, one for each coset $`w W_{\mu}`
+({name (full := TauCeti.IsRootPlaneDecomposition.weylQuotientEquivCriticalPoints)}`weylQuotientEquivCriticalPoints`),
+and its Morse index at $`[n_w]` is $`2 n(w)`
+({name (full := TauCeti.IsRootPlaneDecomposition.manifoldMorseIndex_normalizerQuotientToCoadjointOrbit_eq_two_mul_card)}`manifoldMorseIndex_normalizerQuotientToCoadjointOrbit_eq_two_mul_card`).
 Following Bott, this file feeds these into Milnor's CW model of a manifold with a Morse function
-(`TauCeti.IsMorse.exists_finite_cwComplex_homotopyEquiv`) and into the lacunary principle for its
-integral homology and cohomology. Write `S_m ⊆ W / W_μ` for the set of cosets `w W_μ` with
-`2 n(w) = m`; it is empty for odd `m`.
+({name}`TauCeti.IsMorse.exists_finite_cwComplex_homotopyEquiv`) and into the lacunary principle for
+its integral homology and cohomology. Write $`S_m \subseteq W / W_{\mu}` for the set of cosets
+$`w W_{\mu}` with $`2 n(w) = m`; it is empty for odd $`m`.
 
-* **The CW model.** `O_μ` is homotopy equivalent to a finite CW complex whose `m`-cells are in
-  bijection with `S_m`
-  (`exists_finite_cwComplex_homotopyEquiv_quotient_stabilizer_coadjointRepresentation`, in the
-  namespace `TauCeti.IsRootPlaneDecomposition`). So the cells are indexed by `W / W_μ`, one for
-  each critical point of `f_X`, and all of them have even dimension. For a maximal torus and an
-  `Ad`-invariant inner product, the same description of the cells holds without choosing a
-  root-plane decomposition or a regular height
-  (`TauCeti.Lie.exists_finite_cwComplex_homotopyEquiv_quotient_stabilizer_coadjointRepresentation`).
-* **Integral homology is free on `S_m`.** Since no two indices differ by one, the cellular
-  differentials vanish and `H_m(O_μ; ℤ)` is isomorphic to the free abelian group on `S_m`
-  (`nonempty_singularHomology_int_linearEquiv_finsupp_quotient_stabilizer_coadjointRepresentation`).
-  In particular it vanishes in odd degrees, and in degree `2 j` it is free of rank the number of
-  points of the Weyl orbit `W μ` at which exactly `j` roots have the sign they have at `X`. The
-  isomorphism is only asserted to exist: it is not identified with a map built from the cells of
-  the CW model, so this does not say that the cells give a basis.
-* **Integral cohomology.** By the universal coefficient theorem, `H^m(O_μ; A)` is the group of
-  functions `S_m → A`, for every abelian group `A`
-  (`nonempty_singularCohomology_int_linearEquiv_pi_quotient_stabilizer_coadjointRepresentation`).
+* *The CW model.* $`O_{\mu}` is homotopy equivalent to a finite CW complex whose $`m`-cells are in
+  bijection with $`S_m`
+  ({forward (full := TauCeti.IsRootPlaneDecomposition.exists_finite_cwComplex_homotopyEquiv_quotient_stabilizer_coadjointRepresentation)}`exists_finite_cwComplex_homotopyEquiv_quotient_stabilizer_coadjointRepresentation`,
+  in the namespace {name}`TauCeti.IsRootPlaneDecomposition`). So the cells are indexed by
+  $`W / W_{\mu}`, one for each critical point of $`f_X`, and all of them have even dimension. For a
+  maximal torus and an {name (full := TauCeti.Lie.Ad)}`Ad`-invariant inner product, the same
+  description of the cells holds without choosing a root-plane decomposition or a regular height
+  ({forward}`TauCeti.Lie.exists_finite_cwComplex_homotopyEquiv_quotient_stabilizer_coadjointRepresentation`).
+* *Integral homology is free on $`S_m`.* Since no two indices differ by one, the cellular
+  differentials vanish and $`H_m(O_{\mu}; \mathbb{Z})` is isomorphic to the free abelian group on
+  $`S_m`
+  ({forward (full := TauCeti.IsRootPlaneDecomposition.nonempty_singularHomology_int_linearEquiv_finsupp_quotient_stabilizer_coadjointRepresentation)}`nonempty_singularHomology_int_linearEquiv_finsupp_quotient_stabilizer_coadjointRepresentation`).
+  In particular it vanishes in odd degrees, and in degree $`2 j` it is free of rank the number of
+  points of the Weyl orbit $`W \mu` at which exactly $`j` roots have the sign they have at $`X`. The
+  isomorphism is only asserted to exist: it is not identified with a map built from the cells of the
+  CW model, so this does not say that the cells give a basis.
+* *Integral cohomology.* By the universal coefficient theorem, $`H^m(O_{\mu}; A)` is the group of
+  functions $`S_m \to A`, for every abelian group $`A`
+  ({forward (full := TauCeti.IsRootPlaneDecomposition.nonempty_singularCohomology_int_linearEquiv_pi_quotient_stabilizer_coadjointRepresentation)}`nonempty_singularCohomology_int_linearEquiv_pi_quotient_stabilizer_coadjointRepresentation`).
 
 These are statements about the additive structure: the vanishing of the cellular differentials
 does not compute the cohomology ring.
 
 ## Main results
 
-In the namespace `TauCeti.IsRootPlaneDecomposition`:
+In the namespace {name}`TauCeti.IsRootPlaneDecomposition`:
 
-* `criticalPointsManifoldMorseIndexEquivQuotientStabilizer`: the critical points of index `m`
-  of `f_X` are in bijection with `S_m`, the inverse sending the class of `w` to `[n_w]`.
-* `exists_finite_cwComplex_homotopyEquiv_quotient_stabilizer_coadjointRepresentation`: a finite
-  CW model of `O_μ` with `m`-cells indexed by `S_m`.
-* `nonempty_singularHomology_int_linearEquiv_finsupp_quotient_stabilizer_coadjointRepresentation`:
-  `H_m(O_μ; ℤ) ≃ ℤ^(S_m)`.
-* `nonempty_singularCohomology_int_linearEquiv_pi_quotient_stabilizer_coadjointRepresentation`:
-  `H^m(O_μ; A) ≃ A^(S_m)`.
+* {forward (full := TauCeti.IsRootPlaneDecomposition.criticalPointsManifoldMorseIndexEquivQuotientStabilizer)}`criticalPointsManifoldMorseIndexEquivQuotientStabilizer`:
+  the critical points of index $`m` of $`f_X` are in bijection with $`S_m`, the inverse sending the
+  class of $`w` to $`[n_w]`.
+* {forward (full := TauCeti.IsRootPlaneDecomposition.exists_finite_cwComplex_homotopyEquiv_quotient_stabilizer_coadjointRepresentation)}`exists_finite_cwComplex_homotopyEquiv_quotient_stabilizer_coadjointRepresentation`:
+  a finite CW model of $`O_{\mu}` with $`m`-cells indexed by $`S_m`.
+* {forward (full := TauCeti.IsRootPlaneDecomposition.nonempty_singularHomology_int_linearEquiv_finsupp_quotient_stabilizer_coadjointRepresentation)}`nonempty_singularHomology_int_linearEquiv_finsupp_quotient_stabilizer_coadjointRepresentation`:
+  $`H_m(O_{\mu}; \mathbb{Z}) \simeq \mathbb{Z}^{(S_m)}`.
+* {forward (full := TauCeti.IsRootPlaneDecomposition.nonempty_singularCohomology_int_linearEquiv_pi_quotient_stabilizer_coadjointRepresentation)}`nonempty_singularCohomology_int_linearEquiv_pi_quotient_stabilizer_coadjointRepresentation`:
+  $`H^m(O_{\mu}; A) \simeq A^{(S_m)}`.
 
-In the namespace `TauCeti.Lie`:
+In the namespace TauCeti.Lie:
 
-* `exists_finite_cwComplex_homotopyEquiv_quotient_stabilizer_coadjointRepresentation`: for an
-  `Ad`-invariant inner product, a finite CW model of `O_μ` with cells indexed by `W / W_μ` and no
-  cells of odd dimension.
+* {forward (full := TauCeti.IsRootPlaneDecomposition.exists_finite_cwComplex_homotopyEquiv_quotient_stabilizer_coadjointRepresentation)}`exists_finite_cwComplex_homotopyEquiv_quotient_stabilizer_coadjointRepresentation`:
+  for an {name (full := TauCeti.Lie.Ad)}`Ad`-invariant inner product, a finite CW model of
+  $`O_{\mu}` with cells indexed by $`W / W_{\mu}` and no cells of odd dimension.
 
 ## References
 
-* R. Bott, *An application of the Morse theory to the topology of Lie-groups*, Bull. Soc. Math.
+* R. Bott, _An application of the Morse theory to the topology of Lie-groups_, Bull. Soc. Math.
   France 84 (1956), 251–281, Theorem III and Proposition 11.5.
-* J. Milnor, *Morse Theory*, Annals of Mathematics Studies 51, Princeton University Press, 1963,
+* J. Milnor, _Morse Theory_, Annals of Mathematics Studies 51, Princeton University Press, 1963,
   Theorem 3.5.
 -/
 
@@ -105,9 +113,9 @@ variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensi
   {ι : Type*} [Fintype ι] {t : Submodule ℝ (GroupLieAlgebra I G)} {α : ι → Dual ℝ t}
   {F : ι → Submodule ℝ (GroupLieAlgebra I G)} {J : (i : ι) → End ℝ (F i)}
 
-/-- In the Weyl indexing of the critical points of a regular height, a coset `c ∈ W / W_μ` is the
-class of some `w` with `2 n(w) = m` exactly when the critical point indexed by `c` has Morse
-index `m`. -/
+/-- In the Weyl indexing of the critical points of a regular height, a coset $`c \in W / W_{\mu}` is
+the class of some $`w` with $`2 n(w) = m` exactly when the critical point indexed by {lean}`c` has
+Morse index {lean}`m`. -/
 theorem mem_image_mk_iff_manifoldMorseIndex_weylQuotientEquivCriticalPoints
     (hD : IsRootPlaneDecomposition B t α F J) (hT : IsTorus T)
     (hB : Representation.IsInvariantForm (adjointRepresentation ℝ I G) B)
@@ -149,11 +157,11 @@ theorem mem_image_mk_iff_manifoldMorseIndex_weylQuotientEquivCriticalPoints
     induction c using QuotientGroup.induction_on with
     | H w => exact ⟨w, (hidx w).symm.trans hc, rfl⟩
 
-/-- The critical points of index `m` of a regular height on `O_μ` correspond to the cosets
-`w W_μ` with `2 n(w) = m`, through the Weyl indexing `weylQuotientEquivCriticalPoints`: the
-inverse sends the class of `w` to the Weyl group point `[n_w]`
-(`coe_criticalPointsManifoldMorseIndexEquivQuotientStabilizer_symm_apply` and
-`IsRootPlaneDecomposition.coe_weylQuotientEquivCriticalPoints_mk`). -/
+/-- The critical points of index {lean}`m` of a regular height on $`O_{\mu}` correspond to the
+cosets $`w W_{\mu}` with $`2 n(w) = m`, through the Weyl indexing
+{name}`weylQuotientEquivCriticalPoints`: the inverse sends the class of $`w` to the Weyl group point
+$`[n_w]` ({forward}`coe_criticalPointsManifoldMorseIndexEquivQuotientStabilizer_symm_apply` and
+{name}`IsRootPlaneDecomposition.coe_weylQuotientEquivCriticalPoints_mk`). -/
 def criticalPointsManifoldMorseIndexEquivQuotientStabilizer
     (hD : IsRootPlaneDecomposition B t α F J) (hT : IsTorus T)
     (hB : Representation.IsInvariantForm (adjointRepresentation ℝ I G) B)
@@ -184,8 +192,8 @@ def criticalPointsManifoldMorseIndexEquivQuotientStabilizer
     (hD.mem_image_mk_iff_manifoldMorseIndex_weylQuotientEquivCriticalPoints hT hB hsep hF ht μ hX
       m)).trans (Equiv.subtypeSubtypeEquivSubtypeInter _ _)).symm
 
-/-- The inverse of `criticalPointsManifoldMorseIndexEquivQuotientStabilizer` is the Weyl indexing
-`weylQuotientEquivCriticalPoints`. -/
+/-- The inverse of {name}`criticalPointsManifoldMorseIndexEquivQuotientStabilizer` is the Weyl
+indexing {name}`weylQuotientEquivCriticalPoints`. -/
 @[simp]
 theorem coe_criticalPointsManifoldMorseIndexEquivQuotientStabilizer_symm_apply
     (hD : IsRootPlaneDecomposition B t α F J) (hT : IsTorus T)
@@ -206,12 +214,13 @@ theorem coe_criticalPointsManifoldMorseIndexEquivQuotientStabilizer_symm_apply
       hD.weylQuotientEquivCriticalPoints hT hB hsep ht.le μ (fun i _ ↦ hX i) c :=
   (rfl)
 
-/-- **The CW model of a coadjoint orbit** (Bott). In a root-plane decomposition `𝔤 = t + Σ F_i`
-with planes of dimension two over the image `t` of the Lie algebra of a torus `T` of a
-compact Lie group, for an invariant form `B` with trivial left radical, `μ ∈ 𝔱` and `X ∈ t` at
-which no root vanishes, the coadjoint orbit `O_μ` of `B (e μ)` is homotopy equivalent to a finite
-CW complex whose `m`-cells are in bijection with the cosets `w W_μ` of the stabilizer `W_μ` of `μ`
-in the Weyl group `W` with `2 #{i | α_i(w μ) α_i(X) > 0} = m`. -/
+/-- *The CW model of a coadjoint orbit* (Bott). In a root-plane decomposition
+$`\mathfrak{g} = t + \Sigma F_i` with planes of dimension two over the image {lean}`t` of the Lie
+algebra of a torus {lean}`T` of a compact Lie group, for an invariant form {lean}`B` with trivial
+left radical, $`\mu \in \mathfrak{t}` and $`X \in t` at which no root vanishes, the coadjoint orbit
+$`O_{\mu}` of $`B(e(\mu))` is homotopy equivalent to a finite CW complex whose $`m`-cells are in
+bijection with the cosets $`w W_{\mu}` of the stabilizer $`W_{\mu}` of {lean}`μ` in the Weyl group
+$`W` with $`2 \#\{i \mid \alpha_i(w \mu) \alpha_i(X) > 0\} = m`. -/
 theorem exists_finite_cwComplex_homotopyEquiv_quotient_stabilizer_coadjointRepresentation
     (hD : IsRootPlaneDecomposition B t α F J) (hT : IsTorus T)
     (hB : Representation.IsInvariantForm (adjointRepresentation ℝ I G) B)
@@ -235,12 +244,13 @@ theorem exists_finite_cwComplex_homotopyEquiv_quotient_stabilizer_coadjointRepre
   exact ⟨W, _, ‹_›, ‹_›, hfin, ⟨h⟩, fun m ↦ ⟨(c m).trans
     (hD.criticalPointsManifoldMorseIndexEquivQuotientStabilizer hT hB hsep hF ht μ hX m)⟩⟩
 
-/-- **The integral homology of a coadjoint orbit is free on the Weyl cosets** (Bott). In a
-root-plane decomposition `𝔤 = t + Σ F_i` with planes of dimension two over the image `t` of the Lie
-algebra of a torus `T` of a compact Lie group, for an invariant form `B` with trivial left
-radical, `μ ∈ 𝔱` and `X ∈ t` at which no root vanishes, the integral homology `H_m(O_μ; ℤ)` of the
-coadjoint orbit of `B (e μ)` is the free abelian group on the cosets `w W_μ` of the stabilizer
-`W_μ` of `μ` in the Weyl group with `2 #{i | α_i(w μ) α_i(X) > 0} = m`. -/
+/-- *The integral homology of a coadjoint orbit is free on the Weyl cosets* (Bott). In a root-plane
+decomposition $`\mathfrak{g} = t + \Sigma F_i` with planes of dimension two over the image {lean}`t`
+of the Lie algebra of a torus {lean}`T` of a compact Lie group, for an invariant form {lean}`B` with
+trivial left radical, $`\mu \in \mathfrak{t}` and $`X \in t` at which no root vanishes, the integral
+homology $`H_m(O_{\mu}; \mathbb{Z})` of the coadjoint orbit of $`B(e(\mu))` is the free abelian
+group on the cosets $`w W_{\mu}` of the stabilizer $`W_{\mu}` of {lean}`μ` in the Weyl group with
+$`2 \#\{i \mid \alpha_i(w \mu) \alpha_i(X) > 0\} = m`. -/
 theorem
     nonempty_singularHomology_int_linearEquiv_finsupp_quotient_stabilizer_coadjointRepresentation
     (hD : IsRootPlaneDecomposition B t α F J) (hT : IsTorus T)
@@ -267,13 +277,14 @@ theorem
   exact ⟨e ≪≫ₗ Finsupp.domLCongr
     (hD.criticalPointsManifoldMorseIndexEquivQuotientStabilizer hT hB hsep hF ht μ hX m)⟩
 
-/-- **The integral cohomology of a coadjoint orbit is a product over the Weyl cosets** (Bott). In a
-root-plane decomposition `𝔤 = t + Σ F_i` with planes of dimension two over the image `t` of the Lie
-algebra of a torus `T` of a compact Lie group, for an invariant form `B` with trivial left
-radical, `μ ∈ 𝔱` and `X ∈ t` at which no root vanishes, the cohomology `H^m(O_μ; A)` of the
-coadjoint orbit of `B (e μ)` with coefficients in an abelian group `A` is the group of functions to
-`A` on the cosets `w W_μ` of the stabilizer `W_μ` of `μ` in the Weyl group with
-`2 #{i | α_i(w μ) α_i(X) > 0} = m`. -/
+/-- *The integral cohomology of a coadjoint orbit is a product over the Weyl cosets* (Bott). In a
+root-plane decomposition $`\mathfrak{g} = t + \Sigma F_i` with planes of dimension two over the
+image {lean}`t` of the Lie algebra of a torus {lean}`T` of a compact Lie group, for an invariant
+form {lean}`B` with trivial left radical, $`\mu \in \mathfrak{t}` and $`X \in t` at which no root
+vanishes, the cohomology $`H^m(O_{\mu}; A)` of the coadjoint orbit of $`B(e(\mu))` with coefficients
+in an abelian group {lean}`A` is the group of functions to {lean}`A` on the cosets $`w W_{\mu}` of
+the stabilizer $`W_{\mu}` of {lean}`μ` in the Weyl group with
+$`2 \#\{i \mid \alpha_i(w \mu) \alpha_i(X) > 0\} = m`. -/
 theorem
     nonempty_singularCohomology_int_linearEquiv_pi_quotient_stabilizer_coadjointRepresentation
     (hD : IsRootPlaneDecomposition B t α F J) (hT : IsTorus T)
@@ -299,7 +310,7 @@ theorem
   exact ⟨e ≪≫ₗ LinearEquiv.funCongrLeft ℤ A
     (hD.criticalPointsManifoldMorseIndexEquivQuotientStabilizer hT hB hsep hF ht μ hX m).symm⟩
 
-/-- The sets `S_m` of cosets `w W_μ` with `2 n(w) = m` partition `W / W_μ`. -/
+/-- The sets $`S_m` of cosets $`w W_{\mu}` with $`2 n(w) = m` partition $`W / W_{\mu}`. -/
 private def sigmaImageMkEquiv
     (hD : IsRootPlaneDecomposition B t α F J) (hT : IsTorus T)
     (hB : Representation.IsInvariantForm (adjointRepresentation ℝ I G) B)
@@ -326,11 +337,12 @@ variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensi
   [CompactSpace G]
   {T : Subgroup G} [IsMulCommutative T] {B : LinearMap.BilinForm ℝ (GroupLieAlgebra I G)}
 
-/-- **The CW model of a coadjoint orbit** (Bott). Let `T` be a maximal torus of a compact Lie group
-`G`, with Weyl group `W`, and let `B` be an `Ad`-invariant inner product on `𝔤`. For `μ` in the Lie
-algebra `𝔱` of `T`, the coadjoint orbit of `B (e μ)` is homotopy equivalent to a finite CW complex
-whose cells are in bijection with `W / W_μ`, for the stabilizer `W_μ` of `μ` in `W`, and which has
-no cells of odd dimension. -/
+/-- *The CW model of a coadjoint orbit* (Bott). Let {lean}`T` be a maximal torus of a compact Lie
+group {lean}`G`, with Weyl group $`W`, and let {lean}`B` be an {name}`Ad`-invariant inner product on
+$`\mathfrak{g}`. For {lean}`μ` in the Lie algebra $`\mathfrak{t}` of {lean}`T`, the coadjoint orbit
+of $`B(e(\mu))` is homotopy equivalent to a finite CW complex whose cells are in bijection with
+$`W / W_{\mu}`, for the stabilizer $`W_{\mu}` of {lean}`μ` in $`W`, and which has no cells of odd
+dimension. -/
 theorem exists_finite_cwComplex_homotopyEquiv_quotient_stabilizer_coadjointRepresentation
     (hT : IsMaximalTorus T) (hB : Representation.IsInvariantForm (adjointRepresentation ℝ I G) B)
     (hBs : B.IsSymm) (hpos : ∀ a, a ≠ 0 → 0 < B a a)

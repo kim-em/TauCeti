@@ -10,56 +10,67 @@ public import TauCeti.Geometry.Symplectic.Coadjoint.Unitary.EulerCharacteristic
 public import TauCeti.Geometry.Symplectic.Coadjoint.Unitary.RootPlane
 public import TauCeti.RepresentationTheory.InvariantForm
 import TauCeti.Algebra.Lie.Unitary.Adjoint
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The root-plane decomposition of the Lie algebra of the Lie group `U(n)`
+# The root-plane decomposition of the Lie algebra of the Lie group $`U(n)`
 
-The root-plane decomposition of `𝔲(n)` (`TauCeti.isRootPlaneDecomposition_unitaryLieAlgebra`) is
-stated for the Lie algebra `𝔲(n)` of skew-Hermitian matrices. Bott's computations for compact Lie
-groups, such as the Betti numbers of coadjoint orbits in
-`TauCeti.Geometry.Symplectic.Coadjoint.Height.Poincare`, need it on the tangent Lie algebra of the
-Lie group `U(n) = unitary (Matrix ι ι ℂ)`. This file carries it there along the identification
-`TauCeti.unitaryLieAlgebraEquiv` (`TauCeti.IsRootPlaneDecomposition.map`).
+The root-plane decomposition of $`\mathfrak{u}(n)`
+({name}`TauCeti.isRootPlaneDecomposition_unitaryLieAlgebra`) is stated for the Lie algebra
+$`\mathfrak{u}(n)` of skew-Hermitian matrices. Bott's computations for compact Lie groups, such as
+the Betti numbers of coadjoint orbits in
+{module}`TauCeti.Geometry.Symplectic.Coadjoint.Height.Poincare`, need it on the tangent Lie algebra
+of the Lie group $`U(n) = \operatorname{unitary}(\operatorname{Matrix}(\iota, \iota, \mathbb{C}))`.
+This file carries it there along the identification {name}`TauCeti.unitaryLieAlgebraEquiv`
+({name}`TauCeti.IsRootPlaneDecomposition.map`).
 
-The trace form `B(X, Y) = Re tr(X Yᴴ)`, read on the Lie algebra of `U(n)`
-(`TauCeti.unitaryGroupTraceForm`), is invariant under the adjoint representation of `U(n)` and
-has trivial left radical. The Lie algebra of the diagonal torus becomes
-`TauCeti.unitaryGroupTorusLieSubspace`, with points `i diag(θ)`
-(`TauCeti.unitaryGroupTorusPoint`), and the roots become
-`α_(j k)(i diag(θ)) = θ_j - θ_k` (`TauCeti.unitaryGroupRoot`). The trace form identifies
-`i diag(s)` with the covector `⟨diag(s), ·⟩`
-(`TauCeti.unitaryGroupTraceForm_symm_unitaryTorusLieMap`).
+The trace form $`B(X, Y) = \operatorname{Re} \operatorname{tr}(X Y^H)`, read on the Lie algebra of
+$`U(n)` ({forward}`TauCeti.unitaryGroupTraceForm`), is invariant under the adjoint representation of
+$`U(n)` and has trivial left radical. The Lie algebra of the diagonal torus becomes
+{forward}`TauCeti.unitaryGroupTorusLieSubspace`, with points $`i \operatorname{diag}(\theta)`
+({forward}`TauCeti.unitaryGroupTorusPoint`), and the roots become
+$`\alpha_{j k}(i \operatorname{diag}(\theta)) = \theta_j - \theta_k`
+({forward}`TauCeti.unitaryGroupRoot`). The trace form identifies $`i \operatorname{diag}(s)` with
+the covector $`\langle\operatorname{diag}(s), \cdot\rangle`
+({forward}`TauCeti.unitaryGroupTraceForm_symm_unitaryTorusLieMap`).
 
-The subspace `TauCeti.unitaryGroupTorusLieSubspace` is the Lie algebra of the diagonal torus
-subgroup (`TauCeti.unitaryGroupTorusLieSubspace_eq_map_lieSubalgebraOfSubgroup`): the
-`i diag(s)`, which lie in it (`TauCeti.unitaryTorusLieSubalgebraPoint`), span a space of the same
-dimension `n` as the Lie algebra of the stabilizer of a regular `i diag(s)`, the torus. The Weyl
-group element with coordinate permutation `σ` sends it to `i diag(s ∘ σ⁻¹)`
-(`TauCeti.weylOrbitPoint_eq_unitaryGroupTorusPoint`).
+The subspace {forward}`TauCeti.unitaryGroupTorusLieSubspace` is the Lie algebra of the diagonal
+torus subgroup ({forward}`TauCeti.unitaryGroupTorusLieSubspace_eq_map_lieSubalgebraOfSubgroup`): the
+$`i \operatorname{diag}(s)`, which lie in it ({name}`TauCeti.unitaryTorusLieSubalgebraPoint`), span
+a space of the same dimension $`n` as the Lie algebra of the stabilizer of a regular
+$`i \operatorname{diag}(s)`, the torus. The Weyl group element with coordinate permutation $`\sigma`
+sends it to $`i \operatorname{diag}(s \circ \sigma^{-1})`
+({forward}`TauCeti.weylOrbitPoint_eq_unitaryGroupTorusPoint`).
 
 ## Main definitions
 
-* `TauCeti.unitaryGroupTraceForm`: the trace form on the Lie algebra of `U(n)`.
-* `TauCeti.unitaryGroupTorusLieSubspace`, `TauCeti.unitaryGroupTorusPoint`: the Lie algebra of the
-  diagonal torus and its points `i diag(θ)`, identified with the Lie algebra of the diagonal torus
-  of `𝔲(n)` by `TauCeti.unitaryGroupTorusLieSubspaceEquiv`.
-* `TauCeti.unitaryGroupRoot`, `TauCeti.unitaryGroupRootPlane`, `TauCeti.unitaryGroupRootRotation`:
-  the roots, root planes and rotations.
+* {forward}`TauCeti.unitaryGroupTraceForm`: the trace form on the Lie algebra of $`U(n)`.
+* {forward}`TauCeti.unitaryGroupTorusLieSubspace`, {forward}`TauCeti.unitaryGroupTorusPoint`: the
+  Lie algebra of the diagonal torus and its points $`i \operatorname{diag}(\theta)`, identified with
+  the Lie algebra of the diagonal torus of $`\mathfrak{u}(n)` by
+  {forward}`TauCeti.unitaryGroupTorusLieSubspaceEquiv`.
+* {forward}`TauCeti.unitaryGroupRoot`, {forward}`TauCeti.unitaryGroupRootPlane`,
+  {forward}`TauCeti.unitaryGroupRootRotation`: the roots, root planes and rotations.
 
 ## Main results
 
-* `TauCeti.isInvariantForm_unitaryGroupTraceForm`, `TauCeti.separatingLeft_unitaryGroupTraceForm`:
-  the trace form is invariant and has trivial left radical.
-* `TauCeti.unitaryGroupTorusLieSubspace_eq_map_lieSubalgebraOfSubgroup`: the Lie algebra of the
-  diagonal torus is `𝔱 = {i diag(θ)}`.
-* `TauCeti.isRootPlaneDecomposition_unitaryGroupTraceForm`: the root-plane decomposition of the
-  Lie algebra of `U(n)`, with planes of dimension two
-  (`TauCeti.finrank_unitaryGroupRootPlane`).
-* `TauCeti.unitaryGroupTraceForm_unitaryTorusLieSubalgebraPoint`: the trace form identifies the
-  left-invariant derivation `i diag(s)` with the covector `⟨diag(s), ·⟩`.
-* `TauCeti.weylOrbitPoint_eq_unitaryGroupTorusPoint`: the Weyl group permutes the coordinates of
-  `i diag(s)`, and its orbit through `i diag(s)` consists of all rearrangements
-  (`TauCeti.range_weylOrbitPoint_unitaryTorusLieSubalgebraPoint`).
+* {forward}`TauCeti.isInvariantForm_unitaryGroupTraceForm`,
+  {forward}`TauCeti.separatingLeft_unitaryGroupTraceForm`: the trace form is invariant and has
+  trivial left radical.
+* {forward}`TauCeti.unitaryGroupTorusLieSubspace_eq_map_lieSubalgebraOfSubgroup`: the Lie algebra of
+  the diagonal torus is $`\mathfrak{t} = \{i \operatorname{diag}(\theta)\}`.
+* {forward}`TauCeti.isRootPlaneDecomposition_unitaryGroupTraceForm`: the root-plane decomposition of
+  the Lie algebra of $`U(n)`, with planes of dimension two
+  ({forward}`TauCeti.finrank_unitaryGroupRootPlane`).
+* {forward}`TauCeti.unitaryGroupTraceForm_unitaryTorusLieSubalgebraPoint`: the trace form identifies
+  the left-invariant derivation $`i \operatorname{diag}(s)` with the covector
+  $`\langle\operatorname{diag}(s), \cdot\rangle`.
+* {forward}`TauCeti.weylOrbitPoint_eq_unitaryGroupTorusPoint`: the Weyl group permutes the
+  coordinates of $`i \operatorname{diag}(s)`, and its orbit through $`i \operatorname{diag}(s)`
+  consists of all rearrangements
+  ({forward}`TauCeti.range_weylOrbitPoint_unitaryTorusLieSubalgebraPoint`).
 -/
 
 public section
@@ -78,7 +89,8 @@ namespace TauCeti
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 
 variable (ι) in
-/-- The trace form `Re tr(X Yᴴ)` of `𝔲(n)`, read on the Lie algebra of the Lie group `U(n)`. -/
+/-- The trace form $`\operatorname{Re} \operatorname{tr}(X Y^H)` of $`\mathfrak{u}(n)`, read on the
+Lie algebra of the Lie group $`U(n)`. -/
 def unitaryGroupTraceForm :
     LinearMap.BilinForm ℝ
       (GroupLieAlgebra (Unitary.model (Matrix ι ι ℂ)) (unitary (Matrix ι ι ℂ))) :=
@@ -93,8 +105,8 @@ theorem unitaryGroupTraceForm_apply
       (unitaryLieAlgebra ι).reTraceForm (unitaryLieAlgebraEquiv ι x) (unitaryLieAlgebraEquiv ι y) :=
   (rfl)
 
-/-- **The trace form on the Lie algebra of `U(n)` is invariant** under the adjoint
-representation of `U(n)`. -/
+/-- *The trace form on the Lie algebra of $`U(n)` is invariant* under the adjoint
+representation of $`U(n)`. -/
 theorem isInvariantForm_unitaryGroupTraceForm :
     Representation.IsInvariantForm
       (Lie.adjointRepresentation ℝ (Unitary.model (Matrix ι ι ℂ)) (unitary (Matrix ι ι ℂ)))
@@ -104,15 +116,15 @@ theorem isInvariantForm_unitaryGroupTraceForm :
       simp only [unitaryGroupTraceForm_apply, unitaryLieAlgebraEquiv_adjointRepresentation]
       exact (isIsometry_reTraceForm_unitaryAdjointRepresentation U).apply _ _
 
-/-- The trace form on the Lie algebra of `U(n)` has trivial left radical. -/
+/-- The trace form on the Lie algebra of $`U(n)` has trivial left radical. -/
 theorem separatingLeft_unitaryGroupTraceForm : (unitaryGroupTraceForm ι).SeparatingLeft := by
   intro x hx
   by_contra h
   have h' : unitaryLieAlgebraEquiv ι x ≠ 0 := by simpa using h
   exact ((unitaryLieAlgebra ι).posDef_reTraceForm _ h').ne' (by simpa using hx x)
 
-/-- **The trace form identifies `i diag(s)` with the covector `⟨diag(s), ·⟩`**, read on the Lie
-algebra of `U(n)`. -/
+/-- *The trace form identifies $`i \operatorname{diag}(s)` with the covector
+$`\langle\operatorname{diag}(s), \cdot\rangle`*, read on the Lie algebra of $`U(n)`. -/
 theorem unitaryGroupTraceForm_symm_unitaryTorusLieMap (s : ι → ℝ) :
     unitaryGroupTraceForm ι ((unitaryLieAlgebraEquiv ι).symm (unitaryTorusLieMap ι s)) =
       unitaryTorusDualInclusion ι s ∘ₗ (unitaryLieAlgebraEquiv ι).toLinearEquiv.toLinearMap := by
@@ -120,7 +132,8 @@ theorem unitaryGroupTraceForm_symm_unitaryTorusLieMap (s : ι → ℝ) :
   simp [reTraceForm_unitaryTorusLieMap]
 
 variable (ι) in
-/-- The Lie algebra `{i diag(θ)}` of the diagonal torus, read on the Lie algebra of `U(n)`. -/
+/-- The Lie algebra $`\{i \operatorname{diag}(\theta)\}` of the diagonal torus, read on the Lie
+algebra of $`U(n)`. -/
 def unitaryGroupTorusLieSubspace :
     Submodule ℝ (GroupLieAlgebra (Unitary.model (Matrix ι ι ℂ)) (unitary (Matrix ι ι ℂ))) :=
   (unitaryTorusLieSubspace ι).map (unitaryLieAlgebraEquiv ι).symm.toLinearEquiv.toLinearMap
@@ -133,8 +146,8 @@ theorem mem_unitaryGroupTorusLieSubspace
   exact exists_congr fun θ ↦ LinearEquiv.eq_symm_apply _
 
 variable (ι) in
-/-- The Lie algebra of the diagonal torus of `𝔲(n)` is identified with that of the Lie group
-`U(n)` by `TauCeti.unitaryLieAlgebraEquiv`. -/
+/-- The Lie algebra of the diagonal torus of $`\mathfrak{u}(n)` is identified with that of the Lie
+group $`U(n)` by {name}`TauCeti.unitaryLieAlgebraEquiv`. -/
 def unitaryGroupTorusLieSubspaceEquiv :
     unitaryTorusLieSubspace ι ≃ₗ[ℝ] unitaryGroupTorusLieSubspace ι :=
   (unitaryLieAlgebraEquiv ι).symm.toLinearEquiv.submoduleMap (unitaryTorusLieSubspace ι)
@@ -146,7 +159,8 @@ theorem coe_unitaryGroupTorusLieSubspaceEquiv_apply (x : unitaryTorusLieSubspace
       (unitaryLieAlgebraEquiv ι).symm x :=
   (rfl)
 
-/-- The point `i diag(θ)` of the Lie algebra of the diagonal torus of `U(n)`. -/
+/-- The point $`i \operatorname{diag}(\theta)` of the Lie algebra of the diagonal torus of $`U(n)`.
+-/
 def unitaryGroupTorusPoint (θ : ι → ℝ) : unitaryGroupTorusLieSubspace ι :=
   ⟨(unitaryLieAlgebraEquiv ι).symm (unitaryTorusLieMap ι θ),
     mem_unitaryGroupTorusLieSubspace.mpr ⟨θ, rfl⟩⟩
@@ -158,8 +172,9 @@ theorem coe_unitaryGroupTorusPoint (θ : ι → ℝ) :
       (unitaryLieAlgebraEquiv ι).symm (unitaryTorusLieMap ι θ) :=
   (rfl)
 
-/-- **The trace form identifies `i diag(θ)` with the covector `⟨diag(θ), ·⟩`**, for the point
-`i diag(θ)` of the Lie algebra of the diagonal torus of `U(n)`. -/
+/-- *The trace form identifies $`i \operatorname{diag}(\theta)` with the covector
+$`\langle\operatorname{diag}(\theta), \cdot\rangle`*, for the point $`i \operatorname{diag}(\theta)`
+of the Lie algebra of the diagonal torus of $`U(n)`. -/
 theorem unitaryGroupTraceForm_unitaryGroupTorusPoint (θ : ι → ℝ) :
     unitaryGroupTraceForm ι (unitaryGroupTorusPoint θ) =
       unitaryTorusDualInclusion ι θ ∘ₗ (unitaryLieAlgebraEquiv ι).toLinearEquiv.toLinearMap := by
@@ -169,14 +184,16 @@ theorem unitaryGroupTorusPoint_injective :
     Function.Injective (unitaryGroupTorusPoint (ι := ι)) := fun _ _ h ↦
   unitaryTorusLieMap_injective ((unitaryLieAlgebraEquiv ι).symm.injective (congrArg Subtype.val h))
 
-/-- Every point of the Lie algebra of the diagonal torus of `U(n)` is `i diag(θ)` for some `θ`. -/
+/-- Every point of the Lie algebra of the diagonal torus of $`U(n)` is
+$`i \operatorname{diag}(\theta)` for some $`\theta`. -/
 theorem unitaryGroupTorusPoint_surjective :
     Function.Surjective (unitaryGroupTorusPoint (ι := ι)) := fun x ↦
   let ⟨θ, hθ⟩ := mem_unitaryGroupTorusLieSubspace.mp x.property
   ⟨θ, Subtype.ext hθ⟩
 
-/-- The **root** `α_(j k)` on the Lie algebra of the diagonal torus of `U(n)`,
-`α_(j k)(i diag(θ)) = θ_j - θ_k` (`TauCeti.unitaryGroupRoot_unitaryGroupTorusPoint`). -/
+/-- The *root* $`\alpha_{j k}` on the Lie algebra of the diagonal torus of $`U(n)`,
+$`\alpha_{j k}(i \operatorname{diag}(\theta)) = \theta_j - \theta_k`
+({forward}`TauCeti.unitaryGroupRoot_unitaryGroupTorusPoint`). -/
 def unitaryGroupRoot (j k : ι) : Dual ℝ (unitaryGroupTorusLieSubspace ι) :=
   unitaryRoot j k ∘ₗ (unitaryGroupTorusLieSubspaceEquiv ι).symm.toLinearMap
 
@@ -189,8 +206,9 @@ theorem unitaryGroupRoot_unitaryGroupTorusPoint (j k : ι) (θ : ι → ℝ) :
   rw [this, unitaryGroupRoot, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap,
     LinearEquiv.symm_apply_apply, unitaryRoot_mk]
 
-/-- **The roots with a given sign pattern at two torus points.** The roots `α_(a b)`, `a < b`, with
-`α(i diag(θ)) α(i diag(x)) > 0` are the pairs `a < b` with `(θ_a - θ_b) (x_a - x_b) > 0`. -/
+/-- *The roots with a given sign pattern at two torus points.* The roots $`\alpha_{a b}`, $`a < b`,
+with $`\alpha(i \operatorname{diag}(\theta)) \alpha(i \operatorname{diag}(x)) > 0` are the pairs
+$`a < b` with $`(\theta_a - \theta_b) (x_a - x_b) > 0`. -/
 theorem card_filter_unitaryGroupRoot_mul_pos [LinearOrder ι] (θ x : ι → ℝ) :
     #{p : {p : ι × ι // p.1 < p.2} |
         0 < unitaryGroupRoot p.val.1 p.val.2 (unitaryGroupTorusPoint θ) *
@@ -205,8 +223,8 @@ theorem card_filter_unitaryGroupRoot_mul_pos [LinearOrder ι] (θ x : ι → ℝ
       unitaryGroupRoot_unitaryGroupTorusPoint] at hp ⊢
     exact hp.2
 
-/-- The **root plane** of `(j, k)`, the root vectors `z E_(j k) - conj z E_(k j)`, read on the Lie
-algebra of `U(n)`. -/
+/-- The *root plane* of $`(j, k)`, the root vectors $`z E_{j k} - \operatorname{conj}(z) E_{k j}`,
+read on the Lie algebra of $`U(n)`. -/
 def unitaryGroupRootPlane (j k : ι) :
     Submodule ℝ (GroupLieAlgebra (Unitary.model (Matrix ι ι ℂ)) (unitary (Matrix ι ι ℂ))) :=
   (LinearMap.range (unitaryRootVector j k)).map
@@ -219,13 +237,14 @@ theorem mem_unitaryGroupRootPlane {j k : ι}
   rw [unitaryGroupRootPlane, Submodule.mem_map_equiv]
   rfl
 
-/-- The **rotation** `z ↦ i z` of the root plane of `(j, k)`, read on the Lie algebra of `U(n)`. -/
+/-- The *rotation* $`z \mapsto i z` of the root plane of $`(j, k)`, read on the Lie algebra of
+$`U(n)`. -/
 def unitaryGroupRootRotation (j k : ι) : Module.End ℝ (unitaryGroupRootPlane j k) :=
   ((unitaryLieAlgebraEquiv ι).symm.toLinearEquiv.submoduleMap
     (LinearMap.range (unitaryRootVector j k))).conj (unitaryRootRotation j k)
 
-/-- The rotation of the root plane of `(j, k)` is the rotation `z ↦ i z` of `𝔲(n)`, read on the
-Lie algebra of `U(n)`. -/
+/-- The rotation of the root plane of $`(j, k)` is the rotation $`z \mapsto i z` of
+$`\mathfrak{u}(n)`, read on the Lie algebra of $`U(n)`. -/
 @[simp]
 theorem coe_unitaryGroupRootRotation_apply (j k : ι) (x : unitaryGroupRootPlane j k) :
     (unitaryGroupRootRotation j k x :
@@ -234,16 +253,17 @@ theorem coe_unitaryGroupRootRotation_apply (j k : ι) (x : unitaryGroupRootPlane
         (unitaryRootRotation j k ⟨_, mem_unitaryGroupRootPlane.mp x.property⟩) :=
   (rfl)
 
-/-- The root plane of a pair `j ≠ k` is two-dimensional. -/
+/-- The root plane of a pair $`j \ne k` is two-dimensional. -/
 theorem finrank_unitaryGroupRootPlane {j k : ι} (hjk : j ≠ k) :
     finrank ℝ (unitaryGroupRootPlane j k) = 2 := by
   rw [unitaryGroupRootPlane, LinearEquiv.finrank_map_eq]
   exact finrank_range_unitaryRootVector hjk
 
-/-- **The root-plane decomposition of the Lie algebra of `U(n)`.** For the trace form
-`Re tr(X Yᴴ)` and a linear order of the indices, the Lie algebra of the diagonal torus and the
-root planes of the pairs `j < k`, with roots `α_(j k)(i diag(θ)) = θ_j - θ_k` and rotations
-`z ↦ i z`, form a root-plane decomposition of the Lie algebra of the Lie group `U(n)`. -/
+/-- *The root-plane decomposition of the Lie algebra of $`U(n)`.* For the trace form
+$`\operatorname{Re} \operatorname{tr}(X Y^H)` and a linear order of the indices, the Lie algebra of
+the diagonal torus and the root planes of the pairs $`j < k`, with roots
+$`\alpha_{j k}(i \operatorname{diag}(\theta)) = \theta_j - \theta_k` and rotations $`z \mapsto i z`,
+form a root-plane decomposition of the Lie algebra of the Lie group $`U(n)`. -/
 theorem isRootPlaneDecomposition_unitaryGroupTraceForm [LinearOrder ι] :
     IsRootPlaneDecomposition (unitaryGroupTraceForm ι) (unitaryGroupTorusLieSubspace ι)
       (fun p : {p : ι × ι // p.1 < p.2} ↦ unitaryGroupRoot p.val.1 p.val.2)
@@ -254,8 +274,9 @@ theorem isRootPlaneDecomposition_unitaryGroupTraceForm [LinearOrder ι] :
 
 /-! ### The Weyl group action on the Lie algebra of the torus -/
 
-/-- **`TauCeti.unitaryGroupTorusLieSubspace` is the Lie algebra of the diagonal torus subgroup of
-`U(n)`**, read in the tangent Lie algebra of `U(n)`: it consists exactly of the `i diag(θ)`. -/
+/-- *{name}`TauCeti.unitaryGroupTorusLieSubspace` is the Lie algebra of the diagonal torus subgroup
+of $`U(n)`*, read in the tangent Lie algebra of $`U(n)`: it consists exactly of the
+$`i \operatorname{diag}(\theta)`. -/
 theorem unitaryGroupTorusLieSubspace_eq_map_lieSubalgebraOfSubgroup :
     unitaryGroupTorusLieSubspace ι =
       (Lie.lieSubalgebraOfSubgroup (I := Unitary.model (Matrix ι ι ℂ))
@@ -280,8 +301,8 @@ theorem unitaryGroupTorusLieSubspace_eq_map_lieSubalgebraOfSubgroup :
     exact (h.trans (Fintype.card_congr ⟨fun p ↦ p.val.1, fun j ↦ ⟨(j, j), rfl⟩,
       fun p ↦ Subtype.ext (Prod.ext rfl (hs p.property)), fun j ↦ rfl⟩)).symm
 
-/-- **The trace form identifies the left-invariant derivation `i diag(s)` with the covector
-`⟨diag(s), ·⟩`**, read on the Lie algebra of `U(n)`. -/
+/-- *The trace form identifies the left-invariant derivation $`i \operatorname{diag}(s)` with the
+covector $`\langle\operatorname{diag}(s), \cdot\rangle`*, read on the Lie algebra of $`U(n)`. -/
 theorem unitaryGroupTraceForm_unitaryTorusLieSubalgebraPoint (s : ι → ℝ) :
     unitaryGroupTraceForm ι
         (leftInvariantDerivationLieEquivGroupLieAlgebra (I := Unitary.model (Matrix ι ι ℂ))
@@ -291,7 +312,8 @@ theorem unitaryGroupTraceForm_unitaryTorusLieSubalgebraPoint (s : ι → ℝ) :
   rw [coe_unitaryTorusLieSubalgebraPoint, LieEquiv.apply_symm_apply,
     unitaryGroupTraceForm_symm_unitaryTorusLieMap]
 
-/-- The Weyl group class of a normalizer element `g` acts on `i diag(s)` by conjugation by `g`. -/
+/-- The Weyl group class of a normalizer element {lean}`g` acts on $`i \operatorname{diag}(s)` by
+conjugation by {lean}`g`. -/
 theorem coe_weylOrbitPoint_unitaryTorusLieSubalgebraPoint_normalizerQuotientMk (s : ι → ℝ)
     (g : Subgroup.normalizer (unitaryTorus ι : Set (unitaryGroup ι ℂ))) :
     (Lie.weylOrbitPoint unitaryGroupTorusLieSubspace_eq_map_lieSubalgebraOfSubgroup
@@ -305,8 +327,9 @@ theorem coe_weylOrbitPoint_unitaryTorusLieSubalgebraPoint_normalizerQuotientMk (
     LieEquiv.apply_symm_apply, Lie.tangentAd_apply, ← Lie.adjointRepresentation_apply (𝕜 := ℝ),
     LieEquiv.eq_symm_apply, unitaryLieAlgebraEquiv_adjointRepresentation, LieEquiv.apply_symm_apply]
 
-/-- **The Weyl group permutes the coordinates of `i diag(s)`.** The Weyl group element with
-coordinate permutation `σ` sends `i diag(s)` to `i diag(s ∘ σ⁻¹)`. -/
+/-- *The Weyl group permutes the coordinates of $`i \operatorname{diag}(s)`.* The Weyl group element
+with coordinate permutation $`\sigma` sends $`i \operatorname{diag}(s)` to
+$`i \operatorname{diag}(s \circ \sigma^{-1})`. -/
 @[simp]
 theorem weylOrbitPoint_eq_unitaryGroupTorusPoint {n : ℕ} (s : Fin n → ℝ)
     (w : (unitaryTorus (Fin n)).normalizerQuotient) :
@@ -318,8 +341,9 @@ theorem weylOrbitPoint_eq_unitaryGroupTorusPoint {n : ℕ} (s : Fin n → ℝ)
   exact Subtype.ext
     ((coe_weylOrbitPoint_unitaryTorusLieSubalgebraPoint_normalizerQuotientMk s _).trans (by simp))
 
-/-- **The Weyl orbit of `i diag(s)` is the set of its rearrangements.** The Weyl group orbit
-points of `i diag(s)` are exactly the points `i diag(s ∘ σ)` for permutations `σ`. -/
+/-- *The Weyl orbit of $`i \operatorname{diag}(s)` is the set of its rearrangements.* The Weyl group
+orbit points of $`i \operatorname{diag}(s)` are exactly the points
+$`i \operatorname{diag}(s \circ \sigma)` for permutations $`\sigma`. -/
 theorem range_weylOrbitPoint_unitaryTorusLieSubalgebraPoint {n : ℕ} (s : Fin n → ℝ) :
     Set.range (Lie.weylOrbitPoint unitaryGroupTorusLieSubspace_eq_map_lieSubalgebraOfSubgroup
         (unitaryTorusLieSubalgebraPoint s)) =

@@ -11,49 +11,53 @@ public import TauCeti.Geometry.Manifold.MFDeriv.Parametric.Basic
 import TauCeti.Analysis.Calculus.FDeriv.Prod
 import TauCeti.Geometry.Manifold.MFDeriv.NormedSpace
 import TauCeti.Geometry.Manifold.MFDeriv.Opens
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The intrinsic mixed Hessian of a function on a product of manifolds
 
-A real function `S(q, Q)` on a product `M × N` of manifolds generates the cotangent relation
-`p = d_q S`, `P = -d_Q S` between `T*M` and `T*N`. Whether this relation is locally the graph of a
-canonical transformation is decided by its **mixed Hessian** at `(q, Q)`,
+A real function $`S(q, Q)` on a product $`M \times N` of manifolds generates the cotangent relation
+$`p = d_q S`, $`P = -d_Q S` between $`T\cdot M` and $`T\cdot N`. Whether this relation is locally
+the graph of a canonical transformation is decided by its *mixed Hessian* at $`(q, Q)`,
 
-`d_Q (d_q S) : T_Q N → T*_q M`,
+$`d_Q (d_q S) : T_Q N \to T^*_q M`,
 
-obtained by differentiating the covector `d_q S(·, Q') ∈ T*_q M`, which lies in the fixed cotangent
-space at `q`, with respect to `Q'` (`TauCeti.mixedHessian I J S x`). Unlike the full second
-derivative of `S`, which depends on the chart away from critical points, the mixed Hessian is
-intrinsic: it uses only first derivatives in each factor separately, and the second-order terms
+obtained by differentiating the covector $`d_q S(\cdot, Q') \in T^*_q M`, which lies in the fixed
+cotangent space at $`q`, with respect to $`Q'` ({forward}`TauCeti.mixedHessian`). Unlike the full
+second derivative of $`S`, which depends on the chart away from critical points, the mixed Hessian
+is intrinsic: it uses only first derivatives in each factor separately, and the second-order terms
 of a change of coordinates in one factor are killed by differentiating in the other.
 
-This file makes this precise. The tangent space `T_q M` is the model space `E` of `M` by
-definition, so the mixed Hessian is a continuous linear map from `T_Q N` to `E →L[ℝ] ℝ`.
+This file makes this precise. The tangent space $`T_q M` is the model space $`E` of $`M` by
+definition, so the mixed Hessian is a continuous linear map from $`T_Q N` to the space
+$`E \to_{L[\mathbb{R}]} \mathbb{R}` of continuous linear functionals on $`E`.
 
-* On normed spaces it is the linear mixed Hessian `TauCeti.cotangentMixedHessian`, which is
+* On normed spaces it is the linear mixed Hessian {name}`TauCeti.cotangentMixedHessian`, which is
   invertible exactly when the derivative of the source projection of the generated relation is
-  (`TauCeti.mixedHessian_modelSpace`).
-* It is natural under maps of either factor: for `f : M₁ → M` and `g : N₁ → N`,
-  `d_Q d_q (S ∘ (f × g)) (w, v) = d_Q d_q S (dg w, df v)`
-  (`TauCeti.mixedHessian_comp_prodMap_apply`). Only differentiability of `f` and `g` is needed.
-  In particular, restricting `S` to a product of open subsets does not change its mixed Hessian
-  (`TauCeti.mixedHessian_comp_prodMap_subtype_val`), with no regularity assumption at all.
-* Hence, on boundaryless manifolds, it is computed in **any** charts of the `C²` maximal atlases
-  as the linear mixed Hessian of the coordinate expression of `S`, evaluated on the images of the
+  ({forward}`TauCeti.mixedHessian_modelSpace`).
+* It is natural under maps of either factor: for $`f : M_1 \to M` and $`g : N_1 \to N`,
+  $`d_Q d_q (S \circ (f \times g))(w, v) = d_Q d_q S(dg(w), df(v))`
+  ({forward}`TauCeti.mixedHessian_comp_prodMap_apply`). Only differentiability of $`f` and $`g` is
+  needed. In particular, restricting $`S` to a product of open subsets does not change its mixed
+  Hessian ({forward}`TauCeti.mixedHessian_comp_prodMap_subtype_val`), with no regularity assumption
+  at all.
+* Hence, on boundaryless manifolds, it is computed in *any* charts of the $`C^2` maximal atlases as
+  the linear mixed Hessian of the coordinate expression of $`S`, evaluated on the images of the
   tangent vectors under the chart derivatives
-  (`TauCeti.mixedHessian_apply_eq_of_mem_maximalAtlas`). In the preferred charts at the point it
-  is that linear mixed Hessian itself
-  (`TauCeti.mixedHessian_eq_cotangentMixedHessian_extChartAt`), and its invertibility may be
-  tested in any chart
-  (`TauCeti.isInvertible_mixedHessian_iff_of_mem_maximalAtlas`).
-* Interchanging the factors transposes it, so `d_q (d_Q S)` and `d_Q (d_q S)` agree as bilinear
-  maps (`TauCeti.mixedHessian_comp_swap_apply`).
+  ({forward}`TauCeti.mixedHessian_apply_eq_of_mem_maximalAtlas`). In the preferred charts at the
+  point it is that linear mixed Hessian itself
+  ({forward}`TauCeti.mixedHessian_eq_cotangentMixedHessian_extChartAt`), and its invertibility may
+  be tested in any chart ({forward}`TauCeti.isInvertible_mixedHessian_iff_of_mem_maximalAtlas`).
+* Interchanging the factors transposes it, so $`d_q (d_Q S)` and $`d_Q (d_q S)` agree as bilinear
+  maps ({forward}`TauCeti.mixedHessian_comp_swap_apply`).
 
 ## References
 
-* V. I. Arnold, *Mathematical Methods of Classical Mechanics*, second edition, Springer, 1989,
+* V. I. Arnold, _Mathematical Methods of Classical Mechanics_, second edition, Springer, 1989,
   §48 (generating functions).
-* A. Cannas da Silva, *Lectures on Symplectic Geometry*, Lecture Notes in Mathematics 1764,
+* A. Cannas da Silva, _Lectures on Symplectic Geometry_, Lecture Notes in Mathematics 1764,
   Springer, 2001, Section 4 (generating functions).
 -/
 
@@ -71,13 +75,13 @@ variable {E E' : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M N : Type*} [TopologicalSpace M] [ChartedSpace H M] [TopologicalSpace N] [ChartedSpace H' N]
 
 variable (I J) in
-/-- The **mixed Hessian** `d_Q (d_q S)` of a real function `S` on a product of manifolds at
-`x = (q, Q)`: the derivative at `Q` of the map `Q' ↦ d_q S(·, Q')` into the cotangent space at `q`.
-It sends `w ∈ T_Q N` to a covector on `T_q M`, whose model space is `E`.
+/-- The *mixed Hessian* $`d_Q (d_q S)` of a real function {lean}`S` on a product of manifolds at
+$`x = (q, Q)`: the derivative at $`Q` of the map $`Q' \mapsto d_q S(\cdot, Q')` into the cotangent
+space at $`q`. It sends $`w \in T_Q N` to a covector on $`T_q M`, whose model space is {lean}`E`.
 
-The definition carries no regularity hypotheses. When `S` is `C²` at `x`, it is natural in both
-factors (`TauCeti.mixedHessian_comp_prodMap_apply`) and is computed in charts
-(`TauCeti.mixedHessian_apply_eq_of_mem_maximalAtlas`). -/
+The definition carries no regularity hypotheses. When {lean}`S` is $`C^2` at {lean}`x`, it is
+natural in both factors ({forward}`TauCeti.mixedHessian_comp_prodMap_apply`) and is computed in
+charts ({forward}`TauCeti.mixedHessian_apply_eq_of_mem_maximalAtlas`). -/
 noncomputable def mixedHessian (S : M × N → ℝ) (x : M × N) :
     TangentSpace J x.2 →L[ℝ] E →L[ℝ] ℝ :=
   mvfderiv (F := E →L[ℝ] ℝ) J (fun Q ↦ mvfderiv I (fun q ↦ S (q, Q)) x.1) x.2
@@ -102,8 +106,9 @@ theorem _root_.Filter.EventuallyEq.mixedHessian_eq {S T : M × N → ℝ} {x : M
   rw [TauCeti.mixedHessian_def, TauCeti.mixedHessian_def]
   exact hs.mvfderiv_eq (I := J) (F := E →L[ℝ] ℝ)
 
-/-- **The mixed Hessian on normed spaces.** For a function on a product of normed spaces which is
-`C²` at `x`, the mixed Hessian is the linear mixed Hessian `δQ ↦ D²S (0, δQ) (·, 0)`. -/
+/-- *The mixed Hessian on normed spaces.* For a function on a product of normed spaces which is
+$`C^2` at {lean}`x`, the mixed Hessian is the linear mixed Hessian
+$`\delta Q \mapsto D^2 S(0, \delta Q)(\cdot, 0)`. -/
 theorem mixedHessian_modelSpace {S : E × E' → ℝ} {x : E × E'} (hS : ContDiffAt ℝ 2 S x) :
     mixedHessian 𝓘(ℝ, E) 𝓘(ℝ, E') S x = cotangentMixedHessian S x := by
   obtain ⟨q, Q⟩ := x
@@ -135,9 +140,10 @@ variable {E₁ E₁' H₁ H₁' : Type*} [NormedAddCommGroup E₁] [NormedSpace 
   {M₁ N₁ : Type*} [TopologicalSpace M₁] [ChartedSpace H₁ M₁] [TopologicalSpace N₁]
   [ChartedSpace H₁' N₁]
 
-/-- **Naturality of the mixed Hessian.** For `S` which is `C²` at `(f q, g Q)` and maps `f`, `g`
-differentiable at `q` and `Q`, the mixed Hessian of `S ∘ (f × g)` at `(q, Q)` is the mixed Hessian
-of `S` at `(f q, g Q)` evaluated on the images of the tangent vectors under `dg` and `df`. -/
+/-- *Naturality of the mixed Hessian.* For {lean}`S` which is $`C^2` at $`(f(q), g(Q))` and maps
+{lean}`f`, {lean}`g` differentiable at $`q` and $`Q`, the mixed Hessian of $`S \circ (f \times g)`
+at $`(q, Q)` is the mixed Hessian of {lean}`S` at $`(f(q), g(Q))` evaluated on the images of the
+tangent vectors under $`dg` and $`df`. -/
 theorem mixedHessian_comp_prodMap_apply [IsManifold I 1 M] [IsManifold J 1 N]
     {S : M × N → ℝ} {f : M₁ → M} {g : N₁ → N} {x : M₁ × N₁}
     (hS : ContMDiffAt (I.prod J) 𝓘(ℝ) 2 S (f x.1, g x.2))
@@ -174,9 +180,9 @@ theorem mixedHessian_comp_prodMap_apply [IsManifold I 1 M] [IsManifold J 1 N]
   -- `L φ v` unfolds to `φ (df v)`.
   rfl
 
-/-- **The mixed Hessian on open subsets.** Restricting `S` to a product `U × V` of open subsets
-does not change its mixed Hessian, the tangent spaces of `U` and `V` being those of `M` and `N`.
-No regularity of `S` is needed. -/
+/-- *The mixed Hessian on open subsets.* Restricting {lean}`S` to a product $`U \times V` of open
+subsets does not change its mixed Hessian, the tangent spaces of {lean}`U` and {lean}`V` being those
+of {lean}`M` and {lean}`N`. No regularity of {lean}`S` is needed. -/
 theorem mixedHessian_comp_prodMap_subtype_val {U : TopologicalSpace.Opens M}
     {V : TopologicalSpace.Opens N} (S : M × N → ℝ) (x : U × V) :
     mixedHessian I J (S ∘ Prod.map Subtype.val Subtype.val) x =
@@ -194,10 +200,11 @@ section Chart
 variable [I.Boundaryless] [J.Boundaryless] [IsManifold I 2 M] [IsManifold J 2 N]
   {S : M × N → ℝ} {x : M × N}
 
-/-- **The mixed Hessian in arbitrary charts.** On boundaryless manifolds, the mixed Hessian at `x`
-of a function `S` which is `C²` there is the linear mixed Hessian of the coordinate expression of
-`S` in any charts `e`, `e'` of the `C²` maximal atlases around `x.1` and `x.2`, evaluated on the
-images of the tangent vectors under the chart derivatives. -/
+/-- *The mixed Hessian in arbitrary charts.* On boundaryless manifolds, the mixed Hessian at
+{lean}`x` of a function {lean}`S` which is $`C^2` there is the linear mixed Hessian of the
+coordinate expression of {lean}`S` in any charts {lean}`e`, {lean}`e'` of the $`C^2` maximal atlases
+around {lean}`x.1` and {lean}`x.2`, evaluated on the images of the tangent vectors under the chart
+derivatives. -/
 theorem mixedHessian_apply_eq_of_mem_maximalAtlas {e : OpenPartialHomeomorph M H}
     {e' : OpenPartialHomeomorph N H'} (he : e ∈ IsManifold.maximalAtlas I 2 M)
     (he' : e' ∈ IsManifold.maximalAtlas J 2 N) (hx : x.1 ∈ e.source) (hx' : x.2 ∈ e'.source)
@@ -248,9 +255,9 @@ theorem mixedHessian_apply_eq_of_mem_maximalAtlas {e : OpenPartialHomeomorph M H
   refine Eq.trans ?_ key.symm
   rw [hφ, hψ]
 
-/-- **The mixed Hessian in the preferred charts.** On boundaryless manifolds, the mixed Hessian at
-`x` of a function which is `C²` there is the linear mixed Hessian of its coordinate expression in
-the preferred extended charts at `x.1` and `x.2`. -/
+/-- *The mixed Hessian in the preferred charts.* On boundaryless manifolds, the mixed Hessian at
+{lean}`x` of a function which is $`C^2` there is the linear mixed Hessian of its coordinate
+expression in the preferred extended charts at {lean}`x.1` and {lean}`x.2`. -/
 theorem mixedHessian_eq_cotangentMixedHessian_extChartAt
     (hS : ContMDiffAt (I.prod J) 𝓘(ℝ) 2 S x) :
     mixedHessian I J S x =
@@ -272,10 +279,10 @@ theorem mixedHessian_eq_cotangentMixedHessian_extChartAt
   rw [hv, hw] at h
   exact h
 
-/-- **Nondegeneracy of the mixed Hessian in arbitrary charts.** On boundaryless manifolds, the
-mixed Hessian at `x` of a function which is `C²` there is invertible exactly when the linear mixed
-Hessian of its coordinate expression in any charts of the `C²` maximal atlases around `x.1` and
-`x.2` is invertible. -/
+/-- *Nondegeneracy of the mixed Hessian in arbitrary charts.* On boundaryless manifolds, the mixed
+Hessian at {lean}`x` of a function which is $`C^2` there is invertible exactly when the linear mixed
+Hessian of its coordinate expression in any charts of the $`C^2` maximal atlases around {lean}`x.1`
+and {lean}`x.2` is invertible. -/
 theorem isInvertible_mixedHessian_iff_of_mem_maximalAtlas {e : OpenPartialHomeomorph M H}
     {e' : OpenPartialHomeomorph N H'} (he : e ∈ IsManifold.maximalAtlas I 2 M)
     (he' : e' ∈ IsManifold.maximalAtlas J 2 N) (hx : x.1 ∈ e.source) (hx' : x.2 ∈ e'.source)
@@ -303,10 +310,10 @@ theorem isInvertible_mixedHessian_iff_of_mem_maximalAtlas {e : OpenPartialHomeom
     rfl
   rw [h, isInvertible_equiv_comp, isInvertible_comp_equiv]
 
-/-- **The mixed Hessian of the transposed function.** On boundaryless manifolds, for `S` which is
-`C²` at `x`, interchanging the two factors transposes the mixed Hessian. The left side
-differentiates `d_Q S` in `q`, so this says that the two orders of differentiation agree:
-`d_q (d_Q S) (v, w) = d_Q (d_q S) (w, v)`. -/
+/-- *The mixed Hessian of the transposed function.* On boundaryless manifolds, for {lean}`S` which
+is $`C^2` at {lean}`x`, interchanging the two factors transposes the mixed Hessian. The left side
+differentiates $`d_Q S` in $`q`, so this says that the two orders of differentiation agree:
+$`d_q (d_Q S)(v, w) = d_Q (d_q S)(w, v)`. -/
 theorem mixedHessian_comp_swap_apply (hS : ContMDiffAt (I.prod J) 𝓘(ℝ) 2 S x)
     (v : TangentSpace I x.1) (w : TangentSpace J x.2) :
     mixedHessian J I (S ∘ Prod.swap) x.swap v w = mixedHessian I J S x w v := by

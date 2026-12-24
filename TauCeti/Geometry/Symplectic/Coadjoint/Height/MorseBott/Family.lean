@@ -11,85 +11,93 @@ public import TauCeti.Geometry.Symplectic.Coadjoint.Height.MorseBott.Basic
 import TauCeti.Geometry.Lie.Subgroup.Torus.Stabilizer
 import TauCeti.Geometry.Manifold.Morse.CWModel
 import TauCeti.Geometry.Symplectic.Hamiltonian.MomentMap.Perfect
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The critical orbits of a height form a Morse–Bott family
 
-Let `T` be a maximal torus of a compact connected Lie group `G`, with Lie algebra `𝔱` and Weyl
-group `W = N(T) / T`, let `B` be an `Ad`-invariant bilinear form on `𝔤` with trivial left radical,
-and let `O = G ⧸ G_ν` be the coadjoint orbit of `ν = B (e μ)` for `μ ∈ 𝔱`, with its
-Kirillov–Kostant–Souriau form and orbit map `Φ`. For `X ∈ 𝔱` the height `f_X(x) = Φ x (e X)` is
-a component of the moment map `Φ`. No regularity of `X` is assumed: for `X = 0` or `X` on a wall
-the critical set of `f_X` has components of positive dimension.
+Let $`T` be a maximal torus of a compact connected Lie group $`G`, with Lie algebra $`\mathfrak{t}`
+and Weyl group $`W = N(T) / T`, let $`B` be an {name (full := TauCeti.Lie.Ad)}`Ad`-invariant
+bilinear form on $`\mathfrak{g}` with trivial left radical, and let $`O = G / G_{\nu}` be the
+coadjoint orbit of $`\nu = B(e(\mu))` for $`\mu \in \mathfrak{t}`, with its Kirillov–Kostant–Souriau
+form and orbit map $`\Phi`. For $`X \in \mathfrak{t}` the height $`f_X(x) = \Phi(x)(e(X))` is a
+component of the moment map $`\Phi`. No regularity of $`X` is assumed: for $`X = 0` or $`X` on a
+wall the critical set of $`f_X` has components of positive dimension.
 
-The critical set of `f_X` is the union of the orbits `Z_G(X) · [n_w]` of the Weyl group points
-under the adjoint stabilizer `Z_G(X)`, and these orbits are indexed by the double coset space
-`W_X \ W / W_μ` (`TauCeti.Lie.doubleCosetQuotientEquivOrbitCriticalPoints`), where `W_X` and `W_μ`
-are the stabilizers of `X` and `μ` in `W`. Each of them is a nondegenerate critical submanifold of
-`f_X` (`TauCeti.Lie.exists_isNondegenerateCriticalSubmanifold_orbit_criticalPoints`). This file
-assembles them into one **Morse–Bott family** indexed by `W_X \ W / W_μ`
-(`TauCeti.Lie.exists_isMorseBottFamily_orbitMap_coadjointRepresentation_apply`): the piece of the
-double coset of `w` is the orbit `Z_G(X) · [n_w]`, a smooth embedded submanifold of `O`. Since
-`G` is connected so is `Z_G(X)`, so the pieces are connected, and they are the connected
-components of the critical set. This is the input that the Morse–Bott theory of
-`TauCeti.IsMorseBottFamily` (Euler characteristics, Morse–Bott inequalities, perfection) takes for
-the height `f_X`.
+The critical set of $`f_X` is the union of the orbits $`Z_G(X) \cdot [n_w]` of the Weyl group points
+under the adjoint stabilizer $`Z_G(X)`, and these orbits are indexed by the double coset space
+$`W_X \backslash W / W_{\mu}` ({name}`TauCeti.Lie.doubleCosetQuotientEquivOrbitCriticalPoints`),
+where $`W_X` and $`W_{\mu}` are the stabilizers of $`X` and $`\mu` in $`W`. Each of them is a
+nondegenerate critical submanifold of $`f_X`
+({name}`TauCeti.Lie.exists_isNondegenerateCriticalSubmanifold_orbit_criticalPoints`). This file
+assembles them into one *Morse–Bott family* indexed by $`W_X \backslash W / W_{\mu}`
+({forward}`TauCeti.Lie.exists_isMorseBottFamily_orbitMap_coadjointRepresentation_apply`): the piece
+of the double coset of $`w` is the orbit $`Z_G(X) \cdot [n_w]`, a smooth embedded submanifold of
+$`O`. Since $`G` is connected so is $`Z_G(X)`, so the pieces are connected, and they are the
+connected components of the critical set. This is the input that the Morse–Bott theory of
+{name}`TauCeti.IsMorseBottFamily` (Euler characteristics, Morse–Bott inequalities, perfection) takes
+for the height $`f_X`.
 
 Two invariants of the family are computed:
 
-* **Indices.** In a root-plane decomposition `𝔤 = t + Σ F_i` over the image `t` of `𝔱`, with
-  planes of dimension two and roots `α_i`, the piece through the Weyl group point `[n_w]` of a
-  Morse–Bott family of `f_X` has index `2 #{i | α_i(w μ) α_i(X) > 0}`
-  (`TauCeti.IsRootPlaneDecomposition.index_eq_two_mul_card_of_mem_range`).
-  The tangent space of `O` at `[n_w]` is the sum of the root planes with `α_i(w μ) ≠ 0`, and the
-  Hessian of `f_X` there is diagonal in these planes: it vanishes on those with `α_i(X) = 0`,
+* *Indices.* In a root-plane decomposition $`\mathfrak{g} = t + \Sigma F_i` over the image $`t` of
+  $`\mathfrak{t}`, with planes of dimension two and roots $`\alpha_i`, the piece through the Weyl
+  group point $`[n_w]` of a Morse–Bott family of $`f_X` has index
+  $`2 \#\{i \mid \alpha_i(w \mu) \alpha_i(X) > 0\}`
+  ({forward}`TauCeti.IsRootPlaneDecomposition.index_eq_two_mul_card_of_mem_range`). The tangent
+  space of $`O` at $`[n_w]` is the sum of the root planes with $`\alpha_i(w \mu) \ne 0`, and the
+  Hessian of $`f_X` there is diagonal in these planes: it vanishes on those with $`\alpha_i(X) = 0`,
   which are tangent to the critical orbit, and it is negative on those with
-  `α_i(w μ) α_i(X) > 0`. For a regular `X` this is the Morse index of `f_X` at `[n_w]`.
-  Likewise the index of `-f_X` along the piece, the rank of its positive normal bundle, is
-  `2 #{i | α_i(w μ) α_i(X) < 0}`
-  (`TauCeti.IsRootPlaneDecomposition.index_neg_eq_two_mul_card_of_mem_range`), since `-f_X` is the
-  height `f_{-X}`.
-* **Euler characteristics.** Every index is even, as for every component of the moment map of a
+  $`\alpha_i(w \mu) \alpha_i(X) > 0`. For a regular $`X` this is the Morse index of $`f_X` at
+  $`[n_w]`. Likewise the index of $`-f_X` along the piece, the rank of its positive normal bundle,
+  is $`2 \#\{i \mid \alpha_i(w \mu) \alpha_i(X) < 0\}`
+  ({forward}`TauCeti.IsRootPlaneDecomposition.index_neg_eq_two_mul_card_of_mem_range`), since
+  $`-f_X` is the height $`f_{-X}`.
+* *Euler characteristics.* Every index is even, as for every component of the moment map of a
   compact group acting by symplectomorphisms, so the Euler characteristic of the coadjoint orbit
   is the sum of those of the critical orbits
-  (`TauCeti.Lie.eulerChar_quotient_stabilizer_coadjointRepresentation_eq_finsum`):
+  ({forward}`TauCeti.Lie.eulerChar_quotient_stabilizer_coadjointRepresentation_eq_finsum`):
 
-  `χ(O) = ∑_{[w] ∈ W_X \ W / W_μ} χ(Z_G(X) · [n_w])`.
+  $`\chi(O) = \sum_{[w] \in W_X \backslash W / W_{\mu}} \chi(Z_G(X) \cdot [n_w])`.
 
-When the coadjoint stabilizer of `ν` is `T` itself, so that `O` is the full flag manifold `G ⧸ T`,
-the critical orbits are homeomorphic to each other
-(`TauCeti.Lie.nonempty_homeomorph_doubleCosetQuotientEquivOrbitCriticalPoints`), and the sum has
-equal terms: `χ(O) = |W_X \ W / W_μ| · χ(Z_G(X) · [n_w])`
-(`TauCeti.Lie.eulerChar_quotient_stabilizer_coadjointRepresentation_eq_natCard_mul`). For
-instance, on the full flag manifold `U(3) / T` and `X = diag(i, i, 0)`, the double coset space
-`S₂ \ S₃` has three elements, so `6 = 3 · χ` and each critical orbit has the Euler characteristic
-`2` of `ℂP¹ = U(2) / T` (`TauCeti.Examples.UnitaryThree.natCard_doubleCosetQuotient_eq_three`,
-`TauCeti.Examples.UnitaryThree.eulerChar_doubleCosetQuotientEquivOrbitCriticalPoints_eq_two`). The
-Euler characteristic formula is stated for `G` in the lowest universe, where the Euler
+When the coadjoint stabilizer of $`\nu` is $`T` itself, so that $`O` is the full flag manifold
+$`G / T`, the critical orbits are homeomorphic to each other
+({name}`TauCeti.Lie.nonempty_homeomorph_doubleCosetQuotientEquivOrbitCriticalPoints`), and the sum
+has equal terms: $`\chi(O) = |W_X \backslash W / W_{\mu}| \cdot \chi(Z_G(X) \cdot [n_w])`
+({forward}`TauCeti.Lie.eulerChar_quotient_stabilizer_coadjointRepresentation_eq_natCard_mul`). For
+instance, on the full flag manifold $`U(3) / T` and $`X = \operatorname{diag}(i, i, 0)`, the double
+coset space $`S_2 \backslash S_3` has three elements, so $`6 = 3 \cdot \chi` and each critical orbit
+has the Euler characteristic $`2` of $`\mathbb{C}P^1 = U(2) / T`
+({name (scope := "TauCeti.Examples.Geometry.Symplectic.Coadjoint.Unitary.CriticalOrbit")}`TauCeti.Examples.UnitaryThree.natCard_doubleCosetQuotient_eq_three`,
+{name (scope := "TauCeti.Examples.Geometry.Symplectic.Coadjoint.Unitary.CriticalOrbit")}`TauCeti.Examples.UnitaryThree.eulerChar_doubleCosetQuotientEquivOrbitCriticalPoints_eq_two`).
+The Euler characteristic formula is stated for $`G` in the lowest universe, where the Euler
 characteristic formula of Morse–Bott families applies to the coadjoint orbit and its model space.
 
 ## Main results
 
-* `TauCeti.Lie.exists_isMorseBottFamily_orbitMap_coadjointRepresentation_apply`: the critical
-  orbits `Z_G(X) · [n_w]`, indexed by `W_X \ W / W_μ`, form a Morse–Bott family of `f_X`.
-* `TauCeti.IsRootPlaneDecomposition.index_eq_two_mul_card_of_mem_range`:
-  the index of the piece through `[n_w]` is `2 #{i | α_i(w μ) α_i(X) > 0}`.
-* `TauCeti.IsRootPlaneDecomposition.index_neg_eq_two_mul_card_of_mem_range`:
-  the index of `-f_X` along the piece through `[n_w]` is `2 #{i | α_i(w μ) α_i(X) < 0}`.
-* `TauCeti.Lie.eulerChar_quotient_stabilizer_coadjointRepresentation_eq_finsum`: `χ(O)` is the
-  sum of the Euler characteristics of the critical orbits.
-* `TauCeti.Lie.eulerChar_quotient_stabilizer_coadjointRepresentation_eq_natCard_mul`: on a full
-  flag manifold, `χ(O)` is the number of critical orbits times the Euler characteristic of any one
-  of them.
+* {forward}`TauCeti.Lie.exists_isMorseBottFamily_orbitMap_coadjointRepresentation_apply`: the
+  critical orbits $`Z_G(X) \cdot [n_w]`, indexed by $`W_X \backslash W / W_{\mu}`, form a Morse–Bott
+  family of $`f_X`.
+* {forward}`TauCeti.IsRootPlaneDecomposition.index_eq_two_mul_card_of_mem_range`:
+  the index of the piece through $`[n_w]` is $`2 \#\{i \mid \alpha_i(w \mu) \alpha_i(X) > 0\}`.
+* {forward}`TauCeti.IsRootPlaneDecomposition.index_neg_eq_two_mul_card_of_mem_range`: the index of
+  $`-f_X` along the piece through $`[n_w]` is $`2 \#\{i \mid \alpha_i(w \mu) \alpha_i(X) < 0\}`.
+* {forward}`TauCeti.Lie.eulerChar_quotient_stabilizer_coadjointRepresentation_eq_finsum`: $`\chi(O)`
+  is the sum of the Euler characteristics of the critical orbits.
+* {forward}`TauCeti.Lie.eulerChar_quotient_stabilizer_coadjointRepresentation_eq_natCard_mul`: on a
+  full flag manifold, $`\chi(O)` is the number of critical orbits times the Euler characteristic of
+  any one of them.
 
 ## References
 
-* R. Bott, *An application of the Morse theory to the topology of Lie-groups*, Bull. Soc. Math.
+* R. Bott, _An application of the Morse theory to the topology of Lie-groups_, Bull. Soc. Math.
   France 84 (1956), 251–281.
 * J. J. Duistermaat, J. A. C. Kolk and V. S. Varadarajan, *Functions, flows and oscillatory
   integrals on flag manifolds and conjugacy classes in real semisimple Lie groups*, Compositio
   Math. 49 (1983), 309–398, Section 3.
-* M. F. Atiyah, *Convexity and commuting Hamiltonians*, Bull. London Math. Soc. 14 (1982), 1–15,
+* M. F. Atiyah, _Convexity and commuting Hamiltonians_, Bull. London Math. Soc. 14 (1982), 1–15,
   § 2 (the components of the moment map are Morse–Bott functions).
 -/
 
@@ -168,13 +176,14 @@ private theorem exists_isNondegenerateCriticalSubmanifold_doubleCosetQuotientEqu
   rw [← hxd]
   exact ⟨_, C, hM, hi, hnd⟩
 
-/-- **The critical orbits of a height form a Morse–Bott family.** Let `T` be a maximal torus of a
-compact connected Lie group `G`, `B` an invariant form with trivial left radical, and `μ`, `X` in
-the Lie algebra `𝔱` of `T`. The orbits `Z_G(X) · [n_w]` of the Weyl group points of the coadjoint
-orbit `O` of `B (e μ)` under the adjoint stabilizer `Z_G(X)`, indexed by the double coset space
-`W_X \ W / W_μ` (`TauCeti.Lie.doubleCosetQuotientEquivOrbitCriticalPoints`), are smooth manifolds,
-each modelled on a subspace of the model of `O`, whose inclusions into `O` form a Morse–Bott family
-of the height `f_X`. No regularity of `X` is assumed. -/
+/-- *The critical orbits of a height form a Morse–Bott family.* Let {lean}`T` be a maximal torus of
+a compact connected Lie group {lean}`G`, {lean}`B` an invariant form with trivial left radical, and
+{lean}`μ`, {lean}`X` in the Lie algebra $`\mathfrak{t}` of {lean}`T`. The orbits
+$`Z_G(X) \cdot [n_w]` of the Weyl group points of the coadjoint orbit $`O` of $`B(e(\mu))` under the
+adjoint stabilizer $`Z_G(X)`, indexed by the double coset space $`W_X \backslash W / W_{\mu}`
+({name}`TauCeti.Lie.doubleCosetQuotientEquivOrbitCriticalPoints`), are smooth manifolds, each
+modelled on a subspace of the model of $`O`, whose inclusions into $`O` form a Morse–Bott family of
+the height $`f_X`. No regularity of {lean}`X` is assumed. -/
 theorem exists_isMorseBottFamily_orbitMap_coadjointRepresentation_apply [CompactSpace G]
     [ConnectedSpace G] (hT : IsMaximalTorus T)
     (hB : Representation.IsInvariantForm (adjointRepresentation ℝ I G) B)
@@ -237,18 +246,19 @@ theorem exists_isMorseBottFamily_orbitMap_coadjointRepresentation_apply [Compact
 
 /-! ### The Euler characteristic of a coadjoint orbit from a degenerate height -/
 
-/-- **The Euler characteristic of a coadjoint orbit is that of the critical set of a height.** Let
-`T` be a maximal torus of a compact connected Lie group `G`, `B` an invariant form with trivial left
-radical, and `μ`, `X` in the Lie algebra `𝔱` of `T`. The critical orbits `Z_G(X) · [n_w]` of the
-height `f_X` on the coadjoint orbit `O` of `B (e μ)`, indexed by `W_X \ W / W_μ`, are compact
-manifolds, as is `O`, so they all have finite CW type, and
+/-- *The Euler characteristic of a coadjoint orbit is that of the critical set of a height.* Let
+{lean}`T` be a maximal torus of a compact connected Lie group {lean}`G`, {lean}`B` an invariant form
+with trivial left radical, and {lean}`μ`, {lean}`X` in the Lie algebra $`\mathfrak{t}` of {lean}`T`.
+The critical orbits $`Z_G(X) \cdot [n_w]` of the height $`f_X` on the coadjoint orbit $`O` of
+$`B(e(\mu))`, indexed by $`W_X \backslash W / W_{\mu}`, are compact manifolds, as is $`O`, so they
+all have finite CW type, and
 
-`χ(O) = ∑_{[w] ∈ W_X \ W / W_μ} χ(Z_G(X) · [n_w])`.
+$`\chi(O) = \sum_{[w] \in W_X \backslash W / W_{\mu}} \chi(Z_G(X) \cdot [n_w])`.
 
 The indices of the Morse–Bott family of these orbits are even, so every orbit is counted with a
-positive sign. For a regular `X` every critical orbit is a point, and this recovers the count of
-critical points of a Morse height. The group `G` lies in the lowest universe, as does the model
-space of `O`, which the Euler characteristic formula of Morse–Bott families requires. -/
+positive sign. For a regular {lean}`X` every critical orbit is a point, and this recovers the count
+of critical points of a Morse height. The group {lean}`G` lies in the lowest universe, as does the
+model space of $`O`, which the Euler characteristic formula of Morse–Bott families requires. -/
 theorem eulerChar_quotient_stabilizer_coadjointRepresentation_eq_finsum
     {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -308,17 +318,18 @@ theorem eulerChar_quotient_stabilizer_coadjointRepresentation_eq_finsum
     (Module.Dual.isSymplectic_coadjointOrbitForm ν).isNondegenerate
     (fun g ↦ (Module.Dual.isSymplecticMap_smul_coadjointOrbitForm ν g).apply) hfam
 
-/-- **On a full flag manifold every critical orbit of a height has the same Euler characteristic.**
-Let `T` be a maximal torus of a compact connected Lie group `G`, `B` an invariant form with trivial
-left radical, and `μ`, `X` in the Lie algebra `𝔱` of `T`, such that the coadjoint stabilizer of
-`B (e μ)` is `T`, so that its orbit `O` is the full flag manifold `G ⧸ T`. Then for each critical
-orbit `Z_G(X) · [n_w]` of the height `f_X`
+/-- *On a full flag manifold every critical orbit of a height has the same Euler characteristic.*
+Let {lean}`T` be a maximal torus of a compact connected Lie group {lean}`G`, {lean}`B` an invariant
+form with trivial left radical, and {lean}`μ`, {lean}`X` in the Lie algebra $`\mathfrak{t}` of
+{lean}`T`, such that the coadjoint stabilizer of $`B(e(\mu))` is {lean}`T`, so that its orbit $`O`
+is the full flag manifold $`G / T`. Then for each critical orbit $`Z_G(X) \cdot [n_w]` of the height
+$`f_X`
 
-`χ(O) = |W_X \ W / W_μ| · χ(Z_G(X) · [n_w])`.
+$`\chi(O) = |W_X \backslash W / W_{\mu}| \cdot \chi(Z_G(X) \cdot [n_w])`.
 
-The terms of the sum formula `eulerChar_quotient_stabilizer_coadjointRepresentation_eq_finsum` are
-equal because the critical orbits are homeomorphic to each other
-(`nonempty_homeomorph_doubleCosetQuotientEquivOrbitCriticalPoints`). -/
+The terms of the sum formula {name}`eulerChar_quotient_stabilizer_coadjointRepresentation_eq_finsum`
+are equal because the critical orbits are homeomorphic to each other
+({name}`nonempty_homeomorph_doubleCosetQuotientEquivOrbitCriticalPoints`). -/
 theorem eulerChar_quotient_stabilizer_coadjointRepresentation_eq_natCard_mul
     {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -389,11 +400,12 @@ variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensi
   {H' : κ → Type*} [∀ a, TopologicalSpace (H' a)] {K : ∀ a, ModelWithCorners ℝ (E' a) (H' a)}
   {S : κ → Type*} [∀ a, TopologicalSpace (S a)] [∀ a, ChartedSpace (H' a) (S a)] {n : ℕ∞ω}
 
-/-- **The index of a critical orbit of a height.** In a root-plane decomposition of `𝔤` with
-planes of dimension two over the image `t` of the Lie algebra of a maximal torus `T`, for an
-invariant form `B`, let `μ ∈ 𝔱` and `X ∈ t`, and let `ψ` be a Morse–Bott family of the height `f_X`
-on the coadjoint orbit of `B (e μ)`. The piece of `ψ` through the Weyl group point `[n_w]` has
-index `2 #{i | α_i(w μ) α_i(X) > 0}`. No regularity of `X` is assumed. -/
+/-- *The index of a critical orbit of a height.* In a root-plane decomposition of $`\mathfrak{g}`
+with planes of dimension two over the image {lean}`t` of the Lie algebra of a maximal torus
+{lean}`T`, for an invariant form {lean}`B`, let $`\mu \in \mathfrak{t}` and $`X \in t`, and let
+{lean}`ψ` be a Morse–Bott family of the height $`f_X` on the coadjoint orbit of $`B(e(\mu))`. The
+piece of {lean}`ψ` through the Weyl group point $`[n_w]` has index
+$`2 \#\{i \mid \alpha_i(w \mu) \alpha_i(X) > 0\}`. No regularity of {lean}`X` is assumed. -/
 theorem index_eq_two_mul_card_of_mem_range [Fintype ι]
     (hD : IsRootPlaneDecomposition B t α F J)
     (hB : Representation.IsInvariantForm (adjointRepresentation ℝ I G) B)
@@ -417,12 +429,13 @@ theorem index_eq_two_mul_card_of_mem_range [Fintype ι]
   rw [← hψ.manifoldMorseIndex_eq_index hn a s, hs]
   exact hD.manifoldMorseIndex_normalizerQuotientToCoadjointOrbit_eq_two_mul_card hB hF ht μ X w
 
-/-- **The coindex of a critical orbit of a height.** In a root-plane decomposition of `𝔤` with
-planes of dimension two over the image `t` of the Lie algebra of a maximal torus `T`, for an
-invariant form `B`, let `μ ∈ 𝔱` and `X ∈ t`, and let `ψ` be a Morse–Bott family of the height `f_X`
-on the coadjoint orbit of `B (e μ)`. The piece of `ψ` through the Weyl group point `[n_w]` has
-index `2 #{i | α_i(w μ) α_i(X) < 0}` for `-f_X`, the rank of its positive normal bundle. No
-regularity of `X` is assumed. -/
+/-- *The coindex of a critical orbit of a height.* In a root-plane decomposition of $`\mathfrak{g}`
+with planes of dimension two over the image {lean}`t` of the Lie algebra of a maximal torus
+{lean}`T`, for an invariant form {lean}`B`, let $`\mu \in \mathfrak{t}` and $`X \in t`, and let
+{lean}`ψ` be a Morse–Bott family of the height $`f_X` on the coadjoint orbit of $`B(e(\mu))`. The
+piece of {lean}`ψ` through the Weyl group point $`[n_w]` has index
+$`2 \#\{i \mid \alpha_i(w \mu) \alpha_i(X) < 0\}` for $`-f_X`, the rank of its positive normal
+bundle. No regularity of {lean}`X` is assumed. -/
 theorem index_neg_eq_two_mul_card_of_mem_range [Fintype ι]
     (hD : IsRootPlaneDecomposition B t α F J)
     (hB : Representation.IsInvariantForm (adjointRepresentation ℝ I G) B)

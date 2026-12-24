@@ -10,64 +10,71 @@ public import TauCeti.Geometry.Symplectic.Annulus.PoincareBirkhoffLift
 import TauCeti.Analysis.Calculus.FDeriv.Basic
 import TauCeti.Geometry.Symplectic.Annulus.AreaCorrection
 import TauCeti.Topology.Instances.AddCircle.Annulus
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Two fixed points of an area-preserving annulus map isotopic to the identity
 
-Let `t ↦ h_t`, `t ∈ ℝ`, be homeomorphisms of the plane, jointly `C⁴` in `(t, p)` and with `C³`
-inverses for `t ∈ [0, 1]`, commuting with the deck translation `(x, y) ↦ (x + 1, y)`. For
-`t ∈ [0, 1]` let `h_t` map the strip `ℝ × [0, 1]` onto itself and each of its boundary lines into
-itself, with positive Jacobian determinant on the strip, and let `h_0` be the identity on the
-strip. These are the lifts of a smooth isotopy of the closed annulus `(ℝ / ℤ) × [0, 1]` from the
+Let $`t \mapsto h_t`, $`t \in \mathbb{R}`, be homeomorphisms of the plane, jointly $`C^4` in
+$`(t, p)` and with $`C^3` inverses for $`t \in [0, 1]`, commuting with the deck translation
+$`(x, y) \mapsto (x + 1, y)`. For $`t \in [0, 1]` let $`h_t` map the strip
+$`\mathbb{R} \times [0, 1]` onto itself and each of its boundary lines into itself, with positive
+Jacobian determinant on the strip, and let $`h_0` be the identity on the strip. These are the lifts
+of a smooth isotopy of the closed annulus $`(\mathbb{R} / \mathbb{Z}) \times [0, 1]` from the
 identity through orientation-preserving diffeomorphisms preserving each boundary circle. Only the
-endpoint `h_1` is assumed to preserve the area form `dx ∧ dy` on the strip. If `h_1` moves the
-lower boundary line strictly to the left and the upper one strictly to the right, then `h_1` has
-two fixed points in the fundamental domain `[0, 1) × (0, 1)` of the interior of the annulus
-(`TauCeti.exists_ne_fixedPoints_of_isotopy_of_det_pos`), and these are distinct points of the
-annulus.
+endpoint $`h_1` is assumed to preserve the area form $`dx \land dy` on the strip. If $`h_1` moves
+the lower boundary line strictly to the left and the upper one strictly to the right, then $`h_1`
+has two fixed points in the fundamental domain $`[0, 1) \times (0, 1)` of the interior of the
+annulus ({forward}`TauCeti.exists_ne_fixedPoints_of_isotopy_of_det_pos`), and these are distinct
+points of the annulus.
 
 The proof makes the isotopy area preserving. The Moser correction of the isotopy
-(`TauCeti.exists_det_fderiv_comp_eq_one_of_bijOn`) gives `C³` diffeomorphisms `ψ_t` of the plane,
-jointly `C³` with their inverses, commuting with the deck translation and preserving the strip and
-both boundary lines, such that every `k_t = h_t ∘ ψ_t` preserves `dx ∧ dy` on the strip. Since
-`h_0` is the identity on the strip, which has unique derivatives, `h_0` preserves area there, as
-`h_1` does; so `ψ_0` and `ψ_1` are the identity on the strip. Hence `k_t` is an area-preserving
-isotopy with `k_0 = id` and `k_1 = h_1` on the strip, and the theorem for area-preserving isotopies
-(`TauCeti.exists_ne_fixedPoints_of_isotopy`) gives the two fixed points. Since `h_t` and `ψ_t` map
-each boundary line into itself, so does `k_t`; as `k_t` commutes with the deck translation, it maps
-each boundary line onto itself (`TauCeti.image_setOf_snd_eq_of_apply_add`).
+({name}`TauCeti.exists_det_fderiv_comp_eq_one_of_bijOn`) gives $`C^3` diffeomorphisms $`\psi_t` of
+the plane, jointly $`C^3` with their inverses, commuting with the deck translation and preserving
+the strip and both boundary lines, such that every $`k_t = h_t \circ \psi_t` preserves
+$`dx \land dy` on the strip. Since $`h_0` is the identity on the strip, which has unique
+derivatives, $`h_0` preserves area there, as $`h_1` does; so $`\psi_0` and $`\psi_1` are the
+identity on the strip. Hence $`k_t` is an area-preserving isotopy with $`k_0 = id` and $`k_1 = h_1`
+on the strip, and the theorem for area-preserving isotopies
+({name}`TauCeti.exists_ne_fixedPoints_of_isotopy`) gives the two fixed points. Since $`h_t` and
+$`\psi_t` map each boundary line into itself, so does $`k_t`; as $`k_t` commutes with the deck
+translation, it maps each boundary line onto itself
+({name}`TauCeti.image_setOf_snd_eq_of_apply_add`).
 
-For a Poincaré–Birkhoff lift `F` for the standard area form `dx ∧ dy`
-(`TauCeti.IsPoincareBirkhoffLift`), it is enough that `h_1` agrees with `F` on the strip: the
-derivatives of `h_1` and `F` then agree on the closed strip, which has unique derivatives, so `h_1`
-preserves area there. For a Poincaré–Birkhoff lift `F` for an arbitrary density `ρ`, the density
-may be taken smooth on the whole plane, `1`-periodic in `x` and bounded below by a positive constant
-(`TauCeti.IsPoincareBirkhoffLift.exists_contDiff_density`). Its density normalization `Φ` is then a
-diffeomorphism of the whole plane (`TauCeti.stripDensityNormalizationHomeomorph`) commuting with the
-deck translation, mapping the strip onto itself and each boundary line onto itself, so the
-conjugates `Φ ∘ h_t ∘ Φ⁻¹` form a smooth isotopy of the same kind, from the identity to the
-Poincaré–Birkhoff lift `Φ ∘ F ∘ Φ⁻¹` for `dx ∧ dy`
-(`TauCeti.IsPoincareBirkhoffLift.isPoincareBirkhoffLift_one_conj`). Its two fixed points in
-`[0, 1) × (0, 1)` are the images under `Φ` of two fixed points of `F` there
-(`TauCeti.IsPoincareBirkhoffLift.exists_ne_fixedPoints_of_isotopy`). No intermediate map of the
-isotopy needs to preserve area, and the isotopy need not be Hamiltonian.
+For a Poincaré–Birkhoff lift $`F` for the standard area form $`dx \land dy`
+({name}`TauCeti.IsPoincareBirkhoffLift`), it is enough that $`h_1` agrees with $`F` on the strip:
+the derivatives of $`h_1` and $`F` then agree on the closed strip, which has unique derivatives, so
+$`h_1` preserves area there. For a Poincaré–Birkhoff lift $`F` for an arbitrary density $`\rho`, the
+density may be taken smooth on the whole plane, $`1`-periodic in $`x` and bounded below by a
+positive constant ({name}`TauCeti.IsPoincareBirkhoffLift.exists_contDiff_density`). Its density
+normalization $`\Phi` is then a diffeomorphism of the whole plane
+({name}`TauCeti.stripDensityNormalizationHomeomorph`) commuting with the deck translation, mapping
+the strip onto itself and each boundary line onto itself, so the conjugates
+$`\Phi \circ h_t \circ \Phi^{-1}` form a smooth isotopy of the same kind, from the identity to the
+Poincaré–Birkhoff lift $`\Phi \circ F \circ \Phi^{-1}` for $`dx \land dy`
+({name}`TauCeti.IsPoincareBirkhoffLift.isPoincareBirkhoffLift_one_conj`). Its two fixed points in
+$`[0, 1) \times (0, 1)` are the images under $`\Phi` of two fixed points of $`F` there
+({forward}`TauCeti.IsPoincareBirkhoffLift.exists_ne_fixedPoints_of_isotopy`). No intermediate map of
+the isotopy needs to preserve area, and the isotopy need not be Hamiltonian.
 
 ## Main results
 
-* `TauCeti.exists_ne_fixedPoints_of_isotopy_of_det_pos`: the time-one map of a smooth isotopy of
-  the annulus from the identity, area preserving at time one and displacing the boundary circles
-  strictly in opposite directions, has two fixed points in `[0, 1) × (0, 1)`.
-* `TauCeti.IsPoincareBirkhoffLift.exists_ne_fixedPoints_of_isotopy`: a Poincaré–Birkhoff lift for
-  a density `ρ`, smooth, positive and `1`-periodic on the closed strip, which is the time-one
-  map, on the strip, of such an isotopy has two fixed points in `[0, 1) × (0, 1)`.
+* {forward}`TauCeti.exists_ne_fixedPoints_of_isotopy_of_det_pos`: the time-one map of a smooth
+  isotopy of the annulus from the identity, area preserving at time one and displacing the boundary
+  circles strictly in opposite directions, has two fixed points in $`[0, 1) \times (0, 1)`.
+* {forward}`TauCeti.IsPoincareBirkhoffLift.exists_ne_fixedPoints_of_isotopy`: a Poincaré–Birkhoff
+  lift for a density $`\rho`, smooth, positive and $`1`-periodic on the closed strip, which is the
+  time-one map, on the strip, of such an isotopy has two fixed points in $`[0, 1) \times (0, 1)`.
 
 ## References
 
 * C. Conley and E. Zehnder, *The Birkhoff–Lewis fixed point theorem and a conjecture of
   V. I. Arnold*, Invent. Math. 73 (1983), 33–49.
-* J. Moser, *On the volume elements on a manifold*, Trans. Amer. Math. Soc. 120 (1965),
+* J. Moser, _On the volume elements on a manifold_, Trans. Amer. Math. Soc. 120 (1965),
   286–294.
-* P. Le Calvez and J. Wang, *Some remarks on the Poincaré–Birkhoff theorem*, Proc. Amer. Math.
+* P. Le Calvez and J. Wang, _Some remarks on the Poincaré–Birkhoff theorem_, Proc. Amer. Math.
   Soc. 138 (2010), 703–715, Theorem 1.
 -/
 
@@ -80,16 +87,17 @@ namespace TauCeti
 
 variable {h : ℝ → ℝ × ℝ ≃ₜ ℝ × ℝ}
 
-/-- **Two fixed points of the time-one map of a smooth isotopy of the annulus.** Let `t ↦ h_t` be
-homeomorphisms of the plane, jointly `C⁴` in `(t, p)`, with `C³` inverses for `t ∈ [0, 1]`, and
-commuting with the deck translation `(x, y) ↦ (x + 1, y)`. For `t ∈ [0, 1]`, let `h_t` map the
-strip `ℝ × [0, 1]` onto itself and each of its boundary lines into itself, with positive Jacobian
-determinant on the strip, and let `h_0` be the identity on the strip. These are the lifts of a
-smooth isotopy of the closed annulus from the identity through orientation-preserving
-diffeomorphisms preserving each boundary circle. If `h_1` preserves the area form `dx ∧ dy` on the
-strip, and moves the lower boundary line strictly to the left and the upper one strictly to the
-right, then `h_1` has two fixed points in `[0, 1) × (0, 1)`, distinct points of the annulus. The
-maps `h_t`, `0 < t < 1`, need not preserve area. -/
+/-- *Two fixed points of the time-one map of a smooth isotopy of the annulus.* Let $`t \mapsto h_t`
+be homeomorphisms of the plane, jointly $`C^4` in $`(t, p)`, with $`C^3` inverses for
+$`t \in [0, 1]`, and commuting with the deck translation $`(x, y) \mapsto (x + 1, y)`. For
+$`t \in [0, 1]`, let $`h_t` map the strip $`\mathbb{R} \times [0, 1]` onto itself and each of its
+boundary lines into itself, with positive Jacobian determinant on the strip, and let $`h_0` be the
+identity on the strip. These are the lifts of a smooth isotopy of the closed annulus from the
+identity through orientation-preserving diffeomorphisms preserving each boundary circle. If $`h_1`
+preserves the area form $`dx \land dy` on the strip, and moves the lower boundary line strictly to
+the left and the upper one strictly to the right, then $`h_1` has two fixed points in
+$`[0, 1) \times (0, 1)`, distinct points of the annulus. The maps $`h_t`, $`0 < t < 1`, need not
+preserve area. -/
 theorem exists_ne_fixedPoints_of_isotopy_of_det_pos
     (hh : ContDiff ℝ 4 (uncurry fun t ↦ ⇑(h t)))
     (hhs : ∀ t ∈ Icc (0 : ℝ) 1, ContDiff ℝ 3 (h t).symm)
@@ -152,8 +160,8 @@ theorem exists_ne_fixedPoints_of_isotopy_of_det_pos
     ⟨mem_univ _, Ioo_subset_Icc_self hp.2⟩
   exact ⟨p, hp, q, hq, hpq, (hk1 (hmem hp)).symm.trans hpk, (hk1 (hmem hq)).symm.trans hqk⟩
 
-/-- The case of the standard area form `dx ∧ dy` of
-`TauCeti.IsPoincareBirkhoffLift.exists_ne_fixedPoints_of_isotopy`. -/
+/-- The case of the standard area form $`dx \land dy` of
+{forward}`TauCeti.IsPoincareBirkhoffLift.exists_ne_fixedPoints_of_isotopy`. -/
 private theorem exists_ne_fixedPoints_of_isotopy_of_density_one
     {F : OpenPartialHomeomorph (ℝ × ℝ) (ℝ × ℝ)} (hF : IsPoincareBirkhoffLift (fun _ ↦ 1) F)
     (hh : ContDiff ℝ 4 (uncurry fun t ↦ ⇑(h t)))
@@ -190,7 +198,7 @@ section Conj
 variable {ρ : ℝ × ℝ → ℝ} {c : ℝ} {hρ₁ : ContDiff ℝ 1 ρ}
   {hper : ∀ x, ∀ y ∈ Icc (0 : ℝ) 1, ρ (x + 1, y) = ρ (x, y)} {hc : 0 < c} {hle : ∀ p, c ≤ ρ p}
 
-/-- The conjugate `Φ ∘ h_t ∘ Φ⁻¹` of a family of homeomorphisms of the plane. -/
+/-- The conjugate $`\Phi \circ h_t \circ \Phi^{-1}` of a family of homeomorphisms of the plane. -/
 private def conjIsotopy (Φ : ℝ × ℝ ≃ₜ ℝ × ℝ) (h : ℝ → ℝ × ℝ ≃ₜ ℝ × ℝ) (t : ℝ) :
     ℝ × ℝ ≃ₜ ℝ × ℝ :=
   (Φ.symm.trans (h t)).trans Φ
@@ -205,9 +213,9 @@ private theorem coe_conjIsotopy_symm (Φ : ℝ × ℝ ≃ₜ ℝ × ℝ) (t : �
   funext p
   simp [conjIsotopy]
 
-/-- Conjugating by the density normalization `Φ` of a `C⁴` density, `1`-periodic in `x` on the
-plane and bounded below, keeps an isotopy jointly `C⁴`, with `C³` inverses, and commuting with the
-deck translation. -/
+/-- Conjugating by the density normalization $`\Phi` of a $`C^4` density, $`1`-periodic in $`x` on
+the plane and bounded below, keeps an isotopy jointly $`C^4`, with $`C^3` inverses, and commuting
+with the deck translation. -/
 private theorem conjIsotopy_contDiff_add_fst (hρ : ContDiff ℝ 4 ρ)
     (hper' : ∀ x y, ρ (x + 1, y) = ρ (x, y)) (hh : ContDiff ℝ 4 (uncurry fun t ↦ ⇑(h t)))
     (hhs : ∀ t ∈ Icc (0 : ℝ) 1, ContDiff ℝ 3 (h t).symm)
@@ -233,7 +241,7 @@ private theorem conjIsotopy_contDiff_add_fst (hρ : ContDiff ℝ 4 ρ)
       coe_stripDensityNormalizationHomeomorph, stripDensityNormalization_add_fst_of_forall hcρ
         hper' (annulusArea_ne_zero_of_forall_le hcρ hc hle)]
 
-/-- Conjugating by the density normalization `Φ` of a density bounded below keeps an isotopy
+/-- Conjugating by the density normalization $`\Phi` of a density bounded below keeps an isotopy
 mapping the strip onto itself and each boundary line into itself, with positive Jacobian on the
 strip, and starting at the identity on the strip. -/
 private theorem conjIsotopy_strip (hh : ContDiff ℝ 4 (uncurry fun t ↦ ⇑(h t)))
@@ -280,14 +288,14 @@ private theorem conjIsotopy_strip (hh : ContDiff ℝ 4 (uncurry fun t ↦ ⇑(h 
 
 end Conj
 
-/-- **Two fixed points of a Poincaré–Birkhoff lift isotopic to the identity.** Let `F` be a
-Poincaré–Birkhoff lift for a density `ρ`. Suppose that on the strip `F` is the time-one map of a
-smooth isotopy of the annulus from the identity: homeomorphisms `h_t` of the plane, jointly `C⁴` in
-`(t, p)`, with `C³` inverses for `t ∈ [0, 1]`, commuting with the deck translation, which for
-`t ∈ [0, 1]` map the strip onto itself and each of its boundary lines into itself, with positive
-Jacobian determinant on the strip, with `h_0` the identity and `h_1 = F` on the strip. Then `F` has
-two fixed points in `[0, 1) × (0, 1)`, distinct points of the annulus. The maps `h_t`,
-`0 < t < 1`, need not preserve `ρ dx ∧ dy`. -/
+/-- *Two fixed points of a Poincaré–Birkhoff lift isotopic to the identity.* Let {lean}`F` be a
+Poincaré–Birkhoff lift for a density {lean}`ρ`. Suppose that on the strip {lean}`F` is the time-one
+map of a smooth isotopy of the annulus from the identity: homeomorphisms $`h_t` of the plane,
+jointly $`C^4` in $`(t, p)`, with $`C^3` inverses for $`t \in [0, 1]`, commuting with the deck
+translation, which for $`t \in [0, 1]` map the strip onto itself and each of its boundary lines into
+itself, with positive Jacobian determinant on the strip, with $`h_0` the identity and $`h_1 = F` on
+the strip. Then {lean}`F` has two fixed points in $`[0, 1) \times (0, 1)`, distinct points of the
+annulus. The maps $`h_t`, $`0 < t < 1`, need not preserve $`\rho dx \land dy`. -/
 theorem IsPoincareBirkhoffLift.exists_ne_fixedPoints_of_isotopy {ρ : ℝ × ℝ → ℝ}
     {F : OpenPartialHomeomorph (ℝ × ℝ) (ℝ × ℝ)} (hF : IsPoincareBirkhoffLift ρ F)
     (hh : ContDiff ℝ 4 (uncurry fun t ↦ ⇑(h t)))

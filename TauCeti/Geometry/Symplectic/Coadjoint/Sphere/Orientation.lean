@@ -8,64 +8,72 @@ module
 public import TauCeti.Geometry.Symplectic.Coadjoint.Sphere.DoubleCover
 public import TauCeti.Geometry.Symplectic.Manifold.Orientation
 public import TauCeti.Geometry.Symplectic.Manifold.Rescale
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Kirillov–Kostant–Souriau orientation of the coadjoint spheres
 
-The Kirillov–Kostant–Souriau form `ω_ν` of a coadjoint orbit is symplectic
-(`Module.Dual.isSymplectic_coadjointOrbitForm`), so the orbit carries its own orientation, the
-symplectic orientation of `ω_ν` (`TauCeti.SmoothTwoForm.IsNondegenerate.orientation`), in which
-KKS areas are measured. This file computes this orientation and the KKS area for the coadjoint
-orbits of `SO(3)` and `SU(2)`, the spheres, where the area turns out to be `4π |r|` for the orbit
-of radius `|r|`.
+The Kirillov–Kostant–Souriau form $`\omega_{\nu}` of a coadjoint orbit is symplectic
+({name}`Module.Dual.isSymplectic_coadjointOrbitForm`), so the orbit carries its own orientation, the
+symplectic orientation of $`\omega_{\nu}`
+({name}`TauCeti.SmoothTwoForm.IsNondegenerate.orientation`), in which KKS areas are measured. This
+file computes this orientation and the KKS area for the coadjoint orbits of $`\operatorname{SO}(3)`
+and $`\operatorname{SU}(2)`, the spheres, where the area turns out to be $`4\pi |r|` for the orbit
+of radius $`|r|`.
 
-On the unit sphere `S² ⊂ ℝ³` with area form `σ_x(v, w) = x ⬝ (v × w)` (`TauCeti.sphereAreaForm`),
-a smooth map onto `S²` pulling `r σ` back to a nondegenerate form `τ` preserves or reverses
-orientation, from the symplectic orientation of `τ` to the outward-normal orientation, according to
-the sign of `r`
-(`TauCeti.SmoothTwoForm.IsNondegenerate.isOrientationPreservingAt_orientation_sphereOrientation`,
-`TauCeti.SmoothTwoForm.IsNondegenerate.isOrientationReversingAt_orientation_sphereOrientation`);
-when it is a diffeomorphism, `τ` has area `4π |r|` for its own orientation
-(`integralTopForm_orientation_of_mpullback_smul_sphereAreaForm`, in the namespace
-`TauCeti.SmoothTwoForm.IsNondegenerate`). This file applies these facts to the coadjoint orbits.
+On the unit sphere $`S^2 \subset \mathbb{R}^3` with area form
+$`\sigma_x(v, w) = x \cdot (v \times w)` ({name}`TauCeti.sphereAreaForm`), a smooth map onto $`S^2`
+pulling $`r \sigma` back to a nondegenerate form $`\tau` preserves or reverses orientation, from the
+symplectic orientation of $`\tau` to the outward-normal orientation, according to the sign of $`r`
+({name}`TauCeti.SmoothTwoForm.IsNondegenerate.isOrientationPreservingAt_orientation_sphereOrientation`,
+{name}`TauCeti.SmoothTwoForm.IsNondegenerate.isOrientationReversingAt_orientation_sphereOrientation`);
+when it is a diffeomorphism, $`\tau` has area $`4\pi |r|` for its own orientation
+({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.integralTopForm_orientation_of_mpullback_smul_sphereAreaForm)}`integralTopForm_orientation_of_mpullback_smul_sphereAreaForm`,
+in the namespace {name}`TauCeti.SmoothTwoForm.IsNondegenerate`). This file applies these facts to
+the coadjoint orbits.
 
-For `SO(3)`, identify the dual of its Lie algebra with `ℝ³`, the vector `m` giving `ν_m`
-(`TauCeti.specialOrthogonalThreeDualEquiv`). For `r ≠ 0` and a unit vector `x₀`, the map
-`[g] ↦ g x₀` is a symplectomorphism from the coadjoint orbit of `ν_(r x₀)` onto `(S², r σ)`
-(`TauCeti.mpullback_coadjointOrbitSphereDiffeomorph_smul_sphereAreaForm`). Hence:
+For $`\operatorname{SO}(3)`, identify the dual of its Lie algebra with $`\mathbb{R}^3`, the vector
+$`m` giving $`\nu_m` ({name}`TauCeti.specialOrthogonalThreeDualEquiv`). For $`r \ne 0` and a unit
+vector $`x_0`, the map $`[g] \mapsto g x_0` is a symplectomorphism from the coadjoint orbit of
+$`\nu_{r x_0}` onto $`(S^2, r \sigma)`
+({name}`TauCeti.mpullback_coadjointOrbitSphereDiffeomorph_smul_sphereAreaForm`). Hence:
 
-* it carries the KKS orientation to the outward-normal orientation when `r > 0`, and to the
-  opposite orientation when `r < 0`
-  (`TauCeti.isOrientationPreservingAt_orientation_coadjointOrbitSphereDiffeomorph`,
-  `TauCeti.isOrientationReversingAt_orientation_coadjointOrbitSphereDiffeomorph`): a negative
-  label `ν_(r x₀)`, `r < 0`, is the point `ν_(|r| (-x₀))` of the sphere of radius `|r|`;
-* the KKS area of the orbit, for the KKS orientation, is `4π |r|`, never a negative number
-  (`integralTopForm_orientation_coadjointOrbitForm_specialOrthogonalThreeDualEquiv_smul`);
-* if the invariant inner product `B` of the Lie algebra is `c > 0` times the dot product of the
-  rotation axes, the covector `B(r Z, ·)` of `r` times the generator `Z` of the rotations about
-  `x₀` is `ν_(c r x₀)`, of radius `c |r|`, and its orbit has KKS area `4π c |r|`
-  (`TauCeti.integralTopForm_orientation_coadjointOrbitForm_of_apply_eq_mul_dotProduct`).
+* it carries the KKS orientation to the outward-normal orientation when $`r > 0`, and to the
+  opposite orientation when $`r < 0`
+  ({forward}`TauCeti.isOrientationPreservingAt_orientation_coadjointOrbitSphereDiffeomorph`,
+  {forward}`TauCeti.isOrientationReversingAt_orientation_coadjointOrbitSphereDiffeomorph`): a
+  negative label $`\nu_{r x_0}`, $`r < 0`, is the point $`\nu_{|r| (-x_0)}` of the sphere of radius
+  $`|r|`;
+* the KKS area of the orbit, for the KKS orientation, is $`4\pi |r|`, never a negative number
+  ({forward (full := TauCeti.integralTopForm_orientation_coadjointOrbitForm_specialOrthogonalThreeDualEquiv_smul)}`integralTopForm_orientation_coadjointOrbitForm_specialOrthogonalThreeDualEquiv_smul`);
+* if the invariant inner product $`B` of the Lie algebra is $`c > 0` times the dot product of the
+  rotation axes, the covector $`B(r Z, \cdot)` of $`r` times the generator $`Z` of the rotations
+  about $`x_0` is $`\nu_{c r x_0}`, of radius $`c |r|`, and its orbit has KKS area $`4\pi c |r|`
+  ({forward}`TauCeti.integralTopForm_orientation_coadjointOrbitForm_of_apply_eq_mul_dotProduct`).
 
-The coadjoint orbits of `SU(2)` through `ν_(r x₀) ∘ dφ`, for the double cover
-`φ : SU(2) → SO(3)`, are the same spheres (`TauCeti.SU2.coadjointOrbitSphereDiffeomorph`), with the
-same orientations and the same KKS area `4π |r|`
-(`integralTopForm_orientation_coadjointOrbitForm_comp_groupLieAlgebraMap_toSO3`, in the namespace
-`TauCeti.SU2`).
+The coadjoint orbits of $`\operatorname{SU}(2)` through $`\nu_{r x_0} \circ d\varphi`, for the
+double cover $`\varphi : \operatorname{SU}(2) \to \operatorname{SO}(3)`, are the same spheres
+({name}`TauCeti.SU2.coadjointOrbitSphereDiffeomorph`), with the same orientations and the same KKS
+area $`4\pi |r|`
+({forward (full := TauCeti.SU2.integralTopForm_orientation_coadjointOrbitForm_comp_groupLieAlgebraMap_toSO3)}`integralTopForm_orientation_coadjointOrbitForm_comp_groupLieAlgebraMap_toSO3`,
+in the namespace {name}`TauCeti.SU2`).
 
 ## Main results
 
-* `integralTopForm_orientation_coadjointOrbitForm_specialOrthogonalThreeDualEquiv_smul`, in the
-  namespace `TauCeti`: the KKS area of a coadjoint orbit of `SO(3)` for its KKS orientation is
-  `4π |r|`.
-* `integralTopForm_orientation_coadjointOrbitForm_comp_groupLieAlgebraMap_toSO3`, in the namespace
-  `TauCeti.SU2`: the same for `SU(2)`.
+* {forward (full := TauCeti.integralTopForm_orientation_coadjointOrbitForm_specialOrthogonalThreeDualEquiv_smul)}`integralTopForm_orientation_coadjointOrbitForm_specialOrthogonalThreeDualEquiv_smul`,
+  in the namespace TauCeti: the KKS area of a coadjoint orbit of $`\operatorname{SO}(3)` for its KKS
+  orientation is $`4\pi |r|`.
+* {forward (full := TauCeti.SU2.integralTopForm_orientation_coadjointOrbitForm_comp_groupLieAlgebraMap_toSO3)}`integralTopForm_orientation_coadjointOrbitForm_comp_groupLieAlgebraMap_toSO3`,
+  in the namespace {name}`TauCeti.SU2`: the same for $`\operatorname{SU}(2)`.
 
 ## References
 
-* A. A. Kirillov, *Lectures on the Orbit Method*, Graduate Studies in Mathematics 64, AMS, 2004,
+* A. A. Kirillov, _Lectures on the Orbit Method_, Graduate Studies in Mathematics 64, AMS, 2004,
   Section 1.2.
-* J. E. Marsden, T. S. Ratiu, *Introduction to Mechanics and Symmetry*, second edition, Springer,
-  1999, Sections 14.2 and 14.6 (the coadjoint orbits of `SO(3)` and their KKS form).
+* J. E. Marsden, T. S. Ratiu, _Introduction to Mechanics and Symmetry_, second edition, Springer,
+  1999, Sections 14.2 and 14.6 (the coadjoint orbits of $`\operatorname{SO}(3)` and their KKS form).
 -/
 
 public section
@@ -91,7 +99,7 @@ local notation "o_S²" =>
   Orientation.sphereOrientation
     (Module.Basis.orientation (OrthonormalBasis.toBasis (EuclideanSpace.basisFun (Fin 3) ℝ)))
 
-/-! ### The coadjoint orbits of `SO(3)` -/
+/-! ### The coadjoint orbits of $`\operatorname{SO}(3)` -/
 
 /-- The rotation group `SO(3)`. -/
 local notation "SO₃" => Matrix.specialOrthogonalGroup (Fin 3) ℝ
@@ -106,9 +114,9 @@ section SpecialOrthogonal
 
 variable {r : ℝ} (hr : r ≠ 0) (x₀ : S²)
 
-/-- **The KKS orientation of a coadjoint sphere of `SO(3)` for `r > 0`.** The diffeomorphism
-`[g] ↦ g x₀` from the coadjoint orbit of `ν_(r x₀)` onto `S²` carries the KKS orientation to the
-outward-normal orientation. -/
+/-- *The KKS orientation of a coadjoint sphere of $`\operatorname{SO}(3)` for $`r > 0`.* The
+diffeomorphism $`[g] \mapsto g x_0` from the coadjoint orbit of $`\nu_{r x_0}` onto $`S^2` carries
+the KKS orientation to the outward-normal orientation. -/
 theorem isOrientationPreservingAt_orientation_coadjointOrbitSphereDiffeomorph (hr₀ : 0 < r)
     (h2 : finrank ℝ (Subgroup.QuotientModelSpace I₃
       (Stab (specialOrthogonalThreeDualEquiv (r • ofLp (x₀ : ℝ³))))) = 2)
@@ -119,9 +127,9 @@ theorem isOrientationPreservingAt_orientation_coadjointOrbitSphereDiffeomorph (h
   SmoothTwoForm.IsNondegenerate.isOrientationPreservingAt_orientation_sphereOrientation _ h2 _ hr₀
     (mpullback_coadjointOrbitSphereDiffeomorph_smul_sphereAreaForm hr₀.ne' x₀) y
 
-/-- **The KKS orientation of a coadjoint sphere of `SO(3)` for `r < 0`.** The diffeomorphism
-`[g] ↦ g x₀` from the coadjoint orbit of `ν_(r x₀)` onto `S²` reverses orientation from the KKS
-orientation to the outward-normal orientation. -/
+/-- *The KKS orientation of a coadjoint sphere of $`\operatorname{SO}(3)` for $`r < 0`.* The
+diffeomorphism $`[g] \mapsto g x_0` from the coadjoint orbit of $`\nu_{r x_0}` onto $`S^2` reverses
+orientation from the KKS orientation to the outward-normal orientation. -/
 theorem isOrientationReversingAt_orientation_coadjointOrbitSphereDiffeomorph (hr₀ : r < 0)
     (h2 : finrank ℝ (Subgroup.QuotientModelSpace I₃
       (Stab (specialOrthogonalThreeDualEquiv (r • ofLp (x₀ : ℝ³))))) = 2)
@@ -133,11 +141,11 @@ theorem isOrientationReversingAt_orientation_coadjointOrbitSphereDiffeomorph (hr
     (mpullback_coadjointOrbitSphereDiffeomorph_smul_sphereAreaForm hr₀.ne x₀) y
 
 include hr in
-/-- **The KKS area of a coadjoint sphere of `SO(3)` is `4π |r|`.** For `r ≠ 0`, the KKS form of
-`ν_(r x₀)` integrates to `4π |r|` over its coadjoint orbit, oriented by the KKS form itself. For
-`r < 0` this orbit is the sphere of radius `|r|` through `ν_(|r| (-x₀))`, and its area is
-positive, unlike the signed integral `4π r` for the orientation pulled back from `S²`
-(`TauCeti.integralTopForm_coadjointOrbitForm_specialOrthogonalThreeDualEquiv_smul`). -/
+/-- *The KKS area of a coadjoint sphere of $`\operatorname{SO}(3)` is $`4\pi |r|`.* For $`r \ne 0`,
+the KKS form of $`\nu_{r x_0}` integrates to $`4\pi |r|` over its coadjoint orbit, oriented by the
+KKS form itself. For $`r < 0` this orbit is the sphere of radius $`|r|` through $`\nu_{|r| (-x_0)}`,
+and its area is positive, unlike the signed integral $`4\pi r` for the orientation pulled back from
+$`S^2` ({name}`TauCeti.integralTopForm_coadjointOrbitForm_specialOrthogonalThreeDualEquiv_smul`). -/
 theorem integralTopForm_orientation_coadjointOrbitForm_specialOrthogonalThreeDualEquiv_smul
     (h2 : finrank ℝ (Subgroup.QuotientModelSpace I₃
       (Stab (specialOrthogonalThreeDualEquiv (r • ofLp (x₀ : ℝ³))))) = 2) :
@@ -151,12 +159,13 @@ theorem integralTopForm_orientation_coadjointOrbitForm_specialOrthogonalThreeDua
     (mpullback_coadjointOrbitSphereDiffeomorph_smul_sphereAreaForm hr x₀)
 
 include hr in
-/-- **The KKS area for a rescaled invariant inner product.** Let the invariant inner product `B` of
-the Lie algebra of `SO(3)` be `c > 0` times the dot product of the rotation axes,
-`B(ξ, η) = c (u ⬝ v)` when `ξ` and `η` generate the rotations `u ⨯₃ ·` and `v ⨯₃ ·`, and let
-`ν = B(r Z, ·)` be the covector of `r` times the generator `Z` of the rotations about `x₀`. Then
-`ν = ν_(c r x₀)` has radius `c |r|`, and for `r ≠ 0` its KKS form integrates to `4π c |r|` over its
-coadjoint orbit, oriented by the KKS form. -/
+/-- *The KKS area for a rescaled invariant inner product.* Let the invariant inner product $`B` of
+the Lie algebra of $`\operatorname{SO}(3)` be $`c > 0` times the dot product of the rotation axes,
+$`B(\xi, \eta) = c (u \cdot v)` when $`\xi` and $`\eta` generate the rotations $`u \times_3 \cdot`
+and $`v \times_3 \cdot`, and let $`\nu = B(r Z, \cdot)` be the covector of {lean}`r` times the
+generator $`Z` of the rotations about {lean}`x₀`. Then $`\nu = \nu_{c r x_0}` has radius $`c |r|`,
+and for $`r \ne 0` its KKS form integrates to $`4\pi c |r|` over its coadjoint orbit, oriented by
+the KKS form. -/
 theorem integralTopForm_orientation_coadjointOrbitForm_of_apply_eq_mul_dotProduct {c : ℝ}
     (hc : 0 < c) {ν : Dual ℝ (GroupLieAlgebra I₃ SO₃)}
     (hν : ∀ ξ, ν ξ = c * ((r • ofLp (x₀ : ℝ³)) ⬝ᵥ
@@ -175,7 +184,7 @@ theorem integralTopForm_orientation_coadjointOrbitForm_of_apply_eq_mul_dotProduc
 
 end SpecialOrthogonal
 
-/-! ### The coadjoint orbits of `SU(2)` -/
+/-! ### The coadjoint orbits of $`\operatorname{SU}(2)` -/
 
 namespace SU2
 
@@ -190,9 +199,10 @@ local notation "Stab₂" => Representation.stabilizer (Lie.coadjointRepresentati
 
 variable {r : ℝ} (hr : r ≠ 0) (x₀ : S²)
 
-/-- **The KKS orientation of a coadjoint sphere of `SU(2)` for `r > 0`.** The diffeomorphism
-`[g] ↦ φ(g) x₀` from the coadjoint orbit of `ν_(r x₀) ∘ dφ` onto `S²` carries the KKS orientation
-to the outward-normal orientation. -/
+/-- *The KKS orientation of a coadjoint sphere of $`\operatorname{SU}(2)` for $`r > 0`.* The
+diffeomorphism $`[g] \mapsto \varphi(g) x_0` from the coadjoint orbit of
+$`\nu_{r x_0} \circ d\varphi` onto $`S^2` carries the KKS orientation to the outward-normal
+orientation. -/
 theorem isOrientationPreservingAt_orientation_coadjointOrbitSphereDiffeomorph (hr₀ : 0 < r)
     (h2 : finrank ℝ (Subgroup.QuotientModelSpace I₂
       (Stab₂ ((specialOrthogonalThreeDualEquiv (r • ofLp (x₀ : ℝ³))).comp dφ))) = 2)
@@ -205,9 +215,10 @@ theorem isOrientationPreservingAt_orientation_coadjointOrbitSphereDiffeomorph (h
   SmoothTwoForm.IsNondegenerate.isOrientationPreservingAt_orientation_sphereOrientation _ h2 _ hr₀
     (mpullback_coadjointOrbitSphereDiffeomorph_smul_sphereAreaForm hr₀.ne' x₀) y
 
-/-- **The KKS orientation of a coadjoint sphere of `SU(2)` for `r < 0`.** The diffeomorphism
-`[g] ↦ φ(g) x₀` from the coadjoint orbit of `ν_(r x₀) ∘ dφ` onto `S²` reverses orientation from
-the KKS orientation to the outward-normal orientation. -/
+/-- *The KKS orientation of a coadjoint sphere of $`\operatorname{SU}(2)` for $`r < 0`.* The
+diffeomorphism $`[g] \mapsto \varphi(g) x_0` from the coadjoint orbit of
+$`\nu_{r x_0} \circ d\varphi` onto $`S^2` reverses orientation from the KKS orientation to the
+outward-normal orientation. -/
 theorem isOrientationReversingAt_orientation_coadjointOrbitSphereDiffeomorph (hr₀ : r < 0)
     (h2 : finrank ℝ (Subgroup.QuotientModelSpace I₂
       (Stab₂ ((specialOrthogonalThreeDualEquiv (r • ofLp (x₀ : ℝ³))).comp dφ))) = 2)
@@ -221,11 +232,12 @@ theorem isOrientationReversingAt_orientation_coadjointOrbitSphereDiffeomorph (hr
     (mpullback_coadjointOrbitSphereDiffeomorph_smul_sphereAreaForm hr₀.ne x₀) y
 
 include hr in
-/-- **The KKS area of a coadjoint sphere of `SU(2)` is `4π |r|`.** For `r ≠ 0`, the KKS form of
-`ν_(r x₀) ∘ dφ` integrates to `4π |r|` over its coadjoint orbit in `SU(2)`, oriented by the KKS
-form itself: this is the area of the corresponding coadjoint orbit of `SO(3)`
-(`integralTopForm_orientation_coadjointOrbitForm_specialOrthogonalThreeDualEquiv_smul`, in the
-namespace `TauCeti`). -/
+/-- *The KKS area of a coadjoint sphere of $`\operatorname{SU}(2)` is $`4\pi |r|`.* For $`r \ne 0`,
+the KKS form of $`\nu_{r x_0} \circ d\varphi` integrates to $`4\pi |r|` over its coadjoint orbit in
+$`\operatorname{SU}(2)`, oriented by the KKS form itself: this is the area of the corresponding
+coadjoint orbit of $`\operatorname{SO}(3)`
+({name}`integralTopForm_orientation_coadjointOrbitForm_specialOrthogonalThreeDualEquiv_smul`, in the
+namespace TauCeti). -/
 theorem integralTopForm_orientation_coadjointOrbitForm_comp_groupLieAlgebraMap_toSO3
     (h2 : finrank ℝ (Subgroup.QuotientModelSpace I₂
       (Stab₂ ((specialOrthogonalThreeDualEquiv (r • ofLp (x₀ : ℝ³))).comp dφ))) = 2) :

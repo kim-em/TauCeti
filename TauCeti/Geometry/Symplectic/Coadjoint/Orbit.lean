@@ -13,72 +13,89 @@ public import TauCeti.Geometry.Symplectic.Manifold.SymplecticMap
 import TauCeti.Geometry.Symplectic.Coadjoint
 import TauCeti.Geometry.Lie.RightInvariantVectorField
 import TauCeti.Geometry.Symplectic.Hamiltonian.MomentMap.RegularLevel
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Kirillov–Kostant–Souriau form on a homogeneous coadjoint orbit
 
-Let `G` be a real Lie group with finite-dimensional boundaryless model and Lie algebra
-`𝔤 = GroupLieAlgebra I G`, and fix `ν ∈ 𝔤*`. The coset space `G ⧸ G_ν` of its coadjoint
-stabilizer `G_ν = {g | Ad*_g ν = ν}` is a smooth manifold on which `G` acts smoothly by left
-multiplication (`TauCeti.Geometry.Lie.Adjoint.Representation.Coadjoint.Orbit`). This file makes
-`G ⧸ G_ν` a symplectic manifold: the coadjoint orbit of `ν` with its intrinsic homogeneous smooth
-structure, whose points are cosets rather than covectors.
+Let $`G` be a real Lie group with finite-dimensional boundaryless model and Lie algebra
+$`\mathfrak{g} = \operatorname{GroupLieAlgebra}(I, G)`, and fix $`\nu \in \mathfrak{g}^*`. The coset
+space $`G / G_{\nu}` of its coadjoint stabilizer
+$`G_{\nu} = \{g \mid \operatorname{Ad}^*_g \nu = \nu\}` is a smooth manifold on which $`G` acts
+smoothly by left multiplication
+({module}`TauCeti.Geometry.Lie.Adjoint.Representation.Coadjoint.Orbit`). This file makes
+$`G / G_{\nu}` a symplectic manifold: the coadjoint orbit of $`\nu` with its intrinsic homogeneous
+smooth structure, whose points are cosets rather than covectors.
 
-**The KKS form.** The left-invariant Kirillov form `σ_ν` on `G`
-(`Module.Dual.leftInvariantKirillovForm`), with `σ_ν(ξ^L, η^L) = ν ⁅ξ, η⁆` for left-invariant
-vector fields, is closed and invariant under right translation by `G_ν`, and its kernel at `g` is
-the left translate `d(L_g)(𝔤_ν)` of the infinitesimal stabilizer `𝔤_ν = {ξ | ⁅ξ, ν⁆ = 0}`.
-That translate is exactly the kernel of the differential of the projection `π : G → G ⧸ G_ν`
-(`Module.Dual.ker_mfderiv_quotientMk_stabilizer_coadjointRepresentation`): the curves
-`t ↦ g exp (t ξ)` with `ξ ∈ 𝔤_ν` stay in the coset `g G_ν`, and both spaces have the dimension of
-`𝔤_ν`, the Lie algebra of `G_ν`. Hence `σ_ν` is basic for `π` and descends to a unique two-form
-`ω_ν` on `G ⧸ G_ν` with `π^* ω_ν = σ_ν` (`Module.Dual.coadjointOrbitForm`), which is symplectic
-(`Module.Dual.isSymplectic_coadjointOrbitForm`) and invariant under the action of `G`.
+*The KKS form.* The left-invariant Kirillov form $`\sigma_{\nu}` on $`G`
+({name}`Module.Dual.leftInvariantKirillovForm`), with
+$`\sigma_{\nu}(\xi^L, \eta^L) = \nu([\xi, \eta])` for left-invariant vector fields, is closed and
+invariant under right translation by $`G_{\nu}`, and its kernel at $`g` is the left translate
+$`d(L_g)(\mathfrak{g}_{\nu})` of the infinitesimal stabilizer
+$`\mathfrak{g}_{\nu} = \{\xi \mid [\xi, \nu] = 0\}`. That translate is exactly the kernel of the
+differential of the projection $`\pi : G \to G / G_{\nu}`
+({name}`Module.Dual.ker_mfderiv_quotientMk_stabilizer_coadjointRepresentation`): the curves
+$`t \mapsto g \exp(t \xi)` with $`\xi \in \mathfrak{g}_{\nu}` stay in the coset $`g G_{\nu}`, and
+both spaces have the dimension of $`\mathfrak{g}_{\nu}`, the Lie algebra of $`G_{\nu}`. Hence
+$`\sigma_{\nu}` is basic for $`\pi` and descends to a unique two-form $`\omega_{\nu}` on
+$`G / G_{\nu}` with $`\pi^* \omega_{\nu} = \sigma_{\nu}`
+({forward}`Module.Dual.coadjointOrbitForm`), which is symplectic
+({forward}`Module.Dual.isSymplectic_coadjointOrbitForm`) and invariant under the action of $`G`.
 
-**The orbit map.** The injective equivariant map `[g] ↦ Ad*_g ν` (`Representation.orbitMap` of
-the coadjoint representation) is a coadjoint-equivariant moment map of `ω_ν` for the action of `G`
-(`Module.Dual.isEquivariantMomentMap_coadjointOrbitForm`), in the conventions
-`d⟨μ, ξ⟩ = ι_(ξ_O) ω_ν` and `μ (g • x) = Ad*_g (μ x)`. Consequently `ω_ν` takes the defining
+*The orbit map.* The injective equivariant map $`[g] \mapsto \operatorname{Ad}^*_g \nu`
+({name}`Representation.orbitMap` of the coadjoint representation) is a coadjoint-equivariant moment
+map of $`\omega_{\nu}` for the action of $`G`
+({forward}`Module.Dual.isEquivariantMomentMap_coadjointOrbitForm`), in the conventions
+$`d\langle\mu, \xi\rangle = \iota_{\xi_O} \omega_{\nu}` and
+$`\mu(g \cdot x) = \operatorname{Ad}^*_g(\mu(x))`. Consequently $`\omega_{\nu}` takes the defining
 KKS values on generators,
 
-`ω_ν(ξ_O, η_O) = μ ⁅ξ, η⁆` at the point `μ` of the orbit,
+$`\omega_{\nu}(\xi_O, \eta_O) = \mu([\xi, \eta])` at the point $`\mu` of the orbit,
 
-(`Module.Dual.eval₂_coadjointOrbitForm_fundamentalVectorField`), in particular `ν ⁅ξ, η⁆` at the
-coset of the identity (`Module.Dual.eval₂_coadjointOrbitForm_fundamentalVectorField_one`), and the
-differential of the orbit map in the direction `ξ_O` is the infinitesimal coadjoint action. The
-differential of the orbit map is injective at every point
-(`Module.Dual.injective_differential_orbitMap_coadjointRepresentation`), so the orbit map is an
-injective immersion into `𝔤*`. The orbit has dimension `dim 𝔤 - dim 𝔤_ν`, which is even.
+({forward}`Module.Dual.eval₂_coadjointOrbitForm_fundamentalVectorField`), in particular
+$`\nu([\xi, \eta])` at the coset of the identity
+({forward}`Module.Dual.eval₂_coadjointOrbitForm_fundamentalVectorField_one`), and the differential
+of the orbit map in the direction $`\xi_O` is the infinitesimal coadjoint action. The differential
+of the orbit map is injective at every point
+({forward}`Module.Dual.injective_differential_orbitMap_coadjointRepresentation`), so the orbit map
+is an injective immersion into $`\mathfrak{g}^*`. The orbit has dimension
+$`\dim \mathfrak{g} - \dim \mathfrak{g}_{\nu}`, which is even.
 
 ## Main definitions
 
-* `Module.Dual.coadjointOrbitForm ν`: the Kirillov–Kostant–Souriau form on `G ⧸ G_ν`.
+* {forward}`Module.Dual.coadjointOrbitForm` applied to ν: the Kirillov–Kostant–Souriau form on
+  $`G / G_{\nu}`.
 
 ## Main results
 
-* `Module.Dual.isBasic_leftInvariantKirillovForm`: `σ_ν` is basic for `G → G ⧸ G_ν`.
-* `Module.Dual.mpullback_quotientMk_coadjointOrbitForm`, `Module.Dual.eq_coadjointOrbitForm_iff`:
-  `ω_ν` is the unique two-form pulling back to `σ_ν`.
-* `Module.Dual.isSymplectic_coadjointOrbitForm`: `ω_ν` is symplectic.
-* `Module.Dual.mpullback_smul_coadjointOrbitForm`: `G` acts by symplectomorphisms.
-* `Module.Dual.isSymplecticMap_smul_coadjointOrbitForm`: the same, as symplectic maps.
-* `Module.Dual.isEquivariantMomentMap_coadjointOrbitForm`: the orbit map is an equivariant moment
-  map.
-* `Module.Dual.eval₂_coadjointOrbitForm_mfderiv_mulInvariantVectorField`:
-  `ω_ν(dπ ξ^L, dπ η^L) = ν ⁅ξ, η⁆`.
-* `Module.Dual.eval₂_coadjointOrbitForm_fundamentalVectorField`: `ω_ν(ξ_O, η_O) = μ ⁅ξ, η⁆`.
-* `Module.Dual.injective_differential_orbitMap_coadjointRepresentation`: the orbit map is an
-  immersion; `Module.Dual.injective_mfderiv_orbitMap_coadjointRepresentation_components` is the
-  same statement read in a basis of `𝔤`.
-* `Module.Dual.even_finrank_quotientModelSpace`: the orbit has even dimension.
+* {forward}`Module.Dual.isBasic_leftInvariantKirillovForm`: $`\sigma_{\nu}` is basic for
+  $`G \to G / G_{\nu}`.
+* {forward}`Module.Dual.mpullback_quotientMk_coadjointOrbitForm`,
+  {forward}`Module.Dual.eq_coadjointOrbitForm_iff`: $`\omega_{\nu}` is the unique two-form pulling
+  back to $`\sigma_{\nu}`.
+* {forward}`Module.Dual.isSymplectic_coadjointOrbitForm`: $`\omega_{\nu}` is symplectic.
+* {forward}`Module.Dual.mpullback_smul_coadjointOrbitForm`: $`G` acts by symplectomorphisms.
+* {forward}`Module.Dual.isSymplecticMap_smul_coadjointOrbitForm`: the same, as symplectic maps.
+* {forward}`Module.Dual.isEquivariantMomentMap_coadjointOrbitForm`: the orbit map is an equivariant
+  moment map.
+* {forward}`Module.Dual.eval₂_coadjointOrbitForm_mfderiv_mulInvariantVectorField`:
+  $`\omega_{\nu}(d\pi\, \xi^L, d\pi\, \eta^L) = \nu([\xi, \eta])`.
+* {forward}`Module.Dual.eval₂_coadjointOrbitForm_fundamentalVectorField`:
+  $`\omega_{\nu}(\xi_O, \eta_O) = \mu([\xi, \eta])`.
+* {forward}`Module.Dual.injective_differential_orbitMap_coadjointRepresentation`: the orbit map is
+  an immersion; {forward}`Module.Dual.injective_mfderiv_orbitMap_coadjointRepresentation_components`
+  is the same statement read in a basis of $`\mathfrak{g}`.
+* {forward}`Module.Dual.even_finrank_quotientModelSpace`: the orbit has even dimension.
 
 ## References
 
-* A. A. Kirillov, *Lectures on the Orbit Method*, Graduate Studies in Mathematics 64, AMS, 2004,
+* A. A. Kirillov, _Lectures on the Orbit Method_, Graduate Studies in Mathematics 64, AMS, 2004,
   Section 1.2.
-* A. Cannas da Silva, *Lectures on Symplectic Geometry*, Lecture Notes in Mathematics 1764,
+* A. Cannas da Silva, _Lectures on Symplectic Geometry_, Lecture Notes in Mathematics 1764,
   Springer, 2001, Section 22 (coadjoint orbits and their moment maps).
-* J. E. Marsden, T. S. Ratiu, *Introduction to Mechanics and Symmetry*, 2nd ed., Texts in Applied
+* J. E. Marsden, T. S. Ratiu, _Introduction to Mechanics and Symmetry_, 2nd ed., Texts in Applied
   Mathematics 17, Springer, 1999, Chapter 14 (the KKS form and its pullback to the group).
 -/
 
@@ -100,9 +117,10 @@ variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensi
 
 variable (ν)
 
-/-- **A coadjoint orbit has even dimension.** Its dimension `dim 𝔤 - dim 𝔤_ν` is that of the
-algebraic tangent model `𝔤 ⧸ 𝔤_ν`, which carries the nondegenerate alternating form
-`[ξ], [η] ↦ ν ⁅ξ, η⁆`. -/
+/-- *A coadjoint orbit has even dimension.* Its dimension
+$`\dim \mathfrak{g} - \dim \mathfrak{g}_{\nu}` is that of the algebraic tangent model
+$`\mathfrak{g} / \mathfrak{g}_{\nu}`, which carries the nondegenerate alternating form
+$`[\xi], [\eta] \mapsto \nu([\xi, \eta])`. -/
 theorem even_finrank_quotientModelSpace :
     Even (finrank ℝ
       (Subgroup.QuotientModelSpace I ((coadjointRepresentation ℝ I G).stabilizer ν))) := by
@@ -111,8 +129,8 @@ theorem even_finrank_quotientModelSpace :
 
 variable {ν}
 
-/-- The kernel of the left-invariant Kirillov form of `ν` at `g` is the kernel of the differential
-of the projection onto the coadjoint orbit `G ⧸ G_ν`. -/
+/-- The kernel of the left-invariant Kirillov form of {lean}`ν` at {lean}`g` is the kernel of the
+differential of the projection onto the coadjoint orbit $`G / G_{\nu}`. -/
 theorem ker_bilinFormAt_leftInvariantKirillovForm_eq_ker_mfderiv (g : G) :
     LinearMap.ker (ν.leftInvariantKirillovForm.bilinFormAt g) =
       (mfderiv I
@@ -123,7 +141,7 @@ theorem ker_bilinFormAt_leftInvariantKirillovForm_eq_ker_mfderiv (g : G) :
 
 variable (ν)
 
-/-- **The left-invariant Kirillov form is basic** for the projection `G → G ⧸ G_ν`. -/
+/-- *The left-invariant Kirillov form is basic* for the projection $`G \to G / G_{\nu}`. -/
 theorem isBasic_leftInvariantKirillovForm :
     RoughForm.IsBasic (V := ℝ)
       𝓘(ℝ, Subgroup.QuotientModelSpace I ((coadjointRepresentation ℝ I G).stabilizer ν))
@@ -144,11 +162,12 @@ theorem isBasic_leftInvariantKirillovForm :
 
 /-! ### The Kirillov–Kostant–Souriau form -/
 
-/-- **The Kirillov–Kostant–Souriau form** `ω_ν` on the coadjoint orbit `G ⧸ G_ν`: the descent of
-the left-invariant Kirillov form `σ_ν` along the projection `G → G ⧸ G_ν`, the unique two-form with
-`π^* ω_ν = σ_ν` (`Module.Dual.eq_coadjointOrbitForm_iff`). On generators it is
-`ω_ν(ξ_O, η_O) = μ ⁅ξ, η⁆` at the point `μ` of the orbit
-(`Module.Dual.eval₂_coadjointOrbitForm_fundamentalVectorField`). -/
+/-- *The Kirillov–Kostant–Souriau form* $`\omega_{\nu}` on the coadjoint orbit $`G / G_{\nu}`: the
+descent of the left-invariant Kirillov form $`\sigma_{\nu}` along the projection
+$`G \to G / G_{\nu}`, the unique two-form with $`\pi^* \omega_{\nu} = \sigma_{\nu}`
+({forward}`Module.Dual.eq_coadjointOrbitForm_iff`). On generators it is
+$`\omega_{\nu}(\xi_O, \eta_O) = \mu([\xi, \eta])` at the point $`\mu` of the orbit
+({forward}`Module.Dual.eval₂_coadjointOrbitForm_fundamentalVectorField`). -/
 def coadjointOrbitForm :
     SmoothTwoForm 𝓘(ℝ, Subgroup.QuotientModelSpace I ((coadjointRepresentation ℝ I G).stabilizer ν))
       (G ⧸ (coadjointRepresentation ℝ I G).stabilizer ν) :=
@@ -157,7 +176,7 @@ def coadjointOrbitForm :
     ν.leftInvariantKirillovForm ν.isBasic_leftInvariantKirillovForm
 
 /-- The KKS form pulls back to the left-invariant Kirillov form along the projection
-`G → G ⧸ G_ν`. -/
+$`G \to G / G_{\nu}`. -/
 @[simp]
 theorem mpullback_quotientMk_coadjointOrbitForm
     (hπ : ContMDiff I
@@ -166,7 +185,7 @@ theorem mpullback_quotientMk_coadjointOrbitForm
     SmoothForm.mpullback QuotientGroup.mk hπ ν.coadjointOrbitForm = ν.leftInvariantKirillovForm :=
   SmoothForm.mpullback_descendedForm
 
-/-- **Uniqueness of the KKS form**: it is the only two-form on `G ⧸ G_ν` pulling back to the
+/-- *Uniqueness of the KKS form*: it is the only two-form on $`G / G_{\nu}` pulling back to the
 left-invariant Kirillov form along the projection. -/
 theorem eq_coadjointOrbitForm_iff
     {η : SmoothTwoForm
@@ -187,8 +206,8 @@ theorem coadjointOrbitForm_zero :
       (isSubmersion_quotientMk_stabilizer_coadjointRepresentation 0).contMDiff,
     map_zero, leftInvariantKirillovForm_zero]
 
-/-- The KKS form evaluates on images under the differential of the projection `G → G ⧸ G_ν` as
-the left-invariant Kirillov form: `ω_ν(dπ v, dπ w) = σ_ν(v, w)`. -/
+/-- The KKS form evaluates on images under the differential of the projection $`G \to G / G_{\nu}`
+as the left-invariant Kirillov form: $`\omega_{\nu}(d\pi\, v, d\pi\, w) = \sigma_{\nu}(v, w)`. -/
 theorem eval₂_coadjointOrbitForm_mfderiv (g : G) (v w : TangentSpace I g) :
     SmoothBundleForm.eval₂ ν.coadjointOrbitForm
         (g : G ⧸ (coadjointRepresentation ℝ I G).stabilizer ν)
@@ -201,8 +220,9 @@ theorem eval₂_coadjointOrbitForm_mfderiv (g : G) (v w : TangentSpace I g) :
       SmoothBundleForm.eval₂ ν.leftInvariantKirillovForm g v w :=
   SmoothTwoForm.eval₂_descendedForm_mfderiv g v w
 
-/-- On the images of left-invariant vector fields under the projection `G → G ⧸ G_ν`, the KKS form
-is the Kirillov form: `ω_ν(dπ ξ^L(g), dπ η^L(g)) = ν ⁅ξ, η⁆` at every `g`. -/
+/-- On the images of left-invariant vector fields under the projection $`G \to G / G_{\nu}`, the KKS
+form is the Kirillov form: $`\omega_{\nu}(d\pi\, \xi^L(g), d\pi\, \eta^L(g)) = \nu([\xi, \eta])` at
+every {lean}`g`. -/
 theorem eval₂_coadjointOrbitForm_mfderiv_mulInvariantVectorField (ξ η : GroupLieAlgebra I G)
     (g : G) :
     SmoothBundleForm.eval₂ ν.coadjointOrbitForm
@@ -214,14 +234,14 @@ theorem eval₂_coadjointOrbitForm_mfderiv_mulInvariantVectorField (ξ η : Grou
       ν ⁅ξ, η⁆ := by
   rw [eval₂_coadjointOrbitForm_mfderiv, eval₂_leftInvariantKirillovForm_mulInvariantVectorField]
 
-/-- **The KKS form is symplectic.** -/
+/-- *The KKS form is symplectic.* -/
 theorem isSymplectic_coadjointOrbitForm : ν.coadjointOrbitForm.IsSymplectic :=
   -- `σ_ν` is closed, and its kernel is exactly the kernel of the differential of the projection.
   SmoothTwoForm.isSymplectic_descendedForm_iff.2
     ⟨ν.isClosed_leftInvariantKirillovForm, ker_bilinFormAt_leftInvariantKirillovForm_eq_ker_mfderiv⟩
 
-/-- **`G` acts on its coadjoint orbit by symplectomorphisms**: left translation by `g` preserves the
-KKS form. -/
+/-- *{lean}`G` acts on its coadjoint orbit by symplectomorphisms*: left translation by {lean}`g`
+preserves the KKS form. -/
 @[simp]
 theorem mpullback_smul_coadjointOrbitForm (g : G)
     (hg : ContMDiff
@@ -234,8 +254,9 @@ theorem mpullback_smul_coadjointOrbitForm (g : G)
     contMDiff_mul_left hπ (funext fun h ↦ MulAction.Quotient.smul_coe _ g h),
     mpullback_quotientMk_coadjointOrbitForm, mpullback_mul_left_leftInvariantKirillovForm]
 
-/-- **`G` acts on its coadjoint orbit by symplectomorphisms**, as symplectic maps: the KKS form
-pairs `d(g •) u` and `d(g •) v` at `g • x` as it pairs `u` and `v` at `x`. -/
+/-- *{lean}`G` acts on its coadjoint orbit by symplectomorphisms*, as symplectic maps: the KKS form
+pairs $`d(g \cdot) u` and $`d(g \cdot) v` at $`g \cdot x` as it pairs $`u` and {lean}`v` at
+{lean}`x`. -/
 theorem isSymplecticMap_smul_coadjointOrbitForm (g : G) :
     ν.coadjointOrbitForm.IsSymplecticMap ν.coadjointOrbitForm (g • ·) :=
   (SmoothTwoForm.isSymplecticMap_iff_mpullback_eq _).2
@@ -243,10 +264,12 @@ theorem isSymplecticMap_smul_coadjointOrbitForm (g : G) :
 
 /-! ### The orbit map as a moment map -/
 
-/-- **The orbit map is a moment map.** For the action of `G` on its coadjoint orbit by left
-multiplication, the orbit map `[g] ↦ Ad*_g ν` is a coadjoint-equivariant moment map of the KKS
-form: `d⟨μ, ξ⟩ = ι_(ξ_O) ω_ν`. This is the moment map `g ↦ Ad*_g ν` of `σ_ν` on `G`
-(`Module.Dual.isEquivariantMomentMap_leftInvariantKirillovForm`), descended along the projection. -/
+/-- *The orbit map is a moment map.* For the action of {lean}`G` on its coadjoint orbit by left
+multiplication, the orbit map $`[g] \mapsto \operatorname{Ad}^*_g \nu` is a coadjoint-equivariant
+moment map of the KKS form: $`d\langle\mu, \xi\rangle = \iota_{\xi_O} \omega_{\nu}`. This is the
+moment map $`g \mapsto \operatorname{Ad}^*_g \nu` of $`\sigma_{\nu}` on {lean}`G`
+({name}`Module.Dual.isEquivariantMomentMap_leftInvariantKirillovForm`), descended along the
+projection. -/
 theorem isEquivariantMomentMap_coadjointOrbitForm :
     ν.coadjointOrbitForm.IsEquivariantMomentMap
       ((coadjointRepresentation ℝ I G).orbitMap ν) where
@@ -270,9 +293,10 @@ theorem isEquivariantMomentMap_coadjointOrbitForm :
     exact ν.isEquivariantMomentMap_leftInvariantKirillovForm.eval₂_apply ξ g u
   apply_smul := (coadjointRepresentation ℝ I G).orbitMap_smul ν
 
-/-- **The KKS form on generators.** At a point `x` of the coadjoint orbit with image
-`μ = Ad*_g ν` in `𝔤*`, the KKS form pairs the generators of `ξ` and `η` to `μ ⁅ξ, η⁆`; at the coset
-of the identity this is the Kirillov form `ν ⁅ξ, η⁆`. -/
+/-- *The KKS form on generators.* At a point {lean}`x` of the coadjoint orbit with image
+$`\mu = \operatorname{Ad}^*_g \nu` in $`\mathfrak{g}^*`, the KKS form pairs the generators of
+{lean}`ξ` and {lean}`η` to $`\mu([\xi, \eta])`; at the coset of the identity this is the Kirillov
+form {lean}`ν ⁅ξ, η⁆`. -/
 theorem eval₂_coadjointOrbitForm_fundamentalVectorField
     (x : G ⧸ (coadjointRepresentation ℝ I G).stabilizer ν) (ξ η : GroupLieAlgebra I G) :
     SmoothBundleForm.eval₂ ν.coadjointOrbitForm x
@@ -284,8 +308,8 @@ theorem eval₂_coadjointOrbitForm_fundamentalVectorField
   simpa only [InfinitesimalAction.fundamental_apply] using SmoothTwoForm.momentCocycle_eq_zero_iff.1
     (ν.isEquivariantMomentMap_coadjointOrbitForm.momentCocycle_eq_zero x) ξ η
 
-/-- **The KKS form at the base point.** At the coset of the identity, the KKS form pairs the
-generators of `ξ` and `η` to `ν ⁅ξ, η⁆`. -/
+/-- *The KKS form at the base point.* At the coset of the identity, the KKS form pairs the
+generators of {lean}`ξ` and {lean}`η` to {lean}`ν ⁅ξ, η⁆`. -/
 theorem eval₂_coadjointOrbitForm_fundamentalVectorField_one (ξ η : GroupLieAlgebra I G) :
     SmoothBundleForm.eval₂ ν.coadjointOrbitForm
         ((1 : G) : G ⧸ (coadjointRepresentation ℝ I G).stabilizer ν)
@@ -294,8 +318,8 @@ theorem eval₂_coadjointOrbitForm_fundamentalVectorField_one (ξ η : GroupLieA
   rw [eval₂_coadjointOrbitForm_fundamentalVectorField, Representation.orbitMap_mk, map_one,
     one_apply_eq_self]
 
-/-- **The derivative of the orbit map along generators**: in the direction `ξ_O`, the component
-`⟨μ, η⟩` of the orbit map changes at the rate `μ ⁅η, ξ⁆`. -/
+/-- *The derivative of the orbit map along generators*: in the direction $`\xi_O`, the component
+$`\langle\mu, \eta\rangle` of the orbit map changes at the rate $`\mu([\eta, \xi])`. -/
 theorem mvfderiv_orbitMap_coadjointRepresentation_apply_fundamentalVectorField
     (x : G ⧸ (coadjointRepresentation ℝ I G).stabilizer ν) (ξ η : GroupLieAlgebra I G) :
     mvfderiv 𝓘(ℝ, Subgroup.QuotientModelSpace I ((coadjointRepresentation ℝ I G).stabilizer ν))
@@ -306,8 +330,8 @@ theorem mvfderiv_orbitMap_coadjointRepresentation_apply_fundamentalVectorField
   rw [← ν.isEquivariantMomentMap_coadjointOrbitForm.eval₂_apply,
     InfinitesimalAction.fundamental_apply, eval₂_coadjointOrbitForm_fundamentalVectorField]
 
-/-- **The orbit map is an immersion.** At every point of the coadjoint orbit, the differential
-`v ↦ (ξ ↦ d⟨μ, ξ⟩(v))` of the orbit map is injective. -/
+/-- *The orbit map is an immersion.* At every point of the coadjoint orbit, the differential
+$`v \mapsto (\xi \mapsto d\langle\mu, \xi\rangle(v))` of the orbit map is injective. -/
 theorem injective_differential_orbitMap_coadjointRepresentation
     (x : G ⧸ (coadjointRepresentation ℝ I G).stabilizer ν) :
     Function.Injective (ν.isEquivariantMomentMap_coadjointOrbitForm.differential x) := by
@@ -336,8 +360,9 @@ theorem injective_differential_orbitMap_coadjointRepresentation
 
 variable {κ : Type*} [Fintype κ]
 
-/-- **The orbit map is an immersion, in coordinates.** Read in a basis `b` of `𝔤`, the
-differential of the orbit map `[g] ↦ Ad*_g ν` is injective at every point. -/
+/-- *The orbit map is an immersion, in coordinates.* Read in a basis {lean}`b` of $`\mathfrak{g}`,
+the differential of the orbit map $`[g] \mapsto \operatorname{Ad}^*_g \nu` is injective at every
+point. -/
 theorem injective_mfderiv_orbitMap_coadjointRepresentation_components
     (b : Basis κ ℝ (GroupLieAlgebra I G))
     (x : G ⧸ (coadjointRepresentation ℝ I G).stabilizer ν) :

@@ -10,69 +10,78 @@ import TauCeti.Geometry.Manifold.ContMDiff.RestrictScalars
 import TauCeti.Geometry.Manifold.SmoothEmbedding.Basic
 import TauCeti.LinearAlgebra.Projectivization.Constructions
 import TauCeti.Topology.Algebra.Projectivization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The word `121` Bott–Samelson form at the boundary weight `a = 0`
+# The word $`121` Bott–Samelson form at the boundary weight $`a = 0`
 
-Let `X = {(L₁, P, L) | L₁ ⊆ P₀, L₁ ⊆ P, L ⊆ P}` be the Bott–Samelson variety of the word `121`
-(`TauCeti.BottSamelson.variety`), with `L₁, L` lines and `P = ker m` a plane of `ℂ³`, the point
-`[m]` of the dual plane, and `P₀ = ker e₂`, the point `[e₂]`. For weights `a, b, c` it carries the
-restriction of `a σ₁ + b σ₂ + c σ₁` (`TauCeti.BottSamelson.varietyForm`), which is symplectic when
-`a, b, c > 0` (`TauCeti.BottSamelson.isSymplectic_varietyForm`). This file treats the boundary
-weight `a = 0`, where the moment map forgets the first line
-(`TauCeti.BottSamelson.moment_zero_left`).
+Let $`X = \{(L_1, P, L) \mid L_1 \subseteq P_0, L_1 \subseteq P, L \subseteq P\}` be the
+Bott–Samelson variety of the word $`121` ({name}`TauCeti.BottSamelson.variety`), with $`L_1, L`
+lines and $`P = \ker m` a plane of $`\mathbb{C}^3`, the point $`[m]` of the dual plane, and
+$`P_0 = \ker e_2`, the point $`[e_2]`. For weights $`a, b, c` it carries the restriction of
+$`a \sigma_1 + b \sigma_2 + c \sigma_1` ({name}`TauCeti.BottSamelson.varietyForm`), which is
+symplectic when $`a, b, c > 0` ({name}`TauCeti.BottSamelson.isSymplectic_varietyForm`). This file
+treats the boundary weight $`a = 0`, where the moment map forgets the first line
+({name}`TauCeti.BottSamelson.moment_zero_left`).
 
-Let `π : X → ℂP² × ℂP²`, `π (L₁, P, L) = (P, L)`, be the projection to the flag manifold
-(`TauCeti.BottSamelson.flagProjection`). At `a = 0` the form forgets the first line too: it is minus
-the pullback along `π` of the form `2π (b ω_FS ⊕ c ω_FS)`
-(`TauCeti.BottSamelson.varietyForm_zero_left_eq_neg_mpullback_flagProjection`). So every tangent
-vector of `X` killed by `dπ` lies in the kernel of the form, for all weights
-(`TauCeti.BottSamelson.ker_mfderiv_flagProjection_le_ker_bilinFormAt_varietyForm_zero_left`). For
-positive `b` and `c` the form `2π (b ω_FS ⊕ c ω_FS)` is Kähler and `π` is holomorphic, so the form
-at `a = 0` is negative on `v` and `J v` unless `dπ v = 0`. Hence its kernel is exactly the kernel of
-`dπ` (`TauCeti.BottSamelson.ker_bilinFormAt_varietyForm_zero_left`).
+Let $`\pi : X \to \mathbb{C}P^2 \times \mathbb{C}P^2`, $`\pi (L_1, P, L) = (P, L)`, be the
+projection to the flag manifold ({forward}`TauCeti.BottSamelson.flagProjection`). At $`a = 0` the
+form forgets the first line too: it is minus the pullback along $`\pi` of the form
+$`2\pi (b \omega_{FS} \oplus c \omega_{FS})`
+({forward}`TauCeti.BottSamelson.varietyForm_zero_left_eq_neg_mpullback_flagProjection`). So every
+tangent vector of $`X` killed by $`d\pi` lies in the kernel of the form, for all weights
+({forward}`TauCeti.BottSamelson.ker_mfderiv_flagProjection_le_ker_bilinFormAt_varietyForm_zero_left`).
+For positive $`b` and $`c` the form $`2\pi (b \omega_{FS} \oplus c \omega_{FS})` is Kähler and
+$`\pi` is holomorphic, so the form at $`a = 0` is negative on $`v` and $`J(v)` unless
+$`d\pi(v) = 0`. Hence its kernel is exactly the kernel of $`d\pi`
+({forward}`TauCeti.BottSamelson.ker_bilinFormAt_varietyForm_zero_left`).
 
-The kernel of `dπ` is nonzero exactly on the exceptional locus `E = {P = P₀}`
-(`TauCeti.BottSamelson.injective_mfderiv_flagProjection_iff`):
+The kernel of $`d\pi` is nonzero exactly on the exceptional locus $`E = \{P = P_0\}`
+({forward}`TauCeti.BottSamelson.injective_mfderiv_flagProjection_iff`):
 
-* Over `P₀` the fibre of `π` is the projective line of the lines `L₁ ⊆ P₀`. Moving `L₁` along a
-  straight line of an affine chart, with `P = P₀` and `L` fixed, gives a curve in `X` along which
-  `π` is constant, with nonzero velocity.
-* Off `P₀` the first line is determined by the plane: `L₁ = P ∩ P₀`, the cross product of the
-  points `[m]` and `[e₂]` of the dual plane (`Projectivization.eq_cross_of_orthogonal`). So near
-  such a point the inclusion of `X` factors as `(P, L) ↦ (P ∩ P₀, P, L)` after `π`, and since the
-  inclusion is an immersion, so is `π`.
+* Over $`P_0` the fibre of $`\pi` is the projective line of the lines $`L_1 \subseteq P_0`. Moving
+  $`L_1` along a straight line of an affine chart, with $`P = P_0` and $`L` fixed, gives a curve in
+  $`X` along which $`\pi` is constant, with nonzero velocity.
+* Off $`P_0` the first line is determined by the plane: $`L_1 = P \cap P_0`, the cross product of
+  the points $`[m]` and $`[e_2]` of the dual plane
+  ({name}`Projectivization.eq_cross_of_orthogonal`). So near such a point the inclusion of $`X`
+  factors as $`(P, L) \mapsto (P \cap P_0, P, L)` after $`\pi`, and since the inclusion is an
+  immersion, so is $`\pi`.
 
-Therefore, for positive `b` and `c`, the form at `a = 0` is nondegenerate exactly off the
-exceptional locus (`TauCeti.BottSamelson.nondegenerate_bilinFormAt_varietyForm_zero_left_iff`): it
-degenerates exactly along the exceptional projective lines, which `π` and the moment map both
-collapse to points. For all weights `b` and `c` the form at `a = 0` is degenerate somewhere, for
-example at the torus-fixed point `([e₀], [e₂], [e₀])` of the exceptional locus
-(`TauCeti.BottSamelson.not_isNondegenerate_varietyForm_zero_left`), and hence it is not symplectic
-(`TauCeti.BottSamelson.not_isSymplectic_varietyForm_zero_left`); both are proved in
-`TauCeti.Geometry.Symplectic.BottSamelson.ZeroWeight`.
+Therefore, for positive $`b` and $`c`, the form at $`a = 0` is nondegenerate exactly off the
+exceptional locus
+({forward}`TauCeti.BottSamelson.nondegenerate_bilinFormAt_varietyForm_zero_left_iff`): it
+degenerates exactly along the exceptional projective lines, which $`\pi` and the moment map both
+collapse to points. For all weights $`b` and $`c` the form at $`a = 0` is degenerate somewhere, for
+example at the torus-fixed point $`([e_0], [e_2], [e_0])` of the exceptional locus
+({name (scope := "TauCeti.Geometry.Symplectic.BottSamelson.ZeroWeight")}`TauCeti.BottSamelson.not_isNondegenerate_varietyForm_zero_left`),
+and hence it is not symplectic
+({name (scope := "TauCeti.Geometry.Symplectic.BottSamelson.ZeroWeight")}`TauCeti.BottSamelson.not_isSymplectic_varietyForm_zero_left`);
+both are proved in {module -checked}`TauCeti.Geometry.Symplectic.BottSamelson.ZeroWeight`.
 
 ## Main definitions
 
-* `TauCeti.BottSamelson.flagProjection`: the projection `(L₁, P, L) ↦ (P, L)` to the flag
-  manifold.
+* {forward}`TauCeti.BottSamelson.flagProjection`: the projection $`(L_1, P, L) \mapsto (P, L)` to
+  the flag manifold.
 
 ## Main results
 
-* `TauCeti.BottSamelson.varietyForm_zero_left_eq_neg_mpullback_flagProjection`: at `a = 0` the
-  form is minus the pullback along `π` of `2π (b ω_FS ⊕ c ω_FS)`.
-* `TauCeti.BottSamelson.ker_bilinFormAt_varietyForm_zero_left`: for `b, c > 0` the kernel of the
-  form at `a = 0` is the kernel of `dπ`.
-* `TauCeti.BottSamelson.injective_mfderiv_flagProjection_iff`: `dπ` is injective exactly off the
-  exceptional locus.
-* `TauCeti.BottSamelson.nondegenerate_bilinFormAt_varietyForm_zero_left_iff`: for `b, c > 0` the
-  form at `a = 0` is nondegenerate exactly off the exceptional locus.
+* {forward}`TauCeti.BottSamelson.varietyForm_zero_left_eq_neg_mpullback_flagProjection`: at $`a = 0`
+  the form is minus the pullback along $`\pi` of $`2\pi (b \omega_{FS} \oplus c \omega_{FS})`.
+* {forward}`TauCeti.BottSamelson.ker_bilinFormAt_varietyForm_zero_left`: for $`b, c > 0` the kernel
+  of the form at $`a = 0` is the kernel of $`d\pi`.
+* {forward}`TauCeti.BottSamelson.injective_mfderiv_flagProjection_iff`: $`d\pi` is injective exactly
+  off the exceptional locus.
+* {forward}`TauCeti.BottSamelson.nondegenerate_bilinFormAt_varietyForm_zero_left_iff`: for
+  $`b, c > 0` the form at $`a = 0` is nondegenerate exactly off the exceptional locus.
 
 ## References
 
-* L. Escobar, *Brick manifolds and toric varieties of brick polytopes*, Electron. J. Combin. 23
+* L. Escobar, _Brick manifolds and toric varieties of brick polytopes_, Electron. J. Combin. 23
   (2016), §3.2 (Bott–Samelson varieties inside products of Grassmannians).
-* R. Bott and H. Samelson, *Applications of the theory of Morse to symmetric spaces*, Amer. J.
+* R. Bott and H. Samelson, _Applications of the theory of Morse to symmetric spaces_, Amer. J.
   Math. 80 (1958), 964–1029 (the manifolds of a word and their maps to the flag manifold).
 -/
 
@@ -91,8 +100,9 @@ variable {b c : ℝ}
 
 /-! ### The projection to the flag manifold -/
 
-/-- The projection `π (L₁, P, L) = (P, L)` of the word `121` Bott–Samelson variety `X` to the flag
-manifold of `ℂ³`, read in `ℙ ℂ (Fin 3 → ℂ) × ℙ ℂ (Fin 3 → ℂ)`: it forgets the first line `L₁`. -/
+/-- The projection $`\pi (L_1, P, L) = (P, L)` of the word $`121` Bott–Samelson variety $`X` to the
+flag manifold of $`\mathbb{C}^3`, read in {lean}`ℙ ℂ (Fin 3 → ℂ) × ℙ ℂ (Fin 3 → ℂ)`: it forgets the
+first line $`L_1`. -/
 def flagProjection (x : variety) : ℙ ℂ (Fin 3 → ℂ) × ℙ ℂ (Fin 3 → ℂ) :=
   x.val.2
 
@@ -105,7 +115,7 @@ theorem contMDiff_flagProjection :
     ContMDiff 𝓘(ℝ, Fin 3 → ℂ) (𝓘(ℝ, Fin 2 → ℂ).prod 𝓘(ℝ, Fin 2 → ℂ)) ∞ flagProjection :=
   contMDiff_snd.comp (isSmoothEmbedding_subtypeVal_variety_real ∞).contMDiff
 
-/-- The projection to the flag manifold is pseudoholomorphic for the complex structure of `X` and
+/-- The projection to the flag manifold is pseudoholomorphic for the complex structure of $`X` and
 the product complex structure. -/
 theorem isPseudoholomorphic_flagProjection :
     IsPseudoholomorphic (ofComplexManifold (Fin 3 → ℂ) variety)
@@ -113,12 +123,13 @@ theorem isPseudoholomorphic_flagProjection :
         (ofComplexManifold (Fin 2 → ℂ) (ℙ ℂ (Fin 3 → ℂ)))) flagProjection :=
   isPseudoholomorphic_snd_prod.comp isPseudoholomorphic_subtypeVal_variety
 
-/-! ### The form at `a = 0` -/
+/-! ### The form at $`a = 0` -/
 
 variable (b c) in
-/-- **At `a = 0` the form forgets the first line.** The restriction of `0 σ₁ + b σ₂ + c σ₁` to `X`
-is minus the pullback along `π (L₁, P, L) = (P, L)` of the form `2π (b ω_FS ⊕ c ω_FS)` on
-`ℂP² × ℂP²`. -/
+/-- *At $`a = 0` the form forgets the first line.* The restriction of
+$`0 \sigma_1 + b \sigma_2 + c \sigma_1` to $`X` is minus the pullback along
+$`\pi (L_1, P, L) = (P, L)` of the form $`2\pi (b \omega_{FS} \oplus c \omega_{FS})` on
+$`\mathbb{C}P^2 \times \mathbb{C}P^2`. -/
 theorem varietyForm_zero_left_eq_neg_mpullback_flagProjection :
     varietyForm 0 b c =
       -SmoothForm.mpullback flagProjection contMDiff_flagProjection
@@ -129,8 +140,8 @@ theorem varietyForm_zero_left_eq_neg_mpullback_flagProjection :
   -- `flagProjection` is `Prod.snd ∘ Subtype.val` by definition.
   rfl
 
-/-- The form `2π (b ω_FS ⊕ c ω_FS)` on `ℂP² × ℂP²` is compatible with the product complex structure
-for positive weights. -/
+/-- The form $`2\pi (b \omega_{FS} \oplus c \omega_{FS})` on $`\mathbb{C}P^2 \times \mathbb{C}P^2`
+is compatible with the product complex structure for positive weights. -/
 private theorem compatible_flagForm (hb : 0 < b) (hc : 0 < c) :
     ((2 * Real.pi) • ((b • ComplexProjectiveSpace.projectivizationFubiniStudyForm 2).prod
       (c • ComplexProjectiveSpace.projectivizationFubiniStudyForm 2))).Compatible
@@ -142,9 +153,9 @@ private theorem compatible_flagForm (hb : 0 < b) (hc : 0 < c) :
       (mul_pos two_pos Real.pi_pos)
 
 variable (b c) in
-/-- **Tangent vectors of the fibres of `π` lie in the kernel of the form at `a = 0`.** For all
-weights `b` and `c`, a tangent vector `v` of `X` with `dπ v = 0` pairs to zero with every tangent
-vector under the restriction of `0 σ₁ + b σ₂ + c σ₁`. -/
+/-- *Tangent vectors of the fibres of $`\pi` lie in the kernel of the form at $`a = 0`.* For all
+weights {lean}`b` and {lean}`c`, a tangent vector $`v` of $`X` with $`d\pi(v) = 0` pairs to zero
+with every tangent vector under the restriction of $`0 \sigma_1 + b \sigma_2 + c \sigma_1`. -/
 theorem ker_mfderiv_flagProjection_le_ker_bilinFormAt_varietyForm_zero_left (x : variety) :
     LinearMap.ker (mfderiv 𝓘(ℝ, Fin 3 → ℂ) (𝓘(ℝ, Fin 2 → ℂ).prod 𝓘(ℝ, Fin 2 → ℂ))
         flagProjection x).toLinearMap ≤ LinearMap.ker ((varietyForm 0 b c).bilinFormAt x) := by
@@ -156,10 +167,10 @@ theorem ker_mfderiv_flagProjection_le_ker_bilinFormAt_varietyForm_zero_left (x :
     SmoothBundleForm.eval₂_neg, SmoothForm.eval₂_mpullback, hv, SmoothBundleForm.eval₂_zero_left,
     neg_zero, LinearMap.zero_apply]
 
-/-- **The kernel of the form at `a = 0` is the kernel of `dπ`.** For positive weights `b` and `c`,
-a tangent vector of `X` pairs to zero with every tangent vector under the restriction of
-`0 σ₁ + b σ₂ + c σ₁` exactly when it is killed by the derivative of the projection
-`π (L₁, P, L) = (P, L)` to the flag manifold. -/
+/-- *The kernel of the form at $`a = 0` is the kernel of $`d\pi`.* For positive weights {lean}`b`
+and {lean}`c`, a tangent vector of $`X` pairs to zero with every tangent vector under the
+restriction of $`0 \sigma_1 + b \sigma_2 + c \sigma_1` exactly when it is killed by the derivative
+of the projection $`\pi (L_1, P, L) = (P, L)` to the flag manifold. -/
 theorem ker_bilinFormAt_varietyForm_zero_left (hb : 0 < b) (hc : 0 < c) (x : variety) :
     LinearMap.ker ((varietyForm 0 b c).bilinFormAt x) =
       LinearMap.ker (mfderiv 𝓘(ℝ, Fin 3 → ℂ) (𝓘(ℝ, Fin 2 → ℂ).prod 𝓘(ℝ, Fin 2 → ℂ))
@@ -180,8 +191,8 @@ theorem ker_bilinFormAt_varietyForm_zero_left (hb : 0 < b) (hc : 0 < c) (x : var
 
 /-! ### The exceptional fibres -/
 
-/-- A curve `γ` through `x` along which `π` is constant, and along which a function `s` has
-nonzero velocity, gives a nonzero tangent vector at `x` killed by `dπ`. -/
+/-- A curve {lean}`γ` through {lean}`x` along which $`\pi` is constant, and along which a function
+{lean}`s` has nonzero velocity, gives a nonzero tangent vector at {lean}`x` killed by $`d\pi`. -/
 private theorem exists_ne_zero_mfderiv_flagProjection_eq_zero_of_curve {F : Type*}
     [NormedAddCommGroup F] [NormedSpace ℝ F] {x : variety} {γ : ℝ → variety}
     (hγ : MDifferentiableAt 𝓘(ℝ, ℝ) 𝓘(ℝ, Fin 3 → ℂ) γ 0) (hγ0 : γ 0 = x)
@@ -203,8 +214,8 @@ private theorem exists_ne_zero_mfderiv_flagProjection_eq_zero_of_curve {F : Type
     rw [hc, mfderiv_const] at h
     exact (DFunLike.congr_fun h 1).symm
 
-/-- Moving `i ≠ 2` normalized coordinates along the first affine coordinate does not change the
-coordinate `2`. -/
+/-- Moving $`i \ne 2` normalized coordinates along the first affine coordinate does not change the
+coordinate $`2`. -/
 private theorem insertNth_add_smul_single_apply_two {i : Fin 3} (hi : i ≠ 2) (z : Fin 2 → ℂ)
     (t : ℝ) :
     Fin.insertNth (α := fun _ ↦ ℂ) i 1 (z + t • (Pi.single 0 1 : Fin 2 → ℂ)) 2 =
@@ -217,8 +228,9 @@ private theorem insertNth_add_smul_single_apply_two {i : Fin 3} (hi : i ≠ 2) (
   rw [h2, Fin.insertNth_apply_succAbove, Fin.insertNth_apply_succAbove]
   simp
 
-/-- Over `P₀`, moving the first line `L₁ ⊆ P₀` along the first affine coordinate of a standard chart
-containing it stays in `X`: the coordinate `2` of its normalized coordinates remains zero. -/
+/-- Over $`P_0`, moving the first line $`L_1 \subseteq P_0` along the first affine coordinate of a
+standard chart containing it stays in $`X`: the coordinate $`2` of its normalized coordinates
+remains zero. -/
 private theorem affineChart_symm_add_smul_mem_variety {p L : ℙ ℂ (Fin 3 → ℂ)} {i : Fin 3}
     (hmem : (p, mk ℂ (Pi.single 2 1 : Fin 3 → ℂ) (by simp), L) ∈ variety) (hi : p ∈ affineOpen i)
     (t : ℝ) :
@@ -236,10 +248,10 @@ private theorem affineChart_symm_add_smul_mem_variety {p L : ℙ ℂ (Fin 3 → 
   · rwa [affineChart_symm_apply, orthogonal_mk, dotProduct_single, mul_one]
   · rwa [affineChart_symm_apply, orthogonal_mk, single_dotProduct, one_mul]
 
-/-- **The exceptional fibres are tangent to the kernel of `dπ`.** Over the plane `P₀ = ker e₂`, the
-first line `L₁` may move inside `P₀` with `P` and `L` fixed. In a standard chart of the first
-factor this is a straight line, so `dπ` kills a nonzero tangent vector at every point of the
-exceptional locus. -/
+/-- *The exceptional fibres are tangent to the kernel of $`d\pi`.* Over the plane $`P_0 = \ker e_2`,
+the first line $`L_1` may move inside $`P_0` with $`P` and $`L` fixed. In a standard chart of the
+first factor this is a straight line, so $`d\pi` kills a nonzero tangent vector at every point of
+the exceptional locus. -/
 private theorem exists_ne_zero_mfderiv_flagProjection_eq_zero {x : variety}
     (hx : x.val.2.1 = mk ℂ (Pi.single 2 1 : Fin 3 → ℂ) (by simp)) :
     ∃ v : TangentSpace 𝓘(ℝ, Fin 3 → ℂ) x, v ≠ 0 ∧
@@ -278,9 +290,9 @@ private theorem exists_ne_zero_mfderiv_flagProjection_eq_zero {x : variety}
 
 /-! ### Off the exceptional locus -/
 
-/-- **Off `P₀` the first line is `P ∩ P₀`.** For a point `(L₁, P, L)` of `X` with `P ≠ P₀`, the
-line `L₁`, orthogonal to the points `[m]` and `[e₂]` of `P = ker m` and `P₀ = ker e₂`, is their
-cross product. -/
+/-- *Off $`P_0` the first line is $`P \cap P_0`.* For a point $`(L_1, P, L)` of $`X` with
+$`P \ne P_0`, the line $`L_1`, orthogonal to the points $`[m]` and $`[e_2]` of $`P = \ker m` and
+$`P_0 = \ker e_2`, is their cross product. -/
 private theorem fst_eq_cross_of_mem_variety
     {y : ℙ ℂ (Fin 3 → ℂ) × ℙ ℂ (Fin 3 → ℂ) × ℙ ℂ (Fin 3 → ℂ)} (hy : y ∈ variety)
     (hP : y.2.1 ≠ mk ℂ (Pi.single 2 1 : Fin 3 → ℂ) (by simp)) :
@@ -288,9 +300,9 @@ private theorem fst_eq_cross_of_mem_variety
   eq_cross_of_orthogonal hP (orthogonal_comm.1 ((mem_variety_iff y).1 hy).2.1)
     ((mem_variety_iff y).1 hy).1
 
-/-- **Off the exceptional locus `dπ` is injective.** Near a point `(L₁, P, L)` of `X` with
-`P ≠ P₀`, the inclusion of `X` factors through `π` as `(P, L) ↦ (P ∩ P₀, P, L)`, and the
-inclusion is an immersion. -/
+/-- *Off the exceptional locus $`d\pi` is injective.* Near a point $`(L_1, P, L)` of $`X` with
+$`P \ne P_0`, the inclusion of $`X` factors through $`\pi` as $`(P, L) \mapsto (P \cap P_0, P, L)`,
+and the inclusion is an immersion. -/
 private theorem injective_mfderiv_flagProjection_of_ne {x : variety}
     (hx : x.val.2.1 ≠ mk ℂ (Pi.single 2 1 : Fin 3 → ℂ) (by simp)) :
     Function.Injective
@@ -319,10 +331,12 @@ private theorem injective_mfderiv_flagProjection_of_ne {x : variety}
   rw [heq.mfderiv_eq, ContinuousLinearMap.coe_comp] at h
   exact h.of_comp
 
-/-- **`π` is an immersion exactly off the exceptional locus.** The derivative of the projection
-`π (L₁, P, L) = (P, L)` to the flag manifold is injective at a point of `X` exactly when `P` is not
-the plane `P₀ = ker e₂`, the point `[e₂]` of the dual plane. Over `P₀` the fibre of `π` is the
-projective line of the lines `L₁ ⊆ P₀`, and `dπ` kills its tangent vectors. -/
+/-- *$`\pi` is an immersion exactly off the exceptional locus.* The derivative of the projection
+$`\pi (L_1, P, L) = (P, L)` to the flag manifold is injective at a point of $`X` exactly when $`P`
+is not the plane $`P_0 = \ker e_2`, the point $`[e_2]` of the dual plane. Over $`P_0` the fibre of
+$`\pi` is the projective line of the lines $`L_1 \subseteq P_0`, and $`d\pi` kills its tangent
+vectors.
+-/
 theorem injective_mfderiv_flagProjection_iff (x : variety) :
     Function.Injective
         (mfderiv 𝓘(ℝ, Fin 3 → ℂ) (𝓘(ℝ, Fin 2 → ℂ).prod 𝓘(ℝ, Fin 2 → ℂ)) flagProjection x) ↔
@@ -333,9 +347,9 @@ theorem injective_mfderiv_flagProjection_iff (x : variety) :
 
 /-! ### Degeneracy of the form -/
 
-/-- **The form at `a = 0` is degenerate exactly along the exceptional locus.** For positive weights
-`b` and `c`, the restriction of `0 σ₁ + b σ₂ + c σ₁` to `X` is nondegenerate at a point
-`(L₁, P, L)` exactly when `P` is not the plane `P₀ = ker e₂`. -/
+/-- *The form at $`a = 0` is degenerate exactly along the exceptional locus.* For positive weights
+{lean}`b` and {lean}`c`, the restriction of $`0 \sigma_1 + b \sigma_2 + c \sigma_1` to $`X` is
+nondegenerate at a point $`(L_1, P, L)` exactly when $`P` is not the plane $`P_0 = \ker e_2`. -/
 theorem nondegenerate_bilinFormAt_varietyForm_zero_left_iff (hb : 0 < b) (hc : 0 < c)
     (x : variety) :
     ((varietyForm 0 b c).bilinFormAt x).Nondegenerate ↔

@@ -8,32 +8,38 @@ module
 public import TauCeti.Geometry.Manifold.VectorBundle.Cotangent.ModelSpace
 public import TauCeti.Geometry.Symplectic.Cotangent.Bundle.Liouville
 public import TauCeti.Geometry.Symplectic.Standard.Compatible
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The canonical symplectic form of the cotangent bundle of a normed space
 
-Let `E` be a finite-dimensional real normed space. Its cotangent bundle is globally the product
-`E × (E →L[ℝ] ℝ)`, through the diffeomorphism `(q, p) ↦ (q, p)`
-(`TauCeti.CotangentBundle.modelSpaceDiffeomorph`). This file shows that in these global coordinates
-the canonical symplectic form `ω = -dλ` of `T*E` is the constant linear form
+Let $`E` be a finite-dimensional real normed space. Its cotangent bundle is globally the product
+$`E \times E'` of $`E` with the space $`E'` of continuous $`\mathbb{R}`-linear maps from $`E` to
+$`\mathbb{R}`, through the diffeomorphism $`(q, p) \mapsto (q, p)`
+({name}`TauCeti.CotangentBundle.modelSpaceDiffeomorph`). This file shows that in these global
+coordinates the canonical symplectic form $`\omega = -d\lambda` of $`T\cdot E` is the constant
+linear form
 
-`ω((δq, δp), (δq', δp')) = δp'(δq) - δp(δq')`,
+$`\omega((\delta q, \delta p), (\delta q', \delta p')) = \delta p'(\delta q) - \delta p(\delta q')`,
 
-that is `Σ dqᵢ ∧ dpᵢ` (`TauCeti.strongDualCotangentSymplecticForm`):
-`TauCeti.CotangentBundle.mpullback_modelSpaceDiffeomorph_constSmooth`. So `T*E` is
-symplectomorphic to the symplectic vector space `E × E*`, with no change of sign.
+that is $`\Sigma dq_i \land dp_i` ({name}`TauCeti.strongDualCotangentSymplecticForm`):
+{forward}`TauCeti.CotangentBundle.mpullback_modelSpaceDiffeomorph_constSmooth`. So $`T\cdot E` is
+symplectomorphic to the symplectic vector space $`E \times E^*`, with no change of sign.
 
-For the line, the further identification `p ↦ p 1` of a covector with its value on the unit vector
-gives the diffeomorphism `T*ℝ ≃ ℝ × ℝ`, `(q, p) ↦ (q, p 1)`
-(`TauCeti.CotangentBundle.lineDiffeomorph`), and it carries `ω` to the standard area form
-`dq ∧ dp` of the plane, `(a, b), (a', b') ↦ a b' - b a'`
-(`TauCeti.CotangentBundle.mpullback_lineDiffeomorph_constSmooth`). This is the global form of the
-coordinate plane `(t, e)` of a time and its conjugate momentum in the extended phase space of
-time-dependent mechanics.
+For the line, the further identification $`p \mapsto p 1` of a covector with its value on the unit
+vector gives the diffeomorphism $`T\cdot\mathbb{R} \simeq \mathbb{R} \times \mathbb{R}`,
+$`(q, p) \mapsto (q, p 1)` ({name}`TauCeti.CotangentBundle.lineDiffeomorph`), and it carries
+$`\omega` to the standard area form $`dq \land dp` of the plane,
+$`(a, b), (a', b') \mapsto a b' - b a'`
+({forward}`TauCeti.CotangentBundle.mpullback_lineDiffeomorph_constSmooth`). This is the global form
+of the coordinate plane $`(t, e)` of a time and its conjugate momentum in the extended phase space
+of time-dependent mechanics.
 
 ## References
 
-* A. Cannas da Silva, *Lectures on Symplectic Geometry*, Lecture Notes in Mathematics 1764,
+* A. Cannas da Silva, _Lectures on Symplectic Geometry_, Lecture Notes in Mathematics 1764,
   Springer, 2001, Section 2.
 -/
 
@@ -45,9 +51,10 @@ open scoped Manifold ContDiff
 
 namespace TauCeti.CotangentBundle
 
-/-- **The cotangent bundle of a normed space is a symplectic vector space.** The global
-coordinates `T*E ≃ E × (E →L[ℝ] ℝ)` pull the constant linear form
-`((δq, δp), (δq', δp')) ↦ δp'(δq) - δp(δq')` back to the canonical symplectic form `ω = -dλ`. -/
+/-- *The cotangent bundle of a normed space is a symplectic vector space.* The global coordinates
+$`T^*E \simeq` {lean}`E × (E →L[ℝ] ℝ)` pull the constant linear form
+$`((\delta q, \delta p), (\delta q', \delta p')) \mapsto \delta p'(\delta q) - \delta p(\delta q')`
+back to the canonical symplectic form $`\omega = -d\lambda`. -/
 @[simp]
 theorem mpullback_modelSpaceDiffeomorph_constSmooth (E : Type*) [NormedAddCommGroup E]
     [NormedSpace ℝ E] [FiniteDimensional ℝ E] :
@@ -63,7 +70,7 @@ theorem mpullback_modelSpaceDiffeomorph_constSmooth (E : Type*) [NormedAddCommGr
     (ContinuousLinearMap.id_apply v) (ContinuousLinearMap.id_apply w)
 
 /-- On the line, the linear cotangent form is the standard area form in the coordinates
-`(q, p 1)`: a covector `p` is multiplication by `p 1`. -/
+$`(q, p(1))`: a covector $`p` is multiplication by $`p(1)`. -/
 private theorem stdSymplecticForm_apply_one (v w : ℝ × (ℝ →L[ℝ] ℝ)) :
     stdSymplecticForm (V := ℝ) (v.1, v.2 1) (w.1, w.2 1) =
       strongDualCotangentSymplecticForm (V := ℝ) v w := by
@@ -73,9 +80,10 @@ private theorem stdSymplecticForm_apply_one (v w : ℝ × (ℝ →L[ℝ] ℝ)) :
     conj_trivial, hv, hw]
   ring
 
-/-- **The cotangent bundle of the line is the symplectic plane.** The global coordinates
-`T*ℝ ≃ ℝ × ℝ`, `(q, p) ↦ (q, p 1)`, pull the standard area form `dq ∧ dp` of the plane back to
-the canonical symplectic form `ω = -dλ`. -/
+/-- *The cotangent bundle of the line is the symplectic plane.* The global coordinates
+$`T\cdot\mathbb{R} \simeq \mathbb{R} \times \mathbb{R}`, $`(q, p) \mapsto (q, p 1)`, pull the
+standard area form $`dq \land dp` of the plane back to the canonical symplectic form
+$`\omega = -d\lambda`. -/
 @[simp]
 theorem mpullback_lineDiffeomorph_constSmooth :
     SmoothForm.mpullback (lineDiffeomorph ℝ) (lineDiffeomorph ℝ).contMDiff

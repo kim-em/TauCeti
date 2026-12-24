@@ -10,77 +10,87 @@ public import TauCeti.Geometry.Symplectic.Coadjoint.Height.RootPlane
 public import TauCeti.Geometry.Symplectic.Orientation
 public import TauCeti.Geometry.Symplectic.Transport
 import TauCeti.Geometry.Symplectic.Complex.TwoDim
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The oriented negative spaces of heights on coadjoint orbits
 
-Let `G` be a real Lie group with Lie algebra `𝔤 = GroupLieAlgebra I G`, let `O = G ⧸ G_ν` be the
-coadjoint orbit of `ν ∈ 𝔤*` with orbit map `μ : O → 𝔤*`, and let `𝔤 = t + Σ F_i` be a root-plane
-decomposition (`TauCeti.IsRootPlaneDecomposition B t α F J`) for an invariant form `B`: every
-`H ∈ t` acts on the plane `F_i` by `α_i(H) J_i`, for a rotation `J_i` with `J_i² = -1`. At a point
-`x` of the orbit with `μ x = B q`, `q ∈ t`, the height `f_X = ⟨μ, X⟩` of `X ∈ t` is critical, and
-its Morse index is the sum of the dimensions of the planes with `α_i(q) α_i(X) > 0`
-(`manifoldMorseIndex_orbitMap_coadjointRepresentation_apply_eq_sum` in the namespace
-`TauCeti.IsRootPlaneDecomposition`).
+Let $`G` be a real Lie group with Lie algebra
+$`\mathfrak{g} = \operatorname{GroupLieAlgebra}(I, G)`, let $`O = G / G_{\nu}` be the coadjoint
+orbit of $`\nu \in \mathfrak{g}^*` with orbit map $`\mu : O \to \mathfrak{g}^*`, and let
+$`\mathfrak{g} = t + \Sigma F_i` be a root-plane decomposition
+($`\operatorname{IsRootPlaneDecomposition}(B, t, \alpha, F, J)`) for an invariant form $`B`: every
+$`H \in t` acts on the plane $`F_i` by $`\alpha_i(H) J_i`, for a rotation $`J_i` with $`J_i^2 = -1`.
+At a point $`x` of the orbit with $`\mu x = B q`, $`q \in t`, the height
+$`f_X = \langle\mu, X\rangle` of $`X \in t` is critical, and its Morse index is the sum of the
+dimensions of the planes with $`\alpha_i(q) \alpha_i(X) > 0`
+({name (full := TauCeti.IsRootPlaneDecomposition.manifoldMorseIndex_orbitMap_coadjointRepresentation_apply_eq_sum)}`manifoldMorseIndex_orbitMap_coadjointRepresentation_apply_eq_sum`
+in the namespace {name}`TauCeti.IsRootPlaneDecomposition`).
 
-This file makes that count geometric. The **negative root-plane sum** `N_x ⊆ T_x O`
-(`TauCeti.negativeRootPlaneSum`) is the space of generators `ξ_O(x)` of the vectors `ξ` of those
-planes. For a separating `B`:
+This file makes that count geometric. The *negative root-plane sum* $`N_x \subseteq T_x O`
+({forward}`TauCeti.negativeRootPlaneSum`) is the space of generators $`\xi_O(x)` of the vectors
+$`\xi` of those planes. For a separating $`B`:
 
-* the Hessian of `f_X` at `x` is negative definite on `N_x`
-  (`TauCeti.IsRootPlaneDecomposition.criticalHessian_apply_self_neg_of_mem_negativeRootPlaneSum`),
-  and `N_x` has the dimension of the Morse index
-  (`TauCeti.IsRootPlaneDecomposition.finrank_negativeRootPlaneSum`), so `N_x` is a maximal
-  negative definite subspace for the Hessian, the space of directions in which `f_X` decreases
-  that an orientation of the negative handle of `f_X` at `x` orients;
-* the rotations `J_i` of the planes induce a complex structure `J_N` on `N_x`
-  (`TauCeti.IsRootPlaneDecomposition.negativeRootPlaneComplexStructure`), characterized by
-  `J_N ξ_O(x) = (J_i ξ)_O(x)` for `ξ ∈ F_i`
-  (`TauCeti.IsRootPlaneDecomposition.coe_negativeRootPlaneComplexStructure_apply`);
-* its complex orientation (`TauCeti.IsRootPlaneDecomposition.negativeRootPlaneOrientation`) is
-  the orientation of every basis `(v₁, J v₁, …, vₙ, J vₙ)` of `N_x` built by listing negative planes
-  and choosing a vector `vₖ` in each, read through `ξ ↦ ξ_O(x)`
-  (`TauCeti.IsRootPlaneDecomposition.negativeRootPlaneOrientation_eq_basis_orientation`). When the
-  planes have dimension two, as for a compact group, every ordering of the negative planes and
-  every choice of nonzero vectors gives such a basis
-  (`TauCeti.IsRootPlaneDecomposition.negativeRootPlaneFrame`), and all of them are positive
-  (`TauCeti.IsRootPlaneDecomposition.orientation_negativeRootPlaneFrame`). In particular the
-  orientation does not depend on the order in which the planes are listed.
+* the Hessian of $`f_X` at $`x` is negative definite on $`N_x`
+  ({forward}`TauCeti.IsRootPlaneDecomposition.criticalHessian_apply_self_neg_of_mem_negativeRootPlaneSum`),
+  and $`N_x` has the dimension of the Morse index
+  ({forward}`TauCeti.IsRootPlaneDecomposition.finrank_negativeRootPlaneSum`), so $`N_x` is a maximal
+  negative definite subspace for the Hessian, the space of directions in which $`f_X` decreases that
+  an orientation of the negative handle of $`f_X` at $`x` orients;
+* the rotations $`J_i` of the planes induce a complex structure $`J_N` on $`N_x`
+  ({forward}`TauCeti.IsRootPlaneDecomposition.negativeRootPlaneComplexStructure`), characterized by
+  $`J_N \xi_O(x) = (J_i \xi)_O(x)` for $`\xi \in F_i`
+  ({forward}`TauCeti.IsRootPlaneDecomposition.coe_negativeRootPlaneComplexStructure_apply`);
+* its complex orientation ({forward}`TauCeti.IsRootPlaneDecomposition.negativeRootPlaneOrientation`)
+  is the orientation of every basis $`(v_1, J v_1, \ldots, v_n, J v_n)` of $`N_x` built by listing
+  negative planes and choosing a vector $`v_k` in each, read through $`\xi \mapsto \xi_O(x)`
+  ({forward}`TauCeti.IsRootPlaneDecomposition.negativeRootPlaneOrientation_eq_basis_orientation`).
+  When the planes have dimension two, as for a compact group, every ordering of the negative planes
+  and every choice of nonzero vectors gives such a basis
+  ({forward}`TauCeti.IsRootPlaneDecomposition.negativeRootPlaneFrame`), and all of them are positive
+  ({forward}`TauCeti.IsRootPlaneDecomposition.orientation_negativeRootPlaneFrame`). In particular
+  the orientation does not depend on the order in which the planes are listed.
 
 The critical points of a regular height are the Weyl group points of the orbit, which index the
-cells of Bott's CW model of `O` (`TauCeti.Geometry.Symplectic.Coadjoint.Height.CWModel`). At each
-of them this orients the negative handle of the height by the sum of its negative root planes and
-their rotations. Comparing these orientations with the characteristic maps of the cells is not done
-here. For the homology of the sublevel sets, the negative normal bundles of the critical
-submanifolds of any height are oriented through some invariant compatible almost complex structure
-(`TauCeti.SmoothTwoForm.IsMomentMap.exists_nonempty_negativeNormalBundleOrientation`), which is only
-asserted to exist; here the negative space and its orientation are given explicitly by the roots.
+cells of Bott's CW model of $`O`
+({module -checked}`TauCeti.Geometry.Symplectic.Coadjoint.Height.CWModel`). At each of them this
+orients the negative handle of the height by the sum of its negative root planes and their
+rotations. Comparing these orientations with the characteristic maps of the cells is not done here.
+For the homology of the sublevel sets, the negative normal bundles of the critical submanifolds of
+any height are oriented through some invariant compatible almost complex structure
+({name (scope := "TauCeti.Geometry.Symplectic.Hamiltonian.MomentMap.Perfect")}`TauCeti.SmoothTwoForm.IsMomentMap.exists_nonempty_negativeNormalBundleOrientation`),
+which is only asserted to exist; here the negative space and its orientation are given explicitly by
+the roots.
 
 ## Main definitions
 
-* `TauCeti.negativeRootPlaneSum`: the negative root-plane sum `N_x ⊆ T_x O`.
-* `TauCeti.IsRootPlaneDecomposition.negativeRootPlaneComplexStructure`: the complex structure on
-  `N_x` induced by the rotations of the planes.
-* `TauCeti.IsRootPlaneDecomposition.negativeRootPlaneOrientation`: its complex orientation, the
-  orientation of the negative handle.
-* `TauCeti.IsRootPlaneDecomposition.negativeRootPlaneFrame`: the basis `(v₁, J v₁, …, vₙ, J vₙ)`
-  of `N_x` for an ordering of the negative planes and nonzero vectors in them.
+* {forward}`TauCeti.negativeRootPlaneSum`: the negative root-plane sum $`N_x \subseteq T_x O`.
+* {forward}`TauCeti.IsRootPlaneDecomposition.negativeRootPlaneComplexStructure`: the complex
+  structure on $`N_x` induced by the rotations of the planes.
+* {forward}`TauCeti.IsRootPlaneDecomposition.negativeRootPlaneOrientation`: its complex orientation,
+  the orientation of the negative handle.
+* {forward}`TauCeti.IsRootPlaneDecomposition.negativeRootPlaneFrame`: the basis
+  $`(v_1, J v_1, \ldots, v_n, J v_n)` of $`N_x` for an ordering of the negative planes and nonzero
+  vectors in them.
 
 ## Main results
 
-* `TauCeti.IsRootPlaneDecomposition.criticalHessian_apply_self_neg_of_mem_negativeRootPlaneSum`:
-  the Hessian of `f_X` is negative definite on `N_x`.
-* `TauCeti.IsRootPlaneDecomposition.finrank_negativeRootPlaneSum`: `dim N_x` is the Morse index.
-* `TauCeti.IsRootPlaneDecomposition.negativeRootPlaneOrientation_eq_basis_orientation`: the
-  bases `(v₁, J v₁, …, vₙ, J vₙ)` of `N_x` from the negative planes are positive.
-* `TauCeti.IsRootPlaneDecomposition.orientation_negativeRootPlaneFrame`: for planes of dimension
-  two, the frame of every ordering of the negative planes is positive.
+* {forward}`TauCeti.IsRootPlaneDecomposition.criticalHessian_apply_self_neg_of_mem_negativeRootPlaneSum`:
+  the Hessian of $`f_X` is negative definite on $`N_x`.
+* {forward}`TauCeti.IsRootPlaneDecomposition.finrank_negativeRootPlaneSum`: $`\dim N_x` is the Morse
+  index.
+* {forward}`TauCeti.IsRootPlaneDecomposition.negativeRootPlaneOrientation_eq_basis_orientation`: the
+  bases $`(v_1, J v_1, \ldots, v_n, J v_n)` of $`N_x` from the negative planes are positive.
+* {forward}`TauCeti.IsRootPlaneDecomposition.orientation_negativeRootPlaneFrame`: for planes of
+  dimension two, the frame of every ordering of the negative planes is positive.
 
 ## References
 
-* R. Bott, *An application of the Morse theory to the topology of Lie-groups*, Bull. Soc. Math.
+* R. Bott, _An application of the Morse theory to the topology of Lie-groups_, Bull. Soc. Math.
   France 84 (1956), 251–281.
-* J. Milnor, *Morse Theory*, Annals of Mathematics Studies 51, Princeton University Press, 1963,
+* J. Milnor, _Morse Theory_, Annals of Mathematics Studies 51, Princeton University Press, 1963,
   Section 3 (the cell attached at a critical point is the negative space of the Hessian).
 -/
 
@@ -105,13 +115,13 @@ variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensi
 
 /-! ### The negative root-plane sum -/
 
-/-- **The negative root-plane sum** of the height `f_X` at a point `x` of the coadjoint orbit, for
-`q, X ∈ t`: the subspace of `T_x O` of the generators `ξ_O(x)` of the vectors `ξ` of the root
-planes `F_i` with `α_i(q) α_i(X) > 0`. For an invariant `B` with `μ x = B q`, the Hessian of `f_X`
-at `x` is negative definite on it
-(`TauCeti.IsRootPlaneDecomposition.criticalHessian_apply_self_neg_of_mem_negativeRootPlaneSum`), and
-for a separating such `B` its dimension is the Morse index
-(`TauCeti.IsRootPlaneDecomposition.finrank_negativeRootPlaneSum`). -/
+/-- *The negative root-plane sum* of the height $`f_X` at a point {lean}`x` of the coadjoint orbit,
+for $`q, X \in t`: the subspace of $`T_x O` of the generators $`\xi_O(x)` of the vectors $`\xi` of
+the root planes $`F_i` with $`\alpha_i(q) \alpha_i(X) > 0`. For an invariant $`B` with
+$`\mu x = B q`, the Hessian of $`f_X` at {lean}`x` is negative definite on it
+({forward}`TauCeti.IsRootPlaneDecomposition.criticalHessian_apply_self_neg_of_mem_negativeRootPlaneSum`),
+and for a separating such $`B` its dimension is the Morse index
+({forward}`TauCeti.IsRootPlaneDecomposition.finrank_negativeRootPlaneSum`). -/
 def negativeRootPlaneSum (α : ι → Dual ℝ t) (F : ι → Submodule ℝ (GroupLieAlgebra I G)) (q X : t)
     (x : G ⧸ (coadjointRepresentation ℝ I G).stabilizer ν) :
     Submodule ℝ (TangentSpace
@@ -121,8 +131,8 @@ def negativeRootPlaneSum (α : ι → Dual ℝ t) (F : ι → Submodule ℝ (Gro
       𝓘(ℝ, Subgroup.QuotientModelSpace I ((coadjointRepresentation ℝ I G).stabilizer ν))
       (G ⧸ (coadjointRepresentation ℝ I G).stabilizer ν)).eval x)
 
-/-- A tangent vector lies in the negative root-plane sum exactly when it is the generator `ξ_O(x)`
-of a vector `ξ` of the planes `F_i` with `α_i(q) α_i(X) > 0`. -/
+/-- A tangent vector lies in the negative root-plane sum exactly when it is the generator
+$`\xi_O(x)` of a vector $`\xi` of the planes $`F_i` with $`\alpha_i(q) \alpha_i(X) > 0`. -/
 @[simp]
 theorem mem_negativeRootPlaneSum_iff {v : TangentSpace
       𝓘(ℝ, Subgroup.QuotientModelSpace I ((coadjointRepresentation ℝ I G).stabilizer ν)) x} :
@@ -135,14 +145,15 @@ theorem mem_negativeRootPlaneSum_iff {v : TangentSpace
     InfinitesimalAction.fundamental_apply]
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [LieGroup I ∞ G] in
-/-- A vector of a plane `F_i` with `α_i(q) α_i(X) > 0` lies in the sum of these planes. -/
+/-- A vector of a plane $`F_i` with $`\alpha_i(q) \alpha_i(X) > 0` lies in the sum of these planes.
+-/
 private theorem mem_biSup_negativePlanes {i : ι} (hi : 0 < α i q * α i X)
     {ξ : GroupLieAlgebra I G} (hξ : ξ ∈ F i) :
     ξ ∈ ⨆ i ∈ ({i | 0 < α i q * α i X} : Finset ι), F i :=
   le_biSup F (Finset.mem_filter.2 ⟨Finset.mem_univ i, hi⟩) hξ
 
-/-- The generator `ξ_O(x)` of a vector `ξ` of a plane `F_i` with `α_i(q) α_i(X) > 0` lies in the
-negative root-plane sum. -/
+/-- The generator $`\xi_O(x)` of a vector {lean}`ξ` of a plane $`F_i` with
+$`\alpha_i(q) \alpha_i(X) > 0` lies in the negative root-plane sum. -/
 theorem fundamentalVectorField_mem_negativeRootPlaneSum {i : ι} (hi : 0 < α i q * α i X)
     {ξ : GroupLieAlgebra I G} (hξ : ξ ∈ F i) :
     fundamentalVectorField
@@ -152,10 +163,10 @@ theorem fundamentalVectorField_mem_negativeRootPlaneSum {i : ι} (hi : 0 < α i 
 
 namespace IsRootPlaneDecomposition
 
-/-- **The Hessian of a height is negative definite on the negative root-plane sum.** In a
-root-plane decomposition of `𝔤` for an invariant form `B`, if `μ x = B q` with `q ∈ t`, then for
-`X ∈ t` the Hessian of the height `f_X` at the critical point `x` is negative on every nonzero
-vector of the negative root-plane sum. -/
+/-- *The Hessian of a height is negative definite on the negative root-plane sum.* In a root-plane
+decomposition of $`\mathfrak{g}` for an invariant form {lean}`B`, if $`\mu x = B q` with $`q \in t`,
+then for $`X \in t` the Hessian of the height $`f_X` at the critical point {lean}`x` is negative on
+every nonzero vector of the negative root-plane sum. -/
 theorem criticalHessian_apply_self_neg_of_mem_negativeRootPlaneSum
     (hD : IsRootPlaneDecomposition B t α F J) (hB : B.lieInvariant (GroupLieAlgebra I G))
     (hq : (coadjointRepresentation ℝ I G).orbitMap ν x = B q)
@@ -176,8 +187,9 @@ theorem criticalHessian_apply_self_neg_of_mem_negativeRootPlaneSum
     ← LinearMap.BilinMap.toQuadraticMap_apply]
   exact hD.toQuadraticMap_heightHessian_neg q X (fun i hi ↦ (Finset.mem_filter.1 hi).2) hξ hξ0
 
-/-- A vector `ξ` of the planes with `α_i(q) α_i(X) > 0` whose generator vanishes at a point `x`
-with `μ x = B q` is zero: these planes meet the stabilizer of `B q` only in zero. -/
+/-- A vector {lean}`ξ` of the planes with $`\alpha_i(q) \alpha_i(X) > 0` whose generator vanishes at
+a point {lean}`x` with $`\mu x = B q` is zero: these planes meet the stabilizer of {lean}`B q` only
+in zero. -/
 private theorem eq_zero_of_fundamentalVectorField_eq_zero (hD : IsRootPlaneDecomposition B t α F J)
     (hB : B.lieInvariant (GroupLieAlgebra I G)) (hsep : B.SeparatingLeft)
     (hq : (coadjointRepresentation ℝ I G).orbitMap ν x = B q) {ξ : GroupLieAlgebra I G}
@@ -196,11 +208,11 @@ private theorem eq_zero_of_fundamentalVectorField_eq_zero (hD : IsRootPlaneDecom
   exact Submodule.disjoint_def.1 (hD.disjoint_biSup_lieAnnihilator hB hsep q) ξ (hle hξ)
     ((mem_lieAnnihilator ℝ _).2 h0)
 
-/-- **The dimension of the negative root-plane sum.** In a root-plane decomposition of `𝔤` for a
-separating invariant form `B`, if `μ x = B q` with `q ∈ t`, then for `X ∈ t` the negative
-root-plane sum at `x` has the dimension of the Morse index of the height `f_X` at `x`. With the
-negative definiteness of the Hessian on it
-(`TauCeti.IsRootPlaneDecomposition.criticalHessian_apply_self_neg_of_mem_negativeRootPlaneSum`),
+/-- *The dimension of the negative root-plane sum.* In a root-plane decomposition of $`\mathfrak{g}`
+for a separating invariant form {lean}`B`, if $`\mu x = B q` with $`q \in t`, then for $`X \in t`
+the negative root-plane sum at {lean}`x` has the dimension of the Morse index of the height $`f_X`
+at {lean}`x`. With the negative definiteness of the Hessian on it
+({name}`TauCeti.IsRootPlaneDecomposition.criticalHessian_apply_self_neg_of_mem_negativeRootPlaneSum`),
 it is a maximal negative definite subspace for the Hessian. -/
 theorem finrank_negativeRootPlaneSum (hD : IsRootPlaneDecomposition B t α F J)
     (hB : B.lieInvariant (GroupLieAlgebra I G)) (hsep : B.SeparatingLeft)
@@ -226,7 +238,7 @@ theorem finrank_negativeRootPlaneSum (hD : IsRootPlaneDecomposition B t α F J)
 
 /-! ### The complex structure and the orientation -/
 
-/-- The rotation `J_i` of a root plane, as an almost complex structure on the plane. -/
+/-- The rotation $`J_i` of a root plane, as an almost complex structure on the plane. -/
 private def planeComplexStructure (hD : IsRootPlaneDecomposition B t α F J) (i : ι) :
     AlmostComplexStructure (F i) where
   toLinearMap := J i
@@ -239,8 +251,8 @@ private theorem planeComplexStructure_apply (hD : IsRootPlaneDecomposition B t �
     (v : F i) : hD.planeComplexStructure i v = J i v :=
   (rfl)
 
-/-- The map `u ↦ (Σ u_i)_O(x)` from the product of the planes with `α_i(q) α_i(X) > 0` onto the
-negative root-plane sum. -/
+/-- The map $`u \mapsto (\Sigma u_i)_O(x)` from the product of the planes with
+$`\alpha_i(q) \alpha_i(X) > 0` onto the negative root-plane sum. -/
 private def toNegativeRootPlaneSum (q X : t)
     (x : G ⧸ (coadjointRepresentation ℝ I G).stabilizer ν) :
     ((i : {i // 0 < α i q * α i X}) → F i) →ₗ[ℝ] negativeRootPlaneSum α F q X x where
@@ -272,8 +284,8 @@ private theorem toNegativeRootPlaneSum_single [DecidableEq ι] (i : {i // 0 < α
   rw [coe_toNegativeRootPlaneSum_apply, Finset.sum_eq_single i (fun j _ hj ↦ by simp [hj])
     (by simp), Pi.single_eq_same]
 
-/-- The map `u ↦ (Σ u_i)_O(x)` is a linear isomorphism from the product of the planes with
-`α_i(q) α_i(X) > 0` onto the negative root-plane sum. -/
+/-- The map $`u \mapsto (\Sigma u_i)_O(x)` is a linear isomorphism from the product of the planes
+with $`\alpha_i(q) \alpha_i(X) > 0` onto the negative root-plane sum. -/
 private def negativeRootPlaneSumEquiv (hD : IsRootPlaneDecomposition B t α F J)
     (hB : B.lieInvariant (GroupLieAlgebra I G)) (hsep : B.SeparatingLeft)
     (hq : (coadjointRepresentation ℝ I G).orbitMap ν x = B q) (X : t) :
@@ -299,11 +311,12 @@ private def negativeRootPlaneSumEquiv (hD : IsRootPlaneDecomposition B t α F J)
         fun i ↦ (μ i : GroupLieAlgebra I G)).symm
     rw [coe_toNegativeRootPlaneSum_apply, hsum, hξv]
 
-/-- **The complex structure of the negative root-plane sum.** In a root-plane decomposition of `𝔤`
-for a separating invariant form `B`, if `μ x = B q` with `q ∈ t`, the rotations `J_i` of the
-planes with `α_i(q) α_i(X) > 0` induce an almost complex structure on the negative root-plane sum
-at `x`, which sends `ξ_O(x)` to `(J_i ξ)_O(x)` for `ξ ∈ F_i`
-(`TauCeti.IsRootPlaneDecomposition.coe_negativeRootPlaneComplexStructure_apply`). -/
+/-- *The complex structure of the negative root-plane sum.* In a root-plane decomposition of
+$`\mathfrak{g}` for a separating invariant form {lean}`B`, if $`\mu x = B q` with $`q \in t`, the
+rotations $`J_i` of the planes with $`\alpha_i(q) \alpha_i(X) > 0` induce an almost complex
+structure on the negative root-plane sum at {lean}`x`, which sends $`\xi_O(x)` to $`(J_i \xi)_O(x)`
+for $`\xi \in F_i`
+({forward}`TauCeti.IsRootPlaneDecomposition.coe_negativeRootPlaneComplexStructure_apply`). -/
 def negativeRootPlaneComplexStructure (hD : IsRootPlaneDecomposition B t α F J)
     (hB : B.lieInvariant (GroupLieAlgebra I G)) (hsep : B.SeparatingLeft)
     (hq : (coadjointRepresentation ℝ I G).orbitMap ν x = B q) (X : t) :
@@ -311,8 +324,8 @@ def negativeRootPlaneComplexStructure (hD : IsRootPlaneDecomposition B t α F J)
   (AlmostComplexStructure.pi fun i : {i // 0 < α i q * α i X} ↦
     hD.planeComplexStructure i).transport (hD.negativeRootPlaneSumEquiv hB hsep hq X)
 
-/-- The complex structure of the negative root-plane sum rotates the generator of a vector `ξ` of a
-negative plane `F_i` to the generator of `J_i ξ`: `J_N ξ_O(x) = (J_i ξ)_O(x)`. -/
+/-- The complex structure of the negative root-plane sum rotates the generator of a vector $`\xi` of
+a negative plane $`F_i` to the generator of $`J_i \xi`: $`J_N \xi_O(x) = (J_i \xi)_O(x)`. -/
 theorem coe_negativeRootPlaneComplexStructure_apply (hD : IsRootPlaneDecomposition B t α F J)
     (hB : B.lieInvariant (GroupLieAlgebra I G)) (hsep : B.SeparatingLeft)
     (hq : (coadjointRepresentation ℝ I G).orbitMap ν x = B q) {i : ι} (hi : 0 < α i q * α i X)
@@ -333,12 +346,12 @@ theorem coe_negativeRootPlaneComplexStructure_apply (hD : IsRootPlaneDecompositi
     LinearEquiv.symm_apply_apply, AlmostComplexStructure.pi_single, planeComplexStructure_apply]
   exact toNegativeRootPlaneSum_single ⟨i, hi⟩ (J i v)
 
-/-- **The orientation of the negative handle.** In a root-plane decomposition of `𝔤` for a
-separating invariant form `B`, if `μ x = B q` with `q ∈ t`, the complex orientation of the negative
-root-plane sum at `x` for the rotations `J_i` of its planes, indexed by `Fin k` for the Morse index
-`k` of the height `f_X` at `x`. Every basis `(v₁, J v₁, …, vₙ, J vₙ)` from the negative planes is
-positive for it
-(`TauCeti.IsRootPlaneDecomposition.negativeRootPlaneOrientation_eq_basis_orientation`). -/
+/-- *The orientation of the negative handle.* In a root-plane decomposition of $`\mathfrak{g}` for a
+separating invariant form {lean}`B`, if $`\mu x = B q` with $`q \in t`, the complex orientation of
+the negative root-plane sum at {lean}`x` for the rotations $`J_i` of its planes, indexed by
+{lean}`Fin k` for the Morse index {lean}`k` of the height $`f_X` at {lean}`x`. Every basis
+$`(v_1, J v_1, \ldots, v_n, J v_n)` from the negative planes is positive for it
+({forward}`TauCeti.IsRootPlaneDecomposition.negativeRootPlaneOrientation_eq_basis_orientation`). -/
 def negativeRootPlaneOrientation (hD : IsRootPlaneDecomposition B t α F J)
     (hB : B.lieInvariant (GroupLieAlgebra I G)) (hsep : B.SeparatingLeft)
     (hq : (coadjointRepresentation ℝ I G).orbitMap ν x = B q) (X : t) {k : ℕ}
@@ -362,11 +375,11 @@ theorem negativeRootPlaneOrientation_def (hD : IsRootPlaneDecomposition B t α F
         ((hD.finrank_negativeRootPlaneSum hB hsep hq X).trans hk) :=
   (rfl)
 
-/-- **Bases from the negative planes are positive.** List some negative planes
-`F_(i₁), …, F_(iₙ)`, with `α_(iₖ)(q) α_(iₖ)(X) > 0`, choose `vₖ ∈ F_(iₖ)`, and suppose that the
-generators `(v₁)_O(x), (J v₁)_O(x), …, (vₙ)_O(x), (J vₙ)_O(x)` form a basis `b` of the negative
-root-plane sum. Then `b` is positive for the orientation of the negative handle, whatever the
-order of the planes. -/
+/-- *Bases from the negative planes are positive.* List some negative planes
+$`F_{i_1}, \ldots, F_{i_n}`, with $`\alpha_{i_k}(q) \alpha_{i_k}(X) > 0`, choose $`v_k \in F_{i_k}`,
+and suppose that the generators $`(v_1)_O(x), (J v_1)_O(x), \ldots, (v_n)_O(x), (J v_n)_O(x)` form a
+basis {lean}`b` of the negative root-plane sum. Then {lean}`b` is positive for the orientation of
+the negative handle, whatever the order of the planes. -/
 theorem negativeRootPlaneOrientation_eq_basis_orientation
     (hD : IsRootPlaneDecomposition B t α F J) (hB : B.lieInvariant (GroupLieAlgebra I G))
     (hsep : B.SeparatingLeft) (hq : (coadjointRepresentation ℝ I G).orbitMap ν x = B q) {n : ℕ}
@@ -394,13 +407,15 @@ theorem negativeRootPlaneOrientation_eq_basis_orientation
 
 /-! ### Frames of the negative planes -/
 
-/-- The **frame of the negative planes** for an ordering `e : Fin n ≃ {i // α_i(q) α_i(X) > 0}` of
-the negative planes, all of dimension two, and a nonzero vector `vᵢ` in each: the basis
-`(v_(e 0), J v_(e 0), …, v_(e (n - 1)), J v_(e (n - 1)))` of the negative root-plane sum, read
-through `ξ ↦ ξ_O(x)` (`TauCeti.IsRootPlaneDecomposition.coe_negativeRootPlaneFrame_two_mul`,
-`TauCeti.IsRootPlaneDecomposition.coe_negativeRootPlaneFrame_two_mul_add_one`). It is positive
-for the orientation of the negative handle
-(`TauCeti.IsRootPlaneDecomposition.orientation_negativeRootPlaneFrame`). -/
+/-- The *frame of the negative planes* for an ordering
+$`e : \operatorname{Fin}(n) \simeq \{i \mid \alpha_i(q) \alpha_i(X) > 0\}` of the negative planes,
+all of dimension two, and a nonzero vector $`v_i` in each: the basis
+$`(v_{e 0}, J v_{e 0}, \ldots, v_{e (n - 1)}, J v_{e (n - 1)})` of the negative root-plane sum, read
+through $`\xi \mapsto \xi_O(x)`
+({forward}`TauCeti.IsRootPlaneDecomposition.coe_negativeRootPlaneFrame_two_mul`,
+{forward}`TauCeti.IsRootPlaneDecomposition.coe_negativeRootPlaneFrame_two_mul_add_one`). It is
+positive for the orientation of the negative handle
+({forward}`TauCeti.IsRootPlaneDecomposition.orientation_negativeRootPlaneFrame`). -/
 def negativeRootPlaneFrame (hD : IsRootPlaneDecomposition B t α F J)
     (hB : B.lieInvariant (GroupLieAlgebra I G)) (hsep : B.SeparatingLeft)
     (hq : (coadjointRepresentation ℝ I G).orbitMap ν x = B q) (X : t)
@@ -417,8 +432,8 @@ def negativeRootPlaneFrame (hD : IsRootPlaneDecomposition B t α F J)
         (finProdFinEquiv.trans (finCongr (Nat.mul_comm n 2)))))
 
 open scoped Classical in
-/-- The frame of the negative planes at the index `(k, j)`, `k < n`, `j < 2`: the image of the
-`j`-th vector of the pair `(v_(e k), J v_(e k))` placed in the plane `e k`. -/
+/-- The frame of the negative planes at the index $`(k, j)`, $`k < n`, $`j < 2`: the image of the
+{lean}`j`-th vector of the pair $`(v_{e k}, J v_{e k})` placed in the plane {lean}`e k`. -/
 private theorem negativeRootPlaneFrame_apply (hD : IsRootPlaneDecomposition B t α F J)
     (hB : B.lieInvariant (GroupLieAlgebra I G)) (hsep : B.SeparatingLeft)
     (hq : (coadjointRepresentation ℝ I G).orbitMap ν x = B q) (X : t)
@@ -438,7 +453,7 @@ private theorem negativeRootPlaneFrame_apply (hD : IsRootPlaneDecomposition B t 
   simp only [AlmostComplexStructure.coe_basisPair, planeComplexStructure_apply]
 
 /-- The even vectors of the frame of the negative planes are the generators of the chosen vectors:
-`b_(2k) = (v_(e k))_O(x)`. -/
+$`b_{2k} = (v_{e k})_O(x)`. -/
 theorem coe_negativeRootPlaneFrame_two_mul (hD : IsRootPlaneDecomposition B t α F J)
     (hB : B.lieInvariant (GroupLieAlgebra I G)) (hsep : B.SeparatingLeft)
     (hq : (coadjointRepresentation ℝ I G).orbitMap ν x = B q) (X : t)
@@ -457,7 +472,7 @@ theorem coe_negativeRootPlaneFrame_two_mul (hD : IsRootPlaneDecomposition B t α
   exact toNegativeRootPlaneSum_single (e k) (v (e k))
 
 /-- The odd vectors of the frame of the negative planes are the generators of the rotated chosen
-vectors: `b_(2k+1) = (J v_(e k))_O(x)`. -/
+vectors: $`b_{2k+1} = (J v_{e k})_O(x)`. -/
 theorem coe_negativeRootPlaneFrame_two_mul_add_one (hD : IsRootPlaneDecomposition B t α F J)
     (hB : B.lieInvariant (GroupLieAlgebra I G)) (hsep : B.SeparatingLeft)
     (hq : (coadjointRepresentation ℝ I G).orbitMap ν x = B q) (X : t)
@@ -475,10 +490,10 @@ theorem coe_negativeRootPlaneFrame_two_mul_add_one (hD : IsRootPlaneDecompositio
   rw [h]
   exact toNegativeRootPlaneSum_single (e k) (J (e k) (v (e k)))
 
-/-- **The frame of the negative planes is positive.** For every ordering of the negative planes,
-all of dimension two, and every choice of a nonzero vector `vᵢ` in each, the frame
-`(v_(e 0), J v_(e 0), …, v_(e (n - 1)), J v_(e (n - 1)))` is positive for the orientation of the
-negative handle. -/
+/-- *The frame of the negative planes is positive.* For every ordering of the negative planes, all
+of dimension two, and every choice of a nonzero vector $`v_i` in each, the frame
+$`(v_{e 0}, J v_{e 0}, \ldots, v_{e (n - 1)}, J v_{e (n - 1)})` is positive for the orientation of
+the negative handle. -/
 theorem orientation_negativeRootPlaneFrame (hD : IsRootPlaneDecomposition B t α F J)
     (hB : B.lieInvariant (GroupLieAlgebra I G)) (hsep : B.SeparatingLeft)
     (hq : (coadjointRepresentation ℝ I G).orbitMap ν x = B q) (X : t)

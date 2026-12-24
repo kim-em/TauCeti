@@ -21,63 +21,67 @@ import TauCeti.Analysis.SpecialFunctions.Complex.CircleMap
 import TauCeti.Geometry.Symplectic.Duality
 import TauCeti.MeasureTheory.Integral.DivergenceTheorem
 import TauCeti.Analysis.Calculus.FDeriv.Submodule
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integrability and Stokes formulas for symplectic area
 
-For a constant symplectic form `ω`, the primitive `λₓ(v) = ½ ω(x, v)` identifies the
-symplectic area of a `C²` map on a closed rectangle with the integral of `λ` over its positively
-oriented boundary (`TauCeti.SymplecticForm.integral_fderiv_apply_prod_Icc`), and the symplectic
-area of a `C²` map on a closed annulus with the difference of its boundary actions.
-The outer and inner circles are both parametrized counterclockwise on `[-π, π]`, and the inner
-action is subtracted. No extension across the inner disc is needed. Together with the
-isoperimetric inequality for the boundary loops, this is the Stokes step used in energy decay
-and removal of singularities for holomorphic curves. On a closed upper half-annulus, for a map
-that is `C²` up to the diameter and sends it into a subspace on which `ω` vanishes, the
-symplectic area is the difference of the actions of the two half-circles, parametrized on
-`[0, π]`: the primitive vanishes along the diameter
-(`TauCeti.SymplecticForm.integral_fderivWithin_apply_upperHalfAnnulus`).
+For a constant symplectic form $`\omega`, the primitive $`\lambda_x(v) = \tfrac{1}{2} \omega(x, v)`
+identifies the symplectic area of a $`C^2` map on a closed rectangle with the integral of $`\lambda`
+over its positively oriented boundary
+({forward}`TauCeti.SymplecticForm.integral_fderiv_apply_prod_Icc`), and the symplectic area of a
+$`C^2` map on a closed annulus with the difference of its boundary actions. The outer and inner
+circles are both parametrized counterclockwise on $`[-\pi, \pi]`, and the inner action is
+subtracted. No extension across the inner disc is needed. Together with the isoperimetric inequality
+for the boundary loops, this is the Stokes step used in energy decay and removal of singularities
+for holomorphic curves. On a closed upper half-annulus, for a map that is $`C^2` up to the diameter
+and sends it into a subspace on which $`\omega` vanishes, the symplectic area is the difference of
+the actions of the two half-circles, parametrized on $`[0, \pi]`: the primitive vanishes along the
+diameter ({forward}`TauCeti.SymplecticForm.integral_fderivWithin_apply_upperHalfAnnulus`).
 
-For a loop `x : [0, 1] → V`, the integral of `λ` along it is the loop area
-`a(x) = ½ ∫₀¹ ω(x(t), x'(t)) dt` (`TauCeti.SymplecticForm.loopArea`). If the bottom and top sides
-of a map `u` on `[a, b] × [0, 1]` agree, so that each `t ↦ u(s, t)` is a loop, the rectangle
-formula, which in general also has the integrals of `λ` along the bottom and top sides
-(`TauCeti.SymplecticForm.integral_symplecticForm_fderiv_eq_loopArea_sub_sub_integral`),
-says that the symplectic area of `u` is `a(u(b, ·)) - a(u(a, ·))`
-(`TauCeti.SymplecticForm.integral_symplecticForm_fderiv_eq_loopArea_sub`), because the integrals
-of `λ` along two sides that agree are equal
-(`TauCeti.SymplecticForm.integral_symplecticForm_deriv_eq_of_eqOn`). In particular the loop
-area of a closed loop is the symplectic area of the cone `r x(t)` bounding it
-(`TauCeti.SymplecticForm.integral_symplecticForm_fderiv_smul_eq_loopArea`). Along a bottom or top
-side lying in a subspace on which `ω` vanishes, the integral of `λ` is zero
-(`TauCeti.SymplecticForm.integral_symplecticForm_deriv_eq_zero_of_mem`). Reparametrizing one
-period of a `2π`-periodic curve backwards as a loop on `[0, 1]` negates its area over `[-π, π]`
-(`TauCeti.SymplecticForm.loopArea_comp_sub_mul`); in particular a circle traversed clockwise has
-minus the loop area of the counterclockwise circle
-(`TauCeti.SymplecticForm.loopArea_comp_circleMap_sub_mul`). Traversing a loop of period one
-backwards negates its area (`TauCeti.SymplecticForm.loopArea_comp_neg`). Along a periodic variation
-`ξ` of a `C¹` loop `γ`, the loop area has first variation
-`d/dε a(γ + ε ξ) |_{ε = 0} = ∫₀¹ ω(ξ, γ') dt`
-(`TauCeti.SymplecticForm.hasDerivAt_loopArea_add_smul`).
-The area of `u` vanishes when `u` vanishes on the slices `s = a` and `s = b`
-(`TauCeti.SymplecticForm.integral_symplecticForm_fderiv_prod_Icc_eq_zero_of_periodic`).
+For a loop $`x : [0, 1] \to V`, the integral of $`\lambda` along it is the loop area
+$`a(x) = \tfrac{1}{2} \int_0^1 \omega(x(t), x'(t)) \, dt`
+({forward}`TauCeti.SymplecticForm.loopArea`). If the bottom and top sides of a map $`u` on
+$`[a, b] \times [0, 1]` agree, so that each $`t \mapsto u(s, t)` is a loop, the rectangle formula,
+which in general also has the integrals of $`\lambda` along the bottom and top sides
+({forward}`TauCeti.SymplecticForm.integral_symplecticForm_fderiv_eq_loopArea_sub_sub_integral`),
+says that the symplectic area of $`u` is $`a(u(b, \cdot)) - a(u(a, \cdot))`
+({forward}`TauCeti.SymplecticForm.integral_symplecticForm_fderiv_eq_loopArea_sub`), because the
+integrals of $`\lambda` along two sides that agree are equal
+({forward}`TauCeti.SymplecticForm.integral_symplecticForm_deriv_eq_of_eqOn`). In particular the loop
+area of a closed loop is the symplectic area of the cone $`r \, x(t)` bounding it
+({forward}`TauCeti.SymplecticForm.integral_symplecticForm_fderiv_smul_eq_loopArea`). Along a bottom
+or top side lying in a subspace on which $`\omega` vanishes, the integral of $`\lambda` is zero
+({forward}`TauCeti.SymplecticForm.integral_symplecticForm_deriv_eq_zero_of_mem`). Reparametrizing
+one period of a $`2\pi`-periodic curve backwards as a loop on $`[0, 1]` negates its area over
+$`[-\pi, \pi]` ({forward}`TauCeti.SymplecticForm.loopArea_comp_sub_mul`); in particular a circle
+traversed clockwise has minus the loop area of the counterclockwise circle
+({forward}`TauCeti.SymplecticForm.loopArea_comp_circleMap_sub_mul`). Traversing a loop of period one
+backwards negates its area ({forward}`TauCeti.SymplecticForm.loopArea_comp_neg`). Along a periodic
+variation $`\xi` of a $`C^1` loop $`\gamma`, the loop area has first variation
+$`\frac{d}{d\varepsilon} a(\gamma + \varepsilon \xi) \big|_{\varepsilon = 0} = \int_0^1 \omega(\xi, \gamma') \, dt`
+({forward}`TauCeti.SymplecticForm.hasDerivAt_loopArea_add_smul`). The area of $`u` vanishes when
+$`u` vanishes on the slices $`s = a` and $`s = b`
+({forward}`TauCeti.SymplecticForm.integral_symplecticForm_fderiv_prod_Icc_eq_zero_of_periodic`).
 
-The loop area is Lipschitz for the uniform distance between closed loops whose speed is bounded
-by `L`: `|a(x) - a(y)| ≤ ‖ω‖ L sup ‖x - y‖`, with no closeness of the derivatives required
-(`TauCeti.SymplecticForm.abs_loopArea_sub_loopArea_le`). So the loop areas, and the actions, of
-loops of bounded speed are controlled by their uniform limits.
+The loop area is Lipschitz for the uniform distance between closed loops whose speed is bounded by
+$`L`: $`|a(x) - a(y)| \le \|\omega\| L \sup \|x - y\|`, with no closeness of the derivatives
+required ({forward}`TauCeti.SymplecticForm.abs_loopArea_sub_loopArea_le`). So the loop areas, and
+the actions, of loops of bounded speed are controlled by their uniform limits.
 
 A square-integrable differential also gives an integrable symplectic area density, on any domain
 and along any two directions
-(`TauCeti.SymplecticForm.integrableOn_fderiv_apply_of_integrableOn_norm_fderiv_sq`).
-Pairing bounded loops with functions whose norms have vanishing mean over `[0, 1]` gives
+({forward}`TauCeti.SymplecticForm.integrableOn_fderiv_apply_of_integrableOn_norm_fderiv_sq`).
+Pairing bounded loops with functions whose norms have vanishing mean over $`[0, 1]` gives
 integrals of the symplectic form that tend to zero
-(`TauCeti.SymplecticForm.tendsto_integral_apply_of_tendsto_integral_norm`).
+({forward}`TauCeti.SymplecticForm.tendsto_integral_apply_of_tendsto_integral_norm`).
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., AMS
-  Colloquium Publications **52**, 2012, Section 4.5.
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., AMS
+  Colloquium Publications *52*, 2012, Section 4.5.
 -/
 
 public section
@@ -92,8 +96,8 @@ namespace SymplecticForm
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
 
 /-- A square-integrable differential has integrable symplectic area density
-`ω(du(z) a, du(z) b)`, on any domain and for any two directions `a, b`; for maps of `ℂ` take
-`a = 1`, `b = I`. -/
+$`\omega(du(z) a, du(z) b)`, on any domain and for any two directions $`a, b`; for maps of
+$`\mathbb{C}` take $`a = 1`, $`b = I`. -/
 theorem integrableOn_fderiv_apply_of_integrableOn_norm_fderiv_sq
     [FiniteDimensional ℝ V] {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [MeasurableSpace E] [OpensMeasurableSpace E] {μ : Measure E}
@@ -116,9 +120,9 @@ theorem integrableOn_fderiv_apply_of_integrableOn_norm_fderiv_sq
       gcongr <;> exact (fderiv ℝ u z).le_opNorm _
     _ = ‖B‖ * ‖a‖ * ‖b‖ * ‖fderiv ℝ u z‖ ^ 2 := by ring
 
-/-- **Pairing with functions of vanishing mean norm.** If the loops `y_i` are bounded by `R` and the
-integrals over `[0, 1]` of the norms of the continuous `d_i` tend to `0`, then so do the integrals
-`∫₀¹ ω(y_i(t), d_i(t)) dt`. -/
+/-- *Pairing with functions of vanishing mean norm.* If the loops $`y_i` are bounded by {lean}`R`
+and the integrals over $`[0, 1]` of the norms of the continuous $`d_i` tend to $`0`, then so do the
+integrals $`\int_0^1 \omega(y_i(t), d_i(t)) \, dt`. -/
 theorem tendsto_integral_apply_of_tendsto_integral_norm [FiniteDimensional ℝ V]
     {ω : SymplecticForm V} {ι : Type*} {l : Filter ι}
     {y d : ι → ℝ → V} {R : ℝ} (hy : ∀ i t, ‖y i t‖ ≤ R) (hd : ∀ i, Continuous (d i))
@@ -139,7 +143,7 @@ theorem tendsto_integral_apply_of_tendsto_integral_norm [FiniteDimensional ℝ V
   gcongr
   exact hy i t
 
-/-- The area density of a map which is `C¹` near a compact set is integrable on it. -/
+/-- The area density of a map which is $`C^1` near a compact set is integrable on it. -/
 theorem integrableOn_fderiv_apply_of_contDiffAt [FiniteDimensional ℝ V] (ω : SymplecticForm V)
     {v : ℂ → V} {K : Set ℂ} (hK : IsCompact K) (hv : ∀ z ∈ K, ContDiffAt ℝ 1 v z) :
     IntegrableOn (fun z ↦ ω (fderiv ℝ v z 1) (fderiv ℝ v z I)) K := by
@@ -148,11 +152,12 @@ theorem integrableOn_fderiv_apply_of_contDiffAt [FiniteDimensional ℝ V] (ω : 
   exact (ω.continuousOn_apply_comp (hcont.clm_apply continuousOn_const)
     (hcont.clm_apply continuousOn_const)).integrableOn_compact hK
 
-/-- **Stokes' formula for symplectic area on a rectangle.** If `u` is `C²` at every point of the
-rectangle `Icc a b ⊆ ℝ × ℝ`, its symplectic area over the rectangle is the integral of the
-primitive `λₓ(v) = ½ ω(x, v)` along the positively oriented boundary: the right side minus the
-left side of `t ↦ ½ ω(u, ∂t u)`, minus the top side minus the bottom side of
-`s ↦ ½ ω(u, ∂s u)`. -/
+/-- *Stokes' formula for symplectic area on a rectangle.* If {lean}`u` is $`C^2` at every point of
+the rectangle $`\operatorname{Icc}(a, b) \subseteq \mathbb{R} \times \mathbb{R}`, its symplectic
+area over the rectangle is the integral of the primitive $`\lambda_x(v) = \tfrac{1}{2} \omega(x, v)`
+along the positively oriented boundary: the right side minus the left side of
+$`t \mapsto \tfrac{1}{2} \omega(u, \partial_t u)`, minus the top side minus the bottom side of
+$`s \mapsto \tfrac{1}{2} \omega(u, \partial_s u)`. -/
 theorem integral_fderiv_apply_prod_Icc [FiniteDimensional ℝ V] (ω : SymplecticForm V)
     {u : ℝ × ℝ → V} {a b : ℝ × ℝ} (hle : a ≤ b) (hu : ∀ z ∈ Icc a b, ContDiffAt ℝ 2 u z) :
     ∫ z in Icc a b, ω (fderiv ℝ u z (1, 0)) (fderiv ℝ u z (0, 1)) =
@@ -168,9 +173,10 @@ theorem integral_fderiv_apply_prod_Icc [FiniteDimensional ℝ V] (ω : Symplecti
 
 section LoopArea
 
-/-- The symplectic area `½ ∫₀¹ ω(x(t), x'(t)) dt` of a loop `x : [0, 1] → V`: the integral of the
-primitive `λₓ(v) = ½ ω(x, v)` of `ω` along the loop. For a closed loop it is the symplectic area
-of the cone `r x(t)` bounding it (`SymplecticForm.integral_symplecticForm_fderiv_smul_eq_loopArea`).
+/-- The symplectic area $`\tfrac{1}{2} \int_0^1 \omega(x(t), x'(t)) \, dt` of a loop
+$`x : [0, 1] \to V`: the integral of the primitive $`\lambda_x(v) = \tfrac{1}{2} \omega(x, v)` of
+{lean}`ω` along the loop. For a closed loop it is the symplectic area of the cone $`r \, x(t)`
+bounding it ({forward}`SymplecticForm.integral_symplecticForm_fderiv_smul_eq_loopArea`).
 -/
 noncomputable def loopArea (ω : SymplecticForm V) (x : ℝ → V) : ℝ :=
   (1 / 2 : ℝ) * ∫ t in (0 : ℝ)..1, ω (x t) (deriv x t)
@@ -184,9 +190,11 @@ theorem loopArea_def (ω : SymplecticForm V) (x : ℝ → V) :
 theorem loopArea_const (ω : SymplecticForm V) (v : V) : ω.loopArea (fun _ ↦ v) = 0 := by
   simp [loopArea_def]
 
-/-- **The loop area of a circle traversed backwards.** If `g` is `2π`-periodic, the loop
-`t ↦ g(θ₀ - 2πt)` runs once through a period of `g` in the reverse direction, so its loop area
-is minus the area `½ ∫_{-π}^{π} ω(g(θ), g'(θ)) dθ` of `g` over one period. -/
+/-- *The loop area of a circle traversed backwards.* If {lean}`g` is $`2\pi`-periodic, the loop
+$`t \mapsto g(\theta_0 - 2\pi t)` runs once through a period of {lean}`g` in the reverse direction,
+so its loop area is minus the area
+$`\tfrac{1}{2} \int_{-\pi}^{\pi} \omega(g(\theta), g'(\theta)) \, d\theta` of {lean}`g` over one
+period. -/
 theorem loopArea_comp_sub_mul (ω : SymplecticForm V) {g : ℝ → V} (hg : Function.Periodic g (2 * π))
     (θ₀ : ℝ) :
     ω.loopArea (fun t ↦ g (θ₀ - 2 * π * t)) =
@@ -210,9 +218,10 @@ theorem loopArea_comp_sub_mul (ω : SymplecticForm V) {g : ℝ → V} (hg : Func
   simp only [hderiv, hsmul, intervalIntegral.integral_const_mul, hsub, hshift, smul_eq_mul]
   field_simp
 
-/-- **The loop area of a circle traversed forwards.** If `g` is `2π`-periodic, the loop
-`t ↦ g(θ₀ + 2πt)` runs once through a period of `g`, so its loop area is the area
-`½ ∫_{-π}^{π} ω(g(θ), g'(θ)) dθ` of `g` over one period. -/
+/-- *The loop area of a circle traversed forwards.* If {lean}`g` is $`2\pi`-periodic, the loop
+$`t \mapsto g(\theta_0 + 2\pi t)` runs once through a period of {lean}`g`, so its loop area is the
+area $`\tfrac{1}{2} \int_{-\pi}^{\pi} \omega(g(\theta), g'(\theta)) \, d\theta` of {lean}`g` over
+one period. -/
 theorem loopArea_comp_add_mul (ω : SymplecticForm V) {g : ℝ → V} (hg : Function.Periodic g (2 * π))
     (θ₀ : ℝ) :
     ω.loopArea (fun t ↦ g (θ₀ + 2 * π * t)) =
@@ -229,9 +238,10 @@ theorem loopArea_comp_add_mul (ω : SymplecticForm V) {g : ℝ → V} (hg : Func
     intervalIntegral.integral_comp_neg (fun θ ↦ ω (g θ) (deriv g θ)), neg_neg]
   ring
 
-/-- **The loop area of a circle traversed clockwise.** The loop `t ↦ u(c + r e^{i(θ₀ - 2πt)})`,
-which runs once clockwise around the circle of radius `r` about `c`, has minus the loop area of
-the counterclockwise loop `t ↦ u(c + r e^{2πit})`. -/
+/-- *The loop area of a circle traversed clockwise.* The loop
+$`t \mapsto u(c + r e^{i(\theta_0 - 2\pi t)})`, which runs once clockwise around the circle of
+radius {lean}`r` about {lean}`c`, has minus the loop area of the counterclockwise loop
+$`t \mapsto u(c + r e^{2\pi i t})`. -/
 theorem loopArea_comp_circleMap_sub_mul (ω : SymplecticForm V) (u : ℂ → V) (c : ℂ) (r θ₀ : ℝ) :
     ω.loopArea (fun t ↦ u (circleMap c r (θ₀ - 2 * π * t))) =
       -ω.loopArea (fun t ↦ u (circleMap c r (2 * π * t))) := by
@@ -241,8 +251,8 @@ theorem loopArea_comp_circleMap_sub_mul (ω : SymplecticForm V) (u : ℂ → V) 
   simp only [zero_add] at h
   rw [ω.loopArea_comp_sub_mul hg θ₀, h]
 
-/-- **The loop area of a loop traversed backwards.** If `x` is `1`-periodic, the loop
-`t ↦ x(-t)` has the opposite loop area. -/
+/-- *The loop area of a loop traversed backwards.* If {lean}`x` is $`1`-periodic, the loop
+$`t \mapsto x(-t)` has the opposite loop area. -/
 theorem loopArea_comp_neg (ω : SymplecticForm V) {x : ℝ → V} (hx : Function.Periodic x 1) :
     ω.loopArea (fun t ↦ x (-t)) = -ω.loopArea x := by
   have hper : Function.Periodic (fun t ↦ ω (x t) (deriv x t)) 1 := fun t ↦ by
@@ -256,9 +266,10 @@ theorem loopArea_comp_neg (ω : SymplecticForm V) {x : ℝ → V} (hx : Function
 variable [FiniteDimensional ℝ V] {u : ℝ × ℝ → V} {a b : ℝ}
 
 open intervalIntegral in
-/-- **The first variation of the symplectic area of a loop.** For `C¹` loops `γ` and `ξ` with
-`γ 1 = γ 0` and `ξ 1 = ξ 0`, the area `½ ∫₀¹ ω(γ + ε ξ, γ' + ε ξ') dt` has derivative
-`∫₀¹ ω(ξ, γ') dt` at `ε = 0`. -/
+/-- *The first variation of the symplectic area of a loop.* For $`C^1` loops {lean}`γ` and {lean}`ξ`
+with {lean}`γ 1 = γ 0` and {lean}`ξ 1 = ξ 0`, the area
+$`\tfrac{1}{2} \int_0^1 \omega(\gamma + \varepsilon \xi, \gamma' + \varepsilon \xi') \, dt` has
+derivative $`\int_0^1 \omega(\xi, \gamma') \, dt` at $`\varepsilon = 0`. -/
 theorem hasDerivAt_loopArea_add_smul (ω : SymplecticForm V) {γ ξ : ℝ → V} (hγ : ContDiff ℝ 1 γ)
     (hξ : ContDiff ℝ 1 ξ) (hγ1 : γ 1 = γ 0) (hξ1 : ξ 1 = ξ 0) :
     HasDerivAt (fun ε : ℝ ↦ ω.loopArea fun t ↦ γ t + ε • ξ t)
@@ -309,10 +320,12 @@ theorem hasDerivAt_loopArea_add_smul (ω : SymplecticForm V) {γ ξ : ℝ → V}
   · simp
   · simp
 
-/-- **The symplectic area of a map on a rectangle, by its vertical and horizontal sides.** Let `u`
-be `C²` near `[a, b] × [0, 1]`. Then the symplectic area of `u` over the rectangle is the area
-`½ ∫₀¹ ω(γ, γ') dt` of the path `γ = u(b, ·)` minus that of `u(a, ·)`, minus half the difference of
-the integrals of `ω(γ, γ')` along the top side `s ↦ u(s, 1)` and the bottom side `s ↦ u(s, 0)`. -/
+/-- *The symplectic area of a map on a rectangle, by its vertical and horizontal sides.* Let
+{lean}`u` be $`C^2` near $`[a, b] \times [0, 1]`. Then the symplectic area of {lean}`u` over the
+rectangle is the area $`\tfrac{1}{2} \int_0^1 \omega(\gamma, \gamma') \, dt` of the path
+$`\gamma = u(b, \cdot)` minus that of $`u(a, \cdot)`, minus half the difference of the integrals of
+$`\omega(\gamma, \gamma')` along the top side $`s \mapsto u(s, 1)` and the bottom side
+$`s \mapsto u(s, 0)`. -/
 theorem integral_symplecticForm_fderiv_eq_loopArea_sub_sub_integral (ω : SymplecticForm V)
     (hab : a ≤ b) (hu : ∀ z ∈ Icc a b ×ˢ Icc 0 1, ContDiffAt ℝ 2 u z) :
     ∫ z in Icc a b ×ˢ Icc 0 1,
@@ -348,9 +361,10 @@ theorem integral_symplecticForm_fderiv_eq_loopArea_sub_sub_integral (ω : Symple
   rw [loopArea_def, loopArea_def, stdComplexLineReal_eq, stdComplexLineImag_eq, harea]
   ring
 
-/-- **The primitive vanishes along a path in a subspace on which `ω` vanishes.** If `γ s` lies in
-a subspace `L` with `ω = 0` on `L × L` for `s ∈ [a, b]`, then so does `γ'(s)` for `s ∈ (a, b)`,
-and the integral of the primitive `ω(γ, γ')` along `γ` over `[a, b]` is zero. -/
+/-- *The primitive vanishes along a path in a subspace on which {lean}`ω` vanishes.* If $`\gamma s`
+lies in a subspace {lean}`L` with $`\omega = 0` on $`L \times L` for $`s \in [a, b]`, then so does
+$`\gamma'(s)` for $`s \in (a, b)`, and the integral of the primitive $`\omega(\gamma, \gamma')`
+along {lean}`γ` over $`[a, b]` is zero. -/
 theorem integral_symplecticForm_deriv_eq_zero_of_mem
     (ω : SymplecticForm V) {L : Submodule ℝ V} (hLω : ∀ v ∈ L, ∀ w ∈ L, ω v w = 0) {γ : ℝ → V}
     (hab : a ≤ b) (hγ : ∀ s ∈ Icc a b, γ s ∈ L) :
@@ -364,8 +378,9 @@ theorem integral_symplecticForm_deriv_eq_zero_of_mem
     (eventually_of_mem (Icc_mem_nhds hs.1 hs.2) fun y hy ↦ L.sub_mem (hγ y hy) (hγ s hs')) 1
 
 omit [FiniteDimensional ℝ V] in
-/-- **The primitive along two paths that agree.** If two paths `γ₁` and `γ₀` agree on `[a, b]`,
-then so do the integrals of the primitive `ω(γ, γ')` along them over `[a, b]`. -/
+/-- *The primitive along two paths that agree.* If two paths {lean}`γ₁` and {lean}`γ₀` agree on
+$`[a, b]`, then so do the integrals of the primitive $`\omega(\gamma, \gamma')` along them over
+$`[a, b]`. -/
 theorem integral_symplecticForm_deriv_eq_of_eqOn (ω : SymplecticForm V) {γ₀ γ₁ : ℝ → V}
     (hab : a ≤ b) (hγ : EqOn γ₁ γ₀ (Icc a b)) :
     ∫ s in a..b, ω (γ₁ s) (deriv γ₁ s) = ∫ s in a..b, ω (γ₀ s) (deriv γ₀ s) := by
@@ -375,10 +390,10 @@ theorem integral_symplecticForm_deriv_eq_of_eqOn (ω : SymplecticForm V) {γ₀ 
   have heq : γ₁ =ᶠ[𝓝 s] γ₀ := eventually_of_mem (Icc_mem_nhds hs.1 hs.2) hγ
   rw [heq.deriv_eq, hγ (Ioo_subset_Icc_self hs)]
 
-/-- **The symplectic area of a cylinder.** Let `u` be `C²` near `[a, b] × [0, 1]`, with
-`u(s, 1) = u(s, 0)` for `s ∈ [a, b]`, so that each `t ↦ u(s, t)` is a loop. Then the symplectic
-area of `u` over the rectangle is the area of the loop at `s = b` minus the area of the loop at
-`s = a`. -/
+/-- *The symplectic area of a cylinder.* Let {lean}`u` be $`C^2` near $`[a, b] \times [0, 1]`, with
+$`u(s, 1) = u(s, 0)` for $`s \in [a, b]`, so that each $`t \mapsto u(s, t)` is a loop. Then the
+symplectic area of {lean}`u` over the rectangle is the area of the loop at $`s = b` minus the area
+of the loop at $`s = a`. -/
 theorem integral_symplecticForm_fderiv_eq_loopArea_sub (ω : SymplecticForm V) (hab : a ≤ b)
     (hu : ∀ z ∈ Icc a b ×ˢ Icc 0 1, ContDiffAt ℝ 2 u z)
     (hper : ∀ s ∈ Icc a b, u (s, 1) = u (s, 0)) :
@@ -389,9 +404,10 @@ theorem integral_symplecticForm_fderiv_eq_loopArea_sub (ω : SymplecticForm V) (
   rw [ω.integral_symplecticForm_fderiv_eq_loopArea_sub_sub_integral hab hu,
     ω.integral_symplecticForm_deriv_eq_of_eqOn hab hper, sub_self, mul_zero, sub_zero]
 
-/-- **The symplectic area of a cylinder with vanishing ends.** Let `u` be `C²` near
-`[a, b] × [0, 1]`, with `u(s, 1) = u(s, 0)` for `s ∈ [a, b]`, and let `u` vanish on the slices
-`s = a` and `s = b`. Then the symplectic area of `u` over the rectangle is zero. -/
+/-- *The symplectic area of a cylinder with vanishing ends.* Let {lean}`u` be $`C^2` near
+$`[a, b] \times [0, 1]`, with $`u(s, 1) = u(s, 0)` for $`s \in [a, b]`, and let {lean}`u` vanish on
+the slices $`s = a` and $`s = b`. Then the symplectic area of {lean}`u` over the rectangle is zero.
+-/
 theorem integral_symplecticForm_fderiv_prod_Icc_eq_zero_of_periodic (ω : SymplecticForm V)
     (hab : a ≤ b) (hu : ∀ z ∈ Icc a b ×ˢ Icc 0 1, ContDiffAt ℝ 2 u z)
     (hper : ∀ s ∈ Icc a b, u (s, 1) = u (s, 0)) (ha : ∀ t, u (a, t) = 0)
@@ -401,9 +417,9 @@ theorem integral_symplecticForm_fderiv_prod_Icc_eq_zero_of_periodic (ω : Symple
   rw [ω.integral_symplecticForm_fderiv_eq_loopArea_sub hab hu hper]
   simp only [ha, hb, loopArea_const, sub_self]
 
-/-- **The loop area is the area of a cap.** For a loop `x` that is `C²` near `[0, 1]` with
-`x 1 = x 0`, the symplectic area of the cone `D(r, t) = r x(t)` over `[0, 1] × [0, 1]`, a disc
-bounding `x`, is the loop area of `x`. -/
+/-- *The loop area is the area of a cap.* For a loop {lean}`x` that is $`C^2` near $`[0, 1]` with
+{lean}`x 1 = x 0`, the symplectic area of the cone $`D(r, t) = r \, x(t)` over
+$`[0, 1] \times [0, 1]`, a disc bounding {lean}`x`, is the loop area of {lean}`x`. -/
 theorem integral_symplecticForm_fderiv_smul_eq_loopArea (ω : SymplecticForm V) {x : ℝ → V}
     (hx : ∀ t ∈ Icc (0 : ℝ) 1, ContDiffAt ℝ 2 x t) (hx₁ : x 1 = x 0) :
     ∫ z in Icc (0 : ℝ) 1 ×ˢ Icc (0 : ℝ) 1,
@@ -416,13 +432,14 @@ theorem integral_symplecticForm_fderiv_smul_eq_loopArea (ω : SymplecticForm V) 
     (fun s _ ↦ by simp only [hx₁])]
   simp
 
-/-- **The loop area is Lipschitz for the uniform distance between loops of bounded speed.** Let
-`x` and `y` be closed loops, `x 1 = x 0` and `y 1 = y 0`, differentiable at every point of
-`[0, 1]` with derivatives continuous there and of norm at most `L`. If `‖x t - y t‖ ≤ η` on
-`[0, 1]`, then their loop areas differ by at most `‖ω‖ L η`. No closeness of the derivatives is
-needed: the difference of the areas is `½ ∫₀¹ ω(x - y, x' + y')`, because the remaining terms
-`ω(y', x - y) + ω(y, x' - y')` are the derivative of `ω(y, x - y)`, which integrates to zero over
-closed loops. -/
+/-- *The loop area is Lipschitz for the uniform distance between loops of bounded speed.* Let
+{lean}`x` and {lean}`y` be closed loops, {lean}`x 1 = x 0` and {lean}`y 1 = y 0`, differentiable at
+every point of $`[0, 1]` with derivatives continuous there and of norm at most {lean}`L`. If
+$`\|x t - y t\| \le \eta` on $`[0, 1]`, then their loop areas differ by at most
+$`\|\omega\| L \eta`. No closeness of the derivatives is needed: the difference of the areas is
+$`\tfrac{1}{2} \int_0^1 \omega(x - y, x' + y')`, because the remaining terms
+$`\omega(y', x - y) + \omega(y, x' - y')` are the derivative of $`\omega(y, x - y)`, which
+integrates to zero over closed loops. -/
 theorem abs_loopArea_sub_loopArea_le (ω : SymplecticForm V) {x y : ℝ → V} {L η : ℝ}
     (hx : ∀ t ∈ Icc (0 : ℝ) 1, DifferentiableAt ℝ x t)
     (hy : ∀ t ∈ Icc (0 : ℝ) 1, DifferentiableAt ℝ y t)
@@ -481,9 +498,10 @@ theorem abs_loopArea_sub_loopArea_le (ω : SymplecticForm V) {x y : ℝ → V} {
 
 end LoopArea
 
-/-- **Stokes' formula for symplectic area on an annulus.** The pullback area of a `C²` map is
-the outer boundary action minus the inner boundary action for the primitive `λₓ(v) = ½ ω(x, v)`.
-This identity does not require any regularity on the inner disc or a holomorphicity hypothesis. -/
+/-- *Stokes' formula for symplectic area on an annulus.* The pullback area of a $`C^2` map is the
+outer boundary action minus the inner boundary action for the primitive
+$`\lambda_x(v) = \tfrac{1}{2} \omega(x, v)`. This identity does not require any regularity on the
+inner disc or a holomorphicity hypothesis. -/
 theorem integral_fderiv_apply_annulus [FiniteDimensional ℝ V]
     (ω : SymplecticForm V) {u : ℂ → V} (z₀ : ℂ) {a b : ℝ}
     (ha : 0 ≤ a) (hab : a ≤ b)
@@ -508,13 +526,14 @@ theorem integral_fderiv_apply_annulus [FiniteDimensional ℝ V]
     ← hcircle a ⟨le_rfl, hab⟩] at hgreen
   linarith
 
-/-- **Stokes' formula for symplectic area on an upper half-annulus with isotropic diameter.** Let
-`u` be `C²` on `{z | z₀.im ≤ z.im} ∩ O` for an open set `O` containing the closed upper half `S` of
-the annulus of radii `0 ≤ a ≤ b` about `z₀`, with derivatives taken within the closed half-plane,
-and let `u` map the points of `O` on the line `z.im = z₀.im` into a subspace `L` on which `ω`
-vanishes. Then the symplectic area of `u` on `S` is the outer minus the inner half-circle action
-for the primitive `λₓ(v) = ½ ω(x, v)`, both half-circles traversed from the angle `0` to `π`: the
-diameter contributes nothing. -/
+/-- *Stokes' formula for symplectic area on an upper half-annulus with isotropic diameter.* Let
+{lean}`u` be $`C^2` on {lean}`{z | z₀.im ≤ z.im} ∩ O` for an open set {lean}`O` containing the
+closed upper half $`S` of the annulus of radii $`0 \le a \le b` about {lean}`z₀`, with derivatives
+taken within the closed half-plane, and let {lean}`u` map the points of {lean}`O` on the line
+$`\operatorname{Im} z = \operatorname{Im} z_0` into a subspace {lean}`L` on which {lean}`ω`
+vanishes. Then the symplectic area of {lean}`u` on $`S` is the outer minus the inner half-circle
+action for the primitive $`\lambda_x(v) = \tfrac{1}{2} \omega(x, v)`, both half-circles traversed
+from the angle $`0` to $`\pi`: the diameter contributes nothing. -/
 theorem integral_fderivWithin_apply_upperHalfAnnulus [FiniteDimensional ℝ V]
     (ω : SymplecticForm V) {u : ℂ → V} (z₀ : ℂ) {a b : ℝ} {O : Set ℂ} (hO : IsOpen O)
     (ha : 0 ≤ a) (hab : a ≤ b)

@@ -8,50 +8,59 @@ module
 public import TauCeti.Geometry.Manifold.FiberBundle.Principal.Curvature.Center.Integration
 public import TauCeti.Geometry.Manifold.FiberBundle.Principal.Curvature.Center.Level
 public import TauCeti.Geometry.Symplectic.AtiyahBott.PrincipalBundle
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The central level of the Atiyah–Bott momentum map
 
-Let `P → Σ` be a smooth principal `K`-bundle over a closed oriented surface whose structure group
-`K` is a compact Lie group, possibly disconnected, with Lie algebra `𝔨 = 𝔷 ⊕ [𝔨, 𝔨]`. The
-Atiyah–Bott momentum map sends a connection form `A` to its curvature `F_A`, paired with the
-sections `ξ` of the adjoint bundle as `⟨μ(A), ξ⟩ = ∫_Σ κ(F_A, ξ)`
-(`TauCeti.PrincipalBundle.atiyahBottMoment`). This file describes it on the parallel sections
-`ξ ∈ H⁰(Σ; 𝔷_P)` of the flat bundle `𝔷_P = P ×_Ad 𝔷`, the locally constant sections of the
+Let $`P \to \Sigma` be a smooth principal $`K`-bundle over a closed oriented surface whose structure
+group $`K` is a compact Lie group, possibly disconnected, with Lie algebra
+$`\mathfrak{k} = \mathfrak{z} \oplus [\mathfrak{k}, \mathfrak{k}]`. The Atiyah–Bott momentum map
+sends a connection form $`A` to its curvature $`F_A`, paired with the sections $`\xi` of the adjoint
+bundle as $`\langle\mu(A), \xi\rangle = \int_{\Sigma} \kappa(F_A, \xi)`
+({name}`TauCeti.PrincipalBundle.atiyahBottMoment`). This file describes it on the parallel sections
+$`\xi \in H^0(\Sigma; \mathfrak{z}_P)` of the flat bundle
+$`\mathfrak{z}_P = P \times_{\operatorname{Ad}} \mathfrak{z}`, the locally constant sections of the
 adjoint bundle, whose one-parameter groups lie in the ineffective kernel of the gauge action.
 
-Against such a `ξ` only the central part of a two-form counts
-(`TauCeti.PrincipalBundle.adPairing_adCenterProjection_left`), and the exact central two-forms pair
-to zero with it
-(`TauCeti.PrincipalBundle.integralTopFormₗ_adPairing_eq_zero_of_mem_adCenterExactForms`). Hence
-every form `η` of the central-curvature level (`TauCeti.PrincipalBundle.adCenterCurvatureLevel`)
-pairs with `ξ` as the curvature does, `∫_Σ κ(η, ξ) = ⟨μ(A), ξ⟩`
-(`integralTopFormₗ_adPairing_eq_atiyahBottMoment_of_mem_adCenterCurvatureLevel` in
-`TauCeti.PrincipalBundle`). So `⟨μ(A), ξ⟩` does not depend on the connection
-(`TauCeti.PrincipalBundle.atiyahBottMoment_apply_eq_of_mem_adCenterClosedForms`), and it vanishes
-when the central curvature class does
-(`TauCeti.PrincipalBundle.atiyahBottMoment_apply_eq_zero_of_adCenterCurvatureClass_eq_zero`), in
-particular when `P` carries a flat connection
-(`TauCeti.PrincipalBundle.atiyahBottMoment_apply_eq_zero_of_gaugeCurvature_eq_zero`).
+Against such a $`\xi` only the central part of a two-form counts
+({name}`TauCeti.PrincipalBundle.adPairing_adCenterProjection_left`), and the exact central two-forms
+pair to zero with it
+({name}`TauCeti.PrincipalBundle.integralTopFormₗ_adPairing_eq_zero_of_mem_adCenterExactForms`).
+Hence every form $`\eta` of the central-curvature level
+({name}`TauCeti.PrincipalBundle.adCenterCurvatureLevel`) pairs with $`\xi` as the curvature does,
+$`\int_{\Sigma} \kappa(\eta, \xi) = \langle\mu(A), \xi\rangle`
+({forward (full := TauCeti.PrincipalBundle.integralTopFormₗ_adPairing_eq_atiyahBottMoment_of_mem_adCenterCurvatureLevel)}`integralTopFormₗ_adPairing_eq_atiyahBottMoment_of_mem_adCenterCurvatureLevel`
+in {name}`TauCeti.PrincipalBundle`). So $`\langle\mu(A), \xi\rangle` does not depend on the
+connection
+({forward}`TauCeti.PrincipalBundle.atiyahBottMoment_apply_eq_of_mem_adCenterClosedForms`), and it
+vanishes when the central curvature class does
+({forward}`TauCeti.PrincipalBundle.atiyahBottMoment_apply_eq_zero_of_adCenterCurvatureClass_eq_zero`),
+in particular when $`P` carries a flat connection
+({forward}`TauCeti.PrincipalBundle.atiyahBottMoment_apply_eq_zero_of_gaugeCurvature_eq_zero`).
 
-The choice of the harmonic representative of the central class, which needs a metric on `Σ`, is
-not made here.
+The choice of the harmonic representative of the central class, which needs a metric on $`\Sigma`,
+is not made here.
 
 ## Main results
 
-* `TauCeti.PrincipalBundle.atiyahBottMoment_apply_eq_of_mem_adCenterClosedForms`: on
-  `H⁰(Σ; 𝔷_P)` the Atiyah–Bott momentum map does not depend on the connection.
-* `TauCeti.PrincipalBundle.atiyahBottMoment_apply_eq_zero_of_gaugeCurvature_eq_zero`: if `P`
-  carries a flat connection, the Atiyah–Bott momentum map vanishes on `H⁰(Σ; 𝔷_P)`.
+* {forward}`TauCeti.PrincipalBundle.atiyahBottMoment_apply_eq_of_mem_adCenterClosedForms`: on
+  $`H^0(\Sigma; \mathfrak{z}_P)` the Atiyah–Bott momentum map does not depend on the connection.
+* {forward}`TauCeti.PrincipalBundle.atiyahBottMoment_apply_eq_zero_of_gaugeCurvature_eq_zero`: if
+  $`P` carries a flat connection, the Atiyah–Bott momentum map vanishes on
+  $`H^0(\Sigma; \mathfrak{z}_P)`.
 
 ## References
 
-* M. F. Atiyah and R. Bott, *The Yang–Mills equations over Riemann surfaces*, Philos. Trans.
+* M. F. Atiyah and R. Bott, _The Yang–Mills equations over Riemann surfaces_, Philos. Trans.
   Roy. Soc. London Ser. A 308 (1983), 523–615, Section 6 (the central part of the curvature fixed
   by the topology of the bundle).
 * J. Huebschmann, *The singularities of Yang–Mills connections for bundles on a surface. I. The
-  local model*, Math. Z. 220 (1995), 595–609, arXiv:dg-ga/9411006, §1.2, p. 5 (the central
-  curvature `X_P ⊗ vol_Σ` fixed by the topology of the bundle, and the pairing of `H²` with `H⁰`).
+  local model*, Math. Z. 220 (1995), 595–609, arXiv:dg-ga/9411006, §1.2, p. 5 (the central curvature
+  $`X_P \otimes \operatorname{vol}_{\Sigma}` fixed by the topology of the bundle, and the pairing of
+  $`H^2` with $`H^0`).
 -/
 
 public section
@@ -82,8 +91,9 @@ variable {B G : Type*}
   {β : EG →L[ℝ] EG →L[ℝ] EG} (hβ : ∀ a b : GroupLieAlgebra IG G, β a b = ⁅a, b⁆)
   {A A' : SmoothForm (IB.prod IG) (ManifoldTotalSpace G P) EG 1}
 
-/-- **Against `H⁰(Σ; 𝔷_P)`, the central-curvature level pairs as the curvature**: for `η` in the
-level through `A` and `ξ ∈ H⁰(Σ; 𝔷_P)`, `∫_Σ κ(η, ξ) = ⟨μ(A), ξ⟩`. -/
+/-- *Against $`H^0(\Sigma; \mathfrak{z}_P)`, the central-curvature level pairs as the curvature*:
+for {lean}`η` in the level through {lean}`A` and $`\xi \in H^0(\Sigma; \mathfrak{z}_P)`,
+$`\int_{\Sigma} \kappa(\eta, \xi) = \langle\mu(A), \xi\rangle`. -/
 theorem integralTopFormₗ_adPairing_eq_atiyahBottMoment_of_mem_adCenterCurvatureLevel
     (hA : IsConnectionForm A) {η : adTensorialForms G P IB IG 2}
     (hη : η ∈ adCenterCurvatureLevel hβ hA) {ξ : adTensorialForms G P IB IG 0}
@@ -96,8 +106,9 @@ theorem integralTopFormₗ_adPairing_eq_atiyahBottMoment_of_mem_adCenterCurvatur
     adPairing_adCenterProjection_left _ hp, sub_eq_zero] at h
   rw [h, atiyahBottMoment_apply, SmoothForm.integralTopFormₗ_apply]
 
-/-- **On `H⁰(Σ; 𝔷_P)` the Atiyah–Bott momentum map does not depend on the connection**:
-`⟨μ(A'), ξ⟩ = ⟨μ(A), ξ⟩` for any two connection forms and every parallel section `ξ` of `𝔷_P`. -/
+/-- *On $`H^0(\Sigma; \mathfrak{z}_P)` the Atiyah–Bott momentum map does not depend on the
+connection*: $`\langle\mu(A'), \xi\rangle = \langle\mu(A), \xi\rangle` for any two connection forms
+and every parallel section {lean}`ξ` of $`\mathfrak{z}_P`. -/
 theorem atiyahBottMoment_apply_eq_of_mem_adCenterClosedForms (hA : IsConnectionForm A)
     (hA' : IsConnectionForm A') {ξ : adTensorialForms G P IB IG 0}
     (hξ : ξ ∈ adCenterClosedForms G P IB IG 0) :
@@ -106,9 +117,9 @@ theorem atiyahBottMoment_apply_eq_of_mem_adCenterClosedForms (hA : IsConnectionF
   exact integralTopFormₗ_adPairing_eq_atiyahBottMoment_of_mem_adCenterCurvatureLevel hκ o hβ hA
     (adCurvature_mem_adCenterCurvatureLevel hβ hA hA') hξ
 
-/-- **The Atiyah–Bott momentum map vanishes on `H⁰(Σ; 𝔷_P)` when the central curvature class
-does**: if `[F^𝔷_A] = 0` in `H²(Σ; 𝔷_P)`, then `⟨μ(A), ξ⟩ = 0` for every parallel section `ξ` of
-`𝔷_P`. -/
+/-- *The Atiyah–Bott momentum map vanishes on $`H^0(\Sigma; \mathfrak{z}_P)` when the central
+curvature class does*: if $`[F^{\mathfrak{z}}_A] = 0` in $`H^2(\Sigma; \mathfrak{z}_P)`, then
+$`\langle\mu(A), \xi\rangle = 0` for every parallel section {lean}`ξ` of $`\mathfrak{z}_P`. -/
 theorem atiyahBottMoment_apply_eq_zero_of_adCenterCurvatureClass_eq_zero
     (hA : IsConnectionForm A) (hc : adCenterCurvatureClass hβ hA = 0)
     {ξ : adTensorialForms G P IB IG 0} (hξ : ξ ∈ adCenterClosedForms G P IB IG 0) :
@@ -118,9 +129,10 @@ theorem atiyahBottMoment_apply_eq_zero_of_adCenterCurvatureClass_eq_zero
     ← adPairing_adCenterProjection_left _ (mem_adCenterClosedForms.1 hξ).1]
   exact integralTopFormₗ_adPairing_eq_zero_of_mem_adCenterExactForms hκ o hc hξ
 
-/-- **If `P` carries a flat connection, the Atiyah–Bott momentum map vanishes on
-`H⁰(Σ; 𝔷_P)`**: if some connection form `A'` is flat, then `⟨μ(A), ξ⟩ = 0` for every connection
-form `A` and every parallel section `ξ` of `𝔷_P`. -/
+/-- *If {lean}`P` carries a flat connection, the Atiyah–Bott momentum map vanishes on
+$`H^0(\Sigma; \mathfrak{z}_P)`*: if some connection form {lean}`A'` is flat, then
+$`\langle\mu(A), \xi\rangle = 0` for every connection form {lean}`A` and every parallel section
+{lean}`ξ` of $`\mathfrak{z}_P`. -/
 theorem atiyahBottMoment_apply_eq_zero_of_gaugeCurvature_eq_zero (hA : IsConnectionForm A)
     (hA' : IsConnectionForm A') (hflat : gaugeCurvature β A' = 0)
     {ξ : adTensorialForms G P IB IG 0} (hξ : ξ ∈ adCenterClosedForms G P IB IG 0) :

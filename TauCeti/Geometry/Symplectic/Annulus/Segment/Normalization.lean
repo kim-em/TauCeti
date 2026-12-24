@@ -18,74 +18,81 @@ import TauCeti.Geometry.Symplectic.Annulus.Segment.JetRemoval
 import TauCeti.Geometry.Symplectic.Annulus.Segment.Straightening
 import TauCeti.Geometry.Symplectic.Annulus.Strip.Normalization
 import TauCeti.Topology.Instances.Real.Strip
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Normalizing a diffeomorphism of the strip near the segments `ℤ × [0, 1]`
+# Normalizing a diffeomorphism of the strip near the segments $`\mathbb{Z} \times [0, 1]`
 
-Let `h` be a diffeomorphism of the closed strip `S = ℝ × [0, 1]` commuting with the deck
-translation `(x, y) ↦ (x + 1, y)`, equal to the identity on collars `ℝ × [0, δ]` and
-`ℝ × [1 - δ, 1]` of the two boundary lines, and fixing the segment `{0} × [0, 1]` pointwise, such
-as the lift of a diffeomorphism of the closed annulus `(ℝ / ℤ) × [0, 1]` which is the identity near
-both boundary circles and fixes an arc joining them. Such a map fixes every segment `{k} × [0, 1]`,
-`k ∈ ℤ`, and maps the square `[0, 1] × [0, 1]` onto itself
-(`TauCeti.bijOn_Icc_prod_Icc_of_add_int_of_bijOn`), fixing its boundary pointwise. This file deforms
-`h`, through diffeomorphisms of the strip of the same kind, into a map equal to the identity near
-the segments `ℤ × [0, 1]` as well
-(`TauCeti.exists_isotopy_eq_self_near_strip_segments_of_eq_self_on_collars`). The restriction of
-the final map to the square is then the identity near the whole boundary of the square. The
-deformation does not move `h` away from the segments: for a prescribed `η > 0`, every map of the
-family agrees with `h` at the points `(x, y)` at distance at least `η` from the integers.
+Let $`h` be a diffeomorphism of the closed strip $`S = \mathbb{R} \times [0, 1]` commuting with the
+deck translation $`(x, y) \mapsto (x + 1, y)`, equal to the identity on collars
+$`\mathbb{R} \times [0, \delta]` and $`\mathbb{R} \times [1 - \delta, 1]` of the two boundary lines,
+and fixing the segment $`\{0\} \times [0, 1]` pointwise, such as the lift of a diffeomorphism of the
+closed annulus $`(\mathbb{R} / \mathbb{Z}) \times [0, 1]` which is the identity near both boundary
+circles and fixes an arc joining them. Such a map fixes every segment $`\{k\} \times [0, 1]`,
+$`k \in \mathbb{Z}`, and maps the square $`[0, 1] \times [0, 1]` onto itself
+({name}`TauCeti.bijOn_Icc_prod_Icc_of_add_int_of_bijOn`), fixing its boundary pointwise. This file
+deforms $`h`, through diffeomorphisms of the strip of the same kind, into a map equal to the
+identity near the segments $`\mathbb{Z} \times [0, 1]` as well
+({forward}`TauCeti.exists_isotopy_eq_self_near_strip_segments_of_eq_self_on_collars`). The
+restriction of the final map to the square is then the identity near the whole boundary of the
+square. The deformation does not move $`h` away from the segments: for a prescribed $`\eta > 0`,
+every map of the family agrees with $`h` at the points $`(x, y)` at distance at least $`\eta` from
+the integers.
 
-The deformation runs in two stages, joined by smooth changes of time (`Real.smoothTransition`), so
-that the whole family is `C^n` jointly in the time and the point.
+The deformation runs in two stages, joined by smooth changes of time
+({name}`Real.smoothTransition`), so that the whole family is $`C^n` jointly in the time and the
+point.
 
-* **Jet removal.** Along the segment the differential of `h` is lower triangular,
-  `Dh (0, y) = [[b(y), 0], [c(y), 1]]` with `b > 0`. Precomposing with the segment jet corrections
-  `K_t` of `TauCeti.exists_stripSegmentJetCorrection_hasFDerivAt_comp_one`, which are the identity
-  on the collars, fix the segments and commute with the deck translations, deforms `h` into the
-  map `h ∘ K_1`, tangent to the identity along the segment.
-* **Straightening.** The segment straightening `TauCeti.stripSegmentStraightening` with a smooth
+* *Jet removal.* Along the segment the differential of $`h` is lower triangular,
+  $`Dh(0, y) = \begin{pmatrix} b(y) & 0 \\ c(y) & 1 \end{pmatrix}` with $`b > 0`. Precomposing with
+  the segment jet corrections $`K_t` of
+  {name}`TauCeti.exists_stripSegmentJetCorrection_hasFDerivAt_comp_one`, which are the identity on
+  the collars, fix the segments and commute with the deck translations, deforms $`h` into the map
+  $`h \circ K_1`, tangent to the identity along the segment.
+* *Straightening.* The segment straightening {name}`TauCeti.stripSegmentStraightening` with a smooth
   bump as profile, injective on the strip by
-  `TauCeti.exists_pos_forall_injOn_stripSegmentStraightening`, deforms `h ∘ K_1` into a map equal to
-  the identity near the segments. It fixes every point that `h ∘ K_1` fixes, so the collars stay
-  fixed.
+  {name}`TauCeti.exists_pos_forall_injOn_stripSegmentStraightening`, deforms $`h \circ K_1` into a
+  map equal to the identity near the segments. It fixes every point that $`h \circ K_1` fixes, so
+  the collars stay fixed.
 
-Each stage consists of maps commuting with the deck translations, fixing the segment and the
-collars pointwise, injective on the strip with invertible differential there; such a continuous
-map maps the strip onto itself (`TauCeti.bijOn_univ_prod_Icc_of_add_int_of_injOn`) and the square
-onto itself.
+Each stage consists of maps commuting with the deck translations, fixing the segment and the collars
+pointwise, injective on the strip with invertible differential there; such a continuous map maps the
+strip onto itself ({name}`TauCeti.bijOn_univ_prod_Icc_of_add_int_of_injOn`) and the square onto
+itself.
 
-For a map that fixes both boundary lines and the segment `{0} × [0, 1]` pointwise but is not yet
-the identity on collars of the lines, the collar normalization
-`TauCeti.exists_isotopy_eq_self_on_strip_collars`, which keeps the segment fixed, followed by this
-deformation, joined by `TauCeti.exists_contDiff_join_three`, deforms it into a map equal to the
-identity near the whole boundary of the square
-(`TauCeti.exists_isotopy_eq_self_near_strip_collars_and_segments`). Every map of the family fixes
-the boundary of the square pointwise, so the restrictions to the square form an isotopy relative
-to the boundary, and it agrees with the original map at the points `(x, y)` with
-`η ≤ y ≤ 1 - η` and `|x - round x| ≥ η`.
+For a map that fixes both boundary lines and the segment $`\{0\} \times [0, 1]` pointwise but is not
+yet the identity on collars of the lines, the collar normalization
+{name}`TauCeti.exists_isotopy_eq_self_on_strip_collars`, which keeps the segment fixed, followed by
+this deformation, joined by {name}`TauCeti.exists_contDiff_join_three`, deforms it into a map equal
+to the identity near the whole boundary of the square
+({forward}`TauCeti.exists_isotopy_eq_self_near_strip_collars_and_segments`). Every map of the family
+fixes the boundary of the square pointwise, so the restrictions to the square form an isotopy
+relative to the boundary, and it agrees with the original map at the points $`(x, y)` with
+$`\eta \le y \le 1 - \eta` and {forward_lean}`|x - round x| ≥ η`.
 
 In the proof that a diffeomorphism of the closed annulus preserving orientation and each boundary
 component is isotopic to the identity, this is the step between
-`TauCeti.exists_isotopy_eq_self_on_strip_collars`, which makes the map the identity near the
+{name}`TauCeti.exists_isotopy_eq_self_on_strip_collars`, which makes the map the identity near the
 boundary circles, together with the isotopy of an arc to a radial segment, and Smale's theorem,
 which applies to diffeomorphisms of the square equal to the identity near the boundary.
 
 ## Main results
 
-* `TauCeti.exists_isotopy_eq_self_near_strip_segments_of_eq_self_on_collars`: the deformation of a
-  diffeomorphism of the strip fixing the collars and the segment `{0} × [0, 1]` into one equal to
-  the identity near the segments and the collars, through maps restricting to bijections of the
-  square.
-* `TauCeti.exists_isotopy_eq_self_near_strip_collars_and_segments`: the deformation of a
-  diffeomorphism of the strip fixing both boundary lines and the segment `{0} × [0, 1]` into one
-  equal to the identity near the collars and the segments.
+* {forward}`TauCeti.exists_isotopy_eq_self_near_strip_segments_of_eq_self_on_collars`: the
+  deformation of a diffeomorphism of the strip fixing the collars and the segment
+  $`\{0\} \times [0, 1]` into one equal to the identity near the segments and the collars, through
+  maps restricting to bijections of the square.
+* {forward}`TauCeti.exists_isotopy_eq_self_near_strip_collars_and_segments`: the deformation of a
+  diffeomorphism of the strip fixing both boundary lines and the segment $`\{0\} \times [0, 1]` into
+  one equal to the identity near the collars and the segments.
 
 ## References
 
-* S. Smale, *Diffeomorphisms of the 2-sphere*, Proc. Amer. Math. Soc. 10 (1959), 621–626
+* S. Smale, _Diffeomorphisms of the 2-sphere_, Proc. Amer. Math. Soc. 10 (1959), 621–626
   (diffeomorphisms of the square that are the identity near the boundary).
-* D. B. A. Epstein, *Curves on 2-manifolds and isotopies*, Acta Math. 115 (1966), 83–107.
+* D. B. A. Epstein, _Curves on 2-manifolds and isotopies_, Acta Math. 115 (1966), 83–107.
 -/
 
 public section
@@ -98,10 +105,10 @@ namespace TauCeti
 
 /-! ### Maps of the strip fixing the collars and the segment -/
 
-/-- The maps through which the deformation runs: maps of the kind `IsStripImmersion`, commuting
-with the deck translations, mapping the strip injectively into itself, with invertible
-differential at every point of the strip, which fix the segment `{0} × [0, 1]` and the collars
-`y ≤ δ`, `y ≥ 1 - δ` of the strip pointwise. -/
+/-- The maps through which the deformation runs: maps of the kind {name}`IsStripImmersion`,
+commuting with the deck translations, mapping the strip injectively into itself, with invertible
+differential at every point of the strip, which fix the segment $`\{0\} \times [0, 1]` and the
+collars $`y \le \delta`, $`y \ge 1 - \delta` of the strip pointwise. -/
 private structure IsSegmentStripMap (δ : ℝ) (f : ℝ × ℝ → ℝ × ℝ) : Prop
     extends IsStripImmersion f where
   mk_seg : ∀ y ∈ Icc (0 : ℝ) 1, f (0, y) = (0, y)
@@ -114,7 +121,7 @@ private theorem IsSegmentStripMap.comp {δ : ℝ} {f g : ℝ × ℝ → ℝ × �
   mk_seg y hy := by simp only [comp_apply, hg.mk_seg y hy, hf.mk_seg y hy]
   collar p hp hp' := by simp only [comp_apply, hg.collar p hp hp', hf.collar p hp hp']
 
-/-- A continuous map with the properties of `IsSegmentStripMap` maps the strip onto itself. -/
+/-- A continuous map with the properties of {name}`IsSegmentStripMap` maps the strip onto itself. -/
 private theorem IsSegmentStripMap.bijOn {δ : ℝ} (hδ : 0 ≤ δ) {f : ℝ × ℝ → ℝ × ℝ}
     (hf : IsSegmentStripMap δ f) (hfc : Continuous f) :
     BijOn f (univ ×ˢ Icc 0 1) (univ ×ˢ Icc 0 1) :=
@@ -124,9 +131,9 @@ private theorem IsSegmentStripMap.bijOn {δ : ℝ} (hδ : 0 ≤ δ) {f : ℝ × 
 
 /-! ### Jet removal along the segment -/
 
-/-- Jet removal along the segment `{0} × [0, 1]`: a jointly `C^n` family of maps `K_s` of the
-kind `IsSegmentStripMap`, equal to the identity at distance at least `η` from the integers, such
-that `h ∘ K_1` is tangent to the identity along the segment. -/
+/-- Jet removal along the segment $`\{0\} \times [0, 1]`: a jointly $`C^n` family of maps $`K_s` of
+the kind {name}`IsSegmentStripMap`, equal to the identity at distance at least {lean}`η` from the
+integers, such that $`h \circ K_1` is tangent to the identity along the segment. -/
 private theorem exists_isSegmentStripMap_jetCorrection {n : ℕ∞} (hn : 1 ≤ n)
     {h : ℝ × ℝ → ℝ × ℝ} (hh : ContDiff ℝ (n + 1) h) {δ : ℝ} (hδ : 0 < δ)
     (hhs : IsSegmentStripMap δ h) {η : ℝ} (hη : 0 < η) :
@@ -153,8 +160,8 @@ private theorem exists_isSegmentStripMap_jetCorrection {n : ℕ∞} (hn : 1 ≤ 
 /-! ### Straightening near the segments -/
 
 /-- Straightening near the segments a map tangent to the identity along the segment
-`{0} × [0, 1]`, through maps of the kind `IsSegmentStripMap`, within distance `η` of the
-integers. -/
+$`\{0\} \times [0, 1]`, through maps of the kind {name}`IsSegmentStripMap`, within distance
+{lean}`η` of the integers. -/
 private theorem exists_pos_forall_isSegmentStripMap_stripSegmentStraightening {δ : ℝ}
     {g : ℝ × ℝ → ℝ × ℝ} (hg : ContDiff ℝ 1 g) (hgs : IsSegmentStripMap δ g)
     (hedge : ∀ y ∈ Icc (0 : ℝ) 1, HasFDerivAt g (ContinuousLinearMap.id ℝ (ℝ × ℝ)) (0, y))
@@ -177,7 +184,7 @@ private theorem exists_pos_forall_isSegmentStripMap_stripSegmentStraightening {�
 /-! ### The deformation -/
 
 /-- At every time the deformation is in one of its two stages, each running through maps of
-the kind `IsSegmentStripMap`. -/
+the kind {name}`IsSegmentStripMap`. -/
 private theorem isSegmentStripMap_stripSegmentStraightening_time {δ ε : ℝ}
     {G : ℝ → ℝ × ℝ → ℝ × ℝ} (hG : ∀ s ∈ Icc (0 : ℝ) 1, IsSegmentStripMap δ (G s))
     (hT : ∀ s ∈ Icc (0 : ℝ) 1,
@@ -190,18 +197,20 @@ private theorem isSegmentStripMap_stripSegmentStraightening_time {δ ε : ℝ}
   · rw [stageTime_eq_one_of_ne_zero h]
     exact hT _ (stageTime_mem_Icc 2 1 t)
 
-/-- **Normalizing a diffeomorphism of the strip near the segments `ℤ × [0, 1]`.** Let `h` be a
-`C^(n + 1)` map of the plane, `n ≥ 1`, commuting with the deck translations
-`(x, y) ↦ (x + k, y)`, fixing the segment `{0} × [0, 1]` pointwise, equal to the identity on the
-collars `ℝ × [0, δ]` and `ℝ × [1 - δ, 1]` of the strip `ℝ × [0, 1]`, mapping the strip injectively
-into itself with invertible differential at every point of the strip. For every `η > 0` there is a
-family `H_t` of maps, jointly `C^n` in the time and the point, from `H_0 = h` to a map `H_1` equal
-to the identity at the points `(x, y)` of the strip with `|x - round x| ≤ δ'`, for some `δ' > 0`,
-such that every `H_t`, `t ∈ [0, 1]`, commutes with the deck translations, fixes the segment
-`{0} × [0, 1]` and the collars pointwise, maps the strip and the square `[0, 1] × [0, 1]`
-bijectively onto themselves, has invertible differential at every point of the strip, and agrees
-with `h` at the points with `|x - round x| ≥ η`. In particular the restriction of `H_1` to the
-square is the identity near the boundary of the square. -/
+/-- *Normalizing a diffeomorphism of the strip near the segments $`\mathbb{Z} \times [0, 1]`.* Let
+{lean}`h` be a $`C^{n + 1}` map of the plane, $`n \ge 1`, commuting with the deck translations
+$`(x, y) \mapsto (x + k, y)`, fixing the segment $`\{0\} \times [0, 1]` pointwise, equal to the
+identity on the collars $`\mathbb{R} \times [0, \delta]` and $`\mathbb{R} \times [1 - \delta, 1]` of
+the strip $`\mathbb{R} \times [0, 1]`, mapping the strip injectively into itself with invertible
+differential at every point of the strip. For every $`\eta > 0` there is a family $`H_t` of maps,
+jointly $`C^n` in the time and the point, from $`H_0 = h` to a map $`H_1` equal to the identity at
+the points $`(x, y)` of the strip with {forward_lean}`|x - round x| ≤ δ'`, for some $`\delta' > 0`,
+such that every $`H_t`, $`t \in [0, 1]`, commutes with the deck translations, fixes the segment
+$`\{0\} \times [0, 1]` and the collars pointwise, maps the strip and the square
+$`[0, 1] \times [0, 1]` bijectively onto themselves, has invertible differential at every point of
+the strip, and agrees with {lean}`h` at the points with {forward_lean}`|x - round x| ≥ η`. In
+particular the restriction of $`H_1` to the square is the identity near the boundary of the square.
+-/
 theorem exists_isotopy_eq_self_near_strip_segments_of_eq_self_on_collars {n : ℕ∞} (hn : 1 ≤ n)
     {h : ℝ × ℝ → ℝ × ℝ} (hh : ContDiff ℝ (n + 1) h)
     (hper : ∀ (p : ℝ × ℝ) (k : ℤ), h (p + ((k : ℝ), 0)) = h p + ((k : ℝ), 0))
@@ -260,18 +269,19 @@ theorem exists_isotopy_eq_self_near_strip_segments_of_eq_self_on_collars {n : �
 
 /-! ### Normalizing near the collars and the segments -/
 
-/-- **Normalizing a diffeomorphism of the strip near the boundary of the square.** Let `h` be a
-`C^(n + 2)` map of the plane, `n ≥ 1`, commuting with the deck translations `(x, y) ↦ (x + k, y)`,
-fixing both boundary lines `y = 0` and `y = 1` of the strip `ℝ × [0, 1]` and the segment
-`{0} × [0, 1]` pointwise, mapping the strip injectively into itself, with invertible differential
-at every point of the strip. For every `η > 0` there is a family `H_t` of maps, jointly `C^n` in
-the time and the point, from `H_0 = h` to a map `H_1` which is the identity at the points of the
-strip in the collars `y ≤ δ` and `y ≥ 1 - δ` and in the bands `|x - round x| ≤ δ` around the
-segments `ℤ × [0, 1]`, for some `δ > 0`, such that every `H_t`, `t ∈ [0, 1]`, commutes with the
-deck translations, fixes both lines and the segment `{0} × [0, 1]` pointwise, maps the strip and
-the square `[0, 1] × [0, 1]` bijectively onto themselves with invertible differential at every
-point of the strip, and agrees with `h` at the points `(x, y)` with `η ≤ y ≤ 1 - η` and
-`|x - round x| ≥ η`. -/
+/-- *Normalizing a diffeomorphism of the strip near the boundary of the square.* Let {lean}`h` be a
+$`C^{n + 2}` map of the plane, $`n \ge 1`, commuting with the deck translations
+$`(x, y) \mapsto (x + k, y)`, fixing both boundary lines $`y = 0` and $`y = 1` of the strip
+$`\mathbb{R} \times [0, 1]` and the segment $`\{0\} \times [0, 1]` pointwise, mapping the strip
+injectively into itself, with invertible differential at every point of the strip. For every
+$`\eta > 0` there is a family $`H_t` of maps, jointly $`C^n` in the time and the point, from
+$`H_0 = h` to a map $`H_1` which is the identity at the points of the strip in the collars
+$`y \le \delta` and $`y \ge 1 - \delta` and in the bands {forward_lean}`|x - round x| ≤ δ` around
+the segments $`\mathbb{Z} \times [0, 1]`, for some $`\delta > 0`, such that every $`H_t`,
+$`t \in [0, 1]`, commutes with the deck translations, fixes both lines and the segment
+$`\{0\} \times [0, 1]` pointwise, maps the strip and the square $`[0, 1] \times [0, 1]` bijectively
+onto themselves with invertible differential at every point of the strip, and agrees with {lean}`h`
+at the points $`(x, y)` with $`\eta \le y \le 1 - \eta` and {forward_lean}`|x - round x| ≥ η`. -/
 theorem exists_isotopy_eq_self_near_strip_collars_and_segments {n : ℕ∞} (hn : 1 ≤ n)
     {h : ℝ × ℝ → ℝ × ℝ} (hh : ContDiff ℝ (n + 2) h)
     (hper : ∀ (p : ℝ × ℝ) (k : ℤ), h (p + ((k : ℝ), 0)) = h p + ((k : ℝ), 0))

@@ -10,58 +10,65 @@ public import TauCeti.Geometry.Symplectic.Cotangent.Bundle.ActionAngle.Hamiltoni
 public import TauCeti.Geometry.Symplectic.Cotangent.Bundle.Codisc
 
 import Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The `π₁`-sensitive capacity of the cotangent bundle of a torus is infinite
+# The $`\pi_1`-sensitive capacity of the cotangent bundle of a torus is infinite
 
-Let `p > 0` and let `Tⁿ = ι → AddCircle p` be the torus, `n ≥ 1`, with its cotangent bundle `T*Tⁿ`,
-the canonical symplectic form `ω` and the actions `I_j = ξ(e_j)` of a covector `ξ`
-(`TauCeti.CotangentBundle.torusActions`). In the action–angle coordinates
-`κ(θ, I) = ∑ j, I_j dθ_j`, a Hamiltonian `H = h(I)` that depends on the actions alone moves each
-point linearly on its invariant torus of constant action, with the frequencies `∇h(I)`
-(`TauCeti.CotangentBundle.isMIntegralCurve_actionAngleCover_add_smul`). A periodic orbit of
-nonzero frequency therefore winds around the torus and is not contractible in `T*Tⁿ`; the
+Let $`p > 0` and let $`T^n` = {forward_lean}`ι → AddCircle p` be the torus, $`n \ge 1`, with its
+cotangent bundle $`T\cdot T^n`, the canonical symplectic form $`\omega` and the actions
+$`I_j = \xi(e_j)` of a covector $`\xi` ({name}`TauCeti.CotangentBundle.torusActions`). In the
+action–angle coordinates $`\kappa(\theta, I) = \sum_j I_j \, d\theta_j`, a Hamiltonian $`H = h(I)`
+that depends on the actions alone moves each point linearly on its invariant torus of constant
+action, with the frequencies $`\nabla h(I)`
+({name}`TauCeti.CotangentBundle.isMIntegralCurve_actionAngleCover_add_smul`). A periodic orbit of
+nonzero frequency therefore winds around the torus and is not contractible in $`T\cdot T^n`; the
 contractible periodic orbits are constant
-(`TauCeti.CotangentBundle.eq_of_isMIntegralCurve_hamiltonianVectorField_comp_torusActions`).
+({name}`TauCeti.CotangentBundle.eq_of_isMIntegralCurve_hamiltonianVectorField_comp_torusActions`).
 
-So the fast periodic orbits contractible in any set `W` are no obstruction for functions of the
-actions. A smooth nonnegative function of the actions, compactly supported in an open set `B` of
-actions, attaining its maximum on an open set and vanishing somewhere on `B`, is admissible for
-the `π₁`-sensitive Hofer–Zehnder capacity `c°_HZ(U; W)` of the shell `U = I⁻¹(B)` in every `W`
-(`TauCeti.CotangentBundle.isContractibleHZAdmissible_comp_torusActions`). Bump functions of the
-actions of arbitrary height are of this form, so
+So the fast periodic orbits contractible in any set $`W` are no obstruction for functions of the
+actions. A smooth nonnegative function of the actions, compactly supported in an open set $`B` of
+actions, attaining its maximum on an open set and vanishing somewhere on $`B`, is admissible for the
+$`\pi_1`-sensitive Hofer–Zehnder capacity $`c^{\circ}_{\mathrm{HZ}}(U; W)` of the shell
+$`U = I^{-1}(B)` in every $`W`
+({forward}`TauCeti.CotangentBundle.isContractibleHZAdmissible_comp_torusActions`). Bump functions of
+the actions of arbitrary height are of this form, so
 
-`c°_HZ(U; W) = ∞`
+$`c^{\circ}_{\mathrm{HZ}}(U; W) = \infty`
 
-whenever `U` contains a shell `I⁻¹(B)` over a nonempty open `B`
-(`TauCeti.CotangentBundle.contractibleHZCapacity_eq_top_of_preimage_torusActions_subset`), in
-particular whenever `U` is a neighbourhood of an invariant torus `I⁻¹(I₀)`
-(`contractibleHZCapacity_eq_top_of_preimage_torusActions_singleton_subset_interior` in
-`TauCeti.CotangentBundle`).
-The unit codisc bundle `D*Tⁿ` of any continuous Riemannian metric on the torus is a
-neighbourhood of the zero section, so its capacity `c°_HZ(D*Tⁿ)` is infinite
-(`TauCeti.CotangentBundle.contractibleHZCapacity_codiscBundle_eq_top`). For the flat metric this
-reflects that a flat torus has no contractible closed geodesics, and so `S*Tⁿ` no contractible
-closed characteristics.
+whenever $`U` contains a shell $`I^{-1}(B)` over a nonempty open $`B`
+({forward}`TauCeti.CotangentBundle.contractibleHZCapacity_eq_top_of_preimage_torusActions_subset`),
+in particular whenever $`U` is a neighbourhood of an invariant torus $`I^{-1}(I_0)`
+({forward (full := TauCeti.CotangentBundle.contractibleHZCapacity_eq_top_of_preimage_torusActions_singleton_subset_interior)}`contractibleHZCapacity_eq_top_of_preimage_torusActions_singleton_subset_interior`
+in {name}`TauCeti.CotangentBundle`). The unit codisc bundle $`D\cdot T^n` of any continuous
+Riemannian metric on the torus is a neighbourhood of the zero section, so its capacity
+$`c^{\circ}_{\mathrm{HZ}}(D^*T^n)` is infinite
+({forward}`TauCeti.CotangentBundle.contractibleHZCapacity_codiscBundle_eq_top`). For the flat metric
+this reflects that a flat torus has no contractible closed geodesics, and so $`S\cdot T^n` no
+contractible closed characteristics.
 
-Finiteness of `c°_HZ` is the hypothesis under which the Hofer–Zehnder–Struwe argument produces
-contractible closed characteristics on almost every level
-(`IsNondegenerate.hasContractibleAlmostExistence_of_contractibleHZCapacity_ne_top` in
-`TauCeti.SmoothTwoForm`), so this argument says nothing about hypersurfaces in the cotangent
-bundle of a torus. The dimension hypothesis is needed: for `n = 0` the cotangent bundle is a point,
-and every admissible function, which vanishes on a nonempty open set, is zero.
+Finiteness of $`c^{\circ}_{\mathrm{HZ}}` is the hypothesis under which the Hofer–Zehnder–Struwe
+argument produces contractible closed characteristics on almost every level
+({name (scope := "TauCeti.Geometry.Symplectic.Capacity.AlmostExistence") (full := TauCeti.SmoothTwoForm.IsNondegenerate.hasContractibleAlmostExistence_of_contractibleHZCapacity_ne_top)}`IsNondegenerate.hasContractibleAlmostExistence_of_contractibleHZCapacity_ne_top`
+in {name}`TauCeti.SmoothTwoForm`), so this argument says nothing about hypersurfaces in the
+cotangent bundle of a torus. The dimension hypothesis is needed: for $`n = 0` the cotangent bundle
+is a point, and every admissible function, which vanishes on a nonempty open set, is zero.
 
 ## Main results
 
-* `TauCeti.CotangentBundle.isContractibleHZAdmissible_comp_torusActions`: admissible functions of
-  the actions.
-* `TauCeti.CotangentBundle.contractibleHZCapacity_eq_top_of_preimage_torusActions_subset`:
-  `c°_HZ(U; W) = ∞` when `U` contains the shell over a nonempty open set of actions.
-* `TauCeti.CotangentBundle.contractibleHZCapacity_codiscBundle_eq_top`: `c°_HZ(D*Tⁿ; W) = ∞`.
+* {forward}`TauCeti.CotangentBundle.isContractibleHZAdmissible_comp_torusActions`: admissible
+  functions of the actions.
+* {forward}`TauCeti.CotangentBundle.contractibleHZCapacity_eq_top_of_preimage_torusActions_subset`:
+  $`c^{\circ}_{\mathrm{HZ}}(U; W) = \infty` when $`U` contains the shell over a nonempty open set of
+  actions.
+* {forward}`TauCeti.CotangentBundle.contractibleHZCapacity_codiscBundle_eq_top`:
+  $`c^{\circ}_{\mathrm{HZ}}(D^*T^n; W) = \infty`.
 
 ## References
 
-* H. Hofer, E. Zehnder, *Symplectic Invariants and Hamiltonian Dynamics*, Birkhäuser, 1994,
+* H. Hofer, E. Zehnder, _Symplectic Invariants and Hamiltonian Dynamics_, Birkhäuser, 1994,
   Sections 3.1 and 4.1.
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Floer homology with DG coefficients.
   Applications to cotangent bundles*, arXiv:2404.07953, Definition 6.1 and Proposition 6.3.
@@ -80,11 +87,11 @@ namespace CotangentBundle
 
 variable (p : ℝ) [Fact (0 < p)] {ι : Type*} [Fintype ι] [DecidableEq ι]
 
-/-- **Functions of the actions are admissible.** Let `h` be a smooth nonnegative compactly
-supported function on the actions, with support inside an open set `B`, vanishing somewhere on `B`
-and attaining its maximum on a nonempty open set. Then `H = h(I)` is admissible for the
-`π₁`-sensitive Hofer–Zehnder capacity of the shell `I⁻¹(B)` of `T*Tⁿ`, with contractibility tested
-in any set `W`: its contractible periodic orbits are constant. -/
+/-- *Functions of the actions are admissible.* Let {lean}`h` be a smooth nonnegative compactly
+supported function on the actions, with support inside an open set {lean}`B`, vanishing somewhere on
+{lean}`B` and attaining its maximum on a nonempty open set. Then $`H = h(I)` is admissible for the
+$`\pi_1`-sensitive Hofer–Zehnder capacity of the shell $`I^{-1}(B)` of $`T\cdot T^n`, with
+contractibility tested in any set {lean}`W`: its contractible periodic orbits are constant. -/
 theorem isContractibleHZAdmissible_comp_torusActions {h : (ι → ℝ) → ℝ} (hh : ContDiff ℝ ∞ h)
     (hh₀ : ∀ I, 0 ≤ h I) (hhc : HasCompactSupport h) {B : Set (ι → ℝ)} (hB : IsOpen B)
     (hhB : tsupport h ⊆ B) (hBh : (B \ tsupport h).Nonempty)
@@ -120,10 +127,11 @@ theorem isContractibleHZAdmissible_comp_torusActions {h : (ι → ℝ) → ℝ} 
           hT hper ⟨(⟨Subtype.val, continuous_subtypeVal⟩ : C(W, _)).comp g, hg.comp_right _,
             hgγ⟩ t }
 
-/-- **The capacity of a shell of the cotangent bundle of a torus is infinite.** If `U ⊆ T*Tⁿ`
-contains all covectors whose actions lie in a nonempty open set `B`, and the torus has positive
-dimension, then `c°_HZ(U; W) = ∞` for every set `W`: bump functions of the actions supported in
-`B` are admissible, whatever their height. -/
+/-- *The capacity of a shell of the cotangent bundle of a torus is infinite.* If
+$`U \subseteq T\cdot T^n` contains all covectors whose actions lie in a nonempty open set {lean}`B`,
+and the torus has positive dimension, then $`c^{\circ}_{\mathrm{HZ}}(U; W) = \infty` for every set
+{lean}`W`: bump functions of the actions supported in {lean}`B` are admissible, whatever their
+height. -/
 theorem contractibleHZCapacity_eq_top_of_preimage_torusActions_subset [Nonempty ι]
     {B : Set (ι → ℝ)} (hB : IsOpen B) (hBne : B.Nonempty)
     {W U : Set (CotangentBundle (ModelWithCorners.pi fun _ : ι ↦ 𝓘(ℝ)) (ι → AddCircle p))}
@@ -170,9 +178,10 @@ theorem contractibleHZCapacity_eq_top_of_preimage_torusActions_subset [Nonempty 
   have := (hF.mono subset_rfl hU).ofReal_iSup_le_contractibleHZCapacity
   rwa [hsup, ENNReal.ofReal_coe_nnreal] at this
 
-/-- **The capacity of a neighbourhood of an invariant torus is infinite.** If `U ⊆ T*Tⁿ` is a
-neighbourhood of the invariant torus of the actions `I₀`, and the torus has positive dimension,
-then `c°_HZ(U; W) = ∞` for every set `W`. -/
+/-- *The capacity of a neighbourhood of an invariant torus is infinite.* If
+$`U \subseteq T\cdot T^n` is a neighbourhood of the invariant torus of the actions {lean}`I₀`, and
+the torus has positive dimension, then $`c^{\circ}_{\mathrm{HZ}}(U; W) = \infty` for every set
+{lean}`W`. -/
 theorem contractibleHZCapacity_eq_top_of_preimage_torusActions_singleton_subset_interior
     [Nonempty ι] {I₀ : ι → ℝ}
     {W U : Set (CotangentBundle (ModelWithCorners.pi fun _ : ι ↦ 𝓘(ℝ)) (ι → AddCircle p))}
@@ -190,9 +199,11 @@ theorem contractibleHZCapacity_eq_top_of_preimage_torusActions_singleton_subset_
     ⟨I₀, Metric.mem_ball_self hε⟩ ((preimage_mono hεt).trans (htU.trans interior_subset))
 
 omit [DecidableEq ι] in
-/-- **The capacity of the codisc bundle of a torus is infinite.** For every continuous Riemannian
-metric on a torus of positive dimension, the unit codisc bundle `D*Tⁿ`, a neighbourhood of the
-zero section, has `c°_HZ(D*Tⁿ; W) = ∞` for every set `W`; in particular `c°_HZ(D*Tⁿ) = ∞`. -/
+/-- *The capacity of the codisc bundle of a torus is infinite.* For every continuous Riemannian
+metric on a torus of positive dimension, the unit codisc bundle $`D\cdot T^n`, a neighbourhood of
+the zero section, has $`c^{\circ}_{\mathrm{HZ}}(D^*T^n; W) = \infty` for every set {lean}`W`; in
+particular $`c^{\circ}_{\mathrm{HZ}}(D^*T^n) = \infty`.
+-/
 theorem contractibleHZCapacity_codiscBundle_eq_top [Nonempty ι]
     [RiemannianBundle fun x : ι → AddCircle p ↦
       TangentSpace (ModelWithCorners.pi fun _ : ι ↦ 𝓘(ℝ)) x]

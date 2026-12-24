@@ -9,87 +9,95 @@ public import Mathlib.Analysis.Convex.Basic
 public import Mathlib.Analysis.LocallyConvex.Basic
 public import Mathlib.LinearAlgebra.FiniteDimensional.Basic
 public import TauCeti.Geometry.Symplectic.TameMetric
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Cayley transform of tame and compatible complex structures
 
-Let `ω` be a symplectic form on a finite-dimensional real vector space `V` and let `J₀` be an
-`ω`-compatible complex structure, with metric `g₀ = ω(·, J₀ ·)`. Every complex structure `J`
-can be written `J = J₀ A` with `A = -J₀ J`, and then `ω(v, J v) = g₀(v, A v)`. So `ω` tames `J`
-exactly when `A` is positive for `g₀`, and the Cayley transform
+Let $`\omega` be a symplectic form on a finite-dimensional real vector space $`V` and let $`J_0` be
+an $`\omega`-compatible complex structure, with metric $`g_0 = \omega(\cdot, J_0 \cdot)`. Every
+complex structure $`J` can be written $`J = J_0 A` with $`A = -J_0 J`, and then
+$`\omega(v, J v) = g_0(v, A v)`. So $`\omega` tames $`J` exactly when $`A` is positive for $`g_0`,
+and the Cayley transform
 
-`C = (A - 1)(A + 1)⁻¹ = -(1 + J₀ J)(1 - J₀ J)⁻¹`
+$`C = (A - 1)(A + 1)^{-1} = -(1 + J_0 J)(1 - J_0 J)^{-1}`
 
-is then a strict contraction for `g₀`. The identity `J² = -1` becomes the linear condition
-`C J₀ = -J₀ C`. Conversely every `J₀`-antilinear strict contraction `C` comes from the tame
-structure `J = J₀ (1 + C)(1 - C)⁻¹`.
+is then a strict contraction for $`g_0`. The identity $`J^2 = -1` becomes the linear condition
+$`C J_0 = -J_0 C`. Conversely every $`J_0`-antilinear strict contraction $`C` comes from the tame
+structure $`J = J_0 (1 + C)(1 - C)^{-1}`.
 
-Thus the Cayley transform `TauCeti.AlmostComplexStructure.cayley` identifies the `ω`-tame
-complex structures with the *Cayley ball* `TauCeti.SymplecticForm.cayleyBall ω J₀`: the
-`J₀`-antilinear endomorphisms that strictly contract `v ↦ ω(v, J₀ v)`. This ball is convex and
-contains `0`, the transform of `J₀`. So the Cayley transform is a global coordinate system on the
-tame structures with values in the linear space of `J₀`-antilinear endomorphisms. Straight lines
-in the ball give explicit families of tame structures: two tame structures are joined by the
-inverse transforms of the points of the segment between their Cayley transforms. This is the
-linear algebra behind the contractibility of the space of tame almost complex structures.
+Thus the Cayley transform {name}`TauCeti.AlmostComplexStructure.cayley` identifies the
+$`\omega`-tame complex structures with the _Cayley ball_
+{forward}`TauCeti.SymplecticForm.cayleyBall` ω J₀: the $`J_0`-antilinear endomorphisms that strictly
+contract $`v \mapsto \omega(v, J_0 v)`. This ball is convex and contains $`0`, the transform of
+$`J_0`. So the Cayley transform is a global coordinate system on the tame structures with values in
+the linear space of $`J_0`-antilinear endomorphisms. Straight lines in the ball give explicit
+families of tame structures: two tame structures are joined by the inverse transforms of the points
+of the segment between their Cayley transforms. This is the linear algebra behind the
+contractibility of the space of tame almost complex structures.
 
-The same chart handles compatible structures. Since `g₀(v, A w) = ω(v, J w)`, the form `ω` is
-`J`-invariant exactly when `A` is self-adjoint for `g₀`, and then so is its Cayley transform `C`.
-So the Cayley transform identifies the `ω`-compatible structures with the *compatible Cayley ball*
-`TauCeti.SymplecticForm.compatibleCayleyBall ω J₀`, the `g₀`-self-adjoint elements of the Cayley
-ball. This is the intersection of the Cayley ball with a linear subspace, so it is again convex
-and contains `0`. Segments and rays in it (for instance `t • C` for `0 ≤ t ≤ 1`, by
-`Convex.smul_mem_of_zero_mem`) give explicit families of compatible structures. Such families
-interpolate between prescribed compatible structures, as needed for domain-dependent compatible
-structures that agree with given ones on the cylindrical ends of a punctured Riemann surface.
+The same chart handles compatible structures. Since $`g_0(v, A w) = \omega(v, J w)`, the form
+$`\omega` is $`J`-invariant exactly when $`A` is self-adjoint for $`g_0`, and then so is its Cayley
+transform $`C`. So the Cayley transform identifies the $`\omega`-compatible structures with the
+_compatible Cayley ball_ {forward}`TauCeti.SymplecticForm.compatibleCayleyBall` ω J₀, the
+$`g_0`-self-adjoint elements of the Cayley ball. This is the intersection of the Cayley ball with a
+linear subspace, so it is again convex and contains $`0`. Segments and rays in it (for instance
+$`t \cdot C` for $`0 \le t \le 1`, by {name}`Convex.smul_mem_of_zero_mem`) give explicit families of
+compatible structures. Such families interpolate between prescribed compatible structures, as needed
+for domain-dependent compatible structures that agree with given ones on the cylindrical ends of a
+punctured Riemann surface.
 
 ## Main definitions
 
-* `TauCeti.SymplecticForm.cayleyBall`: the `J₀`-antilinear strict contractions for
-  `v ↦ ω(v, J₀ v)`.
-* `TauCeti.SymplecticForm.Compatible.cayleyEquiv`: for `ω`-compatible `J₀`, the Cayley transform
-  as a bijection from the `ω`-tame complex structures onto the Cayley ball.
-* `TauCeti.SymplecticForm.compatibleCayleyBall`: the elements of the Cayley ball that are
-  self-adjoint for `g₀ = ω(·, J₀ ·)`.
-* `TauCeti.SymplecticForm.Compatible.compatibleCayleyEquiv`: for `ω`-compatible `J₀`, the Cayley
-  transform as a bijection from the `ω`-compatible complex structures onto the compatible Cayley
-  ball.
+* {forward}`TauCeti.SymplecticForm.cayleyBall`: the $`J_0`-antilinear strict contractions for
+  $`v \mapsto \omega(v, J_0 v)`.
+* {forward}`TauCeti.SymplecticForm.Compatible.cayleyEquiv`: for $`\omega`-compatible $`J_0`, the
+  Cayley transform as a bijection from the $`\omega`-tame complex structures onto the Cayley ball.
+* {forward}`TauCeti.SymplecticForm.compatibleCayleyBall`: the elements of the Cayley ball that are
+  self-adjoint for $`g_0 = \omega(\cdot, J_0 \cdot)`.
+* {forward}`TauCeti.SymplecticForm.Compatible.compatibleCayleyEquiv`: for $`\omega`-compatible
+  $`J_0`, the Cayley transform as a bijection from the $`\omega`-compatible complex structures onto
+  the compatible Cayley ball.
 
 ## Main results
 
-* `TauCeti.SymplecticForm.Tames.convex_cayleyBall`: the Cayley ball is convex.
-* `TauCeti.SymplecticForm.Tames.balanced_cayleyBall` and
-  `TauCeti.SymplecticForm.Tames.balanced_compatibleCayleyBall`: both balls are balanced, so
-  `t • C` stays in them for `|t| ≤ 1`.
-* `TauCeti.SymplecticForm.Tames.isUnit_one_sub_mul` and
-  `TauCeti.SymplecticForm.isUnit_one_sub_of_mem_cayleyBall`: the denominators `1 - J₀ J` of the
-  transform and `1 - C` of its inverse are invertible.
-* `TauCeti.AlmostComplexStructure.cayley_mul_one_sub_mul` and
-  `TauCeti.SymplecticForm.Tames.cayley_mul_one_sub_mul`: the Cayley transform `C` of `J` is
-  characterized by `C (1 - J₀ J) = -(1 + J₀ J)` when `1 - J₀ J` is invertible, as it is for tame
-  `J₀` and `J`.
-* `TauCeti.SymplecticForm.Tames.isUnit_one_sub_cayley` and
-  `TauCeti.SymplecticForm.Tames.mul_one_add_cayley_mul_ringInverse`: for tame `J₀` and `J`, the
-  inverse Cayley formula `J₀ (1 + C)(1 - C)⁻¹` recovers `J` from `C = J₀.cayley J`.
-* `TauCeti.SymplecticForm.Compatible.cayley_mem_cayleyBall`: the Cayley transform of a tame
+* {forward}`TauCeti.SymplecticForm.Tames.convex_cayleyBall`: the Cayley ball is convex.
+* {forward}`TauCeti.SymplecticForm.Tames.balanced_cayleyBall` and
+  {forward}`TauCeti.SymplecticForm.Tames.balanced_compatibleCayleyBall`: both balls are balanced, so
+  $`t \cdot C` stays in them for $`|t| \le 1`.
+* {forward}`TauCeti.SymplecticForm.Tames.isUnit_one_sub_mul` and
+  {forward}`TauCeti.SymplecticForm.isUnit_one_sub_of_mem_cayleyBall`: the denominators $`1 - J_0 J`
+  of the transform and $`1 - C` of its inverse are invertible.
+* {forward}`TauCeti.AlmostComplexStructure.cayley_mul_one_sub_mul` and
+  {forward}`TauCeti.SymplecticForm.Tames.cayley_mul_one_sub_mul`: the Cayley transform $`C` of $`J`
+  is characterized by $`C (1 - J_0 J) = -(1 + J_0 J)` when $`1 - J_0 J` is invertible, as it is for
+  tame $`J_0` and $`J`.
+* {forward}`TauCeti.SymplecticForm.Tames.isUnit_one_sub_cayley` and
+  {forward}`TauCeti.SymplecticForm.Tames.mul_one_add_cayley_mul_ringInverse`: for tame $`J_0` and
+  $`J`, the inverse Cayley formula $`J_0 (1 + C)(1 - C)^{-1}` recovers $`J` from $`C` =
+  {name}`TauCeti.AlmostComplexStructure.cayley` of J₀ applied to J.
+* {forward}`TauCeti.SymplecticForm.Compatible.cayley_mem_cayleyBall`: the Cayley transform of a tame
   structure lies in the Cayley ball.
-* `TauCeti.SymplecticForm.Compatible.cayleyEquiv_symm_apply_toLinearMap`: the inverse transform
-  is `C ↦ J₀ (1 + C)(1 - C)⁻¹`.
-* `TauCeti.SymplecticForm.Compatible.cayleyEquiv_self`: the transform sends `J₀` to `0`.
-* `TauCeti.SymplecticForm.Tames.convex_compatibleCayleyBall`: the compatible Cayley ball is
+* {forward}`TauCeti.SymplecticForm.Compatible.cayleyEquiv_symm_apply_toLinearMap`: the inverse
+  transform is $`C \mapsto J_0 (1 + C)(1 - C)^{-1}`.
+* {forward}`TauCeti.SymplecticForm.Compatible.cayleyEquiv_self`: the transform sends $`J_0` to $`0`.
+* {forward}`TauCeti.SymplecticForm.Tames.convex_compatibleCayleyBall`: the compatible Cayley ball is
   convex.
-* `TauCeti.SymplecticForm.Compatible.isSelfAdjoint_cayley_iff`: the Cayley transform of a tame
-  structure `J` is `g₀`-self-adjoint exactly when `ω` is `J`-invariant.
-* `TauCeti.SymplecticForm.Compatible.cayley_mem_compatibleCayleyBall_iff`: the Cayley transform of
-  a tame structure lies in the compatible Cayley ball exactly when the structure is compatible.
+* {forward}`TauCeti.SymplecticForm.Compatible.isSelfAdjoint_cayley_iff`: the Cayley transform of a
+  tame structure $`J` is $`g_0`-self-adjoint exactly when $`\omega` is $`J`-invariant.
+* {forward}`TauCeti.SymplecticForm.Compatible.cayley_mem_compatibleCayleyBall_iff`: the Cayley
+  transform of a tame structure lies in the compatible Cayley ball exactly when the structure is
+  compatible.
 
 ## References
 
-* D. McDuff and D. Salamon, *Introduction to Symplectic Topology*, 3rd ed., Oxford University
+* D. McDuff and D. Salamon, _Introduction to Symplectic Topology_, 3rd ed., Oxford University
   Press, 2017, Section 2.5 (linear complex structures, and the contractibility of the spaces of
   compatible and of tame ones).
-* M. Audin and J. Lafontaine (eds.), *Holomorphic Curves in Symplectic Geometry*, Progress in
-  Mathematics **117**, Birkhäuser, 1994, Chapter II (Sévennec's Cayley-transform argument for
+* M. Audin and J. Lafontaine (eds.), _Holomorphic Curves in Symplectic Geometry_, Progress in
+  Mathematics *117*, Birkhäuser, 1994, Chapter II (Sévennec's Cayley-transform argument for
   tame structures).
 -/
 
@@ -101,8 +109,8 @@ namespace TauCeti
 
 variable {V : Type*} [AddCommGroup V] [Module ℝ V]
 
-/-- The defining relation of the Cayley transform without `Ring.inverse`: when `1 - J₀ J` is
-invertible, `C = J₀.cayley J` satisfies `C (1 - J₀ J) = -(1 + J₀ J)`. -/
+/-- The defining relation of the Cayley transform without {name}`Ring.inverse`: when $`1 - J_0 J` is
+invertible, $`C` = {lean}`J₀.cayley J` satisfies $`C (1 - J_0 J) = -(1 + J_0 J)`. -/
 lemma AlmostComplexStructure.cayley_mul_one_sub_mul {J₀ J : AlmostComplexStructure V}
     (hu : IsUnit (1 - J₀.toLinearMap * J.toLinearMap)) :
     J₀.cayley J * (1 - J₀.toLinearMap * J.toLinearMap) =
@@ -114,26 +122,28 @@ namespace SymplecticForm
 variable {ω : SymplecticForm V} {J₀ J : AlmostComplexStructure V}
 
 variable (ω J₀) in
-/-- The **Cayley ball** of `ω` at `J₀`: the endomorphisms `C` that anticommute with `J₀` and are
-strict contractions for the quadratic form `v ↦ ω(v, J₀ v)`. For `ω`-compatible `J₀` it is the
-image of the `ω`-tame complex structures under the Cayley transform. -/
+/-- The *Cayley ball* of {lean}`ω` at {lean}`J₀`: the endomorphisms $`C` that anticommute with
+{lean}`J₀` and are strict contractions for the quadratic form $`v \mapsto \omega(v, J_0 v)`. For
+{lean}`ω`-compatible {lean}`J₀` it is the image of the {lean}`ω`-tame complex structures under the
+Cayley transform. -/
 def cayleyBall : Set (Module.End ℝ V) :=
   {C | C * J₀.toLinearMap = -(J₀.toLinearMap * C) ∧
     ∀ v, v ≠ 0 → ω (C v) (J₀ (C v)) < ω v (J₀ v)}
 
-/-- Membership in the Cayley ball: anticommutation with `J₀` and strict contraction of
-`v ↦ ω(v, J₀ v)`. -/
+/-- Membership in the Cayley ball: anticommutation with {lean}`J₀` and strict contraction of
+$`v \mapsto \omega(v, J_0 v)`. -/
 @[simp]
 lemma mem_cayleyBall {C : Module.End ℝ V} :
     C ∈ ω.cayleyBall J₀ ↔ C * J₀.toLinearMap = -(J₀.toLinearMap * C) ∧
       ∀ v, v ≠ 0 → ω (C v) (J₀ (C v)) < ω v (J₀ v) := Iff.rfl
 
-/-- The Cayley transform of `J₀` itself, `0`, lies in the Cayley ball when `ω` tames `J₀`. -/
+/-- The Cayley transform of {lean}`J₀` itself, $`0`, lies in the Cayley ball when {lean}`ω` tames
+{lean}`J₀`. -/
 lemma Tames.zero_mem_cayleyBall (h₀ : ω.Tames J₀) : 0 ∈ ω.cayleyBall J₀ :=
   ⟨by simp, fun v hv => by simpa using h₀ v hv⟩
 
-/-- The quadratic form `q(v) = ω(v, J₀ v)` satisfies the convexity identity
-`q(a x + b y) = a q(x) + b q(y) - a b q(x - y)` when `a + b = 1`. -/
+/-- The quadratic form $`q(v) = \omega(v, J_0 v)` satisfies the convexity identity
+$`q(a x + b y) = a q(x) + b q(y) - a b q(x - y)` when $`a + b = 1`. -/
 private lemma apply_add_apply_eq {a b : ℝ} (hab : a + b = 1) (x y : V) :
     ω (a • x + b • y) (J₀ (a • x + b • y)) =
       a * ω x (J₀ x) + b * ω y (J₀ y) - a * b * ω (x - y) (J₀ (x - y)) := by
@@ -142,7 +152,7 @@ private lemma apply_add_apply_eq {a b : ℝ} (hab : a + b = 1) (x y : V) :
   obtain rfl : b = 1 - a := by linarith
   ring
 
-/-- The Cayley ball of `J₀` is convex when `ω` tames `J₀`. -/
+/-- The Cayley ball of {lean}`J₀` is convex when {lean}`ω` tames {lean}`J₀`. -/
 theorem Tames.convex_cayleyBall (h₀ : ω.Tames J₀) : Convex ℝ (ω.cayleyBall J₀) := by
   intro C hC D hD a b ha hb hab
   refine ⟨?_, fun v hv => ?_⟩
@@ -160,21 +170,22 @@ theorem Tames.convex_cayleyBall (h₀ : ω.Tames J₀) : Convex ℝ (ω.cayleyBa
     have habm : a * m + b * m = m := by rw [← add_mul, hab, one_mul]
     nlinarith [mul_nonneg (mul_nonneg ha hb) hnonneg]
 
-/-- The Cayley ball of `J₀` is balanced when `ω` tames `J₀`: it is convex, and `C ↦ -C`
-preserves both the anticommutation with `J₀` and the contraction condition. -/
+/-- The Cayley ball of {lean}`J₀` is balanced when {lean}`ω` tames {lean}`J₀`: it is convex, and
+$`C \mapsto -C` preserves both the anticommutation with {lean}`J₀` and the contraction condition. -/
 theorem Tames.balanced_cayleyBall (h₀ : ω.Tames J₀) : Balanced ℝ (ω.cayleyBall J₀) :=
   (balanced_iff_neg_mem h₀.convex_cayleyBall).2 fun C hC =>
     ⟨by simp [hC.1], fun v hv => by simpa using hC.2 v hv⟩
 
 variable (ω J₀) in
-/-- The **compatible Cayley ball** of `ω` at `J₀`: the elements of the Cayley ball that are
-self-adjoint for the bilinear form `g₀ = ω(·, J₀ ·)`. For `ω`-compatible `J₀` it is the image of
-the `ω`-compatible complex structures under the Cayley transform. -/
+/-- The *compatible Cayley ball* of {lean}`ω` at {lean}`J₀`: the elements of the Cayley ball that
+are self-adjoint for the bilinear form $`g_0 = \omega(\cdot, J_0 \cdot)`. For {lean}`ω`-compatible
+{lean}`J₀` it is the image of the {lean}`ω`-compatible complex structures under the Cayley
+transform. -/
 def compatibleCayleyBall : Set (Module.End ℝ V) :=
   ω.cayleyBall J₀ ∩ (ω.associatedBilinForm J₀).selfAdjointSubmodule
 
 /-- Membership in the compatible Cayley ball: membership in the Cayley ball together with
-`ω(C v, J₀ w) = ω(v, J₀ (C w))` for all `v` and `w`. -/
+$`\omega(C v, J_0 w) = \omega(v, J_0 (C w))` for all $`v` and $`w`. -/
 @[simp]
 lemma mem_compatibleCayleyBall {C : Module.End ℝ V} :
     C ∈ ω.compatibleCayleyBall J₀ ↔
@@ -184,27 +195,27 @@ lemma mem_compatibleCayleyBall {C : Module.End ℝ V} :
 lemma compatibleCayleyBall_subset_cayleyBall : ω.compatibleCayleyBall J₀ ⊆ ω.cayleyBall J₀ :=
   Set.inter_subset_left
 
-/-- The Cayley transform of `J₀` itself, `0`, lies in the compatible Cayley ball when `ω` tames
-`J₀`. -/
+/-- The Cayley transform of {lean}`J₀` itself, $`0`, lies in the compatible Cayley ball when
+{lean}`ω` tames {lean}`J₀`. -/
 lemma Tames.zero_mem_compatibleCayleyBall (h₀ : ω.Tames J₀) : 0 ∈ ω.compatibleCayleyBall J₀ :=
   ⟨h₀.zero_mem_cayleyBall, Submodule.zero_mem _⟩
 
-/-- The compatible Cayley ball of `J₀` is convex when `ω` tames `J₀`: it is the intersection of
-the convex Cayley ball with a linear subspace. -/
+/-- The compatible Cayley ball of {lean}`J₀` is convex when {lean}`ω` tames {lean}`J₀`: it is the
+intersection of the convex Cayley ball with a linear subspace. -/
 theorem Tames.convex_compatibleCayleyBall (h₀ : ω.Tames J₀) :
     Convex ℝ (ω.compatibleCayleyBall J₀) :=
   h₀.convex_cayleyBall.inter (Submodule.convex _)
 
-/-- The compatible Cayley ball of `J₀` is balanced when `ω` tames `J₀`: it is the intersection
-of the balanced Cayley ball with a linear subspace. -/
+/-- The compatible Cayley ball of {lean}`J₀` is balanced when {lean}`ω` tames {lean}`J₀`: it is the
+intersection of the balanced Cayley ball with a linear subspace. -/
 theorem Tames.balanced_compatibleCayleyBall (h₀ : ω.Tames J₀) :
     Balanced ℝ (ω.compatibleCayleyBall J₀) :=
   (balanced_iff_neg_mem h₀.convex_compatibleCayleyBall).2 fun _ hC =>
     ⟨(balanced_iff_neg_mem h₀.convex_cayleyBall).1 h₀.balanced_cayleyBall hC.1,
       Submodule.neg_mem _ hC.2⟩
 
-/-- For two structures tamed by `ω`, the endomorphism `1 - J₀ J` is invertible, since
-`ω(v, J₀ (v - J₀ J v)) = ω(v, J₀ v) + ω(v, J v)` is positive for `v ≠ 0`. -/
+/-- For two structures tamed by {lean}`ω`, the endomorphism $`1 - J_0 J` is invertible, since
+$`\omega(v, J_0 (v - J_0 J v)) = \omega(v, J_0 v) + \omega(v, J v)` is positive for $`v \ne 0`. -/
 lemma Tames.isUnit_one_sub_mul [FiniteDimensional ℝ V] (h₀ : ω.Tames J₀)
     (h : ω.Tames J) : IsUnit (1 - J₀.toLinearMap * J.toLinearMap) := by
   refine (LinearMap.isUnit_iff_ker_eq_bot _).mpr (LinearMap.ker_eq_bot'.mpr fun v hv => ?_)
@@ -214,15 +225,15 @@ lemma Tames.isUnit_one_sub_mul [FiniteDimensional ℝ V] (h₀ : ω.Tames J₀)
   have hzero : v - J₀ (J v) = 0 := by simpa using hv
   simp [hzero] at hpos
 
-/-- The defining relation of the Cayley transform without `Ring.inverse`: for two structures tamed
-by `ω`, `C = J₀.cayley J` satisfies `C (1 - J₀ J) = -(1 + J₀ J)`. -/
+/-- The defining relation of the Cayley transform without {name}`Ring.inverse`: for two structures
+tamed by {lean}`ω`, $`C` = {lean}`J₀.cayley J` satisfies $`C (1 - J_0 J) = -(1 + J_0 J)`. -/
 lemma Tames.cayley_mul_one_sub_mul [FiniteDimensional ℝ V] (h₀ : ω.Tames J₀) (h : ω.Tames J) :
     J₀.cayley J * (1 - J₀.toLinearMap * J.toLinearMap) =
       -(1 + J₀.toLinearMap * J.toLinearMap) :=
   AlmostComplexStructure.cayley_mul_one_sub_mul (h₀.isUnit_one_sub_mul h)
 
-/-- For two structures tamed by `ω`, the denominator `1 - C` of the inverse Cayley transform of
-`C = J₀.cayley J` is invertible: `(1 - C)(1 - J₀ J) = 2`. -/
+/-- For two structures tamed by {lean}`ω`, the denominator $`1 - C` of the inverse Cayley transform
+of $`C` = {lean}`J₀.cayley J` is invertible: $`(1 - C)(1 - J_0 J) = 2`. -/
 lemma Tames.isUnit_one_sub_cayley [FiniteDimensional ℝ V] (h₀ : ω.Tames J₀) (h : ω.Tames J) :
     IsUnit (1 - J₀.cayley J) := by
   obtain ⟨P, hP⟩ := h₀.isUnit_one_sub_mul h
@@ -231,8 +242,9 @@ lemma Tames.isUnit_one_sub_cayley [FiniteDimensional ℝ V] (h₀ : ω.Tames J�
     noncomm_ring
   exact (Units.isUnit_mul_units _ P).mp (h2 ▸ (IsUnit.mk0 (2 : ℝ) two_ne_zero).map _)
 
-/-- **The inverse Cayley formula.** A structure `J` tamed by `ω` is recovered from its Cayley
-transform `C = J₀.cayley J` relative to an `ω`-tame `J₀` as `J = J₀ (1 + C)(1 - C)⁻¹`. -/
+/-- *The inverse Cayley formula.* A structure {lean}`J` tamed by {lean}`ω` is recovered from its
+Cayley transform $`C` = {lean}`J₀.cayley J` relative to an {lean}`ω`-tame {lean}`J₀` as
+$`J = J_0 (1 + C)(1 - C)^{-1}`. -/
 theorem Tames.mul_one_add_cayley_mul_ringInverse [FiniteDimensional ℝ V] (h₀ : ω.Tames J₀)
     (h : ω.Tames J) :
     J₀.toLinearMap * (1 + J₀.cayley J) * Ring.inverse (1 - J₀.cayley J) = J.toLinearMap := by
@@ -255,8 +267,8 @@ theorem Tames.mul_one_add_cayley_mul_ringInverse [FiniteDimensional ℝ V] (h₀
     _ = j * (P + J₀.cayley J * P) := by rw [hCP, sub_neg_eq_add, hkj, sub_eq_add_neg]
     _ = j * (1 + J₀.cayley J) * P := by noncomm_ring
 
-/-- The endomorphisms `P = 1 - J₀ J` and `N = 1 + J₀ J` satisfy `P J₀ N = -(N J₀ P)`, a
-consequence of `J₀² = J² = -1`. -/
+/-- The endomorphisms $`P = 1 - J_0 J` and $`N = 1 + J_0 J` satisfy $`P J_0 N = -(N J_0 P)`, a
+consequence of $`J_0^2 = J^2 = -1`. -/
 private lemma one_sub_mul_mul_one_add_mul (J₀ J : AlmostComplexStructure V) :
     (1 - J₀.toLinearMap * J.toLinearMap) * J₀.toLinearMap *
         (1 + J₀.toLinearMap * J.toLinearMap) =
@@ -267,8 +279,8 @@ private lemma one_sub_mul_mul_one_add_mul (J₀ J : AlmostComplexStructure V) :
     one_apply_eq_self, map_add, map_sub, AlmostComplexStructure.apply_apply, map_neg]
   abel
 
-/-- The Cayley transform of a structure tamed by `ω` lies in the Cayley ball of an
-`ω`-compatible `J₀`. -/
+/-- The Cayley transform of a structure tamed by {lean}`ω` lies in the Cayley ball of an
+{lean}`ω`-compatible {lean}`J₀`. -/
 theorem Compatible.cayley_mem_cayleyBall [FiniteDimensional ℝ V] (h₀ : ω.Compatible J₀)
     (h : ω.Tames J) : J₀.cayley J ∈ ω.cayleyBall J₀ := by
   set j := J₀.toLinearMap
@@ -312,8 +324,8 @@ theorem Compatible.cayley_mem_cayleyBall [FiniteDimensional ℝ V] (h₀ : ω.Co
     beta_reduce at hpos
     linarith
 
-/-- An element `C` of the Cayley ball has `1 - C` invertible: `C v = v` is impossible for a strict
-contraction unless `v = 0`. -/
+/-- An element {lean}`C` of the Cayley ball has $`1 - C` invertible: $`C v = v` is impossible for a
+strict contraction unless $`v = 0`. -/
 lemma isUnit_one_sub_of_mem_cayleyBall [FiniteDimensional ℝ V] {C : Module.End ℝ V}
     (hC : C ∈ ω.cayleyBall J₀) : IsUnit (1 - C) := by
   refine (LinearMap.isUnit_iff_ker_eq_bot _).mpr (LinearMap.ker_eq_bot'.mpr fun v hv => ?_)
@@ -323,15 +335,15 @@ lemma isUnit_one_sub_of_mem_cayleyBall [FiniteDimensional ℝ V] {C : Module.End
   rw [hCv] at this
   exact this.false
 
-/-- An element `C` of the Cayley ball has `1 + C` invertible: conjugation by `J₀` exchanges `1 + C`
-and `1 - C`, since `C` anticommutes with `J₀`. -/
+/-- An element {lean}`C` of the Cayley ball has $`1 + C` invertible: conjugation by {lean}`J₀`
+exchanges $`1 + C` and $`1 - C`, since {lean}`C` anticommutes with {lean}`J₀`. -/
 lemma isUnit_one_add_of_mem_cayleyBall [FiniteDimensional ℝ V] {C : Module.End ℝ V}
     (hC : C ∈ ω.cayleyBall J₀) : IsUnit (1 + C) :=
   (isUnit_one_add_iff_isUnit_one_sub J₀.toLinearMap_mul_self hC.1).2
     (isUnit_one_sub_of_mem_cayleyBall hC)
 
-/-- The inverse Cayley transform `J₀ (1 + C)(1 - C)⁻¹` of an element of the Cayley ball squares
-to `-1`. -/
+/-- The inverse Cayley transform $`J_0 (1 + C)(1 - C)^{-1}` of an element of the Cayley ball squares
+to $`-1`. -/
 private lemma inverseCayley_mul_self [FiniteDimensional ℝ V] {C : Module.End ℝ V}
     (hC : C ∈ ω.cayleyBall J₀) :
     J₀.toLinearMap * (1 + C) * Ring.inverse (1 - C) *
@@ -352,8 +364,8 @@ private lemma inverseCayley_mul_self [FiniteDimensional ℝ V] {C : Module.End �
         simp only [mul_assoc]
     _ = -1 := by rw [Ring.mul_inverse_cancel _ hQ]; simp [j]
 
-/-- The inverse Cayley transform of an element `C` of the Cayley ball, the complex structure
-`J₀ (1 + C)(1 - C)⁻¹`. -/
+/-- The inverse Cayley transform of an element {lean}`C` of the Cayley ball, the complex structure
+$`J_0 (1 + C)(1 - C)^{-1}`. -/
 private def inverseCayley [FiniteDimensional ℝ V] {C : Module.End ℝ V}
     (hC : C ∈ ω.cayleyBall J₀) : AlmostComplexStructure V where
   toLinearMap := J₀.toLinearMap * (1 + C) * Ring.inverse (1 - C)
@@ -364,8 +376,9 @@ private lemma inverseCayley_toLinearMap [FiniteDimensional ℝ V] {C : Module.En
     (hC : C ∈ ω.cayleyBall J₀) :
     (inverseCayley hC).toLinearMap = J₀.toLinearMap * (1 + C) * Ring.inverse (1 - C) := rfl
 
-/-- The inverse Cayley transform of an element of the Cayley ball of a compatible pair is tamed
-by `ω`: with `w = (1 - C)⁻¹ v`, the value `ω(v, J v)` is `ω(w, J₀ w) - ω(C w, J₀ (C w))`. -/
+/-- The inverse Cayley transform of an element of the Cayley ball of a compatible pair is tamed by
+{lean}`ω`: with $`w = (1 - C)^{-1} v`, the value $`\omega(v, J v)` is
+$`\omega(w, J_0 w) - \omega(C w, J_0 (C w))`. -/
 private lemma Compatible.tames_inverseCayley [FiniteDimensional ℝ V] (h₀ : ω.Compatible J₀)
     {C : Module.End ℝ V} (hC : C ∈ ω.cayleyBall J₀) : ω.Tames (inverseCayley hC) := by
   intro v hv
@@ -386,7 +399,7 @@ private lemma Compatible.tames_inverseCayley [FiniteDimensional ℝ V] (h₀ : �
   beta_reduce at hswap hcontr ⊢
   linarith
 
-/-- The Cayley transform of the inverse Cayley transform of `C` is `C`. -/
+/-- The Cayley transform of the inverse Cayley transform of {lean}`C` is {lean}`C`. -/
 private lemma Compatible.cayley_inverseCayley [FiniteDimensional ℝ V] (h₀ : ω.Compatible J₀)
     {C : Module.End ℝ V} (hC : C ∈ ω.cayleyBall J₀) : J₀.cayley (inverseCayley hC) = C := by
   set j := J₀.toLinearMap
@@ -406,7 +419,8 @@ private lemma Compatible.cayley_inverseCayley [FiniteDimensional ℝ V] (h₀ : 
     _ = (1 - C) + -(1 + C) := by rw [hjKQ]; noncomm_ring
     _ = (1 + j * K) * (1 - C) := by rw [add_mul, one_mul, hjKQ]
 
-/-- The inverse Cayley transform of the Cayley transform of a tame structure `J` is `J`. -/
+/-- The inverse Cayley transform of the Cayley transform of a tame structure {lean}`J` is {lean}`J`.
+-/
 private lemma Compatible.inverseCayley_cayley [FiniteDimensional ℝ V] (h₀ : ω.Compatible J₀)
     (h : ω.Tames J) :
     (inverseCayley (h₀.cayley_mem_cayleyBall h)).toLinearMap = J.toLinearMap := by
@@ -415,9 +429,9 @@ private lemma Compatible.inverseCayley_cayley [FiniteDimensional ℝ V] (h₀ : 
 
 variable [FiniteDimensional ℝ V]
 
-/-- For an `ω`-compatible `J₀`, the Cayley transform `J ↦ -(1 + J₀ J)(1 - J₀ J)⁻¹` is a bijection
-from the `ω`-tame complex structures onto the Cayley ball of `J₀`. Its inverse is
-`C ↦ J₀ (1 + C)(1 - C)⁻¹`. -/
+/-- For an {lean}`ω`-compatible {lean}`J₀`, the Cayley transform
+$`J \mapsto -(1 + J_0 J)(1 - J_0 J)^{-1}` is a bijection from the {lean}`ω`-tame complex structures
+onto the Cayley ball of {lean}`J₀`. Its inverse is $`C \mapsto J_0 (1 + C)(1 - C)^{-1}`. -/
 def Compatible.cayleyEquiv (h₀ : ω.Compatible J₀) :
     {J : AlmostComplexStructure V // ω.Tames J} ≃ ω.cayleyBall J₀ where
   toFun J := ⟨J₀.cayley J, h₀.cayley_mem_cayleyBall J.property⟩
@@ -432,7 +446,7 @@ lemma Compatible.cayleyEquiv_apply_coe (h₀ : ω.Compatible J₀)
     (J : {J : AlmostComplexStructure V // ω.Tames J}) :
     (h₀.cayleyEquiv J : Module.End ℝ V) = J₀.cayley J := (rfl)
 
-/-- The inverse Cayley transform is `C ↦ J₀ (1 + C)(1 - C)⁻¹`. -/
+/-- The inverse Cayley transform is $`C \mapsto J_0 (1 + C)(1 - C)^{-1}`. -/
 @[simp]
 lemma Compatible.cayleyEquiv_symm_apply_toLinearMap (h₀ : ω.Compatible J₀)
     (C : ω.cayleyBall J₀) :
@@ -440,7 +454,7 @@ lemma Compatible.cayleyEquiv_symm_apply_toLinearMap (h₀ : ω.Compatible J₀)
       J₀.toLinearMap * (1 + (C : Module.End ℝ V)) * Ring.inverse (1 - (C : Module.End ℝ V)) :=
     (rfl)
 
-/-- The Cayley equivalence sends `J₀` to `0`. -/
+/-- The Cayley equivalence sends {lean}`J₀` to $`0`. -/
 @[simp]
 lemma Compatible.cayleyEquiv_self (h₀ : ω.Compatible J₀) :
     h₀.cayleyEquiv ⟨J₀, h₀.tames⟩ = ⟨0, h₀.tames.zero_mem_cayleyBall⟩ :=
@@ -453,8 +467,9 @@ lemma Compatible.eq_of_cayley_eq (h₀ : ω.Compatible J₀)
   exact congrArg Subtype.val (h₀.cayleyEquiv.injective (a₁ := ⟨J, h⟩) (a₂ := ⟨J', h'⟩)
     (Subtype.ext heq))
 
-/-- The defect of self-adjointness of the Cayley transform `C` of `J`, evaluated on `P a` and
-`P b` with `P = 1 - J₀ J`, is twice the defect of symmetry of `ω(·, J ·)` on `a` and `b`. -/
+/-- The defect of self-adjointness of the Cayley transform $`C` of {lean}`J`, evaluated on $`P(a)`
+and $`P(b)` with $`P = 1 - J_0 J`, is twice the defect of symmetry of $`\omega(\cdot, J \cdot)` on
+{lean}`a` and {lean}`b`. -/
 private lemma Compatible.cayley_selfAdjoint_defect (h₀ : ω.Compatible J₀) (h : ω.Tames J)
     (a b : V) :
     ω (J₀.cayley J ((1 - J₀.toLinearMap * J.toLinearMap) a))
@@ -475,9 +490,9 @@ private lemma Compatible.cayley_selfAdjoint_defect (h₀ : ω.Compatible J₀) (
     mul_apply_eq_comp, map_neg, map_add, map_sub, AlmostComplexStructure.apply_apply] at h₂ ⊢
   linarith
 
-/-- For an `ω`-compatible `J₀` and a structure `J` tamed by `ω`, the Cayley transform of `J` is
-self-adjoint for `g₀ = ω(·, J₀ ·)` exactly when `ω` is `J`-invariant, that is, when `J` is
-`ω`-compatible. -/
+/-- For an {lean}`ω`-compatible {lean}`J₀` and a structure {lean}`J` tamed by {lean}`ω`, the Cayley
+transform of {lean}`J` is self-adjoint for $`g_0 = \omega(\cdot, J_0 \cdot)` exactly when {lean}`ω`
+is {lean}`J`-invariant, that is, when {lean}`J` is {lean}`ω`-compatible. -/
 theorem Compatible.isSelfAdjoint_cayley_iff (h₀ : ω.Compatible J₀) (h : ω.Tames J) :
     (ω.associatedBilinForm J₀).IsSelfAdjoint (J₀.cayley J) ↔ ω.Invariant J := by
   have hP : IsUnit (1 - J₀.toLinearMap * J.toLinearMap) := h₀.tames.isUnit_one_sub_mul h
@@ -507,8 +522,8 @@ theorem Compatible.isSelfAdjoint_cayley_iff (h₀ : ω.Compatible J₀) (h : ω.
     beta_reduce at h₁ h₂ ⊢
     linarith
 
-/-- The Cayley transform of a structure tamed by `ω` lies in the compatible Cayley ball of an
-`ω`-compatible `J₀` exactly when the structure is `ω`-compatible. -/
+/-- The Cayley transform of a structure tamed by {lean}`ω` lies in the compatible Cayley ball of an
+{lean}`ω`-compatible {lean}`J₀` exactly when the structure is {lean}`ω`-compatible. -/
 theorem Compatible.cayley_mem_compatibleCayleyBall_iff (h₀ : ω.Compatible J₀) (h : ω.Tames J) :
     J₀.cayley J ∈ ω.compatibleCayleyBall J₀ ↔ ω.Compatible J := by
   rw [compatibleCayleyBall, Set.mem_inter_iff, SetLike.mem_coe,
@@ -529,10 +544,12 @@ theorem Compatible.smul_cayley_mem_compatibleCayleyBall (h₀ : ω.Compatible J�
   h₀.tames.balanced_compatibleCayleyBall.smul_mem (by rwa [Real.norm_eq_abs])
     ((h₀.cayley_mem_compatibleCayleyBall_iff h.tames).2 h)
 
-/-- For an `ω`-compatible `J₀`, the Cayley transform `J ↦ -(1 + J₀ J)(1 - J₀ J)⁻¹` is a bijection
-from the `ω`-compatible complex structures onto the compatible Cayley ball of `J₀`. Its inverse is
-`C ↦ J₀ (1 + C)(1 - C)⁻¹`. Since the compatible Cayley ball is convex and contains `0`, the
-transform of `J₀`, this exhibits the compatible structures as a convex set in a linear chart. -/
+/-- For an {lean}`ω`-compatible {lean}`J₀`, the Cayley transform
+$`J \mapsto -(1 + J_0 J)(1 - J_0 J)^{-1}` is a bijection from the {lean}`ω`-compatible complex
+structures onto the compatible Cayley ball of {lean}`J₀`. Its inverse is
+$`C \mapsto J_0 (1 + C)(1 - C)^{-1}`. Since the compatible Cayley ball is convex and contains $`0`,
+the transform of {lean}`J₀`, this exhibits the compatible structures as a convex set in a linear
+chart. -/
 def Compatible.compatibleCayleyEquiv (h₀ : ω.Compatible J₀) :
     {J : AlmostComplexStructure V // ω.Compatible J} ≃ ω.compatibleCayleyBall J₀ where
   toFun J := ⟨J₀.cayley J, (h₀.cayley_mem_compatibleCayleyBall_iff J.property.tames).mpr J.property⟩
@@ -549,7 +566,7 @@ lemma Compatible.compatibleCayleyEquiv_apply_coe (h₀ : ω.Compatible J₀)
     (J : {J : AlmostComplexStructure V // ω.Compatible J}) :
     (h₀.compatibleCayleyEquiv J : Module.End ℝ V) = J₀.cayley J := (rfl)
 
-/-- The inverse of the compatible Cayley equivalence is `C ↦ J₀ (1 + C)(1 - C)⁻¹`. -/
+/-- The inverse of the compatible Cayley equivalence is $`C \mapsto J_0 (1 + C)(1 - C)^{-1}`. -/
 @[simp]
 lemma Compatible.compatibleCayleyEquiv_symm_apply_toLinearMap (h₀ : ω.Compatible J₀)
     (C : ω.compatibleCayleyBall J₀) :
@@ -557,7 +574,7 @@ lemma Compatible.compatibleCayleyEquiv_symm_apply_toLinearMap (h₀ : ω.Compati
       J₀.toLinearMap * (1 + (C : Module.End ℝ V)) * Ring.inverse (1 - (C : Module.End ℝ V)) :=
     (rfl)
 
-/-- The compatible Cayley equivalence sends `J₀` to `0`. -/
+/-- The compatible Cayley equivalence sends {lean}`J₀` to $`0`. -/
 @[simp]
 lemma Compatible.compatibleCayleyEquiv_self (h₀ : ω.Compatible J₀) :
     h₀.compatibleCayleyEquiv ⟨J₀, h₀⟩ = ⟨0, h₀.tames.zero_mem_compatibleCayleyBall⟩ :=

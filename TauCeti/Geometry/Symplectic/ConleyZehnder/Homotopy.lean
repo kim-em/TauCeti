@@ -9,35 +9,41 @@ public import TauCeti.Geometry.Symplectic.ConleyZehnder
 
 import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
 import Mathlib.Analysis.Convex.Contractible
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Conley–Zehnder index along a homotopy with moving endpoints
 
-Let `(V, ω)` be a finite-dimensional symplectic vector space and `F : [0, 1] × [0, 1] → Sp(V, ω)`
-a continuous square of linear symplectic maps. Read `F (s, t)` as a family, indexed by `s`, of
-paths in `t`. Its four edges are paths of linear symplectic maps: `γ₀ = F (0, ·)` and
-`γ₁ = F (1, ·)`, and the paths `α = F (·, 0)` and `β = F (·, 1)` of their starting and end points.
+Let $`(V, \omega)` be a finite-dimensional symplectic vector space and
+$`F : [0, 1] \times [0, 1] \to \operatorname{Sp}(V, \omega)` a continuous square of linear
+symplectic maps. Read $`F(s, t)` as a family, indexed by $`s`, of paths in $`t`. Its four edges are
+paths of linear symplectic maps: $`\gamma_0 = F (0, \cdot)` and $`\gamma_1 = F (1, \cdot)`, and the
+paths $`\alpha = F (\cdot, 0)` and $`\beta = F (\cdot, 1)` of their starting and end points.
 Homotopy invariance of the Conley–Zehnder index
-(`TauCeti.SymplecticForm.conleyZehnderIndex_eq_of_homotopy`) keeps the endpoints fixed; when they
-move, the index changes by the indices of the endpoint paths:
+({name}`TauCeti.SymplecticForm.conleyZehnderIndex_eq_of_homotopy`) keeps the endpoints fixed; when
+they move, the index changes by the indices of the endpoint paths:
 
-`CZ(γ₀) + CZ(β) = CZ(α) + CZ(γ₁)`
+$`\operatorname{CZ}(\gamma_0) + \operatorname{CZ}(\beta) = \operatorname{CZ}(\alpha) + \operatorname{CZ}(\gamma_1)`
 
-(`TauCeti.SymplecticForm.conleyZehnderIndex_add_conleyZehnderIndex_eq_add`). The two sides are
-the indices of the two ways round the boundary of the square from `F (0, 0)` to `F (1, 1)`, which
-are homotopic relative to their endpoints because the square is simply connected; catenation
-(`TauCeti.SymplecticForm.conleyZehnderIndex_trans`) splits each of them.
+({forward}`TauCeti.SymplecticForm.conleyZehnderIndex_add_conleyZehnderIndex_eq_add`). The two sides
+are the indices of the two ways round the boundary of the square from $`F(0, 0)` to $`F(1, 1)`,
+which are homotopic relative to their endpoints because the square is simply connected; catenation
+({name}`TauCeti.SymplecticForm.conleyZehnderIndex_trans`) splits each of them.
 
-The main case is a family of paths from the identity, `α` constant: the index of `γ₁` is that of
-`γ₀` plus the index of the path `β` of their end points
-(`TauCeti.SymplecticForm.conleyZehnderIndex_eq_add_of_forall_eq_one`). For the propagators
-`γ_s = Ψ_s` of a family of linearized Hamiltonian equations, this reduces the change of the index
-of the family to the index of the path `s ↦ Ψ_s(1)` of return maps, which the crossing form formula
-`TauCeti.SymplecticForm.conleyZehnderIndex_eq_neg_crossingForm_add_finsum` computes.
+The main case is a family of paths from the identity, $`\alpha` constant: the index of $`\gamma_1`
+is that of $`\gamma_0` plus the index of the path $`\beta` of their end points
+({forward}`TauCeti.SymplecticForm.conleyZehnderIndex_eq_add_of_forall_eq_one`). For the propagators
+$`\gamma_s = \Psi_s` of a family of linearized Hamiltonian equations, this reduces the change of the
+index of the family to the index of the path $`s \mapsto \Psi_s(1)` of return maps, which the
+crossing form formula
+{name (scope := "TauCeti.Geometry.Symplectic.ConleyZehnder.Crossing")}`TauCeti.SymplecticForm.conleyZehnderIndex_eq_neg_crossingForm_add_finsum`
+computes.
 
 ## References
 
-* J. Robbin and D. Salamon, *The Maslov index for paths*, Topology **32** (1993), 827–844,
+* J. Robbin and D. Salamon, _The Maslov index for paths_, Topology *32* (1993), 827–844,
   Section 2 (homotopy and catenation of the Maslov index).
 -/
 
@@ -50,11 +56,12 @@ namespace TauCeti.SymplecticForm
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
   (ω : SymplecticForm V)
 
-/-- **The Conley–Zehnder index along a homotopy with moving endpoints.** Let `F` be a continuous
-map from the square `[0, 1] × [0, 1]` to linear maps of `V` preserving `ω`, with edges the paths
-`γ₀ = F (0, ·)`, `γ₁ = F (1, ·)`, `α = F (·, 0)` and `β = F (·, 1)`. Then
-`CZ(γ₀) + CZ(β) = CZ(α) + CZ(γ₁)`: the two ways round the boundary of the square have the same
-index. -/
+/-- *The Conley–Zehnder index along a homotopy with moving endpoints.* Let {lean}`F` be a continuous
+map from the square $`[0, 1] \times [0, 1]` to linear maps of {lean}`V` preserving {lean}`ω`, with
+edges the paths $`\gamma_0 = F (0, \cdot)`, $`\gamma_1 = F (1, \cdot)`, $`\alpha = F (\cdot, 0)` and
+$`\beta = F (\cdot, 1)`. Then
+$`\operatorname{CZ}(\gamma_0) + \operatorname{CZ}(\beta) = \operatorname{CZ}(\alpha) + \operatorname{CZ}(\gamma_1)`:
+the two ways round the boundary of the square have the same index. -/
 theorem conleyZehnderIndex_add_conleyZehnderIndex_eq_add {A₀ B₀ A₁ B₁ : V →L[ℝ] V}
     (γ₀ : Path A₀ B₀) (γ₁ : Path A₁ B₁) (α : Path A₀ A₁) (β : Path B₀ B₁)
     (F : C(I × I, V →L[ℝ] V)) (hF : ∀ p u v, ω (F p u) (F p v) = ω u v)
@@ -90,10 +97,11 @@ theorem conleyZehnderIndex_add_conleyZehnderIndex_eq_add {A₀ B₀ A₁ B₁ : 
         ω.conleyZehnderIndex_eq_of_homotopy (H.map F) fun p ↦ hF _
     _ = _ := ω.conleyZehnderIndex_congr _ _ _ fun t ↦ by rw [Path.map_trans]
 
-/-- **The Conley–Zehnder index along a family of paths from the identity.** Let `F` be a
-continuous map from the square `[0, 1] × [0, 1]` to linear maps of `V` preserving `ω`, with
-`F (s, 0) = 1` for every `s`. Then the index of the path `γ₁ = F (1, ·)` is the index of
-`γ₀ = F (0, ·)` plus the index of the path `β = F (·, 1)` of their end points. -/
+/-- *The Conley–Zehnder index along a family of paths from the identity.* Let {lean}`F` be a
+continuous map from the square $`[0, 1] \times [0, 1]` to linear maps of {lean}`V` preserving
+{lean}`ω`, with $`F(s, 0) = 1` for every $`s`. Then the index of the path $`\gamma_1 = F (1, \cdot)`
+is the index of $`\gamma_0 = F (0, \cdot)` plus the index of the path $`\beta = F (\cdot, 1)` of
+their end points. -/
 theorem conleyZehnderIndex_eq_add_of_forall_eq_one {B₀ B₁ : V →L[ℝ] V} (γ₀ : Path 1 B₀)
     (γ₁ : Path 1 B₁) (β : Path B₀ B₁) (F : C(I × I, V →L[ℝ] V))
     (hF : ∀ p u v, ω (F p u) (F p v) = ω u v) (h₀ : ∀ t, F (0, t) = γ₀ t)

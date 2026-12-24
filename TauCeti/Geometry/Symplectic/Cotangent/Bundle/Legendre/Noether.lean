@@ -9,80 +9,91 @@ public import TauCeti.Geometry.Symplectic.Cotangent.Bundle.Legendre.Naturality
 public import TauCeti.Geometry.Symplectic.Cotangent.Bundle.MomentMap
 public import TauCeti.Geometry.Symplectic.Hamiltonian.EquivariantMomentMap.Pullback
 public import TauCeti.Geometry.Symplectic.Hamiltonian.Integrable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Noether's theorem for Lagrangians with a configuration symmetry
 
-Let a Lie group `G` act smoothly on a configuration manifold `M`. Its tangent lift
-`g • v = dg_x v` (`TangentBundle.instMulAction`) acts on the velocity phase space `TM`, and its
-cotangent lift `g • p = p ∘ (dg_x)⁻¹` (`TauCeti.CotangentBundle.instMulAction`) acts on the momentum
-phase space `T*M`, where it has the moment map `⟨μ(x, p), ξ⟩ = p(ξ_M(x))`
-(`TauCeti.CotangentBundle.momentMap`).
+Let a Lie group $`G` act smoothly on a configuration manifold $`M`. Its tangent lift
+$`g \cdot v = dg_x v` ({name}`TangentBundle.instMulAction`) acts on the velocity phase space $`TM`,
+and its cotangent lift $`g \cdot p = p \circ (dg_x)^{-1}`
+({name}`TauCeti.CotangentBundle.instMulAction`) acts on the momentum phase space $`T\cdot M`, where
+it has the moment map $`\langle\mu(x, p), \xi\rangle = p(\xi_M(x))`
+({name}`TauCeti.CotangentBundle.momentMap`).
 
-Let `L : TM → ℝ` be a smooth Lagrangian invariant under the action, `L (g • v) = L v`. Reading `L`
-through the diffeomorphism `x ↦ g • x` gives `L` back, so the naturality of Lagrangian mechanics
-under changes of configuration coordinates makes the Legendre map `FL : TM → T*M` equivariant,
-`FL (g • v) = g • FL v` (`TauCeti.legendreMap_smul`), and the energy `E_L` invariant
-(`TauCeti.lagrangianEnergy_smul`). The **Noether charges** of the symmetry are the components of
+Let $`L : TM \to \mathbb{R}` be a smooth Lagrangian invariant under the action,
+$`L (g \cdot v) = L v`. Reading $`L` through the diffeomorphism $`x \mapsto g \cdot x` gives $`L`
+back, so the naturality of Lagrangian mechanics under changes of configuration coordinates makes the
+Legendre map $`FL : TM \to T^*M` equivariant, $`FL(g \cdot v) = g \cdot FL(v)`
+({forward}`TauCeti.legendreMap_smul`), and the energy $`E_L` invariant
+({forward}`TauCeti.lagrangianEnergy_smul`). The *Noether charges* of the symmetry are the components
+of
 
-`J = μ ∘ FL`, `⟨J(v), ξ⟩ = FL(v)(ξ_M(x))` for `v ∈ T_x M`,
+$`J = \mu \circ FL`, $`\langle J(v), \xi\rangle = FL(v)(\xi_M(x))` for $`v \in T_x M`,
 
-the momentum `FL(v)` paired with the infinitesimal symmetry `ξ_M`. The fundamental vector field
-`ξ_{TM}` of the tangent-lifted action covers `ξ_M`, so this is the Cartan form `θ_L = FL^*λ`
-evaluated on `ξ_{TM}` (`TauCeti.cartanForm_apply_fundamentalVectorField`). Since `FL` is
-equivariant and pulls the canonical symplectic form `ω` of `T*M` back to the Cartan two-form
-`ω_L`, the moment map `μ` pulls back to a coadjoint-equivariant moment map `J` of the
-tangent-lifted action for `ω_L` (`TauCeti.isEquivariantMomentMap_momentMap_comp_legendreMap`):
-`d⟨J, ξ⟩ = ι_{ξ_{TM}} ω_L`.
+the momentum $`FL(v)` paired with the infinitesimal symmetry $`\xi_M`. The fundamental vector field
+$`\xi_{TM}` of the tangent-lifted action covers $`\xi_M`, so this is the Cartan form
+$`\theta_L = FL^*\lambda` evaluated on $`\xi_{TM}`
+({forward}`TauCeti.cartanForm_apply_fundamentalVectorField`). Since $`FL` is equivariant and pulls
+the canonical symplectic form $`\omega` of $`T\cdot M` back to the Cartan two-form $`\omega_L`, the
+moment map $`\mu` pulls back to a coadjoint-equivariant moment map $`J` of the tangent-lifted action
+for $`\omega_L` ({forward}`TauCeti.isEquivariantMomentMap_momentMap_comp_legendreMap`):
+$`d\langle J, \xi\rangle = \iota_{\xi_{TM}} \omega_L`.
 
-**Noether's theorem** (`TauCeti.momentMap_legendreMap_eq_of_isMIntegralCurveOn`) follows from the
-conservation law of moment maps under invariant Hamiltonians
-(`TauCeti.SmoothTwoForm.IsMomentMap.apply_eq_of_isMIntegralCurveOn_of_smul_invariant`): along an
-integral curve of a Lagrangian vector field `X`, that is `ι_X ω_L = dE_L`, the derivative of
-`⟨J, ξ⟩` is `ω_L(ξ_{TM}, X) = -dE_L(ξ_{TM})`, and this vanishes because `E_L` is invariant. So
-`J` is constant along every motion of the system. Neither regularity of `L` nor nondegeneracy
-of `ω_L` is used: when `L` is regular, `X` is the Lagrangian vector field and its integral curves
-are the velocity curves of the motions
-(`TauCeti.IsRegularLagrangian.eq_curveVelocityLift_of_isMIntegralCurve`).
+*Noether's theorem* ({forward}`TauCeti.momentMap_legendreMap_eq_of_isMIntegralCurveOn`) follows from
+the conservation law of moment maps under invariant Hamiltonians
+({name}`TauCeti.SmoothTwoForm.IsMomentMap.apply_eq_of_isMIntegralCurveOn_of_smul_invariant`): along
+an integral curve of a Lagrangian vector field $`X`, that is $`\iota_X \omega_L = dE_L`, the
+derivative of $`\langle J, \xi\rangle` is $`\omega_L(\xi_{TM}, X) = -dE_L(\xi_{TM})`, and this
+vanishes because $`E_L` is invariant. So $`J` is constant along every motion of the system. Neither
+regularity of $`L` nor nondegeneracy of $`\omega_L` is used: when $`L` is regular, $`X` is the
+Lagrangian vector field and its integral curves are the velocity curves of the motions
+({name (scope := "TauCeti.Geometry.Symplectic.Cotangent.Bundle.LagrangianVectorField")}`TauCeti.IsRegularLagrangian.eq_curveVelocityLift_of_isMIntegralCurve`).
 
-For a hyperregular Lagrangian the Hamiltonian `H = E_L ∘ FL⁻¹` is invariant under the
-cotangent-lifted action (`TauCeti.IsHyperregularLagrangian.hamiltonian_smul`), so the moment map
-`μ` is conserved along the Hamiltonian motions in `T*M`
-(`TauCeti.IsHyperregularLagrangian.momentMap_eq_of_isMIntegralCurveOn`); moreover, every
-component of `μ` Poisson-commutes with `H`
-(`TauCeti.IsHyperregularLagrangian.isFirstIntegral_momentMap`). This is the same conservation
-law: the Legendre map carries the Lagrangian motions to the Hamiltonian ones
-(`TauCeti.IsHyperregularLagrangian.isMIntegralCurve_legendreMap_comp_iff`), and `J = μ ∘ FL`.
+For a hyperregular Lagrangian the Hamiltonian $`H = E_L \circ FL^{-1}` is invariant under the
+cotangent-lifted action ({forward}`TauCeti.IsHyperregularLagrangian.hamiltonian_smul`), so the
+moment map $`\mu` is conserved along the Hamiltonian motions in $`T\cdot M`
+({forward}`TauCeti.IsHyperregularLagrangian.momentMap_eq_of_isMIntegralCurveOn`); moreover, every
+component of $`\mu` Poisson-commutes with $`H`
+({forward}`TauCeti.IsHyperregularLagrangian.isFirstIntegral_momentMap`). This is the same
+conservation law: the Legendre map carries the Lagrangian motions to the Hamiltonian ones
+({name}`TauCeti.IsHyperregularLagrangian.isMIntegralCurve_legendreMap_comp_iff`), and
+$`J = \mu \circ FL`.
 
-The flat version, for configuration spaces that are normed spaces and symmetries with a gauge
-term, is `TauCeti.noetherCharge_eq_of_eulerLagrange`; for a linear symmetry its charge is the
-cotangent moment map of the Legendre image (`TauCeti.noetherCharge_eq_cotangentMomentMap`).
+The flat version, for configuration spaces that are normed spaces and symmetries with a gauge term,
+is
+{name (scope := "TauCeti.Geometry.Symplectic.Hamiltonian.Noether")}`TauCeti.noetherCharge_eq_of_eulerLagrange`;
+for a linear symmetry its charge is the cotangent moment map of the Legendre image
+({name (scope := "TauCeti.Geometry.Symplectic.Hamiltonian.Noether")}`TauCeti.noetherCharge_eq_cotangentMomentMap`).
 
 ## Main results
 
-* `TauCeti.legendreMap_smul`, `TauCeti.lagrangianEnergy_smul`: for an invariant Lagrangian the
-  Legendre map is equivariant and the energy is invariant.
-* `TauCeti.IsHyperregularLagrangian.hamiltonian_smul`: the Hamiltonian of an invariant
+* {forward}`TauCeti.legendreMap_smul`, {forward}`TauCeti.lagrangianEnergy_smul`: for an invariant
+  Lagrangian the Legendre map is equivariant and the energy is invariant.
+* {forward}`TauCeti.IsHyperregularLagrangian.hamiltonian_smul`: the Hamiltonian of an invariant
   hyperregular Lagrangian is invariant.
-* `TauCeti.cartanForm_apply_fundamentalVectorField`: the Noether charge `⟨μ(FL v), ξ⟩` is the
-  Cartan form evaluated on the fundamental vector field `ξ_{TM}`.
-* `TauCeti.isEquivariantMomentMap_momentMap_comp_legendreMap`: the Noether charges `μ ∘ FL` form a
-  coadjoint-equivariant moment map for the Cartan two-form.
-* `TauCeti.momentMap_legendreMap_eq_of_isMIntegralCurveOn`,
-  `TauCeti.momentMap_legendreMap_eq_of_isMIntegralCurve`: **Noether's theorem**, the Noether
+* {forward}`TauCeti.cartanForm_apply_fundamentalVectorField`: the Noether charge
+  $`\langle\mu(FL(v)), \xi\rangle` is the Cartan form evaluated on the fundamental vector field
+  $`\xi_{TM}`.
+* {forward}`TauCeti.isEquivariantMomentMap_momentMap_comp_legendreMap`: the Noether charges
+  $`\mu \circ FL` form a coadjoint-equivariant moment map for the Cartan two-form.
+* {forward}`TauCeti.momentMap_legendreMap_eq_of_isMIntegralCurveOn`,
+  {forward}`TauCeti.momentMap_legendreMap_eq_of_isMIntegralCurve`: *Noether's theorem*, the Noether
   charges are conserved along the integral curves of a Lagrangian vector field.
-* `TauCeti.IsHyperregularLagrangian.momentMap_eq_of_isMIntegralCurveOn`,
-  `TauCeti.IsHyperregularLagrangian.isFirstIntegral_momentMap`: the moment map is conserved along
-  the Hamiltonian motions of an invariant hyperregular Lagrangian, and its components are first
-  integrals of the Hamiltonian.
+* {forward}`TauCeti.IsHyperregularLagrangian.momentMap_eq_of_isMIntegralCurveOn`,
+  {forward}`TauCeti.IsHyperregularLagrangian.isFirstIntegral_momentMap`: the moment map is conserved
+  along the Hamiltonian motions of an invariant hyperregular Lagrangian, and its components are
+  first integrals of the Hamiltonian.
 
 ## References
 
-* E. Noether, *Invariante Variationsprobleme*, Nachrichten von der Gesellschaft der Wissenschaften
+* E. Noether, _Invariante Variationsprobleme_, Nachrichten von der Gesellschaft der Wissenschaften
   zu Göttingen, Mathematisch-Physikalische Klasse (1918), 235–257.
-* R. Abraham, J. E. Marsden, *Foundations of Mechanics*, 2nd ed., Benjamin/Cummings, 1978,
+* R. Abraham, J. E. Marsden, _Foundations of Mechanics_, 2nd ed., Benjamin/Cummings, 1978,
   Section 4.2 (Noether's theorem for the momentum map of a Lagrangian system).
-* J. E. Marsden, T. S. Ratiu, *Introduction to Mechanics and Symmetry*, 2nd ed., Texts in Applied
+* J. E. Marsden, T. S. Ratiu, _Introduction to Mechanics and Symmetry_, 2nd ed., Texts in Applied
   Mathematics 17, Springer, 1999, Section 12.4 (momentum maps of lifted actions on tangent bundles,
   and the Lagrangian Noether theorem).
 -/
@@ -103,17 +114,17 @@ variable {𝕜 E H : Type*} [NontriviallyNormedField 𝕜] [NormedAddCommGroup E
   [ChartedSpace H M] [IsManifold I 2 M] {G : Type*} [Group G] [MulAction G M]
   [ContMDiffConstSMul I ∞ G M] {L : TangentBundle I M → 𝕜} {g : G}
 
-/-- An element `g` preserves `L` exactly when `L` read through the diffeomorphism `x ↦ g • x` is
-`L` itself. -/
+/-- An element {lean}`g` preserves {lean}`L` exactly when {lean}`L` read through the diffeomorphism
+$`x \mapsto g \cdot x` is {lean}`L` itself. -/
 private theorem comp_tangentMap_constSmul (hLg : ∀ v, L (g • v) = L v) :
     L ∘ tangentMap I I (Diffeomorph.constSmul I ∞ g) = L :=
   funext fun v ↦ by
     rw [← Diffeomorph.coe_tangent, Diffeomorph.tangent_constSmul, Function.comp_apply,
       Diffeomorph.coe_constSmul, hLg]
 
-/-- **The Legendre map of an invariant Lagrangian is equivariant.** If `g` preserves `L`, then
-`FL (g • v) = g • FL v`, for the tangent-lifted action on `TM` and the cotangent-lifted action on
-`T*M`. -/
+/-- *The Legendre map of an invariant Lagrangian is equivariant.* If {lean}`g` preserves {lean}`L`,
+then $`FL(g \cdot v) = g \cdot FL(v)`, for the tangent-lifted action on $`TM` and the
+cotangent-lifted action on $`T\cdot M`. -/
 theorem legendreMap_smul (hLg : ∀ v, L (g • v) = L v) (v : TangentBundle I M) :
     legendreMap L (g • v) = g • legendreMap L v := by
   have h := cotangent_legendreMap_comp_tangentMap L (Diffeomorph.constSmul I ∞ g) v
@@ -121,8 +132,8 @@ theorem legendreMap_smul (hLg : ∀ v, L (g • v) = L v) (v : TangentBundle I M
     ← TangentBundle.smul_eq_tangentMap, ← CotangentBundle.smul_def] at h
   exact h.symm
 
-/-- **The energy of an invariant Lagrangian is invariant**: if `g` preserves `L`, then
-`E_L (g • v) = E_L v`. -/
+/-- *The energy of an invariant Lagrangian is invariant*: if {lean}`g` preserves {lean}`L`, then
+$`E_L (g \cdot v) = E_L v`. -/
 theorem lagrangianEnergy_smul (hLg : ∀ v, L (g • v) = L v) (v : TangentBundle I M) :
     lagrangianEnergy L (g • v) = lagrangianEnergy L v := by
   have h := congrFun (lagrangianEnergy_comp_tangentMap L (Diffeomorph.constSmul I ∞ g)
@@ -131,8 +142,8 @@ theorem lagrangianEnergy_smul (hLg : ∀ v, L (g • v) = L v) (v : TangentBundl
     ← TangentBundle.smul_eq_tangentMap] at h
   exact h.symm
 
-/-- **The Hamiltonian of an invariant hyperregular Lagrangian is invariant**: if `g` preserves
-`L`, then `H (g • p) = H p` for the cotangent-lifted action. -/
+/-- *The Hamiltonian of an invariant hyperregular Lagrangian is invariant*: if {lean}`g` preserves
+{lean}`L`, then $`H (g \cdot p) = H p` for the cotangent-lifted action. -/
 theorem IsHyperregularLagrangian.hamiltonian_smul (hL : IsHyperregularLagrangian L)
     (hLg : ∀ v, L (g • v) = L v) (p : CotangentBundle I M) :
     hL.hamiltonian (g • p) = hL.hamiltonian p := by
@@ -153,9 +164,10 @@ variable {EG HG : Type*} [NormedAddCommGroup EG] [NormedSpace ℝ EG] [Topologic
   {I : ModelWithCorners ℝ E H} {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [MulAction G M] [ContMDiffSMul IG I ∞ G M] [ContMDiffConstSMul I ∞ G M]
 
-/-- **The Noether charge is the Cartan form on the symmetry.** The Cartan one-form `θ_L = FL^*λ`
-evaluated on the fundamental vector field `ξ_{TM}` of the tangent-lifted action is the Noether
-charge `⟨μ(FL v), ξ⟩ = FL(v)(ξ_M(π v))`. -/
+/-- *The Noether charge is the Cartan form on the symmetry.* The Cartan one-form
+$`\theta_L = FL^*\lambda` evaluated on the fundamental vector field $`\xi_{TM}` of the
+tangent-lifted action is the Noether charge $`\langle\mu(FL(v)), \xi\rangle = FL(v)(\xi_M(\pi(v)))`.
+-/
 theorem cartanForm_apply_fundamentalVectorField {L : TangentBundle I M → ℝ}
     (hL : ContMDiff I.tangent 𝓘(ℝ, ℝ) ∞ L) (ξ : GroupLieAlgebra IG G) (v : TangentBundle I M) :
     (cartanForm L hL).val v ![fundamentalVectorField I.tangent ξ v] =
@@ -178,15 +190,15 @@ variable {EG HG : Type*} [NormedAddCommGroup EG] [NormedSpace ℝ EG] [CompleteS
   [TopologicalSpace M] [ChartedSpace H M] [T2Space M] [IsManifold I ∞ M] [MulAction G M]
   [ContMDiffSMul IG I ∞ G M] [ContMDiffConstSMul I ∞ G M] {L : TangentBundle I M → ℝ}
 
-/-- The pullback of moment maps only needs a `C³` Lie group. -/
+/-- The pullback of moment maps only needs a $`C^3` Lie group. -/
 local instance lieGroupMinSmoothness : LieGroup IG (minSmoothness ℝ 3) G :=
   LieGroup.of_le (I := IG) (G := G) (m := minSmoothness ℝ 3) (n := ∞) (by simp)
 
-/-- **The Noether charges form a moment map.** For a smooth Lagrangian `L` invariant under the
-tangent lift of a smooth action of `G`, the Noether charges
-`⟨μ(FL v), ξ⟩ = FL(v)(ξ_M(x))` (`TauCeti.CotangentBundle.momentMap_apply`) form a
-coadjoint-equivariant moment map of the tangent-lifted action for the Cartan two-form `ω_L`:
-`d⟨μ ∘ FL, ξ⟩ = ι_{ξ_{TM}} ω_L`. -/
+/-- *The Noether charges form a moment map.* For a smooth Lagrangian {lean}`L` invariant under the
+tangent lift of a smooth action of {lean}`G`, the Noether charges
+$`\langle\mu(FL(v)), \xi\rangle = FL(v)(\xi_M(x))` ({name}`TauCeti.CotangentBundle.momentMap_apply`)
+form a coadjoint-equivariant moment map of the tangent-lifted action for the Cartan two-form
+$`\omega_L`: $`d\langle\mu \circ FL, \xi\rangle = \iota_{\xi_{TM}} \omega_L`. -/
 theorem isEquivariantMomentMap_momentMap_comp_legendreMap
     (hL : ContMDiff I.tangent 𝓘(ℝ, ℝ) ∞ L) (hLG : ∀ (g : G) v, L (g • v) = L v) :
     (cartanTwoForm L hL).IsEquivariantMomentMap
@@ -195,10 +207,11 @@ theorem isEquivariantMomentMap_momentMap_comp_legendreMap
   exact CotangentBundle.isEquivariantMomentMap_momentMap.mpullback
     (contMDiff_legendreMap hL le_rfl) fun g ↦ legendreMap_smul (hLG g)
 
-/-- **Noether's theorem.** Let `L` be a smooth Lagrangian invariant under the tangent lift of a
-smooth action of `G`, and let `X` be a Lagrangian vector field, `ι_X ω_L = dE_L`. Along an
-integral curve `γ` of `X` on a preconnected set `s` of times, the Noether charges
-`⟨μ(FL v), ξ⟩ = FL(v)(ξ_M(x))` are constant. -/
+/-- *Noether's theorem.* Let {lean}`L` be a smooth Lagrangian invariant under the tangent lift of a
+smooth action of {lean}`G`, and let {lean}`X` be a Lagrangian vector field,
+$`\iota_X \omega_L = dE_L`. Along an integral curve {lean}`γ` of {lean}`X` on a preconnected set
+{lean}`s` of times, the Noether charges $`\langle\mu(FL(v)), \xi\rangle = FL(v)(\xi_M(x))` are
+constant. -/
 theorem momentMap_legendreMap_eq_of_isMIntegralCurveOn (hL : ContMDiff I.tangent 𝓘(ℝ, ℝ) ∞ L)
     (hLG : ∀ (g : G) v, L (g • v) = L v)
     {X : (v : TangentBundle I M) → TangentSpace I.tangent v}
@@ -212,8 +225,8 @@ theorem momentMap_legendreMap_eq_of_isMIntegralCurveOn (hL : ContMDiff I.tangent
       hX hs hγ (fun t _ ↦ (contMDiff_lagrangianEnergy hL (m := 1) (by simp)).mdifferentiableAt
         one_ne_zero) ht₀ ht
 
-/-- **Noether's theorem** along a global integral curve: for a smooth Lagrangian `L` invariant
-under the tangent lift of a smooth action of `G`, the Noether charges are constant along every
+/-- *Noether's theorem* along a global integral curve: for a smooth Lagrangian {lean}`L` invariant
+under the tangent lift of a smooth action of {lean}`G`, the Noether charges are constant along every
 integral curve of a Lagrangian vector field. -/
 theorem momentMap_legendreMap_eq_of_isMIntegralCurve (hL : ContMDiff I.tangent 𝓘(ℝ, ℝ) ∞ L)
     (hLG : ∀ (g : G) v, L (g • v) = L v)
@@ -225,10 +238,10 @@ theorem momentMap_legendreMap_eq_of_isMIntegralCurve (hL : ContMDiff I.tangent �
   momentMap_legendreMap_eq_of_isMIntegralCurveOn hL hLG hX isPreconnected_univ
     (hγ.isMIntegralCurveOn _) (Set.mem_univ t₀) (Set.mem_univ t)
 
-/-- **Noether's theorem on the Hamiltonian side.** For a smooth hyperregular Lagrangian `L`
-invariant under the tangent lift of a smooth action of `G`, the moment map `μ` of the
+/-- *Noether's theorem on the Hamiltonian side.* For a smooth hyperregular Lagrangian {lean}`L`
+invariant under the tangent lift of a smooth action of {lean}`G`, the moment map $`\mu` of the
 cotangent-lifted action is constant along every integral curve of a Hamiltonian vector field of
-`H = E_L ∘ FL⁻¹` on a preconnected set of times. -/
+$`H = E_L \circ FL^{-1}` on a preconnected set of times. -/
 theorem IsHyperregularLagrangian.momentMap_eq_of_isMIntegralCurveOn
     (hLh : IsHyperregularLagrangian L) (hL : ContMDiff I.tangent 𝓘(ℝ, ℝ) ∞ L)
     (hLG : ∀ (g : G) v, L (g • v) = L v)
@@ -241,10 +254,10 @@ theorem IsHyperregularLagrangian.momentMap_eq_of_isMIntegralCurveOn
     (fun g ↦ hLh.hamiltonian_smul (hLG g)) hX hs hγ
     (fun t _ ↦ (hLh.contMDiff_hamiltonian hL).mdifferentiableAt (by simp)) ht₀ ht
 
-/-- **The moment map is a first integral of the Hamiltonian.** For a hyperregular Lagrangian `L`
-invariant under the tangent lift of a smooth action of `G`, every component `μ_ξ` of the
-cotangent-lift moment map Poisson-commutes with the Hamiltonian `H = E_L ∘ FL⁻¹` for the
-canonical symplectic form of `T*M`. -/
+/-- *The moment map is a first integral of the Hamiltonian.* For a hyperregular Lagrangian {lean}`L`
+invariant under the tangent lift of a smooth action of {lean}`G`, every component $`\mu_{\xi}` of
+the cotangent-lift moment map Poisson-commutes with the Hamiltonian $`H = E_L \circ FL^{-1}` for the
+canonical symplectic form of $`T\cdot M`. -/
 theorem IsHyperregularLagrangian.isFirstIntegral_momentMap (hLh : IsHyperregularLagrangian L)
     (hLG : ∀ (g : G) v, L (g • v) = L v) (ξ : GroupLieAlgebra IG G) :
     (CotangentBundle.symplecticForm I M).IsFirstIntegral hLh.hamiltonian

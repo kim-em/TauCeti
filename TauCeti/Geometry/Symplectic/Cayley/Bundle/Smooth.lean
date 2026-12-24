@@ -7,22 +7,26 @@ module
 
 public import Mathlib.Geometry.Manifold.VectorBundle.Hom
 public import TauCeti.Geometry.Symplectic.Cayley.Bundle.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smoothness of the Cayley path expression on endomorphism bundles
 
-For two endomorphisms `A` and `C` of a fibre of a real vector bundle `V → B` over a manifold and a
-scalar `c`, `TauCeti.cayleyPathFormula c A C` is the rational expression giving the linear Cayley
-path. Read in a trivialization it is the same rational expression in the coordinates of `A` and
-`C` (`ContinuousLinearMap.inCoordinates_cayleyPathFormula`), and that expression is a smooth map
-of operators wherever its denominators are invertible. Hence the expression is `C^n` as a section
-of the endomorphism bundle along any `C^n` base map wherever its two denominators are invertible
-(`ContMDiffAt.cayleyPathFormula_hom_bundle`).
+For two endomorphisms $`A` and $`C` of a fibre of a real vector bundle $`V \to B` over a manifold
+and a scalar $`c`, {name}`TauCeti.cayleyPathFormula` applied to $`c`, $`A` and $`C` is the rational
+expression giving the linear Cayley path. Read in a trivialization it is the same rational
+expression in the coordinates of $`A` and $`C`
+({name}`ContinuousLinearMap.inCoordinates_cayleyPathFormula`), and that expression is a smooth map
+of operators wherever its denominators are invertible. Hence the expression is $`C^n` as a section
+of the endomorphism bundle along any $`C^n` base map wherever its two denominators are invertible
+({forward}`ContMDiffAt.cayleyPathFormula_hom_bundle`).
 
 ## Main results
 
-* `ContMDiffAt.cayleyPathFormula_hom_bundle`: the Cayley path expression of two sections of an
-  endomorphism bundle is `C^n` wherever its denominators are invertible.
+* {forward}`ContMDiffAt.cayleyPathFormula_hom_bundle`: the Cayley path expression of two sections of
+  an endomorphism bundle is $`C^n` wherever its denominators are invertible.
 -/
 
 public section
@@ -45,11 +49,12 @@ variable {EB HB : Type*} [NormedAddCommGroup EB] [NormedSpace ℝ EB] [Topologic
   {EP HP P : Type*} [NormedAddCommGroup EP] [NormedSpace ℝ EP] [TopologicalSpace HP]
   {IP : ModelWithCorners ℝ EP HP} [TopologicalSpace P] [ChartedSpace HP P]
 
-/-- **Smoothness of the Cayley path expression in an endomorphism bundle.** For families `A q`
-and `C q` of endomorphisms of the fibres over a base map `f`, `C^n` at `q₀` as sections of the
-endomorphism bundle, and a time `c` which is `C^n` at `q₀`, the Cayley path expression
-`cayleyPathFormula (c q) (A q) (C q)` is `C^n` at `q₀` as soon as both its denominators are
-invertible at `q₀`. Only pointwise regularity and invertibility are needed. -/
+/-- *Smoothness of the Cayley path expression in an endomorphism bundle.* For families $`A(q)` and
+$`C(q)` of endomorphisms of the fibres over a base map {lean}`f`, $`C^n` at {lean}`q₀` as sections
+of the endomorphism bundle, and a time {lean}`c` which is $`C^n` at {lean}`q₀`, the Cayley path
+expression $`\operatorname{cayleyPathFormula}(c(q), A(q), C(q))` is $`C^n` at {lean}`q₀` as soon as
+both its denominators are invertible at {lean}`q₀`. Only pointwise regularity and invertibility are
+needed. -/
 theorem ContMDiffAt.cayleyPathFormula_hom_bundle {n : WithTop ℕ∞} {f : P → B} {c : P → ℝ}
     {A C : (q : P) → V (f q) →L[ℝ] V (f q)} {q₀ : P}
     (hf : ContMDiffAt IP IB n f q₀) (hc : ContMDiffAt IP 𝓘(ℝ) n c q₀)

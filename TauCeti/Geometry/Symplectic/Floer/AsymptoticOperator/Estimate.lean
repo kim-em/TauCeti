@@ -12,93 +12,107 @@ import TauCeti.Analysis.ODE.BoundaryValue
 import TauCeti.Analysis.ODE.Periodic
 import TauCeti.Geometry.Symplectic.CompatibleMetric
 import TauCeti.MeasureTheory.Integral.Rectangle
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The `L²` estimates of the stationary cylinder and strip operators
+# The $`L^2` estimates of the stationary cylinder and strip operators
 
-Let `(V, ω)` be a finite-dimensional symplectic vector space, `J_t` a continuous family of
-`ω`-compatible complex structures with associated inner products `g_t = ω(·, J_t ·)`, and
-`S_t` a continuous family of infinitesimally symplectic maps, the linearized Hamiltonian vector
-field along an orbit or a chord. The linearized Floer operator at the stationary cylinder over an
-orbit, or at the stationary strip over a chord, is
+Let $`(V, \omega)` be a finite-dimensional symplectic vector space, $`J_t` a continuous family of
+$`\omega`-compatible complex structures with associated inner products
+$`g_t = \omega(\cdot, J_t \cdot)`, and $`S_t` a continuous family of infinitesimally symplectic
+maps, the linearized Hamiltonian vector field along an orbit or a chord. The linearized Floer
+operator at the stationary cylinder over an orbit, or at the stationary strip over a chord, is
 
-`D ξ = ∂s ξ + J_t (∂t ξ - S_t ξ) = ∂s ξ + A ξ`
+$`D \xi = \partial_s \xi + J_t (\partial_t \xi - S_t \xi) = \partial_s \xi + A \xi`
 
-(`TauCeti.Floer.stationaryCylinderOperator`), with the asymptotic operator
-`A ζ = J_t (ζ' - S_t ζ)` (`TauCeti.Floer.asymptoticOperator`). This file proves that `D` is
-bounded below in `L²` when the orbit is nondegenerate, that is, when the return map `Ψ(1)` of
-`ζ' = S_t ζ` does not have `1` as an eigenvalue, and on the strip with boundary values in
-isotropic subspaces `F₀` and `F₁` when the chord is nondegenerate, that is, when
-`Ψ(1) F₀ ∩ F₁ = 0`. These are the basic estimates behind the Fredholm property of the linearized
-operator on the cylindrical ends of Floer's moduli spaces of cylinders and on the strip-like ends
-of the moduli spaces of Floer strips between two Lagrangians.
+({name}`TauCeti.Floer.stationaryCylinderOperator`), with the asymptotic operator
+$`A \zeta = J_t (\zeta' - S_t \zeta)` ({name}`TauCeti.Floer.asymptoticOperator`). This file proves
+that $`D` is bounded below in $`L^2` when the orbit is nondegenerate, that is, when the return map
+$`\Psi(1)` of $`\zeta' = S_t \zeta` does not have $`1` as an eigenvalue, and on the strip with
+boundary values in isotropic subspaces $`F_0` and $`F_1` when the chord is nondegenerate, that is,
+when $`\Psi(1) F_0 \cap F_1 = 0`. These are the basic estimates behind the Fredholm property of the
+linearized operator on the cylindrical ends of Floer's moduli spaces of cylinders and on the
+strip-like ends of the moduli spaces of Floer strips between two Lagrangians.
 
-* **The loop estimate.** If `det (1 - Ψ(1)) ≠ 0`, there is a constant `C` such that every loop
-  `ζ` with `ζ 1 = ζ 0` satisfies `∫₀¹ g(ζ, ζ) ≤ C ∫₀¹ g(ζ' - S ζ, ζ' - S ζ)`
-  (`Floer.exists_forall_integral_associatedBilinForm_le_mul_integral`), that is,
-  `∫₀¹ g(ζ, ζ) ≤ C ∫₀¹ g(A ζ, A ζ)`
-  (`Floer.exists_forall_integral_associatedBilinForm_le_mul_integral_asymptoticOperator`). It is
-  the `L²` estimate `TauCeti.exists_forall_integral_norm_sq_le_mul_integral_norm_sq` for the
-  linear equation `ζ' = S_t ζ + f`, transported to the forms `g_t`, which are uniformly
-  equivalent to the norm because `t` ranges over the compact interval `[0, 1]`.
-* **The cylinder estimate.** The energy identity
-  `Floer.setIntegral_associatedBilinForm_stationaryCylinderOperator` writes
-  `∫ g(D ξ, D ξ)` over `[a, b] × [0, 1]` as `∫ (g(∂s ξ, ∂s ξ) + g(∂t ξ - S ξ, ∂t ξ - S ξ))` plus
-  slice pairings at `s = a` and `s = b`, which vanish when `ξ` vanishes on those two slices.
-  Applying the loop estimate on every slice and integrating over `s` bounds `∫ g(ξ, ξ)` by the
-  same quantity, so
+* *The loop estimate.* If $`\det (1 - \Psi(1)) \ne 0`, there is a constant $`C` such that every loop
+  $`\zeta` with $`\zeta 1 = \zeta 0` satisfies
+  $`\int_0^1 g(\zeta, \zeta) \le C \int_0^1 g(\zeta' - S \zeta, \zeta' - S \zeta)`
+  ({forward (full := TauCeti.Floer.exists_forall_integral_associatedBilinForm_le_mul_integral)}`Floer.exists_forall_integral_associatedBilinForm_le_mul_integral`),
+  that is, $`\int_0^1 g(\zeta, \zeta) \le C \int_0^1 g(A \zeta, A \zeta)`
+  ({forward (full := TauCeti.Floer.exists_forall_integral_associatedBilinForm_le_mul_integral_asymptoticOperator)}`Floer.exists_forall_integral_associatedBilinForm_le_mul_integral_asymptoticOperator`).
+  It is the $`L^2` estimate {name}`TauCeti.exists_forall_integral_norm_sq_le_mul_integral_norm_sq`
+  for the linear equation $`\zeta' = S_t \zeta + f`, transported to the forms $`g_t`, which are
+  uniformly equivalent to the norm because $`t` ranges over the compact interval $`[0, 1]`.
+* *The cylinder estimate.* The energy identity
+  {name (full := TauCeti.Floer.setIntegral_associatedBilinForm_stationaryCylinderOperator)}`Floer.setIntegral_associatedBilinForm_stationaryCylinderOperator`
+  writes $`\int g(D \xi, D \xi)` over $`[a, b] \times [0, 1]` as
+  $`\int (g(\partial_s \xi, \partial_s \xi) + g(\partial_t \xi - S \xi, \partial_t \xi - S \xi))`
+  plus slice pairings at $`s = a` and $`s = b`, which vanish when $`\xi` vanishes on those two
+  slices. Applying the loop estimate on every slice and integrating over $`s` bounds
+  $`\int g(\xi, \xi)` by the same quantity, so
 
-  `∫ (g(∂s ξ, ∂s ξ) + g(∂t ξ - S ξ, ∂t ξ - S ξ) + g(ξ, ξ)) ≤ C ∫ g(D ξ, D ξ)`
+  $`\int (g(\partial_s \xi, \partial_s \xi) + g(\partial_t \xi - S \xi, \partial_t \xi - S \xi) + g(\xi, \xi)) \le C \int g(D \xi, D \xi)`
 
-  with `C` independent of `a`, `b` and `ξ`
-  (`Floer.exists_forall_setIntegral_le_mul_setIntegral_stationaryCylinderOperator`). For an actual
-  nondegenerate one-periodic orbit of a Hamiltonian, the hypothesis on the return map holds
-  (`SymplecticForm.exists_forall_setIntegral_le_mul_setIntegral_stationaryCylinderOperator`).
-* **The strip estimate.** For a path with `ζ 0 ∈ F₀` and `ζ 1 ∈ F₁`, the `L²` estimate
-  `TauCeti.exists_forall_integral_norm_sq_le_mul_integral_norm_sq_of_disjoint` for boundary values
-  in two subspaces gives `∫₀¹ g(ζ, ζ) ≤ C ∫₀¹ g(ζ' - S ζ, ζ' - S ζ)` when `Ψ(1) F₀ ∩ F₁ = 0`
-  (`Floer.exists_forall_integral_associatedBilinForm_le_mul_integral_of_disjoint`, and
-  `Floer.exists_forall_integral_associatedBilinForm_le_mul_integral_asymptoticOperator_of_disjoint`
-  for the asymptotic operator). When `F₀` and `F₁` are isotropic, for instance the tangent spaces
-  of two Lagrangians at the ends of a chord, the energy identity holds on the strip
-  (`Floer.setIntegral_associatedBilinForm_stationaryCylinderOperator_of_isIsotropic`), and the
-  same slice argument as on the cylinder gives the strip estimate for maps with
-  `ξ (s, 0) ∈ F₀` and `ξ (s, 1) ∈ F₁`
-  (`Floer.exists_forall_setIntegral_le_mul_setIntegral_stationaryCylinderOperator_of_disjoint`).
-* **The weighted estimate.** The weighted operator `D - δ` is the stationary cylinder operator of
-  `S_t - δ J_t`, whose return map stays nondegenerate for small `δ`, so the cylinder estimate
-  holds for `D - δ` for every weight `δ` close to `0`
-  (`eventually_exists_forall_setIntegral_le_mul_setIntegral_stationaryCylinderOperator_sub_smul`,
-  in `Floer` and, at a Hamiltonian orbit, in `SymplecticForm`). Moreover, the
-  `e^{2 δ s}`-weighted energy of `η` is controlled by the energy of `e^{δ s} η` for the field
-  `S_t - δ J_t` (`Floer.setIntegral_exp_mul_associatedBilinForm_le`), which turns estimates of
-  `D - δ` into estimates in `L²` norms with weight `e^{δ s}`.
-* **Stability under perturbation.** The cylinder estimate survives replacing `D ξ` by any `η`
-  with `‖η - D ξ‖ ≤ ε (‖∂t ξ‖ + ‖ξ‖)` for a small `ε` depending only on the constant, `J` and `S`
-  (`Floer.exists_pos_forall_setIntegral_le_mul_setIntegral_of_norm_sub_le`).
-  The perturbation is bounded by `ε` times the quantity being estimated and is absorbed. This is
-  the form in which the estimate passes to the linearized operator of a Floer solution on a far
-  part of a cylindrical end, which is such a perturbation of `D`
-  (`TauCeti.Geometry.Symplectic.Floer.EndLinearization`).
-* **The norm of `V`.** Since the `g_t` are uniformly equivalent to the norm of `V` for `t ∈ [0, 1]`
-  and `‖∂t ξ‖² ≤ 2 ‖∂t ξ - S ξ‖² + 2 ‖S‖² ‖ξ‖²`, an estimate of the energy of `ξ` in the `g_t` by
-  `∫ g(η, η)` gives one of `∫ (‖∂s ξ‖² + ‖∂t ξ‖² + ‖ξ‖²)` by `∫ ‖η‖²`
-  (`SymplecticForm.exists_forall_setIntegral_le_mul_mul_setIntegral_norm_sq_of_le`).
+  with $`C` independent of $`a`, $`b` and $`\xi`
+  ({forward (full := TauCeti.Floer.exists_forall_setIntegral_le_mul_setIntegral_stationaryCylinderOperator)}`Floer.exists_forall_setIntegral_le_mul_setIntegral_stationaryCylinderOperator`).
+  For an actual nondegenerate one-periodic orbit of a Hamiltonian, the hypothesis on the return map
+  holds
+  ({forward (full := TauCeti.SymplecticForm.exists_forall_setIntegral_le_mul_setIntegral_stationaryCylinderOperator)}`SymplecticForm.exists_forall_setIntegral_le_mul_setIntegral_stationaryCylinderOperator`).
+* *The strip estimate.* For a path with $`\zeta 0 \in F_0` and $`\zeta 1 \in F_1`, the $`L^2`
+  estimate {name}`TauCeti.exists_forall_integral_norm_sq_le_mul_integral_norm_sq_of_disjoint` for
+  boundary values in two subspaces gives
+  $`\int_0^1 g(\zeta, \zeta) \le C \int_0^1 g(\zeta' - S \zeta, \zeta' - S \zeta)` when
+  $`\Psi(1) F_0 \cap F_1 = 0`
+  ({forward (full := TauCeti.Floer.exists_forall_integral_associatedBilinForm_le_mul_integral_of_disjoint)}`Floer.exists_forall_integral_associatedBilinForm_le_mul_integral_of_disjoint`,
+  and
+  {forward (full := TauCeti.Floer.exists_forall_integral_associatedBilinForm_le_mul_integral_asymptoticOperator_of_disjoint)}`Floer.exists_forall_integral_associatedBilinForm_le_mul_integral_asymptoticOperator_of_disjoint`
+  for the asymptotic operator). When $`F_0` and $`F_1` are isotropic, for instance the tangent
+  spaces of two Lagrangians at the ends of a chord, the energy identity holds on the strip
+  ({name (full := TauCeti.Floer.setIntegral_associatedBilinForm_stationaryCylinderOperator_of_isIsotropic)}`Floer.setIntegral_associatedBilinForm_stationaryCylinderOperator_of_isIsotropic`),
+  and the same slice argument as on the cylinder gives the strip estimate for maps with
+  $`\xi (s, 0) \in F_0` and $`\xi (s, 1) \in F_1`
+  ({forward (full := TauCeti.Floer.exists_forall_setIntegral_le_mul_setIntegral_stationaryCylinderOperator_of_disjoint)}`Floer.exists_forall_setIntegral_le_mul_setIntegral_stationaryCylinderOperator_of_disjoint`).
+* *The weighted estimate.* The weighted operator $`D - \delta` is the stationary cylinder operator
+  of $`S_t - \delta J_t`, whose return map stays nondegenerate for small $`\delta`, so the cylinder
+  estimate holds for $`D - \delta` for every weight $`\delta` close to $`0`
+  ({forward (full := TauCeti.Floer.eventually_exists_forall_setIntegral_le_mul_setIntegral_stationaryCylinderOperator_sub_smul)}`eventually_exists_forall_setIntegral_le_mul_setIntegral_stationaryCylinderOperator_sub_smul`,
+  in Floer and, at a Hamiltonian orbit, in {forward_lean (ns := TauCeti.Floer)}`SymplecticForm`).
+  Moreover, the $`e^{2 \delta s}`-weighted energy of $`\eta` is controlled by the energy of
+  $`e^{\delta s} \eta` for the field $`S_t - \delta J_t`
+  ({forward (full := TauCeti.Floer.setIntegral_exp_mul_associatedBilinForm_le)}`Floer.setIntegral_exp_mul_associatedBilinForm_le`),
+  which turns estimates of $`D - \delta` into estimates in $`L^2` norms with weight $`e^{\delta s}`.
+* *Stability under perturbation.* The cylinder estimate survives replacing $`D \xi` by any $`\eta`
+  with $`\|\eta - D \xi\| \le \varepsilon (\|\partial t \xi\| + \|\xi\|)` for a small $`\varepsilon`
+  depending only on the constant, $`J` and $`S`
+  ({forward (full := TauCeti.Floer.exists_pos_forall_setIntegral_le_mul_setIntegral_of_norm_sub_le)}`Floer.exists_pos_forall_setIntegral_le_mul_setIntegral_of_norm_sub_le`).
+  The perturbation is bounded by $`\varepsilon` times the quantity being estimated and is absorbed.
+  This is the form in which the estimate passes to the linearized operator of a Floer solution on a
+  far part of a cylindrical end, which is such a perturbation of $`D`
+  ({module -checked}`TauCeti.Geometry.Symplectic.Floer.EndLinearization`).
+* *The norm of $`V`.* Since the $`g_t` are uniformly equivalent to the norm of $`V` for
+  $`t \in [0, 1]` and
+  $`\|\partial_t \xi\|^2 \le 2 \|\partial_t \xi - S \xi\|^2 + 2 \|S\|^2 \|\xi\|^2`, an estimate of
+  the energy of $`\xi` in the $`g_t` by $`\int g(\eta, \eta)` gives one of
+  $`\int (\|\partial_s \xi\|^2 + \|\partial_t \xi\|^2 + \|\xi\|^2)` by $`\int \|\eta\|^2`
+  ({forward (full := TauCeti.SymplecticForm.exists_forall_setIntegral_le_mul_mul_setIntegral_norm_sq_of_le)}`SymplecticForm.exists_forall_setIntegral_le_mul_mul_setIntegral_norm_sq_of_le`).
 
-In contrast, `Floer.eq_zero_of_stationaryCylinderOperator_eq_zero` shows that `D` is injective on
-decaying maps with no nondegeneracy assumption, but without an estimate; at a degenerate orbit
-the loops `t ↦ Ψ(t) v` with `Ψ(1) v = v`, cut off in `s`, show that no estimate of this form can
-hold. The estimate is stated for maps vanishing on two slices, the form in which it is applied to
-compactly supported maps on a cylindrical end; the Sobolev completion and the Fredholm property
-themselves are not treated here.
+In contrast,
+{name (full := TauCeti.Floer.eq_zero_of_stationaryCylinderOperator_eq_zero)}`Floer.eq_zero_of_stationaryCylinderOperator_eq_zero`
+shows that $`D` is injective on decaying maps with no nondegeneracy assumption, but without an
+estimate; at a degenerate orbit the loops $`t \mapsto \Psi(t) v` with $`\Psi(1) v = v`, cut off in
+$`s`, show that no estimate of this form can hold. The estimate is stated for maps vanishing on two
+slices, the form in which it is applied to compactly supported maps on a cylindrical end; the
+Sobolev completion and the Fredholm property themselves are not treated here.
 
 ## References
 
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
   Math. Ser. 7 (1999), Lecture 2.
-* J. Robbin and D. Salamon, *The spectral flow and the Maslov index*, Bull. London Math. Soc. 27
+* J. Robbin and D. Salamon, _The spectral flow and the Maslov index_, Bull. London Math. Soc. 27
   (1995), 1–33.
-* A. Floer, *Morse theory for Lagrangian intersections*, J. Differential Geom. 28 (1988),
+* A. Floer, _Morse theory for Lagrangian intersections_, J. Differential Geom. 28 (1988),
   513–547 (the linearized operator on strips with Lagrangian boundary conditions).
 -/
 
@@ -114,9 +128,10 @@ namespace Floer
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
   {ω : SymplecticForm V} {J : ℝ → AlmostComplexStructure V} {S : ℝ → V →L[ℝ] V}
 
-/-- Passage from the norm to the forms `g_t = ω(·, J_t ·)` for uniformly tame `J_t`: an
-estimate `∫₀¹ ‖ζ‖² ≤ C₀ ∫₀¹ ‖f‖²` gives `∫₀¹ g_t(ζ, ζ) ≤ C ∫₀¹ g_t(f, f)` with `C` depending only
-on `C₀`, `ω` and `J`, because the forms are uniformly equivalent to the norm on `[0, 1]`. -/
+/-- Passage from the norm to the forms $`g_t = \omega(\cdot, J_t \cdot)` for uniformly tame $`J_t`:
+an estimate $`\int_0^1 \|\zeta\|^2 \le C_0 \int_0^1 \|f\|^2` gives
+$`\int_0^1 g_t(\zeta, \zeta) \le C \int_0^1 g_t(f, f)` with $`C` depending only on {lean}`C₀`,
+{lean}`ω` and {lean}`J`, because the forms are uniformly equivalent to the norm on $`[0, 1]`. -/
 private theorem exists_forall_integral_associatedBilinForm_le_of_integral_norm_sq_le
     (hJ : ∀ t, ω.Tames (J t)) (hJc : Continuous fun p : ℝ × V ↦ J p.1 p.2) {C₀ : ℝ}
     (hC₀ : 0 ≤ C₀) :
@@ -146,11 +161,12 @@ private theorem exists_forall_integral_associatedBilinForm_le_of_integral_norm_s
     _ = b * C₀ / a * (a * ∫ t in 0..1, ‖f t‖ ^ 2) := by field_simp
     _ ≤ b * C₀ / a * ∫ t in 0..1, ω.associatedBilinForm (J t) (f t) (f t) := by gcongr
 
-/-- **The `L²` loop estimate at a nondegenerate orbit.** Let each `J_t` be `ω`-tame and depend
-continuously on `t`, let `S` be continuous, and suppose that `det (1 - Ψ(1)) ≠ 0` for the return
-map `Ψ(1) = dysonSeriesLeft S 1` of `ζ' = S_t ζ`. Then there is a constant `C ≥ 0` such that
-every solution of `ζ' = S_t ζ + f` with `f` continuous and `ζ 1 = ζ 0` satisfies
-`∫₀¹ g_t(ζ, ζ) ≤ C ∫₀¹ g_t(f, f)` for `g_t = ω(·, J_t ·)`. -/
+/-- *The $`L^2` loop estimate at a nondegenerate orbit.* Let each $`J_t` be {lean}`ω`-tame and
+depend continuously on $`t`, let {lean}`S` be continuous, and suppose that
+$`\det (1 - \Psi(1)) \ne 0` for the return map $`\Psi(1) = \operatorname{dysonSeriesLeft}(S, 1)` of
+$`\zeta' = S_t \zeta`. Then there is a constant $`C \ge 0` such that every solution of
+$`\zeta' = S_t \zeta + f` with $`f` continuous and $`\zeta 1 = \zeta 0` satisfies
+$`\int_0^1 g_t(\zeta, \zeta) \le C \int_0^1 g_t(f, f)` for $`g_t = \omega(\cdot, J_t \cdot)`. -/
 theorem exists_forall_integral_associatedBilinForm_le_mul_integral (hJ : ∀ t, ω.Tames (J t))
     (hJc : Continuous fun p : ℝ × V ↦ J p.1 p.2) (hSc : Continuous S)
     (hdet : LinearMap.det ((1 - dysonSeriesLeft S 1 : V →L[ℝ] V) : V →ₗ[ℝ] V) ≠ 0) :
@@ -167,11 +183,11 @@ theorem exists_forall_integral_associatedBilinForm_le_mul_integral (hJ : ∀ t, 
     hf (hle hf hζ (by rw [hζ1, one_smul]))⟩
 
 omit [FiniteDimensional ℝ V] in
-/-- The asymptotic-operator form of a path estimate. Let `P` be a boundary condition on paths
-`[0, 1] → V` for which every solution of `ζ' = S_t ζ + f` satisfying `P` has
-`∫₀¹ g_t(ζ, ζ) ≤ C ∫₀¹ g_t(f, f)`. Then every `C¹` path `ζ` satisfying `P` has
-`∫₀¹ g_t(ζ, ζ) ≤ C ∫₀¹ g_t(A ζ, A ζ)` for the asymptotic operator `A ζ = J_t (ζ' - S_t ζ)`,
-taking `f = ζ' - S_t ζ`. -/
+/-- The asymptotic-operator form of a path estimate. Let {lean}`P` be a boundary condition on paths
+$`[0, 1] \to V` for which every solution of $`\zeta' = S_t \zeta + f` satisfying {lean}`P` has
+$`\int_0^1 g_t(\zeta, \zeta) \le C \int_0^1 g_t(f, f)`. Then every $`C^1` path {lean}`ζ` satisfying
+{lean}`P` has $`\int_0^1 g_t(\zeta, \zeta) \le C \int_0^1 g_t(A \zeta, A \zeta)` for the asymptotic
+operator $`A \zeta = J_t (\zeta' - S_t \zeta)`, taking $`f = \zeta' - S_t \zeta`. -/
 private theorem integral_associatedBilinForm_le_mul_integral_asymptoticOperator_of_path
     (hSc : Continuous S) {P : (ℝ → V) → Prop} {C : ℝ}
     (hpath : ∀ ⦃ζ f : ℝ → V⦄, Continuous f → (∀ t, HasDerivAt ζ (S t (ζ t) + f t) t) → P ζ →
@@ -188,10 +204,11 @@ private theorem integral_associatedBilinForm_le_mul_integral_asymptoticOperator_
     using hpath (f := fun t ↦ deriv ζ t - S t (ζ t))
       ((hζ.continuous_deriv le_rfl).sub (hSc.clm_apply hζ.continuous)) hd hP
 
-/-- **The `L²` lower bound of the asymptotic operator at a nondegenerate orbit.** Under the
-hypotheses of `exists_forall_integral_associatedBilinForm_le_mul_integral`, there is a constant
-`C ≥ 0` such that every `C¹` loop `ζ` with `ζ 1 = ζ 0` satisfies
-`∫₀¹ g_t(ζ, ζ) ≤ C ∫₀¹ g_t(A ζ, A ζ)` for the asymptotic operator `A ζ = J_t (ζ' - S_t ζ)`. -/
+/-- *The $`L^2` lower bound of the asymptotic operator at a nondegenerate orbit.* Under the
+hypotheses of {name}`exists_forall_integral_associatedBilinForm_le_mul_integral`, there is a
+constant $`C \ge 0` such that every $`C^1` loop $`\zeta` with $`\zeta 1 = \zeta 0` satisfies
+$`\int_0^1 g_t(\zeta, \zeta) \le C \int_0^1 g_t(A \zeta, A \zeta)` for the asymptotic operator
+$`A \zeta = J_t (\zeta' - S_t \zeta)`. -/
 theorem exists_forall_integral_associatedBilinForm_le_mul_integral_asymptoticOperator
     (hJ : ∀ t, ω.Tames (J t)) (hJc : Continuous fun p : ℝ × V ↦ J p.1 p.2) (hSc : Continuous S)
     (hdet : LinearMap.det ((1 - dysonSeriesLeft S 1 : V →L[ℝ] V) : V →ₗ[ℝ] V) ≠ 0) :
@@ -204,11 +221,12 @@ theorem exists_forall_integral_associatedBilinForm_le_mul_integral_asymptoticOpe
     integral_associatedBilinForm_le_mul_integral_asymptoticOperator_of_path hSc
       (P := fun ζ ↦ ζ 1 = ζ 0) h hζ hζ1⟩
 
-/-- The cylinder and strip estimates from a slice estimate. Let `P` be a boundary condition on
-paths `[0, 1] → V` for which every solution of `ζ' = S_t ζ + f` satisfying `P` has
-`∫₀¹ g_t(ζ, ζ) ≤ C ∫₀¹ g_t(f, f)`. If `ξ` satisfies `P` on every slice `s = const`, vanishes on the
-slices `s = a` and `s = b`, and satisfies the energy identity over `[a, b] × [0, 1]`, then the
-`W^{1,2}` energy of `ξ` there is at most `1 + C` times `∫ g(D ξ, D ξ)`. -/
+/-- The cylinder and strip estimates from a slice estimate. Let {lean}`P` be a boundary condition on
+paths $`[0, 1] \to V` for which every solution of $`\zeta' = S_t \zeta + f` satisfying {lean}`P` has
+$`\int_0^1 g_t(\zeta, \zeta) \le C \int_0^1 g_t(f, f)`. If {lean}`ξ` satisfies {lean}`P` on every
+slice {forward_lean}`s = const`, vanishes on the slices $`s = a` and $`s = b`, and satisfies the
+energy identity over $`[a, b] \times [0, 1]`, then the $`W^{1,2}` energy of {lean}`ξ` there is at
+most $`1 + C` times $`\int g(D \xi, D \xi)`. -/
 private theorem setIntegral_le_mul_setIntegral_stationaryCylinderOperator_of_slice
     (hJ : ∀ t, ω.Compatible (J t)) (hJc : Continuous fun p : ℝ × V ↦ J p.1 p.2)
     (hSc : Continuous S) {P : (ℝ → V) → Prop} {C : ℝ} (hC : 0 ≤ C)
@@ -271,16 +289,18 @@ private theorem setIntegral_le_mul_setIntegral_stationaryCylinderOperator_of_sli
   rw [hsplit, hid]
   linarith [mul_le_mul_of_nonneg_left hW' hC]
 
-/-- **The cylinder estimate at a nondegenerate orbit.** Let each `J_t` be `ω`-compatible and
-depend continuously on `t`, let each `S_t` be infinitesimally symplectic and `S` continuous, and
-suppose that `det (1 - Ψ(1)) ≠ 0` for the return map `Ψ(1) = dysonSeriesLeft S 1`. Then there is
-a constant `C ≥ 0` such that for every `C²` map `ξ` of period one in `t` and every `a ≤ b` with
-`ξ` vanishing on the slices `s = a` and `s = b`,
+/-- *The cylinder estimate at a nondegenerate orbit.* Let each $`J_t` be {lean}`ω`-compatible and
+depend continuously on $`t`, let each $`S_t` be infinitesimally symplectic and {lean}`S` continuous,
+and suppose that $`\det (1 - \Psi(1)) \ne 0` for the return map
+$`\Psi(1) = \operatorname{dysonSeriesLeft}(S, 1)`. Then there is a constant $`C \ge 0` such that for
+every $`C^2` map $`\xi` of period one in $`t` and every $`a \le b` with $`\xi` vanishing on the
+slices $`s = a` and $`s = b`,
 
-`∫ (g(∂s ξ, ∂s ξ) + g(∂t ξ - S ξ, ∂t ξ - S ξ) + g(ξ, ξ)) ≤ C ∫ g(D ξ, D ξ)`
+$`\int (g(\partial_s \xi, \partial_s \xi) + g(\partial_t \xi - S \xi, \partial_t \xi - S \xi) + g(\xi, \xi)) \le C \int g(D \xi, D \xi)`
 
-over `[a, b] × [0, 1]`, for `g_t = ω(·, J_t ·)` and the stationary cylinder operator
-`D ξ = ∂s ξ + J_t (∂t ξ - S_t ξ)`. The constant does not depend on `a`, `b` or `ξ`. -/
+over $`[a, b] \times [0, 1]`, for $`g_t = \omega(\cdot, J_t \cdot)` and the stationary cylinder
+operator $`D \xi = \partial_s \xi + J_t (\partial_t \xi - S_t \xi)`. The constant does not depend on
+$`a`, $`b` or $`\xi`. -/
 theorem exists_forall_setIntegral_le_mul_setIntegral_stationaryCylinderOperator
     (hJ : ∀ t, ω.Compatible (J t)) (hJc : Continuous fun p : ℝ × V ↦ J p.1 p.2)
     (hS : ∀ t v w, ω (S t v) w + ω v (S t w) = 0) (hSc : Continuous S)
@@ -307,11 +327,12 @@ section Strip
 
 variable {F₀ F₁ : Submodule ℝ V}
 
-/-- **The `L²` path estimate at a nondegenerate chord.** Let each `J_t` be `ω`-tame and depend
-continuously on `t`, let `S` be continuous, and suppose that `Ψ(1) F₀ ∩ F₁ = 0` for the
-propagator `Ψ = dysonSeriesLeft S` of `ζ' = S_t ζ`. Then there is a constant `C ≥ 0` such that
-every solution of `ζ' = S_t ζ + f` with `f` continuous, `ζ 0 ∈ F₀` and `ζ 1 ∈ F₁` satisfies
-`∫₀¹ g_t(ζ, ζ) ≤ C ∫₀¹ g_t(f, f)` for `g_t = ω(·, J_t ·)`. -/
+/-- *The $`L^2` path estimate at a nondegenerate chord.* Let each $`J_t` be {lean}`ω`-tame and
+depend continuously on $`t`, let {lean}`S` be continuous, and suppose that
+$`\Psi(1) F_0 \cap F_1 = 0` for the propagator $`\Psi = \operatorname{dysonSeriesLeft}(S)` of
+$`\zeta' = S_t \zeta`. Then there is a constant $`C \ge 0` such that every solution of
+$`\zeta' = S_t \zeta + f` with $`f` continuous, $`\zeta 0 \in F_0` and $`\zeta 1 \in F_1` satisfies
+$`\int_0^1 g_t(\zeta, \zeta) \le C \int_0^1 g_t(f, f)` for $`g_t = \omega(\cdot, J_t \cdot)`. -/
 theorem exists_forall_integral_associatedBilinForm_le_mul_integral_of_disjoint
     (hJ : ∀ t, ω.Tames (J t)) (hJc : Continuous fun p : ℝ × V ↦ J p.1 p.2) (hSc : Continuous S)
     (hP : Disjoint (F₀.map (↑(dysonSeriesLeft S 1) : V →ₗ[ℝ] V)) F₁) :
@@ -325,10 +346,11 @@ theorem exists_forall_integral_associatedBilinForm_le_mul_integral_of_disjoint
   exact ⟨C, hC, fun ζ f hf hζ h₀ h₁ ↦ hg (continuous_iff_continuousAt.2 fun t ↦ (hζ t).continuousAt)
     hf (hle hf hζ h₀ h₁)⟩
 
-/-- **The `L²` lower bound of the asymptotic operator at a nondegenerate chord.** Under the
-hypotheses of `exists_forall_integral_associatedBilinForm_le_mul_integral_of_disjoint`, there is a
-constant `C ≥ 0` such that every `C¹` path `ζ` with `ζ 0 ∈ F₀` and `ζ 1 ∈ F₁` satisfies
-`∫₀¹ g_t(ζ, ζ) ≤ C ∫₀¹ g_t(A ζ, A ζ)` for the asymptotic operator `A ζ = J_t (ζ' - S_t ζ)`. -/
+/-- *The $`L^2` lower bound of the asymptotic operator at a nondegenerate chord.* Under the
+hypotheses of {name}`exists_forall_integral_associatedBilinForm_le_mul_integral_of_disjoint`, there
+is a constant $`C \ge 0` such that every $`C^1` path $`\zeta` with $`\zeta 0 \in F_0` and
+$`\zeta 1 \in F_1` satisfies $`\int_0^1 g_t(\zeta, \zeta) \le C \int_0^1 g_t(A \zeta, A \zeta)` for
+the asymptotic operator $`A \zeta = J_t (\zeta' - S_t \zeta)`. -/
 theorem exists_forall_integral_associatedBilinForm_le_mul_integral_asymptoticOperator_of_disjoint
     (hJ : ∀ t, ω.Tames (J t)) (hJc : Continuous fun p : ℝ × V ↦ J p.1 p.2) (hSc : Continuous S)
     (hP : Disjoint (F₀.map (↑(dysonSeriesLeft S 1) : V →ₗ[ℝ] V)) F₁) :
@@ -342,17 +364,19 @@ theorem exists_forall_integral_associatedBilinForm_le_mul_integral_asymptoticOpe
     integral_associatedBilinForm_le_mul_integral_asymptoticOperator_of_path hSc
       (P := fun ζ ↦ ζ 0 ∈ F₀ ∧ ζ 1 ∈ F₁) (fun ζ f hf hζ h' ↦ h hf hζ h'.1 h'.2) hζ ⟨h₀, h₁⟩⟩
 
-/-- **The strip estimate at a nondegenerate chord.** Let each `J_t` be `ω`-compatible and depend
-continuously on `t`, let each `S_t` be infinitesimally symplectic and `S` continuous, let `F₀` and
-`F₁` be isotropic, for instance Lagrangian, and suppose that `Ψ(1) F₀ ∩ F₁ = 0` for the propagator
-`Ψ = dysonSeriesLeft S`. Then there is a constant `C ≥ 0` such that for every `C²` map `ξ` with
-boundary values `ξ (s, 0) ∈ F₀` and `ξ (s, 1) ∈ F₁` and every `a ≤ b` with `ξ` vanishing on the
-slices `s = a` and `s = b`,
+/-- *The strip estimate at a nondegenerate chord.* Let each $`J_t` be {lean}`ω`-compatible and
+depend continuously on $`t`, let each $`S_t` be infinitesimally symplectic and {lean}`S` continuous,
+let {lean}`F₀` and {lean}`F₁` be isotropic, for instance Lagrangian, and suppose that
+$`\Psi(1) F_0 \cap F_1 = 0` for the propagator $`\Psi = \operatorname{dysonSeriesLeft}(S)`. Then
+there is a constant $`C \ge 0` such that for every $`C^2` map $`\xi` with boundary values
+$`\xi (s, 0) \in F_0` and $`\xi (s, 1) \in F_1` and every $`a \le b` with $`\xi` vanishing on the
+slices $`s = a` and $`s = b`,
 
-`∫ (g(∂s ξ, ∂s ξ) + g(∂t ξ - S ξ, ∂t ξ - S ξ) + g(ξ, ξ)) ≤ C ∫ g(D ξ, D ξ)`
+$`\int (g(\partial_s \xi, \partial_s \xi) + g(\partial_t \xi - S \xi, \partial_t \xi - S \xi) + g(\xi, \xi)) \le C \int g(D \xi, D \xi)`
 
-over `[a, b] × [0, 1]`, for `g_t = ω(·, J_t ·)` and the stationary strip operator
-`D ξ = ∂s ξ + J_t (∂t ξ - S_t ξ)`. The constant does not depend on `a`, `b` or `ξ`. -/
+over $`[a, b] \times [0, 1]`, for $`g_t = \omega(\cdot, J_t \cdot)` and the stationary strip
+operator $`D \xi = \partial_s \xi + J_t (\partial_t \xi - S_t \xi)`. The constant does not depend on
+$`a`, $`b` or $`\xi`. -/
 theorem exists_forall_setIntegral_le_mul_setIntegral_stationaryCylinderOperator_of_disjoint
     (hJ : ∀ t, ω.Compatible (J t)) (hJc : Continuous fun p : ℝ × V ↦ J p.1 p.2)
     (hS : ∀ t v w, ω (S t v) w + ω v (S t w) = 0) (hSc : Continuous S)
@@ -380,9 +404,10 @@ theorem exists_forall_setIntegral_le_mul_setIntegral_stationaryCylinderOperator_
 end Strip
 
 /-- The pointwise comparison behind
-`exists_pos_forall_setIntegral_le_mul_setIntegral_of_norm_sub_le`, for
-numbers: if `g_D ≤ M ‖D‖²`, the forms `g_η, g_s, g_w, g_ξ` dominate `m` times the squared norms,
-and `‖D‖ ≤ ‖η‖ + ε N (‖w‖ + ‖ξ‖)`, then `m g_D ≤ 2 M g_η + 4 M ε² N² (g_s + g_w + g_ξ)`. -/
+{forward}`exists_pos_forall_setIntegral_le_mul_setIntegral_of_norm_sub_le`, for numbers: if
+$`g_D \le M \|D\|^2`, the forms $`g_{\eta}, g_s, g_w, g_{\xi}` dominate {lean}`m` times the squared
+norms, and $`\|D\| \le \|\eta\| + \varepsilon N (\|w\| + \|\xi\|)`, then
+$`m g_D \le 2 M g_{\eta} + 4 M \varepsilon^2 N^2 (g_s + g_w + g_{\xi})`. -/
 private theorem mul_le_of_norm_le_add {m M ε N gD gη gs gw gξ nD nη ns nw nξ : ℝ}
     (hM : 0 ≤ M) (hm : 0 ≤ m) (hnD : 0 ≤ nD)
     (hgD : gD ≤ M * nD ^ 2) (hgη : m * nη ^ 2 ≤ gη) (hgs : m * ns ^ 2 ≤ gs)
@@ -404,9 +429,9 @@ private theorem mul_le_of_norm_le_add {m M ε N gD gη gs gw gξ nD nη ns nw n�
     _ ≤ _ := by gcongr; linarith
 
 /-- The absorption step behind
-`exists_pos_forall_setIntegral_le_mul_setIntegral_of_norm_sub_le`, for
-numbers: if `q ≤ C₀ d`, `m d ≤ 2 M e + k q` and `C₀ k ≤ m / 2` with `q ≥ 0`, then
-`q ≤ (4 C₀ M / m) e`. -/
+{forward}`exists_pos_forall_setIntegral_le_mul_setIntegral_of_norm_sub_le`, for
+numbers: if $`q \le C_0 d`, $`m d \le 2 M e + k q` and $`C_0 k \le m / 2` with $`q \ge 0`, then
+$`q \le (4 C_0 M / m) e`. -/
 private theorem le_div_mul_of_le_mul_of_mul_le {m M C₀ k q d e : ℝ} (hm : 0 < m)
     (hC₀ : 0 ≤ C₀) (hq : 0 ≤ q) (hqd : q ≤ C₀ * d) (hd : m * d ≤ 2 * M * e + k * q)
     (hk : C₀ * k ≤ m / 2) : q ≤ 4 * C₀ * M / m * e := by
@@ -416,19 +441,19 @@ private theorem le_div_mul_of_le_mul_of_mul_le {m M C₀ k q d e : ℝ} (hm : 0 
   rw [div_mul_eq_mul_div, le_div_iff₀ hm]
   nlinarith
 
-/-- **The cylinder estimate persists under small perturbations of the operator.** Let each `J_t`
-be `ω`-tame and depend continuously on `t`, and let `S` be continuous. For every `C₀ ≥ 0` there are
-`ε > 0` and `C ≥ 0` with the following property. Let `ξ` be a `C¹` map satisfying the cylinder
-estimate with constant `C₀` over `[a, b] × [0, 1]`, as
-`exists_forall_setIntegral_le_mul_setIntegral_stationaryCylinderOperator` provides at a
-nondegenerate orbit, and let `η` be continuous on that rectangle and differ there from the
-stationary cylinder operator `D ξ = ∂s ξ + J_t (∂t ξ - S_t ξ)` by at most
-`ε (‖∂t ξ‖ + ‖ξ‖)`. Then `η` controls the same quantity:
+/-- *The cylinder estimate persists under small perturbations of the operator.* Let each $`J_t` be
+{lean}`ω`-tame and depend continuously on $`t`, and let {lean}`S` be continuous. For every
+$`C_0 \ge 0` there are $`\varepsilon > 0` and $`C \ge 0` with the following property. Let $`\xi` be
+a $`C^1` map satisfying the cylinder estimate with constant {lean}`C₀` over $`[a, b] \times [0, 1]`,
+as {name}`exists_forall_setIntegral_le_mul_setIntegral_stationaryCylinderOperator` provides at a
+nondegenerate orbit, and let $`\eta` be continuous on that rectangle and differ there from the
+stationary cylinder operator $`D \xi = \partial_s \xi + J_t (\partial_t \xi - S_t \xi)` by at most
+$`\varepsilon (\|\partial t \xi\| + \|\xi\|)`. Then $`\eta` controls the same quantity:
 
-`∫ (g(∂s ξ, ∂s ξ) + g(∂t ξ - S ξ, ∂t ξ - S ξ) + g(ξ, ξ)) ≤ C ∫ g(η, η)`
+$`\int (g(\partial_s \xi, \partial_s \xi) + g(\partial_t \xi - S \xi, \partial_t \xi - S \xi) + g(\xi, \xi)) \le C \int g(\eta, \eta)`
 
-over `[a, b] × [0, 1]`, for `g_t = ω(·, J_t ·)`. The constants depend only on `C₀`, `J` and `S`,
-not on `a`, `b`, `ξ` or `η`. -/
+over $`[a, b] \times [0, 1]`, for $`g_t = \omega(\cdot, J_t \cdot)`. The constants depend only on
+{lean}`C₀`, {lean}`J` and {lean}`S`, not on $`a`, $`b`, $`\xi` or $`\eta`. -/
 theorem exists_pos_forall_setIntegral_le_mul_setIntegral_of_norm_sub_le
     (hJ : ∀ t, ω.Tames (J t)) (hJc : Continuous fun p : ℝ × V ↦ J p.1 p.2) (hSc : Continuous S)
     {C₀ : ℝ} (hC₀ : 0 ≤ C₀) :
@@ -519,17 +544,19 @@ theorem exists_pos_forall_setIntegral_le_mul_setIntegral_of_norm_sub_le
     (hmM z.2 ht _).1 (hmM z.2 ht (ξ z)).1 hD
   simpa only [mul_add, add_assoc] using this
 
-/-- **The weighted cylinder estimate.** Under the hypotheses of
-`exists_forall_setIntegral_le_mul_setIntegral_stationaryCylinderOperator`, for every weight `δ`
-close enough to `0` there is a constant `C ≥ 0` such that for every `C²` map `ξ` of period one in
-`t` and every `a ≤ b` with `ξ` vanishing on the slices `s = a` and `s = b`,
+/-- *The weighted cylinder estimate.* Under the hypotheses of
+{name}`exists_forall_setIntegral_le_mul_setIntegral_stationaryCylinderOperator`, for every weight
+$`\delta` close enough to $`0` there is a constant $`C \ge 0` such that for every $`C^2` map $`\xi`
+of period one in $`t` and every $`a \le b` with $`\xi` vanishing on the slices $`s = a` and
+$`s = b`,
 
-`∫ (g(∂s ξ, ∂s ξ) + g(∂t ξ - S_δ ξ, ∂t ξ - S_δ ξ) + g(ξ, ξ)) ≤ C ∫ g((D - δ) ξ, (D - δ) ξ)`
+$`\int (g(\partial_s \xi, \partial_s \xi) + g(\partial_t \xi - S_\delta \xi, \partial_t \xi - S_\delta \xi) + g(\xi, \xi)) \le C \int g((D - \delta) \xi, (D - \delta) \xi)`
 
-over `[a, b] × [0, 1]`, where `S_δ = S_t - δ J_t` is the linearized field of the weighted operator
-`D - δ` (`stationaryCylinderOperator_sub_smul`), whose return map stays nondegenerate for small
-`δ` (`eventually_det_one_sub_dysonSeriesLeft_sub_smul_ne_zero`). The constant does not depend on
-`a`, `b` or `ξ`. -/
+over $`[a, b] \times [0, 1]`, where $`S_{\delta} = S_t - \delta J_t` is the linearized field of the
+weighted operator $`D - \delta` ({name}`stationaryCylinderOperator_sub_smul`), whose return map
+stays nondegenerate for small $`\delta`
+({name}`eventually_det_one_sub_dysonSeriesLeft_sub_smul_ne_zero`). The constant does not depend on
+$`a`, $`b` or $`\xi`. -/
 theorem eventually_exists_forall_setIntegral_le_mul_setIntegral_stationaryCylinderOperator_sub_smul
     (hJ : ∀ t, ω.Compatible (J t)) (hJc : Continuous fun p : ℝ × V ↦ J p.1 p.2)
     (hS : ∀ t v w, ω (S t v) w + ω v (S t w) = 0) (hSc : Continuous S)
@@ -560,10 +587,13 @@ theorem eventually_exists_forall_setIntegral_le_mul_setIntegral_stationaryCylind
   simp only [← stationaryCylinderOperator_sub_smul]
   exact hest hξ hper hab ha hb
 
-/-- **The energy density under the exponential weight.** For a compatible `J₀` with metric
-`g = ω(·, J₀ ·)` and any `T`, the `e^{2 δ s}`-weighted energy density of `η` at `z` is at most
-`2 + 4 δ²` times the energy density of `ξ = e^{δ s} η` for the shifted field `T - δ J₀`: one has
-`e^{δ s} ∂s η = ∂s ξ - δ ξ` and `e^{δ s} (∂t η - T η) = (∂t ξ - (T - δ J₀) ξ) - δ J₀ ξ`. -/
+/-- *The energy density under the exponential weight.* For a compatible {lean}`J₀` with metric
+$`g = \omega(\cdot, J_0 \cdot)` and any {lean}`T`, the $`e^{2 \delta s}`-weighted energy density of
+{lean}`η` at {lean}`z` is at most $`2 + 4 \delta^2` times the energy density of
+$`\xi = e^{\delta s} \eta` for the shifted field $`T - \delta J_0`: one has
+$`e^{\delta s} \partial s \eta = \partial s \xi - \delta \xi` and
+$`e^{\delta s} (\partial t \eta - T \eta) = (\partial t \xi - (T - \delta J_0) \xi) - \delta J_0 \xi`.
+-/
 theorem exp_mul_associatedBilinForm_le {J₀ : AlmostComplexStructure V} (hJ₀ : ω.Compatible J₀)
     (T : V →L[ℝ] V) (δ : ℝ) {η : ℝ × ℝ → V} {z : ℝ × ℝ} (hη : DifferentiableAt ℝ η z) :
     Real.exp (2 * δ * z.1) * ((ω.associatedBilinForm J₀ (fderiv ℝ η z stdComplexLineReal)
@@ -605,10 +635,11 @@ theorem exp_mul_associatedBilinForm_le {J₀ : AlmostComplexStructure V} (hJ₀ 
   simp only [map_smul, LinearMap.smul_apply, smul_eq_mul] at h ⊢
   linarith
 
-/-- **The weighted energy under the exponential weight.** The integrated form of
-`exp_mul_associatedBilinForm_le` over a compact set `R` of the cylinder: for compatible `J_t`
-depending continuously on `t` and continuous `S`, the `e^{2 δ s}`-weighted energy of a `C¹` map
-`η` is at most `2 + 4 δ²` times the energy of `e^{δ s} η` for the shifted field `S_t - δ J_t`. -/
+/-- *The weighted energy under the exponential weight.* The integrated form of
+{name}`exp_mul_associatedBilinForm_le` over a compact set {lean}`R` of the cylinder: for compatible
+$`J_t` depending continuously on $`t` and continuous {lean}`S`, the $`e^{2 \delta s}`-weighted
+energy of a $`C^1` map {lean}`η` is at most $`2 + 4 \delta^2` times the energy of
+$`e^{\delta s} \eta` for the shifted field $`S_t - \delta J_t`. -/
 theorem setIntegral_exp_mul_associatedBilinForm_le (hJ : ∀ t, ω.Compatible (J t))
     (hJc : Continuous fun p : ℝ × V ↦ J p.1 p.2) (hSc : Continuous S) (δ : ℝ)
     {η : ℝ × ℝ → V} (hη : ContDiff ℝ 1 η) {R : Set (ℝ × ℝ)} (hR : IsCompact R) :
@@ -651,14 +682,16 @@ namespace SymplecticForm
 
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
 
-/-- **The cylinder estimate at a nondegenerate Hamiltonian orbit.** Let `x` be an orbit of a
-jointly `C²` time-dependent Hamiltonian `H` whose suspended vector field is globally Lipschitz,
-with `x(0)` a nondegenerate fixed point of the time-one map, as for a nondegenerate one-periodic
-orbit of a one-periodic Hamiltonian, and let `J_t` be `ω`-compatible complex structures depending
-continuously on `t`. Then the stationary cylinder operator `D ξ = ∂s ξ + J_t (∂t ξ - S_t ξ)` along
-`x`, with `S_t = dX_{H_t}(x(t))`, satisfies the estimate of
-`Floer.exists_forall_setIntegral_le_mul_setIntegral_stationaryCylinderOperator`; the hypothesis
-on the return map is `det_one_sub_dysonSeriesLeft_ne_zero_of_isNondegenerateFixedPt`. -/
+/-- *The cylinder estimate at a nondegenerate Hamiltonian orbit.* Let {lean}`x` be an orbit of a
+jointly $`C^2` time-dependent Hamiltonian {lean}`H` whose suspended vector field is globally
+Lipschitz, with $`x(0)` a nondegenerate fixed point of the time-one map, as for a nondegenerate
+one-periodic orbit of a one-periodic Hamiltonian, and let $`J_t` be {lean}`ω`-compatible complex
+structures depending continuously on $`t`. Then the stationary cylinder operator
+$`D \xi = \partial_s \xi + J_t (\partial_t \xi - S_t \xi)` along {lean}`x`, with
+$`S_t = dX_{H_t}(x(t))`, satisfies the estimate of
+{name}`Floer.exists_forall_setIntegral_le_mul_setIntegral_stationaryCylinderOperator`; the
+hypothesis on the return map is
+{name}`det_one_sub_dysonSeriesLeft_ne_zero_of_isNondegenerateFixedPt`. -/
 theorem exists_forall_setIntegral_le_mul_setIntegral_stationaryCylinderOperator
     (ω : SymplecticForm V) {H : ℝ → V → ℝ} {K : ℝ≥0}
     (hX : LipschitzWith K (ω.timeDependentHamiltonianSuspension H))
@@ -691,16 +724,18 @@ theorem exists_forall_setIntegral_le_mul_setIntegral_stationaryCylinderOperator
       (hH.comp (contDiff_prodMk_right t)).contDiffAt) hSc
     (ω.det_one_sub_dysonSeriesLeft_ne_zero_of_isNondegenerateFixedPt hX hH hx hnd)
 
-/-- **The weighted cylinder estimate at a nondegenerate Hamiltonian orbit.** Under the hypotheses
-of `exists_forall_setIntegral_le_mul_setIntegral_stationaryCylinderOperator`, for every weight `δ`
-close enough to `0` the weighted operator `D - δ` along `x` satisfies the estimate of
-`Floer.eventually_exists_forall_setIntegral_le_mul_setIntegral_stationaryCylinderOperator_sub_smul`
-for `S_t = dX_{H_t}(x(t))`: there is a constant `C ≥ 0` such that every `C²` map `ξ` of period one
-in `t`, vanishing on two slices `s = a` and `s = b`, satisfies
+/-- *The weighted cylinder estimate at a nondegenerate Hamiltonian orbit.* Under the hypotheses of
+{name}`exists_forall_setIntegral_le_mul_setIntegral_stationaryCylinderOperator`, for every weight
+$`\delta` close enough to $`0` the weighted operator $`D - \delta` along {lean}`x` satisfies the
+estimate of
+{name}`Floer.eventually_exists_forall_setIntegral_le_mul_setIntegral_stationaryCylinderOperator_sub_smul`
+for $`S_t = dX_{H_t}(x(t))`: there is a constant $`C \ge 0` such that every $`C^2` map $`\xi` of
+period one in $`t`, vanishing on two slices $`s = a` and $`s = b`, satisfies
 
-`∫ (g(∂s ξ, ∂s ξ) + g(∂t ξ - S_δ ξ, ∂t ξ - S_δ ξ) + g(ξ, ξ)) ≤ C ∫ g((D - δ) ξ, (D - δ) ξ)`
+$`\int (g(\partial_s \xi, \partial_s \xi) + g(\partial_t \xi - S_\delta \xi, \partial_t \xi - S_\delta \xi) + g(\xi, \xi)) \le C \int g((D - \delta) \xi, (D - \delta) \xi)`
 
-over `[a, b] × [0, 1]`, with `S_δ = S_t - δ J_t` and `g_t = ω(·, J_t ·)`. -/
+over $`[a, b] \times [0, 1]`, with $`S_{\delta} = S_t - \delta J_t` and
+$`g_t = \omega(\cdot, J_t \cdot)`. -/
 theorem eventually_exists_forall_setIntegral_le_mul_setIntegral_stationaryCylinderOperator_sub_smul
     (ω : SymplecticForm V) {H : ℝ → V → ℝ} {K : ℝ≥0}
     (hX : LipschitzWith K (ω.timeDependentHamiltonianSuspension H))
@@ -735,16 +770,17 @@ theorem eventually_exists_forall_setIntegral_le_mul_setIntegral_stationaryCylind
       (continuous_iff_continuousAt.2 fun t ↦ (hx t).continuousAt))
     (ω.det_one_sub_dysonSeriesLeft_ne_zero_of_isNondegenerateFixedPt hX hH hx hnd)
 
-/-- **From the norms `ω(·, J₀(t) ·)` to the norm of `V`.** Let `J₀(t)` be `ω`-tame complex
-structures and `S(t)` linear maps, both continuous in `t`. Then there is a constant `k ≥ 0` with
-the following property. If a `C¹` map `ξ` and a map `η` continuous on `[a, b] × [0, 1]` satisfy
+/-- *From the norms $`\omega(\cdot, J_0(t) \cdot)` to the norm of {lean}`V`.* Let $`J_0(t)` be
+{lean}`ω`-tame complex structures and $`S(t)` linear maps, both continuous in $`t`. Then there is a
+constant $`k \ge 0` with the following property. If a $`C^1` map $`\xi` and a map $`\eta` continuous
+on $`[a, b] \times [0, 1]` satisfy
 
-`∫ (g(∂s ξ, ∂s ξ) + g(∂t ξ - S ξ, ∂t ξ - S ξ) + g(ξ, ξ)) ≤ C ∫ g(η, η)`
+$`\int (g(\partial_s \xi, \partial_s \xi) + g(\partial_t \xi - S \xi, \partial_t \xi - S \xi) + g(\xi, \xi)) \le C \int g(\eta, \eta)`
 
-over `[a, b] × [0, 1]`, for `g_t = ω(·, J₀(t) ·)` and a constant `C ≥ 0`, then
-`∫ (‖∂s ξ‖² + ‖∂t ξ‖² + ‖ξ‖²) ≤ k C ∫ ‖η‖²` over the same rectangle. This turns the estimates of
-stationary cylinder operators and their perturbations, stated in the norms `g_t`, into estimates
-in the norm of `V`. -/
+over $`[a, b] \times [0, 1]`, for $`g_t = \omega(\cdot, J_0(t) \cdot)` and a constant $`C \ge 0`,
+then $`\int (\|\partial_s \xi\|^2 + \|\partial_t \xi\|^2 + \|\xi\|^2) \le k C \int \|\eta\|^2` over
+the same rectangle. This turns the estimates of stationary cylinder operators and their
+perturbations, stated in the norms $`g_t`, into estimates in the norm of {lean}`V`. -/
 theorem exists_forall_setIntegral_le_mul_mul_setIntegral_norm_sq_of_le (ω : SymplecticForm V)
     {J₀ : ℝ → AlmostComplexStructure V} {S : ℝ → V →L[ℝ] V} (hJ₀ : ∀ t, ω.Tames (J₀ t))
     (hJ₀c : Continuous fun t ↦ (J₀ t).toLinearMap.toContinuousLinearMap) (hSc : Continuous S) :

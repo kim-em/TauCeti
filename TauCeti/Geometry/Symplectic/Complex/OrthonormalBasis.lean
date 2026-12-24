@@ -26,119 +26,135 @@ import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 import TauCeti.Analysis.Matrix.EuclideanLin
 import TauCeti.Geometry.Symplectic.Complex.Module.Hom
 import TauCeti.LinearAlgebra.Complex.Determinant
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Adapted orthonormal bases of an orthogonal complex structure
 
-An orthogonal almost complex structure `J` on a finite-dimensional real inner product space
-of dimension `2 * n` admits an orthonormal basis `(u₁, J u₁, …, uₙ, J uₙ)`. The statement
-includes dimension zero. Every such basis is a Darboux basis for the associated symplectic form
-`ω(v, w) = ⟪J v, w⟫` (`TauCeti.AlmostComplexStructure.symplecticForm`) and therefore induces the
-symplectic orientation `ω.orientation`
-(`TauCeti.AlmostComplexStructure.toBasis_orientation_eq_symplecticForm_orientation`).
+An orthogonal almost complex structure $`J` on a finite-dimensional real inner product space of
+dimension $`2 \cdot n` admits an orthonormal basis $`(u_1, J u_1, \ldots, u_n, J u_n)`. The
+statement includes dimension zero. Every such basis is a Darboux basis for the associated symplectic
+form $`\omega(v, w) = \langle J v, w \rangle`
+({name}`TauCeti.AlmostComplexStructure.symplecticForm`) and therefore induces the symplectic
+orientation {name}`TauCeti.SymplecticForm.orientation` of $`\omega`
+({forward}`TauCeti.AlmostComplexStructure.toBasis_orientation_eq_symplecticForm_orientation`).
 
-The construction takes a complex orthonormal basis for the Hermitian metric induced by `J`, whose
-coordinates are a real linear isometry with `ℂⁿ` turning `J` into multiplication by `i`, then uses
-`TauCeti.complexEuclideanRealLinearIsometryEquiv` to place each real coordinate immediately before
-its imaginary coordinate. Both constructions preserve the original norm
-and real scalar action.
+The construction takes a complex orthonormal basis for the Hermitian metric induced by $`J`, whose
+coordinates are a real linear isometry with $`\mathbb{C}^n` turning $`J` into multiplication by
+$`i`, then uses {name}`TauCeti.complexEuclideanRealLinearIsometryEquiv` to place each real
+coordinate immediately before its imaginary coordinate. Both constructions preserve the original
+norm and real scalar action.
 
 Conversely, every even-dimensional real inner product space carries an orthogonal almost complex
-structure: transport multiplication by `i` along a real linear isometry with `ℂⁿ`. In dimension
-four, any unit vector extends to an oriented unitary orthonormal frame for a compatible symplectic
-form
-(`exists_orthonormalBasis_toBasis_orientation_eq_symplecticForm_orientation_of_norm_eq_one`).
+structure: transport multiplication by $`i` along a real linear isometry with $`\mathbb{C}^n`. In
+dimension four, any unit vector extends to an oriented unitary orthonormal frame for a compatible
+symplectic form
+({forward (full := TauCeti.AlmostComplexStructure.exists_orthonormalBasis_toBasis_orientation_eq_symplecticForm_orientation_of_norm_eq_one)}`exists_orthonormalBasis_toBasis_orientation_eq_symplecticForm_orientation_of_norm_eq_one`).
 
 In dimension four, an adapted orthonormal basis can also be chosen to depend continuously on the
-complex structure. For an orthogonal complex structure `K`, a unit vector `a` and a vector `c`
-outside the complex line spanned by `a` and `K a`, the vectors `(a, K a, u, K u)`, with `u` the
-normalized component of `c` orthogonal to `a` and `K a`, form an orthonormal basis adapted to `K`.
-The orthogonal transformation carrying a fixed basis adapted to `J₀` to it depends continuously on
-`K` while `c` stays outside that complex line.
+complex structure. For an orthogonal complex structure $`K`, a unit vector $`a` and a vector $`c`
+outside the complex line spanned by $`a` and $`K a`, the vectors $`(a, K a, u, K u)`, with $`u` the
+normalized component of $`c` orthogonal to $`a` and $`K a`, form an orthonormal basis adapted to
+$`K`. The orthogonal transformation carrying a fixed basis adapted to $`J_0` to it depends
+continuously on $`K` while $`c` stays outside that complex line.
 
 ## Main results
 
-* `TauCeti.AlmostComplexStructure.exists_linearIsometryEquiv_euclideanSpace`: an orthogonal almost
-  complex structure is multiplication by `i` in a real linear isometry with `ℂⁿ`.
-* `TauCeti.SymplecticForm.apply_map_map_eq_im_inner`: in such an isometry, a symplectic form whose
-  metric `ω(·, J ·)` is the inner product is the imaginary part of the Hermitian product.
-* `TauCeti.AlmostComplexStructure.exists_adapted_orthonormalBasis`: adapted orthonormal bases
-  exist in every even dimension `2 * n`.
-* `TauCeti.AlmostComplexStructure.exists_orthonormal_forall_inner_apply_eq_zero`: up to half the
-  dimension, there are families of `r` vectors orthonormal for the Hermitian metric of `J`.
-* `TauCeti.AlmostComplexStructure.exists_forall_norm_apply_eq`: orthogonal almost complex
+* {forward}`TauCeti.AlmostComplexStructure.exists_linearIsometryEquiv_euclideanSpace`: an orthogonal
+  almost complex structure is multiplication by $`i` in a real linear isometry with $`\mathbb{C}^n`.
+* {forward}`TauCeti.SymplecticForm.apply_map_map_eq_im_inner`: in such an isometry, a symplectic
+  form whose metric $`\omega(\cdot, J \cdot)` is the inner product is the imaginary part of the
+  Hermitian product.
+* {forward}`TauCeti.AlmostComplexStructure.exists_adapted_orthonormalBasis`: adapted orthonormal
+  bases exist in every even dimension $`2 \cdot n`.
+* {forward}`TauCeti.AlmostComplexStructure.exists_orthonormal_forall_inner_apply_eq_zero`: up to
+  half the dimension, there are families of $`r` vectors orthonormal for the Hermitian metric of
+  $`J`.
+* {forward}`TauCeti.AlmostComplexStructure.exists_forall_norm_apply_eq`: orthogonal almost complex
   structures exist in even dimension.
-* `TauCeti.AlmostComplexStructure.toBasis_orientation_eq_symplecticForm_orientation`: every adapted
-  orthonormal basis in dimension `2 * n` induces the symplectic orientation of `ω(v, w) = ⟪J v, w⟫`.
-* `TauCeti.AlmostComplexStructure.orthonormal_of_norm_eq_one_of_inner_eq_zero`: unit vectors
-  `ξ`, `η` with `η` orthogonal to `ξ` and `J ξ` give the orthonormal family `(ξ, J ξ, η, J η)`.
-* `TauCeti.AlmostComplexStructure.exists_unitary_orthonormalBasis_of_norm_eq_one`,
-  `exists_orthonormalBasis_toBasis_orientation_eq_symplecticForm_orientation_of_norm_eq_one`, and
-  `exists_orthonormalBasis_toBasis_orientation_eq_symplecticForm_orientation`:
+* {forward}`TauCeti.AlmostComplexStructure.toBasis_orientation_eq_symplecticForm_orientation`: every
+  adapted orthonormal basis in dimension $`2 \cdot n` induces the symplectic orientation of
+  $`\omega(v, w) = \langle J v, w \rangle`.
+* {forward}`TauCeti.AlmostComplexStructure.orthonormal_of_norm_eq_one_of_inner_eq_zero`: unit
+  vectors $`\xi`, $`\eta` with $`\eta` orthogonal to $`\xi` and $`J \xi` give the orthonormal family
+  $`(\xi, J \xi, \eta, J \eta)`.
+* {forward}`TauCeti.AlmostComplexStructure.exists_unitary_orthonormalBasis_of_norm_eq_one`,
+  {forward (full := TauCeti.AlmostComplexStructure.exists_orthonormalBasis_toBasis_orientation_eq_symplecticForm_orientation_of_norm_eq_one)}`exists_orthonormalBasis_toBasis_orientation_eq_symplecticForm_orientation_of_norm_eq_one`,
+  and
+  {forward (full := TauCeti.AlmostComplexStructure.exists_orthonormalBasis_toBasis_orientation_eq_symplecticForm_orientation)}`exists_orthonormalBasis_toBasis_orientation_eq_symplecticForm_orientation`:
   existence of oriented unitary frames and completion of a unit vector in dimension four.
-* `OrthonormalBasis.exists_almostComplexStructure_finFour`: every orthonormal four-frame carries
-  an almost complex structure with `J e₀ = e₁` and `J e₂ = e₃`, without an orientation assumption.
-* `OrthonormalBasis.complexCoords_two_almostComplexStructure_apply`,
-  `TauCeti.AlmostComplexStructure.basisOfOrthonormalBasisFinFour_equivFun_apply`: for such a
-  unitary frame, the complex coordinates `OrthonormalBasis.complexCoords` turn `J` into
-  multiplication by `i`, and they are the coordinates of the complex basis `(e₀, e₂)` of `(V, J)`,
-  hence a `ℂ`-linear equivalence from the complex vector space `(V, J)` to `ℂ²`.
-  `OrthonormalBasis.complexCoords_two_unitary_apply` is the first statement for an orthogonal
-  complex structure `J₀ : unitary (V →L[ℝ] V)`.
-* `TauCeti.AlmostComplexStructure.unitaryGroupFrameEquiv`: for such a unitary frame and the form
-  `Q v = -‖v‖²`, the isomorphism `U(2) ≃* U(V, J)` sending a unitary matrix to the rotation acting
-  as that matrix in the complex coordinates (`complexCoords_unitaryGroupFrameEquiv_apply`,
-  `complexCoords_unitaryGroupFrameEquiv_symm_apply`).
-* `TauCeti.AlmostComplexStructure.exists_complexCoords_apply_eq_mulVec_of_norm_map`: a real linear
-  map preserving norms and commuting with `J` acts as a unitary matrix in the complex coordinates
-  of a unitary frame.
-* `OrthonormalBasis.centralizerToUnitaryGroup`: for a unitary frame of an orthogonal complex
-  structure `J₀ : unitary (V →L[ℝ] V)`, the continuous homomorphism `U(V, J₀) → U(2)` from the
-  orthogonal transformations commuting with `J₀`, sending each to its matrix in the complex
-  coordinates (`OrthonormalBasis.complexCoords_centralizerToUnitaryGroup_apply`,
-  `OrthonormalBasis.coe_centralizerToUnitaryGroup_apply`,
-  `OrthonormalBasis.continuous_centralizerToUnitaryGroup`).
-* `OrthonormalBasis.unitaryGroupToCentralizer`: conversely, the orthogonal transformation commuting
-  with `J₀` acting as a given unitary matrix in the complex coordinates
-  (`OrthonormalBasis.complexCoords_unitaryGroupToCentralizer_apply`,
-  `OrthonormalBasis.continuous_unitaryGroupToCentralizer`), inverse to
-  `OrthonormalBasis.centralizerToUnitaryGroup`
-  (`OrthonormalBasis.unitaryGroupToCentralizer_centralizerToUnitaryGroup`).
-* `OrthonormalBasis.centralizerContinuousMulEquivUnitaryGroup`: the two maps together, as an
-  isomorphism of topological groups `U(V, J₀) ≃ₜ* U(2)`.
-* `TauCeti.AlmostComplexStructure.exists_complexCoords_eq_mulVec_complexCoords`,
-  `OrthonormalBasis.exists_forall_centralizerToUnitaryGroup_eq_mul_mul_inv`: the complex
-  coordinates of two unitary frames differ by a unitary matrix `U`, so changing the frame
-  conjugates the matrices `OrthonormalBasis.centralizerToUnitaryGroup` by `U`.
-* `OrthonormalBasis.detCircle_centralizerToUnitaryGroup_eq`: the complex determinant, the
-  determinant of the matrix of `g` in a unitary frame, does not depend on the frame.
-* `OrthonormalBasis.mul_eq_mul_of_forall_apply_eq`,
-  `OrthonormalBasis.inv_apply_apply_eq_apply_inv_apply`,
-  `OrthonormalBasis.inv_mul_mul_mem_centralizer`,
-  `OrthonormalBasis.mul_mul_inv_mem_centralizer`,
-  `OrthonormalBasis.centralizerToUnitaryGroup_inv_mul_mul`: an orthogonal transformation `g`
-  carrying a unitary frame `e` of `J₀` to a unitary frame `e'` of another orthogonal complex
-  structure `J₀'` intertwines `J₀` and `J₀'`, so conjugation by `g` carries `U(V, J₀')` to
-  `U(V, J₀)` and back, and the matrix of `g⁻¹ h' g` in `e` is the matrix of `h'` in `e'`.
-* `ContinuousLinearMap.orthonormal_adaptedFourFrame`, `ContinuousLinearMap.adaptedFourBasis`: for
-  an orthogonal complex structure `K`, a unit vector `a` and a vector `c` with nonzero residual
-  `ContinuousLinearMap.complexLineResidual`, the vectors `(a, K a, u, K u)`, with `u` the
-  normalized residual of `c`, form an orthonormal basis.
-* `OrthonormalBasis.apply_unitaryToAdaptedFourBasis_apply`,
-  `OrthonormalBasis.continuousOn_unitaryToAdaptedFourBasis`: the orthogonal transformation
-  carrying a basis adapted to `J₀` to the basis `(a, K a, u, K u)` intertwines `J₀` with `K`, and
-  depends continuously on `K`.
-* `TauCeti.AlmostComplexStructure.basisOfOrthonormalBasis`: for an orthonormal basis with
-  `e (2k + 1) = J (e (2k))`, the vectors `e (2k)` form a basis of the complex vector space
-  `(V, J)`, with coordinates `⟪e (2k), x⟫ + i ⟪e (2k + 1), x⟫`.
-* `TauCeti.AlmostComplexStructure.basisOfOrthonormalBasisFinFour`: its case of an orthonormal
-  four-frame with `J e₀ = e₁` and `J e₂ = e₃`, the basis `(e₀, e₂)` with coordinates
-  `⟪e₀, x⟫ + i ⟪e₁, x⟫` and `⟪e₂, x⟫ + i ⟪e₃, x⟫`.
+* {forward}`OrthonormalBasis.exists_almostComplexStructure_finFour`: every orthonormal four-frame
+  carries an almost complex structure with $`J e_0 = e_1` and $`J e_2 = e_3`, without an orientation
+  assumption.
+* {forward}`OrthonormalBasis.complexCoords_two_almostComplexStructure_apply`,
+  {forward}`TauCeti.AlmostComplexStructure.basisOfOrthonormalBasisFinFour_equivFun_apply`: for such
+  a unitary frame, the complex coordinates {name}`OrthonormalBasis.complexCoords` turn $`J` into
+  multiplication by $`i`, and they are the coordinates of the complex basis $`(e_0, e_2)` of
+  $`(V, J)`, hence a $`\mathbb{C}`-linear equivalence from the complex vector space $`(V, J)` to
+  $`\mathbb{C}^2`. {forward}`OrthonormalBasis.complexCoords_two_unitary_apply` is the first
+  statement for an orthogonal complex structure $`J_0` in {name}`unitary` of the continuous
+  $`\mathbb{R}`-linear maps from $`V` to $`V`.
+* {forward}`TauCeti.AlmostComplexStructure.unitaryGroupFrameEquiv`: for such a unitary frame and the
+  form $`Q(v) = -\|v\|^2`, the isomorphism $`U(2) \simeq_{*} U(V, J)` sending a unitary matrix to
+  the rotation acting as that matrix in the complex coordinates
+  ({forward (full := TauCeti.AlmostComplexStructure.complexCoords_unitaryGroupFrameEquiv_apply)}`complexCoords_unitaryGroupFrameEquiv_apply`,
+  {forward (full := TauCeti.AlmostComplexStructure.complexCoords_unitaryGroupFrameEquiv_symm_apply)}`complexCoords_unitaryGroupFrameEquiv_symm_apply`).
+* {forward}`TauCeti.AlmostComplexStructure.exists_complexCoords_apply_eq_mulVec_of_norm_map`: a real
+  linear map preserving norms and commuting with $`J` acts as a unitary matrix in the complex
+  coordinates of a unitary frame.
+* {forward}`OrthonormalBasis.centralizerToUnitaryGroup`: for a unitary frame of an orthogonal
+  complex structure $`J_0`, a unitary continuous $`\mathbb{R}`-linear map from $`V` to $`V`, the
+  continuous homomorphism $`U(V, J_0) \to U(2)` from the orthogonal transformations commuting with
+  $`J_0`, sending each to its matrix in the complex coordinates
+  ({forward}`OrthonormalBasis.complexCoords_centralizerToUnitaryGroup_apply`,
+  {forward}`OrthonormalBasis.coe_centralizerToUnitaryGroup_apply`,
+  {forward}`OrthonormalBasis.continuous_centralizerToUnitaryGroup`).
+* {forward}`OrthonormalBasis.unitaryGroupToCentralizer`: conversely, the orthogonal transformation
+  commuting with $`J_0` acting as a given unitary matrix in the complex coordinates
+  ({forward}`OrthonormalBasis.complexCoords_unitaryGroupToCentralizer_apply`,
+  {forward}`OrthonormalBasis.continuous_unitaryGroupToCentralizer`), inverse to
+  {forward}`OrthonormalBasis.centralizerToUnitaryGroup`
+  ({forward}`OrthonormalBasis.unitaryGroupToCentralizer_centralizerToUnitaryGroup`).
+* {forward}`OrthonormalBasis.centralizerContinuousMulEquivUnitaryGroup`: the two maps together, as
+  an isomorphism of topological groups $`U(V, J_0) \simeq_{\mathrm{t}*} U(2)`.
+* {forward}`TauCeti.AlmostComplexStructure.exists_complexCoords_eq_mulVec_complexCoords`,
+  {forward}`OrthonormalBasis.exists_forall_centralizerToUnitaryGroup_eq_mul_mul_inv`: the complex
+  coordinates of two unitary frames differ by a unitary matrix $`U`, so changing the frame
+  conjugates the matrices {forward}`OrthonormalBasis.centralizerToUnitaryGroup` by $`U`.
+* {forward}`OrthonormalBasis.detCircle_centralizerToUnitaryGroup_eq`: the complex determinant, the
+  determinant of the matrix of $`g` in a unitary frame, does not depend on the frame.
+* {forward}`OrthonormalBasis.mul_eq_mul_of_forall_apply_eq`,
+  {forward}`OrthonormalBasis.inv_apply_apply_eq_apply_inv_apply`,
+  {forward}`OrthonormalBasis.inv_mul_mul_mem_centralizer`,
+  {forward}`OrthonormalBasis.mul_mul_inv_mem_centralizer`,
+  {forward}`OrthonormalBasis.centralizerToUnitaryGroup_inv_mul_mul`: an orthogonal transformation
+  $`g` carrying a unitary frame $`e` of $`J_0` to a unitary frame $`e'` of another orthogonal
+  complex structure $`J_0'` intertwines $`J_0` and $`J_0'`, so conjugation by $`g` carries
+  $`U(V, J_0')` to $`U(V, J_0)` and back, and the matrix of $`g^{-1} h' g` in $`e` is the matrix of
+  $`h'` in $`e'`.
+* {forward}`ContinuousLinearMap.orthonormal_adaptedFourFrame`,
+  {forward}`ContinuousLinearMap.adaptedFourBasis`: for an orthogonal complex structure $`K`, a unit
+  vector $`a` and a vector $`c` with nonzero residual
+  {forward}`ContinuousLinearMap.complexLineResidual`, the vectors $`(a, K a, u, K u)`, with $`u` the
+  normalized residual of $`c`, form an orthonormal basis.
+* {forward}`OrthonormalBasis.apply_unitaryToAdaptedFourBasis_apply`,
+  {forward}`OrthonormalBasis.continuousOn_unitaryToAdaptedFourBasis`: the orthogonal transformation
+  carrying a basis adapted to $`J_0` to the basis $`(a, K a, u, K u)` intertwines $`J_0` with $`K`,
+  and depends continuously on $`K`.
+* {forward}`TauCeti.AlmostComplexStructure.basisOfOrthonormalBasis`: for an orthonormal basis with
+  $`e(2k + 1) = J(e(2k))`, the vectors $`e(2k)` form a basis of the complex vector space
+  $`(V, J)`, with coordinates $`\langle e(2k), x \rangle + i \langle e(2k + 1), x \rangle`.
+* {forward}`TauCeti.AlmostComplexStructure.basisOfOrthonormalBasisFinFour`: its case of an
+  orthonormal four-frame with $`J e_0 = e_1` and $`J e_2 = e_3`, the basis $`(e_0, e_2)` with
+  coordinates $`\langle e_0, x \rangle + i \langle e_1, x \rangle` and
+  $`\langle e_2, x \rangle + i \langle e_3, x \rangle`.
 
 ## References
 
-* H. B. Lawson and M.-L. Michelsohn, *Spin Geometry* (1989), Chapter I §5.
-* D. McDuff and D. Salamon, *Introduction to Symplectic Topology*, 3rd ed., Oxford, 2017,
+* H. B. Lawson and M.-L. Michelsohn, _Spin Geometry_ (1989), Chapter I §5.
+* D. McDuff and D. Salamon, _Introduction to Symplectic Topology_, 3rd ed., Oxford, 2017,
   Section 2.1.
 -/
 
@@ -153,9 +169,9 @@ section EvenDimension
 
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
 
-/-- **A unitary frame from `ℂⁿ`.** An orthogonal almost complex structure `J` on a
-finite-dimensional real inner product space is multiplication by `i` in some real linear isometry
-`Φ : ℂⁿ ≃ V`: `Φ (i • x) = J (Φ x)`. -/
+/-- *A unitary frame from $`\mathbb{C}^n`.* An orthogonal almost complex structure {lean}`J` on a
+finite-dimensional real inner product space is multiplication by $`i` in some real linear isometry
+$`\Phi : \mathbb{C}^n \simeq V`: $`\Phi(i \cdot x) = J(\Phi(x))`. -/
 theorem exists_linearIsometryEquiv_euclideanSpace (J : AlmostComplexStructure V)
     (hJ : ∀ v, ‖J v‖ = ‖v‖) :
     ∃ (n : ℕ) (Φ : EuclideanSpace ℂ (Fin n) ≃ₗᵢ[ℝ] V),
@@ -172,7 +188,7 @@ theorem exists_linearIsometryEquiv_euclideanSpace (J : AlmostComplexStructure V)
   exact ⟨_, f.symm, fun x ↦ (b.repr.symm.map_smul Complex.I x).trans (hI _)⟩
 
 /-- An orthogonal complex structure admits an orthonormal basis consisting of consecutive
-pairs `(u₁, J u₁, …, uₙ, J uₙ)`, including the empty basis in dimension zero. -/
+pairs $`(u_1, J u_1, \ldots, u_n, J u_n)`, including the empty basis in dimension zero. -/
 theorem exists_adapted_orthonormalBasis (J : AlmostComplexStructure V) (hJ : ∀ v, ‖J v‖ = ‖v‖)
     (n : ℕ) (hdim : finrank ℝ V = 2 * n) :
     ∃ b : OrthonormalBasis (Fin (2 * n)) ℝ V,
@@ -200,9 +216,9 @@ theorem exists_adapted_orthonormalBasis (J : AlmostComplexStructure V) (hJ : ∀
   rw [hsingle]
   exact hΦ _
 
-/-- Up to half the dimension, there are families of `r` vectors that are orthonormal for the
-Hermitian metric of an orthogonal almost complex structure `J`: `u` is orthonormal and
-`⟪J uᵢ, uⱼ⟫ = 0` for all `i` and `j`. -/
+/-- Up to half the dimension, there are families of {lean}`r` vectors that are orthonormal for the
+Hermitian metric of an orthogonal almost complex structure {lean}`J`: $`u` is orthonormal and
+$`\langle J u_i, u_j \rangle = 0` for all $`i` and $`j`. -/
 theorem exists_orthonormal_forall_inner_apply_eq_zero {J : AlmostComplexStructure V}
     (hJ : ∀ v w, ⟪J v, J w⟫ = ⟪v, w⟫) {r : ℕ} (hr : 2 * r ≤ finrank ℝ V) :
     ∃ u : Fin r → V, Orthonormal ℝ u ∧ ∀ i j, ⟪J (u i), u j⟫ = 0 := by
@@ -228,10 +244,12 @@ theorem exists_forall_norm_apply_eq (hV : Even (finrank ℝ V)) :
     simp [L, smul_smul]
   · simp [L, norm_smul]
 
-/-- **Every adapted orthonormal basis induces the symplectic orientation.** For a symplectic form
-`ω` and an almost complex structure `J` satisfying `ω(v, w) = ⟪J v, w⟫` on a `2 * n`-dimensional
-real inner product space, any orthonormal basis `b` with `b (2k + 1) = J (b (2k))` is a Darboux
-basis of `ω` and therefore induces `ω.orientation`. -/
+/-- *Every adapted orthonormal basis induces the symplectic orientation.* For a symplectic form
+{lean}`ω` and an almost complex structure {lean}`J` satisfying
+$`\omega(v, w) = \langle J v, w \rangle` on a $`2 \cdot n`-dimensional real inner product space, any
+orthonormal basis {lean}`b` with $`b(2k + 1) = J(b(2k))` is a Darboux basis of {lean}`ω` and
+therefore induces {lean}`ω.orientation`.
+-/
 theorem toBasis_orientation_eq_symplecticForm_orientation {n : ℕ} {ω : SymplecticForm V}
     {J : AlmostComplexStructure V} (hω : ∀ v w, ω v w = ⟪J v, w⟫) (hdim : finrank ℝ V = 2 * n)
     {b : OrthonormalBasis (Fin (2 * n)) ℝ V}
@@ -272,8 +290,9 @@ section OrthonormalFour
 
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
 
-/-- For an orthogonal almost complex structure `J`, unit vectors `ξ` and `η` with `η` orthogonal
-to `ξ` and to `J ξ` give the orthonormal family `(ξ, J ξ, η, J η)`. -/
+/-- For an orthogonal almost complex structure {lean}`J`, unit vectors {lean}`ξ` and {lean}`η` with
+{lean}`η` orthogonal to {lean}`ξ` and to {lean}`J ξ` give the orthonormal family
+{lean}`(ξ, J ξ, η, J η)`. -/
 theorem orthonormal_of_norm_eq_one_of_inner_eq_zero {J : AlmostComplexStructure V}
     (hJ : ∀ v w, ⟪J v, J w⟫ = ⟪v, w⟫) {ξ η : V} (hξ : ‖ξ‖ = 1) (hη : ‖η‖ = 1)
     (hξη : ⟪ξ, η⟫ = 0) (hJξη : ⟪J ξ, η⟫ = 0) :
@@ -304,9 +323,10 @@ open scoped RealInnerProductSpace
 
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
 
-/-- The component of `c` orthogonal to `a` and `K a`, `c - ⟪a, c⟫ • a - ⟪K a, c⟫ • K a`. For an
-orthogonal complex structure `K` and a unit vector `a`, the vectors `a` and `K a` are orthonormal
-and span the complex line of `a`. -/
+/-- The component of {lean}`c` orthogonal to {lean}`a` and {lean}`K a`,
+{lean}`c - ⟪a, c⟫ • a - ⟪K a, c⟫ • K a`. For an orthogonal complex structure {lean}`K` and a unit
+vector {lean}`a`, the vectors {lean}`a` and {lean}`K a` are orthonormal and span the complex line of
+{lean}`a`. -/
 def complexLineResidual (K : V →L[ℝ] V) (a c : V) : V :=
   c - ⟪a, c⟫ • a - ⟪K a, c⟫ • K a
 
@@ -314,28 +334,30 @@ theorem complexLineResidual_def (K : V →L[ℝ] V) (a c : V) :
     K.complexLineResidual a c = c - ⟪a, c⟫ • a - ⟪K a, c⟫ • K a :=
   (rfl)
 
-/-- The residual is orthogonal to `a`, for a unit vector `a` orthogonal to `K a`. -/
+/-- The residual is orthogonal to {lean}`a`, for a unit vector {lean}`a` orthogonal to {lean}`K a`.
+-/
 theorem inner_complexLineResidual {K : V →L[ℝ] V} {a : V} (ha : ‖a‖ = 1) (haK : ⟪a, K a⟫ = 0)
     (c : V) : ⟪a, K.complexLineResidual a c⟫ = 0 := by
   simp only [complexLineResidual, inner_sub_right, inner_smul_right, real_inner_self_eq_norm_sq, ha,
     haK]
   ring
 
-/-- The residual is orthogonal to `K a`, for a unit vector `K a` orthogonal to `a`. -/
+/-- The residual is orthogonal to {lean}`K a`, for a unit vector {lean}`K a` orthogonal to
+{lean}`a`. -/
 theorem inner_apply_complexLineResidual {K : V →L[ℝ] V} {a : V} (hKa : ‖K a‖ = 1)
     (haK : ⟪a, K a⟫ = 0) (c : V) : ⟪K a, K.complexLineResidual a c⟫ = 0 := by
   simp only [complexLineResidual, inner_sub_right, inner_smul_right, real_inner_self_eq_norm_sq,
     hKa, real_inner_comm a (K a), haK]
   ring
 
-/-- The residual depends continuously on `K`. -/
+/-- The residual depends continuously on $`K`. -/
 theorem continuous_complexLineResidual (a c : V) :
     Continuous fun K : V →L[ℝ] V ↦ K.complexLineResidual a c := by
   unfold complexLineResidual
   fun_prop
 
-/-- In dimension greater than two, some vector of a basis lies outside the span of `a` and `K a`:
-its residual is nonzero. -/
+/-- In dimension greater than two, some vector of a basis lies outside the span of {lean}`a` and
+{lean}`K a`: its residual is nonzero. -/
 theorem exists_complexLineResidual_ne_zero [FiniteDimensional ℝ V] (hV : 2 < finrank ℝ V)
     (K : V →L[ℝ] V) (a : V) {ι : Type*} (b : Basis ι ℝ V) :
     ∃ i, K.complexLineResidual a (b i) ≠ 0 := by
@@ -353,8 +375,8 @@ theorem exists_complexLineResidual_ne_zero [FiniteDimensional ℝ V] (hV : 2 < f
   rw [finrank_top, Fintype.card_fin] at h2
   omega
 
-/-- The vectors `(a, K a, u, K u)`, where `u` is the normalized residual of `c`, the normalized
-component of `c` orthogonal to `a` and `K a`. -/
+/-- The vectors $`(a, K a, u, K u)`, where $`u` is the normalized residual of {lean}`c`, the
+normalized component of {lean}`c` orthogonal to {lean}`a` and {lean}`K a`. -/
 noncomputable def adaptedFourFrame (K : V →L[ℝ] V) (a c : V) : Fin 4 → V :=
   ![a, K a, ‖K.complexLineResidual a c‖⁻¹ • K.complexLineResidual a c,
     K (‖K.complexLineResidual a c‖⁻¹ • K.complexLineResidual a c)]
@@ -382,8 +404,8 @@ theorem adaptedFourFrame_three (K : V →L[ℝ] V) (a c : V) :
     K.adaptedFourFrame a c 3 = K (‖K.complexLineResidual a c‖⁻¹ • K.complexLineResidual a c) :=
   (rfl)
 
-/-- For an orthogonal complex structure `K`, a unit vector `a` and a vector `c` outside the complex
-line of `a`, the vectors `(a, K a, u, K u)` are orthonormal. -/
+/-- For an orthogonal complex structure {lean}`K`, a unit vector {lean}`a` and a vector {lean}`c`
+outside the complex line of {lean}`a`, the vectors $`(a, K a, u, K u)` are orthonormal. -/
 theorem orthonormal_adaptedFourFrame {K : V →L[ℝ] V} (hK : ∀ v w, ⟪K v, K w⟫ = ⟪v, w⟫)
     (hK₂ : ∀ v, K (K v) = -v) {a c : V} (ha : ‖a‖ = 1) (hr : K.complexLineResidual a c ≠ 0) :
     Orthonormal ℝ (K.adaptedFourFrame a c) := by
@@ -400,9 +422,9 @@ theorem orthonormal_adaptedFourFrame {K : V →L[ℝ] V} (hK : ∀ v w, ⟪K v, 
 
 variable [Fact (finrank ℝ V = 4)]
 
-/-- The orthonormal basis `(a, K a, u, K u)` of a four-dimensional space adapted to an orthogonal
-complex structure `K`, for a unit vector `a` and a vector `c` outside the complex line of `a`, where
-`u` is the normalized residual of `c`. -/
+/-- The orthonormal basis $`(a, K a, u, K u)` of a four-dimensional space adapted to an orthogonal
+complex structure {lean}`K`, for a unit vector {lean}`a` and a vector {lean}`c` outside the complex
+line of {lean}`a`, where $`u` is the normalized residual of {lean}`c`. -/
 noncomputable def adaptedFourBasis (K : V →L[ℝ] V) (hK : ∀ v w, ⟪K v, K w⟫ = ⟪v, w⟫)
     (hK₂ : ∀ v, K (K v) = -v) {a c : V} (ha : ‖a‖ = 1) (hr : K.complexLineResidual a c ≠ 0) :
     OrthonormalBasis (Fin 4) ℝ V :=
@@ -410,7 +432,7 @@ noncomputable def adaptedFourBasis (K : V →L[ℝ] V) (hK : ∀ v w, ⟪K v, K 
     ((Fintype.card_fin 4).trans (Fact.out : finrank ℝ V = 4).symm)).toOrthonormalBasis
     (by rw [coe_basisOfOrthonormalOfCardEqFinrank]; exact orthonormal_adaptedFourFrame hK hK₂ ha hr)
 
-/-- The vectors of `adaptedFourBasis` are `(a, K a, u, K u)`. -/
+/-- The vectors of {name}`adaptedFourBasis` are $`(a, K a, u, K u)`. -/
 @[simp]
 theorem coe_adaptedFourBasis {K : V →L[ℝ] V} (hK : ∀ v w, ⟪K v, K w⟫ = ⟪v, w⟫)
     (hK₂ : ∀ v, K (K v) = -v) {a c : V} (ha : ‖a‖ = 1) (hr : K.complexLineResidual a c ≠ 0) :
@@ -431,9 +453,9 @@ variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [Fact (fin
 local instance finiteDimensional_of_finrank_eq_four : FiniteDimensional ℝ V :=
   .of_fact_finrank_eq_succ 3
 
-/-- Four-dimensional specialization of `toBasis_orientation_eq_symplecticForm_orientation`: a
-unitary orthonormal basis `e` (`J (e 0) = e 1`, `J (e 2) = e 3`) induces `ω.orientation Fact.out`
-when `ω(v, w) = ⟪J v, w⟫`. -/
+/-- Four-dimensional specialization of {name}`toBasis_orientation_eq_symplecticForm_orientation`: a
+unitary orthonormal basis {lean}`e` ({lean}`J (e 0) = e 1`, {lean}`J (e 2) = e 3`) induces
+the orientation of {lean}`ω` when $`\omega(v, w) = \langle J v, w \rangle`. -/
 theorem toBasis_orientation_eq_symplecticForm_orientation_four {ω : SymplecticForm V}
     {J : AlmostComplexStructure V} (hω : ∀ v w, ω v w = ⟪J v, w⟫)
     {e : OrthonormalBasis (Fin 4) ℝ V} (h₀ : J (e 0) = e 1) (h₂ : J (e 2) = e 3) :
@@ -443,9 +465,9 @@ theorem toBasis_orientation_eq_symplecticForm_orientation_four {ω : SymplecticF
     · exact h₀.symm
     · exact h₂.symm
 
-/-- Given an orthogonal almost complex structure `J` on a four-dimensional real inner product space
-`V` and a unit vector `ξ`, there exists a unitary orthonormal basis `e` extending `e 0 = ξ`,
-`J (e 0) = e 1`, `J (e 2) = e 3`. -/
+/-- Given an orthogonal almost complex structure {lean}`J` on a four-dimensional real inner product
+space {lean}`V` and a unit vector {lean}`ξ`, there exists a unitary orthonormal basis $`e` extending
+$`e 0 = \xi`, $`J(e(0)) = e(1)`, $`J(e(2)) = e(3)`. -/
 theorem exists_unitary_orthonormalBasis_of_norm_eq_one {J : AlmostComplexStructure V}
     (hJ : ∀ v w, ⟪J v, J w⟫ = ⟪v, w⟫) {ξ : V} (hξ : ‖ξ‖ = 1) :
     ∃ e : OrthonormalBasis (Fin 4) ℝ V, e 0 = ξ ∧ J (e 0) = e 1 ∧ J (e 2) = e 3 := by
@@ -468,8 +490,8 @@ theorem exists_unitary_orthonormalBasis_of_norm_eq_one {J : AlmostComplexStructu
   · simp [he, K]
   · simp [he, hr, hη_norm, K]
 
-/-- **Every pair `(ω, J)` whose associated bilinear form `ω(·, J ·)` is the inner product induces
-an oriented unitary orthonormal frame extending any given unit vector `ξ`.** -/
+/-- *Every pair $`(\omega, J)` whose associated bilinear form $`\omega(\cdot, J \cdot)` is the inner
+product induces an oriented unitary orthonormal frame extending any given unit vector {lean}`ξ`.* -/
 theorem exists_orthonormalBasis_toBasis_orientation_eq_symplecticForm_orientation_of_norm_eq_one
     {ω : SymplecticForm V} {J : AlmostComplexStructure V} (hg : ∀ v w, ⟪v, w⟫ = ω v (J w))
     {ξ : V} (hξ : ‖ξ‖ = 1) :
@@ -486,8 +508,8 @@ theorem exists_orthonormalBasis_toBasis_orientation_eq_symplecticForm_orientatio
   obtain ⟨e, he₀, h₀, h₂⟩ := exists_unitary_orthonormalBasis_of_norm_eq_one hJ hξ
   exact ⟨e, toBasis_orientation_eq_symplecticForm_orientation_four hω h₀ h₂, he₀, h₀, h₂⟩
 
-/-- **Every pair `(ω, J)` whose associated bilinear form `ω(·, J ·)` is the inner product admits a
-positively oriented unitary orthonormal frame for `ω.orientation Fact.out`.** -/
+/-- *Every pair $`(\omega, J)` whose associated bilinear form $`\omega(\cdot, J \cdot)` is the inner
+product admits a positively oriented unitary orthonormal frame for the orientation of {lean}`ω`.* -/
 theorem exists_orthonormalBasis_toBasis_orientation_eq_symplecticForm_orientation
     {ω : SymplecticForm V} {J : AlmostComplexStructure V} (hg : ∀ v w, ⟪v, w⟫ = ω v (J w)) :
     ∃ e : OrthonormalBasis (Fin 4) ℝ V,
@@ -506,8 +528,8 @@ section ComplexBasis
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
   {J : AlmostComplexStructure V} {n : ℕ} {e : OrthonormalBasis (Fin (2 * n)) ℝ V}
 
-/-- The even vectors `e (2k)` of an orthonormal basis adapted to `J`, `e (2k + 1) = J (e (2k))`,
-span the complex vector space `(V, J)`. -/
+/-- The even vectors $`e(2k)` of an orthonormal basis adapted to {lean}`J`, $`e(2k + 1) = J(e(2k))`,
+span the complex vector space $`(V, J)`. -/
 private theorem top_le_span_apply_two_mul
     (hb : ∀ k : Fin n, e ⟨2 * k.val + 1, by omega⟩ = J (e ⟨2 * k.val, by omega⟩)) :
     letI := J.complexModule
@@ -526,8 +548,9 @@ private theorem top_le_span_apply_two_mul
   rw [← e.sum_repr' x]
   exact S.sum_mem fun i _ ↦ S.smul_of_tower_mem _ (hS i)
 
-/-- The even vectors `e (2k)` of an orthonormal basis adapted to `J` are linearly independent over
-`ℂ` in `(V, J)`: they span it, and there are `n = dim_ℂ (V, J)` of them. -/
+/-- The even vectors $`e(2k)` of an orthonormal basis adapted to {lean}`J` are linearly independent
+over $`\mathbb{C}` in $`(V, J)`: they span it, and there are $`n = \dim_{\mathbb{C}} (V, J)` of
+them. -/
 private theorem linearIndependent_apply_two_mul
     (hb : ∀ k : Fin n, e ⟨2 * k.val + 1, by omega⟩ = J (e ⟨2 * k.val, by omega⟩)) :
     letI := J.complexModule
@@ -542,10 +565,11 @@ private theorem linearIndependent_apply_two_mul
   simp only [Fintype.card_fin] at h ⊢
   omega
 
-/-- **The complex basis of an adapted orthonormal basis.** If `e` is an orthonormal basis with
-`e (2k + 1) = J (e (2k))` for every `k`, as produced by `exists_adapted_orthonormalBasis`, then the
-vectors `e (2k)` form a basis of the complex vector space `(V, J)`. The `k`-th coordinate of `x` in
-it is `⟪e (2k), x⟫ + i ⟪e (2k + 1), x⟫` (`basisOfOrthonormalBasis_repr_apply`). -/
+/-- *The complex basis of an adapted orthonormal basis.* If {lean}`e` is an orthonormal basis with
+$`e(2k + 1) = J(e(2k))` for every $`k`, as produced by {name}`exists_adapted_orthonormalBasis`, then
+the vectors $`e(2k)` form a basis of the complex vector space $`(V, J)`. The $`k`-th coordinate of
+$`x` in it is $`\langle e(2k), x \rangle + i \langle e(2k + 1), x \rangle`
+({forward}`basisOfOrthonormalBasis_repr_apply`). -/
 noncomputable def basisOfOrthonormalBasis
     (hb : ∀ k : Fin n, e ⟨2 * k.val + 1, by omega⟩ = J (e ⟨2 * k.val, by omega⟩)) :
     letI := J.complexModule
@@ -553,7 +577,8 @@ noncomputable def basisOfOrthonormalBasis
   letI := J.complexModule
   Basis.mk (linearIndependent_apply_two_mul hb) (top_le_span_apply_two_mul hb)
 
-/-- The `k`-th vector of the complex basis of an adapted orthonormal basis `e` is `e (2k)`. -/
+/-- The {lean}`k`-th vector of the complex basis of an adapted orthonormal basis {lean}`e` is
+$`e(2k)`. -/
 @[simp]
 theorem basisOfOrthonormalBasis_apply
     (hb : ∀ k : Fin n, e ⟨2 * k.val + 1, by omega⟩ = J (e ⟨2 * k.val, by omega⟩)) (k : Fin n) :
@@ -561,8 +586,8 @@ theorem basisOfOrthonormalBasis_apply
     basisOfOrthonormalBasis hb k = e ⟨2 * k.val, by omega⟩ := by
   simp [basisOfOrthonormalBasis]
 
-/-- The `k`-th coordinate of `x` in the complex basis of an adapted orthonormal basis `e` is
-`⟪e (2k), x⟫ + i ⟪e (2k + 1), x⟫`. -/
+/-- The {lean}`k`-th coordinate of {lean}`x` in the complex basis of an adapted orthonormal basis
+{lean}`e` is $`\langle e(2k), x \rangle + i \langle e(2k + 1), x \rangle`. -/
 @[simp]
 theorem basisOfOrthonormalBasis_repr_apply
     (hb : ∀ k : Fin n, e ⟨2 * k.val + 1, by omega⟩ = J (e ⟨2 * k.val, by omega⟩)) (x : V)
@@ -594,11 +619,14 @@ section FinFour
 
 variable {e : OrthonormalBasis (Fin 4) ℝ V}
 
-/-- **The complex basis of a unitary four-frame.** If `e` is an orthonormal basis with `J e₀ = e₁`
-and `J e₂ = e₃`, then `e₀, e₂` is a basis of the complex vector space `(V, J)`: the case `n = 2` of
-`basisOfOrthonormalBasis`, for frames indexed by `Fin 4`. The coordinates of `x` in it are
-`z₀(x) = ⟪e₀, x⟫ + i ⟪e₁, x⟫` and `z₂(x) = ⟪e₂, x⟫ + i ⟪e₃, x⟫`
-(`basisOfOrthonormalBasisFinFour_repr_apply_zero`, `basisOfOrthonormalBasisFinFour_repr_apply_one`).
+/-- *The complex basis of a unitary four-frame.* If {lean}`e` is an orthonormal basis with
+$`J e_0 = e_1` and $`J e_2 = e_3`, then $`e_0, e_2` is a basis of the complex vector space
+$`(V, J)`: the case $`n = 2` of {name}`basisOfOrthonormalBasis`, for frames indexed by
+{lean}`Fin 4`. The coordinates of $`x` in it are
+$`z_0(x) = \langle e_0, x \rangle + i \langle e_1, x \rangle` and
+$`z_2(x) = \langle e_2, x \rangle + i \langle e_3, x \rangle`
+({forward}`basisOfOrthonormalBasisFinFour_repr_apply_zero`,
+{forward}`basisOfOrthonormalBasisFinFour_repr_apply_one`).
 -/
 noncomputable def basisOfOrthonormalBasisFinFour (h₀ : J (e 0) = e 1) (h₂ : J (e 2) = e 3) :
     letI := J.complexModule
@@ -607,22 +635,22 @@ noncomputable def basisOfOrthonormalBasisFinFour (h₀ : J (e 0) = e 1) (h₂ : 
     fin_cases k
     exacts [h₀.symm, h₂.symm]
 
-/-- The first vector of the basis `(e₀, e₂)` of `(V, J)` is `e₀`. -/
+/-- The first vector of the basis $`(e_0, e_2)` of $`(V, J)` is $`e_0`. -/
 @[simp]
 theorem basisOfOrthonormalBasisFinFour_zero (h₀ : J (e 0) = e 1) (h₂ : J (e 2) = e 3) :
     letI := J.complexModule
     basisOfOrthonormalBasisFinFour h₀ h₂ 0 = e 0 :=
   basisOfOrthonormalBasis_apply _ 0
 
-/-- The second vector of the basis `(e₀, e₂)` of `(V, J)` is `e₂`. -/
+/-- The second vector of the basis $`(e_0, e_2)` of $`(V, J)` is $`e_2`. -/
 @[simp]
 theorem basisOfOrthonormalBasisFinFour_one (h₀ : J (e 0) = e 1) (h₂ : J (e 2) = e 3) :
     letI := J.complexModule
     basisOfOrthonormalBasisFinFour h₀ h₂ 1 = e 2 :=
   basisOfOrthonormalBasis_apply _ 1
 
-/-- The first coordinate of `x` in the basis `(e₀, e₂)` of `(V, J)` is
-`z₀(x) = ⟪e₀, x⟫ + i ⟪e₁, x⟫`. -/
+/-- The first coordinate of {lean}`x` in the basis $`(e_0, e_2)` of $`(V, J)` is
+$`z_0(x) = \langle e_0, x \rangle + i \langle e_1, x \rangle`. -/
 @[simp]
 theorem basisOfOrthonormalBasisFinFour_repr_apply_zero (h₀ : J (e 0) = e 1) (h₂ : J (e 2) = e 3)
     (x : V) :
@@ -630,8 +658,8 @@ theorem basisOfOrthonormalBasisFinFour_repr_apply_zero (h₀ : J (e 0) = e 1) (h
     (basisOfOrthonormalBasisFinFour h₀ h₂).repr x 0 = (⟪e 0, x⟫ : ℂ) + Complex.I * ⟪e 1, x⟫ :=
   basisOfOrthonormalBasis_repr_apply _ x 0
 
-/-- The second coordinate of `x` in the basis `(e₀, e₂)` of `(V, J)` is
-`z₂(x) = ⟪e₂, x⟫ + i ⟪e₃, x⟫`. -/
+/-- The second coordinate of {lean}`x` in the basis $`(e_0, e_2)` of $`(V, J)` is
+$`z_2(x) = \langle e_2, x \rangle + i \langle e_3, x \rangle`. -/
 @[simp]
 theorem basisOfOrthonormalBasisFinFour_repr_apply_one (h₀ : J (e 0) = e 1) (h₂ : J (e 2) = e 3)
     (x : V) :
@@ -639,10 +667,10 @@ theorem basisOfOrthonormalBasisFinFour_repr_apply_one (h₀ : J (e 0) = e 1) (h�
     (basisOfOrthonormalBasisFinFour h₀ h₂).repr x 1 = (⟪e 2, x⟫ : ℂ) + Complex.I * ⟪e 3, x⟫ :=
   basisOfOrthonormalBasis_repr_apply _ x 1
 
-/-- **Complex coordinates of a unitary frame.** For a unitary frame `e`, `J e₀ = e₁` and
-`J e₂ = e₃`, the coordinates of the complex basis `(e₀, e₂)` of `(V, J)`
-(`basisOfOrthonormalBasisFinFour`) are the complex coordinates `e.complexCoords 2`. So these are a
-`ℂ`-linear equivalence from `(V, J)` to `ℂ²`. -/
+/-- *Complex coordinates of a unitary frame.* For a unitary frame {lean}`e`, $`J e_0 = e_1` and
+$`J e_2 = e_3`, the coordinates of the complex basis $`(e_0, e_2)` of $`(V, J)`
+({name}`basisOfOrthonormalBasisFinFour`) are the complex coordinates {lean}`e.complexCoords 2`. So
+these are a $`\mathbb{C}`-linear equivalence from $`(V, J)` to $`\mathbb{C}^2`. -/
 theorem basisOfOrthonormalBasisFinFour_equivFun_apply (h₀ : J (e 0) = e 1) (h₂ : J (e 2) = e 3)
     (v : V) :
     letI := J.complexModule
@@ -665,10 +693,10 @@ open scoped RealInnerProductSpace
 variable {V F : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [NormedAddCommGroup F]
   [InnerProductSpace ℂ F] {ω : SymplecticForm V} {J : AlmostComplexStructure V}
 
-/-- **A symplectic form in a unitary frame is the imaginary part of the Hermitian product.** If
-the inner product of `V` is the metric `ω(·, J ·)` and a real linear isometry `Φ : F → V` from a
-complex inner product space turns multiplication by `i` into `J`, then
-`ω(Φ x, Φ y) = Im ⟪x, y⟫`. -/
+/-- *A symplectic form in a unitary frame is the imaginary part of the Hermitian product.* If the
+inner product of {lean}`V` is the metric $`\omega(\cdot, J \cdot)` and a real linear isometry
+$`\Phi : F \to V` from a complex inner product space turns multiplication by $`i` into {lean}`J`,
+then $`\omega(\Phi(x), \Phi(y)) = \operatorname{Im} \langle x, y \rangle`. -/
 theorem apply_map_map_eq_im_inner (hg : ∀ v w, ω v (J w) = ⟪v, w⟫) (Φ : F →ₗᵢ[ℝ] V)
     (hΦ : ∀ x, Φ (Complex.I • x) = J (Φ x)) (x y : F) :
     ω (Φ x) (Φ y) = (inner ℂ x y).im := by
@@ -687,7 +715,7 @@ namespace OrthonormalBasis
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
 
 /-- An orthonormal four-frame carries an almost complex structure rotating its two coordinate
-planes: `J e₀ = e₁` and `J e₂ = e₃`. -/
+planes: $`J e_0 = e_1` and $`J e_2 = e_3`. -/
 theorem exists_almostComplexStructure_finFour (e : OrthonormalBasis (Fin 4) ℝ V) :
     ∃ J : TauCeti.AlmostComplexStructure V, J (e 0) = e 1 ∧ J (e 2) = e 3 := by
   let L := e.toBasis.constr ℝ ![e 1, -e 0, e 3, -e 2]
@@ -702,8 +730,8 @@ section ComplexCoords
 
 variable {J : TauCeti.AlmostComplexStructure V} {e : OrthonormalBasis (Fin 4) ℝ V}
 
-/-- In the complex coordinates `OrthonormalBasis.complexCoords` of a unitary frame `e`,
-`J e₀ = e₁` and `J e₂ = e₃`, the complex structure `J` is multiplication by `i`. -/
+/-- In the complex coordinates {name}`OrthonormalBasis.complexCoords` of a unitary frame {lean}`e`,
+$`J e_0 = e_1` and $`J e_2 = e_3`, the complex structure {lean}`J` is multiplication by $`i`. -/
 theorem complexCoords_two_almostComplexStructure_apply (h₀ : J (e 0) = e 1) (h₂ : J (e 2) = e 3)
     (v : V) : e.complexCoords 2 (J v) = Complex.I • e.complexCoords 2 v := by
   have h₁ : J (e 1) = -e 0 := by rw [← h₀, J.apply_apply]
@@ -725,10 +753,10 @@ open scoped RealInnerProductSpace
 variable [Fact (finrank ℝ V = 4)] [CompleteSpace V]
 
 open scoped Classical in
-/-- The orthogonal transformation of `V` carrying the orthonormal basis `β` to the basis
-`(a, K a, u, K u)` adapted to `K` (`ContinuousLinearMap.adaptedFourBasis`), where `a = β 0` and `u`
-is the normalized residual of `c`, when `K` is a complex structure and `c` lies outside the complex
-line of `a`; and `1` otherwise. -/
+/-- The orthogonal transformation of {lean}`V` carrying the orthonormal basis {lean}`β` to the basis
+$`(a, K a, u, K u)` adapted to {lean}`K` ({name}`ContinuousLinearMap.adaptedFourBasis`), where
+$`a = \beta 0` and $`u` is the normalized residual of {lean}`c`, when {lean}`K` is a complex
+structure and {lean}`c` lies outside the complex line of $`a`; and $`1` otherwise. -/
 noncomputable def unitaryToAdaptedFourBasis (β : OrthonormalBasis (Fin 4) ℝ V) (c : V)
     (K : unitary (V →L[ℝ] V)) : unitary (V →L[ℝ] V) :=
   if h : (∀ v, (K : V →L[ℝ] V) ((K : V →L[ℝ] V) v) = -v) ∧
@@ -739,8 +767,9 @@ noncomputable def unitaryToAdaptedFourBasis (β : OrthonormalBasis (Fin 4) ℝ V
 
 variable {β : OrthonormalBasis (Fin 4) ℝ V} {c : V} {K : unitary (V →L[ℝ] V)}
 
-/-- When `K` is a complex structure and `c` lies outside the complex line of `β 0`,
-`unitaryToAdaptedFourBasis` carries `β i` to the `i`-th adapted vector. -/
+/-- When {lean}`K` is a complex structure and {lean}`c` lies outside the complex line of
+{lean}`β 0`, {name}`unitaryToAdaptedFourBasis` carries {lean}`β i` to the {lean}`i`-th adapted
+vector. -/
 theorem unitaryToAdaptedFourBasis_apply_basis (hK₂ : ∀ v, (K : V →L[ℝ] V) ((K : V →L[ℝ] V) v) = -v)
     (hr : (K : V →L[ℝ] V).complexLineResidual (β 0) c ≠ 0) (i : Fin 4) :
     (β.unitaryToAdaptedFourBasis c K : V →L[ℝ] V) (β i) =
@@ -756,8 +785,8 @@ private theorem unitaryToAdaptedFourBasis_apply_eq_sum
   conv_lhs => rw [← β.sum_repr' v]
   simp [map_sum, map_smul, unitaryToAdaptedFourBasis_apply_basis hK₂ hr]
 
-/-- `unitaryToAdaptedFourBasis` intertwines `J₀` with `K`, when `β` is adapted to `J₀`:
-`β 1 = J₀ (β 0)` and `β 3 = J₀ (β 2)`. -/
+/-- {name}`unitaryToAdaptedFourBasis` intertwines {lean}`J₀` with {lean}`K`, when {lean}`β` is
+adapted to {lean}`J₀`: {lean}`β 1 = J₀ (β 0)` and {lean}`β 3 = J₀ (β 2)`. -/
 theorem apply_unitaryToAdaptedFourBasis_apply {J₀ : V →L[ℝ] V} (hJ₀ : ∀ v, J₀ (J₀ v) = -v)
     (hβ₁ : β 1 = J₀ (β 0)) (hβ₃ : β 3 = J₀ (β 2))
     (hK₂ : ∀ v, (K : V →L[ℝ] V) ((K : V →L[ℝ] V) v) = -v)
@@ -781,8 +810,8 @@ theorem apply_unitaryToAdaptedFourBasis_apply {J₀ : V →L[ℝ] V} (hJ₀ : �
   exact LinearMap.congr_fun key v
 
 variable (β c) in
-/-- `unitaryToAdaptedFourBasis` depends continuously on the complex structure `K`, while `c` stays
-outside the complex line of `β 0`. -/
+/-- {name}`unitaryToAdaptedFourBasis` depends continuously on the complex structure $`K`, while
+{lean}`c` stays outside the complex line of {lean}`β 0`. -/
 theorem continuousOn_unitaryToAdaptedFourBasis :
     ContinuousOn (β.unitaryToAdaptedFourBasis c)
       {K | (∀ v, (K : V →L[ℝ] V) ((K : V →L[ℝ] V) v) = -v) ∧
@@ -827,8 +856,8 @@ open scoped Matrix
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
   {J : AlmostComplexStructure V} {e : OrthonormalBasis (Fin 4) ℝ V} {Q : QuadraticForm ℝ V}
 
-/-- The real linear automorphism of `V` acting as the matrix `g` in the complex coordinates
-`e.complexCoords 2` of the frame `e`. -/
+/-- The real linear automorphism of {lean}`V` acting as the matrix {lean}`g` in the complex
+coordinates {lean}`e.complexCoords 2` of the frame {lean}`e`. -/
 private noncomputable def frameRotation (e : OrthonormalBasis (Fin 4) ℝ V)
     (g : Matrix.unitaryGroup (Fin 2) ℂ) : V ≃ₗ[ℝ] V :=
   (e.complexCoords 2).trans
@@ -839,8 +868,8 @@ private theorem complexCoords_frameRotation_apply (g : Matrix.unitaryGroup (Fin 
       (g : Matrix (Fin 2) (Fin 2) ℂ) *ᵥ e.complexCoords 2 v :=
   (e.complexCoords 2).apply_symm_apply _
 
-/-- The automorphism `frameRotation e g` preserves norms, because `g` is unitary and the complex
-coordinates are isometric. -/
+/-- The automorphism {lean}`frameRotation e g` preserves norms, because {lean}`g` is unitary and the
+complex coordinates are isometric. -/
 private theorem norm_frameRotation_apply (g : Matrix.unitaryGroup (Fin 2) ℂ) (v : V) :
     ‖frameRotation e g v‖ = ‖v‖ := by
   rw [← e.norm_toLp_complexCoords (n := 2), complexCoords_frameRotation_apply,
@@ -850,8 +879,8 @@ private theorem norm_frameRotation_apply (g : Matrix.unitaryGroup (Fin 2) ℂ) (
   rw [WithLp.ofLp_toLp] at h
   rw [← h, LinearIsometryEquiv.norm_map]
 
-/-- The automorphism `frameRotation e g` is a rotation: it preserves norms
-(`norm_frameRotation_apply`), and its real determinant is `|det g|² = 1`. -/
+/-- The automorphism {lean}`frameRotation e g` is a rotation: it preserves norms
+({name}`norm_frameRotation_apply`), and its real determinant is $`|\det g|^2 = 1`. -/
 private theorem frameRotation_mem_specialOrthogonalGroup (hQ : ∀ v, Q v = -‖v‖ ^ 2)
     (g : Matrix.unitaryGroup (Fin 2) ℂ) :
     frameRotation e g ∈ QuadraticMap.specialOrthogonalGroup Q := by
@@ -873,8 +902,8 @@ private theorem frameRotation_mem_specialOrthogonalGroup (hQ : ∀ v, Q v = -‖
     rw [Matrix.toLin'_apply', Matrix.det_mulVecLin]
     exact_mod_cast hn
 
-/-- The rotation `frameRotation e g` commutes with `J` for a unitary frame `e`, because the complex
-coordinates turn `J` into multiplication by `i`. -/
+/-- The rotation {lean}`frameRotation e g` commutes with {lean}`J` for a unitary frame {lean}`e`,
+because the complex coordinates turn {lean}`J` into multiplication by $`i`. -/
 private theorem frameRotation_apply_almostComplexStructure (h₀ : J (e 0) = e 1)
     (h₂ : J (e 2) = e 3) (g : Matrix.unitaryGroup (Fin 2) ℂ) (v : V) :
     frameRotation e g (J v) = J (frameRotation e g v) := by
@@ -883,8 +912,8 @@ private theorem frameRotation_apply_almostComplexStructure (h₀ : J (e 0) = e 1
     e.complexCoords_two_almostComplexStructure_apply h₀ h₂, complexCoords_frameRotation_apply,
     Matrix.mulVec_smul]
 
-/-- For a unitary frame `e`, the homomorphism `U(2) → U(V, J)` sending `g` to the rotation acting
-as `g` in the complex coordinates of `e`. -/
+/-- For a unitary frame {lean}`e`, the homomorphism $`U(2) \to U(V, J)` sending $`g` to the rotation
+acting as $`g` in the complex coordinates of {lean}`e`. -/
 private noncomputable def frameRotationHom (hQ : ∀ v, Q v = -‖v‖ ^ 2) (h₀ : J (e 0) = e 1)
     (h₂ : J (e 2) = e 3) : Matrix.unitaryGroup (Fin 2) ℂ →* J.unitaryGroup Q where
   toFun g := ⟨⟨frameRotation e g, frameRotation_mem_specialOrthogonalGroup hQ g⟩,
@@ -899,10 +928,10 @@ private noncomputable def frameRotationHom (hQ : ∀ v, Q v = -‖v‖ ^ 2) (h�
       rw [complexCoords_frameRotation_apply, complexCoords_frameRotation_apply,
         complexCoords_frameRotation_apply, Matrix.UnitaryGroup.mul_val, Matrix.mulVec_mulVec]
 
-/-- **A complex linear isometry is a unitary matrix in a unitary frame.** A real linear map `A` of
-`V` preserving norms and commuting with `J` acts as a unitary matrix in the complex coordinates of
-a unitary frame `e`, `J e₀ = e₁` and `J e₂ = e₃`: these coordinates are `ℂ`-linear for `J` and
-carry `V` isometrically onto `ℂ²`. -/
+/-- *A complex linear isometry is a unitary matrix in a unitary frame.* A real linear map {lean}`A`
+of {lean}`V` preserving norms and commuting with {lean}`J` acts as a unitary matrix in the complex
+coordinates of a unitary frame {lean}`e`, $`J e_0 = e_1` and $`J e_2 = e_3`: these coordinates are
+$`\mathbb{C}`-linear for {lean}`J` and carry {lean}`V` isometrically onto $`\mathbb{C}^2`. -/
 theorem exists_complexCoords_apply_eq_mulVec_of_norm_map (h₀ : J (e 0) = e 1)
     (h₂ : J (e 2) = e 3) (A : V →ₗ[ℝ] V) (hA : ∀ v, ‖A v‖ = ‖v‖)
     (hJA : ∀ v, A (J v) = J (A v)) :
@@ -941,11 +970,12 @@ theorem exists_complexCoords_apply_eq_mulVec_of_norm_map (h₀ : J (e 0) = e 1)
     WithLp.coe_symm_linearEquiv, WithLp.ofLp_toLp, hCv]
   rw [← hCv v, LinearEquiv.symm_apply_apply]
 
-/-- **The complex coordinates of two unitary frames differ by a unitary matrix.** For two unitary
-frames `e` and `e'` of an almost complex structure `J`, `J e₀ = e₁`, `J e₂ = e₃` and likewise for
-`e'`, there is a unitary matrix `U` with `e'.complexCoords 2 v = U *ᵥ e.complexCoords 2 v` for
-every `v`. It is the matrix, in the coordinates of `e`, of the isometry carrying `e'` to `e`, which
-commutes with `J`. -/
+/-- *The complex coordinates of two unitary frames differ by a unitary matrix.* For two unitary
+frames {lean}`e` and {lean}`e'` of an almost complex structure {lean}`J`, $`J e_0 = e_1`,
+$`J e_2 = e_3` and likewise for {lean}`e'`, there is a unitary matrix $`U` with
+{lean}`∀ (U : Matrix (Fin 2) (Fin 2) ℂ) v, e'.complexCoords 2 v = U *ᵥ e.complexCoords 2 v` for
+every $`v`. It is the matrix, in the coordinates of {lean}`e`, of the isometry carrying {lean}`e'`
+to {lean}`e`, which commutes with {lean}`J`. -/
 theorem exists_complexCoords_eq_mulVec_complexCoords {e' : OrthonormalBasis (Fin 4) ℝ V}
     (h₀ : J (e 0) = e 1) (h₂ : J (e 2) = e 3) (h₀' : J (e' 0) = e' 1) (h₂' : J (e' 2) = e' 3) :
     ∃ U : Matrix.unitaryGroup (Fin 2) ℂ, ∀ v, e'.complexCoords 2 v =
@@ -970,8 +1000,8 @@ theorem exists_complexCoords_eq_mulVec_complexCoords {e' : OrthonormalBasis (Fin
   rw [← OrthonormalBasis.complexCoords_map_apply (n := 2) e' f v, he]
   exact hU v
 
-/-- Every rotation in `U(V, J)` acts as a unitary matrix in the complex coordinates of the unitary
-frame `e`. -/
+/-- Every rotation in $`U(V, J)` acts as a unitary matrix in the complex coordinates of the unitary
+frame {lean}`e`. -/
 private theorem exists_complexCoords_apply_eq_mulVec (hQ : ∀ v, Q v = -‖v‖ ^ 2)
     (h₀ : J (e 0) = e 1) (h₂ : J (e 2) = e 3) (A : J.unitaryGroup Q) :
     ∃ g : Matrix.unitaryGroup (Fin 2) ℂ, ∀ v, e.complexCoords 2
@@ -987,10 +1017,11 @@ private theorem exists_complexCoords_apply_eq_mulVec (hQ : ∀ v, Q v = -‖v‖
     ((A : QuadraticMap.specialOrthogonalGroup Q) : V ≃ₗ[ℝ] V).toLinearMap hA
     (mem_unitaryGroup_iff.1 A.property)
 
-/-- **The unitary group in a unitary frame.** For a unitary frame `e`, `J e₀ = e₁` and
-`J e₂ = e₃`, of a space with `Q v = -‖v‖²`, the isomorphism `U(2) ≃* U(V, J)` sending a unitary
-matrix `g` to the rotation acting as `g` in the complex coordinates `e.complexCoords 2`
-(`complexCoords_unitaryGroupFrameEquiv_apply`, `complexCoords_unitaryGroupFrameEquiv_symm_apply`).
+/-- *The unitary group in a unitary frame.* For a unitary frame {lean}`e`, $`J e_0 = e_1` and
+$`J e_2 = e_3`, of a space with $`Q(v) = -\|v\|^2`, the isomorphism $`U(2) \simeq_{*} U(V, J)`
+sending a unitary matrix $`g` to the rotation acting as $`g` in the complex coordinates
+{lean}`e.complexCoords 2` ({forward}`complexCoords_unitaryGroupFrameEquiv_apply`,
+{forward}`complexCoords_unitaryGroupFrameEquiv_symm_apply`).
 -/
 noncomputable def unitaryGroupFrameEquiv (hQ : ∀ v, Q v = -‖v‖ ^ 2) (h₀ : J (e 0) = e 1)
     (h₂ : J (e 2) = e 3) : Matrix.unitaryGroup (Fin 2) ℂ ≃* J.unitaryGroup Q :=
@@ -1009,7 +1040,8 @@ noncomputable def unitaryGroupFrameEquiv (hQ : ∀ v, Q v = -‖v‖ ^ 2) (h₀ 
         rw [hg]
         exact complexCoords_frameRotation_apply g v⟩
 
-/-- The rotation `unitaryGroupFrameEquiv g` acts as `g` in the complex coordinates of the frame. -/
+/-- The rotation {lean}`unitaryGroupFrameEquiv hQ h₀ h₂ g` acts as {lean}`g` in the complex
+coordinates of the frame. -/
 theorem complexCoords_unitaryGroupFrameEquiv_apply (hQ : ∀ v, Q v = -‖v‖ ^ 2)
     (h₀ : J (e 0) = e 1) (h₂ : J (e 2) = e 3) (g : Matrix.unitaryGroup (Fin 2) ℂ) (v : V) :
     e.complexCoords 2
@@ -1018,8 +1050,8 @@ theorem complexCoords_unitaryGroupFrameEquiv_apply (hQ : ∀ v, Q v = -‖v‖ ^
       (g : Matrix (Fin 2) (Fin 2) ℂ) *ᵥ e.complexCoords 2 v :=
   complexCoords_frameRotation_apply g v
 
-/-- A rotation `A` in `U(V, J)` acts as the unitary matrix `(unitaryGroupFrameEquiv).symm A` in the
-complex coordinates of the frame. -/
+/-- A rotation {lean}`A` in $`U(V, J)` acts as the unitary matrix
+{lean}`(unitaryGroupFrameEquiv hQ h₀ h₂).symm A` in the complex coordinates of the frame. -/
 theorem complexCoords_unitaryGroupFrameEquiv_symm_apply (hQ : ∀ v, Q v = -‖v‖ ^ 2)
     (h₀ : J (e 0) = e 1) (h₂ : J (e 2) = e 3) (A : J.unitaryGroup Q) (v : V) :
     e.complexCoords 2 (((A : QuadraticMap.specialOrthogonalGroup Q) : V ≃ₗ[ℝ] V) v) =
@@ -1043,8 +1075,9 @@ variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [CompleteS
   (hJ₀ : ∀ v, (J₀ : V →L[ℝ] V) ((J₀ : V →L[ℝ] V) v) = -v)
   (h₀ : (J₀ : V →L[ℝ] V) (e 0) = e 1) (h₂ : (J₀ : V →L[ℝ] V) (e 2) = e 3)
 
-/-- The matrix of a real linear map of `V` in the complex coordinates `e.complexCoords 2`: its
-column `j` is the complex coordinate vector of the image of the `j`-th complex basis vector. -/
+/-- The matrix of a real linear map of {lean}`V` in the complex coordinates
+{lean}`e.complexCoords 2`: its column $`j` is the complex coordinate vector of the image of the
+$`j`-th complex basis vector. -/
 private noncomputable def complexCoordsMatrix (A : V →L[ℝ] V) : Matrix (Fin 2) (Fin 2) ℂ :=
   Matrix.of fun i j ↦ e.complexCoords 2 (A ((e.complexCoords 2).symm (Pi.single j 1))) i
 
@@ -1057,9 +1090,9 @@ private theorem complexCoordsMatrix_eq {A : V →L[ℝ] V} {U : Matrix (Fin 2) (
     Matrix.mulVec_single_one, Matrix.col_apply]
 
 include hJ₀ h₀ h₂ in
-/-- In the complex coordinates `OrthonormalBasis.complexCoords` of a unitary frame `e` of an
-orthogonal complex structure `J₀`, `J₀ e₀ = e₁` and `J₀ e₂ = e₃`, the complex structure `J₀` is
-multiplication by `i`. -/
+/-- In the complex coordinates {name}`OrthonormalBasis.complexCoords` of a unitary frame {lean}`e`
+of an orthogonal complex structure {lean}`J₀`, $`J_0 e_0 = e_1` and $`J_0 e_2 = e_3`, the complex
+structure {lean}`J₀` is multiplication by $`i`. -/
 theorem complexCoords_two_unitary_apply (v : V) :
     e.complexCoords 2 ((J₀ : V →L[ℝ] V) v) = Complex.I • e.complexCoords 2 v := by
   simpa using complexCoords_two_almostComplexStructure_apply
@@ -1067,8 +1100,8 @@ theorem complexCoords_two_unitary_apply (v : V) :
     (by simpa using h₂) v
 
 include hJ₀ h₀ h₂ in
-/-- An orthogonal transformation commuting with `J₀` acts as a unitary matrix in the complex
-coordinates of a unitary frame `e`. -/
+/-- An orthogonal transformation commuting with {lean}`J₀` acts as a unitary matrix in the complex
+coordinates of a unitary frame {lean}`e`. -/
 private theorem exists_complexCoords_apply_eq_mulVec (g : Subgroup.centralizer {J₀}) :
     ∃ U : Matrix.unitaryGroup (Fin 2) ℂ, ∀ v, e.complexCoords 2 (((g : unitary (V →L[ℝ] V)) :
       V →L[ℝ] V) v) = (U : Matrix (Fin 2) (Fin 2) ℂ) *ᵥ e.complexCoords 2 v := by
@@ -1095,11 +1128,11 @@ private theorem complexCoords_apply_eq_complexCoordsMatrix_mulVec
   obtain ⟨U, hU⟩ := e.exists_complexCoords_apply_eq_mulVec hJ₀ h₀ h₂ g
   rw [e.complexCoordsMatrix_eq hU, hU]
 
-/-- **The unitary matrix of a complex rotation.** For a unitary frame `e` of an orthogonal complex
-structure `J₀`, `J₀ e₀ = e₁` and `J₀ e₂ = e₃`, the homomorphism `U(V, J₀) → U(2)` from the
-orthogonal transformations commuting with `J₀` to unitary matrices, sending `g` to its matrix in
-the complex coordinates `e.complexCoords 2`
-(`OrthonormalBasis.complexCoords_centralizerToUnitaryGroup_apply`). -/
+/-- *The unitary matrix of a complex rotation.* For a unitary frame {lean}`e` of an orthogonal
+complex structure {lean}`J₀`, $`J_0 e_0 = e_1` and $`J_0 e_2 = e_3`, the homomorphism
+$`U(V, J_0) \to U(2)` from the orthogonal transformations commuting with {lean}`J₀` to unitary
+matrices, sending $`g` to its matrix in the complex coordinates {lean}`e.complexCoords 2`
+({forward}`OrthonormalBasis.complexCoords_centralizerToUnitaryGroup_apply`). -/
 noncomputable def centralizerToUnitaryGroup :
     Subgroup.centralizer {J₀} →* Matrix.unitaryGroup (Fin 2) ℂ where
   toFun g := ⟨e.complexCoordsMatrix ((g : unitary (V →L[ℝ] V)) : V →L[ℝ] V),
@@ -1111,16 +1144,17 @@ noncomputable def centralizerToUnitaryGroup :
     rw [e.complexCoords_apply_eq_complexCoordsMatrix_mulVec hJ₀ h₀ h₂,
       e.complexCoords_apply_eq_complexCoordsMatrix_mulVec hJ₀ h₀ h₂])
 
-/-- The matrix `centralizerToUnitaryGroup g` is the action of `g` in the complex coordinates of
-the frame. -/
+/-- The matrix {lean}`e.centralizerToUnitaryGroup hJ₀ h₀ h₂ g` is the action of {lean}`g` in the
+complex coordinates of the frame. -/
 theorem complexCoords_centralizerToUnitaryGroup_apply (g : Subgroup.centralizer {J₀}) (v : V) :
     e.complexCoords 2 (((g : unitary (V →L[ℝ] V)) : V →L[ℝ] V) v) =
       (e.centralizerToUnitaryGroup hJ₀ h₀ h₂ g : Matrix (Fin 2) (Fin 2) ℂ) *ᵥ
         e.complexCoords 2 v :=
   e.complexCoords_apply_eq_complexCoordsMatrix_mulVec hJ₀ h₀ h₂ g v
 
-/-- The entry `(i, j)` of the matrix `centralizerToUnitaryGroup g` is the `i`-th complex
-coordinate of the image under `g` of the `j`-th complex basis vector. -/
+/-- The entry $`(i, j)` of the matrix {lean}`e.centralizerToUnitaryGroup hJ₀ h₀ h₂ g` is the
+{lean}`i`-th complex coordinate of the image under {lean}`g` of the {lean}`j`-th complex basis
+vector. -/
 theorem coe_centralizerToUnitaryGroup_apply (g : Subgroup.centralizer {J₀}) (i j : Fin 2) :
     (e.centralizerToUnitaryGroup hJ₀ h₀ h₂ g : Matrix (Fin 2) (Fin 2) ℂ) i j =
       e.complexCoords 2
@@ -1128,8 +1162,8 @@ theorem coe_centralizerToUnitaryGroup_apply (g : Subgroup.centralizer {J₀}) (i
   rw [complexCoords_centralizerToUnitaryGroup_apply, LinearEquiv.apply_symm_apply,
     Matrix.mulVec_single_one, Matrix.col_apply]
 
-/-- The entry `(i, j)` of the matrix `centralizerToUnitaryGroup g` is
-`⟪e (2i), g (e (2j))⟫ + i ⟪e (2i + 1), g (e (2j))⟫`. -/
+/-- The entry $`(i, j)` of the matrix {lean}`e.centralizerToUnitaryGroup hJ₀ h₀ h₂ g` is
+$`\langle e(2i), g(e(2j)) \rangle + i \langle e(2i + 1), g(e(2j)) \rangle`. -/
 theorem coe_centralizerToUnitaryGroup_apply_eq_inner (g : Subgroup.centralizer {J₀})
     (i j : Fin 2) :
     (e.centralizerToUnitaryGroup hJ₀ h₀ h₂ g : Matrix (Fin 2) (Fin 2) ℂ) i j =
@@ -1151,8 +1185,8 @@ theorem continuous_centralizerToUnitaryGroup :
       ((continuous_subtypeVal.comp continuous_subtypeVal).clm_apply continuous_const))).congr
     fun g ↦ (e.coe_centralizerToUnitaryGroup_apply hJ₀ h₀ h₂ g i j).symm
 
-/-- `OrthonormalBasis.centralizerToUnitaryGroup`, the unitary matrices of the orthogonal
-transformations commuting with `J₀` in the complex coordinates of `e`, as a continuous
+/-- {name}`OrthonormalBasis.centralizerToUnitaryGroup`, the unitary matrices of the orthogonal
+transformations commuting with {lean}`J₀` in the complex coordinates of {lean}`e`, as a continuous
 homomorphism. -/
 noncomputable def centralizerToUnitaryGroupContinuousMonoidHom :
     Subgroup.centralizer {J₀} →ₜ* Matrix.unitaryGroup (Fin 2) ℂ :=
@@ -1165,13 +1199,14 @@ theorem centralizerToUnitaryGroupContinuousMonoidHom_apply (g : Subgroup.central
   (rfl)
 
 include hJ₀ h₀ h₂ in
-/-- **The complex rotation of a unitary matrix.** For a unitary frame `e` of an orthogonal complex
-structure `J₀`, `J₀ e₀ = e₁` and `J₀ e₂ = e₃`, the orthogonal transformation commuting with `J₀`
-that acts as the unitary matrix `U` in the complex coordinates `e.complexCoords 2`
-(`OrthonormalBasis.complexCoords_unitaryGroupToCentralizer_apply`). It is inverse to
-`OrthonormalBasis.centralizerToUnitaryGroup`
-(`OrthonormalBasis.centralizerToUnitaryGroup_unitaryGroupToCentralizer`,
-`OrthonormalBasis.unitaryGroupToCentralizer_centralizerToUnitaryGroup`). -/
+/-- *The complex rotation of a unitary matrix.* For a unitary frame {lean}`e` of an orthogonal
+complex structure {lean}`J₀`, $`J_0 e_0 = e_1` and $`J_0 e_2 = e_3`, the orthogonal transformation
+commuting with {lean}`J₀` that acts as the unitary matrix {lean}`U` in the complex coordinates
+{lean}`e.complexCoords 2`
+({forward}`OrthonormalBasis.complexCoords_unitaryGroupToCentralizer_apply`). It is inverse to
+{name}`OrthonormalBasis.centralizerToUnitaryGroup`
+({forward}`OrthonormalBasis.centralizerToUnitaryGroup_unitaryGroupToCentralizer`,
+{forward}`OrthonormalBasis.unitaryGroupToCentralizer_centralizerToUnitaryGroup`). -/
 noncomputable def unitaryGroupToCentralizer (U : Matrix.unitaryGroup (Fin 2) ℂ) :
     Subgroup.centralizer {J₀} :=
   ⟨Unitary.linearIsometryEquiv.symm
@@ -1184,7 +1219,8 @@ noncomputable def unitaryGroupToCentralizer (U : Matrix.unitaryGroup (Fin 2) ℂ
         (J := TauCeti.AlmostComplexStructure.ofContinuousLinearMap _ hJ₀) (by simpa using h₀)
         (by simpa using h₂) U v))⟩
 
-/-- The complex rotation `unitaryGroupToCentralizer U` is the rotation `frameRotation e U`. -/
+/-- The complex rotation {lean}`e.unitaryGroupToCentralizer hJ₀ h₀ h₂ U` is the rotation
+{lean}`TauCeti.AlmostComplexStructure.frameRotation e U`. -/
 private theorem coe_unitaryGroupToCentralizer_apply (U : Matrix.unitaryGroup (Fin 2) ℂ) (v : V) :
     ((e.unitaryGroupToCentralizer hJ₀ h₀ h₂ U : unitary (V →L[ℝ] V)) : V →L[ℝ] V) v =
       TauCeti.AlmostComplexStructure.frameRotation e U v := by
@@ -1193,8 +1229,8 @@ private theorem coe_unitaryGroupToCentralizer_apply (U : Matrix.unitaryGroup (Fi
   -- applies `frameRotation e U` by definition.
   rfl
 
-/-- The complex rotation `unitaryGroupToCentralizer U` acts as `U` in the complex coordinates of
-the frame. -/
+/-- The complex rotation {lean}`e.unitaryGroupToCentralizer hJ₀ h₀ h₂ U` acts as {lean}`U` in the
+complex coordinates of the frame. -/
 theorem complexCoords_unitaryGroupToCentralizer_apply (U : Matrix.unitaryGroup (Fin 2) ℂ)
     (v : V) :
     e.complexCoords 2 (((e.unitaryGroupToCentralizer hJ₀ h₀ h₂ U : unitary (V →L[ℝ] V)) :
@@ -1203,14 +1239,15 @@ theorem complexCoords_unitaryGroupToCentralizer_apply (U : Matrix.unitaryGroup (
   rw [coe_unitaryGroupToCentralizer_apply,
     TauCeti.AlmostComplexStructure.complexCoords_frameRotation_apply]
 
-/-- The matrix of the complex rotation `unitaryGroupToCentralizer U` is `U`. -/
+/-- The matrix of the complex rotation {lean}`e.unitaryGroupToCentralizer hJ₀ h₀ h₂ U` is {lean}`U`.
+-/
 @[simp]
 theorem centralizerToUnitaryGroup_unitaryGroupToCentralizer (U : Matrix.unitaryGroup (Fin 2) ℂ) :
     e.centralizerToUnitaryGroup hJ₀ h₀ h₂ (e.unitaryGroupToCentralizer hJ₀ h₀ h₂ U) = U :=
   Subtype.ext
     (e.complexCoordsMatrix_eq (e.complexCoords_unitaryGroupToCentralizer_apply hJ₀ h₀ h₂ U))
 
-/-- The complex rotation of the matrix of `g` is `g`. -/
+/-- The complex rotation of the matrix of {lean}`g` is {lean}`g`. -/
 @[simp]
 theorem unitaryGroupToCentralizer_centralizerToUnitaryGroup (g : Subgroup.centralizer {J₀}) :
     e.unitaryGroupToCentralizer hJ₀ h₀ h₂ (e.centralizerToUnitaryGroup hJ₀ h₀ h₂ g) = g :=
@@ -1231,11 +1268,11 @@ theorem continuous_unitaryGroupToCentralizer :
     fun U ↦ (e.complexCoords 2).symm_apply_eq.2
       (e.complexCoords_unitaryGroupToCentralizer_apply hJ₀ h₀ h₂ U v).symm
 
-/-- **The unitary group of `(V, J₀)` is `U(2)`.** For a unitary frame `e` of an orthogonal complex
-structure `J₀`, `J₀ e₀ = e₁` and `J₀ e₂ = e₃`, the orthogonal transformations commuting with `J₀`
-are, as a topological group, the unitary `2 × 2` matrices: `g` corresponds to its matrix
-`OrthonormalBasis.centralizerToUnitaryGroup` in the complex coordinates of `e`, with inverse
-`OrthonormalBasis.unitaryGroupToCentralizer`. -/
+/-- *The unitary group of $`(V, J_0)` is $`U(2)`.* For a unitary frame {lean}`e` of an orthogonal
+complex structure {lean}`J₀`, $`J_0 e_0 = e_1` and $`J_0 e_2 = e_3`, the orthogonal transformations
+commuting with {lean}`J₀` are, as a topological group, the unitary $`2 \times 2` matrices: $`g`
+corresponds to its matrix {name}`OrthonormalBasis.centralizerToUnitaryGroup` in the complex
+coordinates of {lean}`e`, with inverse {name}`OrthonormalBasis.unitaryGroupToCentralizer`. -/
 noncomputable def centralizerContinuousMulEquivUnitaryGroup :
     Subgroup.centralizer {J₀} ≃ₜ* Matrix.unitaryGroup (Fin 2) ℂ where
   toMulEquiv :=
@@ -1273,10 +1310,10 @@ theorem unitaryGroupToCentralizer_one : e.unitaryGroupToCentralizer hJ₀ h₀ h
 variable (e' : OrthonormalBasis (Fin 4) ℝ V) (h₀' : (J₀ : V →L[ℝ] V) (e' 0) = e' 1)
   (h₂' : (J₀ : V →L[ℝ] V) (e' 2) = e' 3)
 
-/-- **Changing the unitary frame conjugates the unitary matrices.** For two unitary frames `e` and
-`e'` of an orthogonal complex structure `J₀`, there is a unitary matrix `U` such that the matrix of
-every orthogonal transformation commuting with `J₀` in the frame `e'` is `U` times its matrix in the
-frame `e` times `U⁻¹`. -/
+/-- *Changing the unitary frame conjugates the unitary matrices.* For two unitary frames {lean}`e`
+and {lean}`e'` of an orthogonal complex structure {lean}`J₀`, there is a unitary matrix $`U` such
+that the matrix of every orthogonal transformation commuting with {lean}`J₀` in the frame {lean}`e'`
+is $`U` times its matrix in the frame {lean}`e` times $`U^{-1}`. -/
 theorem exists_forall_centralizerToUnitaryGroup_eq_mul_mul_inv :
     ∃ U : Matrix.unitaryGroup (Fin 2) ℂ, ∀ g : Subgroup.centralizer {J₀},
       e'.centralizerToUnitaryGroup hJ₀ h₀' h₂' g =
@@ -1291,9 +1328,10 @@ theorem exists_forall_centralizerToUnitaryGroup_eq_mul_mul_inv :
     ← Matrix.mulVec_mulVec, ← hU, ← complexCoords_centralizerToUnitaryGroup_apply,
     ← complexCoords_centralizerToUnitaryGroup_apply, hU]
 
-/-- **The complex determinant does not depend on the unitary frame.** For two unitary frames `e`
-and `e'` of an orthogonal complex structure `J₀`, the matrices of an orthogonal transformation
-commuting with `J₀` in the two frames have the same determinant, as a point of the unit circle. -/
+/-- *The complex determinant does not depend on the unitary frame.* For two unitary frames {lean}`e`
+and {lean}`e'` of an orthogonal complex structure {lean}`J₀`, the matrices of an orthogonal
+transformation commuting with {lean}`J₀` in the two frames have the same determinant, as a point of
+the unit circle. -/
 theorem detCircle_centralizerToUnitaryGroup_eq (g : Subgroup.centralizer {J₀}) :
     Matrix.UnitaryGroup.detCircle (e.centralizerToUnitaryGroup hJ₀ h₀ h₂ g) =
       Matrix.UnitaryGroup.detCircle (e'.centralizerToUnitaryGroup hJ₀ h₀' h₂' g) := by
@@ -1315,9 +1353,10 @@ variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [CompleteS
   {g : unitary (V →L[ℝ] V)} (hg : ∀ i, (g : V →L[ℝ] V) (e i) = e' i)
 
 include hJ₀ h₀ h₂ hJ₀' h₀' h₂' hg in
-/-- **An orthogonal transformation carrying a unitary frame to a unitary frame intertwines the
-complex structures.** If `e` is a unitary frame of `J₀` and `e'` one of `J₀'`, an orthogonal
-transformation `g` with `g eᵢ = e'ᵢ` satisfies `J₀' g = g J₀`. -/
+/-- *An orthogonal transformation carrying a unitary frame to a unitary frame intertwines the
+complex structures.* If {lean}`e` is a unitary frame of {lean}`J₀` and {lean}`e'` one of
+{lean}`J₀'`, an orthogonal transformation {lean}`g` with $`g e_i = e'_i` satisfies
+$`J_0' g = g J_0`. -/
 theorem mul_eq_mul_of_forall_apply_eq : J₀' * g = g * J₀ := by
   -- Both sides send `e₀, e₁, e₂, e₃` to `e'₁, -e'₀, e'₃, -e'₂`.
   have h₁ : (J₀ : V →L[ℝ] V) (e 1) = -e 0 := by rw [← h₀, hJ₀]
@@ -1330,9 +1369,9 @@ theorem mul_eq_mul_of_forall_apply_eq : J₀' * g = g * J₀ := by
   fin_cases i <;> simp [hg, h₀, h₁, h₂, h₃, h₀', h₁', h₂', h₃']
 
 include hJ₀ h₀ h₂ hJ₀' h₀' h₂' hg in
-/-- Conjugation by an orthogonal transformation carrying a unitary frame of `J₀` to a unitary frame
-of `J₀'` carries the orthogonal transformations commuting with `J₀'` to those commuting with
-`J₀`. -/
+/-- Conjugation by an orthogonal transformation carrying a unitary frame of {lean}`J₀` to a unitary
+frame of {lean}`J₀'` carries the orthogonal transformations commuting with {lean}`J₀'` to those
+commuting with {lean}`J₀`. -/
 theorem inv_mul_mul_mem_centralizer (h' : Subgroup.centralizer {J₀'}) :
     g⁻¹ * (h' : unitary (V →L[ℝ] V)) * g ∈ Subgroup.centralizer {J₀} := by
   have hJ : J₀ = g⁻¹ * J₀' * g := by
@@ -1343,8 +1382,8 @@ theorem inv_mul_mul_mem_centralizer (h' : Subgroup.centralizer {J₀'}) :
     (Commute.conj_iff g⁻¹).2 (Subgroup.mem_centralizer_singleton_iff.1 h'.property)
 
 include hJ₀ h₀ h₂ hJ₀' h₀' h₂' hg in
-/-- An orthogonal transformation `g` carrying a unitary frame of `J₀` to a unitary frame of `J₀'`
-satisfies `g⁻¹ J₀' = J₀ g⁻¹` on vectors. -/
+/-- An orthogonal transformation {lean}`g` carrying a unitary frame of {lean}`J₀` to a unitary frame
+of {lean}`J₀'` satisfies $`g^{-1} J_0' = J_0 g^{-1}` on vectors. -/
 theorem inv_apply_apply_eq_apply_inv_apply (v : V) :
     ((g⁻¹ : unitary (V →L[ℝ] V)) : V →L[ℝ] V) ((J₀' : V →L[ℝ] V) v) =
       (J₀ : V →L[ℝ] V) (((g⁻¹ : unitary (V →L[ℝ] V)) : V →L[ℝ] V) v) := by
@@ -1354,19 +1393,20 @@ theorem inv_apply_apply_eq_apply_inv_apply (v : V) :
   exact congrArg (fun u : unitary (V →L[ℝ] V) ↦ (u : V →L[ℝ] V) v) hJ
 
 include hJ₀ h₀ h₂ hJ₀' h₀' h₂' hg in
-/-- Conjugation by an orthogonal transformation carrying a unitary frame of `J₀` to a unitary frame
-of `J₀'` carries the orthogonal transformations commuting with `J₀` to those commuting with
-`J₀'`. -/
+/-- Conjugation by an orthogonal transformation carrying a unitary frame of {lean}`J₀` to a unitary
+frame of {lean}`J₀'` carries the orthogonal transformations commuting with {lean}`J₀` to those
+commuting with {lean}`J₀'`. -/
 theorem mul_mul_inv_mem_centralizer (h : Subgroup.centralizer {J₀}) :
     g * (h : unitary (V →L[ℝ] V)) * g⁻¹ ∈ Subgroup.centralizer {J₀'} := by
   simpa only [inv_inv] using e'.inv_mul_mul_mem_centralizer hJ₀' h₀' h₂' e hJ₀ h₀ h₂
     (Unitary.inv_apply_eq_of_forall_apply_eq hg) h
 
 include hg in
-/-- **Conjugating by a change of unitary frames preserves the unitary matrices.** If `e` is a
-unitary frame of `J₀`, `e'` one of `J₀'`, and `g` an orthogonal transformation with `g eᵢ = e'ᵢ`,
-then the matrix of `g⁻¹ h' g` in the frame `e` is the matrix of `h'` in the frame `e'`, for every
-orthogonal transformation `h'` commuting with `J₀'`. -/
+/-- *Conjugating by a change of unitary frames preserves the unitary matrices.* If {lean}`e` is a
+unitary frame of {lean}`J₀`, {lean}`e'` one of {lean}`J₀'`, and {lean}`g` an orthogonal
+transformation with $`g e_i = e'_i`, then the matrix of $`g^{-1} h' g` in the frame {lean}`e` is the
+matrix of {lean}`h'` in the frame {lean}`e'`, for every orthogonal transformation {lean}`h'`
+commuting with {lean}`J₀'`. -/
 theorem centralizerToUnitaryGroup_inv_mul_mul (h' : Subgroup.centralizer {J₀'}) :
     e.centralizerToUnitaryGroup hJ₀ h₀ h₂
         ⟨g⁻¹ * (h' : unitary (V →L[ℝ] V)) * g,

@@ -7,73 +7,89 @@ module
 
 public import TauCeti.Geometry.Symplectic.Cotangent.Bundle.LeftTrivialization
 import TauCeti.Geometry.Manifold.MFDeriv.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The induced form on `G × N`
+# The induced form on $`G \times N`
 
-Let `G` be a real Lie group with Lie algebra `𝔤`, let `N` be a manifold carrying a two-form `σ`,
-and let `f : N → 𝔤*` be a smooth map. Write `θ_g = d(L_{g⁻¹})_g` for the left Maurer–Cartan form.
-On the product `G × N` this file builds the one-form
+Let $`G` be a real Lie group with Lie algebra $`\mathfrak{g}`, let $`N` be a manifold carrying a
+two-form $`\sigma`, and let $`f : N \to \mathfrak{g}^*` be a smooth map. Write
+$`\theta_g = d(L_{g^{-1}})_g` for the left Maurer–Cartan form. On the product $`G \times N` this
+file builds the one-form
 
-`λ = ⟨f, θ⟩`, `λ_(g, n)(v, u) = f n (θ_g v)`
+$`\lambda = \langle f, \theta\rangle`, $`\lambda_{(g, n)}(v, u) = f(n)(\theta_g v)`
 
-(`TauCeti.CotangentBundle.inducedLiouvilleForm`), the pullback of the Liouville form of `T*G`
-along `(g, n) ↦ (g, f n)` read in the left trivialization `G × 𝔤* ≃ T*G`, and the two-form
+({forward}`TauCeti.CotangentBundle.inducedLiouvilleForm`), the pullback of the Liouville form of
+$`T\cdot G` along $`(g, n) \mapsto (g, f n)` read in the left trivialization
+$`G \times \mathfrak{g}^* \simeq T\cdot G`, and the two-form
 
-`Ω = -dλ + pr₂^* σ`
+$`\Omega = -d\lambda + \operatorname{pr}_2^* \sigma`
 
-(`TauCeti.CotangentBundle.inducedForm`). This is the two-form of *symplectic induction*: when a
-closed subgroup `H` of `G` acts on `(N, σ)` with moment map given by the restriction of `f` to the
-Lie algebra `𝔥` of `H`, the form `Ω` is basic for the action `h • (g, n) = (g h⁻¹, h • n)` and
-descends to the balanced product `G ×_H N`, on which `G` acts by left multiplication with moment
-map `[g, n] ↦ Ad*_g (f n)`. With `N = 𝔪* × V` and `f (η, v) = ν + η + μ_V v`, for a splitting
-`𝔤 = 𝔥 ⊕ 𝔪 ⊕ 𝔮` and the symplectic slice `V` with its quadratic moment map `μ_V`, it is the form of
-the Marle–Guillemin–Sternberg local model `G ×_H (𝔪* × V)` of a Hamiltonian action near an
-orbit. With `H` trivial, `N = 𝔤*` and `f = id` it is the canonical form of `T*G`
-(`TauCeti.CotangentBundle.inducedForm_id_zero`).
+({forward}`TauCeti.CotangentBundle.inducedForm`). This is the two-form of _symplectic induction_:
+when a closed subgroup $`H` of $`G` acts on $`(N, \sigma)` with moment map given by the restriction
+of $`f` to the Lie algebra $`\mathfrak{h}` of $`H`, the form $`\Omega` is basic for the action
+$`h \cdot (g, n) = (g h^{-1}, h \cdot n)` and descends to the balanced product $`G \times_H N`, on
+which $`G` acts by left multiplication with moment map
+$`[g, n] \mapsto \operatorname{Ad}^*_g (f(n))`. With $`N = \mathfrak{m}^* \times V` and
+$`f (\eta, v) = \nu + \eta + \mu_V v`, for a splitting
+$`\mathfrak{g} = \mathfrak{h} \oplus \mathfrak{m} \oplus \mathfrak{q}` and the symplectic slice $`V`
+with its quadratic moment map $`\mu_V`, it is the form of the Marle–Guillemin–Sternberg local model
+$`G \times_H (\mathfrak{m}^* \times V)` of a Hamiltonian action near an orbit. With $`H` trivial,
+$`N = \mathfrak{g}^*` and $`f = \operatorname{id}` it is the canonical form of $`T\cdot G`
+({forward}`TauCeti.CotangentBundle.inducedForm_id_zero`).
 
-The statements here are made on `G × N` itself. The descent of `Ω` and of the moment map to the
-balanced product `G ×_H N` is
-`TauCeti.Geometry.Symplectic.Cotangent.Bundle.Induced.BalancedProduct`.
+The statements here are made on $`G \times N` itself. The descent of $`\Omega` and of the moment map
+to the balanced product $`G \times_H N` is
+{module -checked}`TauCeti.Geometry.Symplectic.Cotangent.Bundle.Induced.BalancedProduct`.
 
-* **The formula.** `Ω` pairs `(v, u)` and `(w, u')` at `(g, n)` to
-  `df_n u' (θ v) - df_n u (θ w) + f n ⁅θ v, θ w⁆ + σ(u, u')`
-  (`TauCeti.CotangentBundle.eval₂_inducedForm`); at `g = 1`, where `θ` is the identity, it is
-  `df_n u' v - df_n u w + f n ⁅v, w⁆ + σ(u, u')`
-  (`TauCeti.CotangentBundle.eval₂_inducedForm_one`).
-* **Closedness.** `Ω` is closed when `σ` is (`TauCeti.CotangentBundle.isClosed_inducedForm`).
-* **Invariance.** Left translations of the `G`-factor preserve `λ` and `Ω`
-  (`TauCeti.CotangentBundle.mpullback_prodMap_mul_left_inducedForm`). Right translation by `k`
-  together with a map `φ` of `N` preserves them as soon as `f (φ n) = f n ∘ Ad_k` and, for `Ω`,
-  `φ^* σ = σ` (`TauCeti.CotangentBundle.mpullback_prodMap_mul_right_inducedForm`). For the action
-  of `H` this is the case `k = h⁻¹`, `φ = (h • ·)`, where the condition on `f` is its
-  equivariance `f (h • n) = Ad*_h (f n)`.
-* **Vertical vectors.** Let `v` be a tangent vector at `(g, n)` with first component `ξ^L(g)`,
-  the value of the left-invariant vector field of `ξ ∈ 𝔤`. If its second component `u` satisfies
-  `df_n u = f n ∘ ad_ξ` and `σ(u, ·) = -d(f · ξ)`, then `Ω(v, ·) = 0`
-  (`TauCeti.CotangentBundle.eval₂_inducedForm_eq_zero`). For the action of `H`, the orbit
-  direction of `ξ ∈ 𝔥` at `(g, n)` is `-(ξ^L(g), -ξ_N(n))`; the first condition on `u = -ξ_N(n)`
-  is the derivative of the equivariance of `f`, and the second is the moment map equation of `f`
-  in the direction `ξ`. The contraction of `-dλ` with the orbit direction is `-d(f · ξ)` and that
-  of `pr₂^* σ` is `+d(f · ξ)`, so they cancel. Together with the invariance this makes `Ω` basic.
-* **The moment map.** For the infinitesimal action of `𝔤` on `G × N` by the fundamental vector
-  fields of left multiplication on the first factor, `(g, n) ↦ Ad*_g (f n)` is a moment map of `Ω`
-  (`TauCeti.CotangentBundle.isMomentMap_inducedForm`). It is the pullback of the moment map of the
-  cotangent lift of left multiplication along `(g, n) ↦ (g, f n)`, and `pr₂^* σ` does not see the
-  fundamental vector fields, which are tangent to the `G`-factor.
+* *The formula.* $`\Omega` pairs $`(v, u)` and $`(w, u')` at $`(g, n)` to
+  $`df_n u'(\theta v) - df_n u(\theta w) + f(n)[\theta v, \theta w] + \sigma(u, u')`
+  ({forward}`TauCeti.CotangentBundle.eval₂_inducedForm`); at $`g = 1`, where $`\theta` is the
+  identity, it is $`df_n u' v - df_n u w + f(n)[v, w] + \sigma(u, u')`
+  ({forward}`TauCeti.CotangentBundle.eval₂_inducedForm_one`).
+* *Closedness.* $`\Omega` is closed when $`\sigma` is
+  ({forward}`TauCeti.CotangentBundle.isClosed_inducedForm`).
+* *Invariance.* Left translations of the $`G`-factor preserve $`\lambda` and $`\Omega`
+  ({forward}`TauCeti.CotangentBundle.mpullback_prodMap_mul_left_inducedForm`). Right translation by
+  $`k` together with a map $`\varphi` of $`N` preserves them as soon as
+  $`f(\varphi(n)) = f(n) \circ \operatorname{Ad}_k` and, for $`\Omega`, $`\varphi^* \sigma = \sigma`
+  ({forward}`TauCeti.CotangentBundle.mpullback_prodMap_mul_right_inducedForm`). For the action of
+  $`H` this is the case $`k = h^{-1}`, $`\varphi = (h \cdot \cdot)`, where the condition on $`f` is
+  its equivariance $`f(h \cdot n) = \operatorname{Ad}^*_h(f(n))`.
+* *Vertical vectors.* Let $`v` be a tangent vector at $`(g, n)` with first component $`\xi^L(g)`,
+  the value of the left-invariant vector field of $`\xi \in \mathfrak{g}`. If its second component
+  $`u` satisfies $`df_n u = f n \circ ad_{\xi}` and $`\sigma(u, \cdot) = -d(f \cdot \xi)`, then
+  $`\Omega(v, \cdot) = 0` ({forward}`TauCeti.CotangentBundle.eval₂_inducedForm_eq_zero`). For the
+  action of $`H`, the orbit direction of $`\xi \in \mathfrak{h}` at $`(g, n)` is
+  $`-(\xi^L(g), -\xi_N(n))`; the first condition on $`u = -\xi_N(n)` is the derivative of the
+  equivariance of $`f`, and the second is the moment map equation of $`f` in the direction $`\xi`.
+  The contraction of $`-d\lambda` with the orbit direction is $`-d(f \cdot \xi)` and that of
+  $`\operatorname{pr}_2^* \sigma` is $`+d(f \cdot \xi)`, so they cancel. Together with the
+  invariance this makes $`\Omega` basic.
+* *The moment map.* For the infinitesimal action of $`\mathfrak{g}` on $`G \times N` by the
+  fundamental vector fields of left multiplication on the first factor,
+  $`(g, n) \mapsto \operatorname{Ad}^*_g (f(n))` is a moment map of $`\Omega`
+  ({forward}`TauCeti.CotangentBundle.isMomentMap_inducedForm`). It is the pullback of the moment map
+  of the cotangent lift of left multiplication along $`(g, n) \mapsto (g, f n)`, and
+  $`\operatorname{pr}_2^* \sigma` does not see the fundamental vector fields, which are tangent to
+  the $`G`-factor.
 
 ## Main definitions
 
-* `TauCeti.CotangentBundle.inducedLiouvilleForm I G hf`: the one-form `⟨f, θ⟩` on `G × N`.
-* `TauCeti.CotangentBundle.inducedForm I G σ hf`: the two-form `-d⟨f, θ⟩ + pr₂^* σ` on `G × N`.
+* {forward}`TauCeti.CotangentBundle.inducedLiouvilleForm`: the one-form $`\langle f, \theta\rangle`
+  on $`G \times N`.
+* {forward}`TauCeti.CotangentBundle.inducedForm`: the two-form
+  $`-d\langle f, \theta\rangle + \operatorname{pr}_2^* \sigma` on $`G \times N`.
 
 ## References
 
-* C.-M. Marle, *Modèle d'action hamiltonienne d'un groupe de Lie sur une variété symplectique*,
+* C.-M. Marle, _Modèle d'action hamiltonienne d'un groupe de Lie sur une variété symplectique_,
   Rend. Sem. Mat. Univ. Politec. Torino 43 (1985), 227–251.
-* V. Guillemin, S. Sternberg, *A normal form for the moment map*, in *Differential Geometric
+* V. Guillemin, S. Sternberg, _A normal form for the moment map_, in *Differential Geometric
   Methods in Mathematical Physics*, Mathematical Physics Studies 6, Reidel, 1984, 161–175.
-* L. Bates, E. Lerman, *Proper group actions and symplectic stratified spaces*, Pacific J. Math.
+* L. Bates, E. Lerman, _Proper group actions and symplectic stratified spaces_, Pacific J. Math.
   181 (1997), 201–229, §2 (the local model and its moment map for a proper action).
 * D. Kazhdan, B. Kostant, S. Sternberg, *Hamiltonian group actions and dynamical systems of
   Calogero type*, Comm. Pure Appl. Math. 31 (1978), 481–507 (symplectic induction).
@@ -97,29 +113,30 @@ variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSp
   {IN : ModelWithCorners ℝ EN HN} {N : Type*} [TopologicalSpace N] [ChartedSpace HN N]
   [IsManifold IN ∞ N] {f : N → E →L[ℝ] ℝ}
 
-/-! ### The one-form `⟨f, θ⟩` -/
+/-! ### The one-form $`\langle f, \theta\rangle` -/
 
 variable (I G) in
-/-- The **induced Liouville form** `⟨f, θ⟩` on `G × N` of a smooth map `f : N → 𝔤*`: the pullback
-of the Liouville form of `T*G` along `(g, n) ↦ (g, f n)`, read in the left trivialization
-`G × 𝔤* ≃ T*G`. It sends a tangent vector `(v, u)` at `(g, n)` to `f n (d(L_{g⁻¹})_g v)`
-(`TauCeti.CotangentBundle.inducedLiouvilleForm_apply`). -/
+/-- The *induced Liouville form* $`\langle f, \theta\rangle` on $`G \times N` of a smooth map
+$`f : N \to \mathfrak{g}^*`: the pullback of the Liouville form of $`T\cdot G` along
+$`(g, n) \mapsto (g, f n)`, read in the left trivialization
+$`G \times \mathfrak{g}^* \simeq T\cdot G`. It sends a tangent vector $`(v, u)` at $`(g, n)` to
+$`f n (d(L_{g^{-1}})_g v)` ({forward}`TauCeti.CotangentBundle.inducedLiouvilleForm_apply`). -/
 def inducedLiouvilleForm (hf : ContMDiff IN 𝓘(ℝ, E →L[ℝ] ℝ) ∞ f) :
     SmoothForm (I.prod IN) (G × N) ℝ 1 :=
   SmoothForm.mpullback (Prod.map id f) (contMDiff_id.prodMap hf)
     (SmoothForm.mpullback (leftTrivialization I G) (leftTrivialization I G).contMDiff
       (liouvilleForm I G))
 
-/-- The induced Liouville form is the pullback of the left-trivialized Liouville form of `T*G`
-along `(g, n) ↦ (g, f n)`. -/
+/-- The induced Liouville form is the pullback of the left-trivialized Liouville form of $`T\cdot G`
+along $`(g, n) \mapsto (g, f n)`. -/
 theorem inducedLiouvilleForm_def (hf : ContMDiff IN 𝓘(ℝ, E →L[ℝ] ℝ) ∞ f) :
     inducedLiouvilleForm I G hf = SmoothForm.mpullback (Prod.map id f) (contMDiff_id.prodMap hf)
       (SmoothForm.mpullback (leftTrivialization I G) (leftTrivialization I G).contMDiff
         (liouvilleForm I G)) :=
   (rfl)
 
-/-- The induced Liouville form sends a tangent vector `(v, u)` at `(g, n)` to
-`f n (d(L_{g⁻¹})_g v)`. -/
+/-- The induced Liouville form sends a tangent vector $`(v, u)` at $`(g, n)` to
+$`f n (d(L_{g^{-1}})_g v)`. -/
 theorem inducedLiouvilleForm_apply (hf : ContMDiff IN 𝓘(ℝ, E →L[ℝ] ℝ) ∞ f) (p : G × N)
     (v : Fin 1 → TangentSpace (I.prod IN) p) :
     (inducedLiouvilleForm I G hf).val p v = f p.2 (mfderiv I I (p.1⁻¹ * ·) p.1 (v 0).1) := by
@@ -129,16 +146,16 @@ theorem inducedLiouvilleForm_apply (hf : ContMDiff IN 𝓘(ℝ, E →L[ℝ] ℝ)
   -- `Prod.map id f p = (p.1, f p.2)` definitionally.
   rfl
 
-/-- On a tangent vector whose `G`-component is the value `ξ^L(g)` of the left-invariant vector
-field of `ξ`, the induced Liouville form takes the value `f n ξ`. -/
+/-- On a tangent vector whose {lean}`G`-component is the value $`\xi^L(g)` of the left-invariant
+vector field of {lean}`ξ`, the induced Liouville form takes the value $`f n \xi`. -/
 theorem inducedLiouvilleForm_apply_of_fst_eq (hf : ContMDiff IN 𝓘(ℝ, E →L[ℝ] ℝ) ∞ f)
     (p : G × N) {v : Fin 1 → TangentSpace (I.prod IN) p} {ξ : GroupLieAlgebra I G}
     (hv : (v 0).1 = mulInvariantVectorField ξ p.1) :
     (inducedLiouvilleForm I G hf).val p v = f p.2 ξ := by
   rw [inducedLiouvilleForm_apply, hv, mfderiv_inv_mul_mulInvariantVectorField]
 
-/-- **Left invariance of the induced Liouville form.** Left translation of the `G`-factor
-preserves `⟨f, θ⟩`. -/
+/-- *Left invariance of the induced Liouville form.* Left translation of the {lean}`G`-factor
+preserves $`\langle f, \theta\rangle`. -/
 @[simp]
 theorem mpullback_prodMap_mul_left_inducedLiouvilleForm (hf : ContMDiff IN 𝓘(ℝ, E →L[ℝ] ℝ) ∞ f)
     (k : G) :
@@ -154,8 +171,9 @@ theorem mpullback_prodMap_mul_left_inducedLiouvilleForm (hf : ContMDiff IN 𝓘(
   rw [mfderiv_prodMap_apply_fst mdifferentiableAt_id, ← hξ,
     mfderiv_mul_left_mulInvariantVectorField, Prod.map_fst]
 
-/-- **Right translation of the induced Liouville form.** Right translation of the `G`-factor by
-`k`, together with a map `φ` of `N` such that `f (φ n) = f n ∘ Ad_k`, preserves `⟨f, θ⟩`. -/
+/-- *Right translation of the induced Liouville form.* Right translation of the {lean}`G`-factor by
+{lean}`k`, together with a map {lean}`φ` of {lean}`N` such that
+$`f(\varphi(n)) = f(n) \circ \operatorname{Ad}_k`, preserves $`\langle f, \theta\rangle`. -/
 theorem mpullback_prodMap_mul_right_inducedLiouvilleForm
     (hf : ContMDiff IN 𝓘(ℝ, E →L[ℝ] ℝ) ∞ f) (k : G) {φ : N → N} (hφ : ContMDiff IN IN ∞ φ)
     (hfφ : ∀ n, f (φ n) = f n ∘L Lie.adjointContinuousLinearMap (I := I) k) :
@@ -175,14 +193,16 @@ theorem mpullback_prodMap_mul_right_inducedLiouvilleForm
   · rw [mfderiv_prodMap_apply_fst ((hφ p.2).mdifferentiableAt (by simp)), ← hξ,
       Lie.mfderiv_mul_right_mulInvariantVectorField, Prod.map_fst]
 
-/-! ### The two-form `-d⟨f, θ⟩ + pr₂^* σ` -/
+/-! ### The two-form $`-d\langle f, \theta\rangle + \operatorname{pr}_2^* \sigma` -/
 
 variable (I G) in
-/-- The **induced form** `Ω = -d⟨f, θ⟩ + pr₂^* σ` on `G × N` of a two-form `σ` on `N` and a smooth
-map `f : N → 𝔤*`. It pairs `(v, u)` and `(w, u')` at `(g, n)` to
-`df_n u' (θ v) - df_n u (θ w) + f n ⁅θ v, θ w⁆ + σ(u, u')`, where `θ = d(L_{g⁻¹})_g`
-(`TauCeti.CotangentBundle.eval₂_inducedForm`). For a subgroup `H` acting on `(N, σ)` with moment
-map the restriction of `f`, it is the form of symplectic induction from `H` to `G`. -/
+/-- The *induced form* $`\Omega = -d\langle f, \theta\rangle + \operatorname{pr}_2^* \sigma` on
+$`G \times N` of a two-form {lean}`σ` on {lean}`N` and a smooth map $`f : N \to \mathfrak{g}^*`. It
+pairs $`(v, u)` and $`(w, u')` at $`(g, n)` to
+$`df_n u'(\theta v) - df_n u(\theta w) + f(n)[\theta v, \theta w] + \sigma(u, u')`, where
+$`\theta = d(L_{g^{-1}})_g` ({forward}`TauCeti.CotangentBundle.eval₂_inducedForm`). For a subgroup
+{lean}`H` acting on $`(N, \sigma)` with moment map the restriction of {lean}`f`, it is the form of
+symplectic induction from {lean}`H` to {lean}`G`. -/
 def inducedForm (σ : SmoothTwoForm IN N) (hf : ContMDiff IN 𝓘(ℝ, E →L[ℝ] ℝ) ∞ f) :
     SmoothTwoForm (I.prod IN) (G × N) :=
   -mextDerivₗ (I.prod IN) 1 (inducedLiouvilleForm I G hf) +
@@ -190,14 +210,14 @@ def inducedForm (σ : SmoothTwoForm IN N) (hf : ContMDiff IN 𝓘(ℝ, E →L[�
 
 variable {σ : SmoothTwoForm IN N}
 
-/-- The induced form is `-d⟨f, θ⟩ + pr₂^* σ`. -/
+/-- The induced form is $`-d\langle f, \theta\rangle + \operatorname{pr}_2^* \sigma`. -/
 theorem inducedForm_def (hf : ContMDiff IN 𝓘(ℝ, E →L[ℝ] ℝ) ∞ f) :
     inducedForm I G σ hf = -mextDerivₗ (I.prod IN) 1 (inducedLiouvilleForm I G hf) +
       SmoothForm.mpullback Prod.snd contMDiff_snd σ :=
   (rfl)
 
-/-- `-d⟨f, θ⟩` is the pullback of the canonical symplectic form of `T*G` along
-`(g, n) ↦ (g, f n)`, read in the left trivialization. -/
+/-- $`-d\langle f, \theta\rangle` is the pullback of the canonical symplectic form of $`T\cdot G`
+along $`(g, n) \mapsto (g, f n)`, read in the left trivialization. -/
 theorem neg_mextDerivₗ_inducedLiouvilleForm (hf : ContMDiff IN 𝓘(ℝ, E →L[ℝ] ℝ) ∞ f) :
     -mextDerivₗ (I.prod IN) 1 (inducedLiouvilleForm I G hf) =
       SmoothForm.mpullback (Prod.map id f) (contMDiff_id.prodMap hf)
@@ -206,13 +226,13 @@ theorem neg_mextDerivₗ_inducedLiouvilleForm (hf : ContMDiff IN 𝓘(ℝ, E →
   rw [inducedLiouvilleForm_def, SmoothForm.mextDerivₗ_mpullback, SmoothForm.mextDerivₗ_mpullback,
     ← map_neg, ← map_neg, symplecticForm_eq_neg_mextDerivₗ]
 
-/-- **The induced form is closed** when `σ` is. -/
+/-- *The induced form is closed* when {lean}`σ` is. -/
 theorem isClosed_inducedForm (hf : ContMDiff IN 𝓘(ℝ, E →L[ℝ] ℝ) ∞ f) (hσ : σ.IsClosed) :
     (inducedForm I G σ hf).IsClosed :=
   (SmoothForm.isClosed_mextDerivₗ _).neg.add (hσ.mpullback _ _)
 
-/-- **Left invariance of the induced form.** Left translation of the `G`-factor preserves
-`-d⟨f, θ⟩ + pr₂^* σ`. -/
+/-- *Left invariance of the induced form.* Left translation of the {lean}`G`-factor preserves
+$`-d\langle f, \theta\rangle + \operatorname{pr}_2^* \sigma`. -/
 @[simp]
 theorem mpullback_prodMap_mul_left_inducedForm (hf : ContMDiff IN 𝓘(ℝ, E →L[ℝ] ℝ) ∞ f) (k : G) :
     SmoothForm.mpullback (Prod.map (k * ·) id) (contMDiff_mul_left.prodMap contMDiff_id)
@@ -221,9 +241,10 @@ theorem mpullback_prodMap_mul_left_inducedForm (hf : ContMDiff IN 𝓘(ℝ, E �
     mpullback_prodMap_mul_left_inducedLiouvilleForm, SmoothForm.mpullback_mpullback,
     SmoothForm.mpullback_congr _ contMDiff_snd ((Prod.map_snd' _ _).trans (Function.id_comp _))]
 
-/-- **Right translation of the induced form.** Right translation of the `G`-factor by `k`, together
-with a map `φ` of `N` preserving `σ` with `f (φ n) = f n ∘ Ad_k`, preserves
-`-d⟨f, θ⟩ + pr₂^* σ`. -/
+/-- *Right translation of the induced form.* Right translation of the {lean}`G`-factor by {lean}`k`,
+together with a map {lean}`φ` of {lean}`N` preserving {lean}`σ` with
+$`f(\varphi(n)) = f(n) \circ \operatorname{Ad}_k`, preserves
+$`-d\langle f, \theta\rangle + \operatorname{pr}_2^* \sigma`. -/
 theorem mpullback_prodMap_mul_right_inducedForm (hf : ContMDiff IN 𝓘(ℝ, E →L[ℝ] ℝ) ∞ f) (k : G)
     {φ : N → N} (hφ : ContMDiff IN IN ∞ φ)
     (hfφ : ∀ n, f (φ n) = f n ∘L Lie.adjointContinuousLinearMap (I := I) k)
@@ -235,11 +256,11 @@ theorem mpullback_prodMap_mul_right_inducedForm (hf : ContMDiff IN 𝓘(ℝ, E �
   conv_rhs => rw [← hσφ, SmoothForm.mpullback_mpullback]
   rw [SmoothForm.mpullback_congr _ (hφ.comp contMDiff_snd) (Prod.map_snd' _ _)]
 
-/-! ### The cotangent bundle of `G` -/
+/-! ### The cotangent bundle of $`G` -/
 
-/-- **The cotangent bundle as an induced space.** For `N = 𝔤*`, `f = id` and `σ = 0`, the induced
-form is the canonical symplectic form of `T*G` read in the left trivialization: the induced space
-from the trivial subgroup. -/
+/-- *The cotangent bundle as an induced space.* For $`N = \mathfrak{g}^*`, $`f = \operatorname{id}`
+and $`\sigma = 0`, the induced form is the canonical symplectic form of $`T\cdot G` read in the left
+trivialization: the induced space from the trivial subgroup. -/
 theorem inducedForm_id_zero :
     inducedForm I G (0 : SmoothTwoForm 𝓘(ℝ, E →L[ℝ] ℝ) (E →L[ℝ] ℝ)) contMDiff_id =
       SmoothForm.mpullback (leftTrivialization I G) (leftTrivialization I G).contMDiff
@@ -250,9 +271,10 @@ theorem inducedForm_id_zero :
 
 variable [CompleteSpace E]
 
-/-- **The induced form in coordinates.** At `(g, n)` it pairs `(v, u)` and `(w, u')` to
-`df_n u' (θ v) - df_n u (θ w) + f n ⁅θ v, θ w⁆ + σ(u, u')`, where `θ = d(L_{g⁻¹})_g`: the
-left-trivialized canonical form of `T*G` pulled back along `(g, n) ↦ (g, f n)`, plus `σ`. -/
+/-- *The induced form in coordinates.* At $`(g, n)` it pairs $`(v, u)` and $`(w, u')` to
+$`df_n u'(\theta v) - df_n u(\theta w) + f(n)[\theta v, \theta w] + \sigma(u, u')`, where
+$`\theta = d(L_{g^{-1}})_g`: the left-trivialized canonical form of $`T\cdot G` pulled back along
+$`(g, n) \mapsto (g, f n)`, plus {lean}`σ`. -/
 theorem eval₂_inducedForm (hf : ContMDiff IN 𝓘(ℝ, E →L[ℝ] ℝ) ∞ f) (p : G × N)
     (v w : TangentSpace (I.prod IN) p) :
     (inducedForm I G σ hf).eval₂ p v w =
@@ -265,8 +287,9 @@ theorem eval₂_inducedForm (hf : ContMDiff IN 𝓘(ℝ, E →L[ℝ] ℝ) ∞ f)
     eval₂_mpullback_prodMap_leftTrivialization_symplecticForm hf, SmoothForm.eval₂_mpullback_snd,
     tangentSpaceProdEquiv_apply, tangentSpaceProdEquiv_apply]
 
-/-- **The induced form at the identity.** At `(1, n)` the Maurer–Cartan form is the identity, and
-the induced form pairs `(v, u)` and `(w, u')` to `df_n u' v - df_n u w + f n ⁅v, w⁆ + σ(u, u')`. -/
+/-- *The induced form at the identity.* At $`(1, n)` the Maurer–Cartan form is the identity, and the
+induced form pairs $`(v, u)` and $`(w, u')` to $`df_n u' v - df_n u w + f(n)[v, w] + \sigma(u, u')`.
+-/
 theorem eval₂_inducedForm_one (hf : ContMDiff IN 𝓘(ℝ, E →L[ℝ] ℝ) ∞ f) (n : N)
     (v w : TangentSpace (I.prod IN) ((1 : G), n)) :
     (inducedForm I G σ hf).eval₂ (1, n) v w =
@@ -275,11 +298,12 @@ theorem eval₂_inducedForm_one (hf : ContMDiff IN 𝓘(ℝ, E →L[ℝ] ℝ) �
         σ.eval₂ n v.2 w.2 := by
   rw [eval₂_inducedForm hf, mfderiv_one_inv_mul_apply v.1, mfderiv_one_inv_mul_apply w.1]
 
-/-- **Vertical vectors lie in the kernel of the induced form.** Let `v` be a tangent vector at
-`(g, n)` whose `G`-component is the value `ξ^L(g)` of the left-invariant vector field of `ξ ∈ 𝔤`,
-and whose `N`-component `u` satisfies `df_n u = f n ∘ ad_ξ` and `σ(u, ·) = -d(f · ξ)`. Then
-`Ω(v, w) = 0` for every `w`. For a subgroup `H` acting on `(N, σ)`, with `f` equivariant and
-restricting to a moment map on `𝔥`, the orbit directions of `h • (g, n) = (g h⁻¹, h • n)` are such
+/-- *Vertical vectors lie in the kernel of the induced form.* Let {lean}`v` be a tangent vector at
+$`(g, n)` whose {lean}`G`-component is the value $`\xi^L(g)` of the left-invariant vector field of
+$`\xi \in \mathfrak{g}`, and whose {lean}`N`-component $`u` satisfies $`df_n u = f n \circ ad_{\xi}`
+and $`\sigma(u, \cdot) = -d(f \cdot \xi)`. Then $`\Omega(v, w) = 0` for every {lean}`w`. For a
+subgroup {lean}`H` acting on $`(N, \sigma)`, with {lean}`f` equivariant and restricting to a moment
+map on $`\mathfrak{h}`, the orbit directions of $`h \cdot (g, n) = (g h^{-1}, h \cdot n)` are such
 vectors. -/
 theorem eval₂_inducedForm_eq_zero (hf : ContMDiff IN 𝓘(ℝ, E →L[ℝ] ℝ) ∞ f) {p : G × N}
     {v : TangentSpace (I.prod IN) p} {ξ : GroupLieAlgebra I G}
@@ -299,9 +323,10 @@ variable [CompleteSpace EN]
 
 variable [FiniteDimensional ℝ E] [I.Boundaryless] [T2Space G]
 
-/-- **The moment map of the induced form.** For the infinitesimal action of `𝔤` on `G × N` by the
-fundamental vector fields of left multiplication on the `G`-factor, `(g, n) ↦ Ad*_g (f n)` is a
-moment map of `-d⟨f, θ⟩ + pr₂^* σ`. -/
+/-- *The moment map of the induced form.* For the infinitesimal action of $`\mathfrak{g}` on
+$`G \times N` by the fundamental vector fields of left multiplication on the {lean}`G`-factor,
+$`(g, n) \mapsto \operatorname{Ad}^*_g (f(n))` is a moment map of
+$`-d\langle f, \theta\rangle + \operatorname{pr}_2^* \sigma`. -/
 theorem isMomentMap_inducedForm (hf : ContMDiff IN 𝓘(ℝ, E →L[ℝ] ℝ) ∞ f) :
     (inducedForm I G σ hf).IsMomentMap ((InfinitesimalAction.fundamental I G I G).prod
       (0 : InfinitesimalAction (GroupLieAlgebra I G) IN N))

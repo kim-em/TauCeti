@@ -10,65 +10,74 @@ public import TauCeti.Geometry.Symplectic.Cotangent.Bundle.ActionAngle.Basic
 public import TauCeti.Geometry.Symplectic.Cotangent.Bundle.Lift
 
 import TauCeti.Geometry.Manifold.MFDeriv.Pi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Changing the period of action–angle coordinates
 
-Let `p, q > 0`. The cotangent bundle of the torus `ι → AddCircle p` carries action–angle
-coordinates: a covector `ξ = ∑ j, I_j dθ_j` over `[θ]` has angles `θ` defined modulo `p ℤ^ι` and
-actions `I_j = ξ(e_j)` (`TauCeti.CotangentBundle.actionAngleCover`,
-`TauCeti.CotangentBundle.torusActions`), and the canonical symplectic form is
-`ω = ∑ j, dθ_j ∧ dI_j`. The angles of Arnold's theorem have period `2π`; other conventions use
-period `1` or a general period `p`. This file converts between them.
+Let $`p, q > 0`. The cotangent bundle of the torus $`\iota \to \operatorname{AddCircle}(p)` carries
+action–angle coordinates: a covector $`\xi = \sum_j I_j \, d\theta_j` over $`[\theta]` has angles
+$`\theta` defined modulo $`p \mathbb{Z}^{\iota}` and actions $`I_j = \xi(e_j)`
+({name}`TauCeti.CotangentBundle.actionAngleCover`, {name}`TauCeti.CotangentBundle.torusActions`),
+and the canonical symplectic form is $`\omega = \sum_j d\theta_j \wedge dI_j`. The angles of
+Arnold's theorem have period $`2\pi`; other conventions use period $`1` or a general period $`p`.
+This file converts between them.
 
-The rescaling `[t]_p ↦ [(q / p) t]_q` of each circle (`AddCircle.diffeomorphAddCircle`) is a
-diffeomorphism of tori `ι → AddCircle p ≃ ι → AddCircle q`, and its cotangent lift
-`TauCeti.CotangentBundle.actionAngleRescale p q` identifies the two cotangent bundles. Since the
-rescaling multiplies tangent vectors by `q / p`, its cotangent lift multiplies covectors by
-`p / q`:
+The rescaling $`[t]_p \mapsto [(q / p) t]_q` of each circle ({name}`AddCircle.diffeomorphAddCircle`)
+is a diffeomorphism of tori
+$`(\iota \to \operatorname{AddCircle}(p)) \simeq (\iota \to \operatorname{AddCircle}(q))`, and its
+cotangent lift {forward}`TauCeti.CotangentBundle.actionAngleRescale` of $`p` and $`q` identifies the
+two cotangent bundles. Since the rescaling multiplies tangent vectors by $`q / p`, its cotangent
+lift multiplies covectors by $`p / q`:
 
-* it sends a covector `ξ` over `θ` to the covector `v ↦ ξ((p / q) v)` over the rescaled point
-  (`TauCeti.CotangentBundle.actionAngleRescale_snd_apply`), so it multiplies the actions by
-  `p / q` (`TauCeti.CotangentBundle.torusActions_actionAngleRescale`);
-* in action–angle coordinates it is `(θ, I) ↦ ((q / p) θ, (p / q) I)`
-  (`TauCeti.CotangentBundle.actionAngleRescale_actionAngleCover`), with the corresponding
+* it sends a covector $`\xi` over $`\theta` to the covector $`v \mapsto \xi((p / q) v)` over the
+  rescaled point ({forward}`TauCeti.CotangentBundle.actionAngleRescale_snd_apply`), so it multiplies
+  the actions by $`p / q` ({forward}`TauCeti.CotangentBundle.torusActions_actionAngleRescale`);
+* in action–angle coordinates it is $`(\theta, I) \mapsto ((q / p) \theta, (p / q) I)`
+  ({forward}`TauCeti.CotangentBundle.actionAngleRescale_actionAngleCover`), with the corresponding
   rescaling of tangent vectors
-  (`TauCeti.CotangentBundle.mfderiv_actionAngleRescale_mfderiv_actionAngleCover`);
-* like every cotangent lift it preserves the Liouville form `∑ j, I_j dθ_j` and the canonical
-  symplectic form `∑ j, dθ_j ∧ dI_j`
-  (`TauCeti.CotangentBundle.mpullback_actionAngleRescale_liouvilleForm`,
-  `TauCeti.CotangentBundle.mpullback_actionAngleRescale_symplecticForm`): the factors `q / p` and
-  `p / q` cancel;
-* it carries the covectors whose actions lie in a set `D` onto those whose actions lie in
-  `(p / q) • D` (`TauCeti.CotangentBundle.image_actionAngleRescale_setOf_torusActions_mem`).
+  ({forward}`TauCeti.CotangentBundle.mfderiv_actionAngleRescale_mfderiv_actionAngleCover`);
+* like every cotangent lift it preserves the Liouville form $`\sum_j I_j \, d\theta_j` and the
+  canonical symplectic form $`\sum_j d\theta_j \wedge dI_j`
+  ({forward}`TauCeti.CotangentBundle.mpullback_actionAngleRescale_liouvilleForm`,
+  {forward}`TauCeti.CotangentBundle.mpullback_actionAngleRescale_symplecticForm`): the factors
+  $`q / p` and $`p / q` cancel;
+* it carries the covectors whose actions lie in a set $`D` onto those whose actions lie in
+  $`(p / q) \cdot D`
+  ({forward}`TauCeti.CotangentBundle.image_actionAngleRescale_setOf_torusActions_mem`).
 
-For `p = 2π` it converts angles of period `2π` into angles of period `q`, multiplying the actions
-by `2π / q`. The conversions compose: rescaling from `p` to `p` is the identity, the inverse of the
-rescaling from `p` to `q` is the rescaling from `q` to `p`, and rescaling from `p` to `q` and then
-to `r` is rescaling from `p` to `r`.
+For $`p = 2\pi` it converts angles of period $`2\pi` into angles of period $`q`, multiplying the
+actions by $`2\pi / q`. The conversions compose: rescaling from $`p` to $`p` is the identity, the
+inverse of the rescaling from $`p` to $`q` is the rescaling from $`q` to $`p`, and rescaling from
+$`p` to $`q` and then to $`r` is rescaling from $`p` to $`r`.
 
 ## Main definitions
 
-* `TauCeti.CotangentBundle.actionAngleRescale p q`: the symplectomorphism
-  `T*(ι → AddCircle p) ≃ T*(ι → AddCircle q)`, the cotangent lift of the rescaling of the torus.
+* {forward}`TauCeti.CotangentBundle.actionAngleRescale` of $`p` and $`q`: the symplectomorphism
+  $`T^*(\iota \to \operatorname{AddCircle}(p)) \simeq T^*(\iota \to \operatorname{AddCircle}(q))`,
+  the cotangent lift of the rescaling of the torus.
 
 ## Main results
 
-* `TauCeti.CotangentBundle.torusActions_actionAngleRescale`: the actions are multiplied by
-  `p / q`.
-* `TauCeti.CotangentBundle.actionAngleRescale_actionAngleCover`: in action–angle coordinates the
-  conversion is `(θ, I) ↦ ((q / p) θ, (p / q) I)`.
-* `TauCeti.CotangentBundle.mpullback_actionAngleRescale_symplecticForm`: the conversion is a
-  symplectomorphism.
-* `TauCeti.CotangentBundle.actionAngleRescale_self`,
-  `TauCeti.CotangentBundle.actionAngleRescale_symm`,
-  `TauCeti.CotangentBundle.actionAngleRescale_trans`: the identity, inverse and composition laws.
+* {forward}`TauCeti.CotangentBundle.torusActions_actionAngleRescale`: the actions are multiplied by
+  $`p / q`.
+* {forward}`TauCeti.CotangentBundle.actionAngleRescale_actionAngleCover`: in action–angle
+  coordinates the conversion is $`(\theta, I) \mapsto ((q / p) \theta, (p / q) I)`.
+* {forward}`TauCeti.CotangentBundle.mpullback_actionAngleRescale_symplecticForm`: the conversion is
+  a symplectomorphism.
+* {forward}`TauCeti.CotangentBundle.actionAngleRescale_self`,
+  {forward}`TauCeti.CotangentBundle.actionAngleRescale_symm`,
+  {forward}`TauCeti.CotangentBundle.actionAngleRescale_trans`: the identity, inverse and composition
+  laws.
 
 ## References
 
-* V. I. Arnold, *Mathematical Methods of Classical Mechanics*, 2nd ed., Graduate Texts in
-  Mathematics 60, Springer, 1989, Section 50 (action–angle variables, with angles of period `2π`).
-* A. Cannas da Silva, *Lectures on Symplectic Geometry*, Lecture Notes in Mathematics 1764,
+* V. I. Arnold, _Mathematical Methods of Classical Mechanics_, 2nd ed., Graduate Texts in
+  Mathematics 60, Springer, 1989, Section 50 (action–angle variables, with angles of period
+  $`2\pi`).
+* A. Cannas da Silva, _Lectures on Symplectic Geometry_, Lecture Notes in Mathematics 1764,
   Springer, 2001, Section 18.4.
 -/
 
@@ -85,10 +94,11 @@ namespace CotangentBundle
 
 variable (p q r : ℝ) [Fact (0 < p)] [Fact (0 < q)] [Fact (0 < r)] {ι : Type*} [Fintype ι]
 
-/-- The **change of period of action–angle coordinates**: the cotangent lift
-`T*(ι → AddCircle p) ≃ T*(ι → AddCircle q)` of the rescaling `[t]_p ↦ [(q / p) t]_q` of every
-circle factor of the torus. In action–angle coordinates it is `(θ, I) ↦ ((q / p) θ, (p / q) I)`
-(`TauCeti.CotangentBundle.actionAngleRescale_actionAngleCover`). -/
+/-- The *change of period of action–angle coordinates*: the cotangent lift
+$`T^*(\iota \to \operatorname{AddCircle}(p)) \simeq T^*(\iota \to \operatorname{AddCircle}(q))` of
+the rescaling $`[t]_p \mapsto [(q / p) t]_q` of every circle factor of the torus. In action–angle
+coordinates it is $`(\theta, I) \mapsto ((q / p) \theta, (p / q) I)`
+({forward}`TauCeti.CotangentBundle.actionAngleRescale_actionAngleCover`). -/
 def actionAngleRescale :
     CotangentBundle (ModelWithCorners.pi fun _ : ι ↦ 𝓘(ℝ)) (ι → AddCircle p) ≃ₘ⟮
       (ModelWithCorners.pi fun _ : ι ↦ 𝓘(ℝ)).prod 𝓘(ℝ, (ι → ℝ) →L[ℝ] ℝ),
@@ -109,8 +119,8 @@ theorem proj_actionAngleRescale
     (actionAngleRescale p q z).proj = fun i ↦ AddCircle.diffeomorphAddCircle p q ∞ (z.proj i) :=
   (Diffeomorph.proj_cotangent _ z).trans (funext fun i ↦ Diffeomorph.piCongrRight_apply _ _ i)
 
-/-- The change of period sends a covector `ξ` to the covector `v ↦ ξ((p / q) v)`: the rescaling
-of the torus multiplies tangent vectors by `q / p`. -/
+/-- The change of period sends a covector $`\xi` to the covector $`v \mapsto \xi((p / q) v)`: the
+rescaling of the torus multiplies tangent vectors by $`q / p`. -/
 @[simp]
 theorem actionAngleRescale_snd_apply
     (z : CotangentBundle (ModelWithCorners.pi fun _ : ι ↦ 𝓘(ℝ)) (ι → AddCircle p))
@@ -134,7 +144,7 @@ theorem actionAngleRescale_snd_apply
   change ((q⁻¹ * p) • ContinuousLinearMap.id ℝ ℝ : ℝ →L[ℝ] ℝ) (v i) = _
   rw [smul_apply, ContinuousLinearMap.id_apply, smul_eq_mul]
 
-/-- **The change of period multiplies the actions by `p / q`.** -/
+/-- *The change of period multiplies the actions by $`p / q`.* -/
 @[simp]
 theorem torusActions_actionAngleRescale [DecidableEq ι]
     (z : CotangentBundle (ModelWithCorners.pi fun _ : ι ↦ 𝓘(ℝ)) (ι → AddCircle p)) :
@@ -143,8 +153,8 @@ theorem torusActions_actionAngleRescale [DecidableEq ι]
   rw [torusActions_apply, actionAngleRescale_snd_apply, Pi.smul_apply, torusActions_apply]
   exact z.snd.map_smul _ _
 
-/-- **The change of period in action–angle coordinates**: it sends `κ_p(θ, I)` to
-`κ_q((q / p) θ, (p / q) I)`. -/
+/-- *The change of period in action–angle coordinates*: it sends $`\kappa_p(\theta, I)` to
+$`\kappa_q((q / p) \theta, (p / q) I)`. -/
 @[simp]
 theorem actionAngleRescale_actionAngleCover (x : (ι → ℝ) × (ι → ℝ)) :
     actionAngleRescale p q (actionAngleCover p x) =
@@ -155,19 +165,19 @@ theorem actionAngleRescale_actionAngleCover (x : (ι → ℝ) × (ι → ℝ)) :
     simp [mul_comm, div_eq_inv_mul]
   · simp
 
-/-- The change of period composed with the action–angle covering map of period `p` is the
-action–angle covering map of period `q` composed with the linear rescaling
-`(θ, I) ↦ ((q / p) θ, (p / q) I)`. -/
+/-- The change of period composed with the action–angle covering map of period {lean}`p` is the
+action–angle covering map of period {lean}`q` composed with the linear rescaling
+$`(\theta, I) \mapsto ((q / p) \theta, (p / q) I)`. -/
 theorem actionAngleRescale_comp_actionAngleCover :
     actionAngleRescale p q ∘ actionAngleCover (ι := ι) p =
       actionAngleCover q ∘ fun x ↦ ((q / p) • x.1, (p / q) • x.2) :=
   funext (actionAngleRescale_actionAngleCover p q)
 
-/-- **The change of period on tangent vectors in action–angle coordinates.** The differential of
-the change of period carries the image of `(u, w)` under the differential of `κ_p` at `(θ, I)` to
-the image of `((q / p) u, (p / q) w)` under the differential of `κ_q` at
-`((q / p) θ, (p / q) I)`. In particular it multiplies the frequencies `u` of a vector field
-`∑ j, u_j ∂θ_j` by `q / p`. -/
+/-- *The change of period on tangent vectors in action–angle coordinates.* The differential of the
+change of period carries the image of $`(u, w)` under the differential of $`\kappa_p` at
+$`(\theta, I)` to the image of $`((q / p) u, (p / q) w)` under the differential of $`\kappa_q` at
+$`((q / p) \theta, (p / q) I)`. In particular it multiplies the frequencies {lean}`u` of a vector
+field $`\sum_j u_j \, \partial\theta_j` by $`q / p`. -/
 theorem mfderiv_actionAngleRescale_mfderiv_actionAngleCover (x : (ι → ℝ) × (ι → ℝ))
     (u : (ι → ℝ) × (ι → ℝ)) :
     mfderiv ((ModelWithCorners.pi fun _ : ι ↦ 𝓘(ℝ)).prod 𝓘(ℝ, (ι → ℝ) →L[ℝ] ℝ))
@@ -198,7 +208,7 @@ theorem mfderiv_actionAngleRescale_mfderiv_actionAngleCover (x : (ι → ℝ) ×
   rw [hS] at h₂
   exact (DFunLike.congr_fun h₁ u).symm.trans (DFunLike.congr_fun h₂ u)
 
-/-- **The change of period preserves the Liouville form** `∑ j, I_j dθ_j`. -/
+/-- *The change of period preserves the Liouville form* $`\sum_j I_j \, d\theta_j`. -/
 @[simp]
 theorem mpullback_actionAngleRescale_liouvilleForm :
     SmoothForm.mpullback _ (actionAngleRescale (ι := ι) p q).contMDiff
@@ -206,8 +216,9 @@ theorem mpullback_actionAngleRescale_liouvilleForm :
       liouvilleForm (ModelWithCorners.pi fun _ : ι ↦ 𝓘(ℝ)) (ι → AddCircle p) :=
   Diffeomorph.mpullback_cotangent_liouvilleForm _
 
-/-- **The change of period is a symplectomorphism**: it pulls the canonical symplectic form
-`∑ j, dθ_j ∧ dI_j` of `T*(ι → AddCircle q)` back to that of `T*(ι → AddCircle p)`. -/
+/-- *The change of period is a symplectomorphism*: it pulls the canonical symplectic form
+$`\sum_j d\theta_j \wedge dI_j` of $`T^*(\iota \to \operatorname{AddCircle}(q))` back to that of
+$`T^*(\iota \to \operatorname{AddCircle}(p))`. -/
 @[simp]
 theorem mpullback_actionAngleRescale_symplecticForm :
     SmoothForm.mpullback _ (actionAngleRescale (ι := ι) p q).contMDiff
@@ -215,8 +226,8 @@ theorem mpullback_actionAngleRescale_symplecticForm :
       symplecticForm (ModelWithCorners.pi fun _ : ι ↦ 𝓘(ℝ)) (ι → AddCircle p) :=
   Diffeomorph.mpullback_cotangent_symplecticForm _
 
-/-- The change of period carries the covectors whose actions lie in `D` onto the covectors whose
-actions lie in `(p / q) • D`. -/
+/-- The change of period carries the covectors whose actions lie in {lean}`D` onto the covectors
+whose actions lie in $`(p / q) \cdot D`. -/
 theorem image_actionAngleRescale_setOf_torusActions_mem [DecidableEq ι] (D : Set (ι → ℝ)) :
     actionAngleRescale p q '' {z | torusActions p z ∈ D} =
       {z | torusActions q z ∈ (p / q) • D} := by
@@ -234,15 +245,15 @@ theorem image_actionAngleRescale_setOf_torusActions_mem [DecidableEq ι] (D : Se
 
 /-! ### Identity, inverse and composition -/
 
-/-- Changing the period from `p` to `p` is the identity. -/
+/-- Changing the period from {lean}`p` to {lean}`p` is the identity. -/
 @[simp]
 theorem actionAngleRescale_self :
     actionAngleRescale (ι := ι) p p = Diffeomorph.refl _ _ _ := by
   rw [actionAngleRescale_def, AddCircle.diffeomorphAddCircle_self, Diffeomorph.piCongrRight_refl,
     Diffeomorph.cotangent_refl]
 
-/-- The inverse of the change of period from `p` to `q` is the change of period from `q` to
-`p`. -/
+/-- The inverse of the change of period from {lean}`p` to {lean}`q` is the change of period from
+{lean}`q` to {lean}`p`. -/
 @[simp]
 theorem actionAngleRescale_symm :
     (actionAngleRescale (ι := ι) p q).symm = actionAngleRescale q p := by
@@ -251,8 +262,8 @@ theorem actionAngleRescale_symm :
   -- The inverse of the rescaling from `p` to `q` is the rescaling from `q` to `p`.
   simp only [AddCircle.diffeomorphAddCircle_symm]
 
-/-- Changing the period from `p` to `q` and then from `q` to `r` is changing it from `p` to
-`r`. -/
+/-- Changing the period from {lean}`p` to {lean}`q` and then from {lean}`q` to {lean}`r` is changing
+it from {lean}`p` to {lean}`r`. -/
 @[simp]
 theorem actionAngleRescale_trans :
     (actionAngleRescale (ι := ι) p q).trans (actionAngleRescale q r) =

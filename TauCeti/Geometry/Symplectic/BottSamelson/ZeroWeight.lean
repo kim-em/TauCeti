@@ -10,77 +10,83 @@ public import TauCeti.Geometry.Manifold.Projectivization.CoordLine
 public import TauCeti.Geometry.Symplectic.BottSamelson.Restriction
 import TauCeti.Geometry.Manifold.SmoothEmbedding.Basic
 import TauCeti.LinearAlgebra.ExtendByZero
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The word `121` Bott–Samelson variety at the boundary weight `a = 0`
+# The word $`121` Bott–Samelson variety at the boundary weight $`a = 0`
 
-Let `X = {(L₁, P, L) | L₁ ⊆ P₀, L₁ ⊆ P, L ⊆ P}` be the Bott–Samelson variety of the word `121`
-(`TauCeti.BottSamelson.variety`), with `P₀ = span(e₀, e₁)`, carrying the restriction
-`ω_(a,b,c)` of the ambient form `a σ₁ + b σ₂ + c σ₁` (`TauCeti.BottSamelson.varietyForm`). For
-positive weights it is symplectic (`TauCeti.BottSamelson.isSymplectic_varietyForm`). This file
-studies the boundary weight `a = 0`, where the first line `L₁` no longer contributes.
+Let $`X = \{(L_1, P, L) \mid L_1 \subseteq P_0, L_1 \subseteq P, L \subseteq P\}` be the
+Bott–Samelson variety of the word $`121` ({name}`TauCeti.BottSamelson.variety`), with
+$`P_0 = \operatorname{span}(e_0, e_1)`, carrying the restriction $`\omega_{a,b,c}` of the ambient
+form $`a \sigma_1 + b \sigma_2 + c \sigma_1` ({name}`TauCeti.BottSamelson.varietyForm`). For
+positive weights it is symplectic ({name}`TauCeti.BottSamelson.isSymplectic_varietyForm`). This file
+studies the boundary weight $`a = 0`, where the first line $`L_1` no longer contributes.
 
-**The form is pulled back from the flags.** Let `π(L₁, P, L) = (L, P)` be the projection of `X` to
-the flag manifold of `ℂ³`, read in the ambient model as the point `(P^⊥, L)` of `CP² × CP²`
-(`TauCeti.BottSamelson.flagPoint`). At `a = 0` the ambient form has no component on the first
-factor, so
+*The form is pulled back from the flags.* Let $`\pi(L_1, P, L) = (L, P)` be the projection of $`X`
+to the flag manifold of $`\mathbb{C}^3`, read in the ambient model as the point $`(P^\perp, L)` of
+$`\mathbb{CP}^2 \times \mathbb{CP}^2` ({forward}`TauCeti.BottSamelson.flagPoint`). At $`a = 0` the
+ambient form has no component on the first factor, so
 
-`ω_(0,b,c) = π^* (b σ₂ + c σ₁)` (`TauCeti.BottSamelson.varietyForm_zero_left`),
+$`\omega_{0,b,c} = \pi^* (b \sigma_2 + c \sigma_1)`
+({forward}`TauCeti.BottSamelson.varietyForm_zero_left`),
 
-the pullback along `π` of the weighted Kirillov–Kostant–Souriau forms of the planes and the lines.
-Hence every tangent vector killed by the derivative of `π` lies in the kernel of `ω_(0,b,c)`
-(`TauCeti.BottSamelson.eval₂_varietyForm_zero_left_eq_zero`), and `ω_(0,b,c)` vanishes along every
-map into `X` on which `π` is constant
-(`TauCeti.BottSamelson.mpullback_varietyForm_zero_left_eq_zero`). This is the symplectic
-counterpart of the moment map at `a = 0`, which forgets `L₁` too
-(`TauCeti.BottSamelson.moment_zero_left`).
+the pullback along $`\pi` of the weighted Kirillov–Kostant–Souriau forms of the planes and the
+lines. Hence every tangent vector killed by the derivative of $`\pi` lies in the kernel of
+$`\omega_{0,b,c}` ({forward}`TauCeti.BottSamelson.eval₂_varietyForm_zero_left_eq_zero`), and
+$`\omega_{0,b,c}` vanishes along every map into $`X` on which $`\pi` is constant
+({forward}`TauCeti.BottSamelson.mpullback_varietyForm_zero_left_eq_zero`). This is the symplectic
+counterpart of the moment map at $`a = 0`, which forgets $`L_1` too
+({name}`TauCeti.BottSamelson.moment_zero_left`).
 
-**Degeneracy along the exceptional fibres.** Over a flag `(L, P₀)` the fibre of `π` is the
-projective line of all the lines of `P₀`
-(`TauCeti.BottSamelson.exists_ne_finrank_eq_one_le_initialPlane_le_iff`). It is parametrized by
-the smooth map
+*Degeneracy along the exceptional fibres.* Over a flag $`(L, P_0)` the fibre of $`\pi` is the
+projective line of all the lines of $`P_0`
+({name (scope := "TauCeti.Geometry.Symplectic.BottSamelson.Exceptional")}`TauCeti.BottSamelson.exists_ne_finrank_eq_one_le_initialPlane_le_iff`).
+It is parametrized by the smooth map
 
-`[u₀ : u₁] ↦ ([u₀ : u₁ : 0], P₀, L)` (`TauCeti.BottSamelson.exceptionalFiber`)
+$`[u_0 : u_1] \mapsto ([u_0 : u_1 : 0], P_0, L)` ({forward}`TauCeti.BottSamelson.exceptionalFiber`)
 
-from `ℂP¹`, whose image is exactly that fibre
-(`TauCeti.BottSamelson.range_exceptionalFiber`), with injective derivative
-(`TauCeti.BottSamelson.injective_mfderiv_exceptionalFiber`), along which `π` is constant
-(`TauCeti.BottSamelson.flagPoint_exceptionalFiber`). So `ω_(0,b,c)` vanishes on every exceptional
-fibre (`TauCeti.BottSamelson.mpullback_exceptionalFiber_varietyForm_zero_left_eq_zero`), and its
-tangent lines lie in the kernel of `ω_(0,b,c)`: at every point of the exceptional locus `P = P₀`
-the form `ω_(0,b,c)` is degenerate
-(`TauCeti.BottSamelson.exists_ne_zero_forall_eval₂_varietyForm_zero_left_eq_zero`). In particular
-`ω_(0,b,c)` is not symplectic, for any weights `b` and `c`
-(`TauCeti.BottSamelson.not_isSymplectic_varietyForm_zero_left`), although it is closed
-(`TauCeti.BottSamelson.isClosed_varietyForm`) and its moment image is still the hexagon
-(`TauCeti.BottSamelson.moment_ambientPoint_range`): the boundary moment image is a statement about
-the flags and the surjectivity of `π`, not a consequence of a symplectic theorem on `X`.
+from $`\mathbb{C}P^1`, whose image is exactly that fibre
+({forward}`TauCeti.BottSamelson.range_exceptionalFiber`), with injective derivative
+({forward}`TauCeti.BottSamelson.injective_mfderiv_exceptionalFiber`), along which $`\pi` is constant
+({forward}`TauCeti.BottSamelson.flagPoint_exceptionalFiber`). So $`\omega_{0,b,c}` vanishes on every
+exceptional fibre
+({forward}`TauCeti.BottSamelson.mpullback_exceptionalFiber_varietyForm_zero_left_eq_zero`), and its
+tangent lines lie in the kernel of $`\omega_{0,b,c}`: at every point of the exceptional locus
+$`P = P_0` the form $`\omega_{0,b,c}` is degenerate
+({forward}`TauCeti.BottSamelson.exists_ne_zero_forall_eval₂_varietyForm_zero_left_eq_zero`). In
+particular $`\omega_{0,b,c}` is not symplectic, for any weights $`b` and $`c`
+({forward}`TauCeti.BottSamelson.not_isSymplectic_varietyForm_zero_left`), although it is closed
+({name}`TauCeti.BottSamelson.isClosed_varietyForm`) and its moment image is still the hexagon
+({name}`TauCeti.BottSamelson.moment_ambientPoint_range`): the boundary moment image is a statement
+about the flags and the surjectivity of $`\pi`, not a consequence of a symplectic theorem on $`X`.
 
 ## Main definitions
 
-* `TauCeti.BottSamelson.flagPoint`: the projection `(L₁, P, L) ↦ (P^⊥, L)` of `X` to the line and
-  plane factors of the ambient model.
-* `TauCeti.BottSamelson.exceptionalFiber`: the exceptional fibre
-  `[u₀ : u₁] ↦ ([u₀ : u₁ : 0], P₀, L)` of `π` over a flag `(L, P₀)`.
+* {forward}`TauCeti.BottSamelson.flagPoint`: the projection $`(L_1, P, L) \mapsto (P^\perp, L)` of
+  $`X` to the line and plane factors of the ambient model.
+* {forward}`TauCeti.BottSamelson.exceptionalFiber`: the exceptional fibre
+  $`[u_0 : u_1] \mapsto ([u_0 : u_1 : 0], P_0, L)` of $`\pi` over a flag $`(L, P_0)`.
 
 ## Main results
 
-* `TauCeti.BottSamelson.varietyForm_zero_left`: at `a = 0` the form of `X` is pulled back along
-  `π` from `b σ₂ + c σ₁`.
-* `TauCeti.BottSamelson.eval₂_varietyForm_zero_left_eq_zero`: the kernel of the derivative of `π`
-  lies in the kernel of the form.
-* `TauCeti.BottSamelson.mpullback_exceptionalFiber_varietyForm_zero_left_eq_zero`: the form
+* {forward}`TauCeti.BottSamelson.varietyForm_zero_left`: at $`a = 0` the form of $`X` is pulled back
+  along $`\pi` from $`b \sigma_2 + c \sigma_1`.
+* {forward}`TauCeti.BottSamelson.eval₂_varietyForm_zero_left_eq_zero`: the kernel of the derivative
+  of $`\pi` lies in the kernel of the form.
+* {forward}`TauCeti.BottSamelson.mpullback_exceptionalFiber_varietyForm_zero_left_eq_zero`: the form
   vanishes on the exceptional fibres.
-* `TauCeti.BottSamelson.exists_ne_zero_forall_eval₂_varietyForm_zero_left_eq_zero`,
-  `TauCeti.BottSamelson.not_isSymplectic_varietyForm_zero_left`: the form is degenerate along the
-  exceptional locus, so it is not symplectic.
+* {forward}`TauCeti.BottSamelson.exists_ne_zero_forall_eval₂_varietyForm_zero_left_eq_zero`,
+  {forward}`TauCeti.BottSamelson.not_isSymplectic_varietyForm_zero_left`: the form is degenerate
+  along the exceptional locus, so it is not symplectic.
 
 ## References
 
-* L. Escobar, *Brick manifolds and toric varieties of brick polytopes*, Electron. J. Combin. 23
+* L. Escobar, _Brick manifolds and toric varieties of brick polytopes_, Electron. J. Combin. 23
   (2016), §3.2 (Bott–Samelson varieties inside products of Grassmannians, and the forms on them
   for nonnegative weights).
-* R. Bott and H. Samelson, *Applications of the theory of Morse to symmetric spaces*, Amer. J.
+* R. Bott and H. Samelson, _Applications of the theory of Morse to symmetric spaces_, Amer. J.
   Math. 80 (1958), 964–1029 (the manifolds of a word and their maps to the flag manifold).
 -/
 
@@ -99,18 +105,19 @@ variable {b c : ℝ}
 
 /-! ### The projection to the flags -/
 
-/-- The **flag point** of a point `(L₁, P, L)` of the Bott–Samelson variety: the point `(P^⊥, L)`
-of the plane and line factors of the ambient model `CP² × CP²`. It is the projection
-`π(L₁, P, L) = (L, P)` of the variety to the flag manifold of `ℂ³`, which forgets the first
-line. -/
+/-- The *flag point* of a point $`(L_1, P, L)` of the Bott–Samelson variety: the point
+$`(P^\perp, L)` of the plane and line factors of the ambient model
+$`\mathbb{CP}^2 \times \mathbb{CP}^2`. It is the projection $`\pi(L_1, P, L) = (L, P)` of the
+variety to the flag manifold of $`\mathbb{C}^3`, which forgets the first line. -/
 def flagPoint (x : variety) : ComplexProjectiveSpace 2 × ComplexProjectiveSpace 2 :=
   (ambientPoint x).2
 
 theorem flagPoint_def (x : variety) : flagPoint x = (ambientPoint x).2 :=
   (rfl)
 
-/-- The flag point of `(L₁, P, L)` is `(P^⊥, L)`: the plane `P` is read through the conjugation of
-`CP²`, and the line `L` through the identification `ℙ ℂ (Fin 3 → ℂ) ≃ CP²`. -/
+/-- The flag point of $`(L_1, P, L)` is $`(P^\perp, L)`: the plane $`P` is read through the
+conjugation of $`\mathbb{CP}^2`, and the line $`L` through the identification the homeomorphism
+$`\mathbb{P}(\mathbb{C}^3) \simeq \mathbb{CP}^2`. -/
 @[simp]
 theorem flagPoint_apply (x : variety) :
     flagPoint x =
@@ -126,13 +133,13 @@ theorem contMDiff_flagPoint :
   contMDiff_snd.comp
     (contMDiff_ambientPoint.comp (isSmoothEmbedding_subtypeVal_variety_real ∞).contMDiff)
 
-/-! ### The form at `a = 0` -/
+/-! ### The form at $`a = 0` -/
 
 variable (b c) in
-/-- **At `a = 0` the form of the variety is pulled back from the flags.** The restriction of
-`0 σ₁ + b σ₂ + c σ₁` to the Bott–Samelson variety is the pullback along the flag point
-`(L₁, P, L) ↦ (P^⊥, L)` of the form `b σ₂ + c σ₁` of the plane and line factors, with
-`σ₂ = 2π ω_FS` and `σ₁ = -2π ω_FS`. -/
+/-- *At $`a = 0` the form of the variety is pulled back from the flags.* The restriction of
+$`0 \sigma_1 + b \sigma_2 + c \sigma_1` to the Bott–Samelson variety is the pullback along the flag
+point $`(L_1, P, L) \mapsto (P^\perp, L)` of the form $`b \sigma_2 + c \sigma_1` of the plane and
+line factors, with $`\sigma_2 = 2\pi \omega_{FS}` and $`\sigma_1 = -2\pi \omega_{FS}`. -/
 theorem varietyForm_zero_left :
     varietyForm 0 b c =
       SmoothForm.mpullback flagPoint contMDiff_flagPoint
@@ -142,18 +149,18 @@ theorem varietyForm_zero_left :
     SmoothForm.mpullback_mpullback]
   exact SmoothForm.mpullback_congr _ _ (funext flagPoint_def).symm _
 
-/-- **The kernel of the derivative of the flag point lies in the kernel of the form at `a = 0`.**
-A tangent vector of the Bott–Samelson variety whose image under the derivative of
-`(L₁, P, L) ↦ (P^⊥, L)` vanishes pairs to zero with every tangent vector under the restriction of
-`0 σ₁ + b σ₂ + c σ₁`. -/
+/-- *The kernel of the derivative of the flag point lies in the kernel of the form at $`a = 0`.* A
+tangent vector of the Bott–Samelson variety whose image under the derivative of
+$`(L_1, P, L) \mapsto (P^\perp, L)` vanishes pairs to zero with every tangent vector under the
+restriction of $`0 \sigma_1 + b \sigma_2 + c \sigma_1`. -/
 theorem eval₂_varietyForm_zero_left_eq_zero {x : variety} {v : TangentSpace 𝓘(ℝ, Fin 3 → ℂ) x}
     (hv : mfderiv 𝓘(ℝ, Fin 3 → ℂ) (𝓘(ℝ, Fin 2 → ℂ).prod 𝓘(ℝ, Fin 2 → ℂ)) flagPoint x v = 0)
     (w : TangentSpace 𝓘(ℝ, Fin 3 → ℂ) x) : (varietyForm 0 b c).eval₂ x v w = 0 := by
   rw [varietyForm_zero_left, SmoothForm.eval₂_mpullback, hv, SmoothBundleForm.eval₂_zero_left]
 
-/-- **The form at `a = 0` vanishes along the fibres of the projection to the flags.** The
-restriction of `0 σ₁ + b σ₂ + c σ₁` pulls back to zero along every smooth map into the
-Bott–Samelson variety on which the flag point `(L₁, P, L) ↦ (P^⊥, L)` is constant. -/
+/-- *The form at $`a = 0` vanishes along the fibres of the projection to the flags.* The restriction
+of $`0 \sigma_1 + b \sigma_2 + c \sigma_1` pulls back to zero along every smooth map into the
+Bott–Samelson variety on which the flag point $`(L_1, P, L) \mapsto (P^\perp, L)` is constant. -/
 theorem mpullback_varietyForm_zero_left_eq_zero {E' H' N : Type*} [NormedAddCommGroup E']
     [NormedSpace ℝ E'] [TopologicalSpace H'] {I' : ModelWithCorners ℝ E' H'} [TopologicalSpace N]
     [ChartedSpace H' N] [IsManifold I' ∞ N] {f : N → variety}
@@ -167,23 +174,24 @@ theorem mpullback_varietyForm_zero_left_eq_zero {E' H' N : Type*} [NormedAddComm
 
 /-! ### The exceptional fibres -/
 
-/-- A point of the exceptional fibre over `(L, P₀)` lies in the variety. -/
+/-- A point of the exceptional fibre over $`(L, P_0)` lies in the variety. -/
 private theorem mem_variety_exceptionalFiber {L : ℙ ℂ (Fin 3 → ℂ)}
     (hL : (mk ℂ (Pi.single 2 1) (by simp)).orthogonal L) (y : ℙ ℂ (Fin 2 → ℂ)) :
     (coordLine 1 y, mk ℂ (Pi.single 2 1) (by simp), L) ∈ variety := by
   have h := range_coordLine_one (𝕜 := ℂ) ▸ Set.mem_range_self y
   exact (mem_variety_iff _).2 ⟨h, orthogonal_comm.1 h, hL⟩
 
-/-- The **exceptional fibre** over a flag `(L, P₀)`, for a line `L` of `P₀ = ker e₂`: the map
-`[u₀ : u₁] ↦ ([u₀ : u₁ : 0], P₀, L)` from `ℂP¹` to the Bott–Samelson variety. Its image is the
-fibre of the projection `(L₁, P, L) ↦ (L, P)` to the flag manifold over `(L, P₀)`, the projective
-line of all the lines `L₁` of `P₀`. -/
+/-- The *exceptional fibre* over a flag $`(L, P_0)`, for a line {lean}`L` of $`P_0 = \ker e_2`: the
+map $`[u_0 : u_1] \mapsto ([u_0 : u_1 : 0], P_0, L)` from $`\mathbb{C}P^1` to the Bott–Samelson
+variety. Its image is the fibre of the projection $`(L_1, P, L) \mapsto (L, P)` to the flag manifold
+over $`(L, P_0)`, the projective line of all the lines $`L_1` of $`P_0`. -/
 def exceptionalFiber {L : ℙ ℂ (Fin 3 → ℂ)}
     (hL : (mk ℂ (Pi.single 2 1) (by simp)).orthogonal L) (y : ℙ ℂ (Fin 2 → ℂ)) : variety :=
   ⟨_, mem_variety_exceptionalFiber hL y⟩
 
-/-- The exceptional fibre over `(L, P₀)` sends a point `y` of `ℂP¹` to the triple `(ℓ y, P₀, L)`,
-where `ℓ` is the coordinate line `[u₀ : u₁] ↦ [u₀ : u₁ : 0]` of `ℂP²`. -/
+/-- The exceptional fibre over $`(L, P_0)` sends a point {lean}`y` of $`\mathbb{C}P^1` to the triple
+$`(\mathcal{l} y, P_0, L)`, where $`\mathcal{l}` is the coordinate line
+$`[u_0 : u_1] \mapsto [u_0 : u_1 : 0]` of $`\mathbb{C}P^2`. -/
 @[simp]
 theorem coe_exceptionalFiber {L : ℙ ℂ (Fin 3 → ℂ)}
     (hL : (mk ℂ (Pi.single 2 1) (by simp)).orthogonal L) (y : ℙ ℂ (Fin 2 → ℂ)) :
@@ -191,8 +199,8 @@ theorem coe_exceptionalFiber {L : ℙ ℂ (Fin 3 → ℂ)}
       (coordLine 1 y, mk ℂ (Pi.single 2 1) (by simp), L) :=
   (rfl)
 
-/-- The exceptional fibre over `(L, P₀)` sends `[u₀ : u₁]` to the triple
-`([u₀ : u₁ : 0], P₀, L)`. -/
+/-- The exceptional fibre over $`(L, P_0)` sends $`[u_0 : u_1]` to the triple
+$`([u_0 : u_1 : 0], P_0, L)`. -/
 theorem coe_exceptionalFiber_mk {L : ℙ ℂ (Fin 3 → ℂ)}
     (hL : (mk ℂ (Pi.single 2 1) (by simp)).orthogonal L) (u : Fin 2 → ℂ) (hu : u ≠ 0) :
     (exceptionalFiber hL (mk ℂ u hu) : ℙ ℂ (Fin 3 → ℂ) × ℙ ℂ (Fin 3 → ℂ) × ℙ ℂ (Fin 3 → ℂ)) =
@@ -204,9 +212,9 @@ theorem coe_exceptionalFiber_mk {L : ℙ ℂ (Fin 3 → ℂ)}
   rw [coordLineEmbedding_def]
   exact Function.ExtendByZero.linearMap_castSucc_apply ℂ u
 
-/-- **The exceptional fibre parametrizes the fibre of the projection to the flags.** The image of
-the exceptional fibre over `(L, P₀)` consists of the points `(L₁, P, L')` of the Bott–Samelson
-variety with `P = P₀` and `L' = L`. -/
+/-- *The exceptional fibre parametrizes the fibre of the projection to the flags.* The image of
+the exceptional fibre over $`(L, P_0)` consists of the points $`(L_1, P, L')` of the Bott–Samelson
+variety with $`P = P_0` and $`L' = L`. -/
 theorem range_exceptionalFiber {L : ℙ ℂ (Fin 3 → ℂ)}
     (hL : (mk ℂ (Pi.single 2 1) (by simp)).orthogonal L) :
     Set.range (exceptionalFiber hL) =
@@ -223,8 +231,9 @@ theorem range_exceptionalFiber {L : ℙ ℂ (Fin 3 → ℂ)}
       range_coordLine_one (𝕜 := ℂ) ▸ ((mem_variety_iff _).1 x.property).1
     exact ⟨y, Subtype.ext (by rw [coe_exceptionalFiber, hy, ← hP, ← hxL])⟩
 
-/-- The projection to the flags sends every point of the exceptional fibre over `(L, P₀)` to the
-flag `(L, P₀)`, read in the ambient model as the point `(P₀^⊥, L)` of `CP² × CP²`. -/
+/-- The projection to the flags sends every point of the exceptional fibre over $`(L, P_0)` to the
+flag $`(L, P_0)`, read in the ambient model as the point $`(P_0^\perp, L)` of
+$`\mathbb{CP}^2 \times \mathbb{CP}^2`. -/
 theorem flagPoint_exceptionalFiber {L : ℙ ℂ (Fin 3 → ℂ)}
     (hL : (mk ℂ (Pi.single 2 1) (by simp)).orthogonal L) (y : ℙ ℂ (Fin 2 → ℂ)) :
     flagPoint (exceptionalFiber hL y) =
@@ -241,8 +250,9 @@ theorem contMDiff_exceptionalFiber {L : ℙ ℂ (Fin 3 → ℂ)}
   exact (isSmoothEmbedding_coordLine (𝕜' := ℝ) 1 (r := ∞) (by simp)).contMDiff.prodMk
     (contMDiff_const.prodMk contMDiff_const)
 
-/-- **The exceptional fibre is an immersion**: its derivative is injective at every point, since
-its first component `[u₀ : u₁] ↦ [u₀ : u₁ : 0]` is a smooth embedding of `ℂP¹` in `ℂP²`. -/
+/-- *The exceptional fibre is an immersion*: its derivative is injective at every point, since its
+first component $`[u_0 : u_1] \mapsto [u_0 : u_1 : 0]` is a smooth embedding of $`\mathbb{C}P^1` in
+$`\mathbb{C}P^2`. -/
 theorem injective_mfderiv_exceptionalFiber {L : ℙ ℂ (Fin 3 → ℂ)}
     (hL : (mk ℂ (Pi.single 2 1) (by simp)).orthogonal L) (y : ℙ ℂ (Fin 2 → ℂ)) :
     Injective (mfderiv 𝓘(ℝ, Fin 1 → ℂ) 𝓘(ℝ, Fin 3 → ℂ) (exceptionalFiber hL) y) := by
@@ -261,9 +271,10 @@ theorem injective_mfderiv_exceptionalFiber {L : ℙ ℂ (Fin 3 → ℂ)}
     ContinuousLinearMap.coe_comp] at hinj
   exact hinj.of_comp
 
-/-- **The form at `a = 0` vanishes on the exceptional fibres.** The restriction of
-`0 σ₁ + b σ₂ + c σ₁` to the Bott–Samelson variety pulls back to zero along the exceptional fibre
-`[u₀ : u₁] ↦ ([u₀ : u₁ : 0], P₀, L)`, since the flag point is constant along it. -/
+/-- *The form at $`a = 0` vanishes on the exceptional fibres.* The restriction of
+$`0 \sigma_1 + b \sigma_2 + c \sigma_1` to the Bott–Samelson variety pulls back to zero along the
+exceptional fibre $`[u_0 : u_1] \mapsto ([u_0 : u_1 : 0], P_0, L)`, since the flag point is constant
+along it. -/
 theorem mpullback_exceptionalFiber_varietyForm_zero_left_eq_zero {L : ℙ ℂ (Fin 3 → ℂ)}
     (hL : (mk ℂ (Pi.single 2 1) (by simp)).orthogonal L) :
     SmoothForm.mpullback (exceptionalFiber hL) (contMDiff_exceptionalFiber hL)
@@ -287,10 +298,10 @@ private theorem mfderiv_flagPoint_mfderiv_exceptionalFiber {L : ℙ ℂ (Fin 3 �
   -- the zero map sends `u` to the zero of `T(ℂP² × ℂP²)`, which is the zero of `ℂ² × ℂ²`
   rfl
 
-/-- **The form at `a = 0` is degenerate along the exceptional locus.** At every point
-`(L₁, P₀, L)` of the Bott–Samelson variety whose plane is `P₀ = ker e₂`, the restriction of
-`0 σ₁ + b σ₂ + c σ₁` has a nonzero tangent vector in its kernel: a tangent vector of the
-exceptional fibre through the point. -/
+/-- *The form at $`a = 0` is degenerate along the exceptional locus.* At every point
+$`(L_1, P_0, L)` of the Bott–Samelson variety whose plane is $`P_0 = \ker e_2`, the restriction of
+$`0 \sigma_1 + b \sigma_2 + c \sigma_1` has a nonzero tangent vector in its kernel: a tangent vector
+of the exceptional fibre through the point. -/
 theorem exists_ne_zero_forall_eval₂_varietyForm_zero_left_eq_zero {x : variety}
     (hx : (x : ℙ ℂ (Fin 3 → ℂ) × ℙ ℂ (Fin 3 → ℂ) × ℙ ℂ (Fin 3 → ℂ)).2.1 =
       mk ℂ (Pi.single 2 1) (by simp)) :
@@ -310,9 +321,10 @@ theorem exists_ne_zero_forall_eval₂_varietyForm_zero_left_eq_zero {x : variety
     eval₂_varietyForm_zero_left_eq_zero (mfderiv_flagPoint_mfderiv_exceptionalFiber hL y u)⟩
 
 variable (b c) in
-/-- **The form at `a = 0` is degenerate.** For all weights `b` and `c`, the restriction of
-`0 σ₁ + b σ₂ + c σ₁` to the Bott–Samelson variety is degenerate, at the points of the
-exceptional locus. It is nevertheless closed (`TauCeti.BottSamelson.isClosed_varietyForm`). -/
+/-- *The form at $`a = 0` is degenerate.* For all weights {lean}`b` and {lean}`c`, the restriction
+of $`0 \sigma_1 + b \sigma_2 + c \sigma_1` to the Bott–Samelson variety is degenerate, at the points
+of the exceptional locus. It is nevertheless closed
+({name}`TauCeti.BottSamelson.isClosed_varietyForm`). -/
 theorem not_isNondegenerate_varietyForm_zero_left : ¬(varietyForm 0 b c).IsNondegenerate := by
   rw [SmoothTwoForm.isNondegenerate_iff_separatingLeft]
   intro h
@@ -322,7 +334,8 @@ theorem not_isNondegenerate_varietyForm_zero_left : ¬(varietyForm 0 b c).IsNond
   exact hv (h _ v hvw)
 
 variable (b c) in
-/-- The restriction of `0 σ₁ + b σ₂ + c σ₁` to the Bott–Samelson variety is not symplectic. -/
+/-- The restriction of $`0 \sigma_1 + b \sigma_2 + c \sigma_1` to the Bott–Samelson variety is not
+symplectic. -/
 theorem not_isSymplectic_varietyForm_zero_left : ¬(varietyForm 0 b c).IsSymplectic :=
   fun h ↦ not_isNondegenerate_varietyForm_zero_left b c h.isNondegenerate
 

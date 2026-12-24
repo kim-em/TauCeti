@@ -10,63 +10,70 @@ public import TauCeti.Geometry.Symplectic.Cotangent.Bundle.Induced.Torus
 public import TauCeti.Geometry.Lie.Subgroup.Commutative
 import TauCeti.GroupTheory.GroupAction.Hom
 import TauCeti.Geometry.Symplectic.Hamiltonian.WeightModel.NormalForm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The local normal form of a proper Hamiltonian torus action with the symplectic slice
 
-Let a commutative Lie group `G`, such as a torus, act smoothly and properly on a finite-dimensional
-Hausdorff symplectic manifold `(M, σ)`, preserving `σ`, with moment map `μ : M → 𝔤*`, and let
-`p ∈ M` have stabilizer `K = G_p` and moment value `ν = μ(p)`. The Marle–Guillemin–Sternberg
-normal form with the actual symplectic slice
-(`exists_partialDiffeomorph_balancedProductInducedMomentMap_eq_symplecticSlice`, in the namespace
-`TauCeti.CotangentBundle`, like every declaration named below without a namespace) identifies a
-`G`-invariant neighbourhood of `p` with an open subset of the local model
+Let a commutative Lie group $`G`, such as a torus, act smoothly and properly on a finite-dimensional
+Hausdorff symplectic manifold $`(M, \sigma)`, preserving $`\sigma`, with moment map
+$`\mu : M \to \mathfrak{g}^*`, and let $`p \in M` have stabilizer $`K = G_p` and moment value
+$`\nu = \mu(p)`. The Marle–Guillemin–Sternberg normal form with the actual symplectic slice
+({name (full := TauCeti.CotangentBundle.exists_partialDiffeomorph_balancedProductInducedMomentMap_eq_symplecticSlice)}`exists_partialDiffeomorph_balancedProductInducedMomentMap_eq_symplecticSlice`,
+in the namespace {name}`TauCeti.CotangentBundle`, like every declaration named below without a
+namespace) identifies a $`G`-invariant neighbourhood of $`p` with an open subset of the local model
 
-`Y = G ×_K (𝔪* × V)`,
+$`Y = G \times_K (\mathfrak{m}^* \times V)`,
 
-with `V` the symplectic slice at `p`. This file reads that normal form for a commutative group, in
+with $`V` the symplectic slice at $`p`. This file reads that normal form for a commutative group, in
 the coordinates of the model and then in weight coordinates on the slice, with no hypothesis left
 on the linear normal form.
 
-* **The normal form of a commutative group.** The adjoint and coadjoint actions of `G` are
-  trivial, so `K` acts trivially on `𝔪*` (`TauCeti.Lie.strongDualCoadjointAction_smul_eq_self`).
-  Hence a point `x` with `Φ x = [g, a, v]` has moment value `μ(x) = ν + a ∘ P + μ_V(v) ∘ R`, without
-  the factor `Ad*_g`, and stabilizer `G_x = K_v`, the stabilizer of `v` in the slice representation
-  (`exists_partialDiffeomorph_localModelMap_eq_symplecticSlice_of_isMulCommutative`).
-* **Weight coordinates on the slice.** The stabilizer `K` is compact, by properness, and
-  commutative, so its slice representation is a rotation of complex lines: there are continuous
-  characters `χⱼ : K → S¹` with real weights `βⱼ`, `χⱼ (exp ξ) = e^{i βⱼ(ξ)}`, and linear
-  symplectic coordinates `L : V ≃ ℂⁿ` in which `k` acts by `zⱼ ↦ χⱼ(k) zⱼ`
-  (`TauCeti.SymplecticForm.exists_continuousLinearEquiv_smul_eq_weightRotation`). In these
-  coordinates the
-  fibre map of the model is the slice model of the weight model,
+* *The normal form of a commutative group.* The adjoint and coadjoint actions of $`G` are trivial,
+  so $`K` acts trivially on $`\mathfrak{m}^*`
+  ({name}`TauCeti.Lie.strongDualCoadjointAction_smul_eq_self`). Hence a point $`x` with
+  $`\Phi x = [g, a, v]` has moment value $`\mu(x) = \nu + a \circ P + \mu_V(v) \circ R`, without the
+  factor $`\operatorname{Ad}^*_g`, and stabilizer $`G_x = K_v`, the stabilizer of $`v` in the slice
+  representation
+  ({forward (full := TauCeti.CotangentBundle.exists_partialDiffeomorph_localModelMap_eq_symplecticSlice_of_isMulCommutative)}`exists_partialDiffeomorph_localModelMap_eq_symplecticSlice_of_isMulCommutative`).
+* *Weight coordinates on the slice.* The stabilizer $`K` is compact, by properness, and commutative,
+  so its slice representation is a rotation of complex lines: there are continuous characters
+  $`\chi_j : K \to S^1` with real weights $`\beta_j`, $`\chi_j(\exp \xi) = e^{i \beta_j(\xi)}`, and
+  linear symplectic coordinates $`L : V \simeq \mathbb{C}^n` in which $`k` acts by
+  $`z_j \mapsto \chi_j(k) z_j`
+  ({name}`TauCeti.SymplecticForm.exists_continuousLinearEquiv_smul_eq_weightRotation`). In these
+  coordinates the fibre map of the model is the slice model of the weight model,
 
-  `ν + a ∘ P + μ_V(v) ∘ R = ν + a ∘ P - ½ Σⱼ |(L v)ⱼ|² (βⱼ ∘ R)`,
+  $`\nu + a \circ P + \mu_V(v) \circ R = \nu + a \circ P - \frac{1}{2} \sum_j |(L v)_j|^2 (\beta_j \circ R)`,
 
-  and `k ∈ K` fixes `v` exactly when `χⱼ(k) = 1` for every coordinate `(L v)ⱼ ≠ 0`
-  (`exists_weightRotation_localModelMap_symplecticSlice_eq_add_weightMomentMap`).
+  and $`k \in K` fixes $`v` exactly when $`\chi_j(k) = 1` for every coordinate $`(L v)_j \ne 0`
+  ({forward (full := TauCeti.CotangentBundle.exists_weightRotation_localModelMap_symplecticSlice_eq_add_weightMomentMap)}`exists_weightRotation_localModelMap_symplecticSlice_eq_add_weightMomentMap`).
 
-Together, near the orbit of `p` the moment map is `μ(x) = ν + a ∘ P - ½ Σⱼ |(L v)ⱼ|² (βⱼ ∘ R)` and
-the stabilizer of `x` is `{k ∈ K | χⱼ(k) = 1 whenever (L v)ⱼ ≠ 0}`, where `Φ x = [g, a, v]`: the
-local form of a torus moment map from which its local convexity and the description of its orbit
-types near `p` are read off (Guillemin–Sternberg, Marle).
+Together, near the orbit of $`p` the moment map is
+$`\mu(x) = \nu + a \circ P - \frac{1}{2} \sum_j |(L v)_j|^2 (\beta_j \circ R)` and the stabilizer of
+$`x` is $`\{k \in K \mid \chi_j(k) = 1 \text{ whenever } (L v)_j \ne 0\}`, where
+$`\Phi x = [g, a, v]`: the local form of a torus moment map from which its local convexity and the
+description of its orbit types near $`p` are read off (Guillemin–Sternberg, Marle).
 
 ## Main results
 
-All declarations are in the namespace `TauCeti.CotangentBundle`.
+All declarations are in the namespace {name}`TauCeti.CotangentBundle`.
 
-* `exists_partialDiffeomorph_localModelMap_eq_symplecticSlice_of_isMulCommutative`: the local
-  normal form of a proper Hamiltonian action of a commutative Lie group with the symplectic slice.
-* `exists_weightRotation_localModelMap_symplecticSlice_eq_add_weightMomentMap`: its fibre map and
-  slice stabilizers in weight coordinates.
+* {forward (full := TauCeti.CotangentBundle.exists_partialDiffeomorph_localModelMap_eq_symplecticSlice_of_isMulCommutative)}`exists_partialDiffeomorph_localModelMap_eq_symplecticSlice_of_isMulCommutative`:
+  the local normal form of a proper Hamiltonian action of a commutative Lie group with the
+  symplectic slice.
+* {forward (full := TauCeti.CotangentBundle.exists_weightRotation_localModelMap_symplecticSlice_eq_add_weightMomentMap)}`exists_weightRotation_localModelMap_symplecticSlice_eq_add_weightMomentMap`:
+  its fibre map and slice stabilizers in weight coordinates.
 
 ## References
 
-* V. Guillemin, S. Sternberg, *A normal form for the moment map*, in *Differential Geometric
+* V. Guillemin, S. Sternberg, _A normal form for the moment map_, in *Differential Geometric
   Methods in Mathematical Physics*, Mathematical Physics Studies 6, Reidel, 1984, 161–175.
-* C.-M. Marle, *Modèle d'action hamiltonienne d'un groupe de Lie sur une variété symplectique*,
+* C.-M. Marle, _Modèle d'action hamiltonienne d'un groupe de Lie sur une variété symplectique_,
   Rend. Sem. Mat. Univ. Politec. Torino 43 (1985), 227–251.
-* J. Hilgert, K.-H. Neeb and W. Plank, *Symplectic convexity theorems and coadjoint orbits*,
+* J. Hilgert, K.-H. Neeb and W. Plank, _Symplectic convexity theorems and coadjoint orbits_,
   Compositio Math. 94 (1994), 129–180, Lemmas 2.1–2.2 (the local form of a torus moment map).
 -/
 
@@ -111,20 +118,23 @@ variable [I.Boundaryless] [ProperSMul G M] [IM.Boundaryless] [T2Space M]
     (ContMDiffSMul.contMDiff_const_smul (I := I) g) σ = σ)
   (hμ : σ.IsEquivariantMomentMap μ)
 
-/-- **The local normal form of a proper Hamiltonian action of a commutative Lie group.** Let a
-commutative Lie group `G`, such as a torus, act smoothly and properly on a finite-dimensional
-Hausdorff manifold `M`, preserving a closed nondegenerate two-form `σ` with equivariant moment map
-`μ`, and let `p ∈ M` have stabilizer `K = G_p`, with a smooth structure as in
-`exists_partialDiffeomorph_balancedProductInducedMomentMap_eq_symplecticSlice`.
-Let `𝔪` be an `Ad(K)`-invariant complement of the isotropy algebra `𝔤_p` in `𝔤`. (The general
-normal form takes `𝔤_p ⊕ 𝔪 = 𝔤_{μ(p)}` and a complement `𝔮` of `𝔤_{μ(p)}`; for commutative `G`,
-`𝔤_{μ(p)} = 𝔤`, so `𝔮 = 0`.)
+/-- *The local normal form of a proper Hamiltonian action of a commutative Lie group.* Let a
+commutative Lie group {lean}`G`, such as a torus, act smoothly and properly on a finite-dimensional
+Hausdorff manifold {lean}`M`, preserving a closed nondegenerate two-form {lean}`σ` with equivariant
+moment map {lean}`μ`, and let $`p \in M` have stabilizer $`K = G_p`, with a smooth structure as in
+{name}`exists_partialDiffeomorph_balancedProductInducedMomentMap_eq_symplecticSlice`. Let {lean}`𝔪`
+be an $`\operatorname{Ad}(K)`-invariant complement of the isotropy algebra $`\mathfrak{g}_p` in
+$`\mathfrak{g}`. (The general normal form takes
+$`\mathfrak{g}_p \oplus \mathfrak{m} = \mathfrak{g}_{\mu(p)}` and a complement $`\mathfrak{q}` of
+$`\mathfrak{g}_{\mu(p)}`; for commutative {lean}`G`, $`\mathfrak{g}_{\mu(p)} = \mathfrak{g}`, so
+$`\mathfrak{q} = 0`.)
 
-Then there is a `G`-equivariant symplectomorphism `Φ` from a `G`-invariant open neighbourhood of
-`p` onto an open subset of the local model `G ×_K (𝔪* × V)`, with `V` the symplectic slice at `p`
-and `Φ p = [1, 0, 0]`, such that a point `x` with `Φ x = [g, a, v]` has moment value
-`μ(x) = μ(p) + a ∘ P + μ_V(v) ∘ R` and stabilizer `G_x = K_v`, the stabilizer of `v` in the slice
-representation. -/
+Then there is a {lean}`G`-equivariant symplectomorphism $`\Phi` from a {lean}`G`-invariant open
+neighbourhood of {lean}`p` onto an open subset of the local model
+$`G \times_K (\mathfrak{m}^* \times V)`, with $`V` the symplectic slice at {lean}`p` and
+$`\Phi p = [1, 0, 0]`, such that a point $`x` with $`\Phi x = [g, a, v]` has moment value
+$`\mu(x) = \mu(p) + a \circ P + \mu_V(v) \circ R` and stabilizer $`G_x = K_v`, the stabilizer of
+$`v` in the slice representation. -/
 theorem exists_partialDiffeomorph_localModelMap_eq_symplecticSlice_of_isMulCommutative
     (hσc : σ.IsClosed) :
     -- The general normal form asks for `𝔤_p ⊕ 𝔪 = 𝔤_{μ(p)}` and a complement `𝔮` of `𝔤_{μ(p)}`;
@@ -191,18 +201,22 @@ theorem exists_partialDiffeomorph_localModelMap_eq_symplecticSlice_of_isMulCommu
       fun g ↦ (hΦG g x hx).2).symm
 
 omit h𝔪 [I.Boundaryless] [IM.Boundaryless] [T2Space M] in
-/-- **The fibre of the local model of a proper torus action in weight coordinates.** Let a
-commutative Lie group `G` act smoothly and properly on a manifold `M`, preserving a nondegenerate
-two-form `σ`, and let `p ∈ M`, as in
-`exists_partialDiffeomorph_localModelMap_eq_symplecticSlice_of_isMulCommutative`. The stabilizer
-`K = G_p` is a compact commutative Lie group. There are continuous characters `χⱼ : K → S¹` with
-real weights `βⱼ`, `χⱼ (exp ξ) = e^{i βⱼ(ξ)}`, and linear symplectic coordinates `L : V ≃ ℂⁿ` on
-the symplectic slice `V` at `p`, in which `k ∈ K` acts by `zⱼ ↦ χⱼ(k) zⱼ`, such that:
+/-- *The fibre of the local model of a proper torus action in weight coordinates.* Let a commutative
+Lie group {lean}`G` act smoothly and properly on a manifold {lean}`M`, preserving a nondegenerate
+two-form {lean}`σ`, and let $`p \in M`, as in
+{name}`exists_partialDiffeomorph_localModelMap_eq_symplecticSlice_of_isMulCommutative`. The
+stabilizer $`K = G_p` is a compact commutative Lie group. There are continuous characters
+$`\chi_j : K \to S^1` with real weights $`\beta_j`, $`\chi_j(\exp \xi) = e^{i \beta_j(\xi)}`, and
+linear symplectic coordinates $`L : V \simeq \mathbb{C}^n` on the symplectic slice $`V` at
+{lean}`p`, in which $`k \in K` acts by $`z_j \mapsto \chi_j(k) z_j`, such that:
 
-* for all `ν`, `P` and `R`, the fibre map of the local model is the slice model of the weight
-  model, `ν + a ∘ P + μ_V(v) ∘ R = ν + a ∘ P - ½ Σⱼ |(L v)ⱼ|² (βⱼ ∘ R)`; this applies to the
-  moment value `ν = μ(p)` and the slice projections `P` and `R` of the normal form;
-* `k ∈ K` fixes `v ∈ V` exactly when `χⱼ(k) = 1` for every coordinate `(L v)ⱼ ≠ 0`. -/
+* for all $`\nu`, $`P` and $`R`, the fibre map of the local model is the slice model of the weight
+  model,
+  $`\nu + a \circ P + \mu_V(v) \circ R = \nu + a \circ P - \frac{1}{2} \sum_j |(L v)_j|^2 (\beta_j \circ R)`;
+  this applies to the moment value $`\nu = \mu(p)` and the slice projections $`P` and $`R` of the
+  normal form;
+* $`k \in K` fixes $`v \in V` exactly when $`\chi_j(k) = 1` for every coordinate $`(L v)_j \ne 0`.
+-/
 theorem exists_weightRotation_localModelMap_symplecticSlice_eq_add_weightMomentMap :
     haveI : T2Space G := I.t2Space_of_lieGroup ∞
     haveI := SymplecticSliceModule.fact_mpullback_smul_stabilizer (I := I) (x := p) hσG

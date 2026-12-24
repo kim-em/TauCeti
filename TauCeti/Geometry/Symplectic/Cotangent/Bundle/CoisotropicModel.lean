@@ -17,88 +17,96 @@ import TauCeti.Geometry.Manifold.SmoothEmbedding.LeftInverse
 import TauCeti.Geometry.Manifold.TwoForm.Kernel
 import TauCeti.Topology.Algebra.Module.FiniteDimension
 import TauCeti.Topology.VectorBundle.Hom
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The coisotropic embedding model of a presymplectic form
 
-Let `σ` be a two-form on a finite-dimensional manifold `Q` and let `D` be a distribution on `Q`
-complementary to the kernel of `σ` at every point, `T_q Q = D_q ⊕ ker σ_q`. The annihilators
-`D⁰_q ⊆ T*_q Q` of a smooth distribution of rank `k` form a smooth vector subbundle of rank
-`r = dim Q - k` of the cotangent bundle (`TauCeti.IsContMDiffDistribution.annihilatorFiberBundle`),
-and restriction to `ker σ_q` identifies each fibre `D⁰_q` with the dual `(ker σ_q)*`. So `D⁰` is a
-realization of the dual of the kernel bundle of `σ` inside `T*Q`. On its total space, Gotay's
-**coisotropic model form** is
+Let $`\sigma` be a two-form on a finite-dimensional manifold $`Q` and let $`D` be a distribution on
+$`Q` complementary to the kernel of $`\sigma` at every point, $`T_q Q = D_q \oplus \ker \sigma_q`.
+The annihilators $`D^0_q \subseteq T^*_q Q` of a smooth distribution of rank $`k` form a smooth
+vector subbundle of rank $`r = \dim Q - k` of the cotangent bundle
+({name}`TauCeti.IsContMDiffDistribution.annihilatorFiberBundle`), and restriction to
+$`\ker \sigma_q` identifies each fibre $`D^0_q` with the dual $`(\ker \sigma_q)^*`. So $`D^0` is a
+realization of the dual of the kernel bundle of $`\sigma` inside $`T\cdot Q`. On its total space,
+Gotay's *coisotropic model form* is
 
-`Ω = π^* σ + ι^* ω`
+$`\Omega = \pi^* \sigma + \iota^* \omega`
 
-(`TauCeti.CotangentBundle.coisotropicModelForm`), where `π : D⁰ → Q` is the projection,
-`ι : D⁰ → T*Q` the inclusion and `ω = -dλ` the canonical symplectic form of `T*Q`. This file
-proves that, when `D` is complementary to `ker σ`, `Ω` is nondegenerate near the zero section, and
-symplectic there when `σ` is closed, that the zero section pulls `Ω` back to `σ`, and that the
-tangent spaces of the zero section are coisotropic for it: this is the model of Gotay's
-coisotropic embedding theorem.
+({forward}`TauCeti.CotangentBundle.coisotropicModelForm`), where $`\pi : D^0 \to Q` is the
+projection, $`\iota : D^0 \to T\cdot Q` the inclusion and $`\omega = -d\lambda` the canonical
+symplectic form of $`T\cdot Q`. This file proves that, when $`D` is complementary to $`\ker \sigma`,
+$`\Omega` is nondegenerate near the zero section, and symplectic there when $`\sigma` is closed,
+that the zero section pulls $`\Omega` back to $`\sigma`, and that the tangent spaces of the zero
+section are coisotropic for it: this is the model of Gotay's coisotropic embedding theorem.
 
-* Along the zero section, in the splitting `T_(0_q) D⁰ ≅ T_q Q × D⁰_q` of
-  `TauCeti.Bundle.zeroSectionTangentEquiv`, the inclusion `ι` has differential `(v, a) ↦ (v, a)`
-  in the preferred chart of `T*Q` at the zero covector
-  (`TauCeti.CotangentBundle.mfderiv_annihilatorInclusion_zeroSection`), so
-  `Ω((v, a), (v', a')) = σ(v, v') + a'(v) - a(v')`
-  (`TauCeti.CotangentBundle.eval₂_coisotropicModelForm_zeroSection`).
-* A covector `a ∈ D⁰_q` satisfies `a(v) = a(P v)` for the projection `P` onto `ker σ_q` along
-  `D_q`. Restricting `a` to `ker σ_q` therefore carries `Ω` at the zero covector over `q` to the
-  linear coisotropic model `LinearMap.BilinForm.IsAlt.coisotropicModel` of `σ_q` on
-  `T_q Q × (ker σ_q)*` (`TauCeti.CotangentBundle.exists_linearEquiv_coisotropicModel`). Hence
-  `Ω` is nondegenerate along the zero section
-  (`TauCeti.CotangentBundle.nondegenerate_bilinFormAt_coisotropicModelForm_zeroSection`), and the
-  zero section is coisotropic: the `Ω`-orthogonal of its tangent space is the image of
-  `ker σ_q`
-  (`TauCeti.CotangentBundle.forall_eval₂_coisotropicModelForm_mfderiv_zeroSection_eq_zero_iff`).
-* The zero section pulls `Ω` back to `σ`
-  (`TauCeti.CotangentBundle.mpullback_zeroSection_coisotropicModelForm`), and `Ω` is closed
-  exactly when `σ` is (`TauCeti.CotangentBundle.isClosed_coisotropicModelForm_iff`).
-* Nondegeneracy is an open condition, so `Ω` is nondegenerate on an open neighbourhood of the
+* Along the zero section, in the splitting $`T_{0_q} D^0 \cong T_q Q \times D^0_q` of
+  {name}`TauCeti.Bundle.zeroSectionTangentEquiv`, the inclusion $`\iota` has differential
+  $`(v, a) \mapsto (v, a)` in the preferred chart of $`T\cdot Q` at the zero covector
+  ({name}`TauCeti.CotangentBundle.mfderiv_annihilatorInclusion_zeroSection`), so
+  $`\Omega((v, a), (v', a')) = \sigma(v, v') + a'(v) - a(v')`
+  ({forward}`TauCeti.CotangentBundle.eval₂_coisotropicModelForm_zeroSection`).
+* A covector $`a \in D^0_q` satisfies $`a(v) = a(P v)` for the projection $`P` onto $`\ker \sigma_q`
+  along $`D_q`. Restricting $`a` to $`\ker \sigma_q` therefore carries $`\Omega` at the zero
+  covector over $`q` to the linear coisotropic model
+  {name}`LinearMap.BilinForm.IsAlt.coisotropicModel` of $`\sigma_q` on
+  $`T_q Q \times (\ker \sigma_q)^*`
+  ({forward}`TauCeti.CotangentBundle.exists_linearEquiv_coisotropicModel`). Hence $`\Omega` is
+  nondegenerate along the zero section
+  ({forward}`TauCeti.CotangentBundle.nondegenerate_bilinFormAt_coisotropicModelForm_zeroSection`),
+  and the zero section is coisotropic: the $`\Omega`-orthogonal of its tangent space is the image of
+  $`\ker \sigma_q`
+  ({forward}`TauCeti.CotangentBundle.forall_eval₂_coisotropicModelForm_mfderiv_zeroSection_eq_zero_iff`).
+* The zero section pulls $`\Omega` back to $`\sigma`
+  ({forward}`TauCeti.CotangentBundle.mpullback_zeroSection_coisotropicModelForm`), and $`\Omega` is
+  closed exactly when $`\sigma` is
+  ({forward}`TauCeti.CotangentBundle.isClosed_coisotropicModelForm_iff`).
+* Nondegeneracy is an open condition, so $`\Omega` is nondegenerate on an open neighbourhood of the
   zero section
-  (`TauCeti.CotangentBundle.exists_opens_isNondegenerate_mpullback_coisotropicModelForm`).
-  For a closed `σ` and the canonical bundle structure on the annihilators of a smooth
-  distribution, `Ω` is a symplectic form there
-  (`TauCeti.CotangentBundle.exists_opens_isSymplectic_mpullback_coisotropicModelForm`).
-* Whatever the complement `D`, on every open neighbourhood `U` of the zero section on which `Ω`
-  is nondegenerate the zero section, read in `U`, is a coisotropic embedding
-  (`TauCeti.CotangentBundle.isCoisotropicEmbedding_zeroSection_coisotropicModelForm`) pulling the
-  restriction of `Ω` back to `σ`
-  (`TauCeti.CotangentBundle.mpullback_zeroSection_mpullback_coisotropicModelForm`). Via the
-  coisotropic embedding theorem, for a compact Hausdorff second-countable boundaryless `Q` and
-  neighbourhoods on which the model forms are symplectic (so `σ` is closed), the germ of `Ω` along
-  the zero section therefore does not depend on `D`
-  (`TauCeti.CotangentBundle.exists_diffeomorph_opens_coisotropicModelForm`, in
-  `TauCeti.Geometry.Symplectic.Lagrangian.Embedding.Coisotropic.NormalForm`).
-* **Gotay's coisotropic embedding theorem.** If `σ` is closed and its kernels have constant
-  dimension, a smooth complement `D` of its kernel distribution exists
-  (`TauCeti.IsContMDiffDistribution.exists_isCompl`), so on a Hausdorff σ-compact boundaryless
-  manifold the model applies with no choice supplied: the zero section is a coisotropic embedding
-  of `Q` into an open neighbourhood on which `Ω` is symplectic, pulling `Ω` back to `σ`
-  (`TauCeti.CotangentBundle.exists_isCoisotropicEmbedding_coisotropicModelForm`). Every
-  presymplectic manifold is therefore an embedded coisotropic submanifold of a symplectic
+  ({forward}`TauCeti.CotangentBundle.exists_opens_isNondegenerate_mpullback_coisotropicModelForm`).
+  For a closed $`\sigma` and the canonical bundle structure on the annihilators of a smooth
+  distribution, $`\Omega` is a symplectic form there
+  ({forward}`TauCeti.CotangentBundle.exists_opens_isSymplectic_mpullback_coisotropicModelForm`).
+* Whatever the complement $`D`, on every open neighbourhood $`U` of the zero section on which
+  $`\Omega` is nondegenerate the zero section, read in $`U`, is a coisotropic embedding
+  ({forward}`TauCeti.CotangentBundle.isCoisotropicEmbedding_zeroSection_coisotropicModelForm`)
+  pulling the restriction of $`\Omega` back to $`\sigma`
+  ({forward}`TauCeti.CotangentBundle.mpullback_zeroSection_mpullback_coisotropicModelForm`). Via the
+  coisotropic embedding theorem, for a compact Hausdorff second-countable boundaryless $`Q` and
+  neighbourhoods on which the model forms are symplectic (so $`\sigma` is closed), the germ of
+  $`\Omega` along the zero section therefore does not depend on $`D`
+  ({name (scope := "TauCeti.Geometry.Symplectic.Lagrangian.Embedding.Coisotropic.NormalForm")}`TauCeti.CotangentBundle.exists_diffeomorph_opens_coisotropicModelForm`,
+  in {module -checked}`TauCeti.Geometry.Symplectic.Lagrangian.Embedding.Coisotropic.NormalForm`).
+* *Gotay's coisotropic embedding theorem.* If $`\sigma` is closed and its kernels have constant
+  dimension, a smooth complement $`D` of its kernel distribution exists
+  ({name}`TauCeti.IsContMDiffDistribution.exists_isCompl`), so on a Hausdorff σ-compact boundaryless
+  manifold the model applies with no choice supplied: the zero section is a coisotropic embedding of
+  $`Q` into an open neighbourhood on which $`\Omega` is symplectic, pulling $`\Omega` back to
+  $`\sigma` ({forward}`TauCeti.CotangentBundle.exists_isCoisotropicEmbedding_coisotropicModelForm`).
+  Every presymplectic manifold is therefore an embedded coisotropic submanifold of a symplectic
   manifold, with the induced form.
-* **The zero form.** For `σ = 0` the complement of the kernel is the zero distribution, whose
-  annihilator bundle is the whole cotangent bundle: the inclusion `ι` is a diffeomorphism onto
-  `T*Q`, and the model form is the pullback of `ω` along it
-  (`TauCeti.CotangentBundle.exists_diffeomorph_coisotropicModelForm_zero`). This is the model of a
-  Lagrangian submanifold.
+* *The zero form.* For $`\sigma = 0` the complement of the kernel is the zero distribution, whose
+  annihilator bundle is the whole cotangent bundle: the inclusion $`\iota` is a diffeomorphism onto
+  $`T\cdot Q`, and the model form is the pullback of $`\omega` along it
+  ({forward}`TauCeti.CotangentBundle.exists_diffeomorph_coisotropicModelForm_zero`). This is the
+  model of a Lagrangian submanifold.
 
-Apart from `TauCeti.CotangentBundle.exists_opens_isSymplectic_mpullback_coisotropicModelForm`,
-`TauCeti.CotangentBundle.exists_isCoisotropicEmbedding_coisotropicModelForm` and
-`TauCeti.CotangentBundle.exists_diffeomorph_coisotropicModelForm_zero`, the results hold for any
-smooth vector bundle structure on the annihilators, with model fibre `F`, for which the inclusion
-into `T*Q` is smooth. This keeps the local bundle instances of
-`TauCeti.IsContMDiffDistribution.annihilatorFiberBundle` out of the statements; those three
+Apart from
+{forward}`TauCeti.CotangentBundle.exists_opens_isSymplectic_mpullback_coisotropicModelForm`,
+{forward}`TauCeti.CotangentBundle.exists_isCoisotropicEmbedding_coisotropicModelForm` and
+{forward}`TauCeti.CotangentBundle.exists_diffeomorph_coisotropicModelForm_zero`, the results hold
+for any smooth vector bundle structure on the annihilators, with model fibre $`F`, for which the
+inclusion into $`T\cdot Q` is smooth. This keeps the local bundle instances of
+{name}`TauCeti.IsContMDiffDistribution.annihilatorFiberBundle` out of the statements; those three
 declarations instantiate them.
 
 ## References
 
-* M. J. Gotay, *On coisotropic imbeddings of presymplectic manifolds*, Proceedings of the
+* M. J. Gotay, _On coisotropic imbeddings of presymplectic manifolds_, Proceedings of the
   American Mathematical Society 84 (1982), 111–114.
-* V. Guillemin and S. Sternberg, *Symplectic Techniques in Physics*, Cambridge University Press,
+* V. Guillemin and S. Sternberg, _Symplectic Techniques in Physics_, Cambridge University Press,
   1984, Section 39 (the coisotropic embedding theorem).
 -/
 
@@ -126,12 +134,13 @@ local notation "N" => TotalSpace F fun x ↦ annihilatorSpace I D x
 
 local notation "ι" => annihilatorInclusion I D F
 
-/-- **Gotay's coisotropic model form** `Ω = π^* σ + ι^* ω` on the total space of the annihilator
-bundle `D⁰ ⊆ T*Q` of a distribution `D`, where `π : D⁰ → Q` is the projection, `ι : D⁰ → T*Q` the
-inclusion, assumed smooth, and `ω` the canonical symplectic form of `T*Q`. When `D` is
-complementary to the kernel of `σ`, the fibres of `D⁰` are the duals of the kernels of `σ`, and `Ω`
-is nondegenerate near the zero section. It is closed when `σ` is, and the zero section pulls it
-back to `σ`. -/
+/-- *Gotay's coisotropic model form* $`\Omega = \pi^* \sigma + \iota^* \omega` on the total space of
+the annihilator bundle $`D^0 \subseteq T\cdot Q` of a distribution {lean}`D`, where
+$`\pi : D^0 \to Q` is the projection, $`\iota : D^0 \to T\cdot Q` the inclusion, assumed smooth, and
+$`\omega` the canonical symplectic form of $`T\cdot Q`. When {lean}`D` is complementary to the
+kernel of {lean}`σ`, the fibres of $`D^0` are the duals of the kernels of {lean}`σ`, and $`\Omega`
+is nondegenerate near the zero section. It is closed when {lean}`σ` is, and the zero section pulls
+it back to {lean}`σ`. -/
 def coisotropicModelForm
     (hι : ContMDiff (I.prod 𝓘(ℝ, F)) (I.prod 𝓘(ℝ, E →L[ℝ] ℝ)) ∞ (annihilatorInclusion I D F)) :
     SmoothTwoForm (I.prod 𝓘(ℝ, F)) N :=
@@ -140,8 +149,8 @@ def coisotropicModelForm
 
 variable (hι : ContMDiff (I.prod 𝓘(ℝ, F)) (I.prod 𝓘(ℝ, E →L[ℝ] ℝ)) ∞ (annihilatorInclusion I D F))
 
-/-- The coisotropic model form evaluates as `σ` on the projections to `Q` plus the canonical form
-of `T*Q` on the images in `T*Q`. -/
+/-- The coisotropic model form evaluates as {lean}`σ` on the projections to {lean}`Q` plus the
+canonical form of $`T\cdot Q` on the images in $`T\cdot Q`. -/
 theorem eval₂_coisotropicModelForm (z : N) (u u' : TangentSpace (I.prod 𝓘(ℝ, F)) z) :
     SmoothBundleForm.eval₂ (coisotropicModelForm σ hι) z u u' =
       SmoothBundleForm.eval₂ σ z.proj (mfderiv (I.prod 𝓘(ℝ, F)) I (π F _) z u)
@@ -152,9 +161,9 @@ theorem eval₂_coisotropicModelForm (z : N) (u u' : TangentSpace (I.prod 𝓘(�
   rw [coisotropicModelForm, SmoothBundleForm.eval₂_add, SmoothForm.eval₂_mpullback,
     SmoothForm.eval₂_mpullback]
 
-/-- **The coisotropic model form along the zero section.** In the splitting
-`T_(0_q) D⁰ ≅ T_q Q × D⁰_q`, the model form pairs `(v, a)` with `(v', a')` to
-`σ(v, v') + a'(v) - a(v')`. -/
+/-- *The coisotropic model form along the zero section.* In the splitting
+$`T_{0_q} D^0 \cong T_q Q \times D^0_q`, the model form pairs $`(v, a)` with $`(v', a')` to
+$`\sigma(v, v') + a'(v) - a(v')`. -/
 theorem eval₂_coisotropicModelForm_zeroSection (q : Q)
     (u u' : TangentSpace (I.prod 𝓘(ℝ, F)) (zeroSection F (fun x ↦ annihilatorSpace I D x) q)) :
     SmoothBundleForm.eval₂ (coisotropicModelForm σ hι)
@@ -183,7 +192,7 @@ theorem eval₂_coisotropicModelForm_zeroSection (q : Q)
   -- space is only definitionally `E × (E →L[ℝ] ℝ)`, so this needs unfolding rather than `simp`.
   rfl
 
-/-- **The zero section pulls the coisotropic model form back to `σ`.** -/
+/-- *The zero section pulls the coisotropic model form back to {lean}`σ`.* -/
 @[simp]
 theorem mpullback_zeroSection_coisotropicModelForm :
     SmoothForm.mpullback (zeroSection F fun x ↦ annihilatorSpace I D x)
@@ -194,8 +203,8 @@ theorem mpullback_zeroSection_coisotropicModelForm :
     TauCeti.Bundle.zeroSectionTangentEquiv_mfderiv_zeroSection]
   simp
 
-/-- The zero section of `D⁰`, read in an open neighbourhood `U` of it, pulls the restriction of the
-coisotropic model form to `U` back to `σ`. -/
+/-- The zero section of $`D^0`, read in an open neighbourhood {lean}`U` of it, pulls the restriction
+of the coisotropic model form to {lean}`U` back to {lean}`σ`. -/
 theorem mpullback_zeroSection_mpullback_coisotropicModelForm {U : TopologicalSpace.Opens N}
     (hζU : ∀ q, zeroSection F (fun x ↦ annihilatorSpace I D x) q ∈ U)
     (hz : ContMDiff I (I.prod 𝓘(ℝ, F)) ∞
@@ -208,7 +217,7 @@ theorem mpullback_zeroSection_mpullback_coisotropicModelForm {U : TopologicalSpa
   -- subtype; the smoothness proofs do not matter.
   exact mpullback_zeroSection_coisotropicModelForm σ hι
 
-/-- **The coisotropic model form is closed exactly when `σ` is.** -/
+/-- *The coisotropic model form is closed exactly when {lean}`σ` is.* -/
 theorem isClosed_coisotropicModelForm_iff : (coisotropicModelForm σ hι).IsClosed ↔ σ.IsClosed := by
   refine ⟨fun h ↦ ?_, fun h ↦ ?_⟩
   · rw [← mpullback_zeroSection_coisotropicModelForm σ hι]
@@ -217,11 +226,12 @@ theorem isClosed_coisotropicModelForm_iff : (coisotropicModelForm σ hι).IsClos
 
 variable [FiniteDimensional ℝ E]
 
-/-- **The coisotropic model form at the zero section is the linear coisotropic model.** If `D q`
-is complementary to the kernel `K` of `σ_q`, the tangent space of the annihilator bundle at the
-zero covector over `q` is linearly isomorphic to `T_q Q × K*`, carrying the model form to the
-linear coisotropic model `LinearMap.BilinForm.IsAlt.coisotropicModel` of `σ_q` for the projection
-onto `K` along `D q`, and the differential of the zero section to the inclusion `v ↦ (v, 0)`. -/
+/-- *The coisotropic model form at the zero section is the linear coisotropic model.* If {lean}`D q`
+is complementary to the kernel $`K` of $`\sigma_q`, the tangent space of the annihilator bundle at
+the zero covector over {lean}`q` is linearly isomorphic to $`T_q Q \times K^*`, carrying the model
+form to the linear coisotropic model {name}`LinearMap.BilinForm.IsAlt.coisotropicModel` of
+$`\sigma_q` for the projection onto $`K` along {lean}`D q`, and the differential of the zero section
+to the inclusion $`v \mapsto (v, 0)`. -/
 theorem exists_linearEquiv_coisotropicModel (q : Q)
     (hq : IsCompl (D q) (LinearMap.ker (σ.bilinFormAt q))) :
     ∃ e : TangentSpace (I.prod 𝓘(ℝ, F)) (zeroSection F (fun x ↦ annihilatorSpace I D x) q) ≃ₗ[ℝ]
@@ -266,8 +276,8 @@ theorem exists_linearEquiv_coisotropicModel (q : Q)
     rw [hρ, hρ, hP, hP]
   · simp [e]
 
-/-- **The coisotropic model form is nondegenerate along the zero section** wherever `D q` is
-complementary to the kernel of `σ_q`. -/
+/-- *The coisotropic model form is nondegenerate along the zero section* wherever {lean}`D q` is
+complementary to the kernel of $`\sigma_q`. -/
 theorem nondegenerate_bilinFormAt_coisotropicModelForm_zeroSection (q : Q)
     (hq : IsCompl (D q) (LinearMap.ker (σ.bilinFormAt q))) :
     ((coisotropicModelForm σ hι).bilinFormAt
@@ -281,10 +291,10 @@ theorem nondegenerate_bilinFormAt_coisotropicModelForm_zeroSection (q : Q)
   have h := hu (e.symm y)
   rwa [SmoothForm.bilinFormAt_apply, he, e.apply_symm_apply] at h
 
-/-- **The zero section is coisotropic for the model form.** If `D q` is complementary to the kernel
-of `σ_q`, a tangent vector at the zero covector over `q` is orthogonal for the model form to the
-tangent space of the zero section exactly when it is tangent to the zero section in a direction of
-the kernel of `σ_q`. -/
+/-- *The zero section is coisotropic for the model form.* If {lean}`D q` is complementary to the
+kernel of $`\sigma_q`, a tangent vector at the zero covector over {lean}`q` is orthogonal for the
+model form to the tangent space of the zero section exactly when it is tangent to the zero section
+in a direction of the kernel of $`\sigma_q`. -/
 theorem forall_eval₂_coisotropicModelForm_mfderiv_zeroSection_eq_zero_iff (q : Q)
     (hq : IsCompl (D q) (LinearMap.ker (σ.bilinFormAt q)))
     (w : TangentSpace (I.prod 𝓘(ℝ, F)) (zeroSection F (fun x ↦ annihilatorSpace I D x) q)) :
@@ -312,9 +322,9 @@ theorem forall_eval₂_coisotropicModelForm_mfderiv_zeroSection_eq_zero_iff (q :
   · rintro ⟨k, hk, rfl⟩
     exact ⟨k, hk, by rw [ContinuousLinearMap.coe_coe, hζ, LinearMap.inl_apply]⟩
 
-/-- **The coisotropic model form is nondegenerate near the zero section.** If `D` is complementary
-to the kernel of `σ` at every point, then the model form is nondegenerate on an open neighbourhood
-`U` of the zero section, so it restricts to a nondegenerate form on `U`. -/
+/-- *The coisotropic model form is nondegenerate near the zero section.* If {lean}`D` is
+complementary to the kernel of {lean}`σ` at every point, then the model form is nondegenerate on an
+open neighbourhood $`U` of the zero section, so it restricts to a nondegenerate form on $`U`. -/
 theorem exists_opens_isNondegenerate_mpullback_coisotropicModelForm [FiniteDimensional ℝ F]
     (hσC : ∀ q, IsCompl (D q) (LinearMap.ker (σ.bilinFormAt q))) :
     ∃ U : TopologicalSpace.Opens N,
@@ -334,10 +344,10 @@ theorem exists_opens_isNondegenerate_mpullback_coisotropicModelForm [FiniteDimen
     SmoothTwoForm.isNondegenerate_mpullback_subtype_val_of_forall fun z ↦
       SmoothTwoForm.isInvertible_flat_iff.mp z.property⟩
 
-/-- **The zero section is a coisotropic embedding into the model.** Let `D` be complementary to the
-kernel of `σ` at every point, and let `U` be an open neighbourhood of the zero section of `D⁰` on
-which the coisotropic model form is nondegenerate. Then the zero section, read in `U`, is a
-coisotropic embedding for the restriction of the model form to `U`. -/
+/-- *The zero section is a coisotropic embedding into the model.* Let {lean}`D` be complementary to
+the kernel of {lean}`σ` at every point, and let {lean}`U` be an open neighbourhood of the zero
+section of $`D^0` on which the coisotropic model form is nondegenerate. Then the zero section, read
+in {lean}`U`, is a coisotropic embedding for the restriction of the model form to {lean}`U`. -/
 theorem isCoisotropicEmbedding_zeroSection_coisotropicModelForm [FiniteDimensional ℝ F]
     [I.Boundaryless] (hσC : ∀ q, IsCompl (D q) (LinearMap.ker (σ.bilinFormAt q)))
     {U : TopologicalSpace.Opens N}
@@ -373,10 +383,11 @@ theorem isCoisotropicEmbedding_zeroSection_coisotropicModelForm [FiniteDimension
 
 end Model
 
-/-- **The coisotropic embedding model.** Let `σ` be a closed two-form on `Q` and `D` a smooth
-distribution of rank `k` complementary to the kernel of `σ` at every point, so that the kernels
-have constant rank `r`. On an open neighbourhood `U` of the zero section of the annihilator bundle
-`D⁰ ≅ (ker σ)*`, of rank `r`, the coisotropic model form restricts to a symplectic form. -/
+/-- *The coisotropic embedding model.* Let {lean}`σ` be a closed two-form on {lean}`Q` and {lean}`D`
+a smooth distribution of rank {lean}`k` complementary to the kernel of {lean}`σ` at every point, so
+that the kernels have constant rank {lean}`r`. On an open neighbourhood $`U` of the zero section of
+the annihilator bundle $`D^0 \cong (\ker \sigma)^*`, of rank {lean}`r`, the coisotropic model form
+restricts to a symplectic form. -/
 theorem exists_opens_isSymplectic_mpullback_coisotropicModelForm [FiniteDimensional ℝ E] {k r : ℕ}
     (hσ : σ.IsClosed)
     (hC : IsContMDiffDistribution I ∞ k D) (hk : k + r = finrank ℝ E)
@@ -403,14 +414,14 @@ section Existence
 
 variable [FiniteDimensional ℝ E] [I.Boundaryless] [T2Space Q] [SigmaCompactSpace Q]
 
-/-- **Gotay's coisotropic embedding theorem.** Let `σ` be a closed two-form on a Hausdorff
-σ-compact boundaryless manifold `Q`, whose kernels all have dimension `r`, and let
-`k + r = dim Q`. Then there is a smooth distribution `D` of rank `k` complementary to the kernels of
-`σ`, and an open neighbourhood `U` of the zero section of its annihilator bundle `D⁰ ≅ (ker σ)*`,
-of rank `r`, on which the coisotropic model form is symplectic. The zero section, as a map
-`z : Q → U`, is a coisotropic embedding and pulls the model form back to `σ`. So every
-presymplectic manifold is an embedded coisotropic submanifold of a symplectic manifold, with the
-presymplectic form induced from the ambient one. -/
+/-- *Gotay's coisotropic embedding theorem.* Let {lean}`σ` be a closed two-form on a Hausdorff
+σ-compact boundaryless manifold {lean}`Q`, whose kernels all have dimension {lean}`r`, and let
+$`k + r = \dim Q`. Then there is a smooth distribution $`D` of rank {lean}`k` complementary to the
+kernels of {lean}`σ`, and an open neighbourhood $`U` of the zero section of its annihilator bundle
+$`D^0 \cong (\ker \sigma)^*`, of rank {lean}`r`, on which the coisotropic model form is symplectic.
+The zero section, as a map $`z : Q \to U`, is a coisotropic embedding and pulls the model form back
+to {lean}`σ`. So every presymplectic manifold is an embedded coisotropic submanifold of a symplectic
+manifold, with the presymplectic form induced from the ambient one. -/
 theorem exists_isCoisotropicEmbedding_coisotropicModelForm {k r : ℕ} (hσ : σ.IsClosed)
     (hr : ∀ q, finrank ℝ (LinearMap.ker (σ.bilinFormAt q)) = r) (hk : k + r = finrank ℝ E) :
     ∃ (D : Π x : Q, Submodule ℝ (TangentSpace I x)) (hD : IsContMDiffDistribution I ∞ k D),
@@ -452,13 +463,13 @@ section Zero
 
 variable [FiniteDimensional ℝ E] [I.Boundaryless]
 
-/-- **The coisotropic model of the zero form is the cotangent bundle.** The kernel of the zero
-two-form on `Q` is the whole tangent bundle, so its only complementary distribution is `D = 0`,
-of rank `0`, and the fibres of the annihilator bundle `D⁰ = (ker 0)*` are the whole cotangent
-spaces. The inclusion `ι : D⁰ → T*Q` is then a diffeomorphism, and the coisotropic model form of
-`0` is the pullback along it of the canonical symplectic form `ω = -dλ` of `T*Q`. So for a
-Lagrangian submanifold, on which the induced form vanishes, the coisotropic model is the
-cotangent model of Weinstein's neighbourhood theorem. -/
+/-- *The coisotropic model of the zero form is the cotangent bundle.* The kernel of the zero
+two-form on {lean}`Q` is the whole tangent bundle, so its only complementary distribution is
+$`D = 0`, of rank $`0`, and the fibres of the annihilator bundle $`D^0 = (\ker 0)^*` are the whole
+cotangent spaces. The inclusion $`\iota : D^0 \to T\cdot Q` is then a diffeomorphism, and the
+coisotropic model form of $`0` is the pullback along it of the canonical symplectic form
+$`\omega = -d\lambda` of $`T\cdot Q`. So for a Lagrangian submanifold, on which the induced form
+vanishes, the coisotropic model is the cotangent model of Weinstein's neighbourhood theorem. -/
 theorem exists_diffeomorph_coisotropicModelForm_zero :
     -- `∞ + 1` is definitionally `∞` in `WithTop ℕ∞`, so the smooth structure is reused as is.
     haveI : IsManifold I (∞ + 1) Q := ‹IsManifold I ∞ Q›

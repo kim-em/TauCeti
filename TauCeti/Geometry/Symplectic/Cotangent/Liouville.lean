@@ -8,41 +8,46 @@ module
 public import Mathlib.Analysis.Calculus.DifferentialForm.Basic
 public import TauCeti.Geometry.Symplectic.Cotangent.StrongDual
 public import TauCeti.LinearAlgebra.BilinearMap.Multilinear
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Liouville form on a linear cotangent space
 
-The normed linear cotangent space `V × V'`, formed using the continuous dual, carries the
+The normed linear cotangent space $`V \times V'`, formed using the continuous dual, carries the
 tautological, or Liouville, one-form
 
-`λ_(q,p)(δq,δp) = p(δq)`.
+$`\lambda_{(q,p)}(\delta q, \delta p) = p(\delta q)`.
 
 This file constructs that differential form and proves the sign convention already used by
-`TauCeti.cotangentSymplecticForm`:
+{name}`TauCeti.cotangentSymplecticForm`:
 
-`strongDualCotangentSymplecticForm = -dλ`.
+$`\operatorname{strongDualCotangentSymplecticForm} = -d\lambda`.
 
 Thus the canonical symplectic form on the linear cotangent model is exact. This is the linear
 (vector-space) model for the exact cotangent-bundle geometry used in Lagrangian Floer homology;
 nothing in this file assumes finite dimension. The construction follows McDuff--Salamon,
-*Introduction to Symplectic Topology*, Section 3.2.
+_Introduction to Symplectic Topology_, Section 3.2.
 
 ## Main declarations
 
-* `TauCeti.cotangentLiouvilleFormCLM`: the Liouville form as a continuous linear map of the base
-  point, which is what makes it smooth.
-* `TauCeti.cotangentLiouvilleForm`: the tautological one-form on `V × StrongDual ℝ V`.
-* `TauCeti.cotangentLiouvilleForm_apply`: its evaluation formula.
-* `TauCeti.contDiff_cotangentLiouvilleForm`: smoothness of the form-valued map, from which
-  `TauCeti.differentiable_cotangentLiouvilleForm` and
-  `TauCeti.differentiableAt_cotangentLiouvilleForm` follow.
-* `TauCeti.extDeriv_cotangentLiouvilleForm_apply`: the coordinate formula for the exterior
+* {forward}`TauCeti.cotangentLiouvilleFormCLM`: the Liouville form as a continuous linear map of the
+  base point, which is what makes it smooth.
+* {forward}`TauCeti.cotangentLiouvilleForm`: the tautological one-form on
+  $`V \times \operatorname{StrongDual}(\mathbb{R}, V)`.
+* {forward}`TauCeti.cotangentLiouvilleForm_apply`: its evaluation formula.
+* {forward}`TauCeti.contDiff_cotangentLiouvilleForm`: smoothness of the form-valued map, from which
+  {forward}`TauCeti.differentiable_cotangentLiouvilleForm` and
+  {forward}`TauCeti.differentiableAt_cotangentLiouvilleForm` follow.
+* {forward}`TauCeti.extDeriv_cotangentLiouvilleForm_apply`: the coordinate formula for the exterior
   derivative.
-* `TauCeti.neg_extDeriv_cotangentLiouvilleForm`: the exactness identity `ω = -dλ`, as an equality
-  of alternating two-forms, and `TauCeti.neg_extDeriv_cotangentLiouvilleForm_apply`, its
-  evaluation on a pair of tangent vectors.
-* `ContinuousLinearEquiv.cotangentLiouvilleForm_cotangent`: the cotangent lift of a continuous
-  linear equivalence preserves the Liouville forms.
+* {forward}`TauCeti.neg_extDeriv_cotangentLiouvilleForm`: the exactness identity
+  $`\omega = -d\lambda`, as an equality of alternating two-forms, and
+  {forward}`TauCeti.neg_extDeriv_cotangentLiouvilleForm_apply`, its evaluation on a pair of tangent
+  vectors.
+* {forward}`ContinuousLinearEquiv.cotangentLiouvilleForm_cotangent`: the cotangent lift of a
+  continuous linear equivalence preserves the Liouville forms.
 -/
 
 public section
@@ -55,9 +60,10 @@ namespace TauCeti
 
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
 
-/-- The Liouville form read as a continuous linear map of the base point: `(q, p)` is sent to the
-one-form `(δq, δp) ↦ p(δq)`, which depends linearly and continuously on `(q, p)`. This packaging
-is what gives the smoothness of `TauCeti.cotangentLiouvilleForm`. -/
+/-- The Liouville form read as a continuous linear map of the base point: $`(q, p)` is sent to the
+one-form $`(\delta q, \delta p) \mapsto p(\delta q)`, which depends linearly and continuously on
+$`(q, p)`. This packaging is what gives the smoothness of {forward}`TauCeti.cotangentLiouvilleForm`.
+-/
 noncomputable def cotangentLiouvilleFormCLM :
     (V × StrongDual ℝ V) →L[ℝ]
       ((V × StrongDual ℝ V) [⋀^Fin 1]→L[ℝ] ℝ) :=
@@ -68,14 +74,14 @@ noncomputable def cotangentLiouvilleFormCLM :
       (ContinuousLinearMap.fst ℝ V (StrongDual ℝ V))).comp <|
         ContinuousLinearMap.snd ℝ V (StrongDual ℝ V)
 
-/-- The tautological one-form on the linear cotangent space. At `(q, p)`, it evaluates a tangent
-vector `(δq, δp)` by `p(δq)`. -/
+/-- The tautological one-form on the linear cotangent space. At $`(q, p)`, it evaluates a tangent
+vector $`(\delta q, \delta p)` by $`p(\delta q)`. -/
 noncomputable def cotangentLiouvilleForm (x : V × StrongDual ℝ V) :
     (V × StrongDual ℝ V) [⋀^Fin 1]→L[ℝ] ℝ :=
   cotangentLiouvilleFormCLM x
 
 /-- The Liouville form is the underlying function of the continuous linear map
-`TauCeti.cotangentLiouvilleFormCLM`. -/
+{name}`TauCeti.cotangentLiouvilleFormCLM`. -/
 lemma cotangentLiouvilleForm_eq_coe :
     cotangentLiouvilleForm (V := V) = ⇑(cotangentLiouvilleFormCLM (V := V)) := by
   funext y
@@ -124,7 +130,7 @@ private lemma hasFDerivAt_cotangentLiouvilleForm_apply
   exact L.hasFDerivAt
 
 /-- Coordinate formula for the exterior derivative of the Liouville form, evaluated on two
-tangent vectors: `dλ_x(v, w) = δp_v(δq_w) - δp_w(δq_v)`. -/
+tangent vectors: $`d\lambda_x(v, w) = \delta p_v(\delta q_w) - \delta p_w(\delta q_v)`. -/
 @[simp]
 lemma extDeriv_cotangentLiouvilleForm_apply (x : V × StrongDual ℝ V)
     (v : Fin 2 → V × StrongDual ℝ V) :
@@ -140,7 +146,7 @@ lemma extDeriv_cotangentLiouvilleForm_apply (x : V × StrongDual ℝ V)
   · exact differentiableAt_cotangentLiouvilleForm x
 
 /-- The canonical cotangent symplectic form is minus the exterior derivative of the Liouville
-form, with the identity stated in the direction of the convention `ω = -dλ`. -/
+form, with the identity stated in the direction of the convention $`\omega = -d\lambda`. -/
 lemma neg_extDeriv_cotangentLiouvilleForm_apply (x : V × StrongDual ℝ V)
     (v : Fin 2 → V × StrongDual ℝ V) :
     -extDeriv cotangentLiouvilleForm x v =
@@ -149,9 +155,10 @@ lemma neg_extDeriv_cotangentLiouvilleForm_apply (x : V × StrongDual ℝ V)
     strongDualCotangentSymplecticForm_apply]
   ring
 
-/-- **Exactness of the canonical cotangent symplectic form.** At every base point, minus the
-exterior derivative of the Liouville form is `TauCeti.strongDualCotangentSymplecticForm`, as an
-equality of alternating two-forms on the tangent space. This is the convention `ω = -dλ`. -/
+/-- *Exactness of the canonical cotangent symplectic form.* At every base point, minus the exterior
+derivative of the Liouville form is {name}`TauCeti.strongDualCotangentSymplecticForm`, as an
+equality of alternating two-forms on the tangent space. This is the convention
+$`\omega = -d\lambda`. -/
 lemma neg_extDeriv_cotangentLiouvilleForm (x : V × StrongDual ℝ V) :
     -(extDeriv cotangentLiouvilleForm x).toAlternatingMap =
       (strongDualCotangentSymplecticForm (V := V)).isAlt.toAlternatingMap := by
@@ -172,7 +179,7 @@ variable {V W : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [NormedAddComm
   [NormedSpace ℝ W]
 
 /-- The cotangent lift of a continuous linear equivalence preserves the Liouville forms:
-`λ_(g · x)(g · v) = λ_x(v)`. -/
+$`\lambda_{g \cdot x}(g \cdot v) = \lambda_x(v)`. -/
 theorem cotangentLiouvilleForm_cotangent (g : V ≃L[ℝ] W) (x : V × StrongDual ℝ V)
     (v : Fin 1 → V × StrongDual ℝ V) :
     cotangentLiouvilleForm (g.cotangent x) (fun i ↦ g.cotangent (v i)) =

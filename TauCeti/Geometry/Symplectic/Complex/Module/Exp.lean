@@ -12,16 +12,20 @@ public import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 public import Mathlib.Topology.Algebra.Module.FiniteDimension
 public import TauCeti.Geometry.Symplectic.Complex.Module.Basic
 import Mathlib.Analysis.SpecialFunctions.Exponential
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The exponential of the complex structure of a complex normed space
 
-On a finite-dimensional complex normed space `F`, the almost complex structure
-`TauCeti.AlmostComplexStructure.ofComplexModule F` is multiplication by `i`. Its real multiples
-exponentiate, in the algebra `F →L[ℝ] F` of real-linear maps, to multiplication by unit complex
-numbers: `exp (θ i) = e^{iθ}` (`TauCeti.AlmostComplexStructure.exp_smul_ofComplexModule`). In
-particular `exp (-π i) = -1` (`TauCeti.AlmostComplexStructure.exp_neg_pi_smul_ofComplexModule`),
-the return map of the linear Hamiltonian flow `y' = -π i y` over one period.
+On a finite-dimensional complex normed space $`F`, the almost complex structure
+{name}`TauCeti.AlmostComplexStructure.ofComplexModule` applied to $`F` is multiplication by $`i`.
+Its real multiples exponentiate, in the algebra $`F \to F` (continuous) of real-linear maps, to
+multiplication by unit complex numbers: $`\exp(\theta i) = e^{i\theta}`
+({forward}`TauCeti.AlmostComplexStructure.exp_smul_ofComplexModule`). In particular
+$`\exp(-\pi(i)) = -1` ({forward}`TauCeti.AlmostComplexStructure.exp_neg_pi_smul_ofComplexModule`),
+the return map of the linear Hamiltonian flow $`y' = -\pi i y` over one period.
 -/
 
 public section
@@ -34,8 +38,8 @@ open ContinuousLinearMap
 
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℂ F] [FiniteDimensional ℂ F]
 
-/-- **The exponential of a real multiple of `i`.** In the algebra of real-linear maps of a
-finite-dimensional complex normed space, `exp (θ i)` is multiplication by `e^{iθ}`. -/
+/-- *The exponential of a real multiple of $`i`.* In the algebra of real-linear maps of a
+finite-dimensional complex normed space, $`\exp(\theta(i))` is multiplication by $`e^{i\theta}`. -/
 theorem exp_smul_ofComplexModule (θ : ℝ) :
     NormedSpace.exp (θ • (ofComplexModule F).toLinearMap.toContinuousLinearMap) =
       lsmul ℝ ℂ (Complex.exp (θ * Complex.I)) := by
@@ -58,7 +62,7 @@ theorem exp_smul_ofComplexModule (θ : ℝ) :
   rfl
 
 /-- In the algebra of real-linear maps of a finite-dimensional complex normed space,
-`exp (-π i) = -1`. -/
+$`\exp(-\pi(i)) = -1`. -/
 theorem exp_neg_pi_smul_ofComplexModule :
     NormedSpace.exp (-Real.pi • (ofComplexModule F).toLinearMap.toContinuousLinearMap) = -1 := by
   rw [exp_smul_ofComplexModule, Complex.ofReal_neg, neg_mul, Complex.exp_neg,

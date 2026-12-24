@@ -10,44 +10,49 @@ public import TauCeti.Geometry.Symplectic.Lagrangian.Basic
 import TauCeti.Analysis.Matrix.SymplecticGroup.Maslov.Lagrangian
 import TauCeti.LinearAlgebra.Basis.Basic
 import TauCeti.LinearAlgebra.BilinearForm.Lagrangian.Basis
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Loops of linear symplectic maps preserving a Lagrangian subspace
 
-Let `(V, ω)` be a finite-dimensional symplectic vector space and `L ⊆ V` a Lagrangian subspace. A
-loop `g` of linear symplectic maps of `V` that preserves `L` at every time has Maslov index zero
-(`TauCeti.SymplecticForm.maslovIndex_eq_zero_of_mapsTo`). Indeed, a basis of `L` extends to a
-symplectic basis of `V` with `L` spanned by its first half
-(`LinearMap.BilinForm.IsAlt.exists_basis_toMatrix_eq_J_inl_eq`); in this basis the matrices of
-`g` have a vanishing lower left block, and such loops of symplectic matrices have Maslov index
-zero (`TauCeti.GLSymplectic.maslovIndex_eq_zero_of_toBlocks₂₁_eq_zero`).
+Let $`(V, \omega)` be a finite-dimensional symplectic vector space and $`L \subseteq V` a Lagrangian
+subspace. A loop $`g` of linear symplectic maps of $`V` that preserves $`L` at every time has Maslov
+index zero ({forward}`TauCeti.SymplecticForm.maslovIndex_eq_zero_of_mapsTo`). Indeed, a basis of
+$`L` extends to a symplectic basis of $`V` with $`L` spanned by its first half
+({name}`LinearMap.BilinForm.IsAlt.exists_basis_toMatrix_eq_J_inl_eq`); in this basis the matrices of
+$`g` have a vanishing lower left block, and such loops of symplectic matrices have Maslov index zero
+({name}`TauCeti.GLSymplectic.maslovIndex_eq_zero_of_toBlocks₂₁_eq_zero`).
 
-So changing the frame of a path of linear symplectic maps by a loop preserving `L` does not change
-its Conley–Zehnder index (`TauCeti.SymplecticForm.conleyZehnderIndex_frameChange_of_mapsTo`), by
-the change of frame law `TauCeti.SymplecticForm.conleyZehnderIndex_frameChange`. This is the
-linear algebra behind gradings read in frames adapted to a Lagrangian distribution, such as the
-vertical distribution of a cotangent bundle: two such frames along a periodic orbit differ by a
-loop preserving the model Lagrangian, so they assign the orbit the same Conley–Zehnder index.
+So changing the frame of a path of linear symplectic maps by a loop preserving $`L` does not change
+its Conley–Zehnder index
+({forward}`TauCeti.SymplecticForm.conleyZehnderIndex_frameChange_of_mapsTo`), by the change of frame
+law {name}`TauCeti.SymplecticForm.conleyZehnderIndex_frameChange`. This is the linear algebra behind
+gradings read in frames adapted to a Lagrangian distribution, such as the vertical distribution of a
+cotangent bundle: two such frames along a periodic orbit differ by a loop preserving the model
+Lagrangian, so they assign the orbit the same Conley–Zehnder index.
 
-The statement concerns loops, not single maps: the shear `(q, p) ↦ (q, p + c q)` preserves the
-vertical Lagrangian `0 ⊕ ℝ` of `ℝ²` for every `c`, but its Maslov phase is not `±1` for `c ≠ 0`.
+The statement concerns loops, not single maps: the shear $`(q, p) \mapsto (q, p + c q)` preserves
+the vertical Lagrangian $`0 \oplus \mathbb{R}` of $`\mathbb{R}^2` for every $`c`, but its Maslov
+phase is not $`\pm1` for $`c \ne 0`.
 
 ## Main results
 
-* `TauCeti.SymplecticForm.maslovIndex_eq_zero_of_mapsTo`: a loop of linear symplectic maps
+* {forward}`TauCeti.SymplecticForm.maslovIndex_eq_zero_of_mapsTo`: a loop of linear symplectic maps
   preserving a Lagrangian subspace has Maslov index zero.
-* `TauCeti.SymplecticForm.conleyZehnderIndex_frameChange_of_mapsTo`: changing the frame by such a
-  loop keeps the Conley–Zehnder index.
-* `TauCeti.SymplecticForm.maslovIndex_eq_zero_of_mul_eq_mul`: a loop conjugate, by a path from
-  `b 0` to `T ∘ b 0`, to a path from `g 0` to `T ∘ g 0 ∘ T` preserving `L`, for an involution `T`
-  preserving `L`, has Maslov index zero.
+* {forward}`TauCeti.SymplecticForm.conleyZehnderIndex_frameChange_of_mapsTo`: changing the frame by
+  such a loop keeps the Conley–Zehnder index.
+* {forward}`TauCeti.SymplecticForm.maslovIndex_eq_zero_of_mul_eq_mul`: a loop conjugate, by a path
+  from $`b(0)` to $`T \circ b 0`, to a path from $`g(0)` to $`T \circ g 0 \circ T` preserving $`L`,
+  for an involution $`T` preserving $`L`, has Maslov index zero.
 
 ## References
 
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Floer homology with DG coefficients.
   Applications to cotangent bundles*, arXiv:2404.07953, §4.2 (the canonical grading of Floer
   homology of cotangent bundles, read in frames adapted to the vertical distribution).
-* D. McDuff and D. Salamon, *Introduction to Symplectic Topology*, 3rd ed., Oxford, 2017,
+* D. McDuff and D. Salamon, _Introduction to Symplectic Topology_, 3rd ed., Oxford, 2017,
   Section 2.2 (the Maslov index of loops of symplectic matrices).
 -/
 
@@ -63,9 +68,9 @@ namespace TauCeti.SymplecticForm
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
   {ω : SymplecticForm V} {L : Submodule ℝ V}
 
-/-- **Loops preserving a Lagrangian subspace have Maslov index zero.** If a loop `g` of linear
-symplectic maps of `(V, ω)` maps a Lagrangian subspace `L` into itself at every time, then its
-Maslov index vanishes. -/
+/-- *Loops preserving a Lagrangian subspace have Maslov index zero.* If a loop {lean}`g` of linear
+symplectic maps of $`(V, \omega)` maps a Lagrangian subspace {lean}`L` into itself at every time,
+then its Maslov index vanishes. -/
 theorem maslovIndex_eq_zero_of_mapsTo (hL : ω.IsLagrangian L) {A : V →L[ℝ] V} (g : Path A A)
     (hg : ∀ t u v, ω (g t u) (g t v) = ω u v) (hgL : ∀ t, Set.MapsTo (g t) L L) :
     ω.maslovIndex g hg = 0 := by
@@ -84,10 +89,10 @@ theorem maslovIndex_eq_zero_of_mapsTo (hL : ω.IsLagrangian L) {A : V →L[ℝ] 
   rw [SetLike.mem_coe, hbe]
   exact (e j).property
 
-/-- **Changing the frame by a loop preserving a Lagrangian keeps the Conley–Zehnder index.** Let
-`g` be a loop of linear symplectic maps of `(V, ω)` preserving a Lagrangian subspace `L`, with
-pointwise inverses `g'`, and `Ψ` a path of linear symplectic maps. Then the path
-`t ↦ g(t)⁻¹ Ψ(t) g(0)` has the same Conley–Zehnder index as `Ψ`. -/
+/-- *Changing the frame by a loop preserving a Lagrangian keeps the Conley–Zehnder index.* Let
+{lean}`g` be a loop of linear symplectic maps of $`(V, \omega)` preserving a Lagrangian subspace
+{lean}`L`, with pointwise inverses {lean}`g'`, and {lean}`Ψ` a path of linear symplectic maps. Then
+the path $`t \mapsto g(t)^{-1} \Psi(t) g(0)` has the same Conley–Zehnder index as {lean}`Ψ`. -/
 theorem conleyZehnderIndex_frameChange_of_mapsTo (hL : ω.IsLagrangian L) {A A' B C : V →L[ℝ] V}
     (g : Path A A) (hg : ∀ t u v, ω (g t u) (g t v) = ω u v) (hgL : ∀ t, Set.MapsTo (g t) L L)
     (g' : Path A' A') (hg' : ∀ t u, g' t (g t u) = u) (Ψ : Path B C)
@@ -97,15 +102,17 @@ theorem conleyZehnderIndex_frameChange_of_mapsTo (hL : ω.IsLagrangian L) {A A' 
   rw [ω.conleyZehnderIndex_frameChange g hg g' hg' Ψ hΨ, maslovIndex_eq_zero_of_mapsTo hL g hg hgL,
     Int.cast_zero, mul_zero, add_zero]
 
-/-- **Loops conjugate to a twisted path preserving a Lagrangian have Maslov index zero.** Let `T` be
-a linear symplectic involution of `(V, ω)` mapping the Lagrangian subspace `L` into itself, `b` a
-path of linear symplectic maps with `b 1 = T ∘ b 0`, and `g` a path of linear symplectic maps
-mapping `L` into itself with `g 1 = T ∘ g 0 ∘ T`. Then a loop `h` of linear symplectic maps with
-`b(t) ∘ h(t) = g(t) ∘ b(t)` has Maslov index zero.
+/-- *Loops conjugate to a twisted path preserving a Lagrangian have Maslov index zero.* Let
+{lean}`T` be a linear symplectic involution of $`(V, \omega)` mapping the Lagrangian subspace
+{lean}`L` into itself, {lean}`b` a path of linear symplectic maps with {lean}`b 1 = T ∘ b 0`, and
+{lean}`g` a path of linear symplectic maps mapping {lean}`L` into itself with
+{lean}`g 1 = T ∘ g 0 ∘ T`. Then a loop {lean}`h` of linear symplectic maps with
+$`b(t) \circ h(t) = g(t) \circ b(t)` has Maslov index zero.
 
-Run twice, `h` is conjugate by the loop `b ⋆ T b` to the loop `g ⋆ T g T`, which preserves `L`; so
-`2 μ(h) = 0`. This is the case of the change of frame between two twisted frames adapted to a
-Lagrangian, both made periodic by the same path `b` from the identity to the twist `T`. -/
+Run twice, {lean}`h` is conjugate by the loop $`b \star T b` to the loop $`g \star T g T`, which
+preserves {lean}`L`; so $`2 \mu(h) = 0`. This is the case of the change of frame between two twisted
+frames adapted to a Lagrangian, both made periodic by the same path {lean}`b` from the identity to
+the twist {lean}`T`. -/
 theorem maslovIndex_eq_zero_of_mul_eq_mul (hL : ω.IsLagrangian L) {T : V →L[ℝ] V}
     (hT : T * T = 1) (hTω : ∀ u v, ω (T u) (T v) = ω u v) (hTL : Set.MapsTo T L L)
     {B₀ B₁ : V →L[ℝ] V} (b : Path B₀ B₁) (hb : B₁ = T * B₀)

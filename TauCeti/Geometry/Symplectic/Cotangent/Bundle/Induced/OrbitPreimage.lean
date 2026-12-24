@@ -8,68 +8,82 @@ module
 public import TauCeti.Geometry.Lie.Adjoint.Representation.Coadjoint.Slice
 public import TauCeti.Geometry.Symplectic.Cotangent.Bundle.Induced.NormalForm.Basic
 import TauCeti.Topology.Algebra.Module.ModuleTopology
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The preimage of a locally closed coadjoint orbit near an orbit
 
-Let a Lie group `G` act smoothly and properly on a manifold `M`, preserving a closed two-form `σ`
-with a coadjoint-equivariant moment map `μ : M → 𝔤*`, and let `p ∈ M` be a point at which `σ` is
-nondegenerate, with stabilizer `K` and moment value `ν = μ(p)`. By the Marle–Guillemin–Sternberg
-normal form (`TauCeti.CotangentBundle.exists_partialDiffeomorph_balancedProductInducedMomentMap_eq`)
-a `G`-invariant neighbourhood of `p` is equivariantly symplectomorphic to an open subset of the
-local model `Y = G ×_K (𝔪* × V)`, carrying `μ` to the moment map
-`μ_Y [g, a, v] = Ad*_g (ν + a ∘ P + μ_V(v) ∘ R)` of the model, for a decomposition
-`𝔤 = 𝔨 ⊕ j(𝔪) ⊕ 𝔮` with `𝔨 ⊕ j(𝔪) = 𝔤_ν` and projections `P` onto `𝔪` and `R` onto `𝔨`.
+Let a Lie group $`G` act smoothly and properly on a manifold $`M`, preserving a closed two-form
+$`\sigma` with a coadjoint-equivariant moment map $`\mu : M \to \mathfrak{g}^*`, and let $`p \in M`
+be a point at which $`\sigma` is nondegenerate, with stabilizer $`K` and moment value
+$`\nu = \mu(p)`. By the Marle–Guillemin–Sternberg normal form
+({name}`TauCeti.CotangentBundle.exists_partialDiffeomorph_balancedProductInducedMomentMap_eq`) a
+$`G`-invariant neighbourhood of $`p` is equivariantly symplectomorphic to an open subset of the
+local model $`Y = G \times_K (\mathfrak{m}^* \times V)`, carrying $`\mu` to the moment map
+$`\mu_Y [g, a, v] = \operatorname{Ad}^*_g (\nu + a \circ P + \mu_V(v) \circ R)` of the model, for a
+decomposition $`\mathfrak{g} = \mathfrak{k} \oplus j(\mathfrak{m}) \oplus \mathfrak{q}` with
+$`\mathfrak{k} \oplus j(\mathfrak{m}) = \mathfrak{g}_{\nu}` and projections $`P` onto
+$`\mathfrak{m}` and $`R` onto $`\mathfrak{k}`.
 
-When `ν` is fixed by the coadjoint action, the level of `μ_Y` at `ν` is `G ×_K ({0} × μ_V⁻¹(0))`
-(`TauCeti.CotangentBundle.balancedProductInducedMomentMap_eq_iff`). In general `ν` is not fixed,
-and the reduced space at `ν` is the orbit space `μ⁻¹(O) / G` of the preimage of the coadjoint orbit
-`O = G · ν`, which is homeomorphic to `μ⁻¹(ν) / G_ν` when `O` is locally closed
-(`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.levelOrbitRelQuotientHomeomorph`). This file
-computes `μ⁻¹(O)` near the orbit of `p`, for the coadjoint orbit `O` of `ν = μ(p)`, whenever `O` is
-locally closed:
+When $`\nu` is fixed by the coadjoint action, the level of $`\mu_Y` at $`\nu` is
+$`G \times_K (\{0\} \times \mu_V^{-1}(0))`
+({name (scope := "TauCeti.Geometry.Symplectic.Cotangent.Bundle.Induced.Level")}`TauCeti.CotangentBundle.balancedProductInducedMomentMap_eq_iff`).
+In general $`\nu` is not fixed, and the reduced space at $`\nu` is the orbit space
+$`\mu^{-1}(O) / G` of the preimage of the coadjoint orbit $`O = G \cdot \nu`, which is homeomorphic
+to $`\mu^{-1}(\nu) / G_{\nu}` when $`O` is locally closed
+({name (scope := "TauCeti.Geometry.Symplectic.Hamiltonian.EquivariantMomentMap.OrbitPreimage")}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.levelOrbitRelQuotientHomeomorph`).
+This file computes $`\mu^{-1}(O)` near the orbit of $`p`, for the coadjoint orbit $`O` of
+$`\nu = \mu(p)`, whenever $`O` is locally closed:
 
-* **In the model.** For `(a, v)` near `0`, the value `μ_Y [g, a, v]` lies on `O` exactly when
-  `a = 0` and `μ_V(v) = 0`
-  (`eventually_forall_balancedProductInducedMomentMap_mk_mem_range_orbitMap_iff`, in the namespace
-  `TauCeti.CotangentBundle`). So the zero orbit has a `G`-invariant open neighbourhood in which the
-  preimage of `O` is `G ×_K ({0} × μ_V⁻¹(0))`, the same set as the level at a coadjoint-fixed value
-  (`exists_isOpen_forall_balancedProductInducedMomentMap_mem_range_orbitMap_iff`, in the same
-  namespace).
-* **In `M`.** The normal form can be chosen so that, on its whole invariant source, `μ(x) ∈ O`
-  exactly when `x` is sent to a class `[g, 0, v]` with `μ_V(v) = 0`
-  (`TauCeti.CotangentBundle.exists_partialDiffeomorph_apply_mem_range_orbitMap_iff`).
+* *In the model.* For $`(a, v)` near $`0`, the value $`\mu_Y [g, a, v]` lies on $`O` exactly when
+  $`a = 0` and $`\mu_V(v) = 0`
+  ({forward (full := TauCeti.CotangentBundle.eventually_forall_balancedProductInducedMomentMap_mk_mem_range_orbitMap_iff)}`eventually_forall_balancedProductInducedMomentMap_mk_mem_range_orbitMap_iff`,
+  in the namespace {name}`TauCeti.CotangentBundle`). So the zero orbit has a $`G`-invariant open
+  neighbourhood in which the preimage of $`O` is $`G \times_K (\{0\} \times \mu_V^{-1}(0))`, the
+  same set as the level at a coadjoint-fixed value
+  ({forward (full := TauCeti.CotangentBundle.exists_isOpen_forall_balancedProductInducedMomentMap_mem_range_orbitMap_iff)}`exists_isOpen_forall_balancedProductInducedMomentMap_mem_range_orbitMap_iff`,
+  in the same namespace).
+* *In $`M`.* The normal form can be chosen so that, on its whole invariant source, $`\mu(x) \in O`
+  exactly when $`x` is sent to a class $`[g, 0, v]` with $`\mu_V(v) = 0`
+  ({forward}`TauCeti.CotangentBundle.exists_partialDiffeomorph_apply_mem_range_orbitMap_iff`).
 
-The proof in the model reduces to the coadjoint orbit itself. Since `O` is invariant,
-`μ_Y [g, a, v] ∈ O` exactly when the fibre value `f(a, v) = ν + a ∘ P + μ_V(v) ∘ R` lies on `O`.
-If `P` and `R` vanish on `𝔮`, then `f(a, v)` agrees with `ν` on `𝔮`, and it is close to `ν` for
-`(a, v)` near `0`. Since `𝔤_ν + 𝔮 = 𝔤` and `O` is locally closed, the only covector of `O` near `ν`
-agreeing with `ν` on `𝔮` is `ν` itself
-(`Module.Dual.eventually_eq_of_mem_range_orbitMap_of_forall_apply_eq`). So `f(a, v) = ν`, which
-happens exactly when `a = 0` and `μ_V(v) = 0` (`TauCeti.CotangentBundle.localModelMap_eq_iff`).
+The proof in the model reduces to the coadjoint orbit itself. Since $`O` is invariant,
+$`\mu_Y [g, a, v] \in O` exactly when the fibre value
+$`f(a, v) = \nu + a \circ P + \mu_V(v) \circ R` lies on $`O`. If $`P` and $`R` vanish on
+$`\mathfrak{q}`, then $`f(a, v)` agrees with $`\nu` on $`\mathfrak{q}`, and it is close to $`\nu`
+for $`(a, v)` near $`0`. Since $`\mathfrak{g}_{\nu} + \mathfrak{q} = \mathfrak{g}` and $`O` is
+locally closed, the only covector of $`O` near $`\nu` agreeing with $`\nu` on $`\mathfrak{q}` is
+$`\nu` itself ({name}`Module.Dual.eventually_eq_of_mem_range_orbitMap_of_forall_apply_eq`). So
+$`f(a, v) = \nu`, which happens exactly when $`a = 0` and $`\mu_V(v) = 0`
+({name}`TauCeti.CotangentBundle.localModelMap_eq_iff`).
 
-The vanishing of `R` on `𝔮` is part of the choice of the model: `R` is the projection onto `𝔨`
-along `j(𝔪) ⊕ 𝔮`, as in the local model of Bates–Lerman and Ortega–Ratiu, where `𝔪*` and `𝔨*`
-are included in `𝔤*` through the decomposition of `𝔤`.
+The vanishing of $`R` on $`\mathfrak{q}` is part of the choice of the model: $`R` is the projection
+onto $`\mathfrak{k}` along $`j(\mathfrak{m}) \oplus \mathfrak{q}`, as in the local model of
+Bates–Lerman and Ortega–Ratiu, where $`\mathfrak{m}^*` and $`\mathfrak{k}^*` are included in
+$`\mathfrak{g}^*` through the decomposition of $`\mathfrak{g}`.
 
 ## Main results
 
-All declarations are in the namespace `TauCeti.CotangentBundle`.
+All declarations are in the namespace {name}`TauCeti.CotangentBundle`.
 
-* `eventually_forall_balancedProductInducedMomentMap_mk_mem_range_orbitMap_iff`: for `(a, v)` near
-  `0`, the moment map of the local model takes a value on a locally closed coadjoint orbit
-  `O ∋ ν` at `[g, a, v]` exactly when `a = 0` and `μ_V(v) = 0`.
-* `exists_isOpen_forall_balancedProductInducedMomentMap_mem_range_orbitMap_iff`: on an invariant
-  open neighbourhood of the zero orbit, the preimage of `O` is `G ×_K ({0} × μ_V⁻¹(0))`.
-* `exists_partialDiffeomorph_apply_mem_range_orbitMap_iff`: on the source of the normal form `Φ`
-  near `p`, the preimage `μ⁻¹(O)` is exactly the preimage under `Φ` of `G ×_K ({0} × μ_V⁻¹(0))`.
+* {forward (full := TauCeti.CotangentBundle.eventually_forall_balancedProductInducedMomentMap_mk_mem_range_orbitMap_iff)}`eventually_forall_balancedProductInducedMomentMap_mk_mem_range_orbitMap_iff`:
+  for $`(a, v)` near $`0`, the moment map of the local model takes a value on a locally closed
+  coadjoint orbit $`O \ni \nu` at $`[g, a, v]` exactly when $`a = 0` and $`\mu_V(v) = 0`.
+* {forward (full := TauCeti.CotangentBundle.exists_isOpen_forall_balancedProductInducedMomentMap_mem_range_orbitMap_iff)}`exists_isOpen_forall_balancedProductInducedMomentMap_mem_range_orbitMap_iff`:
+  on an invariant open neighbourhood of the zero orbit, the preimage of $`O` is
+  $`G \times_K (\{0\} \times \mu_V^{-1}(0))`.
+* {forward (full := TauCeti.CotangentBundle.exists_partialDiffeomorph_apply_mem_range_orbitMap_iff)}`exists_partialDiffeomorph_apply_mem_range_orbitMap_iff`:
+  on the source of the normal form $`\Phi` near $`p`, the preimage $`\mu^{-1}(O)` is exactly the
+  preimage under $`\Phi` of $`G \times_K (\{0\} \times \mu_V^{-1}(0))`.
 
 ## References
 
-* L. Bates, E. Lerman, *Proper group actions and symplectic stratified spaces*, Pacific J. Math.
+* L. Bates, E. Lerman, _Proper group actions and symplectic stratified spaces_, Pacific J. Math.
   181 (1997), 201–229, p. 8 and §2 (reduction at a locally closed coadjoint orbit, and the local
   model).
-* J.-P. Ortega and T. S. Ratiu, *Momentum Maps and Hamiltonian Reduction*, Progress in
+* J.-P. Ortega and T. S. Ratiu, _Momentum Maps and Hamiltonian Reduction_, Progress in
   Mathematics 222, Birkhäuser, 2004, Sections 6.1 and 7.2 (orbit reduction and the local model).
 -/
 
@@ -113,13 +127,16 @@ variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensi
 
 variable (hμ) in
 include hμ in
-/-- **The preimage of a locally closed coadjoint orbit in the local model.** Let `G` be
-σ-compact, let the coadjoint orbit `O` of `ν` be locally closed in `𝔤*`, and let `𝔮 ⊆ 𝔤` be a
-subspace with `𝔤_ν + 𝔮 = 𝔤` on which `P` and `R` vanish. Let `K` act on `V` by linear
-symplectomorphisms, let the restriction of the fibre map to `𝔨` be a moment map of
-`(𝔪* × V, pr_V^* ω_V)` and let `P` be onto. Then for `z = (a, v)` near `0` and every `g ∈ G`, the
-moment map `[g, a, v] ↦ Ad*_g (ν + a ∘ P + μ_V(v) ∘ R)` of `G ×_K (𝔪* × V)` takes a value on `O`
-exactly when `a = 0` and `μ_V(v) = 0`. -/
+/-- *The preimage of a locally closed coadjoint orbit in the local model.* Let {lean}`G` be
+σ-compact, let the coadjoint orbit $`O` of {lean}`ν` be locally closed in $`\mathfrak{g}^*`, and let
+$`\mathfrak{q} \subseteq \mathfrak{g}` be a subspace with
+$`\mathfrak{g}_{\nu} + \mathfrak{q} = \mathfrak{g}` on which {lean}`P` and {lean}`R` vanish. Let
+{lean}`K` act on {lean}`V` by linear symplectomorphisms, let the restriction of the fibre map to
+$`\mathfrak{k}` be a moment map of $`(\mathfrak{m}^* \times V, \operatorname{pr}_V^* \omega_V)` and
+let {lean}`P` be onto. Then for $`z = (a, v)` near $`0` and every $`g \in G`, the moment map
+$`[g, a, v] \mapsto \operatorname{Ad}^*_g (\nu + a \circ P + \mu_V(v) \circ R)` of
+$`G \times_K (\mathfrak{m}^* \times V)` takes a value on $`O` exactly when $`a = 0` and
+$`\mu_V(v) = 0`. -/
 theorem eventually_forall_balancedProductInducedMomentMap_mk_mem_range_orbitMap_iff
     [SigmaCompactSpace G] (hω : ∀ (k : K) (u w : V), ωV (k • u) (k • w) = ωV u w)
     (hP : Surjective P) (hP𝔮 : ∀ q ∈ 𝔮, P q = 0) (hR𝔮 : ∀ q ∈ 𝔮, R q = 0)
@@ -161,12 +178,13 @@ theorem eventually_forall_balancedProductInducedMomentMap_mk_mem_range_orbitMap_
 
 variable (hμ) in
 include hμ in
-/-- **The preimage of a locally closed coadjoint orbit near the zero orbit of the local model.**
-Under the hypotheses of
-`eventually_forall_balancedProductInducedMomentMap_mk_mem_range_orbitMap_iff`, the zero orbit
-`{[g, 0, 0]}` of `G ×_K (𝔪* × V)` has a `G`-invariant open neighbourhood `U` on which the moment
-map takes a value on the coadjoint orbit `O` of `ν` exactly at the classes `[g, 0, v]` with
-`μ_V(v) = 0`: the preimage of `O` in `U` is `G ×_K ({0} × μ_V⁻¹(0))`. -/
+/-- *The preimage of a locally closed coadjoint orbit near the zero orbit of the local model.* Under
+the hypotheses of
+{name}`eventually_forall_balancedProductInducedMomentMap_mk_mem_range_orbitMap_iff`, the zero orbit
+$`\{[g, 0, 0]\}` of $`G \times_K (\mathfrak{m}^* \times V)` has a {lean}`G`-invariant open
+neighbourhood $`U` on which the moment map takes a value on the coadjoint orbit $`O` of {lean}`ν`
+exactly at the classes $`[g, 0, v]` with $`\mu_V(v) = 0`: the preimage of $`O` in $`U` is
+$`G \times_K (\{0\} \times \mu_V^{-1}(0))`. -/
 theorem exists_isOpen_forall_balancedProductInducedMomentMap_mem_range_orbitMap_iff
     [SigmaCompactSpace G] (hω : ∀ (k : K) (u w : V), ωV (k • u) (k • w) = ωV u w)
     (hP : Surjective P) (hP𝔮 : ∀ q ∈ 𝔮, P q = 0) (hR𝔮 : ∀ q ∈ 𝔮, R q = 0)
@@ -240,15 +258,17 @@ variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensi
   [TopologicalSpace (Module.Dual ℝ (GroupLieAlgebra I G))]
   [IsModuleTopology ℝ (Module.Dual ℝ (GroupLieAlgebra I G))]
 
-/-- **The normal form near a point carries the preimage of a locally closed coadjoint orbit to
-the model.** Let `G` be σ-compact and act properly, and let `p`, the local model
-`Y = G ×_K (𝔪* × V)` and the linear normal form `e` be as in the local normal form
-`TauCeti.CotangentBundle.exists_partialDiffeomorph_balancedProductInducedMomentMap_eq`. Suppose
-that the coadjoint orbit `O` of `ν = μ(p)` is locally closed in `𝔤*`, that `𝔤_ν + 𝔮 = 𝔤`, and that
-`R` vanishes on `𝔮`. Then the normal form `Φ` can be chosen so that, besides its properties there,
-a point `x` of its invariant source has `μ(x) ∈ O` exactly when `Φ x` is a class `[g, 0, v]` with
-`μ_V(v) = 0`: near the orbit of `p`, the preimage `μ⁻¹(O)` is the preimage under `Φ` of
-`G ×_K ({0} × μ_V⁻¹(0))`. -/
+/-- *The normal form near a point carries the preimage of a locally closed coadjoint orbit to the
+model.* Let {lean}`G` be σ-compact and act properly, and let {lean}`p`, the local model
+$`Y = G \times_K (\mathfrak{m}^* \times V)` and the linear normal form {lean}`e` be as in the local
+normal form
+{name}`TauCeti.CotangentBundle.exists_partialDiffeomorph_balancedProductInducedMomentMap_eq`.
+Suppose that the coadjoint orbit $`O` of $`\nu = \mu(p)` is locally closed in $`\mathfrak{g}^*`,
+that $`\mathfrak{g}_{\nu} + \mathfrak{q} = \mathfrak{g}`, and that {lean}`R` vanishes on {lean}`𝔮`.
+Then the normal form $`\Phi` can be chosen so that, besides its properties there, a point $`x` of
+its invariant source has $`\mu(x) \in O` exactly when $`\Phi x` is a class $`[g, 0, v]` with
+$`\mu_V(v) = 0`: near the orbit of {lean}`p`, the preimage $`\mu^{-1}(O)` is the preimage under
+$`\Phi` of $`G \times_K (\{0\} \times \mu_V^{-1}(0))`. -/
 theorem exists_partialDiffeomorph_apply_mem_range_orbitMap_iff [SigmaCompactSpace G]
     {σ : SmoothTwoForm IM M} {μ : M → Module.Dual ℝ (GroupLieAlgebra I G)} (hσc : σ.IsClosed)
     (hσ : ∀ g : G, SmoothForm.mpullback (fun x : M ↦ g • x)

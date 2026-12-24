@@ -16,62 +16,69 @@ import TauCeti.Dynamics.Flow.RestPoint
 import TauCeti.Geometry.Manifold.Diffeomorph.NormedSpace
 import TauCeti.RepresentationTheory.Continuous.InvariantNeighborhood
 import TauCeti.Topology.Algebra.Module.BilinearForm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Darboux's theorem
 
-Let `ω` be a closed differential two-form on an open subset `W` of a finite-dimensional real
-normed space `V`, of class `C^r` with `r ≥ 1`, and nondegenerate at a point `x₀ ∈ W`. **Darboux's
-theorem** says that near `x₀` the form `ω` is constant in suitable coordinates: there is a `C^r`
-diffeomorphism `ψ` of `V` fixing `x₀` with `ψ^* ω = ω(x₀)` on a neighbourhood of `x₀`
-(`TauCeti.exists_diffeomorph_eventually_compContinuousLinearMap_fderiv_eq`). Its inverse is
-therefore a chart around `x₀` in which `ω` is the constant form `ω(x₀)`. Choosing a symplectic
-basis of the constant nondegenerate form `ω(x₀)` is a separate linear step, which turns these
-coordinates into the classical ones with `ω = ∑ dxᵢ ∧ dyᵢ`.
+Let $`\omega` be a closed differential two-form on an open subset $`W` of a finite-dimensional real
+normed space $`V`, of class $`C^r` with $`r \ge 1`, and nondegenerate at a point $`x_0 \in W`.
+*Darboux's theorem* says that near $`x_0` the form $`\omega` is constant in suitable coordinates:
+there is a $`C^r` diffeomorphism $`\psi` of $`V` fixing $`x_0` with $`\psi^* \omega = \omega(x_0)`
+on a neighbourhood of $`x_0`
+({forward}`TauCeti.exists_diffeomorph_eventually_compContinuousLinearMap_fderiv_eq`). Its inverse is
+therefore a chart around $`x_0` in which $`\omega` is the constant form $`\omega(x_0)`. Choosing a
+symplectic basis of the constant nondegenerate form $`\omega(x_0)` is a separate linear step, which
+turns these coordinates into the classical ones with $`\omega = \sum_i dx_i \wedge dy_i`.
 
 The proof is Moser's deformation argument, which this file states in its local form
-(`TauCeti.exists_diffeomorph_eventually_compContinuousLinearMap_fderiv_eq_of_extDeriv_eq`). Let
-`ω₀`, `ω₁` be closed two-forms near `x₀` which agree and are nondegenerate at `x₀`, and let `α` be
-a one-form with `dα = ω₁ - ω₀` and `α(x₀) = 0`. Along the straight-line family
-`ωₜ = (1 - t) ω₀ + t ω₁`, which is nondegenerate near `x₀` for all `t ∈ [0, 1]`, the Moser field
-`Xₜ` is defined by `ι_{Xₜ} ωₜ = -α` (`TauCeti.exists_contDiffOn_moserField`). It vanishes wherever
-`α` does, in particular at `x₀`, so its time-dependent flow `ψₜ` exists near `x₀` up to time one and
-fixes the zeros of `α` (`TauCeti.exists_eventually_forall_hasDerivAt_fderiv_of_contDiffOn`), and
-Moser's identity (`TauCeti.compContinuousLinearMap_fderiv_eq_of_curryLeft_eq_neg`) gives
-`ψ₁^* ω₁ = ψ₀^* ω₀ = ω₀` near `x₀`. For Darboux's theorem, `ω₀` is the constant form `ω(x₀)`,
-`ω₁ = ω`, and the Poincaré lemma near `x₀` supplies `α`. Choosing `α` to vanish along a
-submanifold instead gives the relative Darboux theorem, in
-`TauCeti.Geometry.Symplectic.Darboux.Relative`.
+({forward}`TauCeti.exists_diffeomorph_eventually_compContinuousLinearMap_fderiv_eq_of_extDeriv_eq`).
+Let $`\omega_0`, $`\omega_1` be closed two-forms near $`x_0` which agree and are nondegenerate at
+$`x_0`, and let $`\alpha` be a one-form with $`d\alpha = \omega_1 - \omega_0` and
+$`\alpha(x_0) = 0`. Along the straight-line family $`\omega_t = (1 - t) \omega_0 + t \omega_1`,
+which is nondegenerate near $`x_0` for all $`t \in [0, 1]`, the Moser field $`X_t` is defined by
+$`\iota_{X_t} \omega_t = -\alpha` ({name}`TauCeti.exists_contDiffOn_moserField`). It vanishes
+wherever $`\alpha` does, in particular at $`x_0`, so its time-dependent flow $`\psi_t` exists near
+$`x_0` up to time one and fixes the zeros of $`\alpha`
+({name}`TauCeti.exists_eventually_forall_hasDerivAt_fderiv_of_contDiffOn`), and Moser's identity
+({name}`TauCeti.compContinuousLinearMap_fderiv_eq_of_curryLeft_eq_neg`) gives
+$`\psi_1^* \omega_1 = \psi_0^* \omega_0 = \omega_0` near $`x_0`. For Darboux's theorem, $`\omega_0`
+is the constant form $`\omega(x_0)`, $`\omega_1 = \omega`, and the Poincaré lemma near $`x_0`
+supplies $`\alpha`. Choosing $`\alpha` to vanish along a submanifold instead gives the relative
+Darboux theorem, in {module -checked}`TauCeti.Geometry.Symplectic.Darboux.Relative`.
 
-Both theorems are proved in an **equivariant** form, of which the plain statements are the case
-of the trivial group. Let a group `G` act on `V` through a continuous representation `ρ` whose
-operators form a bounded set, as for a finite group or a compact group acting continuously, and
-let `x₀` be fixed by `G`; after Bochner linearization this is the model of a compact group acting
-near a fixed point. If the forms and the primitive are `ρ`-invariant, then the Moser field is
-`ρ`-equivariant, by uniqueness of the solution of `ι_{Xₜ} ωₜ = -α`
-(`TauCeti.moserField_map_eq`), and so is its flow on a small invariant neighbourhood of `x₀`, by
-uniqueness of solutions of the flow equation. This gives the **equivariant Moser lemma**
-(`TauCeti.exists_equivariant_diffeomorph_compContinuousLinearMap_fderiv_eq_of_extDeriv_eq`). The
-invariant Poincaré lemma (`StarConvex.exists_invariant_contDiffOn_forall_extDeriv_eq`) supplies an
-invariant primitive on an invariant convex neighbourhood
-(`ContRepresentation.nhds_basis_isOpen_convex_mapsTo`), so a `ρ`-invariant closed form
-nondegenerate at `x₀` is constant in coordinates which are `ρ`-equivariant on an invariant
-neighbourhood of `x₀`: this is the **equivariant Darboux theorem**
-(`TauCeti.exists_equivariant_diffeomorph_compContinuousLinearMap_fderiv_eq`). Choosing a
-symplectic basis of `ω(x₀)` then conjugates `ρ` into a representation by linear symplectic maps
-of the standard symplectic space; the basis itself need not be `ρ`-invariant.
+Both theorems are proved in an *equivariant* form, of which the plain statements are the case of the
+trivial group. Let a group $`G` act on $`V` through a continuous representation $`\rho` whose
+operators form a bounded set, as for a finite group or a compact group acting continuously, and let
+$`x_0` be fixed by $`G`; after Bochner linearization this is the model of a compact group acting
+near a fixed point. If the forms and the primitive are $`\rho`-invariant, then the Moser field is
+$`\rho`-equivariant, by uniqueness of the solution of $`\iota_{X_t} \omega_t = -\alpha`
+({name}`TauCeti.moserField_map_eq`), and so is its flow on a small invariant neighbourhood of
+$`x_0`, by uniqueness of solutions of the flow equation. This gives the *equivariant Moser lemma*
+({forward}`TauCeti.exists_equivariant_diffeomorph_compContinuousLinearMap_fderiv_eq_of_extDeriv_eq`).
+The invariant Poincaré lemma ({name}`StarConvex.exists_invariant_contDiffOn_forall_extDeriv_eq`)
+supplies an invariant primitive on an invariant convex neighbourhood
+({name}`ContRepresentation.nhds_basis_isOpen_convex_mapsTo`), so a $`\rho`-invariant closed form
+nondegenerate at $`x_0` is constant in coordinates which are $`\rho`-equivariant on an invariant
+neighbourhood of $`x_0`: this is the *equivariant Darboux theorem*
+({forward}`TauCeti.exists_equivariant_diffeomorph_compContinuousLinearMap_fderiv_eq`). Choosing a
+symplectic basis of $`\omega(x_0)` then conjugates $`\rho` into a representation by linear
+symplectic maps of the standard symplectic space; the basis itself need not be $`\rho`-invariant.
 
-Forms are Mathlib's continuous alternating maps, `V [⋀^Fin 2]→L[ℝ] ℝ`, with Mathlib's exterior
-derivative `extDeriv`, and the pullback of `ω` along `ψ` at `x` is
-`(ω (ψ x)).compContinuousLinearMap (fderiv ℝ ψ x)`. Nondegeneracy of `ω(x₀)` is the statement that
-no nonzero vector `v` has `ω(x₀)(v, w) = 0` for every `w`.
+Forms are Mathlib's continuous alternating maps in two arguments from $`V` to $`\mathbb{R}`
+({name}`ContinuousAlternatingMap`), with Mathlib's exterior derivative {name}`extDeriv`, and the
+pullback of $`\omega` along $`\psi` at $`x` is
+$`\omega(\psi(x)) \circ \operatorname{fderiv}(\mathbb{R}, \psi, x)`. Nondegeneracy of $`\omega(x_0)`
+is the statement that no nonzero vector $`v` has $`\omega(x_0)(v, w) = 0` for every $`w`.
 
 ## References
 
-* D. McDuff and D. Salamon, *Introduction to Symplectic Topology*, 3rd ed., Oxford, 2017,
+* D. McDuff and D. Salamon, _Introduction to Symplectic Topology_, 3rd ed., Oxford, 2017,
   Section 3.2 (Moser's argument and Darboux's theorem).
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Theorem 22.13 (Darboux's theorem).
-* V. Guillemin and S. Sternberg, *Symplectic Techniques in Physics*, Cambridge University Press,
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Theorem 22.13 (Darboux's theorem).
+* V. Guillemin and S. Sternberg, _Symplectic Techniques in Physics_, Cambridge University Press,
   1984 (the equivariant Darboux theorem, by an equivariant Moser argument).
 -/
 
@@ -88,15 +95,17 @@ section Equivariant
 
 variable {G : Type*} [Group G] {ρ : ContRepresentation ℝ G V}
 
-/-- **Moser's lemma**, local equivariant form. Let a group `G` act on a finite-dimensional real
-normed space through a continuous representation `ρ` whose operators form a bounded set (for
-instance a finite group, or a compact group acting continuously), fixing a point `x₀`. Let `ω₀`,
-`ω₁` be closed `C^r` two-forms (`r ≥ 1`) on an open set `W ∋ x₀`, with `ω₁ - ω₀ = dα` on `W` for a
-`C^r` one-form `α` vanishing at `x₀`, where `ω₀`, `ω₁` and `α` are invariant under every `ρ g` at
-the points of `W`. If `ω₀` and `ω₁` agree at `x₀` and are nondegenerate there, then some `C^r`
-diffeomorphism `ψ` of the space pulls `ω₁` back to `ω₀` on a `ρ`-invariant open neighbourhood
-`U ⊆ W` of `x₀`, commutes with every `ρ g` on `U`, and fixes every point of `U` at which `α`
-vanishes; in particular `ψ x₀ = x₀`. -/
+/-- *Moser's lemma*, local equivariant form. Let a group {lean}`G` act on a finite-dimensional real
+normed space through a continuous representation {lean}`ρ` whose operators form a bounded set (for
+instance a finite group, or a compact group acting continuously), fixing a point {lean}`x₀`. Let
+{lean}`ω₀`, {lean}`ω₁` be closed $`C^r` two-forms ($`r \ge 1`) on an open set $`W \ni x_0`, with
+$`\omega_1 - \omega_0 = d\alpha` on {lean}`W` for a $`C^r` one-form {lean}`α` vanishing at
+{lean}`x₀`, where {lean}`ω₀`, {lean}`ω₁` and {lean}`α` are invariant under every $`\rho g` at the
+points of {lean}`W`. If {lean}`ω₀` and {lean}`ω₁` agree at {lean}`x₀` and are nondegenerate there,
+then some $`C^r` diffeomorphism $`\psi` of the space pulls {lean}`ω₁` back to {lean}`ω₀` on a
+{lean}`ρ`-invariant open neighbourhood $`U \subseteq W` of {lean}`x₀`, commutes with every $`\rho g`
+on $`U`, and fixes every point of $`U` at which {lean}`α` vanishes; in particular $`\psi x_0 = x_0`.
+-/
 theorem exists_equivariant_diffeomorph_compContinuousLinearMap_fderiv_eq_of_extDeriv_eq
     (hρ : Bornology.IsBounded (range ρ)) {ω₀ ω₁ : V → V [⋀^Fin 2]→L[ℝ] ℝ}
     {α : V → V [⋀^Fin 1]→L[ℝ] ℝ} {W : Set V} {x₀ : V} (hρx₀ : ∀ g, ρ g x₀ = x₀) {r : ℕ∞}
@@ -237,14 +246,15 @@ theorem exists_equivariant_diffeomorph_compContinuousLinearMap_fderiv_eq_of_extD
   ext v
   simp
 
-/-- **Darboux's theorem**, equivariant form. Let a group `G` act on a finite-dimensional real
-normed space through a continuous representation `ρ` whose operators form a bounded set (for
-instance a finite group, or a compact group acting continuously), fixing a point `x₀`. A closed
-`C^r` two-form `ω` (`r ≥ 1`) on an open set `W ∋ x₀`, invariant under every `ρ g` at the points of
-`W` and nondegenerate at `x₀`, is constant in equivariant coordinates near `x₀`: there is a `C^r`
-diffeomorphism `ψ` of the space fixing `x₀` and a `ρ`-invariant open neighbourhood `U ⊆ W` of `x₀`
-such that `ψ` commutes with every `ρ g` on `U` and the pullback `ψ^* ω` equals the constant form
-`ω(x₀)` on `U`. -/
+/-- *Darboux's theorem*, equivariant form. Let a group {lean}`G` act on a finite-dimensional real
+normed space through a continuous representation {lean}`ρ` whose operators form a bounded set (for
+instance a finite group, or a compact group acting continuously), fixing a point {lean}`x₀`. A
+closed $`C^r` two-form {lean}`ω` ($`r \ge 1`) on an open set $`W \ni x_0`, invariant under every
+$`\rho g` at the points of {lean}`W` and nondegenerate at {lean}`x₀`, is constant in equivariant
+coordinates near {lean}`x₀`: there is a $`C^r` diffeomorphism $`\psi` of the space fixing {lean}`x₀`
+and a {lean}`ρ`-invariant open neighbourhood $`U \subseteq W` of {lean}`x₀` such that $`\psi`
+commutes with every $`\rho g` on $`U` and the pullback $`\psi^* \omega` equals the constant form
+$`\omega(x_0)` on $`U`. -/
 theorem exists_equivariant_diffeomorph_compContinuousLinearMap_fderiv_eq
     (hρ : Bornology.IsBounded (range ρ)) {ω : V → V [⋀^Fin 2]→L[ℝ] ℝ} {W : Set V} {x₀ : V}
     (hρx₀ : ∀ g, ρ g x₀ = x₀) {r : ℕ∞} (hr : 1 ≤ r) (hW : IsOpen W) (hx₀ : x₀ ∈ W)
@@ -283,11 +293,13 @@ theorem exists_equivariant_diffeomorph_compContinuousLinearMap_fderiv_eq
 
 end Equivariant
 
-/-- **Moser's lemma**, local form. Let `ω₀`, `ω₁` be closed `C^r` two-forms (`r ≥ 1`) on an open
-subset `W` of a finite-dimensional real normed space, with `ω₁ - ω₀ = dα` on `W` for a `C^r`
-one-form `α` vanishing at `x₀ ∈ W`. If `ω₀` and `ω₁` agree at `x₀` and are nondegenerate there,
-then some `C^r` diffeomorphism `ψ` of the space pulls `ω₁` back to `ω₀` on a neighbourhood of `x₀`.
-Moreover `ψ` fixes, near `x₀`, every point at which `α` vanishes; in particular `ψ x₀ = x₀`. -/
+/-- *Moser's lemma*, local form. Let {lean}`ω₀`, {lean}`ω₁` be closed $`C^r` two-forms ($`r \ge 1`)
+on an open subset {lean}`W` of a finite-dimensional real normed space, with
+$`\omega_1 - \omega_0 = d\alpha` on {lean}`W` for a $`C^r` one-form {lean}`α` vanishing at
+$`x_0 \in W`. If {lean}`ω₀` and {lean}`ω₁` agree at {lean}`x₀` and are nondegenerate there, then
+some $`C^r` diffeomorphism $`\psi` of the space pulls {lean}`ω₁` back to {lean}`ω₀` on a
+neighbourhood of {lean}`x₀`. Moreover $`\psi` fixes, near {lean}`x₀`, every point at which {lean}`α`
+vanishes; in particular $`\psi x_0 = x_0`. -/
 theorem exists_diffeomorph_eventually_compContinuousLinearMap_fderiv_eq_of_extDeriv_eq
     {ω₀ ω₁ : V → V [⋀^Fin 2]→L[ℝ] ℝ} {α : V → V [⋀^Fin 1]→L[ℝ] ℝ} {W : Set V} {x₀ : V}
     {r : ℕ∞} (hr : 1 ≤ r) (hW : IsOpen W) (hx₀ : x₀ ∈ W) (hω₀ : ContDiffOn ℝ r ω₀ W)
@@ -303,10 +315,11 @@ theorem exists_diffeomorph_eventually_compContinuousLinearMap_fderiv_eq_of_extDe
       (fun _ _ _ ↦ by ext; simp [Function.comp_def]) (fun _ _ _ ↦ by ext; simp [Function.comp_def])
   exact ⟨ψ, eventually_of_mem (hUo.mem_nhds hxU) hfix, eventually_of_mem (hUo.mem_nhds hxU) hψ⟩
 
-/-- **Darboux's theorem.** A closed `C^r` two-form `ω` (`r ≥ 1`) on an open subset of a
-finite-dimensional real normed space, nondegenerate at `x₀`, is constant in suitable coordinates
-near `x₀`: there is a `C^r` diffeomorphism `ψ` of the space fixing `x₀` such that the pullback
-`ψ^* ω` equals the constant form `ω(x₀)` on a neighbourhood of `x₀`. -/
+/-- *Darboux's theorem.* A closed $`C^r` two-form {lean}`ω` ($`r \ge 1`) on an open subset of a
+finite-dimensional real normed space, nondegenerate at {lean}`x₀`, is constant in suitable
+coordinates near {lean}`x₀`: there is a $`C^r` diffeomorphism $`\psi` of the space fixing {lean}`x₀`
+such that the pullback $`\psi^* \omega` equals the constant form $`\omega(x_0)` on a neighbourhood
+of {lean}`x₀`. -/
 theorem exists_diffeomorph_eventually_compContinuousLinearMap_fderiv_eq
     {ω : V → V [⋀^Fin 2]→L[ℝ] ℝ} {W : Set V} {x₀ : V} {r : ℕ∞} (hr : 1 ≤ r) (hW : IsOpen W)
     (hx₀ : x₀ ∈ W) (hω : ContDiffOn ℝ r ω W) (hdω : ∀ x ∈ W, extDeriv ω x = 0)
@@ -319,11 +332,11 @@ theorem exists_diffeomorph_eventually_compContinuousLinearMap_fderiv_eq
       hx₀ hω hdω hnd (fun _ _ _ ↦ by ext; simp [Function.comp_def])
   exact ⟨ψ, hψx₀, eventually_of_mem (hUo.mem_nhds hxU) hψ⟩
 
-/-- **Darboux's theorem, centred inverse form.** In the situation of
-`exists_diffeomorph_eventually_compContinuousLinearMap_fderiv_eq`, subtracting `x₀` from the inverse
-of the diffeomorphism gives a `C^r` diffeomorphism `Φ` of the space with `Φ x₀ = 0` such that the
-form `ω` is, on an open neighbourhood `V₀ ⊆ W` of `x₀`, the pullback of the constant form `ω(x₀)`
-by `Φ`. -/
+/-- *Darboux's theorem, centred inverse form.* In the situation of
+{name}`exists_diffeomorph_eventually_compContinuousLinearMap_fderiv_eq`, subtracting {lean}`x₀` from
+the inverse of the diffeomorphism gives a $`C^r` diffeomorphism $`\Phi` of the space with
+$`\Phi x_0 = 0` such that the form {lean}`ω` is, on an open neighbourhood $`V_0 \subseteq W` of
+{lean}`x₀`, the pullback of the constant form $`\omega(x_0)` by $`\Phi`. -/
 theorem exists_diffeomorph_centered_forall_mem_eq_compContinuousLinearMap_fderiv
     {ω : V → V [⋀^Fin 2]→L[ℝ] ℝ} {W : Set V} {x₀ : V} {r : ℕ∞} (hr : 1 ≤ r) (hW : IsOpen W)
     (hx₀ : x₀ ∈ W) (hω : ContDiffOn ℝ r ω W) (hdω : ∀ x ∈ W, extDeriv ω x = 0)

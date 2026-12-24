@@ -8,56 +8,65 @@ module
 public import TauCeti.Geometry.Symplectic.Cotangent.Fiberwise
 public import TauCeti.Geometry.Symplectic.Hamiltonian.Transport
 import Mathlib.Analysis.Calculus.FDeriv.Pow
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hamiltonian vector fields on the cotangent space and the two sign conventions
 
-On the linear cotangent space `T*V = V × V'`, with tautological one-form `λ = p dq`
-(`TauCeti.cotangentLiouvilleForm`), Tau Ceti uses the symplectic form `ω = -dλ`
-(`TauCeti.strongDualCotangentSymplecticForm`) and Hamiltonian vector fields with
-`ω(X_H, ·) = dH` (`TauCeti.SymplecticForm.hamiltonianVectorField`). Much of the literature on
-cotangent bundles, for instance Barraud–Damian–Humilière–Oancea, uses instead the form
-`ω_src = dλ` and the convention `ω_src(X, ·) = -dH`. This file compares the two.
+On the linear cotangent space $`T\cdot V = V \times V'`, with tautological one-form
+$`\lambda = p\,dq` ({name}`TauCeti.cotangentLiouvilleForm`), Tau Ceti uses the symplectic form
+$`\omega = -d\lambda` ({name}`TauCeti.strongDualCotangentSymplecticForm`) and Hamiltonian vector
+fields with $`\omega(X_H, \cdot) = dH` ({name}`TauCeti.SymplecticForm.hamiltonianVectorField`). Much
+of the literature on cotangent bundles, for instance Barraud–Damian–Humilière–Oancea, uses instead
+the form $`\omega_{\mathrm{src}} = d\lambda` and the convention
+$`\omega_{\mathrm{src}}(X, \cdot) = -dH`. This file compares the two.
 
-* **Hamilton's equations.** If `dH(x)(δq, δp) = α(δq) + δp(b)`, so that `α = ∂H/∂q` and
-  `b = ∂H/∂p`, then `X_H(x) = (b, -α)`: `q' = ∂H/∂p`, `p' = -∂H/∂q`
-  (`TauCeti.strongDualCotangentSymplecticForm_hamiltonianVectorField`).
-* **The other form.** The form `dλ` is the rescaling of `ω` by `-1`
-  (`TauCeti.extDeriv_cotangentLiouvilleForm_apply_eq_rescale`). So the field `X` with
-  `dλ(X, ·) = -dH` is the Hamiltonian vector field of `-H` for `dλ` in our convention, which by
-  `TauCeti.SymplecticForm.hamiltonianVectorField_rescale_neg_one` is the Hamiltonian vector field
-  of `H` for `ω`: the two sign changes cancel.
-* **Transport along the fibrewise negation.** The fibrewise negation `ν(q, p) = (q, -p)`
-  (`TauCeti.cotangentFiberNeg`) is a symplectomorphism from `(T*V, dλ)` to `(T*V, ω)`
-  (`TauCeti.isSymplectomorphism_cotangentFiberNeg`). It carries the field `X` with
-  `dλ(X, ·) = -dH` to the Hamiltonian vector field of `-H ∘ ν⁻¹` for `ω`
-  (`TauCeti.cotangentFiberNeg_hamiltonianVectorField`). So data stated for `(T*V, dλ)` in the
-  convention `ω_src(X, ·) = -dH` is read for `(T*V, ω)` in our convention by transporting along
-  `ν` and replacing the Hamiltonian `H` by `-H ∘ ν⁻¹`.
+* *Hamilton's equations.* If $`dH(x)(\delta q, \delta p) = \alpha(\delta q) + \delta p(b)`, so that
+  $`\alpha = \partial H/\partial q` and $`b = \partial H/\partial p`, then $`X_H(x) = (b, -\alpha)`:
+  $`q' = \partial H/\partial p`, $`p' = -\partial H/\partial q`
+  ({forward}`TauCeti.strongDualCotangentSymplecticForm_hamiltonianVectorField`).
+* *The other form.* The form $`d\lambda` is the rescaling of $`\omega` by $`-1`
+  ({forward}`TauCeti.extDeriv_cotangentLiouvilleForm_apply_eq_rescale`). So the field $`X` with
+  $`d\lambda(X, \cdot) = -dH` is the Hamiltonian vector field of $`-H` for $`d\lambda` in our
+  convention, which by {name}`TauCeti.SymplecticForm.hamiltonianVectorField_rescale_neg_one` is the
+  Hamiltonian vector field of $`H` for $`\omega`: the two sign changes cancel.
+* *Transport along the fibrewise negation.* The fibrewise negation $`\nu(q, p) = (q, -p)`
+  ({name}`TauCeti.cotangentFiberNeg`) is a symplectomorphism from $`(T\cdot V, d\lambda)` to
+  $`(T\cdot V, \omega)` ({forward}`TauCeti.isSymplectomorphism_cotangentFiberNeg`). It carries the
+  field $`X` with $`d\lambda(X, \cdot) = -dH` to the Hamiltonian vector field of
+  $`-H \circ \nu^{-1}` for $`\omega` ({forward}`TauCeti.cotangentFiberNeg_hamiltonianVectorField`).
+  So data stated for $`(T\cdot V, d\lambda)` in the convention
+  $`\omega_{\mathrm{src}}(X, \cdot) = -dH` is read for $`(T\cdot V, \omega)` in our convention by
+  transporting along $`\nu` and replacing the Hamiltonian $`H` by $`-H \circ \nu^{-1}`.
 
-On `T*ℝ`, with position `q = x.1` and momentum `p = x.2 1`, the canonical form satisfies
-`ω(∂_q, ∂_p) = 1` (`TauCeti.strongDualCotangentSymplecticForm_real_dq_dp`), and the transport is
-checked on two Hamiltonians.
+On $`T\cdot\mathbb{R}`, with position $`q = x_1` and momentum $`p = x_2(1)`, the canonical form
+satisfies $`\omega(\partial_q, \partial_p) = 1`
+({forward}`TauCeti.strongDualCotangentSymplecticForm_real_dq_dp`), and the transport is checked on
+two Hamiltonians.
 
-* For the kinetic energy `H = p² / 2`, the field with `dλ(X, ·) = -dH` is `p ∂_q`
-  (`TauCeti.hamiltonianVectorField_rescale_neg_one_neg_real_momentum_sq_div_two`). Its image under
-  `ν` is the Hamiltonian vector field of `-H ∘ ν⁻¹ = -p² / 2` for `ω`
-  (`TauCeti.cotangentFiberNeg_hamiltonianVectorField_real_momentum_sq_div_two`), which is `-p ∂_q`
-  (`TauCeti.hamiltonianVectorField_neg_real_momentum_sq_div_two`).
-* For the harmonic oscillator `H = (q² + p²) / 2`, the field is `p ∂_q - q ∂_p`
-  (`TauCeti.hamiltonianVectorField_rescale_neg_one_neg_real_sq_add_momentum_sq_div_two`), and its
-  image under `ν`
-  (`TauCeti.cotangentFiberNeg_hamiltonianVectorField_real_sq_add_momentum_sq_div_two`) is
-  `-p ∂_q + q ∂_p`
-  (`TauCeti.hamiltonianVectorField_neg_real_sq_add_momentum_sq_div_two`).
+* For the kinetic energy $`H = p^2 / 2`, the field with $`d\lambda(X, \cdot) = -dH` is
+  $`p\,\partial_q`
+  ({forward}`TauCeti.hamiltonianVectorField_rescale_neg_one_neg_real_momentum_sq_div_two`). Its
+  image under $`\nu` is the Hamiltonian vector field of $`-H \circ \nu^{-1} = -p^2 / 2` for
+  $`\omega` ({forward}`TauCeti.cotangentFiberNeg_hamiltonianVectorField_real_momentum_sq_div_two`),
+  which is $`-p\,\partial_q`
+  ({forward}`TauCeti.hamiltonianVectorField_neg_real_momentum_sq_div_two`).
+* For the harmonic oscillator $`H = (q^2 + p^2) / 2`, the field is $`p\,\partial_q - q\,\partial_p`
+  ({forward}`TauCeti.hamiltonianVectorField_rescale_neg_one_neg_real_sq_add_momentum_sq_div_two`),
+  and its image under $`\nu`
+  ({forward}`TauCeti.cotangentFiberNeg_hamiltonianVectorField_real_sq_add_momentum_sq_div_two`) is
+  $`-p\,\partial_q + q\,\partial_p`
+  ({forward}`TauCeti.hamiltonianVectorField_neg_real_sq_add_momentum_sq_div_two`).
 
 ## References
 
-* D. McDuff, D. Salamon, *Introduction to Symplectic Topology*, 3rd ed., Oxford, 2017,
+* D. McDuff, D. Salamon, _Introduction to Symplectic Topology_, 3rd ed., Oxford, 2017,
   Section 3.1 (Hamiltonian vector fields) and Section 3.2 (cotangent bundles).
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Floer homology with DG coefficients.
   Applications to cotangent bundles*, arXiv:2404.07953, §3.2, for the convention
-  `ω(X_H, ·) = -dH` with `ω = dλ`.
+  $`\omega(X_H, \cdot) = -dH` with $`\omega = d\lambda`.
 -/
 
 public section
@@ -74,16 +83,17 @@ section General
 
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
 
-/-- The exterior derivative `dλ` of the Liouville form is the rescaling by `-1` of the canonical
-symplectic form `ω = -dλ`. -/
+/-- The exterior derivative $`d\lambda` of the Liouville form is the rescaling by $`-1` of the
+canonical symplectic form $`\omega = -d\lambda`. -/
 theorem extDeriv_cotangentLiouvilleForm_apply_eq_rescale (x : V × StrongDual ℝ V)
     (v : Fin 2 → V × StrongDual ℝ V) :
     extDeriv cotangentLiouvilleForm x v =
       strongDualCotangentSymplecticForm.rescale (-1) (by norm_num) (v 0) (v 1) := by
   rw [rescale_apply, ← neg_extDeriv_cotangentLiouvilleForm_apply, neg_one_mul, neg_neg]
 
-/-- The fibrewise negation `ν` is a symplectomorphism from the cotangent space with the form
-`dλ`, the rescaling of `ω` by `-1`, to the cotangent space with the form `ω = -dλ`. -/
+/-- The fibrewise negation $`\nu` is a symplectomorphism from the cotangent space with the form
+$`d\lambda`, the rescaling of $`\omega` by $`-1`, to the cotangent space with the form
+$`\omega = -d\lambda`. -/
 theorem isSymplectomorphism_cotangentFiberNeg :
     (strongDualCotangentSymplecticForm.rescale (-1) (by norm_num)).IsSymplectomorphism
       strongDualCotangentSymplecticForm (cotangentFiberNeg (V := V)).toLinearEquiv := by
@@ -94,9 +104,10 @@ theorem isSymplectomorphism_cotangentFiberNeg :
 
 variable [FiniteDimensional ℝ V]
 
-/-- **Hamilton's equations on the cotangent space.** If the derivative of `H` at `x` is
-`(δq, δp) ↦ α(δq) + δp(b)`, so that `α = ∂H/∂q` and `b = ∂H/∂p`, then the Hamiltonian vector
-field of `H` at `x` is `(b, -α)`. -/
+/-- *Hamilton's equations on the cotangent space.* If the derivative of {lean}`H` at {lean}`x` is
+$`(\delta q, \delta p) \mapsto \alpha(\delta q) + \delta p(b)`, so that
+$`\alpha = \partial H/\partial q` and $`b = \partial H/\partial p`, then the Hamiltonian vector
+field of {lean}`H` at {lean}`x` is $`(b, -\alpha)`. -/
 theorem strongDualCotangentSymplecticForm_hamiltonianVectorField
     {H : V × StrongDual ℝ V → ℝ} {x : V × StrongDual ℝ V} {α : StrongDual ℝ V} {b : V}
     (hH : HasFDerivAt H (α.comp (ContinuousLinearMap.fst ℝ V (StrongDual ℝ V)) +
@@ -109,9 +120,9 @@ theorem strongDualCotangentSymplecticForm_hamiltonianVectorField
     ContinuousLinearMap.apply_apply, neg_apply]
   ring
 
-/-- **Transport along the fibrewise negation.** The fibrewise negation `ν` carries the field `X`
-with `dλ(X, ·) = -dH` at `x` to the Hamiltonian vector field of `-H ∘ ν⁻¹ = -H ∘ ν` for
-`ω = -dλ` at `ν x`. -/
+/-- *Transport along the fibrewise negation.* The fibrewise negation $`\nu` carries the field $`X`
+with $`d\lambda(X, \cdot) = -dH` at {lean}`x` to the Hamiltonian vector field of
+$`-H \circ \nu^{-1} = -H \circ \nu` for $`\omega = -d\lambda` at $`\nu x`. -/
 theorem cotangentFiberNeg_hamiltonianVectorField (H : V × StrongDual ℝ V → ℝ)
     (x : V × StrongDual ℝ V) :
     cotangentFiberNeg
@@ -126,17 +137,19 @@ theorem cotangentFiberNeg_hamiltonianVectorField (H : V × StrongDual ℝ V → 
 
 end General
 
-/-! ### Checks on `T*ℝ` -/
+/-! ### Checks on $`T\cdot\mathbb{R}` -/
 
 section Real
 
-/-- On `T*ℝ`, the canonical symplectic form pairs the position direction `∂_q = (1, 0)` with the
-momentum direction `∂_p = (0, 1)` to `1`: `ω(∂_q, ∂_p) = 1`. -/
+/-- On $`T\cdot\mathbb{R}`, the canonical symplectic form pairs the position direction
+$`\partial_q = (1, 0)` with the momentum direction $`\partial_p = (0, 1)` to $`1`:
+$`\omega(\partial_q, \partial_p) = 1`. -/
 theorem strongDualCotangentSymplecticForm_real_dq_dp :
     strongDualCotangentSymplecticForm ((1 : ℝ), (0 : StrongDual ℝ ℝ)) (0, 1) = 1 := by
   simp
 
-/-- The momentum coordinate `p = x.2 1` of `T*ℝ` has derivative `(δq, δp) ↦ δp(1)`. -/
+/-- The momentum coordinate $`p = x_2(1)` of $`T\cdot\mathbb{R}` has derivative
+$`(\delta q, \delta p) \mapsto \delta p(1)`. -/
 private theorem hasFDerivAt_momentum (x : ℝ × StrongDual ℝ ℝ) :
     HasFDerivAt (fun y : ℝ × StrongDual ℝ ℝ ↦ y.2 1)
       ((ContinuousLinearMap.apply ℝ ℝ (1 : ℝ)).comp
@@ -144,8 +157,9 @@ private theorem hasFDerivAt_momentum (x : ℝ × StrongDual ℝ ℝ) :
   ((ContinuousLinearMap.apply ℝ ℝ (1 : ℝ)).comp
     (ContinuousLinearMap.snd ℝ ℝ (StrongDual ℝ ℝ))).hasFDerivAt
 
-/-- The derivative of a function of `(q, p)` with partial derivatives `a` in `q` and `c` in `p`
-is `(δq, δp) ↦ a δq + δp(c)`, the form used in Hamilton's equations. -/
+/-- The derivative of a function of $`(q, p)` with partial derivatives {lean}`a` in $`q` and
+{lean}`c` in $`p` is $`(\delta q, \delta p) \mapsto a\,\delta q + \delta p(c)`, the form used in
+Hamilton's equations. -/
 private theorem hasFDerivAt_real_of_partials {H : ℝ × StrongDual ℝ ℝ → ℝ}
     {x : ℝ × StrongDual ℝ ℝ} {a c : ℝ}
     (hH : HasFDerivAt H (a • ContinuousLinearMap.fst ℝ ℝ (StrongDual ℝ ℝ) +
@@ -159,7 +173,7 @@ private theorem hasFDerivAt_real_of_partials {H : ℝ × StrongDual ℝ ℝ → 
   · simp
   · simpa [mul_comm] using (Dual.apply_one_mul_eq (v : Module.Dual ℝ ℝ) c).symm
 
-/-- The kinetic energy `p² / 2` has partial derivatives `0` in `q` and `p` in `p`. -/
+/-- The kinetic energy $`p^2 / 2` has partial derivatives $`0` in $`q` and $`p` in $`p`. -/
 private theorem hasFDerivAt_momentum_sq_div_two (x : ℝ × StrongDual ℝ ℝ) :
     HasFDerivAt (fun y : ℝ × StrongDual ℝ ℝ ↦ y.2 1 ^ 2 / 2)
       (((0 : ℝ) • ContinuousLinearMap.id ℝ ℝ).comp (ContinuousLinearMap.fst ℝ ℝ (StrongDual ℝ ℝ)) +
@@ -175,8 +189,8 @@ private theorem hasFDerivAt_momentum_sq_div_two (x : ℝ × StrongDual ℝ ℝ) 
     · simp
       ring
 
-/-- **The kinetic energy in the convention of `dλ`.** For `H = p² / 2` on `T*ℝ`, the field `X`
-with `dλ(X, ·) = -dH` is `p ∂_q`. -/
+/-- *The kinetic energy in the convention of $`d\lambda`.* For $`H = p^2 / 2` on
+$`T\cdot\mathbb{R}`, the field $`X` with $`d\lambda(X, \cdot) = -dH` is $`p\,\partial_q`. -/
 theorem hamiltonianVectorField_rescale_neg_one_neg_real_momentum_sq_div_two
     (x : ℝ × StrongDual ℝ ℝ) :
     (strongDualCotangentSymplecticForm.rescale (-1) (by norm_num)).hamiltonianVectorField
@@ -186,8 +200,10 @@ theorem hamiltonianVectorField_rescale_neg_one_neg_real_momentum_sq_div_two
     strongDualCotangentSymplecticForm_hamiltonianVectorField (hasFDerivAt_momentum_sq_div_two x)]
   simp
 
-/-- **The negated kinetic energy in the convention of `ω`.** For `-p² / 2` on `T*ℝ`, the
-Hamiltonian vector field for `ω = -dλ`, with `ω(X, ·) = dH`, is `-p ∂_q`. -/
+/-- *The negated kinetic energy in the convention of $`\omega`.* For $`-p^2 / 2` on
+$`T\cdot\mathbb{R}`, the Hamiltonian vector field for $`\omega = -d\lambda`, with
+$`\omega(X, \cdot) = dH`, is $`-p\,\partial_q`.
+-/
 theorem hamiltonianVectorField_neg_real_momentum_sq_div_two (x : ℝ × StrongDual ℝ ℝ) :
     strongDualCotangentSymplecticForm.hamiltonianVectorField
         (-fun y : ℝ × StrongDual ℝ ℝ ↦ y.2 1 ^ 2 / 2) x =
@@ -196,10 +212,11 @@ theorem hamiltonianVectorField_neg_real_momentum_sq_div_two (x : ℝ × StrongDu
     strongDualCotangentSymplecticForm_hamiltonianVectorField (hasFDerivAt_momentum_sq_div_two x)]
   simp
 
-/-- **The kinetic energy across the two conventions.** The fibrewise negation carries the field
-`p ∂_q` of `H = p² / 2` for `dλ`, in the convention `dλ(X, ·) = -dH`, to the Hamiltonian vector
-field of `-H ∘ ν⁻¹ = -p² / 2` for `ω`, in the convention `ω(X, ·) = dH`, which is `-p ∂_q`
-(`TauCeti.hamiltonianVectorField_neg_real_momentum_sq_div_two`). -/
+/-- *The kinetic energy across the two conventions.* The fibrewise negation carries the field
+$`p\,\partial_q` of $`H = p^2 / 2` for $`d\lambda`, in the convention $`d\lambda(X, \cdot) = -dH`,
+to the Hamiltonian vector field of $`-H \circ \nu^{-1} = -p^2 / 2` for $`\omega`, in the convention
+$`\omega(X, \cdot) = dH`, which is $`-p\,\partial_q`
+({name}`TauCeti.hamiltonianVectorField_neg_real_momentum_sq_div_two`). -/
 theorem cotangentFiberNeg_hamiltonianVectorField_real_momentum_sq_div_two (x : ℝ × StrongDual ℝ ℝ) :
     cotangentFiberNeg
         ((strongDualCotangentSymplecticForm.rescale (-1) (by norm_num)).hamiltonianVectorField
@@ -211,7 +228,8 @@ theorem cotangentFiberNeg_hamiltonianVectorField_real_momentum_sq_div_two (x : �
   funext y
   simp
 
-/-- The harmonic oscillator `(q² + p²) / 2` has partial derivatives `q` in `q` and `p` in `p`. -/
+/-- The harmonic oscillator $`(q^2 + p^2) / 2` has partial derivatives $`q` in $`q` and $`p` in
+$`p`. -/
 private theorem hasFDerivAt_sq_add_momentum_sq_div_two (x : ℝ × StrongDual ℝ ℝ) :
     HasFDerivAt (fun y : ℝ × StrongDual ℝ ℝ ↦ (y.1 ^ 2 + y.2 1 ^ 2) / 2)
       ((x.1 • ContinuousLinearMap.id ℝ ℝ).comp (ContinuousLinearMap.fst ℝ ℝ (StrongDual ℝ ℝ)) +
@@ -228,8 +246,9 @@ private theorem hasFDerivAt_sq_add_momentum_sq_div_two (x : ℝ × StrongDual �
     · simp
       ring
 
-/-- **The harmonic oscillator in the convention of `dλ`.** For `H = (q² + p²) / 2` on `T*ℝ`, the
-field `X` with `dλ(X, ·) = -dH` is `p ∂_q - q ∂_p`. -/
+/-- *The harmonic oscillator in the convention of $`d\lambda`.* For $`H = (q^2 + p^2) / 2` on
+$`T\cdot\mathbb{R}`, the field $`X` with $`d\lambda(X, \cdot) = -dH` is
+$`p\,\partial_q - q\,\partial_p`. -/
 theorem hamiltonianVectorField_rescale_neg_one_neg_real_sq_add_momentum_sq_div_two
     (x : ℝ × StrongDual ℝ ℝ) :
     (strongDualCotangentSymplecticForm.rescale (-1) (by norm_num)).hamiltonianVectorField
@@ -240,8 +259,9 @@ theorem hamiltonianVectorField_rescale_neg_one_neg_real_sq_add_momentum_sq_div_t
       (hasFDerivAt_sq_add_momentum_sq_div_two x),
     ← neg_smul]
 
-/-- **The negated harmonic oscillator in the convention of `ω`.** For `-(q² + p²) / 2` on `T*ℝ`,
-the Hamiltonian vector field for `ω = -dλ`, with `ω(X, ·) = dH`, is `-p ∂_q + q ∂_p`. -/
+/-- *The negated harmonic oscillator in the convention of $`\omega`.* For $`-(q^2 + p^2) / 2` on
+$`T\cdot\mathbb{R}`, the Hamiltonian vector field for $`\omega = -d\lambda`, with
+$`\omega(X, \cdot) = dH`, is $`-p\,\partial_q + q\,\partial_p`. -/
 theorem hamiltonianVectorField_neg_real_sq_add_momentum_sq_div_two (x : ℝ × StrongDual ℝ ℝ) :
     strongDualCotangentSymplecticForm.hamiltonianVectorField
         (-fun y : ℝ × StrongDual ℝ ℝ ↦ (y.1 ^ 2 + y.2 1 ^ 2) / 2) x =
@@ -251,10 +271,11 @@ theorem hamiltonianVectorField_neg_real_sq_add_momentum_sq_div_two (x : ℝ × S
       (hasFDerivAt_sq_add_momentum_sq_div_two x)]
   simp
 
-/-- **The harmonic oscillator across the two conventions.** The fibrewise negation carries the
-field `p ∂_q - q ∂_p` of `H = (q² + p²) / 2` for `dλ`, in the convention `dλ(X, ·) = -dH`, to the
-Hamiltonian vector field of `-H ∘ ν⁻¹ = -H` for `ω`, in the convention `ω(X, ·) = dH`, which is
-`-p ∂_q + q ∂_p` (`TauCeti.hamiltonianVectorField_neg_real_sq_add_momentum_sq_div_two`). -/
+/-- *The harmonic oscillator across the two conventions.* The fibrewise negation carries the field
+$`p\,\partial_q - q\,\partial_p` of $`H = (q^2 + p^2) / 2` for $`d\lambda`, in the convention
+$`d\lambda(X, \cdot) = -dH`, to the Hamiltonian vector field of $`-H \circ \nu^{-1} = -H` for
+$`\omega`, in the convention $`\omega(X, \cdot) = dH`, which is $`-p\,\partial_q + q\,\partial_p`
+({name}`TauCeti.hamiltonianVectorField_neg_real_sq_add_momentum_sq_div_two`). -/
 theorem cotangentFiberNeg_hamiltonianVectorField_real_sq_add_momentum_sq_div_two
     (x : ℝ × StrongDual ℝ ℝ) :
     cotangentFiberNeg

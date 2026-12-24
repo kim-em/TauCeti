@@ -10,68 +10,84 @@ import Mathlib.Analysis.Distribution.AEEqOfIntegralContDiff
 import TauCeti.Analysis.Calculus.BumpFunction.FiniteDimension
 import TauCeti.Analysis.Calculus.FDeriv.Prod
 import TauCeti.MeasureTheory.Integral.Rectangle
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The formal adjoint of the stationary cylinder operator
 
-Let `(V, ω)` be a finite-dimensional symplectic vector space, `J_t` a continuous family of
-`ω`-invariant complex structures with associated forms `g_t = ω(·, J_t ·)`, and `S_t` a continuous
-family of infinitesimally symplectic maps, the linearized Hamiltonian vector field along an orbit.
-The linearized Floer operator at the stationary cylinder over the orbit is
-`D ξ = ∂s ξ + J_t (∂t ξ - S_t ξ) = ∂s ξ + A ξ`
-(`TauCeti.Floer.stationaryCylinderOperator`), where `A` is the asymptotic operator, symmetric for
-the `L²` pairing `∫₀¹ g_t` on loops. Its formal adjoint for the pairing `∫∫ g_t` is therefore
+Let $`(V, \omega)` be a finite-dimensional symplectic vector space, $`J_t` a continuous family of
+$`\omega`-invariant complex structures with associated forms $`g_t = \omega(\cdot, J_t \cdot)`, and
+$`S_t` a continuous family of infinitesimally symplectic maps, the linearized Hamiltonian vector
+field along an orbit. The linearized Floer operator at the stationary cylinder over the orbit is
+$`D \xi = \partial s \xi + J_t (\partial t \xi - S_t \xi) = \partial s \xi + A \xi`
+({name}`TauCeti.Floer.stationaryCylinderOperator`), where $`A` is the asymptotic operator, symmetric
+for the $`L^2` pairing $`\int_0^1 g_t` on loops. Its formal adjoint for the pairing $`\iint g_t` is
+therefore
 
-`D† η = -∂s η + J_t (∂t η - S_t η) = -∂s η + A η`
+$`D^\dagger \eta = -\partial s \eta + J_t (\partial t \eta - S_t \eta) = -\partial s \eta + A \eta`
 
-(`TauCeti.Floer.stationaryCylinderAdjoint`). This file proves the corresponding Green formula and
-uses it to show that `D` has no classical cokernel on decaying maps.
+({forward}`TauCeti.Floer.stationaryCylinderAdjoint`). This file proves the corresponding Green
+formula and uses it to show that $`D` has no classical cokernel on decaying maps.
 
-* **Weights.** Replacing `S_t` by `S_t - δ J_t` shifts `D†` by `-δ`
-  (`Floer.stationaryCylinderAdjoint_sub_smul`), while conjugating by the weight `e^{δ s}` shifts
-  it by `+δ`, the opposite sign to `D` (`Floer.stationaryCylinderAdjoint_exp_smul`).
-* **Green's formula.** For maps `ξ` and `η` which are `C¹` near a rectangle
-  `[a₁, b₁] × [a₂, b₂]`, `∫∫ g(D ξ, η) = ∫∫ g(ξ, D† η)` plus the boundary terms `∫ g_t(ξ, η)`
-  over the two vertical sides and `∫ ω(ξ, η)` over the two horizontal sides
-  (`Floer.setIntegral_associatedBilinForm_stationaryCylinderOperator_eq_add`). Pointwise,
-  `g(D ξ, η) - g(ξ, D† η)` is `∂s g_t(ξ, η) + ∂t ω(ξ, η)`: the complex structure cancels from the
-  `t`-derivative terms, and the zeroth-order terms cancel because `S_t` is infinitesimally
-  symplectic. When `ξ` and `η` take equal values on the slices `t = 0` and `t = 1` the horizontal
-  terms cancel, so on a finite cylinder `[a, b] × [0, 1]` with `ξ` or `η` vanishing at each point
-  of the two boundary slices the identity is `∫∫ g(D ξ, η) = ∫∫ g(ξ, D† η)`
-  (`Floer.setIntegral_associatedBilinForm_stationaryCylinderOperator_eq_of_periodic`), and for a
-  compactly supported `ξ` or `η` it holds over the whole plane
-  (`Floer.integral_associatedBilinForm_stationaryCylinderOperator_eq_of_hasCompactSupport` and
-  `Floer.integral_associatedBilinForm_stationaryCylinderOperator_eq_of_hasCompactSupport_right`).
-* **`C¹` weak solutions of the adjoint equation.** A map `η` which is `C¹` on an open set `U` and
-  satisfies `∫∫ g(D ξ, η) = 0` for every smooth `ξ` compactly supported in `U` solves
-  `D† η = 0` on `U` (`Floer.eqOn_stationaryCylinderAdjoint_zero_of_forall_integral_eq_zero`).
+* *Weights.* Replacing $`S_t` by $`S_t - \delta J_t` shifts $`D^\dagger` by $`-\delta`
+  ({forward (full := TauCeti.Floer.stationaryCylinderAdjoint_sub_smul)}`Floer.stationaryCylinderAdjoint_sub_smul`),
+  while conjugating by the weight $`e^{\delta s}` shifts it by $`+\delta`, the opposite sign to $`D`
+  ({forward (full := TauCeti.Floer.stationaryCylinderAdjoint_exp_smul)}`Floer.stationaryCylinderAdjoint_exp_smul`).
+* *Green's formula.* For maps $`\xi` and $`\eta` which are $`C^1` near a rectangle
+  $`[a_1, b_1] \times [a_2, b_2]`, $`\iint g(D \xi, \eta) = \iint g(\xi, D^\dagger \eta)` plus the
+  boundary terms $`\int g_t(\xi, \eta)` over the two vertical sides and $`\int \omega(\xi, \eta)`
+  over the two horizontal sides
+  ({forward (full := TauCeti.Floer.setIntegral_associatedBilinForm_stationaryCylinderOperator_eq_add)}`Floer.setIntegral_associatedBilinForm_stationaryCylinderOperator_eq_add`).
+  Pointwise, $`g(D \xi, \eta) - g(\xi, D^\dagger \eta)` is
+  $`\partial s g_t(\xi, \eta) + \partial t \omega(\xi, \eta)`: the complex structure cancels from
+  the $`t`-derivative terms, and the zeroth-order terms cancel because $`S_t` is infinitesimally
+  symplectic. When $`\xi` and $`\eta` take equal values on the slices $`t = 0` and $`t = 1` the
+  horizontal terms cancel, so on a finite cylinder $`[a, b] \times [0, 1]` with $`\xi` or $`\eta`
+  vanishing at each point of the two boundary slices the identity is
+  $`\iint g(D \xi, \eta) = \iint g(\xi, D^\dagger \eta)`
+  ({forward (full := TauCeti.Floer.setIntegral_associatedBilinForm_stationaryCylinderOperator_eq_of_periodic)}`Floer.setIntegral_associatedBilinForm_stationaryCylinderOperator_eq_of_periodic`),
+  and for a compactly supported $`\xi` or $`\eta` it holds over the whole plane
+  ({forward (full := TauCeti.Floer.integral_associatedBilinForm_stationaryCylinderOperator_eq_of_hasCompactSupport)}`Floer.integral_associatedBilinForm_stationaryCylinderOperator_eq_of_hasCompactSupport`
+  and
+  {forward (full := TauCeti.Floer.integral_associatedBilinForm_stationaryCylinderOperator_eq_of_hasCompactSupport_right)}`Floer.integral_associatedBilinForm_stationaryCylinderOperator_eq_of_hasCompactSupport_right`).
+* *$`C^1` weak solutions of the adjoint equation.* A map $`\eta` which is $`C^1` on an open set $`U`
+  and satisfies $`\iint g(D \xi, \eta) = 0` for every smooth $`\xi` compactly supported in $`U`
+  solves $`D^\dagger \eta = 0` on $`U`
+  ({forward (full := TauCeti.Floer.eqOn_stationaryCylinderAdjoint_zero_of_forall_integral_eq_zero)}`Floer.eqOn_stationaryCylinderAdjoint_zero_of_forall_integral_eq_zero`).
   This is the fundamental lemma of the calculus of variations
-  (`IsOpen.ae_eq_zero_of_integral_contDiff_smul_eq_zero`) applied to the Green formula.
-* **Reflection.** `D† η (s, t) = D (η ∘ ρ) (-s, t)` for the reflection `ρ (s, t) = (-s, t)`
-  (`Floer.stationaryCylinderAdjoint_eq_stationaryCylinderOperator_comp`). So decaying solutions of
-  `D† η = 0` are reflections of decaying solutions of `D ξ = 0`, and these vanish by
-  `Floer.eq_zero_of_stationaryCylinderOperator_eq_zero`: for `ω`-compatible `J_t`, a `C²` map of
-  period one in `t` with `D† η = 0` on `ℝ × (0, 1)` which tends to zero with `∂t η` as
-  `|s| → ∞` is zero (`Floer.eq_zero_of_stationaryCylinderAdjoint_eq_zero`).
-* **No classical cokernel.** Consequently, for `ω`-compatible `J_t`, a `C²` map `η` of period one
-  in `t`, decaying with `∂t η`, which is `L²`-orthogonal on the cylinder `ℝ × [0, 1]` to `D ξ` for
-  every smooth `ξ` of period one in `t` vanishing for large `|s|`, is zero
-  (`Floer.eq_zero_of_forall_integral_associatedBilinForm_stationaryCylinderOperator_eq_zero`).
-  The test maps supported in `ℝ × (0, 1)` suffice: their periodizations are cylinder test maps.
-  As for the injectivity of `D`, no nondegeneracy of the orbit is needed.
+  ({name}`IsOpen.ae_eq_zero_of_integral_contDiff_smul_eq_zero`) applied to the Green formula.
+* *Reflection.* $`D^\dagger \eta (s, t) = D (\eta \circ \rho) (-s, t)` for the reflection
+  $`\rho (s, t) = (-s, t)`
+  ({forward (full := TauCeti.Floer.stationaryCylinderAdjoint_eq_stationaryCylinderOperator_comp)}`Floer.stationaryCylinderAdjoint_eq_stationaryCylinderOperator_comp`).
+  So decaying solutions of $`D^\dagger \eta = 0` are reflections of decaying solutions of
+  $`D \xi = 0`, and these vanish by
+  {name (full := TauCeti.Floer.eq_zero_of_stationaryCylinderOperator_eq_zero)}`Floer.eq_zero_of_stationaryCylinderOperator_eq_zero`:
+  for $`\omega`-compatible $`J_t`, a $`C^2` map of period one in $`t` with $`D^\dagger \eta = 0` on
+  $`\mathbb{R} \times (0, 1)` which tends to zero with $`\partial t \eta` as $`|s| \to \infty` is
+  zero
+  ({forward (full := TauCeti.Floer.eq_zero_of_stationaryCylinderAdjoint_eq_zero)}`Floer.eq_zero_of_stationaryCylinderAdjoint_eq_zero`).
+* *No classical cokernel.* Consequently, for $`\omega`-compatible $`J_t`, a $`C^2` map $`\eta` of
+  period one in $`t`, decaying with $`\partial t \eta`, which is $`L^2`-orthogonal on the cylinder
+  $`\mathbb{R} \times [0, 1]` to $`D \xi` for every smooth $`\xi` of period one in $`t` vanishing
+  for large $`|s|`, is zero
+  ({forward (full := TauCeti.Floer.eq_zero_of_forall_integral_associatedBilinForm_stationaryCylinderOperator_eq_zero)}`Floer.eq_zero_of_forall_integral_associatedBilinForm_stationaryCylinderOperator_eq_zero`).
+  The test maps supported in $`\mathbb{R} \times (0, 1)` suffice: their periodizations are cylinder
+  test maps. As for the injectivity of $`D`, no nondegeneracy of the orbit is needed.
 
-The injectivity of `D` on decaying maps, the `L²` estimate of
-`TauCeti.Geometry.Symplectic.Floer.AsymptoticOperator.Estimate` at a nondegenerate orbit and the
-vanishing of the classical cokernel proved here are the ingredients of the invertibility of
-`∂s + A` on the cylinder. That invertibility itself, which needs the regularity of weak cokernel
-elements in `L²` and the Sobolev realization of `D`, is not treated here.
+The injectivity of $`D` on decaying maps, the $`L^2` estimate of
+{module -checked}`TauCeti.Geometry.Symplectic.Floer.AsymptoticOperator.Estimate` at a nondegenerate
+orbit and the vanishing of the classical cokernel proved here are the ingredients of the
+invertibility of $`\partial s + A` on the cylinder. That invertibility itself, which needs the
+regularity of weak cokernel elements in $`L^2` and the Sobolev realization of $`D`, is not treated
+here.
 
 ## References
 
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
   Math. Ser. 7 (1999), Lecture 2.
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, 2nd ed., AMS
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, 2nd ed., AMS
   Colloquium Publications 52, 2012, Section 3.1, on the formal adjoint of a real Cauchy–Riemann
   operator.
 -/
@@ -87,9 +103,10 @@ namespace Floer
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
   {J : ℝ → AlmostComplexStructure V} {S : ℝ → V →L[ℝ] V} {ξ η : ℝ × ℝ → V} {z : ℝ × ℝ}
 
-/-- The formal adjoint `D† η = -∂s η + J_t (∂t η - S_t η)` of the stationary cylinder operator
-`D = ∂s + J_t (∂t - S_t)` for the `L²` pairing `∫∫ ω(·, J_t ·)`, with `s` the first and `t` the
-second coordinate. On each slice `s = const` it is `-∂s + A` for the asymptotic operator `A`. -/
+/-- The formal adjoint $`D^\dagger \eta = -\partial s \eta + J_t (\partial t \eta - S_t \eta)` of
+the stationary cylinder operator $`D = \partial s + J_t (\partial t - S_t)` for the $`L^2` pairing
+$`\iint \omega(\cdot, J_t \cdot)`, with $`s` the first and $`t` the second coordinate. On each slice
+{forward_lean}`s = const` it is $`-\partial s + A` for the asymptotic operator $`A`. -/
 noncomputable def stationaryCylinderAdjoint (J : ℝ → AlmostComplexStructure V)
     (S : ℝ → V →L[ℝ] V) (η : ℝ × ℝ → V) (z : ℝ × ℝ) : V :=
   -fderiv ℝ η z stdComplexLineReal + J z.2 (fderiv ℝ η z stdComplexLineImag - S z.2 (η z))
@@ -124,8 +141,8 @@ theorem stationaryCylinderAdjoint_add (hξ : DifferentiableAt ℝ ξ z)
     add_apply, map_add, map_sub, neg_add]
   abel
 
-/-- On a map differentiable at `z`, the formal adjoint is `-∂s` plus the asymptotic operator
-applied to the loop `t ↦ η(s, t)`. -/
+/-- On a map differentiable at {lean}`z`, the formal adjoint is $`-\partial s` plus the asymptotic
+operator applied to the loop $`t \mapsto \eta(s, t)`. -/
 theorem stationaryCylinderAdjoint_eq_neg_add_asymptoticOperator (hη : DifferentiableAt ℝ η z) :
     stationaryCylinderAdjoint J S η z =
       -fderiv ℝ η z stdComplexLineReal + asymptoticOperator J S (fun t ↦ η (z.1, t)) z.2 := by
@@ -133,8 +150,8 @@ theorem stationaryCylinderAdjoint_eq_neg_add_asymptoticOperator (hη : Different
   rw [stationaryCylinderOperator_def] at h
   rw [stationaryCylinderAdjoint_def, add_left_cancel h]
 
-/-- **The formal adjoint is the reflected operator.** For the reflection `ρ (s, t) = (-s, t)`,
-`D† η (s, t) = D (η ∘ ρ) (-s, t)`. -/
+/-- *The formal adjoint is the reflected operator.* For the reflection $`\rho (s, t) = (-s, t)`,
+$`D^\dagger \eta (s, t) = D (\eta \circ \rho) (-s, t)`. -/
 theorem stationaryCylinderAdjoint_eq_stationaryCylinderOperator_comp (η : ℝ × ℝ → V)
     (z : ℝ × ℝ) :
     stationaryCylinderAdjoint J S η z =
@@ -143,7 +160,7 @@ theorem stationaryCylinderAdjoint_eq_stationaryCylinderOperator_comp (η : ℝ �
     stdComplexLineImag, fderiv_comp_neg_fst_apply_mk_zero, fderiv_comp_neg_fst_apply_zero_mk,
     neg_neg]
 
-/-- The formal adjoint at `z` depends only on the germ of the map at `z`. -/
+/-- The formal adjoint at {lean}`z` depends only on the germ of the map at {lean}`z`. -/
 theorem _root_.Filter.EventuallyEq.stationaryCylinderAdjoint_eq {η₁ η₂ : ℝ × ℝ → V}
     (h : η₁ =ᶠ[𝓝 z] η₂) :
     stationaryCylinderAdjoint J S η₁ z = stationaryCylinderAdjoint J S η₂ z := by
@@ -156,9 +173,10 @@ theorem stationaryCylinderAdjoint_of_notMem_tsupport (hz : z ∉ tsupport η) :
     fderiv_of_notMem_tsupport ℝ hz]
   simp
 
-/-- **The weighted adjoint.** Conjugating the formal adjoint by the weight `e^{δ s}` shifts it by
-`+δ`, the opposite sign to `Floer.stationaryCylinderOperator_exp_smul` since `D†` contains `-∂s`:
-`D†(e^{-δ s} η) = e^{-δ s} (D† + δ) η`. -/
+/-- *The weighted adjoint.* Conjugating the formal adjoint by the weight $`e^{\delta s}` shifts it
+by $`+\delta`, the opposite sign to {name}`Floer.stationaryCylinderOperator_exp_smul` since
+$`D^\dagger` contains $`-\partial s`:
+$`D^\dagger(e^{-\delta s} \eta) = e^{-\delta s} (D^\dagger + \delta) \eta`. -/
 theorem stationaryCylinderAdjoint_exp_smul (δ : ℝ) (hη : DifferentiableAt ℝ η z) :
     stationaryCylinderAdjoint J S (fun w ↦ Real.exp (-(δ * w.1)) • η w) z =
       Real.exp (-(δ * z.1)) • (stationaryCylinderAdjoint J S η z + δ • η z) := by
@@ -176,8 +194,8 @@ section Weight
 
 variable [FiniteDimensional ℝ V]
 
-/-- **Shifting the formal adjoint by a weight.** Replacing `S_t` by `S_t - δ J_t` shifts the
-formal adjoint by `-δ`, as for `Floer.stationaryCylinderOperator_sub_smul`. -/
+/-- *Shifting the formal adjoint by a weight.* Replacing $`S_t` by $`S_t - \delta J_t` shifts the
+formal adjoint by $`-\delta`, as for {name}`Floer.stationaryCylinderOperator_sub_smul`. -/
 theorem stationaryCylinderAdjoint_sub_smul (δ : ℝ) (η : ℝ × ℝ → V) (z : ℝ × ℝ) :
     stationaryCylinderAdjoint J
         (fun t ↦ S t - δ • LinearMap.toContinuousLinearMap (J t).toLinearMap) η z =
@@ -192,11 +210,12 @@ section Green
 variable [FiniteDimensional ℝ V] {ω : SymplecticForm V}
 
 omit [FiniteDimensional ℝ V] in
-/-- The pointwise Green identity: for `ω`-invariant `J` and infinitesimally symplectic `T`,
-`g(xs + J (xt - T x), y) = g(x, -ys + J (yt - T y)) + (ω(xs, J y) + ω(x, J ys)) + (ω(xt, y) +
-ω(x, yt))` for `g = ω(·, J ·)`. The last two brackets are the derivatives of `g(ξ, η)` in `s` and
-of `ω(ξ, η)` in `t` when `x, xs, xt` and `y, ys, yt` are the values and partial derivatives of
-`ξ` and `η`. -/
+/-- The pointwise Green identity: for {lean}`ω`-invariant {lean}`J` and infinitesimally symplectic
+{lean}`T`,
+$`g(\mathit{xs} + J (\mathit{xt} - T x), y) = g(x, -\mathit{ys} + J (\mathit{yt} - T y)) + (\omega(\mathit{xs}, J y) + \omega(x, J \mathit{ys})) + (\omega(\mathit{xt}, y) + \omega(x, \mathit{yt}))`
+for $`g = \omega(\cdot, J \cdot)`. The last two brackets are the derivatives of $`g(\xi, \eta)` in
+$`s` and of $`\omega(\xi, \eta)` in $`t` when $`x, \mathit{xs}, \mathit{xt}` and
+$`y, \mathit{ys}, \mathit{yt}` are the values and partial derivatives of $`\xi` and $`\eta`. -/
 private theorem associatedBilinForm_add_apply_eq {J : AlmostComplexStructure V} {T : V →L[ℝ] V}
     (hJ : ω.Invariant J) (hT : ∀ v w, ω (T v) w + ω v (T w) = 0) (x xs xt y ys yt : V) :
     ω.associatedBilinForm J (xs + J (xt - T x)) y =
@@ -209,8 +228,8 @@ private theorem associatedBilinForm_add_apply_eq {J : AlmostComplexStructure V} 
   linarith
 
 omit [FiniteDimensional ℝ V] in
-/-- For continuous `(t, v) ↦ J_t v` and `t ↦ S_t`, the formal adjoint `D† η` is continuous on an
-open set on which `η` is `C¹`. -/
+/-- For continuous $`(t, v) \mapsto J_t v` and $`t \mapsto S_t`, the formal adjoint
+$`D^\dagger \eta` is continuous on an open set on which {lean}`η` is $`C^1`. -/
 theorem continuousOn_stationaryCylinderAdjoint (hJc : Continuous fun p : ℝ × V ↦ J p.1 p.2)
     (hSc : Continuous S) {U : Set (ℝ × ℝ)} (hU : IsOpen U) (hη : ContDiffOn ℝ 1 η U) :
     ContinuousOn (stationaryCylinderAdjoint J S η) U := by
@@ -221,14 +240,14 @@ theorem continuousOn_stationaryCylinderAdjoint (hJc : Continuous fun p : ℝ × 
       ((hSc.comp continuous_snd).continuousOn.clm_apply hη.continuousOn))))
 
 omit [FiniteDimensional ℝ V] in
-/-- For continuous `(t, v) ↦ J_t v` and `t ↦ S_t` and a `C¹` map `η`, the formal adjoint `D† η`
-is continuous. -/
+/-- For continuous $`(t, v) \mapsto J_t v` and $`t \mapsto S_t` and a $`C^1` map {lean}`η`, the
+formal adjoint $`D^\dagger \eta` is continuous. -/
 theorem continuous_stationaryCylinderAdjoint (hJc : Continuous fun p : ℝ × V ↦ J p.1 p.2)
     (hSc : Continuous S) (hη : ContDiff ℝ 1 η) :
     Continuous (stationaryCylinderAdjoint J S η) :=
   continuousOn_univ.1 (continuousOn_stationaryCylinderAdjoint hJc hSc isOpen_univ hη.contDiffOn)
 
-/-- Green's formula for maps which are `C¹` on the whole plane. -/
+/-- Green's formula for maps which are $`C^1` on the whole plane. -/
 private theorem setIntegral_associatedBilinForm_stationaryCylinderOperator_eq_add_of_contDiff
     (hJ : ∀ t, ω.Invariant (J t)) (hJc : Continuous fun p : ℝ × V ↦ J p.1 p.2)
     (hS : ∀ t v w, ω (S t v) w + ω v (S t w) = 0) (hSc : Continuous S) (hξ : ContDiff ℝ 1 ξ)
@@ -294,13 +313,13 @@ private theorem setIntegral_associatedBilinForm_stationaryCylinderOperator_eq_ad
     integral_add (hA.continuousOn.integrableOn_compact hR)
       (hφ₁.continuousOn.integrableOn_compact hR), hI₁, hI₂]
 
-/-- **Green's formula for the stationary cylinder operator.** Let each `J_t` leave `ω` invariant
-and let `(t, v) ↦ J_t v` be continuous, and let each `S_t` be infinitesimally symplectic and
-depend continuously on `t`. For maps `ξ` and `η` which are `C¹` near each point of a rectangle
-`[a₁, b₁] × [a₂, b₂]`, with `g_t = ω(·, J_t ·)`,
+/-- *Green's formula for the stationary cylinder operator.* Let each $`J_t` leave {lean}`ω`
+invariant and let $`(t, v) \mapsto J_t v` be continuous, and let each $`S_t` be infinitesimally
+symplectic and depend continuously on $`t`. For maps {lean}`ξ` and {lean}`η` which are $`C^1` near
+each point of a rectangle $`[a_1, b_1] \times [a_2, b_2]`, with $`g_t = \omega(\cdot, J_t \cdot)`,
 
-`∫∫ g(D ξ, η) = ∫∫ g(ξ, D† η) + ∫ (g_t(ξ, η)(b₁, t) - g_t(ξ, η)(a₁, t)) dt
-  + ∫ (ω(ξ, η)(s, b₂) - ω(ξ, η)(s, a₂)) ds`. -/
+$`\iint g(D \xi, \eta) = \iint g(\xi, D^\dagger \eta) + \int (g_t(\xi, \eta)(b_1, t) - g_t(\xi, \eta)(a_1, t))\, dt + \int (\omega(\xi, \eta)(s, b_2) - \omega(\xi, \eta)(s, a_2))\, ds`.
+-/
 theorem setIntegral_associatedBilinForm_stationaryCylinderOperator_eq_add
     (hJ : ∀ t, ω.Invariant (J t)) (hJc : Continuous fun p : ℝ × V ↦ J p.1 p.2)
     (hS : ∀ t v w, ω (S t v) w + ω v (S t w) = 0) (hSc : Continuous S) {a₁ b₁ a₂ b₂ : ℝ}
@@ -340,11 +359,11 @@ theorem setIntegral_associatedBilinForm_stationaryCylinderOperator_eq_add
           rw [(hv hs (right_mem_Icc.2 h₂)).1, (hv hs (right_mem_Icc.2 h₂)).2,
             (hv hs (left_mem_Icc.2 h₂)).1, (hv hs (left_mem_Icc.2 h₂)).2]
 
-/-- **Green's formula on a finite cylinder.** Under the hypotheses of
-`Floer.setIntegral_associatedBilinForm_stationaryCylinderOperator_eq_add` on `[a, b] × [0, 1]`,
-let `ξ` and `η` take equal values on the slices `t = 0` and `t = 1`, and at each point of the
-slices `s = a` and `s = b` let `ξ` or `η` vanish. Then `∫∫ g(D ξ, η) = ∫∫ g(ξ, D† η)` over
-`[a, b] × [0, 1]`. -/
+/-- *Green's formula on a finite cylinder.* Under the hypotheses of
+{name}`Floer.setIntegral_associatedBilinForm_stationaryCylinderOperator_eq_add` on
+$`[a, b] \times [0, 1]`, let {lean}`ξ` and {lean}`η` take equal values on the slices $`t = 0` and
+$`t = 1`, and at each point of the slices $`s = a` and $`s = b` let {lean}`ξ` or {lean}`η` vanish.
+Then $`\iint g(D \xi, \eta) = \iint g(\xi, D^\dagger \eta)` over $`[a, b] \times [0, 1]`. -/
 theorem setIntegral_associatedBilinForm_stationaryCylinderOperator_eq_of_periodic
     (hJ : ∀ t, ω.Invariant (J t)) (hJc : Continuous fun p : ℝ × V ↦ J p.1 p.2)
     (hS : ∀ t v w, ω (S t v) w + ω v (S t w) = 0) (hSc : Continuous S) {a b : ℝ}
@@ -368,8 +387,8 @@ theorem setIntegral_associatedBilinForm_stationaryCylinderOperator_eq_of_periodi
   rw [setIntegral_associatedBilinForm_stationaryCylinderOperator_eq_add hJ hJc hS hSc hab
     zero_le_one hξ hη, hv, hh, add_zero, add_zero]
 
-/-- Green's formula over the whole plane for `C¹` maps `ξ` and `η` such that at each point outside
-an open square one of them vanishes nearby. -/
+/-- Green's formula over the whole plane for $`C^1` maps {lean}`ξ` and {lean}`η` such that at each
+point outside an open square one of them vanishes nearby. -/
 private theorem integral_associatedBilinForm_stationaryCylinderOperator_eq_of_contDiff
     (hJ : ∀ t, ω.Invariant (J t)) (hJc : Continuous fun p : ℝ × V ↦ J p.1 p.2)
     (hS : ∀ t v w, ω (S t v) w + ω v (S t w) = 0) (hSc : Continuous S) (hξ : ContDiff ℝ 1 ξ)
@@ -408,10 +427,10 @@ private theorem integral_associatedBilinForm_stationaryCylinderOperator_eq_of_co
       rcases hb (z := (s, -r)) fun h ↦ lt_irrefl (-r) h.2.1 with h' | h' <;> simp [h, h']
   simp only [hv, hh, integral_zero, add_zero]
 
-/-- **Green's formula for compactly supported maps.** Under the hypotheses of
-`Floer.setIntegral_associatedBilinForm_stationaryCylinderOperator_eq_add`, if `ξ` is `C¹` with
-compact support and `η` is `C¹` near each point of the support of `ξ`, then
-`∫∫ g(D ξ, η) = ∫∫ g(ξ, D† η)` over the whole plane. -/
+/-- *Green's formula for compactly supported maps.* Under the hypotheses of
+{name}`Floer.setIntegral_associatedBilinForm_stationaryCylinderOperator_eq_add`, if {lean}`ξ` is
+$`C^1` with compact support and {lean}`η` is $`C^1` near each point of the support of {lean}`ξ`,
+then $`\iint g(D \xi, \eta) = \iint g(\xi, D^\dagger \eta)` over the whole plane. -/
 theorem integral_associatedBilinForm_stationaryCylinderOperator_eq_of_hasCompactSupport
     (hJ : ∀ t, ω.Invariant (J t)) (hJc : Continuous fun p : ℝ × V ↦ J p.1 p.2)
     (hS : ∀ t v w, ω (S t v) w + ω v (S t w) = 0) (hSc : Continuous S) (hξ : ContDiff ℝ 1 ξ)
@@ -442,10 +461,10 @@ theorem integral_associatedBilinForm_stationaryCylinderOperator_eq_of_hasCompact
   exact integral_associatedBilinForm_stationaryCylinderOperator_eq_of_contDiff hJ hJc hS hSc hξ hη'
     hr fun z hz ↦ .inl fun h ↦ hz (hsub h)
 
-/-- **Green's formula for compactly supported maps, tested on the right.** Under the hypotheses
-of `Floer.setIntegral_associatedBilinForm_stationaryCylinderOperator_eq_add`, if `η` is `C¹` with
-compact support and `ξ` is `C¹` near each point of the support of `η`, then
-`∫∫ g(D ξ, η) = ∫∫ g(ξ, D† η)` over the whole plane. -/
+/-- *Green's formula for compactly supported maps, tested on the right.* Under the hypotheses of
+{name}`Floer.setIntegral_associatedBilinForm_stationaryCylinderOperator_eq_add`, if {lean}`η` is
+$`C^1` with compact support and {lean}`ξ` is $`C^1` near each point of the support of {lean}`η`,
+then $`\iint g(D \xi, \eta) = \iint g(\xi, D^\dagger \eta)` over the whole plane. -/
 theorem integral_associatedBilinForm_stationaryCylinderOperator_eq_of_hasCompactSupport_right
     (hJ : ∀ t, ω.Invariant (J t)) (hJc : Continuous fun p : ℝ × V ↦ J p.1 p.2)
     (hS : ∀ t v w, ω (S t v) w + ω v (S t w) = 0) (hSc : Continuous S) (hη : ContDiff ℝ 1 η)
@@ -475,12 +494,13 @@ theorem integral_associatedBilinForm_stationaryCylinderOperator_eq_of_hasCompact
   exact integral_associatedBilinForm_stationaryCylinderOperator_eq_of_contDiff hJ hJc hS hSc hξ' hη
     hr fun z hz ↦ .inr fun h ↦ hz (hsub h)
 
-/-- **`C¹` weak solutions of the adjoint equation are classical solutions.** Let each `J_t`
-leave `ω` invariant and let `(t, v) ↦ J_t v` be continuous, and let each `S_t` be infinitesimally
-symplectic and depend continuously on `t`. If a map `η` which is `C¹` on an open set `U` is
-`L²`-orthogonal to `D ξ` for every smooth map `ξ` compactly supported in `U`, for the pairing
-`∫∫ g(·, ·)` with `g_t = ω(·, J_t ·)`, then `D† η = 0` on `U`. The pairing need not be positive
-definite: `J_t` need only leave `ω` invariant, not tame it. -/
+/-- *$`C^1` weak solutions of the adjoint equation are classical solutions.* Let each $`J_t` leave
+{lean}`ω` invariant and let $`(t, v) \mapsto J_t v` be continuous, and let each $`S_t` be
+infinitesimally symplectic and depend continuously on $`t`. If a map {lean}`η` which is $`C^1` on an
+open set {lean}`U` is $`L^2`-orthogonal to $`D \xi` for every smooth map $`\xi` compactly supported
+in {lean}`U`, for the pairing $`\iint g(\cdot, \cdot)` with $`g_t = \omega(\cdot, J_t \cdot)`, then
+$`D^\dagger \eta = 0` on {lean}`U`. The pairing need not be positive definite: $`J_t` need only
+leave {lean}`ω` invariant, not tame it. -/
 theorem eqOn_stationaryCylinderAdjoint_zero_of_forall_integral_eq_zero
     (hJ : ∀ t, ω.Invariant (J t)) (hJc : Continuous fun p : ℝ × V ↦ J p.1 p.2)
     (hS : ∀ t v w, ω (S t v) w + ω v (S t w) = 0) (hSc : Continuous S) {U : Set (ℝ × ℝ)}
@@ -511,11 +531,12 @@ theorem eqOn_stationaryCylinderAdjoint_zero_of_forall_integral_eq_zero
   -- The associated form `g_t` is nondegenerate, so `D† η = 0` on `U`.
   exact fun z hz ↦ (ω.associatedBilinForm_nondegenerate (J z.2)).2 (f z) fun v ↦ hv v hz
 
-/-- **Decaying solutions of the adjoint equation vanish.** Let each `J_t` be `ω`-compatible and
-let `(t, v) ↦ J_t v` be continuous, and let each `S_t` be infinitesimally symplectic and depend
-continuously on `t`. A `C²` map `η` of period one in `t` with
-`D† η = -∂s η + J_t (∂t η - S_t η) = 0` on `ℝ × (0, 1)`, which tends to zero together with `∂t η`
-as `|s| → ∞`, uniformly in `t`, is identically zero. -/
+/-- *Decaying solutions of the adjoint equation vanish.* Let each $`J_t` be {lean}`ω`-compatible and
+let $`(t, v) \mapsto J_t v` be continuous, and let each $`S_t` be infinitesimally symplectic and
+depend continuously on $`t`. A $`C^2` map {lean}`η` of period one in $`t` with
+$`D^\dagger \eta = -\partial s \eta + J_t (\partial t \eta - S_t \eta) = 0` on
+$`\mathbb{R} \times (0, 1)`, which tends to zero together with $`\partial t \eta` as
+$`|s| \to \infty`, uniformly in $`t`, is identically zero. -/
 theorem eq_zero_of_stationaryCylinderAdjoint_eq_zero (hJ : ∀ t, ω.Compatible (J t))
     (hJc : Continuous fun p : ℝ × V ↦ J p.1 p.2)
     (hS : ∀ t v w, ω (S t v) w + ω v (S t w) = 0) (hSc : Continuous S) (hη : ContDiff ℝ 2 η)
@@ -544,13 +565,14 @@ theorem eq_zero_of_stationaryCylinderAdjoint_eq_zero (hJ : ∀ t, ω.Compatible 
   funext z
   simpa [hρ] using congrFun h₀ (ρ z)
 
-/-- **The stationary cylinder operator has no classical cokernel.** Let each `J_t` be
-`ω`-compatible and let `(t, v) ↦ J_t v` be continuous, and let each `S_t` be infinitesimally
-symplectic and depend continuously on `t`. Let `η` be a `C²` map of period one in `t`, which tends
-to zero together with `∂t η` as `|s| → ∞`, uniformly in `t`. If `η` is `L²`-orthogonal on the
-cylinder `ℝ × [0, 1]` to `D ξ` for every smooth map `ξ` of period one in `t` which vanishes for
-large `|s|`, for the pairing `∫∫ ω(·, J_t ·)`, then `η` is identically zero. No nondegeneracy of
-the orbit is needed. -/
+/-- *The stationary cylinder operator has no classical cokernel.* Let each $`J_t` be
+{lean}`ω`-compatible and let $`(t, v) \mapsto J_t v` be continuous, and let each $`S_t` be
+infinitesimally symplectic and depend continuously on $`t`. Let {lean}`η` be a $`C^2` map of period
+one in $`t`, which tends to zero together with $`\partial t \eta` as $`|s| \to \infty`, uniformly in
+$`t`. If {lean}`η` is $`L^2`-orthogonal on the cylinder $`\mathbb{R} \times [0, 1]` to $`D \xi` for
+every smooth map $`\xi` of period one in $`t` which vanishes for large $`|s|`, for the pairing
+$`\iint \omega(\cdot, J_t \cdot)`, then {lean}`η` is identically zero. No nondegeneracy of the orbit
+is needed. -/
 theorem eq_zero_of_forall_integral_associatedBilinForm_stationaryCylinderOperator_eq_zero
     (hJ : ∀ t, ω.Compatible (J t)) (hJc : Continuous fun p : ℝ × V ↦ J p.1 p.2)
     (hS : ∀ t v w, ω (S t v) w + ω v (S t w) = 0) (hSc : Continuous S) (hη : ContDiff ℝ 2 η)

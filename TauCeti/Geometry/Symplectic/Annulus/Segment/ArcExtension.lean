@@ -15,60 +15,66 @@ import TauCeti.Dynamics.Flow.TimeDependent.Diffeomorph
 import TauCeti.Geometry.Manifold.SmoothEmbedding.EqLine
 import TauCeti.Geometry.Manifold.SmoothIsotopy.Velocity.Basic
 import TauCeti.Topology.Instances.Real.TSupport
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Extending an isotopy of arcs across the strip to a deck-equivariant isotopy of the plane
 
-Let `S = ℝ × [0, 1]` be the closed strip, the universal cover of the closed annulus
-`(ℝ / ℤ) × [0, 1]` under the deck translation `T (x, y) = (x + 1, y)`. An arc of the annulus
-joining its two boundary circles lifts to an arc `γ` of `S` from the lower boundary line to the
-upper one which meets none of its translates `γ + (k, 0)`, `k ≠ 0`. This file shows that an
-isotopy of such arcs, starting at the segment `{0} × [0, 1]` and fixed near its endpoints, is
-realized by an isotopy of the plane through diffeomorphisms commuting with `T` and equal to the
-identity on collars of both boundary lines
-(`TauCeti.exists_diffeomorph_apply_eq_of_arc_isotopy`). This is the isotopy extension theorem
-(Hirsch, Chapter 8, Theorem 1.3) for arcs of the annulus, read on the strip.
+Let $`S = \mathbb{R} \times [0, 1]` be the closed strip, the universal cover of the closed annulus
+$`(\mathbb{R} / \mathbb{Z}) \times [0, 1]` under the deck translation $`T(x, y) = (x + 1, y)`. An
+arc of the annulus joining its two boundary circles lifts to an arc $`\gamma` of $`S` from the lower
+boundary line to the upper one which meets none of its translates $`\gamma + (k, 0)`, $`k \ne 0`.
+This file shows that an isotopy of such arcs, starting at the segment $`\{0\} \times [0, 1]` and
+fixed near its endpoints, is realized by an isotopy of the plane through diffeomorphisms commuting
+with $`T` and equal to the identity on collars of both boundary lines
+({forward}`TauCeti.exists_diffeomorph_apply_eq_of_arc_isotopy`). This is the isotopy extension
+theorem (Hirsch, Chapter 8, Theorem 1.3) for arcs of the annulus, read on the strip.
 
-The arcs are parametrized by the whole line: `γ (s, r) = (0, r)` for `r ≤ δ` and `r ≥ 1 - δ`,
-so each arc continues the vertical line, and is a smooth embedding of `ℝ` into the plane
-(`TauCeti.isSmoothEmbedding_of_eq_line`). The isotopy is run at the time
-`σ t = Real.smoothTransition t`, which is stationary for `t ≤ 0` and `t ≥ 1`.
+The arcs are parametrized by the whole line: $`\gamma (s, r) = (0, r)` for $`r \le \delta` and
+$`r \ge 1 - \delta`, so each arc continues the vertical line, and is a smooth embedding of
+$`\mathbb{R}` into the plane ({name}`TauCeti.isSmoothEmbedding_of_eq_line`). The isotopy is run at
+the time $`\sigma(t) = \operatorname{smoothTransition}(t)` ({name}`Real.smoothTransition`),
+which is stationary for $`t \le 0` and $`t \ge 1`.
 
-* **Velocity.** The velocity of the moving arcs extends to a `C^n` time-dependent field `X` on
-  the plane (`TauCeti.SmoothIsotopy.exists_ambientVelocityField`).
-* **Cutoff.** The moving part of the arcs is a compact subset of space-time, at a positive
-  distance from both boundary lines, and disjoint from each of its integer translates in `x`.
-  A smooth function `χ`, equal to `1` on it and vanishing on the boundedly many translates which
-  meet a box around it, cuts `X` off.
-* **Periodization.** The sum `Y t (x, y) = Σₖ (χ • X) (t, (x + k, y))`
-  (`TauCeti.periodizeSnd`) is a `C^n` field, periodic in `x` and vanishing near both boundary
-  lines; on the arcs only the term `k = 0` is nonzero, so the arcs still move along `Y`. One
-  period of its support is compact, so it is globally Lipschitz.
-* **Flow.** The time-dependent flow of `Y` from time `0`
-  (`TauCeti.timeDependentFlowDiffeomorphOfLipschitz`) commutes
-  with `T`, fixes the collars, where `Y` vanishes, and by uniqueness of solutions moves the point
-  `(0, r)` of the segment along the arcs, `k t (0, r) = γ (σ t, r)`.
+* *Velocity.* The velocity of the moving arcs extends to a $`C^n` time-dependent field $`X` on the
+  plane
+  ({name (scope := "TauCeti.Geometry.Manifold.SmoothIsotopy.Velocity.Isotopy")}`TauCeti.SmoothIsotopy.exists_ambientVelocityField`).
+* *Cutoff.* The moving part of the arcs is a compact subset of space-time, at a positive distance
+  from both boundary lines, and disjoint from each of its integer translates in $`x`. A smooth
+  function $`\chi`, equal to $`1` on it and vanishing on the boundedly many translates which meet a
+  box around it, cuts $`X` off.
+* *Periodization.* The sum $`Y t (x, y) = \Sigma_k (\chi \cdot X) (t, (x + k, y))`
+  ({name}`TauCeti.periodizeSnd`) is a $`C^n` field, periodic in $`x` and vanishing near both
+  boundary lines; on the arcs only the term $`k = 0` is nonzero, so the arcs still move along $`Y`.
+  One period of its support is compact, so it is globally Lipschitz.
+* *Flow.* The time-dependent flow of $`Y` from time $`0`
+  ({name}`TauCeti.timeDependentFlowDiffeomorphOfLipschitz`) commutes
+  with $`T`, fixes the collars, where $`Y` vanishes, and by uniqueness of solutions moves the point
+  $`(0, r)` of the segment along the arcs, $`k(t)(0, r) = \gamma(\sigma(t), r)`.
 
 In the proof that an orientation-preserving diffeomorphism of the closed annulus preserving each
-boundary circle is isotopic to the identity, a lift `G` equal to the identity near both boundary
-lines carries the segment onto an arc `γ₁` from `(0, 0)` to `(0, 1)`. Given an isotopy of arcs
-from the segment to `γ₁`, the final map `k 1` of this file satisfies `(k 1)⁻¹ ∘ G = id` on the
-segment, and `(k 1)⁻¹ ∘ G` is again equal to the identity near both boundary lines, the input of
-`TauCeti.exists_isotopy_eq_self_near_strip_segments_of_eq_self_on_collars`. The isotopy of arcs
-itself is not constructed here.
+boundary circle is isotopic to the identity, a lift $`G` equal to the identity near both boundary
+lines carries the segment onto an arc $`\gamma_1` from $`(0, 0)` to $`(0, 1)`. Given an isotopy of
+arcs from the segment to $`\gamma_1`, the final map $`k(1)` of this file satisfies
+$`(k 1)^{-1} \circ G = id` on the segment, and $`(k 1)^{-1} \circ G` is again equal to the identity
+near both boundary lines, the input of
+{name (scope := "TauCeti.Geometry.Symplectic.Annulus.Segment.Normalization")}`TauCeti.exists_isotopy_eq_self_near_strip_segments_of_eq_self_on_collars`.
+The isotopy of arcs itself is not constructed here.
 
 ## Main results
 
-* `TauCeti.exists_diffeomorph_apply_eq_of_arc_isotopy`: an isotopy of arcs across the strip,
-  disjoint from their integer translates and fixed near the boundary lines, is the motion of the
-  segment `{0} × ℝ` under an isotopy of the plane commuting with the deck translation and fixing
-  collars of both boundary lines.
+* {forward}`TauCeti.exists_diffeomorph_apply_eq_of_arc_isotopy`: an isotopy of arcs across the
+  strip, disjoint from their integer translates and fixed near the boundary lines, is the motion of
+  the segment $`\{0\} \times \mathbb{R}` under an isotopy of the plane commuting with the deck
+  translation and fixing collars of both boundary lines.
 
 ## References
 
-* M. W. Hirsch, *Differential Topology*, Graduate Texts in Mathematics 33, Springer (1976),
+* M. W. Hirsch, _Differential Topology_, Graduate Texts in Mathematics 33, Springer (1976),
   Chapter 8, §1 (isotopy extension).
-* D. B. A. Epstein, *Curves on 2-manifolds and isotopies*, Acta Math. 115 (1966), 83–107
+* D. B. A. Epstein, _Curves on 2-manifolds and isotopies_, Acta Math. 115 (1966), 83–107
   (isotopies of arcs on surfaces).
 -/
 
@@ -83,11 +89,13 @@ variable {n : ℕ∞} {γ : ℝ × ℝ → ℝ × ℝ} {δ : ℝ}
 
 /-! ### The velocity of the arcs -/
 
-/-- **The velocity of the reparametrized arcs.** Run at the time `σ t` of
-`Real.smoothTransition`, the arcs `r ↦ γ (σ t, r)` move with a velocity which is the restriction
-of a `C^n` time-dependent field on the plane, at the points with `r ∈ [0, 1]`. The arcs are
-proper, since they are the vertical line outside a compact set, so they are smooth embeddings and
-`TauCeti.SmoothIsotopy.exists_ambientVelocityField` applies. -/
+/-- *The velocity of the reparametrized arcs.* Run at the time $`\sigma t` of
+{name}`Real.smoothTransition`, the arcs $`r \mapsto \gamma(\sigma(t), r)` move with a velocity which
+is the restriction of a $`C^n` time-dependent field on the plane, at the points with
+$`r \in [0, 1]`. The arcs are proper, since they are the vertical line outside a compact set, so
+they are smooth embeddings and
+{name (scope := "TauCeti.Geometry.Manifold.SmoothIsotopy.Velocity.Isotopy")}`TauCeti.SmoothIsotopy.exists_ambientVelocityField`
+applies. -/
 private theorem exists_velocity_arc (hγ : ContDiff ℝ (n + 1) γ)
     (hends : ∀ s ∈ Icc (0 : ℝ) 1, ∀ r, r ≤ δ ∨ 1 - δ ≤ r → γ (s, r) = (0, r))
     (hinj : ∀ s ∈ Icc (0 : ℝ) 1, ∀ r r', γ (s, r) = γ (s, r') → r = r')
@@ -123,16 +131,16 @@ private theorem exists_velocity_arc (hγ : ContDiff ℝ (n + 1) γ)
   rw [← modelWithCornersSelf_prod, chartedSpaceSelf_prod, contMDiff_iff_contDiff] at h
   exact h
 
-/-- At a parameter `r ≤ δ` or `r ≥ 1 - δ` the reparametrized arcs stay at the point `(0, r)` of
-the vertical line. -/
+/-- At a parameter $`r \le \delta` or $`r \ge 1 - \delta` the reparametrized arcs stay at the point
+$`(0, r)` of the vertical line. -/
 private theorem arc_eq_line
     (hends : ∀ s ∈ Icc (0 : ℝ) 1, ∀ r, r ≤ δ ∨ 1 - δ ≤ r → γ (s, r) = (0, r))
     {r : ℝ} (hr : r ≤ δ ∨ 1 - δ ≤ r) :
     (fun s ↦ γ (Real.smoothTransition s, r)) = fun _ ↦ ((0 : ℝ), r) :=
   funext fun s ↦ hends _ (Real.smoothTransition.mem_Icc s) _ hr
 
-/-- Where the arcs do not move, near a time `t ∉ [0, 1]` or at a parameter `r ∉ [δ, 1 - δ]`,
-their velocity vanishes. -/
+/-- Where the arcs do not move, near a time $`t \notin [0, 1]` or at a parameter
+$`r \notin [\delta, 1 - \delta]`, their velocity vanishes. -/
 private theorem hasDerivAt_arc_zero
     (hends : ∀ s ∈ Icc (0 : ℝ) 1, ∀ r, r ≤ δ ∨ 1 - δ ≤ r → γ (s, r) = (0, r))
     {t r : ℝ} (h : ¬(t ∈ Icc (0 : ℝ) 1 ∧ r ∈ Icc δ (1 - δ))) :
@@ -158,15 +166,15 @@ private theorem hasDerivAt_arc_zero
 
 /-! ### A cutoff separating the arcs from their translates -/
 
-/-- The arcs over the unit square of times and parameters are uniformly bounded in `x`. -/
+/-- The arcs over the unit square of times and parameters are uniformly bounded in $`x`. -/
 private theorem exists_bound_arc (hγ : Continuous γ) :
     ∃ B, ∀ s ∈ Icc (0 : ℝ) 1, ∀ r ∈ Icc (0 : ℝ) 1, |(γ (s, r)).1| ≤ B := by
   obtain ⟨B, hB⟩ := ((isCompact_Icc.prod isCompact_Icc).image hγ).isBounded.exists_norm_le
   exact ⟨B, fun s hs r hr ↦ by
     simpa [Real.norm_eq_abs] using (norm_fst_le (γ (s, r))).trans (hB _ ⟨(s, r), ⟨hs, hr⟩, rfl⟩)⟩
 
-/-- The moving part of the arcs, over the parameters `r ∈ [δ, 1 - δ]`, stays a positive distance
-away from both boundary lines of the strip. -/
+/-- The moving part of the arcs, over the parameters $`r \in [\delta, 1 - \delta]`, stays a positive
+distance away from both boundary lines of the strip. -/
 private theorem exists_pos_arc_mem_Icc (hγ : Continuous γ) (hδ : 0 < δ)
     (hstrip : ∀ s ∈ Icc (0 : ℝ) 1, ∀ r ∈ Ioo (0 : ℝ) 1, (γ (s, r)).2 ∈ Ioo 0 1) :
     ∃ ε > 0, ∀ s ∈ Icc (0 : ℝ) 1, ∀ r ∈ Icc δ (1 - δ),
@@ -198,10 +206,10 @@ private theorem arc_ne_translate
   have hk0 : (k : ℝ) = 0 := by simpa using congrArg Prod.fst he
   exact hk (by exact_mod_cast hk0)
 
-/-- **A cutoff separating the arcs from their translates.** A smooth function `χ`, supported in
-a box of times in `(-1, 2)`, of bounded `x` and of heights in `(ε, 1 - ε)`, which is `1` on the
-moving part of the arcs over the times `t ∈ [0, 1]` and vanishes on their nonzero integer
-translates in `x` at every time. -/
+/-- *A cutoff separating the arcs from their translates.* A smooth function $`\chi`, supported in a
+box of times in $`(-1, 2)`, of bounded $`x` and of heights in $`(\varepsilon, 1 - \varepsilon)`,
+which is $`1` on the moving part of the arcs over the times $`t \in [0, 1]` and vanishes on their
+nonzero integer translates in $`x` at every time. -/
 private theorem exists_cutoff_arc (hγ : Continuous γ) (hδ : 0 < δ)
     (hstrip : ∀ s ∈ Icc (0 : ℝ) 1, ∀ r ∈ Ioo (0 : ℝ) 1, (γ (s, r)).2 ∈ Ioo 0 1)
     (htrans : ∀ s ∈ Icc (0 : ℝ) 1, ∀ r r' (k : ℤ), γ (s, r) = γ (s, r') + ((k : ℝ), 0) → r = r') :
@@ -260,9 +268,10 @@ private theorem exists_cutoff_arc (hγ : Continuous γ) (hδ : 0 < δ)
 
 /-! ### The periodic velocity field -/
 
-/-- **The periodized cut-off field.** For a `C^n` field `X` and a cutoff `χ` as in
-`exists_cutoff_arc`, the periodization `Y` in `x` of `χ • X` is `C^n` and periodic in `x`, it is
-nonzero only at times in `(-1, 2)` and heights in `(ε, 1 - ε)`, and on the arcs it is `χ • X`. -/
+/-- *The periodized cut-off field.* For a $`C^n` field {lean}`X` and a cutoff {lean}`χ` as in
+{name}`exists_cutoff_arc`, the periodization $`Y` in $`x` of $`\chi \cdot X` is $`C^n` and periodic
+in $`x`, it is nonzero only at times in $`(-1, 2)` and heights in $`(\varepsilon, 1 - \varepsilon)`,
+and on the arcs it is $`\chi \cdot X`. -/
 private theorem exists_periodize_arc {X : ℝ → ℝ × ℝ → ℝ × ℝ}
     (hX : ContDiff ℝ n fun q : ℝ × (ℝ × ℝ) ↦ X q.1 q.2) {χ : ℝ × (ℝ × ℝ) → ℝ} {ε B : ℝ}
     (hχ : ContDiff ℝ n χ)
@@ -297,10 +306,10 @@ private theorem exists_periodize_arc {X : ℝ → ℝ × ℝ → ℝ × ℝ}
         simp [Prod.ext_iff]
       simp only [hdef, hpt, hχ0 t r hr k hk, zero_smul]
 
-/-- **The periodic velocity field.** A globally Lipschitz `C^n` field `Y` on the plane, depending
-on the time, periodic in `x`, vanishing near both boundary lines of the strip, along which every
-point `γ (σ t, r)` of the reparametrized arcs moves. It is the periodization in `x` of the cut-off
-velocity field `χ • X`. -/
+/-- *The periodic velocity field.* A globally Lipschitz $`C^n` field $`Y` on the plane, depending on
+the time, periodic in $`x`, vanishing near both boundary lines of the strip, along which every point
+$`\gamma(\sigma(t), r)` of the reparametrized arcs moves. It is the periodization in $`x` of the
+cut-off velocity field $`\chi \cdot X`. -/
 private theorem exists_periodic_velocity_arc (hn : 1 ≤ n) (hγ : ContDiff ℝ (n + 1) γ)
     (hδ : 0 < δ)
     (hends : ∀ s ∈ Icc (0 : ℝ) 1, ∀ r, r ≤ δ ∨ 1 - δ ≤ r → γ (s, r) = (0, r))
@@ -350,23 +359,26 @@ private theorem exists_periodic_velocity_arc (hn : 1 ≤ n) (hγ : ContDiff ℝ 
 
 /-! ### The ambient isotopy -/
 
-/-- **An isotopy of arcs across the strip extends to the plane, commuting with the deck
-translation and fixing collars of both boundary lines.** Let `γ (s, ·)`, `s ∈ [0, 1]`, be arcs in
-the plane, jointly `C^(n+1)` in `(s, r)` with `n ≥ 1`, starting at the vertical line
-`γ (0, r) = (0, r)` and equal to it for the parameters `r ≤ δ` and `r ≥ 1 - δ`, where `0 < δ`.
-Suppose every arc `γ (s, ·)` is an immersion, crosses the open strip `ℝ × (0, 1)` for
-`r ∈ (0, 1)`, and meets none of its integer translates `γ (s, ·) + (k, 0)`, `k ≠ 0`, nor itself
-twice. Read in the closed annulus `(ℝ / ℤ) × [0, 1]`, this is an isotopy of embedded arcs joining
-the two boundary circles, fixed near its endpoints. Then there are `C^n` diffeomorphisms `k t` of
-the plane, jointly `C^n` in `(t, p)` together with their inverses, with `k 0 = id`, each commuting
-with the deck translation `(x, y) ↦ (x + 1, y)` and equal to the identity on the collars
-`y ≤ ε` and `y ≥ 1 - ε` for some `ε > 0`, which carry the segment onto the arcs:
+/-- *An isotopy of arcs across the strip extends to the plane, commuting with the deck translation
+and fixing collars of both boundary lines.* Let $`\gamma (s, \cdot)`, $`s \in [0, 1]`, be arcs in
+the plane, jointly $`C^{n+1}` in $`(s, r)` with $`n \ge 1`, starting at the vertical line
+$`\gamma (0, r) = (0, r)` and equal to it for the parameters $`r \le \delta` and
+$`r \ge 1 - \delta`, where $`0 < \delta`. Suppose every arc $`\gamma (s, \cdot)` is an immersion,
+crosses the open strip $`\mathbb{R} \times (0, 1)` for $`r \in (0, 1)`, and meets none of its
+integer translates $`\gamma (s, \cdot) + (k, 0)`, $`k \ne 0`, nor itself twice. Read in the closed
+annulus $`(\mathbb{R} / \mathbb{Z}) \times [0, 1]`, this is an isotopy of embedded arcs joining the
+two boundary circles, fixed near its endpoints. Then there are $`C^n` diffeomorphisms $`k(t)` of the
+plane, jointly $`C^n` in $`(t, p)` together with their inverses, with $`k(0) = \operatorname{id}`,
+each commuting with the deck translation $`(x, y) \mapsto (x + 1, y)` and equal to the identity on
+the collars $`y \le \varepsilon` and $`y \ge 1 - \varepsilon` for some $`\varepsilon > 0`, which
+carry the segment onto the arcs:
 
-`k t (0, r) = γ (σ t, r)`,
+$`k(t)(0, r) = \gamma(\sigma(t), r)`,
 
-where `σ` is the smooth change of time `Real.smoothTransition`, which is `0` for `t ≤ 0` and `1`
-for `t ≥ 1`. In particular `k 1` carries the segment `{0} × [0, 1]` onto the final arc
-`γ (1, ·)`, and `(k 1)⁻¹` carries that arc back onto the segment. -/
+where $`\sigma` is the smooth change of time {name}`Real.smoothTransition`, which is $`0` for
+$`t \le 0` and $`1` for $`t \ge 1`. In particular $`k(1)` carries the segment $`\{0\} \times [0, 1]`
+onto the final arc $`\gamma (1, \cdot)`, and $`(k 1)^{-1}` carries that arc back onto the segment.
+-/
 theorem exists_diffeomorph_apply_eq_of_arc_isotopy (hn : 1 ≤ n) (hγ : ContDiff ℝ (n + 1) γ)
     (hδ : 0 < δ)
     (hends : ∀ s ∈ Icc (0 : ℝ) 1, ∀ r, r ≤ δ ∨ 1 - δ ≤ r → γ (s, r) = (0, r))

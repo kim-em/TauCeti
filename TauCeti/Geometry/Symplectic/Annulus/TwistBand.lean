@@ -16,88 +16,96 @@ import TauCeti.Analysis.Normed.Operator.Prod
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.Basic
 import TauCeti.LinearAlgebra.Determinant.Prod
 import TauCeti.Topology.Instances.Real.Periodic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Global generating functions of twist maps of the strip
 
-Let `F = (X, Y)` be a map of the plane, `C²` on a strip `ℝ × J` over an open interval `J`, which
-*twists* there: `∂_y X` vanishes nowhere on the strip. For instance `F` is a lift of an
-area-preserving twist diffeomorphism of the annulus `(ℝ / ℤ) × [0, 1]`, extended to an open collar
-`J ⊇ [0, 1]`. This file shows that the twist coordinates `G(x, y) = (x, X(x, y))`
-(`TauCeti.stripTwistCoord`) identify the strip with a *band* in the `(x, X)`-plane, and transports
-functions on the strip, such as the generating function `S` of `TauCeti.stripGeneratingFunction`,
-to functions on the whole band. When `F` preserves area and the line `y = 0`, the transport of
-that generating function satisfies the generating equations everywhere on the band.
+Let $`F = (X, Y)` be a map of the plane, $`C^2` on a strip $`\mathbb{R} \times J` over an open
+interval $`J`, which _twists_ there: $`\partial_y X` vanishes nowhere on the strip. For instance
+$`F` is a lift of an area-preserving twist diffeomorphism of the annulus
+$`(\mathbb{R} / \mathbb{Z}) \times [0, 1]`, extended to an open collar $`J \supseteq [0, 1]`. This
+file shows that the twist coordinates $`G(x, y) = (x, X(x, y))` ({name}`TauCeti.stripTwistCoord`)
+identify the strip with a _band_ in the $`(x, X)`-plane, and transports functions on the strip, such
+as the generating function $`S` of {name}`TauCeti.stripGeneratingFunction`, to functions on the
+whole band. When $`F` preserves area and the line $`y = 0`, the transport of that generating
+function satisfies the generating equations everywhere on the band.
 
-* Each vertical slice `t ↦ X(x, t)` has a derivative of constant sign on `J`, by Darboux's
+* Each vertical slice $`t \mapsto X(x, t)` has a derivative of constant sign on $`J`, by Darboux's
   theorem, so it is strictly monotone or strictly antitone
-  (`TauCeti.strictMonoOn_or_strictAntiOn_fst_slice`; for a twist of known sign,
-  `TauCeti.strictMonoOn_fst_slice_of_pos` and `TauCeti.strictAntiOn_fst_slice_of_neg`), and `G` is
-  injective on the strip (`TauCeti.injOn_stripTwistCoord`).
-* For heights `c, d ∈ J`, `G` maps the closed strip `ℝ × [c, d]` onto the band between the two
-  boundary graphs, `{(x, X) | X ∈ [X(x, c), X(x, d)]}`
-  (`TauCeti.image_stripTwistCoord_preimage_snd_uIcc`). For `[c, d] = [0, 1]` this is the
+  ({forward}`TauCeti.strictMonoOn_or_strictAntiOn_fst_slice`; for a twist of known sign,
+  {name}`TauCeti.strictMonoOn_fst_slice_of_pos` and {name}`TauCeti.strictAntiOn_fst_slice_of_neg`),
+  and $`G` is injective on the strip ({forward}`TauCeti.injOn_stripTwistCoord`).
+* For heights $`c, d \in J`, $`G` maps the closed strip $`\mathbb{R} \times [c, d]` onto the band
+  between the two boundary graphs, $`\{(x, X) \mid X \in [X(x, c), X(x, d)]\}`
+  ({forward}`TauCeti.image_stripTwistCoord_preimage_snd_uIcc`). For $`[c, d] = [0, 1]` this is the
   boundary-graph band of the twist map.
-* With no twist hypothesis, the band `G(ℝ × J)` of a map `F` whose first component `X` is
-  continuous on a strip over a compact set `J` is closed
-  (`TauCeti.isClosed_image_stripTwistCoord_preimage_snd`). If `X` also commutes with a translation
-  `(x, y) ↦ (x + a, y)`, `a ≠ 0`, there, such as `a = 1`, the displacement `X - x` is bounded on
-  the band
-  (`TauCeti.exists_forall_mem_image_stripTwistCoord_abs_sub_le`). These make the block of the bands
-  of a chain of lifts compact on the diagonal quotient of the configuration space.
-* By the inverse function theorem, `G` is a `C^n` local diffeomorphism on the open strip when `F`
-  is `C^n`, `1 ≤ n` (`TauCeti.isLocalDiffeomorphOn_stripTwistCoord`), so the band `G(ℝ × J)` is
-  open (`TauCeti.isOpen_image_stripTwistCoord`). Being injective, `G` is a `C^n` diffeomorphism
-  from the strip onto that band (`IsLocalDiffeomorphOn.partialDiffeomorphOfInjOn`), with inverse
-  `Function.invFunOn G (ℝ × J)`.
+* With no twist hypothesis, the band $`G(\mathbb{R} \times J)` of a map $`F` whose first component
+  $`X` is continuous on a strip over a compact set $`J` is closed
+  ({forward}`TauCeti.isClosed_image_stripTwistCoord_preimage_snd`). If $`X` also commutes with a
+  translation $`(x, y) \mapsto (x + a, y)`, $`a \ne 0`, there, such as $`a = 1`, the displacement
+  $`X - x` is bounded on the band
+  ({forward}`TauCeti.exists_forall_mem_image_stripTwistCoord_abs_sub_le`). These make the block of
+  the bands of a chain of lifts compact on the diagonal quotient of the configuration space.
+* By the inverse function theorem, $`G` is a $`C^n` local diffeomorphism on the open strip when $`F`
+  is $`C^n`, $`1 \le n` ({forward}`TauCeti.isLocalDiffeomorphOn_stripTwistCoord`), so the band
+  $`G(\mathbb{R} \times J)` is open ({forward}`TauCeti.isOpen_image_stripTwistCoord`). Being
+  injective, $`G` is a $`C^n` diffeomorphism from the strip onto that band
+  ({name}`IsLocalDiffeomorphOn.partialDiffeomorphOfInjOn`), with inverse
+  $`\operatorname{invFunOn}(G, \mathbb{R} \times J)` ({name}`Function.invFunOn`).
 
-The **band generating function** `S'(x, X) = S(G⁻¹(x, X))` of a function `S` on the strip
-(`TauCeti.stripBandGeneratingFunction`) is then defined on an open neighbourhood of the closed
-band. It recovers `S` through the twist coordinates
-(`TauCeti.stripBandGeneratingFunction_stripTwistCoord`), and when `F` commutes with
-`(x, y) ↦ (x + a, y)` on the strip and `S` is invariant under that translation, as for a lift of an
-annulus map with `a = 1`, the band is invariant under the simultaneous translation
-`(x, X) ↦ (x + a, X + a)` (`TauCeti.add_mem_image_stripTwistCoord_iff`) and `S'` is periodic with
-period `(a, a)` on all of `ℝ × ℝ` (`TauCeti.periodic_stripBandGeneratingFunction`).
+The *band generating function* $`S'(x, X) = S(G^{-1}(x, X))` of a function $`S` on the strip
+({forward}`TauCeti.stripBandGeneratingFunction`) is then defined on an open neighbourhood of the
+closed band. It recovers $`S` through the twist coordinates
+({forward}`TauCeti.stripBandGeneratingFunction_stripTwistCoord`), and when $`F` commutes with
+$`(x, y) \mapsto (x + a, y)` on the strip and $`S` is invariant under that translation, as for a
+lift of an annulus map with $`a = 1`, the band is invariant under the simultaneous translation
+$`(x, X) \mapsto (x + a, X + a)` ({forward}`TauCeti.add_mem_image_stripTwistCoord_iff`) and $`S'` is
+periodic with period $`(a, a)` on all of $`\mathbb{R} \times \mathbb{R}`
+({forward}`TauCeti.periodic_stripBandGeneratingFunction`).
 
-For `S` the generating function `TauCeti.stripGeneratingFunction F`, when `F` maps the line
-`y = 0` into itself and preserves area on a sub-strip `ℝ × I` over an interval `I ⊆ J` containing
-`0`, such as the whole strip `I = J` or the closed strip `I = [0, 1]` inside an open collar `J`:
+For $`S` the generating function {forward_lean}`TauCeti.stripGeneratingFunction F`, when $`F` maps
+the line $`y = 0` into itself and preserves area on a sub-strip $`\mathbb{R} \times I` over an
+interval $`I \subseteq J` containing $`0`, such as the whole strip $`I = J` or the closed strip
+$`I = [0, 1]` inside an open collar $`J`:
 
-* it satisfies the generating equations `∂₁ S'(x, X) = -y`, `∂₂ S'(x, X) = Y` at every point
-  `(x, X) = G(x, y)` with `y ∈ I` (`TauCeti.hasFDerivAt_stripBandGeneratingFunction`), so it
-  generates `F` on `ℝ × I` over the band `G(ℝ × I)`
-  (`TauCeti.isStripGenerating_stripBandGeneratingFunction`), as the chain dictionary
-  `TauCeti.exists_equiv_periodic_of_isStripGenerating` requires;
-* it is `C^n` on the band when `F` is `C^(n + 1)`
-  (`TauCeti.contDiffAt_stripBandGeneratingFunction`);
-* it vanishes on the lower boundary graph `X = X(x, 0)`
-  (`TauCeti.stripBandGeneratingFunction_stripTwistCoord_mk_zero`), which fixes its additive
+* it satisfies the generating equations $`\partial_1 S'(x, X) = -y`, $`\partial_2 S'(x, X) = Y` at
+  every point $`(x, X) = G(x, y)` with $`y \in I`
+  ({forward}`TauCeti.hasFDerivAt_stripBandGeneratingFunction`), so it generates $`F` on
+  $`\mathbb{R} \times I` over the band $`G(\mathbb{R} \times I)`
+  ({forward}`TauCeti.isStripGenerating_stripBandGeneratingFunction`), as the chain dictionary
+  {name}`TauCeti.exists_equiv_periodic_of_isStripGenerating` requires;
+* it is $`C^n` on the band when $`F` is $`C^{n + 1}`
+  ({forward}`TauCeti.contDiffAt_stripBandGeneratingFunction`);
+* it vanishes on the lower boundary graph $`X = X(x, 0)`
+  ({forward}`TauCeti.stripBandGeneratingFunction_stripTwistCoord_mk_zero`), which fixes its additive
   constant;
-* `S` is invariant under `(x, y) ↦ (x + a, y)` on the strip when `F` commutes with it there
-  (`TauCeti.stripGeneratingFunction_add_fst_of_mem`), so the band generating function is periodic;
-* its derivative is differentiable on the band over the interior of `I` when `F` is `C²`
-  (`TauCeti.differentiableAt_fderiv_stripBandGeneratingFunction`), and its second derivative there
-  is
-  `d²S'(v, w) = (X_x v₁ w₁ - v₁ w₂ - v₂ w₁ + Y_y v₂ w₂) / X_y`
-  (`TauCeti.fderiv_fderiv_stripBandGeneratingFunction_apply`), so its mixed derivative
-  `∂₁ ∂₂ S' = -1 / ∂_y X` has the sign opposite to that of the twist.
+* $`S` is invariant under $`(x, y) \mapsto (x + a, y)` on the strip when $`F` commutes with it there
+  ({forward}`TauCeti.stripGeneratingFunction_add_fst_of_mem`), so the band generating function is
+  periodic;
+* its derivative is differentiable on the band over the interior of $`I` when $`F` is $`C^2`
+  ({forward}`TauCeti.differentiableAt_fderiv_stripBandGeneratingFunction`), and its second
+  derivative there is $`d^2S'(v, w) = (X_x v_1 w_1 - v_1 w_2 - v_2 w_1 + Y_y v_2 w_2) / X_y`
+  ({forward}`TauCeti.fderiv_fderiv_stripBandGeneratingFunction_apply`), so its mixed derivative
+  $`\partial_1 \partial_2 S' = -1 / \partial_y X` has the sign opposite to that of the twist.
 
 These are the global generating functions of the twist factors in the generating-function proof of
-the Poincaré–Birkhoff theorem. With the convention `y = -∂₁ S'`, `Y = ∂₂ S'`, a positive twist
-`(x, y) ↦ (x + c y, y)`, `c > 0`, has the generator `(X - x)² / (2c)`, with `∂₁ ∂₂ S' = -1 / c`.
-More generally, the band generating function of the affine shear
-`(x, y) ↦ (x + a + c y, y)` over the whole plane is `(X - x - a)² / (2c)`
-(`TauCeti.stripBandGeneratingFunction_affineShear`). For `c ≠ 0` its source and target points
-over `(x, X)` both have momentum `(X - x - a) / c`
-(`TauCeti.stripGeneratingSource_affineShear_generatingFunction`,
-`TauCeti.stripGeneratingTarget_affineShear_generatingFunction`).
+the Poincaré–Birkhoff theorem. With the convention $`y = -\partial_1 S'`, $`Y = \partial_2 S'`, a
+positive twist $`(x, y) \mapsto (x + c y, y)`, $`c > 0`, has the generator $`(X - x)^2 / (2c)`, with
+$`\partial_1 \partial_2 S' = -1 / c`. More generally, the band generating function of the affine
+shear $`(x, y) \mapsto (x + a + c y, y)` over the whole plane is $`(X - x - a)^2 / (2c)`
+({forward}`TauCeti.stripBandGeneratingFunction_affineShear`). For $`c \ne 0` its source and target
+points over $`(x, X)` both have momentum $`(X - x - a) / c`
+({forward}`TauCeti.stripGeneratingSource_affineShear_generatingFunction`,
+{forward}`TauCeti.stripGeneratingTarget_affineShear_generatingFunction`).
 
 ## References
 
 * C. Conley and E. Zehnder, *The Birkhoff–Lewis fixed point theorem and a conjecture of
   V. I. Arnold*, Invent. Math. 73 (1983), 33–49.
-* A. Cannas da Silva, *Lectures on Symplectic Geometry*, Lecture Notes in Mathematics 1764,
+* A. Cannas da Silva, _Lectures on Symplectic Geometry_, Lecture Notes in Mathematics 1764,
   Springer, 2001, Section 4 (generating functions).
 -/
 
@@ -114,15 +122,15 @@ variable {F : ℝ × ℝ → ℝ × ℝ} {J : Set ℝ}
 
 /-! ### The twist coordinates on a strip -/
 
-/-- Where `F = (X, Y)` twists at `(x, t)`, the vertical slice `s ↦ X(x, s)` has derivative the
-twist `∂_y X(x, t)` at `t`. -/
+/-- Where $`F = (X, Y)` twists at $`(x, t)`, the vertical slice $`s \mapsto X(x, s)` has derivative
+the twist $`\partial_y X(x, t)` at {lean}`t`. -/
 private theorem hasDerivAt_fst_slice {x t : ℝ} (htwist : (fderiv ℝ F (x, t) (0, 1)).1 ≠ 0) :
     HasDerivAt (fun s ↦ (F (x, s)).1) (fderiv ℝ F (x, t) (0, 1)).1 t :=
   hasDerivAt_fst_slice_right <| differentiableAt_of_fderiv_ne_zero fun h ↦ htwist (by simp [h])
 
-/-- On a strip `ℝ × J` over an interval `J`, where `F = (X, Y)` twists,
-each vertical slice `t ↦ X(x, t)` is strictly monotone or strictly antitone on `J`: by Darboux's
-theorem the twist `∂_y X` has constant sign along it. -/
+/-- On a strip $`\mathbb{R} \times J` over an interval {lean}`J`, where $`F = (X, Y)` twists, each
+vertical slice $`t \mapsto X(x, t)` is strictly monotone or strictly antitone on {lean}`J`: by
+Darboux's theorem the twist $`\partial_y X` has constant sign along it. -/
 theorem strictMonoOn_or_strictAntiOn_fst_slice (hJ : J.OrdConnected)
     (htwist : ∀ q ∈ Prod.snd ⁻¹' J, (fderiv ℝ F q (0, 1)).1 ≠ 0) (x : ℝ) :
     StrictMonoOn (fun t ↦ (F (x, t)).1) J ∨ StrictAntiOn (fun t ↦ (F (x, t)).1) J := by
@@ -131,8 +139,8 @@ theorem strictMonoOn_or_strictAntiOn_fst_slice (hJ : J.OrdConnected)
       (m := 0) (fun t ht ↦ htwist _ (mem_preimage.2 ht)) with h | h
   exacts [.inr <| strictAntiOn_fst_slice_of_neg hJ h, .inl <| strictMonoOn_fst_slice_of_pos hJ h]
 
-/-- On a strip `ℝ × J` over an interval `J`, where `F` twists, the twist coordinates
-`(x, y) ↦ (x, X(x, y))` are injective. -/
+/-- On a strip $`\mathbb{R} \times J` over an interval {lean}`J`, where {lean}`F` twists, the twist
+coordinates $`(x, y) \mapsto (x, X(x, y))` are injective. -/
 theorem injOn_stripTwistCoord (hJ : J.OrdConnected)
     (htwist : ∀ q ∈ Prod.snd ⁻¹' J, (fderiv ℝ F q (0, 1)).1 ≠ 0) :
     InjOn (stripTwistCoord F) (Prod.snd ⁻¹' J) := by
@@ -144,9 +152,10 @@ theorem injOn_stripTwistCoord (hJ : J.OrdConnected)
   · rw [hm.injOn hs ht h]
   · rw [ha.injOn hs ht h]
 
-/-- **The boundary-graph band.** On a strip `ℝ × J` over an interval `J`, where `F = (X, Y)` twists,
-the twist coordinates map the closed strip `ℝ × [c, d]`, for heights
-`c, d ∈ J`, onto the band `{(x, X) | X ∈ [X(x, c), X(x, d)]}` between the two boundary graphs. -/
+/-- *The boundary-graph band.* On a strip $`\mathbb{R} \times J` over an interval {lean}`J`, where
+$`F = (X, Y)` twists, the twist coordinates map the closed strip $`\mathbb{R} \times [c, d]`, for
+heights $`c, d \in J`, onto the band $`\{(x, X) \mid X \in [X(x, c), X(x, d)]\}` between the two
+boundary graphs. -/
 theorem image_stripTwistCoord_preimage_snd_uIcc (hJ : J.OrdConnected)
     (htwist : ∀ q ∈ Prod.snd ⁻¹' J, (fderiv ℝ F q (0, 1)).1 ≠ 0) {c d : ℝ} (hc : c ∈ J)
     (hd : d ∈ J) :
@@ -169,11 +178,12 @@ theorem image_stripTwistCoord_preimage_snd_uIcc (hJ : J.OrdConnected)
     obtain ⟨t, ht, htX⟩ := intermediate_value_uIcc hcont hX
     exact ⟨(x, t), mem_preimage.2 ht, by simp [htX]⟩
 
-/-- **The twist coordinates are a local diffeomorphism.** On a strip `ℝ × J` over an open set `J`,
-where `F` is `C^n`, `1 ≤ n`, and twists, the twist coordinates `(x, y) ↦ (x, X(x, y))` are a `C^n`
-local diffeomorphism. When `J` is an interval they are injective on the strip
-(`TauCeti.injOn_stripTwistCoord`), so `IsLocalDiffeomorphOn.partialDiffeomorphOfInjOn` makes them
-a `C^n` diffeomorphism from the strip onto the open band, its image. -/
+/-- *The twist coordinates are a local diffeomorphism.* On a strip $`\mathbb{R} \times J` over an
+open set {lean}`J`, where {lean}`F` is $`C^n`, $`1 \le n`, and twists, the twist coordinates
+$`(x, y) \mapsto (x, X(x, y))` are a $`C^n` local diffeomorphism. When {lean}`J` is an interval they
+are injective on the strip ({name}`TauCeti.injOn_stripTwistCoord`), so
+{name}`IsLocalDiffeomorphOn.partialDiffeomorphOfInjOn` makes them a $`C^n` diffeomorphism from the
+strip onto the open band, its image. -/
 theorem isLocalDiffeomorphOn_stripTwistCoord {n : WithTop ℕ∞} (hn : 1 ≤ n) (hJ : IsOpen J)
     (hF : ∀ q ∈ Prod.snd ⁻¹' J, ContDiffAt ℝ n F q)
     (htwist : ∀ q ∈ Prod.snd ⁻¹' J, (fderiv ℝ F q (0, 1)).1 ≠ 0) :
@@ -185,8 +195,9 @@ theorem isLocalDiffeomorphOn_stripTwistCoord {n : WithTop ℕ∞} (hn : 1 ≤ n)
     (fun r hr ↦ (contDiffAt_stripTwistCoord (hF r hr)).contDiffWithinAt)
     (hJ.preimage continuous_snd) hq hn he.hasFDerivAt.fderiv.symm
 
-/-- **The band is open.** On a strip `ℝ × J` over an open set `J`, where `F` is `C^n`, `1 ≤ n`, and
-twists, the image `G(ℝ × J)` of the strip under the twist coordinates is open. -/
+/-- *The band is open.* On a strip $`\mathbb{R} \times J` over an open set {lean}`J`, where
+{lean}`F` is $`C^n`, $`1 \le n`, and twists, the image $`G(\mathbb{R} \times J)` of the strip under
+the twist coordinates is open. -/
 theorem isOpen_image_stripTwistCoord {n : WithTop ℕ∞} (hn : 1 ≤ n) (hJ : IsOpen J)
     (hF : ∀ q ∈ Prod.snd ⁻¹' J, ContDiffAt ℝ n F q)
     (htwist : ∀ q ∈ Prod.snd ⁻¹' J, (fderiv ℝ F q (0, 1)).1 ≠ 0) :
@@ -194,8 +205,8 @@ theorem isOpen_image_stripTwistCoord {n : WithTop ℕ∞} (hn : 1 ≤ n) (hJ : I
   (isLocalDiffeomorphOn_stripTwistCoord hn hJ hF htwist).isLocalHomeomorphOn.isOpen_image
     (hJ.preimage continuous_snd)
 
-/-- The inverse of the twist coordinates on a strip over an open interval, where `F` is `C^n` and
-twists, is `C^n` at every point of the band. -/
+/-- The inverse of the twist coordinates on a strip over an open interval, where {lean}`F` is $`C^n`
+and twists, is $`C^n` at every point of the band. -/
 private theorem contDiffAt_invFunOn_stripTwistCoord {n : WithTop ℕ∞} (hn : 1 ≤ n)
     (hJ : IsOpen J) (hJc : J.OrdConnected) (hF : ∀ q ∈ Prod.snd ⁻¹' J, ContDiffAt ℝ n F q)
     (htwist : ∀ q ∈ Prod.snd ⁻¹' J, (fderiv ℝ F q (0, 1)).1 ≠ 0) {q : ℝ × ℝ}
@@ -209,12 +220,13 @@ private theorem contDiffAt_invFunOn_stripTwistCoord {n : WithTop ℕ∞} (hn : 1
 
 /-! ### The generating function on the band -/
 
-/-- The **generating function on the twist band** of `F` over the strip `ℝ × J` with primitive
-`S`: the function `S'(x, X) = S(x, y)` of the twist coordinates `(x, X) = (x, X(x, y))` of a point
-`(x, y)` of the strip. For `S = TauCeti.stripGeneratingFunction F` this is the generating function
-of an area-preserving `F` on the band; for the primitive `S` of `F*λ - λ` of a map which is exact
-for a primitive `λ` of the area form, it is the generating function of that map. Its value off the
-band is unspecified. -/
+/-- The *generating function on the twist band* of {lean}`F` over the strip $`\mathbb{R} \times J`
+with primitive {lean}`S`: the function $`S'(x, X) = S(x, y)` of the twist coordinates
+$`(x, X) = (x, X(x, y))` of a point $`(x, y)` of the strip. For
+{lean}`S = TauCeti.stripGeneratingFunction F` this is the generating function of an area-preserving
+{lean}`F` on the band; for the primitive {lean}`S` of $`F^*\lambda - \lambda` of a map which is
+exact for a primitive $`\lambda` of the area form, it is the generating function of that map. Its
+value off the band is unspecified. -/
 def stripBandGeneratingFunction (F : ℝ × ℝ → ℝ × ℝ) (J : Set ℝ) (S : ℝ × ℝ → ℝ) (z : ℝ × ℝ) :
     ℝ :=
   S (invFunOn (stripTwistCoord F) (Prod.snd ⁻¹' J) z)
@@ -226,14 +238,14 @@ theorem stripBandGeneratingFunction_def (z : ℝ × ℝ) :
   (rfl)
 
 /-- Where the twist coordinates are injective on the strip, the band generating function with
-primitive `S` at `(x, X(x, y))` is `S(x, y)`. -/
+primitive {lean}`S` at $`(x, X(x, y))` is $`S(x, y)`. -/
 theorem stripBandGeneratingFunction_stripTwistCoord
     (hinj : InjOn (stripTwistCoord F) (Prod.snd ⁻¹' J)) {q : ℝ × ℝ} (hq : q ∈ Prod.snd ⁻¹' J) :
     stripBandGeneratingFunction F J S (stripTwistCoord F q) = S q := by
   rw [stripBandGeneratingFunction_def, hinj.leftInvOn_invFunOn hq]
 
-/-- The band generating function with primitive `TauCeti.stripGeneratingFunction F` vanishes on
-the lower boundary graph `X = X(x, 0)`, the image of the line `y = 0` under the twist
+/-- The band generating function with primitive {lean}`TauCeti.stripGeneratingFunction F` vanishes
+on the lower boundary graph $`X = X(x, 0)`, the image of the line $`y = 0` under the twist
 coordinates. -/
 theorem stripBandGeneratingFunction_stripTwistCoord_mk_zero
     (hinj : InjOn (stripTwistCoord F) (Prod.snd ⁻¹' J)) (h0 : 0 ∈ J) (x : ℝ) :
@@ -242,18 +254,18 @@ theorem stripBandGeneratingFunction_stripTwistCoord_mk_zero
   simpa using stripBandGeneratingFunction_stripTwistCoord (S := stripGeneratingFunction F) hinj
     (q := (x, 0)) (mem_preimage.2 h0)
 
-/-- If the first component of `F` commutes at `q` with the translation `(x, y) ↦ (x + a, y)`, as it
-does when `F` itself commutes with it, then the twist coordinates of `q + (a, 0)` are those of `q`
-translated by `(a, a)`. -/
+/-- If the first component of {lean}`F` commutes at {lean}`q` with the translation
+$`(x, y) \mapsto (x + a, y)`, as it does when {lean}`F` itself commutes with it, then the twist
+coordinates of $`q + (a, 0)` are those of {lean}`q` translated by $`(a, a)`. -/
 theorem stripTwistCoord_add_fst {a : ℝ} {q : ℝ × ℝ}
     (h : (F (q + (a, 0))).1 = (F q).1 + a) :
     stripTwistCoord F (q + (a, 0)) = stripTwistCoord F q + (a, a) := by
   ext <;> simp [h]
 
-/-- **Periodicity of the band.** If the first component of `F` commutes on the strip `ℝ × J` with
-the translation `(x, y) ↦ (x + a, y)`, as it does for a lift of an annulus map and `a = 1`, then the
-band `G(ℝ × J)` of twist coordinates is invariant under the simultaneous translation
-`(x, X) ↦ (x + a, X + a)`. -/
+/-- *Periodicity of the band.* If the first component of {lean}`F` commutes on the strip
+$`\mathbb{R} \times J` with the translation $`(x, y) \mapsto (x + a, y)`, as it does for a lift of
+an annulus map and $`a = 1`, then the band $`G(\mathbb{R} \times J)` of twist coordinates is
+invariant under the simultaneous translation $`(x, X) \mapsto (x + a, X + a)`. -/
 theorem add_mem_image_stripTwistCoord_iff {a : ℝ}
     (hFa : ∀ q ∈ Prod.snd ⁻¹' J, (F (q + (a, 0))).1 = (F q).1 + a) (z : ℝ × ℝ) :
     z + (a, a) ∈ stripTwistCoord F '' (Prod.snd ⁻¹' J) ↔
@@ -264,11 +276,11 @@ theorem add_mem_image_stripTwistCoord_iff {a : ℝ}
     rw [← stripTwistCoord_add_fst (hFa _ hq'), sub_add_cancel, hqz]
   · rw [stripTwistCoord_add_fst (hFa q hq), hqz]
 
-/-- **The band over a compact strip is closed.** If the first component `X` of `F` is continuous on
-the strip `ℝ × J` over a compact set `J`, such as a closed interval `[c, d]`, the image of that
-strip under the twist coordinates `(x, y) ↦ (x, X(x, y))` is closed. The twist coordinates keep
-the first coordinate, so near a point `(x, X)` the band is the image of the compact set
-`[x - 1, x + 1] × J`. -/
+/-- *The band over a compact strip is closed.* If the first component $`X` of {lean}`F` is
+continuous on the strip $`\mathbb{R} \times J` over a compact set {lean}`J`, such as a closed
+interval $`[c, d]`, the image of that strip under the twist coordinates
+$`(x, y) \mapsto (x, X(x, y))` is closed. The twist coordinates keep the first coordinate, so near a
+point $`(x, X)` the band is the image of the compact set $`[x - 1, x + 1] \times J`. -/
 theorem isClosed_image_stripTwistCoord_preimage_snd (hJ : IsCompact J)
     (hF : ContinuousOn (fun q ↦ (F q).1) (Prod.snd ⁻¹' J)) :
     IsClosed (stripTwistCoord F '' (Prod.snd ⁻¹' J)) := by
@@ -290,11 +302,11 @@ theorem isClosed_image_stripTwistCoord_preimage_snd (hJ : IsCompact J)
   obtain ⟨q, hq, rfl⟩ := hK.isClosed.closure_subset_iff.2 hsub (hO.inter_closure ⟨hzO, hz⟩)
   exact ⟨q, mem_preimage.2 hq.2, rfl⟩
 
-/-- **The band has bounded displacement.** If the first component `X` of `F = (X, Y)` is continuous
-on the strip `ℝ × J` over a compact set `J` and commutes there with a translation
-`(x, y) ↦ (x + a, y)`, `a ≠ 0`, as it does for a lift of an annulus map and `a = 1`, then the
-displacement `X(x, y) - x` is bounded on the strip, so `|X - x| ≤ C` on the band of twist
-coordinates for some `C`. -/
+/-- *The band has bounded displacement.* If the first component $`X` of $`F = (X, Y)` is continuous
+on the strip $`\mathbb{R} \times J` over a compact set {lean}`J` and commutes there with a
+translation $`(x, y) \mapsto (x + a, y)`, $`a \ne 0`, as it does for a lift of an annulus map and
+$`a = 1`, then the displacement $`X(x, y) - x` is bounded on the strip, so $`|X - x| \le C` on the
+band of twist coordinates for some $`C`. -/
 theorem exists_forall_mem_image_stripTwistCoord_abs_sub_le (hJ : IsCompact J)
     (hF : ContinuousOn (fun q ↦ (F q).1) (Prod.snd ⁻¹' J)) {a : ℝ} (ha : a ≠ 0)
     (hFa : ∀ q ∈ Prod.snd ⁻¹' J, (F (q + (a, 0))).1 = (F q).1 + a) :
@@ -314,15 +326,15 @@ theorem exists_forall_mem_image_stripTwistCoord_abs_sub_le (hJ : IsCompact J)
   rintro _ ⟨q, hq, rfl⟩
   simpa [stripTwistCoord_apply, Real.norm_eq_abs] using hC q.1 ⟨q.2, hq⟩
 
-/-- **Periodicity of the band generating function.** If the first component of `F` commutes on the
-strip `ℝ × J` with the translation `(x, y) ↦ (x + a, y)`, as it does for a lift of an annulus map
-and `a = 1`, the twist coordinates are injective there and the primitive `S` is invariant under the
-translation on the strip, then the band generating function is periodic with period `(a, a)` on
-all of `ℝ × ℝ`: it is invariant under the simultaneous translation `(x, X) ↦ (x + a, X + a)` of the
-band, and off the band, which is invariant under the translation
-(`TauCeti.add_mem_image_stripTwistCoord_iff`), it takes the same unspecified value at `z` and
-`z + (a, a)`. For the generating function of an area-preserving map, the invariance of `S` is
-`TauCeti.stripGeneratingFunction_add_fst_of_mem`. -/
+/-- *Periodicity of the band generating function.* If the first component of {lean}`F` commutes on
+the strip $`\mathbb{R} \times J` with the translation $`(x, y) \mapsto (x + a, y)`, as it does for a
+lift of an annulus map and $`a = 1`, the twist coordinates are injective there and the primitive
+{lean}`S` is invariant under the translation on the strip, then the band generating function is
+periodic with period $`(a, a)` on all of $`\mathbb{R} \times \mathbb{R}`: it is invariant under the
+simultaneous translation $`(x, X) \mapsto (x + a, X + a)` of the band, and off the band, which is
+invariant under the translation ({name}`TauCeti.add_mem_image_stripTwistCoord_iff`), it takes the
+same unspecified value at $`z` and $`z + (a, a)`. For the generating function of an area-preserving
+map, the invariance of {lean}`S` is {forward}`TauCeti.stripGeneratingFunction_add_fst_of_mem`. -/
 theorem periodic_stripBandGeneratingFunction (hinj : InjOn (stripTwistCoord F) (Prod.snd ⁻¹' J))
     {a : ℝ} (hFa : ∀ q ∈ Prod.snd ⁻¹' J, (F (q + (a, 0))).1 = (F q).1 + a)
     (hS : ∀ q ∈ Prod.snd ⁻¹' J, S (q + (a, 0)) = S q) :
@@ -337,9 +349,10 @@ theorem periodic_stripBandGeneratingFunction (hinj : InjOn (stripTwistCoord F) (
   · rw [stripBandGeneratingFunction_def, stripBandGeneratingFunction_def,
       invFunOn_neg ((add_mem_image_stripTwistCoord_iff hFa z).not.2 hz), invFunOn_neg hz]
 
-/-- Let `J` be an open interval containing `0`. If `F` commutes on the strip `ℝ × J` with the
-translation `(x, y) ↦ (x + a, y)`, its generating function is invariant under that translation on
-the strip: the vertical segment below a point of the strip lies in the open strip. -/
+/-- Let {lean}`J` be an open interval containing $`0`. If {lean}`F` commutes on the strip
+$`\mathbb{R} \times J` with the translation $`(x, y) \mapsto (x + a, y)`, its generating function is
+invariant under that translation on the strip: the vertical segment below a point of the strip lies
+in the open strip. -/
 theorem stripGeneratingFunction_add_fst_of_mem (hJ : IsOpen J) (hJc : J.OrdConnected)
     (h0 : 0 ∈ J) {a : ℝ} (hFa : ∀ q ∈ Prod.snd ⁻¹' J, F (q + (a, 0)) = F q + (a, 0))
     {q : ℝ × ℝ} (hq : q ∈ Prod.snd ⁻¹' J) :
@@ -348,13 +361,13 @@ theorem stripGeneratingFunction_add_fst_of_mem (hJ : IsOpen J) (hJc : J.OrdConne
     eventually_of_mem ((hJ.preimage continuous_snd).mem_nhds (mem_preimage.2
       (hJc.uIcc_subset h0 (mem_preimage.1 hq) (uIoo_subset_uIcc_self ht)))) hFa
 
-/-- **The generating equations on the band.** Let the twist coordinates be injective on the strip
-`ℝ × J` over an open set `J`, and let `p = (x, y)` be a point of the strip at which `F = (X, Y)`
-twists, such that `F` is `C²` along the segment from `(x, 0)` to `p`, maps `(x, 0)` to the line
-`y = 0` and preserves area at the interior points of that segment. Then the band generating
-function with primitive `TauCeti.stripGeneratingFunction F` has derivative `Y(p) dX - y dx` at
-`(x, X(p))`: `∂₁ S'(x, X) = -y` and
-`∂₂ S'(x, X) = Y(p)`. -/
+/-- *The generating equations on the band.* Let the twist coordinates be injective on the strip
+$`\mathbb{R} \times J` over an open set {lean}`J`, and let $`p = (x, y)` be a point of the strip at
+which $`F = (X, Y)` twists, such that {lean}`F` is $`C^2` along the segment from $`(x, 0)` to
+{lean}`p`, maps $`(x, 0)` to the line $`y = 0` and preserves area at the interior points of that
+segment. Then the band generating function with primitive {lean}`TauCeti.stripGeneratingFunction F`
+has derivative $`Y(p)\, dX - y\, dx` at $`(x, X(p))`: $`\partial_1 S'(x, X) = -y` and
+$`\partial_2 S'(x, X) = Y(p)`. -/
 theorem hasFDerivAt_stripBandGeneratingFunction (hJ : IsOpen J)
     (hinj : InjOn (stripTwistCoord F) (Prod.snd ⁻¹' J)) {p : ℝ × ℝ} (hp : p ∈ Prod.snd ⁻¹' J)
     (hF : ∀ t ∈ [[0, p.2]], ContDiffAt ℝ 2 F (p.1, t)) (hY : (F (p.1, 0)).2 = 0)
@@ -367,13 +380,14 @@ theorem hasFDerivAt_stripBandGeneratingFunction (hJ : IsOpen J)
     eventually_of_mem ((hJ.preimage continuous_snd).mem_nhds hp) fun _ hq ↦
       stripBandGeneratingFunction_stripTwistCoord hinj hq
 
-/-- **Band generating functions generate.** Let `F` twist, `∂_y X ≠ 0`, on a strip `ℝ × J` over
-an open interval `J`, and let `I ⊆ J` be an interval containing `0` such that `F` is `C²` on
-`ℝ × I`, preserves the area form `dx ∧ dy` there and maps the line `y = 0` into itself. Then the
-band generating function over `J`, with primitive `TauCeti.stripGeneratingFunction F`, generates
-`F` on `ℝ × I` over the band `G(ℝ × I)` of twist coordinates, in the sense of
-`TauCeti.IsStripGenerating`. For `I = J` this is the whole band; for `I = [0, 1]` inside an open
-collar `J`, only area preservation on the closed strip is needed, as for a lift of an
+/-- *Band generating functions generate.* Let {lean}`F` twist, $`\partial_y X \ne 0`, on a strip
+$`\mathbb{R} \times J` over an open interval {lean}`J`, and let $`I \subseteq J` be an interval
+containing $`0` such that {lean}`F` is $`C^2` on $`\mathbb{R} \times I`, preserves the area form
+$`dx \land dy` there and maps the line $`y = 0` into itself. Then the band generating function over
+{lean}`J`, with primitive {lean}`TauCeti.stripGeneratingFunction F`, generates {lean}`F` on
+$`\mathbb{R} \times I` over the band $`G(\mathbb{R} \times I)` of twist coordinates, in the sense of
+{name}`TauCeti.IsStripGenerating`. For $`I = J` this is the whole band; for $`I = [0, 1]` inside an
+open collar {lean}`J`, only area preservation on the closed strip is needed, as for a lift of an
 area-preserving map of the closed annulus extended to the collar by an arbitrary twist map. -/
 theorem isStripGenerating_stripBandGeneratingFunction (hJ : IsOpen J) (hJc : J.OrdConnected)
     {I : Set ℝ} (hIJ : I ⊆ J) (hIc : I.OrdConnected) (h0 : (0 : ℝ) ∈ I)
@@ -389,9 +403,9 @@ theorem isStripGenerating_stripBandGeneratingFunction (hJ : IsOpen J) (hJc : J.O
       (hIJ hp) (fun _ ht ↦ hF _ (hIc.uIcc_subset h0 hp ht)) (hY p.1)
       (fun _ ht ↦ hdet _ (hIc.uIcc_subset h0 hp (uIoo_subset_uIcc_self ht))) (htwist p (hIJ hp))
 
-/-- On a strip `ℝ × J` over an open interval `J` containing `0`, where `F` is `C^(n + 1)` and
-twists, the band generating function with primitive `TauCeti.stripGeneratingFunction F` is `C^n`
-at every point of the band. -/
+/-- On a strip $`\mathbb{R} \times J` over an open interval {lean}`J` containing $`0`, where
+{lean}`F` is $`C^{n + 1}` and twists, the band generating function with primitive
+{lean}`TauCeti.stripGeneratingFunction F` is $`C^n` at every point of the band. -/
 theorem contDiffAt_stripBandGeneratingFunction {n : ℕ∞} (hJ : IsOpen J) (hJc : J.OrdConnected)
     (h0 : 0 ∈ J) (hF : ∀ q ∈ Prod.snd ⁻¹' J, ContDiffAt ℝ (n + 1) F q)
     (htwist : ∀ q ∈ Prod.snd ⁻¹' J, (fderiv ℝ F q (0, 1)).1 ≠ 0) {q : ℝ × ℝ}
@@ -406,8 +420,9 @@ theorem contDiffAt_stripBandGeneratingFunction {n : ℕ∞} (hJ : IsOpen J) (hJc
   rw [← hinj.leftInvOn_invFunOn hq] at hS
   exact hS.comp _ ((contDiffAt_invFunOn_stripTwistCoord hn hJ hJc hF htwist hq).of_le (by simp))
 
-/-- If `e (u, v) = (u, (A (u, v)).1)` for a linear map `A` of the plane with
-`(A (0, 1)).1 ≠ 0`, then `e⁻¹ (a, b) = (a, (b - X_x a) / X_y)` in the notation `A = d(X, Y)`. -/
+/-- If {lean}`∀ u v : ℝ, e (u, v) = (u, (A (u, v)).1)` for a linear map {lean}`A` of the plane with
+{lean}`(A (0, 1)).1 ≠ 0`, then $`e^{-1} (a, b) = (a, (b - X_x a) / X_y)` in the notation
+$`A = d(X, Y)`. -/
 private theorem symm_apply_of_coe_eq_prod {A : (ℝ × ℝ) →L[ℝ] ℝ × ℝ} {e : (ℝ × ℝ) ≃L[ℝ] ℝ × ℝ}
     (he : (e : (ℝ × ℝ) →L[ℝ] ℝ × ℝ) =
       (ContinuousLinearMap.fst ℝ ℝ ℝ).prod ((ContinuousLinearMap.fst ℝ ℝ ℝ).comp A))
@@ -423,9 +438,10 @@ private theorem symm_apply_of_coe_eq_prod {A : (ℝ × ℝ) →L[ℝ] ℝ × ℝ
     field_simp
     ring
 
-/-- Over the interior of an interval `I ∋ 0` on which `F` preserves area, the derivative of the band
-generating function is `Y dX - y dx`, read through the inverse `k` of the twist coordinates:
-`dS'(z) = Y(k z) dX - (k z).2 dx` near every point of the band over the interior of `I`. -/
+/-- Over the interior of an interval $`I \ni 0` on which {lean}`F` preserves area, the derivative of
+the band generating function is $`Y\, dX - y\, dx`, read through the inverse $`k` of the twist
+coordinates: $`dS'(z) = Y(k(z))\, dX - k(z)_2\, dx` near every point of the band over the interior
+of {lean}`I`. -/
 private theorem fderiv_stripBandGeneratingFunction_eventuallyEq (hJ : IsOpen J)
     (hJc : J.OrdConnected) {I : Set ℝ} (hIJ : I ⊆ J) (hIc : I.OrdConnected) (h0 : 0 ∈ I)
     (hF : ∀ q ∈ Prod.snd ⁻¹' J, ContDiffAt ℝ 2 F q) (hY : ∀ x, (F (x, 0)).2 = 0)
@@ -449,12 +465,12 @@ private theorem fderiv_stripBandGeneratingFunction_eventuallyEq (hJ : IsOpen J)
     (fun t ht ↦ hdet _ (mem_preimage.2 (hseg (uIoo_subset_uIcc_self ht)))) (htwist r (hiJ hr))
   rw [hd.fderiv, hinj.leftInvOn_invFunOn (hiJ hr)]
 
-/-- **The derivative of the band generating function is differentiable.** On a strip `ℝ × J`
-over an open interval `J`, let `F` be `C²` and twist, and let `I ⊆ J` be an interval containing
-`0` on which `F` preserves area, with `F` mapping the line `y = 0` into itself. Then the derivative
-of the band generating function `S'` is differentiable at every point of the band over the
-interior of `I`: near it `dS'` is `Y dX - y dx`, read through the `C²` inverse of the twist
-coordinates. -/
+/-- *The derivative of the band generating function is differentiable.* On a strip
+$`\mathbb{R} \times J` over an open interval {lean}`J`, let {lean}`F` be $`C^2` and twist, and let
+$`I \subseteq J` be an interval containing $`0` on which {lean}`F` preserves area, with {lean}`F`
+mapping the line $`y = 0` into itself. Then the derivative of the band generating function $`S'` is
+differentiable at every point of the band over the interior of {lean}`I`: near it $`dS'` is
+$`Y\, dX - y\, dx`, read through the $`C^2` inverse of the twist coordinates. -/
 theorem differentiableAt_fderiv_stripBandGeneratingFunction (hJ : IsOpen J)
     (hJc : J.OrdConnected) {I : Set ℝ} (hIJ : I ⊆ J) (hIc : I.OrdConnected) (h0 : 0 ∈ I)
     (hF : ∀ q ∈ Prod.snd ⁻¹' J, ContDiffAt ℝ 2 F q) (hY : ∀ x, (F (x, 0)).2 = 0)
@@ -476,16 +492,17 @@ theorem differentiableAt_fderiv_stripBandGeneratingFunction (hJ : IsOpen J)
     exact (hF q hqJ).differentiableAt two_ne_zero
   exact (((hFk.comp _ hk).snd).smul_const _).sub (hk.snd.smul_const _)
 
-/-- **The Hessian of the band generating function.** On a strip `ℝ × J` over an open interval `J`,
-let `F = (X, Y)` be `C²` and twist, and let `I ⊆ J` be an interval containing `0` on which `F`
-preserves area, with `F` mapping the line `y = 0` into itself. Then at every point `(x, X(x, y))` of
-the band with `y` in the interior of `I` the second derivative of the band generating function
-`S'` is
+/-- *The Hessian of the band generating function.* On a strip $`\mathbb{R} \times J` over an open
+interval {lean}`J`, let $`F = (X, Y)` be $`C^2` and twist, and let $`I \subseteq J` be an interval
+containing $`0` on which {lean}`F` preserves area, with {lean}`F` mapping the line $`y = 0` into
+itself. Then at every point $`(x, X(x, y))` of the band with $`y` in the interior of {lean}`I` the
+second derivative of the band generating function $`S'` is
 
-`d²S'(v, w) = (X_x v₁ w₁ - v₁ w₂ - v₂ w₁ + Y_y v₂ w₂) / X_y`,
+$`d^2S'(v, w) = (X_x v_1 w_1 - v_1 w_2 - v_2 w_1 + Y_y v_2 w_2) / X_y`,
 
-the derivatives of `F` being taken at `(x, y)`. In particular `∂₁ ∂₁ S' = X_x / X_y`, the mixed
-derivative `∂₁ ∂₂ S' = -1 / X_y` has the sign opposite to the twist, and `∂₂ ∂₂ S' = Y_y / X_y`. -/
+the derivatives of {lean}`F` being taken at $`(x, y)`. In particular
+$`\partial_1 \partial_1 S' = X_x / X_y`, the mixed derivative $`\partial_1 \partial_2 S' = -1 / X_y`
+has the sign opposite to the twist, and $`\partial_2 \partial_2 S' = Y_y / X_y`. -/
 theorem fderiv_fderiv_stripBandGeneratingFunction_apply (hJ : IsOpen J) (hJc : J.OrdConnected)
     {I : Set ℝ} (hIJ : I ⊆ J) (hIc : I.OrdConnected) (h0 : 0 ∈ I)
     (hF : ∀ q ∈ Prod.snd ⁻¹' J, ContDiffAt ℝ 2 F q) (hY : ∀ x, (F (x, 0)).2 = 0)
@@ -548,12 +565,12 @@ theorem fderiv_fderiv_stripBandGeneratingFunction_apply (hJ : IsOpen J) (hJc : J
 
 /-! ### Affine shears -/
 
-/-- **The band generating function of an affine shear.** The band generating function of the
-affine shear `(x, y) ↦ (x + a + c y, y)` over the whole plane is
-`S'(x, X) = (X - x - a)² / (2c)`. For `c ≠ 0` the shear twists everywhere; for `c = 0` both sides
-are `0`, since the strip generating function `c y² / 2` vanishes and `x / 0 = 0`. For instance the
-negative twist `(x, y) ↦ (x - (6y + 1) / 8, y)` (`a = -1 / 8`, `c = -3 / 4`) has the generator
-`-(2/3) (x - X)² + (x - X) / 6 - 1 / 96`. -/
+/-- *The band generating function of an affine shear.* The band generating function of the affine
+shear $`(x, y) \mapsto (x + a + c y, y)` over the whole plane is $`S'(x, X) = (X - x - a)^2 / (2c)`.
+For $`c \ne 0` the shear twists everywhere; for $`c = 0` both sides are $`0`, since the strip
+generating function $`c y^2 / 2` vanishes and $`x / 0 = 0`. For instance the negative twist
+$`(x, y) \mapsto (x - (6y + 1) / 8, y)` ($`a = -1 / 8`, $`c = -3 / 4`) has the generator
+$`-(2/3) (x - X)^2 + (x - X) / 6 - 1 / 96`. -/
 theorem stripBandGeneratingFunction_affineShear (a c : ℝ) (z : ℝ × ℝ) :
     stripBandGeneratingFunction (fun q : ℝ × ℝ ↦ (q.1 + a + c * q.2, q.2)) univ
         (stripGeneratingFunction fun q : ℝ × ℝ ↦ (q.1 + a + c * q.2, q.2)) z =
@@ -583,9 +600,9 @@ theorem stripBandGeneratingFunction_affineShear (a c : ℝ) (z : ℝ × ℝ) :
           stripGeneratingFunction_affineShear]
         field_simp
 
-/-- **The source point of an affine shear.** For `c ≠ 0`, the generator `(X - x - a)² / (2c)` of
-the affine shear `(x, y) ↦ (x + a + c y, y)` has, over the positions `(x, X)`, the source point
-`(x, (X - x - a) / c)`. -/
+/-- *The source point of an affine shear.* For $`c \ne 0`, the generator $`(X - x - a)^2 / (2c)` of
+the affine shear $`(x, y) \mapsto (x + a + c y, y)` has, over the positions $`(x, X)`, the source
+point $`(x, (X - x - a) / c)`. -/
 theorem stripGeneratingSource_affineShear_generatingFunction {a c : ℝ} (hc : c ≠ 0) (x X : ℝ) :
     stripGeneratingSource (fun z : ℝ × ℝ ↦ (z.2 - z.1 - a) ^ 2 / (2 * c)) (x, X) =
       (x, (X - x - a) / c) := by
@@ -593,9 +610,9 @@ theorem stripGeneratingSource_affineShear_generatingFunction {a c : ℝ} (hc : c
   rw [show x + a + c * ((X - x - a) / c) = X by field_simp; ring] at h
   exact stripGeneratingSource_eq_of_hasFDerivAt h
 
-/-- **The target point of an affine shear.** For `c ≠ 0`, the generator `(X - x - a)² / (2c)` of
-the affine shear `(x, y) ↦ (x + a + c y, y)` has, over the positions `(x, X)`, the target point
-`(X, (X - x - a) / c)`: the shear preserves the momentum. -/
+/-- *The target point of an affine shear.* For $`c \ne 0`, the generator $`(X - x - a)^2 / (2c)` of
+the affine shear $`(x, y) \mapsto (x + a + c y, y)` has, over the positions $`(x, X)`, the target
+point $`(X, (X - x - a) / c)`: the shear preserves the momentum. -/
 theorem stripGeneratingTarget_affineShear_generatingFunction {a c : ℝ} (hc : c ≠ 0) (x X : ℝ) :
     stripGeneratingTarget (fun z : ℝ × ℝ ↦ (z.2 - z.1 - a) ^ 2 / (2 * c)) (x, X) =
       (X, (X - x - a) / c) := by

@@ -10,59 +10,66 @@ public import TauCeti.Geometry.Symplectic.Floer.AsymptoticOperator.Crossing
 
 import TauCeti.Algebra.Order.Group.Pointwise.Interval
 import TauCeti.Geometry.Symplectic.ConleyZehnder.Homotopy
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Conley–Zehnder index of the weighted asymptotic operators
 
-Let `(V, ω)` be a finite-dimensional symplectic vector space, `S r` a continuous family of
-infinitesimally symplectic maps and `J r` a continuous family of `ω`-compatible complex
-structures. The asymptotic operator `A ζ = J_r (ζ' - S r ζ)` of `S`
-(`TauCeti.Floer.asymptoticOperator`) shifted by a weight `δ` is the asymptotic operator `A - δ`
-of the field `S r - δ J_r` (`TauCeti.Floer.asymptoticOperator_sub_smul`). Its Conley–Zehnder
-index is that of the propagator `Ψ_δ = TauCeti.dysonSeriesLeft (S - δ J)` on `[0, 1]`, a path of
-linear symplectic maps from the identity; this is the index with which a weighted end of a
-Cauchy–Riemann operator enters its Riemann–Roch formula. For a one-periodic `S`, the operator
-`A - δ` has a nonzero periodic kernel element exactly when the return map `Ψ_δ(1)` has a nonzero
-fixed vector, that is, when `δ` is an eigenvalue of `A`, by
-`Floer.exists_ne_zero_asymptoticOperator_eq_zero_iff_exists_ne_zero_dysonSeriesLeft_apply_eq_self`.
+Let $`(V, \omega)` be a finite-dimensional symplectic vector space, $`S(r)` a continuous family of
+infinitesimally symplectic maps and $`J(r)` a continuous family of $`\omega`-compatible complex
+structures. The asymptotic operator $`A \zeta = J_r (\zeta' - S(r) \zeta)` of $`S`
+({name}`TauCeti.Floer.asymptoticOperator`) shifted by a weight $`\delta` is the asymptotic operator
+$`A - \delta` of the field $`S r - \delta J_r` ({name}`TauCeti.Floer.asymptoticOperator_sub_smul`).
+Its Conley–Zehnder index is that of the propagator $`\Psi_{\delta} =`
+{name}`TauCeti.dysonSeriesLeft` applied to $`S - \delta J` on $`[0, 1]`, a path of linear symplectic
+maps from the identity; this is the index with which a weighted end of a Cauchy–Riemann operator
+enters its Riemann–Roch formula. For a one-periodic $`S`, the operator $`A - \delta` has a nonzero
+periodic kernel element exactly when the return map $`\Psi_{\delta}(1)` has a nonzero fixed vector,
+that is, when $`\delta` is an eigenvalue of $`A`, by
+{name (full := TauCeti.Floer.exists_ne_zero_asymptoticOperator_eq_zero_iff_exists_ne_zero_dysonSeriesLeft_apply_eq_self)}`Floer.exists_ne_zero_asymptoticOperator_eq_zero_iff_exists_ne_zero_dysonSeriesLeft_apply_eq_self`.
 
-This file proves the **weight-crossing law** for this index
-(`TauCeti.Floer.conleyZehnderIndex_sub_conleyZehnderIndex_eq_neg_finrank`): for weights
-`δ₀ < δ₁`, with `k δ` the dimension of the space of fixed vectors of `Ψ_δ(1)`,
+This file proves the *weight-crossing law* for this index
+({forward}`TauCeti.Floer.conleyZehnderIndex_sub_conleyZehnderIndex_eq_neg_finrank`): for weights
+$`\delta_0 < \delta_1`, with $`k \delta` the dimension of the space of fixed vectors of
+$`\Psi_{\delta}(1)`,
 
-`CZ(Ψ_{δ₁}) - CZ(Ψ_{δ₀}) = -((k δ₀ + k δ₁) / 2 + ∑ᶠ δ ∈ (δ₀, δ₁), k δ)`.
+$`\operatorname{CZ}(\Psi_{\delta_1}) - \operatorname{CZ}(\Psi_{\delta_0}) = -\left(\frac{k(\delta_0) + k(\delta_1)}{2} + \sum_{\delta \in (\delta_0, \delta_1)} k(\delta)\right)`.
 
-So raising the weight through a value `δ` at which `Ψ_δ(1)` has fixed vectors lowers the index by
-their number, and a weight at an end of the range counts one half. It is the Conley–Zehnder
-counterpart of the weight crossing of the Fredholm index of a Cauchy–Riemann operator on a
-cylinder, which changes by the multiplicity of the eigenvalue of `A` that the weight crosses.
+So raising the weight through a value $`\delta` at which $`\Psi_{\delta}(1)` has fixed vectors
+lowers the index by their number, and a weight at an end of the range counts one half. It is the
+Conley–Zehnder counterpart of the weight crossing of the Fredholm index of a Cauchy–Riemann operator
+on a cylinder, which changes by the multiplicity of the eigenvalue of $`A` that the weight crosses.
 
 The proof has two steps.
 
-* **From the family to its return maps.** The propagators `(s, t) ↦ Ψ_{δ(s)}(t)` along the
-  segment `δ(s)` from `δ₀` to `δ₁` form a square of linear symplectic maps, all starting at the
-  identity, so the index of `Ψ_{δ₁}` is that of `Ψ_{δ₀}` plus the index of the path
-  `s ↦ Ψ_{δ(s)}(1)` of return maps
-  (`TauCeti.SymplecticForm.conleyZehnderIndex_eq_add_of_forall_eq_one`). This holds for any
+* *From the family to its return maps.* The propagators $`(s, t) \mapsto \Psi_{\delta(s)}(t)` along
+  the segment $`\delta(s)` from $`\delta_0` to $`\delta_1` form a square of linear symplectic maps,
+  all starting at the identity, so the index of $`\Psi_{\delta_1}` is that of $`\Psi_{\delta_0}`
+  plus the index of the path $`s \mapsto \Psi_{\delta(s)}(1)` of return maps
+  ({name}`TauCeti.SymplecticForm.conleyZehnderIndex_eq_add_of_forall_eq_one`). This holds for any
   jointly continuous family of infinitesimally symplectic fields along a segment of parameters
-  (`TauCeti.Floer.exists_conleyZehnderIndex_sub_conleyZehnderIndex_eq`).
-* **The crossings of the return maps.** The crossing form of the return maps at a fixed vector `v`
-  of `Ψ_δ(1)` is `ω(∂_δ Ψ_δ(1) v, v) = ∫₀¹ ω(ζ, J ζ) > 0` with `ζ r = Ψ_δ(r) v`
-  (`TauCeti.Floer.apply_deriv_dysonSeriesLeft_sub_smul_apply_neg`), so every crossing is regular
-  with positive definite crossing form, of signature the dimension of the fixed space. The
+  ({forward}`TauCeti.Floer.exists_conleyZehnderIndex_sub_conleyZehnderIndex_eq`).
+* *The crossings of the return maps.* The crossing form of the return maps at a fixed vector $`v` of
+  $`\Psi_{\delta}(1)` is
+  $`\omega(\partial_{\delta} \Psi_{\delta}(1) v, v) = \int_0^1 \omega(\zeta, J \zeta) > 0` with
+  $`\zeta r = \Psi_{\delta}(r) v`
+  ({name}`TauCeti.Floer.apply_deriv_dysonSeriesLeft_sub_smul_apply_neg`), so every crossing is
+  regular with positive definite crossing form, of signature the dimension of the fixed space. The
   crossing form formula
-  (`TauCeti.SymplecticForm.conleyZehnderIndex_eq_neg_crossingForm_add_finsum`) then computes the
-  index of the return maps
-  (`TauCeti.Floer.conleyZehnderIndex_eq_neg_finrank_of_eq_dysonSeriesLeft_sub_smul`).
+  ({name}`TauCeti.SymplecticForm.conleyZehnderIndex_eq_neg_crossingForm_add_finsum`) then computes
+  the index of the return maps
+  ({forward}`TauCeti.Floer.conleyZehnderIndex_eq_neg_finrank_of_eq_dysonSeriesLeft_sub_smul`).
 
 ## References
 
-* J. Robbin and D. Salamon, *The Maslov index for paths*, Topology **32** (1993), 827–844,
+* J. Robbin and D. Salamon, _The Maslov index for paths_, Topology *32* (1993), 827–844,
   Sections 2 and 4 (catenation, homotopy and the crossing form formula).
-* J. Robbin and D. Salamon, *The spectral flow and the Maslov index*, Bull. London Math. Soc.
-  27 (1995), 1–33, Section 4 (the crossing forms of the operators `∂_t - S` and of their
+* J. Robbin and D. Salamon, _The spectral flow and the Maslov index_, Bull. London Math. Soc.
+  27 (1995), 1–33, Section 4 (the crossing forms of the operators $`\partial_t - S` and of their
   fundamental solutions).
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
   Math. Ser. 7 (1999), Lecture 2.
 -/
 
@@ -76,10 +83,11 @@ namespace TauCeti.Floer
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
   {ω : SymplecticForm V} {J : ℝ → AlmostComplexStructure V} {S : ℝ → V →L[ℝ] V}
 
-/-- **Weight crossings of the return maps are positive definite.** For continuous families `S`
-and `J`, with `S r` infinitesimally symplectic and `J r` compatible with `ω`, let `Ψ_δ` be the
-propagator of `ζ' = (S r - δ J_r) ζ`. At every weight `δ`, the crossing form
-`v ↦ ω(∂_δ Ψ_δ(1) v, v)` of the return maps `δ ↦ Ψ_δ(1)` on the fixed vectors of `Ψ_δ(1)` is
+/-- *Weight crossings of the return maps are positive definite.* For continuous families {lean}`S`
+and {lean}`J`, with $`S(r)` infinitesimally symplectic and $`J(r)` compatible with {lean}`ω`, let
+$`\Psi_{\delta}` be the propagator of $`\zeta' = (S r - \delta J_r) \zeta`. At every weight
+{lean}`δ`, the crossing form $`v \mapsto \omega(\partial_{\delta} \Psi_{\delta}(1) v, v)` of the
+return maps $`\delta \mapsto \Psi_{\delta}(1)` on the fixed vectors of $`\Psi_{\delta}(1)` is
 positive definite. In particular every crossing of the return maps is regular. -/
 theorem posDef_crossingForm_dysonSeriesLeft_sub_smul (hSc : Continuous S) (hJc : Continuous J)
     (hJ : ∀ r, ω.Compatible (J r)) (hskew : ∀ r u w, ω (S r u) w + ω u (S r w) = 0) (δ : ℝ) :
@@ -97,12 +105,14 @@ theorem posDef_crossingForm_dysonSeriesLeft_sub_smul (hSc : Continuous S) (hJc :
   have hswap : ω (D v) v = -ω v (D v) := (ω.isAlt.neg_eq v (D v)).symm
   simpa [hswap] using neg_pos.2 hneg
 
-/-- **The index of the weighted return maps.** For continuous families `S` and `J`, with `S r`
-infinitesimally symplectic and `J r` compatible with `ω`, let `Ψ_δ` be the propagator of
-`ζ' = (S r - δ J_r) ζ`, and let `R` be a path of linear symplectic maps following the return maps
-`Ψ_{δ(s)}(1)` along the segment `δ(s) = δ₀ + s (δ₁ - δ₀)`, `δ₀ < δ₁`. Then the Conley–Zehnder
-index of `R` is minus the half-sum of the dimensions of the fixed spaces of `Ψ_{δ₀}(1)` and
-`Ψ_{δ₁}(1)`, minus the sum of the dimensions of the fixed spaces of `Ψ_δ(1)` for `δ₀ < δ < δ₁`. -/
+/-- *The index of the weighted return maps.* For continuous families {lean}`S` and {lean}`J`, with
+$`S(r)` infinitesimally symplectic and $`J(r)` compatible with {lean}`ω`, let $`\Psi_{\delta}` be
+the propagator of $`\zeta' = (S r - \delta J_r) \zeta`, and let {lean}`R` be a path of linear
+symplectic maps following the return maps $`\Psi_{\delta(s)}(1)` along the segment
+$`\delta(s) = \delta_0 + s (\delta_1 - \delta_0)`, $`\delta_0 < \delta_1`. Then the Conley–Zehnder
+index of {lean}`R` is minus the half-sum of the dimensions of the fixed spaces of
+$`\Psi_{\delta_0}(1)` and $`\Psi_{\delta_1}(1)`, minus the sum of the dimensions of the fixed spaces
+of $`\Psi_{\delta}(1)` for $`\delta_0 < \delta < \delta_1`. -/
 theorem conleyZehnderIndex_eq_neg_finrank_of_eq_dysonSeriesLeft_sub_smul (hSc : Continuous S)
     (hJc : Continuous J) (hJ : ∀ r, ω.Compatible (J r))
     (hskew : ∀ r u w, ω (S r u) w + ω u (S r w) = 0) {δ₀ δ₁ : ℝ} (hδ : δ₀ < δ₁) {B₀ B₁ : V →L[ℝ] V}
@@ -156,12 +166,15 @@ theorem conleyZehnderIndex_eq_neg_finrank_of_eq_dysonSeriesLeft_sub_smul (hSc : 
   push_cast
   ring
 
-/-- **The square of propagators along a segment of parameters.** Let `p ε r` be a jointly
-continuous family of linear maps of `(V, ω)`, infinitesimally symplectic for the parameters
-`ε ∈ [δ₀, δ₁]`, and let `Ψ₀`, `Ψ₁` be the propagators `dysonSeriesLeft (p δ₀)` and
-`dysonSeriesLeft (p δ₁)` on `[0, 1]`, paths of linear symplectic maps from the identity. Then the
-return maps `s ↦ dysonSeriesLeft (p (δ₀ + s (δ₁ - δ₀))) 1`, `s ∈ [0, 1]`, form a path `R` of
-linear symplectic maps from the end of `Ψ₀` to the end of `Ψ₁`, and `CZ(Ψ₁) - CZ(Ψ₀) = CZ(R)`. -/
+/-- *The square of propagators along a segment of parameters.* Let $`p \varepsilon r` be a jointly
+continuous family of linear maps of $`(V, \omega)`, infinitesimally symplectic for the parameters
+$`\varepsilon \in [\delta_0, \delta_1]`, and let {lean}`Ψ₀`, {lean}`Ψ₁` be the propagators
+{lean}`dysonSeriesLeft (p δ₀)` and {lean}`dysonSeriesLeft (p δ₁)` on $`[0, 1]`, paths of linear
+symplectic maps from the identity. Then the return maps
+{lean}`fun s : ℝ ↦ dysonSeriesLeft (p (δ₀ + s * (δ₁ - δ₀))) 1`, $`s \in [0, 1]`, form a path $`R` of
+linear symplectic maps from the end of {lean}`Ψ₀` to the end of {lean}`Ψ₁`, and
+$`\operatorname{CZ}(\Psi_1) - \operatorname{CZ}(\Psi_0) = \operatorname{CZ}(R)`.
+-/
 theorem exists_conleyZehnderIndex_sub_conleyZehnderIndex_eq {p : ℝ → ℝ → V →L[ℝ] V}
     (hp : Continuous (uncurry p)) {δ₀ δ₁ : ℝ} (hδ : δ₀ ≤ δ₁)
     (hskew : ∀ ε ∈ Icc δ₀ δ₁, ∀ r u w, ω (p ε r u) w + ω u (p ε r w) = 0)
@@ -199,12 +212,14 @@ theorem exists_conleyZehnderIndex_sub_conleyZehnderIndex_eq {p : ℝ → ℝ →
       (fun t ↦ by simp [G, h₁]) (fun s ↦ rfl) fun s ↦ dysonSeriesLeft_zero _,
     add_sub_cancel_left]
 
-/-- **The weight-crossing law for the Conley–Zehnder index.** For continuous families `S` and `J`,
-with `S r` infinitesimally symplectic and `J r` compatible with `ω`, let `Ψ_δ` be the propagator of
-`ζ' = (S r - δ J_r) ζ`, the field of the weighted asymptotic operator `A - δ`, and let `Ψ₀`, `Ψ₁` be
-the paths `Ψ_{δ₀}`, `Ψ_{δ₁}` on `[0, 1]` for weights `δ₀ < δ₁`. Then
-`CZ(Ψ₁) - CZ(Ψ₀) = -((k δ₀ + k δ₁) / 2 + ∑ᶠ δ ∈ (δ₀, δ₁), k δ)`, where `k δ` is the dimension of
-the space of fixed vectors of the return map `Ψ_δ(1)`. -/
+/-- *The weight-crossing law for the Conley–Zehnder index.* For continuous families {lean}`S` and
+{lean}`J`, with $`S(r)` infinitesimally symplectic and $`J(r)` compatible with {lean}`ω`, let
+$`\Psi_{\delta}` be the propagator of $`\zeta' = (S r - \delta J_r) \zeta`, the field of the
+weighted asymptotic operator $`A - \delta`, and let {lean}`Ψ₀`, {lean}`Ψ₁` be the paths
+$`\Psi_{\delta_0}`, $`\Psi_{\delta_1}` on $`[0, 1]` for weights $`\delta_0 < \delta_1`. Then
+$`\operatorname{CZ}(\Psi_1) - \operatorname{CZ}(\Psi_0) = -\left(\frac{k(\delta_0) + k(\delta_1)}{2} + \sum_{\delta \in (\delta_0, \delta_1)} k(\delta)\right)`,
+where $`k \delta` is the dimension of the space of fixed vectors of the return map
+$`\Psi_{\delta}(1)`. -/
 theorem conleyZehnderIndex_sub_conleyZehnderIndex_eq_neg_finrank (hSc : Continuous S)
     (hJc : Continuous J) (hJ : ∀ r, ω.Compatible (J r))
     (hskew : ∀ r u w, ω (S r u) w + ω u (S r w) = 0) {δ₀ δ₁ : ℝ} (hδ : δ₀ < δ₁)

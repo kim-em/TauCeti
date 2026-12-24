@@ -8,56 +8,66 @@ module
 public import TauCeti.Analysis.Sobolev.Circle.LinearODE.Eigenbasis
 public import TauCeti.Geometry.Symplectic.Floer.AsymptoticOperator.Frame
 import TauCeti.Geometry.Symplectic.Complex.Module.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The eigenbasis of the asymptotic operator for a loop of compatible structures
 
-Along a one-periodic Hamiltonian orbit the asymptotic operator is `A ζ = J_t (ζ' - S_t ζ)`
-(`TauCeti.Floer.asymptoticOperator`), for a loop `J_t` of almost complex structures and the
-linearized Hamiltonian vector field `S_t`. Its spectral theory is known for the constant structure
-`i` of a finite-dimensional complex inner product space `F`
-(`TauCeti.CircleSobolev.exists_hilbertBasis_I_smul_loopOperator_eq_smul`): at a nondegenerate loop
-it has a real orthonormal eigenbasis with eigenvalues bounded away from `0`. This file transfers
-that theorem to a `C¹` loop of `ω`-compatible structures `J_t` on a real inner product space `V`
-whose inner product is the metric `ω(·, J₀ ·)` of a reference structure `J₀`.
+Along a one-periodic Hamiltonian orbit the asymptotic operator is
+$`A(\zeta) = J_t(\zeta' - S_t(\zeta))` ({name}`TauCeti.Floer.asymptoticOperator`), for a loop $`J_t`
+of almost complex structures and the linearized Hamiltonian vector field $`S_t`. Its spectral theory
+is known for the constant structure $`i` of a finite-dimensional complex inner product space $`F`
+({name}`TauCeti.CircleSobolev.exists_hilbertBasis_I_smul_loopOperator_eq_smul`): at a nondegenerate
+loop it has a real orthonormal eigenbasis with eigenvalues bounded away from $`0`. This file
+transfers that theorem to a $`C^1` loop of $`\omega`-compatible structures $`J_t` on a real inner
+product space $`V` whose inner product is the metric $`\omega(\cdot, J_0 \cdot)` of a reference
+structure $`J_0`.
 
-The transfer is through a path of frames `Θ_t = Ψ_t Φ : F → V`. Here `Φ : F ≃ V` is a frame of
-the reference structure, with `Φ (i x) = J₀ (Φ x)` and `ω (Φ x) (Φ y) = Im ⟪x, y⟫`, and `Ψ_t` is
-the unitary frame of `J_t` (`TauCeti.SymplecticForm.unitaryFrame`), with `J_t Ψ_t = Ψ_t J₀`. Such a
-`Φ` exists with `F = ℂⁿ`: `TauCeti.AlmostComplexStructure.exists_linearIsometryEquiv_euclideanSpace`
-gives a real linear isometry turning `i` into `J₀`, and for it
-`TauCeti.SymplecticForm.apply_map_map_eq_im_inner` identifies `ω` with `Im ⟪·, ·⟫`. In the frames
-`Θ_t` the asymptotic operator of `J_t` and `S` becomes the asymptotic operator of `i` and the loop
-`S'_t = Θ_t⁻¹ (S_t Θ_t - Θ_t')` (`TauCeti.Floer.frameLoop`,
-`TauCeti.Floer.asymptoticOperator_frame_apply`), so the theorem for `F` applies once `S'` meets its
-hypotheses:
+The transfer is through a path of frames $`\Theta_t = \Psi_t \Phi : F \to V`. Here
+$`\Phi : F \simeq V` is a frame of the reference structure, with $`\Phi(i x) = J_0(\Phi(x))` and
+$`\omega(\Phi(x), \Phi(y)) = \operatorname{Im} \langle x, y \rangle`, and $`\Psi_t` is the unitary
+frame of $`J_t` ({name}`TauCeti.SymplecticForm.unitaryFrame`), with $`J_t \Psi_t = \Psi_t J_0`. Such
+a $`\Phi` exists with $`F = \mathbb{C}^n`:
+{name (scope := "TauCeti.Geometry.Symplectic.Complex.OrthonormalBasis")}`TauCeti.AlmostComplexStructure.exists_linearIsometryEquiv_euclideanSpace`
+gives a real linear isometry turning $`i` into $`J_0`, and for it
+{name (scope := "TauCeti.Geometry.Symplectic.Complex.OrthonormalBasis")}`TauCeti.SymplecticForm.apply_map_map_eq_im_inner`
+identifies $`\omega` with $`\operatorname{Im} \langle \cdot, \cdot \rangle`. In the frames
+$`\Theta_t` the asymptotic operator of $`J_t` and $`S` becomes the asymptotic operator of $`i` and
+the loop $`S'_t = \Theta_t^{-1} (S_t \Theta_t - \Theta_t')` ({name}`TauCeti.Floer.frameLoop`,
+{name}`TauCeti.Floer.asymptoticOperator_frame_apply`), so the theorem for $`F` applies once $`S'`
+meets its hypotheses:
 
-* `S'_t` is infinitesimally symplectic for `Im ⟪·, ·⟫` when `S_t` is for `ω`
-  (`TauCeti.Floer.im_inner_frameLoop_add_im_inner_frameLoop_eq_zero`);
-* the loop operator `η ↦ η' - S' η` on `H¹` is invertible when the orbit is nondegenerate, that is,
-  when the only one-periodic loop in the kernel of `A`, a solution of `ζ' = S ζ`
-  (`TauCeti.Floer.asymptoticOperator_eq_zero_iff`), is zero
-  (`TauCeti.Floer.isInvertible_loopOperator_frameLoop`): `η' = S' η` exactly when `ζ = Θ η` solves
-  `ζ' = S ζ`.
+* $`S'_t` is infinitesimally symplectic for $`\operatorname{Im} \langle \cdot, \cdot \rangle` when
+  $`S_t` is for $`\omega` ({name}`TauCeti.Floer.im_inner_frameLoop_add_im_inner_frameLoop_eq_zero`);
+* the loop operator $`\eta \mapsto \eta' - S' \eta` on $`H^1` is invertible when the orbit is
+  nondegenerate, that is, when the only one-periodic loop in the kernel of $`A`, a solution of
+  $`\zeta' = S \zeta` ({name}`TauCeti.Floer.asymptoticOperator_eq_zero_iff`), is zero
+  ({name}`TauCeti.Floer.isInvertible_loopOperator_frameLoop`): $`\eta' = S' \eta` exactly when
+  $`\zeta = \Theta \eta` solves $`\zeta' = S \zeta`.
 
-The result (`TauCeti.Floer.exists_hilbertBasis_asymptoticOperator_eq_smul`) is a Hilbert basis
-`(b_i)` of `H⁰(F)` and eigenvalues `λ_i` with `|λ_i| ≥ c > 0`. The continuous representatives
-`η_i` of the `b_i` give classical eigenfunctions `ζ_i(t) = Θ_t (η_i(t))` of the actual operator,
-`A ζ_i = λ_i ζ_i`. The frames are unitary: `Φ` carries `Re ⟪x, y⟫ = Im ⟪x, i y⟫` to
-`ω (Φ x) (J₀ (Φ y))`, the inner product of `V`, and `Ψ_t` carries the inner product to the metric
-`g_t = ω(·, J_t ·)` (`TauCeti.SymplecticForm.Compatible.apply_unitaryFrame_apply_unitaryFrame`),
-so `Θ_t` carries `Re ⟪·, ·⟫` to `g_t`.
-With Parseval's identity (`TauCeti.CircleSobolev.real_inner_ofContinuousMap`), the orthonormality
-of the `b_i` is therefore orthonormality of the `ζ_i` for the mean of `g_t(·, ·)` over the circle,
-the pairing for which `A` is symmetric
-(`TauCeti.Floer.integral_associatedBilinForm_asymptoticOperator_comm`).
+The result ({forward}`TauCeti.Floer.exists_hilbertBasis_asymptoticOperator_eq_smul`) is a Hilbert
+basis $`(b_i)` of $`H^0(F)` and eigenvalues $`\lambda_i` with $`|\lambda_i| \ge c > 0`. The
+continuous representatives $`\eta_i` of the $`b_i` give classical eigenfunctions
+$`\zeta_i(t) = \Theta_t (\eta_i(t))` of the actual operator, $`A(\zeta_i) = \lambda_i \zeta_i`. The
+frames are unitary: $`\Phi` carries
+$`\operatorname{Re} \langle x, y \rangle = \operatorname{Im} \langle x, i y \rangle` to
+$`\omega(\Phi(x), J_0(\Phi(y)))`, the inner product of $`V`, and $`\Psi_t` carries the inner product
+to the metric $`g_t = \omega(\cdot, J_t \cdot)`
+({name}`TauCeti.SymplecticForm.Compatible.apply_unitaryFrame_apply_unitaryFrame`), so $`\Theta_t`
+carries $`\operatorname{Re} \langle \cdot, \cdot \rangle` to $`g_t`. With Parseval's identity
+({name}`TauCeti.CircleSobolev.real_inner_ofContinuousMap`), the orthonormality of the $`b_i` is
+therefore orthonormality of the $`\zeta_i` for the mean of $`g_t(\cdot, \cdot)` over the circle, the
+pairing for which $`A` is symmetric
+({name}`TauCeti.Floer.integral_associatedBilinForm_asymptoticOperator_comm`).
 
 ## References
 
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
   Math. Ser. 7 (1999), Lecture 2 (the asymptotic operator in a unitary trivialization and its
   spectrum).
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, second edition,
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, second edition,
   Section 3.1 (unitary trivializations of real Cauchy–Riemann operators).
 -/
 
@@ -77,16 +87,19 @@ variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDim
   {ω : SymplecticForm V} {J₀ : AlmostComplexStructure V} {J : ℝ → AlmostComplexStructure V}
   {S : ℝ → V →L[ℝ] V} {Φ : F ≃L[ℝ] V}
 
-/-- **The eigenbasis of the asymptotic operator of a loop of compatible structures.** Let the inner
-product of `V` be the metric `ω(·, J₀ ·)`, and let `Φ : F ≃ V` be a frame of `J₀` from a
-finite-dimensional complex inner product space, `Φ (i x) = J₀ (Φ x)` and
-`ω (Φ x) (Φ y) = Im ⟪x, y⟫`. Let `J_t` be a `C¹` one-periodic family of `ω`-compatible structures
-with unitary frames `Ψ_t`, and `S` a continuous one-periodic loop of infinitesimally
-`ω`-symplectic maps, nondegenerate in the sense that the only differentiable one-periodic loop in
-the kernel of `A ζ = J_t (ζ' - S_t ζ)` is zero. Then `H⁰(F)` has a Hilbert basis `b` with
-eigenvalues `λ_i`, `|λ_i| ≥ c > 0`, such that each `b_i` lies in `H¹(F)` and its continuous
-representative `η_i` gives a differentiable one-periodic eigenfunction `ζ_i(t) = Ψ_t (Φ (η_i(t)))`
-of the asymptotic operator: `A ζ_i = λ_i ζ_i`. -/
+/-- *The eigenbasis of the asymptotic operator of a loop of compatible structures.* Let the inner
+product of {lean}`V` be the metric $`\omega(\cdot, J_0 \cdot)`, and let $`\Phi : F \simeq V` be a
+frame of {lean}`J₀` from a finite-dimensional complex inner product space,
+$`\Phi(i x) = J_0(\Phi(x))` and
+$`\omega(\Phi(x), \Phi(y)) = \operatorname{Im} \langle x, y \rangle`. Let $`J_t` be a $`C^1`
+one-periodic family of {lean}`ω`-compatible structures with unitary frames $`\Psi_t`, and {lean}`S`
+a continuous one-periodic loop of infinitesimally {lean}`ω`-symplectic maps, nondegenerate in the
+sense that the only differentiable one-periodic loop in the kernel of
+$`A(\zeta) = J_t(\zeta' - S_t(\zeta))` is zero. Then $`H^0(F)` has a Hilbert basis $`b` with
+eigenvalues $`\lambda_i`, $`|\lambda_i| \ge c > 0`, such that each $`b_i` lies in $`H^1(F)` and its
+continuous representative $`\eta_i` gives a differentiable one-periodic eigenfunction
+$`\zeta_i(t) = \Psi_t (\Phi (\eta_i(t)))` of the asymptotic operator:
+$`A(\zeta_i) = \lambda_i \zeta_i`. -/
 theorem exists_hilbertBasis_asymptoticOperator_eq_smul [FiniteDimensional ℂ F]
     (hg : ∀ v w, ω v (J₀ w) = ⟪v, w⟫) (hΦ : ∀ x, Φ (I • x) = J₀ (Φ x))
     (hΦω : ∀ x y, ω (Φ x) (Φ y) = (inner ℂ x y).im) (hJc : ∀ s, ω.Compatible (J s))

@@ -8,62 +8,69 @@ module
 public import TauCeti.Geometry.Symplectic.Coadjoint.Unitary.Betti
 public import TauCeti.Geometry.Symplectic.Coadjoint.Height.RootPlane
 import TauCeti.Analysis.CStarAlgebra.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Morse indices of heights on the coadjoint orbits of `U(n)`
+# Morse indices of heights on the coadjoint orbits of $`U(n)`
 
-Let `U(n) = unitary (Matrix ι ι ℂ)`, for a finite linearly ordered index type `ι`, and read
-covectors on the Lie algebra of `U(n)` through `TauCeti.unitaryLieAlgebraEquiv`. Write
-`ν_θ = ⟨diag(θ), ·⟩` for the diagonal covector of `θ : ι → ℝ`
-(`TauCeti.unitaryTorusDualInclusion`), and `f_x = ⟨μ, X⟩` for the height of
-`X = i diag(x)` (`TauCeti.unitaryGroupTorusPoint`) on a coadjoint orbit `O = U(n) ⧸ U(n)_ν`, with
-orbit map `μ`. This file computes the Morse data of these heights as statements about the orbit
+Let $`U(n) = \operatorname{unitary}(\operatorname{Matrix}(\iota, \iota, \mathbb{C}))`, for a finite
+linearly ordered index type $`\iota`, and read covectors on the Lie algebra of $`U(n)` through
+{name}`TauCeti.unitaryLieAlgebraEquiv`. Write
+$`\nu_{\theta} = \langle\operatorname{diag}(\theta), \cdot\rangle` for the diagonal covector of
+$`\theta : \iota \to \mathbb{R}` ({name}`TauCeti.unitaryTorusDualInclusion`), and
+$`f_x = \langle\mu, X\rangle` for the height of $`X = i \operatorname{diag}(x)`
+({name}`TauCeti.unitaryGroupTorusPoint`) on a coadjoint orbit $`O = U(n) / U(n)_{\nu}`, with orbit
+map $`\mu`. This file computes the Morse data of these heights as statements about the orbit
 manifold, by specializing the root-plane computations for compact Lie groups
-(`TauCeti.Geometry.Symplectic.Coadjoint.Height.RootPlane`) to the root-plane decomposition of the
-Lie algebra of `U(n)` for the trace form (`TauCeti.isRootPlaneDecomposition_unitaryGroupTraceForm`),
-whose roots are `α_(a b)(i diag(θ)) = θ_a - θ_b` for `a < b`.
+({module}`TauCeti.Geometry.Symplectic.Coadjoint.Height.RootPlane`) to the root-plane decomposition
+of the Lie algebra of $`U(n)` for the trace form
+({name}`TauCeti.isRootPlaneDecomposition_unitaryGroupTraceForm`), whose roots are
+$`\alpha_{a b}(i \operatorname{diag}(\theta)) = \theta_a - \theta_b` for $`a < b`.
 
-* **The index formula.** At a point `y` of any coadjoint orbit with `μ y = ν_θ`, the Morse index of
-  `f_x` is `2 #{a < b | (θ_a - θ_b) (x_a - x_b) > 0}`, for every `x`
-  (`TauCeti.manifoldMorseIndex_orbitMap_unitaryGroupTorusPoint_eq_two_mul_card`).
-* **Regular heights.** If `x` has distinct entries, the critical points of `f_x` are exactly the
+* *The index formula.* At a point $`y` of any coadjoint orbit with $`\mu y = \nu_{\theta}`, the
+  Morse index of $`f_x` is $`2 \#\{a < b \mid (\theta_a - \theta_b) (x_a - x_b) > 0\}`, for every
+  $`x` ({forward}`TauCeti.manifoldMorseIndex_orbitMap_unitaryGroupTorusPoint_eq_two_mul_card`).
+* *Regular heights.* If $`x` has distinct entries, the critical points of $`f_x` are exactly the
   points lying over diagonal covectors
-  (`TauCeti.criticalPoints_orbitMap_unitaryGroupTorusPoint`), and `f_x` is a Morse function on every
-  coadjoint orbit (`TauCeti.isMorse_orbitMap_unitaryGroupTorusPoint`).
-* **The diagonal covectors of an orbit.** For `ι = Fin n`, the orbit of `ν_s` contains `ν_θ`
-  exactly when `θ = s ∘ σ` is a rearrangement of `s`
-  (`TauCeti.exists_orbitMap_unitaryTorusDualInclusion_comp_eq_iff`). So the critical points of a
-  regular height on the orbit of `ν_s` are the points over the rearrangements of `s`
-  (`TauCeti.mem_criticalPoints_orbitMap_unitaryGroupTorusPoint_iff`).
-* **The full flag manifold.** For `s` and `x` strictly increasing, the index of `f_x` at the
-  point over `s ∘ σ` is `n (n - 1) - 2 ℓ(σ)`, the dimension of `U(n) / T` minus twice the Coxeter
-  length of `σ`
-  (`TauCeti.manifoldMorseIndex_orbitMap_unitaryGroupTorusPoint_add_two_mul_length_of_strictMono`),
-  and for `x` strictly decreasing it is `2 ℓ(σ)`
-  (`TauCeti.manifoldMorseIndex_orbitMap_unitaryGroupTorusPoint_eq_two_mul_length_of_strictAnti`).
-  For every regular `s` and `x`, the number of critical points of index `j` is the number of
-  permutations with `2 ℓ(σ) = j`
-  (`TauCeti.ncard_setOf_manifoldMorseIndex_orbitMap_unitaryGroupTorusPoint_eq_of_injective`); for
-  `U(3)` the indices are `6, 4, 4, 2, 2, 0`, counted by `1 + 2 t² + 2 t⁴ + t⁶`
-  (`TauCeti.ncard_setOf_manifoldMorseIndex_orbitMap_unitaryGroupTorusPoint_eq_fin_three`).
-* **Projective space.** At the point over the rank-one projector `ν_(E_l)` the index of `f_x` is
-  `2 #{k | x_k < x_l}`
-  (`TauCeti.manifoldMorseIndex_orbitMap_unitaryGroupTorusPoint_eq_two_mul_card_single`). On the
-  orbit `ℂPⁿ⁻¹` of `ν_(E_i)`, a regular height has exactly one critical point of each index
-  `0, 2, …, 2n - 2`
-  (`TauCeti.ncard_setOf_manifoldMorseIndex_orbitMap_unitaryGroupTorusPoint_eq_single`).
+  ({forward}`TauCeti.criticalPoints_orbitMap_unitaryGroupTorusPoint`), and $`f_x` is a Morse
+  function on every coadjoint orbit ({forward}`TauCeti.isMorse_orbitMap_unitaryGroupTorusPoint`).
+* *The diagonal covectors of an orbit.* For {forward_lean}`ι = Fin n`, the orbit of $`\nu_s`
+  contains $`\nu_{\theta}` exactly when $`\theta = s \circ \sigma` is a rearrangement of $`s`
+  ({forward}`TauCeti.exists_orbitMap_unitaryTorusDualInclusion_comp_eq_iff`). So the critical points
+  of a regular height on the orbit of $`\nu_s` are the points over the rearrangements of $`s`
+  ({forward}`TauCeti.mem_criticalPoints_orbitMap_unitaryGroupTorusPoint_iff`).
+* *The full flag manifold.* For $`s` and $`x` strictly increasing, the index of $`f_x` at the point
+  over $`s \circ \sigma` is $`n (n - 1) - 2 \mathcal{l}(\sigma)`, the dimension of $`U(n) / T` minus
+  twice the Coxeter length of $`\sigma`
+  ({forward}`TauCeti.manifoldMorseIndex_orbitMap_unitaryGroupTorusPoint_add_two_mul_length_of_strictMono`),
+  and for $`x` strictly decreasing it is $`2 \mathcal{l}(\sigma)`
+  ({forward}`TauCeti.manifoldMorseIndex_orbitMap_unitaryGroupTorusPoint_eq_two_mul_length_of_strictAnti`).
+  For every regular $`s` and $`x`, the number of critical points of index $`j` is the number of
+  permutations with $`2 \mathcal{l}(\sigma) = j`
+  ({forward}`TauCeti.ncard_setOf_manifoldMorseIndex_orbitMap_unitaryGroupTorusPoint_eq_of_injective`);
+  for $`U(3)` the indices are $`6, 4, 4, 2, 2, 0`, counted by $`1 + 2 t^2 + 2 t^4 + t^6`
+  ({forward}`TauCeti.ncard_setOf_manifoldMorseIndex_orbitMap_unitaryGroupTorusPoint_eq_fin_three`).
+* *Projective space.* At the point over the rank-one projector $`\nu_{E_l}` the index of $`f_x` is
+  $`2 \#\{k \mid x_k < x_l\}`
+  ({forward}`TauCeti.manifoldMorseIndex_orbitMap_unitaryGroupTorusPoint_eq_two_mul_card_single`). On
+  the orbit $`\mathbb{C}P^{n-1}` of $`\nu_{E_i}`, a regular height has exactly one critical point of
+  each index $`0, 2, \ldots, 2n - 2`
+  ({forward}`TauCeti.ncard_setOf_manifoldMorseIndex_orbitMap_unitaryGroupTorusPoint_eq_single`).
 
-All indices are those of Tau Ceti's intrinsic `TauCeti.manifoldMorseIndex` on the orbit manifold.
-The counts of critical points by index use that heights on coadjoint orbits are perfect Morse
-functions (`Module.Dual.bettiNumber_quotient_stabilizer_coadjointRepresentation_eq_ncard`) and the
-Betti numbers of the orbits of `U(n)` in `TauCeti.Geometry.Symplectic.Coadjoint.Unitary.Betti`.
+All indices are those of Tau Ceti's intrinsic {name}`TauCeti.manifoldMorseIndex` on the orbit
+manifold. The counts of critical points by index use that heights on coadjoint orbits are perfect
+Morse functions
+({name}`Module.Dual.bettiNumber_quotient_stabilizer_coadjointRepresentation_eq_ncard`) and the Betti
+numbers of the orbits of $`U(n)` in {module}`TauCeti.Geometry.Symplectic.Coadjoint.Unitary.Betti`.
 
 ## References
 
-* R. Bott, *An application of the Morse theory to the topology of Lie-groups*, Bull. Soc. Math.
+* R. Bott, _An application of the Morse theory to the topology of Lie-groups_, Bull. Soc. Math.
   France 84 (1956), 251–281, Proposition 11.4 and Theorem III.
-* M. Audin, *Torus Actions on Symplectic Manifolds*, 2nd ed., Progress in Mathematics 93,
-  Birkhäuser, 2004, Chapter II (coadjoint orbits of `U(n)` and their height functions).
+* M. Audin, _Torus Actions on Symplectic Manifolds_, 2nd ed., Progress in Mathematics 93,
+  Birkhäuser, 2004, Chapter II (coadjoint orbits of $`U(n)` and their height functions).
 -/
 
 public section
@@ -84,10 +91,11 @@ section General
 variable {ι : Type*} [Fintype ι] [DecidableEq ι] [LinearOrder ι]
   {ν : Dual ℝ (GroupLieAlgebra (Unitary.model (Matrix ι ι ℂ)) (unitary (Matrix ι ι ℂ)))}
 
-/-- **The Morse index of a height on a coadjoint orbit of `U(n)`.** Let `y` be a point of a
-coadjoint orbit of `U(n)` lying over the diagonal covector `⟨diag(θ), ·⟩`. For every `x`, the
-Morse index of the height `f_x = ⟨·, i diag(x)⟩` at `y` is twice the number of pairs `a < b` with
-`(θ_a - θ_b) (x_a - x_b) > 0`. -/
+/-- *The Morse index of a height on a coadjoint orbit of $`U(n)`.* Let {lean}`y` be a point of a
+coadjoint orbit of $`U(n)` lying over the diagonal covector
+$`\langle\operatorname{diag}(\theta), \cdot\rangle`. For every {lean}`x`, the Morse index of the
+height $`f_x = \langle \cdot, i \operatorname{diag}(x) \rangle` at {lean}`y` is twice the number of
+pairs $`a < b` with $`(\theta_a - \theta_b) (x_a - x_b) > 0`. -/
 theorem manifoldMorseIndex_orbitMap_unitaryGroupTorusPoint_eq_two_mul_card
     {y : unitary (Matrix ι ι ℂ) ⧸ (Lie.coadjointRepresentation ℝ (Unitary.model (Matrix ι ι ℂ))
       (unitary (Matrix ι ι ℂ))).stabilizer ν} {θ : ι → ℝ}
@@ -110,16 +118,19 @@ theorem manifoldMorseIndex_orbitMap_unitaryGroupTorusPoint_eq_two_mul_card
       (fun p ↦ finrank_unitaryGroupRootPlane p.property.ne) hy,
     card_filter_unitaryGroupRoot_mul_pos]
 
-/-- A height `f_x` with `x` injective is regular: no root of `U(n)` vanishes at `i diag(x)`. -/
+/-- A height $`f_x` with {lean}`x` injective is regular: no root of $`U(n)` vanishes at
+$`i \operatorname{diag}(x)`.
+-/
 private theorem unitaryGroupRoot_unitaryGroupTorusPoint_ne_zero {x : ι → ℝ}
     (hx : Function.Injective x) (p : {p : ι × ι // p.1 < p.2}) :
     unitaryGroupRoot p.val.1 p.val.2 (unitaryGroupTorusPoint x) ≠ 0 := by
   rw [unitaryGroupRoot_unitaryGroupTorusPoint, sub_ne_zero]
   exact hx.ne p.property.ne
 
-/-- **The critical points of a regular height on a coadjoint orbit of `U(n)`.** If `x` has distinct
-entries, the critical points of the height `f_x = ⟨·, i diag(x)⟩` on a coadjoint orbit of `U(n)`
-are the points lying over diagonal covectors `⟨diag(θ), ·⟩`. -/
+/-- *The critical points of a regular height on a coadjoint orbit of $`U(n)`.* If {lean}`x` has
+distinct entries, the critical points of the height
+$`f_x = \langle \cdot, i \operatorname{diag}(x) \rangle` on a coadjoint orbit of $`U(n)` are the
+points lying over diagonal covectors $`\langle\operatorname{diag}(\theta), \cdot\rangle`. -/
 theorem criticalPoints_orbitMap_unitaryGroupTorusPoint {x : ι → ℝ} (hx : Function.Injective x) :
     criticalPoints
         𝓘(ℝ, Subgroup.QuotientModelSpace (Unitary.model (Matrix ι ι ℂ))
@@ -148,9 +159,9 @@ theorem criticalPoints_orbitMap_unitaryGroupTorusPoint {x : ι → ℝ} (hx : Fu
     exact ⟨_, (unitaryGroupTorusPoint θ).property,
       hy ▸ unitaryGroupTraceForm_unitaryGroupTorusPoint θ⟩
 
-/-- **Regular heights on coadjoint orbits of `U(n)` are Morse functions.** If `x` has distinct
-entries, the height `f_x = ⟨·, i diag(x)⟩` is a Morse function on every coadjoint orbit of
-`U(n)`. -/
+/-- *Regular heights on coadjoint orbits of $`U(n)` are Morse functions.* If {lean}`x` has distinct
+entries, the height $`f_x = \langle \cdot, i \operatorname{diag}(x) \rangle` is a Morse function on
+every coadjoint orbit of $`U(n)`. -/
 theorem isMorse_orbitMap_unitaryGroupTorusPoint {x : ι → ℝ} (hx : Function.Injective x) :
     IsMorse
       𝓘(ℝ, Subgroup.QuotientModelSpace (Unitary.model (Matrix ι ι ℂ))
@@ -162,8 +173,8 @@ theorem isMorse_orbitMap_unitaryGroupTorusPoint {x : ι → ℝ} (hx : Function.
     (fun i _ ↦ unitaryGroupRoot_unitaryGroupTorusPoint_ne_zero hx i)
 
 omit [Fintype ι] in
-/-- A pair `a < b` is ordered the same way by the indicator `E_l` and by `x` exactly when it is
-`(l, b)` with `x_b < x_l` or `(a, l)` with `x_a < x_l`. -/
+/-- A pair $`a < b` is ordered the same way by the indicator $`E_l` and by {lean}`x` exactly when it
+is $`(l, b)` with $`x_b < x_l` or $`(a, l)` with $`x_a < x_l`. -/
 private theorem lt_and_single_mul_pos_iff (x : ι → ℝ) {l a b : ι} :
     a < b ∧ 0 < ((Pi.single l 1 : ι → ℝ) a - (Pi.single l 1 : ι → ℝ) b) * (x a - x b) ↔
       a < b ∧ (a = l ∧ x b < x l ∨ b = l ∧ x a < x l) := by
@@ -171,8 +182,8 @@ private theorem lt_and_single_mul_pos_iff (x : ι → ℝ) {l a b : ι} :
   · simp [ha, hb]
   all_goals simp [ha, hb]
 
-/-- The pairs `a < b` on which the indicator `E_l` and `x` are ordered the same way are the pairs
-`{k, l}` with `x_k < x_l`. -/
+/-- The pairs $`a < b` on which the indicator $`E_l` and {lean}`x` are ordered the same way are the
+pairs $`\{k, l\}` with $`x_k < x_l`. -/
 private theorem card_filter_lt_and_single_mul_pos (x : ι → ℝ) (l : ι) :
     #{p : ι × ι | p.1 < p.2 ∧
         0 < ((Pi.single l 1 : ι → ℝ) p.1 - (Pi.single l 1 : ι → ℝ) p.2) * (x p.1 - x p.2)} =
@@ -205,10 +216,12 @@ private theorem card_filter_lt_and_single_mul_pos (x : ι → ℝ) (l : ι) :
       exact lt_irrefl _ hk
     by_cases h : l < k <;> simp [h, hkl]
 
-/-- **The Morse index of a height at a point over a rank-one projector.** At a point of a coadjoint
-orbit of `U(n)` lying over the covector `⟨E_(l l), ·⟩` of the diagonal projector `E_(l l)`, such as
-a critical point of a height on the orbit `ℂPⁿ⁻¹` of `⟨E_(i i), ·⟩`, the Morse index of the height
-`f_x = ⟨·, i diag(x)⟩` is twice the number of `k` with `x_k < x_l`. -/
+/-- *The Morse index of a height at a point over a rank-one projector.* At a point of a coadjoint
+orbit of $`U(n)` lying over the covector $`\langle E_{l l}, \cdot\rangle` of the diagonal projector
+$`E_{l l}`, such as a critical point of a height on the orbit $`\mathbb{C}P^{n-1}` of
+$`\langle E_{i i}, \cdot\rangle`, the Morse index of the height
+$`f_x = \langle \cdot, i \operatorname{diag}(x) \rangle` is twice the number of $`k` with
+$`x_k < x_l`. -/
 theorem manifoldMorseIndex_orbitMap_unitaryGroupTorusPoint_eq_two_mul_card_single
     {y : unitary (Matrix ι ι ℂ) ⧸ (Lie.coadjointRepresentation ℝ (Unitary.model (Matrix ι ι ℂ))
       (unitary (Matrix ι ι ℂ))).stabilizer ν} {l : ι}
@@ -233,9 +246,10 @@ section Fin
 
 variable {n : ℕ}
 
-/-- **The diagonal covectors of a coadjoint orbit of `U(n)`.** The coadjoint orbit of `U(n)`
-through `⟨diag(s), ·⟩` contains the diagonal covector `⟨diag(θ), ·⟩` exactly when `θ = s ∘ σ` is
-a rearrangement of `s`. -/
+/-- *The diagonal covectors of a coadjoint orbit of $`U(n)`.* The coadjoint orbit of $`U(n)` through
+$`\langle\operatorname{diag}(s), \cdot\rangle` contains the diagonal covector
+$`\langle\operatorname{diag}(\theta), \cdot\rangle` exactly when $`\theta = s \circ \sigma` is a
+rearrangement of {lean}`s`. -/
 theorem exists_orbitMap_unitaryTorusDualInclusion_comp_eq_iff (s θ : Fin n → ℝ) :
     (∃ y, (Lie.coadjointRepresentation ℝ (Unitary.model (Matrix (Fin n) (Fin n) ℂ))
         (unitary (Matrix (Fin n) (Fin n) ℂ))).orbitMap
@@ -256,10 +270,11 @@ theorem exists_orbitMap_unitaryTorusDualInclusion_comp_eq_iff (s θ : Fin n → 
     ((Setoid.comm' _).trans h))).trans ?_
   simp only [Set.mem_range, unitaryGroupTorusPoint_injective.eq_iff, eq_comm]
 
-/-- **The critical points of a regular height on a coadjoint orbit of `U(n)`.** If `x` has distinct
-entries, a point `y` of the coadjoint orbit of `U(n)` through `⟨diag(s), ·⟩` is a critical point of
-the height `f_x = ⟨·, i diag(x)⟩` exactly when it lies over `⟨diag(s ∘ σ), ·⟩` for a permutation
-`σ`. -/
+/-- *The critical points of a regular height on a coadjoint orbit of $`U(n)`.* If {lean}`x` has
+distinct entries, a point {lean}`y` of the coadjoint orbit of $`U(n)` through
+$`\langle\operatorname{diag}(s), \cdot\rangle` is a critical point of the height
+$`f_x = \langle \cdot, i \operatorname{diag}(x) \rangle` exactly when it lies over
+$`\langle\operatorname{diag}(s \circ \sigma), \cdot\rangle` for a permutation $`\sigma`. -/
 theorem mem_criticalPoints_orbitMap_unitaryGroupTorusPoint_iff (s : Fin n → ℝ) {x : Fin n → ℝ}
     (hx : Function.Injective x)
     (y : unitary (Matrix (Fin n) (Fin n) ℂ) ⧸
@@ -293,11 +308,12 @@ theorem mem_criticalPoints_orbitMap_unitaryGroupTorusPoint_iff (s : Fin n → �
   · rintro ⟨σ, hy⟩
     exact ⟨_, hy⟩
 
-/-- **Morse indices on the full flag manifold of `U(n)`, decreasing height.** Let `s` and `x` be
-strictly increasing and strictly decreasing respectively. On the full flag manifold `U(n) / T`,
-the coadjoint orbit of `U(n)` through `⟨diag(s), ·⟩`, the Morse index of the height
-`f_x = ⟨·, i diag(x)⟩` at the critical point over `⟨diag(s ∘ σ), ·⟩` is twice the Coxeter length
-`ℓ(σ)` of `σ`. -/
+/-- *Morse indices on the full flag manifold of $`U(n)`, decreasing height.* Let {lean}`s` and
+{lean}`x` be strictly increasing and strictly decreasing respectively. On the full flag manifold
+$`U(n) / T`, the coadjoint orbit of $`U(n)` through $`\langle\operatorname{diag}(s), \cdot\rangle`,
+the Morse index of the height $`f_x = \langle \cdot, i \operatorname{diag}(x) \rangle` at the
+critical point over $`\langle\operatorname{diag}(s \circ \sigma), \cdot\rangle` is twice the Coxeter
+length $`\mathcal{l}(\sigma)` of {lean}`σ`. -/
 theorem manifoldMorseIndex_orbitMap_unitaryGroupTorusPoint_eq_two_mul_length_of_strictAnti
     {ν : Dual ℝ (GroupLieAlgebra (Unitary.model (Matrix (Fin n) (Fin n) ℂ))
       (unitary (Matrix (Fin n) (Fin n) ℂ)))} {s x : Fin n → ℝ} (hs : StrictMono s)
@@ -324,11 +340,13 @@ theorem manifoldMorseIndex_orbitMap_unitaryGroupTorusPoint_eq_two_mul_length_of_
   rw [mul_pos_iff_of_pos_right (sub_pos.mpr (hx hp)), Function.comp_apply, Function.comp_apply,
     sub_pos, hs.lt_iff_lt]
 
-/-- **Morse indices on the full flag manifold of `U(n)`, increasing height.** Let `s` and `x` be
-strictly increasing. On the full flag manifold `U(n) / T`, the coadjoint orbit of `U(n)` through
-`⟨diag(s), ·⟩`, of dimension `n (n - 1)`, the Morse index of the height `f_x = ⟨·, i diag(x)⟩` at
-the critical point over `⟨diag(s ∘ σ), ·⟩` is `n (n - 1) - 2 ℓ(σ)`, where `ℓ(σ)` is the Coxeter
-length of `σ`. -/
+/-- *Morse indices on the full flag manifold of $`U(n)`, increasing height.* Let {lean}`s` and
+{lean}`x` be strictly increasing. On the full flag manifold $`U(n) / T`, the coadjoint orbit of
+$`U(n)` through $`\langle\operatorname{diag}(s), \cdot\rangle`, of dimension $`n(n - 1)`, the Morse
+index of the height $`f_x = \langle \cdot, i \operatorname{diag}(x) \rangle` at the critical point
+over $`\langle\operatorname{diag}(s \circ \sigma), \cdot\rangle` is
+$`n (n - 1) - 2 \mathcal{l}(\sigma)`, where $`\mathcal{l}(\sigma)` is the Coxeter length of
+{lean}`σ`. -/
 theorem manifoldMorseIndex_orbitMap_unitaryGroupTorusPoint_add_two_mul_length_of_strictMono
     {ν : Dual ℝ (GroupLieAlgebra (Unitary.model (Matrix (Fin n) (Fin n) ℂ))
       (unitary (Matrix (Fin n) (Fin n) ℂ)))} {s x : Fin n → ℝ} (hs : StrictMono s)
@@ -364,10 +382,11 @@ theorem manifoldMorseIndex_orbitMap_unitaryGroupTorusPoint_add_two_mul_length_of
     h, Fintype.card_product_filter_lt, Fintype.card_fin, Nat.choose_two_right,
     Nat.mul_div_cancel' (Nat.even_mul_pred_self n).two_dvd]
 
-/-- **Critical points of a regular height on the full flag manifold of `U(n)`, by index.** Let
-`s` and `x` have distinct entries. On the full flag manifold `U(n) / T`, the coadjoint orbit of
-`U(n)` through `⟨diag(s), ·⟩`, the number of critical points of index `j` of the height
-`f_x = ⟨·, i diag(x)⟩` is the number of permutations `σ` with `2 ℓ(σ) = j`, where `ℓ` is the
+/-- *Critical points of a regular height on the full flag manifold of $`U(n)`, by index.* Let
+{lean}`s` and {lean}`x` have distinct entries. On the full flag manifold $`U(n) / T`, the coadjoint
+orbit of $`U(n)` through $`\langle\operatorname{diag}(s), \cdot\rangle`, the number of critical
+points of index {lean}`j` of the height $`f_x = \langle \cdot, i \operatorname{diag}(x) \rangle` is
+the number of permutations $`\sigma` with $`2 \mathcal{l}(\sigma) = j`, where $`\mathcal{l}` is the
 Coxeter length. -/
 theorem ncard_setOf_manifoldMorseIndex_orbitMap_unitaryGroupTorusPoint_eq_of_injective
     {s x : Fin n → ℝ} (hs : Function.Injective s) (hx : Function.Injective x) (j : ℕ) :
@@ -398,11 +417,12 @@ theorem ncard_setOf_manifoldMorseIndex_orbitMap_unitaryGroupTorusPoint_eq_of_inj
       (isMorse_orbitMap_unitaryGroupTorusPoint hx),
     bettiNumber_quotient_stabilizer_unitaryTorusDualInclusion_comp_eq_ncard_of_injective ℚ hs]
 
-/-- **The Morse indices of a regular height on the full flag manifold of `U(3)`.** Let `s` and `x`
-have distinct entries. On the full flag manifold `U(3) / T`, the coadjoint orbit of `U(3)` through
-`⟨diag(s), ·⟩`, the height `f_x = ⟨·, i diag(x)⟩` has six critical points, of Morse indices
-`0, 2, 2, 4, 4, 6`: the number of critical points of index `j` is the coefficient of `tʲ` in
-`1 + 2 t² + 2 t⁴ + t⁶`. -/
+/-- *The Morse indices of a regular height on the full flag manifold of $`U(3)`.* Let {lean}`s` and
+{lean}`x` have distinct entries. On the full flag manifold $`U(3) / T`, the coadjoint orbit of
+$`U(3)` through $`\langle\operatorname{diag}(s), \cdot\rangle`, the height
+$`f_x = \langle \cdot, i \operatorname{diag}(x) \rangle` has six critical points, of Morse indices
+$`0, 2, 2, 4, 4, 6`: the number of critical points of index {lean}`j` is the coefficient of $`t^j`
+in $`1 + 2 t^2 + 2 t^4 + t^6`. -/
 theorem ncard_setOf_manifoldMorseIndex_orbitMap_unitaryGroupTorusPoint_eq_fin_three
     {s x : Fin 3 → ℝ} (hs : Function.Injective s) (hx : Function.Injective x) (j : ℕ) :
     {y ∈ criticalPoints
@@ -432,10 +452,11 @@ theorem ncard_setOf_manifoldMorseIndex_orbitMap_unitaryGroupTorusPoint_eq_fin_th
       (isMorse_orbitMap_unitaryGroupTorusPoint hx),
     bettiNumber_quotient_stabilizer_unitaryTorusDualInclusion_comp_fin_three ℚ hs]
 
-/-- **The Morse indices of a regular height on `ℂPⁿ⁻¹`.** Let `x` have distinct entries. On the
-coadjoint orbit `ℂPⁿ⁻¹` of `U(n)` through the covector `⟨E_(i i), ·⟩` of a rank-one diagonal
-projector, the height `f_x = ⟨·, i diag(x)⟩` has exactly one critical point of each index
-`0, 2, …, 2n - 2`, and none of any other index. -/
+/-- *The Morse indices of a regular height on $`\mathbb{C}P^{n-1}`.* Let {lean}`x` have distinct
+entries. On the coadjoint orbit $`\mathbb{C}P^{n-1}` of $`U(n)` through the covector
+$`\langle E_{i i}, \cdot\rangle` of a rank-one diagonal projector, the height
+$`f_x = \langle \cdot, i \operatorname{diag}(x) \rangle` has exactly one critical point of each
+index $`0, 2, \ldots, 2n - 2`, and none of any other index. -/
 theorem ncard_setOf_manifoldMorseIndex_orbitMap_unitaryGroupTorusPoint_eq_single (i : Fin n)
     {x : Fin n → ℝ} (hx : Function.Injective x) (j : ℕ) :
     {y ∈ criticalPoints

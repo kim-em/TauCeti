@@ -13,66 +13,71 @@ import TauCeti.Geometry.Manifold.ContMDiff.MFDeriv
 import TauCeti.Geometry.Manifold.MFDeriv.Chart.Basic
 import TauCeti.Geometry.Manifold.Morse.Linearization
 import TauCeti.Geometry.Manifold.VectorBundle.Section.Linearization.ZeroSection
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Intersections of the zero section with graphs of differentials
 
-A smooth one-form `α` on a manifold `M` is a section `s_α : x ↦ α_x` of the cotangent bundle
-`T*M`, whose image is the graph of `α`. Two sections of a bundle meet only over the points where
-they agree, so the graph of `α` meets the zero section of `T*M` exactly over the zeros of `α`
-(`Bundle.range_mk_inter_range_zeroSection`). For the differential `df` of a smooth function these
-zeros are the critical points of `f`
-(`TauCeti.CotangentBundle.range_section_mextDerivₗ_inter_range_zeroSection`), and since the zero
-section is injective, the number of intersection points, in `ℕ∞`, is the number of critical
-points of `f` (`TauCeti.CotangentBundle.encard_range_section_mextDerivₗ_inter_range_zeroSection`).
+A smooth one-form $`\alpha` on a manifold $`M` is a section $`s_{\alpha} : x \mapsto \alpha_x` of
+the cotangent bundle $`T\cdot M`, whose image is the graph of $`\alpha`. Two sections of a bundle
+meet only over the points where they agree, so the graph of $`\alpha` meets the zero section of
+$`T\cdot M` exactly over the zeros of $`\alpha` ({name}`Bundle.range_mk_inter_range_zeroSection`).
+For the differential $`df` of a smooth function these zeros are the critical points of $`f`
+({forward}`TauCeti.CotangentBundle.range_section_mextDerivₗ_inter_range_zeroSection`), and since the
+zero section is injective, the number of intersection points, in {lean}`ℕ∞`, is the number of
+critical points of $`f`
+({forward}`TauCeti.CotangentBundle.encard_range_section_mextDerivₗ_inter_range_zeroSection`).
 
-On a finite-dimensional manifold the zero section and the graph of `df` are both exact Lagrangian
-(`TauCeti.CotangentBundle.isExactLagrangianMap_zeroSection`,
-`TauCeti.CotangentBundle.isExactLagrangianMap_section_iff`). When `M` is compact, boundaryless
-and has at least two points, they meet in at least two distinct points
-(`TauCeti.CotangentBundle.two_le_encard_range_section_mextDerivₗ_inter_range_zeroSection`): if `f`
-is not constant, over a point of maximum and a different point of minimum, and if `f` is constant,
-over every point of `M`. This is the elementary lower bound for the intersections of the zero
-section with the graph of an exact one-form. It needs neither finite dimension nor
-nondegeneracy of the critical points, and it fails on manifolds with boundary: the graph of
-`d(t)` on `[0, 1]` misses the zero section.
+On a finite-dimensional manifold the zero section and the graph of $`df` are both exact Lagrangian
+({name (scope := "TauCeti.Geometry.Symplectic.Cotangent.Bundle.Graph")}`TauCeti.CotangentBundle.isExactLagrangianMap_zeroSection`,
+{name (scope := "TauCeti.Geometry.Symplectic.Cotangent.Bundle.Graph")}`TauCeti.CotangentBundle.isExactLagrangianMap_section_iff`).
+When $`M` is compact, boundaryless and has at least two points, they meet in at least two distinct
+points
+({forward}`TauCeti.CotangentBundle.two_le_encard_range_section_mextDerivₗ_inter_range_zeroSection`):
+if $`f` is not constant, over a point of maximum and a different point of minimum, and if $`f` is
+constant, over every point of $`M`. This is the elementary lower bound for the intersections of the
+zero section with the graph of an exact one-form. It needs neither finite dimension nor
+nondegeneracy of the critical points, and it fails on manifolds with boundary: the graph of $`d(t)`
+on $`[0, 1]` misses the zero section.
 
-On a finite-dimensional manifold without boundary, the intersection of the graph of `dg` with the
-zero section over a critical point `x` of a function `g` is transverse exactly when `x` is a
+On a finite-dimensional manifold without boundary, the intersection of the graph of $`dg` with the
+zero section over a critical point $`x` of a function $`g` is transverse exactly when $`x` is a
 nondegenerate critical point
-(`CotangentBundle.isCompl_range_mfderiv_zeroSection_iff_isManifoldNondegenerateCriticalPoint`):
-the tangent space of the graph at the zero covector `0_x` is the graph of the critical Hessian, and
+({forward (full := TauCeti.CotangentBundle.isCompl_range_mfderiv_zeroSection_iff_isManifoldNondegenerateCriticalPoint)}`CotangentBundle.isCompl_range_mfderiv_zeroSection_iff_isManifoldNondegenerateCriticalPoint`):
+the tangent space of the graph at the zero covector $`0_x` is the graph of the critical Hessian, and
 that of the zero section is the horizontal axis. So a smooth function is Morse exactly when the
 graph of its differential meets the zero section transversally
-(`CotangentBundle.isMorse_iff_forall_mem_criticalPoints_isCompl_range_mfderiv_zeroSection`).
-The intersection points of the zero section with the graph of the differential of a Morse
-function, which are the generators of their Floer complex, are therefore transverse, and they are
-the critical points of the function.
+({forward (full := TauCeti.CotangentBundle.isMorse_iff_forall_mem_criticalPoints_isCompl_range_mfderiv_zeroSection)}`CotangentBundle.isMorse_iff_forall_mem_criticalPoints_isCompl_range_mfderiv_zeroSection`).
+The intersection points of the zero section with the graph of the differential of a Morse function,
+which are the generators of their Floer complex, are therefore transverse, and they are the critical
+points of the function.
 
 ## Main results
 
-* `TauCeti.CotangentBundle.range_section_mextDerivₗ_inter_range_zeroSection`: the graph of `df`
-  meets the zero section over the critical points of `f`.
-* `TauCeti.CotangentBundle.encard_range_section_mextDerivₗ_inter_range_zeroSection`: the number
-  of these intersection points is the number of critical points of `f`.
-* `TauCeti.CotangentBundle.two_le_encard_range_section_mextDerivₗ_inter_range_zeroSection`: on a
-  compact boundaryless manifold with at least two points there are at least two of them.
-* `CotangentBundle.isCompl_range_mfderiv_zeroSection_iff_isManifoldNondegenerateCriticalPoint`:
-  over a critical point the graph of `dg` meets the zero section transversally exactly when the
+* {forward}`TauCeti.CotangentBundle.range_section_mextDerivₗ_inter_range_zeroSection`: the graph of
+  $`df` meets the zero section over the critical points of $`f`.
+* {forward}`TauCeti.CotangentBundle.encard_range_section_mextDerivₗ_inter_range_zeroSection`: the
+  number of these intersection points is the number of critical points of $`f`.
+* {forward}`TauCeti.CotangentBundle.two_le_encard_range_section_mextDerivₗ_inter_range_zeroSection`:
+  on a compact boundaryless manifold with at least two points there are at least two of them.
+* {forward (full := TauCeti.CotangentBundle.isCompl_range_mfderiv_zeroSection_iff_isManifoldNondegenerateCriticalPoint)}`CotangentBundle.isCompl_range_mfderiv_zeroSection_iff_isManifoldNondegenerateCriticalPoint`:
+  over a critical point the graph of $`dg` meets the zero section transversally exactly when the
   critical point is nondegenerate.
-* `CotangentBundle.isMorse_iff_forall_mem_criticalPoints_isCompl_range_mfderiv_zeroSection`:
+* {forward (full := TauCeti.CotangentBundle.isMorse_iff_forall_mem_criticalPoints_isCompl_range_mfderiv_zeroSection)}`CotangentBundle.isMorse_iff_forall_mem_criticalPoints_isCompl_range_mfderiv_zeroSection`:
   a smooth function is Morse exactly when all of these intersections are transverse.
 
 ## References
 
-* A. Cannas da Silva, *Lectures on Symplectic Geometry*, Lecture Notes in Mathematics 1764,
+* A. Cannas da Silva, _Lectures on Symplectic Geometry_, Lecture Notes in Mathematics 1764,
   Springer, 2001, Section 3 (Lagrangian graphs of one-forms in cotangent bundles).
-* D. McDuff, D. Salamon, *Introduction to Symplectic Topology*, 3rd ed., Oxford, 2017,
-  Chapter 9 (the intersections of the graph of `df` with the zero section are the critical points
-  of `f`, transverse exactly at the nondegenerate ones).
-* D. Auroux, *A beginner's introduction to Fukaya categories*, arXiv:1301.7056, §1.2 and
-  Proposition 1.13 (the Floer complex of a Lagrangian and the graph of `df` in a Weinstein
-  neighbourhood, generated by the critical points of `f`).
+* D. McDuff, D. Salamon, _Introduction to Symplectic Topology_, 3rd ed., Oxford, 2017,
+  Chapter 9 (the intersections of the graph of $`df` with the zero section are the critical points
+  of $`f`, transverse exactly at the nondegenerate ones).
+* D. Auroux, _A beginner's introduction to Fukaya categories_, arXiv:1301.7056, §1.2 and
+  Proposition 1.13 (the Floer complex of a Lagrangian and the graph of $`df` in a Weinstein
+  neighbourhood, generated by the critical points of $`f`).
 -/
 
 public section
@@ -91,9 +96,10 @@ variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSp
 
 variable [IsManifold I 2 M]
 
-/-- **The graph of `df` meets the zero section over the critical points of `f`.** The image of the
-section of the cotangent bundle defined by the differential of a smooth function `f` meets the
-image of the zero section exactly in the zero covectors over the critical points of `f`. -/
+/-- *The graph of $`df` meets the zero section over the critical points of {lean}`f`.* The image of
+the section of the cotangent bundle defined by the differential of a smooth function {lean}`f` meets
+the image of the zero section exactly in the zero covectors over the critical points of {lean}`f`.
+-/
 theorem range_section_mextDerivₗ_inter_range_zeroSection (f : SmoothForm I M ℝ 0) :
     range (fun x ↦ TotalSpace.mk' (E →L[ℝ] ℝ) x
           (SmoothForm.degreeOneEquiv (mextDerivₗ I 0 f) x)) ∩
@@ -103,9 +109,10 @@ theorem range_section_mextDerivₗ_inter_range_zeroSection (f : SmoothForm I M �
   rw [range_mk_inter_range_zeroSection]
   simp_rw [SmoothForm.degreeOneEquiv_mextDerivₗ, ← mem_criticalPoints, ofPred_mem_eq]
 
-/-- **The graph of `df` meets the zero section once for each critical point of `f`.** The
-extended number of intersection points of the graph of the differential of a smooth function `f`
-with the zero section of the cotangent bundle is the number of critical points of `f`. -/
+/-- *The graph of $`df` meets the zero section once for each critical point of {lean}`f`.* The
+extended number of intersection points of the graph of the differential of a smooth function
+{lean}`f` with the zero section of the cotangent bundle is the number of critical points of
+{lean}`f`. -/
 theorem encard_range_section_mextDerivₗ_inter_range_zeroSection (f : SmoothForm I M ℝ 0) :
     (range (fun x ↦ TotalSpace.mk' (E →L[ℝ] ℝ) x
           (SmoothForm.degreeOneEquiv (mextDerivₗ I 0 f) x)) ∩
@@ -114,10 +121,10 @@ theorem encard_range_section_mextDerivₗ_inter_range_zeroSection (f : SmoothFor
   rw [range_section_mextDerivₗ_inter_range_zeroSection, totalCriticalCount_def]
   exact (zeroSection_injective _ _).encard_image _
 
-/-- **The graph of `df` meets the zero section at least twice.** On a compact boundaryless
-manifold with at least two points, the graph of the differential of a smooth function `f` meets
-the zero section of the cotangent bundle in at least two distinct points: over a maximum and a
-minimum of `f` when `f` is not constant, and over every point when it is. -/
+/-- *The graph of $`df` meets the zero section at least twice.* On a compact boundaryless manifold
+with at least two points, the graph of the differential of a smooth function {lean}`f` meets the
+zero section of the cotangent bundle in at least two distinct points: over a maximum and a minimum
+of {lean}`f` when {lean}`f` is not constant, and over every point when it is. -/
 theorem two_le_encard_range_section_mextDerivₗ_inter_range_zeroSection [I.Boundaryless]
     [CompactSpace M] [Nontrivial M] (f : SmoothForm I M ℝ 0) :
     2 ≤ (range (fun x ↦ TotalSpace.mk' (E →L[ℝ] ℝ) x
@@ -133,11 +140,11 @@ section Transverse
 
 variable [I.Boundaryless] [FiniteDimensional ℝ E] {g : M → ℝ} {x : M}
 
-/-- **The graph of `dg` meets the zero section transversally exactly at nondegenerate critical
-points.** Over a critical point `x` of a function `g` which is `C²` at `x`, the graph of the
-differential `dg` meets the zero section of the cotangent bundle at the zero covector `0_x`. The
-tangent spaces there of the zero section and of the graph of `dg` are complementary exactly when
-`x` is a nondegenerate critical point of `g`. -/
+/-- *The graph of $`dg` meets the zero section transversally exactly at nondegenerate critical
+points.* Over a critical point {lean}`x` of a function {lean}`g` which is $`C^2` at {lean}`x`, the
+graph of the differential $`dg` meets the zero section of the cotangent bundle at the zero covector
+$`0_x`. The tangent spaces there of the zero section and of the graph of $`dg` are complementary
+exactly when {lean}`x` is a nondegenerate critical point of {lean}`g`. -/
 theorem isCompl_range_mfderiv_zeroSection_iff_isManifoldNondegenerateCriticalPoint
     (hg : ContMDiffAt I 𝓘(ℝ) 2 g x) (hx : x ∈ criticalPoints I g) :
     IsCompl
@@ -157,10 +164,10 @@ theorem isCompl_range_mfderiv_zeroSection_iff_isManifoldNondegenerateCriticalPoi
   exact (isManifoldNondegenerateCriticalPoint_iff_criticalHessian.1
     ((surjective_sectionLinearization_mvfderiv_iff hg hx).1 h)).2.2.injective
 
-/-- **A function is Morse exactly when the graph of its differential meets the zero section
-transversally.** A smooth function `g` is Morse exactly when, over every critical point `x` of
-`g`, where the graph of `dg` meets the zero section of the cotangent bundle, the tangent spaces
-of the zero section and of the graph of `dg` at `0_x` are complementary. -/
+/-- *A function is Morse exactly when the graph of its differential meets the zero section
+transversally.* A smooth function {lean}`g` is Morse exactly when, over every critical point $`x` of
+{lean}`g`, where the graph of $`dg` meets the zero section of the cotangent bundle, the tangent
+spaces of the zero section and of the graph of $`dg` at $`0_x` are complementary. -/
 theorem isMorse_iff_forall_mem_criticalPoints_isCompl_range_mfderiv_zeroSection
     (hg : ContMDiff I 𝓘(ℝ) ∞ g) :
     IsMorse I g ↔ ∀ x ∈ criticalPoints I g,

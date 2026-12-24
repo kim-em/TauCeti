@@ -25,13 +25,13 @@ factors $`k \in P` and strictly decreasing for the others. Suppose that the chai
 lower boundary line strictly to the left and the upper one strictly to the right: the broken orbit
 with all momenta $`0` ends to the left of its starting position, and the one with all momenta $`1`
 to the right. Let $`S_k` be generating functions of the $`F_k` over their bands
-$`W_k = \{(x, X_k(x, y)) \mid y \in [0, 1]\}`, in the convention $`y = -\partial_1 S_k(x, X)`, $`Y = \partial_2 S_k(x, X)`,
-invariant under $`(x, X) \mapsto (x + 1, X + 1)` and $`C^2` on open neighbourhoods $`U_k` of the
-bands in which the momentum $`-\partial_1 S_k` cuts out the band, and let them satisfy at the faces
-$`y_k \in \{0, 1\}` of the bands the pointwise conditions of the exit-time theorem
-{name}`TauCeti.exitTime_globalFlow_coe_eq_zero_iff`: the face identity of the second derivatives,
-and mixed second derivatives $`\partial_1 \partial_2 S_k` negative for the positive factors and positive for the
-others, no two cyclically consecutive factors being positive.
+$`W_k = \{(x, X_k(x, y)) \mid y \in [0, 1]\}`, in the convention $`y = -\partial_1 S_k(x, X)`,
+$`Y = \partial_2 S_k(x, X)`, invariant under $`(x, X) \mapsto (x + 1, X + 1)` and $`C^2` on open
+neighbourhoods $`U_k` of the bands in which the momentum $`-\partial_1 S_k` cuts out the band, and
+let them satisfy at the faces $`y_k \in \{0, 1\}` of the bands the pointwise conditions of the
+exit-time theorem {name}`TauCeti.exitTime_globalFlow_coe_eq_zero_iff`: the face identity of the
+second derivatives, and mixed second derivatives $`\partial_1 \partial_2 S_k` negative for the
+positive factors and positive for the others, no two cyclically consecutive factors being positive.
 
 This file proves that the cyclic action $`W(q) = \Sigma_k S_k(q_k, q_{k+1})`, descended to the
 diagonal quotient of the configuration space, has at least two critical points in the compact block
@@ -313,12 +313,12 @@ into themselves, whose first components are continuous, commute with the deck tr
 strictly increasing in the position, and strictly increasing in the momentum for the factors in
 {lean}`P` and strictly decreasing for the others, such that the chain displaces the lower boundary
 line strictly to the left and the upper one strictly to the right. Let $`S_k` generate $`F_k` over
-its band $`W_k = \{(x, X_k(x, y)) \mid y \in [0, 1]\}`, be invariant under $`(x, X) \mapsto (x + 1, X + 1)`
-and $`C^2` on an open neighbourhood $`U_k` of $`W_k` in which the momentum $`-\partial_1 S_k` cuts out
-$`W_k`, and let the face conditions of {name}`TauCeti.exitTime_globalFlow_coe_eq_zero_iff` hold on
-the bands, no two cyclically consecutive factors being positive. Then the cyclic action, descended
-to the diagonal quotient, has at least two critical points in the block of configurations with every
-edge in its band. -/
+its band $`W_k = \{(x, X_k(x, y)) \mid y \in [0, 1]\}`, be invariant under
+$`(x, X) \mapsto (x + 1, X + 1)` and $`C^2` on an open neighbourhood $`U_k` of $`W_k` in which the
+momentum $`-\partial_1 S_k` cuts out $`W_k`, and let the face conditions of
+{name}`TauCeti.exitTime_globalFlow_coe_eq_zero_iff` hold on the bands, no two cyclically consecutive
+factors being positive. Then the cyclic action, descended to the diagonal quotient, has at least two
+critical points in the block of configurations with every edge in its band. -/
 theorem two_le_encard_setOf_mem_and_mvfderiv_quotientCyclicAction_eq_zero :
     2 ≤ {y ∈ quotientCyclicBlock fun k : ZMod n ↦
         stripTwistCoord (F k.val) '' (Prod.snd ⁻¹' Icc 0 1) |
@@ -374,9 +374,9 @@ include hc hF hx hP hN h₀ h₁ hmaps hinjF hline₀ hline₁ hS hgen hU hWU hS
 {name}`TauCeti.two_le_encard_setOf_mem_and_mvfderiv_quotientCyclicAction_eq_zero`, the chain
 $`F_0, \ldots, F_{n-1}` has two periodic chains $`z_{k+1} = F_k(z_k)` in the strip
 $`\mathbb{R} \times [0, 1]`, with initial momenta in the open interval $`(0, 1)`, whose initial
-points are distinct points $`(x_0 \bmod 1, y_0)` of the annulus. Their initial points are fixed points
-of the composite $`F_{n-1} \circ \cdots \circ F_0` in the interior of the annulus which are not deck
-translates of each other. -/
+points are distinct points $`(x_0 \bmod 1, y_0)` of the annulus. Their initial points are fixed
+points of the composite $`F_{n-1} \circ \cdots \circ F_0` in the interior of the annulus which are
+not deck translates of each other. -/
 theorem exists_periodic_prodMap_coe_ne_and_snd_mem_Ioo :
     ∃ z z' : ZMod n → ℝ × ℝ,
       (∀ k, (z k).2 ∈ Icc (0 : ℝ) 1 ∧ F k.val (z k) = z (k + 1)) ∧

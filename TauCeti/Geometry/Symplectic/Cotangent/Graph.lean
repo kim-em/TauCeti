@@ -7,21 +7,24 @@ module
 
 public import TauCeti.Geometry.Symplectic.Cotangent.Liouville
 public import Mathlib.Analysis.Calculus.FDeriv.Symmetric
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lagrangian graphs in a cotangent space
 
-The graph of a linear map from a vector space to its dual is Lagrangian, and also isotropic, for
-the canonical cotangent symplectic form precisely when the induced bilinear pairing is symmetric
-(`TauCeti.isLagrangian_cotangent_graph_iff`, `TauCeti.isIsotropic_cotangent_graph_iff`). The
-Lagrangian criterion also holds for the continuous dual of a normed space. In particular, the graph
-of the Hessian of a twice continuously differentiable real function is Lagrangian. The derivative
-of the differential graph has this Hessian graph as its range, and the Liouville form pulls back
-to the differential of the function.
+The graph of a linear map from a vector space to its dual is Lagrangian, and also isotropic, for the
+canonical cotangent symplectic form precisely when the induced bilinear pairing is symmetric
+({forward}`TauCeti.isLagrangian_cotangent_graph_iff`,
+{forward}`TauCeti.isIsotropic_cotangent_graph_iff`). The Lagrangian criterion also holds for the
+continuous dual of a normed space. In particular, the graph of the Hessian of a twice continuously
+differentiable real function is Lagrangian. The derivative of the differential graph has this
+Hessian graph as its range, and the Liouville form pulls back to the differential of the function.
 
 The Hessian graph is the tangent-space model of the graph of the differential of a function,
 the basic exact Lagrangian in a cotangent bundle. The sign convention is that of
-`TauCeti.cotangentSymplecticForm` and `TauCeti.strongDualCotangentSymplecticForm`.
+{name}`TauCeti.cotangentSymplecticForm` and {name}`TauCeti.strongDualCotangentSymplecticForm`.
 
 The geometric criterion is standard; see McDuff--Salamon, *Introduction to Symplectic
 Topology*, Section 3.2.
@@ -77,15 +80,15 @@ theorem isLagrangian_hessian_graph {f : V → ℝ} {x : V}
   apply isLagrangian_strongDualCotangent_graph_iff.mpr
   exact hf
 
-/-- The derivative of the graph map of `df` is the graph map of the Hessian. -/
+/-- The derivative of the graph map of $`df` is the graph map of the Hessian. -/
 @[simp] theorem fderiv_cotangent_differential_graph {f : V → ℝ} {x : V}
     (hf : DifferentiableAt ℝ (fderiv ℝ f) x) :
     fderiv ℝ (fun y : V ↦ (y, fderiv ℝ f y)) x =
       (ContinuousLinearMap.id ℝ V).prod (fderiv ℝ (fderiv ℝ f) x) := by
   simpa using (differentiableAt_id.fderiv_prodMk hf)
 
-/-- The Liouville form pulls back along the graph of `df` to `df` itself: on a tangent vector
-`v`, its value is the directional derivative `dfₓ(v)`. -/
+/-- The Liouville form pulls back along the graph of $`df` to $`df` itself: on a tangent vector
+{lean}`v`, its value is the directional derivative $`df_x(v)`. -/
 theorem cotangentLiouvilleForm_differential_graph_apply
     {f : V → ℝ} {x : V} (hf : DifferentiableAt ℝ (fderiv ℝ f) x) (v : V) :
     cotangentLiouvilleForm (x, fderiv ℝ f x)

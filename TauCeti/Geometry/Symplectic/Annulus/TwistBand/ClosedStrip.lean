@@ -9,48 +9,54 @@ public import TauCeti.Geometry.Symplectic.Annulus.TwistBand
 import Mathlib.Analysis.Calculus.Deriv.MeanValue
 import Mathlib.Analysis.Calculus.Deriv.Prod
 import TauCeti.Analysis.Calculus.FDeriv.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Band generating functions of twist maps preserving area on the closed strip
 
-Let `F = (X, Y)` be a twist map of a strip `ℝ × J` over an open interval `J ⊇ [0, 1]`, `C³` there
-and mapping the line `y = 0` into itself, which preserves the area form `dx ∧ dy` only on the
-closed strip `ℝ × [0, 1]`. Such maps arise as lifts of area-preserving diffeomorphisms of the
-closed annulus `(ℝ / ℤ) × [0, 1]`, extended across the two boundary circles to an open collar by
-a smooth extension which need not preserve area outside the closed strip; for instance the twist
-factors of an area-preserving isotopy of the closed annulus
-(`TauCeti.det_fderiv_stripTwistChain`). Write `G(x, y) = (x, X(x, y))` for the twist coordinates,
-`W = G(ℝ × [0, 1])` for the closed band and `S'` for the band generating function of `F` over
-`J` (`TauCeti.stripBandGeneratingFunction`). It generates `F` on the closed strip
-(`TauCeti.isStripGenerating_stripBandGeneratingFunction` with `I = [0, 1]`), and this file adds
-the second-order information needed to treat the closed band as an isolating block.
+Let $`F = (X, Y)` be a twist map of a strip $`\mathbb{R} \times J` over an open interval
+$`J \supseteq [0, 1]`, $`C^3` there and mapping the line $`y = 0` into itself, which preserves the
+area form $`dx \land dy` only on the closed strip $`\mathbb{R} \times [0, 1]`. Such maps arise as
+lifts of area-preserving diffeomorphisms of the closed annulus
+$`(\mathbb{R} / \mathbb{Z}) \times [0, 1]`, extended across the two boundary circles to an open
+collar by a smooth extension which need not preserve area outside the closed strip; for instance the
+twist factors of an area-preserving isotopy of the closed annulus
+({name (scope := "TauCeti.Geometry.Symplectic.Annulus.TwistFactorization")}`TauCeti.det_fderiv_stripTwistChain`).
+Write $`G(x, y) = (x, X(x, y))` for the twist coordinates, $`W = G(\mathbb{R} \times [0, 1])` for
+the closed band and $`S'` for the band generating function of $`F` over $`J`
+({name}`TauCeti.stripBandGeneratingFunction`). It generates $`F` on the closed strip
+({name}`TauCeti.isStripGenerating_stripBandGeneratingFunction` with $`I = [0, 1]`), and this file
+adds the second-order information needed to treat the closed band as an isolating block.
 
-* **The Hessian on the closed band.** At every point `G(x, y)` with `y ∈ [0, 1]`, including the
-  boundary graphs `y = 0` and `y = 1`, the second derivative of `S'` is
-  `d²S'(v, w) = (X_x v₁ w₁ - v₁ w₂ - v₂ w₁ + Y_y v₂ w₂) / X_y`
-  (`TauCeti.fderiv_fderiv_stripBandGeneratingFunction_apply_of_mem_closure`). On the open strip
-  this is `TauCeti.fderiv_fderiv_stripBandGeneratingFunction_apply`; it extends to the boundary
-  because `S'` is `C²` on the open band over `J` and both sides are continuous. The general
-  statement holds over the closure of the interior of any interval `I ∋ 0` on which `F`
+* *The Hessian on the closed band.* At every point $`G(x, y)` with $`y \in [0, 1]`, including the
+  boundary graphs $`y = 0` and $`y = 1`, the second derivative of $`S'` is
+  $`d^2S'(v, w) = (X_x v_1 w_1 - v_1 w_2 - v_2 w_1 + Y_y v_2 w_2) / X_y`
+  ({forward}`TauCeti.fderiv_fderiv_stripBandGeneratingFunction_apply_of_mem_closure`). On the open
+  strip this is {name}`TauCeti.fderiv_fderiv_stripBandGeneratingFunction_apply`; it extends to the
+  boundary because $`S'` is $`C^2` on the open band over $`J` and both sides are continuous. The
+  general statement holds over the closure of the interior of any interval $`I \ni 0` on which $`F`
   preserves area. In particular the mixed derivative on the closed band is
-  `∂₁ ∂₂ S' = -1 / X_y`
-  (`TauCeti.fderiv_fderiv_stripBandGeneratingFunction_apply_zero_one_one_zero_of_mem_Icc`).
-* **An isolating neighbourhood of the closed band.** The source momentum
-  `y(z) = -∂₁ S'(z)` (`TauCeti.stripGeneratingSource`) is `y` at the point `G(x, y)` of `W`, and
-  by the Hessian formula it increases at unit rate in `y` across both boundary graphs. So there is
-  an open neighbourhood `U` of `W` inside the open band on which the source momentum lies in
-  `[0, 1]` only over `W` itself
-  (`TauCeti.exists_isOpen_superset_mem_of_stripGeneratingSource_snd_mem_Icc`). This is the
-  neighbourhood on which the generating function of a twist factor is `C²` in the isolating-block
+  $`\partial_1 \partial_2 S' = -1 / X_y`
+  ({forward}`TauCeti.fderiv_fderiv_stripBandGeneratingFunction_apply_zero_one_one_zero_of_mem_Icc`).
+* *An isolating neighbourhood of the closed band.* The source momentum $`y(z) = -\partial_1 S'(z)`
+  ({name}`TauCeti.stripGeneratingSource`) is $`y` at the point $`G(x, y)` of $`W`, and by the
+  Hessian formula it increases at unit rate in $`y` across both boundary graphs. So there is an open
+  neighbourhood $`U` of $`W` inside the open band on which the source momentum lies in $`[0, 1]`
+  only over $`W` itself
+  ({forward}`TauCeti.exists_isOpen_superset_mem_of_stripGeneratingSource_snd_mem_Icc`). This is the
+  neighbourhood on which the generating function of a twist factor is $`C^2` in the isolating-block
   hypotheses of the cyclic action, as in
-  `TauCeti.exists_periodic_prodMap_coe_ne_of_stripClosingDefect`.
-* **The faces of the closed band.** Over the closed strip the source momentum at `G(x, y)` is `y`
-  (`TauCeti.stripGeneratingSource_snd_stripTwistCoord_of_mem_Icc`). On a boundary graph
-  `X = X(x, c)` of a line `y = c`, `c ∈ [0, 1]`, which `F` maps into itself, the second derivatives
-  satisfy `B'(x) d²S'(v, (0, 1)) = -d²S'(v, (1, 0))` with `B(x) = X(x, c)`
-  (`TauCeti.deriv_mul_fderiv_fderiv_stripBandGeneratingFunction_apply_zero_one_of_mem_Icc`), the
-  face identity of the exit-time theorem `TauCeti.exitTime_globalFlow_coe_eq_zero_iff`. As for
-  the other statements of this file, `F` only needs to preserve area on the closed strip.
+  {name (scope := "TauCeti.Geometry.Symplectic.Annulus.Block.CriticalPoint")}`TauCeti.exists_periodic_prodMap_coe_ne_of_stripClosingDefect`.
+* *The faces of the closed band.* Over the closed strip the source momentum at $`G(x, y)` is $`y`
+  ({forward}`TauCeti.stripGeneratingSource_snd_stripTwistCoord_of_mem_Icc`). On a boundary graph
+  $`X = X(x, c)` of a line $`y = c`, $`c \in [0, 1]`, which $`F` maps into itself, the second
+  derivatives satisfy $`B'(x) d^2S'(v, (0, 1)) = -d^2S'(v, (1, 0))` with $`B(x) = X(x, c)`
+  ({forward}`TauCeti.deriv_mul_fderiv_fderiv_stripBandGeneratingFunction_apply_zero_one_of_mem_Icc`),
+  the face identity of the exit-time theorem
+  {name (scope := "TauCeti.Geometry.Symplectic.Annulus.Block.QuotientFlow")}`TauCeti.exitTime_globalFlow_coe_eq_zero_iff`.
+  As for the other statements of this file, $`F` only needs to preserve area on the closed strip.
 
 ## References
 
@@ -71,9 +77,9 @@ variable {F : ℝ × ℝ → ℝ × ℝ} {J : Set ℝ}
 
 /-! ### The Hessian on the closure -/
 
-/-- Where `F` is `C³` on the strip `ℝ × J` over an open interval `J ∋ 0` and twists there, the
-second derivative of the band generating function over `J`, read at the twist coordinates, is
-continuous at every point of the strip. -/
+/-- Where {lean}`F` is $`C^3` on the strip $`\mathbb{R} \times J` over an open interval $`J \ni 0`
+and twists there, the second derivative of the band generating function over {lean}`J`, read at the
+twist coordinates, is continuous at every point of the strip. -/
 private theorem continuousAt_fderiv_fderiv_stripBandGeneratingFunction_stripTwistCoord
     (hJ : IsOpen J) (hJc : J.OrdConnected) (h0 : 0 ∈ J)
     (hF : ∀ q ∈ Prod.snd ⁻¹' J, ContDiffAt ℝ 3 F q)
@@ -86,17 +92,17 @@ private theorem continuousAt_fderiv_fderiv_stripBandGeneratingFunction_stripTwis
   exact ((hS.fderiv_right (m := 1) (by norm_num)).fderiv_right (m := 0) (by norm_num)).continuousAt
     |>.comp (contDiffAt_stripTwistCoord (hF q hq)).continuousAt
 
-/-- **The Hessian of the band generating function on the closure.** On a strip `ℝ × J` over an
-open interval `J`, let `F = (X, Y)` be `C³` and twist, and let `I ⊆ J` be an interval containing
-`0` on which `F` preserves area, with `F` mapping the line `y = 0` into itself. Then at every point
-`(x, X(x, y))` of the band with `y` in the closure of the interior of `I`, such as both boundary
-lines `y = 0` and `y = 1` of `I = [0, 1]`, the second derivative of the band generating function
-`S'` over `J` is
+/-- *The Hessian of the band generating function on the closure.* On a strip $`\mathbb{R} \times J`
+over an open interval {lean}`J`, let $`F = (X, Y)` be $`C^3` and twist, and let $`I \subseteq J` be
+an interval containing $`0` on which {lean}`F` preserves area, with {lean}`F` mapping the line
+$`y = 0` into itself. Then at every point $`(x, X(x, y))` of the band with $`y` in the closure of
+the interior of {lean}`I`, such as both boundary lines $`y = 0` and $`y = 1` of $`I = [0, 1]`, the
+second derivative of the band generating function $`S'` over {lean}`J` is
 
-`d²S'(v, w) = (X_x v₁ w₁ - v₁ w₂ - v₂ w₁ + Y_y v₂ w₂) / X_y`,
+$`d^2S'(v, w) = (X_x v_1 w_1 - v_1 w_2 - v_2 w_1 + Y_y v_2 w_2) / X_y`,
 
-the derivatives of `F` being taken at `(x, y)`. In particular the mixed derivative
-`∂₁ ∂₂ S' = -1 / X_y` has the sign opposite to the twist there. -/
+the derivatives of {lean}`F` being taken at $`(x, y)`. In particular the mixed derivative
+$`\partial_1 \partial_2 S' = -1 / X_y` has the sign opposite to the twist there. -/
 theorem fderiv_fderiv_stripBandGeneratingFunction_apply_of_mem_closure (hJ : IsOpen J)
     (hJc : J.OrdConnected) {I : Set ℝ} (hIJ : I ⊆ J) (hIc : I.OrdConnected) (h0 : 0 ∈ I)
     (hF : ∀ q ∈ Prod.snd ⁻¹' J, ContDiffAt ℝ 3 F q) (hY : ∀ x, (F (x, 0)).2 = 0)
@@ -144,7 +150,7 @@ include hJ hJc h01 hF hY hdet htwist
 
 omit hF in
 /-- Over the closed strip the source momentum of the band generating function is the height:
-`y(G(x, y)) = y` for `y ∈ [0, 1]`. Here `F` need only be `C²` on the closed strip. -/
+$`y(G(x, y)) = y` for $`y \in [0, 1]`. Here {lean}`F` need only be $`C^2` on the closed strip. -/
 theorem stripGeneratingSource_snd_stripTwistCoord_of_mem_Icc
     (hF₂ : ∀ q ∈ Prod.snd ⁻¹' Icc (0 : ℝ) 1, ContDiffAt ℝ 2 F q) {p : ℝ × ℝ}
     (hp : p ∈ Prod.snd ⁻¹' Icc (0 : ℝ) 1) :
@@ -155,8 +161,8 @@ theorem stripGeneratingSource_snd_stripTwistCoord_of_mem_Icc
   rw [stripTwistCoord_apply, stripGeneratingSource_eq_of_hasFDerivAt (hgen.hasFDerivAt p hp)]
 
 omit h01 hY hdet in
-/-- Along each vertical line in the strip over `J`, the source momentum `y(G(x, t))` has
-derivative `-d²S'(G(x, t))((0, X_y), (1, 0))` in `t`. -/
+/-- Along each vertical line in the strip over {lean}`J`, the source momentum $`y(G(x, t))` has
+derivative $`-d^2S'(G(x, t))((0, X_y), (1, 0))` in {lean}`t`. -/
 private theorem hasDerivAt_stripGeneratingSource_snd_stripTwistCoord {x t : ℝ} (ht : t ∈ J)
     (h0 : 0 ∈ J) :
     HasDerivAt (fun s ↦ (stripGeneratingSource (stripBandGeneratingFunction F J
@@ -182,8 +188,8 @@ private theorem hasDerivAt_stripGeneratingSource_snd_stripTwistCoord {x t : ℝ}
   exact h
 
 omit h01 hY hdet in
-/-- The rate `-d²S'(G q)((0, X_y), (1, 0))` of the source momentum along vertical lines is
-continuous on the strip over `J`. -/
+/-- The rate $`-d^2S'(G q)((0, X_y), (1, 0))` of the source momentum along vertical lines is
+continuous on the strip over {lean}`J`. -/
 private theorem continuousAt_neg_fderiv_fderiv_stripBandGeneratingFunction_apply {q : ℝ × ℝ}
     (hq : q ∈ Prod.snd ⁻¹' J) (h0 : 0 ∈ J) :
     ContinuousAt (fun r ↦ -fderiv ℝ (fderiv ℝ (stripBandGeneratingFunction F J
@@ -197,7 +203,7 @@ private theorem continuousAt_neg_fderiv_fderiv_stripBandGeneratingFunction_apply
     htwist hq).clm_apply hv).clm_apply continuousAt_const).neg
 
 /-- On the closed strip the mixed second derivative of the band generating function is
-`∂₁ ∂₂ S' = -1 / X_y`, by the Hessian formula on the closed band. -/
+$`\partial_1 \partial_2 S' = -1 / X_y`, by the Hessian formula on the closed band. -/
 theorem fderiv_fderiv_stripBandGeneratingFunction_apply_zero_one_one_zero_of_mem_Icc
     {q : ℝ × ℝ} (hq : q ∈ Prod.snd ⁻¹' Icc (0 : ℝ) 1) :
     fderiv ℝ (fderiv ℝ (stripBandGeneratingFunction F J (stripGeneratingFunction F)))
@@ -209,7 +215,7 @@ theorem fderiv_fderiv_stripBandGeneratingFunction_apply_zero_one_one_zero_of_mem
   simp [neg_div]
 
 /-- On the closed strip the source momentum increases at unit rate along vertical lines:
-`-d²S'(G q)((0, X_y), (1, 0)) = 1`, by the Hessian formula on the closed band. -/
+$`-d^2S'(G q)((0, X_y), (1, 0)) = 1`, by the Hessian formula on the closed band. -/
 private theorem neg_fderiv_fderiv_stripBandGeneratingFunction_apply_eq_one {q : ℝ × ℝ}
     (hq : q ∈ Prod.snd ⁻¹' Icc (0 : ℝ) 1) :
     -fderiv ℝ (fderiv ℝ (stripBandGeneratingFunction F J (stripGeneratingFunction F)))
@@ -223,7 +229,7 @@ private theorem neg_fderiv_fderiv_stripBandGeneratingFunction_apply_eq_one {q : 
 
 omit h01 hY hdet in
 /-- Where the rate of the source momentum is positive along a vertical segment in the strip over
-`J`, the source momentum is strictly increasing along it. -/
+{lean}`J`, the source momentum is strictly increasing along it. -/
 private theorem strictMonoOn_stripGeneratingSource_snd_stripTwistCoord (h0 : 0 ∈ J) {x a b : ℝ}
     (hab : ∀ t ∈ Icc a b, t ∈ J ∧ 0 < -fderiv ℝ (fderiv ℝ (stripBandGeneratingFunction F J
         (stripGeneratingFunction F))) (stripTwistCoord F (x, t))
@@ -237,9 +243,9 @@ private theorem strictMonoOn_stripGeneratingSource_snd_stripTwistCoord (h0 : 0 �
     (fun t ht ↦ (hd t (interior_subset ht)).hasDerivWithinAt) fun t ht ↦ ?_
   exact (hab t (interior_subset ht)).2
 
-/-- Near every point of the closed strip, a point of the strip over `J` whose source momentum lies
-in `[0, 1]` lies in the closed strip. Below the closed strip the source momentum is negative, above
-it it exceeds `1`, because it increases strictly along short vertical segments. -/
+/-- Near every point of the closed strip, a point of the strip over {lean}`J` whose source momentum
+lies in $`[0, 1]` lies in the closed strip. Below the closed strip the source momentum is negative,
+above it it exceeds $`1`, because it increases strictly along short vertical segments. -/
 private theorem setOf_mem_imp_mem_Icc_mem_nhds {p : ℝ × ℝ}
     (hp : p ∈ Prod.snd ⁻¹' Icc (0 : ℝ) 1) :
     {q : ℝ × ℝ | q.2 ∈ J ∧ ((stripGeneratingSource (stripBandGeneratingFunction F J
@@ -287,13 +293,14 @@ private theorem setOf_mem_imp_mem_Icc_mem_nhds {p : ℝ × ℝ}
     rw [hc 1 (right_mem_Icc.2 zero_le_one)] at hlt
     exact absurd hσ.2 (not_le.2 hlt)
 
-/-- **An isolating neighbourhood of the closed band.** On a strip `ℝ × J` over an open interval
-`J ⊇ [0, 1]`, let `F` be `C³` and twist, map the line `y = 0` into itself and preserve area on
-the closed strip `ℝ × [0, 1]`. Then the closed band `W = G(ℝ × [0, 1])` of twist coordinates has
-an open neighbourhood `U` inside the open band `G(ℝ × J)` such that every point of `U` whose
-source momentum `-∂₁ S'` for the band generating function `S'` over `J` lies in `[0, 1]` belongs
-to `W`. On `U` the band generating function is `C²`
-(`TauCeti.contDiffAt_stripBandGeneratingFunction`). -/
+/-- *An isolating neighbourhood of the closed band.* On a strip $`\mathbb{R} \times J` over an open
+interval $`J \supseteq [0, 1]`, let {lean}`F` be $`C^3` and twist, map the line $`y = 0` into itself
+and preserve area on the closed strip $`\mathbb{R} \times [0, 1]`. Then the closed band
+$`W = G(\mathbb{R} \times [0, 1])` of twist coordinates has an open neighbourhood $`U` inside the
+open band $`G(\mathbb{R} \times J)` such that every point of $`U` whose source momentum
+$`-\partial_1 S'` for the band generating function $`S'` over {lean}`J` lies in $`[0, 1]` belongs to
+$`W`. On $`U` the band generating function is $`C^2`
+({name}`TauCeti.contDiffAt_stripBandGeneratingFunction`). -/
 theorem exists_isOpen_superset_mem_of_stripGeneratingSource_snd_mem_Icc :
     ∃ U : Set (ℝ × ℝ), IsOpen U ∧ stripTwistCoord F '' (Prod.snd ⁻¹' Icc 0 1) ⊆ U ∧
       U ⊆ stripTwistCoord F '' (Prod.snd ⁻¹' J) ∧
@@ -310,15 +317,15 @@ theorem exists_isOpen_superset_mem_of_stripGeneratingSource_snd_mem_Icc :
   · rintro _ ⟨q, hq, rfl⟩ hσ
     exact mem_image_of_mem _ ((interior_subset hq).2 hσ)
 
-/-- **The momenta on a face of the closed band.** On a strip `ℝ × J` over an open interval
-`J ⊇ [0, 1]`, let `F` be `C³` and twist, map the line `y = 0` into itself and preserve area on
-the closed strip `ℝ × [0, 1]`, and let it map the line `y = c` into itself for a height
-`c ∈ [0, 1]`, such as `c = 0` or `c = 1` for a lift of an annulus map. At the point `(x, B(x))` of
-the boundary graph `B(x) = X(x, c)`, the differentials of the input momentum `y = -∂₁ S'` and of
-the output momentum `Y = ∂₂ S'` of the band generating function `S'` over `J` are proportional,
-`B'(x) dY = dy`. Unlike
-`TauCeti.deriv_mul_fderiv_fderiv_stripBandGeneratingFunction_apply_zero_one`, this only asks `F`
-to preserve area on the closed strip. -/
+/-- *The momenta on a face of the closed band.* On a strip $`\mathbb{R} \times J` over an open
+interval $`J \supseteq [0, 1]`, let {lean}`F` be $`C^3` and twist, map the line $`y = 0` into itself
+and preserve area on the closed strip $`\mathbb{R} \times [0, 1]`, and let it map the line $`y = c`
+into itself for a height $`c \in [0, 1]`, such as $`c = 0` or $`c = 1` for a lift of an annulus map.
+At the point $`(x, B(x))` of the boundary graph $`B(x) = X(x, c)`, the differentials of the input
+momentum $`y = -\partial_1 S'` and of the output momentum $`Y = \partial_2 S'` of the band
+generating function $`S'` over {lean}`J` are proportional, $`B'(x) \, dY = dy`. Unlike
+{name (scope := "TauCeti.Geometry.Symplectic.Annulus.TwistBand.Face")}`TauCeti.deriv_mul_fderiv_fderiv_stripBandGeneratingFunction_apply_zero_one`,
+this only asks {lean}`F` to preserve area on the closed strip. -/
 theorem deriv_mul_fderiv_fderiv_stripBandGeneratingFunction_apply_zero_one_of_mem_Icc {c : ℝ}
     (hc : c ∈ Icc (0 : ℝ) 1) (hface : ∀ s, (F (s, c)).2 = c) (x : ℝ) (v : ℝ × ℝ) :
     deriv (fun s ↦ (F (s, c)).1) x *

@@ -13,70 +13,78 @@ import TauCeti.Geometry.Lie.Subgroup.CartanChart
 import TauCeti.Geometry.Manifold.Topology
 import TauCeti.Geometry.Symplectic.Coadjoint.Height.Perfect
 import TauCeti.Topology.Algebra.Group.Quotient.Covering
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The full flag manifold as the coadjoint orbit of a generator of the torus
 
-Let `T` be a maximal torus of a compact connected Lie group `G`, with Lie algebra `𝔤`, and let `B`
-be an `Ad`-invariant bilinear form on `𝔤` with trivial left radical, for instance an invariant
-inner product. Choose `μ` in the Lie algebra of `T` whose closed one-parameter subgroup
-`T_μ = closure {exp (t μ) | t ∈ ℝ}` is all of `T`, which holds for a dense set of `μ`
-(`TauCeti.Lie.IsTorus.dense_setOf_closedOneParameterSubgroup_eq`), in every open Weyl chamber
-(`TauCeti.Lie.IsTorus.exists_forall_pos_mul_and_closedOneParameterSubgroup_eq`). This file proves
-that the coadjoint stabilizer of the covector `B μ` is `T`
-(`IsMaximalTorus.stabilizer_coadjointRepresentation_eq_of_closedOneParameterSubgroup_eq`, in the
-namespace `TauCeti.Lie`), so that the coadjoint orbit of `B μ` is the full flag manifold `G ⧸ T`.
-In particular every maximal torus is a coadjoint stabilizer
-(`TauCeti.Lie.IsMaximalTorus.exists_stabilizer_coadjointRepresentation_eq`), and the Euler
-characteristic of `G ⧸ T`, which counts the critical points of a Morse height on that orbit, is
-positive (`TauCeti.Lie.IsMaximalTorus.eulerChar_quotient_pos`). For an element of a
-root-plane decomposition the stabilizer is `T` exactly when no root vanishes at it
-(`TauCeti.IsRootPlaneDecomposition.stabilizer_coadjointRepresentation_apply_eq_iff`); a generator
-needs no root-plane decomposition.
+Let $`T` be a maximal torus of a compact connected Lie group $`G`, with Lie algebra $`\mathfrak{g}`,
+and let $`B` be an {name}`TauCeti.Lie.Ad`-invariant bilinear form on $`\mathfrak{g}` with trivial
+left radical, for instance an invariant inner product. Choose $`\mu` in the Lie algebra of $`T`
+whose closed one-parameter subgroup $`T_{\mu} = \overline{\{\exp(t \mu) \mid t \in \mathbb{R}\}}` is
+all of $`T`, which holds for a dense set of $`\mu`
+({name}`TauCeti.Lie.IsTorus.dense_setOf_closedOneParameterSubgroup_eq`), in every open Weyl chamber
+({name (scope := "TauCeti.Geometry.Lie.Subgroup.Weyl.Chamber")}`TauCeti.Lie.IsTorus.exists_forall_pos_mul_and_closedOneParameterSubgroup_eq`).
+This file proves that the coadjoint stabilizer of the covector $`B \mu` is $`T`
+({forward (full := TauCeti.Lie.IsMaximalTorus.stabilizer_coadjointRepresentation_eq_of_closedOneParameterSubgroup_eq)}`IsMaximalTorus.stabilizer_coadjointRepresentation_eq_of_closedOneParameterSubgroup_eq`,
+in the namespace TauCeti.Lie), so that the coadjoint orbit of $`B \mu` is the full flag manifold
+$`G / T`. In particular every maximal torus is a coadjoint stabilizer
+({forward}`TauCeti.Lie.IsMaximalTorus.exists_stabilizer_coadjointRepresentation_eq`), and the Euler
+characteristic of $`G / T`, which counts the critical points of a Morse height on that orbit, is
+positive ({forward}`TauCeti.Lie.IsMaximalTorus.eulerChar_quotient_pos`). For an element of a
+root-plane decomposition the stabilizer is $`T` exactly when no root vanishes at it
+({name (scope := "TauCeti.Geometry.Lie.Subgroup.Torus.OrbitType")}`TauCeti.IsRootPlaneDecomposition.stabilizer_coadjointRepresentation_apply_eq_iff`);
+a generator needs no root-plane decomposition.
 
-The argument compares `G ⧸ T` with a coadjoint orbit, whose simple connectivity comes from Bott's
-Morse theory of heights, and it does not use the conjugacy of maximal tori. Let `C = Z_G(T)` be the
-centralizer of `T`.
+The argument compares $`G / T` with a coadjoint orbit, whose simple connectivity comes from Bott's
+Morse theory of heights, and it does not use the conjugacy of maximal tori. Let $`C = Z_G(T)` be the
+centralizer of $`T`.
 
-* **The orbit is `G ⧸ C`.** An element `g` fixes `B μ` exactly when `Ad_g μ = μ`, that is when
-  `g` commutes with every `exp (t μ)`, hence with their closure `T_μ = T`. So the coadjoint
-  stabilizer of `B μ` is `C`
-  (`TauCeti.Lie.stabilizer_coadjointRepresentation_eq_centralizer_closedOneParameterSubgroup`).
-* **`T` is open in `C`.** The Lie algebra of `C` is that of `T`
-  (`TauCeti.Lie.IsMaximalTorus.lieSubalgebraOfSubgroup_centralizer`): an element of it generates
-  with `T` a commutative subgroup whose closure is a torus containing `T`. A closed subgroup
-  containing the Lie algebra of `C` is open in `C`
-  (`TauCeti.Lie.isOpen_subgroupOf_of_lieSubalgebraOfSubgroup_le`).
-* **The covering has one sheet.** Hence the projection `G ⧸ T → G ⧸ C` is a covering map, with
-  fibre `C ⧸ T` (`Subgroup.isCoveringMap_quotientMapOfLE`). Its base is a coadjoint orbit of the
-  compact connected group `G`, and so is simply connected: a Morse height on it has only even
+* *The orbit is $`G / C`.* An element $`g` fixes $`B \mu` exactly when
+  $`\operatorname{Ad}_g \mu = \mu`, that is when $`g` commutes with every $`\exp(t(\mu))`, hence
+  with their closure $`T_{\mu} = T`. So the coadjoint stabilizer of $`B \mu` is $`C`
+  ({name}`TauCeti.Lie.stabilizer_coadjointRepresentation_eq_centralizer_closedOneParameterSubgroup`).
+* *$`T` is open in $`C`.* The Lie algebra of $`C` is that of $`T`
+  ({name}`TauCeti.Lie.IsMaximalTorus.lieSubalgebraOfSubgroup_centralizer`): an element of it
+  generates with $`T` a commutative subgroup whose closure is a torus containing $`T`. A closed
+  subgroup containing the Lie algebra of $`C` is open in $`C`
+  ({name}`TauCeti.Lie.isOpen_subgroupOf_of_lieSubalgebraOfSubgroup_le`).
+* *The covering has one sheet.* Hence the projection $`G / T \to G / C` is a covering map, with
+  fibre $`C / T` ({name}`Subgroup.isCoveringMap_quotientMapOfLE`). Its base is a coadjoint orbit of
+  the compact connected group $`G`, and so is simply connected: a Morse height on it has only even
   indices, so it is built without one-cells
-  (`Module.Dual.simplyConnectedSpace_quotient_stabilizer_coadjointRepresentation`). Its total space
-  `G ⧸ T` is path-connected. A covering of a simply connected space by a path-connected space is
-  injective, so `C = T` (`Subgroup.eq_of_isOpen_subgroupOf_of_simplyConnectedSpace`).
+  ({name}`Module.Dual.simplyConnectedSpace_quotient_stabilizer_coadjointRepresentation`). Its total
+  space $`G / T` is path-connected. A covering of a simply connected space by a path-connected space
+  is injective, so $`C = T` ({name}`Subgroup.eq_of_isOpen_subgroupOf_of_simplyConnectedSpace`).
 
-This recovers the self-centralizing property of maximal tori, which Tau Ceti also proves from
-the conjugacy of maximal tori (`TauCeti.Lie.IsMaximalTorus.centralizer_eq`, in
-`TauCeti.Geometry.Lie.Subgroup.Torus.Centralizer`), a module not imported here. Connectedness of
-`G` is needed: for `G = SO(2) × ℤ/2ℤ`, with maximal torus `T = SO(2) × {0}`, the adjoint action is
-trivial, so every covector has coadjoint stabilizer `G ≠ T`. There the orbit is a point, which is
-simply connected, but `G ⧸ T` has two points and is not path-connected.
+This recovers the self-centralizing property of maximal tori, which Tau Ceti also proves from the
+conjugacy of maximal tori
+({name (scope := "TauCeti.Geometry.Lie.Subgroup.Torus.Centralizer")}`TauCeti.Lie.IsMaximalTorus.centralizer_eq`,
+in {module -checked}`TauCeti.Geometry.Lie.Subgroup.Torus.Centralizer`), a module not imported here.
+Connectedness of $`G` is needed: for $`G = \operatorname{SO}(2) \times \mathbb{Z}/2\mathbb{Z}`, with
+maximal torus $`T = \operatorname{SO}(2) \times \{0\}`, the adjoint action is trivial, so every
+covector has coadjoint stabilizer $`G \ne T`. There the orbit is a point, which is simply connected,
+but $`G / T` has two points and is not path-connected.
 
 ## Main results
 
-In the namespace `TauCeti.Lie`:
+In the namespace TauCeti.Lie:
 
-* `IsMaximalTorus.stabilizer_coadjointRepresentation_eq_of_closedOneParameterSubgroup_eq`: for a
-  generator `μ` of the maximal torus `T`, the coadjoint stabilizer of `B μ` is `T`.
-* `IsMaximalTorus.exists_stabilizer_coadjointRepresentation_eq`: every maximal torus
-  is the coadjoint stabilizer of some covector, so `G ⧸ T` is a coadjoint orbit.
-* `IsMaximalTorus.eulerChar_quotient_pos`: the Euler characteristic of `G ⧸ T` is positive.
+* {forward (full := TauCeti.Lie.IsMaximalTorus.stabilizer_coadjointRepresentation_eq_of_closedOneParameterSubgroup_eq)}`IsMaximalTorus.stabilizer_coadjointRepresentation_eq_of_closedOneParameterSubgroup_eq`:
+  for a generator $`\mu` of the maximal torus $`T`, the coadjoint stabilizer of $`B \mu` is $`T`.
+* {forward (full := TauCeti.Lie.IsMaximalTorus.exists_stabilizer_coadjointRepresentation_eq)}`IsMaximalTorus.exists_stabilizer_coadjointRepresentation_eq`:
+  every maximal torus is the coadjoint stabilizer of some covector, so $`G / T` is a coadjoint
+  orbit.
+* {forward (full := TauCeti.Lie.IsMaximalTorus.eulerChar_quotient_pos)}`IsMaximalTorus.eulerChar_quotient_pos`:
+  the Euler characteristic of $`G / T` is positive.
 
 ## References
 
-* R. Bott, *An application of the Morse theory to the topology of Lie-groups*, Bull. Soc. Math.
+* R. Bott, _An application of the Morse theory to the topology of Lie-groups_, Bull. Soc. Math.
   France 84 (1956), 251–281.
-* T. Bröcker and T. tom Dieck, *Representations of Compact Lie Groups*, Graduate Texts in
+* T. Bröcker and T. tom Dieck, _Representations of Compact Lie Groups_, Graduate Texts in
   Mathematics 98, Springer, 1985, Chapter IV, § 1 and § 2.
 -/
 
@@ -95,11 +103,13 @@ variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensi
   {G : Type u} [TopologicalSpace G] [ChartedSpace H G] [Group G] [LieGroup I ∞ G]
   [CompactSpace G] [ConnectedSpace G]
 
-/-- **The coadjoint orbit of a generator of a maximal torus is the full flag manifold.** Let `T` be
-a maximal torus of a compact connected Lie group `G`, let `B` be an `Ad`-invariant bilinear form
-with trivial left radical on the Lie algebra, and let `μ` generate `T`, in the sense that the
-closure of `{exp (t μ) | t ∈ ℝ}` is `T`. Then the coadjoint stabilizer of `B μ` is `T`, so the
-coadjoint orbit of `B μ` is `G ⧸ T`. -/
+/-- *The coadjoint orbit of a generator of a maximal torus is the full flag manifold.* Let {lean}`T`
+be a maximal torus of a compact connected Lie group {lean}`G`, let {lean}`B` be an
+{name}`Ad`-invariant bilinear form with trivial left radical on the Lie algebra, and let {lean}`μ`
+generate {lean}`T`, in the sense that the closure of $`\{\exp(t \mu) \mid t \in \mathbb{R}\}` is
+{lean}`T`. Then the coadjoint stabilizer of {lean}`B μ` is {lean}`T`, so the coadjoint orbit of
+{lean}`B μ` is $`G / T`.
+-/
 theorem IsMaximalTorus.stabilizer_coadjointRepresentation_eq_of_closedOneParameterSubgroup_eq
     [T2Space G] [IsTopologicalGroup G] {T : Subgroup G} (hT : IsMaximalTorus T)
     {B : LinearMap.BilinForm ℝ (GroupLieAlgebra I G)}
@@ -127,10 +137,10 @@ theorem IsMaximalTorus.stabilizer_coadjointRepresentation_eq_of_closedOneParamet
   have := Module.Dual.simplyConnectedSpace_quotient_stabilizer_coadjointRepresentation (B μ)
   exact (Subgroup.eq_of_isOpen_subgroupOf_of_simplyConnectedSpace hTC hCc hopen).symm
 
-/-- **Every maximal torus is a coadjoint stabilizer.** For a maximal torus `T` of a compact
-connected Lie group `G`, some covector `ν` has coadjoint stabilizer `T`, so the full flag manifold
-`G ⧸ T` is the coadjoint orbit of `ν`. One can take `ν = B μ` for an `Ad`-invariant inner product
-`B` and a generator `μ` of `T`. -/
+/-- *Every maximal torus is a coadjoint stabilizer.* For a maximal torus {lean}`T` of a compact
+connected Lie group {lean}`G`, some covector $`\nu` has coadjoint stabilizer {lean}`T`, so the full
+flag manifold $`G / T` is the coadjoint orbit of $`\nu`. One can take $`\nu = B \mu` for an
+{name}`Ad`-invariant inner product $`B` and a generator $`\mu` of {lean}`T`. -/
 theorem IsMaximalTorus.exists_stabilizer_coadjointRepresentation_eq {T : Subgroup G}
     (hT : IsMaximalTorus T) :
     ∃ ν : Module.Dual ℝ (GroupLieAlgebra I G),
@@ -144,10 +154,10 @@ theorem IsMaximalTorus.exists_stabilizer_coadjointRepresentation_eq {T : Subgrou
 
 variable (I) in
 include I in
-/-- **The full flag manifold has positive Euler characteristic.** For a maximal torus `T` of a
-compact connected Lie group `G`, the flag manifold `G ⧸ T` is a coadjoint orbit, and the Euler
-characteristic of a coadjoint orbit counts the critical points of a Morse height. So
-`0 < χ(G ⧸ T)`. -/
+/-- *The full flag manifold has positive Euler characteristic.* For a maximal torus {lean}`T` of a
+compact connected Lie group {lean}`G`, the flag manifold $`G / T` is a coadjoint orbit, and the
+Euler characteristic of a coadjoint orbit counts the critical points of a Morse height. So
+$`0 < \chi(G / T)`. -/
 theorem IsMaximalTorus.eulerChar_quotient_pos {T : Subgroup G} (hT : IsMaximalTorus T)
     [FiniteCWType (G ⧸ T)] : 0 < eulerChar (G ⧸ T) := by
   obtain ⟨ν, rfl⟩ := hT.exists_stabilizer_coadjointRepresentation_eq (I := I)

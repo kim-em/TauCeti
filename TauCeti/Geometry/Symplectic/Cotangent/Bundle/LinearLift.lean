@@ -8,45 +8,52 @@ module
 public import TauCeti.Geometry.Manifold.Diffeomorph.Cotangent
 public import TauCeti.Geometry.Manifold.VectorBundle.Cotangent.ModelSpace
 public import TauCeti.Geometry.Symplectic.Cotangent.InnerProduct
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cotangent lifts of linear isomorphisms in global coordinates
 
-A continuous linear equivalence `g : V ≃L[ℝ] W` of real normed spaces is a diffeomorphism
-(`ContinuousLinearEquiv.toDiffeomorph`), so it has a cotangent lift `T*V → T*W`
-(`Diffeomorph.cotangent`), `(x, p) ↦ (g x, p ∘ (dg_x)⁻¹)`. The cotangent bundle of a normed space
-has the global coordinates `T*V ≃ V × V*` (`TauCeti.CotangentBundle.modelSpaceDiffeomorph`), and
-in these coordinates the cotangent lift is the linear map
+A continuous linear equivalence
+{lean}`∀ (V W : Type) [NormedAddCommGroup V] [NormedSpace ℝ V] [NormedAddCommGroup W] [NormedSpace ℝ W] (g : V ≃L[ℝ] W), True`
+of real normed spaces is a diffeomorphism ({name}`ContinuousLinearEquiv.toDiffeomorph`), so it has a
+cotangent lift $`T\cdot V \to T\cdot W` ({name}`Diffeomorph.cotangent`),
+$`(x, p) \mapsto (g x, p \circ (dg_x)^{-1})`. The cotangent bundle of a normed space has the global
+coordinates $`T\cdot V \simeq V \times V^*` ({name}`TauCeti.CotangentBundle.modelSpaceDiffeomorph`),
+and in these coordinates the cotangent lift is the linear map
 
-`(q, p) ↦ (g q, p ∘ g⁻¹)`
+$`(q, p) \mapsto (g q, p \circ g^{-1})`
 
-(`ContinuousLinearEquiv.cotangent`), since the differential of `g⁻¹` is `g⁻¹` at every point
-(`ContinuousLinearEquiv.modelSpaceDiffeomorph_cotangent_toDiffeomorph`). As diffeomorphisms,
-the cotangent lift of `g` is the linear cotangent lift conjugated by the global coordinates
-(`ContinuousLinearEquiv.toDiffeomorph_cotangent`). So the linear results on the model
-`V × V*`, such as the invariance of the Liouville form and of the canonical symplectic form under
-`ContinuousLinearEquiv.cotangent`, are the coordinate form of the corresponding results on the
-cotangent bundle.
+({name}`ContinuousLinearEquiv.cotangent`), since the differential of $`g^{-1}` is $`g^{-1}` at every
+point ({forward}`ContinuousLinearEquiv.modelSpaceDiffeomorph_cotangent_toDiffeomorph`). As
+diffeomorphisms, the cotangent lift of $`g` is the linear cotangent lift conjugated by the global
+coordinates ({forward}`ContinuousLinearEquiv.toDiffeomorph_cotangent`). So the linear results on the
+model $`V \times V^*`, such as the invariance of the Liouville form and of the canonical symplectic
+form under {name}`ContinuousLinearEquiv.cotangent`, are the coordinate form of the corresponding
+results on the cotangent bundle.
 
 Two families of linear isomorphisms have explicit lifts.
 
-* **Dilations.** Multiplication by a unit `u` of `ℝ` lifts to `(q, p) ↦ (u q, u⁻¹ p)`
-  (`ContinuousLinearEquiv.cotangent_smulLeft`,
-  `ContinuousLinearEquiv.modelSpaceDiffeomorph_cotangent_toDiffeomorph_smulLeft`): covectors are
-  rescaled by the inverse factor, so that the pairing `p(v)` of a covector with a tangent vector
-  is preserved. On the line, in the coordinates `T*ℝ ≃ ℝ × ℝ`, `(q, p) ↦ (q, p 1)`
-  (`TauCeti.CotangentBundle.lineDiffeomorph`), the lift of `x ↦ u x` is `(q, a) ↦ (u q, a / u)`
-  (`ContinuousLinearEquiv.lineDiffeomorph_cotangent_toDiffeomorph_smulLeft`).
-* **Isometries.** For finite-dimensional inner product spaces, identify the covector `p` with the
-  vector `y` such that `p = ⟪y, ·⟫` (`TauCeti.cotangentInnerEquiv`). A linear isometry
-  equivalence `R` then lifts to `(x, y) ↦ (R x, R y)`
-  (`LinearIsometryEquiv.cotangent_cotangentInnerEquiv`,
-  `LinearIsometryEquiv.cotangentInnerEquiv_symm_modelSpaceDiffeomorph_cotangent`): the lift of a
-  rotation rotates position and momentum together.
+* *Dilations.* Multiplication by a unit $`u` of $`\mathbb{R}` lifts to
+  $`(q, p) \mapsto (u q, u^{-1} p)` ({name}`ContinuousLinearEquiv.cotangent_smulLeft`,
+  {forward}`ContinuousLinearEquiv.modelSpaceDiffeomorph_cotangent_toDiffeomorph_smulLeft`):
+  covectors are rescaled by the inverse factor, so that the pairing $`p(v)` of a covector with a
+  tangent vector is preserved. On the line, in the coordinates
+  $`T\cdot\mathbb{R} \simeq \mathbb{R} \times \mathbb{R}`, $`(q, p) \mapsto (q, p 1)`
+  ({name}`TauCeti.CotangentBundle.lineDiffeomorph`), the lift of $`x \mapsto u x` is
+  $`(q, a) \mapsto (u q, a / u)`
+  ({forward}`ContinuousLinearEquiv.lineDiffeomorph_cotangent_toDiffeomorph_smulLeft`).
+* *Isometries.* For finite-dimensional inner product spaces, identify the covector $`p` with the
+  vector $`y` such that $`p = \langle y, \cdot \rangle` ({name}`TauCeti.cotangentInnerEquiv`). A
+  linear isometry equivalence $`R` then lifts to $`(x, y) \mapsto (R x, R y)`
+  ({name}`LinearIsometryEquiv.cotangent_cotangentInnerEquiv`,
+  {forward}`LinearIsometryEquiv.cotangentInnerEquiv_symm_modelSpaceDiffeomorph_cotangent`): the lift
+  of a rotation rotates position and momentum together.
 
 ## References
 
-* A. Cannas da Silva, *Lectures on Symplectic Geometry*, Lecture Notes in Mathematics 1764,
+* A. Cannas da Silva, _Lectures on Symplectic Geometry_, Lecture Notes in Mathematics 1764,
   Springer, 2001, Section 2.3 (cotangent lifts and their coordinate form).
 -/
 
@@ -62,9 +69,10 @@ namespace ContinuousLinearEquiv
 variable {V W : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [NormedAddCommGroup W]
   [NormedSpace ℝ W]
 
-/-- **The cotangent lift of a linear isomorphism in global coordinates.** In the coordinates
-`T*V ≃ V × V*` and `T*W ≃ W × W*`, the cotangent lift of a continuous linear equivalence
-`g : V ≃L[ℝ] W` is the linear cotangent lift `(q, p) ↦ (g q, p ∘ g⁻¹)`. -/
+/-- *The cotangent lift of a linear isomorphism in global coordinates.* In the coordinates
+$`T\cdot V \simeq V \times V^*` and $`T\cdot W \simeq W \times W^*`, the cotangent lift of a
+continuous linear equivalence {lean}`g : V ≃L[ℝ] W` is the linear cotangent lift
+$`(q, p) \mapsto (g q, p \circ g^{-1})`. -/
 theorem modelSpaceDiffeomorph_cotangent_toDiffeomorph (g : V ≃L[ℝ] W)
     (z : CotangentBundle 𝓘(ℝ, V) V) :
     modelSpaceDiffeomorph W (g.toDiffeomorph.cotangent z) =
@@ -80,9 +88,10 @@ theorem modelSpaceDiffeomorph_cotangent_toDiffeomorph (g : V ≃L[ℝ] W)
     rw [cotangent_apply_snd_apply, snd_modelSpaceDiffeomorph, snd_modelSpaceDiffeomorph]
     exact (Diffeomorph.cotangent_snd_apply _ z w).trans (congrArg z.snd hd)
 
-/-- **The cotangent lift of a linear isomorphism is linear.** The cotangent lift of a continuous
-linear equivalence `g : V ≃L[ℝ] W` is the linear cotangent lift `(q, p) ↦ (g q, p ∘ g⁻¹)`,
-conjugated by the global coordinates `T*V ≃ V × V*` and `T*W ≃ W × W*`. -/
+/-- *The cotangent lift of a linear isomorphism is linear.* The cotangent lift of a continuous
+linear equivalence {lean}`g : V ≃L[ℝ] W` is the linear cotangent lift
+$`(q, p) \mapsto (g q, p \circ g^{-1})`, conjugated by the global coordinates
+$`T\cdot V \simeq V \times V^*` and $`T\cdot W \simeq W \times W^*`. -/
 theorem toDiffeomorph_cotangent (g : V ≃L[ℝ] W) :
     g.toDiffeomorph.cotangent = (modelSpaceDiffeomorph V).trans
       (g.cotangent.toDiffeomorph.trans (modelSpaceDiffeomorph W).symm) :=
@@ -91,17 +100,18 @@ theorem toDiffeomorph_cotangent (g : V ≃L[ℝ] W) :
       coe_toDiffeomorph, ← modelSpaceDiffeomorph_cotangent_toDiffeomorph,
       Diffeomorph.symm_apply_apply]
 
-/-- **The cotangent lift of a dilation.** In the coordinates `T*V ≃ V × V*`, the cotangent lift of
-the dilation `x ↦ u x` by a unit `u` of `ℝ` is `(q, p) ↦ (u q, u⁻¹ p)`. -/
+/-- *The cotangent lift of a dilation.* In the coordinates $`T\cdot V \simeq V \times V^*`, the
+cotangent lift of the dilation $`x \mapsto u x` by a unit {lean}`u` of $`\mathbb{R}` is
+$`(q, p) \mapsto (u q, u^{-1} p)`. -/
 theorem modelSpaceDiffeomorph_cotangent_toDiffeomorph_smulLeft (u : ℝˣ)
     (z : CotangentBundle 𝓘(ℝ, V) V) :
     modelSpaceDiffeomorph V ((smulLeft u : V ≃L[ℝ] V).toDiffeomorph.cotangent z) =
       (u • (modelSpaceDiffeomorph V z).1, u⁻¹ • (modelSpaceDiffeomorph V z).2) := by
   rw [modelSpaceDiffeomorph_cotangent_toDiffeomorph, cotangent_smulLeft]
 
-/-- **The cotangent lift of a dilation of the line.** In the coordinates `T*ℝ ≃ ℝ × ℝ`,
-`(q, p) ↦ (q, p 1)`, the cotangent lift of `x ↦ u x` for a unit `u` of `ℝ` is
-`(q, a) ↦ (u q, a / u)`. -/
+/-- *The cotangent lift of a dilation of the line.* In the coordinates
+$`T\cdot\mathbb{R} \simeq \mathbb{R} \times \mathbb{R}`, $`(q, p) \mapsto (q, p 1)`, the cotangent
+lift of $`x \mapsto u x` for a unit {lean}`u` of $`\mathbb{R}` is $`(q, a) \mapsto (u q, a / u)`. -/
 theorem lineDiffeomorph_cotangent_toDiffeomorph_smulLeft (u : ℝˣ)
     (z : CotangentBundle 𝓘(ℝ) ℝ) :
     lineDiffeomorph ℝ ((smulLeft u : ℝ ≃L[ℝ] ℝ).toDiffeomorph.cotangent z) =
@@ -127,12 +137,12 @@ namespace LinearIsometryEquiv
 variable {V W : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
   [NormedAddCommGroup W] [InnerProductSpace ℝ W] [FiniteDimensional ℝ W]
 
-/-- **The cotangent lift of an isometry applies it to both position and momentum.** Read the
-cotangent bundles of finite-dimensional inner product spaces in the coordinates `(x, y)`, with the
-covector `p = ⟪y, ·⟫` at `x` (`TauCeti.CotangentBundle.modelSpaceDiffeomorph` followed by the
-inverse of `TauCeti.cotangentInnerEquiv`). Then the cotangent lift of a linear isometry
-equivalence `R` is `(x, y) ↦ (R x, R y)`. For a rotation of the plane, it is the same rotation of
-both factors. -/
+/-- *The cotangent lift of an isometry applies it to both position and momentum.* Read the cotangent
+bundles of finite-dimensional inner product spaces in the coordinates $`(x, y)`, with the covector
+$`p = \langle y, \cdot \rangle` at $`x` ({name}`TauCeti.CotangentBundle.modelSpaceDiffeomorph`
+followed by the inverse of {name}`TauCeti.cotangentInnerEquiv`). Then the cotangent lift of a linear
+isometry equivalence {lean}`R` is $`(x, y) \mapsto (R x, R y)`. For a rotation of the plane, it is
+the same rotation of both factors. -/
 theorem cotangentInnerEquiv_symm_modelSpaceDiffeomorph_cotangent (R : V ≃ₗᵢ[ℝ] W)
     (z : CotangentBundle 𝓘(ℝ, V) V) :
     cotangentInnerEquiv.symm

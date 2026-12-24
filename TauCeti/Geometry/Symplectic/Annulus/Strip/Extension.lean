@@ -11,24 +11,29 @@ import Mathlib.Analysis.Calculus.BumpFunction.InnerProduct
 import Mathlib.Analysis.Calculus.ContDiff.Operations
 import TauCeti.Analysis.Calculus.ContDiff.PeriodicExtension
 import TauCeti.Topology.MetricSpace.Thickening
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Periodic extensions of densities from the annulus strip
 
-The strip `ℝ × [a, b]` covers the annulus `(ℝ / ℤ) × [a, b]` under the deck translation
-`(x, y) ↦ (x + 1, y)`, and a function on the annulus is a function on the strip which is
-`1`-periodic in `x`. A function `Cⁿ` on the closed strip and `1`-periodic in `x` there is the
-restriction of a function `Cⁿ` on the plane and `1`-periodic in `x` everywhere
-(`TauCeti.exists_contDiff_periodic_eqOn_univ_prod_Icc`).
+The strip $`\mathbb{R} \times [a, b]` covers the annulus $`(\mathbb{R} / \mathbb{Z}) \times [a, b]`
+under the deck translation $`(x, y) \mapsto (x + 1, y)`, and a function on the annulus is a function
+on the strip which is $`1`-periodic in $`x`. A function $`C^n` on the closed strip and $`1`-periodic
+in $`x` there is the restriction of a function $`C^n` on the plane and $`1`-periodic in $`x`
+everywhere ({name}`TauCeti.exists_contDiff_periodic_eqOn_univ_prod_Icc`).
 
-This file adds a positive lower bound. A density `ρ` which is moreover positive on the strip
-`ℝ × [0, 1]` extends to a density `Cⁿ` on the plane, `1`-periodic in `x`, and bounded below by a
-positive constant (`TauCeti.exists_contDiff_periodic_le_eqOn_univ_prod_Icc`): a periodic extension
-is bounded below on a band `ℝ × (-δ, 1 + δ)` by compactness
-(`TauCeti.IsCompact.exists_pos_forall_le_of_periodic`), and a bump function of the height,
-equal to `1` on `[0, 1]` and supported in the band, interpolates between it and the constant `1`.
-So `ρ dx ∧ dy` extends to a positive area form on the whole cylinder `(ℝ / ℤ) × ℝ` whose vertical
-integrals diverge, as the density normalization of the whole plane needs.
+This file adds a positive lower bound. A density $`\rho` which is moreover positive on the strip
+$`\mathbb{R} \times [0, 1]` extends to a density $`C^n` on the plane, $`1`-periodic in $`x`, and
+bounded below by a positive constant
+({forward}`TauCeti.exists_contDiff_periodic_le_eqOn_univ_prod_Icc`): a periodic extension is bounded
+below on a band $`\mathbb{R} \times (-\delta, 1 + \delta)` by compactness
+({name (scope := "TauCeti.Topology.MetricSpace.Thickening")}`TauCeti.IsCompact.exists_pos_forall_le_of_periodic`),
+and a bump function of the height, equal to $`1` on $`[0, 1]` and supported in the band,
+interpolates between it and the constant $`1`. So $`\rho dx \land dy` extends to a positive area
+form on the whole cylinder $`(\mathbb{R} / \mathbb{Z}) \times \mathbb{R}` whose vertical integrals
+diverge, as the density normalization of the whole plane needs.
 -/
 
 public section
@@ -39,9 +44,9 @@ open Function Set Metric
 
 namespace TauCeti
 
-/-- **Periodic densities bounded below.** A density `Cⁿ`, `1`-periodic in `x` and positive on the
-closed strip `ℝ × [0, 1]` is the restriction of a density `Cⁿ` on the whole plane, `1`-periodic in
-`x` everywhere and bounded below by a positive constant. -/
+/-- *Periodic densities bounded below.* A density $`C^n`, $`1`-periodic in $`x` and positive on the
+closed strip $`\mathbb{R} \times [0, 1]` is the restriction of a density $`C^n` on the whole plane,
+$`1`-periodic in $`x` everywhere and bounded below by a positive constant. -/
 theorem exists_contDiff_periodic_le_eqOn_univ_prod_Icc {n : ℕ∞} {ρ : ℝ × ℝ → ℝ}
     (hρ : ContDiffOn ℝ n ρ (univ ×ˢ Icc 0 1))
     (hper : ∀ x, ∀ y ∈ Icc (0 : ℝ) 1, ρ (x + 1, y) = ρ (x, y))

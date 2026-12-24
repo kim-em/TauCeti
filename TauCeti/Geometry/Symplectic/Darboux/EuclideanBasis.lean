@@ -11,58 +11,77 @@ public import TauCeti.Geometry.Symplectic.Standard.Compatible
 
 import Mathlib.Topology.Algebra.Module.FiniteDimension
 import TauCeti.LinearAlgebra.BilinearForm.SymplecticBasis
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Symplectic coordinate equivalences to standard Euclidean space
 
-Given a real vector space `V` equipped with a basis indexed by `ι ⊕ ι` (in the `Matrix.J` block
-convention) or by `Fin n × Fin 2` (in the interleaved Darboux convention of
-`TauCeti.SymplecticForm.IsDarbouxBasis`), this file constructs the coordinate isomorphism from `V`
-to the doubled Euclidean model `EuclideanSpace ℝ ι × EuclideanSpace ℝ ι` carrying `b (inr a)` (or
-`b (i, 0)`) to `(EuclideanSpace.single a 1, 0)` and `b (inl a)` (or `b (i, 1)`) to
-`(0, EuclideanSpace.single a 1)`.
+Given a real vector space $`V` equipped with a basis indexed by $`\iota \oplus \iota` (in the
+{name}`Matrix.J` block convention) or by {forward_lean}`Fin n × Fin 2` (in the interleaved Darboux
+convention of {name}`TauCeti.SymplecticForm.IsDarbouxBasis`), this file constructs the coordinate
+isomorphism from $`V` to the doubled Euclidean model
+{forward_lean}`EuclideanSpace ℝ ι × EuclideanSpace ℝ ι` carrying $`b(\operatorname{inr}(a))` (or
+$`b(i, 0)`) to $`(\operatorname{single}(a, 1), 0)` and $`b(\operatorname{inl}(a))` (or $`b(i, 1)`)
+to $`(0, \operatorname{single}(a, 1))`.
 
-Because both `Matrix.J` (`ω (b (inr a)) (b (inl a)) = 1`) and `TauCeti.stdSymplecticForm`
-(`ω₀ ((single a 1, 0), (0, single a 1)) = 1`) give `+1` to that ordered pair, this coordinate
-equivalence is a linear symplectomorphism from `(V, ω)` to
-`(EuclideanSpace ℝ ι × EuclideanSpace ℝ ι, stdSymplecticForm)` if and only if the matrix of `ω` in
-`b` is `Matrix.J` (respectively, `b` is a Darboux basis of `ω`).
+Because both {name}`Matrix.J` ($`\omega(b(\operatorname{inr}(a)), b(\operatorname{inl}(a))) = 1`)
+and {name}`TauCeti.stdSymplecticForm`
+($`\omega_0((\operatorname{single}(a, 1), 0), (0, \operatorname{single}(a, 1))) = 1`) give $`+1` to
+that ordered pair, this coordinate equivalence is a linear symplectomorphism from $`(V, \omega)` to
+({forward_lean}`EuclideanSpace ℝ ι × EuclideanSpace ℝ ι`, {name}`TauCeti.stdSymplecticForm`) if and
+only if the matrix of $`\omega` in $`b` is {name}`Matrix.J` (respectively, $`b` is a Darboux basis
+of $`\omega`).
 
-On a normed space `V`, finite-dimensionality is automatic from the finite basis, upgrading both
+On a normed space $`V`, finite-dimensionality is automatic from the finite basis, upgrading both
 equivalences to continuous linear equivalences. Combined with
-`LinearMap.BilinForm.IsAlt.exists_basis_apply_eq_J_inl_zero_eq`, any nonzero vector in a
-finite-dimensional symplectic vector space can be sent to either `(0, EuclideanSpace.single 0 1)` or
-`(EuclideanSpace.single 0 1, 0)` by a continuous-linear symplectomorphism onto the standard
+{name}`LinearMap.BilinForm.IsAlt.exists_basis_apply_eq_J_inl_zero_eq`, any nonzero vector in a
+finite-dimensional symplectic vector space can be sent to either $`(0, \operatorname{single}(0, 1))`
+or $`(\operatorname{single}(0, 1), 0)` by a continuous-linear symplectomorphism onto the standard
 Euclidean model.
 
 ## Main declarations
 
-* `TauCeti.stdSymplecticBasis`: the standard `ι ⊕ ι`-indexed basis of
-  `EuclideanSpace ℝ ι × EuclideanSpace ℝ ι` in which `stdSymplecticForm` has matrix `Matrix.J`.
-* `TauCeti.stdDarbouxBasis`: the standard `Fin n × Fin 2`-indexed Darboux basis of
-  `EuclideanSpace ℝ (Fin n) × EuclideanSpace ℝ (Fin n)`.
-* `TauCeti.stdDarbouxBasisReal`: the standard basis `((1, 0), (0, 1))` of the plane `ℝ × ℝ`,
-  a Darboux basis of `stdSymplecticForm` with one plane.
-* `TauCeti.fact_finrank_euclideanSpace_prod`: the instance recording that
-  `EuclideanSpace ℝ ι × EuclideanSpace ℝ ι` has dimension `2 * Fintype.card ι`.
-* `Module.Basis.euclideanBasisEquiv` /
-  `Module.Basis.euclideanBasisContinuousLinearEquiv`: coordinate isomorphism from an
-  `ι ⊕ ι`-indexed basis to `EuclideanSpace ℝ ι × EuclideanSpace ℝ ι`.
-* `Module.Basis.darbouxBasisEquiv` /
-  `Module.Basis.darbouxBasisContinuousLinearEquiv`: coordinate isomorphism from a
-  `Fin n × Fin 2`-indexed basis to `EuclideanSpace ℝ (Fin n) × EuclideanSpace ℝ (Fin n)`.
-* `TauCeti.SymplecticForm.isSymplectomorphism_euclideanBasisEquiv_iff` and
-  `TauCeti.SymplecticForm.isSymplectomorphism_darbouxBasisEquiv_iff`: necessary and sufficient
-  conditions for these coordinate maps to intertwine `ω` with `stdSymplecticForm`.
-* `TauCeti.SymplecticForm.exists_isSymplectomorphism_stdSymplecticForm`,
-  `TauCeti.SymplecticForm.exists_continuousLinearEquiv_stdSymplecticForm`, and their fixed-dimension
-  and vector-straightening variants (`_of_finrank_eq`, `_apply_eq_snd_single`,
-  `_apply_eq_fst_single`): linear and continuous-linear symplectomorphisms onto the standard
+* {forward}`TauCeti.stdSymplecticBasis`: the standard $`\iota \oplus \iota`-indexed basis of
+  {forward_lean}`EuclideanSpace ℝ ι × EuclideanSpace ℝ ι` in which
+  {name (full := TauCeti.stdSymplecticForm)}`stdSymplecticForm` has matrix {name}`Matrix.J`.
+* {forward}`TauCeti.stdDarbouxBasis`: the standard {forward_lean}`Fin n × Fin 2`-indexed Darboux
+  basis of {forward_lean}`EuclideanSpace ℝ (Fin n) × EuclideanSpace ℝ (Fin n)`.
+* {forward}`TauCeti.stdDarbouxBasisReal`: the standard basis $`((1, 0), (0, 1))` of the plane
+  $`\mathbb{R} \times \mathbb{R}`, a Darboux basis of
+  {name (full := TauCeti.stdSymplecticForm)}`stdSymplecticForm` with one plane.
+* {forward}`TauCeti.fact_finrank_euclideanSpace_prod`: the instance recording that
+  {forward_lean}`EuclideanSpace ℝ ι × EuclideanSpace ℝ ι` has dimension $`2 \cdot |\iota|`.
+* {forward}`Module.Basis.euclideanBasisEquiv` /
+  {forward}`Module.Basis.euclideanBasisContinuousLinearEquiv`: coordinate isomorphism from an
+  $`\iota \oplus \iota`-indexed basis to {forward_lean}`EuclideanSpace ℝ ι × EuclideanSpace ℝ ι`.
+* {forward}`Module.Basis.darbouxBasisEquiv` /
+  {forward}`Module.Basis.darbouxBasisContinuousLinearEquiv`: coordinate isomorphism from a
+  {forward_lean}`Fin n × Fin 2`-indexed basis to
+  {forward_lean}`EuclideanSpace ℝ (Fin n) × EuclideanSpace ℝ (Fin n)`.
+* {forward}`TauCeti.SymplecticForm.isSymplectomorphism_euclideanBasisEquiv_iff` and
+  {forward}`TauCeti.SymplecticForm.isSymplectomorphism_darbouxBasisEquiv_iff`: necessary and
+  sufficient conditions for these coordinate maps to intertwine $`\omega` with
+  {name (full := TauCeti.stdSymplecticForm)}`stdSymplecticForm`.
+* {forward}`TauCeti.SymplecticForm.exists_isSymplectomorphism_stdSymplecticForm`,
+  {forward}`TauCeti.SymplecticForm.exists_continuousLinearEquiv_stdSymplecticForm`, and their
+  fixed-dimension variants
+  {forward (full := TauCeti.SymplecticForm.exists_isSymplectomorphism_stdSymplecticForm_of_finrank_eq)}`exists_isSymplectomorphism_stdSymplecticForm_of_finrank_eq`
+  and
+  {forward (full := TauCeti.SymplecticForm.exists_continuousLinearEquiv_stdSymplecticForm_of_finrank_eq)}`exists_continuousLinearEquiv_stdSymplecticForm_of_finrank_eq`
+  and vector-straightening variants
+  {forward (full := TauCeti.SymplecticForm.exists_isSymplectomorphism_stdSymplecticForm_apply_eq_snd_single)}`exists_isSymplectomorphism_stdSymplecticForm_apply_eq_snd_single`,
+  {forward (full := TauCeti.SymplecticForm.exists_isSymplectomorphism_stdSymplecticForm_apply_eq_fst_single)}`exists_isSymplectomorphism_stdSymplecticForm_apply_eq_fst_single`,
+  {forward (full := TauCeti.SymplecticForm.exists_continuousLinearEquiv_stdSymplecticForm_apply_eq_snd_single)}`exists_continuousLinearEquiv_stdSymplecticForm_apply_eq_snd_single`
+  and
+  {forward (full := TauCeti.SymplecticForm.exists_continuousLinearEquiv_stdSymplecticForm_apply_eq_fst_single)}`exists_continuousLinearEquiv_stdSymplecticForm_apply_eq_fst_single`:
+  linear and continuous-linear symplectomorphisms onto the standard
   Euclidean model, optionally straightening a prescribed nonzero vector.
 
 ## References
 
-* D. McDuff and D. Salamon, *Introduction to Symplectic Topology*, 3rd ed., Oxford, 2017,
+* D. McDuff and D. Salamon, _Introduction to Symplectic Topology_, 3rd ed., Oxford, 2017,
   Sections 2.1 and 3.2.
 -/
 
@@ -77,17 +96,18 @@ section StandardBasis
 
 variable {ι : Type*} [Fintype ι]
 
-/-- The standard `ι ⊕ ι`-indexed basis of `EuclideanSpace ℝ ι × EuclideanSpace ℝ ι` adapted to
-`Matrix.J`: `Sum.inr a` maps to `(single a 1, 0)` in the first factor and `Sum.inl a` maps to
-`(0, single a 1)` in the second factor. -/
+/-- The standard $`\iota \oplus \iota`-indexed basis of
+{lean}`EuclideanSpace ℝ ι × EuclideanSpace ℝ ι` adapted to {name}`Matrix.J`:
+{forward_lean}`Sum.inr a` maps to $`(\operatorname{single}(a, 1), 0)` in the first factor and
+{forward_lean}`Sum.inl a` maps to $`(0, \operatorname{single}(a, 1))` in the second factor. -/
 noncomputable def stdSymplecticBasis (ι : Type*) [Fintype ι] :
     Basis (ι ⊕ ι) ℝ (EuclideanSpace ℝ ι × EuclideanSpace ℝ ι) :=
   ((EuclideanSpace.basisFun ι ℝ).toBasis.prod (EuclideanSpace.basisFun ι ℝ).toBasis).reindex
     (Equiv.sumComm ι ι)
 
 variable (ι) in
-/-- `stdSymplecticBasis ι` is the product of two copies of the standard basis of
-`EuclideanSpace ℝ ι`, with the two summands of the index swapped. -/
+/-- {lean}`stdSymplecticBasis ι` is the product of two copies of the standard basis of
+{lean}`EuclideanSpace ℝ ι`, with the two summands of the index swapped. -/
 theorem stdSymplecticBasis_def :
     stdSymplecticBasis ι =
       ((EuclideanSpace.basisFun ι ℝ).toBasis.prod (EuclideanSpace.basisFun ι ℝ).toBasis).reindex
@@ -114,7 +134,8 @@ theorem stdSymplecticBasis_repr_inl (u : EuclideanSpace ℝ ι × EuclideanSpace
     (stdSymplecticBasis ι).repr u (Sum.inl a) = u.2 a := by
   simp [stdSymplecticBasis]
 
-/-- In `stdSymplecticBasis ι`, the matrix of `stdSymplecticForm` is `Matrix.J ι ℝ`. -/
+/-- In {lean}`stdSymplecticBasis ι`, the matrix of {name}`stdSymplecticForm` is
+{lean}`Matrix.J ι ℝ`. -/
 @[simp]
 theorem toMatrix_stdSymplecticBasis [DecidableEq ι] :
     LinearMap.BilinForm.toMatrix (stdSymplecticBasis ι)
@@ -123,9 +144,9 @@ theorem toMatrix_stdSymplecticBasis [DecidableEq ι] :
     simp [LinearMap.BilinForm.toMatrix_apply, Matrix.J, stdSymplecticForm_apply,
       EuclideanSpace.inner_single_left, PiLp.single_apply, Matrix.one_apply, eq_comm]
 
-/-- The standard `Fin n × Fin 2`-indexed Darboux basis of
-`EuclideanSpace ℝ (Fin n) × EuclideanSpace ℝ (Fin n)`, sending `(i, 0)` to `(single i 1, 0)` and
-`(i, 1)` to `(0, single i 1)`. -/
+/-- The standard {lean}`Fin n × Fin 2`-indexed Darboux basis of
+{lean}`EuclideanSpace ℝ (Fin n) × EuclideanSpace ℝ (Fin n)`, sending $`(i, 0)` to
+$`(\operatorname{single}(i, 1), 0)` and $`(i, 1)` to $`(0, \operatorname{single}(i, 1))`. -/
 noncomputable def stdDarbouxBasis (n : ℕ) :
     Basis (Fin n × Fin 2) ℝ (EuclideanSpace ℝ (Fin n) × EuclideanSpace ℝ (Fin n)) :=
   (stdSymplecticBasis (Fin n)).reindex (SymplecticForm.darbouxIndexEquiv (Fin n)).symm
@@ -152,14 +173,14 @@ theorem stdDarbouxBasis_repr_one {n : ℕ}
     (stdDarbouxBasis n).repr u (i, 1) = u.2 i := by
   simp [stdDarbouxBasis]
 
-/-- `stdDarbouxBasis n` is a Darboux basis of `stdSymplecticForm` on
-`EuclideanSpace ℝ (Fin n) × EuclideanSpace ℝ (Fin n)`. -/
+/-- {lean}`stdDarbouxBasis n` is a Darboux basis of {name}`stdSymplecticForm` on
+{lean}`EuclideanSpace ℝ (Fin n) × EuclideanSpace ℝ (Fin n)`. -/
 theorem isDarbouxBasis_stdDarbouxBasis (n : ℕ) :
     (stdSymplecticForm (V := EuclideanSpace ℝ (Fin n))).IsDarbouxBasis (stdDarbouxBasis n) :=
   SymplecticForm.isDarbouxBasis_reindex_symm_iff.2 toMatrix_stdSymplecticBasis
 
-/-- The standard basis `(∂_q, ∂_p) = ((1, 0), (0, 1))` of the plane `ℝ × ℝ`, indexed as a Darboux
-basis with one plane. -/
+/-- The standard basis $`(\partial_q, \partial_p) = ((1, 0), (0, 1))` of the plane
+$`\mathbb{R} \times \mathbb{R}`, indexed as a Darboux basis with one plane. -/
 noncomputable def stdDarbouxBasisReal : Basis (Fin 1 × Fin 2) ℝ (ℝ × ℝ) :=
   (Basis.finTwoProd ℝ).reindex (Equiv.uniqueProd (Fin 2) (Fin 1)).symm
 
@@ -181,15 +202,16 @@ theorem stdDarbouxBasisReal_repr_one (u : ℝ × ℝ) (i : Fin 1) :
     stdDarbouxBasisReal.repr u (i, 1) = u.2 := by
   simp [stdDarbouxBasisReal]
 
-/-- `stdDarbouxBasisReal` is a Darboux basis of the area form `dq ∧ dp` on `ℝ × ℝ`. -/
+/-- {name}`stdDarbouxBasisReal` is a Darboux basis of the area form $`dq \land dp` on
+$`\mathbb{R} \times \mathbb{R}`. -/
 theorem isDarbouxBasis_stdDarbouxBasisReal :
     (stdSymplecticForm (V := ℝ)).IsDarbouxBasis stdDarbouxBasisReal where
   apply_fst_fst i j := by simp
   apply_snd_snd i j := by simp
   apply_fst_snd i j := by simp [Subsingleton.elim i j]
 
-/-- `EuclideanSpace ℝ ι × EuclideanSpace ℝ ι` has dimension `2 * |ι|`, so it is a model space for
-symplectic manifolds of dimension `2 * |ι|`. -/
+/-- {lean}`EuclideanSpace ℝ ι × EuclideanSpace ℝ ι` has dimension $`2 \cdot |\iota|`, so it is a
+model space for symplectic manifolds of dimension $`2 \cdot |\iota|`. -/
 instance fact_finrank_euclideanSpace_prod :
     Fact (finrank ℝ (EuclideanSpace ℝ ι × EuclideanSpace ℝ ι) = 2 * Fintype.card ι) :=
   ⟨by rw [finrank_prod, finrank_euclideanSpace, two_mul]⟩
@@ -206,9 +228,10 @@ section Linear
 
 variable {V : Type*} [AddCommGroup V] [Module ℝ V]
 
-/-- The linear coordinate equivalence from an `ι ⊕ ι`-indexed basis `b` of `V` to
-`EuclideanSpace ℝ ι × EuclideanSpace ℝ ι` sending `b (Sum.inr a)` to `(single a 1, 0)` and
-`b (Sum.inl a)` to `(0, single a 1)`. -/
+/-- The linear coordinate equivalence from an $`\iota \oplus \iota`-indexed basis {lean}`b` of
+{lean}`V` to {lean}`EuclideanSpace ℝ ι × EuclideanSpace ℝ ι` sending $`b(\operatorname{inr}(a))` to
+$`(\operatorname{single}(a, 1), 0)` and $`b(\operatorname{inl}(a))` to
+$`(0, \operatorname{single}(a, 1))`. -/
 noncomputable def euclideanBasisEquiv {ι : Type*} [Fintype ι] (b : Basis (ι ⊕ ι) ℝ V) :
     V ≃ₗ[ℝ] EuclideanSpace ℝ ι × EuclideanSpace ℝ ι :=
   b.equiv (stdSymplecticBasis ι) (Equiv.refl (ι ⊕ ι))
@@ -241,8 +264,8 @@ theorem euclideanBasisEquiv_snd_apply {ι : Type*} [Fintype ι] (b : Basis (ι �
     (v : V) (a : ι) : (b.euclideanBasisEquiv v).2 a = b.repr v (Sum.inl a) := by
   rw [← stdSymplecticBasis_repr_inl, stdSymplecticBasis_repr_euclideanBasisEquiv]
 
-/-- The inverse of `b.euclideanBasisEquiv` expands `(q, p)` as
-`∑ a, q a • b (inr a) + ∑ a, p a • b (inl a)`. -/
+/-- The inverse of {lean}`b.euclideanBasisEquiv` expands $`(q, p)` as
+$`\sum_a q(a) \cdot b(\operatorname{inr}(a)) + \sum_a p(a) \cdot b(\operatorname{inl}(a))`. -/
 theorem euclideanBasisEquiv_symm_apply {ι : Type*} [Fintype ι] (b : Basis (ι ⊕ ι) ℝ V)
     (u : EuclideanSpace ℝ ι × EuclideanSpace ℝ ι) :
     b.euclideanBasisEquiv.symm u =
@@ -252,15 +275,15 @@ theorem euclideanBasisEquiv_symm_apply {ι : Type*} [Fintype ι] (b : Basis (ι 
   refine hm.trans ?_
   congr 1 <;> refine Finset.sum_congr rfl fun a _ ↦ ?_ <;> simp [euclideanBasisEquiv]
 
-/-- The linear coordinate equivalence from a `Fin n × Fin 2`-indexed basis `b` of `V` to
-`EuclideanSpace ℝ (Fin n) × EuclideanSpace ℝ (Fin n)` sending `b (i, 0)` to `(single i 1, 0)` and
-`b (i, 1)` to `(0, single i 1)`. -/
+/-- The linear coordinate equivalence from a {lean}`Fin n × Fin 2`-indexed basis {lean}`b` of
+{lean}`V` to {lean}`EuclideanSpace ℝ (Fin n) × EuclideanSpace ℝ (Fin n)` sending $`b(i, 0)` to
+$`(\operatorname{single}(i, 1), 0)` and $`b(i, 1)` to $`(0, \operatorname{single}(i, 1))`. -/
 noncomputable def darbouxBasisEquiv {n : ℕ} (b : Basis (Fin n × Fin 2) ℝ V) :
     V ≃ₗ[ℝ] EuclideanSpace ℝ (Fin n) × EuclideanSpace ℝ (Fin n) :=
   b.equiv (stdDarbouxBasis n) (Equiv.refl (Fin n × Fin 2))
 
-/-- `b.darbouxBasisEquiv` agrees with `euclideanBasisEquiv` applied to `b` relabelled by
-`SymplecticForm.darbouxIndexEquiv (Fin n)`. -/
+/-- {lean}`b.darbouxBasisEquiv` agrees with {name}`euclideanBasisEquiv` applied to {lean}`b`
+relabelled by {lean}`SymplecticForm.darbouxIndexEquiv (Fin n)`. -/
 theorem darbouxBasisEquiv_eq_euclideanBasisEquiv_reindex {n : ℕ} (b : Basis (Fin n × Fin 2) ℝ V) :
     b.darbouxBasisEquiv =
       (b.reindex (SymplecticForm.darbouxIndexEquiv (Fin n))).euclideanBasisEquiv := by
@@ -293,8 +316,8 @@ theorem darbouxBasisEquiv_snd_apply {n : ℕ} (b : Basis (Fin n × Fin 2) ℝ V)
   rw [darbouxBasisEquiv_eq_euclideanBasisEquiv_reindex, euclideanBasisEquiv_snd_apply]
   simp
 
-/-- The inverse of `b.darbouxBasisEquiv` expands `(q, p)` as
-`∑ i, q i • b (i, 0) + ∑ i, p i • b (i, 1)`. -/
+/-- The inverse of {lean}`b.darbouxBasisEquiv` expands $`(q, p)` as
+$`\sum_i q(i) \cdot b(i, 0) + \sum_i p(i) \cdot b(i, 1)`. -/
 theorem darbouxBasisEquiv_symm_apply {n : ℕ} (b : Basis (Fin n × Fin 2) ℝ V)
     (u : EuclideanSpace ℝ (Fin n) × EuclideanSpace ℝ (Fin n)) :
     b.darbouxBasisEquiv.symm u =
@@ -308,9 +331,9 @@ section Normed
 
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
 
-/-- The continuous-linear coordinate equivalence from an `ι ⊕ ι`-indexed basis `b` of a real
-normed space `V` to `EuclideanSpace ℝ ι × EuclideanSpace ℝ ι`. Finite-dimensionality of `V` is
-inferred from the finite basis `b`. -/
+/-- The continuous-linear coordinate equivalence from an $`\iota \oplus \iota`-indexed basis
+{lean}`b` of a real normed space {lean}`V` to {lean}`EuclideanSpace ℝ ι × EuclideanSpace ℝ ι`.
+Finite-dimensionality of {lean}`V` is inferred from the finite basis {lean}`b`. -/
 noncomputable def euclideanBasisContinuousLinearEquiv {ι : Type*} [Fintype ι]
     (b : Basis (ι ⊕ ι) ℝ V) : V ≃L[ℝ] EuclideanSpace ℝ ι × EuclideanSpace ℝ ι :=
   haveI : FiniteDimensional ℝ V := Module.Finite.of_basis b
@@ -334,8 +357,9 @@ theorem coe_euclideanBasisContinuousLinearEquiv_symm {ι : Type*} [Fintype ι]
     ⇑b.euclideanBasisContinuousLinearEquiv.symm = ⇑b.euclideanBasisEquiv.symm := by
   rfl
 
-/-- The continuous-linear coordinate equivalence from a `Fin n × Fin 2`-indexed basis `b` of a
-real normed space `V` to `EuclideanSpace ℝ (Fin n) × EuclideanSpace ℝ (Fin n)`. -/
+/-- The continuous-linear coordinate equivalence from a {lean}`Fin n × Fin 2`-indexed basis
+{lean}`b` of a real normed space {lean}`V` to
+{lean}`EuclideanSpace ℝ (Fin n) × EuclideanSpace ℝ (Fin n)`. -/
 noncomputable def darbouxBasisContinuousLinearEquiv {n : ℕ} (b : Basis (Fin n × Fin 2) ℝ V) :
     V ≃L[ℝ] EuclideanSpace ℝ (Fin n) × EuclideanSpace ℝ (Fin n) :=
   haveI : FiniteDimensional ℝ V := Module.Finite.of_basis b
@@ -366,8 +390,8 @@ section Linear
 
 variable {V : Type*} [AddCommGroup V] [Module ℝ V]
 
-/-- `b.euclideanBasisEquiv` is a symplectomorphism from `ω` to `stdSymplecticForm` if and only if
-the matrix of `ω` in `b` is `Matrix.J ι ℝ`. -/
+/-- {lean}`b.euclideanBasisEquiv` is a symplectomorphism from {lean}`ω` to {name}`stdSymplecticForm`
+if and only if the matrix of {lean}`ω` in {lean}`b` is {lean}`Matrix.J ι ℝ`. -/
 theorem isSymplectomorphism_euclideanBasisEquiv_iff {ι : Type*} [Fintype ι] [DecidableEq ι]
     {ω : SymplecticForm V} {b : Basis (ι ⊕ ι) ℝ V} :
     IsSymplectomorphism ω (stdSymplecticForm (V := EuclideanSpace ℝ ι)) b.euclideanBasisEquiv ↔
@@ -395,8 +419,8 @@ theorem isSymplectomorphism_euclideanBasisEquiv_iff {ι : Type*} [Fintype ι] [D
       b.ext fun x ↦ b.ext fun y ↦ hxy x y
     exact LinearMap.congr_fun₂ hl u w
 
-/-- `b.darbouxBasisEquiv` is a symplectomorphism from `ω` to `stdSymplecticForm` if and only if
-`b` is a Darboux basis of `ω`. -/
+/-- {lean}`b.darbouxBasisEquiv` is a symplectomorphism from {lean}`ω` to {name}`stdSymplecticForm`
+if and only if {lean}`b` is a Darboux basis of {lean}`ω`. -/
 theorem isSymplectomorphism_darbouxBasisEquiv_iff {n : ℕ} {ω : SymplecticForm V}
     {b : Basis (Fin n × Fin 2) ℝ V} :
     IsSymplectomorphism ω (stdSymplecticForm (V := EuclideanSpace ℝ (Fin n)))
@@ -405,22 +429,23 @@ theorem isSymplectomorphism_darbouxBasisEquiv_iff {n : ℕ} {ω : SymplecticForm
     isSymplectomorphism_euclideanBasisEquiv_iff, isDarbouxBasis_iff_toMatrix_reindex]
 
 /-- The coordinate equivalence of a Darboux basis is a linear symplectomorphism onto
-`stdSymplecticForm`. -/
+{name}`stdSymplecticForm`. -/
 theorem IsDarbouxBasis.isSymplectomorphism_darbouxBasisEquiv {n : ℕ} {ω : SymplecticForm V}
     {b : Basis (Fin n × Fin 2) ℝ V} (hb : ω.IsDarbouxBasis b) :
     IsSymplectomorphism ω (stdSymplecticForm (V := EuclideanSpace ℝ (Fin n)))
       b.darbouxBasisEquiv :=
   isSymplectomorphism_darbouxBasisEquiv_iff.2 hb
 
-/-- Transporting `ω` along the coordinate equivalence of a Darboux basis yields
-`stdSymplecticForm`. -/
+/-- Transporting {lean}`ω` along the coordinate equivalence of a Darboux basis yields
+{name}`stdSymplecticForm`. -/
 theorem IsDarbouxBasis.transport_darbouxBasisEquiv {n : ℕ} {ω : SymplecticForm V}
     {b : Basis (Fin n × Fin 2) ℝ V} (hb : ω.IsDarbouxBasis b) :
     ω.transport b.darbouxBasisEquiv = stdSymplecticForm (V := EuclideanSpace ℝ (Fin n)) :=
   isSymplectomorphism_iff_transport_eq.1 hb.isSymplectomorphism_darbouxBasisEquiv
 
 /-- Every finite-dimensional symplectic space is linearly symplectomorphic to
-`EuclideanSpace ℝ (Fin n) × EuclideanSpace ℝ (Fin n)` with `stdSymplecticForm`. -/
+{forward_lean}`EuclideanSpace ℝ (Fin n) × EuclideanSpace ℝ (Fin n)` with {name}`stdSymplecticForm`.
+-/
 theorem exists_isSymplectomorphism_stdSymplecticForm [FiniteDimensional ℝ V]
     (ω : SymplecticForm V) :
     ∃ (n : ℕ) (e : V ≃ₗ[ℝ] EuclideanSpace ℝ (Fin n) × EuclideanSpace ℝ (Fin n)),
@@ -428,8 +453,8 @@ theorem exists_isSymplectomorphism_stdSymplecticForm [FiniteDimensional ℝ V]
   obtain ⟨n, b, hb⟩ := ω.exists_isDarbouxBasis
   exact ⟨n, b.darbouxBasisEquiv, hb.isSymplectomorphism_darbouxBasisEquiv⟩
 
-/-- A finite-dimensional symplectic space of dimension `2 * n` is linearly symplectomorphic to
-`EuclideanSpace ℝ (Fin n) × EuclideanSpace ℝ (Fin n)` with `stdSymplecticForm`. -/
+/-- A finite-dimensional symplectic space of dimension $`2 \cdot n` is linearly symplectomorphic to
+{lean}`EuclideanSpace ℝ (Fin n) × EuclideanSpace ℝ (Fin n)` with {name}`stdSymplecticForm`. -/
 theorem exists_isSymplectomorphism_stdSymplecticForm_of_finrank_eq [FiniteDimensional ℝ V]
     {n : ℕ} (ω : SymplecticForm V) (hn : finrank ℝ V = 2 * n) :
     ∃ e : V ≃ₗ[ℝ] EuclideanSpace ℝ (Fin n) × EuclideanSpace ℝ (Fin n),
@@ -438,7 +463,8 @@ theorem exists_isSymplectomorphism_stdSymplecticForm_of_finrank_eq [FiniteDimens
   exact ⟨b.darbouxBasisEquiv, hb.isSymplectomorphism_darbouxBasisEquiv⟩
 
 /-- Every nonzero vector in a finite-dimensional symplectic space is mapped to
-`(0, EuclideanSpace.single 0 1)` by a linear symplectomorphism onto the standard Euclidean model. -/
+$`(0, \operatorname{single}(0, 1))` by a linear symplectomorphism onto the standard Euclidean
+model. -/
 theorem exists_isSymplectomorphism_stdSymplecticForm_apply_eq_snd_single [FiniteDimensional ℝ V]
     (ω : SymplecticForm V) {v : V} (hv : v ≠ 0) :
     ∃ (m : ℕ) (e : V ≃ₗ[ℝ] EuclideanSpace ℝ (Fin (m + 1)) × EuclideanSpace ℝ (Fin (m + 1))),
@@ -452,7 +478,8 @@ theorem exists_isSymplectomorphism_stdSymplecticForm_apply_eq_snd_single [Finite
   · rw [← hbv, b.euclideanBasisEquiv_apply_inl]
 
 /-- Every nonzero vector in a finite-dimensional symplectic space is mapped to
-`(EuclideanSpace.single 0 1, 0)` by a linear symplectomorphism onto the standard Euclidean model. -/
+$`(\operatorname{single}(0, 1), 0)` by a linear symplectomorphism onto the standard Euclidean
+model. -/
 theorem exists_isSymplectomorphism_stdSymplecticForm_apply_eq_fst_single [FiniteDimensional ℝ V]
     (ω : SymplecticForm V) {v : V} (hv : v ≠ 0) :
     ∃ (m : ℕ) (e : V ≃ₗ[ℝ] EuclideanSpace ℝ (Fin (m + 1)) × EuclideanSpace ℝ (Fin (m + 1))),
@@ -475,7 +502,8 @@ section Normed
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
 
 /-- Every finite-dimensional normed symplectic space is continuous-linearly symplectomorphic to
-`EuclideanSpace ℝ (Fin n) × EuclideanSpace ℝ (Fin n)` with `stdSymplecticForm`. -/
+{forward_lean}`EuclideanSpace ℝ (Fin n) × EuclideanSpace ℝ (Fin n)` with {name}`stdSymplecticForm`.
+-/
 theorem exists_continuousLinearEquiv_stdSymplecticForm [FiniteDimensional ℝ V]
     (ω : SymplecticForm V) :
     ∃ (n : ℕ) (e : V ≃L[ℝ] EuclideanSpace ℝ (Fin n) × EuclideanSpace ℝ (Fin n)),
@@ -484,9 +512,9 @@ theorem exists_continuousLinearEquiv_stdSymplecticForm [FiniteDimensional ℝ V]
   obtain ⟨n, e, he⟩ := ω.exists_isSymplectomorphism_stdSymplecticForm
   exact ⟨n, e.toContinuousLinearEquiv, he⟩
 
-/-- A finite-dimensional normed symplectic space of dimension `2 * n` is continuous-linearly
-symplectomorphic to `EuclideanSpace ℝ (Fin n) × EuclideanSpace ℝ (Fin n)` with
-`stdSymplecticForm`. -/
+/-- A finite-dimensional normed symplectic space of dimension $`2 \cdot n` is continuous-linearly
+symplectomorphic to {lean}`EuclideanSpace ℝ (Fin n) × EuclideanSpace ℝ (Fin n)` with
+{name}`stdSymplecticForm`. -/
 theorem exists_continuousLinearEquiv_stdSymplecticForm_of_finrank_eq [FiniteDimensional ℝ V]
     {n : ℕ} (ω : SymplecticForm V) (hn : finrank ℝ V = 2 * n) :
     ∃ e : V ≃L[ℝ] EuclideanSpace ℝ (Fin n) × EuclideanSpace ℝ (Fin n),
@@ -496,7 +524,7 @@ theorem exists_continuousLinearEquiv_stdSymplecticForm_of_finrank_eq [FiniteDime
   exact ⟨e.toContinuousLinearEquiv, he⟩
 
 /-- Every nonzero vector in a finite-dimensional normed symplectic space is carried to
-`(0, EuclideanSpace.single 0 1)` by a continuous-linear symplectomorphism onto the standard
+$`(0, \operatorname{single}(0, 1))` by a continuous-linear symplectomorphism onto the standard
 Euclidean model. -/
 theorem exists_continuousLinearEquiv_stdSymplecticForm_apply_eq_snd_single [FiniteDimensional ℝ V]
     (ω : SymplecticForm V) {v : V} (hv : v ≠ 0) :
@@ -507,7 +535,7 @@ theorem exists_continuousLinearEquiv_stdSymplecticForm_apply_eq_snd_single [Fini
   exact ⟨m, e.toContinuousLinearEquiv, he, hev⟩
 
 /-- Every nonzero vector in a finite-dimensional normed symplectic space is carried to
-`(EuclideanSpace.single 0 1, 0)` by a continuous-linear symplectomorphism onto the standard
+$`(\operatorname{single}(0, 1), 0)` by a continuous-linear symplectomorphism onto the standard
 Euclidean model. -/
 theorem exists_continuousLinearEquiv_stdSymplecticForm_apply_eq_fst_single [FiniteDimensional ℝ V]
     (ω : SymplecticForm V) {v : V} (hv : v ≠ 0) :

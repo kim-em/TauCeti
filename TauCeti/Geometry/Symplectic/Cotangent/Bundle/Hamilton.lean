@@ -13,66 +13,72 @@ public import TauCeti.Geometry.Symplectic.Hamiltonian.Manifold.PoissonBracket
 public import TauCeti.Geometry.Symplectic.Hamiltonian.Standard
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.Composition
 import TauCeti.Geometry.Symplectic.Hamiltonian.Manifold.Naturality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hamilton's equations on the cotangent bundle of a normed space
 
-Let `E` be a finite-dimensional real normed space. Its cotangent bundle `T*E`, with the canonical
-symplectic form `ω = -dλ` (`TauCeti.CotangentBundle.symplecticForm`), is globally the linear
-cotangent space `E × E'` through `(q, p) ↦ (q, p)`
-(`TauCeti.CotangentBundle.modelSpaceDiffeomorph`), and this diffeomorphism carries `ω` to the
-constant form `TauCeti.strongDualCotangentSymplecticForm`. This file transports the Hamiltonian
-dynamics of the linear theory to the manifold `T*E`.
+Let $`E` be a finite-dimensional real normed space. Its cotangent bundle $`T\cdot E`, with the
+canonical symplectic form $`\omega = -d\lambda` ({name}`TauCeti.CotangentBundle.symplecticForm`), is
+globally the linear cotangent space $`E \times E'` through $`(q, p) \mapsto (q, p)`
+({name}`TauCeti.CotangentBundle.modelSpaceDiffeomorph`), and this diffeomorphism carries $`\omega`
+to the constant form {name}`TauCeti.strongDualCotangentSymplecticForm`. This file transports the
+Hamiltonian dynamics of the linear theory to the manifold $`T\cdot E`.
 
-* For every function `h` of the coordinates `(q, p)`, the Hamiltonian vector field of `h(q, p)` on
-  `T*E` is, at each covector, the Hamiltonian vector field of `h` on `E × E'`
-  (`TauCeti.CotangentBundle.symplecticForm_hamiltonianVectorField_comp_modelSpaceDiffeomorph`),
-  and the same holds for Poisson brackets. No differentiability of `h` is needed.
-* Hence **Hamilton's equations** `q' = ∂H/∂p`, `p' = -∂H/∂q` hold on `T*E`: if
-  `dh(δq, δp) = α(δq) + δp(b)`, then `X_H = (b, -α)`. On the line, read through the coordinates
-  `(q, p 1)` of `T*ℝ ≃ ℝ × ℝ` (`TauCeti.CotangentBundle.lineDiffeomorph`), a Hamiltonian with
-  partial derivatives `a` in `q` and `b` in `p` has `X_H = (b, -a)`.
+* For every function $`h` of the coordinates $`(q, p)`, the Hamiltonian vector field of $`h(q, p)`
+  on $`T\cdot E` is, at each covector, the Hamiltonian vector field of $`h` on $`E \times E'`
+  ({forward}`TauCeti.CotangentBundle.symplecticForm_hamiltonianVectorField_comp_modelSpaceDiffeomorph`),
+  and the same holds for Poisson brackets. No differentiability of $`h` is needed.
+* Hence *Hamilton's equations* $`q' = \partial H/\partial p`, $`p' = -\partial H/\partial q` hold on
+  $`T\cdot E`: if $`dh(\delta q, \delta p) = \alpha(\delta q) + \delta p(b)`, then
+  $`X_H = (b, -\alpha)`. On the line, read through the coordinates $`(q, p(1))` of
+  $`T\cdot\mathbb{R} \simeq \mathbb{R} \times \mathbb{R}`
+  ({name}`TauCeti.CotangentBundle.lineDiffeomorph`), a Hamiltonian with partial derivatives $`a` in
+  $`q` and $`b` in $`p` has $`X_H = (b, -a)`.
 
-The second half works out a particle of mass `m` in a potential `V` on the line. Its Hamiltonian
-`H(q, p) = p² / (2 m) + V(q)` has the Hamiltonian vector field `(p / m, -V'(q))`. The Lagrangian
-`L(q, v) = (m / 2) v² - V(q)` on `Tℝ` is hyperregular exactly when `m ≠ 0`
-(`TauCeti.isHyperregularLagrangian_mul_sq_sub_iff`), its Legendre map is `(q, v) ↦ (q, m v)`
-(`TauCeti.lineDiffeomorph_legendreMap_mul_sq_sub`), and its Hamiltonian `E_L ∘ FL⁻¹` is exactly
-`p² / (2 m) + V(q)` (`TauCeti.IsHyperregularLagrangian.hamiltonian_mul_sq_sub`). The differential
-of the Legendre map is `(δq, δv) ↦ (δq, m δv)`
-(`TauCeti.mfderiv_lineDiffeomorph_comp_legendreMap_mul_sq_sub`), so at `p = m v` it sends the
-vector `(v, -V'(q) / m)` to the Hamiltonian vector field `(v, -V'(q))` of `H`
-(`TauCeti.IsHyperregularLagrangian.mfderiv_legendreMap_mul_sq_sub_eq_hamiltonianVectorField`).
-This is the coordinate form, for this Lagrangian, of the conjugation `dFL(X_E) = X_H` of the
-Lagrangian and Hamiltonian vector fields
-(`TauCeti.IsHyperregularLagrangian.mfderiv_legendreMap_hamiltonianVectorField`).
+The second half works out a particle of mass $`m` in a potential $`V` on the line. Its Hamiltonian
+$`H(q, p) = p^2 / (2 m) + V(q)` has the Hamiltonian vector field $`(p / m, -V'(q))`. The Lagrangian
+$`L(q, v) = (m / 2) v^2 - V(q)` on $`T\mathbb{R}` is hyperregular exactly when $`m \ne 0`
+({forward}`TauCeti.isHyperregularLagrangian_mul_sq_sub_iff`), its Legendre map is
+$`(q, v) \mapsto (q, m v)` ({forward}`TauCeti.lineDiffeomorph_legendreMap_mul_sq_sub`), and its
+Hamiltonian $`E_L \circ FL^{-1}` is exactly $`p^2 / (2 m) + V(q)`
+({forward}`TauCeti.IsHyperregularLagrangian.hamiltonian_mul_sq_sub`). The differential of the
+Legendre map is $`(\delta q, \delta v) \mapsto (\delta q, m\,\delta v)`
+({forward}`TauCeti.mfderiv_lineDiffeomorph_comp_legendreMap_mul_sq_sub`), so at $`p = m v` it sends
+the vector $`(v, -V'(q) / m)` to the Hamiltonian vector field $`(v, -V'(q))` of $`H`
+({forward}`TauCeti.IsHyperregularLagrangian.mfderiv_legendreMap_mul_sq_sub_eq_hamiltonianVectorField`).
+This is the coordinate form, for this Lagrangian, of the conjugation
+$`\operatorname{dFL}(X_E) = X_H` of the Lagrangian and Hamiltonian vector fields
+({name}`TauCeti.IsHyperregularLagrangian.mfderiv_legendreMap_hamiltonianVectorField`).
 
 ## Main results
 
-In the namespace `TauCeti.CotangentBundle`:
+In the namespace {name}`TauCeti.CotangentBundle`:
 
-* `symplecticForm_hamiltonianVectorField_comp_modelSpaceDiffeomorph`,
-  `symplecticForm_poissonBracket_comp_modelSpaceDiffeomorph`: Hamiltonian vector fields and
-  Poisson brackets on `T*E` in global coordinates.
-* `symplecticForm_hamiltonianVectorField_comp_modelSpaceDiffeomorph_of_hasFDerivAt`,
-  `mfderiv_lineDiffeomorph_symplecticForm_hamiltonianVectorField_comp_lineDiffeomorph`:
-  Hamilton's equations on `T*E` and on `T*ℝ`.
-* `mfderiv_lineDiffeomorph_symplecticForm_hamiltonianVectorField_sq_div_add`: the Hamiltonian
-  vector field of `p² / (2 m) + V(q)` is `(p / m, -V'(q))`.
+* {forward (full := TauCeti.CotangentBundle.symplecticForm_hamiltonianVectorField_comp_modelSpaceDiffeomorph)}`symplecticForm_hamiltonianVectorField_comp_modelSpaceDiffeomorph`,
+  {forward (full := TauCeti.CotangentBundle.symplecticForm_poissonBracket_comp_modelSpaceDiffeomorph)}`symplecticForm_poissonBracket_comp_modelSpaceDiffeomorph`:
+  Hamiltonian vector fields and Poisson brackets on $`T\cdot E` in global coordinates.
+* {forward (full := TauCeti.CotangentBundle.symplecticForm_hamiltonianVectorField_comp_modelSpaceDiffeomorph_of_hasFDerivAt)}`symplecticForm_hamiltonianVectorField_comp_modelSpaceDiffeomorph_of_hasFDerivAt`,
+  {forward (full := TauCeti.CotangentBundle.mfderiv_lineDiffeomorph_symplecticForm_hamiltonianVectorField_comp_lineDiffeomorph)}`mfderiv_lineDiffeomorph_symplecticForm_hamiltonianVectorField_comp_lineDiffeomorph`:
+  Hamilton's equations on $`T\cdot E` and on $`T\cdot\mathbb{R}`.
+* {forward (full := TauCeti.CotangentBundle.mfderiv_lineDiffeomorph_symplecticForm_hamiltonianVectorField_sq_div_add)}`mfderiv_lineDiffeomorph_symplecticForm_hamiltonianVectorField_sq_div_add`:
+  the Hamiltonian vector field of $`p^2 / (2 m) + V(q)` is $`(p / m, -V'(q))`.
 
-In the namespace `TauCeti`:
+In the namespace TauCeti:
 
-* `IsHyperregularLagrangian.hamiltonian_mul_sq_sub`: the Hamiltonian of `(m / 2) v² - V(q)` is
-  `p² / (2 m) + V(q)`.
-* `IsHyperregularLagrangian.mfderiv_legendreMap_mul_sq_sub_eq_hamiltonianVectorField`: the
-  differential of its Legendre map sends `(v, -V'(q) / m)` to the Hamiltonian vector field
-  `(v, -V'(q))`.
+* {forward (full := TauCeti.IsHyperregularLagrangian.hamiltonian_mul_sq_sub)}`IsHyperregularLagrangian.hamiltonian_mul_sq_sub`:
+  the Hamiltonian of $`(m / 2) v^2 - V(q)` is $`p^2 / (2 m) + V(q)`.
+* {forward (full := TauCeti.IsHyperregularLagrangian.mfderiv_legendreMap_mul_sq_sub_eq_hamiltonianVectorField)}`IsHyperregularLagrangian.mfderiv_legendreMap_mul_sq_sub_eq_hamiltonianVectorField`:
+  the differential of its Legendre map sends $`(v, -V'(q) / m)` to the Hamiltonian vector field
+  $`(v, -V'(q))`.
 
 ## References
 
-* V. I. Arnold, *Mathematical Methods of Classical Mechanics*, 2nd ed., Graduate Texts in
+* V. I. Arnold, _Mathematical Methods of Classical Mechanics_, 2nd ed., Graduate Texts in
   Mathematics 60, Springer, 1989, Sections 14, 15 and 37.
-* R. Abraham, J. E. Marsden, *Foundations of Mechanics*, 2nd ed., Benjamin/Cummings, 1978,
+* R. Abraham, J. E. Marsden, _Foundations of Mechanics_, 2nd ed., Benjamin/Cummings, 1978,
   Sections 3.3 and 3.6.
 -/
 
@@ -89,10 +95,10 @@ section ModelSpace
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 
-/-- **Hamiltonian vector fields on `T*E` in global coordinates.** The Hamiltonian vector field of
-`h(q, p)` on the cotangent bundle of `E`, for the canonical symplectic form, is at each covector
-the Hamiltonian vector field of `h` on the linear cotangent space `E × E'`. Where `h` is not
-differentiable both sides vanish. -/
+/-- *Hamiltonian vector fields on $`T\cdot E` in global coordinates.* The Hamiltonian vector field
+of $`h(q, p)` on the cotangent bundle of {lean}`E`, for the canonical symplectic form, is at each
+covector the Hamiltonian vector field of {lean}`h` on the linear cotangent space $`E \times E'`.
+Where {lean}`h` is not differentiable both sides vanish. -/
 @[simp]
 theorem symplecticForm_hamiltonianVectorField_comp_modelSpaceDiffeomorph
     (h : E × StrongDual ℝ E → ℝ) (z : CotangentBundle 𝓘(ℝ, E) E) :
@@ -112,10 +118,11 @@ theorem symplecticForm_hamiltonianVectorField_comp_modelSpaceDiffeomorph
     exact ((SymplecticForm.hamiltonianVectorField_eq_zero_iff _ _ _).2
       (fderiv_zero_of_not_differentiableAt hh)).symm
 
-/-- **Hamilton's equations on `T*E`.** If `h` has derivative `(δq, δp) ↦ α(δq) + δp(b)` at the
-coordinates of a covector `z`, so that `α = ∂h/∂q` and `b = ∂h/∂p`, then the Hamiltonian vector
-field of `h(q, p)` on the cotangent bundle at `z` is `(b, -α)`: `q' = ∂h/∂p` and
-`p' = -∂h/∂q`. -/
+/-- *Hamilton's equations on $`T\cdot E`.* If {lean}`h` has derivative
+$`(\delta q, \delta p) \mapsto \alpha(\delta q) + \delta p(b)` at the coordinates of a covector
+{lean}`z`, so that $`\alpha = \partial h/\partial q` and $`b = \partial h/\partial p`, then the
+Hamiltonian vector field of $`h(q, p)` on the cotangent bundle at {lean}`z` is $`(b, -\alpha)`:
+$`q' = \partial h/\partial p` and $`p' = -\partial h/\partial q`. -/
 theorem symplecticForm_hamiltonianVectorField_comp_modelSpaceDiffeomorph_of_hasFDerivAt
     {h : E × StrongDual ℝ E → ℝ} {z : CotangentBundle 𝓘(ℝ, E) E} {α : StrongDual ℝ E} {b : E}
     (hh : HasFDerivAt h (α.comp (ContinuousLinearMap.fst ℝ E (StrongDual ℝ E)) +
@@ -126,9 +133,9 @@ theorem symplecticForm_hamiltonianVectorField_comp_modelSpaceDiffeomorph_of_hasF
   rw [symplecticForm_hamiltonianVectorField_comp_modelSpaceDiffeomorph,
     strongDualCotangentSymplecticForm_hamiltonianVectorField hh]
 
-/-- **Poisson brackets on `T*E` in global coordinates.** The Poisson bracket of `h(q, p)` and
-`k(q, p)` on the cotangent bundle of `E` is at each covector the Poisson bracket of `h` and `k` on
-the linear cotangent space `E × E'`. -/
+/-- *Poisson brackets on $`T\cdot E` in global coordinates.* The Poisson bracket of $`h(q, p)` and
+$`k(q, p)` on the cotangent bundle of {lean}`E` is at each covector the Poisson bracket of {lean}`h`
+and {lean}`k` on the linear cotangent space $`E \times E'`. -/
 @[simp]
 theorem symplecticForm_poissonBracket_comp_modelSpaceDiffeomorph
     (h k : E × StrongDual ℝ E → ℝ) (z : CotangentBundle 𝓘(ℝ, E) E) :
@@ -143,9 +150,10 @@ end ModelSpace
 
 section Line
 
-/-- **Hamilton's equations on `T*ℝ`.** Let `h(q, p)` have partial derivatives `a` in `q` and `b`
-in `p` at the coordinates `(q, p 1)` of a covector `z` of the line. Then the Hamiltonian vector
-field of `h(q, p 1)` at `z`, read in these coordinates, is `(b, -a)`. -/
+/-- *Hamilton's equations on $`T\cdot\mathbb{R}`.* Let $`h(q, p)` have partial derivatives {lean}`a`
+in $`q` and {lean}`b` in $`p` at the coordinates $`(q, p(1))` of a covector {lean}`z` of the line.
+Then the Hamiltonian vector field of $`h(q, p(1))` at {lean}`z`, read in these coordinates, is
+$`(b, -a)`. -/
 theorem mfderiv_lineDiffeomorph_symplecticForm_hamiltonianVectorField_comp_lineDiffeomorph
     {h : ℝ × ℝ → ℝ} {z : CotangentBundle 𝓘(ℝ) ℝ} {a b : ℝ}
     (hh : HasFDerivAt h (a • ContinuousLinearMap.fst ℝ ℝ ℝ + b • ContinuousLinearMap.snd ℝ ℝ ℝ)
@@ -164,9 +172,10 @@ theorem mfderiv_lineDiffeomorph_symplecticForm_hamiltonianVectorField_comp_lineD
 
 variable {m : ℝ} {V : ℝ → ℝ}
 
-/-- **A particle in a potential on the line, Hamiltonian side.** The Hamiltonian
-`H(q, p) = p² / (2 m) + V(q)` on `T*ℝ` has the Hamiltonian vector field `(p / m, -V'(q))` in the
-coordinates `(q, p 1)`, at every covector over a point where `V` is differentiable. -/
+/-- *A particle in a potential on the line, Hamiltonian side.* The Hamiltonian
+$`H(q, p) = p^2 / (2 m) + V(q)` on $`T\cdot\mathbb{R}` has the Hamiltonian vector field
+$`(p / m, -V'(q))` in the coordinates $`(q, p(1))`, at every covector over a point where {lean}`V`
+is differentiable. -/
 theorem mfderiv_lineDiffeomorph_symplecticForm_hamiltonianVectorField_sq_div_add
     {z : CotangentBundle 𝓘(ℝ) ℝ} (hV : DifferentiableAt ℝ V z.proj) :
     mfderiv (𝓘(ℝ).prod 𝓘(ℝ, ℝ →L[ℝ] ℝ)) 𝓘(ℝ, ℝ × ℝ) (lineDiffeomorph ℝ) z
@@ -201,16 +210,18 @@ open CotangentBundle
 
 /-! ### A particle in a potential on the line, Lagrangian side
 
-The Lagrangian below is `L(q, v) = (m / 2) v² - V(q)` on `Tℝ`. Its velocity `v.snd` lies in the
-tangent space `TangentSpace 𝓘(ℝ, ℝ) v.proj`, which is `ℝ` by definition but carries no
-multiplication, so the square and the product `m v` are written with explicit real operations. -/
+The Lagrangian below is $`L(q, v) = (m / 2) v^2 - V(q)` on $`T\mathbb{R}`. Its velocity
+{name}`Bundle.TotalSpace.snd` of $`v` lies in the tangent space
+{lean}`fun v : TangentBundle 𝓘(ℝ, ℝ) ℝ ↦ TangentSpace 𝓘(ℝ, ℝ) v.proj`, which is $`\mathbb{R}` by
+definition but carries no multiplication, so the square and the product $`m v` are written with
+explicit real operations. -/
 
 section Particle
 
 variable {m : ℝ} {V : ℝ → ℝ}
 
-/-- The particle Lagrangian `(m / 2) v² - V(q)` is the mechanical Lagrangian with kinetic form
-`g(v, w) = m v w`. -/
+/-- The particle Lagrangian $`(m / 2) v^2 - V(q)` is the mechanical Lagrangian with kinetic form
+$`g(v, w) = m v w`. -/
 private theorem mul_sq_sub_eq_mechanicalLagrangian :
     (fun v : TangentBundle 𝓘(ℝ, ℝ) ℝ ↦ m / 2 * @HPow.hPow ℝ ℕ ℝ _ v.snd 2 - V v.proj) =
       mechanicalLagrangian (fun _ ↦ m • ContinuousLinearMap.mul ℝ ℝ) V := by
@@ -221,13 +232,14 @@ private theorem mul_sq_sub_eq_mechanicalLagrangian :
   exact funext fun v ↦ (key v.snd (V v.proj)).trans
     (mechanicalLagrangian_apply (fun _ ↦ m • ContinuousLinearMap.mul ℝ ℝ) V v).symm
 
-/-- The kinetic form `g(v, w) = m v w` of the particle is symmetric. -/
+/-- The kinetic form $`g(v, w) = m v w` of the particle is symmetric. -/
 private theorem smul_mul_symm (_ : ℝ) (v w : ℝ) :
     (m • ContinuousLinearMap.mul ℝ ℝ) v w = (m • ContinuousLinearMap.mul ℝ ℝ) w v := by
   simp only [smul_apply, ContinuousLinearMap.mul_apply', mul_comm v w]
 
-/-- **The particle Lagrangian is hyperregular exactly for nonzero mass.** The Lagrangian
-`(m / 2) v² - V(q)` on the line is hyperregular exactly when `m ≠ 0`, for every potential `V`. -/
+/-- *The particle Lagrangian is hyperregular exactly for nonzero mass.* The Lagrangian
+$`(m / 2) v^2 - V(q)` on the line is hyperregular exactly when $`m \ne 0`, for every potential
+{lean}`V`. -/
 theorem isHyperregularLagrangian_mul_sq_sub_iff :
     IsHyperregularLagrangian
         (fun v : TangentBundle 𝓘(ℝ, ℝ) ℝ ↦ m / 2 * @HPow.hPow ℝ ℕ ℝ _ v.snd 2 - V v.proj) ↔
@@ -237,8 +249,8 @@ theorem isHyperregularLagrangian_mul_sq_sub_iff :
   exact ⟨fun h ↦ ContinuousLinearMap.isInvertible_smul_mul_iff.1 (h 0),
     fun hm _ ↦ ContinuousLinearMap.isInvertible_smul_mul_iff.2 hm⟩
 
-/-- **The Legendre map of the particle Lagrangian** `(m / 2) v² - V(q)` is `(q, v) ↦ (q, m v)` in
-the coordinates `(q, p 1)` of `T*ℝ`. -/
+/-- *The Legendre map of the particle Lagrangian* $`(m / 2) v^2 - V(q)` is
+$`(q, v) \mapsto (q, m v)` in the coordinates $`(q, p(1))` of $`T\cdot\mathbb{R}`. -/
 theorem lineDiffeomorph_legendreMap_mul_sq_sub (v : TangentBundle 𝓘(ℝ, ℝ) ℝ) :
     lineDiffeomorph ℝ (legendreMap
         (fun v : TangentBundle 𝓘(ℝ, ℝ) ℝ ↦ m / 2 * @HPow.hPow ℝ ℕ ℝ _ v.snd 2 - V v.proj) v) =
@@ -249,8 +261,8 @@ theorem lineDiffeomorph_legendreMap_mul_sq_sub (v : TangentBundle 𝓘(ℝ, ℝ)
   have key (w : ℝ) : (m • ContinuousLinearMap.mul ℝ ℝ) w 1 = m * w := by simp
   exact Prod.ext rfl (key v.snd)
 
-/-- **The Hamiltonian of the particle Lagrangian.** The Hamiltonian `E_L ∘ FL⁻¹` of the
-hyperregular Lagrangian `(m / 2) v² - V(q)` is the total energy `p² / (2 m) + V(q)`. -/
+/-- *The Hamiltonian of the particle Lagrangian.* The Hamiltonian $`E_L \circ FL^{-1}` of the
+hyperregular Lagrangian $`(m / 2) v^2 - V(q)` is the total energy $`p^2 / (2 m) + V(q)`. -/
 @[simp]
 theorem IsHyperregularLagrangian.hamiltonian_mul_sq_sub
     (h : IsHyperregularLagrangian
@@ -272,9 +284,9 @@ theorem IsHyperregularLagrangian.hamiltonian_mul_sq_sub
     field_simp
   exact key z.snd (V z.proj)
 
-/-- **Hamilton's equations of the particle Lagrangian.** The Hamiltonian vector field of the
-Hamiltonian of `(m / 2) v² - V(q)` is `(p / m, -V'(q))` in the coordinates `(q, p 1)` of `T*ℝ`,
-at every covector over a point where `V` is differentiable. -/
+/-- *Hamilton's equations of the particle Lagrangian.* The Hamiltonian vector field of the
+Hamiltonian of $`(m / 2) v^2 - V(q)` is $`(p / m, -V'(q))` in the coordinates $`(q, p(1))` of
+$`T\cdot\mathbb{R}`, at every covector over a point where {lean}`V` is differentiable. -/
 theorem IsHyperregularLagrangian.mfderiv_lineDiffeomorph_hamiltonianVectorField_mul_sq_sub
     (h : IsHyperregularLagrangian
       fun v : TangentBundle 𝓘(ℝ, ℝ) ℝ ↦ m / 2 * @HPow.hPow ℝ ℕ ℝ _ v.snd 2 - V v.proj)
@@ -285,8 +297,9 @@ theorem IsHyperregularLagrangian.mfderiv_lineDiffeomorph_hamiltonianVectorField_
   rw [funext h.hamiltonian_mul_sq_sub]
   exact mfderiv_lineDiffeomorph_symplecticForm_hamiltonianVectorField_sq_div_add hV
 
-/-- In the global coordinates `(q, v)` of `Tℝ`, given by any of its charts, and `(q, p 1)` of
-`T*ℝ`, the Legendre map of `(m / 2) v² - V(q)` is the linear map `(q, v) ↦ (q, m v)`. -/
+/-- In the global coordinates $`(q, v)` of $`T\mathbb{R}`, given by any of its charts, and
+$`(q, p(1))` of $`T\cdot\mathbb{R}`, the Legendre map of $`(m / 2) v^2 - V(q)` is the linear map
+$`(q, v) \mapsto (q, m v)`. -/
 private theorem lineDiffeomorph_comp_legendreMap_mul_sq_sub (v₀ : TangentBundle 𝓘(ℝ, ℝ) ℝ) :
     lineDiffeomorph ℝ ∘ legendreMap
         (fun v : TangentBundle 𝓘(ℝ, ℝ) ℝ ↦ m / 2 * @HPow.hPow ℝ ℕ ℝ _ v.snd 2 - V v.proj) =
@@ -306,9 +319,10 @@ private theorem lineDiffeomorph_comp_legendreMap_mul_sq_sub (v₀ : TangentBundl
   rw [Function.comp_apply, lineDiffeomorph_legendreMap_mul_sq_sub, Function.comp_apply, hv]
   exact key v.proj v.snd
 
-/-- **The differential of the Legendre map of the particle Lagrangian.** In the coordinates
-`(q, v)` of `Tℝ` and `(q, p 1)` of `T*ℝ`, the differential of the Legendre map of
-`(m / 2) v² - V(q)` is `(δq, δv) ↦ (δq, m δv)`, for every potential `V`. -/
+/-- *The differential of the Legendre map of the particle Lagrangian.* In the coordinates $`(q, v)`
+of $`T\mathbb{R}` and $`(q, p(1))` of $`T\cdot\mathbb{R}`, the differential of the Legendre map of
+$`(m / 2) v^2 - V(q)` is $`(\delta q, \delta v) \mapsto (\delta q, m\,\delta v)`, for every
+potential {lean}`V`. -/
 theorem mfderiv_lineDiffeomorph_comp_legendreMap_mul_sq_sub (v : TangentBundle 𝓘(ℝ, ℝ) ℝ)
     (w : TangentSpace 𝓘(ℝ, ℝ).tangent v) :
     mfderiv 𝓘(ℝ, ℝ).tangent 𝓘(ℝ, ℝ × ℝ) (lineDiffeomorph ℝ ∘ legendreMap
@@ -324,11 +338,11 @@ theorem mfderiv_lineDiffeomorph_comp_legendreMap_mul_sq_sub (v : TangentBundle �
     NormedSpace.fromTangentSpace_apply, NormedSpace.fromTangentSpace_symm_apply]
   exact key w
 
-/-- **The Legendre map carries the motion of the particle to Hamilton's equations.** For the
-hyperregular Lagrangian `(m / 2) v² - V(q)` and a velocity `v` over a point `q` where `V` is
-differentiable, the differential of the Legendre map sends `(v, -V'(q) / m)` to the Hamiltonian
-vector field of the Hamiltonian `p² / (2 m) + V(q)` at the momentum `p = m v`, whose coordinates
-are `(v, -V'(q))`. -/
+/-- *The Legendre map carries the motion of the particle to Hamilton's equations.* For the
+hyperregular Lagrangian $`(m / 2) v^2 - V(q)` and a velocity {lean}`v` over a point $`q` where
+{lean}`V` is differentiable, the differential of the Legendre map sends $`(v, -V'(q) / m)` to the
+Hamiltonian vector field of the Hamiltonian $`p^2 / (2 m) + V(q)` at the momentum $`p = m v`, whose
+coordinates are $`(v, -V'(q))`. -/
 theorem IsHyperregularLagrangian.mfderiv_legendreMap_mul_sq_sub_eq_hamiltonianVectorField
     (h : IsHyperregularLagrangian
       fun v : TangentBundle 𝓘(ℝ, ℝ) ℝ ↦ m / 2 * @HPow.hPow ℝ ℕ ℝ _ v.snd 2 - V v.proj)

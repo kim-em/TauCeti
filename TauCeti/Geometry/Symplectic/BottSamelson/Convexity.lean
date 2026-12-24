@@ -9,82 +9,92 @@ public import TauCeti.Geometry.Symplectic.BottSamelson.Torus
 import TauCeti.Geometry.Symplectic.Hamiltonian.MomentMap.Convexity
 import TauCeti.LinearAlgebra.Projectivization.AffineChart
 import TauCeti.Topology.Connected.TypeTags
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Fixed points, connectedness and convexity for the word `121` Bott–Samelson manifold
+# Fixed points, connectedness and convexity for the word $`121` Bott–Samelson manifold
 
-The Bott–Samelson variety of the word `121` is
+The Bott–Samelson variety of the word $`121` is
 
-`X = {(L₁, P, L) | L₁ ⊆ P₀, L₁ ⊆ P, L ⊆ P}`,
+$`X = \{(L_1, P, L) \mid L_1 \subseteq P_0,\ L_1 \subseteq P,\ L \subseteq P\}`,
 
-with `L₁, L` lines and `P` a plane of `ℂ³` and `P₀ = span(e₀, e₁)`, modelled by triples
-`([v₁], [m], [v])` of points of `ℂP²` with `P = ker m` (`TauCeti.BottSamelson.variety`). The torus
-`T = (ℝ / 2πℤ)³` acts on it through the diagonal unitary matrices
-(`TauCeti.BottSamelson.instMulActionAngleTorusVariety`), and for positive weights `a, b, c` this
-action is Hamiltonian for the symplectic form `ω = a σ₁ + b σ₂ + c σ₁` with moment map
-`μ = a diag(Π_{L₁}) + b diag(Π_P) + c diag(Π_L)`
-(`TauCeti.BottSamelson.hamiltonianTorusData_varietyForm`). This file supplies the two remaining
-inputs of the Atiyah–Guillemin–Sternberg convexity theorem for `(X, ω, μ)` and applies it.
+with $`L_1, L` lines and $`P` a plane of $`\mathbb{C}^3` and $`P_0 = \operatorname{span}(e_0, e_1)`,
+modelled by triples $`([v_1], [m], [v])` of points of $`\mathbb{C}P^2` with $`P = \ker m`
+({name}`TauCeti.BottSamelson.variety`). The torus $`T = (\mathbb{R} / 2\pi\mathbb{Z})^3` acts on it
+through the diagonal unitary matrices ({name}`TauCeti.BottSamelson.instMulActionAngleTorusVariety`),
+and for positive weights $`a, b, c` this action is Hamiltonian for the symplectic form
+$`\omega = a \sigma_1 + b \sigma_2 + c \sigma_1` with moment map
+$`\mu = a \operatorname{diag}(\Pi_{L_1}) + b \operatorname{diag}(\Pi_P) + c \operatorname{diag}(\Pi_L)`
+({name}`TauCeti.BottSamelson.hamiltonianTorusData_varietyForm`). This file supplies the two
+remaining inputs of the Atiyah–Guillemin–Sternberg convexity theorem for $`(X, \omega, \mu)` and
+applies it.
 
-**Fixed points.** A point of `ℂP²` fixed by every diagonal unitary matrix is a coordinate point
-`[eᵢ]` (`TauCeti.forall_toGL_unitaryAngleTorusHom_smul_eq_iff`): the matrix `diag(-1, 1, 1)`, up
-to the position of `-1`, changes the sign of one coordinate of a representative and fixes the
-others. So the fixed points of `T` on `X` are the triples `([eᵢ], [eₗ], [eⱼ])` of coordinate points
-satisfying the incidences, `i ≠ 2`, `l ≠ i` and `l ≠ j`. There are exactly eight of them
-(`TauCeti.BottSamelson.fixedPoints_variety`, `TauCeti.BottSamelson.ncard_fixedPoints_variety`),
-the points `TauCeti.BottSamelson.fixedPoint k`, listed in the order of the rows of
-`TauCeti.BottSamelson.fixedMoment`: in the notation `ij = span(eᵢ, eⱼ)` with coordinates counted
-from `1`, they are the flags
+*Fixed points.* A point of $`\mathbb{C}P^2` fixed by every diagonal unitary matrix is a coordinate
+point $`[e_i]` ({name}`TauCeti.forall_toGL_unitaryAngleTorusHom_smul_eq_iff`): the matrix
+$`\operatorname{diag}(-1, 1, 1)`, up to the position of $`-1`, changes the sign of one coordinate of
+a representative and fixes the others. So the fixed points of $`T` on $`X` are the triples
+$`([e_i], [e_l], [e_j])` of coordinate points satisfying the incidences, $`i \ne 2`, $`l \ne i` and
+$`l \ne j`. There are exactly eight of them ({forward}`TauCeti.BottSamelson.fixedPoints_variety`,
+{forward}`TauCeti.BottSamelson.ncard_fixedPoints_variety`), the points
+{forward_lean}`TauCeti.BottSamelson.fixedPoint k`, listed in the order of the rows of
+{name}`TauCeti.BottSamelson.fixedMoment`: in the notation $`ij = \operatorname{span}(e_i, e_j)` with
+coordinates counted from $`1`, they are the flags
 
-`(e₁, 12, e₁)`, `(e₁, 12, e₂)`, `(e₁, 13, e₁)`, `(e₁, 13, e₃)`,
-`(e₂, 12, e₁)`, `(e₂, 12, e₂)`, `(e₂, 23, e₂)`, `(e₂, 23, e₃)`,
+$`(e_1, 12, e_1)`, $`(e_1, 12, e_2)`, $`(e_1, 13, e_1)`, $`(e_1, 13, e_3)`,
+$`(e_2, 12, e_1)`, $`(e_2, 12, e_2)`, $`(e_2, 23, e_2)`, $`(e_2, 23, e_3)`,
 
-and the moment value of `fixedPoint k` is the row `fixedMoment a b c k`
-(`TauCeti.BottSamelson.varietyMoment_fixedPoint`).
+and the moment value of {forward_lean (ns := TauCeti.BottSamelson)}`fixedPoint k` is the row
+{forward_lean (ns := TauCeti.BottSamelson)}`fixedMoment a b c k`
+({forward}`TauCeti.BottSamelson.varietyMoment_fixedPoint`).
 
-**Connectedness.** The variety is connected (`TauCeti.BottSamelson.instConnectedSpaceVariety`).
-Its three incidence conditions `v₁ 2 = 0`, `m ⬝ v₁ = 0` and `m ⬝ v = 0` are linear in each
-representative separately, so moving one representative along a segment, or the two copies of
-`v₁` together, stays in `X` as long as the segment avoids `0`, which it does between
-representatives of distinct points (`Projectivization.exists_isPreconnected_of_forall_mk_mem`).
-Three such moves join `([v₁], [m], [v])` to `([v₁], [m], [v₁])`, then to `([v₁], [e₂], [v₁])`, and
-then to the fixed point `([e₀], [e₂], [e₀])`.
+*Connectedness.* The variety is connected
+({forward}`TauCeti.BottSamelson.instConnectedSpaceVariety`). Its three incidence conditions
+$`v_1 2 = 0`, $`m \cdot v_1 = 0` and $`m \cdot v = 0` are linear in each representative separately,
+so moving one representative along a segment, or the two copies of $`v_1` together, stays in $`X` as
+long as the segment avoids $`0`, which it does between representatives of distinct points
+({name}`Projectivization.exists_isPreconnected_of_forall_mk_mem`). Three such moves join
+$`([v_1], [m], [v])` to $`([v_1], [m], [v_1])`, then to $`([v_1], [e_2], [v_1])`, and then to the
+fixed point $`([e_0], [e_2], [e_0])`.
 
-**Convexity.** With these inputs the convexity theorem
-(`TauCeti.SmoothTwoForm.IsMomentMap.range_eq_convexHull_image_fixedPoints`) identifies the image of
-`μ` with the convex hull of the moment values of the fixed points
-(`TauCeti.BottSamelson.range_varietyMoment_eq_convexHull_image_fixedPoints`), which are the eight
-rows of `fixedMoment` (`TauCeti.BottSamelson.varietyMoment_image_fixedPoints`). This recovers the
-hexagon `TauCeti.BottSamelson.range_varietyMoment` through the symplectic route. The theorem also
-gives what the explicit computation of the image does not: every fibre of `μ` is connected
-(`TauCeti.BottSamelson.isPreconnected_preimage_varietyMoment`).
+*Convexity.* With these inputs the convexity theorem
+({name}`TauCeti.SmoothTwoForm.IsMomentMap.range_eq_convexHull_image_fixedPoints`) identifies the
+image of $`\mu` with the convex hull of the moment values of the fixed points
+({forward}`TauCeti.BottSamelson.range_varietyMoment_eq_convexHull_image_fixedPoints`), which are the
+eight rows of {forward_lean (ns := TauCeti.BottSamelson)}`fixedMoment`
+({forward}`TauCeti.BottSamelson.varietyMoment_image_fixedPoints`). This recovers the hexagon
+{name}`TauCeti.BottSamelson.range_varietyMoment` through the symplectic route. The theorem also
+gives what the explicit computation of the image does not: every fibre of $`\mu` is connected
+({forward}`TauCeti.BottSamelson.isPreconnected_preimage_varietyMoment`).
 
 ## Main definitions
 
-* `TauCeti.BottSamelson.fixedPoint`: the eight torus-fixed points of `X`.
+* {forward}`TauCeti.BottSamelson.fixedPoint`: the eight torus-fixed points of $`X`.
 
 ## Main results
 
-* `TauCeti.BottSamelson.fixedPoints_variety`, `TauCeti.BottSamelson.ncard_fixedPoints_variety`: the
-  fixed points of the torus on `X` are exactly the eight points `fixedPoint k`.
-* `TauCeti.BottSamelson.varietyMoment_fixedPoint`,
-  `TauCeti.BottSamelson.varietyMoment_image_fixedPoints`: their moment values are the rows of
-  `fixedMoment`.
-* `TauCeti.BottSamelson.isPreconnected_variety`, `TauCeti.BottSamelson.instConnectedSpaceVariety`:
-  the variety is connected.
-* `TauCeti.BottSamelson.range_varietyMoment_eq_convexHull_image_fixedPoints`: for positive weights,
-  the image of `μ` is the convex hull of the moment values of the fixed points.
-* `TauCeti.BottSamelson.isPreconnected_preimage_varietyMoment`: for positive weights, the fibres of
-  `μ` are connected.
+* {forward}`TauCeti.BottSamelson.fixedPoints_variety`,
+  {forward}`TauCeti.BottSamelson.ncard_fixedPoints_variety`: the fixed points of the torus on $`X`
+  are exactly the eight points {forward_lean (ns := TauCeti.BottSamelson)}`fixedPoint k`.
+* {forward}`TauCeti.BottSamelson.varietyMoment_fixedPoint`,
+  {forward}`TauCeti.BottSamelson.varietyMoment_image_fixedPoints`: their moment values are the rows
+  of {forward_lean (ns := TauCeti.BottSamelson)}`fixedMoment`.
+* {forward}`TauCeti.BottSamelson.isPreconnected_variety`,
+  {forward}`TauCeti.BottSamelson.instConnectedSpaceVariety`: the variety is connected.
+* {forward}`TauCeti.BottSamelson.range_varietyMoment_eq_convexHull_image_fixedPoints`: for positive
+  weights, the image of $`\mu` is the convex hull of the moment values of the fixed points.
+* {forward}`TauCeti.BottSamelson.isPreconnected_preimage_varietyMoment`: for positive weights, the
+  fibres of $`\mu` are connected.
 
 ## References
 
-* M. F. Atiyah, *Convexity and commuting Hamiltonians*, Bull. London Math. Soc. 14 (1982), 1–15.
-* V. Guillemin and S. Sternberg, *Convexity properties of the moment mapping*, Invent. Math. 67
+* M. F. Atiyah, _Convexity and commuting Hamiltonians_, Bull. London Math. Soc. 14 (1982), 1–15.
+* V. Guillemin and S. Sternberg, _Convexity properties of the moment mapping_, Invent. Math. 67
   (1982), 491–513.
-* A. Cannas da Silva, *Lectures on Symplectic Geometry*, Lecture Notes in Mathematics 1764,
+* A. Cannas da Silva, _Lectures on Symplectic Geometry_, Lecture Notes in Mathematics 1764,
   Springer, 2001, Theorem 27.1.
-* L. Escobar, *Brick manifolds and toric varieties of brick polytopes*, Electron. J. Combin. 23
+* L. Escobar, _Brick manifolds and toric varieties of brick polytopes_, Electron. J. Combin. 23
   (2016), §3.2 and §4.1.
 -/
 
@@ -103,20 +113,21 @@ local instance : Fact (0 < 2 * π) := ⟨Real.two_pi_pos⟩
 
 /-! ### The fixed points -/
 
-/-- The coordinates `(i, l, j)` of the eight torus-fixed points `([eᵢ], [eₗ], [eⱼ])` of the word
-`121` Bott–Samelson variety, the flags `(span eᵢ, ker eₗ^*, span eⱼ)`, in the order of the rows of
-`TauCeti.BottSamelson.fixedMoment`. -/
+/-- The coordinates $`(i, l, j)` of the eight torus-fixed points $`([e_i], [e_l], [e_j])` of the
+word $`121` Bott–Samelson variety, the flags
+$`(\operatorname{span}(e_i), \ker(e_l^*), \operatorname{span}(e_j))`, in the order of the rows of
+{name}`TauCeti.BottSamelson.fixedMoment`. -/
 def fixedPointCoords : Fin 8 → Fin 3 × Fin 3 × Fin 3 :=
   ![(0, 2, 0), (0, 2, 1), (0, 1, 0), (0, 1, 2), (1, 2, 0), (1, 2, 1), (1, 0, 1), (1, 0, 2)]
 
-/-- The coordinates of the eight fixed points, listed in the order of `fixedMoment`. -/
+/-- The coordinates of the eight fixed points, listed in the order of {name}`fixedMoment`. -/
 theorem fixedPointCoords_def :
     fixedPointCoords =
       ![(0, 2, 0), (0, 2, 1), (0, 1, 0), (0, 1, 2), (1, 2, 0), (1, 2, 1), (1, 0, 1), (1, 0, 2)] :=
   (rfl)
 
-/-- The triples of coordinates `(i, l, j)` satisfying the incidences `i ≠ 2`, `l ≠ i` and `l ≠ j`
-are exactly the coordinates of the eight fixed points. -/
+/-- The triples of coordinates $`(i, l, j)` satisfying the incidences $`i \ne 2`, $`l \ne i` and
+$`l \ne j` are exactly the coordinates of the eight fixed points. -/
 theorem exists_fixedPointCoords_eq_iff (i l j : Fin 3) :
     (∃ k, fixedPointCoords k = (i, l, j)) ↔ i ≠ 2 ∧ l ≠ i ∧ l ≠ j := by
   revert i l j
@@ -126,23 +137,25 @@ theorem exists_fixedPointCoords_eq_iff (i l j : Fin 3) :
 theorem fixedPointCoords_injective : Function.Injective fixedPointCoords := by
   decide
 
-/-- The triple of coordinate points `([eᵢ], [eₗ], [eⱼ])` lies in the variety exactly when
-`i ≠ 2`, `l ≠ i` and `l ≠ j`. -/
+/-- The triple of coordinate points $`([e_i], [e_l], [e_j])` lies in the variety exactly when
+$`i \ne 2`, $`l \ne i` and $`l \ne j`. -/
 private theorem mk_single_mem_variety_iff (i l j : Fin 3) :
     (mk ℂ (Pi.single i 1 : Fin 3 → ℂ) (by simp), mk ℂ (Pi.single l 1 : Fin 3 → ℂ) (by simp),
       mk ℂ (Pi.single j 1 : Fin 3 → ℂ) (by simp)) ∈ variety ↔ i ≠ 2 ∧ l ≠ i ∧ l ≠ j := by
   simp [dotProduct_single, Pi.single_apply, eq_comm]
 
-/-- The **eight torus-fixed points** of the word `121` Bott–Samelson variety: `fixedPoint k` is the
-triple of coordinate points `([eᵢ], [eₗ], [eⱼ])` for `(i, l, j) = fixedPointCoords k`, the flag
-`(span eᵢ, ker eₗ^*, span eⱼ)`. -/
+/-- The *eight torus-fixed points* of the word $`121` Bott–Samelson variety: {lean}`fixedPoint k` is
+the triple of coordinate points $`([e_i], [e_l], [e_j])` for
+{forward_lean}`(i, l, j) = fixedPointCoords k`, the flag
+$`(\operatorname{span}(e_i), \ker(e_l^*), \operatorname{span}(e_j))`. -/
 def fixedPoint (k : Fin 8) : variety :=
   ⟨(mk ℂ (Pi.single (fixedPointCoords k).1 1 : Fin 3 → ℂ) (by simp),
     mk ℂ (Pi.single (fixedPointCoords k).2.1 1 : Fin 3 → ℂ) (by simp),
     mk ℂ (Pi.single (fixedPointCoords k).2.2 1 : Fin 3 → ℂ) (by simp)),
     (mk_single_mem_variety_iff _ _ _).2 ((exists_fixedPointCoords_eq_iff _ _ _).1 ⟨k, rfl⟩)⟩
 
-/-- The fixed point `fixedPoint k` is the triple of coordinate points of `fixedPointCoords k`. -/
+/-- The fixed point {lean}`fixedPoint k` is the triple of coordinate points of
+{lean}`fixedPointCoords k`. -/
 theorem coe_fixedPoint (k : Fin 8) :
     (fixedPoint k : ℙ ℂ (Fin 3 → ℂ) × ℙ ℂ (Fin 3 → ℂ) × ℙ ℂ (Fin 3 → ℂ)) =
       (mk ℂ (Pi.single (fixedPointCoords k).1 1 : Fin 3 → ℂ) (by simp),
@@ -158,9 +171,9 @@ theorem fixedPoint_injective : Function.Injective fixedPoint := by
   exact fixedPointCoords_injective (Prod.ext (mk_single_injective (K := ℂ) h'.1)
     (Prod.ext (mk_single_injective (K := ℂ) h'.2.1) (mk_single_injective (K := ℂ) h'.2.2)))
 
-/-- **The torus-fixed points of the word `121` Bott–Samelson variety.** The points of `X` fixed by
-the torus `T = (ℝ / 2πℤ)³` are exactly the eight points `fixedPoint k`, the triples of coordinate
-points satisfying the incidences. -/
+/-- *The torus-fixed points of the word $`121` Bott–Samelson variety.* The points of $`X` fixed by
+the torus $`T = (\mathbb{R} / 2\pi\mathbb{Z})^3` are exactly the eight points
+{forward_lean}`fixedPoint k`, the triples of coordinate points satisfying the incidences. -/
 theorem fixedPoints_variety :
     MulAction.fixedPoints (Multiplicative (Fin 3 → AddCircle (2 * π))) variety =
       range fixedPoint := by
@@ -183,14 +196,14 @@ theorem fixedPoints_variety :
     refine Subtype.ext ?_
     simp only [coe_smul_variety, coe_fixedPoint, toGL_unitaryAngleTorusHom_smul_mk_single]
 
-/-- **The torus has exactly eight fixed points** on the word `121` Bott–Samelson variety. -/
+/-- *The torus has exactly eight fixed points* on the word $`121` Bott–Samelson variety. -/
 theorem ncard_fixedPoints_variety :
     (MulAction.fixedPoints (Multiplicative (Fin 3 → AddCircle (2 * π))) variety).ncard = 8 := by
   rw [fixedPoints_variety, ncard_range_of_injective fixedPoint_injective, Nat.card_eq_fintype_card,
     Fintype.card_fin]
 
 variable (a b c) in
-/-- **The moment values of the fixed points** are the rows of the table `fixedMoment`. -/
+/-- *The moment values of the fixed points* are the rows of the table {name}`fixedMoment`. -/
 @[simp]
 theorem varietyMoment_fixedPoint (k : Fin 8) :
     varietyMoment a b c (fixedPoint k) = fixedMoment a b c k := by
@@ -201,7 +214,7 @@ theorem varietyMoment_fixedPoint (k : Fin 8) :
 
 variable (a b c) in
 /-- The moment values of the torus-fixed points of the variety are the eight rows of
-`fixedMoment`. -/
+{name}`fixedMoment`. -/
 theorem varietyMoment_image_fixedPoints :
     varietyMoment a b c '' MulAction.fixedPoints (Multiplicative (Fin 3 → AddCircle (2 * π)))
       variety = range (fixedMoment a b c) := by
@@ -210,7 +223,8 @@ theorem varietyMoment_image_fixedPoints :
 
 /-! ### Connectedness -/
 
-/-- **The word `121` Bott–Samelson variety is connected**, as a subset of `ℂP² × ℂP² × ℂP²`. -/
+/-- *The word $`121` Bott–Samelson variety is connected*, as a subset of
+$`\mathbb{C}P^2 \times \mathbb{C}P^2 \times \mathbb{C}P^2`. -/
 theorem isPreconnected_variety : IsPreconnected variety := by
   -- Three moves along segments of representatives join every point `([v₁], [m], [v])` to the
   -- fixed point `([e₀], [e₂], [e₀])`: first `v` to `v₁`, then `m` to `e₂`, then both copies of
@@ -256,7 +270,7 @@ theorem isPreconnected_variety : IsPreconnected variety := by
       (Or.inr (mem_image_of_mem f₂ he₂')) (mem_image_of_mem f₃ hv₁'')
       (hC₃c.image f₃ hc₃.continuousOn)
 
-/-- **The word `121` Bott–Samelson manifold is connected.** -/
+/-- *The word $`121` Bott–Samelson manifold is connected.* -/
 instance instConnectedSpaceVariety : ConnectedSpace variety :=
   Subtype.connectedSpace ⟨variety_nonempty, isPreconnected_variety⟩
 
@@ -265,8 +279,9 @@ instance instConnectedSpaceVariety : ConnectedSpace variety :=
 attribute [local instance] Matrix.l2OpNormedAlgebraReal
   LieGroup.minSmoothness_of_isRCLikeNormedField
 
-/-- The coordinates of a covector on the Lie algebra `ℝ³` of the torus: its values on the
-standard basis vectors. It recovers the moment map `μ` from its covector `θ ↦ ∑ₖ θₖ μₖ`. -/
+/-- The coordinates of a covector on the Lie algebra $`\mathbb{R}^3` of the torus: its values on the
+standard basis vectors. It recovers the moment map $`\mu` from its covector
+$`\theta \mapsto \sum_k \theta_k \mu_k`. -/
 private def dualCoords :
     Module.Dual ℝ (GroupLieAlgebra (ModelWithCorners.pi fun _ : Fin 3 ↦ 𝓘(ℝ))
       (Multiplicative (Fin 3 → AddCircle (2 * π)))) →ₗ[ℝ] Fin 3 → ℝ :=
@@ -278,11 +293,11 @@ private theorem dualCoords_varietyMomentMap (x : variety) :
   rw [dualCoords, LinearMap.pi_apply]
   exact (varietyMomentMap_apply a b c x _).trans (by simp [Pi.single_apply])
 
-/-- **The convexity theorem for the word `121` Bott–Samelson manifold.** For positive weights, the
-image of the torus moment map `μ` is the convex hull of the moment values of the torus-fixed
-points. By `TauCeti.BottSamelson.varietyMoment_image_fixedPoints` these are the eight rows of
-`fixedMoment`, so this recovers the hexagon `TauCeti.BottSamelson.range_varietyMoment` from the
-Atiyah–Guillemin–Sternberg theorem. -/
+/-- *The convexity theorem for the word $`121` Bott–Samelson manifold.* For positive weights, the
+image of the torus moment map $`\mu` is the convex hull of the moment values of the torus-fixed
+points. By {name}`TauCeti.BottSamelson.varietyMoment_image_fixedPoints` these are the eight rows of
+{name}`fixedMoment`, so this recovers the hexagon {name}`TauCeti.BottSamelson.range_varietyMoment`
+from the Atiyah–Guillemin–Sternberg theorem. -/
 theorem range_varietyMoment_eq_convexHull_image_fixedPoints (ha : 0 < a) (hb : 0 < b)
     (hc : 0 < c) :
     range (varietyMoment a b c) = convexHull ℝ (varietyMoment a b c ''
@@ -294,9 +309,9 @@ theorem range_varietyMoment_eq_convexHull_image_fixedPoints (ha : 0 < a) (hb : 0
     funext fun x ↦ (dualCoords_varietyMomentMap x).symm
   rw [hcomp, range_comp, hconv, LinearMap.image_convexHull, image_comp]
 
-/-- **The fibres of the moment map are connected.** For positive weights, every fibre
-`μ⁻¹(y)` of the torus moment map of the word `121` Bott–Samelson manifold is preconnected, hence
-connected when `y` lies in the hexagon `TauCeti.BottSamelson.momentPolygon`. -/
+/-- *The fibres of the moment map are connected.* For positive weights, every fibre $`\mu^{-1}(y)`
+of the torus moment map of the word $`121` Bott–Samelson manifold is preconnected, hence connected
+when {lean}`y` lies in the hexagon {name}`TauCeti.BottSamelson.momentPolygon`. -/
 theorem isPreconnected_preimage_varietyMoment (ha : 0 < a) (hb : 0 < b) (hc : 0 < c)
     (y : Fin 3 → ℝ) : IsPreconnected (varietyMoment a b c ⁻¹' {y}) := by
   rcases eq_empty_or_nonempty (varietyMoment a b c ⁻¹' {y}) with hy | ⟨x₀, hx₀⟩

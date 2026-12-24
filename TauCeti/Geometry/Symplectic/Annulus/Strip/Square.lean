@@ -16,55 +16,61 @@ import Mathlib.Geometry.Manifold.Algebra.LieGroup
 import Mathlib.Algebra.Order.Round
 import TauCeti.Analysis.Calculus.ContDiff.Prod
 public import TauCeti.Geometry.Symplectic.Annulus.Segment.Normalization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Diffeomorphisms of the unit square and deck-equivariant maps of the strip
 
-The closed strip `ℝ × [0, 1]` covers the closed annulus `(ℝ / ℤ) × [0, 1]` under the deck
-translation `(x, y) ↦ (x + 1, y)`, and the unit square `[0, 1] × [0, 1]`, a manifold with
-corners, is a fundamental domain. This file passes between the `C^n` diffeomorphisms of the
-square equal to the identity near its boundary, the group
-`Diffeomorph.nhdsFixingSubgroup (((𝓡∂ 1).prod (𝓡∂ 1)).boundary (unitInterval × unitInterval))`
-of Smale's theorem, and the deck-equivariant maps of the plane.
+The closed strip $`\mathbb{R} \times [0, 1]` covers the closed annulus
+$`(\mathbb{R} / \mathbb{Z}) \times [0, 1]` under the deck translation $`(x, y) \mapsto (x + 1, y)`,
+and the unit square $`[0, 1] \times [0, 1]`, a manifold with corners, is a fundamental domain. This
+file passes between the $`C^n` diffeomorphisms of the square equal to the identity near its
+boundary, the group
+{lean}`Diffeomorph.nhdsFixingSubgroup
+(I := (modelWithCornersEuclideanHalfSpace 1).prod (modelWithCornersEuclideanHalfSpace 1))
+(((modelWithCornersEuclideanHalfSpace 1).prod (modelWithCornersEuclideanHalfSpace 1)).boundary
+(unitInterval × unitInterval))` of Smale's theorem, and the deck-equivariant maps of the plane.
 
-* **Periodic extension.** A self-map `f` of the square extends to the plane by
-  `TauCeti.stripExtension f z = z + (f w - w)`, where `w` is the point of the square nearest to
-  `(fract z₁, z₂)` (`TauCeti.stripExtension_def`). When `f` fixes the boundary of the square
-  pointwise, this map commutes with the deck translations (`TauCeti.stripExtension_add_int`),
-  agrees with `f` on the square (`TauCeti.stripExtension_apply_coe`), is the identity off the open
-  strip `ℝ × (0, 1)` (`TauCeti.stripExtension_apply_of_snd_notMem`), and turns composition into
-  composition (`TauCeti.stripExtension_comp`). On the strip it is the only deck-equivariant map
-  agreeing with `f` on the square (`TauCeti.eqOn_stripExtension`). When `f` is moreover `C^n` and
-  equal to the identity near the boundary, the extension is `C^n`
-  (`TauCeti.contDiff_stripExtension`), also jointly in a parameter
-  for a family equal to the identity near the boundary uniformly in the parameter
-  (`TauCeti.contMDiff_stripExtension`). So the periodic extension is a group homomorphism from
-  the diffeomorphisms of the square equal to the identity near the boundary to the
-  diffeomorphisms of the plane (`TauCeti.stripExtensionHom`).
-* **Restriction.** Conversely, a `C^n` map `h` of the plane (`1 ≤ n`) mapping the square
-  bijectively onto itself, equal to the identity on the square near its boundary and with
-  invertible differential in the open square, restricts to a `C^n` diffeomorphism of the square
-  equal to the identity near its boundary
-  (`TauCeti.exists_mem_nhdsFixingSubgroup_coe_apply_eq`). The inverse is smooth at the points
-  of the square near its boundary because it is the identity there, and at the other points by
-  the inverse function theorem. If `h` also commutes with the deck translations, it is the
-  periodic extension of this diffeomorphism on the whole strip
-  (`TauCeti.exists_mem_nhdsFixingSubgroup_eqOn_stripExtension`).
+* *Periodic extension.* A self-map $`f` of the square extends to the plane by
+  $`\operatorname{stripExtension}(f, z) = z + (f(w) - w)`, where $`w` is the point of the square
+  nearest to $`(\operatorname{fract}(z_1), z_2)` ({forward}`TauCeti.stripExtension_def`). When $`f`
+  fixes the boundary of the square pointwise, this map commutes with the deck translations
+  ({forward}`TauCeti.stripExtension_add_int`), agrees with $`f` on the square
+  ({forward}`TauCeti.stripExtension_apply_coe`), is the identity off the open strip
+  $`\mathbb{R} \times (0, 1)` ({forward}`TauCeti.stripExtension_apply_of_snd_notMem`), and turns
+  composition into composition ({forward}`TauCeti.stripExtension_comp`). On the strip it is the only
+  deck-equivariant map agreeing with $`f` on the square ({forward}`TauCeti.eqOn_stripExtension`).
+  When $`f` is moreover $`C^n` and equal to the identity near the boundary, the extension is $`C^n`
+  ({forward}`TauCeti.contDiff_stripExtension`), also jointly in a parameter for a family equal to
+  the identity near the boundary uniformly in the parameter
+  ({forward}`TauCeti.contMDiff_stripExtension`). So the periodic extension is a group homomorphism
+  from the diffeomorphisms of the square equal to the identity near the boundary to the
+  diffeomorphisms of the plane ({forward}`TauCeti.stripExtensionHom`).
+* *Restriction.* Conversely, a $`C^n` map $`h` of the plane ($`1 \le n`) mapping the square
+  bijectively onto itself, equal to the identity on the square near its boundary and with invertible
+  differential in the open square, restricts to a $`C^n` diffeomorphism of the square equal to the
+  identity near its boundary ({forward}`TauCeti.exists_mem_nhdsFixingSubgroup_coe_apply_eq`). The
+  inverse is smooth at the points of the square near its boundary because it is the identity there,
+  and at the other points by the inverse function theorem. If $`h` also commutes with the deck
+  translations, it is the periodic extension of this diffeomorphism on the whole strip
+  ({forward}`TauCeti.exists_mem_nhdsFixingSubgroup_eqOn_stripExtension`).
 
 The normalizations of a diffeomorphism of the strip fixing both boundary lines and the segment
-`{0} × [0, 1]` (`TauCeti.exists_isotopy_eq_self_near_strip_collars_and_segments`) end at a map
-of this last kind. So such a diffeomorphism is isotopic, through deck-equivariant diffeomorphisms
-of the strip fixing both boundary lines, to the periodic extension of a diffeomorphism of the
-square equal to the identity near its boundary
-(`TauCeti.exists_isotopy_eqOn_stripExtension`). This is the form to which Smale's theorem, that
-these diffeomorphisms of the square form a contractible space, applies, and the periodic extension
-carries the resulting isotopy of the square back to deck-equivariant maps of the strip.
+$`\{0\} \times [0, 1]` ({name}`TauCeti.exists_isotopy_eq_self_near_strip_collars_and_segments`) end
+at a map of this last kind. So such a diffeomorphism is isotopic, through deck-equivariant
+diffeomorphisms of the strip fixing both boundary lines, to the periodic extension of a
+diffeomorphism of the square equal to the identity near its boundary
+({forward}`TauCeti.exists_isotopy_eqOn_stripExtension`). This is the form to which Smale's theorem,
+that these diffeomorphisms of the square form a contractible space, applies, and the periodic
+extension carries the resulting isotopy of the square back to deck-equivariant maps of the strip.
 
 ## References
 
-* S. Smale, *Diffeomorphisms of the 2-sphere*, Proc. Amer. Math. Soc. 10 (1959), 621–626,
+* S. Smale, _Diffeomorphisms of the 2-sphere_, Proc. Amer. Math. Soc. 10 (1959), 621–626,
   Theorem B.
-* D. B. A. Epstein, *Curves on 2-manifolds and isotopies*, Acta Math. 115 (1966), 83–107.
+* D. B. A. Epstein, _Curves on 2-manifolds and isotopies_, Acta Math. 115 (1966), 83–107.
 -/
 
 public section
@@ -78,8 +84,8 @@ namespace TauCeti
 
 /-! ### The displacement of a self-map of the square -/
 
-/-- The displacement `w ↦ f w - w` of a self-map `f` of the unit square, read on the plane through
-the nearest point projection. -/
+/-- The displacement $`w \mapsto f w - w` of a self-map {lean}`f` of the unit square, read on the
+plane through the nearest point projection. -/
 private def sqDisp (f : unitInterval × unitInterval → unitInterval × unitInterval) (w : ℝ × ℝ) :
     ℝ × ℝ :=
   valIccProd (f (projIccProd w)) - valIccProd (projIccProd w : unitInterval × unitInterval)
@@ -92,7 +98,7 @@ private theorem sqDisp_eq_zero
     {w : ℝ × ℝ} (hw : w ∉ Ioo (0 : ℝ) 1 ×ˢ Ioo (0 : ℝ) 1) : sqDisp f w = 0 := by
   rw [sqDisp, hf _ (projIccProd_mem_boundary hw), sub_self]
 
-/-- Near a point with first coordinate in `(k - 1, k + 1)`, the displacement read through the
+/-- Near a point with first coordinate in $`(k - 1, k + 1)`, the displacement read through the
 fractional part of the first coordinate is the sum of two translates of the displacement. -/
 private theorem sqDisp_fract_eq
     (hf : ∀ p ∈ ((𝓡∂ 1).prod (𝓡∂ 1)).boundary (unitInterval × unitInterval), f p = p)
@@ -122,18 +128,19 @@ private theorem sqDisp_fract_eq
 
 /-! ### The periodic extension -/
 
-/-- **The periodic extension of a self-map of the unit square to the plane.** For a self-map `f`
-of `[0, 1] × [0, 1]`, the map `z ↦ z + (f w - w)`, where `w` is the point of the square nearest to
-`(fract z₁, z₂)`. When `f` fixes the boundary of the square pointwise it agrees with `f` on the
-square (`TauCeti.stripExtension_apply_coe`), commutes with the deck translations
-`(x, y) ↦ (x + k, y)` (`TauCeti.stripExtension_add_int`) and is the identity off the open strip
-(`TauCeti.stripExtension_apply_of_snd_notMem`). -/
+/-- *The periodic extension of a self-map of the unit square to the plane.* For a self-map {lean}`f`
+of $`[0, 1] \times [0, 1]`, the map $`z \mapsto z + (f w - w)`, where $`w` is the point of the
+square nearest to $`(\operatorname{fract}(z_1), z_2)`. When {lean}`f` fixes the boundary of the
+square pointwise it agrees with {lean}`f` on the square
+({forward}`TauCeti.stripExtension_apply_coe`), commutes with the deck translations
+$`(x, y) \mapsto (x + k, y)` ({forward}`TauCeti.stripExtension_add_int`) and is the identity off the
+open strip ({forward}`TauCeti.stripExtension_apply_of_snd_notMem`). -/
 def stripExtension (f : unitInterval × unitInterval → unitInterval × unitInterval) (z : ℝ × ℝ) :
     ℝ × ℝ :=
   z + sqDisp f (Int.fract z.1, z.2)
 
-/-- The periodic extension moves a point `z` of the plane by the displacement `f w - w` of the
-point `w` of the square nearest to `(fract z₁, z₂)`. -/
+/-- The periodic extension moves a point {lean}`z` of the plane by the displacement $`f(w) - w` of
+the point $`w` of the square nearest to $`(\operatorname{fract}(z_1), z_2)`. -/
 theorem stripExtension_def (f : unitInterval × unitInterval → unitInterval × unitInterval)
     (z : ℝ × ℝ) :
     stripExtension f z = z + (valIccProd (f (projIccProd (Int.fract z.1, z.2))) -
@@ -165,7 +172,7 @@ theorem stripExtension_apply_coe
     rw [stripExtension, h0, add_zero, hf p hp]
 
 /-- The periodic extension of a map fixing the boundary of the square is the identity off the
-open strip `ℝ × (0, 1)`. -/
+open strip $`\mathbb{R} \times (0, 1)`. -/
 theorem stripExtension_apply_of_snd_notMem
     (hf : ∀ p ∈ ((𝓡∂ 1).prod (𝓡∂ 1)).boundary (unitInterval × unitInterval), f p = p)
     {z : ℝ × ℝ} (hz : z.2 ∉ Ioo (0 : ℝ) 1) : stripExtension f z = z := by
@@ -177,7 +184,8 @@ theorem stripExtension_id : stripExtension id = id := by
   ext1 z
   simp [stripExtension, sqDisp]
 
-/-- A point of the plane is the translate of a point of `[0, 1) × ℝ` by an integer. -/
+/-- A point of the plane is the translate of a point of $`[0, 1) \times \mathbb{R}` by an integer.
+-/
 private theorem eq_fract_add_floor (z : ℝ × ℝ) : z = (Int.fract z.1, z.2) + ((⌊z.1⌋ : ℝ), 0) :=
   Prod.ext (Int.fract_add_floor z.1).symm (add_zero z.2).symm
 
@@ -197,7 +205,7 @@ theorem eqOn_stripExtension
     valIccProd_apply]
   exact congrArg (· + _) ((hsq _).trans (stripExtension_apply_coe hf _).symm)
 
-/-- **The periodic extension turns composition into composition**, for maps fixing the boundary
+/-- *The periodic extension turns composition into composition*, for maps fixing the boundary
 of the square. -/
 theorem stripExtension_comp
     (hf : ∀ p ∈ ((𝓡∂ 1).prod (𝓡∂ 1)).boundary (unitInterval × unitInterval), f p = p)
@@ -256,10 +264,10 @@ private theorem contMDiff_sqDisp
           ⟨mem_univ q, projIccProd_mem_boundary hw⟩)))] with q' hq'
     simp only [sqDisp, hq', sub_self]
 
-/-- **The periodic extension of a smooth family is smooth.** For a family `F` of self-maps of the
-unit square, jointly `C^n` in the parameter and the point and equal to the identity on a
-neighbourhood of `P × ∂([0, 1]²)`, the periodic extensions `(q, z) ↦ stripExtension (F q) z` are
-jointly `C^n`. -/
+/-- *The periodic extension of a smooth family is smooth.* For a family {lean}`F` of self-maps of
+the unit square, jointly $`C^n` in the parameter and the point and equal to the identity on a
+neighbourhood of $`P \times \partial([0, 1]^2)`, the periodic extensions
+{lean}`fun (q : P) (z : ℝ × ℝ) ↦ stripExtension (F q) z` are jointly $`C^n`. -/
 theorem contMDiff_stripExtension
     (hF : ContMDiff (J.prod ((𝓡∂ 1).prod (𝓡∂ 1))) ((𝓡∂ 1).prod (𝓡∂ 1)) n (uncurry F))
     (hFb : ∀ᶠ q in 𝓝ˢ (univ ×ˢ ((𝓡∂ 1).prod (𝓡∂ 1)).boundary (unitInterval × unitInterval)),
@@ -288,9 +296,9 @@ theorem contMDiff_stripExtension
     contMDiff_fst.prodMk ((contDiff_id.sub contDiff_const).contMDiff.comp contMDiff_snd)
   exact (contMDiff_snd.add ((hD.comp (hshift _)).add (hD.comp (hshift _)))).contMDiffAt
 
-/-- **The periodic extension of a diffeomorphism equal to the identity near the boundary is
-smooth.** For a `C^n` self-map `f` of the unit square equal to the identity near its boundary,
-the periodic extension `TauCeti.stripExtension f` is a `C^n` map of the plane. -/
+/-- *The periodic extension of a diffeomorphism equal to the identity near the boundary is
+smooth.* For a $`C^n` self-map {lean}`f` of the unit square equal to the identity near its boundary,
+the periodic extension {lean}`TauCeti.stripExtension f` is a $`C^n` map of the plane. -/
 theorem contDiff_stripExtension {f : unitInterval × unitInterval → unitInterval × unitInterval}
     (hf : ContMDiff ((𝓡∂ 1).prod (𝓡∂ 1)) ((𝓡∂ 1).prod (𝓡∂ 1)) n f)
     (hfb : ∀ᶠ p in 𝓝ˢ (((𝓡∂ 1).prod (𝓡∂ 1)).boundary (unitInterval × unitInterval)), f p = p) :
@@ -322,10 +330,10 @@ private theorem apply_eq_of_mem_nhdsFixingSubgroup_boundary
   fun _ hp ↦ Diffeomorph.apply_eq_of_mem_fixingSubgroup
     (Diffeomorph.nhdsFixingSubgroup_le_fixingSubgroup _ hf) hp
 
-/-- **The periodic extension as a homomorphism of diffeomorphism groups.** It sends a `C^n`
-diffeomorphism `f` of the unit square equal to the identity near the boundary to the `C^n`
-diffeomorphism `TauCeti.stripExtension f` of the plane, whose inverse is the periodic extension of
-`f⁻¹`. -/
+/-- *The periodic extension as a homomorphism of diffeomorphism groups.* It sends a $`C^n`
+diffeomorphism $`f` of the unit square equal to the identity near the boundary to the $`C^n`
+diffeomorphism {forward_lean}`TauCeti.stripExtension f` of the plane, whose inverse is the periodic
+extension of $`f^{-1}`. -/
 def stripExtensionHom :
     Diffeomorph.nhdsFixingSubgroup (I := (𝓡∂ 1).prod (𝓡∂ 1)) (n := n)
         (((𝓡∂ 1).prod (𝓡∂ 1)).boundary (unitInterval × unitInterval)) →*
@@ -356,8 +364,8 @@ def stripExtensionHom :
     (apply_eq_of_mem_nhdsFixingSubgroup_boundary f.property)
     (apply_eq_of_mem_nhdsFixingSubgroup_boundary g.property)) z
 
-/-- The diffeomorphism `TauCeti.stripExtensionHom n f` of the plane is the periodic extension of
-`f`. -/
+/-- The diffeomorphism {lean}`TauCeti.stripExtensionHom n f` of the plane is the periodic extension
+of {lean}`f`. -/
 @[simp]
 theorem coe_stripExtensionHom
     (f : Diffeomorph.nhdsFixingSubgroup (I := (𝓡∂ 1).prod (𝓡∂ 1)) (n := n)
@@ -373,7 +381,7 @@ section Restriction
 
 variable {n : WithTop ℕ∞}
 
-/-- The points of the plane within `δ` of one of the four lines bounding the unit square. -/
+/-- The points of the plane within {lean}`δ` of one of the four lines bounding the unit square. -/
 private def sqCollar (δ : ℝ) : Set (ℝ × ℝ) :=
   {w | w.1 < δ ∨ 1 - δ < w.1 ∨ w.2 < δ ∨ 1 - δ < w.2}
 
@@ -383,9 +391,9 @@ private theorem isOpen_sqCollar (δ : ℝ) : IsOpen (sqCollar δ) :=
       ((isOpen_lt continuous_snd continuous_const).union
         (isOpen_lt continuous_const continuous_snd)))
 
-/-- The inverse on the unit square of a `C^n` map `h` of the plane mapping the square bijectively
-onto itself, with invertible differential in the open square and equal to the identity on the
-square within `δ` of its boundary, is `C^n` on the square. -/
+/-- The inverse on the unit square of a $`C^n` map {lean}`h` of the plane mapping the square
+bijectively onto itself, with invertible differential in the open square and equal to the identity
+on the square within {lean}`δ` of its boundary, is $`C^n` on the square. -/
 private theorem contDiffOn_invFunOn_unitSquare (hn : 1 ≤ n) {h : ℝ × ℝ → ℝ × ℝ}
     (hh : ContDiff ℝ n h)
     (hbij : BijOn h (Icc (0 : ℝ) 1 ×ˢ Icc (0 : ℝ) 1) (Icc (0 : ℝ) 1 ×ˢ Icc (0 : ℝ) 1))
@@ -403,11 +411,11 @@ private theorem contDiffOn_invFunOn_unitSquare (hn : 1 ≤ n) {h : ℝ × ℝ �
   simp only [sqCollar, mem_ofPred_eq, not_or, not_lt] at hpU
   exact Or.inl ⟨⟨by linarith, by linarith⟩, ⟨by linarith, by linarith⟩⟩
 
-/-- **Restriction of a map of the plane to a diffeomorphism of the unit square.** Let `h` be a
-`C^n` map of the plane, `1 ≤ n`, mapping the unit square `[0, 1] × [0, 1]` bijectively onto
-itself, with invertible differential at the points of the open square, and equal to the identity
-at the points of the square within `δ > 0` of its boundary. Then `h` restricts to a `C^n`
-diffeomorphism of the square, a manifold with corners, equal to the identity near its
+/-- *Restriction of a map of the plane to a diffeomorphism of the unit square.* Let {lean}`h` be a
+$`C^n` map of the plane, $`1 \le n`, mapping the unit square $`[0, 1] \times [0, 1]` bijectively
+onto itself, with invertible differential at the points of the open square, and equal to the
+identity at the points of the square within $`\delta > 0` of its boundary. Then {lean}`h` restricts
+to a $`C^n` diffeomorphism of the square, a manifold with corners, equal to the identity near its
 boundary. -/
 theorem exists_mem_nhdsFixingSubgroup_coe_apply_eq (hn : 1 ≤ n) {h : ℝ × ℝ → ℝ × ℝ}
     (hh : ContDiff ℝ n h)
@@ -451,13 +459,14 @@ theorem exists_mem_nhdsFixingSubgroup_coe_apply_eq (hn : 1 ≤ n) {h : ℝ × �
     change projIccProd (h (valIccProd p)) = p
     rw [hfix _ (valIccProd_mem p) hp, projIccProd_valIccProd]
 
-/-- **A deck-equivariant map of the strip equal to the identity near the boundary of the square is
-a periodic extension.** Let `h` be a `C^n` map of the plane, `1 ≤ n`, commuting with the deck
-translations `(x, y) ↦ (x + k, y)`, mapping the unit square bijectively onto itself, with
+/-- *A deck-equivariant map of the strip equal to the identity near the boundary of the square is a
+periodic extension.* Let {lean}`h` be a $`C^n` map of the plane, $`1 \le n`, commuting with the deck
+translations $`(x, y) \mapsto (x + k, y)`, mapping the unit square bijectively onto itself, with
 invertible differential at the points of the open square, and equal to the identity at the points
-`(x, y)` of the strip with `y ≤ δ`, `1 - δ ≤ y` or `|x - round x| ≤ δ`, for some `δ > 0`. Then `h`
-is, on the strip, the periodic extension of a `C^n` diffeomorphism of the square equal to the
-identity near its boundary. -/
+$`(x, y)` of the strip with $`y \le \delta`, $`1 - \delta \le y` or
+{forward_lean}`|x - round x| ≤ δ`, for some $`\delta > 0`. Then {lean}`h` is, on the strip, the
+periodic extension of a $`C^n` diffeomorphism of the square equal to the identity near its boundary.
+-/
 theorem exists_mem_nhdsFixingSubgroup_eqOn_stripExtension (hn : 1 ≤ n) {h : ℝ × ℝ → ℝ × ℝ}
     (hh : ContDiff ℝ n h)
     (hper : ∀ (p : ℝ × ℝ) (k : ℤ), h (p + ((k : ℝ), 0)) = h p + ((k : ℝ), 0))
@@ -487,15 +496,15 @@ theorem exists_mem_nhdsFixingSubgroup_eqOn_stripExtension (hn : 1 ≤ n) {h : �
 
 end Restriction
 
-/-- **A diffeomorphism of the strip fixing both boundary lines and a segment is isotopic to a
-periodic extension.** Let `h` be a `C^(n+2)` map of the plane, `1 ≤ n`, commuting with the deck
-translations, fixing both boundary lines of the strip `ℝ × [0, 1]` and the segment `{0} × [0, 1]`
-pointwise, mapping the strip injectively into itself with invertible differential there: the lift
-of a diffeomorphism of the closed annulus fixing both boundary circles and an arc joining them.
-Then `h` is joined, through `C^n` deck-equivariant diffeomorphisms `H t` of the strip fixing both
-boundary lines, jointly `C^n` in the time and the point, to a map which on the strip is the
-periodic extension of a `C^n` diffeomorphism of the unit square equal to the identity near its
-boundary. -/
+/-- *A diffeomorphism of the strip fixing both boundary lines and a segment is isotopic to a
+periodic extension.* Let {lean}`h` be a $`C^{n+2}` map of the plane, $`1 \le n`, commuting with the
+deck translations, fixing both boundary lines of the strip $`\mathbb{R} \times [0, 1]` and the
+segment $`\{0\} \times [0, 1]` pointwise, mapping the strip injectively into itself with invertible
+differential there: the lift of a diffeomorphism of the closed annulus fixing both boundary circles
+and an arc joining them. Then {lean}`h` is joined, through $`C^n` deck-equivariant diffeomorphisms
+$`H(t)` of the strip fixing both boundary lines, jointly $`C^n` in the time and the point, to a map
+which on the strip is the periodic extension of a $`C^n` diffeomorphism of the unit square equal to
+the identity near its boundary. -/
 theorem exists_isotopy_eqOn_stripExtension {n : ℕ∞} (hn : 1 ≤ n) {h : ℝ × ℝ → ℝ × ℝ}
     (hh : ContDiff ℝ (n + 2) h)
     (hper : ∀ (p : ℝ × ℝ) (k : ℤ), h (p + ((k : ℝ), 0)) = h p + ((k : ℝ), 0))

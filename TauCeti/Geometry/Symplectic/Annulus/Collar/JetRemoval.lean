@@ -37,10 +37,10 @@ Let $`h` be a $`C^1` map of the plane commuting with the deck translation
 $`(x, y) \mapsto (x + 1, y)` and fixing the line $`y = 0` pointwise, such as the lift of a
 diffeomorphism of the closed annulus $`(\mathbb{R} / \mathbb{Z}) \times [0, 1]` fixing a boundary
 circle pointwise. Along the line its differential is upper triangular,
-`Dh (x, 0) = [[1, a(x)], [0, b(x)]]`, with $`b > 0` when $`h` is a local diffeomorphism mapping the
+$`Dh(x, 0) = [[1, a(x)], [0, b(x)]]`, with $`b > 0` when $`h` is a local diffeomorphism mapping the
 strip $`\mathbb{R} \times [0, 1]` into itself. This file deforms $`h` into a map tangent to the
 identity along the line, which is the input of the collar straightening of
-`TauCeti.exists_pos_forall_injOn_stripCollarStraightening`.
+{name (scope := "TauCeti.Geometry.Symplectic.Annulus.Collar.Straightening")}`TauCeti.exists_pos_forall_injOn_stripCollarStraightening`.
 
 The deformation is $`h \circ K_t`, $`t \in [0, 1]`, where $`K_t = V_t \circ S_t`
 ({forward_lean}`TauCeti.stripJetCorrection α β w ε t`) is the composite of the two triangular maps
@@ -55,7 +55,7 @@ a compactly supported profile with $`w(0) = 0` and $`w'(0) = 1`, and $`\varepsil
 Both maps fix the line $`y = 0` pointwise and are the identity outside the collar of the line on
 which $`w(y / \varepsilon) \ne 0`. Along the line the differential of $`K_t` is
 $`[[1, t \alpha(x)], [0, 1 + t (\beta(x) - 1)]]`
-({forward}`TauCeti.hasFDerivAt_stripJetCorrection_mk_zero`). So when `Dh (x, 0)` sends
+({forward}`TauCeti.hasFDerivAt_stripJetCorrection_mk_zero`). So when $`Dh(x, 0)` sends
 $`(\alpha(x), \beta(x))` to the vertical unit vector, that is $`\beta = 1 / b` and
 $`\alpha = -a / b`, the map $`h \circ K_1` is tangent to the identity along the line
 ({forward}`TauCeti.hasFDerivAt_comp_stripJetCorrection_one_mk_zero`).
@@ -71,7 +71,8 @@ $`w'(y / \varepsilon)` takes every value of $`w'` on the collar. It is positive 
 when $`1 + (\beta(x) - 1) w'(u) > 0` for all $`x` and $`u`. When $`\beta` is large the profile $`w`
 has to fall back to zero slowly; {forward}`TauCeti.exists_stripJetCorrection_profile` constructs,
 for every compact range $`[m, M]` of values of $`\beta` with $`m > 0`, a smooth profile with this
-property, of the form `w(u) = arctan(u) φ(u / L)` for a bump function $`\varphi` and a large $`L`.
+property, of the form $`w(u) = \arctan(u) \varphi(u / L)` for a bump function $`\varphi` and a large
+$`L`.
 
 Finally {forward}`TauCeti.exists_stripJetCorrection_hasFDerivAt_comp_one` assembles these pieces:
 for a $`C^{n + 1}` map $`h` as above, with $`n \ge 1`, it supplies $`C^n` data $`\alpha`, $`\beta`
@@ -92,7 +93,7 @@ tangent to the identity along the line.
 * {forward}`TauCeti.hasFDerivAt_stripJetCorrection_mk_zero`: the differential of $`K_t` along the
   line $`y = 0`.
 * {forward}`TauCeti.hasFDerivAt_comp_stripJetCorrection_one_mk_zero`: $`h \circ K_1` is tangent to
-  the identity along the line when `Dh` sends $`(\alpha, \beta)` to $`(0, 1)` there.
+  the identity along the line when $`Dh` sends $`(\alpha, \beta)` to $`(0, 1)` there.
 * {forward}`TauCeti.exists_periodic_fderiv_mk_zero_apply_eq`: such $`\alpha`, $`\beta > 0` exist, of
   period $`1`.
 * {forward}`TauCeti.exists_pos_forall_bijective_stripJetCorrection`: for small $`\varepsilon` and
@@ -431,8 +432,9 @@ private theorem hasDerivAt_stripJetCorrection_mk {x : ℝ} (hβ : Differentiable
   simp [hw0]
 
 /-- *The differential of the jet correction along the line $`y = 0`.* At $`(x, 0)` the jet
-correction has differential `v ↦ v + v.2 (t α(x), t (β(x) - 1))`, the upper triangular matrix
-$`[[1, t \alpha(x)], [0, 1 + t (\beta(x) - 1)]]`, when $`w(0) = 0` and $`w'(0) = 1`. -/
+correction has differential $`v \mapsto v + v_2 (t \alpha(x), t (\beta(x) - 1))`, the upper
+triangular matrix $`[[1, t \alpha(x)], [0, 1 + t (\beta(x) - 1)]]`, when $`w(0) = 0` and
+$`w'(0) = 1`. -/
 theorem hasFDerivAt_stripJetCorrection_mk_zero {x : ℝ} (hα : DifferentiableAt ℝ α x)
     (hβ : DifferentiableAt ℝ β x) (hw0 : w 0 = 0) (hw1 : deriv w 0 = 1) (hε : ε ≠ 0) :
     HasFDerivAt (stripJetCorrection α β w ε t)
@@ -454,7 +456,7 @@ theorem hasFDerivAt_stripJetCorrection_mk_zero {x : ℝ} (hα : DifferentiableAt
   ring
 
 /-- *The jet correction removes the first-order jet.* Let {lean}`h` fix the line $`y = 0` pointwise
-and be differentiable at $`(x, 0)`, with `Dh (x, 0)` sending $`(\alpha(x), \beta(x))` to the
+and be differentiable at $`(x, 0)`, with $`Dh(x, 0)` sending $`(\alpha(x), \beta(x))` to the
 vertical unit vector $`(0, 1)`. Then $`h \circ K_1` is tangent to the identity at $`(x, 0)`. -/
 theorem hasFDerivAt_comp_stripJetCorrection_one_mk_zero {h : ℝ × ℝ → ℝ × ℝ} {x : ℝ}
     (hh : DifferentiableAt ℝ h (x, 0)) (hfix : ∀ x : ℝ, h (x, 0) = (x, 0))
@@ -481,10 +483,10 @@ theorem hasFDerivAt_comp_stripJetCorrection_one_mk_zero {h : ℝ × ℝ → ℝ 
 /-- *The inverse normal jet of a map of the strip.* Let {lean}`h` be a $`C^{n + 1}` map of the plane
 commuting with the deck translations, fixing the line $`y = 0` pointwise and mapping the strip
 $`\mathbb{R} \times [0, 1]` into itself, with invertible differential along the line. Then there are
-$`C^n` functions $`\alpha`, $`\beta` of period $`1`, with $`\beta > 0`, such that `Dh (x, 0)` sends
+$`C^n` functions $`\alpha`, $`\beta` of period $`1`, with $`\beta > 0`, such that $`Dh(x, 0)` sends
 $`(\alpha(x), \beta(x))` to the vertical unit vector $`(0, 1)`. Writing
-`Dh (x, 0) (0, 1) = (a(x), b(x))`, they are $`\beta = 1 / b` and $`\alpha = -a / b`; here $`b \ge 0`
-because {lean}`h` maps the strip into itself, and $`b \ne 0` because `Dh (x, 0)` is invertible. -/
+$`Dh(x, 0)(0, 1) = (a(x), b(x))`, they are $`\beta = 1 / b` and $`\alpha = -a / b`; here $`b \ge 0`
+because {lean}`h` maps the strip into itself, and $`b \ne 0` because $`Dh(x, 0)` is invertible. -/
 theorem exists_periodic_fderiv_mk_zero_apply_eq {n : WithTop ℕ∞} {h : ℝ × ℝ → ℝ × ℝ}
     (hh : ContDiff ℝ (n + 1) h)
     (hper : ∀ (p : ℝ × ℝ) (k : ℤ), h (p + ((k : ℝ), 0)) = h p + ((k : ℝ), 0))
@@ -539,7 +541,7 @@ theorem exists_periodic_fderiv_mk_zero_apply_eq {n : WithTop ℕ∞} {h : ℝ ×
 
 /-- The scalar estimate behind {forward}`TauCeti.exists_stripJetCorrection_profile`: if
 $`A \in [0, 1]` and $`|B| \le \delta` for the tolerance $`\delta = \min m (|M| + 1)^{-1} / 2`, then
-`1 + (b - 1) (A + B) > 0` for every $`b \in [m, M]`, $`m > 0`. -/
+$`1 + (b - 1)(A + B) > 0` for every $`b \in [m, M]`, $`m > 0`. -/
 private theorem one_add_sub_one_mul_add_pos {m M b A B : ℝ} (hm : 0 < m) (hb : b ∈ Icc m M)
     (hA0 : 0 ≤ A) (hA1 : A ≤ 1) (hB : |B| ≤ min m (|M| + 1)⁻¹ / 2) :
     0 < 1 + (b - 1) * (A + B) := by
@@ -563,7 +565,7 @@ private theorem one_add_sub_one_mul_add_pos {m M b A B : ℝ} (hm : 0 < m) (hb :
 
 /-- *Profiles for the jet correction.* For every range $`[m, M]` of scale factors with $`m > 0`
 there is a smooth compactly supported profile $`w` with $`w(0) = 0` and $`w'(0) = 1` such that
-`1 + (b - 1) w'(u) > 0` for all $`b \in [m, M]` and all $`u`. Then the edge rescaling of a scale
+$`1 + (b - 1) w'(u) > 0` for all $`b \in [m, M]` and all $`u`. Then the edge rescaling of a scale
 function with values in $`[m, M]` is increasing along the vertical lines for every width and every
 time $`t \in [0, 1]`. -/
 theorem exists_stripJetCorrection_profile {m M : ℝ} (hm : 0 < m) :
@@ -686,7 +688,7 @@ theorem exists_pos_forall_bijective_stripJetCorrection (hα : ContDiff ℝ 1 α)
 $`C^{n + 1}` map of the plane, $`n \ge 1`, commuting with the deck translations, fixing the line
 $`y = 0` pointwise and mapping the strip $`\mathbb{R} \times [0, 1]` into itself, with invertible
 differential along the line. For every $`\eta > 0` there are $`C^n` data $`\alpha`, $`\beta` of
-period $`1`, with `Dh (x, 0)` sending $`(\alpha(x), \beta(x))` to the vertical unit vector
+period $`1`, with $`Dh(x, 0)` sending $`(\alpha(x), \beta(x))` to the vertical unit vector
 $`(0, 1)`, a smooth profile $`w` with $`w(0) = 0` and a width $`\varepsilon > 0` such that the jet
 corrections $`K_t`, $`t \in [0, 1]`, are bijections of the plane with invertible differential,
 mapping the strip onto itself and equal to the identity outside the collar $`|y| < \eta`, and
@@ -694,10 +696,10 @@ $`h \circ K_1` is tangent to the identity along the line. The family $`K_t` is $
 $`t` and the point ({name}`TauCeti.contDiff_stripJetCorrection`), fixes the line pointwise
 ({name}`TauCeti.stripJetCorrection_mk_zero`) and commutes with the deck translations
 ({name}`TauCeti.stripJetCorrection_add_int`); so $`h \circ K_t` deforms {lean}`h` into a map
-$`h \circ K_1` satisfying the hypotheses {lean}`hfix` and `hedge` of
-`TauCeti.exists_pos_forall_injOn_stripCollarStraightening`. Injectivity on the strip, which that
-theorem also requires, passes from {lean}`h` to $`h \circ K_1` because $`K_1` maps the strip
-bijectively onto itself. -/
+$`h \circ K_1` satisfying the hypotheses {lean}`hfix` and the edge tangency hypothesis of
+{name (scope := "TauCeti.Geometry.Symplectic.Annulus.Collar.Straightening")}`TauCeti.exists_pos_forall_injOn_stripCollarStraightening`.
+Injectivity on the strip, which that theorem also requires, passes from {lean}`h` to $`h \circ K_1`
+because $`K_1` maps the strip bijectively onto itself. -/
 theorem exists_stripJetCorrection_hasFDerivAt_comp_one {n : WithTop ℕ∞} (hn : 1 ≤ n)
     {h : ℝ × ℝ → ℝ × ℝ} (hh : ContDiff ℝ (n + 1) h)
     (hper : ∀ (p : ℝ × ℝ) (k : ℤ), h (p + ((k : ℝ), 0)) = h p + ((k : ℝ), 0))

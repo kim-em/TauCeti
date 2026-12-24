@@ -9,79 +9,89 @@ public import TauCeti.Geometry.Symplectic.Coadjoint.Height.Perfect
 public import TauCeti.Geometry.Symplectic.Coadjoint.Height.Weyl
 
 import TauCeti.Geometry.Lie.Subgroup.Torus.Root.Plane
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Poincaré polynomial and Euler characteristic of a coadjoint orbit
 
-Let `T` be a torus of a compact Lie group `G`, with Lie algebra `𝔱` and Weyl group
-`W = N(T) / T`, let `B` be an `Ad`-invariant bilinear form on `𝔤` with trivial left radical, and
-let `𝔤 = t + Σ F_i` be a root-plane decomposition over the image `t` of `𝔱`, with planes `F_i` of
-dimension two and roots `α_i : t → ℝ`. For `μ ∈ 𝔱` let `O_μ = G ⧸ G_ν` be the coadjoint orbit of
-`ν = B (e μ)`, and let `X ∈ t` be regular: no root vanishes at `X`.
+Let $`T` be a torus of a compact Lie group $`G`, with Lie algebra $`\mathfrak{t}` and Weyl group
+$`W = N(T) / T`, let $`B` be an {name}`TauCeti.Lie.Ad`-invariant bilinear form on $`\mathfrak{g}`
+with trivial left radical, and let $`\mathfrak{g} = t + \Sigma F_i` be a root-plane decomposition
+over the image $`t` of $`\mathfrak{t}`, with planes $`F_i` of dimension two and roots
+$`\alpha_i : t \to \mathbb{R}`. For $`\mu \in \mathfrak{t}` let $`O_{\mu} = G / G_{\nu}` be the
+coadjoint orbit of $`\nu = B(e(\mu))`, and let $`X \in t` be regular: no root vanishes at $`X`.
 
-The height `f_X` is a perfect Morse function on `O_μ`
-(`Module.Dual.isPerfectMorse_orbitMap_coadjointRepresentation_apply`), its critical points are
-the Weyl group points `[n_w]`, indexed by `W / W_μ` (`weylQuotientEquivCriticalPoints`), and its
-Morse index at `[n_w]` is `2 n(w)`
-(`manifoldMorseIndex_normalizerQuotientToCoadjointOrbit_eq_two_mul_card`), where
+The height $`f_X` is a perfect Morse function on $`O_{\mu}`
+({name}`Module.Dual.isPerfectMorse_orbitMap_coadjointRepresentation_apply`), its critical points are
+the Weyl group points $`[n_w]`, indexed by $`W / W_{\mu}`
+({forward}`TauCeti.IsRootPlaneDecomposition.weylQuotientEquivCriticalPoints`), and its Morse index
+at $`[n_w]` is $`2 n(w)`
+({name (full := TauCeti.IsRootPlaneDecomposition.manifoldMorseIndex_normalizerQuotientToCoadjointOrbit_eq_two_mul_card)}`manifoldMorseIndex_normalizerQuotientToCoadjointOrbit_eq_two_mul_card`),
+where
 
-`n(w) = #{i | α_i(w μ) α_i(X) > 0}`
+$`n(w) = \#\{i \mid \alpha_i(w \mu) \alpha_i(X) > 0\}`
 
-and `w μ` is read in `t` (`TauCeti.Lie.weylOrbitPoint`). The Weyl indexing and the Morse index
-are in the namespace `TauCeti.IsRootPlaneDecomposition`, like the results of this file. Combining
-the three, this file computes every Betti number of `O_μ`, over every division ring `k`, from the
-Weyl orbit of `μ` and the signs of the roots, following Bott:
+and $`w \mu` is read in $`t` ({name}`TauCeti.Lie.weylOrbitPoint`). The Weyl indexing and the Morse
+index are in the namespace {name}`TauCeti.IsRootPlaneDecomposition`, like the results of this file.
+Combining the three, this file computes every Betti number of $`O_{\mu}`, over every division ring
+$`k`, from the Weyl orbit of $`\mu` and the signs of the roots, following Bott:
 
-* the Betti number `b_{2j}(O_μ; k)` is the number of points `p` of the Weyl orbit `W μ`, read in
-  `t`, with `#{i | α_i(p) α_i(X) > 0} = j`
-  (`bettiNumber_quotient_stabilizer_coadjointRepresentation_two_mul_eq_ncard`);
-* counted over the whole Weyl group, `|W_μ| b_j(O_μ; k)` is the number of `w ∈ W` with
-  `2 n(w) = j`
-  (`card_stabilizer_mul_bettiNumber_quotient_stabilizer_coadjointRepresentation_eq_ncard`), so
-  the **index generating polynomial** is
+* the Betti number $`b_{2j}(O_{\mu}; k)` is the number of points $`p` of the Weyl orbit $`W \mu`,
+  read in $`t`, with $`\#\{i \mid \alpha_i(p) \alpha_i(X) > 0\} = j`
+  ({forward (full := TauCeti.IsRootPlaneDecomposition.bettiNumber_quotient_stabilizer_coadjointRepresentation_two_mul_eq_ncard)}`bettiNumber_quotient_stabilizer_coadjointRepresentation_two_mul_eq_ncard`);
+* counted over the whole Weyl group, $`|W_{\mu}| b_j(O_{\mu}; k)` is the number of $`w \in W` with
+  $`2 n(w) = j`
+  ({forward (full := TauCeti.IsRootPlaneDecomposition.card_stabilizer_mul_bettiNumber_quotient_stabilizer_coadjointRepresentation_eq_ncard)}`card_stabilizer_mul_bettiNumber_quotient_stabilizer_coadjointRepresentation_eq_ncard`),
+  so the *index generating polynomial* is
 
-  `|W_μ| Σ_j b_j(O_μ; k) tʲ = Σ_{w ∈ W} t^{2 n(w)}`
+  $`|W_{\mu}| \Sigma_j b_j(O_{\mu}; k) t^j = \Sigma_{w \in W} t^{2 n(w)}`
 
-  (`card_stabilizer_smul_sum_monomial_bettiNumber_eq_sum_X_pow`). When `W_μ` is trivial, for
-  instance for the full flag manifold `G / T`, the Poincaré polynomial of `O_μ` is
-  `Σ_{w ∈ W} t^{2 n(w)}`.
+  ({forward (full := TauCeti.IsRootPlaneDecomposition.card_stabilizer_smul_sum_monomial_bettiNumber_eq_sum_X_pow)}`card_stabilizer_smul_sum_monomial_bettiNumber_eq_sum_X_pow`).
+  When $`W_{\mu}` is trivial, for instance for the full flag manifold $`G / T`, the Poincaré
+  polynomial of $`O_{\mu}` is $`\Sigma_{w \in W} t^{2 n(w)}`.
 
 The odd Betti numbers vanish
-(`Module.Dual.bettiNumber_quotient_stabilizer_coadjointRepresentation_eq_zero_of_odd`). The
-formulas do not involve `k`, so the Betti numbers of a coadjoint orbit are the same over every
+({name}`Module.Dual.bettiNumber_quotient_stabilizer_coadjointRepresentation_eq_zero_of_odd`). The
+formulas do not involve $`k`, so the Betti numbers of a coadjoint orbit are the same over every
 division ring.
 
-The **Euler characteristic** of `O_μ` is the index `[W : W_μ]`. This formula also holds when the
-planes have arbitrary dimensions, `t ⊆ e(𝔱)` and `α_i(X) ≠ 0` for every nonzero plane
-(`TauCeti.IsRootPlaneDecomposition.eulerChar_quotient_stabilizer_coadjointRepresentation_eq_index`).
-For a maximal torus `T` and an `Ad`-invariant inner product, `χ(O_μ) = [W : W_μ]` holds without
-choosing a root-plane decomposition or a regular height
-(`TauCeti.Lie.eulerChar_quotient_stabilizer_coadjointRepresentation_eq_index`). When `W_μ` is
-trivial, this is `χ(O_μ) = |W|`
-(`TauCeti.Lie.eulerChar_quotient_stabilizer_coadjointRepresentation_eq_card_normalizerQuotient`).
+The *Euler characteristic* of $`O_{\mu}` is the index $`[W : W_{\mu}]`. This formula also holds when
+the planes have arbitrary dimensions, $`t \subseteq e(\mathfrak{t})` and $`\alpha_i(X) \ne 0` for
+every nonzero plane
+({forward}`TauCeti.IsRootPlaneDecomposition.eulerChar_quotient_stabilizer_coadjointRepresentation_eq_index`).
+For a maximal torus $`T` and an {name}`TauCeti.Lie.Ad`-invariant inner product,
+$`\chi(O_{\mu}) = [W : W_{\mu}]` holds without choosing a root-plane decomposition or a regular
+height ({forward}`TauCeti.Lie.eulerChar_quotient_stabilizer_coadjointRepresentation_eq_index`). When
+$`W_{\mu}` is trivial, this is $`\chi(O_{\mu}) = |W|`
+({forward}`TauCeti.Lie.eulerChar_quotient_stabilizer_coadjointRepresentation_eq_card_normalizerQuotient`).
 
 ## Main results
 
-In the namespace `TauCeti.IsRootPlaneDecomposition`:
+In the namespace {name}`TauCeti.IsRootPlaneDecomposition`:
 
-* `bettiNumber_quotient_stabilizer_coadjointRepresentation_two_mul_eq_ncard`: `b_{2j}(O_μ; k)`
-  counts the points of `W μ` at which exactly `j` roots have the sign they have at `X`.
-* `card_stabilizer_mul_bettiNumber_quotient_stabilizer_coadjointRepresentation_eq_ncard`:
-  `|W_μ| b_j(O_μ; k) = #{w ∈ W | 2 n(w) = j}`.
-* `card_stabilizer_smul_sum_monomial_bettiNumber_eq_sum_X_pow`: the index generating polynomial.
-* `eulerChar_quotient_stabilizer_coadjointRepresentation_eq_index`: `χ(O_μ) = [W : W_μ]`.
+* {forward (full := TauCeti.IsRootPlaneDecomposition.bettiNumber_quotient_stabilizer_coadjointRepresentation_two_mul_eq_ncard)}`bettiNumber_quotient_stabilizer_coadjointRepresentation_two_mul_eq_ncard`:
+  $`b_{2j}(O_{\mu}; k)` counts the points of $`W \mu` at which exactly $`j` roots have the sign they
+  have at $`X`.
+* {forward (full := TauCeti.IsRootPlaneDecomposition.card_stabilizer_mul_bettiNumber_quotient_stabilizer_coadjointRepresentation_eq_ncard)}`card_stabilizer_mul_bettiNumber_quotient_stabilizer_coadjointRepresentation_eq_ncard`:
+  $`|W_{\mu}| b_j(O_{\mu}; k) = \#\{w \in W \mid 2 n(w) = j\}`.
+* {forward (full := TauCeti.IsRootPlaneDecomposition.card_stabilizer_smul_sum_monomial_bettiNumber_eq_sum_X_pow)}`card_stabilizer_smul_sum_monomial_bettiNumber_eq_sum_X_pow`:
+  the index generating polynomial.
+* {forward}`TauCeti.IsRootPlaneDecomposition.eulerChar_quotient_stabilizer_coadjointRepresentation_eq_index`:
+  $`\chi(O_{\mu}) = [W : W_{\mu}]`.
 
-In the namespace `TauCeti.Lie`:
-* `eulerChar_quotient_stabilizer_coadjointRepresentation_eq_index`: `χ(O_μ) = [W : W_μ]` for every
-  `Ad`-invariant inner product.
-* `eulerChar_quotient_stabilizer_coadjointRepresentation_eq_card_normalizerQuotient`:
-  `χ(O_μ) = |W|` when `W_μ` is trivial.
+In the namespace TauCeti.Lie:
+* {forward}`TauCeti.IsRootPlaneDecomposition.eulerChar_quotient_stabilizer_coadjointRepresentation_eq_index`:
+  $`\chi(O_{\mu}) = [W : W_{\mu}]` for every {name}`TauCeti.Lie.Ad`-invariant inner product.
+* {forward (full := TauCeti.Lie.eulerChar_quotient_stabilizer_coadjointRepresentation_eq_card_normalizerQuotient)}`eulerChar_quotient_stabilizer_coadjointRepresentation_eq_card_normalizerQuotient`:
+  $`\chi(O_{\mu}) = |W|` when $`W_{\mu}` is trivial.
 
 ## References
 
-* R. Bott, *An application of the Morse theory to the topology of Lie-groups*, Bull. Soc. Math.
+* R. Bott, _An application of the Morse theory to the topology of Lie-groups_, Bull. Soc. Math.
   France 84 (1956), 251–281, Theorem III and Proposition 11.5.
-* M. Audin, *Torus Actions on Symplectic Manifolds*, 2nd ed., Progress in Mathematics 93,
+* M. Audin, _Torus Actions on Symplectic Manifolds_, 2nd ed., Progress in Mathematics 93,
   Birkhäuser, 2004, Chapter II.
 -/
 
@@ -108,12 +118,13 @@ variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensi
   {F : ι → Submodule ℝ (GroupLieAlgebra I G)} {J : (i : ι) → End ℝ (F i)}
   (k : Type u) [DivisionRing k]
 
-/-- **Betti numbers of a coadjoint orbit from the Weyl group.** In a root-plane decomposition
-`𝔤 = t + Σ F_i` with planes of dimension two over the image `t` of the Lie algebra of a
-torus `T` of a compact Lie group, for an invariant form `B` with trivial left radical, `μ ∈ 𝔱` and
-`X ∈ t` at which no root vanishes, the Betti number `b_j(O_μ; k)` of the coadjoint orbit of
-`B (e μ)`, multiplied by the order of the stabilizer `W_μ` of `μ` in the Weyl group `W`, is the
-number of `w ∈ W` with `2 #{i | α_i(w μ) α_i(X) > 0} = j`. -/
+/-- *Betti numbers of a coadjoint orbit from the Weyl group.* In a root-plane decomposition
+$`\mathfrak{g} = t + \Sigma F_i` with planes of dimension two over the image {lean}`t` of the Lie
+algebra of a torus {lean}`T` of a compact Lie group, for an invariant form {lean}`B` with trivial
+left radical, $`\mu \in \mathfrak{t}` and $`X \in t` at which no root vanishes, the Betti number
+$`b_j(O_{\mu}; k)` of the coadjoint orbit of $`B(e(\mu))`, multiplied by the order of the stabilizer
+$`W_{\mu}` of {lean}`μ` in the Weyl group $`W`, is the number of $`w \in W` with
+$`2 \#\{i \mid \alpha_i(w \mu) \alpha_i(X) > 0\} = j`. -/
 theorem card_stabilizer_mul_bettiNumber_quotient_stabilizer_coadjointRepresentation_eq_ncard
     (hD : IsRootPlaneDecomposition B t α F J) (hT : IsTorus T)
     (hB : Representation.IsInvariantForm (adjointRepresentation ℝ I G) B)
@@ -158,12 +169,13 @@ theorem card_stabilizer_mul_bettiNumber_quotient_stabilizer_coadjointRepresentat
     ← hpreimage, ← Nat.card_coe_set_eq, ← Nat.card_coe_set_eq,
     QuotientGroup.card_preimage_mk]
 
-/-- **Even Betti numbers of a coadjoint orbit count Weyl orbit points.** In a root-plane
-decomposition `𝔤 = t + Σ F_i` with planes of dimension two over the image `t` of the Lie algebra of
-a torus `T` of a compact Lie group, for an invariant form `B` with trivial left radical,
-`μ ∈ 𝔱` and `X ∈ t` at which no root vanishes, the Betti number `b_{2j}(O_μ; k)` of the coadjoint
-orbit of `B (e μ)` is the number of points `p` of the Weyl orbit of `μ`, read in `t`, at which
-exactly `j` roots have the sign they have at `X`. -/
+/-- *Even Betti numbers of a coadjoint orbit count Weyl orbit points.* In a root-plane decomposition
+$`\mathfrak{g} = t + \Sigma F_i` with planes of dimension two over the image {lean}`t` of the Lie
+algebra of a torus {lean}`T` of a compact Lie group, for an invariant form {lean}`B` with trivial
+left radical, $`\mu \in \mathfrak{t}` and $`X \in t` at which no root vanishes, the Betti number
+$`b_{2j}(O_{\mu}; k)` of the coadjoint orbit of $`B(e(\mu))` is the number of points $`p` of the
+Weyl orbit of {lean}`μ`, read in {lean}`t`, at which exactly {lean}`j` roots have the sign they have
+at {name}`X`. -/
 theorem bettiNumber_quotient_stabilizer_coadjointRepresentation_two_mul_eq_ncard
     (hD : IsRootPlaneDecomposition B t α F J) (hT : IsTorus T)
     (hB : Representation.IsInvariantForm (adjointRepresentation ℝ I G) B)
@@ -202,13 +214,14 @@ theorem bettiNumber_quotient_stabilizer_coadjointRepresentation_two_mul_eq_ncard
     rw [hD.manifoldMorseIndex_normalizerQuotientToCoadjointOrbit_eq_two_mul_card hB hF ht μ X w,
       hj]
 
-/-- **The index generating polynomial of a coadjoint orbit.** In a root-plane decomposition
-`𝔤 = t + Σ F_i` with planes of dimension two over the image `t` of the Lie algebra of a
-torus `T` of a compact Lie group, for an invariant form `B` with trivial left radical, `μ ∈ 𝔱` and
-`X ∈ t` at which no root vanishes, the Poincaré polynomial `Σ_j b_j(O_μ; k) tʲ` of the coadjoint
-orbit of `B (e μ)`, multiplied by the order of the stabilizer `W_μ` of `μ` in the Weyl group `W`,
-is `Σ_{w ∈ W} t^{2 n(w)}`, where `n(w) = #{i | α_i(w μ) α_i(X) > 0}`. The sum over `j` runs up to
-the dimension of the orbit, above which the Betti numbers vanish. -/
+/-- *The index generating polynomial of a coadjoint orbit.* In a root-plane decomposition
+$`\mathfrak{g} = t + \Sigma F_i` with planes of dimension two over the image {lean}`t` of the Lie
+algebra of a torus {lean}`T` of a compact Lie group, for an invariant form {lean}`B` with trivial
+left radical, $`\mu \in \mathfrak{t}` and $`X \in t` at which no root vanishes, the Poincaré
+polynomial $`\Sigma_j b_j(O_{\mu}; k) t^j` of the coadjoint orbit of $`B(e(\mu))`, multiplied by the
+order of the stabilizer $`W_{\mu}` of {lean}`μ` in the Weyl group $`W`, is
+$`\Sigma_{w \in W} t^{2 n(w)}`, where $`n(w) = \#\{i \mid \alpha_i(w \mu) \alpha_i(X) > 0\}`. The
+sum over $`j` runs up to the dimension of the orbit, above which the Betti numbers vanish. -/
 theorem card_stabilizer_smul_sum_monomial_bettiNumber_eq_sum_X_pow [Fintype T.normalizerQuotient]
     (hD : IsRootPlaneDecomposition B t α F J) (hT : IsTorus T)
     (hB : Representation.IsInvariantForm (adjointRepresentation ℝ I G) B)
@@ -244,11 +257,12 @@ theorem card_stabilizer_smul_sum_monomial_bettiNumber_eq_sum_X_pow [Fintype T.no
       hsep hF ht μ hX j, Set.ncard_eq_toFinset_card', Set.toFinset_ofPred]
 
 omit [Fintype ι] in
-/-- **The Euler characteristic of a coadjoint orbit.** Let `T` be a torus of a compact Lie
-group, `B` an `Ad`-invariant form with trivial left radical and `𝔤 = t + Σ F_i` a root-plane
-decomposition with `t ⊆ e(𝔱)`. Suppose no root of a nonzero plane vanishes at `X ∈ t`. For
-`μ ∈ 𝔱`, the Euler characteristic of the coadjoint orbit of `B (e μ)` is the index `[W : W_μ]`
-of the stabilizer of `μ` in the Weyl group. -/
+/-- *The Euler characteristic of a coadjoint orbit.* Let {lean}`T` be a torus of a compact Lie
+group, {lean}`B` an {name}`Ad`-invariant form with trivial left radical and
+$`\mathfrak{g} = t + \Sigma F_i` a root-plane decomposition with $`t \subseteq e(\mathfrak{t})`.
+Suppose no root of a nonzero plane vanishes at $`X \in t`. For $`\mu \in \mathfrak{t}`, the Euler
+characteristic of the coadjoint orbit of $`B(e(\mu))` is the index $`[W : W_{\mu}]` of the
+stabilizer of {lean}`μ` in the Weyl group. -/
 theorem eulerChar_quotient_stabilizer_coadjointRepresentation_eq_index
     (hD : IsRootPlaneDecomposition B t α F J) (hT : IsTorus T)
     (hB : Representation.IsInvariantForm (adjointRepresentation ℝ I G) B)
@@ -280,10 +294,11 @@ variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensi
   [CompactSpace G]
   {T : Subgroup G} [IsMulCommutative T] {B : LinearMap.BilinForm ℝ (GroupLieAlgebra I G)}
 
-/-- **The Euler characteristic of a coadjoint orbit is `[W : W_μ]`** (Bott). Let `T` be a maximal
-torus of a compact Lie group `G`, with Weyl group `W`, and let `B` be an `Ad`-invariant inner
-product on `𝔤`. For `μ` in the Lie algebra `𝔱` of `T`, the Euler characteristic of the coadjoint
-orbit of `B (e μ)` is the index of the stabilizer `W_μ` of `μ` in `W`. -/
+/-- *The Euler characteristic of a coadjoint orbit is $`[W : W_{\mu}]`* (Bott). Let {lean}`T` be a
+maximal torus of a compact Lie group {lean}`G`, with Weyl group $`W`, and let {lean}`B` be an
+{name}`Ad`-invariant inner product on $`\mathfrak{g}`. For {lean}`μ` in the Lie algebra
+$`\mathfrak{t}` of {lean}`T`, the Euler characteristic of the coadjoint orbit of $`B(e(\mu))` is the
+index of the stabilizer $`W_{\mu}` of {lean}`μ` in $`W`. -/
 theorem eulerChar_quotient_stabilizer_coadjointRepresentation_eq_index (hT : IsMaximalTorus T)
     (hB : Representation.IsInvariantForm (adjointRepresentation ℝ I G) B) (hBs : B.IsSymm)
     (hpos : ∀ a, a ≠ 0 → 0 < B a a) (μ : (lieSubalgebraOfSubgroup (I := I) T).toSubmodule)
@@ -303,10 +318,10 @@ theorem eulerChar_quotient_stabilizer_coadjointRepresentation_eq_index (hT : IsM
   exact hD.eulerChar_quotient_stabilizer_coadjointRepresentation_eq_index hT.isTorus hB hsep
     le_rfl μ (fun i _ ↦ hX i)
 
-/-- **A coadjoint orbit with trivial Weyl stabilizer has Euler characteristic `|W|`.** For a
-maximal torus `T` of a compact Lie group with Weyl group `W`, an `Ad`-invariant inner product `B`
-and `μ ∈ 𝔱` fixed by no nontrivial element of `W`, the coadjoint orbit of `B (e μ)` has Euler
-characteristic `|W|`. -/
+/-- *A coadjoint orbit with trivial Weyl stabilizer has Euler characteristic $`|W|`.* For a maximal
+torus {lean}`T` of a compact Lie group with Weyl group $`W`, an {name}`Ad`-invariant inner product
+{lean}`B` and $`\mu \in \mathfrak{t}` fixed by no nontrivial element of $`W`, the coadjoint orbit of
+$`B(e(\mu))` has Euler characteristic $`|W|`. -/
 theorem eulerChar_quotient_stabilizer_coadjointRepresentation_eq_card_normalizerQuotient
     (hT : IsMaximalTorus T) (hB : Representation.IsInvariantForm (adjointRepresentation ℝ I G) B)
     (hBs : B.IsSymm) (hpos : ∀ a, a ≠ 0 → 0 < B a a)

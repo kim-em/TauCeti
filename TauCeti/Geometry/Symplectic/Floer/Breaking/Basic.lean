@@ -14,98 +14,110 @@ import TauCeti.Analysis.Calculus.PeriodicDeriv
 import TauCeti.Analysis.Calculus.StripTranslate
 import TauCeti.Geometry.Symplectic.Floer.Translation.Basic
 import TauCeti.Topology.UniformSpace.LocallyUniformConvergence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Limits of translated Floer cylinders
 
-Along a cylindrical end of a Floer trajectory, or of a pair of pants, a solution with finite
-energy breaks off Hamiltonian orbits: translating it further and further along the end, the
-translates converge to a stationary cylinder `(s, t) ↦ x(t)` over a Hamiltonian orbit `x`. The
-same happens for a sequence of solutions along any sequence of windows whose energy tends to zero,
-such as the long necks between the levels of a sequence of Floer trajectories that breaks. This
-file proves the identification of the limit, which is the first step of Floer breaking.
+Along a cylindrical end of a Floer trajectory, or of a pair of pants, a solution with finite energy
+breaks off Hamiltonian orbits: translating it further and further along the end, the translates
+converge to a stationary cylinder $`(s, t) \mapsto x(t)` over a Hamiltonian orbit $`x`. The same
+happens for a sequence of solutions along any sequence of windows whose energy tends to zero, such
+as the long necks between the levels of a sequence of Floer trajectories that breaks. This file
+proves the identification of the limit, which is the first step of Floer breaking.
 
-Let `u_k` solve the Floer equation `∂_s u + J (∂_t u - X_{H_t}(u)) = 0` for the cylindrical
-perturbation `K = H_t dt` on a part `E` of the strip `ℝ × [0, 1]`, for almost complex structures
-`J_k z` with uniform tameness constants `c ‖v‖² ≤ ω(v, J_k z v)` and `‖J_k z v‖ ≤ M ‖v‖`. Let `s_k`
-be translation parameters such that every window `[a + s_k, b + s_k] × [0, 1]` eventually lies in
-`E`, and such that the energy of `u_k` over it tends to zero. For a single solution `u_k = u` of
-finite energy over `E` and `s_k` tending to infinity, in either direction, this holds as soon as
-the windows eventually lie in `E` (`TauCeti.tendsto_setLIntegral_of_eventually_subset`); for
-instance `E = [s₀, ∞) × [0, 1]` and `s_k → ∞`. Suppose that the
-translates `(s, t) ↦ u_k(s + s_k, t)` converge locally uniformly on the strip to a map `v`. Then:
+Let $`u_k` solve the Floer equation $`\partial_s u + J(\partial_t u - X_{H_t}(u)) = 0` for the
+cylindrical perturbation $`K = H_t dt` on a part $`E` of the strip $`\mathbb{R} \times [0, 1]`, for
+almost complex structures $`J_k z` with uniform tameness constants
+$`c \|v\|^2 \le \omega(v, J_k z v)` and $`\|J_k z v\| \le M \|v\|`. Let $`s_k` be translation
+parameters such that every window $`[a + s_k, b + s_k] \times [0, 1]` eventually lies in $`E`, and
+such that the energy of $`u_k` over it tends to zero. For a single solution $`u_k = u` of finite
+energy over $`E` and $`s_k` tending to infinity, in either direction, this holds as soon as the
+windows eventually lie in $`E`
+({name (scope := "TauCeti.MeasureTheory.Integral.Lebesgue.Strip")}`TauCeti.tendsto_setLIntegral_of_eventually_subset`);
+for instance $`E = [s_0, \infty) \times [0, 1]` and $`s_k \to \infty`. Suppose that the translates
+$`(s, t) \mapsto u_k(s + s_k, t)` converge locally uniformly on the strip to a map $`v`. Then:
 
-* `v` does not depend on `s` (`SymplecticForm.eq_of_tendstoLocallyUniformlyOn_comp_add`);
-* `x(t) = v(0, t)` is an orbit of the Hamiltonian vector field, `x'(t) = X_{H_t}(x(t))` on
-  `[0, 1]` (`SymplecticForm.hasDerivWithinAt_of_tendstoLocallyUniformlyOn_comp_add`);
-* if `u_k(s, 0) = u_k(s, 1)` on `E`, then `x(0) = x(1)`, so that `x` is a one-periodic orbit for
+* $`v` does not depend on $`s`
+  ({forward (full := TauCeti.SymplecticForm.eq_of_tendstoLocallyUniformlyOn_comp_add)}`SymplecticForm.eq_of_tendstoLocallyUniformlyOn_comp_add`);
+* $`x(t) = v(0, t)` is an orbit of the Hamiltonian vector field, $`x'(t) = X_{H_t}(x(t))` on
+  $`[0, 1]`
+  ({forward (full := TauCeti.SymplecticForm.hasDerivWithinAt_of_tendstoLocallyUniformlyOn_comp_add)}`SymplecticForm.hasDerivWithinAt_of_tendstoLocallyUniformlyOn_comp_add`);
+* if $`u_k(s, 0) = u_k(s, 1)` on $`E`, then $`x(0) = x(1)`, so that $`x` is a one-periodic orbit for
   a one-periodic Hamiltonian; this boundary condition passes to the limit of the translates by the
-  general `TauCeti.apply_eq_apply_of_tendstoLocallyUniformlyOn_comp_add`;
-* the limit is a stationary Floer cylinder: its perturbed derivative `dv - X_K(v)` vanishes on the
-  open strip (`SymplecticForm.perturbedFDeriv_eq_zero_of_tendstoLocallyUniformlyOn_comp_add`).
+  general
+  {name (scope := "TauCeti.Topology.UniformSpace.UniformConvergence.Translate")}`TauCeti.apply_eq_apply_of_tendstoLocallyUniformlyOn_comp_add`;
+* the limit is a stationary Floer cylinder: its perturbed derivative $`dv - X_K(v)` vanishes on the
+  open strip
+  ({forward (full := TauCeti.SymplecticForm.perturbedFDeriv_eq_zero_of_tendstoLocallyUniformlyOn_comp_add)}`SymplecticForm.perturbedFDeriv_eq_zero_of_tendstoLocallyUniformlyOn_comp_add`).
 
-If the derivatives of the translates also converge locally uniformly on the strip, to the
-derivative of `v`, then the actions `A_H(u(s_k, ·))` of the end loops converge to the action of
-`x` (`SymplecticForm.tendsto_hamiltonianAction_of_tendstoLocallyUniformlyOn_comp_add`). This uses
-the continuity of the action for uniform `C¹` convergence of loops
-(`SymplecticForm.tendsto_hamiltonianAction`). So the limiting end actions, in terms of which the
-energy identity is stated, are actions of Hamiltonian orbits.
+If the derivatives of the translates also converge locally uniformly on the strip, to the derivative
+of $`v`, then the actions $`A_H(u(s_k, \cdot))` of the end loops converge to the action of $`x`
+({forward (full := TauCeti.SymplecticForm.tendsto_hamiltonianAction_of_tendstoLocallyUniformlyOn_comp_add)}`SymplecticForm.tendsto_hamiltonianAction_of_tendstoLocallyUniformlyOn_comp_add`).
+This uses the continuity of the action for uniform $`C^1` convergence of loops
+({name (full := TauCeti.SymplecticForm.tendsto_hamiltonianAction)}`SymplecticForm.tendsto_hamiltonianAction`).
+So the limiting end actions, in terms of which the energy identity is stated, are actions of
+Hamiltonian orbits.
 
 The argument is the following. The energy over the translated windows tends to zero. By the
 coercivity of the energy density under tameness
-(`SymplecticForm.setLIntegral_norm_sq_add_norm_sq_perturbedFDeriv_le`), the `L²` norm, hence the
-`L¹` norm, of the perturbed derivative over the windows tends to zero. Its `s`-component is
-`∂_s u`, whose integral along a horizontal segment is the variation of `u` along it; its
-`t`-component is `∂_t u - X_{H_t}(u)`, whose integral along a vertical segment is the defect of
-`u` from the integral equation of the Hamiltonian flow. Both defects therefore vanish in the
-limit, which converges uniformly on compact windows. These two steps hold for any maps into a
-Banach space (`TauCeti.eq_of_tendstoLocallyUniformlyOn_comp_add` and
-`TauCeti.hasDerivWithinAt_of_tendstoLocallyUniformlyOn_comp_add`), and
-`TauCeti.Geometry.Symplectic.Floer.Breaking.Manifold` applies them to Floer cylinders in a manifold
-read through an embedding into a vector space.
+({name (full := TauCeti.SymplecticForm.setLIntegral_norm_sq_add_norm_sq_perturbedFDeriv_le)}`SymplecticForm.setLIntegral_norm_sq_add_norm_sq_perturbedFDeriv_le`),
+the $`L^2` norm, hence the $`L^1` norm, of the perturbed derivative over the windows tends to zero.
+Its $`s`-component is $`\partial_s u`, whose integral along a horizontal segment is the variation of
+$`u` along it; its $`t`-component is $`\partial_t u - X_{H_t}(u)`, whose integral along a vertical
+segment is the defect of $`u` from the integral equation of the Hamiltonian flow. Both defects
+therefore vanish in the limit, which converges uniformly on compact windows. These two steps hold
+for any maps into a Banach space ({name}`TauCeti.eq_of_tendstoLocallyUniformlyOn_comp_add` and
+{name}`TauCeti.hasDerivWithinAt_of_tendstoLocallyUniformlyOn_comp_add`), and
+{module -checked}`TauCeti.Geometry.Symplectic.Floer.Breaking.Manifold` applies them to Floer
+cylinders in a manifold read through an embedding into a vector space.
 
-The convergence of the translates is an assumption here. For periodic data and solutions with
-image in a compact set, it comes from the derivative bound that small energy gives through the
-mean-value inequality: `TauCeti.Geometry.Symplectic.Floer.CylindricalEnd` extracts locally
+The convergence of the translates is an assumption here. For periodic data and solutions with image
+in a compact set, it comes from the derivative bound that small energy gives through the mean-value
+inequality: {module -checked}`TauCeti.Geometry.Symplectic.Floer.CylindricalEnd` extracts locally
 uniformly convergent subsequences of translates and applies the results of this file to them. The
 nondegeneracy of the orbits, the convergence of the whole half-cylinder rather than a sequence of
 translates, and the exponential decay along the end are not treated here.
 
 Conversely, the windows that keep a fixed amount of energy produce nonstationary limits. If maps
-`f i`, such as translates of Floer cylinders, converge locally uniformly on an open set containing
-`[a, b] × [0, 1]` to `g`, with derivatives bounded along the loops `s = a` and `s = b`, and their
-energy over `[a, b] × [0, 1]` is frequently at least `ε > 0`, then the loops of `g` at `s = a` and
-`s = b` differ (`SymplecticForm.exists_apply_ne_apply_of_tendstoLocallyUniformlyOn`). This
-separates the nonstationary levels of a broken limit from the necks between them. It needs no
+$`f(i)`, such as translates of Floer cylinders, converge locally uniformly on an open set containing
+$`[a, b] \times [0, 1]` to $`g`, with derivatives bounded along the loops $`s = a` and $`s = b`, and
+their energy over $`[a, b] \times [0, 1]` is frequently at least $`\varepsilon > 0`, then the loops
+of $`g` at $`s = a` and $`s = b` differ
+({forward (full := TauCeti.SymplecticForm.exists_apply_ne_apply_of_tendstoLocallyUniformlyOn)}`SymplecticForm.exists_apply_ne_apply_of_tendstoLocallyUniformlyOn`).
+This separates the nonstationary levels of a broken limit from the necks between them. It needs no
 convergence of the derivatives, since the energy over the window is a difference of actions of its
-boundary loops (`SymplecticForm.tendsto_integral_floerEnergyDensity_of_tendstoUniformlyOn`).
+boundary loops
+({name (full := TauCeti.SymplecticForm.tendsto_integral_floerEnergyDensity_of_tendstoUniformlyOn)}`SymplecticForm.tendsto_integral_floerEnergyDensity_of_tendstoUniformlyOn`).
 
 ## Main results
 
-* `SymplecticForm.eq_of_tendstoLocallyUniformlyOn_comp_add`: the limit of the translates is
-  independent of `s`.
-* `SymplecticForm.hasDerivWithinAt_of_tendstoLocallyUniformlyOn_comp_add`: the limit is a
-  Hamiltonian orbit.
-* `SymplecticForm.perturbedFDeriv_eq_zero_of_tendstoLocallyUniformlyOn_comp_add`: the limit is a
-  stationary Floer cylinder.
-* `SymplecticForm.exists_periodic_hasDerivAt_of_tendsto_setLIntegral_comp_add`: for periodic data
-  and loops in a closed set `K`, the limit is the stationary cylinder over a `1`-periodic orbit in
-  `K`.
-* `SymplecticForm.tendsto_hamiltonianAction_of_tendstoLocallyUniformlyOn_comp_add`: the actions of
-  the end loops converge to the action of the limit loop.
-* `SymplecticForm.tendsto_hamiltonianAction_sub_hamiltonianAction_of_tendstoLocallyUniformly`:
+* {forward (full := TauCeti.SymplecticForm.eq_of_tendstoLocallyUniformlyOn_comp_add)}`SymplecticForm.eq_of_tendstoLocallyUniformlyOn_comp_add`:
+  the limit of the translates is independent of $`s`.
+* {forward (full := TauCeti.SymplecticForm.hasDerivWithinAt_of_tendstoLocallyUniformlyOn_comp_add)}`SymplecticForm.hasDerivWithinAt_of_tendstoLocallyUniformlyOn_comp_add`:
+  the limit is a Hamiltonian orbit.
+* {forward (full := TauCeti.SymplecticForm.perturbedFDeriv_eq_zero_of_tendstoLocallyUniformlyOn_comp_add)}`SymplecticForm.perturbedFDeriv_eq_zero_of_tendstoLocallyUniformlyOn_comp_add`:
+  the limit is a stationary Floer cylinder.
+* {forward (full := TauCeti.SymplecticForm.exists_periodic_hasDerivAt_of_tendsto_setLIntegral_comp_add)}`SymplecticForm.exists_periodic_hasDerivAt_of_tendsto_setLIntegral_comp_add`:
+  for periodic data and loops in a closed set $`K`, the limit is the stationary cylinder over a
+  $`1`-periodic orbit in $`K`.
+* {forward (full := TauCeti.SymplecticForm.tendsto_hamiltonianAction_of_tendstoLocallyUniformlyOn_comp_add)}`SymplecticForm.tendsto_hamiltonianAction_of_tendstoLocallyUniformlyOn_comp_add`:
+  the actions of the end loops converge to the action of the limit loop.
+* {forward (full := TauCeti.SymplecticForm.tendsto_hamiltonianAction_sub_hamiltonianAction_of_tendstoLocallyUniformly)}`SymplecticForm.tendsto_hamiltonianAction_sub_hamiltonianAction_of_tendstoLocallyUniformly`:
   uniformly Lipschitz maps converging to the stationary cylinder over an orbit have loop actions
   asymptotic to the action of the orbit, without convergence of the derivatives.
-* `SymplecticForm.exists_apply_ne_apply_of_tendstoLocallyUniformlyOn`: windows that keep a fixed
-  amount of energy have limits whose boundary loops differ.
+* {forward (full := TauCeti.SymplecticForm.exists_apply_ne_apply_of_tendstoLocallyUniformlyOn)}`SymplecticForm.exists_apply_ne_apply_of_tendstoLocallyUniformlyOn`:
+  windows that keep a fixed amount of energy have limits whose boundary loops differ.
 
 ## References
 
-* A. Floer, *Symplectic fixed points and holomorphic spheres*, Comm. Math. Phys. **120** (1989),
+* A. Floer, _Symplectic fixed points and holomorphic spheres_, Comm. Math. Phys. *120* (1989),
   575–611.
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
   Math. Ser. 7 (1999), Lecture 1, on finite-energy Floer cylinders and their limits at the ends.
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, Section 4.5 and the
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, Section 4.5 and the
   chapter on Floer homology, on the removal of the ends of finite-energy solutions.
 -/
 
@@ -123,7 +135,8 @@ section Segments
 
 variable {u : ℝ × ℝ → V}
 
-/-- For `K = H_t dt` the `s`-component of the perturbed derivative of a `C¹` map is continuous. -/
+/-- For $`K = H_t dt` the $`s`-component of the perturbed derivative of a $`C^1` map is continuous.
+-/
 private theorem continuousOn_perturbedFDeriv_cylindrical_stdComplexLineReal (hU : IsOpen U)
     (hu : ContDiffOn ℝ 1 u U) :
     ContinuousOn
@@ -131,8 +144,8 @@ private theorem continuousOn_perturbedFDeriv_cylindrical_stdComplexLineReal (hU 
   simp_rw [perturbedFDeriv_cylindrical_apply_stdComplexLineReal]
   exact (hu.continuousOn_fderiv_of_isOpen hU le_rfl).clm_apply continuousOn_const
 
-/-- For `K = H_t dt` with `H` jointly `C¹`, the `t`-component of the perturbed derivative of a `C¹`
-map is continuous. -/
+/-- For $`K = H_t dt` with {lean}`H` jointly $`C^1`, the $`t`-component of the perturbed derivative
+of a $`C^1` map is continuous. -/
 private theorem continuousOn_perturbedFDeriv_cylindrical_stdComplexLineImag
     (hH : ContDiff ℝ 1 (uncurry H)) (hU : IsOpen U) (hu : ContDiffOn ℝ 1 u U) :
     ContinuousOn
@@ -150,7 +163,7 @@ section Limit
 variable {u : ℕ → ℝ × ℝ → V} {E : Set (ℝ × ℝ)} {J : ℕ → ℝ × ℝ → AlmostComplexStructure V}
   {c M : ℝ} {s : ℕ → ℝ} {v : ℝ × ℝ → V}
 
-/-- The `L²` norm of the perturbed derivative over the translated windows tends to zero, by the
+/-- The $`L^2` norm of the perturbed derivative over the translated windows tends to zero, by the
 coercivity of the energy density and the vanishing of the energy over the windows. -/
 private theorem tendsto_lintegral_norm_sq_perturbedFDeriv
     (hc : 0 < c) (hJc : ∀ k, ∀ z ∈ E, ∀ w, c * ‖w‖ ^ 2 ≤ ω w (J k z w))
@@ -176,8 +189,8 @@ private theorem tendsto_lintegral_norm_sq_perturbedFDeriv
     (measurableSet_Icc.prod measurableSet_Icc) hc (fun z hz ↦ hJc k z (hk hz))
     (fun z hz ↦ hJM k z (hk hz)) fun z hz ↦ hfloer k z (hk hz)
 
-/-- On windows of a fixed size, the `L¹` norm of a continuous function is controlled by its `L²`
-norm, so the `L¹` norm of each component of the perturbed derivative over the translated windows
+/-- On windows of a fixed size, the $`L^1` norm of a continuous function is controlled by its $`L^2`
+norm, so the $`L^1` norm of each component of the perturbed derivative over the translated windows
 tends to zero. -/
 private theorem tendsto_lintegral_enorm_perturbedFDeriv (hEU : E ⊆ U)
     (hW : ∀ a b : ℝ, ∀ᶠ k in atTop, Icc (a + s k) (b + s k) ×ˢ Icc 0 1 ⊆ E) {e : ℝ × ℝ}
@@ -203,17 +216,20 @@ private theorem tendsto_lintegral_enorm_perturbedFDeriv (hEU : E ⊆ U)
   · exact le_add_of_nonneg_left (sq_nonneg _)
 
 
-/-- **Limits of translated Floer cylinders along windows of vanishing energy are stationary.**
-Let each `u_k` be `C¹` on an open set `U` and solve the Floer equation for the cylindrical
-perturbation `K = H_t dt` on `E ⊆ U`, for almost complex structures with
-`c ‖w‖² ≤ ω(w, J_k z w)` and `‖J_k z w‖ ≤ M ‖w‖` on `E`, where `c > 0` does not depend on `k`.
-Let `s_k` be translation parameters such that each window `[a + s_k, b + s_k] × [0, 1]`
-eventually lies in `E`, and such that the energy of `u_k` over it tends to zero. If the translates
-`(s, t) ↦ u_k(s + s_k, t)` converge locally uniformly on the strip `ℝ × [0, 1]` to `v`, then `v`
-does not depend on `s`.
+/-- *Limits of translated Floer cylinders along windows of vanishing energy are stationary.* Let
+each $`u_k` be $`C^1` on an open set {lean}`U` and solve the Floer equation for the cylindrical
+perturbation $`K = H_t dt` on $`E \subseteq U`, for almost complex structures with
+$`c \|w\|^2 \le \omega(w, J_k z w)` and $`\|J_k z w\| \le M \|w\|` on {lean}`E`, where $`c > 0` does
+not depend on $`k`. Let $`s_k` be translation parameters such that each window
+$`[a + s_k, b + s_k] \times [0, 1]` eventually lies in {lean}`E`, and such that the energy of $`u_k`
+over it tends to zero. If the translates $`(s, t) \mapsto u_k(s + s_k, t)` converge locally
+uniformly on the strip $`\mathbb{R} \times [0, 1]` to {lean}`v`, then {lean}`v` does not depend on
+{lean}`s`.
 
-For a single solution `u_k = u` of finite energy over `E` and `s_k → ∞`, the energy hypothesis
-follows from `TauCeti.tendsto_setLIntegral_of_eventually_subset`. -/
+For a single solution $`u_k = u` of finite energy over {lean}`E` and $`s_k \to \infty`, the energy
+hypothesis follows from
+{name (scope := "TauCeti.MeasureTheory.Integral.Lebesgue.Strip")}`TauCeti.tendsto_setLIntegral_of_eventually_subset`.
+-/
 theorem eq_of_tendstoLocallyUniformlyOn_comp_add
     (hU : IsOpen U) (hu : ∀ k, ContDiffOn ℝ 1 (u k) U) (hEU : E ⊆ U) (hc : 0 < c)
     (hJc : ∀ k, ∀ z ∈ E, ∀ w, c * ‖w‖ ^ 2 ≤ ω w (J k z w))
@@ -236,12 +252,12 @@ theorem eq_of_tendstoLocallyUniformlyOn_comp_add
       (tendsto_lintegral_norm_sq_perturbedFDeriv hc hJc hJM hfloer hW hen a b)
 
 
-/-- **Limits of translated Floer cylinders along windows of vanishing energy are Hamiltonian
-orbits.** Under the hypotheses of
-`TauCeti.SymplecticForm.eq_of_tendstoLocallyUniformlyOn_comp_add`, and for a jointly `C¹`
-Hamiltonian `H`, the path `x(t) = v(0, t)`,
-along which the limit `v(s, t) = x(t)` is stationary, solves `x'(t) = X_{H_t}(x(t))` on
-`[0, 1]`. -/
+/-- *Limits of translated Floer cylinders along windows of vanishing energy are Hamiltonian
+orbits.* Under the hypotheses of
+{name}`TauCeti.SymplecticForm.eq_of_tendstoLocallyUniformlyOn_comp_add`, and for a jointly $`C^1`
+Hamiltonian {lean}`H`, the path $`x(t) = v(0, t)`,
+along which the limit $`v(s, t) = x(t)` is stationary, solves $`x'(t) = X_{H_t}(x(t))` on
+$`[0, 1]`. -/
 theorem hasDerivWithinAt_of_tendstoLocallyUniformlyOn_comp_add (hH : ContDiff ℝ 1 (uncurry H))
     (hU : IsOpen U) (hu : ∀ k, ContDiffOn ℝ 1 (u k) U) (hEU : E ⊆ U) (hc : 0 < c)
     (hJc : ∀ k, ∀ z ∈ E, ∀ w, c * ‖w‖ ^ 2 ≤ ω w (J k z w))
@@ -273,12 +289,12 @@ theorem hasDerivWithinAt_of_tendstoLocallyUniformlyOn_comp_add (hH : ContDiff �
         (fun k ↦ continuousOn_perturbedFDeriv_cylindrical_stdComplexLineImag hH hU (hu k)) 0 1
 
 
-/-- **Limits of translated Floer cylinders along windows of vanishing energy are stationary
-solutions.** Under the hypotheses
-of `TauCeti.SymplecticForm.eq_of_tendstoLocallyUniformlyOn_comp_add`, and for a jointly `C¹`
-Hamiltonian `H`, the perturbed derivative
-`dv - X_K(v)` of the limit vanishes on the open strip `ℝ × (0, 1)`: the limit is the stationary
-solution `(s, t) ↦ v(0, t)` over a Hamiltonian orbit. -/
+/-- *Limits of translated Floer cylinders along windows of vanishing energy are stationary
+solutions.* Under the hypotheses of
+{name}`TauCeti.SymplecticForm.eq_of_tendstoLocallyUniformlyOn_comp_add`, and for a jointly $`C^1`
+Hamiltonian {lean}`H`, the perturbed derivative $`dv - X_K(v)` of the limit vanishes on the open
+strip $`\mathbb{R} \times (0, 1)`: the limit is the stationary solution $`(s, t) \mapsto v(0, t)`
+over a Hamiltonian orbit. -/
 theorem perturbedFDeriv_eq_zero_of_tendstoLocallyUniformlyOn_comp_add
     (hH : ContDiff ℝ 1 (uncurry H))
     (hU : IsOpen U) (hu : ∀ k, ContDiffOn ℝ 1 (u k) U) (hEU : E ⊆ U) (hc : 0 < c)
@@ -307,15 +323,17 @@ theorem perturbedFDeriv_eq_zero_of_tendstoLocallyUniformlyOn_comp_add
   rw [perturbedFDeriv_comp_snd_apply hd.differentiableAt, hd.deriv]
   simp
 
-/-- **Limits of translates along windows of vanishing energy are stationary cylinders over
-orbits.** Let `H` be a `C¹` Hamiltonian, `1`-periodic in time, `K` a closed set and `S` an open
-set of `s`-values. Let `u k` be `C¹` on `S × ℝ`, with `1`-periodic loops `t ↦ u k (s, t)` in `K`
-for `s ∈ S`, solving the Floer equation `∂_s u + J_k (∂_t u - X_{H_t}(u)) = 0` on `S × [0, 1]` for
-uniformly tame almost complex structures, `c ‖w‖² ≤ ω(w, J_k z w)` and `‖J_k z w‖ ≤ M ‖w‖` with
-`c > 0`. Suppose that every window `[a + s k, b + s k]` eventually lies in `S` and that the energy
-of `u k` over `[a + s k, b + s k] × [0, 1]` tends to zero. If the translates
-`(s', t) ↦ u k (s' + s k, t)` converge locally uniformly to `v`, then `v(s', t) = x(t)` for a
-`1`-periodic orbit `x` of the Hamiltonian vector field with values in `K`. -/
+/-- *Limits of translates along windows of vanishing energy are stationary cylinders over orbits.*
+Let {lean}`H` be a $`C^1` Hamiltonian, $`1`-periodic in time, {lean}`K` a closed set and {lean}`S`
+an open set of {lean}`s`-values. Let $`u(k)` be $`C^1` on $`S \times \mathbb{R}`, with $`1`-periodic
+loops $`t \mapsto u k (s, t)` in {lean}`K` for $`s \in S`, solving the Floer equation
+$`\partial_s u + J_k(\partial_t u - X_{H_t}(u)) = 0` on $`S \times [0, 1]` for uniformly tame almost
+complex structures, $`c \|w\|^2 \le \omega(w, J_k z w)` and $`\|J_k z w\| \le M \|w\|` with
+$`c > 0`. Suppose that every window $`[a + s(k), b + s(k)]` eventually lies in {lean}`S` and that
+the energy of $`u(k)` over $`[a + s k, b + s k] \times [0, 1]` tends to zero. If the translates
+$`(s', t) \mapsto u(k)(s' + s(k), t)` converge locally uniformly to {lean}`v`, then
+$`v(s', t) = x(t)` for a $`1`-periodic orbit $`x` of the Hamiltonian vector field with values in
+{lean}`K`. -/
 theorem exists_periodic_hasDerivAt_of_tendsto_setLIntegral_comp_add
     (hH : ContDiff ℝ 1 (uncurry H)) (hHper : Periodic H 1) {K : Set V} (hK : IsClosed K)
     {S : Set ℝ} (hS : IsOpen S) (hu : ∀ k, ContDiffOn ℝ 1 (u k) (S ×ˢ univ))
@@ -371,15 +389,16 @@ section Action
 
 variable {u : ℝ × ℝ → V} {s : ℕ → ℝ} {v : ℝ × ℝ → V}
 
-/-- **The end actions converge to the action of the limit loop.** Let `H` be a continuous
-time-dependent Hamiltonian and let `u` be `C¹` on an open set `U` that eventually contains the
-segments `{s_k} × [0, 1]`. If the translates `(s, t) ↦ u(s + s_k, t)` and their derivatives
-converge locally uniformly on the strip `ℝ × [0, 1]` to `v` and to the derivative of `v`, where `v`
-is differentiable along `{0} × [0, 1]`, then the actions of the loops `t ↦ u(s_k, t)` converge to
-the action of the loop `x(t) = v(0, t)`.
+/-- *The end actions converge to the action of the limit loop.* Let {lean}`H` be a continuous
+time-dependent Hamiltonian and let {lean}`u` be $`C^1` on an open set {lean}`U` that eventually
+contains the segments $`\{s_k\} \times [0, 1]`. If the translates $`(s, t) \mapsto u(s + s_k, t)`
+and their derivatives converge locally uniformly on the strip $`\mathbb{R} \times [0, 1]` to
+{lean}`v` and to the derivative of {lean}`v`, where {lean}`v` is differentiable along
+$`\{0\} \times [0, 1]`, then the actions of the loops $`t \mapsto u(s_k, t)` converge to the action
+of the loop $`x(t) = v(0, t)`.
 
 Under the hypotheses of
-`TauCeti.SymplecticForm.hasDerivWithinAt_of_tendstoLocallyUniformlyOn_comp_add`, `x` is a
+{name}`TauCeti.SymplecticForm.hasDerivWithinAt_of_tendstoLocallyUniformlyOn_comp_add`, $`x` is a
 Hamiltonian orbit, so the end actions converge to the action of an orbit. -/
 theorem tendsto_hamiltonianAction_of_tendstoLocallyUniformlyOn_comp_add
     (hH : Continuous (uncurry H)) (hU : IsOpen U) (hu : ContDiffOn ℝ 1 u U)
@@ -409,11 +428,11 @@ theorem tendsto_hamiltonianAction_of_tendstoLocallyUniformlyOn_comp_add
     · simp [(hasDerivAt_slice_right (hk t ht)).deriv]
     · simp [(hasDerivAt_slice_right (hv t ht)).deriv]
 
-/-- **Loops converging to an orbit have asymptotically equal actions.** Let `H` be a `C¹`
-Hamiltonian and `x` a `1`-periodic orbit of its Hamiltonian vector field. Let `f k` be `C¹` maps
-with `1`-periodic loops and a common Lipschitz constant, converging locally uniformly to the
-stationary cylinder `(s, t) ↦ x(t)`. Then the actions of the loops `f k (0, ·)` are asymptotic to
-the action of `x`. No convergence of the derivatives is needed. -/
+/-- *Loops converging to an orbit have asymptotically equal actions.* Let {lean}`H` be a $`C^1`
+Hamiltonian and {lean}`x` a $`1`-periodic orbit of its Hamiltonian vector field. Let $`f(k)` be
+$`C^1` maps with $`1`-periodic loops and a common Lipschitz constant, converging locally uniformly
+to the stationary cylinder $`(s, t) \mapsto x(t)`. Then the actions of the loops $`f k (0, \cdot)`
+are asymptotic to the action of {lean}`x`. No convergence of the derivatives is needed. -/
 theorem tendsto_hamiltonianAction_sub_hamiltonianAction_of_tendstoLocallyUniformly
     (hH : ContDiff ℝ 1 (uncurry H)) {f : ℕ → ℝ × ℝ → V} (hf : ∀ k, ContDiff ℝ 1 (f k))
     (hper : ∀ k s, Periodic (fun t ↦ f k (s, t)) 1) {L : ℝ≥0} (hL : ∀ k, LipschitzWith L (f k))
@@ -456,24 +475,25 @@ section Nonstationary
 variable {ι : Type*} {l : Filter ι} [l.IsCountablyGenerated] {f : ι → ℝ × ℝ → V}
   {g : ℝ × ℝ → V} {a b L ε : ℝ}
 
-/-- **Windows that keep a fixed amount of energy have nonstationary limits.** Let `H` be a `C¹`
-time-dependent Hamiltonian, and let the maps `f i` be eventually `C²` on an open set `U` containing
-`[a, b] × [0, 1]`, with `f i (s, 1) = f i (s, 0)` for `s ∈ [a, b]` and with derivatives bounded by
-`L` along the loops `s = a` and `s = b`. Suppose that the `f i` converge locally uniformly on `U` to
-`g`, and that frequently their Floer energy over `[a, b] × [0, 1]` for `K = H_t dt` is at least
-`ε > 0`. Then the loops of `g` at `s = a` and at `s = b` differ. In particular `g` is not
-independent of `s` on the window, so it is not a stationary cylinder over an orbit.
+/-- *Windows that keep a fixed amount of energy have nonstationary limits.* Let {lean}`H` be a
+$`C^1` time-dependent Hamiltonian, and let the maps $`f(i)` be eventually $`C^2` on an open set
+{lean}`U` containing $`[a, b] \times [0, 1]`, with $`f(i)(s, 1) = f(i)(s, 0)` for $`s \in [a, b]`
+and with derivatives bounded by {lean}`L` along the loops $`s = a` and $`s = b`. Suppose that the
+$`f(i)` converge locally uniformly on {lean}`U` to {lean}`g`, and that frequently their Floer energy
+over $`[a, b] \times [0, 1]` for $`K = H_t dt` is at least $`\varepsilon > 0`. Then the loops of
+{lean}`g` at $`s = a` and at $`s = b` differ. In particular {lean}`g` is not independent of $`s` on
+the window, so it is not a stationary cylinder over an orbit.
 
-The `f i` are typically translates `z ↦ u_i(z + (σ_i, 0))` of Floer cylinders, with `U` the
-complement of the bubbling points of a compactness theorem, and `[a, b]` a window in which the
-energy of the translates does not go to zero. This is the property that distinguishes the
+The $`f(i)` are typically translates $`z \mapsto u_i(z + (\sigma_i, 0))` of Floer cylinders, with
+{lean}`U` the complement of the bubbling points of a compactness theorem, and $`[a, b]` a window in
+which the energy of the translates does not go to zero. This is the property that distinguishes the
 nonstationary levels of a broken limit from the necks between them, along which the energy does go
 to zero and the translates converge to stationary cylinders
-(`TauCeti.SymplecticForm.eq_of_tendstoLocallyUniformlyOn_comp_add`). No convergence of the
+({name}`TauCeti.SymplecticForm.eq_of_tendstoLocallyUniformlyOn_comp_add`). No convergence of the
 derivatives is assumed: the energy over the window is the difference of the actions of its two
 boundary loops, and uniform convergence of loops of bounded speed to a common limit makes such
 differences tend to zero
-(`TauCeti.SymplecticForm.tendsto_integral_floerEnergyDensity_of_tendstoUniformlyOn`). -/
+({name}`TauCeti.SymplecticForm.tendsto_integral_floerEnergyDensity_of_tendstoUniformlyOn`). -/
 theorem exists_apply_ne_apply_of_tendstoLocallyUniformlyOn (hH : ContDiff ℝ 1 (uncurry H))
     (hU : IsOpen U) (hf : ∀ᶠ i in l, ContDiffOn ℝ 2 (f i) U) (hab : a ≤ b)
     (hRU : Icc a b ×ˢ Icc 0 1 ⊆ U) (hper : ∀ᶠ i in l, ∀ s ∈ Icc a b, f i (s, 1) = f i (s, 0))

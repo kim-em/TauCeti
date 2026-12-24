@@ -14,36 +14,41 @@ import Mathlib.Topology.Algebra.Module.FiniteDimensionBilinear
 import TauCeti.Analysis.Calculus.FDeriv.Integrable.Basic
 import TauCeti.Geometry.Symplectic.Duality
 import TauCeti.MeasureTheory.Integral.DivergenceTheorem
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Symplectic Stokes on a finite-energy punctured disc
 
 The symplectic area of a finite-energy map on a punctured disc equals the action of its outer
-boundary loop for the primitive `λₓ(v) = ½ ω(x, v)`. No extension, bounded image, or boundary
-decay at the puncture is assumed. In particular this identity applies before removal of a
-singularity has been proved. Both results hold in any finite-dimensional real normed space.
+boundary loop for the primitive $`\lambda_x(v) = \tfrac{1}{2} \omega(x, v)`. No extension, bounded
+image, or boundary decay at the puncture is assumed. In particular this identity applies before
+removal of a singularity has been proved. Both results hold in any finite-dimensional real normed
+space.
 
-The vanishing-action result requires `C¹` regularity near the punctured closed disc and a
-square-integrable differential. The Stokes identity requires `C²` regularity there, including
-the outer boundary. For a `J`-holomorphic map, this area identity is the input to the radial
-energy-decay argument in removal of singularities. For a map which is `C²` on the whole closed
+The vanishing-action result requires $`C^1` regularity near the punctured closed disc and a
+square-integrable differential. The Stokes identity requires $`C^2` regularity there, including the
+outer boundary. For a $`J`-holomorphic map, this area identity is the input to the radial
+energy-decay argument in removal of singularities. For a map which is $`C^2` on the whole closed
 disc the energy is automatically finite, which gives Stokes' formula on the closed disc
-(`TauCeti.SymplecticForm.integral_fderiv_apply_closedBall`, with the boundary term written as the
-loop area of the boundary circle in
-`TauCeti.SymplecticForm.integral_fderiv_apply_closedBall_eq_loopArea`, and in the real coordinates
-`ℝ × ℝ ≃ ℂ`, `TauCeti.SymplecticForm.integral_fderiv_apply_preimage_closedBall`).
+({forward}`TauCeti.SymplecticForm.integral_fderiv_apply_closedBall`, with the boundary term written
+as the loop area of the boundary circle in
+{forward}`TauCeti.SymplecticForm.integral_fderiv_apply_closedBall_eq_loopArea`, and in the real
+coordinates $`\mathbb{R} \times \mathbb{R} \simeq \mathbb{C}`,
+{forward}`TauCeti.SymplecticForm.integral_fderiv_apply_preimage_closedBall`).
 
-Holomorphic discs are usually known to be `C²` only inside, and `C¹` up to their boundary. For
+Holomorphic discs are usually known to be $`C^2` only inside, and $`C^1` up to their boundary. For
 such a map Stokes' formula holds on the open disc
-(`TauCeti.SymplecticForm.integral_fderiv_apply_ball_of_contDiffOn`), as the special case of
-Green's formula for bilinear pairings on a disc with `C¹` boundary values,
-`ContinuousLinearMap.integral_bilinear_fderiv_sub_ball`. Its area density is integrable, since
+({forward}`TauCeti.SymplecticForm.integral_fderiv_apply_ball_of_contDiffOn`), as the special case of
+Green's formula for bilinear pairings on a disc with $`C^1` boundary values,
+{name}`ContinuousLinearMap.integral_bilinear_fderiv_sub_ball`. Its area density is integrable, since
 the differential extends continuously to the closed disc
-(`TauCeti.SymplecticForm.integrableOn_fderiv_apply_ball_of_contDiffOn`).
+({forward}`TauCeti.SymplecticForm.integrableOn_fderiv_apply_ball_of_contDiffOn`).
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed.,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed.,
   Sections 4.4 and 4.5.
 -/
 
@@ -128,7 +133,7 @@ theorem exists_tendsto_integral_apply_circleMap_nhds_zero (ω : SymplecticForm V
     squeeze_zero_norm haction (by simpa using tendsto_const_nhds.mul hδlim)
   exact ⟨r, fun n ↦ ⟨(hr n).1, (hr n).2.le.trans (hδb n)⟩, hrlim, hactionlim⟩
 
-/-- **Stokes' formula on a finite-energy punctured disc.** The integral of the pullback of a
+/-- *Stokes' formula on a finite-energy punctured disc.* The integral of the pullback of a
 constant symplectic form equals the outer boundary action. The value of the map at the puncture
 is unrestricted, and the map need not be holomorphic. -/
 theorem integral_fderiv_apply_punctured_disc (ω : SymplecticForm V) {u : ℂ → V}
@@ -182,9 +187,9 @@ theorem integral_fderiv_apply_punctured_disc (ω : SymplecticForm V) {u : ℂ �
     simpa using (tendsto_const_nhds.sub hactionlim).const_mul (1 / 2 : ℝ)
   exact tendsto_nhds_unique hlim (hstokes.congr (fun n ↦ (heq n).symm))
 
-/-- **Stokes' formula on a closed disc.** For a map which is `C²` at every point of the closed
-disc `‖z - z₀‖ ≤ b`, the integral over the disc of the pullback of a constant symplectic form is
-half the integral of `ω(u, ∂_θ u)` along the boundary circle. -/
+/-- *Stokes' formula on a closed disc.* For a map which is $`C^2` at every point of the closed disc
+$`\|z - z_0\| \le b`, the integral over the disc of the pullback of a constant symplectic form is
+half the integral of $`\omega(u, \partial_\theta u)` along the boundary circle. -/
 theorem integral_fderiv_apply_closedBall (ω : SymplecticForm V) {u : ℂ → V} (z₀ : ℂ) {b : ℝ}
     (hb : 0 < b) (hu : ∀ z ∈ Metric.closedBall z₀ b, ContDiffAt ℝ 2 u z) :
     (∫ z in Metric.closedBall z₀ b, ω (fderiv ℝ u z 1) (fderiv ℝ u z I)) =
@@ -204,7 +209,7 @@ theorem integral_fderiv_apply_closedBall (ω : SymplecticForm V) {u : ℂ → V}
   exact ω.integral_fderiv_apply_punctured_disc z₀ hb (fun z hz ↦ hu z (hsub hz))
     ((hcont.integrableOn_compact (isCompact_closedBall z₀ b)).mono_set hsub)
 
-/-- The area density of a map which is `C¹` on a closed disc is integrable on the open disc:
+/-- The area density of a map which is $`C^1` on a closed disc is integrable on the open disc:
 its differential extends continuously to the closed disc. -/
 theorem integrableOn_fderiv_apply_ball_of_contDiffOn (ω : SymplecticForm V) {u : ℂ → V} (z₀ : ℂ)
     {b : ℝ} (hu : ContDiffOn ℝ 1 u (Metric.closedBall z₀ b)) :
@@ -212,11 +217,11 @@ theorem integrableOn_fderiv_apply_ball_of_contDiffOn (ω : SymplecticForm V) {u 
   integrableOn_ball_comp_fderiv_of_contDiffOn (F := fun L ↦ ω (L 1) (L I))
     (ω.continuous_apply_comp (by fun_prop) (by fun_prop)) hu
 
-/-- **Stokes' formula on a disc with `C¹` boundary values.** For a map which is `C²` on the open
-disc `‖z - z₀‖ < b` and `C¹` up to its boundary circle, the integral over the open disc of the
-pullback of a constant symplectic form is half the integral of `ω(u, ∂_θ u)` along the boundary
-circle. Unlike `TauCeti.SymplecticForm.integral_fderiv_apply_closedBall`, no second derivative is
-required at the boundary. -/
+/-- *Stokes' formula on a disc with $`C^1` boundary values.* For a map which is $`C^2` on the open
+disc $`\|z - z_0\| < b` and $`C^1` up to its boundary circle, the integral over the open disc of the
+pullback of a constant symplectic form is half the integral of $`\omega(u, \partial_\theta u)` along
+the boundary circle. Unlike {name}`TauCeti.SymplecticForm.integral_fderiv_apply_closedBall`, no
+second derivative is required at the boundary. -/
 theorem integral_fderiv_apply_ball_of_contDiffOn (ω : SymplecticForm V) {u : ℂ → V} (z₀ : ℂ)
     {b : ℝ} (hb : 0 ≤ b) (hu : ∀ z ∈ Metric.ball z₀ b, ContDiffAt ℝ 2 u z)
     (hu₁ : ContDiffOn ℝ 1 u (Metric.closedBall z₀ b)) :
@@ -234,9 +239,9 @@ theorem integral_fderiv_apply_ball_of_contDiffOn (ω : SymplecticForm V) {u : �
   simp only [hB] at hgreen
   linarith
 
-/-- **Stokes' formula on a closed disc, as a loop area.** For a map which is `C²` at every point
-of the closed disc `‖z - z₀‖ ≤ b`, the symplectic area over the disc is the loop area of the
-boundary circle `t ↦ u(z₀ + b e^{2πit})`, traversed once counterclockwise. -/
+/-- *Stokes' formula on a closed disc, as a loop area.* For a map which is $`C^2` at every point
+of the closed disc $`\|z - z_0\| \le b`, the symplectic area over the disc is the loop area of the
+boundary circle $`t \mapsto u(z_0 + b e^{2\pi i t})`, traversed once counterclockwise. -/
 theorem integral_fderiv_apply_closedBall_eq_loopArea (ω : SymplecticForm V) {u : ℂ → V}
     (z₀ : ℂ) {b : ℝ} (hb : 0 < b) (hu : ∀ z ∈ Metric.closedBall z₀ b, ContDiffAt ℝ 2 u z) :
     ∫ z in Metric.closedBall z₀ b, ω (fderiv ℝ u z 1) (fderiv ℝ u z I) =
@@ -247,10 +252,11 @@ theorem integral_fderiv_apply_closedBall_eq_loopArea (ω : SymplecticForm V) {u 
   rw [ω.integral_fderiv_apply_closedBall z₀ hb hu]
   exact h.symm
 
-/-- **Stokes' formula on a closed disc, in real coordinates.** For a map `u : ℝ × ℝ → V` which is
-`C²` at every point of the preimage of the closed disc `‖z - z₀‖ ≤ b` under `ℝ × ℝ ≃ ℂ`, the
-symplectic area of `u` over this preimage is half the integral of `ω(u, ∂_θ u)` along the
-boundary circle. -/
+/-- *Stokes' formula on a closed disc, in real coordinates.* For a map
+$`u : \mathbb{R} \times \mathbb{R} \to V` which is $`C^2` at every point of the preimage of the
+closed disc $`\|z - z_0\| \le b` under $`\mathbb{R} \times \mathbb{R} \simeq \mathbb{C}`, the
+symplectic area of {lean}`u` over this preimage is half the integral of
+$`\omega(u, \partial_\theta u)` along the boundary circle. -/
 theorem integral_fderiv_apply_preimage_closedBall (ω : SymplecticForm V) {u : ℝ × ℝ → V}
     (z₀ : ℂ) {b : ℝ} (hb : 0 < b)
     (hu : ∀ z ∈ equivRealProdCLM.symm ⁻¹' Metric.closedBall z₀ b, ContDiffAt ℝ 2 u z) :

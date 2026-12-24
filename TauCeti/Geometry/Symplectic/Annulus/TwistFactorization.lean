@@ -28,102 +28,111 @@ import TauCeti.Analysis.Normed.Operator.Prod
 import TauCeti.Data.Nat.Cast.Order.Field
 import TauCeti.Logic.Equiv.Set
 import TauCeti.Topology.Algebra.Module.Determinant
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Twist factorization of maps of the strip with near-identity derivative
 
-Let `R_c(x, y) = (x + c y, y)` be the shear of the plane `ℝ × ℝ` with twist `c`
-(`TauCeti.stripShear c`). For `c > 0` it is a positive twist map: writing `X` for the first
-component of a map, `R_c` has `∂ₓ X = 1 > 0` and `∂_y X = c > 0`.
+Let $`R_c(x, y) = (x + c y, y)` be the shear of the plane $`\mathbb{R} \times \mathbb{R}` with twist
+$`c` ({forward_lean}`TauCeti.stripShear c`). For $`c > 0` it is a positive twist map: writing $`X`
+for the first component of a map, $`R_c` has $`\partial_x X = 1 > 0` and $`\partial_y X = c > 0`.
 
-Every map `H` of the strip is `R_c ∘ N` for `N = R_c⁻¹ ∘ H`. This file shows that where the
-derivative of `H` is close to the identity, the first component `X` of `N` has the derivative
-signs of a *negative* twist map, `∂ₓ X > 0` and `∂_y X < 0`. Precisely, if `‖DH(q) - 1‖ ≤ δ` then
-the first component of `N` satisfies
+Every map $`H` of the strip is $`R_c \circ N` for $`N = R_c^{-1} \circ H`. This file shows that
+where the derivative of $`H` is close to the identity, the first component $`X` of $`N` has the
+derivative signs of a _negative_ twist map, $`\partial_x X > 0` and $`\partial_y X < 0`. Precisely,
+if $`\|DH(q) - 1\| \le \delta` then the first component of $`N` satisfies
 
-`∂ₓ X ≥ 1 - δ (1 + c)` and `∂_y X ≤ δ (1 + c) - c`
+$`\partial_x X \ge 1 - \delta (1 + c)` and $`\partial_y X \le \delta (1 + c) - c`
 
-at `q` (`TauCeti.one_sub_mul_le_fderiv_stripShear_symm_comp_apply_fst`,
-`TauCeti.fderiv_stripShear_symm_comp_apply_fst_le`), so both signs are strict once
-`δ (1 + c) < min 1 c`. These follow from the formula `∂X - c ∂Y` for the derivative of the first
-component of `N`, where `(X, Y)` are the components of `H`
-(`TauCeti.fderiv_stripShear_symm_comp_apply_fst`). The factor `N` has the same Jacobian
-determinant as `H` (`TauCeti.det_fderiv_stripShear_symm_comp`). Since
-`R_c⁻¹ = R_(-c)` (`TauCeti.stripShear_symm`) leaves second coordinates unchanged
-(`TauCeti.stripShear_symm_apply`) and commutes with the deck translation
-(`TauCeti.stripShear_add_fst`), `N` maps each boundary line of the strip into itself and commutes
-with the deck translation whenever `H` does.
+at $`q` ({forward}`TauCeti.one_sub_mul_le_fderiv_stripShear_symm_comp_apply_fst`,
+{forward}`TauCeti.fderiv_stripShear_symm_comp_apply_fst_le`), so both signs are strict once
+$`\delta (1 + c) < \min 1 c`. These follow from the formula $`\partial X - c \partial Y` for the
+derivative of the first component of $`N`, where $`(X, Y)` are the components of $`H`
+({forward}`TauCeti.fderiv_stripShear_symm_comp_apply_fst`). The factor $`N` has the same Jacobian
+determinant as $`H` ({forward}`TauCeti.det_fderiv_stripShear_symm_comp`). Since $`R_c^{-1} = R_{-c}`
+({name}`TauCeti.stripShear_symm`) leaves second coordinates unchanged
+({name}`TauCeti.stripShear_symm_apply`) and commutes with the deck translation
+({name}`TauCeti.stripShear_add_fst`), $`N` maps each boundary line of the strip into itself and
+commutes with the deck translation whenever $`H` does.
 
-The second half supplies the smallness. Let `t ↦ h_t`, `t ∈ [0, 1]`, be a path of maps of the
-plane whose derivatives `Dh_t(p)` are jointly continuous and invertible over the unit square and
-periodic under `(x, y) ↦ (x + 1, y)`, as for the lifts to the strip of an isotopy of the annulus.
-For `s, t ∈ [0, 1]` an *increment* is a map `H` with `H ∘ h_s = h_t` near a point `p`, for
-instance `h_t ∘ h_s⁻¹`. Its derivative at `h_s(p)` is `Dh_t(p) Dh_s(p)⁻¹`, and uniform
-continuity on the compact set of times and points of the unit square makes it uniformly close to
-the identity when `|t - s|` is small (`TauCeti.exists_pos_forall_norm_fderiv_sub_one_lt`).
-Hence for every `c > 0` there is a mesh below which every increment `H` is `R_c ∘ N` where the
-first component of `N = R_c⁻¹ ∘ H` has `∂ₓ X > 0` and `∂_y X < 0` at every point `h_s(p)` with
-`p` in the strip (`TauCeti.exists_pos_forall_fderiv_stripShear_symm_comp_apply_fst_pos_and_neg`),
-and in particular one uniform partition `t_j = j / K` of `[0, 1]` works for all its increments
-(`TauCeti.exists_pos_forall_lt_fderiv_stripShear_symm_comp_div_apply_fst_pos_and_neg`). This is
-the intended use: when the maps `h_t` preserve the strip, composing the increments writes the
-time-one map `h_1 ∘ h_0⁻¹` as a composition of `2K` maps alternating between the factors `N_j`
-and the shear `R_c`, whose derivatives have these signs. Such factors are the ones whose generating
-functions enter the finite-dimensional action of the generating-function proof of the
-Poincaré–Birkhoff theorem.
+The second half supplies the smallness. Let $`t \mapsto h_t`, $`t \in [0, 1]`, be a path of maps of
+the plane whose derivatives $`Dh_t(p)` are jointly continuous and invertible over the unit square
+and periodic under $`(x, y) \mapsto (x + 1, y)`, as for the lifts to the strip of an isotopy of the
+annulus. For $`s, t \in [0, 1]` an _increment_ is a map $`H` with $`H \circ h_s = h_t` near a point
+$`p`, for instance $`h_t \circ h_s^{-1}`. Its derivative at $`h_s(p)` is $`Dh_t(p) \, Dh_s(p)^{-1}`,
+and uniform continuity on the compact set of times and points of the unit square makes it uniformly
+close to the identity when $`|t - s|` is small
+({forward}`TauCeti.exists_pos_forall_norm_fderiv_sub_one_lt`). Hence for every $`c > 0` there is a
+mesh below which every increment $`H` is $`R_c \circ N` where the first component of
+$`N = R_c^{-1} \circ H` has $`\partial_x X > 0` and $`\partial_y X < 0` at every point $`h_s(p)`
+with $`p` in the strip
+({forward}`TauCeti.exists_pos_forall_fderiv_stripShear_symm_comp_apply_fst_pos_and_neg`), and in
+particular one uniform partition $`t_j = j / K` of $`[0, 1]` works for all its increments
+({forward}`TauCeti.exists_pos_forall_lt_fderiv_stripShear_symm_comp_div_apply_fst_pos_and_neg`).
+This is the intended use: when the maps $`h_t` preserve the strip, composing the increments writes
+the time-one map $`h_1 \circ h_0^{-1}` as a composition of $`2K` maps alternating between the
+factors $`N_j` and the shear $`R_c`, whose derivatives have these signs. Such factors are the ones
+whose generating functions enter the finite-dimensional action of the generating-function proof of
+the Poincaré–Birkhoff theorem.
 
-The last part assembles the factorization. For a path `t ↦ φ_t` of homeomorphisms of the plane,
-a twist `c` and `K > 0`, the **twist chain** (`TauCeti.stripTwistChain φ c K`) is the sequence of
-maps `F_0, F_1, …` with `F_(2j) = N_j = R_c⁻¹ ∘ φ_(t_(j+1)) ∘ φ_(t_j)⁻¹` and `F_(2j+1) = R_c` for
-`t_j = j / K`. Each pair `R_c ∘ N_j` is the increment `φ_(t_(j+1)) ∘ φ_(t_j)⁻¹`, so along an orbit
-`z_(k+1) = F_k(z_k)` of the first `2K` factors, `z_(2K) = φ_1 (φ_0⁻¹ z_0)`: the composite
-`F_(2K-1) ∘ ⋯ ∘ F_0` is exactly `φ_1 ∘ φ_0⁻¹`
-(`TauCeti.stripTwistChain_orbit_two_mul_self`). When every `φ_t`, `t ∈ [0, 1]`, maps the strip
-`ℝ × [0, 1]` and each of its boundary lines onto itself, commutes with the deck translation and has
-Jacobian determinant `1` on the strip, each of the `2K` factors maps the strip and each of its
-boundary lines into itself, commutes with the deck translation on the strip and has Jacobian
-determinant `1` there (`TauCeti.stripTwistChain_mem_strip`, `TauCeti.stripTwistChain_apply_snd`,
-`TauCeti.stripTwistChain_add_fst`, `TauCeti.det_fderiv_stripTwistChain`). If moreover the
-derivatives `Dφ_t(p)` are jointly continuous over the unit square and invariant under the deck
-translation, then for every twist `c > 0` there is `K > 0` such that the `2K` factors are
-alternately negative and positive twist maps: the first component of each of them is strictly
-increasing in `x` along each line `y = t`, and in `y ∈ [0, 1]` it is strictly decreasing for the
-factors `N_j` and strictly increasing for `R_c`
-(`TauCeti.exists_pos_forall_strictMono_stripTwistChain`). These are the monotonicity hypotheses of
-the closing defect of broken orbits of a chain of strip maps
-(`TauCeti.stripClosingDefect_lt_stripClosingDefect`).
+The last part assembles the factorization. For a path $`t \mapsto \varphi_t` of homeomorphisms of
+the plane, a twist $`c` and $`K > 0`, the *twist chain*
+({forward_lean}`TauCeti.stripTwistChain φ c K`) is the sequence of maps $`F_0, F_1, \ldots` with
+$`F_{2j} = N_j = R_c^{-1} \circ \varphi_{t_{j+1}} \circ \varphi_{t_j}^{-1}` and $`F_{2j+1} = R_c`
+for $`t_j = j / K`. Each pair $`R_c \circ N_j` is the increment
+$`\varphi_{t_{j+1}} \circ \varphi_{t_j}^{-1}`, so along an orbit $`z_{k+1} = F_k(z_k)` of the first
+$`2K` factors, $`z_{2K} = \varphi_1 (\varphi_0^{-1} z_0)`: the composite
+$`F_{2K-1} \circ \cdots \circ F_0` is exactly $`\varphi_1 \circ \varphi_0^{-1}`
+({forward}`TauCeti.stripTwistChain_orbit_two_mul_self`). When every $`\varphi_t`, $`t \in [0, 1]`,
+maps the strip $`\mathbb{R} \times [0, 1]` and each of its boundary lines onto itself, commutes with
+the deck translation and has Jacobian determinant $`1` on the strip, each of the $`2K` factors maps
+the strip and each of its boundary lines into itself, commutes with the deck translation on the
+strip and has Jacobian determinant $`1` there ({forward}`TauCeti.stripTwistChain_mem_strip`,
+{forward}`TauCeti.stripTwistChain_apply_snd`, {forward}`TauCeti.stripTwistChain_add_fst`,
+{forward}`TauCeti.det_fderiv_stripTwistChain`). If moreover the derivatives $`D\varphi_t(p)` are
+jointly continuous over the unit square and invariant under the deck translation, then for every
+twist $`c > 0` there is $`K > 0` such that the $`2K` factors are alternately negative and positive
+twist maps: the first component of each of them is strictly increasing in $`x` along each line
+$`y = t`, and in $`y \in [0, 1]` it is strictly decreasing for the factors $`N_j` and strictly
+increasing for $`R_c` ({forward}`TauCeti.exists_pos_forall_strictMono_stripTwistChain`). These are
+the monotonicity hypotheses of the closing defect of broken orbits of a chain of strip maps
+({name (scope := "TauCeti.Geometry.Symplectic.Annulus.ClosingDefect")}`TauCeti.stripClosingDefect_lt_stripClosingDefect`).
 
-The shear `R_c` must be fixed relative to the size of the increments: for the increment
-`H(x, y) = (x + (2y - 1) / 8, y)`, the factor `R_c⁻¹ ∘ H` has `∂_y X = 1 / 4 - c`, which is
-negative for `c = 1` but positive for `c = 1 / 8` (see the examples at the end of the file).
+The shear $`R_c` must be fixed relative to the size of the increments: for the increment
+$`H(x, y) = (x + (2y - 1) / 8, y)`, the factor $`R_c^{-1} \circ H` has $`\partial_y X = 1 / 4 - c`,
+which is negative for $`c = 1` but positive for $`c = 1 / 8` (see the examples at the end of the
+file).
 
 ## Main results
 
-* `TauCeti.fderiv_stripShear_symm_comp_apply_fst`: the first component of the derivative of
-  `R_c⁻¹ ∘ H`.
-* `TauCeti.one_sub_mul_le_fderiv_stripShear_symm_comp_apply_fst`,
-  `TauCeti.fderiv_stripShear_symm_comp_apply_fst_le`: the twist bounds of `R_c⁻¹ ∘ H` at a point
-  where the derivative of `H` is within `δ` of the identity.
-* `TauCeti.exists_pos_forall_norm_fderiv_sub_one_lt`: increments of a `C¹` path of maps of the
-  strip over short time intervals have derivative uniformly close to the identity.
-* `TauCeti.exists_pos_forall_fderiv_stripShear_symm_comp_apply_fst_pos_and_neg`,
-  `TauCeti.exists_pos_forall_lt_fderiv_stripShear_symm_comp_div_apply_fst_pos_and_neg`: the finite
-  twist factorization: the first component of each factor `R_c⁻¹ ∘ H` has `∂ₓ X > 0` and
-  `∂_y X < 0` at `h_s(p)`.
+* {forward}`TauCeti.fderiv_stripShear_symm_comp_apply_fst`: the first component of the derivative of
+  $`R_c^{-1} \circ H`.
+* {forward}`TauCeti.one_sub_mul_le_fderiv_stripShear_symm_comp_apply_fst`,
+  {forward}`TauCeti.fderiv_stripShear_symm_comp_apply_fst_le`: the twist bounds of
+  $`R_c^{-1} \circ H` at a point where the derivative of $`H` is within $`\delta` of the identity.
+* {forward}`TauCeti.exists_pos_forall_norm_fderiv_sub_one_lt`: increments of a $`C^1` path of maps
+  of the strip over short time intervals have derivative uniformly close to the identity.
+* {forward}`TauCeti.exists_pos_forall_fderiv_stripShear_symm_comp_apply_fst_pos_and_neg`,
+  {forward}`TauCeti.exists_pos_forall_lt_fderiv_stripShear_symm_comp_div_apply_fst_pos_and_neg`: the
+  finite twist factorization: the first component of each factor $`R_c^{-1} \circ H` has
+  $`\partial_x X > 0` and $`\partial_y X < 0` at $`h_s(p)`.
 
-* `TauCeti.stripTwistChain`: the twist chain of a path, alternating the factors `N_j` with the
-  shear `R_c`.
-* `TauCeti.stripTwistChain_orbit_two_mul_self`: the composite of its `2K` factors is
-  `φ_1 ∘ φ_0⁻¹`.
-* `TauCeti.stripTwistChain_mem_strip`, `TauCeti.stripTwistChain_apply_snd`,
-  `TauCeti.stripTwistChain_add_fst`, `TauCeti.det_fderiv_stripTwistChain`: its factors preserve the
-  strip, both boundary lines, the deck translation and area.
-* `TauCeti.exists_pos_forall_fderiv_stripTwistChain_two_mul_apply_fst_pos_and_neg`: there is
-  `K > 0` such that the factors `N_j` have `∂ₓ X > 0` and `∂_y X < 0` on the strip.
-* `TauCeti.strictMono_stripTwistChain`: the factors are then increasing along the lines of the
+* {forward}`TauCeti.stripTwistChain`: the twist chain of a path, alternating the factors $`N_j` with
+  the shear $`R_c`.
+* {forward}`TauCeti.stripTwistChain_orbit_two_mul_self`: the composite of its $`2K` factors is
+  $`\varphi_1 \circ \varphi_0^{-1}`.
+* {forward}`TauCeti.stripTwistChain_mem_strip`, {forward}`TauCeti.stripTwistChain_apply_snd`,
+  {forward}`TauCeti.stripTwistChain_add_fst`, {forward}`TauCeti.det_fderiv_stripTwistChain`: its
+  factors preserve the strip, both boundary lines, the deck translation and area.
+* {forward}`TauCeti.exists_pos_forall_fderiv_stripTwistChain_two_mul_apply_fst_pos_and_neg`: there
+  is $`K > 0` such that the factors $`N_j` have $`\partial_x X > 0` and $`\partial_y X < 0` on the
   strip.
-* `TauCeti.exists_pos_forall_strictMono_stripTwistChain`: there is `K > 0` such that the factors are
-  alternately negative and positive twist maps.
+* {forward}`TauCeti.strictMono_stripTwistChain`: the factors are then increasing along the lines of
+  the strip.
+* {forward}`TauCeti.exists_pos_forall_strictMono_stripTwistChain`: there is $`K > 0` such that the
+  factors are alternately negative and positive twist maps.
 
 ## References
 
@@ -142,23 +151,23 @@ namespace TauCeti
 
 /-! ### Twist bounds for maps near the identity -/
 
-/-- The first component of the derivative of `R_c⁻¹ ∘ H` is `∂X - c ∂Y`, where `(X, Y)` are the
-components of `H`. -/
+/-- The first component of the derivative of $`R_c^{-1} \circ H` is $`\partial X - c \partial Y`,
+where $`(X, Y)` are the components of {lean}`H`. -/
 @[simp]
 theorem fderiv_stripShear_symm_comp_apply_fst (c : ℝ) (H : ℝ × ℝ → ℝ × ℝ) (q v : ℝ × ℝ) :
     (fderiv ℝ ((stripShear c).symm ∘ H) q v).1 = (fderiv ℝ H q v).1 - c * (fderiv ℝ H q v).2 := by
   rw [ContinuousLinearEquiv.comp_fderiv, ContinuousLinearMap.comp_apply,
     ContinuousLinearEquiv.coe_coe, stripShear_symm_apply]
 
-/-- The second component of `R_c⁻¹ ∘ H` has the same derivative as that of `H`. -/
+/-- The second component of $`R_c^{-1} \circ H` has the same derivative as that of {lean}`H`. -/
 @[simp]
 theorem fderiv_stripShear_symm_comp_apply_snd (c : ℝ) (H : ℝ × ℝ → ℝ × ℝ) (q v : ℝ × ℝ) :
     (fderiv ℝ ((stripShear c).symm ∘ H) q v).2 = (fderiv ℝ H q v).2 := by
   rw [ContinuousLinearEquiv.comp_fderiv, ContinuousLinearMap.comp_apply,
     ContinuousLinearEquiv.coe_coe, stripShear_symm_apply]
 
-/-- If `‖DH(q) - 1‖ ≤ δ`, the first component `X` of `R_c⁻¹ ∘ H` has
-`∂ₓ X ≥ 1 - δ (1 + c)` at `q`. -/
+/-- If $`\|DH(q) - 1\| \le \delta`, the first component $`X` of $`R_c^{-1} \circ H` has
+$`\partial_x X \ge 1 - \delta (1 + c)` at {lean}`q`. -/
 theorem one_sub_mul_le_fderiv_stripShear_symm_comp_apply_fst {H : ℝ × ℝ → ℝ × ℝ} {q : ℝ × ℝ}
     {c δ : ℝ} (hc : 0 ≤ c) (hH : ‖fderiv ℝ H q - 1‖ ≤ δ) :
     1 - δ * (1 + c) ≤ (fderiv ℝ ((stripShear c).symm ∘ H) q (1, 0)).1 := by
@@ -169,8 +178,8 @@ theorem one_sub_mul_le_fderiv_stripShear_symm_comp_apply_fst {H : ℝ × ℝ →
   rw [fderiv_stripShear_symm_comp_apply_fst]
   nlinarith [(abs_le.1 (h₁.trans hH)).1, (abs_le.1 (h₂.trans hH)).2]
 
-/-- If `‖DH(q) - 1‖ ≤ δ`, the first component `X` of `R_c⁻¹ ∘ H` has
-`∂_y X ≤ δ (1 + c) - c` at `q`. -/
+/-- If $`\|DH(q) - 1\| \le \delta`, the first component $`X` of $`R_c^{-1} \circ H` has
+$`\partial_y X \le \delta (1 + c) - c` at {lean}`q`. -/
 theorem fderiv_stripShear_symm_comp_apply_fst_le {H : ℝ × ℝ → ℝ × ℝ} {q : ℝ × ℝ} {c δ : ℝ}
     (hc : 0 ≤ c) (hH : ‖fderiv ℝ H q - 1‖ ≤ δ) :
     (fderiv ℝ ((stripShear c).symm ∘ H) q (0, 1)).1 ≤ δ * (1 + c) - c := by
@@ -181,8 +190,8 @@ theorem fderiv_stripShear_symm_comp_apply_fst_le {H : ℝ × ℝ → ℝ × ℝ}
   rw [fderiv_stripShear_symm_comp_apply_fst]
   nlinarith [(abs_le.1 (h₁.trans hH)).2, (abs_le.1 (h₂.trans hH)).1]
 
-/-- The factor `R_c⁻¹ ∘ H` has the same Jacobian determinant as `H`; in particular it preserves
-area wherever `H` does. -/
+/-- The factor $`R_c^{-1} \circ H` has the same Jacobian determinant as {lean}`H`; in particular it
+preserves area wherever {lean}`H` does. -/
 @[simp]
 theorem det_fderiv_stripShear_symm_comp (c : ℝ) (H : ℝ × ℝ → ℝ × ℝ) (q : ℝ × ℝ) :
     (fderiv ℝ ((stripShear c).symm ∘ H) q).det = (fderiv ℝ H q).det := by
@@ -193,7 +202,7 @@ theorem det_fderiv_stripShear_symm_comp (c : ℝ) (H : ℝ × ℝ → ℝ × ℝ
 
 variable {h : ℝ → ℝ × ℝ → ℝ × ℝ}
 
-/-- On the unit square, `Dh_t(p) Dh_s(p)⁻¹` is uniformly close to the identity for `|t - s|`
+/-- On the unit square, $`Dh_t(p) \, Dh_s(p)^{-1}` is uniformly close to the identity for $`|t - s|`
 small. -/
 private theorem exists_pos_forall_norm_mul_inverse_sub_one_lt
     (hD : ContinuousOn (fun q : ℝ × ℝ × ℝ ↦ fderiv ℝ (h q.1) q.2)
@@ -231,13 +240,13 @@ private theorem exists_pos_forall_norm_mul_inverse_sub_one_lt
   have := hG _ ⟨hs, ht, hp⟩ _ ⟨hs, hs, hp⟩ hd
   rwa [Ring.mul_inverse_cancel _ (hunit s hs p hp), dist_eq_norm] at this
 
-/-- **Increments of a path of maps of the strip have derivative uniformly close to the identity.**
-Let `t ↦ h_t` be a path of maps of the plane whose derivatives `Dh_t(p)` depend continuously on
-`(t, p)` and are invertible for `t ∈ [0, 1]` and `p` in the unit square, and are invariant under
-the deck translation `(x, y) ↦ (x + 1, y)` of the strip `ℝ × [0, 1]`. Then for every `δ > 0`
-there is `η > 0` such that for `s, t ∈ [0, 1]` with `|t - s| < η`, every increment `H` with
-`H ∘ h_s = h_t` near a point `p` of the strip, differentiable at `h_s(p)`, has
-`‖DH(h_s(p)) - 1‖ < δ`. -/
+/-- *Increments of a path of maps of the strip have derivative uniformly close to the identity.* Let
+$`t \mapsto h_t` be a path of maps of the plane whose derivatives $`Dh_t(p)` depend continuously on
+$`(t, p)` and are invertible for $`t \in [0, 1]` and $`p` in the unit square, and are invariant
+under the deck translation $`(x, y) \mapsto (x + 1, y)` of the strip $`\mathbb{R} \times [0, 1]`.
+Then for every $`\delta > 0` there is $`\eta > 0` such that for $`s, t \in [0, 1]` with
+$`|t - s| < \eta`, every increment $`H` with $`H \circ h_s = h_t` near a point $`p` of the strip,
+differentiable at $`h_s(p)`, has $`\|DH(h_s(p)) - 1\| < \delta`. -/
 theorem exists_pos_forall_norm_fderiv_sub_one_lt
     (hD : ContinuousOn (fun q : ℝ × ℝ × ℝ ↦ fderiv ℝ (h q.1) q.2)
       (Icc 0 1 ×ˢ (Icc 0 1 ×ˢ Icc 0 1)))
@@ -276,11 +285,11 @@ theorem exists_pos_forall_norm_fderiv_sub_one_lt
     hfract t ht]
   exact hsmall s hs t ht hst _ hsq
 
-/-- **The finite twist factorization.** Under the hypotheses of
-`TauCeti.exists_pos_forall_norm_fderiv_sub_one_lt` and for a twist `c > 0`, there is `η > 0`
-such that for `s, t ∈ [0, 1]` with `|t - s| < η` every increment `H`, with `H ∘ h_s = h_t` near a
-point `p` of the strip, is `R_c ∘ N` where the first component `X` of `N = R_c⁻¹ ∘ H` has
-`∂ₓ X > 0` and `∂_y X < 0` at `h_s(p)`. -/
+/-- *The finite twist factorization.* Under the hypotheses of
+{name}`TauCeti.exists_pos_forall_norm_fderiv_sub_one_lt` and for a twist $`c > 0`, there is
+$`\eta > 0` such that for $`s, t \in [0, 1]` with $`|t - s| < \eta` every increment $`H`, with
+$`H \circ h_s = h_t` near a point $`p` of the strip, is $`R_c \circ N` where the first component
+$`X` of $`N = R_c^{-1} \circ H` has $`\partial_x X > 0` and $`\partial_y X < 0` at $`h_s(p)`. -/
 theorem exists_pos_forall_fderiv_stripShear_symm_comp_apply_fst_pos_and_neg
     (hD : ContinuousOn (fun q : ℝ × ℝ × ℝ ↦ fderiv ℝ (h q.1) q.2)
       (Icc 0 1 ×ˢ (Icc 0 1 ×ˢ Icc 0 1)))
@@ -309,11 +318,13 @@ theorem exists_pos_forall_fderiv_stripShear_symm_comp_apply_fst_pos_and_neg
   have := min_le_right 1 c
   constructor <;> linarith
 
-/-- **The finite twist factorization along a uniform partition.** Under the hypotheses of
-`TauCeti.exists_pos_forall_norm_fderiv_sub_one_lt` and for a twist `c > 0`, there is `K > 0`
-such that for the partition `t_j = j / K` of `[0, 1]`, every increment `H_j`, with
-`H_j ∘ h_(t_j) = h_(t_(j+1))` near a point `p` of the strip, is `R_c ∘ N_j` where the first
-component `X` of `N_j = R_c⁻¹ ∘ H_j` has `∂ₓ X > 0` and `∂_y X < 0` at `h_(t_j)(p)`. -/
+/-- *The finite twist factorization along a uniform partition.* Under the hypotheses of
+{name}`TauCeti.exists_pos_forall_norm_fderiv_sub_one_lt` and for a twist $`c > 0`, there is $`K > 0`
+such that for the partition $`t_j = j / K` of $`[0, 1]`, every increment $`H_j`, with
+$`H_j \circ h_{t_j} = h_{t_{j+1}}` near a point $`p` of the strip, is $`R_c \circ N_j` where the
+first component $`X` of $`N_j = R_c^{-1} \circ H_j` has $`\partial_x X > 0` and $`\partial_y X < 0`
+at $`h_{t_j}(p)`.
+-/
 theorem exists_pos_forall_lt_fderiv_stripShear_symm_comp_div_apply_fst_pos_and_neg
     (hD : ContinuousOn (fun q : ℝ × ℝ × ℝ ↦ fderiv ℝ (h q.1) q.2)
       (Icc 0 1 ×ˢ (Icc 0 1 ×ˢ Icc 0 1)))
@@ -343,31 +354,33 @@ theorem exists_pos_forall_lt_fderiv_stripShear_symm_comp_div_apply_fst_pos_and_n
 
 variable {φ : ℝ → ℝ × ℝ ≃ₜ ℝ × ℝ} {c : ℝ} {K : ℕ}
 
-/-- **The twist chain** of a path `t ↦ φ_t` of homeomorphisms of the plane, for a twist `c` and
-the uniform partition `t_j = j / K` of `[0, 1]`. The factor of even index `2 j` is
-`N_j = R_c⁻¹ ∘ φ_(t_(j+1)) ∘ φ_(t_j)⁻¹` and the factor of odd index `2 j + 1` is the shear `R_c`
-(`TauCeti.stripTwistChain_two_mul`, `TauCeti.stripTwistChain_two_mul_add_one`), so that each pair
-`R_c ∘ N_j` is the increment `φ_(t_(j+1)) ∘ φ_(t_j)⁻¹` of the path. -/
+/-- *The twist chain* of a path $`t \mapsto \varphi_t` of homeomorphisms of the plane, for a twist
+{lean}`c` and the uniform partition $`t_j = j / K` of $`[0, 1]`. The factor of even index $`2 j` is
+$`N_j = R_c^{-1} \circ \varphi_{t_{j+1}} \circ \varphi_{t_j}^{-1}` and the factor of odd index
+$`2 j + 1` is the shear $`R_c` ({forward}`TauCeti.stripTwistChain_two_mul`,
+{forward}`TauCeti.stripTwistChain_two_mul_add_one`), so that each pair $`R_c \circ N_j` is the
+increment $`\varphi_{t_{j+1}} \circ \varphi_{t_j}^{-1}` of the path. -/
 def stripTwistChain (φ : ℝ → ℝ × ℝ ≃ₜ ℝ × ℝ) (c : ℝ) (K k : ℕ) : ℝ × ℝ → ℝ × ℝ :=
   if Even k then
     (stripShear c).symm ∘ φ ((((k / 2 : ℕ) : ℝ) + 1) / K) ∘ (φ (((k / 2 : ℕ) : ℝ) / K)).symm
   else stripShear c
 
-/-- The factor of even index `2 j` of the twist chain is `N_j = R_c⁻¹ ∘ φ_(t_(j+1)) ∘ φ_(t_j)⁻¹`. -/
+/-- The factor of even index $`2 j` of the twist chain is
+$`N_j = R_c^{-1} \circ \varphi_{t_{j+1}} \circ \varphi_{t_j}^{-1}`. -/
 @[simp]
 theorem stripTwistChain_two_mul (φ : ℝ → ℝ × ℝ ≃ₜ ℝ × ℝ) (c : ℝ) (K j : ℕ) :
     stripTwistChain φ c K (2 * j) =
       (stripShear c).symm ∘ φ ((j + 1) / K) ∘ (φ (j / K)).symm := by
   simp [stripTwistChain]
 
-/-- The factor of odd index `2 j + 1` of the twist chain is the shear `R_c`. -/
+/-- The factor of odd index $`2 j + 1` of the twist chain is the shear $`R_c`. -/
 @[simp]
 theorem stripTwistChain_two_mul_add_one (φ : ℝ → ℝ × ℝ ≃ₜ ℝ × ℝ) (c : ℝ) (K j : ℕ) :
     stripTwistChain φ c K (2 * j + 1) = stripShear c := by
   simp [stripTwistChain]
 
-/-- **Each pair of factors is an increment of the path**:
-`R_c ∘ N_j = φ_(t_(j+1)) ∘ φ_(t_j)⁻¹`. -/
+/-- *Each pair of factors is an increment of the path*:
+$`R_c \circ N_j = \varphi_{t_{j+1}} \circ \varphi_{t_j}^{-1}`. -/
 theorem stripTwistChain_two_mul_add_one_comp_two_mul (φ : ℝ → ℝ × ℝ ≃ₜ ℝ × ℝ) (c : ℝ)
     (K j : ℕ) :
     stripTwistChain φ c K (2 * j + 1) ∘ stripTwistChain φ c K (2 * j) =
@@ -375,9 +388,9 @@ theorem stripTwistChain_two_mul_add_one_comp_two_mul (φ : ℝ → ℝ × ℝ �
   ext1 p
   simp [stripTwistChain_two_mul, stripTwistChain_two_mul_add_one]
 
-/-- **The exact composition.** Along an orbit `z_(k+1) = F_k(z_k)` of the first `2 n` factors of the
+/-- *The exact composition.* Along an orbit $`z_{k+1} = F_k(z_k)` of the first $`2 n` factors of the
 twist chain, every second point is the image of the starting point under the increment of the path
-from time `0`: `z_(2 j) = φ_(t_j) (φ_0⁻¹ z_0)` for `j ≤ n`. -/
+from time $`0`: $`z_{2 j} = \varphi_{t_j} (\varphi_0^{-1} z_0)` for $`j \le n`. -/
 theorem stripTwistChain_orbit_two_mul {n : ℕ} {z : ℕ → ℝ × ℝ}
     (hz : ∀ k < 2 * n, z (k + 1) = stripTwistChain φ c K k (z k)) :
     ∀ j ≤ n, z (2 * j) = φ (j / K) ((φ 0).symm (z 0)) := by
@@ -390,16 +403,17 @@ theorem stripTwistChain_orbit_two_mul {n : ℕ} {z : ℕ → ℝ × ℝ}
       stripTwistChain_two_mul_add_one_comp_two_mul]
     simp
 
-/-- **The composite of the twist chain is the time-one map.** For `K > 0`, along an orbit
-`z_(k+1) = F_k(z_k)` of the `2 K` factors of the twist chain, `z_(2 K) = φ_1 (φ_0⁻¹ z_0)`: the
-composite `F_(2K-1) ∘ ⋯ ∘ F_0` is `φ_1 ∘ φ_0⁻¹`. -/
+/-- *The composite of the twist chain is the time-one map.* For $`K > 0`, along an orbit
+$`z_{k+1} = F_k(z_k)` of the $`2 K` factors of the twist chain,
+$`z_{2 K} = \varphi_1 (\varphi_0^{-1} z_0)`: the composite $`F_{2K-1} \circ \cdots \circ F_0` is
+$`\varphi_1 \circ \varphi_0^{-1}`. -/
 theorem stripTwistChain_orbit_two_mul_self (hK : 0 < K) {z : ℕ → ℝ × ℝ}
     (hz : ∀ k < 2 * K, z (k + 1) = stripTwistChain φ c K k (z k)) :
     z (2 * K) = φ 1 ((φ 0).symm (z 0)) := by
   rw [stripTwistChain_orbit_two_mul hz K le_rfl, div_self (by exact_mod_cast hK.ne')]
 
-/-- **The factors of the twist chain preserve each boundary line** `y = 0` and `y = 1` of the strip,
-when every `φ_t`, `t ∈ [0, 1]`, maps each of them onto itself. -/
+/-- *The factors of the twist chain preserve each boundary line* $`y = 0` and $`y = 1` of the strip,
+when every $`\varphi_t`, $`t \in [0, 1]`, maps each of them onto itself. -/
 theorem stripTwistChain_apply_snd
     (hline : ∀ t ∈ Icc (0 : ℝ) 1, ∀ y ∈ ({0, 1} : Set ℝ), φ t '' {p | p.2 = y} = {p | p.2 = y})
     {k : ℕ} (hk : k < 2 * K) {y : ℝ} (hy : y ∈ ({0, 1} : Set ℝ)) (x : ℝ) :
@@ -414,7 +428,7 @@ theorem stripTwistChain_apply_snd
     simpa [stripShear_symm_apply] using hq
   · simp [stripTwistChain_two_mul_add_one, stripShear_apply]
 
-/-- The factors of the twist chain of a path of `Cⁿ` diffeomorphisms of the plane are `Cⁿ`. -/
+/-- The factors of the twist chain of a path of $`C^n` diffeomorphisms of the plane are $`C^n`. -/
 theorem contDiff_stripTwistChain {n : WithTop ℕ∞}
     (hφ : ∀ t ∈ Icc (0 : ℝ) 1, ContDiff ℝ n (φ t))
     (hφs : ∀ t ∈ Icc (0 : ℝ) 1, ContDiff ℝ n (φ t).symm) {k : ℕ} (hk : k < 2 * K) :
@@ -440,8 +454,8 @@ section Boundary
 variable (hS : ∀ t ∈ Icc (0 : ℝ) 1, φ t '' (univ ×ˢ Icc 0 1) = univ ×ˢ Icc 0 1)
 include hS
 
-/-- **The factors of the twist chain preserve the strip** `ℝ × [0, 1]`, when every `φ_t`,
-`t ∈ [0, 1]`, maps the strip onto itself. -/
+/-- *The factors of the twist chain preserve the strip* $`\mathbb{R} \times [0, 1]`, when every
+$`\varphi_t`, $`t \in [0, 1]`, maps the strip onto itself. -/
 theorem stripTwistChain_mem_strip {k : ℕ} (hk : k < 2 * K) {p : ℝ × ℝ}
     (hp : p ∈ univ ×ˢ Icc (0 : ℝ) 1) : stripTwistChain φ c K k p ∈ univ ×ˢ Icc (0 : ℝ) 1 := by
   obtain ⟨j, rfl | rfl⟩ := Nat.even_or_odd' k
@@ -454,8 +468,8 @@ theorem stripTwistChain_mem_strip {k : ℕ} (hk : k < 2 * K) {p : ℝ × ℝ}
   · rw [stripTwistChain_two_mul_add_one]
     exact ⟨mem_univ _, by simpa [stripShear_apply] using hp.2⟩
 
-/-- **The factors of the twist chain commute with the deck translation** `(x, y) ↦ (x + 1, y)` on
-the strip, when every `φ_t`, `t ∈ [0, 1]`, does. -/
+/-- *The factors of the twist chain commute with the deck translation* $`(x, y) \mapsto (x + 1, y)`
+on the strip, when every $`\varphi_t`, $`t \in [0, 1]`, does. -/
 theorem stripTwistChain_add_fst
     (hadd : ∀ t ∈ Icc (0 : ℝ) 1, ∀ p ∈ univ ×ˢ Icc (0 : ℝ) 1, φ t (p + (1, 0)) = φ t p + (1, 0))
     {k : ℕ} (hk : k < 2 * K) {p : ℝ × ℝ} (hp : p ∈ univ ×ˢ Icc (0 : ℝ) 1) :
@@ -473,9 +487,9 @@ theorem stripTwistChain_add_fst
 
 end Boundary
 
-/-- **The factors of the twist chain commute with the deck translation** on the whole plane, when
-every `φ_t`, `t ∈ [0, 1]`, does. This is the whole-plane counterpart of
-`TauCeti.stripTwistChain_add_fst`. -/
+/-- *The factors of the twist chain commute with the deck translation* on the whole plane, when
+every $`\varphi_t`, $`t \in [0, 1]`, does. This is the whole-plane counterpart of
+{name}`TauCeti.stripTwistChain_add_fst`. -/
 theorem stripTwistChain_add_fst_of_forall
     (hadd : ∀ t ∈ Icc (0 : ℝ) 1, ∀ p : ℝ × ℝ, φ t (p + (1, 0)) = φ t p + (1, 0)) {k : ℕ}
     (hk : k < 2 * K) (p : ℝ × ℝ) :
@@ -491,9 +505,9 @@ theorem stripTwistChain_add_fst_of_forall
       stripShear_add_fst]
   · simp only [stripTwistChain_two_mul_add_one, stripShear_add_fst]
 
-/-- **The factors of the twist chain are increasing along the lines of the strip**: if the factors
-`N_j`, `j < K`, have `∂ₓ X > 0` on the strip, then the first component of each of the first `2 K`
-factors is strictly increasing in `x` along every line `y = t`, `t ∈ [0, 1]`. -/
+/-- *The factors of the twist chain are increasing along the lines of the strip*: if the factors
+$`N_j`, $`j < K`, have $`\partial_x X > 0` on the strip, then the first component of each of the
+first $`2 K` factors is strictly increasing in $`x` along every line $`y = t`, $`t \in [0, 1]`. -/
 theorem strictMono_stripTwistChain
     (hpos : ∀ j < K, ∀ q ∈ univ ×ˢ Icc (0 : ℝ) 1,
       0 < (fderiv ℝ (stripTwistChain φ c K (2 * j)) q (1, 0)).1)
@@ -517,9 +531,9 @@ variable (hS : ∀ t ∈ Icc (0 : ℝ) 1, φ t '' (univ ×ˢ Icc 0 1) = univ ×�
   (hdet : ∀ t ∈ Icc (0 : ℝ) 1, ∀ p ∈ univ ×ˢ Icc (0 : ℝ) 1, (fderiv ℝ (φ t) p).det ≠ 0)
 include hS hdet
 
-/-- An increment `φ_t ∘ φ_s⁻¹`, `s, t ∈ [0, 1]`, of a path with nonzero Jacobian determinant on
-the strip is differentiable at every point `q` of the strip, with derivative
-`Dφ_t(p) ∘ Dφ_s(p)⁻¹` for `p = φ_s⁻¹ q`. -/
+/-- An increment $`\varphi_t \circ \varphi_s^{-1}`, $`s, t \in [0, 1]`, of a path with nonzero
+Jacobian determinant on the strip is differentiable at every point {lean}`q` of the strip, with
+derivative $`D\varphi_t(p) \circ D\varphi_s(p)^{-1}` for $`p = \varphi_s^{-1} q`. -/
 private theorem hasFDerivAt_comp_symm {s t : ℝ} (hs : s ∈ Icc (0 : ℝ) 1) (ht : t ∈ Icc (0 : ℝ) 1)
     {q : ℝ × ℝ} (hq : q ∈ univ ×ˢ Icc (0 : ℝ) 1) :
     HasFDerivAt (φ t ∘ (φ s).symm)
@@ -533,8 +547,8 @@ private theorem hasFDerivAt_comp_symm {s t : ℝ} (hs : s ∈ Icc (0 : ℝ) 1) (
       (hdet s hs _ (Equiv.symm_apply_mem_of_image_eq (hS _ hs) hq)))
 
 omit hdet in
-/-- The factor `N_j = R_c⁻¹ ∘ φ_(t_(j+1)) ∘ φ_(t_j)⁻¹` of the twist chain has Jacobian
-determinant `1` at every point of the strip. -/
+/-- The factor $`N_j = R_c^{-1} \circ \varphi_{t_{j+1}} \circ \varphi_{t_j}^{-1}` of the twist chain
+has Jacobian determinant $`1` at every point of the strip. -/
 private theorem det_fderiv_stripTwistChain_two_mul
     (hdet : ∀ t ∈ Icc (0 : ℝ) 1, ∀ p ∈ univ ×ˢ Icc (0 : ℝ) 1, (fderiv ℝ (φ t) p).det = 1)
     {j : ℕ} (hj : 2 * j < 2 * K) {q : ℝ × ℝ} (hq : q ∈ univ ×ˢ Icc (0 : ℝ) 1) :
@@ -548,9 +562,9 @@ private theorem det_fderiv_stripTwistChain_two_mul
   simp [ContinuousLinearMap.det_comp, hdet _ ht _ hp, hdet _ hs _ hp]
 
 omit hdet in
-/-- **The factors of the twist chain preserve area**: at every point of the strip each factor has
-Jacobian determinant `1`, when every `φ_t`, `t ∈ [0, 1]`, maps the strip onto itself and has
-Jacobian determinant `1` at its points. -/
+/-- *The factors of the twist chain preserve area*: at every point of the strip each factor has
+Jacobian determinant $`1`, when every $`\varphi_t`, $`t \in [0, 1]`, maps the strip onto itself and
+has Jacobian determinant $`1` at its points. -/
 theorem det_fderiv_stripTwistChain
     (hdet : ∀ t ∈ Icc (0 : ℝ) 1, ∀ p ∈ univ ×ˢ Icc (0 : ℝ) 1, (fderiv ℝ (φ t) p).det = 1)
     {k : ℕ} (hk : k < 2 * K) {q : ℝ × ℝ} (hq : q ∈ univ ×ˢ Icc (0 : ℝ) 1) :
@@ -559,12 +573,13 @@ theorem det_fderiv_stripTwistChain
   · exact det_fderiv_stripTwistChain_two_mul hS hdet hk hq
   · rw [stripTwistChain_two_mul_add_one, ContinuousLinearEquiv.fderiv, det_stripShear]
 
-/-- **The derivative signs of the negative twist factors.** Let `t ↦ φ_t` be a path of
-homeomorphisms of the plane, each mapping the strip `ℝ × [0, 1]` onto itself, with nonzero
-Jacobian determinant at the points of the strip, with derivatives `Dφ_t(p)` jointly continuous
-over the unit square and invariant under the deck translation `(x, y) ↦ (x + 1, y)`. Then for every
-twist `c > 0` there is `K > 0` such that at every point of the strip the first component `X` of
-each factor `N_j`, `j < K`, of the twist chain of `φ` has `∂ₓ X > 0` and `∂_y X < 0`. -/
+/-- *The derivative signs of the negative twist factors.* Let $`t \mapsto \varphi_t` be a path of
+homeomorphisms of the plane, each mapping the strip $`\mathbb{R} \times [0, 1]` onto itself, with
+nonzero Jacobian determinant at the points of the strip, with derivatives $`D\varphi_t(p)` jointly
+continuous over the unit square and invariant under the deck translation
+$`(x, y) \mapsto (x + 1, y)`. Then for every twist $`c > 0` there is $`K > 0` such that at every
+point of the strip the first component $`X` of each factor $`N_j`, $`j < K`, of the twist chain of
+{lean}`φ` has $`\partial_x X > 0` and $`\partial_y X < 0`. -/
 theorem exists_pos_forall_fderiv_stripTwistChain_two_mul_apply_fst_pos_and_neg
     (hD : ContinuousOn (fun q : ℝ × ℝ × ℝ ↦ fderiv ℝ (φ q.1) q.2)
       (Icc 0 1 ×ˢ (Icc 0 1 ×ˢ Icc 0 1)))
@@ -594,14 +609,15 @@ theorem exists_pos_forall_fderiv_stripTwistChain_two_mul_apply_fst_pos_and_neg
   rw [Homeomorph.apply_symm_apply] at this
   rwa [stripTwistChain_two_mul]
 
-/-- **The twist chain alternates negative and positive twist maps.** Let `t ↦ φ_t` be a path of
-homeomorphisms of the plane, each mapping the strip `ℝ × [0, 1]` onto itself, with nonzero
-Jacobian determinant at the points of the strip, with derivatives `Dφ_t(p)` jointly continuous
-over the unit square and invariant under the deck translation `(x, y) ↦ (x + 1, y)`. Then for every
-twist `c > 0` there is `K > 0` such that on the strip the first component `X` of every one of
-the first `2K` factors of the twist chain of `φ` is strictly increasing in `x` along every line
-`y = t`, `t ∈ [0, 1]`, and in `y ∈ [0, 1]` it is strictly decreasing for the factors `N_j` of even
-index and strictly increasing for the shears `R_c` of odd index. -/
+/-- *The twist chain alternates negative and positive twist maps.* Let $`t \mapsto \varphi_t` be a
+path of homeomorphisms of the plane, each mapping the strip $`\mathbb{R} \times [0, 1]` onto itself,
+with nonzero Jacobian determinant at the points of the strip, with derivatives $`D\varphi_t(p)`
+jointly continuous over the unit square and invariant under the deck translation
+$`(x, y) \mapsto (x + 1, y)`. Then for every twist $`c > 0` there is $`K > 0` such that on the strip
+the first component $`X` of every one of the first $`2K` factors of the twist chain of {lean}`φ` is
+strictly increasing in $`x` along every line $`y = t`, $`t \in [0, 1]`, and in $`y \in [0, 1]` it is
+strictly decreasing for the factors $`N_j` of even index and strictly increasing for the shears
+$`R_c` of odd index. -/
 theorem exists_pos_forall_strictMono_stripTwistChain
     (hD : ContinuousOn (fun q : ℝ × ℝ × ℝ ↦ fderiv ℝ (φ q.1) q.2)
       (Icc 0 1 ×ˢ (Icc 0 1 ×ˢ Icc 0 1)))
@@ -628,9 +644,9 @@ end Derivative
 
 /-! ### Examples
 
-For the increment `H(x, y) = (x + (2y - 1) / 8, y)` the factor `R_c⁻¹ ∘ H` has
-`∂_y X = 1 / 4 - c`. For `c = 1` this is `-3 / 4`, a negative twist, while for `c = 1 / 8`, a
-shear smaller than the twist of the increment, it is `1 / 8 > 0`. -/
+For the increment $`H(x, y) = (x + (2y - 1) / 8, y)` the factor $`R_c^{-1} \circ H` has
+$`\partial_y X = 1 / 4 - c`. For $`c = 1` this is $`-3 / 4`, a negative twist, while for
+$`c = 1 / 8`, a shear smaller than the twist of the increment, it is $`1 / 8 > 0`. -/
 
 example (c : ℝ) (p : ℝ × ℝ) :
     (fderiv ℝ ((stripShear c).symm ∘ fun q : ℝ × ℝ ↦ (q.1 + (2 * q.2 - 1) / 8, q.2)) p

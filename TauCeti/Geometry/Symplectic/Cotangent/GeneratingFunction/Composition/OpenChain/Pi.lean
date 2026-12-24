@@ -11,75 +11,85 @@ public import TauCeti.Geometry.Manifold.MFDeriv.Pi
 import TauCeti.Analysis.Calculus.ContDiff.Differentiable
 import TauCeti.Data.Fin.Fold
 import TauCeti.Geometry.Manifold.MFDeriv.NormedSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Elimination of the internal vertices of an open chain of generating functions on a manifold
 
-Let `S_0, …, S_(n+1)` be real functions on `M × M` for a manifold `M`. Each generates the
-cotangent relation `p = d_q S_k`, `P = -d_Q S_k` (`TauCeti.CotangentBundle.generatingSource`,
-`TauCeti.CotangentBundle.generatingTarget`). An **open chain** with endpoints `q`, `Q` and internal
-vertices `a = (a_0, …, a_n)` has vertices `q_0 = q`, `q_(i+1) = a_i`, `q_(n+2) = Q`
-(`TauCeti.openChainVertex`) and edges `(q_k, q_(k+1))` (`TauCeti.openChainVertexEdge`), and its
-open-chain sum is `F(q, Q, a) = Σ_k S_k(q_k, q_(k+1))`. On a normed space these edges are those of
-`TauCeti.openChainEdge`, and the sum is `TauCeti.openChainAction`
-(`TauCeti.openChainEdge_apply_eq_openChainVertexEdge`). The internal vertices range over the finite
-product `Fin (n + 1) → M`, a manifold for `ModelWithCorners.pi`.
+Let $`S_0, \ldots, S_{n+1}` be real functions on $`M \times M` for a manifold $`M`. Each generates
+the cotangent relation $`p = d_q S_k`, $`P = -d_Q S_k`
+({name}`TauCeti.CotangentBundle.generatingSource`,
+{name}`TauCeti.CotangentBundle.generatingTarget`). An *open chain* with endpoints $`q`, $`Q` and
+internal vertices $`a = (a_0, \ldots, a_n)` has vertices $`q_0 = q`, $`q_{i+1} = a_i`,
+$`q_{n+2} = Q` ({name}`TauCeti.openChainVertex`) and edges $`(q_k, q_{k+1})`
+({name}`TauCeti.openChainVertexEdge`), and its open-chain sum is
+$`F(q, Q, a) = \Sigma_k S_k(q_k, q_{k+1})`. On a normed space these edges are those of
+{name}`TauCeti.openChainEdge`, and the sum is {name}`TauCeti.openChainAction`
+({name}`TauCeti.openChainEdge_apply_eq_openChainVertexEdge`). The internal vertices range over the
+finite product {forward_lean}`Fin (n + 1) → M`, a manifold for {name}`ModelWithCorners.pi`.
 
-Composing the `n + 2` relations means matching the cotangent points at every internal vertex,
-`-d_2 S_i(q_i, a_i) = d_1 S_(i+1)(a_i, q_(i+2))`, that is, `a` is a critical point of
-`a' ↦ F(q, Q, a')` on `Fin (n + 1) → M`. A derivative on a finite product vanishes exactly when its
-slices in every factor do (`TauCeti.mfderiv_eq_zero_iff_forall_mfderiv_comp_update_eq_zero`), and
-moving the vertex `a_i` only moves the two edges at it.
+Composing the $`n + 2` relations means matching the cotangent points at every internal vertex,
+$`-d_2 S_i(q_i, a_i) = d_1 S_{i+1}(a_i, q_{i+2})`, that is, $`a` is a critical point of
+$`a' \mapsto F(q, Q, a')` on {forward_lean}`Fin (n + 1) → M`. A derivative on a finite product
+vanishes exactly when its slices in every factor do
+({name}`TauCeti.mfderiv_eq_zero_iff_forall_mfderiv_comp_update_eq_zero`), and moving the vertex
+$`a_i` only moves the two edges at it.
 
-When this critical point is nondegenerate at `((q₀, Q₀), a₀)`, the internal vertices can be
-eliminated near `(q₀, Q₀)` (`TauCeti.CotangentBundle.exists_generatingComposition_openChain`): there
-is a stationary branch `b(q, Q) ∈ Fin (n + 1) → M` through `a₀`, along which the chain is matched
-at every internal vertex near `(q₀, Q₀)`, and the function `R(q, Q) = F(q, Q, b(q, Q))` generates
-the composite relation: near `(q₀, Q₀)`,
+When this critical point is nondegenerate at $`((q_0, Q_0), a_0)`, the internal vertices can be
+eliminated near $`(q_0, Q_0)`
+({forward}`TauCeti.CotangentBundle.exists_generatingComposition_openChain`): there is a stationary
+branch $`b(q, Q) \in \operatorname{Fin}(n + 1) \to M` through $`a_0`, along which the chain is
+matched at every internal vertex near $`(q_0, Q_0)`, and the function $`R(q, Q) = F(q, Q, b(q, Q))`
+generates the composite relation: near $`(q_0, Q_0)`,
 
-`d_q R(q, Q) = d_q S_0(q, b_0)`,  `d_Q R(q, Q) = d_Q S_(n+1)(b_n, Q)`,
+$`d_q R(q, Q) = d_q S_0(q, b_0)`,  $`d_Q R(q, Q) = d_Q S_{n+1}(b_n, Q)`,
 
-and near `((q₀, Q₀), a₀)` the matching equations hold exactly on the graph of `b`. The
-nondegeneracy hypothesis is on the full Hessian in all internal vertices jointly; no vertex needs
-to be nondegenerate on its own, so the chain is not eliminated one vertex at a time. The proof
-groups the chain as the composition, with one internal vertex in the product `Fin (n + 1) → M`, of
-the first edge `(q, a) ↦ S_0(q, a_0)` with the rest of the chain, and applies the composition
-theorem `TauCeti.CotangentBundle.exists_generatingComposition`.
+and near $`((q_0, Q_0), a_0)` the matching equations hold exactly on the graph of $`b`. The
+nondegeneracy hypothesis is on the full Hessian in all internal vertices jointly; no vertex needs to
+be nondegenerate on its own, so the chain is not eliminated one vertex at a time. The proof groups
+the chain as the composition, with one internal vertex in the product
+{forward_lean}`Fin (n + 1) → M`, of the first edge $`(q, a) \mapsto S_0(q, a_0)` with the rest of
+the chain, and applies the composition theorem
+{name}`TauCeti.CotangentBundle.exists_generatingComposition`.
 
-When the `S_k` are generating functions of the first kind, with invertible mixed Hessians, and
-`M` is finite-dimensional, so is `R`
-(`TauCeti.CotangentBundle.isInvertible_mixedHessian_openChain`,
-`TauCeti.CotangentBundle.exists_generatingComposition_openChain_isInvertible_mixedHessian`). In the
-preferred charts at the vertices of the chain, this is the injectivity of the mixed Hessian of the
-eliminated generating function of a chain on a normed space,
-`TauCeti.injective_cotangentMixedHessian_openChain`. The map generated by `R` is then, near the
-source point, the composite `φ_(n+1) ∘ ⋯ ∘ φ_0` of the maps generated by the `S_k`
-(`TauCeti.CotangentBundle.generatedMap_eventuallyEq_foldl_openChain`). With equal summands
-`S_k = S` this is the generating function of the iterate `φ^(n+2)` of a canonical transformation.
+When the $`S_k` are generating functions of the first kind, with invertible mixed Hessians, and $`M`
+is finite-dimensional, so is $`R`
+({forward}`TauCeti.CotangentBundle.isInvertible_mixedHessian_openChain`,
+{forward}`TauCeti.CotangentBundle.exists_generatingComposition_openChain_isInvertible_mixedHessian`).
+In the preferred charts at the vertices of the chain, this is the injectivity of the mixed Hessian
+of the eliminated generating function of a chain on a normed space,
+{name}`TauCeti.injective_cotangentMixedHessian_openChain`. The map generated by $`R` is then, near
+the source point, the composite $`\varphi_{n+1} \circ \cdots \circ \varphi_0` of the maps generated
+by the $`S_k` ({forward}`TauCeti.CotangentBundle.generatedMap_eventuallyEq_foldl_openChain`). With
+equal summands $`S_k = S` this is the generating function of the iterate $`\varphi^{n+2}` of a
+canonical transformation.
 
 The case of two edges is the composition of two generating functions on manifolds,
-`TauCeti.CotangentBundle.exists_generatingComposition`, and the case of three edges, with vertices
-in possibly different manifolds, is `TauCeti.CotangentBundle.exists_generatingComposition_three`.
+{name}`TauCeti.CotangentBundle.exists_generatingComposition`, and the case of three edges, with
+vertices in possibly different manifolds, is
+{name (scope := "TauCeti.Geometry.Symplectic.Cotangent.GeneratingFunction.Composition.OpenChain.Manifold")}`TauCeti.CotangentBundle.exists_generatingComposition_three`.
 All conclusions are local: no assertion is made about critical points of the open-chain sum outside
 the chosen neighbourhood, nor about a globally defined composite relation.
 
 ## Main results
 
-* `TauCeti.CotangentBundle.exists_generatingComposition_openChain`: elimination of the internal
-  vertices along a stationary branch, with the endpoint covectors of the eliminated generating
-  function.
-* `TauCeti.CotangentBundle.isInvertible_mixedHessian_openChain`,
-  `TauCeti.CotangentBundle.exists_generatingComposition_openChain_isInvertible_mixedHessian`: the
-  eliminated generating function of generating functions of the first kind is of the first kind.
-* `TauCeti.CotangentBundle.generatedMap_eventuallyEq_foldl_openChain`: the eliminated generating
-  function generates the composite of the canonical transformations.
+* {forward}`TauCeti.CotangentBundle.exists_generatingComposition_openChain`: elimination of the
+  internal vertices along a stationary branch, with the endpoint covectors of the eliminated
+  generating function.
+* {forward}`TauCeti.CotangentBundle.isInvertible_mixedHessian_openChain`,
+  {forward}`TauCeti.CotangentBundle.exists_generatingComposition_openChain_isInvertible_mixedHessian`:
+  the eliminated generating function of generating functions of the first kind is of the first kind.
+* {forward}`TauCeti.CotangentBundle.generatedMap_eventuallyEq_foldl_openChain`: the eliminated
+  generating function generates the composite of the canonical transformations.
 
 ## References
 
-* A. Cannas da Silva, *Lectures on Symplectic Geometry*, Lecture Notes in Mathematics 1764,
+* A. Cannas da Silva, _Lectures on Symplectic Geometry_, Lecture Notes in Mathematics 1764,
   Springer, 2001, Section 5.1 (Proposition 5.2 and the exercise following it, the generating
   functions of the second and third iterates).
-* V. I. Arnold, *Mathematical Methods of Classical Mechanics*, second edition,
+* V. I. Arnold, _Mathematical Methods of Classical Mechanics_, second edition,
   Springer, 1989, §48 (composition of canonical transformations).
 -/
 
@@ -129,13 +139,14 @@ variable {S : Fin (n + 2) → M × M → ℝ}
 
 /-! ### The first edge and the rest of the chain -/
 
-/-- The first edge `S_0(q, a_0)` of an open chain, as a generating function on
-`M × (Fin (n + 1) → M)`. -/
+/-- The first edge $`S_0(q, a_0)` of an open chain, as a generating function on
+{lean}`M × (Fin (n + 1) → M)`. -/
 private def openChainHead (S : Fin (n + 2) → M × M → ℝ) (y : M × (Fin (n + 1) → M)) : ℝ :=
   S 0 (y.1, y.2 0)
 
-/-- The rest `Σ_i S_(i+1)(q_(i+1), q_(i+2))` of an open chain, as a generating function on
-`(Fin (n + 1) → M) × M`. These edges do not involve the endpoint `q`, here given the value `Q`. -/
+/-- The rest $`\Sigma_i S_{i+1}(q_{i+1}, q_{i+2})` of an open chain, as a generating function on
+{lean}`(Fin (n + 1) → M) × M`. These edges do not involve the endpoint $`q`, here given the value
+$`Q`. -/
 private def openChainTail (S : Fin (n + 2) → M × M → ℝ) (y : (Fin (n + 1) → M) × M) : ℝ :=
   ∑ i : Fin (n + 1), S i.succ (openChainVertexEdge i.succ ((y.2, y.2), y.1))
 
@@ -166,8 +177,8 @@ private theorem generatingTarget_openChainTail (y : (Fin (n + 1) → M) × M) :
       Fin.succ_last, openChainVertexEdge_last]
   rw [generatingTarget_eq_mk, generatingTarget_eq_mk, h, mvfderiv_const_add]
 
-/-- **Matching of the head and the tail.** The target point of the head over `(q, a)` is the source
-point of the tail over `(a, Q)` exactly when the chain is matched at every internal vertex. -/
+/-- *Matching of the head and the tail.* The target point of the head over $`(q, a)` is the source
+point of the tail over $`(a, Q)` exactly when the chain is matched at every internal vertex. -/
 private theorem generatingTarget_openChainHead_eq_generatingSource_openChainTail_iff
     {x : (M × M) × (Fin (n + 1) → M)}
     (hS : ∀ k, MDifferentiableAt (I.prod I) 𝓘(ℝ) (S k) (openChainVertexEdge k x)) :
@@ -228,19 +239,20 @@ section Elimination
 
 variable [I.Boundaryless] [IsManifold I 1 M]
 
-/-- **Elimination of the internal vertices of an open chain on a manifold.**
+/-- *Elimination of the internal vertices of an open chain on a manifold.*
 
-Let `S_0, …, S_(n+1)` be functions on `M × M`, `C^(m+2)` on the edges of the open chain with
-endpoints `(q₀, Q₀)` and internal vertices `a₀`, and let `a₀` be a nondegenerate critical point of
-the open-chain sum `a ↦ Σ_k S_k(q_k, q_(k+1))` on the finite product `Fin (n + 1) → M`, so that the
-relations generated by the `S_k` match at every internal vertex. Then there are a stationary branch
-`b : M × M → (Fin (n + 1) → M)` through `a₀`, `C^(m+1)` at `(q₀, Q₀)`, and the generating function
-`R(q, Q) = Σ_k S_k(q_k, q_(k+1))` along `b`, `C^(m+2)` at `(q₀, Q₀)`. Near `(q₀, Q₀)` the chain is
-matched at every internal vertex along `b`, and `R` has the source covector of `S_0` over
-`(q, b_0)` and the target covector of `S_(n+1)` over `(b_n, Q)`. Near `((q₀, Q₀), a₀)`, the matched
-configurations are exactly the points of the graph of `b`.
+Let $`S_0, \ldots, S_{n+1}` be functions on $`M \times M`, $`C^{m+2}` on the edges of the open chain
+with endpoints $`(q_0, Q_0)` and internal vertices {lean}`a₀`, and let {lean}`a₀` be a nondegenerate
+critical point of the open-chain sum $`a \mapsto \Sigma_k S_k(q_k, q_{k+1})` on the finite product
+{lean}`Fin (n + 1) → M`, so that the relations generated by the $`S_k` match at every internal
+vertex. Then there are a stationary branch $`b` of type {lean}`M × M → (Fin (n + 1) → M)` through
+{lean}`a₀`, $`C^{m+1}` at $`(q_0, Q_0)`, and the generating function
+$`R(q, Q) = \Sigma_k S_k(q_k, q_{k+1})` along $`b`, $`C^{m+2}` at $`(q_0, Q_0)`. Near $`(q_0, Q_0)`
+the chain is matched at every internal vertex along $`b`, and $`R` has the source covector of $`S_0`
+over $`(q, b_0)` and the target covector of $`S_{n+1}` over $`(b_n, Q)`. Near $`((q_0, Q_0), a_0)`,
+the matched configurations are exactly the points of the graph of $`b`.
 
-All assertions except the value at `(q₀, Q₀)` are local. -/
+All assertions except the value at $`(q_0, Q_0)` are local. -/
 theorem exists_generatingComposition_openChain [CompleteSpace E] {m : WithTop ℕ∞} {q₀ Q₀ : M}
     {a₀ : Fin (n + 1) → M}
     (hS : ∀ k, ContMDiffAt (I.prod I) 𝓘(ℝ) (m + 2) (S k) (openChainVertexEdge k ((q₀, Q₀), a₀)))
@@ -308,13 +320,14 @@ end Elimination
 
 section MixedHessian
 
-/-- The open chain `x` read in the preferred charts at the vertices of the open chain `x₀`. -/
+/-- The open chain {lean}`x` read in the preferred charts at the vertices of the open chain
+{lean}`x₀`. -/
 private def openChainChartPoint (I : ModelWithCorners ℝ E H) (x₀ x : (M × M) × (Fin (n + 1) → M)) :
     (E × E) × (Fin (n + 1) → E) :=
   ((extChartAt I x₀.1.1 x.1.1, extChartAt I x₀.1.2 x.1.2), fun i ↦ extChartAt I (x₀.2 i) (x.2 i))
 
-/-- The coordinate expression of `S_k` in the preferred charts at the ends of the edge `k` of the
-open chain `x₀`. -/
+/-- The coordinate expression of $`S_k` in the preferred charts at the ends of the edge {lean}`k` of
+the open chain {lean}`x₀`. -/
 private def openChainChartFun (I : ModelWithCorners ℝ E H) (x₀ : (M × M) × (Fin (n + 1) → M))
     (S : Fin (n + 2) → M × M → ℝ) (k : Fin (n + 2)) (z : E × E) : ℝ :=
   S k ((extChartAt I (openChainVertexEdge k x₀).1).symm z.1,
@@ -341,10 +354,10 @@ section Charts
 variable [I.Boundaryless] [IsManifold I 1 M]
 
 omit [I.Boundaryless] in
-/-- **Matching read in charts.** Where the ends of the edges at the internal vertex `i` of `x` lie
-in the chart sources at the vertices of `x₀`, and the coordinate expressions are differentiable,
-the chain `x` is matched at `i` exactly when its chart image is matched for the coordinate
-expressions. -/
+/-- *Matching read in charts.* Where the ends of the edges at the internal vertex {lean}`i` of
+{lean}`x` lie in the chart sources at the vertices of {lean}`x₀`, and the coordinate expressions are
+differentiable, the chain {lean}`x` is matched at {lean}`i` exactly when its chart image is matched
+for the coordinate expressions. -/
 private theorem generatingTarget_eq_generatingSource_iff_openChainChartFun
     {x₀ x : (M × M) × (Fin (n + 1) → M)} (i : Fin (n + 1))
     (h₁ : (openChainVertexEdge i.castSucc x).1 ∈
@@ -373,16 +386,16 @@ private theorem generatingTarget_eq_generatingSource_iff_openChainChartFun
   rw [he₁, he₂]
   exact generatingTarget_eq_generatingSource_iff_extChartAt _ _ _ h₁ h₂ h₃ hd₁ hd₂
 
-/-- The branch `b` read in the preferred charts at the vertices of `x₀`: the chart image of the
-internal vertices `b(q, Q)`, as a function of the chart image of the endpoints `(q, Q)`. -/
+/-- The branch {lean}`b` read in the preferred charts at the vertices of {lean}`x₀`: the chart image
+of the internal vertices $`b(q, Q)`, as a function of the chart image of the endpoints $`(q, Q)`. -/
 private def openChainChartBranch (I : ModelWithCorners ℝ E H) (x₀ : (M × M) × (Fin (n + 1) → M))
     (b : M × M → Fin (n + 1) → M) (z : E × E) : Fin (n + 1) → E :=
   fun i ↦ extChartAt I (x₀.2 i)
     (b ((extChartAt I x₀.1.1).symm z.1, (extChartAt I x₀.1.2).symm z.2) i)
 
 omit [IsManifold I 1 M] in
-/-- A branch through the internal vertices of `x₀`, differentiable at its endpoints, is
-differentiable in the charts at the vertices of `x₀`. -/
+/-- A branch through the internal vertices of {lean}`x₀`, differentiable at its endpoints, is
+differentiable in the charts at the vertices of {lean}`x₀`. -/
 private theorem differentiableAt_openChainChartBranch {b : M × M → Fin (n + 1) → M}
     {x₀ : (M × M) × (Fin (n + 1) → M)}
     (hb : MDifferentiableAt (I.prod I) (ModelWithCorners.pi fun _ : Fin (n + 1) ↦ I) b x₀.1)
@@ -401,10 +414,10 @@ private theorem differentiableAt_openChainChartBranch {b : M × M → Fin (n + 1
   · simp only [openChainChartBranch, openChainChartPoint, extChartAt_to_inv, Prod.mk.eta, hb₀]
 
 omit [I.Boundaryless] in
-/-- The source covector of `R` along a branch, read in the charts at the vertices of `x₀`: at a
-point `z` of the chart targets where the internal vertex `b_0` lies in its chart source, the source
-covector of `R` matching that of `S_0` on the manifold gives the same matching for the coordinate
-expressions. -/
+/-- The source covector of {lean}`R` along a branch, read in the charts at the vertices of
+{lean}`x₀`: at a point {lean}`z` of the chart targets where the internal vertex $`b_0` lies in its
+chart source, the source covector of {lean}`R` matching that of $`S_0` on the manifold gives the
+same matching for the coordinate expressions. -/
 private theorem cotangentGeneratingSource_eq_openChainChartFun_zero {R : M × M → ℝ}
     {b : M × M → Fin (n + 1) → M} {x₀ : (M × M) × (Fin (n + 1) → M)} {z : E × E}
     (hz : z.1 ∈ (extChartAt I x₀.1.1).target)
@@ -438,10 +451,11 @@ private theorem cotangentGeneratingSource_eq_openChainChartFun_zero {R : M × M 
     (by rw [hz₁]; exact hR) (by rw [hz₁]; exact hS₀) hsrc
   rwa [hz₁] at key
 
-/-- The relations of the chain along a branch `b` through the internal vertices of `x₀`, read in
-the preferred charts at the vertices of `x₀`: near the chart image of the endpoints, the coordinate
-expressions of the `S_k` are matched at every internal vertex along the coordinate expression of
-`b`, and the coordinate expression of `R` has the source covector of that of `S_0`. -/
+/-- The relations of the chain along a branch {lean}`b` through the internal vertices of {lean}`x₀`,
+read in the preferred charts at the vertices of {lean}`x₀`: near the chart image of the endpoints,
+the coordinate expressions of the $`S_k` are matched at every internal vertex along the coordinate
+expression of {lean}`b`, and the coordinate expression of {lean}`R` has the source covector of that
+of $`S_0`. -/
 private theorem eventually_openChainChartPoint {R : M × M → ℝ} {b : M × M → Fin (n + 1) → M}
     {x₀ : (M × M) × (Fin (n + 1) → M)}
     (hS : ∀ k, ContMDiffAt (I.prod I) 𝓘(ℝ) 2 (S k) (openChainVertexEdge k x₀))
@@ -515,12 +529,12 @@ end Charts
 
 variable [I.Boundaryless] [IsManifold I 2 M] [FiniteDimensional ℝ E]
 
-/-- **The eliminated open chain of generating functions of the first kind is of the first kind.**
-Let the `S_k` be `C²` with invertible mixed Hessians on the edges of the open chain with endpoints
-`(q, Q)` and internal vertices `a`. Let `b` be a branch through `a`, differentiable at `(q, Q)`,
-along which, near `(q, Q)`, the chain is matched at every internal vertex, and let `R` be `C²` at
-`(q, Q)` with the source covector of `S_0` along the branch there. Then the mixed Hessian of `R` at
-`(q, Q)` is invertible.
+/-- *The eliminated open chain of generating functions of the first kind is of the first kind.* Let
+the $`S_k` be $`C^2` with invertible mixed Hessians on the edges of the open chain with endpoints
+$`(q, Q)` and internal vertices {lean}`a`. Let {lean}`b` be a branch through {lean}`a`,
+differentiable at $`(q, Q)`, along which, near $`(q, Q)`, the chain is matched at every internal
+vertex, and let {lean}`R` be $`C^2` at $`(q, Q)` with the source covector of $`S_0` along the branch
+there. Then the mixed Hessian of {lean}`R` at $`(q, Q)` is invertible.
 
 No invertibility of the Hessian of the open-chain sum in the internal vertices is needed: it only
 enters the existence of the branch. -/
@@ -563,15 +577,15 @@ theorem isInvertible_mixedHessian_openChain {R : M × M → ℝ} {b : M × M →
   rw [mixedHessian_eq_cotangentMixedHessian_extChartAt hR]
   exact hinv
 
-/-- **Elimination of the internal vertices of an open chain of generating functions of the first
-kind on a manifold.** If the `S_k` are `C²` with invertible mixed Hessians on the edges of the
-open chain with endpoints `(q₀, Q₀)` and internal vertices `a₀`, and `a₀` is a nondegenerate
-critical point of the open-chain sum `a ↦ Σ_k S_k(q_k, q_(k+1))`, then the eliminated generating
-function `R(q, Q) = Σ_k S_k(q_k, q_(k+1))` along the stationary branch `b` of
-`TauCeti.CotangentBundle.exists_generatingComposition_openChain` is `C²` at `(q₀, Q₀)` with
-invertible mixed Hessian there: it is again a generating function of the first kind. Near
-`(q₀, Q₀)` the chain is matched at every internal vertex along `b`, and `R` has the source covector
-of `S_0` and the target covector of `S_(n+1)` along the branch. -/
+/-- *Elimination of the internal vertices of an open chain of generating functions of the first kind
+on a manifold.* If the $`S_k` are $`C^2` with invertible mixed Hessians on the edges of the open
+chain with endpoints $`(q_0, Q_0)` and internal vertices {lean}`a₀`, and {lean}`a₀` is a
+nondegenerate critical point of the open-chain sum $`a \mapsto \Sigma_k S_k(q_k, q_{k+1})`, then the
+eliminated generating function $`R(q, Q) = \Sigma_k S_k(q_k, q_{k+1})` along the stationary branch
+$`b` of {name}`TauCeti.CotangentBundle.exists_generatingComposition_openChain` is $`C^2` at
+$`(q_0, Q_0)` with invertible mixed Hessian there: it is again a generating function of the first
+kind. Near $`(q_0, Q_0)` the chain is matched at every internal vertex along $`b`, and $`R` has the
+source covector of $`S_0` and the target covector of $`S_{n+1}` along the branch. -/
 theorem exists_generatingComposition_openChain_isInvertible_mixedHessian {q₀ Q₀ : M}
     {a₀ : Fin (n + 1) → M}
     (hS : ∀ k, ContMDiffAt (I.prod I) 𝓘(ℝ) 2 (S k) (openChainVertexEdge k ((q₀, Q₀), a₀)))
@@ -607,18 +621,19 @@ section GeneratedMap
 
 variable [IsManifold I ∞ M] [FiniteDimensional ℝ E] [BoundarylessManifold I M]
 
-/-- **The eliminated open chain generates the composite of the canonical transformations.** Let
-the `S_k` and `R` be smooth on `M × M`, with invertible mixed Hessians on the edges of the open
-chain with endpoints `(q, Q)` and internal vertices `a` and at `(q, Q)`, and let `b` be a branch
-through `a`, continuous at `(q, Q)`, along which, near `(q, Q)`, the chain is matched at every
-internal vertex and `R` has the source covector of `S_0` and the target covector of `S_(n+1)`.
-Then near the source point `(q, d_q R(q, Q))` the map generated by `R` is the composite
-`φ_(n+1) ∘ ⋯ ∘ φ_0` of the maps `φ_k` generated by the `S_k`.
+/-- *The eliminated open chain generates the composite of the canonical transformations.* Let the
+$`S_k` and {lean}`R` be smooth on $`M \times M`, with invertible mixed Hessians on the edges of the
+open chain with endpoints $`(q, Q)` and internal vertices {lean}`a` and at $`(q, Q)`, and let
+{lean}`b` be a branch through {lean}`a`, continuous at $`(q, Q)`, along which, near $`(q, Q)`, the
+chain is matched at every internal vertex and {lean}`R` has the source covector of $`S_0` and the
+target covector of $`S_{n+1}`. Then near the source point $`(q, d_q R(q, Q))` the map generated by
+{lean}`R` is the composite $`\varphi_{n+1} \circ \cdots \circ \varphi_0` of the maps $`\varphi_k`
+generated by the $`S_k`.
 
 These are the relations of the eliminated generating function of
-`TauCeti.CotangentBundle.exists_generatingComposition_openChain`. Generated maps are defined for
-globally smooth generating functions, so here `R` is any smooth function on `M × M` with these
-relations near `(q, Q)`. -/
+{name}`TauCeti.CotangentBundle.exists_generatingComposition_openChain`. Generated maps are defined
+for globally smooth generating functions, so here {lean}`R` is any smooth function on $`M \times M`
+with these relations near $`(q, Q)`. -/
 theorem generatedMap_eventuallyEq_foldl_openChain {R : M × M → ℝ} {b : M × M → Fin (n + 1) → M}
     {q Q : M} {a : Fin (n + 1) → M} (hS : ∀ k, ContMDiff (I.prod I) 𝓘(ℝ) ∞ (S k))
     (hM : ∀ k, (mixedHessian I I (S k) (openChainVertexEdge k ((q, Q), a))).IsInvertible)

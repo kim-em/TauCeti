@@ -8,62 +8,68 @@ module
 public import Mathlib.GroupTheory.DoubleCoset
 public import TauCeti.Geometry.Symplectic.Coadjoint.Height.Weyl
 import TauCeti.Topology.Algebra.Group.Quotient.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Critical sets of degenerate heights on coadjoint orbits
 
-Let `T` be a maximal torus of a compact Lie group `G`, with Lie algebra `𝔱` and Weyl group
-`W = N(T) / T`, let `B` be an `Ad`-invariant bilinear form on `𝔤` with trivial left radical, and
-let `O = G ⧸ G_ν` be the coadjoint orbit of `ν = B (e μ)` for `μ ∈ 𝔱`, with orbit map `Φ`. For
-`X ∈ 𝔱` the height `f_X(x) = Φ x (e X)` has as critical points the `x` with `Φ x = B (e q)` and
-`⁅X, q⁆ = 0`. When `X` is regular these are the finitely many Weyl group points `[n_w]`
-(`TauCeti.Lie.criticalPoints_eq_range_normalizerQuotientToCoadjointOrbit`). This file treats an
-arbitrary `X ∈ 𝔱`, for instance `X = 0` or `X` on a wall, where the critical set can have
-positive dimension.
+Let $`T` be a maximal torus of a compact Lie group $`G`, with Lie algebra $`\mathfrak{t}` and Weyl
+group $`W = N(T) / T`, let $`B` be an {name}`TauCeti.Lie.Ad`-invariant bilinear form on
+$`\mathfrak{g}` with trivial left radical, and let $`O = G / G_{\nu}` be the coadjoint orbit of
+$`\nu = B(e(\mu))` for $`\mu \in \mathfrak{t}`, with orbit map $`\Phi`. For $`X \in \mathfrak{t}`
+the height $`f_X(x) = \Phi(x)(e(X))` has as critical points the $`x` with $`\Phi(x) = B(e(q))` and
+$`[X, q] = 0`. When $`X` is regular these are the finitely many Weyl group points $`[n_w]`
+({name}`TauCeti.Lie.criticalPoints_eq_range_normalizerQuotientToCoadjointOrbit`). This file treats
+an arbitrary $`X \in \mathfrak{t}`, for instance $`X = 0` or $`X` on a wall, where the critical set
+can have positive dimension.
 
-The adjoint stabilizer `Z_G(X) = {k | Ad_k X = X}` acts on `O` and preserves `f_X`. Every element
-commuting with `X` is conjugated into `𝔱` by an element of `Z_G(X)`
-(`TauCeti.Lie.IsMaximalTorus.exists_mem_stabilizer_Ad_mem_lieSubalgebraOfSubgroup`), so every
-critical point is carried by `Z_G(X)` to a Weyl group point. Hence the critical set is the finite
-union of the `Z_G(X)`-orbits of the Weyl group points:
+The adjoint stabilizer $`Z_G(X) = \{k \mid \operatorname{Ad}_k X = X\}` acts on $`O` and preserves
+$`f_X`. Every element commuting with $`X` is conjugated into $`\mathfrak{t}` by an element of
+$`Z_G(X)` ({name}`TauCeti.Lie.IsMaximalTorus.exists_mem_stabilizer_Ad_mem_lieSubalgebraOfSubgroup`),
+so every critical point is carried by $`Z_G(X)` to a Weyl group point. Hence the critical set is the
+finite union of the $`Z_G(X)`-orbits of the Weyl group points:
 
-`Crit(f_X) = ⋃_{w ∈ W} Z_G(X) · [n_w]`
+$`\operatorname{Crit}(f_X) = \bigcup_{w \in W} Z_G(X) \cdot [n_w]`
 
-(`TauCeti.Lie.criticalPoints_eq_iUnion_orbit_normalizerQuotientToCoadjointOrbit`). Two of these
-orbits agree exactly when the Weyl group elements lie in one double coset `W_X w W_μ`, where `W_X`
-and `W_μ` are the stabilizers of `X` and `μ` in `W`
-(`TauCeti.Lie.orbit_normalizerQuotientToCoadjointOrbit_eq_iff`): a conjugacy `Ad_k (w μ) = w' μ`
-by `k ∈ Z_G(X)` is realized by an element of `Z_G(X)` normalizing `T`
-(`TauCeti.Lie.IsMaximalTorus.exists_mem_stabilizer_mem_normalizer_Ad_eq`). So the
-`Z_G(X)`-orbits of critical points are indexed by the double coset space `W_X \ W / W_μ`
-(`TauCeti.Lie.doubleCosetQuotientEquivOrbitCriticalPoints`), and there are finitely many of them.
+({forward}`TauCeti.Lie.criticalPoints_eq_iUnion_orbit_normalizerQuotientToCoadjointOrbit`). Two of
+these orbits agree exactly when the Weyl group elements lie in one double coset $`W_X w W_{\mu}`,
+where $`W_X` and $`W_{\mu}` are the stabilizers of $`X` and $`\mu` in $`W`
+({forward}`TauCeti.Lie.orbit_normalizerQuotientToCoadjointOrbit_eq_iff`): a conjugacy
+$`\operatorname{Ad}_k(w \mu) = w' \mu` by $`k \in Z_G(X)` is realized by an element of $`Z_G(X)`
+normalizing $`T` ({name}`TauCeti.Lie.IsMaximalTorus.exists_mem_stabilizer_mem_normalizer_Ad_eq`). So
+the $`Z_G(X)`-orbits of critical points are indexed by the double coset space
+$`W_X \backslash W / W_{\mu}` ({forward}`TauCeti.Lie.doubleCosetQuotientEquivOrbitCriticalPoints`),
+and there are finitely many of them.
 
-For `X = 0` the stabilizer `Z_G(X)` is all of `G`, the height is constant and the whole orbit is
-one critical orbit. At the other extreme, for regular `X` the union is the finite set of Weyl
-group points, as in the regular case above. For a connected group `G` the adjoint stabilizers are
-connected (`TauCeti.Lie.isConnected_stabilizer_adjointRepresentation`), so the critical set is a
-finite union of connected orbits. When the coadjoint stabilizer of `ν` is `T`, so that `O` is the
-full flag manifold `G ⧸ T`, right translation by elements of `N(T)` commutes with `Z_G(X)`, so any
-two critical orbits are homeomorphic
-(`TauCeti.Lie.nonempty_homeomorph_doubleCosetQuotientEquivOrbitCriticalPoints`). For instance, on
-the full flag manifold of `U(3)` and `X = diag(i, i, 0)`, there are `|S₂ \ S₃| = 3` such orbits, of
-the group `U(2) × U(1)`.
+For $`X = 0` the stabilizer $`Z_G(X)` is all of $`G`, the height is constant and the whole orbit is
+one critical orbit. At the other extreme, for regular $`X` the union is the finite set of Weyl group
+points, as in the regular case above. For a connected group $`G` the adjoint stabilizers are
+connected
+({name (scope := "TauCeti.Geometry.Lie.Subgroup.Torus.Stabilizer")}`TauCeti.Lie.isConnected_stabilizer_adjointRepresentation`),
+so the critical set is a finite union of connected orbits. When the coadjoint stabilizer of $`\nu`
+is $`T`, so that $`O` is the full flag manifold $`G / T`, right translation by elements of $`N(T)`
+commutes with $`Z_G(X)`, so any two critical orbits are homeomorphic
+({forward}`TauCeti.Lie.nonempty_homeomorph_doubleCosetQuotientEquivOrbitCriticalPoints`). For
+instance, on the full flag manifold of $`U(3)` and $`X = \operatorname{diag}(i, i, 0)`, there are
+$`|S_2 \backslash S_3| = 3` such orbits, of the group $`U(2) \times U(1)`.
 
 ## Main results
 
-* `TauCeti.Lie.criticalPoints_eq_iUnion_orbit_normalizerQuotientToCoadjointOrbit`: the critical
-  set of `f_X` is the union of the `Z_G(X)`-orbits of the Weyl group points.
-* `TauCeti.Lie.orbit_normalizerQuotientToCoadjointOrbit_eq_iff`: two such orbits agree exactly when
-  the Weyl group elements lie in one double coset `W_X \ W / W_μ`.
-* `TauCeti.Lie.doubleCosetQuotientEquivOrbitCriticalPoints`: the bijection from `W_X \ W / W_μ`
-  onto the set of `Z_G(X)`-orbits of critical points.
-* `TauCeti.Lie.finite_image_orbit_criticalPoints`: there are finitely many such orbits.
-* `TauCeti.Lie.nonempty_homeomorph_doubleCosetQuotientEquivOrbitCriticalPoints`: on a full flag
-  manifold any two such orbits are homeomorphic.
+* {forward}`TauCeti.Lie.criticalPoints_eq_iUnion_orbit_normalizerQuotientToCoadjointOrbit`: the
+  critical set of $`f_X` is the union of the $`Z_G(X)`-orbits of the Weyl group points.
+* {forward}`TauCeti.Lie.orbit_normalizerQuotientToCoadjointOrbit_eq_iff`: two such orbits agree
+  exactly when the Weyl group elements lie in one double coset $`W_X \backslash W / W_{\mu}`.
+* {forward}`TauCeti.Lie.doubleCosetQuotientEquivOrbitCriticalPoints`: the bijection from
+  $`W_X \backslash W / W_{\mu}` onto the set of $`Z_G(X)`-orbits of critical points.
+* {forward}`TauCeti.Lie.finite_image_orbit_criticalPoints`: there are finitely many such orbits.
+* {forward}`TauCeti.Lie.nonempty_homeomorph_doubleCosetQuotientEquivOrbitCriticalPoints`: on a full
+  flag manifold any two such orbits are homeomorphic.
 
 ## References
 
-* R. Bott, *An application of the Morse theory to the topology of Lie-groups*, Bull. Soc. Math.
+* R. Bott, _An application of the Morse theory to the topology of Lie-groups_, Bull. Soc. Math.
   France 84 (1956), 251–281.
 * J. J. Duistermaat, J. A. C. Kolk and V. S. Varadarajan, *Functions, flows and oscillatory
   integrals on flag manifolds and conjugacy classes in real semisimple Lie groups*, Compositio
@@ -88,11 +94,12 @@ variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensi
 
 /-! ### The critical set as a union of stabilizer orbits -/
 
-/-- **The critical set of a height is a finite union of stabilizer orbits.** Let `T` be a maximal
-torus of a compact Lie group, `B` an invariant form with trivial left radical, and `μ`, `X` in the
-Lie algebra `𝔱` of `T`. The critical points of the height `f_X = ⟨·, e X⟩` on the coadjoint orbit
-of `B (e μ)` are exactly the points `k • [n_w]` with `k` in the adjoint stabilizer `Z_G(X)` of `X`
-and `w` in the Weyl group. No regularity of `X` is assumed. -/
+/-- *The critical set of a height is a finite union of stabilizer orbits.* Let {lean}`T` be a
+maximal torus of a compact Lie group, {lean}`B` an invariant form with trivial left radical, and
+{lean}`μ`, {lean}`X` in the Lie algebra $`\mathfrak{t}` of {lean}`T`. The critical points of the
+height $`f_X = \langle\cdot, e X\rangle` on the coadjoint orbit of $`B(e(\mu))` are exactly the
+points $`k \cdot [n_w]` with $`k` in the adjoint stabilizer $`Z_G(X)` of {lean}`X` and $`w` in the
+Weyl group. No regularity of {lean}`X` is assumed. -/
 theorem criticalPoints_eq_iUnion_orbit_normalizerQuotientToCoadjointOrbit [CompactSpace G]
     (hT : IsMaximalTorus T) (hB : Representation.IsInvariantForm (adjointRepresentation ℝ I G) B)
     (hsep : B.SeparatingLeft) (μ : (lieSubalgebraOfSubgroup (I := I) T).toSubmodule)
@@ -145,8 +152,8 @@ theorem criticalPoints_eq_iUnion_orbit_normalizerQuotientToCoadjointOrbit [Compa
 
 /-! ### Indexing the stabilizer orbits by double cosets -/
 
-/-- The adjoint stabilizer `Z_G(X)` maps a Weyl group point `[n_w]` to the Weyl group point of
-`v w` for every `v` in the stabilizer `W_X` of `X` in the Weyl group. -/
+/-- The adjoint stabilizer $`Z_G(X)` maps a Weyl group point $`[n_w]` to the Weyl group point of
+{lean}`v * w` for every {lean}`v` in the stabilizer $`W_X` of {lean}`X` in the Weyl group. -/
 private theorem exists_smul_normalizerQuotientToCoadjointOrbit_eq_mul
     (hB : Representation.IsInvariantForm (adjointRepresentation ℝ I G) B)
     (μ : (lieSubalgebraOfSubgroup (I := I) T).toSubmodule)
@@ -165,11 +172,12 @@ private theorem exists_smul_normalizerQuotientToCoadjointOrbit_eq_mul
     normalizerQuotientToCoadjointOrbit_mk, Subgroup.smul_def, MulAction.Quotient.smul_mk,
     smul_eq_mul, Subgroup.coe_mul]
 
-/-- **Stabilizer orbits of Weyl group points are indexed by double cosets.** Let `T` be a maximal
-torus of a compact Lie group, `B` an invariant form with trivial left radical, and `μ`, `X` in the
-Lie algebra `𝔱` of `T`. The orbits of the Weyl group points `[n_w]` and `[n_w']` of the coadjoint
-orbit of `B (e μ)` under the adjoint stabilizer `Z_G(X)` agree exactly when `w'` lies in the double
-coset `W_X w W_μ`, where `W_X` and `W_μ` are the stabilizers of `X` and `μ` in the Weyl group. -/
+/-- *Stabilizer orbits of Weyl group points are indexed by double cosets.* Let {lean}`T` be a
+maximal torus of a compact Lie group, {lean}`B` an invariant form with trivial left radical, and
+{lean}`μ`, {lean}`X` in the Lie algebra $`\mathfrak{t}` of {lean}`T`. The orbits of the Weyl group
+points $`[n_w]` and $`[n_w']` of the coadjoint orbit of $`B(e(\mu))` under the adjoint stabilizer
+$`Z_G(X)` agree exactly when {lean}`w'` lies in the double coset $`W_X w W_{\mu}`, where $`W_X` and
+$`W_{\mu}` are the stabilizers of {lean}`X` and {lean}`μ` in the Weyl group. -/
 theorem orbit_normalizerQuotientToCoadjointOrbit_eq_iff [CompactSpace G] (hT : IsMaximalTorus T)
     (hB : Representation.IsInvariantForm (adjointRepresentation ℝ I G) B)
     (hsep : B.SeparatingLeft) (μ X : (lieSubalgebraOfSubgroup (I := I) T).toSubmodule)
@@ -225,12 +233,12 @@ theorem orbit_normalizerQuotientToCoadjointOrbit_eq_iff [CompactSpace G] (hT : I
       Representation.mem_stabilizer.mp hu]
 
 variable (B) in
-/-- **The stabilizer orbits of critical points are indexed by `W_X \ W / W_μ`.** Let `T` be a
-maximal torus of a compact Lie group, `B` an invariant form with trivial left radical, and `μ`, `X`
-in the Lie algebra `𝔱` of `T`. Sending the double coset of `w` to the orbit of the Weyl group point
-`[n_w]` under the adjoint stabilizer `Z_G(X)` is a bijection from the double coset space
-`W_X \ W / W_μ` onto the set of `Z_G(X)`-orbits of critical points of the height `f_X` on the
-coadjoint orbit of `B (e μ)`. -/
+/-- *The stabilizer orbits of critical points are indexed by $`W_X \backslash W / W_{\mu}`.* Let
+{lean}`T` be a maximal torus of a compact Lie group, {lean}`B` an invariant form with trivial left
+radical, and {lean}`μ`, {lean}`X` in the Lie algebra $`\mathfrak{t}` of {lean}`T`. Sending the
+double coset of $`w` to the orbit of the Weyl group point $`[n_w]` under the adjoint stabilizer
+$`Z_G(X)` is a bijection from the double coset space $`W_X \backslash W / W_{\mu}` onto the set of
+$`Z_G(X)`-orbits of critical points of the height $`f_X` on the coadjoint orbit of $`B(e(\mu))`. -/
 def doubleCosetQuotientEquivOrbitCriticalPoints [CompactSpace G] (hT : IsMaximalTorus T)
     (hB : Representation.IsInvariantForm (adjointRepresentation ℝ I G) B)
     (hsep : B.SeparatingLeft) (μ X : (lieSubalgebraOfSubgroup (I := I) T).toSubmodule) :
@@ -282,8 +290,8 @@ def doubleCosetQuotientEquivOrbitCriticalPoints [CompactSpace G] (hT : IsMaximal
   · rintro ⟨x, ⟨w, hx⟩, rfl⟩
     exact ⟨Quotient.mk _ w, (MulAction.orbit_eq_iff.mpr hx).symm⟩
 
-/-- The double coset of `w` corresponds to the orbit of the Weyl group point `[n_w]` under the
-adjoint stabilizer `Z_G(X)`. -/
+/-- The double coset of {lean}`w` corresponds to the orbit of the Weyl group point $`[n_w]` under
+the adjoint stabilizer $`Z_G(X)`. -/
 @[simp]
 theorem coe_doubleCosetQuotientEquivOrbitCriticalPoints_mk [CompactSpace G]
     (hT : IsMaximalTorus T) (hB : Representation.IsInvariantForm (adjointRepresentation ℝ I G) B)
@@ -299,10 +307,10 @@ theorem coe_doubleCosetQuotientEquivOrbitCriticalPoints_mk [CompactSpace G]
         (normalizerQuotientToCoadjointOrbit B hB μ w) :=
   (rfl)
 
-/-- **A height has finitely many critical stabilizer orbits.** Let `T` be a maximal torus of a
-compact Lie group, `B` an invariant form with trivial left radical, and `μ`, `X` in the Lie algebra
-`𝔱` of `T`. The critical points of the height `f_X` on the coadjoint orbit of `B (e μ)` form
-finitely many orbits of the adjoint stabilizer `Z_G(X)`. -/
+/-- *A height has finitely many critical stabilizer orbits.* Let {lean}`T` be a maximal torus of a
+compact Lie group, {lean}`B` an invariant form with trivial left radical, and {lean}`μ`, {lean}`X`
+in the Lie algebra $`\mathfrak{t}` of {lean}`T`. The critical points of the height $`f_X` on the
+coadjoint orbit of $`B(e(\mu))` form finitely many orbits of the adjoint stabilizer $`Z_G(X)`. -/
 theorem finite_image_orbit_criticalPoints [CompactSpace G] (hT : IsMaximalTorus T)
     (hB : Representation.IsInvariantForm (adjointRepresentation ℝ I G) B)
     (hsep : B.SeparatingLeft) (μ X : (lieSubalgebraOfSubgroup (I := I) T).toSubmodule) :
@@ -328,13 +336,13 @@ theorem finite_image_orbit_criticalPoints [CompactSpace G] (hT : IsMaximalTorus 
 
 /-! ### Full flag manifolds -/
 
-/-- **On a full flag manifold the critical orbits of a height are homeomorphic.** Let `T` be a
-maximal torus of a compact Lie group, `B` an invariant form with trivial left radical, and `μ`, `X`
-in the Lie algebra `𝔱` of `T`, such that the coadjoint stabilizer of `B (e μ)` is `T` itself, so
-that its orbit is the full flag manifold `G ⧸ T`. Then any two of the orbits `Z_G(X) · [n_w]` of
-critical points of the height `f_X` are homeomorphic: right translation by `n_w⁻¹ n_w'`, which
-normalizes `T`, is a homeomorphism of `G ⧸ T` commuting with `Z_G(X)` and carrying `[n_w]` to
-`[n_w']`. -/
+/-- *On a full flag manifold the critical orbits of a height are homeomorphic.* Let {lean}`T` be a
+maximal torus of a compact Lie group, {lean}`B` an invariant form with trivial left radical, and
+{lean}`μ`, {lean}`X` in the Lie algebra $`\mathfrak{t}` of {lean}`T`, such that the coadjoint
+stabilizer of $`B(e(\mu))` is {lean}`T` itself, so that its orbit is the full flag manifold
+$`G / T`. Then any two of the orbits $`Z_G(X) \cdot [n_w]` of critical points of the height $`f_X`
+are homeomorphic: right translation by $`n_w^{-1} n_w'`, which normalizes {lean}`T`, is a
+homeomorphism of $`G / T` commuting with $`Z_G(X)` and carrying $`[n_w]` to $`[n_w']`. -/
 theorem nonempty_homeomorph_doubleCosetQuotientEquivOrbitCriticalPoints [CompactSpace G]
     (hT : IsMaximalTorus T) (hB : Representation.IsInvariantForm (adjointRepresentation ℝ I G) B)
     (hsep : B.SeparatingLeft) (μ X : (lieSubalgebraOfSubgroup (I := I) T).toSubmodule)

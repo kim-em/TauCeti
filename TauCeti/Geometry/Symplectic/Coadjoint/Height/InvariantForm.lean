@@ -7,45 +7,51 @@ module
 
 public import TauCeti.Algebra.Lie.Coadjoint.Height
 public import TauCeti.Geometry.Symplectic.Coadjoint.Height
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Heights on coadjoint orbits through an invariant form
 
-Let `G` be a real Lie group with Lie algebra `𝔤 = GroupLieAlgebra I G`, let `O = G ⧸ G_ν` be the
-coadjoint orbit of `ν ∈ 𝔤*` with orbit map `μ : O → 𝔤*`, and let `f_X = ⟨μ, X⟩` be the height of
-`X ∈ 𝔤`. On the orbit manifold, with the intrinsic critical Hessian, the critical points of `f_X`
-are the points with `⁅X, μ x⁆ = 0`, and the Morse index at such a point is the negative index of
-inertia of `ξ ↦ μ(x)(⁅⁅X, ξ⁆, ξ⁆)` on `𝔤`
-(`Module.Dual.manifoldMorseIndex_orbitMap_coadjointRepresentation_apply`). This file reads these
-statements through an invariant bilinear form `B` on `𝔤`, as for a compact group with an
-`Ad`-invariant inner product.
+Let $`G` be a real Lie group with Lie algebra
+$`\mathfrak{g} = \operatorname{GroupLieAlgebra}(I, G)`, let $`O = G / G_{\nu}` be the coadjoint
+orbit of $`\nu \in \mathfrak{g}^*` with orbit map $`\mu : O \to \mathfrak{g}^*`, and let
+$`f_X = \langle\mu, X\rangle` be the height of $`X \in \mathfrak{g}`. On the orbit manifold, with
+the intrinsic critical Hessian, the critical points of $`f_X` are the points with
+$`[X, \mu(x)] = 0`, and the Morse index at such a point is the negative index of inertia of
+$`\xi \mapsto \mu(x)([[X, \xi], \xi])` on $`\mathfrak{g}`
+({name}`Module.Dual.manifoldMorseIndex_orbitMap_coadjointRepresentation_apply`). This file reads
+these statements through an invariant bilinear form $`B` on $`\mathfrak{g}`, as for a compact group
+with an {name}`TauCeti.Lie.Ad`-invariant inner product.
 
-Write `μ x = B q`; for a separating `B` such a `q ∈ 𝔤` exists and is unique. Then, in the namespace
-`Module.Dual`:
+Write $`\mu x = B q`; for a separating $`B` such a $`q \in \mathfrak{g}` exists and is unique. Then,
+in the namespace {name}`Module.Dual`:
 
-* `x` is a critical point of `f_X` exactly when `⁅X, q⁆ = 0`, for a separating `B`
-  (`mem_criticalPoints_orbitMap_coadjointRepresentation_apply_iff_lie_eq_zero`);
-* at a critical point the Morse index of `f_X` is the negative index of the height Hessian
-  `h_(q,X)(A, C) = -B(⁅A, q⁆, ⁅C, X⁆)` (`LinearMap.BilinForm.heightHessian`)
-  (`manifoldMorseIndex_orbitMap_coadjointRepresentation_apply_eq_sigNeg`), and the critical point
-  is nondegenerate exactly when the kernel of `h_(q,X)` is the infinitesimal stabilizer of `B q`
-  (`isManifoldNondegenerateCriticalPoint_orbitMap_coadjointRepresentation_apply_iff_ker`).
+* $`x` is a critical point of $`f_X` exactly when $`[X, q] = 0`, for a separating $`B`
+  ({forward (full := Module.Dual.mem_criticalPoints_orbitMap_coadjointRepresentation_apply_iff_lie_eq_zero)}`mem_criticalPoints_orbitMap_coadjointRepresentation_apply_iff_lie_eq_zero`);
+* at a critical point the Morse index of $`f_X` is the negative index of the height Hessian
+  $`h_{q,X}(A, C) = -B([A, q], [C, X])` ({name}`LinearMap.BilinForm.heightHessian`)
+  ({forward (full := Module.Dual.manifoldMorseIndex_orbitMap_coadjointRepresentation_apply_eq_sigNeg)}`manifoldMorseIndex_orbitMap_coadjointRepresentation_apply_eq_sigNeg`),
+  and the critical point is nondegenerate exactly when the kernel of $`h_{q,X}` is the infinitesimal
+  stabilizer of $`B(q)`
+  ({forward (full := Module.Dual.isManifoldNondegenerateCriticalPoint_orbitMap_coadjointRepresentation_apply_iff_ker)}`isManifoldNondegenerateCriticalPoint_orbitMap_coadjointRepresentation_apply_iff_ker`).
 
 The evaluation of these statements at torus points of a root-plane decomposition is in
-`TauCeti.Geometry.Symplectic.Coadjoint.Height.RootPlane`.
+{module -checked}`TauCeti.Geometry.Symplectic.Coadjoint.Height.RootPlane`.
 
 ## Main results
 
-* `Module.Dual.mem_criticalPoints_orbitMap_coadjointRepresentation_apply_iff_lie_eq_zero`: the
-  critical points of a height through a separating invariant form.
-* `Module.Dual.manifoldMorseIndex_orbitMap_coadjointRepresentation_apply_eq_sigNeg`: the Morse
-  index of a height is the negative index of the height Hessian.
-* `Module.Dual.isManifoldNondegenerateCriticalPoint_orbitMap_coadjointRepresentation_apply_iff_ker`:
+* {forward}`Module.Dual.mem_criticalPoints_orbitMap_coadjointRepresentation_apply_iff_lie_eq_zero`:
+  the critical points of a height through a separating invariant form.
+* {forward}`Module.Dual.manifoldMorseIndex_orbitMap_coadjointRepresentation_apply_eq_sigNeg`: the
+  Morse index of a height is the negative index of the height Hessian.
+* {forward}`Module.Dual.isManifoldNondegenerateCriticalPoint_orbitMap_coadjointRepresentation_apply_iff_ker`:
   nondegenerate critical points of a height through an invariant form.
 
 ## References
 
-* M. Audin, *Torus Actions on Symplectic Manifolds*, 2nd ed., Progress in Mathematics 93,
+* M. Audin, _Torus Actions on Symplectic Manifolds_, 2nd ed., Progress in Mathematics 93,
   Birkhäuser, 2004, Chapter II (coadjoint orbits and their height functions).
 -/
 
@@ -72,8 +78,9 @@ section InvariantForm
 
 variable {X q : GroupLieAlgebra I G}
 
-/-- **The critical points of a height through an invariant form.** If `μ x = B q` for a separating
-invariant form `B`, then `x` is a critical point of the height `f_X` exactly when `⁅X, q⁆ = 0`. -/
+/-- *The critical points of a height through an invariant form.* If $`\mu x = B q` for a separating
+invariant form {lean}`B`, then {lean}`x` is a critical point of the height $`f_X` exactly when
+{lean}`⁅X, q⁆ = 0`. -/
 theorem mem_criticalPoints_orbitMap_coadjointRepresentation_apply_iff_lie_eq_zero
     (hB : B.lieInvariant (GroupLieAlgebra I G)) (hsep : B.SeparatingLeft)
     (hq : (coadjointRepresentation ℝ I G).orbitMap ν x = B q) :
@@ -84,9 +91,9 @@ theorem mem_criticalPoints_orbitMap_coadjointRepresentation_apply_iff_lie_eq_zer
   rw [ν.mem_criticalPoints_orbitMap_coadjointRepresentation_apply_iff, hq, hB.lie_apply_eq,
     ← LinearMap.mem_ker, LinearMap.separatingLeft_iff_ker_eq_bot.mp hsep, Submodule.mem_bot]
 
-/-- **The Morse index of a height through an invariant form.** If `μ x = B q` for an invariant
-form `B` and `⁅X, q⁆ = 0`, the Morse index of the height `f_X` at `x` is the negative index of
-inertia of the height Hessian `h_(q,X)(A, C) = -B(⁅A, q⁆, ⁅C, X⁆)` on `𝔤`. -/
+/-- *The Morse index of a height through an invariant form.* If $`\mu x = B q` for an invariant form
+{lean}`B` and {lean}`⁅X, q⁆ = 0`, the Morse index of the height $`f_X` at {lean}`x` is the negative
+index of inertia of the height Hessian $`h_{q,X}(A, C) = -B([A, q], [C, X])` on $`\mathfrak{g}`. -/
 theorem manifoldMorseIndex_orbitMap_coadjointRepresentation_apply_eq_sigNeg
     (hB : B.lieInvariant (GroupLieAlgebra I G))
     (hq : (coadjointRepresentation ℝ I G).orbitMap ν x = B q) (hXq : ⁅X, q⁆ = 0) :
@@ -99,9 +106,9 @@ theorem manifoldMorseIndex_orbitMap_coadjointRepresentation_apply_eq_sigNeg
       rw [LinearMap.BilinMap.toQuadraticMap_apply, hq,
         LinearMap.BilinForm.heightHessian_apply_eq_apply_lie_lie hB]
 
-/-- **Nondegenerate critical points of a height through an invariant form.** If `μ x = B q`
-and `X` fixes `B q` infinitesimally, then `x` is a nondegenerate critical point of `f_X` exactly
-when the kernel of `h_(q,X)` is the infinitesimal stabilizer of `B q`. -/
+/-- *Nondegenerate critical points of a height through an invariant form.* If $`\mu x = B q` and
+{lean}`X` fixes {lean}`B q` infinitesimally, then {lean}`x` is a nondegenerate critical point of
+$`f_X` exactly when the kernel of $`h_{q,X}` is the infinitesimal stabilizer of {lean}`B q`. -/
 theorem isManifoldNondegenerateCriticalPoint_orbitMap_coadjointRepresentation_apply_iff_ker
     (hB : B.lieInvariant (GroupLieAlgebra I G))
     (hq : (coadjointRepresentation ℝ I G).orbitMap ν x = B q) (hXq : ⁅X, B q⁆ = 0) :

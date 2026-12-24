@@ -7,16 +7,18 @@ module
 
 public import TauCeti.Analysis.Calculus.DifferentialForm.Exact
 public import TauCeti.Geometry.Symplectic.Cotangent.Fiberwise
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Exact graph translations in a linear cotangent space
 
-For a function `f : V → ℝ`, its differential defines a one-form `df` on `V`
-(`TauCeti.differentialOneForm`). Fibre translation by this one-form carries the graph of `df` to
-the zero section. More generally, translations by scalar multiples of `df` form a one-parameter
+For a function $`f : V \to \mathbb{R}`, its differential defines a one-form $`df` on $`V`
+({name}`TauCeti.differentialOneForm`). Fibre translation by this one-form carries the graph of $`df`
+to the zero section. More generally, translations by scalar multiples of $`df` form a one-parameter
 group. Each map has the translation at the opposite parameter as its inverse. At points where the
-Hessian exists and is symmetric, the translations preserve the canonical cotangent symplectic
-form.
+Hessian exists and is symmetric, the translations preserve the canonical cotangent symplectic form.
 
 This is the linear cotangent-space model of the exact symplectic isotopy that normalizes an exact
 Lagrangian graph to the zero section. It provides the geometric reduction used when comparing the
@@ -24,17 +26,17 @@ zero section with an exact graph in cotangent-bundle Floer theory.
 
 ## Main declarations
 
-* `TauCeti.cotangentExactGraphTranslation`: fibre translation by a scalar multiple of the
+* {forward}`TauCeti.cotangentExactGraphTranslation`: fibre translation by a scalar multiple of the
   differential.
-* `TauCeti.cotangentExactGraphTranslation_one_differential_graph`: translation at time one carries
-  the differential graph to the zero section.
-* `TauCeti.strongDualCotangentSymplecticForm_fderiv_cotangentExactGraphTranslation`: where the
-  Hessian exists and is symmetric, every translation in the family preserves the canonical
+* {forward}`TauCeti.cotangentExactGraphTranslation_one_differential_graph`: translation at time one
+  carries the differential graph to the zero section.
+* {forward}`TauCeti.strongDualCotangentSymplecticForm_fderiv_cotangentExactGraphTranslation`: where
+  the Hessian exists and is symmetric, every translation in the family preserves the canonical
   symplectic form.
 
 ## References
 
-* D. McDuff, D. Salamon, *Introduction to Symplectic Topology*, 3rd ed., Oxford, 2017,
+* D. McDuff, D. Salamon, _Introduction to Symplectic Topology_, 3rd ed., Oxford, 2017,
   Section 3.2.
 -/
 
@@ -48,13 +50,13 @@ namespace TauCeti
 
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
 
-/-- Translation of the cotangent fibres by `t df`. At time zero this is the identity, and at time
-one it subtracts `df` from every covector. -/
+/-- Translation of the cotangent fibres by $`t\,df`. At time zero this is the identity, and at time
+one it subtracts $`df` from every covector. -/
 def cotangentExactGraphTranslation (f : V → ℝ) (t : ℝ) :
     V × StrongDual ℝ V → V × StrongDual ℝ V :=
   cotangentFiberTranslate (t • differentialOneForm ℝ f)
 
-/-- Exact graph translation is fibre translation by the one-form `t df`. -/
+/-- Exact graph translation is fibre translation by the one-form $`t\,df`. -/
 lemma cotangentExactGraphTranslation_def (f : V → ℝ) (t : ℝ) :
     cotangentExactGraphTranslation f t = cotangentFiberTranslate (t • differentialOneForm ℝ f) :=
   (rfl)
@@ -65,7 +67,7 @@ lemma cotangentExactGraphTranslation_fst (f : V → ℝ) (t : ℝ) (x : V × Str
     (cotangentExactGraphTranslation f t x).1 = x.1 :=
   cotangentFiberTranslate_fst _ _
 
-/-- Exact graph translation subtracts `t df` from the fibre coordinate. -/
+/-- Exact graph translation subtracts $`t\,df` from the fibre coordinate. -/
 @[simp]
 lemma cotangentExactGraphTranslation_snd_apply (f : V → ℝ) (t : ℝ)
     (x : V × StrongDual ℝ V) (v : V) :
@@ -85,7 +87,7 @@ lemma cotangentExactGraphTranslation_add (f : V → ℝ) (s t : ℝ)
       cotangentExactGraphTranslation f s (cotangentExactGraphTranslation f t x) := by
   simp only [cotangentExactGraphTranslation_def, add_smul, cotangentFiberTranslate_add]
 
-/-- Translation at parameter `-t` is a left inverse to translation at parameter `t`. -/
+/-- Translation at parameter $`-t` is a left inverse to translation at parameter {lean}`t`. -/
 lemma leftInverse_cotangentExactGraphTranslation_neg (f : V → ℝ) (t : ℝ) :
     Function.LeftInverse (cotangentExactGraphTranslation f (-t))
       (cotangentExactGraphTranslation f t) :=
@@ -93,7 +95,7 @@ lemma leftInverse_cotangentExactGraphTranslation_neg (f : V → ℝ) (t : ℝ) :
     rw [← cotangentExactGraphTranslation_add, neg_add_cancel,
       cotangentExactGraphTranslation_zero, id_eq]
 
-/-- Translation at parameter `-t` is a right inverse to translation at parameter `t`. -/
+/-- Translation at parameter $`-t` is a right inverse to translation at parameter {lean}`t`. -/
 lemma rightInverse_cotangentExactGraphTranslation_neg (f : V → ℝ) (t : ℝ) :
     Function.RightInverse (cotangentExactGraphTranslation f (-t))
       (cotangentExactGraphTranslation f t) :=
@@ -101,7 +103,7 @@ lemma rightInverse_cotangentExactGraphTranslation_neg (f : V → ℝ) (t : ℝ) 
     rw [← cotangentExactGraphTranslation_add, add_neg_cancel,
       cotangentExactGraphTranslation_zero, id_eq]
 
-/-- Translation at time one carries the graph of `df` to the zero section. -/
+/-- Translation at time one carries the graph of $`df` to the zero section. -/
 @[simp]
 lemma cotangentExactGraphTranslation_one_differential_graph (f : V → ℝ) (x : V) :
     cotangentExactGraphTranslation f 1 (x, fderiv ℝ f x) = (x, 0) := by
@@ -109,7 +111,7 @@ lemma cotangentExactGraphTranslation_one_differential_graph (f : V → ℝ) (x :
   · simp
   · simp
 
-/-- Translation at time minus one carries the zero section to the graph of `df`. -/
+/-- Translation at time minus one carries the zero section to the graph of $`df`. -/
 @[simp]
 lemma cotangentExactGraphTranslation_neg_one_zeroSection (f : V → ℝ) (x : V) :
     cotangentExactGraphTranslation f (-1) (x, 0) = (x, fderiv ℝ f x) := by
@@ -117,15 +119,15 @@ lemma cotangentExactGraphTranslation_neg_one_zeroSection (f : V → ℝ) (x : V)
   · simp
   · simp
 
-/-- If `f` is `C^n` and `m + 1 ≤ n`, then every exact graph translation is `C^m`. -/
+/-- If {lean}`f` is $`C^n` and $`m + 1 \le n`, then every exact graph translation is $`C^m`. -/
 lemma contDiff_cotangentExactGraphTranslation {f : V → ℝ} {m n : WithTop ℕ∞}
     (hf : ContDiff ℝ n f) (hmn : m + 1 ≤ n) (t : ℝ) :
     ContDiff ℝ m (cotangentExactGraphTranslation f t) :=
   contDiff_cotangentFiberTranslate <|
     (contDiff_differentialOneForm hf hmn).const_smul t
 
-/-- The derivative of exact graph translation at time `t`:
-`(δq, δp) ↦ (δq, δp - t D²f δq)`. -/
+/-- The derivative of exact graph translation at time {lean}`t`:
+$`(\delta q, \delta p) \mapsto (\delta q, \delta p - t D^2 f\, \delta q)`. -/
 lemma hasFDerivAt_cotangentExactGraphTranslation {f : V → ℝ} {x : V × StrongDual ℝ V}
     (hdf : DifferentiableAt ℝ (fderiv ℝ f) x.1) (t : ℝ) :
     HasFDerivAt (cotangentExactGraphTranslation f t)
@@ -140,15 +142,15 @@ lemma hasFDerivAt_cotangentExactGraphTranslation {f : V → ℝ} {x : V × Stron
   exact hasFDerivAt_fst.prodMk <| hasFDerivAt_snd.sub <|
     (hdf.hasFDerivAt.comp x hasFDerivAt_fst).const_smul t
 
-/-- The derivative of exact graph translation at time `t` on a tangent vector. -/
+/-- The derivative of exact graph translation at time {lean}`t` on a tangent vector. -/
 lemma fderiv_cotangentExactGraphTranslation {f : V → ℝ} {x : V × StrongDual ℝ V}
     (hdf : DifferentiableAt ℝ (fderiv ℝ f) x.1) (t : ℝ) (v : V × StrongDual ℝ V) :
     fderiv ℝ (cotangentExactGraphTranslation f t) x v =
       (v.1, v.2 - t • fderiv ℝ (fderiv ℝ f) x.1 v.1) := by
   simp [(hasFDerivAt_cotangentExactGraphTranslation hdf t).fderiv]
 
-/-- At points where `fderiv ℝ f` is differentiable, translation at time `t` pulls the Liouville
-form back to `λ - π^*(t df)`. -/
+/-- At points where {lean}`fderiv ℝ f` is differentiable, translation at time {lean}`t` pulls the
+Liouville form back to $`\lambda - \pi^*(t\,df)`. -/
 lemma cotangentLiouvilleForm_cotangentExactGraphTranslation {f : V → ℝ}
     {x : V × StrongDual ℝ V} (hdf : DifferentiableAt ℝ (fderiv ℝ f) x.1) (t : ℝ) :
     (cotangentLiouvilleForm (cotangentExactGraphTranslation f t x)).compContinuousLinearMap

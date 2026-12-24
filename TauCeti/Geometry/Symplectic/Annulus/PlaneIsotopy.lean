@@ -21,66 +21,70 @@ import TauCeti.Dynamics.Flow.TimeDependent.Diffeomorph
 import TauCeti.Topology.Algebra.Module.Determinant
 import TauCeti.Topology.Instances.AddCircle.Annulus
 import TauCeti.Topology.Instances.Real.TSupport
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Isotopies of the closed strip as isotopies of the plane
 
-Let `h_t`, `t ∈ ℝ`, be maps of the plane, jointly `C^(r+1)` in `(t, p)` (`r ≥ 1`), which on the
-closed strip `S = ℝ × [0, 1]` are lifts of diffeomorphisms of the closed annulus
-`(ℝ / ℤ) × [0, 1]` preserving each boundary circle: each `h_t` commutes with the deck translation
-`(x, y) ↦ (x + 1, y)` on `S`, maps `S` bijectively onto itself and each of its boundary lines into
-itself, and has invertible differential at the points of `S`. Off the strip `h_t` need not be
-injective. If `h_0` is the identity on `S`, then there are `C^r`
-diffeomorphisms `k_t` of the plane, jointly `C^r` in `(t, p)` together with their inverses, which
-commute with the deck translation, map each boundary line into itself and `S` onto itself, start at
-`k_0 = id`, and agree with `h_t` on `S` for `t ∈ [0, 1]`
-(`TauCeti.exists_diffeomorph_eqOn_strip_of_isotopy`). So a smooth isotopy of the closed annulus,
-given by maps of the strip only, is the restriction of an isotopy of the plane by deck-equivariant
-diffeomorphisms, which is the form in which the fixed-point theorems for isotopies of the annulus
-take it.
+Let $`h_t`, $`t \in \mathbb{R}`, be maps of the plane, jointly $`C^{r+1}` in $`(t, p)` ($`r \ge 1`),
+which on the closed strip $`S = \mathbb{R} \times [0, 1]` are lifts of diffeomorphisms of the closed
+annulus $`(\mathbb{R} / \mathbb{Z}) \times [0, 1]` preserving each boundary circle: each $`h_t`
+commutes with the deck translation $`(x, y) \mapsto (x + 1, y)` on $`S`, maps $`S` bijectively onto
+itself and each of its boundary lines into itself, and has invertible differential at the points of
+$`S`. Off the strip $`h_t` need not be injective. If $`h_0` is the identity on $`S`, then there are
+$`C^r` diffeomorphisms $`k_t` of the plane, jointly $`C^r` in $`(t, p)` together with their
+inverses, which commute with the deck translation, map each boundary line into itself and $`S` onto
+itself, start at $`k_0 = id`, and agree with $`h_t` on $`S` for $`t \in [0, 1]`
+({forward}`TauCeti.exists_diffeomorph_eqOn_strip_of_isotopy`). So a smooth isotopy of the closed
+annulus, given by maps of the strip only, is the restriction of an isotopy of the plane by
+deck-equivariant diffeomorphisms, which is the form in which the fixed-point theorems for isotopies
+of the annulus take it.
 
-The maps `k_t` form the flow of the velocity field of the isotopy.
+The maps $`k_t` form the flow of the velocity field of the isotopy.
 
-* **The inverse on the strip.** Write `g_t` for the inverse of `h_t` on `S`. Since `h_t - id` is
-  periodic in `x` on `S`, it is bounded for `t` in a compact set, so near a point of `ℝ × S` the
-  values of `(t, q) ↦ g_t q` stay in a compact set, and each of their cluster values `p` solves
-  `h_t p = q`, hence is `g_t q`. So `g` is continuous on `ℝ × S`. The map `(t, p) ↦ (t, h_t p)`
-  has invertible differential at the points of `ℝ × S`, and by the inverse function theorem it has
-  a `C^(r+1)` local inverse near `(t, h_t p)`, which by continuity of `g` is `(t, q) ↦ (t, g_t q)`
-  on `ℝ × S`. So `g` is `C^(r+1)` on `ℝ × S`, up to its boundary.
-* **The velocity field.** The field `X_t(q) = ∂ₜ h_t (g_t q)` on `S` is `C^r`, periodic in `x`,
-  and its second component vanishes on both boundary lines, since `h_t` maps each of them onto
-  itself. It extends to a `C^r` field on the plane, periodic in `x`
-  (`TauCeti.exists_contDiff_periodic_eqOn_univ_prod_univ_prod_Icc`), which a bump function of the
-  time and of the height, equal to `1` on `[0, 1]`, cuts off to a globally Lipschitz field.
-* **The flow.** The time-dependent flow `k_t` of the cut-off field from time `0` consists of `C^r`
-  diffeomorphisms of the plane, jointly `C^r` in `(t, p)`
-  (`TauCeti.timeDependentFlowDiffeomorphOfLipschitz`), commuting with the deck translation and
-  preserving both boundary lines, hence the strip. For `p ∈ S`, the curve `t ↦ h_t p` solves the
-  equation of this flow for `t ∈ [0, 1]` and starts at `h_0 p = p`, so by uniqueness of solutions
-  it is `t ↦ k_t p`.
+* *The inverse on the strip.* Write $`g_t` for the inverse of $`h_t` on $`S`. Since $`h_t - id` is
+  periodic in $`x` on $`S`, it is bounded for $`t` in a compact set, so near a point of
+  $`\mathbb{R} \times S` the values of $`(t, q) \mapsto g_t q` stay in a compact set, and each of
+  their cluster values $`p` solves $`h_t p = q`, hence is $`g_t q`. So $`g` is continuous on
+  $`\mathbb{R} \times S`. The map $`(t, p) \mapsto (t, h_t p)` has invertible differential at the
+  points of $`\mathbb{R} \times S`, and by the inverse function theorem it has a $`C^{r+1}` local
+  inverse near $`(t, h_t p)`, which by continuity of $`g` is $`(t, q) \mapsto (t, g_t q)` on
+  $`\mathbb{R} \times S`. So $`g` is $`C^{r+1}` on $`\mathbb{R} \times S`, up to its boundary.
+* *The velocity field.* The field $`X_t(q) = \partial_t h_t(g_t(q))` on $`S` is $`C^r`, periodic in
+  $`x`, and its second component vanishes on both boundary lines, since $`h_t` maps each of them
+  onto itself. It extends to a $`C^r` field on the plane, periodic in $`x`
+  ({name}`TauCeti.exists_contDiff_periodic_eqOn_univ_prod_univ_prod_Icc`), which a bump function of
+  the time and of the height, equal to $`1` on $`[0, 1]`, cuts off to a globally Lipschitz field.
+* *The flow.* The time-dependent flow $`k_t` of the cut-off field from time $`0` consists of $`C^r`
+  diffeomorphisms of the plane, jointly $`C^r` in $`(t, p)`
+  ({name}`TauCeti.timeDependentFlowDiffeomorphOfLipschitz`), commuting with the deck translation and
+  preserving both boundary lines, hence the strip. For $`p \in S`, the curve $`t \mapsto h_t p`
+  solves the equation of this flow for $`t \in [0, 1]` and starts at $`h_0 p = p`, so by uniqueness
+  of solutions it is $`t \mapsto k_t p`.
 
-Isotopies of the closed strip defined only for `t ∈ [0, 1]` are reparametrized by
-`Real.smoothTransition`, which is constant off `[0, 1]`. This gives the Poincaré–Birkhoff theorem
-for a lift `F` which on the strip is the time-one map of such an isotopy from the identity
-(`TauCeti.IsPoincareBirkhoffLift.exists_ne_fixedPoints_of_isotopy_strip`): the Jacobian
-determinants of the diffeomorphisms `k_t` do not vanish and are `1` at `t = 0`, so they are
-positive, and `TauCeti.IsPoincareBirkhoffLift.exists_ne_fixedPoints_of_isotopy` applies.
+Isotopies of the closed strip defined only for $`t \in [0, 1]` are reparametrized by
+{name}`Real.smoothTransition`, which is constant off $`[0, 1]`. This gives the Poincaré–Birkhoff
+theorem for a lift $`F` which on the strip is the time-one map of such an isotopy from the identity
+({forward}`TauCeti.IsPoincareBirkhoffLift.exists_ne_fixedPoints_of_isotopy_strip`): the Jacobian
+determinants of the diffeomorphisms $`k_t` do not vanish and are $`1` at $`t = 0`, so they are
+positive, and {name}`TauCeti.IsPoincareBirkhoffLift.exists_ne_fixedPoints_of_isotopy` applies.
 
 ## Main results
 
-* `TauCeti.exists_diffeomorph_eqOn_strip_of_isotopy`: a smooth isotopy of the closed strip from the
-  identity, through lifts of diffeomorphisms of the closed annulus, is the restriction of a smooth
-  isotopy of the plane through deck-equivariant diffeomorphisms preserving the strip.
-* `TauCeti.IsPoincareBirkhoffLift.exists_ne_fixedPoints_of_isotopy_strip`: a Poincaré–Birkhoff lift
-  which on the strip is the time-one map of a smooth isotopy of the closed strip from the identity
-  has two fixed points in `[0, 1) × (0, 1)`.
+* {forward}`TauCeti.exists_diffeomorph_eqOn_strip_of_isotopy`: a smooth isotopy of the closed strip
+  from the identity, through lifts of diffeomorphisms of the closed annulus, is the restriction of a
+  smooth isotopy of the plane through deck-equivariant diffeomorphisms preserving the strip.
+* {forward}`TauCeti.IsPoincareBirkhoffLift.exists_ne_fixedPoints_of_isotopy_strip`: a
+  Poincaré–Birkhoff lift which on the strip is the time-one map of a smooth isotopy of the closed
+  strip from the identity has two fixed points in $`[0, 1) \times (0, 1)`.
 
 ## References
 
 * C. Conley and E. Zehnder, *The Birkhoff–Lewis fixed point theorem and a conjecture of
   V. I. Arnold*, Invent. Math. 73 (1983), 33–49.
-* M. W. Hirsch, *Differential Topology*, Graduate Texts in Mathematics 33, Springer, 1976,
+* M. W. Hirsch, _Differential Topology_, Graduate Texts in Mathematics 33, Springer, 1976,
   Chapter 8, Section 1 (isotopies as flows of time-dependent vector fields).
 -/
 
@@ -95,8 +99,8 @@ variable {h : ℝ → ℝ × ℝ → ℝ × ℝ}
 
 /-! ### The inverse on the strip -/
 
-/-- For times in a compact interval, the displacement `h t p - p` of the points `p` of the strip is
-bounded, since it is periodic in `x`. -/
+/-- For times in a compact interval, the displacement $`h(t)(p) - p` of the points $`p` of the strip
+is bounded, since it is periodic in $`x`. -/
 private theorem exists_forall_norm_sub_le (hh : Continuous (uncurry h))
     (hdeck : ∀ t, ∀ p ∈ univ ×ˢ Icc (0 : ℝ) 1, h t (p + (1, 0)) = h t p + (1, 0)) (a b : ℝ) :
     ∃ C, ∀ t ∈ Icc a b, ∀ p ∈ univ ×ˢ Icc (0 : ℝ) 1, ‖h t p - p‖ ≤ C := by
@@ -114,8 +118,8 @@ private theorem exists_forall_norm_sub_le (hh : Continuous (uncurry h))
   simp only at hb
   rwa [hk, add_sub_add_right_eq_sub] at hb
 
-/-- The inverse of `h t` on the strip maps a horizontal line of the strip which `h t` maps into
-itself into itself, since `h t` maps that line onto itself. -/
+/-- The inverse of {lean}`h t` on the strip maps a horizontal line of the strip which {lean}`h t`
+maps into itself into itself, since {lean}`h t` maps that line onto itself. -/
 private theorem snd_invFunOn_mk (hh : Continuous (uncurry h))
     (hdeck : ∀ t, ∀ p ∈ univ ×ˢ Icc (0 : ℝ) 1, h t (p + (1, 0)) = h t p + (1, 0))
     (hbij : ∀ t, BijOn (h t) (univ ×ˢ Icc 0 1) (univ ×ˢ Icc 0 1)) {c : ℝ}
@@ -130,7 +134,7 @@ private theorem snd_invFunOn_mk (hh : Continuous (uncurry h))
   rw [show ((x, c) : ℝ × ℝ) = h t (x', c) from Prod.ext hx'.symm (hlc t x').symm,
     (hbij t).invOn_invFunOn.1 ⟨mem_univ _, hc⟩]
 
-/-- The inverse of `h t` on the strip depends continuously on `t` and the point of the strip. -/
+/-- The inverse of $`h(t)` on the strip depends continuously on $`t` and the point of the strip. -/
 private theorem continuousWithinAt_invFunOn (hh : Continuous (uncurry h))
     (hdeck : ∀ t, ∀ p ∈ univ ×ˢ Icc (0 : ℝ) 1, h t (p + (1, 0)) = h t p + (1, 0))
     (hbij : ∀ t, BijOn (h t) (univ ×ˢ Icc 0 1) (univ ×ˢ Icc 0 1)) {z : ℝ × (ℝ × ℝ)}
@@ -172,8 +176,8 @@ private theorem continuousWithinAt_invFunOn (hh : Continuous (uncurry h))
   exact (hbij z.1).injOn hp.2 (hGS z hz)
     ((tendsto_nhds_unique hlim hlim').trans (hhG z hz).symm)
 
-/-- The inverse of `h t` on the strip is as smooth, jointly in `t` and the point, as `h`, up to the
-boundary of the strip. -/
+/-- The inverse of $`h(t)` on the strip is as smooth, jointly in $`t` and the point, as {lean}`h`,
+up to the boundary of the strip. -/
 private theorem contDiffOn_invFunOn {m : WithTop ℕ∞} (hm : m ≠ 0)
     (hh : ContDiff ℝ m (uncurry h))
     (hdeck : ∀ t, ∀ p ∈ univ ×ˢ Icc (0 : ℝ) 1, h t (p + (1, 0)) = h t p + (1, 0))
@@ -206,9 +210,10 @@ private theorem contDiffOn_invFunOn {m : WithTop ℕ∞} (hm : m ≠ 0)
 
 /-! ### The velocity field -/
 
-/-- **The velocity field of an isotopy of the strip.** The field `(t, q) ↦ ∂ₜ h_t (h_t⁻¹ q)` on the
-strip is `C^n`, periodic in `x`, tangent to both boundary lines, and it is the velocity of the
-isotopy: `∂ₜ h_t p` is its value at `(t, h_t p)`. -/
+/-- *The velocity field of an isotopy of the strip.* The field
+$`(t, q) \mapsto \partial_t h_t(h_t^{-1}(q))` on the strip is $`C^n`, periodic in $`x`, tangent to
+both boundary lines, and it is the velocity of the isotopy: $`\partial_t h_t(p)` is its value at
+$`(t, h_t p)`. -/
 private theorem exists_contDiffOn_velocity {n : ℕ∞} (hh : ContDiff ℝ (n + 1) (uncurry h))
     (hdeck : ∀ t, ∀ p ∈ univ ×ˢ Icc (0 : ℝ) 1, h t (p + (1, 0)) = h t p + (1, 0))
     (hbij : ∀ t, BijOn (h t) (univ ×ˢ Icc 0 1) (univ ×ˢ Icc 0 1))
@@ -265,9 +270,10 @@ private theorem exists_contDiffOn_velocity {n : ℕ∞} (hh : ContDiff ℝ (n + 
     funext fun s ↦ hdeck s p hpS]
   exact (hderiv t p).add_const _
 
-/-- A `C¹` field on `ℝ × (ℝ × ℝ)`, periodic in `x` and multiplied by a bump function of the time
-and one of the height, is globally Lipschitz
-(`Function.Periodic.exists_lipschitzWith_of_isCompact`): one period of its support is compact. -/
+/-- A $`C^1` field on $`\mathbb{R} \times (\mathbb{R} \times \mathbb{R})`, periodic in $`x` and
+multiplied by a bump function of the time and one of the height, is globally Lipschitz
+({name}`Function.Periodic.exists_lipschitzWith_of_isCompact`): one period of its support is compact.
+-/
 private theorem exists_lipschitzWith_bump_smul {W : ℝ × (ℝ × ℝ) → ℝ × ℝ} (hW : ContDiff ℝ 1 W)
     (hper : ∀ t x y, W (t, (x + 1, y)) = W (t, (x, y))) (χ : ContDiffBump (1 / 2 : ℝ)) :
     ∃ K, LipschitzWith K fun q : ℝ × (ℝ × ℝ) ↦ (χ q.1 * χ q.2.2) • W q := by
@@ -284,9 +290,9 @@ private theorem exists_lipschitzWith_bump_smul {W : ℝ × (ℝ × ℝ) → ℝ 
   exact ⟨subset_tsupport χ (left_ne_zero_of_mul h), mem_univ _,
     subset_tsupport χ (right_ne_zero_of_mul h)⟩
 
-/-- **The cut-off velocity field.** A globally Lipschitz `C^n` field on the plane, depending on the
-time, periodic in `x` and tangent to both boundary lines of the strip, along which every point of
-the strip moves under the isotopy `h` for `t ∈ [0, 1]`. -/
+/-- *The cut-off velocity field.* A globally Lipschitz $`C^n` field on the plane, depending on the
+time, periodic in $`x` and tangent to both boundary lines of the strip, along which every point of
+the strip moves under the isotopy {lean}`h` for $`t \in [0, 1]`. -/
 private theorem exists_cutoff_velocity {n : ℕ∞} (hn : 1 ≤ n) (hh : ContDiff ℝ (n + 1) (uncurry h))
     (hdeck : ∀ t, ∀ p ∈ univ ×ˢ Icc (0 : ℝ) 1, h t (p + (1, 0)) = h t p + (1, 0))
     (hbij : ∀ t, BijOn (h t) (univ ×ˢ Icc 0 1) (univ ×ˢ Icc 0 1))
@@ -324,15 +330,16 @@ private theorem exists_cutoff_velocity {n : ℕ∞} (hn : 1 ≤ n) (hh : ContDif
 
 /-! ### The isotopy of the plane -/
 
-/-- **A smooth isotopy of the closed strip is the restriction of an isotopy of the plane.** Let
-`h t`, `t ∈ ℝ`, be maps of the plane, jointly `C^(n+1)` in `(t, p)` with `n ≥ 1`, each of which
-commutes with the deck translation `(x, y) ↦ (x + 1, y)` on the strip `ℝ × [0, 1]`, maps the strip
-bijectively onto itself and each of its boundary lines into itself, and has invertible differential
-at the points of the strip, and let `h 0` be the identity on the strip. Then there are `C^n`
-diffeomorphisms `k t` of the plane, jointly `C^n` in `(t, p)` together with their inverses, such
-that `k 0 = id`, every `k t` commutes with the deck translation, maps each boundary line into
-itself and the strip bijectively onto itself, and `k t = h t` on the strip for `t ∈ [0, 1]`. The
-maps `h t` are not assumed injective off the strip. -/
+/-- *A smooth isotopy of the closed strip is the restriction of an isotopy of the plane.* Let
+$`h(t)`, $`t \in \mathbb{R}`, be maps of the plane, jointly $`C^{n+1}` in $`(t, p)` with $`n \ge 1`,
+each of which commutes with the deck translation $`(x, y) \mapsto (x + 1, y)` on the strip
+$`\mathbb{R} \times [0, 1]`, maps the strip bijectively onto itself and each of its boundary lines
+into itself, and has invertible differential at the points of the strip, and let {lean}`h 0` be the
+identity on the strip. Then there are $`C^n` diffeomorphisms $`k(t)` of the plane, jointly $`C^n` in
+$`(t, p)` together with their inverses, such that $`k(0) = \operatorname{id}`, every $`k(t)`
+commutes with the deck translation, maps each boundary line into itself and the strip bijectively
+onto itself, and $`k(t) = h(t)` on the strip for $`t \in [0, 1]`. The maps $`h(t)` are not assumed
+injective off the strip. -/
 theorem exists_diffeomorph_eqOn_strip_of_isotopy {n : ℕ∞} (hn : 1 ≤ n)
     (hh : ContDiff ℝ (n + 1) (uncurry h))
     (hdeck : ∀ t, ∀ p ∈ univ ×ˢ Icc (0 : ℝ) 1, h t (p + (1, 0)) = h t p + (1, 0))
@@ -377,15 +384,15 @@ theorem exists_diffeomorph_eqOn_strip_of_isotopy {n : ℕ∞} (hn : 1 ≤ n)
 
 /-! ### The Poincaré–Birkhoff theorem for isotopies of the closed strip -/
 
-/-- **Two fixed points of a Poincaré–Birkhoff lift isotopic to the identity on the closed strip.**
-Let `F` be a Poincaré–Birkhoff lift for a density `ρ`, and let `H t`, `t ∈ [0, 1]`, be maps of the
-plane, jointly `C⁵` in `(t, p)`, which on the strip `ℝ × [0, 1]` are lifts of diffeomorphisms of
-the closed annulus preserving each boundary circle: for `t ∈ [0, 1]`, `H t` commutes with the deck
-translation on the strip, maps the strip bijectively onto itself and each of its boundary lines
-into itself, and has invertible differential at the points of the strip. If `H 0` is the identity
-and `H 1 = F` on the strip, then `F` has two fixed points in `[0, 1) × (0, 1)`, distinct points of
-the annulus. Neither the intermediate maps `H t` nor any map off the strip need be injective or
-preserve `ρ dx ∧ dy`. -/
+/-- *Two fixed points of a Poincaré–Birkhoff lift isotopic to the identity on the closed strip.* Let
+{lean}`F` be a Poincaré–Birkhoff lift for a density {lean}`ρ`, and let $`H(t)`, $`t \in [0, 1]`, be
+maps of the plane, jointly $`C^5` in $`(t, p)`, which on the strip $`\mathbb{R} \times [0, 1]` are
+lifts of diffeomorphisms of the closed annulus preserving each boundary circle: for $`t \in [0, 1]`,
+$`H(t)` commutes with the deck translation on the strip, maps the strip bijectively onto itself and
+each of its boundary lines into itself, and has invertible differential at the points of the strip.
+If {lean}`H 0` is the identity and {lean}`H 1 = F` on the strip, then {lean}`F` has two fixed points
+in $`[0, 1) \times (0, 1)`, distinct points of the annulus. Neither the intermediate maps $`H(t)`
+nor any map off the strip need be injective or preserve $`\rho dx \land dy`. -/
 theorem IsPoincareBirkhoffLift.exists_ne_fixedPoints_of_isotopy_strip {ρ : ℝ × ℝ → ℝ}
     {F : OpenPartialHomeomorph (ℝ × ℝ) (ℝ × ℝ)} (hF : IsPoincareBirkhoffLift ρ F)
     {H : ℝ → ℝ × ℝ → ℝ × ℝ} (hH : ContDiff ℝ 5 (uncurry H))

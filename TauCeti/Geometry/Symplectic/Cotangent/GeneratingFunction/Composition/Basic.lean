@@ -10,33 +10,38 @@ import TauCeti.Analysis.Calculus.ContDiff.Differentiable
 import TauCeti.Analysis.Calculus.FDeriv.Prod
 import TauCeti.Analysis.Calculus.SecondDerivative
 import Mathlib.Analysis.Calculus.ImplicitContDiff
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Composition of generating functions
 
-For generating functions `S(q, a)` and `T(a, Q)`, composition eliminates the intermediate
-position `a` from `S(q, a) + T(a, Q)` by the stationary equation
-`∂ₐS + ∂ₐT = 0`. This is precisely equality of the intermediate cotangent points, with
-the convention `p = ∂qS`, `P = -∂QS`
-(`cotangentGeneratingTarget_eq_cotangentGeneratingSource_iff`).
+For generating functions $`S(q, a)` and $`T(a, Q)`, composition eliminates the intermediate position
+$`a` from $`S(q, a) + T(a, Q)` by the stationary equation $`\partial_a S + \partial_a T = 0`. This
+is precisely equality of the intermediate cotangent points, with the convention $`p = \partial_q S`,
+$`P = -\partial_Q S`
+({forward (full := TauCeti.cotangentGeneratingTarget_eq_cotangentGeneratingSource_iff)}`cotangentGeneratingTarget_eq_cotangentGeneratingSource_iff`).
 
-`exists_cotangentGeneratingComposition` constructs the local stationary branch when the
-intermediate Hessian is invertible. The resulting generating function has the source of `S`
-and the target of `T`. Its domain is an open neighborhood of the chosen outer positions;
-uniqueness concerns stationary branches through the chosen intermediate position, not other
-critical points elsewhere. The construction applies Mathlib’s smooth implicit function theorem
-to the intermediate momentum, using `cotangentLegendreHessian` for its spatial derivative.
-For `C^(n+2)` inputs the branch is `C^(n+1)`, and the resulting generating function keeps the
-regularity `C^(n+2)` of the inputs, since its derivative is read off the covectors of `S` and `T`
-along the branch.
+{forward (full := TauCeti.exists_cotangentGeneratingComposition)}`exists_cotangentGeneratingComposition`
+constructs the local stationary branch when the intermediate Hessian is invertible. The resulting
+generating function has the source of $`S` and the target of $`T`. Its domain is an open
+neighborhood of the chosen outer positions; uniqueness concerns stationary branches through the
+chosen intermediate position, not other critical points elsewhere. The construction applies
+Mathlib’s smooth implicit function theorem to the intermediate momentum, using
+{name (full := TauCeti.cotangentLegendreHessian)}`cotangentLegendreHessian` for its spatial
+derivative. For $`C^{n+2}` inputs the branch is $`C^{n+1}`, and the resulting generating function
+keeps the regularity $`C^{n+2}` of the inputs, since its derivative is read off the covectors of
+$`S` and $`T` along the branch.
 
-`fderiv_fderiv_cotangentGeneratingSum_apply` splits the second derivative of the sum into those
-of `S` and `T`; in particular the negative intermediate Hessian is the sum of the negative
-`a`-Hessians of `S` and of `T` (`cotangentLegendreHessian_cotangentGeneratingSum_apply_apply`).
+{forward (full := TauCeti.fderiv_fderiv_cotangentGeneratingSum_apply)}`fderiv_fderiv_cotangentGeneratingSum_apply`
+splits the second derivative of the sum into those of $`S` and $`T`; in particular the negative
+intermediate Hessian is the sum of the negative $`a`-Hessians of $`S` and of $`T`
+({forward (full := TauCeti.cotangentLegendreHessian_cotangentGeneratingSum_apply_apply)}`cotangentLegendreHessian_cotangentGeneratingSum_apply_apply`).
 
 ## References
 
-* V. I. Arnold, *Mathematical Methods of Classical Mechanics*, second edition,
+* V. I. Arnold, _Mathematical Methods of Classical Mechanics_, second edition,
   Springer, 1989, §48 (composition of canonical transformations).
 -/
 
@@ -51,8 +56,8 @@ namespace TauCeti
 
 variable {V W U : Type*}
 
-/-- The sum `S(q,a) + T(a,Q)`, with outer positions `(q,Q)` as parameters and
-intermediate position `a` as the variable to eliminate. -/
+/-- The sum $`S(q,a) + T(a,Q)`, with outer positions $`(q,Q)` as parameters and
+intermediate position $`a` as the variable to eliminate. -/
 def cotangentGeneratingSum (S : V × W → ℝ) (T : W × U → ℝ) (x : (V × U) × W) : ℝ :=
   S (x.1.1, x.2) + T (x.2, x.1.2)
 
@@ -86,8 +91,8 @@ theorem fderiv_cotangentGeneratingSum_apply {S : V × W → ℝ} {T : W × U →
         ((hasFDerivAt_snd (𝕜 := ℝ) (p := x)).prodMk (hasFDerivAt_fst (𝕜 := ℝ)).snd))
   exact congrArg (fun L ↦ L u) hd.fderiv
 
-/-- The second derivative of `S(q, a) + T(a, Q)` in the variables `((q, Q), a)` is the sum of the
-second derivatives of `S` and `T`, each read on its own pair of variables. -/
+/-- The second derivative of $`S(q, a) + T(a, Q)` in the variables $`((q, Q), a)` is the sum of the
+second derivatives of {lean}`S` and {lean}`T`, each read on its own pair of variables. -/
 theorem fderiv_fderiv_cotangentGeneratingSum_apply {S : V × W → ℝ} {T : W × U → ℝ}
     {x : (V × U) × W} (hS : ContDiffAt ℝ 2 S (x.1.1, x.2)) (hT : ContDiffAt ℝ 2 T (x.2, x.1.2))
     (u v : (V × U) × W) :
@@ -123,8 +128,8 @@ theorem fderiv_fderiv_cotangentGeneratingSum_apply {S : V × W → ℝ} {T : W �
     fderiv_fderiv_comp_apply hT' P₂.contDiff.contDiffAt, hP₁, hP₂, hP₁x, hP₂x]
   simp [P₁, P₂]
 
-/-- The negative intermediate Hessian of `S(q, a) + T(a, Q)` is the sum of the negative
-`a`-Hessians of `S` and of `T`. -/
+/-- The negative intermediate Hessian of $`S(q, a) + T(a, Q)` is the sum of the negative
+{lean}`a`-Hessians of {lean}`S` and of {lean}`T`. -/
 theorem cotangentLegendreHessian_cotangentGeneratingSum_apply_apply
     {S : V × W → ℝ} {T : W × U → ℝ} {q : V} {a : W} {Q : U}
     (hS : ContDiffAt ℝ 2 S (q, a)) (hT : ContDiffAt ℝ 2 T (a, Q)) (c d : W) :
@@ -162,7 +167,7 @@ theorem cotangentGeneratingTarget_sum_snd_eq_zero_iff
     linarith
 
 /-- The intermediate cotangent points of the two relations agree exactly when the intermediate
-position is a critical point of `a ↦ S(q, a) + T(a, Q)`. -/
+position is a critical point of $`a \mapsto S(q, a) + T(a, Q)`. -/
 theorem cotangentGeneratingTarget_eq_cotangentGeneratingSource_iff
     {S : V × W → ℝ} {T : W × U → ℝ} {q : V} {a : W} {Q : U}
     (hS : DifferentiableAt ℝ S (q, a)) (hT : DifferentiableAt ℝ T (a, Q)) :
@@ -231,9 +236,11 @@ private theorem eventually_cotangentGeneratingSum_comp_graph_relations
     ext u
     simp [cotangentGeneratingTarget_snd_apply, hd, ← Prod.zero_eq_mk]
 
-/-- A function `R(q, Q)` whose source covector is that of `S` and whose target covector is that of
-`T` along a `C^(n+1)` branch `b` is `C^(n+2)` when `S` and `T` are: its derivative is
-`(δq, δQ) ↦ ∂_q S(q, b) δq + ∂_Q T(b, Q) δQ`, which is `C^(n+1)`. -/
+/-- A function $`R(q, Q)` whose source covector is that of {lean}`S` and whose target covector is
+that of {lean}`T` along a $`C^{n+1}` branch {lean}`b` is $`C^{n+2}` when {lean}`S` and {lean}`T`
+are: its derivative is
+$`(\delta q, \delta Q) \mapsto \partial_q S(q, b)\,\delta q + \partial_Q T(b, Q)\,\delta Q`, which
+is $`C^{n+1}`. -/
 private theorem contDiffAt_add_two_of_cotangentGeneratingSource_eq
     {S : V × W → ℝ} {T : W × U → ℝ} {b : V × U → W} {R : V × U → ℝ}
     {q : V} {a : W} {Q : U} {n : WithTop ℕ∞}
@@ -292,12 +299,12 @@ section Elimination
 variable [CompleteSpace V] [CompleteSpace W] [CompleteSpace U]
   {S : V × W → ℝ} {T : W × U → ℝ} {q : V} {a : W} {Q : U}
 
-/-- **Composition by stationary elimination.** Near a matched pair of cotangent relations,
-an invertible negative intermediate Hessian of `S(q,a) + T(a,Q)` gives a stationary
-branch `b(q,Q)` and the generating function `R(q,Q) = S(q,b) + T(b,Q)` of their composition.
-For `C^(n+2)` inputs the branch is `C^(n+1)` and the critical value is `C^(n+2)`, including the
+/-- *Composition by stationary elimination.* Near a matched pair of cotangent relations,
+an invertible negative intermediate Hessian of $`S(q,a) + T(a,Q)` gives a stationary
+branch $`b(q,Q)` and the generating function $`R(q,Q) = S(q,b) + T(b,Q)` of their composition.
+For $`C^{n+2}` inputs the branch is $`C^{n+1}` and the critical value is $`C^{n+2}`, including the
 smooth case.
-The stationary equation characterizes this branch on a joint neighborhood of `((q,Q),a)`.
+The stationary equation characterizes this branch on a joint neighborhood of $`((q,Q),a)`.
 
 Only local smoothness is required. In particular, no assertion of a globally defined
 canonical transformation or of a unique critical point outside this neighborhood is made. -/

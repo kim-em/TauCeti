@@ -14,92 +14,108 @@ import TauCeti.Analysis.InnerProductSpace.Calculus
 import TauCeti.Geometry.Symplectic.Complex.InnerProductSpace
 import TauCeti.Geometry.Symplectic.Complex.Module.Exp
 import TauCeti.Geometry.Symplectic.Hamiltonian.NormSq.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The quadratic Hamiltonian `a ‖z‖²` and the index of the origin
+# The quadratic Hamiltonian $`a \|z\|^2` and the index of the origin
 
-Let `G` be a complex inner product space of complex dimension `n`, a real symplectic vector space
-for the form `ω = Im ⟪·, ·⟫_ℂ` (`TauCeti.imInnerSymplecticForm`); for `G = ℂⁿ` this is the
-standard symplectic space `(ℝ²ⁿ, Σ dqⱼ ∧ dpⱼ)`. With the convention `ι_{X_H} ω = dH`, the
-quadratic Hamiltonian `H(z) = a ‖z‖²` has the linear Hamiltonian vector field `X_H(z) = -2 a i z`
-(`TauCeti.hamiltonianVectorField_imInnerSymplecticForm_mul_norm_sq`), so its evolution from time
-`s` to time `t` multiplies every vector by the unit complex number `e^{-2 i a (t - s)}`
-(`TauCeti.timeDependentHamiltonianFlow_mul_norm_sq`). Hence:
+Let $`G` be a complex inner product space of complex dimension $`n`, a real symplectic vector space
+for the form $`\omega = \operatorname{Im} \langle \cdot, \cdot \rangle_{\mathbb{C}}`
+({name}`TauCeti.imInnerSymplecticForm`); for $`G = \mathbb{C}^n` this is the standard symplectic
+space $`(\mathbb{R}^{2n}, \Sigma dq_j \land dp_j)`. With the convention $`\iota_{X_H} \omega = dH`,
+the quadratic Hamiltonian $`H(z) = a \|z\|^2` has the linear Hamiltonian vector field
+$`X_H(z) = -2 a i z` ({forward}`TauCeti.hamiltonianVectorField_imInnerSymplecticForm_mul_norm_sq`),
+so its evolution from time $`s` to time $`t` multiplies every vector by the unit complex number
+$`e^{-2 i a (t - s)}` ({forward}`TauCeti.timeDependentHamiltonianFlow_mul_norm_sq`). Hence:
 
-* **One-periodic orbits.** A point `z` is fixed by the time-one map exactly when `z = 0` or
-  `a ∈ π ℤ` (`TauCeti.isFixedPt_timeDependentHamiltonianFlow_mul_norm_sq_iff`). For `a ∉ π ℤ` the
-  only one-periodic orbit is the constant orbit at the origin
-  (`TauCeti.fixedPoints_timeDependentHamiltonianFlow_mul_norm_sq_eq_singleton`), while for
-  `a ∈ π ℤ` every point lies on a one-periodic orbit
-  (`TauCeti.fixedPoints_timeDependentHamiltonianFlow_mul_norm_sq_eq_univ`).
-* **Nondegeneracy.** The time-one map is the complex scalar `e^{-2 i a}`, so on a nonzero space the
-  origin is a nondegenerate fixed point exactly when `a ∉ π ℤ`
-  (`TauCeti.isNondegenerateFixedPt_timeDependentHamiltonianFlow_mul_norm_sq_zero_iff`).
-* **The index.** The linearized flow along the constant orbit at `0` is the path
-  `t ↦ e^{-2 i a t}`, `t ∈ [0, 1]`. In the symplectic basis `(i e, e)` of an orthonormal basis `e`
-  (`OrthonormalBasis.imInnerSymplecticBasis`), in which `ω` has the matrix `J`, its matrices are
-  the realified diagonal unitary matrices `diag (e^{2 i a t})`, the conjugate, since multiplication
-  by `i` sends `i eⱼ` to `-eⱼ`. Their Conley–Zehnder index is given by
-  `TauCeti.GLSymplectic.conleyZehnderIndex_map_ofUnitary_eq_neg_sum_of_diagonal`. So the
-  Conley–Zehnder index of the orbit (`TauCeti.SymplecticForm.orbitConleyZehnderIndex`) is
-  `-n (⌊a / π⌋ + ⌈a / π⌉)` (`TauCeti.orbitConleyZehnderIndex_mul_norm_sq`), that is
-  `-n (2 k + 1)` for `k π < a < (k + 1) π`
-  (`TauCeti.orbitConleyZehnderIndex_mul_norm_sq_of_mem_Ioo`): it is constant between consecutive
-  multiples of `π` and drops by `2 n` across each of them. For `a ∉ π ℤ` every one-periodic orbit
-  is the origin, so every one-periodic orbit has index `-n (2 ⌊a / π⌋ + 1)`
-  (`TauCeti.orbitConleyZehnderIndex_mul_norm_sq_of_periodic`).
-* **The index in the coordinates of `ℂⁿ`.** In the real basis `(e, i e)`, the real and imaginary
-  parts of the coordinates, `ω` has the matrix `-J`
-  (`OrthonormalBasis.toMatrix_reindex_sumComm_imInnerSymplecticForm`) and the matrices of the
-  linearized flow are the realified `diag (e^{-2 i a t})` themselves. Their index is
-  `n (⌊a / π⌋ + ⌈a / π⌉)`
-  (`TauCeti.conleyZehnderIndex_eq_of_toMatrix_fderiv_timeDependentHamiltonianFlow_mul_norm_sq`).
+* *One-periodic orbits.* A point $`z` is fixed by the time-one map exactly when $`z = 0` or
+  $`a \in \pi \mathbb{Z}`
+  ({forward}`TauCeti.isFixedPt_timeDependentHamiltonianFlow_mul_norm_sq_iff`). For
+  $`a \notin \pi \mathbb{Z}` the only one-periodic orbit is the constant orbit at the origin
+  ({forward}`TauCeti.fixedPoints_timeDependentHamiltonianFlow_mul_norm_sq_eq_singleton`), while for
+  $`a \in \pi \mathbb{Z}` every point lies on a one-periodic orbit
+  ({forward}`TauCeti.fixedPoints_timeDependentHamiltonianFlow_mul_norm_sq_eq_univ`).
+* *Nondegeneracy.* The time-one map is the complex scalar $`e^{-2 i a}`, so on a nonzero space the
+  origin is a nondegenerate fixed point exactly when $`a \notin \pi \mathbb{Z}`
+  ({forward}`TauCeti.isNondegenerateFixedPt_timeDependentHamiltonianFlow_mul_norm_sq_zero_iff`).
+* *The index.* The linearized flow along the constant orbit at $`0` is the path
+  $`t \mapsto e^{-2 i a t}`, $`t \in [0, 1]`. In the symplectic basis $`(i e, e)` of an orthonormal
+  basis $`e` ({name}`OrthonormalBasis.imInnerSymplecticBasis`), in which $`\omega` has the matrix
+  $`J`, its matrices are the realified diagonal unitary matrices
+  $`\operatorname{diag}(e^{2 i a t})`, the conjugate, since multiplication by $`i` sends $`i e_j` to
+  $`-e_j`. Their Conley–Zehnder index is given by
+  {name}`TauCeti.GLSymplectic.conleyZehnderIndex_map_ofUnitary_eq_neg_sum_of_diagonal`. So the
+  Conley–Zehnder index of the orbit ({name}`TauCeti.SymplecticForm.orbitConleyZehnderIndex`) is
+  $`-n (\lfloor a / \pi\rfloor + \lceil a / \pi\rceil)`
+  ({forward}`TauCeti.orbitConleyZehnderIndex_mul_norm_sq`), that is $`-n (2 k + 1)` for
+  $`k \pi < a < (k + 1) \pi` ({forward}`TauCeti.orbitConleyZehnderIndex_mul_norm_sq_of_mem_Ioo`): it
+  is constant between consecutive multiples of $`\pi` and drops by $`2 n` across each of them. For
+  $`a \notin \pi \mathbb{Z}` every one-periodic orbit is the origin, so every one-periodic orbit has
+  index $`-n (2 \lfloor a / \pi\rfloor + 1)`
+  ({forward}`TauCeti.orbitConleyZehnderIndex_mul_norm_sq_of_periodic`).
+* *The index in the coordinates of $`\mathbb{C}^n`.* In the real basis $`(e, i e)`, the real and
+  imaginary parts of the coordinates, $`\omega` has the matrix $`-J`
+  ({name}`OrthonormalBasis.toMatrix_reindex_sumComm_imInnerSymplecticForm`) and the matrices of the
+  linearized flow are the realified $`\operatorname{diag}(e^{-2 i a t})` themselves. Their index is
+  $`n (\lfloor a / \pi\rfloor + \lceil a / \pi\rceil)`
+  ({forward}`TauCeti.conleyZehnderIndex_eq_of_toMatrix_fderiv_timeDependentHamiltonianFlow_mul_norm_sq`).
   This is the convention in which a nondegenerate critical point of a small Hamiltonian has index
-  `n - ind` (`TauCeti.SymplecticForm.eventually_conleyZehnderIndex_eq_card_sub_morseIndex`), the
-  grading convention `CZ = n - ind` of Hamiltonian Floer homology, and in it the index of the
-  origin rises by `2 n` each time the slope crosses a multiple of `π`.
+  $`n - \operatorname{ind}`
+  ({name (scope := "TauCeti.Geometry.Symplectic.Hamiltonian.ConstantOrbit.ConleyZehnder")}`TauCeti.SymplecticForm.eventually_conleyZehnderIndex_eq_card_sub_morseIndex`),
+  the grading convention $`\operatorname{CZ} = n - \operatorname{ind}` of Hamiltonian Floer
+  homology, and in it the index of the origin rises by $`2 n` each time the slope crosses a multiple
+  of $`\pi`.
 
-For small `a > 0` the origin is a nondegenerate minimum of `H`, and the two values `-n` and `n`
-are the two conventions `ind - n` and `n - ind` of
-`TauCeti.SymplecticForm.eventually_conleyZehnderIndex_eq_sigNeg_sub` and
-`TauCeti.SymplecticForm.eventually_conleyZehnderIndex_eq_card_sub_morseIndex`. For `a = 1 / 2`,
-the harmonic oscillator `(‖q‖² + ‖p‖²) / 2`, the time-one map is multiplication by `e^{-i}`,
-whose only fixed point is the nondegenerate origin.
+For small $`a > 0` the origin is a nondegenerate minimum of $`H`, and the two values $`-n` and $`n`
+are the two conventions $`\operatorname{ind} - n` and $`n - \operatorname{ind}` of
+{name}`TauCeti.SymplecticForm.eventually_conleyZehnderIndex_eq_sigNeg_sub` and
+{name (scope := "TauCeti.Geometry.Symplectic.Hamiltonian.ConstantOrbit.ConleyZehnder")}`TauCeti.SymplecticForm.eventually_conleyZehnderIndex_eq_card_sub_morseIndex`.
+For $`a = 1 / 2`, the harmonic oscillator $`(\|q\|^2 + \|p\|^2) / 2`, the time-one map is
+multiplication by $`e^{-i}`, whose only fixed point is the nondegenerate origin.
 
 These are the Hamiltonians that compute the symplectic homology of the ball. The unit ball
-`D²ⁿ ⊆ ℂⁿ` is a Liouville domain whose completion is `ℂⁿ`, with radial coordinate `‖z‖²` outside
-the ball (`TauCeti.liouvilleRadialCoordinate_closedBall`), so `a ‖z‖²` is linear at infinity with
-slope `a` (`TauCeti.isLinearAtInfinity_mul_norm_sq`), and the closed Reeb orbits of the boundary
-sphere, the Hopf circles and their multiples, have the periods `k π`. Symplectic homology is the
-direct limit over the slope: for a slope outside `π ℤ` the only generator is the origin, and as the
-slope grows its degree leaves every bounded window, which is why `SH_*(D²ⁿ) = 0`.
+$`D^{2n} \subseteq \mathbb{C}^n` is a Liouville domain whose completion is $`\mathbb{C}^n`, with
+radial coordinate $`\|z\|^2` outside the ball
+({name (scope := "TauCeti.Geometry.Symplectic.Liouville.Ball")}`TauCeti.liouvilleRadialCoordinate_closedBall`),
+so $`a \|z\|^2` is linear at infinity with slope $`a`
+({name (scope := "TauCeti.Geometry.Symplectic.Liouville.Ball")}`TauCeti.isLinearAtInfinity_mul_norm_sq`),
+and the closed Reeb orbits of the boundary sphere, the Hopf circles and their multiples, have the
+periods $`k \pi`. Symplectic homology is the direct limit over the slope: for a slope outside
+$`\pi \mathbb{Z}` the only generator is the origin, and as the slope grows its degree leaves every
+bounded window, which is why $`SH_*(D^{2n}) = 0`.
 
 ## Main results
 
-* `TauCeti.hamiltonianVectorField_imInnerSymplecticForm_mul_norm_sq`: `X_{a ‖z‖²}(z) = -2 a i z`.
-* `TauCeti.timeDependentHamiltonianFlow_mul_norm_sq`: its evolution is `z ↦ e^{-2 i a (t - s)} z`,
-  with derivative `TauCeti.fderiv_timeDependentHamiltonianFlow_mul_norm_sq`.
-* `TauCeti.isFixedPt_timeDependentHamiltonianFlow_mul_norm_sq_iff`: the fixed points of the
+* {forward}`TauCeti.hamiltonianVectorField_imInnerSymplecticForm_mul_norm_sq`:
+  $`X_{a \|z\|^2}(z) = -2 a i z`.
+* {forward}`TauCeti.timeDependentHamiltonianFlow_mul_norm_sq`: its evolution is
+  $`z \mapsto e^{-2 i a (t - s)} z`, with derivative
+  {forward}`TauCeti.fderiv_timeDependentHamiltonianFlow_mul_norm_sq`.
+* {forward}`TauCeti.isFixedPt_timeDependentHamiltonianFlow_mul_norm_sq_iff`: the fixed points of the
   evolution.
-* `TauCeti.isNondegenerateFixedPt_timeDependentHamiltonianFlow_mul_norm_sq_zero`: the origin is
-  nondegenerate when `a (t - s) ∉ π ℤ`, on every space, including the zero space.
-* `TauCeti.isNondegenerateFixedPt_timeDependentHamiltonianFlow_mul_norm_sq_zero_iff`: the origin
-  is nondegenerate exactly when `a (t - s) ∉ π ℤ`.
-* `TauCeti.isNondegenerateFixedPt_timeDependentHamiltonianFlow_div_two_mul_norm_sq_zero`: the
-  origin is nondegenerate for the time-one map of `(c / 2) ‖z‖²` when `c ∉ 2π ℤ`.
-* `TauCeti.orbitConleyZehnderIndex_mul_norm_sq`: the Conley–Zehnder index of the origin is
-  `-n (⌊a / π⌋ + ⌈a / π⌉)`.
-* `TauCeti.orbitConleyZehnderIndex_mul_norm_sq_of_periodic`: every one-periodic orbit, for
-  `a ∉ π ℤ`, has index `-n (2 ⌊a / π⌋ + 1)`.
-* `TauCeti.conleyZehnderIndex_eq_of_toMatrix_fderiv_timeDependentHamiltonianFlow_mul_norm_sq`:
-  in the coordinates of `ℂⁿ` it is `n (⌊a / π⌋ + ⌈a / π⌉)`.
+* {forward}`TauCeti.isNondegenerateFixedPt_timeDependentHamiltonianFlow_mul_norm_sq_zero`: the
+  origin is nondegenerate when $`a (t - s) \notin \pi \mathbb{Z}`, on every space, including the
+  zero space.
+* {forward}`TauCeti.isNondegenerateFixedPt_timeDependentHamiltonianFlow_mul_norm_sq_zero_iff`: the
+  origin is nondegenerate exactly when $`a (t - s) \notin \pi \mathbb{Z}`.
+* {forward}`TauCeti.isNondegenerateFixedPt_timeDependentHamiltonianFlow_div_two_mul_norm_sq_zero`:
+  the origin is nondegenerate for the time-one map of $`(c / 2) \|z\|^2` when
+  $`c \notin 2\pi \mathbb{Z}`.
+* {forward}`TauCeti.orbitConleyZehnderIndex_mul_norm_sq`: the Conley–Zehnder index of the origin is
+  $`-n (\lfloor a / \pi\rfloor + \lceil a / \pi\rceil)`.
+* {forward}`TauCeti.orbitConleyZehnderIndex_mul_norm_sq_of_periodic`: every one-periodic orbit, for
+  $`a \notin \pi \mathbb{Z}`, has index $`-n (2 \lfloor a / \pi\rfloor + 1)`.
+* {forward}`TauCeti.conleyZehnderIndex_eq_of_toMatrix_fderiv_timeDependentHamiltonianFlow_mul_norm_sq`:
+  in the coordinates of $`\mathbb{C}^n` it is $`n (\lfloor a / \pi\rfloor + \lceil a / \pi\rceil)`.
 
 ## References
 
-* P. Seidel, *A biased view of symplectic cohomology*, Current Developments in Mathematics 2006,
+* P. Seidel, _A biased view of symplectic cohomology_, Current Developments in Mathematics 2006,
   Section 3 (the symplectic homology of the ball).
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
-  Math. Ser. **7**, AMS, 1999, Section 2.4 (the Conley–Zehnder index).
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
+  Math. Ser. *7*, AMS, 1999, Section 2.4 (the Conley–Zehnder index).
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Floer homology with DG coefficients.
   Applications to cotangent bundles*, arXiv:2404.07953, §3 (the grading of Floer homology).
 -/
@@ -121,8 +137,8 @@ variable {G : Type*} [NormedAddCommGroup G] [InnerProductSpace ℂ G] [FiniteDim
 
 /-! ### The vector field and the evolution -/
 
-/-- The Hamiltonian vector field of `a ‖z‖²` is `-2 a` times multiplication by `i`, as a
-real-linear map. -/
+/-- The Hamiltonian vector field of $`a \|z\|^2` is {lean}`-2 * a` times multiplication by $`i`, as
+a real-linear map. -/
 private theorem hamiltonianVectorField_imInnerSymplecticForm_mul_norm_sq_eq_smul (a : ℝ) :
     (imInnerSymplecticForm G).hamiltonianVectorField (fun y ↦ a * ‖y‖ ^ 2) =
       ⇑((-(2 * a)) •
@@ -134,9 +150,10 @@ private theorem hamiltonianVectorField_imInnerSymplecticForm_mul_norm_sq_eq_smul
     ring
   rwa [hH] at h
 
-/-- **The Hamiltonian vector field of `a ‖z‖²`.** For the symplectic form `Im ⟪·, ·⟫_ℂ` and the
-convention `ι_{X_H} ω = dH`, the quadratic Hamiltonian `a ‖z‖²` has the linear vector field
-`X(z) = -2 a i z`, which turns every complex line clockwise when `a > 0`. -/
+/-- *The Hamiltonian vector field of $`a \|z\|^2`.* For the symplectic form
+$`\operatorname{Im} \langle \cdot, \cdot \rangle_{\mathbb{C}}` and the convention
+$`\iota_{X_H} \omega = dH`, the quadratic Hamiltonian $`a \|z\|^2` has the linear vector field
+$`X(z) = -2 a i z`, which turns every complex line clockwise when $`a > 0`. -/
 theorem hamiltonianVectorField_imInnerSymplecticForm_mul_norm_sq (a : ℝ) :
     (imInnerSymplecticForm G).hamiltonianVectorField (fun y ↦ a * ‖y‖ ^ 2) =
       fun z ↦ ((-2 * a : ℝ) * I : ℂ) • z := by
@@ -144,16 +161,16 @@ theorem hamiltonianVectorField_imInnerSymplecticForm_mul_norm_sq (a : ℝ) :
   funext z
   simp [AlmostComplexStructure.ofComplexModule_apply, mul_smul, ← Complex.coe_smul]
 
-/-- The constant loop at the origin is a one-periodic orbit of `a ‖z‖²`: the vector field vanishes
-there. -/
+/-- The constant loop at the origin is a one-periodic orbit of $`a \|z\|^2`: the vector field
+vanishes there. -/
 theorem hasDerivAt_const_zero_hamiltonianVectorField_mul_norm_sq (a t : ℝ) :
     HasDerivAt (fun _ : ℝ ↦ (0 : G))
       ((imInnerSymplecticForm G).hamiltonianVectorField (fun y ↦ a * ‖y‖ ^ 2) 0) t := by
   rw [hamiltonianVectorField_imInnerSymplecticForm_mul_norm_sq]
   simpa using hasDerivAt_const t (0 : G)
 
-/-- The time suspension of the Hamiltonian vector field of `a ‖z‖²` is Lipschitz with constant
-`2 |a|`, so its evolution is defined for all times. -/
+/-- The time suspension of the Hamiltonian vector field of $`a \|z\|^2` is Lipschitz with constant
+$`2 |a|`, so its evolution is defined for all times. -/
 theorem lipschitzWith_timeDependentHamiltonianSuspension_mul_norm_sq (a : ℝ) :
     LipschitzWith (2 * ‖a‖₊)
       ((imInnerSymplecticForm G).timeDependentHamiltonianSuspension fun _ y ↦ a * ‖y‖ ^ 2) := by
@@ -163,9 +180,10 @@ theorem lipschitzWith_timeDependentHamiltonianSuspension_mul_norm_sq (a : ℝ) :
   ext
   simp
 
-/-- **The evolution of `a ‖z‖²` is a rotation.** For the symplectic form `Im ⟪·, ·⟫_ℂ`, the
-Hamiltonian evolution of `a ‖z‖²` from time `s` to time `t` is multiplication by the unit complex
-number `e^{-2 i a (t - s)}`. -/
+/-- *The evolution of $`a \|z\|^2` is a rotation.* For the symplectic form
+$`\operatorname{Im} \langle \cdot, \cdot \rangle_{\mathbb{C}}`, the Hamiltonian evolution of
+$`a \|z\|^2` from time {lean}`s` to time {lean}`t` is multiplication by the unit complex number
+$`e^{-2 i a (t - s)}`. -/
 @[simp]
 theorem timeDependentHamiltonianFlow_mul_norm_sq (a : ℝ) {K : ℝ≥0}
     (hX : LipschitzWith K
@@ -189,8 +207,8 @@ theorem timeDependentHamiltonianFlow_mul_norm_sq (a : ℝ) {K : ℝ≥0}
   rw [hs] at h
   exact h.symm
 
-/-- The evolution of `a ‖z‖²` from time `s` to time `t` is the real-linear map of multiplication
-by `e^{-2 i a (t - s)}`. -/
+/-- The evolution of $`a \|z\|^2` from time {lean}`s` to time {lean}`t` is the real-linear map of
+multiplication by $`e^{-2 i a (t - s)}`. -/
 private theorem timeDependentHamiltonianFlow_mul_norm_sq_eq_lsmul (a : ℝ) {K : ℝ≥0}
     (hX : LipschitzWith K
       ((imInnerSymplecticForm G).timeDependentHamiltonianSuspension fun _ y ↦ a * ‖y‖ ^ 2))
@@ -200,8 +218,8 @@ private theorem timeDependentHamiltonianFlow_mul_norm_sq_eq_lsmul (a : ℝ) {K :
   funext z
   rw [timeDependentHamiltonianFlow_mul_norm_sq, ContinuousLinearMap.lsmul_apply]
 
-/-- **The linearized evolution of `a ‖z‖²`.** At every point, the derivative of the evolution of
-`a ‖z‖²` from time `s` to time `t` is multiplication by `e^{-2 i a (t - s)}`. -/
+/-- *The linearized evolution of $`a \|z\|^2`.* At every point, the derivative of the evolution of
+$`a \|z\|^2` from time {lean}`s` to time {lean}`t` is multiplication by $`e^{-2 i a (t - s)}`. -/
 theorem fderiv_timeDependentHamiltonianFlow_mul_norm_sq (a : ℝ) {K : ℝ≥0}
     (hX : LipschitzWith K
       ((imInnerSymplecticForm G).timeDependentHamiltonianSuspension fun _ y ↦ a * ‖y‖ ^ 2))
@@ -213,8 +231,9 @@ theorem fderiv_timeDependentHamiltonianFlow_mul_norm_sq (a : ℝ) {K : ℝ≥0}
 
 /-! ### One-periodic orbits and their nondegeneracy -/
 
-/-- **The fixed points of the evolution of `a ‖z‖²`.** A point `z` is fixed by the evolution of
-`a ‖z‖²` from time `s` to time `t` exactly when `z = 0` or `a (t - s)` is a multiple of `π`. -/
+/-- *The fixed points of the evolution of $`a \|z\|^2`.* A point {lean}`z` is fixed by the evolution
+of $`a \|z\|^2` from time {lean}`s` to time {lean}`t` exactly when $`z = 0` or $`a(t - s)` is a
+multiple of $`\pi`. -/
 theorem isFixedPt_timeDependentHamiltonianFlow_mul_norm_sq_iff (a : ℝ) {K : ℝ≥0}
     (hX : LipschitzWith K
       ((imInnerSymplecticForm G).timeDependentHamiltonianSuspension fun _ y ↦ a * ‖y‖ ^ 2))
@@ -238,8 +257,8 @@ theorem isFixedPt_timeDependentHamiltonianFlow_mul_norm_sq_iff (a : ℝ) {K : �
     push_cast
     linear_combination (-2 * I) * hk'
 
-/-- **The only one-periodic orbit is the origin.** If `a (t - s)` is not a multiple of `π`, the
-evolution of `a ‖z‖²` from time `s` to time `t` fixes only the origin. -/
+/-- *The only one-periodic orbit is the origin.* If $`a(t - s)` is not a multiple of $`\pi`, the
+evolution of $`a \|z\|^2` from time {lean}`s` to time {lean}`t` fixes only the origin. -/
 theorem fixedPoints_timeDependentHamiltonianFlow_mul_norm_sq_eq_singleton {a : ℝ} {K : ℝ≥0}
     (hX : LipschitzWith K
       ((imInnerSymplecticForm G).timeDependentHamiltonianSuspension fun _ y ↦ a * ‖y‖ ^ 2))
@@ -251,8 +270,9 @@ theorem fixedPoints_timeDependentHamiltonianFlow_mul_norm_sq_eq_singleton {a : �
     Set.mem_singleton_iff]
   exact or_iff_left fun ⟨k, hk⟩ ↦ h k hk
 
-/-- **At a slope in `π ℤ` every orbit is periodic.** If `a (t - s)` is a multiple of `π`, the
-evolution of `a ‖z‖²` from time `s` to time `t` is the identity, and fixes every point. -/
+/-- *At a slope in $`\pi \mathbb{Z}` every orbit is periodic.* If $`a(t - s)` is a multiple of
+$`\pi`, the evolution of $`a \|z\|^2` from time {lean}`s` to time {lean}`t` is the identity, and
+fixes every point. -/
 theorem fixedPoints_timeDependentHamiltonianFlow_mul_norm_sq_eq_univ {a : ℝ} {K : ℝ≥0}
     (hX : LipschitzWith K
       ((imInnerSymplecticForm G).timeDependentHamiltonianSuspension fun _ y ↦ a * ‖y‖ ^ 2))
@@ -262,7 +282,7 @@ theorem fixedPoints_timeDependentHamiltonianFlow_mul_norm_sq_eq_univ {a : ℝ} {
   Set.eq_univ_of_forall fun _ ↦
     (isFixedPt_timeDependentHamiltonianFlow_mul_norm_sq_iff a hX s t).2 (.inr h)
 
-/-- A vector is fixed by the derivative of the evolution of `a ‖z‖²` at the origin exactly when
+/-- A vector is fixed by the derivative of the evolution of $`a \|z\|^2` at the origin exactly when
 it is fixed by the evolution, which is linear. -/
 private theorem isFixedPt_mfderiv_timeDependentHamiltonianFlow_mul_norm_sq_iff (a : ℝ)
     {K : ℝ≥0}
@@ -280,10 +300,11 @@ private theorem isFixedPt_mfderiv_timeDependentHamiltonianFlow_mul_norm_sq_iff (
   rw [hD.hasMFDerivAt.mfderiv, fderiv_timeDependentHamiltonianFlow_mul_norm_sq]
   exact hfix
 
-/-- **The origin is nondegenerate off the resonances.** If `a (t - s)` is not a multiple of `π`,
-the origin is a nondegenerate fixed point of the evolution of `a ‖z‖²` from time `s` to time `t`:
-the evolution is multiplication by `e^{-2 i a (t - s)} ≠ 1`, which fixes no nonzero vector. No
-`Nontrivial` assumption is needed, so this also applies on the zero space. -/
+/-- *The origin is nondegenerate off the resonances.* If $`a(t - s)` is not a multiple of $`\pi`,
+the origin is a nondegenerate fixed point of the evolution of $`a \|z\|^2` from time {lean}`s` to
+time {lean}`t`: the evolution is multiplication by $`e^{-2 i a (t - s)} \ne 1`, which fixes no
+nonzero vector. No {name}`Nontrivial` assumption is needed, so this also applies on the zero space.
+-/
 theorem isNondegenerateFixedPt_timeDependentHamiltonianFlow_mul_norm_sq_zero (a : ℝ) {K : ℝ≥0}
     (hX : LipschitzWith K
       ((imInnerSymplecticForm G).timeDependentHamiltonianSuspension fun _ y ↦ a * ‖y‖ ^ 2))
@@ -299,10 +320,10 @@ theorem isNondegenerateFixedPt_timeDependentHamiltonianFlow_mul_norm_sq_zero (a 
     fun v hv ↦ ((isFixedPt_mfderiv_timeDependentHamiltonianFlow_mul_norm_sq_iff a hX s t v).1
       hv).resolve_right fun ⟨k, hk⟩ ↦ h k hk⟩
 
-/-- **Nondegeneracy of the origin.** On a nonzero complex inner product space, the origin is a
-nondegenerate fixed point of the evolution of `a ‖z‖²` from time `s` to time `t` exactly when
-`a (t - s)` is not a multiple of `π`: the evolution is multiplication by `e^{-2 i a (t - s)}`, which
-fixes a nonzero vector exactly when this scalar is `1`. -/
+/-- *Nondegeneracy of the origin.* On a nonzero complex inner product space, the origin is a
+nondegenerate fixed point of the evolution of $`a \|z\|^2` from time {lean}`s` to time {lean}`t`
+exactly when $`a(t - s)` is not a multiple of $`\pi`: the evolution is multiplication by
+$`e^{-2 i a (t - s)}`, which fixes a nonzero vector exactly when this scalar is $`1`. -/
 theorem isNondegenerateFixedPt_timeDependentHamiltonianFlow_mul_norm_sq_zero_iff [Nontrivial G]
     (a : ℝ) {K : ℝ≥0}
     (hX : LipschitzWith K
@@ -318,9 +339,9 @@ theorem isNondegenerateFixedPt_timeDependentHamiltonianFlow_mul_norm_sq_zero_iff
   exact hv ((isNondegenerateFixedPt_iff.1 h).2.2 v
     ((isFixedPt_mfderiv_timeDependentHamiltonianFlow_mul_norm_sq_iff a hX s t v).2 (.inr ⟨k, hk⟩)))
 
-/-- **The origin is nondegenerate for a non-resonant rate.** For `c` not a multiple of `2π`, the
-origin is a nondegenerate fixed point of the time-one map of `(c / 2) ‖y‖²`, which is
-multiplication by `e^{-i c} ≠ 1`. -/
+/-- *The origin is nondegenerate for a non-resonant rate.* For {lean}`c` not a multiple of $`2\pi`,
+the origin is a nondegenerate fixed point of the time-one map of $`(c / 2) \|y\|^2`, which is
+multiplication by $`e^{-i c} \ne 1`. -/
 theorem isNondegenerateFixedPt_timeDependentHamiltonianFlow_div_two_mul_norm_sq_zero {c : ℝ}
     {K : ℝ≥0} (hX : LipschitzWith K
       ((imInnerSymplecticForm G).timeDependentHamiltonianSuspension fun _ y ↦ c / 2 * ‖y‖ ^ 2))
@@ -333,13 +354,15 @@ theorem isNondegenerateFixedPt_timeDependentHamiltonianFlow_div_two_mul_norm_sq_
 
 /-! ### The Conley–Zehnder index of the origin -/
 
-/-- **The Conley–Zehnder index of the origin for `a ‖z‖²`.** On a complex inner product space of
-complex dimension `n` with the symplectic form `Im ⟪·, ·⟫_ℂ`, the constant orbit at the origin of
-the quadratic Hamiltonian `a ‖z‖²` has Conley–Zehnder index `-n (⌊a / π⌋ + ⌈a / π⌉)`, read in
-symplectic bases, in which `ω` has the matrix `J`. Its linearized flow is `t ↦ e^{-2 i a t}`: for
-`a > 0` the start `t = 0` contributes `-n`, each multiple of `π` in `(0, a)` contributes `-2 n`,
-and a multiple equal to `a` contributes `-n`; for `a < 0` the signs are reversed, and the index
-is `0` at `a = 0`. -/
+/-- *The Conley–Zehnder index of the origin for $`a \|z\|^2`.* On a complex inner product space of
+complex dimension $`n` with the symplectic form
+$`\operatorname{Im} \langle \cdot, \cdot \rangle_{\mathbb{C}}`, the constant orbit at the origin of
+the quadratic Hamiltonian $`a \|z\|^2` has Conley–Zehnder index
+$`-n (\lfloor a / \pi\rfloor + \lceil a / \pi\rceil)`, read in symplectic bases, in which $`\omega`
+has the matrix {name}`J`. Its linearized flow is $`t \mapsto e^{-2 i a t}`: for $`a > 0` the start
+$`t = 0` contributes $`-n`, each multiple of $`\pi` in $`(0, a)` contributes $`-2 n`, and a multiple
+equal to {lean}`a` contributes $`-n`; for $`a < 0` the signs are reversed, and the index is $`0` at
+$`a = 0`. -/
 theorem orbitConleyZehnderIndex_mul_norm_sq (a : ℝ)
     (hH : ContDiff ℝ 2 (uncurry fun (_ : ℝ) (y : G) ↦ a * ‖y‖ ^ 2)) :
     (imInnerSymplecticForm G).orbitConleyZehnderIndex hH
@@ -375,9 +398,9 @@ theorem orbitConleyZehnderIndex_mul_norm_sq (a : ℝ)
     GLSymplectic.conleyZehnderIndex_congr _ _ hmat,
     GLSymplectic.conleyZehnderIndex_map_ofUnitary_diagonalExpPath, h2, Fintype.card_fin]
 
-/-- **The index jumps by `2 n` at each multiple of `π`.** For `k π < a < (k + 1) π`, the constant
-orbit at the origin of `a ‖z‖²` has Conley–Zehnder index `-n (2 k + 1)`, where `n` is the complex
-dimension. -/
+/-- *The index jumps by $`2 n` at each multiple of $`\pi`.* For $`k \pi < a < (k + 1) \pi`, the
+constant orbit at the origin of $`a \|z\|^2` has Conley–Zehnder index $`-n (2 k + 1)`, where $`n` is
+the complex dimension. -/
 theorem orbitConleyZehnderIndex_mul_norm_sq_of_mem_Ioo {a : ℝ} {k : ℤ}
     (ha : a ∈ Set.Ioo (k * Real.pi) ((k + 1) * Real.pi))
     (hH : ContDiff ℝ 2 (uncurry fun (_ : ℝ) (y : G) ↦ a * ‖y‖ ^ 2)) :
@@ -393,10 +416,11 @@ theorem orbitConleyZehnderIndex_mul_norm_sq_of_mem_Ioo {a : ℝ} {k : ℤ}
   push_cast
   ring
 
-/-- **The index of a one-periodic orbit of `a ‖z‖²`.** For a slope `a` that is not a multiple of
-`π`, a one-periodic orbit `γ` of the quadratic Hamiltonian `a ‖z‖²` on a complex inner product space
-of complex dimension `n`, with the symplectic form `Im ⟪·, ·⟫_ℂ`, has Conley–Zehnder index
-`-n (2 ⌊a / π⌋ + 1)`: it is the constant orbit at the origin. -/
+/-- *The index of a one-periodic orbit of $`a \|z\|^2`.* For a slope {lean}`a` that is not a
+multiple of $`\pi`, a one-periodic orbit {lean}`γ` of the quadratic Hamiltonian $`a \|z\|^2` on a
+complex inner product space of complex dimension $`n`, with the symplectic form
+$`\operatorname{Im} \langle \cdot, \cdot \rangle_{\mathbb{C}}`, has Conley–Zehnder index
+$`-n (2 \lfloor a / \pi\rfloor + 1)`: it is the constant orbit at the origin. -/
 theorem orbitConleyZehnderIndex_mul_norm_sq_of_periodic {a : ℝ}
     (ha : ∀ k : ℤ, a ≠ k * Real.pi)
     (hH : ContDiff ℝ 2 (uncurry fun (_ : ℝ) (y : G) ↦ a * ‖y‖ ^ 2)) {γ : ℝ → G}
@@ -413,14 +437,16 @@ theorem orbitConleyZehnderIndex_mul_norm_sq_of_periodic {a : ℝ}
   congr 2
   ring
 
-/-- **The index of the origin in the coordinates of `ℂⁿ`.** Let `e` be an orthonormal basis of a
-complex inner product space indexed by `ι`, and read the linearized evolutions of `a ‖z‖²` at the
-origin as matrices in the real basis `(e, i e)`, in which `Im ⟪·, ·⟫_ℂ` has the matrix `-J`
-(`OrthonormalBasis.toMatrix_reindex_sumComm_imInnerSymplecticForm`). Every path of symplectic
-matrices made of them has Conley–Zehnder index `n (⌊a / π⌋ + ⌈a / π⌉)`, with `n = card ι`. This is
-the convention in which the constant orbit at a nondegenerate critical point of a small Hamiltonian
-has index `n - ind` (`TauCeti.SymplecticForm.eventually_conleyZehnderIndex_eq_card_sub_morseIndex`);
-in it the index of the origin rises by `2 n` each time `a` crosses a multiple of `π`. -/
+/-- *The index of the origin in the coordinates of $`\mathbb{C}^n`.* Let {lean}`e` be an orthonormal
+basis of a complex inner product space indexed by {lean}`ι`, and read the linearized evolutions of
+$`a \|z\|^2` at the origin as matrices in the real basis $`(e, i e)`, in which
+$`\operatorname{Im} \langle \cdot, \cdot \rangle_{\mathbb{C}}` has the matrix $`-J`
+({name}`OrthonormalBasis.toMatrix_reindex_sumComm_imInnerSymplecticForm`). Every path of symplectic
+matrices made of them has Conley–Zehnder index $`n (\lfloor a / \pi\rfloor + \lceil a / \pi\rceil)`,
+with $`n = \operatorname{card} \iota`. This is the convention in which the constant orbit at a
+nondegenerate critical point of a small Hamiltonian has index $`n - \operatorname{ind}`
+({name (scope := "TauCeti.Geometry.Symplectic.Hamiltonian.ConstantOrbit.ConleyZehnder")}`TauCeti.SymplecticForm.eventually_conleyZehnderIndex_eq_card_sub_morseIndex`);
+in it the index of the origin rises by $`2 n` each time {lean}`a` crosses a multiple of $`\pi`. -/
 theorem conleyZehnderIndex_eq_of_toMatrix_fderiv_timeDependentHamiltonianFlow_mul_norm_sq
     {ι : Type*} [Fintype ι] [DecidableEq ι] (e : OrthonormalBasis ι ℂ G) (a : ℝ) {K : ℝ≥0}
     (hX : LipschitzWith K

@@ -21,107 +21,133 @@ import TauCeti.Geometry.Symplectic.Complex.Module.Basic
 import TauCeti.Geometry.Symplectic.Transport
 import TauCeti.MeasureTheory.Integral.Rectangle
 import TauCeti.Topology.Instances.AddCircle.Coe
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The asymptotic operator of a Hamiltonian orbit
 
-Let `(V, ω)` be a symplectic vector space, `x` an orbit of a time-dependent Hamiltonian `H`, and
-`J_t(y)` a family of almost complex structures. At the stationary cylinder `u(s, t) = x(t)` the
-Floer operator `∂s u + J(∂t u - X_{H_t}(u))` has linearization
+Let $`(V, \omega)` be a symplectic vector space, $`x` an orbit of a time-dependent Hamiltonian $`H`,
+and $`J_t(y)` a family of almost complex structures. At the stationary cylinder $`u(s, t) = x(t)`
+the Floer operator $`\partial s u + J(\partial t u - X_{H_t}(u))` has linearization
 
-`D ξ = ∂s ξ + J_t (∂t ξ - S_t ξ)`,  `S_t = dX_{H_t}(x(t))`,  `J_t = J_t(x(t))`
+$`D \xi = \partial s \xi + J_t (\partial t \xi - S_t \xi)`, $`S_t = dX_{H_t}(x(t))`,
+$`J_t = J_t(x(t))`
 
-(`SymplecticForm.floerLinearization_eq_stationaryCylinderOperator`). The target derivative of
-`J` drops out, because it multiplies `∂t u - X_H(u)`, which vanishes along the orbit. On each
-slice `s = const` the operator `D = TauCeti.Floer.stationaryCylinderOperator` is `∂s + A` for the
-asymptotic operator `A ζ = J_t (ζ' - S_t ζ)` acting on loops
-(`TauCeti.Floer.asymptoticOperator`, `Floer.stationaryCylinderOperator_eq_add_asymptoticOperator`).
-On a product section `φ(s) e(t)` whose loop solves `e' = S_t e - λ J_t e`, so that `A e = λ e`, it
-is the scalar operator `(φ' + λ φ) e` (`Floer.stationaryCylinderOperator_smul_of_hasDerivAt`).
-These are the operators which describe the linearized Floer equation on cylindrical ends
-asymptotic to `x`.
+({forward (full := TauCeti.SymplecticForm.floerLinearization_eq_stationaryCylinderOperator)}`SymplecticForm.floerLinearization_eq_stationaryCylinderOperator`).
+The target derivative of $`J` drops out, because it multiplies $`\partial t u - X_H(u)`, which
+vanishes along the orbit. On each slice $`s = \mathrm{const}` the operator $`D` =
+{forward}`TauCeti.Floer.stationaryCylinderOperator` is $`\partial s + A` for the asymptotic operator
+$`A \zeta = J_t (\zeta' - S_t \zeta)` acting on loops ({forward}`TauCeti.Floer.asymptoticOperator`,
+{forward (full := TauCeti.Floer.stationaryCylinderOperator_eq_add_asymptoticOperator)}`Floer.stationaryCylinderOperator_eq_add_asymptoticOperator`).
+On a product section $`\varphi(s) e(t)` whose loop solves $`e' = S_t e - \lambda J_t e`, so that
+$`A e = \lambda e`, it is the scalar operator $`(\varphi' + \lambda \varphi) e`
+({forward (full := TauCeti.Floer.stationaryCylinderOperator_smul_of_hasDerivAt)}`Floer.stationaryCylinderOperator_smul_of_hasDerivAt`).
+These are the operators which describe the linearized Floer equation on cylindrical ends asymptotic
+to $`x`.
 
-The basic identity is that for an `ω`-invariant `J_t` the associated form `g_t = ω(·, J_t ·)`
-pairs `A ζ` with a vector `v` as `g_t(A ζ, v) = ω(ζ' - S_t ζ, v)`
-(`Floer.associatedBilinForm_asymptoticOperator`): the almost complex structure cancels.
-Consequently, if every `S_t` is infinitesimally symplectic, as `dX_{H_t}` is, then `A` is
-symmetric for the `L²` pairing `∫₀¹ g_t(·, ·) dt` on one-periodic loops
-(`Floer.integral_associatedBilinForm_asymptoticOperator_comm`), even when `J_t` depends on `t`.
+The basic identity is that for an $`\omega`-invariant $`J_t` the associated form
+$`g_t = \omega(\cdot, J_t \cdot)` pairs $`A \zeta` with a vector $`v` as
+$`g_t(A \zeta, v) = \omega(\zeta' - S_t \zeta, v)`
+({forward (full := TauCeti.Floer.associatedBilinForm_asymptoticOperator)}`Floer.associatedBilinForm_asymptoticOperator`):
+the almost complex structure cancels. Consequently, if every $`S_t` is infinitesimally symplectic,
+as $`dX_{H_t}` is, then $`A` is symmetric for the $`L^2` pairing $`\int_0^1 g_t(\cdot, \cdot) \, dt`
+on one-periodic loops
+({forward (full := TauCeti.Floer.integral_associatedBilinForm_asymptoticOperator_comm)}`Floer.integral_associatedBilinForm_asymptoticOperator_comm`),
+even when $`J_t` depends on $`t`.
 
-The kernel of `A` consists of the solutions of the linearized Hamiltonian equation
-`ζ' = S_t ζ` (`Floer.asymptoticOperator_eq_zero_iff`). Every such solution is `ζ(t) = Ψ(t) ζ(0)`
-for the propagator `Ψ = TauCeti.dysonSeriesLeft S` of that equation, so `A` has a nonzero
-one-periodic kernel element exactly when `Ψ(1)` fixes a nonzero vector, that is, when
-`det (1 - Ψ(1)) = 0`
-(`Floer.exists_ne_zero_asymptoticOperator_eq_zero_iff_exists_ne_zero_dysonSeriesLeft_apply_eq_self`
-and `Floer.exists_ne_zero_asymptoticOperator_eq_zero_iff_det_eq_zero`).
+The kernel of $`A` consists of the solutions of the linearized Hamiltonian equation
+$`\zeta' = S_t \zeta`
+({forward (full := TauCeti.Floer.asymptoticOperator_eq_zero_iff)}`Floer.asymptoticOperator_eq_zero_iff`).
+Every such solution is $`\zeta(t) = \Psi(t) \zeta(0)` for the propagator $`\Psi` =
+{name}`TauCeti.dysonSeriesLeft` $`S` of that equation, so $`A` has a nonzero one-periodic kernel
+element exactly when $`\Psi(1)` fixes a nonzero vector, that is, when $`\det (1 - \Psi(1)) = 0`
+({forward (full := TauCeti.Floer.exists_ne_zero_asymptoticOperator_eq_zero_iff_exists_ne_zero_dysonSeriesLeft_apply_eq_self)}`Floer.exists_ne_zero_asymptoticOperator_eq_zero_iff_exists_ne_zero_dysonSeriesLeft_apply_eq_self`
+and
+{forward (full := TauCeti.Floer.exists_ne_zero_asymptoticOperator_eq_zero_iff_det_eq_zero)}`Floer.exists_ne_zero_asymptoticOperator_eq_zero_iff_det_eq_zero`).
 
-For an actual orbit, with `S_t = dX_{H_t}(x(t))`, the variational equation of the Hamiltonian
-evolution `φ` identifies the propagator with its derivative along the orbit,
-`Ψ(t) = dφ(0, t)(x(0))` (`SymplecticForm.fderiv_timeDependentHamiltonianFlow_eq_dysonSeriesLeft`),
+For an actual orbit, with $`S_t = dX_{H_t}(x(t))`, the variational equation of the Hamiltonian
+evolution $`\varphi` identifies the propagator with its derivative along the orbit,
+$`\Psi(t) = d\varphi(0, t)(x(0))`
+({name (full := TauCeti.SymplecticForm.fderiv_timeDependentHamiltonianFlow_eq_dysonSeriesLeft)}`SymplecticForm.fderiv_timeDependentHamiltonianFlow_eq_dysonSeriesLeft`),
 which is therefore a path of symplectic maps starting at the identity
-(`SymplecticForm.apply_dysonSeriesLeft_fderiv_hamiltonianVectorField`).
-So `Ψ(1)` is the derivative of the time-one map at `x(0)`, and for a one-periodic orbit of a
-one-periodic Hamiltonian the asymptotic operator has no nonzero one-periodic kernel element
-exactly when the orbit is nondegenerate, that is, when `x(0)` is a nondegenerate fixed point of
-the time-one map
-(`SymplecticForm.isNondegenerateFixedPt_iff_forall_eq_zero_of_asymptoticOperator_eq_zero`).
-This holds for every family `J_t`, compatible or not. It is the Hamiltonian case of the same
-criterion for a one-periodic orbit of any jointly `C¹` one-periodic vector field `v` on a Banach
-space, with `S_t = D(v_t)(x(t))` (`Floer.isNondegenerateFixedPt_timeDependentFlow_iff`).
+({name (full := TauCeti.SymplecticForm.apply_dysonSeriesLeft_fderiv_hamiltonianVectorField)}`SymplecticForm.apply_dysonSeriesLeft_fderiv_hamiltonianVectorField`).
+So $`\Psi(1)` is the derivative of the time-one map at $`x(0)`, and for a one-periodic orbit of a
+one-periodic Hamiltonian the asymptotic operator has no nonzero one-periodic kernel element exactly
+when the orbit is nondegenerate, that is, when $`x(0)` is a nondegenerate fixed point of the
+time-one map
+({forward (full := TauCeti.SymplecticForm.isNondegenerateFixedPt_iff_forall_eq_zero_of_asymptoticOperator_eq_zero)}`SymplecticForm.isNondegenerateFixedPt_iff_forall_eq_zero_of_asymptoticOperator_eq_zero`).
+This holds for every family $`J_t`, compatible or not. It is the Hamiltonian case of the same
+criterion for a one-periodic orbit of any jointly $`C^1` one-periodic vector field $`v` on a Banach
+space, with $`S_t = D(v_t)(x(t))`
+({forward (full := TauCeti.Floer.isNondegenerateFixedPt_timeDependentFlow_iff)}`Floer.isNondegenerateFixedPt_timeDependentFlow_iff`).
 
-Operators on cylindrical ends act on maps decaying like `e^{-δ s}`. Conjugation by the weight
-turns `D` into the operator `∂s + A - δ` (`Floer.stationaryCylinderOperator_exp_smul`). This is
-the stationary cylinder operator of `S_t - δ J_t` (`Floer.stationaryCylinderOperator_sub_smul`),
-and `A - δ` is the asymptotic operator of `S_t - δ J_t` (`Floer.asymptoticOperator_sub_smul`),
-whose propagators are again symplectic (`Floer.apply_dysonSeriesLeft_sub_smul_apply`). For
-continuous one-periodic `S` and `J` the weights `δ` at which `A - δ` has a nonzero one-periodic
-kernel element form a closed set (`Floer.isClosed_setOf_exists_asymptoticOperator_eq_smul`),
-because the return map of `S_t - δ J_t` depends continuously on `δ`. In particular, if `A` is
-injective on one-periodic loops, then so is `A - δ` for all small `δ`; at a nondegenerate
-orbit this is `SymplecticForm.eventually_eq_zero_of_asymptoticOperator_eq_smul`. In terms of the
-return map, `det (1 - Ψ(1)) ≠ 0` persists for small `δ` with no periodicity assumption
-(`Floer.eventually_det_one_sub_dysonSeriesLeft_sub_smul_ne_zero`), and it holds at a
-nondegenerate orbit of a Hamiltonian
-(`SymplecticForm.det_one_sub_dysonSeriesLeft_ne_zero_of_isNondegenerateFixedPt`), in particular
-for the shifted field at weight zero
-(`SymplecticForm.det_one_sub_dysonSeriesLeft_sub_zero_smul_ne_zero_of_isNondegenerateFixedPt`).
+Operators on cylindrical ends act on maps decaying like $`e^{-\delta s}`. Conjugation by the weight
+turns $`D` into the operator $`\partial s + A - \delta`
+({forward (full := TauCeti.Floer.stationaryCylinderOperator_exp_smul)}`Floer.stationaryCylinderOperator_exp_smul`).
+This is the stationary cylinder operator of $`S_t - \delta J_t`
+({forward (full := TauCeti.Floer.stationaryCylinderOperator_sub_smul)}`Floer.stationaryCylinderOperator_sub_smul`),
+and $`A - \delta` is the asymptotic operator of $`S_t - \delta J_t`
+({forward (full := TauCeti.Floer.asymptoticOperator_sub_smul)}`Floer.asymptoticOperator_sub_smul`),
+whose propagators are again symplectic
+({forward (full := TauCeti.Floer.apply_dysonSeriesLeft_sub_smul_apply)}`Floer.apply_dysonSeriesLeft_sub_smul_apply`).
+For continuous one-periodic $`S` and $`J` the weights $`\delta` at which $`A - \delta` has a nonzero
+one-periodic kernel element form a closed set
+({forward (full := TauCeti.Floer.isClosed_setOf_exists_asymptoticOperator_eq_smul)}`Floer.isClosed_setOf_exists_asymptoticOperator_eq_smul`),
+because the return map of $`S_t - \delta J_t` depends continuously on $`\delta`. In particular, if
+$`A` is injective on one-periodic loops, then so is $`A - \delta` for all small $`\delta`; at a
+nondegenerate orbit this is
+{forward (full := TauCeti.SymplecticForm.eventually_eq_zero_of_asymptoticOperator_eq_smul)}`SymplecticForm.eventually_eq_zero_of_asymptoticOperator_eq_smul`.
+In terms of the return map, $`\det (1 - \Psi(1)) \ne 0` persists for small $`\delta` with no
+periodicity assumption
+({forward (full := TauCeti.Floer.eventually_det_one_sub_dysonSeriesLeft_sub_smul_ne_zero)}`Floer.eventually_det_one_sub_dysonSeriesLeft_sub_smul_ne_zero`),
+and it holds at a nondegenerate orbit of a Hamiltonian
+({forward (full := TauCeti.SymplecticForm.det_one_sub_dysonSeriesLeft_ne_zero_of_isNondegenerateFixedPt)}`SymplecticForm.det_one_sub_dysonSeriesLeft_ne_zero_of_isNondegenerateFixedPt`),
+in particular for the shifted field at weight zero
+({forward (full := TauCeti.SymplecticForm.det_one_sub_dysonSeriesLeft_sub_zero_smul_ne_zero_of_isNondegenerateFixedPt)}`SymplecticForm.det_one_sub_dysonSeriesLeft_sub_zero_smul_ne_zero_of_isNondegenerateFixedPt`).
 
-On the cylinder, the same cancellation gives the integrated form of `D* D = -∂s² + A²` over
-`[a, b] × [0, 1]`, in which the cross term only contributes the slice pairings
-`∫₀¹ ω(∂t ξ - S_t ξ, ξ) dt` at `s = a` and `s = b`
-(`Floer.setIntegral_associatedBilinForm_stationaryCylinderOperator`). The same identity holds on
-the strip `ℝ × [0, 1]` for maps with boundary values `ξ (s, 0) ∈ F₀` and `ξ (s, 1) ∈ F₁` in
-isotropic subspaces, such as the tangent spaces of two Lagrangians at the ends of a Hamiltonian
-chord: periodicity is replaced by the vanishing of `ω(ξ, ∂s ξ)` on the two boundary lines
-(`Floer.setIntegral_associatedBilinForm_stationaryCylinderOperator_of_isIsotropic`). For
-compatible `J_t` the cylinder identity
-shows that a solution of `D ξ = 0` which decays at both ends together with `∂t ξ` vanishes
-(`Floer.eq_zero_of_stationaryCylinderOperator_eq_zero`), with no nondegeneracy assumption.
+On the cylinder, the same cancellation gives the integrated form of $`D^* D = -\partial s^2 + A^2`
+over $`[a, b] \times [0, 1]`, in which the cross term only contributes the slice pairings
+$`\int_0^1 \omega(\partial t \xi - S_t \xi, \xi) \, dt` at $`s = a` and $`s = b`
+({forward (full := TauCeti.Floer.setIntegral_associatedBilinForm_stationaryCylinderOperator)}`Floer.setIntegral_associatedBilinForm_stationaryCylinderOperator`).
+The same identity holds on the strip $`\mathbb{R} \times [0, 1]` for maps with boundary values
+$`\xi (s, 0) \in F_0` and $`\xi (s, 1) \in F_1` in isotropic subspaces, such as the tangent spaces
+of two Lagrangians at the ends of a Hamiltonian chord: periodicity is replaced by the vanishing of
+$`\omega(\xi, \partial s \xi)` on the two boundary lines
+({forward (full := TauCeti.Floer.setIntegral_associatedBilinForm_stationaryCylinderOperator_of_isIsotropic)}`Floer.setIntegral_associatedBilinForm_stationaryCylinderOperator_of_isIsotropic`).
+For compatible $`J_t` the cylinder identity shows that a solution of $`D \xi = 0` which decays at
+both ends together with $`\partial t \xi` vanishes
+({forward (full := TauCeti.Floer.eq_zero_of_stationaryCylinderOperator_eq_zero)}`Floer.eq_zero_of_stationaryCylinderOperator_eq_zero`),
+with no nondegeneracy assumption.
 
 These are statements in a symplectic vector space with a constant form, matching the
-local-coordinate linearization `TauCeti.SymplecticForm.floerLinearization`. When the vector space
-is a finite-dimensional complex space, or along a differentiable one-periodic invertible frame from
-one via `TauCeti.trivializedCoeff`, the loop operator `ζ ↦ ζ' - S_t ζ`, of which `A` is the
-composite with the pointwise invertible `J_t`, has the Sobolev realization
-`TauCeti.CircleSobolev.loopOperator : H¹ → H⁰`, a Fredholm operator of index zero. Along a
-one-periodic orbit it is invertible if and only if the orbit is nondegenerate
-(`SymplecticForm.isInvertible_loopOperator_iff_isNondegenerateFixedPt_of_trivializedCoeff` and its
-identity-frame case `SymplecticForm.isInvertible_loopOperator_iff_isNondegenerateFixedPt`), and at
-a nondegenerate orbit so are the loop operators of the weighted shifts `A - δ` for all small
-weights `δ` (`SymplecticForm.eventually_isInvertible_loopOperator_sub_smul`). The Sobolev
-realization of the cylinder operator `D` is not treated here. For an actual orbit,
-the continuity hypothesis on `S` is
-`TauCeti.SymplecticForm.continuous_fderiv_hamiltonianVectorField_comp`, and for a one-periodic `C³`
-Hamiltonian, `S` is a `C¹` loop on the circle along any one-periodic `C¹` loop
-(`SymplecticForm.exists_loop_eq_fderiv_hamiltonianVectorField`), such as a one-periodic orbit
-(`SymplecticForm.contDiff_one_of_hasDerivAt_hamiltonianVectorField`). The model case
-of a constant orthogonal complex structure on an inner product space is the operator
-`TauCeti.orbitTorusOperator`.
+local-coordinate linearization {name}`TauCeti.SymplecticForm.floerLinearization`. When the vector
+space is a finite-dimensional complex space, or along a differentiable one-periodic invertible frame
+from one via {name}`TauCeti.trivializedCoeff`, the loop operator
+$`\zeta \mapsto \zeta' - S_t \zeta`, of which $`A` is the composite with the pointwise invertible
+$`J_t`, has the Sobolev realization $`\operatorname{loopOperator} : H^1 \to H^0`, a Fredholm
+operator of index zero. Along a one-periodic orbit it is invertible if and only if the orbit is
+nondegenerate
+({forward (full := TauCeti.SymplecticForm.isInvertible_loopOperator_iff_isNondegenerateFixedPt_of_trivializedCoeff)}`SymplecticForm.isInvertible_loopOperator_iff_isNondegenerateFixedPt_of_trivializedCoeff`
+and its identity-frame case
+{forward (full := TauCeti.SymplecticForm.isInvertible_loopOperator_iff_isNondegenerateFixedPt)}`SymplecticForm.isInvertible_loopOperator_iff_isNondegenerateFixedPt`),
+and at a nondegenerate orbit so are the loop operators of the weighted shifts $`A - \delta` for all
+small weights $`\delta`
+({forward (full := TauCeti.SymplecticForm.eventually_isInvertible_loopOperator_sub_smul)}`SymplecticForm.eventually_isInvertible_loopOperator_sub_smul`).
+The Sobolev realization of the cylinder operator $`D` is not treated here. For an actual orbit, the
+continuity hypothesis on $`S` is
+{name}`TauCeti.SymplecticForm.continuous_fderiv_hamiltonianVectorField_comp`, and for a one-periodic
+$`C^3` Hamiltonian, $`S` is a $`C^1` loop on the circle along any one-periodic $`C^1` loop
+({forward (full := TauCeti.SymplecticForm.exists_loop_eq_fderiv_hamiltonianVectorField)}`SymplecticForm.exists_loop_eq_fderiv_hamiltonianVectorField`),
+such as a one-periodic orbit
+({name (full := TauCeti.SymplecticForm.contDiff_one_of_hasDerivAt_hamiltonianVectorField)}`SymplecticForm.contDiff_one_of_hasDerivAt_hamiltonianVectorField`).
+The model case of a constant orthogonal complex structure on an inner product space is the operator
+{name (scope := "TauCeti.Geometry.Symplectic.JHolomorphic.OrbitTorus.NormalOperator")}`TauCeti.orbitTorusOperator`.
 
 ## References
 
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
   Math. Ser. 7 (1999), Lecture 2.
 * D. Salamon and E. Zehnder, *Morse theory for periodic solutions of Hamiltonian systems and the
   Maslov index*, Comm. Pure Appl. Math. 45 (1992), 1303–1360.
@@ -139,9 +165,9 @@ namespace Floer
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
   {J : ℝ → AlmostComplexStructure V} {S : ℝ → V →L[ℝ] V} {ζ η : ℝ → V} {t : ℝ}
 
-/-- The asymptotic operator `A ζ (t) = J_t (ζ'(t) - S_t ζ(t))` of the Floer equation along a
-Hamiltonian orbit, with `S_t` the linearized Hamiltonian vector field along the orbit. The
-linearized Floer operator at the stationary cylinder over the orbit is `∂s + A`. -/
+/-- The asymptotic operator $`A \zeta (t) = J_t (\zeta'(t) - S_t \zeta(t))` of the Floer equation
+along a Hamiltonian orbit, with $`S_t` the linearized Hamiltonian vector field along the orbit. The
+linearized Floer operator at the stationary cylinder over the orbit is $`\partial s + A`. -/
 noncomputable def asymptoticOperator (J : ℝ → AlmostComplexStructure V) (S : ℝ → V →L[ℝ] V)
     (ζ : ℝ → V) (t : ℝ) : V :=
   J t (deriv ζ t - S t (ζ t))
@@ -173,15 +199,16 @@ theorem asymptoticOperator_add (hζ : DifferentiableAt ℝ ζ t) (hη : Differen
   simp only [asymptoticOperator_def, deriv_add hζ hη, Pi.add_apply, map_add, map_sub]
   abel
 
-/-- A loop lies in the kernel of the asymptotic operator at `t` exactly when it solves the
-linearized Hamiltonian equation `ζ' = S_t ζ` there. -/
+/-- A loop lies in the kernel of the asymptotic operator at {lean}`t` exactly when it solves the
+linearized Hamiltonian equation $`\zeta' = S_t \zeta` there. -/
 theorem asymptoticOperator_eq_zero_iff (hζ : DifferentiableAt ℝ ζ t) :
     asymptoticOperator J S ζ t = 0 ↔ HasDerivAt ζ (S t (ζ t)) t := by
   rw [asymptoticOperator_def, AlmostComplexStructure.map_eq_zero_iff, sub_eq_zero]
   exact ⟨fun h ↦ h ▸ hζ.hasDerivAt, HasDerivAt.deriv⟩
 
-/-- **The almost complex structure cancels.** For a `J_t`-invariant symplectic form, the
-associated form `g_t = ω(·, J_t ·)` pairs `A ζ` with `v` as `ω(ζ' - S_t ζ, v)`. -/
+/-- *The almost complex structure cancels.* For a $`J_t`-invariant symplectic form, the associated
+form $`g_t = \omega(\cdot, J_t \cdot)` pairs $`A \zeta` with {lean}`v` as
+$`\omega(\zeta' - S_t \zeta, v)`. -/
 theorem associatedBilinForm_asymptoticOperator {ω : SymplecticForm V}
     (hJ : ω.Invariant (J t)) (v : V) :
     ω.associatedBilinForm (J t) (asymptoticOperator J S ζ t) v =
@@ -189,10 +216,11 @@ theorem associatedBilinForm_asymptoticOperator {ω : SymplecticForm V}
   rw [SymplecticForm.associatedBilinForm_apply, asymptoticOperator_def,
     (ω.invariant_iff (J t)).mp hJ]
 
-/-- **Symmetry of the asymptotic operator.** Let each `J_t` leave `ω` invariant and let each
-`S_t` be infinitesimally symplectic, `ω(S_t v, w) + ω(v, S_t w) = 0`. Then for one-periodic
-`C¹` loops `ζ` and `η` the asymptotic operator is symmetric for the `L²` pairing
-`∫₀¹ ω(·, J_t ·) dt`. No regularity of `J` in `t` is needed. -/
+/-- *Symmetry of the asymptotic operator.* Let each $`J_t` leave {lean}`ω` invariant and let each
+$`S_t` be infinitesimally symplectic, $`\omega(S_t v, w) + \omega(v, S_t w) = 0`. Then for
+one-periodic $`C^1` loops {lean}`ζ` and {lean}`η` the asymptotic operator is symmetric for the
+$`L^2` pairing $`\int_0^1 \omega(\cdot, J_t \cdot) \, dt`. No regularity of {lean}`J` in $`t` is
+needed. -/
 theorem integral_associatedBilinForm_asymptoticOperator_comm [FiniteDimensional ℝ V]
     {ω : SymplecticForm V}
     (hJ : ∀ t, ω.Invariant (J t)) (hS : ∀ t v w, ω (S t v) w + ω v (S t w) = 0)
@@ -245,9 +273,9 @@ section Kernel
 
 variable [CompleteSpace V]
 
-/-- **The kernel is given by the propagator.** A differentiable loop in the kernel of the
-asymptotic operator is `ζ(t) = Ψ(t) ζ(0)`, where `Ψ = dysonSeriesLeft S` is the propagator of
-the linearized Hamiltonian equation `ζ' = S_t ζ`. -/
+/-- *The kernel is given by the propagator.* A differentiable loop in the kernel of the asymptotic
+operator is $`\zeta(t) = \Psi(t) \zeta(0)`, where $`\Psi = \operatorname{dysonSeriesLeft}(S)` is the
+propagator of the linearized Hamiltonian equation $`\zeta' = S_t \zeta`. -/
 theorem apply_eq_dysonSeriesLeft_apply_of_asymptoticOperator_eq_zero (hSc : Continuous S)
     (hζ : Differentiable ℝ ζ) (h : ∀ t, asymptoticOperator J S ζ t = 0) (t : ℝ) :
     ζ t = dysonSeriesLeft S t (ζ 0) :=
@@ -261,9 +289,9 @@ theorem asymptoticOperator_dysonSeriesLeft_apply_eq_zero (hSc : Continuous S) (v
 
 end Kernel
 
-/-- **The kernel of the asymptotic operator and the return map.** For a continuous one-periodic
-family `S`, the asymptotic operator has a nonzero differentiable one-periodic kernel element
-exactly when the return map `Ψ(1)` of the linearized Hamiltonian equation `ζ' = S_t ζ` fixes a
+/-- *The kernel of the asymptotic operator and the return map.* For a continuous one-periodic family
+{lean}`S`, the asymptotic operator has a nonzero differentiable one-periodic kernel element exactly
+when the return map $`\Psi(1)` of the linearized Hamiltonian equation $`\zeta' = S_t \zeta` fixes a
 nonzero vector. -/
 theorem exists_ne_zero_asymptoticOperator_eq_zero_iff_exists_ne_zero_dysonSeriesLeft_apply_eq_self
     [CompleteSpace V] (hSc : Continuous S) (hSp : Periodic S 1) :
@@ -282,10 +310,10 @@ theorem exists_ne_zero_asymptoticOperator_eq_zero_iff_exists_ne_zero_dysonSeries
       fun h ↦ hne (by simpa using congrFun h 0),
       asymptoticOperator_dysonSeriesLeft_apply_eq_zero hSc v⟩
 
-/-- **Nondegeneracy and the kernel of the asymptotic operator.** For a continuous one-periodic
-family `S`, the asymptotic operator has a nonzero differentiable one-periodic kernel element
-exactly when `1` is an eigenvalue of the return map `Ψ(1)` of the linearized Hamiltonian
-equation `ζ' = S_t ζ`, that is, when `det (1 - Ψ(1)) = 0`. -/
+/-- *Nondegeneracy and the kernel of the asymptotic operator.* For a continuous one-periodic
+family {lean}`S`, the asymptotic operator has a nonzero differentiable one-periodic kernel element
+exactly when $`1` is an eigenvalue of the return map $`\Psi(1)` of the linearized Hamiltonian
+equation $`\zeta' = S_t \zeta`, that is, when $`\det (1 - \Psi(1)) = 0`. -/
 theorem exists_ne_zero_asymptoticOperator_eq_zero_iff_det_eq_zero [FiniteDimensional ℝ V]
     (hSc : Continuous S) (hSp : Periodic S 1) :
     (∃ ζ : ℝ → V, Differentiable ℝ ζ ∧ Periodic ζ 1 ∧ ζ ≠ 0 ∧
@@ -297,12 +325,12 @@ theorem exists_ne_zero_asymptoticOperator_eq_zero_iff_det_eq_zero [FiniteDimensi
     sub_eq_zero]
   exact ⟨fun ⟨v, h0, hv⟩ ↦ ⟨v, hv.symm, h0⟩, fun ⟨v, hv, h0⟩ ↦ ⟨v, h0, hv.symm⟩⟩
 
-/-- **Nondegenerate orbits are those whose asymptotic operator has no periodic kernel.** Let `x`
-be a one-periodic orbit of a one-periodic, jointly `C¹` time-dependent vector field `v` on a
-Banach space whose suspension is globally Lipschitz, and let `J_t` be any family of almost complex
-structures. Then `x(0)` is a nondegenerate fixed point of the time-one map of `v` exactly when the
-asymptotic operator `A ζ = J_t (ζ' - S_t ζ)` along `x`, with `S_t = D(v_t)(x(t))`, has no nonzero
-differentiable one-periodic kernel element. -/
+/-- *Nondegenerate orbits are those whose asymptotic operator has no periodic kernel.* Let {lean}`x`
+be a one-periodic orbit of a one-periodic, jointly $`C^1` time-dependent vector field {lean}`v` on a
+Banach space whose suspension is globally Lipschitz, and let $`J_t` be any family of almost complex
+structures. Then $`x(0)` is a nondegenerate fixed point of the time-one map of {lean}`v` exactly
+when the asymptotic operator $`A \zeta = J_t (\zeta' - S_t \zeta)` along {lean}`x`, with
+$`S_t = D(v_t)(x(t))`, has no nonzero differentiable one-periodic kernel element. -/
 theorem isNondegenerateFixedPt_timeDependentFlow_iff [CompleteSpace V] {v : ℝ → V → V}
     {K : ℝ≥0} (hv : LipschitzWith K (timeDependentSuspension v))
     (hvs : ContDiff ℝ 1 fun p : ℝ × V ↦ v p.1 p.2) (hvp : Periodic v 1) {x : ℝ → V}
@@ -340,15 +368,15 @@ section Weight
 
 /-! ### Weighted operators
 
-Floer operators on cylindrical ends act on maps decaying like `e^{-δ s}`. Conjugating by the
-weight shifts the asymptotic operator `A` to `A - δ`, and `A - δ` is again an asymptotic
-operator, for the linearized field `S_t - δ J_t`. -/
+Floer operators on cylindrical ends act on maps decaying like $`e^{-\delta s}`. Conjugating by the
+weight shifts the asymptotic operator $`A` to $`A - \delta`, and $`A - \delta` is again an
+asymptotic operator, for the linearized field $`S_t - \delta J_t`. -/
 
 variable [FiniteDimensional ℝ V]
 
-/-- For an `ω`-invariant `J₀` and an infinitesimally symplectic `T`, the shifted map `T - δ J₀`,
-the linearized field of the weighted operators `A - δ` and `D - δ`, is again infinitesimally
-symplectic. -/
+/-- For an {lean}`ω`-invariant {lean}`J₀` and an infinitesimally symplectic {lean}`T`, the shifted
+map $`T - \delta J_0`, the linearized field of the weighted operators $`A - \delta` and
+$`D - \delta`, is again infinitesimally symplectic. -/
 theorem sub_smul_apply_add_apply_eq_zero {ω : SymplecticForm V} {J₀ : AlmostComplexStructure V}
     {T : V →L[ℝ] V} (hJ₀ : ω.Invariant J₀) (hT : ∀ v w, ω (T v) w + ω v (T w) = 0) (δ : ℝ)
     (v w : V) :
@@ -359,9 +387,9 @@ theorem sub_smul_apply_add_apply_eq_zero {ω : SymplecticForm V} {J₀ : AlmostC
     LinearMap.sub_apply, LinearMap.smul_apply, smul_eq_mul] at h ⊢
   linear_combination hT v w - δ * h
 
-/-- **The weighted propagators are symplectic.** For continuous families `S` and `J`, with `S r`
-infinitesimally symplectic and `J r` preserving `ω`, the propagator of `ζ' = (S r - δ J_r) ζ`
-preserves `ω` at every time. -/
+/-- *The weighted propagators are symplectic.* For continuous families {lean}`S` and {lean}`J`, with
+$`S(r)` infinitesimally symplectic and $`J(r)` preserving {lean}`ω`, the propagator of
+$`\zeta' = (S r - \delta J_r) \zeta` preserves {lean}`ω` at every time. -/
 theorem apply_dysonSeriesLeft_sub_smul_apply {ω : SymplecticForm V} (hSc : Continuous S)
     (hJc : Continuous J) (hJ : ∀ r, ω.Invariant (J r))
     (hskew : ∀ r u w, ω (S r u) w + ω u (S r w) = 0)
@@ -378,8 +406,8 @@ theorem apply_dysonSeriesLeft_sub_smul_apply {ω : SymplecticForm V} (hSc : Cont
     ω.toBilinForm.toContinuousBilinearMap
     (by simpa only [hB] using fun r ↦ sub_smul_apply_add_apply_eq_zero (hJ r) (hskew r) δ) t u v
 
-/-- **Shifting the asymptotic operator by a weight.** Replacing `S_t` by `S_t - δ J_t` shifts the
-asymptotic operator by `-δ`. -/
+/-- *Shifting the asymptotic operator by a weight.* Replacing $`S_t` by $`S_t - \delta J_t` shifts
+the asymptotic operator by $`-\delta`. -/
 theorem asymptoticOperator_sub_smul (δ : ℝ) (ζ : ℝ → V) (t : ℝ) :
     asymptoticOperator J
         (fun t ↦ S t - δ • LinearMap.toContinuousLinearMap (J t).toLinearMap) ζ t =
@@ -390,10 +418,11 @@ theorem asymptoticOperator_sub_smul (δ : ℝ) (ζ : ℝ → V) (t : ℝ) :
   rw [h]
   module
 
-/-- **The periodic spectrum of the asymptotic operator is closed.** For continuous one-periodic
-families `S` and `J`, the real weights `δ` for which `A ζ = δ ζ` has a nonzero differentiable
-one-periodic solution form a closed set: the zero set of `δ ↦ det (1 - Ψ_δ(1))`, where `Ψ_δ`
-is the propagator of `ζ' = (S_t - δ J_t) ζ`. -/
+/-- *The periodic spectrum of the asymptotic operator is closed.* For continuous one-periodic
+families {lean}`S` and {lean}`J`, the real weights $`\delta` for which $`A \zeta = \delta \zeta` has
+a nonzero differentiable one-periodic solution form a closed set: the zero set of
+$`\delta \mapsto \det (1 - \Psi_{\delta}(1))`, where $`\Psi_{\delta}` is the propagator of
+$`\zeta' = (S_t - \delta J_t) \zeta`. -/
 theorem isClosed_setOf_exists_asymptoticOperator_eq_smul (hSc : Continuous S)
     (hSp : Periodic S 1) (hJc : Continuous J) (hJp : Periodic J 1) :
     IsClosed {δ : ℝ | ∃ ζ : ℝ → V, Differentiable ℝ ζ ∧ Periodic ζ 1 ∧ ζ ≠ 0 ∧
@@ -417,10 +446,12 @@ theorem isClosed_setOf_exists_asymptoticOperator_eq_smul (hSc : Continuous S)
     continuous_const.sub <| (continuous_parametric_dysonSeriesLeft hp).comp <|
       continuous_id.prodMk continuous_const
 
-/-- **Small weights preserve the nondegeneracy of the return map.** For continuous families `S`
-and `J`, if the return map `Ψ(1)` of `ζ' = S_t ζ` satisfies `det (1 - Ψ(1)) ≠ 0`, then for every
-weight `δ` close enough to `0` the return map `Ψ_δ(1)` of `ζ' = (S_t - δ J_t) ζ` satisfies
-`det (1 - Ψ_δ(1)) ≠ 0`, since `Ψ_δ(1)` depends continuously on `δ`. No periodicity is needed. -/
+/-- *Small weights preserve the nondegeneracy of the return map.* For continuous families {lean}`S`
+and {lean}`J`, if the return map $`\Psi(1)` of $`\zeta' = S_t \zeta` satisfies
+$`\det (1 - \Psi(1)) \ne 0`, then for every weight $`\delta` close enough to $`0` the return map
+$`\Psi_{\delta}(1)` of $`\zeta' = (S_t - \delta J_t) \zeta` satisfies
+$`\det (1 - \Psi_{\delta}(1)) \ne 0`, since $`\Psi_{\delta}(1)` depends continuously on $`\delta`.
+No periodicity is needed. -/
 theorem eventually_det_one_sub_dysonSeriesLeft_sub_smul_ne_zero (hSc : Continuous S)
     (hJc : Continuous J)
     (hdet : LinearMap.det ((1 - dysonSeriesLeft S 1 : V →L[ℝ] V) : V →ₗ[ℝ] V) ≠ 0) :
@@ -444,10 +475,11 @@ section Cylinder
 
 variable {ξ : ℝ × ℝ → V} {z : ℝ × ℝ}
 
-/-- The translation-invariant operator `D ξ = ∂s ξ + J_t (∂t ξ - S_t ξ)` on maps of the cylinder
-`ℝ × ℝ`, with `s` the first and `t` the second coordinate. It is the linearized Floer operator at
-the stationary cylinder over a Hamiltonian orbit, and on each slice `s = const` it is `∂s + A`
-for the asymptotic operator `A`. -/
+/-- The translation-invariant operator $`D \xi = \partial s \xi + J_t (\partial t \xi - S_t \xi)` on
+maps of the cylinder $`\mathbb{R} \times \mathbb{R}`, with $`s` the first and $`t` the second
+coordinate. It is the linearized Floer operator at the stationary cylinder over a Hamiltonian orbit,
+and on each slice {forward_lean}`s = const` it is $`\partial s + A` for the asymptotic operator
+$`A`. -/
 noncomputable def stationaryCylinderOperator (J : ℝ → AlmostComplexStructure V)
     (S : ℝ → V →L[ℝ] V) (ξ : ℝ × ℝ → V) (z : ℝ × ℝ) : V :=
   fderiv ℝ ξ z stdComplexLineReal + J z.2 (fderiv ℝ ξ z stdComplexLineImag - S z.2 (ξ z))
@@ -482,8 +514,8 @@ theorem stationaryCylinderOperator_add {η : ℝ × ℝ → V} (hξ : Differenti
     map_sub]
   abel
 
-/-- On a map differentiable at `z`, the stationary cylinder operator is `∂s` plus the asymptotic
-operator applied to the loop `t ↦ ξ(s, t)`. -/
+/-- On a map differentiable at {lean}`z`, the stationary cylinder operator is $`\partial s` plus the
+asymptotic operator applied to the loop $`t \mapsto \xi(s, t)`. -/
 theorem stationaryCylinderOperator_eq_add_asymptoticOperator (hξ : DifferentiableAt ℝ ξ z) :
     stationaryCylinderOperator J S ξ z =
       fderiv ℝ ξ z stdComplexLineReal + asymptoticOperator J S (fun t ↦ ξ (z.1, t)) z.2 := by
@@ -493,7 +525,8 @@ theorem stationaryCylinderOperator_eq_add_asymptoticOperator (hξ : Differentiab
     exact (hasDerivAt_slice_right hξ).deriv
   rw [stationaryCylinderOperator_def, asymptoticOperator_def, hξt]
 
-/-- The stationary cylinder operator at `z` depends only on the germ of the map at `z`. -/
+/-- The stationary cylinder operator at {lean}`z` depends only on the germ of the map at {lean}`z`.
+-/
 theorem _root_.Filter.EventuallyEq.stationaryCylinderOperator_eq {ξ₁ ξ₂ : ℝ × ℝ → V}
     (h : ξ₁ =ᶠ[𝓝 z] ξ₂) :
     stationaryCylinderOperator J S ξ₁ z = stationaryCylinderOperator J S ξ₂ z := by
@@ -506,9 +539,9 @@ theorem stationaryCylinderOperator_of_notMem_tsupport (hz : z ∉ tsupport ξ) :
     fderiv_of_notMem_tsupport ℝ hz]
   simp
 
-/-- **Product sections with an eigenmode.** If a loop `e` solves `e' = S_t e - λ J_t e`, then on
-the product section `φ(s) e(t)` the stationary cylinder operator acts as the scalar operator
-`d/ds + λ`: `D (φ e) = (φ' + λ φ) e`. -/
+/-- *Product sections with an eigenmode.* If a loop {lean}`e` solves $`e' = S_t e - \lambda J_t e`,
+then on the product section $`\varphi(s) e(t)` the stationary cylinder operator acts as the scalar
+operator $`\frac{d}{ds} + \lambda`: $`D(\varphi e) = (\varphi' + \lambda \varphi) e`. -/
 theorem stationaryCylinderOperator_smul_of_hasDerivAt {e : ℝ → V} {lam : ℝ}
     (he : ∀ y, HasDerivAt e (S y (e y) - lam • J y (e y)) y) {φ : ℝ → ℝ}
     (hφ : Differentiable ℝ φ) (z : ℝ × ℝ) :
@@ -532,7 +565,8 @@ theorem stationaryCylinderOperator_smul_of_hasDerivAt {e : ℝ → V} {lam : ℝ
 
 variable [FiniteDimensional ℝ V] {ω : SymplecticForm V}
 
-/-- For continuous `J_t` and `S_t`, the stationary cylinder operator of a `C¹` map is continuous. -/
+/-- For continuous $`J_t` and $`S_t`, the stationary cylinder operator of a $`C^1` map is
+continuous. -/
 theorem continuous_stationaryCylinderOperator
     (hJc : Continuous fun t ↦ (J t).toLinearMap.toContinuousLinearMap) (hSc : Continuous S)
     (hξ : ContDiff ℝ 1 ξ) : Continuous (stationaryCylinderOperator J S ξ) := by
@@ -541,8 +575,8 @@ theorem continuous_stationaryCylinderOperator
   exact (h.clm_apply continuous_const).add (((hJc.comp continuous_snd).clm_apply
     ((h.clm_apply continuous_const).sub ((hSc.comp continuous_snd).clm_apply hξ.continuous))))
 
-/-- **Shifting the stationary cylinder operator by a weight.** Replacing `S_t` by `S_t - δ J_t`
-shifts the stationary cylinder operator by `-δ`. -/
+/-- *Shifting the stationary cylinder operator by a weight.* Replacing $`S_t` by $`S_t - \delta J_t`
+shifts the stationary cylinder operator by $`-\delta`. -/
 theorem stationaryCylinderOperator_sub_smul (δ : ℝ) (ξ : ℝ × ℝ → V) (z : ℝ × ℝ) :
     stationaryCylinderOperator J
         (fun t ↦ S t - δ • LinearMap.toContinuousLinearMap (J t).toLinearMap) ξ z =
@@ -553,10 +587,10 @@ theorem stationaryCylinderOperator_sub_smul (δ : ℝ) (ξ : ℝ × ℝ → V) (
   rw [h]
   module
 
-/-- **The weighted end operator.** Conjugating the stationary cylinder operator by the weight
-`e^{δ s}` shifts it by `-δ`: `D(e^{-δ s} ξ) = e^{-δ s} (D - δ) ξ`, where `D - δ` is the stationary
-cylinder operator of `S_t - δ J_t`. Hence `D` on maps of the form `e^{-δ s} ξ` is the operator
-`∂s + A - δ` on `ξ`. -/
+/-- *The weighted end operator.* Conjugating the stationary cylinder operator by the weight
+$`e^{\delta s}` shifts it by $`-\delta`: $`D(e^{-\delta s} \xi) = e^{-\delta s} (D - \delta) \xi`,
+where $`D - \delta` is the stationary cylinder operator of $`S_t - \delta J_t`. Hence $`D` on maps
+of the form $`e^{-\delta s} \xi` is the operator $`\partial s + A - \delta` on {lean}`ξ`. -/
 theorem stationaryCylinderOperator_exp_smul (δ : ℝ) (hξ : DifferentiableAt ℝ ξ z) :
     stationaryCylinderOperator J S (fun w ↦ Real.exp (-(δ * w.1)) • ξ w) z =
       Real.exp (-(δ * z.1)) • stationaryCylinderOperator J
@@ -575,16 +609,16 @@ theorem stationaryCylinderOperator_exp_smul (δ : ℝ) (hξ : DifferentiableAt �
   rw [h]
   module
 
-/-- For continuously varying `J_t`, the norm `g_t(f, f)` of a continuous map `f` of the cylinder
-for `g_t = ω(·, J_t ·)` is continuous. -/
+/-- For continuously varying $`J_t`, the norm $`g_t(f, f)` of a continuous map {lean}`f` of the
+cylinder for $`g_t = \omega(\cdot, J_t \cdot)` is continuous. -/
 theorem continuous_associatedBilinForm_apply_self
     (hJc : Continuous fun p : ℝ × V ↦ J p.1 p.2) {f : ℝ × ℝ → V} (hf : Continuous f) :
     Continuous fun z ↦ ω.associatedBilinForm (J z.2) (f z) (f z) :=
   ω.continuous_apply_comp hf (hJc.comp (continuous_snd.prodMk hf))
 
-/-- For continuously varying `J_t` and `S_t` and a `C¹` map `ξ`, the energy density
-`g(∂s ξ, ∂s ξ) + g(∂t ξ - S ξ, ∂t ξ - S ξ)` of the cylinder is continuous, where
-`g_t = ω(·, J_t ·)`. -/
+/-- For continuously varying $`J_t` and $`S_t` and a $`C^1` map {lean}`ξ`, the energy density
+$`g(\partial s \xi, \partial s \xi) + g(\partial t \xi - S \xi, \partial t \xi - S \xi)` of the
+cylinder is continuous, where $`g_t = \omega(\cdot, J_t \cdot)`. -/
 theorem continuous_associatedBilinForm_add_apply_self
     (hJc : Continuous fun p : ℝ × V ↦ J p.1 p.2) (hSc : Continuous S) (hξ : ContDiff ℝ 1 ξ) :
     Continuous fun z : ℝ × ℝ ↦
@@ -601,10 +635,11 @@ theorem continuous_associatedBilinForm_add_apply_self
     (continuous_associatedBilinForm_apply_self hJc hw)
 
 omit [FiniteDimensional ℝ V] in
-/-- The pointwise form of the energy identity: for `ω`-invariant `J` and infinitesimally
-symplectic `T`, with `w = y - T x`, the norm `g(u + J w, u + J w)` for `g = ω(·, J ·)` is
-`g(u, u) + g(w, w)` plus twice `ω(w, u)`, written as the sum of the two partial derivatives
-`ω(w, u) + ω(m - T u, x)` and `ω(x, m) + ω(y, u)` used in the cylinder computation. -/
+/-- The pointwise form of the energy identity: for {lean}`ω`-invariant {lean}`J` and infinitesimally
+symplectic {lean}`T`, with $`w = y - T x`, the norm $`g(u + J w, u + J w)` for
+$`g = \omega(\cdot, J \cdot)` is $`g(u, u) + g(w, w)` plus twice $`\omega(w, u)`, written as the sum
+of the two partial derivatives $`\omega(w, u) + \omega(m - T u, x)` and
+$`\omega(x, m) + \omega(y, u)` used in the cylinder computation. -/
 private theorem associatedBilinForm_add_apply_self {J : AlmostComplexStructure V}
     {T : V →L[ℝ] V} (hJ : ω.Invariant J) (hT : ∀ v w, ω (T v) w + ω v (T w) = 0)
     (x y u m : V) :
@@ -622,7 +657,8 @@ private theorem associatedBilinForm_add_apply_self {J : AlmostComplexStructure V
     map_add, map_sub, map_neg, LinearMap.add_apply, LinearMap.sub_apply] at h₁ h₂ h₃ h₄ h₅ h₆ ⊢
   linarith
 
-/-- The `s`-derivative of the slice pairing integrand `ω(∂t ξ - S_t ξ, ξ)`. -/
+/-- The {lean}`s`-derivative of the slice pairing integrand
+$`\omega(\partial t \xi - S_t \xi, \xi)`. -/
 private theorem hasDerivAt_slicePairing_fst (hξ : ContDiff ℝ 2 ξ) (s t : ℝ) :
     HasDerivAt (fun s ↦ ω (fderiv ℝ ξ (s, t) (0, 1) - S t (ξ (s, t))) (ξ (s, t)))
       (ω (fderiv ℝ ξ (s, t) (0, 1) - S t (ξ (s, t))) (fderiv ℝ ξ (s, t) (1, 0)) +
@@ -637,7 +673,8 @@ private theorem hasDerivAt_slicePairing_fst (hξ : ContDiff ℝ 2 ξ) (s t : ℝ
       ((S t).hasFDerivAt.comp_hasDerivAt s hus)
   simpa only [add_comm] using ω.hasDerivAt_apply_comp hws hus
 
-/-- The `t`-derivative of `ω(ξ, ∂s ξ)`, using the symmetry of the second derivative. -/
+/-- The {lean}`t`-derivative of $`\omega(\xi, \partial s \xi)`, using the symmetry of the second
+derivative. -/
 private theorem hasDerivAt_apply_fderiv_fst_snd (hξ : ContDiff ℝ 2 ξ) (s t : ℝ) :
     HasDerivAt (fun t ↦ ω (ξ (s, t)) (fderiv ℝ ξ (s, t) (1, 0)))
       (ω (ξ (s, t)) (fderiv ℝ (fderiv ℝ ξ) (s, t) (1, 0) (0, 1)) +
@@ -652,9 +689,10 @@ private theorem hasDerivAt_apply_fderiv_fst_snd (hξ : ContDiff ℝ 2 ξ) (s t :
     (hasDerivAt_fderiv_apply_snd
       ((hξ.fderiv_right (m := 1) le_rfl).differentiable one_ne_zero (s, t)) (1, 0))
 
-/-- The energy identity of the stationary cylinder operator over `[a, b] × [0, 1]`, for a `C²`
-map `ξ` whose pairing `ω(ξ, ∂s ξ)` takes the same values on the two horizontal sides `t = 0` and
-`t = 1`. This holds for maps of period one in `t` and for maps with isotropic boundary values. -/
+/-- The energy identity of the stationary cylinder operator over $`[a, b] \times [0, 1]`, for a
+$`C^2` map {lean}`ξ` whose pairing $`\omega(\xi, \partial s \xi)` takes the same values on the two
+horizontal sides $`t = 0` and $`t = 1`. This holds for maps of period one in $`t` and for maps with
+isotropic boundary values. -/
 private theorem setIntegral_associatedBilinForm_stationaryCylinderOperator_of_forall_eq
     (hJ : ∀ t, ω.Invariant (J t)) (hJc : Continuous fun p : ℝ × V ↦ J p.1 p.2)
     (hS : ∀ t v w, ω (S t v) w + ω v (S t w) = 0) (hSc : Continuous S) (hξ : ContDiff ℝ 2 ξ)
@@ -724,16 +762,16 @@ private theorem setIntegral_associatedBilinForm_stationaryCylinderOperator_of_fo
     integral_add (hφ₁.continuousOn.integrableOn_compact hR)
       (hφ₂.continuousOn.integrableOn_compact hR), h₁, h₂, add_zero]
 
-/-- **The energy identity of the stationary cylinder operator.** Let each `J_t` leave `ω`
-invariant, depend continuously on `t`, and let each `S_t` be infinitesimally symplectic. For a
-`C²` map `ξ` of period one in `t` and `a ≤ b`, the `L²` norm of `D ξ` over `[a, b] × [0, 1]`
-for `g_t = ω(·, J_t ·)` splits as
+/-- *The energy identity of the stationary cylinder operator.* Let each $`J_t` leave {lean}`ω`
+invariant, depend continuously on $`t`, and let each $`S_t` be infinitesimally symplectic. For a
+$`C^2` map {lean}`ξ` of period one in $`t` and $`a \le b`, the $`L^2` norm of $`D \xi` over
+$`[a, b] \times [0, 1]` for $`g_t = \omega(\cdot, J_t \cdot)` splits as
 
-`∫ g(D ξ, D ξ) = ∫ (g(∂s ξ, ∂s ξ) + g(∂t ξ - S ξ, ∂t ξ - S ξ)) + Φ(b) - Φ(a)`,
+$`\int g(D \xi, D \xi) = \int \left(g(\partial s \xi, \partial s \xi) + g(\partial t \xi - S \xi, \partial t \xi - S \xi)\right) + \Phi(b) - \Phi(a)`,
 
-where `Φ(s) = ∫₀¹ ω(∂t ξ - S_t ξ, ξ) dt` is the pairing of the slice at `s` with its image under
-the asymptotic operator. This is the integrated form of `D* D = -∂s² + A²`; only the boundary
-slices contribute to the cross term. -/
+where $`\Phi(s) = \int_0^1 \omega(\partial t \xi - S_t \xi, \xi) \, dt` is the pairing of the slice
+at $`s` with its image under the asymptotic operator. This is the integrated form of
+$`D^* D = -\partial s^2 + A^2`; only the boundary slices contribute to the cross term. -/
 theorem setIntegral_associatedBilinForm_stationaryCylinderOperator
     (hJ : ∀ t, ω.Invariant (J t)) (hJc : Continuous fun p : ℝ × V ↦ J p.1 p.2)
     (hS : ∀ t v w, ω (S t v) w + ω v (S t w) = 0) (hSc : Continuous S) (hξ : ContDiff ℝ 2 ξ)
@@ -756,18 +794,19 @@ theorem setIntegral_associatedBilinForm_stationaryCylinderOperator
   have hξ1 : ξ (s, 1) = ξ (s, 0) := by simpa using hper s 0
   simp only [h1, hξ1]
 
-/-- **The energy identity of the stationary strip operator.** Let each `J_t` leave `ω` invariant,
-depend continuously on `t`, and let each `S_t` be infinitesimally symplectic. Let `F₀` and `F₁` be
-isotropic subspaces, for instance Lagrangian ones. For a `C²` map `ξ` with boundary values
-`ξ (s, 0) ∈ F₀` and `ξ (s, 1) ∈ F₁` and `a ≤ b`, the `L²` norm of `D ξ` over the piece
-`[a, b] × [0, 1]` of the strip splits as
+/-- *The energy identity of the stationary strip operator.* Let each $`J_t` leave {lean}`ω`
+invariant, depend continuously on $`t`, and let each $`S_t` be infinitesimally symplectic. Let
+{lean}`F₀` and {lean}`F₁` be isotropic subspaces, for instance Lagrangian ones. For a $`C^2` map
+{lean}`ξ` with boundary values $`\xi (s, 0) \in F_0` and $`\xi (s, 1) \in F_1` and $`a \le b`, the
+$`L^2` norm of $`D \xi` over the piece $`[a, b] \times [0, 1]` of the strip splits as
 
-`∫ g(D ξ, D ξ) = ∫ (g(∂s ξ, ∂s ξ) + g(∂t ξ - S ξ, ∂t ξ - S ξ)) + Φ(b) - Φ(a)`,
+$`\int g(D \xi, D \xi) = \int \left(g(\partial s \xi, \partial s \xi) + g(\partial t \xi - S \xi, \partial t \xi - S \xi)\right) + \Phi(b) - \Phi(a)`,
 
-for `g_t = ω(·, J_t ·)`, the operator `D ξ = ∂s ξ + J_t (∂t ξ - S_t ξ)` and the slice pairing
-`Φ(s) = ∫₀¹ ω(∂t ξ - S_t ξ, ξ) dt`, exactly as on the cylinder: the boundary terms `ω(ξ, ∂s ξ)`
-on the two sides `t = 0` and `t = 1` vanish because `ξ` and `∂s ξ` lie in an isotropic subspace
-there. -/
+for $`g_t = \omega(\cdot, J_t \cdot)`, the operator
+$`D \xi = \partial s \xi + J_t (\partial t \xi - S_t \xi)` and the slice pairing
+$`\Phi(s) = \int_0^1 \omega(\partial t \xi - S_t \xi, \xi) \, dt`, exactly as on the cylinder: the
+boundary terms $`\omega(\xi, \partial s \xi)` on the two sides $`t = 0` and $`t = 1` vanish because
+{lean}`ξ` and $`\partial s \xi` lie in an isotropic subspace there. -/
 theorem setIntegral_associatedBilinForm_stationaryCylinderOperator_of_isIsotropic
     (hJ : ∀ t, ω.Invariant (J t)) (hJc : Continuous fun p : ℝ × V ↦ J p.1 p.2)
     (hS : ∀ t v w, ω (S t v) w + ω v (S t w) = 0) (hSc : Continuous S) (hξ : ContDiff ℝ 2 ξ)
@@ -798,8 +837,8 @@ theorem setIntegral_associatedBilinForm_stationaryCylinderOperator_of_isIsotropi
     (fun s ↦ ?_) hab
   rw [hside hF₀ h₀ s, hside hF₁ h₁ s]
 
-/-- The slice pairing `s ↦ ∫₀¹ ω(∂t ξ - S_t ξ, ξ) dt` tends to zero as `|s| → ∞` when `ξ` and
-`∂t ξ` do, uniformly in `t`. -/
+/-- The slice pairing $`s \mapsto \int_0^1 \omega(\partial t \xi - S_t \xi, \xi) \, dt` tends to
+zero as $`|s| \to \infty` when {lean}`ξ` and $`\partial t \xi` do, uniformly in $`t`. -/
 theorem tendsto_integral_slicePairing (hSc : Continuous S)
     (hdecay : Tendsto (fun z ↦ (ξ z, fderiv ℝ ξ z stdComplexLineImag))
       (comap Prod.fst (cocompact ℝ)) (𝓝 0)) :
@@ -835,10 +874,11 @@ theorem tendsto_integral_slicePairing (hSc : Continuous S)
   rw [uIoc_of_le zero_le_one] at ht
   simpa [dist_zero_right] using (hs (s, t) rfl ⟨mem_univ _, Ioc_subset_Icc_self ht⟩).le
 
-/-- **Decaying solutions of the stationary cylinder equation vanish.** Let each `J_t` be
-`ω`-compatible and depend continuously on `t`, and let each `S_t` be infinitesimally
-symplectic. A `C²` map `ξ` of period one in `t` with `D ξ = ∂s ξ + J_t (∂t ξ - S_t ξ) = 0` on
-`ℝ × (0, 1)`, which tends to zero together with `∂t ξ` as `|s| → ∞`, uniformly in `t`, is
+/-- *Decaying solutions of the stationary cylinder equation vanish.* Let each $`J_t` be
+{lean}`ω`-compatible and depend continuously on $`t`, and let each $`S_t` be infinitesimally
+symplectic. A $`C^2` map {lean}`ξ` of period one in $`t` with
+$`D \xi = \partial s \xi + J_t (\partial t \xi - S_t \xi) = 0` on $`\mathbb{R} \times (0, 1)`, which
+tends to zero together with $`\partial t \xi` as $`|s| \to \infty`, uniformly in $`t`, is
 identically zero. No nondegeneracy of the orbit is needed for this injectivity statement. -/
 theorem eq_zero_of_stationaryCylinderOperator_eq_zero (hJ : ∀ t, ω.Compatible (J t))
     (hJc : Continuous fun p : ℝ × V ↦ J p.1 p.2)
@@ -922,8 +962,8 @@ namespace SymplecticForm
 
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
 
-/-- The slice velocity of the stationary cylinder `(s, t) ↦ x t` over an orbit `x` of `X_{H_t}` is
-`X_{H_t}(x t)`. -/
+/-- The slice velocity of the stationary cylinder $`(s, t) \mapsto x t` over an orbit {lean}`x` of
+$`X_{H_t}` is $`X_{H_t}(x t)`. -/
 theorem fderiv_stationary_stdComplexLineImag (ω : SymplecticForm V) {H : ℝ → V → ℝ} {x : ℝ → V}
     (hx : ∀ t, HasDerivAt x (ω.hamiltonianVectorField (H t) (x t)) t) (z : ℝ × ℝ) :
     fderiv ℝ (fun p : ℝ × ℝ ↦ x p.2) z stdComplexLineImag =
@@ -932,12 +972,12 @@ theorem fderiv_stationary_stdComplexLineImag (ω : SymplecticForm V) {H : ℝ �
   rw [h.fderiv]
   simp [stdComplexLineImag_eq]
 
-/-- **The linearization at a stationary cylinder.** Let `x` be an orbit of the time-dependent
-Hamiltonian `H`, `x' = X_{H_t}(x)`, and let `u(s, t) = x(t)` be the stationary cylinder over it,
-a solution of the Floer equation for `K = H_t dt`. For an almost complex structure `J_t(y)`
-depending on time and the target point, the linearized Floer operator at `u` is the stationary
-cylinder operator `∂s + J_t(x(t)) (∂t - S_t)` with `S_t = dX_{H_t}(x(t))`; the target derivative
-of `J` does not contribute. -/
+/-- *The linearization at a stationary cylinder.* Let {lean}`x` be an orbit of the time-dependent
+Hamiltonian {lean}`H`, $`x' = X_{H_t}(x)`, and let $`u(s, t) = x(t)` be the stationary cylinder over
+it, a solution of the Floer equation for $`K = H_t dt`. For an almost complex structure $`J_t(y)`
+depending on time and the target point, the linearized Floer operator at $`u` is the stationary
+cylinder operator $`\partial s + J_t(x(t)) (\partial t - S_t)` with $`S_t = dX_{H_t}(x(t))`; the
+target derivative of {lean}`J` does not contribute. -/
 theorem floerLinearization_eq_stationaryCylinderOperator (ω : SymplecticForm V)
     (J : ℝ → V → AlmostComplexStructure V) (H : ℝ → V → ℝ) {x : ℝ → V}
     (hx : ∀ t, HasDerivAt x (ω.hamiltonianVectorField (H t) (x t)) t) (ξ : ℝ × ℝ → V)
@@ -951,12 +991,12 @@ theorem floerLinearization_eq_stationaryCylinderOperator (ω : SymplecticForm V)
     hamiltonianVectorField_const]
   simp
 
-/-- **Nondegenerate orbits are those whose asymptotic operator has no periodic kernel.** Let `x`
-be a one-periodic orbit of a one-periodic, jointly `C²` time-dependent Hamiltonian `H` whose
-suspended vector field is globally Lipschitz, and let `J_t` be any family of almost complex
-structures. Then `x(0)` is a nondegenerate fixed point of the time-one map of `H` exactly when the
-asymptotic operator `A ζ = J_t (ζ' - S_t ζ)` along `x`, with `S_t = dX_{H_t}(x(t))`, has no
-nonzero differentiable one-periodic kernel element. -/
+/-- *Nondegenerate orbits are those whose asymptotic operator has no periodic kernel.* Let {lean}`x`
+be a one-periodic orbit of a one-periodic, jointly $`C^2` time-dependent Hamiltonian {lean}`H` whose
+suspended vector field is globally Lipschitz, and let $`J_t` be any family of almost complex
+structures. Then $`x(0)` is a nondegenerate fixed point of the time-one map of {lean}`H` exactly
+when the asymptotic operator $`A \zeta = J_t (\zeta' - S_t \zeta)` along {lean}`x`, with
+$`S_t = dX_{H_t}(x(t))`, has no nonzero differentiable one-periodic kernel element. -/
 theorem isNondegenerateFixedPt_iff_forall_eq_zero_of_asymptoticOperator_eq_zero
     (ω : SymplecticForm V) {H : ℝ → V → ℝ} {K : ℝ≥0}
     (hX : LipschitzWith K (ω.timeDependentHamiltonianSuspension H))
@@ -972,11 +1012,12 @@ theorem isNondegenerateFixedPt_iff_forall_eq_zero_of_asymptoticOperator_eq_zero
     (ω.contDiff_hamiltonianVectorField_uncurry (n := 1) hH)
     (fun t ↦ funext fun y ↦ by simp only [hHp t]) hx hxp J
 
-/-- **The return map at a nondegenerate orbit.** Let `x` be an orbit of a jointly `C²`
-time-dependent Hamiltonian `H` whose suspended vector field is globally Lipschitz, with `x(0)` a
-nondegenerate fixed point of the time-one map. Then the return map `Ψ(1)` of the linearized
-Hamiltonian equation `ζ' = S_t ζ`, with `S_t = dX_{H_t}(x(t))`, satisfies `det (1 - Ψ(1)) ≠ 0`:
-`Ψ(1)` fixes no nonzero vector (`eq_zero_of_dysonSeriesLeft_apply_eq_self`). -/
+/-- *The return map at a nondegenerate orbit.* Let {lean}`x` be an orbit of a jointly $`C^2`
+time-dependent Hamiltonian {lean}`H` whose suspended vector field is globally Lipschitz, with
+$`x(0)` a nondegenerate fixed point of the time-one map. Then the return map $`\Psi(1)` of the
+linearized Hamiltonian equation $`\zeta' = S_t \zeta`, with $`S_t = dX_{H_t}(x(t))`, satisfies
+$`\det (1 - \Psi(1)) \ne 0`: $`\Psi(1)` fixes no nonzero vector
+({name}`eq_zero_of_dysonSeriesLeft_apply_eq_self`). -/
 theorem det_one_sub_dysonSeriesLeft_ne_zero_of_isNondegenerateFixedPt (ω : SymplecticForm V)
     {H : ℝ → V → ℝ} {K : ℝ≥0} (hX : LipschitzWith K (ω.timeDependentHamiltonianSuspension H))
     (hH : ContDiff ℝ 2 (uncurry H)) {x : ℝ → V}
@@ -993,10 +1034,11 @@ theorem det_one_sub_dysonSeriesLeft_ne_zero_of_isNondegenerateFixedPt (ω : Symp
     simpa using hv
   exact (sub_eq_zero.1 hv').symm
 
-/-- **The shifted return map at weight zero.** The case `δ = 0` of the return-map hypothesis on
-the shifted field `S_t - δ J_t` used by the weighted end estimates: at an orbit `x` as in
-`det_one_sub_dysonSeriesLeft_ne_zero_of_isNondegenerateFixedPt`, the return map of
-`S_t - 0 • J_t` satisfies `det (1 - Ψ(1)) ≠ 0` for every family `J_t` of linear maps. -/
+/-- *The shifted return map at weight zero.* The case $`\delta = 0` of the return-map hypothesis on
+the shifted field $`S_t - \delta J_t` used by the weighted end estimates: at an orbit {lean}`x` as
+in {name}`det_one_sub_dysonSeriesLeft_ne_zero_of_isNondegenerateFixedPt`, the return map of
+$`S_t - 0 \cdot J_t` satisfies $`\det (1 - \Psi(1)) \ne 0` for every family $`J_t` of linear maps.
+-/
 theorem det_one_sub_dysonSeriesLeft_sub_zero_smul_ne_zero_of_isNondegenerateFixedPt
     (ω : SymplecticForm V) {H : ℝ → V → ℝ} {K : ℝ≥0}
     (hX : LipschitzWith K (ω.timeDependentHamiltonianSuspension H))
@@ -1010,10 +1052,10 @@ theorem det_one_sub_dysonSeriesLeft_sub_zero_smul_ne_zero_of_isNondegenerateFixe
   simpa only [zero_smul, sub_zero] using
     ω.det_one_sub_dysonSeriesLeft_ne_zero_of_isNondegenerateFixedPt hX hH hx hnd
 
-/-- **The shifted return map at small weights.** At an orbit `x` as in
-`det_one_sub_dysonSeriesLeft_ne_zero_of_isNondegenerateFixedPt` and for a continuous family `J_t`
-of almost complex structures, the return map of the shifted field `S_t - δ J_t` satisfies
-`det (1 - Ψ(1)) ≠ 0` for every weight `δ` close enough to `0`. -/
+/-- *The shifted return map at small weights.* At an orbit {lean}`x` as in
+{name}`det_one_sub_dysonSeriesLeft_ne_zero_of_isNondegenerateFixedPt` and for a continuous family
+$`J_t` of almost complex structures, the return map of the shifted field $`S_t - \delta J_t`
+satisfies $`\det (1 - \Psi(1)) \ne 0` for every weight $`\delta` close enough to $`0`. -/
 theorem eventually_det_one_sub_dysonSeriesLeft_sub_smul_ne_zero_of_isNondegenerateFixedPt
     (ω : SymplecticForm V) {H : ℝ → V → ℝ} {K : ℝ≥0}
     (hX : LipschitzWith K (ω.timeDependentHamiltonianSuspension H))
@@ -1029,11 +1071,11 @@ theorem eventually_det_one_sub_dysonSeriesLeft_sub_smul_ne_zero_of_isNondegenera
       (continuous_iff_continuousAt.2 fun t ↦ (hx t).continuousAt))
     hJc (ω.det_one_sub_dysonSeriesLeft_ne_zero_of_isNondegenerateFixedPt hX hH hx hnd)
 
-/-- **Small weights preserve nondegeneracy.** At a nondegenerate one-periodic orbit `x` of a
-one-periodic, jointly `C²` time-dependent Hamiltonian `H` whose suspended vector field is globally
-Lipschitz, and for continuous one-periodic almost complex structures `J_t`, the weighted
-asymptotic operator `A - δ` along `x` has no nonzero differentiable one-periodic kernel element
-for every weight `δ` close enough to `0`. -/
+/-- *Small weights preserve nondegeneracy.* At a nondegenerate one-periodic orbit {lean}`x` of a
+one-periodic, jointly $`C^2` time-dependent Hamiltonian {lean}`H` whose suspended vector field is
+globally Lipschitz, and for continuous one-periodic almost complex structures $`J_t`, the weighted
+asymptotic operator $`A - \delta` along {lean}`x` has no nonzero differentiable one-periodic kernel
+element for every weight $`\delta` close enough to $`0`. -/
 theorem eventually_eq_zero_of_asymptoticOperator_eq_smul
     (ω : SymplecticForm V) {H : ℝ → V → ℝ} {K : ℝ≥0}
     (hX : LipschitzWith K (ω.timeDependentHamiltonianSuspension H))
@@ -1057,10 +1099,11 @@ theorem eventually_eq_zero_of_asymptoticOperator_eq_smul
   by_contra hne
   exact hδ ⟨ζ, hζ, hζp, hne, hA⟩
 
-/-- **The linearized Hamiltonian vector field along a periodic loop is a loop.** Along a
-one-periodic `C¹` loop `x`, for instance a one-periodic orbit, and for a one-periodic, jointly `C³`
-time-dependent Hamiltonian `H`, the linearized Hamiltonian vector field `S_t = dX_{H_t}(x(t))`
-descends to a continuous loop on the circle `ℝ / ℤ`, and it is of class `C¹` in `t`. -/
+/-- *The linearized Hamiltonian vector field along a periodic loop is a loop.* Along a one-periodic
+$`C^1` loop {lean}`x`, for instance a one-periodic orbit, and for a one-periodic, jointly $`C^3`
+time-dependent Hamiltonian {lean}`H`, the linearized Hamiltonian vector field
+$`S_t = dX_{H_t}(x(t))` descends to a continuous loop on the circle $`\mathbb{R} / \mathbb{Z}`, and
+it is of class $`C^1` in $`t`. -/
 theorem exists_loop_eq_fderiv_hamiltonianVectorField (ω : SymplecticForm V) {H : ℝ → V → ℝ}
     (hH : ContDiff ℝ 3 (uncurry H)) (hHp : Periodic H 1) {x : ℝ → V} (hx : ContDiff ℝ 1 x)
     (hxp : Periodic x 1) :
@@ -1073,10 +1116,11 @@ theorem exists_loop_eq_fderiv_hamiltonianVectorField (ω : SymplecticForm V) {H 
     fun t ↦ hper.lift_coe t, ?_⟩
   simpa only [ContinuousMap.coe_mk, hper.lift_coe] using hf
 
-/-- **Linearized Hamiltonian vector fields along a periodic family form a path of loops.** For a
-jointly `C²` family of Hamiltonians `K_{(s, t)}` on the cylinder and a continuous map `v`, both of
-period one in `t`, the linearized Hamiltonian vector fields `dX_{K_{(s, t)}}(v(s, t))` descend to a
-continuous path `s ↦ S(s)` of continuous loops on the circle `ℝ / ℤ`. -/
+/-- *Linearized Hamiltonian vector fields along a periodic family form a path of loops.* For a
+jointly $`C^2` family of Hamiltonians $`K_{(s, t)}` on the cylinder and a continuous map {lean}`v`,
+both of period one in $`t`, the linearized Hamiltonian vector fields $`dX_{K_{(s, t)}}(v(s, t))`
+descend to a continuous path $`s \mapsto S(s)` of continuous loops on the circle
+$`\mathbb{R} / \mathbb{Z}`. -/
 theorem exists_continuous_eq_fderiv_hamiltonianVectorField (ω : SymplecticForm V)
     {K : ℝ × ℝ → V → ℝ} (hK : ContDiff ℝ 2 (uncurry K))
     (hKp : ∀ s t, K (s, t + 1) = K (s, t)) {v : ℝ × ℝ → V} (hv : Continuous v)
@@ -1093,23 +1137,24 @@ section Sobolev
 
 /-! ### The Sobolev realization at a nondegenerate orbit
 
-In a finite-dimensional complex vector space `E`, regarded as a real symplectic vector space, the
-loop operator `ζ ↦ ζ' - S_t ζ` is realized as a Fredholm operator `H¹(E) → H⁰(E)` of index zero
-by `TauCeti.CircleSobolev.loopOperator`. The asymptotic operator is `A = J_t ∘ (ζ ↦ ζ' - S_t ζ)`,
-and its weighted shift `A - δ` is `J_t ∘ (ζ ↦ ζ' - (S_t - δ J_t) ζ)`
-(`Floer.asymptoticOperator_sub_smul`); since each `J_t` is invertible, these are invertible exactly
-when the corresponding loop operators are. -/
+In a finite-dimensional complex vector space $`E`, regarded as a real symplectic vector space, the
+loop operator $`\zeta \mapsto \zeta' - S_t \zeta` is realized as a Fredholm operator
+$`H^1(E) \to H^0(E)` of index zero by {name}`TauCeti.CircleSobolev.loopOperator`. The asymptotic
+operator is $`A = J_t \circ (\zeta \mapsto \zeta' - S_t \zeta)`, and its weighted shift
+$`A - \delta` is $`J_t \circ (\zeta \mapsto \zeta' - (S_t - \delta J_t) \zeta)`
+({forward}`Floer.asymptoticOperator_sub_smul`); since each $`J_t` is invertible, these are
+invertible exactly when the corresponding loop operators are. -/
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
 
-/-- **Weighted loop operators at a nondegenerate orbit are invertible.** Let `x` be a
-nondegenerate one-periodic orbit of a one-periodic, jointly `C²` time-dependent Hamiltonian `H` on
-a finite-dimensional complex vector space, whose suspended vector field is globally Lipschitz, let
-`S_t = dX_{H_t}(x(t))` be the linearized Hamiltonian vector field along `x`, and let `J_t` be a
-continuous family of almost complex structures. Then for every weight `δ` close enough to `0` the
-operator `ζ ↦ ζ' - (S_t - δ J_t) ζ` is a continuous linear isomorphism `H¹ → H⁰` of one-periodic
-loops. Composed with the pointwise invertible `J_t`, it is the weighted asymptotic operator
-`A - δ`. -/
+/-- *Weighted loop operators at a nondegenerate orbit are invertible.* Let {lean}`x` be a
+nondegenerate one-periodic orbit of a one-periodic, jointly $`C^2` time-dependent Hamiltonian
+{lean}`H` on a finite-dimensional complex vector space, whose suspended vector field is globally
+Lipschitz, let $`S_t = dX_{H_t}(x(t))` be the linearized Hamiltonian vector field along {lean}`x`,
+and let $`J_t` be a continuous family of almost complex structures. Then for every weight $`\delta`
+close enough to $`0` the operator $`\zeta \mapsto \zeta' - (S_t - \delta J_t) \zeta` is a continuous
+linear isomorphism $`H^1 \to H^0` of one-periodic loops. Composed with the pointwise invertible
+$`J_t`, it is the weighted asymptotic operator $`A - \delta`. -/
 theorem eventually_isInvertible_loopOperator_sub_smul (ω : SymplecticForm E) {H : ℝ → E → ℝ}
     {K : ℝ≥0} (hX : LipschitzWith K (ω.timeDependentHamiltonianSuspension H))
     (hH : ContDiff ℝ 2 (uncurry H)) (hHp : Periodic H 1) {x : ℝ → E}
@@ -1144,10 +1189,10 @@ theorem eventually_isInvertible_loopOperator_sub_smul (ω : SymplecticForm E) {H
   obtain ⟨t, rfl⟩ := QuotientAddGroup.mk_surjective θ
   exact congrFun h0 t
 
-/-- Along a `1`-periodic orbit `x` of a `1`-periodic, jointly `C²` Hamiltonian `H` with globally
-Lipschitz suspended vector field, in a differentiable `1`-periodic invertible frame `Φ` trivializing
-`dX_{H_t}(x(t))` as `S`, `CircleSobolev.loopOperator 1 S` is invertible iff `x(0)` is a
-nondegenerate fixed point of the time-one flow. -/
+/-- Along a $`1`-periodic orbit {lean}`x` of a $`1`-periodic, jointly $`C^2` Hamiltonian {lean}`H`
+with globally Lipschitz suspended vector field, in a differentiable $`1`-periodic invertible frame
+{lean}`Φ` trivializing $`dX_{H_t}(x(t))` as {lean}`S`, {lean}`CircleSobolev.loopOperator 1 S` is
+invertible iff $`x(0)` is a nondegenerate fixed point of the time-one flow. -/
 theorem isInvertible_loopOperator_iff_isNondegenerateFixedPt_of_trivializedCoeff
     (ω : SymplecticForm V) {H : ℝ → V → ℝ} {K : ℝ≥0}
     (hX : LipschitzWith K (ω.timeDependentHamiltonianSuspension H))
@@ -1193,10 +1238,10 @@ theorem isInvertible_loopOperator_iff_isNondegenerateFixedPt_of_trivializedCoeff
     ext θ; obtain ⟨t, rfl⟩ := QuotientAddGroup.mk_surjective θ
     exact (hΦ t).injective (by simpa using congrFun h0 t)
 
-/-- **The loop operator is invertible if and only if the orbit is nondegenerate.** Along a
-one-periodic orbit `x` of a one-periodic, jointly `C²` Hamiltonian `H` with globally Lipschitz
-suspended vector field, `loopOperator 1 S` (`S_t = dX_{H_t}(x(t))`) is invertible iff `x(0)` is a
-nondegenerate fixed point of the time-one flow. -/
+/-- *The loop operator is invertible if and only if the orbit is nondegenerate.* Along a
+one-periodic orbit {lean}`x` of a one-periodic, jointly $`C^2` Hamiltonian {lean}`H` with globally
+Lipschitz suspended vector field, $`\operatorname{loopOperator}(1, S)` ($`S_t = dX_{H_t}(x(t))`) is
+invertible iff $`x(0)` is a nondegenerate fixed point of the time-one flow. -/
 theorem isInvertible_loopOperator_iff_isNondegenerateFixedPt (ω : SymplecticForm E)
     {H : ℝ → E → ℝ} {K : ℝ≥0} (hX : LipschitzWith K (ω.timeDependentHamiltonianSuspension H))
     (hH : ContDiff ℝ 2 (uncurry H)) (hHp : Periodic H 1) {x : ℝ → E}
